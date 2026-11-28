@@ -71,6 +71,12 @@ const LEVELS: LevelDef[] = [
     panel: '.island-panel',
     before: [],
   },
+  {
+    id: 'look',
+    gate: 'Vào Cổng Đảo Look',
+    panel: '.look-panel',
+    before: [],
+  },
 ];
 
 for (const level of LEVELS) {

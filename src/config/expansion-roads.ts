@@ -2,7 +2,7 @@
 // from ROADS (golden, and the scatter's `nearRoad` test reads ROADS during its seeded draws);
 // scatter instances on these roads are removed after the scatter pass instead.
 // Order matches EXPANSION_REGIONS (checked by expansion-region-lookup.test.ts): valley,
-// workshop, cave, market, numberfort, island.
+// workshop, cave, market, numberfort, island, look.
 import type { RoadPoint } from './roads';
 
 export const EXPANSION_ROADS: readonly (readonly RoadPoint[])[] = [
@@ -39,5 +39,12 @@ export const EXPANSION_ROADS: readonly (readonly RoadPoint[])[] = [
   [
     [-8, 1],
     [-8, 8],
+  ],
+  // Look (west bank, north-west): from the village north road, into the islet. The road
+  // starts on that road's south end and runs clear of the windmill (-15, -14); the tree
+  // at (-8, -17) stands 2.0 from the centreline, its trunk 0.25 clear of the road pad.
+  [
+    [-10, -14],
+    [-10, -27],
   ],
 ];

@@ -24,6 +24,9 @@ export const tx = defineStrings('expansion-regions', {
     islandName: 'Đảo Tiếng Anh',
     islandSubtitle: 'THẾ GIỚI 12',
     islandBlurb: 'Đảo tiếng Anh với bãi cát, hàng cọ và cây cầu ván.',
+    lookName: 'Đảo Look',
+    lookSubtitle: 'THẾ GIỚI 13',
+    lookBlurb: 'Đảo Look với ngọn hải đăng, lá cờ và cây cầu ván.',
     signpostHint: 'Đi theo biển chỉ đường',
   },
   en: {
@@ -45,6 +48,9 @@ export const tx = defineStrings('expansion-regions', {
     islandName: 'English Island',
     islandSubtitle: 'WORLD 12',
     islandBlurb: 'The English island with a sandy beach, palm trees and a plank bridge.',
+    lookName: 'Look Island',
+    lookSubtitle: 'WORLD 13',
+    lookBlurb: 'The Look island with a lighthouse, a flag and a plank bridge.',
     signpostHint: 'Follow the signposts',
   },
 });

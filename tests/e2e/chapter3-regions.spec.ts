@@ -147,7 +147,7 @@ test('the area badge and the world map know the chapter 3 regions', async ({ pag
 
   await page.locator('#open-map').click();
   await expect(page.locator('#world-map')).toBeVisible();
-  await expect(page.locator('[data-region]')).toHaveCount(12);
+  await expect(page.locator('[data-region]')).toHaveCount(13);
   await page.locator('[data-region="market"]').click();
   await expect(page.locator('#map-detail strong')).toHaveText('🏮 Chợ Phiên Tí Hon');
   await page.locator('[data-region="numberfort"]').click();
@@ -167,6 +167,11 @@ test('the new regions add no draw calls', async ({ page }) => {
   // below are main + 16 (draws/geometries) and main + 2 (textures): tight enough to catch a
   // future gate-sized addition, loose enough for the windmill/beacon drift at the spawn spot.
   // Phase 1A adds the island gate the same way (+1 sign texture, so the texture bound is 28).
+  // Phase 3 adds the Look gate the same way: +3 geometries (its frame/sign/portal meshes)
+  // and +1 sign texture, so the bounds are 311 and 29. Measured on this branch
+  // (desktop-chromium, twice: the failing run and a probe run): calls 319 / 175 / 271,
+  // geometries 311, textures 29 at all three spots — the market calls rose 169 → 175,
+  // the documented +6 for a newly visible gate; the draw-call bounds still hold.
   const spawn = await drawCallsAt(page, -6, 0.5);
   expect(spawn.calls).toBeLessThanOrEqual(334);
   const market = await drawCallsAt(page, -32, -30);
@@ -174,7 +179,7 @@ test('the new regions add no draw calls', async ({ page }) => {
   const numberfort = await drawCallsAt(page, 61, -2);
   expect(numberfort.calls).toBeLessThanOrEqual(278);
   for (const spot of [spawn, market, numberfort]) {
-    expect(spot.geometries).toBeLessThanOrEqual(308);
-    expect(spot.textures).toBeLessThanOrEqual(28);
+    expect(spot.geometries).toBeLessThanOrEqual(311);
+    expect(spot.textures).toBeLessThanOrEqual(29);
   }
 });

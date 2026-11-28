@@ -11,6 +11,7 @@ export const th = defineStrings('englishHome', {
     cardLabel: '{stageName}, {stars} sao',
     lockedNote: 'Chơi chặng trước để mở chặng này',
     cardsGroup: 'Các chặng trên Đảo Tiếng Anh',
+    homeLoadFailed: 'Chưa mở được Tiếng Anh lớp 1. Bạn bấm lại nhé!',
   },
   en: {
     title: 'English Grade 1',
@@ -21,5 +22,6 @@ export const th = defineStrings('englishHome', {
     cardLabel: '{stageName}, {stars} stars',
     lockedNote: 'Finish the previous stage to open this one',
     cardsGroup: 'Stages on English Island',
+    homeLoadFailed: 'Could not open English Grade 1. Please tap again!',
   },
 });

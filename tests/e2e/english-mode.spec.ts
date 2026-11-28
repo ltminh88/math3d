@@ -284,3 +284,40 @@ test('a failed island chunk reloads the build; the English choice is remembered'
   await expect(page.locator('.island-panel')).toContainText('Chặng 1/8 · Chữ A–D');
   expect(errors).toEqual([]);
 });
+
+test('a failed English-home chunk shows a short message; tapping again retries (R142)', async ({
+  page,
+}, testInfo) => {
+  const tap = !!testInfo.project.use.hasTouch;
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await openWelcome(page);
+
+  // Fail the English-home chunk: Vite preloads it (`__vitePreload`) before the
+  // dynamic import fetches it, so one abort only kills the preload and the import
+  // then loads fine. Abort the first two requests (preload + import) so the import
+  // itself fails; the menu then shows a short message instead of silently doing
+  // nothing. Later requests go through, so the retry tap works.
+  let aborted = 0;
+  await page.route(
+    (url) => url.pathname.includes('english-home') && url.pathname.endsWith('.js'),
+    async (route) => {
+      if (aborted < 2) {
+        aborted += 1;
+        await route.abort();
+      } else {
+        await route.continue();
+      }
+    },
+  );
+  await tapOrClick(page.locator('#play-english'), tap);
+  await expect(page.locator('#toast')).toHaveText('Chưa mở được Tiếng Anh lớp 1. Bạn bấm lại nhé!');
+  expect(aborted).toBe(2);
+  await expect(page.locator('#english-home')).toHaveCount(0);
+  await expect(page.locator('#welcome')).toBeVisible();
+
+  // Retry: the chunk loads now and the home opens.
+  await chooseEnglish(page, tap);
+  await expect(page.locator('.english-home-card')).toHaveCount(8);
+  expect(errors).toEqual([]);
+});

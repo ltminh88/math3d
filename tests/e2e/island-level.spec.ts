@@ -188,7 +188,7 @@ test('the area badge and the world map know the island', async ({ page }) => {
 
   await page.locator('#open-map').click();
   await expect(page.locator('#world-map')).toBeVisible();
-  await expect(page.locator('[data-region]')).toHaveCount(12);
+  await expect(page.locator('[data-region]')).toHaveCount(13);
   await page.locator('[data-region="island"]').click();
   await expect(page.locator('#map-detail strong')).toHaveText('🏝️ Đảo Tiếng Anh');
   await expect(page.locator('#map-detail .map-gate')).toHaveText(
