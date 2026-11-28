@@ -1,7 +1,8 @@
-// Tap-pair matcher (Phase 1B): tap a word, then its picture. Tap-to-place only —
-// no drag, so there is nothing a keyboard or a touch screen cannot do (every
-// tile is a real <button>). A wrong pair counts one miss and stays playable.
+// Tap-pair matcher (Phase 1B, drag added in R145): tap a word, then its
+// picture — or drag a line from the word to its picture (tap stays the
+// primary path: every tile is a real <button>, so tap and keyboard work).
 import type { MatchPairsItem } from '../../english/english-types';
+import { shuffle } from '../../learning/seeded-rng';
 import { createUiButton } from '../kit/ui-button';
 import { tei } from './english-strings';
 import {
@@ -12,15 +13,7 @@ import {
   renderGloss,
   widgetRoot,
 } from './english-widget-layout';
-
-function shuffled<T>(items: readonly T[]): T[] {
-  const out = [...items];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j] as T, out[i] as T];
-  }
-  return out;
-}
+import { mountPairLinks, type PairLinkLines } from './pair-link-lines';
 
 export function mountTapPairMatcher(
   item: MatchPairsItem,
@@ -45,6 +38,8 @@ export function mountTapPairMatcher(
   let selected: { side: 'word' | 'picture'; key: string } | null = null;
   const wordButtons = new Map<string, HTMLButtonElement>();
   const pictureButtons = new Map<string, HTMLButtonElement>();
+  // R145: the link overlay mounts after the buttons exist.
+  let links: PairLinkLines | null = null;
 
   const clearSelection = () => {
     selected = null;
@@ -70,6 +65,7 @@ export function mountTapPairMatcher(
       pictureButton.classList.add('matched');
       wordButton.disabled = true;
       pictureButton.disabled = true;
+      links?.link(word, picture);
       clearSelection();
       if (matched === item.pairs.length) {
         done = true;
@@ -78,6 +74,7 @@ export function mountTapPairMatcher(
     } else if (!verdict.reveal) {
       wordButton.classList.add('wrong');
       pictureButton.classList.add('wrong');
+      links?.flash(word, picture);
       clearSelection();
     }
   };
@@ -101,9 +98,17 @@ export function mountTapPairMatcher(
     button?.classList.add('selected');
   };
 
-  for (const pair of shuffled(item.pairs)) {
+  for (const pair of shuffle(Math.random, item.pairs)) {
     const button = createUiButton(
-      { label: pair.word, variant: 'secondary', onClick: () => select('word', pair.word) },
+      {
+        label: pair.word,
+        variant: 'secondary',
+        onClick: () => {
+          // R145: a drag that ends back on its word must not also select it.
+          if (links?.consumeSuppressClick()) return;
+          select('word', pair.word);
+        },
+      },
       doc,
     );
     button.classList.add('english-choice', 'english-pair-word');
@@ -112,7 +117,7 @@ export function mountTapPairMatcher(
     wordsCol.appendChild(button);
     wordButtons.set(pair.word, button);
   }
-  for (const pair of shuffled(item.pairs)) {
+  for (const pair of shuffle(Math.random, item.pairs)) {
     // R147: the picture renders through the shared helper — a data-URI
     // picture becomes a real <img>, never button text.
     const button = pictureChoiceButton(
@@ -122,10 +127,31 @@ export function mountTapPairMatcher(
       () => select('picture', pair.picture),
       doc,
     );
-    button.classList.add('english-picture-choice');
+    button.classList.add('english-picture-choice', 'english-pair-picture');
     picturesCol.appendChild(button);
     pictureButtons.set(pair.picture, button);
   }
+
+  // R145: drag-to-connect. A drop on an already-matched picture is ignored —
+  // tryPair would otherwise count the same pair twice.
+  links = mountPairLinks(
+    columns,
+    wordButtons,
+    pictureButtons,
+    {
+      isActive: () => !done,
+      onDragStart: () => {
+        clearSelection();
+        clearWrong();
+      },
+      onDrop: (word, picture) => {
+        if (picture === null) return;
+        if (wordButtons.get(word)?.disabled || pictureButtons.get(picture)?.disabled) return;
+        tryPair(word, picture);
+      },
+    },
+    doc,
+  );
 
   const lockPair = (word: string) => {
     const pair = item.pairs.find((p) => p.word === word);
@@ -138,6 +164,7 @@ export function mountTapPairMatcher(
     pictureButton.classList.add('matched');
     wordButton.disabled = true;
     pictureButton.disabled = true;
+    links?.link(word, pair.picture);
   };
 
   return {
@@ -162,6 +189,7 @@ export function mountTapPairMatcher(
       renderGloss(gloss, options, doc);
     },
     destroy() {
+      links?.destroy();
       root.remove();
     },
   };
