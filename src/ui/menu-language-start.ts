@@ -82,11 +82,14 @@ export function wireMenu(): void {
   // Progress-changing clicks wait for the store boot (boot-window-action-gate.ts).
   byId('play').onclick = () => whenStoreReady('play', startAdventure);
   // English mode is its own lazy chunk: the world is never activated from here.
+  // R142: a failed chunk used to fail silently (the button just did nothing). Catch
+  // it, tell the child in one short line, and let them tap again to retry.
   byId('play-english').onclick = () =>
-    whenStoreReady(
-      'play-english',
-      () => void import('./english/english-home').then((m) => m.startEnglishHome()),
-    );
+    whenStoreReady('play-english', () => {
+      void import('./english/english-home')
+        .then((m) => m.startEnglishHome())
+        .catch(() => showToast(th('homeLoadFailed')));
+    });
   refreshModeButtons();
   for (const avatar of ['boy', 'girl'] as const satisfies readonly Avatar[]) {
     byId(avatar).onclick = () =>

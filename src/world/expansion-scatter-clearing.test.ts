@@ -26,7 +26,7 @@ function positions(m: InstancedMesh): number[][] {
 }
 
 // Free ground (kept), valley centre (40,-37), workshop road (46,20), cave centre (-32,32),
-// island centre (-6,13) and its road (-8,5).
+// island centre (-6,13) and its road (-8,5), look centre (-12,-32) and its road (-10,-20).
 // The east free points sit clear of the workshop road (x=46) and the numberfort (x>=55);
 // phase 18 moved them here from (60,0)/(60.5,0.2)/(55,-5), which the numberfort covers.
 const FREE: [number, number] = [20, 30];
@@ -36,15 +36,18 @@ const ROAD: [number, number] = [46, 20];
 const CAVE: [number, number] = [-32, 32];
 const ISLAND: [number, number] = [-6, 13];
 const ISLAND_ROAD: [number, number] = [-8, 5];
+const LOOK: [number, number] = [-12, -32];
+const LOOK_ROAD: [number, number] = [-10, -20];
 
 function scatter(): ScatterMeshes {
-  // Trees 0 (pine: 2 cones), 1 and 2 (leafy: 2 blobs each), 3 (pine), 4 (leafy), 5 (leafy).
-  const trees: [number, number][] = [FREE, VALLEY, FREE2, ROAD, [42, 8], ISLAND];
+  // Trees 0 (pine: 2 cones), 1 and 2 (leafy: 2 blobs each), 3 (pine), 4 (leafy), 5 (leafy),
+  // 6 (pine: the look centre, cleared like the island).
+  const trees: [number, number][] = [FREE, VALLEY, FREE2, ROAD, [42, 8], ISLAND, LOOK];
   return {
     trunks: mesh(trees),
-    cones: mesh([FREE, FREE, ROAD, ROAD], true),
+    cones: mesh([FREE, FREE, ROAD, ROAD, LOOK, LOOK], true),
     blobs: mesh([VALLEY, [41, -36.5], FREE2, FREE2, [42, 8], [42.5, 8.2], ISLAND, ISLAND], true),
-    rocks: mesh([CAVE, FREE, [40, 0], ISLAND_ROAD]),
+    rocks: mesh([CAVE, FREE, [40, 0], ISLAND_ROAD, LOOK_ROAD]),
     stems: mesh([FREE, CAVE, [46.5, 30]]),
     blossoms: mesh([FREE, CAVE, [46.5, 30]], true),
     tufts: mesh([
@@ -60,11 +63,11 @@ describe('clearExpansionGround', () => {
     const meshes = scatter();
     const obstacles = [
       { x: 0, z: 0, radius: 1 }, // before the scatter range: never touched
-      ...[FREE, ISLAND, VALLEY, FREE2, ROAD].map(([x, z]) => ({ x, z, radius: 0.5 })),
+      ...[FREE, ISLAND, VALLEY, FREE2, ROAD, LOOK].map(([x, z]) => ({ x, z, radius: 0.5 })),
       { x: 41, z: -36, radius: 2 }, // after the range (a gate): never touched
     ];
     const random = vi.spyOn(Math, 'random');
-    clearExpansionGround(meshes, obstacles, 1, 6);
+    clearExpansionGround(meshes, obstacles, 1, 7);
     expect(random).not.toHaveBeenCalled();
     random.mockRestore();
 

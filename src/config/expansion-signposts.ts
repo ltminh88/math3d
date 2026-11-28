@@ -45,6 +45,14 @@ export const EXPANSION_SIGNPOSTS: readonly Signpost[] = [
       { target: 'island', heading: [-5, 7.5] },
     ],
   },
+  // West of the Look road, south of the islet: to Look, north up the road. No board on
+  // west-bridgehead: from there every heading within 30° of Look puts the board's tip
+  // over the bridge road (best alignment 30.26°, tip 1.53 from the road at the limit).
+  {
+    id: 'look-road',
+    position: [-13.5, -16],
+    boards: [{ target: 'look', heading: [0.1, -1] }],
+  },
   // West bank, at the fork past the village (the floating label hangs over this one).
   {
     id: 'west-junction',

@@ -7,7 +7,14 @@
 // region, road, hill and gate. "North" is the top of the world map (−z).
 import type { Region, RegionId } from './regions';
 
-export type ExpansionRegionId = 'valley' | 'workshop' | 'cave' | 'market' | 'numberfort' | 'island';
+export type ExpansionRegionId =
+  | 'valley'
+  | 'workshop'
+  | 'cave'
+  | 'market'
+  | 'numberfort'
+  | 'island'
+  | 'look';
 export type AnyRegionId = RegionId | ExpansionRegionId;
 
 /** Same shape as an original region; `unlock: 'bridge'` (walkable once the bridge is crossed). */
@@ -98,6 +105,24 @@ export const EXPANSION_REGIONS: readonly ExpansionRegion[] = [
     labelHeight: 5,
     color: '#6fc3b8',
     icon: '🏝️',
+    unlock: 'bridge',
+  },
+  {
+    // Site probe (Phase 3): L1 ([-12, 31]) failed — its road would run through the
+    // cottage at (-17, 6), whose collision circle (r=2.115) covers the road centreline
+    // (0.50 away). L2 fallback: north-west, 7 clear of the village's north edge, clear
+    // of the pond and the gazebo; the road enters from the south. The village footprint
+    // does not cover this spot (z −37..−27 vs the village's −20..20).
+    id: 'look',
+    blurb: 'Đảo Look với ngọn hải đăng, lá cờ và cây cầu ván.',
+    name: 'Đảo Look',
+    subtitle: 'THẾ GIỚI 13',
+    world: 13,
+    center: [-12, -32],
+    size: [12, 10],
+    labelHeight: 5,
+    color: '#e8c25a',
+    icon: '🗼',
     unlock: 'bridge',
   },
 ];

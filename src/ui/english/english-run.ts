@@ -13,7 +13,7 @@
 import './english-widgets.css';
 import { createItemPlanner, type PlannedRound } from '../../english/engine/item-planner';
 import type { EnglishBook } from '../../english/english-books';
-import type { EnglishItem, EnglishPack } from '../../english/english-types';
+import type { EnglishItem, EnglishPack, EnglishUnit } from '../../english/english-types';
 import { fetchEnglishPack } from '../../english/pack/pack-client';
 import { openPackStore } from '../../english/pack/pack-storage';
 import type { LevelLearning } from '../../levels/shared/level-types';
@@ -52,6 +52,19 @@ export interface EnglishRunResult {
 }
 
 export const ENGLISH_ROUNDS = 8;
+
+/**
+ * R157: a book with no content yet (a placeholder) fails inside `generateItem`
+ * — no word pool / sentence bank to draw from. That is not a bug: the run
+ * simply has nothing to play, so the guard resolves the empty result and the
+ * scene shows the empty done card, silently. Any other failure is a real
+ * error and is logged so it stays visible in the log.
+ */
+function isEmptyBookError(error: unknown, unit: EnglishUnit): boolean {
+  return (
+    error instanceof Error && error.message.startsWith('generateItem:') && unit.words.length === 0
+  );
+}
 
 /** Live run state for the test hook (`window.__game.island`). */
 export interface EnglishRunLive {
@@ -138,6 +151,10 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   let completedRounds = 0;
   let last: PlannedRound | null = null;
   let aborted = false;
+  // R157: a round that throws (empty book, broken content) must not reject
+  // the run — the child would see a hung screen. Resolve the empty result
+  // instead; the scene shows the done card with the empty line.
+  let failed = false;
   const onAbort = () => {
     aborted = true;
     shell.resolveNext();
@@ -147,27 +164,33 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
 
   for (let round = 0; round < ENGLISH_ROUNDS; round++) {
     if (aborted) break;
-    const played = await playEnglishRound({
-      round,
-      total: ENGLISH_ROUNDS,
-      planner,
-      last,
-      unit,
-      learning,
-      packItems,
-      usedPack,
-      shell,
-      speaker,
-      speech,
-      aborted: () => aborted,
-      setLive: (next) => {
-        live = next;
-      },
-    });
-    last = played.last;
-    if (played.aborted) break;
-    completedRounds += 1;
-    if (played.correct) correctCount += 1;
+    try {
+      const played = await playEnglishRound({
+        round,
+        total: ENGLISH_ROUNDS,
+        planner,
+        last,
+        unit,
+        learning,
+        packItems,
+        usedPack,
+        shell,
+        speaker,
+        speech,
+        aborted: () => aborted,
+        setLive: (next) => {
+          live = next;
+        },
+      });
+      last = played.last;
+      if (played.aborted) break;
+      completedRounds += 1;
+      if (played.correct) correctCount += 1;
+    } catch (error) {
+      if (!isEmptyBookError(error, unit)) console.error('[english-run] round failed', error);
+      failed = true;
+      break;
+    }
   }
 
   if (aborted) {
@@ -186,7 +209,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   }
 
   live = {
-    round: ENGLISH_ROUNDS,
+    round: completedRounds,
     total: ENGLISH_ROUNDS,
     done: true,
     skillId: null,
@@ -197,5 +220,12 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   shell.root.textContent = '';
   port.signal?.removeEventListener('abort', onAbort);
   speaker.dispose();
-  return { completed: true, roundsPlayed: ENGLISH_ROUNDS, correctCount };
+  // A failed run resolves with what was played (0 rounds for an empty book):
+  // the scene shows the done card, the gate stays open, nothing is recorded
+  // as completed.
+  return {
+    completed: !failed && completedRounds === ENGLISH_ROUNDS,
+    roundsPlayed: completedRounds,
+    correctCount,
+  };
 }

@@ -15,6 +15,7 @@ export const tl = defineStrings('levelHost', {
     gateMarket: 'Cổng Chợ Phiên Tí Hon',
     gateNumberfort: 'Cổng Lâu Đài Số',
     gateIsland: 'Cổng Đảo Tiếng Anh',
+    gateLook: 'Cổng Đảo Look',
     enter: 'Vào {gate}',
     lockReasonBridge: 'Đi qua cầu để mở',
     lockReasonField: 'Hoàn thành Cánh Đồng để mở',
@@ -62,6 +63,7 @@ export const tl = defineStrings('levelHost', {
     gateMarket: 'Tiny Market Fair Gate',
     gateNumberfort: 'Number Castle Gate',
     gateIsland: 'English Island Gate',
+    gateLook: 'Look Island Gate',
     enter: 'Enter {gate}',
     lockReasonBridge: 'Cross the bridge to open',
     lockReasonField: 'Finish the Meadow to open',
@@ -111,6 +113,7 @@ const GATE_NAME_KEYS = {
   market: 'gateMarket',
   numberfort: 'gateNumberfort',
   island: 'gateIsland',
+  look: 'gateLook',
 } as const satisfies Record<LevelGate['levelId'], Parameters<typeof tl>[0]>;
 
 /** The gate's display name ("Cổng Thành Phố Con Số"). */
