@@ -138,13 +138,7 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
     // resolves `{completed: false}`; the `.then` below still returns early
     // on `disposed`, so no done card shows.
     const runAbort = new AbortController();
-    void startEnglishRun({
-      book: kit.book,
-      stage: ctx.stage,
-      ui: panel.runRoot,
-      learning: ctx.learning,
-      signal: runAbort.signal,
-    }).then((run) => {
+    const showDone = (run: EnglishRunResult): void => {
       if (disposed) return;
       result = run;
       stars = kit.starsForResult(run);
@@ -157,7 +151,23 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
       panel.runRoot.replaceChildren();
       kit.showCelebration(panel.runRoot, strings, run, stars, exit, bonus, stageLine);
       frame();
-    });
+    };
+    void startEnglishRun({
+      book: kit.book,
+      stage: ctx.stage,
+      ui: panel.runRoot,
+      learning: ctx.learning,
+      signal: runAbort.signal,
+    })
+      .then(showDone)
+      .catch((error: unknown) => {
+        // R157 backstop: `startEnglishRun` guards the rounds themselves, but
+        // a setup failure (planner, shell) would otherwise reject unhandled
+        // and hang the level — show the empty done card instead and keep the
+        // error in the log.
+        console.error('[english-level-scene] run failed', error);
+        showDone({ completed: false, roundsPlayed: 0, correctCount: 0 });
+      });
 
     let frames = 0;
     let maxCalls = 0;
