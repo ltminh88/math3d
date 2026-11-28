@@ -141,6 +141,40 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
+  /* R145: the link-lines SVG positions itself against the columns. */
+  position: relative;
+}
+
+/* R145: drag-to-connect lines overlay the pair columns. Lines run in the gap
+   between the columns, never over a button's face; the overlay never takes
+   the pointer, so taps still land on the buttons underneath. */
+.english-pair-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.english-pair-links line {
+  stroke: #4c9a4c;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.english-pair-links line.drag {
+  stroke: var(--gold-deep);
+}
+
+.english-pair-links line.flash {
+  stroke: #c05050;
+}
+
+/* R145: a drag starts on a word cell, so the browser must not steal the
+   pointer for scrolling there; the picture column scrolls normally. */
+.english-pair-word {
+  touch-action: none;
 }
 
 .english-pair-column {
