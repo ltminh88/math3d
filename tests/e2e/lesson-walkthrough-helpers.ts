@@ -161,7 +161,20 @@ async function solveSkillItem(page: Page, touch: boolean): Promise<void> {
         );
       await press(page, row.locator('.kit-order__done'), touch);
     } else if (step.kind === 'match') {
-      throw new Error('match steps are not played by this solver');
+      // Match steps (3A's add-sub-match, a B2 skill): tap each left tile,
+      // then its paired right tile (the hook's `pairs` map left index to
+      // right index), then "Xong" — the same pattern as the solver in
+      // lesson-practice.spec.ts. A mix lesson reviewing B2 (e.g. B8) can plan
+      // this skill, so the walkthrough solver must play it like a child.
+      const left = (label: string) =>
+        row.locator('.kit-match__column').first().getByRole('button', { name: label, exact: true });
+      const right = (label: string) =>
+        row.locator('.kit-match__column').nth(1).getByRole('button', { name: label, exact: true });
+      for (let li = 0; li < step.left.length; li++) {
+        await press(page, left(step.left[li] as string), touch);
+        await press(page, right(step.right[step.pairs[li] as number] as string), touch);
+      }
+      await press(page, row.locator('.kit-match__done'), touch);
     } else {
       for (const id of step.ids) await press(page, row.locator(`[data-choice="${id}"]`), touch);
       await press(page, row.locator('.kit-multi__done'), touch);
