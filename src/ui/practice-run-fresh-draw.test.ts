@@ -29,13 +29,15 @@ function drawRun(
 
 describe('skillPlan fresh draw (Phase 3)', () => {
   it('a 6-item run of mul-tens-mental T1 has 6 distinct items', () => {
-    // Seed 1 is the control: plain itemForSkill draws only 3 distinct in 6.
-    const plainRng = mulberry32(1);
+    // Seed 10 is the control: plain itemForSkill draws only 4 distinct in 6.
+    // (Seed 1 used to draw 3 distinct, but Phase 7 widened the
+    // mul-tens-mental T1 pool on main, so seed 1 no longer repeats.)
+    const plainRng = mulberry32(10);
     const plain = Array.from({ length: 6 }, () =>
       itemSignature(itemForSkill('mul-tens-mental', plainRng, 1)),
     );
-    expect(new Set(plain).size).toBe(3);
-    const fresh = drawRun('mul-tens-mental', 6, mulberry32(1));
+    expect(new Set(plain).size).toBe(4);
+    const fresh = drawRun('mul-tens-mental', 6, mulberry32(10));
     expect(new Set(fresh).size).toBe(6);
   });
 
@@ -49,9 +51,7 @@ describe('skillPlan fresh draw (Phase 3)', () => {
   });
 
   it('a pre-filled seen list is avoided on the next run', () => {
-    // mul-tens-mental T1 has only 6 distinct items on main (Phase 7 widens
-    // it after this lands), so a replay of it cannot avoid repeats — use
-    // add-sub-1000, whose pool is large: the second run on a fresh stream
+    // Use add-sub-1000, whose pool is large: the second run on a fresh stream
     // (the lesson seed moves with attempts, so a replay never replays the
     // same rng sequence) must share no item with the first.
     const first = drawRun('add-sub-1000', 6, mulberry32(2));
