@@ -7,6 +7,8 @@ import { DATA_SKILLS } from '../../data/data-item-for-skill';
 import type { FactStat } from '../../learning/learning-types';
 import { mulberry32 } from '../../learning/seeded-rng';
 import { MONEY_SKILLS } from '../../money/money-item-for-skill';
+import { itemFingerprint } from '../../practice/item-fingerprint';
+import { itemForSkill } from '../../practice/item-for-skill';
 import { TIME_SKILLS } from '../../time/time-item-for-skill';
 import type { LevelDefinition, LevelLearning } from '../shared/level-types';
 import {
@@ -100,5 +102,40 @@ describe('market stage plan', () => {
     expect(first?.factKey).toBe('sk:clock-read-hour-half');
     const hard = run.rounds.find((r) => r.skillId === 'clock-read-5min');
     expect(hard?.tier).toBe(3);
+  });
+
+  it('fresh save: stage 1 items are bit-identical to plain itemForSkill draws', () => {
+    const run = planMarketRun(learning({}), definition, 1);
+    const rng = mulberry32(33);
+    for (const round of run.rounds) {
+      expect(itemFingerprint(round.item)).toBe(
+        itemFingerprint(itemForSkill(round.skillId, rng, round.tier)),
+      );
+    }
+  });
+
+  it('stage 2: a skill drawn twice in a run draws different items', () => {
+    const stats: Record<string, FactStat> = {
+      'sk:months-days-count': stat(2),
+      'sk:calendar-weekday': stat(1),
+      'sk:calendar-days-between': stat(1),
+    };
+    const run = planMarketRun(learning(stats), definition, 2);
+    const fps = run.rounds.map((r) => itemFingerprint(r.item));
+    expect(new Set(fps).size).toBe(fps.length);
+  });
+
+  it('a skill whose seen holds the plain item draws a different item', () => {
+    const plain = planMarketRun(learning({}), definition, 1);
+    const first = plain.rounds[0];
+    if (!first) throw new Error('expected a market round');
+    const stats: Record<string, FactStat> = {
+      [first.factKey]: { ...stat(1), seen: [itemFingerprint(first.item)] },
+    };
+    const fresh = planMarketRun(learning(stats), definition, 1);
+    expect(fresh.rounds[0]?.skillId).toBe(first.skillId);
+    const freshFirst = fresh.rounds[0];
+    if (!freshFirst) throw new Error('expected a market round');
+    expect(itemFingerprint(freshFirst.item)).not.toBe(itemFingerprint(first.item));
   });
 });

@@ -6,7 +6,8 @@ import { type FactKey, skillKey } from '../../learning/fact-key';
 import type { FactStat } from '../../learning/learning-types';
 import type { Rng } from '../../learning/seeded-rng';
 import { type SkillTier, skillTierOf } from '../../learning/skill-tiers';
-import { itemForSkill } from '../../practice/item-for-skill';
+import { drawFreshItem } from '../../practice/fresh-item-draw';
+import { itemFingerprint } from '../../practice/item-fingerprint';
 import type { PracticeItem } from '../../practice/practice-scene';
 
 export const MASTERED_BOX = 3;
@@ -58,7 +59,29 @@ export function planReasoningRound(input: PlanReasoningInput): ReasoningRoundPla
   const skillId = chooseReasoningSkill(stats, skills);
   const factKey = skillKey(skillId);
   const tier = skillTierOf(stats[factKey]);
-  return { skillId, tier, factKey, item: itemForSkill(skillId, rng, tier) };
+  return { skillId, tier, factKey, item: levelSkillItem(skillId, rng, tier, stats) };
+}
+
+/**
+ * One skill item for a level round, drawn fresh (anti-repeat Phase 4): the
+ * candidate avoids the skill's `seen` list plus the fingerprints already
+ * drawn in this stage (`shown`, oldest first), and the drawn item's
+ * fingerprint is recorded into `shown` so a later draw of the same skill in
+ * the same stage draws a different item. The caller owns one `shown` set per
+ * stage plan (fingerprints carry their skill id, so one flat set serves every
+ * skill in the stage). With empty `seen` and an empty `shown` this is
+ * bit-identical to `itemForSkill` (same item, same next rng value).
+ */
+export function levelSkillItem(
+  id: string,
+  rng: Rng,
+  tier: SkillTier,
+  stats: Stats,
+  shown: Set<number> = new Set(),
+): PracticeItem {
+  const item = drawFreshItem(id, rng, tier, [...(stats[skillKey(id)]?.seen ?? []), ...shown]);
+  shown.add(itemFingerprint(item));
+  return item;
 }
 
 /** Facts of the standard rounds: the last one gives way to the reasoning round. */

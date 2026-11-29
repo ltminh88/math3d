@@ -12,10 +12,9 @@ import { type FactKey, skillKey } from '../../learning/fact-key';
 import type { FactStat } from '../../learning/learning-types';
 import { skillTierOf } from '../../learning/skill-tiers';
 import { MONEY_SKILLS } from '../../money/money-item-for-skill';
-import { itemForSkill } from '../../practice/item-for-skill';
 import { TIME_SKILLS } from '../../time/time-item-for-skill';
 import type { LevelDefinition, LevelLearning } from '../shared/level-types';
-import type { ReasoningRoundPlan } from '../shared/reasoning-round-slot';
+import { levelSkillItem, type ReasoningRoundPlan } from '../shared/reasoning-round-slot';
 
 /** Rounds per market run (a lesson run is six items, as in "Ôn theo bài"). */
 export const MARKET_ROUNDS = 6;
@@ -127,9 +126,17 @@ export function planMarketRun(
   const { rng } = learning;
   const rounds = Math.min(definition.rounds, MARKET_ROUNDS);
   const ids = planMarketStageSkills(stats, rounds, stage);
+  // One flat shown set for the stage: a skill drawn twice in a run (small
+  // pools round-robin) draws a different item the second time.
+  const shown = new Set<number>();
   const plans: ReasoningRoundPlan[] = ids.map((skillId) => {
     const tier = skillTierOf(stats[skillKey(skillId)]);
-    return { skillId, tier, factKey: skillKey(skillId), item: itemForSkill(skillId, rng, tier) };
+    return {
+      skillId,
+      tier,
+      factKey: skillKey(skillId),
+      item: levelSkillItem(skillId, rng, tier, stats, shown),
+    };
   });
   return { rounds: plans, total: plans.length };
 }
