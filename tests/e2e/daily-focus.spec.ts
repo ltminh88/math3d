@@ -4,7 +4,7 @@
 // as daily-practice.spec.ts (plus the order step, which the length skills use).
 import { type Locator, type Page, type TestInfo, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
-import { solveSetClock } from './lesson-walkthrough-helpers';
+import { solveMatchStep, solveSetClock } from './lesson-walkthrough-helpers';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
@@ -149,7 +149,7 @@ async function solveSkillItem(page: Page, touch: boolean): Promise<void> {
           touch,
         );
       await press(page, row.locator('.kit-order__done'), touch);
-    } else if (step.kind === 'match') throw new Error('match steps are not played by this solver');
+    } else if (step.kind === 'match') await solveMatchStep(page, row, step, touch);
     else {
       for (const id of step.ids) await press(page, row.locator(`[data-choice="${id}"]`), touch);
       await press(page, row.locator('.kit-multi__done'), touch);
