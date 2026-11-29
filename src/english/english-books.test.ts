@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { unitForStage } from './content/units';
 import { ENGLISH_BOOKS, type EnglishBook, englishBookHasWords } from './english-books';
 import { ENGLISH_SKILL_IDS } from './english-skill-entries';
+import type { EnglishWord } from './english-types';
 import { LOOK_SKILL_IDS } from './look-skill-ids';
 
 describe('ENGLISH_BOOKS.cec', () => {
@@ -24,7 +25,7 @@ describe('ENGLISH_BOOKS.cec', () => {
 });
 
 describe('ENGLISH_BOOKS.look', () => {
-  it('pins 29 ids in order, 8 stages, pack key look, one seed unit', () => {
+  it('pins 29 ids in order, 8 stages, pack key look, real units', () => {
     const look = ENGLISH_BOOKS.look;
     expect(look.id).toBe('look');
     expect(look.levelId).toBe('look');
@@ -59,29 +60,37 @@ describe('ENGLISH_BOOKS.look', () => {
       'U11–12',
       'Review',
     ]);
-    const seed = look.unitForStage(1);
-    expect(seed.id).toBe('look-starter');
-    expect(seed.stage).toBe(1);
-    expect(seed.skillIds).toEqual([
+    const starter = look.unitForStage(1);
+    expect(starter.id).toBe('look-unit-1');
+    expect(starter.stage).toBe(1);
+    expect(starter.skillIds).toEqual([
       'en-look-starter-numbers',
       'en-look-starter-colors',
       'en-look-starter-greetings',
     ]);
-    expect(seed.words).toEqual([]);
-    expect(() => look.unitForStage(2)).toThrow('no unit for stage 2');
+    expect(starter.words.length).toBeGreaterThan(20);
+    expect(look.unitForStage(8).skillIds).toBe(LOOK_SKILL_IDS);
+    expect(() => look.unitForStage(0)).toThrow('no unit for stage 0');
+    expect(() => look.unitForStage(9)).toThrow('no unit for stage 9');
   });
 });
 
 describe('englishBookHasWords', () => {
-  it('is false for the empty Look placeholder, true for CEC', () => {
-    expect(englishBookHasWords(ENGLISH_BOOKS.look)).toBe(false);
+  it('is true for the filled Look book and for CEC', () => {
+    // Phase 4 fills the Look book, so the gate opens by itself (R163);
+    // #111's placeholder-era expectation (false for Look) is gone.
+    expect(englishBookHasWords(ENGLISH_BOOKS.look)).toBe(true);
     expect(englishBookHasWords(ENGLISH_BOOKS.cec)).toBe(true);
   });
 
   it('is false when every stage is wordless', () => {
+    const wordless = {
+      ...ENGLISH_BOOKS.look.unitForStage(1),
+      words: Object.freeze([] as readonly EnglishWord[]),
+    };
     const book: EnglishBook = {
       ...ENGLISH_BOOKS.look,
-      unitForStage: () => ENGLISH_BOOKS.look.unitForStage(1),
+      unitForStage: () => wordless,
     };
     expect(englishBookHasWords(book)).toBe(false);
   });
