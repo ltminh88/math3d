@@ -92,7 +92,7 @@ export function createGridView(mat: MaterialCache, reducedMotion: boolean): Grid
       const focused = focus?.row === row && focus.col === col;
       const planted = isPlanted(grid, row, col);
       // Priority: focused > planted > hint > row-highlight. The hint colours every
-      // still-empty mound bright yellow and breathes its scale 1 → 1.1; with reduced
+      // still-empty mound soft sky blue and breathes its scale 1 → 1.1; with reduced
       // motion the colour stays but the scale never moves (R151).
       const hinted = plantHint && !planted;
       const soil = planted
