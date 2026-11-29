@@ -47,6 +47,25 @@ describe('drawFreshItem', () => {
     expect(got).toEqual(second);
   });
 
+  it('a duplicate fingerprint in seen counts as newest, not oldest', () => {
+    // Phase 3: the merged seen+shown list can hold the same fingerprint twice
+    // (a pool-exhaustion fallback drawn earlier this run also sits in `seen`).
+    // De-duplicated keeping the last occurrence, `second` is newest here, so
+    // the fallback must pick `first` — otherwise the same item comes back
+    // twice in one run.
+    const rng = mulberry32(7);
+    const first = itemForSkill(SKILL, rng, 1);
+    const second = itemForSkill(SKILL, rng, 1);
+    const got = drawFreshItem(
+      SKILL,
+      mulberry32(7),
+      1,
+      [itemFingerprint(second), itemFingerprint(first), itemFingerprint(second)],
+      2,
+    );
+    expect(got).toEqual(first);
+  });
+
   it('with a pool of one returns it after maxTries, never throwing', () => {
     const seen = [itemFingerprint(itemForSkill(STEP_KIT_FIXTURE_ID, mulberry32(1), 1))];
     const got = drawFreshItem(STEP_KIT_FIXTURE_ID, mulberry32(1), 1, seen, 8);

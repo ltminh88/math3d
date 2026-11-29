@@ -18,12 +18,12 @@ import { createQuizAnswerBatch, type QuizAnswerBatch } from '../quiz/quiz-answer
 import type { GameStore } from '../store/game-store-api';
 import { newId } from '../store/new-id';
 import { mountQuizItem, quizItemHtml } from './daily-quiz-item';
-import { mountSkillItem, skillItemHtml, skillPlan } from './daily-skill-item';
 import { closeDialog, openDialog } from './dialog';
 import { type DialogKind, gameState } from './game-state';
 import { refreshHud } from './hud';
 import { byId } from './icons';
 import { isEnglishKeyRenderable, renderEnglishItemStep } from './practice-run-english-step';
+import { renderSkillItemStep } from './practice-run-skill-step';
 import { commitDailyAnswers } from './progress-sync';
 
 export interface PracticeRunState {
@@ -35,6 +35,9 @@ export interface PracticeRunState {
   correctCount: number;
   committed: boolean;
   readonly rng: Rng;
+  /** Fingerprints shown this run (anti-repeat Phase 3): the fresh draw avoids
+   * them, and the recorder stores them into each skill's `seen` (Phase 2). */
+  readonly shown: number[];
   readonly signal: AbortController;
   current: { destroy(): void; missed(): QuestionOutcome | null } | null;
   readonly kind: DialogKind;
@@ -110,6 +113,7 @@ export function startPracticeRun(opts: StartPracticeRunOptions): PracticeRunStat
     correctCount: 0,
     committed: false,
     rng: mulberry32(opts.seed ^ 0x9e3779b9),
+    shown: [],
     signal: new AbortController(),
     current: null,
     kind: opts.kind,
@@ -169,15 +173,11 @@ function renderItem(): void {
       });
       return;
     }
-    const plan = skillPlan(id, store.getSnapshot().factStats[key]?.box ?? 1, run.rng);
-    run.plan = plan;
-    openDialog(title, skillItemHtml(index, keys.length, run.alreadyCounted), run.kind);
-    const skill = mountSkillItem(plan, isLast, run.signal.signal, {
+    renderSkillItemStep(key, id, title, isLast, () => run, {
       onAnswered,
       onNext,
       onLeave: () => void leaveRun(),
     });
-    run.current = { destroy: () => skill.destroy(), missed: () => null };
     return;
   }
   const question = buildDailyQuestion(key, store.getSnapshot().factStats[key], run.rng);

@@ -23,6 +23,7 @@ import {
 import {
   lessonSeedFor,
   simulateDailyDays,
+  simulateDailyReplay,
   simulateLessonRuns,
   simulateLevelRounds,
   syntheticDailyStats,
@@ -229,6 +230,30 @@ describe('repeat meter guard', () => {
     expect(countSkill('meas-len-convert-far', 2, POOL_OPTS).distinct).toBeGreaterThanOrEqual(42);
     expect(countSkill('meas-len-convert-far', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(42);
     expect(countSkill('meas-ruler-read', 1, POOL_OPTS).distinct).toBeGreaterThanOrEqual(60);
+  });
+  it('phase 03: fresh draw — 0 in-run repeats for every lesson (10 replays)', () => {
+    // The T1 target: a run never repeats an item inside itself. Before the
+    // Phase 3 dedupe fix in drawFreshItem this was 35 (pool-exhaustion
+    // fallbacks in B16/B17/B23/B32/B36/B47/B56 returning an item already
+    // shown this run); the merged seen list is now de-duplicated newest-last.
+    for (const lesson of ALL_LESSONS) {
+      const runs = simulateLessonRuns(lesson.n, LESSON_REPLAYS, { freshDraw: true });
+      expect(
+        sum(runs, (r) => r.inRunRepeats),
+        `B${lesson.n} in-run repeats`,
+      ).toBe(0);
+    }
+  });
+
+  it('phase 03: fresh draw — replaying daily on the same day is a new set', () => {
+    const stats = syntheticDailyStats(
+      SKILL_CATALOG.filter((s) => s.family !== 'english').map((s) => s.id),
+      START_DAY,
+    );
+    const [first, second] = simulateDailyReplay(stats, { startDay: START_DAY });
+    expect(first?.items.length).toBeGreaterThan(0);
+    expect(second?.inRunRepeats).toBe(0);
+    expect(second?.seenInPreviousRuns).toBe(0);
   });
 });
 

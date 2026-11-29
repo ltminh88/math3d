@@ -10,7 +10,8 @@ import { ReasoningRoundFlow } from '../levels/shared/reasoning-round-flow';
 import type { ReasoningRoundPlan } from '../levels/shared/reasoning-round-slot';
 import { trr } from '../levels/shared/reasoning-round-strings';
 import { renderPromptFor } from '../practice/family-prompt-registry';
-import { familyOfSkill, itemForSkill } from '../practice/item-for-skill';
+import { drawFreshItem } from '../practice/fresh-item-draw';
+import { familyOfSkill } from '../practice/item-for-skill';
 import { explainWrongAnswer } from '../practice/wrong-answer-explanation';
 import { twa } from '../practice/wrong-answer-strings';
 import { renderScene } from './dialog-scenes/dialog-scene-registry';
@@ -33,14 +34,25 @@ export interface DailySkillCallbacks {
   onLeave(): void;
 }
 
-/** The step-kit's plan for one learned skill: its tier comes from the Leitner box. */
-export function skillPlan(skillId: string, box: number, rng: Rng): ReasoningRoundPlan {
+/**
+ * The step-kit's plan for one learned skill: its tier comes from the Leitner box.
+ * Draws fresh (anti-repeat Phase 3): the candidate avoids the skill's `seen`
+ * list plus the fingerprints already shown this run, merged oldest-first
+ * (drawFreshItem takes one merged array — it has no shownThisRun parameter).
+ */
+export function skillPlan(
+  skillId: string,
+  box: number,
+  rng: Rng,
+  seen: readonly number[] = [],
+  shownThisRun: readonly number[] = [],
+): ReasoningRoundPlan {
   const tier = skillTierOf({ box });
   return {
     skillId,
     tier,
     factKey: skillKey(skillId),
-    item: itemForSkill(skillId, rng, tier),
+    item: drawFreshItem(skillId, rng, tier, [...seen, ...shownThisRun]),
   };
 }
 
