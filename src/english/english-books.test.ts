@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { unitForStage } from './content/units';
 import { ENGLISH_BOOKS, type EnglishBook, englishBookHasWords } from './english-books';
 import { ENGLISH_SKILL_IDS } from './english-skill-entries';
+import type { EnglishWord } from './english-types';
 import { LOOK_SKILL_IDS } from './look-skill-ids';
 
 describe('ENGLISH_BOOKS.cec', () => {
@@ -85,7 +86,7 @@ describe('englishBookHasWords', () => {
   it('is false when every stage is wordless', () => {
     const wordless = {
       ...ENGLISH_BOOKS.look.unitForStage(1),
-      words: Object.freeze([] as readonly string[]),
+      words: Object.freeze([] as readonly EnglishWord[]),
     };
     const book: EnglishBook = {
       ...ENGLISH_BOOKS.look,
