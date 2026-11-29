@@ -6,9 +6,10 @@ import { type FactKey, skillKey } from '../../learning/fact-key';
 import type { FactStat } from '../../learning/learning-types';
 import { type Rng, shuffle } from '../../learning/seeded-rng';
 import { skillTierOf } from '../../learning/skill-tiers';
-import { familyOfSkill, itemForSkill } from '../../practice/item-for-skill';
+import { familyOfSkill } from '../../practice/item-for-skill';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { ReasoningItem, ReasoningStep } from '../../reasoning/reasoning-types';
+import { levelSkillItem } from '../shared/reasoning-round-slot';
 
 export type CaveFormat =
   | 'word'
@@ -147,14 +148,13 @@ export function planCaveSkills(
   return arrangeNoRepeat(sorted);
 }
 
-function itemFor(id: string, rng: Rng, stats: Stats): ReasoningItem {
-  return itemForSkill(id, rng, skillTierOf(stats[`sk:${id}`]));
-}
-
 /** Generates each chamber's item at the tier of its skill's Leitner box. */
 export function buildCaveChambers(ids: readonly string[], stats: Stats, rng: Rng): CaveChamber[] {
+  // One flat shown set for the run: a skill drawn twice (a stage re-plays a
+  // chamber's skill) draws a different item the second time.
+  const shown = new Set<number>();
   return ids.map((skillId) => {
-    const item = itemFor(skillId, rng, stats);
+    const item = levelSkillItem(skillId, rng, skillTierOf(stats[`sk:${skillId}`]), stats, shown);
     return {
       skillId,
       format: caveFormatOf(skillId),

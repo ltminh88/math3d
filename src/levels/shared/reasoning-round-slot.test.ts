@@ -3,8 +3,11 @@ import { mulKey, skillKey } from '../../learning/fact-key';
 import type { FactStat } from '../../learning/learning-types';
 import { newFactStat } from '../../learning/leitner-box';
 import { mulberry32 } from '../../learning/seeded-rng';
+import { itemFingerprint } from '../../practice/item-fingerprint';
+import { itemForSkill } from '../../practice/item-for-skill';
 import {
   chooseReasoningSkill,
+  levelSkillItem,
   planReasoningRound,
   reasoningSlot,
   standardFacts,
@@ -67,5 +70,64 @@ describe('planReasoningRound', () => {
     expect(
       planReasoningRound({ stats: both, facts: FACTS, skills: SKILLS, rng: mulberry32(1) })?.tier,
     ).toBe(3);
+  });
+});
+
+describe('levelSkillItem', () => {
+  const ID = 'wp-times-then-add';
+
+  it('empty seen: bit-identical to itemForSkill (same item, same next rng value)', () => {
+    const plain = itemForSkill(ID, mulberry32(7), 1);
+    expect(itemFingerprint(levelSkillItem(ID, mulberry32(7), 1, {}))).toBe(itemFingerprint(plain));
+    const rngPlain = mulberry32(7);
+    itemForSkill(ID, rngPlain, 1);
+    const rngFresh = mulberry32(7);
+    levelSkillItem(ID, rngFresh, 1, {});
+    expect(rngFresh()).toBe(rngPlain());
+  });
+
+  it('seen = the first candidate: draws a different item', () => {
+    const first = itemForSkill(ID, mulberry32(7), 1);
+    const stats = {
+      [skillKey(ID)]: { ...newFactStat(), seen: [itemFingerprint(first)] },
+    };
+    const second = levelSkillItem(ID, mulberry32(7), 1, stats);
+    expect(itemFingerprint(second)).not.toBe(itemFingerprint(first));
+  });
+
+  it('one shown set per stage: the same skill twice draws different items', () => {
+    const shown = new Set<number>();
+    const rng = mulberry32(7);
+    const a = levelSkillItem(ID, rng, 1, {}, shown);
+    const b = levelSkillItem(ID, rng, 1, {}, shown);
+    expect(itemFingerprint(a)).not.toBe(itemFingerprint(b));
+    expect(shown.size).toBe(2);
+    expect(shown.has(itemFingerprint(a))).toBe(true);
+    expect(shown.has(itemFingerprint(b))).toBe(true);
+  });
+
+  it('planReasoningRound avoids the seen item', () => {
+    const stats = { ...mastered(3), [skillKey('wp-times-then-add')]: stat(5, 1) };
+    const plain = planReasoningRound({ stats, facts: FACTS, skills: SKILLS, rng: mulberry32(2) });
+    expect(plain?.skillId).toBe('pattern-skip-count');
+    if (!plain) throw new Error('expected a reasoning round');
+    const seenStats = {
+      ...stats,
+      [skillKey('pattern-skip-count')]: {
+        ...newFactStat(),
+        box: 1,
+        attempts: 0,
+        seen: [itemFingerprint(plain.item)],
+      },
+    };
+    const fresh = planReasoningRound({
+      stats: seenStats,
+      facts: FACTS,
+      skills: SKILLS,
+      rng: mulberry32(2),
+    });
+    expect(fresh?.skillId).toBe('pattern-skip-count');
+    if (!fresh) throw new Error('expected a reasoning round');
+    expect(itemFingerprint(fresh.item)).not.toBe(itemFingerprint(plain.item));
   });
 });

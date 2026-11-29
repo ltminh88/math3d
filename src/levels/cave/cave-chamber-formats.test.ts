@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import type { FactStat } from '../../learning/learning-types';
 import { mulberry32 } from '../../learning/seeded-rng';
+import { skillTierOf } from '../../learning/skill-tiers';
+import { itemFingerprint } from '../../practice/item-fingerprint';
+import { itemForSkill } from '../../practice/item-for-skill';
 import {
   arrangeNoRepeat,
   buildCaveChambers,
@@ -78,5 +81,28 @@ describe('cave chamber formats', () => {
     expect(tf?.item.tier).toBe(3);
     expect(chambers.find((c) => c.skillId === 'geo-radius-diameter')?.family).toBe('geometry');
     expect(chambers.find((c) => c.skillId === 'meas-area-rect')?.family).toBe('measurement');
+  });
+
+  it('fresh save: chambers are bit-identical to plain itemForSkill draws', () => {
+    const chambers = buildCaveChambers(CAVE_SKILLS, {}, mulberry32(9));
+    const rng = mulberry32(9);
+    for (const c of chambers) {
+      expect(itemFingerprint(c.item)).toBe(
+        itemFingerprint(itemForSkill(c.skillId, rng, skillTierOf(undefined))),
+      );
+    }
+  });
+
+  it('a skill whose seen holds the plain item draws a different item', () => {
+    const plain = buildCaveChambers(['wp-times-then-add'], {}, mulberry32(9));
+    const first = plain[0];
+    if (!first) throw new Error('expected a cave chamber');
+    const stats = {
+      'sk:wp-times-then-add': { ...stat(1), seen: [itemFingerprint(first.item)] },
+    };
+    const fresh = buildCaveChambers(['wp-times-then-add'], stats, mulberry32(9));
+    const freshFirst = fresh[0];
+    if (!freshFirst) throw new Error('expected a cave chamber');
+    expect(itemFingerprint(freshFirst.item)).not.toBe(itemFingerprint(first.item));
   });
 });
