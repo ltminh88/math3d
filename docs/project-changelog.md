@@ -1,6 +1,6 @@
 # Project changelog
 
-## 2026-11-29 — Anti-repeat wave: after-report (Phase 9, PR #TBD)
+## 2026-11-29 — Anti-repeat wave: after-report (Phase 9, PR #115)
 
 Plan: `plans/261127-1620-question-variety-anti-repeat/` (phases 01–09).
 After-report: `plans/261127-1620-question-variety-anti-repeat/reports/repeat-after.md`
