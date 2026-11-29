@@ -82,6 +82,52 @@ progression modeled in the lesson sim (one box-up per correct answer),
 then decide whether the planner itself needs a rotation rule for equal-box
 keys. No content phase is opened for this.
 
+## T4 re-measure with box advancement (R172, 2026-11-30)
+
+Done on main `dc1f667` (+ this branch's sim change), same meter, 10
+replays, fresh draw ON, every played key answered correctly so its box
+moves up one (cap 5, mirroring `applyAttempt` for a clean first-try
+correct). Numbers in `repeat-after-box-advance.json`.
+
+| Lesson | Without box advance | With box advance |
+|---|---|---|
+| B4 Bảng nhân 2, 5 và bảng chia 2, 5 | 76.7% (46/60) | 55.0% (33/60) |
+| B5 Bảng nhân 3, bảng chia 3 | 71.7% | 65.0% |
+| B6 Bảng nhân 4, bảng chia 4 | 70.0% | 61.7% |
+| B9 / B10 / B11 / B12 (bảng 6 / 7 / 8 / 9) | 71.7% | 61.7–65.0% |
+| B15 Luyện tập chung | 51.7% | 26.7% |
+| B41 Ôn tập nhân, chia phạm vi 100, 1 000 | 61.7% | 16.7% |
+| B8 Luyện tập chung | 31.7% | 6.7% |
+| B68 Tiền Việt Nam | 20.0% | 5.0% |
+| B14 Một phần mấy, B17 Hình tròn, B32 Mi-li-lít, B44 Ôn tập chung, B47 Số La Mã, B56 Nhân 4 chữ số, B69 Luyện tập chung, B78 Ôn tập | 3.3–30.0% | 0.0% |
+| B16 Điểm ở giữa, trung điểm | 28.3% | 30.0% (tệ hơn) |
+| B52 Diện tích hình chữ nhật, hình vuông | 3.3% | 20.0% (tệ hơn) |
+
+Lessons above 2%: **21 → 13**. The 13 still above: B4, B5, B6, B8, B9,
+B10, B11, B12, B15, B16, B41, B52, B68.
+
+Why box advancement alone does not fix the table lessons: B4 has 35
+table facts + 1 skill, and a run takes the 6 weakest-box keys
+(`planLessonRun` sorts by box ascending, first 6). After a correct
+answer the 6 just played move up one box — but they are still the
+weakest group, so the next run takes 5 of them back plus the one box-1
+key left. B4's top repeaters with box advance prove it: `div:18/2`,
+`div:8/2`, `mul:3x5` still x4 each in 10 runs. The sim is the optimistic
+case (every answer correct); a real child who misses some rotates even
+slower, because a wrong answer drops the fact back to the weakest box.
+
+Proposal (for reviewer approval; planner NOT changed yet): add a
+least-recently-seen tie-break inside each box level in `planLessonRun`
+(sort by box, then `lastSeenAt` ascending) — the same rule mix runs
+already use in `spreadMixWeakestFirst`. The run would then take the 6
+freshest facts instead of the 6 just played; B4's 35 facts cycle in
+~6 runs, just outside the K=5 window, so its seen % should fall toward
+single digits. Verifying it needs the sim to stamp `lastSeenAt` per run
+(`advanceAttemptsCorrect` currently moves boxes only). B16/B52 — where
+box advance made things worse — must be re-measured with the tie-break
+too: their pools are small, so the tie-break may concentrate picks
+further instead of spreading them.
+
 Two lessons moved the other way: B16 15→17 and B17 15→18 seen in previous
 5. Both drill small-pool geometry skills (`geo-midpoint`,
 `geo-midpoint-length`, `geo-radius-diameter`); when the pool is exhausted

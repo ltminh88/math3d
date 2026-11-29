@@ -286,6 +286,28 @@ describe('repeat meter guard', () => {
     expect(second?.inRunRepeats).toBe(0);
     expect(second?.seenInPreviousRuns).toBe(0);
   });
+
+  it('t4 re-measure (R172): box advancement alone does not fix the table lessons', () => {
+    // The lesson sim models one correct answer per played key (box +1, cap 5,
+    // mirroring applyAttempt for a clean first-try correct). Measured
+    // 2026-11-30, 10 replays, fresh draw ON; numbers live in
+    // reports/repeat-after-box-advance.json. Box advancement rotates the
+    // planner, but B4 stays above half: the run takes the 6 weakest keys and
+    // the 6 just played are still the weakest group, so it re-picks them.
+    // Lessons with a generator-backed pool go to zero instead.
+    const pct = (lesson: number, boxAdvance: boolean): number => {
+      const runs = simulateLessonRuns(lesson, 10, { freshDraw: true, boxAdvance });
+      const items = runs.reduce((a, r) => a + r.items.length, 0);
+      const seen = runs.reduce((a, r) => a + r.seenInPreviousRuns, 0);
+      return items === 0 ? 0 : seen / items;
+    };
+    expect(pct(4, false)).toBeCloseTo(0.767, 3);
+    expect(pct(4, true)).toBeCloseTo(0.55, 3);
+    for (const n of [14, 17, 32, 47, 56, 69, 78]) expect(pct(n, true)).toBe(0);
+    const over2 = [4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 32, 41, 44, 47, 52, 56, 68, 69, 78];
+    expect(over2.filter((n) => pct(n, false) > 0.02)).toHaveLength(21);
+    expect(over2.filter((n) => pct(n, true) > 0.02)).toHaveLength(13);
+  });
 });
 
 describe('repeat baseline report', () => {

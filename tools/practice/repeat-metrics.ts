@@ -6,6 +6,7 @@
 // pulls in `import.meta.glob` through the scene registry).
 import type { FactKey } from '../../src/learning/fact-key';
 import type { FactStat } from '../../src/learning/learning-types';
+import { LEITNER } from '../../src/learning/leitner-box';
 import { mulberry32 } from '../../src/learning/seeded-rng';
 import type { SkillTier } from '../../src/learning/skill-tiers';
 import type { ReasoningItem, ReasoningStep } from '../../src/reasoning/reasoning-types';
@@ -97,5 +98,27 @@ export function advanceAttempts(stats: Record<FactKey, FactStat>, keys: readonly
   for (const k of keys) {
     const s = stats[k];
     if (s) s.attempts += 1;
+  }
+}
+
+/**
+ * Advances a stats copy by one CORRECT attempt per played key (T4 re-measure):
+ * the same as `advanceAttempts`, plus the box moves up one — mirroring
+ * `applyAttempt` for a clean first-try correct answer (ms < advanceMs, no
+ * hint), capped at LEITNER.maxBox. Models a child who answers everything
+ * right, so the planner's weakest-box-first order rotates to new facts
+ * instead of re-picking the same lowest-box ones every replay.
+ */
+export function advanceAttemptsCorrect(
+  stats: Record<FactKey, FactStat>,
+  keys: readonly FactKey[],
+): void {
+  for (const k of keys) {
+    const s = stats[k];
+    if (s) {
+      s.attempts += 1;
+      s.correct += 1;
+      s.box = Math.min(LEITNER.maxBox, s.box + 1);
+    }
   }
 }

@@ -1,5 +1,18 @@
 # Project changelog
 
+## 2026-11-30 — T4 re-measure with box advancement (R172, PR #TBD)
+
+Follow-up of the Phase 9 after-report (T4 FAIL as measured): the lesson sim
+now models one correct answer per played key (box +1, cap 5), and T4 was
+re-measured for the 21 lessons above 2% (10 replays, fresh draw on).
+Lessons above 2%: 21 → 13; 8 lessons go to 0% (B14, B17, B32, B44, B47,
+B56, B69, B78). The ×/÷ table lessons stay high (B4 76.7% → 55.0%,
+B5 71.7% → 65.0%): a run takes the 6 weakest-box keys and the 6 just
+played are still the weakest group, so the next run re-picks them.
+Numbers in `reports/repeat-after-box-advance.json`; proposal (least-
+recently-seen tie-break inside each box level in `planLessonRun`) awaits
+reviewer approval — the planner is NOT changed here.
+
 ## 2026-11-29 — Anti-repeat wave: after-report (Phase 9, PR #115)
 
 Plan: `plans/261127-1620-question-variety-anti-repeat/` (phases 01–09).
