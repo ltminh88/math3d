@@ -126,6 +126,10 @@ export class ReasoningRoundFlow {
       wrongAnswers: [...this.wrongAnswers],
       wrongAttempts: [...this.wrongAttempts],
       bugs: [...this.questionBugs],
+      // Anti-repeat Phase 3: the item as shown — the recorder stores its
+      // fingerprint into the skill's `seen` (Phase 2), so the next run draws
+      // fresh. Recording seen is not an attempt: it touches nothing else.
+      item: this.plan.item,
     };
   }
 }

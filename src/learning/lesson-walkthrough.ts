@@ -15,7 +15,9 @@
 // - `walkLessonsInOrder` plays every lesson directly, in B1→B81 order, to show
 //   which lessons are finishable on their own (the report's 81-row table).
 
-import { dialogRenderable, itemForSkill } from '../practice/item-for-skill';
+import { drawFreshItem } from '../practice/fresh-item-draw';
+import { itemFingerprint } from '../practice/item-fingerprint';
+import { dialogRenderable, type itemForSkill } from '../practice/item-for-skill';
 import { buildDailyQuestion } from '../quiz/daily-question';
 import { isStepAnswerCorrect, playableSteps } from '../reasoning/reasoning-step-answers';
 import type { ClockSetting } from '../time/clock-setter';
@@ -31,6 +33,7 @@ import type { FactStat } from './learning-types';
 import { applyAttempt, newFactStat } from './leitner-box';
 import { planLessonRun, plannableKeys } from './lesson-planner';
 import { lessonStars, nextLesson } from './lesson-progress';
+import { rememberSeen } from './recent-items';
 import { mulberry32 } from './seeded-rng';
 import { skillTierOf } from './skill-tiers';
 
@@ -131,10 +134,16 @@ function checkItem(key: FactKey, stats: Stats, rng: ReturnType<typeof mulberry32
   const box = stats[key]?.box ?? 1;
   let item: ReturnType<typeof itemForSkill>;
   try {
-    item = itemForSkill(id, rng, skillTierOf({ box }));
+    // Draws fresh the way the run does (Phase 3): the candidate avoids the
+    // skill's `seen` list, and the shown item is recorded into it — exactly
+    // what the session recorder does after an answered item — so the next
+    // run in the walk draws fresh too. `seen` survives `applyAttempt`
+    // (it spreads the stat), and it never affects planning or stars.
+    item = drawFreshItem(id, rng, skillTierOf({ box }), stats[key]?.seen ?? []);
   } catch (e) {
     return [`${key}: itemForSkill threw: ${(e as Error).message}`];
   }
+  stats[key] = rememberSeen(stats[key] ?? newFactStat(), itemFingerprint(item));
   if (!dialogRenderable(item))
     failures.push(`${key}: item does not render (scene ${item.scene?.kind} has no renderer)`);
   const steps = playableSteps(item);
