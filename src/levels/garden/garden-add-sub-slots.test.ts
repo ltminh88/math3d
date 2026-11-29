@@ -7,6 +7,8 @@
 import { describe, expect, it } from 'vitest';
 import type { FactStat } from '../../learning/learning-types';
 import { mulberry32 } from '../../learning/seeded-rng';
+import { itemFingerprint } from '../../practice/item-fingerprint';
+import { itemForSkill } from '../../practice/item-for-skill';
 import {
   buildGardenAddSubRound,
   GARDEN_ADD_SUB_SKILLS,
@@ -97,6 +99,18 @@ describe('buildGardenAddSubRound', () => {
     const a = buildGardenAddSubRound({}, mulberry32(9), 1);
     const b = buildGardenAddSubRound({}, mulberry32(9), 1);
     expect(a).toEqual(b);
+  });
+
+  it('avoids the seen item (Phase 9: fresh draw)', () => {
+    // The plain draw for this seed is in `seen`: the fresh draw must skip it.
+    const skillId = 'add-sub-true-false';
+    const plain = itemForSkill(skillId, mulberry32(5), 2);
+    const stats = {
+      'sk:add-sub-true-false': { ...stat(3), seen: [itemFingerprint(plain)] },
+    };
+    const round = buildGardenAddSubRound(stats, mulberry32(5), 2);
+    expect(round.skillId).toBe(skillId);
+    expect(itemFingerprint(round.item)).not.toBe(itemFingerprint(plain));
   });
 });
 

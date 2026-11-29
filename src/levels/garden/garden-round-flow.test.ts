@@ -4,6 +4,8 @@ import { bugChoice } from '../../arithmetic/add-sub-format-generators';
 import { matchAddSub } from '../../arithmetic/add-sub-match-generator';
 import type { FactStat } from '../../learning/learning-types';
 import { mulberry32 } from '../../learning/seeded-rng';
+import { createSessionRecorder, type QuestionOutcome } from '../../learning/session-recorder';
+import { itemFingerprint } from '../../practice/item-fingerprint';
 import type { PracticeItem } from '../../practice/practice-scene';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { ReasoningStep } from '../../reasoning/reasoning-types';
@@ -163,6 +165,33 @@ describe('garden round flow', () => {
     }
     expect(outcomes.map((o) => o?.factKey)).toEqual(rounds.map((r) => r.factKey));
     expect(outcomes.every((o) => o?.correct && o.firstTry && !o.usedHint)).toBe(true);
+  });
+
+  it('attaches the round item to the outcome, so the recorder stores it in seen (Phase 9, R170)', () => {
+    const flow = new GardenRoundFlow(rounds, () => 0);
+    const steps = playableSteps(flow.round?.item as never);
+    let outcome: QuestionOutcome | undefined;
+    for (const step of steps) {
+      const result = flow.submit(rightAnswer(step as ReasoningStep));
+      if (result.outcome) outcome = result.outcome;
+    }
+    expect(outcome?.item).toBe(rounds[0]?.item);
+    // The recorder only stores seen when the outcome carries the item.
+    let t = 1000;
+    const recorder = createSessionRecorder({
+      profileId: 'p1',
+      levelId: 'garden',
+      sessionNo: 1,
+      getStat: () => undefined,
+      now: () => (t += 10),
+      newId: () => 'batch-1',
+    });
+    if (outcome) recorder.recordQuestion(outcome);
+    const item = outcome?.item;
+    expect(item).toBeDefined();
+    if (item && outcome) {
+      expect(recorder.finish().local[outcome.factKey]?.seen).toEqual([itemFingerprint(item)]);
+    }
   });
 
   it('three misses on a step show it, the round goes on (not correct); hints restart per step', () => {

@@ -44,6 +44,13 @@ One engine only: the recovered world. Folders under `src/`:
 ## Ownership by folder
 Parallel work is split by folder (see the plan's "Parallel groups"). Levels self-register via `import.meta.glob`; `package.json` is only edited in phase 01 unless agreed otherwise.
 
+## Item variety (anti-repeat)
+- A new item generator needs at least 2 forms (shapes) where the content fits one, and a row in the repeat meter (`tools/practice/repeat-report.test.ts`, Table A) so its pool is measured.
+- `seen` (the fingerprints of items already shown, `src/learning/recent-items.ts`) is device-only, like `bugs`: never in save codes, never in the sync payload.
+- Fresh draw (`src/practice/fresh-item-draw.ts`) must accept the first candidate when `seen` is empty — no extra draws, no reshuffle — so a cold start costs nothing and stays deterministic.
+- Every draw site (lesson, daily, level rounds, garden) draws through `levelSkillItem` / `drawFreshItem` with the skill's `seen` merged with the run's shown set; the round's outcome carries the shown `item` so the recorder stores its fingerprint.
+- Curriculum-bound skills with a hard ceiling (e.g. `meas-mm-convert` T1: 20 pairs) are named in the plan's allow-list with the reason, not padded with odd items. The meter guards them (see `repeat-report.test.ts`).
+
 ## Tests
 - Unit tests co-located as `*.test.ts` next to the code; run with `npm test`.
 - E2E tests in `tests/e2e/*.spec.ts`; assert state (DOM, store) rather than pixels. Four Playwright projects: `desktop-chromium`, `mobile-pixel`, `tablet-portrait`, `tablet-landscape` (iPad Pro 11 viewport, touch). Touch projects use `tap()` only; every step must be playable without a keyboard, targets ≥44 px, no key hints on `(pointer: coarse)`.
