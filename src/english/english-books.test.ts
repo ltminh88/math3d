@@ -75,15 +75,21 @@ describe('ENGLISH_BOOKS.look', () => {
 });
 
 describe('englishBookHasWords', () => {
-  it('is false for the empty Look placeholder, true for CEC', () => {
-    expect(englishBookHasWords(ENGLISH_BOOKS.look)).toBe(false);
+  it('is true for the filled Look book and for CEC', () => {
+    // Phase 4 fills the Look book, so the gate opens by itself (R163);
+    // #111's placeholder-era expectation (false for Look) is gone.
+    expect(englishBookHasWords(ENGLISH_BOOKS.look)).toBe(true);
     expect(englishBookHasWords(ENGLISH_BOOKS.cec)).toBe(true);
   });
 
   it('is false when every stage is wordless', () => {
+    const wordless = {
+      ...ENGLISH_BOOKS.look.unitForStage(1),
+      words: Object.freeze([] as readonly string[]),
+    };
     const book: EnglishBook = {
       ...ENGLISH_BOOKS.look,
-      unitForStage: () => ENGLISH_BOOKS.look.unitForStage(1),
+      unitForStage: () => wordless,
     };
     expect(englishBookHasWords(book)).toBe(false);
   });
