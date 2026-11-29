@@ -1,12 +1,27 @@
 name: CI
 
+# Docs, plans and the Mac-only parity baselines never change what CI tests.
 on:
   push:
     branches: [main]
+    paths-ignore: ['**/*.md', 'plans/**', 'docs/**', 'tests/parity/baselines/**']
+  # `labeled` re-runs a PR when `parity-change` lands a moment after `opened`;
+  # the concurrency group cancels the earlier run, so the label race is gone.
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths-ignore: ['**/*.md', 'plans/**', 'docs/**', 'tests/parity/baselines/**']
+  # Safety net: e2e and parity run on PRs only, so main gets one full run a day.
+  schedule:
+    - cron: '0 20 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+# A newer push to the same PR cancels the older run; main runs are never cancelled.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -26,9 +41,13 @@ jobs:
   # Each Playwright project is split into two shards (--shard=N/2), so eight jobs run in
   # parallel instead of four (one project alone took up to ~1.5h). Same tests, timeout and
   # retries as before; each job uploads its own report.
+  # Push to main only builds + unit-tests: the merged PR already ran e2e on the
+  # merge ref. The daily schedule and workflow_dispatch run the full suite.
   e2e:
     runs-on: ubuntu-latest
     needs: build
+    if: ${{ github.event_name != 'push' }}
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -66,7 +85,7 @@ jobs:
   parity:
     runs-on: ubuntu-latest
     needs: build
-    if: ${{ github.event_name == 'push' || !contains(github.event.pull_request.labels.*.name, 'parity-change') }}
+    if: ${{ github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'parity-change') }}
     timeout-minutes: 45
     strategy:
       fail-fast: false

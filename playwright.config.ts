@@ -6,6 +6,22 @@ const port = Number(process.env.E2E_PORT ?? 4173);
 const baseURL = `http://localhost:${port}`;
 const webglArgs = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 
+/**
+ * Logic-only specs (save/migration, leaks, lesson/daily/quest logic, shop, PWA):
+ * their result does not depend on the viewport, so they run in full on
+ * desktop-chromium and tablet-portrait (the child's iPad) and are skipped on
+ * mobile-pixel and tablet-landscape, which keep every layout/touch/level spec.
+ */
+const VIEWPORT_INDEPENDENT = [
+  /\/[a-z0-9-]+-leak\.spec\.ts$/,
+  /\/lesson-(walkthrough|practice|scenes-[a-z]+)\.spec\.ts$/,
+  /\/(legacy|save|stage)-[a-z0-9-]+\.spec\.ts$/,
+  /\/(daily|shop|quest-chain)[a-z0-9-]*\.spec\.ts$/,
+  /\/(full-chain|pwa-offline|stale-build-reload|sticker-book|learning-quiz-options)\.spec\.ts$/,
+  /\/(reasoning-rounds|paused-[a-z-]+|level-draw-calls|keyboard-focus-blur)\.spec\.ts$/,
+  /\/(chapter[23]-[a-z-]+|english-pack-unlock|english-shell-strings)\.spec\.ts$/,
+];
+
 type Device = (typeof devices)[string];
 /** Keep the iPad viewport/UA/touch but run it on Chromium (the only engine installed). */
 function tablet(device: Device) {
@@ -34,6 +50,7 @@ export default defineConfig({
     },
     {
       name: 'mobile-pixel',
+      testIgnore: VIEWPORT_INDEPENDENT,
       use: { ...devices['Pixel 7'], hasTouch: true, launchOptions: { args: webglArgs } },
     },
     // iPad Pro 11 viewports on Chromium: touch + coarse pointer, same SwiftShader WebGL.
@@ -43,6 +60,7 @@ export default defineConfig({
     },
     {
       name: 'tablet-landscape',
+      testIgnore: VIEWPORT_INDEPENDENT,
       use: { ...tablet(devices['iPad Pro 11 landscape']), launchOptions: { args: webglArgs } },
     },
   ],
