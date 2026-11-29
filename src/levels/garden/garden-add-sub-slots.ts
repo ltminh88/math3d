@@ -13,7 +13,7 @@ import { type FactKey, skillKey } from '../../learning/fact-key';
 import type { FactStat } from '../../learning/learning-types';
 import type { Rng } from '../../learning/seeded-rng';
 import { type SkillTier, skillTierOf } from '../../learning/skill-tiers';
-import { itemForSkill } from '../../practice/item-for-skill';
+import { levelSkillItem } from '../shared/reasoning-round-slot';
 import type { GardenRound } from './garden-round-plan';
 
 export const GARDEN_ADD_SUB_SKILLS: readonly string[] = [
@@ -56,7 +56,9 @@ export function buildGardenAddSubRound(
   const skillId = pickGardenAddSubSkill(stats);
   const factKey = skillKey(skillId);
   const tier: SkillTier = stage === 1 ? 1 : skillTierOf(stats[factKey]);
-  return { kind: 'addsub', skillId, factKey, item: itemForSkill(skillId, rng, tier) };
+  // Anti-repeat Phase 9 (R167): fresh draw — avoids items already seen for
+  // this skill (the same pattern as Phase 4's level rounds).
+  return { kind: 'addsub', skillId, factKey, item: levelSkillItem(skillId, rng, tier, stats) };
 }
 
 /**
