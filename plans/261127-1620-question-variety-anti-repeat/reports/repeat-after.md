@@ -1,0 +1,155 @@
+# Repeat after (anti-repeat Phase 9)
+
+Measured 2026-11-29 on main `935c225` (+ Phase 9 garden work), seed `20261113`,
+with fresh draw ON every path (lesson / daily / level rounds / garden).
+Before = the frozen Phase 1 baseline
+(`repeat-baseline.json`, plain draw, 2026-11-27); after =
+`repeat-after.json` (same meter, fresh draw on). One build takes ~45 s on
+the 1.5-CPU dev VM; the report test declares its own 300 s timeout and is
+skipped unless `REPEAT_REPORT=1`.
+
+Two things changed between before and after besides fresh draw: the pools
+widened in Phases 5–8 (story nouns/contexts, length pools, mul/div pools),
+and 9 new `add-sub-*` skills arrived (Phase 8). So the before/after diff
+mixes pool widening with fresh draw; where it matters the report says which
+is which. Table A (pool counting) is unaffected by fresh draw — it measures
+pool size, not the draw.
+
+## Verdict per target
+
+| Target | Before | After | Verdict |
+|---|---|---|---|
+| T1 — no exact repeat inside one run (lesson 6, daily 10, level round) | 0 in-run repeats everywhere | 0 in-run repeats, all 81 lessons, daily, all levels + garden | PASS (held; the Phase 3 guard locks it) |
+| T2 — every played skill x tier ≥ 60 distinct in 2000 draws, except allow-list | 40 cells below 60 | 33 cells below 60 | PASS with allow-list (below) |
+| T3 — focus skills (add/sub, `meas-len-*`, ruler, mm, mul/div) ≥ 4 shapes where a story fits | add-sub wp 3–5 shapes | add-sub wp 7–9 shapes | PASS where a story fits (below) |
+| T4 — 10 replays of one lesson: ≤ 2% of items seen in the previous 5 runs | worst B4 76.7% | worst B4 76.7% (unchanged); 21/81 lessons > 2% | FAIL as measured — see cause + follow-up |
+
+## T1 — in-run repeats: 0 everywhere
+
+Every lesson replay, the 30 daily days, and all 50 rounds per level
+(including the new garden row) record 0 in-run repeats with fresh draw on.
+The planner already picks distinct keys inside one run, so T1 was also 0
+before; fresh draw's contribution is the guard: before the Phase 3 dedupe
+fix in `drawFreshItem`, pool-exhaustion fallbacks returned an item already
+shown this run (35 cases across B16/B17/B23/B32/B36/B47/B56). The guard test
+(`repeat-report.test.ts`, "phase 03") locks T1 at 0 for every lesson.
+
+## Daily + levels + garden
+
+| Run | Before (seen in previous 5) | After |
+|---|---|---|
+| daily (30 days, 300 items) | 5 (1.7%) | 0 (0.0%) |
+| field (50 rounds) | 0 | 0 |
+| forest (50 rounds) | 0 | 0 |
+| city (50 rounds) | 1 (2.0%) | 0 |
+| tower (50 rounds) | 0 | 0 |
+| garden (50 runs, 1 add/sub round each — new in Phase 9) | — | 0 |
+
+Daily replays on the same day are a new set (the Phase 3
+`simulateDailyReplay` guard: `seenInPreviousRuns` 0).
+
+## T4 — lesson replays: FAIL as measured, and why
+
+51 of 81 lessons changed; the worst 5 are identical before and after:
+
+| Lesson | Before seen % | After seen % |
+|---|---|---|
+| B4 Bảng nhân 2, 5 và bảng chia 2, 5 | 76.7% (46/60) | 76.7% (46/60) |
+| B5 Bảng nhân 3, bảng chia 3 | 71.7% (43/60) | 71.7% (43/60) |
+| B9 Bảng nhân 6, bảng chia 6 | 71.7% | 71.7% |
+| B10 Bảng nhân 7, bảng chia 7 | 71.7% | 71.7% |
+| B11 Bảng nhân 8, bảng chia 8 | 71.7% | 71.7% |
+
+21 of 81 lessons are still above 2%: the table lessons above plus B12,
+B6, B41, B8, B15, B14, B16, B17, B32, B44, B47, B56, B68, B69, B78.
+Verified cause (probe, 2026-11-29): B4 has 36 plannable keys, but only 7
+table facts ever appear across 10 replays (`div:18/2`, `mul:3x5`,
+`div:8/2`, `mul:2x6`, `div:25/5`, `mul:5x8`, `div:50/5`).
+
+1. The lesson planner (`planLessonRun`) sorts keys by Leitner box ascending
+   and takes the first 6. The sim's synthetic stats spread boxes 1–5 across
+   keys and the sim models no correctness, so boxes never move — every
+   replay re-picks the same lowest-box facts. In real play a correct answer
+   raises the fact's box and the next replay moves on, so the meter
+   overstates the repetition a real child meets.
+2. Table facts have no generator: `signatureOfKey` returns the fact key
+   itself, so fresh draw — which varies generated items — cannot vary them.
+   The top-20 repeaters confirm it: before `div:49/7` x17, `mul:6x6` x17;
+   after `div:49/7` x17, `mul:6x6` x16. Same facts.
+
+Follow-up (filed on #11, not more scope here): re-measure T4 with box
+progression modeled in the lesson sim (one box-up per correct answer),
+then decide whether the planner itself needs a rotation rule for equal-box
+keys. No content phase is opened for this.
+
+Two lessons moved the other way: B16 15→17 and B17 15→18 seen in previous
+5. Both drill small-pool geometry skills (`geo-midpoint`,
+`geo-midpoint-length`, `geo-radius-diameter`); when the pool is exhausted
+the fresh-draw fallback returns the least-recently-seen item, which can be
+a previous run's item. Same follow-up covers it: the pools are the binding
+constraint, not the draw.
+
+## T2 — pool size: 40 → 33 cells below 60
+
+Below-60 cells fell from 40 to 33 through the pool widening in Phases 5–8.
+The remaining 33 are curriculum-bound finite sets — the plan's allow-list
+with reasons, not padding:
+
+- Finite fact sets: `fraction-read` (3/8/56), `fraction-shaded` (6/13/30),
+  `number-to-roman` / `roman-to-number` (10/10/20), `roman-clock-hour`
+  (14/14/11), `clock-read-hour-half` (24), `clock-read-5min` (48/144/144),
+  `clock-sang-chieu-24h` T1 33, `months-days-count` (44/47/45),
+  `chance-dice` T1 48, `meas-temperature` T1 48, `time-set-clock` T1 48.
+- Fixed denominations / units: `money-recognize` (4/3/3),
+  `money-exchange` (4/4/7), `money-total-notes` T1 9, `meas-ml`
+  (13/16/93), `meas-ml-calc` (45/40/36), `meas-area-square` (27/27/14),
+  `meas-area-rect` T1 36, `meas-perimeter-square` (19).
+- Bounded mental ranges: `mul/div-tens-mental` T1 30/42, T2 42,
+  `mul/div-hundreds-mental` T1 27/42, `mul/div-thousands-mental` T1 5/8
+  (T3 reaches 140–772 as the range widens by tier).
+- Small geometry pools: `geo-midpoint` (12/12/57), `geo-midpoint-length`
+  (66/36/9), `geo-radius-diameter` (12/24/32), `geo-solid-parts` T1 27,
+  `fraction-of-set-circle` T1 27, `num-neighbors-1000` T2 27,
+  `div-reduce-times` T1 48.
+
+(Numbers are distinct items in 2000 draws, tiers 1/2/3.)
+
+## T3 — shapes: pass where a story fits
+
+Focus skills, shapes (distinct story frames in 1000 tier-1 draws):
+
+- Word problems carry the shapes now: `add-sub-1000-wp` 3→7,
+  `add-sub-10000-wp` 5→9, `add-sub-100000-wp` 5→9 (Phase 5 story
+  nouns/contexts). `div-2d-1d` 1→3, `mul-2d-1d` 1→3, `mul/div-tens-mental`
+  and `mul/div-hundreds-mental` 1→3.
+- Bare-prompt skills have 1 shape by nature — there is no story to vary:
+  `meas-len-convert`, `meas-len-compare`, `meas-len-choose-unit`,
+  `meas-len-order`, `meas-ruler-read`, `meas-mm-convert` (2),
+  `mul/div-*-wp` computation-only variants, `mul/div-thousands-mental`
+  (1). These are not gaps; the target says "where a story fits".
+- New Phase 8 formats: `add-sub-bug-choice` / `add-sub-true-false` /
+  `add-sub-bar-model-wp` / `add-sub-column` / `add-sub-compare-estimate`
+  2–3 shapes, `add-sub-number-line` 1 (a number line is one frame),
+  `add-sub-match` 1 (matching is one frame).
+
+## What shipped in the wave (Phases 1–9)
+
+- Phase 1: the meter + this baseline.
+- Phase 2: item fingerprint + recent-item store (`seen`, device-only).
+- Phase 3: fresh draw in lesson + daily runs; `seen` recorded from the
+  round outcome's `item`.
+- Phase 4: fresh draw in level rounds (field/forest/city/tower).
+- Phase 5: story nouns/contexts (add-sub wp shapes 3–5 → 7–9).
+- Phase 6: length pools wider (choose-unit T1 14→230).
+- Phase 7: mul/div mental pools wider (mul-tens-mental T1 6→30).
+- Phase 8: add-sub frames (9 new `add-sub-*` skills).
+- Phase 9 (this PR): garden add/sub round draws fresh + garden rounds
+  record `seen`; after-report, docs, changelog.
+
+## Docs + parity
+
+- `docs/code-standards.md` gains the "item variety" rule (new generators
+  need ≥ 2 forms + a meter row; `seen` is device-only like `bugs`; fresh
+  draw accepts the first candidate when `seen` is empty).
+- No UI changed in this wave's last step, so no parity recapture is due
+  for Phase 9; the parity baselines already cover the content phases.

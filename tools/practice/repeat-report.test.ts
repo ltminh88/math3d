@@ -11,6 +11,7 @@ import { SKILL_CATALOG } from '../../src/learning/skill-catalog';
 import { CITY_REASONING_SKILLS } from '../../src/levels/city/city-stage-plan';
 import { FIELD_REASONING_SKILLS } from '../../src/levels/field/field-stage-plan';
 import { FOREST_REASONING_SKILLS } from '../../src/levels/forest/forest-stage-plan';
+import { GARDEN_ADD_SUB_SKILLS } from '../../src/levels/garden/garden-add-sub-slots';
 import { TOWER_REASONING_SKILLS } from '../../src/levels/tower/tower-stage-plan';
 import { countSkill, drawSkillItem, type PoolCount } from './pool-counting';
 import {
@@ -68,7 +69,16 @@ const toRunRow = (name: string, rs: RunRecord[]): RunRow => {
   return { name, items, inRun, seenPrev, seenPct: items === 0 ? 0 : seenPrev / items };
 };
 
-function buildBaseline(): { md: string; json: string } {
+/**
+ * Builds the repeat tables. Plain by default (the Phase 1 baseline shape);
+ * `freshDraw` routes lesson/daily/level draws through drawFreshItem (Phases
+ * 2–4), and `includeGarden` adds one garden row (50 runs, one add/sub round
+ * each — Phase 9). Table A is pool counting, so fresh draw never changes it.
+ */
+function buildBaseline(opts: { freshDraw?: boolean; includeGarden?: boolean } = {}): {
+  md: string;
+  json: string;
+} {
   const skills = SKILL_CATALOG.filter((s) => s.family !== 'english');
   const tableA: SkillRow[] = skills.map((s) => ({
     skill: s.id,
@@ -87,7 +97,7 @@ function buildBaseline(): { md: string; json: string } {
   const lessonRuns = new Map<number, RunRecord[]>();
   const sigCounts = new Map<string, number>();
   for (const lesson of ALL_LESSONS) {
-    const runs = simulateLessonRuns(lesson.n, LESSON_REPLAYS);
+    const runs = simulateLessonRuns(lesson.n, LESSON_REPLAYS, { freshDraw: opts.freshDraw });
     lessonRuns.set(lesson.n, runs);
     for (const r of runs) for (const s of r.items) sigCounts.set(s, (sigCounts.get(s) ?? 0) + 1);
   }
@@ -98,11 +108,28 @@ function buildBaseline(): { md: string; json: string } {
     skills.map((s) => s.id),
     START_DAY,
   );
-  const dailyRuns = simulateDailyDays(dailyStats, DAILY_DAYS, { startDay: START_DAY });
+  const dailyRuns = simulateDailyDays(dailyStats, DAILY_DAYS, {
+    startDay: START_DAY,
+    freshDraw: opts.freshDraw,
+  });
   const tableC = toRunRow('daily (30 days)', dailyRuns);
   const tableD: RunRow[] = LEVELS.map((l, i) =>
-    toRunRow(l.level, simulateLevelRounds(l.skills, LEVEL_ROUNDS, REPEAT_SEED + i)),
+    toRunRow(
+      l.level,
+      simulateLevelRounds(l.skills, LEVEL_ROUNDS, REPEAT_SEED + i, { freshDraw: opts.freshDraw }),
+    ),
   );
+  if (opts.includeGarden) {
+    // Garden: one add/sub round per run, drawn fresh like the level rounds.
+    tableD.push(
+      toRunRow(
+        'garden',
+        simulateLevelRounds(GARDEN_ADD_SUB_SKILLS, LEVEL_ROUNDS, REPEAT_SEED + LEVELS.length, {
+          freshDraw: opts.freshDraw,
+        }),
+      ),
+    );
+  }
   const topRepeaters = [...sigCounts.entries()]
     .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
     .slice(0, 20)
@@ -116,6 +143,8 @@ function buildBaseline(): { md: string; json: string } {
     lessonReplays: LESSON_REPLAYS,
     dailyDays: DAILY_DAYS,
     levelRounds: LEVEL_ROUNDS,
+    freshDraw: opts.freshDraw ?? false,
+    garden: opts.includeGarden ?? false,
     below60,
     tableA,
     tableB,
@@ -127,9 +156,11 @@ function buildBaseline(): { md: string; json: string } {
   const runLine = (r: RunRow): string =>
     `| ${r.name} | ${r.items} | ${r.inRun} | ${r.seenPrev} | ${(r.seenPct * 100).toFixed(1)}% |`;
   const md = [
-    '# Repeat baseline (anti-repeat Phase 1)',
+    opts.freshDraw
+      ? '# Repeat after (anti-repeat Phase 9)'
+      : '# Repeat baseline (anti-repeat Phase 1)',
     '',
-    `Measured on main with seed ${REPEAT_SEED}: 2000 draws per skill x tier (median over 10 trials, cap 300), shapes from 1000 tier-1 draws, ${LESSON_REPLAYS} replays per lesson, ${DAILY_DAYS} daily days, ${LEVEL_ROUNDS} level rounds. Window K = 5 previous runs. English ids have no \`itemForSkill\` generator and are skipped (${SKILL_CATALOG.length - skills.length} ids). Lesson sims use the default renderable filter; the game additionally drops unrenderable keys. Level lists are the base stage lists (stages 1-3). Daily profile: every non-English skill attempted once, boxes spread 1-5, all due on day 0.`,
+    `Measured on main with seed ${REPEAT_SEED}: 2000 draws per skill x tier (median over 10 trials, cap 300), shapes from 1000 tier-1 draws, ${LESSON_REPLAYS} replays per lesson, ${DAILY_DAYS} daily days, ${LEVEL_ROUNDS} level rounds. Window K = 5 previous runs. English ids have no \`itemForSkill\` generator and are skipped (${SKILL_CATALOG.length - skills.length} ids). Lesson sims use the default renderable filter; the game additionally drops unrenderable keys. Level lists are the base stage lists (stages 1-3). Daily profile: every non-English skill attempted once, boxes spread 1-5, all due on day 0.${opts.freshDraw ? ' Fresh draw ON: lesson/daily/level/garden draws skip items in `seen` (Phases 2–4 + 9).' : ''}${opts.includeGarden ? ' Garden: 50 runs, one add/sub round each (six B2 formats).' : ''}`,
     '',
     `## Targets (plan.md): T2 — ${below60} skill x tier cells below 60 distinct in 2000 draws. Worst lesson seen-in-previous-5: ${tableB[0]?.name} at ${((tableB[0]?.seenPct ?? 0) * 100).toFixed(1)}%.`,
     '',
@@ -259,22 +290,47 @@ describe('repeat meter guard', () => {
 
 describe('repeat baseline report', () => {
   const runReport = process.env.REPEAT_REPORT === '1';
-  (runReport ? it : it.skip)('writes repeat-baseline.md + .json (REPEAT_REPORT=1)', () => {
-    const t0 = Date.now();
-    const first = buildBaseline();
-    const firstMs = Date.now() - t0;
-    console.log(`repeat baseline: one build ${firstMs}ms`);
-    expect(firstMs).toBeLessThan(30000);
-    const second = buildBaseline();
-    expect(second.md).toBe(first.md);
-    expect(second.json).toBe(first.json);
-    const data = JSON.parse(first.json) as { tableA: SkillRow[] };
-    const byId = Object.fromEntries(data.tableA.map((r) => [r.skill, r]));
-    expect(byId['mul-tens-mental']?.t1.distinct).toBe(6);
-    expect(byId['meas-len-choose-unit']?.t1.distinct).toBe(14);
-    const dir = join(process.cwd(), 'plans/261127-1620-question-variety-anti-repeat/reports');
-    mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, 'repeat-baseline.md'), first.md);
-    writeFileSync(join(dir, 'repeat-baseline.json'), `${first.json}\n`);
-  });
+  // Four meter builds at ~45 s each on this machine: the test declares its
+  // own timeout (it is skipped unless REPEAT_REPORT=1, never in CI).
+  (runReport ? it : it.skip)(
+    'writes repeat-after.json (REPEAT_REPORT=1)',
+    () => {
+      const t0 = Date.now();
+      const first = buildBaseline();
+      const firstMs = Date.now() - t0;
+      console.log(`repeat baseline: one build ${firstMs}ms`);
+      // Pools widened in Phases 5–8, so one build takes longer than at Phase 1.
+      expect(firstMs).toBeLessThan(60000);
+      const second = buildBaseline();
+      expect(second.md).toBe(first.md);
+      expect(second.json).toBe(first.json);
+      const data = JSON.parse(first.json) as { tableA: SkillRow[] };
+      const byId = Object.fromEntries(data.tableA.map((r) => [r.skill, r]));
+      // Pool sizes moved since Phase 1: mul-tens-mental T1 widened to 30 in
+      // Phase 7, meas-len-choose-unit T1 to 230 in Phase 6.
+      expect(byId['mul-tens-mental']?.t1.distinct).toBe(30);
+      expect(byId['meas-len-choose-unit']?.t1.distinct).toBe(230);
+      // The Phase 1 baseline files stay frozen as the historical reference —
+      // do NOT rewrite repeat-baseline.md/.json (pools widened since Phase 1,
+      // so a rewrite would destroy the before numbers). Only the after file
+      // is written, measured with fresh draw on every path, garden included.
+      const after = buildBaseline({ freshDraw: true, includeGarden: true });
+      const after2 = buildBaseline({ freshDraw: true, includeGarden: true });
+      expect(after2.md).toBe(after.md);
+      expect(after2.json).toBe(after.json);
+      const afterData = JSON.parse(after.json) as {
+        tableB: RunRow[];
+        tableC: RunRow;
+        tableD: RunRow[];
+        topRepeaters: { signature: string; count: number }[];
+      };
+      console.log(
+        `repeat after: worst lesson ${afterData.tableB[0]?.name} seen ${(afterData.tableB[0]?.seenPct ?? 0) * 100}% in-run ${afterData.tableB[0]?.inRun}, daily seen ${(afterData.tableC.seenPct * 100).toFixed(1)}%, levels ${afterData.tableD.map((r) => `${r.name} ${r.seenPrev}/${r.items}`).join(', ')}, top repeater ${afterData.topRepeaters[0]?.signature} x${afterData.topRepeaters[0]?.count}`,
+      );
+      const dir = join(process.cwd(), 'plans/261127-1620-question-variety-anti-repeat/reports');
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, 'repeat-after.json'), `${after.json}\n`);
+    },
+    300000,
+  );
 });

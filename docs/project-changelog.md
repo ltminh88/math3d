@@ -1,5 +1,29 @@
 # Project changelog
 
+## 2026-11-29 — Anti-repeat wave: after-report (Phase 9, PR #TBD)
+
+Plan: `plans/261127-1620-question-variety-anti-repeat/` (phases 01–09).
+After-report: `plans/261127-1620-question-variety-anti-repeat/reports/repeat-after.md`
+(before = frozen Phase 1 `repeat-baseline.json`, after = `repeat-after.json`,
+fresh draw on, seed `20261113`).
+
+- T1 (no repeat inside one run): 0 in-run repeats, all 81 lessons, daily, all
+  levels + garden. Daily same-day replay is a new set (seen 1.7% → 0%).
+- T2 (≥ 60 distinct per skill x tier): below-60 cells 40 → 33; the rest are
+  curriculum-bound finite sets, allow-listed with reasons in the after-report.
+- T3 (≥ 4 shapes where a story fits): add-sub word problems 3–5 → 7–9 shapes
+  (Phase 5); bare-prompt skills (convert, ruler, choose-unit) have 1 shape
+  by nature.
+- T4 (≤ 2% seen in previous 5 over 10 replays): FAIL as measured — worst B4
+  76.7%, unchanged, 21/81 lessons above 2%. Cause: the lesson planner sorts
+  by Leitner box and the sim models no correctness, so replays re-pick the
+  same lowest-box table facts, which have no generator for fresh draw to
+  vary. Follow-up filed on #11: re-measure with box progression modeled.
+- Phase 9 itself: the garden's one add/sub round per run draws fresh
+  (`levelSkillItem`) and garden rounds now record `seen` (R170); the meter
+  gains a garden row and a fresh-draw mode; `docs/code-standards.md` gains
+  the "item variety" rule.
+
 ## 2026-11-23 — SGK KNTT full coverage: summary of the batch (PRs #31–#62)
 
 Plan: `plans/261121-0920-sgk-kntt-full-coverage/` (phases 00–25). The game now
