@@ -1,6 +1,6 @@
 # Project changelog
 
-## 2026-11-30 — T4 re-measure with box advancement (R172, PR #TBD)
+## 2026-11-30 — T4 re-measure with box advancement (R172, PR #118)
 
 Follow-up of the Phase 9 after-report (T4 FAIL as measured): the lesson sim
 now models one correct answer per played key (box +1, cap 5), and T4 was
