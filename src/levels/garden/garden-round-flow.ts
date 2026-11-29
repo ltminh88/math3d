@@ -134,6 +134,10 @@ export class GardenRoundFlow {
       usedHint: result.usedHint,
       wrongAnswers: [...this.wrongAnswers],
       bugs: [...this.questionBugs],
+      // Anti-repeat Phase 9 (R170): the item as shown — the recorder stores
+      // its fingerprint into the skill's `seen` (Phase 2), so the next run
+      // draws fresh. Same as ReasoningRoundFlow in Phase 3.
+      item: round.item,
     };
   }
 }
