@@ -8,6 +8,8 @@ import type { Locator, Page, TestInfo } from '@playwright/test';
 import { skillsOfLesson } from '../../src/learning/kntt-lesson-index';
 import { expect, waitDialogSettled } from './legacy-live-save-fixtures';
 
+export type MatchStep = { left: string[]; right: string[]; pairs: number[] };
+
 export type PlannedStep =
   | { kind: 'number'; answer: number }
   | { kind: 'choice'; label: string }
@@ -108,6 +110,29 @@ export async function solveSetClock(
   await press(page, row.locator('.kit-clock-setter__done'), touch);
 }
 
+/** Plays one match step (3A's add-sub-match, a B2 skill): tap each left tile,
+ * then its paired right tile (the hook's `pairs` map left index to right
+ * index), then "Xong" — the same pattern as the solver in
+ * lesson-practice.spec.ts. Shared by the walkthrough solver and the daily
+ * focus solver (R166/R168): a mix lesson reviewing B2 (e.g. B8) or a daily
+ * set can plan this skill, so both solvers must play it like a child. */
+export async function solveMatchStep(
+  page: Page,
+  row: Locator,
+  step: MatchStep,
+  touch: boolean,
+): Promise<void> {
+  const left = (label: string) =>
+    row.locator('.kit-match__column').first().getByRole('button', { name: label, exact: true });
+  const right = (label: string) =>
+    row.locator('.kit-match__column').nth(1).getByRole('button', { name: label, exact: true });
+  for (let li = 0; li < step.left.length; li++) {
+    await press(page, left(step.left[li] as string), touch);
+    await press(page, right(step.right[step.pairs[li] as number] as string), touch);
+  }
+  await press(page, row.locator('.kit-match__done'), touch);
+}
+
 async function solveQuizItem(page: Page, touch: boolean): Promise<void> {
   const content = page.locator('#dialog-content');
   const equation = await content.locator('.equation').textContent();
@@ -160,22 +185,8 @@ async function solveSkillItem(page: Page, touch: boolean): Promise<void> {
           touch,
         );
       await press(page, row.locator('.kit-order__done'), touch);
-    } else if (step.kind === 'match') {
-      // Match steps (3A's add-sub-match, a B2 skill): tap each left tile,
-      // then its paired right tile (the hook's `pairs` map left index to
-      // right index), then "Xong" — the same pattern as the solver in
-      // lesson-practice.spec.ts. A mix lesson reviewing B2 (e.g. B8) can plan
-      // this skill, so the walkthrough solver must play it like a child.
-      const left = (label: string) =>
-        row.locator('.kit-match__column').first().getByRole('button', { name: label, exact: true });
-      const right = (label: string) =>
-        row.locator('.kit-match__column').nth(1).getByRole('button', { name: label, exact: true });
-      for (let li = 0; li < step.left.length; li++) {
-        await press(page, left(step.left[li] as string), touch);
-        await press(page, right(step.right[step.pairs[li] as number] as string), touch);
-      }
-      await press(page, row.locator('.kit-match__done'), touch);
-    } else {
+    } else if (step.kind === 'match') await solveMatchStep(page, row, step, touch);
+    else {
       for (const id of step.ids) await press(page, row.locator(`[data-choice="${id}"]`), touch);
       await press(page, row.locator('.kit-multi__done'), touch);
     }
