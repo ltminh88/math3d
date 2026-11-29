@@ -12,6 +12,13 @@ interface LevelDef {
   gate: string;
   panel: string;
   before: string[];
+  /**
+   * Enter through the test hook (the map path) instead of the gate: for Look
+   * while its book is empty, the gate is coming-soon and the map hides its
+   * enter button, so no UI path can enter — the scene's draw calls are still
+   * measured the same way once the panel shows.
+   */
+  enterViaHook?: boolean;
 }
 
 const LEVELS: LevelDef[] = [
@@ -76,6 +83,7 @@ const LEVELS: LevelDef[] = [
     gate: 'Vào Cổng Đảo Look',
     panel: '.look-panel',
     before: [],
+    enterViaHook: true,
   },
 ];
 
@@ -92,9 +100,13 @@ for (const level of LEVELS) {
       level.before,
     );
     await page.evaluate((id) => window.__game?.teleportToGate(id), level.id);
-    await expect(page.locator('#interact')).toContainText(level.gate);
-    if (tap) await page.locator('#interact').tap();
-    else await page.locator('#interact').click();
+    if (level.enterViaHook) {
+      await page.evaluate((id) => window.__game?.enterLevel(id), level.id);
+    } else {
+      await expect(page.locator('#interact')).toContainText(level.gate);
+      if (tap) await page.locator('#interact').tap();
+      else await page.locator('#interact').click();
+    }
     await expect(page.locator(level.panel)).toBeVisible();
     // The attribute appears only after the scene's 3rd frame, and the workshop's first
     // frames take ~12 s each on SwiftShader (shader compile + shadow pass), so allow

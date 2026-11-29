@@ -21,7 +21,13 @@ import { connectedStore, flushProgress } from '../../ui/progress-sync';
 import { renderProgress } from '../../ui/render-progress';
 import { openStickerBook, pendingEarningLines } from '../../ui/sticker-book';
 import { gateFrontPoint } from './level-gate-builder';
-import { currentGateStatus, isLevelRunning, refreshLevelGates } from './level-gates';
+import {
+  currentGateStatus,
+  enterLevelFromMap,
+  isLevelRunning,
+  refreshLevelGates,
+} from './level-gates';
+import type { EnterOutcome } from './level-host';
 import type { GateStatus } from './level-progression';
 
 export interface SeedProgress {
@@ -59,6 +65,13 @@ export interface TestGameHook {
   teleportToGate(levelId: string): void;
   gateStatus(levelId: string): GateStatus | undefined;
   levelRunning(): boolean;
+  /**
+   * Enters a level through the map path, which does not check the gate (the
+   * map panel and the English home enter levels this way). Test builds only:
+   * specs use it for levels whose gate is coming-soon, e.g. Look while its
+   * book is empty — the gate and the map both refuse entry there.
+   */
+  enterLevel(levelId: string): Promise<EnterOutcome>;
   snapshot(): GameSnapshot | undefined;
   /** `renderer.info.memory` (leak checks). */
   memory(): { geometries: number; textures: number };
@@ -208,6 +221,7 @@ export function installTestDebugHook(): void {
       return gate ? currentGateStatus(gate) : undefined;
     },
     levelRunning: isLevelRunning,
+    enterLevel: (levelId) => enterLevelFromMap(levelId),
     snapshot: () => connectedStore()?.getSnapshot(),
     memory: () => ({ ...getWorld().renderer.info.memory }),
     openStickerBook,

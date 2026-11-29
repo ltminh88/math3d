@@ -69,6 +69,23 @@ function lookUnitForStage(stage: number): EnglishUnit {
   throw new Error(`look unitForStage: no unit for stage ${stage} (placeholder)`);
 }
 
+/**
+ * Whether a book has any playable words. A stage with no unit yet (the Look
+ * placeholder throws past stage 1) counts as wordless; a book is ready as
+ * soon as any stage has at least one word. The Look gate reads this: an
+ * empty book shows "Sắp ra mắt" and opens by itself when Phase 4 fills it.
+ */
+export function englishBookHasWords(book: EnglishBook): boolean {
+  for (let stage = 1; stage <= book.stages; stage++) {
+    try {
+      if (book.unitForStage(stage).words.length > 0) return true;
+    } catch {
+      // No unit for this stage yet: no words there.
+    }
+  }
+  return false;
+}
+
 /** The books, by id. CEC keeps the `'current'` pack key (back-compat with already-unlocked devices). */
 export const ENGLISH_BOOKS: Readonly<Record<EnglishBookId, EnglishBook>> = Object.freeze({
   cec: Object.freeze({
