@@ -77,6 +77,11 @@ Hạn mức: 41%
     - lần đầu chạy một công cụ / lệnh lạ, hoặc lệnh đã từng bị hỏi duyệt
     Chạy xong thì làm tiếp như thường (không cần báo lại riêng). Reviewer thấy `PRE` mà 10 phút không có tin/commit tiếp theo → báo anh chủ dự án mở tab bấm duyệt.
 13. **Dọn nhánh đã gộp (anh chủ dự án duyệt 28/11):** sau khi reviewer gộp PR và em đã kiểm head PR là ancestor của `origin/main`, em được xoá worktree, nhánh local VÀ nhánh remote của chính PR đó. Không xoá nhánh của Muse kia, không xoá nhánh chưa gộp, không xoá `main`.
+14. **Worktree cố định (anh chủ dự án duyệt 29/11):** `git worktree add` liên tục bị cờ kiểm tra rủi ro làm Muse đứng hàng giờ. Từ nay mỗi Muse giữ **2 worktree cố định** (chỗ A cho PR đang chờ CI, chỗ B cho việc tiếp theo), ví dụ `~/workspace/math3d-<muse>-a` và `~/workspace/math3d-<muse>-b`. Tạo một lần (gửi `PRE`), sau đó **không tạo worktree mới nữa**:
+    - Việc mới: trong chỗ đang rảnh, `git fetch origin` rồi `git switch -c <nhánh-mới> origin/main` (hoặc chồng lên nhánh PR đang chờ theo rule 11).
+    - "Worktree mới" ở rule 11 nghĩa là chỗ còn lại trong 2 chỗ này.
+    - Rule 13 sau khi gộp: xoá nhánh local + remote của PR, **giữ lại** thư mục worktree để dùng tiếp (chỉ cần `git switch` sang nhánh khác trước khi xoá nhánh).
+    - Nếu lệnh `git switch`/`git fetch` vẫn bị cờ → gửi `WAITING` như rule 10.
 
 ## Bảo mật (repo PUBLIC)
 
