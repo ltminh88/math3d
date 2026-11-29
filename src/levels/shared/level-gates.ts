@@ -2,9 +2,11 @@
 // refreshed from progress (every 2nd world frame, cheap: DOM and materials change only when a
 // gate's status changes). Using a gate either explains why it is closed, says "Sắp ra mắt" when
 // its level is not shipped yet, or enters the level through the level host.
+
 import { LEVEL_GATES, type LevelGate } from '../../config/level-gate-config';
 import { BRIDGE_SEGMENTS } from '../../config/world-constants';
 import { reloadForNewBuild } from '../../core/stale-build-reload';
+import { ENGLISH_BOOKS, englishBookHasWords } from '../../english/english-books';
 import { tc } from '../../i18n/common-strings';
 import { gameState } from '../../ui/game-state';
 import { byId } from '../../ui/icons';
@@ -89,7 +91,19 @@ function withStageLine(levelId: string, base: string): string {
 export function currentGateStatus(gate: LevelGate): GateStatus {
   const levels = connectedStore()?.getSnapshot().levelProgress ?? {};
   const state = progressionState(gameState.progress.questComplete, levels);
-  return gateStatus(gate, state, levelDefinition(gate.levelId) !== undefined);
+  return gateStatus(gate, state, levelReady(gate.levelId));
+}
+
+/**
+ * A level is ready when its folder ships — and, for Look, when its book has
+ * words. The Look folder shipped in Phase 3 with a placeholder book (0
+ * words), so the gate says "Sắp ra mắt" until Phase 4 fills the book; the
+ * check reads the book at runtime, so the gate opens by itself on merge.
+ */
+function levelReady(levelId: string): boolean {
+  if (levelDefinition(levelId) === undefined) return false;
+  if (levelId === 'look') return englishBookHasWords(ENGLISH_BOOKS.look);
+  return true;
 }
 
 /** Interact-button text: what pressing E will do at this gate. */

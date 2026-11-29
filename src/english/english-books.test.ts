@@ -2,7 +2,7 @@
 // constants, the Look descriptor pins its 29 ids and one seed unit.
 import { describe, expect, it } from 'vitest';
 import { unitForStage } from './content/units';
-import { ENGLISH_BOOKS } from './english-books';
+import { ENGLISH_BOOKS, type EnglishBook, englishBookHasWords } from './english-books';
 import { ENGLISH_SKILL_IDS } from './english-skill-entries';
 import { LOOK_SKILL_IDS } from './look-skill-ids';
 
@@ -69,5 +69,31 @@ describe('ENGLISH_BOOKS.look', () => {
     ]);
     expect(seed.words).toEqual([]);
     expect(() => look.unitForStage(2)).toThrow('no unit for stage 2');
+  });
+});
+
+describe('englishBookHasWords', () => {
+  it('is false for the empty Look placeholder, true for CEC', () => {
+    expect(englishBookHasWords(ENGLISH_BOOKS.look)).toBe(false);
+    expect(englishBookHasWords(ENGLISH_BOOKS.cec)).toBe(true);
+  });
+
+  it('is false when every stage is wordless', () => {
+    const book: EnglishBook = {
+      ...ENGLISH_BOOKS.look,
+      unitForStage: () => ENGLISH_BOOKS.look.unitForStage(1),
+    };
+    expect(englishBookHasWords(book)).toBe(false);
+  });
+
+  it('skips stages with no unit and finds words in a later stage', () => {
+    const book: EnglishBook = {
+      ...ENGLISH_BOOKS.look,
+      unitForStage: (stage) => {
+        if (stage === 2) return ENGLISH_BOOKS.cec.unitForStage(1);
+        throw new Error(`no unit for stage ${stage}`);
+      },
+    };
+    expect(englishBookHasWords(book)).toBe(true);
   });
 });
