@@ -1,5 +1,37 @@
 # Project changelog
 
+## 2026-11-30 — English two-modes + Look island (Phases 2–5, PRs #105, #110, #111, #114, #120, #121)
+
+Plan: `plans/261126-2130-english-two-modes-look-island/` (phases 1–7). Builds on the
+English Island batch (plan `plans/261126-0700-english-island/`, PRs #80, #81, #82, #83,
+#84, #85, #86, #90, #91: island region, engine, CEC content, voice clips, pack
+client; English in daily practice, PR #94).
+
+### What merged
+
+- #97 Phase 1 (muse-min): engine per-book split — one `EnglishBook` descriptor per
+  book; CEC becomes book `cec`, no behaviour change.
+- #105 Phase 2: mode select + English home — two welcome buttons, `playMode` in
+  settings, lazily imported English home with 8 stage cards, exit target so island
+  runs return to the home.
+- #110 Phase 3: Look island shell — region, road, gate (requires the bridge), shared
+  English level scene, empty-book guard; #111 gate shows "Sắp ra mắt" while the Look
+  book has no words (it opens itself when content lands).
+- #114 Phase 4 (muse-min): Look's own content — 29 `en-look-*` skills, 8 stages, own
+  sticker page; the gate auto-opened.
+- #120 Phase 5: Look audio clips — 206 own clips + 94 texts reusing the CEC clip by
+  hash; separate generated map; the generator gains `--book look`; the CEC run stays
+  byte-identical.
+- #121 R180 follow-up: the daily speaker looks in both audio maps, so Look sentences
+  in "Luyện tập hôm nay" play Look clips instead of the machine voice.
+
+### Still open (reviewer)
+
+- Phase 6: per-book pack function (`tools/english-pack` does not exist yet).
+- Phase 7 parity: baselines re-shot by the reviewer after the `parity-change` PRs;
+  the docs step is this PR.
+- Parent plan Phase 4: book pack function + deploy.
+
 ## 2026-11-30 — T4 tie-break in planLessonRun (R174, PR #119)
 
 Stacks on PR #118. `planLessonRun` now sorts by box ascending, then

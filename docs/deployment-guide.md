@@ -99,6 +99,47 @@ Two layers, in order:
    worker-less until a fixed build is ready). The kill-switch file must never stay
    deployed and never be added to `public/` — it lives in `tools/` for that reason.
 
+## English audio clips and the book pack
+
+### Audio clips (shipped)
+
+English clips are static files, regenerated with the Kokoro generator — no deploy
+step beyond the normal build:
+
+```sh
+node tools/english-audio/generate-clips.mjs --book cec    # default; 232 clips
+node tools/english-audio/generate-clips.mjs --book look   # 206 own clips
+node tools/english-audio/generate-clips.mjs --book look --seed  # seed subset only
+```
+
+Kokoro-82M, voice `af_heart`, speed 0.9; re-running regenerates only clips whose
+text, voice or speed changed. CEC clips live in `public/english-audio/` with the map
+`src/english/content/audio-map.ts`; Look clips in `public/english-audio/look/` with
+the map `src/english/content/look/audio-map-look.ts` (identical texts reuse the CEC
+clip by text hash). Clips are excluded from the service-worker precache
+(`globIgnores: ['english-audio/**']` in `vite.config.ts`) and served through a
+runtime `CacheFirst` cache, so they load lazily and never bloat the app shell.
+Credits: `public/english-audio/AUDIO-CREDITS.md`.
+
+### Book pack (client shipped, function pending)
+
+The pack client (`src/english/pack/`) is in the build; the server function is not.
+The contract (`src/english/english-pack-contract.ts`) pins `POST /api/english-pack`,
+parts `items` | `images`, stages 1–8, `book` absent = `cec`, and
+`Cache-Control: no-store`. The family passphrase lives in the env var
+`ENGLISH_PACK_PASSPHRASE` — the author sets it; name it, never its value, in any
+doc, comment or log. The client sends the passphrase only in the POST body and
+validates every response with `isEnglishPack()` before use.
+
+What is pending (reviewer-owned, parent Phase 4 and two-modes Phase 6): the function
+`api/english-pack.mjs` itself, the pack build tooling (`build-pack.mjs`,
+`check-overlap.mjs`, `emit-pack-function.mjs`) and the deploy step that emits the
+function. None of those files exist in the repo yet — do not add an emit step to a
+deploy before they land. The repo holds only own content; nothing in `public/` or
+the bundle is pack content. Until the function exists, a deploy ships no pack and
+the unlock dialog reports the pack as unavailable (the client maps any non-200
+response to `pack-unavailable`).
+
 ## Save codes and origins
 
 Progress does NOT move across origins: localStorage stays on the old domain.
