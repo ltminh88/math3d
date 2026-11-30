@@ -6,13 +6,20 @@ import { FLUENCY_ORDER } from '../learning/curriculum-tables';
 import type { DistractorContext } from '../learning/distractor-classes';
 import { pickDistractors, placeAnswer } from '../learning/distractor-picker';
 import { expressionChoice } from '../learning/expression-choice';
-import { type FactKey, mulKey, parseFactKey } from '../learning/fact-key';
+import { type FactKey, mulKey } from '../learning/fact-key';
 import type { FactStat } from '../learning/learning-types';
-import { pick, type Rng } from '../learning/seeded-rng';
+import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import { planSession } from '../learning/session-planner';
-import type { AnswerOption, Question, QuizMode } from './question-types';
+import type { Question, QuizMode } from './question-types';
 import { chooseWordProblemSkill, wordProblemDue } from './quiz-reasoning-slot';
 import { buildWordProblemQuestion, WORD_PROBLEM_SKILLS } from './quiz-word-problem-question';
+import {
+  nearFactorDistractors,
+  orientTableFact,
+  pickTableForm,
+  TABLE_GROUP_NOUN_COUNT,
+  type TableQuestionForm,
+} from './table-question-forms';
 
 /** Facts drilled for a table filter (0 = all tables, the original 90 directed facts pooled). */
 export function quizFactPool(table: number): { pool: FactKey[]; tables: number[] } {
@@ -22,16 +29,57 @@ export function quizFactPool(table: number): { pool: FactKey[]; tables: number[]
   return { pool: [...pool], tables };
 }
 
-/** Which factor is the table (`a` groups of `b`): the filtered table, else a random valid one. */
-function orient(key: FactKey, table: number, rng: Rng): [number, number] {
-  const parsed = parseFactKey(key);
-  if (parsed?.op !== 'mul') throw new Error(`quiz: not a multiplication fact "${key}"`);
-  const { min, max } = parsed;
-  if (table === min || table === max) return [table, table === min ? max : min];
-  const ways: Array<[number, number]> = [[min, max]];
-  if (min !== max) ways.push([max, min]);
-  const valid = ways.filter(([a]) => TABLES.includes(a));
-  return pick(rng, valid.length ? valid : ways);
+export function buildQuizQuestion(key: FactKey, ctx: QuizQuestionContext, rng: Rng): Question {
+  const [a, b] = orientTableFact(key, ctx.table, rng);
+  const product = a * b;
+  const review = (ctx.stat?.attempts ?? 0) > 0 && ctx.stat?.box === 1;
+  if (ctx.mode === 'bridge') {
+    const choice = expressionChoice(key, a, b, rng);
+    const options = choice.expressions.map((e) => ({
+      value: evaluate(e),
+      label: e.replace(' x ', ' × '),
+    }));
+    return { id: `m${a}_${b}`, factKey: key, a, b, answer: product, options, review };
+  }
+  // Practice mode (R188): the same fact shows in several forms; the box gates
+  // the hard forms and the fact's `seen` list keeps the just-shown form away.
+  const box = ctx.stat?.box ?? 1;
+  const form: TableQuestionForm = pickTableForm('mul', box, b, key, ctx.stat?.seen, rng);
+  const errorBank = ctx.stat?.errs ?? [];
+  let ask: number;
+  let distractors: number[];
+  let nounIndex: number | undefined;
+  if (form === 'find-factor-a' || form === 'div-link') {
+    ask = a;
+    distractors = nearFactorDistractors(ask, b, rng);
+  } else if (form === 'find-factor-b') {
+    ask = b;
+    distractors = nearFactorDistractors(ask, a, rng);
+  } else if (form === 'count-on') {
+    ask = product;
+    distractors = [(b - 1) * a, (b + 1) * a];
+  } else {
+    ask = product;
+    if (form === 'groups') nounIndex = randInt(rng, 0, TABLE_GROUP_NOUN_COUNT - 1);
+    distractors = pickThreeChoiceDistractors(
+      { factKey: key, a, b, answer: product, errorBank },
+      rng,
+    );
+  }
+  const { choices } = placeAnswer(ask, distractors, rng);
+  const options = choices.map((value) => ({ value, label: String(value) }));
+  return {
+    id: `m${a}_${b}`,
+    factKey: key,
+    a,
+    b,
+    answer: ask,
+    options,
+    review,
+    form,
+    c: product,
+    nounIndex,
+  };
 }
 
 /**
@@ -59,26 +107,6 @@ export interface QuizQuestionContext {
   mode: QuizMode;
   table: number;
   stat?: FactStat;
-}
-
-export function buildQuizQuestion(key: FactKey, ctx: QuizQuestionContext, rng: Rng): Question {
-  const [a, b] = orient(key, ctx.table, rng);
-  const answer = a * b;
-  let options: AnswerOption[];
-  if (ctx.mode === 'bridge') {
-    const choice = expressionChoice(key, a, b, rng);
-    options = choice.expressions.map((e) => ({
-      value: evaluate(e),
-      label: e.replace(' x ', ' × '),
-    }));
-  } else {
-    const errorBank = ctx.stat?.errs ?? [];
-    const distractors = pickThreeChoiceDistractors({ factKey: key, a, b, answer, errorBank }, rng);
-    const { choices } = placeAnswer(answer, distractors, rng);
-    options = choices.map((value) => ({ value, label: String(value) }));
-  }
-  const review = (ctx.stat?.attempts ?? 0) > 0 && ctx.stat?.box === 1;
-  return { id: `m${a}_${b}`, factKey: key, a, b, answer, options, review };
 }
 
 export interface PlannerContext {

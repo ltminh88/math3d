@@ -2,6 +2,8 @@
 
 export type Rng = () => number;
 
+import type { TableQuestionForm } from './table-question-forms';
+
 /** 'bridge' renders options as expressions (`7 × 8`); any other mode renders products. */
 export type QuizMode = 'bridge' | 'practice' | (string & {});
 
@@ -32,6 +34,12 @@ export interface Question {
   options: AnswerOption[];
   /** The fact was answered before and sits in Leitner box 1 (shown as a review). */
   review: boolean;
+  /** Table-fact form (R188); absent for bridge/word-problem questions. */
+  form?: TableQuestionForm;
+  /** The big number of the triple: product (mul) or dividend (div). Set when `form` is set. */
+  c?: number;
+  /** Index into the groups-story nouns (table-form-strings); set for the `groups` form. */
+  nounIndex?: number;
   /** Set for a reasoning word problem (`factKey` is its `sk:` key, options are numbers). */
   word?: WordProblem;
 }

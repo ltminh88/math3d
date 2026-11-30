@@ -3,13 +3,14 @@
 import type { Question } from './question-types';
 
 export function hintText(question: Pick<Question, 'a' | 'b' | 'answer'>, level: number): string {
-  const { a, b, answer } = question;
+  const { a, b } = question;
   switch (level) {
     case 1:
       return `Có ${a} nhóm, mỗi nhóm ${b} viên đá. Hãy đếm từng nhóm nhé!`;
     case 2:
       return `Cộng các nhóm lại: ${Array(a).fill(b).join(' + ')} = ?`;
     default:
-      return `${a} nhóm, mỗi nhóm ${b} viên đá: ${a} × ${b} = ${answer}. Mình cùng thử lại nhé!`;
+      // The product comes from the factors, not `answer`: the asked value varies by form.
+      return `${a} nhóm, mỗi nhóm ${b} viên đá: ${a} × ${b} = ${a * b}. Mình cùng thử lại nhé!`;
   }
 }
