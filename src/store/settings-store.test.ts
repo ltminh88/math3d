@@ -114,4 +114,14 @@ describe('settings store', () => {
       playMode: 'english',
     });
   });
+
+  it('persists quickCheckAt and drops bad values', () => {
+    const storage = memory();
+    createSettingsStore(storage).update({ quickCheckAt: 1796000000000 });
+    expect(createSettingsStore(storage).get().quickCheckAt).toBe(1796000000000);
+    expect(createSettingsStore(memory('{}')).get().quickCheckAt).toBeUndefined();
+    expect(
+      createSettingsStore(memory(JSON.stringify({ quickCheckAt: 'soon' }))).get().quickCheckAt,
+    ).toBeUndefined();
+  });
 });

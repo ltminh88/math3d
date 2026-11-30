@@ -17,6 +17,8 @@ export interface Settings {
   questCollapsed: boolean;
   /** The welcome mode the child picked last; the welcome pre-selects it. */
   playMode: PlayMode;
+  /** Epoch ms of the last quick check (Phase 5B); absent = never done. */
+  quickCheckAt?: number;
 }
 
 export const DEFAULT_SETTINGS: Readonly<Settings> = {
@@ -63,6 +65,10 @@ export function sanitizeSettings(raw: unknown): Settings {
     music: bool(r.music, d.music),
     questCollapsed: bool(r.questCollapsed, d.questCollapsed),
     playMode: r.playMode === 'game' || r.playMode === 'english' ? r.playMode : d.playMode,
+    quickCheckAt:
+      typeof r.quickCheckAt === 'number' && Number.isFinite(r.quickCheckAt)
+        ? r.quickCheckAt
+        : undefined,
   };
 }
 
