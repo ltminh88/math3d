@@ -66,3 +66,65 @@ describe('validateDelta with skill keys', () => {
     reopened.close();
   });
 });
+
+describe('validateDelta with stage stars', () => {
+  const withLevels = (stageStars: readonly number[]) => ({
+    ...delta({}),
+    levels: { island: { stars: 1, bestScore: 0, stageStars } },
+  });
+
+  it('accepts 49 and 52 stage-star entries (the two English books)', () => {
+    expect(() =>
+      validateDelta(withLevels(Array.from({ length: 49 }, () => 1)), 'p1'),
+    ).not.toThrow();
+    expect(() =>
+      validateDelta(withLevels(Array.from({ length: 52 }, () => 1)), 'p1'),
+    ).not.toThrow();
+  });
+
+  it('rejects 65 entries and a star value above 3', () => {
+    expect(() => validateDelta(withLevels(Array.from({ length: 65 }, () => 1)), 'p1')).toThrow(
+      InvalidDeltaError,
+    );
+    expect(() => validateDelta(withLevels([1, 4]), 'p1')).toThrow(InvalidDeltaError);
+  });
+
+  it('a stage-9 island run commits and survives reload', async () => {
+    let n = 0;
+    const newId = () => `id-${++n}`;
+    const name = `stage9-delta-${Date.now()}`;
+    const store = await openGameStore({ dbName: name, newId });
+    const profileId = store.getSnapshot().profile.id;
+    const record = async (stage?: number) => {
+      const recorder = createSessionRecorder({
+        profileId,
+        levelId: 'island',
+        sessionNo: 1,
+        ...(stage === undefined ? {} : { stage }),
+        getStat: (key) => store.getSnapshot().factStats[key],
+        now: () => 1000,
+        newId,
+      });
+      recorder.recordQuestion({
+        factKey: 'sk:en-letters-a-d',
+        ms: 4000,
+        correct: true,
+        firstTry: true,
+        usedHint: false,
+        wrongAnswers: [],
+      });
+      await store.commitSession(recorder.finish().delta);
+    };
+    // Stage 1 first: the store only keeps `stageStars` once stage 1 has stars
+    // (the `stageStars[0] === stars` invariant), and real play reaches stage 9
+    // only through the gate chain anyway.
+    await record();
+    await record(9);
+    store.close();
+    const reopened = await openGameStore({ dbName: name, newId });
+    const stageStars = reopened.getSnapshot().levelProgress.island?.stageStars;
+    expect(stageStars).toHaveLength(9);
+    expect(stageStars?.[8]).toBeGreaterThan(0);
+    reopened.close();
+  });
+});

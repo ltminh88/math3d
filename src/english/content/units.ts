@@ -1,7 +1,7 @@
 // Stage units (Phase 2A): the 8 island stages, each with its own word pool
 // and skill pool. Stages 1–7 teach one letter block plus two topics and one
 // pattern (stage 1 keeps the Phase 0 seed skills); stage 8 reviews A–Z with
-// the whole bank and all 41 skills. The "+R" review in the plan is realised
+// the whole bank and all 45 skills. The "+R" review in the plan is realised
 // by the topic words: they reach back into earlier blocks, so earlier words
 // reappear in listen and match items. A unit's `items` stays empty — the
 // generator builds items from the unit's words and the pattern banks.
@@ -37,8 +37,17 @@ function unit(
   title: string,
   skillIds: readonly EnglishSkillId[],
   words: readonly EnglishWord[],
+  extra?: Pick<EnglishUnit, 'rounds' | 'kind' | 'block'>,
 ): EnglishUnit {
-  return { id: `unit-${stage}`, stage, title, skillIds, words: uniqueWords(words), items: [] };
+  return {
+    id: `unit-${stage}`,
+    stage,
+    title,
+    skillIds,
+    words: uniqueWords(words),
+    items: [],
+    ...extra,
+  };
 }
 
 /** The 8 stage units, in stage order. */
@@ -120,7 +129,7 @@ export const ENGLISH_UNITS: readonly EnglishUnit[] = [
     ['en-letters-y-z', 'en-sounds-y-z', 'en-words-y-z', 'en-topic-colors', 'en-topic-family'],
     [...WORD_BANK_Y_Z, ...topicWords('colors', 'family')],
   ),
-  unit(8, 'A–Z', ENGLISH_SKILL_IDS, ENGLISH_WORD_BANK),
+  unit(8, 'A–Z', ENGLISH_SKILL_IDS, ENGLISH_WORD_BANK, { kind: 'review' }),
 ];
 
 /** The unit for a stage (1–8); throws for any other stage. */

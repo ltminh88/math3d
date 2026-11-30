@@ -27,6 +27,16 @@ const BRITISH = [
   'jumper',
   'pyjamas',
 ];
+
+// The four expansion new-kind skills have no generator body yet (3B owns
+// them) and their stage maps are empty, so no run yields them — exempt them
+// from the generate/pool assertions until 3B lands.
+const NEW_KIND_SKILLS: readonly EnglishSkillId[] = [
+  'en-look-trace',
+  'en-look-initial-sound-match',
+  'en-look-listen-sentence',
+  'en-look-read-answer',
+];
 const wordsOf = (text: string): string[] =>
   text
     .toLowerCase()
@@ -118,7 +128,7 @@ describe('phonics', () => {
 });
 
 describe('units', () => {
-  it('cover stages 1–8 exactly once, with valid skill ids, and all 29 skills', () => {
+  it('cover stages 1–8 exactly once, with valid skill ids, and all 33 skills', () => {
     expect(LOOK_UNITS.map((u) => u.stage)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
     const covered = new Set(LOOK_UNITS.flatMap((u) => u.skillIds));
     for (const skillId of LOOK_SKILL_IDS) {
@@ -142,6 +152,7 @@ describe('units', () => {
   it('every word skill pool in every unit has ≥ 4 words with distinct pictures', () => {
     for (const unit of LOOK_UNITS) {
       for (const skillId of unit.skillIds) {
+        if (NEW_KIND_SKILLS.includes(skillId)) continue;
         if (skillId.endsWith('-pattern')) continue;
         const pool = poolFor(skillId, unit);
         expect(pool.length, `${skillId} pool in stage ${unit.stage}`).toBeGreaterThanOrEqual(4);
@@ -162,6 +173,7 @@ describe('units', () => {
     };
     for (const unit of LOOK_UNITS) {
       for (const skillId of unit.skillIds) {
+        if (NEW_KIND_SKILLS.includes(skillId)) continue;
         expect(distinct(unit, skillId), `${skillId} in stage ${unit.stage}`).toBeGreaterThanOrEqual(
           4,
         );

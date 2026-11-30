@@ -1,5 +1,5 @@
 // English books (two-modes Phase 1): the CEC descriptor equals today's
-// constants, the Look descriptor pins its 29 ids and one seed unit.
+// constants, the Look descriptor pins its 33 ids and one seed unit.
 import { describe, expect, it } from 'vitest';
 import { unitForStage } from './content/units';
 import { ENGLISH_BOOKS, type EnglishBook, englishBookHasWords } from './english-books';
@@ -8,31 +8,35 @@ import type { EnglishWord } from './english-types';
 import { LOOK_SKILL_IDS } from './look-skill-ids';
 
 describe('ENGLISH_BOOKS.cec', () => {
-  it('mirrors today constants: 8 stages, 8 rounds, 41 skills, pack key current', () => {
+  it('mirrors today constants: 8 stages, 8 rounds, 45 skills, pack key current', () => {
     const cec = ENGLISH_BOOKS.cec;
     expect(cec.id).toBe('cec');
     expect(cec.levelId).toBe('island');
     expect(cec.stages).toBe(8);
     expect(cec.rounds).toBe(8);
     expect(cec.skillIds).toBe(ENGLISH_SKILL_IDS);
-    expect(cec.skillIds).toHaveLength(41);
+    expect(cec.skillIds).toHaveLength(45);
     expect(cec.packKey).toBe('current');
     expect(cec.spelling).toBe('en-US');
     expect(cec.stageNames).toEqual(['A–D', 'E–H', 'I–L', 'M–P', 'Q–T', 'U–X', 'Y–Z', 'A–Z']);
     expect(cec.unitForStage(1)).toBe(unitForStage(1));
     expect(cec.unitForStage(8).skillIds).toBe(ENGLISH_SKILL_IDS);
+    // roundsFor reads the unit's override (absent today → the book's 8).
+    expect(cec.roundsFor(1)).toBe(8);
+    expect(cec.roundsFor(8)).toBe(8);
+    expect(cec.stages).toBe(cec.stageNames.length);
   });
 });
 
 describe('ENGLISH_BOOKS.look', () => {
-  it('pins 29 ids in order, 8 stages, pack key look, real units', () => {
+  it('pins 33 ids in order, 8 stages, pack key look, real units', () => {
     const look = ENGLISH_BOOKS.look;
     expect(look.id).toBe('look');
     expect(look.levelId).toBe('look');
     expect(look.stages).toBe(8);
     expect(look.rounds).toBe(8);
     expect(look.skillIds).toBe(LOOK_SKILL_IDS);
-    expect(look.skillIds).toHaveLength(29);
+    expect(look.skillIds).toHaveLength(33);
     expect(look.skillIds.slice(0, 3)).toEqual([
       'en-look-starter-numbers',
       'en-look-starter-colors',
@@ -44,9 +48,15 @@ describe('ENGLISH_BOOKS.look', () => {
     expect(look.skillIds.slice(15, 27)).toEqual(
       [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => `en-look-u${n}-pattern`),
     );
-    expect(look.skillIds.slice(27)).toEqual([
+    expect(look.skillIds.slice(27, 29)).toEqual([
       'en-look-phonics-initial',
       'en-look-phonics-short-vowels',
+    ]);
+    expect(look.skillIds.slice(29)).toEqual([
+      'en-look-trace',
+      'en-look-initial-sound-match',
+      'en-look-listen-sentence',
+      'en-look-read-answer',
     ]);
     expect(look.packKey).toBe('look');
     expect(look.spelling).toBe('en-US');
@@ -70,6 +80,10 @@ describe('ENGLISH_BOOKS.look', () => {
     ]);
     expect(starter.words.length).toBeGreaterThan(20);
     expect(look.unitForStage(8).skillIds).toBe(LOOK_SKILL_IDS);
+    expect(look.unitForStage(8).kind).toBe('review');
+    expect(ENGLISH_BOOKS.cec.unitForStage(8).kind).toBe('review');
+    expect(look.roundsFor(1)).toBe(8);
+    expect(look.stages).toBe(look.stageNames.length);
     expect(() => look.unitForStage(0)).toThrow('no unit for stage 0');
     expect(() => look.unitForStage(9)).toThrow('no unit for stage 9');
   });

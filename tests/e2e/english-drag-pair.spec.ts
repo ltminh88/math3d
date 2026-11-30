@@ -61,6 +61,8 @@ async function answerRight(page: Page, tap: boolean): Promise<void> {
       );
     }
   } else {
+    if (expected.kind !== 'order-words')
+      throw new Error(`answer helper: unexpected kind ${expected.kind}`);
     for (const word of expected.words) {
       await tapOrClick(page.getByRole('button', { name: word, exact: true }), tap);
     }

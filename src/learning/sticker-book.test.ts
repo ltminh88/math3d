@@ -97,8 +97,8 @@ it('a Look skill at box 4 is earned on the Look 1 page, at box 3 it is not', () 
   expect(deriveStickers({ 'sk:en-look-u1-words': stat(3) })).toContainEqual(
     expect.objectContaining({ id: 'sk:en-look-u1-words', earned: false, box: 3 }),
   );
-  expect(topicProgress(deriveStickers({}), 'english-look')).toEqual({ earned: 0, total: 29 });
-  expect(topicProgress(deriveStickers({}), 'english')).toEqual({ earned: 0, total: 41 });
+  expect(topicProgress(deriveStickers({}), 'english-look')).toEqual({ earned: 0, total: 33 });
+  expect(topicProgress(deriveStickers({}), 'english')).toEqual({ earned: 0, total: 45 });
 });
 
 it('a table needs 13 of 18 facts at box 4 (70%): 13 earns, 12 does not', () => {

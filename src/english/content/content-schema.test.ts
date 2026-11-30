@@ -1,6 +1,6 @@
 // Content schema test (Phase 2A): the gate for references and item shape.
 // - every referenced id exists (topic words in the bank, unit skills in the
-//   41-skill catalog, stages 1–8 exactly once);
+//   45-skill catalog, stages 1–8 exactly once);
 // - every skill in every unit can generate ≥ 4 distinct own items;
 // - order-words sentences have one correct order (3–6 distinct words);
 // - fill-pattern: 1 blank, 2–4 options (≥ 4 distinct blank words per pattern);
@@ -19,6 +19,16 @@ import { ENGLISH_UNITS, unitForStage } from './units';
 import { ENGLISH_WORD_BANK } from './word-bank';
 
 const byName = new Map(ENGLISH_WORD_BANK.map((w) => [w.word, w]));
+
+// The four expansion new-kind skills have no generator body yet (3A/3B own
+// them) and their stage maps are empty, so no run yields them — exempt them
+// from the generate/pool assertions until their phases land.
+const NEW_KIND_SKILLS: readonly EnglishSkillId[] = [
+  'en-trace-lower',
+  'en-trace-upper',
+  'en-initial-sound-match',
+  'en-listen-sentence',
+];
 
 describe('word bank', () => {
   it('has unique lowercase names, each with a picture', () => {
@@ -102,7 +112,7 @@ describe('units', () => {
     }
   });
 
-  it('cover every one of the 41 skills in at least one stage', () => {
+  it('cover every one of the 45 skills in at least one stage', () => {
     const covered = new Set(ENGLISH_UNITS.flatMap((u) => u.skillIds));
     for (const skillId of ENGLISH_SKILL_IDS) {
       expect(covered.has(skillId), `${skillId} is in no unit`).toBe(true);
@@ -120,6 +130,7 @@ describe('units', () => {
   it('every word skill pool in every unit has ≥ 4 words', () => {
     for (const unit of ENGLISH_UNITS) {
       for (const skillId of unit.skillIds) {
+        if (NEW_KIND_SKILLS.includes(skillId)) continue;
         if (skillId.startsWith('en-pattern-')) continue;
         const pool = poolFor(skillId, unit);
         expect(pool.length, `${skillId} pool in stage ${unit.stage}`).toBeGreaterThanOrEqual(4);
@@ -140,6 +151,7 @@ describe('units', () => {
     };
     for (const unit of ENGLISH_UNITS) {
       for (const skillId of unit.skillIds) {
+        if (NEW_KIND_SKILLS.includes(skillId)) continue;
         expect(
           distinct(unit, skillId),
           `${skillId} in stage ${unit.stage} has < 4 distinct items`,

@@ -77,7 +77,7 @@ const code = (version: number, payload: unknown): string => {
 const tuple = (id: string): unknown[] => [id, 1, 1, 100, 2, 1, 0];
 
 describe('M3D5 save code', () => {
-  it('still encodes M3D5 (kept for tests and fixtures; export writes M3D6)', () => {
+  it('still encodes M3D5 (kept for tests and fixtures; export writes M3D7)', () => {
     expect(encodeSaveCodeV5(snapshot(), audio)).toMatch(/^M3D5-[A-Za-z0-9_-]+-[0-9a-f]{8}$/);
   });
 
@@ -286,8 +286,8 @@ describe('M3D1/M3D3/M3D4 still decode exactly as shipped', () => {
     ).not.toBe('no error');
   });
 
-  it('a version 7 code is rejected', () => {
-    expect(reason(() => decodeSaveCode(code(7, {})))).toBe('version');
+  it('a version 8 code is rejected', () => {
+    expect(reason(() => decodeSaveCode(code(8, {})))).toBe('version');
   });
 
   it('knows every level a gate opens (a new gate needs no new version now)', () => {

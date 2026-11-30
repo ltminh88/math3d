@@ -136,8 +136,8 @@ export const TOPIC_SKILLS: Readonly<Record<Exclude<StickerTopic, 'tables'>, read
   time: skillsOfFamily('time'),
   money: skillsOfFamily('money'),
   data: skillsOfFamily('data'),
-  // English is two books on two pages: CEC's 41 skills stay on the English
-  // page; the 29 Look skills get their own "Look 1" page (Phase 4).
+  // English is two books on two pages: CEC's 45 skills stay on the English
+  // page; the 33 Look skills get their own "Look 1" page (Phase 4).
   english: ENGLISH_SKILL_IDS,
   'english-look': LOOK_SKILL_IDS,
 };

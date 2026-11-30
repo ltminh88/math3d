@@ -57,6 +57,8 @@ function openLevelRun(
     nextStage({
       stages: definition.stages,
       stageStars: progress?.stageStars ?? [],
+      legacyStages: definition.legacyStages,
+      unlockStars: definition.unlockStars,
     });
   const recorder = createSessionRecorder({
     profileId: store.getSnapshot().profile.id,

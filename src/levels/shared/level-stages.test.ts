@@ -53,3 +53,46 @@ describe('level stages', () => {
     expect(nextStage(done)).toBe(1);
   });
 });
+
+describe('appended-stage gate (expansion Phase 0)', () => {
+  // The two English books: stages 1–8 keep the 1-star gate, later stages need
+  // 2 stars on the previous stage.
+  const english = (stageStars: readonly number[]): StageProgress => ({
+    stages: 12,
+    stageStars,
+    legacyStages: 8,
+    unlockStars: 2,
+  });
+
+  it('1 star on stage 8 opens stage 9 (legacy gate)', () => {
+    const p = english([1, 1, 1, 1, 1, 1, 1, 1]);
+    expect(stageStatus(p, 9)).toBe('open');
+    expect(nextStage(p)).toBe(9);
+  });
+
+  it('1 star on stage 9 keeps stage 10 locked (new gate needs 2)', () => {
+    const p = english([1, 1, 1, 1, 1, 1, 1, 1, 1]);
+    expect(stageStatus(p, 10)).toBe('locked');
+    expect(nextStage(p)).toBe(10);
+  });
+
+  it('2 stars on stage 9 open stage 10', () => {
+    const p = english([1, 1, 1, 1, 1, 1, 1, 1, 2]);
+    expect(stageStatus(p, 10)).toBe('open');
+  });
+
+  it('grandfather: a starred later stage stays open even with 1 star behind it', () => {
+    // Stage 12 earned a star before the gate tightened (or via a save code);
+    // stage 11 has only 1 star, which would not open 12 under the new gate.
+    const p = english([1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1]);
+    expect(stageStatus(p, 12)).toBe('completed');
+    expect(stagesCompleted(p)).toBe(12);
+  });
+
+  it('a math level without gate fields behaves exactly as today', () => {
+    const p: StageProgress = { stages: 6, stageStars: [2, 1] };
+    expect(stageStatus(p, 3)).toBe('open');
+    expect(stageStatus(p, 4)).toBe('locked');
+    expect(nextStage(p)).toBe(3);
+  });
+});

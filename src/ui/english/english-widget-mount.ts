@@ -4,15 +4,20 @@
 // paints its own states (correct / wrong / revealed / gloss).
 import { ENGLISH_WORD_BANK } from '../../english/content/word-bank';
 import type { EnglishItem } from '../../english/english-types';
+import { kindTraits } from './english-kind-traits';
 import type {
   EnglishWidget,
   EnglishWidgetHooks,
   EnglishWidgetOptions,
 } from './english-widget-layout';
 import { mountFillChoice } from './fill-choice';
+import { mountInitialSoundGrid } from './initial-sound-grid';
 import { mountLetterChoice } from './letter-choice';
 import { mountPictureChoiceGrid } from './picture-choice-grid';
+import { mountReadAnswerCard } from './read-answer-card';
+import { mountSentenceChoice } from './sentence-choice';
 import { mountTapPairMatcher } from './tap-pair-matcher';
+import { mountTraceLetterPad } from './trace-letter-pad';
 import { mountWordTileOrder } from './word-tile-order';
 
 /**
@@ -34,7 +39,15 @@ export function glossesFor(item: EnglishItem): { word: string; vi: string }[] {
           ? [item.sentence[item.blankIndex] as string]
           : item.kind === 'match-pairs'
             ? item.pairs.map((p) => p.word)
-            : item.words.map(singular).filter((w) => byWord.has(w));
+            : item.kind === 'trace-letter'
+              ? [item.letter]
+              : item.kind === 'listen-choose-sentence'
+                ? item.sentence.split(' ')
+                : item.kind === 'read-and-answer'
+                  ? [...item.text.join(' ').split(' '), ...item.question.split(' ')]
+                  : item.kind === 'same-initial-sound'
+                    ? item.choices.map((c) => c.word)
+                    : item.words.map(singular).filter((w) => byWord.has(w));
   const out: { word: string; vi: string }[] = [];
   for (const word of words) {
     const key = singular(word);
@@ -59,6 +72,14 @@ export function speakTextFor(item: EnglishItem): string {
       return item.pairs.map((p) => p.word).join(', ');
     case 'order-words':
       return item.question ? `${item.question} ${item.words.join(' ')}` : item.words.join(' ');
+    case 'trace-letter':
+      return item.letter;
+    case 'listen-choose-sentence':
+      return item.sentence;
+    case 'read-and-answer':
+      return `${item.question} ${item.text.join(' ')}`;
+    case 'same-initial-sound':
+      return item.sound;
   }
 }
 
@@ -68,9 +89,12 @@ export function mountWidget(
   onSpeak: (text: string) => void,
   hideWord: boolean,
 ): EnglishWidget {
+  // The traits table gates the "🔊 Nghe" button: read-and-answer speaks per
+  // text line from its own widget (3B), so the run button stays off for it.
+  const traits = kindTraits(item.kind);
   const options: EnglishWidgetOptions = {
     glosses: glossesFor(item),
-    speak: { onSpeak: () => onSpeak(speakTextFor(item)) },
+    ...(traits.speakPrompt ? { speak: { onSpeak: () => onSpeak(speakTextFor(item)) } } : {}),
     hideWord,
   };
   switch (item.kind) {
@@ -84,5 +108,13 @@ export function mountWidget(
       return mountTapPairMatcher(item, hooks, options);
     case 'order-words':
       return mountWordTileOrder(item, hooks, options);
+    case 'trace-letter':
+      return mountTraceLetterPad(item, hooks, options);
+    case 'listen-choose-sentence':
+      return mountSentenceChoice(item, hooks, options);
+    case 'read-and-answer':
+      return mountReadAnswerCard(item, hooks, options);
+    case 'same-initial-sound':
+      return mountInitialSoundGrid(item, hooks, options);
   }
 }

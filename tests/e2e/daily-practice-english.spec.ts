@@ -1,7 +1,7 @@
 // Daily practice, English Island Phase 6: seeded English stats + the island
 // unlocked mix at most 2 English items into "Luyện tập hôm nay", answerable
 // by tap; a locked island mixes none. The sticker book shows the English page
-// (0/41) from the stats alone.
+// (0/45) from the stats alone.
 import { type Page, type TestInfo, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
 
@@ -80,6 +80,8 @@ async function answerEnglishRight(page: Page, tap: boolean): Promise<void> {
       );
     }
   } else {
+    if (expected.kind !== 'order-words')
+      throw new Error(`answer helper: unexpected kind ${expected.kind}`);
     for (const word of expected.words) {
       await tapOrClick(page.getByRole('button', { name: word, exact: true }), tap);
     }
@@ -143,5 +145,5 @@ test('sticker book shows the English page', async ({ page }, testInfo) => {
   await expect(tab).toBeVisible();
   if (tap) await tab.tap();
   else await tab.click();
-  await expect(page.locator('.sticker-count')).toContainText('0/41');
+  await expect(page.locator('.sticker-count')).toContainText('0/45');
 });

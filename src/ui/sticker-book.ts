@@ -84,6 +84,11 @@ const TOPIC_EMOJI: Record<StickerTopic, readonly string[]> = {
     '💬',
     '🔤',
     '🔡',
+    // Expansion Phase 0: the four new-kind skills, in LOOK_SKILL_IDS order.
+    '✏️',
+    '🔊',
+    '💬',
+    '📖',
   ],
 };
 

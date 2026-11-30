@@ -10,7 +10,11 @@ export type EnglishWrongFeedbackKey =
   | 'wrongLetter'
   | 'wrongFill'
   | 'wrongPairs'
-  | 'wrongOrder';
+  | 'wrongOrder'
+  | 'wrongTrace'
+  | 'wrongListenSentence'
+  | 'wrongRead'
+  | 'wrongInitialSound';
 
 export function englishWrongFeedback(item: EnglishItem): EnglishWrongFeedbackKey {
   switch (item.kind) {
@@ -24,5 +28,13 @@ export function englishWrongFeedback(item: EnglishItem): EnglishWrongFeedbackKey
       return 'wrongPairs';
     case 'order-words':
       return 'wrongOrder';
+    case 'trace-letter':
+      return 'wrongTrace';
+    case 'listen-choose-sentence':
+      return 'wrongListenSentence';
+    case 'read-and-answer':
+      return 'wrongRead';
+    case 'same-initial-sound':
+      return 'wrongInitialSound';
   }
 }

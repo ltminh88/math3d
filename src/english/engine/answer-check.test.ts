@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SEED_UNIT_1 } from '../content/seed-unit-1';
+import type { EnglishItem } from '../english-types';
 import { checkAnswer, expectedOf } from './answer-check';
 
 const listen = SEED_UNIT_1.items[1];
@@ -98,5 +99,97 @@ describe('expectedOf', () => {
         expect(expected.words).toEqual(item.words);
       }
     }
+  });
+});
+
+describe('checkAnswer for the four expansion kinds', () => {
+  const trace: EnglishItem = {
+    kind: 'trace-letter',
+    skillId: 'en-trace-lower',
+    source: 'own',
+    letter: 'a',
+    case: 'lower',
+  };
+  const listenSentence: EnglishItem = {
+    kind: 'listen-choose-sentence',
+    skillId: 'en-listen-sentence',
+    source: 'own',
+    sentence: 'I like cats.',
+    choices: ['I like cats.', 'I like dogs.'],
+  };
+  const read: EnglishItem = {
+    kind: 'read-and-answer',
+    skillId: 'en-look-read-answer',
+    source: 'own',
+    text: ['Tom has a red ball.'],
+    question: 'What color is the ball?',
+    choices: ['red', 'blue'],
+    answer: 'red',
+  };
+  const initial: EnglishItem = {
+    kind: 'same-initial-sound',
+    skillId: 'en-initial-sound-match',
+    source: 'own',
+    sound: 'c',
+    choices: [
+      { word: 'cat', picture: '🐱' },
+      { word: 'cake', picture: '🍰' },
+      { word: 'dog', picture: '🐶' },
+      { word: 'bird', picture: '🐦' },
+      { word: 'car', picture: '🚗' },
+      { word: 'fish', picture: '🐟' },
+    ],
+    answers: ['cat', 'cake', 'car'],
+  };
+
+  it('trace-letter: finishing is correct; expectedOf names the letter', () => {
+    expect(checkAnswer(trace, { kind: 'trace-letter' })).toEqual({
+      correct: true,
+      wrongPickIndex: null,
+    });
+    expect(expectedOf(trace)).toEqual({ kind: 'trace-letter', letter: 'a' });
+    expect(() => checkAnswer(trace, { kind: 'listen-choose-sentence', index: 0 })).toThrow(
+      'kind mismatch',
+    );
+  });
+
+  it('listen-choose-sentence and read-and-answer check the chosen line', () => {
+    expect(checkAnswer(listenSentence, { kind: 'listen-choose-sentence', index: 0 })).toEqual({
+      correct: true,
+      wrongPickIndex: null,
+    });
+    expect(checkAnswer(listenSentence, { kind: 'listen-choose-sentence', index: 1 })).toEqual({
+      correct: false,
+      wrongPickIndex: 1,
+    });
+    expect(expectedOf(listenSentence)).toEqual({ kind: 'listen-choose-sentence', index: 0 });
+    expect(checkAnswer(read, { kind: 'read-and-answer', index: 0 }).correct).toBe(true);
+    expect(checkAnswer(read, { kind: 'read-and-answer', index: 1 })).toEqual({
+      correct: false,
+      wrongPickIndex: 1,
+    });
+    expect(expectedOf(read)).toEqual({ kind: 'read-and-answer', index: 0 });
+  });
+
+  it('same-initial-sound needs the exact set, any order', () => {
+    expect(
+      checkAnswer(initial, { kind: 'same-initial-sound', words: ['car', 'cat', 'cake'] }),
+    ).toEqual({
+      correct: true,
+      wrongPickIndex: null,
+    });
+    // A missing answer reports the missed word's choice index.
+    expect(checkAnswer(initial, { kind: 'same-initial-sound', words: ['cat', 'cake'] })).toEqual({
+      correct: false,
+      wrongPickIndex: 4,
+    });
+    // A wrongly picked word reports its own choice index.
+    expect(
+      checkAnswer(initial, { kind: 'same-initial-sound', words: ['cat', 'cake', 'car', 'dog'] }),
+    ).toEqual({ correct: false, wrongPickIndex: 2 });
+    expect(expectedOf(initial)).toEqual({
+      kind: 'same-initial-sound',
+      words: ['cat', 'cake', 'car'],
+    });
   });
 });

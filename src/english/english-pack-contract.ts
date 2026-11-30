@@ -2,6 +2,7 @@
 // `isEnglishPack()` validator. The function itself lands in Phase 4 (reviewer);
 // this file only pins the shapes both sides agree on, so 1B/2A/3B can build
 // against them now. No passphrase or secret lives here — only the env var name.
+import { ENGLISH_BOOKS } from './english-books';
 import { ENGLISH_SKILL_IDS } from './english-skill-entries';
 import type { EnglishBookId, EnglishItem, EnglishPack } from './english-types';
 import { LOOK_SKILL_IDS } from './look-skill-ids';
@@ -12,8 +13,8 @@ export const ENGLISH_PACK_ENDPOINT = '/api/english-pack';
 export const ENGLISH_PACK_PASSPHRASE_ENV = 'ENGLISH_PACK_PASSPHRASE';
 /** Every pack response is `Cache-Control: no-store` (a pack must never be cached). */
 export const ENGLISH_PACK_CACHE_CONTROL = 'no-store';
-/** Stages the pack can be asked for (1–8; omitted = the whole pack). */
-export const ENGLISH_PACK_STAGES = [1, 2, 3, 4, 5, 6, 7, 8] as const;
+// The stage a pack can be asked for is per-book (`stage ≤ book.stages`,
+// checked in `isEnglishPack`) — there is no shared stage list anymore.
 
 export type EnglishPackPart = 'items' | 'images';
 
@@ -85,6 +86,42 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
         v.choices.includes(v.answer) &&
         (v.picture === undefined || v.picture === null || typeof v.picture === 'string')
       );
+    case 'trace-letter': {
+      if (!isNonEmptyString(v.letter) || v.letter.length !== 1) return false;
+      if (!/[a-zA-Z]/.test(v.letter)) return false;
+      if (v.case !== 'lower' && v.case !== 'upper') return false;
+      // The case flag must match the letter's own case.
+      return v.case === 'lower'
+        ? v.letter === v.letter.toLowerCase()
+        : v.letter === v.letter.toUpperCase();
+    }
+    case 'listen-choose-sentence': {
+      if (!isNonEmptyString(v.sentence)) return false;
+      if (!isStringArray(v.choices) || v.choices.length < 2 || v.choices.length > 3) return false;
+      if (!v.choices.every(isNonEmptyString)) return false;
+      return v.choices.includes(v.sentence);
+    }
+    case 'read-and-answer': {
+      if (!isStringArray(v.text) || v.text.length < 1) return false;
+      if (!v.text.every(isNonEmptyString)) return false;
+      if (!isNonEmptyString(v.question)) return false;
+      if (!isStringArray(v.choices) || v.choices.length < 2 || v.choices.length > 3) return false;
+      if (!v.choices.every(isNonEmptyString)) return false;
+      if (!isNonEmptyString(v.answer)) return false;
+      return v.choices.includes(v.answer);
+    }
+    case 'same-initial-sound': {
+      if (!isNonEmptyString(v.sound) || v.sound.length !== 1 || !/[a-zA-Z]/.test(v.sound))
+        return false;
+      if (!Array.isArray(v.choices) || v.choices.length !== 6) return false;
+      if (!v.choices.every(isPictureChoice)) return false;
+      const words = v.choices.map((c) => (isRecord(c) ? c.word : undefined));
+      if (new Set(words).size !== words.length) return false;
+      if (!isStringArray(v.answers) || v.answers.length < 1 || v.answers.length > 3) return false;
+      if (!v.answers.every(isNonEmptyString)) return false;
+      if (new Set(v.answers).size !== v.answers.length) return false;
+      return v.answers.every((a) => words.includes(a));
+    }
     default:
       return false;
   }
@@ -93,8 +130,8 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
 /**
  * Pure pack validator: version 1, an items array of well-formed items whose
  * skill ids exist in the pack's book (`cec` when absent), an optional stage
- * 1–8, and optional image data (string map). It checks shape only — never
- * the passphrase, never the content's origin.
+ * within the book (`stage ≤ book.stages`), and optional image data (string
+ * map). It checks shape only — never the passphrase, never the content's origin.
  */
 export function isEnglishPack(value: unknown): value is EnglishPack {
   if (!isRecord(value)) return false;
@@ -106,7 +143,7 @@ export function isEnglishPack(value: unknown): value is EnglishPack {
     return false;
   if (value.stage !== undefined) {
     if (typeof value.stage !== 'number' || !Number.isInteger(value.stage)) return false;
-    if (value.stage < 1 || value.stage > 8) return false;
+    if (value.stage < 1 || value.stage > ENGLISH_BOOKS[book].stages) return false;
   }
   if (value.images !== undefined) {
     if (!isRecord(value.images)) return false;

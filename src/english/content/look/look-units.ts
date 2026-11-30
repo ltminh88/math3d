@@ -1,7 +1,7 @@
 // Look stage units (two-modes Phase 4): the 8 stages of the Q1 plan —
 // Starter, U1–2 … U11–12, review. A unit's `items` stays empty, like CEC:
 // the generator builds items from the unit's words and the pattern banks.
-// Stage 8 reviews everything with the whole bank and all 29 skills.
+// Stage 8 reviews everything with the whole bank and all 33 skills.
 import type { EnglishSkillId, EnglishUnit, EnglishWord } from '../../english-types';
 import { LOOK_SKILL_IDS } from '../../look-skill-ids';
 import {
@@ -28,6 +28,7 @@ function unit(
   title: string,
   skillIds: readonly EnglishSkillId[],
   words: readonly EnglishWord[],
+  extra?: Pick<EnglishUnit, 'rounds' | 'kind' | 'block'>,
 ): EnglishUnit {
   return {
     id: `look-unit-${stage}`,
@@ -36,6 +37,7 @@ function unit(
     skillIds,
     words: uniqueWords(words),
     items: [],
+    ...extra,
   };
 }
 
@@ -154,7 +156,7 @@ export const LOOK_UNITS: readonly EnglishUnit[] = [
     ],
     [...LOOK_U11_WORDS, ...LOOK_U12_WORDS],
   ),
-  unit(8, 'Review', LOOK_SKILL_IDS, LOOK_WORD_BANK),
+  unit(8, 'Review', LOOK_SKILL_IDS, LOOK_WORD_BANK, { kind: 'review' }),
 ];
 
 /** The Look unit for a stage (1–8); throws for any other stage. */

@@ -258,3 +258,21 @@ describe('generateItem', () => {
     expect(poolFor('en-look-phonics-short-vowels', lookUnitForStage(6)).length).toBe(12);
   });
 });
+
+describe('generateItem for the four expansion kinds', () => {
+  it('throws a clear ownership error (3A/3B own the bodies)', () => {
+    const unit = unitForStage(8);
+    expect(() => generateItem('en-trace-lower', 'trace-letter', 1, unit, gen(0))).toThrow(
+      'owned by expansion Phase 3A',
+    );
+    expect(() =>
+      generateItem('en-initial-sound-match', 'same-initial-sound', 1, unit, gen(0)),
+    ).toThrow('owned by expansion Phase 3B');
+    expect(() =>
+      generateItem('en-listen-sentence', 'listen-choose-sentence', 1, unit, gen(0)),
+    ).toThrow('owned by expansion Phase 3B');
+    expect(() =>
+      generateItem('en-look-read-answer', 'read-and-answer', 1, lookUnitForStage(8), gen(0)),
+    ).toThrow('owned by expansion Phase 3B');
+  });
+});
