@@ -135,6 +135,15 @@ const ORACLE: Record<string, (i: PracticeItem) => void> = {
     expect(missing, 'equation parses to one missing digit').not.toBeUndefined();
     expect(last(i)).toBe(missing);
   },
+  // Math plan Phase 1: the column form's digit answers (least-significant
+  // first) reconstruct the true result of a op b.
+  columnCalc: (i) => {
+    const digits = i.steps
+      .filter((st): st is ReasoningStep & { kind: 'number' } => st.kind === 'number')
+      .map((st) => st.answer);
+    const result = digits.reduce((total, d, idx) => total + d * 10 ** idx, 0);
+    expect(result).toBe(s(i, 'op') === '+' ? p(i, 'a') + p(i, 'b') : p(i, 'a') - p(i, 'b'));
+  },
 };
 
 /** A find-error item: the statement's truth is the answer; a false claim carries the fix. */
@@ -224,6 +233,12 @@ function carriesOf(i: PracticeItem): number {
     if (!pair) throw new Error('missing-digit equation does not parse');
     const [a, b] = pair;
     return s(i, 'equation').includes('−') ? oracleSubBorrows(a, b) : oracleAddCarries(a, b);
+  }
+  // Math plan Phase 1: the column form's carries are the pair's carries.
+  if (key === 'columnCalc') {
+    return s(i, 'op') === '+'
+      ? oracleAddCarries(p(i, 'a'), p(i, 'b'))
+      : oracleSubBorrows(p(i, 'a'), p(i, 'b'));
   }
   throw new Error(`no carry rule for ${key}`);
 }

@@ -61,9 +61,19 @@ export function sweepArithmeticItem(
   expect(item.tier).toBe(tier);
   // Three arithmetic items carry a scene: add-sub-number-line (its number-line
   // picture), add-sub-column and add-sub-find-error T2+ (their column-calc
-  // picture, boost 2A); every other arithmetic item is scene-free.
+  // picture, boost 2A); every other arithmetic item is scene-free — except
+  // the four large skills, whose column form (Math plan Phase 1, T2+) carries
+  // the same column-calc picture.
   if (item.scene !== undefined) {
-    expect(['add-sub-number-line', 'add-sub-column', 'add-sub-find-error']).toContain(skillId);
+    expect([
+      'add-sub-number-line',
+      'add-sub-column',
+      'add-sub-find-error',
+      'add-4digit',
+      'sub-4digit',
+      'add-5digit',
+      'sub-5digit',
+    ]).toContain(skillId);
     expect(item.scene.kind, where).toBe(
       skillId === 'add-sub-number-line' ? 'number-line' : 'column-calc',
     );
@@ -72,13 +82,19 @@ export function sweepArithmeticItem(
   // div-2d-1d-wp T3 is the one three-step form (full boxes → leftover → boxes
   // needed); add-sub-bar-model-wp is the other (bar → operation → number pad);
   // add-sub-column plays up to five steps (three digits + two carry choices, boost
-  // 2A); every other arithmetic item has at most two steps.
+  // 2A); the large column form plays up to nine (five digits + four choices,
+  // Math plan Phase 1); every other arithmetic item has at most two steps.
   expect(item.steps.length, where).toBeLessThanOrEqual(
     skillId === 'add-sub-column'
       ? 5
-      : (skillId === 'div-2d-1d-wp' && tier === 3) || skillId === 'add-sub-bar-model-wp'
-        ? 3
-        : 2,
+      : skillId === 'add-4digit' ||
+          skillId === 'sub-4digit' ||
+          skillId === 'add-5digit' ||
+          skillId === 'sub-5digit'
+        ? 9
+        : (skillId === 'div-2d-1d-wp' && tier === 3) || skillId === 'add-sub-bar-model-wp'
+          ? 3
+          : 2,
   );
   const cap = rangeCapOfSkill(skillId, tier);
   for (const n of allNumbers(item)) {

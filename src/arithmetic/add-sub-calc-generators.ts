@@ -2,6 +2,7 @@
 // change): mental round numbers, plain add/sub, and the two-operation chain.
 import { pick, randInt } from '../learning/seeded-rng';
 import type { ReasoningGenerator } from '../reasoning/reasoning-types';
+import { largeFormGenerator } from './add-sub-large-forms';
 import { pickAddPair, pickChainTriple, pickSubPair } from './add-sub-pair-pickers';
 import { arithmeticItem, numberStep, ref } from './arithmetic-distractors';
 import { RANGE_1000, RANGE_10000, RANGE_100000 } from './arithmetic-ranges';
@@ -119,8 +120,30 @@ export const ADD_SUB_CALC_GENERATORS: Record<string, ReasoningGenerator> = {
   'add-sub-mental-round': mentalRound,
   'add-sub-1000': plain('add-sub-1000', RANGE_1000, 'both'),
   'add-sub-1000-chain': addSubChain,
-  'add-4digit': plain('add-4digit', RANGE_10000, 'add'),
-  'sub-4digit': plain('sub-4digit', RANGE_10000, 'sub'),
-  'add-5digit': plain('add-5digit', RANGE_100000, 'add'),
-  'sub-5digit': plain('sub-5digit', RANGE_100000, 'sub'),
+  // Math plan Phase 1: the 4/5-digit skills show `calc` (T1+, legacy path)
+  // and `column` (T2+, digit-by-digit). Form 0 is the same `plain` closure.
+  'add-4digit': largeFormGenerator(
+    'add-4digit',
+    RANGE_10000,
+    'add',
+    plain('add-4digit', RANGE_10000, 'add'),
+  ),
+  'sub-4digit': largeFormGenerator(
+    'sub-4digit',
+    RANGE_10000,
+    'sub',
+    plain('sub-4digit', RANGE_10000, 'sub'),
+  ),
+  'add-5digit': largeFormGenerator(
+    'add-5digit',
+    RANGE_100000,
+    'add',
+    plain('add-5digit', RANGE_100000, 'add'),
+  ),
+  'sub-5digit': largeFormGenerator(
+    'sub-5digit',
+    RANGE_100000,
+    'sub',
+    plain('sub-5digit', RANGE_100000, 'sub'),
+  ),
 };
