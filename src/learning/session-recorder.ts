@@ -1,6 +1,6 @@
 import { itemFingerprint } from '../practice/item-fingerprint';
-import type { Misconception, ReasoningItem } from '../reasoning/reasoning-types';
 import { playableSteps } from '../reasoning/reasoning-step-answers';
+import type { Misconception, ReasoningItem } from '../reasoning/reasoning-types';
 import type { FactKey } from './fact-key';
 import type { DeltaFact, FactLocalState, FactStat, SessionDelta } from './learning-types';
 import { applyAttempt, LEITNER, newFactStat } from './leitner-box';
