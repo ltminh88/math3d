@@ -153,8 +153,10 @@
   width: 16px;
   height: 16px;
 }
-/* Gate pop-panel (phase 13): "Vào chơi" for the next stage, and the replay picker for a
-   level with every stage done. Rows are ≥44px so a child can tap them. */
+/* Gate pop-panel (phase 13, grouped in expansion Phase 2A): "Vào chơi" for the next
+   stage, and the replay picker for a level — stages grouped by block in a scroll
+   container (max height to the viewport), so 49–52 stages fit. Rows are ≥44px
+   so a child can tap them; locked rows are disabled. */
 .map-enter {
   margin-top: 10px;
   min-height: 44px;
@@ -174,12 +176,30 @@
 .map-replay-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
   margin-top: 8px;
+  max-height: min(46vh, 400px);
+  overflow-y: auto;
+}
+.map-stage-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.map-stage-block-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
 }
 .map-replay-stage {
   min-height: 44px;
-  padding: 0 12px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 6px 12px;
   border: 2px solid transparent;
   border-radius: 12px;
   background: #ffffff61;
@@ -189,6 +209,15 @@
   font-weight: 800;
   text-align: left;
   cursor: pointer;
+}
+.map-replay-stage small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted-2);
+}
+.map-replay-stage.locked {
+  opacity: 0.55;
+  cursor: default;
 }
 dialog {
   width: min(560px, calc(100vw - 28px));
