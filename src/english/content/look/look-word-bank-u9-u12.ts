@@ -3,7 +3,7 @@
 // American spelling (pants, candy, soccer). Unit 12 vocab is verb phrases.
 import type { EnglishWord } from '../../english-types';
 
-/** Unit 9 — clothes (8 core + 4 reading). */
+/** Unit 9 — clothes (8 core + 4 reading, + 3 in 2B). */
 export const LOOK_U9_WORDS: readonly EnglishWord[] = [
   { word: 'shirt', gloss: 'áo sơ mi', picture: '👕' },
   { word: 'dress', gloss: 'váy', picture: '👗' },
@@ -17,9 +17,13 @@ export const LOOK_U9_WORDS: readonly EnglishWord[] = [
   { word: 'gloves', gloss: 'găng tay', picture: '🧤' },
   { word: 'boots', gloss: 'ủng', picture: '👢' },
   { word: 'sunglasses', gloss: 'kính râm', picture: '😎' },
+  // 2B: more clothes (t-shirt stays lowercase — the schema test bans caps).
+  { word: 't-shirt', gloss: 'áo phông', picture: '👚' },
+  { word: 'watch', gloss: 'đồng hồ đeo tay', picture: '⌚' },
+  { word: 'umbrella', gloss: 'cái ô', picture: '☂️' },
 ];
 
-/** Unit 10 — food and drink (9 core + 4 reading). */
+/** Unit 10 — food and drink (9 core + 4 reading, + 4 in 2B). */
 export const LOOK_U10_WORDS: readonly EnglishWord[] = [
   { word: 'apple', gloss: 'quả táo', picture: '🍎' },
   { word: 'banana', gloss: 'quả chuối', picture: '🍌' },
@@ -34,9 +38,14 @@ export const LOOK_U10_WORDS: readonly EnglishWord[] = [
   { word: 'cheese', gloss: 'phô mai', picture: '🧀' },
   { word: 'pizza', gloss: 'bánh pizza', picture: '🍕' },
   { word: 'water', gloss: 'nước', picture: '💧' },
+  // 2B: more food and drink.
+  { word: 'orange', gloss: 'quả cam', picture: '🍊' },
+  { word: 'grapes', gloss: 'quả nho', picture: '🍇' },
+  { word: 'salad', gloss: 'sa lát', picture: '🥗' },
+  { word: 'soup', gloss: 'súp', picture: '🍲' },
 ];
 
-/** Unit 11 — beach (9 core + 4 reading). */
+/** Unit 11 — beach (9 core + 4 reading, + 6 in 2B). */
 export const LOOK_U11_WORDS: readonly EnglishWord[] = [
   { word: 'beach', gloss: 'bãi biển', picture: '🏖️' },
   { word: 'sea', gloss: 'biển', picture: '🌊' },
@@ -51,6 +60,13 @@ export const LOOK_U11_WORDS: readonly EnglishWord[] = [
   { word: 'turtle', gloss: 'rùa biển', picture: '🐢' },
   { word: 'octopus', gloss: 'bạch tuộc', picture: '🐙' },
   { word: 'ice cream', gloss: 'kem', picture: '🍦' },
+  // 2B: more of the beach.
+  { word: 'sun hat', gloss: 'mũ nắng', picture: '👒' },
+  { word: 'swimsuit', gloss: 'đồ bơi', picture: '👙' },
+  { word: 'bucket', gloss: 'cái xô', picture: '🪣' },
+  { word: 'sandcastle', gloss: 'lâu đài cát', picture: '🏰' },
+  { word: 'island', gloss: 'hòn đảo', picture: '🏝️' },
+  { word: 'coconut', gloss: 'quả dừa', picture: '🥥' },
 ];
 
 /** Unit 12 — free-time verb phrases (8 core + 3 reading). */

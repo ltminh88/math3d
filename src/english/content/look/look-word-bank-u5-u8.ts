@@ -4,7 +4,7 @@
 import type { EnglishWord } from '../../english-types';
 import { SVG_TABLE } from './look-svg-pictures';
 
-/** Unit 5 — body (8 core + 4 reading). */
+/** Unit 5 — body (8 core + 4 reading, + 3 in 2B). */
 export const LOOK_U5_WORDS: readonly EnglishWord[] = [
   { word: 'hand', gloss: 'bàn tay', picture: '✋' },
   { word: 'foot', gloss: 'bàn chân', picture: '🦶' },
@@ -18,9 +18,13 @@ export const LOOK_U5_WORDS: readonly EnglishWord[] = [
   { word: 'head', gloss: 'đầu', picture: '🙂' },
   { word: 'tooth', gloss: 'răng', picture: '🦷' },
   { word: 'finger', gloss: 'ngón tay', picture: '👆' },
+  // 2B: knee would reuse leg's picture, so the unit adds face/tongue/thumb.
+  { word: 'face', gloss: 'khuôn mặt', picture: '😊' },
+  { word: 'tongue', gloss: 'lưỡi', picture: '👅' },
+  { word: 'thumb', gloss: 'ngón tay cái', picture: '👍' },
 ];
 
-/** Unit 6 — home rooms and furniture (8 core + 3 reading). */
+/** Unit 6 — home rooms and furniture (8 core + 3 reading, + 4 in 2B). */
 export const LOOK_U6_WORDS: readonly EnglishWord[] = [
   { word: 'kitchen', gloss: 'bếp', picture: '🍳' },
   { word: 'bedroom', gloss: 'phòng ngủ', picture: '🛏️' },
@@ -33,9 +37,14 @@ export const LOOK_U6_WORDS: readonly EnglishWord[] = [
   { word: 'door', gloss: 'cánh cửa', picture: '🚪' },
   { word: 'clock', gloss: 'đồng hồ', picture: '🕐' },
   { word: 'mirror', gloss: 'gương', picture: '🪞' },
+  // 2B: more of the home.
+  { word: 'house', gloss: 'ngôi nhà', picture: '🏠' },
+  { word: 'window', gloss: 'cửa sổ', picture: '🪟' },
+  { word: 'garden', gloss: 'khu vườn', picture: '🌻' },
+  { word: 'bath', gloss: 'bồn tắm', picture: '🛁' },
 ];
 
-/** Unit 7 — town places (8 core + 4 reading). */
+/** Unit 7 — town places (8 core + 4 reading, + 6 in 2B). */
 export const LOOK_U7_WORDS: readonly EnglishWord[] = [
   { word: 'school', gloss: 'trường học', picture: '🏫' },
   { word: 'park', gloss: 'công viên', picture: '🌳' },
@@ -49,9 +58,16 @@ export const LOOK_U7_WORDS: readonly EnglishWord[] = [
   { word: 'restaurant', gloss: 'nhà hàng', picture: '🍽️' },
   { word: 'bus stop', gloss: 'trạm xe buýt', picture: '🚏' },
   { word: 'bridge', gloss: 'cây cầu', picture: '🌉' },
+  // 2B: more town places.
+  { word: 'zoo', gloss: 'sở thú', picture: '🦒' },
+  { word: 'museum', gloss: 'bảo tàng', picture: '🏛️' },
+  { word: 'market', gloss: 'chợ', picture: '🛒' },
+  { word: 'police station', gloss: 'đồn cảnh sát', picture: '🚔' },
+  { word: 'fire station', gloss: 'trạm cứu hỏa', picture: '🚒' },
+  { word: 'swimming pool', gloss: 'bể bơi', picture: '🏊' },
 ];
 
-/** Unit 8 — farm animals (8 core) + action verbs (7) + reading (3). */
+/** Unit 8 — farm animals (8 core) + action verbs (7) + reading (3), + 3 in 2B. */
 export const LOOK_U8_WORDS: readonly EnglishWord[] = [
   { word: 'cow', gloss: 'con bò', picture: '🐄' },
   { word: 'pig', gloss: 'con lợn', picture: '🐷' },
@@ -71,4 +87,8 @@ export const LOOK_U8_WORDS: readonly EnglishWord[] = [
   { word: 'frog', gloss: 'con ếch', picture: '🐸' },
   { word: 'bee', gloss: 'con ong', picture: '🐝' },
   { word: 'butterfly', gloss: 'con bướm', picture: '🦋' },
+  // 2B: more animals.
+  { word: 'cat', gloss: 'con mèo', picture: '🐱' },
+  { word: 'mouse', gloss: 'con chuột', picture: '🐭' },
+  { word: 'rabbit', gloss: 'con thỏ', picture: '🐰' },
 ];

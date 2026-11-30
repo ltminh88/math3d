@@ -1,7 +1,7 @@
 // SVG pictures (two-modes Phase 4, self-drawn): for Look bank words with no
-// good emoji — eraser, desk, table. Same data-URI encoding as the CEC file:
-// `<`/`>` as %3C/%3E, `#` as %23, single quotes inside. Each picture is a
-// 64×64 SVG.
+// good emoji — eraser, desk, table, pencil case, sharpener. Same data-URI
+// encoding as the CEC file: `<`/`>` as %3C/%3E, `#` as %23, single quotes
+// inside. Each picture is a 64×64 SVG.
 const svg = (inner: string): string =>
   `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E${inner}%3C/svg%3E`;
 
@@ -28,9 +28,26 @@ export const SVG_TABLE = svg(
     `%3Crect x='10' y='40' width='44' height='4' fill='%23d1d5db'/%3E`,
 );
 
+/** A pencil case: a zipped pouch with a pull (word `pencil case`). */
+export const SVG_PENCIL_CASE = svg(
+  `%3Crect x='6' y='22' width='52' height='22' rx='10' fill='%2338bdf8' stroke='%230369a1' stroke-width='2'/%3E` +
+    `%3Crect x='10' y='26' width='44' height='3' fill='%23075985'/%3E` +
+    `%3Crect x='42' y='29' width='5' height='9' rx='2' fill='%23f59e0b' stroke='%2392400e' stroke-width='1'/%3E` +
+    `%3Ccircle cx='44' cy='40' r='2' fill='%23f59e0b' stroke='%2392400e' stroke-width='1'/%3E`,
+);
+
+/** A pencil sharpener: a small trapezoid with a round hole (word `sharpener`). */
+export const SVG_SHARPENER = svg(
+  `%3Cpolygon points='18,20 46,20 52,44 12,44' fill='%2394a3b8' stroke='%23475569' stroke-width='2'/%3E` +
+    `%3Ccircle cx='32' cy='32' r='6' fill='%230f172a' stroke='%23475569' stroke-width='2'/%3E` +
+    `%3Ccircle cx='32' cy='46' r='2' fill='%23475569'/%3E`,
+);
+
 /** Word → self-drawn SVG picture, for Look words with no good emoji. */
 export const LOOK_SVG_PICTURES: Readonly<Record<string, string>> = {
   eraser: SVG_ERASER,
   desk: SVG_DESK,
   table: SVG_TABLE,
+  'pencil case': SVG_PENCIL_CASE,
+  sharpener: SVG_SHARPENER,
 };

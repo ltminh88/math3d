@@ -1,5 +1,6 @@
 // Starter word bank (two-modes Phase 4, self-written): numbers 1–10, colours
-// (+ big/small, taught with the colours), greetings. American spelling.
+// (+ big/small, taught with the colours), greetings, feelings (2B: the
+// "How are you?" pattern stage). American spelling.
 // Every word has a picture, so no listen item falls back to the placeholder.
 import type { EnglishWord } from '../../english-types';
 
@@ -45,9 +46,20 @@ export const LOOK_STARTER_GREETINGS: readonly EnglishWord[] = [
   { word: 'thank you', gloss: 'cảm ơn', picture: '🙏' },
 ];
 
-/** All Starter words, in skill order (numbers, colours, greetings). */
+/** Feelings (2B): the answers to "How are you?" in the Starter pattern stage. */
+export const LOOK_STARTER_FEELINGS: readonly EnglishWord[] = [
+  { word: 'fine', gloss: 'khỏe', picture: '🙂' },
+  { word: 'good', gloss: 'tốt', picture: '👍' },
+  { word: 'great', gloss: 'tuyệt vời', picture: '🎉' },
+  { word: 'happy', gloss: 'vui', picture: '😊' },
+  { word: 'sad', gloss: 'buồn', picture: '😢' },
+  { word: 'tired', gloss: 'mệt', picture: '😴' },
+];
+
+/** All Starter words, in skill order (numbers, colours, greetings, feelings). */
 export const LOOK_STARTER_WORDS: readonly EnglishWord[] = [
   ...LOOK_STARTER_NUMBERS,
   ...LOOK_STARTER_COLORS,
   ...LOOK_STARTER_GREETINGS,
+  ...LOOK_STARTER_FEELINGS,
 ];

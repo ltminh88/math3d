@@ -2,9 +2,9 @@
 // reading-extra words per unit, with Vietnamese glosses and pictures.
 // American spelling (eraser, mom). Every word has a picture.
 import type { EnglishWord } from '../../english-types';
-import { SVG_DESK, SVG_ERASER } from './look-svg-pictures';
+import { SVG_DESK, SVG_ERASER, SVG_PENCIL_CASE, SVG_SHARPENER } from './look-svg-pictures';
 
-/** Unit 1 — school things (8 core + 4 reading). */
+/** Unit 1 — school things (8 core + 4 reading, + 4 in 2B). */
 export const LOOK_U1_WORDS: readonly EnglishWord[] = [
   { word: 'pen', gloss: 'bút mực', picture: '🖊️' },
   { word: 'pencil', gloss: 'bút chì', picture: '✏️' },
@@ -18,9 +18,14 @@ export const LOOK_U1_WORDS: readonly EnglishWord[] = [
   { word: 'scissors', gloss: 'kéo', picture: '✂️' },
   { word: 'glue', gloss: 'keo dán', picture: '🧴' },
   { word: 'lunchbox', gloss: 'hộp cơm trưa', picture: '🍱' },
+  // 2B: more school things (pencil case + sharpener are self-drawn SVGs).
+  { word: 'pencil case', gloss: 'hộp bút', picture: SVG_PENCIL_CASE },
+  { word: 'sharpener', gloss: 'gọt bút chì', picture: SVG_SHARPENER },
+  { word: 'paper', gloss: 'giấy', picture: '📄' },
+  { word: 'board', gloss: 'bảng', picture: '📋' },
 ];
 
-/** Unit 2 — toys (8 core + 3 reading). */
+/** Unit 2 — toys (8 core + 3 reading, + 5 in 2B). */
 export const LOOK_U2_WORDS: readonly EnglishWord[] = [
   { word: 'ball', gloss: 'quả bóng', picture: '⚽' },
   { word: 'doll', gloss: 'búp bê', picture: '🪆' },
@@ -33,9 +38,15 @@ export const LOOK_U2_WORDS: readonly EnglishWord[] = [
   { word: 'yo-yo', gloss: 'con quay yo-yo', picture: '🪀' },
   { word: 'puzzle', gloss: 'trò xếp hình', picture: '🧩' },
   { word: 'balloon', gloss: 'quả bóng bay', picture: '🎈' },
+  // 2B: more toys and games.
+  { word: 'plane', gloss: 'máy bay', picture: '✈️' },
+  { word: 'bike', gloss: 'xe đạp', picture: '🚲' },
+  { word: 'drum', gloss: 'trống', picture: '🥁' },
+  { word: 'guitar', gloss: 'đàn ghi-ta', picture: '🎸' },
+  { word: 'computer', gloss: 'máy tính', picture: '💻' },
 ];
 
-/** Unit 3 — people and roles (8 core + 3 reading). */
+/** Unit 3 — people and roles (8 core + 3 reading, + 7 in 2B). */
 export const LOOK_U3_WORDS: readonly EnglishWord[] = [
   { word: 'teacher', gloss: 'cô giáo', picture: '👩‍🏫' },
   { word: 'doctor', gloss: 'bác sĩ', picture: '🧑‍⚕️' },
@@ -48,9 +59,17 @@ export const LOOK_U3_WORDS: readonly EnglishWord[] = [
   { word: 'student', gloss: 'học sinh', picture: '🧑‍🎓' },
   { word: 'pilot', gloss: 'phi công', picture: '👨‍✈️' },
   { word: 'artist', gloss: 'họa sĩ', picture: '👩‍🎨' },
+  // 2B: people (nurse differs from doctor by the 👩‍⚕️/🧑‍⚕️ picture).
+  { word: 'boy', gloss: 'bé trai', picture: '👦' },
+  { word: 'girl', gloss: 'bé gái', picture: '👧' },
+  { word: 'man', gloss: 'đàn ông', picture: '👨' },
+  { word: 'woman', gloss: 'phụ nữ', picture: '👩' },
+  { word: 'child', gloss: 'đứa trẻ', picture: '🧒' },
+  { word: 'nurse', gloss: 'y tá', picture: '👩‍⚕️' },
+  { word: 'worker', gloss: 'công nhân', picture: '👷' },
 ];
 
-/** Unit 4 — family (9 core + 3 reading). */
+/** Unit 4 — family (9 core + 3 reading, + 2 in 2B). */
 export const LOOK_U4_WORDS: readonly EnglishWord[] = [
   { word: 'mom', gloss: 'mẹ', picture: '👩' },
   { word: 'dad', gloss: 'bố', picture: '👨' },
@@ -64,4 +83,8 @@ export const LOOK_U4_WORDS: readonly EnglishWord[] = [
   { word: 'aunt', gloss: 'dì, cô', picture: '👱‍♀️' },
   { word: 'uncle', gloss: 'chú, bác', picture: '👱' },
   { word: 'friend', gloss: 'bạn', picture: '🧑' },
+  // 2B: son/daughter would reuse brother/sister's pictures, so the unit
+  // adds parents + twins instead (each picture distinct in this pool).
+  { word: 'parents', gloss: 'bố mẹ', picture: '👨‍👩' },
+  { word: 'twins', gloss: 'cặp song sinh', picture: '👯' },
 ];
