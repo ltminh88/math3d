@@ -77,7 +77,7 @@ const code = (version: number, payload: unknown): string => {
 const tuple = (id: string): unknown[] => [id, 1, 1, 100, 2, 1, 0];
 
 describe('M3D5 save code', () => {
-  it('still encodes M3D5 (kept for tests and fixtures; export writes M3D6)', () => {
+  it('still encodes M3D5 (kept for tests and fixtures; export writes M3D7)', () => {
     expect(encodeSaveCodeV5(snapshot(), audio)).toMatch(/^M3D5-[A-Za-z0-9_-]+-[0-9a-f]{8}$/);
   });
 
