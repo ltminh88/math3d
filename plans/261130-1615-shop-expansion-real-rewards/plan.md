@@ -3,7 +3,7 @@ title: "Shop expansion + real-life rewards"
 description: "20 new pricier cosmetics (150–1 000 coins) and a 'Phần thưởng thật' shelf (1 per week) without changing old prices."
 status: pending
 priority: P1
-effort: 3d
+effort: 4d
 branch: main
 tags: [shop, rewards, motivation]
 created: 2026-11-30
@@ -19,7 +19,7 @@ rewards** the parent honours.
 | # | Phase | Owner | Depends | Effort | Status |
 |---|---|---|---|---|---|
 | 1 | 20 new cosmetics, 150–1 000 coins | muse-min | — | 2d | pending |
-| 2 | "Phần thưởng thật" shelf, 1 per week | muse-min | — (stack on 1) | 1d | pending |
+| 2 | Two coins (T toán / E tiếng Anh) + "Phần thưởng thật" shelf paid in E, 1 per week | muse-min | — (stack on 1) | 2d | pending |
 
 ## Decisions (author, 2026-11-30)
 - S1 Old 31 items keep their prices. New items: **20**, priced **150–1 000** in two tiers
@@ -48,3 +48,17 @@ rewards** the parent honours.
   tiers and append-only ids. Weekly limit unit-tested across week boundaries and time zones of the
   device; e2e on desktop + tablet-portrait for buying an item and a reward. Parity-change label if
   shop shots change.
+
+## Decision update 2026-11-30 (author): two coins
+- S5 **Two currencies.** Coin **T** (Toán) = today's coins: everything earned in math (quizzes, levels,
+  daily math items, lessons, quick check). Coin **E** (English) = everything earned in English
+  (island + Look levels incl. first-clear bonus, English daily items, English mode). Each shown as a
+  round coin icon with the letter **T** or **E** inside (own SVG, two colours), both in the HUD/shop.
+- S6 **Real rewards are paid in E coins only** (prices from S2, in E). Cosmetics stay in T (old and
+  new). So English study is the only path to a real reward.
+- S7 Migration: the existing balance becomes T (history cannot be split); E starts at 0. Store schema
+  gains an `eCoins` field (default 0); save code M3D7 carries it as an OPTIONAL field — M3D7 has not
+  shipped to prod yet, so no new version is needed; old codes import with E = 0. delta validation
+  caps E like T. Full test suite (safety-critical: store, save code).
+- S8 After 1–2 weeks of play, the reviewer checks the real E earning rate and proposes price tweaks
+  if 3 000–5 000 E is out of reach or too easy (prices stay in one config file).
