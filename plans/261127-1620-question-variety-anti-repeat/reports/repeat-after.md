@@ -164,6 +164,37 @@ the fresh-draw fallback returns the least-recently-seen item, which can be
 a previous run's item. Same follow-up covers it: the pools are the binding
 constraint, not the draw.
 
+## T4 re-measure with table-question forms (R188, 2026-11-30)
+
+Done on the R188 branch, same meter, 10 replays, fresh draw ON + box advance +
+`lastSeenAt` stamped per run — plus the form-aware signature: a table fact now
+shows as `key|form` (direct, find-factor-a/b, div-link, groups, count-on for
+mul; div has no count-on), and the shown form's fingerprint goes into the
+fact's `seen` like Phase 2. Numbers in `repeat-after-table-forms.json`.
+Lessons above 2%: **11 → 3**.
+
+| Lesson | + tie-break | + table forms |
+|---|---|---|
+| B4 Bảng nhân 2, 5 và bảng chia 2, 5 | 48.3% | 0.0% |
+| B5 Bảng nhân 3, bảng chia 3 | 61.7% | 0.0% |
+| B6 / B9 / B10 / B11 / B12 (bảng 4 / 6 / 7 / 8 / 9) | 61.7% | 0.0% |
+| B8 / B15 / B41 (luyện tập, ôn tập) | 0.0% / 16.7% / 0.0% | 0.0% |
+| B16 Điểm ở giữa, trung điểm | 30.0% | 30.0% (không đổi — bài hình, không có fact bảng) |
+| B52 Diện tích hình chữ nhật, hình vuông | 20.0% | 20.0% (không đổi — bài hình) |
+| B68 Tiền Việt Nam | 5.0% | 5.0% (không đổi — lặp từ skill, không phải fact bảng) |
+
+R188 meets its target: every table lesson is at 0.0% — far under the 10%
+asked for. The mechanism is the one the tie-break report predicted: the
+binding constraint was content, and a fact now carries 4–6 visible forms
+instead of one, so a replayed fact almost always shows as a new question.
+Forms alone (no box advance) cut the table lessons by about a third
+(B4 76.7% → 63.3%, B5 71.7% → 41.7%); with box advance the planner rotates
+keys AND the form rotates within a key, and the two together clear the
+table lessons completely. The three lessons still above 2% have no table
+facts at all — B16/B52 are small-pool geometry skills and B68 repeats on
+skill items — so no form change can move them; their pools are the binding
+constraint, same as before.
+
 ## T2 — pool size: 40 → 33 cells below 60
 
 Below-60 cells fell from 40 to 33 through the pool widening in Phases 5–8.

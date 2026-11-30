@@ -287,34 +287,36 @@ describe('repeat meter guard', () => {
     expect(second?.seenInPreviousRuns).toBe(0);
   });
 
-  it('t4 re-measure (R172): box advancement alone does not fix the table lessons', () => {
+  it('t4 re-measure (R188): table-question forms clear the table lessons', () => {
     // The lesson sim models one correct answer per played key (box +1, cap 5,
     // mirroring applyAttempt for a clean first-try correct). Measured
     // 2026-11-30, 10 replays, fresh draw ON; numbers live in
-    // reports/repeat-after-box-advance.json. Box advancement rotates the
-    // planner, but B4 stays above half: the run takes the 6 weakest keys and
-    // the 6 just played are still the weakest group, so it re-picks them.
-    // Lessons with a generator-backed pool go to zero instead.
+    // reports/repeat-after-table-forms.json. A table fact now shows in
+    // several forms (signature key|form, R188), so a replayed fact is a new
+    // question unless the same fact shows the same form twice in the window.
     const pct = (lesson: number, boxAdvance: boolean): number => {
       const runs = simulateLessonRuns(lesson, 10, { freshDraw: true, boxAdvance });
       const items = runs.reduce((a, r) => a + r.items.length, 0);
       const seen = runs.reduce((a, r) => a + r.seenInPreviousRuns, 0);
       return items === 0 ? 0 : seen / items;
     };
-    expect(pct(4, false)).toBeCloseTo(0.767, 3);
-    // R174 tie-break (least-recently-seen inside one box): B4 55.0% -> 48.3%.
-    expect(pct(4, true)).toBeCloseTo(0.483, 3);
+    // R188 target: the table lessons under 10% — they are at zero.
+    for (const n of [4, 5, 6, 9, 10, 11, 12]) expect(pct(n, true)).toBe(0);
+    // Forms alone (no box advance) cut the table lessons by about a third.
+    expect(pct(4, false)).toBeCloseTo(0.633, 3);
+    expect(pct(5, false)).toBeCloseTo(0.417, 3);
     for (const n of [14, 17, 32, 47, 56, 69, 78]) expect(pct(n, true)).toBe(0);
     const over2 = [4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 32, 41, 44, 47, 52, 56, 68, 69, 78];
-    expect(over2.filter((n) => pct(n, false) > 0.02)).toHaveLength(21);
-    // With the tie-break, B8 and B41 drop below 2%: 13 -> 11 above.
-    expect(over2.filter((n) => pct(n, true) > 0.02)).toHaveLength(11);
+    expect(over2.filter((n) => pct(n, false) > 0.02)).toHaveLength(20);
+    // With forms + box advance, only the three non-table lessons stay above 2%.
+    expect(over2.filter((n) => pct(n, true) > 0.02)).toHaveLength(3);
     expect(pct(8, true)).toBe(0);
     expect(pct(41, true)).toBe(0);
-    // B16/B52 (small pools) did not get worse with the tie-break: same as
-    // box advancement alone.
+    // B16/B52/B68 have no table facts, so forms cannot move them: same as
+    // the tie-break numbers.
     expect(pct(16, true)).toBeCloseTo(0.3, 3);
     expect(pct(52, true)).toBeCloseTo(0.2, 3);
+    expect(pct(68, true)).toBeCloseTo(0.05, 3);
   });
 });
 

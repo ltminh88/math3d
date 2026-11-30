@@ -6,16 +6,27 @@
 
 import { dailyIntervalDays } from '../../src/learning/daily-intervals';
 import { dailySeed, planDailySet } from '../../src/learning/daily-planner';
-import { type FactKey, isSkillKey, parseKey, skillKey } from '../../src/learning/fact-key';
+import {
+  type FactKey,
+  isSkillKey,
+  parseFactKey,
+  parseKey,
+  skillKey,
+} from '../../src/learning/fact-key';
 import type { FactStat } from '../../src/learning/learning-types';
 import { planLessonRun, plannableKeys } from '../../src/learning/lesson-planner';
-import { RECENT_ITEMS_KEPT } from '../../src/learning/recent-items';
+import { RECENT_ITEMS_KEPT, rememberSeen } from '../../src/learning/recent-items';
 import { mulberry32, type Rng } from '../../src/learning/seeded-rng';
 import { type SkillTier, skillTierOf } from '../../src/learning/skill-tiers';
 import { chooseReasoningSkill } from '../../src/levels/shared/reasoning-round-slot';
 import { drawFreshItem } from '../../src/practice/fresh-item-draw';
 import { itemFingerprint } from '../../src/practice/item-fingerprint';
 import { itemForSkill } from '../../src/practice/item-for-skill';
+import {
+  orientTableFact,
+  pickTableForm,
+  tableFormFingerprint,
+} from '../../src/quiz/table-question-forms';
 import type { ReasoningItem } from '../../src/reasoning/reasoning-types';
 import { itemSignature } from './pool-counting';
 import {
@@ -91,17 +102,28 @@ function drawFor(opts: { draw?: DrawItem; freshDraw?: boolean }): {
   return { draw: opts.draw ?? defaultDraw, endRun: () => {} };
 }
 
-/** A table fact IS the question; a skill key draws an item through the hook. */
+/** A skill key draws an item through the hook; a table fact shows in several
+ * forms (R188), so its signature is `key|form` — and the form's fingerprint
+ * goes into the fact's `seen`, exactly like the recorder does at runtime. */
 function signatureOfKey(
   key: FactKey,
-  stats: Readonly<Record<FactKey, FactStat | undefined>>,
+  stats: Record<FactKey, FactStat>,
   rng: Rng,
   draw: DrawItem,
 ): string {
-  if (!isSkillKey(key)) return key;
-  const parsed = parseKey(key);
-  const id = parsed?.op === 'skill' ? parsed.id : '';
-  return itemSignature(draw(id, skillTierOf(stats[key]), rng));
+  if (isSkillKey(key)) {
+    const parsed = parseKey(key);
+    const id = parsed?.op === 'skill' ? parsed.id : '';
+    return itemSignature(draw(id, skillTierOf(stats[key]), rng));
+  }
+  const parsed = parseFactKey(key);
+  if (parsed?.op !== 'mul' && parsed?.op !== 'div') return key;
+  const op = parsed.op;
+  const count = op === 'mul' ? orientTableFact(key, 0, rng)[1] : 0;
+  const st = stats[key];
+  const form = pickTableForm(op, st?.box ?? 1, count, key, st?.seen, rng);
+  if (st) stats[key] = rememberSeen(st, tableFormFingerprint(key, form));
+  return `${key}|${form}`;
 }
 
 function cloneStats(
