@@ -3,9 +3,13 @@
 // Phase 2A groups the cards by block (stage-blocks.ts); the legacy gate (stages 1–8,
 // 1 star) and the 2-star gate after it come from the island stage plan.
 import { ENGLISH_BOOKS } from '../../english/english-books';
-import { ISLAND_BLOCK_STARTS, ISLAND_LEGACY_STAGES, ISLAND_UNLOCK_STARS } from '../../levels/island/island-stage-plan';
-import { groupStages, type StageBlock } from '../../levels/shared/stage-blocks';
+import {
+  ISLAND_BLOCK_STARTS,
+  ISLAND_LEGACY_STAGES,
+  ISLAND_UNLOCK_STARS,
+} from '../../levels/island/island-stage-plan';
 import { nextStage, type StageStatus, stageStatus } from '../../levels/shared/level-stages';
+import { groupStages, type StageBlock } from '../../levels/shared/stage-blocks';
 
 export interface EnglishHomeCard {
   readonly stage: number;

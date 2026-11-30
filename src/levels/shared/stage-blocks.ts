@@ -3,7 +3,7 @@
 // collapsible block per group instead of one flat list. `passed`/`stars` come
 // from the same stage gate the run reads (level-stages.ts); the current block
 // is the block holding `nextStage` (first stage with no star, or the last).
-import { nextStage, stageStatus, type StageProgress } from './level-stages';
+import { nextStage, type StageProgress, stageStatus } from './level-stages';
 
 export interface StageBlock {
   /** First stage of the block (1-based). */

@@ -63,7 +63,9 @@ test('home groups the 8 stages into one block, open with the next card visible',
   // The next stage is visible without scrolling after load.
   await expect(page.locator('.english-home-card[data-stage="1"]')).toBeInViewport();
   // No horizontal scroll at this width: the home never overflows the viewport.
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth,
+  );
   expect(overflow).toBe(false);
   expect(errors).toEqual([]);
 });
@@ -91,9 +93,7 @@ test('collapsing the block hides the cards; expanding shows them again', async (
   expect(errors).toEqual([]);
 });
 
-test('seeded progress shows the block counts and the next stage', async ({
-  page,
-}, testInfo) => {
+test('seeded progress shows the block counts and the next stage', async ({ page }, testInfo) => {
   const tap = !!testInfo.project.use.hasTouch;
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -114,25 +114,19 @@ test('seeded progress shows the block counts and the next stage', async ({
   expect(errors).toEqual([]);
 });
 
-test('map overlay groups the replay list for a finished island', async ({
-  page,
-}, testInfo) => {
+test('map overlay groups the replay list for a finished island', async ({ page }, testInfo) => {
   const tap = !!testInfo.project.use.hasTouch;
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await startPlaying(page);
   await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
-  await page.evaluate(() =>
-    window.__game?.seedStageProgress('island', [2, 2, 2, 2, 2, 2, 2, 2]),
-  );
+  await page.evaluate(() => window.__game?.seedStageProgress('island', [2, 2, 2, 2, 2, 2, 2, 2]));
   await openMapRegion(page, 'island', tap);
 
   await expect(page.locator('#map-detail .map-replay-title')).toHaveText('Chơi lại chặng…');
   const blocks = page.locator('#map-detail .map-stage-block');
   await expect(blocks).toHaveCount(1);
-  await expect(page.locator('#map-detail .map-stage-block-title')).toHaveText(
-    'Khối 1 · 8/8 chặng',
-  );
+  await expect(page.locator('#map-detail .map-stage-block-title')).toHaveText('Khối 1 · 8/8 chặng');
   const rows = page.locator('#map-detail .map-replay-stage');
   await expect(rows).toHaveCount(8);
   await expect(rows.nth(0)).toHaveText('Chặng 1 · 2 sao');
@@ -143,9 +137,7 @@ test('map overlay groups the replay list for a finished island', async ({
   }
   // The list scrolls: it never grows past the viewport.
   const listBox = await page.locator('#map-detail .map-replay-list').boundingBox();
-  expect(listBox?.height).toBeLessThanOrEqual(
-    (page.viewportSize()?.height ?? 800) * 0.46 + 1,
-  );
+  expect(listBox?.height).toBeLessThanOrEqual((page.viewportSize()?.height ?? 800) * 0.46 + 1);
 
   // Replaying stage 3 opens that stage (not stage 1): the panel names it.
   await tapOrClick(rows.nth(2), tap);
