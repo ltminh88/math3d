@@ -1,7 +1,7 @@
 // English island Phase 1B-units: the appended stages play to the end —
 // stage 9 (first CEC unit, A–D recog), stage 14 (E–H recog) and stage 49
 // (the last A–Z review). Each has 10 rounds, and the intro names the true
-// round count (R207: "Đủ mười câu", not "Đủ tám câu"). Desktop only (Rule 15).
+// round count (R207: "Đủ 10 câu", not "Đủ tám câu"). Desktop only (Rule 15).
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
 
@@ -107,8 +107,9 @@ async function playStageToEnd(
   await chooseEnglish(page, tap);
   await enterStage(page, tap, stage);
   await expect(page.locator('.island-panel')).toContainText(panelTitle);
-  // R207: the intro names the stage's true round count (10 here).
-  await expect(page.locator('.island-guide p')).toContainText('Đủ mười câu');
+  // R207: the intro names the stage's true round count (10 here, as digits —
+  // the game's counts read as digits, like the done card's "Đúng 10/10 câu").
+  await expect(page.locator('.island-guide p')).toContainText('Đủ 10 câu');
 
   for (;;) {
     const state = await islandState(page);
