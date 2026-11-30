@@ -204,6 +204,18 @@ test('column form: B63 reaches add-5digit at T2+, its 5-column scene draws and s
   page,
 }, info) => {
   const touch = isTouch(info);
+  // Desktop only (diagnosed 30/11 from the tablet trace): the column form
+  // needs add-5digit at T2 (box >= 3), and a box promotes only on a clean
+  // first-try answer under 8000 ms (LEITNER.advanceMs). The tablet solver
+  // needs ~20 s per number entry under SwiftShader, so on tablet the box
+  // never promotes and the column form can never appear, however many
+  // replays (8 replays, 7 find-error scenes, 0 add-5digit scenes — the
+  // find-error scenes are the T2+ verdict items, not the column form).
+  // Desktop covers the form; the B2 test covers the column scene on tablet.
+  test.skip(
+    info.project.name !== 'desktop-chromium',
+    'B63 column needs box >= 3; the tablet solver is too slow for advanceMs',
+  );
   // Replays are slow under SwiftShader; the budget is 20 minutes like the B2 test.
   test.setTimeout(SLOW_TEST_MS * 5);
   await pinProfileUuid(page);

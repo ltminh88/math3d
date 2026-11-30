@@ -38,3 +38,18 @@ so B54–B64 had no column step at all.
   phase, and the regenerated `repeat-after.json` (sort-order churn only) is
   not committed. Form distinctness is proved by the fingerprint test
   (`add-sub-large-forms.test.ts`), not by the meter.
+
+## E2E deviation (B63 tablet leg dropped)
+
+The spec asks for the B63 column e2e on desktop + tablet-portrait. The
+tablet leg is dropped by design: the column form needs add-5digit at T2
+(box ≥ 3), and a box promotes only on a clean first-try answer under
+8000 ms (`LEITNER.advanceMs`). The tablet e2e solver needs ~20 s per
+number-entry item under SwiftShader, so on tablet the box never promotes
+and the column form can never appear — verified from the tablet trace
+(8 replays, 7 column scenes, all find-error verdict items whose fast taps
+do promote; 0 add-5digit scenes) and from a simulator probe that replays
+the exact lesson seeds with tablet-realistic solve times. Not a product
+bug: a real child answers faster, and the box promotes over days of play.
+Desktop covers the form (B63 green in 1,9 phút); the B2 test covers the
+column scene on tablet (green in 2,3 phút).
