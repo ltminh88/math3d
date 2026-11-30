@@ -1,14 +1,18 @@
 // Word bank, block Q–T (Phase 2A, self-written): simple Pre-A1 words with a
 // short Vietnamese gloss and an emoji picture. Every word has a picture.
 import type { EnglishWord } from '../english-types';
-import { SVG_QUILT } from './svg-pictures';
+import { SVG_QUACK, SVG_QUILT, SVG_RAG } from './svg-pictures';
 
 export const WORD_BANK_Q_T: readonly EnglishWord[] = [
   { word: 'question', gloss: 'câu hỏi', picture: '❓' },
+  { word: 'quack', gloss: 'tiếng vịt kêu', picture: SVG_QUACK },
   { word: 'queen', gloss: 'nữ hoàng', picture: '👸' },
+  { word: 'quiet', gloss: 'yên lặng', picture: '🤫' },
   { word: 'quilt', gloss: 'chăn chắp vá', picture: SVG_QUILT },
   { word: 'quiz', gloss: 'câu đố', picture: '📝' },
   { word: 'rabbit', gloss: 'con thỏ', picture: '🐰' },
+  { word: 'racket', gloss: 'cái vợt', picture: '🏸' },
+  { word: 'rag', gloss: 'giẻ lau', picture: SVG_RAG },
   { word: 'rain', gloss: 'mưa', picture: '🌧️' },
   { word: 'rainbow', gloss: 'cầu vồng', picture: '🌈' },
   { word: 'red', gloss: 'màu đỏ', picture: '🔴' },
@@ -16,6 +20,7 @@ export const WORD_BANK_Q_T: readonly EnglishWord[] = [
   { word: 'robot', gloss: 'người máy', picture: '🤖' },
   { word: 'ruler', gloss: 'thước kẻ', picture: '📏' },
   { word: 'run', gloss: 'chạy', picture: '🏃' },
+  { word: 'sad', gloss: 'buồn', picture: '😢' },
   { word: 'school', gloss: 'trường học', picture: '🏫' },
   { word: 'ship', gloss: 'tàu thủy', picture: '🚢' },
   { word: 'shoe', gloss: 'giày', picture: '👟' },
@@ -23,17 +28,25 @@ export const WORD_BANK_Q_T: readonly EnglishWord[] = [
   { word: 'sing', gloss: 'hát', picture: '🎤' },
   { word: 'sister', gloss: 'chị gái', picture: '👧' },
   { word: 'sleep', gloss: 'ngủ', picture: '😴' },
+  { word: 'snail', gloss: 'con ốc sên', picture: '🐌' },
   { word: 'snake', gloss: 'con rắn', picture: '🐍' },
   { word: 'snow', gloss: 'tuyết', picture: '❄️' },
+  { word: 'spider', gloss: 'con nhện', picture: '🕷️' },
   { word: 'sock', gloss: 'tất', picture: '🧦' },
   { word: 'star', gloss: 'ngôi sao', picture: '⭐' },
   { word: 'storm', gloss: 'bão', picture: '⛈️' },
   { word: 'sun', gloss: 'mặt trời', picture: '☀️' },
+  { word: 'superhero', gloss: 'siêu anh hùng', picture: '🦸' },
   { word: 'swim', gloss: 'bơi', picture: '🏊' },
   { word: 'teacher', gloss: 'giáo viên', picture: '👩‍🏫' },
   { word: 'teddy', gloss: 'gấu bông', picture: '🧸' },
+  { word: 'ten', gloss: 'số mười', picture: '🔟' },
+  { word: 'tennis', gloss: 'quần vợt', picture: '🎾' },
+  { word: 'tent', gloss: 'cái lều', picture: '⛺' },
   { word: 'tiger', gloss: 'con hổ', picture: '🐯' },
+  { word: 'tired', gloss: 'mệt', picture: '🥱' },
   { word: 'train', gloss: 'tàu hỏa', picture: '🚂' },
   { word: 'tree', gloss: 'cây', picture: '🌳' },
   { word: 'turtle', gloss: 'con rùa', picture: '🐢' },
+  { word: 'two', gloss: 'số hai', picture: '2️⃣' },
 ];

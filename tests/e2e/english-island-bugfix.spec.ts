@@ -1,8 +1,8 @@
 // English Island bug-fix regressions (R143/R146/R147/R148): seeded island runs
 // so each round kind is deterministic — stage 1 seed 1 has an order-words and
-// a letter-pick round; stage 2 seed 2 has a listen-pick-picture round whose
-// choices include a self-drawn SVG data URI (quilt). Runs on desktop +
-// tablet only (mobile-pixel is covered by the shared specs).
+// a letter-pick round; stage 2 seed 2 has listen-pick-picture rounds whose
+// choices include self-drawn SVG data URIs (orange, bear, pear). Runs on
+// desktop + tablet only (mobile-pixel is covered by the shared specs).
 import { type Page, test } from '@playwright/test';
 import { englishClipUrl } from '../../src/english/content/audio-map';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
