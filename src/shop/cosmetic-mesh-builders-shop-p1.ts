@@ -67,7 +67,12 @@ export const vlmPhoenixCape = (): Part[] => [
   box(1.1, 1.3, 0.06, RED, [0, 0, 0], [-0.12, 0, 0]),
   box(1.15, 0.12, 0.12, GOLD, [0, 0.6, 0.05]),
   sphere(0.1, YELLOW, [0, 0.3, -0.05], [1, 1, 0.4]),
-  ...around(3, 0.4, -0.55, (x, z) => sphere(0.09, YELLOW, [x, 0, z], [1, 1, 0.4])),
+  // Flame tips along the bottom edge, pushed back (z -0.12) so they clear the
+  // robe cone (r 0.655 at y 0.25); a ring placement would swing one tip forward
+  // into the robe.
+  sphere(0.09, YELLOW, [-0.4, -0.55, -0.12], [1, 1, 0.4]),
+  sphere(0.09, YELLOW, [0, -0.55, -0.12], [1, 1, 0.4]),
+  sphere(0.09, YELLOW, [0.4, -0.55, -0.12], [1, 1, 0.4]),
 ];
 
 export const vlmStarCrown = (): Part[] => [
