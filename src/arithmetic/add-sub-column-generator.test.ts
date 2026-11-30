@@ -5,9 +5,11 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
+import { itemFingerprint } from '../practice/item-fingerprint';
 import type { PracticeItem } from '../practice/practice-scene';
 import type { ReasoningStep } from '../reasoning/reasoning-types';
-import { ADD_SUB_COLUMN_GENERATORS, buildColumnSteps, columnsOf } from './add-sub-column-generator';
+import { ADD_SUB_COLUMN_GENERATORS } from './add-sub-column-generator';
+import { buildColumnSteps, columnsOf } from './add-sub-column-steps';
 import { findError } from './add-sub-error-generators';
 import { renderArithmeticPrompt } from './arithmetic-strings';
 import {
@@ -308,5 +310,23 @@ describe('find-error shows the buggy row in the column scene from T2', () => {
         expect(buggy).toEqual(digits);
       }
     }
+  });
+});
+
+describe('seed equality (Math plan Phase 1 split)', () => {
+  it('the split generates byte-identical items, 200 seeds x T1–T3', () => {
+    // Golden hash captured from the pre-split generator (probe, 2026-11-30):
+    // FNV-1a over itemFingerprint(columnCalc(seed, tier)) for seeds 0–199.
+    // A split that changes any pair, step or scene changes this hash.
+    const gen = ADD_SUB_COLUMN_GENERATORS['add-sub-column'];
+    if (!gen) throw new Error('no generator for add-sub-column');
+    let hash = 0x811c9dc5;
+    for (let seed = 0; seed < 200; seed++) {
+      for (const tier of [1, 2, 3] as const) {
+        hash ^= itemFingerprint(gen(mulberry32(seed), tier) as PracticeItem);
+        hash = Math.imul(hash, 0x01000193);
+      }
+    }
+    expect(hash >>> 0).toBe(2337536488);
   });
 });
