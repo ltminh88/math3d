@@ -189,3 +189,63 @@ test('column-calc: B2 reaches the column skill, its scene draws, digits + carry 
   await page.locator('#close-dialog').click();
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 });
+
+test('column form: B63 reaches add-5digit at T2+, its 5-column scene draws and solves', async ({
+  page,
+}, info) => {
+  const touch = isTouch(info);
+  // Replays are slow under SwiftShader; the budget is 20 minutes like the B2 test.
+  test.setTimeout(SLOW_TEST_MS * 5);
+  await pinProfileUuid(page);
+  await boot(page);
+  await unpinProfileUuid(page);
+  await openPicker(page, touch);
+  await pickLesson(page, 63, touch);
+  await expect(page.locator('#dialog-content')).toContainText(/Bài 63.*Câu 1\/6/);
+  const panel = page.locator('#dialog-content');
+  let runs = 0;
+  let solvedColumn = false;
+  for (;;) {
+    const state = await page.evaluate(() => window.__lesson?.state() ?? null);
+    if (!state) throw new Error('lesson hook missing');
+    if (state.index >= state.total) {
+      runs++;
+      if (runs >= 8) throw new Error('add-5digit column item not found in 8 B63 replays');
+      const replay = page.locator('#lesson-replay');
+      if (touch) await replay.tap();
+      else await replay.click();
+      await expect(panel).toContainText(/Bài 63.*Câu 1\/6/);
+      continue;
+    }
+    if (state.kind !== 'skill') throw new Error('B63 has no quiz items');
+    if (state.skillId !== 'add-5digit') {
+      await solveSkillItem(page, touch);
+      await clickNext(page, touch);
+      continue;
+    }
+    // The add-5digit item: the column form draws the scene, the calc form
+    // does not. At T1 (first run) it is always calc; from T2 the form draw
+    // can pick column — solve calc items and replay until one appears.
+    const scene = panel.locator('.daily-scene svg.dialog-scene');
+    if ((await scene.count()) === 0) {
+      await solveSkillItem(page, touch);
+      await clickNext(page, touch);
+      continue;
+    }
+    await expect(scene).toBeVisible();
+    await expect(scene).toHaveAttribute('aria-label', /^Đặt tính: \d+ [+\u2212] \d+$/);
+    // Five columns: five "?" in the result row, no carry marks yet.
+    const sceneText = await scene.evaluate((el) => el.textContent ?? '');
+    expect(sceneText.split('?').length - 1).toBe(5);
+    await solveSkillItem(page, touch);
+    await clickNext(page, touch);
+    solvedColumn = true;
+    break;
+  }
+  expect(solvedColumn, 'a 5-digit column item was played').toBe(true);
+  // After the column item, the run continues (next item) or finishes.
+  await expect(panel).toContainText(/Câu \d\/6|Xong bài 63!/);
+  await waitDialogSettled(page);
+  await page.locator('#close-dialog').click();
+  await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
+});
