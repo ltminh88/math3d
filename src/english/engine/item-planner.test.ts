@@ -10,6 +10,7 @@ import type { EnglishSkillId } from '../english-types';
 import { LOOK_SKILL_IDS } from '../look-skill-ids';
 import {
   createItemPlanner,
+  isEnglishSkillPlannable,
   kindsForSkill,
   reviewRoundsFor,
   type PlannedRound,
@@ -58,6 +59,33 @@ describe('kindsForSkill', () => {
     expect(kindsForSkill('en-look-initial-sound-match')).toEqual(['same-initial-sound']);
     expect(kindsForSkill('en-look-listen-sentence')).toEqual(['listen-choose-sentence']);
     expect(kindsForSkill('en-look-read-answer')).toEqual(['read-and-answer']);
+  });
+});
+
+describe('isEnglishSkillPlannable (R204)', () => {
+  it('the eight new-kind skills are not plannable while the stage maps are empty', () => {
+    for (const id of [
+      'en-trace-lower',
+      'en-trace-upper',
+      'en-initial-sound-match',
+      'en-listen-sentence',
+      'en-look-trace',
+      'en-look-initial-sound-match',
+      'en-look-listen-sentence',
+      'en-look-read-answer',
+    ] as const) {
+      expect(isEnglishSkillPlannable(id)).toBe(false);
+    }
+  });
+
+  it('a review-only skill is plannable — its kind is playable, only its stage is the review', () => {
+    expect(isEnglishSkillPlannable('en-alphabet-order')).toBe(true);
+  });
+
+  it('ordinary skills are plannable', () => {
+    expect(isEnglishSkillPlannable('en-letters-a-d')).toBe(true);
+    expect(isEnglishSkillPlannable('en-look-u1-words')).toBe(true);
+    expect(isEnglishSkillPlannable('en-look-phonics-initial')).toBe(true);
   });
 });
 

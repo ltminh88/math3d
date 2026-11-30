@@ -17,6 +17,19 @@ const NEW_KINDS: readonly EnglishItemKind[] = [
   'same-initial-sound',
 ];
 
+/**
+ * True when a run can yield a round for this skill (R204): a skill whose
+ * kinds are all new kinds is plannable only once a stage map schedules it
+ * (3A/3B fill the maps). Until then no run can play it, so the sticker book
+ * hides it and daily practice never picks it. A review-only skill such as
+ * `en-alphabet-order` IS plannable — its kind is playable, only its stage is
+ * the review — so "has a stage" alone would hide a skill the child can earn.
+ */
+export function isEnglishSkillPlannable(skillId: EnglishSkillId): boolean {
+  if (!kindsForSkill(skillId).every((k) => NEW_KINDS.includes(k))) return true;
+  return mappedTraceSkills().has(skillId) || mappedNewKindSkills().has(skillId);
+}
+
 /** Which item kinds a skill can generate (2A owns the word/sentence banks). */
 export function kindsForSkill(skillId: EnglishSkillId): readonly EnglishItemKind[] {
   // The four new-kind skills first: the old prefix rules below would
@@ -94,16 +107,12 @@ function reviewPositions(rounds: number, reviewRounds: number): ReadonlySet<numb
 }
 
 export function createItemPlanner(options: ItemPlannerOptions): ItemPlanner {
-  // Phase 0 composition: a skill whose kinds are all new kinds is plannable
-  // only once a stage map schedules it (3A/3B fill the maps). Until then the
-  // skill stays in the catalog and the sticker book, but no run can yield its
-  // kind — the per-kind generator is still a stub, and a yielded round would
-  // throw and break the run. Stage 8 reviews every skill id, so without this
+  // Phase 0 composition (see isEnglishSkillPlannable): a skill whose kinds
+  // are all new kinds stays out of the pool until a stage map schedules it —
+  // the per-kind generator is still a stub, and a yielded round would throw
+  // and break the run. Stage 8 reviews every skill id, so without this
   // filter a stage-8 run would hit a stub about half the time.
-  const mapped = new Set([...mappedTraceSkills(), ...mappedNewKindSkills()]);
-  const plannable = (s: EnglishSkillId): boolean =>
-    !kindsForSkill(s).every((k) => NEW_KINDS.includes(k)) || mapped.has(s);
-  const skills = options.skills.filter(plannable);
+  const skills = options.skills.filter(isEnglishSkillPlannable);
   if (skills.length === 0) throw new Error('createItemPlanner: empty skill pool');
   const rng = mulberry32(options.seed);
   const boxOf = (skillId: EnglishSkillId): number => options.stats[`sk:${skillId}`]?.box ?? 1;
@@ -118,7 +127,7 @@ export function createItemPlanner(options: ItemPlannerOptions): ItemPlanner {
   // (stages 1–8) or none was attempted — then the plan is exactly today's.
   const reviewPool = weakestFirst(
     (options.earlierSkills ?? []).filter(
-      (s) => plannable(s) && (options.stats[`sk:${s}`]?.attempts ?? 0) >= 1,
+      (s) => isEnglishSkillPlannable(s) && (options.stats[`sk:${s}`]?.attempts ?? 0) >= 1,
     ),
   );
   const reviewRounds =
