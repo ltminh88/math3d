@@ -76,7 +76,7 @@ describe('progress-sync', () => {
     expect(showToast).toHaveBeenCalledTimes(1);
     sync.recordQuizQuestion(outcome('mul:4x5'), reward);
     expect(await sync.flushProgress()).toBe(true);
-    expect(store.getSnapshot().wallet).toEqual({ xp: 10, coins: 5 });
+    expect(store.getSnapshot().wallet).toEqual({ xp: 10, coins: 5, eCoins: 0 });
     expect(Object.keys(store.getSnapshot().factStats)).toEqual(['mul:4x5']);
     expect(Object.keys(sync.factCountsView())).toEqual(['mul:4x5']);
     store.close();
@@ -90,7 +90,7 @@ describe('progress-sync', () => {
     gameState.progress.bridge = 1;
     sync.recordQuizQuestion(outcome('mul:2x3'), reward);
     expect(await sync.saveGameMeta({})).toBe(true);
-    expect(store.getSnapshot().wallet).toEqual({ xp: 10, coins: 5 });
+    expect(store.getSnapshot().wallet).toEqual({ xp: 10, coins: 5, eCoins: 0 });
     expect(store.getSnapshot().levelProgress.bridge?.progress).toBe(1);
     store.close();
   });
@@ -137,7 +137,7 @@ describe('progress-sync', () => {
     const snapshot = store.getSnapshot();
     expect(Object.keys(snapshot.factStats).sort()).toEqual(['mul:2x3', 'mul:3x4']);
     expect(snapshot.levelProgress.field?.completedAt).toBeGreaterThan(0);
-    expect(snapshot.wallet).toEqual({ xp: 20, coins: 10 });
+    expect(snapshot.wallet).toEqual({ xp: 20, coins: 10, eCoins: 0 });
     expect(gameState.progress.xp).toBe(10);
     store.close();
   });
@@ -158,7 +158,7 @@ describe('progress-sync', () => {
     expect(store.getSnapshot().levelProgress.field).toBeUndefined();
     expect(await sync.flushProgress()).toBe(true);
     expect(store.getSnapshot().levelProgress.field?.completedAt).toBeGreaterThan(0);
-    expect(store.getSnapshot().wallet).toEqual({ xp: 10, coins: 5 });
+    expect(store.getSnapshot().wallet).toEqual({ xp: 10, coins: 5, eCoins: 0 });
     expect(gameState.progress.xp).toBe(10);
     store.close();
   });
@@ -182,7 +182,7 @@ describe('progress-sync', () => {
     const committed = await sync.commitLevelRun(second, firstCompletionBonus('field', second));
     expect(committed).toMatchObject({ xp: 10, coins: 5 });
     // 10 XP / 5 coins per run, +50 XP / +10 coins once.
-    expect(store.getSnapshot().wallet).toEqual({ xp: 70, coins: 20 });
+    expect(store.getSnapshot().wallet).toEqual({ xp: 70, coins: 20, eCoins: 0 });
     store.close();
   });
 });
