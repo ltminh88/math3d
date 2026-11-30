@@ -1,10 +1,12 @@
 // English run (Phase 1B + 3B + 2A, split in two-modes Phase 1): the run
-// the island level shell (1A) calls. Eight rounds: the planner picks the
-// weakest skill, the round builds the item (or a stored pack item joins),
-// a tap-only widget renders it, the miss budget reveals after 3 misses,
-// hints narrow the choices, and every round records under `sk:en-*`.
+// the island level shell (1A) calls. Rounds per stage, from the book: the
+// planner picks the weakest skill, the round builds the item (or a stored
+// pack item joins), a tap-only widget renders it, the miss budget reveals
+// after 3 misses, hints narrow the choices, and every round records under
+// `sk:en-*`.
 // 2A: each stage drills its own unit. R64: no finish screen — the run
-// resolves after round 8; the level shell owns the ending screen. 3B:
+// resolves after the stage's last round; the level shell owns the ending
+// screen. 3B:
 // "🔊 Nghe" speaks the item, "Phụ huynh" unlocks the book pack, `signal`
 // aborts mid-run. Round: `english-run-round.ts`; shell: `english-run-widgets.ts`; speech: `english-run-speech.ts`.
 // R143: the widget CSS lives here (not only in the daily adapter) — the
@@ -13,7 +15,12 @@
 import './english-widgets.css';
 import { createItemPlanner, type PlannedRound } from '../../english/engine/item-planner';
 import type { EnglishBook } from '../../english/english-books';
-import type { EnglishItem, EnglishPack, EnglishUnit } from '../../english/english-types';
+import type {
+  EnglishItem,
+  EnglishPack,
+  EnglishSkillId,
+  EnglishUnit,
+} from '../../english/english-types';
 import { fetchEnglishPack } from '../../english/pack/pack-client';
 import { openPackStore } from '../../english/pack/pack-storage';
 import type { LevelLearning } from '../../levels/shared/level-types';
@@ -29,8 +36,10 @@ import { openPackUnlockDialog } from './pack-unlock-dialog';
 export interface EnglishRunPort {
   /** The book this run drills (units, skills and pack key come from it). */
   readonly book: EnglishBook;
-  /** Stage of this run (1-based, 1–8). */
+  /** Stage of this run (1-based; the book holds the stages). */
   readonly stage: number;
+  /** Stages that keep the 1-star gate, from the level definition (default 8). */
+  readonly legacyStages?: number;
   /** Overlay root for the run's DOM; removed on exit. */
   readonly ui: HTMLElement;
   /** Leitner stats + recorder (answers land under `sk:en-*`). */
@@ -46,12 +55,38 @@ export interface EnglishRunPort {
 export interface EnglishRunResult {
   /** All rounds played: the level counts as completed (stars, bonus). */
   readonly completed: boolean;
-  /** Rounds played in this run (8 in a full run). */
+  /** Rounds played in this run (the stage's rounds in a full run). */
   readonly roundsPlayed: number;
   readonly correctCount: number;
 }
 
-export const ENGLISH_ROUNDS = 8;
+/** Skills of stages before `stage`, in stage order, deduped (the review pool). */
+function earlierSkillIds(book: EnglishBook, stage: number): EnglishSkillId[] {
+  const seen = new Set<EnglishSkillId>();
+  const out: EnglishSkillId[] = [];
+  for (let s = 1; s < stage; s++) {
+    for (const skillId of book.unitForStage(s).skillIds) {
+      if (!seen.has(skillId)) {
+        seen.add(skillId);
+        out.push(skillId);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * The unit that owns `skillId` among the stages before `stage` — a review
+ * round drills the skill from its own unit's words. Falls back to the
+ * current unit when no earlier unit owns the skill.
+ */
+function unitForSkill(book: EnglishBook, stage: number, skillId: EnglishSkillId): EnglishUnit {
+  for (let s = 1; s < stage; s++) {
+    const unit = book.unitForStage(s);
+    if (unit.skillIds.includes(skillId)) return unit;
+  }
+  return book.unitForStage(stage);
+}
 
 /**
  * R157: a book with no content yet (a placeholder) fails inside `generateItem`
@@ -78,7 +113,8 @@ export interface EnglishRunLive {
 
 let live: EnglishRunLive = {
   round: 0,
-  total: ENGLISH_ROUNDS,
+  // Pre-run placeholder; the first round overwrites it with the stage's rounds.
+  total: 8,
   done: false,
   skillId: null,
   item: null,
@@ -98,10 +134,18 @@ export function setEnglishRunLive(next: EnglishRunLive): void {
 export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunResult> {
   const unit = port.book.unitForStage(port.stage);
   const learning = port.learning;
+  // 1A: rounds come from the book (8 for stages 1–8, 10 for appended stages);
+  // from stage 9 (past the legacy gate) a non-review stage also reviews the
+  // weakest earlier skills, 2 rounds of the run.
+  const rounds = port.book.roundsFor(port.stage);
+  const reviewApplies =
+    port.stage > (port.legacyStages ?? 8) && unit.kind !== 'review';
   const planner = createItemPlanner({
     skills: unit.skillIds,
     stats: learning.stats(),
     seed: learning.sessionNo,
+    rounds,
+    earlierSkills: reviewApplies ? earlierSkillIds(port.book, port.stage) : undefined,
   });
   const doc = port.ui.ownerDocument ?? document;
   // 3B: the speaker reads the game's sound setting; the pack loads in the
@@ -163,15 +207,16 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   port.signal?.addEventListener('abort', onAbort, { once: true });
   if (port.signal?.aborted) aborted = true;
 
-  for (let round = 0; round < ENGLISH_ROUNDS; round++) {
+  for (let round = 0; round < rounds; round++) {
     if (aborted) break;
     try {
       const played = await playEnglishRound({
         round,
-        total: ENGLISH_ROUNDS,
+        total: rounds,
         planner,
         last,
         unit,
+        reviewUnitFor: (skillId) => unitForSkill(port.book, port.stage, skillId),
         learning,
         packItems,
         usedPack,
@@ -199,7 +244,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
     speaker.dispose();
     live = {
       round: completedRounds,
-      total: ENGLISH_ROUNDS,
+      total: rounds,
       done: true,
       skillId: null,
       item: null,
@@ -211,7 +256,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
 
   live = {
     round: completedRounds,
-    total: ENGLISH_ROUNDS,
+    total: rounds,
     done: true,
     skillId: null,
     item: null,
@@ -225,7 +270,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   // the scene shows the done card, the gate stays open, nothing is recorded
   // as completed.
   return {
-    completed: !failed && completedRounds === ENGLISH_ROUNDS,
+    completed: !failed && completedRounds === rounds,
     roundsPlayed: completedRounds,
     correctCount,
   };

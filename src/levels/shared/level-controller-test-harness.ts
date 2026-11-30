@@ -103,6 +103,18 @@ export const fakeDocument = {
     created.push(element);
     return element;
   },
+  // 1A: question paragraphs join words with text nodes; the pair matcher
+  // draws its link lines as SVG.
+  createTextNode: (text: string) => {
+    const node = new FakeElement();
+    node.textContent = text;
+    return node;
+  },
+  createElementNS: (_ns: string, tag: string) => {
+    const element = new FakeElement();
+    element.tagName = tag;
+    return element;
+  },
   addEventListener: (): void => {},
   removeEventListener: (): void => {},
 };
@@ -115,6 +127,15 @@ export function stubDom(): void {
     callback();
     return 0;
   });
+  // 1A: the pair matcher observes its columns for resize at mount.
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe(): void {}
+      unobserve(): void {}
+      disconnect(): void {}
+    },
+  );
 }
 
 /** A LevelContext with recording audio/announce/learning; only the fields the

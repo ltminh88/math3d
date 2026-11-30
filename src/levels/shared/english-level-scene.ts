@@ -128,7 +128,7 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
       ctx.disposer.onDispose(
         kit.installTestHook(() => ({
           stage: ctx.stage,
-          total: kit.book.rounds,
+          total: kit.book.roundsFor(ctx.stage),
           done: result !== null,
           result,
           stars,
@@ -159,6 +159,7 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
     void startEnglishRun({
       book: kit.book,
       stage: ctx.stage,
+      legacyStages: ctx.definition.legacyStages,
       ui: panel.runRoot,
       learning: ctx.learning,
       signal: runAbort.signal,

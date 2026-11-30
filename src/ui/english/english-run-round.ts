@@ -9,7 +9,7 @@ import { checkAnswer } from '../../english/engine/answer-check';
 import { englishWrongFeedback } from '../../english/engine/english-wrong-feedback';
 import { generateItem } from '../../english/engine/item-generators';
 import type { ItemPlanner, PlannedRound } from '../../english/engine/item-planner';
-import type { EnglishItem, EnglishUnit } from '../../english/english-types';
+import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english/english-types';
 import { skillKey } from '../../learning/fact-key';
 import type { QuestionOutcome } from '../../learning/session-recorder';
 import { skillTierOf } from '../../learning/skill-tiers';
@@ -32,6 +32,11 @@ export interface EnglishRoundContext {
   readonly planner: ItemPlanner;
   readonly last: PlannedRound | null;
   readonly unit: EnglishUnit;
+  /**
+   * The unit that owns an earlier skill, for review rounds (1A): the round
+   * drills the skill from its own unit's words, not the current unit's.
+   */
+  readonly reviewUnitFor?: (skillId: EnglishSkillId) => EnglishUnit;
   readonly learning: LevelLearning;
   readonly packItems: EnglishItem[];
   readonly usedPack: Set<number>;
@@ -50,6 +55,11 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   const { shell, learning } = ctx;
   const planned = ctx.planner.next(ctx.last);
   const tier = skillTierOf(learning.stats()[`sk:${planned.skillId}`]);
+  // 1A: a review round drills an earlier skill from that skill's own unit —
+  // the current unit has no words in the earlier skill's range, so
+  // generating from it would throw on an empty pool.
+  const unit =
+    planned.source === 'review' ? (ctx.reviewUnitFor?.(planned.skillId) ?? ctx.unit) : ctx.unit;
   // A stored pack item joins when its skill + kind match the planned round.
   const packIndex = ctx.packItems.findIndex(
     (p, i) => !ctx.usedPack.has(i) && p.skillId === planned.skillId && p.kind === planned.kind,
@@ -59,7 +69,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     ctx.usedPack.add(packIndex);
     item = ctx.packItems[packIndex] as EnglishItem;
   } else {
-    item = generateItem(planned.skillId, planned.kind, tier, ctx.unit, learning.rng);
+    item = generateItem(planned.skillId, planned.kind, tier, unit, learning.rng);
   }
   const budget = new StepMissBudget();
   const startedAt = performance.now();
