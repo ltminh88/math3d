@@ -4,6 +4,8 @@
 // never repeats within one day; on a focus day (Phase 4A) a focus skill may
 // appear twice (a re-rolled skill is a new question). Due uses calendar days
 // (daily-intervals.ts), not sessions: a box-1 fact seen yesterday is due today.
+import { isEnglishSkillPlannable } from '../english/engine/item-planner';
+import type { EnglishSkillId } from '../english/english-types';
 import { LOOK_SKILL_IDS } from '../english/look-skill-ids';
 import { FLUENCY_ORDER } from './curriculum-tables';
 import { FOCUS_MIN_POOL, planFocusDay } from './daily-focus-slots';
@@ -87,6 +89,18 @@ const bookGateOpen = (key: FactKey, islandUnlocked: boolean, lookUnlocked: boole
   return true;
 };
 
+/**
+ * True when an English skill key can be played (R204): a skill whose kinds
+ * are all new kinds no stage map schedules can hold no attempts in practice,
+ * but a stale or hand-edited stat must not surface it in daily practice —
+ * the daily item builder would hit the still-stub generator for its kind.
+ */
+const isPlayableEnglishKey = (key: FactKey): boolean => {
+  const parsed = parseKey(key);
+  if (parsed?.op !== 'skill' || !isEnglishKey(key)) return true;
+  return isEnglishSkillPlannable(parsed.id as EnglishSkillId);
+};
+
 /** Due: box < 5 and enough calendar days since it was last seen. */
 const isDue = (stat: FactStat, today: number): boolean =>
   stat.box < 5 && today - dayNumber(stat.lastSeenAt) >= dailyIntervalDays(stat.box);
@@ -122,7 +136,9 @@ export function pickDailyItems({
   // deterministically by seed.
   const pool = shuffle(
     rng,
-    learnedPool(stats).filter((k) => bookGateOpen(k, islandUnlocked, lookUnlocked)),
+    learnedPool(stats).filter(
+      (k) => bookGateOpen(k, islandUnlocked, lookUnlocked) && isPlayableEnglishKey(k),
+    ),
   );
   const due = pool
     .filter((k) => {

@@ -274,6 +274,31 @@ describe('English in daily practice (Phase 6)', () => {
     ]);
   });
 
+  it('R204: an English skill no run can play never appears, even with attempts', () => {
+    const stats = statsOf({
+      'sk:en-trace-lower': stat(1, [2026, 10, 20]),
+      'sk:en-look-read-answer': stat(1, [2026, 10, 20]),
+      'mul:3x4': stat(1, [2026, 10, 20]),
+    });
+    expect(
+      planDailySet({ stats, today: TODAY, seed: 7, islandUnlocked: true, lookUnlocked: true }),
+    ).toEqual(['mul:3x4']);
+  });
+
+  it('R204: unplayable English stats cannot change the deck (filtered before the shuffle)', () => {
+    const stats = statsOf({
+      'sk:en-trace-lower': stat(1, [2026, 10, 20]),
+      'sk:en-look-read-answer': stat(1, [2026, 10, 20]),
+      ...mathDue,
+    });
+    const mathOnly = statsOf({ ...mathDue });
+    for (const seed of [7, 11, 23]) {
+      expect(
+        planDailySet({ stats, today: TODAY, seed, islandUnlocked: true, lookUnlocked: true }),
+      ).toEqual(planDailySet({ stats: mathOnly, today: TODAY, seed }));
+    }
+  });
+
   it('locked island: the deck equals the math-only deck (R114)', () => {
     // The English filter runs before the shuffle, so English stats on a locked
     // island cannot change the rng or the deck (was 158/2000 off main).

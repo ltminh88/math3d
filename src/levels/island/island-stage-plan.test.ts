@@ -1,29 +1,41 @@
-// Stage plan for the island (Phase 1A, pure): 8 stages of English letter blocks,
-// 8 rounds per run. Stage names follow the plan's blocks (A–D, E–H, …, A–Z review);
-// the run itself (skills, items) is Phase 1B's engine behind `startEnglishRun`.
+// Stage plan for the island (Phase 1A, pure): count + block starts + gate
+// constants, pinned against the book the run reads — after a content append
+// the plan must move with the table, or this test fails (not the child's run).
 import { describe, expect, it } from 'vitest';
+import { ENGLISH_UNITS } from '../../english/content/units';
+import { ENGLISH_BOOKS } from '../../english/english-books';
+import type { EnglishUnit } from '../../english/english-types';
 import {
-  ISLAND_ROUNDS,
-  ISLAND_STAGE_NAMES,
+  ISLAND_BLOCK_STARTS,
+  ISLAND_LEGACY_STAGES,
   ISLAND_STAGES,
-  islandStageName,
+  ISLAND_UNLOCK_STARS,
 } from './island-stage-plan';
 
+/** First stage of each block, derived from the unit table's `block` changes. */
+function blockStartsOf(units: readonly EnglishUnit[]): number[] {
+  const starts: number[] = [];
+  const UNSET = Symbol('unset');
+  let prev: string | undefined | typeof UNSET = UNSET;
+  for (const unit of units) {
+    if (prev === UNSET || unit.block !== prev) starts.push(unit.stage);
+    prev = unit.block;
+  }
+  return starts;
+}
+
 describe('island stage plan', () => {
-  it('has 8 stages of 8 rounds', () => {
-    expect(ISLAND_STAGES).toBe(8);
-    expect(ISLAND_ROUNDS).toBe(8);
+  it('counts the book stages', () => {
+    expect(ISLAND_STAGES).toBe(ENGLISH_BOOKS.cec.stages);
+    expect(ISLAND_STAGES).toBe(ENGLISH_UNITS.length);
   });
 
-  it('names every stage after its letter block', () => {
-    expect(ISLAND_STAGE_NAMES).toEqual(['A–D', 'E–H', 'I–L', 'M–P', 'Q–T', 'U–X', 'Y–Z', 'A–Z']);
-    for (let stage = 1; stage <= ISLAND_STAGES; stage++) {
-      expect(islandStageName(stage)).toBe(ISLAND_STAGE_NAMES[stage - 1]);
-    }
+  it('starts one block per `block` change in the unit table', () => {
+    expect(ISLAND_BLOCK_STARTS).toEqual(blockStartsOf(ENGLISH_UNITS));
   });
 
-  it('falls back to stage 1 outside 1–8', () => {
-    expect(islandStageName(0)).toBe('A–D');
-    expect(islandStageName(9)).toBe('A–D');
+  it('keeps the 1-star gate for stages 1–8 and needs 2 stars after', () => {
+    expect(ISLAND_LEGACY_STAGES).toBe(8);
+    expect(ISLAND_UNLOCK_STARS).toBe(2);
   });
 });

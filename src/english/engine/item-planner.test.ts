@@ -1,11 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import type { FactStat } from '../../learning/learning-types';
+import { LOOK_UNITS } from '../content/look/look-units';
 import { newKindStageSkills } from '../content/new-kind-stage-skills';
 import { SEED_UNIT_1 } from '../content/seed-unit-1';
 import { traceStageSkills } from '../content/trace-stage-skills';
+import { ENGLISH_UNITS } from '../content/units';
 import { ENGLISH_SKILL_IDS } from '../english-skill-entries';
+import type { EnglishSkillId } from '../english-types';
 import { LOOK_SKILL_IDS } from '../look-skill-ids';
-import { createItemPlanner, kindsForSkill, type PlannedRound } from './item-planner';
+import {
+  createItemPlanner,
+  isEnglishSkillPlannable,
+  kindsForSkill,
+  type PlannedRound,
+  reviewRoundsFor,
+} from './item-planner';
 
 const stat = (box: number, lastSeenSession = 0): FactStat => ({
   attempts: 1,
@@ -50,6 +59,33 @@ describe('kindsForSkill', () => {
     expect(kindsForSkill('en-look-initial-sound-match')).toEqual(['same-initial-sound']);
     expect(kindsForSkill('en-look-listen-sentence')).toEqual(['listen-choose-sentence']);
     expect(kindsForSkill('en-look-read-answer')).toEqual(['read-and-answer']);
+  });
+});
+
+describe('isEnglishSkillPlannable (R204)', () => {
+  it('the eight new-kind skills are not plannable while the stage maps are empty', () => {
+    for (const id of [
+      'en-trace-lower',
+      'en-trace-upper',
+      'en-initial-sound-match',
+      'en-listen-sentence',
+      'en-look-trace',
+      'en-look-initial-sound-match',
+      'en-look-listen-sentence',
+      'en-look-read-answer',
+    ] as const) {
+      expect(isEnglishSkillPlannable(id)).toBe(false);
+    }
+  });
+
+  it('a review-only skill is plannable — its kind is playable, only its stage is the review', () => {
+    expect(isEnglishSkillPlannable('en-alphabet-order')).toBe(true);
+  });
+
+  it('ordinary skills are plannable', () => {
+    expect(isEnglishSkillPlannable('en-letters-a-d')).toBe(true);
+    expect(isEnglishSkillPlannable('en-look-u1-words')).toBe(true);
+    expect(isEnglishSkillPlannable('en-look-phonics-initial')).toBe(true);
   });
 });
 
@@ -141,5 +177,106 @@ describe('createItemPlanner', () => {
         seed: 1,
       }),
     ).toThrow('empty skill pool');
+  });
+});
+
+describe('spaced review (1A)', () => {
+  const ownSkills = ['en-letters-e-h', 'en-sounds-e-h', 'en-words-e-h'] as const;
+  const earlierSkills = ['en-letters-a-d', 'en-sounds-a-d', 'en-words-a-d'] as const;
+  const earlierStats = {
+    'sk:en-letters-a-d': stat(2, 9),
+    'sk:en-sounds-a-d': stat(3, 9),
+    'sk:en-words-a-d': stat(1, 9),
+  };
+
+  const plan = (options: {
+    stats: Record<string, FactStat>;
+    rounds?: number;
+    earlierSkills?: readonly ('en-letters-a-d' | 'en-sounds-a-d' | 'en-words-a-d')[];
+  }): PlannedRound[] => {
+    const planner = createItemPlanner({
+      skills: [...ownSkills],
+      stats: options.stats,
+      seed: 1,
+      rounds: options.rounds,
+      earlierSkills: options.earlierSkills,
+    });
+    const rounds: PlannedRound[] = [];
+    let last: PlannedRound | null = null;
+    for (let i = 0; i < (options.rounds ?? 10); i++) {
+      last = planner.next(last);
+      rounds.push(last);
+    }
+    return rounds;
+  };
+
+  it('scales review rounds with the run (8 and 10 → 2, 6 → 1)', () => {
+    expect(reviewRoundsFor(8)).toBe(2);
+    expect(reviewRoundsFor(10)).toBe(2);
+    expect(reviewRoundsFor(6)).toBe(1);
+  });
+
+  it('stage 9+ with earlier stats → 2 review rounds from the weakest earlier skills', () => {
+    const rounds = plan({ stats: earlierStats, rounds: 10, earlierSkills: [...earlierSkills] });
+    const review = rounds.filter((r) => r.source === 'review');
+    expect(review).toHaveLength(2);
+    expect(review.map((r) => r.skillId)).toEqual(['en-words-a-d', 'en-letters-a-d']);
+    expect(rounds.filter((r) => r.source === 'own')).toHaveLength(8);
+    // Spread evenly through the run: rounds 3 and 7 (1-based).
+    expect(rounds[2]?.source).toBe('review');
+    expect(rounds[6]?.source).toBe('review');
+    for (const round of review) expect(earlierSkills).toContain(round.skillId);
+    for (const round of rounds.filter((r) => r.source === 'own')) {
+      expect(ownSkills).toContain(round.skillId);
+    }
+  });
+
+  it('no earlier attempts → 0 review rounds', () => {
+    const rounds = plan({ stats: {}, rounds: 10, earlierSkills: [...earlierSkills] });
+    expect(rounds.every((r) => r.source === 'own')).toBe(true);
+  });
+
+  it('stages 1–8 plan exactly as today (seeded snapshot)', () => {
+    const stats = {
+      'sk:en-letters-a-d': stat(5, 9),
+      'sk:en-sounds-a-d': stat(4, 9),
+      'sk:en-words-a-d': stat(1, 9),
+      'sk:en-pattern-i-like': stat(3, 9),
+      'sk:en-pattern-this-is': stat(2, 9),
+    };
+    const run = (
+      extra: { rounds?: number; earlierSkills?: readonly EnglishSkillId[] } = {},
+    ): PlannedRound[] => {
+      const planner = createItemPlanner({
+        skills: SEED_UNIT_1.skillIds,
+        stats,
+        seed: 7,
+        ...extra,
+      });
+      const rounds: PlannedRound[] = [];
+      let last: PlannedRound | null = null;
+      for (let i = 0; i < 16; i++) {
+        last = planner.next(last);
+        rounds.push(last);
+      }
+      return rounds;
+    };
+    const today = run();
+    expect(run({ rounds: 8 })).toEqual(today);
+    expect(run({ rounds: 8, earlierSkills: [] })).toEqual(today);
+  });
+
+  it('review stages drill their whole block (the pool the run hands the planner)', () => {
+    // 1A pins this content invariant so 1B/2B keep it: a review unit's
+    // skillIds are the union of the skillIds of the units in its block
+    // (`block` unset counts as one shared block).
+    for (const units of [ENGLISH_UNITS, LOOK_UNITS]) {
+      for (const unit of units.filter((u) => u.kind === 'review')) {
+        const blockSkills = [
+          ...new Set(units.filter((v) => v.block === unit.block).flatMap((v) => v.skillIds)),
+        ];
+        expect([...unit.skillIds].sort()).toEqual([...blockSkills].sort());
+      }
+    }
   });
 });

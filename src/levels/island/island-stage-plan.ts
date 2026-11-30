@@ -1,26 +1,16 @@
-// Stage plan for the island (Phase 1A, pure): 8 stages of English letter blocks,
-// 8 rounds per run. Stage names follow the plan's blocks (A–D, E–H, …, A–Z review);
-// the run itself (skills, items) is Phase 1B's engine behind `startEnglishRun`.
+// Stage plan for the island (Phase 1A, pure): the count + block starts the
+// main chunk needs (level definition, gate), plus the gate constants. Stage
+// names live in the book only (english-books.ts derives them from the unit
+// table); the run itself is Phase 1B's engine behind `startEnglishRun`.
 
-/** Rounds per island run (8, as in the plan). */
-export const ISLAND_ROUNDS = 8;
-
-/** Stages inside the island (8, as in the plan). */
+/** Stages inside the island (8, as in the plan). Handed to 1B for the append. */
 export const ISLAND_STAGES = 8;
 
-/** The letter block each stage drills, in plan order. */
-export const ISLAND_STAGE_NAMES: readonly string[] = [
-  'A–D',
-  'E–H',
-  'I–L',
-  'M–P',
-  'Q–T',
-  'U–X',
-  'Y–Z',
-  'A–Z',
-] as const;
+/** First stage of each block (today one block: the 8 stages). Handed to 1B/2B. */
+export const ISLAND_BLOCK_STARTS: readonly number[] = [1];
 
-/** The stage's letter block (stage 1's block outside 1–8). */
-export function islandStageName(stage: number): string {
-  return ISLAND_STAGE_NAMES[stage - 1] ?? ISLAND_STAGE_NAMES[0] ?? 'A–D';
-}
+/** Stages that keep the old 1-star gate (Phase 0: 1–8). */
+export const ISLAND_LEGACY_STAGES = 8;
+
+/** Stars needed to open a stage after a legacy stage (Phase 0: 2). */
+export const ISLAND_UNLOCK_STARS = 2;

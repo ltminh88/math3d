@@ -15,7 +15,7 @@ export function showLookCelebration(
   onBack: () => void,
   /** First clear: the one-time bonus the host adds on commit, else null. */
   bonus: { xp: number; coins: number } | null = null,
-  /** The stage just played ("Chặng {n}/8 · {sao} sao"), else null. */
+  /** The stage just played ("Chặng {n}/{m} · {sao} sao"), else null. */
   stageLine: string | null = null,
 ): HTMLElement {
   const card = document.createElement('section');
