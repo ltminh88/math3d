@@ -19,10 +19,10 @@ vitest, build, golden `--check`, Playwright on 4 projects, `tap()` only, targets
 ## Phases
 | # | Phase | Lane / owner | Depends | Effort | Status |
 |---|---|---|---|---|---|
-| 1 | [Engine per-book split](phase-01-engine-per-book-split.md) | muse-min | parent 2A (#85) merged | 1d | pending |
-| 2 | [Mode select + English home](phase-02-mode-select-english-home.md) | muse-88 | — (parallel with 1) | 1.5d | pending |
-| 3 | [Look island region + level shell](phase-03-look-island-region-level-shell.md) | muse-88 | 2 (lane order); wiring needs 1 | 1.5d | pending |
-| 4 | [Look own content, skills, stickers](phase-04-look-own-content-skills-stickers.md) | muse-min | 1; e2e needs 3; parent 6 | 1.5d | pending |
+| 1 | [Engine per-book split](phase-01-engine-per-book-split.md) | muse-min | parent 2A (#85) merged | 1d | done (#97) |
+| 2 | [Mode select + English home](phase-02-mode-select-english-home.md) | muse-88 | — (parallel with 1) | 1.5d | done (#105) |
+| 3 | [Look island region + level shell](phase-03-look-island-region-level-shell.md) | muse-88 | 2 (lane order); wiring needs 1 | 1.5d | done (#110, #111) |
+| 4 | [Look own content, skills, stickers](phase-04-look-own-content-skills-stickers.md) | muse-min | 1; e2e needs 3; parent 6 | 1.5d | done (#114) |
 | 5 | [Look audio clips](phase-05-look-audio-clips.md) | muse-88 | 4, parent 2C | 0.5d | pending |
 | 6 | [Per-book pack function](phase-06-per-book-pack-function.md) | reviewer | 1, parent 4 | 0.75d | pending |
 | 7 | [Parity + docs](phase-07-parity-and-docs.md) | reviewer | 2, 3 (docs after 4–6) | 0.25d | pending |
