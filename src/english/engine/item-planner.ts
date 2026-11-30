@@ -49,6 +49,8 @@ export function kindsForSkill(skillId: EnglishSkillId): readonly EnglishItemKind
 export interface PlannedRound {
   readonly skillId: EnglishSkillId;
   readonly kind: EnglishItemKind;
+  /** 'own' drills this stage's skills; 'review' reaches back to earlier stages. */
+  readonly source: 'own' | 'review';
 }
 
 export interface ItemPlanner {
@@ -61,6 +63,34 @@ export interface ItemPlannerOptions {
   readonly skills: readonly EnglishSkillId[];
   readonly stats: Readonly<Record<FactKey, FactStat | undefined>>;
   readonly seed: number;
+  /** Rounds in this run (from book.roundsFor(stage)). Needed to scale review slots. */
+  readonly rounds?: number;
+  /**
+   * Skills of earlier stages (the spaced-review pool, 1A). The run passes
+   * this only from stage 9 — stages 1–8 pass nothing and plan exactly as
+   * before. A review round draws from the weakest of these with ≥ 1 attempt.
+   */
+  readonly earlierSkills?: readonly EnglishSkillId[];
+}
+
+/**
+ * Review rounds in a run: 2 of 8, scaled with the rounds (`rounds / 4`).
+ * The spec writes `round(rounds / 4)`; `Math.round` would give 3 for a
+ * 10-round stage, against the validated "10 rounds, 2 of them review"
+ * (plan Validation Log 2026-11-30), so this floors: 2 for 8- and 10-round
+ * stages, 1 for a 6-round reading stage.
+ */
+export function reviewRoundsFor(rounds: number): number {
+  return Math.floor(rounds / 4);
+}
+
+/** 1-based round numbers that review, spread evenly through the run. */
+function reviewPositions(rounds: number, reviewRounds: number): ReadonlySet<number> {
+  const positions = new Set<number>();
+  for (let i = 0; i < reviewRounds; i++) {
+    positions.add(Math.round(((i + 1) * rounds) / (reviewRounds + 1)));
+  }
+  return positions;
 }
 
 export function createItemPlanner(options: ItemPlannerOptions): ItemPlanner {
@@ -71,31 +101,63 @@ export function createItemPlanner(options: ItemPlannerOptions): ItemPlanner {
   // throw and break the run. Stage 8 reviews every skill id, so without this
   // filter a stage-8 run would hit a stub about half the time.
   const mapped = new Set([...mappedTraceSkills(), ...mappedNewKindSkills()]);
-  const skills = options.skills.filter(
-    (s) => !kindsForSkill(s).every((k) => NEW_KINDS.includes(k)) || mapped.has(s),
-  );
+  const plannable = (s: EnglishSkillId): boolean =>
+    !kindsForSkill(s).every((k) => NEW_KINDS.includes(k)) || mapped.has(s);
+  const skills = options.skills.filter(plannable);
   if (skills.length === 0) throw new Error('createItemPlanner: empty skill pool');
   const rng = mulberry32(options.seed);
   const boxOf = (skillId: EnglishSkillId): number => options.stats[`sk:${skillId}`]?.box ?? 1;
   const seenOf = (skillId: EnglishSkillId): number =>
     options.stats[`sk:${skillId}`]?.lastSeenSession ?? 0;
   // Weakest first; ties keep their seeded shuffle order (Array.sort is stable).
-  const order = shuffle(rng, skills).sort((a, b) => boxOf(a) - boxOf(b) || seenOf(a) - seenOf(b));
-  let index = 0;
+  const weakestFirst = (pool: readonly EnglishSkillId[]): EnglishSkillId[] =>
+    shuffle(rng, pool).sort((a, b) => boxOf(a) - boxOf(b) || seenOf(a) - seenOf(b));
+  const order = weakestFirst(skills);
+  // 1A spaced review: the weakest earlier skills with ≥ 1 attempt, in the
+  // same weakest-first order. Empty when the run passes no earlier skills
+  // (stages 1–8) or none was attempted — then the plan is exactly today's.
+  const reviewPool = weakestFirst(
+    (options.earlierSkills ?? []).filter(
+      (s) => plannable(s) && (options.stats[`sk:${s}`]?.attempts ?? 0) >= 1,
+    ),
+  );
+  const reviewRounds =
+    options.rounds !== undefined && reviewPool.length > 0
+      ? reviewRoundsFor(options.rounds)
+      : 0;
+  const reviewAt =
+    reviewRounds > 0 && options.rounds !== undefined
+      ? reviewPositions(options.rounds, reviewRounds)
+      : new Set<number>();
+  let roundIndex = 0;
+  const draw = (
+    pool: readonly EnglishSkillId[],
+    cursor: { value: number },
+    last: PlannedRound | null,
+  ): { skillId: EnglishSkillId; kind: EnglishItemKind } => {
+    for (let tries = 0; tries < pool.length; tries++) {
+      const skillId = pool[cursor.value % pool.length] as EnglishSkillId;
+      cursor.value += 1;
+      const kinds = kindsForSkill(skillId);
+      const kind = kinds[Math.floor(rng() * kinds.length)] as EnglishItemKind;
+      if (last && last.skillId === skillId && last.kind === kind) continue;
+      return { skillId, kind };
+    }
+    // Single-skill, single-kind pool: a repeat is unavoidable.
+    const skillId = pool[cursor.value % pool.length] as EnglishSkillId;
+    cursor.value += 1;
+    return { skillId, kind: kindsForSkill(skillId)[0] as EnglishItemKind };
+  };
+  const ownCursor = { value: 0 };
+  const reviewCursor = { value: 0 };
   return {
     next(last) {
-      for (let tries = 0; tries < order.length; tries++) {
-        const skillId = order[index % order.length] as EnglishSkillId;
-        index += 1;
-        const kinds = kindsForSkill(skillId);
-        const kind = kinds[Math.floor(rng() * kinds.length)] as EnglishItemKind;
-        if (last && last.skillId === skillId && last.kind === kind) continue;
-        return { skillId, kind };
+      roundIndex += 1;
+      if (reviewAt.has(roundIndex)) {
+        const picked = draw(reviewPool, reviewCursor, last);
+        return { ...picked, source: 'review' };
       }
-      // Single-skill, single-kind pool: a repeat is unavoidable.
-      const skillId = order[index % order.length] as EnglishSkillId;
-      index += 1;
-      return { skillId, kind: kindsForSkill(skillId)[0] as EnglishItemKind };
+      return { ...draw(order, ownCursor, last), source: 'own' };
     },
   };
 }
