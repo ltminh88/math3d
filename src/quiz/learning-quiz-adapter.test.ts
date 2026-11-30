@@ -10,6 +10,7 @@ import {
   pickThreeChoiceDistractors,
   quizFactPool,
 } from './learning-quiz-adapter';
+import { expectedTableAnswer, tableTriple } from './table-question-forms';
 
 const answerOf = (key: string): number => {
   const [x, y] = key.slice(4).split('x').map(Number) as [number, number];
@@ -40,8 +41,12 @@ describe('buildQuizQuestion', () => {
           expect(values, key).toHaveLength(3);
           expect(new Set(values).size, key).toBe(3);
           expect(values, key).toContain(q.answer);
-          expect(q.a * q.b).toBe(q.answer);
-          expect(q.answer).toBe(answerOf(key));
+          // R188: the answer is the asked value of the shown form, not always
+          // the product — the (a, b, product) triple itself must match the key.
+          expect(q.answer).toBe(expectedTableAnswer(q));
+          expect(tableTriple(q)).toEqual({ x: q.a, y: q.b, z: answerOf(key) });
+          expect(q.a * q.b).toBe(answerOf(key));
+          expect(q.c).toBe(answerOf(key));
           expect(TABLES).toContain(q.a);
           if (table) expect(q.a).toBe(table);
           for (const o of q.options) {

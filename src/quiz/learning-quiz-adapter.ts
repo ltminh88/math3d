@@ -89,10 +89,15 @@ export function buildQuizQuestion(key: FactKey, ctx: QuizQuestionContext, rng: R
  */
 export function pickThreeChoiceDistractors(ctx: DistractorContext, rng: Rng): number[] {
   const three = pickDistractors(ctx, rng, 3);
-  const below = three.filter((n) => n < ctx.answer);
-  const above = three.filter((n) => n > ctx.answer);
+  // A personal error (the child's own past wrong answer for this fact) is the
+  // point of the error bank: never drop it when a non-personal distractor can
+  // go instead. Falls back to the full set when all three are personal.
+  const droppable = three.filter((n) => !ctx.errorBank.includes(n));
+  const pool = droppable.length > 0 ? droppable : three;
+  const below = pool.filter((n) => n < ctx.answer);
+  const above = pool.filter((n) => n > ctx.answer);
   let drop: number;
-  if (below.length === 0 || above.length === 0) drop = pick(rng, three);
+  if (below.length === 0 || above.length === 0) drop = pick(rng, pool);
   else if (below.length === 1) drop = rng() < 2 / 3 ? (below[0] as number) : pick(rng, above);
   else drop = rng() < 2 / 3 ? (above[0] as number) : pick(rng, below);
   return three.filter((n) => n !== drop);
