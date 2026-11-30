@@ -38,8 +38,9 @@ export const LOOK_U10_WORDS: readonly EnglishWord[] = [
   { word: 'cheese', gloss: 'phô mai', picture: '🧀' },
   { word: 'pizza', gloss: 'bánh pizza', picture: '🍕' },
   { word: 'water', gloss: 'nước', picture: '💧' },
-  // 2B: more food and drink.
-  { word: 'orange', gloss: 'quả cam', picture: '🍊' },
+  // 2B: more food and drink. The fruit `orange` is already the Starter
+  // colour word, so the bank does not add it twice — U10 adds lemon instead.
+  { word: 'lemon', gloss: 'quả chanh', picture: '🍋' },
   { word: 'grapes', gloss: 'quả nho', picture: '🍇' },
   { word: 'salad', gloss: 'sa lát', picture: '🥗' },
   { word: 'soup', gloss: 'súp', picture: '🍲' },

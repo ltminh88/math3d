@@ -21,8 +21,8 @@ describe('english skill entries', () => {
     ]);
   });
 
-  it('entries are family english with no SGK lesson: 49 CEC + 33 Look', () => {
-    expect(ENGLISH_ENTRIES).toHaveLength(82);
+  it('entries are family english with no SGK lesson: 49 CEC + 46 Look', () => {
+    expect(ENGLISH_ENTRIES).toHaveLength(95);
     expect(ENGLISH_ENTRIES.map((e) => e.id)).toEqual([...ENGLISH_SKILL_IDS, ...LOOK_SKILL_IDS]);
     for (const e of ENGLISH_ENTRIES) {
       expect(e.family).toBe('english');

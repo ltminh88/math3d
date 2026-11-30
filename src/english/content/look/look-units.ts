@@ -1,9 +1,19 @@
 // Look stage units (two-modes Phase 4): the 8 stages of the Q1 plan —
-// Starter, U1–2 … U11–12, review. A unit's `items` stays empty, like CEC:
+// Starter, U1–2 … U11–12, review — plus the 44 appended stages of Phase 2B
+// (Starter block + 6 two-unit blocks: Words, question Pattern, Reading per
+// unit, one block review each). A unit's `items` stays empty, like CEC:
 // the generator builds items from the unit's words and the pattern banks.
-// Stage 8 reviews everything with the whole bank and all 33 skills.
+// Stage 8 reviews everything with the whole bank and all 46 skills.
 import type { EnglishSkillId, EnglishUnit, EnglishWord } from '../../english-types';
 import { LOOK_SKILL_IDS } from '../../look-skill-ids';
+import { lookUnit } from './look-unit-helpers';
+import { LOOK_UNITS_BLOCK_0 } from './look-units-block-0';
+import { LOOK_UNITS_BLOCK_1 } from './look-units-block-1';
+import { LOOK_UNITS_BLOCK_2 } from './look-units-block-2';
+import { LOOK_UNITS_BLOCK_3 } from './look-units-block-3';
+import { LOOK_UNITS_BLOCK_4 } from './look-units-block-4';
+import { LOOK_UNITS_BLOCK_5 } from './look-units-block-5';
+import { LOOK_UNITS_BLOCK_6 } from './look-units-block-6';
 import {
   LOOK_STARTER_COLORS,
   LOOK_STARTER_GREETINGS,
@@ -21,24 +31,6 @@ import {
 
 function uniqueWords(words: readonly EnglishWord[]): EnglishWord[] {
   return [...new Map(words.map((w) => [w.word, w])).values()];
-}
-
-function unit(
-  stage: number,
-  title: string,
-  skillIds: readonly EnglishSkillId[],
-  words: readonly EnglishWord[],
-  extra?: Pick<EnglishUnit, 'rounds' | 'kind' | 'block'>,
-): EnglishUnit {
-  return {
-    id: `look-unit-${stage}`,
-    stage,
-    title,
-    skillIds,
-    words: uniqueWords(words),
-    items: [],
-    ...extra,
-  };
 }
 
 /** The words each words-skill serves (the generator filters the unit by these). */
@@ -81,10 +73,10 @@ export const LOOK_WORD_BANK: readonly EnglishWord[] = uniqueWords([
 export const lookWordByName = (name: string): EnglishWord | undefined =>
   LOOK_WORD_BANK.find((w) => w.word === name);
 
-/** The 8 Look stage units, in stage order. */
+/** The 52 Look stage units, in stage order: stages 1–8, then blocks 0–6. */
 export const LOOK_UNITS: readonly EnglishUnit[] = [
-  unit(1, 'Starter', LOOK_SKILL_IDS.slice(0, 3), LOOK_STARTER_WORDS),
-  unit(
+  lookUnit(1, 'Starter', LOOK_SKILL_IDS.slice(0, 3), LOOK_STARTER_WORDS),
+  lookUnit(
     2,
     'U1–2',
     [
@@ -96,7 +88,7 @@ export const LOOK_UNITS: readonly EnglishUnit[] = [
     ],
     [...LOOK_U1_WORDS, ...LOOK_U2_WORDS],
   ),
-  unit(
+  lookUnit(
     3,
     'U3–4',
     [
@@ -108,7 +100,7 @@ export const LOOK_UNITS: readonly EnglishUnit[] = [
     ],
     [...LOOK_U3_WORDS, ...LOOK_U4_WORDS],
   ),
-  unit(
+  lookUnit(
     4,
     'U5–6',
     [
@@ -120,7 +112,7 @@ export const LOOK_UNITS: readonly EnglishUnit[] = [
     ],
     [...LOOK_U5_WORDS, ...LOOK_U6_WORDS],
   ),
-  unit(
+  lookUnit(
     5,
     'U7–8',
     [
@@ -132,7 +124,7 @@ export const LOOK_UNITS: readonly EnglishUnit[] = [
     ],
     [...LOOK_U7_WORDS, ...LOOK_U8_WORDS],
   ),
-  unit(
+  lookUnit(
     6,
     'U9–10',
     [
@@ -144,7 +136,7 @@ export const LOOK_UNITS: readonly EnglishUnit[] = [
     ],
     [...LOOK_U9_WORDS, ...LOOK_U10_WORDS],
   ),
-  unit(
+  lookUnit(
     7,
     'U11–12',
     [
@@ -156,10 +148,17 @@ export const LOOK_UNITS: readonly EnglishUnit[] = [
     ],
     [...LOOK_U11_WORDS, ...LOOK_U12_WORDS],
   ),
-  unit(8, 'Review', LOOK_SKILL_IDS, LOOK_WORD_BANK, { kind: 'review' }),
+  lookUnit(8, 'Review', LOOK_SKILL_IDS, LOOK_WORD_BANK, { kind: 'review' }),
+  ...LOOK_UNITS_BLOCK_0,
+  ...LOOK_UNITS_BLOCK_1,
+  ...LOOK_UNITS_BLOCK_2,
+  ...LOOK_UNITS_BLOCK_3,
+  ...LOOK_UNITS_BLOCK_4,
+  ...LOOK_UNITS_BLOCK_5,
+  ...LOOK_UNITS_BLOCK_6,
 ];
 
-/** The Look unit for a stage (1–8); throws for any other stage. */
+/** The Look unit for a stage (1–52); throws for any other stage. */
 export function lookUnitForStage(stage: number): EnglishUnit {
   const found = LOOK_UNITS.find((u) => u.stage === stage);
   if (!found) throw new Error(`look unitForStage: no unit for stage ${stage}`);

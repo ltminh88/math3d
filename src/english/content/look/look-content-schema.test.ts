@@ -347,8 +347,10 @@ describe('phonics', () => {
 });
 
 describe('units', () => {
-  it('cover stages 1–8 exactly once, with valid skill ids, and all 33 skills', () => {
-    expect(LOOK_UNITS.map((u) => u.stage)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  it('cover stages 1–52 exactly once, with valid skill ids, and all 46 skills', () => {
+    expect(LOOK_UNITS.map((u) => u.stage)).toEqual(
+      Array.from({ length: 52 }, (_, i) => i + 1),
+    );
     const covered = new Set(LOOK_UNITS.flatMap((u) => u.skillIds));
     for (const skillId of LOOK_SKILL_IDS) {
       expect(covered.has(skillId), `${skillId} is in no unit`).toBe(true);
@@ -360,19 +362,21 @@ describe('units', () => {
     }
   });
 
-  it('lookUnitForStage returns the stage unit and throws outside 1–8', () => {
-    for (const stage of [1, 2, 3, 4, 5, 6, 7, 8]) {
+  it('lookUnitForStage returns the stage unit and throws outside 1–52', () => {
+    for (const stage of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 17, 52]) {
       expect(lookUnitForStage(stage).stage).toBe(stage);
     }
     expect(() => lookUnitForStage(0)).toThrow('no unit for stage 0');
-    expect(() => lookUnitForStage(9)).toThrow('no unit for stage 9');
+    expect(() => lookUnitForStage(53)).toThrow('no unit for stage 53');
   });
 
   it('every word skill pool in every unit has ≥ 4 words with distinct pictures', () => {
     for (const unit of LOOK_UNITS) {
       for (const skillId of unit.skillIds) {
         if (NEW_KIND_SKILLS.includes(skillId)) continue;
-        if (skillId.endsWith('-pattern')) continue;
+        // Pattern skills have no word pool (poolFor falls back to the whole
+        // unit words, whose pictures repeat across units by design).
+        if (skillId.endsWith('-pattern') || skillId.endsWith('-pattern-questions')) continue;
         const pool = poolFor(skillId, unit);
         expect(pool.length, `${skillId} pool in stage ${unit.stage}`).toBeGreaterThanOrEqual(4);
         expect(new Set(pool.map((w) => w.picture)).size, `${skillId} pictures`).toBe(pool.length);
@@ -416,7 +420,7 @@ describe('units', () => {
   it('Look fills have 2–3 options incl. the answer at every tier', () => {
     for (const unit of LOOK_UNITS) {
       for (const skillId of unit.skillIds) {
-        if (!skillId.endsWith('-pattern')) continue;
+        if (!skillId.endsWith('-pattern') && !skillId.endsWith('-pattern-questions')) continue;
         for (const tier of [1, 2, 3] as const) {
           for (let seed = 0; seed < 10; seed++) {
             const item = generateItem(skillId, 'fill-pattern', tier, unit, mulberry32(seed));

@@ -82,14 +82,14 @@ describe('ENGLISH_BOOKS.cec', () => {
 });
 
 describe('ENGLISH_BOOKS.look', () => {
-  it('pins 33 ids in order, 8 stages, pack key look, real units', () => {
+  it('pins 46 ids in order, 52 stages, pack key look, real units', () => {
     const look = ENGLISH_BOOKS.look;
     expect(look.id).toBe('look');
     expect(look.levelId).toBe('look');
-    expect(look.stages).toBe(8);
+    expect(look.stages).toBe(52);
     expect(look.rounds).toBe(8);
     expect(look.skillIds).toBe(LOOK_SKILL_IDS);
-    expect(look.skillIds).toHaveLength(33);
+    expect(look.skillIds).toHaveLength(46);
     expect(look.skillIds.slice(0, 3)).toEqual([
       'en-look-starter-numbers',
       'en-look-starter-colors',
@@ -105,11 +105,16 @@ describe('ENGLISH_BOOKS.look', () => {
       'en-look-phonics-initial',
       'en-look-phonics-short-vowels',
     ]);
-    expect(look.skillIds.slice(29)).toEqual([
+    expect(look.skillIds.slice(29, 33)).toEqual([
       'en-look-trace',
       'en-look-initial-sound-match',
       'en-look-listen-sentence',
       'en-look-read-answer',
+    ]);
+    // 2B appends the Starter pattern skill + the 12 question-form skills.
+    expect(look.skillIds.slice(33)).toEqual([
+      'en-look-starter-pattern',
+      ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => `en-look-u${n}-pattern-questions`),
     ]);
     expect(look.packKey).toBe('look');
     expect(look.spelling).toBe('en-US');
@@ -122,6 +127,50 @@ describe('ENGLISH_BOOKS.look', () => {
       'U9–10',
       'U11–12',
       'Review',
+      'Starter Từ mới',
+      'Starter Câu hỏi',
+      'U1 Từ mới',
+      'U1 Câu hỏi',
+      'U1 Đọc hiểu',
+      'U2 Từ mới',
+      'U2 Câu hỏi',
+      'U2 Đọc hiểu',
+      'Ôn tập 1',
+      'U3 Từ mới',
+      'U3 Câu hỏi',
+      'U3 Đọc hiểu',
+      'U4 Từ mới',
+      'U4 Câu hỏi',
+      'U4 Đọc hiểu',
+      'Ôn tập 2',
+      'U5 Từ mới',
+      'U5 Câu hỏi',
+      'U5 Đọc hiểu',
+      'U6 Từ mới',
+      'U6 Câu hỏi',
+      'U6 Đọc hiểu',
+      'Ôn tập 3',
+      'U7 Từ mới',
+      'U7 Câu hỏi',
+      'U7 Đọc hiểu',
+      'U8 Từ mới',
+      'U8 Câu hỏi',
+      'U8 Đọc hiểu',
+      'Ôn tập 4',
+      'U9 Từ mới',
+      'U9 Câu hỏi',
+      'U9 Đọc hiểu',
+      'U10 Từ mới',
+      'U10 Câu hỏi',
+      'U10 Đọc hiểu',
+      'Ôn tập 5',
+      'U11 Từ mới',
+      'U11 Câu hỏi',
+      'U11 Đọc hiểu',
+      'U12 Từ mới',
+      'U12 Câu hỏi',
+      'U12 Đọc hiểu',
+      'Ôn tập 6',
     ]);
     const starter = look.unitForStage(1);
     expect(starter.id).toBe('look-unit-1');
@@ -136,9 +185,17 @@ describe('ENGLISH_BOOKS.look', () => {
     expect(look.unitForStage(8).kind).toBe('review');
     expect(ENGLISH_BOOKS.cec.unitForStage(8).kind).toBe('review');
     expect(look.roundsFor(1)).toBe(8);
+    // 2B stages: the Starter pattern stage, a reading stage (6 rounds),
+    // a block review (10 rounds), the last stage.
+    expect(look.unitForStage(10).skillIds).toEqual(['en-look-starter-pattern']);
+    expect(look.unitForStage(13).kind).toBe('reading');
+    expect(look.roundsFor(13)).toBe(6);
+    expect(look.unitForStage(17).kind).toBe('review');
+    expect(look.roundsFor(17)).toBe(10);
+    expect(look.unitForStage(52).title).toBe('Ôn tập 6');
     expect(look.stages).toBe(look.stageNames.length);
     expect(() => look.unitForStage(0)).toThrow('no unit for stage 0');
-    expect(() => look.unitForStage(9)).toThrow('no unit for stage 9');
+    expect(() => look.unitForStage(53)).toThrow('no unit for stage 53');
   });
 });
 

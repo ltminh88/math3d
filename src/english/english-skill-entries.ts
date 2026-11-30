@@ -4,7 +4,7 @@
 // English skills follow no SGK lesson, so `lessons: []` — they never enter
 // "Ôn theo bài" (skillsOfLesson only picks skills with lessons) and the
 // kntt-lesson-index orphan check exempts the family.
-// Phase 4 appends the 33 `en-look-*` ids (pinned order in look-skill-ids.ts)
+// Phase 4 appends the 46 `en-look-*` ids (pinned order in look-skill-ids.ts)
 // after the 49 CEC ids, same family, same empty lessons.
 import { entry, type SkillEntry } from '../learning/skill-entry';
 import {
@@ -31,7 +31,7 @@ export const ENGLISH_SKILL_IDS: readonly EnglishSkillId[] = Object.freeze([
   'en-listen-sentence',
 ]);
 
-/** English skills, in catalog order: the 49 CEC ids, then the 33 Look ids. */
+/** English skills, in catalog order: the 49 CEC ids, then the 46 Look ids. */
 export const ENGLISH_ENTRIES: readonly SkillEntry[] = Object.freeze([
   ...ENGLISH_SKILL_IDS.map((id) => entry(id, 'english', [])),
   ...LOOK_SKILL_IDS.map((id) => entry(id, 'english', [])),

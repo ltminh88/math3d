@@ -3,6 +3,10 @@
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import { LOOK_PATTERN_SENTENCES, type LookPatternSentence } from '../../content/look/look-patterns';
+import {
+  LOOK_PATTERN_QUESTION_SENTENCES,
+  LOOK_STARTER_PATTERN_SENTENCES,
+} from '../../content/look/look-patterns-questions';
 import { phonicsInitialPool, phonicsShortVowelPool } from '../../content/look/look-phonics';
 import { LOOK_SKILL_WORDS } from '../../content/look/look-units';
 import { ENGLISH_PATTERN_SENTENCES } from '../../content/patterns';
@@ -106,19 +110,31 @@ export function patternWords(
   rng: Rng,
 ): { words: string[]; keyWord: string; siblings: string[]; question?: string } {
   // Look patterns (Phase 4): one bank per unit, each sentence carrying its
-  // own question prompt; the blank is the sentence's last word.
-  const lookMatch = /^en-look-u(\d+)-pattern$/.exec(skillId);
-  if (lookMatch) {
-    const sentences = LOOK_PATTERN_SENTENCES[Number(lookMatch[1]) as number];
-    if (!sentences || sentences.length === 0) {
+  // own question prompt; the blank is the sentence's last word. 2B adds a
+  // question-form bank per unit (`-pattern-questions`) and a Starter
+  // "How are you?" bank (`en-look-starter-pattern`).
+  const lookSentences = ((): readonly LookPatternSentence[] | undefined => {
+    const questionMatch = /^en-look-u(\d+)-pattern-questions$/.exec(skillId);
+    if (questionMatch) {
+      return LOOK_PATTERN_QUESTION_SENTENCES[Number(questionMatch[1]) as number];
+    }
+    if (skillId === 'en-look-starter-pattern') return LOOK_STARTER_PATTERN_SENTENCES;
+    const lookMatch = /^en-look-u(\d+)-pattern$/.exec(skillId);
+    if (lookMatch) return LOOK_PATTERN_SENTENCES[Number(lookMatch[1]) as number];
+    return undefined;
+  })();
+  if (lookSentences) {
+    if (lookSentences.length === 0) {
       throw new Error(`generateItem: no sentence bank for ${skillId}`);
     }
-    const picked = pick(rng, [...sentences]) as LookPatternSentence;
+    const picked = pick(rng, [...lookSentences]) as LookPatternSentence;
     const words = [...picked.words];
     const keyWord = words[words.length - 1] as string;
     const siblings = [
       ...new Set(
-        sentences.map((s) => s.words[s.words.length - 1] as string).filter((w) => w !== keyWord),
+        lookSentences
+          .map((s) => s.words[s.words.length - 1] as string)
+          .filter((w) => w !== keyWord),
       ),
     ];
     return { words, keyWord, siblings, question: picked.question };
