@@ -1,27 +1,16 @@
-// Stage plan for the Look islet (Phase 3, pure): 8 stages of Look 1 English, 8 rounds
-// per run. Stage names follow the Phase 4 stage plan (Starter, U1–2 … U11–12, review);
-// the run itself (skills, items) is Phase 4's content behind `startEnglishRun`, and the
-// book (ENGLISH_BOOKS.look) carries the same names — the test pins the two together.
+// Stage plan for the Look islet (Phase 1A, pure): the count + block starts
+// the main chunk needs (level definition, gate), plus the gate constants.
+// Stage names live in the book only (english-books.ts derives them from the
+// unit table); the run itself is Phase 4's content behind `startEnglishRun`.
 
-/** Rounds per Look run (8, as in the plan). */
-export const LOOK_ROUNDS = 8;
-
-/** Stages inside the Look islet (8, as in the plan). */
+/** Stages inside the Look islet (8, as in the plan). Handed to 2B for the append. */
 export const LOOK_STAGES = 8;
 
-/** The unit each stage drills, in plan order. */
-export const LOOK_STAGE_NAMES: readonly string[] = [
-  'Starter',
-  'U1–2',
-  'U3–4',
-  'U5–6',
-  'U7–8',
-  'U9–10',
-  'U11–12',
-  'Review',
-] as const;
+/** First stage of each block (today one block: the 8 stages). Handed to 1B/2B. */
+export const LOOK_BLOCK_STARTS: readonly number[] = [1];
 
-/** The stage's unit (stage 1's unit outside 1–8). */
-export function lookStageName(stage: number): string {
-  return LOOK_STAGE_NAMES[stage - 1] ?? LOOK_STAGE_NAMES[0] ?? 'Starter';
-}
+/** Stages that keep the old 1-star gate (Phase 0: 1–8). */
+export const LOOK_LEGACY_STAGES = 8;
+
+/** Stars needed to open a stage after a legacy stage (Phase 0: 2). */
+export const LOOK_UNLOCK_STARS = 2;
