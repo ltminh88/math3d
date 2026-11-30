@@ -18,6 +18,15 @@ export function englishClipUrlForBook(bookId: EnglishBookId, text: string): stri
   return bookId === 'look' ? englishClipUrlLook(text) : englishClipUrl(text);
 }
 
+/**
+ * Clip URL for the exact text in either book (R180: daily practice mixes
+ * books). Shared texts resolve to the same CEC clip in both maps, so the
+ * Look-first order never changes a shared word's clip.
+ */
+export function englishClipUrlAny(text: string): string | null {
+  return englishClipUrlLook(text) ?? englishClipUrl(text);
+}
+
 export type EnglishSpeakResult =
   | { readonly played: true; readonly via: 'clip' | 'speech' }
   | { readonly played: false; readonly reason: 'muted' | 'unavailable' };
@@ -110,15 +119,17 @@ export class EnglishSpeaker<V extends VoiceLike = VoiceLike> {
   }
 }
 
-/** Browser wiring: clips from the run's book audio map, `speechSynthesis`, `Audio` clips. */
+/** Browser wiring: clips from the run's book audio map ('both' looks in both
+ * maps, for runs that mix books), `speechSynthesis`, `Audio` clips. */
 export function createBrowserEnglishSpeaker(
   isMuted: () => boolean,
-  bookId: EnglishBookId = 'cec',
+  bookId: EnglishBookId | 'both' = 'cec',
 ): EnglishSpeaker<SpeechSynthesisVoice> {
   const supported =
     typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined';
   return new EnglishSpeaker<SpeechSynthesisVoice>({
-    clipUrlFor: (text) => englishClipUrlForBook(bookId, text),
+    clipUrlFor: (text) =>
+      bookId === 'both' ? englishClipUrlAny(text) : englishClipUrlForBook(bookId, text),
     playClip: async (url) => {
       await new Audio(url).play();
     },

@@ -1,7 +1,8 @@
 // The one-per-run English speaker for daily items (Phase 6): the speaker is
 // created on the first English item of a run and disposed when the run ends,
 // so a second English item in the same run reuses it. The per-run flags live
-// here too, so disposing resets them for the next run.
+// here too, so disposing resets them for the next run. Daily runs mix CEC and
+// Look items, so the speaker looks in both audio maps (R180).
 import { appSettings } from '../../store/app-settings';
 import { createBrowserEnglishSpeaker } from './english-speaker';
 
@@ -13,7 +14,7 @@ let audioNoticeShown = false;
 
 /** The run's speaker, created on first use. */
 export function dailySpeaker(): DailySpeaker {
-  if (!speaker) speaker = createBrowserEnglishSpeaker(() => !appSettings.get().sound);
+  if (!speaker) speaker = createBrowserEnglishSpeaker(() => !appSettings.get().sound, 'both');
   return speaker;
 }
 
