@@ -1,5 +1,14 @@
 # Project changelog
 
+## 2026-12-01 — Box threshold per step (R213)
+
+The 8 s box threshold and the 3 s fluent threshold are now per step
+(`applyAttempt` takes the item's `playableSteps` count from the recorder):
+a 5-step item advances under 40 s, a 9-step item under 72 s. Table facts
+and 1-step items keep 8 s / 3 s. Re-measured: all 22 (skill, tier) rows
+with median ≥ 3 steps advance at 2–4 s/step, up from 0–50% under the flat
+8 s (numbers in `reports/repeat-after-box-threshold.json`).
+
 ## 2026-11-30 — English two-modes + Look island (Phases 2–5, PRs #105, #110, #111, #114, #120, #121)
 
 Plan: `plans/261126-2130-english-two-modes-look-island/` (phases 1–7). Builds on the
