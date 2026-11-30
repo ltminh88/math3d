@@ -10,7 +10,17 @@ import { generateItem, poolFor } from '../../engine/item-generators';
 import { kindsForSkill } from '../../engine/item-planner';
 import type { EnglishSkillId, EnglishUnit } from '../../english-types';
 import { LOOK_SKILL_IDS } from '../../look-skill-ids';
-import { LOOK_PATTERN_SENTENCE_LIST, LOOK_PATTERN_SENTENCES, lookBlankWord } from './look-patterns';
+import {
+  LOOK_PATTERN_SENTENCE_LIST,
+  LOOK_PATTERN_SENTENCES,
+  type LookPatternSentence,
+  lookBlankWord,
+} from './look-patterns';
+import {
+  LOOK_PATTERN_QUESTION_SENTENCE_LIST,
+  LOOK_PATTERN_QUESTION_SENTENCES,
+  LOOK_STARTER_PATTERN_SENTENCES,
+} from './look-patterns-questions';
 import { LOOK_PHONICS_INITIAL, LOOK_PHONICS_SHORT_VOWELS } from './look-phonics';
 import { LOOK_UNITS, LOOK_WORD_BANK, lookUnitForStage } from './look-units';
 
@@ -73,6 +83,8 @@ describe('word bank', () => {
     const text = [
       ...LOOK_WORD_BANK.map((w) => w.word),
       ...LOOK_PATTERN_SENTENCE_LIST.map((s) => [...s.words, s.question].join(' ')),
+      ...LOOK_STARTER_PATTERN_SENTENCES.map((s) => [...s.words, s.question].join(' ')),
+      ...LOOK_PATTERN_QUESTION_SENTENCE_LIST.map((s) => [...s.words, s.question].join(' ')),
     ].join(' ');
     const seen = new Set(wordsOf(text));
     for (const british of BRITISH) expect(seen.has(british), british).toBe(false);
@@ -97,21 +109,71 @@ describe('patterns', () => {
     }
   });
 
+  it('question bank: 6 sentences per unit of 3–4 distinct words, prompt ends with . or ?', () => {
+    // The question bank's displayed line is the short answer ("Yes, it is."),
+    // except U6, whose line is the full form of the same question.
+    const banks: readonly (readonly LookPatternSentence[])[] = [
+      LOOK_STARTER_PATTERN_SENTENCES,
+      ...Object.values(LOOK_PATTERN_QUESTION_SENTENCES),
+    ];
+    for (const sentences of banks) {
+      expect(sentences.length).toBe(6);
+      for (const sentence of sentences) {
+        expect(sentence.words.length).toBeGreaterThanOrEqual(3);
+        expect(sentence.words.length).toBeLessThanOrEqual(4);
+        expect(new Set(sentence.words.map((w) => w.toLowerCase())).size).toBe(
+          sentence.words.length,
+        );
+        const line = sentence.question.trim();
+        expect(line.endsWith('.') || line.endsWith('?'), sentence.question).toBe(true);
+      }
+    }
+  });
+
   it('every blank is a bank word, its plural, or a phrase-final word', () => {
-    for (const sentence of LOOK_PATTERN_SENTENCE_LIST) {
+    for (const sentence of [
+      ...LOOK_PATTERN_SENTENCE_LIST,
+      ...LOOK_STARTER_PATTERN_SENTENCES,
+      ...LOOK_PATTERN_QUESTION_SENTENCE_LIST,
+    ]) {
       expect(bankHasBlank(lookBlankWord(sentence)), sentence.words.join(' ')).toBe(true);
     }
   });
 
   it('no question contains the blank word', () => {
-    for (const sentence of LOOK_PATTERN_SENTENCE_LIST) {
+    for (const sentence of [
+      ...LOOK_PATTERN_SENTENCE_LIST,
+      ...LOOK_STARTER_PATTERN_SENTENCES,
+      ...LOOK_PATTERN_QUESTION_SENTENCE_LIST,
+    ]) {
       expect(wordsOf(sentence.question)).not.toContain(lookBlankWord(sentence).toLowerCase());
     }
   });
 
   it('have ≥ 4 distinct blank words per unit, so fill-pattern has 2–3 options', () => {
-    for (const sentences of Object.values(LOOK_PATTERN_SENTENCES)) {
+    for (const sentences of [
+      ...Object.values(LOOK_PATTERN_SENTENCES),
+      LOOK_STARTER_PATTERN_SENTENCES,
+      ...Object.values(LOOK_PATTERN_QUESTION_SENTENCES),
+    ]) {
       expect(new Set(sentences.map((s) => lookBlankWord(s))).size).toBeGreaterThanOrEqual(4);
+    }
+  });
+
+  it('no sentence repeats across the two banks and the Starter bank', () => {
+    const seen = new Map<string, string>();
+    for (const [bank, sentences] of [
+      ['bank 1', LOOK_PATTERN_SENTENCE_LIST],
+      ['starter', LOOK_STARTER_PATTERN_SENTENCES],
+      ['bank 2', LOOK_PATTERN_QUESTION_SENTENCE_LIST],
+    ] as const) {
+      for (const sentence of sentences) {
+        const key = sentence.words.join(' ').toLowerCase();
+        expect(seen.has(key), `${bank}: ${sentence.words.join(' ')} repeats ${seen.get(key)}`).toBe(
+          false,
+        );
+        seen.set(key, bank);
+      }
     }
   });
 });
