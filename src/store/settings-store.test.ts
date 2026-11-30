@@ -114,4 +114,29 @@ describe('settings store', () => {
       playMode: 'english',
     });
   });
+
+  it('persists quickCheckAt and drops bad values', () => {
+    const storage = memory();
+    createSettingsStore(storage).update({ quickCheckAt: 1796000000000 });
+    expect(createSettingsStore(storage).get().quickCheckAt).toBe(1796000000000);
+    expect(createSettingsStore(memory('{}')).get().quickCheckAt).toBeUndefined();
+    expect(
+      createSettingsStore(memory(JSON.stringify({ quickCheckAt: 'soon' }))).get().quickCheckAt,
+    ).toBeUndefined();
+  });
+
+  it('persists quickCheckPending and drops bad values', () => {
+    const storage = memory();
+    createSettingsStore(storage).update({
+      quickCheckPending: ['meas-len-compare:ignore-unit'],
+    });
+    expect(createSettingsStore(storage).get().quickCheckPending).toEqual([
+      'meas-len-compare:ignore-unit',
+    ]);
+    expect(createSettingsStore(memory('{}')).get().quickCheckPending).toBeUndefined();
+    expect(
+      createSettingsStore(memory(JSON.stringify({ quickCheckPending: ['ok', 7] }))).get()
+        .quickCheckPending,
+    ).toBeUndefined();
+  });
 });

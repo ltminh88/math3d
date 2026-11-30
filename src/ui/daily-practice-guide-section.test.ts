@@ -28,6 +28,16 @@ describe('dailyGuideSectionHtml', () => {
     expect(html).toContain('id="daily-guide-button"');
     expect(html).toContain('Bạn đã luyện 3 ngày liên tiếp!');
   });
+
+  it('shows the quick-check button only when the check is due (Phase 5B)', () => {
+    const due = dailyGuideSectionHtml({ unlocked: true, streak: 0, quickCheckDue: true });
+    expect(due).toContain('id="quick-check-guide-button"');
+    expect(due).toContain('Kiểm tra nhanh');
+    const notDue = dailyGuideSectionHtml({ unlocked: true, streak: 0, quickCheckDue: false });
+    expect(notDue).not.toContain('quick-check-guide-button');
+    const locked = dailyGuideSectionHtml({ unlocked: false, streak: 0, quickCheckDue: true });
+    expect(locked).not.toContain('quick-check-guide-button');
+  });
 });
 
 describe('dailyQuestReminderText', () => {

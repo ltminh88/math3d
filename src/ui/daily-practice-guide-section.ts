@@ -6,13 +6,18 @@
 import { dayNumber } from '../learning/daily-intervals';
 import { dailyUnlocked } from '../learning/daily-planner';
 import { dailyCountedToday } from '../learning/daily-streak';
+import { quickCheckDue } from '../learning/quick-check-plan';
+import { appSettings } from '../store/app-settings';
 import { td } from './daily-practice-strings';
 import { byId } from './icons';
 import { connectedStore } from './progress-sync';
+import { tq } from './quick-check-strings';
 
 export interface DailyGuideInput {
   unlocked: boolean;
   streak: number;
+  /** Phase 5B: the quick check is due (never done, or 14+ days since the last one). */
+  quickCheckDue?: boolean;
 }
 
 /** The Milo dialog's daily section: entry button + streak, or the locked line. */
@@ -24,16 +29,20 @@ export function dailyGuideSectionHtml(input: DailyGuideInput): string {
     input.streak > 0
       ? `<p class="daily-guide-streak">${td('streak', { n: input.streak })}</p>`
       : '';
-  return `<div class="daily-guide-section"><button id="daily-guide-button" type="button" class="secondary wide">📅 ${td('button')}</button>${streak}</div>`;
+  const quickCheck = input.quickCheckDue
+    ? `<button id="quick-check-guide-button" type="button" class="secondary wide">🔍 ${tq('button')}</button>`
+    : '';
+  return `<div class="daily-guide-section"><button id="daily-guide-button" type="button" class="secondary wide">📅 ${td('button')}</button>${quickCheck}${streak}</div>`;
 }
 
 /** The Milo dialog's daily section from the live store (called fresh on every dialog open). */
 export function dailyGuideSection(): string {
   const snapshot = connectedStore()?.getSnapshot();
-  if (!snapshot) return dailyGuideSectionHtml({ unlocked: false, streak: 0 });
+  if (!snapshot) return dailyGuideSectionHtml({ unlocked: false, streak: 0, quickCheckDue: false });
   return dailyGuideSectionHtml({
     unlocked: dailyUnlocked(snapshot.levelProgress),
     streak: snapshot.daily?.dailyStreak ?? 0,
+    quickCheckDue: quickCheckDue(appSettings.get().quickCheckAt, Date.now()),
   });
 }
 
@@ -44,6 +53,11 @@ export function wireDailyGuideButton(): void {
   button.addEventListener('click', () => {
     // The daily run replaces the Milo dialog's content in the same shared <dialog>.
     void import('./daily-practice').then((m) => m.openDailyPractice());
+  });
+  const quickCheck = document.getElementById('quick-check-guide-button');
+  quickCheck?.addEventListener('click', () => {
+    // The quick check replaces the Milo dialog's content in the same shared <dialog>.
+    void import('./quick-check-run').then((m) => m.openQuickCheck());
   });
 }
 

@@ -5,6 +5,8 @@
 // The six new families (numbers, arithmetic, fractions, time, money, data) have empty
 // GENERATORS until their phases land, so no id dispatches to them yet — but the wiring is
 // here, so adding a skill means editing one family folder only.
+
+import type { Ladder } from '../arithmetic/add-sub-pair-pickers';
 import { arithmeticItemForSkill, isArithmeticSkill } from '../arithmetic/arithmetic-item-for-skill';
 import { dataItemForSkill, isDataSkill } from '../data/data-item-for-skill';
 import { fractionItemForSkill, isFractionSkill } from '../fractions/fraction-item-for-skill';
@@ -20,10 +22,19 @@ import {
 import { isMoneySkill, moneyItemForSkill } from '../money/money-item-for-skill';
 import { isNumberSkill, numberItemForSkill } from '../numbers/number-item-for-skill';
 import { isReasoningSkill, reasoningItemForSkill } from '../reasoning/reasoning-item-for-skill';
+import type { Misconception } from '../reasoning/reasoning-types';
 import { STEP_KIT_FIXTURE_ID, stepKitFixtureItem } from '../reasoning/step-kit-fixture';
 import { isTimeSkill, timeItemForSkill } from '../time/time-item-for-skill';
 import { hasSceneRenderer } from '../ui/dialog-scenes/dialog-scene-registry';
 import type { PracticeItem } from './practice-scene';
+
+/** Options for one item draw (Phase 5B quick check). */
+export interface ItemDrawOptions {
+  /** Bugs the drawn item must offer as a wrong option; the first one wins. */
+  readonly forcedBugs?: readonly Misconception[];
+  /** Add/sub only: the ladder step (T0–T4) the pair is drawn from. */
+  readonly ladder?: Ladder;
+}
 
 /** The skill's family, read from the catalog — never from the id prefix. */
 export function familyOfSkill(id: string): SkillFamily | undefined {
@@ -31,16 +42,21 @@ export function familyOfSkill(id: string): SkillFamily | undefined {
 }
 
 /** Pure and deterministic for a seeded `rng`; throws only for unknown ids. */
-export function itemForSkill(id: string, rng: Rng, tier: SkillTier): PracticeItem {
+export function itemForSkill(
+  id: string,
+  rng: Rng,
+  tier: SkillTier,
+  options?: ItemDrawOptions,
+): PracticeItem {
   // Dev-only fixture (boost 2B): the step-kit e2e spec mounts it to drive the
   // order + match kinds. Never in production builds, never in the catalog.
   if (id === STEP_KIT_FIXTURE_ID && import.meta.env.MODE === 'test') return stepKitFixtureItem();
   if (isReasoningSkill(id)) return reasoningItemForSkill(id, rng, tier);
   if (isGeometrySkill(id)) return geometryItemForSkill(id, rng, tier);
-  if (isLengthSkill(id)) return lengthItemForSkill(id, rng, tier);
+  if (isLengthSkill(id)) return lengthItemForSkill(id, rng, tier, undefined, options);
   if (isMeasurementSkill(id)) return measurementItemForSkill(id, rng, tier);
   if (isNumberSkill(id)) return numberItemForSkill(id, rng, tier);
-  if (isArithmeticSkill(id)) return arithmeticItemForSkill(id, rng, tier);
+  if (isArithmeticSkill(id)) return arithmeticItemForSkill(id, rng, tier, options);
   if (isFractionSkill(id)) return fractionItemForSkill(id, rng, tier);
   if (isTimeSkill(id)) return timeItemForSkill(id, rng, tier);
   if (isMoneySkill(id)) return moneyItemForSkill(id, rng, tier);
