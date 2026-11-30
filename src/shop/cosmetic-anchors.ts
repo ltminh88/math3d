@@ -46,6 +46,27 @@ export const PLACEMENT_BY_ID: Readonly<Record<string, CosmeticPlacement>> = {
   'decor-number-sign': { owner: 'decor', anchor: 'ground' },
   'decor-berry-bush': { owner: 'decor', anchor: 'ground' },
   'decor-stone-frog': { owner: 'decor', anchor: 'ground' },
+  // Shop Phase 1 items (20).
+  'vlm-golden-cape': { owner: 'vlm', anchor: 'back' },
+  'vlm-crystal-crown': { owner: 'vlm', anchor: 'head' },
+  'vlm-sun-medal': { owner: 'vlm', anchor: 'neck' },
+  'vlm-magic-scroll': { owner: 'vlm', anchor: 'back' },
+  'vlm-phoenix-cape': { owner: 'vlm', anchor: 'back' },
+  'vlm-star-crown': { owner: 'vlm', anchor: 'head' },
+  'vlm-dragon-staff': { owner: 'vlm', anchor: 'back' },
+  'avatar-fox-ears': { owner: 'avatar', anchor: 'head' },
+  'avatar-star-scarf': { owner: 'avatar', anchor: 'neck' },
+  'avatar-magic-cape': { owner: 'avatar', anchor: 'back' },
+  'avatar-unicorn-horn': { owner: 'avatar', anchor: 'head' },
+  'avatar-dragon-wings': { owner: 'avatar', anchor: 'back' },
+  'avatar-golden-armor': { owner: 'avatar', anchor: 'back' },
+  'decor-sunflower-bed': { owner: 'decor', anchor: 'ground' },
+  'decor-snowman': { owner: 'decor', anchor: 'ground' },
+  'decor-mushroom-house': { owner: 'decor', anchor: 'ground' },
+  'decor-crystal-tree': { owner: 'decor', anchor: 'ground' },
+  'decor-dragon-statue': { owner: 'decor', anchor: 'ground' },
+  'decor-rainbow-fountain': { owner: 'decor', anchor: 'ground' },
+  'decor-star-observatory': { owner: 'decor', anchor: 'ground' },
 };
 
 export const placementOf = (id: string): CosmeticPlacement | undefined => PLACEMENT_BY_ID[id];

@@ -30,6 +30,29 @@ export {
   vlmStarPendant,
   vlmWizardHat,
 } from './cosmetic-mesh-builders-new-items';
+// Shop Phase 1 items live in their own builders file too.
+export {
+  avatarDragonWings,
+  avatarFoxEars,
+  avatarGoldenArmor,
+  avatarMagicCape,
+  avatarStarScarf,
+  avatarUnicornHorn,
+  decorCrystalTree,
+  decorDragonStatue,
+  decorMushroomHouse,
+  decorRainbowFountain,
+  decorSnowman,
+  decorStarObservatory,
+  decorSunflowerBed,
+  vlmCrystalCrown,
+  vlmDragonStaff,
+  vlmGoldenCape,
+  vlmMagicScroll,
+  vlmPhoenixCape,
+  vlmStarCrown,
+  vlmSunMedal,
+} from './cosmetic-mesh-builders-shop-p1';
 
 const GOLD = 0xffd064;
 const WOOD = 0x8c6947;
