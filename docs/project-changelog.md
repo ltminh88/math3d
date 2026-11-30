@@ -1,5 +1,17 @@
 # Project changelog
 
+## 2026-11-30 — T4 tie-break in planLessonRun (R174, PR #TBD)
+
+Stacks on PR #118. `planLessonRun` now sorts by box ascending, then
+`lastSeenAt` ascending inside one box (the rule mix runs already use);
+a lower box always wins, the tie-break only orders inside a box. The
+lesson sim stamps `lastSeenAt` per run when boxes advance. T4
+re-measured for all 81 lessons (10 replays, fresh draw on): above 2%
+13 → 11 (B8 and B41 drop to 0%; B4 55.0% → 48.3%); B16/B52 unchanged
+(30.0% / 20.0% — not worse). The ×/÷ table lessons stay ~62%: each box
+level holds only ~7 facts, so the weakest tier stays small. Numbers in
+`reports/repeat-after-tiebreak.json`.
+
 ## 2026-11-30 — T4 re-measure with box advancement (R172, PR #118)
 
 Follow-up of the Phase 9 after-report (T4 FAIL as measured): the lesson sim

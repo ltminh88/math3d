@@ -302,11 +302,19 @@ describe('repeat meter guard', () => {
       return items === 0 ? 0 : seen / items;
     };
     expect(pct(4, false)).toBeCloseTo(0.767, 3);
-    expect(pct(4, true)).toBeCloseTo(0.55, 3);
+    // R174 tie-break (least-recently-seen inside one box): B4 55.0% -> 48.3%.
+    expect(pct(4, true)).toBeCloseTo(0.483, 3);
     for (const n of [14, 17, 32, 47, 56, 69, 78]) expect(pct(n, true)).toBe(0);
     const over2 = [4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 32, 41, 44, 47, 52, 56, 68, 69, 78];
     expect(over2.filter((n) => pct(n, false) > 0.02)).toHaveLength(21);
-    expect(over2.filter((n) => pct(n, true) > 0.02)).toHaveLength(13);
+    // With the tie-break, B8 and B41 drop below 2%: 13 -> 11 above.
+    expect(over2.filter((n) => pct(n, true) > 0.02)).toHaveLength(11);
+    expect(pct(8, true)).toBe(0);
+    expect(pct(41, true)).toBe(0);
+    // B16/B52 (small pools) did not get worse with the tie-break: same as
+    // box advancement alone.
+    expect(pct(16, true)).toBeCloseTo(0.3, 3);
+    expect(pct(52, true)).toBeCloseTo(0.2, 3);
   });
 });
 

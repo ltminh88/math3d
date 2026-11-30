@@ -57,6 +57,37 @@ describe('planLessonRun', () => {
     expect(run[0]).toBe('sk:div-rem-ceil');
   });
 
+  it('same box: least-recently-seen first (R174 tie-break)', () => {
+    // All four keys in box 1: the two not seen since 1000 lead, then the
+    // one seen at 3000, then the one seen at 5000. (The run is 6 items:
+    // the 4 keys in order, then the first 2 re-rolled — only the first 4
+    // carry the order.)
+    const stats: Record<FactKey, FactStat> = {
+      'sk:div-rem-floor': { ...stat(1), lastSeenAt: 5000 },
+      'sk:div-rem-ceil': { ...stat(1), lastSeenAt: 1000 },
+      'sk:choose-all-correct': { ...stat(1), lastSeenAt: 3000 },
+      'sk:tf-explain': { ...stat(1), lastSeenAt: 1000 },
+    };
+    const run = planLessonRun(25, stats, mulberry32(2));
+    expect(run.slice(0, 2).sort()).toEqual(['sk:div-rem-ceil', 'sk:tf-explain']);
+    expect(run[2]).toBe('sk:choose-all-correct');
+    expect(run[3]).toBe('sk:div-rem-floor');
+  });
+
+  it('lower box still beats an older lastSeenAt', () => {
+    // The box-1 key was just seen (5000); the box-2 key was never seen (0).
+    // Box priority wins: the tie-break only applies inside one box.
+    const stats: Record<FactKey, FactStat> = {
+      'sk:div-rem-floor': { ...stat(1), lastSeenAt: 5000 },
+      'sk:div-rem-ceil': { ...stat(2), lastSeenAt: 0 },
+      'sk:choose-all-correct': { ...stat(5), lastSeenAt: 0 },
+      'sk:tf-explain': { ...stat(5), lastSeenAt: 0 },
+    };
+    const run = planLessonRun(25, stats, mulberry32(2));
+    expect(run[0]).toBe('sk:div-rem-floor');
+    expect(run[1]).toBe('sk:div-rem-ceil');
+  });
+
   it('tables run gives distinct facts, never the same question twice', () => {
     // B5 also carries sk:pattern-skip-count (tagged 4-12); it may appear once, but a
     // fact key never repeats.
