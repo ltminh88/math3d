@@ -33,7 +33,7 @@ export interface GameSnapshot {
   profile: Profile;
   factStats: Record<FactKey, FactStat>;
   levelProgress: Record<string, LevelProgress>;
-  wallet: { coins: number; xp: number };
+  wallet: { coins: number; eCoins: number; xp: number };
   ownedCosmetics: string[];
   /** Committed sessions so far; the next session is `sessionCount + 1`. */
   sessionCount: number;
@@ -107,7 +107,7 @@ export async function loadSnapshot(db: GameDb, profile: Profile): Promise<GameSn
         migrateLevelProgress({ ...newLevelProgress(id, l.levelId), ...l }),
       ]),
     ),
-    wallet: { coins: wallet?.coins ?? 0, xp: wallet?.xp ?? 0 },
+    wallet: { coins: wallet?.coins ?? 0, eCoins: wallet?.eCoins ?? 0, xp: wallet?.xp ?? 0 },
     ownedCosmetics: owned.map((o) => o.cosmeticId),
     sessionCount: typeof count?.value === 'number' ? count.value : 0,
     gameMeta: sanitizeGameMeta(game?.value),
@@ -170,10 +170,17 @@ export async function applyDelta(
     });
   }
 
-  const wallet = (await tx.objectStore('wallet').get(profileId)) ?? { profileId, coins: 0, xp: 0 };
+  const wallet = (await tx.objectStore('wallet').get(profileId)) ?? {
+    profileId,
+    coins: 0,
+    eCoins: 0,
+    xp: 0,
+  };
   const coins = wallet.coins + delta.coins;
   if (coins < 0) throw new Error('Wallet cannot go negative');
-  await tx.objectStore('wallet').put({ profileId, coins, xp: wallet.xp + delta.xp });
+  const eCoins = (wallet.eCoins ?? 0) + (delta.eCoins ?? 0);
+  if (eCoins < 0) throw new Error('Wallet cannot go negative');
+  await tx.objectStore('wallet').put({ profileId, coins, eCoins, xp: wallet.xp + delta.xp });
 
   for (const cosmeticId of delta.cosmetics ?? []) {
     await tx.objectStore('ownedCosmetics').put({ profileId, cosmeticId, acquiredAt: ctx.now });

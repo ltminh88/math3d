@@ -83,7 +83,7 @@ export function mapSaveV1ToProgress(
   const touched = save.bridge > 0 || save.questAccepted || save.questComplete;
   return {
     avatarId: save.avatar,
-    wallet: { xp: save.xp, coins: save.coins },
+    wallet: { xp: save.xp, coins: save.coins, eCoins: 0 },
     levels: touched
       ? {
           [BRIDGE_LEVEL_ID]: {

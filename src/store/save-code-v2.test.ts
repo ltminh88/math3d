@@ -67,7 +67,7 @@ function snapshot(): GameSnapshot {
       city: level('city', 3),
       tower: level('tower', 1),
     },
-    wallet: { xp: 1230, coins: 415 },
+    wallet: { xp: 1230, coins: 415, eCoins: 0 },
     ownedCosmetics: ['avatar-gold-crown', 'decor-fountain'],
     sessionCount: 12,
     gameMeta: { table: 7, combo: 4, started: true },
@@ -131,7 +131,7 @@ describe('M3D2 save code', () => {
         s.factStats[`div:${a * b}/${b}`] = { ...stat, lastSeenSession: 345, lastSeenAt: AT };
       }
     s.ownedCosmetics = Array.from({ length: 12 }, (_, i) => `cosmetic-item-${i}`);
-    s.wallet = { xp: 9_999_999, coins: 9_999_999 };
+    s.wallet = { xp: 9_999_999, coins: 9_999_999, eCoins: 0 };
     const code = encodeSaveCodeV2(s, { sound: true, music: true });
     expect(code.length).toBeLessThanOrEqual(MAX_SAVE_CODE_CHARS);
     const { records } = importOfDecodedSaveCode(decodeSaveCode(code), AT);

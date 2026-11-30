@@ -21,7 +21,8 @@ import {
 /** Everything a profile's progress consists of; written wholesale by an import or a reset. */
 export interface ProgressRecords {
   avatarId: string;
-  wallet: { coins: number; xp: number };
+  /** eCoins is optional: codes written before Phase 2 carry no E (S7: old codes import with E = 0). */
+  wallet: { coins: number; eCoins?: number; xp: number };
   levels: Record<string, Omit<LevelProgress, 'profileId' | 'levelId'>>;
   facts: Record<FactKey, FactStat>;
   gameMeta: GameMeta;
@@ -35,7 +36,7 @@ export interface ProgressRecords {
 
 export const emptyProgressRecords = (): ProgressRecords => ({
   avatarId: 'default',
-  wallet: { coins: 0, xp: 0 },
+  wallet: { coins: 0, eCoins: 0, xp: 0 },
   levels: {},
   facts: {},
   gameMeta: { ...DEFAULT_GAME_META },
@@ -72,7 +73,12 @@ export async function writeReplacementProfile(
   };
   const profile: Profile = { ...base, avatarId: records.avatarId, settings: { equipped } };
   await tx.objectStore('profiles').put(profile);
-  await tx.objectStore('wallet').put({ profileId, ...records.wallet });
+  await tx.objectStore('wallet').put({
+    profileId,
+    coins: records.wallet.coins,
+    eCoins: records.wallet.eCoins ?? 0,
+    xp: records.wallet.xp,
+  });
   for (const [levelId, level] of Object.entries(records.levels)) {
     await tx.objectStore('levelProgress').put(
       migrateLevelProgress({

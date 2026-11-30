@@ -52,7 +52,7 @@ function snapshot(): GameSnapshot {
         stageStars: [1],
       },
     },
-    wallet: { xp: 1230, coins: 415 },
+    wallet: { xp: 1230, coins: 415, eCoins: 0 },
     ownedCosmetics: [],
     sessionCount: 3,
     gameMeta: { table: 7, combo: 4, started: true },

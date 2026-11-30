@@ -70,6 +70,8 @@ export interface SessionDelta {
   xp: number;
   /** negative on a cosmetic purchase */
   coins: number;
+  /** English coins earned this session (S5); absent means 0. Negative only on a real-reward purchase, which never goes through commitSession. */
+  eCoins?: number;
   /** newly owned cosmetic ids */
   cosmetics?: string[];
 }

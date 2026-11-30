@@ -22,7 +22,10 @@ export type ProgressView = Pick<
   | 'table'
   | 'combo'
   | 'started'
->;
+> & {
+  /** English coins (S5); the legacy v1 save never carries them. */
+  eCoins: number;
+};
 
 export function progressViewFromSnapshot(snapshot: GameSnapshot): ProgressView {
   const bridgeLevel = snapshot.levelProgress[BRIDGE_LEVEL_ID];
@@ -30,6 +33,7 @@ export function progressViewFromSnapshot(snapshot: GameSnapshot): ProgressView {
   return {
     xp: snapshot.wallet.xp,
     coins: snapshot.wallet.coins,
+    eCoins: snapshot.wallet.eCoins,
     bridge,
     questAccepted: (bridgeLevel?.acceptedAt ?? 0) > 0 || bridge > 0,
     questComplete: (bridgeLevel?.completedAt ?? 0) > 0 && bridge === BRIDGE_SEGMENTS,

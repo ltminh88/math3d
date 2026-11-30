@@ -72,6 +72,8 @@ export interface LevelProgress {
 export interface Wallet {
   profileId: string;
   coins: number;
+  /** English coins (S5); rows written before Phase 2 lack it — read sites treat it as 0. */
+  eCoins: number;
   xp: number;
 }
 

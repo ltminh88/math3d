@@ -38,6 +38,8 @@ export interface QuestionOutcome {
   /** The fingerprint of the shown form of a table fact (R188): recorded into
    * `seen` the same way, so a replayed fact shows a different form. */
   seenFingerprint?: number;
+  /** Which wallet this question's coins go to (S5): 'E' for English items, default 'T' (math). */
+  coinKind?: 'E';
 }
 
 export interface SessionResult {
@@ -67,6 +69,7 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
   const facts: Record<FactKey, DeltaFact> = {};
   let xp = 0;
   let coins = 0;
+  let eCoins = 0;
   let total = 0;
   let firstTryClean = 0;
   let hintsUsed = 0;
@@ -137,7 +140,8 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
 
       const reward = questionReward(o);
       xp += reward.xp;
-      coins += reward.coins;
+      if (o.coinKind === 'E') eCoins += reward.coins;
+      else coins += reward.coins;
       total += 1;
       if (o.correct && o.firstTry && !o.usedHint) firstTryClean += 1;
       if (o.usedHint) hintsUsed += 1;
@@ -165,6 +169,7 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
         levels: completed ? { [opts.levelId]: level } : {},
         xp,
         coins,
+        ...(eCoins > 0 ? { eCoins } : {}),
       };
       const local: Record<FactKey, FactLocalState> = {};
       for (const [key, s] of working)

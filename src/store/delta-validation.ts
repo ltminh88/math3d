@@ -25,6 +25,7 @@ export function validateDelta(delta: SessionDelta, activeProfileId: string): voi
   if (!Number.isFinite(delta.clientTs)) fail('clientTs');
   if (!isNonNegInt(delta.xp)) fail('xp');
   if (!Number.isInteger(delta.coins)) fail('coins');
+  if (delta.eCoins !== undefined && !Number.isInteger(delta.eCoins)) fail('eCoins');
   const entries = Object.entries(delta.facts);
   if (entries.length > MAX_FACTS) fail('too many facts');
   for (const [key, f] of entries) {

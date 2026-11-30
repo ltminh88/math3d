@@ -35,7 +35,7 @@ function snapshot(): GameSnapshot {
     profile,
     factStats: { 'mul:3x7': stat({ attempts: 9, correct: 7, totalMs: 41000, box: 3 }) },
     levelProgress: {},
-    wallet: { xp: 10, coins: 5 },
+    wallet: { xp: 10, coins: 5, eCoins: 0 },
     ownedCosmetics: [
       'vlm-star-band',
       'vlm-red-scarf',

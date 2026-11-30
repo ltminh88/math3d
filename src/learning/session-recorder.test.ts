@@ -45,6 +45,21 @@ describe('session recorder', () => {
     expect(delta.levels.bridge).toEqual({ stars: 1, bestScore: 15 });
   });
 
+  it('splits English coins into eCoins and omits eCoins when zero (S5)', () => {
+    const r = make();
+    r.recordQuestion(clean('mul:2x3'));
+    r.recordQuestion({ ...clean('sk:en-look-cat'), coinKind: 'E' });
+    const { delta } = r.finish();
+    expect(delta.coins).toBe(5);
+    expect(delta.eCoins).toBe(5);
+  });
+
+  it('omits eCoins from the delta when no English question was answered', () => {
+    const r = make();
+    r.recordQuestion(clean('mul:2x3'));
+    expect(r.finish().delta.eCoins).toBeUndefined();
+  });
+
   it('uses the stored box as the starting point', () => {
     const r = make({ 'mul:5x5': { ...newFactStat(), box: 3, attempts: 4 } });
     r.recordQuestion(clean('mul:5x5'));

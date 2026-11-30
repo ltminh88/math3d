@@ -115,7 +115,7 @@ export async function openGameStore(options: OpenStoreOptions = {}): Promise<Gam
     commitSession(delta, local) {
       return write(async () => {
         validateDelta(delta, snapshot.profile.id);
-        if (delta.coins < 0 || (delta.cosmetics?.length ?? 0) > 0) {
+        if (delta.coins < 0 || (delta.eCoins ?? 0) < 0 || (delta.cosmetics?.length ?? 0) > 0) {
           throw new Error(
             'commitSession cannot spend coins or grant cosmetics; use purchaseCosmetic',
           );
