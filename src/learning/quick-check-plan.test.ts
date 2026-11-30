@@ -5,9 +5,27 @@ import {
   createQuickCheckWalk,
   LENGTH_PROBES,
   QUICK_CHECK_MAX_ITEMS,
+  quickCheckDue,
   quickCheckOrder,
   standardQuickCheckOrder,
 } from './quick-check-plan';
+
+describe('quick-check due', () => {
+  const DAY = 24 * 60 * 60 * 1000;
+  const now = 1796000000000;
+
+  it('due when never done', () => {
+    expect(quickCheckDue(undefined, now)).toBe(true);
+  });
+
+  it('not due within 14 days', () => {
+    expect(quickCheckDue(now - 13 * DAY, now)).toBe(false);
+  });
+
+  it('due at exactly 14 days', () => {
+    expect(quickCheckDue(now - 14 * DAY, now)).toBe(true);
+  });
+});
 
 describe('quick-check order', () => {
   it('standard order is A A L x4', () => {

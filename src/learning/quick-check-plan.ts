@@ -24,6 +24,10 @@
 //   probes to 3 (the spec's "T1 right -> next add item jumps to T3"); a
 //   wrong answer drops it back to the probe's own base ladder. Zero-borrow
 //   probes sit at ladder 4 already, so the jump leaves them alone.
+//   "Right/wrong" here means the FIRST pick (outcome.firstTry): a bug pick
+//   followed by the right answer still shows the bug, so it counts as wrong
+//   for the walk (the step kit lets the child retry the step, and
+//   outcome.correct stays true when they solve it afterwards).
 // - A wrong add/sub answer is followed by ONE retry of the same bug at the
 //   same ladder step as the failed item (a second wrong answer moves on).
 //   The spec says "a second T1 item"; read as "the same basic level as the
@@ -47,6 +51,15 @@ export interface QuickCheckProbe {
 }
 
 export const QUICK_CHECK_MAX_ITEMS = 12;
+
+/** Days between quick-check offers (R179/D3): re-offered 14 days after the last one. */
+export const QUICK_CHECK_REOFFER_DAYS = 14;
+
+/** True when the check is due: never done, or the last one was 14+ days ago. */
+export function quickCheckDue(quickCheckAt: number | undefined, now: number): boolean {
+  if (quickCheckAt === undefined) return true;
+  return now - quickCheckAt >= QUICK_CHECK_REOFFER_DAYS * 24 * 60 * 60 * 1000;
+}
 
 const addProbe = (bug: Misconception, ladder: Ladder): QuickCheckProbe => ({
   id: `add-sub-bug-choice:${bug}`,
@@ -133,10 +146,10 @@ export interface QuickCheckItem {
 export interface QuickCheckWalk {
   /**
    * The next item to show, given whether the item returned by the previous
-   * call was answered correctly (null before the first item). Null when the
-   * 12 items are done.
+   * call was answered right on the FIRST try (null before the first item).
+   * Null when the 12 items are done.
    */
-  next(lastCorrect: boolean | null): QuickCheckItem | null;
+  next(lastFirstTry: boolean | null): QuickCheckItem | null;
   /** Items shown so far (returned by next). */
   readonly shown: number;
   /** Probes never shown once the walk is over (empty while it runs). */
@@ -161,10 +174,10 @@ export function createQuickCheckWalk(order: readonly QuickCheckProbe[]): QuickCh
       return shown;
     },
     unchecked,
-    next(lastCorrect: boolean | null): QuickCheckItem | null {
-      if (last !== null && lastCorrect !== null) {
+    next(lastFirstTry: boolean | null): QuickCheckItem | null {
+      if (last !== null && lastFirstTry !== null) {
         if (last.probe.family === 'add') {
-          if (lastCorrect) {
+          if (lastFirstTry) {
             boosted = true;
           } else {
             boosted = false;
