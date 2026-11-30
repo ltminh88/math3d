@@ -11,11 +11,14 @@ import { byId } from '../icons';
 import { returnToMenu } from '../menu-language-start';
 import { connectedStore } from '../progress-sync';
 import './english-home.css';
-import { englishHomeCards } from './english-home-stage-cards';
+import { renderEnglishHomeBlock } from './english-home-stage-block';
+import { englishHomeBlocks } from './english-home-stage-cards';
 import { th } from './english-home-strings';
 
 let home: HTMLElement | undefined;
 let unsubscribe: (() => void) | undefined;
+/** Expanded blocks by first stage; unset means the current block (open on load). */
+const expandedBlocks = new Map<number, boolean>();
 
 /** Best stars per island stage from the store (the same progress the world gate reads). */
 function islandStageStars(): readonly number[] {
@@ -28,34 +31,24 @@ function renderHome(section: HTMLElement): void {
   (section.querySelector('.english-home-menu') as HTMLElement).textContent = th('backToMenu');
   const list = section.querySelector('.english-home-cards') as HTMLElement;
   list.replaceChildren(
-    ...englishHomeCards(islandStageStars()).map((card) => {
-      const stageName = th('stageName', { name: card.name });
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = `english-home-card${card.next ? ' next' : ''}${
-        card.status === 'completed' ? ' completed' : ''
-      }`;
-      button.disabled = !card.enterable;
-      button.dataset.stage = String(card.stage);
-      button.setAttribute(
-        'aria-label',
-        th('cardLabel', { stageName, stars: card.stars }) +
-          (card.enterable ? '' : ` — ${th('lockedNote')}`),
-      );
-      const stage = document.createElement('span');
-      stage.className = 'english-home-card-stage';
-      stage.textContent = th('stage', { n: card.stage });
-      const name = document.createElement('strong');
-      name.textContent = stageName;
-      const stars = document.createElement('span');
-      stars.className = 'english-home-card-stars';
-      stars.setAttribute('aria-hidden', 'true');
-      stars.textContent = card.starsText;
-      button.append(stage, name, stars);
-      if (card.enterable) button.addEventListener('click', () => void enterStage(card.stage));
-      return button;
-    }),
+    ...englishHomeBlocks(islandStageStars()).map((block, index) =>
+      renderEnglishHomeBlock(block, {
+        title: index === 0 ? th('legacyBlockTitle') : th('blockTitle', { n: index + 1 }),
+        expanded: expandedBlocks.get(block.from) ?? block.open,
+        onToggle: () => {
+          const expanded = !(expandedBlocks.get(block.from) ?? block.open);
+          expandedBlocks.set(block.from, expanded);
+          renderHome(section);
+        },
+        onEnterStage: (stage) => void enterStage(stage),
+      }),
+    ),
   );
+}
+
+/** Brings the current block into view after the home opens (no smooth scroll). */
+function scrollCurrentBlockIntoView(section: HTMLElement): void {
+  section.querySelector('.english-home-block.current')?.scrollIntoView({ block: 'nearest' });
 }
 
 function ensureHome(): HTMLElement {
@@ -117,6 +110,7 @@ export function showEnglishHome(): void {
   document.body.classList.remove('playing');
   section.hidden = false;
   section.focus({ preventScroll: true });
+  scrollCurrentBlockIntoView(section);
   if (!unsubscribe) {
     unsubscribe = connectedStore()?.subscribe(() => {
       if (home && !home.hidden) renderHome(home);

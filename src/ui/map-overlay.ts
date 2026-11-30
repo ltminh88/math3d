@@ -25,6 +25,7 @@ import {
 } from '../map/map-view-transform';
 import { gameState, getWorld } from './game-state';
 import { byId, icon } from './icons';
+import { mapStageListHtml, scrollCurrentMapBlockIntoView } from './map-stage-list';
 import { connectedStore } from './progress-sync';
 
 function mapDrawState(labels: boolean, withSelection = labels): MapDrawState {
@@ -83,10 +84,10 @@ function regionButtonHtml(region: AnyRegion): string {
 
 /**
  * Region detail line about levels: the gate state for regions with a level gate, plus the
- * pop-panel actions. A multi-stage level that is not finished yet shows "Vào chơi" for its
- * next stage (the state line already names it, "Chặng 2/6"); a level with every stage done
- * shows "Chơi lại chặng…" with one ≥44px row per stage. One-stage levels and
- * locked/coming-soon gates show the state line only.
+ * pop-panel actions. A multi-stage level shows "Vào chơi" for its next stage (unless
+ * every stage is done) and, below it, the grouped stage list — completed stages replay,
+ * locked stages are disabled. One-stage levels and locked/coming-soon gates show the
+ * state line only.
  */
 function regionLevelHtml(region: AnyRegion): string {
   const gate = LEVEL_GATES.find((g) => g.regionId === region.id);
@@ -98,14 +99,18 @@ function regionLevelHtml(region: AnyRegion): string {
     return line;
   }
   const stageStars = connectedStore()?.getSnapshot().levelProgress[gate.levelId]?.stageStars ?? [];
-  if (stagesCompleted({ stages: definition.stages, stageStars }) >= definition.stages) {
-    const rows = Array.from({ length: definition.stages }, (_, i) => {
-      const n = i + 1;
-      return `<button class="map-replay-stage" data-replay-level="${gate.levelId}" data-replay-stage="${n}">${tl('mapReplayStage', { n, stars: stageStars[i] ?? 0 })}</button>`;
-    }).join('');
-    return `${line}<p class="map-replay-title">${tl('mapReplayTitle')}</p><div class="map-replay-list">${rows}</div>`;
-  }
-  return `${line}<button class="map-enter" data-enter-level="${gate.levelId}">${tl('mapEnter')}</button>`;
+  const allDone = stagesCompleted({ stages: definition.stages, stageStars }) >= definition.stages;
+  const list = mapStageListHtml({
+    levelId: gate.levelId,
+    stages: definition.stages,
+    stageStars,
+    legacyStages: definition.legacyStages,
+    unlockStars: definition.unlockStars,
+  });
+  const enter = allDone
+    ? ''
+    : `<button class="map-enter" data-enter-level="${gate.levelId}">${tl('mapEnter')}</button>`;
+  return `${line}${enter}<p class="map-replay-title">${tl('mapReplayTitle')}</p>${list}`;
 }
 
 function renderMapPanel(): void {
@@ -116,6 +121,9 @@ function renderMapPanel(): void {
         `<strong>${selected.icon} ${panelText(selected, 'name')}</strong><p>${panelText(selected, 'blurb')}</p>${isAreaUnlocked(selected, gameState.progress.questComplete) ? '' : `<p class="map-locked">${icon('lock')} Mở khóa khi hoàn thành Cây cầu tình bạn</p>`}${regionLevelHtml(selected)}`,
       )
     : '';
+  // The current block (holding the next stage) scrolls into view inside the
+  // replay list, so the next stage is visible without scrolling after load.
+  scrollCurrentMapBlockIntoView(byId('map-detail'));
   for (const button of document.querySelectorAll<HTMLElement>('[data-region]')) {
     button.onclick = () => {
       gameState.selectedRegionId = button.dataset.region;
