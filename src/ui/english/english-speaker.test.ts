@@ -7,6 +7,7 @@ import {
   createBrowserEnglishSpeaker,
   EnglishSpeaker,
   type EnglishSpeakerDeps,
+  englishClipUrlAny,
   englishClipUrlForBook,
 } from './english-speaker';
 
@@ -154,6 +155,17 @@ describe('englishClipUrlForBook', () => {
   });
 });
 
+// Either map (R180): the daily speaker looks in both maps, so a Look-only
+// word, a CEC-only word and a shared word all resolve, unknown text is null.
+describe('englishClipUrlAny', () => {
+  it('resolves Look-only, CEC-only and shared words', () => {
+    expect(englishClipUrlAny('artist')).toMatch(/^\/english-audio\/look\/artist-[0-9a-f]{8}\.mp3$/);
+    expect(englishClipUrlAny('elephant')).toMatch(/^\/english-audio\/elephant-[0-9a-f]{8}\.mp3$/);
+    expect(englishClipUrlAny('cat')).toBe(englishClipUrlForBook('cec', 'cat'));
+    expect(englishClipUrlAny('no-such-word-zzz')).toBeNull();
+  });
+});
+
 describe('createBrowserEnglishSpeaker book wiring', () => {
   it('look book: a Look-only word is available even with no speech synthesis', () => {
     const speaker = createBrowserEnglishSpeaker(() => false, 'look');
@@ -165,5 +177,12 @@ describe('createBrowserEnglishSpeaker book wiring', () => {
     const speaker = createBrowserEnglishSpeaker(() => false);
     expect(speaker.isAvailable('elephant')).toBe(true);
     expect(speaker.isAvailable('artist')).toBe(false);
+  });
+
+  it('both books (R180): a Look-only word and a CEC-only word are both available', () => {
+    const speaker = createBrowserEnglishSpeaker(() => false, 'both');
+    expect(speaker.isAvailable('artist')).toBe(true);
+    expect(speaker.isAvailable('elephant')).toBe(true);
+    expect(speaker.isAvailable('no-such-word-zzz')).toBe(false);
   });
 });
