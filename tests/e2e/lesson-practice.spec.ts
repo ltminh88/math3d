@@ -68,11 +68,41 @@ async function typeNumber(page: Page, pad: Locator, value: number, touch: boolea
 
 async function solveQuizItem(page: Page, touch: boolean): Promise<void> {
   const content = page.locator('#dialog-content');
-  const equation = await content.locator('.equation').textContent();
-  const m = equation?.match(/(\d+)\s*([×:])\s*(\d+)/);
-  if (!m) throw new Error(`cannot parse equation: ${equation}`);
-  const [a, b] = [Number(m[1]), Number(m[3])];
-  const answer = m[2] === '×' ? a * b : a / b;
+  // The shown form decides the answer (R188): direct/div-link ask the
+  // product/quotient, find-factor asks the missing factor, div-link on a div
+  // fact asks the dividend, count-on asks the next term, groups asks from a
+  // short story instead of an equation.
+  const answer = await content.evaluate((el) => {
+    const text = (sel: string): string => el.querySelector(sel)?.textContent ?? '';
+    const eq = text('.equation').trim();
+    if (eq) {
+      let m = eq.match(/^(\d+)\s*([×:])\s*(\d+)\s*=/);
+      if (m) {
+        const [a, b] = [Number(m[1]), Number(m[3])];
+        return m[2] === '×' ? a * b : a / b;
+      }
+      m = eq.match(/^\?\s*×\s*(\d+)\s*=\s*(\d+)$/);
+      if (m) return Number(m[2]) / Number(m[1]);
+      m = eq.match(/^(\d+)\s*×\s*\?\s*=\s*(\d+)$/);
+      if (m) return Number(m[2]) / Number(m[1]);
+      m = eq.match(/^\?\s*:\s*(\d+)\s*=\s*(\d+)$/);
+      if (m) return Number(m[1]) * Number(m[2]);
+      m = eq.match(/^([\d, ]+),\s*\?$/);
+      if (m) {
+        const terms = (m[1] ?? '').split(',').map((s) => Number(s.trim()));
+        const last = terms[terms.length - 1] ?? 0;
+        const step = (terms[1] ?? 0) - (terms[0] ?? 0);
+        return last + step;
+      }
+      throw new Error(`cannot parse equation: ${eq}`);
+    }
+    const story = text('.quiz-word-story');
+    let m = story.match(/Có (\d+) nhóm, mỗi nhóm (\d+)/);
+    if (m) return Number(m[1]) * Number(m[2]);
+    m = story.match(/Có (\d+).*chia đều vào (\d+) nhóm/);
+    if (m) return Number(m[1]) / Number(m[2]);
+    throw new Error(`cannot parse groups story: ${story}`);
+  });
   const answers = content.locator('.answers .answer');
   const values = await answers.evaluateAll((els) =>
     els.map((el) => Number((el as HTMLElement).dataset.value)),
@@ -145,6 +175,7 @@ async function playLessonRun(
   page: Page,
   touch: boolean,
   onItem?: (skillId: string | undefined) => void,
+  onForm?: (form: string) => void,
 ): Promise<number> {
   let items = 0;
   for (;;) {
@@ -153,8 +184,10 @@ async function playLessonRun(
     if (state.index >= state.total) break;
     onItem?.(state.skillId);
     items += 1;
-    if (state.kind === 'quiz') await solveQuizItem(page, touch);
-    else await solveSkillItem(page, touch);
+    if (state.kind === 'quiz') {
+      if (onForm) onForm(await formOfQuizItem(page));
+      await solveQuizItem(page, touch);
+    } else await solveSkillItem(page, touch);
     const nextQuiz = page.locator('#dialog-content #next-question');
     const nextSkill = page.locator('#dialog-content .daily-next');
     if (await nextQuiz.isVisible()) {
@@ -900,6 +933,19 @@ test('leaving mid-run keeps the answered items and pays their coins', async ({ p
   expect(snap?.wallet.coins).toBe(5);
 });
 
+/** The shown form of the current quiz item (R188), from the hook's factKey + the dialog. */
+async function formOfQuizItem(page: Page): Promise<string> {
+  const factKey = await page.evaluate(() => window.__lesson?.state().factKey ?? '');
+  const content = page.locator('#dialog-content');
+  if ((await content.locator('.quiz-word-story').count()) > 0) return 'groups';
+  const eq = ((await content.locator('.equation').textContent()) ?? '').trim();
+  if (/,/.test(eq)) return 'count-on';
+  if (eq.startsWith('?')) return eq.includes('×') ? 'find-factor-a' : 'div-link';
+  if (eq.includes('× ?')) return 'find-factor-b';
+  if (eq.includes(':')) return factKey.startsWith('div:') ? 'direct' : 'div-link';
+  return 'direct';
+}
+
 test('tables lesson B5: quiz items play through the same run loop', async ({ page }, info) => {
   const touch = isTouch(info);
   await boot(page);
@@ -914,6 +960,40 @@ test('tables lesson B5: quiz items play through the same run loop', async ({ pag
   await waitDialogSettled(page);
   await page.locator('#close-dialog').click();
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
+});
+
+test('R188: B5 table forms — easy forms first, hard forms once boxes advance', async ({
+  page,
+}, info) => {
+  const touch = isTouch(info);
+  // Up to 5 runs of 6 items: B5 has 16 table facts, so the first 3 runs play
+  // box-1 facts (easy forms only) and the 4th reaches the box-2 facts again.
+  test.setTimeout(SLOW_TEST_MS * 5);
+  await boot(page);
+  await openPicker(page, touch);
+  await pickLesson(page, 5, touch);
+  await expect(page.locator('#dialog-content')).toContainText(
+    'Bài 5 · Bảng nhân 3, bảng chia 3 · Câu 1/6',
+  );
+  const seen = new Set<string>();
+  const hard = ['find-factor-a', 'find-factor-b', 'groups', 'count-on'];
+  let runs = 0;
+  for (;;) {
+    expect(await playLessonRun(page, touch, undefined, (f) => seen.add(f))).toBe(6);
+    runs++;
+    if (seen.has('direct') && seen.has('div-link') && hard.some((f) => seen.has(f))) break;
+    if (runs >= 5)
+      throw new Error(
+        `B5 did not show both easy forms and a hard form in 5 runs (seen: ${[...seen]})`,
+      );
+    const replay = page.locator('#lesson-replay');
+    if (touch) await replay.tap();
+    else await replay.click();
+    await expect(page.locator('#dialog-content')).toContainText(
+      'Bài 5 · Bảng nhân 3, bảng chia 3 · Câu 1/6',
+    );
+  }
+  await expect(page.locator('#dialog-content')).toContainText('Xong bài 5!');
 });
 
 declare global {

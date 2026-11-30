@@ -45,4 +45,75 @@ describe('quiz dialog templates', () => {
     const practice = quizBodyHtml(q, { ...view, bridgeMode: false });
     expect(practice).toContain('BÀI TOÁN CÓ LỜI VĂN');
   });
+
+  it('renders each table form with the "?" in the right place (R188)', () => {
+    const view = { bridgeMode: false, bridge: 0, segments: BRIDGE_SEGMENTS };
+    const options = [
+      { value: 3, label: '3' },
+      { value: 4, label: '4' },
+      { value: 12, label: '12' },
+    ];
+    const mul = (form: string, answer: number, nounIndex?: number) =>
+      quizBodyHtml(
+        {
+          id: 'm3_4',
+          factKey: 'mul:3x4',
+          a: 3,
+          b: 4,
+          answer,
+          c: 12,
+          options,
+          review: false,
+          form: form as never,
+          nounIndex,
+        },
+        view,
+      );
+    expect(mul('direct', 12)).toContain('3 <span>×</span> 4 <span>=</span> ?');
+    expect(mul('find-factor-a', 3)).toContain('? <span>×</span> 4 <span>=</span> 12');
+    expect(mul('find-factor-b', 4)).toContain('3 <span>×</span> ? <span>=</span> 12');
+    expect(mul('div-link', 3)).toContain('12 <span>:</span> 4 <span>=</span> ?');
+    expect(mul('count-on', 12)).toContain('3, 6, 9, ?');
+    const groupsMul = mul('groups', 12, 0);
+    expect(groupsMul).toContain('Có 4 nhóm, mỗi nhóm 3 🍎 quả táo.');
+    expect(groupsMul).toContain('Có tất cả bao nhiêu?');
+    expect(groupsMul).toContain('ĐẾM THEO NHÓM');
+    expect(groupsMul).not.toContain('class="equation"');
+    const div = (form: string, answer: number) =>
+      quizBodyHtml(
+        {
+          id: 'd12_3',
+          factKey: 'div:12/3',
+          a: 12,
+          b: 3,
+          answer,
+          c: 12,
+          options,
+          review: false,
+          form: form as never,
+        },
+        view,
+      );
+    expect(div('direct', 4)).toContain('12 <span>:</span> 3 <span>=</span> ?');
+    expect(div('find-factor-a', 4)).toContain('? <span>×</span> 3 <span>=</span> 12');
+    expect(div('find-factor-b', 3)).toContain('4 <span>×</span> ? <span>=</span> 12');
+    expect(div('div-link', 12)).toContain('? <span>:</span> 3 <span>=</span> 4');
+    const groupsDiv = quizBodyHtml(
+      {
+        id: 'd12_3',
+        factKey: 'div:12/3',
+        a: 12,
+        b: 3,
+        answer: 4,
+        c: 12,
+        options,
+        review: false,
+        form: 'groups',
+        nounIndex: 0,
+      },
+      view,
+    );
+    expect(groupsDiv).toContain('Có 12 🍎 quả táo, chia đều vào 3 nhóm.');
+    expect(groupsDiv).toContain('Mỗi nhóm có bao nhiêu?');
+  });
 });
