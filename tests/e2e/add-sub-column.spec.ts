@@ -53,6 +53,16 @@ async function unpinProfileUuid(page: Page): Promise<void> {
   });
 }
 
+async function openTopic(page: Page, topic: number, touch: boolean): Promise<void> {
+  const summary = page.locator(`details.lesson-topic[data-topic="${topic}"] summary`);
+  const details = page.locator(`details.lesson-topic[data-topic="${topic}"]`);
+  if (!(await details.evaluate((el) => (el as HTMLDetailsElement).open))) {
+    if (touch) await summary.tap();
+    else await summary.click();
+    await expect(details).toHaveAttribute('open', '');
+  }
+}
+
 async function pickLesson(page: Page, n: number, touch: boolean): Promise<void> {
   const row = page.locator(`button.lesson-row[data-lesson="${n}"]`);
   await expect(row).toBeVisible();
@@ -200,6 +210,9 @@ test('column form: B63 reaches add-5digit at T2+, its 5-column scene draws and s
   await boot(page);
   await unpinProfileUuid(page);
   await openPicker(page, touch);
+  // B63 lives in topic 12, which is closed by default (only the current
+  // topic is open) — its row is hidden until the topic is opened.
+  await openTopic(page, 12, touch);
   await pickLesson(page, 63, touch);
   await expect(page.locator('#dialog-content')).toContainText(/Bài 63.*Câu 1\/6/);
   const panel = page.locator('#dialog-content');
