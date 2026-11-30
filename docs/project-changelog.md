@@ -1,6 +1,6 @@
 # Project changelog
 
-## 2026-11-30 — T4 tie-break in planLessonRun (R174, PR #TBD)
+## 2026-11-30 — T4 tie-break in planLessonRun (R174, PR #119)
 
 Stacks on PR #118. `planLessonRun` now sorts by box ascending, then
 `lastSeenAt` ascending inside one box (the rule mix runs already use);
