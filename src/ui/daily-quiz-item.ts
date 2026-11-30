@@ -7,6 +7,7 @@ import { COINS_PER_CORRECT } from '../learning/scoring';
 import type { QuestionOutcome } from '../learning/session-recorder';
 import { hintText } from '../quiz/hint-text';
 import type { Question } from '../quiz/question-types';
+import { tableQuestionFingerprint, tableQuestionSolved } from '../quiz/table-question-forms';
 import { td } from './daily-practice-strings';
 import { gameState } from './game-state';
 import { byId } from './icons';
@@ -29,7 +30,9 @@ export function quizItemHtml(question: Question, alreadyCounted: boolean): strin
 
 function hintHtml(question: Question, level: number): string {
   if (question.factKey.startsWith('div:')) {
-    const { a: dividend, b: divisor, answer: quotient } = question;
+    // The quotient comes from the fact, not `answer`: the asked value varies by form.
+    const { a: dividend, b: divisor } = question;
+    const quotient = dividend / divisor;
     if (level === 1)
       return `<p>Chia ${dividend} viên đá đều cho ${divisor} bạn. Mỗi bạn được mấy viên? Đếm từng nhóm nhé!</p><div class="stone-groups" aria-label="${divisor} nhóm, mỗi nhóm có ${quotient} viên đá">${Array.from(
         { length: divisor },
@@ -67,6 +70,7 @@ export function mountQuizItem(
     firstTry: wrongAnswers.length === 0,
     usedHint: hintLevel > 0,
     wrongAnswers: [...wrongAnswers],
+    seenFingerprint: tableQuestionFingerprint(question),
   });
 
   const renderHint = () => {
@@ -90,7 +94,7 @@ export function mountQuizItem(
           b.disabled = true;
         button.classList.add('correct');
         const key = question.factKey.startsWith('div:') ? 'correctDiv' : 'correctMul';
-        feedback(td(key, { a: question.a, b: question.b, answer: question.answer }), 'success');
+        feedback(td(key, { solved: tableQuestionSolved(question) }), 'success');
         const pop = document.createElement('b');
         pop.className = 'reward-pop';
         pop.textContent = `+${COINS_PER_CORRECT} xu`;

@@ -5,6 +5,7 @@
 import { type Locator, type Page, type TestInfo, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
 import { solveMatchStep, solveSetClock } from './lesson-walkthrough-helpers';
+import { readTableQuestionAnswer } from './table-question-parser';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
@@ -104,11 +105,8 @@ async function typeNumber(page: Page, pad: Locator, value: number, touch: boolea
 
 async function solveQuizItem(page: Page, touch: boolean): Promise<void> {
   const content = page.locator('#dialog-content');
-  const equation = await content.locator('.equation').textContent();
-  const m = equation?.match(/(\d+)\s*([×:])\s*(\d+)/);
-  if (!m) throw new Error(`cannot parse equation: ${equation}`);
-  const [a, b] = [Number(m[1]), Number(m[3])];
-  const answer = m[2] === '×' ? a * b : a / b;
+  // The shown form decides the answer (R188) — parsed by the shared helper.
+  const answer = await readTableQuestionAnswer(content);
   const answers = content.locator('.answers .answer');
   const values = await answers.evaluateAll((els) =>
     els.map((el) => Number((el as HTMLElement).dataset.value)),

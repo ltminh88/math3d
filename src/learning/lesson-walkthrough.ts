@@ -19,6 +19,7 @@ import { drawFreshItem } from '../practice/fresh-item-draw';
 import { itemFingerprint } from '../practice/item-fingerprint';
 import { dialogRenderable, type itemForSkill } from '../practice/item-for-skill';
 import { buildDailyQuestion } from '../quiz/daily-question';
+import { expectedTableAnswer } from '../quiz/table-question-forms';
 import { isStepAnswerCorrect, playableSteps } from '../reasoning/reasoning-step-answers';
 import type { ClockSetting } from '../time/clock-setter';
 import { isKeyRenderable } from '../ui/practice-run';
@@ -124,6 +125,12 @@ function checkItem(key: FactKey, stats: Stats, rng: ReturnType<typeof mulberry32
         failures.push(`${key}: quiz answer ${q.answer} is not among options (${values.join(',')})`);
       if (typeof q.answer !== 'number' || !Number.isFinite(q.answer))
         failures.push(`${key}: quiz answer is not a finite number`);
+      if (q.form === undefined) failures.push(`${key}: table question has no form (R188)`);
+      else if (q.answer !== expectedTableAnswer(q))
+        failures.push(
+          `${key}: form ${q.form} asks for ${expectedTableAnswer(q)}, got answer ${q.answer}`,
+        );
+      if (q.c === undefined) failures.push(`${key}: table question has no triple number c`);
     } catch (e) {
       failures.push(`${key}: buildDailyQuestion threw: ${(e as Error).message}`);
     }

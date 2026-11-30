@@ -1,0 +1,497 @@
+{
+  "seed": 20261113,
+  "windowK": 5,
+  "lessonReplays": 10,
+  "freshDraw": true,
+  "boxAdvance": "every played key answered correctly first-try, box +1 (cap 5), lastSeenAt stamped per run",
+  "tableForms": "R188: each table fact shows in several forms (direct, find-factor-a/b, div-link, groups, count-on mul-only); signature = key|form; form fingerprint recorded into seen",
+  "over2": 3,
+  "lessons": [
+    {
+      "lesson": 1,
+      "name": "B1 Ôn các số đến 1 000",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 2,
+      "name": "B2 Cộng, trừ trong phạm vi 1 000",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 3,
+      "name": "B3 Tìm thành phần trong phép cộng, trừ",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 4,
+      "name": "B4 Bảng nhân 2, 5 và bảng chia 2, 5",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0.6333333333333333
+    },
+    {
+      "lesson": 5,
+      "name": "B5 Bảng nhân 3, bảng chia 3",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0.4166666666666667
+    },
+    {
+      "lesson": 6,
+      "name": "B6 Bảng nhân 4, bảng chia 4",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0.4
+    },
+    {
+      "lesson": 7,
+      "name": "B7 Ôn tập hình học và đo lường",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 8,
+      "name": "B8 Luyện tập chung",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0.16666666666666666
+    },
+    {
+      "lesson": 9,
+      "name": "B9 Bảng nhân 6, bảng chia 6",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0.43333333333333335
+    },
+    {
+      "lesson": 10,
+      "name": "B10 Bảng nhân 7, bảng chia 7",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0.43333333333333335
+    },
+    {
+      "lesson": 11,
+      "name": "B11 Bảng nhân 8, bảng chia 8",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0.38333333333333336
+    },
+    {
+      "lesson": 12,
+      "name": "B12 Bảng nhân 9, bảng chia 9",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0.43333333333333335
+    },
+    {
+      "lesson": 13,
+      "name": "B13 Tìm thành phần trong phép nhân, chia",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 14,
+      "name": "B14 Một phần mấy",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0.16666666666666666
+    },
+    {
+      "lesson": 15,
+      "name": "B15 Luyện tập chung",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0.3
+    },
+    {
+      "lesson": 16,
+      "name": "B16 Điểm ở giữa, trung điểm",
+      "seenPct": 0.3,
+      "seenPctNoAdvance": 0.2833333333333333
+    },
+    {
+      "lesson": 17,
+      "name": "B17 Hình tròn, tâm, bán kính, đường kính",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0.3
+    },
+    {
+      "lesson": 18,
+      "name": "B18 Góc vuông, góc không vuông",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 19,
+      "name": "B19 Các hình phẳng cơ bản",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 20,
+      "name": "B20 Thực hành vẽ hình",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 21,
+      "name": "B21 Khối lập phương, khối hộp chữ nhật",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0.016666666666666666
+    },
+    {
+      "lesson": 22,
+      "name": "B22 Luyện tập chung",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 23,
+      "name": "B23 Nhân số hai chữ số với số một chữ số",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 24,
+      "name": "B24 Gấp một số lên một số lần",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 25,
+      "name": "B25 Phép chia hết, phép chia có dư",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 26,
+      "name": "B26 Chia số hai chữ số cho số một chữ số",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 27,
+      "name": "B27 Giảm một số đi một số lần",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 28,
+      "name": "B28 Bài toán giải bằng hai bước tính",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 29,
+      "name": "B29 Luyện tập chung",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 30,
+      "name": "B30 Mi-li-mét",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 31,
+      "name": "B31 Gam",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 32,
+      "name": "B32 Mi-li-lít",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0.2833333333333333
+    },
+    {
+      "lesson": 33,
+      "name": "B33 Nhiệt độ",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 34,
+      "name": "B34 Thực hành với các đơn vị đo",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 35,
+      "name": "B35 Luyện tập chung",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 36,
+      "name": "B36 Nhân số ba chữ số với số một chữ số",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 37,
+      "name": "B37 Chia số ba chữ số cho số một chữ số",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 38,
+      "name": "B38 Biểu thức số",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 39,
+      "name": "B39 Số lớn gấp mấy lần số bé",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 40,
+      "name": "B40 Luyện tập chung",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 41,
+      "name": "B41 Ôn tập nhân, chia phạm vi 100, 1 000",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0.35
+    },
+    {
+      "lesson": 42,
+      "name": "B42 Ôn tập biểu thức số",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 43,
+      "name": "B43 Ôn tập hình học và đo lường",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 44,
+      "name": "B44 Ôn tập chung",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 45,
+      "name": "B45 Các số có bốn chữ số, số 10 000",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 46,
+      "name": "B46 So sánh các số trong phạm vi 10 000",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 47,
+      "name": "B47 Số La Mã",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0.25
+    },
+    {
+      "lesson": 48,
+      "name": "B48 Làm tròn số đến hàng chục, hàng trăm",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 49,
+      "name": "B49 Luyện tập chung",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 50,
+      "name": "B50 Chu vi các hình phẳng",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 51,
+      "name": "B51 Diện tích, xăng-ti-mét vuông",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 52,
+      "name": "B52 Diện tích hình chữ nhật, hình vuông",
+      "seenPct": 0.2,
+      "seenPctNoAdvance": 0.03333333333333333
+    },
+    {
+      "lesson": 53,
+      "name": "B53 Luyện tập chung",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 54,
+      "name": "B54 Phép cộng trong phạm vi 10 000",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 55,
+      "name": "B55 Phép trừ trong phạm vi 10 000",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 56,
+      "name": "B56 Nhân số bốn chữ số với số một chữ số",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0.25
+    },
+    {
+      "lesson": 57,
+      "name": "B57 Chia số bốn chữ số cho số một chữ số",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 58,
+      "name": "B58 Luyện tập chung",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 59,
+      "name": "B59 Các số có năm chữ số, số 100 000",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 60,
+      "name": "B60 So sánh các số trong phạm vi 100 000",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 61,
+      "name": "B61 Làm tròn đến hàng nghìn, chục nghìn",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 62,
+      "name": "B62 Luyện tập chung",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 63,
+      "name": "B63 Phép cộng trong phạm vi 100 000",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 64,
+      "name": "B64 Phép trừ trong phạm vi 100 000",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 65,
+      "name": "B65 Luyện tập chung",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 66,
+      "name": "B66 Xem đồng hồ, tháng – năm",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 67,
+      "name": "B67 Thực hành xem đồng hồ, xem lịch",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 68,
+      "name": "B68 Tiền Việt Nam",
+      "seenPct": 0.05,
+      "seenPctNoAdvance": 0.2
+    },
+    {
+      "lesson": 69,
+      "name": "B69 Luyện tập chung",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0.1
+    },
+    {
+      "lesson": 70,
+      "name": "B70 Nhân số năm chữ số với số một chữ số",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 71,
+      "name": "B71 Chia số năm chữ số cho số một chữ số",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 72,
+      "name": "B72 Luyện tập chung",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 73,
+      "name": "B73 Thu thập số liệu, bảng số liệu",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 74,
+      "name": "B74 Khả năng xảy ra của một sự kiện",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 75,
+      "name": "B75 Thực hành thu thập, đọc bảng số liệu",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 76,
+      "name": "B76 Ôn tập các số đến 100 000",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 77,
+      "name": "B77 Ôn tập cộng, trừ trong phạm vi 100 000",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 78,
+      "name": "B78 Ôn tập nhân, chia trong phạm vi 100 000",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0.08333333333333333
+    },
+    {
+      "lesson": 79,
+      "name": "B79 Ôn tập hình học và đo lường",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 80,
+      "name": "B80 Ôn tập bảng số liệu, khả năng xảy ra",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    },
+    {
+      "lesson": 81,
+      "name": "B81 Ôn tập chung",
+      "seenPct": 0,
+      "seenPctNoAdvance": 0
+    }
+  ]
+}

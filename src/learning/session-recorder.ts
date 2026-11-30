@@ -33,6 +33,9 @@ export interface QuestionOutcome {
   /** The item as shown (anti-repeat Phase 2): its fingerprint is recorded into
    * `seen` — recording seen is not an attempt, so it touches nothing else. */
   item?: ReasoningItem;
+  /** The fingerprint of the shown form of a table fact (R188): recorded into
+   * `seen` the same way, so a replayed fact shows a different form. */
+  seenFingerprint?: number;
 }
 
 export interface SessionResult {
@@ -118,6 +121,7 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
       // Recording "seen" is not an attempt: it runs after the attempt/bug
       // logic for every outcome and touches nothing else (R79 unchanged).
       if (o.item !== undefined) stat = rememberSeen(stat, itemFingerprint(o.item));
+      if (o.seenFingerprint !== undefined) stat = rememberSeen(stat, o.seenFingerprint);
 
       entry.box = stat.box;
       entry.seenAt = at;

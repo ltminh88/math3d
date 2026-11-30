@@ -13,6 +13,7 @@ import {
   CORRECT_ANSWER_REWARD,
   NO_REWARD,
 } from '../quiz/quiz-rewards';
+import { tableQuestionFingerprint, tableQuestionSolved } from '../quiz/table-question-forms';
 import { gameState, getWorld } from './game-state';
 import { refreshHud } from './hud';
 import { byId, icon } from './icons';
@@ -76,7 +77,7 @@ function onCorrect(question: Question, button: HTMLButtonElement): void {
   byId('feedback').textContent = question.word
     ? wordProblemCorrect(question, comboTail)
     : translateLongText(
-        `✓ Chính xác! ${question.a} × ${question.b} = ${question.answer}. +10 XP · +5 xu${comboTail}`,
+        `✓ Chính xác! ${tableQuestionSolved(question)}. +10 XP · +5 xu${comboTail}`,
       );
   byId('next-question').hidden = false;
   byId('next-question').innerHTML = translateLongText(`${nextButtonLabel()} ${icon('arrow')}`);
@@ -130,6 +131,7 @@ function questionOutcome(question: Question, correct: boolean) {
     firstTry: gameState.wrongAnswers.length === 0,
     usedHint: gameState.hintLevel > 0,
     wrongAnswers: [...gameState.wrongAnswers],
+    seenFingerprint: tableQuestionFingerprint(question),
   };
 }
 

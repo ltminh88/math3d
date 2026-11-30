@@ -1,14 +1,22 @@
 // Daily-practice questions (phase 11, pure): one 3-choice question per learned × / : fact.
 // Multiplication reuses the quiz dialog's builder; division mirrors it (a = dividend,
 // b = divisor, answer = quotient, distractors from the same classes). Skill keys use the
-// step kit, not this module.
+// step kit, not this module. R188: both ops show in several forms (direct, find-factor,
+// div-link, groups; count-on is mul-only) — see table-question-forms.ts.
 
 import { placeAnswer } from '../learning/distractor-picker';
 import { type FactKey, parseFactKey } from '../learning/fact-key';
 import type { FactStat } from '../learning/learning-types';
-import type { Rng } from '../learning/seeded-rng';
+import { type Rng, randInt } from '../learning/seeded-rng';
 import { buildQuizQuestion, pickThreeChoiceDistractors } from './learning-quiz-adapter';
 import type { Question } from './question-types';
+import {
+  nearDividendDistractors,
+  nearFactorDistractors,
+  pickTableForm,
+  TABLE_GROUP_NOUN_COUNT,
+  type TableQuestionForm,
+} from './table-question-forms';
 
 /** A 3-choice question for a learned × / : fact. Throws for skill keys. */
 export function buildDailyQuestion(key: FactKey, stat: FactStat | undefined, rng: Rng): Question {
@@ -17,25 +25,46 @@ export function buildDailyQuestion(key: FactKey, stat: FactStat | undefined, rng
   if (parsed.op === 'mul') return buildQuizQuestion(key, { mode: 'practice', table: 0, stat }, rng);
   const { dividend, divisor } = parsed;
   const quotient = dividend / divisor;
-  const distractors = pickThreeChoiceDistractors(
-    {
-      factKey: key,
-      a: divisor,
-      b: quotient,
-      answer: quotient,
-      dividend,
-      errorBank: stat?.errs ?? [],
-    },
-    rng,
-  );
-  const { choices } = placeAnswer(quotient, distractors, rng);
+  const box = stat?.box ?? 1;
+  const form: TableQuestionForm = pickTableForm('div', box, 0, key, stat?.seen, rng);
+  let ask: number;
+  let distractors: number[];
+  let nounIndex: number | undefined;
+  if (form === 'find-factor-a') {
+    ask = quotient;
+    distractors = nearFactorDistractors(ask, divisor, rng);
+  } else if (form === 'find-factor-b') {
+    ask = divisor;
+    distractors = nearFactorDistractors(ask, quotient, rng);
+  } else if (form === 'div-link') {
+    ask = dividend;
+    distractors = nearDividendDistractors(dividend, divisor, rng);
+  } else {
+    ask = quotient;
+    if (form === 'groups') nounIndex = randInt(rng, 0, TABLE_GROUP_NOUN_COUNT - 1);
+    distractors = pickThreeChoiceDistractors(
+      {
+        factKey: key,
+        a: divisor,
+        b: quotient,
+        answer: quotient,
+        dividend,
+        errorBank: stat?.errs ?? [],
+      },
+      rng,
+    );
+  }
+  const { choices } = placeAnswer(ask, distractors, rng);
   return {
     id: `d${dividend}_${divisor}`,
     factKey: key,
     a: dividend,
     b: divisor,
-    answer: quotient,
+    answer: ask,
     options: choices.map((value) => ({ value, label: String(value) })),
     review: (stat?.attempts ?? 0) > 0 && stat?.box === 1,
+    form,
+    c: dividend,
+    nounIndex,
   };
 }

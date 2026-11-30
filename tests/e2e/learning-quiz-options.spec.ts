@@ -5,6 +5,7 @@ import {
   waitDialogSettled,
   waitForStoreBoot,
 } from './legacy-live-save-fixtures';
+import { readTableQuestion } from './table-question-parser';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
@@ -19,16 +20,15 @@ test('30 practice questions: 3 unique options including the answer', async ({ pa
   await page.locator('#practice-all').click();
   const seen = new Set<string>();
   for (let i = 0; i < 30; i++) {
-    const equation = (await page.locator('.equation').textContent()) ?? '';
-    const [a, b] = (equation.match(/\d+/g) ?? []).map(Number) as [number, number];
-    const answer = a * b;
+    // The shown form decides the answer (R188) — parsed by the shared helper.
+    const { answer, label } = await readTableQuestion(page.locator('#dialog-content'));
     const values = await page
       .locator('.answer')
       .evaluateAll((buttons) => buttons.map((el) => Number((el as HTMLElement).dataset.value)));
-    expect(values, equation).toHaveLength(3);
-    expect(new Set(values).size, equation).toBe(3);
-    expect(values, equation).toContain(answer);
-    seen.add(`${a}x${b}`);
+    expect(values, label).toHaveLength(3);
+    expect(new Set(values).size, label).toBe(3);
+    expect(values, label).toContain(answer);
+    seen.add(label);
     // dispatchEvent: no actionability wait (frames are slow behind the blurred dialog).
     await page.locator(`.answer[data-value="${answer}"]`).dispatchEvent('click');
     await expect(page.locator('#feedback')).toHaveClass(/success/);

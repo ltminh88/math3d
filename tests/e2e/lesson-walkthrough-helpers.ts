@@ -7,6 +7,7 @@
 import type { Locator, Page, TestInfo } from '@playwright/test';
 import { skillsOfLesson } from '../../src/learning/kntt-lesson-index';
 import { expect, waitDialogSettled } from './legacy-live-save-fixtures';
+import { readTableQuestionAnswer } from './table-question-parser';
 
 export type MatchStep = { left: string[]; right: string[]; pairs: number[] };
 
@@ -135,11 +136,8 @@ export async function solveMatchStep(
 
 async function solveQuizItem(page: Page, touch: boolean): Promise<void> {
   const content = page.locator('#dialog-content');
-  const equation = await content.locator('.equation').textContent();
-  const m = equation?.match(/(\d+)\s*([×:])\s*(\d+)/);
-  if (!m) throw new Error(`cannot parse equation: ${equation}`);
-  const [a, b] = [Number(m[1]), Number(m[3])];
-  const answer = m[2] === '×' ? a * b : a / b;
+  // The shown form decides the answer (R188) — parsed by the shared helper.
+  const answer = await readTableQuestionAnswer(content);
   const answers = content.locator('.answers .answer');
   const values = await answers.evaluateAll((els) =>
     els.map((el) => Number((el as HTMLElement).dataset.value)),
