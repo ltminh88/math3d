@@ -78,9 +78,7 @@ test('a real reward buys with E, shows the parent card, and the week is used up'
   await expect(page.locator('#coins')).toHaveText('1000');
   await expect(page.locator('.shop-reward-limit')).toContainText('Tuần sau mới đổi tiếp được');
   // No reward can be asked for any more this week.
-  await expect(
-    card(page, 'reward-mario-1h').locator('[data-action="ask"]'),
-  ).toHaveCount(0);
+  await expect(card(page, 'reward-mario-1h').locator('[data-action="ask"]')).toHaveCount(0);
 
   // The week survives a reload: the limit is still there and the snapshot keeps it.
   await page.reload();
@@ -96,9 +94,7 @@ test('a real reward buys with E, shows the parent card, and the week is used up'
   expect(errors).toEqual([]);
 });
 
-test('a cosmetic still buys with T, and the rewards tab stays open without E', async ({
-  page,
-}) => {
+test('a cosmetic still buys with T, and the rewards tab stays open without E', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await startWithCoins(page, 1000, 0);
@@ -114,8 +110,6 @@ test('a cosmetic still buys with T, and the rewards tab stays open without E', a
   await page.locator('#shop-tab-rewards').click();
   await expect(page.locator('[data-card^="reward-"]')).toHaveCount(6);
   await expect(page.locator('.shop-reward-limit')).toHaveCount(0);
-  await expect(
-    card(page, 'reward-gift-20k').locator('[data-action="ask"]'),
-  ).toHaveCount(1);
+  await expect(card(page, 'reward-gift-20k').locator('[data-action="ask"]')).toHaveCount(1);
   expect(errors).toEqual([]);
 });

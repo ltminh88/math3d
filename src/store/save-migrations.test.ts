@@ -38,7 +38,12 @@ describe('save migrations', () => {
     };
     const upgraded = await openGameDb({ name: dbName, migrations: [...MIGRATIONS, v3] });
     expect(upgraded.version).toBe(3);
-    expect(await upgraded.get('wallet', 'p')).toEqual({ profileId: 'p', coins: 24, eCoins: 0, xp: 3 });
+    expect(await upgraded.get('wallet', 'p')).toEqual({
+      profileId: 'p',
+      coins: 24,
+      eCoins: 0,
+      xp: 3,
+    });
     upgraded.close();
   });
 
