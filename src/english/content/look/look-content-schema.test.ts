@@ -8,8 +8,11 @@ import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../../learning/seeded-rng';
 import { generateItem, poolFor } from '../../engine/item-generators';
 import { kindsForSkill } from '../../engine/item-planner';
-import type { EnglishSkillId, EnglishUnit } from '../../english-types';
+import type { EnglishSkillId, EnglishUnit, EnglishWord } from '../../english-types';
 import { LOOK_SKILL_IDS } from '../../look-skill-ids';
+import { CEC_LETTER_SENTENCES } from '../cec-letter-sentences';
+import { CEC_REVIEW_SENTENCES } from '../cec-review-sentences';
+import { ENGLISH_PATTERN_SENTENCES } from '../patterns';
 import {
   LOOK_PATTERN_SENTENCE_LIST,
   LOOK_PATTERN_SENTENCES,
@@ -22,7 +25,17 @@ import {
   LOOK_STARTER_PATTERN_SENTENCES,
 } from './look-patterns-questions';
 import { LOOK_PHONICS_INITIAL, LOOK_PHONICS_SHORT_VOWELS } from './look-phonics';
+import { LOOK_READING_TEXTS } from './look-reading-texts';
 import { LOOK_UNITS, LOOK_WORD_BANK, lookUnitForStage } from './look-units';
+import { LOOK_STARTER_WORDS } from './look-word-bank-starter';
+import { LOOK_U1_WORDS, LOOK_U2_WORDS, LOOK_U3_WORDS, LOOK_U4_WORDS } from './look-word-bank-u1-u4';
+import { LOOK_U5_WORDS, LOOK_U6_WORDS, LOOK_U7_WORDS, LOOK_U8_WORDS } from './look-word-bank-u5-u8';
+import {
+  LOOK_U9_WORDS,
+  LOOK_U10_WORDS,
+  LOOK_U11_WORDS,
+  LOOK_U12_WORDS,
+} from './look-word-bank-u9-u12';
 
 /** British spellings that must never appear in Look content (Q2: American). */
 const BRITISH = [
@@ -56,15 +69,84 @@ const wordsOf = (text: string): string[] =>
 /**
  * A blank counts when it is a bank word, its plural, or the last word of a
  * bank phrase ("soccer" in "play soccer"); "feet" is the irregular plural
- * of "foot".
+ * of "foot". `words` is the word list to check against (the whole bank, or
+ * one unit's + earlier banks for the reading texts).
  */
-const bankHasBlank = (blank: string): boolean => {
+const listHasBlank = (words: readonly EnglishWord[], blank: string): boolean => {
   const lower = blank.toLowerCase();
-  if (LOOK_WORD_BANK.some((w) => w.word.toLowerCase() === lower)) return true;
-  if (lower === 'feet') return LOOK_WORD_BANK.some((w) => w.word === 'foot');
-  if (LOOK_WORD_BANK.some((w) => w.word.toLowerCase() === lower.replace(/s$/, ''))) return true;
-  return LOOK_WORD_BANK.some((w) => w.word.toLowerCase().endsWith(` ${lower}`));
+  if (words.some((w) => w.word.toLowerCase() === lower)) return true;
+  if (lower === 'feet') return words.some((w) => w.word === 'foot');
+  if (words.some((w) => w.word.toLowerCase() === lower.replace(/s$/, ''))) return true;
+  return words.some((w) => w.word.toLowerCase().endsWith(` ${lower}`));
 };
+
+const bankHasBlank = (blank: string): boolean => listHasBlank(LOOK_WORD_BANK, blank);
+
+/** Words a unit's reading text may use: the Starter bank + units 1..N. */
+const WORDS_UP_TO: readonly (readonly EnglishWord[])[] = [
+  LOOK_STARTER_WORDS,
+  LOOK_U1_WORDS,
+  LOOK_U2_WORDS,
+  LOOK_U3_WORDS,
+  LOOK_U4_WORDS,
+  LOOK_U5_WORDS,
+  LOOK_U6_WORDS,
+  LOOK_U7_WORDS,
+  LOOK_U8_WORDS,
+  LOOK_U9_WORDS,
+  LOOK_U10_WORDS,
+  LOOK_U11_WORDS,
+  LOOK_U12_WORDS,
+];
+const wordsUpTo = (unit: number): readonly EnglishWord[] => WORDS_UP_TO.slice(0, unit + 1).flat();
+
+/**
+ * Function + pattern words a reading text may use: taught in the Starter
+ * and pattern banks, not bank words themselves (auxiliaries, question words,
+ * the verbs `like`/`play`, `color` from "What color is it?").
+ */
+const READING_FUNCTION_WORDS = new Set([
+  'a',
+  'am',
+  'an',
+  'and',
+  'are',
+  'at',
+  'can',
+  'color',
+  'do',
+  'does',
+  'has',
+  'have',
+  'he',
+  'her',
+  'here',
+  'his',
+  'how',
+  'i',
+  'in',
+  'is',
+  'it',
+  'like',
+  'many',
+  'my',
+  'near',
+  'on',
+  'play',
+  'she',
+  'the',
+  'there',
+  'they',
+  'this',
+  'too',
+  'under',
+  'we',
+  'what',
+  'where',
+  'who',
+  'you',
+  'your',
+]);
 
 describe('word bank', () => {
   it('has unique names, each with a gloss and a picture', () => {
@@ -85,6 +167,10 @@ describe('word bank', () => {
       ...LOOK_PATTERN_SENTENCE_LIST.map((s) => [...s.words, s.question].join(' ')),
       ...LOOK_STARTER_PATTERN_SENTENCES.map((s) => [...s.words, s.question].join(' ')),
       ...LOOK_PATTERN_QUESTION_SENTENCE_LIST.map((s) => [...s.words, s.question].join(' ')),
+      ...LOOK_READING_TEXTS.flatMap((t) => [
+        ...t.lines,
+        ...t.questions.flatMap((q) => [q.prompt, ...q.choices, q.answer]),
+      ]),
     ].join(' ');
     const seen = new Set(wordsOf(text));
     for (const british of BRITISH) expect(seen.has(british), british).toBe(false);
@@ -173,6 +259,77 @@ describe('patterns', () => {
           false,
         );
         seen.set(key, bank);
+      }
+    }
+  });
+});
+
+describe('reading texts', () => {
+  it('has one text per unit 1–12, in order', () => {
+    expect(LOOK_READING_TEXTS.map((t) => t.unit)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  });
+
+  it('has 2–3 lines of ≤ 6 words each, ending with a period', () => {
+    for (const text of LOOK_READING_TEXTS) {
+      expect(text.lines.length).toBeGreaterThanOrEqual(2);
+      expect(text.lines.length).toBeLessThanOrEqual(3);
+      for (const line of text.lines) {
+        expect(line.endsWith('.'), line).toBe(true);
+        expect(wordsOf(line).length, line).toBeLessThanOrEqual(6);
+      }
+    }
+  });
+
+  it('has 2 questions each, 2–3 distinct choices, exactly one answer', () => {
+    for (const text of LOOK_READING_TEXTS) {
+      expect(text.questions.length).toBe(2);
+      for (const q of text.questions) {
+        expect(q.prompt.trim().endsWith('?'), q.prompt).toBe(true);
+        expect(q.choices.length).toBeGreaterThanOrEqual(2);
+        expect(q.choices.length).toBeLessThanOrEqual(3);
+        expect(new Set(q.choices).size).toBe(q.choices.length);
+        expect(q.choices).toContain(q.answer);
+      }
+    }
+  });
+
+  it('uses only the unit + earlier banks, phonics words, or function words', () => {
+    const phonics = [...LOOK_PHONICS_INITIAL, ...LOOK_PHONICS_SHORT_VOWELS];
+    for (const text of LOOK_READING_TEXTS) {
+      const allowed = [...wordsUpTo(text.unit), ...phonics];
+      const allWords = [
+        ...text.lines.flatMap((line) => wordsOf(line)),
+        ...text.questions.flatMap((q) => [...wordsOf(q.prompt), ...q.choices, q.answer]),
+      ];
+      for (const word of allWords) {
+        const ok = listHasBlank(allowed, word) || READING_FUNCTION_WORDS.has(word);
+        expect(ok, `u${text.unit}: ${word}`).toBe(true);
+      }
+    }
+  });
+
+  it('no line repeats across texts', () => {
+    const lines = LOOK_READING_TEXTS.flatMap((t) => t.lines);
+    expect(new Set(lines).size).toBe(lines.length);
+  });
+
+  it('no line equals a sentence in any bank', () => {
+    const bankLines = new Set<string>();
+    const add = (words: readonly string[]) => bankLines.add(wordsOf(words.join(' ')).join(' '));
+    for (const sentences of Object.values(ENGLISH_PATTERN_SENTENCES)) {
+      for (const sentence of sentences) add(sentence);
+    }
+    for (const sentence of Object.values(CEC_LETTER_SENTENCES)) add(sentence);
+    for (const group of Object.values(CEC_REVIEW_SENTENCES)) {
+      for (const sentence of group) add(sentence);
+    }
+    for (const sentence of LOOK_PATTERN_SENTENCE_LIST) add(sentence.words);
+    for (const sentence of LOOK_STARTER_PATTERN_SENTENCES) add(sentence.words);
+    for (const sentence of LOOK_PATTERN_QUESTION_SENTENCE_LIST) add(sentence.words);
+    for (const text of LOOK_READING_TEXTS) {
+      for (const line of text.lines) {
+        const key = wordsOf(line).join(' ');
+        expect(bankLines.has(key), `${line} repeats a bank sentence`).toBe(false);
       }
     }
   });
