@@ -8,8 +8,13 @@ import type { GameSnapshot } from '../store/progress-repository';
 import type { CharacterAnchor, EquippedCosmetics } from '../store/save-schema';
 import { type CosmeticItem, cosmeticById } from './cosmetic-catalog';
 import { isEquipped, unwearItem, wearItem } from './equipped-cosmetics';
+import type { RealReward } from './real-rewards';
+import { daysUntilNextWeek, weekStartDayNumber } from './reward-week';
 
-export type ShopStore = Pick<GameStore, 'getSnapshot' | 'purchaseCosmetic' | 'setEquipped'>;
+export type ShopStore = Pick<
+  GameStore,
+  'getSnapshot' | 'purchaseCosmetic' | 'purchaseReward' | 'setEquipped'
+>;
 export type ItemState = 'equipped' | 'owned' | 'affordable' | 'too-expensive';
 export type BuyResult =
   | { ok: true }
@@ -76,6 +81,44 @@ export async function buyCosmetic(store: ShopStore, item: CosmeticItem): Promise
     ok: false,
     reason: 'insufficient-coins',
     missing: missingCoins(item, store.getSnapshot()),
+  };
+}
+
+/** This week's reward state for the panel (S3): one reward per calendar week. */
+export type RewardWeekState =
+  | { status: 'available' }
+  | { status: 'bought-this-week'; daysLeft: number };
+
+export const rewardWeekState = (snapshot: GameSnapshot, now: number): RewardWeekState => {
+  if (snapshot.rewardWeekStart === weekStartDayNumber(now))
+    return { status: 'bought-this-week', daysLeft: daysUntilNextWeek(now) };
+  return { status: 'available' };
+};
+
+export type RewardBuyResult =
+  | { ok: true }
+  | { ok: false; reason: 'already-this-week' }
+  | { ok: false; reason: 'insufficient-ecoins'; missing: number };
+
+/** Buys a real reward with E (S2/S3): refuses early (no store write) when the week's reward
+ * is already used or the E balance is short. */
+export async function buyRealReward(
+  store: ShopStore,
+  reward: RealReward,
+  now: number,
+): Promise<RewardBuyResult> {
+  const snapshot = store.getSnapshot();
+  if (rewardWeekState(snapshot, now).status === 'bought-this-week')
+    return { ok: false, reason: 'already-this-week' };
+  const missing = Math.max(0, reward.price - snapshot.wallet.eCoins);
+  if (missing > 0) return { ok: false, reason: 'insufficient-ecoins', missing };
+  const result = await store.purchaseReward(reward.id, reward.price, weekStartDayNumber(now));
+  if (result.ok) return result;
+  if (result.reason === 'already-this-week') return { ok: false, reason: 'already-this-week' };
+  return {
+    ok: false,
+    reason: 'insufficient-ecoins',
+    missing: Math.max(0, reward.price - store.getSnapshot().wallet.eCoins),
   };
 }
 

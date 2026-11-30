@@ -10,10 +10,24 @@ import { byId } from '../ui/icons';
 import { announce } from '../ui/kit/aria-announcer';
 import { connectedStore, flushProgress } from '../ui/progress-sync';
 import { showToast } from '../ui/toast-and-persist';
-import { COSMETIC_SLOTS, type CosmeticSlot, cosmeticById } from './cosmetic-catalog';
-import { type ShopView, shopPanelHtml, useVerb } from './shop-panel-markup';
-import { buyCosmetic, equipCosmetic, type ShopStore, unequipItem } from './shop-purchase-flow';
-import { cosmeticName, tshop } from './shop-strings';
+import { cosmeticById } from './cosmetic-catalog';
+import { type RealReward, realRewardById } from './real-rewards';
+import {
+  SHOP_TABS,
+  type ShopTab,
+  type ShopView,
+  shopPanelHtml,
+  useVerb,
+} from './shop-panel-markup';
+import {
+  buyCosmetic,
+  buyRealReward,
+  equipCosmetic,
+  rewardWeekState,
+  type ShopStore,
+  unequipItem,
+} from './shop-purchase-flow';
+import { cosmeticName, realRewardName, tshop } from './shop-strings';
 import './shop-panel.css';
 
 let view: ShopView = { tab: 'vlm-outfit', confirming: undefined, message: '' };
@@ -21,7 +35,7 @@ let busy = false;
 
 /** Re-renders the panel and puts focus back on `focus` (a selector inside the panel). */
 function render(store: ShopStore, focus?: string): void {
-  openDialog(tshop('title'), shopPanelHtml(store.getSnapshot(), view), 'shop');
+  openDialog(tshop('title'), shopPanelHtml(store.getSnapshot(), view, Date.now()), 'shop');
   const panel = document.querySelector<HTMLElement>('.shop-panel');
   if (!panel) return;
   panel.onclick = (event) => onClick(store, event);
@@ -44,12 +58,58 @@ function onTabKey(store: ShopStore, event: KeyboardEvent): void {
   if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
   event.preventDefault();
   const step = event.key === 'ArrowRight' ? 1 : -1;
-  const index = COSMETIC_SLOTS.indexOf(view.tab);
-  const tab = COSMETIC_SLOTS.at((index + step) % COSMETIC_SLOTS.length) as CosmeticSlot;
-  setView(store, { tab, confirming: undefined, message: '' });
+  const index = SHOP_TABS.indexOf(view.tab);
+  const tab = SHOP_TABS.at((index + step) % SHOP_TABS.length) as ShopTab;
+  setView(store, { tab, confirming: undefined, message: '', boughtReward: undefined });
+}
+
+/** Buys a real reward with E (S2/S3): the parent card shows on success. */
+async function runReward(store: ShopStore, action: string, reward: RealReward): Promise<void> {
+  const name = realRewardName(reward.id);
+  if (action === 'cancel')
+    return setView(store, { confirming: undefined, message: '' }, cardFocus(reward.id));
+  if (action === 'ask') {
+    if (rewardWeekState(store.getSnapshot(), Date.now()).status === 'bought-this-week')
+      return setView(store, { message: tshop('rewardAlreadyThisWeek') }, cardFocus(reward.id));
+    const missing = Math.max(0, reward.price - store.getSnapshot().wallet.eCoins);
+    if (missing > 0)
+      return setView(
+        store,
+        { message: tshop('rewardNotEnoughE', { missing }) },
+        cardFocus(reward.id),
+      );
+    return setView(
+      store,
+      { confirming: reward.id, message: '' },
+      `[data-card="${reward.id}"] [data-action="buy"]`,
+    );
+  }
+  if (action === 'buy') {
+    const result = await buyRealReward(store, reward, Date.now());
+    if (result.ok) {
+      gameState.progress.eCoins = Math.max(0, gameState.progress.eCoins - reward.price);
+      refreshHud();
+      return setView(
+        store,
+        {
+          confirming: undefined,
+          message: tshop('rewardBought', { name }),
+          boughtReward: { id: reward.id, at: Date.now() },
+        },
+        cardFocus(reward.id),
+      );
+    }
+    const message =
+      result.reason === 'already-this-week'
+        ? tshop('rewardAlreadyThisWeek')
+        : tshop('rewardNotEnoughE', { missing: result.missing });
+    return setView(store, { confirming: undefined, message }, cardFocus(reward.id));
+  }
 }
 
 async function run(store: ShopStore, action: string, id: string): Promise<void> {
+  const reward = realRewardById(id);
+  if (reward) return runReward(store, action, reward);
   const item = cosmeticById(id);
   if (!item) return;
   const name = cosmeticName(id);
@@ -88,7 +148,12 @@ function onClick(store: ShopStore, event: MouseEvent): void {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button');
   if (!button || busy) return;
   if (button.dataset.tab) {
-    setView(store, { tab: button.dataset.tab as CosmeticSlot, confirming: undefined, message: '' });
+    setView(store, {
+      tab: button.dataset.tab as ShopTab,
+      confirming: undefined,
+      message: '',
+      boughtReward: undefined,
+    });
     return;
   }
   const { action, item } = button.dataset;
@@ -113,7 +178,7 @@ export function openShop(): void {
     showToast(tshop('unavailable'));
     return;
   }
-  view = { tab: view.tab, confirming: undefined, message: '' };
+  view = { tab: view.tab, confirming: undefined, message: '', boughtReward: undefined };
   // Pending quiz coins reach the wallet first, so the panel shows what the HUD shows.
   void flushProgress().then(() => render(store));
 }
