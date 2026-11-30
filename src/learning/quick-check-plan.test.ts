@@ -74,7 +74,7 @@ describe('quick-check walk', () => {
     for (const _ of answers) {
       const item = walk.next(last);
       if (!item) break;
-      shown.push(`${item.probe.id}@${item.ladder ?? '-'}` + (item.retry ? ' (retry)' : ''));
+      shown.push(`${item.probe.id}@${item.ladder ?? '-'}${item.retry ? ' (retry)' : ''}`);
       last = answers[shown.length - 1] as boolean;
     }
     return shown;

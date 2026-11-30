@@ -8,8 +8,8 @@
 // The date is seeded by overriding Date.now only (addInitScript +
 // __advanceDays), the same trick as daily-practice.spec.ts.
 import { type Locator, type Page, type TestInfo, test } from '@playwright/test';
-import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
 import type { QuickCheckTestHook } from '../../src/ui/quick-check-test-hook';
+import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
