@@ -131,9 +131,7 @@ export function createItemPlanner(options: ItemPlannerOptions): ItemPlanner {
     ),
   );
   const reviewRounds =
-    options.rounds !== undefined && reviewPool.length > 0
-      ? reviewRoundsFor(options.rounds)
-      : 0;
+    options.rounds !== undefined && reviewPool.length > 0 ? reviewRoundsFor(options.rounds) : 0;
   const reviewAt =
     reviewRounds > 0 && options.rounds !== undefined
       ? reviewPositions(options.rounds, reviewRounds)

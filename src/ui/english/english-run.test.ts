@@ -4,13 +4,13 @@
 // exercised through the CEC book's real stage-1 skills (not only Look), with
 // the unit's words emptied; a real content error is still logged.
 import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
-import { ENGLISH_BOOKS, type EnglishBook } from '../../english/english-books';
 import { WORD_BANK_E_H } from '../../english/content/word-bank-e-h';
+import { ENGLISH_BOOKS, type EnglishBook } from '../../english/english-books';
 import type { EnglishSkillId, EnglishUnit } from '../../english/english-types';
+import type { FactStat } from '../../learning/learning-types';
 import { FakeElement, stubDom } from '../../levels/shared/level-controller-test-harness';
 import type { LevelLearning } from '../../levels/shared/level-types';
-import type { FactStat } from '../../learning/learning-types';
-import { getEnglishRunLive, startEnglishRun, type EnglishRunResult } from './english-run';
+import { type EnglishRunResult, getEnglishRunLive, startEnglishRun } from './english-run';
 
 function fakeLearning(
   record: Mock,
@@ -109,7 +109,7 @@ describe('startEnglishRun per-stage rounds (1A)', () => {
     const skills: (EnglishSkillId | null)[] = [];
     for (let i = 0; i < rounds; i++) {
       await new Promise((resolve) => setTimeout(resolve, 0));
-      skills.push(getEnglishRunLive().skillId);
+      skills.push(getEnglishRunLive().skillId as EnglishSkillId | null);
       nextButton(ui).click();
     }
     return { result: await run, skills };
@@ -148,11 +148,11 @@ describe('startEnglishRun per-stage rounds (1A)', () => {
 
   it('a 10-round stage-9 run plays 10 rounds, 2 of them review, and completes', async () => {
     const record = vi.fn();
-    const ui = new FakeElement() as unknown as HTMLElement;
+    const ui = new FakeElement();
     const run = startEnglishRun({
       book: stage9Book(),
       stage: 9,
-      ui,
+      ui: ui as unknown as HTMLElement,
       learning: fakeLearning(record, 2, {
         'sk:en-words-a-d': attemptedStat(1),
         'sk:en-letters-a-d': attemptedStat(2),
@@ -183,11 +183,11 @@ describe('startEnglishRun per-stage rounds (1A)', () => {
 
   it('a stage-1 run still plays 8 rounds and completes', async () => {
     const record = vi.fn();
-    const ui = new FakeElement() as unknown as HTMLElement;
+    const ui = new FakeElement();
     const run = startEnglishRun({
       book: ENGLISH_BOOKS.cec,
       stage: 1,
-      ui,
+      ui: ui as unknown as HTMLElement,
       learning: fakeLearning(record),
     });
     const { result } = await drive(ui, 8, run);

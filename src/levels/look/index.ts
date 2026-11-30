@@ -4,11 +4,7 @@
 // is its own chunk. The run itself is `startEnglishRun` (Phase 1B engine,
 // book `look`): the shell only frames it.
 import type { LevelDefinition } from '../shared/level-types';
-import {
-  LOOK_LEGACY_STAGES,
-  LOOK_STAGES,
-  LOOK_UNLOCK_STARS,
-} from './look-stage-plan';
+import { LOOK_LEGACY_STAGES, LOOK_STAGES, LOOK_UNLOCK_STARS } from './look-stage-plan';
 
 const lookLevel: LevelDefinition = {
   id: 'look',

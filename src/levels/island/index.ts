@@ -4,11 +4,7 @@
 // the scene is its own chunk. The run itself is `startEnglishRun` (Phase 1B
 // engine): the shell only frames it.
 import type { LevelDefinition } from '../shared/level-types';
-import {
-  ISLAND_LEGACY_STAGES,
-  ISLAND_STAGES,
-  ISLAND_UNLOCK_STARS,
-} from './island-stage-plan';
+import { ISLAND_LEGACY_STAGES, ISLAND_STAGES, ISLAND_UNLOCK_STARS } from './island-stage-plan';
 
 const islandLevel: LevelDefinition = {
   id: 'island',

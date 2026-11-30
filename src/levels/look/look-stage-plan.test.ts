@@ -2,8 +2,8 @@
 // constants, pinned against the book the run reads — after a content append
 // the plan must move with the table, or this test fails (not the child's run).
 import { describe, expect, it } from 'vitest';
-import { ENGLISH_BOOKS } from '../../english/english-books';
 import { LOOK_UNITS } from '../../english/content/look/look-units';
+import { ENGLISH_BOOKS } from '../../english/english-books';
 import type { EnglishUnit } from '../../english/english-types';
 import {
   LOOK_BLOCK_STARTS,

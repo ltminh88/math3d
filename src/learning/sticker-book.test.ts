@@ -1,9 +1,8 @@
 import { expect, it } from 'vitest';
-
+import { isEnglishSkillPlannable } from '../english/engine/item-planner';
 // Sticker book derivation (phase 12): a skill at box 4 is earned, a table at 13 of its 18
 // mul+div facts; a fresh profile owns nothing; an old save's boxes derive the same stickers.
 import { ENGLISH_SKILL_IDS } from '../english/english-skill-entries';
-import { isEnglishSkillPlannable } from '../english/engine/item-planner';
 import type { EnglishSkillId } from '../english/english-types';
 import { LOOK_SKILL_IDS } from '../english/look-skill-ids';
 import { divFactsForTables, mulFactsForTables } from './curriculum-tables';

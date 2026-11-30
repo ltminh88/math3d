@@ -138,8 +138,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   // from stage 9 (past the legacy gate) a non-review stage also reviews the
   // weakest earlier skills, 2 rounds of the run.
   const rounds = port.book.roundsFor(port.stage);
-  const reviewApplies =
-    port.stage > (port.legacyStages ?? 8) && unit.kind !== 'review';
+  const reviewApplies = port.stage > (port.legacyStages ?? 8) && unit.kind !== 'review';
   const planner = createItemPlanner({
     skills: unit.skillIds,
     stats: learning.stats(),

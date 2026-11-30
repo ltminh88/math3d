@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { FactStat } from '../../learning/learning-types';
-import { ENGLISH_UNITS } from '../content/units';
 import { LOOK_UNITS } from '../content/look/look-units';
 import { newKindStageSkills } from '../content/new-kind-stage-skills';
 import { SEED_UNIT_1 } from '../content/seed-unit-1';
 import { traceStageSkills } from '../content/trace-stage-skills';
+import { ENGLISH_UNITS } from '../content/units';
 import { ENGLISH_SKILL_IDS } from '../english-skill-entries';
 import type { EnglishSkillId } from '../english-types';
 import { LOOK_SKILL_IDS } from '../look-skill-ids';
@@ -12,8 +12,8 @@ import {
   createItemPlanner,
   isEnglishSkillPlannable,
   kindsForSkill,
-  reviewRoundsFor,
   type PlannedRound,
+  reviewRoundsFor,
 } from './item-planner';
 
 const stat = (box: number, lastSeenSession = 0): FactStat => ({
@@ -244,10 +244,9 @@ describe('spaced review (1A)', () => {
       'sk:en-pattern-i-like': stat(3, 9),
       'sk:en-pattern-this-is': stat(2, 9),
     };
-    const run = (extra: {
-      rounds?: number;
-      earlierSkills?: readonly EnglishSkillId[];
-    }): PlannedRound[] => {
+    const run = (
+      extra: { rounds?: number; earlierSkills?: readonly EnglishSkillId[] } = {},
+    ): PlannedRound[] => {
       const planner = createItemPlanner({
         skills: SEED_UNIT_1.skillIds,
         stats,
@@ -274,9 +273,7 @@ describe('spaced review (1A)', () => {
     for (const units of [ENGLISH_UNITS, LOOK_UNITS]) {
       for (const unit of units.filter((u) => u.kind === 'review')) {
         const blockSkills = [
-          ...new Set(
-            units.filter((v) => v.block === unit.block).flatMap((v) => v.skillIds),
-          ),
+          ...new Set(units.filter((v) => v.block === unit.block).flatMap((v) => v.skillIds)),
         ];
         expect([...unit.skillIds].sort()).toEqual([...blockSkills].sort());
       }
