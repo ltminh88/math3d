@@ -10,6 +10,7 @@ import {
   clipIdFor,
   emitAudioMap,
   emitCredits,
+  isClipFile,
   planClips,
   SEED_TEXTS,
   textHash,
@@ -118,6 +119,64 @@ describe('planClips', () => {
     expect(plan.map((p) => p.action)).toEqual(['skip', 'generate']);
   });
 
+  it('reuses the CEC clip by hash when the text is identical (R176)', () => {
+    const cecDir = mkdtempSync(join(tmpdir(), 'clips-cec-'));
+    const lookDir = mkdtempSync(join(tmpdir(), 'clips-look-'));
+    const items = [word('cat'), word('dog')];
+    const catHash = textHash(ttsTextFor(word('cat')), 'af_heart', 0.9);
+    writeFileSync(join(cecDir, clipFileName('cat', catHash)), Buffer.from([0x49, 0x44, 0x33]));
+    const cecManifest = { clips: { cat: { text: 'cat', hash: catHash } } };
+    const plan = planClips(items, { clips: {} }, lookDir, '/english-audio/look', {
+      manifest: cecManifest,
+      outDir: cecDir,
+      prefix: '/english-audio',
+    });
+    expect(plan.map((p) => p.action)).toEqual(['reuse', 'generate']);
+    expect(plan[0]?.url).toBe(`/english-audio/${clipFileName('cat', catHash)}`);
+    expect(plan[1]?.url).toBe(
+      `/english-audio/look/${clipFileName('dog', textHash(ttsTextFor(word('dog'))))}`,
+    );
+  });
+
+  it('skips a clip already in its own book dir before consulting the reuse source', () => {
+    const cecDir = mkdtempSync(join(tmpdir(), 'clips-cec-'));
+    const lookDir = mkdtempSync(join(tmpdir(), 'clips-look-'));
+    const items = [word('cat')];
+    const catHash = textHash(ttsTextFor(word('cat')), 'af_heart', 0.9);
+    writeFileSync(join(cecDir, clipFileName('cat', catHash)), Buffer.from([0x49, 0x44, 0x33]));
+    writeFileSync(join(lookDir, clipFileName('cat', catHash)), Buffer.from([0x49, 0x44, 0x33]));
+    const manifest = { clips: { cat: { text: 'cat', hash: catHash } } };
+    const plan = planClips(items, manifest, lookDir, '/english-audio/look', {
+      manifest,
+      outDir: cecDir,
+      prefix: '/english-audio',
+    });
+    expect(plan[0]?.action).toBe('skip');
+    expect(plan[0]?.url).toBe(`/english-audio/look/${clipFileName('cat', catHash)}`);
+  });
+
+  it('does not reuse when the CEC hash differs or the CEC file is missing', () => {
+    const cecDir = mkdtempSync(join(tmpdir(), 'clips-cec-'));
+    const lookDir = mkdtempSync(join(tmpdir(), 'clips-look-'));
+    const items = [word('cat')];
+    const catHash = textHash(ttsTextFor(word('cat')), 'af_heart', 0.9);
+    const stale = { clips: { cat: { text: 'cat', hash: 'deadbeef0000' } } };
+    const plan = planClips(items, { clips: {} }, lookDir, '/english-audio/look', {
+      manifest: stale,
+      outDir: cecDir,
+      prefix: '/english-audio',
+    });
+    expect(plan[0]?.action).toBe('generate');
+    const missingFile = { clips: { cat: { text: 'cat', hash: catHash } } };
+    expect(
+      planClips(items, { clips: {} }, lookDir, '/english-audio/look', {
+        manifest: missingFile,
+        outDir: cecDir,
+        prefix: '/english-audio',
+      })[0]?.action,
+    ).toBe('generate');
+  });
+
   it('regenerates when only the old bare mp3 exists (hash is now in the file name)', () => {
     const dir = mkdtempSync(join(tmpdir(), 'clips-'));
     const items = [word('cat')];
@@ -138,16 +197,79 @@ describe('planClips', () => {
   });
 });
 
+describe('isClipFile', () => {
+  // R94 nit: the old-file cleanup must not delete unrelated files that share
+  // a clip id prefix — only `<id>.mp3` or `<id>-<8 hex>.mp3` belong to the id.
+  it('matches the bare file and the hashed file for the id', () => {
+    expect(isClipFile('cat.mp3', 'cat')).toBe(true);
+    expect(isClipFile('cat-abcdef01.mp3', 'cat')).toBe(true);
+    expect(isClipFile('letter-b-01234567.mp3', 'letter-b')).toBe(true);
+  });
+
+  it('rejects other ids, wrong hash lengths and non-mp3 files', () => {
+    expect(isClipFile('catalog.mp3', 'cat')).toBe(false);
+    expect(isClipFile('cat-xyz.mp3', 'cat')).toBe(false);
+    expect(isClipFile('cat-abcdef012345.mp3', 'cat')).toBe(false);
+    expect(isClipFile('dog-abcdef01.mp3', 'cat')).toBe(false);
+    expect(isClipFile('cat-abcdef01.wav', 'cat')).toBe(false);
+    expect(isClipFile('cat-abcdef01.mp3.bak', 'cat')).toBe(false);
+  });
+});
+
 describe('emitAudioMap', () => {
   it('emits the 3B map shape (text -> hashed mp3 URL) plus the englishClipUrl helper', () => {
     const src = emitAudioMap([
-      { text: 'cat', id: 'cat', hash: 'abcdef012345' },
-      { text: 'This is a cat', id: 'this-is-a-cat', hash: '0123456789ab' },
+      { text: 'cat', url: '/english-audio/cat-abcdef01.mp3' },
+      { text: 'This is a cat', url: '/english-audio/this-is-a-cat-01234567.mp3' },
     ]);
     expect(src).toContain('ENGLISH_AUDIO_CLIPS');
     expect(src).toContain(`cat: '/english-audio/cat-abcdef01.mp3'`);
     expect(src).toContain(`'This is a cat': '/english-audio/this-is-a-cat-01234567.mp3'`);
     expect(src).toContain('export function englishClipUrl(text: string): string | null');
+    expect(src).toContain('(Phase 2C)');
+  });
+
+  it('emits the Look map with its own names, Phase 5 header and look/ URLs', () => {
+    const src = emitAudioMap(
+      [
+        { text: 'one', url: '/english-audio/look/one-abcdef01.mp3' },
+        { text: 'cat', url: '/english-audio/cat-01234567.mp3' },
+      ],
+      'look',
+    );
+    expect(src).toContain('ENGLISH_AUDIO_CLIPS_LOOK');
+    expect(src).toContain('export function englishClipUrlLook(text: string): string | null');
+    expect(src).toContain('(Phase 5)');
+    expect(src).toContain(`one: '/english-audio/look/one-abcdef01.mp3'`);
+    // A CEC-reused clip keeps its CEC URL inside the Look map.
+    expect(src).toContain(`cat: '/english-audio/cat-01234567.mp3'`);
+    expect(src).not.toContain('ENGLISH_AUDIO_CLIPS:');
+  });
+
+  it('JSON-quotes keys with apostrophes (Look sentences) instead of breaking the map', () => {
+    const src = emitAudioMap(
+      [{ text: "What's this? It's a pen", url: '/english-audio/look/x-abcdef01.mp3' }],
+      'look',
+    );
+    expect(src).toContain(`"What's this? It's a pen": '/english-audio/look/x-abcdef01.mp3'`);
+    expect(src).not.toContain(`'What's this?`);
+  });
+
+  it('breaks entries longer than biome line width (100) after the colon', () => {
+    const src = emitAudioMap(
+      [
+        {
+          text: "What is at the beach? There aren't any crabs",
+          url: '/english-audio/look/what-is-at-the-beach-there-aren-t-any-crabs-a66dcbf8.mp3',
+        },
+        { text: 'cat', url: '/english-audio/cat-01234567.mp3' },
+      ],
+      'look',
+    );
+    expect(src).toContain(
+      `"What is at the beach? There aren't any crabs":\n    '/english-audio/look/what-is-at-the-beach-there-aren-t-any-crabs-a66dcbf8.mp3',`,
+    );
+    expect(src).toContain(`cat: '/english-audio/cat-01234567.mp3'`);
   });
 });
 
@@ -158,6 +280,13 @@ describe('emitCredits', () => {
     expect(md).toContain('af_heart');
     expect(md).toContain('Apache-2.0');
     expect(md).toContain('0.9.2');
+  });
+
+  it('notes both books and the by-hash reuse', () => {
+    const md = emitCredits({ kokoroVersion: '0.9.4', speed: 0.9 });
+    expect(md).toContain('look/');
+    expect(md).toContain('audio-map-look.ts');
+    expect(md).toContain('reuse');
   });
 });
 

@@ -10,3 +10,7 @@ speed 0.9), engine version `0.9.4`.
   Piper `en_US-ljspeech-high`, public domain dataset.
 - Generator: `tools/english-audio/generate-clips.mjs` (deterministic;
   re-running it regenerates only clips whose text, voice or speed changed).
+- Books: CEC clips live here (`*.mp3`, map `src/english/content/audio-map.ts`);
+  Look clips live in `look/` (`look/*.mp3`, map
+  `src/english/content/look/audio-map-look.ts`), same engine, voice and speed.
+  Identical words reuse the CEC clip by text hash, so each recording is stored once.

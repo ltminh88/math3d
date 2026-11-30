@@ -10,6 +10,12 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LOOK_PATTERN_SENTENCES } from '../../src/english/content/look/look-patterns';
+import {
+  LOOK_PHONICS_INITIAL,
+  LOOK_PHONICS_SHORT_VOWELS,
+} from '../../src/english/content/look/look-phonics';
+import { LOOK_WORD_BANK } from '../../src/english/content/look/look-units';
 import { ENGLISH_PATTERN_SENTENCES } from '../../src/english/content/patterns';
 import { ENGLISH_WORD_BANK } from '../../src/english/content/word-bank';
 import type { EnglishPattern } from '../../src/english/english-types';
@@ -68,10 +74,55 @@ export function collectClipTexts(): ClipText[] {
 /** Emit items.json next to this file (the generator's input list). */
 function main(): void {
   const dir = dirname(fileURLToPath(import.meta.url));
+  const bookFlag = process.argv.indexOf('--book');
+  const book =
+    process.argv.find((a) => a.startsWith('--book='))?.slice('--book='.length) ??
+    (bookFlag >= 0 ? process.argv[bookFlag + 1] : undefined);
+  if (book === 'look') {
+    const items = collectLookClipTexts();
+    writeFileSync(join(dir, 'items-look.json'), `${JSON.stringify(items, null, 2)}\n`, 'utf8');
+    console.log(`wrote items-look.json: ${items.length} texts`);
+    return;
+  }
+  if (book !== undefined && book !== 'cec') throw new Error(`collect-items: unknown book ${book}`);
   const items = collectClipTexts();
   writeFileSync(join(dir, 'items.json'), `${JSON.stringify(items, null, 2)}\n`, 'utf8');
   const seeds = items.filter((i) => i.seed).length;
   console.log(`wrote items.json: ${items.length} texts (${seeds} seed)`);
+}
+
+/**
+ * Every speakable Look text, in deterministic order: bank words (bank
+ * order), phonics key words missing from the bank (initial order, then
+ * short-vowel order), short-vowel skeletons (`c_t` — the letter-pick
+ * prompt, one per distinct skeleton), then pattern sentences as
+ * `question + sentence` (Look sentences always carry their question, so
+ * the bare sentence is never spoken and gets no clip — unlike CEC, whose
+ * patterns have no question). No seed flag: the seed list is the CEC
+ * step-1 subset. Nothing here is a bare letter: Look letter-pick prompts
+ * are key words (phonics-initial) or skeletons (short vowels).
+ */
+export function collectLookClipTexts(): ClipText[] {
+  const texts: ClipText[] = [];
+  const seen = new Set<string>();
+  const push = (text: string, kind: ClipKind): void => {
+    if (seen.has(text)) return;
+    seen.add(text);
+    texts.push({ text, kind, seed: false });
+  };
+  for (const word of LOOK_WORD_BANK) push(word.word, 'word');
+  for (const word of [...LOOK_PHONICS_INITIAL, ...LOOK_PHONICS_SHORT_VOWELS]) {
+    push(word.word, 'word');
+  }
+  for (const word of LOOK_PHONICS_SHORT_VOWELS) {
+    push(`${word.word[0]}_${word.word.slice(2)}`, 'word');
+  }
+  for (let unit = 1; unit <= 12; unit++) {
+    for (const sentence of LOOK_PATTERN_SENTENCES[unit] ?? []) {
+      push(`${sentence.question} ${sentence.words.join(' ')}`, 'sentence');
+    }
+  }
+  return texts;
 }
 
 if (process.argv[1] !== undefined && import.meta.url === `file://${process.argv[1]}`) {
