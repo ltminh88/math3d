@@ -26,7 +26,7 @@ export interface EnglishLevelView {
 export interface EnglishLevelPanel {
   readonly panel: HTMLElement;
   readonly runRoot: HTMLElement;
-  showStage(stage: number, name: string): void;
+  showStage(stage: number, name: string, total: number): void;
   say(text: string): void;
   destroy(): void;
 }
@@ -94,7 +94,11 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
     });
     ctx.ui.dataset.zoomFactor = '1';
     const panel = kit.createPanel(ctx.ui, strings);
-    panel.showStage(ctx.stage, kit.book.stageNames[ctx.stage - 1] ?? kit.book.stageNames[0] ?? '');
+    panel.showStage(
+      ctx.stage,
+      kit.book.stageNames[ctx.stage - 1] ?? kit.book.stageNames[0] ?? '',
+      ctx.definition.stages,
+    );
     panel.say(strings.intro);
     ctx.announce(strings.intro);
     let size = { width: 1, height: 1 };

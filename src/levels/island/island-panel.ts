@@ -33,9 +33,9 @@ export class IslandPanel {
     root.append(this.guide, this.panel);
   }
 
-  /** Shows the stage line for a run ("Chặng 3/8 · Chữ I–L"). */
-  showStage(stage: number, block: string): void {
-    this.title.textContent = this.cs('stageName', { n: stage, block });
+  /** Shows the stage line for a run ("Chặng 3/{total} · Chữ I–L"). */
+  showStage(stage: number, block: string, total: number): void {
+    this.title.textContent = this.cs('stageName', { n: stage, total, block });
   }
 
   say(text: string): void {

@@ -10,7 +10,7 @@ const define = (defineFn: typeof defineStrings) =>
       title: 'Đảo Look',
       intro:
         'Đảo Look mở rồi! Ngọn hải đăng đang chờ bạn thắp sáng. Mỗi câu đúng là một tia sáng — đủ tám câu thì hải đăng sáng rực cả đảo.',
-      stageName: 'Chặng {n}/8 · {block}',
+      stageName: 'Chặng {n}/{total} · {block}',
       doneTitle: 'Ngọn hải đăng đã sáng rực!',
       doneLine: 'Bạn đã nghe, nhìn và chọn đúng các từ trong sách Look. Giỏi quá!',
       doneScore: 'Đúng {correct}/{total} câu',
@@ -26,7 +26,7 @@ const define = (defineFn: typeof defineStrings) =>
       title: 'Look Island',
       intro:
         'Look Island is open! The lighthouse is waiting for you to light it. Every right answer is a beam of light — eight answers and the lighthouse shines over the whole island.',
-      stageName: 'Stage {n}/8 · {block}',
+      stageName: 'Stage {n}/{total} · {block}',
       doneTitle: 'The lighthouse is shining bright!',
       doneLine: 'You listened, looked and picked the right words from the Look book. Well done!',
       doneScore: '{correct} of {total} right',

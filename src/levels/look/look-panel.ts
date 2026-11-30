@@ -33,9 +33,9 @@ export class LookPanel {
     root.append(this.guide, this.panel);
   }
 
-  /** Shows the stage line for a run ("Chặng 2/8 · U1–2"). */
-  showStage(stage: number, block: string): void {
-    this.title.textContent = this.cs('stageName', { n: stage, block });
+  /** Shows the stage line for a run ("Chặng 2/{total} · U1–2"). */
+  showStage(stage: number, block: string, total: number): void {
+    this.title.textContent = this.cs('stageName', { n: stage, total, block });
   }
 
   say(text: string): void {
