@@ -56,12 +56,16 @@ const addProbe = (bug: Misconception, ladder: Ladder): QuickCheckProbe => ({
   ladder,
 });
 
-/** The 8 add/sub probes, catalogue order = importance order (R181). */
+/** The 8 add/sub probes, catalogue order = importance order (R181).
+ * carry-not-added and borrow-no-decrement sit at ladder 3, not 1: at
+ * ladder 1 their values collide with forgot-carry / smaller-from-larger
+ * (bugsFor keeps the first bug on a collision), so they only diverge with
+ * two regroups. */
 export const ADD_SUB_PROBES: readonly QuickCheckProbe[] = [
   addProbe('forgot-carry', 1),
-  addProbe('carry-not-added', 1),
+  addProbe('carry-not-added', 3),
   addProbe('smaller-from-larger', 1),
-  addProbe('borrow-no-decrement', 1),
+  addProbe('borrow-no-decrement', 3),
   addProbe('zero-borrow-skip', 4),
   addProbe('zero-minus-n-zero', 4),
   addProbe('misaligned-columns', 1),

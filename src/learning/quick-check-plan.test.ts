@@ -131,22 +131,25 @@ describe('quick-check walk', () => {
   });
 
   it('ladder drops back after a wrong answer', () => {
-    const walk = createQuickCheckWalk(standardQuickCheckOrder());
-    walk.next(null); // A1 @1
-    const a2 = walk.next(true); // A2 boosted @3
-    expect(a2?.ladder).toBe(3);
-    const a2Retry = walk.next(false); // retry A2 @3
-    expect(a2Retry?.ladder).toBe(3);
-    const l1 = walk.next(true); // retry correct -> L1 (length)
-    expect(l1?.probe.family).toBe('length');
-    const a3 = walk.next(true); // L1 correct -> A3 still boosted @3
-    expect(a3?.probe.id).toBe('add-sub-bug-choice:smaller-from-larger');
-    expect(a3?.ladder).toBe(3);
-    const a3Retry = walk.next(false); // A3 wrong -> retry A3 @3
-    expect(a3Retry?.ladder).toBe(3);
-    expect(a3Retry?.retry).toBe(true);
-    const a4 = walk.next(false); // retry wrong -> move on, boost dropped
-    expect(a4?.probe.id).toBe('add-sub-bug-choice:borrow-no-decrement');
-    expect(a4?.ladder).toBe(1);
+    // A custom order of base-1 add probes, so the boost and the drop are
+    // both visible on the same ladder.
+    const order = [
+      ADD_SUB_PROBES[0] as (typeof ADD_SUB_PROBES)[number],
+      ADD_SUB_PROBES[2] as (typeof ADD_SUB_PROBES)[number],
+      LENGTH_PROBES[0] as (typeof LENGTH_PROBES)[number],
+      ADD_SUB_PROBES[6] as (typeof ADD_SUB_PROBES)[number],
+    ];
+    const walk = createQuickCheckWalk(order);
+    walk.next(null); // forgot-carry @1
+    const second = walk.next(true); // smaller-from-larger boosted @3
+    expect(second?.ladder).toBe(3);
+    const retry = walk.next(false); // wrong -> retry @3
+    expect(retry?.ladder).toBe(3);
+    expect(retry?.retry).toBe(true);
+    const length = walk.next(false); // retry wrong -> move on, boost dropped
+    expect(length?.probe.family).toBe('length');
+    const last = walk.next(true); // misaligned back at its base @1
+    expect(last?.probe.id).toBe('add-sub-bug-choice:misaligned-columns');
+    expect(last?.ladder).toBe(1);
   });
 });
