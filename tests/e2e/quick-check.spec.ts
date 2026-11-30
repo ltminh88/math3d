@@ -63,6 +63,9 @@ async function openQuickCheck(page: Page, touch: boolean): Promise<void> {
   if (touch) await button.tap();
   else await button.click();
   await expect(page.locator('#dialog-content')).toContainText('Kiểm tra nhanh');
+  // The run mounts the test hook after the dialog title renders; wait for it
+  // (and its first plan) before solving, or the first read races the mount.
+  await page.waitForFunction(() => window.__quickCheck?.steps?.() != null);
 }
 
 const blur = (page: Page) =>
