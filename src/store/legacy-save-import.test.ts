@@ -119,14 +119,14 @@ describe('importLegacySave', () => {
     const store = await openGameStore({ dbName: name });
     expect(await importLegacySave(store, live, AT)).toBe('imported');
     const snap = store.getSnapshot();
-    expect(snap.wallet).toEqual({ xp: 110, coins: 40 });
+    expect(snap.wallet).toEqual({ xp: 110, coins: 40, eCoins: 0 });
     expect(snap.profile.avatarId).toBe('girl');
     expect(snap.levelProgress.bridge).toMatchObject({ progress: 6, completedAt: AT });
     expect(snap.factStats['mul:2x8']).toMatchObject({ attempts: 3, correct: 2, box: 2 });
     store.close();
     const again = await openGameStore({ dbName: name });
     expect(await importLegacySave(again, live)).toBe('already-imported');
-    expect(again.getSnapshot().wallet).toEqual({ xp: 110, coins: 40 });
+    expect(again.getSnapshot().wallet).toEqual({ xp: 110, coins: 40, eCoins: 0 });
     again.close();
   });
 

@@ -77,7 +77,7 @@ describe('game store', () => {
       lastSeenSession: 2,
     });
     expect(snap.levelProgress.bridge).toMatchObject({ stars: 2, bestScore: 95 });
-    expect(snap.wallet).toEqual({ coins: 20, xp: 40 });
+    expect(snap.wallet).toEqual({ coins: 20, eCoins: 0, xp: 40 });
     expect(snap.sessionCount).toBe(2);
     expect(store.nextSessionNo()).toBe(3);
     expect(events.map((d) => d.batchId)).toEqual(['b1', 'b2']);

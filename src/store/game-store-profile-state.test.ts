@@ -77,14 +77,14 @@ describe.each(backends)('profile state on %s', (_label, open) => {
     const snap = store.getSnapshot();
     expect(snap.profile.id).not.toBe(oldId);
     expect(snap.profile.avatarId).toBe('girl');
-    expect(snap.wallet).toEqual({ coins: 40, xp: 110 });
+    expect(snap.wallet).toEqual({ coins: 40, eCoins: 0, xp: 110 });
     expect(snap.gameMeta).toEqual({ table: 4, combo: 5, started: true });
     expect(snap.levelProgress.bridge).toMatchObject({ progress: 6, completedAt: 5, stars: 1 });
     expect(snap.factStats['mul:2x8']).toMatchObject({ attempts: 3, correct: 2, box: 2 });
     expect(snap.sessionCount).toBe(0);
 
     expect(await store.replaceProgress(emptyProgressRecords())).toBe('replaced');
-    expect(store.getSnapshot().wallet).toEqual({ coins: 0, xp: 0 });
+    expect(store.getSnapshot().wallet).toEqual({ coins: 0, eCoins: 0, xp: 0 });
     expect(store.getSnapshot().factStats).toEqual({});
     store.close();
   });
