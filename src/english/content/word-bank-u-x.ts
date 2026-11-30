@@ -11,6 +11,7 @@ export const WORD_BANK_U_X: readonly EnglishWord[] = [
   { word: 'vampire', gloss: 'ma cà rồng', picture: '🧛' },
   { word: 'van', gloss: 'xe tải nhỏ', picture: '🚐' },
   { word: 'vase', gloss: 'lọ hoa', picture: '🏺' },
+  { word: 'vet', gloss: 'bác sĩ thú y', picture: '🩺' },
   { word: 'violin', gloss: 'đàn vi-ô-lông', picture: '🎻' },
   { word: 'volcano', gloss: 'núi lửa', picture: '🌋' },
   { word: 'watch', gloss: 'đồng hồ đeo tay', picture: '⌚' },

@@ -3,13 +3,17 @@
 // maps). Each sentence is 3–4 words — one tile per word in the order-words
 // widget, so ≤ 4 tiles — with all-distinct words, so its one correct order is
 // unique; the last word is a bank word (or its plural), so the gloss line
-// after the item is never empty. The content words (animal/food) all start
+// after the item is never empty. The content words (mostly animal/food — V is
+// vet/vans: a vet is a person, vans a vehicle, both starting with v) all start
 // with the sentence's letter; `The`/`likes` and `I`/`like` are the only
 // function words. The spec's example template "{Name} the {animal} likes
 // {food}" is 5 words — trimmed here to the 4-word "The {animal} likes
 // {food}", because the widget shows one tile per word and there is no
 // chunking mechanism; J and X have no animal+food pair in the bank, so they
-// use "I like {food}". Never a book sentence, chant or exercise line.
+// use "I like {food}". V was "The vampire likes violins" — changed per
+// reviewer R212 (vampire is not child-friendly for 7-year-olds); vet is a
+// bank word, vans is the plural of bank word van. Never a book sentence,
+// chant or exercise line.
 
 /** Letter (a–z) → its own alliterative sentence, as word tiles in order. */
 export const CEC_LETTER_SENTENCES: Readonly<Record<string, readonly string[]>> = {
@@ -34,7 +38,7 @@ export const CEC_LETTER_SENTENCES: Readonly<Record<string, readonly string[]>> =
   s: ['The', 'snake', 'likes', 'sun'],
   t: ['The', 'tiger', 'likes', 'trees'],
   u: ['The', 'unicorn', 'likes', 'umbrellas'],
-  v: ['The', 'vampire', 'likes', 'violins'],
+  v: ['The', 'vet', 'likes', 'vans'],
   w: ['The', 'whale', 'likes', 'water'],
   x: ['I', 'like', 'xylophones'],
   y: ['The', 'yeti', 'likes', 'yogurt'],

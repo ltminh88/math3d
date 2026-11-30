@@ -1,7 +1,7 @@
-// Phase 1B content tests: the 44 CEC key words + 6 sentence-support words,
-// the 26 own letter sentences and the 12 own review sentences. The unit
-// checks (unit words, ≥ 2 kinds, skill ids) belong to the units step, when
-// units 9–49 exist.
+// Phase 1B content tests: the 44 CEC key words + 6 sentence-support words
+// + vet (R212: the V letter sentence), the 26 own letter sentences and the
+// 12 own review sentences. The unit checks (unit words, ≥ 2 kinds, skill ids)
+// belong to the units step, when units 9–49 exist.
 import { describe, expect, it } from 'vitest';
 import { CEC_LETTER_SENTENCES } from './cec-letter-sentences';
 import { CEC_REVIEW_SENTENCES } from './cec-review-sentences';
@@ -12,7 +12,8 @@ const byName = new Map(ENGLISH_WORD_BANK.map((w) => [w.word, w]));
 const singular = (word: string): string => (word.endsWith('s') ? word.slice(0, -1) : word);
 const resolvesToBank = (word: string): boolean => byName.has(word) || byName.has(singular(word));
 
-/** The 44 key words (researcher-02 §A1) + 6 the review sentences need. */
+/** The 44 key words (researcher-02 §A1) + 6 the review sentences need + vet
+ * (R212: the V letter sentence, "The vet likes vans"). */
 const NEW_WORDS_1B: readonly string[] = [
   'alligator',
   'bear',
@@ -59,19 +60,21 @@ const NEW_WORDS_1B: readonly string[] = [
   'zombie',
   'zip',
   // Sentence support: the o-clock template needs two/four (six/ten were in
-  // the bank); the I'm template needs four emotion words.
+  // the bank); the I'm template needs four emotion words. R212: vet is the
+  // V letter sentence's first word ("The vet likes vans").
   'two',
   'four',
   'happy',
   'sad',
   'tired',
   'hungry',
+  'vet',
 ];
 
 describe('1B word bank', () => {
-  it('holds the 44 key words plus the 6 the review sentences need', () => {
-    // 158 words before 1B + 50 new ones; later phases may add more.
-    expect(ENGLISH_WORD_BANK.length).toBeGreaterThanOrEqual(208);
+  it('holds the 44 key words plus the 7 the sentences need', () => {
+    // 158 words before 1B + 51 new ones; later phases may add more.
+    expect(ENGLISH_WORD_BANK.length).toBeGreaterThanOrEqual(209);
     for (const word of NEW_WORDS_1B) {
       const bank = byName.get(word);
       expect(bank, word).toBeDefined();
