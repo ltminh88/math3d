@@ -72,4 +72,8 @@ Frozen after phase 1: `src/practice/item-form-picker.ts`.
 4. 12 phases (aim was 8–11): geometry needs two scene PRs to stay ≤ 1.5d each. Merge 10+11 into one 2.75d PR instead? Default: keep 12.
 
 ## Validation Log
+### Session 2026-11-30 (author)
+- Q: Relax the content rule for kg↔g, l↔ml and extra time units? Options both / mass-volume only / keep old → **A: relax both** (M7 + M8 confirmed): kg↔g and l↔ml with whole numbers ≤ 1 000, no decimals; time adds ngày↔giờ, tuần↔ngày, năm↔tháng. Phases 4 and 6 update docs/code-standards.md content rules in the same PR.
+- Staffing: whole plan = muse-min, non-stop (stack phases per rule 11); muse-88 does the English expansion plan.
+- Open questions 1–4: reviewer defaults kept (keep meas-ruler-read in B7; keep phase 11; coverage table in file + PR; do not merge phases 10/11).
 (empty — author answers go here)
