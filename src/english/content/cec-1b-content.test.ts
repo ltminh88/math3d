@@ -10,8 +10,7 @@ import { ENGLISH_WORD_BANK } from './word-bank';
 
 const byName = new Map(ENGLISH_WORD_BANK.map((w) => [w.word, w]));
 const singular = (word: string): string => (word.endsWith('s') ? word.slice(0, -1) : word);
-const resolvesToBank = (word: string): boolean =>
-  byName.has(word) || byName.has(singular(word));
+const resolvesToBank = (word: string): boolean => byName.has(word) || byName.has(singular(word));
 
 /** The 44 key words (researcher-02 §A1) + 6 the review sentences need. */
 const NEW_WORDS_1B: readonly string[] = [
@@ -85,7 +84,10 @@ describe('1B word bank', () => {
     for (const word of NEW_WORDS_1B) {
       const picture = byName.get(word)?.picture;
       const users = ENGLISH_WORD_BANK.filter((w) => w.picture === picture);
-      expect(users.map((w) => w.word), word).toEqual([word]);
+      expect(
+        users.map((w) => w.word),
+        word,
+      ).toEqual([word]);
     }
   });
 
@@ -113,7 +115,10 @@ describe('letter sentences', () => {
       expect(new Set(sentence).size, letter).toBe(sentence.length);
       const last = sentence[sentence.length - 1] as string;
       expect(resolvesToBank(last), `${letter}: last word ${last}`).toBe(true);
-      expect(sentence.some((w) => resolvesToBank(w)), letter).toBe(true);
+      expect(
+        sentence.some((w) => resolvesToBank(w)),
+        letter,
+      ).toBe(true);
     }
   });
 
