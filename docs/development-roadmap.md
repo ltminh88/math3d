@@ -1,0 +1,55 @@
+# Development roadmap
+
+Status snapshot 2026-11-30. The math batches are tracked in
+`docs/project-changelog.md`; this file tracks the English work (island + two modes),
+which is the open tail of the repo. Nothing here starts without a reviewer TASK or a
+direct order from the author.
+
+## English Island (parent plan)
+
+Plan: `plans/261126-0700-english-island/`.
+
+| Phase | What | Status |
+|---|---|---|
+| 0 | Shared contracts (pack contract, skill entries) | done (#80) |
+| 1A | Island region, level shell, gate, map | done (#82) |
+| 1B | Exercise engine + tap-only UI | done (#81) |
+| 2A | Own CEC content, stages 1–8 | done (#85) |
+| 2C | Audio clips (Kokoro `af_heart`, 232 clips) | done (#90 seed, #91 all) |
+| 3B | Speech + pack client | done (#84) |
+| 6 | English in daily practice (max 2 items/run) | done (#94) |
+| 4 | Book pack function + deploy | pending — reviewer |
+| 5 | Parity + docs | docs done (this PR); parity pending — reviewer |
+
+## Two English modes + Look island
+
+Plan: `plans/261126-2130-english-two-modes-look-island/`.
+
+| Phase | What | Status |
+|---|---|---|
+| 1 | Engine per-book split (`EnglishBook` descriptor) | done (#97) |
+| 2 | Mode select + English home | done (#105) |
+| 3 | Look island region + level shell; "Sắp ra mắt" gate | done (#110, #111) |
+| 4 | Look's own content, skills, stickers | done (#114) |
+| 5 | Look audio clips (`--book look`) | done (#120) |
+| R180 | Daily speaker looks in both audio maps | done (#121) |
+| 6 | Per-book pack function | pending — reviewer |
+| 7 | Parity + docs | docs done (this PR); parity pending — reviewer |
+
+## What "pending — reviewer" means
+
+- **Pack function (parent Phase 4)**: the server function `api/english-pack.mjs`
+  does not exist in the repo yet. The client and the contract are shipped; the
+  function, the pack build tooling (`build-pack.mjs`, `check-overlap.mjs`,
+  `emit-pack-function.mjs`) and the deploy step are the reviewer's work. No deploy
+  today ships a pack and no deploy step is needed for one.
+- **Per-book pack (two-modes Phase 6)**: the same function serving both books
+  (`book` whitelist, per-book pack build and overlap check). Also the reviewer's.
+- **Parity**: baselines are re-shot by the reviewer after the `parity-change` PRs
+  (#105, #110, #111); Muses never touch baselines.
+
+## Possible follow-ups (not planned)
+
+From the two-modes Phase 7 spec: a Look card in the mode-1 English home; per-child
+profiles. Both are out of scope for the current plans — they need an author decision
+first.

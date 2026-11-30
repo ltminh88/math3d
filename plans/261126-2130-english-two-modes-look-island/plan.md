@@ -23,9 +23,9 @@ vitest, build, golden `--check`, Playwright on 4 projects, `tap()` only, targets
 | 2 | [Mode select + English home](phase-02-mode-select-english-home.md) | muse-88 | — (parallel with 1) | 1.5d | done (#105) |
 | 3 | [Look island region + level shell](phase-03-look-island-region-level-shell.md) | muse-88 | 2 (lane order); wiring needs 1 | 1.5d | done (#110, #111) |
 | 4 | [Look own content, skills, stickers](phase-04-look-own-content-skills-stickers.md) | muse-min | 1; e2e needs 3; parent 6 | 1.5d | done (#114) |
-| 5 | [Look audio clips](phase-05-look-audio-clips.md) | muse-88 | 4, parent 2C | 0.5d | pending |
+| 5 | [Look audio clips](phase-05-look-audio-clips.md) | muse-88 | 4, parent 2C | 0.5d | done (#120; R180 daily-speaker follow-up #121) |
 | 6 | [Per-book pack function](phase-06-per-book-pack-function.md) | reviewer | 1, parent 4 | 0.75d | pending |
-| 7 | [Parity + docs](phase-07-parity-and-docs.md) | reviewer | 2, 3 (docs after 4–6) | 0.25d | pending |
+| 7 | [Parity + docs](phase-07-parity-and-docs.md) | reviewer | 2, 3 (docs after 4–6) | 0.25d | docs done (Phase 7 docs PR, 2026-11-30); parity pending (reviewer) |
 
 Lane muse-min: parent 2A → **1** → parent 6 (now book-aware) → **4**.
 Lane muse-88: parent 2C → **2** → **3** → **5** (quota tight until 27/11 20:37; 3 may move to
