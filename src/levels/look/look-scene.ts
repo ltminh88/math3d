@@ -28,7 +28,7 @@ const lookModule = createEnglishLevelScene<LookSceneStrings>({
     const cs = lookStrings(defineStrings);
     return {
       cs,
-      intro: cs('intro'),
+      intro: (rounds) => cs('intro', { count: rounds }),
       zoomIn: cs('zoomIn'),
       zoomOut: cs('zoomOut'),
       stageLine: (n, m, stars) => cs('stageLine', { n, m, stars }),

@@ -9,7 +9,7 @@ const define = (defineFn: typeof defineStrings) =>
     vi: {
       title: 'Đảo Tiếng Anh',
       intro:
-        'Đảo mở rồi! Mỗi câu đúng là một bước chân trên đảo. Đủ tám câu thì bạn đi hết một vòng đảo.',
+        'Đảo mở rồi! Mỗi câu đúng là một bước chân trên đảo. Đủ {count} câu thì bạn đi hết một vòng đảo.',
       stageName: 'Chặng {n}/{total} · Chữ {block}',
       doneTitle: 'Bạn đã đi hết một vòng đảo!',
       doneLine: 'Bạn đã nghe, nhìn và chọn đúng các từ tiếng Anh. Giỏi quá!',
@@ -25,7 +25,7 @@ const define = (defineFn: typeof defineStrings) =>
     en: {
       title: 'English Island',
       intro:
-        'The island is open! Every right answer is a step on the island. Eight answers and you walk all the way around.',
+        'The island is open! Every right answer is a step on the island. {count} answers and you walk all the way around.',
       stageName: 'Stage {n}/{total} · Letters {block}',
       doneTitle: 'You walked all the way around the island!',
       doneLine: 'You listened, looked and picked the right English words. Well done!',

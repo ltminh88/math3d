@@ -31,9 +31,11 @@ export interface EnglishLevelPanel {
   destroy(): void;
 }
 
-/** The strings the shared scene itself reads (intro, zoom labels, stage line). */
+/** The strings the shared scene itself reads (intro, zoom labels, stage line).
+ * `intro` takes the run's round count: stages 1–8 have 8 rounds, appended
+ * stages 10, so the "Đủ … câu" line must say the true count (R207). */
 export interface EnglishLevelStrings {
-  readonly intro: string;
+  readonly intro: (rounds: number) => string;
   readonly zoomIn: string;
   readonly zoomOut: string;
   stageLine(stage: number, stages: number, stars: number): string;
@@ -99,8 +101,8 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
       kit.book.stageNames[ctx.stage - 1] ?? kit.book.stageNames[0] ?? '',
       ctx.definition.stages,
     );
-    panel.say(strings.intro);
-    ctx.announce(strings.intro);
+    panel.say(strings.intro(kit.book.roundsFor(ctx.stage)));
+    ctx.announce(strings.intro(kit.book.roundsFor(ctx.stage)));
     let size = { width: 1, height: 1 };
 
     const frame = (): void => {
