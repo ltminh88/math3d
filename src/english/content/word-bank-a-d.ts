@@ -1,6 +1,7 @@
 // Word bank, block A–D (Phase 2A, self-written): simple Pre-A1 words with a
 // short Vietnamese gloss and an emoji picture. Every word has a picture.
 import type { EnglishWord } from '../english-types';
+import { SVG_BEAR } from './svg-pictures';
 
 export const WORD_BANK_A_D: readonly EnglishWord[] = [
   { word: 'alligator', gloss: 'con cá sấu', picture: '🐊' },
@@ -14,7 +15,7 @@ export const WORD_BANK_A_D: readonly EnglishWord[] = [
   { word: 'ball', gloss: 'quả bóng', picture: '⚽' },
   { word: 'banana', gloss: 'quả chuối', picture: '🍌' },
   { word: 'bat', gloss: 'con dơi', picture: '🦇' },
-  { word: 'bear', gloss: 'con gấu', picture: '🐻' },
+  { word: 'bear', gloss: 'con gấu', picture: SVG_BEAR },
   { word: 'bed', gloss: 'cái giường', picture: '🛏️' },
   { word: 'bike', gloss: 'xe đạp', picture: '🚲' },
   { word: 'bird', gloss: 'con chim', picture: '🐦' },

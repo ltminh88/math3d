@@ -1,7 +1,7 @@
 // Word bank, block M–P (Phase 2A, self-written): simple Pre-A1 words with a
 // short Vietnamese gloss and an emoji picture. Every word has a picture.
 import type { EnglishWord } from '../english-types';
-import { SVG_OSTRICH, SVG_PRINCESS } from './svg-pictures';
+import { SVG_ORANGE, SVG_OSTRICH, SVG_PEAR, SVG_PRINCESS } from './svg-pictures';
 
 export const WORD_BANK_M_P: readonly EnglishWord[] = [
   { word: 'milk', gloss: 'sữa', picture: '🥛' },
@@ -20,12 +20,12 @@ export const WORD_BANK_M_P: readonly EnglishWord[] = [
   { word: 'nut', gloss: 'hạt', picture: '🥜' },
   { word: 'octopus', gloss: 'con bạch tuộc', picture: '🐙' },
   { word: 'onion', gloss: 'củ hành', picture: '🧅' },
-  { word: 'orange', gloss: 'quả cam', picture: '🍊' },
+  { word: 'orange', gloss: 'quả cam', picture: SVG_ORANGE },
   { word: 'ostrich', gloss: 'con đà điểu', picture: SVG_OSTRICH },
   { word: 'owl', gloss: 'con cú', picture: '🦉' },
   { word: 'panda', gloss: 'gấu trúc', picture: '🐼' },
   { word: 'pants', gloss: 'quần dài', picture: '👖' },
-  { word: 'pear', gloss: 'quả lê', picture: '🍐' },
+  { word: 'pear', gloss: 'quả lê', picture: SVG_PEAR },
   { word: 'parrot', gloss: 'con vẹt', picture: '🦜' },
   { word: 'pen', gloss: 'bút mực', picture: '🖊️' },
   { word: 'pencil', gloss: 'bút chì', picture: '✏️' },

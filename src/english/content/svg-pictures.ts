@@ -115,6 +115,34 @@ export const SVG_ZIP = svg(
     `%3Crect x='30' y='38' width='4' height='8' rx='2' fill='%236b7280'/%3E`,
 );
 
+/** An orange: a round fruit with a green leaf and a stem (word `orange`). */
+export const SVG_ORANGE = svg(
+  `%3Ccircle cx='32' cy='38' r='20' fill='%23f97316'/%3E` +
+    `%3Ccircle cx='25' cy='31' r='4' fill='%23fb923c'/%3E` +
+    `%3Cline x1='32' y1='18' x2='32' y2='10' stroke='%2378350f' stroke-width='3' stroke-linecap='round'/%3E` +
+    `%3Cpath d='M34 16 Q46 4 54 12 Q46 22 34 16 Z' fill='%2322c55e'/%3E`,
+);
+
+/** A bear face: brown ears, a round face and a pale snout (word `bear`). */
+export const SVG_BEAR = svg(
+  `%3Ccircle cx='18' cy='18' r='7' fill='%2378350f'/%3E` +
+    `%3Ccircle cx='46' cy='18' r='7' fill='%2378350f'/%3E` +
+    `%3Ccircle cx='18' cy='18' r='3.5' fill='%23d97706'/%3E` +
+    `%3Ccircle cx='46' cy='18' r='3.5' fill='%23d97706'/%3E` +
+    `%3Ccircle cx='32' cy='34' r='18' fill='%23b45309'/%3E` +
+    `%3Cellipse cx='32' cy='40' rx='9' ry='6' fill='%23fde68a'/%3E` +
+    `%3Ccircle cx='25' cy='30' r='2' fill='%23111111'/%3E` +
+    `%3Ccircle cx='39' cy='30' r='2' fill='%23111111'/%3E` +
+    `%3Cellipse cx='32' cy='37' rx='3.5' ry='2.5' fill='%231f2937'/%3E`,
+);
+
+/** A pear: a green teardrop body with a stem and a leaf (word `pear`). */
+export const SVG_PEAR = svg(
+  `%3Cpath d='M32 14 C40 22 48 30 48 42 A16 14 0 0 1 16 42 C16 30 24 22 32 14 Z' fill='%2384cc16'/%3E` +
+    `%3Cline x1='32' y1='14' x2='32' y2='8' stroke='%2378350f' stroke-width='3' stroke-linecap='round'/%3E` +
+    `%3Cpath d='M34 12 Q46 2 54 10 Q46 20 34 12 Z' fill='%2322c55e'/%3E`,
+);
+
 /** Word → self-drawn SVG picture, for words with no good emoji. */
 export const SVG_PICTURES: Readonly<Record<string, string>> = {
   quilt: SVG_QUILT,
@@ -129,4 +157,7 @@ export const SVG_PICTURES: Readonly<Record<string, string>> = {
   quack: SVG_QUACK,
   rag: SVG_RAG,
   zip: SVG_ZIP,
+  orange: SVG_ORANGE,
+  bear: SVG_BEAR,
+  pear: SVG_PEAR,
 };
