@@ -165,9 +165,7 @@ async function frameDecor(page: Page): Promise<void> {
   await page.waitForTimeout(1500);
 }
 
-test('the 13 new outfits buy, wear and show in the scene; the crown swaps', async ({
-  page,
-}) => {
+test('the 13 new outfits buy, wear and show in the scene; the crown swaps', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   // 13 outfits cost 6 150 coins in total.
