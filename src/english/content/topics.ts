@@ -1,4 +1,4 @@
-// The 12 topic sets (Phase 2A, self-written): each topic lists bank words by
+// The 16 topic sets (Phase 2A, self-written; 1B-units adds the 4 review
 // name. The schema test checks every name exists in the word bank; the
 // generator only draws topic items from the topic's own words.
 import type { EnglishTopic } from '../english-types';
@@ -74,7 +74,7 @@ export const ENGLISH_TOPIC_WORDS: Readonly<Record<EnglishTopic, readonly string[
     'rice',
     'yogurt',
   ],
-  body: ['arm', 'ear', 'eye', 'foot', 'hand', 'leg', 'mouth', 'nose'],
+  body: ['arm', 'ear', 'eye', 'face', 'foot', 'hair', 'hand', 'leg', 'mouth', 'nose'],
   school: ['bag', 'book', 'crayon', 'pen', 'pencil', 'ruler', 'school', 'teacher'],
   toys: ['ball', 'blocks', 'doll', 'kite', 'robot', 'teddy', 'train', 'yo-yo'],
   clothes: ['cap', 'dress', 'hat', 'jacket', 'pants', 'shirt', 'shoe', 'sock'],
@@ -94,4 +94,24 @@ export const ENGLISH_TOPIC_WORDS: Readonly<Record<EnglishTopic, readonly string[
     'write',
   ],
   transport: ['bike', 'boat', 'bus', 'car', 'plane', 'ship', 'train', 'van'],
+  // 1B-units: the 4 review topics the vocab reviews drill (VR1 numbers,
+  // VR3 fruit, VR5 emotions, VR6 nature). Numbers are 1–12 (the book's VR1);
+  // `zero` stays outside the topic — it is a bank word, not a VR1 number.
+  numbers: [
+    'one',
+    'two',
+    'three',
+    'four',
+    'five',
+    'six',
+    'seven',
+    'eight',
+    'nine',
+    'ten',
+    'eleven',
+    'twelve',
+  ],
+  emotions: ['happy', 'sad', 'tired', 'hungry'],
+  fruit: ['apple', 'banana', 'orange', 'lemon', 'pear', 'grapes'],
+  nature: ['sun', 'moon', 'star', 'rain', 'snow', 'tree', 'flower', 'leaf'],
 };

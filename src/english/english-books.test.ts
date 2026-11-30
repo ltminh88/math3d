@@ -8,22 +8,75 @@ import type { EnglishWord } from './english-types';
 import { LOOK_SKILL_IDS } from './look-skill-ids';
 
 describe('ENGLISH_BOOKS.cec', () => {
-  it('mirrors today constants: 8 stages, 8 rounds, 45 skills, pack key current', () => {
+  it('mirrors today constants: 49 stages, 8 rounds (10 for appended stages), 49 skills, pack key current', () => {
     const cec = ENGLISH_BOOKS.cec;
     expect(cec.id).toBe('cec');
     expect(cec.levelId).toBe('island');
-    expect(cec.stages).toBe(8);
+    expect(cec.stages).toBe(49);
     expect(cec.rounds).toBe(8);
     expect(cec.skillIds).toBe(ENGLISH_SKILL_IDS);
-    expect(cec.skillIds).toHaveLength(45);
+    expect(cec.skillIds).toHaveLength(49);
     expect(cec.packKey).toBe('current');
     expect(cec.spelling).toBe('en-US');
-    expect(cec.stageNames).toEqual(['A–D', 'E–H', 'I–L', 'M–P', 'Q–T', 'U–X', 'Y–Z', 'A–Z']);
+    expect(cec.stageNames).toEqual([
+      'A–D',
+      'E–H',
+      'I–L',
+      'M–P',
+      'Q–T',
+      'U–X',
+      'Y–Z',
+      'A–Z',
+      'A–D nhận biết',
+      'A',
+      'B',
+      'C',
+      'D',
+      'E–H nhận biết',
+      'Ôn tập 1',
+      'E',
+      'F',
+      'G',
+      'H',
+      'I–L nhận biết',
+      'Ôn tập 2',
+      'I',
+      'J',
+      'K',
+      'L',
+      'M–P nhận biết',
+      'Ôn tập 3',
+      'M',
+      'N',
+      'O',
+      'P',
+      'Q–T nhận biết',
+      'Ôn tập 4',
+      'Q',
+      'R',
+      'S',
+      'T',
+      'U–X nhận biết',
+      'Ôn tập 5',
+      'U',
+      'V',
+      'W',
+      'X',
+      'W–Z nhận biết',
+      'Ôn tập 6',
+      'Y',
+      'Z',
+      'A–Z · Xếp chữ 1',
+      'A–Z · Xếp chữ 2',
+    ]);
     expect(cec.unitForStage(1)).toBe(unitForStage(1));
     expect(cec.unitForStage(8).skillIds).toBe(ENGLISH_SKILL_IDS);
-    // roundsFor reads the unit's override (absent today → the book's 8).
+    // roundsFor reads the unit's override (absent for stages 1–8 → the
+    // book's 8; appended stages override to 10).
     expect(cec.roundsFor(1)).toBe(8);
     expect(cec.roundsFor(8)).toBe(8);
+    expect(cec.roundsFor(9)).toBe(10);
+    expect(cec.roundsFor(49)).toBe(10);
     expect(cec.stages).toBe(cec.stageNames.length);
   });
 });

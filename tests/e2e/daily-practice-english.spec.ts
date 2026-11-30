@@ -1,7 +1,7 @@
 // Daily practice, English Island Phase 6: seeded English stats + the island
 // unlocked mix at most 2 English items into "Luyện tập hôm nay", answerable
 // by tap; a locked island mixes none. The sticker book shows the English page
-// (0/41 — R204: the four new-kind skills have no sticker yet) from the stats alone.
+// (0/45 — R204: the four new-kind skills have no sticker yet) from the stats alone.
 import { type Page, type TestInfo, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
 
@@ -145,6 +145,6 @@ test('sticker book shows the English page', async ({ page }, testInfo) => {
   await expect(tab).toBeVisible();
   if (tap) await tab.tap();
   else await tab.click();
-  // R204: the English page counts only the 41 playable skills.
-  await expect(page.locator('.sticker-count')).toContainText('0/41');
+  // R204: the English page counts only the 45 playable skills.
+  await expect(page.locator('.sticker-count')).toContainText('0/45');
 });

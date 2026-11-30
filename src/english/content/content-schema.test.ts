@@ -1,6 +1,6 @@
 // Content schema test (Phase 2A): the gate for references and item shape.
 // - every referenced id exists (topic words in the bank, unit skills in the
-//   45-skill catalog, stages 1–8 exactly once);
+//   49-skill catalog, stages 1–49 exactly once);
 // - every skill in every unit can generate ≥ 4 distinct own items;
 // - order-words sentences have one correct order (3–6 distinct words);
 // - fill-pattern: 1 blank, 2–4 options (≥ 4 distinct blank words per pattern);
@@ -101,8 +101,8 @@ describe('patterns', () => {
 });
 
 describe('units', () => {
-  it('cover stages 1–8 exactly once, with valid skill ids', () => {
-    expect(ENGLISH_UNITS.map((u) => u.stage)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  it('cover stages 1–49 exactly once, with valid skill ids', () => {
+    expect(ENGLISH_UNITS.map((u) => u.stage)).toEqual(Array.from({ length: 49 }, (_, i) => i + 1));
     for (const unit of ENGLISH_UNITS) {
       expect(unit.skillIds.length).toBeGreaterThan(0);
       for (const skillId of unit.skillIds) {
@@ -112,19 +112,19 @@ describe('units', () => {
     }
   });
 
-  it('cover every one of the 45 skills in at least one stage', () => {
+  it('cover every one of the 49 skills in at least one stage', () => {
     const covered = new Set(ENGLISH_UNITS.flatMap((u) => u.skillIds));
     for (const skillId of ENGLISH_SKILL_IDS) {
       expect(covered.has(skillId), `${skillId} is in no unit`).toBe(true);
     }
   });
 
-  it('unitForStage returns the stage unit and throws outside 1–8', () => {
-    for (const stage of [1, 2, 3, 4, 5, 6, 7, 8]) {
+  it('unitForStage returns the stage unit and throws outside 1–49', () => {
+    for (const stage of Array.from({ length: 49 }, (_, i) => i + 1)) {
       expect(unitForStage(stage).stage).toBe(stage);
     }
     expect(() => unitForStage(0)).toThrow('no unit for stage 0');
-    expect(() => unitForStage(9)).toThrow('no unit for stage 9');
+    expect(() => unitForStage(50)).toThrow('no unit for stage 50');
   });
 
   it('every word skill pool in every unit has ≥ 4 words', () => {

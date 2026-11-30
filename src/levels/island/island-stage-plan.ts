@@ -3,11 +3,11 @@
 // names live in the book only (english-books.ts derives them from the unit
 // table); the run itself is Phase 1B's engine behind `startEnglishRun`.
 
-/** Stages inside the island (8, as in the plan). Handed to 1B for the append. */
-export const ISLAND_STAGES = 8;
+/** Stages inside the island (49: the 8 letter-block stages + the 41 CEC units). */
+export const ISLAND_STAGES = 49;
 
-/** First stage of each block (today one block: the 8 stages). Handed to 1B/2B. */
-export const ISLAND_BLOCK_STARTS: readonly number[] = [1];
+/** First stage of each block (the 8-stage legacy block, then the 7 CEC blocks). */
+export const ISLAND_BLOCK_STARTS: readonly number[] = [1, 9, 16, 22, 28, 34, 40, 46];
 
 /** Stages that keep the old 1-star gate (Phase 0: 1–8). */
 export const ISLAND_LEGACY_STAGES = 8;
