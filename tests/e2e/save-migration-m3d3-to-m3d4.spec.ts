@@ -71,8 +71,12 @@ test('importing a shipped M3D3 code migrates every level to stage 1 done', async
   // only the learned fact 3×7, so the set has that one question (no top-up under 10).
   await page.locator('#open-daily').click();
   await expect(page.locator('#dialog-content')).toContainText('Luyện tập hôm nay · Câu 1/1');
-  // The fact renders as 3 × 7 or 7 × 3 (multiplication commutes; the set shuffles it).
-  await expect(page.locator('#dialog-content')).toContainText(/[37] × [37] = \?/);
+  // The fact renders as 3 × 7 or 7 × 3 (multiplication commutes; the set shuffles it) —
+  // in whichever of the six R188 forms the draw picks: direct, div-link,
+  // find-factor, count-on (orientation 7,3 only: "7, 14, ?") or groups.
+  await expect(page.locator('#dialog-content')).toContainText(
+    /[37] × [37] = \?|21 : [37] = \?|\? × [37] = 21|[37] × \? = 21|7, 14, \?|Có [37] nhóm, mỗi nhóm [37]|Có 21 .*chia đều vào [37] nhóm/,
+  );
   await waitDialogSettled(page);
   await page.locator('#close-dialog').click();
 });

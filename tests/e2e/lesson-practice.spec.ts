@@ -91,7 +91,8 @@ async function solveQuizItem(page: Page, touch: boolean): Promise<void> {
       if (m) {
         const terms = (m[1] ?? '').split(',').map((s) => Number(s.trim()));
         const last = terms[terms.length - 1] ?? 0;
-        const step = (terms[1] ?? 0) - (terms[0] ?? 0);
+        // One shown term (count-on with b = 2): the step is the term itself.
+        const step = terms.length > 1 ? (terms[1] ?? 0) - (terms[0] ?? 0) : (terms[0] ?? 0);
         return last + step;
       }
       throw new Error(`cannot parse equation: ${eq}`);
