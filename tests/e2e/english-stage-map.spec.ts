@@ -1,0 +1,185 @@
+// English two-modes Phase 2A: stage map UI grouping — the home groups the 8 CEC
+// stages into one "Bảng chữ cái" block (expand/collapse, current block open and
+// scrolled into view) and the map overlay groups the replay list the same way.
+// Progress is seeded through the test hook on the real 8-stage content (no fake
+// content); 1B/2B extend this spec with the real 49/52 counts in their append PRs.
+import { type Page, test } from '@playwright/test';
+import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
+
+test.use({ locale: 'vi-VN' });
+test.describe.configure({ timeout: SLOW_TEST_MS });
+
+async function openWelcome(page: Page): Promise<void> {
+  await page.goto('/');
+  await waitForStoreBoot(page);
+  await page.waitForFunction(() => '__game' in window);
+  await expect(page.locator('#welcome')).toBeVisible();
+}
+
+async function tapOrClick(locator: ReturnType<Page['locator']>, tap: boolean): Promise<void> {
+  if (tap) await locator.tap();
+  else await locator.click();
+}
+
+/** Chooses English on the welcome and waits for the home. */
+async function chooseEnglish(page: Page, tap: boolean): Promise<void> {
+  await tapOrClick(page.locator('#play-english'), tap);
+  await expect(page.locator('#english-home')).toBeVisible();
+  await expect(page.locator('#welcome')).toBeHidden();
+}
+
+async function startPlaying(page: Page): Promise<void> {
+  await page.goto('/');
+  await waitForStoreBoot(page);
+  await page.waitForFunction(() => '__game' in window);
+  await page.locator('#play').click();
+  await expect(page.locator('body')).toHaveClass(/playing/);
+}
+
+async function openMapRegion(page: Page, region: string, touch: boolean): Promise<void> {
+  if (touch) await page.locator('#open-map').tap();
+  else await page.locator('#open-map').click();
+  if (touch) await page.locator(`[data-region="${region}"]`).tap();
+  else await page.locator(`[data-region="${region}"]`).click();
+}
+
+test('home groups the 8 stages into one block, open with the next card visible', async ({
+  page,
+}, testInfo) => {
+  const tap = !!testInfo.project.use.hasTouch;
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await openWelcome(page);
+  await chooseEnglish(page, tap);
+
+  const blocks = page.locator('.english-home-block');
+  await expect(blocks).toHaveCount(1);
+  const header = page.locator('.english-home-block-header');
+  await expect(header).toContainText('Bảng chữ cái');
+  await expect(header).toContainText('0/8 chặng');
+  await expect(header).toContainText('0 sao');
+  await expect(header).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.english-home-card')).toHaveCount(8);
+  // The next stage is visible without scrolling after load.
+  await expect(page.locator('.english-home-card[data-stage="1"]')).toBeInViewport();
+  // No horizontal scroll at this width: the home never overflows the viewport.
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  expect(overflow).toBe(false);
+  expect(errors).toEqual([]);
+});
+
+test('collapsing the block hides the cards; expanding shows them again', async ({
+  page,
+}, testInfo) => {
+  const tap = !!testInfo.project.use.hasTouch;
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await openWelcome(page);
+  await chooseEnglish(page, tap);
+
+  const header = page.locator('.english-home-block-header');
+  const cards = page.locator('.english-home-block-cards');
+  await expect(cards).toBeVisible();
+  await tapOrClick(header, tap);
+  await expect(header).toHaveAttribute('aria-expanded', 'false');
+  await expect(cards).toBeHidden();
+  await expect(page.locator('.english-home-card[data-stage="1"]')).toBeHidden();
+  await tapOrClick(header, tap);
+  await expect(header).toHaveAttribute('aria-expanded', 'true');
+  await expect(cards).toBeVisible();
+  await expect(page.locator('.english-home-card[data-stage="1"]')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('seeded progress shows the block counts and the next stage', async ({
+  page,
+}, testInfo) => {
+  const tap = !!testInfo.project.use.hasTouch;
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await openWelcome(page);
+  await page.evaluate(() => window.__game?.seedStageProgress('island', [2, 1]));
+  await chooseEnglish(page, tap);
+
+  const header = page.locator('.english-home-block-header');
+  await expect(header).toContainText('2/8 chặng');
+  await expect(header).toContainText('3 sao');
+  await expect(page.locator('.english-home-card[data-stage="3"]')).toBeEnabled();
+  await expect(page.locator('.english-home-card[data-stage="3"]')).toHaveClass(/next/);
+  for (let stage = 4; stage <= 8; stage++) {
+    await expect(page.locator(`.english-home-card[data-stage="${stage}"]`)).toBeDisabled();
+  }
+  // No stage past the legacy gate exists yet, so no 2-star hint shows.
+  await expect(page.locator('.english-home-card-lock')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('map overlay groups the replay list for a finished island', async ({
+  page,
+}, testInfo) => {
+  const tap = !!testInfo.project.use.hasTouch;
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await startPlaying(page);
+  await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
+  await page.evaluate(() =>
+    window.__game?.seedStageProgress('island', [2, 2, 2, 2, 2, 2, 2, 2]),
+  );
+  await openMapRegion(page, 'island', tap);
+
+  await expect(page.locator('#map-detail .map-replay-title')).toHaveText('Chơi lại chặng…');
+  const blocks = page.locator('#map-detail .map-stage-block');
+  await expect(blocks).toHaveCount(1);
+  await expect(page.locator('#map-detail .map-stage-block-title')).toHaveText(
+    'Khối 1 · 8/8 chặng',
+  );
+  const rows = page.locator('#map-detail .map-replay-stage');
+  await expect(rows).toHaveCount(8);
+  await expect(rows.nth(0)).toHaveText('Chặng 1 · 2 sao');
+  await expect(rows.nth(7)).toHaveText('Chặng 8 · 2 sao');
+  for (let i = 0; i < 8; i++) {
+    const box = await rows.nth(i).boundingBox();
+    expect(box?.height, `replay row ${i + 1} is tappable`).toBeGreaterThanOrEqual(44);
+  }
+  // The list scrolls: it never grows past the viewport.
+  const listBox = await page.locator('#map-detail .map-replay-list').boundingBox();
+  expect(listBox?.height).toBeLessThanOrEqual(
+    (page.viewportSize()?.height ?? 800) * 0.46 + 1,
+  );
+
+  // Replaying stage 3 opens that stage (not stage 1): the panel names it.
+  await tapOrClick(rows.nth(2), tap);
+  await expect(page.locator('#world-map')).toBeHidden();
+  await expect.poll(() => page.evaluate(() => window.__game?.levelRunning())).toBe(true);
+  await expect(page.locator('.island-panel')).toContainText('Chặng 3/8');
+  expect(errors).toEqual([]);
+});
+
+test('map overlay shows the enter button and the grouped list for an unfinished island', async ({
+  page,
+}, testInfo) => {
+  const tap = !!testInfo.project.use.hasTouch;
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await startPlaying(page);
+  await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
+  await page.evaluate(() => window.__game?.seedStageProgress('island', [2, 1]));
+  await openMapRegion(page, 'island', tap);
+
+  await expect(page.locator('#map-detail .map-enter')).toHaveText('Vào chơi');
+  const rows = page.locator('#map-detail .map-replay-stage');
+  await expect(rows).toHaveCount(8);
+  for (let stage = 1; stage <= 3; stage++) {
+    await expect(
+      page.locator(`#map-detail .map-replay-stage[data-replay-stage="${stage}"]`),
+    ).toBeEnabled();
+  }
+  for (let stage = 4; stage <= 8; stage++) {
+    await expect(
+      page.locator(`#map-detail .map-replay-stage[data-replay-stage="${stage}"]`),
+    ).toBeDisabled();
+  }
+  // No stage past the legacy gate exists yet, so no 2-star hint shows.
+  await expect(page.locator('#map-detail .map-replay-stage small')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

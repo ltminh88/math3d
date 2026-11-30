@@ -103,6 +103,9 @@ test('welcome offers two modes; English opens the home with 8 cards', async ({
 
   await chooseEnglish(page, tap);
   await expect(page.locator('.english-home-title')).toHaveText('Tiếng Anh lớp 1');
+  await expect(page.locator('.english-home-block')).toHaveCount(1);
+  await expect(page.locator('.english-home-block-header')).toContainText('Bảng chữ cái');
+  await expect(page.locator('.english-home-block-header')).toContainText('0/8 chặng');
   await expect(page.locator('.english-home-card')).toHaveCount(8);
   const first = page.locator('.english-home-card[data-stage="1"]');
   await expect(first).toBeEnabled();
