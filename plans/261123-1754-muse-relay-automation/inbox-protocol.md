@@ -82,6 +82,7 @@ Hạn mức: 41%
     - "Worktree mới" ở rule 11 nghĩa là chỗ còn lại trong 2 chỗ này.
     - Rule 13 sau khi gộp: xoá nhánh local + remote của PR, **giữ lại** thư mục worktree để dùng tiếp (chỉ cần `git switch` sang nhánh khác trước khi xoá nhánh).
     - Nếu lệnh `git switch`/`git fetch` vẫn bị cờ → gửi `WAITING` như rule 10.
+15. **E2e trên máy chỉ chạy phần em đụng tới (anh chủ dự án duyệt 30/11, cùng đợt tăng tốc CI):** trước khi push, chạy unit + tsc + lint đầy đủ, còn e2e chỉ chạy các spec em sửa hoặc đụng tới, trên **desktop-chromium**. Chỉ chạy thêm tablet-portrait khi đổi giao diện chạm hay bố cục. CI chạy đủ 4 loại máy, nên đừng ngồi chờ e2e trên máy hàng giờ.
 
 ## Bảo mật (repo PUBLIC)
 
