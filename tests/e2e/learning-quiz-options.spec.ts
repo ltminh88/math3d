@@ -5,6 +5,7 @@ import {
   waitDialogSettled,
   waitForStoreBoot,
 } from './legacy-live-save-fixtures';
+import { readTableQuestion } from './table-question-parser';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
@@ -19,43 +20,8 @@ test('30 practice questions: 3 unique options including the answer', async ({ pa
   await page.locator('#practice-all').click();
   const seen = new Set<string>();
   for (let i = 0; i < 30; i++) {
-    // The shown form decides the answer (R188): direct/div-link ask the
-    // product/quotient, find-factor asks the missing factor, div-link on a div
-    // fact asks the dividend, count-on asks the next term, groups asks from a
-    // short story instead of an equation.
-    const { answer, label } = await page.locator('#dialog-content').evaluate((el) => {
-      const text = (sel: string): string => el.querySelector(sel)?.textContent ?? '';
-      const eq = text('.equation').trim();
-      const label = eq || text('.quiz-word-story').trim();
-      if (eq) {
-        let m = eq.match(/^(\d+)\s*([×:])\s*(\d+)\s*=/);
-        if (m) {
-          const [a, b] = [Number(m[1]), Number(m[3])];
-          return { answer: m[2] === '×' ? a * b : a / b, label };
-        }
-        m = eq.match(/^\?\s*×\s*(\d+)\s*=\s*(\d+)$/);
-        if (m) return { answer: Number(m[2]) / Number(m[1]), label };
-        m = eq.match(/^(\d+)\s*×\s*\?\s*=\s*(\d+)$/);
-        if (m) return { answer: Number(m[2]) / Number(m[1]), label };
-        m = eq.match(/^\?\s*:\s*(\d+)\s*=\s*(\d+)$/);
-        if (m) return { answer: Number(m[1]) * Number(m[2]), label };
-        m = eq.match(/^([\d, ]+),\s*\?$/);
-        if (m) {
-          const terms = (m[1] ?? '').split(',').map((s) => Number(s.trim()));
-          const last = terms[terms.length - 1] ?? 0;
-          // One shown term (count-on with b = 2): the step is the term itself.
-          const step = terms.length > 1 ? (terms[1] ?? 0) - (terms[0] ?? 0) : (terms[0] ?? 0);
-          return { answer: last + step, label };
-        }
-        throw new Error(`cannot parse equation: ${eq}`);
-      }
-      const story = text('.quiz-word-story');
-      let m = story.match(/Có (\d+) nhóm, mỗi nhóm (\d+)/);
-      if (m) return { answer: Number(m[1]) * Number(m[2]), label };
-      m = story.match(/Có (\d+).*chia đều vào (\d+) nhóm/);
-      if (m) return { answer: Number(m[1]) / Number(m[2]), label };
-      throw new Error(`cannot parse groups story: ${story}`);
-    });
+    // The shown form decides the answer (R188) — parsed by the shared helper.
+    const { answer, label } = await readTableQuestion(page.locator('#dialog-content'));
     const values = await page
       .locator('.answer')
       .evaluateAll((buttons) => buttons.map((el) => Number((el as HTMLElement).dataset.value)));

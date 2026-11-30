@@ -7,6 +7,7 @@ import {
   waitDialogSettled,
   waitForStoreBoot,
 } from './legacy-live-save-fixtures';
+import { readTableQuestion } from './table-question-parser';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
@@ -187,46 +188,9 @@ async function earnTable3Sticker(page: Page): Promise<void> {
   await expect(page.locator('#dialog')).toHaveAttribute('open', '');
   let answeredTarget = false;
   for (let q = 0; q < 15 && !answeredTarget; q++) {
-    // The shown form decides the answer and the factors (R188): direct asks
-    // the product, find-factor asks the missing factor, div-link on a mul
-    // fact asks the quotient, count-on asks the next term, groups asks from
-    // a short story. The target is the mul:3x7 fact in any form.
-    const question = await page.locator('#dialog-content').evaluate((el) => {
-      const text = (sel: string): string => el.querySelector(sel)?.textContent ?? '';
-      const eq = text('.equation').trim();
-      if (eq) {
-        let m = eq.match(/^(\d+)\s*([×:])\s*(\d+)\s*=/);
-        if (m) {
-          const [a, b] = [Number(m[1]), Number(m[3])];
-          return m[2] === '×'
-            ? { answer: a * b, fx: a, fy: b }
-            : { answer: a / b, fx: a / b, fy: b };
-        }
-        m = eq.match(/^\?\s*×\s*(\d+)\s*=\s*(\d+)$/);
-        if (m) {
-          const f = Number(m[2]) / Number(m[1]);
-          return { answer: f, fx: f, fy: Number(m[1]) };
-        }
-        m = eq.match(/^(\d+)\s*×\s*\?\s*=\s*(\d+)$/);
-        if (m) {
-          const f = Number(m[2]) / Number(m[1]);
-          return { answer: f, fx: Number(m[1]), fy: f };
-        }
-        m = eq.match(/^([\d, ]+),\s*\?$/);
-        if (m) {
-          const terms = (m[1] ?? '').split(',').map((s) => Number(s.trim()));
-          const last = terms[terms.length - 1] ?? 0;
-          // One shown term (count-on with b = 2): the step is the term itself.
-          const step = terms.length > 1 ? (terms[1] ?? 0) - (terms[0] ?? 0) : (terms[0] ?? 0);
-          return { answer: last + step, fx: terms[0] ?? 0, fy: terms.length + 1 };
-        }
-        throw new Error(`cannot parse equation: ${eq}`);
-      }
-      const story = text('.quiz-word-story');
-      const m = story.match(/Có (\d+) nhóm, mỗi nhóm (\d+)/);
-      if (m) return { answer: Number(m[1]) * Number(m[2]), fx: Number(m[2]), fy: Number(m[1]) };
-      throw new Error(`cannot parse groups story: ${story}`);
-    });
+    // The shown form decides the answer and the factors (R188): the target
+    // is the mul:3x7 fact in any form — parsed by the shared helper.
+    const question = await readTableQuestion(page.locator('#dialog-content'));
     if ((question.fx === 3 && question.fy === 7) || (question.fx === 7 && question.fy === 3)) {
       answeredTarget = true;
     }

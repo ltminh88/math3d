@@ -5,6 +5,7 @@
 import { type Locator, type Page, type TestInfo, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
 import { solveMatchStep, solveSetClock } from './lesson-walkthrough-helpers';
+import { readTableQuestionAnswer } from './table-question-parser';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
@@ -104,42 +105,8 @@ async function typeNumber(page: Page, pad: Locator, value: number, touch: boolea
 
 async function solveQuizItem(page: Page, touch: boolean): Promise<void> {
   const content = page.locator('#dialog-content');
-  // The shown form decides the answer (R188): direct/div-link ask the
-  // product/quotient, find-factor asks the missing factor, div-link on a div
-  // fact asks the dividend, count-on asks the next term, groups asks from a
-  // short story instead of an equation.
-  const answer = await content.evaluate((el) => {
-    const text = (sel: string): string => el.querySelector(sel)?.textContent ?? '';
-    const eq = text('.equation').trim();
-    if (eq) {
-      let m = eq.match(/^(\d+)\s*([×:])\s*(\d+)\s*=/);
-      if (m) {
-        const [a, b] = [Number(m[1]), Number(m[3])];
-        return m[2] === '×' ? a * b : a / b;
-      }
-      m = eq.match(/^\?\s*×\s*(\d+)\s*=\s*(\d+)$/);
-      if (m) return Number(m[2]) / Number(m[1]);
-      m = eq.match(/^(\d+)\s*×\s*\?\s*=\s*(\d+)$/);
-      if (m) return Number(m[2]) / Number(m[1]);
-      m = eq.match(/^\?\s*:\s*(\d+)\s*=\s*(\d+)$/);
-      if (m) return Number(m[1]) * Number(m[2]);
-      m = eq.match(/^([\d, ]+),\s*\?$/);
-      if (m) {
-        const terms = (m[1] ?? '').split(',').map((s) => Number(s.trim()));
-        const last = terms[terms.length - 1] ?? 0;
-        // One shown term (count-on with b = 2): the step is the term itself.
-        const step = terms.length > 1 ? (terms[1] ?? 0) - (terms[0] ?? 0) : (terms[0] ?? 0);
-        return last + step;
-      }
-      throw new Error(`cannot parse equation: ${eq}`);
-    }
-    const story = text('.quiz-word-story');
-    let m = story.match(/Có (\d+) nhóm, mỗi nhóm (\d+)/);
-    if (m) return Number(m[1]) * Number(m[2]);
-    m = story.match(/Có (\d+).*chia đều vào (\d+) nhóm/);
-    if (m) return Number(m[1]) / Number(m[2]);
-    throw new Error(`cannot parse groups story: ${story}`);
-  });
+  // The shown form decides the answer (R188) — parsed by the shared helper.
+  const answer = await readTableQuestionAnswer(content);
   const answers = content.locator('.answers .answer');
   const values = await answers.evaluateAll((els) =>
     els.map((el) => Number((el as HTMLElement).dataset.value)),

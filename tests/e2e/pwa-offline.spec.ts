@@ -14,6 +14,7 @@ import {
   SLOW_TEST_MS,
   waitForStoreBoot,
 } from './legacy-live-save-fixtures';
+import { readTableQuestionAnswer } from './table-question-parser';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
@@ -95,11 +96,8 @@ async function solveFirstItem(page: Page, touch: boolean): Promise<void> {
   if (!state) throw new Error('lesson hook missing');
   const panel = page.locator('#dialog-content');
   if (state.kind === 'quiz') {
-    const equation = await panel.locator('.equation').textContent();
-    const m = equation?.match(/(\d+)\s*([×:])\s*(\d+)/);
-    if (!m) throw new Error(`cannot parse equation: ${equation}`);
-    const [a, b] = [Number(m[1]), Number(m[3])];
-    const answer = m[2] === '×' ? a * b : a / b;
+    // The shown form decides the answer (R188) — parsed by the shared helper.
+    const answer = await readTableQuestionAnswer(panel);
     const answers = panel.locator('.answers .answer');
     const values = await answers.evaluateAll((els) =>
       els.map((el) => Number((el as HTMLElement).dataset.value)),
