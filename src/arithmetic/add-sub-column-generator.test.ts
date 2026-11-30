@@ -126,6 +126,25 @@ describe('columnsOf fixtures', () => {
     expect(cols.map((c) => c.digit)).toEqual([7, 5, 3]);
     expect(cols.map((c) => c.carryOut)).toEqual([false, false, false]);
   });
+
+  it('7000 − 2486: borrow chain across zeros, digits 4, 1, 5, 4', () => {
+    const cols = columnsOf(7000, 2486, '−');
+    expect(cols.map((c) => c.digit)).toEqual([4, 1, 5, 4]);
+    expect(cols.map((c) => c.carryOut)).toEqual([true, true, true, false]);
+    expect(cols[0]?.sumText).toBe('10 − 6');
+    expect(cols[1]?.sumText).toBe('10 − 1 − 8');
+    expect(cols[2]?.sumText).toBe('10 − 1 − 4');
+    expect(cols[3]?.sumText).toBe('7 − 1 − 2');
+  });
+
+  it('45678 + 37890: five columns, digits 8, 6, 5, 3, 8', () => {
+    const cols = columnsOf(45678, 37890, '+');
+    expect(cols.map((c) => c.digit)).toEqual([8, 6, 5, 3, 8]);
+    expect(cols.map((c) => c.carryOut)).toEqual([false, true, true, true, false]);
+    expect(cols[0]?.sumText).toBe('8 + 0');
+    expect(cols[2]?.sumText).toBe('6 + 8 + 1');
+    expect(cols[4]?.sumText).toBe('4 + 3 + 1');
+  });
 });
 
 describe('column item steps', () => {
@@ -178,6 +197,40 @@ describe('column item steps', () => {
     expect(c0.options.map((o) => o.correct)).toEqual([false, true]);
     const c1 = choiceStep(steps[3]);
     expect(c1.options.map((o) => o.correct)).toEqual([false, true]);
+  });
+
+  it('45678 + 37890 plays 9 steps: five digits, four carry choices', () => {
+    const steps = buildColumnSteps(45678, 37890, '+');
+    expect(steps).toHaveLength(9);
+    expect(numStep(steps[0]).prompt.key).toBe('columnDigitOnes');
+    expect(numStep(steps[2]).prompt.key).toBe('columnDigitTens');
+    expect(numStep(steps[4]).prompt.key).toBe('columnDigitHundreds');
+    expect(numStep(steps[6]).prompt.key).toBe('columnDigitThousands');
+    expect(numStep(steps[8]).prompt.key).toBe('columnDigitTenThousands');
+    expect(numStep(steps[8]).answer).toBe(8);
+  });
+
+  it('7000 − 2486 plays borrow choice, digit, borrow choice, digit, borrow choice, digit, digit', () => {
+    const steps = buildColumnSteps(7000, 2486, '−');
+    expect(steps).toHaveLength(7);
+    const c0 = choiceStep(steps[0]);
+    expect(c0.prompt.key).toBe('askBorrowOnes');
+    expect(c0.prompt.params).toEqual({ text: '0 − 6' });
+    expect(numStep(steps[1]).answer).toBe(4);
+    const c1 = choiceStep(steps[2]);
+    expect(c1.prompt.key).toBe('askBorrowTens');
+    expect(c1.prompt.params).toEqual({ text: '0 − 1 − 8' });
+    expect(numStep(steps[3]).answer).toBe(1);
+    const c2 = choiceStep(steps[4]);
+    expect(c2.prompt.key).toBe('askBorrowHundreds');
+    expect(c2.prompt.params).toEqual({ text: '0 − 1 − 4' });
+    expect(numStep(steps[5]).answer).toBe(5);
+    expect(numStep(steps[6]).answer).toBe(4);
+    expect(numStep(steps[6]).prompt.key).toBe('columnDigitThousands');
+  });
+
+  it('six columns still throw', () => {
+    expect(() => buildColumnSteps(100000, 1, '+')).toThrow(/6 columns/);
   });
 
   it('digit prompts show the column computation after the regroup is decided', () => {

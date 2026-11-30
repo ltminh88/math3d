@@ -88,8 +88,20 @@ export function columnsOf(a: number, b: number, op: AddSubOp): readonly ColumnSt
   return out;
 }
 
-const PLACE_KEYS = ['columnDigitOnes', 'columnDigitTens', 'columnDigitHundreds'] as const;
-const PLACE_BORROW_KEYS = ['askBorrowOnes', 'askBorrowTens', 'askBorrowHundreds'] as const;
+const PLACE_KEYS = [
+  'columnDigitOnes',
+  'columnDigitTens',
+  'columnDigitHundreds',
+  'columnDigitThousands',
+  'columnDigitTenThousands',
+] as const;
+const PLACE_BORROW_KEYS = [
+  'askBorrowOnes',
+  'askBorrowTens',
+  'askBorrowHundreds',
+  'askBorrowThousands',
+  'askBorrowTenThousands',
+] as const;
 
 /**
  * The carry/borrow question as a two-option choice, yes first, always in that
@@ -120,10 +132,11 @@ const carryOptions = (op: AddSubOp, carryOut: boolean): readonly ChoiceOption[] 
 /** The steps for `a op b`: one digit step per column; a regroup choice after
  *  every column but the last for addition, before every column but the last
  *  for subtraction (R121 — the borrow must be decided before the digit is
- *  computed). At most three columns (see columnPair's cap). */
+ *  computed). At most five columns (Math plan Phase 1: the 4/5-digit skills);
+ *  the three-column `add-sub-column` skill stays inside this cap. */
 export function buildColumnSteps(a: number, b: number, op: AddSubOp): ReasoningStep[] {
   const cols = columnsOf(a, b, op);
-  if (cols.length > 3) throw new Error(`column-calc: ${a} ${op} ${b} has ${cols.length} columns`);
+  if (cols.length > 5) throw new Error(`column-calc: ${a} ${op} ${b} has ${cols.length} columns`);
   const steps: ReasoningStep[] = [];
   cols.forEach((c, i) => {
     if (op === '−' && i < cols.length - 1) {
