@@ -5,9 +5,9 @@ import type { FactStat } from './learning-types';
 export const LEITNER = {
   minBox: 1,
   maxBox: 5,
-  /** First-try correct under this advances the box. */
+  /** First-try correct under this per step advances the box (R213). */
   advanceMs: 8000,
-  /** First-try correct under this marks the fact fluent. */
+  /** First-try correct under this per step marks the fact fluent (R213). */
   fluentMs: 3000,
   errsKept: 3,
   /** Bugs kept per fact (oldest first). */
@@ -22,6 +22,10 @@ export interface Attempt {
   firstTry: boolean;
   usedHint: boolean;
   ms: number;
+  /** Steps the item has (playableSteps); 1 when unknown. The box and fluent
+   * thresholds scale by step count (R213): a 5-step item advances under
+   * 40 s, a 9-step item under 72 s. */
+  steps?: number;
   /** The wrong answer given, kept in the error bank. */
   wrongAnswer?: number;
   /** The bug the wrong pick stands for, kept in the bug bank (boost Phase 0). */
@@ -74,8 +78,13 @@ export function applyAttempt(stat: FactStat, attempt: Attempt): FactStat {
   }
   next.correct = stat.correct + 1;
   const clean = attempt.firstTry && !attempt.usedHint;
-  if (clean && attempt.ms < LEITNER.advanceMs) next.box = Math.min(LEITNER.maxBox, stat.box + 1);
+  // Thresholds are per step (R213): a multi-step item gets 8 s per step to
+  // advance the box and 3 s per step to count as fluent. A 1-step item (or
+  // an attempt without a step count) keeps the old 8 s / 3 s.
+  const steps = Math.max(1, Math.floor(attempt.steps ?? 1));
+  if (clean && attempt.ms < LEITNER.advanceMs * steps)
+    next.box = Math.min(LEITNER.maxBox, stat.box + 1);
   next.streak = clean ? stat.streak + 1 : 0;
-  if (clean && attempt.ms < LEITNER.fluentMs) next.fluent = true;
+  if (clean && attempt.ms < LEITNER.fluentMs * steps) next.fluent = true;
   return next;
 }

@@ -1,5 +1,6 @@
 import { itemFingerprint } from '../practice/item-fingerprint';
 import type { Misconception, ReasoningItem } from '../reasoning/reasoning-types';
+import { playableSteps } from '../reasoning/reasoning-step-answers';
 import type { FactKey } from './fact-key';
 import type { DeltaFact, FactLocalState, FactStat, SessionDelta } from './learning-types';
 import { applyAttempt, LEITNER, newFactStat } from './leitner-box';
@@ -31,7 +32,8 @@ export interface QuestionOutcome {
    * — they never add an attempt or move the box. */
   bugs?: readonly Misconception[];
   /** The item as shown (anti-repeat Phase 2): its fingerprint is recorded into
-   * `seen` — recording seen is not an attempt, so it touches nothing else. */
+   * `seen` — recording seen is not an attempt, so it touches nothing else.
+   * Its step count also scales the box/fluent thresholds (R213). */
   item?: ReasoningItem;
   /** The fingerprint of the shown form of a table fact (R188): recorded into
    * `seen` the same way, so a replayed fact shows a different form. */
@@ -79,6 +81,10 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
       const wrongs: readonly WrongAttempt[] = !o.correct && derived.length === 0 ? [{}] : derived;
       const attempts = wrongs.length + (o.correct ? 1 : 0);
       const perAttemptMs = o.ms / attempts;
+      // The box/fluent thresholds scale by the item's step count (R213).
+      // Outcomes without an item (quiz questions, table facts) stay at 1
+      // step, so their 8 s / 3 s thresholds do not change.
+      const steps = o.item ? Math.max(1, playableSteps(o.item).length) : 1;
       const at = opts.now();
       const entry = facts[o.factKey] ?? { a: 0, c: 0, ms: 0, box: stat.box, seenAt: at };
 
@@ -89,6 +95,7 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
           firstTry: o.firstTry,
           usedHint: o.usedHint,
           ms: perAttemptMs,
+          steps,
           wrongAnswer: wrong?.wrongAnswer,
           sessionNo: opts.sessionNo,
           at,
