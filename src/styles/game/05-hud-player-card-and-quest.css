@@ -196,3 +196,16 @@
 .quest-steps svg {
   width: 17px;
 }
+/* Shop Phase 2 (S5): one round coin per currency — gold T, teal E. Kept last so the
+ * higher-specificity coin rules do not trip noDescendingSpecificity on the svg rules above. */
+.wallet .coin-t svg {
+  color: var(--gold-deep);
+  fill: var(--gold);
+}
+.wallet .coin-e svg {
+  color: #0e7490;
+  fill: #a5f3fc;
+}
+.wallet .coin-sep {
+  color: var(--muted-2);
+}

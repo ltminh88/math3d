@@ -23,6 +23,7 @@ function refreshXp(): void {
   const next = LEVEL_XP_THRESHOLDS[level];
   byId('level').textContent = String(level);
   byId('coins').textContent = String(progress.coins);
+  byId('ecoins').textContent = String(progress.eCoins);
   byId('xp-text').textContent = translateLongText(
     next ? `${progress.xp - floor} / ${next - floor} XP` : `${progress.xp} XP · Cấp cao nhất`,
   );
