@@ -51,6 +51,70 @@ export const SVG_ZOO = svg(
     `%3Crect x='4' y='58' width='56' height='4' fill='%2322c55e'/%3E`,
 );
 
+/** An igloo: a dome of ice blocks with a dark doorway (word `igloo`). */
+export const SVG_IGLOO = svg(
+  `%3Cpath d='M8 52 A24 24 0 0 1 56 52 Z' fill='%23e0f2fe' stroke='%2394a3b8' stroke-width='2'/%3E` +
+    `%3Cline x1='20' y1='34' x2='20' y2='52' stroke='%2394a3b8' stroke-width='1'/%3E` +
+    `%3Cline x1='32' y1='28' x2='32' y2='52' stroke='%2394a3b8' stroke-width='1'/%3E` +
+    `%3Cline x1='44' y1='34' x2='44' y2='52' stroke='%2394a3b8' stroke-width='1'/%3E` +
+    `%3Cpath d='M26 52 L26 42 A6 6 0 0 1 38 42 L38 52 Z' fill='%23334155'/%3E` +
+    `%3Cline x1='4' y1='52' x2='60' y2='52' stroke='%2394a3b8' stroke-width='2'/%3E`,
+);
+
+/** A jar of red jam with a lid and a white label (word `jam`). */
+export const SVG_JAM = svg(
+  `%3Crect x='20' y='8' width='24' height='8' rx='2' fill='%23f59e0b'/%3E` +
+    `%3Cpath d='M18 16 L46 16 L46 50 Q46 56 40 56 L24 56 Q18 56 18 50 Z' fill='%23ef4444' stroke='%237f1d1d' stroke-width='2'/%3E` +
+    `%3Crect x='24' y='28' width='16' height='14' rx='2' fill='%23ffffff'/%3E`,
+);
+
+/** An ostrich: a brown body, a long neck and two thin legs (word `ostrich`). */
+export const SVG_OSTRICH = svg(
+  `%3Cellipse cx='28' cy='40' rx='16' ry='12' fill='%23a16207'/%3E` +
+    `%3Cellipse cx='26' cy='40' rx='9' ry='6' fill='%237c2d12'/%3E` +
+    `%3Cpath d='M40 34 Q48 20 44 10' fill='none' stroke='%23a16207' stroke-width='5' stroke-linecap='round'/%3E` +
+    `%3Ccircle cx='44' cy='9' r='5' fill='%23a16207'/%3E` +
+    `%3Cpath d='M48 8 L56 10 L48 12 Z' fill='%23f59e0b'/%3E` +
+    `%3Ccircle cx='45' cy='7' r='1.5' fill='%23111111'/%3E` +
+    `%3Cline x1='24' y1='50' x2='24' y2='60' stroke='%23f59e0b' stroke-width='2'/%3E` +
+    `%3Cline x1='32' y1='50' x2='32' y2='60' stroke='%23f59e0b' stroke-width='2'/%3E`,
+);
+
+/** A princess: a pink dress, a face and a gold crown (word `princess`). */
+export const SVG_PRINCESS = svg(
+  `%3Cpath d='M32 26 L18 56 L46 56 Z' fill='%23f472b6'/%3E` +
+    `%3Crect x='28' y='24' width='8' height='6' fill='%23ec4899'/%3E` +
+    `%3Ccircle cx='32' cy='18' r='8' fill='%23fde68a'/%3E` +
+    `%3Cpath d='M26 10 L28 4 L32 8 L36 4 L38 10 Z' fill='%23facc15' stroke='%23a16207' stroke-width='1'/%3E`,
+);
+
+/** A speech bubble shouting QUACK, with a duck head below (word `quack`). */
+export const SVG_QUACK = svg(
+  `%3Crect x='6' y='8' width='52' height='26' rx='8' fill='%23ffffff' stroke='%233b82f6' stroke-width='2'/%3E` +
+    `%3Cpath d='M18 34 L14 46 L26 34 Z' fill='%23ffffff' stroke='%233b82f6' stroke-width='2'/%3E` +
+    `%3Ctext x='32' y='26' font-size='11' text-anchor='middle' fill='%231e40af' font-family='sans-serif' font-weight='bold'%3EQUACK%3C/text%3E` +
+    `%3Ccircle cx='32' cy='54' r='5' fill='%23facc15'/%3E` +
+    `%3Cpath d='M36 53 L42 55 L36 57 Z' fill='%23f97316'/%3E`,
+);
+
+/** A folded pink cloth with white stripes (word `rag`). */
+export const SVG_RAG = svg(
+  `%3Crect x='10' y='18' width='44' height='28' rx='4' fill='%23f472b6' stroke='%23be185d' stroke-width='2'/%3E` +
+    `%3Cline x1='10' y1='28' x2='54' y2='28' stroke='%23ffffff' stroke-width='3'/%3E` +
+    `%3Cline x1='10' y1='38' x2='54' y2='38' stroke='%23ffffff' stroke-width='3'/%3E`,
+);
+
+/** A zipper: a grey track with teeth and a slider (word `zip`). */
+export const SVG_ZIP = svg(
+  `%3Cline x1='32' y1='8' x2='32' y2='56' stroke='%239ca3af' stroke-width='4'/%3E` +
+    `%3Cline x1='28' y1='14' x2='36' y2='14' stroke='%236b7280' stroke-width='2'/%3E` +
+    `%3Cline x1='28' y1='22' x2='36' y2='22' stroke='%236b7280' stroke-width='2'/%3E` +
+    `%3Cline x1='28' y1='46' x2='36' y2='46' stroke='%236b7280' stroke-width='2'/%3E` +
+    `%3Cline x1='28' y1='54' x2='36' y2='54' stroke='%236b7280' stroke-width='2'/%3E` +
+    `%3Crect x='28' y='28' width='8' height='10' rx='2' fill='%23374151'/%3E` +
+    `%3Crect x='30' y='38' width='4' height='8' rx='2' fill='%236b7280'/%3E`,
+);
+
 /** Word → self-drawn SVG picture, for words with no good emoji. */
 export const SVG_PICTURES: Readonly<Record<string, string>> = {
   quilt: SVG_QUILT,
@@ -58,4 +122,11 @@ export const SVG_PICTURES: Readonly<Record<string, string>> = {
   zigzag: SVG_ZIGZAG,
   yogurt: SVG_YOGURT,
   zoo: SVG_ZOO,
+  igloo: SVG_IGLOO,
+  jam: SVG_JAM,
+  ostrich: SVG_OSTRICH,
+  princess: SVG_PRINCESS,
+  quack: SVG_QUACK,
+  rag: SVG_RAG,
+  zip: SVG_ZIP,
 };

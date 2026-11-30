@@ -8,6 +8,7 @@ export const WORD_BANK_U_X: readonly EnglishWord[] = [
   { word: 'uncle', gloss: 'chú', picture: '🧔' },
   { word: 'unicorn', gloss: 'kỳ lân', picture: '🦄' },
   { word: 'up', gloss: 'lên', picture: '⬆️' },
+  { word: 'vampire', gloss: 'ma cà rồng', picture: '🧛' },
   { word: 'van', gloss: 'xe tải nhỏ', picture: '🚐' },
   { word: 'vase', gloss: 'lọ hoa', picture: '🏺' },
   { word: 'violin', gloss: 'đàn vi-ô-lông', picture: '🎻' },

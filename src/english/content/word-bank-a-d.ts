@@ -3,14 +3,18 @@
 import type { EnglishWord } from '../english-types';
 
 export const WORD_BANK_A_D: readonly EnglishWord[] = [
+  { word: 'alligator', gloss: 'con cá sấu', picture: '🐊' },
   { word: 'apple', gloss: 'quả táo', picture: '🍎' },
   { word: 'ant', gloss: 'con kiến', picture: '🐜' },
   { word: 'arm', gloss: 'cánh tay', picture: '💪' },
   { word: 'astronaut', gloss: 'phi hành gia', picture: '🧑‍🚀' },
+  { word: 'axe', gloss: 'cái rìu', picture: '🪓' },
   { word: 'baby', gloss: 'em bé', picture: '👶' },
   { word: 'bag', gloss: 'cặp sách', picture: '🎒' },
   { word: 'ball', gloss: 'quả bóng', picture: '⚽' },
   { word: 'banana', gloss: 'quả chuối', picture: '🍌' },
+  { word: 'bat', gloss: 'con dơi', picture: '🦇' },
+  { word: 'bear', gloss: 'con gấu', picture: '🐻' },
   { word: 'bed', gloss: 'cái giường', picture: '🛏️' },
   { word: 'bike', gloss: 'xe đạp', picture: '🚲' },
   { word: 'bird', gloss: 'con chim', picture: '🐦' },
@@ -23,6 +27,7 @@ export const WORD_BANK_A_D: readonly EnglishWord[] = [
   { word: 'bread', gloss: 'bánh mì', picture: '🍞' },
   { word: 'brother', gloss: 'anh trai', picture: '👦' },
   { word: 'bus', gloss: 'xe buýt', picture: '🚌' },
+  { word: 'butterfly', gloss: 'con bướm', picture: '🦋' },
   { word: 'cake', gloss: 'bánh ngọt', picture: '🍰' },
   { word: 'cap', gloss: 'mũ lưỡi trai', picture: '🧢' },
   { word: 'car', gloss: 'ô tô', picture: '🚗' },
@@ -40,5 +45,7 @@ export const WORD_BANK_A_D: readonly EnglishWord[] = [
   { word: 'door', gloss: 'cánh cửa', picture: '🚪' },
   { word: 'draw', gloss: 'vẽ tranh', picture: '🎨' },
   { word: 'dress', gloss: 'váy', picture: '👗' },
+  { word: 'dinosaur', gloss: 'con khủng long', picture: '🦕' },
+  { word: 'drum', gloss: 'cái trống', picture: '🥁' },
   { word: 'duck', gloss: 'con vịt', picture: '🦆' },
 ];
