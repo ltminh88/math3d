@@ -163,7 +163,8 @@ describe('stage stars in the store', () => {
     await expect(
       store.commitSession(
         session(pid, 'b2', {
-          levels: { field: { stars: 1, bestScore: 0, stageStars: [1, 1, 1, 1, 1, 1, 1, 1, 1] } },
+          // 65 entries: longer than the MAX_STAGES cap (64, Phase 0).
+          levels: { field: { stars: 1, bestScore: 0, stageStars: Array(65).fill(1) } },
         }),
       ),
     ).rejects.toThrow();

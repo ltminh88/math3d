@@ -60,6 +60,8 @@ async function answerRight(page: Page, tap: boolean): Promise<void> {
       );
     }
   } else {
+    if (expected.kind !== 'order-words')
+      throw new Error(`answer helper: unexpected kind ${expected.kind}`);
     for (const word of expected.words) {
       await tapOrClick(page.getByRole('button', { name: word, exact: true }), tap);
     }
@@ -98,6 +100,8 @@ async function answerWrongOnce(page: Page, tap: boolean): Promise<void> {
       tap,
     );
   } else {
+    if (expected.kind !== 'order-words')
+      throw new Error(`answer helper: unexpected kind ${expected.kind}`);
     const reversed = [...expected.words].reverse();
     for (const word of reversed) {
       await tapOrClick(page.getByRole('button', { name: word, exact: true }), tap);
@@ -109,7 +113,13 @@ async function answerWrongOnce(page: Page, tap: boolean): Promise<void> {
 /** Tap any enabled wrong choice in the current choice-kind round (one miss). */
 async function tapWrongChoice(page: Page, tap: boolean): Promise<void> {
   const expected = await islandAnswer(page);
-  if (!expected || expected.kind === 'match-pairs' || expected.kind === 'order-words') {
+  if (
+    !expected ||
+    expected.kind === 'match-pairs' ||
+    expected.kind === 'order-words' ||
+    expected.kind === 'trace-letter' ||
+    expected.kind === 'same-initial-sound'
+  ) {
     throw new Error('not a choice-kind round');
   }
   const buttons = page.locator('.english-choice-grid .english-choice');

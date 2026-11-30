@@ -9,7 +9,11 @@ export type EnglishAttempt =
   | { kind: 'letter-pick'; index: number }
   | { kind: 'fill-pattern'; index: number }
   | { kind: 'match-pairs'; word: string; picture: string }
-  | { kind: 'order-words'; words: readonly string[] };
+  | { kind: 'order-words'; words: readonly string[] }
+  | { kind: 'trace-letter' }
+  | { kind: 'listen-choose-sentence'; index: number }
+  | { kind: 'read-and-answer'; index: number }
+  | { kind: 'same-initial-sound'; words: readonly string[] };
 
 export interface CheckedAnswer {
   readonly correct: boolean;
@@ -55,6 +59,33 @@ export function checkAnswer(item: EnglishItem, attempt: EnglishAttempt): Checked
       }
       return { correct: firstWrong === null, wrongPickIndex: firstWrong };
     }
+    case 'trace-letter': {
+      if (attempt.kind !== 'trace-letter') throw new Error('checkAnswer: kind mismatch');
+      // Tracing has no wrong answer: finishing the letter is the answer (3A).
+      return { correct: true, wrongPickIndex: null };
+    }
+    case 'listen-choose-sentence': {
+      if (attempt.kind !== 'listen-choose-sentence') throw new Error('checkAnswer: kind mismatch');
+      const correct = item.choices[attempt.index] === item.sentence;
+      return { correct, wrongPickIndex: correct ? null : attempt.index };
+    }
+    case 'read-and-answer': {
+      if (attempt.kind !== 'read-and-answer') throw new Error('checkAnswer: kind mismatch');
+      const correct = item.choices[attempt.index] === item.answer;
+      return { correct, wrongPickIndex: correct ? null : attempt.index };
+    }
+    case 'same-initial-sound': {
+      if (attempt.kind !== 'same-initial-sound') throw new Error('checkAnswer: kind mismatch');
+      const picked = new Set(attempt.words);
+      const answers = new Set(item.answers);
+      const correct = picked.size === answers.size && [...picked].every((w) => answers.has(w));
+      if (correct) return { correct: true, wrongPickIndex: null };
+      // First a wrongly picked word, else the first missed answer (by choice order).
+      const wrongIdx = item.choices.findIndex((c) => picked.has(c.word) && !answers.has(c.word));
+      if (wrongIdx >= 0) return { correct: false, wrongPickIndex: wrongIdx };
+      const missingIdx = item.choices.findIndex((c) => answers.has(c.word) && !picked.has(c.word));
+      return { correct: false, wrongPickIndex: missingIdx >= 0 ? missingIdx : null };
+    }
   }
 }
 
@@ -64,7 +95,11 @@ export type EnglishExpected =
   | { kind: 'letter-pick'; index: number }
   | { kind: 'fill-pattern'; index: number }
   | { kind: 'match-pairs'; pairs: readonly { word: string; picture: string }[] }
-  | { kind: 'order-words'; words: readonly string[] };
+  | { kind: 'order-words'; words: readonly string[] }
+  | { kind: 'trace-letter'; letter: string }
+  | { kind: 'listen-choose-sentence'; index: number }
+  | { kind: 'read-and-answer'; index: number }
+  | { kind: 'same-initial-sound'; words: readonly string[] };
 
 export function expectedOf(item: EnglishItem): EnglishExpected {
   switch (item.kind) {
@@ -84,5 +119,13 @@ export function expectedOf(item: EnglishItem): EnglishExpected {
       return { kind: 'match-pairs', pairs: item.pairs };
     case 'order-words':
       return { kind: 'order-words', words: item.words };
+    case 'trace-letter':
+      return { kind: 'trace-letter', letter: item.letter };
+    case 'listen-choose-sentence':
+      return { kind: 'listen-choose-sentence', index: item.choices.indexOf(item.sentence) };
+    case 'read-and-answer':
+      return { kind: 'read-and-answer', index: item.choices.indexOf(item.answer) };
+    case 'same-initial-sound':
+      return { kind: 'same-initial-sound', words: item.answers };
   }
 }

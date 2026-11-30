@@ -1,4 +1,4 @@
-// Shared English Island types (Phase 0): the five item kinds, the 41 skill ids,
+// Shared English Island types (Phase 0): the nine item kinds, the 49 skill ids,
 // the word/unit/topic/pattern shapes 2A fills in, and the book-pack shape.
 // Pure logic: no DOM, no `three`. English words are never translated — they travel
 // as plain strings (`lang="en" translate="no"` at the UI layer, never through `t()`).
@@ -37,10 +37,12 @@ export const ENGLISH_PATTERNS = [
 export type EnglishPattern = (typeof ENGLISH_PATTERNS)[number];
 
 /**
- * The 41 `en-*` skill ids: 7 letter blocks × (letters + sounds + words),
- * alphabet order, 12 topics, 7 sentence patterns — plus the 29 `en-look-*`
+ * The 45 `en-*` skill ids: 7 letter blocks × (letters + sounds + words),
+ * alphabet order, 12 topics, 7 sentence patterns — plus the 33 `en-look-*`
  * ids of the Look 1 book (two-modes Phase 1 pins them here; Phase 4 fills
  * the content and registers the entries — they must not surface early).
+ * Expansion Phase 0 appends the four new-kind skills per book (3A/3B own
+ * the content and the stage maps; the ids are contracts only, until then).
  */
 export type EnglishSkillId =
   | `en-letters-${EnglishLetterBlock}`
@@ -49,13 +51,21 @@ export type EnglishSkillId =
   | 'en-alphabet-order'
   | `en-topic-${EnglishTopic}`
   | `en-pattern-${EnglishPattern}`
+  | 'en-trace-lower'
+  | 'en-trace-upper'
+  | 'en-initial-sound-match'
+  | 'en-listen-sentence'
   | 'en-look-starter-numbers'
   | 'en-look-starter-colors'
   | 'en-look-starter-greetings'
   | `en-look-u${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12}-words`
   | `en-look-u${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12}-pattern`
   | 'en-look-phonics-initial'
-  | 'en-look-phonics-short-vowels';
+  | 'en-look-phonics-short-vowels'
+  | 'en-look-trace'
+  | 'en-look-initial-sound-match'
+  | 'en-look-listen-sentence'
+  | 'en-look-read-answer';
 
 /** The English books: CEC (the island) and Look 1 (two-modes). */
 export type EnglishBookId = 'cec' | 'look';
@@ -65,7 +75,11 @@ export type EnglishItemKind =
   | 'match-pairs'
   | 'order-words'
   | 'fill-pattern'
-  | 'letter-pick';
+  | 'letter-pick'
+  | 'trace-letter'
+  | 'listen-choose-sentence'
+  | 'read-and-answer'
+  | 'same-initial-sound';
 
 /** `'own'`: our content in the repo. `'pack'`: the family-passphrase book pack. */
 export type EnglishItemSource = 'own' | 'pack';
@@ -147,7 +161,61 @@ export type EnglishItem =
   | MatchPairsItem
   | OrderWordsItem
   | FillPatternItem
-  | LetterPickItem;
+  | LetterPickItem
+  | TraceLetterItem
+  | ListenChooseSentenceItem
+  | ReadAndAnswerItem
+  | SameInitialSoundItem;
+
+/**
+ * Trace the letter along its dots (3A owns the generator and the pad widget).
+ * `letter` is one letter; `case` says which form the child traces.
+ */
+export interface TraceLetterItem {
+  readonly kind: 'trace-letter';
+  readonly skillId: EnglishSkillId;
+  readonly source: EnglishItemSource;
+  readonly letter: string;
+  readonly case: 'lower' | 'upper';
+}
+
+/** Hear the sentence, tap the matching line (3B owns the generator + widget). */
+export interface ListenChooseSentenceItem {
+  readonly kind: 'listen-choose-sentence';
+  readonly skillId: EnglishSkillId;
+  readonly source: EnglishItemSource;
+  readonly sentence: string;
+  readonly choices: readonly string[];
+}
+
+/**
+ * Read the short text, answer its question (3B owns the generator + widget).
+ * `text` is the passage, one line per entry — the widget gives each line its
+ * own speaker button, so the whole passage is never read at once.
+ */
+export interface ReadAndAnswerItem {
+  readonly kind: 'read-and-answer';
+  readonly skillId: EnglishSkillId;
+  readonly source: EnglishItemSource;
+  readonly text: readonly string[];
+  readonly question: string;
+  readonly choices: readonly string[];
+  readonly answer: string;
+}
+
+/**
+ * Tap every picture whose word starts with `sound` (3B owns the generator +
+ * widget). `choices` is 6 pictures; `answers` is the 1–3 words among them
+ * that start with the sound.
+ */
+export interface SameInitialSoundItem {
+  readonly kind: 'same-initial-sound';
+  readonly skillId: EnglishSkillId;
+  readonly source: EnglishItemSource;
+  readonly sound: string;
+  readonly choices: readonly EnglishPictureChoice[];
+  readonly answers: readonly string[];
+}
 
 /** One word in the bank: English word, Vietnamese gloss, emoji/SVG picture or none. */
 export interface EnglishWord {
@@ -164,6 +232,12 @@ export interface EnglishUnit {
   readonly skillIds: readonly EnglishSkillId[];
   readonly words: readonly EnglishWord[];
   readonly items: readonly EnglishItem[];
+  /** Rounds in this stage's run (expansion Phase 0; absent = the book's 8). */
+  readonly rounds?: number;
+  /** What the stage is for (absent = a plain unit stage). */
+  readonly kind?: 'unit' | 'review' | 'reading' | 'phonics';
+  /** Which block the stage belongs to (1A/2A own the grouping). */
+  readonly block?: string;
 }
 
 /**

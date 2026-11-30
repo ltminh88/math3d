@@ -25,6 +25,12 @@ export interface LevelDefinition {
   readonly rounds: number;
   /** Stages inside the level (phase 01: every level has 1; phases 03–10 raise it). */
   readonly stages: number;
+  /** Stars needed to open the stage after a legacy stage (expansion Phase 0:
+   * the two English books need 2 stars on appended stages; default 1). */
+  readonly unlockStars?: number;
+  /** Stages that keep the old 1-star gate (expansion Phase 0: stages 1–8 of the
+   * English books; default = stages, i.e. every stage is legacy). */
+  readonly legacyStages?: number;
   /** Must equal the gate's requirement in `LEVEL_GATES` (checked at registration). */
   readonly requires: GateRequirement;
   /** Loads the scene code (keep it a dynamic `import()` so the level stays code-split). */

@@ -16,6 +16,7 @@ import { skillTierOf } from '../../learning/skill-tiers';
 import type { LevelLearning } from '../../levels/shared/level-types';
 import { StepMissBudget } from '../../levels/shared/step-miss-budget';
 import { appSettings } from '../../store/app-settings';
+import { kindTraits } from './english-kind-traits';
 import type { EnglishRunLive } from './english-run';
 import type { EnglishRunSpeech } from './english-run-speech';
 import type { EnglishRunShell } from './english-run-widgets';
@@ -125,8 +126,9 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     });
     if (rung === 1) {
       // R143: on a word-order item the first hint must do something visible,
-      // not just a line of encouragement — it places the first word.
-      if (item.kind === 'order-words') widget.helpOnce();
+      // not just a line of encouragement — it places the first word. The
+      // traits table drives which kinds help here (only order-words today).
+      if (kindTraits(item.kind).helpOnceOnRung1) widget.helpOnce();
       shell.say(tei('hintEncourage'));
     } else if (rung === 2) {
       widget.helpOnce();

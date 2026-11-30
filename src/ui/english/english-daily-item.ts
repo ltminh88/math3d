@@ -30,6 +30,7 @@ import {
   speakDaily,
   takeMutedPrompt,
 } from './english-daily-speaker';
+import { kindTraits } from './english-kind-traits';
 import { setEnglishRunLive } from './english-run';
 import { tei } from './english-strings';
 import type { EnglishWidget, EnglishWidgetHooks } from './english-widget-layout';
@@ -61,7 +62,10 @@ export function mountEnglishDailyItem(opts: {
   const { skillId, box, isLast, rng, signal, cb } = opts;
   // Look skills build from their Look home unit; CEC skills from the CEC one.
   const unit = skillId.startsWith('en-look-') ? lookUnitForSkill(skillId) : unitForSkill(skillId);
-  const kinds = kindsForSkill(skillId);
+  // Daily practice excludes tracing (Q3): a trace item needs the pad, not a
+  // dialog round — 3A ships the compact daily trace item instead.
+  const kinds = kindsForSkill(skillId).filter((k) => k !== 'trace-letter');
+  if (kinds.length === 0) throw new Error('mountEnglishDailyItem: no daily kind');
   const kind = kinds[Math.floor(rng() * kinds.length)] as EnglishItemKind;
   const item = generateItem(skillId, kind, skillTierOf({ box }), unit, rng);
   const budget = new StepMissBudget();
@@ -164,9 +168,8 @@ export function mountEnglishDailyItem(opts: {
     const rung = budget.takeHint(2);
     setEnglishRunLive({ round: 1, total: 1, done: false, skillId, item, hintRung: rung });
     if (rung === 1) {
-      // R143: as on the island — the first hint on a word-order item places
-      // the first word, so it is visible, not just a line of encouragement.
-      if (item.kind === 'order-words') widget.helpOnce();
+      // R143: the first hint must do something visible — the traits table drives which kinds help here.
+      if (kindTraits(item.kind).helpOnceOnRung1) widget.helpOnce();
       say(tei('hintEncourage'));
     } else if (rung === 2) {
       widget.helpOnce();

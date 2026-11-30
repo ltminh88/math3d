@@ -82,8 +82,14 @@ function withStageLine(levelId: string, base: string): string {
   if (!definition || definition.stages <= 1) return base;
   const progress = connectedStore()?.getSnapshot().levelProgress[levelId];
   const stageStars = progress?.stageStars ?? [];
-  if (stagesCompleted({ stages: definition.stages, stageStars }) >= definition.stages) return base;
-  const next = nextStage({ stages: definition.stages, stageStars });
+  const stageProgress = {
+    stages: definition.stages,
+    stageStars,
+    legacyStages: definition.legacyStages,
+    unlockStars: definition.unlockStars,
+  };
+  if (stagesCompleted(stageProgress) >= definition.stages) return base;
+  const next = nextStage(stageProgress);
   return `${base} · ${tl('stageLine', { n: next, m: definition.stages })}`;
 }
 

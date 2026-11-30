@@ -1,5 +1,6 @@
 import { isFactKey } from '../learning/fact-key';
 import type { SessionDelta } from '../learning/learning-types';
+import { MAX_STAGES } from './stage-limits';
 
 const MAX_FACTS = 300;
 const MAX_LEVEL_PROGRESS = 1000;
@@ -43,8 +44,9 @@ export function validateDelta(delta: SessionDelta, activeProfileId: string): voi
       (l.progress !== undefined && (!isNonNegInt(l.progress) || l.progress > MAX_LEVEL_PROGRESS)) ||
       (l.stageStars !== undefined &&
         (!Array.isArray(l.stageStars) ||
-          // Plan max is 6 stages, plus the 7th-stage contingency (phase 00) — 8 leaves room.
-          l.stageStars.length > 8 ||
+          // Shared stage limit (Phase 0): the two English books grow to
+          // 49/52 stages, so the old 8-entry cap no longer holds.
+          l.stageStars.length > MAX_STAGES ||
           l.stageStars.some((s) => !Number.isInteger(s) || s < 0 || s > 3)))
     ) {
       fail(`level ${id}`);

@@ -286,8 +286,8 @@ describe('M3D1/M3D3/M3D4 still decode exactly as shipped', () => {
     ).not.toBe('no error');
   });
 
-  it('a version 7 code is rejected', () => {
-    expect(reason(() => decodeSaveCode(code(7, {})))).toBe('version');
+  it('a version 8 code is rejected', () => {
+    expect(reason(() => decodeSaveCode(code(8, {})))).toBe('version');
   });
 
   it('knows every level a gate opens (a new gate needs no new version now)', () => {

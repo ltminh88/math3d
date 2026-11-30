@@ -3,11 +3,11 @@
 // of CEC literals. CEC becomes book `cec`, no behaviour change — the
 // descriptor mirrors today's constants (see the test). Look 1 (Phase 4) reads
 // its real units from `content/look/look-units.ts`.
-import { lookUnitForStage } from './content/look/look-units';
-import { unitForStage } from './content/units';
+
+import { LOOK_UNITS, lookUnitForStage } from './content/look/look-units';
+import { ENGLISH_UNITS, unitForStage } from './content/units';
 import { ENGLISH_SKILL_IDS } from './english-skill-entries';
 import type { EnglishBookId, EnglishSkillId, EnglishUnit } from './english-types';
-import { ENGLISH_LETTER_BLOCKS } from './english-types';
 import { LOOK_SKILL_IDS } from './look-skill-ids';
 
 /**
@@ -21,6 +21,8 @@ export interface EnglishBook {
   readonly levelId: 'island' | 'look';
   readonly stages: number;
   readonly rounds: number;
+  /** Rounds in one run of this stage (a unit may override the book's 8). */
+  readonly roundsFor: (stage: number) => number;
   readonly stageNames: readonly string[];
   readonly skillIds: readonly EnglishSkillId[];
   readonly unitForStage: (stage: number) => EnglishUnit;
@@ -28,23 +30,14 @@ export interface EnglishBook {
   readonly spelling: 'en-GB' | 'en-US';
 }
 
-/** CEC stage names, derived from the letter blocks ('a-d' → 'A–D', …, 'A–Z' review). */
-const CEC_STAGE_NAMES: readonly string[] = Object.freeze([
-  ...ENGLISH_LETTER_BLOCKS.map((b) => b.toUpperCase().replace('-', '–')),
-  'A–Z',
-]);
+/**
+ * CEC stage names, derived from the unit table ('A–D', …, 'A–Z' review) — never
+ * hard-listed, so an appended stage shows its own title without a code change.
+ */
+const CEC_STAGE_NAMES: readonly string[] = Object.freeze(ENGLISH_UNITS.map((u) => u.title));
 
-/** Look 1 stage names (Phase 4 stage plan: Starter, U1–2 … U11–12, review). */
-const LOOK_STAGE_NAMES: readonly string[] = Object.freeze([
-  'Starter',
-  'U1–2',
-  'U3–4',
-  'U5–6',
-  'U7–8',
-  'U9–10',
-  'U11–12',
-  'Review',
-]);
+/** Look 1 stage names, derived from the unit table ('Starter', 'U1–2', …, 'Review'). */
+const LOOK_STAGE_NAMES: readonly string[] = Object.freeze(LOOK_UNITS.map((u) => u.title));
 
 /**
  * Whether a book has any playable words. A stage with no unit yet (the
@@ -68,8 +61,9 @@ export const ENGLISH_BOOKS: Readonly<Record<EnglishBookId, EnglishBook>> = Objec
   cec: Object.freeze({
     id: 'cec',
     levelId: 'island',
-    stages: 8,
+    stages: ENGLISH_UNITS.length,
     rounds: 8,
+    roundsFor: (stage: number) => unitForStage(stage).rounds ?? 8,
     stageNames: CEC_STAGE_NAMES,
     skillIds: ENGLISH_SKILL_IDS,
     unitForStage,
@@ -80,8 +74,9 @@ export const ENGLISH_BOOKS: Readonly<Record<EnglishBookId, EnglishBook>> = Objec
   look: Object.freeze({
     id: 'look',
     levelId: 'look',
-    stages: 8,
+    stages: LOOK_UNITS.length,
     rounds: 8,
+    roundsFor: (stage: number) => lookUnitForStage(stage).rounds ?? 8,
     stageNames: LOOK_STAGE_NAMES,
     skillIds: LOOK_SKILL_IDS,
     unitForStage: lookUnitForStage,

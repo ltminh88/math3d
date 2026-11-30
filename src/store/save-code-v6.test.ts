@@ -11,7 +11,6 @@ import {
   decodeSaveCode,
   encodeSaveCodeV6,
   importOfDecodedSaveCode,
-  SAVE_CODE_VERSION,
   SaveCodeError,
 } from './save-code-codec';
 import { newProfile } from './save-schema';
@@ -63,11 +62,8 @@ const code = (version: number, payload: unknown): string => {
 };
 
 describe('M3D6 save code', () => {
-  it('is the version export writes', () => {
-    expect(SAVE_CODE_VERSION).toBe(6);
-    expect(encodeSaveCodeV6(snapshot(), audio)).toMatch(/^M3D6-[A-Za-z0-9_-]+-[0-9a-f]{8}$/);
-  });
-
+  // The "version export writes" and "version 8 rejected" assertions live in
+  // save-code-v7.test.ts now that export writes M3D7.
   it('round-trips three spots plus decor', () => {
     const { records } = importOfDecodedSaveCode(
       decodeSaveCode(encodeSaveCodeV6(snapshot(), audio)),
@@ -162,7 +158,7 @@ describe('M3D6 save code', () => {
       expect(reason(() => decodeSaveCode(code(6, bad)))).not.toBe('no error');
   });
 
-  it('a version 7 code is rejected', () => {
-    expect(reason(() => decodeSaveCode(code(7, {})))).toBe('version');
+  it('a version 7 code still decodes (M3D7 is the current version now)', () => {
+    expect(decodeSaveCode(code(7, {}))).toMatchObject({ version: 7 });
   });
 });
