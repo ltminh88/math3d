@@ -1,7 +1,9 @@
 // Sticker book derivation (phase 12, pure): a sticker is earned ⟺ its unit reached Leitner
 // box 4+. The book reads the fact/skill stats the store already holds, so stickers need no
 // storage: an old save's boxes *are* its stickers, and nothing can desync from real mastery.
+import { isEnglishSkillPlannable } from '../english/engine/item-planner';
 import { ENGLISH_SKILL_IDS } from '../english/english-skill-entries';
+import type { EnglishSkillId } from '../english/english-types';
 import { LOOK_SKILL_IDS } from '../english/look-skill-ids';
 import { divFactsForTables, mulFactsForTables } from './curriculum-tables';
 import { type FactKey, skillKey } from './fact-key';
@@ -160,6 +162,15 @@ export function deriveStickers(stats: Stats): Sticker[] {
   for (const topic of STICKER_TOPICS) {
     if (topic === 'tables') continue;
     for (const skill of TOPIC_SKILLS[topic]) {
+      // R204: an English skill no run can play yet has no sticker — the child
+      // must never see a cell it cannot earn. (3A/3B unhide it by scheduling
+      // the skill in a stage map, which flips isEnglishSkillPlannable.)
+      if (
+        (topic === 'english' || topic === 'english-look') &&
+        !isEnglishSkillPlannable(skill as EnglishSkillId)
+      ) {
+        continue;
+      }
       const box = boxOf(skillKey(skill));
       stickers.push({ id: `sk:${skill}`, topic, earned: box >= STICKER_EARN_BOX, box });
     }

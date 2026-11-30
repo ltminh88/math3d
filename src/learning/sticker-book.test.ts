@@ -3,6 +3,8 @@ import { expect, it } from 'vitest';
 // Sticker book derivation (phase 12): a skill at box 4 is earned, a table at 13 of its 18
 // mul+div facts; a fresh profile owns nothing; an old save's boxes derive the same stickers.
 import { ENGLISH_SKILL_IDS } from '../english/english-skill-entries';
+import { isEnglishSkillPlannable } from '../english/engine/item-planner';
+import type { EnglishSkillId } from '../english/english-types';
 import { LOOK_SKILL_IDS } from '../english/look-skill-ids';
 import { divFactsForTables, mulFactsForTables } from './curriculum-tables';
 import type { FactKey } from './fact-key';
@@ -28,9 +30,15 @@ function tableStats(table: number, atBox4: number): Record<FactKey, FactStat> {
   return stats;
 }
 
-it('fresh stats: one sticker per catalog skill and table, none earned', () => {
+it('fresh stats: one sticker per playable catalog skill and table, none earned', () => {
   const stickers = deriveStickers({});
-  expect(stickers).toHaveLength(SKILL_CATALOG.length + STICKER_TABLES.length);
+  // R204: the eight new-kind English skills have no sticker yet, so the book
+  // holds the playable catalog only (the count follows isEnglishSkillPlannable,
+  // so 3A/3B unhide skills by scheduling them, without touching this test).
+  const playable = SKILL_CATALOG.filter(
+    (s) => s.family !== 'english' || isEnglishSkillPlannable(s.id as EnglishSkillId),
+  ).length;
+  expect(stickers).toHaveLength(playable + STICKER_TABLES.length);
   expect(stickers.filter((s) => s.earned)).toHaveLength(0);
   expect(topicProgress(stickers, 'tables')).toEqual({ earned: 0, total: STICKER_TABLES.length });
   expect(topicProgress(stickers, 'remainder')).toEqual({ earned: 0, total: 2 });
@@ -62,14 +70,47 @@ it('fresh stats: one sticker per catalog skill and table, none earned', () => {
   });
 });
 
-it('every catalog skill has exactly one sticker, and no other skill sticker exists', () => {
+it('every playable catalog skill has exactly one sticker; the eight new-kind skills have none', () => {
   const stickers = deriveStickers({});
   const skillStickers = stickers.filter((s) => s.id.startsWith('sk:'));
-  expect(skillStickers).toHaveLength(SKILL_CATALOG.length);
+  const playable = SKILL_CATALOG.filter(
+    (s) => s.family !== 'english' || isEnglishSkillPlannable(s.id as EnglishSkillId),
+  );
+  expect(skillStickers).toHaveLength(playable.length);
   const ids = new Set(skillStickers.map((s) => s.id.slice(3)));
-  expect([...ids].sort()).toEqual(SKILL_CATALOG.map((s) => s.id).sort());
+  expect([...ids].sort()).toEqual(playable.map((s) => s.id).sort());
+  // R204: the eight new-kind skills (3A/3B own their stage maps) have no sticker.
+  for (const id of [
+    'en-trace-lower',
+    'en-trace-upper',
+    'en-initial-sound-match',
+    'en-listen-sentence',
+    'en-look-trace',
+    'en-look-initial-sound-match',
+    'en-look-listen-sentence',
+    'en-look-read-answer',
+  ]) {
+    expect(ids.has(id)).toBe(false);
+  }
   const tables = stickers.filter((s) => s.topic === 'tables').map((s) => s.id);
   expect(tables).toEqual(STICKER_TABLES.map((t) => `table:${t}`));
+});
+
+it('R204: a box-4 stat for an unplayable skill earns no sticker (stale stats stay hidden)', () => {
+  const stickers = deriveStickers({
+    'sk:en-trace-lower': stat(4),
+    'sk:en-look-read-answer': stat(4),
+  });
+  expect(stickers.find((s) => s.id === 'sk:en-trace-lower')).toBeUndefined();
+  expect(stickers.find((s) => s.id === 'sk:en-look-read-answer')).toBeUndefined();
+  expect(topicProgress(stickers, 'english')).toEqual({
+    earned: 0,
+    total: ENGLISH_SKILL_IDS.filter(isEnglishSkillPlannable).length,
+  });
+  expect(topicProgress(stickers, 'english-look')).toEqual({
+    earned: 0,
+    total: LOOK_SKILL_IDS.filter(isEnglishSkillPlannable).length,
+  });
 });
 
 it('a skill at box 4 is earned, at box 3 it is not, at box 5 it stays earned', () => {
@@ -97,8 +138,14 @@ it('a Look skill at box 4 is earned on the Look 1 page, at box 3 it is not', () 
   expect(deriveStickers({ 'sk:en-look-u1-words': stat(3) })).toContainEqual(
     expect.objectContaining({ id: 'sk:en-look-u1-words', earned: false, box: 3 }),
   );
-  expect(topicProgress(deriveStickers({}), 'english-look')).toEqual({ earned: 0, total: 33 });
-  expect(topicProgress(deriveStickers({}), 'english')).toEqual({ earned: 0, total: 45 });
+  expect(topicProgress(deriveStickers({}), 'english-look')).toEqual({
+    earned: 0,
+    total: LOOK_SKILL_IDS.filter(isEnglishSkillPlannable).length,
+  });
+  expect(topicProgress(deriveStickers({}), 'english')).toEqual({
+    earned: 0,
+    total: ENGLISH_SKILL_IDS.filter(isEnglishSkillPlannable).length,
+  });
 });
 
 it('a table needs 13 of 18 facts at box 4 (70%): 13 earns, 12 does not', () => {
@@ -177,13 +224,14 @@ it('empty family topics stay hidden until their skills exist', () => {
     earned: 0,
     total: skillsOfFamily('arithmetic').length,
   });
-  // The English page holds only the 41 CEC skills; the Look page holds the 29.
+  // The English page holds only the 41 playable CEC skills (R204: the four
+  // new-kind skills have no sticker yet); the Look page holds the 29.
   expect(topicProgress(stickers, 'english')).toEqual({
     earned: 0,
-    total: ENGLISH_SKILL_IDS.length,
+    total: ENGLISH_SKILL_IDS.filter(isEnglishSkillPlannable).length,
   });
   expect(topicProgress(stickers, 'english-look')).toEqual({
     earned: 0,
-    total: LOOK_SKILL_IDS.length,
+    total: LOOK_SKILL_IDS.filter(isEnglishSkillPlannable).length,
   });
 });
