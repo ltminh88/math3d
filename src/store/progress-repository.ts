@@ -13,6 +13,7 @@ import {
   type LevelProgress,
   metaDailyKey,
   metaGameKey,
+  metaRewardWeekKey,
   metaSessionCountKey,
   type Profile,
 } from './save-schema';
@@ -40,6 +41,8 @@ export interface GameSnapshot {
   gameMeta: GameMeta;
   /** Daily-practice progress; absent when no daily run was ever counted. */
   daily?: DailyProgress;
+  /** Monday's day number of the week a real reward was bought (S3); absent = never. */
+  rewardWeekStart?: number;
 }
 
 /** Keeps only correctly typed fields of a stored game meta record. */
@@ -86,7 +89,7 @@ export function newLevelProgress(profileId: string, levelId: string): LevelProgr
 export async function loadSnapshot(db: GameDb, profile: Profile): Promise<GameSnapshot> {
   const id = profile.id;
   const tx = db.transaction(ALL_STORES, 'readonly');
-  const [facts, levels, wallet, owned, count, game, daily] = await Promise.all([
+  const [facts, levels, wallet, owned, count, game, daily, rewardWeek] = await Promise.all([
     tx.objectStore('factStats').index('byProfile').getAll(id),
     tx.objectStore('levelProgress').index('byProfile').getAll(id),
     tx.objectStore('wallet').get(id),
@@ -94,6 +97,7 @@ export async function loadSnapshot(db: GameDb, profile: Profile): Promise<GameSn
     tx.objectStore('meta').get(metaSessionCountKey(id)),
     tx.objectStore('meta').get(metaGameKey(id)),
     tx.objectStore('meta').get(metaDailyKey(id)),
+    tx.objectStore('meta').get(metaRewardWeekKey(id)),
     tx.done,
   ]);
   const factStats: Record<FactKey, FactStat> = {};
@@ -112,6 +116,9 @@ export async function loadSnapshot(db: GameDb, profile: Profile): Promise<GameSn
     sessionCount: typeof count?.value === 'number' ? count.value : 0,
     gameMeta: sanitizeGameMeta(game?.value),
     daily: sanitizeDaily(daily?.value),
+    ...(typeof rewardWeek?.value === 'number' && rewardWeek.value >= 0
+      ? { rewardWeekStart: rewardWeek.value }
+      : {}),
   };
 }
 

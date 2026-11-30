@@ -4,6 +4,7 @@ import type { PurchaseResult } from './cosmetic-purchase-transaction';
 import type { OpenDbOrMemoryOptions } from './open-game-db-with-memory-fallback';
 import type { ProgressRecords, ReplaceOptions } from './profile-replacement';
 import type { GameSnapshot } from './progress-repository';
+import type { RewardPurchaseResult } from './reward-purchase-transaction';
 import type { DailyProgress, EquippedCosmetics, GameMeta } from './save-schema';
 
 /** Fired after the outbox gained an item (session finished or cosmetic bought). Phase 09 flushes on it. */
@@ -42,6 +43,12 @@ export interface GameStore {
   commitDailyRun(today: number): Promise<DailyRunCommit>;
   /** Atomic debit + ownership + outbox record. Price semantics live in src/shop. */
   purchaseCosmetic(cosmeticId: string, price: number): Promise<PurchaseResult>;
+  /**
+   * Atomic E debit + week record + outbox record for a real reward (S2/S3). `weekStart` is
+   * the Monday day number of the week the reward is bought in; a second buy in the same
+   * week is refused without writing anything. Price semantics live in src/shop.
+   */
+  purchaseReward(rewardId: string, price: number, weekStart: number): Promise<RewardPurchaseResult>;
   /**
    * Stores the whole multi-equip value (phase 23). The caller computes it with the
    * shop reducer; ownership is the shop's concern (default items are never "purchased").

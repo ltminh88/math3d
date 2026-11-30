@@ -186,4 +186,29 @@ describe('M3D7 save code', () => {
     expect(reason(() => decodeSaveCode(code(7, { ec: -1 })))).toBe('payload');
     expect(reason(() => decodeSaveCode(code(7, { ec: 1.5 })))).toBe('payload');
   });
+
+  it('round-trips the reward week through the optional rw field (S3)', () => {
+    const snap = snapshot();
+    snap.rewardWeekStart = 20423;
+    expect(snapshotToCompactV7(snap, audio)).toHaveProperty('rw', 20423);
+    const { records } = importOfDecodedSaveCode(decodeSaveCode(encodeSaveCodeV7(snap, audio)), AT);
+    expect(records.rewardWeekStart).toBe(20423);
+  });
+
+  it('omits rw when no reward was bought, and an old code imports with no week', () => {
+    expect(snapshotToCompactV7(snapshot(), audio)).not.toHaveProperty('rw');
+    const { records } = importOfDecodedSaveCode(
+      decodeSaveCode(encodeSaveCodeV7(snapshot(), audio)),
+      AT,
+    );
+    expect(records.rewardWeekStart).toBeUndefined();
+    const old = importOfDecodedSaveCode(decodeSaveCode(SHIPPED_M3D6_CODE), AT);
+    expect(old.records.rewardWeekStart).toBeUndefined();
+  });
+
+  it('rejects an out-of-range rw field whole', () => {
+    expect(reason(() => decodeSaveCode(code(7, { rw: 100_001 })))).toBe('payload');
+    expect(reason(() => decodeSaveCode(code(7, { rw: -1 })))).toBe('payload');
+    expect(reason(() => decodeSaveCode(code(7, { rw: 1.5 })))).toBe('payload');
+  });
 });

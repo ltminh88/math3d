@@ -14,7 +14,9 @@ const raw = defineStrings('shop', {
     'tab-vlm-outfit': 'Đồ cho {guide}',
     'tab-avatar-outfit': 'Đồ cho bạn',
     'tab-village-decor': 'Trang trí làng',
+    'tab-rewards': 'Phần thưởng thật',
     price: '{price} xu',
+    priceE: '{price} xu E',
     stateEquipped: 'Đang dùng',
     stateOwned: 'Đã có',
     buy: 'Mua',
@@ -29,6 +31,14 @@ const raw = defineStrings('shop', {
     worn: 'Tuyệt! {name} đã được dùng.',
     removed: 'Đã cất {name}.',
     notEnough: 'Chưa đủ xu rồi! Bạn cần thêm {missing} xu. Cùng {guide} giải thêm phép nhân nhé!',
+    rewardConfirm: 'Đổi {name} với {price} xu E nhé?',
+    rewardNotEnoughE:
+      'Chưa đủ xu E rồi! Bạn cần thêm {missing} xu E. Chơi thêm ở đảo tiếng Anh nhé!',
+    rewardAlreadyThisWeek: 'Tuần này bạn đã đổi một phần thưởng rồi!',
+    rewardNextWeek: 'Tuần sau mới đổi tiếp được (còn {days} ngày)',
+    rewardParentTitle: 'Cho bố mẹ xem nhé!',
+    rewardParentLine: '{name} · {date}',
+    rewardBought: 'Đã đổi {name}! Đưa thẻ này cho bố mẹ xem nhé.',
     failed: 'Cửa hàng đang bận. Bạn thử lại sau nhé!',
     unavailable: 'Cửa hàng chưa mở. Bạn đợi một chút nhé!',
     'vlm-star-band': 'Dải sao lấp lánh',
@@ -83,6 +93,12 @@ const raw = defineStrings('shop', {
     'decor-dragon-statue': 'Tượng rồng',
     'decor-rainbow-fountain': 'Đài phun cầu vồng',
     'decor-star-observatory': 'Đài quan sát sao',
+    'reward-mario-1h': 'Chơi game Mario 1 giờ',
+    'reward-pokemon-game-1h': 'Chơi game Pokémon 1 giờ',
+    'reward-pokemon-coin': 'Mua 1 xu Pokémon',
+    'reward-gift-20k': 'Một món quà 20 000đ',
+    'reward-gift-50k': 'Một món quà 50 000đ',
+    'reward-gift-100k': 'Một món quà 100 000đ',
   },
   en: {
     title: 'Village shop',
@@ -95,7 +111,9 @@ const raw = defineStrings('shop', {
     'tab-vlm-outfit': 'For {guide}',
     'tab-avatar-outfit': 'For you',
     'tab-village-decor': 'Village decor',
+    'tab-rewards': 'Real rewards',
     price: '{price} coins',
+    priceE: '{price} E coins',
     stateEquipped: 'In use',
     stateOwned: 'Owned',
     buy: 'Buy',
@@ -110,6 +128,14 @@ const raw = defineStrings('shop', {
     worn: 'Great! {name} is in use.',
     removed: '{name} put away.',
     notEnough: 'Not enough coins yet! You need {missing} more. Solve more with {guide}!',
+    rewardConfirm: 'Trade {name} for {price} E coins?',
+    rewardNotEnoughE:
+      'Not enough E coins yet! You need {missing} more. Play more on the English island!',
+    rewardAlreadyThisWeek: 'You already traded for a reward this week!',
+    rewardNextWeek: 'Next reward next week ({days} days left)',
+    rewardParentTitle: 'Show your parents!',
+    rewardParentLine: '{name} · {date}',
+    rewardBought: 'You traded for {name}! Show this card to your parents.',
     failed: 'The shop is busy. Please try again later!',
     unavailable: 'The shop is not open yet. Please wait a moment!',
     'vlm-star-band': 'Sparkly star band',
@@ -164,6 +190,12 @@ const raw = defineStrings('shop', {
     'decor-dragon-statue': 'Dragon statue',
     'decor-rainbow-fountain': 'Rainbow fountain',
     'decor-star-observatory': 'Star observatory',
+    'reward-mario-1h': 'Play Mario for 1 hour',
+    'reward-pokemon-game-1h': 'Play Pokémon for 1 hour',
+    'reward-pokemon-coin': 'Buy 1 Pokémon coin',
+    'reward-gift-20k': 'A 20,000đ gift',
+    'reward-gift-50k': 'A 50,000đ gift',
+    'reward-gift-100k': 'A 100,000đ gift',
   },
 });
 
@@ -175,3 +207,6 @@ export const tshop = (key: ShopKey, params?: Params): string =>
 
 /** Display name of a catalog item (its id is also its string key). */
 export const cosmeticName = (id: string): string => tshop(id as ShopKey);
+
+/** Display name of a real reward (its id is also its string key). */
+export const realRewardName = (id: string): string => tshop(id as ShopKey);

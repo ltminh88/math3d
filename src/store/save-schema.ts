@@ -123,6 +123,8 @@ export const META_LEGACY_IMPORT = 'legacyImport';
 export const metaSessionCountKey = (profileId: string): string => `sessionCount:${profileId}`;
 export const metaGameKey = (profileId: string): string => `game:${profileId}`;
 export const metaDailyKey = (profileId: string): string => `daily:${profileId}`;
+/** Monday's day number of the week a real reward was bought (S3); absent = never. */
+export const metaRewardWeekKey = (profileId: string): string => `reward-week:${profileId}`;
 
 /** Daily-practice progress (phase 01: shape frozen for M3D4; phase 11 owns the semantics). */
 export interface DailyProgress {

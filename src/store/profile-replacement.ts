@@ -13,6 +13,7 @@ import {
   META_LEGACY_IMPORT,
   metaDailyKey,
   metaGameKey,
+  metaRewardWeekKey,
   metaSessionCountKey,
   newProfile,
   type Profile,
@@ -32,6 +33,8 @@ export interface ProgressRecords {
   sessionCount?: number;
   /** Daily-practice progress (M3D4 `d` field); absent = no daily run counted yet. */
   daily?: DailyProgress;
+  /** Monday's day number of the week a real reward was bought (M3D7 `rw` field); absent = never. */
+  rewardWeekStart?: number;
 }
 
 export const emptyProgressRecords = (): ProgressRecords => ({
@@ -98,6 +101,8 @@ export async function writeReplacementProfile(
   const meta = tx.objectStore('meta');
   await meta.put({ key: metaGameKey(profileId), value: { ...records.gameMeta } });
   if (records.daily) await meta.put({ key: metaDailyKey(profileId), value: { ...records.daily } });
+  if (records.rewardWeekStart !== undefined)
+    await meta.put({ key: metaRewardWeekKey(profileId), value: records.rewardWeekStart });
   if (records.sessionCount)
     await meta.put({ key: metaSessionCountKey(profileId), value: records.sessionCount });
   await meta.put({ key: META_ACTIVE_PROFILE, value: profileId });
