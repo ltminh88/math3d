@@ -1,0 +1,158 @@
+{
+  "seed": 20261113,
+  "windowK": 5,
+  "lessonReplays": 10,
+  "freshDraw": true,
+  "boxAdvance": "every played key answered correctly first-try, box +1 (cap 5)",
+  "over2Before": 21,
+  "over2After": 13,
+  "lessons": [
+    {
+      "lesson": 4,
+      "before": 0.7666666666666667,
+      "after": 0.55
+    },
+    {
+      "lesson": 5,
+      "before": 0.7166666666666667,
+      "after": 0.65
+    },
+    {
+      "lesson": 6,
+      "before": 0.7,
+      "after": 0.6166666666666667
+    },
+    {
+      "lesson": 8,
+      "before": 0.31666666666666665,
+      "after": 0.06666666666666667
+    },
+    {
+      "lesson": 9,
+      "before": 0.7166666666666667,
+      "after": 0.6166666666666667
+    },
+    {
+      "lesson": 10,
+      "before": 0.7166666666666667,
+      "after": 0.6333333333333333
+    },
+    {
+      "lesson": 11,
+      "before": 0.7166666666666667,
+      "after": 0.65
+    },
+    {
+      "lesson": 12,
+      "before": 0.7166666666666667,
+      "after": 0.6166666666666667
+    },
+    {
+      "lesson": 14,
+      "before": 0.16666666666666666,
+      "after": 0
+    },
+    {
+      "lesson": 15,
+      "before": 0.5166666666666667,
+      "after": 0.26666666666666666
+    },
+    {
+      "lesson": 16,
+      "before": 0.2833333333333333,
+      "after": 0.3
+    },
+    {
+      "lesson": 17,
+      "before": 0.3,
+      "after": 0
+    },
+    {
+      "lesson": 32,
+      "before": 0.2833333333333333,
+      "after": 0
+    },
+    {
+      "lesson": 41,
+      "before": 0.6166666666666667,
+      "after": 0.16666666666666666
+    },
+    {
+      "lesson": 44,
+      "before": 0.03333333333333333,
+      "after": 0
+    },
+    {
+      "lesson": 47,
+      "before": 0.25,
+      "after": 0
+    },
+    {
+      "lesson": 52,
+      "before": 0.03333333333333333,
+      "after": 0.2
+    },
+    {
+      "lesson": 56,
+      "before": 0.25,
+      "after": 0
+    },
+    {
+      "lesson": 68,
+      "before": 0.2,
+      "after": 0.05
+    },
+    {
+      "lesson": 69,
+      "before": 0.1,
+      "after": 0
+    },
+    {
+      "lesson": 78,
+      "before": 0.08333333333333333,
+      "after": 0
+    }
+  ],
+  "b4TopRepeatersBoxAdvance": [
+    {
+      "signature": "div:18/2",
+      "count": 4
+    },
+    {
+      "signature": "div:8/2",
+      "count": 4
+    },
+    {
+      "signature": "mul:3x5",
+      "count": 4
+    },
+    {
+      "signature": "div:10/2",
+      "count": 3
+    },
+    {
+      "signature": "div:20/2",
+      "count": 3
+    },
+    {
+      "signature": "div:25/5",
+      "count": 3
+    },
+    {
+      "signature": "div:50/5",
+      "count": 3
+    },
+    {
+      "signature": "mul:2x6",
+      "count": 3
+    },
+    {
+      "signature": "mul:5x8",
+      "count": 3
+    },
+    {
+      "signature": "mul:5x9",
+      "count": 3
+    }
+  ]
+}

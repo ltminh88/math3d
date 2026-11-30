@@ -18,7 +18,13 @@ import { itemFingerprint } from '../../src/practice/item-fingerprint';
 import { itemForSkill } from '../../src/practice/item-for-skill';
 import type { ReasoningItem } from '../../src/reasoning/reasoning-types';
 import { itemSignature } from './pool-counting';
-import { advanceAttempts, type RunRecord, recordRuns, syntheticStats } from './repeat-metrics';
+import {
+  advanceAttempts,
+  advanceAttemptsCorrect,
+  type RunRecord,
+  recordRuns,
+  syntheticStats,
+} from './repeat-metrics';
 
 /** The game's run-draw rng: the run seed xored with the golden-ratio constant
  * (`practice-run.ts`), so planning and drawing never share a stream. */
@@ -109,6 +115,10 @@ function cloneStats(
 /**
  * Replays one lesson `runs` times. Stats advance by the run's attempts, so the
  * seed moves exactly like a replay in the game. Returns one record per run.
+ * `boxAdvance` (T4 re-measure): each played key is answered correctly, so
+ * its box moves up one — the planner then rotates to new facts instead of
+ * re-picking the same lowest-box ones. Measurement only; the planner itself
+ * is unchanged.
  */
 export function simulateLessonRuns(
   lessonN: number,
@@ -117,6 +127,7 @@ export function simulateLessonRuns(
     profileId?: string;
     draw?: DrawItem;
     freshDraw?: boolean;
+    boxAdvance?: boolean;
     stats?: Record<FactKey, FactStat>;
   } = {},
 ): RunRecord[] {
@@ -132,7 +143,8 @@ export function simulateLessonRuns(
     const runRng = mulberry32(seed ^ DRAW_XOR);
     allSigs.push(keys.map((k) => signatureOfKey(k, stats, runRng, draw)));
     endRun();
-    advanceAttempts(stats, keys);
+    if (opts.boxAdvance) advanceAttemptsCorrect(stats, keys);
+    else advanceAttempts(stats, keys);
   }
   return recordRuns(allSigs);
 }
