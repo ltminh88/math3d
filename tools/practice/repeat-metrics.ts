@@ -107,11 +107,15 @@ export function advanceAttempts(stats: Record<FactKey, FactStat>, keys: readonly
  * `applyAttempt` for a clean first-try correct answer (ms < advanceMs, no
  * hint), capped at LEITNER.maxBox. Models a child who answers everything
  * right, so the planner's weakest-box-first order rotates to new facts
- * instead of re-picking the same lowest-box ones every replay.
+ * instead of re-picking the same lowest-box ones every replay. When
+ * `seenAt` is given, the played keys are also stamped with it, so the
+ * planner's least-recently-seen tie-break (R174) can tell a just-played
+ * key from one not seen in a while.
  */
 export function advanceAttemptsCorrect(
   stats: Record<FactKey, FactStat>,
   keys: readonly FactKey[],
+  seenAt?: number,
 ): void {
   for (const k of keys) {
     const s = stats[k];
@@ -119,6 +123,7 @@ export function advanceAttemptsCorrect(
       s.attempts += 1;
       s.correct += 1;
       s.box = Math.min(LEITNER.maxBox, s.box + 1);
+      if (seenAt !== undefined) s.lastSeenAt = seenAt;
     }
   }
 }

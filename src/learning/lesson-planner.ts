@@ -87,7 +87,11 @@ export function plannableKeys(
   return skillsOfLesson(lessonN).filter((k) => hasGenerator(k) && renderable(k));
 }
 
-/** A lesson run: the lesson's plannable keys, weakest box first, round-robin. */
+/** A lesson run: the lesson's plannable keys, weakest box first, round-robin.
+ * Within one box, the least-recently-seen key goes first (R174 tie-break,
+ * same rule mix runs already use in `spreadMixWeakestFirst`): a lower box
+ * always wins, but among equal boxes a replay reaches fresh facts instead
+ * of the ones just played. */
 export function planLessonRun(
   lessonN: number,
   stats: Stats,
@@ -101,8 +105,12 @@ export function planLessonRun(
   const keys = plannableKeys(lessonN, renderable);
   if (keys.length === 0) return [];
   const boxOf = (k: FactKey): number => stats[k]?.box ?? 1;
-  // Shuffled first so the stable sort below breaks box ties deterministically by seed.
-  const ordered = shuffle(rng, keys).sort((a, b) => boxOf(a) - boxOf(b));
+  const lastSeenOf = (k: FactKey): number => stats[k]?.lastSeenAt ?? 0;
+  // Shuffled first so the stable sort below breaks (box, lastSeenAt) ties
+  // deterministically by seed.
+  const ordered = shuffle(rng, keys).sort(
+    (a, b) => boxOf(a) - boxOf(b) || lastSeenOf(a) - lastSeenOf(b),
+  );
   const spread = lesson.kind === 'mix' ? spreadMixWeakestFirst(ordered, lesson, stats) : ordered;
   const skills = spread.filter(isSkillKey);
   // Round-robin: one item per key, then up to five more rounds over skill keys only (a

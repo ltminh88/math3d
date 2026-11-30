@@ -128,6 +128,35 @@ box advance made things worse — must be re-measured with the tie-break
 too: their pools are small, so the tie-break may concentrate picks
 further instead of spreading them.
 
+## T4 re-measure with the tie-break (R174, 2026-11-30)
+
+Done on the R172 branch (+ this branch's planner change), same meter, 10
+replays, fresh draw ON + box advance + `lastSeenAt` stamped per run.
+Numbers in `repeat-after-tiebreak.json`. Lessons above 2%: **13 → 11**.
+
+| Lesson | Box advance only | + tie-break |
+|---|---|---|
+| B4 Bảng nhân 2, 5 và bảng chia 2, 5 | 55.0% | 48.3% |
+| B5 Bảng nhân 3, bảng chia 3 | 65.0% | 61.7% |
+| B6 / B9 / B10 / B11 / B12 (bảng 4 / 6 / 7 / 8 / 9) | 61.7–65.0% | 61.7% |
+| B8 Luyện tập chung | 6.7% | 0.0% |
+| B15 Luyện tập chung | 26.7% | 16.7% |
+| B41 Ôn tập nhân, chia phạm vi 100, 1 000 | 16.7% | 0.0% |
+| B16 Điểm ở giữa, trung điểm | 30.0% | 30.0% (không tệ đi) |
+| B52 Diện tích hình chữ nhật, hình vuông | 20.0% | 20.0% (không tệ đi) |
+| B68 Tiền Việt Nam | 5.0% | 5.0% |
+
+The tie-break is a real but bounded improvement: it clears B8 and B41
+and trims the table lessons by a few points, but B5/B6/B9–B12 sit at
+61.7% (37/60). The binding constraint is structural: each box level
+holds only ~7 of B4's 35 facts, so the weakest tier is always small, and
+the run still takes the 6 weakest — the tie-break only orders inside
+that tier. With box priority kept (R174), the remaining lever for the
+table lessons is content (more facts per lesson) or a lesson-specific
+T4 target for fact-heavy lessons — not a stronger draw rule. B16/B52
+did not move at all under the tie-break: their pools are small enough
+that the same few keys stay weakest whatever the order inside a box.
+
 Two lessons moved the other way: B16 15→17 and B17 15→18 seen in previous
 5. Both drill small-pool geometry skills (`geo-midpoint`,
 `geo-midpoint-length`, `geo-radius-diameter`); when the pool is exhausted

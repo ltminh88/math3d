@@ -143,7 +143,10 @@ export function simulateLessonRuns(
     const runRng = mulberry32(seed ^ DRAW_XOR);
     allSigs.push(keys.map((k) => signatureOfKey(k, stats, runRng, draw)));
     endRun();
-    if (opts.boxAdvance) advanceAttemptsCorrect(stats, keys);
+    // R174: stamp lastSeenAt with the run number (+1, so a played key sorts
+    // after a never-played one) when boxes advance, so the planner's
+    // least-recently-seen tie-break can rotate the run to fresh keys.
+    if (opts.boxAdvance) advanceAttemptsCorrect(stats, keys, r + 1);
     else advanceAttempts(stats, keys);
   }
   return recordRuns(allSigs);
