@@ -54,6 +54,24 @@ describe('session recorder', () => {
     expect(delta.eCoins).toBe(5);
   });
 
+  it('a session-level coinKind pays the whole run in E (English island host)', () => {
+    let t = 1000;
+    const r = createSessionRecorder({
+      profileId: 'p1',
+      levelId: 'island',
+      sessionNo: 3,
+      getStat: () => undefined,
+      now: () => (t += 10),
+      newId: () => 'batch-1',
+      coinKind: 'E',
+    });
+    r.recordQuestion(clean('sk:en-cat'));
+    r.recordQuestion(clean('sk:en-dog'));
+    const { delta } = r.finish();
+    expect(delta.eCoins).toBe(10);
+    expect(delta.coins).toBe(0);
+  });
+
   it('omits eCoins from the delta when no English question was answered', () => {
     const r = make();
     r.recordQuestion(clean('mul:2x3'));

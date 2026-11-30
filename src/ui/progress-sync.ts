@@ -176,6 +176,7 @@ export async function commitLevelRun(
       committed = delta;
       gameState.progress.xp += delta.xp;
       gameState.progress.coins += delta.coins;
+      gameState.progress.eCoins += delta.eCoins ?? 0;
     },
   });
   await flushProgress();

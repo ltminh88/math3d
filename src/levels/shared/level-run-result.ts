@@ -13,6 +13,10 @@ import type { LevelResult } from './level-types';
 export const LEVEL_COMPLETE_BONUS = QUEST_COMPLETE_REWARD;
 const NO_BONUS = { xp: 0, coins: 0 } as const;
 
+/** The two English islands (S5): their per-answer coins and first-clear bonus pay in E. */
+export const isEnglishLevelId = (levelId: string): boolean =>
+  levelId === 'island' || levelId === 'look';
+
 /** The session to commit, or undefined when the run recorded nothing (left before answering). */
 export function levelRunToCommit(
   recorder: SessionRecorder,
@@ -35,6 +39,10 @@ export function firstCompletionBonus(levelId: string, run: SessionResult): Commi
   return (store: GameStore) => {
     const completes = (run.delta.levels[levelId]?.stars ?? 0) >= 1;
     const done = (store.getSnapshot().levelProgress[levelId]?.completedAt ?? 0) > 0;
-    return completes && !done ? LEVEL_COMPLETE_BONUS : NO_BONUS;
+    if (!completes || done) return NO_BONUS;
+    // S5: an English island's first-clear bonus pays in E, not T.
+    return isEnglishLevelId(levelId)
+      ? { xp: LEVEL_COMPLETE_BONUS.xp, coins: 0, eCoins: LEVEL_COMPLETE_BONUS.coins }
+      : LEVEL_COMPLETE_BONUS;
   };
 }

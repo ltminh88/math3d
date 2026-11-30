@@ -139,7 +139,9 @@ const onAnswered = (outcome: QuestionOutcome): void => {
   run.batch.recordQuestion(outcome, { xp: 0, coins: outcome.correct ? COINS_PER_CORRECT : 0 });
   if (outcome.correct) {
     run.correctCount += 1;
-    gameState.progress.coins += COINS_PER_CORRECT;
+    // S5: the optimistic wallet update follows the outcome's coin kind (E for English).
+    if (outcome.coinKind === 'E') gameState.progress.eCoins += COINS_PER_CORRECT;
+    else gameState.progress.coins += COINS_PER_CORRECT;
     refreshHud();
   }
 };

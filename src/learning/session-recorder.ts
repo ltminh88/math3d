@@ -57,6 +57,9 @@ export interface RecorderOptions {
   newId: () => string;
   /** Stage of this run (1-based, from the host): stages 2+ record their stars in `stageStars`. */
   stage?: number;
+  /** Default wallet for this run's coins (S5): 'E' for the English islands; a per-outcome
+   * `coinKind` wins over it (the daily run mixes math and English in one recorder). */
+  coinKind?: 'E';
 }
 
 export interface SessionRecorder {
@@ -140,7 +143,7 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
 
       const reward = questionReward(o);
       xp += reward.xp;
-      if (o.coinKind === 'E') eCoins += reward.coins;
+      if ((o.coinKind ?? opts.coinKind) === 'E') eCoins += reward.coins;
       else coins += reward.coins;
       total += 1;
       if (o.correct && o.firstTry && !o.usedHint) firstTryClean += 1;
