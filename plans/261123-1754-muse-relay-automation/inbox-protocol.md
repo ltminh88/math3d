@@ -83,6 +83,7 @@ Hạn mức: 41%
     - Rule 13 sau khi gộp: xoá nhánh local + remote của PR, **giữ lại** thư mục worktree để dùng tiếp (chỉ cần `git switch` sang nhánh khác trước khi xoá nhánh).
     - Nếu lệnh `git switch`/`git fetch` vẫn bị cờ → gửi `WAITING` như rule 10.
 15. **E2e trên máy chỉ chạy phần em đụng tới (anh chủ dự án duyệt 30/11, cùng đợt tăng tốc CI):** trước khi push, chạy unit + tsc + lint đầy đủ, còn e2e chỉ chạy các spec em sửa hoặc đụng tới, trên **desktop-chromium**. Chỉ chạy thêm tablet-portrait khi đổi giao diện chạm hay bố cục. CI chạy đủ 4 loại máy, nên đừng ngồi chờ e2e trên máy hàng giờ.
+16. **Không bao giờ ngồi chờ (anh chủ dự án yêu cầu 30/11):** mỗi Muse có một plan riêng (muse-88: `plans/261130-1445-english-island-expansion/`, muse-min: `plans/261130-1530-math3-full-exercise-types/`). Xong một việc thì TỰ lấy phase pending kế tiếp trong plan của mình rồi làm luôn, không chờ reviewer giao TASK. PR đang chạy CI hay đang chờ review thì làm phase sau, nhánh chồng lên nhánh trước (rule 11, vẫn 1 chỗ CI: commit/push nhánh được, chỉ chưa mở PR thứ hai). Chỉ dừng khi: có QUESTION thật, nhận STOP, hoặc plan hết phase. Hết phase thì gửi REPORT xin việc. Mỗi REPORT ghi rõ "đang làm: phase X".
 
 ## Bảo mật (repo PUBLIC)
 
