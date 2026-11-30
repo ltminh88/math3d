@@ -124,4 +124,19 @@ describe('settings store', () => {
       createSettingsStore(memory(JSON.stringify({ quickCheckAt: 'soon' }))).get().quickCheckAt,
     ).toBeUndefined();
   });
+
+  it('persists quickCheckPending and drops bad values', () => {
+    const storage = memory();
+    createSettingsStore(storage).update({
+      quickCheckPending: ['meas-len-compare:ignore-unit'],
+    });
+    expect(createSettingsStore(storage).get().quickCheckPending).toEqual([
+      'meas-len-compare:ignore-unit',
+    ]);
+    expect(createSettingsStore(memory('{}')).get().quickCheckPending).toBeUndefined();
+    expect(
+      createSettingsStore(memory(JSON.stringify({ quickCheckPending: ['ok', 7] }))).get()
+        .quickCheckPending,
+    ).toBeUndefined();
+  });
 });

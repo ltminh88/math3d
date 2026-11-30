@@ -19,6 +19,8 @@ export interface Settings {
   playMode: PlayMode;
   /** Epoch ms of the last quick check (Phase 5B); absent = never done. */
   quickCheckAt?: number;
+  /** Probe ids the last quick check could not fit in (Phase 5B, R181); the next check puts them first. */
+  quickCheckPending?: readonly string[];
 }
 
 export const DEFAULT_SETTINGS: Readonly<Settings> = {
@@ -68,6 +70,10 @@ export function sanitizeSettings(raw: unknown): Settings {
     quickCheckAt:
       typeof r.quickCheckAt === 'number' && Number.isFinite(r.quickCheckAt)
         ? r.quickCheckAt
+        : undefined,
+    quickCheckPending:
+      Array.isArray(r.quickCheckPending) && r.quickCheckPending.every((p) => typeof p === 'string')
+        ? [...r.quickCheckPending]
         : undefined,
   };
 }
