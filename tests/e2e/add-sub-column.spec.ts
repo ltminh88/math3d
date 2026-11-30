@@ -53,6 +53,16 @@ async function unpinProfileUuid(page: Page): Promise<void> {
   });
 }
 
+async function openTopic(page: Page, topic: number, touch: boolean): Promise<void> {
+  const summary = page.locator(`details.lesson-topic[data-topic="${topic}"] summary`);
+  const details = page.locator(`details.lesson-topic[data-topic="${topic}"]`);
+  if (!(await details.evaluate((el) => (el as HTMLDetailsElement).open))) {
+    if (touch) await summary.tap();
+    else await summary.click();
+    await expect(details).toHaveAttribute('open', '');
+  }
+}
+
 async function pickLesson(page: Page, n: number, touch: boolean): Promise<void> {
   const row = page.locator(`button.lesson-row[data-lesson="${n}"]`);
   await expect(row).toBeVisible();
@@ -185,6 +195,81 @@ test('column-calc: B2 reaches the column skill, its scene draws, digits + carry 
   expect(solvedColumn, 'a column item was played').toBe(true);
   // After the column item, the run continues (next item) or finishes.
   await expect(panel).toContainText(/Câu \d\/6|Xong bài 2!/);
+  await waitDialogSettled(page);
+  await page.locator('#close-dialog').click();
+  await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
+});
+
+test('column form: B63 reaches add-5digit at T2+, its 5-column scene draws and solves', async ({
+  page,
+}, info) => {
+  const touch = isTouch(info);
+  // Desktop only (diagnosed 30/11 from the tablet trace): the column form
+  // needs add-5digit at T2 (box >= 3), and a box promotes only on a clean
+  // first-try answer under 8000 ms (LEITNER.advanceMs). The tablet solver
+  // needs ~20 s per number entry under SwiftShader, so on tablet the box
+  // never promotes and the column form can never appear, however many
+  // replays (8 replays, 7 find-error scenes, 0 add-5digit scenes — the
+  // find-error scenes are the T2+ verdict items, not the column form).
+  // Desktop covers the form; the B2 test covers the column scene on tablet.
+  test.skip(
+    info.project.name !== 'desktop-chromium',
+    'B63 column needs box >= 3; the tablet solver is too slow for advanceMs',
+  );
+  // Replays are slow under SwiftShader; the budget is 20 minutes like the B2 test.
+  test.setTimeout(SLOW_TEST_MS * 5);
+  await pinProfileUuid(page);
+  await boot(page);
+  await unpinProfileUuid(page);
+  await openPicker(page, touch);
+  // B63 lives in topic 12, which is closed by default (only the current
+  // topic is open) — its row is hidden until the topic is opened.
+  await openTopic(page, 12, touch);
+  await pickLesson(page, 63, touch);
+  await expect(page.locator('#dialog-content')).toContainText(/Bài 63.*Câu 1\/6/);
+  const panel = page.locator('#dialog-content');
+  let runs = 0;
+  let solvedColumn = false;
+  for (;;) {
+    const state = await page.evaluate(() => window.__lesson?.state() ?? null);
+    if (!state) throw new Error('lesson hook missing');
+    if (state.index >= state.total) {
+      runs++;
+      if (runs >= 8) throw new Error('add-5digit column item not found in 8 B63 replays');
+      const replay = page.locator('#lesson-replay');
+      if (touch) await replay.tap();
+      else await replay.click();
+      await expect(panel).toContainText(/Bài 63.*Câu 1\/6/);
+      continue;
+    }
+    if (state.kind !== 'skill') throw new Error('B63 has no quiz items');
+    if (state.skillId !== 'add-5digit') {
+      await solveSkillItem(page, touch);
+      await clickNext(page, touch);
+      continue;
+    }
+    // The add-5digit item: the column form draws the scene, the calc form
+    // does not. At T1 (first run) it is always calc; from T2 the form draw
+    // can pick column — solve calc items and replay until one appears.
+    const scene = panel.locator('.daily-scene svg.dialog-scene');
+    if ((await scene.count()) === 0) {
+      await solveSkillItem(page, touch);
+      await clickNext(page, touch);
+      continue;
+    }
+    await expect(scene).toBeVisible();
+    await expect(scene).toHaveAttribute('aria-label', /^Đặt tính: \d+ [+\u2212] \d+$/);
+    // Five columns: five "?" in the result row, no carry marks yet.
+    const sceneText = await scene.evaluate((el) => el.textContent ?? '');
+    expect(sceneText.split('?').length - 1).toBe(5);
+    await solveSkillItem(page, touch);
+    await clickNext(page, touch);
+    solvedColumn = true;
+    break;
+  }
+  expect(solvedColumn, 'a 5-digit column item was played').toBe(true);
+  // After the column item, the run continues (next item) or finishes.
+  await expect(panel).toContainText(/Câu \d\/6|Xong bài 63!/);
   await waitDialogSettled(page);
   await page.locator('#close-dialog').click();
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');

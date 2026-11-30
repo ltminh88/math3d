@@ -125,6 +125,29 @@ describe('column-calc scene', () => {
     expect(svg).toContain('x="82"');
   });
 
+  it('draws a five-digit column item: five "?", no carry marks, inside the viewBox', () => {
+    // Math plan Phase 1: a fresh 5-digit column item (not find-error).
+    const svg = render({
+      kind: 'column-calc',
+      op: '+',
+      top: 45678,
+      bottom: 37890,
+      filled: [],
+      carries: [],
+      focusCol: 0,
+    });
+    for (const d of ['4', '5', '6', '7', '8', '3', '9', '0']) expect(svg).toContain(`>${d}<`);
+    expect(count(svg, '?')).toBe(5);
+    // No carry marks: nothing is confirmed yet.
+    expect(svg).not.toContain('>1<');
+    const xs = [...svg.matchAll(/ x[12]?="(-?\d+)"/g)].map((m) => Number(m[1]));
+    expect(xs.length).toBeGreaterThan(0);
+    for (const x of xs) {
+      expect(x).toBeGreaterThanOrEqual(0);
+      expect(x).toBeLessThanOrEqual(420);
+    }
+  });
+
   it('fits six columns (find-error T3, result up to 100 000) inside the viewBox', () => {
     const svg = render({
       kind: 'column-calc',

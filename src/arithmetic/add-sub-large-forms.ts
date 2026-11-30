@@ -1,0 +1,120 @@
+// Large add/sub forms (Math plan Phase 1): the 4/5-digit skills
+// (`add-4digit`, `sub-4digit`, `add-5digit`, `sub-5digit`) show in two forms —
+// `calc` (the legacy single-answer pad, T1+) and `column` (digit-by-digit
+// column method, T2+ — five digits is ~9 steps, too long for T1).
+// Form 0 keeps the legacy calc path unchanged; the form draw (one rng draw,
+// see item-form-picker) shifts later draws by one, so pinned seeds are
+// regenerated in the same PR.
+import type { Rng } from '../learning/seeded-rng';
+import type { SkillTier } from '../learning/skill-tiers';
+import { type FormOption, pickForm } from '../practice/item-form-picker';
+import type { PracticeItem } from '../practice/practice-scene';
+import type { ReasoningGenerator } from '../reasoning/reasoning-types';
+import type { AddSubOp } from './add-sub-bug-catalogue';
+import { buildColumnSteps } from './add-sub-column-steps';
+import { pickAddPair, pickSubPair } from './add-sub-pair-pickers';
+import { arithmeticItem, ref } from './arithmetic-distractors';
+import { RANGE_100000 } from './arithmetic-ranges';
+import type { ColumnCalcScene } from './column-calc-scene-types';
+
+export type LargeAddSubForm = 'calc' | 'column';
+
+export const LARGE_FORMS: Readonly<Record<string, readonly FormOption<LargeAddSubForm>[]>> = {
+  'add-4digit': [
+    { form: 'calc', minTier: 1 },
+    { form: 'column', minTier: 2 },
+  ],
+  'sub-4digit': [
+    { form: 'calc', minTier: 1 },
+    { form: 'column', minTier: 2 },
+  ],
+  'add-5digit': [
+    { form: 'calc', minTier: 1 },
+    { form: 'column', minTier: 2 },
+  ],
+  'sub-5digit': [
+    { form: 'calc', minTier: 1 },
+    { form: 'column', minTier: 2 },
+  ],
+};
+
+/** Column counts of a pair and its result (operands and result, digits). */
+const columnCount = (a: number, b: number, result: number): number =>
+  Math.max(String(a).length, String(b).length, String(result).length);
+
+/** One valid column pair per skill and tier when sampling misses. */
+const COLUMN_FALLBACK: Readonly<Record<string, Record<SkillTier, [number, number]>>> = {
+  'add-4digit': { 1: [1000, 1000], 2: [1500, 1500], 3: [4567, 3789] },
+  'sub-4digit': { 1: [8765, 2341], 2: [4567, 1238], 3: [9876, 137] },
+  'add-5digit': { 1: [10000, 10000], 2: [15000, 15000], 3: [45678, 37890] },
+  'sub-5digit': { 1: [87654, 23412], 2: [45678, 12349], 3: [98765, 137] },
+};
+
+/**
+ * A pair for the column form: same tier distribution as the calc form, but
+ * the layout stays within the skill's columns (4 for 10 000, 5 for 100 000)
+ * — a result of exactly 10 000 / 100 000 would need one column more.
+ */
+export function largeColumnPair(
+  rng: Rng,
+  tier: SkillTier,
+  skillId: string,
+  maxSum: number,
+  op: 'add' | 'sub',
+): { a: number; b: number } {
+  const n = maxSum >= RANGE_100000 ? 5 : 4;
+  for (let t = 0; t < 500; t++) {
+    const [a, b] = op === 'add' ? pickAddPair(rng, maxSum, tier) : pickSubPair(rng, maxSum, tier);
+    const result = op === 'add' ? a + b : a - b;
+    if (columnCount(a, b, result) <= n) return { a, b };
+  }
+  const fallback = COLUMN_FALLBACK[skillId]?.[tier] ?? [1000, 1000];
+  return { a: fallback[0], b: fallback[1] };
+}
+
+/** The column item for one pair: digit steps + the column scene. */
+export function largeColumnItem(
+  skillId: string,
+  a: number,
+  b: number,
+  op: AddSubOp,
+  tier: SkillTier,
+): PracticeItem {
+  const scene: ColumnCalcScene = {
+    kind: 'column-calc',
+    op,
+    top: a,
+    bottom: b,
+    filled: [],
+    carries: [],
+    focusCol: 0,
+  };
+  return arithmeticItem(
+    skillId,
+    tier,
+    ref('columnCalc', { a, op, b }),
+    buildColumnSteps(a, b, op),
+    [],
+    scene,
+  );
+}
+
+/** The form-aware generator for one large skill: `calc` keeps the legacy
+ *  generator untouched; `column` draws a column pair and builds its item. */
+export function largeFormGenerator(
+  skillId: string,
+  maxSum: number,
+  op: 'add' | 'sub',
+  calc: ReasoningGenerator,
+): ReasoningGenerator {
+  const table = LARGE_FORMS[skillId];
+  if (!table) throw new Error(`large-forms: no form table for skill "${skillId}"`);
+  return (rng, tier) => {
+    const form = pickForm(rng, tier, table);
+    if (form === 'column') {
+      const { a, b } = largeColumnPair(rng, tier, skillId, maxSum, op);
+      return largeColumnItem(skillId, a, b, op === 'add' ? '+' : '−', tier);
+    }
+    return calc(rng, tier);
+  };
+}

@@ -35,6 +35,8 @@ export const addSubFormatStrings = {
     columnDigitOnes: 'Hàng đơn vị: {text}. Viết chữ số nào?',
     columnDigitTens: 'Hàng chục: {text}. Viết chữ số nào?',
     columnDigitHundreds: 'Hàng trăm: {text}. Viết chữ số nào?',
+    columnDigitThousands: 'Hàng nghìn: {text}. Viết chữ số nào?',
+    columnDigitTenThousands: 'Hàng chục nghìn: {text}. Viết chữ số nào?',
     // Boost Phase 3A match: four calculations matched to their results; one
     // result is also the bug value of another pair in the set (the decoy).
     matchAddSub: 'Nối mỗi phép tính với kết quả của nó.',
@@ -43,6 +45,8 @@ export const addSubFormatStrings = {
     askBorrowOnes: 'Hàng đơn vị: {text}. Có phải vay 1 không?',
     askBorrowTens: 'Hàng chục: {text}. Có phải vay 1 không?',
     askBorrowHundreds: 'Hàng trăm: {text}. Có phải vay 1 không?',
+    askBorrowThousands: 'Hàng nghìn: {text}. Có phải vay 1 không?',
+    askBorrowTenThousands: 'Hàng chục nghìn: {text}. Có phải vay 1 không?',
     carryYes: 'Có nhớ 1',
     carryNo: 'Không nhớ',
     borrowYes: 'Có vay 1',
@@ -73,6 +77,8 @@ export const addSubFormatStrings = {
     columnDigitOnes: 'Ones: {text}. Which digit do you write?',
     columnDigitTens: 'Tens: {text}. Which digit do you write?',
     columnDigitHundreds: 'Hundreds: {text}. Which digit do you write?',
+    columnDigitThousands: 'Thousands: {text}. Which digit do you write?',
+    columnDigitTenThousands: 'Ten thousands: {text}. Which digit do you write?',
     // Boost Phase 3A match: four calculations matched to their results; one
     // result is also the bug value of another pair in the set (the decoy).
     matchAddSub: 'Match each calculation with its result.',
@@ -81,6 +87,8 @@ export const addSubFormatStrings = {
     askBorrowOnes: 'Ones: {text}. Do you borrow 1?',
     askBorrowTens: 'Tens: {text}. Do you borrow 1?',
     askBorrowHundreds: 'Hundreds: {text}. Do you borrow 1?',
+    askBorrowThousands: 'Thousands: {text}. Do you borrow 1?',
+    askBorrowTenThousands: 'Ten thousands: {text}. Do you borrow 1?',
     carryYes: 'Carry 1',
     carryNo: 'No carry',
     borrowYes: 'Borrow 1',
