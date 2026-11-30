@@ -12,6 +12,10 @@ export const th = defineStrings('englishHome', {
     lockedNote: 'Chơi chặng trước để mở chặng này',
     cardsGroup: 'Các chặng trên Đảo Tiếng Anh',
     homeLoadFailed: 'Chưa mở được Tiếng Anh lớp 1. Bạn bấm lại nhé!',
+    legacyBlockTitle: 'Bảng chữ cái',
+    blockTitle: 'Khối {n}',
+    blockMeta: '{passed}/{total} chặng · {stars} sao',
+    lockHint2Star: 'Cần 2 ⭐ ở chặng trước',
   },
   en: {
     title: 'English Grade 1',
@@ -23,5 +27,9 @@ export const th = defineStrings('englishHome', {
     lockedNote: 'Finish the previous stage to open this one',
     cardsGroup: 'Stages on English Island',
     homeLoadFailed: 'Could not open English Grade 1. Please tap again!',
+    legacyBlockTitle: 'Alphabet',
+    blockTitle: 'Block {n}',
+    blockMeta: '{passed}/{total} stages · {stars} stars',
+    lockHint2Star: 'Needs 2 ⭐ on the previous stage',
   },
 });
