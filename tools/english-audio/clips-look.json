@@ -1,0 +1,1207 @@
+{
+  "version": 1,
+  "voice": "af_heart",
+  "speed": 0.9,
+  "clips": {
+    "one": {
+      "text": "one",
+      "hash": "c33eed169c61"
+    },
+    "two": {
+      "text": "two",
+      "hash": "12ac4573326f"
+    },
+    "three": {
+      "text": "three",
+      "hash": "de017614dd9c"
+    },
+    "four": {
+      "text": "four",
+      "hash": "39abf6466e94"
+    },
+    "five": {
+      "text": "five",
+      "hash": "d27313fd56bb"
+    },
+    "six": {
+      "text": "six",
+      "hash": "2c0196147884"
+    },
+    "seven": {
+      "text": "seven",
+      "hash": "1a5936a0400d"
+    },
+    "eight": {
+      "text": "eight",
+      "hash": "c151cfccecd2"
+    },
+    "nine": {
+      "text": "nine",
+      "hash": "e598d0dbb99d"
+    },
+    "ten": {
+      "text": "ten",
+      "hash": "58ad7ada3e11"
+    },
+    "red": {
+      "text": "red",
+      "hash": "f0fae619e47d"
+    },
+    "blue": {
+      "text": "blue",
+      "hash": "a2f228edffb4"
+    },
+    "green": {
+      "text": "green",
+      "hash": "351478340622"
+    },
+    "yellow": {
+      "text": "yellow",
+      "hash": "cc70b1a797e6"
+    },
+    "orange": {
+      "text": "orange",
+      "hash": "cd12031d94bc"
+    },
+    "purple": {
+      "text": "purple",
+      "hash": "deaedda0da41"
+    },
+    "pink": {
+      "text": "pink",
+      "hash": "656e4eff165a"
+    },
+    "black": {
+      "text": "black",
+      "hash": "db3496ff8242"
+    },
+    "white": {
+      "text": "white",
+      "hash": "1e1f542ef75d"
+    },
+    "big": {
+      "text": "big",
+      "hash": "2e6a3041329c"
+    },
+    "small": {
+      "text": "small",
+      "hash": "99bd9ee1807a"
+    },
+    "hello": {
+      "text": "hello",
+      "hash": "c604e8cb015b"
+    },
+    "hi": {
+      "text": "hi",
+      "hash": "08662cf9c73d"
+    },
+    "good-morning": {
+      "text": "good morning",
+      "hash": "99d8a5e1bb20"
+    },
+    "good-night": {
+      "text": "good night",
+      "hash": "ef5ac29505ce"
+    },
+    "goodbye": {
+      "text": "goodbye",
+      "hash": "acf9ea83f4d0"
+    },
+    "thank-you": {
+      "text": "thank you",
+      "hash": "a6664fceade8"
+    },
+    "pen": {
+      "text": "pen",
+      "hash": "858fe64a8984"
+    },
+    "pencil": {
+      "text": "pencil",
+      "hash": "300aaa216f66"
+    },
+    "book": {
+      "text": "book",
+      "hash": "5202b38f8001"
+    },
+    "bag": {
+      "text": "bag",
+      "hash": "b6f7805c802f"
+    },
+    "ruler": {
+      "text": "ruler",
+      "hash": "cc74ade0ab7e"
+    },
+    "eraser": {
+      "text": "eraser",
+      "hash": "6721281ba689"
+    },
+    "crayon": {
+      "text": "crayon",
+      "hash": "0be15c6d637c"
+    },
+    "desk": {
+      "text": "desk",
+      "hash": "bb34e6cbdf3b"
+    },
+    "notebook": {
+      "text": "notebook",
+      "hash": "7d33b7554123"
+    },
+    "scissors": {
+      "text": "scissors",
+      "hash": "5a9f3843252e"
+    },
+    "glue": {
+      "text": "glue",
+      "hash": "cbeaadd230e8"
+    },
+    "lunchbox": {
+      "text": "lunchbox",
+      "hash": "47b0a9a05e6f"
+    },
+    "ball": {
+      "text": "ball",
+      "hash": "1c5dbc3c75dd"
+    },
+    "doll": {
+      "text": "doll",
+      "hash": "baf427c1c92d"
+    },
+    "kite": {
+      "text": "kite",
+      "hash": "5157546caa2f"
+    },
+    "robot": {
+      "text": "robot",
+      "hash": "c402706102c7"
+    },
+    "car": {
+      "text": "car",
+      "hash": "e545c538a8dc"
+    },
+    "train": {
+      "text": "train",
+      "hash": "185ff13a6860"
+    },
+    "teddy-bear": {
+      "text": "teddy bear",
+      "hash": "fb5d12bf6f3a"
+    },
+    "blocks": {
+      "text": "blocks",
+      "hash": "dda9a7e21504"
+    },
+    "yo-yo": {
+      "text": "yo-yo",
+      "hash": "c1d31b59cce5"
+    },
+    "puzzle": {
+      "text": "puzzle",
+      "hash": "89b6b94793d0"
+    },
+    "balloon": {
+      "text": "balloon",
+      "hash": "9d6bbf1e66c6"
+    },
+    "teacher": {
+      "text": "teacher",
+      "hash": "6a9868fe76ae"
+    },
+    "doctor": {
+      "text": "doctor",
+      "hash": "d1ae5e3fec94"
+    },
+    "farmer": {
+      "text": "farmer",
+      "hash": "24ae9b54accc"
+    },
+    "cook": {
+      "text": "cook",
+      "hash": "d89e83dd6f61"
+    },
+    "singer": {
+      "text": "singer",
+      "hash": "92627182bb5a"
+    },
+    "police-officer": {
+      "text": "police officer",
+      "hash": "a7beb4c35178"
+    },
+    "firefighter": {
+      "text": "firefighter",
+      "hash": "463cf384412d"
+    },
+    "driver": {
+      "text": "driver",
+      "hash": "cec65de2b0a7"
+    },
+    "student": {
+      "text": "student",
+      "hash": "36daacb988e8"
+    },
+    "pilot": {
+      "text": "pilot",
+      "hash": "4ca43522384e"
+    },
+    "artist": {
+      "text": "artist",
+      "hash": "b52093f3ca4c"
+    },
+    "mom": {
+      "text": "mom",
+      "hash": "097660cd88bd"
+    },
+    "dad": {
+      "text": "dad",
+      "hash": "2a41624cb781"
+    },
+    "brother": {
+      "text": "brother",
+      "hash": "f9383a418d7d"
+    },
+    "sister": {
+      "text": "sister",
+      "hash": "7baebee0dd4f"
+    },
+    "baby": {
+      "text": "baby",
+      "hash": "1b69ecf2de06"
+    },
+    "grandma": {
+      "text": "grandma",
+      "hash": "8ce8956a944e"
+    },
+    "grandpa": {
+      "text": "grandpa",
+      "hash": "033f9653b031"
+    },
+    "family": {
+      "text": "family",
+      "hash": "5df9437c0124"
+    },
+    "cousin": {
+      "text": "cousin",
+      "hash": "708bb4c37393"
+    },
+    "aunt": {
+      "text": "aunt",
+      "hash": "230e38af6cce"
+    },
+    "uncle": {
+      "text": "uncle",
+      "hash": "91483b087852"
+    },
+    "friend": {
+      "text": "friend",
+      "hash": "c079772a20bf"
+    },
+    "hand": {
+      "text": "hand",
+      "hash": "b300d3975ba2"
+    },
+    "foot": {
+      "text": "foot",
+      "hash": "42338a799fd8"
+    },
+    "nose": {
+      "text": "nose",
+      "hash": "50aa5df39c0a"
+    },
+    "mouth": {
+      "text": "mouth",
+      "hash": "0fc66bb5aed7"
+    },
+    "ear": {
+      "text": "ear",
+      "hash": "4269cf30ade1"
+    },
+    "eye": {
+      "text": "eye",
+      "hash": "03687c8cf37d"
+    },
+    "hair": {
+      "text": "hair",
+      "hash": "441bec6dd591"
+    },
+    "arm": {
+      "text": "arm",
+      "hash": "9d71a457f68e"
+    },
+    "leg": {
+      "text": "leg",
+      "hash": "e6a98f793f77"
+    },
+    "head": {
+      "text": "head",
+      "hash": "d57257b4cdba"
+    },
+    "tooth": {
+      "text": "tooth",
+      "hash": "f0304ab99c10"
+    },
+    "finger": {
+      "text": "finger",
+      "hash": "3ab4c8bf4e39"
+    },
+    "kitchen": {
+      "text": "kitchen",
+      "hash": "db94c151a51e"
+    },
+    "bedroom": {
+      "text": "bedroom",
+      "hash": "af1dac9a3915"
+    },
+    "bathroom": {
+      "text": "bathroom",
+      "hash": "3c0f3580339c"
+    },
+    "living-room": {
+      "text": "living room",
+      "hash": "2e5f55efc914"
+    },
+    "table": {
+      "text": "table",
+      "hash": "8a1dab896991"
+    },
+    "chair": {
+      "text": "chair",
+      "hash": "a43b054de30e"
+    },
+    "lamp": {
+      "text": "lamp",
+      "hash": "68e6fb0abc12"
+    },
+    "tv": {
+      "text": "TV",
+      "hash": "9a66432e6035"
+    },
+    "door": {
+      "text": "door",
+      "hash": "164c972af4a0"
+    },
+    "clock": {
+      "text": "clock",
+      "hash": "19b5e5eacd3e"
+    },
+    "mirror": {
+      "text": "mirror",
+      "hash": "90e47010f148"
+    },
+    "school": {
+      "text": "school",
+      "hash": "99b04ce56c7e"
+    },
+    "park": {
+      "text": "park",
+      "hash": "ede5584e9fb7"
+    },
+    "hospital": {
+      "text": "hospital",
+      "hash": "23e65b727c9f"
+    },
+    "shop": {
+      "text": "shop",
+      "hash": "784a29122473"
+    },
+    "bank": {
+      "text": "bank",
+      "hash": "1b7bcd25b6c1"
+    },
+    "store": {
+      "text": "store",
+      "hash": "4a6fbeaeafb2"
+    },
+    "library": {
+      "text": "library",
+      "hash": "e8b1a1e92a99"
+    },
+    "cinema": {
+      "text": "cinema",
+      "hash": "c185fb403abe"
+    },
+    "post-office": {
+      "text": "post office",
+      "hash": "dea405b84f9a"
+    },
+    "restaurant": {
+      "text": "restaurant",
+      "hash": "a9110354a161"
+    },
+    "bus-stop": {
+      "text": "bus stop",
+      "hash": "aa3cbad7dd13"
+    },
+    "bridge": {
+      "text": "bridge",
+      "hash": "386a3d236574"
+    },
+    "cow": {
+      "text": "cow",
+      "hash": "d2dc4321fd0a"
+    },
+    "pig": {
+      "text": "pig",
+      "hash": "fa15b2295725"
+    },
+    "duck": {
+      "text": "duck",
+      "hash": "5963b2b3b4e9"
+    },
+    "horse": {
+      "text": "horse",
+      "hash": "c985373e354c"
+    },
+    "sheep": {
+      "text": "sheep",
+      "hash": "728b99a754fc"
+    },
+    "goat": {
+      "text": "goat",
+      "hash": "4413a21f1e89"
+    },
+    "chicken": {
+      "text": "chicken",
+      "hash": "aa44c60618b2"
+    },
+    "dog": {
+      "text": "dog",
+      "hash": "239d9ada684d"
+    },
+    "swim": {
+      "text": "swim",
+      "hash": "9c039acdee12"
+    },
+    "run": {
+      "text": "run",
+      "hash": "1f40f57c0499"
+    },
+    "jump": {
+      "text": "jump",
+      "hash": "e2a62a7f072f"
+    },
+    "fly": {
+      "text": "fly",
+      "hash": "e666d509e8af"
+    },
+    "climb": {
+      "text": "climb",
+      "hash": "4db56d7da3b3"
+    },
+    "sing": {
+      "text": "sing",
+      "hash": "e7fadeb6ba61"
+    },
+    "eat": {
+      "text": "eat",
+      "hash": "3525511eaf29"
+    },
+    "frog": {
+      "text": "frog",
+      "hash": "2b70e335ff12"
+    },
+    "bee": {
+      "text": "bee",
+      "hash": "a753cea1064f"
+    },
+    "butterfly": {
+      "text": "butterfly",
+      "hash": "ab5a37642892"
+    },
+    "shirt": {
+      "text": "shirt",
+      "hash": "3068549cfbdf"
+    },
+    "dress": {
+      "text": "dress",
+      "hash": "6757286aba7e"
+    },
+    "pants": {
+      "text": "pants",
+      "hash": "5702acbb6b3c"
+    },
+    "shoes": {
+      "text": "shoes",
+      "hash": "db59b529d8e1"
+    },
+    "hat": {
+      "text": "hat",
+      "hash": "6d99d9ca14e5"
+    },
+    "coat": {
+      "text": "coat",
+      "hash": "70c3cbc4c74a"
+    },
+    "socks": {
+      "text": "socks",
+      "hash": "95d963213fb9"
+    },
+    "cap": {
+      "text": "cap",
+      "hash": "e7c17541acff"
+    },
+    "scarf": {
+      "text": "scarf",
+      "hash": "5ec31e215a4f"
+    },
+    "gloves": {
+      "text": "gloves",
+      "hash": "f1d601a10271"
+    },
+    "boots": {
+      "text": "boots",
+      "hash": "de454e4f8b4a"
+    },
+    "sunglasses": {
+      "text": "sunglasses",
+      "hash": "c9a09ef7dfcf"
+    },
+    "apple": {
+      "text": "apple",
+      "hash": "3f1254a11940"
+    },
+    "banana": {
+      "text": "banana",
+      "hash": "6cba664cdfad"
+    },
+    "bread": {
+      "text": "bread",
+      "hash": "0cf12f74605f"
+    },
+    "milk": {
+      "text": "milk",
+      "hash": "dac243752dac"
+    },
+    "juice": {
+      "text": "juice",
+      "hash": "05abe9b9fa0b"
+    },
+    "egg": {
+      "text": "egg",
+      "hash": "21afb31baaf6"
+    },
+    "fish": {
+      "text": "fish",
+      "hash": "750e9fa069db"
+    },
+    "rice": {
+      "text": "rice",
+      "hash": "2d924a9a0187"
+    },
+    "candy": {
+      "text": "candy",
+      "hash": "8bb488134a01"
+    },
+    "cake": {
+      "text": "cake",
+      "hash": "77380dfac45b"
+    },
+    "cheese": {
+      "text": "cheese",
+      "hash": "5b2e746c23e8"
+    },
+    "pizza": {
+      "text": "pizza",
+      "hash": "dfcca0819a9e"
+    },
+    "water": {
+      "text": "water",
+      "hash": "ed5d3b40c783"
+    },
+    "beach": {
+      "text": "beach",
+      "hash": "428bbf0cfd16"
+    },
+    "sea": {
+      "text": "sea",
+      "hash": "f3b40c471c26"
+    },
+    "sun": {
+      "text": "sun",
+      "hash": "6c75e688e217"
+    },
+    "crab": {
+      "text": "crab",
+      "hash": "1462e32a5dd6"
+    },
+    "shell": {
+      "text": "shell",
+      "hash": "92b8f4514160"
+    },
+    "boat": {
+      "text": "boat",
+      "hash": "8ca63ecd7740"
+    },
+    "starfish": {
+      "text": "starfish",
+      "hash": "472f86c161ec"
+    },
+    "shark": {
+      "text": "shark",
+      "hash": "59641cd2c1d4"
+    },
+    "sand": {
+      "text": "sand",
+      "hash": "344c3ed8686c"
+    },
+    "whale": {
+      "text": "whale",
+      "hash": "d5c78f6eae73"
+    },
+    "turtle": {
+      "text": "turtle",
+      "hash": "2c08054a2992"
+    },
+    "octopus": {
+      "text": "octopus",
+      "hash": "50d47ac82c25"
+    },
+    "ice-cream": {
+      "text": "ice cream",
+      "hash": "aafd5884c8f3"
+    },
+    "play-soccer": {
+      "text": "play soccer",
+      "hash": "cc98311f0135"
+    },
+    "ride-a-bike": {
+      "text": "ride a bike",
+      "hash": "2ffa8ebdbb83"
+    },
+    "fly-a-kite": {
+      "text": "fly a kite",
+      "hash": "b3b97a381081"
+    },
+    "read-a-book": {
+      "text": "read a book",
+      "hash": "904e8580e7cb"
+    },
+    "go-fishing": {
+      "text": "go fishing",
+      "hash": "b2eb65c2ac70"
+    },
+    "play-basketball": {
+      "text": "play basketball",
+      "hash": "3e8059207408"
+    },
+    "sing-a-song": {
+      "text": "sing a song",
+      "hash": "7f3dfca900ec"
+    },
+    "watch-tv": {
+      "text": "watch TV",
+      "hash": "2491218fd97e"
+    },
+    "dance": {
+      "text": "dance",
+      "hash": "bde00273d211"
+    },
+    "draw-a-picture": {
+      "text": "draw a picture",
+      "hash": "59d576bbd58f"
+    },
+    "play-games": {
+      "text": "play games",
+      "hash": "7d744840a7da"
+    },
+    "cat": {
+      "text": "cat",
+      "hash": "1fd6647cab41"
+    },
+    "ice": {
+      "text": "ice",
+      "hash": "e4523e497111"
+    },
+    "lion": {
+      "text": "lion",
+      "hash": "63e09342ea0f"
+    },
+    "monkey": {
+      "text": "monkey",
+      "hash": "18055e29ce94"
+    },
+    "queen": {
+      "text": "queen",
+      "hash": "0d6892d55959"
+    },
+    "rabbit": {
+      "text": "rabbit",
+      "hash": "58e24ee3b031"
+    },
+    "tiger": {
+      "text": "tiger",
+      "hash": "e23991424749"
+    },
+    "umbrella": {
+      "text": "umbrella",
+      "hash": "8ae82a085b79"
+    },
+    "van": {
+      "text": "van",
+      "hash": "3cb9902a8e7a"
+    },
+    "x-ray": {
+      "text": "x-ray",
+      "hash": "e4b1d089e2d0"
+    },
+    "zebra": {
+      "text": "zebra",
+      "hash": "7968a81afb46"
+    },
+    "map": {
+      "text": "map",
+      "hash": "ebc27f1a297f"
+    },
+    "bat": {
+      "text": "bat",
+      "hash": "9b4952cc9941"
+    },
+    "bed": {
+      "text": "bed",
+      "hash": "59d8709e2082"
+    },
+    "hen": {
+      "text": "hen",
+      "hash": "0f0157b318c6"
+    },
+    "web": {
+      "text": "web",
+      "hash": "f6f6a7980e66"
+    },
+    "kid": {
+      "text": "kid",
+      "hash": "cc7b58b9c21f"
+    },
+    "pin": {
+      "text": "pin",
+      "hash": "8aeca8167223"
+    },
+    "lip": {
+      "text": "lip",
+      "hash": "09544736e54c"
+    },
+    "box": {
+      "text": "box",
+      "hash": "219690c4fd22"
+    },
+    "mop": {
+      "text": "mop",
+      "hash": "24a8c1a87bfc"
+    },
+    "fox": {
+      "text": "fox",
+      "hash": "9854e5253f64"
+    },
+    "log": {
+      "text": "log",
+      "hash": "0c5a86a4da6b"
+    },
+    "pot": {
+      "text": "pot",
+      "hash": "a126e8112a91"
+    },
+    "bus": {
+      "text": "bus",
+      "hash": "72d1b326c689"
+    },
+    "cup": {
+      "text": "cup",
+      "hash": "4a5b59ab431d"
+    },
+    "nut": {
+      "text": "nut",
+      "hash": "cf409d84a5c5"
+    },
+    "bug": {
+      "text": "bug",
+      "hash": "dd3f6730f8f4"
+    },
+    "c-t": {
+      "text": "c_t",
+      "hash": "d487f308a6d1"
+    },
+    "h-t": {
+      "text": "h_t",
+      "hash": "0ce9d8fdf370"
+    },
+    "b-g": {
+      "text": "b_g",
+      "hash": "e673e266e3cb"
+    },
+    "m-p": {
+      "text": "m_p",
+      "hash": "bc5e7ed8bd1f"
+    },
+    "b-t": {
+      "text": "b_t",
+      "hash": "12f53a52b721"
+    },
+    "c-p": {
+      "text": "c_p",
+      "hash": "977fbd9babf9"
+    },
+    "b-d": {
+      "text": "b_d",
+      "hash": "613464558c31"
+    },
+    "p-n": {
+      "text": "p_n",
+      "hash": "1b8f31922a80"
+    },
+    "r-d": {
+      "text": "r_d",
+      "hash": "793c5f56a643"
+    },
+    "h-n": {
+      "text": "h_n",
+      "hash": "50e3fe44400e"
+    },
+    "w-b": {
+      "text": "w_b",
+      "hash": "55d492caec3e"
+    },
+    "l-g": {
+      "text": "l_g",
+      "hash": "c60a3ca6a2b4"
+    },
+    "p-g": {
+      "text": "p_g",
+      "hash": "7abcd74a5ada"
+    },
+    "f-sh": {
+      "text": "f_sh",
+      "hash": "716212dbfcbc"
+    },
+    "s-x": {
+      "text": "s_x",
+      "hash": "a0e330e2a85f"
+    },
+    "k-d": {
+      "text": "k_d",
+      "hash": "8ad1c64ff1f4"
+    },
+    "l-p": {
+      "text": "l_p",
+      "hash": "64cb9d16ddd7"
+    },
+    "d-g": {
+      "text": "d_g",
+      "hash": "803126febc5e"
+    },
+    "b-x": {
+      "text": "b_x",
+      "hash": "3421dc182e58"
+    },
+    "f-x": {
+      "text": "f_x",
+      "hash": "39b464962cf9"
+    },
+    "p-t": {
+      "text": "p_t",
+      "hash": "0a834161fbef"
+    },
+    "s-n": {
+      "text": "s_n",
+      "hash": "809e20dcb949"
+    },
+    "b-s": {
+      "text": "b_s",
+      "hash": "142f7984d77b"
+    },
+    "n-t": {
+      "text": "n_t",
+      "hash": "00ff6e8d1483"
+    },
+    "r-n": {
+      "text": "r_n",
+      "hash": "a10933e99675"
+    },
+    "what-s-this-it-s-a-pen": {
+      "text": "What's this? It's a pen",
+      "hash": "abaceaa0beaa"
+    },
+    "what-s-this-it-s-an-eraser": {
+      "text": "What's this? It's an eraser",
+      "hash": "3fdf0b1eab14"
+    },
+    "what-s-this-it-s-a-book": {
+      "text": "What's this? It's a book",
+      "hash": "243a5064bc9f"
+    },
+    "what-s-this-it-s-a-bag": {
+      "text": "What's this? It's a bag",
+      "hash": "5e14687d43e1"
+    },
+    "what-s-this-it-s-a-pencil": {
+      "text": "What's this? It's a pencil",
+      "hash": "c92a42d84853"
+    },
+    "what-s-this-it-s-a-ruler": {
+      "text": "What's this? It's a ruler",
+      "hash": "013b0cf875cc"
+    },
+    "whose-toy-is-this-this-is-my-ball": {
+      "text": "Whose toy is this? This is my ball",
+      "hash": "6ec670468f99"
+    },
+    "whose-toy-is-this-this-is-my-doll": {
+      "text": "Whose toy is this? This is my doll",
+      "hash": "983c06690101"
+    },
+    "whose-toy-is-this-this-is-my-kite": {
+      "text": "Whose toy is this? This is my kite",
+      "hash": "8a619e7c7a21"
+    },
+    "whose-toy-is-this-this-is-my-robot": {
+      "text": "Whose toy is this? This is my robot",
+      "hash": "ec2c301fe59b"
+    },
+    "whose-toy-is-this-this-is-my-car": {
+      "text": "Whose toy is this? This is my car",
+      "hash": "d91433762b14"
+    },
+    "whose-toy-is-this-this-is-my-train": {
+      "text": "Whose toy is this? This is my train",
+      "hash": "04cc8ddf2451"
+    },
+    "who-is-he-he-s-a-teacher": {
+      "text": "Who is he? He's a teacher",
+      "hash": "26e92e39dcd2"
+    },
+    "who-is-she-she-s-a-doctor": {
+      "text": "Who is she? She's a doctor",
+      "hash": "ca1e7594551e"
+    },
+    "who-is-he-he-s-a-farmer": {
+      "text": "Who is he? He's a farmer",
+      "hash": "dce7f916915e"
+    },
+    "who-is-she-she-s-a-cook": {
+      "text": "Who is she? She's a cook",
+      "hash": "9857b4db1218"
+    },
+    "who-is-he-he-s-a-driver": {
+      "text": "Who is he? He's a driver",
+      "hash": "3b04982954d4"
+    },
+    "who-is-she-she-s-a-singer": {
+      "text": "Who is she? She's a singer",
+      "hash": "332086ccfe0d"
+    },
+    "who-is-in-your-family-i-have-a-brother": {
+      "text": "Who is in your family? I have a brother",
+      "hash": "004d5f8dc917"
+    },
+    "who-is-in-your-family-i-have-a-sister": {
+      "text": "Who is in your family? I have a sister",
+      "hash": "d264804607cc"
+    },
+    "who-is-in-your-family-i-have-a-baby": {
+      "text": "Who is in your family? I have a baby",
+      "hash": "3298bd262ae6"
+    },
+    "who-is-in-your-family-i-have-a-grandma": {
+      "text": "Who is in your family? I have a grandma",
+      "hash": "32de5fc4c889"
+    },
+    "who-is-in-your-family-i-have-a-grandpa": {
+      "text": "Who is in your family? I have a grandpa",
+      "hash": "838ad17db359"
+    },
+    "who-is-in-your-family-i-have-a-dad": {
+      "text": "Who is in your family? I have a dad",
+      "hash": "caf070478e3c"
+    },
+    "what-body-part-is-this-this-is-my-hand": {
+      "text": "What body part is this? This is my hand",
+      "hash": "c088ff453c2d"
+    },
+    "what-body-part-is-this-this-is-my-nose": {
+      "text": "What body part is this? This is my nose",
+      "hash": "8cbd99989c5d"
+    },
+    "what-body-part-is-this-this-is-my-mouth": {
+      "text": "What body part is this? This is my mouth",
+      "hash": "4349f9c5b949"
+    },
+    "what-body-part-is-this-these-are-my-hands": {
+      "text": "What body part is this? These are my hands",
+      "hash": "634c8c6a6b88"
+    },
+    "what-body-part-is-this-these-are-my-feet": {
+      "text": "What body part is this? These are my feet",
+      "hash": "f243b7e296fb"
+    },
+    "what-body-part-is-this-this-is-my-ear": {
+      "text": "What body part is this? This is my ear",
+      "hash": "8b624a424895"
+    },
+    "where-is-it-it-s-in-the-kitchen": {
+      "text": "Where is it? It's in the kitchen",
+      "hash": "a52f65c11e33"
+    },
+    "where-is-it-it-s-in-the-bedroom": {
+      "text": "Where is it? It's in the bedroom",
+      "hash": "c0efde755e1b"
+    },
+    "where-is-it-it-s-in-the-bathroom": {
+      "text": "Where is it? It's in the bathroom",
+      "hash": "20b444d9cb3f"
+    },
+    "where-is-it-it-s-on-the-chair": {
+      "text": "Where is it? It's on the chair",
+      "hash": "5a3ffee99f45"
+    },
+    "where-is-it-it-s-on-the-table": {
+      "text": "Where is it? It's on the table",
+      "hash": "ce8cd4cd1973"
+    },
+    "where-is-it-it-s-under-the-chair": {
+      "text": "Where is it? It's under the chair",
+      "hash": "ea365d6e096f"
+    },
+    "what-is-in-the-town-there-s-a-school": {
+      "text": "What is in the town? There's a school",
+      "hash": "a5b40d3d9dfc"
+    },
+    "what-is-in-the-town-there-s-a-park": {
+      "text": "What is in the town? There's a park",
+      "hash": "d59df87f831c"
+    },
+    "what-is-in-the-town-there-are-shops": {
+      "text": "What is in the town? There are shops",
+      "hash": "37d3b3235952"
+    },
+    "what-is-in-the-town-there-s-a-hospital": {
+      "text": "What is in the town? There's a hospital",
+      "hash": "5a88c361c4ac"
+    },
+    "what-is-in-the-town-there-s-a-bank": {
+      "text": "What is in the town? There's a bank",
+      "hash": "05c236d260c5"
+    },
+    "what-is-in-the-town-there-s-a-store": {
+      "text": "What is in the town? There's a store",
+      "hash": "a59e9a8a6e80"
+    },
+    "what-can-a-duck-do-a-duck-can-swim": {
+      "text": "What can a duck do? A duck can swim",
+      "hash": "3ecec5363f16"
+    },
+    "what-can-a-horse-do-a-horse-can-run": {
+      "text": "What can a horse do? A horse can run",
+      "hash": "e5368725accc"
+    },
+    "what-can-t-a-pig-do-a-pig-can-t-fly": {
+      "text": "What can't a pig do? A pig can't fly",
+      "hash": "3ef04b4a741d"
+    },
+    "what-can-a-sheep-do-a-sheep-can-jump": {
+      "text": "What can a sheep do? A sheep can jump",
+      "hash": "8658a1bcb408"
+    },
+    "what-can-t-a-chicken-do-a-chicken-can-t-swim": {
+      "text": "What can't a chicken do? A chicken can't swim",
+      "hash": "176b8db6b241"
+    },
+    "what-can-a-goat-do-a-goat-can-climb": {
+      "text": "What can a goat do? A goat can climb",
+      "hash": "7aaf5fa074ee"
+    },
+    "what-color-is-it-my-shirt-is-red": {
+      "text": "What color is it? My shirt is red",
+      "hash": "3c0f479b0838"
+    },
+    "what-color-is-it-my-dress-is-blue": {
+      "text": "What color is it? My dress is blue",
+      "hash": "fda55cdfce8a"
+    },
+    "what-color-are-they-my-shoes-are-pink": {
+      "text": "What color are they? My shoes are pink",
+      "hash": "9d8a30e63ae6"
+    },
+    "what-color-are-they-my-pants-are-black": {
+      "text": "What color are they? My pants are black",
+      "hash": "6b98d83d4c0c"
+    },
+    "what-color-is-it-my-hat-is-yellow": {
+      "text": "What color is it? My hat is yellow",
+      "hash": "ada6eb150d3b"
+    },
+    "what-color-is-it-my-coat-is-green": {
+      "text": "What color is it? My coat is green",
+      "hash": "84c2e1b99e0d"
+    },
+    "do-you-like-it-i-like-apples": {
+      "text": "Do you like it? I like apples",
+      "hash": "9b08406f7550"
+    },
+    "do-you-like-it-i-like-milk": {
+      "text": "Do you like it? I like milk",
+      "hash": "ecad7d14415f"
+    },
+    "do-you-like-it-i-don-t-like-fish": {
+      "text": "Do you like it? I don't like fish",
+      "hash": "b5013d848d31"
+    },
+    "do-you-like-it-i-don-t-like-eggs": {
+      "text": "Do you like it? I don't like eggs",
+      "hash": "77b75c04b444"
+    },
+    "do-you-like-it-i-like-bread": {
+      "text": "Do you like it? I like bread",
+      "hash": "b25db9b92b76"
+    },
+    "do-you-like-it-i-like-juice": {
+      "text": "Do you like it? I like juice",
+      "hash": "d6d6be0ce7f7"
+    },
+    "what-is-at-the-beach-there-isn-t-a-shark": {
+      "text": "What is at the beach? There isn't a shark",
+      "hash": "993181899ac0"
+    },
+    "what-is-at-the-beach-there-aren-t-any-crabs": {
+      "text": "What is at the beach? There aren't any crabs",
+      "hash": "a66dcbf8dc4e"
+    },
+    "what-is-at-the-beach-there-isn-t-a-boat": {
+      "text": "What is at the beach? There isn't a boat",
+      "hash": "44e1cfd4d48a"
+    },
+    "what-is-at-the-beach-there-aren-t-any-shells": {
+      "text": "What is at the beach? There aren't any shells",
+      "hash": "225179c1735f"
+    },
+    "what-is-at-the-beach-there-isn-t-a-whale": {
+      "text": "What is at the beach? There isn't a whale",
+      "hash": "8b67a7eb5354"
+    },
+    "what-is-at-the-beach-there-aren-t-any-fish": {
+      "text": "What is at the beach? There aren't any fish",
+      "hash": "700891a9ceb5"
+    },
+    "what-are-we-doing-let-s-play-soccer": {
+      "text": "What are we doing? Let's play soccer",
+      "hash": "a289223aca4f"
+    },
+    "what-are-we-doing-let-s-ride-a-bike": {
+      "text": "What are we doing? Let's ride a bike",
+      "hash": "40f6abc0151b"
+    },
+    "what-are-we-doing-let-s-fly-a-kite": {
+      "text": "What are we doing? Let's fly a kite",
+      "hash": "97f7ef92cdb8"
+    },
+    "what-are-we-doing-let-s-read-a-book": {
+      "text": "What are we doing? Let's read a book",
+      "hash": "6a6d2254f070"
+    },
+    "what-are-we-doing-we-re-at-the-beach": {
+      "text": "What are we doing? We're at the beach",
+      "hash": "93046ffd6e92"
+    },
+    "what-are-we-doing-we-re-in-the-park": {
+      "text": "What are we doing? We're in the park",
+      "hash": "72c5ee138b66"
+    }
+  }
+}

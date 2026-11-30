@@ -105,8 +105,9 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   });
   const doc = port.ui.ownerDocument ?? document;
   // 3B: the speaker reads the game's sound setting; the pack loads in the
-  // background so the first item mounts at once.
-  const speaker = createBrowserEnglishSpeaker(() => !appSettings.get().sound);
+  // background so the first item mounts at once. The speaker looks up clips
+  // in the run's book map (Phase 5: Look has its own map).
+  const speaker = createBrowserEnglishSpeaker(() => !appSettings.get().sound, port.book.id);
   const packStorePromise = openPackStore(port.book.packKey);
   let packItems: EnglishItem[] = [];
   const usedPack = new Set<number>();

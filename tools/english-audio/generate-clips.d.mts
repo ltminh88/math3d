@@ -15,7 +15,8 @@ export interface ClipItem {
 export interface PlannedClip extends ClipItem {
   readonly id: string;
   readonly hash: string;
-  readonly action: 'generate' | 'skip';
+  readonly action: 'generate' | 'skip' | 'reuse';
+  readonly url: string;
 }
 
 export interface ManifestClip {
@@ -27,16 +28,26 @@ export interface Manifest {
   readonly clips: Readonly<Record<string, ManifestClip>>;
 }
 
+export interface ReuseSource {
+  readonly manifest: Manifest;
+  readonly outDir: string;
+  readonly prefix: string;
+}
+
 export declare function clipIdFor(item: ClipItem): string;
 export declare function ttsTextFor(item: ClipItem): string;
 export declare function textHash(ttsText: string, voice?: string, speed?: number): string;
 export declare function clipFileName(id: string, hash: string): string;
+export declare function isClipFile(file: string, id: string): boolean;
 export declare function planClips(
   items: readonly ClipItem[],
   manifest: Manifest,
   outDir: string,
+  prefix?: string,
+  reuse?: ReuseSource,
 ): PlannedClip[];
 export declare function emitAudioMap(
-  entries: readonly { text: string; id: string; hash: string }[],
+  entries: readonly { text: string; url: string }[],
+  book?: 'cec' | 'look',
 ): string;
 export declare function emitCredits(args: { kokoroVersion: string; speed: number }): string;

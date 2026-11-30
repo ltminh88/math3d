@@ -10,6 +10,13 @@
 import type { SynthLike, UtteranceLike } from '../../core/audio/speech-narrator';
 import { pickVoice, type VoiceLike } from '../../core/audio/speech-voice-picker';
 import { englishClipUrl } from '../../english/content/audio-map';
+import { englishClipUrlLook } from '../../english/content/look/audio-map-look';
+import type { EnglishBookId } from '../../english/english-types';
+
+/** Clip URL for the exact text in the run's book (Phase 5: Look has its own map). */
+export function englishClipUrlForBook(bookId: EnglishBookId, text: string): string | null {
+  return bookId === 'look' ? englishClipUrlLook(text) : englishClipUrl(text);
+}
 
 export type EnglishSpeakResult =
   | { readonly played: true; readonly via: 'clip' | 'speech' }
@@ -103,14 +110,15 @@ export class EnglishSpeaker<V extends VoiceLike = VoiceLike> {
   }
 }
 
-/** Browser wiring: clips from the audio map, `speechSynthesis`, `Audio` clips. */
+/** Browser wiring: clips from the run's book audio map, `speechSynthesis`, `Audio` clips. */
 export function createBrowserEnglishSpeaker(
   isMuted: () => boolean,
+  bookId: EnglishBookId = 'cec',
 ): EnglishSpeaker<SpeechSynthesisVoice> {
   const supported =
     typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined';
   return new EnglishSpeaker<SpeechSynthesisVoice>({
-    clipUrlFor: englishClipUrl,
+    clipUrlFor: (text) => englishClipUrlForBook(bookId, text),
     playClip: async (url) => {
       await new Audio(url).play();
     },
