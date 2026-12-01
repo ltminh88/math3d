@@ -1,7 +1,7 @@
 // CEC block 2 (Phase 1B-units): stages 16–21 — the single-letter units
-// E–H, the I–L recog unit, and vocab review 2 (colours, count to 5). The
-// book's 4 VR2 shapes (circle, square, triangle, rectangle) are not in the
-// bank and need a reviewer decision, so VR2 drills colours + numbers only.
+// E–H, the I–L recog unit, and vocab review 2 (colours, count to 5, shapes).
+// R219 adds the book's 4 VR2 shapes (circle, square, triangle, rectangle)
+// plus star and heart to the shapes topic, so VR2 drills them too.
 import type { EnglishUnit } from '../english-types';
 import { cecUnit, unitWords } from './cec-unit-helpers';
 
@@ -62,6 +62,7 @@ export const CEC_UNITS_BLOCK_2: readonly EnglishUnit[] = [
       'en-words-i-l',
       'en-topic-colors',
       'en-topic-numbers',
+      'en-topic-shapes',
     ],
     // A review drills its whole block (1A invariant): the e-h and i-l recog
     // words ride along so every block skill has a ≥ 4-word pool here.
@@ -76,6 +77,12 @@ export const CEC_UNITS_BLOCK_2: readonly EnglishUnit[] = [
       'three',
       'four',
       'five',
+      'circle',
+      'square',
+      'triangle',
+      'rectangle',
+      'star',
+      'heart',
       'elephant',
       'fish',
       'guitar',

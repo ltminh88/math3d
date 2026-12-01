@@ -1,7 +1,7 @@
 // CEC block 5 (Phase 1B-units): stages 34–39 — the single-letter units
-// Q–T, the U–X recog unit, and vocab review 5 (emotions, colours). The
-// book's 4 VR5 vegetables are not in the bank (only `onion` is) and need a
-// reviewer decision, so VR5 drills emotions + colours only.
+// Q–T, the U–X recog unit, and vocab review 5 (emotions, colours,
+// vegetables). R219 adds the book's VR5 vegetables (carrot, tomato, potato,
+// corn, cabbage; onion was already in the bank), so VR5 drills them too.
 import type { EnglishUnit } from '../english-types';
 import { cecUnit, unitWords } from './cec-unit-helpers';
 
@@ -57,6 +57,7 @@ export const CEC_UNITS_BLOCK_5: readonly EnglishUnit[] = [
       'en-words-u-x',
       'en-topic-emotions',
       'en-topic-colors',
+      'en-topic-vegetables',
     ],
     // A review drills its whole block (1A invariant): the q-t and u-x recog
     // words ride along so every block skill has a ≥ 4-word pool here.
@@ -69,6 +70,12 @@ export const CEC_UNITS_BLOCK_5: readonly EnglishUnit[] = [
       'blue',
       'green',
       'yellow',
+      'carrot',
+      'tomato',
+      'potato',
+      'corn',
+      'cabbage',
+      'onion',
       'question',
       'rainbow',
       'sun',

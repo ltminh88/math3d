@@ -1,7 +1,7 @@
 // CEC block 6 (Phase 1B-units): stages 40–45 — the single-letter units
-// U–X, the W–Z recog unit, and vocab review 6 (nature, colours). The
-// book's 4 VR6 routines are not in the bank and need a reviewer decision,
-// so VR6 drills nature + colours only.
+// U–X, the W–Z recog unit, and vocab review 6 (nature, colours, routines).
+// R219 adds the book's VR6 routines (wake up, wash, eat breakfast, go to
+// school, sleep) to the routines topic, so VR6 drills them too.
 import type { EnglishUnit } from '../english-types';
 import { cecUnit, topicWords, unitWords } from './cec-unit-helpers';
 
@@ -76,9 +76,11 @@ export const CEC_UNITS_BLOCK_6: readonly EnglishUnit[] = [
       'en-words-y-z',
       'en-topic-nature',
       'en-topic-colors',
+      'en-topic-routines',
     ],
     [
       ...topicWords('nature'),
+      ...topicWords('routines'),
       ...unitWords('red', 'blue', 'green', 'yellow'),
       // A review drills its whole block (1A invariant): the u-x and y-z
       // recog words ride along so every block skill has a ≥ 4-word pool.
