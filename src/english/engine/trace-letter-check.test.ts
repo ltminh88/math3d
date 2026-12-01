@@ -7,7 +7,7 @@ import type { TraceGlyph } from '../content/trace-glyphs-lower';
 import { TRACE_GLYPHS_LOWER } from '../content/trace-glyphs-lower';
 import { TRACE_GLYPHS_UPPER } from '../content/trace-glyphs-upper';
 import { createTraceChecker, type TraceProgress } from './trace-letter-check';
-import { sampleTraceStroke, type TracePoint } from './trace-stroke-geometry';
+import { sampleTraceStroke, type TracePoint, tracePathArc } from './trace-stroke-geometry';
 
 const lineGlyph: TraceGlyph = {
   letter: '—',
@@ -167,6 +167,41 @@ describe('createTraceChecker', () => {
       }
       expect(results.at(-1)).toMatchObject({ strokeDone: true });
       expect(results.every((r) => r.hint === null)).toBe(true);
+    }
+  });
+
+  it('a fast drag (sparse samples 4 and 6 units apart) completes every glyph without a hint', () => {
+    // R246 (2): the reviewer's simulation showed 45/260 misses at 4
+    // units/event and 110/260 at 6 — a fast drag's samples jump
+    // checkpoints, and the checker counted one miss per point. Sparse
+    // samples along the path are a fast drag, not a jump: they must pass.
+    for (const gap of [4, 6]) {
+      let hints = 0;
+      let done = 0;
+      let strokes = 0;
+      for (const glyphs of [TRACE_GLYPHS_LOWER, TRACE_GLYPHS_UPPER]) {
+        for (const glyph of Object.values(glyphs) as TraceGlyph[]) {
+          const checker = createTraceChecker(glyph);
+          for (const stroke of glyph.strokes) {
+            strokes++;
+            const total = tracePathArc(stroke.d).total;
+            const samples = sampleTraceStroke(stroke.d, Math.max(2, Math.floor(total / gap) + 1));
+            // Stop at strokeDone, as the pad does (R246 (1) ends the drag
+            // there): the tail samples of a finished stroke are never fed
+            // to the next stroke's checker.
+            for (const p of samples) {
+              const r = checker.addPoint(p);
+              if (r.hint !== null) hints++;
+              if (r.strokeDone) {
+                done++;
+                break;
+              }
+            }
+          }
+        }
+      }
+      expect(hints, `gap ${gap}: fast-drag hints`).toBe(0);
+      expect(done, `gap ${gap}: strokes completed`).toBe(strokes);
     }
   });
 

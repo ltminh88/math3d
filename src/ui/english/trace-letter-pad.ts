@@ -51,6 +51,7 @@ export function mountTraceLetterPad(
   let done = false;
   let demoPlaying = false;
   let misses = 0;
+  let missCountedThisDrag = false;
   let strokeIndex = 0;
   let activePointer: number | null = null;
   let captured = false;
@@ -74,22 +75,29 @@ export function mountTraceLetterPad(
   };
 
   /** Feed one point to the checker, draw it, and handle the result. */
-  const feedPoint = (p: TracePoint): TraceProgress => {
+  const feedPoint = (p: TracePoint, fromDrag = false): TraceProgress => {
     const result = checker.addPoint(p);
     view.addInkPoint(strokeIndex, p);
     if (result.hint === 'start' || result.hint === 'direction') {
-      misses++;
-      view.pulseDot(strokeIndex);
-      if (misses >= MISSES_BEFORE_DEMO) {
-        misses = 0;
-        activePointer = null;
-        void runDemo(strokeIndex);
+      // R246 (2): one miss per drag — a fast drag used to count a miss per
+      // point (3 in ~50 ms) and auto-demo mid-drag. A tap-filled point
+      // (fromDrag false) never counts: it is the demo's own doing.
+      if (fromDrag && !missCountedThisDrag) {
+        missCountedThisDrag = true;
+        misses++;
+        if (misses >= MISSES_BEFORE_DEMO) {
+          misses = 0;
+          activePointer = null;
+          void runDemo(strokeIndex);
+        }
       }
+      view.pulseDot(strokeIndex);
     }
     strokeIndex = result.strokeIndex;
     if (result.strokeDone) {
       view.markStrokeDone(result.strokeIndex - 1);
       misses = 0;
+      missCountedThisDrag = false;
       // R246 (1): the stroke is done but the finger is still down — end the
       // drag here, or the tail points feed the NEXT stroke's checker as
       // 'start' hints (3 of them auto-demo and discard 0.9 s of input).
@@ -121,7 +129,10 @@ export function mountTraceLetterPad(
       const btn = (e.target as Element | null)?.closest('button');
       if (btn && btn !== view.dots[strokeIndex]) return;
       e.preventDefault();
-      const result = feedPoint(toViewBox(e));
+      // A new press is a new attempt: the per-drag miss flag resets here,
+      // so a wrong start dot still counts once (R246 (2)).
+      missCountedThisDrag = false;
+      const result = feedPoint(toViewBox(e), true);
       // A drag starts only when the point was accepted (start dot, resume,
       // or a point on the path) — a miss leaves the pad waiting for the dot.
       // Pointer capture is deferred until the pointer has moved (8 px, the
@@ -143,7 +154,7 @@ export function mountTraceLetterPad(
     (e) => {
       if (e.pointerId !== activePointer || done || demoPlaying) return;
       e.preventDefault();
-      feedPoint(toViewBox(e));
+      feedPoint(toViewBox(e), true);
       if (!captured && downClient) {
         const moved = Math.hypot(e.clientX - downClient.x, e.clientY - downClient.y);
         if (moved > 8) {

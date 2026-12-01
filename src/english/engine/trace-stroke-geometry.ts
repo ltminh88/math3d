@@ -144,7 +144,7 @@ export function sampleTraceStroke(
  * stroke the pointer has travelled. Near a sharp corner or a loop closure
  * the nearest point can sit on either side (the closing point of an 'a'
  * shares its coordinates with the start dot), so when `expectedS` is given
- * a near-tie (within 1 unit) breaks toward the projection nearest the
+ * a near-tie (within 0.2 units) breaks toward the projection nearest the
  * expected arc position instead of the first one found.
  */
 export function projectTraceArc(arc: TraceArc, p: TracePoint, expectedS?: number): number {
@@ -165,7 +165,15 @@ export function projectTraceArc(arc: TraceArc, p: TracePoint, expectedS?: number
     cands.push({ s: (arc.cum[i] as number) + t * Math.sqrt(lenSq), d });
   }
   if (cands.length === 0) return 0;
-  const near = cands.filter((c) => c.d <= bestD + 1);
+  // Near-tie (within 0.2 units — R246 (2)): the 'B' pinch folds two lobes
+  // so close that a 0.5-unit window still let the tie-break pull the
+  // projection ~6 arc units ahead onto the next lobe (the s = 75.2
+  // candidate sits 0.42 units from the sample), and the checker then
+  // consumed its checkpoint early and read the next sample as going
+  // backwards. 0.2 only breaks ties between candidates at (essentially)
+  // the same location — the loop closure, where the closing point shares
+  // the start dot's coordinates and both candidates sit at d ≈ 0.
+  const near = cands.filter((c) => c.d <= bestD + 0.2);
   let best = near[0] as { s: number; d: number };
   if (expectedS !== undefined) {
     for (const c of near) {
