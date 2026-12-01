@@ -90,6 +90,8 @@ test('a real reward buys with E, shows the parent card, and the week is used up'
   await expect(page.locator('body')).toHaveClass(/playing/);
   await openRewardsTab(page);
   await expect(page.locator('.shop-reward-limit')).toContainText('Tuần sau mới đổi tiếp được');
+  // R221.3: the parent card survives the reload — the stored week record says what was bought.
+  await expect(page.locator('.reward-parent-card')).toContainText('Một món quà 20 000đ');
   await expect(page.locator('#ecoins')).toHaveText('2000');
   expect(errors).toEqual([]);
 });
