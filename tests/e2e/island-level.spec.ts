@@ -46,7 +46,7 @@ async function enterIsland(page: Page, touch: boolean): Promise<void> {
   if (touch) await interact.tap();
   else await interact.click();
   await expect(page.locator('.island-panel')).toBeVisible();
-  await expect(page.locator('.island-panel')).toContainText('Chặng 1/8 · Chữ A–D');
+  await expect(page.locator('.island-panel')).toContainText('Chặng 1/49 · Chữ A–D');
   await expect(page.locator('.english-run')).toBeVisible();
   expect(await page.evaluate(() => window.__game?.levelRunning())).toBe(true);
 }
@@ -100,7 +100,7 @@ async function nextRound(page: Page, tap: boolean): Promise<void> {
   await expect(page.locator('.english-next')).toBeHidden();
 }
 
-test('island gate stays locked until the bridge, then opens (8 stages)', async ({
+test('island gate stays locked until the bridge, then opens (49 stages)', async ({
   page,
 }, testInfo) => {
   const touch = !!testInfo.project.use.hasTouch;
@@ -114,7 +114,7 @@ test('island gate stays locked until the bridge, then opens (8 stages)', async (
 
   await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
   expect(await page.evaluate(() => window.__game?.gateStatus('island'))).toBe('open');
-  await expect(page.locator('#gate-island-label small')).toHaveText('Cổng đã mở · Chặng 1/8');
+  await expect(page.locator('#gate-island-label small')).toHaveText('Cổng đã mở · Chặng 1/49');
   await expect(page.locator('#gate-island-label small')).not.toHaveText('Sắp ra mắt');
   await page.evaluate(() => window.__game?.teleportToGate('island'));
   await expect(page.locator('#interact')).toContainText('Vào Cổng Đảo Tiếng Anh');
@@ -194,7 +194,7 @@ test('the area badge and the world map know the island', async ({ page }) => {
   await page.locator('[data-region="island"]').click();
   await expect(page.locator('#map-detail strong')).toHaveText('🏝️ Đảo Tiếng Anh');
   await expect(page.locator('#map-detail .map-gate')).toHaveText(
-    'Cổng màn chơi: Cổng đã mở · Chặng 1/8',
+    'Cổng màn chơi: Cổng đã mở · Chặng 1/49',
   );
   expect(errors).toEqual([]);
 });
