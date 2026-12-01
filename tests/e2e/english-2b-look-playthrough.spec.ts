@@ -9,6 +9,10 @@
 // numbering assumed the blocks start at 9; with the 2-stage Starter block
 // first, the equivalents are 9, 13, 17 (one of each kind).
 import { type Page, test } from '@playwright/test';
+import type { TraceGlyph } from '../../src/english/content/trace-glyphs-lower';
+import { TRACE_GLYPHS_LOWER } from '../../src/english/content/trace-glyphs-lower';
+import { TRACE_GLYPHS_UPPER } from '../../src/english/content/trace-glyphs-upper';
+import { sampleTraceStroke } from '../../src/english/engine/trace-stroke-geometry';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
@@ -61,6 +65,59 @@ async function enterStage(page: Page, tap: boolean, stage: number): Promise<void
   await expect(page.locator('.english-run')).toBeVisible();
 }
 
+// Trace-letter helpers, same as tests/e2e/english-trace-letter.spec.ts: a
+// block-review round can draw a trace item (the stage map is merged into the
+// pool, R238 (A)), so the playthrough helper must answer it too (M272).
+const glyphFor = (letter: string): TraceGlyph => {
+  const glyph =
+    letter === letter.toLowerCase() ? TRACE_GLYPHS_LOWER[letter] : TRACE_GLYPHS_UPPER[letter];
+  if (!glyph) throw new Error(`no trace glyph for ${letter}`);
+  return glyph;
+};
+
+/** Drags along one stroke's sampled points, densified so every fed point lands near the next checkpoint. */
+async function dragStroke(page: Page, d: string): Promise<void> {
+  await page.locator('.trace-pad').scrollIntoViewIfNeeded();
+  const box = await page.locator('.trace-pad__svg').boundingBox();
+  if (!box) throw new Error('no trace svg box');
+  const pts = sampleTraceStroke(d);
+  const dense: { x: number; y: number }[] = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i] as { x: number; y: number };
+    const b = pts[i + 1] as { x: number; y: number };
+    for (let s = 0; s < 4; s++) {
+      dense.push({ x: a.x + ((b.x - a.x) * s) / 4, y: a.y + ((b.y - a.y) * s) / 4 });
+    }
+  }
+  dense.push(pts[pts.length - 1] as { x: number; y: number });
+  const toPage = (p: { x: number; y: number }) => ({
+    x: box.x + (p.x / 100) * box.width,
+    y: box.y + (p.y / 100) * box.height,
+  });
+  const first = toPage(dense[0] as { x: number; y: number });
+  await page.mouse.move(first.x, first.y);
+  await page.mouse.down();
+  for (const p of dense.slice(1)) {
+    const q = toPage(p);
+    await page.mouse.move(q.x, q.y);
+  }
+  await page.mouse.up();
+}
+
+/** Traces the whole letter on the pad with synthetic pointer drags. */
+async function traceLetter(page: Page, letter: string): Promise<void> {
+  const glyph = glyphFor(letter);
+  expect(glyph.strokes.length).toBeGreaterThanOrEqual(1);
+  for (let i = 0; i < glyph.strokes.length; i++) {
+    await dragStroke(page, glyph.strokes[i]?.d as string);
+    if (i + 1 < glyph.strokes.length) {
+      // The next dot becomes current once the stroke completes.
+      await expect(page.locator(`[data-trace-dot="${i + 1}"]`)).toBeEnabled();
+    }
+  }
+  await expect(page.locator('.english-next')).toBeVisible();
+}
+
 // Answer helpers, same shapes as tests/e2e/english-1b-units-playthrough.spec.ts:
 // the current item's answer comes from `window.__game.island.currentAnswer()`
 // (the hook reads the live run, whichever book it belongs to).
@@ -73,6 +130,8 @@ async function answerRight(page: Page, tap: boolean): Promise<void> {
     expected.kind === 'fill-pattern'
   ) {
     await tapOrClick(page.locator('.english-choice-grid .english-choice').nth(expected.index), tap);
+  } else if (expected.kind === 'trace-letter') {
+    await traceLetter(page, expected.letter);
   } else if (expected.kind === 'match-pairs') {
     for (const pair of expected.pairs) {
       await tapOrClick(
