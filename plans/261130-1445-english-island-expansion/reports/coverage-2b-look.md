@@ -1,7 +1,7 @@
 # Đối chiếu từ vựng + mẫu câu + bài đọc Look — Phase 2B (stages 9–52)
 
 Phạm vi: Starter + 12 unit (U1–U12) của sách Look 1, đối chiếu với game
-sau PR 2B (nhánh `muse/look-per-unit-content`, head `b92e2ed`, bank 228 từ).
+sau PR 2B (nhánh `muse/look-per-unit-content`, head `18ad8d0`, bank 228 từ).
 Nguồn số liệu syllabus: researcher-02
 `research/researcher-02-content-and-tracing-report.md` §A2 (§A4 cho khối
 lượng). Đối chiếu bằng đếm từ trong bank (`look-word-bank-*.ts`) ngày
@@ -31,7 +31,7 @@ Lưu ý: syllabus là file local-only, không có trong repo. 53 từ mới là 
 VIÊN suy từ số đếm của researcher-02 (§A2) + chủ đề từng unit + mẫu câu
 của researcher-01 — reviewer đối chiếu syllabus và thay tên nếu sai (xem
 mục "Cần reviewer quyết"). Số lượng mỗi unit khớp đúng số thiếu (§A2),
-chỉ tên từ là chưa xác nhận.
+chỉ tên từ là chưa xác nhận. 117/117 theo số lượng, tên 53 từ CHƯA đối chiếu.
 
 ## Starter + 12 unit
 
@@ -103,8 +103,8 @@ initial 17 (a–h), 24 (i–p), 31 (q–z); short vowels 38 (a/e), 45 (i/o),
 ## Chặng (stages 9–52)
 
 Starter block (9–10) + 6 block, mỗi block 7 chặng: Ua Từ mới, Ua Câu hỏi,
-Ua Đọc hiểu (6 vòng), Ub Từ mới, Ub Câu hỏi, Ub Đọc hiểu, Ôn tập
-(10 vòng). Chặng đọc hiểu mang skill `en-look-uN-words` (3B wiring
+Ua Luyện từ (6 vòng), Ub Từ mới, Ub Câu hỏi, Ub Luyện từ, Ôn tập
+(10 vòng). Chặng luyện từ mang skill `en-look-uN-words` (3B wiring
 `en-look-read-answer` sau); chặng ôn mang words + cả hai bank pattern +
 phonics của block. Tổng skill Look 33 → 46 (thêm `en-look-starter-pattern`
 + 12 `en-look-uN-pattern-questions`).
@@ -112,7 +112,7 @@ phonics của block. Tổng skill Look 33 → 46 (thêm `en-look-starter-pattern
 Lưu ý đánh số: spec bước 5 ghi playthrough "chặng 9, 11 (reading), 15
 (review)" — cách đếm đó giả định block bắt đầu ở chặng 9; với Starter
 block 2 chặng đi trước, các chặng tương ứng là 9 (Starter Từ mới), 13
-(U1 Đọc hiểu), 17 (Ôn tập 1). Spec e2e chơi 9/13/17.
+(U1 Luyện từ), 17 (Ôn tập 1). Spec e2e chơi 9/13/17.
 
 ## Cần reviewer quyết
 
