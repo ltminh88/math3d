@@ -13,6 +13,16 @@
   -webkit-user-select: none;
 }
 
+/* R265 (1): the pad is square, so at 460 px it is also 460 px tall — on a
+   720 px laptop the run overflows by ~76 px (702 > 626) and the Hint button
+   + feedback line fall below the edge. While a question is showing, cap the
+   pad by the viewport height (380 px at 720 px tall, saving 80 px); the
+   280 px floor keeps it tappable on short screens. Daily practice (no
+   asking class) keeps the roomy pad. */
+.english-panel--asking .trace-pad {
+  width: min(100%, 460px, calc(100dvh - 340px));
+}
+
 .trace-pad__svg {
   display: block;
   width: 100%;

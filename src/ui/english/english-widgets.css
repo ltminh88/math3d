@@ -223,6 +223,8 @@
   /* R143: a bank tile never stretches to a full row on its own. */
   flex: 0 0 auto;
   min-width: 72px;
+  /* R265 (2): bank tiles were 28 px tall — below the 44 px touch target. */
+  min-height: 44px;
 }
 
 /* R146: the first-letter prompt shows the word's picture (never its text)
@@ -265,9 +267,117 @@
   justify-content: center;
 }
 
+/* R255: while a question is showing inside an island/look panel, the cards
+   go compact so every kind fits one screen without scrolling inside the
+   frame — tighter gaps, smaller pictures, 2–4 columns by width. Buttons
+   stay ≥ 44 px. Scoped to the asking panel only; daily practice (full
+   screen, no panel class) keeps the roomy layout. */
+.english-panel--asking .english-run {
+  gap: 8px;
+  padding: 12px;
+}
+.english-panel--asking .english-widget {
+  gap: 10px;
+}
+.english-panel--asking .english-cue {
+  font-size: 16px;
+}
+.english-panel--asking .english-prompt {
+  font-size: 28px;
+}
+.english-panel--asking .english-question {
+  font-size: 22px;
+}
+.english-panel--asking .english-choice-grid {
+  grid-template-columns: repeat(auto-fit, minmax(120px, 200px));
+  justify-content: center;
+  gap: 8px;
+}
+.english-panel--asking .english-choice-grid .kit-button {
+  min-height: 52px;
+  font-size: 18px;
+}
+.english-panel--asking .english-choice-grid .english-picture-choice {
+  aspect-ratio: auto;
+  font-size: clamp(48px, 8vw, 64px);
+}
+.english-panel--asking .english-picture-choice img,
+.english-panel--asking .english-prompt--picture img,
+.english-panel--asking .english-prompt--picture .english-picture-emoji {
+  width: clamp(48px, 8vw, 64px);
+  font-size: clamp(48px, 8vw, 64px);
+}
+.english-panel--asking .english-pair-columns {
+  gap: 12px;
+}
+.english-panel--asking .english-pair-column {
+  gap: 8px;
+}
+.english-panel--asking .english-pair-column .kit-button {
+  min-height: 52px;
+  font-size: 18px;
+}
+/* R265: the picture cells (94 px on a laptop) tower over the word cells
+   (52 px), so the rows drift apart and the link lines slant — keep the
+   picture inside a 52 px row (40 px glyph, line-height 1, so the button's
+   min-height rules). The choice-grid pictures keep their big size: their
+   rows never pair against a word column. */
+.english-panel--asking .english-pair-column .english-picture-choice {
+  font-size: 40px;
+  line-height: 1;
+}
+.english-panel--asking .english-pair-column .english-picture-choice img {
+  width: auto;
+  height: 40px;
+}
+.english-panel--asking .english-bank .english-tile {
+  /* R265 (2): 48 px in the asking panel, matching the slots the tiles land in. */
+  min-height: 48px;
+}
+.english-panel--asking .english-slots {
+  min-height: 52px;
+  padding: 6px;
+}
+.english-panel--asking .english-slot {
+  min-height: 48px;
+}
+.english-panel--asking .english-feedback {
+  min-height: 20px;
+  /* R265 nit: the feedback keeps 16 px while asking (R255 had shrunk it to 15). */
+  font-size: 16px;
+}
+.english-panel--asking .english-run__footer {
+  gap: 8px;
+}
+
+/* R265 (5): short screens (phone landscape 844×390) — tighten the asking
+   run so more of the question fits in the ~258 px frame. Daily practice
+   (no asking class) is unaffected. */
+@media (max-height: 520px) {
+  .english-panel--asking .english-run {
+    gap: 6px;
+    padding: 8px;
+  }
+  .english-panel--asking .english-widget {
+    gap: 8px;
+  }
+}
+
 /* Phase 3B: "🔊 Nghe" button + parent unlock dialog. */
 .english-listen {
   align-self: center;
+}
+
+/* R255: the run's chrome buttons (parent unlock, listen, hint, next, check)
+   are plain kit-buttons with no min-height — 28 px tall, below the 44 px
+   touch target (a pre-existing gap R23 did not cover). Fixed here for every
+   English run — the island/look panels and daily practice share this shell. */
+.english-run .english-parent-unlock,
+.english-run .english-listen,
+.english-run .english-hint,
+.english-run .english-next,
+.english-run .english-check {
+  min-height: 44px;
 }
 
 .english-unlock-dialog {

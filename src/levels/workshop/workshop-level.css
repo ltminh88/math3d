@@ -100,6 +100,14 @@
   font-weight: 900;
   line-height: 48px;
 }
+/* R255: the step keypad is 3 columns on desktop, 4 rows tall — the first
+   step overflows the laptop viewport (1280x720) by ~50 px. Six columns
+   (the narrow-screen layout, now everywhere) makes it 2 rows and fits
+   without inner scrolling; keys stay >= 44 px. */
+.workshop-panel .kit-step-card .kit-pad {
+  grid-template-columns: repeat(6, minmax(44px, 1fr));
+  max-width: none;
+}
 .workshop-actions {
   display: flex;
   gap: 10px;
@@ -177,13 +185,6 @@
     width: auto;
     max-height: 62%;
     padding: 12px 14px;
-  }
-  .workshop-panel .kit-step-card .kit-pad {
-    grid-template-columns: repeat(6, 1fr);
-    max-width: none;
-  }
-  .workshop-panel .kit-step-card .kit-pad__display {
-    grid-column: 1 / -1;
   }
   .workshop-keys {
     display: none;
