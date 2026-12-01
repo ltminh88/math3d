@@ -23,7 +23,7 @@ skill ids append-only; files < 200 lines (split before adding).
 | # | Phase | Owner | Depends | Stackable on | Effort | Status |
 |---|---|---|---|---|---|---|
 | 1 | [Column method to 100 000 + form picker](phase-01-large-add-sub-column-method.md) | muse-min | — | — | 1.5d | done (+ column from T1 #135) |
-| 2 | [Large add/sub: mental round, compare, 3 numbers](phase-02-large-add-sub-mental-and-compare.md) | muse-min | 1 | 1 | 1.25d | in review (#137) |
+| 2 | [Large add/sub: mental round, compare, 3 numbers](phase-02-large-add-sub-mental-and-compare.md) | muse-min | 1 | 1 | 1.25d | done (#137) |
 | 3 | [Large add/sub: unknowns, missing digit, filter](phase-03-large-add-sub-unknowns-and-missing-digit.md) | muse-min | 2 | 2 | 1.25d | in progress |
 | 4 | [Mass + volume: kg↔g, l↔ml, unit expressions, estimate](phase-04-mass-volume-conversion-and-estimation.md) | muse-min | 1 | 3 | 1.5d | pending |
 | 5 | [Length relink + length/perimeter forms](phase-05-length-relink-and-perimeter-forms.md) | muse-min | 4 | 4 | 1.25d | pending |
