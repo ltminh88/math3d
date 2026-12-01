@@ -1,7 +1,7 @@
 # Đối chiếu từ vựng + mẫu câu + bài đọc Look — Phase 2B (stages 9–52)
 
 Phạm vi: Starter + 12 unit (U1–U12) của sách Look 1, đối chiếu với game
-sau PR 2B + fix R226 (nhánh `muse/look-per-unit-content`, head `38f3042`,
+sau PR 2B + fix R226 (nhánh `muse/look-per-unit-content`, head `933eafb`,
 bank 264 từ).
 Nguồn số liệu syllabus: researcher-02
 `research/researcher-02-content-and-tracing-report.md` §A2 (§A4 cho khối
