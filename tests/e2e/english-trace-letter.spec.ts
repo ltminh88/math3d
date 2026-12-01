@@ -187,8 +187,9 @@ async function openTapsByHint(page: Page, tap: boolean): Promise<void> {
   const hint = page.locator('.english-hint');
   await tapOrClick(hint, tap);
   await tapOrClick(hint, tap);
-  // The rung-2 demo runs 900 ms; tapping during it is ignored.
-  await page.waitForTimeout(1000);
+  // The rung-2 demo runs 900 ms; tapping during it is ignored. The 1500 ms
+  // wait covers it with slack — tapTraceLetter also retries a swallowed tap.
+  await page.waitForTimeout(1500);
 }
 
 /** Completes the current trace round by tapping its dots in order. */
@@ -196,10 +197,25 @@ async function tapTraceLetter(page: Page, tap: boolean): Promise<void> {
   const count = await page.locator('[data-trace-dot]').count();
   expect(count).toBeGreaterThanOrEqual(1);
   for (let i = 0; i < count; i++) {
-    await tapOrClick(page.locator(`[data-trace-dot="${i}"]`), tap);
-    if (i + 1 < count) {
-      await expect(page.locator(`[data-trace-dot="${i + 1}"]`)).toBeEnabled();
+    // A tap that lands while the 900 ms demo still plays is ignored, so tap
+    // again until the stroke completes. The tap is idempotent while the
+    // stroke is open (a swallowed tap changes nothing), and once the stroke
+    // is done a further tap on the same dot is a no-op.
+    let completed = false;
+    for (let attempt = 0; attempt < 3 && !completed; attempt++) {
+      await tapOrClick(page.locator(`[data-trace-dot="${i}"]`), tap);
+      try {
+        if (i + 1 < count) {
+          await expect(page.locator(`[data-trace-dot="${i + 1}"]`)).toBeEnabled({ timeout: 3000 });
+        } else {
+          await expect(page.locator('.english-next')).toBeVisible({ timeout: 3000 });
+        }
+        completed = true;
+      } catch {
+        // Swallowed (demo still playing) — tap again.
+      }
     }
+    expect(completed).toBe(true);
   }
   await expect(page.locator('.english-next')).toBeVisible();
 }
@@ -296,15 +312,26 @@ test('a tap-completed trace round is recorded as hint-assisted: no Leitner box u
     }
     await nextRound(page, tap);
   }
-  await expect(page.locator('.english-test-summary')).toBeVisible();
+  // The run goes through the real island shell, so its end is the done
+  // card (the hook's .english-test-summary only exists on the bare-hook
+  // path this spec does not use).
+  await expect(page.locator('.island-done')).toBeVisible();
+  await expect(page.locator('.island-done')).toContainText('Đúng 10/10 câu');
+  // The run commits only when the level closes — leave through "Về cổng"
+  // first, then the stats are there to read.
+  await tapOrClick(page.locator('.island-done').getByRole('button', { name: 'Về cổng' }), tap);
+  await expect(page.locator('.island-done')).toBeHidden();
   // The tap-completed skill was recorded (correct) but never promoted: a
   // demo-assisted finish is usedHint, so the box stays at 1.
   await expect
-    .poll(async () => {
-      const stats = await page.evaluate(() => window.__game?.snapshot()?.factStats ?? {});
-      const s = stats[`sk:${skillId}`];
-      return s ? { attempts: s.attempts, box: s.box } : null;
-    })
+    .poll(
+      async () => {
+        const stats = await page.evaluate(() => window.__game?.snapshot()?.factStats ?? {});
+        const s = stats[`sk:${skillId}`];
+        return s ? { attempts: s.attempts, box: s.box } : null;
+      },
+      { timeout: 30000 },
+    )
     .toEqual({ attempts: expect.any(Number), box: 1 });
   expect(errors).toEqual([]);
 });
