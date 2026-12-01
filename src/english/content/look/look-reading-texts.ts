@@ -41,13 +41,13 @@ export const LOOK_READING_TEXTS: readonly LookReadingText[] = [
     questions: [
       {
         prompt: 'Who is a teacher?',
-        choices: ['teacher', 'doctor', 'cook'],
-        answer: 'teacher',
+        choices: ['he', 'she', 'they'],
+        answer: 'he',
       },
       {
         prompt: 'Who is a doctor?',
-        choices: ['doctor', 'teacher', 'farmer'],
-        answer: 'doctor',
+        choices: ['she', 'he', 'they'],
+        answer: 'she',
       },
     ],
   },
@@ -61,14 +61,14 @@ export const LOOK_READING_TEXTS: readonly LookReadingText[] = [
   },
   {
     unit: 5,
-    lines: ['My hand is big.', 'I have two hands.', 'My hands are big.'],
+    lines: ['My hand is big.', 'I have two hands.', 'I like my hands.'],
     questions: [
       {
         prompt: 'How many hands do I have?',
         choices: ['two', 'three', 'ten'],
         answer: 'two',
       },
-      { prompt: 'What is big?', choices: ['hands', 'nose', 'mouth'], answer: 'hands' },
+      { prompt: 'What are big?', choices: ['hands', 'nose', 'mouth'], answer: 'hands' },
     ],
   },
   {
@@ -82,7 +82,7 @@ export const LOOK_READING_TEXTS: readonly LookReadingText[] = [
       },
       {
         prompt: 'What is in the kitchen?',
-        choices: ['table', 'chair', 'lamp'],
+        choices: ['table', 'garden', 'bath'],
         answer: 'table',
       },
     ],
@@ -123,8 +123,8 @@ export const LOOK_READING_TEXTS: readonly LookReadingText[] = [
     unit: 10,
     lines: ['Milk is white.', 'Bread is good.'],
     questions: [
-      { prompt: 'What is white?', choices: ['milk', 'bread', 'juice'], answer: 'milk' },
-      { prompt: 'What is good?', choices: ['bread', 'milk', 'juice'], answer: 'bread' },
+      { prompt: 'What is white?', choices: ['milk', 'apples', 'juice'], answer: 'milk' },
+      { prompt: 'What is good?', choices: ['bread', 'fish', 'eggs'], answer: 'bread' },
     ],
   },
   {
@@ -132,7 +132,7 @@ export const LOOK_READING_TEXTS: readonly LookReadingText[] = [
     lines: ['This is the beach.', 'The sea is blue.', 'I like the sea.'],
     questions: [
       { prompt: 'What is blue?', choices: ['sea', 'sand', 'sun'], answer: 'sea' },
-      { prompt: 'What do I like?', choices: ['sea', 'beach', 'crab'], answer: 'sea' },
+      { prompt: 'What do I like?', choices: ['sea', 'sand', 'crab'], answer: 'sea' },
     ],
   },
   {
