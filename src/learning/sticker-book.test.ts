@@ -212,9 +212,9 @@ it('empty family topics stay hidden until their skills exist', () => {
     'time',
     'money',
     'data',
-    // English landed in Phase 0: 48 stickers, none earned yet (the island opens in 1A/1B).
+    // English landed in Phase 0: 52 stickers, none earned yet (the island opens in 1A/1B).
     'english',
-    // Look 1 landed in two-modes Phase 4: 29 stickers on their own page.
+    // Look 1 landed in two-modes Phase 4: 46 stickers on their own page.
     'english-look',
   ]);
   // Arithmetic landed in phase 09: twelve stickers, none earned yet.
@@ -222,8 +222,9 @@ it('empty family topics stay hidden until their skills exist', () => {
     earned: 0,
     total: skillsOfFamily('arithmetic').length,
   });
-  // The English page holds only the 48 playable CEC skills (R204: the four
-  // new-kind skills have no sticker yet); the Look page holds the 29.
+  // The English page holds only the 52 playable CEC skills (3B: the two
+  // new-kind skills are plannable now that the stage map filled); the Look
+  // page holds the 46 (3B: the last 3 new-kind skills are plannable now).
   expect(topicProgress(stickers, 'english')).toEqual({
     earned: 0,
     total: ENGLISH_SKILL_IDS.filter(isEnglishSkillPlannable).length,
