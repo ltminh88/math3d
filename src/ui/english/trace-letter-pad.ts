@@ -54,6 +54,8 @@ export function mountTraceLetterPad(
   let misses = 0;
   let strokeIndex = 0;
   let activePointer: number | null = null;
+  let captured = false;
+  let downClient: { x: number; y: number } | null = null;
   const abort = new AbortController();
   const signal = { signal: abort.signal };
 
@@ -114,13 +116,14 @@ export function mountTraceLetterPad(
       const result = feedPoint(toViewBox(e));
       // A drag starts only when the point was accepted (start dot, resume,
       // or a point on the path) — a miss leaves the pad waiting for the dot.
+      // Pointer capture is deferred until the pointer has moved (8 px, the
+      // drag threshold pair-link-lines uses): capturing at pointerdown would
+      // retarget the pointerup to the svg, so a tap on the dot would never
+      // reach the button's click and the tap alternative would break.
       if (!done && result.hint === null) {
         activePointer = e.pointerId;
-        try {
-          view.svg.setPointerCapture(e.pointerId);
-        } catch {
-          // Pointer already released — the drag ends on pointerup anyway.
-        }
+        downClient = { x: e.clientX, y: e.clientY };
+        captured = false;
       }
     },
     signal,
@@ -131,13 +134,28 @@ export function mountTraceLetterPad(
       if (e.pointerId !== activePointer || done || demoPlaying) return;
       e.preventDefault();
       feedPoint(toViewBox(e));
+      if (!captured && downClient) {
+        const moved = Math.hypot(e.clientX - downClient.x, e.clientY - downClient.y);
+        if (moved > 8) {
+          captured = true;
+          try {
+            view.svg.setPointerCapture(e.pointerId);
+          } catch {
+            // Pointer already released — the drag ends on pointerup anyway.
+          }
+        }
+      }
     },
     signal,
   );
   view.pad.addEventListener(
     'pointerup',
     (e) => {
-      if (e.pointerId === activePointer) activePointer = null;
+      if (e.pointerId === activePointer) {
+        activePointer = null;
+        captured = false;
+        downClient = null;
+      }
     },
     signal,
   );
@@ -146,6 +164,8 @@ export function mountTraceLetterPad(
     (e) => {
       if (e.pointerId !== activePointer) return;
       activePointer = null;
+      captured = false;
+      downClient = null;
       checker.resetStroke();
       view.clearInk(strokeIndex);
       misses = 0;
