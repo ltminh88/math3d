@@ -31,6 +31,7 @@ function hasProgress(): boolean {
   return (
     p.xp > 0 ||
     p.coins > 0 ||
+    p.eCoins > 0 ||
     p.bridge > 0 ||
     p.questAccepted ||
     p.started ||

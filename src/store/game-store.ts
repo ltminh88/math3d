@@ -193,7 +193,15 @@ export async function openGameStore(options: OpenStoreOptions = {}): Promise<Gam
         const at = now();
         const delta = rewardPurchaseDelta(snapshot.profile.id, rewardId, price, at, newId);
         const result = await inTransaction<RewardPurchaseResult>(db, (tx) =>
-          rewardPurchaseInTransaction(tx, delta, price, weekStart, at, snapshot.sessionCount),
+          rewardPurchaseInTransaction(
+            tx,
+            delta,
+            price,
+            weekStart,
+            at,
+            snapshot.sessionCount,
+            rewardId,
+          ),
         );
         if (result.ok) await afterCommit(delta);
         return result;

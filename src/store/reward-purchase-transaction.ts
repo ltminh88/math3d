@@ -1,7 +1,7 @@
 import type { SessionDelta } from '../learning/learning-types';
 import { assertActiveProfile } from './active-profile-guard';
 import { appendOutbox, applyDelta, type WriteTx } from './progress-repository';
-import { metaRewardWeekKey } from './save-schema';
+import { metaRewardWeekKey, parseRewardWeekRecord } from './save-schema';
 
 export type RewardPurchaseResult =
   | { ok: true }
@@ -42,15 +42,22 @@ export async function rewardPurchaseInTransaction(
   weekStart: number,
   now: number,
   sessionNo: number,
+  rewardId: string,
 ): Promise<RewardPurchaseResult> {
   await assertActiveProfile(tx, delta.profileId);
   const bought = await tx.objectStore('meta').get(metaRewardWeekKey(delta.profileId));
-  if (typeof bought?.value === 'number' && bought.value === weekStart)
-    return { ok: false, reason: 'already-this-week' };
+  const record = parseRewardWeekRecord(bought?.value);
+  // R221.2: a stored week at or after this week's Monday blocks a second buy, so turning
+  // the clock back cannot reopen the week (same guard shape as commitDailyRun).
+  if (record && record.week >= weekStart) return { ok: false, reason: 'already-this-week' };
   const wallet = await tx.objectStore('wallet').get(delta.profileId);
   if ((wallet?.eCoins ?? 0) < price) return { ok: false, reason: 'insufficient-ecoins' };
   await applyDelta(tx, delta, { now, sessionNo });
   await appendOutbox(tx, delta, now);
-  await tx.objectStore('meta').put({ key: metaRewardWeekKey(delta.profileId), value: weekStart });
+  // R221.3: the record keeps which reward was bought and when, so parents can see it.
+  await tx.objectStore('meta').put({
+    key: metaRewardWeekKey(delta.profileId),
+    value: { week: weekStart, rewardId, at: now },
+  });
   return { ok: true };
 }

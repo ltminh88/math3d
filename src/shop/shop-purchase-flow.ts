@@ -90,7 +90,9 @@ export type RewardWeekState =
   | { status: 'bought-this-week'; daysLeft: number };
 
 export const rewardWeekState = (snapshot: GameSnapshot, now: number): RewardWeekState => {
-  if (snapshot.rewardWeekStart === weekStartDayNumber(now))
+  // R221.2: a stored week at or after this week's Monday means bought this week,
+  // so turning the clock back cannot reopen the week.
+  if (snapshot.rewardWeekStart !== undefined && snapshot.rewardWeekStart >= weekStartDayNumber(now))
     return { status: 'bought-this-week', daysLeft: daysUntilNextWeek(now) };
   return { status: 'available' };
 };

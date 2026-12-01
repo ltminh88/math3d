@@ -16,6 +16,7 @@ import {
   metaRewardWeekKey,
   metaSessionCountKey,
   type Profile,
+  parseRewardWeekRecord,
 } from './save-schema';
 
 export type StoreName = StoreNames<NumberStoneDb>;
@@ -43,6 +44,9 @@ export interface GameSnapshot {
   daily?: DailyProgress;
   /** Monday's day number of the week a real reward was bought (S3); absent = never. */
   rewardWeekStart?: number;
+  /** The last real reward bought (R221.3): which reward and when; absent when the
+   * stored week record carries no detail (old codes, imports without rw detail). */
+  lastRewardPurchase?: { rewardId: string; at: number };
 }
 
 /** Keeps only correctly typed fields of a stored game meta record. */
@@ -102,6 +106,8 @@ export async function loadSnapshot(db: GameDb, profile: Profile): Promise<GameSn
   ]);
   const factStats: Record<FactKey, FactStat> = {};
   for (const { profileId: _p, key, ...stat } of facts) factStats[key] = stat;
+  // R221.3: the week record may be a bare number (old) or { week, rewardId, at } (new).
+  const weekRecord = parseRewardWeekRecord(rewardWeek?.value);
   return {
     profile,
     factStats,
@@ -116,8 +122,9 @@ export async function loadSnapshot(db: GameDb, profile: Profile): Promise<GameSn
     sessionCount: typeof count?.value === 'number' ? count.value : 0,
     gameMeta: sanitizeGameMeta(game?.value),
     daily: sanitizeDaily(daily?.value),
-    ...(typeof rewardWeek?.value === 'number' && rewardWeek.value >= 0
-      ? { rewardWeekStart: rewardWeek.value }
+    ...(weekRecord ? { rewardWeekStart: weekRecord.week } : {}),
+    ...(weekRecord?.rewardId && weekRecord.at !== undefined
+      ? { lastRewardPurchase: { rewardId: weekRecord.rewardId, at: weekRecord.at } }
       : {}),
   };
 }

@@ -11,12 +11,14 @@ import {
   type LevelProgress,
   META_ACTIVE_PROFILE,
   META_LEGACY_IMPORT,
+  mergeRewardWeekRecords,
   metaDailyKey,
   metaGameKey,
   metaRewardWeekKey,
   metaSessionCountKey,
   newProfile,
   type Profile,
+  parseRewardWeekRecord,
 } from './save-schema';
 
 /** Everything a profile's progress consists of; written wholesale by an import or a reset. */
@@ -101,8 +103,20 @@ export async function writeReplacementProfile(
   const meta = tx.objectStore('meta');
   await meta.put({ key: metaGameKey(profileId), value: { ...records.gameMeta } });
   if (records.daily) await meta.put({ key: metaDailyKey(profileId), value: { ...records.daily } });
-  if (records.rewardWeekStart !== undefined)
-    await meta.put({ key: metaRewardWeekKey(profileId), value: records.rewardWeekStart });
+  // R221.1: the weekly real-reward limit follows the device, not the profile id.
+  // An import always creates a new profile id, so the active profile's week record
+  // would be orphaned and the limit lost (buy, re-import the pre-buy code, buy again).
+  // Keep the later of the stored week and the code's week.
+  const activeId = (await meta.get(META_ACTIVE_PROFILE))?.value;
+  const oldWeek =
+    typeof activeId === 'string' && activeId !== profileId
+      ? parseRewardWeekRecord((await meta.get(metaRewardWeekKey(activeId)))?.value)
+      : undefined;
+  const mergedWeek = mergeRewardWeekRecords(
+    oldWeek,
+    records.rewardWeekStart !== undefined ? { week: records.rewardWeekStart } : undefined,
+  );
+  if (mergedWeek) await meta.put({ key: metaRewardWeekKey(profileId), value: mergedWeek });
   if (records.sessionCount)
     await meta.put({ key: metaSessionCountKey(profileId), value: records.sessionCount });
   await meta.put({ key: META_ACTIVE_PROFILE, value: profileId });
