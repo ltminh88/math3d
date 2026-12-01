@@ -130,26 +130,11 @@
   .player-info small {
     font-size: 10px;
   }
-  /* Shop Phase 2 (S5): the wallet holds two coins now, so on the 250px card the
-     one-row wallet runs into the level badge (probe: gap -39px on mobile-pixel).
-     Stack the two coins instead: the wallet stays narrow, the card stays one row,
-     and the daily button below keeps clear of the VLM label (a full-width wallet
-     row pushed the whole column down onto it, probe 08:14). The "·" separator is
-     only for the one-row wallet; the name truncates with "…" rather than wrapping. */
+  /* Shop Phase 2 (S5): the wallet stacks its two coins at every width (base
+     rule in 05-hud-player-card-and-quest.css); here only the small-screen
+     padding and sizes shrink. The name truncates with "…" rather than wrapping. */
   .wallet {
     padding: 5px 8px 5px 6px;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
-  }
-  .wallet .coin-sep {
-    display: none;
-  }
-  #player-name {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    min-width: 0;
   }
   .wallet strong {
     font-size: 16px;

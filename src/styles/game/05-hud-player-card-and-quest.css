@@ -55,6 +55,12 @@
   font-size: 14px;
   font-weight: 900;
 }
+#player-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
 .level-badge {
   display: grid;
   place-items: center;
@@ -85,10 +91,18 @@
   font-weight: 700;
   color: var(--muted-2);
 }
+/* Shop Phase 2 (S5): the wallet holds two coins now. It stacks its rows at EVERY
+   width: the one-row wallet (T 999 · E 9999) ran into the level badge on the
+   300px player card — gap -67px tablet-portrait, -82px tablet-landscape (R227),
+   and -39px on the 250px mobile card. Stacked, the wallet is only as wide as
+   one coin row, so the badge stays clear on every viewport; the separator "·"
+   belongs to the one-row layout and is hidden. The explorer name truncates
+   with "…" instead of pushing the badge into the wallet. */
 .wallet {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
   padding: 7px 11px 7px 8px;
   border-radius: 999px;
   background: #fbe8aa8c;
@@ -207,7 +221,7 @@
   fill: #a5f3fc;
 }
 .wallet .coin-sep {
-  color: var(--muted-2);
+  display: none;
 }
 /* Each coin (icon + number) stays together when the wallet stacks its rows. */
 .wallet .coin-row {
