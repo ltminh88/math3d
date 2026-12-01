@@ -167,6 +167,18 @@ export const SVG_HEART = svg(
   `%3Cpath d='M32 54 C12 38 8 26 14 18 C19 11 29 13 32 20 C35 13 45 11 50 18 C56 26 52 38 32 54 Z' fill='%23ec4899'/%3E`,
 );
 
+/** A child with a backpack (phrase `go to school`, routines topic; R241: the
+ * school emoji collided with `school`, and the backpack emoji belongs to
+ * `bag`, so the phrase gets its own drawing). */
+export const SVG_CHILD_BACKPACK = svg(
+  `%3Crect x='18' y='28' width='13' height='20' rx='5' fill='%23f59e0b'/%3E` +
+    `%3Crect x='21' y='36' width='7' height='8' rx='2' fill='%23d97706'/%3E` +
+    `%3Ccircle cx='40' cy='15' r='9' fill='%23f6c89f'/%3E` +
+    `%3Crect x='33' y='26' width='15' height='24' rx='6' fill='%233b82f6'/%3E` +
+    `%3Crect x='34' y='50' width='5' height='10' rx='1' fill='%23334155'/%3E` +
+    `%3Crect x='43' y='50' width='5' height='10' rx='1' fill='%23334155'/%3E`,
+);
+
 /** Word → self-drawn SVG picture, for words with no good emoji. */
 export const SVG_PICTURES: Readonly<Record<string, string>> = {
   quilt: SVG_QUILT,
@@ -189,4 +201,5 @@ export const SVG_PICTURES: Readonly<Record<string, string>> = {
   triangle: SVG_TRIANGLE,
   rectangle: SVG_RECTANGLE,
   heart: SVG_HEART,
+  'go to school': SVG_CHILD_BACKPACK,
 };
