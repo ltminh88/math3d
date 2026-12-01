@@ -258,6 +258,23 @@ describe('English in daily practice (Phase 6)', () => {
     expect(set.filter((k) => k.startsWith('sk:en-'))).toHaveLength(2);
   });
 
+  it('3A: at most 1 trace item per day, the day stays full', () => {
+    const stats = statsOf({
+      'sk:en-trace-lower': stat(1, [2026, 10, 20]),
+      'sk:en-trace-upper': stat(1, [2026, 10, 20]),
+      ...mathDue,
+    });
+    let sawTrace = false;
+    for (let seed = 1; seed <= 20; seed++) {
+      const set = planDailySet({ stats, today: TODAY, seed, islandUnlocked: true });
+      expect(set).toHaveLength(DAILY_LENGTH);
+      const traced = set.filter((k) => k === 'sk:en-trace-lower' || k === 'sk:en-trace-upper');
+      expect(traced.length).toBeLessThanOrEqual(1);
+      if (traced.length === 1) sawTrace = true;
+    }
+    expect(sawTrace).toBe(true);
+  });
+
   it('unlocked island with only English learned: the day is 2 items, both English', () => {
     const set = planDailySet({ stats: enDue, today: TODAY, seed: 7, islandUnlocked: true });
     expect(set).toHaveLength(2);

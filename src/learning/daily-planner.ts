@@ -4,7 +4,7 @@
 // never repeats within one day; on a focus day (Phase 4A) a focus skill may
 // appear twice (a re-rolled skill is a new question). Due uses calendar days
 // (daily-intervals.ts), not sessions: a box-1 fact seen yesterday is due today.
-import { isEnglishSkillPlannable } from '../english/engine/item-planner';
+import { isEnglishSkillPlannable, kindsForSkill } from '../english/engine/item-planner';
 import type { EnglishSkillId } from '../english/english-types';
 import { LOOK_SKILL_IDS } from '../english/look-skill-ids';
 import { FLUENCY_ORDER } from './curriculum-tables';
@@ -25,6 +25,8 @@ export const DAILY_WEAK_COUNT = 3;
 export const DAILY_MASTERED_COUNT = 1;
 /** English Island (Phase 6): at most 2 English items in one daily run. */
 export const DAILY_ENGLISH_MAX = 2;
+/** Letter tracing (3A): at most 1 trace item in one daily run. */
+export const DAILY_TRACE_MAX = 1;
 
 /** Deterministic seed for (today, profile): the same day replays the same set. */
 export function dailySeed(today: number, profileId: string): number {
@@ -99,6 +101,14 @@ const isPlayableEnglishKey = (key: FactKey): boolean => {
   const parsed = parseKey(key);
   if (parsed?.op !== 'skill' || !isEnglishKey(key)) return true;
   return isEnglishSkillPlannable(parsed.id as EnglishSkillId);
+};
+
+/** True when the key is a trace skill (its only kind is trace-letter). */
+const isTraceKey = (key: FactKey): boolean => {
+  const parsed = parseKey(key);
+  return (
+    parsed?.op === 'skill' && kindsForSkill(parsed.id as EnglishSkillId).includes('trace-letter')
+  );
 };
 
 /** Due: box < 5 and enough calendar days since it was last seen. */
@@ -179,6 +189,22 @@ export function pickDailyItems({
   if (englishPicked.length > DAILY_ENGLISH_MAX) {
     const extra = englishPicked.slice(DAILY_ENGLISH_MAX);
     const replacements = spill.filter((k) => !picked.includes(k) && !isEnglishKey(k));
+    for (const key of extra) {
+      const at = picked.indexOf(key);
+      const replacement = replacements.shift();
+      if (replacement === undefined) picked.splice(at, 1);
+      else picked[at] = replacement;
+    }
+  }
+  // Trace cap (3A): at most 1 trace item per day — the pad is a slow,
+  // hands-on round, so a second trace key gives its slot to the next
+  // non-trace spill item, in priority order; with no spill left the day is
+  // simply shorter. The English cap above already ran, so at most 2 English
+  // items are in the day and at most 1 of them traces.
+  const tracePicked = picked.filter(isTraceKey);
+  if (tracePicked.length > DAILY_TRACE_MAX) {
+    const extra = tracePicked.slice(DAILY_TRACE_MAX);
+    const replacements = spill.filter((k) => !picked.includes(k) && !isTraceKey(k));
     for (const key of extra) {
       const at = picked.indexOf(key);
       const replacement = replacements.shift();
