@@ -25,15 +25,20 @@ sound hunt because a letter-pick / listen pool needs ≥ 4 words.
 | | In book | In game |
 |---|---|---|
 | CEC units → stages | 41 | 41 (stages 9–49) |
-| Letter key words (A–Z) | 105 | 104 named + 1 unnamed (Z) |
-| Bank words | — | 209 → 219 (+8 numbers, +face, +hair) |
-| Skill ids | — | 45 → 49 (+4 topic skills) |
+| Letter key words (A–Z) | 105 | 105 named (Z 5/5: zoo — R219) |
+| Bank words | — | 219 → 233 (+14: 5 shapes, 5 vegetables, 4 routines; star/onion/sleep/zoo were already in the bank) |
+| Skill ids | — | 49 → 52 (+3 topic skills) |
 | Sentences (letter/review) | 26 + 10 | 0 new — wired by 3B into the stage-skill maps |
 | Patterns | 7 | 7 (in stages 1–8; no new pattern in 9–49) |
 
 New bank words: one, three, five, seven, eight, nine, eleven, twelve (keycap
 pictures, same style as two/four/six/ten), face 🙂, hair 💇 (VR4 face parts —
 see the VR4 row; the book's 4 face parts are not confirmed name-by-name).
+
+R219 new bank words: circle, square, triangle, rectangle, heart (5 self-drawn
+SVGs; star ⭐ was already in the bank), carrot 🥕, tomato 🍅, potato 🥔,
+corn 🌽, cabbage 🥬 (onion 🧅 was already in the bank), wake up 🌅, wash 🧼,
+eat breakfast 🍳, go to school 🏫 (sleep 😴 was already in the bank).
 
 ## Unit by unit
 
@@ -55,7 +60,7 @@ at least one item kind in the unit).
 | 18 | U9 G | 3 | 4 — guitar, girl, gorilla, grapes* | letters/sounds/words e-h | grapes* là từ trong câu mẫu, không phải từ khoá |
 | 19 | U10 H | 4 | 4 — hat, horse, hippo, house | letters/sounds/words e-h | Từ khoá thứ 4 chưa xác định chắc chắn (house; hand cũng có thể) |
 | 20 | U11 I–L nhận biết | 4 (igloo, juice, kangaroo, lion) | 4 | letters/sounds/words i-l | — |
-| 21 | VR2 | 5 màu, 4 hình, đếm tới 5 | 18 — 5 màu, one–five, elephant/fish/guitar/hat, igloo/juice/kangaroo/lion | letters/sounds/words e-h + i-l, topic colors/numbers | **Hình (circle, square, triangle, rectangle) CHƯA CÓ — cần reviewer quyết**; từ nhận biết E–H/I–L lấp pool theo quy tắc ôn cả khối |
+| 21 | VR2 | 5 màu, 4 hình, đếm tới 5 | 24 — 5 màu, one–five, circle/square/triangle/rectangle/star/heart, elephant/fish/guitar/hat, igloo/juice/kangaroo/lion | letters/sounds/words e-h + i-l, topic colors/numbers/shapes | Hình đủ 6 (R219: 4 hình trong sách + star, heart thêm cho đủ pool); từ nhận biết E–H/I–L lấp pool theo quy tắc ôn cả khối |
 | 22 | U12 I | 3 | 4 — insect, iguana, igloo, ice* | letters/sounds/words i-l | ice* thêm cho đủ pool |
 | 23 | U13 J | 5 | 5 — juice, jam, jelly, jacket, jump | letters/sounds/words i-l | Từ khoá thứ 5 chưa xác định chắc chắn (jump; jellyfish cũng có thể) |
 | 24 | U14 K | 3 | 4 — king, kite, kangaroo, koala* | letters/sounds/words i-l | koala* thêm cho đủ pool |
@@ -73,15 +78,15 @@ at least one item kind in the unit).
 | 36 | U24 S | 5 | 5 — snake, sun, snail, spider, superhero | letters/sounds/words q-t | — |
 | 37 | U25 T | 5 | 5 — tiger, tree, ten, tennis, tent | letters/sounds/words q-t | — |
 | 38 | U26 U–X nhận biết | 4 (umbrella, vampire, witch, x-ray) | 4 | letters/sounds/words u-x | — |
-| 39 | VR5 | 4 cảm xúc, 4 rau, màu | 16 — happy/sad/tired/hungry, 4 màu, question/rainbow/sun/tiger, umbrella/vampire/witch/x-ray | letters/sounds/words q-t + u-x, topic emotions/colors | **Rau (chỉ có onion trong bank) CHƯA CÓ — cần reviewer quyết**; từ nhận biết Q–T/U–X lấp pool theo quy tắc ôn cả khối |
+| 39 | VR5 | 4 cảm xúc, 4 rau, màu | 22 — happy/sad/tired/hungry, 4 màu, carrot/tomato/potato/corn/cabbage/onion, question/rainbow/sun/tiger, umbrella/vampire/witch/x-ray | letters/sounds/words q-t + u-x, topic emotions/colors/vegetables | Rau đủ 6 (R219: 4 rau trong sách + corn, cabbage thêm; onion đã có trong bank); từ nhận biết Q–T/U–X lấp pool theo quy tắc ôn cả khối |
 | 40 | U27 U | 3 | 4 — umbrella, unicorn, uncle, up | letters/sounds/words u-x | Từ khoá thứ 3 chưa xác định (uncle/up) — cả 2 đều có trong game |
 | 41 | U28 V | 3 | 4 — vampire, van, violin, vet* | letters/sounds/words u-x | vet* là từ trong câu mẫu (không phải từ khoá); từ khoá thứ 3 chưa xác định chắc chắn (violin; vase/volcano cũng có thể) |
 | 42 | U29 W | 4 | 4 — whale, water, witch, watch | letters/sounds/words u-x | — |
 | 43 | U30 X | 3 | 4 — x-ray, xylophone, umbrella*, vampire* | letters/sounds/words u-x | **axe không có trong unit**: pool của engine lọc theo chữ cái ĐẦU, nên axe (a) không bao giờ vào được item u–x — axe vẫn được dạy như từ A ở chặng 1 và 8; cần kind "âm cuối" (3B) mới dạy được axe đúng nghĩa |
 | 44 | U31 W–Z nhận biết | 4 (yo-yo, witch, zebra, x-ray) | 8 — 4 từ sách + umbrella/vampire (U–X) + yellow/yogurt (Y) | letters/sounds/words u-x + y-z | 4 từ sách trải 2 khối chữ cái nên unit mang cả 2 bộ skill; 4 từ thêm lấp pool mỗi khối |
-| 45 | VR6 | 4 thói quen, 4 thiên nhiên, màu | 19 — nature 8, 4 màu, umbrella/vampire/witch/x-ray, yo-yo/zebra/yogurt | letters/sounds/words u-x + y-z, topic nature/colors | **Thói quen (wake, breakfast, lunch, dinner…) CHƯA CÓ — cần reviewer quyết**; từ nhận biết U–X/W–Z lấp pool theo quy tắc ôn cả khối |
+| 45 | VR6 | 4 thói quen, 4 thiên nhiên, màu | 24 — nature 8, 4 màu, wake up/wash/eat breakfast/go to school/sleep, umbrella/vampire/witch/x-ray, yo-yo/zebra/yogurt | letters/sounds/words u-x + y-z, topic nature/colors/routines | Thói quen đủ 5 (R219: cụm động từ ngắn có hình; sleep đã có trong bank); từ nhận biết U–X/W–Z lấp pool theo quy tắc ôn cả khối |
 | 46 | U32 Y | 4 | 4 — yo-yo, yogurt, yeti, yellow | letters/sounds/words y-z | Từ khoá thứ 4 chưa xác định chắc chắn (yellow; yarn cũng có thể) |
-| 47 | U33 Z | 5 | 4 — zebra, zigzag, zip, zombie | letters/sounds/words y-z | **Từ Z thứ 5 CHƯA CÓ TÊN — câu hỏi mở từ PR #128, vẫn chờ reviewer** |
+| 47 | U33 Z | 5 | 5 — zebra, zigzag, zip, zombie, zoo | letters/sounds/words y-z | Từ Z thứ 5 là zoo (R219: danh từ cụ thể, dễ vẽ hình, trẻ biết vườn thú; zero trùng topic numbers, zip đã có trong bank; zoo đã có sẵn trong bank với SVG_ZOO từ R75/R76) |
 | 48 | U34 A–Z | 26 chữ cái | 28 — 1 từ/chữ cái (bảng chữ cái) + yellow, yogurt | en-alphabet-order, letters/sounds/words y-z | Xếp thứ tự chữ cái (dot-to-dot / chart / missing-letter trains); yellow/yogurt lấp pool y-z |
 | 49 | U35 A–Z | 26 chữ cái | 28 — như U34 | en-alphabet-order, letters/sounds/words y-z | Như U34 (sách có 2 unit ôn A–Z) |
 
@@ -94,12 +99,15 @@ at least one item kind in the unit).
 | fruit (6) | apple, banana, orange, lemon, pear, grapes | VR3 |
 | nature (8) | sun, moon, star, rain, snow, tree, flower, leaf | VR6 |
 
-## Những gì KHÔNG có trong PR này (chờ reviewer)
+## 3 topic mới (R219)
 
-- **Từ Z thứ 5 chưa có tên** (Z 4/5) — không đoán, ghi rõ ở đây và trong thân PR.
-- **Hình VR2** (circle, square, triangle, rectangle), **rau VR5** (carrot, potato,
-  tomato…), **thói quen VR6** (wake, breakfast, lunch, dinner, bath, brush…) —
-  chưa có trong bank, cần reviewer quyết thêm từ hay dời sang phase sau.
+| Topic | Từ | Dùng ở |
+|---|---|---|
+| shapes (6) | circle, square, triangle, rectangle, star, heart | VR2 |
+| vegetables (6) | carrot, tomato, potato, corn, cabbage, onion | VR5 |
+| routines (5) | wake up, wash, eat breakfast, go to school, sleep | VR6 |
+
+## Những gì KHÔNG có trong PR này (chờ reviewer)
 - **Từ khoá chưa xác định chắc chắn** (mỗi chữ 1 từ, xem bảng trên): B (ball/bird),
   C (clock/cookie/cow/cap), F (fox/frog), H (house/hand), J (jump/jellyfish),
   M (mouse/mother), Q (queen/quilt), U (uncle/up), V (violin/vase/volcano),

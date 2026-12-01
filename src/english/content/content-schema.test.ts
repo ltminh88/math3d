@@ -1,6 +1,6 @@
 // Content schema test (Phase 2A): the gate for references and item shape.
 // - every referenced id exists (topic words in the bank, unit skills in the
-//   49-skill catalog, stages 1–49 exactly once);
+//   52-skill catalog, stages 1–49 exactly once);
 // - every skill in every unit can generate ≥ 4 distinct own items;
 // - order-words sentences have one correct order (3–6 distinct words);
 // - fill-pattern: 1 blank, 2–4 options (≥ 4 distinct blank words per pattern);
@@ -112,7 +112,7 @@ describe('units', () => {
     }
   });
 
-  it('cover every one of the 49 skills in at least one stage', () => {
+  it('cover every one of the 52 skills in at least one stage', () => {
     const covered = new Set(ENGLISH_UNITS.flatMap((u) => u.skillIds));
     for (const skillId of ENGLISH_SKILL_IDS) {
       expect(covered.has(skillId), `${skillId} is in no unit`).toBe(true);
