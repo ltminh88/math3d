@@ -43,7 +43,12 @@ export function mountTraceLetterPad(
   // The pad is tall (cue + pad + gloss + Next can exceed a short viewport):
   // bring it into view on mount so the child sees the whole letter, not a
   // half-cut one. `nearest` is a no-op when it is already fully visible.
-  view.pad.scrollIntoView({ block: 'nearest' });
+  // Bring the top of the pad into view: the run panel is shorter than the
+  // pad, so 'nearest' would leave the first stroke's start dot scrolled
+  // above the fold (a stem starting at viewBox y=15 is then untappable).
+  // 'start' shows the first dot; the drag itself is pointer-captured, so
+  // the lower part of a long stroke still feeds points while clipped.
+  view.pad.scrollIntoView({ block: 'start' });
 
   let done = false;
   let demoPlaying = false;
