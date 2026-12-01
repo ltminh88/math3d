@@ -44,6 +44,10 @@ export function mountTraceLetterPad(
   const { root, body, gloss } = widgetRoot(item, tei('cueTrace'), doc, options);
   const view = buildTracePadView(glyph, doc);
   body.append(view.pad);
+  // The pad is tall (cue + pad + gloss + Next can exceed a short viewport):
+  // bring it into view on mount so the child sees the whole letter, not a
+  // half-cut one. `nearest` is a no-op when it is already fully visible.
+  view.pad.scrollIntoView({ block: 'nearest' });
 
   let done = false;
   let demoPlaying = false;

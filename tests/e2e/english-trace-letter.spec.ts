@@ -136,6 +136,9 @@ const glyphFor = (letter: string): TraceGlyph => {
 
 /** Drags along one stroke's sampled points, densified so every fed point lands near the next checkpoint. */
 async function dragStroke(page: Page, d: string): Promise<void> {
+  // The pad can sit below the fold on a short viewport — bring it into view
+  // before reading its box (the pad itself also scrolls into view on mount).
+  await page.locator('.trace-pad').scrollIntoViewIfNeeded();
   const box = await page.locator('.trace-pad__svg').boundingBox();
   if (!box) throw new Error('no trace svg box');
   const pts = sampleTraceStroke(d);
