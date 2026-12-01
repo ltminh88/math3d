@@ -1,7 +1,7 @@
 // Stage units (Phase 2A + 1B-units): the 49 island stages, each with its own
 // word pool and skill pool. Stages 1–7 teach one letter block plus two topics
 // and one pattern (stage 1 keeps the Phase 0 seed skills); stage 8 reviews
-// A–Z with the whole bank and all 49 skills. Stages 9–49 (1B-units) append
+// A–Z with the whole bank and all 52 skills. Stages 9–49 (1B-units) append
 // one stage per CEC unit — a recog unit, four single-letter units and a
 // vocab review per block, then the two A–Z alphabet-order reviews — each
 // with 10 rounds (the plan's validated '10 rounds, 2 of them review'). The
