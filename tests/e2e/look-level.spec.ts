@@ -239,7 +239,7 @@ test('the English-mode home lists CEC only, never Look', async ({ page }, testIn
   if (tap) await page.locator('#play-english').tap();
   else await page.locator('#play-english').click();
   await expect(page.locator('#english-home')).toBeVisible();
-  await expect(page.locator('.english-home-card')).toHaveCount(8);
+  await expect(page.locator('.english-home-card')).toHaveCount(49);
   await expect(page.locator('#english-home')).not.toContainText('Look');
   expect(errors).toEqual([]);
 });

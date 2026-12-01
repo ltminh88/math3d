@@ -4,10 +4,10 @@ import { describe, expect, it } from 'vitest';
 import { englishHomeBlocks, englishHomeCards } from './english-home-stage-cards';
 
 describe('english home stage cards', () => {
-  it('lists all 8 CEC stages with stage 1 open and the rest locked', () => {
+  it('lists all 49 CEC stages with stage 1 open and the rest locked', () => {
     const cards = englishHomeCards([]);
-    expect(cards).toHaveLength(8);
-    expect(cards.map((c) => c.stage)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(cards).toHaveLength(49);
+    expect(cards.map((c) => c.stage)).toEqual(Array.from({ length: 49 }, (_, i) => i + 1));
     expect(cards.map((c) => c.name)).toEqual([
       'A–D',
       'E–H',
@@ -17,12 +17,53 @@ describe('english home stage cards', () => {
       'U–X',
       'Y–Z',
       'A–Z',
+      'A–D nhận biết',
+      'A',
+      'B',
+      'C',
+      'D',
+      'E–H nhận biết',
+      'Ôn tập 1',
+      'E',
+      'F',
+      'G',
+      'H',
+      'I–L nhận biết',
+      'Ôn tập 2',
+      'I',
+      'J',
+      'K',
+      'L',
+      'M–P nhận biết',
+      'Ôn tập 3',
+      'M',
+      'N',
+      'O',
+      'P',
+      'Q–T nhận biết',
+      'Ôn tập 4',
+      'Q',
+      'R',
+      'S',
+      'T',
+      'U–X nhận biết',
+      'Ôn tập 5',
+      'U',
+      'V',
+      'W',
+      'X',
+      'W–Z nhận biết',
+      'Ôn tập 6',
+      'Y',
+      'Z',
+      'A–Z · Xếp chữ 1',
+      'A–Z · Xếp chữ 2',
     ]);
     expect(cards[0]).toMatchObject({ name: 'A–D', status: 'open', next: true, enterable: true });
     for (const card of cards.slice(1)) {
       expect(card).toMatchObject({ status: 'locked', next: false, enterable: false });
     }
-    expect(cards.map((c) => c.stars)).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
+    expect(cards.map((c) => c.stars)).toEqual(Array(49).fill(0));
   });
 
   it('marks completed stages and opens the next one', () => {
@@ -50,29 +91,11 @@ describe('english home stage cards', () => {
   });
 
   it('all done replays the last stage', () => {
-    const cards = englishHomeCards([2, 2, 2, 2, 2, 2, 2, 2]);
+    const cards = englishHomeCards(Array(49).fill(2));
     expect(cards.every((c) => c.status === 'completed')).toBe(true);
-    expect(cards.map((c) => c.next)).toEqual([
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      true,
-    ]);
-    expect(cards.map((c) => c.enterable)).toEqual([true, true, true, true, true, true, true, true]);
-    expect(cards.map((c) => c.starsText)).toEqual([
-      '★★☆',
-      '★★☆',
-      '★★☆',
-      '★★☆',
-      '★★☆',
-      '★★☆',
-      '★★☆',
-      '★★☆',
-    ]);
+    expect(cards.map((c) => c.next)).toEqual([...Array(48).fill(false), true]);
+    expect(cards.map((c) => c.enterable)).toEqual(Array(49).fill(true));
+    expect(cards.map((c) => c.starsText)).toEqual(Array(49).fill('★★☆'));
   });
 
   it('clamps out-of-range star counts', () => {
@@ -82,9 +105,9 @@ describe('english home stage cards', () => {
 });
 
 describe('english home stage blocks (Phase 2A)', () => {
-  it('groups the 8 legacy stages into one open block', () => {
+  it('groups the 8 legacy stages into the first open block of 8', () => {
     const blocks = englishHomeBlocks([]);
-    expect(blocks).toHaveLength(1);
+    expect(blocks).toHaveLength(8);
     const [block] = blocks;
     expect(block).toMatchObject({
       from: 1,
@@ -95,6 +118,8 @@ describe('english home stage blocks (Phase 2A)', () => {
     });
     expect(block?.cards).toHaveLength(8);
     expect(block?.cards.map((c) => c.stage)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(blocks[1]).toMatchObject({ from: 9, to: 15, open: false });
+    expect(blocks[7]).toMatchObject({ from: 46, to: 49, open: false });
   });
 
   it('counts passed stages and stars inside the block', () => {
@@ -103,9 +128,11 @@ describe('english home stage blocks (Phase 2A)', () => {
     expect(block?.cards[2]).toMatchObject({ stage: 3, next: true, enterable: true });
   });
 
-  it('never shows the 2-star hint on legacy locked stages (gate starts at 9)', () => {
+  it('never shows the 2-star hint on legacy locked stages, but shows it past the gate', () => {
     const cards = englishHomeCards([]);
-    expect(cards.filter((c) => c.lockHint)).toEqual([]);
-    expect(cards.slice(1).every((c) => c.status === 'locked')).toBe(true);
+    expect(cards.slice(0, 8).filter((c) => c.lockHint)).toEqual([]);
+    expect(cards.slice(1, 8).every((c) => c.status === 'locked')).toBe(true);
+    // Stage 9 is locked and past the legacy gate, so it carries the hint.
+    expect(cards[8]).toMatchObject({ stage: 9, status: 'locked', lockHint: true });
   });
 });

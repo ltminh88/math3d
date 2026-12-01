@@ -64,7 +64,7 @@ describe('isEnglishPack', () => {
   });
 
   it('rejects a bad stage and non-string images', () => {
-    expect(isEnglishPack({ version: 1, stage: 9, items: [] })).toBe(false);
+    expect(isEnglishPack({ version: 1, stage: 50, items: [] })).toBe(false);
     expect(isEnglishPack({ version: 1, stage: 0, items: [] })).toBe(false);
     expect(isEnglishPack({ version: 1, items: [], images: { a: 1 } })).toBe(false);
   });

@@ -87,7 +87,7 @@ async function nextRound(page: Page, tap: boolean): Promise<void> {
   await expect(page.locator('.english-next')).toBeHidden();
 }
 
-test('welcome offers two modes; English opens the home with 8 cards', async ({
+test('welcome offers two modes; English opens the home with 49 cards', async ({
   page,
 }, testInfo) => {
   const tap = !!testInfo.project.use.hasTouch;
@@ -103,16 +103,16 @@ test('welcome offers two modes; English opens the home with 8 cards', async ({
 
   await chooseEnglish(page, tap);
   await expect(page.locator('.english-home-title')).toHaveText('Tiếng Anh lớp 1');
-  await expect(page.locator('.english-home-block')).toHaveCount(1);
-  await expect(page.locator('.english-home-block-header')).toContainText('Bảng chữ cái');
-  await expect(page.locator('.english-home-block-header')).toContainText('0/8 chặng');
-  await expect(page.locator('.english-home-card')).toHaveCount(8);
+  await expect(page.locator('.english-home-block')).toHaveCount(8);
+  await expect(page.locator('.english-home-block-header').first()).toContainText('Bảng chữ cái');
+  await expect(page.locator('.english-home-block-header').first()).toContainText('0/8 chặng');
+  await expect(page.locator('.english-home-card')).toHaveCount(49);
   const first = page.locator('.english-home-card[data-stage="1"]');
   await expect(first).toBeEnabled();
   await expect(first).toHaveClass(/next/);
   await expect(first).toContainText('Chữ A–D');
   await expect(first.locator('.english-home-card-stars')).toHaveText('☆☆☆');
-  for (let stage = 2; stage <= 8; stage++) {
+  for (let stage = 2; stage <= 49; stage++) {
     await expect(page.locator(`.english-home-card[data-stage="${stage}"]`)).toBeDisabled();
   }
   // English mode never activates the world: no HUD, no quest card, no playing class.
@@ -158,7 +158,7 @@ test('playing stage 1 to the end returns to the home with a star', async ({ page
   await openWelcome(page);
   await chooseEnglish(page, tap);
   await enterStage(page, tap, 1);
-  await expect(page.locator('.island-panel')).toContainText('Chặng 1/8 · Chữ A–D');
+  await expect(page.locator('.island-panel')).toContainText('Chặng 1/49 · Chữ A–D');
 
   for (;;) {
     const state = await islandState(page);
@@ -286,7 +286,7 @@ test('a failed island chunk reloads the build; the English choice is remembered'
   await expect(page.locator('#play-english')).toHaveClass(/selected/);
   await chooseEnglish(page, tap);
   await enterStage(page, tap, 1);
-  await expect(page.locator('.island-panel')).toContainText('Chặng 1/8 · Chữ A–D');
+  await expect(page.locator('.island-panel')).toContainText('Chặng 1/49 · Chữ A–D');
   expect(errors).toEqual([]);
 });
 
@@ -323,6 +323,6 @@ test('a failed English-home chunk shows a short message; tapping again retries (
 
   // Retry: the chunk loads now and the home opens.
   await chooseEnglish(page, tap);
-  await expect(page.locator('.english-home-card')).toHaveCount(8);
+  await expect(page.locator('.english-home-card')).toHaveCount(49);
   expect(errors).toEqual([]);
 });

@@ -7,7 +7,7 @@
 export const ENGLISH_LETTER_BLOCKS = ['a-d', 'e-h', 'i-l', 'm-p', 'q-t', 'u-x', 'y-z'] as const;
 export type EnglishLetterBlock = (typeof ENGLISH_LETTER_BLOCKS)[number];
 
-/** The 12 word topics (2A owns the sets). */
+/** The 16 word topics (2A owns the sets; 1B-units adds numbers, emotions, fruit, nature). */
 export const ENGLISH_TOPICS = [
   'animals',
   'colors',
@@ -21,6 +21,10 @@ export const ENGLISH_TOPICS = [
   'weather',
   'actions',
   'transport',
+  'numbers',
+  'emotions',
+  'fruit',
+  'nature',
 ] as const;
 export type EnglishTopic = (typeof ENGLISH_TOPICS)[number];
 
@@ -37,8 +41,8 @@ export const ENGLISH_PATTERNS = [
 export type EnglishPattern = (typeof ENGLISH_PATTERNS)[number];
 
 /**
- * The 45 `en-*` skill ids: 7 letter blocks × (letters + sounds + words),
- * alphabet order, 12 topics, 7 sentence patterns — plus the 33 `en-look-*`
+ * The 49 `en-*` skill ids: 7 letter blocks × (letters + sounds + words),
+ * alphabet order, 16 topics, 7 sentence patterns — plus the 33 `en-look-*`
  * ids of the Look 1 book (two-modes Phase 1 pins them here; Phase 4 fills
  * the content and registers the entries — they must not surface early).
  * Expansion Phase 0 appends the four new-kind skills per book (3A/3B own

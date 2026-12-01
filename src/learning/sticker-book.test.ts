@@ -213,7 +213,7 @@ it('empty family topics stay hidden until their skills exist', () => {
     'time',
     'money',
     'data',
-    // English landed in Phase 0: 41 stickers, none earned yet (the island opens in 1A/1B).
+    // English landed in Phase 0: 45 stickers, none earned yet (the island opens in 1A/1B).
     'english',
     // Look 1 landed in two-modes Phase 4: 29 stickers on their own page.
     'english-look',
@@ -223,7 +223,7 @@ it('empty family topics stay hidden until their skills exist', () => {
     earned: 0,
     total: skillsOfFamily('arithmetic').length,
   });
-  // The English page holds only the 41 playable CEC skills (R204: the four
+  // The English page holds only the 45 playable CEC skills (R204: the four
   // new-kind skills have no sticker yet); the Look page holds the 29.
   expect(topicProgress(stickers, 'english')).toEqual({
     earned: 0,
