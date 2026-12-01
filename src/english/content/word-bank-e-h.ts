@@ -1,9 +1,11 @@
 // Word bank, block E–H (Phase 2A, self-written): simple Pre-A1 words with a
 // short Vietnamese gloss and an emoji picture. Every word has a picture.
 import type { EnglishWord } from '../english-types';
+import { SVG_HEART } from './svg-pictures';
 
 export const WORD_BANK_E_H: readonly EnglishWord[] = [
   { word: 'eat', gloss: 'ăn', picture: '🍽️' },
+  { word: 'eat breakfast', gloss: 'ăn sáng', picture: '🍳' },
   { word: 'egg', gloss: 'quả trứng', picture: '🥚' },
   { word: 'eight', gloss: 'số tám', picture: '8️⃣' },
   { word: 'elephant', gloss: 'con voi', picture: '🐘' },
@@ -21,6 +23,7 @@ export const WORD_BANK_E_H: readonly EnglishWord[] = [
   { word: 'fox', gloss: 'con cáo', picture: '🦊' },
   { word: 'frog', gloss: 'con ếch', picture: '🐸' },
   { word: 'girl', gloss: 'bé gái', picture: '🧒' },
+  { word: 'go to school', gloss: 'đi học', picture: '🏫' },
   { word: 'goat', gloss: 'con dê', picture: '🐐' },
   { word: 'gorilla', gloss: 'con khỉ đột', picture: '🦍' },
   { word: 'grapes', gloss: 'chùm nho', picture: '🍇' },
@@ -32,6 +35,7 @@ export const WORD_BANK_E_H: readonly EnglishWord[] = [
   { word: 'hand', gloss: 'bàn tay', picture: '✋' },
   { word: 'happy', gloss: 'vui', picture: '😊' },
   { word: 'hat', gloss: 'mũ', picture: '🎩' },
+  { word: 'heart', gloss: 'trái tim', picture: SVG_HEART },
   { word: 'hippo', gloss: 'con hà mã', picture: '🦛' },
   { word: 'horse', gloss: 'con ngựa', picture: '🐴' },
   { word: 'house', gloss: 'ngôi nhà', picture: '🏠' },

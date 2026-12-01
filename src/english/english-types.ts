@@ -7,7 +7,7 @@
 export const ENGLISH_LETTER_BLOCKS = ['a-d', 'e-h', 'i-l', 'm-p', 'q-t', 'u-x', 'y-z'] as const;
 export type EnglishLetterBlock = (typeof ENGLISH_LETTER_BLOCKS)[number];
 
-/** The 16 word topics (2A owns the sets; 1B-units adds numbers, emotions, fruit, nature). */
+/** The 19 word topics (2A owns the sets; 1B-units adds numbers, emotions, fruit, nature; R219 adds shapes, vegetables, routines). */
 export const ENGLISH_TOPICS = [
   'animals',
   'colors',
@@ -25,6 +25,9 @@ export const ENGLISH_TOPICS = [
   'emotions',
   'fruit',
   'nature',
+  'shapes',
+  'vegetables',
+  'routines',
 ] as const;
 export type EnglishTopic = (typeof ENGLISH_TOPICS)[number];
 
@@ -41,8 +44,8 @@ export const ENGLISH_PATTERNS = [
 export type EnglishPattern = (typeof ENGLISH_PATTERNS)[number];
 
 /**
- * The 49 `en-*` skill ids: 7 letter blocks × (letters + sounds + words),
- * alphabet order, 16 topics, 7 sentence patterns — plus the 46 `en-look-*`
+ * The 52 `en-*` skill ids: 7 letter blocks × (letters + sounds + words),
+ * alphabet order, 19 topics, 7 sentence patterns — plus the 46 `en-look-*`
  * ids of the Look book (two-modes Phase 1 pins them here; Phase 4 fills
  * the content and registers the entries — they must not surface early;
  * 2B adds the Starter pattern skill + the 12 question-form pattern skills).

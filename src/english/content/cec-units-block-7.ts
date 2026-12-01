@@ -54,9 +54,10 @@ export const CEC_UNITS_BLOCK_7: readonly EnglishUnit[] = [
     47,
     'Z',
     ['en-letters-y-z', 'en-sounds-y-z', 'en-words-y-z'],
-    // The 5th Z key word still has no name (the reviewer's open question
-    // from PR #128); the unit plays with the 4 named words until it is named.
-    unitWords('zebra', 'zigzag', 'zip', 'zombie'),
+    // The 5th Z key word is `zoo` (R219: a concrete noun, easy to draw, and
+    // children know zoos; `zero` would overlap the numbers topic and `zip`
+    // was already in the bank). It was already a bank word (SVG_ZOO).
+    unitWords('zebra', 'zigzag', 'zip', 'zombie', 'zoo'),
     { rounds: 10, block: 'cec-7' },
   ),
   // A review drills its whole block (1A invariant): the alphabet stages

@@ -1,7 +1,7 @@
 // Word bank, block A–D (Phase 2A, self-written): simple Pre-A1 words with a
 // short Vietnamese gloss and an emoji picture. Every word has a picture.
 import type { EnglishWord } from '../english-types';
-import { SVG_BEAR } from './svg-pictures';
+import { SVG_BEAR, SVG_CIRCLE } from './svg-pictures';
 
 export const WORD_BANK_A_D: readonly EnglishWord[] = [
   { word: 'alligator', gloss: 'con cá sấu', picture: '🐊' },
@@ -29,15 +29,19 @@ export const WORD_BANK_A_D: readonly EnglishWord[] = [
   { word: 'brother', gloss: 'anh trai', picture: '👦' },
   { word: 'bus', gloss: 'xe buýt', picture: '🚌' },
   { word: 'butterfly', gloss: 'con bướm', picture: '🦋' },
+  { word: 'cabbage', gloss: 'bắp cải', picture: '🥬' },
   { word: 'cake', gloss: 'bánh ngọt', picture: '🍰' },
   { word: 'cap', gloss: 'mũ lưỡi trai', picture: '🧢' },
   { word: 'car', gloss: 'ô tô', picture: '🚗' },
+  { word: 'carrot', gloss: 'củ cà rốt', picture: '🥕' },
   { word: 'cat', gloss: 'con mèo', picture: '🐱' },
   { word: 'chair', gloss: 'ghế', picture: '🪑' },
   { word: 'cheese', gloss: 'phô mai', picture: '🧀' },
+  { word: 'circle', gloss: 'hình tròn', picture: SVG_CIRCLE },
   { word: 'clock', gloss: 'đồng hồ', picture: '🕐' },
   { word: 'cloud', gloss: 'đám mây', picture: '☁️' },
   { word: 'cookie', gloss: 'bánh quy', picture: '🍪' },
+  { word: 'corn', gloss: 'bắp ngô', picture: '🌽' },
   { word: 'cow', gloss: 'con bò', picture: '🐄' },
   { word: 'crayon', gloss: 'bút sáp màu', picture: '🖍️' },
   { word: 'dance', gloss: 'nhảy múa', picture: '💃' },

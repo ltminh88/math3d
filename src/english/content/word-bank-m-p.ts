@@ -35,6 +35,7 @@ export const WORD_BANK_M_P: readonly EnglishWord[] = [
   { word: 'pink', gloss: 'màu hồng', picture: '🩷' },
   { word: 'pirate', gloss: 'cướp biển', picture: '🏴‍☠️' },
   { word: 'popcorn', gloss: 'bỏng ngô', picture: '🍿' },
+  { word: 'potato', gloss: 'củ khoai tây', picture: '🥔' },
   { word: 'princess', gloss: 'công chúa', picture: SVG_PRINCESS },
   { word: 'pizza', gloss: 'bánh pizza', picture: '🍕' },
   { word: 'plane', gloss: 'máy bay', picture: '✈️' },

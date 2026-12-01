@@ -172,6 +172,13 @@ test('the new regions add no draw calls', async ({ page }) => {
   // (desktop-chromium, twice: the failing run and a probe run): calls 319 / 175 / 271,
   // geometries 311, textures 29 at all three spots — the market calls rose 169 → 175,
   // the documented +6 for a newly visible gate; the draw-call bounds still hold.
+  // R219 (2026-12-01): geometries now measure 312 — on main b935c09 (twice, local
+  // desktop) and on this branch (CI run 46594281892 + twice local), identical. R219
+  // adds no 3D geometry (its diff is English content data + tests + docs), so the +1
+  // predates this PR: the same code measured ≤311 in CI run 46579522693, so the count
+  // varies by run (lazy geometry upload during boot), and 312 is the value seen 5 times
+  // in a row. The bound moves to 312; a future gate-sized addition (+3) still trips
+  // it (315 > 312).
   const spawn = await drawCallsAt(page, -6, 0.5);
   expect(spawn.calls).toBeLessThanOrEqual(334);
   const market = await drawCallsAt(page, -32, -30);
@@ -179,7 +186,7 @@ test('the new regions add no draw calls', async ({ page }) => {
   const numberfort = await drawCallsAt(page, 61, -2);
   expect(numberfort.calls).toBeLessThanOrEqual(278);
   for (const spot of [spawn, market, numberfort]) {
-    expect(spot.geometries).toBeLessThanOrEqual(311);
+    expect(spot.geometries).toBeLessThanOrEqual(312);
     expect(spot.textures).toBeLessThanOrEqual(29);
   }
 });

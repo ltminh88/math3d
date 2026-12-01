@@ -8,14 +8,14 @@ import type { EnglishWord } from './english-types';
 import { LOOK_SKILL_IDS } from './look-skill-ids';
 
 describe('ENGLISH_BOOKS.cec', () => {
-  it('mirrors today constants: 49 stages, 8 rounds (10 for appended stages), 49 skills, pack key current', () => {
+  it('mirrors today constants: 49 stages, 8 rounds (10 for appended stages), 52 skills, pack key current', () => {
     const cec = ENGLISH_BOOKS.cec;
     expect(cec.id).toBe('cec');
     expect(cec.levelId).toBe('island');
     expect(cec.stages).toBe(49);
     expect(cec.rounds).toBe(8);
     expect(cec.skillIds).toBe(ENGLISH_SKILL_IDS);
-    expect(cec.skillIds).toHaveLength(49);
+    expect(cec.skillIds).toHaveLength(52);
     expect(cec.packKey).toBe('current');
     expect(cec.spelling).toBe('en-US');
     expect(cec.stageNames).toEqual([
