@@ -348,9 +348,7 @@ describe('phonics', () => {
 
 describe('units', () => {
   it('cover stages 1–52 exactly once, with valid skill ids, and all 46 skills', () => {
-    expect(LOOK_UNITS.map((u) => u.stage)).toEqual(
-      Array.from({ length: 52 }, (_, i) => i + 1),
-    );
+    expect(LOOK_UNITS.map((u) => u.stage)).toEqual(Array.from({ length: 52 }, (_, i) => i + 1));
     const covered = new Set(LOOK_UNITS.flatMap((u) => u.skillIds));
     for (const skillId of LOOK_SKILL_IDS) {
       expect(covered.has(skillId), `${skillId} is in no unit`).toBe(true);
