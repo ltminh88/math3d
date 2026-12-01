@@ -69,8 +69,12 @@ export const estimateForm = (rng: Rng, skillId: string, tier: SkillTier): GeoIte
   const sceneData = temp
     ? // One empty tube (R254): the empty board reads as "no thermometer".
       // The scale runs 0–100 °C (R258) so a 100 °C boiling-water answer
-      // fits it.
-      scene({ kind: 'thermometers', minorStep: 1, readings: [{ label: '', value: 0 }] }, 32)
+      // fits it — only this estimate tube uses 100; reading tubes keep
+      // the 50 °C default so 1 °C ticks stay readable (R262).
+      scene(
+        { kind: 'thermometers', minorStep: 1, max: 100, readings: [{ label: '', value: 0 }] },
+        32,
+      )
     : obj.unit === 'kg'
       ? // A platform scale (R254): a beam balance cannot weigh a 5 kg
         // watermelon. Gram estimates keep the plate balance.

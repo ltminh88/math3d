@@ -1,6 +1,8 @@
 // Instrument boards: the level balance (items left, gram weights right), the jug with equal marks
-// and its water, and thermometers (0-100 °C, so a 100 °C boiling-water answer fits the scale —
-// R258) with a red column, a tick every `minorStep` degrees and a number every 10.
+// and its water, and thermometers with a red column, a tick every `minorStep` degrees and a
+// number every 10. The scale runs 0–50 °C by default; only an estimate tube runs 0–100 °C
+// (R258, R262), so a 100 °C boiling-water answer fits it while 1 °C ticks on a reading tube
+// stay ~4 px and readable.
 import type { GeoScene } from '../../geometry/geo-scene-types';
 import { label, svgEl, svgRoot } from './workshop-shape-svg';
 import type { WorkshopStrings } from './workshop-strings';
@@ -96,17 +98,18 @@ export function createJugView(scene: Of<'jug'>, ws: WorkshopStrings): HTMLElemen
   return wrap('workshop-jug', svg);
 }
 
-const T_MAX = 100;
-
 export function createThermometersView(
   scene: Of<'thermometers'>,
   ws: WorkshopStrings,
 ): HTMLElement {
+  // R262: the scale top comes from the scene — 100 only for the estimate
+  // tube, 50 for every reading tube (the default).
+  const tMax = scene.max ?? 50;
   const n = scene.readings.length;
   const width = Math.max(150, n * 100);
   const svg = svgRoot(width, 260, ws('board'));
   const [top, bottom] = [20, 214];
-  const y = (t: number) => bottom - (t / T_MAX) * (bottom - top);
+  const y = (t: number) => bottom - (t / tMax) * (bottom - top);
   scene.readings.forEach((r, i) => {
     const cx = width / (2 * n) + (i * width) / n;
     svg.append(
@@ -128,10 +131,10 @@ export function createThermometersView(
       }),
     );
     let d = '';
-    for (let t = 0; t <= T_MAX; t += scene.minorStep)
+    for (let t = 0; t <= tMax; t += scene.minorStep)
       d += `M${cx + 10},${y(t)}h${t % 10 === 0 ? 12 : 6}`;
     svg.append(svgEl('path', { d, class: 'ws-ticks ws-ticks--thin' }));
-    for (let t = 0; t <= T_MAX; t += 10)
+    for (let t = 0; t <= tMax; t += 10)
       svg.append(label([cx - 22, y(t)], String(t), 'ws-label ws-label--small'));
     svg.append(label([cx, 252], r.label, 'ws-label'));
   });

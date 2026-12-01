@@ -80,10 +80,15 @@ export type SceneBody =
       readonly level: number;
       readonly hideCapacity?: boolean;
     }
-  /** Thermometers 0-100 °C with a tick every `minorStep` degrees. */
+  /** Thermometers with a tick every `minorStep` degrees. The scale runs
+   * 0–`max` °C; `max` defaults to 50. Only an estimate tube uses 100,
+   * so a boiling-water answer fits it (R258) — a 100 °C scale on a
+   * reading tube shrinks 1 °C ticks to ~2 px and makes it unreadable
+   * (R262). */
   | {
       readonly kind: 'thermometers';
       readonly minorStep: number;
+      readonly max?: number;
       readonly readings: readonly (Labeled & { value: number })[];
     }
   /** Polygon with labelled sides (cm, not to scale); `hidden` sides show "?". */

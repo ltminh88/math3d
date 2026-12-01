@@ -245,6 +245,9 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
   tempRead: (i) => {
     const readings = scene(i, 'thermometers').readings;
     expect(last(i)).toBe(readings[0]?.value);
+    // R262: a reading tube keeps the 50 °C default scale (max unset) so
+    // 1 °C ticks stay readable; only estimate tubes use 100.
+    expect(scene(i, 'thermometers').max).toBeUndefined();
     // R254: the reading is a multiple of 5 inside its place's own range.
     expect(readings).toHaveLength(1);
     const r = readings[0] as { label: string; value: number };
@@ -414,6 +417,8 @@ function checkEstimate(i: GeoItem, list: readonly EstimateObject[]): void {
     if (s.kind === 'thermometers') {
       expect(s.readings).toHaveLength(1);
       expect(s.readings[0]?.value).toBe(0);
+      // R262: only the estimate tube runs 0–100 °C.
+      expect(s.max).toBe(100);
     }
   } else if (obj?.unit === 'kg') {
     expect(s.kind).toBe('balance');
