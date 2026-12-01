@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { itemFingerprint } from '../practice/item-fingerprint';
 import { itemForSkill } from '../practice/item-for-skill';
+import type { ReasoningItem } from '../reasoning/reasoning-types';
 import { newFactStat } from './leitner-box';
 import { mulberry32 } from './seeded-rng';
 import { createSessionRecorder, type QuestionOutcome } from './session-recorder';
@@ -163,6 +164,31 @@ describe('session recorder', () => {
     const r = make();
     r.recordQuestion(clean('mul:2x3'));
     expect(r.finish().local['mul:2x3']?.seen).toBeUndefined();
+  });
+
+  it('scales the box threshold by the shown item step count (R213)', () => {
+    const fiveStepItem: ReasoningItem = {
+      skillId: 'add-sub-column',
+      tier: 1,
+      story: { key: 'test-story' },
+      steps: [1, 2, 3, 4, 5].map((n) => ({
+        kind: 'number' as const,
+        prompt: { key: 'test-step' },
+        answer: n,
+      })),
+      work: [],
+    };
+    // 5 steps: 30 s is under 40 s, 45 s is over.
+    const r = make({ 'sk:add-sub-column': { ...newFactStat(), box: 2 } });
+    r.recordQuestion({ ...clean('sk:add-sub-column', 30000), item: fiveStepItem });
+    expect(r.finish().delta.facts['sk:add-sub-column']?.box).toBe(3);
+    const r2 = make({ 'sk:add-sub-column': { ...newFactStat(), box: 2 } });
+    r2.recordQuestion({ ...clean('sk:add-sub-column', 45000), item: fiveStepItem });
+    expect(r2.finish().delta.facts['sk:add-sub-column']?.box).toBe(2);
+    // No item: the old 8 s threshold still applies.
+    const r3 = make({ 'sk:add-sub-column': { ...newFactStat(), box: 2 } });
+    r3.recordQuestion(clean('sk:add-sub-column', 9000));
+    expect(r3.finish().delta.facts['sk:add-sub-column']?.box).toBe(2);
   });
 
   it('shifts recent once per question in local state', () => {

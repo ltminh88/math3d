@@ -252,6 +252,43 @@ Focus skills, shapes (distinct story frames in 1000 tier-1 draws):
 - Phase 9 (this PR): garden add/sub round draws fresh + garden rounds
   record `seen`; after-report, docs, changelog.
 
+## Box threshold per step (R213, 2026-12-01)
+
+R209 found the box never advances for multi-step skills: one outcome per
+item carries the whole item's ms, and `applyAttempt` required ms < 8 s for
+the box to move. A 5-step column item takes a 7-year-old 10–20 s, so the
+box stayed at 1 forever. R213 approved proposal A: the 8 s box threshold
+and the 3 s fluent threshold are now **per step** — advance when first-try
+correct, no hint, and ms < 8 000 × steps (fluent: ms < 3 000 × steps).
+Table facts and 1-step items keep 8 s / 3 s; the recorder passes
+`playableSteps(item).length` and defaults to 1 step when the outcome
+carries no item. Old data needs no fix: boxes rise on later correct
+answers.
+
+Measured 2026-12-01 (100 seeded draws per skill × tier, seed 20261201;
+numbers in `repeat-after-box-threshold.json`): 22 (skill, tier) rows have
+median ≥ 3 steps. Share of draws whose box advances for a clean first-try
+correct at 3 s/step, old flat 8 s vs new 8 s × steps:
+
+| skill | tier | steps | old | new |
+| --- | --- | --- | --- | --- |
+| add-sub-column | 1–3 | 5 | 0.00 | 1.00 |
+| add-sub-bar-model-wp | 1–3 | 3 | 0.00 | 1.00 |
+| meas-area-count / rect / square | 3 | 3 | 0.00 | 1.00 |
+| div-2d-1d-wp | 3 | 3 | 0.00 | 1.00 |
+| num-order-1000 / 10000 / 100000 | 2 | 4 | 0.00 | 1.00 |
+| num-order-1000 / 10000 / 100000 | 1 | 3 | 0.44–0.49 | 1.00 |
+| num-order-10000 / 100000 | 3 | 4 | 0.46 | 1.00 |
+| add-4digit / sub-4digit / add-5digit / sub-5digit | 2–3 | 7–9 | 0.42–0.50 | 1.00 |
+
+The mixed rows (num-order T1/T3, add/sub-4digit/5digit) draw short calc
+forms about half the time — those already advanced under the old rule; the
+column forms never did. Under the new rule every draw advances at 2, 3 and
+4 s/step, because per-step time is what is judged. (M179 counted 20 rows /
+11 skills; this sweep counts 22 rows / 13 skills — the column-form rows
+flip between tiers by seed, and meas-area-count/rect/square are three
+skills, not one.)
+
 ## Docs + parity
 
 - `docs/code-standards.md` gains the "item variety" rule (new generators
