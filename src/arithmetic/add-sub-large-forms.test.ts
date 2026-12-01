@@ -37,17 +37,40 @@ const countForms = (
 };
 
 describe('LARGE_FORMS', () => {
-  it('lists six forms for the four large skills (Phase 2)', () => {
+  it('lists the weighted forms for the four large skills (Phase 2 + R235)', () => {
     for (const skill of SKILLS) {
       const threeSumTier = skill.endsWith('5digit') ? 3 : 2;
+      // Table weight (R235): calc ×3, column ×2 — pickForm draws uniformly
+      // among eligible entries, so repeats ARE the weight.
       expect(LARGE_FORMS[skill]).toEqual([
         { form: 'calc', minTier: 1 },
+        { form: 'calc', minTier: 1 },
+        { form: 'calc', minTier: 1 },
+        { form: 'column', minTier: 1 },
         { form: 'column', minTier: 1 },
         { form: 'mental-round', minTier: 1 },
         { form: 'compare-results', minTier: 2 },
         { form: 'pick-extreme', minTier: 2 },
         { form: 'three-sum', minTier: threeSumTier },
       ]);
+    }
+  });
+
+  it('draws calc at ≥ 1/3 and column at ≥ 1/4 (T1) over 600 seeds (R235)', () => {
+    // Binomial std at n = 600, p ≈ 1/3 is ≈ 0.02, so 1/3 − 0.05 (calc) and
+    // 1/4 (column at T1) sit 2.5σ+ below the true shares (calc 1/2 at T1,
+    // 1/3 at T2/T3; column 1/3 at T1) — a flaky-safe margin, not a loose one.
+    for (const skill of SKILLS) {
+      const calcKey = skill.startsWith('add') ? 'addCalc' : 'subCalc';
+      for (const tier of [1, 2, 3] as const) {
+        const counts = countForms(skill, tier, 600);
+        const total = Object.values(counts).reduce((a, b) => a + b, 0);
+        expect(total).toBe(600);
+        expect((counts[calcKey] ?? 0) / total).toBeGreaterThanOrEqual(1 / 3 - 0.05);
+        if (tier === 1) {
+          expect((counts.columnCalc ?? 0) / total).toBeGreaterThanOrEqual(1 / 4);
+        }
+      }
     }
   });
 });

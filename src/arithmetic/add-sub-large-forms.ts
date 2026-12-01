@@ -8,6 +8,11 @@
 // advanceMs × steps). Form 0 keeps the legacy calc path unchanged; the
 // form draw (one rng draw, see item-form-picker) shifts later draws by
 // one, so pinned seeds are regenerated in the same PR.
+// Table weight (R235, ANSWER to QUESTION M211): pickForm draws uniformly
+// among eligible entries, so a form's weight IS its row count — calc ×3,
+// column ×2 at every tier. Ratios: T1 calc 1/2, column 1/3, mental 1/6;
+// T2 4-digit calc 1/3, column 2/9, others 1/9; T2 5-digit calc 3/8,
+// column 1/4, others 1/8; T3 calc 1/3, column 2/9, others 1/9.
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
@@ -30,34 +35,42 @@ export type LargeAddSubForm =
   | 'pick-extreme'
   | 'three-sum';
 
+/** Repeat a form entry N times (table weight, R235): pickForm draws uniformly
+ * among eligible entries, so repeats ARE the weight. */
+const weighted = (
+  form: LargeAddSubForm,
+  minTier: SkillTier,
+  count: number,
+): FormOption<LargeAddSubForm>[] => Array.from({ length: count }, () => ({ form, minTier }));
+
 export const LARGE_FORMS: Readonly<Record<string, readonly FormOption<LargeAddSubForm>[]>> = {
   'add-4digit': [
-    { form: 'calc', minTier: 1 },
-    { form: 'column', minTier: 1 },
+    ...weighted('calc', 1, 3),
+    ...weighted('column', 1, 2),
     { form: 'mental-round', minTier: 1 },
     { form: 'compare-results', minTier: 2 },
     { form: 'pick-extreme', minTier: 2 },
     { form: 'three-sum', minTier: 2 },
   ],
   'sub-4digit': [
-    { form: 'calc', minTier: 1 },
-    { form: 'column', minTier: 1 },
+    ...weighted('calc', 1, 3),
+    ...weighted('column', 1, 2),
     { form: 'mental-round', minTier: 1 },
     { form: 'compare-results', minTier: 2 },
     { form: 'pick-extreme', minTier: 2 },
     { form: 'three-sum', minTier: 2 },
   ],
   'add-5digit': [
-    { form: 'calc', minTier: 1 },
-    { form: 'column', minTier: 1 },
+    ...weighted('calc', 1, 3),
+    ...weighted('column', 1, 2),
     { form: 'mental-round', minTier: 1 },
     { form: 'compare-results', minTier: 2 },
     { form: 'pick-extreme', minTier: 2 },
     { form: 'three-sum', minTier: 3 },
   ],
   'sub-5digit': [
-    { form: 'calc', minTier: 1 },
-    { form: 'column', minTier: 1 },
+    ...weighted('calc', 1, 3),
+    ...weighted('column', 1, 2),
     { form: 'mental-round', minTier: 1 },
     { form: 'compare-results', minTier: 2 },
     { form: 'pick-extreme', minTier: 2 },

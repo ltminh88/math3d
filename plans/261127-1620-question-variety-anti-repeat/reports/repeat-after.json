@@ -2121,102 +2121,6 @@
       "shapes": 3
     },
     {
-      "skill": "add-4digit",
-      "family": "arithmetic",
-      "lesson": "T2 B54",
-      "t1": {
-        "distinct": 1330,
-        "draws": 2000,
-        "firstRepeatAt": 30,
-        "medianBeforeRepeat": 31
-      },
-      "t2": {
-        "distinct": 1716,
-        "draws": 2000,
-        "firstRepeatAt": 108,
-        "medianBeforeRepeat": 37
-      },
-      "t3": {
-        "distinct": 1714,
-        "draws": 2000,
-        "firstRepeatAt": 47,
-        "medianBeforeRepeat": 47.5
-      },
-      "shapes": 3
-    },
-    {
-      "skill": "sub-4digit",
-      "family": "arithmetic",
-      "lesson": "T2 B55",
-      "t1": {
-        "distinct": 1339,
-        "draws": 2000,
-        "firstRepeatAt": 18,
-        "medianBeforeRepeat": 20.5
-      },
-      "t2": {
-        "distinct": 1724,
-        "draws": 2000,
-        "firstRepeatAt": 8,
-        "medianBeforeRepeat": 35
-      },
-      "t3": {
-        "distinct": 1725,
-        "draws": 2000,
-        "firstRepeatAt": 19,
-        "medianBeforeRepeat": 45
-      },
-      "shapes": 3
-    },
-    {
-      "skill": "sub-5digit",
-      "family": "arithmetic",
-      "lesson": "T2 B64",
-      "t1": {
-        "distinct": 1348,
-        "draws": 2000,
-        "firstRepeatAt": 11,
-        "medianBeforeRepeat": 23
-      },
-      "t2": {
-        "distinct": 1960,
-        "draws": 2000,
-        "firstRepeatAt": 220,
-        "medianBeforeRepeat": 249.5
-      },
-      "t3": {
-        "distinct": 1970,
-        "draws": 2000,
-        "firstRepeatAt": 120,
-        "medianBeforeRepeat": 244.5
-      },
-      "shapes": 3
-    },
-    {
-      "skill": "add-5digit",
-      "family": "arithmetic",
-      "lesson": "T2 B63",
-      "t1": {
-        "distinct": 1370,
-        "draws": 2000,
-        "firstRepeatAt": 32,
-        "medianBeforeRepeat": 25
-      },
-      "t2": {
-        "distinct": 1956,
-        "draws": 2000,
-        "firstRepeatAt": 83,
-        "medianBeforeRepeat": 266.5
-      },
-      "t3": {
-        "distinct": 1975,
-        "draws": 2000,
-        "firstRepeatAt": 653,
-        "medianBeforeRepeat": 162
-      },
-      "shapes": 3
-    },
-    {
       "skill": "unknown-add-sub",
       "family": "unknown",
       "lesson": "T1 B3",
@@ -2457,6 +2361,30 @@
       "shapes": 2
     },
     {
+      "skill": "sub-4digit",
+      "family": "arithmetic",
+      "lesson": "T2 B55",
+      "t1": {
+        "distinct": 1693,
+        "draws": 2000,
+        "firstRepeatAt": 42,
+        "medianBeforeRepeat": 32
+      },
+      "t2": {
+        "distinct": 1820,
+        "draws": 2000,
+        "firstRepeatAt": 56,
+        "medianBeforeRepeat": 70
+      },
+      "t3": {
+        "distinct": 1806,
+        "draws": 2000,
+        "firstRepeatAt": 50,
+        "medianBeforeRepeat": 44
+      },
+      "shapes": 3
+    },
+    {
       "skill": "choose-all-correct",
       "family": "logic",
       "lesson": "T1 B25, B38, B39",
@@ -2479,6 +2407,54 @@
         "medianBeforeRepeat": 117.5
       },
       "shapes": 1
+    },
+    {
+      "skill": "sub-5digit",
+      "family": "arithmetic",
+      "lesson": "T2 B64",
+      "t1": {
+        "distinct": 1700,
+        "draws": 2000,
+        "firstRepeatAt": 52,
+        "medianBeforeRepeat": 41.5
+      },
+      "t2": {
+        "distinct": 1986,
+        "draws": 2000,
+        "firstRepeatAt": 404,
+        "medianBeforeRepeat": null
+      },
+      "t3": {
+        "distinct": 1984,
+        "draws": 2000,
+        "firstRepeatAt": 377,
+        "medianBeforeRepeat": null
+      },
+      "shapes": 3
+    },
+    {
+      "skill": "add-4digit",
+      "family": "arithmetic",
+      "lesson": "T2 B54",
+      "t1": {
+        "distinct": 1714,
+        "draws": 2000,
+        "firstRepeatAt": 64,
+        "medianBeforeRepeat": 52
+      },
+      "t2": {
+        "distinct": 1833,
+        "draws": 2000,
+        "firstRepeatAt": 81,
+        "medianBeforeRepeat": 73
+      },
+      "t3": {
+        "distinct": 1812,
+        "draws": 2000,
+        "firstRepeatAt": 86,
+        "medianBeforeRepeat": 62.5
+      },
+      "shapes": 3
     },
     {
       "skill": "expr-brackets",
@@ -2575,6 +2551,30 @@
         "medianBeforeRepeat": null
       },
       "shapes": 1
+    },
+    {
+      "skill": "add-5digit",
+      "family": "arithmetic",
+      "lesson": "T2 B63",
+      "t1": {
+        "distinct": 1739,
+        "draws": 2000,
+        "firstRepeatAt": 38,
+        "medianBeforeRepeat": 44.5
+      },
+      "t2": {
+        "distinct": 1986,
+        "draws": 2000,
+        "firstRepeatAt": 374,
+        "medianBeforeRepeat": 296
+      },
+      "t3": {
+        "distinct": 1981,
+        "draws": 2000,
+        "firstRepeatAt": 633,
+        "medianBeforeRepeat": null
+      },
+      "shapes": 3
     },
     {
       "skill": "wp-times-then-add",
