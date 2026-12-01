@@ -40,15 +40,13 @@ export function mountTraceLetterPad(
   const { root, body, gloss } = widgetRoot(item, tei('cueTrace'), doc, options);
   const view = buildTracePadView(glyph, doc);
   body.append(view.pad);
-  // Bring the top of the pad into view: the run panel is shorter than the
-  // pad, so 'nearest' would leave the first stroke's start dot scrolled
-  // above the fold (a stem starting at viewBox y=15 is then untappable).
-  // 'start' shows the first dot; the drag itself is pointer-captured, so
-  // the lower part of a long stroke still feeds points while clipped.
-  // The caller attaches the widget root only after this mount returns, so
-  // scrolling now would be a no-op on a detached tree — defer to the next
-  // frame, when the pad is in the document and laid out.
-  requestAnimationFrame(() => view.pad.scrollIntoView({ block: 'start' }));
+  // Bring the current stroke's start dot into view: the run panel is
+  // shorter than the pad, so scrolling the pad's top would still leave a
+  // start dot clipped whenever it sits low (the 'A' first stroke starts
+  // at viewBox y=75). The caller attaches the widget root only after this
+  // mount returns, so scrolling now would be a no-op on a detached tree —
+  // defer to the next frame, when the pad is in the document and laid out.
+  requestAnimationFrame(() => view.dots[0]?.scrollIntoView({ block: 'nearest' }));
 
   let done = false;
   let demoPlaying = false;
@@ -92,6 +90,9 @@ export function mountTraceLetterPad(
     if (result.strokeDone) {
       view.markStrokeDone(result.strokeIndex - 1);
       misses = 0;
+      // The next stroke's start dot may sit outside the short run panel —
+      // bring it into view so the child (and the next drag) finds it.
+      if (!result.allDone) view.dots[result.strokeIndex]?.scrollIntoView({ block: 'nearest' });
     }
     if (result.allDone) finish();
     return result;

@@ -145,27 +145,32 @@ describe('createTraceChecker', () => {
     // themselves — and on a long stroke those sit further than T from the
     // next checkpoint. Regression: the 'A' apex used to read as going
     // backwards (checkpoints 14 apart along the stroke, 4.8 across the
-    // corner) and the pad auto-demoed mid-drag.
-    const glyph = TRACE_GLYPHS_UPPER['A'] as TraceGlyph;
-    const checker = createTraceChecker(glyph);
-    const pts = sampleTraceStroke(glyph.strokes[0]?.d as string);
-    const dense: TracePoint[] = [];
-    for (let i = 0; i < pts.length - 1; i++) {
-      const a = pts[i] as TracePoint;
-      const b = pts[i + 1] as TracePoint;
-      for (let s = 0; s < 4; s++) {
-        dense.push({ x: a.x + ((b.x - a.x) * s) / 4, y: a.y + ((b.y - a.y) * s) / 4 });
+    // corner) and the pad auto-demoed mid-drag; the 'a' circle closes on
+    // its own start dot, which used to read as a reversal.
+    for (const glyph of [
+      TRACE_GLYPHS_UPPER['A'] as TraceGlyph,
+      TRACE_GLYPHS_LOWER['a'] as TraceGlyph,
+    ]) {
+      const checker = createTraceChecker(glyph);
+      const pts = sampleTraceStroke(glyph.strokes[0]?.d as string);
+      const dense: TracePoint[] = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i] as TracePoint;
+        const b = pts[i + 1] as TracePoint;
+        for (let s = 0; s < 4; s++) {
+          dense.push({ x: a.x + ((b.x - a.x) * s) / 4, y: a.y + ((b.y - a.y) * s) / 4 });
+        }
       }
+      dense.push(pts[pts.length - 1] as TracePoint);
+      const results: TraceProgress[] = [];
+      for (const p of dense) {
+        const r = checker.addPoint(p);
+        results.push(r);
+        if (r.strokeDone) break;
+      }
+      expect(results.at(-1)).toMatchObject({ strokeDone: true });
+      expect(results.every((r) => r.hint === null)).toBe(true);
     }
-    dense.push(pts[pts.length - 1] as TracePoint);
-    const results: TraceProgress[] = [];
-    for (const p of dense) {
-      const r = checker.addPoint(p);
-      results.push(r);
-      if (r.strokeDone) break;
-    }
-    expect(results.at(-1)).toMatchObject({ strokeDone: true });
-    expect(results.every((r) => r.hint === null)).toBe(true);
   });
 
   it('completes the real a and g glyphs (single-storey)', () => {
