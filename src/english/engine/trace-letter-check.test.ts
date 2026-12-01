@@ -93,9 +93,9 @@ describe('createTraceChecker', () => {
 
   it('completes multi-stroke letters (k, t, E) with each stroke starting at its own dot', () => {
     for (const glyph of [
-      TRACE_GLYPHS_LOWER['k'] as TraceGlyph,
-      TRACE_GLYPHS_LOWER['t'] as TraceGlyph,
-      TRACE_GLYPHS_UPPER['E'] as TraceGlyph,
+      TRACE_GLYPHS_LOWER.k as TraceGlyph,
+      TRACE_GLYPHS_LOWER.t as TraceGlyph,
+      TRACE_GLYPHS_UPPER.E as TraceGlyph,
     ]) {
       const { results } = traceAll(glyph);
       expect(results.at(-1)).toMatchObject({ allDone: true, hint: null });
@@ -104,7 +104,7 @@ describe('createTraceChecker', () => {
   });
 
   it('resetStroke only resets the current stroke (pointercancel)', () => {
-    const glyph = TRACE_GLYPHS_LOWER['k'] as TraceGlyph;
+    const glyph = TRACE_GLYPHS_LOWER.k as TraceGlyph;
     const checker = createTraceChecker(glyph);
     const first = sampleTraceStroke(glyph.strokes[0]?.d as string);
     for (const p of first) checker.addPoint(p);
@@ -120,7 +120,7 @@ describe('createTraceChecker', () => {
   });
 
   it('re-touching the start dot mid-stroke is a harmless resume, not a direction error', () => {
-    const lowerA = TRACE_GLYPHS_LOWER['a'] as TraceGlyph;
+    const lowerA = TRACE_GLYPHS_LOWER.a as TraceGlyph;
     const checker = createTraceChecker(lowerA);
     const cps = sampleTraceStroke(lowerA.strokes[0]?.d as string);
     expect(checker.addPoint(cps[0] as TracePoint).strokeDone).toBe(false);
@@ -148,8 +148,8 @@ describe('createTraceChecker', () => {
     // corner) and the pad auto-demoed mid-drag; the 'a' circle closes on
     // its own start dot, which used to read as a reversal.
     for (const glyph of [
-      TRACE_GLYPHS_UPPER['A'] as TraceGlyph,
-      TRACE_GLYPHS_LOWER['a'] as TraceGlyph,
+      TRACE_GLYPHS_UPPER.A as TraceGlyph,
+      TRACE_GLYPHS_LOWER.a as TraceGlyph,
     ]) {
       const checker = createTraceChecker(glyph);
       const pts = sampleTraceStroke(glyph.strokes[0]?.d as string);

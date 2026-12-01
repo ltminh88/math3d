@@ -48,7 +48,7 @@ describe('trace glyphs', () => {
   });
 
   it('a and g are single-storey: circle plus one stick/tail stroke', () => {
-    expect(TRACE_GLYPHS_LOWER['a']?.strokes.length).toBe(2);
-    expect(TRACE_GLYPHS_LOWER['g']?.strokes.length).toBe(2);
+    expect(TRACE_GLYPHS_LOWER.a?.strokes.length).toBe(2);
+    expect(TRACE_GLYPHS_LOWER.g?.strokes.length).toBe(2);
   });
 });

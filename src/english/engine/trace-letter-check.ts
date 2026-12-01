@@ -27,9 +27,9 @@ import type { TraceGlyph } from '../content/trace-glyphs-lower';
 import {
   projectTraceArc,
   sampleTraceStroke,
-  tracePathArc,
   type TraceArc,
   type TracePoint,
+  tracePathArc,
 } from './trace-stroke-geometry';
 
 /** A stroke must start within this distance of its start dot (viewBox units). */

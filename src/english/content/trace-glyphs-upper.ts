@@ -3,8 +3,7 @@
 // descenders (J, Q) to 92. Same rules as the lowercase file: absolute M/L/C/Q
 // only, `start` is the first point of `d`, never traced from the book or a
 // font file. The reviewer eyeballs all 52 on the contact sheet.
-import type { TraceGlyph } from './trace-glyphs-lower';
-import type { TraceGlyphStroke } from './trace-glyphs-lower';
+import type { TraceGlyph, TraceGlyphStroke } from './trace-glyphs-lower';
 
 const s = (d: string, start: readonly [number, number]): TraceGlyphStroke => ({ d, start });
 

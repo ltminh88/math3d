@@ -2,11 +2,11 @@
 // completes a letter, tapping the numbered dots completes it too, and the
 // page does not scroll during a drag. Desktop only (Rule 15).
 import { type Page, test } from '@playwright/test';
-import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
-import { TRACE_GLYPHS_LOWER } from '../../src/english/content/trace-glyphs-lower';
 import type { TraceGlyph } from '../../src/english/content/trace-glyphs-lower';
+import { TRACE_GLYPHS_LOWER } from '../../src/english/content/trace-glyphs-lower';
 import { TRACE_GLYPHS_UPPER } from '../../src/english/content/trace-glyphs-upper';
 import { sampleTraceStroke } from '../../src/english/engine/trace-stroke-geometry';
+import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
