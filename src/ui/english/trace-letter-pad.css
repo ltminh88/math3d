@@ -74,6 +74,11 @@
 .trace-dot:disabled {
   opacity: 0.35;
   cursor: default;
+  /* R246 (3): a disabled dot must never eat a tap meant for the dot under
+     it. Some letters start two strokes at the same point (a, B, D, P, R)
+     or 6 units apart (m, n), so the next dot sits exactly on the current
+     one — without this the tap path is dead for those letters. */
+  pointer-events: none;
 }
 
 .trace-dot--current {
