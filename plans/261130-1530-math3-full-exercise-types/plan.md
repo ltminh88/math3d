@@ -24,8 +24,8 @@ skill ids append-only; files < 200 lines (split before adding).
 |---|---|---|---|---|---|---|
 | 1 | [Column method to 100 000 + form picker](phase-01-large-add-sub-column-method.md) | muse-min | — | — | 1.5d | done (+ column from T1 #135) |
 | 2 | [Large add/sub: mental round, compare, 3 numbers](phase-02-large-add-sub-mental-and-compare.md) | muse-min | 1 | 1 | 1.25d | done (#137) |
-| 3 | [Large add/sub: unknowns, missing digit, filter](phase-03-large-add-sub-unknowns-and-missing-digit.md) | muse-min | 2 | 2 | 1.25d | in progress |
-| 4 | [Mass + volume: kg↔g, l↔ml, unit expressions, estimate](phase-04-mass-volume-conversion-and-estimation.md) | muse-min | 1 | 3 | 1.5d | pending |
+| 3 | [Large add/sub: unknowns, missing digit, filter](phase-03-large-add-sub-unknowns-and-missing-digit.md) | muse-min | 2 | 2 | 1.25d | done (#138) |
+| 4 | [Mass + volume: kg↔g, l↔ml, unit expressions, estimate](phase-04-mass-volume-conversion-and-estimation.md) | muse-min | 1 | 3 | 1.5d | in progress |
 | 5 | [Length relink + length/perimeter forms](phase-05-length-relink-and-perimeter-forms.md) | muse-min | 4 | 4 | 1.25d | pending |
 | 6 | [Time: conversions, "kém", after/before N min](phase-06-time-conversions-and-elapsed.md) | muse-min | 1 | 5 | 1.5d | pending |
 | 7 | [Numbers 4–5 digits: neighbours, sequences, cards](phase-07-large-number-sequences-and-neighbours.md) | muse-min | 1 | 6 | 1.25d | pending |
