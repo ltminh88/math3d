@@ -117,13 +117,15 @@ test('logo and VLM label have 44 px touch targets; the explorer name stays on on
         }),
     );
   await expect.poll(labelSettled, { timeout: 75_000 }).toBe(true);
-  // The widest card the playthrough saw: level 5, 3-digit coins.
+  // The widest card the playthrough saw: level 5, 3-digit T coins, 4-digit E coins.
   await page.evaluate(() => {
     (document.querySelector('#level') as HTMLElement).textContent = '5';
     (document.querySelector('#coins') as HTMLElement).textContent = '999';
+    (document.querySelector('#ecoins') as HTMLElement).textContent = '9999';
   });
   expect(await textLines(page, '#player-name'), 'player card name').toBe(1);
-  // On one line without running into the wallet.
+  // On one line without running into the wallet. The wallet stacks its two coins
+  // on narrow screens, so it stays narrow and the badge stays clear of it.
   const gap = await page.evaluate(
     () =>
       (document.querySelector('#wallet') as HTMLElement).getBoundingClientRect().left -

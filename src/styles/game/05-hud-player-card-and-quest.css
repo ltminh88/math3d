@@ -209,3 +209,9 @@
 .wallet .coin-sep {
   color: var(--muted-2);
 }
+/* Each coin (icon + number) stays together when the wallet stacks its rows. */
+.wallet .coin-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

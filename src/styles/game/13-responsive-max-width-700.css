@@ -130,8 +130,26 @@
   .player-info small {
     font-size: 10px;
   }
+  /* Shop Phase 2 (S5): the wallet holds two coins now, so on the 250px card the
+     one-row wallet runs into the level badge (probe: gap -39px on mobile-pixel).
+     Stack the two coins instead: the wallet stays narrow, the card stays one row,
+     and the daily button below keeps clear of the VLM label (a full-width wallet
+     row pushed the whole column down onto it, probe 08:14). The "·" separator is
+     only for the one-row wallet; the name truncates with "…" rather than wrapping. */
   .wallet {
     padding: 5px 8px 5px 6px;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .wallet .coin-sep {
+    display: none;
+  }
+  #player-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
   }
   .wallet strong {
     font-size: 16px;
@@ -340,18 +358,10 @@
   }
 }
 
-/* Very narrow phones (320px): the player card is only ~180px wide, so even the compact
-   card cannot fit avatar + name + badge + wallet on one row (probe: gap -59px). Let the
-   wallet take its own row instead of running into the level badge, and show the daily
-   button as icon-only (aria-label kept, touch target stays ≥ 44px). */
+/* Very narrow phones (320px): show the daily button as icon-only (aria-label kept,
+   touch target stays ≥ 44px). The wallet stacks its two coins from the 700px rule
+   above, so it stays narrow at this width too. */
 @media (max-width: 380px) {
-  .player-card {
-    flex-wrap: wrap;
-  }
-  .wallet {
-    flex: 1 1 100%;
-    justify-content: flex-end;
-  }
   #open-daily span {
     display: none;
   }
