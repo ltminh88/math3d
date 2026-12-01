@@ -64,13 +64,28 @@ function renderColumnCalc(scene: ColumnCalcScene): SVGElement {
     svg.append(dsLabel(colCenter(col + 1), CARRY_Y, '1'));
   }
 
-  // Operands, left-to-right in DOM order (most significant first).
+  // Operands, left-to-right in DOM order (most significant first). A hidden
+  // digit (missing-digit-column) shows as '?' in its place.
+  const isHidden = (row: 'top' | 'bottom' | 'result', col: number): boolean =>
+    scene.hidden?.some((h) => h.row === row && h.col === col) ?? false;
   for (let col = n - 1; col >= 0; col--) {
     if (col < digitCount(scene.top)) {
-      svg.append(dsLabel(colCenter(col), TOP_Y, String(digitAt(scene.top, col))));
+      svg.append(
+        dsLabel(
+          colCenter(col),
+          TOP_Y,
+          isHidden('top', col) ? '?' : String(digitAt(scene.top, col)),
+        ),
+      );
     }
     if (col < digitCount(scene.bottom)) {
-      svg.append(dsLabel(colCenter(col), BOTTOM_Y, String(digitAt(scene.bottom, col))));
+      svg.append(
+        dsLabel(
+          colCenter(col),
+          BOTTOM_Y,
+          isHidden('bottom', col) ? '?' : String(digitAt(scene.bottom, col)),
+        ),
+      );
     }
   }
   svg.append(dsLabel(opX, BOTTOM_Y, scene.op));
@@ -85,16 +100,19 @@ function renderColumnCalc(scene: ColumnCalcScene): SVGElement {
     }),
   );
 
-  // Result row: the buggy digits for find-error, the confirmed digits, or '?'.
+  // Result row: the buggy digits for find-error, the confirmed digits, '?'
+  // for unfilled columns, and '?' for hidden digits (missing-digit-column).
   for (let col = n - 1; col >= 0; col--) {
     const text =
       scene.buggy !== undefined
         ? col < scene.buggy.length
           ? String(scene.buggy[col])
           : ''
-        : scene.filled[col] !== undefined
-          ? String(scene.filled[col])
-          : '?';
+        : isHidden('result', col)
+          ? '?'
+          : scene.filled[col] !== undefined
+            ? String(scene.filled[col])
+            : '?';
     if (text !== '') svg.append(dsLabel(colCenter(col), RESULT_Y, text));
   }
   return svg;

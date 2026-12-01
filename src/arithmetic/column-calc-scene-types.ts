@@ -20,4 +20,11 @@ export interface ColumnCalcScene extends PracticeScene {
   readonly focusCol: number;
   /** For find-error: the (wrong) result row to display, least-significant-first. */
   readonly buggy?: readonly number[];
+  /**
+   * For missing-digit-column (Math plan Phase 3): digits shown as '?' instead
+   * of their value — which row ('top' | 'bottom' | 'result') and column
+   * (0 = units). Never combined with `buggy`: a scene hides digits or shows
+   * a wrong row, never both.
+   */
+  readonly hidden?: readonly { readonly row: 'top' | 'bottom' | 'result'; readonly col: number }[];
 }
