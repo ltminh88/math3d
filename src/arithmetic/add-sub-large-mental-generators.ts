@@ -1,0 +1,108 @@
+// Large add/sub mental forms (Math plan Phase 2): round-number mental
+// sums and three-number sums for the 4/5-digit skills. Both operands of
+// mental-round are round (thousands for 4-digit; ten-thousands at T1 and
+// thousands at T2+ for 5-digit). Three-sum keeps one pair summing to a
+// round number so the child groups it first: a + b + c with a + b round,
+// a − b − c with b + c round; the operands themselves are ordinary.
+import { type Rng, randInt } from '../learning/seeded-rng';
+import type { SkillTier } from '../learning/skill-tiers';
+import type { ReasoningGenerator } from '../reasoning/reasoning-types';
+import { arithmeticItem, numberStep, ref } from './arithmetic-distractors';
+import { RANGE_10000, RANGE_100000 } from './arithmetic-ranges';
+
+type LargeOp = 'add' | 'sub';
+
+/** Round unit for the mental-round operands: thousands, or ten-thousands. */
+const roundUnitOf = (maxSum: number, tier: SkillTier): number => {
+  if (maxSum === RANGE_10000) return 1000;
+  return tier === 1 ? 10000 : 1000;
+};
+
+/** Fallbacks when rejection sampling misses (never in practice). */
+const MENTAL_FALLBACK: Record<number, Record<LargeOp, [number, number]>> = {
+  [RANGE_10000]: { add: [3000, 4000], sub: [8000, 3000] },
+  [RANGE_100000]: { add: [30000, 40000], sub: [80000, 30000] },
+};
+
+const THREE_SUM_FALLBACK: Record<number, Record<LargeOp, [number, number, number]>> = {
+  [RANGE_10000]: { add: [2341, 2659, 3000], sub: [8000, 2341, 2659] },
+  [RANGE_100000]: { add: [23410, 26590, 30000], sub: [80000, 23410, 26590] },
+};
+
+/** Both operands round, in range, result in range and never negative. */
+export const mentalRoundLarge =
+  (skillId: string, maxSum: number, op: LargeOp): ReasoningGenerator =>
+  (rng, tier) => {
+    const unit = roundUnitOf(maxSum, tier);
+    const min = maxSum === RANGE_10000 ? 1000 : 10000;
+    const opSign = op === 'add' ? '+' : '−';
+    const prompt = op === 'add' ? 'askSum' : 'askDiff';
+    for (let t = 0; t < 500; t++) {
+      const aUnits = randInt(rng, min / unit, maxSum / unit - 1);
+      const a = aUnits * unit;
+      let b: number;
+      if (op === 'add') {
+        const bUnits = randInt(rng, min / unit, maxSum / unit - aUnits);
+        b = bUnits * unit;
+      } else {
+        const bUnits = randInt(rng, min / unit, aUnits - 1);
+        b = bUnits * unit;
+      }
+      if (b < min) continue;
+      const answer = op === 'add' ? a + b : a - b;
+      if (answer < 0 || answer > maxSum) continue;
+      return arithmeticItem(skillId, tier, ref('mentalRoundCalc', { a, op: opSign, b }), [
+        numberStep(ref(prompt), answer),
+      ]);
+    }
+    const [a, b] = MENTAL_FALLBACK[maxSum]?.[op] ?? [3000, 4000];
+    const answer = op === 'add' ? a + b : a - b;
+    return arithmeticItem(skillId, tier, ref('mentalRoundCalc', { a, op: opSign, b }), [
+      numberStep(ref(prompt), answer),
+    ]);
+  };
+
+/** A round pair target: a multiple of the skill's round unit, 2 000 and up. */
+const roundPairTarget = (rng: Rng, maxSum: number): number => {
+  const unit = maxSum === RANGE_10000 ? 1000 : 10000;
+  return randInt(rng, 2, maxSum / unit - 2) * unit;
+};
+
+/**
+ * Three numbers, one pair summing to a round number. Add: a + b + c with
+ * a + b round. Sub: a − b − c with b + c round, so a − (b + c) is the
+ * grouping. The operands are ordinary numbers (only the pair sum is
+ * round); every operand is at least the skill's minimum (1 000 / 10 000)
+ * and the result stays in range, never negative.
+ */
+export const threeSumLarge =
+  (skillId: string, maxSum: number, op: LargeOp): ReasoningGenerator =>
+  (rng, tier) => {
+    const min = maxSum === RANGE_10000 ? 1000 : 10000;
+    for (let t = 0; t < 500; t++) {
+      const round = roundPairTarget(rng, maxSum);
+      const x = randInt(rng, min, round - min);
+      const y = round - x;
+      if (y < min) continue;
+      if (op === 'add') {
+        const c = randInt(rng, min, maxSum - round);
+        if (round + c > maxSum) continue;
+        return arithmeticItem(skillId, tier, ref('threeSumCalc', { a: x, op: '+', b: y, c }), [
+          numberStep(ref('askSum'), round + c),
+        ]);
+      }
+      const a = randInt(rng, round + min, maxSum);
+      if (a - round < 0) continue;
+      return arithmeticItem(skillId, tier, ref('threeSumCalc', { a, op: '−', b: x, c: y }), [
+        numberStep(ref('askDiff'), a - round),
+      ]);
+    }
+    const [a, b, c] = THREE_SUM_FALLBACK[maxSum]?.[op] ?? [3000, 2000, 4000];
+    const answer = op === 'add' ? a + b + c : a - b - c;
+    return arithmeticItem(
+      skillId,
+      tier,
+      ref('threeSumCalc', { a, op: op === 'add' ? '+' : '−', b, c }),
+      [numberStep(ref(op === 'add' ? 'askSum' : 'askDiff'), answer)],
+    );
+  };

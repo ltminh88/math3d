@@ -332,7 +332,10 @@ describe('repeat baseline report', () => {
       const firstMs = Date.now() - t0;
       console.log(`repeat baseline: one build ${firstMs}ms`);
       // Pools widened in Phases 5–8, so one build takes longer than at Phase 1.
-      expect(firstMs).toBeLessThan(60000);
+      // R209.1: the build itself now takes ~80 s on main (79 768 ms measured
+      // 2026-11-30), so the budget is 120 s — the meter measures repeats,
+      // not build speed.
+      expect(firstMs).toBeLessThan(120000);
       const second = buildBaseline();
       expect(second.md).toBe(first.md);
       expect(second.json).toBe(first.json);
