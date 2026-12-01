@@ -145,6 +145,7 @@ test('sticker book shows the English page', async ({ page }, testInfo) => {
   await expect(tab).toBeVisible();
   if (tap) await tab.tap();
   else await tab.click();
-  // R204: the English page counts only the 48 playable skills (R219: 45 + 3 new topics).
-  await expect(page.locator('.sticker-count')).toContainText('0/48');
+  // R204: the English page counts only the 50 playable skills (R219: 45 + 3 new topics;
+  // 3A: + 2 trace skills, now plannable since the trace stage map filled).
+  await expect(page.locator('.sticker-count')).toContainText('0/50');
 });
