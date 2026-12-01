@@ -37,8 +37,13 @@ export const mentalRoundLarge =
     const min = maxSum === RANGE_10000 ? 1000 : 10000;
     const opSign = op === 'add' ? '+' : '−';
     const prompt = op === 'add' ? 'askSum' : 'askDiff';
+    // Bounds keep the second operand's range non-empty: add leaves room
+    // for b ≥ min, sub keeps b < a (so the answer is never 0 by a degenerate
+    // a − a draw).
+    const aMax = op === 'add' ? maxSum / unit - min / unit : maxSum / unit - 1;
+    const aMin = op === 'add' ? min / unit : min / unit + 1;
     for (let t = 0; t < 500; t++) {
-      const aUnits = randInt(rng, min / unit, maxSum / unit - 1);
+      const aUnits = randInt(rng, aMin, aMax);
       const a = aUnits * unit;
       let b: number;
       if (op === 'add') {

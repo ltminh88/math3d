@@ -2121,6 +2121,102 @@
       "shapes": 3
     },
     {
+      "skill": "add-4digit",
+      "family": "arithmetic",
+      "lesson": "T2 B54",
+      "t1": {
+        "distinct": 1330,
+        "draws": 2000,
+        "firstRepeatAt": 30,
+        "medianBeforeRepeat": 31
+      },
+      "t2": {
+        "distinct": 1716,
+        "draws": 2000,
+        "firstRepeatAt": 108,
+        "medianBeforeRepeat": 37
+      },
+      "t3": {
+        "distinct": 1714,
+        "draws": 2000,
+        "firstRepeatAt": 47,
+        "medianBeforeRepeat": 47.5
+      },
+      "shapes": 3
+    },
+    {
+      "skill": "sub-4digit",
+      "family": "arithmetic",
+      "lesson": "T2 B55",
+      "t1": {
+        "distinct": 1339,
+        "draws": 2000,
+        "firstRepeatAt": 18,
+        "medianBeforeRepeat": 20.5
+      },
+      "t2": {
+        "distinct": 1724,
+        "draws": 2000,
+        "firstRepeatAt": 8,
+        "medianBeforeRepeat": 35
+      },
+      "t3": {
+        "distinct": 1725,
+        "draws": 2000,
+        "firstRepeatAt": 19,
+        "medianBeforeRepeat": 45
+      },
+      "shapes": 3
+    },
+    {
+      "skill": "sub-5digit",
+      "family": "arithmetic",
+      "lesson": "T2 B64",
+      "t1": {
+        "distinct": 1348,
+        "draws": 2000,
+        "firstRepeatAt": 11,
+        "medianBeforeRepeat": 23
+      },
+      "t2": {
+        "distinct": 1960,
+        "draws": 2000,
+        "firstRepeatAt": 220,
+        "medianBeforeRepeat": 249.5
+      },
+      "t3": {
+        "distinct": 1970,
+        "draws": 2000,
+        "firstRepeatAt": 120,
+        "medianBeforeRepeat": 244.5
+      },
+      "shapes": 3
+    },
+    {
+      "skill": "add-5digit",
+      "family": "arithmetic",
+      "lesson": "T2 B63",
+      "t1": {
+        "distinct": 1370,
+        "draws": 2000,
+        "firstRepeatAt": 32,
+        "medianBeforeRepeat": 25
+      },
+      "t2": {
+        "distinct": 1956,
+        "draws": 2000,
+        "firstRepeatAt": 83,
+        "medianBeforeRepeat": 266.5
+      },
+      "t3": {
+        "distinct": 1975,
+        "draws": 2000,
+        "firstRepeatAt": 653,
+        "medianBeforeRepeat": 162
+      },
+      "shapes": 3
+    },
+    {
       "skill": "unknown-add-sub",
       "family": "unknown",
       "lesson": "T1 B3",
@@ -3249,54 +3345,6 @@
       "shapes": 1
     },
     {
-      "skill": "sub-4digit",
-      "family": "arithmetic",
-      "lesson": "T2 B55",
-      "t1": {
-        "distinct": 1998,
-        "draws": 2000,
-        "firstRepeatAt": 477,
-        "medianBeforeRepeat": null
-      },
-      "t2": {
-        "distinct": 2000,
-        "draws": 2000,
-        "firstRepeatAt": null,
-        "medianBeforeRepeat": null
-      },
-      "t3": {
-        "distinct": 1999,
-        "draws": 2000,
-        "firstRepeatAt": 699,
-        "medianBeforeRepeat": null
-      },
-      "shapes": 1
-    },
-    {
-      "skill": "add-4digit",
-      "family": "arithmetic",
-      "lesson": "T2 B54",
-      "t1": {
-        "distinct": 2000,
-        "draws": 2000,
-        "firstRepeatAt": null,
-        "medianBeforeRepeat": null
-      },
-      "t2": {
-        "distinct": 1999,
-        "draws": 2000,
-        "firstRepeatAt": 1628,
-        "medianBeforeRepeat": null
-      },
-      "t3": {
-        "distinct": 1999,
-        "draws": 2000,
-        "firstRepeatAt": 1815,
-        "medianBeforeRepeat": null
-      },
-      "shapes": 1
-    },
-    {
       "skill": "add-sub-10000-bug-choice",
       "family": "arithmetic",
       "lesson": "T2 B54",
@@ -3319,30 +3367,6 @@
         "medianBeforeRepeat": null
       },
       "shapes": 2
-    },
-    {
-      "skill": "add-5digit",
-      "family": "arithmetic",
-      "lesson": "T2 B63",
-      "t1": {
-        "distinct": 2000,
-        "draws": 2000,
-        "firstRepeatAt": null,
-        "medianBeforeRepeat": null
-      },
-      "t2": {
-        "distinct": 2000,
-        "draws": 2000,
-        "firstRepeatAt": null,
-        "medianBeforeRepeat": null
-      },
-      "t3": {
-        "distinct": 2000,
-        "draws": 2000,
-        "firstRepeatAt": null,
-        "medianBeforeRepeat": null
-      },
-      "shapes": 1
     },
     {
       "skill": "add-sub-1000-chain",
@@ -3585,30 +3609,6 @@
       "shapes": 1
     },
     {
-      "skill": "sub-5digit",
-      "family": "arithmetic",
-      "lesson": "T2 B64",
-      "t1": {
-        "distinct": 2000,
-        "draws": 2000,
-        "firstRepeatAt": null,
-        "medianBeforeRepeat": null
-      },
-      "t2": {
-        "distinct": 2000,
-        "draws": 2000,
-        "firstRepeatAt": null,
-        "medianBeforeRepeat": null
-      },
-      "t3": {
-        "distinct": 2000,
-        "draws": 2000,
-        "firstRepeatAt": null,
-        "medianBeforeRepeat": null
-      },
-      "shapes": 1
-    },
-    {
       "skill": "table-fill-missing",
       "family": "data",
       "lesson": "T2 B73",
@@ -3710,71 +3710,64 @@
       "name": "B4 Bảng nhân 2, 5 và bảng chia 2, 5",
       "items": 60,
       "inRun": 0,
-      "seenPrev": 46,
-      "seenPct": 0.7666666666666667
-    },
-    {
-      "name": "B5 Bảng nhân 3, bảng chia 3",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 43,
-      "seenPct": 0.7166666666666667
+      "seenPrev": 38,
+      "seenPct": 0.6333333333333333
     },
     {
       "name": "B9 Bảng nhân 6, bảng chia 6",
       "items": 60,
       "inRun": 0,
-      "seenPrev": 43,
-      "seenPct": 0.7166666666666667
+      "seenPrev": 26,
+      "seenPct": 0.43333333333333335
     },
     {
       "name": "B10 Bảng nhân 7, bảng chia 7",
       "items": 60,
       "inRun": 0,
-      "seenPrev": 43,
-      "seenPct": 0.7166666666666667
-    },
-    {
-      "name": "B11 Bảng nhân 8, bảng chia 8",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 43,
-      "seenPct": 0.7166666666666667
+      "seenPrev": 26,
+      "seenPct": 0.43333333333333335
     },
     {
       "name": "B12 Bảng nhân 9, bảng chia 9",
       "items": 60,
       "inRun": 0,
-      "seenPrev": 43,
-      "seenPct": 0.7166666666666667
+      "seenPrev": 26,
+      "seenPct": 0.43333333333333335
+    },
+    {
+      "name": "B5 Bảng nhân 3, bảng chia 3",
+      "items": 60,
+      "inRun": 0,
+      "seenPrev": 25,
+      "seenPct": 0.4166666666666667
     },
     {
       "name": "B6 Bảng nhân 4, bảng chia 4",
       "items": 60,
       "inRun": 0,
-      "seenPrev": 42,
-      "seenPct": 0.7
+      "seenPrev": 24,
+      "seenPct": 0.4
+    },
+    {
+      "name": "B11 Bảng nhân 8, bảng chia 8",
+      "items": 60,
+      "inRun": 0,
+      "seenPrev": 23,
+      "seenPct": 0.38333333333333336
     },
     {
       "name": "B41 Ôn tập nhân, chia phạm vi 100, 1 000",
       "items": 60,
       "inRun": 0,
-      "seenPrev": 37,
-      "seenPct": 0.6166666666666667
+      "seenPrev": 21,
+      "seenPct": 0.35
     },
     {
       "name": "B15 Luyện tập chung",
       "items": 60,
       "inRun": 0,
-      "seenPrev": 31,
-      "seenPct": 0.5166666666666667
-    },
-    {
-      "name": "B8 Luyện tập chung",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 19,
-      "seenPct": 0.31666666666666665
+      "seenPrev": 18,
+      "seenPct": 0.3
     },
     {
       "name": "B17 Hình tròn, tâm, bán kính, đường kính",
@@ -3819,6 +3812,13 @@
       "seenPct": 0.2
     },
     {
+      "name": "B8 Luyện tập chung",
+      "items": 60,
+      "inRun": 0,
+      "seenPrev": 10,
+      "seenPct": 0.16666666666666666
+    },
+    {
       "name": "B14 Một phần mấy",
       "items": 60,
       "inRun": 0,
@@ -3838,13 +3838,6 @@
       "inRun": 0,
       "seenPrev": 5,
       "seenPct": 0.08333333333333333
-    },
-    {
-      "name": "B44 Ôn tập chung",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 2,
-      "seenPct": 0.03333333333333333
     },
     {
       "name": "B52 Diện tích hình chữ nhật, hình vuông",
@@ -4051,6 +4044,13 @@
     },
     {
       "name": "B43 Ôn tập hình học và đo lường",
+      "items": 60,
+      "inRun": 0,
+      "seenPrev": 0,
+      "seenPct": 0
+    },
+    {
+      "name": "B44 Ôn tập chung",
       "items": 60,
       "inRun": 0,
       "seenPrev": 0,
@@ -4320,84 +4320,84 @@
   ],
   "topRepeaters": [
     {
-      "signature": "div:49/7",
-      "count": 17
+      "signature": "div:49/7|direct",
+      "count": 9
     },
     {
-      "signature": "mul:6x6",
-      "count": 16
+      "signature": "mul:6x6|div-link",
+      "count": 9
     },
     {
-      "signature": "mul:6x7",
-      "count": 15
+      "signature": "div:12/6|div-link",
+      "count": 8
     },
     {
-      "signature": "mul:6x9",
-      "count": 15
+      "signature": "div:16/8|direct",
+      "count": 8
     },
     {
-      "signature": "div:12/6",
-      "count": 14
+      "signature": "div:42/6|direct",
+      "count": 8
     },
     {
-      "signature": "div:42/6",
-      "count": 14
+      "signature": "div:49/7|div-link",
+      "count": 8
     },
     {
-      "signature": "div:14/7",
-      "count": 13
+      "signature": "div:6/3|div-link",
+      "count": 8
     },
     {
-      "signature": "mul:2x6",
-      "count": 12
+      "signature": "mul:6x9|direct",
+      "count": 8
     },
     {
-      "signature": "mul:2x8",
-      "count": 12
+      "signature": "div:14/7|div-link",
+      "count": 7
     },
     {
-      "signature": "div:16/8",
-      "count": 10
+      "signature": "div:18/2|div-link",
+      "count": 7
     },
     {
-      "signature": "div:18/9",
-      "count": 10
+      "signature": "div:28/4|direct",
+      "count": 7
     },
     {
-      "signature": "div:21/3",
-      "count": 10
+      "signature": "div:56/8|div-link",
+      "count": 7
     },
     {
-      "signature": "div:25/5",
-      "count": 10
+      "signature": "div:8/2|direct",
+      "count": 7
     },
     {
-      "signature": "div:28/4",
-      "count": 10
+      "signature": "geo-midpoint|t1|midFind(len=10)|n:askAM()=5|{\"kind\":\"segment\",\"length\":10,\"points\":[{\"label\":\"A\",\"at\":0},{\"label\":\"M\",\"at\":5},{\"label\":\"B\",\"at\":10}],\"minUnitPx\":24}",
+      "count": 7
     },
     {
-      "signature": "div:56/8",
-      "count": 10
+      "signature": "mul-thousands-mental|t1|mentalCalc(expr=1000 × 4)|n:askResult()=4000",
+      "count": 7
     },
     {
-      "signature": "div:6/3",
-      "count": 10
+      "signature": "mul-thousands-mental|t1|mentalCalc(expr=1000 × 5)|n:askResult()=5000",
+      "count": 7
     },
     {
-      "signature": "div:63/9",
-      "count": 10
+      "signature": "mul:2x6|direct",
+      "count": 7
     },
     {
-      "signature": "div:8/4",
-      "count": 10
+      "signature": "mul:3x6|div-link",
+      "count": 7
     },
     {
-      "signature": "mul:3x6",
-      "count": 10
+      "signature": "mul:4x6|div-link",
+      "count": 7
     },
     {
-      "signature": "mul:4x6",
-      "count": 10
+      "signature": "mul:5x8|direct",
+      "count": 7
     }
   ]
 }
