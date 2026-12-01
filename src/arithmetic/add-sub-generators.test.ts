@@ -9,6 +9,7 @@ import { dialogRenderable } from '../practice/item-for-skill';
 import type { PracticeItem } from '../practice/practice-scene';
 import { evalExpr } from '../reasoning/reasoning-test-oracles';
 import type { ReasoningStep } from '../reasoning/reasoning-types';
+import { columnsOf } from './add-sub-column-steps';
 import { arithmeticItemForSkill } from './arithmetic-item-for-skill';
 import { renderArithmeticPrompt } from './arithmetic-strings';
 import {
@@ -72,6 +73,24 @@ function mentalMissingParts(expr: string): { first: number; missing: number; car
   const missing = opBefore === '+' ? d - first : first - d;
   carries += opBefore === '+' ? oracleSubBorrows(d, first) : oracleSubBorrows(first, d);
   return { first, missing, carries };
+}
+
+/** The unknown of a bare equation ("? + b = c" / "a − ? = c" / "? − b = c"),
+ * with the pair behind it: [a, b, op]. */
+function parseUnknown(text: string): [number, number, string] {
+  const m1 = /^\? \+ (\d+) = (\d+)$/.exec(text);
+  if (m1) return [Number(m1[2]) - Number(m1[1]), Number(m1[1]), '+'];
+  const m2 = /^(\d+) − \? = (\d+)$/.exec(text);
+  if (m2) return [Number(m2[1]), Number(m2[1]) - Number(m2[2]), '−'];
+  const m3 = /^\? − (\d+) = (\d+)$/.exec(text);
+  if (m3) return [Number(m3[1]) + Number(m3[2]), Number(m3[1]), '−'];
+  throw new Error(`unknown equation does not parse: ${text}`);
+}
+
+/** The unknown's value: the first operand when it is the "?", else the second. */
+function unknownAnswer(text: string): number {
+  const [a, b] = parseUnknown(text);
+  return text.startsWith('?') ? a : b;
 }
 
 /** Independent answers per story key, from the story params. */
@@ -163,6 +182,38 @@ const ORACLE: Record<string, (i: PracticeItem) => void> = {
   },
   wpCompareLarge: (i) => checkPickExtreme(i),
   pickExtreme4: (i) => checkPickExtreme(i),
+  // Math plan Phase 3: the four new large forms.
+  unknownEq: (i) => expect(last(i)).toBe(unknownAnswer(s(i, 'text'))),
+  unknownEqFind: (i) => expect(last(i)).toBe(unknownAnswer(s(i, 'text'))),
+  missingDigitColumn: (i) => {
+    const hidden = String(i.story.params?.hidden ?? '')
+      .split(',')
+      .filter(Boolean);
+    const steps = i.steps.filter(
+      (st): st is ReasoningStep & { kind: 'number' } => st.kind === 'number',
+    );
+    expect(steps).toHaveLength(hidden.length);
+    const cols = columnsOf(p(i, 'a'), p(i, 'b'), s(i, 'op') === '+' ? '+' : '−');
+    hidden.forEach((h, idx) => {
+      const [row, col] = h.split(':');
+      const c = cols[Number(col)];
+      if (!c) throw new Error(`missing-digit-column: no column ${col}`);
+      const want = row === 'top' ? c.topDigit : row === 'bottom' ? c.bottomDigit : c.digit;
+      expect(steps[idx]?.answer).toBe(want);
+    });
+  },
+  filterThresholdStory: (i) => {
+    const step = stepAt(i, 0);
+    if (step.kind !== 'multi') throw new Error('filter-threshold step is not multi');
+    const greater = step.prompt.key === 'filterGreater';
+    const x = Number(step.prompt.params?.x);
+    for (const o of step.options) {
+      const result = evalExpr(String(o.label.params?.expr ?? ''));
+      expect(o.correct).toBe(greater ? result > x : result < x);
+    }
+  },
+  bracketExprSub: (i) => expect(last(i)).toBe(p(i, 'a') - (p(i, 'b') + p(i, 'c'))),
+  bracketExprAdd: (i) => expect(last(i)).toBe(p(i, 'a') - p(i, 'b') + p(i, 'c')),
 };
 
 /** A pick-extreme item: the correct option is the asked extreme of the shown expressions. */
@@ -314,6 +365,45 @@ function carriesOf(i: PracticeItem): number {
     }
     return total;
   }
+  // Math plan Phase 3: the unknown's pair (parsed from the equation), the
+  // missing-digit pair (its own params, like the column form), the four
+  // threshold expressions, and the bracket's two operations.
+  if (key === 'unknownEq' || key === 'unknownEqFind') {
+    const [a, b, op] = parseUnknown(s(i, 'text'));
+    return op === '+' ? oracleAddCarries(a, b) : oracleSubBorrows(a, b);
+  }
+  if (key === 'missingDigitColumn') {
+    return s(i, 'op') === '+'
+      ? oracleAddCarries(p(i, 'a'), p(i, 'b'))
+      : oracleSubBorrows(p(i, 'a'), p(i, 'b'));
+  }
+  if (key === 'filterThresholdStory') {
+    const exprs = ['expr1', 'expr2', 'expr3', 'expr4']
+      .map((k) => i.story.params?.[k])
+      .filter((e): e is string => typeof e === 'string' && e !== '');
+    let total = 0;
+    for (const expr of exprs) {
+      const nums = expr
+        .split(' ')
+        .filter((t) => /^\d+$/.test(t))
+        .map(Number);
+      const op = expr.includes('+') ? '+' : '−';
+      const a = nums[0] ?? 0;
+      const b = nums[1] ?? 0;
+      total += op === '+' ? oracleAddCarries(a, b) : oracleSubBorrows(a, b);
+    }
+    return total;
+  }
+  if (key === 'bracketExprSub') {
+    return (
+      oracleAddCarries(p(i, 'b'), p(i, 'c')) + oracleSubBorrows(p(i, 'a'), p(i, 'b') + p(i, 'c'))
+    );
+  }
+  if (key === 'bracketExprAdd') {
+    return (
+      oracleSubBorrows(p(i, 'a'), p(i, 'b')) + oracleAddCarries(p(i, 'a') - p(i, 'b'), p(i, 'c'))
+    );
+  }
   throw new Error(`no carry rule for ${key}`);
 }
 
@@ -326,13 +416,17 @@ function tierCheck(skillId: string, item: PracticeItem, tier: SkillTier): void {
   // carries at most once; a three-sum groups a round pair). The tier gates
   // which forms appear (see the LARGE_FORMS table test), and each form's
   // own test file verifies its invariants; the sweep still oracle-checks
-  // every item below.
+  // every item below. Phase 3 adds the same early return for the
+  // filter-threshold (four expressions) and bracket (two operations) forms.
   if (
     item.story.key === 'mentalRoundCalc' ||
     item.story.key === 'threeSumCalc' ||
     item.story.key === 'compareResults' ||
     item.story.key === 'wpCompareLarge' ||
-    item.story.key === 'pickExtreme4'
+    item.story.key === 'pickExtreme4' ||
+    item.story.key === 'filterThresholdStory' ||
+    item.story.key === 'bracketExprSub' ||
+    item.story.key === 'bracketExprAdd'
   ) {
     return;
   }
@@ -405,6 +499,19 @@ function tierCheck(skillId: string, item: PracticeItem, tier: SkillTier): void {
       expect(blankIn, where).toBe(tier === 1 ? 'result' : tier === 2 ? 'second' : 'first');
       expect(rhs, where).toBeDefined();
     }
+    return;
+  }
+  // Math plan Phase 3: the unknown's pair is ladder-picked, but its story
+  // carries only the equation text — resolve the pair from the text and
+  // apply the plain rule to it (the missing-digit form carries a and b as
+  // params, so the plain rule below reads it directly).
+  if (item.story.key === 'unknownEq' || item.story.key === 'unknownEqFind') {
+    const [pa, pb, op] = parseUnknown(s(item, 'text'));
+    const isSubPair = op === '−';
+    if (tier === 1) expect(carries, where).toBe(0);
+    else if (tier === 2) expect(carries, where).toBe(1);
+    else if (isSubPair) expect(oracleBorrowAcrossZero(pa, pb), where).toBe(true);
+    else expect(carries, where).toBeGreaterThanOrEqual(2);
     return;
   }
   // Plain add/sub skills: T1 no carries, T2 exactly one, T3 two carries (add) or a

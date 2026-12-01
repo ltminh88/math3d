@@ -148,6 +148,29 @@ describe('column-calc scene', () => {
     }
   });
 
+  it('shows "?" for hidden digits (missing-digit-column, Phase 3)', () => {
+    const svg = render({
+      kind: 'column-calc',
+      op: '+',
+      top: 4567,
+      bottom: 1289,
+      filled: [],
+      carries: [],
+      focusCol: 2,
+      hidden: [
+        { row: 'top', col: 2 },
+        { row: 'result', col: 1 },
+      ],
+    });
+    // Five "?": four in the result row plus the hidden top hundreds digit.
+    expect(count(svg, '?')).toBe(5);
+    // The hidden digit 5 appears nowhere; the visible digits do.
+    expect(svg).not.toContain('>5<');
+    for (const d of ['4', '6', '7', '1', '2', '8', '9']) expect(svg).toContain(`>${d}<`);
+    // Focus rect behind the hundreds column (centre 206, x = 178).
+    expect(svg).toContain('x="178"');
+  });
+
   it('fits six columns (find-error T3, result up to 100 000) inside the viewBox', () => {
     const svg = render({
       kind: 'column-calc',
