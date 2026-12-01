@@ -276,7 +276,7 @@ describe('English in daily practice (Phase 6)', () => {
 
   it('R204: an English skill no run can play never appears, even with attempts', () => {
     const stats = statsOf({
-      'sk:en-trace-lower': stat(1, [2026, 10, 20]),
+      'sk:en-initial-sound-match': stat(1, [2026, 10, 20]),
       'sk:en-look-read-answer': stat(1, [2026, 10, 20]),
       'mul:3x4': stat(1, [2026, 10, 20]),
     });
@@ -287,7 +287,7 @@ describe('English in daily practice (Phase 6)', () => {
 
   it('R204: unplayable English stats cannot change the deck (filtered before the shuffle)', () => {
     const stats = statsOf({
-      'sk:en-trace-lower': stat(1, [2026, 10, 20]),
+      'sk:en-initial-sound-match': stat(1, [2026, 10, 20]),
       'sk:en-look-read-answer': stat(1, [2026, 10, 20]),
       ...mathDue,
     });

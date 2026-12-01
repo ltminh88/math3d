@@ -51,6 +51,32 @@ describe('generateItem', () => {
     }
   });
 
+  it('trace-letter takes the letter from the single-letter unit title', () => {
+    const lower = generateItem('en-trace-lower', 'trace-letter', 1, unitForStage(10), gen(1));
+    expect(lower).toEqual({
+      kind: 'trace-letter',
+      skillId: 'en-trace-lower',
+      source: 'own',
+      letter: 'a',
+      case: 'lower',
+    });
+    const upper = generateItem('en-trace-upper', 'trace-letter', 1, unitForStage(10), gen(1));
+    expect(upper).toMatchObject({ kind: 'trace-letter', letter: 'A', case: 'upper' });
+  });
+
+  it('trace-letter draws a letter by rng from a review unit', () => {
+    for (let seed = 0; seed < 10; seed++) {
+      const item = generateItem('en-trace-lower', 'trace-letter', 1, unitForStage(15), gen(seed));
+      expect(item).toMatchObject({ kind: 'trace-letter', case: 'lower' });
+      if (item.kind !== 'trace-letter') continue;
+      expect(item.letter).toMatch(/^[a-z]$/);
+    }
+    const look = generateItem('en-look-trace', 'trace-letter', 1, lookUnitForStage(17), gen(2));
+    expect(look).toMatchObject({ kind: 'trace-letter', case: 'lower' });
+    if (look.kind !== 'trace-letter') return;
+    expect(look.letter).toMatch(/^[a-z]$/);
+  });
+
   it('listen-pick-picture tier 1 has 3 choices, tier 3 has 4 and listenOnly', () => {
     const t1 = generateItem('en-words-a-d', 'listen-pick-picture', 1, SEED_UNIT_1, gen(3));
     expect(t1.kind).toBe('listen-pick-picture');
@@ -260,11 +286,12 @@ describe('generateItem', () => {
 });
 
 describe('generateItem for the four expansion kinds', () => {
-  it('throws a clear ownership error (3A/3B own the bodies)', () => {
+  it('trace-letter is written by 3A; the 3B kinds still throw a clear ownership error', () => {
     const unit = unitForStage(8);
-    expect(() => generateItem('en-trace-lower', 'trace-letter', 1, unit, gen(0))).toThrow(
-      'owned by expansion Phase 3A',
-    );
+    // 3A wrote the generator: a stage-8 unit has no single-letter title, so
+    // the letter is drawn by rng (see the trace-letter tests above).
+    const traced = generateItem('en-trace-lower', 'trace-letter', 1, unit, gen(0));
+    expect(traced.kind).toBe('trace-letter');
     expect(() =>
       generateItem('en-initial-sound-match', 'same-initial-sound', 1, unit, gen(0)),
     ).toThrow('owned by expansion Phase 3B');

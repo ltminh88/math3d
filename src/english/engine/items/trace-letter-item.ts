@@ -1,16 +1,29 @@
-// trace-letter generator — owned by expansion Phase 3A (letter tracing).
-// This stub keeps the dispatch complete so the kind, the skill ids and the
-// answer check exist as contracts; the planner never yields the kind until
-// 3A fills the stage map (see `content/trace-stage-skills.ts`).
-import type { Rng } from '../../../learning/seeded-rng';
+// trace-letter generator (expansion Phase 3A, pure): the letter comes from
+// the unit's own title on a single-letter stage ('A' at CEC 10); a review
+// round drills from another unit, so the letter is drawn by rng instead
+// (R238 accepts this: a review draws any earlier letter, still good
+// practice). Case follows the skill — Q2 (i), R238: lower and upper share
+// the stage and weakest-first orders lower first; there is no box gate.
+import { pick, type Rng } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
+import { ALPHABET } from './item-shared';
+
+const SINGLE_LETTER = /^[a-zA-Z]$/;
 
 export function traceLetterItem(
-  _skillId: EnglishSkillId,
+  skillId: EnglishSkillId,
   _tier: SkillTier,
-  _unit: EnglishUnit,
-  _rng: Rng,
+  unit: EnglishUnit,
+  rng: Rng,
 ): EnglishItem {
-  throw new Error('trace-letter generator is owned by expansion Phase 3A — not written yet');
+  const base = SINGLE_LETTER.test(unit.title) ? unit.title : pick(rng, ALPHABET.split(''));
+  const upper = skillId === 'en-trace-upper';
+  return {
+    kind: 'trace-letter',
+    skillId,
+    source: 'own',
+    letter: upper ? base.toUpperCase() : base.toLowerCase(),
+    case: upper ? 'upper' : 'lower',
+  };
 }

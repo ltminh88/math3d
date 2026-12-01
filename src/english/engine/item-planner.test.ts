@@ -65,13 +65,16 @@ describe('kindsForSkill', () => {
 });
 
 describe('isEnglishSkillPlannable (R204)', () => {
-  it('the eight new-kind skills are not plannable while the stage maps are empty', () => {
+  it('the three trace skills are plannable once 3A fills the stage map', () => {
+    for (const id of ['en-trace-lower', 'en-trace-upper', 'en-look-trace'] as const) {
+      expect(isEnglishSkillPlannable(id)).toBe(true);
+    }
+  });
+
+  it('the five 3B skills are not plannable while the 3B stage map is empty', () => {
     for (const id of [
-      'en-trace-lower',
-      'en-trace-upper',
       'en-initial-sound-match',
       'en-listen-sentence',
-      'en-look-trace',
       'en-look-initial-sound-match',
       'en-look-listen-sentence',
       'en-look-read-answer',
@@ -147,18 +150,14 @@ describe('createItemPlanner', () => {
     expect(() => createItemPlanner({ skills: [], stats: {}, seed: 1 })).toThrow('empty skill pool');
   });
 
-  it('never yields a new kind while the stage maps are empty (unreachable-kind guard)', () => {
-    // Premise: both maps start empty (3A/3B fill them). Stage 8 reviews every
-    // skill id, so without the pool filter a stage-8 run would yield a stub
-    // kind about half the time and break the run.
+  it('never yields a 3B kind while the 3B stage map is empty (unreachable-kind guard)', () => {
+    // Premise: the 3B map starts empty (3B fills it); the trace map is filled
+    // by 3A, so trace-letter MAY be yielded — only the 3B kinds stay out.
+    // Stage 8 reviews every skill id, so without the pool filter a stage-8
+    // run would yield a stub kind about half the time and break the run.
     expect(traceStageSkills('cec', 9)).toEqual([]);
     expect(newKindStageSkills('look', 9)).toEqual([]);
-    const newKinds = new Set([
-      'trace-letter',
-      'listen-choose-sentence',
-      'read-and-answer',
-      'same-initial-sound',
-    ]);
+    const newKinds = new Set(['listen-choose-sentence', 'read-and-answer', 'same-initial-sound']);
     for (const skills of [ENGLISH_SKILL_IDS, LOOK_SKILL_IDS]) {
       for (let seed = 0; seed < 20; seed++) {
         const planner = createItemPlanner({ skills, stats: {}, seed });
@@ -174,7 +173,7 @@ describe('createItemPlanner', () => {
   it('throws when the pool is only unmapped new-kind skills', () => {
     expect(() =>
       createItemPlanner({
-        skills: ['en-trace-lower', 'en-look-read-answer'],
+        skills: ['en-initial-sound-match', 'en-look-read-answer'],
         stats: {},
         seed: 1,
       }),
