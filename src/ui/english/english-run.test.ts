@@ -10,7 +10,12 @@ import type { EnglishSkillId, EnglishUnit } from '../../english/english-types';
 import type { FactStat } from '../../learning/learning-types';
 import { FakeElement, stubDom } from '../../levels/shared/level-controller-test-harness';
 import type { LevelLearning } from '../../levels/shared/level-types';
-import { type EnglishRunResult, getEnglishRunLive, startEnglishRun } from './english-run';
+import {
+  type EnglishRunResult,
+  getEnglishRunLive,
+  stageMapSkills,
+  startEnglishRun,
+} from './english-run';
 
 function fakeLearning(
   record: Mock,
@@ -195,5 +200,20 @@ describe('startEnglishRun per-stage rounds (1A)', () => {
     expect(result.roundsPlayed).toBe(8);
     // The driver taps Next without solving (see the stage-9 test above).
     expect(record).toHaveBeenCalledTimes(8);
+  });
+});
+
+describe('stageMapSkills (3A, R238 (A))', () => {
+  it('a single-letter stage has trace in its pool (CEC 10)', () => {
+    expect(stageMapSkills(ENGLISH_BOOKS.cec, 10)).toEqual(['en-trace-lower', 'en-trace-upper']);
+  });
+
+  it('a Look review stage has trace in its pool (Look 17)', () => {
+    expect(stageMapSkills(ENGLISH_BOOKS.look, 17)).toEqual(['en-look-trace']);
+  });
+
+  it('a recog stage and a CEC review stage have no trace in the pool', () => {
+    expect(stageMapSkills(ENGLISH_BOOKS.cec, 9)).toEqual([]);
+    expect(stageMapSkills(ENGLISH_BOOKS.cec, 15)).toEqual([]);
   });
 });

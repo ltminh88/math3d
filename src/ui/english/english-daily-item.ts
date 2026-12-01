@@ -62,9 +62,11 @@ export function mountEnglishDailyItem(opts: {
   const { skillId, box, isLast, rng, signal, cb } = opts;
   // Look skills build from their Look home unit; CEC skills from the CEC one.
   const unit = skillId.startsWith('en-look-') ? lookUnitForSkill(skillId) : unitForSkill(skillId);
-  // Daily practice excludes tracing (Q3): a trace item needs the pad, not a
-  // dialog round — 3A ships the compact daily trace item instead.
-  const kinds = kindsForSkill(skillId).filter((k) => k !== 'trace-letter');
+  // 3A: trace skills mount the compact pad — the pad fits the dialog, so
+  // trace-letter stays in the kind draw (gated per book by the stage map).
+  // A trace skill lives in no unit, so the unit below is the stage-8 review
+  // unit and the generator draws a random letter (R238-accepted).
+  const kinds = kindsForSkill(skillId);
   if (kinds.length === 0) throw new Error('mountEnglishDailyItem: no daily kind');
   const kind = kinds[Math.floor(rng() * kinds.length)] as EnglishItemKind;
   const item = generateItem(skillId, kind, skillTierOf({ box }), unit, rng);
@@ -147,6 +149,19 @@ export function mountEnglishDailyItem(opts: {
     onSolved: () => {
       widget?.showGloss();
       finish(true);
+    },
+    // R246 (3): the pad reports a demo-assisted finish — same as the island
+    // run: the round is recorded as hint-assisted, never first-try.
+    onHintUsed: () => {
+      budget.noteAssisted();
+      setEnglishRunLive({
+        round: 1,
+        total: 1,
+        done: false,
+        skillId,
+        item,
+        hintRung: Math.max(budget.hint.rung, 1),
+      });
     },
   };
   // Tier 3 listen-only: hide the word once audio exists for it (as on the island).

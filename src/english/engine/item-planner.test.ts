@@ -14,6 +14,7 @@ import {
   kindsForSkill,
   type PlannedRound,
   reviewRoundsFor,
+  TRACE_ROUNDS_PER_RUN,
 } from './item-planner';
 
 const stat = (box: number, lastSeenSession = 0): FactStat => ({
@@ -65,13 +66,16 @@ describe('kindsForSkill', () => {
 });
 
 describe('isEnglishSkillPlannable (R204)', () => {
-  it('the eight new-kind skills are not plannable while the stage maps are empty', () => {
+  it('the three trace skills are plannable once 3A fills the stage map', () => {
+    for (const id of ['en-trace-lower', 'en-trace-upper', 'en-look-trace'] as const) {
+      expect(isEnglishSkillPlannable(id)).toBe(true);
+    }
+  });
+
+  it('the five 3B skills are not plannable while the 3B stage map is empty', () => {
     for (const id of [
-      'en-trace-lower',
-      'en-trace-upper',
       'en-initial-sound-match',
       'en-listen-sentence',
-      'en-look-trace',
       'en-look-initial-sound-match',
       'en-look-listen-sentence',
       'en-look-read-answer',
@@ -147,18 +151,14 @@ describe('createItemPlanner', () => {
     expect(() => createItemPlanner({ skills: [], stats: {}, seed: 1 })).toThrow('empty skill pool');
   });
 
-  it('never yields a new kind while the stage maps are empty (unreachable-kind guard)', () => {
-    // Premise: both maps start empty (3A/3B fill them). Stage 8 reviews every
-    // skill id, so without the pool filter a stage-8 run would yield a stub
-    // kind about half the time and break the run.
+  it('never yields a 3B kind while the 3B stage map is empty (unreachable-kind guard)', () => {
+    // Premise: the 3B map starts empty (3B fills it); the trace map is filled
+    // by 3A, so trace-letter MAY be yielded — only the 3B kinds stay out.
+    // Stage 8 reviews every skill id, so without the pool filter a stage-8
+    // run would yield a stub kind about half the time and break the run.
     expect(traceStageSkills('cec', 9)).toEqual([]);
     expect(newKindStageSkills('look', 9)).toEqual([]);
-    const newKinds = new Set([
-      'trace-letter',
-      'listen-choose-sentence',
-      'read-and-answer',
-      'same-initial-sound',
-    ]);
+    const newKinds = new Set(['listen-choose-sentence', 'read-and-answer', 'same-initial-sound']);
     for (const skills of [ENGLISH_SKILL_IDS, LOOK_SKILL_IDS]) {
       for (let seed = 0; seed < 20; seed++) {
         const planner = createItemPlanner({ skills, stats: {}, seed });
@@ -174,7 +174,7 @@ describe('createItemPlanner', () => {
   it('throws when the pool is only unmapped new-kind skills', () => {
     expect(() =>
       createItemPlanner({
-        skills: ['en-trace-lower', 'en-look-read-answer'],
+        skills: ['en-initial-sound-match', 'en-look-read-answer'],
         stats: {},
         seed: 1,
       }),
@@ -279,6 +279,73 @@ describe('spaced review (1A)', () => {
         ];
         expect([...unit.skillIds].sort()).toEqual([...blockSkills].sort());
       }
+    }
+  });
+});
+
+describe('trace-letter rhythm (R246 (5))', () => {
+  // CEC stage 10 ('A') as the run sees it: its own letter/sound/word skills
+  // plus the two trace skills the stage map (trace-stage-skills.ts) merges
+  // into the pool (english-run.ts, R238 (A)).
+  const stage10Skills = [
+    'en-letters-a-d',
+    'en-sounds-a-d',
+    'en-words-a-d',
+    'en-trace-lower',
+    'en-trace-upper',
+  ] as const;
+
+  const plan = (options: {
+    seed: number;
+    stats?: Record<string, FactStat>;
+    rounds?: number;
+    earlierSkills?: readonly EnglishSkillId[];
+  }): PlannedRound[] => {
+    const planner = createItemPlanner({
+      skills: [...stage10Skills],
+      stats: options.stats ?? {},
+      seed: options.seed,
+      rounds: options.rounds,
+      earlierSkills: options.earlierSkills,
+    });
+    const rounds: PlannedRound[] = [];
+    let last: PlannedRound | null = null;
+    for (let i = 0; i < (options.rounds ?? 10); i++) {
+      last = planner.next(last);
+      rounds.push(last);
+    }
+    return rounds;
+  };
+
+  const traceRounds = (rounds: PlannedRound[]): PlannedRound[] =>
+    rounds.filter((r) => r.kind === 'trace-letter');
+
+  it('caps writing rounds at 2 per run and puts lowercase first', () => {
+    for (let seed = 0; seed < 10; seed++) {
+      const rounds = plan({ seed });
+      const traced = traceRounds(rounds);
+      expect(traced.length, `seed ${seed}`).toBeLessThanOrEqual(TRACE_ROUNDS_PER_RUN);
+      expect(traced.length, `seed ${seed}`).toBeGreaterThan(0);
+      expect(traced[0]?.skillId, `seed ${seed}`).toBe('en-trace-lower');
+    }
+  });
+
+  it('caps writing rounds across own + review pools', () => {
+    for (let seed = 0; seed < 10; seed++) {
+      const rounds = plan({
+        seed,
+        stats: {
+          'sk:en-trace-lower': stat(1),
+          'sk:en-trace-upper': stat(1),
+          'sk:en-letters-a-d': stat(1),
+        },
+        rounds: 16,
+        earlierSkills: ['en-trace-lower', 'en-trace-upper', 'en-letters-a-d'],
+      });
+      const traced = traceRounds(rounds);
+      expect(traced.length, `seed ${seed}`).toBeLessThanOrEqual(TRACE_ROUNDS_PER_RUN);
+      expect(traced.length, `seed ${seed}`).toBeGreaterThan(0);
+      expect(traced[0]?.skillId, `seed ${seed}`).toBe('en-trace-lower');
     }
   });
 });

@@ -83,8 +83,8 @@ describe('1B word bank', () => {
     }
   });
 
-  it('gives every new word a picture no other bank word uses', () => {
-    for (const word of NEW_WORDS_1B) {
+  it('gives every bank word a picture no other bank word uses (R241)', () => {
+    for (const { word } of ENGLISH_WORD_BANK) {
       const picture = byName.get(word)?.picture;
       const users = ENGLISH_WORD_BANK.filter((w) => w.picture === picture);
       expect(

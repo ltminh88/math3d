@@ -6,7 +6,7 @@ import { ENGLISH_PATTERN_SENTENCES } from '../content/patterns';
 import { SEED_UNIT_1 } from '../content/seed-unit-1';
 import { ENGLISH_TOPIC_WORDS } from '../content/topics';
 import { unitForStage } from '../content/units';
-import type { EnglishItem, EnglishPattern, EnglishSkillId } from '../english-types';
+import type { EnglishItem, EnglishPattern, EnglishSkillId, EnglishUnit } from '../english-types';
 import { SYNTHETIC_PACK } from '../fixtures/synthetic-pack';
 import { CONFUSABLE_LETTER, generateItem, poolFor } from './item-generators';
 
@@ -41,6 +41,31 @@ describe('generateItem', () => {
     expect(checked).toBeGreaterThan(0);
   });
 
+  it('letter-pick never draws a phrase (R241)', () => {
+    // A unit whose e–h pool holds two phrases next to two single words: the
+    // prompt must always be a single word, never "eat breakfast" as the E word.
+    const phraseUnit: EnglishUnit = {
+      id: 'phrase-unit',
+      stage: 2,
+      title: 'E–H',
+      skillIds: ['en-letters-e-h', 'en-sounds-e-h'],
+      words: [
+        { word: 'eat breakfast', gloss: 'ăn sáng', picture: '🍳' },
+        { word: 'egg', gloss: 'quả trứng', picture: '🥚' },
+        { word: 'ear', gloss: 'tai', picture: '👂' },
+        { word: 'go to school', gloss: 'đi học', picture: '🚶' },
+      ],
+      items: [],
+    };
+    for (let seed = 1; seed <= 30; seed++) {
+      const item = generateItem('en-sounds-e-h', 'letter-pick', 1, phraseUnit, gen(seed));
+      expect(item.kind).toBe('letter-pick');
+      if (item.kind !== 'letter-pick') continue;
+      expect(item.prompt).not.toContain(' ');
+      expect(item.answer).toBe(item.prompt[0]);
+    }
+  });
+
   it('alphabet-order picks the next letter as the answer', () => {
     for (let seed = 0; seed < 10; seed++) {
       const item = generateItem('en-alphabet-order', 'letter-pick', 1, SEED_UNIT_1, gen(seed));
@@ -49,6 +74,32 @@ describe('generateItem', () => {
       expect(item.answer).toBe(String.fromCharCode(item.prompt.charCodeAt(0) + 1));
       expect(item.choices).toContain(item.answer);
     }
+  });
+
+  it('trace-letter takes the letter from the single-letter unit title', () => {
+    const lower = generateItem('en-trace-lower', 'trace-letter', 1, unitForStage(10), gen(1));
+    expect(lower).toEqual({
+      kind: 'trace-letter',
+      skillId: 'en-trace-lower',
+      source: 'own',
+      letter: 'a',
+      case: 'lower',
+    });
+    const upper = generateItem('en-trace-upper', 'trace-letter', 1, unitForStage(10), gen(1));
+    expect(upper).toMatchObject({ kind: 'trace-letter', letter: 'A', case: 'upper' });
+  });
+
+  it('trace-letter draws a letter by rng from a review unit', () => {
+    for (let seed = 0; seed < 10; seed++) {
+      const item = generateItem('en-trace-lower', 'trace-letter', 1, unitForStage(15), gen(seed));
+      expect(item).toMatchObject({ kind: 'trace-letter', case: 'lower' });
+      if (item.kind !== 'trace-letter') continue;
+      expect(item.letter).toMatch(/^[a-z]$/);
+    }
+    const look = generateItem('en-look-trace', 'trace-letter', 1, lookUnitForStage(17), gen(2));
+    expect(look).toMatchObject({ kind: 'trace-letter', case: 'lower' });
+    if (look.kind !== 'trace-letter') return;
+    expect(look.letter).toMatch(/^[a-z]$/);
   });
 
   it('listen-pick-picture tier 1 has 3 choices, tier 3 has 4 and listenOnly', () => {
@@ -260,11 +311,12 @@ describe('generateItem', () => {
 });
 
 describe('generateItem for the four expansion kinds', () => {
-  it('throws a clear ownership error (3A/3B own the bodies)', () => {
+  it('trace-letter is written by 3A; the 3B kinds still throw a clear ownership error', () => {
     const unit = unitForStage(8);
-    expect(() => generateItem('en-trace-lower', 'trace-letter', 1, unit, gen(0))).toThrow(
-      'owned by expansion Phase 3A',
-    );
+    // 3A wrote the generator: a stage-8 unit has no single-letter title, so
+    // the letter is drawn by rng (see the trace-letter tests above).
+    const traced = generateItem('en-trace-lower', 'trace-letter', 1, unit, gen(0));
+    expect(traced.kind).toBe('trace-letter');
     expect(() =>
       generateItem('en-initial-sound-match', 'same-initial-sound', 1, unit, gen(0)),
     ).toThrow('owned by expansion Phase 3B');

@@ -14,6 +14,14 @@ export interface EnglishWidgetHooks {
   onAttempt(attempt: EnglishAttempt): { correct: boolean; reveal: boolean };
   /** The widget calls this when the item is fully solved (right answer, all pairs matched). */
   onSolved(): void;
+  /**
+   * R246 (3): the widget solved a step with a demo's help (the trace pad's
+   * demo/tap path) — the run records the round as hint-assisted, not
+   * first-try. The run's own hint button already reports through the
+   * budget; this is the pad's own channel, which the Phase 0 contracts
+   * lacked.
+   */
+  onHintUsed?: () => void;
 }
 
 export interface EnglishWidgetOptions {

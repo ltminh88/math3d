@@ -13,6 +13,8 @@
 // island run never loaded it, so the bank/slots rendered unstyled and the
 // sentence tiles stacked one per row.
 import './english-widgets.css';
+import { newKindStageSkills } from '../../english/content/new-kind-stage-skills';
+import { traceStageSkills } from '../../english/content/trace-stage-skills';
 import { createItemPlanner, type PlannedRound } from '../../english/engine/item-planner';
 import type { EnglishBook } from '../../english/english-books';
 import type {
@@ -60,12 +62,22 @@ export interface EnglishRunResult {
   readonly correctCount: number;
 }
 
+/**
+ * Stage-map skills for one stage (3A/3B, R238 (A)): the skills the 3A/3B
+ * stage-skill maps schedule at this stage. The run merges them into the
+ * planner pool — the maps have no other consumer in production code, so
+ * filling a map alone would leave its kind unreachable at its own stage.
+ */
+export function stageMapSkills(book: EnglishBook, stage: number): readonly EnglishSkillId[] {
+  return [...traceStageSkills(book.id, stage), ...newKindStageSkills(book.id, stage)];
+}
+
 /** Skills of stages before `stage`, in stage order, deduped (the review pool). */
 function earlierSkillIds(book: EnglishBook, stage: number): EnglishSkillId[] {
   const seen = new Set<EnglishSkillId>();
   const out: EnglishSkillId[] = [];
   for (let s = 1; s < stage; s++) {
-    for (const skillId of book.unitForStage(s).skillIds) {
+    for (const skillId of [...book.unitForStage(s).skillIds, ...stageMapSkills(book, s)]) {
       if (!seen.has(skillId)) {
         seen.add(skillId);
         out.push(skillId);
@@ -140,7 +152,9 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   const rounds = port.book.roundsFor(port.stage);
   const reviewApplies = port.stage > (port.legacyStages ?? 8) && unit.kind !== 'review';
   const planner = createItemPlanner({
-    skills: unit.skillIds,
+    // 3A, R238 (A): the unit's skills plus this stage's map skills — without
+    // the merge a mapped kind would never appear at its own stage.
+    skills: [...unit.skillIds, ...stageMapSkills(port.book, port.stage)],
     stats: learning.stats(),
     seed: learning.sessionNo,
     rounds,

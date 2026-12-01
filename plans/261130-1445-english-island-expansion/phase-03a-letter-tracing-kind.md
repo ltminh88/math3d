@@ -40,9 +40,16 @@
     `pointercancel` resets the current stroke only; 3 misses → auto-demo; letter spoken on done.
   - Tap alternative (Q7, WCAG 2.5.7): tap the numbered dots of each stroke in order; keyboard:
     Enter/Space steps through the same dots.
-  - Generator: lowercase before uppercase by the skill (`en-trace-lower` before `en-trace-upper`
-    unlock at box ≥ 2); `trace-stage-skills.ts` maps stage → trace skills for CEC 9–49
-    single-letter units (letter = unit letter) and Look review/phonics stages.
+  - Generator: lowercase before uppercase by the skill; `trace-stage-skills.ts`
+    maps stage → trace skills for CEC 9–49 single-letter units (letter = unit
+    letter) and Look review/phonics stages. **Reviewer decision 1/12 (R238,
+    Q2 (i)): both `en-trace-lower` and `en-trace-upper` map to the same
+    single-letter stage — no "en-trace-upper unlock at box ≥ 2" gate.** Reason:
+    no box-gating mechanism exists in the planner, and the planner's
+    weakest-first order already brings the lower-case skill first (both start
+    at box 1 with no attempts, and the lower skill precedes the upper one in
+    the pool); a hard gate would have needed a new planner mechanism for one
+    skill pair. The original "unlock at box ≥ 2" line is struck by this note.
   - Answer check uses Phase 0's `trace-letter` case (done = correct); stars count it as correct
     when finished without auto-demo.
 - Non-functional: pad ≥ 280 px on phones, ≥ 420 px on iPad; 60 fps ink on iPad Safari; files

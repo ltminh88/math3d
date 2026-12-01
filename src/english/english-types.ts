@@ -1,4 +1,4 @@
-// Shared English Island types (Phase 0): the nine item kinds, the 49 skill ids,
+// Shared English Island types (Phase 0): the nine item kinds, the 52 skill ids,
 // the word/unit/topic/pattern shapes 2A fills in, and the book-pack shape.
 // Pure logic: no DOM, no `three`. English words are never translated — they travel
 // as plain strings (`lang="en" translate="no"` at the UI layer, never through `t()`).

@@ -100,6 +100,14 @@ export function reviewRoundsFor(rounds: number): number {
   return Math.floor(rounds / 4);
 }
 
+/** R246 (5): at most 2 writing-practice rounds per run — a CEC letter stage
+ * would otherwise draw 4 of 10 rounds as tracing (a, A, a, A). */
+export const TRACE_ROUNDS_PER_RUN = 2;
+
+/** A skill whose only kind is tracing (en-trace-lower/upper, en-look-trace). */
+const isTraceSkill = (skillId: EnglishSkillId): boolean =>
+  kindsForSkill(skillId)[0] === 'trace-letter';
+
 /** 1-based round numbers that review, spread evenly through the run. */
 function reviewPositions(rounds: number, reviewRounds: number): ReadonlySet<number> {
   const positions = new Set<number>();
@@ -122,8 +130,30 @@ export function createItemPlanner(options: ItemPlannerOptions): ItemPlanner {
   const seenOf = (skillId: EnglishSkillId): number =>
     options.stats[`sk:${skillId}`]?.lastSeenSession ?? 0;
   // Weakest first; ties keep their seeded shuffle order (Array.sort is stable).
-  const weakestFirst = (pool: readonly EnglishSkillId[]): EnglishSkillId[] =>
-    shuffle(rng, pool).sort((a, b) => boxOf(a) - boxOf(b) || seenOf(a) - seenOf(b));
+  const weakestFirst = (pool: readonly EnglishSkillId[]): EnglishSkillId[] => {
+    const sorted = shuffle(rng, pool).sort((a, b) => boxOf(a) - boxOf(b) || seenOf(a) - seenOf(b));
+    // R246 (5): on a full tie (same box, same last-seen) the lowercase trace
+    // skill goes before the uppercase one — the child meets 'a' before 'A'.
+    // A pairwise tie-break cannot live in the comparator (it is not a total
+    // order: every other skill ties with both, so the sort may still leave
+    // upper first), so the pair is swapped after sorting. Only this pair is
+    // ordered; every other tie keeps its shuffle order.
+    const lowerAt = sorted.indexOf('en-trace-lower');
+    const upperAt = sorted.indexOf('en-trace-upper');
+    if (
+      lowerAt >= 0 &&
+      upperAt >= 0 &&
+      lowerAt > upperAt &&
+      boxOf('en-trace-lower') === boxOf('en-trace-upper') &&
+      seenOf('en-trace-lower') === seenOf('en-trace-upper')
+    ) {
+      const lower = sorted[lowerAt] as EnglishSkillId;
+      const upper = sorted[upperAt] as EnglishSkillId;
+      sorted[lowerAt] = upper;
+      sorted[upperAt] = lower;
+    }
+    return sorted;
+  };
   const order = weakestFirst(skills);
   // 1A spaced review: the weakest earlier skills with ≥ 1 attempt, in the
   // same weakest-first order. Empty when the run passes no earlier skills
@@ -140,6 +170,8 @@ export function createItemPlanner(options: ItemPlannerOptions): ItemPlanner {
       ? reviewPositions(options.rounds, reviewRounds)
       : new Set<number>();
   let roundIndex = 0;
+  // R246 (5): writing rounds drawn so far in this run (own + review pools).
+  let traceDrawn = 0;
   const draw = (
     pool: readonly EnglishSkillId[],
     cursor: { value: number },
@@ -148,14 +180,24 @@ export function createItemPlanner(options: ItemPlannerOptions): ItemPlanner {
     for (let tries = 0; tries < pool.length; tries++) {
       const skillId = pool[cursor.value % pool.length] as EnglishSkillId;
       cursor.value += 1;
+      // R246 (5): once the run has drawn its writing rounds, a trace skill
+      // is skipped (the try is consumed, like the no-repeat skip below).
+      if (traceDrawn >= TRACE_ROUNDS_PER_RUN && isTraceSkill(skillId)) continue;
       const kinds = kindsForSkill(skillId);
       const kind = kinds[Math.floor(rng() * kinds.length)] as EnglishItemKind;
       if (last && last.skillId === skillId && last.kind === kind) continue;
       return { skillId, kind };
     }
     // Single-skill, single-kind pool: a repeat is unavoidable.
-    const skillId = pool[cursor.value % pool.length] as EnglishSkillId;
+    let skillId = pool[cursor.value % pool.length] as EnglishSkillId;
     cursor.value += 1;
+    // R246 (5): the cap must hold even when the no-repeat skip consumed the
+    // other tries — if the fallback would return a trace skill past the cap,
+    // take a non-trace skill from the pool instead (a trace-only pool still
+    // returns trace: the cap cannot be met there).
+    if (traceDrawn >= TRACE_ROUNDS_PER_RUN && isTraceSkill(skillId)) {
+      skillId = (pool.find((s) => !isTraceSkill(s)) ?? skillId) as EnglishSkillId;
+    }
     return { skillId, kind: kindsForSkill(skillId)[0] as EnglishItemKind };
   };
   const ownCursor = { value: 0 };
@@ -165,9 +207,12 @@ export function createItemPlanner(options: ItemPlannerOptions): ItemPlanner {
       roundIndex += 1;
       if (reviewAt.has(roundIndex)) {
         const picked = draw(reviewPool, reviewCursor, last);
+        if (picked.kind === 'trace-letter') traceDrawn += 1;
         return { ...picked, source: 'review' };
       }
-      return { ...draw(order, ownCursor, last), source: 'own' };
+      const picked = draw(order, ownCursor, last);
+      if (picked.kind === 'trace-letter') traceDrawn += 1;
+      return { ...picked, source: 'own' };
     },
   };
 }

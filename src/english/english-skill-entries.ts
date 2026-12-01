@@ -1,6 +1,6 @@
 // English Island skill entries (Phase 0): the 52 `en-*` ids.
 // Catalog order: letter blocks A–D … Y–Z (letters, sounds, words per block),
-// alphabet order, the 16 topics, the 7 sentence patterns.
+// alphabet order, the 19 topics, the 7 sentence patterns.
 // English skills follow no SGK lesson, so `lessons: []` — they never enter
 // "Ôn theo bài" (skillsOfLesson only picks skills with lessons) and the
 // kntt-lesson-index orphan check exempts the family.
