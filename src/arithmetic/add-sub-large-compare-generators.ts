@@ -93,10 +93,9 @@ export const pickExtremeLarge =
     const exprs: string[] = [];
     const results: number[] = [];
     const bugCandidates: { value: number; misconception: AddSubBug }[] = [];
-    while (exprs.length < n) {
-      const [a, b] = pickPair(rng, maxSum, op, tier);
+    const tryAdd = (a: number, b: number): void => {
       const result = correctOf(a, b, op);
-      if (results.includes(result)) continue;
+      if (results.includes(result)) return;
       exprs.push(`${a} ${sign} ${b}`);
       results.push(result);
       for (const f of bugsFor(a, b, sign)) {
@@ -104,6 +103,18 @@ export const pickExtremeLarge =
         if (bugCandidates.some((c) => c.value === f.value)) continue;
         bugCandidates.push({ value: f.value, misconception: f.bug });
       }
+    };
+    // Bounded like the other sampling loops (R239): 500 tries.
+    for (let t = 0; t < 500 && exprs.length < n; t++) {
+      const [a, b] = pickPair(rng, maxSum, op, tier);
+      tryAdd(a, b);
+    }
+    // Fallback (never reached in practice — the pool has thousands of
+    // pairs): fixed pairs with distinct results, ignoring the tier ladder.
+    const min = maxSum === RANGE_10000 ? 1000 : 10000;
+    for (let i = 0; exprs.length < n && i < n; i++) {
+      if (op === 'add') tryAdd(min, min + i * min);
+      else tryAdd((i + 2) * min, min);
     }
     const askMax = rng() < 0.5;
     const want = askMax ? Math.max(...results) : Math.min(...results);

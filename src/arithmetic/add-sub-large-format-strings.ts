@@ -6,7 +6,7 @@
 // wpCompareLarge, askMaxResult/askMinResult).
 export const addSubLargeFormatStrings = {
   vi: {
-    mentalRoundCalc: 'Nhẩm nhanh: {a} {op} {b}.',
+    mentalRoundCalc: 'Tính nhẩm: {a} {op} {b}.',
     compareResults: 'So sánh: {a} {op} {b} ? {c} {op} {d}.',
     pickExtreme4: 'Bốn phép tính: {expr1}; {expr2}; {expr3}; {expr4}.',
     threeSumCalc: 'Tính: {a} {op} {b} {op} {c}.',

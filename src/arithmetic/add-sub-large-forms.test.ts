@@ -56,19 +56,25 @@ describe('LARGE_FORMS', () => {
     }
   });
 
-  it('draws calc at ≥ 1/3 and column at ≥ 1/4 (T1) over 600 seeds (R235)', () => {
-    // Binomial std at n = 600, p ≈ 1/3 is ≈ 0.02, so 1/3 − 0.05 (calc) and
-    // 1/4 (column at T1) sit 2.5σ+ below the true shares (calc 1/2 at T1,
-    // 1/3 at T2/T3; column 1/3 at T1) — a flaky-safe margin, not a loose one.
+  it('calc rows are 3/6 (T1), 3/9 (T2 4-digit), 3/8 (T2 5-digit), 3/9 (T3) (R235 + R239)', () => {
+    // Deterministic row counts, not statistics (R239): pickForm draws
+    // uniformly among eligible rows, so the share IS the row count.
+    const expectedCalc: Record<string, Record<1 | 2 | 3, [number, number]>> = {
+      'add-4digit': { 1: [3, 6], 2: [3, 9], 3: [3, 9] },
+      'sub-4digit': { 1: [3, 6], 2: [3, 9], 3: [3, 9] },
+      'add-5digit': { 1: [3, 6], 2: [3, 8], 3: [3, 9] },
+      'sub-5digit': { 1: [3, 6], 2: [3, 8], 3: [3, 9] },
+    };
     for (const skill of SKILLS) {
-      const calcKey = skill.startsWith('add') ? 'addCalc' : 'subCalc';
       for (const tier of [1, 2, 3] as const) {
-        const counts = countForms(skill, tier, 600);
-        const total = Object.values(counts).reduce((a, b) => a + b, 0);
-        expect(total).toBe(600);
-        expect((counts[calcKey] ?? 0) / total).toBeGreaterThanOrEqual(1 / 3 - 0.05);
+        const rows = LARGE_FORMS[skill]?.filter((r) => r.minTier <= tier) ?? [];
+        const calc = rows.filter((r) => r.form === 'calc').length;
+        const [num, den] = expectedCalc[skill]?.[tier] ?? [0, 1];
+        expect(calc * den).toBe(num * rows.length);
+        // Column is 2/6 at T1 for every skill (R209.2: weak children meet it).
         if (tier === 1) {
-          expect((counts.columnCalc ?? 0) / total).toBeGreaterThanOrEqual(1 / 4);
+          const column = rows.filter((r) => r.form === 'column').length;
+          expect(column * 3).toBe(rows.length);
         }
       }
     }
