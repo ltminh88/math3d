@@ -1,5 +1,5 @@
-// Large add/sub forms tests (Math plan Phase 1): the 4/5-digit skills show
-// `calc` at T1 and `column` from T2; column items stay within the skill's
+// Large add/sub forms tests (Math plan Phase 1 + R209.2): the 4/5-digit skills
+// show `calc` and `column` from T1; column items stay within the skill's
 // columns; the same pair as calc vs column fingerprints differently.
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';
@@ -19,24 +19,27 @@ const storyKey = (item: PracticeItem): string => item.story.key;
 const isColumn = (item: PracticeItem): boolean => storyKey(item) === 'columnCalc';
 
 describe('LARGE_FORMS', () => {
-  it('lists calc (T1+) and column (T2+) for the four large skills', () => {
+  it('lists calc and column (both T1+) for the four large skills', () => {
     for (const skill of SKILLS) {
       expect(LARGE_FORMS[skill]).toEqual([
         { form: 'calc', minTier: 1 },
-        { form: 'column', minTier: 2 },
+        { form: 'column', minTier: 1 },
       ]);
     }
   });
 });
 
 describe('largeFormGenerator', () => {
-  it('T1 draws calc only, 200 seeds, every skill', () => {
+  it('T1 draws both forms, 200 seeds, every skill (R209.2)', () => {
     for (const skill of SKILLS) {
       const gen = ADD_SUB_CALC_GENERATORS[skill];
       if (!gen) throw new Error(`no generator for ${skill}`);
+      let column = 0;
       for (let seed = 0; seed < 200; seed++) {
-        expect(isColumn(gen(mulberry32(seed), 1) as PracticeItem)).toBe(false);
+        if (isColumn(gen(mulberry32(seed), 1) as PracticeItem)) column++;
       }
+      expect(column).toBeGreaterThan(0);
+      expect(column).toBeLessThan(200);
     }
   });
 
@@ -60,7 +63,7 @@ describe('largeFormGenerator', () => {
       const gen = ADD_SUB_CALC_GENERATORS[skill];
       if (!gen) throw new Error(`no generator for ${skill}`);
       const maxCols = skill.endsWith('5digit') ? 5 : 4;
-      for (const tier of [2, 3] as const) {
+      for (const tier of [1, 2, 3] as const) {
         for (let seed = 0; seed < 200; seed++) {
           const item = gen(mulberry32(seed), tier) as PracticeItem;
           if (!isColumn(item)) continue;
