@@ -620,6 +620,9 @@ describe('generateItem for the three 3B kinds', () => {
         if (item.kind !== 'same-initial-sound') continue;
         expect(item.sound).toBe(letter);
         expect(item.choices).toHaveLength(6);
+        // No picture twice: the Look bank reuses pictures (a phrase shares
+        // its head word's picture), so the generator picks fresh pictures.
+        expect(new Set(item.choices.map((c) => c.picture)).size).toBe(6);
         expect(item.answers.length).toBeGreaterThanOrEqual(1);
         expect(item.answers.length).toBeLessThanOrEqual(3);
         expect(new Set(item.choices.map((c) => c.word)).size).toBe(6);
@@ -653,6 +656,9 @@ describe('generateItem for the three 3B kinds', () => {
         expect(item.kind).toBe('same-initial-sound');
         if (item.kind !== 'same-initial-sound') continue;
         expect(item.choices).toHaveLength(6);
+        // No picture twice: the Look bank reuses pictures (a phrase shares
+        // its head word's picture), so the generator picks fresh pictures.
+        expect(new Set(item.choices.map((c) => c.picture)).size).toBe(6);
         expect(item.answers.length).toBeGreaterThanOrEqual(1);
         expect(item.answers.length).toBeLessThanOrEqual(3);
         expect(new Set(item.choices.map((c) => c.word)).size).toBe(6);

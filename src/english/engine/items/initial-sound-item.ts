@@ -116,6 +116,27 @@ function lookTarget(unit: EnglishUnit, rng: Rng): SoundTarget {
   };
 }
 
+/**
+ * Pick up to `count` words with no picture used twice (and none of
+ * `usedPictures`): a picture grid must never show the same picture for two
+ * different words. Returns fewer when the pool runs out of fresh pictures.
+ */
+function pickFreshPictures(
+  rng: Rng,
+  candidates: readonly PicturedWord[],
+  count: number,
+  usedPictures: Set<string>,
+): PicturedWord[] {
+  const out: PicturedWord[] = [];
+  for (const word of shuffle(rng, candidates)) {
+    if (out.length >= count) break;
+    if (usedPictures.has(word.picture)) continue;
+    usedPictures.add(word.picture);
+    out.push(word);
+  }
+  return out;
+}
+
 export function initialSoundItem(
   skillId: EnglishSkillId,
   _tier: SkillTier,
@@ -129,14 +150,22 @@ export function initialSoundItem(
     );
   }
   const answerCount = randInt(rng, 1, Math.min(3, target.answerPool.length));
-  const answers = shuffle(rng, target.answerPool).slice(0, answerCount);
+  const usedPictures = new Set<string>();
+  const answers = pickFreshPictures(rng, target.answerPool, answerCount, usedPictures);
+  if (answers.length === 0) {
+    throw new Error(
+      `same-initial-sound: no answer word for '${target.letter}' in stage ${unit.stage}`,
+    );
+  }
   const answerWords = new Set(answers.map((w) => w.word));
-  const distractors = shuffle(
+  const distractors = pickFreshPictures(
     rng,
     target.distractorPool.filter(
       (w) => !answerWords.has(w.word) && initialSoundOf(w.word) !== target.sound,
     ),
-  ).slice(0, 6 - answers.length);
+    6 - answers.length,
+    usedPictures,
+  );
   if (distractors.length < 6 - answers.length) {
     throw new Error(
       `same-initial-sound: too few distractors for '${target.letter}' in stage ${unit.stage}`,

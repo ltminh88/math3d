@@ -51,9 +51,14 @@ const BRITISH = [
   'pyjamas',
 ];
 
-// The four expansion new-kind skills have no generator body yet (3B owns
-// them) and their stage maps are empty, so no run yields them — exempt them
-// from the generate/pool assertions until 3B lands.
+// The 3B skills stay listed: at stage 8, which lists every skill id, their
+// poolFor pool is the whole Look bank, whose pictures repeat by design (19
+// duplicates — phrases reuse their head word's picture, and a few single
+// words share an emoji), so the distinct-pictures assertion cannot pass
+// without touching the bank (2B content, out of scope for 3B). The
+// generators' own pools are a different matter: they dedupe by word and by
+// picture (see initial-sound-item.ts and the 3B generator tests), and the
+// generate assertion passes for all three skills.
 const NEW_KIND_SKILLS: readonly EnglishSkillId[] = [
   'en-look-trace',
   'en-look-initial-sound-match',

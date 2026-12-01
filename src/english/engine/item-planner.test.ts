@@ -1,13 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { FactStat } from '../../learning/learning-types';
 import { LOOK_UNITS } from '../content/look/look-units';
-import { newKindStageSkills } from '../content/new-kind-stage-skills';
+import { mappedNewKindSkills, newKindStageSkills } from '../content/new-kind-stage-skills';
 import { SEED_UNIT_1 } from '../content/seed-unit-1';
-import { traceStageSkills } from '../content/trace-stage-skills';
 import { ENGLISH_UNITS } from '../content/units';
-import { ENGLISH_SKILL_IDS } from '../english-skill-entries';
 import type { EnglishSkillId } from '../english-types';
-import { LOOK_SKILL_IDS } from '../look-skill-ids';
 import {
   createItemPlanner,
   isEnglishSkillPlannable,
@@ -72,7 +69,7 @@ describe('isEnglishSkillPlannable (R204)', () => {
     }
   });
 
-  it('the five 3B skills are not plannable while the 3B stage map is empty', () => {
+  it('the five 3B skills are plannable once 3B fills the stage map', () => {
     for (const id of [
       'en-initial-sound-match',
       'en-listen-sentence',
@@ -80,7 +77,7 @@ describe('isEnglishSkillPlannable (R204)', () => {
       'en-look-listen-sentence',
       'en-look-read-answer',
     ] as const) {
-      expect(isEnglishSkillPlannable(id)).toBe(false);
+      expect(isEnglishSkillPlannable(id)).toBe(true);
     }
   });
 
@@ -151,34 +148,52 @@ describe('createItemPlanner', () => {
     expect(() => createItemPlanner({ skills: [], stats: {}, seed: 1 })).toThrow('empty skill pool');
   });
 
-  it('never yields a 3B kind while the 3B stage map is empty (unreachable-kind guard)', () => {
-    // Premise: the 3B map starts empty (3B fills it); the trace map is filled
-    // by 3A, so trace-letter MAY be yielded — only the 3B kinds stay out.
-    // Stage 8 reviews every skill id, so without the pool filter a stage-8
-    // run would yield a stub kind about half the time and break the run.
-    expect(traceStageSkills('cec', 9)).toEqual([]);
+  it('the 3B stage map covers the letter, W/P, R and review stages', () => {
+    expect(newKindStageSkills('cec', 10)).toEqual(['en-initial-sound-match', 'en-listen-sentence']);
+    expect(newKindStageSkills('cec', 47)).toEqual(['en-initial-sound-match', 'en-listen-sentence']);
+    expect(newKindStageSkills('cec', 9)).toEqual([]);
+    expect(newKindStageSkills('look', 11)).toEqual(['en-look-listen-sentence']);
+    expect(newKindStageSkills('look', 12)).toEqual(['en-look-listen-sentence']);
+    expect(newKindStageSkills('look', 13)).toEqual(['en-look-read-answer']);
+    expect(newKindStageSkills('look', 17)).toEqual(['en-look-initial-sound-match']);
+    expect(newKindStageSkills('look', 52)).toEqual(['en-look-initial-sound-match']);
+    // The Starter stages are not mapped: stage 9 has no pattern bank of its
+    // own, stage 10's bank belongs to en-look-starter-pattern.
     expect(newKindStageSkills('look', 9)).toEqual([]);
-    const newKinds = new Set(['listen-choose-sentence', 'read-and-answer', 'same-initial-sound']);
-    for (const skills of [ENGLISH_SKILL_IDS, LOOK_SKILL_IDS]) {
-      for (let seed = 0; seed < 20; seed++) {
-        const planner = createItemPlanner({ skills, stats: {}, seed });
-        let last: PlannedRound | null = null;
-        for (let i = 0; i < 24; i++) {
-          last = planner.next(last);
-          expect(newKinds.has(last.kind), `seed ${seed} yielded ${last.kind}`).toBe(false);
-        }
-      }
-    }
+    expect(newKindStageSkills('look', 10)).toEqual([]);
+    expect(mappedNewKindSkills()).toEqual(
+      new Set([
+        'en-initial-sound-match',
+        'en-listen-sentence',
+        'en-look-initial-sound-match',
+        'en-look-listen-sentence',
+        'en-look-read-answer',
+      ]),
+    );
   });
 
-  it('throws when the pool is only unmapped new-kind skills', () => {
-    expect(() =>
-      createItemPlanner({
-        skills: ['en-initial-sound-match', 'en-look-read-answer'],
-        stats: {},
-        seed: 1,
-      }),
-    ).toThrow('empty skill pool');
+  it('yields the 3B kinds once the 3B stage map is filled', () => {
+    // A planner over exactly the five mapped skills cycles through all of
+    // them, so all three kinds appear within a few rounds, every seed.
+    const skills = [
+      'en-initial-sound-match',
+      'en-listen-sentence',
+      'en-look-initial-sound-match',
+      'en-look-listen-sentence',
+      'en-look-read-answer',
+    ] as const;
+    const kinds = new Set<string>();
+    for (let seed = 0; seed < 5; seed++) {
+      const planner = createItemPlanner({ skills: [...skills], stats: {}, seed });
+      let last: PlannedRound | null = null;
+      for (let i = 0; i < 10; i++) {
+        last = planner.next(last);
+        kinds.add(last.kind);
+      }
+    }
+    expect(kinds).toEqual(
+      new Set(['same-initial-sound', 'listen-choose-sentence', 'read-and-answer']),
+    );
   });
 });
 
