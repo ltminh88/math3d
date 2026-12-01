@@ -74,6 +74,19 @@ export interface EnglishLevelKit<S extends EnglishLevelStrings = EnglishLevelStr
 
 const TRACK_DRAW_CALLS = import.meta.env.MODE === 'test';
 
+/** R265 (4): whether the panel sits on the side — the 3D scene recedes to
+ * its left — rather than docked at the bottom. The old width-ratio check
+ * (panel < 60% of the canvas) broke when the asking panel grew to 720 px:
+ * on iPad landscape 720 < 1194 × 0.6 = 716.4 is false, so the island was
+ * squeezed into the strip above the panel. A panel that starts far enough
+ * right leaves a usable 3D strip on its left, whatever its width. */
+export function isSidePanel(
+  box: { left: number; top: number },
+  canvas: { left: number; top: number },
+): boolean {
+  return box.left > canvas.left + 200 && box.top < canvas.top + 120;
+}
+
 export function createEnglishLevelScene<S extends EnglishLevelStrings>(
   kit: EnglishLevelKit<S>,
 ): LevelModule {
@@ -112,7 +125,7 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
       const box = panel.panel.getBoundingClientRect();
       const canvas = ctx.canvas.getBoundingClientRect();
       const shown = !panel.panel.hidden;
-      const wide = shown && box.width < canvas.width * 0.6 && box.top < canvas.top + 120;
+      const wide = shown && isSidePanel(box, canvas);
       view.setArea({
         ...size,
         coverRight: wide ? canvas.right - box.left + 8 : 0,

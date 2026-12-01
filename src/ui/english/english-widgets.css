@@ -223,6 +223,8 @@
   /* R143: a bank tile never stretches to a full row on its own. */
   flex: 0 0 auto;
   min-width: 72px;
+  /* R265 (2): bank tiles were 28 px tall — below the 44 px touch target. */
+  min-height: 44px;
 }
 
 /* R146: the first-letter prompt shows the word's picture (never its text)
@@ -315,8 +317,22 @@
   min-height: 52px;
   font-size: 18px;
 }
+/* R265: the picture cells (94 px on a laptop) tower over the word cells
+   (52 px), so the rows drift apart and the link lines slant — keep the
+   picture inside a 52 px row (40 px glyph, line-height 1, so the button's
+   min-height rules). The choice-grid pictures keep their big size: their
+   rows never pair against a word column. */
 .english-panel--asking .english-pair-column .english-picture-choice {
-  font-size: clamp(48px, 8vw, 64px);
+  font-size: 40px;
+  line-height: 1;
+}
+.english-panel--asking .english-pair-column .english-picture-choice img {
+  width: auto;
+  height: 40px;
+}
+.english-panel--asking .english-bank .english-tile {
+  /* R265 (2): 48 px in the asking panel, matching the slots the tiles land in. */
+  min-height: 48px;
 }
 .english-panel--asking .english-slots {
   min-height: 52px;
@@ -327,10 +343,24 @@
 }
 .english-panel--asking .english-feedback {
   min-height: 20px;
-  font-size: 15px;
+  /* R265 nit: the feedback keeps 16 px while asking (R255 had shrunk it to 15). */
+  font-size: 16px;
 }
 .english-panel--asking .english-run__footer {
   gap: 8px;
+}
+
+/* R265 (5): short screens (phone landscape 844×390) — tighten the asking
+   run so more of the question fits in the ~258 px frame. Daily practice
+   (no asking class) is unaffected. */
+@media (max-height: 520px) {
+  .english-panel--asking .english-run {
+    gap: 6px;
+    padding: 8px;
+  }
+  .english-panel--asking .english-widget {
+    gap: 8px;
+  }
 }
 
 /* Phase 3B: "🔊 Nghe" button + parent unlock dialog. */
