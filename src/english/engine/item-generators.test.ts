@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../learning/seeded-rng';
+import { CEC_LETTER_SENTENCES } from '../content/cec-letter-sentences';
 import { LOOK_PATTERN_SENTENCES } from '../content/look/look-patterns';
+import { LOOK_READING_TEXTS } from '../content/look/look-reading-texts';
 import { LOOK_SKILL_WORDS, lookUnitForStage } from '../content/look/look-units';
 import { ENGLISH_PATTERN_SENTENCES } from '../content/patterns';
 import { SEED_UNIT_1 } from '../content/seed-unit-1';
@@ -9,6 +11,8 @@ import { unitForStage } from '../content/units';
 import type { EnglishItem, EnglishPattern, EnglishSkillId, EnglishUnit } from '../english-types';
 import { SYNTHETIC_PACK } from '../fixtures/synthetic-pack';
 import { CONFUSABLE_LETTER, generateItem, poolFor } from './item-generators';
+import { initialSoundOf, soundOfLetter } from './items/initial-sound-item';
+import { yesNoQuestion } from './items/read-answer-item';
 
 const gen = (seed: number) => mulberry32(seed);
 
@@ -311,20 +315,391 @@ describe('generateItem', () => {
 });
 
 describe('generateItem for the four expansion kinds', () => {
-  it('trace-letter is written by 3A; the 3B kinds still throw a clear ownership error', () => {
+  it('trace-letter is written by 3A; the 3B kinds generate now', () => {
     const unit = unitForStage(8);
     // 3A wrote the generator: a stage-8 unit has no single-letter title, so
     // the letter is drawn by rng (see the trace-letter tests above).
     const traced = generateItem('en-trace-lower', 'trace-letter', 1, unit, gen(0));
     expect(traced.kind).toBe('trace-letter');
-    expect(() =>
-      generateItem('en-initial-sound-match', 'same-initial-sound', 1, unit, gen(0)),
-    ).toThrow('owned by expansion Phase 3B');
-    expect(() =>
-      generateItem('en-listen-sentence', 'listen-choose-sentence', 1, unit, gen(0)),
-    ).toThrow('owned by expansion Phase 3B');
-    expect(() =>
-      generateItem('en-look-read-answer', 'read-and-answer', 1, lookUnitForStage(8), gen(0)),
-    ).toThrow('owned by expansion Phase 3B');
+    // 3B wrote the generators: a stage-8 unit has no single-letter title and
+    // no U number, so the letter / sentence / unit are drawn by rng instead.
+    const sounded = generateItem('en-initial-sound-match', 'same-initial-sound', 1, unit, gen(0));
+    expect(sounded.kind).toBe('same-initial-sound');
+    const heard = generateItem('en-listen-sentence', 'listen-choose-sentence', 1, unit, gen(0));
+    expect(heard.kind).toBe('listen-choose-sentence');
+    const read = generateItem(
+      'en-look-read-answer',
+      'read-and-answer',
+      1,
+      lookUnitForStage(8),
+      gen(0),
+    );
+    expect(read.kind).toBe('read-and-answer');
+  });
+});
+
+// The 26 CEC single-letter stages, in stage order.
+const LETTER_STAGES = [
+  10, 11, 12, 13, 16, 17, 18, 19, 22, 23, 24, 25, 28, 29, 30, 31, 34, 35, 36, 37, 40, 41, 42, 43,
+  46, 47,
+] as const;
+// Look W/P stages (one listen-sentence skill) and R stages (read-and-answer).
+const LOOK_LISTEN_STAGES = [
+  11, 12, 14, 15, 18, 19, 21, 22, 25, 26, 28, 29, 32, 33, 35, 36, 39, 40, 42, 43, 46, 47, 49, 50,
+] as const;
+const LOOK_READ_STAGES = [13, 16, 20, 23, 27, 30, 34, 37, 41, 44, 48, 51] as const;
+const LOOK_REVIEW_STAGES = [17, 24, 31, 38, 45, 52] as const;
+
+/** Words differing between two sentences of the same length (Infinity when the lengths differ). */
+const diffWords = (a: string, b: string): number => {
+  const aw = a.split(' ');
+  const bw = b.split(' ');
+  if (aw.length !== bw.length) return Number.POSITIVE_INFINITY;
+  return aw.filter((w, i) => w !== bw[i]).length;
+};
+
+describe('generateItem for the three 3B kinds', () => {
+  it('listen-choose-sentence: the CEC letter sentence, 2–3 choices, each distractor one word off', () => {
+    for (const stage of LETTER_STAGES) {
+      const unit = unitForStage(stage);
+      const sentence = (CEC_LETTER_SENTENCES[unit.title.toLowerCase()] as readonly string[]).join(
+        ' ',
+      );
+      for (let seed = 0; seed < 5; seed++) {
+        for (const tier of [1, 2, 3] as const) {
+          const item = generateItem(
+            'en-listen-sentence',
+            'listen-choose-sentence',
+            tier,
+            unit,
+            gen(seed * 10 + tier),
+          );
+          expect(item.kind).toBe('listen-choose-sentence');
+          if (item.kind !== 'listen-choose-sentence') continue;
+          expect(item.sentence).toBe(sentence);
+          expect(item.sentence.split(' ').length).toBeLessThanOrEqual(6);
+          expect(item.choices).toContain(item.sentence);
+          expect(item.choices.length).toBeGreaterThanOrEqual(2);
+          expect(item.choices.length).toBeLessThanOrEqual(3);
+          expect(new Set(item.choices).size).toBe(item.choices.length);
+          for (const choice of item.choices) {
+            if (choice === item.sentence) continue;
+            expect(diffWords(choice, item.sentence)).toBe(1);
+          }
+        }
+      }
+    }
+  });
+
+  it('listen-choose-sentence: both forms appear across seeds (CEC letter + U10)', () => {
+    const forms = new Set<string>();
+    const classify = (sentence: string, choice: string): string =>
+      choice.split(' ').findIndex((w, i) => w !== sentence.split(' ')[i]) ===
+      sentence.split(' ').length - 1
+        ? 'noun'
+        : 'verb-colour';
+    for (const stage of LETTER_STAGES) {
+      for (let seed = 0; seed < 10; seed++) {
+        const item = generateItem(
+          'en-listen-sentence',
+          'listen-choose-sentence',
+          2,
+          unitForStage(stage),
+          gen(seed),
+        );
+        if (item.kind !== 'listen-choose-sentence') continue;
+        for (const choice of item.choices) {
+          if (choice !== item.sentence) forms.add(classify(item.sentence, choice));
+        }
+      }
+    }
+    for (let seed = 0; seed < 40; seed++) {
+      const item = generateItem(
+        'en-look-listen-sentence',
+        'listen-choose-sentence',
+        2,
+        lookUnitForStage(42),
+        gen(seed),
+      );
+      if (item.kind !== 'listen-choose-sentence') continue;
+      for (const choice of item.choices) {
+        if (choice !== item.sentence) forms.add(classify(item.sentence, choice));
+      }
+    }
+    expect(forms).toEqual(new Set(['noun', 'verb-colour']));
+  });
+
+  it('listen-choose-sentence: every Look W/P stage generates, 2–3 choices, one word off', () => {
+    for (const stage of LOOK_LISTEN_STAGES) {
+      const unit = lookUnitForStage(stage);
+      for (let seed = 0; seed < 10; seed++) {
+        for (const tier of [1, 2, 3] as const) {
+          const item = generateItem(
+            'en-look-listen-sentence',
+            'listen-choose-sentence',
+            tier,
+            unit,
+            gen(seed * 10 + tier),
+          );
+          expect(item.kind).toBe('listen-choose-sentence');
+          if (item.kind !== 'listen-choose-sentence') continue;
+          expect(item.sentence.split(' ').length).toBeLessThanOrEqual(6);
+          expect(item.choices).toContain(item.sentence);
+          expect(item.choices.length).toBeGreaterThanOrEqual(2);
+          expect(item.choices.length).toBeLessThanOrEqual(3);
+          expect(new Set(item.choices).size).toBe(item.choices.length);
+          for (const choice of item.choices) {
+            if (choice === item.sentence) continue;
+            expect(diffWords(choice, item.sentence)).toBe(1);
+          }
+        }
+      }
+    }
+  });
+
+  it('listen-choose-sentence: U12 "Từ mới" has one usable sentence, so it stays at 2 choices', () => {
+    // The four "Let's …" sentences cannot build a one-word distractor (each
+    // verb takes exactly one object), and "We're in the park" has no other
+    // "in the" place — only "We're at the beach" (→ "We're at the park") works.
+    for (let seed = 0; seed < 20; seed++) {
+      for (const tier of [1, 2, 3] as const) {
+        const item = generateItem(
+          'en-look-listen-sentence',
+          'listen-choose-sentence',
+          tier,
+          lookUnitForStage(49),
+          gen(seed),
+        );
+        expect(item.kind).toBe('listen-choose-sentence');
+        if (item.kind !== 'listen-choose-sentence') continue;
+        expect(item.sentence).toBe("We're at the beach");
+        expect([...item.choices].sort()).toEqual(["We're at the beach", "We're at the park"]);
+      }
+    }
+  });
+
+  it('read-and-answer: one text, one of its two questions, choices shuffled', () => {
+    for (const [index, stage] of LOOK_READ_STAGES.entries()) {
+      const unit = lookUnitForStage(stage);
+      const text = LOOK_READING_TEXTS[index] as (typeof LOOK_READING_TEXTS)[number];
+      for (let seed = 0; seed < 20; seed++) {
+        const item = generateItem('en-look-read-answer', 'read-and-answer', 1, unit, gen(seed));
+        expect(item.kind).toBe('read-and-answer');
+        if (item.kind !== 'read-and-answer') continue;
+        expect(item.text).toEqual(text.lines);
+        const wh = text.questions.find((q) => q.prompt === item.question);
+        if (wh) {
+          expect([...item.choices].sort()).toEqual([...wh.choices].sort());
+          expect(item.answer).toBe(wh.answer);
+        } else {
+          // Yes/no form: choices are Yes/No, and the question derives from
+          // one of the text's own questions (see the derivation test below).
+          expect([...item.choices].sort()).toEqual(['No', 'Yes']);
+          expect(['Yes', 'No']).toContain(item.answer);
+          const derived = text.questions.flatMap((q) =>
+            q.choices.map((word) => yesNoQuestion(q.prompt, word)),
+          );
+          expect(derived).toContain(item.question);
+        }
+      }
+    }
+  });
+
+  it('read-and-answer: both forms appear across seeds', () => {
+    const forms = new Set<string>();
+    for (let seed = 0; seed < 40; seed++) {
+      const item = generateItem(
+        'en-look-read-answer',
+        'read-and-answer',
+        1,
+        lookUnitForStage(13),
+        gen(seed),
+      );
+      if (item.kind !== 'read-and-answer') continue;
+      forms.add([...item.choices].sort().join('/') === 'No/Yes' ? 'yes-no' : 'wh');
+    }
+    expect(forms).toEqual(new Set(['wh', 'yes-no']));
+  });
+
+  it('yesNoQuestion derives a grammatical yes/no question for every reading question', () => {
+    // [prompt, answer, yes-question, no-question from the first wrong choice]
+    const expected: [string, string, string, string][] = [
+      ['What color is the bag?', 'red', 'Is the bag red?', 'Is the bag blue?'],
+      ['What is in the bag?', 'book', 'Is the book in the bag?', 'Is the pen in the bag?'],
+      ['What is big and red?', 'ball', 'Is the ball big and red?', 'Is the doll big and red?'],
+      ['What do I like?', 'ball', 'Do I like the ball?', 'Do I like the car?'],
+      ['Who is a teacher?', 'he', 'Is he a teacher?', 'Is she a teacher?'],
+      ['Who is a doctor?', 'she', 'Is she a doctor?', 'Is he a doctor?'],
+      ['Who has a big bag?', 'mom', 'Does mom have a big bag?', 'Does dad have a big bag?'],
+      ['What is big?', 'bag', 'Is the bag big?', 'Is the book big?'],
+      ['How many hands do I have?', 'two', 'Do I have two hands?', 'Do I have three hands?'],
+      ['What are big?', 'hands', 'Are the hands big?', 'Is the nose big?'],
+      [
+        'Where is the table?',
+        'kitchen',
+        'Is the table in the kitchen?',
+        'Is the table in the bedroom?',
+      ],
+      [
+        'What is in the kitchen?',
+        'table',
+        'Is the table in the kitchen?',
+        'Is the garden in the kitchen?',
+      ],
+      ['What is big?', 'park', 'Is the park big?', 'Is the school big?'],
+      [
+        'What is near the park?',
+        'school',
+        'Is the school near the park?',
+        'Is the shop near the park?',
+      ],
+      ['What can the cow do?', 'run', 'Can the cow run?', 'Can the cow swim?'],
+      ['What do I like?', 'cow', 'Do I like the cow?', 'Do I like the pig?'],
+      ['What color is the dress?', 'blue', 'Is the dress blue?', 'Is the dress red?'],
+      ['What do I like?', 'dress', 'Do I like the dress?', 'Do I like the shirt?'],
+      ['What is white?', 'milk', 'Is the milk white?', 'Are the apples white?'],
+      ['What is good?', 'bread', 'Is the bread good?', 'Is the fish good?'],
+      ['What is blue?', 'sea', 'Is the sea blue?', 'Is the sand blue?'],
+      ['What do I like?', 'sea', 'Do I like the sea?', 'Do I like the sand?'],
+      ['What do I play?', 'soccer', 'Do I play soccer?', 'Do I play basketball?'],
+      ['What do I like?', 'soccer', 'Do I like soccer?', 'Do I like basketball?'],
+    ];
+    const all = LOOK_READING_TEXTS.flatMap((t) => t.questions);
+    expect(all).toHaveLength(24);
+    expect(expected).toHaveLength(24);
+    const seen = new Set<string>();
+    for (const [prompt, answer, yes, no] of expected) {
+      const question = all.find((q) => q.prompt === prompt && q.answer === answer);
+      expect(question, `${prompt} / ${answer}`).toBeDefined();
+      if (!question) continue;
+      seen.add(`${prompt}|${answer}`);
+      expect(yesNoQuestion(prompt, answer)).toBe(yes);
+      const firstWrong = question.choices.find((c) => c !== answer);
+      expect(firstWrong).toBeDefined();
+      expect(yesNoQuestion(prompt, firstWrong as string)).toBe(no);
+      // Every usable word of every question derives a question about that word.
+      const usableWrong =
+        prompt.startsWith('Who is a ') && question
+          ? question.choices.filter((c) => c === 'he' || c === 'she')
+          : question.choices.filter((c) => c !== answer);
+      for (const word of [answer, ...usableWrong]) {
+        const derived = yesNoQuestion(prompt, word);
+        expect(derived.endsWith('?')).toBe(true);
+        expect(derived).toContain(word);
+      }
+    }
+    expect(seen.size).toBe(24);
+    expect(() => yesNoQuestion('Why is the sky blue?', 'blue')).toThrow('no yes/no pattern');
+  });
+
+  it('same-initial-sound: the sound rule keeps c/k, s/circle and ch apart', () => {
+    expect(initialSoundOf('cat')).toBe('k');
+    expect(initialSoundOf('kite')).toBe('k');
+    expect(initialSoundOf('circle')).toBe('s');
+    expect(initialSoundOf('sun')).toBe('s');
+    expect(initialSoundOf('chair')).toBe('ch');
+    expect(initialSoundOf('cheese')).toBe('ch');
+    expect(soundOfLetter('c')).toBe('k');
+    expect(soundOfLetter('k')).toBe('k');
+    expect(soundOfLetter('s')).toBe('s');
+  });
+
+  it('same-initial-sound: CEC letter stages — 6 pictures, 1–3 answers sharing the letter, distractors a different sound', () => {
+    for (const stage of LETTER_STAGES) {
+      const unit = unitForStage(stage);
+      const letter = unit.title.toLowerCase();
+      for (let seed = 0; seed < 10; seed++) {
+        const item = generateItem(
+          'en-initial-sound-match',
+          'same-initial-sound',
+          1,
+          unit,
+          gen(seed),
+        );
+        expect(item.kind).toBe('same-initial-sound');
+        if (item.kind !== 'same-initial-sound') continue;
+        expect(item.sound).toBe(letter);
+        expect(item.choices).toHaveLength(6);
+        expect(item.answers.length).toBeGreaterThanOrEqual(1);
+        expect(item.answers.length).toBeLessThanOrEqual(3);
+        expect(new Set(item.choices.map((c) => c.word)).size).toBe(6);
+        const targetSound = soundOfLetter(letter);
+        for (const word of item.answers) {
+          expect(word[0]).toBe(letter);
+          expect(initialSoundOf(word)).toBe(targetSound);
+          expect(item.choices.map((c) => c.word)).toContain(word);
+        }
+        for (const choice of item.choices) {
+          expect(choice.word).not.toContain(' ');
+          expect(choice.picture).toBeTruthy();
+          if (item.answers.includes(choice.word)) continue;
+          expect(initialSoundOf(choice.word)).not.toBe(targetSound);
+        }
+      }
+    }
+  });
+
+  it('same-initial-sound: Look review stages — 6 pictures, 1–3 answers, distractors a different sound', () => {
+    for (const stage of LOOK_REVIEW_STAGES) {
+      const unit = lookUnitForStage(stage);
+      for (let seed = 0; seed < 20; seed++) {
+        const item = generateItem(
+          'en-look-initial-sound-match',
+          'same-initial-sound',
+          1,
+          unit,
+          gen(seed),
+        );
+        expect(item.kind).toBe('same-initial-sound');
+        if (item.kind !== 'same-initial-sound') continue;
+        expect(item.choices).toHaveLength(6);
+        expect(item.answers.length).toBeGreaterThanOrEqual(1);
+        expect(item.answers.length).toBeLessThanOrEqual(3);
+        expect(new Set(item.choices.map((c) => c.word)).size).toBe(6);
+        const targetSound = soundOfLetter(item.sound);
+        for (const word of item.answers) {
+          expect(word[0]).toBe(item.sound);
+          expect(initialSoundOf(word)).toBe(targetSound);
+          expect(item.choices.map((c) => c.word)).toContain(word);
+        }
+        for (const choice of item.choices) {
+          expect(choice.word).not.toContain(' ');
+          expect(choice.picture).toBeTruthy();
+          if (item.answers.includes(choice.word)) continue;
+          expect(initialSoundOf(choice.word)).not.toBe(targetSound);
+        }
+      }
+    }
+  });
+
+  it('same-initial-sound: a "c" target never draws a "k" distractor, an "s" target never draws "circle"', () => {
+    for (let seed = 0; seed < 100; seed++) {
+      const cItem = generateItem(
+        'en-initial-sound-match',
+        'same-initial-sound',
+        1,
+        unitForStage(12),
+        gen(seed),
+      );
+      if (cItem.kind !== 'same-initial-sound') continue;
+      for (const choice of cItem.choices) {
+        if (cItem.answers.includes(choice.word)) continue;
+        expect(initialSoundOf(choice.word)).not.toBe('k');
+      }
+      const sItem = generateItem(
+        'en-initial-sound-match',
+        'same-initial-sound',
+        1,
+        unitForStage(36),
+        gen(seed),
+      );
+      if (sItem.kind !== 'same-initial-sound') continue;
+      for (const choice of sItem.choices) {
+        if (sItem.answers.includes(choice.word)) continue;
+        expect(initialSoundOf(choice.word)).not.toBe('s');
+        expect(choice.word).not.toBe('circle');
+      }
+      expect(sItem.answers).not.toContain('circle');
+    }
   });
 });
