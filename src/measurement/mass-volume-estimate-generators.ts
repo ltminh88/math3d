@@ -70,7 +70,10 @@ export const estimateForm = (rng: Rng, skillId: string, tier: SkillTier): GeoIte
     ? scene({ kind: 'thermometers', minorStep: 1, readings: [] }, 32)
     : obj.unit === 'kg' || obj.unit === 'g'
       ? scene({ kind: 'balance', item: obj.item, count: 1, weights: [] }, 32)
-      : scene({ kind: 'jug', capacity: 100, marks: 10, level: 0 }, 32);
+      : // A litre estimate gets a litre-scale jug (R251): a 100 ml jug under a
+        // 5–10 l bucket is the wrong instrument. Capacity stays ≤ 1 000 so the
+        // workshop number cap (M7) still holds.
+        scene({ kind: 'jug', capacity: obj.unit === 'l' ? 1000 : 100, marks: 10, level: 0 }, 32);
   return geoItem(
     skillId,
     tier,

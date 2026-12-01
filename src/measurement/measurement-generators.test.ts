@@ -98,6 +98,9 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
   convertGToKg: (i) => expect(last(i)).toBe(1),
   convertLToMl: (i) => expect(last(i)).toBe(1000),
   convertMlToL: (i) => expect(last(i)).toBe(1),
+  // Split form (R251): the answer is the rest of the 1 000 boundary.
+  convertKgSplit: (i) => expect(last(i)).toBe(1000 - p(i, 'a')),
+  convertLSplit: (i) => expect(last(i)).toBe(1000 - p(i, 'a')),
   gramCompareMixed: (i) => {
     expect(correctKey(i)?.key).toBe(p(i, 'n') === 1000 ? 'signEq' : 'signGt');
   },
@@ -343,6 +346,7 @@ describe('measurement generators', () => {
       'meas-gram': [
         'convertKgToG',
         'convertGToKg',
+        'convertKgSplit',
         'gramCompareMixed',
         'gramCompareMixedFlip',
         'estimateKg',
@@ -351,6 +355,7 @@ describe('measurement generators', () => {
       'meas-gram-calc': [
         'convertKgToG',
         'convertGToKg',
+        'convertKgSplit',
         'gramCompareMixed',
         'gramCompareMixedFlip',
         'gramUnitExpr',
@@ -361,6 +366,7 @@ describe('measurement generators', () => {
       'meas-ml': [
         'convertLToMl',
         'convertMlToL',
+        'convertLSplit',
         'mlCompareMixed',
         'mlCompareMixedFlip',
         'estimateL',
@@ -369,6 +375,7 @@ describe('measurement generators', () => {
       'meas-ml-calc': [
         'convertLToMl',
         'convertMlToL',
+        'convertLSplit',
         'mlCompareMixed',
         'mlCompareMixedFlip',
         'mlUnitExpr',
@@ -396,6 +403,40 @@ describe('measurement generators', () => {
       expect(new Set(firstPrints).size).toBe(firstPrints.length);
       for (const k of keys) expect(printsByKey.get(k)?.size ?? 0).toBeGreaterThan(1);
     }
+  });
+
+  it('estimate objects carry reviewer-approved realistic ranges (R251)', () => {
+    // R251: a child who picks the real-life right answer must be marked
+    // right. This pins every object + range, so a future range change fails
+    // loudly and needs a fresh review — do not "fix" it by editing the
+    // expectation. Rice is the pouch (4–6 kg), not the 25–50 kg bag; a small
+    // water bottle (350–500 ml), a cup (~200 ml) and an orange (150–250 g)
+    // cannot be ≤ 100 objects, so the small ones are genuinely small.
+    const approved = (list: readonly EstimateObject[]) =>
+      list.map((o) => [o.item, o.unit, o.lo, o.hi, o.step]);
+    expect(approved(ESTIMATE_MASS)).toEqual([
+      ['i:ricePouch', 'kg', 4, 6, 1],
+      ['i:watermelon', 'kg', 2, 5, 1],
+      ['i:schoolbag', 'kg', 3, 5, 1],
+      ['i:puppy', 'kg', 3, 8, 1],
+      ['i:lemon', 'g', 50, 80, 10],
+      ['i:egg', 'g', 40, 60, 10],
+      ['i:candyBag', 'g', 50, 100, 10],
+    ]);
+    expect(approved(ESTIMATE_VOLUME)).toEqual([
+      ['i:yogurtCup', 'ml', 100, 100, 10],
+      ['i:spoon', 'ml', 10, 20, 10],
+      ['i:eyeDrops', 'ml', 10, 10, 10],
+      ['i:bigBottle', 'l', 1, 2, 1],
+      ['i:bucket', 'l', 5, 10, 1],
+      ['i:pot', 'l', 3, 5, 1],
+    ]);
+    expect(approved(ESTIMATE_TEMP)).toEqual([
+      ['i:boilingWater', 'degC', 100, 100, 10],
+      ['i:hotNoon', 'degC', 30, 30, 10],
+      ['i:coolMorning', 'degC', 20, 20, 10],
+      ['i:warmBath', 'degC', 40, 40, 10],
+    ]);
   });
 
   it('refuses skills it has no generator for', () => {

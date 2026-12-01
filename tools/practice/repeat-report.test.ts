@@ -307,7 +307,9 @@ describe('repeat meter guard', () => {
     expect(pct(5, false)).toBeCloseTo(0.417, 3);
     for (const n of [14, 17, 32, 47, 56, 69, 78]) expect(pct(n, true)).toBe(0);
     const over2 = [4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 32, 41, 44, 47, 52, 56, 68, 69, 78];
-    expect(over2.filter((n) => pct(n, false) > 0.02)).toHaveLength(20);
+    // R251: B32 drops out (0.000 with forms off) — the convert split form
+    // (+3 prompts per direction) grew the ml pool past the repeat bar.
+    expect(over2.filter((n) => pct(n, false) > 0.02)).toHaveLength(19);
     // With forms + box advance, only the three non-table lessons stay above 2%.
     expect(over2.filter((n) => pct(n, true) > 0.02)).toHaveLength(3);
     expect(pct(8, true)).toBe(0);

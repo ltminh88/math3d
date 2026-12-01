@@ -16,10 +16,41 @@ import { MASS_NOUNS } from './measurement-distractors';
 const emptyBalance = (item: string) => scene({ kind: 'balance', item, count: 1, weights: [] }, 32);
 const emptyJug = () => scene({ kind: 'jug', capacity: 100, marks: 10, level: 0 }, 32);
 
+/** Things light enough to weigh 3–70 g (R251): an orange is 150–250 g, so
+ * "quả cam nặng 3 g" is wrong in real life. `i:candy` / `i:pencil` reuse the
+ * shared item keys; `i:grape` is defined in mass-volume-format-strings. */
+const LIGHT_NOUNS = ['i:candy', 'i:pencil', 'i:grape'] as const;
+
+/** The split parts of 1 kg / 1 l (R251): 250 / 500 / 750, so the split form
+ * is three prompts, not one. */
+const SPLIT_PARTS = [250, 500, 750] as const;
+
 /** `1 kg = ? g` or `1000 g = ? kg` (and the l/ml pair): one rng draw picks
- * the direction, so each skill has exactly two convert prompts. */
+ * the direction, so each skill has exactly two convert prompts — plus the
+ * split variant (`1 kg = 500 g + ? g`), drawn a third of the time. */
 export const convertForm = (rng: Rng, skillId: string, tier: SkillTier): GeoItem => {
   const gram = skillId.startsWith('meas-gram');
+  const split = rng() < 1 / 3;
+  if (split) {
+    const a = pick(rng, SPLIT_PARTS);
+    return gram
+      ? geoItem(
+          skillId,
+          tier,
+          ref('convertKgSplit', { a }),
+          [numberStep(ref('askConvert'), 1000 - a)],
+          emptyBalance(pick(rng, MASS_NOUNS)),
+          'g',
+        )
+      : geoItem(
+          skillId,
+          tier,
+          ref('convertLSplit', { a }),
+          [numberStep(ref('askConvert'), 1000 - a)],
+          emptyJug(),
+          'ml',
+        );
+  }
   const down = rng() < 0.5;
   if (gram) {
     const item = pick(rng, MASS_NOUNS);
@@ -151,7 +182,7 @@ export const pickWeightsForm = (rng: Rng, skillId: string, tier: SkillTier): Geo
       ...(w === w1 || w === w2 ? {} : { misconception: 'wrong-step' as Misconception }),
     })),
   );
-  const item = pick(rng, MASS_NOUNS);
+  const item = pick(rng, LIGHT_NOUNS);
   return geoItem(
     skillId,
     tier,

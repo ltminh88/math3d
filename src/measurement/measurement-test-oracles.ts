@@ -20,6 +20,8 @@ export const UNIT: Record<string, Unit | null> = {
   convertGToKg: 'kg',
   convertLToMl: 'ml',
   convertMlToL: 'l',
+  convertKgSplit: 'g',
+  convertLSplit: 'ml',
   gramCompareMixed: null,
   gramCompareMixedFlip: null,
   mlCompareMixed: null,

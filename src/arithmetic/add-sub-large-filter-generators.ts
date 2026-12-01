@@ -13,6 +13,31 @@ type LargeOp = 'add' | 'sub';
 const correctOf = (a: number, b: number, op: LargeOp): number => (op === 'add' ? a + b : a - b);
 
 /**
+ * Deterministic fallback pairs with results spaced far apart (R251): used
+ * only when 20 resamples still leave r3 − r2 < 2 — in practice never, the
+ * reviewer's 5000-seed probe found none. Results are 1200 / 1500 / 1900 /
+ * 2400 (×10 for the 5-digit range), all < maxSum, all distinct.
+ */
+const spacedExprs = (op: LargeOp, maxSum: number): { a: number; b: number; result: number }[] => {
+  const u = maxSum === RANGE_10000 ? 1 : 10;
+  const pairs: [number, number][] =
+    op === 'add'
+      ? [
+          [1100 * u, 100 * u],
+          [1300 * u, 200 * u],
+          [1600 * u, 300 * u],
+          [2000 * u, 400 * u],
+        ]
+      : [
+          [1500 * u, 300 * u],
+          [1800 * u, 300 * u],
+          [2200 * u, 300 * u],
+          [2700 * u, 300 * u],
+        ];
+  return pairs.map(([a, b]) => ({ a, b, result: correctOf(a, b, op) }));
+};
+
+/**
  * Filter by threshold (T3): four expressions, select all with result > X (or
  * < X); a multi step. X is an integer STRICTLY between the 2nd and 3rd
  * smallest results — the roundest such number (try the unit, then each tenth,
@@ -51,16 +76,20 @@ export const filterThresholdLarge =
       return exprs;
     };
     // Resample the pairs until the middle gap fits a strict threshold
-    // (r3 − r2 < 2 leaves no integer strictly between r2 and r3). No
-    // fallback to a colliding threshold (R245): a narrow gap is so rare
-    // the reviewer's 5000-seed probe found none, so this exits on the
-    // first draw in practice.
+    // (r3 − r2 < 2 leaves no integer strictly between r2 and r3). The loop
+    // is BOUNDED (R251): 20 resamples, then a deterministic fallback with
+    // results spaced far apart — never a colliding threshold (R245).
     let exprs = drawExprs();
-    for (;;) {
+    let gapOk = false;
+    for (let attempt = 0; attempt < 20 && !gapOk; attempt++) {
       const gap = exprs.map((e) => e.result).sort((x, y) => x - y);
-      if ((gap[2] as number) - (gap[1] as number) >= 2) break;
+      if ((gap[2] as number) - (gap[1] as number) >= 2) {
+        gapOk = true;
+        break;
+      }
       exprs = drawExprs();
     }
+    if (!gapOk) exprs = spacedExprs(op, maxSum);
     const sorted = exprs.map((e) => e.result).sort((x, y) => x - y);
     const r2 = sorted[1] as number;
     const r3 = sorted[2] as number;

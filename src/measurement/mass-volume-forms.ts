@@ -6,7 +6,10 @@
 // `meas-gram-calc`) and `estimate` (the reasonable measure, T1+). The picker
 // is the frozen `pickForm` (Phase 1): one rng draw per call, uniform among
 // eligible rows, so a form's weight IS its row count — legacy ×3 at T1 so the
-// core reading still dominates (≥ 1/2 at every tier).
+// core reading still dominates the first tier (3/5). At higher tiers the new
+// forms share the draw, so legacy is NOT ≥ 1/2 everywhere (R251): T2
+// meas-gram / meas-ml 3/6, `-calc` 3/7; T3 meas-gram / meas-ml 3/6,
+// meas-gram-calc 3/8, meas-ml-calc 3/7.
 
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
