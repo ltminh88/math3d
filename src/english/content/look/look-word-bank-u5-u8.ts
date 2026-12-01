@@ -2,7 +2,7 @@
 // reading-extra words per unit, with Vietnamese glosses and pictures.
 // Unit 8 adds the action verbs the farm pattern drills (can/can't).
 import type { EnglishWord } from '../../english-types';
-import { SVG_TABLE } from './look-svg-pictures';
+import { SVG_FACE, SVG_TABLE, SVG_THUMB } from './look-svg-pictures';
 
 /** Unit 5 — body (8 core + 4 reading, + 3 in 2B). */
 export const LOOK_U5_WORDS: readonly EnglishWord[] = [
@@ -19,9 +19,11 @@ export const LOOK_U5_WORDS: readonly EnglishWord[] = [
   { word: 'tooth', gloss: 'răng', picture: '🦷' },
   { word: 'finger', gloss: 'ngón tay', picture: '👆' },
   // 2B: knee would reuse leg's picture, so the unit adds face/tongue/thumb.
-  { word: 'face', gloss: 'khuôn mặt', picture: '😊' },
+  // face and thumb are self-drawn SVGs: the 😊/👍 emojis already picture the
+  // Starter words happy/good.
+  { word: 'face', gloss: 'khuôn mặt', picture: SVG_FACE },
   { word: 'tongue', gloss: 'lưỡi', picture: '👅' },
-  { word: 'thumb', gloss: 'ngón tay cái', picture: '👍' },
+  { word: 'thumb', gloss: 'ngón tay cái', picture: SVG_THUMB },
 ];
 
 /** Unit 6 — home rooms and furniture (8 core + 3 reading, + 4 in 2B). */

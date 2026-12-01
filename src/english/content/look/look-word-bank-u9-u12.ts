@@ -63,7 +63,7 @@ export const LOOK_U11_WORDS: readonly EnglishWord[] = [
   { word: 'ice cream', gloss: 'kem', picture: '🍦' },
   // 2B: more of the beach.
   { word: 'sun hat', gloss: 'mũ nắng', picture: '👒' },
-  { word: 'swimsuit', gloss: 'đồ bơi', picture: '👙' },
+  { word: 'swimsuit', gloss: 'đồ bơi', picture: '🩱' },
   { word: 'bucket', gloss: 'cái xô', picture: '🪣' },
   { word: 'sandcastle', gloss: 'lâu đài cát', picture: '🏰' },
   { word: 'island', gloss: 'hòn đảo', picture: '🏝️' },

@@ -2,7 +2,14 @@
 // reading-extra words per unit, with Vietnamese glosses and pictures.
 // American spelling (eraser, mom). Every word has a picture.
 import type { EnglishWord } from '../../english-types';
-import { SVG_DESK, SVG_ERASER, SVG_PENCIL_CASE, SVG_SHARPENER } from './look-svg-pictures';
+import {
+  SVG_BOARD,
+  SVG_DESK,
+  SVG_ERASER,
+  SVG_NURSE_CAP,
+  SVG_PENCIL_CASE,
+  SVG_SHARPENER,
+} from './look-svg-pictures';
 
 /** Unit 1 — school things (8 core + 4 reading, + 4 in 2B). */
 export const LOOK_U1_WORDS: readonly EnglishWord[] = [
@@ -20,9 +27,9 @@ export const LOOK_U1_WORDS: readonly EnglishWord[] = [
   { word: 'lunchbox', gloss: 'hộp cơm trưa', picture: '🍱' },
   // 2B: more school things (pencil case + sharpener are self-drawn SVGs).
   { word: 'pencil case', gloss: 'hộp bút', picture: SVG_PENCIL_CASE },
-  { word: 'sharpener', gloss: 'gọt bút chì', picture: SVG_SHARPENER },
+  { word: 'sharpener', gloss: 'cái gọt bút chì', picture: SVG_SHARPENER },
   { word: 'paper', gloss: 'giấy', picture: '📄' },
-  { word: 'board', gloss: 'bảng', picture: '📋' },
+  { word: 'board', gloss: 'bảng', picture: SVG_BOARD },
 ];
 
 /** Unit 2 — toys (8 core + 3 reading, + 5 in 2B). */
@@ -59,13 +66,14 @@ export const LOOK_U3_WORDS: readonly EnglishWord[] = [
   { word: 'student', gloss: 'học sinh', picture: '🧑‍🎓' },
   { word: 'pilot', gloss: 'phi công', picture: '👨‍✈️' },
   { word: 'artist', gloss: 'họa sĩ', picture: '👩‍🎨' },
-  // 2B: people (nurse differs from doctor by the 👩‍⚕️/🧑‍⚕️ picture).
+  // 2B: people (the nurse wears a self-drawn cap, so a child can tell her
+  // from the doctor at a glance in listen-pick-picture).
   { word: 'boy', gloss: 'bé trai', picture: '👦' },
   { word: 'girl', gloss: 'bé gái', picture: '👧' },
   { word: 'man', gloss: 'đàn ông', picture: '👨' },
   { word: 'woman', gloss: 'phụ nữ', picture: '👩' },
   { word: 'child', gloss: 'đứa trẻ', picture: '🧒' },
-  { word: 'nurse', gloss: 'y tá', picture: '👩‍⚕️' },
+  { word: 'nurse', gloss: 'y tá', picture: SVG_NURSE_CAP },
   { word: 'worker', gloss: 'công nhân', picture: '👷' },
 ];
 
