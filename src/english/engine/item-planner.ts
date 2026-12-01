@@ -50,9 +50,12 @@ export function kindsForSkill(skillId: EnglishSkillId): readonly EnglishItemKind
     return ['listen-pick-picture', 'match-pairs'];
   }
   // Look 1 (Phase 4): pattern skills order/fill their own sentences; phonics
-  // skills pick letters; every other Look skill is a word skill.
+  // skills pick letters; every other Look skill is a word skill. 2B adds the
+  // question-form pattern skills (`-pattern-questions`); the Starter pattern
+  // skill ends with `-pattern`, so the rule below already covers it.
   if (skillId.startsWith('en-look-')) {
-    if (skillId.endsWith('-pattern')) return ['order-words', 'fill-pattern'];
+    if (skillId.endsWith('-pattern') || skillId.endsWith('-pattern-questions'))
+      return ['order-words', 'fill-pattern'];
     if (skillId.startsWith('en-look-phonics-')) return ['letter-pick'];
     return ['listen-pick-picture', 'match-pairs'];
   }

@@ -8,11 +8,34 @@ import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../../learning/seeded-rng';
 import { generateItem, poolFor } from '../../engine/item-generators';
 import { kindsForSkill } from '../../engine/item-planner';
-import type { EnglishSkillId, EnglishUnit } from '../../english-types';
+import type { EnglishSkillId, EnglishUnit, EnglishWord } from '../../english-types';
 import { LOOK_SKILL_IDS } from '../../look-skill-ids';
-import { LOOK_PATTERN_SENTENCE_LIST, LOOK_PATTERN_SENTENCES, lookBlankWord } from './look-patterns';
+import { CEC_LETTER_SENTENCES } from '../cec-letter-sentences';
+import { CEC_REVIEW_SENTENCES } from '../cec-review-sentences';
+import { ENGLISH_PATTERN_SENTENCES } from '../patterns';
+import {
+  LOOK_PATTERN_SENTENCE_LIST,
+  LOOK_PATTERN_SENTENCES,
+  type LookPatternSentence,
+  lookBlankWord,
+} from './look-patterns';
+import {
+  LOOK_PATTERN_QUESTION_SENTENCE_LIST,
+  LOOK_PATTERN_QUESTION_SENTENCES,
+  LOOK_STARTER_PATTERN_SENTENCES,
+} from './look-patterns-questions';
 import { LOOK_PHONICS_INITIAL, LOOK_PHONICS_SHORT_VOWELS } from './look-phonics';
+import { LOOK_READING_TEXTS } from './look-reading-texts';
 import { LOOK_UNITS, LOOK_WORD_BANK, lookUnitForStage } from './look-units';
+import { LOOK_STARTER_WORDS } from './look-word-bank-starter';
+import { LOOK_U1_WORDS, LOOK_U2_WORDS, LOOK_U3_WORDS, LOOK_U4_WORDS } from './look-word-bank-u1-u4';
+import { LOOK_U5_WORDS, LOOK_U6_WORDS, LOOK_U7_WORDS, LOOK_U8_WORDS } from './look-word-bank-u5-u8';
+import {
+  LOOK_U9_WORDS,
+  LOOK_U10_WORDS,
+  LOOK_U11_WORDS,
+  LOOK_U12_WORDS,
+} from './look-word-bank-u9-u12';
 
 /** British spellings that must never appear in Look content (Q2: American). */
 const BRITISH = [
@@ -46,15 +69,84 @@ const wordsOf = (text: string): string[] =>
 /**
  * A blank counts when it is a bank word, its plural, or the last word of a
  * bank phrase ("soccer" in "play soccer"); "feet" is the irregular plural
- * of "foot".
+ * of "foot". `words` is the word list to check against (the whole bank, or
+ * one unit's + earlier banks for the reading texts).
  */
-const bankHasBlank = (blank: string): boolean => {
+const listHasBlank = (words: readonly EnglishWord[], blank: string): boolean => {
   const lower = blank.toLowerCase();
-  if (LOOK_WORD_BANK.some((w) => w.word.toLowerCase() === lower)) return true;
-  if (lower === 'feet') return LOOK_WORD_BANK.some((w) => w.word === 'foot');
-  if (LOOK_WORD_BANK.some((w) => w.word.toLowerCase() === lower.replace(/s$/, ''))) return true;
-  return LOOK_WORD_BANK.some((w) => w.word.toLowerCase().endsWith(` ${lower}`));
+  if (words.some((w) => w.word.toLowerCase() === lower)) return true;
+  if (lower === 'feet') return words.some((w) => w.word === 'foot');
+  if (words.some((w) => w.word.toLowerCase() === lower.replace(/s$/, ''))) return true;
+  return words.some((w) => w.word.toLowerCase().endsWith(` ${lower}`));
 };
+
+const bankHasBlank = (blank: string): boolean => listHasBlank(LOOK_WORD_BANK, blank);
+
+/** Words a unit's reading text may use: the Starter bank + units 1..N. */
+const WORDS_UP_TO: readonly (readonly EnglishWord[])[] = [
+  LOOK_STARTER_WORDS,
+  LOOK_U1_WORDS,
+  LOOK_U2_WORDS,
+  LOOK_U3_WORDS,
+  LOOK_U4_WORDS,
+  LOOK_U5_WORDS,
+  LOOK_U6_WORDS,
+  LOOK_U7_WORDS,
+  LOOK_U8_WORDS,
+  LOOK_U9_WORDS,
+  LOOK_U10_WORDS,
+  LOOK_U11_WORDS,
+  LOOK_U12_WORDS,
+];
+const wordsUpTo = (unit: number): readonly EnglishWord[] => WORDS_UP_TO.slice(0, unit + 1).flat();
+
+/**
+ * Function + pattern words a reading text may use: taught in the Starter
+ * and pattern banks, not bank words themselves (auxiliaries, question words,
+ * the verbs `like`/`play`, `color` from "What color is it?").
+ */
+const READING_FUNCTION_WORDS = new Set([
+  'a',
+  'am',
+  'an',
+  'and',
+  'are',
+  'at',
+  'can',
+  'color',
+  'do',
+  'does',
+  'has',
+  'have',
+  'he',
+  'her',
+  'here',
+  'his',
+  'how',
+  'i',
+  'in',
+  'is',
+  'it',
+  'like',
+  'many',
+  'my',
+  'near',
+  'on',
+  'play',
+  'she',
+  'the',
+  'there',
+  'they',
+  'this',
+  'too',
+  'under',
+  'we',
+  'what',
+  'where',
+  'who',
+  'you',
+  'your',
+]);
 
 describe('word bank', () => {
   it('has unique names, each with a gloss and a picture', () => {
@@ -73,6 +165,12 @@ describe('word bank', () => {
     const text = [
       ...LOOK_WORD_BANK.map((w) => w.word),
       ...LOOK_PATTERN_SENTENCE_LIST.map((s) => [...s.words, s.question].join(' ')),
+      ...LOOK_STARTER_PATTERN_SENTENCES.map((s) => [...s.words, s.question].join(' ')),
+      ...LOOK_PATTERN_QUESTION_SENTENCE_LIST.map((s) => [...s.words, s.question].join(' ')),
+      ...LOOK_READING_TEXTS.flatMap((t) => [
+        ...t.lines,
+        ...t.questions.flatMap((q) => [q.prompt, ...q.choices, q.answer]),
+      ]),
     ].join(' ');
     const seen = new Set(wordsOf(text));
     for (const british of BRITISH) expect(seen.has(british), british).toBe(false);
@@ -97,21 +195,142 @@ describe('patterns', () => {
     }
   });
 
+  it('question bank: 6 sentences per unit of 3–4 distinct words, prompt ends with . or ?', () => {
+    // The question bank's displayed line is the short answer ("Yes, it is.";
+    // U6 answers where the thing is: "It's in the house.").
+    const banks: readonly (readonly LookPatternSentence[])[] = [
+      LOOK_STARTER_PATTERN_SENTENCES,
+      ...Object.values(LOOK_PATTERN_QUESTION_SENTENCES),
+    ];
+    for (const sentences of banks) {
+      expect(sentences.length).toBe(6);
+      for (const sentence of sentences) {
+        expect(sentence.words.length).toBeGreaterThanOrEqual(3);
+        expect(sentence.words.length).toBeLessThanOrEqual(4);
+        expect(new Set(sentence.words.map((w) => w.toLowerCase())).size).toBe(
+          sentence.words.length,
+        );
+        const line = sentence.question.trim();
+        expect(line.endsWith('.') || line.endsWith('?'), sentence.question).toBe(true);
+      }
+    }
+  });
+
   it('every blank is a bank word, its plural, or a phrase-final word', () => {
-    for (const sentence of LOOK_PATTERN_SENTENCE_LIST) {
+    for (const sentence of [
+      ...LOOK_PATTERN_SENTENCE_LIST,
+      ...LOOK_STARTER_PATTERN_SENTENCES,
+      ...LOOK_PATTERN_QUESTION_SENTENCE_LIST,
+    ]) {
       expect(bankHasBlank(lookBlankWord(sentence)), sentence.words.join(' ')).toBe(true);
     }
   });
 
   it('no question contains the blank word', () => {
-    for (const sentence of LOOK_PATTERN_SENTENCE_LIST) {
+    for (const sentence of [
+      ...LOOK_PATTERN_SENTENCE_LIST,
+      ...LOOK_STARTER_PATTERN_SENTENCES,
+      ...LOOK_PATTERN_QUESTION_SENTENCE_LIST,
+    ]) {
       expect(wordsOf(sentence.question)).not.toContain(lookBlankWord(sentence).toLowerCase());
     }
   });
 
   it('have ≥ 4 distinct blank words per unit, so fill-pattern has 2–3 options', () => {
-    for (const sentences of Object.values(LOOK_PATTERN_SENTENCES)) {
+    for (const sentences of [
+      ...Object.values(LOOK_PATTERN_SENTENCES),
+      LOOK_STARTER_PATTERN_SENTENCES,
+      ...Object.values(LOOK_PATTERN_QUESTION_SENTENCES),
+    ]) {
       expect(new Set(sentences.map((s) => lookBlankWord(s))).size).toBeGreaterThanOrEqual(4);
+    }
+  });
+
+  it('no sentence repeats across the two banks and the Starter bank', () => {
+    const seen = new Map<string, string>();
+    for (const [bank, sentences] of [
+      ['bank 1', LOOK_PATTERN_SENTENCE_LIST],
+      ['starter', LOOK_STARTER_PATTERN_SENTENCES],
+      ['bank 2', LOOK_PATTERN_QUESTION_SENTENCE_LIST],
+    ] as const) {
+      for (const sentence of sentences) {
+        const key = sentence.words.join(' ').toLowerCase();
+        expect(seen.has(key), `${bank}: ${sentence.words.join(' ')} repeats ${seen.get(key)}`).toBe(
+          false,
+        );
+        seen.set(key, bank);
+      }
+    }
+  });
+});
+
+describe('reading texts', () => {
+  it('has one text per unit 1–12, in order', () => {
+    expect(LOOK_READING_TEXTS.map((t) => t.unit)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  });
+
+  it('has 2–3 lines of ≤ 6 words each, ending with a period', () => {
+    for (const text of LOOK_READING_TEXTS) {
+      expect(text.lines.length).toBeGreaterThanOrEqual(2);
+      expect(text.lines.length).toBeLessThanOrEqual(3);
+      for (const line of text.lines) {
+        expect(line.endsWith('.'), line).toBe(true);
+        expect(wordsOf(line).length, line).toBeLessThanOrEqual(6);
+      }
+    }
+  });
+
+  it('has 2 questions each, 2–3 distinct choices, exactly one answer', () => {
+    for (const text of LOOK_READING_TEXTS) {
+      expect(text.questions.length).toBe(2);
+      for (const q of text.questions) {
+        expect(q.prompt.trim().endsWith('?'), q.prompt).toBe(true);
+        expect(q.choices.length).toBeGreaterThanOrEqual(2);
+        expect(q.choices.length).toBeLessThanOrEqual(3);
+        expect(new Set(q.choices).size).toBe(q.choices.length);
+        expect(q.choices).toContain(q.answer);
+      }
+    }
+  });
+
+  it('uses only the unit + earlier banks, phonics words, or function words', () => {
+    const phonics = [...LOOK_PHONICS_INITIAL, ...LOOK_PHONICS_SHORT_VOWELS];
+    for (const text of LOOK_READING_TEXTS) {
+      const allowed = [...wordsUpTo(text.unit), ...phonics];
+      const allWords = [
+        ...text.lines.flatMap((line) => wordsOf(line)),
+        ...text.questions.flatMap((q) => [...wordsOf(q.prompt), ...q.choices, q.answer]),
+      ];
+      for (const word of allWords) {
+        const ok = listHasBlank(allowed, word) || READING_FUNCTION_WORDS.has(word);
+        expect(ok, `u${text.unit}: ${word}`).toBe(true);
+      }
+    }
+  });
+
+  it('no line repeats across texts', () => {
+    const lines = LOOK_READING_TEXTS.flatMap((t) => t.lines);
+    expect(new Set(lines).size).toBe(lines.length);
+  });
+
+  it('no line equals a sentence in any bank', () => {
+    const bankLines = new Set<string>();
+    const add = (words: readonly string[]) => bankLines.add(wordsOf(words.join(' ')).join(' '));
+    for (const sentences of Object.values(ENGLISH_PATTERN_SENTENCES)) {
+      for (const sentence of sentences) add(sentence);
+    }
+    for (const sentence of Object.values(CEC_LETTER_SENTENCES)) add(sentence);
+    for (const group of Object.values(CEC_REVIEW_SENTENCES)) {
+      for (const sentence of group) add(sentence);
+    }
+    for (const sentence of LOOK_PATTERN_SENTENCE_LIST) add(sentence.words);
+    for (const sentence of LOOK_STARTER_PATTERN_SENTENCES) add(sentence.words);
+    for (const sentence of LOOK_PATTERN_QUESTION_SENTENCE_LIST) add(sentence.words);
+    for (const text of LOOK_READING_TEXTS) {
+      for (const line of text.lines) {
+        const key = wordsOf(line).join(' ');
+        expect(bankLines.has(key), `${line} repeats a bank sentence`).toBe(false);
+      }
     }
   });
 });
@@ -128,8 +347,8 @@ describe('phonics', () => {
 });
 
 describe('units', () => {
-  it('cover stages 1–8 exactly once, with valid skill ids, and all 33 skills', () => {
-    expect(LOOK_UNITS.map((u) => u.stage)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  it('cover stages 1–52 exactly once, with valid skill ids, and all 46 skills', () => {
+    expect(LOOK_UNITS.map((u) => u.stage)).toEqual(Array.from({ length: 52 }, (_, i) => i + 1));
     const covered = new Set(LOOK_UNITS.flatMap((u) => u.skillIds));
     for (const skillId of LOOK_SKILL_IDS) {
       expect(covered.has(skillId), `${skillId} is in no unit`).toBe(true);
@@ -141,19 +360,21 @@ describe('units', () => {
     }
   });
 
-  it('lookUnitForStage returns the stage unit and throws outside 1–8', () => {
-    for (const stage of [1, 2, 3, 4, 5, 6, 7, 8]) {
+  it('lookUnitForStage returns the stage unit and throws outside 1–52', () => {
+    for (const stage of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 17, 52]) {
       expect(lookUnitForStage(stage).stage).toBe(stage);
     }
     expect(() => lookUnitForStage(0)).toThrow('no unit for stage 0');
-    expect(() => lookUnitForStage(9)).toThrow('no unit for stage 9');
+    expect(() => lookUnitForStage(53)).toThrow('no unit for stage 53');
   });
 
   it('every word skill pool in every unit has ≥ 4 words with distinct pictures', () => {
     for (const unit of LOOK_UNITS) {
       for (const skillId of unit.skillIds) {
         if (NEW_KIND_SKILLS.includes(skillId)) continue;
-        if (skillId.endsWith('-pattern')) continue;
+        // Pattern skills have no word pool (poolFor falls back to the whole
+        // unit words, whose pictures repeat across units by design).
+        if (skillId.endsWith('-pattern') || skillId.endsWith('-pattern-questions')) continue;
         const pool = poolFor(skillId, unit);
         expect(pool.length, `${skillId} pool in stage ${unit.stage}`).toBeGreaterThanOrEqual(4);
         expect(new Set(pool.map((w) => w.picture)).size, `${skillId} pictures`).toBe(pool.length);
@@ -197,7 +418,7 @@ describe('units', () => {
   it('Look fills have 2–3 options incl. the answer at every tier', () => {
     for (const unit of LOOK_UNITS) {
       for (const skillId of unit.skillIds) {
-        if (!skillId.endsWith('-pattern')) continue;
+        if (!skillId.endsWith('-pattern') && !skillId.endsWith('-pattern-questions')) continue;
         for (const tier of [1, 2, 3] as const) {
           for (let seed = 0; seed < 10; seed++) {
             const item = generateItem(skillId, 'fill-pattern', tier, unit, mulberry32(seed));

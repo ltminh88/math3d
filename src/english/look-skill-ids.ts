@@ -5,10 +5,12 @@
 // content and the stage map — the ids are contracts only until then).
 // Phase 1 only pins the list and the type — the entries are NOT
 // registered yet (that would surface empty stickers early); Phase 4 does it.
+// 2B appends 13 more: the Starter pattern skill + the 12 question-form
+// pattern skills (the second bank per unit), after the 33.
 import type { EnglishSkillId } from './english-types';
 
-/** The 33 Look 1 skill ids, in pinned order. */
-export const LOOK_SKILL_IDS: readonly EnglishSkillId[] = Object.freeze([
+/** The 33 Look 1 skill ids, in pinned order (stages 1–8 teach these). */
+export const LOOK_LEGACY_SKILL_IDS: readonly EnglishSkillId[] = Object.freeze([
   'en-look-starter-numbers',
   'en-look-starter-colors',
   'en-look-starter-greetings',
@@ -22,4 +24,19 @@ export const LOOK_SKILL_IDS: readonly EnglishSkillId[] = Object.freeze([
   'en-look-initial-sound-match',
   'en-look-listen-sentence',
   'en-look-read-answer',
+]);
+
+/** The 13 2B skill ids: the Starter "How are you?" pattern skill + the 12
+ * question-form pattern skills (the second bank per unit). */
+export const LOOK_2B_SKILL_IDS: readonly EnglishSkillId[] = Object.freeze([
+  'en-look-starter-pattern',
+  ...([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const).map(
+    (n) => `en-look-u${n}-pattern-questions` as const,
+  ),
+]);
+
+/** The 46 Look skill ids, in pinned order: the 33 legacy ids, then the 13 2B ids. */
+export const LOOK_SKILL_IDS: readonly EnglishSkillId[] = Object.freeze([
+  ...LOOK_LEGACY_SKILL_IDS,
+  ...LOOK_2B_SKILL_IDS,
 ]);

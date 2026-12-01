@@ -83,10 +83,10 @@ describe('isEnglishPack for the four expansion kinds', () => {
     );
   });
 
-  it('bounds the stage by the pack book (CEC 49 stages, Look 8)', () => {
+  it('bounds the stage by the pack book (CEC 49 stages, Look 52)', () => {
     expect(isEnglishPack({ version: 1, stage: 49, items: [] })).toBe(true);
-    expect(isEnglishPack({ version: 1, book: 'look', stage: 8, items: [] })).toBe(true);
+    expect(isEnglishPack({ version: 1, book: 'look', stage: 52, items: [] })).toBe(true);
     expect(isEnglishPack({ version: 1, stage: 50, items: [] })).toBe(false);
-    expect(isEnglishPack({ version: 1, book: 'look', stage: 9, items: [] })).toBe(false);
+    expect(isEnglishPack({ version: 1, book: 'look', stage: 53, items: [] })).toBe(false);
   });
 });

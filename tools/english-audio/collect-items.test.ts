@@ -12,8 +12,11 @@ describe('collectLookClipTexts', () => {
   it('covers every Look bank word once, in bank order, then the phonics-only words', () => {
     const texts = collectLookClipTexts();
     const words = texts.filter((t) => t.kind === 'word' && !t.text.includes('_'));
-    expect(words).toHaveLength(175 + 28);
-    expect(words.map((w) => w.text).slice(0, 175)).toEqual(LOOK_WORD_BANK.map((w) => w.word));
+    // Bank 264 (228 + 36 in R226: 24 key + 12 reading-extra new-unique;
+    // friend and museum were already in the bank) + 23 phonics-only
+    // words: 25 before R226, minus bat and bed, which joined the bank.
+    expect(words).toHaveLength(264 + 23);
+    expect(words.map((w) => w.text).slice(0, 264)).toEqual(LOOK_WORD_BANK.map((w) => w.word));
     expect(words.map((w) => w.text).slice(0, 10)).toEqual([
       'one',
       'two',

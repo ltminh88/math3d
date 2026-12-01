@@ -42,9 +42,10 @@ export type EnglishPattern = (typeof ENGLISH_PATTERNS)[number];
 
 /**
  * The 49 `en-*` skill ids: 7 letter blocks × (letters + sounds + words),
- * alphabet order, 16 topics, 7 sentence patterns — plus the 33 `en-look-*`
- * ids of the Look 1 book (two-modes Phase 1 pins them here; Phase 4 fills
- * the content and registers the entries — they must not surface early).
+ * alphabet order, 16 topics, 7 sentence patterns — plus the 46 `en-look-*`
+ * ids of the Look book (two-modes Phase 1 pins them here; Phase 4 fills
+ * the content and registers the entries — they must not surface early;
+ * 2B adds the Starter pattern skill + the 12 question-form pattern skills).
  * Expansion Phase 0 appends the four new-kind skills per book (3A/3B own
  * the content and the stage maps; the ids are contracts only, until then).
  */
@@ -62,8 +63,10 @@ export type EnglishSkillId =
   | 'en-look-starter-numbers'
   | 'en-look-starter-colors'
   | 'en-look-starter-greetings'
+  | 'en-look-starter-pattern'
   | `en-look-u${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12}-words`
   | `en-look-u${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12}-pattern`
+  | `en-look-u${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12}-pattern-questions`
   | 'en-look-phonics-initial'
   | 'en-look-phonics-short-vowels'
   | 'en-look-trace'

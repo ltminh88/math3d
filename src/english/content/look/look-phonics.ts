@@ -71,23 +71,31 @@ export const LOOK_PHONICS_SHORT_VOWELS: readonly EnglishWord[] = [
 /**
  * Stage → first-letter range the phonics-initial skill drills: U1–2 a–h,
  * U3–4 i–p, U5–6 q–z, review a–z. Stages without the skill map to nothing.
+ * 2B adds the block reviews: 17 a–h, 24 i–p, 31 q–z.
  */
 export const LOOK_INITIAL_LETTERS: Readonly<Record<number, readonly [string, string]>> = {
   2: ['a', 'h'],
   3: ['i', 'p'],
   4: ['q', 'z'],
   8: ['a', 'z'],
+  17: ['a', 'h'],
+  24: ['i', 'p'],
+  31: ['q', 'z'],
 };
 
 /**
  * Stage → short vowels the phonics-short-vowels skill drills: U7–8 a/e,
- * U9–10 i/o, U11–12 and review all five.
+ * U9–10 i/o, U11–12 and review all five. 2B adds the block reviews:
+ * 38 a/e, 45 i/o, 52 all five.
  */
 export const LOOK_SHORT_VOWELS: Readonly<Record<number, readonly string[]>> = {
   5: ['a', 'e'],
   6: ['i', 'o'],
   7: ['a', 'e', 'i', 'o', 'u'],
   8: ['a', 'e', 'i', 'o', 'u'],
+  38: ['a', 'e'],
+  45: ['i', 'o'],
+  52: ['a', 'e', 'i', 'o', 'u'],
 };
 
 /** Initial key words for a stage (empty when the stage does not teach it). */

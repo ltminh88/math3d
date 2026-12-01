@@ -159,7 +159,7 @@ async function enterLookViaHook(page: Page): Promise<void> {
   await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
   await page.evaluate(() => window.__game?.enterLevel('look'));
   await expect(page.locator('.look-panel')).toBeVisible();
-  await expect(page.locator('.look-panel')).toContainText('Chặng 1/8 · Starter');
+  await expect(page.locator('.look-panel')).toContainText('Chặng 1/52 · Starter');
   expect(await page.evaluate(() => window.__game?.levelRunning())).toBe(true);
 }
 
@@ -179,12 +179,12 @@ test('look gate stays locked until the bridge, then opens (book has words)', asy
   // by itself, and using it enters the level instead of showing a toast.
   await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
   expect(await page.evaluate(() => window.__game?.gateStatus('look'))).toBe('open');
-  await expect(page.locator('#gate-look-label small')).toHaveText('Cổng đã mở · Chặng 1/8');
+  await expect(page.locator('#gate-look-label small')).toHaveText('Cổng đã mở · Chặng 1/52');
   await page.evaluate(() => window.__game?.teleportToGate('look'));
   await expect(page.locator('#interact')).toContainText('Vào Cổng Đảo Look');
   await useGate(page, touch);
   await expect(page.locator('.look-panel')).toBeVisible();
-  await expect(page.locator('.look-panel')).toContainText('Chặng 1/8 · Starter');
+  await expect(page.locator('.look-panel')).toContainText('Chặng 1/52 · Starter');
   expect(await page.evaluate(() => window.__game?.levelRunning())).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -223,7 +223,7 @@ test('the area badge and the world map know Look', async ({ page }) => {
   await page.locator('[data-region="look"]').click();
   await expect(page.locator('#map-detail strong')).toHaveText('🗼 Đảo Look');
   await expect(page.locator('#map-detail .map-gate')).toHaveText(
-    'Cổng màn chơi: Cổng đã mở · Chặng 1/8',
+    'Cổng màn chơi: Cổng đã mở · Chặng 1/52',
   );
   expect(errors).toEqual([]);
 });
