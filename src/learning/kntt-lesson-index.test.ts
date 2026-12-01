@@ -103,27 +103,21 @@ describe('skillsOfLesson', () => {
     expect(keys).toContain('mul:2x3');
   });
 
-  it('B7 yields its fourteen review skills (phase 21 + boost 1B + Math P10, catalog order)', () => {
+  it('B7 yields its six review skills (phase 21 + boost 1B + Math P10; ladder moved to B30 in Math Phase 5)', () => {
     // B7 is a grade-2 review, so it uses only what a child learned before B7:
     // shape classify/count, solid identify, ruler read — all tier-1 easy.
     // geo-right-angle (B18) and meas-temperature (B33) are new grade-3
     // content (TASK #2). pattern-skip-count stays tables-only (phase-12
-    // legacy fix). Boost 1B adds the eight length-ladder skills (m/dm/cm/mm,
-    // D1: whole numbers <= 1000, m<->mm from ladder L2). Math P10 adds the
-    // polyline length and three-collinear-points skills (grade-2 review).
+    // legacy fix). Math P10 adds the polyline length and three-collinear-
+    // points skills (grade-2 review). The eight length-ladder skills
+    // (m/dm/cm/mm, D1: whole numbers <= 1000, m<->mm from ladder L2) lived
+    // here under boost 1B and moved to B30 in Math plan Phase 5 (M4): B7 has
+    // no length-conversion exercises, and B35/B79 reach B30 through `mixOf`.
     expect(skillsOfLesson(7)).toEqual([
       'sk:geo-shape-classify',
       'sk:geo-shape-count',
       'sk:geo-solid-identify',
       'sk:meas-ruler-read',
-      'sk:meas-len-ladder',
-      'sk:meas-len-convert',
-      'sk:meas-len-convert-far',
-      'sk:meas-len-compare',
-      'sk:meas-len-order',
-      'sk:meas-len-choose-unit',
-      'sk:meas-len-mixed',
-      'sk:meas-len-add-sub',
       'sk:geo-polyline-length',
       'sk:geo-collinear',
     ]);
@@ -135,6 +129,24 @@ describe('skillsOfLesson', () => {
     expect(skillsOfLesson(28)).not.toContain('sk:geo-polyline-length');
     for (const n of [7, 8, 16, 22, 79])
       expect(skillsOfLesson(n), `B${n}`).toContain('sk:geo-collinear');
+  });
+
+  it('B30 lists the length ladder; B35 and B79 reach it through mixOf (Math Phase 5)', () => {
+    for (const id of [
+      'meas-len-ladder',
+      'meas-len-convert',
+      'meas-len-convert-far',
+      'meas-len-compare',
+      'meas-len-order',
+      'meas-len-choose-unit',
+      'meas-len-mixed',
+      'meas-len-add-sub',
+    ]) {
+      expect(skillsOfLesson(30)).toContain(`sk:${id}`);
+      expect(skillsOfLesson(35)).toContain(`sk:${id}`);
+      expect(skillsOfLesson(79)).toContain(`sk:${id}`);
+      expect(skillsOfLesson(7)).not.toContain(`sk:${id}`);
+    }
   });
 
   it('no catalog skill is orphaned: every skill appears in at least one practicable lesson', () => {

@@ -3,9 +3,11 @@
  * Titles are short paraphrases (vi ≤ 40 chars), never copied sentences from the book.
  * Lesson numbers, topics and kinds follow the in-repo gap report and researcher notes.
  * `mix` = a review/practice lesson whose skills are the union of `mixOf` (earlier lessons).
- * B7 reviews grade-2 geometry/measurement, so it mixes nothing in this book and is not
- * practicable yet; B20 practises its geometry content (right angles, circles, plane
- * shapes) through its mix instead of the drawing part.
+ * B7 reviews grade-2 geometry/measurement, so it mixes nothing in this book;
+ * it keeps the ruler skill (meas-ruler-read, M4) while the length ladder
+ * (meas-len-*) lives at B30 (Math plan Phase 5). B20 practises its geometry
+ * content (right angles, circles, plane shapes) through its mix instead of
+ * the drawing part.
  */
 import type { KnttLesson } from './kntt-lesson-index';
 
