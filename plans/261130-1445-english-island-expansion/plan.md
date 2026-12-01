@@ -21,12 +21,12 @@ Playwright on 4 projects, `tap()` only, targets ≥ 44 px).
 ## Phases
 | # | Phase | Lane / owner | Depends | Effort | Status |
 |---|---|---|---|---|---|
-| 0 | [Shared contracts + save caps](phase-00-shared-contracts-save-caps.md) | A muse-88 | — | 2d | pending |
-| 1A | [Stage engine: gate, rounds, review](phase-01a-stage-engine-gate-review.md) | A muse-88 | 0 | 1.5d | pending |
-| 2A | [Stage map UI grouping](phase-02a-stage-map-ui-grouping.md) | A muse-88 | 1A | 1.5d | pending |
-| 1B | [CEC per-unit content](phase-01b-cec-per-unit-content.md) | B muse-min | words ∥ 0; units after 1A + 2A | 3d | pending |
-| 2B | [Look per-unit content](phase-02b-look-per-unit-content.md) | B muse-min | 1B (lane); units after 1A + 2A | 3d | pending |
-| 3A | [Letter tracing kind](phase-03a-letter-tracing-kind.md) | A muse-88 | 0, 2A (lane); stage wiring after 1B | 4d | pending |
+| 0 | [Shared contracts + save caps](phase-00-shared-contracts-save-caps.md) | A muse-88 | — | 2d | done |
+| 1A | [Stage engine: gate, rounds, review](phase-01a-stage-engine-gate-review.md) | A muse-88 | 0 | 1.5d | done |
+| 2A | [Stage map UI grouping](phase-02a-stage-map-ui-grouping.md) | A muse-88 | 1A | 1.5d | done |
+| 1B | [CEC per-unit content](phase-01b-cec-per-unit-content.md) | B muse-min | words ∥ 0; units after 1A + 2A | 3d | done (#132) |
+| 2B | [Look per-unit content](phase-02b-look-per-unit-content.md) | B muse-min | 1B (lane); units after 1A + 2A | 3d | done (#134); extra topics #136 |
+| 3A | [Letter tracing kind](phase-03a-letter-tracing-kind.md) | A muse-88 | 0, 2A (lane); stage wiring after 1B | 4d | in progress |
 | 3B | [Sentence, reading, initial-sound kinds](phase-03b-sentence-reading-initial-sound-kinds.md) | B muse-min | 0, 2B (texts) | 2.5d | pending |
 | 4 | [Audio clips for new content](phase-04-audio-clips-new-content.md) | A muse-88 | 1B, 2B, 3B | 1d | pending |
 | 5 | [Book pack server](phase-05-book-pack-server.md) | reviewer | 0 (dummy preview); real pack after 1B, 2B | 1.5d | pending |
