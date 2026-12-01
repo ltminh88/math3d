@@ -102,7 +102,10 @@ export function mountTraceLetterPad(
     'pointerdown',
     (e) => {
       if (done || demoPlaying || activePointer !== null) return;
-      if ((e.target as Element | null)?.closest('button')) return;
+      // A pointerdown on the current stroke's dot starts a drag there (the
+      // dot sits on the start point); any other button is not a drag start.
+      const btn = (e.target as Element | null)?.closest('button');
+      if (btn && btn !== view.dots[strokeIndex]) return;
       e.preventDefault();
       const result = feedPoint(toViewBox(e));
       // A drag starts only when the point was accepted (start dot, resume,

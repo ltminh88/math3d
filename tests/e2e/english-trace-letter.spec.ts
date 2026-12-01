@@ -1,0 +1,221 @@
+// English island Phase 3A: the trace-letter pad — a synthetic pointer drag
+// completes a letter, tapping the numbered dots completes it too, and the
+// page does not scroll during a drag. Desktop only (Rule 15).
+import { type Page, test } from '@playwright/test';
+import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
+import { TRACE_GLYPHS_LOWER } from '../../src/english/content/trace-glyphs-lower';
+import type { TraceGlyph } from '../../src/english/content/trace-glyphs-lower';
+import { TRACE_GLYPHS_UPPER } from '../../src/english/content/trace-glyphs-upper';
+import { sampleTraceStroke } from '../../src/english/engine/trace-letter-check';
+
+test.use({ locale: 'vi-VN' });
+test.describe.configure({ timeout: SLOW_TEST_MS });
+
+type IslandState = NonNullable<ReturnType<NonNullable<Window['__game']>['island']['state']>>;
+type Expected = NonNullable<ReturnType<NonNullable<Window['__game']>['island']['currentAnswer']>>;
+
+const islandState = (page: Page) =>
+  page.evaluate(() => window.__game?.island.state()) as Promise<IslandState | null>;
+const islandAnswer = (page: Page) =>
+  page.evaluate(() => window.__game?.island.currentAnswer()) as Promise<Expected | null>;
+
+async function openWelcome(page: Page): Promise<void> {
+  await page.goto('/');
+  await waitForStoreBoot(page);
+  await page.waitForFunction(() => '__game' in window);
+  await expect(page.locator('#welcome')).toBeVisible();
+}
+
+async function tapOrClick(locator: ReturnType<Page['locator']>, tap: boolean): Promise<void> {
+  if (tap) await locator.tap();
+  else await locator.click();
+}
+
+/** Chooses English on the welcome and waits for the home. */
+async function chooseEnglish(page: Page, tap: boolean): Promise<void> {
+  await tapOrClick(page.locator('#play-english'), tap);
+  await expect(page.locator('#english-home')).toBeVisible();
+  await expect(page.locator('#welcome')).toBeHidden();
+}
+
+/** Seeds 2 stars on every stage before `stage`, so it is the next stage. */
+async function unlockUpTo(page: Page, stage: number): Promise<void> {
+  await page.evaluate((n) => {
+    window.__game?.seedStageProgress('island', Array(n - 1).fill(2));
+  }, stage);
+}
+
+/** Enters an island stage from the home and waits for the run. */
+async function enterStage(page: Page, tap: boolean, stage: number): Promise<void> {
+  await tapOrClick(page.locator(`.english-home-card[data-stage="${stage}"]`), tap);
+  await expect(page.locator('.island-panel')).toBeVisible();
+  await expect(page.locator('.english-run')).toBeVisible();
+  expect(await page.evaluate(() => window.__game?.levelRunning())).toBe(true);
+}
+
+// Answer helpers, same shapes as tests/e2e/english-1b-units-playthrough.spec.ts
+// (Phase 1B-units): the current item's answer comes from
+// `window.__game.island.currentAnswer()`.
+async function answerRight(page: Page, tap: boolean): Promise<void> {
+  const expected = await islandAnswer(page);
+  if (!expected) throw new Error('no current answer');
+  if (
+    expected.kind === 'listen-pick-picture' ||
+    expected.kind === 'letter-pick' ||
+    expected.kind === 'fill-pattern'
+  ) {
+    await tapOrClick(page.locator('.english-choice-grid .english-choice').nth(expected.index), tap);
+  } else if (expected.kind === 'match-pairs') {
+    for (const pair of expected.pairs) {
+      await tapOrClick(
+        page
+          .locator('.english-pair-column')
+          .nth(0)
+          .getByRole('button', { name: pair.word, exact: true }),
+        tap,
+      );
+      await tapOrClick(
+        page
+          .locator('.english-pair-column')
+          .nth(1)
+          .getByRole('button', { name: pair.word, exact: true }),
+        tap,
+      );
+    }
+  } else {
+    if (expected.kind !== 'order-words')
+      throw new Error(`answer helper: unexpected kind ${expected.kind}`);
+    for (const word of expected.words) {
+      await tapOrClick(page.getByRole('button', { name: word, exact: true }), tap);
+    }
+    await tapOrClick(page.locator('.english-check'), tap);
+  }
+}
+
+async function nextRound(page: Page, tap: boolean): Promise<void> {
+  await tapOrClick(page.locator('.english-next'), tap);
+  await expect(page.locator('.english-next')).toBeHidden();
+}
+
+/** Plays rounds until a trace round appears; null if the stage ends first. */
+async function playUntilTrace(page: Page, tap: boolean, stage: number): Promise<string | null> {
+  await openWelcome(page);
+  await unlockUpTo(page, stage);
+  await chooseEnglish(page, tap);
+  await enterStage(page, tap, stage);
+  for (let round = 0; round < 10; round++) {
+    const state = await islandState(page);
+    if (!state || state.done) return null;
+    const expected = await islandAnswer(page);
+    if (!expected) throw new Error('no current answer');
+    if (expected.kind === 'trace-letter') {
+      await expect(page.locator('.trace-pad')).toBeVisible();
+      return expected.letter;
+    }
+    await answerRight(page, tap);
+    await nextRound(page, tap);
+  }
+  return null;
+}
+
+/** Up to 3 runs of the stage (the plan is re-seeded per run) until a trace round shows. */
+async function findTraceRound(page: Page, tap: boolean, stage: number): Promise<string> {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const letter = await playUntilTrace(page, tap, stage);
+    if (letter) return letter;
+  }
+  throw new Error(`no trace round in 3 runs of stage ${stage}`);
+}
+
+const glyphFor = (letter: string): TraceGlyph => {
+  const glyph =
+    letter === letter.toLowerCase() ? TRACE_GLYPHS_LOWER[letter] : TRACE_GLYPHS_UPPER[letter];
+  if (!glyph) throw new Error(`no trace glyph for ${letter}`);
+  return glyph;
+};
+
+/** Drags along one stroke's sampled points, densified so every fed point lands near the next checkpoint. */
+async function dragStroke(page: Page, d: string): Promise<void> {
+  const box = await page.locator('.trace-pad__svg').boundingBox();
+  if (!box) throw new Error('no trace svg box');
+  const pts = sampleTraceStroke(d);
+  const dense: { x: number; y: number }[] = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i] as { x: number; y: number };
+    const b = pts[i + 1] as { x: number; y: number };
+    for (let s = 0; s < 4; s++) {
+      dense.push({ x: a.x + ((b.x - a.x) * s) / 4, y: a.y + ((b.y - a.y) * s) / 4 });
+    }
+  }
+  dense.push(pts[pts.length - 1] as { x: number; y: number });
+  const toPage = (p: { x: number; y: number }) => ({
+    x: box.x + (p.x / 100) * box.width,
+    y: box.y + (p.y / 100) * box.height,
+  });
+  const first = toPage(dense[0] as { x: number; y: number });
+  await page.mouse.move(first.x, first.y);
+  await page.mouse.down();
+  for (const p of dense.slice(1)) {
+    const q = toPage(p);
+    await page.mouse.move(q.x, q.y);
+  }
+  await page.mouse.up();
+}
+
+/** Traces the whole letter on the pad with synthetic pointer drags. */
+async function traceLetter(page: Page, letter: string): Promise<void> {
+  const glyph = glyphFor(letter);
+  expect(glyph.strokes.length).toBeGreaterThanOrEqual(1);
+  for (let i = 0; i < glyph.strokes.length; i++) {
+    await dragStroke(page, glyph.strokes[i]?.d as string);
+    if (i + 1 < glyph.strokes.length) {
+      // The next dot becomes current once the stroke completes.
+      await expect(page.locator(`[data-trace-dot="${i + 1}"]`)).toBeEnabled();
+    }
+  }
+  await expect(page.locator('.english-next')).toBeVisible();
+}
+
+test('a pointer drag traces the letter a at stage 10 and the page does not scroll', async ({
+  page,
+}, testInfo) => {
+  const tap = !!testInfo.project.use.hasTouch;
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  const letter = await findTraceRound(page, tap, 10);
+  expect(letter.toLowerCase()).toBe('a');
+  const scrollBefore = await page.evaluate(() => window.scrollY);
+  await traceLetter(page, letter);
+  expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
+  expect(errors).toEqual([]);
+});
+
+test('a pointer drag traces the multi-stroke letter k at stage 24', async ({ page }, testInfo) => {
+  const tap = !!testInfo.project.use.hasTouch;
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  const letter = await findTraceRound(page, tap, 24);
+  expect(letter.toLowerCase()).toBe('k');
+  expect(glyphFor(letter).strokes.length).toBeGreaterThanOrEqual(2);
+  await traceLetter(page, letter);
+  expect(errors).toEqual([]);
+});
+
+test('tapping the numbered dots in order completes the letter at stage 10', async ({
+  page,
+}, testInfo) => {
+  const tap = !!testInfo.project.use.hasTouch;
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  const letter = await findTraceRound(page, tap, 10);
+  expect(letter.toLowerCase()).toBe('a');
+  const glyph = glyphFor(letter);
+  for (let i = 0; i < glyph.strokes.length; i++) {
+    await tapOrClick(page.locator(`[data-trace-dot="${i}"]`), tap);
+    if (i + 1 < glyph.strokes.length) {
+      await expect(page.locator(`[data-trace-dot="${i + 1}"]`)).toBeEnabled();
+    }
+  }
+  await expect(page.locator('.english-next')).toBeVisible();
+  expect(errors).toEqual([]);
+});
