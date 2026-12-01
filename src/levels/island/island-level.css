@@ -39,6 +39,21 @@
   border-radius: var(--radius-lg);
   background: var(--glass-strong);
 }
+/* R255: while a question is showing, the panel takes nearly the full height
+   below the top bar (the 3D scene recedes behind it) and grows wider on
+   desktop/iPad landscape, so every kind fits without scrolling inside the
+   frame. When the run is done the class comes off and the panel returns to
+   the 400 px side card. */
+.island-panel.english-panel--asking {
+  top: 76px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  max-height: calc(100% - 92px);
+}
+@media (min-width: 1000px) {
+  .island-panel.english-panel--asking {
+    width: min(720px, calc(100% - 32px));
+  }
+}
 .island-panel .question-intro {
   margin: 0 0 6px;
   font-family: var(--font-display);
@@ -92,6 +107,18 @@
     bottom: max(12px, env(safe-area-inset-bottom));
     width: auto;
     max-height: 56%;
+    padding: 12px 14px;
+  }
+  /* R255: on narrow/short screens the asking panel starts below the guide
+     card (top: 140px clears its two lines) and runs to the bottom, instead
+     of the 56% dock — the question still fits without inner scrolling. */
+  .island-panel.english-panel--asking {
+    top: 140px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: none;
     padding: 12px 14px;
   }
 }

@@ -154,10 +154,18 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
       const bonus = run.completed && ctx.firstCompletion ? LEVEL_COMPLETE_BONUS : null;
       const exit = () => ctx.exit({ completed: run.completed });
       const stageLine = strings.stageLine(ctx.stage, ctx.definition.stages, stars);
+      // R255: the run is over — the done card gets the old (small) panel back.
+      panel.panel.classList.remove('english-panel--asking');
       panel.runRoot.replaceChildren();
       kit.showCelebration(panel.runRoot, strings, run, stars, exit, bonus, stageLine);
       frame();
     };
+    // R255: while a question is showing, the panel grows to nearly the full
+    // height (below the top bar) and wider on desktop/iPad landscape, so
+    // every kind fits without scrolling inside the frame; the 3D scene
+    // recedes behind it (frame() re-reads the live box on resize/done).
+    // The class comes off in showDone, so the done card gets the old panel.
+    panel.panel.classList.add('english-panel--asking');
     void startEnglishRun({
       book: kit.book,
       stage: ctx.stage,
