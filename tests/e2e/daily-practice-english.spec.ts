@@ -149,3 +149,73 @@ test('sticker book shows the English page', async ({ page }, testInfo) => {
   // 3A: + 2 trace skills, now plannable since the trace stage map filled).
   await expect(page.locator('.sticker-count')).toContainText('0/50');
 });
+
+test('leaving during the last dot demo records nothing (R246 (4))', async ({ page }, testInfo) => {
+  const tap = isTouch(testInfo);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  // Only one skill is learned, so the day plans exactly one item — the trace pad.
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-boot', 'ready', { timeout: 120_000 });
+  await page.waitForFunction(() => '__game' in window);
+  await page.locator('#play').click();
+  await expect(page.locator('body')).toHaveClass(/playing/);
+  await page.evaluate(() => window.__game?.seedStageProgress('field', [1]));
+  await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
+  await page.evaluate(() => window.__game?.seedFactStats({ 'sk:en-trace-lower': { box: 1 } }));
+  await openDaily(page, tap);
+  await page.waitForFunction(() => '__daily' in window);
+  const state = await dailyState(page);
+  expect(state?.total).toBe(1);
+  expect(state?.skillId).toBe('en-trace-lower');
+  const expected = await islandAnswer(page);
+  expect(expected?.kind).toBe('trace-letter');
+  await expect(page.locator('.trace-pad')).toBeVisible();
+  // Tapping only opens after a hint (R246 (3)): ask twice, rung 2 demos.
+  await tapOrClick(page.locator('.daily-hint'), tap);
+  await tapOrClick(page.locator('.daily-hint'), tap);
+  await page.waitForTimeout(1500);
+  const count = await page.locator('[data-trace-dot]').count();
+  expect(count).toBeGreaterThanOrEqual(1);
+  for (let i = 0; i < count; i++) {
+    if (i + 1 === count) {
+      // Last dot: tap it, then leave at once — inside the 900 ms demo the
+      // pad must be destroyed without finishing the letter.
+      await tapOrClick(page.locator(`[data-trace-dot="${i}"]`), tap);
+      await tapOrClick(page.locator('.daily-leave'), tap);
+      break;
+    }
+    // A tap that lands while the 900 ms demo still plays is ignored, so tap
+    // again until the stroke completes.
+    let done = false;
+    for (let attempt = 0; attempt < 3 && !done; attempt++) {
+      await tapOrClick(page.locator(`[data-trace-dot="${i}"]`), tap);
+      try {
+        await expect(page.locator(`[data-trace-dot="${i + 1}"]`)).toBeEnabled({ timeout: 3000 });
+        done = true;
+      } catch {
+        // Swallowed (demo still playing) — tap again.
+      }
+    }
+    expect(done).toBe(true);
+  }
+  // The demo would have finished the letter 0.9 s after the tap; leaving
+  // must have stopped it. finish() must never have run: no coin pop, Next
+  // still hidden, no "correct" feedback. The stat stays exactly as seeded
+  // (seedFactStats fabricates one correct attempt so the skill counts as
+  // learned) — the item recorded no outcome of its own.
+  await page.waitForTimeout(1200);
+  await expect(page.locator('.reward-pop')).toHaveCount(0);
+  const nextHidden = await page.evaluate(
+    () => (document.querySelector('.daily-next') as HTMLButtonElement | null)?.hidden,
+  );
+  expect(nextHidden).toBe(true);
+  const feedback = await page.evaluate(
+    () => document.querySelector('.feedback')?.textContent ?? '',
+  );
+  expect(feedback).not.toContain('Đúng rồi');
+  await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
+  const stat = await page.evaluate(() => window.__game?.snapshot()?.factStats['sk:en-trace-lower']);
+  expect(stat).toEqual(expect.objectContaining({ attempts: 1, correct: 1, box: 1 }));
+  expect(errors).toEqual([]);
+});

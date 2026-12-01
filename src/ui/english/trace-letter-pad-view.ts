@@ -14,6 +14,8 @@ export interface TracePadView {
   readonly svg: SVGSVGElement;
   readonly dots: readonly HTMLButtonElement[];
   playDemo(index: number): Promise<void>;
+  /** R246 (4): stops a running demo (destroy leaves mid-demo). */
+  cancelDemo(): void;
   addInkPoint(stroke: number, p: TracePoint): void;
   clearInk(stroke: number): void;
   markStrokeDone(stroke: number): void;
@@ -70,6 +72,11 @@ export function buildTracePadView(glyph: TraceGlyph, doc: Document): TracePadVie
     return dot;
   });
 
+  // R246 (4): the running demo animation, so destroy() can cancel it —
+  // leaving mid-demo must not let the demo's continuation finish the
+  // letter (the tapDot await resolves when the animation is cancelled).
+  let demoAnimation: Animation | null = null;
+
   const playDemo = async (index: number): Promise<void> => {
     demo.setAttribute('d', glyph.strokes[index]?.d ?? '');
     let len = 0;
@@ -82,12 +89,18 @@ export function buildTracePadView(glyph: TraceGlyph, doc: Document): TracePadVie
       demo.style.strokeDasharray = String(len);
       demo.style.strokeDashoffset = String(len);
       try {
-        await demo.animate([{ strokeDashoffset: String(len) }, { strokeDashoffset: '0' }], {
-          duration: 900,
-          easing: 'linear',
-        }).finished;
+        demoAnimation = demo.animate(
+          [{ strokeDashoffset: String(len) }, { strokeDashoffset: '0' }],
+          {
+            duration: 900,
+            easing: 'linear',
+          },
+        );
+        await demoAnimation.finished;
       } catch {
         // Aborted (widget destroyed mid-demo) — fall through.
+      } finally {
+        demoAnimation = null;
       }
     }
     demo.setAttribute('d', '');
@@ -100,6 +113,11 @@ export function buildTracePadView(glyph: TraceGlyph, doc: Document): TracePadVie
     svg,
     dots,
     playDemo,
+    /** R246 (4): stops a running demo (destroy leaves mid-demo). */
+    cancelDemo(): void {
+      demoAnimation?.cancel();
+      demoAnimation = null;
+    },
     addInkPoint(stroke, p) {
       const ink = inks[stroke];
       if (!ink) return;

@@ -81,6 +81,9 @@ export function mountTraceLetterPad(
 
   /** Feed one point to the checker, draw it, and handle the result. */
   const feedPoint = (p: TracePoint, fromDrag = false): TraceProgress => {
+    // R246 (4): defence in depth — once the pad is done (destroyed or
+    // finished) no point may feed the checker or finish the letter.
+    if (done) return { hint: null, strokeDone: false, allDone: false, strokeIndex };
     const result = checker.addPoint(p);
     view.addInkPoint(strokeIndex, p);
     if (result.hint === 'start' || result.hint === 'direction') {
@@ -239,6 +242,11 @@ export function mountTraceLetterPad(
       renderGloss(gloss, options, doc);
     },
     destroy(): void {
+      // R246 (4): leaving mid-demo must not record the answer — mark the
+      // pad done (the tapDot continuation stops at its `done` guard) and
+      // cancel the demo animation (its await resolves at once).
+      done = true;
+      view.cancelDemo();
       abort.abort();
       root.remove();
     },
