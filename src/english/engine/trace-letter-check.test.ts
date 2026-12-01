@@ -147,10 +147,7 @@ describe('createTraceChecker', () => {
     // backwards (checkpoints 14 apart along the stroke, 4.8 across the
     // corner) and the pad auto-demoed mid-drag; the 'a' circle closes on
     // its own start dot, which used to read as a reversal.
-    for (const glyph of [
-      TRACE_GLYPHS_UPPER.A as TraceGlyph,
-      TRACE_GLYPHS_LOWER.a as TraceGlyph,
-    ]) {
+    for (const glyph of [TRACE_GLYPHS_UPPER.A as TraceGlyph, TRACE_GLYPHS_LOWER.a as TraceGlyph]) {
       const checker = createTraceChecker(glyph);
       const pts = sampleTraceStroke(glyph.strokes[0]?.d as string);
       const dense: TracePoint[] = [];
