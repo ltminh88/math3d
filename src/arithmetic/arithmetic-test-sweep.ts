@@ -21,6 +21,22 @@ function checkStep(step: ReasoningStep, where: string): void {
     expect(new Set(labels).size, `${where} distinct options`).toBe(labels.length);
     return;
   }
+  if (step.kind === 'multi') {
+    // A multi step offers ≥ 2 distinct options with at least one correct
+    // and at least one wrong (filter-threshold, Math plan Phase 3).
+    expect(step.options.length, `${where} options`).toBeGreaterThanOrEqual(2);
+    expect(
+      step.options.filter((o) => o.correct).length,
+      `${where} some correct`,
+    ).toBeGreaterThanOrEqual(1);
+    expect(
+      step.options.filter((o) => !o.correct).length,
+      `${where} some wrong`,
+    ).toBeGreaterThanOrEqual(1);
+    const labels = step.options.map((o) => JSON.stringify(o.label));
+    expect(new Set(labels).size, `${where} distinct options`).toBe(labels.length);
+    return;
+  }
   if (step.kind === 'verdict') {
     // A verdict step shows a full worked equation in its statement; when false it
     // must carry the fix (the right value), never a bare "Sai".

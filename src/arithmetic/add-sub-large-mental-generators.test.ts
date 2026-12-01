@@ -43,6 +43,8 @@ describe('mentalRoundLarge', () => {
           expect(answer).toBe(op === 'add' ? a + b : a - b);
           expect(answer).toBeGreaterThanOrEqual(0);
           expect(answer).toBeLessThanOrEqual(maxSum);
+          // R239: mental-add never lands exactly on maxSum (a + b < maxSum).
+          if (op === 'add') expect(a + b).toBeLessThan(maxSum);
         }
       }
     }
@@ -71,6 +73,9 @@ describe('threeSumLarge', () => {
           } else {
             expect((b + c) % unit).toBe(0);
             expect(answer).toBe(a - b - c);
+            // R239: a < maxSum — a = maxSum would be one digit longer than
+            // the skill's range.
+            expect(a).toBeLessThan(maxSum);
           }
           expect(answer).toBeGreaterThanOrEqual(0);
           expect(answer).toBeLessThanOrEqual(maxSum);

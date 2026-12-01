@@ -200,6 +200,93 @@ test('column-calc: B2 reaches the column skill, its scene draws, digits + carry 
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 });
 
+test('missing-digit-column: B55 reaches sub-4digit at T2+, its "?" scene draws and solves', async ({
+  page,
+}, info) => {
+  const touch = isTouch(info);
+  // Desktop only (same diagnosis as the B63 column test above): the form
+  // needs sub-4digit at T2 (box >= 3), and the tablet solver needs ~20 s
+  // per number entry under SwiftShader, so on tablet the box never promotes
+  // and the form can never appear. Desktop covers the form; the B2 test
+  // covers the column scene on tablet.
+  test.skip(
+    info.project.name !== 'desktop-chromium',
+    'B55 missing-digit needs box >= 3; the tablet solver is too slow for advanceMs',
+  );
+  // Replays are slow under SwiftShader; the budget is 20 minutes like the B2 test.
+  test.setTimeout(SLOW_TEST_MS * 5);
+  await pinProfileUuid(page);
+  await boot(page);
+  await unpinProfileUuid(page);
+  await openPicker(page, touch);
+  // B55 lives in topic 10, which is closed by default (only the current
+  // topic is open) — its row is hidden until the topic is opened.
+  await openTopic(page, 10, touch);
+  await pickLesson(page, 55, touch);
+  await expect(page.locator('#dialog-content')).toContainText(/Bài 55.*Câu 1\/6/);
+  const panel = page.locator('#dialog-content');
+  let runs = 0;
+  let solvedMissingDigit = false;
+  for (;;) {
+    const state = await page.evaluate(() => window.__lesson?.state() ?? null);
+    if (!state) throw new Error('lesson hook missing');
+    if (state.index >= state.total) {
+      runs++;
+      if (runs >= 8) throw new Error('sub-4digit missing-digit item not found in 8 B55 replays');
+      const replay = page.locator('#lesson-replay');
+      if (touch) await replay.tap();
+      else await replay.click();
+      await expect(panel).toContainText(/Bài 55.*Câu 1\/6/);
+      continue;
+    }
+    if (state.kind !== 'skill') throw new Error('B55 has no quiz items');
+    if (state.skillId !== 'sub-4digit') {
+      await solveSkillItem(page, touch);
+      await clickNext(page, touch);
+      continue;
+    }
+    // The sub-4digit item: the column and missing-digit forms draw the
+    // scene, the other forms do not. The missing-digit form is the one whose
+    // story asks for the missing digit (verified offline with lessonSeed +
+    // planLessonRun: it appears in replay 2 of the pinned profile).
+    const scene = panel.locator('.daily-scene svg.dialog-scene');
+    if ((await scene.count()) === 0) {
+      await solveSkillItem(page, touch);
+      await clickNext(page, touch);
+      continue;
+    }
+    await expect(scene).toBeVisible();
+    // The label shows '?' for hidden digits (R244: it used to leak them).
+    await expect(scene).toHaveAttribute('aria-label', /^Đặt tính: [\d?]+ [+\u2212] [\d?]+$/);
+    const story = await panel.textContent();
+    // The story starts "Tìm chữ số còn thiếu:" (capital T, R244 wording).
+    if (!story?.toLowerCase().includes('tìm chữ số còn thiếu')) {
+      // The plain column form: solve it and keep replaying for the missing digit.
+      await solveSkillItem(page, touch);
+      await clickNext(page, touch);
+      continue;
+    }
+    // The missing-digit form: the result row is filled (R244), so only the
+    // one or two hidden digits show '?' — and each step names the hidden
+    // digit's place.
+    const sceneText = await scene.evaluate((el) => el.textContent ?? '');
+    const questionMarks = sceneText.split('?').length - 1;
+    expect(questionMarks).toBeGreaterThanOrEqual(1);
+    expect(questionMarks).toBeLessThanOrEqual(2);
+    await expect(panel).toContainText('Chữ số còn thiếu ở hàng');
+    await solveSkillItem(page, touch);
+    await clickNext(page, touch);
+    solvedMissingDigit = true;
+    break;
+  }
+  expect(solvedMissingDigit, 'a missing-digit-column item was played').toBe(true);
+  // After the missing-digit item, the run continues (next item) or finishes.
+  await expect(panel).toContainText(/Câu \d\/6|Xong bài 55!/);
+  await waitDialogSettled(page);
+  await page.locator('#close-dialog').click();
+  await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
+});
+
 test('column form: B63 reaches add-5digit at T2+, its 5-column scene draws and solves', async ({
   page,
 }, info) => {

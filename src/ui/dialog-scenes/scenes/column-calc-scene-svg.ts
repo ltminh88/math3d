@@ -44,7 +44,20 @@ function renderColumnCalc(scene: ColumnCalcScene): SVGElement {
   const x0 = (WIDTH - blockW) / 2;
   const opX = x0 + 20;
   const colCenter = (col: number): number => x0 + 56 + (n - 1 - col) * pitch + pitch / 2;
-  const svg = sceneRoot(WIDTH, HEIGHT, `Đặt tính: ${scene.top} ${scene.op} ${scene.bottom}`);
+  // A hidden digit (missing-digit-column) shows as '?' in its place.
+  const isHidden = (row: 'top' | 'bottom' | 'result', col: number): boolean =>
+    scene.hidden?.some((h) => h.row === row && h.col === col) ?? false;
+  // The label must not leak a hidden digit (R244): show '?' for it, as drawn.
+  const displayOf = (value: number, row: 'top' | 'bottom'): string =>
+    String(value)
+      .split('')
+      .map((d, i, ds) => (isHidden(row, ds.length - 1 - i) ? '?' : d))
+      .join('');
+  const svg = sceneRoot(
+    WIDTH,
+    HEIGHT,
+    `Đặt tính: ${displayOf(scene.top, 'top')} ${scene.op} ${displayOf(scene.bottom, 'bottom')}`,
+  );
 
   // Focus column: a gold rect behind the whole column.
   svg.append(
@@ -64,13 +77,26 @@ function renderColumnCalc(scene: ColumnCalcScene): SVGElement {
     svg.append(dsLabel(colCenter(col + 1), CARRY_Y, '1'));
   }
 
-  // Operands, left-to-right in DOM order (most significant first).
+  // Operands, left-to-right in DOM order (most significant first). A hidden
+  // digit (missing-digit-column) shows as '?' in its place.
   for (let col = n - 1; col >= 0; col--) {
     if (col < digitCount(scene.top)) {
-      svg.append(dsLabel(colCenter(col), TOP_Y, String(digitAt(scene.top, col))));
+      svg.append(
+        dsLabel(
+          colCenter(col),
+          TOP_Y,
+          isHidden('top', col) ? '?' : String(digitAt(scene.top, col)),
+        ),
+      );
     }
     if (col < digitCount(scene.bottom)) {
-      svg.append(dsLabel(colCenter(col), BOTTOM_Y, String(digitAt(scene.bottom, col))));
+      svg.append(
+        dsLabel(
+          colCenter(col),
+          BOTTOM_Y,
+          isHidden('bottom', col) ? '?' : String(digitAt(scene.bottom, col)),
+        ),
+      );
     }
   }
   svg.append(dsLabel(opX, BOTTOM_Y, scene.op));
@@ -85,16 +111,27 @@ function renderColumnCalc(scene: ColumnCalcScene): SVGElement {
     }),
   );
 
-  // Result row: the buggy digits for find-error, the confirmed digits, or '?'.
+  // Result row: the buggy digits for find-error, the confirmed digits, '?'
+  // for unfilled columns, and '?' for hidden digits (missing-digit-column).
+  // A missing-digit scene shows the given result: a column past the
+  // result's length has no digit at all, so it renders nothing there —
+  // the plain column form keeps its '?' (that column is a real step whose
+  // answer is 0). Without this, a 3-digit result under 4-digit operands
+  // drew a phantom '?' in the leading column (R244 e2e: 3 '?' not 2).
   for (let col = n - 1; col >= 0; col--) {
+    if (scene.buggy === undefined && scene.hidden !== undefined && col >= digitCount(result)) {
+      continue;
+    }
     const text =
       scene.buggy !== undefined
         ? col < scene.buggy.length
           ? String(scene.buggy[col])
           : ''
-        : scene.filled[col] !== undefined
-          ? String(scene.filled[col])
-          : '?';
+        : isHidden('result', col)
+          ? '?'
+          : scene.filled[col] !== undefined
+            ? String(scene.filled[col])
+            : '?';
     if (text !== '') svg.append(dsLabel(colCenter(col), RESULT_Y, text));
   }
   return svg;

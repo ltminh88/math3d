@@ -148,6 +148,54 @@ describe('column-calc scene', () => {
     }
   });
 
+  it('shows "?" for hidden digits (missing-digit-column, Phase 3)', () => {
+    const svg = render({
+      kind: 'column-calc',
+      op: '+',
+      top: 2345,
+      bottom: 1111,
+      // The result row is filled (R244): only the hidden digits show '?'.
+      filled: [6, 5, 4, 3],
+      carries: [],
+      focusCol: 3,
+      hidden: [
+        { row: 'top', col: 3 },
+        { row: 'result', col: 0 },
+      ],
+    });
+    // Two "?": the hidden top thousands digit and the hidden result units digit.
+    expect(count(svg, '?')).toBe(2);
+    // The hidden digits 2 and 6 appear nowhere; the visible digits do.
+    expect(svg).not.toContain('>2<');
+    expect(svg).not.toContain('>6<');
+    for (const d of ['3', '4', '5', '1']) expect(svg).toContain(`>${d}<`);
+    // The aria-label hides the digits too (R244): no bare 2345 or 3456 in it.
+    expect(svg).toContain('aria-label="Đặt tính: ?345 + 1111"');
+    // Focus rect behind the thousands column (centre 142, x = 114).
+    expect(svg).toContain('x="114"');
+  });
+
+  it('draws no phantom "?" past a short result (missing-digit-column, R244 e2e)', () => {
+    // 4567 − 3789 = 778: the result has 3 digits under 4-digit operands.
+    // The leading result column has no digit at all — it must not draw '?'.
+    const svg = render({
+      kind: 'column-calc',
+      op: '−',
+      top: 4567,
+      bottom: 3789,
+      filled: [8, 7, 7],
+      carries: [],
+      focusCol: 3,
+      hidden: [{ row: 'top', col: 3 }],
+    });
+    // One "?": only the hidden top thousands digit (4); the result row
+    // shows 778 right-aligned with the leading column blank.
+    expect(count(svg, '?')).toBe(1);
+    expect(svg).not.toContain('>4<');
+    for (const d of ['5', '6', '7', '3', '8', '9']) expect(svg).toContain(`>${d}<`);
+    expect(svg).toContain('aria-label="Đặt tính: ?567 − 3789"');
+  });
+
   it('fits six columns (find-error T3, result up to 100 000) inside the viewBox', () => {
     const svg = render({
       kind: 'column-calc',

@@ -38,16 +38,17 @@ export const mentalRoundLarge =
     const opSign = op === 'add' ? '+' : '−';
     const prompt = op === 'add' ? 'askSum' : 'askDiff';
     // Bounds keep the second operand's range non-empty: add leaves room
-    // for b ≥ min, sub keeps b < a (so the answer is never 0 by a degenerate
-    // a − a draw).
-    const aMax = op === 'add' ? maxSum / unit - min / unit : maxSum / unit - 1;
+    // for b ≥ min AND keeps a + b < maxSum (R239: ~20% of draws hit exactly
+    // maxSum otherwise), sub keeps b < a (so the answer is never 0 by a
+    // degenerate a − a draw).
+    const aMax = op === 'add' ? maxSum / unit - min / unit - 1 : maxSum / unit - 1;
     const aMin = op === 'add' ? min / unit : min / unit + 1;
     for (let t = 0; t < 500; t++) {
       const aUnits = randInt(rng, aMin, aMax);
       const a = aUnits * unit;
       let b: number;
       if (op === 'add') {
-        const bUnits = randInt(rng, min / unit, maxSum / unit - aUnits);
+        const bUnits = randInt(rng, min / unit, maxSum / unit - aUnits - 1);
         b = bUnits * unit;
       } else {
         const bUnits = randInt(rng, min / unit, aUnits - 1);
@@ -78,7 +79,8 @@ const roundPairTarget = (rng: Rng, maxSum: number): number => {
  * a + b round. Sub: a − b − c with b + c round, so a − (b + c) is the
  * grouping. The operands are ordinary numbers (only the pair sum is
  * round); every operand is at least the skill's minimum (1 000 / 10 000)
- * and the result stays in range, never negative.
+ * and the result stays in range, never negative. Sub keeps a < maxSum
+ * (R239: a = maxSum would be one digit longer than the skill's range).
  */
 export const threeSumLarge =
   (skillId: string, maxSum: number, op: LargeOp): ReasoningGenerator =>
@@ -96,10 +98,10 @@ export const threeSumLarge =
           numberStep(ref('askSum'), round + c),
         ]);
       }
-      const a = randInt(rng, round + min, maxSum);
+      const a = randInt(rng, round + min, maxSum - 1);
       if (a - round < 0) continue;
       return arithmeticItem(skillId, tier, ref('threeSumCalc', { a, op: '−', b: x, c: y }), [
-        numberStep(ref('askDiff'), a - round),
+        numberStep(ref('askResult'), a - round),
       ]);
     }
     const [a, b, c] = THREE_SUM_FALLBACK[maxSum]?.[op] ?? [3000, 2000, 4000];
@@ -108,6 +110,6 @@ export const threeSumLarge =
       skillId,
       tier,
       ref('threeSumCalc', { a, op: op === 'add' ? '+' : '−', b, c }),
-      [numberStep(ref(op === 'add' ? 'askSum' : 'askDiff'), answer)],
+      [numberStep(ref(op === 'add' ? 'askSum' : 'askResult'), answer)],
     );
   };
