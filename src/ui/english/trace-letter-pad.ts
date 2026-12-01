@@ -1,18 +1,180 @@
-// Trace-letter pad — owned by expansion Phase 3A (letter tracing).
-// This stub keeps the mount dispatch complete so the kind, the skill ids and
-// the answer check exist as contracts; the planner never yields the kind
-// until 3A fills the stage map (see `content/trace-stage-skills.ts`).
+// Trace-letter pad (expansion Phase 3A): the child traces a printed letter
+// along a grey guide, starting at each stroke's numbered green dot. The
+// checker is pure — the pad only feeds it pointer points and draws ink.
+// The run's miss budget never fires for trace (checkAnswer is always
+// correct), so "3 misses → auto-demo" is pad-internal: after three failed
+// attempts at a stroke the pad plays the demo for that stroke. The demo
+// only shows the way — the child still traces the stroke to finish it.
+// The Phase 0 contracts have no channel for the pad to mark a
+// demo-assisted finish as not-correct, so such a finish still counts as
+// correct (flagged as an open point in the PR body).
+import type { TraceGlyph } from '../../english/content/trace-glyphs-lower';
+import { TRACE_GLYPHS_LOWER } from '../../english/content/trace-glyphs-lower';
+import { TRACE_GLYPHS_UPPER } from '../../english/content/trace-glyphs-upper';
+import {
+  createTraceChecker,
+  sampleTraceStroke,
+  type TracePoint,
+  type TraceProgress,
+} from '../../english/engine/trace-letter-check';
 import type { TraceLetterItem } from '../../english/english-types';
-import type {
-  EnglishWidget,
-  EnglishWidgetHooks,
-  EnglishWidgetOptions,
+import { tei } from './english-strings';
+import {
+  type EnglishWidget,
+  type EnglishWidgetHooks,
+  type EnglishWidgetOptions,
+  renderGloss,
+  widgetRoot,
 } from './english-widget-layout';
+import { buildTracePadView } from './trace-letter-pad-view';
+
+const MISSES_BEFORE_DEMO = 3;
 
 export function mountTraceLetterPad(
-  _item: TraceLetterItem,
-  _hooks: EnglishWidgetHooks,
-  _options: EnglishWidgetOptions,
+  item: TraceLetterItem,
+  hooks: EnglishWidgetHooks,
+  options: EnglishWidgetOptions,
 ): EnglishWidget {
-  throw new Error('trace-letter pad is owned by expansion Phase 3A — not written yet');
+  const doc = options.doc ?? document;
+  const glyph = (item.case === 'lower' ? TRACE_GLYPHS_LOWER : TRACE_GLYPHS_UPPER)[item.letter] as
+    | TraceGlyph
+    | undefined;
+  if (!glyph) throw new Error(`trace-letter-pad: no glyph for ${item.letter}`);
+  const checker = createTraceChecker(glyph);
+  const { root, body, gloss } = widgetRoot(item, tei('cueTrace'), doc, options);
+  const view = buildTracePadView(glyph, doc);
+  body.append(view.pad);
+
+  let done = false;
+  let demoPlaying = false;
+  let misses = 0;
+  let strokeIndex = 0;
+  let activePointer: number | null = null;
+  const abort = new AbortController();
+  const signal = { signal: abort.signal };
+
+  const runDemo = (index: number): Promise<void> => {
+    demoPlaying = true;
+    return view.playDemo(index).finally(() => {
+      demoPlaying = false;
+    });
+  };
+
+  const finish = (): void => {
+    done = true;
+    view.lock();
+    options.speak?.onSpeak();
+    hooks.onAttempt({ kind: 'trace-letter' });
+    hooks.onSolved();
+  };
+
+  /** Feed one point to the checker, draw it, and handle the result. */
+  const feedPoint = (p: TracePoint): TraceProgress => {
+    const result = checker.addPoint(p);
+    view.addInkPoint(strokeIndex, p);
+    if (result.hint === 'start' || result.hint === 'direction') {
+      misses++;
+      view.pulseDot(strokeIndex);
+      if (misses >= MISSES_BEFORE_DEMO) {
+        misses = 0;
+        activePointer = null;
+        void runDemo(strokeIndex);
+      }
+    }
+    strokeIndex = result.strokeIndex;
+    if (result.strokeDone) {
+      view.markStrokeDone(result.strokeIndex - 1);
+      misses = 0;
+    }
+    if (result.allDone) finish();
+    return result;
+  };
+
+  const toViewBox = (e: PointerEvent): TracePoint => {
+    const rect = view.svg.getBoundingClientRect();
+    return {
+      x: ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100,
+      y: ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100,
+    };
+  };
+
+  view.pad.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (done || demoPlaying || activePointer !== null) return;
+      if ((e.target as Element | null)?.closest('button')) return;
+      e.preventDefault();
+      const result = feedPoint(toViewBox(e));
+      // A drag starts only when the point was accepted (start dot, resume,
+      // or a point on the path) — a miss leaves the pad waiting for the dot.
+      if (!done && result.hint === null) {
+        activePointer = e.pointerId;
+        try {
+          view.svg.setPointerCapture(e.pointerId);
+        } catch {
+          // Pointer already released — the drag ends on pointerup anyway.
+        }
+      }
+    },
+    signal,
+  );
+  view.pad.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerId !== activePointer || done || demoPlaying) return;
+      e.preventDefault();
+      feedPoint(toViewBox(e));
+    },
+    signal,
+  );
+  view.pad.addEventListener(
+    'pointerup',
+    (e) => {
+      if (e.pointerId === activePointer) activePointer = null;
+    },
+    signal,
+  );
+  view.pad.addEventListener(
+    'pointercancel',
+    (e) => {
+      if (e.pointerId !== activePointer) return;
+      activePointer = null;
+      checker.resetStroke();
+      view.clearInk(strokeIndex);
+      misses = 0;
+    },
+    signal,
+  );
+
+  /** Tap/keyboard alternative (Q7, WCAG 2.5.7): tap the dots in order. */
+  const tapDot = async (i: number): Promise<void> => {
+    if (done || demoPlaying || i !== strokeIndex) return;
+    await runDemo(i);
+    if (done) return;
+    for (const p of sampleTraceStroke(glyph.strokes[i]?.d ?? '')) feedPoint(p);
+  };
+  for (let i = 0; i < view.dots.length; i++) {
+    view.dots[i]?.addEventListener('click', () => void tapDot(i), signal);
+  }
+
+  return {
+    element: root,
+    revealAnswer(): void {
+      if (done) return;
+      // The run never reveals a trace round (the budget cannot miss), but a
+      // revealed pad must still show the whole letter and lock the input.
+      view.revealAll();
+      done = true;
+    },
+    helpOnce(): void {
+      if (!done && !demoPlaying) void runDemo(strokeIndex);
+    },
+    showGloss(): void {
+      renderGloss(gloss, options, doc);
+    },
+    destroy(): void {
+      abort.abort();
+      root.remove();
+    },
+  };
 }

@@ -3,9 +3,9 @@
 // hints 'direction' without advancing, one skipped checkpoint is forgiven,
 // multi-stroke letters need each stroke's own start dot.
 import { describe, expect, it } from 'vitest';
+import type { TraceGlyph } from '../content/trace-glyphs-lower';
 import { TRACE_GLYPHS_LOWER } from '../content/trace-glyphs-lower';
 import { TRACE_GLYPHS_UPPER } from '../content/trace-glyphs-upper';
-import type { TraceGlyph } from '../content/trace-glyphs-lower';
 import { createTraceChecker, sampleTraceStroke, type TracePoint } from './trace-letter-check';
 
 const lineGlyph: TraceGlyph = {
@@ -122,9 +122,9 @@ describe('createTraceChecker', () => {
     const lowerA = TRACE_GLYPHS_LOWER['a'] as TraceGlyph;
     const checker = createTraceChecker(lowerA);
     const cps = sampleTraceStroke(lowerA.strokes[0]?.d as string);
-    expect(checker.addPoint(cps[0]).strokeDone).toBe(false);
-    expect(checker.addPoint(cps[1]).strokeDone).toBe(false);
-    expect(checker.addPoint(cps[2]).strokeDone).toBe(false);
+    expect(checker.addPoint(cps[0] as TracePoint).strokeDone).toBe(false);
+    expect(checker.addPoint(cps[1] as TracePoint).strokeDone).toBe(false);
+    expect(checker.addPoint(cps[2] as TracePoint).strokeDone).toBe(false);
     const start = lowerA.strokes[0]?.start as readonly [number, number];
     const resumed = checker.addPoint({ x: start[0], y: start[1] });
     expect(resumed.hint).toBeNull();
