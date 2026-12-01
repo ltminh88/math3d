@@ -69,7 +69,7 @@ it('fresh stats: one sticker per playable catalog skill and table, none earned',
   });
 });
 
-it('every playable catalog skill has exactly one sticker; the eight new-kind skills have none', () => {
+it('every playable catalog skill has exactly one sticker; the five 3B new-kind skills have none', () => {
   const stickers = deriveStickers({});
   const skillStickers = stickers.filter((s) => s.id.startsWith('sk:'));
   const playable = SKILL_CATALOG.filter(
@@ -78,13 +78,12 @@ it('every playable catalog skill has exactly one sticker; the eight new-kind ski
   expect(skillStickers).toHaveLength(playable.length);
   const ids = new Set(skillStickers.map((s) => s.id.slice(3)));
   expect([...ids].sort()).toEqual(playable.map((s) => s.id).sort());
-  // R204: the eight new-kind skills (3A/3B own their stage maps) have no sticker.
+  // R204: the five 3B new-kind skills (3B owns their stage map) have no
+  // sticker yet. The three 3A trace skills are playable since the 3A stage
+  // map filled (R238), so they have stickers like any playable skill.
   for (const id of [
-    'en-trace-lower',
-    'en-trace-upper',
     'en-initial-sound-match',
     'en-listen-sentence',
-    'en-look-trace',
     'en-look-initial-sound-match',
     'en-look-listen-sentence',
     'en-look-read-answer',
@@ -97,10 +96,10 @@ it('every playable catalog skill has exactly one sticker; the eight new-kind ski
 
 it('R204: a box-4 stat for an unplayable skill earns no sticker (stale stats stay hidden)', () => {
   const stickers = deriveStickers({
-    'sk:en-trace-lower': stat(4),
+    'sk:en-initial-sound-match': stat(4),
     'sk:en-look-read-answer': stat(4),
   });
-  expect(stickers.find((s) => s.id === 'sk:en-trace-lower')).toBeUndefined();
+  expect(stickers.find((s) => s.id === 'sk:en-initial-sound-match')).toBeUndefined();
   expect(stickers.find((s) => s.id === 'sk:en-look-read-answer')).toBeUndefined();
   expect(topicProgress(stickers, 'english')).toEqual({
     earned: 0,
