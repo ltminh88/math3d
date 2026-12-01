@@ -1,0 +1,23 @@
+/* Read and answer (expansion Phase 3B): each text line has its own speaker
+   button; the question sits above the choice buttons. */
+.english-read-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.english-read-line .english-line-speaker {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--gold-deep);
+  border-radius: 12px;
+  background: #fff8e1;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}

@@ -619,6 +619,8 @@ describe('generateItem for the three 3B kinds', () => {
         expect(item.kind).toBe('same-initial-sound');
         if (item.kind !== 'same-initial-sound') continue;
         expect(item.sound).toBe(letter);
+        // Tier 1 shows the letter; the hear-only form is tier 2–3.
+        expect(item.hearOnly).toBeUndefined();
         expect(item.choices).toHaveLength(6);
         // No picture twice: the Look bank reuses pictures (a phrase shares
         // its head word's picture), so the generator picks fresh pictures.
@@ -655,6 +657,7 @@ describe('generateItem for the three 3B kinds', () => {
         );
         expect(item.kind).toBe('same-initial-sound');
         if (item.kind !== 'same-initial-sound') continue;
+        expect(item.hearOnly).toBeUndefined();
         expect(item.choices).toHaveLength(6);
         // No picture twice: the Look bank reuses pictures (a phrase shares
         // its head word's picture), so the generator picks fresh pictures.
@@ -675,6 +678,21 @@ describe('generateItem for the three 3B kinds', () => {
           expect(initialSoundOf(choice.word)).not.toBe(targetSound);
         }
       }
+    }
+  });
+
+  it('same-initial-sound: tier 2–3 hides the letter (hear-only form)', () => {
+    for (const tier of [2, 3] as const) {
+      const item = generateItem(
+        'en-initial-sound-match',
+        'same-initial-sound',
+        tier,
+        unitForStage(10),
+        gen(7),
+      );
+      expect(item.kind).toBe('same-initial-sound');
+      if (item.kind !== 'same-initial-sound') continue;
+      expect(item.hearOnly).toBe(true);
     }
   });
 

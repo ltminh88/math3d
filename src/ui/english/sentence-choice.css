@@ -1,0 +1,13 @@
+/* Sentence choice (expansion Phase 3B): the sentence buttons stack in one
+   column and wrap, so a 3–4-word sentence fits at 360 px. */
+.english-sentence-grid {
+  grid-template-columns: 1fr;
+}
+
+.english-sentence-grid .english-sentence-choice {
+  min-height: 56px;
+  padding: 10px 14px;
+  font-size: 18px;
+  line-height: 1.35;
+  text-align: left;
+}

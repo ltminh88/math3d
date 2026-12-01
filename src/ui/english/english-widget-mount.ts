@@ -104,6 +104,7 @@ export function mountWidget(
   const options: EnglishWidgetOptions = {
     glosses: glossesFor(item),
     ...(traits.speakPrompt ? { speak: { onSpeak: () => onSpeak(speakTextFor(item)) } } : {}),
+    speakLine: (text: string) => onSpeak(text),
     hideWord,
   };
   switch (item.kind) {

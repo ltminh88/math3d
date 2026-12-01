@@ -1,0 +1,14 @@
+/* Same initial sound (expansion Phase 3B): the target letter shows big in
+   the show-letter form; the grid is 3 columns of pictures; the Check button
+   sits centred under the grid. */
+.english-sound-letter {
+  margin: 0 0 12px;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+
+.english-initial-sound-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}

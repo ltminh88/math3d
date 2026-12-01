@@ -139,7 +139,7 @@ function pickFreshPictures(
 
 export function initialSoundItem(
   skillId: EnglishSkillId,
-  _tier: SkillTier,
+  tier: SkillTier,
   unit: EnglishUnit,
   rng: Rng,
 ): EnglishItem {
@@ -182,5 +182,8 @@ export function initialSoundItem(
     sound: target.letter,
     choices,
     answers: answers.map((w) => w.word),
+    // Two forms, by tier (the listenOnly precedent): tier 1 shows the
+    // letter, tier 2–3 hides it and the child only hears it.
+    ...(tier >= 2 ? { hearOnly: true } : {}),
   };
 }

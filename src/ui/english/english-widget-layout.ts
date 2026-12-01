@@ -30,6 +30,8 @@ export interface EnglishWidgetOptions {
   readonly doc?: Document;
   /** "🔊 Nghe" button: the run speaks the item's text (3B). */
   readonly speak?: { readonly onSpeak: () => void };
+  /** Per-line speaker (3B read-and-answer): the widget speaks one line. */
+  readonly speakLine?: (text: string) => void;
   /** Tier 3 listen-only: hide the word text when audio exists (3B). */
   readonly hideWord?: boolean;
 }
