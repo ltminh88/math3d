@@ -50,13 +50,14 @@ Four new question forms for the four large add/sub skills
 - `pickForm` is untouched (frozen after Phase 1) — it picks uniformly
   among the eligible forms. `find-unknown`, `missing-digit-column`: T2+;
   `filter-threshold`: T3; `bracket-expr`: T3, 5-digit only.
-- Calc weight (R235) is unchanged in kind — calc ×3, column ×2 at every
-  tier — but the four new single rows shift the shares: T1 calc 1/2,
-  column 1/3, mental-round 1/6 (unchanged); T2 4-digit calc 3/11, column
-  2/11, others 1/11; T2 5-digit calc 3/10, column 1/5, others 1/10; T3
-  4-digit calc 1/4, column 1/6, others 1/12; T3 5-digit calc 3/13,
-  column 2/13, others 1/13. The deterministic row-count test (R239) pins
-  these fractions.
+- Calc weight (R235) is unchanged in kind — calc ×3 at T1, +2 at T2, +1 at
+  T3 (R244: calc must stay ≥ 1/3 at every tier), column ×2 at every tier
+  — but the four new single rows shift the shares: T1 calc 1/2,
+  column 1/3, mental-round 1/6 (unchanged); T2 4-digit calc 5/13, column
+  2/13, others 1/13; T2 5-digit calc 5/12, column 1/6, others 1/12; T3
+  4-digit calc 2/5, column 2/15, others 1/15; T3 5-digit calc 3/8,
+  column 1/8, others 1/16. The deterministic row-count test (R239, R244)
+  pins these fractions and asserts calc ≥ 1/3 at every tier.
 - Fingerprint: every form has its own story key, so all ten forms of
   `add-5digit` fingerprint differently (M5 test in
   `add-sub-large-forms.test.ts` — twelve story keys: the unknown reuses the
@@ -76,10 +77,10 @@ sort-order churn.
 
 | Skill | T1 P2 → P3 | T2 P2 → P3 | T3 P2 → P3 | shapes (t1) |
 |---|---|---|---|---|
-| add-4digit | 1714 → 1705 | 1833 → 1847 | 1812 → 1880 | 3 → 3 |
-| sub-4digit | 1693 → 1693 | 1820 → 1845 | 1806 → 1854 | 3 → 3 |
-| add-5digit | 1739 → 1730 | 1986 → 1985 | 1981 → 1992 | 3 → 3 |
-| sub-5digit | 1700 → 1700 | 1986 → 1988 | 1984 → 1994 | 3 → 3 |
+| add-4digit | 1714 → 1705 | 1833 → 1869 | 1812 → 1894 | 3 → 3 |
+| sub-4digit | 1693 → 1693 | 1820 → 1868 | 1806 → 1899 | 3 → 3 |
+| add-5digit | 1739 → 1730 | 1986 → 1991 | 1981 → 1993 | 3 → 3 |
+| sub-5digit | 1700 → 1700 | 1986 → 1989 | 1984 → 1991 | 3 → 3 |
 
 Why T1 dips a little for the add skills: the R239 nit capped mental-round
 addition at a + b < maxSum, shrinking its T1 pool from 45 round pairs to
@@ -87,8 +88,9 @@ addition at a + b < maxSum, shrinking its T1 pool from 45 round pairs to
 sub skills are untouched (their nit was a bound on a, not the pool). At
 T2/T3 the distinct counts RISE: the new forms add large pools (every
 find-unknown pair is a distinct item, every missing-digit position is one,
-filter draws four expressions), so the extra forms more than pay for their
-share of draws. Shapes stay 3 at T1 — no new T1 form.
+filter draws four expressions), and the R244 calc rows (+2 at T2, +1 at
+T3) give more weight to the large calc pool — so the extra forms more than
+pay for their share of draws. Shapes stay 3 at T1 — no new T1 form.
 
 Table B (lesson replays) is UNCHANGED for all six lessons: B54, B55, B63,
 B64, B65, B77 each stay at 0 in-run repeats, 0 seen in previous runs, 0%.

@@ -2371,16 +2371,16 @@
         "medianBeforeRepeat": 32
       },
       "t2": {
-        "distinct": 1845,
+        "distinct": 1868,
         "draws": 2000,
-        "firstRepeatAt": 10,
-        "medianBeforeRepeat": 124
+        "firstRepeatAt": 120,
+        "medianBeforeRepeat": 94
       },
       "t3": {
-        "distinct": 1854,
+        "distinct": 1899,
         "draws": 2000,
-        "firstRepeatAt": 91,
-        "medianBeforeRepeat": 74.5
+        "firstRepeatAt": 69,
+        "medianBeforeRepeat": 94
       },
       "shapes": 3
     },
@@ -2419,15 +2419,15 @@
         "medianBeforeRepeat": 41.5
       },
       "t2": {
-        "distinct": 1988,
+        "distinct": 1989,
         "draws": 2000,
-        "firstRepeatAt": 1126,
+        "firstRepeatAt": 353,
         "medianBeforeRepeat": null
       },
       "t3": {
-        "distinct": 1994,
+        "distinct": 1991,
         "draws": 2000,
-        "firstRepeatAt": 282,
+        "firstRepeatAt": 355,
         "medianBeforeRepeat": null
       },
       "shapes": 3
@@ -2443,16 +2443,16 @@
         "medianBeforeRepeat": 30.5
       },
       "t2": {
-        "distinct": 1847,
+        "distinct": 1869,
         "draws": 2000,
-        "firstRepeatAt": 34,
-        "medianBeforeRepeat": 79
+        "firstRepeatAt": 32,
+        "medianBeforeRepeat": 73
       },
       "t3": {
-        "distinct": 1880,
+        "distinct": 1894,
         "draws": 2000,
-        "firstRepeatAt": 124,
-        "medianBeforeRepeat": 100.5
+        "firstRepeatAt": 58,
+        "medianBeforeRepeat": 125
       },
       "shapes": 3
     },
@@ -2563,15 +2563,15 @@
         "medianBeforeRepeat": 50
       },
       "t2": {
-        "distinct": 1985,
+        "distinct": 1991,
         "draws": 2000,
-        "firstRepeatAt": 473,
+        "firstRepeatAt": 693,
         "medianBeforeRepeat": null
       },
       "t3": {
-        "distinct": 1992,
+        "distinct": 1993,
         "draws": 2000,
-        "firstRepeatAt": 610,
+        "firstRepeatAt": 722,
         "medianBeforeRepeat": null
       },
       "shapes": 3

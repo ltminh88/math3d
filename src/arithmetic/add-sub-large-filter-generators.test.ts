@@ -1,7 +1,8 @@
 // Large add/sub filter and bracket forms tests (Math plan Phase 3):
-// filter-threshold (one or two of four pass, never none or all; every wrong
-// option names a bug) and bracket-expr (round thousands, in range, never
-// negative; both bracket forms appear).
+// filter-threshold (exactly two of four pass, never none or all; the
+// threshold never equals any option's result; every wrong option names a
+// bug) and bracket-expr (round thousands, in range, never negative; both
+// bracket forms appear).
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { PracticeItem } from '../practice/practice-scene';
@@ -22,7 +23,7 @@ const evalExpr = (expr: string): number => {
 };
 
 describe('filterThresholdLarge', () => {
-  it('draws at T3 for all four skills, 500 seeds, 1–2 of 4 pass', () => {
+  it('draws at T3 for all four skills, 500 seeds, exactly 2 of 4 pass, threshold never equals a result', () => {
     for (const { skill, maxSum, op } of SKILLS) {
       const gen = filterThresholdLarge(skill, maxSum, op);
       for (let seed = 0; seed < 500; seed++) {
@@ -44,12 +45,17 @@ describe('filterThresholdLarge', () => {
         const greater = step.prompt.key === 'filterGreater';
         for (const o of step.options) {
           const result = evalExpr(String(o.label.params?.expr ?? ''));
+          // The threshold never equals any option's result (R244) and no
+          // result equals maxSum (R244 cap).
+          expect(result).not.toBe(x);
+          expect(result).toBeLessThan(maxSum);
           expect(o.correct).toBe(greater ? result > x : result < x);
           if (!o.correct) expect(o.misconception).toBeDefined();
         }
+        // The threshold sits strictly between the 2nd and 3rd smallest
+        // results, so exactly two of the four pass.
         const passing = step.options.filter((o) => o.correct).length;
-        expect(passing).toBeGreaterThanOrEqual(1);
-        expect(passing).toBeLessThanOrEqual(2);
+        expect(passing).toBe(2);
       }
     }
   });

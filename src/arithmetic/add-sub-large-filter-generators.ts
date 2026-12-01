@@ -14,41 +14,64 @@ const correctOf = (a: number, b: number, op: LargeOp): number => (op === 'add' ?
 
 /**
  * Filter by threshold (T3): four expressions, select all with result > X (or
- * < X); a multi step. X is a round number strictly between the 2nd and 3rd
- * smallest results when one exists (else the 2nd smallest result itself), so
- * exactly one or two of the four pass — never none, never all. A wrong
- * option names the bug whose value would have passed the threshold, when one
- * fits (the compare-results pattern), else 'near-miss'.
+ * < X); a multi step. X is an integer STRICTLY between the 2nd and 3rd
+ * smallest results — the roundest such number (try the unit, then each tenth,
+ * down to 1) — so exactly two of the four pass, never none, never all, and
+ * X never equals any option's result (R244). The four expressions are
+ * resampled while r3 − r2 < 2 (no integer fits strictly between them).
+ * Results never equal maxSum (R244 cap). A wrong option names the bug whose
+ * value would have passed the threshold, when one fits (the
+ * compare-results pattern), else 'near-miss'.
  */
 export const filterThresholdLarge =
   (skillId: string, maxSum: number, op: LargeOp): ReasoningGenerator =>
   (rng, tier) => {
     const sign = op === 'add' ? '+' : '−';
-    const exprs: { a: number; b: number; result: number }[] = [];
-    const results: number[] = [];
-    for (let t = 0; t < 500 && exprs.length < 4; t++) {
-      const [a, b] = op === 'add' ? pickAddPair(rng, maxSum, tier) : pickSubPair(rng, maxSum, tier);
-      const result = correctOf(a, b, op);
-      if (results.includes(result)) continue;
-      exprs.push({ a, b, result });
-      results.push(result);
-    }
-    // Fallback (never reached in practice): fixed pairs with distinct results.
     const min = maxSum === RANGE_10000 ? 1000 : 10000;
-    for (let i = 0; exprs.length < 4; i++) {
-      const a = min + i * min;
-      const b = min;
-      const result = correctOf(a, b, op);
-      if (results.includes(result)) continue;
-      exprs.push({ a, b, result });
-      results.push(result);
+    const drawExprs = (): { a: number; b: number; result: number }[] => {
+      const exprs: { a: number; b: number; result: number }[] = [];
+      const results: number[] = [];
+      for (let t = 0; t < 500 && exprs.length < 4; t++) {
+        const [a, b] =
+          op === 'add' ? pickAddPair(rng, maxSum, tier) : pickSubPair(rng, maxSum, tier);
+        const result = correctOf(a, b, op);
+        if (result >= maxSum || results.includes(result)) continue;
+        exprs.push({ a, b, result });
+        results.push(result);
+      }
+      // Fallback (never reached in practice): fixed pairs with distinct results.
+      for (let i = 0; exprs.length < 4; i++) {
+        const a = min + i * min;
+        const b = min;
+        const result = correctOf(a, b, op);
+        if (result >= maxSum || results.includes(result)) continue;
+        exprs.push({ a, b, result });
+        results.push(result);
+      }
+      return exprs;
+    };
+    // Resample while the middle gap is too narrow for a strict threshold
+    // (r3 − r2 < 2 leaves no integer strictly between r2 and r3).
+    let exprs = drawExprs();
+    for (let attempt = 0; attempt < 20; attempt++) {
+      const gap = exprs.map((e) => e.result).sort((x, y) => x - y);
+      if ((gap[2] as number) - (gap[1] as number) >= 2) break;
+      exprs = drawExprs();
     }
-    const sorted = [...results].sort((x, y) => x - y);
+    const sorted = exprs.map((e) => e.result).sort((x, y) => x - y);
     const r2 = sorted[1] as number;
     const r3 = sorted[2] as number;
     const unit = maxSum === RANGE_10000 ? 1000 : 10000;
-    const roundBelow = Math.floor(r3 / unit) * unit;
-    const x = roundBelow > r2 ? roundBelow : r2;
+    // The roundest integer strictly between r2 and r3: u = 1 always works
+    // once r3 − r2 ≥ 2, so the loop always picks a threshold.
+    let x = r3 - 1;
+    for (let u = unit; u >= 1; u = Math.floor(u / 10)) {
+      const candidate = Math.floor((r3 - 1) / u) * u;
+      if (candidate > r2) {
+        x = candidate;
+        break;
+      }
+    }
     const greater = rng() < 0.5;
     const passes = (v: number): boolean => (greater ? v > x : v < x);
     const options: ChoiceOption[] = exprs.map((e) => {

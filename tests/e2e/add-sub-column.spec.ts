@@ -256,21 +256,23 @@ test('missing-digit-column: B55 reaches sub-4digit at T2+, its "?" scene draws a
       continue;
     }
     await expect(scene).toBeVisible();
-    await expect(scene).toHaveAttribute('aria-label', /^Đặt tính: \d+ [+\u2212] \d+$/);
+    // The label shows '?' for hidden digits (R244: it used to leak them).
+    await expect(scene).toHaveAttribute('aria-label', /^Đặt tính: [\d?]+ [+\u2212] [\d?]+$/);
     const story = await panel.textContent();
-    if (!story?.includes('tìm chữ số còn thiếu')) {
+    // The story starts "Tìm chữ số còn thiếu:" (capital T, R244 wording).
+    if (!story?.toLowerCase().includes('tìm chữ số còn thiếu')) {
       // The plain column form: solve it and keep replaying for the missing digit.
       await solveSkillItem(page, touch);
       await clickNext(page, touch);
       continue;
     }
-    // The missing-digit form: '?' in the result row (4) plus one or two
-    // hidden digits in the operands or the result (5–6 in total), and each
-    // step names the hidden digit's place.
+    // The missing-digit form: the result row is filled (R244), so only the
+    // one or two hidden digits show '?' — and each step names the hidden
+    // digit's place.
     const sceneText = await scene.evaluate((el) => el.textContent ?? '');
     const questionMarks = sceneText.split('?').length - 1;
-    expect(questionMarks).toBeGreaterThanOrEqual(5);
-    expect(questionMarks).toBeLessThanOrEqual(6);
+    expect(questionMarks).toBeGreaterThanOrEqual(1);
+    expect(questionMarks).toBeLessThanOrEqual(2);
     await expect(panel).toContainText('Chữ số còn thiếu ở hàng');
     await solveSkillItem(page, touch);
     await clickNext(page, touch);

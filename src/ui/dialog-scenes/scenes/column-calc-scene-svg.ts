@@ -44,7 +44,20 @@ function renderColumnCalc(scene: ColumnCalcScene): SVGElement {
   const x0 = (WIDTH - blockW) / 2;
   const opX = x0 + 20;
   const colCenter = (col: number): number => x0 + 56 + (n - 1 - col) * pitch + pitch / 2;
-  const svg = sceneRoot(WIDTH, HEIGHT, `Đặt tính: ${scene.top} ${scene.op} ${scene.bottom}`);
+  // A hidden digit (missing-digit-column) shows as '?' in its place.
+  const isHidden = (row: 'top' | 'bottom' | 'result', col: number): boolean =>
+    scene.hidden?.some((h) => h.row === row && h.col === col) ?? false;
+  // The label must not leak a hidden digit (R244): show '?' for it, as drawn.
+  const displayOf = (value: number, row: 'top' | 'bottom'): string =>
+    String(value)
+      .split('')
+      .map((d, i, ds) => (isHidden(row, ds.length - 1 - i) ? '?' : d))
+      .join('');
+  const svg = sceneRoot(
+    WIDTH,
+    HEIGHT,
+    `Đặt tính: ${displayOf(scene.top, 'top')} ${scene.op} ${displayOf(scene.bottom, 'bottom')}`,
+  );
 
   // Focus column: a gold rect behind the whole column.
   svg.append(
@@ -66,8 +79,6 @@ function renderColumnCalc(scene: ColumnCalcScene): SVGElement {
 
   // Operands, left-to-right in DOM order (most significant first). A hidden
   // digit (missing-digit-column) shows as '?' in its place.
-  const isHidden = (row: 'top' | 'bottom' | 'result', col: number): boolean =>
-    scene.hidden?.some((h) => h.row === row && h.col === col) ?? false;
   for (let col = n - 1; col >= 0; col--) {
     if (col < digitCount(scene.top)) {
       svg.append(

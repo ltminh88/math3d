@@ -10,12 +10,13 @@
 // advanceMs × steps). Form 0 keeps the legacy calc path unchanged; the
 // form draw (one rng draw, see item-form-picker) shifts later draws by
 // one, so pinned seeds are regenerated in the same PR.
-// Table weight (R235, ANSWER to QUESTION M211): pickForm draws uniformly
-// among eligible entries, so a form's weight IS its row count — calc ×3,
+// Table weight (R235, ANSWER to QUESTION M211; R244): pickForm draws uniformly
+// among eligible entries, so a form's weight IS its row count — calc ×3 at
+// T1, +2 at T2 and +1 at T3 (R244: calc must stay ≥ 1/3 at every tier),
 // column ×2 at every tier. Ratios: T1 calc 1/2, column 1/3, mental 1/6;
-// T2 4-digit calc 3/11, column 2/11, others 1/11; T2 5-digit calc 3/10,
-// column 1/5, others 1/10; T3 4-digit calc 1/4, column 1/6, others 1/12;
-// T3 5-digit calc 3/13, column 2/13, others 1/13. (Phase 3 added four
+// T2 4-digit calc 5/13, column 2/13, others 1/13; T2 5-digit calc 5/12,
+// column 1/6, others 1/12; T3 4-digit calc 2/5, column 2/15, others 1/15;
+// T3 5-digit calc 3/8, column 1/8, others 1/16. (Phase 3 added four
 // single rows: find-unknown + missing-digit-column at T2, filter-threshold
 // at T3, bracket-expr at T3 for 5-digit only.)
 import type { SkillTier } from '../learning/skill-tiers';
@@ -55,6 +56,8 @@ const weighted = (
 export const LARGE_FORMS: Readonly<Record<string, readonly FormOption<LargeAddSubForm>[]>> = {
   'add-4digit': [
     ...weighted('calc', 1, 3),
+    ...weighted('calc', 2, 2),
+    ...weighted('calc', 3, 1),
     ...weighted('column', 1, 2),
     { form: 'mental-round', minTier: 1 },
     { form: 'compare-results', minTier: 2 },
@@ -66,6 +69,8 @@ export const LARGE_FORMS: Readonly<Record<string, readonly FormOption<LargeAddSu
   ],
   'sub-4digit': [
     ...weighted('calc', 1, 3),
+    ...weighted('calc', 2, 2),
+    ...weighted('calc', 3, 1),
     ...weighted('column', 1, 2),
     { form: 'mental-round', minTier: 1 },
     { form: 'compare-results', minTier: 2 },
@@ -77,6 +82,8 @@ export const LARGE_FORMS: Readonly<Record<string, readonly FormOption<LargeAddSu
   ],
   'add-5digit': [
     ...weighted('calc', 1, 3),
+    ...weighted('calc', 2, 2),
+    ...weighted('calc', 3, 1),
     ...weighted('column', 1, 2),
     { form: 'mental-round', minTier: 1 },
     { form: 'compare-results', minTier: 2 },
@@ -89,6 +96,8 @@ export const LARGE_FORMS: Readonly<Record<string, readonly FormOption<LargeAddSu
   ],
   'sub-5digit': [
     ...weighted('calc', 1, 3),
+    ...weighted('calc', 2, 2),
+    ...weighted('calc', 3, 1),
     ...weighted('column', 1, 2),
     { form: 'mental-round', minTier: 1 },
     { form: 'compare-results', minTier: 2 },

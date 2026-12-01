@@ -152,23 +152,27 @@ describe('column-calc scene', () => {
     const svg = render({
       kind: 'column-calc',
       op: '+',
-      top: 4567,
-      bottom: 1289,
-      filled: [],
+      top: 2345,
+      bottom: 1111,
+      // The result row is filled (R244): only the hidden digits show '?'.
+      filled: [6, 5, 4, 3],
       carries: [],
-      focusCol: 2,
+      focusCol: 3,
       hidden: [
-        { row: 'top', col: 2 },
-        { row: 'result', col: 1 },
+        { row: 'top', col: 3 },
+        { row: 'result', col: 0 },
       ],
     });
-    // Five "?": four in the result row plus the hidden top hundreds digit.
-    expect(count(svg, '?')).toBe(5);
-    // The hidden digit 5 appears nowhere; the visible digits do.
-    expect(svg).not.toContain('>5<');
-    for (const d of ['4', '6', '7', '1', '2', '8', '9']) expect(svg).toContain(`>${d}<`);
-    // Focus rect behind the hundreds column (centre 206, x = 178).
-    expect(svg).toContain('x="178"');
+    // Two "?": the hidden top thousands digit and the hidden result units digit.
+    expect(count(svg, '?')).toBe(2);
+    // The hidden digits 2 and 6 appear nowhere; the visible digits do.
+    expect(svg).not.toContain('>2<');
+    expect(svg).not.toContain('>6<');
+    for (const d of ['3', '4', '5', '1']) expect(svg).toContain(`>${d}<`);
+    // The aria-label hides the digits too (R244): no bare 2345 or 3456 in it.
+    expect(svg).toContain('aria-label="Đặt tính: ?345 + 1111"');
+    // Focus rect behind the thousands column (centre 142, x = 114).
+    expect(svg).toContain('x="114"');
   });
 
   it('fits six columns (find-error T3, result up to 100 000) inside the viewBox', () => {

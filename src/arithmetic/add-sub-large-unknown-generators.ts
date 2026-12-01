@@ -20,7 +20,14 @@ type LargeOp = 'add' | 'sub';
 export const findUnknownLarge =
   (skillId: string, maxSum: number, op: LargeOp): ReasoningGenerator =>
   (rng, tier) => {
-    const [a, b] = op === 'add' ? pickAddPair(rng, maxSum, tier) : pickSubPair(rng, maxSum, tier);
+    // No operand or result ever equals maxSum (R244 cap, R239 spirit):
+    // a + b = 10 000 would be one digit longer than the skill's range.
+    const drawPair = (): [number, number] =>
+      op === 'add' ? pickAddPair(rng, maxSum, tier) : pickSubPair(rng, maxSum, tier);
+    const overCap = (x: number, y: number): boolean =>
+      op === 'add' ? x + y >= maxSum : x >= maxSum;
+    let [a, b] = drawPair();
+    for (let t = 0; t < 50 && overCap(a, b); t++) [a, b] = drawPair();
     const c = op === 'add' ? a + b : a - b;
     // Add has one role (the unknown first addend); sub picks between the
     // unknown subtrahend and the unknown minuend.
@@ -120,12 +127,16 @@ export const missingDigitColumnLarge =
     }
     chosen.sort((x, y) => x.col - y.col);
     const hiddenStr = chosen.map((h) => `${h.row}:${h.col}`).join(',');
+    // The result row is given, so fill it: only the hidden digits show '?'
+    // (R244: filled: [] drew the whole result row as '????' while the child
+    // only has to find one digit). Digits least-significant-first.
+    const filled = String(result).split('').reverse().map(Number);
     const scene: ColumnCalcScene = {
       kind: 'column-calc',
       op: op === 'add' ? '+' : '−',
       top: a,
       bottom: b,
-      filled: [],
+      filled,
       carries: [],
       focusCol: chosen[0]?.col ?? 0,
       hidden: chosen.map((h) => ({ row: h.row, col: h.col })),

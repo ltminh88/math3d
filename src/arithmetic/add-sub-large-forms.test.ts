@@ -48,6 +48,10 @@ describe('LARGE_FORMS', () => {
         { form: 'calc', minTier: 1 },
         { form: 'calc', minTier: 1 },
         { form: 'calc', minTier: 1 },
+        // R244: calc stays ≥ 1/3 at every tier — +2 rows at T2, +1 at T3.
+        { form: 'calc', minTier: 2 },
+        { form: 'calc', minTier: 2 },
+        { form: 'calc', minTier: 3 },
         { form: 'column', minTier: 1 },
         { form: 'column', minTier: 1 },
         { form: 'mental-round', minTier: 1 },
@@ -62,14 +66,14 @@ describe('LARGE_FORMS', () => {
     }
   });
 
-  it('calc rows are 3/6 (T1), 3/11 + 3/10 (T2), 3/12 + 3/13 (T3) (R235 + R239 + Phase 3)', () => {
+  it('calc rows are 3/6 (T1), 5/13 + 5/12 (T2), 6/15 + 6/16 (T3) — calc ≥ 1/3 every tier (R235 + R239 + Phase 3 + R244)', () => {
     // Deterministic row counts, not statistics (R239): pickForm draws
     // uniformly among eligible rows, so the share IS the row count.
     const expectedCalc: Record<string, Record<1 | 2 | 3, [number, number]>> = {
-      'add-4digit': { 1: [3, 6], 2: [3, 11], 3: [3, 12] },
-      'sub-4digit': { 1: [3, 6], 2: [3, 11], 3: [3, 12] },
-      'add-5digit': { 1: [3, 6], 2: [3, 10], 3: [3, 13] },
-      'sub-5digit': { 1: [3, 6], 2: [3, 10], 3: [3, 13] },
+      'add-4digit': { 1: [3, 6], 2: [5, 13], 3: [6, 15] },
+      'sub-4digit': { 1: [3, 6], 2: [5, 13], 3: [6, 15] },
+      'add-5digit': { 1: [3, 6], 2: [5, 12], 3: [6, 16] },
+      'sub-5digit': { 1: [3, 6], 2: [5, 12], 3: [6, 16] },
     };
     for (const skill of SKILLS) {
       for (const tier of [1, 2, 3] as const) {
@@ -77,6 +81,9 @@ describe('LARGE_FORMS', () => {
         const calc = rows.filter((r) => r.form === 'calc').length;
         const [num, den] = expectedCalc[skill]?.[tier] ?? [0, 1];
         expect(calc * den).toBe(num * rows.length);
+        // The Phase 2 criterion (R244): calc is at least a third of the
+        // eligible rows at every tier.
+        expect(calc * 3).toBeGreaterThanOrEqual(rows.length);
         // Column is 2/6 at T1 for every skill (R209.2: weak children meet it).
         if (tier === 1) {
           const column = rows.filter((r) => r.form === 'column').length;

@@ -53,10 +53,11 @@ describe('findUnknownLarge', () => {
           expect(answer).toBeGreaterThanOrEqual(min);
           expect(answer).toBeLessThan(maxSum);
           // The equation's numbers are in range (the result of a subtraction
-          // can be small — only the operands and the answer sit above min).
+          // can be small — only the operands and the answer sit above min)
+          // and never equal maxSum (R244 cap: 10 000 would be one digit too long).
           for (const n of text.match(/\d+/g)?.map(Number) ?? []) {
             expect(n).toBeGreaterThanOrEqual(0);
-            expect(n).toBeLessThanOrEqual(maxSum);
+            expect(n).toBeLessThan(maxSum);
           }
         }
       }
@@ -134,6 +135,8 @@ describe('missingDigitColumnLarge', () => {
           expect(scene.bottom).toBe(b);
           expect(scene.hidden).toEqual(hidden.map((h) => ({ row: h.row, col: h.col })));
           expect(scene.focusCol).toBe(sorted[0]?.col ?? 0);
+          // The result row is filled (R244): only the hidden digits show '?'.
+          expect(scene.filled).toEqual(String(result).split('').reverse().map(Number));
           // The story shows '?' exactly at the hidden places.
           for (const row of ['top', 'bottom', 'result'] as const) {
             const shown = String(item.story.params?.[row] ?? '');
