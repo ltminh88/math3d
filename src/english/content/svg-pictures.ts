@@ -155,9 +155,7 @@ export const SVG_SQUARE = svg(
 );
 
 /** A green triangle (word `triangle`, shapes topic). */
-export const SVG_TRIANGLE = svg(
-  `%3Cpath d='M32 10 L56 54 L8 54 Z' fill='%2322c55e'/%3E`,
-);
+export const SVG_TRIANGLE = svg(`%3Cpath d='M32 10 L56 54 L8 54 Z' fill='%2322c55e'/%3E`);
 
 /** An amber rectangle, wider than tall (word `rectangle`, shapes topic). */
 export const SVG_RECTANGLE = svg(
