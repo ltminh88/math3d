@@ -2,7 +2,14 @@
 // reading-extra words per unit, with Vietnamese glosses and pictures.
 // Unit 8 adds the action verbs the farm pattern drills (can/can't).
 import type { EnglishWord } from '../../english-types';
-import { SVG_FACE, SVG_TABLE, SVG_THUMB } from './look-svg-pictures';
+import {
+  SVG_BED,
+  SVG_FACE,
+  SVG_SHOWER,
+  SVG_SKELETON,
+  SVG_TABLE,
+  SVG_THUMB,
+} from './look-svg-pictures';
 
 /** Unit 5 — body (8 core + 4 reading, + 3 in 2B). */
 export const LOOK_U5_WORDS: readonly EnglishWord[] = [
@@ -24,6 +31,10 @@ export const LOOK_U5_WORDS: readonly EnglishWord[] = [
   { word: 'face', gloss: 'khuôn mặt', picture: SVG_FACE },
   { word: 'tongue', gloss: 'lưỡi', picture: '👅' },
   { word: 'thumb', gloss: 'ngón tay cái', picture: SVG_THUMB },
+  // R226 reading-extra (reviewer's name check): skeleton is a self-drawn
+  // stick skeleton; body reuses the standing-person picture.
+  { word: 'skeleton', gloss: 'bộ xương', picture: SVG_SKELETON },
+  { word: 'body', gloss: 'cơ thể', picture: '🧍' },
 ];
 
 /** Unit 6 — home rooms and furniture (8 core + 3 reading, + 4 in 2B). */
@@ -44,6 +55,12 @@ export const LOOK_U6_WORDS: readonly EnglishWord[] = [
   { word: 'window', gloss: 'cửa sổ', picture: '🪟' },
   { word: 'garden', gloss: 'khu vườn', picture: '🌻' },
   { word: 'bath', gloss: 'bồn tắm', picture: '🛁' },
+  // R226: bed, cabinet and shower are syllabus U6 key words (reviewer's
+  // name check). Bed and shower are self-drawn SVGs — 🛏️ is the bedroom
+  // picture and 🚿 is the bathroom picture in this same pool.
+  { word: 'bed', gloss: 'giường', picture: SVG_BED },
+  { word: 'cabinet', gloss: 'tủ', picture: '🗄️' },
+  { word: 'shower', gloss: 'vòi sen', picture: SVG_SHOWER },
 ];
 
 /** Unit 7 — town places (8 core + 4 reading, + 6 in 2B). */
@@ -67,6 +84,11 @@ export const LOOK_U7_WORDS: readonly EnglishWord[] = [
   { word: 'police station', gloss: 'đồn cảnh sát', picture: '🚔' },
   { word: 'fire station', gloss: 'trạm cứu hỏa', picture: '🚒' },
   { word: 'swimming pool', gloss: 'bể bơi', picture: '🏊' },
+  // R226: playground, street and town center are syllabus U7 key words
+  // (reviewer's name check).
+  { word: 'playground', gloss: 'sân chơi', picture: '🛝' },
+  { word: 'street', gloss: 'đường phố', picture: '🛣️' },
+  { word: 'town center', gloss: 'trung tâm thành phố', picture: '🏙️' },
 ];
 
 /** Unit 8 — farm animals (8 core) + action verbs (7) + reading (3), + 3 in 2B. */
@@ -93,4 +115,10 @@ export const LOOK_U8_WORDS: readonly EnglishWord[] = [
   { word: 'cat', gloss: 'con mèo', picture: '🐱' },
   { word: 'mouse', gloss: 'con chuột', picture: '🐭' },
   { word: 'rabbit', gloss: 'con thỏ', picture: '🐰' },
+  // R226: bird, donkey, walk and talk are syllabus U8 key words
+  // (reviewer's name check).
+  { word: 'bird', gloss: 'con chim', picture: '🐦' },
+  { word: 'donkey', gloss: 'con lừa', picture: '🫏' },
+  { word: 'walk', gloss: 'đi bộ', picture: '🚶' },
+  { word: 'talk', gloss: 'nói chuyện', picture: '💬' },
 ];

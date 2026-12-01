@@ -3,11 +3,14 @@
 // American spelling (eraser, mom). Every word has a picture.
 import type { EnglishWord } from '../../english-types';
 import {
+  SVG_BAT,
   SVG_BOARD,
   SVG_DESK,
   SVG_ERASER,
+  SVG_MARBLE,
   SVG_NURSE_CAP,
   SVG_PENCIL_CASE,
+  SVG_POSTER,
   SVG_SHARPENER,
 } from './look-svg-pictures';
 
@@ -30,6 +33,11 @@ export const LOOK_U1_WORDS: readonly EnglishWord[] = [
   { word: 'sharpener', gloss: 'cái gọt bút chì', picture: SVG_SHARPENER },
   { word: 'paper', gloss: 'giấy', picture: '📄' },
   { word: 'board', gloss: 'bảng', picture: SVG_BOARD },
+  // R226 reading-extra (reviewer's name check): poster is a self-drawn
+  // SVG — 🖼️ is the listen placeholder picture, so it cannot be a word
+  // picture (schema test). Classroom reuses the school picture.
+  { word: 'poster', gloss: 'áp phích', picture: SVG_POSTER },
+  { word: 'classroom', gloss: 'lớp học', picture: '🏫' },
 ];
 
 /** Unit 2 — toys (8 core + 3 reading, + 5 in 2B). */
@@ -51,6 +59,12 @@ export const LOOK_U2_WORDS: readonly EnglishWord[] = [
   { word: 'drum', gloss: 'trống', picture: '🥁' },
   { word: 'guitar', gloss: 'đàn ghi-ta', picture: '🎸' },
   { word: 'computer', gloss: 'máy tính', picture: '💻' },
+  // R226: bat (the toy bat — self-drawn SVG; the phonics `bat` is the
+  // animal) and game are syllabus U2 key words (reviewer's name check).
+  // Marble is a reading-extra word (self-drawn glass ball).
+  { word: 'bat', gloss: 'gậy đánh bóng', picture: SVG_BAT },
+  { word: 'game', gloss: 'trò chơi', picture: '🎲' },
+  { word: 'marble', gloss: 'viên bi', picture: SVG_MARBLE },
 ];
 
 /** Unit 3 — people and roles (8 core + 3 reading, + 7 in 2B). */
@@ -75,6 +89,15 @@ export const LOOK_U3_WORDS: readonly EnglishWord[] = [
   { word: 'child', gloss: 'đứa trẻ', picture: '🧒' },
   { word: 'nurse', gloss: 'y tá', picture: SVG_NURSE_CAP },
   { word: 'worker', gloss: 'công nhân', picture: '👷' },
+  // R226: classmate and friend are syllabus U3 key words (reviewer's name
+  // check); friend stays in U4 too — the bank dedups by name and each
+  // unit's pool filters by its own skill, so the shared word is fine.
+  // Museum and dinosaur are reading-extra words (museum reuses the U7
+  // entry — same word, same picture).
+  { word: 'classmate', gloss: 'bạn cùng lớp', picture: '🧑‍🤝‍🧑' },
+  { word: 'friend', gloss: 'bạn', picture: '🧑' },
+  { word: 'museum', gloss: 'bảo tàng', picture: '🏛️' },
+  { word: 'dinosaur', gloss: 'khủng long', picture: '🦕' },
 ];
 
 /** Unit 4 — family (9 core + 3 reading, + 2 in 2B). */
@@ -95,4 +118,6 @@ export const LOOK_U4_WORDS: readonly EnglishWord[] = [
   // adds parents + twins instead (each picture distinct in this pool).
   { word: 'parents', gloss: 'bố mẹ', picture: '👨‍👩' },
   { word: 'twins', gloss: 'cặp song sinh', picture: '👯' },
+  // R226: me is a syllabus U4 key word (reviewer's name check).
+  { word: 'me', gloss: 'tôi, mình', picture: '👤' },
 ];

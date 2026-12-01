@@ -32,6 +32,8 @@ export const LOOK_STARTER_COLORS: readonly EnglishWord[] = [
   { word: 'pink', gloss: 'màu hồng', picture: '🩷' },
   { word: 'black', gloss: 'màu đen', picture: '⚫' },
   { word: 'white', gloss: 'màu trắng', picture: '⚪' },
+  // R226: brown is a syllabus Starter colour (reviewer's name check).
+  { word: 'brown', gloss: 'màu nâu', picture: '🟤' },
   { word: 'big', gloss: 'to, lớn', picture: '🐘' },
   { word: 'small', gloss: 'nhỏ', picture: '🐜' },
 ];
