@@ -6,10 +6,14 @@ import { geoItem, qtyChoiceStep, scene } from '../geometry/geometry-distractors'
 import { pick, randInt, shuffle } from '../learning/seeded-rng';
 import { numberStep, ref } from '../reasoning/reasoning-distractors';
 import type { ReasoningStep } from '../reasoning/reasoning-types';
+import { estimateForm } from './mass-volume-estimate-generators';
+import { pickMassVolumeForm } from './mass-volume-forms';
 import { pickOptions, twoNouns } from './measurement-distractors';
 import { PLACES, TEMP_RANGE } from './measurement-ranges';
 
 export const measTemperature: GeoGenerator = (rng, tier) => {
+  const form = pickMassVolumeForm(rng, tier, 'meas-temperature');
+  if (form === 'estimate') return estimateForm(rng, 'meas-temperature', tier);
   const [lo, hi] = TEMP_RANGE;
   if (tier === 1) {
     const value = 5 * randInt(rng, lo / 5, hi / 5);

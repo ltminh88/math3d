@@ -5,12 +5,19 @@ import type { GeoGenerator } from '../geometry/geo-scene-types';
 import { geoItem, qtyChoiceStep, scene } from '../geometry/geometry-distractors';
 import { pick, randInt } from '../learning/seeded-rng';
 import { numberStep, ref } from '../reasoning/reasoning-distractors';
+import { compareMixedForm, convertForm, unitExprForm } from './mass-volume-convert-generators';
+import { estimateForm } from './mass-volume-estimate-generators';
+import { pickMassVolumeForm } from './mass-volume-forms';
 import { JUG_SETS } from './measurement-ranges';
 
 const jug = (capacity: number, marks: number, level: number) =>
   scene({ kind: 'jug', capacity, marks, level }, 32);
 
 export const measMl: GeoGenerator = (rng, tier) => {
+  const form = pickMassVolumeForm(rng, tier, 'meas-ml');
+  if (form === 'convert') return convertForm(rng, 'meas-ml', tier);
+  if (form === 'compare-mixed') return compareMixedForm(rng, 'meas-ml', tier);
+  if (form === 'estimate') return estimateForm(rng, 'meas-ml', tier);
   const { capacity, marks } = pick(rng, JUG_SETS[tier]);
   const per = capacity / marks;
   if (tier === 1) {
@@ -63,6 +70,11 @@ export const measMl: GeoGenerator = (rng, tier) => {
 
 /** B32 second skill: add / subtract millilitres (the first skill reads one jug). */
 export const measMlCalc: GeoGenerator = (rng, tier) => {
+  const form = pickMassVolumeForm(rng, tier, 'meas-ml-calc');
+  if (form === 'convert') return convertForm(rng, 'meas-ml-calc', tier);
+  if (form === 'compare-mixed') return compareMixedForm(rng, 'meas-ml-calc', tier);
+  if (form === 'unit-expr') return unitExprForm(rng, 'meas-ml-calc', tier);
+  if (form === 'estimate') return estimateForm(rng, 'meas-ml-calc', tier);
   // One 100 ml jug with 10 ml marks, so the scene level is always a whole mark.
   const jug100 = (total: number) => jug(100, 10, total / 10);
   const pair = (maxTotal: number): [number, number] => {

@@ -8,6 +8,7 @@ import {
 import { defineStrings } from '../i18n/i18n';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { LENGTH_EN, LENGTH_VI } from './length-strings';
+import { massVolumeFormatStrings } from './mass-volume-format-strings';
 import { PERIMETER_AREA_EN, PERIMETER_AREA_VI } from './perimeter-area-strings';
 
 const vi = {
@@ -79,6 +80,8 @@ const vi = {
   item_cake: 'cái bánh',
   ...PERIMETER_AREA_VI,
   ...LENGTH_VI,
+  // Math plan Phase 4 mass/volume forms (mass-volume-format-strings.ts).
+  ...massVolumeFormatStrings.vi,
 };
 
 const en: Record<keyof typeof vi, string> = {
@@ -150,6 +153,8 @@ const en: Record<keyof typeof vi, string> = {
   item_cake: 'cake',
   ...PERIMETER_AREA_EN,
   ...LENGTH_EN,
+  // Math plan Phase 4 mass/volume forms (mass-volume-format-strings.ts).
+  ...massVolumeFormatStrings.en,
 };
 
 const ms = defineStrings('measurement', { vi, en });

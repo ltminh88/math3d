@@ -5,7 +5,14 @@ import { sweepItem } from '../geometry/geometry-test-sweep';
 import { mulberry32 } from '../learning/seeded-rng';
 import { skillsOfFamily } from '../learning/skill-catalog';
 import type { SkillTier } from '../learning/skill-tiers';
+import { itemFingerprint } from '../practice/item-fingerprint';
 import { OBJECTS } from './length-everyday-objects';
+import {
+  ESTIMATE_MASS,
+  ESTIMATE_TEMP,
+  ESTIMATE_VOLUME,
+  type EstimateObject,
+} from './mass-volume-everyday-objects';
 import { MEASUREMENT_SKILLS, measurementItemForSkill } from './measurement-item-for-skill';
 import { area, UNIT } from './measurement-test-oracles';
 
@@ -86,6 +93,50 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
     expect(values(i)).toEqual([a + b, a + b - c]);
     expect(sum(scene(i, 'balance').weights)).toBe(a + b);
   },
+  // Math plan Phase 4: convert answers are the 1 000 boundary, both ways.
+  convertKgToG: (i) => expect(last(i)).toBe(1000),
+  convertGToKg: (i) => expect(last(i)).toBe(1),
+  convertLToMl: (i) => expect(last(i)).toBe(1000),
+  convertMlToL: (i) => expect(last(i)).toBe(1),
+  gramCompareMixed: (i) => {
+    expect(correctKey(i)?.key).toBe(p(i, 'n') === 1000 ? 'signEq' : 'signGt');
+  },
+  gramCompareMixedFlip: (i) => {
+    expect(correctKey(i)?.key).toBe(p(i, 'n') === 1000 ? 'signEq' : 'signLt');
+  },
+  mlCompareMixed: (i) => {
+    expect(correctKey(i)?.key).toBe(p(i, 'n') === 1000 ? 'signEq' : 'signGt');
+  },
+  mlCompareMixedFlip: (i) => {
+    expect(correctKey(i)?.key).toBe(p(i, 'n') === 1000 ? 'signEq' : 'signLt');
+  },
+  gramUnitExpr: (i) => {
+    const [a, b, c] = [p(i, 'a'), p(i, 'b'), p(i, 'c')];
+    for (const n of [a, b, c]) expect(n % 50).toBe(0);
+    expect(a + b).toBeLessThanOrEqual(1000);
+    expect(c).toBeLessThan(a + b);
+    expect(values(i)).toEqual([a + b, a + b - c]);
+  },
+  mlUnitExpr: (i) => {
+    const [a, b] = [p(i, 'a'), p(i, 'b')];
+    for (const n of [a, b]) expect(n % 10).toBe(0);
+    expect(2 * a + b).toBeLessThanOrEqual(1000);
+    expect(values(i)).toEqual([2 * a, 2 * a + b]);
+  },
+  gramPickWeights: (i) => {
+    const step = i.steps[0];
+    if (step?.kind !== 'multi') throw new Error('needs a multi step');
+    expect(step.options).toHaveLength(4);
+    const correct = step.options.filter((o) => o.correct);
+    expect(correct).toHaveLength(2);
+    expect(correct.reduce((s, o) => s + Number(o.label.params?.n), 0)).toBe(p(i, 'x'));
+    for (const o of correct) expect(o.label.key).toBe('q_g');
+  },
+  estimateKg: (i) => checkEstimate(i, ESTIMATE_MASS),
+  estimateG: (i) => checkEstimate(i, ESTIMATE_MASS),
+  estimateL: (i) => checkEstimate(i, ESTIMATE_VOLUME),
+  estimateMl: (i) => checkEstimate(i, ESTIMATE_VOLUME),
+  estimateTemp: (i) => checkEstimate(i, ESTIMATE_TEMP),
   jugRead: (i) => {
     const j = scene(i, 'jug');
     expect(last(i)).toBe((j.level * j.capacity) / j.marks);
@@ -226,6 +277,41 @@ function checkExtreme(i: GeoItem, pickFn: (...n: number[]) => number): void {
   expect(correctLabels(i)).toEqual(winners);
 }
 
+/** Math plan Phase 4 estimate oracle: the correct option is the object's
+ * realistic measure (in range, on step); the two wrong options sit ×10 /
+ * ÷10 away in absolute value (kg/l converted to g/ml). */
+function checkEstimate(i: GeoItem, list: readonly EstimateObject[]): void {
+  const key = (i.story.params?.item ?? i.story.params?.situation) as string;
+  const obj = list.find((o) => o.item === key);
+  expect(obj, `estimate object for ${key}`).toBeDefined();
+  const step = i.steps[0];
+  if (step?.kind !== 'choice') throw new Error('needs a choice step');
+  expect(step.options).toHaveLength(3);
+  const correct = step.options.find((o) => o.correct);
+  expect(correct?.label.key).toBe(`q_${obj?.unit}`);
+  const n = Number(correct?.label.params?.n);
+  expect(n).toBeGreaterThanOrEqual(obj?.lo ?? 0);
+  expect(n).toBeLessThanOrEqual(obj?.hi ?? 0);
+  expect(n % (obj?.step ?? 1)).toBe(0);
+  const toBase = (v: number, u: string) => (u === 'kg' || u === 'l' ? v * 1000 : v);
+  const base = toBase(n, obj?.unit ?? '');
+  const wrongs = step.options
+    .filter((o) => !o.correct)
+    .map((o) => toBase(Number(o.label.params?.n), String(o.label.key).slice(2)))
+    .sort((x, y) => x - y);
+  expect(wrongs).toEqual([base / 10, base * 10]);
+}
+
+/** M7: the five mass/volume/temperature skills may show numbers up to 1 000
+ * (kg↔g, l↔ml); every other measurement skill stays ≤ 100. */
+const M7_IDS = new Set([
+  'meas-gram',
+  'meas-gram-calc',
+  'meas-ml',
+  'meas-ml-calc',
+  'meas-temperature',
+]);
+
 describe('measurement generators', () => {
   it('cover every meas-* skill of the catalog', () => {
     // The length-ladder ids have their own dispatcher (boost 1B) and sweep:
@@ -238,11 +324,11 @@ describe('measurement generators', () => {
   });
 
   for (const skillId of MEASUREMENT_SKILLS)
-    it(`${skillId}: exact answers, unique options, numbers <= 100, deterministic`, () => {
+    it(`${skillId}: exact answers, unique options, numbers <= ${M7_IDS.has(skillId) ? 1000 : 100}, deterministic`, () => {
       for (const tier of [1, 2, 3] as SkillTier[])
         for (let seed = 0; seed < 1000; seed++) {
           const item = measurementItemForSkill(skillId, mulberry32(seed), tier);
-          sweepItem(item, skillId, tier, seed);
+          sweepItem(item, skillId, tier, seed, M7_IDS.has(skillId) ? 1000 : 100);
           const key = item.story.key;
           expect(ORACLE[key], `oracle for ${key}`).toBeDefined();
           ORACLE[key]?.(item);
@@ -251,6 +337,66 @@ describe('measurement generators', () => {
             expect(measurementItemForSkill(skillId, mulberry32(seed), tier)).toEqual(item);
         }
     });
+
+  it('Phase 4 forms: each skill draws every new form, fingerprints distinct (M5)', () => {
+    const expected: Record<string, readonly string[]> = {
+      'meas-gram': [
+        'convertKgToG',
+        'convertGToKg',
+        'gramCompareMixed',
+        'gramCompareMixedFlip',
+        'estimateKg',
+        'estimateG',
+      ],
+      'meas-gram-calc': [
+        'convertKgToG',
+        'convertGToKg',
+        'gramCompareMixed',
+        'gramCompareMixedFlip',
+        'gramUnitExpr',
+        'gramPickWeights',
+        'estimateKg',
+        'estimateG',
+      ],
+      'meas-ml': [
+        'convertLToMl',
+        'convertMlToL',
+        'mlCompareMixed',
+        'mlCompareMixedFlip',
+        'estimateL',
+        'estimateMl',
+      ],
+      'meas-ml-calc': [
+        'convertLToMl',
+        'convertMlToL',
+        'mlCompareMixed',
+        'mlCompareMixedFlip',
+        'mlUnitExpr',
+        'estimateL',
+        'estimateMl',
+      ],
+      'meas-temperature': ['estimateTemp'],
+    };
+    for (const [skillId, keys] of Object.entries(expected)) {
+      const firstByKey = new Map<string, GeoItem>();
+      const printsByKey = new Map<string, Set<number>>();
+      for (const tier of [1, 2, 3] as SkillTier[])
+        for (let seed = 0; seed < 2000; seed++) {
+          const item = measurementItemForSkill(skillId, mulberry32(seed), tier);
+          if (!firstByKey.has(item.story.key)) firstByKey.set(item.story.key, item);
+          const set = printsByKey.get(item.story.key) ?? new Set<number>();
+          set.add(itemFingerprint(item));
+          printsByKey.set(item.story.key, set);
+        }
+      for (const k of keys) expect(firstByKey.has(k), `${skillId} draws ${k}`).toBe(true);
+      // Different forms fingerprint distinctly; one form is many fingerprints.
+      const firstPrints = [...firstByKey.entries()]
+        .filter(([k]) => keys.includes(k))
+        .map(([, item]) => itemFingerprint(item));
+      expect(new Set(firstPrints).size).toBe(firstPrints.length);
+      for (const k of keys) expect(printsByKey.get(k)?.size ?? 0).toBeGreaterThan(1);
+    }
+  });
 
   it('refuses skills it has no generator for', () => {
     expect(() => measurementItemForSkill('geo-midpoint', mulberry32(1), 1)).toThrow();

@@ -7,6 +7,14 @@ import { pick, randInt } from '../learning/seeded-rng';
 import { numberStep, ref } from '../reasoning/reasoning-distractors';
 import type { ReasoningStep } from '../reasoning/reasoning-types';
 import {
+  compareMixedForm,
+  convertForm,
+  pickWeightsForm,
+  unitExprForm,
+} from './mass-volume-convert-generators';
+import { estimateForm } from './mass-volume-estimate-generators';
+import { pickMassVolumeForm } from './mass-volume-forms';
+import {
   MASS_NOUNS,
   nounLabel,
   pickOptions,
@@ -19,6 +27,11 @@ const balance = (item: string, count: number, grams: number) =>
   scene({ kind: 'balance', item, count, weights: weightsFor(grams) }, 32);
 
 export const measGram: GeoGenerator = (rng, tier) => {
+  // Math plan Phase 4: new forms dispatch before the legacy tier branches.
+  const form = pickMassVolumeForm(rng, tier, 'meas-gram');
+  if (form === 'convert') return convertForm(rng, 'meas-gram', tier);
+  if (form === 'compare-mixed') return compareMixedForm(rng, 'meas-gram', tier);
+  if (form === 'estimate') return estimateForm(rng, 'meas-gram', tier);
   if (tier === 1) {
     const item = pick(rng, MASS_NOUNS);
     const weights = Array.from({ length: randInt(rng, 2, 3) }, () => pick(rng, WEIGHTS.slice(1)));
@@ -70,6 +83,12 @@ export const measGram: GeoGenerator = (rng, tier) => {
 
 /** B31 second skill: add / subtract masses (the first skill reads one pack / compares). */
 export const measGramCalc: GeoGenerator = (rng, tier) => {
+  const form = pickMassVolumeForm(rng, tier, 'meas-gram-calc');
+  if (form === 'convert') return convertForm(rng, 'meas-gram-calc', tier);
+  if (form === 'compare-mixed') return compareMixedForm(rng, 'meas-gram-calc', tier);
+  if (form === 'unit-expr') return unitExprForm(rng, 'meas-gram-calc', tier);
+  if (form === 'pick-weights') return pickWeightsForm(rng, 'meas-gram-calc', tier);
+  if (form === 'estimate') return estimateForm(rng, 'meas-gram-calc', tier);
   const [x, y] = twoNouns(rng, MASS_NOUNS);
   const a = 5 * randInt(rng, 2, 18);
   const b = 5 * randInt(rng, 2, Math.floor((100 - a) / 5));

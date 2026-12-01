@@ -241,8 +241,8 @@ describe('repeat meter guard', () => {
     );
   });
 
-  it('meas-temperature tier 1 has 48 distinct prompts (report params)', () => {
-    expect(countSkill('meas-temperature', 1, POOL_OPTS).distinct).toBe(48);
+  it('meas-temperature tier 1 has 52 distinct prompts (report params)', () => {
+    expect(countSkill('meas-temperature', 1, POOL_OPTS).distinct).toBe(52);
   });
 
   it('phase 06: widened length pools clear their bars', () => {

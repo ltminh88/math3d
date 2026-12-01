@@ -6,7 +6,7 @@
   "levelRounds": 50,
   "freshDraw": true,
   "garden": true,
-  "below60": 33,
+  "below60": 32,
   "tableA": [
     {
       "skill": "fraction-read",
@@ -321,30 +321,6 @@
       "shapes": 1
     },
     {
-      "skill": "meas-ml",
-      "family": "measurement",
-      "lesson": "T1 B32",
-      "t1": {
-        "distinct": 13,
-        "draws": 2000,
-        "firstRepeatAt": 4,
-        "medianBeforeRepeat": 5
-      },
-      "t2": {
-        "distinct": 16,
-        "draws": 2000,
-        "firstRepeatAt": 5,
-        "medianBeforeRepeat": 4.5
-      },
-      "t3": {
-        "distinct": 93,
-        "draws": 2000,
-        "firstRepeatAt": 18,
-        "medianBeforeRepeat": 9
-      },
-      "shapes": 1
-    },
-    {
       "skill": "meas-area-square",
       "family": "measurement",
       "lesson": "T2 B52",
@@ -585,28 +561,28 @@
       "shapes": 1
     },
     {
-      "skill": "meas-ml-calc",
+      "skill": "meas-ml",
       "family": "measurement",
       "lesson": "T1 B32",
       "t1": {
-        "distinct": 45,
-        "draws": 2000,
-        "firstRepeatAt": 7,
-        "medianBeforeRepeat": 7
-      },
-      "t2": {
         "distinct": 40,
         "draws": 2000,
-        "firstRepeatAt": 2,
-        "medianBeforeRepeat": 6.5
+        "firstRepeatAt": 4,
+        "medianBeforeRepeat": 8
+      },
+      "t2": {
+        "distinct": 57,
+        "draws": 2000,
+        "firstRepeatAt": 4,
+        "medianBeforeRepeat": 7.5
       },
       "t3": {
-        "distinct": 36,
+        "distinct": 134,
         "draws": 2000,
-        "firstRepeatAt": 2,
-        "medianBeforeRepeat": 6
+        "firstRepeatAt": 4,
+        "medianBeforeRepeat": 7.5
       },
-      "shapes": 1
+      "shapes": 5
     },
     {
       "skill": "div-hundreds-mental",
@@ -753,30 +729,6 @@
       "shapes": 1
     },
     {
-      "skill": "meas-temperature",
-      "family": "measurement",
-      "lesson": "T1 B33",
-      "t1": {
-        "distinct": 48,
-        "draws": 2000,
-        "firstRepeatAt": 7,
-        "medianBeforeRepeat": 12
-      },
-      "t2": {
-        "distinct": 1998,
-        "draws": 2000,
-        "firstRepeatAt": 378,
-        "medianBeforeRepeat": null
-      },
-      "t3": {
-        "distinct": 296,
-        "draws": 2000,
-        "firstRepeatAt": 40,
-        "medianBeforeRepeat": 21
-      },
-      "shapes": 1
-    },
-    {
       "skill": "time-set-clock",
       "family": "time",
       "lesson": "T2 B66",
@@ -797,6 +749,30 @@
         "draws": 2000,
         "firstRepeatAt": 7,
         "medianBeforeRepeat": 26.5
+      },
+      "shapes": 2
+    },
+    {
+      "skill": "meas-temperature",
+      "family": "measurement",
+      "lesson": "T1 B33",
+      "t1": {
+        "distinct": 52,
+        "draws": 2000,
+        "firstRepeatAt": 5,
+        "medianBeforeRepeat": 10.5
+      },
+      "t2": {
+        "distinct": 1523,
+        "draws": 2000,
+        "firstRepeatAt": 12,
+        "medianBeforeRepeat": 16.5
+      },
+      "t3": {
+        "distinct": 296,
+        "draws": 2000,
+        "firstRepeatAt": 4,
+        "medianBeforeRepeat": 12.5
       },
       "shapes": 2
     },
@@ -895,6 +871,30 @@
         "medianBeforeRepeat": 28.5
       },
       "shapes": 1
+    },
+    {
+      "skill": "meas-ml-calc",
+      "family": "measurement",
+      "lesson": "T1 B32",
+      "t1": {
+        "distinct": 72,
+        "draws": 2000,
+        "firstRepeatAt": 4,
+        "medianBeforeRepeat": 6.5
+      },
+      "t2": {
+        "distinct": 336,
+        "draws": 2000,
+        "firstRepeatAt": 4,
+        "medianBeforeRepeat": 12.5
+      },
+      "t3": {
+        "distinct": 332,
+        "draws": 2000,
+        "firstRepeatAt": 4,
+        "medianBeforeRepeat": 11
+      },
+      "shapes": 5
     },
     {
       "skill": "add-sub-mental-round",
@@ -1501,24 +1501,24 @@
       "family": "measurement",
       "lesson": "T1 B31",
       "t1": {
-        "distinct": 532,
-        "draws": 2000,
-        "firstRepeatAt": 25,
-        "medianBeforeRepeat": 27
-      },
-      "t2": {
-        "distinct": 1981,
-        "draws": 2000,
-        "firstRepeatAt": 300,
-        "medianBeforeRepeat": null
-      },
-      "t3": {
-        "distinct": 483,
+        "distinct": 476,
         "draws": 2000,
         "firstRepeatAt": 3,
-        "medianBeforeRepeat": 31
+        "medianBeforeRepeat": 11.5
       },
-      "shapes": 1
+      "t2": {
+        "distinct": 1072,
+        "draws": 2000,
+        "firstRepeatAt": 9,
+        "medianBeforeRepeat": 18.5
+      },
+      "t3": {
+        "distinct": 500,
+        "draws": 2000,
+        "firstRepeatAt": 30,
+        "medianBeforeRepeat": 20
+      },
+      "shapes": 5
     },
     {
       "skill": "mul-3d-1d-wp",
@@ -1833,6 +1833,30 @@
       "shapes": 1
     },
     {
+      "skill": "meas-gram-calc",
+      "family": "measurement",
+      "lesson": "T1 B31",
+      "t1": {
+        "distinct": 814,
+        "draws": 2000,
+        "firstRepeatAt": 3,
+        "medianBeforeRepeat": 19
+      },
+      "t2": {
+        "distinct": 995,
+        "draws": 2000,
+        "firstRepeatAt": 25,
+        "medianBeforeRepeat": 20.5
+      },
+      "t3": {
+        "distinct": 1167,
+        "draws": 2000,
+        "firstRepeatAt": 33,
+        "medianBeforeRepeat": 22
+      },
+      "shapes": 5
+    },
+    {
       "skill": "div-3d-1d-remainder",
       "family": "arithmetic",
       "lesson": "T1 B37",
@@ -1999,30 +2023,6 @@
         "medianBeforeRepeat": 231
       },
       "shapes": 3
-    },
-    {
-      "skill": "meas-gram-calc",
-      "family": "measurement",
-      "lesson": "T1 B31",
-      "t1": {
-        "distinct": 1091,
-        "draws": 2000,
-        "firstRepeatAt": 42,
-        "medianBeforeRepeat": 44.5
-      },
-      "t2": {
-        "distinct": 1068,
-        "draws": 2000,
-        "firstRepeatAt": 34,
-        "medianBeforeRepeat": 31.5
-      },
-      "t3": {
-        "distinct": 1877,
-        "draws": 2000,
-        "firstRepeatAt": 284,
-        "medianBeforeRepeat": 168.5
-      },
-      "shapes": 1
     },
     {
       "skill": "round-hundreds",
@@ -3784,13 +3784,6 @@
       "seenPct": 0.2833333333333333
     },
     {
-      "name": "B32 Mi-li-lít",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 17,
-      "seenPct": 0.2833333333333333
-    },
-    {
       "name": "B47 Số La Mã",
       "items": 60,
       "inRun": 0,
@@ -3838,6 +3831,13 @@
       "inRun": 0,
       "seenPrev": 5,
       "seenPct": 0.08333333333333333
+    },
+    {
+      "name": "B32 Mi-li-lít",
+      "items": 60,
+      "inRun": 0,
+      "seenPrev": 3,
+      "seenPct": 0.05
     },
     {
       "name": "B52 Diện tích hình chữ nhật, hình vuông",

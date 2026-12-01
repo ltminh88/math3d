@@ -23,7 +23,13 @@ function checkOptions(step: ReasoningStep, where: string): void {
 }
 
 /** Shape, number cap, unit-step and layout-hint checks shared by all generator sweeps. */
-export function sweepItem(item: GeoItem, skillId: string, tier: SkillTier, seed: number): void {
+export function sweepItem(
+  item: GeoItem,
+  skillId: string,
+  tier: SkillTier,
+  seed: number,
+  maxNumber = 100,
+): void {
   const where = `${skillId} t${tier} #${seed}`;
   expect(item.skillId).toBe(skillId);
   expect(item.tier).toBe(tier);
@@ -31,7 +37,7 @@ export function sweepItem(item: GeoItem, skillId: string, tier: SkillTier, seed:
   expect(item.scene.minUnitPx).toBeGreaterThanOrEqual(16);
   for (const n of allNumbers(item)) {
     expect(Number.isInteger(n), `${where}: ${n}`).toBe(true);
-    expect(n >= 0 && n <= 100, `${where}: ${n}`).toBe(true);
+    expect(n >= 0 && n <= maxNumber, `${where}: ${n}`).toBe(true);
   }
   for (const step of item.steps) checkOptions(step, where);
   // A unit step offers units only, and the right one is the item's unit.

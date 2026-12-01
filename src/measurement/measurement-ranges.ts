@@ -3,6 +3,8 @@
 // there is no kg ↔ g, l ↔ ml or m ↔ mm; only cm ↔ mm (1 cm = 10 mm). Tiers raise the reasoning.
 // Boost D1 (Phase 1B) relaxes the cap for the new `meas-len-*` skills only: whole numbers
 // <= 1000, m/dm/cm/mm, m↔mm from ladder L2, no decimals. Legacy skills keep <= 100.
+// Math plan Phase 4 (M7) relaxes it for `meas-gram*` / `meas-ml*` / `meas-temperature` only:
+// kg↔g and l↔ml, whole numbers <= 1000, no decimals.
 import type { SkillTier } from '../learning/skill-tiers';
 
 /** Boost (Phase 1B, D1): the number cap for the new `meas-len-*` skills only. */
