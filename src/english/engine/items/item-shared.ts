@@ -70,6 +70,18 @@ export function pickWord(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): 
   return pick(rng, pool);
 }
 
+/**
+ * Single-word words only: phrases ("eat breakfast") never serve a letter-pick
+ * round — a child must not learn a phrase as "the E word" (R241). The
+ * listen-pick-picture pool keeps phrases, so the filter lives here, not in
+ * `poolFor`; 3B's same-initial-sound generator should use this too.
+ */
+export function pickSingleWord(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): EnglishWord {
+  const pool = poolFor(skillId, unit).filter((w) => !w.word.includes(' '));
+  if (pool.length === 0) throw new Error(`generateItem: empty single-word pool for ${skillId}`);
+  return pick(rng, pool);
+}
+
 export function letterChoices(answer: string, tier: SkillTier, pool: string[], rng: Rng): string[] {
   const count = tier === 1 ? 3 : 4;
   const picked = new Set<string>([answer]);

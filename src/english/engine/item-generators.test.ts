@@ -6,7 +6,7 @@ import { ENGLISH_PATTERN_SENTENCES } from '../content/patterns';
 import { SEED_UNIT_1 } from '../content/seed-unit-1';
 import { ENGLISH_TOPIC_WORDS } from '../content/topics';
 import { unitForStage } from '../content/units';
-import type { EnglishItem, EnglishPattern, EnglishSkillId } from '../english-types';
+import type { EnglishItem, EnglishPattern, EnglishSkillId, EnglishUnit } from '../english-types';
 import { SYNTHETIC_PACK } from '../fixtures/synthetic-pack';
 import { CONFUSABLE_LETTER, generateItem, poolFor } from './item-generators';
 
@@ -39,6 +39,31 @@ describe('generateItem', () => {
       checked += 1;
     }
     expect(checked).toBeGreaterThan(0);
+  });
+
+  it('letter-pick never draws a phrase (R241)', () => {
+    // A unit whose e–h pool holds two phrases next to two single words: the
+    // prompt must always be a single word, never "eat breakfast" as the E word.
+    const phraseUnit: EnglishUnit = {
+      id: 'phrase-unit',
+      stage: 2,
+      title: 'E–H',
+      skillIds: ['en-letters-e-h', 'en-sounds-e-h'],
+      words: [
+        { word: 'eat breakfast', gloss: 'ăn sáng', picture: '🍳' },
+        { word: 'egg', gloss: 'quả trứng', picture: '🥚' },
+        { word: 'ear', gloss: 'tai', picture: '👂' },
+        { word: 'go to school', gloss: 'đi học', picture: '🚶' },
+      ],
+      items: [],
+    };
+    for (let seed = 1; seed <= 30; seed++) {
+      const item = generateItem('en-sounds-e-h', 'letter-pick', 1, phraseUnit, gen(seed));
+      expect(item.kind).toBe('letter-pick');
+      if (item.kind !== 'letter-pick') continue;
+      expect(item.prompt).not.toContain(' ');
+      expect(item.answer).toBe(item.prompt[0]);
+    }
   });
 
   it('alphabet-order picks the next letter as the answer', () => {

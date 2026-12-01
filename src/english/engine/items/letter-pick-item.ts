@@ -2,7 +2,7 @@
 import { pick, type Rng } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
-import { ALPHABET, blockLetters, letterChoices, pickWord } from './item-shared';
+import { ALPHABET, blockLetters, letterChoices, pickSingleWord, pickWord } from './item-shared';
 
 export function letterPickItem(
   skillId: EnglishSkillId,
@@ -37,7 +37,8 @@ export function letterPickItem(
       answer,
     };
   }
-  const word = pickWord(skillId, unit, rng);
+  // R241: phrases stay out of the letter/sound pool — only single words.
+  const word = pickSingleWord(skillId, unit, rng);
   const answer = word.word[0] as string;
   return {
     kind: 'letter-pick',
