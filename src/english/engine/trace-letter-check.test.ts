@@ -131,11 +131,12 @@ describe('createTraceChecker', () => {
     expect(resumed.strokeDone).toBe(false);
     // Progress survived the lift: walk the remaining checkpoints of stroke 0,
     // then stroke 1 (the stick) to finish the letter.
-    for (const p of cps.slice(3)) checker.addPoint(p);
-    expect(checker.addPoint(cps.at(-1) as TracePoint).strokeDone).toBe(true);
+    let last = checker.addPoint(cps[3] as TracePoint);
+    for (const p of cps.slice(4)) last = checker.addPoint(p);
+    expect(last).toMatchObject({ strokeDone: true });
     const stick = sampleTraceStroke(lowerA.strokes[1]?.d as string);
-    for (const p of stick) checker.addPoint(p);
-    expect(checker.addPoint(stick.at(-1) as TracePoint).allDone).toBe(true);
+    for (const p of stick) last = checker.addPoint(p);
+    expect(last).toMatchObject({ allDone: true });
   });
 
   it('completes the real a and g glyphs (single-storey)', () => {
