@@ -1,11 +1,11 @@
-// English Island skill entries (Phase 0): the 49 `en-*` ids.
+// English Island skill entries (Phase 0): the 52 `en-*` ids.
 // Catalog order: letter blocks A–D … Y–Z (letters, sounds, words per block),
 // alphabet order, the 16 topics, the 7 sentence patterns.
 // English skills follow no SGK lesson, so `lessons: []` — they never enter
 // "Ôn theo bài" (skillsOfLesson only picks skills with lessons) and the
 // kntt-lesson-index orphan check exempts the family.
 // Phase 4 appends the 46 `en-look-*` ids (pinned order in look-skill-ids.ts)
-// after the 49 CEC ids, same family, same empty lessons.
+// after the 52 CEC ids, same family, same empty lessons.
 import { entry, type SkillEntry } from '../learning/skill-entry';
 import {
   ENGLISH_LETTER_BLOCKS,
@@ -15,7 +15,7 @@ import {
 } from './english-types';
 import { LOOK_SKILL_IDS } from './look-skill-ids';
 
-/** The 49 English skill ids, in catalog order. */
+/** The 52 English skill ids, in catalog order. */
 export const ENGLISH_SKILL_IDS: readonly EnglishSkillId[] = Object.freeze([
   ...ENGLISH_LETTER_BLOCKS.map((b) => `en-letters-${b}` as const),
   ...ENGLISH_LETTER_BLOCKS.map((b) => `en-sounds-${b}` as const),
@@ -31,7 +31,7 @@ export const ENGLISH_SKILL_IDS: readonly EnglishSkillId[] = Object.freeze([
   'en-listen-sentence',
 ]);
 
-/** English skills, in catalog order: the 49 CEC ids, then the 46 Look ids. */
+/** English skills, in catalog order: the 52 CEC ids, then the 46 Look ids. */
 export const ENGLISH_ENTRIES: readonly SkillEntry[] = Object.freeze([
   ...ENGLISH_SKILL_IDS.map((id) => entry(id, 'english', [])),
   ...LOOK_SKILL_IDS.map((id) => entry(id, 'english', [])),

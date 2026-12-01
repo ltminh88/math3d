@@ -1,7 +1,7 @@
 // Word bank, block Q–T (Phase 2A, self-written): simple Pre-A1 words with a
 // short Vietnamese gloss and an emoji picture. Every word has a picture.
 import type { EnglishWord } from '../english-types';
-import { SVG_QUACK, SVG_QUILT, SVG_RAG } from './svg-pictures';
+import { SVG_QUACK, SVG_QUILT, SVG_RAG, SVG_RECTANGLE, SVG_SQUARE, SVG_TRIANGLE } from './svg-pictures';
 
 export const WORD_BANK_Q_T: readonly EnglishWord[] = [
   { word: 'question', gloss: 'câu hỏi', picture: '❓' },
@@ -15,6 +15,7 @@ export const WORD_BANK_Q_T: readonly EnglishWord[] = [
   { word: 'rag', gloss: 'giẻ lau', picture: SVG_RAG },
   { word: 'rain', gloss: 'mưa', picture: '🌧️' },
   { word: 'rainbow', gloss: 'cầu vồng', picture: '🌈' },
+  { word: 'rectangle', gloss: 'hình chữ nhật', picture: SVG_RECTANGLE },
   { word: 'red', gloss: 'màu đỏ', picture: '🔴' },
   { word: 'rice', gloss: 'cơm', picture: '🍚' },
   { word: 'robot', gloss: 'người máy', picture: '🤖' },
@@ -34,6 +35,7 @@ export const WORD_BANK_Q_T: readonly EnglishWord[] = [
   { word: 'snow', gloss: 'tuyết', picture: '❄️' },
   { word: 'spider', gloss: 'con nhện', picture: '🕷️' },
   { word: 'sock', gloss: 'tất', picture: '🧦' },
+  { word: 'square', gloss: 'hình vuông', picture: SVG_SQUARE },
   { word: 'star', gloss: 'ngôi sao', picture: '⭐' },
   { word: 'storm', gloss: 'bão', picture: '⛈️' },
   { word: 'sun', gloss: 'mặt trời', picture: '☀️' },
@@ -47,8 +49,10 @@ export const WORD_BANK_Q_T: readonly EnglishWord[] = [
   { word: 'three', gloss: 'số ba', picture: '3️⃣' },
   { word: 'tiger', gloss: 'con hổ', picture: '🐯' },
   { word: 'tired', gloss: 'mệt', picture: '🥱' },
+  { word: 'tomato', gloss: 'quả cà chua', picture: '🍅' },
   { word: 'train', gloss: 'tàu hỏa', picture: '🚂' },
   { word: 'tree', gloss: 'cây', picture: '🌳' },
+  { word: 'triangle', gloss: 'hình tam giác', picture: SVG_TRIANGLE },
   { word: 'turtle', gloss: 'con rùa', picture: '🐢' },
   { word: 'twelve', gloss: 'số mười hai', picture: '1️⃣2️⃣' },
   { word: 'two', gloss: 'số hai', picture: '2️⃣' },

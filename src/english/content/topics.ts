@@ -1,6 +1,7 @@
-// The 16 topic sets (Phase 2A, self-written; 1B-units adds the 4 review
-// name. The schema test checks every name exists in the word bank; the
-// generator only draws topic items from the topic's own words.
+// The 19 topic sets (Phase 2A, self-written; 1B-units adds the 4 review
+// topics; R219 adds shapes, vegetables, routines): each topic lists bank
+// words by name. The schema test checks every name exists in the word bank;
+// the generator only draws topic items from the topic's own words.
 import type { EnglishTopic } from '../english-types';
 
 /** Topic → bank words in that topic. */
@@ -114,4 +115,10 @@ export const ENGLISH_TOPIC_WORDS: Readonly<Record<EnglishTopic, readonly string[
   emotions: ['happy', 'sad', 'tired', 'hungry'],
   fruit: ['apple', 'banana', 'orange', 'lemon', 'pear', 'grapes'],
   nature: ['sun', 'moon', 'star', 'rain', 'snow', 'tree', 'flower', 'leaf'],
+  // R219: the 3 review topics the vocab reviews drill (VR2 shapes, VR5
+  // vegetables, VR6 routines). `star` and `onion` and `sleep` were already
+  // in the bank; the rest are new bank words below.
+  shapes: ['circle', 'heart', 'rectangle', 'square', 'star', 'triangle'],
+  vegetables: ['cabbage', 'carrot', 'corn', 'onion', 'potato', 'tomato'],
+  routines: ['eat breakfast', 'go to school', 'sleep', 'wake up', 'wash'],
 };
