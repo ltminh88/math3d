@@ -1,11 +1,13 @@
 # Đối chiếu từ vựng + mẫu câu + bài đọc Look — Phase 2B (stages 9–52)
 
 Phạm vi: Starter + 12 unit (U1–U12) của sách Look 1, đối chiếu với game
-sau PR 2B (nhánh `muse/look-per-unit-content`, head `18ad8d0`, bank 228 từ).
+sau PR 2B + fix R226 (nhánh `muse/look-per-unit-content`, head `38f3042`,
+bank 264 từ).
 Nguồn số liệu syllabus: researcher-02
 `research/researcher-02-content-and-tracing-report.md` §A2 (§A4 cho khối
-lượng). Đối chiếu bằng đếm từ trong bank (`look-word-bank-*.ts`) ngày
-2026-12-01.
+lượng) cho số đếm ban đầu; **đối chiếu theo TÊN do reviewer làm ngày
+01/12 (R226)** — syllabus là file local-only, không có trong repo.
+Đối chiếu bằng tên từ trong bank (`look-word-bank-*.ts`).
 
 Quy tắc bản quyền: bảng chỉ ghi SỐ ĐẾM và TỪ ĐƠN. Không chép câu trong sách,
 không chép chant/đoạn đọc/bài tập trong sách. Mẫu câu ghi ở đây là mẫu CỦA
@@ -13,45 +15,53 @@ GAME (template tự viết trong `look-patterns.ts` /
 `look-patterns-questions.ts`), không phải câu trong sách. Bài đọc là cảnh
 tự viết, không phải đoạn đọc trong sách.
 
-## Tổng
+## Tổng — đối chiếu theo tên (R226)
 
-|  | Từ khoá syllabus | Trong game |
+Reviewer đối chiếu tên từng từ với syllabus (R226): bank tại head bc25a5a
+khớp **84/108 từ chính U1–U12 theo đúng unit** — KHÔNG phải 117/117 như
+bản đếm theo số lượng trước đây (phần lớn 53 từ thêm ở 2B là từ cùng chủ
+đề nhưng không có trong sách). 24 từ chính còn thiếu được nêu tên trong
+R226 và đã thêm vào đúng unit trong đợt fix này → **108/108 từ chính
+theo đúng unit**. Quy ước: "play games" = "play a game" tính khớp.
+
+|  | Từ chính U1–U12 theo tên | Trong game |
 |---|---|---|
-| Trước 2B (bank 175 từ) | ~120 tokens (ước lượng §A2; token đếm ±2 với từ ghép như "pencil case") | U1–U11: 70 tokens trong bank bất kỳ; Starter: 27 từ; U12: 8 cụm |
-| Sau 2B (bank 228 từ) | ~120 tokens | **U1–U11: 117/117 tokens trong bank bất kỳ**; Starter: 33 từ; U12: 8 cụm |
+| Trước R226 (bank 228 từ) | 108 | **84/108 theo đúng unit** |
+| Sau R226 (bank 264 từ) | 108 | **108/108 theo đúng unit** |
 
-Cách đếm: cột "Trong unit bank" đếm token syllabus có trong bank CỦA unit
-đó; cột "Trong bank bất kỳ" đếm token có trong bất kỳ bank Look nào. Tổng
-theo unit bank sau 2B là 112/117 — thiếu 5 token so với 117 vì 5 token
-syllabus đã nằm sẵn trong bank của unit khác (số đếm của researcher-02;
-tên từ không có trong báo cáo nên không gọi tên được ở đây). Theo cột
-"bank bất kỳ" thì mỗi unit đều đủ số.
+Từ đọc thêm (không tính vào 108): 13 từ nêu tên trong R226, thêm đủ cả
+13 (12 từ mới + museum đã có sẵn trong bank U7, thêm cả vào U3) — xem
+bảng theo unit dưới đây.
 
-Lưu ý: syllabus là file local-only, không có trong repo. 53 từ mới là ỨNG
-VIÊN suy từ số đếm của researcher-02 (§A2) + chủ đề từng unit + mẫu câu
-của researcher-01 — reviewer đối chiếu syllabus và thay tên nếu sai (xem
-mục "Cần reviewer quyết"). Số lượng mỗi unit khớp đúng số thiếu (§A2),
-chỉ tên từ là chưa xác nhận. 117/117 theo số lượng, tên 53 từ CHƯA đối chiếu.
+Lưu ý: từ ngoài sách hiện có trong bank KHÔNG bắt buộc xoá (reviewer
+R226: bé học thêm không hại); chỉ ưu tiên thay khi bank một unit quá
+đông làm nhiễu. Các từ nghĩa trùng hình đã nêu ở R224 (face/thumb)
+đã đổi sang SVG tự vẽ ở fix R224 — không còn từ trùng hình nào trong
+bank (test bắt mỗi từ một hình riêng trong pool của skill). 117/117 theo số lượng, tên 53 từ CHƯA đối chiếu.
 
-## Starter + 12 unit
+## Starter + 12 unit — theo tên (R226)
 
-"Trong unit bank" = trước → sau 2B. "Trong bank bất kỳ" = sau 2B.
+"Từ chính thêm ở R226" = từ chính còn thiếu theo kiểm tên của reviewer,
+đã thêm vào đúng unit. "Từ đọc thêm (R226)" = từ đọc thêm nêu tên trong
+R226, thêm đủ cả 13. Cột "Từ mới thêm ở 2B" giữ nguyên lịch sử (53 từ
+ứng viên của 2B — phần lớn không có trong sách theo kiểm tên R226, nhưng
+reviewer không bắt xoá).
 
-| Unit | Chủ đề | Từ khoá syllabus | Trong unit bank | Trong bank bất kỳ | Từ mới thêm ở 2B | Mẫu câu (của game) | Còn thiếu + lý do |
-|---|---|---|---|---|---|---|---|
-| Starter | numbers 1–10, colours, big/small, greet | ~22 | 27 → 33 | 33 | fine, good, great, happy, sad, tired | bank 1: greetings (không câu); bank 2 (mới): "I am ___" × 6, prompt "How are you?" | Mẫu name/age ("My name's ___", "I'm ___ (age)") chưa có — Starter chỉ thêm how-are-you; để phase sau quyết. |
-| U1 | School | 13 | 8 → 12 | 13 | pencil case, sharpener, paper, board | bank 1 "It's a ___"; bank 2 "Is it a ___?" | — (1 token đã ở bank unit khác theo đếm của researcher) |
-| U2 | Toys | 9 | 4 → 9 | 9 | plane, bike, drum, guitar, computer | bank 1 "This is my ___"; bank 2 "Is this your ___?" | — |
-| U3 | People | 10 | 2 → 9 | 10 | boy, girl, man, woman, child, nurse, worker | bank 1 "He's/She's a ___"; bank 2 "Is he/she a ___?" | — (1 token đã ở bank unit khác) |
-| U4 | Family | 13 | 10 → 12 | 13 | parents, twins | bank 1 "I have a ___"; bank 2 "Is this his/her ___?" | son/daughter KHÔNG thêm: hình 👦/👧 trùng brother/sister trong cùng pool (test bắt mỗi từ một hình riêng) — reviewer quyết có đổi hình hay không. |
-| U5 | Body | 12 | 9 → 12 | 12 | face, tongue, thumb | bank 1 "This is my ___ / These are my ___s"; bank 2 "Does he/she have ___?" | knee KHÔNG thêm: hình 🦵 trùng leg — reviewer quyết. |
-| U6 | Homes | 10 | 5 → 9 | 10 | house, window, garden, bath | bank 1 "It's in/on/under the ___"; bank 2 "Where's the ___?" | — (1 token đã ở bank unit khác) |
-| U7 | Town | 9 | 3 → 9 | 9 | zoo, museum, market, police station, fire station, swimming pool | bank 1 "There's a ___ / There are ___s"; bank 2 "Is there a ___?" | — |
-| U8 | Farm | 10 | 6 → 9 | 10 | cat, mouse, rabbit | bank 1 "A ___ can/can't ___"; bank 2 "Can a ___ ___?" | — (1 token đã ở bank unit khác) |
-| U9 | Clothes | 11 | 8 → 11 | 11 | t-shirt, watch, umbrella | bank 1 "My ___ is/are ___"; bank 2 "Are these your ___?" | — |
-| U10 | Eat/Drink | 10 | 6 → 10 | 10 | lemon, grapes, salad, soup | bank 1 "I (don't) like ___"; bank 2 "Do you like ___?" | orange (quả) KHÔNG thêm riêng: cùng từ với màu orange ở Starter — bank không thêm trùng tên; U10 thêm lemon thay thế. |
-| U11 | Beach | 10 | 4 → 10 | 10 | sun hat, swimsuit, bucket, sandcastle, island, coconut | bank 1 "There isn't/aren't ___"; bank 2 "Are there any ___?" | — |
-| U12 | Free time | 8 phrases | 8 → 8 | 8 | (không thêm) | bank 1 "Let's ___! / We're at/in the ___"; bank 2 "Can you ___?" | 0 từ mới: 8 cụm đã đủ theo đánh giá (token check không đếm được cụm); reviewer xác nhận 8 cụm khớp syllabus. |
+| Unit | Chủ đề | Từ chính thêm ở R226 | Từ đọc thêm (R226) | Từ mới thêm ở 2B | Mẫu câu (của game) | Còn thiếu + lý do |
+|---|---|---|---|---|---|---|
+| Starter | numbers 1–10, colours, big/small, greet | brown | — | fine, good, great, happy, sad, tired | bank 1: greetings (không câu); bank 2 (mới): "I am ___" × 6, prompt "How are you?" | Brown là từ chính Starter duy nhất còn thiếu theo kiểm tên R226; bank Starter 33 → 34 từ. Mẫu name/age ("My name's ___", "I'm ___ (age)") chưa có — Starter chỉ thêm how-are-you; để phase sau quyết. |
+| U1 | School | — | poster, classroom | pencil case, sharpener, paper, board | bank 1 "It's a ___"; bank 2 "Is it a ___?" | Từ chính U1 đã đủ trước R226. |
+| U2 | Toys | bat, game | marble | plane, bike, drum, guitar, computer | bank 1 "This is my ___"; bank 2 "Is this your ___?" | — |
+| U3 | People | classmate (friend đã ở U4, thêm cả vào U3) | museum, dinosaur | boy, girl, man, woman, child, nurse, worker | bank 1 "He's/She's a ___"; bank 2 "Is he/she a ___?" | Museum đã có sẵn trong bank U7 (cùng từ, cùng hình 🏛️) — thêm cả vào U3 theo R226; bank chỉ đếm 1 lần (dedup theo tên). |
+| U4 | Family | me | — | parents, twins | bank 1 "I have a ___"; bank 2 "Is this his/her ___?" | son/daughter KHÔNG thêm: hình 👦/👧 trùng brother/sister trong cùng pool (test bắt mỗi từ một hình riêng) — reviewer quyết có đổi hình hay không. |
+| U5 | Body | — | skeleton, body | face, tongue, thumb | bank 1 "This is my ___ / These are my ___s"; bank 2 "Does he/she have ___?" | Từ chính U5 đã đủ trước R226. knee KHÔNG thêm: hình 🦵 trùng leg — reviewer quyết. |
+| U6 | Homes | bed, cabinet, shower | — | house, window, garden, bath | bank 1 "It's in/on/under the ___"; bank 2 "Where's the ___?" | — |
+| U7 | Town | playground, street, town center | — | zoo, museum, market, police station, fire station, swimming pool | bank 1 "There's a ___ / There are ___s"; bank 2 "Is there a ___?" | — |
+| U8 | Farm | bird, donkey, walk, talk | — ("pen" chuồng thú bỏ qua: dễ lẫn với bút) | cat, mouse, rabbit | bank 1 "A ___ can/can't ___"; bank 2 "Can a ___ ___?" | Donkey từng là ứng viên dự phòng ở 2B — nay là từ chính (R226). |
+| U9 | Clothes | jeans, skirt | scarecrow | t-shirt, watch, umbrella | bank 1 "My ___ is/are ___"; bank 2 "Are these your ___?" | — |
+| U10 | Eat/Drink | potato, tomato | lunch, tray | lemon, grapes, salad, soup | bank 1 "I (don't) like ___"; bank 2 "Do you like ___?" | orange (quả) KHÔNG thêm riêng: cùng từ với màu orange ở Starter — bank không thêm trùng tên; U10 thêm lemon thay thế. |
+| U11 | Beach | beach ball, ocean | mask, snorkel, flippers | sun hat, swimsuit, bucket, sandcastle, island, coconut | bank 1 "There isn't/aren't ___"; bank 2 "Are there any ___?" | "sea" giữ nguyên; "ocean" là từ chính phải có (R226). |
+| U12 | Free time | make a cake, paint a picture, write a story | — | (không thêm) | bank 1 "Let's ___! / We're at/in the ___"; bank 2 "Can you ___?" | 8 cụm cũ đã đủ theo đánh giá (token check không đếm được cụm); reviewer xác nhận 8 cụm khớp syllabus. |
 
 ## Mẫu câu (patterns)
 
@@ -116,10 +126,15 @@ block 2 chặng đi trước, các chặng tương ứng là 9 (Starter Từ m�
 
 ## Cần reviewer quyết
 
-- **Tên 53 từ mới:** ứng viên chưa xác nhận (syllabus local-only). Đặc
-  biệt: "board" (U1) và vị trí "window" (U6, không phải U1) là ứng viên;
-  ứng viên dự phòng đã ghi trong spec: "toilet" (U6), "donkey" (U8),
-  "tea/coffee/carrot" (U10), "cafe" (U7).
+- **Tên 53 từ mới:** ĐÃ XONG theo R226 (reviewer đối chiếu tên với
+  syllabus ngày 01/12): bank khớp 84/108 từ chính theo đúng unit; 24 từ
+  chính còn thiếu đã thêm vào đúng unit trong đợt fix này (brown; bat,
+  game; classmate; me; bed, cabinet, shower; playground, street, town
+  center; bird, donkey, walk, talk; jeans, skirt; potato, tomato; beach
+  ball, ocean; make a cake, paint a picture, write a story) → 108/108.
+  13 từ đọc thêm nêu tên trong R226 cũng đã thêm đủ. Ứng viên dự phòng
+  còn lại chưa thêm: "toilet" (U6), "tea/coffee/carrot" (U10), "cafe"
+  (U7); "donkey" đã thành từ chính (U8).
 - **son/daughter (U4), knee (U5):** không thêm vì trùng hình trong pool.
   Quyết: đổi hình khác hay bỏ hẳn.
 - **orange quả (U10):** cùng từ với màu orange ở Starter — đã thay bằng
