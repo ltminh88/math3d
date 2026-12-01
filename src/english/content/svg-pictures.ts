@@ -143,28 +143,26 @@ export const SVG_PEAR = svg(
     `%3Cpath d='M34 12 Q46 2 54 10 Q46 20 34 12 Z' fill='%2322c55e'/%3E`,
 );
 
-/** A blue circle with a light highlight (word `circle`, shapes topic). */
-export const SVG_CIRCLE = svg(
-  `%3Ccircle cx='32' cy='32' r='24' fill='%233b82f6'/%3E` +
-    `%3Ccircle cx='24' cy='24' r='6' fill='%2393c5fd'/%3E`,
-);
+/** A slate circle (word `circle`, shapes topic; R241: all five shape pictures
+ * share one neutral colour, so the blue circle no longer reads as `blue`). */
+export const SVG_CIRCLE = svg(`%3Ccircle cx='32' cy='32' r='24' fill='%2364748b'/%3E`);
 
-/** A red rounded square (word `square`, shapes topic). */
+/** A slate rounded square (word `square`, shapes topic). */
 export const SVG_SQUARE = svg(
-  `%3Crect x='10' y='10' width='44' height='44' rx='6' fill='%23ef4444'/%3E`,
+  `%3Crect x='10' y='10' width='44' height='44' rx='6' fill='%2364748b'/%3E`,
 );
 
-/** A green triangle (word `triangle`, shapes topic). */
-export const SVG_TRIANGLE = svg(`%3Cpath d='M32 10 L56 54 L8 54 Z' fill='%2322c55e'/%3E`);
+/** A slate triangle (word `triangle`, shapes topic). */
+export const SVG_TRIANGLE = svg(`%3Cpath d='M32 10 L56 54 L8 54 Z' fill='%2364748b'/%3E`);
 
-/** An amber rectangle, wider than tall (word `rectangle`, shapes topic). */
+/** A slate rectangle, wider than tall (word `rectangle`, shapes topic). */
 export const SVG_RECTANGLE = svg(
-  `%3Crect x='8' y='18' width='48' height='28' rx='4' fill='%23f59e0b'/%3E`,
+  `%3Crect x='8' y='18' width='48' height='28' rx='4' fill='%2364748b'/%3E`,
 );
 
-/** A pink heart (word `heart`, shapes topic). */
+/** A slate heart (word `heart`, shapes topic). */
 export const SVG_HEART = svg(
-  `%3Cpath d='M32 54 C12 38 8 26 14 18 C19 11 29 13 32 20 C35 13 45 11 50 18 C56 26 52 38 32 54 Z' fill='%23ec4899'/%3E`,
+  `%3Cpath d='M32 54 C12 38 8 26 14 18 C19 11 29 13 32 20 C35 13 45 11 50 18 C56 26 52 38 32 54 Z' fill='%2364748b'/%3E`,
 );
 
 /** A child with a backpack (phrase `go to school`, routines topic; R241: the
