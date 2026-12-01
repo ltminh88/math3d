@@ -1,6 +1,7 @@
 // Which stages teach tracing (3A owns the entries): CEC single-letter
 // units and Look block-review stages. Q2 (i), R238: lower and upper share
-// one CEC stage — weakest-first orders lower first, no box gate. The run
+// one CEC stage — R246 (5) orders lower first on a tie and caps writing
+// rounds at 2 per run; no box gate. The run
 // merges this map into its pool (english-run.ts, R238 (A)); the planner
 // treats an unmapped trace skill as unplannable.
 import type { EnglishBookId, EnglishSkillId } from '../english-types';

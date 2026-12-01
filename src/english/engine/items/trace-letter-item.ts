@@ -3,7 +3,7 @@
 // round drills from another unit, so the letter is drawn by rng instead
 // (R238 accepts this: a review draws any earlier letter, still good
 // practice). Case follows the skill — Q2 (i), R238: lower and upper share
-// the stage and weakest-first orders lower first; there is no box gate.
+// the stage and R246 (5) orders lower first on a tie; there is no box gate.
 import { pick, type Rng } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
