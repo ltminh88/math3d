@@ -48,7 +48,7 @@ describe.each(backends)('cross-tab active profile on %s', (_label, sharedDb) => 
     expect(await importLegacySave(tabA, LEGACY)).toBe('imported');
     expect(await importLegacySave(tabB, LEGACY)).toBe('already-imported');
     expect(tabB.getSnapshot().profile.id).toBe(tabA.getSnapshot().profile.id);
-    expect(tabB.getSnapshot().wallet).toEqual({ xp: 110, coins: 40 });
+    expect(tabB.getSnapshot().wallet).toEqual({ xp: 110, coins: 40, eCoins: 0 });
     tabA.close();
   });
 
@@ -64,7 +64,7 @@ describe.each(backends)('cross-tab active profile on %s', (_label, sharedDb) => 
     const switched = { name: 'ProfileSwitchedError' };
     await expect(tabB.commitSession(delta(stale, 'b1'))).rejects.toMatchObject(switched);
     expect(tabB.getSnapshot().profile.id).toBe(active);
-    expect(tabB.getSnapshot().wallet).toEqual({ xp: 0, coins: 0 });
+    expect(tabB.getSnapshot().wallet).toEqual({ xp: 0, coins: 0, eCoins: 0 });
 
     // A store reopened on the stale profile id cannot write it either.
     const tabC = await open();

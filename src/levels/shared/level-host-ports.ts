@@ -17,7 +17,7 @@ import { showToast } from '../../ui/toast-and-persist';
 import type { WorldPublicApi } from '../../world/world-public-api';
 import type { LevelHostPorts, LevelRun } from './level-host';
 import { gateNameOf, tl } from './level-host-strings';
-import { firstCompletionBonus, levelRunToCommit } from './level-run-result';
+import { firstCompletionBonus, isEnglishLevelId, levelRunToCommit } from './level-run-result';
 import { mountLevelRunUi } from './level-run-ui';
 import { takeRequestedStage } from './level-stage-override';
 import { nextStage } from './level-stages';
@@ -68,6 +68,8 @@ function openLevelRun(
     getStat: (key) => stats()[key],
     now: Date.now,
     newId,
+    // S5: the English islands pay their per-answer coins in E.
+    coinKind: isEnglishLevelId(definition.id) ? 'E' : undefined,
   });
   const ui = mountLevelRunUi(gateNameOf(definition.id), () => exit({ completed: false }));
   let closed = false;

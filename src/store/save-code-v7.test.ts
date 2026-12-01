@@ -18,6 +18,7 @@ import { SHIPPED_M3D2_CODE, SHIPPED_M3D2_IMPORT } from './save-code-shipped-m3d2
 import { SHIPPED_M3D3_CODE, SHIPPED_M3D3_IMPORT } from './save-code-shipped-m3d3-fixture';
 import { SHIPPED_M3D4_CODE, SHIPPED_M3D4_IMPORT } from './save-code-shipped-m3d4-fixture';
 import { SHIPPED_M3D6_CODE, SHIPPED_M3D6_IMPORT } from './save-code-shipped-m3d6-fixture';
+import { snapshotToCompactV7 } from './save-code-v7-payload';
 import { newProfile } from './save-schema';
 
 const AT = Date.UTC(2026, 9, 31, 8, 30, 15);
@@ -35,7 +36,7 @@ function snapshot(): GameSnapshot {
     profile,
     factStats: { 'mul:3x7': stat({ attempts: 9, correct: 7, totalMs: 41000, box: 3 }) },
     levelProgress: {},
-    wallet: { xp: 10, coins: 5 },
+    wallet: { xp: 10, coins: 5, eCoins: 0 },
     ownedCosmetics: [
       'vlm-star-band',
       'vlm-red-scarf',
@@ -159,5 +160,55 @@ describe('M3D7 save code', () => {
     expect(reason(() => decodeSaveCode(code(6, payload(9))))).toBe('payload');
     const { records } = importOfDecodedSaveCode(decodeSaveCode(code(7, payload(9))), AT);
     expect(records.levels.island?.stageStars).toHaveLength(9);
+  });
+
+  it('round-trips English coins through the optional ec field (S7)', () => {
+    const snap = snapshot();
+    snap.wallet.eCoins = 250;
+    const { records } = importOfDecodedSaveCode(decodeSaveCode(encodeSaveCodeV7(snap, audio)), AT);
+    expect(records.wallet).toEqual({ xp: 10, coins: 5, eCoins: 250 });
+  });
+
+  it('omits ec when English coins are 0, and an old code imports with no E', () => {
+    expect(snapshotToCompactV7(snapshot(), audio)).not.toHaveProperty('ec');
+    const { records } = importOfDecodedSaveCode(
+      decodeSaveCode(encodeSaveCodeV7(snapshot(), audio)),
+      AT,
+    );
+    expect(records.wallet.eCoins).toBe(0);
+    // The frozen v6 reader never writes the field; the apply path treats its absence as 0.
+    const old = importOfDecodedSaveCode(decodeSaveCode(SHIPPED_M3D6_CODE), AT);
+    expect(old.records.wallet.eCoins).toBeUndefined();
+  });
+
+  it('rejects an out-of-range ec field whole', () => {
+    expect(reason(() => decodeSaveCode(code(7, { ec: 10_000_001 })))).toBe('payload');
+    expect(reason(() => decodeSaveCode(code(7, { ec: -1 })))).toBe('payload');
+    expect(reason(() => decodeSaveCode(code(7, { ec: 1.5 })))).toBe('payload');
+  });
+
+  it('round-trips the reward week through the optional rw field (S3)', () => {
+    const snap = snapshot();
+    snap.rewardWeekStart = 20423;
+    expect(snapshotToCompactV7(snap, audio)).toHaveProperty('rw', 20423);
+    const { records } = importOfDecodedSaveCode(decodeSaveCode(encodeSaveCodeV7(snap, audio)), AT);
+    expect(records.rewardWeekStart).toBe(20423);
+  });
+
+  it('omits rw when no reward was bought, and an old code imports with no week', () => {
+    expect(snapshotToCompactV7(snapshot(), audio)).not.toHaveProperty('rw');
+    const { records } = importOfDecodedSaveCode(
+      decodeSaveCode(encodeSaveCodeV7(snapshot(), audio)),
+      AT,
+    );
+    expect(records.rewardWeekStart).toBeUndefined();
+    const old = importOfDecodedSaveCode(decodeSaveCode(SHIPPED_M3D6_CODE), AT);
+    expect(old.records.rewardWeekStart).toBeUndefined();
+  });
+
+  it('rejects an out-of-range rw field whole', () => {
+    expect(reason(() => decodeSaveCode(code(7, { rw: 100_001 })))).toBe('payload');
+    expect(reason(() => decodeSaveCode(code(7, { rw: -1 })))).toBe('payload');
+    expect(reason(() => decodeSaveCode(code(7, { rw: 1.5 })))).toBe('payload');
   });
 });

@@ -13,8 +13,10 @@ import {
   type LevelProgress,
   metaDailyKey,
   metaGameKey,
+  metaRewardWeekKey,
   metaSessionCountKey,
   type Profile,
+  parseRewardWeekRecord,
 } from './save-schema';
 
 export type StoreName = StoreNames<NumberStoneDb>;
@@ -33,13 +35,18 @@ export interface GameSnapshot {
   profile: Profile;
   factStats: Record<FactKey, FactStat>;
   levelProgress: Record<string, LevelProgress>;
-  wallet: { coins: number; xp: number };
+  wallet: { coins: number; eCoins: number; xp: number };
   ownedCosmetics: string[];
   /** Committed sessions so far; the next session is `sessionCount + 1`. */
   sessionCount: number;
   gameMeta: GameMeta;
   /** Daily-practice progress; absent when no daily run was ever counted. */
   daily?: DailyProgress;
+  /** Monday's day number of the week a real reward was bought (S3); absent = never. */
+  rewardWeekStart?: number;
+  /** The last real reward bought (R221.3): which reward and when; absent when the
+   * stored week record carries no detail (old codes, imports without rw detail). */
+  lastRewardPurchase?: { rewardId: string; at: number };
 }
 
 /** Keeps only correctly typed fields of a stored game meta record. */
@@ -86,7 +93,7 @@ export function newLevelProgress(profileId: string, levelId: string): LevelProgr
 export async function loadSnapshot(db: GameDb, profile: Profile): Promise<GameSnapshot> {
   const id = profile.id;
   const tx = db.transaction(ALL_STORES, 'readonly');
-  const [facts, levels, wallet, owned, count, game, daily] = await Promise.all([
+  const [facts, levels, wallet, owned, count, game, daily, rewardWeek] = await Promise.all([
     tx.objectStore('factStats').index('byProfile').getAll(id),
     tx.objectStore('levelProgress').index('byProfile').getAll(id),
     tx.objectStore('wallet').get(id),
@@ -94,10 +101,13 @@ export async function loadSnapshot(db: GameDb, profile: Profile): Promise<GameSn
     tx.objectStore('meta').get(metaSessionCountKey(id)),
     tx.objectStore('meta').get(metaGameKey(id)),
     tx.objectStore('meta').get(metaDailyKey(id)),
+    tx.objectStore('meta').get(metaRewardWeekKey(id)),
     tx.done,
   ]);
   const factStats: Record<FactKey, FactStat> = {};
   for (const { profileId: _p, key, ...stat } of facts) factStats[key] = stat;
+  // R221.3: the week record may be a bare number (old) or { week, rewardId, at } (new).
+  const weekRecord = parseRewardWeekRecord(rewardWeek?.value);
   return {
     profile,
     factStats,
@@ -107,11 +117,15 @@ export async function loadSnapshot(db: GameDb, profile: Profile): Promise<GameSn
         migrateLevelProgress({ ...newLevelProgress(id, l.levelId), ...l }),
       ]),
     ),
-    wallet: { coins: wallet?.coins ?? 0, xp: wallet?.xp ?? 0 },
+    wallet: { coins: wallet?.coins ?? 0, eCoins: wallet?.eCoins ?? 0, xp: wallet?.xp ?? 0 },
     ownedCosmetics: owned.map((o) => o.cosmeticId),
     sessionCount: typeof count?.value === 'number' ? count.value : 0,
     gameMeta: sanitizeGameMeta(game?.value),
     daily: sanitizeDaily(daily?.value),
+    ...(weekRecord ? { rewardWeekStart: weekRecord.week } : {}),
+    ...(weekRecord?.rewardId && weekRecord.at !== undefined
+      ? { lastRewardPurchase: { rewardId: weekRecord.rewardId, at: weekRecord.at } }
+      : {}),
   };
 }
 
@@ -170,10 +184,17 @@ export async function applyDelta(
     });
   }
 
-  const wallet = (await tx.objectStore('wallet').get(profileId)) ?? { profileId, coins: 0, xp: 0 };
+  const wallet = (await tx.objectStore('wallet').get(profileId)) ?? {
+    profileId,
+    coins: 0,
+    eCoins: 0,
+    xp: 0,
+  };
   const coins = wallet.coins + delta.coins;
   if (coins < 0) throw new Error('Wallet cannot go negative');
-  await tx.objectStore('wallet').put({ profileId, coins, xp: wallet.xp + delta.xp });
+  const eCoins = (wallet.eCoins ?? 0) + (delta.eCoins ?? 0);
+  if (eCoins < 0) throw new Error('Wallet cannot go negative');
+  await tx.objectStore('wallet').put({ profileId, coins, eCoins, xp: wallet.xp + delta.xp });
 
   for (const cosmeticId of delta.cosmetics ?? []) {
     await tx.objectStore('ownedCosmetics').put({ profileId, cosmeticId, acquiredAt: ctx.now });

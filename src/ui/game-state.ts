@@ -55,7 +55,18 @@ export interface GameState {
 export const defaultProgressView = (): ProgressView => {
   const { xp, coins, bridge, questAccepted, questComplete, avatar, table, combo, started } =
     defaultSave();
-  return { xp, coins, bridge, questAccepted, questComplete, avatar, table, combo, started };
+  return {
+    xp,
+    coins,
+    eCoins: 0,
+    bridge,
+    questAccepted,
+    questComplete,
+    avatar,
+    table,
+    combo,
+    started,
+  };
 };
 
 export const gameState: GameState = {

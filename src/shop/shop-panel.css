@@ -15,6 +15,39 @@
   color: var(--gold-deep);
 }
 
+/* Shop Phase 2 (S2/S3): the real-reward shelf and the parent card. */
+.shop-reward-limit {
+  margin: 0 0 14px;
+  font-weight: 800;
+  color: var(--muted-2);
+}
+
+.reward-parent-card {
+  margin: 0 0 14px;
+  padding: 16px;
+  border: 2px solid var(--gold-deep);
+  border-radius: var(--radius);
+  background: var(--gold-soft);
+  text-align: center;
+}
+
+.reward-parent-card h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.reward-parent-name {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.reward-parent-card p:last-child {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
 .shop-tabs {
   display: flex;
   gap: 6px;
@@ -127,4 +160,21 @@
   .shop-items {
     grid-template-columns: 1fr;
   }
+}
+
+/* Shop Phase 2 (S5): one round coin per currency — gold T, teal E. Kept last so the
+ * higher-specificity coin rules do not trip noDescendingSpecificity on the svg rules above. */
+.shop-wallet .coin-t svg {
+  color: var(--gold-deep);
+  fill: var(--gold);
+}
+
+.shop-wallet .coin-e svg {
+  color: #0e7490;
+  fill: #a5f3fc;
+}
+
+.shop-price .coin-e svg {
+  color: #0e7490;
+  fill: #a5f3fc;
 }

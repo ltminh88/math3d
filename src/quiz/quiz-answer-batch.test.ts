@@ -75,6 +75,41 @@ describe('frozen bridge rewards (validated: keep the original)', () => {
     expect(batch.finish().delta.batchId).toBe('b1');
   });
 
+  it('splits English answers into eCoins and omits eCoins when none (S5)', () => {
+    let n = 0;
+    const batch = createQuizAnswerBatch({
+      profileId: 'p',
+      sessionNo: 4,
+      getStat: () => undefined,
+      now: () => 1000,
+      newId: () => `b${++n}`,
+    });
+    const math = {
+      factKey: 'mul:3x4',
+      ms: 4000,
+      correct: true,
+      firstTry: true,
+      usedHint: false,
+      wrongAnswers: [],
+    };
+    const english = { ...math, factKey: 'sk:en-cat', coinKind: 'E' as const };
+    batch.recordQuestion(math, { xp: 0, coins: 5 });
+    batch.recordQuestion(english, { xp: 0, coins: 5 });
+    const { delta } = batch.finish();
+    expect(delta.coins).toBe(5);
+    expect(delta.eCoins).toBe(5);
+    // A math-only batch carries no eCoins at all (the recorder's value is replaced, not added).
+    const batch2 = createQuizAnswerBatch({
+      profileId: 'p',
+      sessionNo: 4,
+      getStat: () => undefined,
+      now: () => 1000,
+      newId: () => 'b1',
+    });
+    batch2.recordQuestion(math, { xp: 0, coins: 5 });
+    expect(batch2.finish().delta.eCoins).toBeUndefined();
+  });
+
   it('quest completion pays +50 XP / +10 coins and completes the bridge level', () => {
     expect(questCompleteDelta('p', 'q1', 7)).toEqual({
       batchId: 'q1',

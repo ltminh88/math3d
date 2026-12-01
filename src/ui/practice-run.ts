@@ -33,6 +33,8 @@ export interface PracticeRunState {
   readonly store: GameStore;
   readonly batch: QuizAnswerBatch;
   correctCount: number;
+  /** Correct answers paid in E (English items, S5): the finish screen splits T/E. */
+  correctECoins: number;
   committed: boolean;
   readonly rng: Rng;
   /** Fingerprints shown this run (anti-repeat Phase 3): the fresh draw avoids
@@ -43,7 +45,7 @@ export interface PracticeRunState {
   readonly kind: DialogKind;
   readonly titleFor: (index: number, total: number) => string;
   readonly alreadyCounted: boolean;
-  readonly onFinish: (correctCount: number) => void;
+  readonly onFinish: (correctCount: number, correctECoins: number) => void;
   readonly testHook?: PracticeTestHook;
 }
 
@@ -63,7 +65,7 @@ export interface StartPracticeRunOptions {
   /** True when the run replays already-counted work (daily only): shows the note. */
   alreadyCounted?: boolean;
   /** Called after the batch is committed on a finished run; shows the finish screen. */
-  onFinish(correctCount: number): void;
+  onFinish(correctCount: number, correctECoins: number): void;
   testHook?: PracticeTestHook;
 }
 
@@ -111,6 +113,7 @@ export function startPracticeRun(opts: StartPracticeRunOptions): PracticeRunStat
       newId,
     }),
     correctCount: 0,
+    correctECoins: 0,
     committed: false,
     rng: mulberry32(opts.seed ^ 0x9e3779b9),
     shown: [],
@@ -139,7 +142,11 @@ const onAnswered = (outcome: QuestionOutcome): void => {
   run.batch.recordQuestion(outcome, { xp: 0, coins: outcome.correct ? COINS_PER_CORRECT : 0 });
   if (outcome.correct) {
     run.correctCount += 1;
-    gameState.progress.coins += COINS_PER_CORRECT;
+    // S5: the optimistic wallet update follows the outcome's coin kind (E for English).
+    if (outcome.coinKind === 'E') {
+      run.correctECoins += 1;
+      gameState.progress.eCoins += COINS_PER_CORRECT;
+    } else gameState.progress.coins += COINS_PER_CORRECT;
     refreshHud();
   }
 };
@@ -193,11 +200,11 @@ function renderItem(): void {
 async function finishRun(): Promise<void> {
   if (!run || run.committed) return;
   run.committed = true;
-  const { batch, correctCount, onFinish } = run;
+  const { batch, correctCount, correctECoins, onFinish } = run;
   // The daily batch commit is the shared practice commit (facts + per-answer coins);
   // the caller's onFinish adds only its own finish reward and screen.
   await commitDailyAnswers(batch.finish());
-  onFinish(correctCount);
+  onFinish(correctCount, correctECoins);
 }
 
 async function leaveRun(): Promise<void> {

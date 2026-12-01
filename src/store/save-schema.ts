@@ -72,6 +72,8 @@ export interface LevelProgress {
 export interface Wallet {
   profileId: string;
   coins: number;
+  /** English coins (S5); rows written before Phase 2 lack it — read sites treat it as 0. */
+  eCoins: number;
   xp: number;
 }
 
@@ -103,7 +105,40 @@ export interface LegacyImportMarker {
 
 export interface MetaRecord {
   key: string;
-  value: string | number | GameMeta | LegacyImportMarker | DailyProgress;
+  value: string | number | GameMeta | LegacyImportMarker | DailyProgress | RewardWeekRecord;
+}
+
+/** The stored real-reward week record (S3, R221.3): the Monday day number of the week
+ * a real reward was bought, plus which reward and when, so parents can see it.
+ * Records written before R221 are a bare week number; the parser accepts both. */
+export interface RewardWeekRecord {
+  week: number;
+  rewardId?: string;
+  at?: number;
+}
+
+/** Reads a stored week record, old (bare number) or new (object); anything else is ignored. */
+export function parseRewardWeekRecord(value: unknown): RewardWeekRecord | undefined {
+  if (typeof value === 'number' && Number.isInteger(value) && value >= 0) return { week: value };
+  if (typeof value !== 'object' || value === null) return undefined;
+  const r = value as Record<string, unknown>;
+  if (typeof r.week !== 'number' || !Number.isInteger(r.week) || r.week < 0) return undefined;
+  return {
+    week: r.week,
+    ...(typeof r.rewardId === 'string' && r.rewardId !== '' ? { rewardId: r.rewardId } : {}),
+    ...(typeof r.at === 'number' && Number.isInteger(r.at) && r.at >= 0 ? { at: r.at } : {}),
+  };
+}
+
+/** The later of two week records wins (R221.1: an import must not lose the limit);
+ * on a tie the kept record wins, so its reward detail survives. */
+export function mergeRewardWeekRecords(
+  kept: RewardWeekRecord | undefined,
+  incoming: RewardWeekRecord | undefined,
+): RewardWeekRecord | undefined {
+  if (!kept) return incoming;
+  if (!incoming) return kept;
+  return incoming.week > kept.week ? incoming : kept;
 }
 
 /** Pending sync item; `payload` is exactly what `sync_batch` receives. */
@@ -121,6 +156,8 @@ export const META_LEGACY_IMPORT = 'legacyImport';
 export const metaSessionCountKey = (profileId: string): string => `sessionCount:${profileId}`;
 export const metaGameKey = (profileId: string): string => `game:${profileId}`;
 export const metaDailyKey = (profileId: string): string => `daily:${profileId}`;
+/** Monday's day number of the week a real reward was bought (S3); absent = never. */
+export const metaRewardWeekKey = (profileId: string): string => `reward-week:${profileId}`;
 
 /** Daily-practice progress (phase 01: shape frozen for M3D4; phase 11 owns the semantics). */
 export interface DailyProgress {

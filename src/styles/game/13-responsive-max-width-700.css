@@ -130,6 +130,9 @@
   .player-info small {
     font-size: 10px;
   }
+  /* Shop Phase 2 (S5): the wallet stacks its two coins at every width (base
+     rule in 05-hud-player-card-and-quest.css); here only the small-screen
+     padding and sizes shrink. The name truncates with "…" rather than wrapping. */
   .wallet {
     padding: 5px 8px 5px 6px;
   }
@@ -340,18 +343,10 @@
   }
 }
 
-/* Very narrow phones (320px): the player card is only ~180px wide, so even the compact
-   card cannot fit avatar + name + badge + wallet on one row (probe: gap -59px). Let the
-   wallet take its own row instead of running into the level badge, and show the daily
-   button as icon-only (aria-label kept, touch target stays ≥ 44px). */
+/* Very narrow phones (320px): show the daily button as icon-only (aria-label kept,
+   touch target stays ≥ 44px). The wallet stacks its two coins from the 700px rule
+   above, so it stays narrow at this width too. */
 @media (max-width: 380px) {
-  .player-card {
-    flex-wrap: wrap;
-  }
-  .wallet {
-    flex: 1 1 100%;
-    justify-content: flex-end;
-  }
   #open-daily span {
     display: none;
   }

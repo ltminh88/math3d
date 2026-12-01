@@ -37,6 +37,7 @@ export function createQuizAnswerBatch(opts: QuizAnswerBatchOptions): QuizAnswerB
   const levels: Record<string, number> = {};
   let xp = 0;
   let coins = 0;
+  let eCoins = 0;
   let size = 0;
   let result: SessionResult | undefined;
 
@@ -52,7 +53,8 @@ export function createQuizAnswerBatch(opts: QuizAnswerBatchOptions): QuizAnswerB
       count.correct += outcome.correct ? 1 : 0;
       counts[outcome.factKey] = count;
       xp += reward.xp;
-      coins += reward.coins;
+      if (outcome.coinKind === 'E') eCoins += reward.coins;
+      else coins += reward.coins;
       size += 1;
     },
     setLevelProgress(levelId, progress) {
@@ -75,6 +77,10 @@ export function createQuizAnswerBatch(opts: QuizAnswerBatchOptions): QuizAnswerB
             ]),
           ),
         };
+        // The batch owns the delta's rewards (like xp/coins above), so its eCoins
+        // replaces the recorder's — never adds to it.
+        if (eCoins > 0) delta.eCoins = eCoins;
+        else delete delta.eCoins;
         result = { delta, local: recorded.local };
       }
       return result;

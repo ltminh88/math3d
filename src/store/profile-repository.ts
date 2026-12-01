@@ -15,7 +15,7 @@ export async function loadOrCreateActiveProfile(db: GameDb, newId: () => string)
   }
   const profile = newProfile(newId(), 'guest');
   await tx.objectStore('profiles').put(profile);
-  await tx.objectStore('wallet').put({ profileId: profile.id, coins: 0, xp: 0 });
+  await tx.objectStore('wallet').put({ profileId: profile.id, coins: 0, eCoins: 0, xp: 0 });
   await tx.objectStore('meta').put({ key: META_ACTIVE_PROFILE, value: profile.id });
   await tx.done;
   return profile;

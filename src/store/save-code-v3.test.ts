@@ -42,7 +42,7 @@ function snapshot(): GameSnapshot {
       'sk:expr-brackets': stat({ attempts: 1, correct: 1, totalMs: 9000, box: 2, fluent: true }),
     },
     levelProgress: { bridge: level('bridge'), tower: level('tower'), garden: level('garden') },
-    wallet: { xp: 10, coins: 5 },
+    wallet: { xp: 10, coins: 5, eCoins: 0 },
     ownedCosmetics: [],
     sessionCount: 3,
     gameMeta: { table: 0, combo: 0, started: true },

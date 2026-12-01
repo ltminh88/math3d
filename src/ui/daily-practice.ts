@@ -94,7 +94,8 @@ function startDailyRun(store: GameStore, keys: FactKey[], today: number, seed: n
     kind: 'daily',
     titleFor: (index, total) => `${td('title')} · ${td('itemOf', { n: index + 1, total })}`,
     alreadyCounted,
-    onFinish: (correctCount) => void finishDailyRun(store, today, correctCount),
+    onFinish: (correctCount, correctECoins) =>
+      void finishDailyRun(store, today, correctCount, correctECoins),
     testHook: {
       install: installDailyTestHook,
       remove: () => {
@@ -108,6 +109,7 @@ async function finishDailyRun(
   store: GameStore,
   today: number,
   correctCount: number,
+  correctECoins: number,
 ): Promise<void> {
   let daily = store.getSnapshot().daily;
   let counted = false;
@@ -123,8 +125,12 @@ async function finishDailyRun(
     gameState.progress.coins += DAILY_FINISH_COINS;
     refreshHud();
   }
-  const coins = correctCount * COINS_PER_CORRECT + (counted ? DAILY_FINISH_COINS : 0);
-  openDialog(td('finishTitle'), finishScreenHtml(daily, coins, counted), 'daily');
+  // R221.4: the finish screen splits the two coins — English answers pay E (S5),
+  // the +10 finish bonus stays in T.
+  const coins =
+    (correctCount - correctECoins) * COINS_PER_CORRECT + (counted ? DAILY_FINISH_COINS : 0);
+  const eCoins = correctECoins * COINS_PER_CORRECT;
+  openDialog(td('finishTitle'), finishScreenHtml(daily, coins, eCoins, counted), 'daily');
   byId('daily-back').onclick = () => {
     destroyPracticeRun();
     closeDialog();

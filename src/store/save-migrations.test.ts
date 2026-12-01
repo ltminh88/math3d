@@ -26,7 +26,7 @@ describe('save migrations', () => {
   it('upgrades a saved v1 database to v3 keeping the data', async () => {
     const dbName = name();
     const v1 = await openGameDb({ name: dbName, migrations: MIGRATIONS.slice(0, 1) });
-    await v1.put('wallet', { profileId: 'p', coins: 12, xp: 3 });
+    await v1.put('wallet', { profileId: 'p', coins: 12, eCoins: 0, xp: 3 });
     v1.close();
 
     const v3: Migration = {
@@ -38,14 +38,19 @@ describe('save migrations', () => {
     };
     const upgraded = await openGameDb({ name: dbName, migrations: [...MIGRATIONS, v3] });
     expect(upgraded.version).toBe(3);
-    expect(await upgraded.get('wallet', 'p')).toEqual({ profileId: 'p', coins: 24, xp: 3 });
+    expect(await upgraded.get('wallet', 'p')).toEqual({
+      profileId: 'p',
+      coins: 24,
+      eCoins: 0,
+      xp: 3,
+    });
     upgraded.close();
   });
 
   it('a failing step aborts the upgrade and keeps the old save intact', async () => {
     const dbName = name();
     const v1 = await openGameDb({ name: dbName, migrations: MIGRATIONS.slice(0, 1) });
-    await v1.put('wallet', { profileId: 'p', coins: 5, xp: 0 });
+    await v1.put('wallet', { profileId: 'p', coins: 5, eCoins: 0, xp: 0 });
     v1.close();
     const broken: Migration = {
       version: 3,

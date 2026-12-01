@@ -11,17 +11,21 @@ import {
   type LevelProgress,
   META_ACTIVE_PROFILE,
   META_LEGACY_IMPORT,
+  mergeRewardWeekRecords,
   metaDailyKey,
   metaGameKey,
+  metaRewardWeekKey,
   metaSessionCountKey,
   newProfile,
   type Profile,
+  parseRewardWeekRecord,
 } from './save-schema';
 
 /** Everything a profile's progress consists of; written wholesale by an import or a reset. */
 export interface ProgressRecords {
   avatarId: string;
-  wallet: { coins: number; xp: number };
+  /** eCoins is optional: codes written before Phase 2 carry no E (S7: old codes import with E = 0). */
+  wallet: { coins: number; eCoins?: number; xp: number };
   levels: Record<string, Omit<LevelProgress, 'profileId' | 'levelId'>>;
   facts: Record<FactKey, FactStat>;
   gameMeta: GameMeta;
@@ -31,11 +35,13 @@ export interface ProgressRecords {
   sessionCount?: number;
   /** Daily-practice progress (M3D4 `d` field); absent = no daily run counted yet. */
   daily?: DailyProgress;
+  /** Monday's day number of the week a real reward was bought (M3D7 `rw` field); absent = never. */
+  rewardWeekStart?: number;
 }
 
 export const emptyProgressRecords = (): ProgressRecords => ({
   avatarId: 'default',
-  wallet: { coins: 0, xp: 0 },
+  wallet: { coins: 0, eCoins: 0, xp: 0 },
   levels: {},
   facts: {},
   gameMeta: { ...DEFAULT_GAME_META },
@@ -72,7 +78,12 @@ export async function writeReplacementProfile(
   };
   const profile: Profile = { ...base, avatarId: records.avatarId, settings: { equipped } };
   await tx.objectStore('profiles').put(profile);
-  await tx.objectStore('wallet').put({ profileId, ...records.wallet });
+  await tx.objectStore('wallet').put({
+    profileId,
+    coins: records.wallet.coins,
+    eCoins: records.wallet.eCoins ?? 0,
+    xp: records.wallet.xp,
+  });
   for (const [levelId, level] of Object.entries(records.levels)) {
     await tx.objectStore('levelProgress').put(
       migrateLevelProgress({
@@ -92,6 +103,20 @@ export async function writeReplacementProfile(
   const meta = tx.objectStore('meta');
   await meta.put({ key: metaGameKey(profileId), value: { ...records.gameMeta } });
   if (records.daily) await meta.put({ key: metaDailyKey(profileId), value: { ...records.daily } });
+  // R221.1: the weekly real-reward limit follows the device, not the profile id.
+  // An import always creates a new profile id, so the active profile's week record
+  // would be orphaned and the limit lost (buy, re-import the pre-buy code, buy again).
+  // Keep the later of the stored week and the code's week.
+  const activeId = (await meta.get(META_ACTIVE_PROFILE))?.value;
+  const oldWeek =
+    typeof activeId === 'string' && activeId !== profileId
+      ? parseRewardWeekRecord((await meta.get(metaRewardWeekKey(activeId)))?.value)
+      : undefined;
+  const mergedWeek = mergeRewardWeekRecords(
+    oldWeek,
+    records.rewardWeekStart !== undefined ? { week: records.rewardWeekStart } : undefined,
+  );
+  if (mergedWeek) await meta.put({ key: metaRewardWeekKey(profileId), value: mergedWeek });
   if (records.sessionCount)
     await meta.put({ key: metaSessionCountKey(profileId), value: records.sessionCount });
   await meta.put({ key: META_ACTIVE_PROFILE, value: profileId });

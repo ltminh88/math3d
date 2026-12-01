@@ -102,14 +102,14 @@ test('buy at the stall, wear it on VLM, still worn after a reload', async ({ pag
   await expect(page.locator('#interact')).toContainText('Ghé cửa hàng');
   await page.locator('#interact').click();
   await expect(page.locator('#dialog-title')).toHaveText('Cửa hàng của làng');
-  await expect(page.locator('#shop-wallet')).toContainText('Bạn đang có 120 xu');
+  await expect(page.locator('#shop-wallet')).toContainText('120 xu T');
   await expect(page.locator('#shop-tab-vlm-outfit')).toHaveAttribute('aria-selected', 'true');
 
   await card(page, 'vlm-red-scarf').locator('[data-action="ask"]').click();
   await expect(card(page, 'vlm-red-scarf')).toContainText('Mua Khăn quàng đỏ với 20 xu nhé?');
   await card(page, 'vlm-red-scarf').locator('[data-action="buy"]').click();
   await expect(status(page)).toContainText('Đã mua Khăn quàng đỏ!');
-  await expect(page.locator('#shop-wallet')).toContainText('Bạn đang có 100 xu');
+  await expect(page.locator('#shop-wallet')).toContainText('100 xu T');
   await expect(page.locator('#coins')).toHaveText('100');
   await setWorn(page, 'vlm-red-scarf', true);
   await expect(status(page)).toContainText('Tuyệt! Khăn quàng đỏ đã được dùng.');

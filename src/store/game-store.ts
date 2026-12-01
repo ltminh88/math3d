@@ -22,6 +22,11 @@ import {
   readSessionCount,
 } from './progress-repository';
 import {
+  type RewardPurchaseResult,
+  rewardPurchaseDelta,
+  rewardPurchaseInTransaction,
+} from './reward-purchase-transaction';
+import {
   DEFAULT_DAILY,
   metaDailyKey,
   metaGameKey,
@@ -34,6 +39,7 @@ export { ProfileSwitchedError } from './active-profile-guard';
 export type { PurchaseResult } from './cosmetic-purchase-transaction';
 export type { GameStore, OpenStoreOptions, SessionCommittedEvent } from './game-store-api';
 export type { GameSnapshot } from './progress-repository';
+export type { RewardPurchaseResult } from './reward-purchase-transaction';
 
 function notify<A>(listeners: Set<(a: A) => void>, arg: A): void {
   for (const l of listeners) {
@@ -115,7 +121,7 @@ export async function openGameStore(options: OpenStoreOptions = {}): Promise<Gam
     commitSession(delta, local) {
       return write(async () => {
         validateDelta(delta, snapshot.profile.id);
-        if (delta.coins < 0 || (delta.cosmetics?.length ?? 0) > 0) {
+        if (delta.coins < 0 || (delta.eCoins ?? 0) < 0 || (delta.cosmetics?.length ?? 0) > 0) {
           throw new Error(
             'commitSession cannot spend coins or grant cosmetics; use purchaseCosmetic',
           );
@@ -176,6 +182,26 @@ export async function openGameStore(options: OpenStoreOptions = {}): Promise<Gam
         const delta = purchaseDelta(snapshot.profile.id, cosmeticId, price, at, newId);
         const result = await inTransaction<PurchaseResult>(db, (tx) =>
           purchaseInTransaction(tx, delta, price, at, snapshot.sessionCount),
+        );
+        if (result.ok) await afterCommit(delta);
+        return result;
+      });
+    },
+
+    purchaseReward(rewardId, price, weekStart) {
+      return write(async () => {
+        const at = now();
+        const delta = rewardPurchaseDelta(snapshot.profile.id, rewardId, price, at, newId);
+        const result = await inTransaction<RewardPurchaseResult>(db, (tx) =>
+          rewardPurchaseInTransaction(
+            tx,
+            delta,
+            price,
+            weekStart,
+            at,
+            snapshot.sessionCount,
+            rewardId,
+          ),
         );
         if (result.ok) await afterCommit(delta);
         return result;

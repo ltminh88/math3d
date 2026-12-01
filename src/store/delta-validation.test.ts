@@ -26,6 +26,11 @@ describe('validateDelta with skill keys', () => {
       expect(() => validateDelta(delta({ [key]: fact }), 'p1'), key).toThrow(InvalidDeltaError);
   });
 
+  it('accepts integer eCoins and rejects a fractional one (S5)', () => {
+    expect(() => validateDelta({ ...delta({}), eCoins: 5 }, 'p1')).not.toThrow();
+    expect(() => validateDelta({ ...delta({}), eCoins: 1.5 }, 'p1')).toThrow(InvalidDeltaError);
+  });
+
   it('a recorded skill session commits to the store and reloads', async () => {
     let n = 0;
     const newId = () => `id-${++n}`;

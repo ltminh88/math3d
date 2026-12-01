@@ -9,14 +9,22 @@ import {
   type CosmeticSlot,
   itemsInSlot,
 } from './cosmetic-catalog';
-import { itemState } from './shop-purchase-flow';
-import { cosmeticName, tshop } from './shop-strings';
+import { REAL_REWARDS, type RealReward, realRewardById } from './real-rewards';
+import { weekStartDayNumber } from './reward-week';
+import { itemState, rewardWeekState } from './shop-purchase-flow';
+import { cosmeticName, realRewardName, tshop } from './shop-strings';
+
+export type ShopTab = CosmeticSlot | 'rewards';
+export const SHOP_TABS: readonly ShopTab[] = [...COSMETIC_SLOTS, 'rewards'];
 
 export interface ShopView {
-  readonly tab: CosmeticSlot;
+  readonly tab: ShopTab;
   /** Item whose buy confirmation is showing. */
   readonly confirming: string | undefined;
   readonly message: string;
+  /** Reward just bought this visit: the parent card shows until the tab changes.
+   * After a reload the stored week record shows the card instead (R221.3). */
+  readonly boughtReward?: { id: string; at: number };
 }
 
 /** Verb for using / removing an item of `slot` (outfits are worn, decor is placed). */
@@ -25,7 +33,7 @@ export const useVerb = (slot: CosmeticSlot): string =>
 export const removeVerb = (slot: CosmeticSlot): string =>
   slot === 'village-decor' ? tshop('putAway') : tshop('takeOff');
 
-const action = (name: string, item: CosmeticItem, label: string, cls = 'secondary') =>
+const action = (name: string, item: { id: string }, label: string, cls = 'secondary') =>
   `<button type="button" class="${cls} shop-action" data-action="${name}" data-item="${item.id}">${label}</button>`;
 
 function cardActions(item: CosmeticItem, snapshot: GameSnapshot, view: ShopView): string {
@@ -50,13 +58,65 @@ function cardHtml(item: CosmeticItem, snapshot: GameSnapshot, view: ShopView): s
   return `<li class="shop-card" data-card="${item.id}" data-state="${state}"><strong>${cosmeticName(item.id)}</strong>${badge}<div class="shop-card-actions">${cardActions(item, snapshot, view)}</div></li>`;
 }
 
-const tabHtml = (slot: CosmeticSlot, active: boolean): string =>
-  `<button type="button" role="tab" id="shop-tab-${slot}" class="shop-tab" data-tab="${slot}" aria-selected="${active}" aria-controls="shop-items" tabindex="${active ? 0 : -1}">${tshop(`tab-${slot}`)}</button>`;
+const tabHtml = (tab: ShopTab, active: boolean): string =>
+  `<button type="button" role="tab" id="shop-tab-${tab}" class="shop-tab" data-tab="${tab}" aria-selected="${active}" aria-controls="shop-items" tabindex="${active ? 0 : -1}">${tshop(`tab-${tab}`)}</button>`;
 
-export function shopPanelHtml(snapshot: GameSnapshot, view: ShopView): string {
-  const tabs = COSMETIC_SLOTS.map((slot) => tabHtml(slot, slot === view.tab)).join('');
-  const cards = itemsInSlot(view.tab)
-    .map((item) => cardHtml(item, snapshot, view))
-    .join('');
-  return `<div class="shop-panel"><div class="dialog-eyebrow">${tshop('eyebrow')}</div><p class="dialog-copy">${tshop('intro')}</p><p id="shop-wallet" class="shop-wallet">${icon('coin')} ${tshop('wallet', { coins: snapshot.wallet.coins })}</p><div class="shop-tabs" role="tablist" aria-label="${tshop('tabsLabel')}">${tabs}</div><ul id="shop-items" class="shop-items" role="tabpanel" aria-labelledby="shop-tab-${view.tab}">${cards}</ul><p id="shop-status" class="shop-status" role="status" aria-live="polite">${view.message}</p></div>`;
+function rewardCardActions(
+  reward: RealReward,
+  snapshot: GameSnapshot,
+  view: ShopView,
+  now: number,
+): string {
+  if (rewardWeekState(snapshot, now).status === 'bought-this-week') return '';
+  if (view.confirming === reward.id) {
+    const question = tshop('rewardConfirm', {
+      name: realRewardName(reward.id),
+      price: reward.price,
+    });
+    return `<p class="shop-confirm">${question}</p><div class="shop-confirm-actions">${action('buy', reward, tshop('confirmYes'), 'primary')}${action('cancel', reward, tshop('confirmNo'), 'text-button')}</div>`;
+  }
+  return action('ask', reward, `${tshop('buy')} · ${tshop('priceE', { price: reward.price })}`);
+}
+
+function rewardCardHtml(
+  reward: RealReward,
+  snapshot: GameSnapshot,
+  view: ShopView,
+  now: number,
+): string {
+  const bought = rewardWeekState(snapshot, now).status === 'bought-this-week';
+  const state = bought ? 'too-expensive' : 'affordable';
+  return `<li class="shop-card" data-card="${reward.id}" data-state="${state}"><strong>${reward.emoji} ${realRewardName(reward.id)}</strong><em class="shop-price"><span class="coin-e">${icon('coinE')}</span> ${tshop('priceE', { price: reward.price })}</em><div class="shop-card-actions">${rewardCardActions(reward, snapshot, view, now)}</div></li>`;
+}
+
+const parentCardHtml = (snapshot: GameSnapshot, view: ShopView, now: number): string => {
+  // R221.3: the card survives a reload — the stored week record says which reward, when.
+  // The just-bought reward wins while this visit lasts; otherwise the stored one shows
+  // while its week is still used.
+  const stored =
+    snapshot.rewardWeekStart !== undefined &&
+    snapshot.rewardWeekStart >= weekStartDayNumber(now) &&
+    snapshot.lastRewardPurchase
+      ? snapshot.lastRewardPurchase
+      : undefined;
+  const bought = view.boughtReward ?? (stored ? { id: stored.rewardId, at: stored.at } : undefined);
+  if (!bought || !realRewardById(bought.id)) return '';
+  const date = new Date(bought.at).toLocaleDateString('vi-VN');
+  return `<section class="reward-parent-card" role="status"><h3>${tshop('rewardParentTitle')}</h3><p class="reward-parent-name">${realRewardName(bought.id)}</p><p>${tshop('rewardParentLine', { name: realRewardName(bought.id), date })}</p></section>`;
+};
+
+export function shopPanelHtml(snapshot: GameSnapshot, view: ShopView, now: number): string {
+  const tabs = SHOP_TABS.map((tab) => tabHtml(tab, tab === view.tab)).join('');
+  const week = rewardWeekState(snapshot, now);
+  const limit =
+    view.tab === 'rewards' && week.status === 'bought-this-week'
+      ? `<p class="shop-reward-limit">${tshop('rewardNextWeek', { days: week.daysLeft })}</p>`
+      : '';
+  const cards =
+    view.tab === 'rewards'
+      ? REAL_REWARDS.map((reward) => rewardCardHtml(reward, snapshot, view, now)).join('')
+      : itemsInSlot(view.tab)
+          .map((item) => cardHtml(item, snapshot, view))
+          .join('');
+  return `<div class="shop-panel"><div class="dialog-eyebrow">${tshop('eyebrow')}</div><p class="dialog-copy">${tshop('intro')}</p><p id="shop-wallet" class="shop-wallet"><span class="coin-t">${icon('coinT')}</span> ${tshop('walletT', { coins: snapshot.wallet.coins })} <span aria-hidden="true">·</span> <span class="coin-e">${icon('coinE')}</span> ${tshop('walletE', { ecoins: snapshot.wallet.eCoins })}</p>${parentCardHtml(snapshot, view, now)}<div class="shop-tabs" role="tablist" aria-label="${tshop('tabsLabel')}">${tabs}</div>${limit}<ul id="shop-items" class="shop-items" role="tabpanel" aria-labelledby="shop-tab-${view.tab}">${cards}</ul><p id="shop-status" class="shop-status" role="status" aria-live="polite">${view.message}</p></div>`;
 }

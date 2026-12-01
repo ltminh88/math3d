@@ -1,9 +1,9 @@
 // M3D7 payload (written by export since expansion Phase 0): byte-identical
 // to M3D6 except the stage-star cap moves from 8 to 64 — the two English
-// books grow to 49/52 stages. The v4–v6 payload files are frozen, so this
-// file mirrors `compactV5ToImport` with only the cap changed; the encode path
-// reuses v6, whose writer already carries whatever `stageStars` the snapshot
-// holds.
+// books grow to 49/52 stages — plus the optional English-coins field (S7).
+// The v4–v6 payload files are frozen, so this file mirrors
+// `compactV5ToImport` with only the cap changed; the encode path reuses v6,
+// whose writer already carries whatever `stageStars` the snapshot holds.
 import type { GameSnapshot } from './progress-repository';
 import { isIntIn } from './save-code-v2-facts';
 import {
@@ -26,9 +26,15 @@ const MAX_DAILY_STREAK = 10_000;
 
 type LevelRecords = SaveCodeImport['records']['levels'];
 
-/** M3D7 writes the same fields as M3D6; only the stage-star cap moved. */
+/** M3D7 writes the same fields as M3D6; only the stage-star cap moved, plus the optional
+ * English-coins field (S7) and the optional reward-week field (S3). */
 export function snapshotToCompactV7(snapshot: GameSnapshot, audio: SaveCodeAudio): Compact {
-  return snapshotToCompactV5(snapshot, audio);
+  const out = snapshotToCompactV5(snapshot, audio);
+  // Omitted when 0, so codes with no E stay byte-identical to M3D6.
+  if (snapshot.wallet.eCoins) out.ec = snapshot.wallet.eCoins;
+  // Omitted when never bought, so codes with no reward stay byte-identical.
+  if (snapshot.rewardWeekStart !== undefined) out.rw = snapshot.rewardWeekStart;
+  return out;
 }
 
 function decodeStageStarsV7(raw: unknown, levels: LevelRecords): boolean {
@@ -63,22 +69,34 @@ function decodeDaily(raw: unknown): DailyProgress | undefined | null {
   return { lastDailyDay, dailyStreak };
 }
 
+/** English coins share the wallet cap (S7: E is capped like T). */
+const MAX_ECOINS = 10_000_000;
+/** Reward weeks are day numbers (S3); 100 000 covers the same range as the daily day. */
+const MAX_REWARD_WEEK = 100_000;
+
 /** Compact payload -> import, or null for anything malformed (same rules as M3D5/6). */
 export function compactV7ToImport(raw: unknown): SaveCodeImport | null {
   if (!isPlainObject(raw)) return null;
-  const { k = [], t, d, ...fields } = raw;
+  const { k = [], t, d, ec, rw, ...fields } = raw;
   const skills = tuplesToSkillStatsLenient(k);
   const data = compactFieldsToImport(fields, LEVEL_SET, M3D5_KEYS, true);
   if (!skills || !data) return null;
   if (!decodeStageStarsV7(t, data.records.levels)) return null;
   const daily = decodeDaily(d);
   if (daily === null) return null;
+  // S7: the optional English-coins field; absent means 0, out of range rejects the code.
+  if (ec !== undefined && !isIntIn(ec, 0, MAX_ECOINS)) return null;
+  // S3: the optional reward-week field; absent means never bought, out of range rejects.
+  if (rw !== undefined && !isIntIn(rw, 0, MAX_REWARD_WEEK)) return null;
   return {
     ...data,
     records: {
       ...data.records,
+      // Always present in a v7 import, so a round-trip is identical progress.
+      wallet: { ...data.records.wallet, eCoins: ec ?? 0 },
       facts: { ...data.records.facts, ...skills },
       ...(daily ? { daily } : {}),
+      ...(rw !== undefined ? { rewardWeekStart: rw } : {}),
     },
   };
 }

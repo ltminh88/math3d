@@ -58,7 +58,7 @@ describe.each(backends)('game store on %s', (_label, open) => {
     await expect(store.commitSession(poisoned)).rejects.toThrow();
     expect(store.getSnapshot()).toEqual(before);
     await store.commitSession(session(pid, 'b3'));
-    expect(store.getSnapshot().wallet).toEqual({ coins: 20, xp: 40 });
+    expect(store.getSnapshot().wallet).toEqual({ coins: 20, eCoins: 0, xp: 40 });
     store.close();
   });
 
@@ -93,7 +93,7 @@ describe('game store across tabs and environments', () => {
     const store = await openGameStore({ dbName: freshName(), newId: ids() });
     expect(store.persistent).toBe(false);
     await store.commitSession(session(store.getSnapshot().profile.id, 'b1'));
-    expect(store.getSnapshot().wallet).toEqual({ coins: 10, xp: 20 });
+    expect(store.getSnapshot().wallet).toEqual({ coins: 10, eCoins: 0, xp: 20 });
     store.close();
   });
 

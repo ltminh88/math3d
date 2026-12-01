@@ -35,6 +35,8 @@ export interface SeedProgress {
   bridgeComplete?: boolean;
   /** Level ids to mark completed (1 star). */
   completedLevels?: readonly string[];
+  /** English coins to grant (Shop Phase 2: the reward shelf pays in E). */
+  eCoins?: number;
 }
 
 /** Per key: the Leitner box to reach (and optionally the counters). */
@@ -105,6 +107,7 @@ async function seedProgress(seed: SeedProgress): Promise<void> {
     levels,
     xp: 0,
     coins: 0,
+    ...(seed.eCoins ? { eCoins: seed.eCoins } : {}),
   });
   gameState.progress = progressViewFromSnapshot(store.getSnapshot());
   renderProgress();

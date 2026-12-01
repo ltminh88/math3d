@@ -51,7 +51,7 @@ function snapshot(): GameSnapshot {
       tower: level('tower', [1]),
       garden: level('garden', [2, 0, 3]),
     },
-    wallet: { xp: 10, coins: 5 },
+    wallet: { xp: 10, coins: 5, eCoins: 0 },
     ownedCosmetics: [],
     sessionCount: 3,
     gameMeta: { table: 0, combo: 0, started: true },

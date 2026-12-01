@@ -108,6 +108,8 @@ export function mountEnglishDailyItem(opts: {
       firstTry: result.firstTry,
       usedHint: result.usedHint,
       wrongAnswers,
+      // S5: English daily items pay their per-answer coins in E, not T.
+      coinKind: 'E',
     });
     say(tei(correct ? 'correct' : 'revealed'), correct ? 'success' : 'gentle');
     hintButton.disabled = true;

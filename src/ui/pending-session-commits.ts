@@ -7,7 +7,7 @@ import { InvalidDeltaError } from '../store/delta-validation';
 import type { GameStore } from '../store/game-store-api';
 
 /** XP/coins added from the store's state right before a commit (a level's first-completion bonus). */
-export type CommitBonus = (s: GameStore) => { xp: number; coins: number };
+export type CommitBonus = (s: GameStore) => { xp: number; coins: number; eCoins?: number };
 
 export interface PendingCommit {
   readonly session: SessionResult;
@@ -43,7 +43,12 @@ export class PendingSessionCommits {
       const { delta: base, local } = next.session;
       const bonus = next.bonus?.(s);
       const delta = bonus
-        ? { ...base, xp: base.xp + bonus.xp, coins: base.coins + bonus.coins }
+        ? {
+            ...base,
+            xp: base.xp + bonus.xp,
+            coins: base.coins + bonus.coins,
+            ...(bonus.eCoins ? { eCoins: (base.eCoins ?? 0) + bonus.eCoins } : {}),
+          }
         : base;
       let landed = true;
       try {

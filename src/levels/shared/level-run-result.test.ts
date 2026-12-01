@@ -52,6 +52,38 @@ describe('level run result', () => {
     expect(firstCompletionBonus('forest', run)(storeWith(0))).toEqual({ xp: 0, coins: 0 });
   });
 
+  it('an English island first clear pays its bonus in E, not T (S5)', () => {
+    const r = createSessionRecorder({
+      profileId: 'p1',
+      levelId: 'island',
+      sessionNo: 4,
+      getStat: () => undefined,
+      now: () => 1_700_000_000_000,
+      newId: () => 'batch-1',
+      coinKind: 'E',
+    });
+    r.recordQuestion(answer());
+    const run = levelRunToCommit(r, { completed: true });
+    if (!run) throw new Error('expected a run');
+    expect(run.delta.eCoins).toBe(5);
+    expect(run.delta.coins).toBe(0);
+    const storeWith = (completedAt: number) =>
+      ({
+        getSnapshot: () => ({ levelProgress: { island: { completedAt } } }),
+      }) as unknown as GameStore;
+    expect(firstCompletionBonus('island', run)(storeWith(0))).toEqual({
+      xp: 50,
+      coins: 0,
+      eCoins: 10,
+    });
+    expect(firstCompletionBonus('island', run)(storeWith(1_700_000_000_000))).toEqual({
+      xp: 0,
+      coins: 0,
+    });
+    // A math level still pays its bonus in T.
+    expect(firstCompletionBonus('field', run)(storeWith(0))).toEqual({ xp: 0, coins: 0 });
+  });
+
   it('a stage 2+ replay pays no first-completion bonus and claims none of the level’s stars', () => {
     const replay = createSessionRecorder({
       profileId: 'p1',
