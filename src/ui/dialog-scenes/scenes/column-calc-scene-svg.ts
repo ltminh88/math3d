@@ -113,7 +113,15 @@ function renderColumnCalc(scene: ColumnCalcScene): SVGElement {
 
   // Result row: the buggy digits for find-error, the confirmed digits, '?'
   // for unfilled columns, and '?' for hidden digits (missing-digit-column).
+  // A missing-digit scene shows the given result: a column past the
+  // result's length has no digit at all, so it renders nothing there —
+  // the plain column form keeps its '?' (that column is a real step whose
+  // answer is 0). Without this, a 3-digit result under 4-digit operands
+  // drew a phantom '?' in the leading column (R244 e2e: 3 '?' not 2).
   for (let col = n - 1; col >= 0; col--) {
+    if (scene.buggy === undefined && scene.hidden !== undefined && col >= digitCount(result)) {
+      continue;
+    }
     const text =
       scene.buggy !== undefined
         ? col < scene.buggy.length

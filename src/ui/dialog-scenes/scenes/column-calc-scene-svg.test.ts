@@ -175,6 +175,27 @@ describe('column-calc scene', () => {
     expect(svg).toContain('x="114"');
   });
 
+  it('draws no phantom "?" past a short result (missing-digit-column, R244 e2e)', () => {
+    // 4567 − 3789 = 778: the result has 3 digits under 4-digit operands.
+    // The leading result column has no digit at all — it must not draw '?'.
+    const svg = render({
+      kind: 'column-calc',
+      op: '−',
+      top: 4567,
+      bottom: 3789,
+      filled: [8, 7, 7],
+      carries: [],
+      focusCol: 3,
+      hidden: [{ row: 'top', col: 3 }],
+    });
+    // One "?": only the hidden top thousands digit (4); the result row
+    // shows 778 right-aligned with the leading column blank.
+    expect(count(svg, '?')).toBe(1);
+    expect(svg).not.toContain('>4<');
+    for (const d of ['5', '6', '7', '3', '8', '9']) expect(svg).toContain(`>${d}<`);
+    expect(svg).toContain('aria-label="Đặt tính: ?567 − 3789"');
+  });
+
   it('fits six columns (find-error T3, result up to 100 000) inside the viewBox', () => {
     const svg = render({
       kind: 'column-calc',
