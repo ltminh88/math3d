@@ -7,8 +7,8 @@
 /** One pattern sentence: the words in order, and its displayed line. Bank 1
  * (look-patterns.ts) shows a question the sentence answers ("What's this?");
  * bank 2 (look-patterns-questions.ts) shows the short answer to the question
- * the sentence asks ("Yes, it is.") — except U6, whose line is the full form
- * of the same question ("Where is it?"). The line never contains the blank. */
+ * the sentence asks ("Yes, it is."; U6 answers where the thing is, e.g.
+ * "It's in the house."). The line never contains the blank. */
 export interface LookPatternSentence {
   readonly words: readonly string[];
   readonly question: string;

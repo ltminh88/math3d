@@ -196,8 +196,8 @@ describe('patterns', () => {
   });
 
   it('question bank: 6 sentences per unit of 3–4 distinct words, prompt ends with . or ?', () => {
-    // The question bank's displayed line is the short answer ("Yes, it is."),
-    // except U6, whose line is the full form of the same question.
+    // The question bank's displayed line is the short answer ("Yes, it is.";
+    // U6 answers where the thing is: "It's in the house.").
     const banks: readonly (readonly LookPatternSentence[])[] = [
       LOOK_STARTER_PATTERN_SENTENCES,
       ...Object.values(LOOK_PATTERN_QUESTION_SENTENCES),

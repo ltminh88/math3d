@@ -57,14 +57,14 @@ export const LOOK_PATTERN_QUESTION_SENTENCES: Readonly<
     { words: ['Is', 'he', 'a', 'driver'], question: 'Yes, he is.' },
     { words: ['Is', 'she', 'a', 'singer'], question: 'Yes, she is.' },
   ],
-  // U4: Is this his/her ___? — Yes, it is.
+  // U4: Is this his/her ___? — Yes, he/she is.
   4: [
-    { words: ['Is', 'this', 'his', 'brother'], question: 'Yes, it is.' },
-    { words: ['Is', 'this', 'her', 'sister'], question: 'Yes, it is.' },
-    { words: ['Is', 'this', 'his', 'dad'], question: 'Yes, it is.' },
-    { words: ['Is', 'this', 'her', 'mom'], question: 'Yes, it is.' },
-    { words: ['Is', 'this', 'his', 'grandpa'], question: 'Yes, it is.' },
-    { words: ['Is', 'this', 'her', 'grandma'], question: 'Yes, it is.' },
+    { words: ['Is', 'this', 'his', 'brother'], question: 'Yes, he is.' },
+    { words: ['Is', 'this', 'her', 'sister'], question: 'Yes, she is.' },
+    { words: ['Is', 'this', 'his', 'dad'], question: 'Yes, he is.' },
+    { words: ['Is', 'this', 'her', 'mom'], question: 'Yes, she is.' },
+    { words: ['Is', 'this', 'his', 'grandpa'], question: 'Yes, he is.' },
+    { words: ['Is', 'this', 'her', 'grandma'], question: 'Yes, she is.' },
   ],
   // U5: Does he/she have ___? — Yes, he/she does.
   5: [
@@ -75,14 +75,14 @@ export const LOOK_PATTERN_QUESTION_SENTENCES: Readonly<
     { words: ['Does', 'he', 'have', 'arms'], question: 'Yes, he does.' },
     { words: ['Does', 'she', 'have', 'legs'], question: 'Yes, she does.' },
   ],
-  // U6: Where's the ___? — Where is it? (the full form of the same question).
+  // U6: Where's the ___? — a real short answer ("It's in the house.").
   6: [
-    { words: ["Where's", 'the', 'kitchen'], question: 'Where is it?' },
-    { words: ["Where's", 'the', 'bedroom'], question: 'Where is it?' },
-    { words: ["Where's", 'the', 'bathroom'], question: 'Where is it?' },
-    { words: ["Where's", 'the', 'chair'], question: 'Where is it?' },
-    { words: ["Where's", 'the', 'table'], question: 'Where is it?' },
-    { words: ["Where's", 'the', 'lamp'], question: 'Where is it?' },
+    { words: ["Where's", 'the', 'kitchen'], question: "It's in the house." },
+    { words: ["Where's", 'the', 'bedroom'], question: "It's upstairs." },
+    { words: ["Where's", 'the', 'bathroom'], question: "It's in the house." },
+    { words: ["Where's", 'the', 'chair'], question: "It's in the kitchen." },
+    { words: ["Where's", 'the', 'table'], question: "It's in the kitchen." },
+    { words: ["Where's", 'the', 'lamp'], question: "It's in the bedroom." },
   ],
   // U7: Is there a ___? — Yes, there is.
   7: [
@@ -131,15 +131,16 @@ export const LOOK_PATTERN_QUESTION_SENTENCES: Readonly<
     { words: ['Are', 'there', 'any', 'starfish'], question: 'Yes, there are.' },
     { words: ['Are', 'there', 'any', 'sharks'], question: "No, there aren't." },
   ],
-  // U12: Can you ___? — Yes, I can. (Bare verbs; swim/run/jump/fly/sing
-  // are U8 bank words, dance is a U12 bank word.)
+  // U12: Can you ___? — Yes, I can, except fly: no, I can't (a person
+  // can't fly; bank 1 agrees — a pig can't fly). (Bare verbs; swim/run/jump/
+  // fly/sing are U8 bank words, dance is a U12 bank word.)
   12: [
     { words: ['Can', 'you', 'swim'], question: 'Yes, I can.' },
     { words: ['Can', 'you', 'sing'], question: 'Yes, I can.' },
     { words: ['Can', 'you', 'dance'], question: 'Yes, I can.' },
     { words: ['Can', 'you', 'run'], question: 'Yes, I can.' },
     { words: ['Can', 'you', 'jump'], question: 'Yes, I can.' },
-    { words: ['Can', 'you', 'fly'], question: 'Yes, I can.' },
+    { words: ['Can', 'you', 'fly'], question: "No, I can't." },
   ],
 };
 
