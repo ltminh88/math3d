@@ -2,7 +2,8 @@
 import type { GeoGenerator, GeoItem } from '../geometry/geo-scene-types';
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
-import { measAreaCount, measAreaEqual, measAreaRect, measAreaSquare } from './area-generators';
+import { measAreaCount, measAreaEqual } from './area-count-generators';
+import { measAreaRect, measAreaSquare } from './area-square-generators';
 import { measMmConvert, measRulerRead } from './length-and-unit-generators';
 import { measGram, measGramCalc } from './mass-generators';
 import {
