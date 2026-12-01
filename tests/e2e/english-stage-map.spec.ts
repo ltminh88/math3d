@@ -236,6 +236,6 @@ test('map overlay groups the replay list for a finished Look island (2B: 52 stag
   await tapOrClick(rows.nth(12), tap);
   await expect(page.locator('#world-map')).toBeHidden();
   await expect.poll(() => page.evaluate(() => window.__game?.levelRunning())).toBe(true);
-  await expect(page.locator('.look-panel')).toContainText('Chặng 13/52 · U1 Đọc hiểu');
+  await expect(page.locator('.look-panel')).toContainText('Chặng 13/52 · U1 Luyện từ');
   expect(errors).toEqual([]);
 });

@@ -1,5 +1,5 @@
 // English island Phase 2B: the appended Look stages play to the end —
-// stage 9 (Starter words, 8 rounds), stage 13 (U1 Reading, 6 rounds) and
+// stage 9 (Starter words, 8 rounds), stage 13 (U1 word practice, 6 rounds) and
 // stage 17 (block review 1, 10 rounds). Look stages are entered from the
 // world map's replay list (there is no Look home page); the run itself is
 // the shared English run, so the island test hook reads its answers and
@@ -149,9 +149,9 @@ test('playing stage 9 to the end (Starter words, 8 rounds)', async ({ page }, te
   await playStageToEnd(page, tap, 9, 'Chặng 9/52 · Starter Từ mới', 8);
 });
 
-test('playing stage 13 to the end (U1 Reading, 6 rounds)', async ({ page }, testInfo) => {
+test('playing stage 13 to the end (U1 word practice, 6 rounds)', async ({ page }, testInfo) => {
   const tap = !!testInfo.project.use.hasTouch;
-  await playStageToEnd(page, tap, 13, 'Chặng 13/52 · U1 Đọc hiểu', 6);
+  await playStageToEnd(page, tap, 13, 'Chặng 13/52 · U1 Luyện từ', 6);
 });
 
 test('playing stage 17 to the end (block review 1, 10 rounds)', async ({ page }, testInfo) => {

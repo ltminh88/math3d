@@ -1,5 +1,5 @@
 // Look block 5 (Phase 2B): stages 39–45 — U9 and U10, each with a Words
-// stage, a question-form Pattern stage, and a Reading stage, closed by the
+// stage, a question-form Pattern stage, and a word-practice stage ('Luyện từ' until 3B wires the reading texts), closed by the
 // block review (words + both pattern banks + short vowels i/o).
 import type { EnglishUnit } from '../../english-types';
 import { lookUnit } from './look-unit-helpers';
@@ -14,7 +14,7 @@ export const LOOK_UNITS_BLOCK_5: readonly EnglishUnit[] = [
   lookUnit(40, 'U9 Câu hỏi', ['en-look-u9-pattern-questions'], LOOK_U9_WORDS, {
     block: 'look-5',
   }),
-  lookUnit(41, 'U9 Đọc hiểu', ['en-look-u9-words'], LOOK_U9_WORDS, {
+  lookUnit(41, 'U9 Luyện từ', ['en-look-u9-words'], LOOK_U9_WORDS, {
     kind: 'reading',
     rounds: 6,
     block: 'look-5',
@@ -26,7 +26,7 @@ export const LOOK_UNITS_BLOCK_5: readonly EnglishUnit[] = [
   lookUnit(43, 'U10 Câu hỏi', ['en-look-u10-pattern-questions'], LOOK_U10_WORDS, {
     block: 'look-5',
   }),
-  lookUnit(44, 'U10 Đọc hiểu', ['en-look-u10-words'], LOOK_U10_WORDS, {
+  lookUnit(44, 'U10 Luyện từ', ['en-look-u10-words'], LOOK_U10_WORDS, {
     kind: 'reading',
     rounds: 6,
     block: 'look-5',

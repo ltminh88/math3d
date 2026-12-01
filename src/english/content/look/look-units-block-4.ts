@@ -1,5 +1,5 @@
 // Look block 4 (Phase 2B): stages 32–38 — U7 and U8, each with a Words
-// stage, a question-form Pattern stage, and a Reading stage, closed by the
+// stage, a question-form Pattern stage, and a word-practice stage ('Luyện từ' until 3B wires the reading texts), closed by the
 // block review (words + both pattern banks + short vowels a/e).
 import type { EnglishUnit } from '../../english-types';
 import { lookUnit } from './look-unit-helpers';
@@ -14,7 +14,7 @@ export const LOOK_UNITS_BLOCK_4: readonly EnglishUnit[] = [
   lookUnit(33, 'U7 Câu hỏi', ['en-look-u7-pattern-questions'], LOOK_U7_WORDS, {
     block: 'look-4',
   }),
-  lookUnit(34, 'U7 Đọc hiểu', ['en-look-u7-words'], LOOK_U7_WORDS, {
+  lookUnit(34, 'U7 Luyện từ', ['en-look-u7-words'], LOOK_U7_WORDS, {
     kind: 'reading',
     rounds: 6,
     block: 'look-4',
@@ -26,7 +26,7 @@ export const LOOK_UNITS_BLOCK_4: readonly EnglishUnit[] = [
   lookUnit(36, 'U8 Câu hỏi', ['en-look-u8-pattern-questions'], LOOK_U8_WORDS, {
     block: 'look-4',
   }),
-  lookUnit(37, 'U8 Đọc hiểu', ['en-look-u8-words'], LOOK_U8_WORDS, {
+  lookUnit(37, 'U8 Luyện từ', ['en-look-u8-words'], LOOK_U8_WORDS, {
     kind: 'reading',
     rounds: 6,
     block: 'look-4',
