@@ -150,6 +150,19 @@ export function mountEnglishDailyItem(opts: {
       widget?.showGloss();
       finish(true);
     },
+    // R246 (3): the pad reports a demo-assisted finish — same as the island
+    // run: the round is recorded as hint-assisted, never first-try.
+    onHintUsed: () => {
+      budget.noteAssisted();
+      setEnglishRunLive({
+        round: 1,
+        total: 1,
+        done: false,
+        skillId,
+        item,
+        hintRung: Math.max(budget.hint.rung, 1),
+      });
+    },
   };
   // Tier 3 listen-only: hide the word once audio exists for it (as on the island).
   const hideWord =

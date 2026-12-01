@@ -179,6 +179,31 @@ async function traceLetter(page: Page, letter: string): Promise<void> {
   await expect(page.locator('.english-next')).toBeVisible();
 }
 
+/**
+ * Presses Gợi ý twice (R246 (3)): rung 1 only encourages, rung 2 plays the
+ * demo — and asking for it opens the tap path for this round.
+ */
+async function openTapsByHint(page: Page, tap: boolean): Promise<void> {
+  const hint = page.locator('.english-hint');
+  await tapOrClick(hint, tap);
+  await tapOrClick(hint, tap);
+  // The rung-2 demo runs 900 ms; tapping during it is ignored.
+  await page.waitForTimeout(1000);
+}
+
+/** Completes the current trace round by tapping its dots in order. */
+async function tapTraceLetter(page: Page, tap: boolean): Promise<void> {
+  const count = await page.locator('[data-trace-dot]').count();
+  expect(count).toBeGreaterThanOrEqual(1);
+  for (let i = 0; i < count; i++) {
+    await tapOrClick(page.locator(`[data-trace-dot="${i}"]`), tap);
+    if (i + 1 < count) {
+      await expect(page.locator(`[data-trace-dot="${i + 1}"]`)).toBeEnabled();
+    }
+  }
+  await expect(page.locator('.english-next')).toBeVisible();
+}
+
 test('a pointer drag traces the letter a at stage 10 and the page does not scroll', async ({
   page,
 }, testInfo) => {
@@ -212,13 +237,74 @@ test('tapping the numbered dots in order completes the letter at stage 10', asyn
   page.on('pageerror', (e) => errors.push(String(e)));
   const letter = await findTraceRound(page, tap, 10);
   expect(letter.toLowerCase()).toBe('a');
+  // R246 (3): tapping only opens after a hint — ask for it first.
+  await openTapsByHint(page, tap);
+  await tapTraceLetter(page, tap);
+  expect(errors).toEqual([]);
+});
+
+test('tapping the dots does nothing until a miss or a hint opens it (stage 10)', async ({
+  page,
+}, testInfo) => {
+  const tap = !!testInfo.project.use.hasTouch;
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  const letter = await findTraceRound(page, tap, 10);
+  expect(letter.toLowerCase()).toBe('a');
   const glyph = glyphFor(letter);
-  for (let i = 0; i < glyph.strokes.length; i++) {
-    await tapOrClick(page.locator(`[data-trace-dot="${i}"]`), tap);
-    if (i + 1 < glyph.strokes.length) {
-      await expect(page.locator(`[data-trace-dot="${i + 1}"]`)).toBeEnabled();
+  expect(glyph.strokes.length).toBeGreaterThanOrEqual(2);
+  // A fresh round cannot be passed by tapping: the first dot tap does
+  // nothing — no demo, no autofill, the next dot stays locked.
+  await tapOrClick(page.locator('[data-trace-dot="0"]'), tap);
+  await page.waitForTimeout(1000);
+  await expect(page.locator('[data-trace-dot="1"]')).toBeDisabled();
+  await expect(page.locator('.english-next')).toBeHidden();
+  // Gợi ý twice opens the tap path (rung 1 encourages, rung 2 demos).
+  await openTapsByHint(page, tap);
+  const state = await islandState(page);
+  expect(state?.hintRung ?? 0).toBeGreaterThanOrEqual(1);
+  await tapTraceLetter(page, tap);
+  expect(errors).toEqual([]);
+});
+
+test('a tap-completed trace round is recorded as hint-assisted: no Leitner box up (stage 10)', async ({
+  page,
+}, testInfo) => {
+  const tap = !!testInfo.project.use.hasTouch;
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  const letter = await findTraceRound(page, tap, 10);
+  expect(letter.toLowerCase()).toBe('a');
+  const skillId = (await islandState(page))?.skillId;
+  if (!skillId?.startsWith('en-trace-')) throw new Error('no trace skill');
+  // Complete this round by tapping (hint-assisted), then play the rest of
+  // the stage the same way: every later trace round is tap-completed too,
+  // so the skill can never earn a clean first try in this run.
+  await openTapsByHint(page, tap);
+  await tapTraceLetter(page, tap);
+  await nextRound(page, tap);
+  for (;;) {
+    const state = await islandState(page);
+    if (!state || state.done) break;
+    const expected = await islandAnswer(page);
+    if (!expected) throw new Error('no current answer');
+    if (expected.kind === 'trace-letter') {
+      await openTapsByHint(page, tap);
+      await tapTraceLetter(page, tap);
+    } else {
+      await answerRight(page, tap);
     }
+    await nextRound(page, tap);
   }
-  await expect(page.locator('.english-next')).toBeVisible();
+  await expect(page.locator('.english-test-summary')).toBeVisible();
+  // The tap-completed skill was recorded (correct) but never promoted: a
+  // demo-assisted finish is usedHint, so the box stays at 1.
+  await expect
+    .poll(async () => {
+      const stats = await page.evaluate(() => window.__game?.snapshot()?.factStats ?? {});
+      const s = stats[`sk:${skillId}`];
+      return s ? { attempts: s.attempts, box: s.box } : null;
+    })
+    .toEqual({ attempts: expect.any(Number), box: 1 });
   expect(errors).toEqual([]);
 });

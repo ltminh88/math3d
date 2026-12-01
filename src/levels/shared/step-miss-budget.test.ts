@@ -33,4 +33,14 @@ describe('StepMissBudget', () => {
     expect(budget.hint.rung).toBe(2);
     expect([budget.takeHint(3), budget.takeHint(3)]).toEqual([3, 3]);
   });
+
+  it('a demo-assisted finish is correct but not first try, and counts as a hint', () => {
+    const budget = new StepMissBudget();
+    budget.noteAssisted();
+    expect(budget.result()).toEqual({ correct: true, firstTry: false, usedHint: true });
+    budget.nextStep();
+    expect(budget.result()).toEqual({ correct: true, firstTry: false, usedHint: true });
+    budget.reset();
+    expect(budget.result()).toEqual({ correct: true, firstTry: true, usedHint: false });
+  });
 });

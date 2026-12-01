@@ -5,9 +5,12 @@
 // correct), so "3 misses → auto-demo" is pad-internal: after three failed
 // attempts at a stroke the pad plays the demo for that stroke. The demo
 // only shows the way — the child still traces the stroke to finish it.
-// The Phase 0 contracts have no channel for the pad to mark a
-// demo-assisted finish as not-correct, so such a finish still counts as
-// correct (flagged as an open point in the PR body).
+// R246 (3): a demo-assisted finish IS reported — the pad calls
+// hooks.onHintUsed when the demo shows a stroke (Gợi ý, 3 misses, or a tap
+// on a dot), so the run records it as hint-assisted (no first try, no
+// Leitner box up, no sticker). Tapping a dot only opens after the child
+// has missed once or asked for a hint: a fresh round cannot be passed by
+// tapping alone.
 import type { TraceGlyph } from '../../english/content/trace-glyphs-lower';
 import { TRACE_GLYPHS_LOWER } from '../../english/content/trace-glyphs-lower';
 import { TRACE_GLYPHS_UPPER } from '../../english/content/trace-glyphs-upper';
@@ -52,6 +55,8 @@ export function mountTraceLetterPad(
   let demoPlaying = false;
   let misses = 0;
   let missCountedThisDrag = false;
+  // R246 (3): tapping the dots opens only after a miss or a hint.
+  let tapOpen = false;
   let strokeIndex = 0;
   let activePointer: number | null = null;
   let captured = false;
@@ -85,9 +90,13 @@ export function mountTraceLetterPad(
       if (fromDrag && !missCountedThisDrag) {
         missCountedThisDrag = true;
         misses++;
+        // R246 (3): one miss opens the tap path — the child has tried.
+        tapOpen = true;
         if (misses >= MISSES_BEFORE_DEMO) {
           misses = 0;
           activePointer = null;
+          // R246 (3): the auto-demo shows the stroke, so it is a hint.
+          hooks.onHintUsed?.();
           void runDemo(strokeIndex);
         }
       }
@@ -196,7 +205,10 @@ export function mountTraceLetterPad(
 
   /** Tap/keyboard alternative (Q7, WCAG 2.5.7): tap the dots in order. */
   const tapDot = async (i: number): Promise<void> => {
-    if (done || demoPlaying || i !== strokeIndex) return;
+    // R246 (3): tapping only opens after a miss or a hint — a fresh round
+    // cannot be passed by tapping the dots in order.
+    if (done || demoPlaying || i !== strokeIndex || !tapOpen) return;
+    hooks.onHintUsed?.();
     await runDemo(i);
     if (done) return;
     for (const p of sampleTraceStroke(glyph.strokes[i]?.d ?? '')) feedPoint(p);
@@ -215,7 +227,13 @@ export function mountTraceLetterPad(
       done = true;
     },
     helpOnce(): void {
-      if (!done && !demoPlaying) void runDemo(strokeIndex);
+      if (done || demoPlaying) return;
+      // R246 (3): the rung-2 demo is a hint (the run already records it
+      // through its own budget — this call is idempotent there), and asking
+      // for it opens the tap path.
+      tapOpen = true;
+      hooks.onHintUsed?.();
+      void runDemo(strokeIndex);
     },
     showGloss(): void {
       renderGloss(gloss, options, doc);

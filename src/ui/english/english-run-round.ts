@@ -113,6 +113,20 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
       shell.hintButton.disabled = true;
       shell.nextButton.hidden = false;
     },
+    // R246 (3): the pad reports a demo-assisted finish — the round is
+    // recorded as hint-assisted (no first try, no Leitner box up), and the
+    // live rung shows a hint was used so e2e can observe it.
+    onHintUsed: () => {
+      budget.noteAssisted();
+      ctx.setLive({
+        round: ctx.round + 1,
+        total: ctx.total,
+        done: false,
+        skillId: planned.skillId,
+        item,
+        hintRung: Math.max(budget.hint.rung, 1),
+      });
+    },
   };
   // Tier 3 listen-only (3B): hide the word once audio exists for it.
   const hideWord =

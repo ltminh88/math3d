@@ -23,6 +23,13 @@ export class StepMissBudget {
   private missed = false;
   private revealed = false;
   private hinted = false;
+  /**
+   * R246 (3): a demo-assisted finish (the trace pad's demo/tap path shows
+   * the way) counts as a hint even though no shell hint was taken and no
+   * answer was ever wrong. Survives nextStep like `hinted`: it is a
+   * property of the round, not of one step.
+   */
+  private assisted = false;
 
   /** `keepRung`: the hint rung carries over to the next step (one ladder for the whole round). */
   constructor(private readonly keepRung = false) {}
@@ -31,6 +38,11 @@ export class StepMissBudget {
   miss(): boolean {
     this.hint = recordWrong(this.hint);
     return this.hint.revealed;
+  }
+
+  /** The widget finished a step with a demo's help (trace pad, R246 (3)). */
+  noteAssisted(): void {
+    this.assisted = true;
   }
 
   /** The next rung of the live step, never past `lastRung`. */
@@ -55,8 +67,8 @@ export class StepMissBudget {
     this.fold();
     return {
       correct: !this.revealed,
-      firstTry: !this.missed,
-      usedHint: this.hinted || this.revealed,
+      firstTry: !this.missed && !this.assisted,
+      usedHint: this.hinted || this.revealed || this.assisted,
     };
   }
 
@@ -67,6 +79,7 @@ export class StepMissBudget {
     this.missed = false;
     this.revealed = false;
     this.hinted = false;
+    this.assisted = false;
   }
 
   private fold(): void {
