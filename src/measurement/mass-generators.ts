@@ -1,0 +1,115 @@
+// KNTT T1 B31 Gam (balance with weights), B32 Mi-li-lít (jug with marks, pouring into cups),
+// B33 Nhiệt độ (read, compare places, how much colder). Every amount <= 100 (no kg / l).
+
+import type { GeoGenerator } from '../geometry/geo-scene-types';
+import { geoItem, qtyChoiceStep, scene } from '../geometry/geometry-distractors';
+import { pick, randInt } from '../learning/seeded-rng';
+import { numberStep, ref } from '../reasoning/reasoning-distractors';
+import type { ReasoningStep } from '../reasoning/reasoning-types';
+import {
+  MASS_NOUNS,
+  nounLabel,
+  pickOptions,
+  twoNouns,
+  weightsFor,
+} from './measurement-distractors';
+import { WEIGHTS } from './measurement-ranges';
+
+const balance = (item: string, count: number, grams: number) =>
+  scene({ kind: 'balance', item, count, weights: weightsFor(grams) }, 32);
+
+export const measGram: GeoGenerator = (rng, tier) => {
+  if (tier === 1) {
+    const item = pick(rng, MASS_NOUNS);
+    const weights = Array.from({ length: randInt(rng, 2, 3) }, () => pick(rng, WEIGHTS.slice(1)));
+    const grams = weights.reduce((a, b) => a + b, 0);
+    const s = scene({ kind: 'balance', item, count: 1, weights }, 32);
+    return geoItem(
+      'meas-gram',
+      tier,
+      ref('balanceRead', { item }),
+      [numberStep(ref('askItemG', { item }), grams)],
+      s,
+      'g',
+    );
+  }
+  if (tier === 2) {
+    const a = randInt(rng, 10, 100);
+    const b = pick(
+      rng,
+      Array.from({ length: 91 }, (_, i) => i + 10).filter((n) => n !== a),
+    );
+    const [x, y] = twoNouns(rng, MASS_NOUNS);
+    const options = pickOptions(rng, [
+      { label: nounLabel(x), correct: a > b, misconception: 'wrong-step' },
+      { label: nounLabel(y), correct: b > a, misconception: 'wrong-step' },
+      { label: ref('sameWeight'), correct: false, misconception: 'near-miss' },
+    ]);
+    const steps: ReasoningStep[] = [
+      { kind: 'choice', prompt: ref('askHeavier'), options },
+      numberStep(ref('askHowMuchHeavier'), Math.abs(a - b)),
+    ];
+    return geoItem('meas-gram', tier, ref('heavier', { a, b, x, y }), steps, balance(x, 1, a), 'g');
+  }
+  // Tier 3: equal packets balance the weights -> total, then one packet.
+  const item = pick(rng, MASS_NOUNS);
+  const count = randInt(rng, 2, 5);
+  const per = randInt(rng, 2, Math.floor(100 / count));
+  const total = count * per;
+  const steps = [
+    numberStep(ref('askWeightsTotal'), total),
+    qtyChoiceStep(rng, ref('askEachG', { item }), per, 'g', [
+      { value: total, misconception: 'one-step-only' },
+      { value: weightsFor(total).length, misconception: 'count-weights' },
+      { value: total - count, misconception: 'minus-instead-of-divide' },
+    ]),
+  ];
+  const story = ref('balanceShare', { count, item });
+  return geoItem('meas-gram', tier, story, steps, balance(item, count, total), 'g', [total, per]);
+};
+
+/** B31 second skill: add / subtract masses (the first skill reads one pack / compares). */
+export const measGramCalc: GeoGenerator = (rng, tier) => {
+  const [x, y] = twoNouns(rng, MASS_NOUNS);
+  const a = 5 * randInt(rng, 2, 18);
+  const b = 5 * randInt(rng, 2, Math.floor((100 - a) / 5));
+  const story = ref('gramTotal', { x, y, a, b });
+  const totalScene = balance(x, 2, a + b);
+  if (tier === 1)
+    return geoItem(
+      'meas-gram-calc',
+      tier,
+      story,
+      [numberStep(ref('askGramTotal'), a + b)],
+      totalScene,
+      'g',
+    );
+  if (tier === 2) {
+    const steps = [
+      qtyChoiceStep(rng, ref('askGramTotal'), a + b, 'g', [
+        { value: a - b, misconception: 'wrong-step' },
+        { value: a, misconception: 'one-step-only' },
+        { value: b, misconception: 'one-step-only' },
+      ]),
+    ];
+    return geoItem('meas-gram-calc', tier, story, steps, totalScene, 'g');
+  }
+  // Tier 3: add two packs, then use some grams -> what is left.
+  const c = 5 * randInt(rng, 1, Math.floor((a + b - 5) / 5));
+  const steps = [
+    numberStep(ref('askGramTotal'), a + b),
+    qtyChoiceStep(rng, ref('askGramLeft'), a + b - c, 'g', [
+      { value: c, misconception: 'wrong-step' },
+      { value: a + b, misconception: 'one-step-only' },
+    ]),
+  ];
+  return geoItem(
+    'meas-gram-calc',
+    tier,
+    ref('gramTotalLeft', { x, y, a, b, c }),
+    steps,
+    totalScene,
+    'g',
+    [a + b, a + b - c],
+  );
+};

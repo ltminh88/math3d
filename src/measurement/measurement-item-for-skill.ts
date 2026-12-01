@@ -4,20 +4,15 @@ import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { measAreaCount, measAreaEqual, measAreaRect, measAreaSquare } from './area-generators';
 import { measMmConvert, measRulerRead } from './length-and-unit-generators';
-import {
-  measGram,
-  measGramCalc,
-  measMl,
-  measMlCalc,
-  measTemperature,
-  measTemperatureCompare,
-} from './mass-volume-temperature-generators';
+import { measGram, measGramCalc } from './mass-generators';
 import {
   measPerimeterPolygon,
   measPerimeterRect,
   measPerimeterSquare,
   measWpFence,
 } from './perimeter-generators';
+import { measTemperature, measTemperatureCompare } from './temperature-generators';
+import { measMl, measMlCalc } from './volume-generators';
 
 const GENERATORS: Readonly<Record<string, GeoGenerator>> = {
   'meas-ruler-read': measRulerRead,

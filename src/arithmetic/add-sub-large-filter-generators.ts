@@ -50,10 +50,13 @@ export const filterThresholdLarge =
       }
       return exprs;
     };
-    // Resample while the middle gap is too narrow for a strict threshold
-    // (r3 − r2 < 2 leaves no integer strictly between r2 and r3).
+    // Resample the pairs until the middle gap fits a strict threshold
+    // (r3 − r2 < 2 leaves no integer strictly between r2 and r3). No
+    // fallback to a colliding threshold (R245): a narrow gap is so rare
+    // the reviewer's 5000-seed probe found none, so this exits on the
+    // first draw in practice.
     let exprs = drawExprs();
-    for (let attempt = 0; attempt < 20; attempt++) {
+    for (;;) {
       const gap = exprs.map((e) => e.result).sort((x, y) => x - y);
       if ((gap[2] as number) - (gap[1] as number) >= 2) break;
       exprs = drawExprs();
