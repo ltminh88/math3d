@@ -1,0 +1,127 @@
+// Trace checker tests (Phase 3A): the pure rules — perfect and shaky traces
+// complete, a wrong start hints 'start', a reversed or over-skipped trace
+// hints 'direction' without advancing, one skipped checkpoint is forgiven,
+// multi-stroke letters need each stroke's own start dot.
+import { describe, expect, it } from 'vitest';
+import { TRACE_GLYPHS_LOWER } from '../content/trace-glyphs-lower';
+import { TRACE_GLYPHS_UPPER } from '../content/trace-glyphs-upper';
+import type { TraceGlyph } from '../content/trace-glyphs-lower';
+import { createTraceChecker, sampleTraceStroke, type TracePoint } from './trace-letter-check';
+
+const lineGlyph: TraceGlyph = {
+  letter: '—',
+  strokes: [{ d: 'M 20 50 L 80 50', start: [20, 50] }],
+};
+
+// A diagonal stroke: 10 checkpoints ~12.6 units apart (wider than T = 10), so
+// a jump over two checkpoints really does skip them — on the short horizontal
+// line the checkpoints sit 6.67 apart and a point at checkpoint 5 is still
+// within T of checkpoint 4 (a one-skip, correctly forgiven).
+const diagGlyph: TraceGlyph = {
+  letter: '╲',
+  strokes: [{ d: 'M 10 10 L 90 90', start: [10, 10] }],
+};
+
+const traceAll = (glyph: TraceGlyph, jitter: (p: TracePoint) => TracePoint = (p) => p) => {
+  const checker = createTraceChecker(glyph);
+  const results = [];
+  for (const stroke of glyph.strokes) {
+    for (const p of sampleTraceStroke(stroke.d)) results.push(checker.addPoint(jitter(p)));
+  }
+  return { checker, results };
+};
+
+describe('createTraceChecker', () => {
+  it('completes a perfect trace, stroke by stroke', () => {
+    const { results } = traceAll(lineGlyph);
+    expect(results.at(-1)).toMatchObject({ strokeDone: true, allDone: true, hint: null });
+    expect(results.filter((r) => r.strokeDone)).toHaveLength(1);
+  });
+
+  it('completes a shaky trace within T', () => {
+    let i = 0;
+    const { results } = traceAll(lineGlyph, (p) => {
+      i++;
+      return { x: p.x + (i % 2 === 0 ? 5 : -5), y: p.y + (i % 3 === 0 ? 6 : -4) };
+    });
+    expect(results.at(-1)).toMatchObject({ allDone: true, hint: null });
+  });
+
+  it('hints start and does not advance from a wrong start', () => {
+    const checker = createTraceChecker(lineGlyph);
+    const first = checker.addPoint({ x: 70, y: 70 });
+    expect(first).toMatchObject({ strokeDone: false, allDone: false, hint: 'start' });
+    const started = checker.addPoint({ x: 20, y: 50 });
+    expect(started.hint).toBeNull();
+  });
+
+  it('hints direction and does not advance on a reversed trace', () => {
+    const checker = createTraceChecker(lineGlyph);
+    expect(checker.addPoint({ x: 20, y: 50 }).hint).toBeNull();
+    const reversed = checker.addPoint({ x: 80, y: 50 });
+    expect(reversed).toMatchObject({ strokeDone: false, hint: 'direction' });
+    expect(checker.addPoint({ x: 26, y: 50 }).hint).toBeNull();
+  });
+
+  it('forgives one skipped checkpoint', () => {
+    const checker = createTraceChecker(diagGlyph);
+    const cps = sampleTraceStroke(diagGlyph.strokes[0]?.d as string);
+    checker.addPoint(cps[0] as TracePoint);
+    checker.addPoint(cps[1] as TracePoint);
+    checker.addPoint(cps[2] as TracePoint);
+    // Jump over checkpoint 3 straight to 4: one skip, still advancing.
+    const jumped = checker.addPoint(cps[4] as TracePoint);
+    expect(jumped.hint).toBeNull();
+    for (const p of cps.slice(5)) checker.addPoint(p);
+    expect(checker.addPoint(cps.at(-1) as TracePoint)).toMatchObject({ allDone: true });
+  });
+
+  it('does not forgive two skipped checkpoints', () => {
+    const checker = createTraceChecker(diagGlyph);
+    const cps = sampleTraceStroke(diagGlyph.strokes[0]?.d as string);
+    checker.addPoint(cps[0] as TracePoint);
+    checker.addPoint(cps[1] as TracePoint);
+    checker.addPoint(cps[2] as TracePoint);
+    // Jump over checkpoints 3 and 4 straight to 5: no advance.
+    const jumped = checker.addPoint(cps[5] as TracePoint);
+    expect(jumped).toMatchObject({ strokeDone: false, hint: 'direction' });
+    expect(checker.addPoint(cps[3] as TracePoint).hint).toBeNull();
+    for (const p of cps.slice(4)) checker.addPoint(p);
+    expect(checker.addPoint(cps.at(-1) as TracePoint)).toMatchObject({ allDone: true });
+  });
+
+  it('completes multi-stroke letters (k, t, E) with each stroke starting at its own dot', () => {
+    for (const glyph of [
+      TRACE_GLYPHS_LOWER['k'] as TraceGlyph,
+      TRACE_GLYPHS_LOWER['t'] as TraceGlyph,
+      TRACE_GLYPHS_UPPER['E'] as TraceGlyph,
+    ]) {
+      const { results } = traceAll(glyph);
+      expect(results.at(-1)).toMatchObject({ allDone: true, hint: null });
+      expect(results.filter((r) => r.strokeDone)).toHaveLength(glyph.strokes.length);
+    }
+  });
+
+  it('resetStroke only resets the current stroke (pointercancel)', () => {
+    const glyph = TRACE_GLYPHS_LOWER['k'] as TraceGlyph;
+    const checker = createTraceChecker(glyph);
+    const first = sampleTraceStroke(glyph.strokes[0]?.d as string);
+    for (const p of first) checker.addPoint(p);
+    // Stroke 0 done; start stroke 1, then cancel mid-stroke.
+    const second = sampleTraceStroke(glyph.strokes[1]?.d as string);
+    checker.addPoint(second[0] as TracePoint);
+    checker.addPoint(second[1] as TracePoint);
+    checker.resetStroke();
+    // The cancelled stroke restarts at its own start dot; a point far from it hints start.
+    expect(checker.addPoint({ x: 10, y: 10 }).hint).toBe('start');
+    for (const p of second) checker.addPoint(p);
+    expect(checker.addPoint(second.at(-1) as TracePoint)).toMatchObject({ allDone: true });
+  });
+
+  it('completes the real a and g glyphs (single-storey)', () => {
+    for (const letter of ['a', 'g'] as const) {
+      const { results } = traceAll(TRACE_GLYPHS_LOWER[letter] as TraceGlyph);
+      expect(results.at(-1)).toMatchObject({ allDone: true });
+    }
+  });
+});
