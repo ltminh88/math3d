@@ -90,6 +90,12 @@ export function mountTraceLetterPad(
     if (result.strokeDone) {
       view.markStrokeDone(result.strokeIndex - 1);
       misses = 0;
+      // R246 (1): the stroke is done but the finger is still down — end the
+      // drag here, or the tail points feed the NEXT stroke's checker as
+      // 'start' hints (3 of them auto-demo and discard 0.9 s of input).
+      activePointer = null;
+      captured = false;
+      downClient = null;
       // The next stroke's start dot may sit outside the short run panel —
       // bring it into view so the child (and the next drag) finds it.
       if (!result.allDone) view.dots[result.strokeIndex]?.scrollIntoView({ block: 'nearest' });
@@ -122,7 +128,9 @@ export function mountTraceLetterPad(
       // drag threshold pair-link-lines uses): capturing at pointerdown would
       // retarget the pointerup to the svg, so a tap on the dot would never
       // reach the button's click and the tap alternative would break.
-      if (!done && result.hint === null) {
+      // A press that completes a stroke does not start a drag either (R246
+      // (1)): the next stroke needs a fresh press at its own dot.
+      if (!done && result.hint === null && !result.strokeDone) {
         activePointer = e.pointerId;
         downClient = { x: e.clientX, y: e.clientY };
         captured = false;
