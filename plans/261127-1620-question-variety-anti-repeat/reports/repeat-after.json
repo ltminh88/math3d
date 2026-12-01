@@ -2371,16 +2371,16 @@
         "medianBeforeRepeat": 32
       },
       "t2": {
-        "distinct": 1820,
+        "distinct": 1845,
         "draws": 2000,
-        "firstRepeatAt": 56,
-        "medianBeforeRepeat": 70
+        "firstRepeatAt": 10,
+        "medianBeforeRepeat": 124
       },
       "t3": {
-        "distinct": 1806,
+        "distinct": 1854,
         "draws": 2000,
-        "firstRepeatAt": 50,
-        "medianBeforeRepeat": 44
+        "firstRepeatAt": 91,
+        "medianBeforeRepeat": 74.5
       },
       "shapes": 3
     },
@@ -2419,15 +2419,15 @@
         "medianBeforeRepeat": 41.5
       },
       "t2": {
-        "distinct": 1986,
+        "distinct": 1988,
         "draws": 2000,
-        "firstRepeatAt": 404,
+        "firstRepeatAt": 1126,
         "medianBeforeRepeat": null
       },
       "t3": {
-        "distinct": 1984,
+        "distinct": 1994,
         "draws": 2000,
-        "firstRepeatAt": 377,
+        "firstRepeatAt": 282,
         "medianBeforeRepeat": null
       },
       "shapes": 3
@@ -2437,22 +2437,22 @@
       "family": "arithmetic",
       "lesson": "T2 B54",
       "t1": {
-        "distinct": 1714,
+        "distinct": 1705,
         "draws": 2000,
         "firstRepeatAt": 64,
-        "medianBeforeRepeat": 52
+        "medianBeforeRepeat": 30.5
       },
       "t2": {
-        "distinct": 1833,
+        "distinct": 1847,
         "draws": 2000,
-        "firstRepeatAt": 81,
-        "medianBeforeRepeat": 73
+        "firstRepeatAt": 34,
+        "medianBeforeRepeat": 79
       },
       "t3": {
-        "distinct": 1812,
+        "distinct": 1880,
         "draws": 2000,
-        "firstRepeatAt": 86,
-        "medianBeforeRepeat": 62.5
+        "firstRepeatAt": 124,
+        "medianBeforeRepeat": 100.5
       },
       "shapes": 3
     },
@@ -2557,21 +2557,21 @@
       "family": "arithmetic",
       "lesson": "T2 B63",
       "t1": {
-        "distinct": 1739,
+        "distinct": 1730,
         "draws": 2000,
-        "firstRepeatAt": 38,
-        "medianBeforeRepeat": 44.5
+        "firstRepeatAt": 34,
+        "medianBeforeRepeat": 50
       },
       "t2": {
-        "distinct": 1986,
+        "distinct": 1985,
         "draws": 2000,
-        "firstRepeatAt": 374,
-        "medianBeforeRepeat": 296
+        "firstRepeatAt": 473,
+        "medianBeforeRepeat": null
       },
       "t3": {
-        "distinct": 1981,
+        "distinct": 1992,
         "draws": 2000,
-        "firstRepeatAt": 633,
+        "firstRepeatAt": 610,
         "medianBeforeRepeat": null
       },
       "shapes": 3
