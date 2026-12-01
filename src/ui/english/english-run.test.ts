@@ -204,12 +204,22 @@ describe('startEnglishRun per-stage rounds (1A)', () => {
 });
 
 describe('stageMapSkills (3A, R238 (A))', () => {
-  it('a single-letter stage has trace in its pool (CEC 10)', () => {
-    expect(stageMapSkills(ENGLISH_BOOKS.cec, 10)).toEqual(['en-trace-lower', 'en-trace-upper']);
+  it('a single-letter stage has trace + the two 3B kinds in its pool (CEC 10)', () => {
+    // 3B filled the new-kind stage map, so the two CEC kinds join the pool.
+    expect(stageMapSkills(ENGLISH_BOOKS.cec, 10)).toEqual([
+      'en-trace-lower',
+      'en-trace-upper',
+      'en-initial-sound-match',
+      'en-listen-sentence',
+    ]);
   });
 
-  it('a Look review stage has trace in its pool (Look 17)', () => {
-    expect(stageMapSkills(ENGLISH_BOOKS.look, 17)).toEqual(['en-look-trace']);
+  it('a Look review stage has trace + the 3B kind in its pool (Look 17)', () => {
+    // 3B filled the new-kind stage map, so the initial-sound kind joins.
+    expect(stageMapSkills(ENGLISH_BOOKS.look, 17)).toEqual([
+      'en-look-trace',
+      'en-look-initial-sound-match',
+    ]);
   });
 
   it('a recog stage and a CEC review stage have no trace in the pool', () => {

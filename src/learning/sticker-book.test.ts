@@ -31,9 +31,10 @@ function tableStats(table: number, atBox4: number): Record<FactKey, FactStat> {
 
 it('fresh stats: one sticker per playable catalog skill and table, none earned', () => {
   const stickers = deriveStickers({});
-  // R204: the eight new-kind English skills have no sticker yet, so the book
-  // holds the playable catalog only (the count follows isEnglishSkillPlannable,
-  // so 3A/3B unhide skills by scheduling them, without touching this test).
+  // R204: every English skill is plannable now (3A filled the trace stage map,
+  // 3B filled the new-kind stage map), so the book holds the playable catalog
+  // only (the count follows isEnglishSkillPlannable, so a future phase that
+  // adds a skill unhides it by scheduling it, without touching this test).
   const playable = SKILL_CATALOG.filter(
     (s) => s.family !== 'english' || isEnglishSkillPlannable(s.id as EnglishSkillId),
   ).length;
@@ -69,7 +70,7 @@ it('fresh stats: one sticker per playable catalog skill and table, none earned',
   });
 });
 
-it('every playable catalog skill has exactly one sticker; the five 3B new-kind skills have none', () => {
+it('every playable catalog skill has exactly one sticker; the five 3B new-kind skills have stickers now', () => {
   const stickers = deriveStickers({});
   const skillStickers = stickers.filter((s) => s.id.startsWith('sk:'));
   const playable = SKILL_CATALOG.filter(
@@ -78,9 +79,9 @@ it('every playable catalog skill has exactly one sticker; the five 3B new-kind s
   expect(skillStickers).toHaveLength(playable.length);
   const ids = new Set(skillStickers.map((s) => s.id.slice(3)));
   expect([...ids].sort()).toEqual(playable.map((s) => s.id).sort());
-  // R204: the five 3B new-kind skills (3B owns their stage map) have no
-  // sticker yet. The three 3A trace skills are playable since the 3A stage
-  // map filled (R238), so they have stickers like any playable skill.
+  // R204: the five 3B new-kind skills are playable since the 3B stage map
+  // filled (R238), so they have stickers like any playable skill. The three
+  // 3A trace skills have had stickers since the 3A stage map filled.
   for (const id of [
     'en-initial-sound-match',
     'en-listen-sentence',
@@ -88,19 +89,24 @@ it('every playable catalog skill has exactly one sticker; the five 3B new-kind s
     'en-look-listen-sentence',
     'en-look-read-answer',
   ]) {
-    expect(ids.has(id)).toBe(false);
+    expect(ids.has(id)).toBe(true);
   }
   const tables = stickers.filter((s) => s.topic === 'tables').map((s) => s.id);
   expect(tables).toEqual(STICKER_TABLES.map((t) => `table:${t}`));
 });
 
-it('R204: a box-4 stat for an unplayable skill earns no sticker (stale stats stay hidden)', () => {
+it('R204: a box-4 stat for a skill with no sticker earns nothing (stale stats stay hidden)', () => {
+  // All 98 English skills are playable since 3B filled the stage map, so no
+  // real skill id can play the unplayable role anymore. The stale-stats case
+  // is exercised with retired ids (not in the catalog): deriveStickers only
+  // visits catalog skills, so their stats create no sticker — the same path
+  // the unplayable skills used to take.
   const stickers = deriveStickers({
-    'sk:en-initial-sound-match': stat(4),
-    'sk:en-look-read-answer': stat(4),
+    'sk:en-retired-skill': stat(4),
+    'sk:en-look-retired-skill': stat(4),
   });
-  expect(stickers.find((s) => s.id === 'sk:en-initial-sound-match')).toBeUndefined();
-  expect(stickers.find((s) => s.id === 'sk:en-look-read-answer')).toBeUndefined();
+  expect(stickers.find((s) => s.id === 'sk:en-retired-skill')).toBeUndefined();
+  expect(stickers.find((s) => s.id === 'sk:en-look-retired-skill')).toBeUndefined();
   expect(topicProgress(stickers, 'english')).toEqual({
     earned: 0,
     total: ENGLISH_SKILL_IDS.filter(isEnglishSkillPlannable).length,

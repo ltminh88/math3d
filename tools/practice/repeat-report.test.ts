@@ -6,14 +6,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ALL_LESSONS } from '../../src/learning/kntt-lesson-index';
-import { pick } from '../../src/learning/seeded-rng';
-import { SKILL_CATALOG } from '../../src/learning/skill-catalog';
-import { CITY_REASONING_SKILLS } from '../../src/levels/city/city-stage-plan';
-import { FIELD_REASONING_SKILLS } from '../../src/levels/field/field-stage-plan';
-import { FOREST_REASONING_SKILLS } from '../../src/levels/forest/forest-stage-plan';
-import { GARDEN_ADD_SUB_SKILLS } from '../../src/levels/garden/garden-add-sub-slots';
-import { TOWER_REASONING_SKILLS } from '../../src/levels/tower/tower-stage-plan';
 import { lookUnitForStage } from '../../src/english/content/look/look-units';
 import { newKindStageSkills } from '../../src/english/content/new-kind-stage-skills';
 import { unitForStage } from '../../src/english/content/units';
@@ -25,6 +17,14 @@ import type {
   EnglishSkillId,
   EnglishUnit,
 } from '../../src/english/english-types';
+import { ALL_LESSONS } from '../../src/learning/kntt-lesson-index';
+import { pick } from '../../src/learning/seeded-rng';
+import { SKILL_CATALOG } from '../../src/learning/skill-catalog';
+import { CITY_REASONING_SKILLS } from '../../src/levels/city/city-stage-plan';
+import { FIELD_REASONING_SKILLS } from '../../src/levels/field/field-stage-plan';
+import { FOREST_REASONING_SKILLS } from '../../src/levels/forest/forest-stage-plan';
+import { GARDEN_ADD_SUB_SKILLS } from '../../src/levels/garden/garden-add-sub-slots';
+import { TOWER_REASONING_SKILLS } from '../../src/levels/tower/tower-stage-plan';
 import { countSignatures, countSkill, drawSkillItem, type PoolCount } from './pool-counting';
 import {
   countShapes,

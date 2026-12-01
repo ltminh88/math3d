@@ -13,7 +13,7 @@
 //   questions derives — the test pins each Yes/No pair by hand.
 // A review or daily round has no U number in the title: the unit is drawn
 // by rng (R238 accepts this for review draws).
-import { pick, shuffle, type Rng } from '../../../learning/seeded-rng';
+import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import { LOOK_READING_TEXTS } from '../../content/look/look-reading-texts';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
@@ -33,34 +33,42 @@ const isPlural = (word: string): boolean => word.endsWith('s');
  */
 export function yesNoQuestion(prompt: string, word: string): string {
   let match: RegExpExecArray | null;
-  if ((match = /^What color is the (.+)\?$/.exec(prompt))) {
+  match = /^What color is the (.+)\?$/.exec(prompt);
+  if (match) {
     return `Is the ${match[1]} ${word}?`;
   }
   if (/^What do I like\?$/.test(prompt)) {
     return `Do I like ${NO_THE.has(word) ? word : `the ${word}`}?`;
   }
-  if ((match = /^Who is a (.+)\?$/.exec(prompt))) {
+  match = /^Who is a (.+)\?$/.exec(prompt);
+  if (match) {
     return `Is ${word} a ${match[1]}?`;
   }
-  if ((match = /^Who has a (.+)\?$/.exec(prompt))) {
+  match = /^Who has a (.+)\?$/.exec(prompt);
+  if (match) {
     return `Does ${word} have a ${match[1]}?`;
   }
-  if ((match = /^How many (.+) do I have\?$/.exec(prompt))) {
+  match = /^How many (.+) do I have\?$/.exec(prompt);
+  if (match) {
     return `Do I have ${word} ${match[1]}?`;
   }
-  if ((match = /^What are (.+)\?$/.exec(prompt))) {
+  match = /^What are (.+)\?$/.exec(prompt);
+  if (match) {
     return `${isPlural(word) ? 'Are' : 'Is'} the ${word} ${match[1]}?`;
   }
-  if ((match = /^Where is the (.+)\?$/.exec(prompt))) {
+  match = /^Where is the (.+)\?$/.exec(prompt);
+  if (match) {
     return `Is the ${match[1]} in the ${word}?`;
   }
-  if ((match = /^What can the (.+) do\?$/.exec(prompt))) {
+  match = /^What can the (.+) do\?$/.exec(prompt);
+  if (match) {
     return `Can the ${match[1]} ${word}?`;
   }
   if (/^What do I play\?$/.test(prompt)) {
     return `Do I play ${word}?`;
   }
-  if ((match = /^What is (.+)\?$/.exec(prompt))) {
+  match = /^What is (.+)\?$/.exec(prompt);
+  if (match) {
     return `${isPlural(word) ? 'Are' : 'Is'} the ${word} ${match[1]}?`;
   }
   throw new Error(`yesNoQuestion: no yes/no pattern for "${prompt}"`);

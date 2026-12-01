@@ -13,7 +13,7 @@
 // 'chair'/'cheese' sound like /tʃ/ — so 'circle' never distracts an 's'
 // target, and neither 'circle' nor 'chair' is ever a 'c' answer. The answers
 // share the target letter AND its sound.
-import { pick, randInt, shuffle, type Rng } from '../../../learning/seeded-rng';
+import { pick, type Rng, randInt, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import { phonicsInitialPool, phonicsShortVowelPool } from '../../content/look/look-phonics';
 import { ENGLISH_UNITS } from '../../content/units';

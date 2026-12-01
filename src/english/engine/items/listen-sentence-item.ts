@@ -21,7 +21,7 @@
 // draws only among usable sentences, so it never throws for a thin bank.
 // U12 "Từ mới" has exactly one usable sentence ("We're at the beach"), so it
 // yields 2 choices at every tier — the bank is thin there, not the generator.
-import { pick, shuffle, type Rng } from '../../../learning/seeded-rng';
+import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import { CEC_LETTER_SENTENCES } from '../../content/cec-letter-sentences';
 import { LOOK_PATTERN_SENTENCES } from '../../content/look/look-patterns';
