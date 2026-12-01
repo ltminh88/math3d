@@ -1,5 +1,5 @@
 {
- "capturedAt": "2026-12-01T18:53:13.972Z",
+ "capturedAt": "2026-12-01T22:13:10.031Z",
  "origin": "local dist/ served under https://math.aigame3d.com",
  "chromium": "156.0.8078.4",
  "playwright": "1.64.1",
@@ -44,5 +44,5 @@
   "language-en"
  ],
  "files": 161,
- "durationSec": 500
+ "durationSec": 495
 }
