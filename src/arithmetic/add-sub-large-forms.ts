@@ -1,10 +1,15 @@
 // Large add/sub forms (Math plan Phase 1): the 4/5-digit skills
 // (`add-4digit`, `sub-4digit`, `add-5digit`, `sub-5digit`) show in two forms —
-// `calc` (the legacy single-answer pad, T1+) and `column` (digit-by-digit
-// column method, T2+ — five digits is ~9 steps, too long for T1).
-// Form 0 keeps the legacy calc path unchanged; the form draw (one rng draw,
-// see item-form-picker) shifts later draws by one, so pinned seeds are
-// regenerated in the same PR.
+// `calc` (the legacy single-answer pad) and `column` (digit-by-digit
+// column method), both from T1 (R209.2: a weak child at box 1–2 must meet the
+// column method, the textbook's main method for 4–5 digit numbers; the
+// per-row guidance at low boxes IS the column form — one digit prompt per
+// column with its computation text, plus a regroup choice per column, unlike
+// `calc`'s single answer for the whole sum). A 5-digit column item is ~9
+// steps; it can still advance the box thanks to the per-step threshold
+// (R213: advanceMs × steps). Form 0 keeps the legacy calc path unchanged;
+// the form draw (one rng draw, see item-form-picker) shifts later draws by
+// one, so pinned seeds are regenerated in the same PR.
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
@@ -22,19 +27,19 @@ export type LargeAddSubForm = 'calc' | 'column';
 export const LARGE_FORMS: Readonly<Record<string, readonly FormOption<LargeAddSubForm>[]>> = {
   'add-4digit': [
     { form: 'calc', minTier: 1 },
-    { form: 'column', minTier: 2 },
+    { form: 'column', minTier: 1 },
   ],
   'sub-4digit': [
     { form: 'calc', minTier: 1 },
-    { form: 'column', minTier: 2 },
+    { form: 'column', minTier: 1 },
   ],
   'add-5digit': [
     { form: 'calc', minTier: 1 },
-    { form: 'column', minTier: 2 },
+    { form: 'column', minTier: 1 },
   ],
   'sub-5digit': [
     { form: 'calc', minTier: 1 },
-    { form: 'column', minTier: 2 },
+    { form: 'column', minTier: 1 },
   ],
 };
 
