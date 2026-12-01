@@ -144,7 +144,7 @@ describe('no-repeat inside a run', () => {
   });
 });
 
-describe('every number a child sees is at most 100 (length: 1 000, D1)', () => {
+describe('every number a child sees is at most 100 (length: 1 000, D1; mass/volume: 1 000, M7)', () => {
   it('all stages, fresh and returning profiles, several seeds', () => {
     for (const stage of [1, 2, 3, 4, 5]) {
       for (const stats of [{}, seen()]) {
@@ -156,11 +156,19 @@ describe('every number a child sees is at most 100 (length: 1 000, D1)', () => {
             // Length skills use whole numbers up to 1 000 (author decision D1,
             // Phase 1B); the ladder scene itself shows no numbers, so the
             // item's own numbers are the whole picture for a length round.
-            // Bind the item first: the guard narrows the union through its
-            // scene discriminant.
+            // M7 (Math plan Phase 4) lifts the same cap for the five
+            // mass/volume/temperature skills (kg↔g, l↔ml). Bind the item
+            // first: the guard narrows the union through its scene discriminant.
             const item = round.item;
             const numbers = isLengthItem(item) ? numbersOfItem(item) : allNumbers(item);
-            const cap = isLengthItem(item) ? 1000 : 100;
+            const isM7 = [
+              'meas-gram',
+              'meas-gram-calc',
+              'meas-ml',
+              'meas-ml-calc',
+              'meas-temperature',
+            ].includes(item.skillId);
+            const cap = isLengthItem(item) || isM7 ? 1000 : 100;
             for (const n of numbers) {
               expect(n).toBeGreaterThanOrEqual(0);
               expect(n).toBeLessThanOrEqual(cap);

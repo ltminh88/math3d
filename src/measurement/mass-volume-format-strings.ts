@@ -9,6 +9,9 @@ export const massVolumeFormatStrings = {
     convertGToKg: 'Đổi: 1000 g = ? kg.',
     convertLToMl: 'Đổi: 1 l = ? ml.',
     convertMlToL: 'Đổi: 1000 ml = ? l.',
+    // Own prompt key (not the shared askNumber): the hint ladder keys hints
+    // off prompt keys, and askNumber maps to the length cm/mm hints.
+    askConvert: 'Số cần điền là mấy?',
     gramCompareMixed: 'So sánh: 1 kg ☐ {n} g.',
     gramCompareMixedFlip: 'So sánh: {n} g ☐ 1 kg.',
     mlCompareMixed: 'So sánh: 1 l ☐ {n} ml.',
@@ -54,6 +57,7 @@ export const massVolumeFormatStrings = {
     convertGToKg: 'Change: 1000 g = ? kg.',
     convertLToMl: 'Change: 1 l = ? ml.',
     convertMlToL: 'Change: 1000 ml = ? l.',
+    askConvert: 'The missing number is:',
     gramCompareMixed: 'Compare: 1 kg ☐ {n} g.',
     gramCompareMixedFlip: 'Compare: {n} g ☐ 1 kg.',
     mlCompareMixed: 'Compare: 1 l ☐ {n} ml.',

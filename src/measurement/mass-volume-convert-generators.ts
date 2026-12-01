@@ -28,7 +28,7 @@ export const convertForm = (rng: Rng, skillId: string, tier: SkillTier): GeoItem
           skillId,
           tier,
           ref('convertKgToG'),
-          [numberStep(ref('askNumber'), 1000)],
+          [numberStep(ref('askConvert'), 1000)],
           emptyBalance(item),
           'g',
         )
@@ -36,7 +36,7 @@ export const convertForm = (rng: Rng, skillId: string, tier: SkillTier): GeoItem
           skillId,
           tier,
           ref('convertGToKg'),
-          [numberStep(ref('askNumber'), 1)],
+          [numberStep(ref('askConvert'), 1)],
           emptyBalance(item),
           'kg',
         );
@@ -46,7 +46,7 @@ export const convertForm = (rng: Rng, skillId: string, tier: SkillTier): GeoItem
         skillId,
         tier,
         ref('convertLToMl'),
-        [numberStep(ref('askNumber'), 1000)],
+        [numberStep(ref('askConvert'), 1000)],
         emptyJug(),
         'ml',
       )
@@ -54,7 +54,7 @@ export const convertForm = (rng: Rng, skillId: string, tier: SkillTier): GeoItem
         skillId,
         tier,
         ref('convertMlToL'),
-        [numberStep(ref('askNumber'), 1)],
+        [numberStep(ref('askConvert'), 1)],
         emptyJug(),
         'l',
       );
