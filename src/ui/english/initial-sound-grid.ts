@@ -5,8 +5,9 @@
 // selection; the Check button opens after the first pick and submits the
 // set as one attempt (the word-tile-order precedent: a wrong set marks the
 // picked pictures 'wrong' and stays enabled, so the child can fix it).
-import { createUiButton } from '../kit/ui-button';
+
 import type { SameInitialSoundItem } from '../../english/english-types';
+import { createUiButton } from '../kit/ui-button';
 import { tei } from './english-strings';
 import {
   type EnglishWidget,
