@@ -33,11 +33,16 @@ Từ đọc thêm (không tính vào 108): 13 từ nêu tên trong R226, thêm �
 13 (12 từ mới + museum đã có sẵn trong bank U7, thêm cả vào U3) — xem
 bảng theo unit dưới đây.
 
+**Tổng mọi mục (reviewer đối chiếu tên 01/12): 152/174 theo đúng unit
+(159/174 có trong bank bất kỳ unit nào).** 22 từ đọc thêm chưa có trong
+đúng unit, chủ yếu là tính từ/từ trừu tượng (favorite, fun, trip, middle,
+real, tiny, terrible, breathe…) — không bắt buộc, để sau.
+
 Lưu ý: từ ngoài sách hiện có trong bank KHÔNG bắt buộc xoá (reviewer
 R226: bé học thêm không hại); chỉ ưu tiên thay khi bank một unit quá
 đông làm nhiễu. Các từ nghĩa trùng hình đã nêu ở R224 (face/thumb)
 đã đổi sang SVG tự vẽ ở fix R224 — không còn từ trùng hình nào trong
-bank (test bắt mỗi từ một hình riêng trong pool của skill). 117/117 theo số lượng, tên 53 từ CHƯA đối chiếu.
+bank (test bắt mỗi từ một hình riêng trong pool của skill).
 
 ## Starter + 12 unit — theo tên (R226)
 
