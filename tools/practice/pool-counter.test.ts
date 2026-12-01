@@ -30,13 +30,14 @@ describe('pool counter', () => {
     expect(a).toEqual(b);
   });
 
-  it('meas-temperature tier 1 has 48 distinct prompts (review fix)', () => {
-    // TEMP_RANGE is [5, 40]; tier 1 reads a multiple of 5: 5, 10, …, 40 — 8 values —
-    // and the thermometer is labelled with a place from PLACES (6 places):
-    // 8 values × 6 places. Phase 02 counted 24 by relabelling A/B/C, which is
-    // not a new question for the child (same thermometer, same reading).
+  it('meas-temperature tier 1 has 35 distinct prompts (R254 per-place ranges)', () => {
+    // R254: tier 1 reads a multiple of 5 inside the place's own range —
+    // Hà Nội 7 values, Lào Cai 6, Sa Pa 5, Huế 5, Đà Lạt 4, Cần Thơ 4:
+    // 31 readings. Phase 02 counted 24 by relabelling A/B/C, which is not a
+    // new question for the child (same thermometer, same reading).
+    // Math plan Phase 4 adds the estimate form: 4 temperature situations.
     const r = countSkill('meas-temperature', 1);
-    expect(r.distinct).toBe(48);
+    expect(r.distinct).toBe(35);
   });
 
   it('phase-02 targets: below-target skills from phase 01 clear their bar', () => {
