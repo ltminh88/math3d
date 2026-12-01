@@ -6,7 +6,8 @@ import { describe, expect, it } from 'vitest';
 import type { TraceGlyph } from '../content/trace-glyphs-lower';
 import { TRACE_GLYPHS_LOWER } from '../content/trace-glyphs-lower';
 import { TRACE_GLYPHS_UPPER } from '../content/trace-glyphs-upper';
-import { createTraceChecker, sampleTraceStroke, type TracePoint } from './trace-letter-check';
+import { createTraceChecker, type TraceProgress } from './trace-letter-check';
+import { sampleTraceStroke, type TracePoint } from './trace-stroke-geometry';
 
 const lineGlyph: TraceGlyph = {
   letter: '—',
@@ -137,6 +138,34 @@ describe('createTraceChecker', () => {
     const stick = sampleTraceStroke(lowerA.strokes[1]?.d as string);
     for (const p of stick) last = checker.addPoint(p);
     expect(last).toMatchObject({ allDone: true });
+  });
+
+  it('completes a dense pointer stream (real drag points between checkpoints)', () => {
+    // A real drag feeds points between checkpoints, not the checkpoints
+    // themselves — and on a long stroke those sit further than T from the
+    // next checkpoint. Regression: the 'A' apex used to read as going
+    // backwards (checkpoints 14 apart along the stroke, 4.8 across the
+    // corner) and the pad auto-demoed mid-drag.
+    const glyph = TRACE_GLYPHS_UPPER['A'] as TraceGlyph;
+    const checker = createTraceChecker(glyph);
+    const pts = sampleTraceStroke(glyph.strokes[0]?.d as string);
+    const dense: TracePoint[] = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i] as TracePoint;
+      const b = pts[i + 1] as TracePoint;
+      for (let s = 0; s < 4; s++) {
+        dense.push({ x: a.x + ((b.x - a.x) * s) / 4, y: a.y + ((b.y - a.y) * s) / 4 });
+      }
+    }
+    dense.push(pts[pts.length - 1] as TracePoint);
+    const results: TraceProgress[] = [];
+    for (const p of dense) {
+      const r = checker.addPoint(p);
+      results.push(r);
+      if (r.strokeDone) break;
+    }
+    expect(results.at(-1)).toMatchObject({ strokeDone: true });
+    expect(results.every((r) => r.hint === null)).toBe(true);
   });
 
   it('completes the real a and g glyphs (single-storey)', () => {

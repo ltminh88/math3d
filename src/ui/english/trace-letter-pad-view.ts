@@ -4,7 +4,7 @@
 // checker; the mount wires pointer events to it.
 import './trace-letter-pad.css';
 import type { TraceGlyph } from '../../english/content/trace-glyphs-lower';
-import { sampleTraceStroke, type TracePoint } from '../../english/engine/trace-letter-check';
+import { sampleTraceStroke, type TracePoint } from '../../english/engine/trace-stroke-geometry';
 import { tei } from './english-strings';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';

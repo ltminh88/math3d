@@ -11,12 +11,8 @@
 import type { TraceGlyph } from '../../english/content/trace-glyphs-lower';
 import { TRACE_GLYPHS_LOWER } from '../../english/content/trace-glyphs-lower';
 import { TRACE_GLYPHS_UPPER } from '../../english/content/trace-glyphs-upper';
-import {
-  createTraceChecker,
-  sampleTraceStroke,
-  type TracePoint,
-  type TraceProgress,
-} from '../../english/engine/trace-letter-check';
+import { createTraceChecker, type TraceProgress } from '../../english/engine/trace-letter-check';
+import { sampleTraceStroke, type TracePoint } from '../../english/engine/trace-stroke-geometry';
 import type { TraceLetterItem } from '../../english/english-types';
 import { tei } from './english-strings';
 import {

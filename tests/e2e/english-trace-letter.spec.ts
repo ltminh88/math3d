@@ -6,7 +6,7 @@ import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtu
 import { TRACE_GLYPHS_LOWER } from '../../src/english/content/trace-glyphs-lower';
 import type { TraceGlyph } from '../../src/english/content/trace-glyphs-lower';
 import { TRACE_GLYPHS_UPPER } from '../../src/english/content/trace-glyphs-upper';
-import { sampleTraceStroke } from '../../src/english/engine/trace-letter-check';
+import { sampleTraceStroke } from '../../src/english/engine/trace-stroke-geometry';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });

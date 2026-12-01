@@ -5,7 +5,7 @@
 // contact sheet, not asserted here.
 import { describe, expect, it } from 'vitest';
 import { ALPHABET } from '../engine/items/item-shared';
-import { flattenTracePath } from '../engine/trace-letter-check';
+import { flattenTracePath } from '../engine/trace-stroke-geometry';
 import { TRACE_GLYPHS_LOWER, type TraceGlyph } from './trace-glyphs-lower';
 import { TRACE_GLYPHS_UPPER } from './trace-glyphs-upper';
 
