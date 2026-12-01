@@ -6,6 +6,7 @@ import { formatDigitRuns, formatNumber } from '../numbers/numbers-format';
 import { renderPrompt as renderReasoningPrompt } from '../reasoning/reasoning-strings';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { addSubFormatStrings } from './add-sub-format-strings';
+import { addSubLargeFormatStrings } from './add-sub-large-format-strings';
 
 const vi = {
   addCalc: 'Tính: {a} + {b}.',
@@ -116,6 +117,8 @@ const vi = {
   item_riceKg: 'kg gạo',
   // Boost Phase 1A formats (add-sub-format-strings.ts).
   ...addSubFormatStrings.vi,
+  // Math plan Phase 2 large forms (add-sub-large-format-strings.ts).
+  ...addSubLargeFormatStrings.vi,
 };
 
 const en = {
@@ -232,6 +235,8 @@ const en = {
   item_riceKg: 'kg of rice',
   // Boost Phase 1A formats (add-sub-format-strings.ts).
   ...addSubFormatStrings.en,
+  // Math plan Phase 2 large forms (add-sub-large-format-strings.ts).
+  ...addSubLargeFormatStrings.en,
 };
 
 const ns = defineStrings('arithmetic', { vi, en });

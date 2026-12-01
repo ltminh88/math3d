@@ -1,6 +1,9 @@
-// Large add/sub forms tests (Math plan Phase 1 + R209.2): the 4/5-digit skills
-// show `calc` and `column` from T1; column items stay within the skill's
-// columns; the same pair as calc vs column fingerprints differently.
+// Large add/sub forms tests (Math plan Phase 1 + R209.2 + Phase 2): the
+// 4/5-digit skills show `calc` and `column` from T1; column items stay
+// within the skill's columns; the same pair as calc vs column fingerprints
+// differently; Phase 2 adds mental-round (T1+), compare-results and
+// pick-extreme (T2+), three-sum (T2 4-digit, T3 5-digit), all six forms
+// fingerprint-distinct.
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';
 import { itemFingerprint } from '../practice/item-fingerprint';
@@ -18,42 +21,89 @@ const storyKey = (item: PracticeItem): string => item.story.key;
 
 const isColumn = (item: PracticeItem): boolean => storyKey(item) === 'columnCalc';
 
+const countForms = (
+  skill: (typeof SKILLS)[number],
+  tier: 1 | 2 | 3,
+  seeds = 200,
+): Record<string, number> => {
+  const gen = ADD_SUB_CALC_GENERATORS[skill];
+  if (!gen) throw new Error(`no generator for ${skill}`);
+  const counts: Record<string, number> = {};
+  for (let seed = 0; seed < seeds; seed++) {
+    const key = storyKey(gen(mulberry32(seed), tier) as PracticeItem);
+    counts[key] = (counts[key] ?? 0) + 1;
+  }
+  return counts;
+};
+
 describe('LARGE_FORMS', () => {
-  it('lists calc and column (both T1+) for the four large skills', () => {
+  it('lists the weighted forms for the four large skills (Phase 2 + R235)', () => {
     for (const skill of SKILLS) {
+      const threeSumTier = skill.endsWith('5digit') ? 3 : 2;
+      // Table weight (R235): calc ×3, column ×2 — pickForm draws uniformly
+      // among eligible entries, so repeats ARE the weight.
       expect(LARGE_FORMS[skill]).toEqual([
         { form: 'calc', minTier: 1 },
+        { form: 'calc', minTier: 1 },
+        { form: 'calc', minTier: 1 },
         { form: 'column', minTier: 1 },
+        { form: 'column', minTier: 1 },
+        { form: 'mental-round', minTier: 1 },
+        { form: 'compare-results', minTier: 2 },
+        { form: 'pick-extreme', minTier: 2 },
+        { form: 'three-sum', minTier: threeSumTier },
       ]);
+    }
+  });
+
+  it('draws calc at ≥ 1/3 and column at ≥ 1/4 (T1) over 600 seeds (R235)', () => {
+    // Binomial std at n = 600, p ≈ 1/3 is ≈ 0.02, so 1/3 − 0.05 (calc) and
+    // 1/4 (column at T1) sit 2.5σ+ below the true shares (calc 1/2 at T1,
+    // 1/3 at T2/T3; column 1/3 at T1) — a flaky-safe margin, not a loose one.
+    for (const skill of SKILLS) {
+      const calcKey = skill.startsWith('add') ? 'addCalc' : 'subCalc';
+      for (const tier of [1, 2, 3] as const) {
+        const counts = countForms(skill, tier, 600);
+        const total = Object.values(counts).reduce((a, b) => a + b, 0);
+        expect(total).toBe(600);
+        expect((counts[calcKey] ?? 0) / total).toBeGreaterThanOrEqual(1 / 3 - 0.05);
+        if (tier === 1) {
+          expect((counts.columnCalc ?? 0) / total).toBeGreaterThanOrEqual(1 / 4);
+        }
+      }
     }
   });
 });
 
 describe('largeFormGenerator', () => {
-  it('T1 draws both forms, 200 seeds, every skill (R209.2)', () => {
+  it('T1 draws all three T1 forms, 200 seeds, every skill (R209.2 + Phase 2)', () => {
     for (const skill of SKILLS) {
-      const gen = ADD_SUB_CALC_GENERATORS[skill];
-      if (!gen) throw new Error(`no generator for ${skill}`);
-      let column = 0;
-      for (let seed = 0; seed < 200; seed++) {
-        if (isColumn(gen(mulberry32(seed), 1) as PracticeItem)) column++;
-      }
-      expect(column).toBeGreaterThan(0);
-      expect(column).toBeLessThan(200);
+      const calcKey = skill.startsWith('add') ? 'addCalc' : 'subCalc';
+      const counts = countForms(skill, 1);
+      const at = (k: string): number => counts[k] ?? 0;
+      expect(at(calcKey)).toBeGreaterThan(0);
+      expect(at('columnCalc')).toBeGreaterThan(0);
+      expect(at('mentalRoundCalc')).toBeGreaterThan(0);
+      // No T2+ form leaks into T1.
+      expect(Object.keys(counts)).toHaveLength(3);
     }
   });
 
-  it('T2/T3 draw both forms, 200 seeds, every skill', () => {
+  it('T2/T3 draw every eligible form, 200 seeds, every skill', () => {
     for (const skill of SKILLS) {
-      const gen = ADD_SUB_CALC_GENERATORS[skill];
-      if (!gen) throw new Error(`no generator for ${skill}`);
+      const calcKey = skill.startsWith('add') ? 'addCalc' : 'subCalc';
       for (const tier of [2, 3] as const) {
-        let column = 0;
-        for (let seed = 0; seed < 200; seed++) {
-          if (isColumn(gen(mulberry32(seed), tier) as PracticeItem)) column++;
-        }
-        expect(column).toBeGreaterThan(0);
-        expect(column).toBeLessThan(200);
+        const counts = countForms(skill, tier);
+        const at = (k: string): number => counts[k] ?? 0;
+        const threeSum = skill.endsWith('5digit') ? tier === 3 : true;
+        expect(at(calcKey)).toBeGreaterThan(0);
+        expect(at('columnCalc')).toBeGreaterThan(0);
+        expect(at('mentalRoundCalc')).toBeGreaterThan(0);
+        expect(at('compareResults')).toBeGreaterThan(0);
+        if (tier === 2) expect(at('wpCompareLarge')).toBeGreaterThan(0);
+        if (tier === 3) expect(at('pickExtreme4')).toBeGreaterThan(0);
+        if (threeSum) expect(at('threeSumCalc')).toBeGreaterThan(0);
+        else expect(at('threeSumCalc')).toBe(0);
       }
     }
   });
@@ -111,6 +161,31 @@ describe('fingerprint (M5)', () => {
     expect(itemFingerprint(largeColumnItem('add-5digit', a, b, '+', 2))).toBe(
       itemFingerprint(column),
     );
+  });
+
+  it('all six forms of add-5digit fingerprint differently (M5, Phase 2)', () => {
+    // One item per form at T3 over many seeds; every form appears and no
+    // two forms share a fingerprint.
+    const seen = new Map<string, number>();
+    for (let seed = 0; seed < 500; seed++) {
+      const gen = ADD_SUB_CALC_GENERATORS['add-5digit'];
+      if (!gen) throw new Error('no generator for add-5digit');
+      const item = gen(mulberry32(seed), 3) as PracticeItem;
+      const key = storyKey(item);
+      if (!seen.has(key)) seen.set(key, itemFingerprint(item));
+    }
+    const keys = [...seen.keys()].sort();
+    expect(keys).toEqual(
+      [
+        'addCalc',
+        'columnCalc',
+        'compareResults',
+        'mentalRoundCalc',
+        'pickExtreme4',
+        'threeSumCalc',
+      ].sort(),
+    );
+    expect(new Set(seen.values()).size).toBe(seen.size);
   });
 
   it('largeFormGenerator delegates form 0 to the legacy calc generator', () => {
