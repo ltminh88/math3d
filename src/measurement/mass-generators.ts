@@ -15,14 +15,7 @@ import {
 } from './mass-volume-convert-generators';
 import { estimateForm } from './mass-volume-estimate-generators';
 import { pickMassVolumeForm } from './mass-volume-forms';
-import {
-  MASS_NOUNS,
-  nounLabel,
-  pickOptions,
-  twoNouns,
-  weightsFor,
-} from './measurement-distractors';
-import { WEIGHTS } from './measurement-ranges';
+import { nounLabel, pickOptions, twoNouns, weightsFor } from './measurement-distractors';
 
 const balance = (item: string, count: number, grams: number) =>
   scene({ kind: 'balance', item, count, weights: weightsFor(grams) }, 32);
@@ -40,9 +33,12 @@ export const measGram: GeoGenerator = (rng, tier) => {
   if (form === 'compare-mixed') return compareMixedForm(rng, 'meas-gram', tier);
   if (form === 'estimate') return estimateForm(rng, 'meas-gram', tier);
   if (tier === 1) {
-    const item = pick(rng, MASS_NOUNS);
-    const weights = Array.from({ length: randInt(rng, 2, 3) }, () => pick(rng, WEIGHTS.slice(1)));
-    const grams = weights.reduce((a, b) => a + b, 0);
+    // R258: the item is a real packet whose range contains its weight (a
+    // 3 g sugar bag, a 97 g sugar bag are not real) — draw the grams inside
+    // the packet ranges, then the weights that make them.
+    const grams = randInt(rng, 10, 60);
+    const item = pickPacket(rng, grams, PACKET_OBJECTS);
+    const weights = weightsFor(grams);
     const s = scene({ kind: 'balance', item, count: 1, weights }, 32);
     return geoItem(
       'meas-gram',
@@ -54,12 +50,19 @@ export const measGram: GeoGenerator = (rng, tier) => {
     );
   }
   if (tier === 2) {
-    const a = randInt(rng, 10, 100);
-    const b = pick(
+    // R258: two real packets, each weight inside its own range, never equal.
+    const [x, y] = twoNouns(
       rng,
-      Array.from({ length: 91 }, (_, i) => i + 10).filter((n) => n !== a),
+      PACKET_OBJECTS.map((o) => o.item),
     );
-    const [x, y] = twoNouns(rng, MASS_NOUNS);
+    const rx = PACKET_OBJECTS.find((o) => o.item === x) as MassEverydayObject;
+    const ry = PACKET_OBJECTS.find((o) => o.item === y) as MassEverydayObject;
+    const a = randInt(rng, Math.max(10, rx.lo), Math.min(100, rx.hi));
+    const bLo = Math.max(10, ry.lo);
+    const bHi = Math.min(100, ry.hi);
+    let b = randInt(rng, bLo, bHi);
+    for (let i = 0; i < 20 && b === a; i++) b = randInt(rng, bLo, bHi);
+    if (b === a) b = a < bHi ? a + 1 : a - 1;
     const options = pickOptions(rng, [
       { label: nounLabel(x), correct: a > b, misconception: 'wrong-step' },
       { label: nounLabel(y), correct: b > a, misconception: 'wrong-step' },

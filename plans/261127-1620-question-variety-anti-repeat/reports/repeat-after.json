@@ -901,16 +901,16 @@
       "family": "measurement",
       "lesson": "T1 B31",
       "t1": {
-        "distinct": 401,
+        "distinct": 180,
         "draws": 2000,
         "firstRepeatAt": 3,
-        "medianBeforeRepeat": 10.5
+        "medianBeforeRepeat": 13.5
       },
       "t2": {
-        "distinct": 1056,
+        "distinct": 1011,
         "draws": 2000,
         "firstRepeatAt": 11,
-        "medianBeforeRepeat": 15
+        "medianBeforeRepeat": 7.5
       },
       "t3": {
         "distinct": 77,

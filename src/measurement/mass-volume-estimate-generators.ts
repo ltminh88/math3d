@@ -67,8 +67,9 @@ export const estimateForm = (rng: Rng, skillId: string, tier: SkillTier): GeoIte
     ? ref('estimateTemp', { situation: obj.item })
     : ref(storyKey(obj.unit), { item: obj.item });
   const sceneData = temp
-    ? // One empty tube (R254): the empty board reads as "no thermometer",
-      // and a 100 °C reading cannot be drawn — the scale stops at 50 °C.
+    ? // One empty tube (R254): the empty board reads as "no thermometer".
+      // The scale runs 0–100 °C (R258) so a 100 °C boiling-water answer
+      // fits it.
       scene({ kind: 'thermometers', minorStep: 1, readings: [{ label: '', value: 0 }] }, 32)
     : obj.unit === 'kg'
       ? // A platform scale (R254): a beam balance cannot weigh a 5 kg

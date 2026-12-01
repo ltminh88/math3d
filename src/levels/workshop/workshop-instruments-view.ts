@@ -1,6 +1,6 @@
 // Instrument boards: the level balance (items left, gram weights right), the jug with equal marks
-// and its water, and thermometers (zoomed to 0-50 °C, the book's air temperatures) with a red
-// column, a tick every `minorStep` degrees and a number every 10.
+// and its water, and thermometers (0-100 °C, so a 100 °C boiling-water answer fits the scale —
+// R258) with a red column, a tick every `minorStep` degrees and a number every 10.
 import type { GeoScene } from '../../geometry/geo-scene-types';
 import { label, svgEl, svgRoot } from './workshop-shape-svg';
 import type { WorkshopStrings } from './workshop-strings';
@@ -96,7 +96,7 @@ export function createJugView(scene: Of<'jug'>, ws: WorkshopStrings): HTMLElemen
   return wrap('workshop-jug', svg);
 }
 
-const T_MAX = 50;
+const T_MAX = 100;
 
 export function createThermometersView(
   scene: Of<'thermometers'>,

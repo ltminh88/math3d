@@ -94,11 +94,16 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
   balanceRead: (i) => {
     expect(scene(i, 'balance').count).toBe(1);
     expect(last(i)).toBe(sum(scene(i, 'balance').weights));
+    // R258: the packet's realistic range contains the weight it is read at.
+    expectPacket(i.story.params?.item as string, last(i) as number);
   },
   heavier: (i) => {
     const [a, b] = [p(i, 'a'), p(i, 'b')];
     expect(correctKey(i)?.params?.item).toBe(a > b ? i.story.params?.x : i.story.params?.y);
     expect(last(i)).toBe(Math.abs(a - b));
+    // R258: each packet's realistic range contains its own weight.
+    expectPacket(i.story.params?.x as string, a);
+    expectPacket(i.story.params?.y as string, b);
   },
   balanceShare: (i) => {
     const b = scene(i, 'balance');

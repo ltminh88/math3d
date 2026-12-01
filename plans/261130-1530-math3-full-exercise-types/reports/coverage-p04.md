@@ -78,7 +78,7 @@ measurement skill (a test asserts both).
 
 ## Repeat meter (measured 2026-12-01, REPEAT_REPORT=1, 10/10 green)
 
-Table A distinct in 2000 draws (skill / tier): meas-gram T1 401 / T2 1056 /
+Table A distinct in 2000 draws (skill / tier): meas-gram T1 180 / T2 1011 /
 T3 77; meas-gram-calc T1 663 / T2 825 / T3 1029; meas-ml T1 34 / T2 51 /
 T3 128; meas-ml-calc T1 66 / T2 340 / T3 344; meas-temperature T1 35 / T2
 1498 / T3 164; meas-temperature-compare 1871 / 1998 / 1995.
@@ -90,7 +90,10 @@ Note the honest reading: R254's realistic ranges shrink several pools on
 purpose — meas-gram T3 530 → 77 (two equal objects from 4 narrow ranges,
 count fixed at 2), meas-temperature T3 296 → 164 (drops 3–12 °C, not 5–30),
 meas-gram-calc T1 829 → 663 (packets drawn by range, not any object × any
-weight). The repeat guard (Table B, in-run 0) is what matters, and it holds;
-the reviewer judges whether the T3 share pool wants more objects in a later
-phase. Pinned counts updated: meas-temperature T1 52 → 35 (per-place ranges);
-t4 count stays 19 (B32 out with forms off, 0.000).
+weight). R258 shrinks two more on the same principle: meas-gram T1 401 → 180
+(grams drawn inside [10, 60], one packet per weight) and T2 1056 → 1011 (each
+weight inside its own packet's range). The repeat guard (Table B, in-run 0)
+is what matters, and it holds; the reviewer judges whether the T3 share pool
+wants more objects in a later phase. Pinned counts updated: meas-temperature
+T1 52 → 35 (per-place ranges); t4 count stays 19 (B32 out with forms off,
+0.000).

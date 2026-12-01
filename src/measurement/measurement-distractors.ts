@@ -17,9 +17,9 @@ export const LONG_NOUNS = [
   'i:paperclip',
   'i:coin',
 ] as const;
-// R254: the orange is 150–250 g in real life and never fits the 2–60 g
-// balance read, so it is out of the mass nouns.
-export const MASS_NOUNS = ['i:candyBag', 'i:sugarBag', 'i:cake'] as const;
+// R258: the mass nouns are gone — meas-gram T1/T2 now draw real packets
+// from PACKET_OBJECTS (mass-everyday-objects.ts), each weight inside its
+// own range, so no list of bare nouns is needed here.
 
 /** Two different nouns from `nouns`. */
 export function twoNouns(rng: Rng, nouns: readonly string[]): [string, string] {
