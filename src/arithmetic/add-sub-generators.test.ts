@@ -144,7 +144,41 @@ const ORACLE: Record<string, (i: PracticeItem) => void> = {
     const result = digits.reduce((total, d, idx) => total + d * 10 ** idx, 0);
     expect(result).toBe(s(i, 'op') === '+' ? p(i, 'a') + p(i, 'b') : p(i, 'a') - p(i, 'b'));
   },
+  // Math plan Phase 2: the four new large forms.
+  mentalRoundCalc: (i) =>
+    expect(last(i)).toBe(s(i, 'op') === '+' ? p(i, 'a') + p(i, 'b') : p(i, 'a') - p(i, 'b')),
+  threeSumCalc: (i) =>
+    expect(last(i)).toBe(
+      s(i, 'op') === '+' ? p(i, 'a') + p(i, 'b') + p(i, 'c') : p(i, 'a') - p(i, 'b') - p(i, 'c'),
+    ),
+  compareResults: (i) => {
+    const step = stepAt(i, 0);
+    if (step.kind !== 'choice') throw new Error('compare-results step is not a choice');
+    const correct = step.options.find((o) => o.correct);
+    if (!correct) throw new Error('compare-results has no correct option');
+    const left = s(i, 'op') === '+' ? p(i, 'a') + p(i, 'b') : p(i, 'a') - p(i, 'b');
+    const right = s(i, 'op') === '+' ? p(i, 'c') + p(i, 'd') : p(i, 'c') - p(i, 'd');
+    const want = left < right ? 'cmpLt' : left === right ? 'cmpEq' : 'cmpGt';
+    expect(correct.label.key).toBe(want);
+  },
+  wpCompareLarge: (i) => checkPickExtreme(i),
+  pickExtreme4: (i) => checkPickExtreme(i),
 };
+
+/** A pick-extreme item: the correct option is the asked extreme of the shown expressions. */
+function checkPickExtreme(i: PracticeItem): void {
+  const step = stepAt(i, 0);
+  if (step.kind !== 'choice') throw new Error('pick-extreme step is not a choice');
+  const correct = step.options.find((o) => o.correct);
+  if (!correct) throw new Error('pick-extreme has no correct option');
+  const exprs = ['expr1', 'expr2', 'expr3', 'expr4']
+    .map((k) => i.story.params?.[k])
+    .filter((e): e is string => typeof e === 'string' && e !== '');
+  const results = exprs.map((e) => evalExpr(e));
+  const want = step.prompt.key === 'askMaxResult' ? Math.max(...results) : Math.min(...results);
+  expect(correct.label.key).toBe('num');
+  expect(Number(correct.label.params?.n)).toBe(want);
+}
 
 /** A find-error item: the statement's truth is the answer; a false claim carries the fix. */
 function checkError(i: PracticeItem, op: string): void {
@@ -240,6 +274,46 @@ function carriesOf(i: PracticeItem): number {
       ? oracleAddCarries(p(i, 'a'), p(i, 'b'))
       : oracleSubBorrows(p(i, 'a'), p(i, 'b'));
   }
+  // Math plan Phase 2: the new forms' carries are their expressions'
+  // carries. tierCheck does not apply the ladder rule to these keys (the
+  // form itself is the difficulty axis; the tier gates which forms appear).
+  if (key === 'mentalRoundCalc') {
+    return s(i, 'op') === '+'
+      ? oracleAddCarries(p(i, 'a'), p(i, 'b'))
+      : oracleSubBorrows(p(i, 'a'), p(i, 'b'));
+  }
+  if (key === 'threeSumCalc') {
+    if (s(i, 'op') === '+') {
+      return (
+        oracleAddCarries(p(i, 'a'), p(i, 'b')) + oracleAddCarries(p(i, 'a') + p(i, 'b'), p(i, 'c'))
+      );
+    }
+    return (
+      oracleSubBorrows(p(i, 'a'), p(i, 'b')) + oracleSubBorrows(p(i, 'a') - p(i, 'b'), p(i, 'c'))
+    );
+  }
+  if (key === 'compareResults') {
+    const side = (x: number, y: number): number =>
+      s(i, 'op') === '+' ? oracleAddCarries(x, y) : oracleSubBorrows(x, y);
+    return side(p(i, 'a'), p(i, 'b')) + side(p(i, 'c'), p(i, 'd'));
+  }
+  if (key === 'wpCompareLarge' || key === 'pickExtreme4') {
+    const exprs = ['expr1', 'expr2', 'expr3', 'expr4']
+      .map((k) => i.story.params?.[k])
+      .filter((e): e is string => typeof e === 'string' && e !== '');
+    let total = 0;
+    for (const expr of exprs) {
+      const nums = expr
+        .split(' ')
+        .filter((t) => /^\d+$/.test(t))
+        .map(Number);
+      const op = expr.includes('+') ? '+' : '−';
+      const a = nums[0] ?? 0;
+      const b = nums[1] ?? 0;
+      total += op === '+' ? oracleAddCarries(a, b) : oracleSubBorrows(a, b);
+    }
+    return total;
+  }
   throw new Error(`no carry rule for ${key}`);
 }
 
@@ -247,6 +321,21 @@ function carriesOf(i: PracticeItem): number {
 function tierCheck(skillId: string, item: PracticeItem, tier: SkillTier): void {
   const where = `${skillId} t${tier}`;
   const carries = carriesOf(item);
+  // Math plan Phase 2: the new large forms are not ladder-picked — their
+  // operands do not follow the tier's carry profile (a round-thousand sum
+  // carries at most once; a three-sum groups a round pair). The tier gates
+  // which forms appear (see the LARGE_FORMS table test), and each form's
+  // own test file verifies its invariants; the sweep still oracle-checks
+  // every item below.
+  if (
+    item.story.key === 'mentalRoundCalc' ||
+    item.story.key === 'threeSumCalc' ||
+    item.story.key === 'compareResults' ||
+    item.story.key === 'wpCompareLarge' ||
+    item.story.key === 'pickExtreme4'
+  ) {
+    return;
+  }
   if (skillId === 'add-sub-mental-round') {
     const nums = s(item, 'expr')
       .split(' ')
