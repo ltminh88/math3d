@@ -15,7 +15,7 @@ export const WORD_BANK_U_X: readonly EnglishWord[] = [
   { word: 'violin', gloss: 'đàn vi-ô-lông', picture: '🎻' },
   { word: 'volcano', gloss: 'núi lửa', picture: '🌋' },
   { word: 'wake up', gloss: 'thức dậy', picture: '🌅' },
-  { word: 'wash', gloss: 'rửa mặt', picture: '🧼' },
+  { word: 'wash', gloss: 'rửa (tay, mặt)', picture: '🧼' },
   { word: 'watch', gloss: 'đồng hồ đeo tay', picture: '⌚' },
   { word: 'water', gloss: 'nước', picture: '💧' },
   { word: 'whale', gloss: 'cá voi', picture: '🐋' },

@@ -35,7 +35,7 @@ export const WORD_BANK_E_H: readonly EnglishWord[] = [
   { word: 'hand', gloss: 'bàn tay', picture: '✋' },
   { word: 'happy', gloss: 'vui', picture: '😊' },
   { word: 'hat', gloss: 'mũ', picture: '🎩' },
-  { word: 'heart', gloss: 'trái tim', picture: SVG_HEART },
+  { word: 'heart', gloss: 'hình trái tim', picture: SVG_HEART },
   { word: 'hippo', gloss: 'con hà mã', picture: '🦛' },
   { word: 'horse', gloss: 'con ngựa', picture: '🐴' },
   { word: 'house', gloss: 'ngôi nhà', picture: '🏠' },
