@@ -2,6 +2,7 @@
 // (8 rounds) and the daily adapter (1 item). The run owns the feedback line,
 // the hint button and the Next button; the widget only reports taps and
 // paints its own states (correct / wrong / revealed / gloss).
+import { LOOK_WORD_BANK } from '../../english/content/look/look-units';
 import { ENGLISH_WORD_BANK } from '../../english/content/word-bank';
 import type { EnglishItem } from '../../english/english-types';
 import { kindTraits } from './english-kind-traits';
@@ -22,12 +23,20 @@ import { mountWordTileOrder } from './word-tile-order';
 
 /**
  * Word → gloss pairs the widget reveals after the item is done. Looked up in
- * the whole word bank, not the stage unit: pattern sentences come from the
+ * both books' word banks, not the stage unit: pattern sentences come from the
  * shared sentence bank, so a stage-1 sentence may teach a word from a later
- * block ("I can swim", "I see the sun") — its gloss must still show.
+ * block ("I can swim", "I see the sun") — its gloss must still show. R256:
+ * a Look item may use a word the CEC bank never had (glue, sharpener), so
+ * the CEC-only lookup dropped its gloss; on a word in both banks the playing
+ * book's gloss wins (orange is the fruit in CEC, the colour in Look).
  */
 export function glossesFor(item: EnglishItem): { word: string; vi: string }[] {
-  const byWord = new Map(ENGLISH_WORD_BANK.map((w) => [w.word, w.gloss]));
+  const cecByWord = new Map(ENGLISH_WORD_BANK.map((w) => [w.word, w.gloss]));
+  const lookByWord = new Map(LOOK_WORD_BANK.map((w) => [w.word, w.gloss]));
+  const [primary, secondary] = item.skillId.startsWith('en-look-')
+    ? [lookByWord, cecByWord]
+    : [cecByWord, lookByWord];
+  const byWord = new Map([...secondary, ...primary]);
   const singular = (word: string): string =>
     byWord.has(word) ? word : word.endsWith('s') ? word.slice(0, -1) : word;
   const words: string[] =
