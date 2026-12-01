@@ -118,6 +118,22 @@ describe('createTraceChecker', () => {
     expect(checker.addPoint(second.at(-1) as TracePoint)).toMatchObject({ allDone: true });
   });
 
+  it('re-touching the start dot mid-stroke is a harmless resume, not a direction error', () => {
+    const lowerA = TRACE_GLYPHS_LOWER['a'] as TraceGlyph;
+    const checker = createTraceChecker(lowerA);
+    const cps = sampleTraceStroke(lowerA.strokes[0]?.d as string);
+    expect(checker.addPoint(cps[0]).strokeDone).toBe(false);
+    expect(checker.addPoint(cps[1]).strokeDone).toBe(false);
+    expect(checker.addPoint(cps[2]).strokeDone).toBe(false);
+    const start = lowerA.strokes[0]?.start as readonly [number, number];
+    const resumed = checker.addPoint({ x: start[0], y: start[1] });
+    expect(resumed.hint).toBeNull();
+    expect(resumed.strokeDone).toBe(false);
+    // Progress survived the lift: the next checkpoint still counts.
+    expect(checker.addPoint(cps[3]).strokeDone).toBe(false);
+    expect(checker.addPoint(cps[9]).allDone).toBe(true);
+  });
+
   it('completes the real a and g glyphs (single-storey)', () => {
     for (const letter of ['a', 'g'] as const) {
       const { results } = traceAll(TRACE_GLYPHS_LOWER[letter] as TraceGlyph);

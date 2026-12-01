@@ -175,16 +175,18 @@ export function createTraceChecker(glyph: TraceGlyph): TraceChecker {
       if (strokeIndex >= glyph.strokes.length) return progress(false, null);
       const stroke = glyph.strokes[strokeIndex] as TraceGlyph['strokes'][number];
       const cps = checkpoints[strokeIndex] as TracePoint[];
+      const start = { x: stroke.start[0], y: stroke.start[1] };
       if (!started) {
-        if (dist(point, { x: stroke.start[0], y: stroke.start[1] }) > TRACE_START_R) {
+        if (dist(point, start) > TRACE_START_R) {
           return progress(false, 'start');
         }
         started = true;
       }
-      // Nearest checkpoint at or after `next` within T — the smallest index
-      // wins, so a point between two checkpoints counts for the earlier one.
+      // The legitimate window is the next checkpoint, or one skip — check it
+      // first, so a point near the start that is also the next checkpoint
+      // advances instead of being read as a resume.
       let forward = -1;
-      for (let j = next; j < cps.length; j++) {
+      for (let j = next; j <= Math.min(next + 1, cps.length - 1); j++) {
         if (dist(point, cps[j] as TracePoint) <= TRACE_CHECK_T) {
           forward = j;
           break;
@@ -195,11 +197,18 @@ export function createTraceChecker(glyph: TraceGlyph): TraceChecker {
       } else if (forward === next + 1 && skipped === 0) {
         skipped++;
         next = forward + 1;
-      } else if (forward > next + 1) {
-        return progress(false, 'direction');
+      } else if (forward === -1 && dist(point, start) <= TRACE_START_R) {
+        // Re-touching the start dot mid-stroke (lifted and put down again) is
+        // a harmless resume, not a wrong direction — ignore it, keep progress.
+        return progress(false, null);
       } else {
-        // No checkpoint ahead within T: over a passed checkpoint means the
-        // child is going backwards; anywhere else is just off the path.
+        // A checkpoint further ahead means the child jumped over the path;
+        // over a passed checkpoint means going backwards.
+        for (let j = next + 2; j < cps.length; j++) {
+          if (dist(point, cps[j] as TracePoint) <= TRACE_CHECK_T) {
+            return progress(false, 'direction');
+          }
+        }
         for (let j = 0; j < next; j++) {
           if (dist(point, cps[j] as TracePoint) <= TRACE_CHECK_T) {
             return progress(false, 'direction');
