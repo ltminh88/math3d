@@ -58,19 +58,27 @@ export type SceneBody =
       readonly toMm: number;
       readonly showMmLabels?: boolean;
     }
-  /** Balance: `count` × item on the left, gram weights on the right, level. */
+  /** Balance: `count` × item on the left, gram weights on the right, level.
+   * `platform` (R254) is a flat platform scale for kg estimates: the object
+   * sits on a base, no beam, pans or weights — a beam balance cannot weigh
+   * a 5 kg watermelon. */
   | {
       readonly kind: 'balance';
       readonly item: string;
       readonly count: number;
       readonly weights: readonly number[];
+      readonly platform?: boolean;
     }
-  /** Jug of `capacity` ml split in `marks` equal marks; water up to `level` marks. */
+  /** Jug of `capacity` ml split in `marks` equal marks; water up to `level` marks.
+   * `hideCapacity` (R254) draws the vessel without its capacity label, for
+   * litre estimates: a labelled 1 000 ml jug next to a 5–10 l bucket is the
+   * wrong instrument. */
   | {
       readonly kind: 'jug';
       readonly capacity: number;
       readonly marks: number;
       readonly level: number;
+      readonly hideCapacity?: boolean;
     }
   /** Thermometers 0-100 °C with a tick every `minorStep` degrees. */
   | {

@@ -541,24 +541,48 @@
       "family": "measurement",
       "lesson": "T1 B32",
       "t1": {
-        "distinct": 33,
+        "distinct": 34,
         "draws": 2000,
         "firstRepeatAt": 3,
         "medianBeforeRepeat": 5.5
       },
       "t2": {
-        "distinct": 50,
+        "distinct": 51,
         "draws": 2000,
         "firstRepeatAt": 7,
         "medianBeforeRepeat": 8.5
       },
       "t3": {
-        "distinct": 127,
+        "distinct": 128,
         "draws": 2000,
         "firstRepeatAt": 11,
         "medianBeforeRepeat": 7.5
       },
       "shapes": 6
+    },
+    {
+      "skill": "meas-temperature",
+      "family": "measurement",
+      "lesson": "T1 B33",
+      "t1": {
+        "distinct": 35,
+        "draws": 2000,
+        "firstRepeatAt": 5,
+        "medianBeforeRepeat": 7.5
+      },
+      "t2": {
+        "distinct": 1498,
+        "draws": 2000,
+        "firstRepeatAt": 4,
+        "medianBeforeRepeat": 12
+      },
+      "t3": {
+        "distinct": 164,
+        "draws": 2000,
+        "firstRepeatAt": 4,
+        "medianBeforeRepeat": 12.5
+      },
+      "shapes": 2
     },
     {
       "skill": "meas-area-rect",
@@ -753,30 +777,6 @@
       "shapes": 2
     },
     {
-      "skill": "meas-temperature",
-      "family": "measurement",
-      "lesson": "T1 B33",
-      "t1": {
-        "distinct": 52,
-        "draws": 2000,
-        "firstRepeatAt": 5,
-        "medianBeforeRepeat": 10.5
-      },
-      "t2": {
-        "distinct": 1523,
-        "draws": 2000,
-        "firstRepeatAt": 12,
-        "medianBeforeRepeat": 16.5
-      },
-      "t3": {
-        "distinct": 296,
-        "draws": 2000,
-        "firstRepeatAt": 4,
-        "medianBeforeRepeat": 12.5
-      },
-      "shapes": 2
-    },
-    {
       "skill": "meas-mm-convert",
       "family": "measurement",
       "lesson": "T1 B30",
@@ -829,19 +829,19 @@
       "family": "measurement",
       "lesson": "T1 B32",
       "t1": {
-        "distinct": 65,
+        "distinct": 66,
         "draws": 2000,
         "firstRepeatAt": 3,
         "medianBeforeRepeat": 5.5
       },
       "t2": {
-        "distinct": 339,
+        "distinct": 340,
         "draws": 2000,
         "firstRepeatAt": 18,
         "medianBeforeRepeat": 13.5
       },
       "t3": {
-        "distinct": 343,
+        "distinct": 344,
         "draws": 2000,
         "firstRepeatAt": 9,
         "medianBeforeRepeat": 11
@@ -895,6 +895,30 @@
         "medianBeforeRepeat": 28.5
       },
       "shapes": 1
+    },
+    {
+      "skill": "meas-gram",
+      "family": "measurement",
+      "lesson": "T1 B31",
+      "t1": {
+        "distinct": 401,
+        "draws": 2000,
+        "firstRepeatAt": 3,
+        "medianBeforeRepeat": 10.5
+      },
+      "t2": {
+        "distinct": 1056,
+        "draws": 2000,
+        "firstRepeatAt": 11,
+        "medianBeforeRepeat": 15
+      },
+      "t3": {
+        "distinct": 77,
+        "draws": 2000,
+        "firstRepeatAt": 7,
+        "medianBeforeRepeat": 9
+      },
+      "shapes": 6
     },
     {
       "skill": "add-sub-mental-round",
@@ -1497,30 +1521,6 @@
       "shapes": 1
     },
     {
-      "skill": "meas-gram",
-      "family": "measurement",
-      "lesson": "T1 B31",
-      "t1": {
-        "distinct": 472,
-        "draws": 2000,
-        "firstRepeatAt": 19,
-        "medianBeforeRepeat": 17
-      },
-      "t2": {
-        "distinct": 1091,
-        "draws": 2000,
-        "firstRepeatAt": 4,
-        "medianBeforeRepeat": 30.5
-      },
-      "t3": {
-        "distinct": 530,
-        "draws": 2000,
-        "firstRepeatAt": 4,
-        "medianBeforeRepeat": 18.5
-      },
-      "shapes": 6
-    },
-    {
       "skill": "mul-3d-1d-wp",
       "family": "arithmetic",
       "lesson": "T1 B36",
@@ -1737,6 +1737,30 @@
       "shapes": 6
     },
     {
+      "skill": "meas-gram-calc",
+      "family": "measurement",
+      "lesson": "T1 B31",
+      "t1": {
+        "distinct": 663,
+        "draws": 2000,
+        "firstRepeatAt": 3,
+        "medianBeforeRepeat": 13.5
+      },
+      "t2": {
+        "distinct": 825,
+        "draws": 2000,
+        "firstRepeatAt": 19,
+        "medianBeforeRepeat": 12.5
+      },
+      "t3": {
+        "distinct": 1029,
+        "draws": 2000,
+        "firstRepeatAt": 18,
+        "medianBeforeRepeat": 23
+      },
+      "shapes": 6
+    },
+    {
       "skill": "money-wp",
       "family": "money",
       "lesson": "T2 B68",
@@ -1831,30 +1855,6 @@
         "medianBeforeRepeat": 43
       },
       "shapes": 1
-    },
-    {
-      "skill": "meas-gram-calc",
-      "family": "measurement",
-      "lesson": "T1 B31",
-      "t1": {
-        "distinct": 829,
-        "draws": 2000,
-        "firstRepeatAt": 10,
-        "medianBeforeRepeat": 22
-      },
-      "t2": {
-        "distinct": 1022,
-        "draws": 2000,
-        "firstRepeatAt": 7,
-        "medianBeforeRepeat": 17.5
-      },
-      "t3": {
-        "distinct": 1140,
-        "draws": 2000,
-        "firstRepeatAt": 34,
-        "medianBeforeRepeat": 26
-      },
-      "shapes": 6
     },
     {
       "skill": "div-3d-1d-remainder",
@@ -2817,6 +2817,30 @@
       "shapes": 1
     },
     {
+      "skill": "meas-temperature-compare",
+      "family": "measurement",
+      "lesson": "T1 B33",
+      "t1": {
+        "distinct": 1871,
+        "draws": 2000,
+        "firstRepeatAt": 89,
+        "medianBeforeRepeat": 148
+      },
+      "t2": {
+        "distinct": 1998,
+        "draws": 2000,
+        "firstRepeatAt": 1656,
+        "medianBeforeRepeat": null
+      },
+      "t3": {
+        "distinct": 1995,
+        "draws": 2000,
+        "firstRepeatAt": 416,
+        "medianBeforeRepeat": null
+      },
+      "shapes": 1
+    },
+    {
       "skill": "num-order-100000",
       "family": "number",
       "lesson": "T2 B60",
@@ -2935,30 +2959,6 @@
         "medianBeforeRepeat": null
       },
       "shapes": 2
-    },
-    {
-      "skill": "meas-temperature-compare",
-      "family": "measurement",
-      "lesson": "T1 B33",
-      "t1": {
-        "distinct": 1940,
-        "draws": 2000,
-        "firstRepeatAt": 349,
-        "medianBeforeRepeat": 261
-      },
-      "t2": {
-        "distinct": 2000,
-        "draws": 2000,
-        "firstRepeatAt": null,
-        "medianBeforeRepeat": null
-      },
-      "t3": {
-        "distinct": 1999,
-        "draws": 2000,
-        "firstRepeatAt": 1433,
-        "medianBeforeRepeat": null
-      },
-      "shapes": 1
     },
     {
       "skill": "add-sub-1000",

@@ -17,7 +17,9 @@ export const LONG_NOUNS = [
   'i:paperclip',
   'i:coin',
 ] as const;
-export const MASS_NOUNS = ['i:candyBag', 'i:sugarBag', 'i:orange', 'i:cake'] as const;
+// R254: the orange is 150–250 g in real life and never fits the 2–60 g
+// balance read, so it is out of the mass nouns.
+export const MASS_NOUNS = ['i:candyBag', 'i:sugarBag', 'i:cake'] as const;
 
 /** Two different nouns from `nouns`. */
 export function twoNouns(rng: Rng, nouns: readonly string[]): [string, string] {

@@ -42,8 +42,18 @@ export const JUG_SETS: Readonly<Record<SkillTier, readonly JugSet[]>> = {
   3: [{ capacity: 100, marks: 10 }],
 };
 
-/** B33: air temperatures 5-40 °C as in the book (Sa Pa 10, Hà Nội 30); scale 0-100. */
-export const TEMP_RANGE = [5, 40] as const;
+/** B33: air temperatures per place (R254) — a Sa Pa morning is 5–25 °C, a
+ * Cần Thơ morning never below 20 °C; the old single [5, 40] range let a
+ * "Sa Pa 10 °C with 1 °C noise" pass as realistic. Every temperature is
+ * still a multiple of 5 where a single reading is asked. */
+export const PLACE_TEMP: Readonly<Record<string, readonly [number, number]>> = {
+  'Hà Nội': [10, 40],
+  'Lào Cai': [10, 38],
+  'Sa Pa': [5, 25],
+  Huế: [15, 38],
+  'Đà Lạt': [10, 25],
+  'Cần Thơ': [20, 35],
+};
 export const PLACES = ['Hà Nội', 'Lào Cai', 'Sa Pa', 'Huế', 'Đà Lạt', 'Cần Thơ'] as const;
 
 /** B50: sides 2-20 cm, so a quadrilateral's perimeter stays <= 80. */

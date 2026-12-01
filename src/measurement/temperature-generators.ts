@@ -3,24 +3,43 @@
 
 import type { GeoGenerator } from '../geometry/geo-scene-types';
 import { geoItem, qtyChoiceStep, scene } from '../geometry/geometry-distractors';
-import { pick, randInt, shuffle } from '../learning/seeded-rng';
+import { pick, type Rng, randInt, shuffle } from '../learning/seeded-rng';
 import { numberStep, ref } from '../reasoning/reasoning-distractors';
 import type { ReasoningStep } from '../reasoning/reasoning-types';
 import { estimateForm } from './mass-volume-estimate-generators';
 import { pickMassVolumeForm } from './mass-volume-forms';
 import { pickOptions, twoNouns } from './measurement-distractors';
-import { PLACES, TEMP_RANGE } from './measurement-ranges';
+import { PLACE_TEMP, PLACES } from './measurement-ranges';
+
+/** A multiple of 5 inside [lo, hi] (R254: per-place ranges, e.g. Lào Cai tops at 38). */
+const multipleOf5In = (rng: Rng, lo: number, hi: number) =>
+  5 * randInt(rng, Math.ceil(lo / 5), Math.floor(hi / 5));
+
+/** One value per place, each inside its own range, all distinct (R254). The
+ * +1 nudge is deterministic and always terminates: every range holds ≥ 15
+ * values and at most 2 are taken. */
+const distinctPerPlace = (rng: Rng, places: readonly string[]): number[] => {
+  const values: number[] = [];
+  for (const place of places) {
+    const [lo, hi] = PLACE_TEMP[place] ?? [5, 40];
+    let v = randInt(rng, lo, hi);
+    while (values.includes(v)) v = v >= hi ? lo : v + 1;
+    values.push(v);
+  }
+  return values;
+};
 
 export const measTemperature: GeoGenerator = (rng, tier) => {
   const form = pickMassVolumeForm(rng, tier, 'meas-temperature');
   if (form === 'estimate') return estimateForm(rng, 'meas-temperature', tier);
-  const [lo, hi] = TEMP_RANGE;
   if (tier === 1) {
-    const value = 5 * randInt(rng, lo / 5, hi / 5);
     // Review fix: the thermometer is labelled with a place from PLACES, not a
     // letter — relabelling A/B/C is not a new question for the child (same
-    // thermometer, same reading), a place is (6 places × 8 values = 48).
+    // thermometer, same reading). R254: the reading is a multiple of 5 inside
+    // that place's own range (7 + 6 + 5 + 5 + 4 + 4 = 31 prompts).
     const place = pick(rng, PLACES);
+    const [lo, hi] = PLACE_TEMP[place] ?? [5, 40];
+    const value = multipleOf5In(rng, lo, hi);
     const s = scene(
       { kind: 'thermometers', minorStep: 5, readings: [{ label: place, value }] },
       32,
@@ -36,10 +55,7 @@ export const measTemperature: GeoGenerator = (rng, tier) => {
   }
   if (tier === 2) {
     const places = shuffle(rng, PLACES).slice(0, 3);
-    const values = shuffle(
-      rng,
-      Array.from({ length: hi - lo + 1 }, (_, i) => lo + i),
-    ).slice(0, 3);
+    const values = distinctPerPlace(rng, places);
     const hottest = rng() < 0.5;
     const best = hottest ? Math.max(...values) : Math.min(...values);
     const worst = hottest ? Math.min(...values) : Math.max(...values);
@@ -65,9 +81,12 @@ export const measTemperature: GeoGenerator = (rng, tier) => {
       null,
     );
   }
-  const noon = randInt(rng, 25, hi);
-  const night = randInt(rng, lo + 5, noon - 5);
-  const drop = noon - night;
+  // Tier 3: noon -> evening, the drop is 3–12 °C (R254: a 5–30 °C drop is
+  // not a real evening cooling). No place is named, so the noon range is
+  // the union over places.
+  const drop = randInt(rng, 3, 12);
+  const noon = randInt(rng, 25, 40);
+  const night = noon - drop;
   const steps = [
     qtyChoiceStep(rng, ref('askDrop'), drop, 'degC', [
       { value: noon + night, misconception: 'wrong-step' },
@@ -86,32 +105,26 @@ export const measTemperature: GeoGenerator = (rng, tier) => {
 
 /** B33 second skill: differences between places / drops (the first skill reads one place). */
 export const measTemperatureCompare: GeoGenerator = (rng, tier) => {
-  const [lo, hi] = TEMP_RANGE;
   if (tier === 1) {
     const [x, y] = twoNouns(rng, PLACES);
-    const a = randInt(rng, lo, hi);
-    let b = randInt(rng, lo, hi);
-    while (b === a) b = randInt(rng, lo, hi);
+    const [a, b] = distinctPerPlace(rng, [x, y]);
     const readings = [
-      { label: x, value: a },
-      { label: y, value: b },
+      { label: x, value: a as number },
+      { label: y, value: b as number },
     ];
     const s = scene({ kind: 'thermometers', minorStep: 1, readings }, 32);
     return geoItem(
       'meas-temperature-compare',
       tier,
       ref('tempCompare'),
-      [numberStep(ref('askTempDiff'), Math.abs(a - b))],
+      [numberStep(ref('askTempDiff'), Math.abs((a as number) - (b as number)))],
       s,
       'degC',
     );
   }
   if (tier === 2) {
     const places = shuffle(rng, PLACES).slice(0, 3);
-    const temps = shuffle(
-      rng,
-      Array.from({ length: hi - lo + 1 }, (_, i) => lo + i),
-    ).slice(0, 3);
+    const temps = distinctPerPlace(rng, places);
     const options = pickOptions(
       rng,
       places.map((l, i) => ({
@@ -130,12 +143,16 @@ export const measTemperatureCompare: GeoGenerator = (rng, tier) => {
     return geoItem('meas-temperature-compare', tier, ref('tempHotDiff'), steps, s, 'degC');
   }
   // Tier 3: two places, noon -> evening drops; which drop is bigger, by how much.
+  // R254: each drop is 3–12 °C and each noon sits inside its own place's
+  // range, high enough that the evening stays in range too.
   const [x, y] = twoNouns(rng, PLACES);
   const dropPair = (): [number, number, number, number] => {
-    const a = randInt(rng, 25, hi);
-    const dx = randInt(rng, 5, 20);
-    const c = randInt(rng, 25, hi);
-    const dy = randInt(rng, 5, 20);
+    const dx = randInt(rng, 3, 12);
+    const dy = randInt(rng, 3, 12);
+    const [xLo, xHi] = PLACE_TEMP[x] ?? [5, 40];
+    const [yLo, yHi] = PLACE_TEMP[y] ?? [5, 40];
+    const a = randInt(rng, xLo + dx, xHi);
+    const c = randInt(rng, yLo + dy, yHi);
     return [a, a - dx, c, c - dy];
   };
   let [a, b, c, d] = dropPair();

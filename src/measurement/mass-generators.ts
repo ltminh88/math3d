@@ -3,9 +3,10 @@
 
 import type { GeoGenerator } from '../geometry/geo-scene-types';
 import { geoItem, qtyChoiceStep, scene } from '../geometry/geometry-distractors';
-import { pick, randInt } from '../learning/seeded-rng';
+import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import { numberStep, ref } from '../reasoning/reasoning-distractors';
 import type { ReasoningStep } from '../reasoning/reasoning-types';
+import { type MassEverydayObject, PACKET_OBJECTS, SHARE_OBJECTS } from './mass-everyday-objects';
 import {
   compareMixedForm,
   convertForm,
@@ -25,6 +26,12 @@ import { WEIGHTS } from './measurement-ranges';
 
 const balance = (item: string, count: number, grams: number) =>
   scene({ kind: 'balance', item, count, weights: weightsFor(grams) }, 32);
+
+/** Pick a packet whose realistic range contains `grams` (R254). */
+const pickPacket = (rng: Rng, grams: number, from: readonly MassEverydayObject[]) => {
+  const fits = from.filter((p) => grams >= p.lo && grams <= p.hi);
+  return pick(rng, fits.length > 0 ? fits : from).item;
+};
 
 export const measGram: GeoGenerator = (rng, tier) => {
   // Math plan Phase 4: new forms dispatch before the legacy tier branches.
@@ -64,10 +71,13 @@ export const measGram: GeoGenerator = (rng, tier) => {
     ];
     return geoItem('meas-gram', tier, ref('heavier', { a, b, x, y }), steps, balance(x, 1, a), 'g');
   }
-  // Tier 3: equal packets balance the weights -> total, then one packet.
-  const item = pick(rng, MASS_NOUNS);
-  const count = randInt(rng, 2, 5);
-  const per = randInt(rng, 2, Math.floor(100 / count));
+  // Tier 3: equal objects balance the weights -> total, then one object.
+  // R254: the objects are real (a sweet is 3–10 g, an egg 40–50 g) and the
+  // count is 2, so the total stays ≤ 100.
+  const obj = pick(rng, SHARE_OBJECTS);
+  const item = obj.item;
+  const count = 2;
+  const per = randInt(rng, obj.lo, obj.hi);
   const total = count * per;
   const steps = [
     numberStep(ref('askWeightsTotal'), total),
@@ -89,9 +99,16 @@ export const measGramCalc: GeoGenerator = (rng, tier) => {
   if (form === 'unit-expr') return unitExprForm(rng, 'meas-gram-calc', tier);
   if (form === 'pick-weights') return pickWeightsForm(rng, 'meas-gram-calc', tier);
   if (form === 'estimate') return estimateForm(rng, 'meas-gram-calc', tier);
-  const [x, y] = twoNouns(rng, MASS_NOUNS);
+  // R254: the two packets are real objects whose ranges contain their
+  // weights (a noodle bag is 65–85 g, a cookie bag 10–90 g).
   const a = 5 * randInt(rng, 2, 18);
   const b = 5 * randInt(rng, 2, Math.floor((100 - a) / 5));
+  const x = pickPacket(rng, a, PACKET_OBJECTS);
+  const y = pickPacket(
+    rng,
+    b,
+    PACKET_OBJECTS.filter((p) => p.item !== x),
+  );
   const story = ref('gramTotal', { x, y, a, b });
   const totalScene = balance(x, 2, a + b);
   if (tier === 1)

@@ -11,15 +11,23 @@ import { pick, type Rng, randInt, shuffle } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { numberStep, ref } from '../reasoning/reasoning-distractors';
 import type { ChoiceOption, Misconception } from '../reasoning/reasoning-types';
-import { MASS_NOUNS } from './measurement-distractors';
 
 const emptyBalance = (item: string) => scene({ kind: 'balance', item, count: 1, weights: [] }, 32);
-const emptyJug = () => scene({ kind: 'jug', capacity: 100, marks: 10, level: 0 }, 32);
+// A 1 000 ml jug (R254): the 100 ml label next to "1 l = ? ml" would anchor
+// the wrong order of magnitude.
+const emptyJug = () => scene({ kind: 'jug', capacity: 1000, marks: 10, level: 0 }, 32);
 
-/** Things light enough to weigh 3–70 g (R251): an orange is 150–250 g, so
- * "quả cam nặng 3 g" is wrong in real life. `i:candy` / `i:pencil` reuse the
- * shared item keys; `i:grape` is defined in mass-volume-format-strings. */
-const LIGHT_NOUNS = ['i:candy', 'i:pencil', 'i:grape'] as const;
+/** R254: the weighed object must really weigh that much — the object is
+ * chosen by the target weight's band, not at random. A sweet is 3–10 g,
+ * an eraser 11–30 g, an egg 31–70 g. */
+export const PICK_WEIGHT_OBJECTS: readonly {
+  readonly max: number;
+  readonly items: readonly string[];
+}[] = [
+  { max: 10, items: ['i:candy', 'i:grape', 'i:weighPencil'] },
+  { max: 30, items: ['i:weighEraser', 'i:cookie'] },
+  { max: 70, items: ['i:egg', 'i:lemon', 'i:weighCandyBag'] },
+];
 
 /** The split parts of 1 kg / 1 l (R251): 250 / 500 / 750, so the split form
  * is three prompts, not one. */
@@ -39,7 +47,7 @@ export const convertForm = (rng: Rng, skillId: string, tier: SkillTier): GeoItem
           tier,
           ref('convertKgSplit', { a }),
           [numberStep(ref('askConvert'), 1000 - a)],
-          emptyBalance(pick(rng, MASS_NOUNS)),
+          emptyBalance('i:sugarBag'),
           'g',
         )
       : geoItem(
@@ -53,14 +61,14 @@ export const convertForm = (rng: Rng, skillId: string, tier: SkillTier): GeoItem
   }
   const down = rng() < 0.5;
   if (gram) {
-    const item = pick(rng, MASS_NOUNS);
+    // A 1 kg sugar bag on the scale next to "1 kg = ? g" (R254).
     return down
       ? geoItem(
           skillId,
           tier,
           ref('convertKgToG'),
           [numberStep(ref('askConvert'), 1000)],
-          emptyBalance(item),
+          emptyBalance('i:sugarBag'),
           'g',
         )
       : geoItem(
@@ -68,7 +76,7 @@ export const convertForm = (rng: Rng, skillId: string, tier: SkillTier): GeoItem
           tier,
           ref('convertGToKg'),
           [numberStep(ref('askConvert'), 1)],
-          emptyBalance(item),
+          emptyBalance('i:sugarBag'),
           'kg',
         );
   }
@@ -124,7 +132,7 @@ export const compareMixedForm = (rng: Rng, skillId: string, tier: SkillTier): Ge
     tier,
     story,
     [{ kind: 'choice', prompt: ref('askCompareSign'), options: signOptions(rng, correct) }],
-    gram ? emptyBalance(pick(rng, MASS_NOUNS)) : emptyJug(),
+    gram ? emptyBalance('i:sugarBag') : emptyJug(),
     null,
   );
 };
@@ -141,8 +149,11 @@ export const unitExprForm = (rng: Rng, skillId: string, tier: SkillTier): GeoIte
       skillId,
       tier,
       ref('gramUnitExpr', { a, b, c }),
-      [numberStep(ref('askUnitExprTotal'), a + b), numberStep(ref('askUnitExprLeft'), a + b - c)],
-      emptyBalance(pick(rng, MASS_NOUNS)),
+      [
+        numberStep(ref('askUnitExprTotal'), a + b),
+        numberStep(ref('askUnitExprLeft', { c }), a + b - c),
+      ],
+      emptyBalance('i:sugarBag'),
       'g',
       [a + b, a + b - c],
     );
@@ -182,7 +193,7 @@ export const pickWeightsForm = (rng: Rng, skillId: string, tier: SkillTier): Geo
       ...(w === w1 || w === w2 ? {} : { misconception: 'wrong-step' as Misconception }),
     })),
   );
-  const item = pick(rng, LIGHT_NOUNS);
+  const item = pick(rng, PICK_WEIGHT_OBJECTS.find((b) => x <= b.max)?.items ?? ['i:egg']);
   return geoItem(
     skillId,
     tier,

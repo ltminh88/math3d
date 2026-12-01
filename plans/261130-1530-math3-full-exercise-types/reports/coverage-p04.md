@@ -78,19 +78,19 @@ measurement skill (a test asserts both).
 
 ## Repeat meter (measured 2026-12-01, REPEAT_REPORT=1, 10/10 green)
 
-Table A distinct in 2000 draws (skill / tier): meas-gram T1 472 / T2 1091 /
-T3 530; meas-gram-calc T1 829 / T2 1022 / T3 1140; meas-ml T1 33 / T2 50 /
-T3 127; meas-ml-calc T1 65 / T2 339 / T3 343; meas-temperature T1 52 / T2
-1523 / T3 296; meas-temperature-compare unchanged (1940 / 2000 / 1999).
+Table A distinct in 2000 draws (skill / tier): meas-gram T1 401 / T2 1056 /
+T3 77; meas-gram-calc T1 663 / T2 825 / T3 1029; meas-ml T1 34 / T2 51 /
+T3 128; meas-ml-calc T1 66 / T2 340 / T3 344; meas-temperature T1 35 / T2
+1498 / T3 164; meas-temperature-compare 1871 / 1998 / 1995.
 Table B: B31 0 in-run, 0 seen, 0%; **B32 0 in-run, 0 seen, 0%** (was 17 seen,
 28.3% before this phase, 3 seen, 5.0% before the R251 fixes — the ml pool was
 tiny, and the convert split form grew it past the bar); B33 0 in-run, 0 seen,
 0%. Daily (30 days) 0%.
-Note the honest reading: meas-gram's distinct-in-2000-draws falls (T2 1981 →
-1091) NOT because its pool shrank — the legacy pool is untouched — but
-because the new small-pool forms (convert has 2 prompts + 3 split prompts,
-compare 14) take draw share at fixed draw count. The repeat guard (Table B,
-in-run 0) is what matters, and it holds; the reviewer judges whether convert's
-2-prompt pool wants a lower weight in a later phase. Pinned count updated:
-meas-temperature T1 48 → 52 (+4 estimate situations); t4 count 20 → 19
-(B32 drops out with forms off, 0.000). One build 46 355 ms.
+Note the honest reading: R254's realistic ranges shrink several pools on
+purpose — meas-gram T3 530 → 77 (two equal objects from 4 narrow ranges,
+count fixed at 2), meas-temperature T3 296 → 164 (drops 3–12 °C, not 5–30),
+meas-gram-calc T1 829 → 663 (packets drawn by range, not any object × any
+weight). The repeat guard (Table B, in-run 0) is what matters, and it holds;
+the reviewer judges whether the T3 share pool wants more objects in a later
+phase. Pinned counts updated: meas-temperature T1 52 → 35 (per-place ranges);
+t4 count stays 19 (B32 out with forms off, 0.000).

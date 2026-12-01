@@ -67,13 +67,29 @@ export const estimateForm = (rng: Rng, skillId: string, tier: SkillTier): GeoIte
     ? ref('estimateTemp', { situation: obj.item })
     : ref(storyKey(obj.unit), { item: obj.item });
   const sceneData = temp
-    ? scene({ kind: 'thermometers', minorStep: 1, readings: [] }, 32)
-    : obj.unit === 'kg' || obj.unit === 'g'
-      ? scene({ kind: 'balance', item: obj.item, count: 1, weights: [] }, 32)
-      : // A litre estimate gets a litre-scale jug (R251): a 100 ml jug under a
-        // 5–10 l bucket is the wrong instrument. Capacity stays ≤ 1 000 so the
-        // workshop number cap (M7) still holds.
-        scene({ kind: 'jug', capacity: obj.unit === 'l' ? 1000 : 100, marks: 10, level: 0 }, 32);
+    ? // One empty tube (R254): the empty board reads as "no thermometer",
+      // and a 100 °C reading cannot be drawn — the scale stops at 50 °C.
+      scene({ kind: 'thermometers', minorStep: 1, readings: [{ label: '', value: 0 }] }, 32)
+    : obj.unit === 'kg'
+      ? // A platform scale (R254): a beam balance cannot weigh a 5 kg
+        // watermelon. Gram estimates keep the plate balance.
+        scene({ kind: 'balance', item: obj.item, count: 1, weights: [], platform: true }, 32)
+      : obj.unit === 'g'
+        ? scene({ kind: 'balance', item: obj.item, count: 1, weights: [] }, 32)
+        : // A litre estimate gets an unlabelled litre-scale jug (R254): a
+          // labelled 1 000 ml jug under a 5–10 l bucket is the wrong
+          // instrument. Capacity stays ≤ 1 000 so the workshop number cap
+          // (M7) still holds.
+          scene(
+            {
+              kind: 'jug',
+              capacity: obj.unit === 'l' ? 1000 : 100,
+              marks: 10,
+              level: 0,
+              ...(obj.unit === 'l' ? { hideCapacity: true as const } : {}),
+            },
+            32,
+          );
   return geoItem(
     skillId,
     tier,

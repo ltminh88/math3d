@@ -35,9 +35,12 @@ const vi = {
   balanceShare: 'Cân thăng bằng: một bên là {count} {item} như nhau, một bên là các quả cân.',
   askWeightsTotal: 'Các quả cân nặng tất cả bao nhiêu gam?',
   askEachG: 'Mỗi {item} nặng bao nhiêu gam?',
-  gramTotal: '{x} nặng {a} g, {y} nặng {b} g.',
-  askGramTotal: 'Cả hai gói nặng tất cả bao nhiêu gam?',
-  gramTotalLeft: '{x} nặng {a} g, {y} nặng {b} g. Đã dùng {c} g.',
+  // R254: "Cân được:" opens the sentence, so the weighed objects sit
+  // mid-sentence (lower-case keys); "thứ" not "gói" — the objects are
+  // packets of different kinds (see PACKET_OBJECTS).
+  gramTotal: 'Cân được: {x} nặng {a} g, {y} nặng {b} g.',
+  askGramTotal: 'Cả hai thứ nặng tất cả bao nhiêu gam?',
+  gramTotalLeft: 'Cân được: {x} nặng {a} g, {y} nặng {b} g. Mẹ đã dùng {c} g.',
   askGramLeft: 'Còn lại bao nhiêu gam?',
   jugRead: 'Bình chứa được {capacity} ml nước. Trên bình có {marks} vạch chia đều nhau.',
   jugMarks: 'Bình chứa được {capacity} ml nước. Trên bình có {marks} vạch chia đều nhau.',
@@ -78,6 +81,16 @@ const vi = {
   item_sugarBag: 'gói đường',
   item_orange: 'quả cam',
   item_cake: 'cái bánh',
+  // R254: balance-share objects (mid-sentence, lower-case) and gram-total
+  // packets. Share keys are dedicated: the mass-volume table holds the
+  // capitalised pick-weights / estimate spellings of the same objects.
+  item_shareCandy: 'viên kẹo',
+  item_shareGrape: 'quả nho',
+  item_shareCookie: 'cái bánh quy',
+  item_shareEgg: 'quả trứng',
+  item_cookieBag: 'gói bánh quy',
+  item_seedBag: 'gói hạt hướng dương',
+  item_noodleBag: 'gói mì',
   ...PERIMETER_AREA_VI,
   ...LENGTH_VI,
   // Math plan Phase 4 mass/volume forms (mass-volume-format-strings.ts).
@@ -108,9 +121,9 @@ const en: Record<keyof typeof vi, string> = {
   balanceShare: 'The balance is level: {count} equal {item} on one side, weights on the other.',
   askWeightsTotal: 'How many grams do the weights make in all?',
   askEachG: 'How many grams does each {item} weigh?',
-  gramTotal: 'The {x} is {a} g, the {y} is {b} g.',
-  askGramTotal: 'How many grams do both packs weigh in all?',
-  gramTotalLeft: 'The {x} is {a} g, the {y} is {b} g. {c} g have been used.',
+  gramTotal: 'Weighed: the {x} is {a} g, the {y} is {b} g.',
+  askGramTotal: 'How many grams do both things weigh in all?',
+  gramTotalLeft: 'Weighed: the {x} is {a} g, the {y} is {b} g. Mum used {c} g.',
   askGramLeft: 'How many grams are left?',
   jugRead: 'The jug holds {capacity} ml of water and has {marks} equal marks.',
   jugMarks: 'The jug holds {capacity} ml of water and has {marks} equal marks.',
@@ -151,6 +164,13 @@ const en: Record<keyof typeof vi, string> = {
   item_sugarBag: 'bag of sugar',
   item_orange: 'orange',
   item_cake: 'cake',
+  item_shareCandy: 'sweet',
+  item_shareGrape: 'grape',
+  item_shareCookie: 'cookie',
+  item_shareEgg: 'egg',
+  item_cookieBag: 'bag of cookies',
+  item_seedBag: 'bag of sunflower seeds',
+  item_noodleBag: 'bag of noodles',
   ...PERIMETER_AREA_EN,
   ...LENGTH_EN,
   // Math plan Phase 4 mass/volume forms (mass-volume-format-strings.ts).
