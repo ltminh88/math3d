@@ -1,7 +1,9 @@
 // Trace checker tests (Phase 3A): the pure rules — perfect and shaky traces
-// complete, a wrong start hints 'start', a reversed or over-skipped trace
-// hints 'direction' without advancing, one skipped checkpoint is forgiven,
-// multi-stroke letters need each stroke's own start dot.
+// complete, a wrong start hints 'start', a jump over two checkpoints hints
+// 'direction' without advancing, one skipped checkpoint is forgiven,
+// multi-stroke letters need each stroke's own start dot. Anti-fill (R260,
+// R278): off-path travel, going backwards, and wandering before the dot all
+// end the stroke instead of completing the letter by luck.
 import { describe, expect, it } from 'vitest';
 import type { TraceGlyph } from '../content/trace-glyphs-lower';
 import { TRACE_GLYPHS_LOWER } from '../content/trace-glyphs-lower';
@@ -212,28 +214,22 @@ describe('createTraceChecker', () => {
     }
   });
 
-  it('ends the stroke after TRACE_OFF_RUN consecutive off-path points (R260 anti-fill)', () => {
-    // A zigzag scribble used to complete letters by luck; N points far
-    // from the path now end the stroke (and hint 'direction'), so the
-    // child restarts it at its dot. Points are > 8 apart so none is
-    // interpolated, and > 12 from the y = 50 line, so each counts as off.
+  it('ends the stroke after TRACE_OFF_DIST_TOTAL off-path travel (R278 anti-fill)', () => {
+    // A zigzag scribble used to complete letters by luck; off-path travel
+    // now ends the stroke (and hints 'direction'), so the child restarts
+    // it at its dot. The excursion grows ~5 per point and ends the stroke
+    // on the third one (≥ 25 units).
     const checker = createTraceChecker(lineGlyph);
     const cps = sampleTraceStroke(lineGlyph.strokes[0]?.d as string);
     for (const p of cps.slice(0, 3)) checker.addPoint(p);
     const off: TracePoint[] = [
-      { x: 50, y: 80 },
-      { x: 60, y: 80 },
-      { x: 50, y: 85 },
-      { x: 60, y: 85 },
-      { x: 50, y: 90 },
-      { x: 60, y: 90 },
-      { x: 50, y: 95 },
-      { x: 60, y: 95 },
+      { x: 40, y: 65 },
+      { x: 45, y: 65 },
+      { x: 50, y: 65 },
     ];
-    for (const p of off.slice(0, 7)) {
-      expect(checker.addPoint(p)).toMatchObject({ strokeDone: false, hint: null });
-    }
-    expect(checker.addPoint(off[7] as TracePoint)).toMatchObject({
+    expect(checker.addPoint(off[0] as TracePoint)).toMatchObject({ strokeDone: false, hint: null });
+    expect(checker.addPoint(off[1] as TracePoint)).toMatchObject({ strokeDone: false, hint: null });
+    expect(checker.addPoint(off[2] as TracePoint)).toMatchObject({
       strokeDone: false,
       hint: 'direction',
     });
@@ -241,6 +237,58 @@ describe('createTraceChecker', () => {
     expect(checker.addPoint(cps[3] as TracePoint)).toMatchObject({ hint: 'start' });
     // Restarting at the dot works, and the stroke still completes.
     expect(checker.addPoint(cps[0] as TracePoint).hint).toBeNull();
+    let last = checker.addPoint(cps[1] as TracePoint);
+    for (const p of cps.slice(2)) last = checker.addPoint(p);
+    expect(last).toMatchObject({ allDone: true });
+  });
+
+  it('a short off-path wobble does not end the stroke (R278 anti-fill)', () => {
+    // One wobble 15 off the line and back: ~16 units of excursion, under
+    // the 25 budget, so the stroke survives and still completes.
+    const checker = createTraceChecker(lineGlyph);
+    const cps = sampleTraceStroke(lineGlyph.strokes[0]?.d as string);
+    for (const p of cps.slice(0, 3)) checker.addPoint(p);
+    expect(checker.addPoint({ x: 40, y: 65 })).toMatchObject({ hint: null });
+    expect(checker.addPoint(cps[3] as TracePoint).hint).toBeNull();
+    let last = checker.addPoint(cps[4] as TracePoint);
+    for (const p of cps.slice(5)) last = checker.addPoint(p);
+    expect(last).toMatchObject({ allDone: true });
+  });
+
+  it('going back over a passed checkpoint ends the stroke (R278 anti-fill)', () => {
+    // A zigzag's return sweep used to bank the progress its outward sweep
+    // made. Back to checkpoint 2, far from the start dot so it is a
+    // reversal, not a resume: the stroke ends and hints 'direction'.
+    const checker = createTraceChecker(lineGlyph);
+    const cps = sampleTraceStroke(lineGlyph.strokes[0]?.d as string);
+    for (const p of cps.slice(0, 7)) checker.addPoint(p);
+    expect(checker.addPoint({ x: 33, y: 50 })).toMatchObject({
+      strokeDone: false,
+      hint: 'direction',
+    });
+    // Progress is gone: the next checkpoint now reads as a wrong start.
+    expect(checker.addPoint(cps[7] as TracePoint)).toMatchObject({ hint: 'start' });
+    // Restarting at the dot works, and the stroke still completes.
+    expect(checker.addPoint(cps[0] as TracePoint).hint).toBeNull();
+    let last = checker.addPoint(cps[1] as TracePoint);
+    for (const p of cps.slice(2)) last = checker.addPoint(p);
+    expect(last).toMatchObject({ allDone: true });
+  });
+
+  it('a stroke does not start after 200 units of off-path wandering, until a new drag begins (R278 anti-fill)', () => {
+    const checker = createTraceChecker(lineGlyph);
+    // Wander the frame off the line for ~256 units, then arrive at the dot:
+    // the dot will not start the stroke.
+    const wander: TracePoint[] = [];
+    for (let x = 8; x <= 92; x += 8) wander.push({ x, y: 80 });
+    for (let x = 92; x >= 8; x -= 8) wander.push({ x, y: 88 });
+    for (let x = 8; x <= 92; x += 8) wander.push({ x, y: 80 });
+    for (const p of wander) checker.addPoint(p);
+    expect(checker.addPoint({ x: 20, y: 50 })).toMatchObject({ hint: 'start' });
+    // A new drag (lift and put down) starts fresh: the dot starts the stroke.
+    checker.beginDrag();
+    expect(checker.addPoint({ x: 20, y: 50 }).hint).toBeNull();
+    const cps = sampleTraceStroke(lineGlyph.strokes[0]?.d as string);
     let last = checker.addPoint(cps[1] as TracePoint);
     for (const p of cps.slice(2)) last = checker.addPoint(p);
     expect(last).toMatchObject({ allDone: true });
@@ -268,6 +316,49 @@ describe('createTraceChecker', () => {
           if (last.allDone) break;
         }
         expect(last.allDone, glyph.letter).toBe(false);
+      }
+    }
+  });
+
+  it('a fast zigzag (8 and 12 units/event, horizontal and vertical, 1 and 3 drags) completes no glyph (R278 anti-fill)', () => {
+    // A fast scribble's samples are sparse, so counting off-path points
+    // let it through (R278: horizontal 12 u/ev passed c s z S Z, vertical
+    // passed l w M N W). Counting off-path distance, ending the stroke on
+    // a reversal, and refusing a start after 200 units of wandering block
+    // every variant; each runs all 52 glyphs and none may complete.
+    const zigzag = (step: number, vertical: boolean): TracePoint[] => {
+      const pts: TracePoint[] = [];
+      let dir = 1;
+      for (let fixed = 8; fixed <= 92; fixed += 4) {
+        const range: number[] = [];
+        for (let v = 8; v <= 92; v += step) range.push(v);
+        if (dir < 0) range.reverse();
+        for (const v of range) pts.push(vertical ? { x: fixed, y: v } : { x: v, y: fixed });
+        dir = -dir;
+      }
+      return pts;
+    };
+    for (const step of [8, 12]) {
+      for (const vertical of [false, true]) {
+        for (const strokes of [1, 3]) {
+          const pts = zigzag(step, vertical);
+          for (const glyphs of [TRACE_GLYPHS_LOWER, TRACE_GLYPHS_UPPER]) {
+            for (const glyph of Object.values(glyphs) as TraceGlyph[]) {
+              const checker = createTraceChecker(glyph);
+              let last = checker.addPoint(pts[0] as TracePoint);
+              for (let s = 0; s < strokes && !last.allDone; s++) {
+                for (const p of pts) {
+                  last = checker.addPoint(p);
+                  if (last.allDone) break;
+                }
+              }
+              expect(
+                last.allDone,
+                `${vertical ? 'V' : 'H'} step=${step} x${strokes} ${glyph.letter}`,
+              ).toBe(false);
+            }
+          }
+        }
       }
     }
   });

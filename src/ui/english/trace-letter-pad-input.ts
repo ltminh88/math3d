@@ -51,8 +51,12 @@ export function attachTracePadInput(deps: TracePadInputDeps): void {
       if (btn && btn !== view.dots[S.strokeIndex]) return;
       e.preventDefault();
       // A new press is a new attempt: the per-drag miss flag resets here,
-      // so a wrong start dot still counts once (R246 (2)).
+      // so a wrong start dot still counts once (R246 (2)). The checker
+      // also starts a fresh drag: the travel before the next start counts
+      // from this press, so a retry after a reset does not inherit the
+      // previous attempt's wandering (R278 anti-fill).
       S.missCountedThisDrag = false;
+      checker.beginDrag();
       const result = feedPoint(toViewBox(e), true);
       // A drag starts only when the point was accepted (start dot, resume,
       // or a point on the path) — a miss leaves the pad waiting for the dot.

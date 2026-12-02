@@ -22,6 +22,10 @@ export const WORD_BANK_I_L: readonly EnglishWord[] = [
   { word: 'kite', gloss: 'con diều', picture: '🪁' },
   { word: 'koala', gloss: 'gấu koala', picture: '🐨' },
   { word: 'lamp', gloss: 'đèn', picture: '💡' },
+  // R278: a lamb is the animal for the 'l' letter sentence ("The lamb likes
+  // leaves" — lambs eat leaves; "The lion likes lemons" was a false food
+  // claim). 🐑 is unused by any other bank word.
+  { word: 'lamb', gloss: 'cừu non', picture: '🐑' },
   { word: 'leaf', gloss: 'lá cây', picture: '🍂' },
   { word: 'leaves', gloss: 'những chiếc lá', picture: '🍃' },
   { word: 'leg', gloss: 'chân', picture: '🦵' },
