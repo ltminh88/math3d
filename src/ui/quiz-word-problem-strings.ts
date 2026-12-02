@@ -22,7 +22,8 @@ const tw = defineStrings('quizWord', {
     cmpHint3: 'Lấy số lớn chia cho số bé: {big} : {small} = ?',
     addSolved: '{a} × {n} + {a} = {answer}',
     cmpSolved: '{big} : {small} = {n}',
-    correct: '✓ Chính xác! {solved}. +10 XP · +5 xu',
+    correct: '✓ Chính xác! {solved}. +{xp} XP · +{coins} xu',
+    correctNoReward: '✓ Chính xác! {solved}. Đúng rồi! Lần sau mình cố chọn đúng ngay từ đầu nhé',
     wrong: '↻ Chưa đúng rồi. Mình cùng đọc lại đề nhé!',
   },
   en: {
@@ -40,7 +41,9 @@ const tw = defineStrings('quizWord', {
     cmpHint3: 'Divide the big number by the small one: {big} : {small} = ?',
     addSolved: '{a} × {n} + {a} = {answer}',
     cmpSolved: '{big} : {small} = {n}',
-    correct: '✓ Correct! {solved}. +10 XP · +5 coins',
+    correct: '✓ Correct! {solved}. +{xp} XP · +{coins} coins',
+    correctNoReward:
+      "✓ Correct! {solved}. That's right! Next time, let's try to get it right the first time.",
     wrong: '↻ Not quite. Let’s read it again!',
   },
 });
@@ -70,10 +73,18 @@ export function wordProblemHint(q: Question, level: number): string {
   return tw(`${isAdd(q) ? 'add' : 'cmp'}Hint${rung}` as 'addHint1', params(q));
 }
 
-/** Feedback after the right answer, with the combo tail of the original line. */
-export function wordProblemCorrect(q: Question, comboTail: string): string {
+/** Feedback after the right answer, with the combo tail of the original line.
+ * R285/R286: the line shows the tiered reward actually paid — at the zero
+ * tier no amount is shown, only the gentle praise. */
+export function wordProblemCorrect(
+  q: Question,
+  comboTail: string,
+  reward: { xp: number; coins: number },
+): string {
   const solved = tw(isAdd(q) ? 'addSolved' : 'cmpSolved', params(q));
-  return `${tw('correct', { solved })}${comboTail}`;
+  if (reward.xp === 0 && reward.coins === 0)
+    return `${tw('correctNoReward', { solved })}${comboTail}`;
+  return `${tw('correct', { solved, xp: reward.xp, coins: reward.coins })}${comboTail}`;
 }
 
 export const wordProblemWrong = (): string => tw('wrong');

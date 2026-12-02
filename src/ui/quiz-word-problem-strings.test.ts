@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { TABLES } from '../config/world-constants';
 import { mulberry32 } from '../learning/seeded-rng';
 import { buildWordProblemQuestion, WORD_PROBLEM_SKILLS } from '../quiz/quiz-word-problem-question';
-import { wordProblemHint } from './quiz-word-problem-strings';
+import { wordProblemCorrect, wordProblemHint } from './quiz-word-problem-strings';
 
 const numbers = (text: string) => (text.match(/\d+/g) ?? []).map(Number);
 
@@ -24,5 +24,19 @@ describe('wordProblemHint', () => {
           }
         }
     expect(leaks.slice(0, 5)).toEqual([]);
+  });
+});
+
+describe('wordProblemCorrect', () => {
+  it('shows the tiered reward actually paid, praise only at the zero tier (R285/R286)', () => {
+    for (const skill of WORD_PROBLEM_SKILLS) {
+      const q = buildWordProblemQuestion(skill, TABLES[0] ?? 2, {}, mulberry32(0));
+      expect(wordProblemCorrect(q, '', { xp: 10, coins: 5 })).toContain('+10 XP · +5 xu');
+      expect(wordProblemCorrect(q, '', { xp: 5, coins: 2 })).toContain('+5 XP · +2 xu');
+      const zero = wordProblemCorrect(q, '', { xp: 0, coins: 0 });
+      expect(zero).toContain('Lần sau mình cố chọn đúng ngay từ đầu nhé');
+      expect(zero).not.toContain('+0 XP');
+      expect(zero).not.toContain('+0 xu');
+    }
   });
 });
