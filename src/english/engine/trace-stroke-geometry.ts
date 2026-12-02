@@ -140,6 +140,30 @@ export function sampleTraceStroke(
 }
 
 /**
+ * Distance from `p` to the nearest point on the stroke path — how far off
+ * the path the pointer is. The checker uses it for the R260 anti-fill rule:
+ * a scribble spends most of its points far from the thin path, while a real
+ * trace (even a shaky one, within T) stays close to it.
+ */
+export function distanceToTracePath(arc: TraceArc, p: TracePoint): number {
+  if (arc.poly.length === 0) return 0;
+  if (arc.poly.length === 1) return dist(p, arc.poly[0] as TracePoint);
+  let best = Infinity;
+  for (let i = 0; i + 1 < arc.poly.length; i++) {
+    const a = arc.poly[i] as TracePoint;
+    const b = arc.poly[i + 1] as TracePoint;
+    const abx = b.x - a.x;
+    const aby = b.y - a.y;
+    const lenSq = abx * abx + aby * aby;
+    let t = lenSq === 0 ? 0 : ((p.x - a.x) * abx + (p.y - a.y) * aby) / lenSq;
+    t = Math.max(0, Math.min(1, t));
+    const d = Math.hypot(p.x - (a.x + abx * t), p.y - (a.y + aby * t));
+    if (d < best) best = d;
+  }
+  return best;
+}
+
+/**
  * Arc length of the point on the stroke nearest to `p` — how far along the
  * stroke the pointer has travelled. Near a sharp corner or a loop closure
  * the nearest point can sit on either side (the closing point of an 'a'

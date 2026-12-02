@@ -151,6 +151,9 @@ const PERSON_PICTURE_BASES = new Set([
   '🧙',
   '🏃',
   '🚶',
+  // R273: 👷 (worker) is a person too — its picture is a single code point,
+  // not a ZWJ role, so the base list is the only place it can be caught.
+  '👷',
 ]);
 
 /** Whether a bank picture shows a person (an SVG drawing cannot tell — false). */

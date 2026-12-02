@@ -35,6 +35,11 @@ export const WORD_BANK_E_H: readonly EnglishWord[] = [
   { word: 'hand', gloss: 'bàn tay', picture: '✋' },
   { word: 'happy', gloss: 'vui', picture: '😊' },
   { word: 'hat', gloss: 'mũ', picture: '🎩' },
+  // R273: 'hay' is the food for the H letter sentence ("The horse likes
+  // hay") — horses eat hay, not hats. Picture 🌾 is unused by any other
+  // bank word (R241 unique-picture rule); no clip yet, the speaker falls
+  // back to Web Speech until Phase 4 audio regenerates the map.
+  { word: 'hay', gloss: 'cỏ khô', picture: '🌾' },
   { word: 'heart', gloss: 'hình trái tim', picture: SVG_HEART },
   { word: 'hippo', gloss: 'con hà mã', picture: '🦛' },
   { word: 'horse', gloss: 'con ngựa', picture: '🐴' },

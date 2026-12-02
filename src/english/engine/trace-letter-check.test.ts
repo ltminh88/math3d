@@ -1,7 +1,11 @@
 // Trace checker tests (Phase 3A): the pure rules — perfect and shaky traces
-// complete, a wrong start hints 'start', a reversed or over-skipped trace
-// hints 'direction' without advancing, one skipped checkpoint is forgiven,
-// multi-stroke letters need each stroke's own start dot.
+// complete, a wrong start hints 'start', a jump over two checkpoints hints
+// 'direction' without advancing, one skipped checkpoint is forgiven,
+// multi-stroke letters need each stroke's own start dot. Anti-fill (R260,
+// R278, R279): off-path travel and wandering before the dot end the stroke
+// instead of completing the letter by luck; going backwards only hints
+// 'direction' and keeps progress (R279: resetting on a backward reading
+// broke correct traces at the 'B' waist and under hand jitter).
 import { describe, expect, it } from 'vitest';
 import type { TraceGlyph } from '../content/trace-glyphs-lower';
 import { TRACE_GLYPHS_LOWER } from '../content/trace-glyphs-lower';
@@ -30,6 +34,89 @@ const traceAll = (glyph: TraceGlyph, jitter: (p: TracePoint) => TracePoint = (p)
     for (const p of sampleTraceStroke(stroke.d)) results.push(checker.addPoint(jitter(p)));
   }
   return { checker, results };
+};
+
+const ALL_GLYPHS: TraceGlyph[] = [
+  ...Object.values(TRACE_GLYPHS_LOWER),
+  ...Object.values(TRACE_GLYPHS_UPPER),
+] as TraceGlyph[];
+
+// Deterministic RNG for the R279 simulation (seeded per glyph/seed/gap/jitter).
+const mulberry32 = (seed: number) => {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+};
+
+// Simulates one correct trace per glyph per seed: samples ~gap units apart
+// along each stroke, jittered uniformly by ±jitter, fed the way the pad
+// does (beginDrag per stroke, stop feeding a stroke at strokeDone). A glyph
+// fails when any of its strokes never completes. Returns the failing
+// "letter#seed" ids and the total hints over all 260 traces.
+const simulateCorrectTraces = (
+  gap: number,
+  jitter: number,
+  seeds: number,
+): { fails: string[]; hints: number } => {
+  const fails: string[] = [];
+  let hints = 0;
+  for (const glyph of ALL_GLYPHS) {
+    for (let seed = 0; seed < seeds; seed++) {
+      const rng = mulberry32(seed * 1000 + gap * 100 + jitter * 10 + glyph.letter.charCodeAt(0));
+      const checker = createTraceChecker(glyph);
+      let ok = true;
+      for (const stroke of glyph.strokes) {
+        checker.beginDrag();
+        const total = tracePathArc(stroke.d).total;
+        const samples = sampleTraceStroke(stroke.d, Math.max(2, Math.floor(total / gap) + 1));
+        let strokeDone = false;
+        for (const p of samples) {
+          const q: TracePoint = {
+            x: p.x + (jitter === 0 ? 0 : (rng() * 2 - 1) * jitter),
+            y: p.y + (jitter === 0 ? 0 : (rng() * 2 - 1) * jitter),
+          };
+          const r = checker.addPoint(q);
+          if (r.hint !== null) hints++;
+          if (r.strokeDone) {
+            strokeDone = true;
+            break;
+          }
+        }
+        if (!strokeDone) {
+          ok = false;
+          break;
+        }
+      }
+      if (!ok) fails.push(`${glyph.letter}#${seed}`);
+    }
+  }
+  return { fails, hints };
+};
+
+// Main (dcdd8ab) measured in THIS harness by a temp probe (R279
+// calibration): failures / 260 traces and hints / 260 traces per gap and
+// jitter. The PR must be no worse than these on both counts.
+const MAIN_BASELINE: Record<number, Record<number, { fail: number; hints: number }>> = {
+  2: {
+    0: { fail: 0, hints: 5 },
+    3: { fail: 0, hints: 418 },
+    5: { fail: 2, hints: 1215 },
+  },
+  4: {
+    0: { fail: 0, hints: 0 },
+    3: { fail: 1, hints: 52 },
+    5: { fail: 5, hints: 219 },
+  },
+  6: {
+    0: { fail: 0, hints: 0 },
+    3: { fail: 35, hints: 19 },
+    5: { fail: 73, hints: 83 },
+  },
 };
 
 describe('createTraceChecker', () => {
@@ -209,6 +296,182 @@ describe('createTraceChecker', () => {
     for (const letter of ['a', 'g'] as const) {
       const { results } = traceAll(TRACE_GLYPHS_LOWER[letter] as TraceGlyph);
       expect(results.at(-1)).toMatchObject({ allDone: true });
+    }
+  });
+
+  it('ends the stroke after TRACE_OFF_DIST_TOTAL off-path travel (R278 anti-fill)', () => {
+    // A zigzag scribble used to complete letters by luck; off-path travel
+    // now ends the stroke (and hints 'direction'), so the child restarts
+    // it at its dot. The excursion grows ~5 per point and ends the stroke
+    // on the third one (≥ 25 units).
+    const checker = createTraceChecker(lineGlyph);
+    const cps = sampleTraceStroke(lineGlyph.strokes[0]?.d as string);
+    for (const p of cps.slice(0, 3)) checker.addPoint(p);
+    const off: TracePoint[] = [
+      { x: 40, y: 65 },
+      { x: 45, y: 65 },
+      { x: 50, y: 65 },
+    ];
+    expect(checker.addPoint(off[0] as TracePoint)).toMatchObject({ strokeDone: false, hint: null });
+    expect(checker.addPoint(off[1] as TracePoint)).toMatchObject({ strokeDone: false, hint: null });
+    expect(checker.addPoint(off[2] as TracePoint)).toMatchObject({
+      strokeDone: false,
+      hint: 'direction',
+    });
+    // Progress is gone: the next checkpoint now reads as a wrong start.
+    expect(checker.addPoint(cps[3] as TracePoint)).toMatchObject({ hint: 'start' });
+    // Restarting at the dot works, and the stroke still completes.
+    expect(checker.addPoint(cps[0] as TracePoint).hint).toBeNull();
+    let last = checker.addPoint(cps[1] as TracePoint);
+    for (const p of cps.slice(2)) last = checker.addPoint(p);
+    expect(last).toMatchObject({ allDone: true });
+  });
+
+  it('a short off-path wobble does not end the stroke (R278 anti-fill)', () => {
+    // One wobble 15 off the line and back: ~16 units of excursion, under
+    // the 25 budget, so the stroke survives and still completes.
+    const checker = createTraceChecker(lineGlyph);
+    const cps = sampleTraceStroke(lineGlyph.strokes[0]?.d as string);
+    for (const p of cps.slice(0, 3)) checker.addPoint(p);
+    expect(checker.addPoint({ x: 40, y: 65 })).toMatchObject({ hint: null });
+    expect(checker.addPoint(cps[3] as TracePoint).hint).toBeNull();
+    let last = checker.addPoint(cps[4] as TracePoint);
+    for (const p of cps.slice(5)) last = checker.addPoint(p);
+    expect(last).toMatchObject({ allDone: true });
+  });
+
+  it('going back over a passed checkpoint hints direction but keeps progress (R279)', () => {
+    // A zigzag's return sweep used to bank the progress its outward sweep
+    // made — but resetting the stroke on a backward reading broke correct
+    // traces: a shaky hand, and the 'B' waist where the path doubles back,
+    // both read as going backwards. So a backward point only hints
+    // 'direction'; the next checkpoint is still accepted and the stroke
+    // completes without a restart.
+    const checker = createTraceChecker(lineGlyph);
+    const cps = sampleTraceStroke(lineGlyph.strokes[0]?.d as string);
+    for (const p of cps.slice(0, 7)) checker.addPoint(p);
+    expect(checker.addPoint({ x: 33, y: 50 })).toMatchObject({
+      strokeDone: false,
+      hint: 'direction',
+    });
+    // Progress survived: the next checkpoint is accepted, not a wrong start.
+    expect(checker.addPoint(cps[7] as TracePoint).hint).toBeNull();
+    let last = checker.addPoint(cps[8] as TracePoint);
+    for (const p of cps.slice(9)) last = checker.addPoint(p);
+    expect(last).toMatchObject({ allDone: true });
+  });
+
+  it('a stroke does not start after 200 units of off-path wandering, until a new drag begins (R278 anti-fill)', () => {
+    const checker = createTraceChecker(lineGlyph);
+    // Wander the frame off the line for ~256 units, then arrive at the dot:
+    // the dot will not start the stroke.
+    const wander: TracePoint[] = [];
+    for (let x = 8; x <= 92; x += 8) wander.push({ x, y: 80 });
+    for (let x = 92; x >= 8; x -= 8) wander.push({ x, y: 88 });
+    for (let x = 8; x <= 92; x += 8) wander.push({ x, y: 80 });
+    for (const p of wander) checker.addPoint(p);
+    expect(checker.addPoint({ x: 20, y: 50 })).toMatchObject({ hint: 'start' });
+    // A new drag (lift and put down) starts fresh: the dot starts the stroke.
+    checker.beginDrag();
+    expect(checker.addPoint({ x: 20, y: 50 }).hint).toBeNull();
+    const cps = sampleTraceStroke(lineGlyph.strokes[0]?.d as string);
+    let last = checker.addPoint(cps[1] as TracePoint);
+    for (const p of cps.slice(2)) last = checker.addPoint(p);
+    expect(last).toMatchObject({ allDone: true });
+  });
+
+  it('a zigzag scribble across the whole pad completes no glyph (R260 anti-fill)', () => {
+    // Horizontal sweeps, rows 4 apart (~946 points): before the fix this
+    // completed 10/52 glyphs (c, l, s, z, C, I, L, S, T, Z) by hitting
+    // their checkpoints in sweep order.
+    const pts: TracePoint[] = [];
+    let dir = 1;
+    for (let y = 8; y <= 92; y += 4) {
+      const xs: number[] = [];
+      for (let x = 8; x <= 92; x += 2) xs.push(x);
+      if (dir < 0) xs.reverse();
+      for (const x of xs) pts.push({ x, y });
+      dir *= -1;
+    }
+    for (const glyphs of [TRACE_GLYPHS_LOWER, TRACE_GLYPHS_UPPER]) {
+      for (const glyph of Object.values(glyphs) as TraceGlyph[]) {
+        const checker = createTraceChecker(glyph);
+        let last = checker.addPoint(pts[0] as TracePoint);
+        for (const p of pts.slice(1)) {
+          last = checker.addPoint(p);
+          if (last.allDone) break;
+        }
+        expect(last.allDone, glyph.letter).toBe(false);
+      }
+    }
+  });
+
+  it('a fast zigzag (8 and 12 units/event, horizontal and vertical, 1 and 3 drags) completes no glyph (R278 anti-fill)', () => {
+    // A fast scribble's samples are sparse, so counting off-path points
+    // let it through (R278: horizontal 12 u/ev passed c s z S Z, vertical
+    // passed l w M N W). Counting off-path distance and refusing a start
+    // after 200 units of wandering block every variant (R279: a backward
+    // reading only hints now, so the zigzag is stopped by those two rules);
+    // each runs all 52 glyphs and none may complete.
+    const zigzag = (step: number, vertical: boolean): TracePoint[] => {
+      const pts: TracePoint[] = [];
+      let dir = 1;
+      for (let fixed = 8; fixed <= 92; fixed += 4) {
+        const range: number[] = [];
+        for (let v = 8; v <= 92; v += step) range.push(v);
+        if (dir < 0) range.reverse();
+        for (const v of range) pts.push(vertical ? { x: fixed, y: v } : { x: v, y: fixed });
+        dir = -dir;
+      }
+      return pts;
+    };
+    for (const step of [8, 12]) {
+      for (const vertical of [false, true]) {
+        for (const strokes of [1, 3]) {
+          const pts = zigzag(step, vertical);
+          for (const glyphs of [TRACE_GLYPHS_LOWER, TRACE_GLYPHS_UPPER]) {
+            for (const glyph of Object.values(glyphs) as TraceGlyph[]) {
+              const checker = createTraceChecker(glyph);
+              let last = checker.addPoint(pts[0] as TracePoint);
+              for (let s = 0; s < strokes && !last.allDone; s++) {
+                for (const p of pts) {
+                  last = checker.addPoint(p);
+                  if (last.allDone) break;
+                }
+              }
+              expect(
+                last.allDone,
+                `${vertical ? 'V' : 'H'} step=${step} x${strokes} ${glyph.letter}`,
+              ).toBe(false);
+            }
+          }
+        }
+      }
+    }
+  });
+
+  it('a simulated correct trace is no worse than main (R279)', () => {
+    // R279: the R278 reversal reset broke correct traces (reviewer: 186/260
+    // fails at 2 u/ev ±3 vs 0 on main; a perfect 'B' never finished its
+    // second stroke). The fix restores hint-only for a backward reading.
+    // This simulates a correct trace — 52 glyphs x 5 seeds at 2/4/6
+    // units/event with uniform jitter ±0/±3/±5 — and bounds the PR by main
+    // (MAIN_BASELINE above). Perfect strokes (jitter 0) must pass for
+    // EVERY letter, including B (waist), f, i, j. Fast scribble stays
+    // blocked by the zigzag tests above.
+    for (const gap of [2, 4, 6]) {
+      for (const jitter of [0, 3, 5]) {
+        const { fails, hints } = simulateCorrectTraces(gap, jitter, 5);
+        const base = MAIN_BASELINE[gap]?.[jitter] as { fail: number; hints: number };
+        expect(
+          fails.length,
+          `gap ${gap} jit ±${jitter}: failures ${fails.join(',')}`,
+        ).toBeLessThanOrEqual(base.fail);
+        expect(hints, `gap ${gap} jit ±${jitter}: hints`).toBeLessThanOrEqual(base.hints);
+        if (jitter === 0) {
+          expect(fails, `gap ${gap}: a perfect stroke must pass every letter`).toHaveLength(0);
+        }
+      }
     }
   });
 });

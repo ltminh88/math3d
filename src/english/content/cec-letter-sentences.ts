@@ -24,19 +24,30 @@ export const CEC_LETTER_SENTENCES: Readonly<Record<string, readonly string[]>> =
   e: ['The', 'elephant', 'likes', 'eggs'],
   f: ['The', 'fairy', 'likes', 'flowers'],
   g: ['The', 'gorilla', 'likes', 'grapes'],
-  h: ['The', 'horse', 'likes', 'hats'],
+  h: ['The', 'horse', 'likes', 'hay'],
   i: ['The', 'iguana', 'likes', 'insects'],
   j: ['I', 'like', 'jam'],
   k: ['The', 'king', 'likes', 'kites'],
-  l: ['The', 'lion', 'likes', 'lemons'],
+  // R278: a lion does not eat lemons, and a tiger does not eat trees — both
+  // were false food claims. Lambs eat leaves ('leaves' is a bank word, and
+  // 'lamb' joins the bank with it). For 't' there is no bank food a tiger
+  // really eats ('tomatoes' does NOT resolve to 'tomato' — the singular
+  // rule only strips one 's'), so the sentence uses a person instead: a
+  // teacher really does like tennis (both bank words, as with king/kites
+  // and vet/vans).
+  l: ['The', 'lamb', 'likes', 'leaves'],
   m: ['The', 'monkey', 'likes', 'milk'],
   n: ['The', 'ninja', 'likes', 'nuts'],
-  o: ['The', 'octopus', 'likes', 'onions'],
+  // R273: an octopus eats oysters/crabs, not onions — and neither is a bank
+  // word. The ostrich keeps the 'o' alliteration with food it really eats:
+  // ostriches eat fruit, and 'orange' is in the bank ('oranges' resolves
+  // to it by the singular rule).
+  o: ['The', 'ostrich', 'likes', 'oranges'],
   p: ['The', 'panda', 'likes', 'pears'],
   q: ['The', 'queen', 'likes', 'quilts'],
   r: ['The', 'rabbit', 'likes', 'rice'],
   s: ['The', 'snake', 'likes', 'sun'],
-  t: ['The', 'tiger', 'likes', 'trees'],
+  t: ['The', 'teacher', 'likes', 'tennis'],
   u: ['The', 'unicorn', 'likes', 'umbrellas'],
   v: ['The', 'vet', 'likes', 'vans'],
   w: ['The', 'whale', 'likes', 'water'],
