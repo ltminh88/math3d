@@ -199,8 +199,15 @@ export function listenSentenceItem(
   }
   const sentence = (words as readonly string[]).join(' ');
   // R271 nit: the choices show with punctuation — a question ends with '?',
-  // a statement with '.'.
-  const punctuate = (text: string): string => (isQuestionBank ? `${text}?` : `${text}.`);
+  // a statement with '.'. R283: punctuate per sentence, not per bank — the
+  // CEC review bank mixes questions ("How many cats") and statements
+  // ("I am happy"), so a bank-level flag punctuates the questions wrong
+  // ("How many cats."). A question bank still gets '?' throughout: every
+  // question sentence opens with one of these words, and no statement in
+  // any bank does.
+  const QUESTION_OPENERS = new Set(['How', 'What', 'Is', 'Are', 'Do', 'Can']);
+  const punctuate = (text: string): string =>
+    QUESTION_OPENERS.has(text.split(' ')[0] as string) ? `${text}?` : `${text}.`;
   return {
     kind: 'listen-choose-sentence',
     skillId,

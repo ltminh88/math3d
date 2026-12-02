@@ -996,12 +996,44 @@ describe('CEC review sentences (R277)', () => {
           );
           expect(item.kind).toBe('listen-choose-sentence');
           if (item.kind !== 'listen-choose-sentence') continue;
-          const sentence = item.sentence.replace(/\.$/, '');
+          const sentence = item.sentence.replace(/[.?]$/, '');
           expect(reviewBank, `stage ${stage} seed ${seed}`).toContain(sentence);
           expect(item.choices).toContain(item.sentence);
           for (const choice of item.choices) {
             if (choice === item.sentence) continue;
             expect(diffWords(choice, item.sentence)).toBe(1);
+          }
+        }
+      }
+    }
+  });
+
+  it('R283: review listen choices punctuate per sentence — "How many" ends with "?", "I am" ends with "."', () => {
+    for (const stage of CEC_REVIEW_STAGES) {
+      const unit = unitForStage(stage);
+      for (let seed = 0; seed < 5; seed++) {
+        for (const tier of [1, 2, 3] as const) {
+          const item = generateItem(
+            'en-listen-sentence',
+            'listen-choose-sentence',
+            tier,
+            unit,
+            gen(seed * 10 + tier),
+          );
+          expect(item.kind).toBe('listen-choose-sentence');
+          if (item.kind !== 'listen-choose-sentence') continue;
+          // o-clock never draws in listen (no distractor), so every choice
+          // is how-many or i-am; the question mark must hold for the
+          // correct answer and for every distractor alike.
+          for (const choice of item.choices) {
+            if (choice.startsWith('How many')) {
+              expect(choice, `stage ${stage} seed ${seed}`).toMatch(/\?$/);
+            } else {
+              expect(choice.startsWith('I am'), `unexpected review listen choice: ${choice}`).toBe(
+                true,
+              );
+              expect(choice, `stage ${stage} seed ${seed}`).toMatch(/\.$/);
+            }
           }
         }
       }
