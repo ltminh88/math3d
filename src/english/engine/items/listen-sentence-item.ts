@@ -1,9 +1,10 @@
 // listen-choose-sentence generator (expansion Phase 3B, pure): hear a
 // sentence, pick it from 2–3 written ones. The sentence comes from the
-// stage's own bank — a CEC letter sentence ("The cat likes cake") or a Look
-// pattern sentence ("It's a pen", "Is it a pen?") — and each distractor
-// differs from it in exactly one word, so the child must hear the whole
-// sentence, not just one word.
+// stage's own bank — a CEC letter sentence ("The cat likes cake"), a CEC
+// review sentence ("How many cats") at a review stage, or a Look pattern
+// sentence ("It's a pen", "Is it a pen?") — and each distractor differs from
+// it in exactly one word, so the child must hear the whole sentence, not
+// just one word.
 //
 // Two distractor forms, both one word:
 // - 'noun': the last word swaps with another last word from the same bank.
@@ -24,6 +25,7 @@
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import { CEC_LETTER_SENTENCES } from '../../content/cec-letter-sentences';
+import { CEC_REVIEW_SENTENCES } from '../../content/cec-review-sentences';
 import { LOOK_PATTERN_SENTENCES } from '../../content/look/look-patterns';
 import { LOOK_PATTERN_QUESTION_SENTENCES } from '../../content/look/look-patterns-questions';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
@@ -141,6 +143,21 @@ function sentenceBank(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): Sen
       isQuestionBank,
     };
   }
+  // R277: a CEC review stage drills the review bank, not the letter
+  // sentences — a separate bank, all three templates flattened. Mode
+  // 'frame': the templates have different frames, so only same-prefix last
+  // words swap ("How many cats" never becomes "How many happy"). The
+  // o-clock sentences stay in the bank but never draw: their last word is
+  // always "o'clock", so they build no distractor and the generator's
+  // usable filter skips them — they play as order-words instead.
+  if (unit.kind === 'review') {
+    return {
+      fixedWords: null,
+      bank: Object.values(CEC_REVIEW_SENTENCES).flat(),
+      mode: 'frame',
+      isQuestionBank: false,
+    };
+  }
   const letter = SINGLE_LETTER.test(unit.title)
     ? unit.title.toLowerCase()
     : pick(rng, Object.keys(CEC_LETTER_SENTENCES));
@@ -150,6 +167,37 @@ function sentenceBank(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): Sen
     mode: 'free',
     isQuestionBank: false,
   };
+}
+
+/**
+ * R283/R284: punctuate a sentence by its own first word, not by its bank —
+ * the CEC review bank mixes questions ("How many cats") and statements
+ * ("I am happy"), and a bank-level flag punctuated the questions wrong
+ * ("How many cats."). The opener list covers every question sentence in
+ * every bank today (pinned by the table test in item-generators.test.ts)
+ * plus the near-miss openers the reviewer listed (Has/Have/Where/Who/Did/
+ * Will) so a new bank cannot repeat the mistake. Note "Where's" is its own
+ * token: "Where is …" matches 'Where', "Where's …" matches "Where's".
+ */
+const QUESTION_OPENERS = new Set([
+  'How',
+  'What',
+  'Is',
+  'Are',
+  'Do',
+  'Does',
+  'Can',
+  'Has',
+  'Have',
+  'Where',
+  "Where's",
+  'Who',
+  'Did',
+  'Will',
+]);
+
+export function punctuateSentence(text: string): string {
+  return QUESTION_OPENERS.has(text.split(' ')[0] as string) ? `${text}?` : `${text}.`;
 }
 
 export function listenSentenceItem(
@@ -182,13 +230,12 @@ export function listenSentenceItem(
   }
   const sentence = (words as readonly string[]).join(' ');
   // R271 nit: the choices show with punctuation — a question ends with '?',
-  // a statement with '.'.
-  const punctuate = (text: string): string => (isQuestionBank ? `${text}?` : `${text}.`);
+  // a statement with '.' (punctuateSentence, R283/R284).
   return {
     kind: 'listen-choose-sentence',
     skillId,
     source: 'own',
-    sentence: punctuate(sentence),
-    choices: shuffle(rng, [punctuate(sentence), ...distractors.map(punctuate)]),
+    sentence: punctuateSentence(sentence),
+    choices: shuffle(rng, [punctuateSentence(sentence), ...distractors.map(punctuateSentence)]),
   };
 }

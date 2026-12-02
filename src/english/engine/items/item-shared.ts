@@ -2,6 +2,7 @@
 // Phase 4 Look banks): word pools, letter choices, pattern sentences.
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
+import { CEC_REVIEW_SENTENCES } from '../../content/cec-review-sentences';
 import { LOOK_PATTERN_SENTENCES, type LookPatternSentence } from '../../content/look/look-patterns';
 import {
   LOOK_PATTERN_QUESTION_SENTENCES,
@@ -120,6 +121,7 @@ export function choiceWords(
 export function patternWords(
   skillId: EnglishSkillId,
   rng: Rng,
+  opts?: { unit?: EnglishUnit; kind?: 'fill-pattern' | 'order-words' },
 ): { words: string[]; keyWord: string; siblings: string[]; question?: string } {
   // Look patterns (Phase 4): one bank per unit, each sentence carrying its
   // own question prompt; the blank is the sentence's last word. 2B adds a
@@ -150,6 +152,35 @@ export function patternWords(
       ),
     ];
     return { words, keyWord, siblings, question: picked.question };
+  }
+  // R277: at a CEC review stage the pattern skills drill the review bank,
+  // not the 2A patterns — fill-pattern takes how-many / i-am (the blank is
+  // the last word, as always), order-words takes the o-clock sentences (4
+  // words, one tile each). No blank-index support for o-clock (YAGNI).
+  // `en-pattern-what-is` is exempt: the review bank has no what-is
+  // template, and a what-is item must carry its this/that question
+  // (content-schema pins it), so it keeps its 2A bank at every stage.
+  // Look pattern skills never reach this branch: their ids start with
+  // 'en-look-', not 'en-pattern-'.
+  if (
+    opts?.unit?.kind === 'review' &&
+    skillId.startsWith('en-pattern-') &&
+    skillId !== 'en-pattern-what-is'
+  ) {
+    if (opts.kind === 'order-words') {
+      const picked = pick(rng, [...CEC_REVIEW_SENTENCES['o-clock']]);
+      const words = [...(picked as readonly string[])];
+      return { words, keyWord: words[words.length - 1] as string, siblings: [] };
+    }
+    const template = pick(rng, ['how-many', 'i-am'] as const);
+    const sentences = CEC_REVIEW_SENTENCES[template];
+    const picked = pick(rng, [...sentences]);
+    const words = [...(picked as readonly string[])];
+    const keyWord = words[words.length - 1] as string;
+    const siblings = [
+      ...new Set(sentences.map((s) => s[s.length - 1] as string).filter((w) => w !== keyWord)),
+    ];
+    return { words, keyWord, siblings };
   }
   const pattern = skillId.slice('en-pattern-'.length);
   const sentences = ENGLISH_PATTERN_SENTENCES[pattern as keyof typeof ENGLISH_PATTERN_SENTENCES];

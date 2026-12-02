@@ -1,12 +1,14 @@
 // Which stages teach the three 3B kinds (3B owns the entries): CEC letter
-// units → `en-initial-sound-match`, `en-listen-sentence`; Look W/P stages →
-// `en-look-listen-sentence`, R stages → `en-look-read-answer`, review stages
-// → `en-look-initial-sound-match`. The run merges this map into its pool
-// (english-run.ts, R238 (A)); the planner treats an unmapped skill as
-// unplannable. Look review stages carry both `en-look-trace` (3A) and
-// `en-look-initial-sound-match` here; the Starter stages (9–10) are not
-// mapped — stage 9 has no pattern bank of its own, and stage 10's bank
-// belongs to `en-look-starter-pattern`.
+// units → `en-initial-sound-match`, `en-listen-sentence`; CEC review stages
+// → `en-listen-sentence` (R277: the review bank, not the letter sentences —
+// stage 8 already lists the skill in its unit, so it is not repeated here);
+// Look W/P stages → `en-look-listen-sentence`, R stages →
+// `en-look-read-answer`, Look review stages → `en-look-initial-sound-match`.
+// The run merges this map into its pool (english-run.ts, R238 (A)); the
+// planner treats an unmapped skill as unplannable. Look review stages carry
+// both `en-look-trace` (3A) and `en-look-initial-sound-match` here; the
+// Starter stages (9–10) are not mapped — stage 9 has no pattern bank of its
+// own, and stage 10's bank belongs to `en-look-starter-pattern`.
 import type { EnglishBookId, EnglishSkillId } from '../english-types';
 
 const NEW_KIND_STAGE_SKILLS: Readonly<Record<string, readonly EnglishSkillId[]>> = Object.freeze({
@@ -38,6 +40,18 @@ const NEW_KIND_STAGE_SKILLS: Readonly<Record<string, readonly EnglishSkillId[]>>
   'cec:43': ['en-initial-sound-match', 'en-listen-sentence'],
   'cec:46': ['en-initial-sound-match', 'en-listen-sentence'],
   'cec:47': ['en-initial-sound-match', 'en-listen-sentence'],
+  // CEC block-review stages (R277): listen-choose-sentence drills the
+  // review bank here, not the letter sentences. Stage 8 is not listed: its
+  // unit already carries every skill, so repeating the skill would double
+  // its weight in the planner pool.
+  'cec:15': ['en-listen-sentence'],
+  'cec:21': ['en-listen-sentence'],
+  'cec:27': ['en-listen-sentence'],
+  'cec:33': ['en-listen-sentence'],
+  'cec:39': ['en-listen-sentence'],
+  'cec:45': ['en-listen-sentence'],
+  'cec:48': ['en-listen-sentence'],
+  'cec:49': ['en-listen-sentence'],
   // Look W ("Từ mới") and P ("Câu hỏi") stages: one listen-sentence skill.
   'look:11': ['en-look-listen-sentence'],
   'look:12': ['en-look-listen-sentence'],
