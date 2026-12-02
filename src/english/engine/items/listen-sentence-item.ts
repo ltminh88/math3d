@@ -169,6 +169,37 @@ function sentenceBank(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): Sen
   };
 }
 
+/**
+ * R283/R284: punctuate a sentence by its own first word, not by its bank —
+ * the CEC review bank mixes questions ("How many cats") and statements
+ * ("I am happy"), and a bank-level flag punctuated the questions wrong
+ * ("How many cats."). The opener list covers every question sentence in
+ * every bank today (pinned by the table test in item-generators.test.ts)
+ * plus the near-miss openers the reviewer listed (Has/Have/Where/Who/Did/
+ * Will) so a new bank cannot repeat the mistake. Note "Where's" is its own
+ * token: "Where is …" matches 'Where', "Where's …" matches "Where's".
+ */
+const QUESTION_OPENERS = new Set([
+  'How',
+  'What',
+  'Is',
+  'Are',
+  'Do',
+  'Does',
+  'Can',
+  'Has',
+  'Have',
+  'Where',
+  "Where's",
+  'Who',
+  'Did',
+  'Will',
+]);
+
+export function punctuateSentence(text: string): string {
+  return QUESTION_OPENERS.has(text.split(' ')[0] as string) ? `${text}?` : `${text}.`;
+}
+
 export function listenSentenceItem(
   skillId: EnglishSkillId,
   tier: SkillTier,
@@ -199,20 +230,12 @@ export function listenSentenceItem(
   }
   const sentence = (words as readonly string[]).join(' ');
   // R271 nit: the choices show with punctuation — a question ends with '?',
-  // a statement with '.'. R283: punctuate per sentence, not per bank — the
-  // CEC review bank mixes questions ("How many cats") and statements
-  // ("I am happy"), so a bank-level flag punctuates the questions wrong
-  // ("How many cats."). A question bank still gets '?' throughout: every
-  // question sentence opens with one of these words, and no statement in
-  // any bank does.
-  const QUESTION_OPENERS = new Set(['How', 'What', 'Is', 'Are', 'Do', 'Can']);
-  const punctuate = (text: string): string =>
-    QUESTION_OPENERS.has(text.split(' ')[0] as string) ? `${text}?` : `${text}.`;
+  // a statement with '.' (punctuateSentence, R283/R284).
   return {
     kind: 'listen-choose-sentence',
     skillId,
     source: 'own',
-    sentence: punctuate(sentence),
-    choices: shuffle(rng, [punctuate(sentence), ...distractors.map(punctuate)]),
+    sentence: punctuateSentence(sentence),
+    choices: shuffle(rng, [punctuateSentence(sentence), ...distractors.map(punctuateSentence)]),
   };
 }

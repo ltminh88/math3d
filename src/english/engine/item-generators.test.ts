@@ -3,6 +3,7 @@ import { mulberry32 } from '../../learning/seeded-rng';
 import { CEC_LETTER_SENTENCES } from '../content/cec-letter-sentences';
 import { CEC_REVIEW_SENTENCES } from '../content/cec-review-sentences';
 import { LOOK_PATTERN_SENTENCES } from '../content/look/look-patterns';
+import { LOOK_PATTERN_QUESTION_SENTENCES } from '../content/look/look-patterns-questions';
 import { LOOK_READING_TEXTS } from '../content/look/look-reading-texts';
 import { LOOK_SKILL_WORDS, lookUnitForStage } from '../content/look/look-units';
 import { newKindStageSkills } from '../content/new-kind-stage-skills';
@@ -20,6 +21,7 @@ import {
   isHumanWord,
   soundOfLetter,
 } from './items/initial-sound-item';
+import { punctuateSentence } from './items/listen-sentence-item';
 import { noIsValid, yesNoQuestion } from './items/read-answer-item';
 
 const gen = (seed: number) => mulberry32(seed);
@@ -1075,6 +1077,40 @@ describe('CEC review sentences (R277)', () => {
         if (item.kind !== 'order-words') continue;
         expect(clockBank, `stage ${stage} seed ${seed}`).toContain(item.words.join(' '));
         expect(item.words).toHaveLength(4);
+      }
+    }
+  });
+});
+
+describe('listen punctuation (R283/R284)', () => {
+  // Table test, no random sampling: every sentence in every bank the listen
+  // generator can draw from, punctuated by the real function and checked
+  // against the bank it came from. A question opener the function does not
+  // know fails here first (R284: 'Does' and "Where's").
+  it('every bank sentence ends with the right mark', () => {
+    const check = (text: string, expected: '?' | '.', where: string) => {
+      expect(punctuateSentence(text), where).toBe(`${text}${expected}`);
+    };
+    for (const words of Object.values(CEC_LETTER_SENTENCES)) {
+      check(words.join(' '), '.', `CEC letter: ${words.join(' ')}`);
+    }
+    for (const words of CEC_REVIEW_SENTENCES['how-many']) {
+      check(words.join(' '), '?', `CEC review how-many: ${words.join(' ')}`);
+    }
+    for (const words of CEC_REVIEW_SENTENCES['o-clock']) {
+      check(words.join(' '), '.', `CEC review o-clock: ${words.join(' ')}`);
+    }
+    for (const words of CEC_REVIEW_SENTENCES['i-am']) {
+      check(words.join(' '), '.', `CEC review i-am: ${words.join(' ')}`);
+    }
+    for (const sentences of Object.values(LOOK_PATTERN_SENTENCES)) {
+      for (const sentence of sentences) {
+        check(sentence.words.join(' '), '.', `Look pattern: ${sentence.words.join(' ')}`);
+      }
+    }
+    for (const sentences of Object.values(LOOK_PATTERN_QUESTION_SENTENCES)) {
+      for (const sentence of sentences) {
+        check(sentence.words.join(' '), '?', `Look question: ${sentence.words.join(' ')}`);
       }
     }
   });
