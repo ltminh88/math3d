@@ -11,6 +11,7 @@ import { generateItem } from '../../english/engine/item-generators';
 import type { ItemPlanner, PlannedRound } from '../../english/engine/item-planner';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english/english-types';
 import { skillKey } from '../../learning/fact-key';
+import { traceTier } from '../../learning/scoring';
 import type { QuestionOutcome } from '../../learning/session-recorder';
 import { skillTierOf } from '../../learning/skill-tiers';
 import type { LevelLearning } from '../../levels/shared/level-types';
@@ -177,13 +178,17 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   }
 
   const result = budget.result();
-  // R289: the tier reads `missCount`, kept apart from `wrongAnswers` — the
-  // box and the error bank see only real picks (no phantom attempts, no
-  // box drop for a demo-assisted letter). A demo-assisted trace pays
-  // nothing: a hint on trace always plays a demo, so a demo with fewer
-  // than 2 misses still counts as 2.
-  let missCount = result.misses + traceMisses;
-  if (item.kind === 'trace-letter' && result.usedHint && missCount < 2) missCount = 2;
+  // R289/R290: the tier reads `missCount`, kept apart from `wrongAnswers` —
+  // the box and the error bank see only real picks (no phantom attempts, no
+  // box drop for a demo-assisted letter). The shared traceTier (scoring.ts)
+  // is also used by the English daily item.
+  const { missCount, firstTry } = traceTier({
+    budgetMisses: result.misses,
+    traceMisses,
+    isTrace: item.kind === 'trace-letter',
+    usedHint: result.usedHint,
+    firstTry: result.firstTry,
+  });
   const outcome: QuestionOutcome = {
     factKey: skillKey(planned.skillId),
     ms: Math.round(performance.now() - startedAt),
@@ -191,7 +196,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     // The budget never misses for trace, so firstTry must also require no
     // failed drag — a letter finished after failed drags is not a clean
     // first try (no Leitner box up, no full reward).
-    firstTry: result.firstTry && missCount === 0,
+    firstTry,
     usedHint: result.usedHint,
     wrongAnswers,
     missCount,

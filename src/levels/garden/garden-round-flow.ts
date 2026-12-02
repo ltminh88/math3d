@@ -134,6 +134,10 @@ export class GardenRoundFlow {
       usedHint: result.usedHint,
       wrongAnswers: [...this.wrongAnswers],
       bugs: [...this.questionBugs],
+      // R290: the tier needs the true miss count — a bug pick never lands
+      // in wrongAnswers, so without this two wrong picks then a right
+      // answer would pay half instead of nothing.
+      missCount: result.misses,
       // Anti-repeat Phase 9 (R170): the item as shown — the recorder stores
       // its fingerprint into the skill's `seen` (Phase 2), so the next run
       // draws fresh. Same as ReasoningRoundFlow in Phase 3.

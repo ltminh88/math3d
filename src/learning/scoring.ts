@@ -54,6 +54,47 @@ export function questionReward(
   return tieredReward(wrongCount, r.usedHint, full);
 }
 
+export interface TraceTierInput {
+  /** Misses the budget recorded (picks/numbers). */
+  budgetMisses: number;
+  /** Failed trace drags the pad reported (they never reach the budget). */
+  traceMisses: number;
+  /** This round is a trace-letter item. */
+  isTrace: boolean;
+  /** A hint was used (on trace, a hint always plays a demo). */
+  usedHint: boolean;
+  /** The budget's firstTry: no miss and no demo assist. */
+  firstTry: boolean;
+}
+
+/**
+ * R289/R290: the handwriting tier, shared by the English island round and
+ * the English daily item (both used to compute it inline). A failed drag
+ * counts like a wrong answer (1 = half, 2+ = nothing); a demo-assisted
+ * trace pays nothing even with fewer than 2 misses, so a demo tops the
+ * count up to 2. firstTry also requires zero misses — a failed drag or a
+ * demo means the letter does not advance its Leitner box (reviewer R290:
+ * not learned yet, so not up; no box drop, no phantom attempts).
+ */
+export function traceTier(input: TraceTierInput): { missCount: number; firstTry: boolean } {
+  let missCount = input.budgetMisses + input.traceMisses;
+  if (input.isTrace && input.usedHint && missCount < 2) missCount = 2;
+  return { missCount, firstTry: input.firstTry && missCount === 0 };
+}
+
+/**
+ * R289/R290: the reward pop for a solved daily skill item — the coins
+ * actually paid, or null at the zero tier (no pop). The same
+ * questionReward the practice run pays from, so the pop and the wallet
+ * agree.
+ */
+export function dailyRewardPopText(
+  outcome: QuestionResult & { wrongAnswers?: readonly unknown[]; missCount?: number },
+): string | null {
+  const reward = questionReward(outcome, { xp: 0, coins: COINS_PER_CORRECT });
+  return reward.coins > 0 ? `+${reward.coins} xu` : null;
+}
+
 export interface SessionTally {
   total: number;
   firstTryClean: number;

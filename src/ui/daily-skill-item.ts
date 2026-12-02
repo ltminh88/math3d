@@ -3,7 +3,7 @@
 // as the child knows them. A solved item pays +5 coins, no XP; a revealed one pays nothing.
 
 import { skillKey } from '../learning/fact-key';
-import { COINS_PER_CORRECT, questionReward } from '../learning/scoring';
+import { dailyRewardPopText } from '../learning/scoring';
 import type { Rng } from '../learning/seeded-rng';
 import type { QuestionOutcome } from '../learning/session-recorder';
 import { skillTierOf } from '../learning/skill-tiers';
@@ -110,15 +110,16 @@ export function mountSkillItem(
     nextButton.hidden = false;
     nextButton.textContent = isLast ? td('seeResult') : td('next');
     if (solved) {
-      // R289: the pop shows the coins actually paid — 2 on a second try,
-      // nothing at the zero tier (the same questionReward the practice run
-      // pays from, so the pop and the wallet agree). It must be appended
-      // AFTER the label above: setting textContent wipes every child.
-      const reward = questionReward(outcome, { xp: 0, coins: COINS_PER_CORRECT });
-      if (reward.coins > 0) {
+      // R289/R290: the pop shows the coins actually paid — 2 on a second
+      // try, nothing at the zero tier. dailyRewardPopText (scoring.ts) is
+      // the same questionReward the practice run pays from, so the pop and
+      // the wallet agree. It must be appended AFTER the label above:
+      // setting textContent wipes every child.
+      const popText = dailyRewardPopText(outcome);
+      if (popText !== null) {
         const pop = document.createElement('b');
         pop.className = 'reward-pop';
-        pop.textContent = `+${reward.coins} xu`;
+        pop.textContent = popText;
         nextButton.append(pop);
         pop.addEventListener('animationend', () => pop.remove());
       }

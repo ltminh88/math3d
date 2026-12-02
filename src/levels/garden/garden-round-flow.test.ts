@@ -3,6 +3,7 @@ import { bugsFor } from '../../arithmetic/add-sub-bug-catalogue';
 import { bugChoice } from '../../arithmetic/add-sub-format-generators';
 import { matchAddSub } from '../../arithmetic/add-sub-match-generator';
 import type { FactStat } from '../../learning/learning-types';
+import { questionReward } from '../../learning/scoring';
 import { mulberry32 } from '../../learning/seeded-rng';
 import { createSessionRecorder, type QuestionOutcome } from '../../learning/session-recorder';
 import { itemFingerprint } from '../../practice/item-fingerprint';
@@ -374,5 +375,48 @@ describe('garden round flow passes bugs to the outcome (Phase 3A)', () => {
     const right = step.options.find((o) => o.correct)?.id as string;
     const done = flow.submit(right);
     expect(done.outcome?.bugs ?? []).toEqual([]);
+  });
+});
+
+describe('garden round flow reward tier (R290)', () => {
+  it('two wrong bug picks then a right answer pays nothing (missCount 2)', () => {
+    // Find a tier-3 bug-choice item with a bug-tagged wrong option.
+    let item: PracticeItem | undefined;
+    let wrongId = '';
+    for (let seed = 0; seed < 50 && !item; seed++) {
+      const candidate = bugChoice(mulberry32(seed), 3) as PracticeItem;
+      const step = candidate.steps[0];
+      if (step?.kind !== 'choice') continue;
+      const tagged = step.options.find(
+        (o) => o.misconception && o.misconception !== 'near-miss' && !o.correct,
+      );
+      if (!tagged) continue;
+      item = candidate;
+      wrongId = tagged.id;
+    }
+    expect(item).toBeDefined();
+    const flow = new GardenRoundFlow(
+      [
+        {
+          kind: 'addsub',
+          skillId: 'add-sub-bug-choice',
+          factKey: 'sk:add-sub-bug-choice',
+          item: item as PracticeItem,
+        },
+      ],
+      () => 0,
+    );
+    const step = flow.steps[0] as ReasoningStep & { kind: 'choice' };
+    expect(flow.submit(wrongId).verdict).toBe('wrong');
+    expect(flow.submit(wrongId).verdict).toBe('wrong');
+    const right = step.options.find((o) => o.correct)?.id as string;
+    const done = flow.submit(right);
+    expect(done.outcome).toBeDefined();
+    // The picks never land in wrongAnswers (R79 bug bank), so the tier
+    // must read missCount — without it the fallback counts 1 wrong and
+    // pays half (5 XP + 2 coins) instead of nothing.
+    expect(done.outcome).toMatchObject({ correct: true, firstTry: false, missCount: 2 });
+    expect(done.outcome?.wrongAnswers).toEqual([]);
+    if (done.outcome) expect(questionReward(done.outcome)).toEqual({ xp: 0, coins: 0 });
   });
 });

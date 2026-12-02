@@ -14,7 +14,7 @@ import { generateItem } from '../../english/engine/item-generators';
 import { kindsForSkill } from '../../english/engine/item-planner';
 import type { EnglishItemKind, EnglishSkillId } from '../../english/english-types';
 import { skillKey } from '../../learning/fact-key';
-import { COINS_PER_CORRECT, questionReward } from '../../learning/scoring';
+import { COINS_PER_CORRECT, questionReward, traceTier } from '../../learning/scoring';
 import type { Rng } from '../../learning/seeded-rng';
 import type { QuestionOutcome } from '../../learning/session-recorder';
 import { skillTierOf } from '../../learning/skill-tiers';
@@ -106,15 +106,21 @@ export function mountEnglishDailyItem(opts: {
     if (recorded) return;
     recorded = true;
     const result = budget.result();
-    // R289: the tier reads missCount — budget misses plus the pad's failed
-    // drags (a demo-assisted trace pays nothing, like on the island).
-    let missCount = result.misses + traceMisses;
-    if (item.kind === 'trace-letter' && result.usedHint && missCount < 2) missCount = 2;
+    // R289/R290: the tier reads missCount — the shared traceTier (scoring.ts)
+    // is also used by the English island round (a demo-assisted trace pays
+    // nothing, like on the island).
+    const { missCount, firstTry } = traceTier({
+      budgetMisses: result.misses,
+      traceMisses,
+      isTrace: item.kind === 'trace-letter',
+      usedHint: result.usedHint,
+      firstTry: result.firstTry,
+    });
     const outcome: QuestionOutcome = {
       factKey: skillKey(skillId),
       ms: Math.round(performance.now() - startedAt),
       correct,
-      firstTry: result.firstTry && missCount === 0,
+      firstTry,
       usedHint: result.usedHint,
       wrongAnswers,
       missCount,
