@@ -56,6 +56,27 @@ describe('session recorder', () => {
     expect(delta.eCoins).toBe(5);
   });
 
+  it('English coins follow the same tiers: 5 / 2 / 0 by wrongs (R285/R286)', () => {
+    const r = make();
+    r.recordQuestion({ ...clean('sk:en-cat'), coinKind: 'E' });
+    r.recordQuestion({
+      ...clean('sk:en-dog'),
+      coinKind: 'E',
+      firstTry: false,
+      wrongAnswers: [0],
+    });
+    r.recordQuestion({
+      ...clean('sk:en-bird'),
+      coinKind: 'E',
+      firstTry: false,
+      wrongAnswers: [0, 1],
+    });
+    const { delta } = r.finish();
+    expect(delta.eCoins).toBe(7);
+    expect(delta.coins).toBe(0);
+    expect(delta.xp).toBe(15);
+  });
+
   it('a session-level coinKind pays the whole run in E (English island host)', () => {
     let t = 1000;
     const r = createSessionRecorder({

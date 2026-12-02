@@ -143,7 +143,13 @@ describe('checkAnswer for the four expansion kinds', () => {
   };
 
   it('trace-letter: finishing is correct; expectedOf names the letter', () => {
-    expect(checkAnswer(trace, { kind: 'trace-letter' })).toEqual({
+    expect(checkAnswer(trace, { kind: 'trace-letter', misses: 0 })).toEqual({
+      correct: true,
+      wrongPickIndex: null,
+    });
+    // R285/R286: failed drags do not change the answer — the round turns
+    // them into the reward tier; the letter is still finished correctly.
+    expect(checkAnswer(trace, { kind: 'trace-letter', misses: 2 })).toEqual({
       correct: true,
       wrongPickIndex: null,
     });

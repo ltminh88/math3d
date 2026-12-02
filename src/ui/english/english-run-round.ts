@@ -74,6 +74,11 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   const budget = new StepMissBudget();
   const startedAt = performance.now();
   const wrongAnswers: number[] = [];
+  /** R285/R286: a failed trace drag has no picked answer, so it is recorded
+   * as this marker in wrongAnswers — only its COUNT matters for the tier.
+   * The outcome also carries bare wrongAttempts so the marker never
+   * reaches the errs list (which feeds the distractor error bank). */
+  const TRACE_MISS = -1;
   shell.roundEl.textContent = tei('roundOf', { n: ctx.round + 1, total: ctx.total });
   ctx.setLive({
     round: ctx.round + 1,
@@ -92,6 +97,10 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   let widget: EnglishWidget | null = null;
   const hooks: EnglishWidgetHooks = {
     onAttempt: (attempt: EnglishAttempt) => {
+      // R285/R286: the pad reports its total failed drags at finish — each
+      // one counts as a wrong attempt for the tier (1 = half, 2+ = none).
+      if (attempt.kind === 'trace-letter')
+        for (let i = 0; i < attempt.misses; i++) wrongAnswers.push(TRACE_MISS);
       const checked = checkAnswer(item, attempt);
       if (checked.correct) return { correct: true, reveal: false };
       if (checked.wrongPickIndex !== null) wrongAnswers.push(checked.wrongPickIndex);
@@ -170,13 +179,27 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   }
 
   const result = budget.result();
+  // R285/R286: a demo-assisted trace pays nothing — on trace a hint always
+  // plays a demo, so count it as the second wrong when the misses alone
+  // would still pay (0–1 misses). The box does not advance either: the
+  // correct step is not clean when usedHint is set.
+  const wrongs =
+    item.kind === 'trace-letter' && result.usedHint && wrongAnswers.length < 2
+      ? [...wrongAnswers, ...Array.from({ length: 2 - wrongAnswers.length }, () => TRACE_MISS)]
+      : wrongAnswers;
   const outcome: QuestionOutcome = {
     factKey: skillKey(planned.skillId),
     ms: Math.round(performance.now() - startedAt),
     correct: result.correct,
-    firstTry: result.firstTry,
+    // R285/R286: the budget never misses for trace, so firstTry must also
+    // require no failed drag — a letter finished after failed drags is not
+    // a clean first try (no Leitner box up, no full reward).
+    firstTry: result.firstTry && wrongs.length === 0,
     usedHint: result.usedHint,
-    wrongAnswers,
+    wrongAnswers: wrongs,
+    // R285/R286: trace misses have no picked answer — bare wrong attempts
+    // keep the TRACE_MISS markers out of the errs list.
+    ...(item.kind === 'trace-letter' ? { wrongAttempts: wrongs.map(() => ({})) } : {}),
   };
   learning.record(outcome);
   widget.destroy();
