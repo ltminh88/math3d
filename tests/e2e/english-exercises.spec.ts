@@ -38,7 +38,12 @@ async function startIsland(page: Page): Promise<void> {
 async function answerRight(page: Page, tap: boolean): Promise<void> {
   const expected = await islandAnswer(page);
   if (!expected) throw new Error('no current answer');
-  if (expected.kind === 'listen-pick-picture' || expected.kind === 'letter-pick') {
+  if (
+    expected.kind === 'listen-pick-picture' ||
+    expected.kind === 'letter-pick' ||
+    expected.kind === 'listen-choose-sentence' ||
+    expected.kind === 'read-and-answer'
+  ) {
     await tapOrClick(page.locator('.english-choice-grid .english-choice').nth(expected.index), tap);
   } else if (expected.kind === 'fill-pattern') {
     await tapOrClick(page.locator('.english-choice-grid .english-choice').nth(expected.index), tap);
@@ -60,7 +65,7 @@ async function answerRight(page: Page, tap: boolean): Promise<void> {
       );
     }
   } else {
-    if (expected.kind !== 'order-words')
+    if (expected.kind !== 'order-words' && expected.kind !== 'same-initial-sound')
       throw new Error(`answer helper: unexpected kind ${expected.kind}`);
     for (const word of expected.words) {
       await tapOrClick(page.getByRole('button', { name: word, exact: true }), tap);
@@ -77,7 +82,9 @@ async function answerWrongOnce(page: Page, tap: boolean): Promise<void> {
   if (
     expected.kind === 'listen-pick-picture' ||
     expected.kind === 'letter-pick' ||
-    expected.kind === 'fill-pattern'
+    expected.kind === 'fill-pattern' ||
+    expected.kind === 'listen-choose-sentence' ||
+    expected.kind === 'read-and-answer'
   ) {
     const count = await page.locator('.english-choice-grid .english-choice').count();
     const wrong = (expected.index + 1) % count;
@@ -99,6 +106,18 @@ async function answerWrongOnce(page: Page, tap: boolean): Promise<void> {
         .getByRole('button', { name: second.word, exact: true }),
       tap,
     );
+  } else if (expected.kind === 'same-initial-sound') {
+    // The answer is a set, so order does not matter — a wrong attempt taps
+    // one non-answer word and checks, then untaps it before the right set.
+    const answers = new Set(expected.words);
+    const names = await page
+      .locator('.english-choice-grid .english-choice')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('aria-label') ?? ''));
+    const wrongWord = names.find((n) => n && !answers.has(n));
+    if (!wrongWord) throw new Error('same-initial-sound needs a non-answer word');
+    await tapOrClick(page.getByRole('button', { name: wrongWord, exact: true }), tap);
+    await tapOrClick(page.locator('.english-check'), tap);
+    await tapOrClick(page.getByRole('button', { name: wrongWord, exact: true }), tap);
   } else {
     if (expected.kind !== 'order-words')
       throw new Error(`answer helper: unexpected kind ${expected.kind}`);

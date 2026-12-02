@@ -216,7 +216,9 @@ export interface ReadAndAnswerItem {
 /**
  * Tap every picture whose word starts with `sound` (3B owns the generator +
  * widget). `choices` is 6 pictures; `answers` is the 1–3 words among them
- * that start with the sound.
+ * that start with the sound. `hearOnly` is the harder form (tier 2–3): the
+ * letter stays hidden and the child only hears it — the listenOnly
+ * precedent (tier 3 listen-pick-picture). Absent means the letter shows.
  */
 export interface SameInitialSoundItem {
   readonly kind: 'same-initial-sound';
@@ -225,6 +227,7 @@ export interface SameInitialSoundItem {
   readonly sound: string;
   readonly choices: readonly EnglishPictureChoice[];
   readonly answers: readonly string[];
+  readonly hearOnly?: boolean;
 }
 
 /** One word in the bank: English word, Vietnamese gloss, emoji/SVG picture or none. */

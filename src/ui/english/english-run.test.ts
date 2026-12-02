@@ -5,16 +5,22 @@
 // the unit's words emptied; a real content error is still logged.
 import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
 import { WORD_BANK_E_H } from '../../english/content/word-bank-e-h';
+import { generateItem } from '../../english/engine/item-generators';
+import { kindsForSkill } from '../../english/engine/item-planner';
+import { isHumanWord } from '../../english/engine/items/initial-sound-item';
 import { ENGLISH_BOOKS, type EnglishBook } from '../../english/english-books';
-import type { EnglishSkillId, EnglishUnit } from '../../english/english-types';
+import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english/english-types';
 import type { FactStat } from '../../learning/learning-types';
+import { mulberry32 } from '../../learning/seeded-rng';
 import { FakeElement, stubDom } from '../../levels/shared/level-controller-test-harness';
 import type { LevelLearning } from '../../levels/shared/level-types';
 import {
   type EnglishRunResult,
+  earlierSkillIds,
   getEnglishRunLive,
   stageMapSkills,
   startEnglishRun,
+  unitForSkill,
 } from './english-run';
 
 function fakeLearning(
@@ -204,16 +210,96 @@ describe('startEnglishRun per-stage rounds (1A)', () => {
 });
 
 describe('stageMapSkills (3A, R238 (A))', () => {
-  it('a single-letter stage has trace in its pool (CEC 10)', () => {
-    expect(stageMapSkills(ENGLISH_BOOKS.cec, 10)).toEqual(['en-trace-lower', 'en-trace-upper']);
+  it('a single-letter stage has trace + the two 3B kinds in its pool (CEC 10)', () => {
+    // 3B filled the new-kind stage map, so the two CEC kinds join the pool.
+    expect(stageMapSkills(ENGLISH_BOOKS.cec, 10)).toEqual([
+      'en-trace-lower',
+      'en-trace-upper',
+      'en-initial-sound-match',
+      'en-listen-sentence',
+    ]);
   });
 
-  it('a Look review stage has trace in its pool (Look 17)', () => {
-    expect(stageMapSkills(ENGLISH_BOOKS.look, 17)).toEqual(['en-look-trace']);
+  it('a Look review stage has trace + the 3B kind in its pool (Look 17)', () => {
+    // 3B filled the new-kind stage map, so the initial-sound kind joins.
+    expect(stageMapSkills(ENGLISH_BOOKS.look, 17)).toEqual([
+      'en-look-trace',
+      'en-look-initial-sound-match',
+    ]);
   });
 
   it('a recog stage and a CEC review stage have no trace in the pool', () => {
     expect(stageMapSkills(ENGLISH_BOOKS.cec, 9)).toEqual([]);
     expect(stageMapSkills(ENGLISH_BOOKS.cec, 15)).toEqual([]);
+  });
+});
+
+describe('review rounds never throw (R271)', () => {
+  // ~20k generations: a heavy sweep, so it gets its own timeout (the 5 s
+  // default flakes under parallel load on a slow machine, not a real bug).
+  it('every stage × every skill in the review pool generates, 3 seeds × 3 tiers', {
+    timeout: 30_000,
+  }, () => {
+    // R272: a long (non-short) vowel never answers a same-initial-sound
+    // round, and no grid shows more than one human figure — the review path
+    // (and daily, which draws the same way) must hold the same rules.
+    const longVowel = new Set([
+      'arm',
+      'aunt',
+      'artist',
+      'unicorn',
+      'eye',
+      'xylophone',
+      'eat',
+      'ear',
+      'eight',
+      'ice',
+      'island',
+      'owl',
+      'ocean',
+    ]);
+    for (const book of [ENGLISH_BOOKS.cec, ENGLISH_BOOKS.look]) {
+      const lastStage = book.id === 'cec' ? 49 : 52;
+      for (let stage = 9; stage <= lastStage; stage++) {
+        const unit = book.unitForStage(stage);
+        if (unit.kind === 'review') continue;
+        for (const skillId of earlierSkillIds(book, stage)) {
+          const reviewUnit = unitForSkill(book, stage, skillId);
+          for (const kind of kindsForSkill(skillId)) {
+            for (let seed = 0; seed < 3; seed++) {
+              for (const tier of [1, 2, 3] as const) {
+                let item: EnglishItem | undefined;
+                expect(() => {
+                  item = generateItem(
+                    skillId,
+                    kind,
+                    tier,
+                    reviewUnit,
+                    mulberry32(seed * 100 + stage),
+                  );
+                }, `${book.id} stage ${stage} skill ${skillId} kind ${kind} tier ${tier} seed ${seed}`).not.toThrow();
+                if (item?.kind !== 'same-initial-sound') continue;
+                for (const word of item.answers) {
+                  expect(longVowel.has(word.toLowerCase())).toBe(false);
+                }
+                const humans = item.choices.filter((c) => isHumanWord(c.word));
+                expect(humans.length).toBeLessThanOrEqual(1);
+              }
+            }
+          }
+        }
+      }
+    }
+  });
+
+  it('a stage-map skill reviews from its mapped stage, not the current unit (R271)', () => {
+    // CEC 14 is a recog stage ("E–H nhận biết"); the initial-sound skill it
+    // reviews belongs to stage 10 ('A'), whose title is the target letter.
+    expect(unitForSkill(ENGLISH_BOOKS.cec, 14, 'en-initial-sound-match').stage).toBe(10);
+    expect(unitForSkill(ENGLISH_BOOKS.cec, 44, 'en-initial-sound-match').stage).toBe(10);
+    // Look 49 reviews the initial-sound skill from stage 17, the first block
+    // review that maps it — not from the small U12 unit.
+    expect(unitForSkill(ENGLISH_BOOKS.look, 49, 'en-look-initial-sound-match').stage).toBe(17);
+    expect(unitForSkill(ENGLISH_BOOKS.look, 51, 'en-look-initial-sound-match').stage).toBe(17);
   });
 });

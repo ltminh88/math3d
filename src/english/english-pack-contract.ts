@@ -113,6 +113,7 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
     case 'same-initial-sound': {
       if (!isNonEmptyString(v.sound) || v.sound.length !== 1 || !/[a-zA-Z]/.test(v.sound))
         return false;
+      if (v.hearOnly !== undefined && typeof v.hearOnly !== 'boolean') return false;
       if (!Array.isArray(v.choices) || v.choices.length !== 6) return false;
       if (!v.choices.every(isPictureChoice)) return false;
       const words = v.choices.map((c) => (isRecord(c) ? c.word : undefined));

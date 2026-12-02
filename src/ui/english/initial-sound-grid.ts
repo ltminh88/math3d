@@ -1,18 +1,132 @@
-// Initial-sound grid — owned by expansion Phase 3B (same beginning sound).
-// This stub keeps the mount dispatch complete so the kind, the skill ids and
-// the answer check exist as contracts; the planner never yields the kind
-// until 3B fills the stage map (see `content/new-kind-stage-skills.ts`).
+// Initial-sound grid (expansion Phase 3B): 6 pictures, tap every one whose
+// word starts with the target sound. Two forms: the letter shows (tier 1)
+// or stays hidden and the child only hears it (tier 2–3, `hearOnly`) —
+// the run's "🔊 Nghe" button speaks the letter. Taps toggle a local
+// selection; the Check button opens after the first pick and submits the
+// set as one attempt (the word-tile-order precedent: a wrong set marks the
+// picked pictures 'wrong' and stays enabled, so the child can fix it).
+
 import type { SameInitialSoundItem } from '../../english/english-types';
-import type {
-  EnglishWidget,
-  EnglishWidgetHooks,
-  EnglishWidgetOptions,
+import { createUiButton } from '../kit/ui-button';
+import { tei } from './english-strings';
+import {
+  type EnglishWidget,
+  type EnglishWidgetHooks,
+  type EnglishWidgetOptions,
+  pictureChoiceButton,
+  renderGloss,
+  widgetRoot,
 } from './english-widget-layout';
+import './initial-sound-grid.css';
 
 export function mountInitialSoundGrid(
-  _item: SameInitialSoundItem,
-  _hooks: EnglishWidgetHooks,
-  _options: EnglishWidgetOptions,
+  item: SameInitialSoundItem,
+  hooks: EnglishWidgetHooks,
+  options: EnglishWidgetOptions,
 ): EnglishWidget {
-  throw new Error('initial-sound grid is owned by expansion Phase 3B — not written yet');
+  const doc = options.doc ?? document;
+  const { root, body, gloss } = widgetRoot(item, tei('cueInitialSound'), doc, options);
+  if (item.hearOnly !== true) {
+    const letter = doc.createElement('p');
+    letter.className = 'english-sound-letter';
+    letter.lang = 'en';
+    letter.textContent = item.sound;
+    body.appendChild(letter);
+  }
+  const grid = doc.createElement('div');
+  grid.className = 'english-choice-grid english-initial-sound-grid';
+  grid.setAttribute('role', 'group');
+  body.appendChild(grid);
+  const answerWords = new Set(item.answers);
+  const selected = new Set<string>();
+  let done = false;
+  const buttons = item.choices.map((choice, index) => {
+    const button = pictureChoiceButton(
+      choice.picture,
+      choice.word,
+      index,
+      () => {
+        if (done || button.disabled) return;
+        if (selected.has(choice.word)) {
+          selected.delete(choice.word);
+          button.classList.remove('selected', 'wrong');
+        } else {
+          selected.add(choice.word);
+          button.classList.add('selected');
+          button.classList.remove('wrong');
+        }
+        refreshCheck();
+      },
+      doc,
+    );
+    grid.appendChild(button);
+    return button;
+  });
+  const check = createUiButton(
+    {
+      label: tei('check'),
+      onClick: () => {
+        if (done || selected.size === 0) return;
+        const verdict = hooks.onAttempt({ kind: 'same-initial-sound', words: [...selected] });
+        if (verdict.correct) {
+          done = true;
+          for (const [index, button] of buttons.entries()) {
+            button.disabled = true;
+            const choice = item.choices[index];
+            if (choice && answerWords.has(choice.word)) {
+              button.classList.add('correct');
+            }
+          }
+          check.disabled = true;
+          hooks.onSolved();
+        } else if (!verdict.reveal) {
+          for (const button of buttons) {
+            if (button.classList.contains('selected')) button.classList.add('wrong');
+          }
+        }
+      },
+    },
+    doc,
+  );
+  check.classList.add('english-check');
+  check.disabled = true;
+  body.appendChild(check);
+  const refreshCheck = () => {
+    check.disabled = done || selected.size === 0;
+  };
+  return {
+    element: root,
+    revealAnswer() {
+      done = true;
+      for (const [index, button] of buttons.entries()) {
+        button.disabled = true;
+        const choice = item.choices[index];
+        if (choice && answerWords.has(choice.word)) {
+          button.classList.add('correct');
+        }
+      }
+      check.disabled = true;
+    },
+    helpOnce() {
+      if (done) return;
+      const wrong = buttons.filter((b, i) => {
+        const choice = item.choices[i];
+        return choice !== undefined && !answerWords.has(choice.word) && !b.disabled;
+      });
+      if (wrong.length === 0) return;
+      const pick = wrong[Math.floor(Math.random() * wrong.length)] as HTMLButtonElement;
+      pick.disabled = true;
+      pick.classList.add('eliminated');
+      const index = buttons.indexOf(pick);
+      const choice = item.choices[index];
+      if (choice) selected.delete(choice.word);
+      refreshCheck();
+    },
+    showGloss() {
+      renderGloss(gloss, options, doc);
+    },
+    destroy() {
+      root.remove();
+    },
+  };
 }

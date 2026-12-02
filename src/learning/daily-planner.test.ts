@@ -291,29 +291,42 @@ describe('English in daily practice (Phase 6)', () => {
     ]);
   });
 
-  it('R204: an English skill no run can play never appears, even with attempts', () => {
+  it('R204: a playable English skill appears in the daily deck (3B skills are scheduled now)', () => {
     const stats = statsOf({
       'sk:en-initial-sound-match': stat(1, [2026, 10, 20]),
       'sk:en-look-read-answer': stat(1, [2026, 10, 20]),
       'mul:3x4': stat(1, [2026, 10, 20]),
     });
+    // 3B filled the stage map, so both skills are playable: the deck holds
+    // all three due items (it was ['mul:3x4'] while the skills had no stage map).
     expect(
       planDailySet({ stats, today: TODAY, seed: 7, islandUnlocked: true, lookUnlocked: true }),
-    ).toEqual(['mul:3x4']);
+    ).toEqual(['sk:en-look-read-answer', 'mul:3x4', 'sk:en-initial-sound-match']);
   });
 
-  it('R204: unplayable English stats cannot change the deck (filtered before the shuffle)', () => {
+  it('R204: playable English stats change the deck (included before the shuffle)', () => {
     const stats = statsOf({
       'sk:en-initial-sound-match': stat(1, [2026, 10, 20]),
       'sk:en-look-read-answer': stat(1, [2026, 10, 20]),
       ...mathDue,
     });
     const mathOnly = statsOf({ ...mathDue });
+    // 3B filled the stage map, so both skills are playable: their stats join
+    // the shuffle, and the deck differs from the math-only deck at every seed
+    // (an English skill makes the cut at seeds 7 and 11).
+    let sawEnglish = false;
     for (const seed of [7, 11, 23]) {
-      expect(
-        planDailySet({ stats, today: TODAY, seed, islandUnlocked: true, lookUnlocked: true }),
-      ).toEqual(planDailySet({ stats: mathOnly, today: TODAY, seed }));
+      const set = planDailySet({
+        stats,
+        today: TODAY,
+        seed,
+        islandUnlocked: true,
+        lookUnlocked: true,
+      });
+      expect(set).not.toEqual(planDailySet({ stats: mathOnly, today: TODAY, seed }));
+      if (set.some((k) => k.startsWith('sk:en-'))) sawEnglish = true;
     }
+    expect(sawEnglish).toBe(true);
   });
 
   it('locked island: the deck equals the math-only deck (R114)', () => {

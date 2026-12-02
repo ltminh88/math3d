@@ -17,7 +17,7 @@
 
 /** Letter (a–z) → its own alliterative sentence, as word tiles in order. */
 export const CEC_LETTER_SENTENCES: Readonly<Record<string, readonly string[]>> = {
-  a: ['The', 'alligator', 'likes', 'apples'],
+  a: ['The', 'ant', 'likes', 'apples'],
   b: ['The', 'bear', 'likes', 'bananas'],
   c: ['The', 'cat', 'likes', 'cake'],
   d: ['The', 'dog', 'likes', 'drums'],
@@ -32,7 +32,7 @@ export const CEC_LETTER_SENTENCES: Readonly<Record<string, readonly string[]>> =
   m: ['The', 'monkey', 'likes', 'milk'],
   n: ['The', 'ninja', 'likes', 'nuts'],
   o: ['The', 'octopus', 'likes', 'onions'],
-  p: ['The', 'panda', 'likes', 'pizza'],
+  p: ['The', 'panda', 'likes', 'pears'],
   q: ['The', 'queen', 'likes', 'quilts'],
   r: ['The', 'rabbit', 'likes', 'rice'],
   s: ['The', 'snake', 'likes', 'sun'],

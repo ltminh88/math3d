@@ -11,7 +11,7 @@
 // The answers agree with bank 1 wherever both speak: U3 keeps the same
 // he/she mapping (he → teacher/farmer/driver, she → doctor/cook/singer),
 // U10 keeps like/don't-like (yes to apples/milk/bread/juice, no to
-// fish/eggs), U8 keeps can/can't (no to pig/fly and chicken/swim), U11
+// fish/eggs), U8 keeps can/can't (no to pig/fly and duck/climb), U11
 // keeps no sharks — its other blanks (turtles, sandcastles, buckets,
 // coconuts, starfish) are items bank 1 never negates, so they answer yes.
 import type { LookPatternSentence } from './look-patterns';
@@ -99,7 +99,7 @@ export const LOOK_PATTERN_QUESTION_SENTENCES: Readonly<
     { words: ['Can', 'a', 'horse', 'run'], question: 'Yes, it can.' },
     { words: ['Can', 'a', 'pig', 'fly'], question: "No, it can't." },
     { words: ['Can', 'a', 'sheep', 'jump'], question: 'Yes, it can.' },
-    { words: ['Can', 'a', 'chicken', 'swim'], question: "No, it can't." },
+    { words: ['Can', 'a', 'duck', 'climb'], question: "No, it can't." },
     { words: ['Can', 'a', 'goat', 'climb'], question: 'Yes, it can.' },
   ],
   // U9: Are these your ___? — Yes, they are.

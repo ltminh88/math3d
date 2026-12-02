@@ -6,14 +6,26 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { lookUnitForStage } from '../../src/english/content/look/look-units';
+import { newKindStageSkills } from '../../src/english/content/new-kind-stage-skills';
+import { unitForStage } from '../../src/english/content/units';
+import { generateItem } from '../../src/english/engine/item-generators';
+import { kindsForSkill } from '../../src/english/engine/item-planner';
+import type {
+  EnglishBookId,
+  EnglishItemKind,
+  EnglishSkillId,
+  EnglishUnit,
+} from '../../src/english/english-types';
 import { ALL_LESSONS } from '../../src/learning/kntt-lesson-index';
+import { pick } from '../../src/learning/seeded-rng';
 import { SKILL_CATALOG } from '../../src/learning/skill-catalog';
 import { CITY_REASONING_SKILLS } from '../../src/levels/city/city-stage-plan';
 import { FIELD_REASONING_SKILLS } from '../../src/levels/field/field-stage-plan';
 import { FOREST_REASONING_SKILLS } from '../../src/levels/forest/forest-stage-plan';
 import { GARDEN_ADD_SUB_SKILLS } from '../../src/levels/garden/garden-add-sub-slots';
 import { TOWER_REASONING_SKILLS } from '../../src/levels/tower/tower-stage-plan';
-import { countSkill, drawSkillItem, type PoolCount } from './pool-counting';
+import { countSignatures, countSkill, drawSkillItem, type PoolCount } from './pool-counting';
 import {
   countShapes,
   REPEAT_SEED,
@@ -320,6 +332,72 @@ describe('repeat meter guard', () => {
     expect(pct(16, true)).toBeCloseTo(0.3, 3);
     expect(pct(52, true)).toBeCloseTo(0.2, 3);
     expect(pct(68, true)).toBeCloseTo(0.05, 3);
+  });
+});
+
+/**
+ * 3B repeat rows (expansion Phase 3B): Table A is built from the
+ * non-English catalog and itemForSkill has no English branch, so the three
+ * 3B kinds get their own measured rows here instead of a literal Table A
+ * row. Each row draws a (skill, unit) pair from the live stage map, so the
+ * pool follows the map, and the signature is the child-visible content
+ * (choices sorted — the shuffle order is not content). Tier 2 is the full
+ * form (3 choices where the kind has them). Measured 2026-12-01 with the
+ * report params (2000 draws): listen 1484, read 93, initial-sound 2000.
+ * R271 cut the read ceiling to 55 (the No-rule: only the 4 exclusive
+ * questions — 2 colour, 1 place, 1 count — still produce a "No", so the
+ * false-No forms are gone by design; 12 texts x 2 questions give 24 Wh
+ * forms + 31 yes-no forms). The read threshold below keeps a margin under
+ * that new ceiling; the other thresholds keep a margin under the 2026-12-01
+ * numbers.
+ */
+describe('3B repeat rows', () => {
+  function pairsFor(
+    kind: EnglishItemKind,
+  ): readonly { skillId: EnglishSkillId; unit: EnglishUnit }[] {
+    const out: { skillId: EnglishSkillId; unit: EnglishUnit }[] = [];
+    for (const book of ['cec', 'look'] as const satisfies readonly EnglishBookId[]) {
+      for (let stage = 1; stage <= 52; stage++) {
+        for (const skillId of newKindStageSkills(book, stage)) {
+          if (!kindsForSkill(skillId).includes(kind)) continue;
+          out.push({
+            skillId,
+            unit: book === 'cec' ? unitForStage(stage) : lookUnitForStage(stage),
+          });
+        }
+      }
+    }
+    return out;
+  }
+
+  function signature(item: ReturnType<typeof generateItem>): string {
+    switch (item.kind) {
+      case 'listen-choose-sentence':
+        return `${item.sentence}|${[...item.choices].sort().join(',')}`;
+      case 'read-and-answer':
+        return `${item.text.join(' / ')}|${item.question}|${[...item.choices].sort().join(',')}`;
+      case 'same-initial-sound':
+        return `${item.sound}|${item.choices
+          .map((c) => c.word)
+          .sort()
+          .join(',')}`;
+      default:
+        throw new Error(`3B repeat row: unexpected kind ${item.kind}`);
+    }
+  }
+
+  it.each([
+    ['listen-choose-sentence', 1000],
+    ['read-and-answer', 50],
+    ['same-initial-sound', 1500],
+  ] as const)('%s clears its distinct-items bar', (kind, minDistinct) => {
+    const pairs = pairsFor(kind);
+    expect(pairs.length).toBeGreaterThan(0);
+    const count = countSignatures((rng) => {
+      const pair = pick(rng, pairs);
+      return signature(generateItem(pair.skillId, kind, 2, pair.unit, rng));
+    }, POOL_OPTS);
+    expect(count.distinct).toBeGreaterThanOrEqual(minDistinct);
   });
 });
 

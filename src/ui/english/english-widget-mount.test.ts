@@ -157,4 +157,26 @@ describe('glossesFor (R256)', () => {
     };
     expect(glossesFor(item)).toEqual([{ word: 'dog', vi: 'con chó' }]);
   });
+
+  it('a punctuated sentence still glosses its last word (R271 punctuation)', () => {
+    // R271 punctuates listen-choose sentences, so the sentence's last word
+    // carries '.' or '?'; the gloss lookup must strip it, or a sentence
+    // whose only bank word is last (Look 11 "It's a pencil.") shows no gloss.
+    const item: EnglishItem = {
+      kind: 'listen-choose-sentence',
+      skillId: 'en-look-listen-sentence',
+      source: 'own',
+      sentence: "It's a pencil.",
+      choices: ["It's a pencil.", "It's a ruler.", "It's a bag."],
+    };
+    expect(glossesFor(item)).toEqual([{ word: 'pencil', vi: 'bút chì' }]);
+    const question: EnglishItem = {
+      kind: 'listen-choose-sentence',
+      skillId: 'en-listen-sentence',
+      source: 'own',
+      sentence: 'Is it a pen?',
+      choices: ['Is it a pen?', 'Is it a book?', 'Is it a bag?'],
+    };
+    expect(glossesFor(question)).toEqual([{ word: 'pen', vi: 'bút mực' }]);
+  });
 });

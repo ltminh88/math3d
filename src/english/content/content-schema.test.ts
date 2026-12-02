@@ -20,15 +20,11 @@ import { ENGLISH_WORD_BANK } from './word-bank';
 
 const byName = new Map(ENGLISH_WORD_BANK.map((w) => [w.word, w]));
 
-// The four expansion new-kind skills have no generator body yet (3A/3B own
-// them) and their stage maps are empty, so no run yields them — exempt them
-// from the generate/pool assertions until their phases land.
-const NEW_KIND_SKILLS: readonly EnglishSkillId[] = [
-  'en-trace-lower',
-  'en-trace-upper',
-  'en-initial-sound-match',
-  'en-listen-sentence',
-];
+// The 3B skills left this list when their generators landed (3B): at stage
+// 8, which lists every skill id, their pools are the whole CEC bank (whose
+// pictures are distinct) and they generate ≥ 4 distinct items. The trace
+// skills stay listed as 3A left them.
+const NEW_KIND_SKILLS: readonly EnglishSkillId[] = ['en-trace-lower', 'en-trace-upper'];
 
 describe('word bank', () => {
   it('has unique lowercase names, each with a picture', () => {
