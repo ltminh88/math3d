@@ -1,6 +1,8 @@
 // English island Phase 3A: the trace-letter pad — a synthetic pointer drag
 // completes a letter, tapping the numbered dots completes it too, and the
-// page does not scroll during a drag. Desktop only (Rule 15).
+// page does not scroll during a drag. Local runs: desktop only (Rule 15);
+// CI runs all four projects — the fast-drag and multi-stroke tests (R260)
+// matter most on tablet-portrait/landscape, where the child really drags.
 import { type Page, test } from '@playwright/test';
 import type { TraceGlyph } from '../../src/english/content/trace-glyphs-lower';
 import { TRACE_GLYPHS_LOWER } from '../../src/english/content/trace-glyphs-lower';
@@ -137,17 +139,24 @@ const glyphFor = (letter: string): TraceGlyph => {
 };
 
 /** Drags along one stroke's sampled points, densified so every fed point lands near the next checkpoint. */
-async function dragStroke(page: Page, d: string): Promise<void> {
+async function dragStroke(page: Page, d: string, fast = false): Promise<void> {
   // The pad can sit below the fold on a short viewport — bring it into view
   // before reading its box (the pad itself also scrolls into view on mount).
   await page.locator('.trace-pad').scrollIntoViewIfNeeded();
   const box = await page.locator('.trace-pad__svg').boundingBox();
   if (!box) throw new Error('no trace svg box');
   const pts = sampleTraceStroke(d);
+  // A fast drag feeds only the raw checkpoints (~10 units apart, R246 (2)):
+  // the checker's interpolation only subdivides gaps ≤ 8, so these points
+  // are judged as they come — the pad must still complete the stroke.
   const dense: { x: number; y: number }[] = [];
   for (let i = 0; i < pts.length - 1; i++) {
     const a = pts[i] as { x: number; y: number };
     const b = pts[i + 1] as { x: number; y: number };
+    if (fast) {
+      dense.push(a);
+      continue;
+    }
     for (let s = 0; s < 4; s++) {
       dense.push({ x: a.x + ((b.x - a.x) * s) / 4, y: a.y + ((b.y - a.y) * s) / 4 });
     }
@@ -168,11 +177,11 @@ async function dragStroke(page: Page, d: string): Promise<void> {
 }
 
 /** Traces the whole letter on the pad with synthetic pointer drags. */
-async function traceLetter(page: Page, letter: string): Promise<void> {
+async function traceLetter(page: Page, letter: string, fast = false): Promise<void> {
   const glyph = glyphFor(letter);
   expect(glyph.strokes.length).toBeGreaterThanOrEqual(1);
   for (let i = 0; i < glyph.strokes.length; i++) {
-    await dragStroke(page, glyph.strokes[i]?.d as string);
+    await dragStroke(page, glyph.strokes[i]?.d as string, fast);
     if (i + 1 < glyph.strokes.length) {
       // The next dot becomes current once the stroke completes.
       await expect(page.locator(`[data-trace-dot="${i + 1}"]`)).toBeEnabled();
@@ -242,6 +251,34 @@ test('a pointer drag traces the multi-stroke letter k at stage 24', async ({ pag
   page.on('pageerror', (e) => errors.push(String(e)));
   const letter = await findTraceRound(page, tap, 24);
   expect(letter.toLowerCase()).toBe('k');
+  expect(glyphFor(letter).strokes.length).toBeGreaterThanOrEqual(2);
+  await traceLetter(page, letter);
+  expect(errors).toEqual([]);
+});
+
+test('a fast drag (sparse pointer samples) traces the multi-stroke letter k at stage 24', async ({
+  page,
+}, testInfo) => {
+  // R260: on a tablet a child drags fast — the pad gets ~10 points per
+  // stroke, not a dense stream. The stroke must still complete (R246 (2)).
+  const tap = !!testInfo.project.use.hasTouch;
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  const letter = await findTraceRound(page, tap, 24);
+  expect(letter.toLowerCase()).toBe('k');
+  expect(glyphFor(letter).strokes.length).toBeGreaterThanOrEqual(2);
+  await traceLetter(page, letter, true);
+  expect(errors).toEqual([]);
+});
+
+test('a pointer drag traces the multi-stroke letter f at stage 17', async ({ page }, testInfo) => {
+  // R260: f is the second multi-stroke letter (stem + crossbar) — the
+  // second stroke must start at its own dot, like k.
+  const tap = !!testInfo.project.use.hasTouch;
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  const letter = await findTraceRound(page, tap, 17);
+  expect(letter.toLowerCase()).toBe('f');
   expect(glyphFor(letter).strokes.length).toBeGreaterThanOrEqual(2);
   await traceLetter(page, letter);
   expect(errors).toEqual([]);
