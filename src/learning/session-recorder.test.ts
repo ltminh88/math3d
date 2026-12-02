@@ -77,6 +77,23 @@ describe('session recorder', () => {
     expect(delta.xp).toBe(15);
   });
 
+  it('tiers by missCount even when wrongAnswers is empty (R289)', () => {
+    const r = make();
+    // A choice/match/order wrong never lands in wrongAnswers — the tier
+    // still counts it: 1 miss pays half, 2 pay nothing.
+    r.recordQuestion({ ...clean('sk:choice-a'), firstTry: false, missCount: 1 });
+    r.recordQuestion({ ...clean('sk:choice-b'), firstTry: false, missCount: 2 });
+    r.recordQuestion({ ...clean('sk:choice-c'), missCount: 0 });
+    const { delta } = r.finish();
+    expect(delta.xp).toBe(15);
+    expect(delta.coins).toBe(7);
+    // The box still sees no wrong attempts for these outcomes (R79/R90):
+    // each fact keeps its box, none drops.
+    expect(delta.facts['sk:choice-a']).toMatchObject({ a: 1, c: 1, box: 1 });
+    expect(delta.facts['sk:choice-b']).toMatchObject({ a: 1, c: 1, box: 1 });
+    expect(delta.facts['sk:choice-c']).toMatchObject({ a: 1, c: 1, box: 2 });
+  });
+
   it('a session-level coinKind pays the whole run in E (English island host)', () => {
     let t = 1000;
     const r = createSessionRecorder({

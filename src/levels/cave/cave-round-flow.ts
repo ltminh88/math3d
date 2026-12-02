@@ -101,6 +101,8 @@ export class CaveRoundFlow {
       firstTry: result.firstTry,
       usedHint: result.usedHint,
       wrongAnswers: [...this.wrongAnswers],
+      // R289: the tier reads every wrong answer — `wrongAnswers` only holds numbers.
+      missCount: result.misses,
     };
   }
 }

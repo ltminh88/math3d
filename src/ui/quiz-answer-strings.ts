@@ -5,9 +5,9 @@ import { defineStrings } from '../i18n/i18n';
  * by the golden corpus (legacy-translator.golden.test.ts). */
 export const tq = defineStrings('quiz', {
   vi: {
-    noRewardPraise: 'Đúng rồi! Lần sau mình cố chọn đúng ngay từ đầu nhé',
+    noRewardPraise: 'Lần sau mình thử đúng ngay từ lần đầu nhé!',
   },
   en: {
-    noRewardPraise: "That's right! Next time, let's try to get it right the first time.",
+    noRewardPraise: "Next time, let's try to get it right the first time!",
   },
 });

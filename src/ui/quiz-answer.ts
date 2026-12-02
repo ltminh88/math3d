@@ -6,7 +6,7 @@ import { Vector3 } from 'three';
 import { BRIDGE_SEGMENTS } from '../config/world-constants';
 import { levelForXp } from '../game/xp-levels';
 import { translateLongText, translateText } from '../i18n/legacy-translator';
-import { tieredReward } from '../learning/scoring';
+import { questionReward } from '../learning/scoring';
 import { hintText } from '../quiz/hint-text';
 import type { Question } from '../quiz/question-types';
 import {
@@ -125,12 +125,22 @@ export function answerQuestion(value: number, button: HTMLButtonElement): void {
   gameState.progress.combo = correct ? gameState.progress.combo + 1 : 0;
   gameState.questionStartedAt = performance.now();
   if (correct) {
-    // R285/R286: one tiered reward for the wallet (optimistic), the pop, the
-    // feedback and the committed batch — they must agree. The bridge's frozen
-    // full pays 10 XP first-try whether or not a hint was used (R286 tier
-    // table), so usedHint is false here; a wrong pick always climbs the hint
-    // ladder, so the half tier never halves a hinted amount twice.
-    const reward = tieredReward(gameState.wrongAnswers.length, false, CORRECT_ANSWER_REWARD);
+    // R285/R286 + R289: one tiered reward for the wallet (optimistic), the
+    // pop, the feedback and the committed batch — they must agree. The
+    // bridge's frozen full pays 10 XP first-try whether or not a hint was
+    // used (R286 tier table), so usedHint is false here; a wrong pick
+    // always climbs the hint ladder, so the half tier never halves a
+    // hinted amount twice.
+    const reward = questionReward(
+      {
+        correct: true,
+        firstTry: gameState.wrongAnswers.length === 0,
+        usedHint: false,
+        wrongAnswers: gameState.wrongAnswers,
+        missCount: gameState.wrongAnswers.length,
+      },
+      CORRECT_ANSWER_REWARD,
+    );
     onCorrect(question, button, reward);
     recordQuizQuestion(questionOutcome(question, true), reward);
   } else {
@@ -148,6 +158,9 @@ function questionOutcome(question: Question, correct: boolean) {
     firstTry: gameState.wrongAnswers.length === 0,
     usedHint: gameState.hintLevel > 0,
     wrongAnswers: [...gameState.wrongAnswers],
+    // R289: every wrong here is a pushed number, so the miss count is the
+    // wrong-answers count.
+    missCount: gameState.wrongAnswers.length,
     seenFingerprint: tableQuestionFingerprint(question),
   };
 }

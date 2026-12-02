@@ -8,9 +8,9 @@ describe('StepMissBudget', () => {
     budget.nextStep();
     expect(budget.hint.wrongAttempts).toBe(0);
     expect([budget.miss(), budget.miss(), budget.miss()]).toEqual([false, false, true]);
-    expect(budget.result()).toEqual({ correct: false, firstTry: false, usedHint: true });
+    expect(budget.result()).toEqual({ correct: false, firstTry: false, usedHint: true, misses: 5 });
     budget.reset();
-    expect(budget.result()).toEqual({ correct: true, firstTry: true, usedHint: false });
+    expect(budget.result()).toEqual({ correct: true, firstTry: true, usedHint: false, misses: 0 });
   });
 
   it('remembers misses and hints of earlier steps for the round', () => {
@@ -19,7 +19,7 @@ describe('StepMissBudget', () => {
     budget.miss();
     budget.nextStep();
     expect(budget.hint.rung).toBe(0);
-    expect(budget.result()).toEqual({ correct: true, firstTry: false, usedHint: true });
+    expect(budget.result()).toEqual({ correct: true, firstTry: false, usedHint: true, misses: 1 });
   });
 
   it('keeps the taught rung across steps when asked (also after a shown step), capped', () => {
@@ -37,10 +37,25 @@ describe('StepMissBudget', () => {
   it('a demo-assisted finish is correct but not first try, and counts as a hint', () => {
     const budget = new StepMissBudget();
     budget.noteAssisted();
-    expect(budget.result()).toEqual({ correct: true, firstTry: false, usedHint: true });
+    expect(budget.result()).toEqual({
+      correct: true,
+      firstTry: false,
+      usedHint: true,
+      misses: 0,
+    });
     budget.nextStep();
-    expect(budget.result()).toEqual({ correct: true, firstTry: false, usedHint: true });
+    expect(budget.result()).toEqual({
+      correct: true,
+      firstTry: false,
+      usedHint: true,
+      misses: 0,
+    });
     budget.reset();
-    expect(budget.result()).toEqual({ correct: true, firstTry: true, usedHint: false });
+    expect(budget.result()).toEqual({
+      correct: true,
+      firstTry: true,
+      usedHint: false,
+      misses: 0,
+    });
   });
 });

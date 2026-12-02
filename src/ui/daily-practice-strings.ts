@@ -20,7 +20,7 @@ export const td = defineStrings('daily', {
     seeResult: 'Xem kết quả',
     correctMul: '✓ Chính xác! {solved}. +{coins} xu',
     correctDiv: '✓ Chính xác! {solved}. +{coins} xu',
-    correctNoReward: '✓ Chính xác! {solved}. Đúng rồi! Lần sau mình cố chọn đúng ngay từ đầu nhé',
+    correctNoReward: '✓ Chính xác! {solved}. Lần sau mình thử đúng ngay từ lần đầu nhé!',
     firstTryLine: 'Đúng ngay lần đầu: {n}/{total}.',
     wrong: '↻ Chưa đúng rồi. Mình cùng đếm lại nhé!',
     questTodo: 'Hôm nay: chưa luyện',
@@ -43,8 +43,7 @@ export const td = defineStrings('daily', {
     seeResult: 'See results',
     correctMul: '✓ Correct! {solved}. +{coins} coins',
     correctDiv: '✓ Correct! {solved}. +{coins} coins',
-    correctNoReward:
-      "✓ Correct! {solved}. That's right! Next time, let's try to get it right the first time.",
+    correctNoReward: "✓ Correct! {solved}. Next time, let's try to get it right the first time!",
     firstTryLine: 'Right the first time: {n}/{total}.',
     wrong: '↻ Not quite. Let’s count it together!',
     questTodo: 'Today: not practiced yet',

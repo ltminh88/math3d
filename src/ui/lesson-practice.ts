@@ -79,8 +79,7 @@ export function startLessonRun(lessonN: number): void {
     seed,
     kind: 'lesson',
     titleFor: (index, total) => tl('runTitle', { n: lessonN, title, i: index + 1, total }),
-    onFinish: (_correctCount, _correctECoins, earned) =>
-      finishLessonRun(store, lessonN, starsBefore, earned),
+    onFinish: (earned) => finishLessonRun(store, lessonN, starsBefore, earned),
     testHook: {
       install: installLessonTestHook,
       remove: () => {

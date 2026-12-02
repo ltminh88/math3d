@@ -23,7 +23,8 @@ export interface QuestionResult {
  * 1 wrong → half the XP (floored) and REWARD_SECOND_TRY_COINS,
  * ≥2 wrong → nothing. The bridge passes usedHint false: its frozen reward
  * pays 10 XP first-try whether or not a hint was used (R286 tier table
- * lists the bridge full as +10 XP with no hint qualifier).
+ * lists the bridge full as +10 XP with no hint qualifier). A revealed or
+ * otherwise incorrect answer pays nothing, whatever its wrong count.
  */
 export function tieredReward(
   wrongCount: number,
@@ -36,13 +37,21 @@ export function tieredReward(
   return { xp: fullXp, coins: full.coins };
 }
 
-export function questionReward(r: QuestionResult & { wrongAnswers?: readonly unknown[] }): {
+export function questionReward(
+  r: QuestionResult & { wrongAnswers?: readonly unknown[]; missCount?: number },
+  full: { xp: number; coins: number } = { xp: XP_FIRST_TRY, coins: COINS_PER_CORRECT },
+): {
   xp: number;
   coins: number;
 } {
   if (!r.correct) return { xp: 0, coins: 0 };
-  const wrongCount = r.wrongAnswers?.length ?? r.wrongCount ?? (r.firstTry ? 0 : 1);
-  return tieredReward(wrongCount, r.usedHint, { xp: XP_FIRST_TRY, coins: COINS_PER_CORRECT });
+  // R289: the tier reads the true miss count — every wrong answer, whatever
+  // its type — never `wrongAnswers` alone (choice/match/order wrongs never
+  // land there). `missCount` wins when present; otherwise fall back to the
+  // number of wrong answers, the hint-ladder count, or firstTry.
+  const wrongCount =
+    r.missCount ?? Math.max(r.wrongAnswers?.length ?? 0, r.wrongCount ?? 0, r.firstTry ? 0 : 1);
+  return tieredReward(wrongCount, r.usedHint, full);
 }
 
 export interface SessionTally {

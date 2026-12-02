@@ -34,7 +34,7 @@ describe('wordProblemCorrect', () => {
       expect(wordProblemCorrect(q, '', { xp: 10, coins: 5 })).toContain('+10 XP · +5 xu');
       expect(wordProblemCorrect(q, '', { xp: 5, coins: 2 })).toContain('+5 XP · +2 xu');
       const zero = wordProblemCorrect(q, '', { xp: 0, coins: 0 });
-      expect(zero).toContain('Lần sau mình cố chọn đúng ngay từ đầu nhé');
+      expect(zero).toContain('Lần sau mình thử đúng ngay từ lần đầu nhé!');
       expect(zero).not.toContain('+0 XP');
       expect(zero).not.toContain('+0 xu');
     }

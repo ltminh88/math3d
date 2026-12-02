@@ -7,7 +7,7 @@
 
 import type { EnglishSkillId } from '../english/english-types';
 import { type FactKey, isSkillKey, parseKey } from '../learning/fact-key';
-import { COINS_PER_CORRECT, tieredReward } from '../learning/scoring';
+import { COINS_PER_CORRECT, questionReward } from '../learning/scoring';
 import { mulberry32, type Rng } from '../learning/seeded-rng';
 import type { QuestionOutcome } from '../learning/session-recorder';
 import { skillTierOf } from '../learning/skill-tiers';
@@ -32,11 +32,8 @@ export interface PracticeRunState {
   plan: ReasoningRoundPlan | null;
   readonly store: GameStore;
   readonly batch: QuizAnswerBatch;
-  correctCount: number;
-  /** Correct answers paid in E (English items, S5): the finish screen splits T/E. */
-  correctECoins: number;
   /** Coins actually earned this run (tiered, R285/R286) — the finish screen
-   * shows these, never correctCount × 5. */
+   * shows these, never a correct-count × 5. */
   earnedCoins: number;
   earnedECoins: number;
   /** Correct answers on the first try ("Đúng ngay lần đầu: X/Y"). */
@@ -51,11 +48,7 @@ export interface PracticeRunState {
   readonly kind: DialogKind;
   readonly titleFor: (index: number, total: number) => string;
   readonly alreadyCounted: boolean;
-  readonly onFinish: (
-    correctCount: number,
-    correctECoins: number,
-    earned: PracticeRunEarnings,
-  ) => void;
+  readonly onFinish: (earned: PracticeRunEarnings) => void;
   readonly testHook?: PracticeTestHook;
 }
 
@@ -87,7 +80,7 @@ export interface StartPracticeRunOptions {
   /** True when the run replays already-counted work (daily only): shows the note. */
   alreadyCounted?: boolean;
   /** Called after the batch is committed on a finished run; shows the finish screen. */
-  onFinish(correctCount: number, correctECoins: number, earned: PracticeRunEarnings): void;
+  onFinish(earned: PracticeRunEarnings): void;
   testHook?: PracticeTestHook;
 }
 
@@ -134,8 +127,6 @@ export function startPracticeRun(opts: StartPracticeRunOptions): PracticeRunStat
       now: Date.now,
       newId,
     }),
-    correctCount: 0,
-    correctECoins: 0,
     earnedCoins: 0,
     earnedECoins: 0,
     firstTryCount: 0,
@@ -164,20 +155,17 @@ const onDialogClosed = (): void => {
 
 const onAnswered = (outcome: QuestionOutcome): void => {
   if (!run) return;
-  // R285/R286: one tiered reward for the batch, the optimistic wallet and the
-  // finish screen — a correct answer after 1 wrong pays 2 coins, after 2+
-  // pays nothing (practice pays no XP, so the tier only scales the coins).
-  const reward = tieredReward(outcome.wrongAnswers.length, outcome.usedHint, {
-    xp: 0,
-    coins: COINS_PER_CORRECT,
-  });
+  // R285/R286 + R289: the one shared tier — questionReward pays nothing for
+  // a revealed answer, so the batch, the optimistic wallet and the finish
+  // screen agree (a revealed question used to pay +5 into the batch while
+  // the HUD showed nothing). Practice pays no XP, so the tier only scales
+  // the coins (5 / 2 / 0).
+  const reward = questionReward(outcome, { xp: 0, coins: COINS_PER_CORRECT });
   run.batch.recordQuestion(outcome, reward);
   if (outcome.correct) {
-    run.correctCount += 1;
     if (outcome.firstTry) run.firstTryCount += 1;
     // S5: the optimistic wallet update follows the outcome's coin kind (E for English).
     if (outcome.coinKind === 'E') {
-      run.correctECoins += 1;
       run.earnedECoins += reward.coins;
       gameState.progress.eCoins += reward.coins;
     } else {
@@ -237,11 +225,11 @@ function renderItem(): void {
 async function finishRun(): Promise<void> {
   if (!run || run.committed) return;
   run.committed = true;
-  const { batch, correctCount, correctECoins, onFinish } = run;
+  const { batch, onFinish } = run;
   // The daily batch commit is the shared practice commit (facts + per-answer coins);
   // the caller's onFinish adds only its own finish reward and screen.
   await commitDailyAnswers(batch.finish());
-  onFinish(correctCount, correctECoins, {
+  onFinish({
     coins: run.earnedCoins,
     eCoins: run.earnedECoins,
     firstTry: run.firstTryCount,

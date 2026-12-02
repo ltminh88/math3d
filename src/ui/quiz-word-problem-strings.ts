@@ -23,7 +23,7 @@ const tw = defineStrings('quizWord', {
     addSolved: '{a} × {n} + {a} = {answer}',
     cmpSolved: '{big} : {small} = {n}',
     correct: '✓ Chính xác! {solved}. +{xp} XP · +{coins} xu',
-    correctNoReward: '✓ Chính xác! {solved}. Đúng rồi! Lần sau mình cố chọn đúng ngay từ đầu nhé',
+    correctNoReward: '✓ Chính xác! {solved}. Lần sau mình thử đúng ngay từ lần đầu nhé!',
     wrong: '↻ Chưa đúng rồi. Mình cùng đọc lại đề nhé!',
   },
   en: {
@@ -42,8 +42,7 @@ const tw = defineStrings('quizWord', {
     addSolved: '{a} × {n} + {a} = {answer}',
     cmpSolved: '{big} : {small} = {n}',
     correct: '✓ Correct! {solved}. +{xp} XP · +{coins} coins',
-    correctNoReward:
-      "✓ Correct! {solved}. That's right! Next time, let's try to get it right the first time.",
+    correctNoReward: "✓ Correct! {solved}. Next time, let's try to get it right the first time!",
     wrong: '↻ Not quite. Let’s read it again!',
   },
 });

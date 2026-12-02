@@ -14,6 +14,10 @@ export interface RoundResult {
   correct: boolean;
   firstTry: boolean;
   usedHint: boolean;
+  /** Total wrong answers across all steps of the round, every type
+   * (numbers, choice picks, match/order lists — R289): the reward tier
+   * reads this, never `wrongAnswers` (which only holds numbers). */
+  misses: number;
 }
 
 export class StepMissBudget {
@@ -23,6 +27,8 @@ export class StepMissBudget {
   private missed = false;
   private revealed = false;
   private hinted = false;
+  /** Wrong answers across the whole round (never reset by nextStep). */
+  private totalMisses = 0;
   /**
    * R246 (3): a demo-assisted finish (the trace pad's demo/tap path shows
    * the way) counts as a hint even though no shell hint was taken and no
@@ -36,6 +42,7 @@ export class StepMissBudget {
 
   /** A miss on the live step; true when it was the step's third (show its answer, move on). */
   miss(): boolean {
+    this.totalMisses += 1;
     this.hint = recordWrong(this.hint);
     return this.hint.revealed;
   }
@@ -69,6 +76,7 @@ export class StepMissBudget {
       correct: !this.revealed,
       firstTry: !this.missed && !this.assisted,
       usedHint: this.hinted || this.revealed || this.assisted,
+      misses: this.totalMisses,
     };
   }
 
@@ -80,6 +88,7 @@ export class StepMissBudget {
     this.revealed = false;
     this.hinted = false;
     this.assisted = false;
+    this.totalMisses = 0;
   }
 
   private fold(): void {

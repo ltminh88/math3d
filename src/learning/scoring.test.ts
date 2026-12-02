@@ -70,6 +70,36 @@ describe('scoring', () => {
     });
   });
 
+  it('questionReward tiers by missCount, never by wrongAnswers alone (R289)', () => {
+    const base = { correct: true, firstTry: false, usedHint: false, wrongAnswers: [] as number[] };
+    // A choice/match/order wrong never lands in wrongAnswers — the tier
+    // still counts it: 1 miss pays half even with an empty wrongAnswers.
+    expect(questionReward({ ...base, missCount: 1 })).toEqual({ xp: 5, coins: 2 });
+    expect(questionReward({ ...base, missCount: 2 })).toEqual({ xp: 0, coins: 0 });
+    // missCount wins over a longer wrongAnswers list when both are present.
+    expect(questionReward({ ...base, missCount: 0, wrongAnswers: [13, 14] })).toEqual({
+      xp: 10,
+      coins: 5,
+    });
+    // A revealed answer pays nothing, whatever its miss count.
+    expect(questionReward({ ...base, correct: false, missCount: 0 })).toEqual({
+      xp: 0,
+      coins: 0,
+    });
+    // A coins-only path (practice/daily/lesson) scales only the coins.
+    const coinsOnly = { xp: 0, coins: 5 };
+    expect(questionReward({ ...base, firstTry: true, missCount: 0 }, coinsOnly)).toEqual({
+      xp: 0,
+      coins: 5,
+    });
+    expect(questionReward({ ...base, missCount: 1 }, coinsOnly)).toEqual({ xp: 0, coins: 2 });
+    expect(questionReward({ ...base, missCount: 2 }, coinsOnly)).toEqual({ xp: 0, coins: 0 });
+    expect(questionReward({ ...base, correct: false, missCount: 0 }, coinsOnly)).toEqual({
+      xp: 0,
+      coins: 0,
+    });
+  });
+
   it('awards stars at the thresholds', () => {
     const t = (firstTryClean: number, hintsUsed = 0, completed = true) => ({
       total: 10,

@@ -23,7 +23,10 @@ describe('level run tally (celebration stars and rewards)', () => {
   it('follows the recorder rule: hints and reveals lower the stars', () => {
     const tally = createLevelRunTally();
     tally.add(outcome());
-    tally.add(outcome({ usedHint: true, firstTry: false }));
+    // A hint alone never makes firstTry false (the budget sets firstTry false
+    // only on a miss or a demo assist), so a hinted correct round is built
+    // firstTry — it still pays the hint level: 5 XP, full 5 coins (R285/R286).
+    tally.add(outcome({ usedHint: true }));
     tally.add(outcome({ correct: false, usedHint: true, firstTry: false }));
     expect(tally.stars()).toBe(1);
     expect(tally.earned()).toEqual({ xp: 15, coins: 10 });

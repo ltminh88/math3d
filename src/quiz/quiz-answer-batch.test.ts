@@ -84,6 +84,64 @@ describe('frozen bridge rewards (validated: keep the original)', () => {
     expect(batch.finish().delta.batchId).toBe('b1');
   });
 
+  it('the practice tier pays 5 / 2 / 0 coins and nothing for a reveal (R289)', () => {
+    let n = 0;
+    const batch = createQuizAnswerBatch({
+      profileId: 'p',
+      sessionNo: 4,
+      getStat: () => undefined,
+      now: () => 1000,
+      newId: () => `b${++n}`,
+    });
+    // The practice run pays from questionReward with a coins-only full — the
+    // single entry point, so a revealed question is {0,0} even with no
+    // misses at all (on 701a734 the run called tieredReward straight and
+    // paid +5 into the batch for exactly this outcome).
+    const coinsOnly = { xp: 0, coins: 5 };
+    const outcomes = [
+      {
+        factKey: 'mul:3x4',
+        ms: 4000,
+        correct: true,
+        firstTry: true,
+        usedHint: false,
+        wrongAnswers: [],
+        missCount: 0,
+      },
+      {
+        factKey: 'mul:3x5',
+        ms: 5000,
+        correct: true,
+        firstTry: false,
+        usedHint: false,
+        wrongAnswers: [],
+        missCount: 1,
+      },
+      {
+        factKey: 'mul:3x6',
+        ms: 6000,
+        correct: true,
+        firstTry: false,
+        usedHint: false,
+        wrongAnswers: [],
+        missCount: 2,
+      },
+      {
+        factKey: 'mul:3x7',
+        ms: 9000,
+        correct: false,
+        firstTry: false,
+        usedHint: true,
+        wrongAnswers: [],
+        missCount: 0,
+      },
+    ] as const;
+    for (const o of outcomes) batch.recordQuestion(o, questionReward(o, coinsOnly));
+    const { delta } = batch.finish();
+    expect(delta.xp).toBe(0);
+    expect(delta.coins).toBe(7);
+  });
+
   it('splits English answers into eCoins and omits eCoins when none (S5)', () => {
     let n = 0;
     const batch = createQuizAnswerBatch({

@@ -14,6 +14,7 @@ import { generateItem } from '../../english/engine/item-generators';
 import { kindsForSkill } from '../../english/engine/item-planner';
 import type { EnglishItemKind, EnglishSkillId } from '../../english/english-types';
 import { skillKey } from '../../learning/fact-key';
+import { COINS_PER_CORRECT, questionReward } from '../../learning/scoring';
 import type { Rng } from '../../learning/seeded-rng';
 import type { QuestionOutcome } from '../../learning/session-recorder';
 import { skillTierOf } from '../../learning/skill-tiers';
@@ -73,6 +74,8 @@ export function mountEnglishDailyItem(opts: {
   const budget = new StepMissBudget();
   const startedAt = performance.now();
   const wrongAnswers: number[] = [];
+  /** R289: failed trace drags never reach the budget — counted here for the tier. */
+  let traceMisses = 0;
   let recorded = false;
   let widget: EnglishWidget | null = null;
 
@@ -98,39 +101,54 @@ export function mountEnglishDailyItem(opts: {
   else signal.addEventListener('abort', disposeDailySpeaker, { once: true });
 
   // The finish chrome mirrors daily-skill-item.ts: record once (solved or
-  // revealed), pay +5 xu on a solve, then show Next.
+  // revealed), pay the tiered E coins on a solve, then show Next.
   const finish = (correct: boolean): void => {
     if (recorded) return;
     recorded = true;
     const result = budget.result();
-    cb.onAnswered({
+    // R289: the tier reads missCount — budget misses plus the pad's failed
+    // drags (a demo-assisted trace pays nothing, like on the island).
+    let missCount = result.misses + traceMisses;
+    if (item.kind === 'trace-letter' && result.usedHint && missCount < 2) missCount = 2;
+    const outcome: QuestionOutcome = {
       factKey: skillKey(skillId),
       ms: Math.round(performance.now() - startedAt),
       correct,
-      firstTry: result.firstTry,
+      firstTry: result.firstTry && missCount === 0,
       usedHint: result.usedHint,
       wrongAnswers,
+      missCount,
       // S5: English daily items pay their per-answer coins in E, not T.
       coinKind: 'E',
-    });
+    };
+    cb.onAnswered(outcome);
     say(tei(correct ? 'correct' : 'revealed'), correct ? 'success' : 'gentle');
     hintButton.disabled = true;
     clearLive();
     if (correct) {
       gameState.audio.correct();
-      const pop = document.createElement('b');
-      pop.className = 'reward-pop';
-      pop.textContent = '+5 xu';
-      nextButton.append(pop);
-      pop.addEventListener('animationend', () => pop.remove());
     } else gameState.audio.hint();
     nextButton.hidden = false;
     nextButton.textContent = isLast ? td('seeResult') : td('next');
+    if (correct) {
+      // R289: the pop shows the E coins actually paid — 2 on a second try,
+      // nothing at the zero tier. It must be appended AFTER the label above:
+      // setting textContent wipes every child, pop included.
+      const reward = questionReward(outcome, { xp: 0, coins: COINS_PER_CORRECT });
+      if (reward.coins > 0) {
+        const pop = document.createElement('b');
+        pop.className = 'reward-pop';
+        pop.textContent = `+${reward.coins} xu tiếng Anh`;
+        nextButton.append(pop);
+        pop.addEventListener('animationend', () => pop.remove());
+      }
+    }
     nextButton.focus({ preventScroll: true });
   };
 
   const hooks: EnglishWidgetHooks = {
     onAttempt: (attempt: EnglishAttempt) => {
+      if (attempt.kind === 'trace-letter') traceMisses += attempt.misses;
       const checked = checkAnswer(item, attempt);
       if (checked.correct) return { correct: true, reveal: false };
       if (checked.wrongPickIndex !== null) wrongAnswers.push(checked.wrongPickIndex);

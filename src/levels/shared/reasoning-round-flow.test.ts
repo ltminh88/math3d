@@ -152,6 +152,9 @@ describe('ReasoningRoundFlow', () => {
       wrongAnswers: [],
       wrongAttempts: [],
       bugs: ['forgot-carry'],
+      // R289: the tier still counts both wrong picks — a second-try correct
+      // answer pays half, not full.
+      missCount: 2,
     });
   });
 
@@ -190,6 +193,8 @@ describe('ReasoningRoundFlow', () => {
       wrongAnswers: [],
       wrongAttempts: [],
       bugs: ['unit-direction'],
+      // R289: the tier counts the wrong pairing even though the box does not.
+      missCount: 1,
     });
   });
 
@@ -225,6 +230,8 @@ describe('ReasoningRoundFlow', () => {
       wrongAnswers: [],
       wrongAttempts: [],
       bugs: ['unit-direction'],
+      // R289: the tier counts the wrong order even though the box does not.
+      missCount: 1,
     });
   });
 });

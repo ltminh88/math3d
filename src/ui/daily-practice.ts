@@ -95,7 +95,7 @@ function startDailyRun(store: GameStore, keys: FactKey[], today: number, seed: n
     kind: 'daily',
     titleFor: (index, total) => `${td('title')} · ${td('itemOf', { n: index + 1, total })}`,
     alreadyCounted,
-    onFinish: (_correctCount, _correctECoins, earned) => void finishDailyRun(store, today, earned),
+    onFinish: (earned) => void finishDailyRun(store, today, earned),
     testHook: {
       install: installDailyTestHook,
       remove: () => {

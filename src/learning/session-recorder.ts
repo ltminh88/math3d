@@ -24,6 +24,13 @@ export interface QuestionOutcome {
   usedHint: boolean;
   /** Wrong answers given, in order. */
   wrongAnswers: readonly number[];
+  /** True number of wrong answers in the round, every type (R289) — the
+   * reward tier reads this, never `wrongAnswers` (choice/match/order wrongs
+   * never land there). Tier-only: it never feeds `wrongAttempts`, the error
+   * bank or the Leitner box, so bug-bank picks (R79/R90) still add no
+   * attempt and move no box. When absent, the tier falls back to
+   * `wrongAnswers.length` / `wrongCount` / `firstTry`. */
+  missCount?: number;
   /** Wrong attempts in the order given (boost Phase 0). When absent, the
    * recorder derives them from `wrongAnswers` (number wrongs only), so older
    * callers keep working. */
