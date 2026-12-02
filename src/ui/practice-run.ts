@@ -7,7 +7,7 @@
 
 import type { EnglishSkillId } from '../english/english-types';
 import { type FactKey, isSkillKey, parseKey } from '../learning/fact-key';
-import { COINS_PER_CORRECT } from '../learning/scoring';
+import { COINS_PER_CORRECT, tieredReward } from '../learning/scoring';
 import { mulberry32, type Rng } from '../learning/seeded-rng';
 import type { QuestionOutcome } from '../learning/session-recorder';
 import { skillTierOf } from '../learning/skill-tiers';
@@ -35,6 +35,12 @@ export interface PracticeRunState {
   correctCount: number;
   /** Correct answers paid in E (English items, S5): the finish screen splits T/E. */
   correctECoins: number;
+  /** Coins actually earned this run (tiered, R285/R286) — the finish screen
+   * shows these, never correctCount × 5. */
+  earnedCoins: number;
+  earnedECoins: number;
+  /** Correct answers on the first try ("Đúng ngay lần đầu: X/Y"). */
+  firstTryCount: number;
   committed: boolean;
   readonly rng: Rng;
   /** Fingerprints shown this run (anti-repeat Phase 3): the fresh draw avoids
@@ -45,7 +51,11 @@ export interface PracticeRunState {
   readonly kind: DialogKind;
   readonly titleFor: (index: number, total: number) => string;
   readonly alreadyCounted: boolean;
-  readonly onFinish: (correctCount: number, correctECoins: number) => void;
+  readonly onFinish: (
+    correctCount: number,
+    correctECoins: number,
+    earned: PracticeRunEarnings,
+  ) => void;
   readonly testHook?: PracticeTestHook;
 }
 
@@ -53,6 +63,18 @@ export interface PracticeRunState {
 export interface PracticeTestHook {
   install(getRun: () => PracticeRunState | null): void;
   remove(): void;
+}
+
+/** What a finished run actually earned (R285/R286): the finish screens show
+ * these tiered totals, never correctCount × 5. */
+export interface PracticeRunEarnings {
+  /** Coins actually earned, split by wallet (T / E). */
+  coins: number;
+  eCoins: number;
+  /** Questions answered correctly on the first try. */
+  firstTry: number;
+  /** Questions in the run. */
+  total: number;
 }
 
 export interface StartPracticeRunOptions {
@@ -65,7 +87,7 @@ export interface StartPracticeRunOptions {
   /** True when the run replays already-counted work (daily only): shows the note. */
   alreadyCounted?: boolean;
   /** Called after the batch is committed on a finished run; shows the finish screen. */
-  onFinish(correctCount: number, correctECoins: number): void;
+  onFinish(correctCount: number, correctECoins: number, earned: PracticeRunEarnings): void;
   testHook?: PracticeTestHook;
 }
 
@@ -114,6 +136,9 @@ export function startPracticeRun(opts: StartPracticeRunOptions): PracticeRunStat
     }),
     correctCount: 0,
     correctECoins: 0,
+    earnedCoins: 0,
+    earnedECoins: 0,
+    firstTryCount: 0,
     committed: false,
     rng: mulberry32(opts.seed ^ 0x9e3779b9),
     shown: [],
@@ -139,14 +164,26 @@ const onDialogClosed = (): void => {
 
 const onAnswered = (outcome: QuestionOutcome): void => {
   if (!run) return;
-  run.batch.recordQuestion(outcome, { xp: 0, coins: outcome.correct ? COINS_PER_CORRECT : 0 });
+  // R285/R286: one tiered reward for the batch, the optimistic wallet and the
+  // finish screen — a correct answer after 1 wrong pays 2 coins, after 2+
+  // pays nothing (practice pays no XP, so the tier only scales the coins).
+  const reward = tieredReward(outcome.wrongAnswers.length, outcome.usedHint, {
+    xp: 0,
+    coins: COINS_PER_CORRECT,
+  });
+  run.batch.recordQuestion(outcome, reward);
   if (outcome.correct) {
     run.correctCount += 1;
+    if (outcome.firstTry) run.firstTryCount += 1;
     // S5: the optimistic wallet update follows the outcome's coin kind (E for English).
     if (outcome.coinKind === 'E') {
       run.correctECoins += 1;
-      gameState.progress.eCoins += COINS_PER_CORRECT;
-    } else gameState.progress.coins += COINS_PER_CORRECT;
+      run.earnedECoins += reward.coins;
+      gameState.progress.eCoins += reward.coins;
+    } else {
+      run.earnedCoins += reward.coins;
+      gameState.progress.coins += reward.coins;
+    }
     refreshHud();
   }
 };
@@ -204,7 +241,12 @@ async function finishRun(): Promise<void> {
   // The daily batch commit is the shared practice commit (facts + per-answer coins);
   // the caller's onFinish adds only its own finish reward and screen.
   await commitDailyAnswers(batch.finish());
-  onFinish(correctCount, correctECoins);
+  onFinish(correctCount, correctECoins, {
+    coins: run.earnedCoins,
+    eCoins: run.earnedECoins,
+    firstTry: run.firstTryCount,
+    total: run.keys.length,
+  });
 }
 
 async function leaveRun(): Promise<void> {

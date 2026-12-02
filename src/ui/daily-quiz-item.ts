@@ -3,7 +3,7 @@
 // answer pays +5 coins, no XP; a wrong answer just climbs the hint ladder — the child keeps
 // trying until it is right, or leaves (a half-answered item is recorded as missed).
 import { BRIDGE_SEGMENTS } from '../config/world-constants';
-import { COINS_PER_CORRECT } from '../learning/scoring';
+import { COINS_PER_CORRECT, tieredReward } from '../learning/scoring';
 import type { QuestionOutcome } from '../learning/session-recorder';
 import { hintText } from '../quiz/hint-text';
 import type { Question } from '../quiz/question-types';
@@ -93,13 +93,27 @@ export function mountQuizItem(
         for (const b of document.querySelectorAll<HTMLButtonElement>('.answers .answer'))
           b.disabled = true;
         button.classList.add('correct');
+        // R285/R286: the feedback and the pop show the tiered reward actually
+        // paid — 2 coins on a second try, and no amount at the zero tier,
+        // only the gentle praise.
+        const reward = tieredReward(wrongAnswers.length, hintLevel > 0, {
+          xp: 0,
+          coins: COINS_PER_CORRECT,
+        });
         const key = question.factKey.startsWith('div:') ? 'correctDiv' : 'correctMul';
-        feedback(td(key, { solved: tableQuestionSolved(question) }), 'success');
-        const pop = document.createElement('b');
-        pop.className = 'reward-pop';
-        pop.textContent = `+${COINS_PER_CORRECT} xu`;
-        button.append(pop);
-        pop.addEventListener('animationend', () => pop.remove());
+        feedback(
+          reward.coins > 0
+            ? td(key, { solved: tableQuestionSolved(question), coins: reward.coins })
+            : td('correctNoReward', { solved: tableQuestionSolved(question) }),
+          'success',
+        );
+        if (reward.coins > 0) {
+          const pop = document.createElement('b');
+          pop.className = 'reward-pop';
+          pop.textContent = `+${reward.coins} xu`;
+          button.append(pop);
+          pop.addEventListener('animationend', () => pop.remove());
+        }
         byId('next-question').hidden = false;
         byId('next-question').textContent = isLast ? td('seeResult') : td('next');
         byId('hint').hidden = true;
