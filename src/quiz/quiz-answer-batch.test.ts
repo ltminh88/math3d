@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { BRIDGE_SEGMENTS } from '../config/world-constants';
-import { questionReward } from '../learning/scoring';
+import { questionReward, tieredReward } from '../learning/scoring';
 import { createQuizAnswerBatch, questCompleteDelta } from './quiz-answer-batch';
 import {
   BRIDGE_SEGMENTS_PER_CORRECT,
@@ -28,7 +28,13 @@ describe('frozen bridge rewards (validated: keep the original)', () => {
     );
   });
 
-  it('a hinted, second-try correct answer still pays the full reward (scoring.ts not consulted)', () => {
+  // R285/R286: the bridge reward is tiered by wrong picks now — a hinted,
+  // second-try correct answer pays HALF (+5 XP +2 coins), not the full
+  // reward. Updated deliberately: the author's (VLM) decision of
+  // 2026-12-02 replaces the old frozen rule ("sai rồi đúng vẫn đủ").
+  // The batch still pays exactly the reward its caller passes (scoring.ts
+  // not consulted); the caller (quiz-answer.ts) passes the tiered reward.
+  it('a hinted, second-try correct answer pays half the reward', () => {
     let n = 0;
     const batch = createQuizAnswerBatch({
       profileId: 'p',
@@ -45,8 +51,11 @@ describe('frozen bridge rewards (validated: keep the original)', () => {
       usedHint: true,
       wrongAnswers: [13],
     };
-    expect(questionReward(outcome).xp).toBe(5); // what scoring.ts would have paid
-    batch.recordQuestion(outcome, CORRECT_ANSWER_REWARD);
+    // The island scorer would pay 2 XP for this outcome (1 wrong + hint:
+    // half of the hinted 5 XP); the bridge caller passes its own tiered
+    // reward — half of its frozen full, hints notwithstanding (R286 table).
+    expect(questionReward(outcome).xp).toBe(2);
+    batch.recordQuestion(outcome, tieredReward(1, false, CORRECT_ANSWER_REWARD));
     batch.recordQuestion(
       { ...outcome, factKey: 'mul:2x5', correct: false, wrongAnswers: [9] },
       {
@@ -60,8 +69,8 @@ describe('frozen bridge rewards (validated: keep the original)', () => {
     expect(delta).toMatchObject({
       batchId: 'b1',
       profileId: 'p',
-      xp: 10,
-      coins: 5,
+      xp: 5,
+      coins: 2,
       levels: { bridge: { stars: 0, bestScore: 0, progress: 2 } },
     });
     expect(delta.facts['mul:3x4']).toMatchObject({ a: 2, c: 1 });

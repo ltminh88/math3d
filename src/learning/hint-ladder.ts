@@ -53,6 +53,9 @@ export function toQuestionResult(state: HintState, solved: boolean) {
     correct: solved && !state.revealed,
     firstTry: state.wrongAttempts === 0,
     usedHint: state.hintsTaken > 0 || state.revealed,
+    // R285/R286: the tier counts wrong picks, so pass the real count —
+    // a bare firstTry boolean cannot tell 1 wrong from 2.
+    wrongCount: state.wrongAttempts,
     requeue: state.revealed,
   };
 }

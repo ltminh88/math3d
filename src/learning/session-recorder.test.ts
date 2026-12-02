@@ -39,10 +39,12 @@ describe('session recorder', () => {
       wrongAnswers: [5],
     });
     const { delta, local } = r.finish();
-    expect(delta).toMatchObject({ batchId: 'batch-1', profileId: 'p1', v: 1, xp: 15, coins: 10 });
+    // R285/R286: the second question (1 wrong + hint) pays half — 2 XP + 2
+    // coins, not the old 5 + 5 — so the run totals 12 XP / 7 coins.
+    expect(delta).toMatchObject({ batchId: 'batch-1', profileId: 'p1', v: 1, xp: 12, coins: 7 });
     expect(delta.facts['mul:2x3']).toMatchObject({ a: 3, c: 2, ms: 13000, box: 1 });
     expect(local['mul:2x3']?.errs).toEqual([5]);
-    expect(delta.levels.bridge).toEqual({ stars: 1, bestScore: 15 });
+    expect(delta.levels.bridge).toEqual({ stars: 1, bestScore: 12 });
   });
 
   it('splits English coins into eCoins and omits eCoins when zero (S5)', () => {
