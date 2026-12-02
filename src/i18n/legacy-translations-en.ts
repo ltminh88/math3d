@@ -188,8 +188,5 @@ export const LEGACY_TRANSLATIONS_EN: Record<string, string> = {
     '4 new lands are open on the map. Press M to look!',
   'Bạn đã nối liền hai bờ! Hãy khám phá các vùng đất mới trên bản đồ, hoặc quay lại VLM để luyện tập.':
     'You connected both shores! Explore the new lands on the map, or return to VLM to practice.',
-  // R285/R286: the gentle praise for a correct answer that earns nothing.
-  'Đúng rồi! Lần sau mình cố chọn đúng ngay từ đầu nhé':
-    "That's right! Next time, let's try to get it right the first time.",
   Đóng: 'Close',
 };

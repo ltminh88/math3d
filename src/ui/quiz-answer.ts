@@ -20,6 +20,7 @@ import { gameState, getWorld } from './game-state';
 import { refreshHud } from './hud';
 import { byId, icon } from './icons';
 import { flushProgress, recordQuizQuestion } from './progress-sync';
+import { tq } from './quiz-answer-strings';
 import { wordProblemCorrect, wordProblemHint, wordProblemWrong } from './quiz-word-problem-strings';
 import { bump, showToast } from './toast-and-persist';
 
@@ -42,9 +43,6 @@ export function renderHint(): void {
     ).join('')}</div>`,
   );
 }
-
-/** R285: the gentle praise for a correct answer that earns nothing (≥2 wrong). */
-const NO_REWARD_PRAISE = 'Đúng rồi! Lần sau mình cố chọn đúng ngay từ đầu nhé';
 
 function showRewardPop(button: HTMLElement, reward: { xp: number; coins: number }): void {
   const pop = document.createElement('b');
@@ -88,7 +86,7 @@ function onCorrect(
   byId('feedback').textContent = question.word
     ? wordProblemCorrect(question, comboTail, reward)
     : noReward
-      ? `${translateLongText(`✓ Chính xác! ${tableQuestionSolved(question)}. `)}${translateText(NO_REWARD_PRAISE)}${comboTail}`
+      ? `${translateLongText(`✓ Chính xác! ${tableQuestionSolved(question)}. `)}${tq('noRewardPraise')}${comboTail}`
       : translateLongText(
           `✓ Chính xác! ${tableQuestionSolved(question)}. +${reward.xp} XP · +${reward.coins} xu${comboTail}`,
         );
