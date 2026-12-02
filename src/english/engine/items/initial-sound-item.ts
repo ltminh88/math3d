@@ -16,16 +16,27 @@
 // distractor), soft 'c' ('circle') is /s/, 'ch'/'sh'/'th'/'ph'/'wh'/'kn'/'wr'
 // are their own sounds — so 'circle' is never a 'c' answer and 'chair' never
 // distracts for 'c' (R271). A word starting with the target letter never
-// distracts for it, whatever its sound. Long-vowel words (arm, aunt, artist,
-// unicorn) and eye/xylophone are never answers. At most one human picture
-// per grid (girl/sister share 👧, man/dad share 👨 — R271). Tier 2–3 shows
-// the letter too until Phase 4 audio brings phonics sound clips (R271: the
-// letter-name clips teach the wrong sound, so hearOnly stays off).
+// distracts for it, whatever its sound. A vowel target only takes words with
+// a SHORT vowel (R272: eat/ear/eight, ice/island, owl/ocean are never
+// answers — 'ice' was kept in R271 as the phonics key word, R272 overrules
+// it). At most one human picture per grid, and the person list comes from
+// the data (family topic + bank/phonics words whose picture is a person —
+// R272: the hand list missed mother, father, queen, king, astronaut, pirate,
+// nurse, pilot, princess). Tier 2–3 shows the letter too until Phase 4 audio
+// brings phonics sound clips (R271: the letter-name clips teach the wrong
+// sound, so hearOnly stays off).
 import { pick, type Rng, randInt, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
-import { phonicsInitialPool, phonicsShortVowelPool } from '../../content/look/look-phonics';
+import {
+  LOOK_PHONICS_INITIAL,
+  LOOK_PHONICS_SHORT_VOWELS,
+  phonicsInitialPool,
+  phonicsShortVowelPool,
+} from '../../content/look/look-phonics';
 import { LOOK_WORD_BANK } from '../../content/look/look-units';
+import { ENGLISH_TOPIC_WORDS } from '../../content/topics';
 import { ENGLISH_UNITS } from '../../content/units';
+import { ENGLISH_WORD_BANK } from '../../content/word-bank';
 import type { EnglishItem, EnglishSkillId, EnglishUnit, EnglishWord } from '../../english-types';
 
 const SINGLE_LETTER = /^[a-zA-Z]$/;
@@ -69,8 +80,22 @@ export const soundOfLetter = (letter: string): string => {
   return lower;
 };
 
-/** Words never an answer: a long (non-short) vowel opens the word (R271). */
-const LONG_VOWEL_ANSWERS = new Set(['arm', 'aunt', 'artist', 'unicorn', 'eye', 'xylophone']);
+/** Words never an answer: a long (non-short) vowel opens the word (R271: arm/aunt/artist/unicorn/eye/xylophone; R272 adds eat/ear/eight, ice/island, owl/ocean — a vowel target only takes short-vowel words). */
+const LONG_VOWEL_ANSWERS = new Set([
+  'arm',
+  'aunt',
+  'artist',
+  'unicorn',
+  'eye',
+  'xylophone',
+  'eat',
+  'ear',
+  'eight',
+  'ice',
+  'island',
+  'owl',
+  'ocean',
+]);
 
 /**
  * Whether `word` may be an answer for target letter `letter` (lowercase):
@@ -103,33 +128,70 @@ export function isDistractorWord(word: string, letter: string, sound: string): b
   return !conflicts.includes(initialSoundOf(word));
 }
 
-/** Words whose picture is a person (girl/sister share 👧, man/dad share 👨, boy/brother share 👦, woman/mom share 👩, child/kid share 🧒): a grid shows at most one (R271). */
-const HUMAN_WORDS = new Set([
-  'girl',
-  'sister',
-  'woman',
-  'aunt',
-  'uncle',
-  'man',
-  'dad',
-  'boy',
-  'child',
-  'kid',
-  'baby',
-  'mom',
-  'brother',
-  'grandma',
-  'grandpa',
-  'teacher',
-  'doctor',
-  'farmer',
-  'cook',
-  'singer',
-  'ninja',
-  'fairy',
-  'artist',
-  'run',
-  'walk',
+/**
+ * First code points of person pictures: a role emoji (🧑‍🚀, 👩‍🏫) starts with
+ * its person base, so the base alone identifies the picture. 'run'/'walk'
+ * are person actions (🏃/🚶), not objects.
+ */
+const PERSON_PICTURE_BASES = new Set([
+  '👨',
+  '👩',
+  '👦',
+  '👧',
+  '👵',
+  '👴',
+  '👶',
+  '🧒',
+  '🧑',
+  '👱',
+  '👸',
+  '🥷',
+  '🧚',
+  '🦸',
+  '🧙',
+  '🏃',
+  '🚶',
+]);
+
+/** Whether a bank picture shows a person (an SVG drawing cannot tell — false). */
+const isPersonPicture = (picture: string): boolean => {
+  if (picture.startsWith('data:')) return false;
+  const first = [...picture][0];
+  return first !== undefined && PERSON_PICTURE_BASES.has(first);
+};
+
+/**
+ * Words whose picture is a person (R272: derived from the data, not listed
+ * by hand — the family topic, plus every bank/phonics word whose picture is
+ * a person emoji). A grid shows at most one human figure (R271), so the set
+ * must cover every person word that can appear in a grid: the hand list
+ * missed mother, father, queen, king, astronaut, pirate, nurse, pilot,
+ * princess, so the derivation is the fix, not a longer list.
+ */
+const HUMAN_WORDS: ReadonlySet<string> = new Set([
+  ...ENGLISH_TOPIC_WORDS.family,
+  ...ENGLISH_WORD_BANK.filter((w) => w.picture !== null && isPersonPicture(w.picture)).map((w) =>
+    w.word.toLowerCase(),
+  ),
+  ...LOOK_WORD_BANK.filter((w) => w.picture !== null && isPersonPicture(w.picture)).map((w) =>
+    w.word.toLowerCase(),
+  ),
+  ...LOOK_PHONICS_INITIAL.filter((w) => w.picture !== null && isPersonPicture(w.picture)).map((w) =>
+    w.word.toLowerCase(),
+  ),
+  ...LOOK_PHONICS_SHORT_VOWELS.filter((w) => w.picture !== null && isPersonPicture(w.picture)).map(
+    (w) => w.word.toLowerCase(),
+  ),
+  // Person words whose picture is an object, so the picture cannot tell:
+  // king (a crown 👑), pirate (a flag 🏴‍☠️), nurse + princess (SVG drawings),
+  // vet (a stethoscope 🩺), driver (a car 🚗). Listed here with their bank
+  // pictures noted — everything else comes from the data above.
+  'king',
+  'pirate',
+  'nurse',
+  'princess',
+  'vet',
+  'driver',
 ]);
 
 /** Whether a word's picture is a person (see HUMAN_WORDS). */

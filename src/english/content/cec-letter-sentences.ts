@@ -32,7 +32,7 @@ export const CEC_LETTER_SENTENCES: Readonly<Record<string, readonly string[]>> =
   m: ['The', 'monkey', 'likes', 'milk'],
   n: ['The', 'ninja', 'likes', 'nuts'],
   o: ['The', 'octopus', 'likes', 'onions'],
-  p: ['The', 'panda', 'likes', 'pizza'],
+  p: ['The', 'panda', 'likes', 'pears'],
   q: ['The', 'queen', 'likes', 'quilts'],
   r: ['The', 'rabbit', 'likes', 'rice'],
   s: ['The', 'snake', 'likes', 'sun'],

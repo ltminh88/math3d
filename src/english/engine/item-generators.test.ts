@@ -553,12 +553,12 @@ describe('generateItem for the three 3B kinds', () => {
         'Is the table in the kitchen?',
         'Is the garden in the kitchen?',
       ],
-      ['What is big?', 'park', 'Is the park big?', 'Is the school big?'],
+      ['What is big?', 'park', 'Is the park big?', 'Is the pen big?'],
       [
         'What is near the park?',
         'school',
         'Is the school near the park?',
-        'Is the shop near the park?',
+        'Is the sun near the park?',
       ],
       ['What can the cow do?', 'run', 'Can the cow run?', 'Can the cow sing?'],
       ['What do I like?', 'cow', 'Do I like the cow?', 'Do I like the pig?'],
@@ -676,6 +676,22 @@ describe('generateItem for the three 3B kinds', () => {
     expect(isAnswerWord('artist', 'a')).toBe(false);
     expect(isAnswerWord('unicorn', 'u')).toBe(false);
     expect(isAnswerWord('eye', 'e')).toBe(false);
+    // R272: a vowel target only takes short-vowel words — eat/ear/eight,
+    // ice/island, owl/ocean are never answers ('ice' was kept in R271 as the
+    // phonics key word; R272 overrules it).
+    expect(isAnswerWord('eat', 'e')).toBe(false);
+    expect(isAnswerWord('ear', 'e')).toBe(false);
+    expect(isAnswerWord('eight', 'e')).toBe(false);
+    expect(isAnswerWord('ice', 'i')).toBe(false);
+    expect(isAnswerWord('island', 'i')).toBe(false);
+    expect(isAnswerWord('owl', 'o')).toBe(false);
+    expect(isAnswerWord('ocean', 'o')).toBe(false);
+    expect(isAnswerWord('egg', 'e')).toBe(true);
+    expect(isAnswerWord('elephant', 'e')).toBe(true);
+    expect(isAnswerWord('insect', 'i')).toBe(true);
+    expect(isAnswerWord('igloo', 'i')).toBe(true);
+    expect(isAnswerWord('octopus', 'o')).toBe(true);
+    expect(isAnswerWord('orange', 'o')).toBe(true);
     expect(isAnswerWord('xylophone', 'x')).toBe(false);
     expect(isAnswerWord('xylophone', 'z')).toBe(false);
     expect(isAnswerWord('TV', 't')).toBe(false);
@@ -795,6 +811,103 @@ describe('generateItem for the three 3B kinds', () => {
       expect(item.kind).toBe('same-initial-sound');
       if (item.kind !== 'same-initial-sound') continue;
       expect(item.hearOnly).toBeUndefined();
+    }
+  });
+
+  it('same-initial-sound: no long-vowel answer, at most one human per grid (R272)', {
+    timeout: 30_000,
+  }, () => {
+    // The person list comes from the data (R272) — pin the words the
+    // hand list missed, plus the ones it had, so a regression fails here.
+    for (const word of [
+      'mother',
+      'father',
+      'queen',
+      'king',
+      'astronaut',
+      'pirate',
+      'nurse',
+      'pilot',
+      'princess',
+      'doctor',
+      'farmer',
+      'vet',
+      'driver',
+      'firefighter',
+      'student',
+      'friend',
+      'family',
+      'witch',
+      'superhero',
+      'teacher',
+      'cook',
+      'singer',
+      'ninja',
+      'fairy',
+      'artist',
+    ]) {
+      expect(isHumanWord(word), word).toBe(true);
+    }
+    for (const word of ['cat', 'dog', 'apple', 'car', 'school', 'park', 'sun', 'hat']) {
+      expect(isHumanWord(word), word).toBe(false);
+    }
+    // A long (non-short) vowel never answers, whatever the seed or tier.
+    const longVowel = new Set([
+      'arm',
+      'aunt',
+      'artist',
+      'unicorn',
+      'eye',
+      'xylophone',
+      'eat',
+      'ear',
+      'eight',
+      'ice',
+      'island',
+      'owl',
+      'ocean',
+    ]);
+    for (const stage of LETTER_STAGES) {
+      const unit = unitForStage(stage);
+      for (let seed = 0; seed < 50; seed++) {
+        for (const tier of [1, 2, 3] as const) {
+          const item = generateItem(
+            'en-initial-sound-match',
+            'same-initial-sound',
+            tier,
+            unit,
+            gen(seed),
+          );
+          expect(item.kind).toBe('same-initial-sound');
+          if (item.kind !== 'same-initial-sound') continue;
+          for (const word of item.answers) {
+            expect(longVowel.has(word.toLowerCase()), `stage ${stage} ${word}`).toBe(false);
+          }
+          const humans = item.choices.filter((c) => isHumanWord(c.word));
+          expect(humans.length, `stage ${stage} seed ${seed}`).toBeLessThanOrEqual(1);
+        }
+      }
+    }
+    for (const stage of LOOK_REVIEW_STAGES) {
+      const unit = lookUnitForStage(stage);
+      for (let seed = 0; seed < 50; seed++) {
+        for (const tier of [1, 2, 3] as const) {
+          const item = generateItem(
+            'en-look-initial-sound-match',
+            'same-initial-sound',
+            tier,
+            unit,
+            gen(seed),
+          );
+          expect(item.kind).toBe('same-initial-sound');
+          if (item.kind !== 'same-initial-sound') continue;
+          for (const word of item.answers) {
+            expect(longVowel.has(word.toLowerCase()), `look ${stage} ${word}`).toBe(false);
+          }
+          const humans = item.choices.filter((c) => isHumanWord(c.word));
+          expect(humans.length, `look ${stage} seed ${seed}`).toBeLessThanOrEqual(1);
+        }
+      }
     }
   });
 

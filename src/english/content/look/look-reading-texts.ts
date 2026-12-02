@@ -91,10 +91,10 @@ export const LOOK_READING_TEXTS: readonly LookReadingText[] = [
     unit: 7,
     lines: ['There is a big park.', 'My school is near the park.', 'I like the park.'],
     questions: [
-      { prompt: 'What is big?', choices: ['park', 'school', 'shop'], answer: 'park' },
+      { prompt: 'What is big?', choices: ['park', 'pen', 'cup'], answer: 'park' },
       {
         prompt: 'What is near the park?',
-        choices: ['school', 'shop', 'bank'],
+        choices: ['school', 'sun'],
         answer: 'school',
       },
     ],
