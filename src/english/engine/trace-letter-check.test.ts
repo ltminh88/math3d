@@ -211,4 +211,64 @@ describe('createTraceChecker', () => {
       expect(results.at(-1)).toMatchObject({ allDone: true });
     }
   });
+
+  it('ends the stroke after TRACE_OFF_RUN consecutive off-path points (R260 anti-fill)', () => {
+    // A zigzag scribble used to complete letters by luck; N points far
+    // from the path now end the stroke (and hint 'direction'), so the
+    // child restarts it at its dot. Points are > 8 apart so none is
+    // interpolated, and > 12 from the y = 50 line, so each counts as off.
+    const checker = createTraceChecker(lineGlyph);
+    const cps = sampleTraceStroke(lineGlyph.strokes[0]?.d as string);
+    for (const p of cps.slice(0, 3)) checker.addPoint(p);
+    const off: TracePoint[] = [
+      { x: 50, y: 80 },
+      { x: 60, y: 80 },
+      { x: 50, y: 85 },
+      { x: 60, y: 85 },
+      { x: 50, y: 90 },
+      { x: 60, y: 90 },
+      { x: 50, y: 95 },
+      { x: 60, y: 95 },
+    ];
+    for (const p of off.slice(0, 7)) {
+      expect(checker.addPoint(p)).toMatchObject({ strokeDone: false, hint: null });
+    }
+    expect(checker.addPoint(off[7] as TracePoint)).toMatchObject({
+      strokeDone: false,
+      hint: 'direction',
+    });
+    // Progress is gone: the next checkpoint now reads as a wrong start.
+    expect(checker.addPoint(cps[3] as TracePoint)).toMatchObject({ hint: 'start' });
+    // Restarting at the dot works, and the stroke still completes.
+    expect(checker.addPoint(cps[0] as TracePoint).hint).toBeNull();
+    let last = checker.addPoint(cps[1] as TracePoint);
+    for (const p of cps.slice(2)) last = checker.addPoint(p);
+    expect(last).toMatchObject({ allDone: true });
+  });
+
+  it('a zigzag scribble across the whole pad completes no glyph (R260 anti-fill)', () => {
+    // Horizontal sweeps, rows 4 apart (~946 points): before the fix this
+    // completed 10/52 glyphs (c, l, s, z, C, I, L, S, T, Z) by hitting
+    // their checkpoints in sweep order.
+    const pts: TracePoint[] = [];
+    let dir = 1;
+    for (let y = 8; y <= 92; y += 4) {
+      const xs: number[] = [];
+      for (let x = 8; x <= 92; x += 2) xs.push(x);
+      if (dir < 0) xs.reverse();
+      for (const x of xs) pts.push({ x, y });
+      dir *= -1;
+    }
+    for (const glyphs of [TRACE_GLYPHS_LOWER, TRACE_GLYPHS_UPPER]) {
+      for (const glyph of Object.values(glyphs) as TraceGlyph[]) {
+        const checker = createTraceChecker(glyph);
+        let last = checker.addPoint(pts[0] as TracePoint);
+        for (const p of pts.slice(1)) {
+          last = checker.addPoint(p);
+          if (last.allDone) break;
+        }
+        expect(last.allDone, glyph.letter).toBe(false);
+      }
+    }
+  });
 });

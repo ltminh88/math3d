@@ -7,7 +7,10 @@
 // checkpoints in order within T, may skip 1 checkpoint; done when the last
 // checkpoint is reached. A point far from the start dot hints 'start'; a
 // point that jumps too far ahead, or back over a passed checkpoint, hints
-// 'direction' and does not advance.
+// 'direction' and does not advance. R260 anti-fill: N consecutive points
+// far from the stroke path end the stroke (and hint 'direction') — a
+// zigzag scribble that fills the frame can no longer complete a letter by
+// luck, while a real trace (even shaky, within T) stays on the path.
 //
 // Two subtleties the Euclidean window alone gets wrong, both proven by the
 // dense-drag regression test (a real drag feeds points BETWEEN checkpoints,
@@ -25,6 +28,7 @@
 //   complete while the corner case stays blocked.
 import type { TraceGlyph } from '../content/trace-glyphs-lower';
 import {
+  distanceToTracePath,
   projectTraceArc,
   sampleTraceStroke,
   type TraceArc,
@@ -36,6 +40,19 @@ import {
 export const TRACE_START_R = 12;
 /** A point counts for a checkpoint within this distance (viewBox units). */
 export const TRACE_CHECK_T = 10;
+/**
+ * R260 anti-fill: a point further than this from the stroke path is "off"
+ * it. 12 sits just beyond the shaky-hand tolerance (T = 10), so a real
+ * trace — even shaky — never counts as off, while a scribble filling the
+ * frame spends most of its points far beyond it.
+ */
+export const TRACE_OFF_DIST = 12;
+/**
+ * R260 anti-fill: this many consecutive off-path points end the stroke.
+ * 8 is far below a scribble's off-runs (a whole zigzag row is ~40 points)
+ * and far above anything a careful trace produces (its points hug the path).
+ */
+export const TRACE_OFF_RUN = 8;
 /**
  * R246 (2): a segment no longer than this is a fast drag — subdivide it so
  * no sub-step jumps a checkpoint. Wider gaps are jumps, not drags, and keep
@@ -71,6 +88,8 @@ export function createTraceChecker(glyph: TraceGlyph): TraceChecker {
   let started = false;
   let next = 0;
   let skipped = 0;
+  /** Consecutive points further than TRACE_OFF_DIST from the path (R260). */
+  let offRun = 0;
   // The previous fed point, for the interpolation in addPoint below.
   let lastPoint: TracePoint | null = null;
 
@@ -105,6 +124,24 @@ export function createTraceChecker(glyph: TraceGlyph): TraceChecker {
     ) {
       return progress(false, null);
     }
+    // R260 anti-fill: a point far from the stroke path is off it. A real
+    // trace (even shaky, within T) stays close; a scribble that fills the
+    // frame spends run after run far from the thin path. N consecutive off
+    // points end the stroke — the child restarts it at its dot — and count
+    // as a miss (the pad's 'direction' handling). The run resets on any
+    // on-path point, so a careful trace around a corner is never punished.
+    if (distanceToTracePath(arc, point) > TRACE_OFF_DIST) {
+      offRun++;
+      if (offRun >= TRACE_OFF_RUN) {
+        started = false;
+        next = 0;
+        skipped = 0;
+        offRun = 0;
+        return progress(false, 'direction');
+      }
+      return progress(false, null);
+    }
+    offRun = 0;
     // How far along the stroke the pointer has travelled, with a near-tie
     // broken toward the next checkpoint (the closing point of a looped
     // stroke shares its coordinates with the start dot). Going back more
@@ -154,6 +191,7 @@ export function createTraceChecker(glyph: TraceGlyph): TraceChecker {
       started = false;
       next = 0;
       skipped = 0;
+      offRun = 0;
       return progress(true, null);
     }
     return progress(false, null);
@@ -211,6 +249,7 @@ export function createTraceChecker(glyph: TraceGlyph): TraceChecker {
       started = false;
       next = 0;
       skipped = 0;
+      offRun = 0;
       lastPoint = null;
     },
   };
