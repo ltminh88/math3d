@@ -42,9 +42,9 @@ export function generateItem(
     case 'match-pairs':
       return matchPairsItem(skillId, unit, rng);
     case 'order-words':
-      return orderWordsItem(skillId, rng);
+      return orderWordsItem(skillId, unit, rng);
     case 'fill-pattern':
-      return fillPatternItem(skillId, tier, rng);
+      return fillPatternItem(skillId, tier, unit, rng);
     case 'trace-letter':
       return traceLetterItem(skillId, tier, unit, rng);
     case 'listen-choose-sentence':

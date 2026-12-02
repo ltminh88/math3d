@@ -230,7 +230,8 @@ describe('stageMapSkills (3A, R238 (A))', () => {
 
   it('a recog stage and a CEC review stage have no trace in the pool', () => {
     expect(stageMapSkills(ENGLISH_BOOKS.cec, 9)).toEqual([]);
-    expect(stageMapSkills(ENGLISH_BOOKS.cec, 15)).toEqual([]);
+    // R277: stage 15 maps en-listen-sentence (review bank) — still no trace.
+    expect(stageMapSkills(ENGLISH_BOOKS.cec, 15)).toEqual(['en-listen-sentence']);
   });
 });
 

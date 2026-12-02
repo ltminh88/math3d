@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../learning/seeded-rng';
 import { CEC_LETTER_SENTENCES } from '../content/cec-letter-sentences';
+import { CEC_REVIEW_SENTENCES } from '../content/cec-review-sentences';
 import { LOOK_PATTERN_SENTENCES } from '../content/look/look-patterns';
 import { LOOK_READING_TEXTS } from '../content/look/look-reading-texts';
 import { LOOK_SKILL_WORDS, lookUnitForStage } from '../content/look/look-units';
+import { newKindStageSkills } from '../content/new-kind-stage-skills';
 import { ENGLISH_PATTERN_SENTENCES } from '../content/patterns';
 import { SEED_UNIT_1 } from '../content/seed-unit-1';
 import { ENGLISH_TOPIC_WORDS } from '../content/topics';
-import { unitForStage } from '../content/units';
+import { ENGLISH_UNITS, unitForStage } from '../content/units';
 import type { EnglishItem, EnglishPattern, EnglishSkillId, EnglishUnit } from '../english-types';
 import { SYNTHETIC_PACK } from '../fixtures/synthetic-pack';
 import { CONFUSABLE_LETTER, generateItem, poolFor } from './item-generators';
@@ -956,6 +958,92 @@ describe('generateItem for the three 3B kinds', () => {
       );
       if (rItem.kind !== 'same-initial-sound') continue;
       expect(rItem.choices.map((c) => c.word)).not.toContain('write');
+    }
+  });
+});
+
+// The 9 CEC review stages (stage 8 + one vocab review per block + the two
+// A–Z alphabet-order reviews), in stage order.
+const CEC_REVIEW_STAGES = [8, 15, 21, 27, 33, 39, 45, 48, 49] as const;
+
+describe('CEC review sentences (R277)', () => {
+  // These three kinds show no picture, so R277's image condition ("It is
+  // two o'clock" with a clock showing the right time, if an image exists)
+  // does not apply here; the bank's own factual checks live in
+  // cec-1b-content.test.ts (distinct blanks, o-clock number words).
+  it('the review-stage list matches the units marked kind review', () => {
+    expect(CEC_REVIEW_STAGES).toEqual(
+      ENGLISH_UNITS.filter((u) => u.kind === 'review').map((u) => u.stage),
+    );
+  });
+
+  it('listen-choose-sentence draws a review sentence at every CEC review stage', () => {
+    const reviewBank = Object.values(CEC_REVIEW_SENTENCES)
+      .flat()
+      .map((s) => s.join(' '));
+    for (const stage of CEC_REVIEW_STAGES) {
+      const unit = unitForStage(stage);
+      const pool = [...unit.skillIds, ...newKindStageSkills('cec', stage)];
+      expect(pool, `stage ${stage}`).toContain('en-listen-sentence');
+      for (let seed = 0; seed < 5; seed++) {
+        for (const tier of [1, 2, 3] as const) {
+          const item = generateItem(
+            'en-listen-sentence',
+            'listen-choose-sentence',
+            tier,
+            unit,
+            gen(seed * 10 + tier),
+          );
+          expect(item.kind).toBe('listen-choose-sentence');
+          if (item.kind !== 'listen-choose-sentence') continue;
+          const sentence = item.sentence.replace(/\.$/, '');
+          expect(reviewBank, `stage ${stage} seed ${seed}`).toContain(sentence);
+          expect(item.choices).toContain(item.sentence);
+          for (const choice of item.choices) {
+            if (choice === item.sentence) continue;
+            expect(diffWords(choice, item.sentence)).toBe(1);
+          }
+        }
+      }
+    }
+  });
+
+  it('fill-pattern draws how-many / i-am review sentences at every CEC review stage', () => {
+    const fillBank = [...CEC_REVIEW_SENTENCES['how-many'], ...CEC_REVIEW_SENTENCES['i-am']].map(
+      (s) => s.join(' '),
+    );
+    for (const stage of CEC_REVIEW_STAGES) {
+      const unit = unitForStage(stage);
+      for (let seed = 0; seed < 5; seed++) {
+        for (const tier of [1, 2, 3] as const) {
+          const item = generateItem(
+            'en-pattern-this-is',
+            'fill-pattern',
+            tier,
+            unit,
+            gen(seed * 10 + tier),
+          );
+          expect(item.kind).toBe('fill-pattern');
+          if (item.kind !== 'fill-pattern') continue;
+          expect(fillBank, `stage ${stage} seed ${seed}`).toContain(item.sentence.join(' '));
+          expect(item.blankIndex).toBe(item.sentence.length - 1);
+          expect(item.options).toContain(item.sentence[item.blankIndex] as string);
+        }
+      }
+    }
+  });
+
+  it('order-words draws the o-clock review sentences at every CEC review stage', () => {
+    const clockBank = CEC_REVIEW_SENTENCES['o-clock'].map((s) => s.join(' '));
+    for (const stage of CEC_REVIEW_STAGES) {
+      const unit = unitForStage(stage);
+      for (let seed = 0; seed < 5; seed++) {
+        const item = generateItem('en-pattern-this-is', 'order-words', 1, unit, gen(seed));
+        expect(item.kind).toBe('order-words');
+        if (item.kind !== 'order-words') continue;
+        expect(clockBank, `stage ${stage} seed ${seed}`).toContain(item.words.join(' '));
+        expect(item.words).toHaveLength(4);
+      }
     }
   });
 });
