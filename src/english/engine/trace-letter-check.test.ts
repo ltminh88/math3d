@@ -2,8 +2,10 @@
 // complete, a wrong start hints 'start', a jump over two checkpoints hints
 // 'direction' without advancing, one skipped checkpoint is forgiven,
 // multi-stroke letters need each stroke's own start dot. Anti-fill (R260,
-// R278): off-path travel, going backwards, and wandering before the dot all
-// end the stroke instead of completing the letter by luck.
+// R278, R279): off-path travel and wandering before the dot end the stroke
+// instead of completing the letter by luck; going backwards only hints
+// 'direction' and keeps progress (R279: resetting on a backward reading
+// broke correct traces at the 'B' waist and under hand jitter).
 import { describe, expect, it } from 'vitest';
 import type { TraceGlyph } from '../content/trace-glyphs-lower';
 import { TRACE_GLYPHS_LOWER } from '../content/trace-glyphs-lower';
@@ -32,6 +34,89 @@ const traceAll = (glyph: TraceGlyph, jitter: (p: TracePoint) => TracePoint = (p)
     for (const p of sampleTraceStroke(stroke.d)) results.push(checker.addPoint(jitter(p)));
   }
   return { checker, results };
+};
+
+const ALL_GLYPHS: TraceGlyph[] = [
+  ...Object.values(TRACE_GLYPHS_LOWER),
+  ...Object.values(TRACE_GLYPHS_UPPER),
+] as TraceGlyph[];
+
+// Deterministic RNG for the R279 simulation (seeded per glyph/seed/gap/jitter).
+const mulberry32 = (seed: number) => {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+};
+
+// Simulates one correct trace per glyph per seed: samples ~gap units apart
+// along each stroke, jittered uniformly by ±jitter, fed the way the pad
+// does (beginDrag per stroke, stop feeding a stroke at strokeDone). A glyph
+// fails when any of its strokes never completes. Returns the failing
+// "letter#seed" ids and the total hints over all 260 traces.
+const simulateCorrectTraces = (
+  gap: number,
+  jitter: number,
+  seeds: number,
+): { fails: string[]; hints: number } => {
+  const fails: string[] = [];
+  let hints = 0;
+  for (const glyph of ALL_GLYPHS) {
+    for (let seed = 0; seed < seeds; seed++) {
+      const rng = mulberry32(seed * 1000 + gap * 100 + jitter * 10 + glyph.letter.charCodeAt(0));
+      const checker = createTraceChecker(glyph);
+      let ok = true;
+      for (const stroke of glyph.strokes) {
+        checker.beginDrag();
+        const total = tracePathArc(stroke.d).total;
+        const samples = sampleTraceStroke(stroke.d, Math.max(2, Math.floor(total / gap) + 1));
+        let strokeDone = false;
+        for (const p of samples) {
+          const q: TracePoint = {
+            x: p.x + (jitter === 0 ? 0 : (rng() * 2 - 1) * jitter),
+            y: p.y + (jitter === 0 ? 0 : (rng() * 2 - 1) * jitter),
+          };
+          const r = checker.addPoint(q);
+          if (r.hint !== null) hints++;
+          if (r.strokeDone) {
+            strokeDone = true;
+            break;
+          }
+        }
+        if (!strokeDone) {
+          ok = false;
+          break;
+        }
+      }
+      if (!ok) fails.push(`${glyph.letter}#${seed}`);
+    }
+  }
+  return { fails, hints };
+};
+
+// Main (dcdd8ab) measured in THIS harness by a temp probe (R279
+// calibration): failures / 260 traces and hints / 260 traces per gap and
+// jitter. The PR must be no worse than these on both counts.
+const MAIN_BASELINE: Record<number, Record<number, { fail: number; hints: number }>> = {
+  2: {
+    0: { fail: 0, hints: 5 },
+    3: { fail: 0, hints: 418 },
+    5: { fail: 2, hints: 1215 },
+  },
+  4: {
+    0: { fail: 0, hints: 0 },
+    3: { fail: 1, hints: 52 },
+    5: { fail: 5, hints: 219 },
+  },
+  6: {
+    0: { fail: 0, hints: 0 },
+    3: { fail: 35, hints: 19 },
+    5: { fail: 73, hints: 83 },
+  },
 };
 
 describe('createTraceChecker', () => {
@@ -255,10 +340,13 @@ describe('createTraceChecker', () => {
     expect(last).toMatchObject({ allDone: true });
   });
 
-  it('going back over a passed checkpoint ends the stroke (R278 anti-fill)', () => {
+  it('going back over a passed checkpoint hints direction but keeps progress (R279)', () => {
     // A zigzag's return sweep used to bank the progress its outward sweep
-    // made. Back to checkpoint 2, far from the start dot so it is a
-    // reversal, not a resume: the stroke ends and hints 'direction'.
+    // made — but resetting the stroke on a backward reading broke correct
+    // traces: a shaky hand, and the 'B' waist where the path doubles back,
+    // both read as going backwards. So a backward point only hints
+    // 'direction'; the next checkpoint is still accepted and the stroke
+    // completes without a restart.
     const checker = createTraceChecker(lineGlyph);
     const cps = sampleTraceStroke(lineGlyph.strokes[0]?.d as string);
     for (const p of cps.slice(0, 7)) checker.addPoint(p);
@@ -266,12 +354,10 @@ describe('createTraceChecker', () => {
       strokeDone: false,
       hint: 'direction',
     });
-    // Progress is gone: the next checkpoint now reads as a wrong start.
-    expect(checker.addPoint(cps[7] as TracePoint)).toMatchObject({ hint: 'start' });
-    // Restarting at the dot works, and the stroke still completes.
-    expect(checker.addPoint(cps[0] as TracePoint).hint).toBeNull();
-    let last = checker.addPoint(cps[1] as TracePoint);
-    for (const p of cps.slice(2)) last = checker.addPoint(p);
+    // Progress survived: the next checkpoint is accepted, not a wrong start.
+    expect(checker.addPoint(cps[7] as TracePoint).hint).toBeNull();
+    let last = checker.addPoint(cps[8] as TracePoint);
+    for (const p of cps.slice(9)) last = checker.addPoint(p);
     expect(last).toMatchObject({ allDone: true });
   });
 
@@ -323,9 +409,10 @@ describe('createTraceChecker', () => {
   it('a fast zigzag (8 and 12 units/event, horizontal and vertical, 1 and 3 drags) completes no glyph (R278 anti-fill)', () => {
     // A fast scribble's samples are sparse, so counting off-path points
     // let it through (R278: horizontal 12 u/ev passed c s z S Z, vertical
-    // passed l w M N W). Counting off-path distance, ending the stroke on
-    // a reversal, and refusing a start after 200 units of wandering block
-    // every variant; each runs all 52 glyphs and none may complete.
+    // passed l w M N W). Counting off-path distance and refusing a start
+    // after 200 units of wandering block every variant (R279: a backward
+    // reading only hints now, so the zigzag is stopped by those two rules);
+    // each runs all 52 glyphs and none may complete.
     const zigzag = (step: number, vertical: boolean): TracePoint[] => {
       const pts: TracePoint[] = [];
       let dir = 1;
@@ -358,6 +445,31 @@ describe('createTraceChecker', () => {
               ).toBe(false);
             }
           }
+        }
+      }
+    }
+  });
+
+  it('a simulated correct trace is no worse than main (R279)', () => {
+    // R279: the R278 reversal reset broke correct traces (reviewer: 186/260
+    // fails at 2 u/ev ±3 vs 0 on main; a perfect 'B' never finished its
+    // second stroke). The fix restores hint-only for a backward reading.
+    // This simulates a correct trace — 52 glyphs x 5 seeds at 2/4/6
+    // units/event with uniform jitter ±0/±3/±5 — and bounds the PR by main
+    // (MAIN_BASELINE above). Perfect strokes (jitter 0) must pass for
+    // EVERY letter, including B (waist), f, i, j. Fast scribble stays
+    // blocked by the zigzag tests above.
+    for (const gap of [2, 4, 6]) {
+      for (const jitter of [0, 3, 5]) {
+        const { fails, hints } = simulateCorrectTraces(gap, jitter, 5);
+        const base = MAIN_BASELINE[gap]?.[jitter] as { fail: number; hints: number };
+        expect(
+          fails.length,
+          `gap ${gap} jit ±${jitter}: failures ${fails.join(',')}`,
+        ).toBeLessThanOrEqual(base.fail);
+        expect(hints, `gap ${gap} jit ±${jitter}: hints`).toBeLessThanOrEqual(base.hints);
+        if (jitter === 0) {
+          expect(fails, `gap ${gap}: a perfect stroke must pass every letter`).toHaveLength(0);
         }
       }
     }

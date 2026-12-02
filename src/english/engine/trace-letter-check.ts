@@ -207,25 +207,24 @@ export function createTraceChecker(glyph: TraceGlyph): TraceChecker {
     // How far along the stroke the pointer has travelled, with a near-tie
     // broken toward the next checkpoint (the closing point of a looped
     // stroke shares its coordinates with the start dot). Going back more
-    // than T behind the last passed checkpoint is going the wrong way —
-    // and ends the stroke (R278): a zigzag's return sweep used to bank the
-    // progress its outward sweep made, so the letter completed sweep by
-    // sweep. A real trace never travels backwards along its stroke (a
-    // shaky hand jitters by far less than T, and a point still on the
-    // first side of a sharp corner projects ahead of the last checkpoint,
-    // not behind it), so ending here only costs a child who genuinely
-    // went the wrong way a restart at the dot. Returning to the next
-    // checkpoint after a rejected jump is a recovery, not a reversal, so
-    // this is judged against the checker's own progress, not the furthest
-    // point ever reached.
+    // than T behind the last passed checkpoint only hints 'direction' and
+    // keeps the progress (R279 — it must NOT reset the stroke). The
+    // projection is a nearest-point read, so it can legitimately jump
+    // backwards: a shaky hand jitters the point across the path, and where
+    // the path nearly touches itself the projection flips to the other
+    // side — the 'B' waist (48,46), where the second stroke's curve
+    // doubles back, reset a perfect trace under the R278 rule and the
+    // letter could never complete. A hint costs the child nothing if the
+    // next points keep going forward; the anti-fill work is done by the
+    // off-path-distance rule and the pre-start budget instead, which a
+    // scribble cannot dodge. Returning to the next checkpoint after a
+    // rejected jump is a recovery, not a reversal, so this is judged
+    // against the checker's own progress, not the furthest point ever
+    // reached.
     const sNext = (arc.total * next) / (cps.length - 1);
     const sPrev = next > 0 ? (arc.total * (next - 1)) / (cps.length - 1) : 0;
     const s = projectTraceArc(arc, point, sNext);
     if (next > 0 && s < sPrev - TRACE_CHECK_T) {
-      started = false;
-      next = 0;
-      skipped = 0;
-      offDist = 0;
       return progress(false, 'direction');
     }
     // Arc guard for a sharp corner (see the header): a point may only
