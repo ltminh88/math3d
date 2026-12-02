@@ -24,7 +24,7 @@ export const LOOK_READING_TEXTS: readonly LookReadingText[] = [
     lines: ['This is my bag.', 'It is red.', 'My book is in the bag.'],
     questions: [
       { prompt: 'What color is the bag?', choices: ['red', 'blue', 'green'], answer: 'red' },
-      { prompt: 'What is in the bag?', choices: ['book', 'pen', 'ruler'], answer: 'book' },
+      { prompt: 'What is in the bag?', choices: ['book', 'bed', 'lion'], answer: 'book' },
     ],
   },
   {
@@ -103,7 +103,7 @@ export const LOOK_READING_TEXTS: readonly LookReadingText[] = [
     unit: 8,
     lines: ['This is a cow.', 'The cow can run.', 'I like the cow.'],
     questions: [
-      { prompt: 'What can the cow do?', choices: ['run', 'swim', 'fly'], answer: 'run' },
+      { prompt: 'What can the cow do?', choices: ['run', 'sing', 'fly'], answer: 'run' },
       { prompt: 'What do I like?', choices: ['cow', 'pig', 'duck'], answer: 'cow' },
     ],
   },
@@ -121,10 +121,10 @@ export const LOOK_READING_TEXTS: readonly LookReadingText[] = [
   },
   {
     unit: 10,
-    lines: ['Milk is white.', 'Bread is good.'],
+    lines: ['Milk is white.', 'I like the bread.'],
     questions: [
       { prompt: 'What is white?', choices: ['milk', 'apples', 'juice'], answer: 'milk' },
-      { prompt: 'What is good?', choices: ['bread', 'fish', 'eggs'], answer: 'bread' },
+      { prompt: 'What do I like?', choices: ['bread', 'fish', 'eggs'], answer: 'bread' },
     ],
   },
   {
@@ -141,7 +141,7 @@ export const LOOK_READING_TEXTS: readonly LookReadingText[] = [
     questions: [
       {
         prompt: 'What do I play?',
-        choices: ['soccer', 'basketball', 'games'],
+        choices: ['soccer', 'bike', 'book'],
         answer: 'soccer',
       },
       {

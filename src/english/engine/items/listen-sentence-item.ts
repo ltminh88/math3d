@@ -181,11 +181,14 @@ export function listenSentenceItem(
     if (!distractors.includes(option.text)) distractors.push(option.text);
   }
   const sentence = (words as readonly string[]).join(' ');
+  // R271 nit: the choices show with punctuation — a question ends with '?',
+  // a statement with '.'.
+  const punctuate = (text: string): string => (isQuestionBank ? `${text}?` : `${text}.`);
   return {
     kind: 'listen-choose-sentence',
     skillId,
     source: 'own',
-    sentence,
-    choices: shuffle(rng, [sentence, ...distractors]),
+    sentence: punctuate(sentence),
+    choices: shuffle(rng, [punctuate(sentence), ...distractors.map(punctuate)]),
   };
 }

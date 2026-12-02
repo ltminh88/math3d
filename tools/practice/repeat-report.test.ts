@@ -343,8 +343,13 @@ describe('repeat meter guard', () => {
  * pool follows the map, and the signature is the child-visible content
  * (choices sorted — the shuffle order is not content). Tier 2 is the full
  * form (3 choices where the kind has them). Measured 2026-12-01 with the
- * report params (2000 draws): listen 1484, read 93, initial-sound 2000 —
- * the thresholds below keep a margin under those numbers.
+ * report params (2000 draws): listen 1484, read 93, initial-sound 2000.
+ * R271 cut the read ceiling to 55 (the No-rule: only the 4 exclusive
+ * questions — 2 colour, 1 place, 1 count — still produce a "No", so the
+ * false-No forms are gone by design; 12 texts x 2 questions give 24 Wh
+ * forms + 31 yes-no forms). The read threshold below keeps a margin under
+ * that new ceiling; the other thresholds keep a margin under the 2026-12-01
+ * numbers.
  */
 describe('3B repeat rows', () => {
   function pairsFor(
@@ -383,7 +388,7 @@ describe('3B repeat rows', () => {
 
   it.each([
     ['listen-choose-sentence', 1000],
-    ['read-and-answer', 80],
+    ['read-and-answer', 50],
     ['same-initial-sound', 1500],
   ] as const)('%s clears its distinct-items bar', (kind, minDistinct) => {
     const pairs = pairsFor(kind);

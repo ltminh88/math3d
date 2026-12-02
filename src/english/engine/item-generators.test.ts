@@ -11,8 +11,14 @@ import { unitForStage } from '../content/units';
 import type { EnglishItem, EnglishPattern, EnglishSkillId, EnglishUnit } from '../english-types';
 import { SYNTHETIC_PACK } from '../fixtures/synthetic-pack';
 import { CONFUSABLE_LETTER, generateItem, poolFor } from './item-generators';
-import { initialSoundOf, soundOfLetter } from './items/initial-sound-item';
-import { yesNoQuestion } from './items/read-answer-item';
+import {
+  initialSoundOf,
+  isAnswerWord,
+  isDistractorWord,
+  isHumanWord,
+  soundOfLetter,
+} from './items/initial-sound-item';
+import { noIsValid, yesNoQuestion } from './items/read-answer-item';
 
 const gen = (seed: number) => mulberry32(seed);
 
@@ -376,7 +382,8 @@ describe('generateItem for the three 3B kinds', () => {
           );
           expect(item.kind).toBe('listen-choose-sentence');
           if (item.kind !== 'listen-choose-sentence') continue;
-          expect(item.sentence).toBe(sentence);
+          // R271 nit: choices show with punctuation (a statement ends '.').
+          expect(item.sentence).toBe(`${sentence}.`);
           expect(item.sentence.split(' ').length).toBeLessThanOrEqual(6);
           expect(item.choices).toContain(item.sentence);
           expect(item.choices.length).toBeGreaterThanOrEqual(2);
@@ -472,8 +479,8 @@ describe('generateItem for the three 3B kinds', () => {
         );
         expect(item.kind).toBe('listen-choose-sentence');
         if (item.kind !== 'listen-choose-sentence') continue;
-        expect(item.sentence).toBe("We're at the beach");
-        expect([...item.choices].sort()).toEqual(["We're at the beach", "We're at the park"]);
+        expect(item.sentence).toBe("We're at the beach.");
+        expect([...item.choices].sort()).toEqual(["We're at the beach.", "We're at the park."]);
       }
     }
   });
@@ -525,7 +532,7 @@ describe('generateItem for the three 3B kinds', () => {
     // [prompt, answer, yes-question, no-question from the first wrong choice]
     const expected: [string, string, string, string][] = [
       ['What color is the bag?', 'red', 'Is the bag red?', 'Is the bag blue?'],
-      ['What is in the bag?', 'book', 'Is the book in the bag?', 'Is the pen in the bag?'],
+      ['What is in the bag?', 'book', 'Is the book in the bag?', 'Is the bed in the bag?'],
       ['What is big and red?', 'ball', 'Is the ball big and red?', 'Is the doll big and red?'],
       ['What do I like?', 'ball', 'Do I like the ball?', 'Do I like the car?'],
       ['Who is a teacher?', 'he', 'Is he a teacher?', 'Is she a teacher?'],
@@ -553,15 +560,15 @@ describe('generateItem for the three 3B kinds', () => {
         'Is the school near the park?',
         'Is the shop near the park?',
       ],
-      ['What can the cow do?', 'run', 'Can the cow run?', 'Can the cow swim?'],
+      ['What can the cow do?', 'run', 'Can the cow run?', 'Can the cow sing?'],
       ['What do I like?', 'cow', 'Do I like the cow?', 'Do I like the pig?'],
       ['What color is the dress?', 'blue', 'Is the dress blue?', 'Is the dress red?'],
       ['What do I like?', 'dress', 'Do I like the dress?', 'Do I like the shirt?'],
       ['What is white?', 'milk', 'Is the milk white?', 'Are the apples white?'],
-      ['What is good?', 'bread', 'Is the bread good?', 'Is the fish good?'],
+      ['What do I like?', 'bread', 'Do I like the bread?', 'Do I like the fish?'],
       ['What is blue?', 'sea', 'Is the sea blue?', 'Is the sand blue?'],
       ['What do I like?', 'sea', 'Do I like the sea?', 'Do I like the sand?'],
-      ['What do I play?', 'soccer', 'Do I play soccer?', 'Do I play basketball?'],
+      ['What do I play?', 'soccer', 'Do I play soccer?', 'Do I play bike?'],
       ['What do I like?', 'soccer', 'Do I like soccer?', 'Do I like basketball?'],
     ];
     const all = LOOK_READING_TEXTS.flatMap((t) => t.questions);
@@ -590,9 +597,50 @@ describe('generateItem for the three 3B kinds', () => {
     }
     expect(seen.size).toBe(24);
     expect(() => yesNoQuestion('Why is the sky blue?', 'blue')).toThrow('no yes/no pattern');
+    // R271: "Does baby have…" takes 'the'.
+    expect(yesNoQuestion('Who has a big bag?', 'baby')).toBe('Does the baby have a big bag?');
   });
 
-  it('same-initial-sound: the sound rule keeps c/k, s/circle and ch apart', () => {
+  it('read-and-answer: "No" only when the text states the opposite (R271)', () => {
+    // Direct rule: color, place and count are exclusive (the text states the
+    // answer); "like" is a No only with an explicit "don't like" line; every
+    // other shape never says No.
+    const u1 = LOOK_READING_TEXTS[0] as (typeof LOOK_READING_TEXTS)[number];
+    expect(noIsValid('What color is the bag?', 'blue', 'red', u1.lines)).toBe(true);
+    expect(noIsValid('What is in the bag?', 'bed', 'book', u1.lines)).toBe(false);
+    const u6 = LOOK_READING_TEXTS[5] as (typeof LOOK_READING_TEXTS)[number];
+    expect(noIsValid('Where is the table?', 'bedroom', 'kitchen', u6.lines)).toBe(true);
+    expect(noIsValid('What is in the kitchen?', 'garden', 'table', u6.lines)).toBe(false);
+    const u5 = LOOK_READING_TEXTS[4] as (typeof LOOK_READING_TEXTS)[number];
+    expect(noIsValid('How many hands do I have?', 'three', 'two', u5.lines)).toBe(true);
+    expect(noIsValid('What are big?', 'nose', 'hands', u5.lines)).toBe(false);
+    const u10 = LOOK_READING_TEXTS[9] as (typeof LOOK_READING_TEXTS)[number];
+    expect(noIsValid('What do I like?', 'fish', 'bread', u10.lines)).toBe(false);
+    expect(
+      noIsValid('What do I like?', 'fish', 'bread', ['I like bread.', "I don't like fish."]),
+    ).toBe(true);
+    // Generated items: a "No" always traces back to a No-valid derivation.
+    for (const [index, stage] of LOOK_READ_STAGES.entries()) {
+      const unit = lookUnitForStage(stage);
+      const text = LOOK_READING_TEXTS[index] as (typeof LOOK_READING_TEXTS)[number];
+      for (let seed = 0; seed < 40; seed++) {
+        const item = generateItem('en-look-read-answer', 'read-and-answer', 1, unit, gen(seed));
+        if (item.kind !== 'read-and-answer') continue;
+        if (item.answer !== 'No') continue;
+        const derived = text.questions.flatMap((q) =>
+          q.choices
+            .filter((c) => c !== q.answer)
+            .map((word) => ({ q, word, derived: yesNoQuestion(q.prompt, word) })),
+        );
+        const hit = derived.find((d) => d.derived === item.question);
+        expect(hit, `${item.question} has no derivation`).toBeDefined();
+        if (!hit) continue;
+        expect(noIsValid(hit.q.prompt, hit.word, hit.q.answer, text.lines)).toBe(true);
+      }
+    }
+  });
+
+  it('same-initial-sound: the sound rule keeps c/k, s/circle and ch apart (R271: digraphs, case, qu)', () => {
     expect(initialSoundOf('cat')).toBe('k');
     expect(initialSoundOf('kite')).toBe('k');
     expect(initialSoundOf('circle')).toBe('s');
@@ -602,6 +650,49 @@ describe('generateItem for the three 3B kinds', () => {
     expect(soundOfLetter('c')).toBe('k');
     expect(soundOfLetter('k')).toBe('k');
     expect(soundOfLetter('s')).toBe('s');
+    // R271: every digraph is its own sound, never its first letter's.
+    expect(initialSoundOf('sharpener')).toBe('sh');
+    expect(initialSoundOf('shower')).toBe('sh');
+    expect(initialSoundOf('three')).toBe('th');
+    expect(initialSoundOf('phone')).toBe('f');
+    expect(initialSoundOf('whale')).toBe('w');
+    expect(initialSoundOf('knight')).toBe('n');
+    expect(initialSoundOf('write')).toBe('r');
+    expect(initialSoundOf('quack')).toBe('kw');
+    expect(initialSoundOf('queen')).toBe('kw');
+    expect(initialSoundOf('eye')).toBe('ai');
+    expect(initialSoundOf('xylophone')).toBe('z');
+    expect(soundOfLetter('q')).toBe('kw');
+    // Case is normalised: 'TV' sounds like 't', never a separate 'T'.
+    expect(initialSoundOf('TV')).toBe('t');
+    expect(soundOfLetter('T')).toBe('t');
+    // Answers: digraph starts and long vowels are out, 'qu' stays for 'q'.
+    expect(isAnswerWord('whale', 'w')).toBe(false);
+    expect(isAnswerWord('write', 'w')).toBe(false);
+    expect(isAnswerWord('write', 'r')).toBe(false);
+    expect(isAnswerWord('sharpener', 's')).toBe(false);
+    expect(isAnswerWord('arm', 'a')).toBe(false);
+    expect(isAnswerWord('aunt', 'a')).toBe(false);
+    expect(isAnswerWord('artist', 'a')).toBe(false);
+    expect(isAnswerWord('unicorn', 'u')).toBe(false);
+    expect(isAnswerWord('eye', 'e')).toBe(false);
+    expect(isAnswerWord('xylophone', 'x')).toBe(false);
+    expect(isAnswerWord('xylophone', 'z')).toBe(false);
+    expect(isAnswerWord('TV', 't')).toBe(false);
+    expect(isAnswerWord('quack', 'q')).toBe(true);
+    expect(isAnswerWord('queen', 'q')).toBe(true);
+    expect(isAnswerWord('cat', 'c')).toBe(true);
+    // Distractors: no word starting with the target letter (chair/circle for
+    // 'c'), no 'qu' word for 'c'/'k', no 'write' for 'r'.
+    expect(isDistractorWord('chair', 'c', 'k')).toBe(false);
+    expect(isDistractorWord('circle', 'c', 'k')).toBe(false);
+    expect(isDistractorWord('kite', 'c', 'k')).toBe(false);
+    expect(isDistractorWord('queen', 'c', 'k')).toBe(false);
+    expect(isDistractorWord('quilt', 'k', 'k')).toBe(false);
+    expect(isDistractorWord('write', 'r', 'r')).toBe(false);
+    expect(isDistractorWord('tiger', 't', 't')).toBe(false);
+    expect(isDistractorWord('TV', 't', 't')).toBe(false);
+    expect(isDistractorWord('dog', 'c', 'k')).toBe(true);
   });
 
   it('same-initial-sound: CEC letter stages — 6 pictures, 1–3 answers sharing the letter, distractors a different sound', () => {
@@ -618,7 +709,12 @@ describe('generateItem for the three 3B kinds', () => {
         );
         expect(item.kind).toBe('same-initial-sound');
         if (item.kind !== 'same-initial-sound') continue;
-        expect(item.sound).toBe(letter);
+        // R271: the X unit never drills 'x' — it drills 'u'/'v' from its own words.
+        if (stage === 43) {
+          expect(['u', 'v']).toContain(item.sound);
+        } else {
+          expect(item.sound).toBe(letter);
+        }
         // Tier 1 shows the letter; the hear-only form is tier 2–3.
         expect(item.hearOnly).toBeUndefined();
         expect(item.choices).toHaveLength(6);
@@ -628,9 +724,12 @@ describe('generateItem for the three 3B kinds', () => {
         expect(item.answers.length).toBeGreaterThanOrEqual(1);
         expect(item.answers.length).toBeLessThanOrEqual(3);
         expect(new Set(item.choices.map((c) => c.word)).size).toBe(6);
-        const targetSound = soundOfLetter(letter);
+        // R271: at most one human picture in the grid.
+        const humans = item.choices.filter((c) => isHumanWord(c.word));
+        expect(humans.length).toBeLessThanOrEqual(1);
+        const targetSound = soundOfLetter(item.sound);
         for (const word of item.answers) {
-          expect(word[0]).toBe(letter);
+          expect(word[0]).toBe(item.sound);
           expect(initialSoundOf(word)).toBe(targetSound);
           expect(item.choices.map((c) => c.word)).toContain(word);
         }
@@ -665,6 +764,9 @@ describe('generateItem for the three 3B kinds', () => {
         expect(item.answers.length).toBeGreaterThanOrEqual(1);
         expect(item.answers.length).toBeLessThanOrEqual(3);
         expect(new Set(item.choices.map((c) => c.word)).size).toBe(6);
+        // R271: at most one human picture in the grid.
+        const humans = item.choices.filter((c) => isHumanWord(c.word));
+        expect(humans.length).toBeLessThanOrEqual(1);
         const targetSound = soundOfLetter(item.sound);
         for (const word of item.answers) {
           expect(word[0]).toBe(item.sound);
@@ -681,7 +783,7 @@ describe('generateItem for the three 3B kinds', () => {
     }
   });
 
-  it('same-initial-sound: tier 2–3 hides the letter (hear-only form)', () => {
+  it('same-initial-sound: tier 2–3 shows the letter too (R271: hearOnly off until Phase 4 audio)', () => {
     for (const tier of [2, 3] as const) {
       const item = generateItem(
         'en-initial-sound-match',
@@ -692,11 +794,11 @@ describe('generateItem for the three 3B kinds', () => {
       );
       expect(item.kind).toBe('same-initial-sound');
       if (item.kind !== 'same-initial-sound') continue;
-      expect(item.hearOnly).toBe(true);
+      expect(item.hearOnly).toBeUndefined();
     }
   });
 
-  it('same-initial-sound: a "c" target never draws a "k" distractor, an "s" target never draws "circle"', () => {
+  it('same-initial-sound: a "c" target never draws a "k"/"qu" distractor, an "s" target never draws "circle", an "r" target never draws "write"', () => {
     for (let seed = 0; seed < 100; seed++) {
       const cItem = generateItem(
         'en-initial-sound-match',
@@ -709,6 +811,9 @@ describe('generateItem for the three 3B kinds', () => {
       for (const choice of cItem.choices) {
         if (cItem.answers.includes(choice.word)) continue;
         expect(initialSoundOf(choice.word)).not.toBe('k');
+        // R271: no 'qu' word and no word starting with 'c' distracts for 'c'.
+        expect(initialSoundOf(choice.word)).not.toBe('kw');
+        expect(choice.word[0]).not.toBe('c');
       }
       const sItem = generateItem(
         'en-initial-sound-match',
@@ -724,6 +829,18 @@ describe('generateItem for the three 3B kinds', () => {
         expect(choice.word).not.toBe('circle');
       }
       expect(sItem.answers).not.toContain('circle');
+    }
+    // R271: an 'r' target never draws 'write' (its sound is /r/).
+    for (let seed = 0; seed < 50; seed++) {
+      const rItem = generateItem(
+        'en-initial-sound-match',
+        'same-initial-sound',
+        1,
+        unitForStage(35),
+        gen(seed),
+      );
+      if (rItem.kind !== 'same-initial-sound') continue;
+      expect(rItem.choices.map((c) => c.word)).not.toContain('write');
     }
   });
 });

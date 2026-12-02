@@ -73,7 +73,7 @@ export function stageMapSkills(book: EnglishBook, stage: number): readonly Engli
 }
 
 /** Skills of stages before `stage`, in stage order, deduped (the review pool). */
-function earlierSkillIds(book: EnglishBook, stage: number): EnglishSkillId[] {
+export function earlierSkillIds(book: EnglishBook, stage: number): EnglishSkillId[] {
   const seen = new Set<EnglishSkillId>();
   const out: EnglishSkillId[] = [];
   for (let s = 1; s < stage; s++) {
@@ -89,13 +89,37 @@ function earlierSkillIds(book: EnglishBook, stage: number): EnglishSkillId[] {
 
 /**
  * The unit that owns `skillId` among the stages before `stage` — a review
- * round drills the skill from its own unit's words. Falls back to the
- * current unit when no earlier unit owns the skill.
+ * round drills the skill from its own unit's words. A stage-map skill (3A
+ * trace, 3B new kinds) owns no unit's `skillIds`, so the map is searched
+ * too (R271: without it the review fell back to the current unit and the
+ * initial-sound generator threw "no answer word" at the recog stages).
+ * Falls back to the current unit when no earlier unit owns the skill.
  */
-function unitForSkill(book: EnglishBook, stage: number, skillId: EnglishSkillId): EnglishUnit {
+export function unitForSkill(
+  book: EnglishBook,
+  stage: number,
+  skillId: EnglishSkillId,
+): EnglishUnit {
+  // Three passes. A review unit's skillIds is the blanket catalog, not the
+  // skill's home — so first look for a real (non-review) home: a unit that
+  // lists the skill, or a stage map that does. Then a review stage whose map
+  // introduces the skill (Look 17 for initial-sound). Only if the skill
+  // lives nowhere else (e.g. the VR1 numbers topic, which only the stage-8
+  // review catalog lists) fall back to a review unit's catalog. R271: CEC 14
+  // reviews initial-sound from stage 10 'A', Look 49 from stage 17 — not
+  // from the whole-bank review unit, and never from the current recog unit.
+  const home = (s: number): EnglishUnit => book.unitForStage(s);
+  const inUnit = (s: number): boolean => home(s).skillIds.includes(skillId);
+  const inMap = (s: number): boolean => stageMapSkills(book, s).includes(skillId);
+  const isReview = (s: number): boolean => home(s).kind === 'review';
   for (let s = 1; s < stage; s++) {
-    const unit = book.unitForStage(s);
-    if (unit.skillIds.includes(skillId)) return unit;
+    if (!isReview(s) && (inUnit(s) || inMap(s))) return home(s);
+  }
+  for (let s = 1; s < stage; s++) {
+    if (isReview(s) && inMap(s)) return home(s);
+  }
+  for (let s = 1; s < stage; s++) {
+    if (isReview(s) && inUnit(s)) return home(s);
   }
   return book.unitForStage(stage);
 }

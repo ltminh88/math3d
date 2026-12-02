@@ -126,7 +126,9 @@ async function answerRight(page: Page, tap: boolean): Promise<void> {
   if (
     expected.kind === 'listen-pick-picture' ||
     expected.kind === 'letter-pick' ||
-    expected.kind === 'fill-pattern'
+    expected.kind === 'fill-pattern' ||
+    expected.kind === 'listen-choose-sentence' ||
+    expected.kind === 'read-and-answer'
   ) {
     await tapOrClick(page.locator('.english-choice-grid .english-choice').nth(expected.index), tap);
   } else if (expected.kind === 'match-pairs') {
@@ -150,8 +152,8 @@ async function answerRight(page: Page, tap: boolean): Promise<void> {
     await traceLetter(page, expected.letter);
     return;
   } else {
-    if (expected.kind !== 'order-words')
-      throw new Error(`answer helper: unexpected kind ${expected.kind}`);
+    if (expected.kind !== 'order-words' && expected.kind !== 'same-initial-sound')
+      throw new Error(`answer helper: unexpected kind ${(expected as { kind: string }).kind}`);
     for (const word of expected.words) {
       await tapOrClick(page.getByRole('button', { name: word, exact: true }), tap);
     }
@@ -167,7 +169,9 @@ async function answerWrongGrid(page: Page, tap: boolean): Promise<boolean> {
   if (
     expected.kind !== 'listen-pick-picture' &&
     expected.kind !== 'letter-pick' &&
-    expected.kind !== 'fill-pattern'
+    expected.kind !== 'fill-pattern' &&
+    expected.kind !== 'listen-choose-sentence' &&
+    expected.kind !== 'read-and-answer'
   )
     return false;
   const count = await page.locator('.english-choice-grid .english-choice').count();

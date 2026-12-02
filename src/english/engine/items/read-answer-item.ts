@@ -11,6 +11,10 @@
 //   white?", "Are the hands big?"), and sports take no 'the' ("Do I like
 //   soccer?", but "Do I like the ball?"). Every one of the 24 reading
 //   questions derives — the test pins each Yes/No pair by hand.
+// R271: a "No" is only asked when the text states the opposite — a color, a
+// place, a count, or an explicit "don't like". Anything else only asks about
+// what the text says ("Are the eggs good?" is never a No: the text never says
+// the eggs are not good). "Does baby have…" takes 'the' ("Does the baby…").
 // A review or daily round has no U number in the title: the unit is drawn
 // by rng (R238 accepts this for review draws).
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
@@ -46,7 +50,8 @@ export function yesNoQuestion(prompt: string, word: string): string {
   }
   match = /^Who has a (.+)\?$/.exec(prompt);
   if (match) {
-    return `Does ${word} have a ${match[1]}?`;
+    // 'baby' takes 'the' ("Does the baby have…"); mom/dad read as names.
+    return `Does ${word === 'baby' ? 'the baby' : word} have a ${match[1]}?`;
   }
   match = /^How many (.+) do I have\?$/.exec(prompt);
   if (match) {
@@ -74,6 +79,57 @@ export function yesNoQuestion(prompt: string, word: string): string {
   throw new Error(`yesNoQuestion: no yes/no pattern for "${prompt}"`);
 }
 
+/**
+ * Whether a "No" about `word` is valid for `prompt` given the text `lines`
+ * (R271): only when the text states the opposite. A color, a place and a
+ * count are exclusive — the text stating the answer rules the other choices
+ * out. "Do I like …?" is a No only when the text says "I don't like" that
+ * word. Every other shape only ever asks Yes.
+ */
+export function noIsValid(
+  prompt: string,
+  word: string,
+  answer: string,
+  lines: readonly string[],
+): boolean {
+  let match: RegExpExecArray | null;
+  match = /^What color is the (.+)\?$/.exec(prompt);
+  if (match) {
+    const subject = (match[1] as string).toLowerCase();
+    return lines.some((line) => {
+      const l = line.toLowerCase().replace(/[.!?]$/, '');
+      if (l.includes(`${subject} is ${answer}`)) return true;
+      // The colour may be stated through a pronoun: 'This is my bag.' +
+      // 'It is red.' — the subject is introduced in another line.
+      if (l === `it is ${answer}` || l === `she is ${answer}` || l === `he is ${answer}`) {
+        return lines.some((other) => other.toLowerCase().includes(subject));
+      }
+      return false;
+    });
+  }
+  match = /^Where is the (.+)\?$/.exec(prompt);
+  if (match) {
+    const subject = (match[1] as string).toLowerCase();
+    return lines.some((line) => {
+      const lower = line.toLowerCase();
+      return (
+        lower.includes(subject) &&
+        [`in the ${answer}`, `on the ${answer}`, `under the ${answer}`, `near the ${answer}`].some(
+          (place) => lower.includes(place),
+        )
+      );
+    });
+  }
+  match = /^How many (.+) do I have\?$/.exec(prompt);
+  if (match) {
+    return lines.some((line) => line.includes(`${answer} ${match[1] as string}`));
+  }
+  if (/^What do I like\?$/.test(prompt)) {
+    return lines.some((line) => line.includes(`don't like ${word}`));
+  }
+  return false;
+}
+
 export function readAnswerItem(
   skillId: EnglishSkillId,
   _tier: SkillTier,
@@ -98,14 +154,19 @@ export function readAnswerItem(
       answer: question.answer,
     };
   }
-  const isYes = rng() < 0.5;
   const wrongPool = question.choices.filter((c) => c !== question.answer);
   // "Who is a teacher?" answers are pronouns: the No subject must be he/she,
   // never 'they' — "Is they a teacher?" is ungrammatical.
   const wrongWords = /^Who is a /.test(question.prompt)
     ? wrongPool.filter((c) => c === 'he' || c === 'she')
     : wrongPool;
-  const word = isYes ? question.answer : pick(rng, wrongWords);
+  // R271: a "No" is only asked when the text states the opposite; a wrong
+  // word with no explicit opposite never becomes a No question.
+  const noWords = wrongWords.filter((w) =>
+    noIsValid(question.prompt, w, question.answer, text.lines),
+  );
+  const isYes = noWords.length === 0 || rng() < 0.5;
+  const word = isYes ? question.answer : pick(rng, noWords);
   return {
     kind: 'read-and-answer',
     skillId,

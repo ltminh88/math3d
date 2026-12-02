@@ -59,7 +59,18 @@ export function glossesFor(item: EnglishItem): { word: string; vi: string }[] {
                     : item.words.map(singular).filter((w) => byWord.has(w));
   const out: { word: string; vi: string }[] = [];
   for (const word of words) {
-    const key = singular(word);
+    // Sentences carry their punctuation (R271: listen-choose punctuates the
+    // sentence, read-and-answer lines end with '.') and start capitalised,
+    // while the banks are bare words — so resolve each word against the bank
+    // in order: as written (keeps the 'TV' abbreviation), its singular,
+    // lower-cased (sentence-initial capitals), then the lower-cased singular.
+    // A sentence whose only bank word is last ("It's a pencil.") must still
+    // gloss, or the gloss stays hidden (e2e: Look 11).
+    const clean = word.replace(/[.,?!]+$/, '');
+    const key = [clean, singular(clean), clean.toLowerCase(), singular(clean.toLowerCase())].find(
+      (candidate) => byWord.has(candidate),
+    );
+    if (!key) continue;
     const vi = byWord.get(key);
     if (vi && !out.some((g) => g.word === key)) out.push({ word: key, vi });
   }

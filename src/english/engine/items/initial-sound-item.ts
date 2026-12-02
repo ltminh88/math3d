@@ -1,39 +1,141 @@
 // same-initial-sound generator (expansion Phase 3B, pure): 6 pictures, tap
 // every one that starts with the target sound — 1–3 correct, the exact set.
-// CEC: the target letter is the unit's own title; the answers are the unit's
-// words starting with it, the distractors are words from earlier stages
-// (stage 8 reviews the whole alphabet, so its distractors come from the
-// whole bank). Look reviews: the pool is the review unit's words plus the
-// stage's phonics pools (initial key words for 17/24/31, short-vowel CVC
-// words for 38/45/52); the target letter is drawn by rng among letters with
-// 1–3 pool words. Only single words with pictures (R241: a phrase is never
+// CEC: the target letter is the unit's own title when it has answer words;
+// a recog/review unit (multi-word title) draws among the letters that do,
+// never a random alphabet letter (R271: the random draw threw "no answer
+// word" for 20–22/26 letters and broke the run). The letter 'x' is never a
+// target (R271); the X unit drills 'u'/'v' from its own words instead.
+// Look reviews: the pool is the review unit's words plus the stage's phonics
+// pools (initial key words for 17/24/31, short-vowel CVC words for 38/45/52);
+// the target letter is drawn by rng among letters with 1–3 pool words AND
+// enough distractors — when none has enough, the whole Look bank fills the
+// distractor pool. Only single words with pictures (R241: a phrase is never
 // "the E word").
-// Sound, not spelling, decides the distractors: hard 'c' and 'k' share /k/,
-// so a 'k' word never distracts a 'c' target; 'circle' sounds like /s/, and
-// 'chair'/'cheese' sound like /tʃ/ — so 'circle' never distracts an 's'
-// target, and neither 'circle' nor 'chair' is ever a 'c' answer. The answers
-// share the target letter AND its sound.
+// Sound, not spelling, decides the answers and the distractors: hard 'c'
+// and 'k' share /k/, 'qu' is /kw/ (a 'q' answer, never a 'c'/'k'
+// distractor), soft 'c' ('circle') is /s/, 'ch'/'sh'/'th'/'ph'/'wh'/'kn'/'wr'
+// are their own sounds — so 'circle' is never a 'c' answer and 'chair' never
+// distracts for 'c' (R271). A word starting with the target letter never
+// distracts for it, whatever its sound. Long-vowel words (arm, aunt, artist,
+// unicorn) and eye/xylophone are never answers. At most one human picture
+// per grid (girl/sister share 👧, man/dad share 👨 — R271). Tier 2–3 shows
+// the letter too until Phase 4 audio brings phonics sound clips (R271: the
+// letter-name clips teach the wrong sound, so hearOnly stays off).
 import { pick, type Rng, randInt, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import { phonicsInitialPool, phonicsShortVowelPool } from '../../content/look/look-phonics';
+import { LOOK_WORD_BANK } from '../../content/look/look-units';
 import { ENGLISH_UNITS } from '../../content/units';
 import type { EnglishItem, EnglishSkillId, EnglishUnit, EnglishWord } from '../../english-types';
-import { ALPHABET } from './item-shared';
 
 const SINGLE_LETTER = /^[a-zA-Z]$/;
 
-/** The sound a word starts with: 'ch' is /tʃ/, soft 'c' ('circle') is /s/. */
+/** Two-letter onsets whose sound is not their first letter's sound. */
+const DIGRAPH_SOUND: Readonly<Record<string, string>> = {
+  ch: 'ch',
+  sh: 'sh',
+  th: 'th',
+  ph: 'f',
+  wh: 'w',
+  kn: 'n',
+  wr: 'r',
+  qu: 'kw',
+};
+
+/** Words whose first sound is not the short sound of their first letter. */
+const SPECIAL_SOUND: Readonly<Record<string, string>> = {
+  circle: 's',
+  eye: 'ai',
+  xylophone: 'z',
+};
+
+/** The sound a word starts with (lowercase): the letter's own sound, or the digraph/special sound. */
 export function initialSoundOf(word: string): string {
-  if (word.startsWith('ch')) return 'ch';
-  if (word === 'circle') return 's';
-  const first = word[0] as string;
+  const lower = word.toLowerCase();
+  const special = SPECIAL_SOUND[lower];
+  if (special) return special;
+  const digraph = DIGRAPH_SOUND[lower.slice(0, 2)];
+  if (digraph) return digraph;
+  const first = lower[0] as string;
   if (first === 'c' || first === 'k') return 'k';
   return first;
 }
 
-/** The sound a target letter stands for (hard 'c' is /k/). */
-export const soundOfLetter = (letter: string): string =>
-  letter === 'c' || letter === 'k' ? 'k' : letter;
+/** The sound a target letter stands for (hard 'c' is /k/, 'q' is /kw/). */
+export const soundOfLetter = (letter: string): string => {
+  const lower = letter.toLowerCase();
+  if (lower === 'c' || lower === 'k') return 'k';
+  if (lower === 'q') return 'kw';
+  return lower;
+};
+
+/** Words never an answer: a long (non-short) vowel opens the word (R271). */
+const LONG_VOWEL_ANSWERS = new Set(['arm', 'aunt', 'artist', 'unicorn', 'eye', 'xylophone']);
+
+/**
+ * Whether `word` may be an answer for target letter `letter` (lowercase):
+ * spelled with the letter (raw compare, so 'TV' is never a 't' answer),
+ * sounding like it, never a digraph start — except 'qu' for 'q', where every
+ * 'q' word starts with 'qu' — never a long vowel, never 'x' (R271).
+ */
+export function isAnswerWord(word: string, letter: string): boolean {
+  if (letter === 'x') return false;
+  if (word[0] !== letter) return false;
+  if (LONG_VOWEL_ANSWERS.has(word.toLowerCase())) return false;
+  const digraph = DIGRAPH_SOUND[word.toLowerCase().slice(0, 2)];
+  if (digraph && !(digraph === 'kw' && letter === 'q')) return false;
+  return initialSoundOf(word) === soundOfLetter(letter);
+}
+
+/** Sounds that confuse a target sound (a 'qu' word sounds near-'k' to a child). */
+const CONFLICT_SOUNDS: Readonly<Record<string, readonly string[]>> = {
+  k: ['k', 'kw'],
+};
+
+/**
+ * Whether `word` may distract a `letter` target with sound `sound`: never
+ * the target's own letter (chair/circle for 'c'), never its sound or a
+ * confusing one ('qu' for 'k', 'write' for 'r' — R271).
+ */
+export function isDistractorWord(word: string, letter: string, sound: string): boolean {
+  if (word.toLowerCase()[0] === letter) return false;
+  const conflicts = CONFLICT_SOUNDS[sound] ?? [sound];
+  return !conflicts.includes(initialSoundOf(word));
+}
+
+/** Words whose picture is a person (girl/sister share 👧, man/dad share 👨, boy/brother share 👦, woman/mom share 👩, child/kid share 🧒): a grid shows at most one (R271). */
+const HUMAN_WORDS = new Set([
+  'girl',
+  'sister',
+  'woman',
+  'aunt',
+  'uncle',
+  'man',
+  'dad',
+  'boy',
+  'child',
+  'kid',
+  'baby',
+  'mom',
+  'brother',
+  'grandma',
+  'grandpa',
+  'teacher',
+  'doctor',
+  'farmer',
+  'cook',
+  'singer',
+  'ninja',
+  'fairy',
+  'artist',
+  'run',
+  'walk',
+]);
+
+/** Whether a word's picture is a person (see HUMAN_WORDS). */
+export function isHumanWord(word: string): boolean {
+  return HUMAN_WORDS.has(word.toLowerCase());
+}
 
 type PicturedWord = EnglishWord & { picture: string };
 
@@ -70,18 +172,30 @@ interface SoundTarget {
 }
 
 function cecTarget(unit: EnglishUnit, rng: Rng): SoundTarget {
-  const letter = SINGLE_LETTER.test(unit.title)
-    ? unit.title.toLowerCase()
-    : pick(rng, ALPHABET.split(''));
+  const words = dedupe(unit.words);
+  // Letters with at least one answer word in this unit (never 'x'): the
+  // unit's own letter when it qualifies, else a draw among the letters that
+  // do — a recog unit (E–H, W–Z) has four, the X unit drills 'u'/'v'.
+  const answerable = [...new Set(words.map((w) => (w.word[0] ?? '').toLowerCase()))].filter(
+    (letter) =>
+      letter !== 'x' &&
+      SINGLE_LETTER.test(letter) &&
+      words.some((w) => isAnswerWord(w.word, letter)),
+  );
+  if (answerable.length === 0) {
+    throw new Error(`same-initial-sound: no answer word in stage ${unit.stage}`);
+  }
+  const letter =
+    SINGLE_LETTER.test(unit.title) && answerable.includes(unit.title.toLowerCase())
+      ? unit.title.toLowerCase()
+      : pick(rng, answerable);
   const sound = soundOfLetter(letter);
   return {
     letter,
     sound,
-    answerPool: dedupe(unit.words).filter(
-      (w) => w.word[0] === letter && initialSoundOf(w.word) === sound,
-    ),
+    answerPool: words.filter((w) => isAnswerWord(w.word, letter)),
     // Stage 8 reviews everything, so its distractors come from the whole bank.
-    distractorPool: unit.stage === 8 ? dedupe(unit.words) : earlierWords(unit),
+    distractorPool: unit.stage === 8 ? words : earlierWords(unit),
   };
 }
 
@@ -93,44 +207,55 @@ function lookTarget(unit: EnglishUnit, rng: Rng): SoundTarget {
   ]);
   const byLetter = new Map<string, PicturedWord[]>();
   for (const word of pool) {
-    // A word whose sound is not its letter's sound ('circle') can never be
-    // an answer — it only distracts for a different sound.
-    if (initialSoundOf(word.word) !== soundOfLetter(word.word[0] as string)) continue;
-    const list = byLetter.get(word.word[0] as string) ?? [];
+    const letter = (word.word[0] as string).toLowerCase();
+    if (!isAnswerWord(word.word, letter)) continue;
+    const list = byLetter.get(letter) ?? [];
     list.push(word);
-    byLetter.set(word.word[0] as string, list);
+    byLetter.set(letter, list);
   }
-  const letters = [...byLetter.entries()]
-    .filter(([, words]) => words.length >= 1 && words.length <= 3)
-    .map(([letter]) => letter);
-  if (letters.length === 0) {
+  const candidates = [...byLetter.entries()].filter(
+    ([letter, words]) => letter !== 'x' && words.length >= 1 && words.length <= 3,
+  );
+  if (candidates.length === 0) {
     throw new Error(`same-initial-sound: no target letter for stage ${unit.stage}`);
   }
-  const letter = pick(rng, letters);
+  // A letter qualifies when the pool holds enough distractors for it (5 = the
+  // most a 1-answer item needs); when none does, the whole bank fills the gap.
+  const distractorCount = (letter: string, answers: readonly PicturedWord[]): number => {
+    const sound = soundOfLetter(letter);
+    return pool.filter((w) => !answers.includes(w) && isDistractorWord(w.word, letter, sound))
+      .length;
+  };
+  const roomy = candidates.filter(([letter, words]) => distractorCount(letter, words) >= 5);
+  const picked = pick(rng, roomy.length > 0 ? roomy : candidates);
+  const letter = picked[0] as string;
   const sound = soundOfLetter(letter);
   return {
     letter,
     sound,
     answerPool: byLetter.get(letter) ?? [],
-    distractorPool: pool,
+    distractorPool: roomy.length > 0 ? pool : [...pool, ...dedupe(LOOK_WORD_BANK)],
   };
 }
 
 /**
  * Pick up to `count` words with no picture used twice (and none of
  * `usedPictures`): a picture grid must never show the same picture for two
- * different words. Returns fewer when the pool runs out of fresh pictures.
+ * different words. `skip` drops a word before it is picked (the human cap).
+ * Returns fewer when the pool runs out of fresh pictures.
  */
 function pickFreshPictures(
   rng: Rng,
   candidates: readonly PicturedWord[],
   count: number,
   usedPictures: Set<string>,
+  skip?: (word: PicturedWord) => boolean,
 ): PicturedWord[] {
   const out: PicturedWord[] = [];
   for (const word of shuffle(rng, candidates)) {
     if (out.length >= count) break;
     if (usedPictures.has(word.picture)) continue;
+    if (skip?.(word)) continue;
     usedPictures.add(word.picture);
     out.push(word);
   }
@@ -139,7 +264,7 @@ function pickFreshPictures(
 
 export function initialSoundItem(
   skillId: EnglishSkillId,
-  tier: SkillTier,
+  _tier: SkillTier,
   unit: EnglishUnit,
   rng: Rng,
 ): EnglishItem {
@@ -151,7 +276,16 @@ export function initialSoundItem(
   }
   const answerCount = randInt(rng, 1, Math.min(3, target.answerPool.length));
   const usedPictures = new Set<string>();
-  const answers = pickFreshPictures(rng, target.answerPool, answerCount, usedPictures);
+  // At most one human picture in the whole grid (R271): the first human word
+  // takes the slot, later ones are skipped in answers and distractors alike.
+  let humanPicked = false;
+  const skipHuman = (w: PicturedWord): boolean => {
+    if (!isHumanWord(w.word)) return false;
+    if (humanPicked) return true;
+    humanPicked = true;
+    return false;
+  };
+  const answers = pickFreshPictures(rng, target.answerPool, answerCount, usedPictures, skipHuman);
   if (answers.length === 0) {
     throw new Error(
       `same-initial-sound: no answer word for '${target.letter}' in stage ${unit.stage}`,
@@ -161,10 +295,11 @@ export function initialSoundItem(
   const distractors = pickFreshPictures(
     rng,
     target.distractorPool.filter(
-      (w) => !answerWords.has(w.word) && initialSoundOf(w.word) !== target.sound,
+      (w) => !answerWords.has(w.word) && isDistractorWord(w.word, target.letter, target.sound),
     ),
     6 - answers.length,
     usedPictures,
+    skipHuman,
   );
   if (distractors.length < 6 - answers.length) {
     throw new Error(
@@ -182,8 +317,7 @@ export function initialSoundItem(
     sound: target.letter,
     choices,
     answers: answers.map((w) => w.word),
-    // Two forms, by tier (the listenOnly precedent): tier 1 shows the
-    // letter, tier 2–3 hides it and the child only hears it.
-    ...(tier >= 2 ? { hearOnly: true } : {}),
+    // R271: tier 2–3 shows the letter too until Phase 4 audio brings
+    // phonics sound clips — the letter-name clips teach the wrong sound.
   };
 }
