@@ -819,6 +819,7 @@ describe('generateItem for the three 3B kinds', () => {
   }, () => {
     // The person list comes from the data (R272) — pin the words the
     // hand list missed, plus the ones it had, so a regression fails here.
+    // R273 adds 'worker' (👷 is a single-code-point person, not a ZWJ role).
     for (const word of [
       'mother',
       'father',
@@ -833,6 +834,7 @@ describe('generateItem for the three 3B kinds', () => {
       'farmer',
       'vet',
       'driver',
+      'worker',
       'firefighter',
       'student',
       'friend',

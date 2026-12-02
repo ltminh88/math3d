@@ -24,14 +24,18 @@ export const CEC_LETTER_SENTENCES: Readonly<Record<string, readonly string[]>> =
   e: ['The', 'elephant', 'likes', 'eggs'],
   f: ['The', 'fairy', 'likes', 'flowers'],
   g: ['The', 'gorilla', 'likes', 'grapes'],
-  h: ['The', 'horse', 'likes', 'hats'],
+  h: ['The', 'horse', 'likes', 'hay'],
   i: ['The', 'iguana', 'likes', 'insects'],
   j: ['I', 'like', 'jam'],
   k: ['The', 'king', 'likes', 'kites'],
   l: ['The', 'lion', 'likes', 'lemons'],
   m: ['The', 'monkey', 'likes', 'milk'],
   n: ['The', 'ninja', 'likes', 'nuts'],
-  o: ['The', 'octopus', 'likes', 'onions'],
+  // R273: an octopus eats oysters/crabs, not onions — and neither is a bank
+  // word. The ostrich keeps the 'o' alliteration with food it really eats:
+  // ostriches eat fruit, and 'orange' is in the bank ('oranges' resolves
+  // to it by the singular rule).
+  o: ['The', 'ostrich', 'likes', 'oranges'],
   p: ['The', 'panda', 'likes', 'pears'],
   q: ['The', 'queen', 'likes', 'quilts'],
   r: ['The', 'rabbit', 'likes', 'rice'],
