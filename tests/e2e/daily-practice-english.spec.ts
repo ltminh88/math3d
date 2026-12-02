@@ -186,9 +186,15 @@ test('leaving during the last dot demo records nothing (R246 (4))', async ({ pag
   for (let i = 0; i < count; i++) {
     if (i + 1 === count) {
       // Last dot: tap it, then leave at once — inside the 900 ms demo the
-      // pad must be destroyed without finishing the letter.
+      // pad must be destroyed without finishing the letter. The leave tap
+      // is forced on touch: a plain tap waits for the button to settle,
+      // and on a loaded tablet worker that wait runs past the 900 ms demo
+      // (CI #146: dot tap 1368 ms, leave tap 1218 ms — the demo had
+      // already finished the letter, so Next was shown). A real child taps
+      // whenever; the forced tap keeps the test's premise.
       await tapOrClick(page.locator(`[data-trace-dot="${i}"]`), tap);
-      await tapOrClick(page.locator('.daily-leave'), tap);
+      if (tap) await page.locator('.daily-leave').tap({ force: true });
+      else await page.locator('.daily-leave').click();
       break;
     }
     // A tap that lands while the 900 ms demo still plays is ignored, so tap
