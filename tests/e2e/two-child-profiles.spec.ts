@@ -1,6 +1,6 @@
 // Two child profiles (two-child-profiles plan, phase 1): "Ai đang chơi?" opens every time, each
 // child earns into their own wallet, and switching back shows the other child's coins intact.
-// The grade-1 child plays only English (phase 3), so her wallet is seeded with English coins.
+// The grade-1 child plays only English (phase 3): she earns through her English-home daily.
 // Every step is a tap on touch projects (the children play on an iPad).
 import { type Locator, type Page, type TestInfo, test } from '@playwright/test';
 import {
@@ -11,6 +11,7 @@ import {
   waitForStoreBoot,
 } from './legacy-live-save-fixtures';
 import { readTableQuestion } from './table-question-parser';
+import { dragTraceLetter } from './trace-letter-drag';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
@@ -53,10 +54,26 @@ async function earnPracticeCoins(
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 }
 
-/** The grade-1 child lands on the English home; her English coins are seeded there. */
-async function seedEnglishCoins(page: Page, eCoins: number): Promise<void> {
+/**
+ * The grade-1 child plays her daily from the English home: one traced letter (+5 English
+ * coins) and the day's finish (+10 coins). Only the trace skill was learned, so the day is
+ * that one letter; the finish screen shows once both commits are saved.
+ */
+async function earnEnglishDaily(page: Page, press: (target: Locator) => Promise<void>) {
   await expect(page.locator('#english-home')).toBeVisible();
-  await page.evaluate((e) => window.__game?.seedProgress({ eCoins: e }), eCoins);
+  await page.evaluate(() => window.__game?.seedStageProgress('island', [1]));
+  await page.evaluate(() => window.__game?.seedFactStats({ 'sk:en-trace-lower': { box: 1 } }));
+  await press(page.locator('#english-home-daily'));
+  await waitDialogSettled(page);
+  await page.waitForFunction(() => window.__daily?.state()?.skillId === 'en-trace-lower');
+  await dragTraceLetter(page);
+  await press(page.locator('.daily-next'));
+  await expect(page.locator('#daily-back')).toBeVisible();
+  await expect
+    .poll(() => page.evaluate(() => window.__game?.snapshot()?.daily?.dailyStreak))
+    .toBe(1);
+  await press(page.locator('#daily-back'));
+  await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 }
 
 async function switchPlayerFromSettings(
@@ -102,8 +119,9 @@ test('each child keeps their own coins; switching back shows them intact', async
   await expect(page.locator('#play')).toHaveText(/Bắt đầu phiêu lưu/);
   await expect(page.locator('#avatar-face')).toHaveText('👧');
 
-  await seedEnglishCoins(page, 10);
-  await expect(page.locator('#ecoins')).toHaveText('10');
+  await earnEnglishDaily(page, press);
+  await expect(page.locator('#ecoins')).toHaveText('5');
+  await expect(page.locator('#coins')).toHaveText('10');
 
   await switchPlayerFromSettings(page, press);
   await pickProfile(page, MINH);
@@ -119,7 +137,8 @@ test('each child keeps their own coins; switching back shows them intact', async
   await expect(picker.locator('.profile-card.selected')).toContainText(MINH);
   await pickProfile(page, LINH);
   await expect(page.locator('#english-home')).toBeVisible();
-  await expect(page.locator('#ecoins')).toHaveText('10');
+  await expect(page.locator('#ecoins')).toHaveText('5');
+  await expect(page.locator('#coins')).toHaveText('10');
   await switchPlayerFromSettings(page, press);
   await pickProfile(page, MINH);
   await expect(page.locator('#coins')).toHaveText('5');
@@ -133,8 +152,9 @@ test('a reset wipes only the child playing and keeps their character', async ({ 
   await earnPracticeCoins(page, press, 1);
   await switchPlayerFromSettings(page, press);
   await pickProfile(page, LINH);
-  await seedEnglishCoins(page, 5);
+  await earnEnglishDaily(page, press);
   await expect(page.locator('#ecoins')).toHaveText('5');
+  await expect(page.locator('#coins')).toHaveText('10');
   await expect(page.locator('#avatar-face')).toHaveText('👧');
 
   await press(page.locator('#settings'));
@@ -145,14 +165,19 @@ test('a reset wipes only the child playing and keeps their character', async ({ 
   await press(page.locator('#confirm-reset'));
   await expect(page.locator('#english-home')).toBeVisible();
   await expect(page.locator('#welcome')).toBeHidden();
+  await expect(page.locator('#coins')).toHaveText('0');
   await expect(page.locator('#ecoins')).toHaveText('0');
   await expect(page.locator('#avatar-face')).toHaveText('👧');
   // The reset is saved in the background: reload only once the store holds it.
-  await page.waitForFunction(() => window.__game?.snapshot()?.wallet.eCoins === 0);
+  await page.waitForFunction(() => {
+    const wallet = window.__game?.snapshot()?.wallet;
+    return wallet?.coins === 0 && wallet.eCoins === 0;
+  });
 
   await page.reload();
   await waitForStoreBoot(page, { keepPicker: true });
   await pickProfile(page, LINH);
+  await expect(page.locator('#coins')).toHaveText('0');
   await expect(page.locator('#ecoins')).toHaveText('0');
   await expect(page.locator('#avatar-face')).toHaveText('👧');
   await switchPlayerFromSettings(page, press);

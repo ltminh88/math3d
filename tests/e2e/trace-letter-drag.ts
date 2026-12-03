@@ -39,6 +39,7 @@ export async function dragStroke(page: Page, d: string): Promise<void> {
 /** Completes the daily dialog's trace letter by dragging each stroke along its path. Tapping
  * the dots cannot finish a fresh letter: the tap path opens only after a miss or a hint. */
 export async function dragTraceLetter(page: Page): Promise<void> {
+  await expect(page.locator('.trace-pad')).toBeVisible();
   const expected = (await page.evaluate(() =>
     window.__game?.island.currentAnswer(),
   )) as Expected | null;
