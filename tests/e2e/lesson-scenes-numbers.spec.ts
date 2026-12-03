@@ -116,21 +116,14 @@ async function closeDaily(page: Page, touch: boolean): Promise<void> {
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 }
 
-/** One seeded skill in daily: its picture shows, no raw keys, solvable by tap. */
-async function oneSkillRun(
+/** The open item: its picture shows, no raw keys, it solves by tap, then daily closes. */
+async function checkSolveAndClose(
   page: Page,
   info: TestInfo,
-  skillId: string,
-  box: number,
   shot: string,
   checkScene: (scene: Locator) => Promise<void>,
 ): Promise<void> {
   const touch = isTouch(info);
-  const errors: string[] = [];
-  page.on('pageerror', (err) => errors.push(String(err)));
-  await boot(page, skillId, box);
-  await openDaily(page, touch);
-  await expect(page.locator('#dialog-content')).toContainText('Luyện tập hôm nay · Câu 1/1');
   const panel = page.locator('#dialog-content');
   const scene = panel.locator('svg.dialog-scene');
   await expect(scene).toBeVisible();
@@ -153,10 +146,27 @@ async function oneSkillRun(
   if (touch) await next.tap();
   else await next.click();
   await expect(panel).toContainText('Xong rồi!');
-  expect(errors).toEqual([]);
   // #daily-back closes the dialog (same as the phase-04 spec); #close-dialog
   // lives inside the closed dialog after that, so there is nothing more to tap.
   await closeDaily(page, touch);
+}
+
+/** One seeded skill in daily: its picture shows, no raw keys, solvable by tap. */
+async function oneSkillRun(
+  page: Page,
+  info: TestInfo,
+  skillId: string,
+  box: number,
+  shot: string,
+  checkScene: (scene: Locator) => Promise<void>,
+): Promise<void> {
+  const errors: string[] = [];
+  page.on('pageerror', (err) => errors.push(String(err)));
+  await boot(page, skillId, box);
+  await openDaily(page, isTouch(info));
+  await expect(page.locator('#dialog-content')).toContainText('Luyện tập hôm nay · Câu 1/1');
+  await checkSolveAndClose(page, info, shot, checkScene);
+  expect(errors).toEqual([]);
 }
 
 test('B1 place-value: 3 columns with blocks and digits show and the item solves', async ({
@@ -217,4 +227,40 @@ test('B14 fraction-pick: 3–4 lettered figures show and the item solves', async
     expect(labels).toBeLessThanOrEqual(4);
     expect(await scene.locator('.ds-frac-shaded').count()).toBeGreaterThanOrEqual(3);
   });
+});
+
+test('B45 number-line form: grouped 4-digit marks, one ? and A, the item solves', async ({
+  page,
+}, info) => {
+  // Math plan Phase 7: the tia số is one of seven forms of num-read-write-10000
+  // at tier 2, so the run moves on a day (a new daily seed) until it is drawn;
+  // the other forms carry no picture.
+  const touch = isTouch(info);
+  const errors: string[] = [];
+  page.on('pageerror', (err) => errors.push(String(err)));
+  await boot(page, 'num-read-write-10000', 3);
+  const panel = page.locator('#dialog-content');
+  for (let day = 0; ; day++) {
+    await openDaily(page, touch);
+    await expect(panel.locator('.daily-steps .kit-step').first()).toBeVisible();
+    if ((await panel.locator('svg.dialog-scene').count()) > 0) break;
+    expect(day, 'the number-line form shows within 60 days').toBeLessThan(60);
+    await page.locator('#close-dialog').click();
+    await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
+    await page.evaluate(() =>
+      (window as unknown as { __advanceDays: (days: number) => void }).__advanceDays(1),
+    );
+  }
+  await checkSolveAndClose(page, info, 'number-line-large', async (scene) => {
+    // The line itself + 4 ticks; tier 2 has exactly one gap, lettered A.
+    await expect(scene.locator('line.ds-line')).toHaveCount(5);
+    await expect(scene.locator('text.ds-label', { hasText: '?' })).toHaveCount(1);
+    await expect(scene.locator('text.ds-label', { hasText: 'A' })).toHaveCount(1);
+    // Every shown mark is a grouped 4-digit number (or 0 at the start of the line).
+    const labels = await scene.locator('text.ds-label').allTextContents();
+    const marks = labels.filter((t) => t !== '?' && t !== 'A');
+    expect(marks).toHaveLength(3);
+    for (const m of marks) expect(m).toMatch(/^(0|\d{1,2} \d{3})$/);
+  });
+  expect(errors).toEqual([]);
 });

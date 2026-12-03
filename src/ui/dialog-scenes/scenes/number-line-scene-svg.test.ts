@@ -120,4 +120,26 @@ describe('number-line scene', () => {
     expect(add).toContain('Q 110,22');
     expect(add).toContain('Q 310,48');
   });
+
+  it('groups 4–5 digit labels SGK-style and keeps them apart (Math P7)', () => {
+    // The large-number tia số: 4 marks 100 apart, 2 lettered gaps. A 7-character
+    // label ("100 000") at the 15 px label font is ~65 px wide, under the 100 px
+    // mark spacing, so every label shows; no thinning is needed with 4 marks.
+    const NB = ' ';
+    const svg = render({
+      kind: 'number-line',
+      start: 70000,
+      step: 1,
+      marks: [70000, 80000, 90000, 100000],
+      missing: [1, 2],
+    });
+    expect(svg).toContain(`>70${NB}000<`);
+    expect(svg).toContain(`>100${NB}000<`);
+    expect(svg).not.toContain('>80000<');
+    expect(svg).toContain(`aria-label="Tia số: 70${NB}000, ?, ?, 100${NB}000"`);
+    expect(svg.match(/>\?</g)).toHaveLength(2);
+    expect(svg).toContain('>A<');
+    expect(svg).toContain('>B<');
+    expect(svg).toContain('viewBox="0 0 420 130"');
+  });
 });

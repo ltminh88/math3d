@@ -25,7 +25,13 @@ import { FIELD_REASONING_SKILLS } from '../../src/levels/field/field-stage-plan'
 import { FOREST_REASONING_SKILLS } from '../../src/levels/forest/forest-stage-plan';
 import { GARDEN_ADD_SUB_SKILLS } from '../../src/levels/garden/garden-add-sub-slots';
 import { TOWER_REASONING_SKILLS } from '../../src/levels/tower/tower-stage-plan';
-import { countSignatures, countSkill, drawSkillItem, type PoolCount } from './pool-counting';
+import {
+  countSignatures,
+  countSkill,
+  countStoryContexts,
+  drawSkillItem,
+  type PoolCount,
+} from './pool-counting';
 import {
   countShapes,
   REPEAT_SEED,
@@ -256,6 +262,35 @@ describe('repeat meter guard', () => {
   it('meas-temperature tier 1 has 35 distinct prompts (R254 per-place ranges)', () => {
     // R254: 31 per-place readings (7 + 6 + 5 + 5 + 4 + 4) + 4 estimate situations.
     expect(countSkill('meas-temperature', 1, POOL_OPTS).distinct).toBe(35);
+  });
+
+  it('math P7: large-number forms add shapes, pools stay wide', () => {
+    // Measured 2026-12-03, report params (2000 draws), distinct T1/T2/T3 before
+    // -> after the Phase 7 forms: read-write-10000 1835/1642/1533 -> 1935/1406/1348,
+    // read-write-100000 1983/1975/1856 -> 1987/1635/1589, compare-10000
+    // 2000/2000/1987 -> 2000/1989/1990, compare-100000 2000/2000/1997 ->
+    // 2000/2000/1998, place-value-10000 1895/1780/1783 -> 1907/1844/1828,
+    // expand-100000 1954/1598/1956 -> 1973/1617/1952. The read/write T2/T3 dip
+    // is the round-number runs (neighbours, sequences, number line) sharing the
+    // draw; every pool stays far above a run's length. Story shapes per tier:
+    const shapes: Record<string, readonly [number, number, number]> = {
+      'num-read-write-10000': [4, 8, 8],
+      'num-read-write-100000': [4, 8, 8],
+      'num-compare-10000': [1, 2, 2],
+      'num-compare-100000': [1, 1, 2],
+      'num-place-value-10000': [2, 3, 4],
+      'num-expand-100000': [1, 1, 2],
+    };
+    for (const [skillId, want] of Object.entries(shapes))
+      for (const tier of [1, 2, 3] as const) {
+        expect(countStoryContexts(skillId, tier, 2000), `${skillId} t${tier} shapes`).toHaveLength(
+          want[tier - 1] as number,
+        );
+        expect(
+          countSkill(skillId, tier, POOL_OPTS).distinct,
+          `${skillId} t${tier} distinct`,
+        ).toBeGreaterThanOrEqual(1300);
+      }
   });
 
   it('phase 06: widened length pools clear their bars', () => {
