@@ -15,6 +15,9 @@ const vi = {
   rulerCm: 'Đặt {item} lên thước kẻ.',
   rulerMm: 'Đặt {item} lên thước kẻ. Mỗi vạch nhỏ là 1 mm.',
   rulerShift: 'Đặt {item} lên thước kẻ. Xem kĩ cả hai đầu.',
+  // Phase 5 choose-drawing: one ruler, pick the length from 3–4 options.
+  rulerChooseDrawing: 'Đặt {item} lên thước kẻ. Nhìn kĩ cả hai đầu rồi chọn độ dài đúng.',
+  askLenChoose: 'Độ dài đúng là:',
   askLenCm: 'Hỏi {item} dài bao nhiêu xăng-ti-mét?',
   askLenMm: 'Hỏi {item} dài bao nhiêu mi-li-mét?',
   cmToMm: 'Đo được: {item} dài {n} cm. Điền số: {n} cm = ? mm',
@@ -101,6 +104,8 @@ const en: Record<keyof typeof vi, string> = {
   rulerCm: 'Put the {item} on the ruler.',
   rulerMm: 'Put the {item} on the ruler. Each small mark is 1 mm.',
   rulerShift: 'Put the {item} on the ruler. Look at both ends.',
+  rulerChooseDrawing: 'Put the {item} on the ruler. Look at both ends, then pick the right length.',
+  askLenChoose: 'Which length is right?',
   askLenCm: 'How many centimetres long is the {item}?',
   askLenMm: 'How many millimetres long is the {item}?',
   cmToMm: 'Measured: the {item} is {n} cm long. Fill in: {n} cm = ? mm',

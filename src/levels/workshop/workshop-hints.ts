@@ -29,6 +29,8 @@ const RULE: Readonly<Record<string, string>> = {
   askToMm: 'h2Mm',
   askLonger: 'h2Compare',
   askDiffMm: 'h2Compare',
+  // R295 (S1): the mixed-units conversion fact.
+  askDmToCm: 'h2DmToCm',
   askItemG: 'h2Gram',
   askWeightsTotal: 'h2Gram',
   askHeavier: 'h2Heavier',
@@ -69,6 +71,14 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
       return promptKey === 'askLenCm'
         ? ref('h3RulerStart', { start: s.fromMm / 10, u: 'cm' })
         : ref('h3RulerStart', { start: s.fromMm, u: 'mm' });
+    case 'askLenChoose':
+      // R295 (S5): the T3 choose-drawing object starts at a later mark, like
+      // askLenMm — name the start. T2 starts at 0, so it gets h3Look.
+      if (s.kind !== 'ruler' || s.fromMm <= 0) break;
+      return ref('h3RulerStart', { start: s.fromMm, u: 'mm' });
+    case 'askDmToCm':
+      // R295 (S1): the conversion itself, as a partial step.
+      return ref('h3DmToCm', { a: story.a as number });
     case 'askNumber':
       // Length items reuse the shared 'askNumber' prompt; the cm/mm partial
       // below would name the wrong units for them (3B) — they get h3Look.
@@ -122,11 +132,22 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
     case 'askWidth':
       return ref('h3Width', { a: story.a as number });
     case 'askPerimRect':
+      // Mixed-units (Phase 5): the scene width is the converted value (10a
+      // cm), which the child has not seen — the story only shows {a} dm. Name
+      // the dm value and leave the converted length as a word, never a number.
+      if (item.story.key === 'rectPerimMixed')
+        return ref('h3RectMixed', { a: story.a as number, b: rect.b });
+      return ref('h3Rect', rect);
     case 'askPerimM':
       return ref('h3Rect', rect);
     case 'askPerimSquare':
       return ref('h3Square', { s: rect.a });
     case 'askSide':
+      return ref('h3SquareBack', { p: story.p as number });
+    case 'askSideFromPerim':
+      // R295 (S1): the from-perimeter side is "the perimeter : 4" — the same
+      // back-derivation as askSide, not a "look at the picture" hint (the
+      // scene hides the side labels).
       return ref('h3SquareBack', { p: story.p as number });
     case 'askFence':
       if (item.story.key === 'fenceGate') return ref('h3Gate', { g: story.g as number });
@@ -144,6 +165,11 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
       return ref('h3LeftArea');
     case 'askAreaSquare':
     case 'askAreaSquareNum':
+      // From-perimeter (Phase 5): the side is the answer of the previous step,
+      // not a number the child can see — the story only shows the perimeter.
+      // Re-derive it from the perimeter instead of naming it.
+      if (item.story.key === 'squareFromPerim')
+        return ref('h3SquareFromPerim', { p: story.p as number });
       return ref('h3Square2', { s: rect.a });
     case 'askYellowArea':
       return ref('h3Double');

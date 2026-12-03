@@ -6,6 +6,11 @@ export const PERIMETER_AREA_VI = {
   perimMissing: 'Hình có chu vi {p} cm. Một cạnh chưa biết dài bao nhiêu.',
   askMissing: 'Cạnh chưa biết dài bao nhiêu xăng-ti-mét?',
   rectPerim: 'Hình chữ nhật có chiều dài {a} cm, chiều rộng {b} cm.',
+  // Phase 5 mixed-units: the long side is given in dm, the short side in cm.
+  // R295 (S4): the unit word is spelled out, one style everywhere.
+  rectPerimMixed:
+    'Hình chữ nhật có chiều dài {a} dm, chiều rộng {b} cm. Đổi chiều dài sang xăng-ti-mét rồi tính chu vi.',
+  askDmToCm: 'Chiều dài bằng bao nhiêu xăng-ti-mét?',
   askHalfPerim: 'Chiều dài cộng chiều rộng bằng bao nhiêu xăng-ti-mét?',
   askPerimRect: 'Chu vi hình chữ nhật là bao nhiêu xăng-ti-mét?',
   rectPerimBack: 'Hình chữ nhật có chu vi {p} cm, chiều dài {a} cm.',
@@ -43,6 +48,9 @@ export const PERIMETER_AREA_VI = {
   askCutArea: 'Diện tích hình vuông cắt đi là bao nhiêu xăng-ti-mét vuông?',
   askLeftArea: 'Diện tích phần còn lại là bao nhiêu xăng-ti-mét vuông?',
   squareArea: 'Hình vuông có cạnh {s} cm.',
+  // Phase 5 from-perimeter: the perimeter is given, the side then the area.
+  squareFromPerim: 'Hình vuông có chu vi {p} cm.',
+  askSideFromPerim: 'Cạnh hình vuông dài bao nhiêu xăng-ti-mét?',
   // Phase 02: two more framings for the same square (tile, card) so tiers 1–2 clear 12.
   squareAreaTile: 'Viên gạch hình vuông có cạnh {s} cm.',
   squareAreaCard: 'Tấm bìa hình vuông có cạnh {s} cm.',
@@ -67,6 +75,9 @@ export const PERIMETER_AREA_EN: Record<keyof typeof PERIMETER_AREA_VI, string> =
   perimMissing: 'The shape has a perimeter of {p} cm. One side length is unknown.',
   askMissing: 'How many centimetres long is the unknown side?',
   rectPerim: 'A rectangle is {a} cm long and {b} cm wide.',
+  rectPerimMixed:
+    'A rectangle is {a} dm long and {b} cm wide. Change the length to centimetres, then find the perimeter.',
+  askDmToCm: 'How many centimetres long is it?',
   askHalfPerim: 'Length plus width is how many centimetres?',
   askPerimRect: 'What is the perimeter of the rectangle, in centimetres?',
   rectPerimBack: 'A rectangle has a perimeter of {p} cm and a length of {a} cm.',
@@ -103,6 +114,8 @@ export const PERIMETER_AREA_EN: Record<keyof typeof PERIMETER_AREA_VI, string> =
   askCutArea: 'What is the area of the square cut off, in square centimetres?',
   askLeftArea: 'What is the area of the part left, in square centimetres?',
   squareArea: 'A square has sides of {s} cm.',
+  squareFromPerim: 'A square has a perimeter of {p} cm.',
+  askSideFromPerim: 'How many centimetres long is a side of the square?',
   squareAreaTile: 'A square tile has sides of {s} cm.',
   squareAreaCard: 'A square card has sides of {s} cm.',
   askAreaSquare: 'What is the area of the square, in square centimetres?',

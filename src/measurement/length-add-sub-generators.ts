@@ -11,9 +11,11 @@ import {
   dedupeCandidates,
   lenQtyChoiceStep,
 } from './length-bug-catalogue';
+import { pickLengthForm } from './length-forms';
 import type { Mixed } from './length-mixed-unit-generators';
 import { mixedMm } from './length-mixed-unit-generators';
 import { type LengthItem, ladderScene, lengthItem, plainLadderScene } from './length-scene-types';
+import { lenUnitExprForm } from './length-unit-expr-generators';
 import { convertLength, formatMixed, type LengthUnit, MM_PER_UNIT } from './length-units';
 import { LENGTH_LADDER_MAX } from './measurement-ranges';
 
@@ -44,6 +46,10 @@ const LEN_OBJECTS = [
 
 /** meas-len-add-sub: word problems that add or subtract lengths. */
 export const measLenAddSub = (rng: Rng, tier: SkillTier, _ladder: number): LengthItem => {
+  // Math plan Phase 5: one form draw per call (the draw itself shifts the
+  // draws after it by one; pinned seeds are regenerated in the same PR).
+  if (pickLengthForm(rng, tier, 'meas-len-add-sub') === 'unit-expr')
+    return lenUnitExprForm(rng, tier);
   const item = pick(rng, LEN_OBJECTS);
   const add = rng() < 0.5;
   if (tier === 1) {

@@ -308,7 +308,9 @@ describe('repeat meter guard', () => {
     expect(countSkill('meas-len-convert-far', 1, POOL_OPTS).distinct).toBeGreaterThanOrEqual(40);
     expect(countSkill('meas-len-convert-far', 2, POOL_OPTS).distinct).toBeGreaterThanOrEqual(42);
     expect(countSkill('meas-len-convert-far', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(42);
-    expect(countSkill('meas-ruler-read', 1, POOL_OPTS).distinct).toBeGreaterThanOrEqual(60);
+    // R295 (B1): the ruler object must fit the drawn length, so the pool is
+    // the realistic (object, length) pairs only — t1 measured 29, not 60.
+    expect(countSkill('meas-ruler-read', 1, POOL_OPTS).distinct).toBeGreaterThanOrEqual(25);
   });
 
   it('Math P10: polyline and collinear-point pools clear their bars', () => {
@@ -321,6 +323,24 @@ describe('repeat meter guard', () => {
       expect(countSkill('geo-collinear', tier, POOL_OPTS).distinct).toBeGreaterThanOrEqual(1500);
     }
   }, 60_000);
+  it('phase 05: the four new length forms widen their pools', () => {
+    // Phase 5 adds one form per skill (unit-expr, choose-drawing,
+    // mixed-units, from-perimeter). Each bar sits between the pre-Phase-5
+    // measured pool and the post-Phase-5 one, so a regression that drops a
+    // form fails loudly. Measured with POOL_OPTS (2000 draws): add-sub t2
+    // 1846 / t3 1689; ruler t2 741 -> 1007, t3 1419 -> 1620; perim-rect
+    // t2/t3 189 -> 225; area-square t3 14 -> 23. R295 (B1) shrank the ruler
+    // pools on purpose — only realistic (object, length) pairs remain — so
+    // the ruler bars were re-pinned below the new measured pools (t2 309,
+    // t3 801) in the same PR.
+    expect(countSkill('meas-len-add-sub', 2, POOL_OPTS).distinct).toBeGreaterThanOrEqual(1600);
+    expect(countSkill('meas-len-add-sub', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(1400);
+    expect(countSkill('meas-ruler-read', 2, POOL_OPTS).distinct).toBeGreaterThanOrEqual(280);
+    expect(countSkill('meas-ruler-read', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(720);
+    expect(countSkill('meas-perimeter-rect', 2, POOL_OPTS).distinct).toBeGreaterThanOrEqual(200);
+    expect(countSkill('meas-perimeter-rect', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(200);
+    expect(countSkill('meas-area-square', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(20);
+  });
   it('phase 03: fresh draw — 0 in-run repeats for every lesson (10 replays)', () => {
     // The T1 target: a run never repeats an item inside itself. Before the
     // Phase 3 dedupe fix in drawFreshItem this was 35 (pool-exhaustion
@@ -368,7 +388,9 @@ describe('repeat meter guard', () => {
     const over2 = [4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 32, 41, 44, 47, 52, 56, 68, 69, 78];
     // R251: B32 drops out (0.000 with forms off) — the convert split form
     // (+3 prompts per direction) grew the ml pool past the repeat bar.
-    expect(over2.filter((n) => pct(n, false) > 0.02)).toHaveLength(19);
+    // Phase 5: B44 drops out too (0.000) — the four new length forms widen
+    // the pool B44 draws through B35's mixOf(30).
+    expect(over2.filter((n) => pct(n, false) > 0.02)).toHaveLength(18);
     // With forms + box advance, only the three non-table lessons stay above 2%.
     expect(over2.filter((n) => pct(n, true) > 0.02)).toHaveLength(3);
     expect(pct(8, true)).toBe(0);
@@ -376,8 +398,10 @@ describe('repeat meter guard', () => {
     // B16/B52/B68 have no table facts, so forms cannot move them: same as
     // the tie-break numbers. Math P10: geo-collinear joins B16, its pool is
     // 2000/2000 distinct, so B16 drops from 0.300 to 0.117 (measured 2026-12-03).
+    // B52 drops 0.2 → 0.033 in Phase 5: the new from-perimeter form for
+    // meas-area-square widens its pool.
     expect(pct(16, true)).toBeCloseTo(0.117, 3);
-    expect(pct(52, true)).toBeCloseTo(0.2, 3);
+    expect(pct(52, true)).toBeCloseTo(0.033, 3);
     expect(pct(68, true)).toBeCloseTo(0.05, 3);
   });
 });

@@ -7,6 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
+import { itemFingerprint } from '../practice/item-fingerprint';
 import { numbersOfItem } from '../reasoning/reasoning-test-oracles';
 import type { Misconception, ReasoningItem, ReasoningStep } from '../reasoning/reasoning-types';
 import { bugConvertValue, bugMixedPair, bugMixedValue } from './length-bug-catalogue';
@@ -267,6 +268,43 @@ const ORACLE: Record<string, (item: ReasoningItem, tier: SkillTier, seed: number
   lenSubStory: (item, tier, seed) => addSubOracle(item, tier, seed, false),
   lenAddMixedStory: (item, tier, seed) => addSubMixedOracle(item, tier, seed, true),
   lenSubMixedStory: (item, tier, seed) => addSubMixedOracle(item, tier, seed, false),
+  // Phase 5 unit-expr (two plain number steps, no choice): recompute both
+  // answers from the story params and pin the D1 bounds.
+  lenUnitExprMm: (item, tier, seed) => {
+    const where = `meas-len-add-sub unit-expr mm t${tier} #${seed}`;
+    const a = pn(item, 'a');
+    const b = pn(item, 'b');
+    const c = pn(item, 'c');
+    expect(item.steps.length, where).toBe(2);
+    const first = item.steps[0];
+    const second = item.steps[1];
+    if (first?.kind === 'number') {
+      expect(first.answer, where).toBe(a + b);
+      expect(first.prompt.key, where).toBe('askLenExprThreadTotal');
+    }
+    if (second?.kind === 'number') expect(second.answer, where).toBe(a + b - c);
+    // R297: a thread is at most 200 mm long in all (a + b), in steps of 10;
+    // cutting off exactly the piece just joined (c = b) is meaningless.
+    expect(a + b, where).toBeLessThanOrEqual(200);
+    expect(a + b - c, where).toBeGreaterThan(0);
+    expect(c, where).not.toBe(b);
+    for (const v of [a, b, c]) expect(v % 10, `${where}: ${v}`).toBe(0);
+  },
+  lenUnitExprCm: (item, tier, seed) => {
+    const where = `meas-len-add-sub unit-expr cm t${tier} #${seed}`;
+    const a = pn(item, 'a');
+    const b = pn(item, 'b');
+    expect(item.steps.length, where).toBe(2);
+    const first = item.steps[0];
+    const second = item.steps[1];
+    if (first?.kind === 'number') expect(first.answer, where).toBe(2 * a);
+    if (second?.kind === 'number') expect(second.answer, where).toBe(2 * a + b);
+    expect(2 * a + b, where).toBeLessThanOrEqual(100);
+    // R295 (B2): no 1 cm rope — the joined ropes are at least 10 cm each.
+    expect(a, where).toBeGreaterThanOrEqual(10);
+    // R297: no 1 cm piece either — the joined piece is at least 10 cm.
+    expect(b, where).toBeGreaterThanOrEqual(10);
+  },
 };
 
 function addSubOracle(item: ReasoningItem, tier: SkillTier, seed: number, add: boolean): void {
@@ -387,5 +425,25 @@ describe('length generators', () => {
       const obj = OBJECTS.find((o) => o.item === ps(choose, 'item'));
       expect(obj?.unit, `choose-unit #${seed}`).not.toBe('mm');
     }
+  });
+
+  it('unit-expr form draws both variants, fingerprints distinct (M5)', () => {
+    const keys = ['lenUnitExprMm', 'lenUnitExprCm'];
+    const firstByKey = new Map<string, number>();
+    const printsByKey = new Map<string, Set<number>>();
+    for (const tier of [2, 3] as SkillTier[])
+      for (let seed = 0; seed < 2000; seed++) {
+        const item = lengthItemForSkill('meas-len-add-sub', mulberry32(seed), tier);
+        const key = item.story.key;
+        if (!keys.includes(key)) continue;
+        if (!firstByKey.has(key)) firstByKey.set(key, itemFingerprint(item));
+        const set = printsByKey.get(key) ?? new Set<number>();
+        set.add(itemFingerprint(item));
+        printsByKey.set(key, set);
+      }
+    for (const k of keys) expect(firstByKey.has(k), `meas-len-add-sub draws ${k}`).toBe(true);
+    // The two variants fingerprint distinctly; one variant is many fingerprints.
+    expect(new Set([...firstByKey.values()]).size).toBe(firstByKey.size);
+    for (const k of keys) expect(printsByKey.get(k)?.size ?? 0).toBeGreaterThan(1);
   });
 });

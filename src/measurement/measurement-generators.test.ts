@@ -7,6 +7,7 @@ import { skillsOfFamily } from '../learning/skill-catalog';
 import type { SkillTier } from '../learning/skill-tiers';
 import { itemFingerprint } from '../practice/item-fingerprint';
 import { OBJECTS } from './length-everyday-objects';
+import { MM_PER_UNIT } from './length-units';
 import { PACKET_OBJECTS, SHARE_OBJECTS } from './mass-everyday-objects';
 import { PICK_WEIGHT_OBJECTS } from './mass-volume-convert-generators';
 import {
@@ -53,19 +54,61 @@ const expectPlaceReading = (r: { label: string; value: number }) => {
   expect(r.value).toBeLessThanOrEqual(range?.[1] ?? 0);
 };
 
+/** R295 (B1): the object on the ruler is a real object and the drawn length
+ * lies inside its true range — no "21 mm pencil", no "87 mm coin". */
+const rulerObjectFits = (i: GeoItem): void => {
+  const r = scene(i, 'ruler');
+  const lenMm = r.toMm - r.fromMm;
+  const obj = OBJECTS.find((o) => o.item === i.story.params?.item);
+  expect(obj, `OBJECTS entry for ${String(i.story.params?.item)}`).toBeDefined();
+  const factor = MM_PER_UNIT[obj?.unit ?? 'cm'];
+  expect(lenMm, `${obj?.item} is ${obj?.lo}–${obj?.hi} ${obj?.unit}`).toBeGreaterThanOrEqual(
+    (obj?.lo ?? 0) * factor,
+  );
+  expect(lenMm, `${obj?.item} is ${obj?.lo}–${obj?.hi} ${obj?.unit}`).toBeLessThanOrEqual(
+    (obj?.hi ?? 0) * factor,
+  );
+};
+
 /** Independent answers per story key, from the story params and the scene's raw data. */
 const ORACLE: Record<string, (i: GeoItem) => void> = {
   rulerCm: (i) => {
     const r = scene(i, 'ruler');
     expect(r.fromMm).toBe(0);
     expect((last(i) as number) * 10).toBe(r.toMm);
+    rulerObjectFits(i);
   },
-  rulerMm: (i) => expect(last(i)).toBe(scene(i, 'ruler').toMm - scene(i, 'ruler').fromMm),
+  rulerMm: (i) => {
+    expect(last(i)).toBe(scene(i, 'ruler').toMm - scene(i, 'ruler').fromMm);
+    rulerObjectFits(i);
+  },
   rulerShift: (i) => {
     expect(scene(i, 'ruler').fromMm).toBeGreaterThan(0);
     // Two number steps now (boost 1B): the cm part, then the mm part.
     const len = scene(i, 'ruler').toMm - scene(i, 'ruler').fromMm;
     expect(values(i)).toEqual([Math.floor(len / 10), len % 10]);
+    rulerObjectFits(i);
+  },
+  // Phase 5 choose-drawing: one ruler, pick its length. T2 reads from 0;
+  // T3 starts at a later mark, and the object's end is one of the options.
+  rulerChooseDrawing: (i) => {
+    const r = scene(i, 'ruler');
+    const len = r.toMm - r.fromMm;
+    expect(last(i)).toBe(len);
+    const step = i.steps[0];
+    if (step?.kind !== 'choice') throw new Error('needs a choice');
+    const vals = step.options.map((o) => Number(o.label.params?.n));
+    expect(new Set(vals).size).toBe(vals.length);
+    expect(vals).toContain(len);
+    for (const v of vals) expect(v).toBeGreaterThan(0);
+    if (i.tier === 2) {
+      expect(r.fromMm).toBe(0);
+      expect(vals.every((v) => Math.abs(v - len) <= 10)).toBe(true);
+    } else {
+      expect(r.fromMm).toBeGreaterThan(0);
+      expect(vals).toContain(r.toMm);
+    }
+    rulerObjectFits(i);
   },
   // R129: the T1 object must fit the number — its OBJECTS cm range contains n.
   cmToMm: (i) => {
@@ -321,6 +364,19 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
     expect(last(i)).toBe(p(i, 'p') / 2 - p(i, 'a'));
     expect(scene(i, 'rect').height).toBe(last(i));
   },
+  // Phase 5 mixed-units: long side in dm, short side in cm. The scene hides
+  // both labels, so the side lengths must come from the story.
+  rectPerimMixed: (i) => {
+    const [a, b] = [p(i, 'a'), p(i, 'b')];
+    const widthCm = 10 * a;
+    expect(values(i)).toEqual([widthCm, 2 * (widthCm + b)]);
+    const r = scene(i, 'rect');
+    expect(r.width).toBe(widthCm);
+    expect(r.height).toBe(b);
+    expect(widthCm).toBeGreaterThan(b);
+    // R297: not too flat — the long/short ratio stays ≤ 8.
+    expect(widthCm / b).toBeLessThanOrEqual(8);
+  },
   squarePerim: (i) => expect(last(i)).toBe(4 * p(i, 's')),
   wireSquare: (i) => expect((last(i) as number) * 4).toBe(p(i, 'p')),
   areaCount: (i) => expect(last(i)).toBe(area(cellsOf(i)[0] ?? [])),
@@ -366,6 +422,15 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
     const side = values(i)[2] as number;
     expect(values(i)).toEqual([r, 2 * r, side]);
     expect(side * side).toBe(2 * r);
+  },
+  // Phase 5 from-perimeter: the perimeter is given, the side then the area.
+  squareFromPerim: (i) => {
+    const s = p(i, 'p') / 4;
+    expect(Number.isInteger(s)).toBe(true);
+    expect(values(i)).toEqual([s, s * s]);
+    const r = scene(i, 'rect');
+    expect(r.width).toBe(s);
+    expect(r.height).toBe(s);
   },
   fence: (i) => expect(last(i)).toBe((p(i, 'a') + p(i, 'b')) * 2),
   fenceGate: (i) => expect(last(i)).toBe((p(i, 'a') + p(i, 'b')) * 2 - p(i, 'g')),
@@ -533,6 +598,41 @@ describe('measurement generators', () => {
         }
       for (const k of keys) expect(firstByKey.has(k), `${skillId} draws ${k}`).toBe(true);
       // Different forms fingerprint distinctly; one form is many fingerprints.
+      const firstPrints = [...firstByKey.entries()]
+        .filter(([k]) => keys.includes(k))
+        .map(([, item]) => itemFingerprint(item));
+      expect(new Set(firstPrints).size).toBe(firstPrints.length);
+      for (const k of keys) expect(printsByKey.get(k)?.size ?? 0).toBeGreaterThan(1);
+    }
+  });
+
+  it('Phase 5 forms: each skill draws its new form, fingerprints distinct (M5)', () => {
+    // The legacy keys are listed too: the new form must fingerprint
+    // distinctly from every legacy form of the same skill.
+    const expected: Record<string, readonly string[]> = {
+      'meas-ruler-read': ['rulerCm', 'rulerMm', 'rulerShift', 'rulerChooseDrawing'],
+      'meas-perimeter-rect': ['rectPerim', 'rectPerimBack', 'rectPerimMixed'],
+      'meas-area-square': [
+        'squareArea',
+        'squareAreaTile',
+        'squareAreaCard',
+        'squareFromRect',
+        'squareFromRectTile',
+        'squareFromPerim',
+      ],
+    };
+    for (const [skillId, keys] of Object.entries(expected)) {
+      const firstByKey = new Map<string, GeoItem>();
+      const printsByKey = new Map<string, Set<number>>();
+      for (const tier of [1, 2, 3] as SkillTier[])
+        for (let seed = 0; seed < 2000; seed++) {
+          const item = measurementItemForSkill(skillId, mulberry32(seed), tier);
+          if (!firstByKey.has(item.story.key)) firstByKey.set(item.story.key, item);
+          const set = printsByKey.get(item.story.key) ?? new Set<number>();
+          set.add(itemFingerprint(item));
+          printsByKey.set(item.story.key, set);
+        }
+      for (const k of keys) expect(firstByKey.has(k), `${skillId} draws ${k}`).toBe(true);
       const firstPrints = [...firstByKey.entries()]
         .filter(([k]) => keys.includes(k))
         .map(([, item]) => itemFingerprint(item));

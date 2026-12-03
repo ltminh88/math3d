@@ -26,6 +26,16 @@ export const LENGTH_VI = {
   lenPickMixed: 'Dạng hỗn hợp đúng là:',
   lenAskTotal: 'Dài tất cả bao nhiêu {to}?',
   lenAskLeft: 'Còn lại bao nhiêu {to}?',
+  // R295 (B3): a rope is never measured in mm — the mm variant is a thread.
+  lenUnitExprMm: 'Một sợi chỉ dài {a} mm. Nối thêm {b} mm rồi cắt đi {c} mm.',
+  // R295 (B2): folding a rope halves it; the story joins two ropes instead.
+  // R297: the joined piece is named ("một đoạn dây {b} cm", at least 10 cm).
+  lenUnitExprCm: 'Nối hai sợi dây, mỗi sợi dài {a} cm, rồi nối thêm một đoạn dây {b} cm.',
+  // R297: the mm question names the thread ("Sợi chỉ dài tất cả…").
+  askLenExprThreadTotal: 'Sợi chỉ dài tất cả bao nhiêu mi-li-mét?',
+  askLenExprLeft: 'Còn lại bao nhiêu {uw}?',
+  askLenExprTwo: 'Hai sợi dây dài tất cả bao nhiêu cm?',
+  askLenExprSum: 'Nối thêm {b} cm thì dài tất cả bao nhiêu cm?',
   askCmPart: 'Phần xăng-ti-mét là mấy?',
   askMmPart: 'Phần mi-li-mét còn lại là mấy?',
   item_rope: 'sợi dây',
@@ -96,6 +106,12 @@ export const LENGTH_EN: Record<keyof typeof LENGTH_VI, string> = {
   lenPickMixed: 'Which mixed form is right?',
   lenAskTotal: 'How many {to} long is it in all?',
   lenAskLeft: 'How many {to} are left?',
+  lenUnitExprMm: 'A thread is {a} mm long. Join {b} mm more, then cut off {c} mm.',
+  lenUnitExprCm: 'Join two ropes, each {a} cm long, then join a {b} cm piece of rope.',
+  askLenExprThreadTotal: 'How long is the thread in all, in millimetres?',
+  askLenExprLeft: 'How many {u} are left?',
+  askLenExprTwo: 'How long are the two ropes in all, in cm?',
+  askLenExprSum: 'Joining {b} cm more, how long is it in all, in cm?',
   askCmPart: 'How many whole centimetres?',
   askMmPart: 'How many millimetres are left over?',
   item_rope: 'rope',
