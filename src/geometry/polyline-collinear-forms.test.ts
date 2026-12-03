@@ -78,5 +78,10 @@ describe('polyline + collinear forms (Math Phase 10, M5)', () => {
       'Độ dài đường gấp khúc ABCD là bao nhiêu xăng-ti-mét?',
     );
     expect(r('stmtCol', { a: 'A', b: 'D', c: 'E' })).toBe('Ba điểm A, D, E thẳng hàng.');
+    expect(r('polyMixed', { name: 'ABCD' })).toBe(
+      'Độ dài các đoạn ghi trên hình: có đoạn tính bằng xăng-ti-mét, có đoạn tính bằng mi-li-mét.',
+    );
+    expect(r('pathName', { s: 'ABCD' })).toBe('Đường gấp khúc ABCD');
+    expect(r('polySame')).toBe('Hai đường dài bằng nhau');
   });
 });

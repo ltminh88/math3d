@@ -9,7 +9,6 @@ import {
   deriveStickers,
   type Sticker,
   type StickerTopic,
-  TOPIC_SKILLS,
   topicProgress,
   visibleTopics,
 } from '../learning/sticker-book';
@@ -18,6 +17,7 @@ import { byId } from './icons';
 import { connectedStore } from './progress-sync';
 import './sticker-book.css';
 import { stickerName, ts } from './sticker-book-strings';
+import { stickerEmoji } from './sticker-emoji';
 
 const TOPIC_TITLE: Record<StickerTopic, Parameters<typeof ts>[0]> = {
   tables: 'topicTables',
@@ -36,73 +36,10 @@ const TOPIC_TITLE: Record<StickerTopic, Parameters<typeof ts>[0]> = {
   'english-look': 'topicEnglishLook',
 };
 
-/** One emoji per sticker, in derivation order (TOPIC_SKILLS order per topic, tables 2–9). */
-const TOPIC_EMOJI: Record<StickerTopic, readonly string[]> = {
-  tables: ['🌱', '🌻', '🌷', '🌼', '🌿', '🍀', '🌸', '🌺'],
-  remainder: ['🍰', '🍕'],
-  'unknown-pattern': ['🔍', '❓', '➕', '➖', '🎵'],
-  'expression-logic': ['🧮', '🔣', '📖', '✅', '💡', '🛒', '🍎', '🎈', '🧺', '🏃', '🎲'],
-  geometry: ['📍', '⭕', '🛞', '📐', '🔲', '🟦', '🔺', '📦', '🧊'],
-  measurement: ['📏', '🔎', '⚖️', '🥛', '🌡️', '⬡', '▭', '◼', '🟫', '🟥', '⬛', '🏡'],
-  // Family topics have no stickers yet; their emojis land with their first skills.
-  number: [],
-  arithmetic: [],
-  fraction: [],
-  time: [],
-  money: [],
-  data: [],
-  english: [],
-  // Look 1, in LOOK_SKILL_IDS order: Starter (numbers, colours, greetings),
-  // one unit emoji per words skill, 💬 per pattern skill, phonics last.
-  'english-look': [
-    '🔢',
-    '🎨',
-    '👋',
-    '🎒',
-    '🧸',
-    '👩‍🏫',
-    '👨‍👩‍👧',
-    '🖐️',
-    '🏠',
-    '🏪',
-    '🐄',
-    '👕',
-    '🍎',
-    '🏖️',
-    '⚽',
-    '💬',
-    '💬',
-    '💬',
-    '💬',
-    '💬',
-    '💬',
-    '💬',
-    '💬',
-    '💬',
-    '💬',
-    '💬',
-    '💬',
-    '🔤',
-    '🔡',
-    // Expansion Phase 0: the four new-kind skills, in LOOK_SKILL_IDS order.
-    '✏️',
-    '🔊',
-    '💬',
-    '📖',
-  ],
-};
-
-function stickerEmoji(sticker: Sticker): string {
-  if (sticker.topic === 'tables')
-    return TOPIC_EMOJI.tables[Number(sticker.id.slice(6)) - 2] ?? '⭐';
-  const index = TOPIC_SKILLS[sticker.topic].indexOf(sticker.id.slice(3));
-  return TOPIC_EMOJI[sticker.topic]?.[index] ?? '⭐';
-}
-
 function stickerButtonHtml(sticker: Sticker): string {
   const name = stickerName(sticker.id);
   const state = ts(sticker.earned ? 'earnedState' : 'unearnedState');
-  return `<button type="button" class="sticker${sticker.earned ? ' earned' : ''}" data-sticker="${sticker.id}" aria-label="${name}, ${state}"><span class="sticker-emoji" aria-hidden="true">${stickerEmoji(sticker)}</span><span class="sticker-name">${name}</span></button>`;
+  return `<button type="button" class="sticker${sticker.earned ? ' earned' : ''}" data-sticker="${sticker.id}" aria-label="${name}, ${state}"><span class="sticker-emoji" aria-hidden="true">${stickerEmoji(sticker.topic, sticker.id)}</span><span class="sticker-name">${name}</span></button>`;
 }
 
 /** The tapped sticker's name + earned line (and its SGK lesson for a skill sticker). */
