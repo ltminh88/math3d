@@ -95,6 +95,11 @@
     "seed": false
   },
   {
+    "text": "brown",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "big",
     "kind": "word",
     "seed": false
@@ -131,6 +136,36 @@
   },
   {
     "text": "thank you",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "fine",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "good",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "great",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "happy",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "sad",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "tired",
     "kind": "word",
     "seed": false
   },
@@ -195,6 +230,36 @@
     "seed": false
   },
   {
+    "text": "pencil case",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "sharpener",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "paper",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "board",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "poster",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "classroom",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "ball",
     "kind": "word",
     "seed": false
@@ -246,6 +311,46 @@
   },
   {
     "text": "balloon",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "plane",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "bike",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "drum",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "guitar",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "computer",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "bat",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "game",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "marble",
     "kind": "word",
     "seed": false
   },
@@ -305,6 +410,61 @@
     "seed": false
   },
   {
+    "text": "boy",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "girl",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "man",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "woman",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "child",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "nurse",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "worker",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "classmate",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "friend",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "museum",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "dinosaur",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "mom",
     "kind": "word",
     "seed": false
@@ -360,7 +520,17 @@
     "seed": false
   },
   {
-    "text": "friend",
+    "text": "parents",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "twins",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "me",
     "kind": "word",
     "seed": false
   },
@@ -425,6 +595,31 @@
     "seed": false
   },
   {
+    "text": "face",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "tongue",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "thumb",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "skeleton",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "body",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "kitchen",
     "kind": "word",
     "seed": false
@@ -476,6 +671,41 @@
   },
   {
     "text": "mirror",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "house",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "window",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "garden",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "bath",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "bed",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "cabinet",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "shower",
     "kind": "word",
     "seed": false
   },
@@ -536,6 +766,46 @@
   },
   {
     "text": "bridge",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "zoo",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "market",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "police station",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "fire station",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "swimming pool",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "playground",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "street",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "town center",
     "kind": "word",
     "seed": false
   },
@@ -630,6 +900,41 @@
     "seed": false
   },
   {
+    "text": "cat",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "mouse",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "rabbit",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "bird",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "donkey",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "walk",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "talk",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "shirt",
     "kind": "word",
     "seed": false
@@ -686,6 +991,36 @@
   },
   {
     "text": "sunglasses",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "t-shirt",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "watch",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "umbrella",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "jeans",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "skirt",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "scarecrow",
     "kind": "word",
     "seed": false
   },
@@ -755,6 +1090,46 @@
     "seed": false
   },
   {
+    "text": "lemon",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "grapes",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "salad",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "soup",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "potato",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "tomato",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "lunch",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "tray",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "beach",
     "kind": "word",
     "seed": false
@@ -820,6 +1195,61 @@
     "seed": false
   },
   {
+    "text": "sun hat",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "swimsuit",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "bucket",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "sandcastle",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "island",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "coconut",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "beach ball",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "ocean",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "mask",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "snorkel",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "flippers",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "play soccer",
     "kind": "word",
     "seed": false
@@ -875,7 +1305,17 @@
     "seed": false
   },
   {
-    "text": "cat",
+    "text": "make a cake",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "paint a picture",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "write a story",
     "kind": "word",
     "seed": false
   },
@@ -900,17 +1340,7 @@
     "seed": false
   },
   {
-    "text": "rabbit",
-    "kind": "word",
-    "seed": false
-  },
-  {
     "text": "tiger",
-    "kind": "word",
-    "seed": false
-  },
-  {
-    "text": "umbrella",
     "kind": "word",
     "seed": false
   },
@@ -931,16 +1361,6 @@
   },
   {
     "text": "map",
-    "kind": "word",
-    "seed": false
-  },
-  {
-    "text": "bat",
-    "kind": "word",
-    "seed": false
-  },
-  {
-    "text": "bed",
     "kind": "word",
     "seed": false
   },
@@ -1370,7 +1790,7 @@
     "seed": false
   },
   {
-    "text": "What can't a chicken do? A chicken can't swim",
+    "text": "What can't a duck do? A duck can't climb",
     "kind": "sentence",
     "seed": false
   },
@@ -1496,6 +1916,656 @@
   },
   {
     "text": "What are we doing? We're in the park",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it is. Is it a pen",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it is. Is it an eraser",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it is. Is it a book",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it is. Is it a bag",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it is. Is it a pencil",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it is. Is it a ruler",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it is. Is this your ball",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it is. Is this your doll",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it is. Is this your kite",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it is. Is this your robot",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it is. Is this your car",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it is. Is this your train",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, he is. Is he a teacher",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, she is. Is she a doctor",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, he is. Is he a farmer",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, she is. Is she a cook",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, he is. Is he a driver",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, she is. Is she a singer",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, he is. Is this his brother",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, she is. Is this her sister",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, he is. Is this his dad",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, she is. Is this her mom",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, he is. Is this his grandpa",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, she is. Is this her grandma",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, he does. Does he have hands",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, she does. Does she have feet",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, he does. Does he have ears",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, she does. Does she have eyes",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, he does. Does he have arms",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, she does. Does she have legs",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's in the house. Where's the kitchen",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's upstairs. Where's the bedroom",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's in the house. Where's the bathroom",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's in the kitchen. Where's the chair",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's in the kitchen. Where's the table",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's in the bedroom. Where's the lamp",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, there is. Is there a school",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, there is. Is there a park",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, there is. Is there a hospital",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, there is. Is there a bank",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, there is. Is there a store",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, there is. Is there a library",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it can. Can a duck swim",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it can. Can a horse run",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "No, it can't. Can a pig fly",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it can. Can a sheep jump",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "No, it can't. Can a duck climb",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it can. Can a goat climb",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, they are. Are these your shoes",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, they are. Are these your pants",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, they are. Are these your socks",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, they are. Are these your gloves",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, they are. Are these your boots",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, they are. Are these your sunglasses",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, I do. Do you like apples",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, I do. Do you like milk",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "No, I don't. Do you like fish",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "No, I don't. Do you like eggs",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, I do. Do you like bread",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, I do. Do you like juice",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, there are. Are there any turtles",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, there are. Are there any sandcastles",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, there are. Are there any buckets",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, there are. Are there any coconuts",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, there are. Are there any starfish",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "No, there aren't. Are there any sharks",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, I can. Can you swim",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, I can. Can you sing",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, I can. Can you dance",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, I can. Can you run",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, I can. Can you jump",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "No, I can't. Can you fly",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How are you? I am fine",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How are you? I am good",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How are you? I am happy",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How are you? I am great",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How are you? I am sad",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How are you? I am tired",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my bag.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is red.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My book is in the bag.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is the bag?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is in the bag?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My ball is red.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is big.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my ball.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is big and red?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What do I like?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "He is a teacher.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "She is a doctor.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my teacher.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who is a teacher?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who is a doctor?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my mom.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "She has a big bag.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my mom.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who has a big bag?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is big?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My hand is big.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have two hands.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my hands.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many hands do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What are big?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my kitchen.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The table is in the kitchen.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my kitchen.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Where is the table?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is in the kitchen?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There is a big park.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My school is near the park.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like the park.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is near the park?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is a cow.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The cow can run.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like the cow.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What can the cow do?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my dress.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is blue.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my dress.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is the dress?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Milk is white.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like the bread.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is white?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is the beach.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The sea is blue.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like the sea.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is blue?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I play soccer.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like soccer.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What do I play?",
     "kind": "sentence",
     "seed": false
   }

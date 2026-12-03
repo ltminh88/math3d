@@ -1,5 +1,10 @@
 [
   {
+    "text": "alligator",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "apple",
     "kind": "word",
     "seed": false
@@ -20,6 +25,11 @@
     "seed": true
   },
   {
+    "text": "axe",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "baby",
     "kind": "word",
     "seed": false
@@ -36,6 +46,16 @@
   },
   {
     "text": "banana",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "bat",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "bear",
     "kind": "word",
     "seed": false
   },
@@ -100,6 +120,16 @@
     "seed": false
   },
   {
+    "text": "butterfly",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "cabbage",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "cake",
     "kind": "word",
     "seed": false
@@ -111,6 +141,11 @@
   },
   {
     "text": "car",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "carrot",
     "kind": "word",
     "seed": false
   },
@@ -130,6 +165,11 @@
     "seed": false
   },
   {
+    "text": "circle",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "clock",
     "kind": "word",
     "seed": false
@@ -141,6 +181,11 @@
   },
   {
     "text": "cookie",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "corn",
     "kind": "word",
     "seed": false
   },
@@ -185,6 +230,16 @@
     "seed": false
   },
   {
+    "text": "dinosaur",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "drum",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "duck",
     "kind": "word",
     "seed": false
@@ -195,7 +250,17 @@
     "seed": false
   },
   {
+    "text": "eat breakfast",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "egg",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "eight",
     "kind": "word",
     "seed": false
   },
@@ -205,12 +270,27 @@
     "seed": true
   },
   {
+    "text": "eleven",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "eye",
     "kind": "word",
     "seed": false
   },
   {
     "text": "ear",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "face",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "fairy",
     "kind": "word",
     "seed": false
   },
@@ -225,12 +305,22 @@
     "seed": false
   },
   {
+    "text": "five",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "flower",
     "kind": "word",
     "seed": false
   },
   {
     "text": "foot",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "four",
     "kind": "word",
     "seed": false
   },
@@ -245,7 +335,22 @@
     "seed": false
   },
   {
+    "text": "girl",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "go to school",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "goat",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "gorilla",
     "kind": "word",
     "seed": false
   },
@@ -275,12 +380,37 @@
     "seed": false
   },
   {
+    "text": "hair",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "hand",
     "kind": "word",
     "seed": false
   },
   {
+    "text": "happy",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "hat",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "hay",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "heart",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "hippo",
     "kind": "word",
     "seed": false
   },
@@ -295,7 +425,22 @@
     "seed": false
   },
   {
+    "text": "hungry",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "ice",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "igloo",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "iguana",
     "kind": "word",
     "seed": false
   },
@@ -320,6 +465,16 @@
     "seed": false
   },
   {
+    "text": "jam",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "jelly",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "jellyfish",
     "kind": "word",
     "seed": false
@@ -331,6 +486,11 @@
   },
   {
     "text": "jump",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "kangaroo",
     "kind": "word",
     "seed": false
   },
@@ -360,7 +520,17 @@
     "seed": false
   },
   {
+    "text": "lamb",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "leaf",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "leaves",
     "kind": "word",
     "seed": false
   },
@@ -380,6 +550,11 @@
     "seed": false
   },
   {
+    "text": "lollipop",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "look",
     "kind": "word",
     "seed": false
@@ -391,6 +566,11 @@
   },
   {
     "text": "monkey",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "monster",
     "kind": "word",
     "seed": false
   },
@@ -415,12 +595,32 @@
     "seed": false
   },
   {
+    "text": "mushroom",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "nap",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "nine",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "nest",
     "kind": "word",
     "seed": false
   },
   {
     "text": "night",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "ninja",
     "kind": "word",
     "seed": false
   },
@@ -440,12 +640,22 @@
     "seed": false
   },
   {
+    "text": "one",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "onion",
     "kind": "word",
     "seed": false
   },
   {
     "text": "orange",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "ostrich",
     "kind": "word",
     "seed": false
   },
@@ -461,6 +671,16 @@
   },
   {
     "text": "pants",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "pear",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "parrot",
     "kind": "word",
     "seed": false
   },
@@ -485,6 +705,26 @@
     "seed": false
   },
   {
+    "text": "pirate",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "popcorn",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "potato",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "princess",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "pizza",
     "kind": "word",
     "seed": false
@@ -505,7 +745,17 @@
     "seed": false
   },
   {
+    "text": "quack",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "queen",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "quiet",
     "kind": "word",
     "seed": false
   },
@@ -525,12 +775,27 @@
     "seed": false
   },
   {
+    "text": "racket",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "rag",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "rain",
     "kind": "word",
     "seed": false
   },
   {
     "text": "rainbow",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "rectangle",
     "kind": "word",
     "seed": false
   },
@@ -560,7 +825,17 @@
     "seed": false
   },
   {
+    "text": "sad",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "school",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "seven",
     "kind": "word",
     "seed": false
   },
@@ -595,6 +870,11 @@
     "seed": false
   },
   {
+    "text": "snail",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "snake",
     "kind": "word",
     "seed": false
@@ -605,7 +885,17 @@
     "seed": true
   },
   {
+    "text": "spider",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "sock",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "square",
     "kind": "word",
     "seed": false
   },
@@ -625,6 +915,11 @@
     "seed": false
   },
   {
+    "text": "superhero",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "swim",
     "kind": "word",
     "seed": false
@@ -640,9 +935,39 @@
     "seed": false
   },
   {
+    "text": "ten",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "tennis",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "tent",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "three",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "tiger",
     "kind": "word",
     "seed": true
+  },
+  {
+    "text": "tired",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "tomato",
+    "kind": "word",
+    "seed": false
   },
   {
     "text": "train",
@@ -655,7 +980,22 @@
     "seed": false
   },
   {
+    "text": "triangle",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "turtle",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "twelve",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "two",
     "kind": "word",
     "seed": false
   },
@@ -680,6 +1020,11 @@
     "seed": false
   },
   {
+    "text": "vampire",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "van",
     "kind": "word",
     "seed": false
@@ -690,12 +1035,32 @@
     "seed": false
   },
   {
+    "text": "vet",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "violin",
     "kind": "word",
     "seed": false
   },
   {
     "text": "volcano",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "wake up",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "wash",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "watch",
     "kind": "word",
     "seed": false
   },
@@ -721,6 +1086,11 @@
   },
   {
     "text": "window",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "witch",
     "kind": "word",
     "seed": false
   },
@@ -755,6 +1125,11 @@
     "seed": true
   },
   {
+    "text": "yeti",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "yo-yo",
     "kind": "word",
     "seed": false
@@ -781,6 +1156,16 @@
   },
   {
     "text": "zigzag",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "zip",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "zombie",
     "kind": "word",
     "seed": false
   },
@@ -1156,6 +1541,196 @@
   },
   {
     "text": "What is that? It is an apple",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The ant likes apples",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The bear likes bananas",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The cat likes cake",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The dog likes drums",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The elephant likes eggs",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The fairy likes flowers",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The gorilla likes grapes",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The horse likes hay",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The iguana likes insects",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like jam",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The king likes kites",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The lamb likes leaves",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The monkey likes milk",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The ninja likes nuts",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The ostrich likes oranges",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The panda likes pears",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The queen likes quilts",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The rabbit likes rice",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The snake likes sun",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The teacher likes tennis",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The unicorn likes umbrellas",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The vet likes vans",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The whale likes water",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like xylophones",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The yeti likes yogurt",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The zebra likes zigzags",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many cats",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many dogs",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many birds",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many apples",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is two o'clock",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is four o'clock",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is six o'clock",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is ten o'clock",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I am happy",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I am sad",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I am tired",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I am hungry",
     "kind": "sentence",
     "seed": false
   }

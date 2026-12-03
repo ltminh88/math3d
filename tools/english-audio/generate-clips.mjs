@@ -135,9 +135,13 @@ export function planClips(items, manifest, outDir, prefix = AUDIO_URL_PREFIX, re
 
 /**
  * The audio map the speaker reads (`englishClipUrl` / `englishClipUrlLook`):
- * exact spoken text -> mp3 URL. `book` selects the CEC map (default, the
+ * spoken text -> mp3 URL. `book` selects the CEC map (default, the
  * exact 2C shape) or the Look map (its own names, Phase 5 header). Entries
  * carry their final URL, so a Look entry may point at a reused CEC clip.
+ * The lookup tries the exact text first, then the text with trailing
+ * sentence punctuation stripped: the speaker punctuates CEC sentences at
+ * run time ("How many cats?"), while the map keys stay bare
+ * ("How many cats"), so a punctuated listen sentence still finds its clip.
  */
 export function emitAudioMap(entries, book = 'cec') {
   const mapName = book === 'look' ? 'ENGLISH_AUDIO_CLIPS_LOOK' : 'ENGLISH_AUDIO_CLIPS';
@@ -166,9 +170,9 @@ export const ${mapName}: Readonly<Record<string, string>> = {
 ${lines.join('\n')}
 };
 
-/** Clip URL for the exact spoken text, or null when ${phase} has not provided one. */
+/** Clip URL for the spoken text, or null when ${phase} has not provided one. */
 export function ${lookupName}(text: string): string | null {
-  return ${mapName}[text] ?? null;
+  return ${mapName}[text] ?? ${mapName}[text.replace(/[.?!]+$/, '')] ?? null;
 }
 `;
 }

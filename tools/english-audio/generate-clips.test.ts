@@ -271,6 +271,13 @@ describe('emitAudioMap', () => {
     );
     expect(src).toContain(`cat: '/english-audio/cat-01234567.mp3'`);
   });
+
+  it('retries a lookup with trailing sentence punctuation stripped (Phase 4: the speaker punctuates CEC sentences at run time)', () => {
+    const src = emitAudioMap([{ text: 'How many cats', url: '/english-audio/x-abcdef01.mp3' }]);
+    expect(src).toContain(
+      "return ENGLISH_AUDIO_CLIPS[text] ?? ENGLISH_AUDIO_CLIPS[text.replace(/[.?!]+$/, '')] ?? null;",
+    );
+  });
 });
 
 describe('emitCredits', () => {
