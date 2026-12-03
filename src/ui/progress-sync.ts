@@ -206,6 +206,17 @@ export async function replaceAllProgress(records: ProgressRecords): Promise<bool
   return ok;
 }
 
+/**
+ * Switches to the other child. Pending answers are committed to the current child first; when
+ * they could not be saved the switch is refused (view unchanged), so they are never dropped.
+ */
+export async function switchPlayer(profileId: string): Promise<boolean> {
+  if (!(await flushProgress())) return false;
+  const ok = await enqueue((s) => s.switchProfile(profileId));
+  if (ok && store) gameState.progress = progressViewFromSnapshot(store.getSnapshot());
+  return ok;
+}
+
 /** Committed + pending attempts/correct per fact (book check marks, settings summary). */
 export function factCountsView(): Record<FactKey, { attempts: number; correct: number }> {
   const counts: Record<FactKey, { attempts: number; correct: number }> = {};

@@ -13,6 +13,7 @@ import { releaseHeldActions } from './boot-window-action-gate';
 import { openDialog } from './dialog';
 import { gameState } from './game-state';
 import { byId } from './icons';
+import { openProfilePicker } from './profile-picker';
 import { connectStore, flushProgress } from './progress-sync';
 import { renderProgress } from './render-progress';
 import { ts } from './save-code-strings';
@@ -86,6 +87,10 @@ export async function bootStore(): Promise<void> {
       if (document.hidden) void flushProgress();
     });
     renderProgress();
+    // "Ai đang chơi?" is up before the boot reads ready, so nothing plays as the wrong child.
+    await openProfilePicker().catch((err: unknown) => {
+      console.error('Profile picker failed to open', err);
+    });
     document.documentElement.dataset.boot = 'ready';
     releaseHeldActions();
   }

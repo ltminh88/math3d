@@ -1,19 +1,22 @@
 // Save codes in the UI: "Nhập mã lưu" on the start screen (paste -> confirm overwrite when there
-// is progress -> import) and "Xuất mã lưu" in settings (code + copy button). Export writes M3D7
-// (levels, cosmetics, skills, stage stars and daily fields included); import also takes old
-// M3D1/M3D2/M3D3/M3D4/M3D5/M3D6 codes. A bad code never touches the store; the error is shown in the dialog.
+// is progress -> import) and "Xuất mã lưu" in settings (code + copy button). Export writes M3D8
+// (levels, cosmetics, skills, stage stars, daily fields and the exporting child); import also
+// takes old M3D1–M3D7 codes and always lands in the child playing now (a code exported by the
+// other child asks first). A bad code never touches the store; the error is shown in the dialog.
 import '../styles/save-code-dialog.css';
 import { appSettings } from '../store/app-settings';
 import {
   type DecodedSaveCode,
   decodeSaveCode,
-  encodeSaveCodeV7,
+  encodeSaveCodeV8,
   importOfDecodedSaveCode,
   SaveCodeError,
 } from '../store/save-code-codec';
+import { learnerOf } from '../store/save-schema';
 import { closeDialog, openDialog } from './dialog';
 import { gameState } from './game-state';
 import { byId, icon } from './icons';
+import { tp } from './profile-picker-strings';
 import { connectedStore, factCountsView, flushProgress, replaceAllProgress } from './progress-sync';
 import { renderProgress } from './render-progress';
 import { saveCodeErrorText, ts } from './save-code-strings';
@@ -54,12 +57,26 @@ async function applyImport(decoded: DecodedSaveCode, draft: string): Promise<voi
   showToast(ts('imported'));
 }
 
+const activeNickname = (): string => connectedStore()?.getSnapshot().profile.nickname ?? '';
+
+/** A code exported by the other child (M3D8 carries its owner; older codes carry none). */
+function fromOtherChild(decoded: DecodedSaveCode): boolean {
+  const profile = connectedStore()?.getSnapshot().profile;
+  return decoded.version === 8 && !!profile && decoded.owner.learner !== learnerOf(profile);
+}
+
 function confirmOverwrite(decoded: DecodedSaveCode, draft: string): void {
   openDialog(
     ts('overwriteTitle'),
-    `<p class="dialog-copy">${ts('overwriteCopy')}</p><button id="overwrite-yes" class="primary danger-bg wide">${ts('overwriteYes')}</button><button id="overwrite-no" class="text-button centered">${ts('overwriteNo')}</button>`,
+    `<p class="dialog-copy">${ts('overwriteCopy')}</p><p id="import-who" class="dialog-copy"></p><button id="overwrite-yes" class="primary danger-bg wide">${ts('overwriteYes')}</button><button id="overwrite-no" class="text-button centered">${ts('overwriteNo')}</button>`,
     'save-code',
   );
+  // As text: both names come from the device or the pasted code.
+  const owner = fromOtherChild(decoded) && decoded.version === 8 ? decoded.owner.nickname : '';
+  byId('import-who').textContent = [
+    tp('importInto', { name: activeNickname() }),
+    owner ? tp('importOwner', { owner }) : '',
+  ].join(' ');
   byId('overwrite-yes').onclick = () => void applyImport(decoded, draft);
   byId('overwrite-no').onclick = () => openSaveCodeImport(draft);
 }
@@ -73,7 +90,7 @@ function submitImport(): void {
     showError(saveCodeErrorText(err instanceof SaveCodeError ? err.reason : 'payload'));
     return;
   }
-  if (hasProgress()) confirmOverwrite(decoded, draft);
+  if (hasProgress() || fromOtherChild(decoded)) confirmOverwrite(decoded, draft);
   else void applyImport(decoded, draft);
 }
 
@@ -81,9 +98,10 @@ function submitImport(): void {
 export function openSaveCodeImport(draft = ''): void {
   openDialog(
     ts('importTitle'),
-    `<p class="dialog-copy">${ts('importIntro')}</p><textarea id="save-code-input" class="save-code-input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="${ts('codeLabel')}"></textarea><p id="save-code-error" class="feedback gentle save-code-error" role="alert" hidden></p><button id="save-code-confirm" class="primary wide">${ts('importConfirm')} ${icon('arrow')}</button>`,
+    `<p class="dialog-copy">${ts('importIntro')}</p><p id="import-target" class="dialog-copy"></p><textarea id="save-code-input" class="save-code-input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="${ts('codeLabel')}"></textarea><p id="save-code-error" class="feedback gentle save-code-error" role="alert" hidden></p><button id="save-code-confirm" class="primary wide">${ts('importConfirm')} ${icon('arrow')}</button>`,
     'save-code',
   );
+  byId('import-target').textContent = tp('importInto', { name: activeNickname() });
   const input = byId<HTMLTextAreaElement>('save-code-input');
   input.value = draft;
   input.focus();
@@ -96,7 +114,7 @@ export async function openSaveCodeExport(): Promise<void> {
   const store = connectedStore();
   if (!store) return;
   const { sound, music } = appSettings.get();
-  const code = encodeSaveCodeV7(store.getSnapshot(), { sound, music });
+  const code = encodeSaveCodeV8(store.getSnapshot(), { sound, music });
   openDialog(
     ts('exportTitle'),
     `<p class="dialog-copy">${ts('exportIntro')}</p><textarea id="save-code-output" class="save-code-input" readonly spellcheck="false" aria-label="${ts('codeLabel')}"></textarea><button id="save-code-copy" class="primary wide">${icon('save')} ${ts('copy')}</button><button id="save-code-back" class="text-button centered">${ts('back')}</button>`,

@@ -1,5 +1,6 @@
 import type { FactKey } from '../learning/fact-key';
 import type { FactStat, SessionDelta } from '../learning/learning-types';
+import type { ProfileRoster } from './profile-roster';
 
 export type { FactLocalState, FactStat, SessionDelta } from '../learning/learning-types';
 
@@ -165,7 +166,6 @@ export interface OutboxItem {
 
 export const META_ACTIVE_PROFILE = 'activeProfileId';
 export const META_LEGACY_IMPORT = 'legacyImport';
-/** The two fixed child profiles' ids (profile-roster.ts). */
 export const META_PROFILE_ROSTER = 'profileRoster';
 export const metaSessionCountKey = (profileId: string): string => `sessionCount:${profileId}`;
 export const metaGameKey = (profileId: string): string => `game:${profileId}`;
@@ -186,13 +186,6 @@ export const DEFAULT_DAILY: Readonly<DailyProgress> = { lastDailyDay: 0, dailySt
 /** The profile's learner; a profile stored before the field existed is the grade-3 child. */
 export const learnerOf = (profile: Pick<Profile, 'learner'>): LearnerKind =>
   profile.learner === 'grade1' ? 'grade1' : 'grade3';
-
-/** The ids of the two fixed child profiles, stored under META_PROFILE_ROSTER. */
-export interface ProfileRoster {
-  v: 1;
-  grade3: string;
-  grade1: string;
-}
 
 export function newProfile(id: string, kind: Profile['kind'] = 'guest'): Profile {
   return {

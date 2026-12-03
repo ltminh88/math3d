@@ -12,9 +12,15 @@ import {
   META_PROFILE_ROSTER,
   newProfile,
   type Profile,
-  type ProfileRoster,
 } from './save-schema';
 import { inTransaction } from './store-transaction';
+
+/** The ids of the two fixed child profiles, stored under META_PROFILE_ROSTER. */
+export interface ProfileRoster {
+  v: 1;
+  grade3: string;
+  grade1: string;
+}
 
 interface RosterIdentity {
   nickname: string;
