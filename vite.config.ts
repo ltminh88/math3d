@@ -57,6 +57,8 @@ export default defineConfig({
           },
         ],
         navigateFallback: 'index.html',
+        // The pack function is never an app route: no SPA fallback for /api/*.
+        navigateFallbackDenylist: [/^\/api\//],
         // The update prompt relies on this: when the user taps "Tải lại", the
         // waiting worker activates, and only a claiming worker takes control of
         // the open page — without it no controllerchange fires, workbox-window

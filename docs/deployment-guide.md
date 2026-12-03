@@ -121,24 +121,76 @@ clip by text hash). Clips are excluded from the service-worker precache
 runtime `CacheFirst` cache, so they load lazily and never bloat the app shell.
 Credits: `public/english-audio/AUDIO-CREDITS.md`.
 
-### Book pack (client shipped, function pending)
+### Book pack (function emitted at deploy time)
 
-The pack client (`src/english/pack/`) is in the build; the server function is not.
-The contract (`src/english/english-pack-contract.ts`) pins `POST /api/english-pack`,
-parts `items` | `images`, stages 1–8, `book` absent = `cec`, and
-`Cache-Control: no-store`. The family passphrase lives in the env var
-`ENGLISH_PACK_PASSPHRASE` — the author sets it; name it, never its value, in any
-doc, comment or log. The client sends the passphrase only in the POST body and
-validates every response with `isEnglishPack()` before use.
+The pack client (`src/english/pack/`) POSTs to `/api/english-pack`; the contract
+(`src/english/english-pack-contract.ts`) pins the parts `items` | `images`, `book`
+`cec` | `look` (absent = `cec`), `stage` 1..`book.stages` and `Cache-Control: no-store`.
+The family passphrase lives only in the Vercel env var `ENGLISH_PACK_PASSPHRASE`
+(Production scope) — the author sets it; name it, never its value, in any doc,
+comment or log. Without the env var the function answers 503 and the game stays
+fully playable on its own content.
 
-What is pending (reviewer-owned, parent Phase 4 and two-modes Phase 6): the function
-`api/english-pack.mjs` itself, the pack build tooling (`build-pack.mjs`,
-`check-overlap.mjs`, `emit-pack-function.mjs`) and the deploy step that emits the
-function. None of those files exist in the repo yet — do not add an emit step to a
-deploy before they land. The repo holds only own content; nothing in `public/` or
-the bundle is pack content. Until the function exists, a deploy ships no pack and
-the unlock dialog reports the pack as unavailable (the client maps any non-200
-response to `pack-unavailable`).
+Passphrase strength: Hobby has no built-in rate limit and the ~400 ms failure
+delay only slows one connection, so the passphrase itself is the defence. Use at
+least 16 characters — ideally 4 random words (e.g. picked with dice from a word
+list, not a phrase from a book or song) — plain ASCII letters, digits and
+spaces only, no Vietnamese diacritics (a tablet keyboard may send a different
+Unicode form of the same letter, and the compare is byte-exact). Change it by
+editing the env var and redeploying; every device then re-asks once (401
+clears the stored passphrase, the stored pack stays).
+
+Optional rate limit: in the Vercel dashboard (project `mathgame` → Firewall →
+Rules) add a custom rule — "Request path equals `/api/english-pack`" → Rate
+limit, e.g. 10 requests per 60 s per IP, action deny (429). The client treats
+any non-200 other than 401 as "pack unavailable", so a limited family device
+just retries later. Check the plan's current firewall limits before relying on it.
+
+The function is never committed. `tools/english-pack/emit-pack-function.mjs`
+writes it into the built deploy folder as `api/english-pack.mjs` (a zero-config
+Vercel Node function, default export `(req, res)`), inlining whatever local packs
+exist in the git-ignored `.english-pack/` (`pack-cec.json`, `pack-look.json`).
+No pack for a book → 503 for that book. The handler (`pack-handler.ts`): POST only
+(else 405); `book`/`part`/`stage` whitelisted (else 400); timing-safe passphrase
+compare, wrong → ~400 ms delay then 401; every response JSON + `no-store`; the
+body is never logged.
+
+Deploy command order (production only on the author's "deploy đi"):
+
+```sh
+npx vite build --outDir .preview/deploy --emptyOutDir
+npm run pack:emit        # overlap check per book + emit api/english-pack.mjs + leak scan
+npx vercel@65.9.0 deploy .preview/deploy --prod --yes --project mathgame
+```
+
+`pack:emit` fails (exit 1) when an own string in `src/english/content/**`
+equals a pack sentence or contains one of 3+ words, when any deployed file other
+than `api/english-pack.mjs` carries a pack string (≥ 8 chars with a space, ≥ 12
+without; word arrays also as joined text and as JSON), or when the function file
+exceeds its size cap (45 MB). It must run
+after the build and before the deploy; a fresh build (`--emptyOutDir`) drops any
+old `api/` folder.
+
+Routing: `public/vercel.json` keeps `/api/*` out of the SPA rewrite
+(`/((?!api/|…).*)` → `/index.html`) and the service worker has
+`navigateFallbackDenylist: [/^\/api\//]`, so neither serves `index.html` for the
+function. The worker never precaches `api/` (it is emitted after the build).
+
+Pack files (reviewer only, built locally from the books, never committed):
+
+```sh
+npm run pack:build -- --book cec --src <extracted.json>   # → .english-pack/pack-cec.json
+npm run pack:build -- --book look --src <extracted.json>  # → .english-pack/pack-look.json
+npm run pack:build -- --dummy                             # → .english-pack-dummy/ (own placeholder text)
+```
+
+The source JSON is `{ "version": 1, "book": "cec"|"look", "stages": { "<n>":
+{ "items": [EnglishItem…], "images": { "<picture key>": "<data URI>" } } } }`;
+`build-pack` checks every stage key is 1..`book.stages`, every stage passes
+`isEnglishPack`, every item has `source: "pack"`, and each served response
+(all items; one stage's images) is under 4.5 MB. Dummy packs go to their own
+folder so the default `pack:emit` can never ship them; to try a dummy on a
+preview, run `npx tsx tools/english-pack/emit-pack-function.mjs .preview/deploy --packs .english-pack-dummy`.
 
 ## Save codes and origins
 

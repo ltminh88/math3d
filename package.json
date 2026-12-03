@@ -26,6 +26,9 @@
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
     "db:types": "supabase gen types typescript --local > src/sync/supabase-database-types.ts",
+    "pack:build": "tsx tools/english-pack/build-pack.mjs",
+    "pack:check-overlap": "tsx tools/english-pack/check-overlap.mjs --book cec && tsx tools/english-pack/check-overlap.mjs --book look",
+    "pack:emit": "npm run pack:check-overlap && tsx tools/english-pack/emit-pack-function.mjs .preview/deploy",
     "icons": "cd public && pwa-assets-generator --preset minimal-2023 icons/icon.svg"
   },
   "dependencies": {
