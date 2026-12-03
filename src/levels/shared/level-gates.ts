@@ -25,9 +25,8 @@ import { gateNameOf, tl } from './level-host-strings';
 import { type GateStatus, gateStatus, progressionState } from './level-progression';
 import { levelDefinition } from './level-registry';
 import { clearRequestedStage, requestStage } from './level-stage-override';
-import { nextStage, stagesCompleted } from './level-stages';
-import { blockedEntryHint } from './stage-entry-block';
-import { stageProgressFor } from './stage-progress-for';
+import { blockedEntryHint, gateStageSuffix } from './stage-entry-block';
+import { visibleLevelGates } from './visible-level-gates';
 import './level-host.css';
 
 /** Reach of a gate from its centre (the player stands ~1.9 in front of the portal). */
@@ -78,18 +77,14 @@ export function gateStateText(levelId: string, status: GateStatus): string {
 }
 
 /**
- * Appends "Chặng {next}/{stages}" for a level with more than one stage — the next
- * uncompleted stage. A one-stage level shows nothing extra, so phase 01 changes no
- * visible gate text (every level has stages: 1 until phases 03–10).
+ * Appends "Chặng {next}/{stages}" for a level with more than one stage, or the lock hint when
+ * no stage is open (gateStageSuffix). A one-stage level shows nothing extra.
  */
 function withStageLine(levelId: string, base: string): string {
   const definition = levelDefinition(levelId);
-  if (!definition || definition.stages <= 1) return base;
-  const levels = connectedStore()?.getSnapshot().levelProgress ?? {};
-  const stageProgress = stageProgressFor(definition, levels);
-  if (stagesCompleted(stageProgress) >= definition.stages) return base;
-  const next = nextStage(stageProgress);
-  return `${base} · ${tl('stageLine', { n: next, m: definition.stages })}`;
+  if (!definition) return base;
+  const suffix = gateStageSuffix(definition, connectedStore()?.getSnapshot().levelProgress ?? {});
+  return suffix ? `${base} · ${suffix}` : base;
 }
 
 /** Current status of `gate` (bridge from the progress view, levels from the store). */
@@ -121,7 +116,7 @@ function interactLabel(gate: LevelGate): string {
 /** A level is loading or running: world keys, map and settings stay out of its way. */
 export const isLevelRunning = (): boolean => host?.running ?? false;
 
-async function enterGate(gate: LevelGate, replay = false): Promise<EnterOutcome> {
+async function enterGate(gate: LevelGate, stage?: number): Promise<EnterOutcome> {
   if (!levelAllowed(activeLearner(), gate.levelId)) {
     showToast(th('notOpenYet'));
     return 'failed';
@@ -132,7 +127,7 @@ async function enterGate(gate: LevelGate, replay = false): Promise<EnterOutcome>
     showToast(tl('loadFailed'));
     return 'failed';
   }
-  const blocked = replay ? null : blockedEntryHint(definition, store.getSnapshot().levelProgress);
+  const blocked = blockedEntryHint(definition, store.getSnapshot().levelProgress, stage);
   if (blocked) {
     showToast(blocked);
     return 'failed';
@@ -160,14 +155,14 @@ async function enterGate(gate: LevelGate, replay = false): Promise<EnterOutcome>
  * the entry failed.
  */
 export async function enterLevelFromMap(levelId: string, stage?: number): Promise<EnterOutcome> {
-  const gate = LEVEL_GATES.find((g) => g.levelId === levelId);
+  const gate = visibleLevelGates().find((g) => g.levelId === levelId);
   const definition = levelDefinition(levelId);
   if (!gate || !definition || !host || !connectedStore()) {
     showToast(tl('loadFailed'));
     return 'failed';
   }
   if (stage !== undefined) requestStage(levelId, stage);
-  const outcome = await enterGate(gate, stage !== undefined);
+  const outcome = await enterGate(gate, stage);
   // A run that never started must not leave a stale stage armed for a later entry.
   if (outcome !== 'entered') clearRequestedStage();
   return outcome;
@@ -217,7 +212,7 @@ export function refreshLevelGates(): void {
 /** Builds the gates into the world (once, after the world is built) and sets up the host. */
 export function initLevelGates(world: WorldPublicApi & WorldBuildContext): void {
   host = new LevelHost(createLevelHostPorts(world));
-  for (const gate of LEVEL_GATES) {
+  for (const gate of visibleLevelGates()) {
     const entry: GateEntry = { gate, view: buildLevelGate(world, gate), rendered: '' };
     gates.push(entry);
     world.registerInteractable({

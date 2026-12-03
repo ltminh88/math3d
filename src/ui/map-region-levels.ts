@@ -3,12 +3,13 @@
 // its workbook) adds one switch button per gate and shows the chosen gate's part only, so a
 // replay list never mixes two levels' stages.
 import type { AnyRegion } from '../config/expansion-regions';
-import { LEVEL_GATES, type LevelGate } from '../config/level-gate-config';
+import type { LevelGate } from '../config/level-gate-config';
 import { currentGateStatus, gateName, gateStateText } from '../levels/shared/level-gates';
 import { tl } from '../levels/shared/level-host-strings';
 import { levelDefinition } from '../levels/shared/level-registry';
 import { stagesCompleted } from '../levels/shared/level-stages';
 import { stageProgressFor } from '../levels/shared/stage-progress-for';
+import { visibleLevelGates } from '../levels/shared/visible-level-gates';
 import { mapStageListHtml } from './map-stage-list';
 import { connectedStore } from './progress-sync';
 
@@ -59,7 +60,7 @@ function gateLevelHtml(gate: LevelGate): string {
  * state line only.
  */
 export function regionLevelHtml(region: AnyRegion): string {
-  const gates = LEVEL_GATES.filter((g) => g.regionId === region.id);
+  const gates = visibleLevelGates().filter((g) => g.regionId === region.id);
   const shown = shownGate(gates);
   if (!shown) return '';
   return `${switchHtml(gates, shown)}${gateLevelHtml(shown)}`;

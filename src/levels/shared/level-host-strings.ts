@@ -48,7 +48,7 @@ export const tl = defineStrings('levelHost', {
     mapReplayStage: 'Chặng {n} · {stars} sao',
     mapBlockMeta: 'Khối {n} · {passed}/{total} chặng',
     mapStageLockedHint: 'Cần 2 ⭐ ở chặng trước',
-    mapStageLookHint: 'Qua bài {n} của LOOK để mở',
+    mapStageLookHint: 'Qua chặng {n} của LOOK để mở',
     leave: 'Về thế giới',
     loadFailed: 'Chưa mở được màn chơi. Bạn thử lại nhé!',
     reloadingNewBuild: 'Game vừa có bản mới, đang tải lại. Bạn chờ chút nhé!',

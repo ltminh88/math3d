@@ -253,6 +253,8 @@ export interface EnglishUnit {
   readonly block?: string;
   /** Fixed rounds in order (length = rounds): the run plays these instead of planning. */
   readonly script?: readonly EnglishScriptSlot[];
+  /** Finished content a child may play (the LOOK workbook gates its stages on it). */
+  readonly ready?: true;
 }
 
 /** One scripted round: the skill it records under and the kind it shows. */
