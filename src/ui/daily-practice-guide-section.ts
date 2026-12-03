@@ -8,6 +8,7 @@ import { dailyUnlocked } from '../learning/daily-planner';
 import { dailyCountedToday } from '../learning/daily-streak';
 import { quickCheckDue } from '../learning/quick-check-plan';
 import { appSettings } from '../store/app-settings';
+import { quickCheckStateOf } from '../store/quick-check-per-profile';
 import { td } from './daily-practice-strings';
 import { byId } from './icons';
 import { connectedStore } from './progress-sync';
@@ -42,7 +43,10 @@ export function dailyGuideSection(): string {
   return dailyGuideSectionHtml({
     unlocked: dailyUnlocked(snapshot.levelProgress),
     streak: snapshot.daily?.dailyStreak ?? 0,
-    quickCheckDue: quickCheckDue(appSettings.get().quickCheckAt, Date.now()),
+    quickCheckDue: quickCheckDue(
+      quickCheckStateOf(appSettings.get(), snapshot.profile).at,
+      Date.now(),
+    ),
   });
 }
 
