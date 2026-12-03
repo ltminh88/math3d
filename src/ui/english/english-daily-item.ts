@@ -13,8 +13,6 @@ import { englishWrongFeedback } from '../../english/engine/english-wrong-feedbac
 import { generateItem } from '../../english/engine/item-generators';
 import { kindsForSkill } from '../../english/engine/item-planner';
 import type { EnglishItemKind, EnglishSkillId } from '../../english/english-types';
-import { skillKey } from '../../learning/fact-key';
-import { rewardPolicyFor } from '../../learning/reward-policy';
 import { COINS_PER_CORRECT, questionReward, traceTier } from '../../learning/scoring';
 import type { Rng } from '../../learning/seeded-rng';
 import type { QuestionOutcome } from '../../learning/session-recorder';
@@ -27,6 +25,7 @@ import { skillItemHtml } from '../daily-skill-item';
 import { gameState } from '../game-state';
 import { byId } from '../icons';
 import { announce } from '../kit/aria-announcer';
+import { englishBookOfSkill, englishDailyOutcome } from './english-daily-outcome';
 import {
   dailySpeaker,
   disposeDailySpeaker,
@@ -64,7 +63,8 @@ export function mountEnglishDailyItem(opts: {
 }): { destroy(): void } {
   const { skillId, box, isLast, rng, signal, cb } = opts;
   // Look skills build from their Look home unit; CEC skills from the CEC one.
-  const unit = skillId.startsWith('en-look-') ? lookUnitForSkill(skillId) : unitForSkill(skillId);
+  const unit =
+    englishBookOfSkill(skillId) === 'look' ? lookUnitForSkill(skillId) : unitForSkill(skillId);
   // 3A: trace skills mount the compact pad — the pad fits the dialog, so
   // trace-letter stays in the kind draw (gated per book by the stage map).
   // A trace skill lives in no unit, so the unit below is the stage-8 review
@@ -118,18 +118,17 @@ export function mountEnglishDailyItem(opts: {
       usedHint: result.usedHint,
       firstTry: result.firstTry,
     });
-    const outcome: QuestionOutcome = {
-      factKey: skillKey(skillId),
+    const outcome = englishDailyOutcome({
+      skillId,
+      kind: item.kind,
+      learner: activeLearner(),
       ms: Math.round(performance.now() - startedAt),
       correct,
       firstTry,
       usedHint: result.usedHint,
       wrongAnswers,
       missCount,
-      // S5: English daily items pay their per-answer coins in E, not T.
-      coinKind: 'E',
-      rewardPolicy: rewardPolicyFor(activeLearner(), item.kind),
-    };
+    });
     cb.onAnswered(outcome);
     say(tei(correct ? 'correct' : 'revealed'), correct ? 'success' : 'gentle');
     hintButton.disabled = true;

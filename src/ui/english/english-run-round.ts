@@ -9,9 +9,14 @@ import { checkAnswer } from '../../english/engine/answer-check';
 import { englishWrongFeedback } from '../../english/engine/english-wrong-feedback';
 import { generateItem } from '../../english/engine/item-generators';
 import type { ItemPlanner, PlannedRound } from '../../english/engine/item-planner';
-import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english/english-types';
+import type {
+  EnglishBookId,
+  EnglishItem,
+  EnglishSkillId,
+  EnglishUnit,
+} from '../../english/english-types';
 import { skillKey } from '../../learning/fact-key';
-import { rewardPolicyFor } from '../../learning/reward-policy';
+import { type RewardPolicy, rewardPolicyFor } from '../../learning/reward-policy';
 import { traceTier } from '../../learning/scoring';
 import type { QuestionOutcome } from '../../learning/session-recorder';
 import { skillTierOf } from '../../learning/skill-tiers';
@@ -35,6 +40,7 @@ export interface EnglishRoundContext {
   readonly planner: ItemPlanner;
   readonly last: PlannedRound | null;
   readonly unit: EnglishUnit;
+  readonly bookId: EnglishBookId;
   /**
    * The unit that owns an earlier skill, for review rounds (1A): the round
    * drills the skill from its own unit's words, not the current unit's.
@@ -56,7 +62,7 @@ export type EnglishRoundResult =
       readonly aborted: false;
       readonly last: PlannedRound;
       readonly correct: boolean;
-      readonly praiseOnly: boolean;
+      readonly rewardPolicy: RewardPolicy;
     };
 
 export async function playEnglishRound(ctx: EnglishRoundContext): Promise<EnglishRoundResult> {
@@ -196,6 +202,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     usedHint: result.usedHint,
     firstTry: result.firstTry,
   });
+  const rewardPolicy = rewardPolicyFor(activeLearner(), item.kind, ctx.bookId);
   const outcome: QuestionOutcome = {
     factKey: skillKey(planned.skillId),
     ms: Math.round(performance.now() - startedAt),
@@ -207,7 +214,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     usedHint: result.usedHint,
     wrongAnswers,
     missCount,
-    rewardPolicy: rewardPolicyFor(activeLearner(), item.kind),
+    rewardPolicy,
   };
   learning.record(outcome);
   widget.destroy();
@@ -216,6 +223,6 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     aborted: false,
     last: planned,
     correct: result.correct,
-    praiseOnly: outcome.rewardPolicy === 'praise-only',
+    rewardPolicy,
   };
 }

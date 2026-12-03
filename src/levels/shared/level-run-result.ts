@@ -3,6 +3,7 @@
 // completion adds the same one-time bonus the bridge quest pays, decided inside the queued commit
 // (progress-sync) from the store as it is then, so two runs behind a stalled queue cannot both
 // get it.
+import { type PaidReward, payUnder } from '../../learning/reward-policy';
 import type { SessionRecorder, SessionResult } from '../../learning/session-recorder';
 import { QUEST_COMPLETE_REWARD } from '../../quiz/quiz-rewards';
 import type { GameStore } from '../../store/game-store-api';
@@ -33,16 +34,18 @@ export function levelRunToCommit(
 /**
  * The first-completion bonus for `run`, decided against the store at commit time: only a run that
  * completes `levelId` (stars >= 1, which is what sets `completedAt`) while the store has no
- * completion of it yet, and that paid at least one question (a praise-only run pays no bonus).
+ * completion of it yet. It scales by the run's bonus policy: none for a praise-only run, half
+ * for a run whose every paying question paid half.
  */
 export function firstCompletionBonus(levelId: string, run: SessionResult): CommitBonus {
   return (store: GameStore) => {
     const completes = (run.delta.levels[levelId]?.stars ?? 0) >= 1;
     const done = (store.getSnapshot().levelProgress[levelId]?.completedAt ?? 0) > 0;
-    if (!completes || done || run.praiseOnly) return NO_BONUS;
+    if (!completes || done || run.bonusPolicy === 'praise-only') return NO_BONUS;
     // S5: an English island's first-clear bonus pays in E, not T.
-    return isEnglishLevelId(levelId)
+    const bonus: PaidReward = isEnglishLevelId(levelId)
       ? { xp: LEVEL_COMPLETE_BONUS.xp, coins: 0, eCoins: LEVEL_COMPLETE_BONUS.coins }
       : LEVEL_COMPLETE_BONUS;
+    return payUnder(run.bonusPolicy, bonus);
   };
 }
