@@ -261,20 +261,50 @@ async function playUntilKinds(
   );
 }
 
-/** One full entry answering every round right on the first try (no wrong
- * attempt, no hint) — so the played skills' boxes advance a tier (R213). */
-async function playCleanAttempt(
-  page: Page,
-  tap: boolean,
-  enter: () => Promise<void>,
-): Promise<void> {
-  await startPlaying(page);
-  await enter();
-  const total = await islandTotal(page);
-  for (let round = 1; round <= total; round += 1) {
-    await answerRight(page, tap);
-    if (round < total) await nextRound(page, tap, round + 1);
+/** Hoàn thành vòng trace-letter bằng cách chạm, không kéo: bấm Gợi ý hai lần
+ * (nấc 2 chạy demo), rồi chạm từng chấm theo thứ tự. Trên máy này demo
+ * 900 ms có thể chạy chậm hơn nhiều so với thời gian thực, nên một lần chạm
+ * có thể rơi vào lúc demo còn chạy (bị nuốt) hoặc nét vừa hoàn thành giữa
+ * lúc kiểm tra và lúc chạm (chấm tắt) — vì vậy không chạm mù: chỉ chạm khi
+ * chấm còn bật, chờ chấm tiếp theo 10 s, và giới hạn mỗi lần chạm 5 s để
+ * lần chạm nào đua với nét vừa xong thì lỗi nhanh thay vì nuốt hết giờ. */
+async function traceLetterByTaps(page: Page, tap: boolean): Promise<void> {
+  await tapOrClick(page.locator('.english-hint'), tap);
+  await tapOrClick(page.locator('.english-hint'), tap);
+  await page.waitForTimeout(1500);
+  const count = await page.locator('[data-trace-dot]').count();
+  for (let i = 0; i < count; i++) {
+    const last = i + 1 === count;
+    let done = false;
+    for (let attempt = 0; attempt < 3 && !done; attempt++) {
+      // The previous tap may already have completed this stroke (slow demo):
+      // the dot is disabled and the next one enabled — move on, do not tap.
+      if (await page.locator(`[data-trace-dot="${i}"]`).isDisabled()) {
+        done = true;
+        break;
+      }
+      try {
+        if (tap) await page.locator(`[data-trace-dot="${i}"]`).tap({ timeout: 5000 });
+        else await page.locator(`[data-trace-dot="${i}"]`).click({ timeout: 5000 });
+      } catch {
+        // The tap raced a just-completed stroke (dot went disabled) — the
+        // completion check below decides whether to move on or retry.
+      }
+      try {
+        if (last) await expect(page.locator('.english-next')).toBeVisible({ timeout: 10000 });
+        else {
+          await expect(page.locator(`[data-trace-dot="${i + 1}"]`)).toBeEnabled({
+            timeout: 10000,
+          });
+        }
+        done = true;
+      } catch {
+        // Swallowed (demo still playing) — tap again if still current.
+      }
+    }
+    expect(done).toBe(true);
   }
+  await expect(page.locator('.english-next')).toBeVisible();
 }
 
 test('CEC stage 10: same-initial-sound + listen-choose-sentence, wrong then right', async ({
@@ -298,26 +328,40 @@ test('CEC stage 10: same-initial-sound hides the letter at tier 2 (R304 hearOnly
   const tap = !!testInfo.project.use.hasTouch;
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  // Entry 1: every round right on the first try, so the initial-sound
-  // skill's box advances to tier 2.
-  await playCleanAttempt(page, tap, () => startCecStage(page, 10));
-  // Entries 2–4: the first same-initial-sound round must hide the letter
-  // (hearOnly) while the "🔊 Nghe" button stays to play the key word.
+  await startPlaying(page);
+  // Seed the skill's Leitner box to 3 (tier 2): the next stage-10 entry
+  // generates the initial-sound item hear-only. Playing a clean entry to
+  // earn the box instead takes longer than the test timeout on this VM.
+  await page.evaluate(() =>
+    window.__game?.seedFactStats({ 'sk:en-initial-sound-match': { box: 3 } }),
+  );
+  // Up to 3 entries: the first same-initial-sound round must hide the
+  // letter (hearOnly) while the "🔊 Nghe" button stays to play the key word.
+  // `island.start` replaces the run container, so entries restart without
+  // a world boot. Trace-letter rounds finish by taps (hint twice, then the
+  // dots): dragging every stroke point can eat the test timeout on this VM.
   let checked = false;
   for (let attempt = 1; attempt <= 3 && !checked; attempt += 1) {
-    await startPlaying(page);
     await startCecStage(page, 10);
     const total = await islandTotal(page);
     for (let round = 1; round <= total; round += 1) {
       const expected = await islandAnswer(page);
       if (!expected) throw new Error('no current answer');
-      if (expected.kind === 'same-initial-sound') {
-        await expect(page.locator('.english-initial-sound-grid')).toBeVisible();
-        await expect(page.locator('.english-sound-letter')).toHaveCount(0);
-        await expect(page.locator('.english-listen')).toBeVisible();
-        checked = true;
+      if (expected.kind === 'trace-letter') {
+        await traceLetterByTaps(page, tap);
+      } else {
+        if (expected.kind === 'same-initial-sound') {
+          await expect(page.locator('.english-initial-sound-grid')).toBeVisible();
+          await expect(page.locator('.english-sound-letter')).toHaveCount(0);
+          await expect(page.locator('.english-listen')).toBeVisible();
+          checked = true;
+          // Đã kiểm xong — dừng ngay tại vòng này, không chơi nốt lượt:
+          // mỗi thao tác trên máy này tốn nhiều giây nên chơi hết 8 vòng
+          // sẽ chạm trần giờ của test (lần chạy 5 đã thấy).
+          break;
+        }
+        await answerRight(page, tap);
       }
-      await answerRight(page, tap);
       if (round < total) await nextRound(page, tap, round + 1);
     }
   }
