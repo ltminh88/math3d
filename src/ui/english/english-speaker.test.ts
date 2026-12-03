@@ -126,6 +126,13 @@ describe('englishClipUrlForBook', () => {
     expect(englishClipUrlForBook('cec', 'artist')).toBeNull();
   });
 
+  it('the LOOK workbook reads the Look clips', () => {
+    expect(englishClipUrlForBook('look-wb', 'artist')).toBe(
+      englishClipUrlForBook('look', 'artist'),
+    );
+    expect(englishClipUrlForBook('look-wb', 'artist')).not.toBeNull();
+  });
+
   it('resolves Look skeletons to the look/ directory', () => {
     // The skeleton's spoken text is the blanked word itself ("c_t" — the
     // letter-pick round speaks item.prompt, see speakTextFor); the file

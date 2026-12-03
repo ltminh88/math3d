@@ -77,8 +77,8 @@ export type EnglishSkillId =
   | 'en-look-listen-sentence'
   | 'en-look-read-answer';
 
-/** The English books: CEC (the island) and Look 1 (two-modes). */
-export type EnglishBookId = 'cec' | 'look';
+/** The English books: CEC (the island), Look 1 (two-modes) and the LOOK workbook. */
+export type EnglishBookId = 'cec' | 'look' | 'look-wb';
 
 export type EnglishItemKind =
   | 'listen-pick-picture'

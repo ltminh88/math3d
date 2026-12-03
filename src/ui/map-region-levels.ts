@@ -40,7 +40,11 @@ function gateLevelHtml(gate: LevelGate): string {
   const levels = connectedStore()?.getSnapshot().levelProgress ?? {};
   const progress = stageProgressFor(definition, levels);
   const allDone = stagesCompleted(progress) >= definition.stages;
-  const list = mapStageListHtml({ levelId: gate.levelId, ...progress });
+  const list = mapStageListHtml({
+    levelId: gate.levelId,
+    ...progress,
+    lockedHint: definition.stageLockedHint,
+  });
   const enter = allDone
     ? ''
     : `<button class="map-enter" data-enter-level="${gate.levelId}">${tl('mapEnter')}</button>`;

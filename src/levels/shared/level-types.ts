@@ -34,6 +34,8 @@ export interface LevelDefinition {
   readonly legacyStages?: number;
   /** Opens a starless stage from saved progress, replacing the sequential gate. */
   readonly stagePrereq?: (stage: number, levels: StageLevels) => boolean;
+  /** What a locked stage needs, for the map row and the gate toast (with `stagePrereq`). */
+  readonly stageLockedHint?: (stage: number) => string;
   /** Must equal the gate's requirement in `LEVEL_GATES` (checked at registration). */
   readonly requires: GateRequirement;
   /** Loads the scene code (keep it a dynamic `import()` so the level stays code-split). */

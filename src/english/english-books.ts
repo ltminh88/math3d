@@ -5,6 +5,7 @@
 // its real units from `content/look/look-units.ts`.
 
 import { LOOK_UNITS, lookUnitForStage } from './content/look/look-units';
+import { LOOK_WB_UNITS, lookWbUnitForStage } from './content/look-wb/look-wb-units';
 import { ENGLISH_UNITS, unitForStage } from './content/units';
 import { ENGLISH_SKILL_IDS } from './english-skill-entries';
 import type { EnglishBookId, EnglishSkillId, EnglishUnit } from './english-types';
@@ -18,7 +19,7 @@ import { LOOK_SKILL_IDS } from './look-skill-ids';
  */
 export interface EnglishBook {
   readonly id: EnglishBookId;
-  readonly levelId: 'island' | 'look';
+  readonly levelId: 'island' | 'look' | 'look-wb';
   readonly stages: number;
   readonly rounds: number;
   /** Rounds in one run of this stage (a unit may override the book's 8). */
@@ -38,6 +39,9 @@ const CEC_STAGE_NAMES: readonly string[] = Object.freeze(ENGLISH_UNITS.map((u) =
 
 /** Look 1 stage names, derived from the unit table ('Starter', 'U1–2', …, 'Review'). */
 const LOOK_STAGE_NAMES: readonly string[] = Object.freeze(LOOK_UNITS.map((u) => u.title));
+
+/** LOOK workbook stage names ('Starter', 'U1', 'U2', 'Ôn tập 1', …, 'Starters 2'). */
+const LOOK_WB_STAGE_NAMES: readonly string[] = Object.freeze(LOOK_WB_UNITS.map((u) => u.title));
 
 /**
  * Whether a book has any playable words. A stage with no unit yet (the
@@ -82,6 +86,18 @@ export const ENGLISH_BOOKS: Readonly<Record<EnglishBookId, EnglishBook>> = Objec
     unitForStage: lookUnitForStage,
     packKey: 'look',
     // Look 1 uses American spelling (Phase 4, Q2: color, favorite, mom …).
+    spelling: 'en-US',
+  }),
+  'look-wb': Object.freeze({
+    id: 'look-wb',
+    levelId: 'look-wb',
+    stages: LOOK_WB_UNITS.length,
+    rounds: 8,
+    roundsFor: (stage: number) => lookWbUnitForStage(stage).rounds ?? 8,
+    stageNames: LOOK_WB_STAGE_NAMES,
+    skillIds: LOOK_SKILL_IDS,
+    unitForStage: lookWbUnitForStage,
+    packKey: 'look-wb',
     spelling: 'en-US',
   }),
 });

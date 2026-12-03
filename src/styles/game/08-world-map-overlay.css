@@ -173,6 +173,29 @@
 .map-replay-title {
   font-weight: 800;
 }
+/* A region with two gates (the Look islet and its workbook): one switch per gate. */
+.map-level-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.map-level-switch {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: #ffffff61;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.map-level-switch.current {
+  border-color: var(--gold);
+  background: var(--gold);
+}
 .map-replay-list {
   display: flex;
   flex-direction: column;

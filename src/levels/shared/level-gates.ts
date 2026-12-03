@@ -26,6 +26,7 @@ import { type GateStatus, gateStatus, progressionState } from './level-progressi
 import { levelDefinition } from './level-registry';
 import { clearRequestedStage, requestStage } from './level-stage-override';
 import { nextStage, stagesCompleted } from './level-stages';
+import { blockedEntryHint } from './stage-entry-block';
 import { stageProgressFor } from './stage-progress-for';
 import './level-host.css';
 
@@ -99,14 +100,13 @@ export function currentGateStatus(gate: LevelGate): GateStatus {
 }
 
 /**
- * A level is ready when its folder ships — and, for Look, when its book has
- * words. The Look folder shipped in Phase 3 with a placeholder book (0
- * words), so the gate says "Sắp ra mắt" until Phase 4 fills the book; the
- * check reads the book at runtime, so the gate opens by itself on merge.
+ * A level is ready when its folder ships — and, for Look and its workbook, when the book has
+ * words: an empty book says "Sắp ra mắt" and opens by itself once content lands.
  */
 function levelReady(levelId: string): boolean {
   if (levelDefinition(levelId) === undefined) return false;
-  if (levelId === 'look') return englishBookHasWords(ENGLISH_BOOKS.look);
+  if (levelId === 'look' || levelId === 'look-wb')
+    return englishBookHasWords(ENGLISH_BOOKS[levelId]);
   return true;
 }
 
@@ -121,14 +121,20 @@ function interactLabel(gate: LevelGate): string {
 /** A level is loading or running: world keys, map and settings stay out of its way. */
 export const isLevelRunning = (): boolean => host?.running ?? false;
 
-async function enterGate(gate: LevelGate): Promise<EnterOutcome> {
+async function enterGate(gate: LevelGate, replay = false): Promise<EnterOutcome> {
   if (!levelAllowed(activeLearner(), gate.levelId)) {
     showToast(th('notOpenYet'));
     return 'failed';
   }
   const definition = levelDefinition(gate.levelId);
-  if (!definition || !host || !connectedStore()) {
+  const store = connectedStore();
+  if (!definition || !host || !store) {
     showToast(tl('loadFailed'));
+    return 'failed';
+  }
+  const blocked = replay ? null : blockedEntryHint(definition, store.getSnapshot().levelProgress);
+  if (blocked) {
+    showToast(blocked);
     return 'failed';
   }
   gameState.audio.unlock();
@@ -161,7 +167,7 @@ export async function enterLevelFromMap(levelId: string, stage?: number): Promis
     return 'failed';
   }
   if (stage !== undefined) requestStage(levelId, stage);
-  const outcome = await enterGate(gate);
+  const outcome = await enterGate(gate, stage !== undefined);
   // A run that never started must not leave a stale stage armed for a later entry.
   if (outcome !== 'entered') clearRequestedStage();
   return outcome;

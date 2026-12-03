@@ -13,9 +13,9 @@ import type { LevelResult } from './level-types';
 export const LEVEL_COMPLETE_BONUS = QUEST_COMPLETE_REWARD;
 const NO_BONUS = { xp: 0, coins: 0 } as const;
 
-/** The two English islands (S5): their per-answer coins and first-clear bonus pay in E. */
+/** The English book levels (S5): their per-answer coins and first-clear bonus pay in E. */
 export const isEnglishLevelId = (levelId: string): boolean =>
-  levelId === 'island' || levelId === 'look';
+  levelId === 'island' || levelId === 'look' || levelId === 'look-wb';
 
 /** The session to commit, or undefined when the run recorded nothing (left before answering). */
 export function levelRunToCommit(

@@ -19,6 +19,7 @@ import type { FactStat } from './learning-types';
 import { mulberry32, shuffle } from './seeded-rng';
 import { interleaveFacts } from './session-planner';
 import { skillEntry } from './skill-catalog';
+import { isWorkbookOnlyKey } from './workbook-only-keys';
 
 export const DAILY_UNLOCK_LEVEL = 'field';
 export const DAILY_LENGTH = 10;
@@ -162,6 +163,7 @@ export function pickDailyItems({
     rng,
     learnedPool(stats).filter(
       (k) =>
+        !isWorkbookOnlyKey(k) &&
         keyAllowed(k, access) &&
         bookGateOpen(k, islandUnlocked, lookUnlocked) &&
         isPlayableEnglishKey(k),
