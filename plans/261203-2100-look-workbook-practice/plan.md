@@ -3,7 +3,7 @@ title: "Vở bài tập LOOK 1: luyện tập theo từng bài"
 description: "Sách riêng look-wb (21 chặng: Starter, 12 bài, 6 ôn, 2 Starters), mở theo bài LOOK đã qua, 4 dạng bài mới chạm được trên iPad, mã lưu M3D9, gói vở bài tập có mật khẩu"
 status: pending
 priority: P2
-effort: 13.5d
+effort: 14.5d
 branch: main
 tags: [english, look, workbook, save-code, pack, item-kinds]
 created: 2026-12-03
@@ -22,20 +22,39 @@ mỗi bài của vở: Words, Grammar, Reading, Grammar, Phonics, Value.
 ## Phases
 | # | Phase | Lane / owner | Depends | Effort | Status |
 |---|---|---|---|---|---|
-| 0 | [Mã lưu M3D9 + hợp đồng level](phase-00-save-code-m3d9-level-contract.md) | reviewer | — | 1d | pending |
-| 1 | [Khung sách look-wb, mở chặng theo bài LOOK](phase-01-workbook-book-shell-unlock.md) | A muse-88 | 0; hồ sơ P3 | 2.5d | pending |
-| 2 | [Dạng bài rẻ: đúng/sai, xếp tranh, đánh vần, nối câu](phase-02-cheap-item-kinds.md) | A muse-88 | 1 | 2d | pending |
+| 0 | [Chỗ cho level look-wb trong mã lưu](phase-00-save-code-m3d9-level-contract.md) | reviewer | — | 0.5d | pending |
+| 0b | Bảng hoạt động theo từng bài (xem đủ 138 trang) | reviewer | — | 0.5d | pending |
+| 1 | [Khung sách look-wb, mở chặng theo bài LOOK](phase-01-workbook-book-shell-unlock.md) | reviewer | 0; hồ sơ P3 | 2d | pending |
+| 2 | [Dạng bài rẻ: đúng/sai, xếp tranh, đánh vần, nối câu](phase-02-cheap-item-kinds.md) | reviewer | 1 | 2d | pending |
 | 3 | [Nội dung tự viết cho 21 chặng](phase-03-workbook-own-content.md) | B muse-min | ngân hàng câu ∥ 0; kịch bản sau 1 + 2 | 3d | pending |
-| 4 | [Tìm chữ + ghép câu về mình](phase-04-word-search-sentence-builder.md) | A muse-88 | 2 | 2.5d | pending |
-| 5 | [Gói vở bài tập](phase-05-workbook-pack.md) | reviewer | 1, 3; server gói | 1.5d | pending |
-| 6 | [Âm thanh, parity, tài liệu](phase-06-audio-parity-docs.md) | A muse-88 + reviewer | 3, 4, 5 | 1d | pending |
+| 4 | [Tìm chữ + ghép câu về mình](phase-04-word-search-sentence-builder.md) | reviewer | 2 | 2.5d | pending |
+| 5 | [Gói vở bài tập](phase-05-workbook-pack.md) | reviewer | 1, 3; server gói | 3d | pending |
+| 6 | [Âm thanh, parity, tài liệu](phase-06-audio-parity-docs.md) | reviewer (muse-88 nếu đã có hạn mức) | 3, 4, 5 | 1d | pending |
 
 Thứ tự từng làn:
 - Lane A (7d): **1 → 2 → 4 → 6** (âm thanh).
 - Lane B (3d): viết câu và truyện ngắn ngay từ ngày đầu; ghép kịch bản chặng khi 1 và 2 đã merge → **3**.
 - Reviewer: **0** (song song với 1) → **5** → **6**.
 
-## Decisions (đề xuất, chờ duyệt)
+## Cập nhật sau khi soát lại (2026-12-03, thay cho các mục bên dưới khi khác nhau)
+- **R1 Ai làm.** Anh VLM chốt: reviewer làm phần khung và dạng bài mới (Phase 0, 0b, 1, 2, 4, 5, 6),
+  muse-min viết nội dung (Phase 3). Khi muse-88 có lại hạn mức thì nhận việc còn lại.
+- **R2 Mã lưu.** M3D8 mới ở trên main, chưa lên bản chính. Thêm level `look-wb` vào danh sách level
+  riêng của M3D8 trước lần deploy hai hồ sơ, không cần M3D9. `M3D3_LEVELS` vẫn giữ nguyên.
+  Nếu lần deploy đó diễn ra trước thì quay lại D2 (M3D9).
+- **R3 Lối vào.** Màn đảo tiếng Anh không có thẻ LOOK; LOOK vào qua cổng trong thế giới 3D. Vở cũng
+  chỉ vào qua một cổng cạnh cổng LOOK. Bỏ "thẻ sách thứ ba" của D10.
+- **R4 Luyện tập hằng ngày.** Bộ xếp bài hằng ngày lấy mọi skill tiếng Anh bé đã chơi. Phase 1 phải
+  loại trừ mọi skill `en-lwb-*`, có bài kiểm thử.
+- **R5 Gói.** Gói chỉ lấy câu chữ của vở; hình dùng hình tự vẽ của game. Chỉ cắt ảnh khi bài bắt buộc
+  cần cảnh gốc, và phải soát nét bút. Ước lại 3 ngày.
+- **R6 Bài nghe.** Không có băng của sách. Bài nghe đọc bằng giọng của game (clip tự thu hoặc Web Speech).
+- **R7 Bảng hoạt động.** Bảng hiện tại dựa trên khoảng 40/138 trang; các số đếm là ước lượng. Phase 0b
+  lập bảng theo từng bài trước khi Phase 3 ghép kịch bản và trước Phase 5.
+- **R8 Việc đi kèm.** Thêm 21 chặng làm bé kiếm xu nhanh hơn: xem lại giá cửa hàng. Nội dung vở nằm
+  trong chunk tải sau, không vào chunk chính.
+
+## Decisions (đề xuất ban đầu)
 - **D1 Chọn phương án (B): sách riêng.**
   - Book `look-wb`, level `look-wb`, 21 chặng. Mỗi level tối đa 64 chặng, nên còn dư 43.
   - Phương án (A), gắn thêm vào LOOK, chỉ có 12 chỗ trống (52 → 64). Không đủ cho chặng ôn và
