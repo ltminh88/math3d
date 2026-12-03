@@ -7,8 +7,9 @@ export const PERIMETER_AREA_VI = {
   askMissing: 'Cạnh chưa biết dài bao nhiêu xăng-ti-mét?',
   rectPerim: 'Hình chữ nhật có chiều dài {a} cm, chiều rộng {b} cm.',
   // Phase 5 mixed-units: the long side is given in dm, the short side in cm.
+  // R295 (S4): the unit word is spelled out, one style everywhere.
   rectPerimMixed:
-    'Hình chữ nhật có chiều dài {a} dm, chiều rộng {b} cm. Đổi chiều dài sang cm rồi tính chu vi.',
+    'Hình chữ nhật có chiều dài {a} dm, chiều rộng {b} cm. Đổi chiều dài sang xăng-ti-mét rồi tính chu vi.',
   askDmToCm: 'Chiều dài bằng bao nhiêu xăng-ti-mét?',
   askHalfPerim: 'Chiều dài cộng chiều rộng bằng bao nhiêu xăng-ti-mét?',
   askPerimRect: 'Chu vi hình chữ nhật là bao nhiêu xăng-ti-mét?',

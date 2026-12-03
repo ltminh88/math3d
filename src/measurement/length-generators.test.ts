@@ -294,6 +294,8 @@ const ORACLE: Record<string, (item: ReasoningItem, tier: SkillTier, seed: number
     if (first?.kind === 'number') expect(first.answer, where).toBe(2 * a);
     if (second?.kind === 'number') expect(second.answer, where).toBe(2 * a + b);
     expect(2 * a + b, where).toBeLessThanOrEqual(100);
+    // R295 (B2): no 1 cm rope — the joined ropes are at least 10 cm each.
+    expect(a, where).toBeGreaterThanOrEqual(10);
   },
 };
 

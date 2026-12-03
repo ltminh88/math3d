@@ -29,6 +29,8 @@ const RULE: Readonly<Record<string, string>> = {
   askToMm: 'h2Mm',
   askLonger: 'h2Compare',
   askDiffMm: 'h2Compare',
+  // R295 (S1): the mixed-units conversion fact.
+  askDmToCm: 'h2DmToCm',
   askItemG: 'h2Gram',
   askWeightsTotal: 'h2Gram',
   askHeavier: 'h2Heavier',
@@ -69,6 +71,14 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
       return promptKey === 'askLenCm'
         ? ref('h3RulerStart', { start: s.fromMm / 10, u: 'cm' })
         : ref('h3RulerStart', { start: s.fromMm, u: 'mm' });
+    case 'askLenChoose':
+      // R295 (S5): the T3 choose-drawing object starts at a later mark, like
+      // askLenMm — name the start. T2 starts at 0, so it gets h3Look.
+      if (s.kind !== 'ruler' || s.fromMm <= 0) break;
+      return ref('h3RulerStart', { start: s.fromMm, u: 'mm' });
+    case 'askDmToCm':
+      // R295 (S1): the conversion itself, as a partial step.
+      return ref('h3DmToCm', { a: story.a as number });
     case 'askNumber':
       // Length items reuse the shared 'askNumber' prompt; the cm/mm partial
       // below would name the wrong units for them (3B) — they get h3Look.
@@ -133,6 +143,11 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
     case 'askPerimSquare':
       return ref('h3Square', { s: rect.a });
     case 'askSide':
+      return ref('h3SquareBack', { p: story.p as number });
+    case 'askSideFromPerim':
+      // R295 (S1): the from-perimeter side is "the perimeter : 4" — the same
+      // back-derivation as askSide, not a "look at the picture" hint (the
+      // scene hides the side labels).
       return ref('h3SquareBack', { p: story.p as number });
     case 'askFence':
       if (item.story.key === 'fenceGate') return ref('h3Gate', { g: story.g as number });

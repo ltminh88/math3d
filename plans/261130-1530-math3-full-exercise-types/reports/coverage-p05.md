@@ -27,19 +27,31 @@ walkthrough sample does not include B7.
 `pickForm`; legacy ×3, new ×1, so at T1 the core form still dominates and at
 T2+ the new form is 1 in 4 draws):
 
-- `unit-expr` (`meas-len-add-sub`, T2+): `a mm + b mm − c mm` (multiples of
-  50, total ≤ 1 000) and `a cm × 2 + b cm` (total ≤ 100). Two number steps
-  each, no choice options — so the Phase 5B forced-bug path falls back to
-  the last draw, as documented in the generator.
+- `unit-expr` (`meas-len-add-sub`, T2+): `a mm + b mm − c mm` (a thread, not
+  a rope — R295 B3; multiples of 50, total ≤ 1 000) and two ropes of `a` cm
+  each plus `b` cm (R295 B2: a ≥ 10 cm, total ≤ 100 — folding a rope halves
+  it, so the story joins two ropes instead of "doubling" one). Two number
+  steps each, no choice options — so the Phase 5B forced-bug path falls back
+  to the last draw, as documented in the generator.
 - `choose-drawing` (`meas-ruler-read`, T2+): one ruler, pick its length from
   the options. T2 reads from 0 (n is 21–89 mm, never a multiple of 10; the
   slips are one centimetre off either way). T3 starts the object at a later
-  mark, so the object's end is the trap (`read-end-not-length`).
+  mark, so the object's end is the trap (`read-end-not-length`). R295 (S3):
+  the spec reads "pick 1 of 3 drawings with a ruler", but this item renders
+  one ruler and three number options instead — the item model carries ONE
+  scene per item, so three ruler drawings would need a new scene kind and a
+  new step kind; the skill being tested is identical (read the length off
+  the ruler, including the non-zero-start trap), and the three number options
+  are the three lengths to choose between.
 - `mixed-units` (`meas-perimeter-rect`, T2+): the long side in dm, the short
   side in cm — the child converts the long side first, then the perimeter.
   The dm side is always the longer one (10a > b) and the perimeter stays
   ≤ 98 cm (D1). The scene hides both side labels, so the numbers must come
-  from the story.
+  from the story. R295 (S3): no m → cm variant — a 1 m side makes the
+  perimeter ≥ 202 cm, past the ≤ 100 cap the author rule holds for this skill
+  (docs/code-standards.md); the dm variant teaches the same
+  convert-then-perimeter pattern, and m → cm conversion is already
+  practised in `meas-len-convert`.
 - `from-perimeter` (`meas-area-square`, T3): the perimeter is given, the
   side then the area. The scene hides both side labels, so the side must
   come from dividing the perimeter.
@@ -71,7 +83,10 @@ items in the probe; the probe file was deleted after the check).
   pools widen — ruler-read t2 741 → 1007, t3 1419 → 1620; perim-rect t2/t3
   189 → 225; area-square t3 14 → 23 (2000 draws, `POOL_OPTS`). Bars sit
   between the before and after values; add-sub t2/t3 are already large
-  (1846/1689) and are pinned as floors (1600/1400).
+  (1846/1689) and are pinned as floors (1600/1400). R295 (B1) re-pinned the
+  ruler bars below the new, deliberately smaller pools (t1 29, t2 309,
+  t3 801): only realistic (object, length) pairs remain, so the pool is
+  smaller by design, not by regression.
 - Fingerprint tests (M5): each new form draws and fingerprints distinctly
   from the legacy forms of its skill (measurement + length sweeps).
 
@@ -96,3 +111,36 @@ them seed drift in the pinned-seed sense:
   area hint naming the side before the child works it out — fixed with a new
   `h3SquareFromPerim` hint that re-derives the side from the perimeter
   (`{p} ÷ 4`).
+
+## Review round R295 (all fixed in this PR)
+
+- **B1 (blocker):** the ruler showed impossible objects ("21 mm pencil",
+  "87 mm coin"). Fixed: a new `rulerObjects` helper in
+  `length-everyday-objects.ts` — only cm objects whose true range overlaps
+  the drawn range — used by all three legacy tiers and both choose-drawing
+  tiers. The sweep oracle now asserts every (object, length) pair lies
+  inside the object's true range; the test fails on the pre-fix code
+  (verified by stashing the implementation).
+- **B2 (blocker):** "Gấp đôi sợi dây" — folding a rope halves it. The story
+  now joins two ropes, each at least 10 cm (the oracle pins `a ≥ 10`).
+- **B3 (blocker):** a rope measured in mm is unnatural. The mm variant is
+  now a thread ("Một sợi chỉ dài {a} mm…").
+- **S1/S2/S5 (hints):** `askDmToCm` gets the fact `h2DmToCm` ("1 dm = 10 cm")
+  and the partial `h3DmToCm`; `askSideFromPerim` uses `h3SquareBack`
+  ("{p} : 4"); T3 choose-drawing uses `h3RulerStart` like `askLenMm`;
+  `h3SquareFromPerim` now reads "Cạnh hình vuông là {p} : 4. Rồi tính
+  cạnh × cạnh nhé." (grade 3 writes ":" for division).
+- **S4 (unit words):** the two unit-expr questions spell the unit out
+  ("mi-li-mét", via a new `{uw}` param); the mixed-units story and the
+  `h3RectMixed` hint now say "sang xăng-ti-mét" instead of "sang cm".
+- **S3 (spec deviations):** choose-drawing stays one ruler + three number
+  options (see the note above — the item model carries one scene per item);
+  no m → cm variant for mixed-units (see the note above — the ≤ 100 cap).
+- **N1 (nit):** the length-ladder spec comments said "seven" length skills
+  moved to B30 — it is eight.
+- **CI red on the old head:** the walkthrough e2e failed B30 ("Expected 3,
+  Received 2") — the relink means B30's 9 skills arrive fresh (B7 no longer
+  pre-seeds them), so one 6-item run cannot attempt all 10 and the stars
+  stay 0. B30's sample kind changed from `finish` to `stays0` (verified:
+  after `seedBefore(30)` the lesson starts at 0 stars and "Học tiếp" points
+  at B30).

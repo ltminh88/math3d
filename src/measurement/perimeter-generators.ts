@@ -103,7 +103,11 @@ export const measPerimeterRect: GeoGenerator = (rng, tier) => {
 /** Phase 5 mixed-units: the long side in dm, the short side in cm — the
  * child converts the long side first, then the perimeter. a dm is always the
  * longer side (10a > b), and the perimeter stays <= 98 cm (D1). The scene
- * hides both side labels, so the numbers must come from the story. */
+ * hides both side labels, so the numbers must come from the story.
+ * No m variant (R295 S3): a 1 m side makes the perimeter >= 202 cm, past the
+ * <= 100 cap the author rule holds for this skill (docs/code-standards.md);
+ * the dm variant teaches the same convert-then-perimeter pattern, and m→cm
+ * conversion is already practised in meas-len-convert. */
 function rectPerimMixedForm(rng: Rng, tier: SkillTier): GeoItem {
   const a = randInt(rng, 1, 4);
   const b = randInt(rng, 1, 9);

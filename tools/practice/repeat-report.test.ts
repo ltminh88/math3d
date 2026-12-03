@@ -308,7 +308,9 @@ describe('repeat meter guard', () => {
     expect(countSkill('meas-len-convert-far', 1, POOL_OPTS).distinct).toBeGreaterThanOrEqual(40);
     expect(countSkill('meas-len-convert-far', 2, POOL_OPTS).distinct).toBeGreaterThanOrEqual(42);
     expect(countSkill('meas-len-convert-far', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(42);
-    expect(countSkill('meas-ruler-read', 1, POOL_OPTS).distinct).toBeGreaterThanOrEqual(60);
+    // R295 (B1): the ruler object must fit the drawn length, so the pool is
+    // the realistic (object, length) pairs only — t1 measured 29, not 60.
+    expect(countSkill('meas-ruler-read', 1, POOL_OPTS).distinct).toBeGreaterThanOrEqual(25);
   });
 
   it('Math P10: polyline and collinear-point pools clear their bars', () => {
@@ -327,11 +329,14 @@ describe('repeat meter guard', () => {
     // measured pool and the post-Phase-5 one, so a regression that drops a
     // form fails loudly. Measured with POOL_OPTS (2000 draws): add-sub t2
     // 1846 / t3 1689; ruler t2 741 -> 1007, t3 1419 -> 1620; perim-rect
-    // t2/t3 189 -> 225; area-square t3 14 -> 23.
+    // t2/t3 189 -> 225; area-square t3 14 -> 23. R295 (B1) shrank the ruler
+    // pools on purpose — only realistic (object, length) pairs remain — so
+    // the ruler bars were re-pinned below the new measured pools (t2 309,
+    // t3 801) in the same PR.
     expect(countSkill('meas-len-add-sub', 2, POOL_OPTS).distinct).toBeGreaterThanOrEqual(1600);
     expect(countSkill('meas-len-add-sub', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(1400);
-    expect(countSkill('meas-ruler-read', 2, POOL_OPTS).distinct).toBeGreaterThanOrEqual(900);
-    expect(countSkill('meas-ruler-read', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(1500);
+    expect(countSkill('meas-ruler-read', 2, POOL_OPTS).distinct).toBeGreaterThanOrEqual(280);
+    expect(countSkill('meas-ruler-read', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(720);
     expect(countSkill('meas-perimeter-rect', 2, POOL_OPTS).distinct).toBeGreaterThanOrEqual(200);
     expect(countSkill('meas-perimeter-rect', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(200);
     expect(countSkill('meas-area-square', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(20);
