@@ -135,6 +135,8 @@ test('a reset wipes only the child playing and keeps their character', async ({ 
   await expect(page.locator('#welcome')).toBeVisible();
   await expect(page.locator('#coins')).toHaveText('0');
   await expect(page.locator('#avatar-face')).toHaveText('👧');
+  // The reset is saved in the background: reload only once the store holds it.
+  await page.waitForFunction(() => window.__game?.snapshot()?.wallet.coins === 0);
 
   await page.reload();
   await waitForStoreBoot(page, { keepPicker: true });
