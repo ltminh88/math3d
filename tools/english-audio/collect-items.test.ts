@@ -46,13 +46,20 @@ describe('collectLookClipTexts', () => {
     expect(skeletons.map((s) => s.text)).toContain('f_sh');
   });
 
-  it('covers all 72 pattern sentences as question + sentence', () => {
+  it('covers all 72 pattern sentences as question + sentence, plus the Phase 4 question sentences, reading lines and prompts', () => {
     const sentences = collectLookClipTexts().filter((t) => t.kind === 'sentence');
-    expect(sentences).toHaveLength(72);
+    // 72 pattern + 78 question-form + 34 reading lines + 24 reading
+    // prompts, minus 6 prompts that repeat verbatim across units
+    // ("What is big?" ×2, "What do I like?" ×5 — one clip each).
+    expect(sentences).toHaveLength(72 + 78 + 34 + 24 - 6);
     expect(sentences.map((s) => s.text)).toContain("What's this? It's a pen");
     expect(sentences.map((s) => s.text)).toContain('Whose toy is this? This is my ball');
     expect(sentences.map((s) => s.text)).toContain("What are we doing? Let's play soccer");
     expect(sentences.map((s) => s.text)).not.toContain("It's a pen");
+    expect(sentences.map((s) => s.text)).toContain('Yes, it is. Is it a pen');
+    expect(sentences.map((s) => s.text)).toContain('This is my bag.');
+    expect(sentences.map((s) => s.text)).toContain('What color is the bag?');
+    expect(sentences.filter((s) => s.text === 'What do I like?')).toHaveLength(1);
   });
 
   it('has no duplicate texts and is deterministic', () => {
@@ -80,14 +87,18 @@ describe('collectClipTexts', () => {
     expect(letters.map((l) => l.text)).toEqual('abcdefghijklmnopqrstuvwxyz'.split(''));
   });
 
-  it('covers all 42 pattern sentences plus 6 what-is Q+A combos', () => {
+  it('covers all 42 pattern sentences plus 6 what-is Q+A combos, plus the Phase 4 letter and review sentences', () => {
     const texts = collectClipTexts();
     const sentences = texts.filter((t) => t.kind === 'sentence');
-    expect(sentences).toHaveLength(42 + 6);
+    expect(sentences).toHaveLength(42 + 6 + 26 + 12);
     expect(sentences.map((s) => s.text)).toContain('This is a cat');
     expect(sentences.map((s) => s.text)).toContain('What is this? It is a cat');
     expect(sentences.map((s) => s.text)).toContain('What is that? It is a dog');
     expect(sentences.map((s) => s.text)).toContain('My favourite colour is red');
+    expect(sentences.map((s) => s.text)).toContain('The ant likes apples');
+    expect(sentences.map((s) => s.text)).toContain('How many cats');
+    expect(sentences.map((s) => s.text)).toContain("It is two o'clock");
+    expect(sentences.map((s) => s.text)).toContain('I am happy');
   });
 
   it('has no duplicate texts', () => {

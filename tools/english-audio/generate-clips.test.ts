@@ -271,6 +271,20 @@ describe('emitAudioMap', () => {
     );
     expect(src).toContain(`cat: '/english-audio/cat-01234567.mp3'`);
   });
+
+  it('retries a lookup with trailing sentence punctuation stripped (Phase 4: the speaker punctuates CEC sentences at run time)', () => {
+    const src = emitAudioMap([{ text: 'How many cats', url: '/english-audio/x-abcdef01.mp3' }]);
+    expect(src).toContain(
+      "return ENGLISH_AUDIO_CLIPS[text] ?? ENGLISH_AUDIO_CLIPS[text.replace(/[.?!]+$/, '')] ?? null;",
+    );
+  });
+
+  it('breaks the Look lookup return across lines (its map name is longer, past biome width 100)', () => {
+    const src = emitAudioMap([{ text: 'one', url: '/english-audio/look/x-abcdef01.mp3' }], 'look');
+    expect(src).toContain(
+      "return (\n    ENGLISH_AUDIO_CLIPS_LOOK[text] ?? ENGLISH_AUDIO_CLIPS_LOOK[text.replace(/[.?!]+$/, '')] ?? null\n  );",
+    );
+  });
 });
 
 describe('emitCredits', () => {

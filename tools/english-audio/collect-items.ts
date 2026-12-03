@@ -1,7 +1,9 @@
 // Collects every text the English run can speak, from the Phase 2A content
-// data. Order is deterministic: bank words (bank order), letters a–z,
-// pattern sentences (pattern order), then what-is Q+A combos (the question
-// the item shows + the answer sentence, as `speakTextFor` joins them).
+// data plus the 1B/2B/3B own text (CEC letter + review sentences, Look
+// question sentences, reading lines and prompts). Order is deterministic:
+// bank words (bank order), letters a–z, pattern sentences (pattern order),
+// then what-is Q+A combos (the question the item shows + the answer
+// sentence, as `speakTextFor` joins them), then the Phase 4 sentences.
 // Run with tsx to emit items.json — the clip generator's input list.
 //
 // The seed list (R74 step 1) lives in seed.json, the single source the
@@ -10,11 +12,18 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CEC_LETTER_SENTENCES } from '../../src/english/content/cec-letter-sentences';
+import { CEC_REVIEW_SENTENCES } from '../../src/english/content/cec-review-sentences';
 import { LOOK_PATTERN_SENTENCES } from '../../src/english/content/look/look-patterns';
+import {
+  LOOK_PATTERN_QUESTION_SENTENCE_LIST,
+  LOOK_STARTER_PATTERN_SENTENCES,
+} from '../../src/english/content/look/look-patterns-questions';
 import {
   LOOK_PHONICS_INITIAL,
   LOOK_PHONICS_SHORT_VOWELS,
 } from '../../src/english/content/look/look-phonics';
+import { LOOK_READING_TEXTS } from '../../src/english/content/look/look-reading-texts';
 import { LOOK_WORD_BANK } from '../../src/english/content/look/look-units';
 import { ENGLISH_PATTERN_SENTENCES } from '../../src/english/content/patterns';
 import { ENGLISH_WORD_BANK } from '../../src/english/content/word-bank';
@@ -68,6 +77,21 @@ export function collectClipTexts(): ClipText[] {
     const text = `${question} ${words.join(' ')}`;
     texts.push({ text, kind: 'sentence', seed: seed.has(text) });
   });
+  // Phase 4 audio: the 1B letter sentences (one per letter, a–z order) and
+  // the 1B review sentences (how-many / o-clock / i-am, template order) —
+  // own text, joined bare like every other CEC sentence. The speaker
+  // punctuates them at run time ("How many cats?"), and the lookup falls
+  // back to the bare key (see emitAudioMap), so no punctuated key is needed.
+  for (const words of Object.values(CEC_LETTER_SENTENCES)) {
+    const text = words.join(' ');
+    texts.push({ text, kind: 'sentence', seed: seed.has(text) });
+  }
+  for (const sentences of Object.values(CEC_REVIEW_SENTENCES)) {
+    for (const words of sentences) {
+      const text = words.join(' ');
+      texts.push({ text, kind: 'sentence', seed: seed.has(text) });
+    }
+  }
   return texts;
 }
 
@@ -98,9 +122,11 @@ function main(): void {
  * prompt, one per distinct skeleton), then pattern sentences as
  * `question + sentence` (Look sentences always carry their question, so
  * the bare sentence is never spoken and gets no clip — unlike CEC, whose
- * patterns have no question). No seed flag: the seed list is the CEC
- * step-1 subset. Nothing here is a bare letter: Look letter-pick prompts
- * are key words (phonics-initial) or skeletons (short vowels).
+ * patterns have no question). Phase 4 adds the question-form sentences,
+ * the reading lines and the reading question prompts, in that order.
+ * No seed flag: the seed list is the CEC step-1 subset. Nothing here is
+ * a bare letter: Look letter-pick prompts are key words (phonics-initial)
+ * or skeletons (short vowels).
  */
 export function collectLookClipTexts(): ClipText[] {
   const texts: ClipText[] = [];
@@ -121,6 +147,20 @@ export function collectLookClipTexts(): ClipText[] {
     for (const sentence of LOOK_PATTERN_SENTENCES[unit] ?? []) {
       push(`${sentence.question} ${sentence.words.join(' ')}`, 'sentence');
     }
+  }
+  // Phase 4 audio: the 2B question-form sentences (72 + 6 Starter), the
+  // 12 reading texts line by line, and the reading question prompts (3B
+  // read-and-answer) — all own text. The push() dedup keeps one entry
+  // when a text is already listed.
+  for (const sentence of [
+    ...LOOK_PATTERN_QUESTION_SENTENCE_LIST,
+    ...LOOK_STARTER_PATTERN_SENTENCES,
+  ]) {
+    push(`${sentence.question} ${sentence.words.join(' ')}`, 'sentence');
+  }
+  for (const text of LOOK_READING_TEXTS) {
+    for (const line of text.lines) push(line, 'sentence');
+    for (const question of text.questions) push(question.prompt, 'sentence');
   }
   return texts;
 }
