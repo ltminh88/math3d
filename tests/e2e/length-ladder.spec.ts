@@ -3,7 +3,7 @@
 // skills stay unseeded (box 1), so the planner puts a length item first; two
 // 6-item runs cover all eight ids (longest unseen first in the second run).
 // B7 used to hold the eight too; Phase 5 moved all eight of them to B30, so the
-// B7 test below only pins that B7 plays its own four skills.
+// B7 test below only pins that B7 plays its own six skills.
 import { type Locator, type Page, type TestInfo, test } from '@playwright/test';
 import { skillsOfLesson } from '../../src/learning/kntt-lesson-index';
 import type { LessonPlannedStep } from '../../src/ui/lesson-test-hook';
@@ -161,8 +161,9 @@ test('B7: two runs play only B7 skills — the length skills moved to B30 (Phase
   await pickLesson(page, 7, touch);
   await expect(page.locator('#dialog-content')).toContainText('Bài 7 ·');
   const played = await playTwoRuns(page, touch, 7);
-  // B7 keeps four skills (three geometry + ruler-read); the other eight
-  // length skills moved to B30 in Phase 5, so none of them may appear here.
+  // B7 keeps six skills (three geometry + ruler-read + polyline +
+  // collinear); the other eight length skills moved to B30 in Phase 5, so
+  // none of them may appear here.
   const b7 = skillsOfLesson(7).map((k) => k.replace(/^sk:/, ''));
   for (const id of played) expect(b7, id).toContain(id);
   expect(played, 'ruler-read is the only length skill left in B7').toContain('meas-ruler-read');

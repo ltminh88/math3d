@@ -62,7 +62,7 @@ items in the probe; the probe file was deleted after the check).
 
 | Lesson | SGK exercise types (count, generic names) | Game forms before | Game forms after |
 |---|---|---|---|
-| B7 (review: geometry + measurement) | ≈4: identify/count shapes, identify solids, read a ruler | 12 skills incl. 8 length | 4 skills (3 geometry + ruler-read); the 8 length skills live at B30 |
+| B7 (review: geometry + measurement) | ≈4: identify/count shapes, identify solids, read a ruler | 12 skills incl. 8 length | 6 skills (3 geometry + ruler-read + polyline + collinear from Math P10); the 8 length skills live at B30 |
 | B30 (millimetre) | ≈6: read a ruler, convert cm↔mm, compare lengths, order lengths, choose a unit, add/subtract lengths | 8 `meas-len-*` legacy forms | + unit-expr (add-sub, T2+), choose-drawing (ruler-read, T2+) |
 | B35 (review: measurement) | ≈4: as B30/B31/B32, mixed | legacy (via mixOf(30)) | + the B30 forms above (same gates per skill) |
 | B53 (perimeter) | ≈4: perimeter of polygons, rectangle, square | `meas-perimeter-rect` legacy | + mixed-units (T2+) |
@@ -96,8 +96,9 @@ Adding one form draw per generator call shifts the draws after it, and the
 relink changes B7's skill list. The full run found three failures — none of
 them seed drift in the pinned-seed sense:
 
-- `lesson-planner.test.ts` pinned B7 at twelve skills — updated to four
-  (the relink, by design).
+- `lesson-planner.test.ts` pinned B7 at twelve skills — updated to six (four
+  after the relink, plus polyline + collinear from Math P10, merged while
+  this PR was open).
 - `repeat-report.test.ts` pinned 19 lessons above 2% repeats with forms off
   — now 18: B44 drops to 0.000 because the four new length forms widen the
   pool it draws through B35's `mixOf(30)`; and B52's forms + box-advance
