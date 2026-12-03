@@ -11,6 +11,7 @@ import { returnToMenu } from './menu-language-start';
 import { openProfilePicker } from './profile-picker';
 import { tp } from './profile-picker-strings';
 import { connectedStore, factCountsView, flushProgress, replaceAllProgress } from './progress-sync';
+import { renderProgress } from './render-progress';
 import { openSaveCodeExport } from './save-code-dialog';
 import { ts } from './save-code-strings';
 import { showToast } from './toast-and-persist';
@@ -25,8 +26,11 @@ function settingsBodyHtml(): string {
 
 /** Wipes progress: fresh profile, bridge reset, player back at the start, back to the menu. */
 function confirmReset(): void {
-  gameState.progress = defaultProgressView();
-  void replaceAllProgress(emptyProgressRecords());
+  gameState.progress = { ...defaultProgressView(), avatar: gameState.progress.avatar };
+  // The child keeps their character: once the reset is saved, draw what the store holds.
+  void replaceAllProgress(emptyProgressRecords()).then((ok) => {
+    if (ok) renderProgress();
+  });
   const world = getWorld();
   world.setBridge(0);
   world.player.position.set(-6, 0, 6);
