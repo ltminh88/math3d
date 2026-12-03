@@ -7,6 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
+import { itemFingerprint } from '../practice/item-fingerprint';
 import { numbersOfItem } from '../reasoning/reasoning-test-oracles';
 import type { Misconception, ReasoningItem, ReasoningStep } from '../reasoning/reasoning-types';
 import { bugConvertValue, bugMixedPair, bugMixedValue } from './length-bug-catalogue';
@@ -414,5 +415,25 @@ describe('length generators', () => {
       const obj = OBJECTS.find((o) => o.item === ps(choose, 'item'));
       expect(obj?.unit, `choose-unit #${seed}`).not.toBe('mm');
     }
+  });
+
+  it('unit-expr form draws both variants, fingerprints distinct (M5)', () => {
+    const keys = ['lenUnitExprMm', 'lenUnitExprCm'];
+    const firstByKey = new Map<string, number>();
+    const printsByKey = new Map<string, Set<number>>();
+    for (const tier of [2, 3] as SkillTier[])
+      for (let seed = 0; seed < 2000; seed++) {
+        const item = lengthItemForSkill('meas-len-add-sub', mulberry32(seed), tier);
+        const key = item.story.key;
+        if (!keys.includes(key)) continue;
+        if (!firstByKey.has(key)) firstByKey.set(key, itemFingerprint(item));
+        const set = printsByKey.get(key) ?? new Set<number>();
+        set.add(itemFingerprint(item));
+        printsByKey.set(key, set);
+      }
+    for (const k of keys) expect(firstByKey.has(k), `meas-len-add-sub draws ${k}`).toBe(true);
+    // The two variants fingerprint distinctly; one variant is many fingerprints.
+    expect(new Set([...firstByKey.values()]).size).toBe(firstByKey.size);
+    for (const k of keys) expect(printsByKey.get(k)?.size ?? 0).toBeGreaterThan(1);
   });
 });

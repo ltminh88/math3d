@@ -2,10 +2,12 @@
 // hình vuông (cạnh × 4) and the garden fence with a gate (Luyện tập 3: (9 + 5) × 2 − 2).
 // Distractors are the classic slips: dài + rộng only, dài × rộng, cạnh × 2, all four sides.
 
-import type { GeoGenerator } from '../geometry/geo-scene-types';
+import type { GeoGenerator, GeoItem } from '../geometry/geo-scene-types';
 import { geoItem, qtyChoiceStep, scene } from '../geometry/geometry-distractors';
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
+import type { SkillTier } from '../learning/skill-tiers';
 import { numberStep, ref } from '../reasoning/reasoning-distractors';
+import { pickLengthForm } from './length-forms';
 import { FENCE_SIDE_RANGE, GATE_RANGE, SIDE_RANGE } from './measurement-ranges';
 
 const [MIN_SIDE, MAX_SIDE] = SIDE_RANGE;
@@ -54,6 +56,10 @@ const rectScene = (a: number, b: number, unit: 'cm' | 'm', extra = {}) =>
   scene({ kind: 'rect', width: a, height: b, unit, showWidth: true, showHeight: true, ...extra });
 
 export const measPerimeterRect: GeoGenerator = (rng, tier) => {
+  // Math plan Phase 5: one form draw per call (the draw itself shifts the
+  // draws after it by one; pinned seeds are regenerated in the same PR).
+  if (pickLengthForm(rng, tier, 'meas-perimeter-rect') === 'mixed-units')
+    return rectPerimMixedForm(rng, tier);
   const [a, b] = rectSides(rng);
   const half = a + b;
   const p = 2 * half;
@@ -93,6 +99,23 @@ export const measPerimeterRect: GeoGenerator = (rng, tier) => {
     [half, p],
   );
 };
+
+/** Phase 5 mixed-units: the long side in dm, the short side in cm — the
+ * child converts the long side first, then the perimeter. a dm is always the
+ * longer side (10a > b), and the perimeter stays <= 98 cm (D1). The scene
+ * hides both side labels, so the numbers must come from the story. */
+function rectPerimMixedForm(rng: Rng, tier: SkillTier): GeoItem {
+  const a = randInt(rng, 1, 4);
+  const b = randInt(rng, 1, 9);
+  const widthCm = 10 * a;
+  const p = 2 * (widthCm + b);
+  const steps = [numberStep(ref('askDmToCm'), widthCm), numberStep(ref('askPerimRect'), p)];
+  const s = rectScene(widthCm, b, 'cm', { showWidth: false, showHeight: false });
+  return geoItem('meas-perimeter-rect', tier, ref('rectPerimMixed', { a, b }), steps, s, 'cm', [
+    widthCm,
+    p,
+  ]);
+}
 
 export const measPerimeterSquare: GeoGenerator = (rng, tier) => {
   const s = randInt(rng, MIN_SIDE, MAX_SIDE);

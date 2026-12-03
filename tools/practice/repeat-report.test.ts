@@ -321,6 +321,21 @@ describe('repeat meter guard', () => {
       expect(countSkill('geo-collinear', tier, POOL_OPTS).distinct).toBeGreaterThanOrEqual(1500);
     }
   }, 60_000);
+  it('phase 05: the four new length forms widen their pools', () => {
+    // Phase 5 adds one form per skill (unit-expr, choose-drawing,
+    // mixed-units, from-perimeter). Each bar sits between the pre-Phase-5
+    // measured pool and the post-Phase-5 one, so a regression that drops a
+    // form fails loudly. Measured with POOL_OPTS (2000 draws): add-sub t2
+    // 1846 / t3 1689; ruler t2 741 -> 1007, t3 1419 -> 1620; perim-rect
+    // t2/t3 189 -> 225; area-square t3 14 -> 23.
+    expect(countSkill('meas-len-add-sub', 2, POOL_OPTS).distinct).toBeGreaterThanOrEqual(1600);
+    expect(countSkill('meas-len-add-sub', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(1400);
+    expect(countSkill('meas-ruler-read', 2, POOL_OPTS).distinct).toBeGreaterThanOrEqual(900);
+    expect(countSkill('meas-ruler-read', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(1500);
+    expect(countSkill('meas-perimeter-rect', 2, POOL_OPTS).distinct).toBeGreaterThanOrEqual(200);
+    expect(countSkill('meas-perimeter-rect', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(200);
+    expect(countSkill('meas-area-square', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(20);
+  });
   it('phase 03: fresh draw — 0 in-run repeats for every lesson (10 replays)', () => {
     // The T1 target: a run never repeats an item inside itself. Before the
     // Phase 3 dedupe fix in drawFreshItem this was 35 (pool-exhaustion

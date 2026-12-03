@@ -6,6 +6,8 @@ export const UNIT: Record<string, Unit | null> = {
   rulerCm: 'cm',
   rulerMm: 'mm',
   rulerShift: 'mm',
+  // Math plan Phase 5: choose the length off the ruler (mm).
+  rulerChooseDrawing: 'mm',
   cmToMm: 'mm',
   mmToCm: 'cm',
   compareCmMm: null,
@@ -51,6 +53,8 @@ export const UNIT: Record<string, Unit | null> = {
   perimMissing: 'cm',
   rectPerim: 'cm',
   rectPerimBack: 'cm',
+  // Math plan Phase 5: sides in dm + cm, perimeter in cm.
+  rectPerimMixed: 'cm',
   squarePerim: 'cm',
   wireSquare: 'cm',
   areaCount: 'cm2',
@@ -64,6 +68,8 @@ export const UNIT: Record<string, Unit | null> = {
   squareArea: 'cm2',
   squareAreaTile: 'cm2',
   squareAreaCard: 'cm2',
+  // Math plan Phase 5: perimeter given, side then area.
+  squareFromPerim: 'cm2',
   squareFromRect: 'cm',
   squareFromRectTile: 'cm',
   fence: 'm',

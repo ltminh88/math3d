@@ -1,12 +1,14 @@
 // KNTT T1 B30 Mi-li-mét: reading a ruler, 1 cm = 10 mm, and the book's trap "con kiến 3 cm,
 // con ve 3 mm": comparing numbers without looking at the unit. Only cm ↔ mm (author cap 100).
 
-import type { GeoGenerator } from '../geometry/geo-scene-types';
+import type { GeoGenerator, GeoItem } from '../geometry/geo-scene-types';
 import { geoItem, qtyChoiceStep, scene } from '../geometry/geometry-distractors';
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
+import type { SkillTier } from '../learning/skill-tiers';
 import { numberStep, ref } from '../reasoning/reasoning-distractors';
 import type { ReasoningStep } from '../reasoning/reasoning-types';
 import { OBJECTS } from './length-everyday-objects';
+import { pickLengthForm } from './length-forms';
 import { LONG_NOUNS, nounLabel, pickOptions, twoNouns } from './measurement-distractors';
 import { RULER_MAX_CM } from './measurement-ranges';
 
@@ -19,6 +21,10 @@ const ruler = (fromMm: number, toMm: number, showMmLabels = false) =>
   );
 
 export const measRulerRead: GeoGenerator = (rng, tier) => {
+  // Math plan Phase 5: one form draw per call (the draw itself shifts the
+  // draws after it by one; pinned seeds are regenerated in the same PR).
+  if (pickLengthForm(rng, tier, 'meas-ruler-read') === 'choose-drawing')
+    return rulerChooseDrawingForm(rng, tier);
   const item = pick(rng, LONG_NOUNS);
   if (tier === 1) {
     const cm = randInt(rng, 2, RULER_MAX_CM);
@@ -61,6 +67,48 @@ export const measRulerRead: GeoGenerator = (rng, tier) => {
     [to, from],
   );
 };
+
+/** Phase 5 choose-drawing: one ruler, pick its length from the options.
+ * T2 reads from 0 (n is 21–89 mm, never a multiple of 10; the slips are one
+ * centimetre off either way). T3 starts the object at a later mark, so the
+ * end of the object is the trap (read-end-not-length); n is 15 mm or more
+ * so n − 10 stays positive. */
+function rulerChooseDrawingForm(rng: Rng, tier: SkillTier): GeoItem {
+  const item = pick(rng, LONG_NOUNS);
+  if (tier === 2) {
+    const n = pick(
+      rng,
+      Array.from({ length: 69 }, (_, i) => i + 21).filter((v) => v % 10 !== 0),
+    );
+    const step = qtyChoiceStep(rng, ref('askLenChoose'), n, 'mm', [
+      { value: n - 10, misconception: 'wrong-step' },
+      { value: n + 10, misconception: 'wrong-step' },
+    ]);
+    return geoItem(
+      'meas-ruler-read',
+      tier,
+      ref('rulerChooseDrawing', { item }),
+      [step],
+      ruler(0, n),
+      'mm',
+    );
+  }
+  const from = 10 * randInt(rng, 1, 4);
+  const n = randInt(rng, 15, MAX_MM - from);
+  const to = from + n;
+  const step = qtyChoiceStep(rng, ref('askLenChoose'), n, 'mm', [
+    { value: to, misconception: 'read-end-not-length' },
+    { value: n - 10, misconception: 'wrong-step' },
+  ]);
+  return geoItem(
+    'meas-ruler-read',
+    tier,
+    ref('rulerChooseDrawing', { item }),
+    [step],
+    ruler(from, to, true),
+    'mm',
+  );
+}
 
 /** Tier 2: which is longer, a cm or b mm? b is a bigger number than a, so units decide. */
 function compareItem(rng: Rng) {

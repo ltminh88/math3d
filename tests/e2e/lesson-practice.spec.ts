@@ -431,7 +431,7 @@ test('run B2: replays cover all 13 skills, stars show once covered, coins in sto
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 });
 
-test('run B7: three runs cover all 14 skills, stars show after the third, coins in store, picker stars update', async ({
+test('run B7: one run covers all 6 skills, stars show after the first, coins in store, picker stars update', async ({
   page,
 }, info) => {
   const touch = isTouch(info);
@@ -442,32 +442,20 @@ test('run B7: three runs cover all 14 skills, stars show after the third, coins 
     'Bài 7 · Ôn tập hình học và đo lường · Câu 1/6',
   );
   const played: (string | undefined)[] = [];
-  // B7 has fourteen skills since Math P10 (four legacy + eight length-ladder
-  // + polyline + collinear points), so the first star needs every skill
-  // attempted: runs 1 and 2 play twelve (longest unseen first), run 3 plays
-  // the last two plus four replays, then the star lands.
+  // B7 has six skills since Phase 5 + Math P10 (three geometry + ruler-read
+  // + polyline + collinear; the eight length skills moved to B30), so one
+  // 6-item run covers them all (longest unseen first) and earns the first
+  // star at once.
+  expect(await playLessonRun(page, touch, (id) => played.push(id))).toBe(6);
   const content = page.locator('#dialog-content');
-  const replay = page.locator('#lesson-replay');
-  for (const [run, stars] of [
-    [1, '☆☆☆ → ☆☆☆'],
-    [2, '☆☆☆ → ☆☆☆'],
-    [3, '☆☆☆ → ★☆☆'],
-  ] as const) {
-    if (run > 1) {
-      if (touch) await replay.tap();
-      else await replay.click();
-      await expect(content).toContainText('Bài 7 · Ôn tập hình học và đo lường · Câu 1/6');
-    }
-    expect(await playLessonRun(page, touch, (id) => played.push(id))).toBe(6);
-    await expect(content).toContainText('Xong bài 7!');
-    await expect(content).toContainText(stars);
-    await expect(content).toContainText('+30 xu');
-  }
-  await expect(coins(page)).toHaveText('90');
+  await expect(content).toContainText('Xong bài 7!');
+  await expect(content).toContainText('☆☆☆ → ★☆☆');
+  await expect(content).toContainText('+30 xu');
+  await expect(coins(page)).toHaveText('30');
   const snap = await page.evaluate(() => window.__game?.snapshot());
   for (const key of skillsOfLesson(7))
     expect(snap?.factStats[key]?.attempts ?? 0, key).toBeGreaterThanOrEqual(1);
-  expect(new Set(played).size, 'three runs together play all 14 skills').toBe(14);
+  expect(new Set(played).size, 'one run plays all 6 skills').toBe(6);
   // Back to the picker: B7 now shows 1 star.
   const back = page.locator('#lesson-back');
   if (touch) await back.tap();

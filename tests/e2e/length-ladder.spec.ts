@@ -1,7 +1,9 @@
-// Length ladder (boost, Phase 1B): B7 and B30 lesson runs, tap() only.
+// Length ladder (boost, Phase 1B): B30 lesson runs, tap() only.
 // Seeding: the lesson's other skills sit at box 5 and the eight meas-len-*
 // skills stay unseeded (box 1), so the planner puts a length item first; two
 // 6-item runs cover all eight ids (longest unseen first in the second run).
+// B7 used to hold the eight too; Phase 5 moved seven of them to B30, so the
+// B7 test below only pins that B7 plays its own four skills.
 import { type Locator, type Page, type TestInfo, test } from '@playwright/test';
 import { skillsOfLesson } from '../../src/learning/kntt-lesson-index';
 import type { LessonPlannedStep } from '../../src/ui/lesson-test-hook';
@@ -143,7 +145,7 @@ async function playTwoRuns(page: Page, touch: boolean, lessonN: number): Promise
   return played;
 }
 
-test('B7: two runs cover all eight length-ladder skills, solved by tap', async ({
+test('B7: two runs play only B7 skills — the length skills moved to B30 (Phase 5)', async ({
   page,
 }, info: TestInfo) => {
   const touch = isTouch(info);
@@ -154,7 +156,13 @@ test('B7: two runs cover all eight length-ladder skills, solved by tap', async (
   await pickLesson(page, 7, touch);
   await expect(page.locator('#dialog-content')).toContainText('Bài 7 ·');
   const played = await playTwoRuns(page, touch, 7);
-  for (const id of LEN_IDS) expect(played, id).toContain(id);
+  // B7 keeps four skills (three geometry + ruler-read); the other seven
+  // length skills moved to B30 in Phase 5, so none of them may appear here.
+  const b7 = skillsOfLesson(7).map((k) => k.replace(/^sk:/, ''));
+  for (const id of played) expect(b7, id).toContain(id);
+  expect(played, 'ruler-read is the only length skill left in B7').toContain('meas-ruler-read');
+  // All eight length-ladder skills moved to B30 in Phase 5.
+  for (const id of LEN_IDS) expect(played, `${id} moved to B30`).not.toContain(id);
   await expect(page.locator('#dialog-content')).toContainText('Xong bài 7!');
   await waitDialogSettled(page);
   await page.locator('#close-dialog').click();

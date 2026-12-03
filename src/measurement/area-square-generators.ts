@@ -3,10 +3,12 @@
 // (Math plan Phase 5, seed-equal): the rect/square formula skills live here;
 // the counting skills in area-count-generators.ts.
 
-import type { GeoGenerator } from '../geometry/geo-scene-types';
+import type { GeoGenerator, GeoItem } from '../geometry/geo-scene-types';
 import { geoItem, qtyChoiceStep, scene, unitChoiceStep } from '../geometry/geometry-distractors';
-import { pick, randInt } from '../learning/seeded-rng';
+import { pick, type Rng, randInt } from '../learning/seeded-rng';
+import type { SkillTier } from '../learning/skill-tiers';
 import { numberStep, ref } from '../reasoning/reasoning-distractors';
+import { pickLengthForm } from './length-forms';
 import { AREA_SIDE_MAX } from './measurement-ranges';
 
 const rectScene = (w: number, h: number, extra = {}) =>
@@ -69,6 +71,10 @@ const DOUBLE_TO_SQUARE: readonly (readonly [number, number])[] = [
 ];
 
 export const measAreaSquare: GeoGenerator = (rng, tier) => {
+  // Math plan Phase 5: one form draw per call (the draw itself shifts the
+  // draws after it by one; pinned seeds are regenerated in the same PR).
+  if (pickLengthForm(rng, tier, 'meas-area-square') === 'from-perimeter')
+    return squareFromPerimForm(rng, tier);
   if (tier === 3) {
     const [a, b] = pick(rng, DOUBLE_TO_SQUARE);
     const red = a * b;
@@ -108,3 +114,17 @@ export const measAreaSquare: GeoGenerator = (rng, tier) => {
   const sc = rectScene(s, s, { showHeight: false });
   return geoItem('meas-area-square', tier, ref(storyKey, { s }), steps, sc, 'cm2', [area]);
 };
+
+/** Phase 5 from-perimeter (T3 only): the perimeter is given, the side then
+ * the area. The scene hides both side labels, so the side must come from
+ * dividing the perimeter. */
+function squareFromPerimForm(rng: Rng, tier: SkillTier): GeoItem {
+  const s = randInt(rng, 2, AREA_SIDE_MAX);
+  const p = 4 * s;
+  const steps = [numberStep(ref('askSideFromPerim'), s), numberStep(ref('askAreaSquare'), s * s)];
+  const sc = rectScene(s, s, { showWidth: false, showHeight: false });
+  return geoItem('meas-area-square', tier, ref('squareFromPerim', { p }), steps, sc, 'cm2', [
+    s,
+    s * s,
+  ]);
+}
