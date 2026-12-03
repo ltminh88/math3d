@@ -102,6 +102,9 @@ async function solveSkillItem(page: Page, touch: boolean): Promise<void> {
       // tile, then "Xong".
       for (const id of step.ids) await press(page, row.locator(`[data-choice="${id}"]`), touch);
       await press(page, row.locator('.kit-multi__done'), touch);
+    } else if (step.kind === 'verdict') {
+      // Collinear true/false items (B7's geo-collinear, P10): tap Đúng/Sai.
+      await press(page, row.locator(`[data-verdict="${step.answer}"]`), touch);
     } else throw new Error(`unexpected step kind in a length item`);
     await expect(row).toHaveClass(/kit-step--done/);
   }
