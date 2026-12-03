@@ -1,7 +1,9 @@
 // Number-line picture (phase 16): the sequence's marks on a line, the missing
 // ones as '?'. A missing mark carries its letter (A, then B) above the line —
-// the step prompt asks for the number at that letter.
+// the step prompt asks for the number at that letter. Labels of 4–5 digits are
+// grouped SGK-style (70 000); with 4 marks 100 apart they never touch.
 import { svgEl } from '../../../levels/workshop/workshop-shape-svg';
+import { formatNumber } from '../../../numbers/numbers-format';
 import type { NumberScene } from '../../../numbers/numbers-scene-types';
 import type { DialogSceneRenderer } from '../dialog-scene-registry';
 import { dsLabel, sceneRoot } from '../dialog-scene-svg';
@@ -17,7 +19,7 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 
 function renderNumberLine(scene: NumberLineScene): SVGElement {
   const missingSet = new Set(scene.missing);
-  const label = scene.marks.map((m, i) => (missingSet.has(i) ? '?' : String(m))).join(', ');
+  const label = scene.marks.map((m, i) => (missingSet.has(i) ? '?' : formatNumber(m))).join(', ');
   const svg = sceneRoot(WIDTH, HEIGHT, `Tia số: ${label}`);
   const x1 = X0 - 30;
   const x2 = X0 + (scene.marks.length - 1) * STEP_X + 30;
@@ -84,7 +86,7 @@ function renderNumberLine(scene: NumberLineScene): SVGElement {
       svg.append(dsLabel(x, 34, letter));
       svg.append(dsLabel(x, 102, '?'));
     } else {
-      svg.append(dsLabel(x, 102, String(mark)));
+      svg.append(dsLabel(x, 102, formatNumber(mark)));
     }
   });
   return svg;

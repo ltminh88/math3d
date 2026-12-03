@@ -9,6 +9,7 @@ import { defineStrings } from '../i18n/i18n';
 import { renderPrompt as renderReasoningPrompt } from '../reasoning/reasoning-strings';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { formatDigitRuns, formatNumber } from './numbers-format';
+import { numbersLargeFormatStrings } from './numbers-large-format-strings';
 
 const vi = {
   readWords: 'Số đọc là “{words}”.',
@@ -73,6 +74,7 @@ const vi = {
   item_smallest: 'bé nhất',
   item_largest: 'lớn nhất',
   item_next: 'tiếp theo',
+  ...numbersLargeFormatStrings.vi,
 };
 
 const en = {
@@ -139,6 +141,7 @@ const en = {
   item_smallest: 'smallest',
   item_largest: 'largest',
   item_next: 'next',
+  ...numbersLargeFormatStrings.en,
 };
 
 const ns = defineStrings('numbers', { vi, en });

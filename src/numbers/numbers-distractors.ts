@@ -207,7 +207,7 @@ export function placeValueScene(n: number, range: number): NumberScene {
 export function numberLineScene(
   marks: readonly number[],
   missing: readonly number[],
-  step: 1 | -1,
+  step: number,
 ): NumberScene {
   return { kind: 'number-line', start: marks[0] ?? 0, step, marks, missing };
 }

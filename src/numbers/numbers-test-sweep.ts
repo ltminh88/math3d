@@ -19,6 +19,16 @@ export const SCENE_SKILLS: Readonly<Record<string, 'place-value' | 'number-line'
   'num-sequence-1000': 'number-line',
 };
 
+/**
+ * Math plan Phase 7: a form picks its own picture, whatever the skill's legacy rule —
+ * the number-line form draws a line, the digit-card form draws none (a place-value
+ * picture would show the answer). Keyed by story key.
+ */
+export const FORM_SCENES: Readonly<Record<string, 'number-line' | 'none'>> = {
+  numberLineRead: 'number-line',
+  digitCards: 'none',
+};
+
 function checkOptions(step: ReasoningStep, where: string): void {
   if (step.kind !== 'choice' && step.kind !== 'multi') return;
   const labels = step.options.map((o) => JSON.stringify(o.label));
@@ -49,7 +59,14 @@ export function sweepNumberItem(
   expect(item.skillId).toBe(skillId);
   expect(item.tier).toBe(tier);
   expect(item.steps.length).toBeGreaterThan(0);
-  const wantScene = tier > 1 ? SCENE_SKILLS[skillId] : undefined;
+  const formScene = FORM_SCENES[item.story.key];
+  const wantScene = formScene
+    ? formScene === 'none'
+      ? undefined
+      : formScene
+    : tier > 1
+      ? SCENE_SKILLS[skillId]
+      : undefined;
   if (wantScene) expect(item.scene?.kind, where).toBe(wantScene);
   else expect(item.scene, where).toBeUndefined();
   const range = rangeOfSkill(skillId);

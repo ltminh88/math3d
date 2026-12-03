@@ -116,21 +116,14 @@ async function closeDaily(page: Page, touch: boolean): Promise<void> {
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 }
 
-/** One seeded skill in daily: its picture shows, no raw keys, solvable by tap. */
-async function oneSkillRun(
+/** The open item: its picture shows, no raw keys, it solves by tap, then daily closes. */
+async function checkSolveAndClose(
   page: Page,
   info: TestInfo,
-  skillId: string,
-  box: number,
   shot: string,
   checkScene: (scene: Locator) => Promise<void>,
 ): Promise<void> {
   const touch = isTouch(info);
-  const errors: string[] = [];
-  page.on('pageerror', (err) => errors.push(String(err)));
-  await boot(page, skillId, box);
-  await openDaily(page, touch);
-  await expect(page.locator('#dialog-content')).toContainText('Luyện tập hôm nay · Câu 1/1');
   const panel = page.locator('#dialog-content');
   const scene = panel.locator('svg.dialog-scene');
   await expect(scene).toBeVisible();
@@ -153,10 +146,27 @@ async function oneSkillRun(
   if (touch) await next.tap();
   else await next.click();
   await expect(panel).toContainText('Xong rồi!');
-  expect(errors).toEqual([]);
   // #daily-back closes the dialog (same as the phase-04 spec); #close-dialog
   // lives inside the closed dialog after that, so there is nothing more to tap.
   await closeDaily(page, touch);
+}
+
+/** One seeded skill in daily: its picture shows, no raw keys, solvable by tap. */
+async function oneSkillRun(
+  page: Page,
+  info: TestInfo,
+  skillId: string,
+  box: number,
+  shot: string,
+  checkScene: (scene: Locator) => Promise<void>,
+): Promise<void> {
+  const errors: string[] = [];
+  page.on('pageerror', (err) => errors.push(String(err)));
+  await boot(page, skillId, box);
+  await openDaily(page, isTouch(info));
+  await expect(page.locator('#dialog-content')).toContainText('Luyện tập hôm nay · Câu 1/1');
+  await checkSolveAndClose(page, info, shot, checkScene);
+  expect(errors).toEqual([]);
 }
 
 test('B1 place-value: 3 columns with blocks and digits show and the item solves', async ({
@@ -217,4 +227,61 @@ test('B14 fraction-pick: 3–4 lettered figures show and the item solves', async
     expect(labels).toBeLessThanOrEqual(4);
     expect(await scene.locator('.ds-frac-shaded').count()).toBeGreaterThanOrEqual(3);
   });
+});
+
+/**
+ * A fixed profile id, so the daily seed (day, profile) is the same every run: the
+ * B45 test below then knows which day draws the number-line form. Only the id
+ * made at boot is pinned; later randomUUID calls (session batch ids) are real.
+ */
+const PINNED_PROFILE_UUID = '00000000-0000-4000-8000-000000000007';
+
+async function pinProfileUuid(page: Page): Promise<void> {
+  await page.addInitScript((uuid: string) => {
+    const orig = Crypto.prototype.randomUUID;
+    let pinned: string | undefined = uuid;
+    Object.defineProperty(Crypto.prototype, 'randomUUID', {
+      value: function (this: Crypto) {
+        const id = pinned ?? orig.call(this);
+        pinned = undefined;
+        return id;
+      },
+      configurable: true,
+    });
+  }, PINNED_PROFILE_UUID);
+}
+
+test('B45 number-line form: grouped 4-digit marks, one ? and A, the item solves', async ({
+  page,
+}, info) => {
+  // Math plan Phase 7: the tia số is one of seven forms of num-read-write-10000
+  // at tier 2. With the pinned profile id the daily seed depends only on the
+  // day: NUMBER_LINE_DAY days after DAY1 draws the number-line form (measured
+  // 2026-12-03 by replaying 60 days: offsets 0, 1, 20, 29, 32, 46). A form-table
+  // or rng change moves it, and this test then fails on the missing picture
+  // instead of passing by luck.
+  const NUMBER_LINE_DAY = 1;
+  const touch = isTouch(info);
+  const errors: string[] = [];
+  page.on('pageerror', (err) => errors.push(String(err)));
+  await pinProfileUuid(page);
+  await boot(page, 'num-read-write-10000', 3);
+  await page.evaluate(
+    (days) => (window as unknown as { __advanceDays: (d: number) => void }).__advanceDays(days),
+    NUMBER_LINE_DAY,
+  );
+  await openDaily(page, touch);
+  await expect(page.locator('#dialog-content')).toContainText('Luyện tập hôm nay · Câu 1/1');
+  await checkSolveAndClose(page, info, 'number-line-large', async (scene) => {
+    // The line itself + 4 ticks; tier 2 has exactly one gap, lettered A.
+    await expect(scene.locator('line.ds-line')).toHaveCount(5);
+    await expect(scene.locator('text.ds-label', { hasText: '?' })).toHaveCount(1);
+    await expect(scene.locator('text.ds-label', { hasText: 'A' })).toHaveCount(1);
+    // Every shown mark is a grouped 4-digit number (or 0 at the start of the line).
+    const labels = await scene.locator('text.ds-label').allTextContents();
+    const marks = labels.filter((t) => t !== '?' && t !== 'A');
+    expect(marks).toHaveLength(3);
+    for (const m of marks) expect(m).toMatch(/^(0|\d{1,2} \d{3})$/);
+  });
+  expect(errors).toEqual([]);
 });

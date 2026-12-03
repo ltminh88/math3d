@@ -8,19 +8,16 @@ import {
   numCompare10000,
   numCompare100000,
   numExpand100000,
-  numOrder1000,
-  numOrder10000,
-  numOrder100000,
-} from './compare-order-generators';
+} from './compare-generators';
+import { withLargeForms } from './large-number-forms';
+import { numNeighbors1000, numSequence1000 } from './neighbour-sequence-1000-generators';
+import { numOrder1000, numOrder10000, numOrder100000 } from './order-generators';
+import { numPlaceValue1000, numPlaceValue10000 } from './place-value-generators';
 import {
-  numNeighbors1000,
-  numPlaceValue1000,
-  numPlaceValue10000,
   numReadWrite1000,
   numReadWrite10000,
   numReadWrite100000,
-  numSequence1000,
-} from './place-value-generators';
+} from './place-value-read-generators';
 import { numberToRoman, romanSequence, romanToNumber } from './roman-numeral-generators';
 import {
   roundHundreds,
@@ -39,13 +36,13 @@ const GENERATORS: Readonly<Record<string, NumberGenerator>> = {
   'num-compare-1000': numCompare1000,
   'num-order-1000': numOrder1000,
   'num-sequence-1000': numSequence1000,
-  'num-read-write-10000': numReadWrite10000,
-  'num-place-value-10000': numPlaceValue10000,
-  'num-compare-10000': numCompare10000,
+  'num-read-write-10000': withLargeForms('num-read-write-10000', numReadWrite10000),
+  'num-place-value-10000': withLargeForms('num-place-value-10000', numPlaceValue10000),
+  'num-compare-10000': withLargeForms('num-compare-10000', numCompare10000),
   'num-order-10000': numOrder10000,
-  'num-read-write-100000': numReadWrite100000,
-  'num-expand-100000': numExpand100000,
-  'num-compare-100000': numCompare100000,
+  'num-read-write-100000': withLargeForms('num-read-write-100000', numReadWrite100000),
+  'num-expand-100000': withLargeForms('num-expand-100000', numExpand100000),
+  'num-compare-100000': withLargeForms('num-compare-100000', numCompare100000),
   'num-order-100000': numOrder100000,
   'round-tens': roundTens,
   'round-hundreds': roundHundreds,
