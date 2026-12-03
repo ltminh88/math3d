@@ -1,16 +1,16 @@
 // Two child profiles across tabs: a tab keeps the rules of the child it holds while another tab
 // switches children; once its child is replaced (reset in the other tab) and it follows the
 // younger child, it lands on her English home — never inside an active 3D world.
-// Both tabs run a WebGL world on SwiftShader and share one renderer: with both drawing, the
-// driven tab got so few frames on a loaded CI tablet-landscape worker that a dialog's open
-// animation never finished. Each tab is brought to the front before it is driven, and the
-// other tab is closed once its writes are saved (they live in IndexedDB, not in the tab).
+// Two full boots in one test: on the CI tablet-landscape worker the second tab's boot alone
+// takes ~110 s while the first tab's world keeps drawing (CI run 47198212310 traces), so the
+// whole test needs more than one SLOW_TEST_MS. Each tab is brought to the front before it is
+// driven, and the other tab is closed once its writes are saved (they live in IndexedDB).
 import { type Page, test } from '@playwright/test';
 import { expect, pickProfile, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
 import { GRADE1_NAME, GRADE3_NAME, openAs, type Press, presser } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN' });
-test.describe.configure({ timeout: SLOW_TEST_MS });
+test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
 
 async function openSettings(page: Page, press: Press): Promise<void> {
   await press(page.locator('#settings'));
