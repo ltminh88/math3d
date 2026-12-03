@@ -20,10 +20,7 @@ export const lenUnitExprForm = (rng: Rng, tier: SkillTier): LengthItem => {
       numberStep(ref('askLenExprTotal', { u: 'mm' }), a + b),
       numberStep(ref('askLenExprLeft', { u: 'mm' }), a + b - c),
     ];
-    return lengthItem(
-      reasoningItem('meas-len-add-sub', tier, story, steps),
-      plainLadderScene(),
-    );
+    return lengthItem(reasoningItem('meas-len-add-sub', tier, story, steps), plainLadderScene());
   }
   const a = randInt(rng, 1, 40);
   const b = randInt(rng, 1, Math.max(1, 100 - 2 * a));

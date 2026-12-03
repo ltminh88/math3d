@@ -11,15 +11,17 @@ import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
 
-export type LengthForm = 'legacy' | 'unit-expr' | 'choose-drawing' | 'mixed-units' | 'from-perimeter';
+export type LengthForm =
+  | 'legacy'
+  | 'unit-expr'
+  | 'choose-drawing'
+  | 'mixed-units'
+  | 'from-perimeter';
 
 /** Repeat a form entry N times (table weight, R235): pickForm draws uniformly
  * among eligible entries, so repeats ARE the weight. */
-const weighted = (
-  form: LengthForm,
-  minTier: SkillTier,
-  count: number,
-): FormOption<LengthForm>[] => Array.from({ length: count }, () => ({ form, minTier }));
+const weighted = (form: LengthForm, minTier: SkillTier, count: number): FormOption<LengthForm>[] =>
+  Array.from({ length: count }, () => ({ form, minTier }));
 
 export const LENGTH_FORMS: Readonly<Record<string, readonly FormOption<LengthForm>[]>> = {
   'meas-len-add-sub': [...weighted('legacy', 1, 3), ...weighted('unit-expr', 2, 1)],
