@@ -31,19 +31,18 @@ function mixedWithBug(bug: Misconception, m: Mixed, to: LengthUnit): number {
   );
 }
 
-/** Long things a child can join onto or cut a piece off. R297 (4b): road and
- * track are gone — this skill's numbers never pass 10 m, so a 20 m road or
- * a 100 m running track could never be drawn honestly. */
-const LEN_OBJECTS = [
+/** Long things a child can join a piece onto. R297 (4b): road and track
+ * are gone — this skill's numbers never pass 10 m, so a 20 m road or a
+ * 100 m running track could never be drawn honestly. R302: a curtain or a
+ * garden bed is never lengthened either — they left the add list. */
+const LEN_ADD_OBJECTS = [
   'i:rope',
   'i:ribbon',
   'i:cloth',
-  'i:fence',
   'i:wire',
-  'i:gardenbed',
-  'i:curtain',
-  'i:hose',
   'i:thread',
+  'i:hose',
+  'i:fence',
 ] as const;
 
 /** R297 (4b): the true length range (mm) of each add-sub object. Cloth is
@@ -56,8 +55,6 @@ const LEN_OBJECT_RANGES: Record<string, readonly [number, number]> = {
   'i:cloth': [200, 3000],
   'i:fence': [5000, 50000],
   'i:wire': [1000, 100000],
-  'i:gardenbed': [1000, 5000],
-  'i:curtain': [1000, 3000],
   'i:hose': [5000, 30000],
   'i:thread': [10, 200],
 };
@@ -84,12 +81,26 @@ export const addSubObjectFits = (item: string, mm: number): boolean => {
   return lo <= mm && mm <= hi;
 };
 
+/** R302: add objects whose true range contains both the start length and
+ * the joined length. */
+const addFittingObjects = (aMm: number, totalMm: number): string[] =>
+  LEN_ADD_OBJECTS.filter((it) => addSubObjectFits(it, aMm) && addSubObjectFits(it, totalMm));
+
 /** R297 (4b): pick an object whose true range contains the length (mm).
- * R301: subtraction picks from the cuttable pool only. */
-function pickFittingItem(rng: Rng, mm: number, pool: readonly string[] = LEN_OBJECTS): string {
+ * R301: subtraction picks from the cuttable pool only. R302: addition also
+ * checks the joined length (totalMm). */
+function pickFittingItem(
+  rng: Rng,
+  mm: number,
+  pool: readonly string[] = LEN_ADD_OBJECTS,
+  totalMm?: number,
+): string {
   return pick(
     rng,
-    pool.filter((item) => addSubObjectFits(item, mm)),
+    pool.filter(
+      (item) =>
+        addSubObjectFits(item, mm) && (totalMm === undefined || addSubObjectFits(item, totalMm)),
+    ),
   );
 }
 
@@ -104,16 +115,37 @@ export const measLenAddSub = (rng: Rng, tier: SkillTier, _ladder: number): Lengt
     // Same unit, number step: the operation itself is the lesson.
     const unit = pick(rng, ['m', 'dm', 'cm'] as const);
     const max = unit === 'm' ? 5 : 9;
-    const a = randInt(rng, 2, max);
+    const per = MM_PER_UNIT[unit];
+    let a = randInt(rng, 2, max);
     // R301: a subtraction leaves at least a quarter of the original.
-    const b = add ? randInt(rng, 1, max) : randInt(rng, 1, Math.max(1, Math.floor((3 * a) / 4)));
+    // R302: the joined piece is at least a fifth of the original.
+    let b = add
+      ? randInt(rng, Math.max(1, Math.ceil(a / 5)), max)
+      : randInt(rng, 1, Math.max(1, Math.floor((3 * a) / 4)));
+    if (add) {
+      // R302: the joined length still fits the object's true range —
+      // redraw while no add object fits both the start and the total.
+      let guard = 0;
+      while (addFittingObjects(a * per, (a + b) * per).length === 0 && guard < 100) {
+        a = randInt(rng, 2, max);
+        b = randInt(rng, Math.max(1, Math.ceil(a / 5)), max);
+        guard += 1;
+      }
+      if (addFittingObjects(a * per, (a + b) * per).length === 0) {
+        a = 2;
+        b = 1;
+      }
+    }
     const answer = add ? a + b : a - b;
     // R297 (4b): the object fits the length it is drawn at.
     // R301: subtraction only uses objects you can cut.
+    // R302: addition only uses objects you can join onto, and the joined
+    // length fits the object.
     const item = pickFittingItem(
       rng,
-      a * MM_PER_UNIT[unit],
-      add ? LEN_OBJECTS : LEN_CUTABLE_OBJECTS,
+      a * per,
+      add ? LEN_ADD_OBJECTS : LEN_CUTABLE_OBJECTS,
+      add ? (a + b) * per : undefined,
     );
     const story = ref(add ? 'lenAddStory' : 'lenSubStory', {
       item,
@@ -146,19 +178,50 @@ export const measLenAddSub = (rng: Rng, tier: SkillTier, _ladder: number): Lengt
           ],
     ) as readonly [LengthUnit, LengthUnit];
     const to: LengthUnit = smallUnit;
-    const a = bigUnit === 'm' ? randInt(rng, 1, 5) : randInt(rng, 2, 9);
-    const aMm = a * MM_PER_UNIT[bigUnit];
+    let a = bigUnit === 'm' ? randInt(rng, 1, 5) : randInt(rng, 2, 9);
+    let aMm = a * MM_PER_UNIT[bigUnit];
     const perB = MM_PER_UNIT[smallUnit];
-    // R301: a subtraction leaves at least a quarter of the original.
-    const bMax = add
-      ? Math.floor((LENGTH_LADDER_MAX - aMm) / perB)
-      : Math.floor((3 * aMm) / 4 / perB);
-    const b = randInt(rng, 1, Math.max(1, Math.min(90, bMax)));
+    let b: number;
+    if (add) {
+      // R302: the joined piece is at least a fifth of the original, the
+      // total stays within the ladder, and the joined length still fits
+      // the object's true range — redraw the pair while any of these fails.
+      let guard = 0;
+      let ok = false;
+      b = 0;
+      while (!ok && guard < 100) {
+        const lo = Math.max(1, Math.ceil(aMm / 5 / perB));
+        const hi = Math.min(90, Math.floor((LENGTH_LADDER_MAX - aMm) / perB));
+        b = randInt(rng, lo, Math.max(lo, hi));
+        ok = lo <= hi && addFittingObjects(aMm, aMm + b * perB).length > 0;
+        if (!ok) {
+          a = bigUnit === 'm' ? randInt(rng, 1, 5) : randInt(rng, 2, 9);
+          aMm = a * MM_PER_UNIT[bigUnit];
+        }
+        guard += 1;
+      }
+      if (!ok) {
+        a = 2;
+        aMm = a * MM_PER_UNIT[bigUnit];
+        b = Math.max(1, Math.ceil(aMm / 5 / perB));
+      }
+    } else {
+      // R301: a subtraction leaves at least a quarter of the original.
+      const bMax = Math.floor((3 * aMm) / 4 / perB);
+      b = randInt(rng, 1, Math.max(1, Math.min(90, bMax)));
+    }
     const bMm = b * perB;
     const total = (add ? aMm + bMm : aMm - bMm) / MM_PER_UNIT[to];
     // R297 (4b): the object fits the length it is drawn at.
     // R301: subtraction only uses objects you can cut.
-    const item = pickFittingItem(rng, aMm, add ? LEN_OBJECTS : LEN_CUTABLE_OBJECTS);
+    // R302: addition only uses objects you can join onto, and the joined
+    // length fits the object.
+    const item = pickFittingItem(
+      rng,
+      aMm,
+      add ? LEN_ADD_OBJECTS : LEN_CUTABLE_OBJECTS,
+      add ? aMm + bMm : undefined,
+    );
     const story = ref(add ? 'lenAddStory' : 'lenSubStory', {
       item,
       a,
@@ -204,7 +267,23 @@ export const measLenAddSub = (rng: Rng, tier: SkillTier, _ladder: number): Lengt
   let m1 = mk();
   let m2 = mk();
   if (add) {
-    while (mixedMm(m1) === mixedMm(m2)) m2 = mk();
+    // R302: the joined piece is at least a fifth of the original, and the
+    // joined length still fits the object's true range — redraw the pair
+    // while any of these fails.
+    const fitsAdd = () =>
+      mixedMm(m1) !== mixedMm(m2) &&
+      mixedMm(m2) >= mixedMm(m1) / 5 &&
+      addFittingObjects(mixedMm(m1), mixedMm(m1) + mixedMm(m2)).length > 0;
+    let guard = 0;
+    while (!fitsAdd() && guard < 100) {
+      m1 = mk();
+      m2 = mk();
+      guard += 1;
+    }
+    if (!fitsAdd()) {
+      m1 = { big: 2, bigUnit, small: 1, smallUnit };
+      m2 = { big: 1, bigUnit, small: 1, smallUnit };
+    }
   } else {
     // R301: with big fixed at 1 m, both values are "1 m x cm" and only
     // 1–8 cm is left after the cut. The sub draw widens big to 1–5 and
@@ -235,7 +314,14 @@ export const measLenAddSub = (rng: Rng, tier: SkillTier, _ladder: number): Lengt
   const total = (mixedMm(m1) + (add ? 1 : -1) * mixedMm(m2)) / MM_PER_UNIT[to];
   // R297 (4b): the object fits the first length it is drawn at.
   // R301: subtraction only uses objects you can cut.
-  const item = pickFittingItem(rng, mixedMm(m1), add ? LEN_OBJECTS : LEN_CUTABLE_OBJECTS);
+  // R302: addition only uses objects you can join onto, and the joined
+  // length fits the object.
+  const item = pickFittingItem(
+    rng,
+    mixedMm(m1),
+    add ? LEN_ADD_OBJECTS : LEN_CUTABLE_OBJECTS,
+    add ? mixedMm(m1) + mixedMm(m2) : undefined,
+  );
   const story = ref(add ? 'lenAddMixedStory' : 'lenSubMixedStory', {
     item,
     a: formatMixed(m1.big, m1.bigUnit, m1.small, m1.smallUnit),

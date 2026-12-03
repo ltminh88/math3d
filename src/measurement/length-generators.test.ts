@@ -288,6 +288,8 @@ const ORACLE: Record<string, (item: ReasoningItem, tier: SkillTier, seed: number
     // cutting off exactly the piece just joined (c = b) is meaningless.
     expect(a + b, where).toBeLessThanOrEqual(200);
     expect(a + b - c, where).toBeGreaterThan(0);
+    // R302: the piece left is at least a quarter of the whole thread.
+    expect(a + b - c, where).toBeGreaterThanOrEqual((a + b) / 4);
     expect(c, where).not.toBe(b);
     for (const v of [a, b, c]) expect(v % 10, `${where}: ${v}`).toBe(0);
   },
@@ -327,6 +329,13 @@ function addSubOracle(item: ReasoningItem, tier: SkillTier, seed: number, add: b
     expect(bMm, where).toBeLessThan(aMm);
     expect(aMm - bMm, where).toBeGreaterThanOrEqual(aMm / 4);
     expect(isCuttableAddSubObject(String(item.story.params?.item)), where).toBe(true);
+  } else {
+    // R302: the joined piece is at least a fifth of the original, and the
+    // joined length still fits the object's true range.
+    const aMm = a * MM_PER_UNIT[ua];
+    const bMm = b * MM_PER_UNIT[ub];
+    expect(bMm, where).toBeGreaterThanOrEqual(aMm / 5);
+    expect(addSubObjectFits(String(item.story.params?.item), aMm + bMm), where).toBe(true);
   }
   const step = item.steps[0];
   if (step?.kind === 'number') {
@@ -364,6 +373,11 @@ function addSubMixedOracle(
     expect(m2, where).toBeLessThan(m1);
     expect(m1 - m2, where).toBeGreaterThanOrEqual(m1 / 4);
     expect(isCuttableAddSubObject(String(item.story.params?.item)), where).toBe(true);
+  } else {
+    // R302: the joined piece is at least a fifth of the original, and the
+    // joined length still fits the object's true range.
+    expect(m2, where).toBeGreaterThanOrEqual(m1 / 5);
+    expect(addSubObjectFits(String(item.story.params?.item), m1 + m2), where).toBe(true);
   }
   expect(Number(correctParams(item).n), where).toBe(total);
   const partWithBug = (bug: Misconception, mm: number) => {

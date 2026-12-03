@@ -41,7 +41,11 @@ describe('length strings', () => {
       setLanguage(lang);
       for (const s of stories) {
         const text = renderMeasurementPrompt({ key: s.key, params: s.params });
-        expect(text[0], `${lang} ${s.key}: ${text}`).toMatch(/[A-ZÀ-Ỹ]/);
+        // R302: /[A-ZÀ-Ỹ]/ also matches lowercase like "đ" and "ấ" — a
+        // capital is a letter that equals its own uppercase form.
+        const first = text[0] as string;
+        expect(first, `${lang} ${s.key}: ${text}`).toMatch(/\p{L}/u);
+        expect(first, `${lang} ${s.key}: ${text}`).toBe(first.toLocaleUpperCase('vi'));
       }
     }
   });
