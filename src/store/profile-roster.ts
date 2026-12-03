@@ -59,6 +59,17 @@ const readActiveId = async (tx: WriteTx): Promise<string | undefined> => {
   return typeof value === 'string' ? value : undefined;
 };
 
+const ID_ATTEMPTS = 5;
+
+/** A new id that is not `taken`: one id for both slots would merge the two children. */
+function idOtherThan(taken: string, newId: () => string): string {
+  for (let i = 0; i < ID_ATTEMPTS; i++) {
+    const id = newId();
+    if (id !== taken) return id;
+  }
+  throw new Error('The id generator gave no distinct id for the second child');
+}
+
 /** Writes the slot's profile when it is new to the slot; untouched when already bound. */
 async function bindSlot(
   tx: WriteTx,
@@ -92,10 +103,11 @@ export async function ensureRosterInTx(tx: WriteTx, newId: () => string): Promis
       : await profiles.get(activeId);
   let grade1 = stored ? await profiles.get(stored.grade1) : undefined;
   if (grade1 && grade1.id === grade3?.id) grade1 = undefined;
+  const grade3Id = grade3?.id ?? newId();
   const roster: ProfileRoster = {
     v: 1,
-    grade3: grade3?.id ?? newId(),
-    grade1: grade1?.id ?? newId(),
+    grade3: grade3Id,
+    grade1: grade1?.id ?? idOtherThan(grade3Id, newId),
   };
   await bindSlot(tx, 'grade3', roster.grade3, grade3, stored);
   await bindSlot(tx, 'grade1', roster.grade1, grade1, stored);

@@ -150,3 +150,25 @@
 .english-home-menu {
   margin: 0 auto;
 }
+.english-home-locked-note {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.english-home-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.english-home-tool {
+  min-height: 44px;
+  flex: 1 1 160px;
+}
+.english-home-hello {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+}

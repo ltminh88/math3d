@@ -4,6 +4,7 @@
 // 2 on a second try, none from the third), +10 for a counted finish.
 // The run loop itself lives in practice-run.ts (phase 06 extraction, no behaviour change);
 // this module only plans the daily set and shows the streak finish screen.
+import { type ContentAccess, contentAccessFor } from '../learning/content-access';
 import { dayNumber } from '../learning/daily-intervals';
 import { dailySeed, dailyUnlocked, planDailySet } from '../learning/daily-planner';
 import { DAILY_FINISH_COINS, dailyCountedToday } from '../learning/daily-streak';
@@ -11,6 +12,7 @@ import type { FactKey } from '../learning/fact-key';
 import type { FactStat } from '../learning/learning-types';
 import { isLevelRunning } from '../levels/shared/level-gates';
 import type { GameStore } from '../store/game-store-api';
+import { activeLearner } from './active-learner';
 import { finishScreenHtml } from './daily-finish-screen';
 import { td } from './daily-practice-strings';
 import { installDailyTestHook } from './daily-test-hook';
@@ -18,6 +20,7 @@ import { closeDialog, openDialog } from './dialog';
 import { gameState, getWorld } from './game-state';
 import { refreshHud } from './hud';
 import { byId } from './icons';
+import { englishHomeOpen } from './learner-landing';
 import {
   destroyPracticeRun,
   isKeyRenderable,
@@ -48,11 +51,13 @@ function renderableStats(
   return out;
 }
 
+const lockedLine = (access: ContentAccess) => (access.math ? 'locked' : 'lockedEnglish');
+
 export function openDailyPractice(): void {
-  const world = getWorld();
   // A level owns the screen (the daily run is a world dialog, never a level). A paused world
   // is fine: the VLM entry replaces the Milo dialog's content in the same shared <dialog>.
-  if (!world.active || isLevelRunning()) return;
+  // A child without math opens it from the English home, the world never active.
+  if (!(getWorld().active || englishHomeOpen()) || isLevelRunning()) return;
   gameState.audio.unlock();
   const store = connectedStore();
   if (!store) {
@@ -61,8 +66,9 @@ export function openDailyPractice(): void {
   }
   const snapshot = store.getSnapshot();
   const today = dayNumber(Date.now());
-  if (!dailyUnlocked(snapshot.levelProgress)) {
-    openDialog(td('title'), `<p class="dialog-copy">${td('locked')}</p>`, 'daily');
+  const access = contentAccessFor(activeLearner());
+  if (!dailyUnlocked(snapshot.levelProgress, access.math ? undefined : 'island')) {
+    openDialog(td('title'), `<p class="dialog-copy">${td(lockedLine(access))}</p>`, 'daily');
     return;
   }
   const seed = dailySeed(today, snapshot.profile.id);
@@ -70,16 +76,18 @@ export function openDailyPractice(): void {
   // bridge quest is done (gameState.progress.questComplete), and the Look
   // gate opens on the same bridge (Phase 3's Look gate also requires it).
   // Until a book's gate is open the planner drops every key of that book,
-  // and afterwards it caps English items at 2 per day.
+  // and afterwards it caps English items at 2 per day. A child without math plays the
+  // island from the English home, with no bridge to cross.
   const keys = planDailySet({
     stats: renderableStats(snapshot.factStats),
     today,
     seed,
-    islandUnlocked: gameState.progress.questComplete,
+    islandUnlocked: gameState.progress.questComplete || !access.math,
     lookUnlocked: gameState.progress.questComplete,
+    access,
   });
   if (keys.length === 0) {
-    openDialog(td('title'), `<p class="dialog-copy">${td('locked')}</p>`, 'daily');
+    openDialog(td('title'), `<p class="dialog-copy">${td(lockedLine(access))}</p>`, 'daily');
     return;
   }
   startDailyRun(store, keys, today, seed);

@@ -33,13 +33,13 @@ export function levelRunToCommit(
 /**
  * The first-completion bonus for `run`, decided against the store at commit time: only a run that
  * completes `levelId` (stars >= 1, which is what sets `completedAt`) while the store has no
- * completion of it yet.
+ * completion of it yet, and that paid at least one question (a praise-only run pays no bonus).
  */
 export function firstCompletionBonus(levelId: string, run: SessionResult): CommitBonus {
   return (store: GameStore) => {
     const completes = (run.delta.levels[levelId]?.stars ?? 0) >= 1;
     const done = (store.getSnapshot().levelProgress[levelId]?.completedAt ?? 0) > 0;
-    if (!completes || done) return NO_BONUS;
+    if (!completes || done || run.praiseOnly) return NO_BONUS;
     // S5: an English island's first-clear bonus pays in E, not T.
     return isEnglishLevelId(levelId)
       ? { xp: LEVEL_COMPLETE_BONUS.xp, coins: 0, eCoins: LEVEL_COMPLETE_BONUS.coins }

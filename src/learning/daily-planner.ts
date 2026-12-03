@@ -7,9 +7,11 @@
 import { isEnglishSkillPlannable, kindsForSkill } from '../english/engine/item-planner';
 import type { EnglishSkillId } from '../english/english-types';
 import { LOOK_SKILL_IDS } from '../english/look-skill-ids';
+import type { ContentAccess } from './content-access';
 import { FLUENCY_ORDER } from './curriculum-tables';
 import { FOCUS_MIN_POOL, planFocusDay } from './daily-focus-slots';
 import { dailyIntervalDays, dayNumber } from './daily-intervals';
+import { capPicked } from './daily-picked-cap';
 import type { FactKey } from './fact-key';
 import { parseKey } from './fact-key';
 import { isFocusSkillKey } from './focus-skills';
@@ -50,17 +52,20 @@ export interface PlanDailyInput {
   /** to locked: Look items stay out of daily practice until the Look gate opens, */
   /** even when the island is already open. */
   lookUnlocked?: boolean;
+  /** What the child may open (content-access.ts); absent = everything. */
+  access?: ContentAccess;
 }
 
 export interface LevelStarsView {
   readonly stars: number;
 }
 
-/** Daily practice opens once the child has cleared field stage 1. */
+/** Daily practice opens once the child has cleared stage 1 of the unlock level (field). */
 export function dailyUnlocked(
   levels: Readonly<Record<string, LevelStarsView | undefined>>,
+  unlockLevel: string = DAILY_UNLOCK_LEVEL,
 ): boolean {
-  return (levels[DAILY_UNLOCK_LEVEL]?.stars ?? 0) >= 1;
+  return (levels[unlockLevel]?.stars ?? 0) >= 1;
 }
 
 const statOf = (
@@ -89,6 +94,14 @@ const bookGateOpen = (key: FactKey, islandUnlocked: boolean, lookUnlocked: boole
   if (isLookKey(key)) return lookUnlocked;
   if (isEnglishKey(key)) return islandUnlocked;
   return true;
+};
+
+/** True when the child may open the key's content: its English book, or math. */
+const keyAllowed = (key: FactKey, access: ContentAccess | undefined): boolean => {
+  if (!access) return true;
+  if (isLookKey(key)) return access.books.includes('look');
+  if (isEnglishKey(key)) return access.books.includes('cec');
+  return access.math;
 };
 
 /**
@@ -135,6 +148,7 @@ export function pickDailyItems({
   seed,
   islandUnlocked = false,
   lookUnlocked = false,
+  access,
 }: PlanDailyInput): FactKey[] {
   const rng = mulberry32(seed);
   // English books (Phase 6 + two-modes Phase 4): a locked book contributes no
@@ -147,7 +161,10 @@ export function pickDailyItems({
   const pool = shuffle(
     rng,
     learnedPool(stats).filter(
-      (k) => bookGateOpen(k, islandUnlocked, lookUnlocked) && isPlayableEnglishKey(k),
+      (k) =>
+        keyAllowed(k, access) &&
+        bookGateOpen(k, islandUnlocked, lookUnlocked) &&
+        isPlayableEnglishKey(k),
     ),
   );
   const due = pool
@@ -182,36 +199,12 @@ export function pickDailyItems({
     if (picked.length >= DAILY_LENGTH) break;
     if (!picked.includes(k)) picked.push(k);
   }
-  // English cap (Phase 6): at most 2 English items per day — the excess give
-  // their slots to the next non-English spill items, in priority order; with
-  // no spill left the day is simply shorter.
-  const englishPicked = picked.filter(isEnglishKey);
-  if (englishPicked.length > DAILY_ENGLISH_MAX) {
-    const extra = englishPicked.slice(DAILY_ENGLISH_MAX);
-    const replacements = spill.filter((k) => !picked.includes(k) && !isEnglishKey(k));
-    for (const key of extra) {
-      const at = picked.indexOf(key);
-      const replacement = replacements.shift();
-      if (replacement === undefined) picked.splice(at, 1);
-      else picked[at] = replacement;
-    }
-  }
-  // Trace cap (3A): at most 1 trace item per day — the pad is a slow,
-  // hands-on round, so a second trace key gives its slot to the next
-  // non-trace spill item, in priority order; with no spill left the day is
-  // simply shorter. The English cap above already ran, so at most 2 English
-  // items are in the day and at most 1 of them traces.
-  const tracePicked = picked.filter(isTraceKey);
-  if (tracePicked.length > DAILY_TRACE_MAX) {
-    const extra = tracePicked.slice(DAILY_TRACE_MAX);
-    const replacements = spill.filter((k) => !picked.includes(k) && !isTraceKey(k));
-    for (const key of extra) {
-      const at = picked.indexOf(key);
-      const replacement = replacements.shift();
-      if (replacement === undefined) picked.splice(at, 1);
-      else picked[at] = replacement;
-    }
-  }
+  // English cap (Phase 6): at most 2 English items per day; a child without math plays an
+  // English-only day, which the cap would cut to 2 items. Trace cap (3A): at most 1 trace
+  // item — the pad is a slow, hands-on round. The excess give their slots to the next spill
+  // items outside the capped group, in priority order; with no spill left the day is shorter.
+  capPicked(picked, spill, isEnglishKey, access?.math === false ? DAILY_LENGTH : DAILY_ENGLISH_MAX);
+  capPicked(picked, spill, isTraceKey, DAILY_TRACE_MAX);
   return picked.slice(0, DAILY_LENGTH);
 }
 

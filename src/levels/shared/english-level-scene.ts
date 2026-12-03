@@ -164,7 +164,8 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
       // There is nothing left to zoom once the run is done — dispose the
       // zoom group now (its "Về cổng" button would sit under it).
       zoomHandle.dispose();
-      const bonus = run.completed && ctx.firstCompletion ? LEVEL_COMPLETE_BONUS : null;
+      const bonus =
+        run.completed && ctx.firstCompletion && !run.praiseOnly ? LEVEL_COMPLETE_BONUS : null;
       const exit = () => ctx.exit({ completed: run.completed });
       const stageLine = strings.stageLine(ctx.stage, ctx.definition.stages, stars);
       // R255: the run is over — the done card gets the old (small) panel back.

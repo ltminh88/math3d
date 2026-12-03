@@ -8,6 +8,7 @@ import { gameState } from '../ui/game-state';
 import { refreshHud } from '../ui/hud';
 import { byId } from '../ui/icons';
 import { announce } from '../ui/kit/aria-announcer';
+import { englishHomeOpen } from '../ui/learner-landing';
 import { connectedStore, flushProgress } from '../ui/progress-sync';
 import { showToast } from '../ui/toast-and-persist';
 import { cosmeticById } from './cosmetic-catalog';
@@ -171,8 +172,7 @@ function onClick(store: ShopStore, event: MouseEvent): void {
 
 /** Opens the shop (stall or HUD button). Ignored inside a level or before the game starts. */
 export function openShop(): void {
-  const world = gameState.world;
-  if (!world?.active || isLevelRunning()) return;
+  if (!(gameState.world?.active || englishHomeOpen()) || isLevelRunning()) return;
   const store = connectedStore();
   if (!store) {
     showToast(tshop('unavailable'));

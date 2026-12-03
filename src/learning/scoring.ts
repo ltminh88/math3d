@@ -1,3 +1,5 @@
+import type { RewardPolicy } from './reward-policy';
+
 export const XP_FIRST_TRY = 10;
 export const XP_WITH_HINT = 5;
 export const COINS_PER_CORRECT = 5;
@@ -13,6 +15,8 @@ export interface QuestionResult {
    * (hint-ladder states, QuestionOutcomes via `wrongAnswers`); questionReward
    * otherwise derives 0/1 from firstTry, so older callers keep working. */
   wrongCount?: number;
+  /** Absent = 'full'. 'praise-only' pays nothing; the learning record is unchanged. */
+  rewardPolicy?: RewardPolicy;
 }
 
 /**
@@ -44,7 +48,7 @@ export function questionReward(
   xp: number;
   coins: number;
 } {
-  if (!r.correct) return { xp: 0, coins: 0 };
+  if (!r.correct || r.rewardPolicy === 'praise-only') return { xp: 0, coins: 0 };
   // R289: the tier reads the true miss count — every wrong answer, whatever
   // its type — never `wrongAnswers` alone (choice/match/order wrongs never
   // land there). `missCount` wins when present; otherwise fall back to the

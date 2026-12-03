@@ -31,8 +31,8 @@ nhầm hồ sơ khi đổi tab; `playMode: 'english'` đã có màn chỉ-tiến
 | # | Phase | Owner | Depends | Effort | Status |
 |---|---|---|---|---|---|
 | 1 | [Hai hồ sơ + màn "Ai đang chơi?"](phase-01-profile-picker-and-migration.md) | reviewer | — | 1.5d | pending |
-| 2 | [Luật thưởng theo hồ sơ](phase-02-per-profile-reward-rule.md) | reviewer | 1 | 0.5d | pending |
-| 3 | [Nội dung theo hồ sơ (Linh My chỉ CEC)](phase-03-per-profile-content-gate.md) | reviewer | 1 | 0.75d | pending |
+| 2 | [Luật thưởng theo hồ sơ](phase-02-per-profile-reward-rule.md) | reviewer | 1 | 0.5d | done |
+| 3 | [Nội dung theo hồ sơ (Linh My chỉ CEC)](phase-03-per-profile-content-gate.md) | reviewer | 1 | 0.75d | done |
 | 4 | [Nhân vật bé gái mới](phase-04-girl-character-model.md) | muse-min | 1 (chỉ cần `avatarId`) | 1.25d | pending |
 
 ## Ràng buộc chung
