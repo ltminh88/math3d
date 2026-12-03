@@ -5,7 +5,7 @@
 import { describe, expect, test } from 'vitest';
 import { DATA_SKILLS } from '../../data/data-item-for-skill';
 import { FRACTION_SKILLS } from '../../fractions/fraction-item-for-skill';
-import { GEOMETRY_SKILLS } from '../../geometry/geometry-item-for-skill';
+import { GEOMETRY_SKILLS, POINT_PATH_SKILLS } from '../../geometry/geometry-item-for-skill';
 import { mulberry32 } from '../../learning/seeded-rng';
 import { LENGTH_SKILLS } from '../../measurement/length-item-for-skill';
 import { MEASUREMENT_SKILLS } from '../../measurement/measurement-item-for-skill';
@@ -49,6 +49,7 @@ const ALL_KINDS: readonly DialogSceneKind[] = [
   'fraction-pick',
   'length-ladder',
   'column-calc',
+  'point-path',
 ];
 
 describe('dialog scene registry', () => {
@@ -59,7 +60,7 @@ describe('dialog scene registry', () => {
   });
 
   test('every geo/meas skill x tier sample has a renderable scene', () => {
-    for (const id of [...GEOMETRY_SKILLS, ...MEASUREMENT_SKILLS]) {
+    for (const id of [...GEOMETRY_SKILLS, ...POINT_PATH_SKILLS, ...MEASUREMENT_SKILLS]) {
       for (const tier of [1, 2, 3] as const) {
         const item = itemForSkill(id, mulberry32(0), tier);
         if (item.scene === undefined) throw new Error(`skill ${id} tier ${tier} has no scene`);

@@ -127,6 +127,8 @@ export function shownSceneNumbers(scene: GeoScene): number[] {
       return [...scene.sides];
     case 'rect':
       return [scene.width, scene.height, scene.cut ?? 0, scene.gate ?? 0];
+    case 'point-path':
+      return scene.sideLabels.map((l) => l.value);
     default:
       return [];
   }

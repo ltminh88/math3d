@@ -113,7 +113,23 @@ export type SceneBody =
   | {
       readonly kind: 'cells';
       readonly groups: readonly (Labeled & { cells: readonly Point[] })[];
+    }
+  /** Labelled points (x right, y down, any unit: drawn to scale), optional paths through
+   * them (polylines) and side lengths shown on the picture (Math plan Phase 10). */
+  | {
+      readonly kind: 'point-path';
+      readonly points: readonly (Labeled & { x: number; y: number })[];
+      readonly paths: readonly (readonly string[])[];
+      readonly sideLabels: readonly PathSideLabel[];
     };
+
+/** A side length written next to the side `from`–`to` of a point-path scene. */
+export interface PathSideLabel {
+  readonly from: string;
+  readonly to: string;
+  readonly value: number;
+  readonly unit: 'cm' | 'mm';
+}
 
 export type SceneKind = SceneBody['kind'];
 
