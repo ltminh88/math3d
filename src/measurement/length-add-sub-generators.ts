@@ -48,19 +48,34 @@ const LEN_OBJECTS = [
 
 /** R297 (4b): the true length range (mm) of each add-sub object. Cloth is
  * wider than OBJECTS (1–3 m) — a piece of cloth 20 cm long is a real piece
- * of cloth. A wire fits any length, so the fitting pick below never comes
- * up empty. */
+ * of cloth. R301: a wire is at least 1 m long — at the cm/mm scale the
+ * pick uses a thread or a ribbon instead, never a 2 cm wire. */
 const LEN_OBJECT_RANGES: Record<string, readonly [number, number]> = {
   'i:rope': [2000, 5000],
   'i:ribbon': [400, 600],
   'i:cloth': [200, 3000],
   'i:fence': [5000, 50000],
-  'i:wire': [10, 100000],
+  'i:wire': [1000, 100000],
   'i:gardenbed': [1000, 5000],
   'i:curtain': [1000, 3000],
   'i:hose': [5000, 30000],
   'i:thread': [10, 200],
 };
+
+/** R301: objects you can cut a piece off. A garden bed, a fence or a
+ * curtain is never "cut" — subtraction stories only use these. */
+const LEN_CUTABLE_OBJECTS = [
+  'i:rope',
+  'i:ribbon',
+  'i:cloth',
+  'i:wire',
+  'i:thread',
+  'i:hose',
+] as const;
+
+/** R301: the object can be cut (subtraction stories only). */
+export const isCuttableAddSubObject = (item: string): boolean =>
+  (LEN_CUTABLE_OBJECTS as readonly string[]).includes(item);
 
 /** R297 (4b): the object fits the length it is drawn at (mm) — no "9 dm
  * fence", no "1 m running track". Unknown items (road, track) never fit. */
@@ -69,11 +84,12 @@ export const addSubObjectFits = (item: string, mm: number): boolean => {
   return lo <= mm && mm <= hi;
 };
 
-/** R297 (4b): pick an object whose true range contains the length (mm). */
-function pickFittingItem(rng: Rng, mm: number): string {
+/** R297 (4b): pick an object whose true range contains the length (mm).
+ * R301: subtraction picks from the cuttable pool only. */
+function pickFittingItem(rng: Rng, mm: number, pool: readonly string[] = LEN_OBJECTS): string {
   return pick(
     rng,
-    LEN_OBJECTS.filter((item) => addSubObjectFits(item, mm)),
+    pool.filter((item) => addSubObjectFits(item, mm)),
   );
 }
 
@@ -89,10 +105,16 @@ export const measLenAddSub = (rng: Rng, tier: SkillTier, _ladder: number): Lengt
     const unit = pick(rng, ['m', 'dm', 'cm'] as const);
     const max = unit === 'm' ? 5 : 9;
     const a = randInt(rng, 2, max);
-    const b = add ? randInt(rng, 1, max) : randInt(rng, 1, a - 1);
+    // R301: a subtraction leaves at least a quarter of the original.
+    const b = add ? randInt(rng, 1, max) : randInt(rng, 1, Math.max(1, Math.floor((3 * a) / 4)));
     const answer = add ? a + b : a - b;
     // R297 (4b): the object fits the length it is drawn at.
-    const item = pickFittingItem(rng, a * MM_PER_UNIT[unit]);
+    // R301: subtraction only uses objects you can cut.
+    const item = pickFittingItem(
+      rng,
+      a * MM_PER_UNIT[unit],
+      add ? LEN_OBJECTS : LEN_CUTABLE_OBJECTS,
+    );
     const story = ref(add ? 'lenAddStory' : 'lenSubStory', {
       item,
       a,
@@ -124,15 +146,19 @@ export const measLenAddSub = (rng: Rng, tier: SkillTier, _ladder: number): Lengt
           ],
     ) as readonly [LengthUnit, LengthUnit];
     const to: LengthUnit = smallUnit;
-    const a = bigUnit === 'm' ? 1 : randInt(rng, 2, 9);
+    const a = bigUnit === 'm' ? randInt(rng, 1, 5) : randInt(rng, 2, 9);
     const aMm = a * MM_PER_UNIT[bigUnit];
     const perB = MM_PER_UNIT[smallUnit];
-    const bMax = add ? Math.floor((LENGTH_LADDER_MAX - aMm) / perB) : Math.floor((aMm - 1) / perB);
+    // R301: a subtraction leaves at least a quarter of the original.
+    const bMax = add
+      ? Math.floor((LENGTH_LADDER_MAX - aMm) / perB)
+      : Math.floor((3 * aMm) / 4 / perB);
     const b = randInt(rng, 1, Math.max(1, Math.min(90, bMax)));
     const bMm = b * perB;
     const total = (add ? aMm + bMm : aMm - bMm) / MM_PER_UNIT[to];
     // R297 (4b): the object fits the length it is drawn at.
-    const item = pickFittingItem(rng, aMm);
+    // R301: subtraction only uses objects you can cut.
+    const item = pickFittingItem(rng, aMm, add ? LEN_OBJECTS : LEN_CUTABLE_OBJECTS);
     const story = ref(add ? 'lenAddStory' : 'lenSubStory', {
       item,
       a,
@@ -177,12 +203,39 @@ export const measLenAddSub = (rng: Rng, tier: SkillTier, _ladder: number): Lengt
   });
   let m1 = mk();
   let m2 = mk();
-  while (mixedMm(m1) === mixedMm(m2)) m2 = mk();
-  if (!add && mixedMm(m1) < mixedMm(m2)) [m1, m2] = [m2, m1];
+  if (add) {
+    while (mixedMm(m1) === mixedMm(m2)) m2 = mk();
+  } else {
+    // R301: with big fixed at 1 m, both values are "1 m x cm" and only
+    // 1–8 cm is left after the cut. The sub draw widens big to 1–5 and
+    // redraws the pair until the cut piece is smaller and the piece left
+    // is at least a quarter of the original.
+    const mkSub = (): Mixed => ({
+      big: randInt(rng, 1, 5),
+      bigUnit,
+      small: randInt(rng, 1, 9),
+      smallUnit,
+    });
+    const leavesEnough = () =>
+      mixedMm(m1) > mixedMm(m2) && mixedMm(m1) - mixedMm(m2) >= mixedMm(m1) / 4;
+    m1 = mkSub();
+    m2 = mkSub();
+    let guard = 0;
+    while (!leavesEnough() && guard < 100) {
+      m1 = mkSub();
+      m2 = mkSub();
+      guard += 1;
+    }
+    if (!leavesEnough()) {
+      m1 = { big: 5, bigUnit, small: 9, smallUnit };
+      m2 = { big: 1, bigUnit, small: 1, smallUnit };
+    }
+  }
   const to: LengthUnit = smallUnit;
   const total = (mixedMm(m1) + (add ? 1 : -1) * mixedMm(m2)) / MM_PER_UNIT[to];
   // R297 (4b): the object fits the first length it is drawn at.
-  const item = pickFittingItem(rng, mixedMm(m1));
+  // R301: subtraction only uses objects you can cut.
+  const item = pickFittingItem(rng, mixedMm(m1), add ? LEN_OBJECTS : LEN_CUTABLE_OBJECTS);
   const story = ref(add ? 'lenAddMixedStory' : 'lenSubMixedStory', {
     item,
     a: formatMixed(m1.big, m1.bigUnit, m1.small, m1.smallUnit),
