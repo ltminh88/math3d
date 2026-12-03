@@ -10,6 +10,7 @@ import type { SkillTier } from '../learning/skill-tiers';
 import { itemFingerprint } from '../practice/item-fingerprint';
 import { numbersOfItem } from '../reasoning/reasoning-test-oracles';
 import type { Misconception, ReasoningItem, ReasoningStep } from '../reasoning/reasoning-types';
+import { addSubObjectFits } from './length-add-sub-generators';
 import { bugConvertValue, bugMixedPair, bugMixedValue } from './length-bug-catalogue';
 import { OBJECTS } from './length-everyday-objects';
 import { LENGTH_SKILLS, lengthItemForSkill } from './length-item-for-skill';
@@ -316,6 +317,8 @@ function addSubOracle(item: ReasoningItem, tier: SkillTier, seed: number, add: b
   const to = tier === 1 ? ua : ub;
   const conv = (v: number, u: LengthUnit) => convertLength(v, u, to) as number;
   const total = conv(a, ua) + (add ? 1 : -1) * conv(b, ub);
+  // R297 (4b): the object fits the length it is drawn at.
+  expect(addSubObjectFits(String(item.story.params?.item), a * MM_PER_UNIT[ua]), where).toBe(true);
   const step = item.steps[0];
   if (step?.kind === 'number') {
     expect(step.answer, where).toBe(total);
@@ -344,6 +347,8 @@ function addSubMixedOracle(
   const m2 = parseMixed(ps(item, 'b'));
   const to = ps(item, 'a').split(' ')[3] as LengthUnit;
   const total = (m1 + (add ? 1 : -1) * m2) / MM_PER_UNIT[to];
+  // R297 (4b): the object fits the first length it is drawn at.
+  expect(addSubObjectFits(String(item.story.params?.item), m1), where).toBe(true);
   expect(Number(correctParams(item).n), where).toBe(total);
   const partWithBug = (bug: Misconception, mm: number) => {
     const s = mm === m1 ? ps(item, 'a') : ps(item, 'b');

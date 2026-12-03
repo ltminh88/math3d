@@ -54,6 +54,16 @@ const expectPlaceReading = (r: { label: string; value: number }) => {
   expect(r.value).toBeLessThanOrEqual(range?.[1] ?? 0);
 };
 
+/** R297 (4a): the noun fits its own length — no "stamp 9 cm", no "button
+ * 92 mm". The object is a cm object from OBJECTS; the length is in mm. */
+const expectObjectFits = (item: string, mm: number): void => {
+  const obj = OBJECTS.find((o) => o.item === item);
+  expect(obj, `OBJECTS entry for ${item}`).toBeDefined();
+  expect(obj?.unit).toBe('cm');
+  expect(mm, `${item} is ${mm} mm`).toBeGreaterThanOrEqual((obj?.lo ?? 0) * 10);
+  expect(mm, `${item} is ${mm} mm`).toBeLessThanOrEqual((obj?.hi ?? 0) * 10);
+};
+
 /** R295 (B1): the object on the ruler is a real object and the drawn length
  * lies inside its true range — no "21 mm pencil", no "87 mm coin". */
 const rulerObjectFits = (i: GeoItem): void => {
@@ -132,8 +142,16 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
     const want = a === b ? 'sameLength' : a > b ? i.story.params?.x : i.story.params?.y;
     const label = correctKey(i);
     expect(label?.key === 'sameLength' ? 'sameLength' : label?.params?.item).toBe(want);
+    // R297 (4a): each noun fits its own length.
+    expectObjectFits(i.story.params?.x as string, a);
+    expectObjectFits(i.story.params?.y as string, b);
   },
-  diffCmMm: (i) => expect(values(i)).toEqual([10 * p(i, 'a'), 10 * p(i, 'a') - p(i, 'b')]),
+  diffCmMm: (i) => {
+    expect(values(i)).toEqual([10 * p(i, 'a'), 10 * p(i, 'a') - p(i, 'b')]);
+    // R297 (4a): each noun fits its own length.
+    expectObjectFits(i.story.params?.x as string, 10 * p(i, 'a'));
+    expectObjectFits(i.story.params?.y as string, p(i, 'b'));
+  },
   balanceRead: (i) => {
     expect(scene(i, 'balance').count).toBe(1);
     expect(last(i)).toBe(sum(scene(i, 'balance').weights));

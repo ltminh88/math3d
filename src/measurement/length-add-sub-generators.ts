@@ -31,18 +31,51 @@ function mixedWithBug(bug: Misconception, m: Mixed, to: LengthUnit): number {
   );
 }
 
+/** Long things a child can join onto or cut a piece off. R297 (4b): road and
+ * track are gone — this skill's numbers never pass 10 m, so a 20 m road or
+ * a 100 m running track could never be drawn honestly. */
 const LEN_OBJECTS = [
   'i:rope',
   'i:ribbon',
   'i:cloth',
-  'i:road',
   'i:fence',
   'i:wire',
-  'i:track',
   'i:gardenbed',
   'i:curtain',
   'i:hose',
+  'i:thread',
 ] as const;
+
+/** R297 (4b): the true length range (mm) of each add-sub object. Cloth is
+ * wider than OBJECTS (1–3 m) — a piece of cloth 20 cm long is a real piece
+ * of cloth. A wire fits any length, so the fitting pick below never comes
+ * up empty. */
+const LEN_OBJECT_RANGES: Record<string, readonly [number, number]> = {
+  'i:rope': [2000, 5000],
+  'i:ribbon': [400, 600],
+  'i:cloth': [200, 3000],
+  'i:fence': [5000, 50000],
+  'i:wire': [10, 100000],
+  'i:gardenbed': [1000, 5000],
+  'i:curtain': [1000, 3000],
+  'i:hose': [5000, 30000],
+  'i:thread': [10, 200],
+};
+
+/** R297 (4b): the object fits the length it is drawn at (mm) — no "9 dm
+ * fence", no "1 m running track". Unknown items (road, track) never fit. */
+export const addSubObjectFits = (item: string, mm: number): boolean => {
+  const [lo, hi] = LEN_OBJECT_RANGES[item] ?? [0, -1];
+  return lo <= mm && mm <= hi;
+};
+
+/** R297 (4b): pick an object whose true range contains the length (mm). */
+function pickFittingItem(rng: Rng, mm: number): string {
+  return pick(
+    rng,
+    LEN_OBJECTS.filter((item) => addSubObjectFits(item, mm)),
+  );
+}
 
 /** meas-len-add-sub: word problems that add or subtract lengths. */
 export const measLenAddSub = (rng: Rng, tier: SkillTier, _ladder: number): LengthItem => {
@@ -50,7 +83,6 @@ export const measLenAddSub = (rng: Rng, tier: SkillTier, _ladder: number): Lengt
   // draws after it by one; pinned seeds are regenerated in the same PR).
   if (pickLengthForm(rng, tier, 'meas-len-add-sub') === 'unit-expr')
     return lenUnitExprForm(rng, tier);
-  const item = pick(rng, LEN_OBJECTS);
   const add = rng() < 0.5;
   if (tier === 1) {
     // Same unit, number step: the operation itself is the lesson.
@@ -59,6 +91,8 @@ export const measLenAddSub = (rng: Rng, tier: SkillTier, _ladder: number): Lengt
     const a = randInt(rng, 2, max);
     const b = add ? randInt(rng, 1, max) : randInt(rng, 1, a - 1);
     const answer = add ? a + b : a - b;
+    // R297 (4b): the object fits the length it is drawn at.
+    const item = pickFittingItem(rng, a * MM_PER_UNIT[unit]);
     const story = ref(add ? 'lenAddStory' : 'lenSubStory', {
       item,
       a,
@@ -97,6 +131,8 @@ export const measLenAddSub = (rng: Rng, tier: SkillTier, _ladder: number): Lengt
     const b = randInt(rng, 1, Math.max(1, Math.min(90, bMax)));
     const bMm = b * perB;
     const total = (add ? aMm + bMm : aMm - bMm) / MM_PER_UNIT[to];
+    // R297 (4b): the object fits the length it is drawn at.
+    const item = pickFittingItem(rng, aMm);
     const story = ref(add ? 'lenAddStory' : 'lenSubStory', {
       item,
       a,
@@ -145,6 +181,8 @@ export const measLenAddSub = (rng: Rng, tier: SkillTier, _ladder: number): Lengt
   if (!add && mixedMm(m1) < mixedMm(m2)) [m1, m2] = [m2, m1];
   const to: LengthUnit = smallUnit;
   const total = (mixedMm(m1) + (add ? 1 : -1) * mixedMm(m2)) / MM_PER_UNIT[to];
+  // R297 (4b): the object fits the first length it is drawn at.
+  const item = pickFittingItem(rng, mixedMm(m1));
   const story = ref(add ? 'lenAddMixedStory' : 'lenSubMixedStory', {
     item,
     a: formatMixed(m1.big, m1.bigUnit, m1.small, m1.smallUnit),

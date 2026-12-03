@@ -19,10 +19,10 @@ export const LENGTH_VI = {
   lenMixed: '{a} {ua} {b} {ub}',
   lenMixedToSingle: 'Đổi: {a} {ua} {b} {ub} = ? {to}',
   lenMixedFromSingle: 'Đổi: {n} {from} = ? {to} ? {to2}',
-  lenAddStory: '{item} dài {a} {ua}. Nối thêm {b} {ub}.',
-  lenSubStory: '{item} dài {a} {ua}. Cắt đi {b} {ub}.',
-  lenAddMixedStory: '{item} dài {a}. Nối thêm {b}.',
-  lenSubMixedStory: '{item} dài {a}. Cắt đi {b}.',
+  lenAddStory: 'Một {item} dài {a} {ua}. Nối thêm {b} {ub}.',
+  lenSubStory: 'Một {item} dài {a} {ua}. Cắt đi {b} {ub}.',
+  lenAddMixedStory: 'Một {item} dài {a}. Nối thêm {b}.',
+  lenSubMixedStory: 'Một {item} dài {a}. Cắt đi {b}.',
   lenPickMixed: 'Dạng hỗn hợp đúng là:',
   lenAskTotal: 'Dài tất cả bao nhiêu {to}?',
   lenAskLeft: 'Còn lại bao nhiêu {to}?',
@@ -79,6 +79,7 @@ export const LENGTH_VI = {
   item_gardenbed: 'luống vườn',
   item_curtain: 'tấm rèm',
   item_hose: 'vòi nước',
+  item_thread: 'sợi chỉ',
 };
 
 export const LENGTH_EN: Record<keyof typeof LENGTH_VI, string> = {
@@ -155,4 +156,5 @@ export const LENGTH_EN: Record<keyof typeof LENGTH_VI, string> = {
   item_gardenbed: 'garden bed',
   item_curtain: 'curtain',
   item_hose: 'hose',
+  item_thread: 'thread',
 };
