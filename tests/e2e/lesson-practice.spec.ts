@@ -431,7 +431,7 @@ test('run B2: replays cover all 13 skills, stars show once covered, coins in sto
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 });
 
-test('run B7: two runs cover all 12 skills, stars show after the second, coins in store, picker stars update', async ({
+test('run B7: three runs cover all 14 skills, stars show after the third, coins in store, picker stars update', async ({
   page,
 }, info) => {
   const touch = isTouch(info);
@@ -442,30 +442,32 @@ test('run B7: two runs cover all 12 skills, stars show after the second, coins i
     'Bài 7 · Ôn tập hình học và đo lường · Câu 1/6',
   );
   const played: (string | undefined)[] = [];
-  // B7 has twelve skills since boost 1B (four legacy + eight length-ladder),
-  // so one 6-item run cannot earn the first star: it needs every skill
-  // attempted. Run 1 plays six; run 2 plays the other six (longest unseen
-  // first), then the star lands.
-  expect(await playLessonRun(page, touch, (id) => played.push(id))).toBe(6);
+  // B7 has fourteen skills since Math P10 (four legacy + eight length-ladder
+  // + polyline + collinear points), so the first star needs every skill
+  // attempted: runs 1 and 2 play twelve (longest unseen first), run 3 plays
+  // the last two plus four replays, then the star lands.
   const content = page.locator('#dialog-content');
-  await expect(content).toContainText('Xong bài 7!');
-  await expect(content).toContainText('☆☆☆ → ☆☆☆');
-  await expect(content).toContainText('+30 xu');
   const replay = page.locator('#lesson-replay');
-  if (touch) await replay.tap();
-  else await replay.click();
-  await expect(page.locator('#dialog-content')).toContainText(
-    'Bài 7 · Ôn tập hình học và đo lường · Câu 1/6',
-  );
-  expect(await playLessonRun(page, touch, (id) => played.push(id))).toBe(6);
-  await expect(content).toContainText('Xong bài 7!');
-  await expect(content).toContainText('☆☆☆ → ★☆☆');
-  await expect(content).toContainText('+30 xu');
-  await expect(coins(page)).toHaveText('60');
+  for (const [run, stars] of [
+    [1, '☆☆☆ → ☆☆☆'],
+    [2, '☆☆☆ → ☆☆☆'],
+    [3, '☆☆☆ → ★☆☆'],
+  ] as const) {
+    if (run > 1) {
+      if (touch) await replay.tap();
+      else await replay.click();
+      await expect(content).toContainText('Bài 7 · Ôn tập hình học và đo lường · Câu 1/6');
+    }
+    expect(await playLessonRun(page, touch, (id) => played.push(id))).toBe(6);
+    await expect(content).toContainText('Xong bài 7!');
+    await expect(content).toContainText(stars);
+    await expect(content).toContainText('+30 xu');
+  }
+  await expect(coins(page)).toHaveText('90');
   const snap = await page.evaluate(() => window.__game?.snapshot());
   for (const key of skillsOfLesson(7))
     expect(snap?.factStats[key]?.attempts ?? 0, key).toBeGreaterThanOrEqual(1);
-  expect(new Set(played).size, 'both runs together play all 12 skills').toBe(12);
+  expect(new Set(played).size, 'three runs together play all 14 skills').toBe(14);
   // Back to the picker: B7 now shows 1 star.
   const back = page.locator('#lesson-back');
   if (touch) await back.tap();
@@ -474,6 +476,49 @@ test('run B7: two runs cover all 12 skills, stars show after the second, coins i
   await expect(
     page.locator('button.lesson-row[data-lesson="7"] .lesson-row__stars'),
   ).toHaveAttribute('data-stars', '1');
+  await waitDialogSettled(page);
+  await page.locator('#close-dialog').click();
+  await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
+});
+
+test('run B28: the polyline item draws its path and is solved by tap (Math P10)', async ({
+  page,
+}, info) => {
+  const touch = isTouch(info);
+  await pinProfileUuid(page);
+  await boot(page);
+  await unpinProfileUuid(page);
+  await openPicker(page, touch);
+  await openTopic(page, 4, touch);
+  await pickLesson(page, 28, touch);
+  await expect(page.locator('#dialog-content')).toContainText('Bài 28 ·');
+  // B28 has five skills (four two-step word problems + the polyline), so a
+  // 6-item run always plays the polyline; a fresh child meets its T1 form:
+  // side lengths in the text, the path drawn without lengths.
+  let sawPolyline = 0;
+  for (;;) {
+    const state = await page.evaluate(() => window.__lesson?.state() ?? null);
+    if (!state) throw new Error('lesson hook missing');
+    if (state.index >= state.total) break;
+    if (state.skillId === 'geo-polyline-length') {
+      sawPolyline += 1;
+      const scene = page.locator('#dialog-content .daily-scene svg.dialog-scene');
+      await expect(scene).toHaveAttribute('data-paths', '1');
+      await expect(page.locator('#dialog-content')).toContainText('Đường gấp khúc');
+      const sides = await scene.locator('line.ds-line').count();
+      expect(sides).toBeGreaterThanOrEqual(2);
+      await expect(scene.locator('circle.ds-point')).toHaveCount(sides + 1);
+      const box = await scene.boundingBox();
+      const vw = page.viewportSize()?.width ?? 0;
+      expect(box && box.x >= 0 && box.x + box.width <= vw, 'scene fits the screen').toBe(true);
+    }
+    await solveSkillItem(page, touch);
+    const next = page.locator('#dialog-content .daily-next');
+    if (touch) await next.tap();
+    else await next.click();
+  }
+  expect(sawPolyline).toBeGreaterThanOrEqual(1);
+  await expect(page.locator('#dialog-content')).toContainText('Xong bài 28!');
   await waitDialogSettled(page);
   await page.locator('#close-dialog').click();
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
