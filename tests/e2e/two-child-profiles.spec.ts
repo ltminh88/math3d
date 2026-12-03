@@ -1,0 +1,100 @@
+// Two child profiles (two-child-profiles plan, phase 1): "Ai đang chơi?" opens every time, each
+// child earns into their own wallet, and switching back shows the other child's coins intact.
+// Every step is a tap on touch projects (the children play on an iPad).
+import { type Locator, type Page, type TestInfo, test } from '@playwright/test';
+import {
+  expect,
+  pickProfile,
+  SLOW_TEST_MS,
+  waitDialogSettled,
+  waitForStoreBoot,
+} from './legacy-live-save-fixtures';
+import { readTableQuestion } from './table-question-parser';
+
+test.use({ locale: 'vi-VN' });
+test.describe.configure({ timeout: SLOW_TEST_MS });
+
+const MINH = 'Minh Vũ';
+const LINH = 'Linh My';
+
+function presser(info: TestInfo): (target: Locator) => Promise<void> {
+  return info.project.use.hasTouch === true ? (t) => t.tap() : (t) => t.click();
+}
+
+/** Plays from the menu: answers `answers` practice questions right (+5 coins each), closes. */
+async function earnPracticeCoins(
+  page: Page,
+  press: (target: Locator) => Promise<void>,
+  answers: number,
+): Promise<void> {
+  await press(page.locator('#play'));
+  await expect(page.locator('body')).toHaveClass(/playing/);
+  await press(page.locator('#learn'));
+  await press(page.locator('#practice-all'));
+  for (let i = 0; i < answers; i++) {
+    const { answer } = await readTableQuestion(page.locator('#dialog-content'));
+    await press(page.locator(`.answer[data-value="${answer}"]`));
+    await expect(page.locator('#feedback')).toHaveClass(/success/);
+    if (i < answers - 1) await press(page.locator('#next-question'));
+  }
+  await waitDialogSettled(page);
+  await press(page.locator('#close-dialog'));
+  await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
+}
+
+async function switchPlayerFromSettings(
+  page: Page,
+  press: (target: Locator) => Promise<void>,
+): Promise<void> {
+  await press(page.locator('#settings'));
+  await waitDialogSettled(page);
+  await press(page.locator('#switch-player'));
+  await expect(page.locator('#profile-picker')).toBeVisible();
+}
+
+test('each child keeps their own coins; switching back shows them intact', async ({
+  page,
+}, info) => {
+  const press = presser(info);
+  await page.goto('/');
+  await waitForStoreBoot(page, { keepPicker: true });
+
+  const picker = page.locator('#profile-picker');
+  await expect(picker.getByRole('heading')).toHaveText('Ai đang chơi?');
+  await expect(picker.locator('.profile-card .profile-name')).toHaveText([MINH, LINH]);
+  await expect(picker.locator('.profile-card .profile-grade')).toHaveText(['Lớp 3', 'Lớp 1']);
+  // First launch: the older child holds the device's progress and is highlighted.
+  await expect(picker.locator('.profile-card.selected')).toContainText(MINH);
+  const cardBox = await picker.locator('.profile-card').first().boundingBox();
+  expect(cardBox?.height ?? 0).toBeGreaterThanOrEqual(44);
+
+  await pickProfile(page, MINH);
+  await earnPracticeCoins(page, press, 1);
+  await expect(page.locator('#coins')).toHaveText('5');
+
+  await switchPlayerFromSettings(page, press);
+  await expect(picker.locator('.profile-card.selected')).toContainText(MINH);
+  await pickProfile(page, LINH);
+  await expect(page.locator('#coins')).toHaveText('0');
+  await expect(page.locator('#play')).toHaveText(/Bắt đầu phiêu lưu/);
+  await expect(page.locator('#avatar-face')).toHaveText('👧');
+
+  await earnPracticeCoins(page, press, 2);
+  await expect(page.locator('#coins')).toHaveText('10');
+
+  await switchPlayerFromSettings(page, press);
+  await pickProfile(page, MINH);
+  await expect(page.locator('#coins')).toHaveText('5');
+  await expect(page.locator('#play')).toHaveText(/Tiếp tục phiêu lưu/);
+  await expect(page.locator('#avatar-face')).toHaveText('👦');
+
+  // A new visit asks again, highlights the last child, and both wallets survived the reload.
+  await page.reload();
+  await waitForStoreBoot(page, { keepPicker: true });
+  await expect(picker.locator('.profile-card.selected')).toContainText(MINH);
+  await pickProfile(page, LINH);
+  await expect(page.locator('#coins')).toHaveText('10');
+  await switchPlayerFromSettings(page, press);
+  await pickProfile(page, MINH);
+  await expect(page.locator('#coins')).toHaveText('5');
+});

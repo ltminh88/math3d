@@ -27,7 +27,8 @@ One engine only: the recovered world. Folders under `src/`:
 - `shop/` cosmetics (catalog, purchase flow, village stall, shop panel, equipped items on VLM): visual only, never imported by `learning/`, `quiz/` or `levels/`. Coins are spent through the store; the panel opens through `ui/dialog.ts`, so it stays closed while a level runs.
 - Interactables (VLM, level gates, the phase 19 shop stall) register with `world.registerInteractable`; the interact button and E key use the nearest one in reach.
 - Planned: `sync/**` Supabase.
-- Save codes: export writes the newest version (`M3D4`); never change a shipped version's format — add a new `M3D<n>` and keep decoding the old ones (see `docs/recovery-notes.md`).
+- Save codes: export writes the newest version (`M3D8`, which adds the exporting child as `p: [learner, nickname]`); never change a shipped version's format — add a new `M3D<n>` and keep decoding the old ones (see `docs/recovery-notes.md`). An import always lands in the child playing now.
+- Two child profiles (`src/store/profile-roster.ts`): the roster (`META_PROFILE_ROSTER`) holds the ids of the grade-3 and grade-1 child; `Profile.learner` says which (read through `learnerOf`, absent = `'grade3'`). Every store open runs the roster check in one transaction: a device from before the roster keeps all its progress as the grade-3 child, the grade-1 child starts empty, and a second run writes nothing. Switching (`switchProfile`) only changes `META_ACTIVE_PROFILE`; a reset or import gives the active child a new profile id in its roster slot and keeps its name, learner and character. "Ai đang chơi?" (`src/ui/profile-picker.ts`) opens before `<html data-boot>` reads `ready`. Names stay on the device: never in a sync payload, WebMCP result, log or parity image.
 - Every drag interaction has a tap-select and a keyboard alternative (WCAG 2.5.7).
 
 ## Stages, daily practice, stickers

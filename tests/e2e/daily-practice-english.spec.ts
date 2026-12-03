@@ -8,7 +8,12 @@ import type { TraceGlyph } from '../../src/english/content/trace-glyphs-lower';
 import { TRACE_GLYPHS_LOWER } from '../../src/english/content/trace-glyphs-lower';
 import { TRACE_GLYPHS_UPPER } from '../../src/english/content/trace-glyphs-upper';
 import { sampleTraceStroke } from '../../src/english/engine/trace-stroke-geometry';
-import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
+import {
+  expect,
+  SLOW_TEST_MS,
+  waitDialogSettled,
+  waitForStoreBoot,
+} from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
@@ -31,7 +36,7 @@ async function tapOrClick(locator: ReturnType<Page['locator']>, tap: boolean): P
 async function boot(page: Page, islandUnlocked: boolean): Promise<void> {
   await page.goto('/');
   // The world build + store open can take over 30 s under parallel load on this VM.
-  await expect(page.locator('html')).toHaveAttribute('data-boot', 'ready', { timeout: 120_000 });
+  await waitForStoreBoot(page, { timeout: 120_000 });
   await page.waitForFunction(() => '__game' in window);
   await page.locator('#play').click();
   await expect(page.locator('body')).toHaveClass(/playing/);
@@ -162,7 +167,7 @@ test('leaving during the last dot demo records nothing (R246 (4))', async ({ pag
   page.on('pageerror', (e) => errors.push(String(e)));
   // Only one skill is learned, so the day plans exactly one item — the trace pad.
   await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-boot', 'ready', { timeout: 120_000 });
+  await waitForStoreBoot(page, { timeout: 120_000 });
   await page.waitForFunction(() => '__game' in window);
   await page.locator('#play').click();
   await expect(page.locator('body')).toHaveClass(/playing/);
@@ -238,7 +243,7 @@ test('leaving during the last dot demo records nothing (R246 (4))', async ({ pag
 
 async function openDailyTrace(page: Page, tap: boolean): Promise<void> {
   await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-boot', 'ready', { timeout: 120_000 });
+  await waitForStoreBoot(page, { timeout: 120_000 });
   await page.waitForFunction(() => '__game' in window);
   await page.locator('#play').click();
   await expect(page.locator('body')).toHaveClass(/playing/);

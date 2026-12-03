@@ -63,6 +63,12 @@ export async function runScenario(browser, project, scenario, outDir, written, f
     await page.addInitScript({ path: hooksPath });
     await page.goto(`${PARITY_LIVE_ORIGIN}/`, { waitUntil: 'load' });
     await waitForGameReady(page, `${project.name} ${scenario.id}`);
+    // Local builds open "Ai đang chơi?" before boot reads ready (live/oracle builds have none):
+    // keep the last child, as a returning child would. The same child stays active, so this is
+    // a synchronous DOM close — no frame advances, frame counts stay the scenario's.
+    await page.evaluate(() => {
+      document.querySelector('#profile-picker:not([hidden]) .profile-card.selected')?.click();
+    });
     await page.evaluate(waitForUsedFontFaces);
     const lowPower = await page.evaluate(
       () => matchMedia('(max-width: 900px), (pointer: coarse)').matches,

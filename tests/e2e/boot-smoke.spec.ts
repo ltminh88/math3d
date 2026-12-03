@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { waitForStoreBoot } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
 
@@ -23,6 +24,7 @@ test('boots the recovered game: title, html lang, manifest, welcome menu, 3D wor
 
 test('starting the adventure shows the HUD', async ({ page }) => {
   await page.goto('/');
+  await waitForStoreBoot(page);
   await page.locator('#play').click();
   await expect(page.locator('body')).toHaveClass(/playing/);
   await expect(page.locator('#hud')).toBeVisible();
@@ -50,6 +52,7 @@ test('the store opens and saves without crypto.randomUUID (plain-http LAN)', asy
     Object.defineProperty(Crypto.prototype, 'randomUUID', { value: undefined });
   });
   await page.goto('/');
+  await waitForStoreBoot(page);
   await page.locator('#play').click();
   await expect(page.locator('body')).toHaveClass(/playing/);
   await expect(page.locator('#hud')).toBeVisible();

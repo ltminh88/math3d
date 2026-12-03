@@ -6,7 +6,7 @@
 // answers first-try without hints, so clean attempts promote the Leitner box.
 import type { Locator, Page, TestInfo } from '@playwright/test';
 import { skillsOfLesson } from '../../src/learning/kntt-lesson-index';
-import { expect, waitDialogSettled } from './legacy-live-save-fixtures';
+import { expect, waitDialogSettled, waitForStoreBoot } from './legacy-live-save-fixtures';
 import { readTableQuestionAnswer } from './table-question-parser';
 
 export type MatchStep = { left: string[]; right: string[]; pairs: number[] };
@@ -24,7 +24,7 @@ export const isTouch = (info: TestInfo) => info.project.use.hasTouch === true;
 
 export async function boot(page: Page): Promise<void> {
   await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-boot', 'ready', { timeout: 120_000 });
+  await waitForStoreBoot(page, { timeout: 120_000 });
   await page.waitForFunction(() => '__game' in window);
   await page.locator('#play').click();
   await expect(page.locator('body')).toHaveClass(/playing/);
