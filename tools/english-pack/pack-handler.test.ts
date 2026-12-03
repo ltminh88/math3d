@@ -4,7 +4,11 @@ import { ENGLISH_PACK_CACHE_CONTROL, isEnglishPack } from '../../src/english/eng
 import { createPackHandler, type PackSet } from './pack-handler';
 
 const FAKE_SECRET = 'test-only-fake-phrase';
-const BOOK_STAGES = { cec: ENGLISH_BOOKS.cec.stages, look: ENGLISH_BOOKS.look.stages };
+const BOOK_STAGES = {
+  cec: ENGLISH_BOOKS.cec.stages,
+  look: ENGLISH_BOOKS.look.stages,
+  'look-wb': ENGLISH_BOOKS['look-wb'].stages,
+};
 
 const item = (word: string) => ({
   kind: 'order-words',
@@ -141,6 +145,26 @@ describe('pack handler', () => {
     const res = await handle(...post(body));
     expect(res.status).toBe(200);
     expect(JSON.parse(res.body).pack.images).toEqual({});
+  });
+
+  it('serves the LOOK workbook pack within its own 21 stages', async () => {
+    const images = { p1: 'data:image/webp;base64,AAAA' };
+    const { handle } = setup(FAKE_SECRET, {
+      'look-wb': { version: 1, book: 'look-wb', stages: { '21': { items: [], images } } },
+    });
+    const ask = (stage: number) =>
+      handle(...post({ passphrase: FAKE_SECRET, part: 'images', book: 'look-wb', stage }));
+    const res = await ask(21);
+    expect(res.status).toBe(200);
+    expect(JSON.parse(res.body).pack).toEqual({
+      version: 1,
+      book: 'look-wb',
+      stage: 21,
+      items: [],
+      images,
+    });
+    expect(isEnglishPack(JSON.parse(res.body).pack)).toBe(true);
+    expect((await ask(22)).status).toBe(400);
   });
 
   it('answers 503 when the env var is missing or empty', async () => {

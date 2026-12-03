@@ -3,9 +3,7 @@
 // this file only pins the shapes both sides agree on, so 1B/2A/3B can build
 // against them now. No passphrase or secret lives here — only the env var name.
 import { ENGLISH_BOOKS } from './english-books';
-import { ENGLISH_SKILL_IDS } from './english-skill-entries';
 import type { EnglishBookId, EnglishItem, EnglishPack } from './english-types';
-import { LOOK_SKILL_IDS } from './look-skill-ids';
 
 /** The pack endpoint (Vercel function, Phase 4). */
 export const ENGLISH_PACK_ENDPOINT = '/api/english-pack';
@@ -137,9 +135,10 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
 export function isEnglishPack(value: unknown): value is EnglishPack {
   if (!isRecord(value)) return false;
   if (value.version !== 1) return false;
-  const book: EnglishBookId = value.book === undefined ? 'cec' : (value.book as EnglishBookId);
-  if (book !== 'cec' && book !== 'look') return false;
-  const skillIds: readonly string[] = book === 'look' ? LOOK_SKILL_IDS : ENGLISH_SKILL_IDS;
+  const raw = value.book === undefined ? 'cec' : value.book;
+  if (typeof raw !== 'string' || !Object.hasOwn(ENGLISH_BOOKS, raw)) return false;
+  const book = raw as EnglishBookId;
+  const skillIds: readonly string[] = ENGLISH_BOOKS[book].skillIds;
   if (!Array.isArray(value.items) || !value.items.every((i) => isEnglishItem(i, skillIds)))
     return false;
   if (value.stage !== undefined) {

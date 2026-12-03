@@ -1,9 +1,8 @@
 // English run (Phase 1B + 3B + 2A, split in two-modes Phase 1): the run
 // the island level shell (1A) calls. Rounds per stage, from the book: the
-// planner picks the weakest skill, the round builds the item (or a stored
-// pack item joins), a tap-only widget renders it, the miss budget reveals
-// after 3 misses, hints narrow the choices, and every round records under
-// `sk:en-*`.
+// planner picks the weakest skill, the round builds the item (or a stored pack item
+// joins, its `img:` pictures resolved), a tap-only widget renders it, the miss budget
+// reveals after 3 misses, hints narrow the choices, every round records under `sk:en-*`.
 // 2A: each stage drills its own unit (a scripted unit plays its script).
 // R64: the run resolves after the last round; the shell owns the ending. 3B:
 // "🔊 Nghe" speaks the item, "Phụ huynh" unlocks the book pack, `signal`
@@ -24,6 +23,7 @@ import type {
 } from '../../english/english-types';
 import { fetchEnglishPack } from '../../english/pack/pack-client';
 import { openPackStore } from '../../english/pack/pack-storage';
+import { resolvePackImages } from '../../english/pack/resolve-pack-images';
 import type { LevelLearning } from '../../levels/shared/level-types';
 import { appSettings } from '../../store/app-settings';
 import { playEnglishRound } from './english-run-round';
@@ -214,7 +214,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
           return { ok: true, pack: result.pack };
         },
         onUnlocked: (pack: EnglishPack) => {
-          packItems = [...packItems, ...pack.items];
+          packItems = [...packItems, ...resolvePackImages(pack)];
           shell.root.dataset.packLoaded = 'true';
           shell.say(tei('packLoaded'));
         },
@@ -226,7 +226,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   void packStorePromise.then(async (store) => {
     const stored = await store.load();
     if (stored) {
-      packItems = [...stored.pack.items];
+      packItems = resolvePackImages(stored.pack);
       shell.root.dataset.packLoaded = 'true';
     }
   });
