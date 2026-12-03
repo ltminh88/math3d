@@ -7,7 +7,9 @@
 // and the toast, so the settings dialog can still open over it.
 import '../styles/profile-picker.css';
 import { learnerOf, type Profile } from '../store/save-schema';
+import { activeLearner } from './active-learner';
 import { byId } from './icons';
+import { landAfterPick } from './learner-landing';
 import { tp } from './profile-picker-strings';
 import { connectedStore, switchPlayer } from './progress-sync';
 import { renderProgress } from './render-progress';
@@ -60,6 +62,7 @@ export function closeProfilePicker(): void {
 async function choose(profileId: string, activeId: string): Promise<void> {
   if (choosing) return;
   choosing = true;
+  const before = activeLearner();
   try {
     if (profileId !== activeId) {
       if (!(await switchPlayer(profileId))) {
@@ -70,6 +73,7 @@ async function choose(profileId: string, activeId: string): Promise<void> {
       renderProgress();
     }
     closeProfilePicker();
+    landAfterPick(before);
   } finally {
     choosing = false;
   }

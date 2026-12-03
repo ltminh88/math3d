@@ -8,9 +8,11 @@ import { setLevelExitTarget } from '../../levels/shared/level-exit-target';
 import { enterLevelFromMap, isLevelRunning } from '../../levels/shared/level-gates';
 import { appSettings } from '../../store/app-settings';
 import { byId } from '../icons';
+import { mathAllowed } from '../learner-landing';
 import { returnToMenu } from '../menu-language-start';
 import { connectedStore } from '../progress-sync';
 import './english-home.css';
+import { renderEnglishHomeLearnerTools } from './english-home-learner-tools';
 import { renderEnglishHomeBlock } from './english-home-stage-block';
 import { englishHomeBlocks } from './english-home-stage-cards';
 import { th } from './english-home-strings';
@@ -28,7 +30,13 @@ function islandStageStars(): readonly number[] {
 function renderHome(section: HTMLElement): void {
   (section.querySelector('.english-home-title') as HTMLElement).textContent = th('title');
   (section.querySelector('.english-home-sub') as HTMLElement).textContent = th('subtitle');
-  (section.querySelector('.english-home-menu') as HTMLElement).textContent = th('backToMenu');
+  const menu = section.querySelector('.english-home-menu') as HTMLElement;
+  menu.textContent = th('backToMenu');
+  menu.hidden = !mathAllowed();
+  renderEnglishHomeLearnerTools(
+    section.querySelector('.english-home-learner') as HTMLElement,
+    mathAllowed(),
+  );
   const list = section.querySelector('.english-home-cards') as HTMLElement;
   list.replaceChildren(
     ...englishHomeBlocks(islandStageStars()).map((block, index) =>
@@ -62,6 +70,7 @@ function ensureHome(): HTMLElement {
   section.innerHTML =
     '<h1 id="english-home-title" class="english-home-title"></h1>' +
     '<p class="english-home-sub"></p>' +
+    '<div class="english-home-learner" hidden></div>' +
     '<div class="english-home-cards" role="group" aria-label=""></div>' +
     '<button type="button" id="english-home-menu" class="text-button english-home-menu"></button>';
   (section.querySelector('.english-home-cards') as HTMLElement).setAttribute(
@@ -86,7 +95,7 @@ async function enterStage(stage: number): Promise<void> {
 }
 
 /** Back to the welcome menu: exits English mode, so later runs return to the world. */
-function leaveEnglishMode(): void {
+export function leaveEnglishMode(): void {
   setLevelExitTarget('world');
   unsubscribe?.();
   unsubscribe = undefined;
@@ -120,7 +129,7 @@ export function showEnglishHome(): void {
 
 /** Opens English mode from the welcome: remembers the choice, never activates the world. */
 export function startEnglishHome(): void {
-  appSettings.update({ playMode: 'english' });
+  if (mathAllowed()) appSettings.update({ playMode: 'english' });
   setLevelExitTarget('english-home', showEnglishHome);
   showEnglishHome();
 }
