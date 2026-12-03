@@ -3,7 +3,11 @@ import { mulberry32 } from '../learning/seeded-rng';
 import { skillsOfFamily } from '../learning/skill-catalog';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { GeoItem } from './geo-scene-types';
-import { GEOMETRY_SKILLS, geometryItemForSkill } from './geometry-item-for-skill';
+import {
+  GEOMETRY_SKILLS,
+  geometryItemForSkill,
+  POINT_PATH_SKILLS,
+} from './geometry-item-for-skill';
 import {
   classify,
   correctLabels,
@@ -157,7 +161,9 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
 
 describe('geometry generators', () => {
   it('cover every geo-* skill of the catalog', () => {
-    expect([...GEOMETRY_SKILLS].sort()).toEqual(skillsOfFamily('geometry').sort());
+    expect([...GEOMETRY_SKILLS, ...POINT_PATH_SKILLS].sort()).toEqual(
+      skillsOfFamily('geometry').sort(),
+    );
   });
 
   for (const skillId of GEOMETRY_SKILLS)

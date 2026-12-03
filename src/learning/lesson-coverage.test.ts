@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { ARITHMETIC_SKILLS } from '../arithmetic/arithmetic-item-for-skill';
 import { DATA_SKILLS } from '../data/data-item-for-skill';
 import { FRACTION_SKILLS } from '../fractions/fraction-item-for-skill';
-import { GEOMETRY_SKILLS } from '../geometry/geometry-item-for-skill';
+import { GEOMETRY_SKILLS, POINT_PATH_SKILLS } from '../geometry/geometry-item-for-skill';
 import { LENGTH_SKILLS } from '../measurement/length-item-for-skill';
 import { MEASUREMENT_SKILLS } from '../measurement/measurement-item-for-skill';
 import { MONEY_SKILLS } from '../money/money-item-for-skill';
@@ -29,7 +29,7 @@ const GENERATORS_BY_FAMILY: Readonly<Record<SkillFamily, readonly string[]>> = {
   pattern: byFamily('pattern', REASONING_SKILLS),
   expression: byFamily('expression', REASONING_SKILLS),
   logic: byFamily('logic', REASONING_SKILLS),
-  geometry: GEOMETRY_SKILLS,
+  geometry: [...GEOMETRY_SKILLS, ...POINT_PATH_SKILLS],
   // Boost, Phase 1B: the length-ladder ids generate too (own dispatcher).
   measurement: [...MEASUREMENT_SKILLS, ...LENGTH_SKILLS],
   number: NUMBER_SKILLS,

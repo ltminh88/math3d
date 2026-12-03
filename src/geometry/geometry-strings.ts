@@ -2,6 +2,7 @@
 // measurement shares (numbers with units, unit names, letters). Generators only name keys.
 import { defineStrings } from '../i18n/i18n';
 import type { PromptRef } from '../reasoning/reasoning-types';
+import { POINT_PATH_EN, POINT_PATH_VI } from './geometry-point-path-strings';
 
 const vi = {
   midFind: 'Đoạn thẳng AB dài {len} cm. M là trung điểm của đoạn thẳng AB.',
@@ -86,6 +87,7 @@ const vi = {
   u_ml: 'ml',
   u_l: 'l',
   u_degC: '°C',
+  ...POINT_PATH_VI,
 };
 
 const en: Record<keyof typeof vi, string> = {
@@ -150,6 +152,7 @@ const en: Record<keyof typeof vi, string> = {
   item_edge: 'edge',
   item_vertex: 'vertex',
   pickUnit: 'Pick the right unit for the answer:',
+  ...POINT_PATH_EN,
 };
 
 const gs = defineStrings('geometry', { vi, en });

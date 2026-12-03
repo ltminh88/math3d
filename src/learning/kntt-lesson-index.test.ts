@@ -103,13 +103,14 @@ describe('skillsOfLesson', () => {
     expect(keys).toContain('mul:2x3');
   });
 
-  it('B7 yields its twelve review skills (phase 21 + boost 1B, catalog order)', () => {
+  it('B7 yields its fourteen review skills (phase 21 + boost 1B + Math P10, catalog order)', () => {
     // B7 is a grade-2 review, so it uses only what a child learned before B7:
     // shape classify/count, solid identify, ruler read — all tier-1 easy.
     // geo-right-angle (B18) and meas-temperature (B33) are new grade-3
     // content (TASK #2). pattern-skip-count stays tables-only (phase-12
     // legacy fix). Boost 1B adds the eight length-ladder skills (m/dm/cm/mm,
-    // D1: whole numbers <= 1000, m<->mm from ladder L2).
+    // D1: whole numbers <= 1000, m<->mm from ladder L2). Math P10 adds the
+    // polyline length and three-collinear-points skills (grade-2 review).
     expect(skillsOfLesson(7)).toEqual([
       'sk:geo-shape-classify',
       'sk:geo-shape-count',
@@ -123,7 +124,17 @@ describe('skillsOfLesson', () => {
       'sk:meas-len-choose-unit',
       'sk:meas-len-mixed',
       'sk:meas-len-add-sub',
+      'sk:geo-polyline-length',
+      'sk:geo-collinear',
     ]);
+  });
+
+  it('Math P10: polyline in B7/B8/B43/B58 (not B28), collinear in B7/B8/B16/B22/B79', () => {
+    for (const n of [7, 8, 43, 58])
+      expect(skillsOfLesson(n), `B${n}`).toContain('sk:geo-polyline-length');
+    expect(skillsOfLesson(28)).not.toContain('sk:geo-polyline-length');
+    for (const n of [7, 8, 16, 22, 79])
+      expect(skillsOfLesson(n), `B${n}`).toContain('sk:geo-collinear');
   });
 
   it('no catalog skill is orphaned: every skill appears in at least one practicable lesson', () => {

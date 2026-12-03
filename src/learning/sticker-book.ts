@@ -103,6 +103,8 @@ export const TOPIC_SKILLS: Readonly<Record<Exclude<StickerTopic, 'tables'>, read
     'geo-shape-count',
     'geo-solid-identify',
     'geo-solid-parts',
+    'geo-polyline-length',
+    'geo-collinear',
   ],
   measurement: [
     'meas-ruler-read',

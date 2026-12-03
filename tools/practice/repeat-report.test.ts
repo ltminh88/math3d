@@ -310,6 +310,17 @@ describe('repeat meter guard', () => {
     expect(countSkill('meas-len-convert-far', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(42);
     expect(countSkill('meas-ruler-read', 1, POOL_OPTS).distinct).toBeGreaterThanOrEqual(60);
   });
+
+  it('Math P10: polyline and collinear-point pools clear their bars', () => {
+    // Measured 2026-12-03 (2000 draws): polyline 1908 / 1811 / 1935, collinear
+    // 2000 at every tier. The bars keep a margin under those numbers.
+    for (const tier of [1, 2, 3] as const) {
+      expect(countSkill('geo-polyline-length', tier, POOL_OPTS).distinct).toBeGreaterThanOrEqual(
+        1500,
+      );
+      expect(countSkill('geo-collinear', tier, POOL_OPTS).distinct).toBeGreaterThanOrEqual(1500);
+    }
+  }, 60_000);
   it('phase 03: fresh draw — 0 in-run repeats for every lesson (10 replays)', () => {
     // The T1 target: a run never repeats an item inside itself. Before the
     // Phase 3 dedupe fix in drawFreshItem this was 35 (pool-exhaustion
@@ -363,8 +374,9 @@ describe('repeat meter guard', () => {
     expect(pct(8, true)).toBe(0);
     expect(pct(41, true)).toBe(0);
     // B16/B52/B68 have no table facts, so forms cannot move them: same as
-    // the tie-break numbers.
-    expect(pct(16, true)).toBeCloseTo(0.3, 3);
+    // the tie-break numbers. Math P10: geo-collinear joins B16, its pool is
+    // 2000/2000 distinct, so B16 drops from 0.300 to 0.117 (measured 2026-12-03).
+    expect(pct(16, true)).toBeCloseTo(0.117, 3);
     expect(pct(52, true)).toBeCloseTo(0.2, 3);
     expect(pct(68, true)).toBeCloseTo(0.05, 3);
   });

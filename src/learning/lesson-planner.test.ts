@@ -114,12 +114,13 @@ describe('planLessonRun', () => {
     expect(run.some((k) => k.startsWith('sk:'))).toBe(true);
   });
 
-  it('landed lessons plan their skills; B7 reviews twelve skills (phase 21 + boost 1B)', () => {
+  it('landed lessons plan their skills; B7 reviews fourteen skills (phase 21 + boost 1B + Math P10)', () => {
     // B7 plans its twelve review skills now that phase 21 tagged them (geometry
     // shape classify/count + solid identify, measurement ruler read — all
     // tier-1 easy, all learned before B7; TASK #2 dropped geo-right-angle and
     // meas-temperature, new grade-3 content) and boost 1B added the eight
-    // length-ladder skills: six items, one per skill first, no repeats yet.
+    // length-ladder skills, Math P10 the polyline and collinear-point skills:
+    // six items, one per skill first, no repeats yet.
     const b7 = planLessonRun(7, {}, mulberry32(4));
     expect(b7).toHaveLength(6);
     expect(new Set(b7).size).toBe(6);
@@ -129,6 +130,8 @@ describe('planLessonRun', () => {
         'sk:geo-shape-count',
         'sk:geo-solid-identify',
         'sk:meas-ruler-read',
+        'sk:geo-polyline-length',
+        'sk:geo-collinear',
         'sk:meas-len-ladder',
         'sk:meas-len-convert',
         'sk:meas-len-convert-far',
@@ -250,7 +253,7 @@ describe('planLessonRun', () => {
     // (eight skills in its pool). B58's run now mixes mul/div skills in with the
     // add/sub ones; B65/B77 stay add/sub only.
     for (const [n, distinct, pattern] of [
-      [58, 6, /^(sk:add-|sk:sub-|sk:mul-|sk:div-)/],
+      [58, 6, /^(sk:add-|sk:sub-|sk:mul-|sk:div-|sk:geo-polyline-length$)/],
       [65, 6, /^(sk:add-|sk:sub-)/],
       [77, 6, /^(sk:add-|sk:sub-)/],
     ] as const) {
@@ -309,12 +312,11 @@ describe('planLessonRun', () => {
   });
 
   it('two-skill lessons plan 6 items, 3 + 3, no repeated fact key (R8)', () => {
-    // B3, B13, B16, B24, B27, B31, B32, B33, B51 each have two skills now:
+    // B3, B13, B24, B27, B31, B32, B33, B51 each have two skills now:
     // three items of each, round-robin, never a repeated fact.
     const two: Readonly<Record<number, readonly [FactKey, FactKey]>> = {
       3: ['sk:unknown-add-sub', 'sk:unknown-add-sub-wp'],
       13: ['sk:unknown-mul-div', 'sk:unknown-mul-div-wp'],
-      16: ['sk:geo-midpoint', 'sk:geo-midpoint-length'],
       24: ['sk:wp-times-then-add', 'sk:wp-times-then-sub'],
       27: ['sk:wp-divide-then-add', 'sk:wp-divide-then-sub'],
       31: ['sk:meas-gram', 'sk:meas-gram-calc'],
@@ -334,6 +336,16 @@ describe('planLessonRun', () => {
       const facts = run.filter((k) => k.startsWith('mul:') || k.startsWith('div:'));
       expect(new Set(facts).size, `B${n}`).toBe(facts.length);
     }
+  });
+
+  it('B16 plans its three skills twice each (Math P10 adds geo-collinear)', () => {
+    const run = planLessonRun(16, {}, mulberry32(9));
+    expect(run).toHaveLength(6);
+    for (const key of ['sk:geo-midpoint', 'sk:geo-midpoint-length', 'sk:geo-collinear'])
+      expect(
+        run.filter((k) => k === key),
+        key,
+      ).toHaveLength(2);
   });
 
   it('mix run picks the weakest keys first, even from a late source group (B8, R25)', () => {
