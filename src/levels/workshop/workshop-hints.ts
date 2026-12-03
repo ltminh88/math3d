@@ -122,6 +122,12 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
     case 'askWidth':
       return ref('h3Width', { a: story.a as number });
     case 'askPerimRect':
+      // Mixed-units (Phase 5): the scene width is the converted value (10a
+      // cm), which the child has not seen — the story only shows {a} dm. Name
+      // the dm value and leave the converted length as a word, never a number.
+      if (item.story.key === 'rectPerimMixed')
+        return ref('h3RectMixed', { a: story.a as number, b: rect.b });
+      return ref('h3Rect', rect);
     case 'askPerimM':
       return ref('h3Rect', rect);
     case 'askPerimSquare':
@@ -144,6 +150,11 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
       return ref('h3LeftArea');
     case 'askAreaSquare':
     case 'askAreaSquareNum':
+      // From-perimeter (Phase 5): the side is the answer of the previous step,
+      // not a number the child can see — the story only shows the perimeter.
+      // Re-derive it from the perimeter instead of naming it.
+      if (item.story.key === 'squareFromPerim')
+        return ref('h3SquareFromPerim', { p: story.p as number });
       return ref('h3Square2', { s: rect.a });
     case 'askYellowArea':
       return ref('h3Double');

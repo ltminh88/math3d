@@ -114,12 +114,13 @@ describe('planLessonRun', () => {
     expect(run.some((k) => k.startsWith('sk:'))).toBe(true);
   });
 
-  it('landed lessons plan their skills; B7 reviews fourteen skills (phase 21 + boost 1B + Math P10)', () => {
-    // B7 plans its twelve review skills now that phase 21 tagged them (geometry
+  it('landed lessons plan their skills; B7 reviews six skills (phase 21 + boost 1B + Math P10; Phase 5 relink)', () => {
+    // B7 plans its six review skills now that phase 21 tagged them (geometry
     // shape classify/count + solid identify, measurement ruler read — all
     // tier-1 easy, all learned before B7; TASK #2 dropped geo-right-angle and
-    // meas-temperature, new grade-3 content) and boost 1B added the eight
-    // length-ladder skills, Math P10 the polyline and collinear-point skills:
+    // meas-temperature, new grade-3 content), Math P10 added the polyline
+    // and collinear-point skills, and Phase 5 moved the eight length-ladder
+    // skills to B30 (the book teaches no length conversion in B7):
     // six items, one per skill first, no repeats yet.
     const b7 = planLessonRun(7, {}, mulberry32(4));
     expect(b7).toHaveLength(6);
@@ -132,14 +133,6 @@ describe('planLessonRun', () => {
         'sk:meas-ruler-read',
         'sk:geo-polyline-length',
         'sk:geo-collinear',
-        'sk:meas-len-ladder',
-        'sk:meas-len-convert',
-        'sk:meas-len-convert-far',
-        'sk:meas-len-compare',
-        'sk:meas-len-order',
-        'sk:meas-len-choose-unit',
-        'sk:meas-len-mixed',
-        'sk:meas-len-add-sub',
       ]).toContain(key);
     // B14 plans its six fraction skills now that phase 12 landed them.
     const b14 = planLessonRun(14, {}, mulberry32(4));

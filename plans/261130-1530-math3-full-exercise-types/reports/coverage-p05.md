@@ -75,9 +75,24 @@ items in the probe; the probe file was deleted after the check).
 - Fingerprint tests (M5): each new form draws and fingerprints distinctly
   from the legacy forms of its skill (measurement + length sweeps).
 
-## Seed drift
+## What the full vitest run caught (all fixed in this PR)
 
-Adding one form draw per generator call shifts the draws after it. The
-length and measurement sweeps are validity-based (1000 seeds × 3 tiers, no
-pinned items), so no pinned seeds needed updating; the full vitest run is
-green with no seed-related failures.
+Adding one form draw per generator call shifts the draws after it, and the
+relink changes B7's skill list. The full run found three failures — none of
+them seed drift in the pinned-seed sense:
+
+- `lesson-planner.test.ts` pinned B7 at twelve skills — updated to four
+  (the relink, by design).
+- `repeat-report.test.ts` pinned 19 lessons above 2% repeats with forms off
+  — now 18: B44 drops to 0.000 because the four new length forms widen the
+  pool it draws through B35's `mixOf(30)`; and B52's forms + box-advance
+  rate drops 0.2 → 0.033 because the new from-perimeter form widens its
+  area-square pool. The forms + box-advance count stays 3 (B16/B52/B68).
+- `workshop-hints.test.ts` caught a real product bug: the rung-3 hint for the
+  mixed-units perimeter step said "Tính (20 + 2) × 2 nhé." — naming the
+  converted 20 cm, a number the child has not seen (the story shows 2 dm).
+  Fixed with a new `h3RectMixed` hint that names the dm value and leaves the
+  converted length as a word. The same sweep also surfaced the from-perimeter
+  area hint naming the side before the child works it out — fixed with a new
+  `h3SquareFromPerim` hint that re-derives the side from the perimeter
+  (`{p} ÷ 4`).

@@ -383,7 +383,9 @@ describe('repeat meter guard', () => {
     const over2 = [4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 32, 41, 44, 47, 52, 56, 68, 69, 78];
     // R251: B32 drops out (0.000 with forms off) — the convert split form
     // (+3 prompts per direction) grew the ml pool past the repeat bar.
-    expect(over2.filter((n) => pct(n, false) > 0.02)).toHaveLength(19);
+    // Phase 5: B44 drops out too (0.000) — the four new length forms widen
+    // the pool B44 draws through B35's mixOf(30).
+    expect(over2.filter((n) => pct(n, false) > 0.02)).toHaveLength(18);
     // With forms + box advance, only the three non-table lessons stay above 2%.
     expect(over2.filter((n) => pct(n, true) > 0.02)).toHaveLength(3);
     expect(pct(8, true)).toBe(0);
@@ -391,8 +393,10 @@ describe('repeat meter guard', () => {
     // B16/B52/B68 have no table facts, so forms cannot move them: same as
     // the tie-break numbers. Math P10: geo-collinear joins B16, its pool is
     // 2000/2000 distinct, so B16 drops from 0.300 to 0.117 (measured 2026-12-03).
+    // B52 drops 0.2 → 0.033 in Phase 5: the new from-perimeter form for
+    // meas-area-square widens its pool.
     expect(pct(16, true)).toBeCloseTo(0.117, 3);
-    expect(pct(52, true)).toBeCloseTo(0.2, 3);
+    expect(pct(52, true)).toBeCloseTo(0.033, 3);
     expect(pct(68, true)).toBeCloseTo(0.05, 3);
   });
 });
