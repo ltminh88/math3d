@@ -26,6 +26,7 @@ import { type GateStatus, gateStatus, progressionState } from './level-progressi
 import { levelDefinition } from './level-registry';
 import { clearRequestedStage, requestStage } from './level-stage-override';
 import { nextStage, stagesCompleted } from './level-stages';
+import { stageProgressFor } from './stage-progress-for';
 import './level-host.css';
 
 /** Reach of a gate from its centre (the player stands ~1.9 in front of the portal). */
@@ -83,14 +84,8 @@ export function gateStateText(levelId: string, status: GateStatus): string {
 function withStageLine(levelId: string, base: string): string {
   const definition = levelDefinition(levelId);
   if (!definition || definition.stages <= 1) return base;
-  const progress = connectedStore()?.getSnapshot().levelProgress[levelId];
-  const stageStars = progress?.stageStars ?? [];
-  const stageProgress = {
-    stages: definition.stages,
-    stageStars,
-    legacyStages: definition.legacyStages,
-    unlockStars: definition.unlockStars,
-  };
+  const levels = connectedStore()?.getSnapshot().levelProgress ?? {};
+  const stageProgress = stageProgressFor(definition, levels);
   if (stagesCompleted(stageProgress) >= definition.stages) return base;
   const next = nextStage(stageProgress);
   return `${base} · ${tl('stageLine', { n: next, m: definition.stages })}`;

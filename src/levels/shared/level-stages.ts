@@ -8,6 +8,11 @@
 // on a later stage never loses it when the gate tightens).
 export type StageStatus = 'locked' | 'open' | 'completed';
 
+/** Saved stage stars by level id (the store's `levelProgress`, or a slice of it). */
+export type StageLevels = Readonly<
+  Record<string, { readonly stageStars: readonly number[] } | undefined>
+>;
+
 export interface StageProgress {
   /** Number of stages the level has (LevelDefinition.stages). */
   readonly stages: number;
@@ -17,6 +22,8 @@ export interface StageProgress {
   readonly legacyStages?: number;
   /** Stars needed to open the stage after a legacy stage (default 1). */
   readonly unlockStars?: number;
+  /** When present, decides whether a starless stage is open instead of the sequential gate. */
+  readonly prereqMet?: (stage: number) => boolean;
 }
 
 const starsOf = (progress: StageProgress, stage: number): number =>
@@ -30,12 +37,20 @@ const need = (progress: StageProgress, stage: number): number =>
 export function stageStatus(progress: StageProgress, stage: number): StageStatus {
   if (!Number.isInteger(stage) || stage < 1 || stage > progress.stages) return 'locked';
   if (starsOf(progress, stage) >= 1) return 'completed';
+  if (progress.prereqMet) return progress.prereqMet(stage) ? 'open' : 'locked';
   if (stage === 1) return 'open';
   return starsOf(progress, stage - 1) >= need(progress, stage - 1) ? 'open' : 'locked';
 }
 
-/** First stage with no star — the one the gate offers next. All done: replay the last. */
+/** First stage with no star — the one the gate offers next. All done: replay the last.
+ * With `prereqMet`, the first open stage with no star wins over a locked one. */
 export function nextStage(progress: StageProgress): number {
+  const { prereqMet } = progress;
+  if (prereqMet) {
+    for (let stage = 1; stage <= progress.stages; stage++) {
+      if (starsOf(progress, stage) < 1 && prereqMet(stage)) return stage;
+    }
+  }
   for (let stage = 1; stage <= progress.stages; stage++) {
     if (starsOf(progress, stage) < 1) return stage;
   }

@@ -6,17 +6,13 @@
 import { ISLAND_BLOCK_STARTS } from '../levels/island/island-stage-plan';
 import { LOOK_BLOCK_STARTS } from '../levels/look/look-stage-plan';
 import { tl } from '../levels/shared/level-host-strings';
-import { stageStatus } from '../levels/shared/level-stages';
+import { type StageProgress, stageStatus } from '../levels/shared/level-stages';
 import { groupStages } from '../levels/shared/stage-blocks';
 
-export interface MapStageListInput {
+export interface MapStageListInput extends StageProgress {
   readonly levelId: string;
-  readonly stages: number;
   /** First stage of each block; omitted means the level's stage plan (one block). */
   readonly blockStarts?: readonly number[];
-  readonly stageStars: readonly number[];
-  readonly legacyStages?: number;
-  readonly unlockStars?: number;
 }
 
 /** Block starts for a level: the English stage plans (main chunk), else one block. */
@@ -28,12 +24,7 @@ function mapBlockStarts(levelId: string): readonly number[] {
 
 /** Grouped replay rows for one level (`<div class="map-replay-list">`). */
 export function mapStageListHtml(input: MapStageListInput): string {
-  const progress = {
-    stages: input.stages,
-    stageStars: input.stageStars,
-    legacyStages: input.legacyStages,
-    unlockStars: input.unlockStars,
-  };
+  const progress: StageProgress = input;
   const blocks = groupStages(
     input.stages,
     input.blockStarts ?? mapBlockStarts(input.levelId),

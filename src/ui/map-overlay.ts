@@ -3,18 +3,9 @@
 import { allRegions, anyRegionById, isAreaUnlocked } from '../config/expansion-region-lookup';
 import { expansionRegionText } from '../config/expansion-region-strings';
 import { type AnyRegion, isExpansionRegion } from '../config/expansion-regions';
-import { LEVEL_GATES } from '../config/level-gate-config';
 import { translateDomTree, translateLongText, translateText } from '../i18n/legacy-translator';
-import {
-  currentGateStatus,
-  enterLevelFromMap,
-  gateStateText,
-  isLevelRunning,
-} from '../levels/shared/level-gates';
-import { tl } from '../levels/shared/level-host-strings';
-import { levelDefinition } from '../levels/shared/level-registry';
+import { enterLevelFromMap, isLevelRunning } from '../levels/shared/level-gates';
 import { clearRequestedStage } from '../levels/shared/level-stage-override';
-import { stagesCompleted } from '../levels/shared/level-stages';
 import { areaAtMapPoint } from '../map/map-area-hit-test';
 import { drawMap, type MapDrawState } from '../map/map-render';
 import {
@@ -25,8 +16,8 @@ import {
 } from '../map/map-view-transform';
 import { gameState, getWorld } from './game-state';
 import { byId, icon } from './icons';
-import { mapStageListHtml, scrollCurrentMapBlockIntoView } from './map-stage-list';
-import { connectedStore } from './progress-sync';
+import { regionLevelHtml, wireMapLevelSwitches } from './map-region-levels';
+import { scrollCurrentMapBlockIntoView } from './map-stage-list';
 
 function mapDrawState(labels: boolean, withSelection = labels): MapDrawState {
   const world = getWorld();
@@ -82,37 +73,6 @@ function regionButtonHtml(region: AnyRegion): string {
   return `<button class="map-region${unlocked ? '' : ' locked'}" data-region="${region.id}" aria-pressed="${gameState.selectedRegionId === region.id}"><span class="map-region-icon" style="--tint:${region.color}">${unlocked ? region.icon : '🔒'}</span><span><strong>${panelText(region, 'name')}</strong><small>${panelText(region, 'subtitle')}</small></span>${gameState.currentRegionId === region.id ? '<em>Bạn ở đây</em>' : ''}</button>`;
 }
 
-/**
- * Region detail line about levels: the gate state for regions with a level gate, plus the
- * pop-panel actions. A multi-stage level shows "Vào chơi" for its next stage (unless
- * every stage is done) and, below it, the grouped stage list — completed stages replay,
- * locked stages are disabled. One-stage levels and locked/coming-soon gates show the
- * state line only.
- */
-function regionLevelHtml(region: AnyRegion): string {
-  const gate = LEVEL_GATES.find((g) => g.regionId === region.id);
-  if (!gate) return '';
-  const status = currentGateStatus(gate);
-  const line = `<p class="map-gate">${tl('mapGate', { state: gateStateText(gate.levelId, status) })}</p>`;
-  const definition = levelDefinition(gate.levelId);
-  if (!definition || definition.stages <= 1 || status === 'locked' || status === 'coming-soon') {
-    return line;
-  }
-  const stageStars = connectedStore()?.getSnapshot().levelProgress[gate.levelId]?.stageStars ?? [];
-  const allDone = stagesCompleted({ stages: definition.stages, stageStars }) >= definition.stages;
-  const list = mapStageListHtml({
-    levelId: gate.levelId,
-    stages: definition.stages,
-    stageStars,
-    legacyStages: definition.legacyStages,
-    unlockStars: definition.unlockStars,
-  });
-  const enter = allDone
-    ? ''
-    : `<button class="map-enter" data-enter-level="${gate.levelId}">${tl('mapEnter')}</button>`;
-  return `${line}${enter}<p class="map-replay-title">${tl('mapReplayTitle')}</p>${list}`;
-}
-
 function renderMapPanel(): void {
   byId('map-regions').innerHTML = translateLongText(allRegions().map(regionButtonHtml).join(''));
   const selected = anyRegionById(gameState.selectedRegionId);
@@ -124,6 +84,7 @@ function renderMapPanel(): void {
   // The current block (holding the next stage) scrolls into view inside the
   // replay list, so the next stage is visible without scrolling after load.
   scrollCurrentMapBlockIntoView(byId('map-detail'));
+  wireMapLevelSwitches(byId('map-detail'), renderMapPanel);
   for (const button of document.querySelectorAll<HTMLElement>('[data-region]')) {
     button.onclick = () => {
       gameState.selectedRegionId = button.dataset.region;

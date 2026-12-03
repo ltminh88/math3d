@@ -12,6 +12,7 @@ import type { FactKey } from '../../learning/fact-key';
 import type { FactStat } from '../../learning/learning-types';
 import type { Rng } from '../../learning/seeded-rng';
 import type { QuestionOutcome } from '../../learning/session-recorder';
+import type { StageLevels } from './level-stages';
 
 export type { GateRequirement as LevelRequirement } from '../../config/level-gate-config';
 
@@ -31,6 +32,8 @@ export interface LevelDefinition {
   /** Stages that keep the old 1-star gate (expansion Phase 0: stages 1–8 of the
    * English books; default = stages, i.e. every stage is legacy). */
   readonly legacyStages?: number;
+  /** Opens a starless stage from saved progress, replacing the sequential gate. */
+  readonly stagePrereq?: (stage: number, levels: StageLevels) => boolean;
   /** Must equal the gate's requirement in `LEVEL_GATES` (checked at registration). */
   readonly requires: GateRequirement;
   /** Loads the scene code (keep it a dynamic `import()` so the level stays code-split). */
