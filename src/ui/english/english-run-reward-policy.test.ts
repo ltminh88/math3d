@@ -42,6 +42,7 @@ const fakeLearning = (record: Mock): LevelLearning =>
 async function playAndCollect(): Promise<{
   kinds: EnglishItemKind[];
   outcomes: QuestionOutcome[];
+  result: EnglishRunResult;
 }> {
   const record = vi.fn();
   const ui = new FakeElement();
@@ -60,8 +61,8 @@ async function playAndCollect(): Promise<{
     if (item) kinds.push(item.kind);
     next.click();
   }
-  await run;
-  return { kinds, outcomes: record.mock.calls.map((c) => c[0] as QuestionOutcome) };
+  const result = await run;
+  return { kinds, outcomes: record.mock.calls.map((c) => c[0] as QuestionOutcome), result };
 }
 
 describe('English island round reward policy', () => {
@@ -77,5 +78,14 @@ describe('English island round reward policy', () => {
     expect(policies).toEqual(kinds.map((k) => rewardPolicyFor(kind, k)));
     if (kind === 'grade3') expect(policies).toContain('praise-only');
     else expect(policies.every((p) => p === 'full')).toBe(true);
+  });
+
+  it('the celebration card hears whether every round was praise-only', async () => {
+    learner.kind = 'grade3';
+    const grade3 = await playAndCollect();
+    expect(grade3.outcomes.every((o) => o.rewardPolicy === 'praise-only')).toBe(true);
+    expect(grade3.result.praiseOnly).toBe(true);
+    learner.kind = 'grade1';
+    expect((await playAndCollect()).result.praiseOnly).toBeUndefined();
   });
 });

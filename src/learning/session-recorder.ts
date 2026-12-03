@@ -56,6 +56,8 @@ export interface SessionResult {
   delta: SessionDelta;
   /** Device-only per-fact state to persist next to the delta. */
   local: Record<FactKey, FactLocalState>;
+  /** Every recorded question was praise-only: the run earns no first-clear bonus either. */
+  praiseOnly?: true;
 }
 
 export interface RecorderOptions {
@@ -86,6 +88,7 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
   let total = 0;
   let firstTryClean = 0;
   let hintsUsed = 0;
+  let paidQuestions = 0;
 
   return {
     recordQuestion(o) {
@@ -156,6 +159,7 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
       if ((o.coinKind ?? opts.coinKind) === 'E') eCoins += reward.coins;
       else coins += reward.coins;
       total += 1;
+      if (o.rewardPolicy !== 'praise-only') paidQuestions += 1;
       if (o.correct && o.firstTry && !o.usedHint) firstTryClean += 1;
       if (o.usedHint) hintsUsed += 1;
     },
@@ -195,7 +199,9 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
           recentCount: s.recentCount,
           seen: s.seen,
         };
-      return { delta, local };
+      return total > 0 && paidQuestions === 0
+        ? { delta, local, praiseOnly: true }
+        : { delta, local };
     },
   };
 }

@@ -52,7 +52,12 @@ export interface EnglishRoundContext {
 
 export type EnglishRoundResult =
   | { readonly aborted: true; readonly last: PlannedRound }
-  | { readonly aborted: false; readonly last: PlannedRound; readonly correct: boolean };
+  | {
+      readonly aborted: false;
+      readonly last: PlannedRound;
+      readonly correct: boolean;
+      readonly praiseOnly: boolean;
+    };
 
 export async function playEnglishRound(ctx: EnglishRoundContext): Promise<EnglishRoundResult> {
   const { shell, learning } = ctx;
@@ -207,5 +212,10 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   learning.record(outcome);
   widget.destroy();
   shell.itemArea.textContent = '';
-  return { aborted: false, last: planned, correct: result.correct };
+  return {
+    aborted: false,
+    last: planned,
+    correct: result.correct,
+    praiseOnly: outcome.rewardPolicy === 'praise-only',
+  };
 }
