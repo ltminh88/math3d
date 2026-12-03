@@ -5,6 +5,8 @@ import { contentAccessFor } from '../learning/content-access';
 import type { LearnerKind } from '../store/save-schema';
 import { activeLearner } from './active-learner';
 import { th } from './english/english-home-strings';
+import { gameState } from './game-state';
+import { closeMap } from './map-overlay';
 import { showToast } from './toast-and-persist';
 
 export const mathAllowed = (): boolean => contentAccessFor(activeLearner()).math;
@@ -19,13 +21,30 @@ export function openEnglishHome(): void {
     .catch(() => showToast(th('homeLoadFailed')));
 }
 
-/** After "Ai đang chơi?" closes: `before` is the child the tab held when it opened. */
-export function landAfterPick(before: LearnerKind): void {
+/** Leaves the 3D world (if it is active) for the English home. */
+export function landOnEnglishHome(): void {
+  closeMap();
+  const world = gameState.world;
+  if (world) {
+    world.active = false;
+    world.clearInput();
+  }
+  gameState.audio.music(false);
+  document.body.classList.remove('playing');
+  openEnglishHome();
+}
+
+/**
+ * After the tab's child changed — picked in "Ai đang chơi?" or followed after another tab
+ * replaced it. `before` is the child the tab held until then.
+ */
+export async function landAfterPick(before: LearnerKind): Promise<void> {
   if (!mathAllowed()) {
-    openEnglishHome();
+    landOnEnglishHome();
     return;
   }
   if (englishHomeOpen() && !contentAccessFor(before).math) {
-    void import('./english/english-home').then((m) => m.leaveEnglishMode());
+    const home = await import('./english/english-home');
+    home.leaveEnglishMode();
   }
 }

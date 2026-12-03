@@ -7,6 +7,7 @@
 import { setLevelExitTarget } from '../../levels/shared/level-exit-target';
 import { enterLevelFromMap, isLevelRunning } from '../../levels/shared/level-gates';
 import { appSettings } from '../../store/app-settings';
+import { activeProfile } from '../active-learner';
 import { byId } from '../icons';
 import { mathAllowed } from '../learner-landing';
 import { returnToMenu } from '../menu-language-start';
@@ -28,6 +29,10 @@ function islandStageStars(): readonly number[] {
 }
 
 function renderHome(section: HTMLElement): void {
+  const name = activeProfile()?.nickname ?? '';
+  const hello = section.querySelector('.english-home-hello') as HTMLElement;
+  hello.textContent = name ? th('hello', { name }) : '';
+  hello.hidden = !name;
   (section.querySelector('.english-home-title') as HTMLElement).textContent = th('title');
   (section.querySelector('.english-home-sub') as HTMLElement).textContent = th('subtitle');
   const menu = section.querySelector('.english-home-menu') as HTMLElement;
@@ -68,6 +73,7 @@ function ensureHome(): HTMLElement {
   section.tabIndex = -1;
   section.setAttribute('aria-labelledby', 'english-home-title');
   section.innerHTML =
+    '<p class="english-home-hello" hidden></p>' +
     '<h1 id="english-home-title" class="english-home-title"></h1>' +
     '<p class="english-home-sub"></p>' +
     '<div class="english-home-learner" hidden></div>' +

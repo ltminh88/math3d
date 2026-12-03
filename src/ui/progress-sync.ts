@@ -18,7 +18,7 @@ import type { GameStore } from '../store/game-store-api';
 import { BRIDGE_LEVEL_ID } from '../store/legacy-save-import';
 import { newId } from '../store/new-id';
 import type { ProgressRecords } from '../store/profile-replacement';
-import type { GameMeta } from '../store/save-schema';
+import { type GameMeta, type LearnerKind, learnerOf } from '../store/save-schema';
 import { progressViewFromSnapshot } from '../store/store-to-save-v1';
 import { gameState } from './game-state';
 import { type CommitBonus, PendingSessionCommits } from './pending-session-commits';
@@ -31,7 +31,9 @@ let batch: QuizAnswerBatch | undefined;
 /** Finished sessions whose commit has not succeeded yet. */
 const unsent = new PendingSessionCommits();
 let queue: Promise<void> = Promise.resolve();
-let onProfileSwitched: () => void = () => {};
+let onProfileSwitched: (before: LearnerKind) => void = () => {};
+/** The child this tab holds (the store's snapshot), to tell who it held before a follow. */
+let heldLearner: LearnerKind = 'grade3';
 // Math.random is seeded in parity runs, so quiz content stays deterministic there.
 const planner = createQuizPlanner(Math.random);
 
@@ -51,7 +53,9 @@ function followProfileSwitch(s: GameStore): void {
   batch = undefined;
   unsent.clear();
   gameState.progress = progressViewFromSnapshot(s.getSnapshot());
-  onProfileSwitched();
+  const before = heldLearner;
+  heldLearner = learnerOf(s.getSnapshot().profile);
+  onProfileSwitched(before);
 }
 
 /**
@@ -80,7 +84,7 @@ function enqueue(job: (s: GameStore) => Promise<unknown>): Promise<boolean> {
 
 export interface ConnectOptions {
   /** Another tab switched the active profile (view already re-hydrated). */
-  onProfileSwitched?: () => void;
+  onProfileSwitched?: (before: LearnerKind) => void;
 }
 
 export function connectStore(connected: GameStore, options: ConnectOptions = {}): void {
@@ -88,6 +92,7 @@ export function connectStore(connected: GameStore, options: ConnectOptions = {})
   onProfileSwitched = options.onProfileSwitched ?? (() => {});
   batch = undefined;
   unsent.clear();
+  heldLearner = learnerOf(connected.getSnapshot().profile);
   gameState.progress = progressViewFromSnapshot(connected.getSnapshot());
 }
 
@@ -213,7 +218,10 @@ export async function replaceAllProgress(records: ProgressRecords): Promise<bool
 export async function switchPlayer(profileId: string): Promise<boolean> {
   if (!(await flushProgress())) return false;
   const ok = await enqueue((s) => s.switchProfile(profileId));
-  if (ok && store) gameState.progress = progressViewFromSnapshot(store.getSnapshot());
+  if (ok && store) {
+    gameState.progress = progressViewFromSnapshot(store.getSnapshot());
+    heldLearner = learnerOf(store.getSnapshot().profile);
+  }
   return ok;
 }
 

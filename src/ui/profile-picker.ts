@@ -73,7 +73,7 @@ async function choose(profileId: string, activeId: string): Promise<void> {
       renderProgress();
     }
     closeProfilePicker();
-    landAfterPick(before);
+    await landAfterPick(before);
   } finally {
     choosing = false;
   }

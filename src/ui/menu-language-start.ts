@@ -10,7 +10,7 @@ import { th } from './english/english-home-strings';
 import { gameState, getWorld } from './game-state';
 import { refreshHud } from './hud';
 import { byId, icon } from './icons';
-import { mathAllowed, openEnglishHome } from './learner-landing';
+import { landOnEnglishHome, mathAllowed, openEnglishHome } from './learner-landing';
 import { closeMap, drawMinimap } from './map-overlay';
 import { saveAvatar, saveGameMeta } from './progress-sync';
 import { openSaveCodeImport } from './save-code-dialog';
@@ -53,7 +53,7 @@ export function returnToMenu(): void {
   closeDialog();
   closeMap();
   if (!mathAllowed()) {
-    openEnglishHome();
+    landOnEnglishHome();
     return;
   }
   const world = getWorld();

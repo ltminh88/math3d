@@ -166,3 +166,9 @@
   min-height: 44px;
   flex: 1 1 160px;
 }
+.english-home-hello {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+}
