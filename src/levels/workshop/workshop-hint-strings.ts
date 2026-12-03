@@ -124,7 +124,7 @@ const en: Record<keyof typeof vi, string> = {
   h3AreaMore: 'Take the area of shape B away from the area of shape A.',
   h3AreaRect: 'Each row has {a} squares and there are {b} rows: work out {a} × {b}.',
   h3Square2: 'Work out {s} × {s}.',
-  h3SquareFromPerim: 'Each side is {p} : 4. Then work out side × side.',
+  h3SquareFromPerim: 'Each side is {p} ÷ 4. Then work out side × side.',
   h3LeftArea: 'Take the cut-off area away from the area at the start.',
   h3Double: 'Double the area of the red card: times 2.',
   h3SideFromArea: 'Find the number that times itself makes the area of the yellow card.',

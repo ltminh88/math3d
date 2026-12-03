@@ -278,11 +278,17 @@ const ORACLE: Record<string, (item: ReasoningItem, tier: SkillTier, seed: number
     expect(item.steps.length, where).toBe(2);
     const first = item.steps[0];
     const second = item.steps[1];
-    if (first?.kind === 'number') expect(first.answer, where).toBe(a + b);
+    if (first?.kind === 'number') {
+      expect(first.answer, where).toBe(a + b);
+      expect(first.prompt.key, where).toBe('askLenExprThreadTotal');
+    }
     if (second?.kind === 'number') expect(second.answer, where).toBe(a + b - c);
-    expect(a + b, where).toBeLessThanOrEqual(1000);
+    // R297: a thread is at most 200 mm long in all (a + b), in steps of 10;
+    // cutting off exactly the piece just joined (c = b) is meaningless.
+    expect(a + b, where).toBeLessThanOrEqual(200);
     expect(a + b - c, where).toBeGreaterThan(0);
-    for (const v of [a, b, c]) expect(v % 50, `${where}: ${v}`).toBe(0);
+    expect(c, where).not.toBe(b);
+    for (const v of [a, b, c]) expect(v % 10, `${where}: ${v}`).toBe(0);
   },
   lenUnitExprCm: (item, tier, seed) => {
     const where = `meas-len-add-sub unit-expr cm t${tier} #${seed}`;
@@ -296,6 +302,8 @@ const ORACLE: Record<string, (item: ReasoningItem, tier: SkillTier, seed: number
     expect(2 * a + b, where).toBeLessThanOrEqual(100);
     // R295 (B2): no 1 cm rope — the joined ropes are at least 10 cm each.
     expect(a, where).toBeGreaterThanOrEqual(10);
+    // R297: no 1 cm piece either — the joined piece is at least 10 cm.
+    expect(b, where).toBeGreaterThanOrEqual(10);
   },
 };
 

@@ -28,11 +28,12 @@ walkthrough sample does not include B7.
 T2+ the new form is 1 in 4 draws):
 
 - `unit-expr` (`meas-len-add-sub`, T2+): `a mm + b mm − c mm` (a thread, not
-  a rope — R295 B3; multiples of 50, total ≤ 1 000) and two ropes of `a` cm
-  each plus `b` cm (R295 B2: a ≥ 10 cm, total ≤ 100 — folding a rope halves
-  it, so the story joins two ropes instead of "doubling" one). Two number
-  steps each, no choice options — so the Phase 5B forced-bug path falls back
-  to the last draw, as documented in the generator.
+  a rope — R295 B3; multiples of 10, `a + b ≤ 200`, `c ≠ b` — R297) and two
+  ropes of `a` cm each plus a piece of `b` cm (R295 B2: a ≥ 10 cm; R297:
+  b ≥ 10 cm, total ≤ 100 — folding a rope halves it, so the story joins
+  two ropes instead of "doubling" one). Two number steps each, no choice
+  options — so the Phase 5B forced-bug path falls back to the last draw,
+  as documented in the generator.
 - `choose-drawing` (`meas-ruler-read`, T2+): one ruler, pick its length from
   the options. T2 reads from 0 (n is 21–89 mm, never a multiple of 10; the
   slips are one centimetre off either way). T3 starts the object at a later
@@ -47,7 +48,8 @@ T2+ the new form is 1 in 4 draws):
   side in cm — the child converts the long side first, then the perimeter.
   The dm side is always the longer one (10a > b) and the perimeter stays
   ≤ 98 cm (D1). The scene hides both side labels, so the numbers must come
-  from the story. R295 (S3): no m → cm variant — a 1 m side makes the
+  from the story. R297: the ratio stays ≤ 8:1 (b ≥ ceil(10a/8)) — 4 dm × 1 cm
+  was a 40:1 strip, not a rectangle. R295 (S3): no m → cm variant — a 1 m side makes the
   perimeter ≥ 202 cm, past the ≤ 100 cap the author rule holds for this skill
   (docs/code-standards.md); the dm variant teaches the same
   convert-then-perimeter pattern, and m → cm conversion is already
@@ -112,6 +114,9 @@ them seed drift in the pinned-seed sense:
   area hint naming the side before the child works it out — fixed with a new
   `h3SquareFromPerim` hint that re-derives the side from the perimeter
   (`{p} ÷ 4`).
+- The mixed-units rectangle is now at most 8:1 long/short (R297: 4 dm × 1 cm
+  was a 40:1 strip). `b ≥ ceil(10a/8)` in the generator; the oracle pins the
+  ratio.
 
 ## Review round R295 (all fixed in this PR)
 
@@ -145,3 +150,27 @@ them seed drift in the pinned-seed sense:
   stay 0. B30's sample kind changed from `finish` to `stays0` (verified:
   after `seedBefore(30)` the lesson starts at 0 stars and "Học tiếp" points
   at B30).
+
+## Review round R297 (all fixed in this PR)
+
+- **1 (blocker):** the joined piece in the cm unit-expr could be 1–9 cm.
+  Now `b ≥ 10` and `a` is tightened so `2a + b ≤ 100`; the story names the
+  piece ("nối thêm một đoạn dây {b} cm"). Oracle pins `b ≥ 10` (red on old
+  code — the old draw allowed 1–9).
+- **2 (blocker):** the mm thread ran to hundreds of mm (250 + 650 − 650).
+  Now multiples of 10 with `a + b ≤ 200`, `c ≠ b` (cutting off exactly the
+  piece just joined is meaningless), and the first question names the thread
+  ("Sợi chỉ dài tất cả bao nhiêu mi-li-mét?", new key
+  `askLenExprThreadTotal`; the old generic `askLenExprTotal` is removed).
+  Oracle pins the total, the step, `c ≠ b` and the question key (red on old
+  code — old key `askLenExprTotal`, old totals up to 900).
+- **3 (blocker):** mixed-units rectangles could be 40:1 strips (4 dm × 1 cm).
+  Now the long/short ratio stays ≤ 8 (`b ≥ ceil(10a/8)`). Oracle pins the
+  ratio (red on old code — a 10:1 case failed first).
+- **Nit:** `h3SquareFromPerim` in English now uses "÷" like the other hints
+  (Vietnamese keeps ":" as grade 3 writes it).
+- **Follow-up (NOT in this PR, separate small PR after #149, before P6):**
+  `meas-mm-convert` T2/T3 compare/diff pairs any object with any value
+  ("con tem dài 9 cm") — needs the real-range filter; `lenAddStory` /
+  `lenSubMixedStory` sentences are unrealistic ("hàng rào dài 9 dm. Nối
+  thêm 1 cm.") and start lowercase. Both pre-date Phase 5.

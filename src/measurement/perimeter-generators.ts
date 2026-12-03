@@ -104,13 +104,15 @@ export const measPerimeterRect: GeoGenerator = (rng, tier) => {
  * child converts the long side first, then the perimeter. a dm is always the
  * longer side (10a > b), and the perimeter stays <= 98 cm (D1). The scene
  * hides both side labels, so the numbers must come from the story.
+ * R297: the rectangle is not too flat — the long/short ratio stays ≤ 8
+ * (4 dm × 1 cm is 40:1, a strip, not a rectangle a child would measure).
  * No m variant (R295 S3): a 1 m side makes the perimeter >= 202 cm, past the
  * <= 100 cap the author rule holds for this skill (docs/code-standards.md);
  * the dm variant teaches the same convert-then-perimeter pattern, and m→cm
  * conversion is already practised in meas-len-convert. */
 function rectPerimMixedForm(rng: Rng, tier: SkillTier): GeoItem {
   const a = randInt(rng, 1, 4);
-  const b = randInt(rng, 1, 9);
+  const b = randInt(rng, Math.ceil((10 * a) / 8), 9);
   const widthCm = 10 * a;
   const p = 2 * (widthCm + b);
   const steps = [numberStep(ref('askDmToCm'), widthCm), numberStep(ref('askPerimRect'), p)];

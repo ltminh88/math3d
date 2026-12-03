@@ -374,6 +374,8 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
     expect(r.width).toBe(widthCm);
     expect(r.height).toBe(b);
     expect(widthCm).toBeGreaterThan(b);
+    // R297: not too flat — the long/short ratio stays ≤ 8.
+    expect(widthCm / b).toBeLessThanOrEqual(8);
   },
   squarePerim: (i) => expect(last(i)).toBe(4 * p(i, 's')),
   wireSquare: (i) => expect((last(i) as number) * 4).toBe(p(i, 'p')),
