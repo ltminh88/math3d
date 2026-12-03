@@ -16,7 +16,7 @@ function islandRun(policies: readonly (RewardPolicy | undefined)[]) {
     newId: () => 'batch-1',
     coinKind: 'E',
   });
-  policies.forEach((rewardPolicy, i) =>
+  for (const [i, rewardPolicy] of policies.entries()) {
     r.recordQuestion({
       factKey: `sk:en-letters-${i}`,
       ms: 2000,
@@ -25,8 +25,8 @@ function islandRun(policies: readonly (RewardPolicy | undefined)[]) {
       usedHint: false,
       wrongAnswers: [],
       rewardPolicy,
-    }),
-  );
+    });
+  }
   const run = levelRunToCommit(r, { completed: true });
   if (!run) throw new Error('expected a run');
   return run;
