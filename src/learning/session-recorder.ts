@@ -5,6 +5,7 @@ import type { FactKey } from './fact-key';
 import type { DeltaFact, FactLocalState, FactStat, SessionDelta } from './learning-types';
 import { applyAttempt, LEITNER, newFactStat } from './leitner-box';
 import { rememberSeen } from './recent-items';
+import type { RewardPolicy } from './reward-policy';
 import { questionReward, starsFor } from './scoring';
 
 /** One wrong pick inside a question, in the order given. A number wrong carries
@@ -47,6 +48,8 @@ export interface QuestionOutcome {
   seenFingerprint?: number;
   /** Which wallet this question's coins go to (S5): 'E' for English items, default 'T' (math). */
   coinKind?: 'E';
+  /** Absent = 'full'. 'praise-only' pays no XP or coins; the box and stars move as usual. */
+  rewardPolicy?: RewardPolicy;
 }
 
 export interface SessionResult {
