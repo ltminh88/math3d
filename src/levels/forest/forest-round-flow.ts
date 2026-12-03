@@ -202,6 +202,10 @@ export class ForestRoundFlow {
       firstTry: result.firstTry,
       usedHint: result.usedHint,
       wrongAnswers: [...this.wrongAnswers],
+      // R290: every forest miss is a number in wrongAnswers, so the tier
+      // was already right — but the count belongs on the outcome like
+      // every other flow, so no caller has to infer it.
+      missCount: result.misses,
     };
   }
 }

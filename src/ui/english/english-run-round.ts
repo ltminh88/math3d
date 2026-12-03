@@ -11,6 +11,7 @@ import { generateItem } from '../../english/engine/item-generators';
 import type { ItemPlanner, PlannedRound } from '../../english/engine/item-planner';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english/english-types';
 import { skillKey } from '../../learning/fact-key';
+import { traceTier } from '../../learning/scoring';
 import type { QuestionOutcome } from '../../learning/session-recorder';
 import { skillTierOf } from '../../learning/skill-tiers';
 import type { LevelLearning } from '../../levels/shared/level-types';
@@ -74,6 +75,10 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   const budget = new StepMissBudget();
   const startedAt = performance.now();
   const wrongAnswers: number[] = [];
+  /** R289: failed trace drags never reach the budget (the pad reports them
+   * at finish), so the round counts them here for the tier — apart from
+   * `wrongAnswers`, which only ever holds real picks. */
+  let traceMisses = 0;
   shell.roundEl.textContent = tei('roundOf', { n: ctx.round + 1, total: ctx.total });
   ctx.setLive({
     round: ctx.round + 1,
@@ -92,6 +97,9 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   let widget: EnglishWidget | null = null;
   const hooks: EnglishWidgetHooks = {
     onAttempt: (attempt: EnglishAttempt) => {
+      // R289: the pad reports its total failed drags at finish — each one
+      // counts as a wrong attempt for the tier (1 = half, 2+ = none).
+      if (attempt.kind === 'trace-letter') traceMisses += attempt.misses;
       const checked = checkAnswer(item, attempt);
       if (checked.correct) return { correct: true, reveal: false };
       if (checked.wrongPickIndex !== null) wrongAnswers.push(checked.wrongPickIndex);
@@ -170,13 +178,28 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   }
 
   const result = budget.result();
+  // R289/R290: the tier reads `missCount`, kept apart from `wrongAnswers` —
+  // the box and the error bank see only real picks (no phantom attempts, no
+  // box drop for a demo-assisted letter). The shared traceTier (scoring.ts)
+  // is also used by the English daily item.
+  const { missCount, firstTry } = traceTier({
+    budgetMisses: result.misses,
+    traceMisses,
+    isTrace: item.kind === 'trace-letter',
+    usedHint: result.usedHint,
+    firstTry: result.firstTry,
+  });
   const outcome: QuestionOutcome = {
     factKey: skillKey(planned.skillId),
     ms: Math.round(performance.now() - startedAt),
     correct: result.correct,
-    firstTry: result.firstTry,
+    // The budget never misses for trace, so firstTry must also require no
+    // failed drag — a letter finished after failed drags is not a clean
+    // first try (no Leitner box up, no full reward).
+    firstTry,
     usedHint: result.usedHint,
     wrongAnswers,
+    missCount,
   };
   learning.record(outcome);
   widget.destroy();

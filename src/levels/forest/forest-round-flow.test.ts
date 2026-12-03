@@ -119,6 +119,7 @@ describe('forest round flow', () => {
       firstTry: true,
       usedHint: false,
       wrongAnswers: [],
+      missCount: 0,
     });
     flow.next();
     expect(flow.index).toBe(1);
@@ -135,7 +136,12 @@ describe('forest round flow', () => {
     expect(flow.takeHint()).toBe(4);
     expect(flow.takeHint()).toBe(4);
     const result = flow.submit(5);
-    expect(result.outcome).toMatchObject({ correct: true, firstTry: false, usedHint: true });
+    expect(result.outcome).toMatchObject({
+      correct: true,
+      firstTry: false,
+      usedHint: true,
+      missCount: 1,
+    });
     expect(result.outcome?.wrongAnswers).toEqual([4]);
   });
 

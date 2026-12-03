@@ -1,10 +1,12 @@
-// Quiz answer handling: rewards (+10 XP, +5 coins, bridge segment; frozen, see quiz-rewards.ts),
+// Quiz answer handling: tiered rewards (R285/R286: full / half / none by wrong
+// picks; the bridge segment still builds on any eventual correct answer),
 // combo, feedback, the hint ladder (0..3; a wrong answer also climbs one rung) and the floating
-// reward pop. Word problems (phase 04) earn the same frozen reward and plank, with their own text. Each finished question goes to the Leitner recorder (progress-sync.ts).
+// reward pop. Word problems (phase 04) earn the same tiered reward and plank, with their own text. Each finished question goes to the Leitner recorder (progress-sync.ts).
 import { Vector3 } from 'three';
 import { BRIDGE_SEGMENTS } from '../config/world-constants';
 import { levelForXp } from '../game/xp-levels';
 import { translateLongText, translateText } from '../i18n/legacy-translator';
+import { questionReward } from '../learning/scoring';
 import { hintText } from '../quiz/hint-text';
 import type { Question } from '../quiz/question-types';
 import {
@@ -18,6 +20,7 @@ import { gameState, getWorld } from './game-state';
 import { refreshHud } from './hud';
 import { byId, icon } from './icons';
 import { flushProgress, recordQuizQuestion } from './progress-sync';
+import { tq } from './quiz-answer-strings';
 import { wordProblemCorrect, wordProblemHint, wordProblemWrong } from './quiz-word-problem-strings';
 import { bump, showToast } from './toast-and-persist';
 
@@ -41,10 +44,10 @@ export function renderHint(): void {
   );
 }
 
-function showRewardPop(button: HTMLElement): void {
+function showRewardPop(button: HTMLElement, reward: { xp: number; coins: number }): void {
   const pop = document.createElement('b');
   pop.className = 'reward-pop';
-  pop.textContent = '+10 XP · +5';
+  pop.textContent = `+${reward.xp} XP · +${reward.coins}`;
   pop.insertAdjacentHTML('beforeend', icon('coin'));
   button.append(pop);
   pop.addEventListener('animationend', () => pop.remove());
@@ -56,13 +59,17 @@ function nextButtonLabel(): string {
   return bridgeMode ? 'Xây đoạn cầu tiếp theo' : 'Thử thêm một câu';
 }
 
-function onCorrect(question: Question, button: HTMLButtonElement): void {
+function onCorrect(
+  question: Question,
+  button: HTMLButtonElement,
+  reward: { xp: number; coins: number },
+): void {
   const progress = gameState.progress;
   const world = getWorld();
   gameState.answered = true;
   const levelBefore = levelForXp(progress.xp);
-  progress.xp += CORRECT_ANSWER_REWARD.xp;
-  progress.coins += CORRECT_ANSWER_REWARD.coins;
+  progress.xp += reward.xp;
+  progress.coins += reward.coins;
   if (gameState.quizMode === 'bridge') {
     progress.bridge = Math.min(BRIDGE_SEGMENTS, progress.bridge + BRIDGE_SEGMENTS_PER_CORRECT);
     world.setBridge(progress.bridge, true);
@@ -71,14 +78,18 @@ function onCorrect(question: Question, button: HTMLButtonElement): void {
     answer.disabled = true;
   }
   button.classList.add('correct');
-  showRewardPop(button);
+  // R285/R286: the pop shows the reward actually paid — nothing at the zero tier.
+  if (reward.xp > 0 || reward.coins > 0) showRewardPop(button, reward);
   byId('feedback').className = 'feedback success';
   const comboTail = progress.combo >= COMBO_SHOWN_FROM ? ` · Combo ${progress.combo}!` : '';
+  const noReward = reward.xp === 0 && reward.coins === 0;
   byId('feedback').textContent = question.word
-    ? wordProblemCorrect(question, comboTail)
-    : translateLongText(
-        `✓ Chính xác! ${tableQuestionSolved(question)}. +10 XP · +5 xu${comboTail}`,
-      );
+    ? wordProblemCorrect(question, comboTail, reward)
+    : noReward
+      ? `${translateLongText(`✓ Chính xác! ${tableQuestionSolved(question)}. `)}${tq('noRewardPraise')}${comboTail}`
+      : translateLongText(
+          `✓ Chính xác! ${tableQuestionSolved(question)}. +${reward.xp} XP · +${reward.coins} xu${comboTail}`,
+        );
   byId('next-question').hidden = false;
   byId('next-question').innerHTML = translateLongText(`${nextButtonLabel()} ${icon('arrow')}`);
   byId('hint').hidden = true;
@@ -114,8 +125,24 @@ export function answerQuestion(value: number, button: HTMLButtonElement): void {
   gameState.progress.combo = correct ? gameState.progress.combo + 1 : 0;
   gameState.questionStartedAt = performance.now();
   if (correct) {
-    onCorrect(question, button);
-    recordQuizQuestion(questionOutcome(question, true), CORRECT_ANSWER_REWARD);
+    // R285/R286 + R289: one tiered reward for the wallet (optimistic), the
+    // pop, the feedback and the committed batch — they must agree. The
+    // bridge's frozen full pays 10 XP first-try whether or not a hint was
+    // used (R286 tier table), so usedHint is false here; a wrong pick
+    // always climbs the hint ladder, so the half tier never halves a
+    // hinted amount twice.
+    const reward = questionReward(
+      {
+        correct: true,
+        firstTry: gameState.wrongAnswers.length === 0,
+        usedHint: false,
+        wrongAnswers: gameState.wrongAnswers,
+        missCount: gameState.wrongAnswers.length,
+      },
+      CORRECT_ANSWER_REWARD,
+    );
+    onCorrect(question, button, reward);
+    recordQuizQuestion(questionOutcome(question, true), reward);
   } else {
     gameState.wrongAnswers.push(value);
     onWrong(question, button);
@@ -131,6 +158,9 @@ function questionOutcome(question: Question, correct: boolean) {
     firstTry: gameState.wrongAnswers.length === 0,
     usedHint: gameState.hintLevel > 0,
     wrongAnswers: [...gameState.wrongAnswers],
+    // R289: every wrong here is a pushed number, so the miss count is the
+    // wrong-answers count.
+    missCount: gameState.wrongAnswers.length,
     seenFingerprint: tableQuestionFingerprint(question),
   };
 }

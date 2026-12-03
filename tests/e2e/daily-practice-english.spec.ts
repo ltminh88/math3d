@@ -4,6 +4,10 @@
 // (0/52 — 3B: the five new-kind skills are playable now that the stage map
 // is filled) from the stats alone.
 import { type Page, type TestInfo, test } from '@playwright/test';
+import type { TraceGlyph } from '../../src/english/content/trace-glyphs-lower';
+import { TRACE_GLYPHS_LOWER } from '../../src/english/content/trace-glyphs-lower';
+import { TRACE_GLYPHS_UPPER } from '../../src/english/content/trace-glyphs-upper';
+import { sampleTraceStroke } from '../../src/english/engine/trace-stroke-geometry';
 import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
@@ -182,9 +186,15 @@ test('leaving during the last dot demo records nothing (R246 (4))', async ({ pag
   for (let i = 0; i < count; i++) {
     if (i + 1 === count) {
       // Last dot: tap it, then leave at once — inside the 900 ms demo the
-      // pad must be destroyed without finishing the letter.
+      // pad must be destroyed without finishing the letter. The leave tap
+      // is forced on touch: a plain tap waits for the button to settle,
+      // and on a loaded tablet worker that wait runs past the 900 ms demo
+      // (CI #146: dot tap 1368 ms, leave tap 1218 ms — the demo had
+      // already finished the letter, so Next was shown). A real child taps
+      // whenever; the forced tap keeps the test's premise.
       await tapOrClick(page.locator(`[data-trace-dot="${i}"]`), tap);
-      await tapOrClick(page.locator('.daily-leave'), tap);
+      if (tap) await page.locator('.daily-leave').tap({ force: true });
+      else await page.locator('.daily-leave').click();
       break;
     }
     // A tap that lands while the 900 ms demo still plays is ignored, so tap
@@ -219,5 +229,227 @@ test('leaving during the last dot demo records nothing (R246 (4))', async ({ pag
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
   const stat = await page.evaluate(() => window.__game?.snapshot()?.factStats['sk:en-trace-lower']);
   expect(stat).toEqual(expect.objectContaining({ attempts: 1, correct: 1, box: 1 }));
+  expect(errors).toEqual([]);
+});
+
+// R289: the daily trace tiers — first try pays +5 E coins, one failed drag
+// pays +2, a demo-assisted finish pays nothing. The day plans exactly one
+// item (only sk:en-trace-lower is learned), so the letter is the whole run.
+
+async function openDailyTrace(page: Page, tap: boolean): Promise<void> {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-boot', 'ready', { timeout: 120_000 });
+  await page.waitForFunction(() => '__game' in window);
+  await page.locator('#play').click();
+  await expect(page.locator('body')).toHaveClass(/playing/);
+  await page.evaluate(() => window.__game?.seedStageProgress('field', [1]));
+  await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
+  await page.evaluate(() => window.__game?.seedFactStats({ 'sk:en-trace-lower': { box: 1 } }));
+  await openDaily(page, tap);
+  await page.waitForFunction(() => '__daily' in window);
+  const state = await dailyState(page);
+  expect(state?.total).toBe(1);
+  expect(state?.skillId).toBe('en-trace-lower');
+  const expected = await islandAnswer(page);
+  expect(expected?.kind).toBe('trace-letter');
+  await expect(page.locator('.trace-pad')).toBeVisible();
+  // R289: the reward pop lives only 1.2 s, and the observation chain after a
+  // drag (mouse.up → visibility check → evaluate) takes longer than that on
+  // this machine — a toHaveText on the pop itself can never catch it. So the
+  // pop's creation is recorded here with a MutationObserver, and the tests
+  // below assert on the log instead: the text it was created with, or that
+  // no pop was ever created.
+  await page.evaluate(() => {
+    (window as unknown as { __popLog: string[] }).__popLog = [];
+    const obs = new MutationObserver((muts) => {
+      for (const m of muts) {
+        for (const n of m.addedNodes) {
+          if ((n as Element).classList?.contains('reward-pop')) {
+            (window as unknown as { __popLog: string[] }).__popLog.push(
+              (n as Element).textContent ?? '',
+            );
+          }
+        }
+      }
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+}
+
+/** Waits until a pop with the given text was created (see openDailyTrace). */
+async function expectPop(page: Page, text: string): Promise<void> {
+  try {
+    await page.waitForFunction(
+      (t) => ((window as unknown as { __popLog?: string[] }).__popLog ?? []).includes(t),
+      text,
+      { timeout: 10000 },
+    );
+  } catch {
+    const log = await page.evaluate(
+      () => (window as unknown as { __popLog?: string[] }).__popLog ?? [],
+    );
+    console.log(`expected pop ${JSON.stringify(text)} but the pop log was ${JSON.stringify(log)}`);
+    throw new Error(`no pop ${JSON.stringify(text)} created; pop log: ${JSON.stringify(log)}`);
+  }
+}
+
+/** Asserts no pop was ever created (see openDailyTrace). */
+async function expectNoPop(page: Page): Promise<void> {
+  await page.waitForTimeout(300);
+  const log = await page.evaluate(
+    () => (window as unknown as { __popLog?: string[] }).__popLog ?? [],
+  );
+  expect(log).toEqual([]);
+}
+
+/** Completes the trace letter by dragging each stroke along its path — the
+ * way a child does it on a first try. Tapping the dots cannot finish a fresh
+ * letter: the tap path opens only after a miss or a hint (R246 (3)). */
+async function dragTraceLetter(page: Page): Promise<void> {
+  const expected = await islandAnswer(page);
+  const letter = (expected as { letter: string } | null)?.letter;
+  if (!letter) throw new Error('no trace letter on screen');
+  const glyph: TraceGlyph | undefined =
+    letter === letter.toLowerCase() ? TRACE_GLYPHS_LOWER[letter] : TRACE_GLYPHS_UPPER[letter];
+  if (!glyph) throw new Error(`no trace glyph for ${letter}`);
+  for (let i = 0; i < glyph.strokes.length; i++) {
+    await dragStroke(page, glyph.strokes[i]?.d as string);
+    if (i + 1 < glyph.strokes.length) {
+      await expect(page.locator(`[data-trace-dot="${i + 1}"]`)).toBeEnabled({ timeout: 5000 });
+    }
+  }
+  await expect(page.locator('.daily-next')).toBeVisible({ timeout: 5000 });
+}
+
+async function dragStroke(page: Page, d: string): Promise<void> {
+  await page.locator('.trace-pad').scrollIntoViewIfNeeded();
+  const box = await page.locator('.trace-pad__svg').boundingBox();
+  if (!box) throw new Error('no trace svg box');
+  const pts = sampleTraceStroke(d);
+  const dense: { x: number; y: number }[] = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i] as { x: number; y: number };
+    const b = pts[i + 1] as { x: number; y: number };
+    for (let s = 0; s < 4; s++) {
+      dense.push({ x: a.x + ((b.x - a.x) * s) / 4, y: a.y + ((b.y - a.y) * s) / 4 });
+    }
+  }
+  dense.push(pts[pts.length - 1] as { x: number; y: number });
+  const toPage = (p: { x: number; y: number }) => ({
+    x: box.x + (p.x / 100) * box.width,
+    y: box.y + (p.y / 100) * box.height,
+  });
+  const first = toPage(dense[0] as { x: number; y: number });
+  await page.mouse.move(first.x, first.y);
+  await page.mouse.down();
+  for (const p of dense.slice(1)) {
+    const q = toPage(p);
+    await page.mouse.move(q.x, q.y);
+  }
+  await page.mouse.up();
+}
+
+/** Completes the trace letter by tapping its dots in order. The dot is
+ * waited on BEFORE the click: a click on a disabled dot waits forever (the
+ * test timeout), while the demo animations stretch well past their 900 ms
+ * under load, so the waits here are generous. A tap that lands while a demo
+ * still plays is ignored, so tap again until the stroke completes. */
+async function tapTraceDots(page: Page, tap: boolean): Promise<void> {
+  const count = await page.locator('[data-trace-dot]').count();
+  expect(count).toBeGreaterThanOrEqual(1);
+  for (let i = 0; i < count; i++) {
+    let done = false;
+    for (let attempt = 0; attempt < 3 && !done; attempt++) {
+      await expect(page.locator(`[data-trace-dot="${i}"]`)).toBeEnabled({ timeout: 15000 });
+      await tapOrClick(page.locator(`[data-trace-dot="${i}"]`), tap);
+      try {
+        if (i + 1 < count) {
+          await expect(page.locator(`[data-trace-dot="${i + 1}"]`)).toBeEnabled({ timeout: 8000 });
+        } else {
+          await expect(page.locator('.daily-next')).toBeVisible({ timeout: 8000 });
+        }
+        done = true;
+      } catch {
+        // Swallowed (demo still playing) — tap again.
+      }
+    }
+    expect(done).toBe(true);
+  }
+}
+
+/** One failed drag: press in the pad corner farthest from every stroke-start
+ * dot, far from any stroke start, so the checker hints 'start' — exactly one
+ * miss for the drag. (A fixed corner can land on a dot: the press then starts
+ * on the stroke and counts no miss.) */
+async function dragOneMiss(page: Page): Promise<void> {
+  await page.locator('.trace-pad').scrollIntoViewIfNeeded();
+  const box = await page.locator('.trace-pad__svg').boundingBox();
+  if (!box) throw new Error('no trace svg box');
+  const dots = await page.locator('[data-trace-dot]').evaluateAll((els) =>
+    els.map((el) => {
+      const r = el.getBoundingClientRect();
+      return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+    }),
+  );
+  const corners = [
+    { x: box.x + 4, y: box.y + 4 },
+    { x: box.x + box.width - 4, y: box.y + 4 },
+    { x: box.x + 4, y: box.y + box.height - 4 },
+    { x: box.x + box.width - 4, y: box.y + box.height - 4 },
+  ];
+  const farthest = corners.reduce((best, c) => {
+    const d = Math.min(...dots.map((p) => Math.hypot(p.x - c.x, p.y - c.y)));
+    const bd = Math.min(...dots.map((p) => Math.hypot(p.x - best.x, p.y - best.y)));
+    return d > bd ? c : best;
+  });
+  await page.mouse.move(farthest.x, farthest.y);
+  await page.mouse.down();
+  await page.mouse.move(farthest.x + 12, farthest.y + 12);
+  await page.mouse.up();
+}
+
+test('daily trace: a first-try letter pays +5 xu tiếng Anh (R289)', async ({ page }, testInfo) => {
+  const tap = isTouch(testInfo);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await openDailyTrace(page, tap);
+  await dragTraceLetter(page);
+  await expectPop(page, '+5 xu tiếng Anh');
+  await tapOrClick(page.locator('.daily-next'), tap);
+  await expect(page.locator('#dialog-content')).toContainText('Hôm nay bạn được +5 xu tiếng Anh.');
+  expect(errors).toEqual([]);
+});
+
+test('daily trace: one failed drag then a finish pays +2 xu tiếng Anh (R289)', async ({
+  page,
+}, testInfo) => {
+  const tap = isTouch(testInfo);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await openDailyTrace(page, tap);
+  await dragOneMiss(page);
+  // Drag the letter to finish it: tapping would replay the demo for every
+  // stroke (tapDot calls onHintUsed), so a tap finish is demo-assisted and
+  // pays nothing — the +2 tier needs a drag finish after the one miss.
+  await dragTraceLetter(page);
+  await expectPop(page, '+2 xu tiếng Anh');
+  await tapOrClick(page.locator('.daily-next'), tap);
+  await expect(page.locator('#dialog-content')).toContainText('Hôm nay bạn được +2 xu tiếng Anh.');
+  expect(errors).toEqual([]);
+});
+
+test('daily trace: a demo-assisted finish pays no E coins (R289)', async ({ page }, testInfo) => {
+  const tap = isTouch(testInfo);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await openDailyTrace(page, tap);
+  // Gợi ý twice: rung 1 only encourages, rung 2 plays the demo (R246 (3)).
+  await tapOrClick(page.locator('.daily-hint'), tap);
+  await tapOrClick(page.locator('.daily-hint'), tap);
+  await page.waitForTimeout(1500);
+  await tapTraceDots(page, tap);
+  await expectNoPop(page);
+  await tapOrClick(page.locator('.daily-next'), tap);
+  await expect(page.locator('#dialog-content')).not.toContainText('xu tiếng Anh');
   expect(errors).toEqual([]);
 });

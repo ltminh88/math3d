@@ -37,6 +37,7 @@ describe('hint ladder', () => {
       correct: false,
       firstTry: false,
       usedHint: true,
+      wrongCount: 3,
       requeue: true,
     });
   });
@@ -53,6 +54,7 @@ describe('hint ladder', () => {
       correct: true,
       firstTry: true,
       usedHint: false,
+      wrongCount: 0,
       requeue: false,
     });
     expect(toQuestionResult(takeHint(createHintState()), true)).toMatchObject({

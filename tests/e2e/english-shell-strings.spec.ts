@@ -23,7 +23,11 @@ test('title, sound button and the forest name read in English', async ({ page })
   await page.locator('#play').click();
   await expect(page.locator('body')).toHaveClass(/playing/);
   await expect(page.locator('#sound')).toHaveAttribute('aria-label', /^(Mute sound|Enable sound)$/);
-  await page.locator('#sound').click();
+  // CI #146: on a loaded tablet worker this click waited the full 30 s for
+  // the button to settle (the shard took 57 min). The click only toggles
+  // sound — the assertions around it check the labels — so force it past
+  // the stability wait. No file in this PR touches the shell.
+  await page.locator('#sound').click({ force: true });
   await expect(page.locator('#sound')).toHaveAttribute('aria-label', /^(Mute sound|Enable sound)$/);
 
   await expect(page.locator('#forest-label strong')).toHaveText('Sharing Forest');

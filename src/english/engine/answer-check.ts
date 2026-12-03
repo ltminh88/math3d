@@ -10,7 +10,7 @@ export type EnglishAttempt =
   | { kind: 'fill-pattern'; index: number }
   | { kind: 'match-pairs'; word: string; picture: string }
   | { kind: 'order-words'; words: readonly string[] }
-  | { kind: 'trace-letter' }
+  | { kind: 'trace-letter'; misses: number }
   | { kind: 'listen-choose-sentence'; index: number }
   | { kind: 'read-and-answer'; index: number }
   | { kind: 'same-initial-sound'; words: readonly string[] };
@@ -62,6 +62,9 @@ export function checkAnswer(item: EnglishItem, attempt: EnglishAttempt): Checked
     case 'trace-letter': {
       if (attempt.kind !== 'trace-letter') throw new Error('checkAnswer: kind mismatch');
       // Tracing has no wrong answer: finishing the letter is the answer (3A).
+      // The pad reports its total failed drags in `misses` — the round turns
+      // them into wrong attempts for the reward tier (R285/R286); the answer
+      // itself is still correct here.
       return { correct: true, wrongPickIndex: null };
     }
     case 'listen-choose-sentence': {

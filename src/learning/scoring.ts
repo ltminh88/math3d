@@ -1,17 +1,98 @@
 export const XP_FIRST_TRY = 10;
 export const XP_WITH_HINT = 5;
 export const COINS_PER_CORRECT = 5;
+/** R286: the coins a second-try correct answer pays (5 / 2 floored). */
+export const REWARD_SECOND_TRY_COINS = 2;
 
 export interface QuestionResult {
   /** Final outcome: false when the answer was revealed or attempts ran out. */
   correct: boolean;
   firstTry: boolean;
   usedHint: boolean;
+  /** Wrong picks before the final answer. Callers that know it pass it
+   * (hint-ladder states, QuestionOutcomes via `wrongAnswers`); questionReward
+   * otherwise derives 0/1 from firstTry, so older callers keep working. */
+  wrongCount?: number;
 }
 
-export function questionReward(r: QuestionResult): { xp: number; coins: number } {
+/**
+ * R285/R286: the one shared reward tier for every path (bridge, island
+ * levels, practice runs, daily, lesson, English island, trace-letter).
+ * `full` is the path's first-try, no-hint reward; the tier scales it:
+ * 0 wrong → full (a hint halves the XP — XP_WITH_HINT on island paths),
+ * 1 wrong → half the XP (floored) and REWARD_SECOND_TRY_COINS,
+ * ≥2 wrong → nothing. The bridge passes usedHint false: its frozen reward
+ * pays 10 XP first-try whether or not a hint was used (R286 tier table
+ * lists the bridge full as +10 XP with no hint qualifier). A revealed or
+ * otherwise incorrect answer pays nothing, whatever its wrong count.
+ */
+export function tieredReward(
+  wrongCount: number,
+  usedHint: boolean,
+  full: { xp: number; coins: number },
+): { xp: number; coins: number } {
+  if (wrongCount >= 2) return { xp: 0, coins: 0 };
+  const fullXp = usedHint ? Math.floor(full.xp / 2) : full.xp;
+  if (wrongCount === 1) return { xp: Math.floor(fullXp / 2), coins: REWARD_SECOND_TRY_COINS };
+  return { xp: fullXp, coins: full.coins };
+}
+
+export function questionReward(
+  r: QuestionResult & { wrongAnswers?: readonly unknown[]; missCount?: number },
+  full: { xp: number; coins: number } = { xp: XP_FIRST_TRY, coins: COINS_PER_CORRECT },
+): {
+  xp: number;
+  coins: number;
+} {
   if (!r.correct) return { xp: 0, coins: 0 };
-  return { xp: r.firstTry && !r.usedHint ? XP_FIRST_TRY : XP_WITH_HINT, coins: COINS_PER_CORRECT };
+  // R289: the tier reads the true miss count — every wrong answer, whatever
+  // its type — never `wrongAnswers` alone (choice/match/order wrongs never
+  // land there). `missCount` wins when present; otherwise fall back to the
+  // number of wrong answers, the hint-ladder count, or firstTry.
+  const wrongCount =
+    r.missCount ?? Math.max(r.wrongAnswers?.length ?? 0, r.wrongCount ?? 0, r.firstTry ? 0 : 1);
+  return tieredReward(wrongCount, r.usedHint, full);
+}
+
+export interface TraceTierInput {
+  /** Misses the budget recorded (picks/numbers). */
+  budgetMisses: number;
+  /** Failed trace drags the pad reported (they never reach the budget). */
+  traceMisses: number;
+  /** This round is a trace-letter item. */
+  isTrace: boolean;
+  /** A hint was used (on trace, a hint always plays a demo). */
+  usedHint: boolean;
+  /** The budget's firstTry: no miss and no demo assist. */
+  firstTry: boolean;
+}
+
+/**
+ * R289/R290: the handwriting tier, shared by the English island round and
+ * the English daily item (both used to compute it inline). A failed drag
+ * counts like a wrong answer (1 = half, 2+ = nothing); a demo-assisted
+ * trace pays nothing even with fewer than 2 misses, so a demo tops the
+ * count up to 2. firstTry also requires zero misses — a failed drag or a
+ * demo means the letter does not advance its Leitner box (reviewer R290:
+ * not learned yet, so not up; no box drop, no phantom attempts).
+ */
+export function traceTier(input: TraceTierInput): { missCount: number; firstTry: boolean } {
+  let missCount = input.budgetMisses + input.traceMisses;
+  if (input.isTrace && input.usedHint && missCount < 2) missCount = 2;
+  return { missCount, firstTry: input.firstTry && missCount === 0 };
+}
+
+/**
+ * R289/R290: the reward pop for a solved daily skill item — the coins
+ * actually paid, or null at the zero tier (no pop). The same
+ * questionReward the practice run pays from, so the pop and the wallet
+ * agree.
+ */
+export function dailyRewardPopText(
+  outcome: QuestionResult & { wrongAnswers?: readonly unknown[]; missCount?: number },
+): string | null {
+  const reward = questionReward(outcome, { xp: 0, coins: COINS_PER_CORRECT });
+  return reward.coins > 0 ? `+${reward.coins} xu` : null;
 }
 
 export interface SessionTally {

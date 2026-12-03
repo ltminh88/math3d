@@ -22,6 +22,9 @@ export class WorkshopRoundFlow {
   private wrongs: number[] = [];
   private usedHint = false;
   private revealed = false;
+  /** Wrong answers across the whole round, every type (R289) — `misses`
+   * resets per step, so the tier needs its own total. */
+  private totalMisses = 0;
   /** Any miss on this round (R97): `firstTry` must stay false after a wrong
    * choice/order/match pick even though it records no number in `wrongs`. */
   private missed = false;
@@ -72,6 +75,7 @@ export class WorkshopRoundFlow {
     if (wrongValue !== undefined) this.wrongs.push(wrongValue);
     this.missed = true;
     this.misses += 1;
+    this.totalMisses += 1;
     if (this.misses < MAX_MISSES) return 'wrong';
     this.revealed = true;
     this.nextStep();
@@ -94,6 +98,8 @@ export class WorkshopRoundFlow {
       usedHint: this.usedHint,
       wrongAnswers: [...this.wrongs],
       bugs: [...this.questionBugs],
+      // R289: the tier reads every wrong answer — `wrongs` only holds numbers.
+      missCount: this.totalMisses,
     };
   }
 
@@ -107,6 +113,7 @@ export class WorkshopRoundFlow {
     this.questionBugs.clear();
     this.usedHint = false;
     this.revealed = false;
+    this.totalMisses = 0;
     this.startedAt = this.now();
   }
 

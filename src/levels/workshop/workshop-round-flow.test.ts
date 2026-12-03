@@ -141,6 +141,7 @@ describe('workshop round flow', () => {
       usedHint: false,
       wrongAnswers: [],
       bugs: [],
+      missCount: 0,
     });
     flow.next();
     expect(flow.index).toBe(1);

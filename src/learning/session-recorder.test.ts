@@ -39,10 +39,12 @@ describe('session recorder', () => {
       wrongAnswers: [5],
     });
     const { delta, local } = r.finish();
-    expect(delta).toMatchObject({ batchId: 'batch-1', profileId: 'p1', v: 1, xp: 15, coins: 10 });
+    // R285/R286: the second question (1 wrong + hint) pays half — 2 XP + 2
+    // coins, not the old 5 + 5 — so the run totals 12 XP / 7 coins.
+    expect(delta).toMatchObject({ batchId: 'batch-1', profileId: 'p1', v: 1, xp: 12, coins: 7 });
     expect(delta.facts['mul:2x3']).toMatchObject({ a: 3, c: 2, ms: 13000, box: 1 });
     expect(local['mul:2x3']?.errs).toEqual([5]);
-    expect(delta.levels.bridge).toEqual({ stars: 1, bestScore: 15 });
+    expect(delta.levels.bridge).toEqual({ stars: 1, bestScore: 12 });
   });
 
   it('splits English coins into eCoins and omits eCoins when zero (S5)', () => {
@@ -52,6 +54,44 @@ describe('session recorder', () => {
     const { delta } = r.finish();
     expect(delta.coins).toBe(5);
     expect(delta.eCoins).toBe(5);
+  });
+
+  it('English coins follow the same tiers: 5 / 2 / 0 by wrongs (R285/R286)', () => {
+    const r = make();
+    r.recordQuestion({ ...clean('sk:en-cat'), coinKind: 'E' });
+    r.recordQuestion({
+      ...clean('sk:en-dog'),
+      coinKind: 'E',
+      firstTry: false,
+      wrongAnswers: [0],
+    });
+    r.recordQuestion({
+      ...clean('sk:en-bird'),
+      coinKind: 'E',
+      firstTry: false,
+      wrongAnswers: [0, 1],
+    });
+    const { delta } = r.finish();
+    expect(delta.eCoins).toBe(7);
+    expect(delta.coins).toBe(0);
+    expect(delta.xp).toBe(15);
+  });
+
+  it('tiers by missCount even when wrongAnswers is empty (R289)', () => {
+    const r = make();
+    // A choice/match/order wrong never lands in wrongAnswers — the tier
+    // still counts it: 1 miss pays half, 2 pay nothing.
+    r.recordQuestion({ ...clean('sk:choice-a'), firstTry: false, missCount: 1 });
+    r.recordQuestion({ ...clean('sk:choice-b'), firstTry: false, missCount: 2 });
+    r.recordQuestion({ ...clean('sk:choice-c'), missCount: 0 });
+    const { delta } = r.finish();
+    expect(delta.xp).toBe(15);
+    expect(delta.coins).toBe(7);
+    // The box still sees no wrong attempts for these outcomes (R79/R90):
+    // each fact keeps its box, none drops.
+    expect(delta.facts['sk:choice-a']).toMatchObject({ a: 1, c: 1, box: 1 });
+    expect(delta.facts['sk:choice-b']).toMatchObject({ a: 1, c: 1, box: 1 });
+    expect(delta.facts['sk:choice-c']).toMatchObject({ a: 1, c: 1, box: 2 });
   });
 
   it('a session-level coinKind pays the whole run in E (English island host)', () => {

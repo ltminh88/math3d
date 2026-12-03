@@ -1,13 +1,13 @@
 // Lesson mode runs (phase 06): one lesson's 6 items through the shared practice run loop.
-// A run introduces untaught skills (unlike daily) and pays +5 coins per correct answer,
-// no streak, no finish bonus. The finish screen shows the lesson's stars before/after,
+// A run introduces untaught skills (unlike daily) and pays +5 coins per correct answer
+// (R285/R286: tiered — 2 on a second try, none from the third), no streak, no finish
+// bonus. The finish screen shows the lesson's stars before/after,
 // and a way back to the picker or straight into a replay.
 import { getLanguage } from '../i18n/i18n';
 import type { FactKey } from '../learning/fact-key';
 import { lessonByNumber, skillsOfLesson } from '../learning/kntt-lesson-index';
 import { planLessonRun } from '../learning/lesson-planner';
 import { lessonStars } from '../learning/lesson-progress';
-import { COINS_PER_CORRECT } from '../learning/scoring';
 import { mulberry32 } from '../learning/seeded-rng';
 import { isLevelRunning } from '../levels/shared/level-gates';
 import type { GameStore } from '../store/game-store-api';
@@ -17,7 +17,12 @@ import { byId } from './icons';
 import { openLessonPicker as showLessonPicker } from './lesson-picker';
 import { tl } from './lesson-practice-strings';
 import { installLessonTestHook } from './lesson-test-hook';
-import { destroyPracticeRun, isKeyRenderable, startPracticeRun } from './practice-run';
+import {
+  destroyPracticeRun,
+  isKeyRenderable,
+  type PracticeRunEarnings,
+  startPracticeRun,
+} from './practice-run';
 import { connectedStore } from './progress-sync';
 import { showToast } from './toast-and-persist';
 
@@ -74,7 +79,7 @@ export function startLessonRun(lessonN: number): void {
     seed,
     kind: 'lesson',
     titleFor: (index, total) => tl('runTitle', { n: lessonN, title, i: index + 1, total }),
-    onFinish: (correctCount) => finishLessonRun(store, lessonN, starsBefore, correctCount),
+    onFinish: (earned) => finishLessonRun(store, lessonN, starsBefore, earned),
     testHook: {
       install: installLessonTestHook,
       remove: () => {
@@ -88,14 +93,16 @@ function finishLessonRun(
   store: GameStore,
   lessonN: number,
   starsBefore: number,
-  correctCount: number,
+  earned: PracticeRunEarnings,
 ): void {
   const starsAfter = lessonStars(lessonN, store.getSnapshot().factStats);
   const stars = (n: number): string => '★'.repeat(n) + '☆'.repeat(3 - n);
-  const coins = correctCount * COINS_PER_CORRECT;
+  // R285/R286: the screen shows the coins actually earned (tiered), never
+  // correctCount × 5.
+  const coins = earned.coins;
   openDialog(
     tl('finishTitle', { n: lessonN }),
-    `<p class="dialog-copy">${tl('finishStars', { before: stars(starsBefore), after: stars(starsAfter) })}</p><p class="dialog-copy">${tl('finishCoins', { coins })}</p><div class="lesson-finish-buttons"><button type="button" class="secondary" id="lesson-replay">${tl('replay')}</button><button type="button" class="primary" id="lesson-back">${tl('backToPicker')}</button></div>`,
+    `<p class="dialog-copy">${tl('finishStars', { before: stars(starsBefore), after: stars(starsAfter) })}</p><p class="dialog-copy">${tl('finishCoins', { coins })}</p><p class="dialog-copy">${tl('firstTryLine', { n: earned.firstTry, total: earned.total })}</p><div class="lesson-finish-buttons"><button type="button" class="secondary" id="lesson-replay">${tl('replay')}</button><button type="button" class="primary" id="lesson-back">${tl('backToPicker')}</button></div>`,
     'lesson',
   );
   byId('lesson-back').onclick = () => {

@@ -1,6 +1,7 @@
 // Daily practice (phase 11): "Luyện tập hôm nay" in the shared world dialog (same layer
 // as the bridge quiz). Up to 10 items due from the Leitner boxes; × / : items use the quiz
-// dialog, `sk:` skills the step kit. +5 coins per correct answer, +10 for a counted finish.
+// dialog, `sk:` skills the step kit. +5 coins per correct answer (R285/R286: tiered —
+// 2 on a second try, none from the third), +10 for a counted finish.
 // The run loop itself lives in practice-run.ts (phase 06 extraction, no behaviour change);
 // this module only plans the daily set and shows the streak finish screen.
 import { dayNumber } from '../learning/daily-intervals';
@@ -8,7 +9,6 @@ import { dailySeed, dailyUnlocked, planDailySet } from '../learning/daily-planne
 import { DAILY_FINISH_COINS, dailyCountedToday } from '../learning/daily-streak';
 import type { FactKey } from '../learning/fact-key';
 import type { FactStat } from '../learning/learning-types';
-import { COINS_PER_CORRECT } from '../learning/scoring';
 import { isLevelRunning } from '../levels/shared/level-gates';
 import type { GameStore } from '../store/game-store-api';
 import { finishScreenHtml } from './daily-finish-screen';
@@ -21,6 +21,7 @@ import { byId } from './icons';
 import {
   destroyPracticeRun,
   isKeyRenderable,
+  type PracticeRunEarnings,
   type PracticeRunState,
   startPracticeRun,
 } from './practice-run';
@@ -94,8 +95,7 @@ function startDailyRun(store: GameStore, keys: FactKey[], today: number, seed: n
     kind: 'daily',
     titleFor: (index, total) => `${td('title')} · ${td('itemOf', { n: index + 1, total })}`,
     alreadyCounted,
-    onFinish: (correctCount, correctECoins) =>
-      void finishDailyRun(store, today, correctCount, correctECoins),
+    onFinish: (earned) => void finishDailyRun(store, today, earned),
     testHook: {
       install: installDailyTestHook,
       remove: () => {
@@ -108,8 +108,7 @@ function startDailyRun(store: GameStore, keys: FactKey[], today: number, seed: n
 async function finishDailyRun(
   store: GameStore,
   today: number,
-  correctCount: number,
-  correctECoins: number,
+  earned: PracticeRunEarnings,
 ): Promise<void> {
   let daily = store.getSnapshot().daily;
   let counted = false;
@@ -126,11 +125,15 @@ async function finishDailyRun(
     refreshHud();
   }
   // R221.4: the finish screen splits the two coins — English answers pay E (S5),
-  // the +10 finish bonus stays in T.
-  const coins =
-    (correctCount - correctECoins) * COINS_PER_CORRECT + (counted ? DAILY_FINISH_COINS : 0);
-  const eCoins = correctECoins * COINS_PER_CORRECT;
-  openDialog(td('finishTitle'), finishScreenHtml(daily, coins, eCoins, counted), 'daily');
+  // the +10 finish bonus stays in T. R285/R286: the screen shows the coins
+  // actually earned (tiered), never correctCount × 5.
+  const coins = earned.coins + (counted ? DAILY_FINISH_COINS : 0);
+  const eCoins = earned.eCoins;
+  openDialog(
+    td('finishTitle'),
+    finishScreenHtml(daily, coins, eCoins, counted, earned.firstTry, earned.total),
+    'daily',
+  );
   byId('daily-back').onclick = () => {
     destroyPracticeRun();
     closeDialog();

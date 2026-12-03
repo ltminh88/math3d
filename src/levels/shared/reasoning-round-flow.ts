@@ -126,6 +126,9 @@ export class ReasoningRoundFlow {
       wrongAnswers: [...this.wrongAnswers],
       wrongAttempts: [...this.wrongAttempts],
       bugs: [...this.questionBugs],
+      // R289: the tier reads every wrong answer (choice/match/order picks
+      // included) — `wrongAnswers` only holds numbers.
+      missCount: result.misses,
       // Anti-repeat Phase 3: the item as shown — the recorder stores its
       // fingerprint into the skill's `seen` (Phase 2), so the next run draws
       // fresh. Recording seen is not an attempt: it touches nothing else.

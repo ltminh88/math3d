@@ -65,6 +65,10 @@ export function mountTraceLetterPad(
   };
   // R246 (3): tapping the dots opens only after a miss or a hint.
   let tapOpen = false;
+  // R285/R286: total failed drags across the whole letter (S.misses resets
+  // per stroke) — the round turns this into the reward tier: 0 = full,
+  // 1 = half, 2+ = none. A demo still reports through onHintUsed as well.
+  let totalMisses = 0;
   const abort = new AbortController();
   const signal = { signal: abort.signal };
 
@@ -79,7 +83,7 @@ export function mountTraceLetterPad(
     S.done = true;
     view.lock();
     options.speak?.onSpeak();
-    hooks.onAttempt({ kind: 'trace-letter' });
+    hooks.onAttempt({ kind: 'trace-letter', misses: totalMisses });
     hooks.onSolved();
   };
 
@@ -98,6 +102,7 @@ export function mountTraceLetterPad(
       if (fromDrag && !S.missCountedThisDrag) {
         S.missCountedThisDrag = true;
         S.misses++;
+        totalMisses++;
         // R246 (3): one miss opens the tap path — the child has tried.
         tapOpen = true;
         if (S.misses >= MISSES_BEFORE_DEMO) {
