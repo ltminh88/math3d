@@ -45,7 +45,7 @@ function snapshot(profile: Profile): GameSnapshot {
 }
 const linh: Profile = {
   ...newProfile('p2', 'child'),
-  nickname: 'Linh My',
+  nickname: 'Em Thử',
   learner: 'grade1',
   avatarId: 'girl',
 };
@@ -74,15 +74,19 @@ describe('M3D8 save code', () => {
     const decoded = decodeSaveCode(encoded);
     expect(decoded).toMatchObject({
       version: 8,
-      owner: { learner: 'grade1', nickname: 'Linh My' },
+      owner: { learner: 'grade1', nickname: 'Em Thử' },
     });
   });
 
   it('round-trips a Vietnamese nickname and the same progress as M3D7', () => {
-    const minh: Profile = { ...newProfile('p1', 'child'), nickname: 'Minh Vũ', learner: 'grade3' };
+    const minh: Profile = {
+      ...newProfile('p1', 'child'),
+      nickname: 'Anh Vũ Thử',
+      learner: 'grade3',
+    };
     const v8 = decodeSaveCode(encodeSaveCodeV8(snapshot(minh), audio));
     const v7 = decodeSaveCode(encodeSaveCodeV7(snapshot(minh), audio));
-    expect(v8).toMatchObject({ owner: { learner: 'grade3', nickname: 'Minh Vũ' } });
+    expect(v8).toMatchObject({ owner: { learner: 'grade3', nickname: 'Anh Vũ Thử' } });
     expect(importOfDecodedSaveCode(v8, AT)).toEqual(importOfDecodedSaveCode(v7, AT));
   });
 

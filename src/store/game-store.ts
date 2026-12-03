@@ -260,11 +260,17 @@ export async function openGameStore(options: OpenStoreOptions = {}): Promise<Gam
     },
 
     replaceProgress(records, replaceOptions = {}) {
-      return serial(async () => {
+      return write(async () => {
         const profileId = newId();
+        const held = snapshot.profile.id;
         const profile = await inTransaction(db, async (tx) => {
-          if (replaceOptions.legacyImport && (await hasLegacyImportMarker(tx))) return undefined;
-          return writeReplacementProfile(tx, profileId, records, now(), replaceOptions);
+          if (replaceOptions.legacyImport) {
+            if (await hasLegacyImportMarker(tx)) return undefined;
+          } else {
+            // The tab replaces the child it holds, never the child active in another tab.
+            await assertActiveProfile(tx, held);
+          }
+          return writeReplacementProfile(tx, profileId, records, now(), replaceOptions, held);
         });
         if (!profile) {
           // Another tab imported first and switched the active profile: follow it.

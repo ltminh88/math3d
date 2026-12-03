@@ -1,6 +1,6 @@
 import type { FactKey } from '../learning/fact-key';
 import type { FactStat } from '../learning/learning-types';
-import { asRosterProfile, rebindReplacedSlotInTx } from './profile-roster';
+import { newRosterProfile, rebindReplacedSlotInTx } from './profile-roster';
 import { newLevelProgress, type WriteTx } from './progress-repository';
 import { migrateLevelProgress } from './save-migrations';
 import {
@@ -40,8 +40,11 @@ export interface ProgressRecords {
   rewardWeekStart?: number;
 }
 
+/** The character id of a save that never picked one (empty records, codes without `a`). */
+const DEFAULT_AVATAR_ID = 'default';
+
 export const emptyProgressRecords = (): ProgressRecords => ({
-  avatarId: 'default',
+  avatarId: DEFAULT_AVATAR_ID,
   wallet: { coins: 0, eCoins: 0, xp: 0 },
   levels: {},
   facts: {},
@@ -61,8 +64,12 @@ export async function hasLegacyImportMarker(tx: WriteTx): Promise<boolean> {
 }
 
 /**
- * Writes `records` as a brand-new guest profile and makes it the active one, inside the caller's
+ * Writes `records` as a brand-new profile and makes it the active one, inside the caller's
  * transaction. The previous profile's rows stay untouched (no delete needed, nothing to undo).
+ * With the two child profiles, the new id takes the roster slot of `heldProfileId` (the child the
+ * replacing tab holds; the grade-3 child for a legacy import) and keeps that child's name and
+ * learner; the character comes from `records` unless it is the default, else it is kept.
+ * Before the roster exists the new profile is a plain guest.
  */
 export async function writeReplacementProfile(
   tx: WriteTx,
@@ -70,23 +77,25 @@ export async function writeReplacementProfile(
   records: ProgressRecords,
   now: number,
   options: ReplaceOptions = {},
+  heldProfileId?: string,
 ): Promise<Profile> {
-  // With the two child profiles, the new id replaces the active child's roster slot and keeps
-  // who the child is (name, learner, character); before the roster it is a plain guest.
-  const slot = await rebindReplacedSlotInTx(tx, profileId, options.legacyImport === true);
+  const slot = await rebindReplacedSlotInTx(
+    tx,
+    profileId,
+    options.legacyImport === true,
+    heldProfileId,
+  );
   const equipped: EquippedCosmetics = records.cosmetics?.equipped ?? {
     vlm: {},
     avatar: {},
     decor: [],
   };
-  const base = slot
-    ? asRosterProfile(newProfile(profileId, 'child'), slot.learner)
-    : { ...newProfile(profileId, 'guest'), avatarId: records.avatarId };
+  const base = slot ? newRosterProfile(profileId, slot.learner) : newProfile(profileId, 'guest');
+  const keptAvatar = slot?.previous?.avatarId ?? base.avatarId;
   const profile: Profile = {
     ...base,
-    ...(slot?.previous
-      ? { nickname: slot.previous.nickname, avatarId: slot.previous.avatarId }
-      : {}),
+    ...(slot?.previous ? { nickname: slot.previous.nickname } : {}),
+    avatarId: !slot || records.avatarId !== DEFAULT_AVATAR_ID ? records.avatarId : keptAvatar,
     settings: { equipped },
   };
   await tx.objectStore('profiles').put(profile);

@@ -1,6 +1,6 @@
 // Switching between the two child profiles: every store (wallet, facts, levels, stickers via
-// fact boxes, purchases, daily) stays with its own child, a tab still holding the other child is
-// refused, a reset or a save-code import only touches the active child.
+// fact boxes, purchases, daily) stays with its own child; a reset or a save-code import only
+// touches the active child. Cross-tab rules: game-store-two-profiles-cross-tab.test.ts.
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 import type { SessionDelta } from '../learning/learning-types';
@@ -14,6 +14,10 @@ import { SHIPPED_M3D3_CODE } from './save-code-shipped-m3d3-fixture';
 import { SHIPPED_M3D4_CODE } from './save-code-shipped-m3d4-fixture';
 import { SHIPPED_M3D6_CODE } from './save-code-shipped-m3d6-fixture';
 import { learnerOf } from './save-schema';
+
+// Stand-in names: real names never appear in tests (the repository is public).
+const NAMES = { grade3: 'Anh Thử', grade1: 'Em Thử' };
+globalThis.__ROSTER_NICKNAMES__ = NAMES;
 
 let dbCounter = 0;
 const ids = () => {
@@ -72,7 +76,7 @@ describe.each(backends)('two child profiles on %s', (_label, sharedDb) => {
     expect(minhProgress.wallet.coins).toBe(25);
 
     await store.switchProfile(linh);
-    expect(store.getSnapshot().profile).toMatchObject({ id: linh, nickname: 'Linh My' });
+    expect(store.getSnapshot().profile).toMatchObject({ id: linh, nickname: NAMES.grade1 });
     expect(progressOf(store)).toEqual({
       factStats: {},
       levelProgress: {},
@@ -111,22 +115,6 @@ describe.each(backends)('two child profiles on %s', (_label, sharedDb) => {
     store.close();
   });
 
-  it('a tab still holding Minh Vũ after another tab switched to Linh My is refused', async () => {
-    const open = sharedDb();
-    const tabA = await open();
-    const tabB = await open();
-    const [minh, linh] = await profileIds(tabA);
-    await tabA.switchProfile(linh);
-    await expect(tabB.commitSession(play(minh, 'stale'))).rejects.toMatchObject({
-      name: 'ProfileSwitchedError',
-    });
-    expect(tabB.getSnapshot().profile.id).toBe(linh);
-    expect(tabB.getSnapshot().wallet).toEqual({ coins: 0, eCoins: 0, xp: 0 });
-    await tabA.switchProfile(minh);
-    expect(tabA.getSnapshot().wallet).toEqual({ coins: 0, eCoins: 0, xp: 0 });
-    tabA.close();
-  });
-
   it('a reset wipes only the active child and keeps who the child is', async () => {
     const store = await sharedDb()();
     const [minh, linh] = await profileIds(store);
@@ -137,7 +125,11 @@ describe.each(backends)('two child profiles on %s', (_label, sharedDb) => {
 
     await store.replaceProgress(emptyProgressRecords());
     const resetLinh = store.getSnapshot().profile;
-    expect(resetLinh).toMatchObject({ nickname: 'Linh My', learner: 'grade1', avatarId: 'girl' });
+    expect(resetLinh).toMatchObject({
+      nickname: NAMES.grade1,
+      learner: 'grade1',
+      avatarId: 'girl',
+    });
     expect(store.getSnapshot().wallet).toEqual({ coins: 0, eCoins: 0, xp: 0 });
     const [minhAfter, linhAfter] = await store.listProfiles();
     expect(minhAfter?.id).toBe(minh);
@@ -167,7 +159,7 @@ describe.each(backends)('two child profiles on %s', (_label, sharedDb) => {
 
     const imported = store.getSnapshot();
     expect(learnerOf(imported.profile)).toBe('grade1');
-    expect(imported.profile.nickname).toBe('Linh My');
+    expect(imported.profile.nickname).toBe(NAMES.grade1);
     expect(imported.wallet.xp).toBe(records.wallet.xp);
     expect(Object.keys(imported.levelProgress).sort()).toEqual(Object.keys(records.levels).sort());
     await store.switchProfile(minh);
@@ -175,14 +167,23 @@ describe.each(backends)('two child profiles on %s', (_label, sharedDb) => {
     store.close();
   });
 
-  it('a first legacy import lands in Minh Vũ', async () => {
+  it('an import restores the code character; a reset keeps the child character', async () => {
+    const store = await sharedDb()();
+    await store.replaceProgress({ ...emptyProgressRecords(), avatarId: 'girl' });
+    expect(store.getSnapshot().profile).toMatchObject({ learner: 'grade3', avatarId: 'girl' });
+    await store.replaceProgress(emptyProgressRecords());
+    expect(store.getSnapshot().profile).toMatchObject({ learner: 'grade3', avatarId: 'girl' });
+    store.close();
+  });
+
+  it('a first legacy import lands in the grade-3 child, character included', async () => {
     const store = await sharedDb()();
     const legacy =
       '{"version":1,"xp":110,"coins":40,"bridge":3,"questAccepted":true,"avatar":"girl"}';
     expect(await importLegacySave(store, legacy)).toBe('imported');
     const [minh, linh] = await store.listProfiles();
     expect(store.getSnapshot().profile.id).toBe(minh?.id);
-    expect(minh).toMatchObject({ nickname: 'Minh Vũ', learner: 'grade3' });
+    expect(minh).toMatchObject({ nickname: NAMES.grade3, learner: 'grade3', avatarId: 'girl' });
     expect(store.getSnapshot().wallet).toEqual({ xp: 110, coins: 40, eCoins: 0 });
     await store.switchProfile(linh?.id ?? '');
     expect(store.getSnapshot().wallet).toEqual({ xp: 0, coins: 0, eCoins: 0 });

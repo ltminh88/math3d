@@ -76,8 +76,7 @@ describe.each(backends)('profile state on %s', (_label, open) => {
     expect(await store.replaceProgress(imported())).toBe('replaced');
     const snap = store.getSnapshot();
     expect(snap.profile.id).not.toBe(oldId);
-    // The child's character stays with the child; the code's avatar does not replace it.
-    expect(snap.profile).toMatchObject({ avatarId: 'boy', nickname: 'Minh Vũ' });
+    expect(snap.profile.avatarId).toBe('girl');
     expect(snap.wallet).toEqual({ coins: 40, eCoins: 0, xp: 110 });
     expect(snap.gameMeta).toEqual({ table: 4, combo: 5, started: true });
     expect(snap.levelProgress.bridge).toMatchObject({ progress: 6, completedAt: 5, stars: 1 });

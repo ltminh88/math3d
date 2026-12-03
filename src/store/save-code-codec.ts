@@ -99,7 +99,7 @@ const fromBase64Url = (payload: string): string =>
 /** JSON with every non-ASCII character as a \u escape, so btoa accepts it. */
 const asciiJson = (value: unknown): string =>
   JSON.stringify(value).replace(
-    /[\u0080-￿]/g,
+    /[\u0080-\uffff]/g,
     (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`,
   );
 

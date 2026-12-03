@@ -66,7 +66,7 @@ export interface GameStore {
     records: ProgressRecords,
     options?: ReplaceOptions,
   ): Promise<'replaced' | 'already-imported'>;
-  /** The two child profiles, Minh Vũ (grade 3) first. */
+  /** The two child profiles, the grade-3 child first. */
   listProfiles(): Promise<Profile[]>;
   /**
    * Makes a roster profile the active one and loads its snapshot. Rejects (nothing written)

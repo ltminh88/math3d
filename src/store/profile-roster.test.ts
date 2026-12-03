@@ -20,6 +20,10 @@ import {
 } from './save-schema';
 import { inTransaction } from './store-transaction';
 
+// Stand-in names: real names never appear in tests (the repository is public).
+const NAMES = { grade3: 'Anh Thử', grade1: 'Em Thử' };
+globalThis.__ROSTER_NICKNAMES__ = NAMES;
+
 let dbCounter = 0;
 const freshName = () => `roster-db-${++dbCounter}`;
 const ids = (prefix = 'id') => {
@@ -72,7 +76,7 @@ const rowsOf = (rows: unknown[], profileId: string) =>
   rows.filter((r) => (r as { profileId?: string }).profileId === profileId);
 
 describe('ensureTwoProfiles', () => {
-  it('turns the existing progress into Minh Vũ without changing a row and adds an empty Linh My', async () => {
+  it('turns the existing progress into the grade-3 child without changing a row; grade 1 starts empty', async () => {
     const db = await openGameDb({ name: freshName() });
     await seedPreRosterDevice(db);
     const before = await dump(db);
@@ -102,14 +106,15 @@ describe('ensureTwoProfiles', () => {
     expect(minh).toEqual({
       ...oldProfile,
       kind: 'child',
-      nickname: 'Minh Vũ',
+      nickname: NAMES.grade3,
       learner: 'grade3',
-      avatarId: 'boy',
     });
+    // The in-game character is the child's own choice: the migration keeps it.
+    expect(minh?.avatarId).toBe('girl');
     expect(linh).toMatchObject({
       id: 'new-1',
       kind: 'child',
-      nickname: 'Linh My',
+      nickname: NAMES.grade1,
       learner: 'grade1',
       avatarId: 'girl',
     });
@@ -150,27 +155,30 @@ describe('ensureTwoProfiles', () => {
     db.close();
   });
 
-  it('a fresh device gets both profiles, Minh Vũ active, both wallets empty', async () => {
+  it('a fresh device gets both profiles, grade 3 active, both wallets empty', async () => {
     const store = await openGameStore({ db: createMemoryGameDb(), newId: ids() });
     const profiles = await store.listProfiles();
     expect(profiles.map((p) => [p.nickname, learnerOf(p), p.avatarId])).toEqual([
-      ['Minh Vũ', 'grade3', 'boy'],
-      ['Linh My', 'grade1', 'girl'],
+      [NAMES.grade3, 'grade3', 'boy'],
+      [NAMES.grade1, 'grade1', 'girl'],
     ]);
     expect(store.getSnapshot().profile.id).toBe(profiles[0]?.id);
     expect(store.getSnapshot().wallet).toEqual({ coins: 0, eCoins: 0, xp: 0 });
     store.close();
   });
 
-  it('adopts a profile an old-version tab made active as Minh Vũ, keeping Linh My', async () => {
+  it('with a roster, an active profile outside it is not adopted: grade 3 is active again', async () => {
     const db = await openGameDb({ name: freshName() });
     const roster = await ensureTwoProfiles(db, ids());
     await inTransaction(db, async (tx) => {
       await tx.objectStore('profiles').put(newProfile('from-old-tab'));
       await tx.objectStore('meta').put({ key: META_ACTIVE_PROFILE, value: 'from-old-tab' });
     });
-    expect(await ensureTwoProfiles(db, ids('x'))).toEqual({ ...roster, grade3: 'from-old-tab' });
-    expect((await readRosterProfiles(db)).map((p) => p.nickname)).toEqual(['Minh Vũ', 'Linh My']);
+    expect(await ensureTwoProfiles(db, ids('x'))).toEqual(roster);
+    expect((await db.get('meta', META_ACTIVE_PROFILE))?.value).toBe(roster.grade3);
+    expect((await readRosterProfiles(db)).map((p) => p.id)).toEqual([roster.grade3, roster.grade1]);
+    // Nothing is deleted: the outside profile's row is still there.
+    expect(await db.get('profiles', 'from-old-tab')).toBeDefined();
     db.close();
   });
 });
