@@ -49,7 +49,9 @@ export function pathScene(paths: readonly Drawn[], sideLabels: readonly PathSide
 }
 
 /** Redraws until the drawn scene lays out cleanly (deterministic per rng). */
-export function fit<T>(build: () => (T & { scene: GeoScene }) | null): T & { scene: GeoScene } {
+export function fitScene<T>(
+  build: () => (T & { scene: GeoScene }) | null,
+): T & { scene: GeoScene } {
   for (;;) {
     const out = build();
     if (out && out.scene.kind === 'point-path' && layoutPointPath(out.scene)) return out;

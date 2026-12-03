@@ -1,4 +1,4 @@
-// KNTT B7/B8/B28/B43/B58: length of a polyline (đường gấp khúc) = the sum of its sides. Sides
+// KNTT B7/B8/B43/B58: length of a polyline (đường gấp khúc) = the sum of its sides. Sides
 // are 2–15 cm (12–48 mm in the cm + mm form), drawn to scale (point-path-templates), so the
 // picture always agrees with the numbers. Every scene is checked by the layout before use.
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
@@ -9,7 +9,7 @@ import { pickPolylineForm } from './point-path-forms';
 import { compareTwo, mixedUnits } from './polyline-mixed-compare-generators';
 import {
   cmLengths,
-  fit,
+  fitScene,
   POLYLINE_ID as ID,
   LETTER_SETS,
   labelsOf,
@@ -39,7 +39,7 @@ export const geoPolylineLength: GeoGenerator = (rng, tier) => {
     d,
     lengths,
     scene: s,
-  } = fit(() => {
+  } = fitScene(() => {
     const lengths = form === 'equal-sides' ? Array(n).fill(a) : cmLengths(rng, count);
     const d = onePath(rng, lengths, letters);
     const labels = form === 'scene-sum' && d ? labelsOf(d, lengths, []) : [];

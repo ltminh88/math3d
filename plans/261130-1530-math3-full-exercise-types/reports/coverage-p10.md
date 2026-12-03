@@ -3,7 +3,7 @@
 Phase: 10 of "Toán 3 đủ dạng bài" (`plans/261130-1530-math3-full-exercise-types/`).
 Branch: `reviewer/math3-p10-polyline-collinear`, from `main` (not stacked on
 Phase 9; owner is now the reviewer). Audit: `research/audit-math-sgk-coverage.md`
-§1 B7, B8, B16, B28, B43, B58, B79; §3 items 1–2; §4 gap 4. Counts and generic
+§1 B7, B8, B16, B43, B58, B79 (B28 dropped, see below); §3 items 1–2; §4 gap 4. Counts and generic
 type names only, no book sentences, numbers or pictures.
 
 ## What this phase adds
@@ -44,13 +44,15 @@ scene it cannot lay out, and a test sweeps 400 seeds × 3 tiers × 2 skills.
 | B8 (mixed practice, T1) | polyline length | none | + polyline forms (via mix of B7) + collinear (via B7) |
 | B16 (midpoint, T1) | three points in a line | none | + collinear forms (pick, true/false, count) |
 | B22 (mixed practice, T1) | — (reviews B16) | — | + collinear forms via mix of B16 |
-| B28 (two-step problems, T1) | polyline length as a sum | none | + polyline forms |
 | B43 (review geometry + measurement, T1) | polyline with mm | none | + polyline forms incl. cm + mm (T3) |
 | B58 (mixed practice, T2) | polyline length | none | + polyline forms |
 | B79 (review geometry + measurement, T2) | three points in a line | none | + collinear forms via mix of B16 |
 
 ## What stays open in these lessons
 
+- B28 (two-step word problems): not linked. The audit lists a polyline type
+  there, but the lesson is fully covered by the `wp-*` skills and the type
+  cannot be verified by name, so the reviewer dropped the link (R: P10 review).
 - Drawing a polyline / measuring sides with a real ruler (M3: dropped; the
   to-scale picture is read, not measured).
 - B7 solids (cylinder, sphere) — Phase 11.
@@ -72,5 +74,5 @@ scene it cannot lay out, and a test sweeps 400 seeds × 3 tiers × 2 skills.
 Table A distinct: geo-polyline-length T1 1908 / T2 1811 / T3 1935;
 geo-collinear 2000 / 2000 / 2000. Bars (≥ 1500) in `repeat-report.test.ts`.
 Lesson repeat (10 replays, fresh draw + box advance): B16 0.300 → 0.117 (the new
-skill shares the run); B7, B8, B22, B28, B43, B58, B79 all 0.000. Pinned counts
+skill shares the run); B7, B8, B22, B43, B58, B79 all 0.000. Pinned counts
 updated: B16 0.3 → 0.117; the table-lesson counts are unchanged (19 / 3).

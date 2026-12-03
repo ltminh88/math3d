@@ -102,7 +102,7 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
     if (totals[0] === totals[1]) expect(right?.key).toBe('polySame');
     else
       expect(right?.params?.s).toBe(
-        (s.paths[totals[0]! > totals[1]! ? 0 : 1] as string[]).join(''),
+        (s.paths[(totals[0] ?? 0) > (totals[1] ?? 0) ? 0 : 1] as string[]).join(''),
       );
   },
   colPickLook: (i) => {
@@ -130,7 +130,7 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
 describe('polyline + collinear generators (Math Phase 10)', () => {
   it('dispatch and catalog know both skills, with their lessons', () => {
     for (const id of IDS) expect(isGeometrySkill(id), id).toBe(true);
-    expect(skillEntry('geo-polyline-length')?.lesson).toBe('T1 B7, B28, B43, T2 B58');
+    expect(skillEntry('geo-polyline-length')?.lesson).toBe('T1 B7, B43, T2 B58');
     expect(skillEntry('geo-collinear')?.lesson).toBe('T1 B7, B16');
   });
 

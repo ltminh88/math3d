@@ -129,9 +129,10 @@ describe('skillsOfLesson', () => {
     ]);
   });
 
-  it('Math P10: polyline in B7/B8/B28/B43/B58, collinear in B7/B8/B16/B22/B79', () => {
-    for (const n of [7, 8, 28, 43, 58])
+  it('Math P10: polyline in B7/B8/B43/B58 (not B28), collinear in B7/B8/B16/B22/B79', () => {
+    for (const n of [7, 8, 43, 58])
       expect(skillsOfLesson(n), `B${n}`).toContain('sk:geo-polyline-length');
+    expect(skillsOfLesson(28)).not.toContain('sk:geo-polyline-length');
     for (const n of [7, 8, 16, 22, 79])
       expect(skillsOfLesson(n), `B${n}`).toContain('sk:geo-collinear');
   });

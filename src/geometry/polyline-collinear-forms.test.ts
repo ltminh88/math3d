@@ -45,7 +45,9 @@ describe('polyline + collinear forms (Math Phase 10, M5)', () => {
           if (!firstByKey.has(k)) firstByKey.set(k, item);
           prints.set(k, (prints.get(k) ?? new Set()).add(itemFingerprint(item)));
         }
-        expect([...keys].sort(), `${id} t${tier}`).toEqual([...KEYS_BY_TIER[id]![tier]].sort());
+        expect([...keys].sort(), `${id} t${tier}`).toEqual(
+          [...(KEYS_BY_TIER[id]?.[tier] ?? [])].sort(),
+        );
       }
       const firsts = [...firstByKey.values()].map(itemFingerprint);
       expect(new Set(firsts).size).toBe(firsts.length);

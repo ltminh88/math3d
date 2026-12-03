@@ -4,6 +4,6 @@
 import { entry, type SkillEntry, t1, t2 } from '../learning/skill-entry';
 
 export const GEOMETRY_ENTRIES: readonly SkillEntry[] = Object.freeze([
-  entry('geo-polyline-length', 'geometry', [t1(7, 28, 43), t2(58)]),
+  entry('geo-polyline-length', 'geometry', [t1(7, 43), t2(58)]),
   entry('geo-collinear', 'geometry', [t1(7, 16)]),
 ]);

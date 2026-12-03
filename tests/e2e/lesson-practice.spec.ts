@@ -481,20 +481,24 @@ test('run B7: three runs cover all 14 skills, stars show after the third, coins 
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 });
 
-test('run B28: the polyline item draws its path and is solved by tap (Math P10)', async ({
+test('run B7: the polyline item draws its path and is solved by tap (Math P10)', async ({
   page,
 }, info) => {
   const touch = isTouch(info);
   await pinProfileUuid(page);
   await boot(page);
   await unpinProfileUuid(page);
+  // Every other B7 skill is seeded at box 5, so the run leads with the two
+  // unseen Math P10 skills and always plays the polyline; a fresh polyline
+  // (box 1) shows its T1 form: lengths in the text, the path drawn bare.
+  const others = skillsOfLesson(7).filter(
+    (k) => k !== 'sk:geo-polyline-length' && k !== 'sk:geo-collinear',
+  );
+  const seeded = Object.fromEntries(others.map((k) => [k, { box: 5, attempts: 5, correct: 5 }]));
+  await page.evaluate((st) => window.__game?.seedFactStats(st), seeded);
   await openPicker(page, touch);
-  await openTopic(page, 4, touch);
-  await pickLesson(page, 28, touch);
-  await expect(page.locator('#dialog-content')).toContainText('Bài 28 ·');
-  // B28 has five skills (four two-step word problems + the polyline), so a
-  // 6-item run always plays the polyline; a fresh child meets its T1 form:
-  // side lengths in the text, the path drawn without lengths.
+  await pickLesson(page, 7, touch);
+  await expect(page.locator('#dialog-content')).toContainText('Bài 7 ·');
   let sawPolyline = 0;
   for (;;) {
     const state = await page.evaluate(() => window.__lesson?.state() ?? null);
@@ -518,7 +522,7 @@ test('run B28: the polyline item draws its path and is solved by tap (Math P10)'
     else await next.click();
   }
   expect(sawPolyline).toBeGreaterThanOrEqual(1);
-  await expect(page.locator('#dialog-content')).toContainText('Xong bài 28!');
+  await expect(page.locator('#dialog-content')).toContainText('Xong bài 7!');
   await waitDialogSettled(page);
   await page.locator('#close-dialog').click();
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');

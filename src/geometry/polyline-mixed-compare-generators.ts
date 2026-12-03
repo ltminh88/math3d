@@ -9,7 +9,7 @@ import { geoItem, qtyChoiceStep } from './geometry-distractors';
 import {
   cmLengths,
   type Drawn,
-  fit,
+  fitScene,
   LETTER_SETS,
   labelsOf,
   onePath,
@@ -34,7 +34,7 @@ export function mixedUnits(rng: Rng, tier: SkillTier, letters: readonly string[]
     values,
     mm,
     scene: s,
-  } = fit(() => {
+  } = fitScene(() => {
     const units = shuffle(rng, ['cm', 'mm', pick(rng, ['cm', 'mm'] as const)] as const);
     const values = units.map((u) => (u === 'cm' ? randInt(rng, 2, 5) : pickMm(rng)));
     const mm = values.map((v, i) => (units[i] === 'cm' ? v * 10 : v));
@@ -63,7 +63,7 @@ export function compareTwo(rng: Rng, tier: SkillTier): GeoItem {
     totals,
     names,
     scene: s,
-  } = fit(() => {
+  } = fitScene(() => {
     const l1 = cmLengths(rng, randInt(rng, 2, 3), 4);
     const l2 = cmLengths(rng, randInt(rng, 2, 3), 4);
     if ((sum(l1) === sum(l2)) !== same) return null;
