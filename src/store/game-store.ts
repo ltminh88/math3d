@@ -13,6 +13,7 @@ import { newId as randomId } from './new-id';
 import { openDbOrMemory } from './open-game-db-with-memory-fallback';
 import { hasLegacyImportMarker, writeReplacementProfile } from './profile-replacement';
 import { loadOrCreateActiveProfile } from './profile-repository';
+import { readRosterProfiles, switchActiveProfileInTx } from './profile-roster';
 import {
   appendOutbox,
   applyDelta,
@@ -273,6 +274,16 @@ export async function openGameStore(options: OpenStoreOptions = {}): Promise<Gam
         snapshot = await loadSnapshot(db, profile);
         notify(snapshotListeners, snapshot);
         return 'replaced';
+      });
+    },
+
+    listProfiles: () => readRosterProfiles(db),
+
+    switchProfile(profileId) {
+      return serial(async () => {
+        const profile = await inTransaction(db, (tx) => switchActiveProfileInTx(tx, profileId));
+        snapshot = await loadSnapshot(db, profile);
+        notify(snapshotListeners, snapshot);
       });
     },
 

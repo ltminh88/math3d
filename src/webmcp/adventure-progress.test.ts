@@ -19,9 +19,13 @@ describe('read_adventure_progress payload', () => {
       coins: 40,
       level: 3,
       bridgeProgress: 4,
-      avatarId: 'girl',
+      // The legacy save lands in the older child's profile, whose character is the boy.
+      avatarId: 'boy',
     });
     expect(Object.keys(progress)).not.toContain('profileId');
+    // The child's name stays on the device: never in what the page exposes to agents.
+    expect(store.getSnapshot().profile.nickname).not.toBe('');
+    expect(JSON.stringify(progress)).not.toContain(store.getSnapshot().profile.nickname);
     store.close();
   });
 });

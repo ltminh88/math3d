@@ -37,11 +37,11 @@ async function allOutbox(name: string) {
 }
 
 describe('game store', () => {
-  it('bootstraps a guest profile once and reloads an identical snapshot', async () => {
+  it('bootstraps the child profiles once and reloads an identical snapshot', async () => {
     const name = freshName();
     const store = await openGameStore({ dbName: name, newId: ids() });
     const { profile } = store.getSnapshot();
-    expect(profile).toMatchObject({ kind: 'guest', unlockFailures: 0 });
+    expect(profile).toMatchObject({ kind: 'child', learner: 'grade3', unlockFailures: 0 });
     await store.commitSession(session(profile.id, 'b1'));
     const before = store.getSnapshot();
     store.close();

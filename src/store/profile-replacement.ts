@@ -1,5 +1,6 @@
 import type { FactKey } from '../learning/fact-key';
 import type { FactStat } from '../learning/learning-types';
+import { asRosterProfile, rebindReplacedSlotInTx } from './profile-roster';
 import { newLevelProgress, type WriteTx } from './progress-repository';
 import { migrateLevelProgress } from './save-migrations';
 import {
@@ -70,13 +71,24 @@ export async function writeReplacementProfile(
   now: number,
   options: ReplaceOptions = {},
 ): Promise<Profile> {
-  const base = newProfile(profileId, 'guest');
+  // With the two child profiles, the new id replaces the active child's roster slot and keeps
+  // who the child is (name, learner, character); before the roster it is a plain guest.
+  const slot = await rebindReplacedSlotInTx(tx, profileId, options.legacyImport === true);
   const equipped: EquippedCosmetics = records.cosmetics?.equipped ?? {
     vlm: {},
     avatar: {},
     decor: [],
   };
-  const profile: Profile = { ...base, avatarId: records.avatarId, settings: { equipped } };
+  const base = slot
+    ? asRosterProfile(newProfile(profileId, 'child'), slot.learner)
+    : { ...newProfile(profileId, 'guest'), avatarId: records.avatarId };
+  const profile: Profile = {
+    ...base,
+    ...(slot?.previous
+      ? { nickname: slot.previous.nickname, avatarId: slot.previous.avatarId }
+      : {}),
+    settings: { equipped },
+  };
   await tx.objectStore('profiles').put(profile);
   await tx.objectStore('wallet').put({
     profileId,
@@ -107,7 +119,7 @@ export async function writeReplacementProfile(
   // An import always creates a new profile id, so the active profile's week record
   // would be orphaned and the limit lost (buy, re-import the pre-buy code, buy again).
   // Keep the later of the stored week and the code's week.
-  const activeId = (await meta.get(META_ACTIVE_PROFILE))?.value;
+  const activeId = slot?.previous?.id ?? (await meta.get(META_ACTIVE_PROFILE))?.value;
   const oldWeek =
     typeof activeId === 'string' && activeId !== profileId
       ? parseRewardWeekRecord((await meta.get(metaRewardWeekKey(activeId)))?.value)

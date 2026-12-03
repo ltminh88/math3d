@@ -68,13 +68,13 @@ const code = (version: number, payload: unknown): string => {
 };
 
 describe('M3D7 save code', () => {
-  it('is the version export writes', () => {
-    expect(SAVE_CODE_VERSION).toBe(7);
+  it('is still encoded for tests (export moved on to M3D8)', () => {
+    expect(SAVE_CODE_VERSION).toBe(8);
     expect(encodeSaveCodeV7(snapshot(), audio)).toMatch(/^M3D7-[A-Za-z0-9_-]+-[0-9a-f]{8}$/);
   });
 
-  it('a version 8 code is rejected', () => {
-    expect(reason(() => decodeSaveCode(code(8, {})))).toBe('version');
+  it('a version 9 code is rejected', () => {
+    expect(reason(() => decodeSaveCode(code(9, {})))).toBe('version');
   });
 
   it('old shipped codes M3D2–M3D4 and M3D6 still import to exactly what they shipped', () => {
