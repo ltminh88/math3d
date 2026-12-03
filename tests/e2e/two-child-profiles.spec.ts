@@ -14,8 +14,18 @@ import { readTableQuestion } from './table-question-parser';
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
 
-const MINH = 'Minh Vũ';
-const LINH = 'Linh My';
+// Stand-in names (src/store/roster-identities.ts): no real name in a test file or its traces.
+const MINH = 'Anh Thử';
+const LINH = 'Em Thử';
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(
+    (names) => {
+      (globalThis as { __ROSTER_NICKNAMES__?: unknown }).__ROSTER_NICKNAMES__ = names;
+    },
+    { grade3: MINH, grade1: LINH },
+  );
+});
 
 function presser(info: TestInfo): (target: Locator) => Promise<void> {
   return info.project.use.hasTouch === true ? (t) => t.tap() : (t) => t.click();
@@ -65,10 +75,16 @@ test('each child keeps their own coins; switching back shows them intact', async
   await expect(picker.locator('.profile-card .profile-grade')).toHaveText(['Lớp 3', 'Lớp 1']);
   // First launch: the older child holds the device's progress and is highlighted.
   await expect(picker.locator('.profile-card.selected')).toContainText(MINH);
+  await expect(picker.locator('.profile-card .profile-face')).toHaveText(['👦', '👧']);
   const cardBox = await picker.locator('.profile-card').first().boundingBox();
   expect(cardBox?.height ?? 0).toBeGreaterThanOrEqual(44);
+  // The game behind the picker cannot be reached while it is open.
+  await expect(page.locator('#welcome')).toHaveJSProperty('inert', true);
 
   await pickProfile(page, MINH);
+  // A closed picker keeps no card, so no name stays in the page.
+  await expect(picker.locator('.profile-card')).toHaveCount(0);
+  await expect(page.locator('#welcome')).toHaveJSProperty('inert', false);
   await earnPracticeCoins(page, press, 1);
   await expect(page.locator('#coins')).toHaveText('5');
 
@@ -94,6 +110,37 @@ test('each child keeps their own coins; switching back shows them intact', async
   await expect(picker.locator('.profile-card.selected')).toContainText(MINH);
   await pickProfile(page, LINH);
   await expect(page.locator('#coins')).toHaveText('10');
+  await switchPlayerFromSettings(page, press);
+  await pickProfile(page, MINH);
+  await expect(page.locator('#coins')).toHaveText('5');
+});
+
+test('a reset wipes only the child playing and keeps their character', async ({ page }, info) => {
+  const press = presser(info);
+  await page.goto('/');
+  await waitForStoreBoot(page, { keepPicker: true });
+  await pickProfile(page, MINH);
+  await earnPracticeCoins(page, press, 1);
+  await switchPlayerFromSettings(page, press);
+  await pickProfile(page, LINH);
+  await earnPracticeCoins(page, press, 1);
+  await expect(page.locator('#avatar-face')).toHaveText('👧');
+
+  await press(page.locator('#settings'));
+  await waitDialogSettled(page);
+  await press(page.locator('#reset-progress'));
+  await waitDialogSettled(page);
+  await expect(page.locator('#reset-who')).toContainText(LINH);
+  await press(page.locator('#confirm-reset'));
+  await expect(page.locator('#welcome')).toBeVisible();
+  await expect(page.locator('#coins')).toHaveText('0');
+  await expect(page.locator('#avatar-face')).toHaveText('👧');
+
+  await page.reload();
+  await waitForStoreBoot(page, { keepPicker: true });
+  await pickProfile(page, LINH);
+  await expect(page.locator('#coins')).toHaveText('0');
+  await expect(page.locator('#avatar-face')).toHaveText('👧');
   await switchPlayerFromSettings(page, press);
   await pickProfile(page, MINH);
   await expect(page.locator('#coins')).toHaveText('5');

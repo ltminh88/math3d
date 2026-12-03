@@ -54,6 +54,8 @@ export async function runScenario(browser, project, scenario, outDir, written, f
     await page.addInitScript(
       ({ seed, clockStart, storage }) => {
         window.__PARITY_SEED__ = seed;
+        // Committed baselines never show a child's real name (src/store/roster-identities.ts).
+        window.__ROSTER_NICKNAMES__ = { grade3: 'Bạn Lớp Ba', grade1: 'Bạn Lớp Một' };
         window.__PARITY_CLOCK_START__ = clockStart;
         for (const [k, v] of Object.entries(storage)) localStorage.setItem(k, v);
       },
