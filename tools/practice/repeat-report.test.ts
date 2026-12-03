@@ -333,7 +333,12 @@ describe('repeat meter guard', () => {
     // pools on purpose — only realistic (object, length) pairs remain — so
     // the ruler bars were re-pinned below the new measured pools (t2 309,
     // t3 801) in the same PR.
-    expect(countSkill('meas-len-add-sub', 2, POOL_OPTS).distinct).toBeGreaterThanOrEqual(1600);
+    // R301: the sub pool shrank when the cut was capped at 3/4 of the
+    // original (realism over pool, R295 precedent) — measured 1527.
+    // R302: the add pool shrank when the joined piece got a 1/5 floor and
+    // the joined length had to fit the object (same precedent) — measured
+    // 1453 (t3 1519, bar unchanged).
+    expect(countSkill('meas-len-add-sub', 2, POOL_OPTS).distinct).toBeGreaterThanOrEqual(1400);
     expect(countSkill('meas-len-add-sub', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(1400);
     expect(countSkill('meas-ruler-read', 2, POOL_OPTS).distinct).toBeGreaterThanOrEqual(280);
     expect(countSkill('meas-ruler-read', 3, POOL_OPTS).distinct).toBeGreaterThanOrEqual(720);
