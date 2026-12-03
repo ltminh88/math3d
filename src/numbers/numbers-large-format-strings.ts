@@ -13,8 +13,7 @@ export const numbersLargeFormatStrings = {
     compareSum: 'So sánh: {expr} và {b}.',
     missingDigitCompare: 'Thay dấu ? bằng một chữ số để có: {a} {sign} {b}.',
     askAllDigits: 'Những chữ số nào thay được? Chọn tất cả.',
-    digitCards:
-      'Có bốn tấm thẻ ghi các chữ số {digits}. Xếp cả bốn tấm thẻ thành một số có bốn chữ số.',
+    digitCards: 'Có bốn tấm thẻ ghi số {digits}. Xếp cả bốn tấm thẻ thành một số có bốn chữ số.',
     askCardsLargest: 'Số lớn nhất xếp được là số nào?',
     askCardsSmallest: 'Số bé nhất xếp được là số nào?',
     digitRiddle:
@@ -34,7 +33,7 @@ export const numbersLargeFormatStrings = {
     missingDigitCompare: 'Replace ? with one digit so that: {a} {sign} {b}.',
     askAllDigits: 'Which digits work? Choose them all.',
     digitCards:
-      'Four cards show the digits {digits}. Put all four cards together to make a four-digit number.',
+      'Four cards show {digits}. Put all four cards together to make a four-digit number.',
     askCardsLargest: 'What is the largest number you can make?',
     askCardsSmallest: 'What is the smallest number you can make?',
     digitRiddle:

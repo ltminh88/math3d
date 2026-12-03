@@ -1,6 +1,6 @@
 // Math plan Phase 7 (KNTT B45 / B59): make the largest and smallest four-digit
-// number from four digit cards (T2+ of num-place-value-10000; a 0 card from T3,
-// never in front) and the digit riddle — two place clues and "the rest are k"
+// number from four digit cards (T2+ of num-place-value-10000; a 0 card in half
+// of T2 and always at T3, never in front) and the digit riddle — two place clues and "the rest are k"
 // name one five-digit number (T3 of num-expand-100000, MCQ).
 import { type Rng, randInt, shuffle } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
@@ -37,9 +37,18 @@ const PLACES: readonly PlaceName[] = ['tenThousands', 'thousands', 'hundreds', '
  * digit for every other place. The rest are 0 only when the ten-thousands digit
  * is given (no leading zero). Options: the right number, the two clue digits
  * swapped, a clue digit one place off, then the tagged number distractors — any
- * number but the right one breaks a clue.
+ * number but the right one breaks a clue. Every option is a five-digit number,
+ * like the answer the story names; a draw with fewer than two such distractors
+ * is redrawn.
  */
 export function digitRiddle(rng: Rng, tier: SkillTier, skillId: string): PracticeItem {
+  for (;;) {
+    const item = riddleDraw(rng, tier, skillId);
+    if (item) return item;
+  }
+}
+
+function riddleDraw(rng: Rng, tier: SkillTier, skillId: string): PracticeItem | undefined {
   const [i, j] = shuffle(rng, [0, 1, 2, 3, 4])
     .slice(0, 2)
     .sort((x, y) => x - y) as [number, number];
@@ -61,8 +70,9 @@ export function digitRiddle(rng: Rng, tier: SkillTier, skillId: string): Practic
     misconception: 'swapped-digits',
   };
   const candidates = [swapped, ...moved, ...taggedDistractors(n, RANGE_100000)].filter(
-    (c) => c.value > 0 && c.value < RANGE_100000 && c.value !== n,
+    (c) => c.value >= RANGE_100000 / 10 && c.value < RANGE_100000 && c.value !== n,
   );
+  if (new Set(candidates.map((c) => c.value)).size < 2) return undefined;
   const story = ref('digitRiddle', {
     p1: `i:${PLACES[i]}`,
     d1,

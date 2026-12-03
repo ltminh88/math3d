@@ -122,6 +122,6 @@ export function largeNumberLine(rng: Rng, tier: SkillTier, s: LargeSkill): Pract
     tier,
     ref('numberLineRead'),
     steps,
-    numberLineScene(marks, missing, 1),
+    numberLineScene(marks, missing, gap),
   );
 }

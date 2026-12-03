@@ -108,6 +108,26 @@ describe('Phase 7 number forms', () => {
     });
   });
 
+  it('digit riddle: every option is a five-digit number, 3–4 options (R review)', () => {
+    for (let seed = 0; seed <= 2000; seed++) {
+      const item = numberItemForSkill('num-expand-100000', mulberry32(seed), 3);
+      if (item.story.key !== 'digitRiddle') continue;
+      const step = item.steps[0];
+      if (step?.kind !== 'choice') throw new Error('digitRiddle needs a choice step');
+      expect(step.options.length, `seed ${seed}`).toBeGreaterThanOrEqual(3);
+      for (const o of step.options)
+        expect(String(o.label.params?.n), `seed ${seed} option`).toMatch(/^[1-9]\d{4}$/);
+    }
+  });
+
+  it('number line: the scene step is the real gap between marks', () => {
+    sweep('num-read-write-100000', (item) => {
+      if (item.story.key !== 'numberLineRead') return;
+      const scene = item.scene as unknown as { marks: number[]; step: number };
+      expect(scene.step).toBe((scene.marks[1] as number) - (scene.marks[0] as number));
+    });
+  });
+
   it('missing-digit compare offers 4 digit chips and the prefix matches', () => {
     sweep('num-compare-100000', (item) => {
       if (item.story.key !== 'missingDigitCompare') return;
@@ -145,8 +165,8 @@ describe('Phase 7 Vietnamese wording', () => {
       `Thay dấu ? bằng một chữ số để có: 52${NB}?17 > 52${NB}817.`,
     );
     expect(r('askAllDigits')).toBe('Những chữ số nào thay được? Chọn tất cả.');
-    expect(r('digitCards', { digits: '3, 0, 8, 5' })).toBe(
-      'Có bốn tấm thẻ ghi các chữ số 3, 0, 8, 5. Xếp cả bốn tấm thẻ thành một số có bốn chữ số.',
+    expect(r('digitCards', { digits: '0, 0, 3, 5' })).toBe(
+      'Có bốn tấm thẻ ghi số 0, 0, 3, 5. Xếp cả bốn tấm thẻ thành một số có bốn chữ số.',
     );
     expect(r('askCardsLargest')).toBe('Số lớn nhất xếp được là số nào?');
     expect(r('askCardsSmallest')).toBe('Số bé nhất xếp được là số nào?');
