@@ -131,6 +131,21 @@ The family passphrase lives only in the Vercel env var `ENGLISH_PACK_PASSPHRASE`
 comment or log. Without the env var the function answers 503 and the game stays
 fully playable on its own content.
 
+Passphrase strength: Hobby has no built-in rate limit and the ~400 ms failure
+delay only slows one connection, so the passphrase itself is the defence. Use at
+least 16 characters — ideally 4 random words (e.g. picked with dice from a word
+list, not a phrase from a book or song) — plain ASCII letters, digits and
+spaces only, no Vietnamese diacritics (a tablet keyboard may send a different
+Unicode form of the same letter, and the compare is byte-exact). Change it by
+editing the env var and redeploying; every device then re-asks once (401
+clears the stored passphrase, the stored pack stays).
+
+Optional rate limit: in the Vercel dashboard (project `mathgame` → Firewall →
+Rules) add a custom rule — "Request path equals `/api/english-pack`" → Rate
+limit, e.g. 10 requests per 60 s per IP, action deny (429). The client treats
+any non-200 other than 401 as "pack unavailable", so a limited family device
+just retries later. Check the plan's current firewall limits before relying on it.
+
 The function is never committed. `tools/english-pack/emit-pack-function.mjs`
 writes it into the built deploy folder as `api/english-pack.mjs` (a zero-config
 Vercel Node function, default export `(req, res)`), inlining whatever local packs
@@ -148,9 +163,11 @@ npm run pack:emit        # overlap check per book + emit api/english-pack.mjs + 
 npx vercel@65.9.0 deploy .preview/deploy --prod --yes --project mathgame
 ```
 
-`pack:emit` fails (exit 1) when an own sentence in `src/english/content/**`
-equals a pack sentence, when any static file outside `api/` carries a pack string
-(≥ 12 chars), or when the function file exceeds its size cap (45 MB). It must run
+`pack:emit` fails (exit 1) when an own string in `src/english/content/**`
+equals a pack sentence or contains one of 3+ words, when any deployed file other
+than `api/english-pack.mjs` carries a pack string (≥ 8 chars with a space, ≥ 12
+without; word arrays also as joined text and as JSON), or when the function file
+exceeds its size cap (45 MB). It must run
 after the build and before the deploy; a fresh build (`--emptyOutDir`) drops any
 old `api/` folder.
 

@@ -75,7 +75,7 @@ function parseBody(raw: unknown): Record<string, unknown> | null {
 function passphraseMatches(given: string, expected: string): boolean {
   const a = createHash('sha256').update(given, 'utf8').digest();
   const b = createHash('sha256').update(expected, 'utf8').digest();
-  return timingSafeEqual(a, b) && given.length === expected.length;
+  return timingSafeEqual(a, b);
 }
 
 function isValidStage(stage: unknown, max: number): boolean {

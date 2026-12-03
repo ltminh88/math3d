@@ -37,6 +37,11 @@ describe('normalizeSentence', () => {
     expect(normalizeSentence('  The QUOKKA,  hums… softly!! ')).toBe('the quokka hums softly');
     expect(normalizeSentence('It’s a pen.')).toBe(normalizeSentence("it's a pen"));
   });
+
+  it('turns hyphens into spaces and keeps non-ASCII letters', () => {
+    expect(normalizeSentence('A blue-green kite')).toBe('a blue green kite');
+    expect(normalizeSentence('Café crème, señor!')).toBe('café crème señor');
+  });
 });
 
 describe('packSentences', () => {
@@ -73,6 +78,17 @@ describe('extractSourceSentences', () => {
       "    { words: [\"It's\", 'a', 'pen'] },",
     ].join('\n');
     expect(extractSourceSentences(source)).toEqual([{ sentence: 'its a pen', line: 5 }]);
+  });
+});
+
+describe('findSentenceOverlaps (substring)', () => {
+  it('flags a pack sentence of 3+ words inside a longer own string, on word boundaries', () => {
+    const files = {
+      'a.ts': "x = 'Look! The quokka hums softly today.';",
+      'b.ts': "y = 'Zibbet owns kitesurfing gear.';",
+      'c.ts': "z = 'Big quokka naps here.';",
+    };
+    expect(findSentenceOverlaps(packSentences(pack), files)).toEqual([{ file: 'a.ts', line: 1 }]);
   });
 });
 

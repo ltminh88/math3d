@@ -1,15 +1,22 @@
-// Overlap check: no own sentence in src/english/content/** may equal a pack
-// sentence. Both sides are normalized (case, punctuation, curly quotes,
-// whitespace). Own sentences are read from the source text — quoted string
-// literals plus string arrays joined with spaces (word-order sentences) — so
-// no content module has to be imported. Results name file:line only.
+// Overlap check: no own string in src/english/content/** may equal a pack
+// sentence, nor contain a pack sentence of 3+ words (on word boundaries).
+// Both sides are normalized (case, punctuation incl. curly quotes, hyphen as a
+// space, whitespace; non-ASCII letters kept). Own sentences are read from the
+// source text — quoted string literals plus string arrays joined with spaces
+// (word-order sentences) — so no content module has to be imported. Results
+// name file:line only.
+// Known gaps: strings built at runtime (concatenation, `${}` templates,
+// helpers that assemble words) are not seen; a literal spanning a line break
+// or split across several literals is read piecewise; a 2-word pack sentence
+// is only caught on exact equality; paraphrase is never detected.
 import type { LocalPackFile } from './pack-handler';
 import { collectLeaves } from './pack-leak-scan';
 
 export function normalizeSentence(text: string): string {
   return text
     .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, '')
+    .replace(/-/g, ' ')
+    .replace(/[^\p{L}\p{N}\s]/gu, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -62,17 +69,20 @@ export interface OverlapHit {
   readonly line: number;
 }
 
-/** Content locations (file → source text) whose sentence equals a pack sentence. */
+/** Content locations (file → source text) whose string equals or contains a pack sentence. */
 export function findSentenceOverlaps(
   packNormalized: readonly string[],
   files: Readonly<Record<string, string>>,
 ): OverlapHit[] {
   const pack = new Set(packNormalized);
+  const long = packNormalized.filter((p) => p.split(' ').length >= 3).map((p) => ` ${p} `);
+  const matches = (own: string): boolean =>
+    pack.has(own) || long.some((p) => ` ${own} `.includes(p));
   const hits: OverlapHit[] = [];
   for (const [file, source] of Object.entries(files)) {
     const lines = new Set<number>();
     for (const { sentence, line } of extractSourceSentences(source)) {
-      if (pack.has(sentence)) lines.add(line);
+      if (matches(sentence)) lines.add(line);
     }
     for (const line of [...lines].sort((a, b) => a - b)) hits.push({ file, line });
   }

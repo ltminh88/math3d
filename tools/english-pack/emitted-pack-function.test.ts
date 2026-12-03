@@ -94,6 +94,31 @@ describe('emitted api/english-pack.mjs', () => {
     expect((await call('POST', { passphrase: FAKE, part: 'items' })).status).toBe(503);
   });
 
+  it('500 server-error (JSON, no-store) when the body stream errors mid-read', async () => {
+    process.env[ENV] = FAKE;
+    async function* failing() {
+      yield Buffer.from('{"pass');
+      throw new Error('socket reset');
+    }
+    const req = Object.assign(Readable.from(failing()), { method: 'POST' });
+    const headers: Record<string, string> = {};
+    let text = '';
+    const res = {
+      statusCode: 0,
+      setHeader: (k: string, v: string) => {
+        headers[k.toLowerCase()] = v;
+      },
+      end: (chunk?: string) => {
+        text = chunk ?? '';
+      },
+    };
+    await handler(req, res);
+    expect(res.statusCode).toBe(500);
+    expect(JSON.parse(text)).toEqual({ ok: false, error: 'server-error' });
+    expect(headers['cache-control']).toBe('no-store');
+    expect(headers['content-type']).toMatch(/^application\/json/);
+  });
+
   it('400 on a non-JSON body', async () => {
     process.env[ENV] = FAKE;
     const req = Object.assign(Readable.from([Buffer.from('{oops')]), { method: 'POST' });

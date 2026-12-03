@@ -24,7 +24,7 @@ const PACKS: PackSet = {
             skillId: 'en-listen-sentence',
             source: 'pack',
             sentence: LONG,
-            choices: [LONG, 'short one'],
+            choices: [LONG, 'short one', 'a b c', 'singleword', 'longsingleword'],
           },
           {
             kind: 'same-initial-sound',
@@ -45,12 +45,16 @@ afterEach(() => {
 });
 
 describe('collectPackStrings', () => {
-  it('collects content strings of 12+ chars and joined word arrays, not metadata', () => {
+  it('collects spaced strings of 8+ chars, others of 12+, word arrays joined and as JSON', () => {
     const strings = collectPackStrings(PACKS);
     expect(strings).toContain(LONG);
     expect(strings).toContain('Zibbet owns kites');
     expect(strings).toContain('data:image/webp;base64,QUJDREVGR0hJSktM');
-    expect(strings).not.toContain('short one');
+    expect(strings).toContain('short one');
+    expect(strings).toContain('longsingleword');
+    expect(strings).toContain('["Zibbet","owns","kites"]');
+    expect(strings).not.toContain('a b c');
+    expect(strings).not.toContain('singleword');
     expect(strings).not.toContain('en-alphabet-order');
     expect(strings).not.toContain('listen-choose-sentence');
     expect(strings).not.toContain('picture-key-long-name');
@@ -67,7 +71,7 @@ describe('scanDeployForLeaks', () => {
     return dir;
   }
 
-  it('passes a clean deploy folder and ignores the api/ function', () => {
+  it('passes a clean deploy folder and ignores only api/english-pack.mjs', () => {
     const root = deploy({
       'index.html': '<p>own</p>',
       'api/english-pack.mjs': `x=${JSON.stringify(LONG)}`,
@@ -75,16 +79,21 @@ describe('scanDeployForLeaks', () => {
     expect(scanDeployForLeaks(root, collectPackStrings(PACKS))).toEqual([]);
   });
 
-  it('reports every static file holding a pack string, nested ones too', () => {
+  it('reports every static file holding a pack string, nested and other api/ files too', () => {
     const root = deploy({
       'index.html': '<p>own</p>',
+      'api/english-pack.mjs': LONG,
+      'api/other.js': 'const s = ["Zibbet","owns","kites"];',
+      'assets/short.js': 'x = "short one";',
       'assets/app-1.js': `const s = "${LONG}";`,
       'deep/x/data.json': 'Zibbet owns kites',
       'apidocs/readme.txt': LONG,
     });
     expect(scanDeployForLeaks(root, collectPackStrings(PACKS)).sort()).toEqual([
+      'api/other.js',
       'apidocs/readme.txt',
       'assets/app-1.js',
+      'assets/short.js',
       'deep/x/data.json',
     ]);
   });

@@ -37,9 +37,20 @@ async function readBody(req) {
   return Buffer.concat(chunks);
 }
 
+const SERVER_ERROR = {
+  status: 500,
+  headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+  body: JSON.stringify({ ok: false, error: 'server-error' }),
+};
+
 export default async function englishPack(req, res) {
-  const body = req.method === 'POST' ? await readBody(req) : undefined;
-  const result = await handlePackRequest(req.method, body);
+  let result;
+  try {
+    const body = req.method === 'POST' ? await readBody(req) : undefined;
+    result = await handlePackRequest(req.method, body);
+  } catch {
+    result = SERVER_ERROR;
+  }
   res.statusCode = result.status;
   for (const [key, value] of Object.entries(result.headers)) res.setHeader(key, value);
   res.end(result.body);
