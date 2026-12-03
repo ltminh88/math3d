@@ -75,11 +75,18 @@ const MAX_ECOINS = 10_000_000;
 const MAX_REWARD_WEEK = 100_000;
 
 /** Compact payload -> import, or null for anything malformed (same rules as M3D5/6). */
-export function compactV7ToImport(raw: unknown): SaveCodeImport | null {
+export const compactV7ToImport = (raw: unknown): SaveCodeImport | null =>
+  compactV7FieldsToImport(raw, LEVEL_SET);
+
+/** The M3D7 decoder for a given level set: a well-formed level outside it is dropped. */
+export function compactV7FieldsToImport(
+  raw: unknown,
+  knownLevels: ReadonlySet<string>,
+): SaveCodeImport | null {
   if (!isPlainObject(raw)) return null;
   const { k = [], t, d, ec, rw, ...fields } = raw;
   const skills = tuplesToSkillStatsLenient(k);
-  const data = compactFieldsToImport(fields, LEVEL_SET, M3D5_KEYS, true);
+  const data = compactFieldsToImport(fields, knownLevels, M3D5_KEYS, true);
   if (!skills || !data) return null;
   if (!decodeStageStarsV7(t, data.records.levels)) return null;
   const daily = decodeDaily(d);
