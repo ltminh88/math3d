@@ -4,12 +4,12 @@
 // wins (orange = fruit in CEC, colour in Look).
 import { describe, expect, it } from 'vitest';
 import { LOOK_UNITS } from '../../english/content/look/look-units';
-import { ENGLISH_UNITS } from '../../english/content/units';
+import { ENGLISH_UNITS, unitForStage } from '../../english/content/units';
 import { generateItem, poolFor } from '../../english/engine/item-generators';
 import { kindsForSkill } from '../../english/engine/item-planner';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english/english-types';
 import { mulberry32 } from '../../learning/seeded-rng';
-import { glossesFor } from './english-widget-mount';
+import { glossesFor, speakTextFor } from './english-widget-mount';
 
 const UNITS: readonly EnglishUnit[] = [...ENGLISH_UNITS, ...LOOK_UNITS];
 
@@ -178,5 +178,33 @@ describe('glossesFor (R256)', () => {
       choices: ['Is it a pen?', 'Is it a book?', 'Is it a bag?'],
     };
     expect(glossesFor(question)).toEqual([{ word: 'pen', vi: 'bút mực' }]);
+  });
+});
+
+describe('speakTextFor (R304)', () => {
+  it('same-initial-sound speaks the phonics key word, never the bare letter', () => {
+    // Stage 12 is the letter 'c' unit; stage 10 is 'a'.
+    const cat = generateItem(
+      'en-initial-sound-match',
+      'same-initial-sound',
+      2,
+      unitForStage(12),
+      mulberry32(0),
+    );
+    expect(cat.kind).toBe('same-initial-sound');
+    if (cat.kind !== 'same-initial-sound') return;
+    expect(cat.sound).toBe('c');
+    expect(speakTextFor(cat)).toBe('cat');
+    const apple = generateItem(
+      'en-initial-sound-match',
+      'same-initial-sound',
+      1,
+      unitForStage(10),
+      mulberry32(0),
+    );
+    expect(apple.kind).toBe('same-initial-sound');
+    if (apple.kind !== 'same-initial-sound') return;
+    expect(apple.sound).toBe('a');
+    expect(speakTextFor(apple)).toBe('apple');
   });
 });

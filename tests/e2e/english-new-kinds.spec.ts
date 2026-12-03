@@ -261,6 +261,22 @@ async function playUntilKinds(
   );
 }
 
+/** One full entry answering every round right on the first try (no wrong
+ * attempt, no hint) — so the played skills' boxes advance a tier (R213). */
+async function playCleanAttempt(
+  page: Page,
+  tap: boolean,
+  enter: () => Promise<void>,
+): Promise<void> {
+  await startPlaying(page);
+  await enter();
+  const total = await islandTotal(page);
+  for (let round = 1; round <= total; round += 1) {
+    await answerRight(page, tap);
+    if (round < total) await nextRound(page, tap, round + 1);
+  }
+}
+
 test('CEC stage 10: same-initial-sound + listen-choose-sentence, wrong then right', async ({
   page,
 }, testInfo) => {
@@ -273,6 +289,39 @@ test('CEC stage 10: same-initial-sound + listen-choose-sentence, wrong then righ
   ]);
   expect(seen.has('same-initial-sound')).toBe(true);
   expect(seen.has('listen-choose-sentence')).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('CEC stage 10: same-initial-sound hides the letter at tier 2 (R304 hearOnly)', async ({
+  page,
+}, testInfo) => {
+  const tap = !!testInfo.project.use.hasTouch;
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  // Entry 1: every round right on the first try, so the initial-sound
+  // skill's box advances to tier 2.
+  await playCleanAttempt(page, tap, () => startCecStage(page, 10));
+  // Entries 2–4: the first same-initial-sound round must hide the letter
+  // (hearOnly) while the "🔊 Nghe" button stays to play the key word.
+  let checked = false;
+  for (let attempt = 1; attempt <= 3 && !checked; attempt += 1) {
+    await startPlaying(page);
+    await startCecStage(page, 10);
+    const total = await islandTotal(page);
+    for (let round = 1; round <= total; round += 1) {
+      const expected = await islandAnswer(page);
+      if (!expected) throw new Error('no current answer');
+      if (expected.kind === 'same-initial-sound') {
+        await expect(page.locator('.english-initial-sound-grid')).toBeVisible();
+        await expect(page.locator('.english-sound-letter')).toHaveCount(0);
+        await expect(page.locator('.english-listen')).toBeVisible();
+        checked = true;
+      }
+      await answerRight(page, tap);
+      if (round < total) await nextRound(page, tap, round + 1);
+    }
+  }
+  expect(checked).toBe(true);
   expect(errors).toEqual([]);
 });
 

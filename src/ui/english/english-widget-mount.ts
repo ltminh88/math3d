@@ -2,6 +2,7 @@
 // (8 rounds) and the daily adapter (1 item). The run owns the feedback line,
 // the hint button and the Next button; the widget only reports taps and
 // paints its own states (correct / wrong / revealed / gloss).
+import { keyWordForLetter } from '../../english/content/look/look-phonics';
 import { LOOK_WORD_BANK } from '../../english/content/look/look-units';
 import { ENGLISH_WORD_BANK } from '../../english/content/word-bank';
 import type { EnglishItem } from '../../english/english-types';
@@ -99,7 +100,12 @@ export function speakTextFor(item: EnglishItem): string {
     case 'read-and-answer':
       return `${item.question} ${item.text.join(' ')}`;
     case 'same-initial-sound':
-      return item.sound;
+      // R304: the "🔊 Nghe" button reads the phonics key word for the
+      // sound, never the bare letter (a letter name teaches the wrong
+      // sound). The generator only makes hearOnly items when the key
+      // word has a clip, so this never falls back to Web Speech there;
+      // tier 1 speaks the same word.
+      return keyWordForLetter(item.sound) ?? item.sound;
   }
 }
 

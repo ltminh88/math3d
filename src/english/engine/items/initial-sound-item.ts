@@ -18,16 +18,23 @@
 // distracts for 'c' (R271). A word starting with the target letter never
 // distracts for it, whatever its sound. A vowel target only takes words with
 // a SHORT vowel (R272: eat/ear/eight, ice/island, owl/ocean are never
-// answers — 'ice' was kept in R271 as the phonics key word, R272 overrules
-// it). At most one human picture per grid, and the person list comes from
+// answers — R304 moves the 'i' key word itself from 'ice' to 'insect').
+// At most one human picture per grid, and the person list comes from
 // the data (family topic + bank/phonics words whose picture is a person —
 // R272: the hand list missed mother, father, queen, king, astronaut, pirate,
 // nurse, pilot, princess). Tier 2–3 shows the letter too until Phase 4 audio
 // brings phonics sound clips (R271: the letter-name clips teach the wrong
-// sound, so hearOnly stays off).
+// sound, so hearOnly stays off). R304 switches it on: at tier 2–3 the
+// letter stays hidden and the child only hears the phonics key word for
+// the sound (the "🔊 Nghe" button reads the key word, never the letter
+// name) — but only when that word has a clip; a letter without a clip
+// never makes a hearOnly item.
 import { pick, type Rng, randInt, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
+import { englishClipUrl } from '../../content/audio-map';
+import { englishClipUrlLook } from '../../content/look/audio-map-look';
 import {
+  keyWordForLetter,
   LOOK_PHONICS_INITIAL,
   LOOK_PHONICS_SHORT_VOWELS,
   phonicsInitialPool,
@@ -80,7 +87,7 @@ export const soundOfLetter = (letter: string): string => {
   return lower;
 };
 
-/** Words never an answer: a long (non-short) vowel opens the word (R271: arm/aunt/artist/unicorn/eye/xylophone; R272 adds eat/ear/eight, ice/island, owl/ocean — a vowel target only takes short-vowel words). */
+/** Words never an answer: a long (non-short) vowel opens the word (R271: arm/aunt/artist/unicorn/eye/xylophone; R272 adds eat/ear/eight, ice/island, owl/ocean — a vowel target only takes short-vowel words; R304 moves the 'i' key word itself to 'insect', so 'ice' stays here only as a never-answer word). */
 const LONG_VOWEL_ANSWERS = new Set([
   'arm',
   'aunt',
@@ -327,11 +334,18 @@ function pickFreshPictures(
   return out;
 }
 
+/** Options for `initialSoundItem` (tests only): override the clip check. */
+export interface InitialSoundItemOptions {
+  /** Whether `keyWord` has a playable clip (default: the book's audio map). */
+  readonly hasClip?: (keyWord: string) => boolean;
+}
+
 export function initialSoundItem(
   skillId: EnglishSkillId,
-  _tier: SkillTier,
+  tier: SkillTier,
   unit: EnglishUnit,
   rng: Rng,
+  options?: InitialSoundItemOptions,
 ): EnglishItem {
   const target = skillId.startsWith('en-look-') ? lookTarget(unit, rng) : cecTarget(unit, rng);
   if (target.answerPool.length === 0) {
@@ -339,6 +353,25 @@ export function initialSoundItem(
       `same-initial-sound: no answer word for '${target.letter}' in stage ${unit.stage}`,
     );
   }
+  // R304: tier 2–3 hides the letter and the child only hears the phonics
+  // key word — but only when that word has a clip in the book's audio
+  // map; 'x' never gets a hearOnly round ('x-ray' starts with /eks/).
+  // When the key word is the unit's only answer word (the X unit drills
+  // 'u' with just 'umbrella'), hearOnly cannot be built without it, so
+  // the round falls back to the shown-letter form instead of throwing.
+  const keyWord = keyWordForLetter(target.letter);
+  const hasClip =
+    options?.hasClip ??
+    ((word: string) =>
+      skillId.startsWith('en-look-')
+        ? englishClipUrlLook(word) !== null
+        : englishClipUrl(word) !== null);
+  const hearOnly =
+    tier >= 2 &&
+    target.letter !== 'x' &&
+    keyWord !== undefined &&
+    hasClip(keyWord) &&
+    target.answerPool.some((w) => w.word !== keyWord);
   const answerCount = randInt(rng, 1, Math.min(3, target.answerPool.length));
   const usedPictures = new Set<string>();
   // At most one human picture in the whole grid (R271): the first human word
@@ -350,7 +383,13 @@ export function initialSoundItem(
     humanPicked = true;
     return false;
   };
-  const answers = pickFreshPictures(rng, target.answerPool, answerCount, usedPictures, skipHuman);
+  // R304: a hearOnly grid never shows the key word itself — hearing it and
+  // then tapping it would test nothing. Non-hearOnly grids keep it.
+  const skip = (w: PicturedWord): boolean => {
+    if (hearOnly && w.word === keyWord) return true;
+    return skipHuman(w);
+  };
+  const answers = pickFreshPictures(rng, target.answerPool, answerCount, usedPictures, skip);
   if (answers.length === 0) {
     throw new Error(
       `same-initial-sound: no answer word for '${target.letter}' in stage ${unit.stage}`,
@@ -364,7 +403,7 @@ export function initialSoundItem(
     ),
     6 - answers.length,
     usedPictures,
-    skipHuman,
+    skip,
   );
   if (distractors.length < 6 - answers.length) {
     throw new Error(
@@ -382,7 +421,9 @@ export function initialSoundItem(
     sound: target.letter,
     choices,
     answers: answers.map((w) => w.word),
-    // R271: tier 2–3 shows the letter too until Phase 4 audio brings
-    // phonics sound clips — the letter-name clips teach the wrong sound.
+    // R304: tier 2–3 is hear-only when the key word has a clip — the
+    // "🔊 Nghe" button reads the key word (see speakTextFor), never the
+    // letter name. Tier 1 and clip-less letters show the letter instead.
+    ...(hearOnly ? { hearOnly: true } : {}),
   };
 }

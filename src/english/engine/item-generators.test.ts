@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../learning/seeded-rng';
+import { englishClipUrl } from '../content/audio-map';
 import { CEC_LETTER_SENTENCES } from '../content/cec-letter-sentences';
 import { CEC_REVIEW_SENTENCES } from '../content/cec-review-sentences';
+import { englishClipUrlLook } from '../content/look/audio-map-look';
 import { LOOK_PATTERN_SENTENCES } from '../content/look/look-patterns';
 import { LOOK_PATTERN_QUESTION_SENTENCES } from '../content/look/look-patterns-questions';
+import { keyWordForLetter } from '../content/look/look-phonics';
 import { LOOK_READING_TEXTS } from '../content/look/look-reading-texts';
 import { LOOK_SKILL_WORDS, lookUnitForStage } from '../content/look/look-units';
 import { newKindStageSkills } from '../content/new-kind-stage-skills';
@@ -15,6 +18,7 @@ import type { EnglishItem, EnglishPattern, EnglishSkillId, EnglishUnit } from '.
 import { SYNTHETIC_PACK } from '../fixtures/synthetic-pack';
 import { CONFUSABLE_LETTER, generateItem, poolFor } from './item-generators';
 import {
+  initialSoundItem,
   initialSoundOf,
   isAnswerWord,
   isDistractorWord,
@@ -803,19 +807,183 @@ describe('generateItem for the three 3B kinds', () => {
     }
   });
 
-  it('same-initial-sound: tier 2–3 shows the letter too (R271: hearOnly off until Phase 4 audio)', () => {
-    for (const tier of [2, 3] as const) {
-      const item = generateItem(
-        'en-initial-sound-match',
-        'same-initial-sound',
-        tier,
-        unitForStage(10),
-        gen(7),
-      );
+  it('same-initial-sound: phonics key words match their letter sound; i is insect (R304)', () => {
+    expect(keyWordForLetter('i')).toBe('insect');
+    expect(keyWordForLetter('x')).toBe('x-ray');
+    // Every key word starts with its letter's sound (R304.1); the five
+    // vowels use short-vowel words, so each is also an answer word (R272).
+    for (const letter of 'abcdefghijklmnopqrstuvwxyz') {
+      const keyWord = keyWordForLetter(letter);
+      expect(keyWord, letter).toBeDefined();
+      if (keyWord === undefined) continue;
+      expect(keyWord[0]).toBe(letter);
+      expect(initialSoundOf(keyWord)).toBe(soundOfLetter(letter));
+      if (['a', 'e', 'i', 'o', 'u'].includes(letter)) {
+        expect(isAnswerWord(keyWord, letter), letter).toBe(true);
+      }
+    }
+  });
+
+  it('same-initial-sound: every phonics key word has a clip in both audio maps (R304: never Web Speech)', () => {
+    for (const letter of 'abcdefghijklmnopqrstuvwxyz') {
+      const keyWord = keyWordForLetter(letter);
+      expect(keyWord, letter).toBeDefined();
+      if (keyWord === undefined) continue;
+      expect(englishClipUrl(keyWord), `CEC clip for ${keyWord}`).not.toBeNull();
+      expect(englishClipUrlLook(keyWord), `Look clip for ${keyWord}`).not.toBeNull();
+    }
+  });
+
+  it('same-initial-sound: hearOnly on at tier 2–3, off at tier 1; never for x (R304)', () => {
+    // A tier 2–3 item is hearOnly unless the key word is the unit's only
+    // answer word (then it falls back to the shown form — see the X-unit
+    // test below and the Look review cases like 'y' with only 'yo-yo').
+    const expectHearOnlyOrFallback = (item: EnglishItem) => {
+      if (item.kind !== 'same-initial-sound') return;
+      if (item.hearOnly === true) return;
+      expect(item.answers).toHaveLength(1);
+      expect(item.answers[0]).toBe(keyWordForLetter(item.sound));
+    };
+    for (const stage of LETTER_STAGES) {
+      const unit = unitForStage(stage);
+      for (let seed = 0; seed < 5; seed++) {
+        const shown = generateItem(
+          'en-initial-sound-match',
+          'same-initial-sound',
+          1,
+          unit,
+          gen(seed),
+        );
+        expect(shown.kind).toBe('same-initial-sound');
+        if (shown.kind !== 'same-initial-sound') continue;
+        expect(shown.hearOnly).toBeUndefined();
+        for (const tier of [2, 3] as const) {
+          const item = generateItem(
+            'en-initial-sound-match',
+            'same-initial-sound',
+            tier,
+            unit,
+            gen(seed),
+          );
+          expect(item.kind).toBe('same-initial-sound');
+          if (item.kind !== 'same-initial-sound') continue;
+          expectHearOnlyOrFallback(item);
+          expect(item.sound).not.toBe('x');
+        }
+      }
+    }
+    for (const stage of LOOK_REVIEW_STAGES) {
+      const unit = lookUnitForStage(stage);
+      for (let seed = 0; seed < 5; seed++) {
+        for (const tier of [2, 3] as const) {
+          const item = generateItem(
+            'en-look-initial-sound-match',
+            'same-initial-sound',
+            tier,
+            unit,
+            gen(seed),
+          );
+          expect(item.kind).toBe('same-initial-sound');
+          if (item.kind !== 'same-initial-sound') continue;
+          expectHearOnlyOrFallback(item);
+          expect(item.sound).not.toBe('x');
+        }
+      }
+    }
+  });
+
+  it('same-initial-sound: a letter without a clip never makes a hearOnly item (R304)', () => {
+    // The generator takes the clip check as an injectable so the
+    // missing-clip branch is testable without touching the audio maps.
+    for (const stage of LETTER_STAGES) {
+      const unit = unitForStage(stage);
+      const item = initialSoundItem('en-initial-sound-match', 2, unit, gen(0), {
+        hasClip: (word) => word !== 'cat',
+      });
       expect(item.kind).toBe('same-initial-sound');
       if (item.kind !== 'same-initial-sound') continue;
-      expect(item.hearOnly).toBeUndefined();
+      if (item.sound === 'c') {
+        expect(item.hearOnly).toBeUndefined();
+      } else if (item.answers.length === 1 && item.answers[0] === keyWordForLetter(item.sound)) {
+        // The key word is the unit's only answer word (X unit 'u') — the
+        // legitimate fallback, not a missing clip.
+        expect(item.hearOnly).toBeUndefined();
+      } else {
+        expect(item.hearOnly).toBe(true);
+      }
     }
+  });
+
+  it('same-initial-sound: when the key word is the only answer word, the round falls back to the shown form (R304)', () => {
+    // The X unit (stage 43) drills 'u' with just 'umbrella' — the key
+    // word itself — so a 'u' round cannot be hearOnly: it must fall back
+    // to the shown form (keeping the key word in the grid, as before)
+    // instead of throwing or leaking the key word into a hearOnly grid.
+    let uSeen = 0;
+    let vSeen = 0;
+    for (let seed = 0; seed < 30; seed++) {
+      for (const tier of [2, 3] as const) {
+        const item = generateItem(
+          'en-initial-sound-match',
+          'same-initial-sound',
+          tier,
+          unitForStage(43),
+          gen(seed),
+        );
+        expect(item.kind).toBe('same-initial-sound');
+        if (item.kind !== 'same-initial-sound') continue;
+        if (item.sound === 'u') {
+          uSeen++;
+          expect(item.hearOnly).toBeUndefined();
+          expect(item.choices.map((c) => c.word)).toContain('umbrella');
+        } else {
+          vSeen++;
+          expect(item.sound).toBe('v');
+          expect(item.hearOnly).toBe(true);
+        }
+      }
+    }
+    expect(uSeen).toBeGreaterThan(0);
+    expect(vSeen).toBeGreaterThan(0);
+  });
+
+  it('same-initial-sound: hearOnly grids never contain the phonics key word (R304 oracle)', () => {
+    let hearOnlySeen = 0;
+    const check = (item: EnglishItem) => {
+      if (item.kind !== 'same-initial-sound' || item.hearOnly !== true) return;
+      hearOnlySeen++;
+      const keyWord = keyWordForLetter(item.sound);
+      expect(keyWord, item.sound).toBeDefined();
+      expect(item.choices.map((c) => c.word)).not.toContain(keyWord);
+    };
+    for (const stage of LETTER_STAGES) {
+      const unit = unitForStage(stage);
+      for (let seed = 0; seed < 10; seed++) {
+        for (const tier of [2, 3] as const) {
+          check(
+            generateItem('en-initial-sound-match', 'same-initial-sound', tier, unit, gen(seed)),
+          );
+        }
+      }
+    }
+    for (const stage of LOOK_REVIEW_STAGES) {
+      const unit = lookUnitForStage(stage);
+      for (let seed = 0; seed < 10; seed++) {
+        for (const tier of [2, 3] as const) {
+          check(
+            generateItem(
+              'en-look-initial-sound-match',
+              'same-initial-sound',
+              tier,
+              unit,
+              gen(seed),
+            ),
+          );
+        }
+      }
+    }
+    // The oracle is vacuous without a hearOnly item — fail loudly instead.
+    expect(hearOnlySeen).toBeGreaterThan(0);
   });
 
   it('same-initial-sound: no long-vowel answer, at most one human per grid (R272)', {
