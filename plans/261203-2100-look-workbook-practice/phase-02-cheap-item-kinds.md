@@ -96,3 +96,7 @@ english-types → pack-contract → item-planner → item-generators → items/*
 
 ## Next steps
 - Phase 3 viết nội dung thật; Phase 4 làm 2 kind lớn.
+
+## Carry-over from the #157 review
+- `src/ui/english/english-daily-outcome.ts:8` picks the book from the skill-id prefix (`en-look-` → look). When Phase 2 adds the `en-lwb-*` ids, switch this to a real book lookup (membership in `LOOK_SKILL_IDS` / a per-book registry). Without that, Minh Vũ would be wrongly halved on workbook items. Workbook items are kept out of daily practice, so the lookup is a guard rather than a live path, but it still needs a test.
+- Fix the header comment in `src/learning/reward-policy.ts:4`. `payUnder` is now also called for the first-clear bonus.
