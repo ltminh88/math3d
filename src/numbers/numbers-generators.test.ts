@@ -10,6 +10,7 @@ import { ref } from '../reasoning/reasoning-distractors';
 import { evalExpr } from '../reasoning/reasoning-test-oracles';
 import type { ReasoningStep } from '../reasoning/reasoning-types';
 import { NUMBER_SKILLS, numberItemForSkill } from './number-item-for-skill';
+import { FORM_ORACLE } from './numbers-form-test-oracles';
 import { formatDigitRuns } from './numbers-format';
 import { fromDigits } from './numbers-ranges';
 import type { NumberScene } from './numbers-scene-types';
@@ -24,7 +25,7 @@ import {
   stepValues,
   wordsToNumber,
 } from './numbers-test-oracles';
-import { SCENE_SKILLS, sweepNumberItem } from './numbers-test-sweep';
+import { FORM_SCENES, SCENE_SKILLS, sweepNumberItem } from './numbers-test-sweep';
 
 const p = (i: PracticeItem, k: string) => Number(i.story.params?.[k]);
 const listOf = (i: PracticeItem) =>
@@ -189,6 +190,8 @@ const ORACLE: Record<string, (i: PracticeItem) => void> = {
     if (step.kind === 'number') expect(last(i)).toBe(want);
     else expect(romanToNumberOracle(String(correctLabel(step).params?.r))).toBe(want);
   },
+  // Math plan Phase 7: the large-number forms.
+  ...FORM_ORACLE,
 };
 
 describe('numbers generators', () => {
@@ -216,7 +219,8 @@ describe('numbers generators', () => {
         // Phase 16 ships the 'place-value' / 'number-line' renderers, so scene
         // items render too; the filter drops nothing.
         expect(dialogRenderable(item)).toBe(true);
-        if (tier > 1 && skillId in SCENE_SKILLS) expect(item.scene).toBeDefined();
+        if (tier > 1 && skillId in SCENE_SKILLS && !(item.story.key in FORM_SCENES))
+          expect(item.scene).toBeDefined();
       }
   });
 
@@ -231,6 +235,8 @@ describe('numbers review fixes (phase 07 follow-up)', () => {
   it('verdict steps: the story shows the claimed sum, same name as the question', () => {
     for (let seed = 0; seed < 200; seed++) {
       const item = numberItemForSkill('num-expand-100000', mulberry32(seed), 3);
+      // Math plan Phase 7: T3 also draws the digit riddle (no verdict step).
+      if (item.story.key !== 'expandVerdict') continue;
       const step = stepAt(item, 0);
       if (step?.kind !== 'verdict') throw new Error('expand T3 needs a verdict step');
       const story = renderNumbersPrompt(item.story);
