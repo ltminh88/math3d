@@ -11,7 +11,7 @@ import {
   waitForStoreBoot,
 } from './legacy-live-save-fixtures';
 import { dragTraceLetter, installPopLog, popLog } from './trace-letter-drag';
-import { GRADE1_NAME, openAs, useStandInNames } from './two-profiles-stand-in';
+import { GRADE1_NAME, openAs } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
@@ -242,7 +242,6 @@ test('leaving during the last dot demo records nothing (R246 (4))', async ({ pag
 // letter is the whole run; the grade-1 child opens it from the English home.
 
 async function openDailyTrace(page: Page, tap: boolean): Promise<void> {
-  await useStandInNames(page);
   await openAs(page, GRADE1_NAME);
   await expect(page.locator('#english-home')).toBeVisible();
   await page.evaluate(() => window.__game?.seedStageProgress('island', [1]));

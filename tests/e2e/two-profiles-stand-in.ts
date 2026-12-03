@@ -1,19 +1,11 @@
-// Two child profiles in e2e: stand-in names only (src/store/roster-identities.ts), never a
-// real name in a test file or its traces. `openAs` boots the game and picks one child.
+// Two child profiles in e2e. Test builds always show the stand-in names
+// (src/store/roster-identities.ts). `openAs` boots the game and picks one child.
 import type { Locator, Page, TestInfo } from '@playwright/test';
+import { TEST_STAND_IN_NICKNAMES } from '../../src/store/roster-identities';
 import { expect, pickProfile, waitForStoreBoot } from './legacy-live-save-fixtures';
 
-export const GRADE3_NAME = 'Anh Thử';
-export const GRADE1_NAME = 'Em Thử';
-
-export async function useStandInNames(page: Page): Promise<void> {
-  await page.addInitScript(
-    (names) => {
-      (globalThis as { __ROSTER_NICKNAMES__?: unknown }).__ROSTER_NICKNAMES__ = names;
-    },
-    { grade3: GRADE3_NAME, grade1: GRADE1_NAME },
-  );
-}
+export const GRADE3_NAME = TEST_STAND_IN_NICKNAMES.grade3;
+export const GRADE1_NAME = TEST_STAND_IN_NICKNAMES.grade1;
 
 export type Press = (target: Locator) => Promise<void>;
 

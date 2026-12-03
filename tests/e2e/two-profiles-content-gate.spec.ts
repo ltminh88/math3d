@@ -9,12 +9,10 @@ import {
   GRADE3_NAME,
   openAs,
   presser,
-  useStandInNames,
 } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
-test.beforeEach(async ({ page }) => useStandInNames(page));
 
 test('grade 1 opens on the CEC English home and cannot reach LOOK or math', async ({
   page,
@@ -26,6 +24,7 @@ test('grade 1 opens on the CEC English home and cannot reach LOOK or math', asyn
   await expectEnglishHomeOnly(page);
   await expect(page.locator('.english-home-card[data-stage="1"]')).toBeVisible();
   await expect(page.locator('.english-home-locked-note')).toContainText('tiếng Anh');
+  await expect(page.locator('.english-home-hello')).toHaveText(`Chào ${GRADE1_NAME}!`);
 
   for (const levelId of ['look', 'field', 'forest']) {
     expect(await page.evaluate((id) => window.__game?.enterLevel(id), levelId)).toBe('failed');
@@ -63,6 +62,7 @@ test('grade 3 keeps the menu, both modes and every level', async ({ page }, info
   await press(page.locator('#play-english'));
   await expect(page.locator('#english-home')).toBeVisible();
   await expect(page.locator('#english-home-menu')).toBeVisible();
+  await expect(page.locator('.english-home-hello')).toHaveText(`Chào ${GRADE3_NAME}!`);
   await expect(page.locator('.english-home-locked-note')).toHaveCount(0);
   await expect(page.locator('#english-home-shop')).toHaveCount(0);
   await press(page.locator('#english-home-menu'));

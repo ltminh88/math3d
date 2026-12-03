@@ -11,15 +11,24 @@ import {
   openAs,
   type Press,
   presser,
-  useStandInNames,
 } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
-test.beforeEach(async ({ page }) => useStandInNames(page));
 
-const eCoins = (page: Page) =>
-  page.evaluate(() => window.__game?.snapshot()?.wallet.eCoins ?? -1) as Promise<number>;
+const wallet = (page: Page) =>
+  page.evaluate(() => {
+    const snap = window.__game?.snapshot();
+    return { coins: snap?.wallet.coins ?? -1, eCoins: snap?.wallet.eCoins ?? -1 };
+  });
+const dailyStreak = (page: Page) =>
+  page.evaluate(() => window.__game?.snapshot()?.daily?.dailyStreak ?? 0) as Promise<number>;
+
+/** The day's answers and its finish (+10 T coins) are committed: the streak is counted. */
+async function waitDayCommitted(page: Page, coinsBefore: number): Promise<void> {
+  await expect.poll(() => dailyStreak(page)).toBe(1);
+  expect((await wallet(page)).coins).toBe(coinsBefore + 10);
+}
 
 async function seedTraceDay(page: Page): Promise<void> {
   await page.evaluate(() => window.__game?.seedFactStats({ 'sk:en-trace-lower': { box: 1 } }));
@@ -50,12 +59,14 @@ test('grade 3: a traced letter earns praise but no English coins', async ({ page
   await page.evaluate(() => window.__game?.seedStageProgress('field', [1]));
   await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
   await seedTraceDay(page);
-  const before = await eCoins(page);
+  const before = await wallet(page);
+  expect(await dailyStreak(page)).toBe(0);
   await playTheTraceDay(page, press, () => press(page.locator('#open-daily')));
   expect(await popLog(page)).toEqual([]);
   await expect(page.locator('#dialog-content')).not.toContainText('xu tiếng Anh');
-  await expect.poll(() => eCoins(page)).toBe(before);
-  await expect(page.locator('#ecoins')).toHaveText(String(before));
+  await waitDayCommitted(page, before.coins);
+  expect((await wallet(page)).eCoins).toBe(before.eCoins);
+  await expect(page.locator('#ecoins')).toHaveText(String(before.eCoins));
   expect(errors).toEqual([]);
 });
 
@@ -67,10 +78,12 @@ test('grade 1: a traced letter pays +5 English coins', async ({ page }, info) =>
   await expectEnglishHomeOnly(page);
   await page.evaluate(() => window.__game?.seedStageProgress('island', [1]));
   await seedTraceDay(page);
-  const before = await eCoins(page);
+  const before = await wallet(page);
+  expect(await dailyStreak(page)).toBe(0);
   await playTheTraceDay(page, press, () => press(page.locator('#english-home-daily')));
   expect(await popLog(page)).toEqual(['+5 xu tiếng Anh']);
   await expect(page.locator('#dialog-content')).toContainText('+5 xu tiếng Anh');
-  await expect.poll(() => eCoins(page)).toBe(before + 5);
+  await waitDayCommitted(page, before.coins);
+  expect((await wallet(page)).eCoins).toBe(before.eCoins + 5);
   expect(errors).toEqual([]);
 });

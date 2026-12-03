@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { TEST_STAND_IN_NICKNAMES } from '../../src/store/roster-identities';
 import { waitForStoreBoot } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
@@ -28,6 +29,8 @@ test('starting the adventure shows the HUD', async ({ page }) => {
   await page.locator('#play').click();
   await expect(page.locator('body')).toHaveClass(/playing/);
   await expect(page.locator('#hud')).toBeVisible();
+  // No spec sets stand-in names here: a test build shows them anyway.
+  await expect(page.locator('#player-name')).toHaveText(TEST_STAND_IN_NICKNAMES.grade3);
 });
 
 test('serves the manifest with the game name', async ({ request }) => {
