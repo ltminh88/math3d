@@ -190,28 +190,45 @@ test('leaving during the last dot demo records nothing (R246 (4))', async ({ pag
   expect(count).toBeGreaterThanOrEqual(1);
   for (let i = 0; i < count; i++) {
     if (i + 1 === count) {
-      // Last dot: tap it, then leave at once — inside the 900 ms demo the
-      // pad must be destroyed without finishing the letter. The leave tap
-      // is forced on touch: a plain tap waits for the button to settle,
-      // and on a loaded tablet worker that wait runs past the 900 ms demo
-      // (CI #146: dot tap 1368 ms, leave tap 1218 ms — the demo had
-      // already finished the letter, so Next was shown). A real child taps
-      // whenever; the forced tap keeps the test's premise.
-      await tapOrClick(page.locator(`[data-trace-dot="${i}"]`), tap);
+      // Chấm cuối: chạm rồi rời đi ngay — trong demo 900 ms, pad phải bị
+      // hủy mà không hoàn thành chữ. Lần chạm rời phải ép trên mọi nền
+      // tảng: chạm thường chờ nút ổn định, và trên worker CI tải nặng
+      // chờ đó chạy quá 900 ms demo, demo đã hoàn thành chữ rồi mới rời
+      // (tablet ở CI #146: dot tap 1368 ms, leave tap 1218 ms; desktop ở
+      // CI #156 gặp đúng lỗi này, Next hiện ra). Trẻ thật chạm bất cứ lúc
+      // nào; chạm ép giữ đúng tiền đề của test.
+      // Nếu chấm cuối đã tắt (chữ xong từ trước) thì không chạm nữa — cứ
+      // rời đi và để các kiểm tra dưới kết luận, thay vì chờ hết giờ.
+      if (await page.locator(`[data-trace-dot="${i}"]`).isEnabled()) {
+        await tapOrClick(page.locator(`[data-trace-dot="${i}"]`), tap);
+      }
       if (tap) await page.locator('.daily-leave').tap({ force: true });
-      else await page.locator('.daily-leave').click();
+      else await page.locator('.daily-leave').click({ force: true });
       break;
     }
-    // A tap that lands while the 900 ms demo still plays is ignored, so tap
-    // again until the stroke completes.
+    // Chạm rơi vào lúc demo 900 ms còn chạy thì bị nuốt, nên chạm lại tới
+    // khi nét xong. Demo chạy chậm hơn nhiều so với thời gian thực trên
+    // worker tải nặng: lần chạm trước có thể hoàn thành nét SAU KHI cửa sổ
+    // chờ hết — chấm tắt, chấm tiếp theo bật. Vì vậy không chạm mù: chỉ
+    // chạm khi chấm còn bật (kiểu tapTraceDots dưới), giới hạn mỗi lần
+    // chạm 5 s, và chờ chấm tiếp theo 8 s thay vì 3 s.
     let done = false;
     for (let attempt = 0; attempt < 3 && !done; attempt++) {
-      await tapOrClick(page.locator(`[data-trace-dot="${i}"]`), tap);
+      if (await page.locator(`[data-trace-dot="${i}"]`).isDisabled()) {
+        done = true;
+        break;
+      }
       try {
-        await expect(page.locator(`[data-trace-dot="${i + 1}"]`)).toBeEnabled({ timeout: 3000 });
+        if (tap) await page.locator(`[data-trace-dot="${i}"]`).tap({ timeout: 5000 });
+        else await page.locator(`[data-trace-dot="${i}"]`).click({ timeout: 5000 });
+      } catch {
+        // Chạm đua với nét vừa xong (chấm tắt giữa chừng) — kiểm tra dưới đây sẽ quyết định.
+      }
+      try {
+        await expect(page.locator(`[data-trace-dot="${i + 1}"]`)).toBeEnabled({ timeout: 8000 });
         done = true;
       } catch {
-        // Swallowed (demo still playing) — tap again.
+        // Bị nuốt (demo còn chạy) — chạm lại nếu chấm còn bật.
       }
     }
     expect(done).toBe(true);
