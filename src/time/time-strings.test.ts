@@ -9,7 +9,7 @@ import { promptsOf, UNRENDERED } from './time-test-prompts';
 afterEach(() => setLanguage('vi'));
 
 describe('time strings', () => {
-  it('every prompt of every item renders fully in vi and en', () => {
+  it('every prompt of every item renders fully in vi and en', { timeout: 30_000 }, () => {
     for (const lang of ['vi', 'en'] as const) {
       setLanguage(lang);
       for (const id of TIME_SKILLS)

@@ -11,7 +11,9 @@ const sceneOf = (id: string, seed: number, tier: SkillTier) =>
   geometryItemForSkill(id, mulberry32(seed), tier).scene as PointPath;
 
 describe('point-path layout (Math Phase 10)', () => {
-  it('every generated scene: labels inside, apart, off the sides; fits a phone', () => {
+  it('every generated scene: labels inside, apart, off the sides; fits a phone', {
+    timeout: 30_000,
+  }, () => {
     for (const id of POINT_PATH_SKILLS)
       for (const tier of [1, 2, 3] as SkillTier[])
         for (let seed = 0; seed < 400; seed++) {

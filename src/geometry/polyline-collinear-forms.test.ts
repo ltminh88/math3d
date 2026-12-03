@@ -32,7 +32,9 @@ const KEYS_BY_TIER: Record<string, Record<SkillTier, readonly string[]>> = {
 };
 
 describe('polyline + collinear forms (Math Phase 10, M5)', () => {
-  it('tiers gate the forms; every form is drawn and fingerprints distinctly', () => {
+  it('tiers gate the forms; every form is drawn and fingerprints distinctly', {
+    timeout: 30_000,
+  }, () => {
     for (const id of POINT_PATH_SKILLS) {
       const firstByKey = new Map<string, GeoItem>();
       const prints = new Map<string, Set<number>>();

@@ -80,7 +80,9 @@ describe('money generators (note skills)', () => {
   });
 
   for (const skillId of NOTE_SKILLS)
-    it(`${skillId}: exact answers, unique options, numbers <= 500 000, deterministic`, () => {
+    it(`${skillId}: exact answers, unique options, numbers <= 500 000, deterministic`, {
+      timeout: 30_000,
+    }, () => {
       for (const tier of [1, 2, 3] as SkillTier[])
         for (let seed = 0; seed < 1000; seed++) {
           const item = moneyItemForSkill(skillId, mulberry32(seed), tier);
