@@ -94,6 +94,17 @@ describe('validateDelta with stage stars', () => {
     expect(() => validateDelta(withLevels([1, 4]), 'p1')).toThrow(InvalidDeltaError);
   });
 
+  it('accepts a look-wb level with 21 stage stars and rejects 65', () => {
+    const workbook = (count: number) => ({
+      ...delta({}),
+      levels: {
+        'look-wb': { stars: 1, bestScore: 0, stageStars: Array.from({ length: count }, () => 1) },
+      },
+    });
+    expect(() => validateDelta(workbook(21), 'p1')).not.toThrow();
+    expect(() => validateDelta(workbook(65), 'p1')).toThrow(InvalidDeltaError);
+  });
+
   it('a stage-9 island run commits and survives reload', async () => {
     let n = 0;
     const newId = () => `id-${++n}`;
