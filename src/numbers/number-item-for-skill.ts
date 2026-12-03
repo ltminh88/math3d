@@ -8,19 +8,15 @@ import {
   numCompare10000,
   numCompare100000,
   numExpand100000,
-  numOrder1000,
-  numOrder10000,
-  numOrder100000,
-} from './compare-order-generators';
+} from './compare-generators';
+import { numNeighbors1000, numSequence1000 } from './neighbour-sequence-1000-generators';
+import { numOrder1000, numOrder10000, numOrder100000 } from './order-generators';
+import { numPlaceValue1000, numPlaceValue10000 } from './place-value-generators';
 import {
-  numNeighbors1000,
-  numPlaceValue1000,
-  numPlaceValue10000,
   numReadWrite1000,
   numReadWrite10000,
   numReadWrite100000,
-  numSequence1000,
-} from './place-value-generators';
+} from './place-value-read-generators';
 import { numberToRoman, romanSequence, romanToNumber } from './roman-numeral-generators';
 import {
   roundHundreds,
