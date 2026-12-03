@@ -267,6 +267,33 @@ const ORACLE: Record<string, (item: ReasoningItem, tier: SkillTier, seed: number
   lenSubStory: (item, tier, seed) => addSubOracle(item, tier, seed, false),
   lenAddMixedStory: (item, tier, seed) => addSubMixedOracle(item, tier, seed, true),
   lenSubMixedStory: (item, tier, seed) => addSubMixedOracle(item, tier, seed, false),
+  // Phase 5 unit-expr (two plain number steps, no choice): recompute both
+  // answers from the story params and pin the D1 bounds.
+  lenUnitExprMm: (item, tier, seed) => {
+    const where = `meas-len-add-sub unit-expr mm t${tier} #${seed}`;
+    const a = pn(item, 'a');
+    const b = pn(item, 'b');
+    const c = pn(item, 'c');
+    expect(item.steps.length, where).toBe(2);
+    const first = item.steps[0];
+    const second = item.steps[1];
+    if (first?.kind === 'number') expect(first.answer, where).toBe(a + b);
+    if (second?.kind === 'number') expect(second.answer, where).toBe(a + b - c);
+    expect(a + b, where).toBeLessThanOrEqual(1000);
+    expect(a + b - c, where).toBeGreaterThan(0);
+    for (const v of [a, b, c]) expect(v % 50, `${where}: ${v}`).toBe(0);
+  },
+  lenUnitExprCm: (item, tier, seed) => {
+    const where = `meas-len-add-sub unit-expr cm t${tier} #${seed}`;
+    const a = pn(item, 'a');
+    const b = pn(item, 'b');
+    expect(item.steps.length, where).toBe(2);
+    const first = item.steps[0];
+    const second = item.steps[1];
+    if (first?.kind === 'number') expect(first.answer, where).toBe(2 * a);
+    if (second?.kind === 'number') expect(second.answer, where).toBe(2 * a + b);
+    expect(2 * a + b, where).toBeLessThanOrEqual(100);
+  },
 };
 
 function addSubOracle(item: ReasoningItem, tier: SkillTier, seed: number, add: boolean): void {
