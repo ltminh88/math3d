@@ -229,28 +229,49 @@ test('B14 fraction-pick: 3–4 lettered figures show and the item solves', async
   });
 });
 
+/**
+ * A fixed profile id, so the daily seed (day, profile) is the same every run: the
+ * B45 test below then knows which day draws the number-line form. Only the id
+ * made at boot is pinned; later randomUUID calls (session batch ids) are real.
+ */
+const PINNED_PROFILE_UUID = '00000000-0000-4000-8000-000000000007';
+
+async function pinProfileUuid(page: Page): Promise<void> {
+  await page.addInitScript((uuid: string) => {
+    const orig = Crypto.prototype.randomUUID;
+    let pinned: string | undefined = uuid;
+    Object.defineProperty(Crypto.prototype, 'randomUUID', {
+      value: function (this: Crypto) {
+        const id = pinned ?? orig.call(this);
+        pinned = undefined;
+        return id;
+      },
+      configurable: true,
+    });
+  }, PINNED_PROFILE_UUID);
+}
+
 test('B45 number-line form: grouped 4-digit marks, one ? and A, the item solves', async ({
   page,
 }, info) => {
   // Math plan Phase 7: the tia số is one of seven forms of num-read-write-10000
-  // at tier 2, so the run moves on a day (a new daily seed) until it is drawn;
-  // the other forms carry no picture.
+  // at tier 2. With the pinned profile id the daily seed depends only on the
+  // day: NUMBER_LINE_DAY days after DAY1 draws the number-line form (measured
+  // 2026-12-03 by replaying 60 days: offsets 0, 1, 20, 29, 32, 46). A form-table
+  // or rng change moves it, and this test then fails on the missing picture
+  // instead of passing by luck.
+  const NUMBER_LINE_DAY = 1;
   const touch = isTouch(info);
   const errors: string[] = [];
   page.on('pageerror', (err) => errors.push(String(err)));
+  await pinProfileUuid(page);
   await boot(page, 'num-read-write-10000', 3);
-  const panel = page.locator('#dialog-content');
-  for (let day = 0; ; day++) {
-    await openDaily(page, touch);
-    await expect(panel.locator('.daily-steps .kit-step').first()).toBeVisible();
-    if ((await panel.locator('svg.dialog-scene').count()) > 0) break;
-    expect(day, 'the number-line form shows within 60 days').toBeLessThan(60);
-    await page.locator('#close-dialog').click();
-    await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
-    await page.evaluate(() =>
-      (window as unknown as { __advanceDays: (days: number) => void }).__advanceDays(1),
-    );
-  }
+  await page.evaluate(
+    (days) => (window as unknown as { __advanceDays: (d: number) => void }).__advanceDays(days),
+    NUMBER_LINE_DAY,
+  );
+  await openDaily(page, touch);
+  await expect(page.locator('#dialog-content')).toContainText('Luyện tập hôm nay · Câu 1/1');
   await checkSolveAndClose(page, info, 'number-line-large', async (scene) => {
     // The line itself + 4 ticks; tier 2 has exactly one gap, lettered A.
     await expect(scene.locator('line.ds-line')).toHaveCount(5);
