@@ -5,8 +5,7 @@
 
 import type { GeoGenerator } from '../geometry/geo-scene-types';
 import { geoItem, qtyChoiceStep, scene, unitChoiceStep } from '../geometry/geometry-distractors';
-import { pick, type Rng, randInt } from '../learning/seeded-rng';
-import type { SkillTier } from '../learning/skill-tiers';
+import { pick, randInt } from '../learning/seeded-rng';
 import { numberStep, ref } from '../reasoning/reasoning-distractors';
 import { AREA_SIDE_MAX } from './measurement-ranges';
 
