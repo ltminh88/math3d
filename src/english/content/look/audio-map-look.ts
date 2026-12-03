@@ -608,5 +608,7 @@ export const ENGLISH_AUDIO_CLIPS_LOOK: Readonly<Record<string, string>> = {
 
 /** Clip URL for the spoken text, or null when 5 has not provided one. */
 export function englishClipUrlLook(text: string): string | null {
-  return ENGLISH_AUDIO_CLIPS_LOOK[text] ?? ENGLISH_AUDIO_CLIPS_LOOK[text.replace(/[.?!]+$/, '')] ?? null;
+  return (
+    ENGLISH_AUDIO_CLIPS_LOOK[text] ?? ENGLISH_AUDIO_CLIPS_LOOK[text.replace(/[.?!]+$/, '')] ?? null
+  );
 }
