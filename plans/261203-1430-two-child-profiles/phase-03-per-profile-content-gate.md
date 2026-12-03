@@ -6,7 +6,7 @@
   `english-books.ts`, bản đồ thế giới / cổng vùng
 
 ## Overview
-- Priority: P1 · Status: pending · Owner: reviewer · Effort: 0.75d
+- Priority: P1 · Status: done · Owner: reviewer · Effort: 0.75d
 - Linh My (`grade1`): vào thẳng đảo tiếng Anh, chỉ thấy sách CEC; toán, các đảo khác, LOOK bị ẩn
   hoặc khoá kèm lời nhắn dễ thương. Minh Vũ: không đổi gì.
 
@@ -30,9 +30,9 @@
 3. e2e tablet: Linh My mở game → đảo tiếng Anh CEC, không thấy LOOK/toán; Minh Vũ thấy đủ.
 
 ## Todo
-- [ ] content-access + test
-- [ ] Menu / english-home / bản đồ / daily
-- [ ] e2e
+- [x] content-access + test
+- [x] Menu / english-home / bản đồ / daily
+- [x] e2e
 
 ## Success criteria
 - Linh My không vào được nội dung ngoài CEC bằng bất kỳ đường nào trong UI.

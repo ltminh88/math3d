@@ -6,7 +6,7 @@
   `src/ui/english/english-run-round.ts`, `english-daily-item.ts`, `practice-run.ts`, sticker book
 
 ## Overview
-- Priority: P1 · Status: pending · Owner: reviewer · Effort: 0.5d
+- Priority: P1 · Status: done · Owner: reviewer · Effort: 0.5d
 - Minh Vũ (`grade3`): ở 2 dạng `letter-pick` và `trace-letter` của tiếng Anh → 0 xu, 0 XP, nhưng vẫn
   lời khen + pháo hoa + sticker sao. Mọi chỗ khác và Linh My giữ bậc thưởng #146.
 
@@ -30,9 +30,9 @@
 3. e2e tablet: Minh Vũ tập viết đúng → ví không đổi, có pháo hoa; Linh My → ví +5 E.
 
 ## Todo
-- [ ] reward-policy + test
-- [ ] Nối vào đường đảo tiếng Anh + daily
-- [ ] e2e hai bé
+- [x] reward-policy + test
+- [x] Nối vào đường đảo tiếng Anh + daily
+- [x] e2e hai bé
 
 ## Success criteria
 - Không chỗ nào khác của Minh Vũ bị giảm thưởng (test hồi quy các đường thưởng #146).
