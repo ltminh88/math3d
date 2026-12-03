@@ -13,6 +13,7 @@ import { releaseHeldActions } from './boot-window-action-gate';
 import { openDialog } from './dialog';
 import { gameState } from './game-state';
 import { byId } from './icons';
+import { landAfterPick } from './learner-landing';
 import { openProfilePicker } from './profile-picker';
 import { connectStore, flushProgress } from './progress-sync';
 import { renderProgress } from './render-progress';
@@ -58,9 +59,9 @@ async function importAndConnect(store: GameStore): Promise<void> {
     console.error('Legacy save import failed', err);
   }
   connectStore(store, {
-    onProfileSwitched: () => {
+    onProfileSwitched: (before) => {
       renderProgress();
-      promptReload();
+      void landAfterPick(before).then(promptReload);
     },
   });
 }

@@ -16,7 +16,9 @@ export const lenUnitExprForm = (rng: Rng, tier: SkillTier): LengthItem => {
   if (mm) {
     const a = 10 * randInt(rng, 3, 12);
     const b = 10 * randInt(rng, 1, Math.max(1, Math.floor((200 - a) / 10)));
-    let c = 10 * randInt(rng, 1, Math.max(1, Math.floor((a + b) / 10) - 1));
+    // R302: the piece left is at least a quarter of the whole thread.
+    const cMax = Math.min(Math.floor((a + b) / 10) - 1, Math.floor((3 * (a + b)) / 40));
+    let c = 10 * randInt(rng, 1, Math.max(1, cMax));
     // R297: cutting off exactly the piece just joined is meaningless.
     if (c === b) c = c > 10 ? c - 10 : 20;
     const story = ref('lenUnitExprMm', { a, b, c });

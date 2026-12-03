@@ -9,7 +9,7 @@ import { numberStep, ref } from '../reasoning/reasoning-distractors';
 import type { ReasoningStep } from '../reasoning/reasoning-types';
 import { OBJECTS, rulerObjects } from './length-everyday-objects';
 import { pickLengthForm } from './length-forms';
-import { LONG_NOUNS, nounLabel, pickOptions, twoNouns } from './measurement-distractors';
+import { LONG_NOUNS, nounLabel, pickOptions } from './measurement-distractors';
 import { RULER_MAX_CM } from './measurement-ranges';
 
 const MAX_MM = RULER_MAX_CM * 10;
@@ -133,17 +133,37 @@ function rulerChooseDrawingForm(rng: Rng, tier: SkillTier): GeoItem {
   );
 }
 
+/** R297 (4a): the noun must fit the number — pick from LONG_NOUNS the cm
+ * objects whose true range contains the length (in millimetres), excluding
+ * `exclude` so the two nouns of one item are never the same. Callers pick
+ * the more constrained noun first: at 10–19 mm only the button fits, so
+ * that side is picked before the other (whose range always holds at least
+ * two nouns). */
+function pickFittingNoun(rng: Rng, mm: number, exclude?: string): string {
+  const candidates = LONG_NOUNS.filter((item) => {
+    const o = OBJECTS.find((e) => e.item === item);
+    return o !== undefined && o.lo * 10 <= mm && mm <= o.hi * 10 && item !== exclude;
+  });
+  return pick(rng, candidates);
+}
+
 /** Tier 2: which is longer, a cm or b mm? b is a bigger number than a, so units decide. */
 function compareItem(rng: Rng) {
   const a = randInt(rng, 2, 9);
   const equal = rng() < 0.25;
+  // R297 (4a): b is at least 10 mm — the smallest fitting noun (button/coin)
+  // is 10 mm long — so no "stamp 9 cm" or "button 92 mm" ever appears.
+  const lo = Math.max(10, a + 1);
   const b = equal
     ? 10 * a
     : pick(
         rng,
-        Array.from({ length: 98 - a }, (_, i) => a + 1 + i).filter((n) => n !== 10 * a),
+        Array.from({ length: 99 - lo }, (_, i) => lo + i).filter((n) => n !== 10 * a),
       );
-  const [x, y] = twoNouns(rng, LONG_NOUNS);
+  // R297 (4a): y (the mm noun) is picked first — at 10–19 mm only the
+  // button fits, so it must be claimed before x excludes it.
+  const y = pickFittingNoun(rng, b);
+  const x = pickFittingNoun(rng, 10 * a, y);
   const winner = 10 * a === b ? 'same' : 10 * a > b ? 'x' : 'y';
   // Comparing the bare numbers picks y (b > a): that is the "ignore the unit" option.
   const options = pickOptions(rng, [
@@ -192,8 +212,12 @@ export const measMmConvert: GeoGenerator = (rng, tier) => {
   }
   // Tier 3: convert first, then the difference in mm.
   const a = randInt(rng, 2, 9);
-  const b = randInt(rng, 5, 10 * a - 1);
-  const [x, y] = twoNouns(rng, LONG_NOUNS);
+  // R297 (4a): b is at least 10 mm, and each noun fits its own length.
+  const b = randInt(rng, 10, 10 * a - 1);
+  // R297 (4a): y (the mm noun) is picked first — at 10–19 mm only the
+  // button fits, so it must be claimed before x excludes it.
+  const y = pickFittingNoun(rng, b);
+  const x = pickFittingNoun(rng, 10 * a, y);
   const diff = 10 * a - b;
   const steps = [
     numberStep(ref('askToMm', { a }), 10 * a),

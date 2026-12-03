@@ -60,6 +60,8 @@ export interface EnglishRunResult {
   /** Rounds played in this run (the stage's rounds in a full run). */
   readonly roundsPlayed: number;
   readonly correctCount: number;
+  /** Every round played paid praise only: the first-clear bonus is not paid either. */
+  readonly praiseOnly?: true;
 }
 
 /**
@@ -231,6 +233,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
 
   let correctCount = 0;
   let completedRounds = 0;
+  let paidRounds = 0;
   let last: PlannedRound | null = null;
   let aborted = false;
   // R157: a round that throws (empty book, broken content) must not reject
@@ -269,6 +272,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
       if (played.aborted) break;
       completedRounds += 1;
       if (played.correct) correctCount += 1;
+      if (!played.praiseOnly) paidRounds += 1;
     } catch (error) {
       if (!isEmptyBookError(error, unit)) console.error('[english-run] round failed', error);
       failed = true;
@@ -310,5 +314,6 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
     completed: !failed && completedRounds === rounds,
     roundsPlayed: completedRounds,
     correctCount,
+    ...(completedRounds > 0 && paidRounds === 0 ? { praiseOnly: true as const } : {}),
   };
 }

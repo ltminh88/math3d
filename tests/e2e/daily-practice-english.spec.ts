@@ -4,16 +4,14 @@
 // (0/52 — 3B: the five new-kind skills are playable now that the stage map
 // is filled) from the stats alone.
 import { type Page, type TestInfo, test } from '@playwright/test';
-import type { TraceGlyph } from '../../src/english/content/trace-glyphs-lower';
-import { TRACE_GLYPHS_LOWER } from '../../src/english/content/trace-glyphs-lower';
-import { TRACE_GLYPHS_UPPER } from '../../src/english/content/trace-glyphs-upper';
-import { sampleTraceStroke } from '../../src/english/engine/trace-stroke-geometry';
 import {
   expect,
   SLOW_TEST_MS,
   waitDialogSettled,
   waitForStoreBoot,
 } from './legacy-live-save-fixtures';
+import { dragTraceLetter, installPopLog, popLog } from './trace-letter-drag';
+import { GRADE1_NAME, openAs } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
@@ -238,19 +236,19 @@ test('leaving during the last dot demo records nothing (R246 (4))', async ({ pag
 });
 
 // R289: the daily trace tiers — first try pays +5 E coins, one failed drag
-// pays +2, a demo-assisted finish pays nothing. The day plans exactly one
-// item (only sk:en-trace-lower is learned), so the letter is the whole run.
+// pays +2, a demo-assisted finish pays nothing. The tiers apply to the grade-1
+// child (the grade-3 child's handwriting is praise-only: two-profiles-reward-rule).
+// The day plans exactly one item (only sk:en-trace-lower is learned), so the
+// letter is the whole run; the grade-1 child opens it from the English home.
 
 async function openDailyTrace(page: Page, tap: boolean): Promise<void> {
-  await page.goto('/');
-  await waitForStoreBoot(page, { timeout: 120_000 });
-  await page.waitForFunction(() => '__game' in window);
-  await page.locator('#play').click();
-  await expect(page.locator('body')).toHaveClass(/playing/);
-  await page.evaluate(() => window.__game?.seedStageProgress('field', [1]));
-  await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
+  await openAs(page, GRADE1_NAME);
+  await expect(page.locator('#english-home')).toBeVisible();
+  await page.evaluate(() => window.__game?.seedStageProgress('island', [1]));
   await page.evaluate(() => window.__game?.seedFactStats({ 'sk:en-trace-lower': { box: 1 } }));
-  await openDaily(page, tap);
+  await tapOrClick(page.locator('#english-home-daily'), tap);
+  await expect(page.locator('#dialog')).toHaveAttribute('open', '');
+  await waitDialogSettled(page);
   await page.waitForFunction(() => '__daily' in window);
   const state = await dailyState(page);
   expect(state?.total).toBe(1);
@@ -258,27 +256,9 @@ async function openDailyTrace(page: Page, tap: boolean): Promise<void> {
   const expected = await islandAnswer(page);
   expect(expected?.kind).toBe('trace-letter');
   await expect(page.locator('.trace-pad')).toBeVisible();
-  // R289: the reward pop lives only 1.2 s, and the observation chain after a
-  // drag (mouse.up → visibility check → evaluate) takes longer than that on
-  // this machine — a toHaveText on the pop itself can never catch it. So the
-  // pop's creation is recorded here with a MutationObserver, and the tests
-  // below assert on the log instead: the text it was created with, or that
-  // no pop was ever created.
-  await page.evaluate(() => {
-    (window as unknown as { __popLog: string[] }).__popLog = [];
-    const obs = new MutationObserver((muts) => {
-      for (const m of muts) {
-        for (const n of m.addedNodes) {
-          if ((n as Element).classList?.contains('reward-pop')) {
-            (window as unknown as { __popLog: string[] }).__popLog.push(
-              (n as Element).textContent ?? '',
-            );
-          }
-        }
-      }
-    });
-    obs.observe(document.body, { childList: true, subtree: true });
-  });
+  // R289: the reward pop lives only 1.2 s — its creation is logged and the
+  // tests below assert on the log (trace-letter-drag.ts).
+  await installPopLog(page);
 }
 
 /** Waits until a pop with the given text was created (see openDailyTrace). */
@@ -290,68 +270,15 @@ async function expectPop(page: Page, text: string): Promise<void> {
       { timeout: 10000 },
     );
   } catch {
-    const log = await page.evaluate(
-      () => (window as unknown as { __popLog?: string[] }).__popLog ?? [],
-    );
-    console.log(`expected pop ${JSON.stringify(text)} but the pop log was ${JSON.stringify(log)}`);
-    throw new Error(`no pop ${JSON.stringify(text)} created; pop log: ${JSON.stringify(log)}`);
+    const log = JSON.stringify(await popLog(page));
+    throw new Error(`no pop ${JSON.stringify(text)} created; pop log: ${log}`);
   }
 }
 
 /** Asserts no pop was ever created (see openDailyTrace). */
 async function expectNoPop(page: Page): Promise<void> {
   await page.waitForTimeout(300);
-  const log = await page.evaluate(
-    () => (window as unknown as { __popLog?: string[] }).__popLog ?? [],
-  );
-  expect(log).toEqual([]);
-}
-
-/** Completes the trace letter by dragging each stroke along its path — the
- * way a child does it on a first try. Tapping the dots cannot finish a fresh
- * letter: the tap path opens only after a miss or a hint (R246 (3)). */
-async function dragTraceLetter(page: Page): Promise<void> {
-  const expected = await islandAnswer(page);
-  const letter = (expected as { letter: string } | null)?.letter;
-  if (!letter) throw new Error('no trace letter on screen');
-  const glyph: TraceGlyph | undefined =
-    letter === letter.toLowerCase() ? TRACE_GLYPHS_LOWER[letter] : TRACE_GLYPHS_UPPER[letter];
-  if (!glyph) throw new Error(`no trace glyph for ${letter}`);
-  for (let i = 0; i < glyph.strokes.length; i++) {
-    await dragStroke(page, glyph.strokes[i]?.d as string);
-    if (i + 1 < glyph.strokes.length) {
-      await expect(page.locator(`[data-trace-dot="${i + 1}"]`)).toBeEnabled({ timeout: 5000 });
-    }
-  }
-  await expect(page.locator('.daily-next')).toBeVisible({ timeout: 5000 });
-}
-
-async function dragStroke(page: Page, d: string): Promise<void> {
-  await page.locator('.trace-pad').scrollIntoViewIfNeeded();
-  const box = await page.locator('.trace-pad__svg').boundingBox();
-  if (!box) throw new Error('no trace svg box');
-  const pts = sampleTraceStroke(d);
-  const dense: { x: number; y: number }[] = [];
-  for (let i = 0; i < pts.length - 1; i++) {
-    const a = pts[i] as { x: number; y: number };
-    const b = pts[i + 1] as { x: number; y: number };
-    for (let s = 0; s < 4; s++) {
-      dense.push({ x: a.x + ((b.x - a.x) * s) / 4, y: a.y + ((b.y - a.y) * s) / 4 });
-    }
-  }
-  dense.push(pts[pts.length - 1] as { x: number; y: number });
-  const toPage = (p: { x: number; y: number }) => ({
-    x: box.x + (p.x / 100) * box.width,
-    y: box.y + (p.y / 100) * box.height,
-  });
-  const first = toPage(dense[0] as { x: number; y: number });
-  await page.mouse.move(first.x, first.y);
-  await page.mouse.down();
-  for (const p of dense.slice(1)) {
-    const q = toPage(p);
-    await page.mouse.move(q.x, q.y);
-  }
-  await page.mouse.up();
+  expect(await popLog(page)).toEqual([]);
 }
 
 /** Completes the trace letter by tapping its dots in order. The dot is

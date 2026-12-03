@@ -16,6 +16,9 @@ export const th = defineStrings('englishHome', {
     blockTitle: 'Khối {n}',
     blockMeta: '{passed}/{total} chặng · {stars} sao',
     lockHint2Star: 'Cần 2 ⭐ ở chặng trước',
+    hello: 'Chào {name}!',
+    englishOnlyNote: 'Bây giờ mình cùng học tiếng Anh nhé! Toán và sách LOOK sẽ mở sau.',
+    notOpenYet: 'Chỗ này chưa mở đâu. Mình học tiếng Anh tiếp nhé!',
   },
   en: {
     title: 'English Grade 1',
@@ -31,5 +34,8 @@ export const th = defineStrings('englishHome', {
     blockTitle: 'Block {n}',
     blockMeta: '{passed}/{total} stages · {stars} stars',
     lockHint2Star: 'Needs 2 ⭐ on the previous stage',
+    hello: 'Hi {name}!',
+    englishOnlyNote: "Let's learn English for now! Math and the LOOK book open later.",
+    notOpenYet: "This place isn't open yet. Let's keep learning English!",
   },
 });

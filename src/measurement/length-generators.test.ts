@@ -10,6 +10,7 @@ import type { SkillTier } from '../learning/skill-tiers';
 import { itemFingerprint } from '../practice/item-fingerprint';
 import { numbersOfItem } from '../reasoning/reasoning-test-oracles';
 import type { Misconception, ReasoningItem, ReasoningStep } from '../reasoning/reasoning-types';
+import { addSubObjectFits, isCuttableAddSubObject } from './length-add-sub-generators';
 import { bugConvertValue, bugMixedPair, bugMixedValue } from './length-bug-catalogue';
 import { OBJECTS } from './length-everyday-objects';
 import { LENGTH_SKILLS, lengthItemForSkill } from './length-item-for-skill';
@@ -287,6 +288,8 @@ const ORACLE: Record<string, (item: ReasoningItem, tier: SkillTier, seed: number
     // cutting off exactly the piece just joined (c = b) is meaningless.
     expect(a + b, where).toBeLessThanOrEqual(200);
     expect(a + b - c, where).toBeGreaterThan(0);
+    // R302: the piece left is at least a quarter of the whole thread.
+    expect(a + b - c, where).toBeGreaterThanOrEqual((a + b) / 4);
     expect(c, where).not.toBe(b);
     for (const v of [a, b, c]) expect(v % 10, `${where}: ${v}`).toBe(0);
   },
@@ -316,6 +319,24 @@ function addSubOracle(item: ReasoningItem, tier: SkillTier, seed: number, add: b
   const to = tier === 1 ? ua : ub;
   const conv = (v: number, u: LengthUnit) => convertLength(v, u, to) as number;
   const total = conv(a, ua) + (add ? 1 : -1) * conv(b, ub);
+  // R297 (4b): the object fits the length it is drawn at.
+  expect(addSubObjectFits(String(item.story.params?.item), a * MM_PER_UNIT[ua]), where).toBe(true);
+  // R301: a subtraction leaves a reasonable piece (>= 1/4 of the original)
+  // of an object you can actually cut.
+  if (!add) {
+    const aMm = a * MM_PER_UNIT[ua];
+    const bMm = b * MM_PER_UNIT[ub];
+    expect(bMm, where).toBeLessThan(aMm);
+    expect(aMm - bMm, where).toBeGreaterThanOrEqual(aMm / 4);
+    expect(isCuttableAddSubObject(String(item.story.params?.item)), where).toBe(true);
+  } else {
+    // R302: the joined piece is at least a fifth of the original, and the
+    // joined length still fits the object's true range.
+    const aMm = a * MM_PER_UNIT[ua];
+    const bMm = b * MM_PER_UNIT[ub];
+    expect(bMm, where).toBeGreaterThanOrEqual(aMm / 5);
+    expect(addSubObjectFits(String(item.story.params?.item), aMm + bMm), where).toBe(true);
+  }
   const step = item.steps[0];
   if (step?.kind === 'number') {
     expect(step.answer, where).toBe(total);
@@ -344,6 +365,20 @@ function addSubMixedOracle(
   const m2 = parseMixed(ps(item, 'b'));
   const to = ps(item, 'a').split(' ')[3] as LengthUnit;
   const total = (m1 + (add ? 1 : -1) * m2) / MM_PER_UNIT[to];
+  // R297 (4b): the object fits the first length it is drawn at.
+  expect(addSubObjectFits(String(item.story.params?.item), m1), where).toBe(true);
+  // R301: a subtraction leaves a reasonable piece (>= 1/4 of the original)
+  // of an object you can actually cut.
+  if (!add) {
+    expect(m2, where).toBeLessThan(m1);
+    expect(m1 - m2, where).toBeGreaterThanOrEqual(m1 / 4);
+    expect(isCuttableAddSubObject(String(item.story.params?.item)), where).toBe(true);
+  } else {
+    // R302: the joined piece is at least a fifth of the original, and the
+    // joined length still fits the object's true range.
+    expect(m2, where).toBeGreaterThanOrEqual(m1 / 5);
+    expect(addSubObjectFits(String(item.story.params?.item), m1 + m2), where).toBe(true);
+  }
   expect(Number(correctParams(item).n), where).toBe(total);
   const partWithBug = (bug: Misconception, mm: number) => {
     const s = mm === m1 ? ps(item, 'a') : ps(item, 'b');

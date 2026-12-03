@@ -8,6 +8,9 @@ import { BRIDGE_SEGMENTS } from '../../config/world-constants';
 import { reloadForNewBuild } from '../../core/stale-build-reload';
 import { ENGLISH_BOOKS, englishBookHasWords } from '../../english/english-books';
 import { tc } from '../../i18n/common-strings';
+import { levelAllowed } from '../../learning/content-access';
+import { activeLearner } from '../../ui/active-learner';
+import { th } from '../../ui/english/english-home-strings';
 import { gameState } from '../../ui/game-state';
 import { byId } from '../../ui/icons';
 import { connectedStore } from '../../ui/progress-sync';
@@ -124,6 +127,10 @@ function interactLabel(gate: LevelGate): string {
 export const isLevelRunning = (): boolean => host?.running ?? false;
 
 async function enterGate(gate: LevelGate): Promise<EnterOutcome> {
+  if (!levelAllowed(activeLearner(), gate.levelId)) {
+    showToast(th('notOpenYet'));
+    return 'failed';
+  }
   const definition = levelDefinition(gate.levelId);
   if (!definition || !host || !connectedStore()) {
     showToast(tl('loadFailed'));

@@ -11,12 +11,14 @@ import { generateItem } from '../../english/engine/item-generators';
 import type { ItemPlanner, PlannedRound } from '../../english/engine/item-planner';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english/english-types';
 import { skillKey } from '../../learning/fact-key';
+import { rewardPolicyFor } from '../../learning/reward-policy';
 import { traceTier } from '../../learning/scoring';
 import type { QuestionOutcome } from '../../learning/session-recorder';
 import { skillTierOf } from '../../learning/skill-tiers';
 import type { LevelLearning } from '../../levels/shared/level-types';
 import { StepMissBudget } from '../../levels/shared/step-miss-budget';
 import { appSettings } from '../../store/app-settings';
+import { activeLearner } from '../active-learner';
 import { kindTraits } from './english-kind-traits';
 import type { EnglishRunLive } from './english-run';
 import type { EnglishRunSpeech } from './english-run-speech';
@@ -50,7 +52,12 @@ export interface EnglishRoundContext {
 
 export type EnglishRoundResult =
   | { readonly aborted: true; readonly last: PlannedRound }
-  | { readonly aborted: false; readonly last: PlannedRound; readonly correct: boolean };
+  | {
+      readonly aborted: false;
+      readonly last: PlannedRound;
+      readonly correct: boolean;
+      readonly praiseOnly: boolean;
+    };
 
 export async function playEnglishRound(ctx: EnglishRoundContext): Promise<EnglishRoundResult> {
   const { shell, learning } = ctx;
@@ -200,9 +207,15 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     usedHint: result.usedHint,
     wrongAnswers,
     missCount,
+    rewardPolicy: rewardPolicyFor(activeLearner(), item.kind),
   };
   learning.record(outcome);
   widget.destroy();
   shell.itemArea.textContent = '';
-  return { aborted: false, last: planned, correct: result.correct };
+  return {
+    aborted: false,
+    last: planned,
+    correct: result.correct,
+    praiseOnly: outcome.rewardPolicy === 'praise-only',
+  };
 }

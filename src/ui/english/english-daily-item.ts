@@ -14,12 +14,14 @@ import { generateItem } from '../../english/engine/item-generators';
 import { kindsForSkill } from '../../english/engine/item-planner';
 import type { EnglishItemKind, EnglishSkillId } from '../../english/english-types';
 import { skillKey } from '../../learning/fact-key';
+import { rewardPolicyFor } from '../../learning/reward-policy';
 import { COINS_PER_CORRECT, questionReward, traceTier } from '../../learning/scoring';
 import type { Rng } from '../../learning/seeded-rng';
 import type { QuestionOutcome } from '../../learning/session-recorder';
 import { skillTierOf } from '../../learning/skill-tiers';
 import { StepMissBudget } from '../../levels/shared/step-miss-budget';
 import { appSettings } from '../../store/app-settings';
+import { activeLearner } from '../active-learner';
 import { td } from '../daily-practice-strings';
 import { skillItemHtml } from '../daily-skill-item';
 import { gameState } from '../game-state';
@@ -126,6 +128,7 @@ export function mountEnglishDailyItem(opts: {
       missCount,
       // S5: English daily items pay their per-answer coins in E, not T.
       coinKind: 'E',
+      rewardPolicy: rewardPolicyFor(activeLearner(), item.kind),
     };
     cb.onAnswered(outcome);
     say(tei(correct ? 'correct' : 'revealed'), correct ? 'success' : 'gentle');

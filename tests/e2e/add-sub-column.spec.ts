@@ -29,16 +29,19 @@ async function pinProfileUuid(page: Page): Promise<void> {
   await page.addInitScript((uuid: string) => {
     const proto = Crypto.prototype as unknown as PinnedCryptoPrototype;
     // Keep the real generator: the pinned value is only for the profile id
-    // created at boot. Session batches use newId() too, and the store dedupes
-    // by batchId — a pinned generator would give every replay the same
-    // batchId, so its attempts would be dropped as an "already committed"
-    // retry and the run seed would never advance past the first replay.
+    // created at boot, so it is given once. The grade-1 child's profile, made
+    // right after it, needs an id of its own (one id would merge the two
+    // children), and session batches use newId() too: the store dedupes by
+    // batchId, so a repeated id would drop every replay as an "already
+    // committed" retry.
     const orig = Crypto.prototype.randomUUID as (this: Crypto) => string;
     proto.__pinnedUuid = uuid;
     Object.defineProperty(Crypto.prototype, 'randomUUID', {
       value: function (this: Crypto) {
         const p = Crypto.prototype as unknown as PinnedCryptoPrototype;
-        return p.__pinnedUuid ?? orig.call(this);
+        const id = p.__pinnedUuid ?? orig.call(this);
+        delete p.__pinnedUuid;
+        return id;
       },
       configurable: true,
     });

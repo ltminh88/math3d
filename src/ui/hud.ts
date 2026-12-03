@@ -10,6 +10,7 @@ import { initShop } from '../shop/shop-init';
 import { openShop } from '../shop/shop-panel';
 import { tshop } from '../shop/shop-strings';
 import { appSettings } from '../store/app-settings';
+import { activeProfile } from './active-learner';
 import { LABELED_REGIONS } from './dom-template';
 import { gameState } from './game-state';
 import { byId, icon } from './icons';
@@ -59,7 +60,8 @@ export function refreshHud(): void {
   const progress = gameState.progress;
   refreshXp();
   byId('avatar-face').textContent = progress.avatar === 'girl' ? '👧' : '👦';
-  byId('player-name').textContent = progress.avatar === 'girl' ? 'Nhà khám phá' : 'Nhà thám hiểm';
+  byId('player-name').textContent =
+    activeProfile()?.nickname || (progress.avatar === 'girl' ? 'Nhà khám phá' : 'Nhà thám hiểm');
   byId('boy').setAttribute('aria-pressed', String(progress.avatar === 'boy'));
   byId('girl').setAttribute('aria-pressed', String(progress.avatar === 'girl'));
   setMarkup(

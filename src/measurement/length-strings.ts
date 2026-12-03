@@ -19,15 +19,16 @@ export const LENGTH_VI = {
   lenMixed: '{a} {ua} {b} {ub}',
   lenMixedToSingle: 'Đổi: {a} {ua} {b} {ub} = ? {to}',
   lenMixedFromSingle: 'Đổi: {n} {from} = ? {to} ? {to2}',
-  lenAddStory: '{item} dài {a} {ua}. Nối thêm {b} {ub}.',
-  lenSubStory: '{item} dài {a} {ua}. Cắt đi {b} {ub}.',
-  lenAddMixedStory: '{item} dài {a}. Nối thêm {b}.',
-  lenSubMixedStory: '{item} dài {a}. Cắt đi {b}.',
+  lenAddStory: 'Một {item} dài {a} {ua}. Nối thêm một đoạn dài {b} {ub}.',
+  lenSubStory: 'Một {item} dài {a} {ua}. Cắt đi {b} {ub}.',
+  lenAddMixedStory: 'Một {item} dài {a}. Nối thêm một đoạn dài {b}.',
+  lenSubMixedStory: 'Một {item} dài {a}. Cắt đi {b}.',
   lenPickMixed: 'Dạng hỗn hợp đúng là:',
   lenAskTotal: 'Dài tất cả bao nhiêu {to}?',
   lenAskLeft: 'Còn lại bao nhiêu {to}?',
   // R295 (B3): a rope is never measured in mm — the mm variant is a thread.
-  lenUnitExprMm: 'Một sợi chỉ dài {a} mm. Nối thêm {b} mm rồi cắt đi {c} mm.',
+  // R302: "nối thêm một đoạn dài" (same wording as the add stories).
+  lenUnitExprMm: 'Một sợi chỉ dài {a} mm. Nối thêm một đoạn dài {b} mm rồi cắt đi {c} mm.',
   // R295 (B2): folding a rope halves it; the story joins two ropes instead.
   // R297: the joined piece is named ("một đoạn dây {b} cm", at least 10 cm).
   lenUnitExprCm: 'Nối hai sợi dây, mỗi sợi dài {a} cm, rồi nối thêm một đoạn dây {b} cm.',
@@ -35,7 +36,8 @@ export const LENGTH_VI = {
   askLenExprThreadTotal: 'Sợi chỉ dài tất cả bao nhiêu mi-li-mét?',
   askLenExprLeft: 'Còn lại bao nhiêu {uw}?',
   askLenExprTwo: 'Hai sợi dây dài tất cả bao nhiêu cm?',
-  askLenExprSum: 'Nối thêm {b} cm thì dài tất cả bao nhiêu cm?',
+  // R302: "nối thêm một đoạn dài" (same wording as the add stories).
+  askLenExprSum: 'Nối thêm một đoạn dài {b} cm thì dài tất cả bao nhiêu cm?',
   askCmPart: 'Phần xăng-ti-mét là mấy?',
   askMmPart: 'Phần mi-li-mét còn lại là mấy?',
   item_rope: 'sợi dây',
@@ -75,10 +77,8 @@ export const LENGTH_VI = {
   item_sand: 'hạt cát',
   item_fence: 'hàng rào',
   item_wire: 'sợi dây điện',
-  item_track: 'đường chạy',
-  item_gardenbed: 'luống vườn',
-  item_curtain: 'tấm rèm',
   item_hose: 'vòi nước',
+  item_thread: 'sợi chỉ',
 };
 
 export const LENGTH_EN: Record<keyof typeof LENGTH_VI, string> = {
@@ -151,8 +151,6 @@ export const LENGTH_EN: Record<keyof typeof LENGTH_VI, string> = {
   item_sand: 'grain of sand',
   item_fence: 'fence',
   item_wire: 'wire',
-  item_track: 'running track',
-  item_gardenbed: 'garden bed',
-  item_curtain: 'curtain',
   item_hose: 'hose',
+  item_thread: 'thread',
 };

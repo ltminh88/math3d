@@ -10,6 +10,7 @@ import { th } from './english/english-home-strings';
 import { gameState, getWorld } from './game-state';
 import { refreshHud } from './hud';
 import { byId, icon } from './icons';
+import { landOnEnglishHome, mathAllowed, openEnglishHome } from './learner-landing';
 import { closeMap, drawMinimap } from './map-overlay';
 import { saveAvatar, saveGameMeta } from './progress-sync';
 import { openSaveCodeImport } from './save-code-dialog';
@@ -18,6 +19,10 @@ import { updateCurrentArea } from './world-labels';
 
 /** Leaves the menu: starts music, activates the world and shows the HUD. */
 export function startAdventure(): void {
+  if (!mathAllowed()) {
+    openEnglishHome();
+    return;
+  }
   gameState.audio.unlock();
   gameState.audio.music(appSettings.get().music);
   gameState.progress.started = true;
@@ -47,6 +52,10 @@ export function startAdventure(): void {
 export function returnToMenu(): void {
   closeDialog();
   closeMap();
+  if (!mathAllowed()) {
+    landOnEnglishHome();
+    return;
+  }
   const world = getWorld();
   // Back from the English home the world loop may be suspended; restart it so the
   // welcome shows the live village again. A no-op when it was never suspended.
@@ -81,15 +90,8 @@ export function wireMenu(): void {
   };
   // Progress-changing clicks wait for the store boot (boot-window-action-gate.ts).
   byId('play').onclick = () => whenStoreReady('play', startAdventure);
-  // English mode is its own lazy chunk: the world is never activated from here.
-  // R142: a failed chunk used to fail silently (the button just did nothing). Catch
-  // it, tell the child in one short line, and let them tap again to retry.
-  byId('play-english').onclick = () =>
-    whenStoreReady('play-english', () => {
-      void import('./english/english-home')
-        .then((m) => m.startEnglishHome())
-        .catch(() => showToast(th('homeLoadFailed')));
-    });
+  // English mode is its own lazy chunk (openEnglishHome): the world is never activated here.
+  byId('play-english').onclick = () => whenStoreReady('play-english', openEnglishHome);
   refreshModeButtons();
   for (const avatar of ['boy', 'girl'] as const satisfies readonly Avatar[]) {
     byId(avatar).onclick = () =>
