@@ -1,5 +1,6 @@
 import type { FactKey } from '../learning/fact-key';
 import type { FactStat, SessionDelta } from '../learning/learning-types';
+import type { ProfileRoster } from './profile-roster';
 
 export type { FactLocalState, FactStat, SessionDelta } from '../learning/learning-types';
 
@@ -37,9 +38,14 @@ export interface ProfileSettings {
   equipped: EquippedCosmetics;
 }
 
+/** Which child a profile belongs to (two-child-profiles plan): grade 3 or grade 1 content. */
+export type LearnerKind = 'grade3' | 'grade1';
+
 export interface Profile {
   id: string;
   kind: 'guest' | 'child';
+  /** Absent on profiles stored before the two child profiles: read through learnerOf. */
+  learner?: LearnerKind;
   remoteChildId?: string;
   nickname: string;
   avatarId: string;
@@ -105,7 +111,14 @@ export interface LegacyImportMarker {
 
 export interface MetaRecord {
   key: string;
-  value: string | number | GameMeta | LegacyImportMarker | DailyProgress | RewardWeekRecord;
+  value:
+    | string
+    | number
+    | GameMeta
+    | LegacyImportMarker
+    | DailyProgress
+    | RewardWeekRecord
+    | ProfileRoster;
 }
 
 /** The stored real-reward week record (S3, R221.3): the Monday day number of the week
@@ -153,6 +166,7 @@ export interface OutboxItem {
 
 export const META_ACTIVE_PROFILE = 'activeProfileId';
 export const META_LEGACY_IMPORT = 'legacyImport';
+export const META_PROFILE_ROSTER = 'profileRoster';
 export const metaSessionCountKey = (profileId: string): string => `sessionCount:${profileId}`;
 export const metaGameKey = (profileId: string): string => `game:${profileId}`;
 export const metaDailyKey = (profileId: string): string => `daily:${profileId}`;
@@ -168,6 +182,10 @@ export interface DailyProgress {
 }
 
 export const DEFAULT_DAILY: Readonly<DailyProgress> = { lastDailyDay: 0, dailyStreak: 0 };
+
+/** The profile's learner; a profile stored before the field existed is the grade-3 child. */
+export const learnerOf = (profile: Pick<Profile, 'learner'>): LearnerKind =>
+  profile.learner === 'grade1' ? 'grade1' : 'grade3';
 
 export function newProfile(id: string, kind: Profile['kind'] = 'guest'): Profile {
   return {

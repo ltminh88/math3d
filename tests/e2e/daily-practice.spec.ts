@@ -11,7 +11,12 @@
 // evaluate hung 4 minutes until a fastForward unblocked it) and freezes rAF, so clicks on
 // the dialog close button never become actionable.
 import { type Locator, type Page, type TestInfo, test } from '@playwright/test';
-import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
+import {
+  expect,
+  SLOW_TEST_MS,
+  waitDialogSettled,
+  waitForStoreBoot,
+} from './legacy-live-save-fixtures';
 import { solveSetClock } from './lesson-walkthrough-helpers';
 import { readTableQuestionAnswer } from './table-question-parser';
 
@@ -52,7 +57,7 @@ async function boot(page: Page, seedFacts: boolean): Promise<void> {
   await page.goto('/');
   // The world build + store open can take over 30 s under parallel load on this VM; the
   // shared waitForStoreBoot helper only allows 30 s, so this spec waits longer here.
-  await expect(page.locator('html')).toHaveAttribute('data-boot', 'ready', { timeout: 120_000 });
+  await waitForStoreBoot(page, { timeout: 120_000 });
   await page.waitForFunction(() => '__game' in window);
   await page.locator('#play').click();
   await expect(page.locator('body')).toHaveClass(/playing/);
@@ -327,7 +332,7 @@ test('geo/meas stats do not crash daily: the run opens, plays the renderable ite
   page.on('pageerror', (err) => errors.push(String(err)));
   await seedDate(page);
   await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-boot', 'ready', { timeout: 120_000 });
+  await waitForStoreBoot(page, { timeout: 120_000 });
   await page.waitForFunction(() => '__game' in window);
   await page.locator('#play').click();
   await expect(page.locator('body')).toHaveClass(/playing/);
@@ -357,7 +362,7 @@ test('geo/meas items show their picture in daily and are answerable by tap', asy
   page.on('pageerror', (err) => errors.push(String(err)));
   await seedDate(page);
   await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-boot', 'ready', { timeout: 120_000 });
+  await waitForStoreBoot(page, { timeout: 120_000 });
   await page.waitForFunction(() => '__game' in window);
   await page.locator('#play').click();
   await expect(page.locator('body')).toHaveClass(/playing/);

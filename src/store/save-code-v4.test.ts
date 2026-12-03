@@ -182,7 +182,7 @@ describe('M3D1/M3D2/M3D3 still decode exactly as shipped', () => {
     expect(importOfDecodedSaveCode(decoded, 0)).toEqual(SHIPPED_M3D3_IMPORT);
   });
 
-  it('a version 8 code is rejected', () => {
-    expect(reason(() => decodeSaveCode(code(8, {})))).toBe('version');
+  it('a version 9 code is rejected', () => {
+    expect(reason(() => decodeSaveCode(code(9, {})))).toBe('version');
   });
 });

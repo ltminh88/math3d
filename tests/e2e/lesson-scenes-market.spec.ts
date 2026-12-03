@@ -3,7 +3,7 @@
 // drive the same dialog host through daily practice: one seeded skill per test,
 // the picture shows, no raw keys, and the item is answerable by tap.
 import { type Locator, type Page, type TestInfo, test } from '@playwright/test';
-import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
+import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
@@ -33,7 +33,7 @@ const isTouch = (info: TestInfo) => info.project.use.hasTouch === true;
 async function boot(page: Page, skillId: string): Promise<void> {
   await seedDate(page);
   await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-boot', 'ready', { timeout: 120_000 });
+  await waitForStoreBoot(page, { timeout: 120_000 });
   await page.waitForFunction(() => '__game' in window);
   await page.locator('#play').click();
   await expect(page.locator('body')).toHaveClass(/playing/);

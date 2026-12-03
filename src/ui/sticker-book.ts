@@ -87,7 +87,7 @@ export function openStickerBook(topic: StickerTopic = 'tables'): void {
 
 /** Earning lines VLM has not said yet, oldest first (the guide-dialog patch reads these). */
 const pendingLines: string[] = [];
-const tracker = createEarningTracker();
+let tracker = createEarningTracker();
 
 /**
  * Subscribes to session commits once the store is connected (called from bootstrap after
@@ -105,6 +105,18 @@ export function wireStickerEarning(): void {
       if (pendingLines.length > 10) pendingLines.shift();
     }
   });
+}
+
+/**
+ * The other child is now playing: start a fresh tracker on their stickers (the last child's
+ * stickers must not hide the new child's first ones) and drop lines meant for the last child.
+ */
+export function restartStickerEarning(): void {
+  const store = connectedStore();
+  if (!store) return;
+  pendingLines.splice(0, pendingLines.length);
+  tracker = createEarningTracker();
+  tracker.noteBaseline(store.getSnapshot().factStats);
 }
 
 /** Earning lines VLM has not said yet; clears them. */

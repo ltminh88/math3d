@@ -5,7 +5,7 @@ import type { OpenDbOrMemoryOptions } from './open-game-db-with-memory-fallback'
 import type { ProgressRecords, ReplaceOptions } from './profile-replacement';
 import type { GameSnapshot } from './progress-repository';
 import type { RewardPurchaseResult } from './reward-purchase-transaction';
-import type { DailyProgress, EquippedCosmetics, GameMeta } from './save-schema';
+import type { DailyProgress, EquippedCosmetics, GameMeta, Profile } from './save-schema';
 
 /** Fired after the outbox gained an item (session finished or cosmetic bought). Phase 09 flushes on it. */
 export interface SessionCommittedEvent {
@@ -66,6 +66,13 @@ export interface GameStore {
     records: ProgressRecords,
     options?: ReplaceOptions,
   ): Promise<'replaced' | 'already-imported'>;
+  /** The two child profiles, the grade-3 child first. */
+  listProfiles(): Promise<Profile[]>;
+  /**
+   * Makes a roster profile the active one and loads its snapshot. Rejects (nothing written)
+   * for an id outside the roster.
+   */
+  switchProfile(profileId: string): Promise<void>;
   close(): void;
 }
 

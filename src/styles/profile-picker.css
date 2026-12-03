@@ -1,0 +1,115 @@
+/* "Ai đang chơi?" (two-child-profiles phase 1): a full-screen layer over the welcome and the
+   HUD, below the shared <dialog> (top layer). Two big cards, finger-sized on phones and iPads. */
+.profile-picker {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  background: rgb(212 238 236 / 72%);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+}
+.profile-picker[hidden] {
+  display: none;
+}
+.profile-picker-panel {
+  width: min(560px, 100%);
+  padding: 30px 28px 32px;
+  border-radius: 30px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-lift);
+  text-align: center;
+}
+.profile-picker-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.1;
+  color: var(--ink);
+}
+.profile-picker-intro {
+  margin: 0 0 22px;
+  font-size: 16px;
+  color: var(--muted);
+}
+.profile-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.profile-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 190px;
+  padding: 22px 12px 18px;
+  border: 3px solid transparent;
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.profile-card:focus-visible {
+  outline: 3px solid var(--gold-deep);
+  outline-offset: 3px;
+}
+.profile-card.selected {
+  border-color: var(--leaf);
+  background: #f4fbef;
+}
+.profile-face {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--leaf-soft);
+  font-size: 52px;
+}
+.profile-name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.15;
+}
+.profile-grade {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--muted);
+}
+.profile-last {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+}
+@media (max-width: 420px) {
+  .profile-picker-panel {
+    padding: 24px 16px 22px;
+  }
+  .profile-cards {
+    gap: 10px;
+  }
+  .profile-card {
+    min-height: 168px;
+  }
+  .profile-face {
+    width: 68px;
+    height: 68px;
+    font-size: 42px;
+  }
+  .profile-name {
+    font-size: 20px;
+  }
+}

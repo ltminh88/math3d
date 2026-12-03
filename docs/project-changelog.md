@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-03 — Two child profiles, phase 1
+
+Plan: `plans/261203-1430-two-child-profiles/` (phase 1). Exactly two fixed profiles: the older
+child (grade 3) and the younger child (grade 1). On the first open of this version the
+device's existing progress (wallet, facts, levels, stickers, purchases, daily) becomes the
+older child's, untouched; the younger child starts at 0. "Ai đang chơi?" opens every time the
+game opens (two big cards, last child highlighted); settings gain "Đổi người chơi". Each
+child's progress, reset and save code are separate. Save codes move to M3D8 (adds the
+exporting child); M3D1–M3D7 still import, into the child playing now.
+
 ## 2026-12-01 — Box threshold per step (R213)
 
 The 8 s box threshold and the 3 s fluent threshold are now per step

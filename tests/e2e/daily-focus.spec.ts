@@ -3,7 +3,12 @@
 // the run with the daily test hook; each item is solved through the same step UI
 // as daily-practice.spec.ts (plus the order step, which the length skills use).
 import { type Locator, type Page, type TestInfo, test } from '@playwright/test';
-import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
+import {
+  expect,
+  SLOW_TEST_MS,
+  waitDialogSettled,
+  waitForStoreBoot,
+} from './legacy-live-save-fixtures';
 import { solveMatchStep, solveSetClock } from './lesson-walkthrough-helpers';
 import { readTableQuestionAnswer } from './table-question-parser';
 
@@ -44,7 +49,7 @@ const isTouch = (info: TestInfo) => info.project.use.hasTouch === true;
 async function boot(page: Page): Promise<void> {
   await seedDate(page);
   await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-boot', 'ready', { timeout: 120_000 });
+  await waitForStoreBoot(page, { timeout: 120_000 });
   await page.waitForFunction(() => '__game' in window);
   await page.locator('#play').click();
   await expect(page.locator('body')).toHaveClass(/playing/);

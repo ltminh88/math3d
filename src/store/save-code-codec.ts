@@ -13,6 +13,9 @@
 // old {slot: id} map decodes to the same model (save-code-v6-payload.ts). M3D7 (written
 // now, expansion Phase 0): the same fields as M3D6, but the stage-star cap moves from 8
 // to 64 so the two English books can grow to 49/52 stages (save-code-v7-payload.ts).
+// M3D8 (written now, two-child-profiles phase 1): M3D7's fields plus the child the code
+// belongs to (`p`, save-code-v8-payload.ts); its nickname may be non-ASCII, so the JSON is
+// written with \u escapes (byte-identical for the all-ASCII older payloads).
 // The checksum catches typos and truncation. A code is progress, not a credential: it
 // holds no secret, and every decoded field is validated.
 import { mulKey } from '../learning/fact-key';
@@ -32,9 +35,12 @@ import { compactV4ToImport, snapshotToCompactV4 } from './save-code-v4-payload';
 import { compactV5ToImport, snapshotToCompactV5 } from './save-code-v5-payload';
 import { compactV6ToImport, snapshotToCompactV6 } from './save-code-v6-payload';
 import { compactV7ToImport, snapshotToCompactV7 } from './save-code-v7-payload';
+import { compactV8ToImport, type SaveCodeOwner, snapshotToCompactV8 } from './save-code-v8-payload';
+
+export type { SaveCodeOwner } from './save-code-v8-payload';
 
 /** Version written by export. */
-export const SAVE_CODE_VERSION = 7;
+export const SAVE_CODE_VERSION = 8;
 const PREFIX = 'M3D';
 /**
  * Refuse anything longer before decoding. The cap only blocks huge pasted input
@@ -67,7 +73,8 @@ export type DecodedSaveCode =
       /** Leitner box per fact key carried by the code (absent for facts without one). */
       boxes: Record<string, number>;
     }
-  | { version: 2 | 3 | 4 | 5 | 6 | 7; data: SaveCodeImport };
+  | { version: 2 | 3 | 4 | 5 | 6 | 7; data: SaveCodeImport }
+  | { version: 8; data: SaveCodeImport; owner: SaveCodeOwner };
 
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
   let c = n;
@@ -89,8 +96,15 @@ const toBase64Url = (ascii: string): string =>
 const fromBase64Url = (payload: string): string =>
   atob(payload.replace(/-/g, '+').replace(/_/g, '/'));
 
+/** JSON with every non-ASCII character as a \u escape, so btoa accepts it. */
+const asciiJson = (value: unknown): string =>
+  JSON.stringify(value).replace(
+    /[\u0080-\uffff]/g,
+    (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`,
+  );
+
 function frame(version: number, compact: unknown): string {
-  const payload = toBase64Url(JSON.stringify(compact));
+  const payload = toBase64Url(asciiJson(compact));
   return `${PREFIX}${version}-${payload}-${crc32Hex(payload)}`;
 }
 
@@ -123,6 +137,10 @@ export const encodeSaveCodeV6 = (snapshot: GameSnapshot, audio: SaveCodeAudio): 
 export const encodeSaveCodeV7 = (snapshot: GameSnapshot, audio: SaveCodeAudio): string =>
   frame(7, snapshotToCompactV7(snapshot, audio));
 
+/** Encodes the current M3D8 code: M3D7's fields plus the exporting child (learner, nickname). */
+export const encodeSaveCodeV8 = (snapshot: GameSnapshot, audio: SaveCodeAudio): string =>
+  frame(8, snapshotToCompactV8(snapshot, audio));
+
 /** Store records + audio settings to import for a decoded code of either version. */
 export function importOfDecodedSaveCode(decoded: DecodedSaveCode, now: number): SaveCodeImport {
   if (decoded.version !== 1) return decoded.data;
@@ -142,22 +160,18 @@ export function decodeSaveCode(input: string): DecodedSaveCode {
   const match = CODE_PATTERN.exec(code);
   if (!match) throw new SaveCodeError('format');
   const [, version, payload = '', crc] = match;
-  if (
-    version !== '1' &&
-    version !== '2' &&
-    version !== '3' &&
-    version !== '4' &&
-    version !== '5' &&
-    version !== '6' &&
-    version !== '7'
-  )
-    throw new SaveCodeError('version');
+  if (!/^[1-8]$/.test(version ?? '')) throw new SaveCodeError('version');
   if (crc32Hex(payload) !== crc) throw new SaveCodeError('checksum');
   let compact: unknown;
   try {
     compact = JSON.parse(fromBase64Url(payload));
   } catch {
     throw new SaveCodeError('payload');
+  }
+  if (version === '8') {
+    const decoded = compactV8ToImport(compact);
+    if (!decoded) throw new SaveCodeError('payload');
+    return { version: 8, ...decoded };
   }
   const importers: Record<string, (compact: unknown) => SaveCodeImport | null> = {
     '2': compactV2ToImport,
@@ -167,7 +181,7 @@ export function decodeSaveCode(input: string): DecodedSaveCode {
     '6': compactV6ToImport,
     '7': compactV7ToImport,
   };
-  const importer = importers[version];
+  const importer = importers[version as string];
   if (importer) {
     const data = importer(compact);
     if (!data) throw new SaveCodeError('payload');

@@ -54,6 +54,8 @@ export async function runScenario(browser, project, scenario, outDir, written, f
     await page.addInitScript(
       ({ seed, clockStart, storage }) => {
         window.__PARITY_SEED__ = seed;
+        // Committed baselines never show a child's real name (src/store/roster-identities.ts).
+        window.__ROSTER_NICKNAMES__ = { grade3: 'Bạn Lớp Ba', grade1: 'Bạn Lớp Một' };
         window.__PARITY_CLOCK_START__ = clockStart;
         for (const [k, v] of Object.entries(storage)) localStorage.setItem(k, v);
       },
@@ -63,6 +65,12 @@ export async function runScenario(browser, project, scenario, outDir, written, f
     await page.addInitScript({ path: hooksPath });
     await page.goto(`${PARITY_LIVE_ORIGIN}/`, { waitUntil: 'load' });
     await waitForGameReady(page, `${project.name} ${scenario.id}`);
+    // Local builds open "Ai đang chơi?" before boot reads ready (live/oracle builds have none):
+    // keep the last child, as a returning child would. The same child stays active, so this is
+    // a synchronous DOM close — no frame advances, frame counts stay the scenario's.
+    await page.evaluate(() => {
+      document.querySelector('#profile-picker:not([hidden]) .profile-card.selected')?.click();
+    });
     await page.evaluate(waitForUsedFontFaces);
     const lowPower = await page.evaluate(
       () => matchMedia('(max-width: 900px), (pointer: coarse)').matches,

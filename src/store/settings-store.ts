@@ -1,4 +1,6 @@
 /** Device settings in localStorage with an in-memory fallback (private mode, blocked storage, node). */
+import { type QuickCheckState, sanitizeQuickCheckByProfile } from './quick-check-per-profile';
+
 export type QualityTier = 'auto' | 'low' | 'medium' | 'high';
 
 /** Which welcome button the child picked last: the 3D world, or the English home. */
@@ -21,6 +23,8 @@ export interface Settings {
   quickCheckAt?: number;
   /** Probe ids the last quick check could not fit in (Phase 5B, R181); the next check puts them first. */
   quickCheckPending?: readonly string[];
+  /** The quick check per child (profile id); read through quick-check-per-profile.ts. */
+  quickCheckByProfile?: Readonly<Record<string, QuickCheckState>>;
 }
 
 export const DEFAULT_SETTINGS: Readonly<Settings> = {
@@ -75,6 +79,7 @@ export function sanitizeSettings(raw: unknown): Settings {
       Array.isArray(r.quickCheckPending) && r.quickCheckPending.every((p) => typeof p === 'string')
         ? [...r.quickCheckPending]
         : undefined,
+    quickCheckByProfile: sanitizeQuickCheckByProfile(r.quickCheckByProfile),
   };
 }
 

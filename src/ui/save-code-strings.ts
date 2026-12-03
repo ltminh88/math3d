@@ -18,7 +18,7 @@ export const ts = defineStrings('saveCode', {
     exportButton: 'Xuất mã lưu',
     exportTitle: 'Mã lưu của bạn',
     exportIntro:
-      'Sao chép mã này rồi dán vào "Nhập mã lưu" trên thiết bị khác. Mã chỉ chứa tiến trình chơi, không có thông tin cá nhân.',
+      'Sao chép mã này rồi dán vào "Nhập mã lưu" trên thiết bị khác. Mã chứa tiến trình chơi và tên hồ sơ, không có thông tin nào khác.',
     copy: 'Sao chép mã',
     copied: 'Đã sao chép mã lưu.',
     back: 'Quay lại cài đặt',
@@ -50,7 +50,7 @@ export const ts = defineStrings('saveCode', {
     exportButton: 'Export save code',
     exportTitle: 'Your save code',
     exportIntro:
-      'Copy this code and paste it into "Enter save code" on another device. It only holds game progress, no personal data.',
+      'Copy this code and paste it into "Enter save code" on another device. It holds the game progress and the profile name, nothing else.',
     copy: 'Copy code',
     copied: 'Save code copied.',
     back: 'Back to settings',

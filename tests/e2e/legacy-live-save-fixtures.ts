@@ -41,9 +41,36 @@ export const QUEST_COMPLETE_HUD: HudExpectation = {
   play: /Tiếp tục phiêu lưu/,
 };
 
-/** The store has opened and the progress view is hydrated (src/ui/store-boot.ts). */
-export async function waitForStoreBoot(page: Page): Promise<void> {
-  await expect(page.locator('html')).toHaveAttribute('data-boot', 'ready');
+/**
+ * "Ai đang chơi?" (src/ui/profile-picker.ts): taps (touch) or clicks a child's card — by name,
+ * or the highlighted last child — and waits for the picker to close.
+ */
+export async function pickProfile(page: Page, name?: string): Promise<void> {
+  const picker = page.locator('#profile-picker');
+  await expect(picker).toBeVisible();
+  const card = name
+    ? picker.locator('.profile-card', { hasText: name })
+    : picker.locator('.profile-card.selected');
+  if (await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) await card.tap();
+  else await card.click();
+  await expect(picker).toBeHidden();
+}
+
+export interface StoreBootOptions {
+  timeout?: number;
+  /** Leave "Ai đang chơi?" open (default: pick the last child, as a returning child would). */
+  keepPicker?: boolean;
+}
+
+/**
+ * The store has opened and the progress view is hydrated (src/ui/store-boot.ts). The profile
+ * picker is up before boot reads ready, so it is either open now or was already answered.
+ */
+export async function waitForStoreBoot(page: Page, options: StoreBootOptions = {}): Promise<void> {
+  const timeout = options.timeout ?? 30_000;
+  await expect(page.locator('html')).toHaveAttribute('data-boot', 'ready', { timeout });
+  if (!options.keepPicker && (await page.locator('#profile-picker').isVisible()))
+    await pickProfile(page);
 }
 
 /**

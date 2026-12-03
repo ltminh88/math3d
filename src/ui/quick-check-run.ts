@@ -2,7 +2,7 @@
 // daily screen. Plan-driven (quick-check-plan.ts): each item is a forced bug
 // draw, recorded through the same answer batch as daily practice — but with
 // no coins, no XP and no score. Leaving mid-check keeps the answered items;
-// the probes never shown are saved as quickCheckPending and come first next
+// the probes never shown are saved as the child's pending probes and come first next
 // time. The finish screen lists up to 3 weak focus skills, never a score.
 import { dayNumber } from '../learning/daily-intervals';
 import { dailySeed } from '../learning/daily-planner';
@@ -22,6 +22,7 @@ import { createQuizAnswerBatch, type QuizAnswerBatch } from '../quiz/quiz-answer
 import { appSettings } from '../store/app-settings';
 import type { GameStore } from '../store/game-store-api';
 import { newId } from '../store/new-id';
+import { quickCheckPatch, quickCheckStateOf } from '../store/quick-check-per-profile';
 import { mountSkillItem, skillItemHtml } from './daily-skill-item';
 import { closeDialog, openDialog } from './dialog';
 import { byId } from './icons';
@@ -57,7 +58,9 @@ export function openQuickCheck(): void {
   const store = connectedStore();
   if (!store) return;
   const snapshot = store.getSnapshot();
-  const order = quickCheckOrder(appSettings.get().quickCheckPending ?? []);
+  const order = quickCheckOrder(
+    quickCheckStateOf(appSettings.get(), snapshot.profile).pending ?? [],
+  );
   const today = dayNumber(Date.now());
   run = {
     store,
@@ -146,21 +149,28 @@ async function finishRun(): Promise<void> {
   await commitDailyAnswers(batch.finish());
   // The check is done: stamp the time and save the probes it could not fit,
   // so the next check (14+ days later) puts them first.
-  appSettings.update({
-    quickCheckAt: Date.now(),
-    quickCheckPending: unchecked.map((p) => p.id),
-  });
+  const settings = appSettings.get();
+  appSettings.update(
+    quickCheckPatch(settings, store.getSnapshot().profile, {
+      at: Date.now(),
+      pending: unchecked.map((p) => p.id),
+    }),
+  );
   showQuickCheckFinish(store);
 }
 
 async function leaveRun(): Promise<void> {
   if (!run || run.committed) return;
   run.committed = true;
-  const { batch, walk } = run;
+  const { batch, walk, store } = run;
   if (batch.size > 0) await commitDailyAnswers(batch.finish());
-  // Not done yet (no quickCheckAt stamp, so the button stays): only the
+  // Not done yet (no stamp for this child, so the button stays): only the
   // unshown probes are saved, so the next check resumes where this one left.
-  appSettings.update({ quickCheckPending: walk.unchecked().map((p) => p.id) });
+  appSettings.update(
+    quickCheckPatch(appSettings.get(), store.getSnapshot().profile, {
+      pending: walk.unchecked().map((p) => p.id),
+    }),
+  );
   destroyQuickCheckRun();
   closeDialog();
 }

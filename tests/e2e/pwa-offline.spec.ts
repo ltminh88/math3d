@@ -66,9 +66,7 @@ async function gotoWithSw(page: Page): Promise<void> {
 
 /** The store has booted from the precache (the 30 s helper is too short on slow CI). */
 async function waitForOfflineBoot(page: Page): Promise<void> {
-  await expect(page.locator('html')).toHaveAttribute('data-boot', 'ready', {
-    timeout: 120_000,
-  });
+  await waitForStoreBoot(page, { timeout: 120_000 });
 }
 
 async function press(page: Page, target: Locator, touch: boolean): Promise<void> {

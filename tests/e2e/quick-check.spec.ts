@@ -9,7 +9,12 @@
 // __advanceDays), the same trick as daily-practice.spec.ts.
 import { type Locator, type Page, type TestInfo, test } from '@playwright/test';
 import type { QuickCheckTestHook } from '../../src/ui/quick-check-test-hook';
-import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
+import {
+  expect,
+  SLOW_TEST_MS,
+  waitDialogSettled,
+  waitForStoreBoot,
+} from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
@@ -40,7 +45,7 @@ const isTouch = (info: TestInfo) => info.project.use.hasTouch === true;
 async function boot(page: Page): Promise<void> {
   await seedDate(page);
   await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-boot', 'ready', { timeout: 120_000 });
+  await waitForStoreBoot(page, { timeout: 120_000 });
   await page.waitForFunction(() => '__game' in window);
   await page.locator('#play').click();
   await expect(page.locator('body')).toHaveClass(/playing/);

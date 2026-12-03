@@ -22,6 +22,9 @@ describe('read_adventure_progress payload', () => {
       avatarId: 'girl',
     });
     expect(Object.keys(progress)).not.toContain('profileId');
+    // The child's name stays on the device: never in what the page exposes to agents.
+    expect(store.getSnapshot().profile.nickname).not.toBe('');
+    expect(JSON.stringify(progress)).not.toContain(store.getSnapshot().profile.nickname);
     store.close();
   });
 });
