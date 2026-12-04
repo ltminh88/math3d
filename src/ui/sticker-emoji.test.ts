@@ -32,6 +32,39 @@ describe('sticker emojis', () => {
     expect(stickerEmoji('english-look', 'sk:en-look-read-answer')).toBe('📖');
   });
 
+  it('no icon repeats within a sticker page', () => {
+    const repeats = STICKER_TOPICS.flatMap((topic) => {
+      const icons = catalogStickers()
+        .filter((s) => s.topic === topic)
+        .map(({ id }) => stickerEmoji(topic, id));
+      return [...new Set(icons.filter((icon, i) => icons.indexOf(icon) !== i))].map(
+        (icon) => `${topic} ${icon}`,
+      );
+    });
+    expect(repeats).toEqual([]);
+  });
+
+  it('no icon is unkind for a child or a box on an older iPad (Emoji 13 or later)', () => {
+    const unkind = new Set(['🪓', '🕳️', '🕳', '🛑', '🔻']);
+    const emoji12 = (c: number) =>
+      (c >= 0x1fa70 && c <= 0x1fa73) ||
+      (c >= 0x1fa78 && c <= 0x1fa7a) ||
+      (c >= 0x1fa80 && c <= 0x1fa82) ||
+      (c >= 0x1fa90 && c <= 0x1fa95);
+    const tooNew = (c: number) =>
+      (c >= 0x1fa70 && !emoji12(c)) ||
+      (c >= 0x1f7f0 && c <= 0x1f7ff) ||
+      (c >= 0x1f6d6 && c <= 0x1f6df) ||
+      [0x1f90c, 0x1f972, 0x1f977, 0x1f978, 0x1f9a3, 0x1f9a4, 0x1f9cb, 0x1f9cc].includes(c) ||
+      (c >= 0x1f9ab && c <= 0x1f9ad);
+    const bad = catalogStickers()
+      .map(({ topic, id }) => ({ id, icon: stickerEmoji(topic, id) }))
+      .filter(
+        ({ icon }) => unkind.has(icon) || [...icon].some((ch) => tooNew(ch.codePointAt(0) ?? 0)),
+      );
+    expect(bad.map(({ id, icon }) => `${id} ${icon}`)).toEqual([]);
+  });
+
   it('an unknown skill falls back to the star', () => {
     expect(stickerEmoji('number', 'sk:not-a-skill')).toBe(STICKER_FALLBACK_EMOJI);
   });
