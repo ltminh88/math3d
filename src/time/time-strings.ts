@@ -9,6 +9,7 @@ const vi = {
   num: '{n}',
   roman: '{r}',
   hour: '{h} giờ',
+  kem: '{h} giờ kém {k} phút',
   wd_0: 'Chủ nhật',
   wds_0: 'CN',
   wds_1: 'T2',
@@ -42,6 +43,8 @@ const vi = {
   setClockStory: 'Đặt đồng hồ theo giờ cho trước.',
   askSetClock: 'Đặt đồng hồ chỉ {h} giờ {mm} phút.',
   askSetClockHour: 'Đặt đồng hồ chỉ {h} giờ.',
+  askClockKem: 'Đồng hồ chỉ mấy giờ kém?',
+  askSetClockKem: 'Đặt đồng hồ chỉ {h} giờ kém {k} phút.',
 };
 
 const en = {
@@ -49,6 +52,7 @@ const en = {
   num: '{n}',
   roman: '{r}',
   hour: "{h} o'clock",
+  kem: '{k} minutes to {h}',
   wd_0: 'Sunday',
   wds_0: 'Sun',
   wds_1: 'Mon',
@@ -82,6 +86,8 @@ const en = {
   setClockStory: 'Set the clock to the given time.',
   askSetClock: 'Set the clock to {h}:{mm}.',
   askSetClockHour: "Set the clock to {h} o'clock.",
+  askClockKem: 'What time is it, minutes to the hour?',
+  askSetClockKem: 'Set the clock to {k} minutes to {h}.',
 };
 
 const ts = defineStrings('time', { vi, en });

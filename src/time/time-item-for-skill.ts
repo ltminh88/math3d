@@ -10,9 +10,9 @@ import {
   clockReadHourHalf,
   clockReadMinute,
   clockSangChieu24h,
-  clockSetClock,
   romanClockHour,
 } from './clock-read-generators';
+import { clockSetClock } from './clock-set-generators';
 import type { TimeGenerator, TimeItem } from './time-scene-types';
 
 const GENERATORS: Readonly<Record<string, TimeGenerator>> = {

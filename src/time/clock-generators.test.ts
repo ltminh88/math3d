@@ -4,10 +4,35 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
+import { itemFingerprint } from '../practice/item-fingerprint';
 import { TIME_SKILLS, timeItemForSkill } from './time-item-for-skill';
 import type { TimeItem } from './time-scene-types';
 import { clockOf, correctSequence, faceMinutes, lastValue, stepValue } from './time-test-oracles';
 import { sweepItem } from './time-test-sweep';
+
+/** The "kém" checks shared by the two reading skills: minute >= 35, the right phrase
+ * names the hour coming, and the classic wrong-hour trap is always among the options. */
+const kemReadingChecks = (i: TimeItem): void => {
+  const s = clockOf(i);
+  const step = i.steps[0];
+  expect(s.m).toBeGreaterThanOrEqual(35);
+  expect(stepValue(step)).toBe(faceMinutes(s.h, s.m));
+  if (step?.kind !== 'choice') throw new Error('kem item needs a choice step');
+  const correct = step.options.find((o) => o.correct);
+  expect(correct?.label.key).toBe('kem');
+  expect(correct?.label.params?.h).toBe((s.h % 12) + 1);
+  expect(correct?.label.params?.k).toBe(60 - s.m);
+  const wrongHour = step.options.find((o) => o.misconception === 'kem-wrong-hour');
+  expect(wrongHour, 'the passed-hour trap is always offered').toBeDefined();
+  expect(wrongHour?.label.params?.h).toBe(s.h);
+  expect(wrongHour?.label.params?.k).toBe(60 - s.m);
+};
+
+/** True when the item is a "kém" form (reading or set-clock). */
+const isKemItem = (i: TimeItem): boolean => {
+  const key = i.steps[0]?.prompt.key;
+  return key === 'askClockKem' || key === 'askSetClockKem';
+};
 
 /** Independent answers per skill, from the story params and the scene's raw data. */
 const ORACLE: Record<string, (i: TimeItem, tier: SkillTier) => void> = {
@@ -21,11 +46,13 @@ const ORACLE: Record<string, (i: TimeItem, tier: SkillTier) => void> = {
     const s = clockOf(i);
     expect(s.m % 5).toBe(0);
     expect(stepValue(i.steps[0])).toBe(faceMinutes(s.h, s.m));
+    if (isKemItem(i)) kemReadingChecks(i);
   },
   'clock-read-minute': (i, tier) => {
     const s = clockOf(i);
     if (tier === 1) expect(s.m % 5).toBe(0);
     expect(stepValue(i.steps[0])).toBe(faceMinutes(s.h, s.m));
+    if (isKemItem(i)) kemReadingChecks(i);
   },
   'clock-sang-chieu-24h': (i) => {
     const s = clockOf(i);
@@ -81,6 +108,13 @@ const ORACLE: Record<string, (i: TimeItem, tier: SkillTier) => void> = {
     expect(step.snapMinutes).toBe(tier === 3 ? 1 : 5);
     if (step.snapMinutes === 5) expect(step.m % 5).toBe(0);
     if (tier === 1) expect([0, 15, 30, 45]).toContain(step.m);
+    if (step.prompt.key === 'askSetClockKem') {
+      expect(tier).toBeGreaterThanOrEqual(2);
+      expect(step.m).toBeGreaterThanOrEqual(35);
+      expect(step.prompt.params?.h).toBe((step.h % 12) + 1);
+      expect(step.prompt.params?.k).toBe(60 - step.m);
+      return;
+    }
     expect(step.prompt.params?.h).toBe(step.h);
     if (step.m === 0) {
       expect(step.prompt.key).toBe('askSetClockHour');
@@ -119,4 +153,22 @@ describe('time generators (clock skills)', () => {
           if (seed < 20) expect(timeItemForSkill(skillId, mulberry32(seed), tier)).toEqual(item);
         }
     });
+
+  it('kem forms appear at T2+ and never at T1; kem fingerprints never collide with plain reads', () => {
+    for (const skillId of ['clock-read-5min', 'clock-read-minute', 'time-set-clock'] as const) {
+      const kem = new Set<number>();
+      const plain = new Set<number>();
+      for (const tier of [1, 2, 3] as SkillTier[])
+        for (let seed = 0; seed < 1000; seed++) {
+          const item = timeItemForSkill(skillId, mulberry32(seed), tier);
+          const fp = itemFingerprint(item);
+          if (isKemItem(item)) {
+            expect(tier, `${skillId} kem at T1`).toBeGreaterThanOrEqual(2);
+            kem.add(fp);
+          } else plain.add(fp);
+        }
+      expect(kem.size, `${skillId} draws kem items`).toBeGreaterThan(0);
+      for (const fp of kem) expect(plain.has(fp), `${skillId} kem/plain collision`).toBe(false);
+    }
+  });
 });

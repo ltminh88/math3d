@@ -11,6 +11,7 @@ import {
 } from '../reasoning/reasoning-distractors';
 import type { ChoiceOption, PromptRef, ReasoningStep } from '../reasoning/reasoning-types';
 import { firstWeekday } from './calendar-math';
+import { kemFromShown } from './time-format-strings';
 import { clock12, digitalText, MIN_UNIT_PX } from './time-ranges';
 import type { ClockScene, MonthCalendarScene, TimeItem, TimeScene } from './time-scene-types';
 
@@ -26,6 +27,9 @@ export const romanLabel = (r: string): PromptRef => ref('roman', { r });
 
 /** The weekday "thứ Hai" (0 = Sunday) as a prompt. */
 export const weekdayLabel = (w: number): PromptRef => ref(`wd_${w}`);
+
+/** The "kém" phrase "8 giờ kém 15 phút" as a prompt (H = hour coming, k = minutes to it). */
+export const kemLabel = (H: number, k: number): PromptRef => ref('kem', { h: H, k });
 
 /** A sequence "8:15, 9:30, 10:00" as a prompt (times-order-digital options). */
 export const seqLabel = (a: string, b: string, c: string): PromptRef => ref('seq', { a, b, c });
@@ -142,5 +146,26 @@ export function digitalChoiceStep(
     kind: 'choice',
     prompt,
     options: digitalOptions(rng, h, m, candidates, 4, face24, nearMin),
+  };
+}
+
+/** Wrap an hour number onto the 12-hour face (12 wraps to 1). */
+const wrap12 = (x: number): number => ((x - 1) % 12) + 1;
+
+/** A choice of "kém" phrases for a shown time (h, m) with m >= 35: the right phrase
+ * "{H} giờ kém {k}", then the classic bug (the passed hour h) and near misses on the
+ * minutes and on the hour after. Exactly 4 options: the wrong-hour trap is always there. */
+export function kemChoiceStep(rng: Rng, h: number, m: number): ReasoningStep {
+  const { h: H, k } = kemFromShown(h, m);
+  const candidates: Candidate<{ h: number; k: number }>[] = [
+    { value: { h, k }, misconception: 'kem-wrong-hour' as const },
+    { value: { h: H, k: k + 5 }, misconception: 'near-miss' as const },
+  ];
+  if (k >= 6) candidates.push({ value: { h: H, k: k - 5 }, misconception: 'near-miss' as const });
+  candidates.push({ value: { h: wrap12(H + 1), k }, misconception: 'near-miss' as const });
+  return {
+    kind: 'choice',
+    prompt: ref('askClockKem'),
+    options: optionsFrom(rng, { h: H, k }, candidates, (v) => kemLabel(v.h, v.k)),
   };
 }

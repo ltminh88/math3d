@@ -1,25 +1,36 @@
 // KNTT T2 B66 (xem đồng hồ) and B47 (số La Mã): clock reading MCQ on an analog face,
 // sáng/chiều ↔ 24h. The clock scene is plain data; the phase-17 renderer draws the face.
 // (Phase 6: tách từ clock-generators.ts — elapsed + ordering ở clock-elapsed-generators.ts.)
+import type { Rng } from '../learning/seeded-rng';
 import { pick, shuffle } from '../learning/seeded-rng';
+import type { SkillTier } from '../learning/skill-tiers';
+import { type FormOption, pickForm } from '../practice/item-form-picker';
 import { type Candidate, ref } from '../reasoning/reasoning-distractors';
 import type { PromptRef } from '../reasoning/reasoning-types';
-import { snapMinutesForTier } from './clock-setter';
 import {
   clockScene,
   digitalChoiceStep,
   hourLabel,
+  kemChoiceStep,
   labelChoiceStep,
   NEAR_BY_TIER,
   romanLabel,
-  timeItem,
   timeSceneItem,
 } from './time-distractors';
 import { romanFor } from './time-ranges';
-import type { TimeGenerator } from './time-scene-types';
+import type { TimeGenerator, TimeItem } from './time-scene-types';
 
 const HOURS_1_12 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
 const FIVE_MIN = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55] as const;
+const QUARTERS = [0, 15, 30, 45] as const;
+/** "Kém" minutes on the 5-minute grid (T2): the phrase names the hour coming. */
+const KEM_FIVE_MIN = [35, 40, 45, 50, 55] as const;
+
+/** Reading forms (Toán P6): plain digital read from T1, "kém" phrase read from T2. */
+const READ_FORMS: readonly FormOption<'read' | 'kem'>[] = [
+  { form: 'read', minTier: 1 },
+  { form: 'kem', minTier: 2 },
+];
 
 /** The swapped-hands trap: the minute hand read as the hour, the hour hand as minutes. */
 const swapped = (h: number, m: number): Candidate<readonly [number, number]>[] =>
@@ -47,9 +58,21 @@ export const clockReadHourHalf: TimeGenerator = (rng, tier) => {
   return timeSceneItem('clock-read-hour-half', tier, ref('clockStory'), [step], clockScene(h, m));
 };
 
+/** A "kém" reading item: the scene shows (h, m), the child picks the right phrase. */
+const kemReadItem = (
+  skillId: 'clock-read-5min' | 'clock-read-minute',
+  rng: Rng,
+  tier: SkillTier,
+  h: number,
+  m: number,
+): TimeItem =>
+  timeSceneItem(skillId, tier, ref('clockStory'), [kemChoiceStep(rng, h, m)], clockScene(h, m));
+
 export const clockRead5min: TimeGenerator = (rng, tier) => {
+  const form = pickForm(rng, tier, READ_FORMS);
   const h = pick(rng, HOURS_1_12);
-  const m = tier === 1 ? pick(rng, [0, 15, 30, 45] as const) : pick(rng, FIVE_MIN);
+  const m = form === 'kem' ? pick(rng, KEM_FIVE_MIN) : pick(rng, tier === 1 ? QUARTERS : FIVE_MIN);
+  if (form === 'kem') return kemReadItem('clock-read-5min', rng, tier, h, m);
   const candidates: Candidate<readonly [number, number]>[] = [];
   if (tier >= 2) candidates.push(...fiveMinMisread(h, m), ...swapped(h, m));
   const step = digitalChoiceStep(rng, ref('askClock'), h, m, candidates, false, NEAR_BY_TIER[tier]);
@@ -57,31 +80,19 @@ export const clockRead5min: TimeGenerator = (rng, tier) => {
 };
 
 export const clockReadMinute: TimeGenerator = (rng, tier) => {
+  const form = pickForm(rng, tier, READ_FORMS);
   const h = pick(rng, HOURS_1_12);
-  const m = tier === 1 ? pick(rng, FIVE_MIN) : Math.floor(rng() * 60);
+  const m =
+    form === 'kem'
+      ? 35 + Math.floor(rng() * 25)
+      : tier === 1
+        ? pick(rng, FIVE_MIN)
+        : Math.floor(rng() * 60);
+  if (form === 'kem') return kemReadItem('clock-read-minute', rng, tier, h, m);
   const candidates: Candidate<readonly [number, number]>[] = [];
   if (tier >= 2) candidates.push(...fiveMinMisread(h, m), ...swapped(h, m));
   const step = digitalChoiceStep(rng, ref('askClock'), h, m, candidates, false, NEAR_BY_TIER[tier]);
   return timeSceneItem('clock-read-minute', tier, ref('clockStory'), [step], clockScene(h, m));
-};
-
-/** R37: set the clock hands to a given time. T1 asks quarter hours, T2 any 5-minute
- * mark, T3 any minute; the snap follows the tier (5 / 5 / 1). No scene: the step
- * widget draws the clock the child sets. Whole hours ask "mấy giờ", not "0 phút". */
-export const clockSetClock: TimeGenerator = (rng, tier) => {
-  const h = pick(rng, HOURS_1_12);
-  const snapMinutes = snapMinutesForTier(tier);
-  const m =
-    snapMinutes === 1
-      ? Math.floor(rng() * 60)
-      : pick(rng, tier === 1 ? ([0, 15, 30, 45] as const) : FIVE_MIN);
-  const prompt =
-    m === 0
-      ? ref('askSetClockHour', { h })
-      : ref('askSetClock', { h, mm: String(m).padStart(2, '0') });
-  return timeItem('time-set-clock', tier, ref('setClockStory'), [
-    { kind: 'set-clock', prompt, h, m, snapMinutes },
-  ]);
 };
 
 const PERIOD_STORIES = {
