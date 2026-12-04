@@ -17,6 +17,9 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* A scroller clips sideways too: room for the controls' focus ring at its edges. */
+  margin: -8px;
+  padding: 8px;
 }
 dialog::backdrop {
   background: #153f3642;
