@@ -43,7 +43,8 @@ it('fresh stats: one sticker per playable catalog skill and table, none earned',
   expect(topicProgress(stickers, 'tables')).toEqual({ earned: 0, total: STICKER_TABLES.length });
   expect(topicProgress(stickers, 'remainder')).toEqual({ earned: 0, total: 2 });
   expect(topicProgress(stickers, 'unknown-pattern')).toEqual({ earned: 0, total: 7 });
-  expect(topicProgress(stickers, 'expression-logic')).toEqual({ earned: 0, total: 13 });
+  // Math plan Phase 9 adds times-more-vs-times and expr-choose-sign.
+  expect(topicProgress(stickers, 'expression-logic')).toEqual({ earned: 0, total: 15 });
   expect(topicProgress(stickers, 'geometry')).toEqual({ earned: 0, total: 12 });
   expect(topicProgress(stickers, 'measurement')).toEqual({ earned: 0, total: 24 });
   // New-family page totals are derived from the catalog, so the next family phase

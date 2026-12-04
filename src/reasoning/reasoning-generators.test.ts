@@ -111,9 +111,24 @@ const ORACLE: Record<string, (item: ReasoningItem) => void> = {
   'pattern-add': (i) => checkPattern(i, (d) => d > 0),
   'pattern-sub': (i) => checkPattern(i, (d) => d < 0),
   'pattern-skip-count': (i) => checkPattern(i, (d, terms) => terms.every((t) => t % d === 0)),
-  'expr-order': (i) => expect(finalNumber(i)).toBe(evalExpr(String(i.story.params?.text))),
+  'expr-order': (i) => {
+    // Math plan Phase 9: the compare-expr form (T2+) asks for < = >, checked by value.
+    if (i.story.key === 'compareExpr') {
+      const [l, r] = [
+        evalExpr(String(i.story.params?.left)),
+        evalExpr(String(i.story.params?.right)),
+      ];
+      const step = i.steps[0];
+      const want = l < r ? '<' : l === r ? '=' : '>';
+      if (step?.kind !== 'choice') throw new Error('compare-expr needs a choice step');
+      expect(step.options.find((o) => o.correct)?.label.params?.text).toBe(want);
+      return;
+    }
+    expect(finalNumber(i)).toBe(evalExpr(String(i.story.params?.text)));
+  },
   'expr-brackets': (i) => {
-    expect(String(i.story.params?.text)).toContain('(');
+    // Math plan Phase 9: the convenient form (T2+) has no brackets in the story.
+    if (i.story.key !== 'convenientCalc') expect(String(i.story.params?.text)).toContain('(');
     expect(finalNumber(i)).toBe(evalExpr(String(i.story.params?.text)));
   },
   'expr-from-story': (i) =>
@@ -179,8 +194,8 @@ function checkShape(step: ReasoningStep): void {
 }
 
 describe('reasoning generators', () => {
-  it('cover the 22 reasoning skills of the catalog', () => {
-    expect(REASONING_SKILLS).toHaveLength(22);
+  it('cover the 24 reasoning skills of the catalog (Math plan Phase 9 added two)', () => {
+    expect(REASONING_SKILLS).toHaveLength(24);
   });
 
   for (const skillId of REASONING_SKILLS) {
