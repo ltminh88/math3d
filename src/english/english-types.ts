@@ -3,6 +3,14 @@
 // Pure logic: no DOM, no `three`. English words are never translated — they travel
 // as plain strings (`lang="en" translate="no"` at the UI layer, never through `t()`).
 
+import type { SentenceBuilderItem, WordSearchItem } from './english-workbook-item-types';
+
+export type {
+  SentenceBuilderItem,
+  WordSearchItem,
+  WordSearchWord,
+} from './english-workbook-item-types';
+
 /** Letter blocks of the 8 stages (stage 8 reviews A–Z, so it has no block of its own). */
 export const ENGLISH_LETTER_BLOCKS = ['a-d', 'e-h', 'i-l', 'm-p', 'q-t', 'u-x', 'y-z'] as const;
 export type EnglishLetterBlock = (typeof ENGLISH_LETTER_BLOCKS)[number];
@@ -79,7 +87,9 @@ export type EnglishSkillId =
   | 'en-lwb-true-false'
   | 'en-lwb-picture-order'
   | 'en-lwb-spell'
-  | 'en-lwb-sentence-match';
+  | 'en-lwb-sentence-match'
+  | 'en-lwb-word-search'
+  | 'en-lwb-sentence-builder';
 
 /** The English books: CEC (the island), Look 1 (two-modes) and the LOOK workbook. */
 export type EnglishBookId = 'cec' | 'look' | 'look-wb';
@@ -95,7 +105,9 @@ export type EnglishItemKind =
   | 'read-and-answer'
   | 'same-initial-sound'
   | 'true-false'
-  | 'number-pictures';
+  | 'number-pictures'
+  | 'word-search'
+  | 'sentence-builder';
 
 /** `'own'`: our content in the repo. `'pack'`: the family-passphrase book pack. */
 export type EnglishItemSource = 'own' | 'pack';
@@ -189,7 +201,9 @@ export type EnglishItem =
   | ReadAndAnswerItem
   | SameInitialSoundItem
   | TrueFalseItem
-  | NumberPicturesItem;
+  | NumberPicturesItem
+  | WordSearchItem
+  | SentenceBuilderItem;
 
 /**
  * Trace the letter along its dots (3A owns the generator and the pad widget).

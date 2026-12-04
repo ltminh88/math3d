@@ -45,6 +45,10 @@ export const ENGLISH_KIND_TRAITS: Readonly<Record<EnglishItemKind, EnglishKindTr
     'true-false': { ...PLAIN, anyMissPaysNothing: true },
     // The run button reads the whole story; each line also has its own speaker.
     'number-pictures': { ...PLAIN, anyMissPaysNothing: true, revealAfterMisses: 2 },
+    // Each picture or word in the list has its own speaker; the run button would read the answers.
+    'word-search': { ...PLAIN, speakPrompt: false },
+    // The run button would read the answer; the card reads the sentence once it is built.
+    'sentence-builder': { ...PLAIN, speakPrompt: false, helpOnceOnRung1: true },
   });
 
 export function kindTraits(kind: EnglishItemKind): EnglishKindTraits {
@@ -60,9 +64,14 @@ export const isSentenceMatch = (item: EnglishItem): boolean =>
   item.kind === 'match-pairs' && item.skillId === 'en-lwb-sentence-match';
 
 /** What the game placed that the reward tier counts as misses: letters on a spelling item, pairs
- * on a sentence board. */
+ * on a sentence board, cards on a built sentence, first letters lit in a word search. */
 export function placedTilesForTier(item: EnglishItem, placed: number): number {
-  return isSpellItem(item) || isSentenceMatch(item) ? placed : 0;
+  const counts =
+    isSpellItem(item) ||
+    isSentenceMatch(item) ||
+    item.kind === 'sentence-builder' ||
+    item.kind === 'word-search';
+  return counts ? placed : 0;
 }
 
 /** Misses after which the run places one tile for the child (counted as a hint), or null. */

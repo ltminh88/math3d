@@ -585,6 +585,15 @@ const MIN_SPELL_CVC_DISTINCT = 85;
 const MIN_SENTENCE_MATCH_FIRST_DISTINCT = 86;
 const MIN_SENTENCE_MATCH_DISTINCT = 1700;
 const MIN_PICTURE_FILL_DISTINCT = 320;
+/**
+ * Word search and sentence building, measured 2026-12-04 the same way (signature: the grid and its
+ * form; the sentence and its form). Word search: every one of the 2000 draws is a new grid on
+ * stage 4 and on stage 19. Sentence building: stage 2 12 (every item its 6 sentences allow, two
+ * forms each), stage 21 78 (all 39 sentences in both forms, 2026-12-05: 4 unclear ones dropped).
+ */
+const MIN_WORD_SEARCH_DISTINCT = 1900;
+const MIN_SENTENCE_BUILDER_FIRST_DISTINCT = 12;
+const MIN_SENTENCE_BUILDER_DISTINCT = 76;
 
 describe('LOOK workbook repeat rows', () => {
   it('true-false clears its distinct-items bar', () => {
@@ -653,6 +662,33 @@ describe('LOOK workbook repeat rows', () => {
       return `${item.sentence.join(' ')}|${item.options.join(',')}`;
     }, POOL_OPTS);
     expect(count.distinct).toBeGreaterThanOrEqual(MIN_PICTURE_FILL_DISTINCT);
+  });
+
+  it('word search clears its distinct-grids bar on its first review and its last', () => {
+    for (const stage of [4, 19]) {
+      const unit = lookWbUnitForStage(stage);
+      const count = countSignatures((rng) => {
+        const item = generateItem('en-lwb-word-search', 'word-search', 1, unit, rng);
+        if (item.kind !== 'word-search') throw new Error(`unexpected kind ${item.kind}`);
+        return `${item.rows.join('')}|${item.showWords}`;
+      }, POOL_OPTS);
+      expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(MIN_WORD_SEARCH_DISTINCT);
+    }
+  }, 60_000);
+
+  it('sentence building clears its distinct-items bar, at its first stage and its last', () => {
+    for (const [stage, bar] of [
+      [2, MIN_SENTENCE_BUILDER_FIRST_DISTINCT],
+      [21, MIN_SENTENCE_BUILDER_DISTINCT],
+    ] as const) {
+      const unit = lookWbUnitForStage(stage);
+      const count = countSignatures((rng) => {
+        const item = generateItem('en-lwb-sentence-builder', 'sentence-builder', 1, unit, rng);
+        if (item.kind !== 'sentence-builder') throw new Error(`unexpected kind ${item.kind}`);
+        return `${item.cards.join(' ')}|${item.showPicture}`;
+      }, POOL_OPTS);
+      expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(bar);
+    }
   });
 });
 
