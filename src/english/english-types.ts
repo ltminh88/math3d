@@ -312,12 +312,17 @@ export interface EnglishUnit {
   readonly ready?: true;
 }
 
+/** A true/false card: one picture ("It's a kite.") or a row ("There are three cows."). */
+export type TrueFalseLayout = 'single' | 'row';
+
 /** One scripted round: the skill it records under and the kind it shows. */
 export interface EnglishScriptSlot {
   readonly skillId: EnglishSkillId;
   readonly kind: EnglishItemKind;
   /** A fill-pattern round shows the answer's picture above the sentence (picture fill). */
   readonly pictureFill?: true;
+  /** A true-false round fixes its card's layout (else either, by chance). */
+  readonly trueFalseLayout?: TrueFalseLayout;
 }
 
 /**

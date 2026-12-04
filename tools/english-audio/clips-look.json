@@ -1951,10 +1951,6 @@
       "text": "How many hands do I have?",
       "hash": "7608cbf032aa"
     },
-    "what-are-big": {
-      "text": "What are big?",
-      "hash": "143e92e4bcd9"
-    },
     "this-is-my-kitchen": {
       "text": "This is my kitchen.",
       "hash": "24e70b719100"
@@ -2027,10 +2023,6 @@
       "text": "Milk is white.",
       "hash": "f3534773fc4c"
     },
-    "i-like-the-bread": {
-      "text": "I like the bread.",
-      "hash": "cb31c00a159f"
-    },
     "what-is-white": {
       "text": "What is white?",
       "hash": "263478c60bb7"
@@ -2066,6 +2058,10 @@
     "insect": {
       "text": "insect",
       "hash": "f6ddf519e66f"
+    },
+    "i-like-bread-and-milk": {
+      "text": "I like bread and milk.",
+      "hash": "ee9e0fab5119"
     }
   }
 }

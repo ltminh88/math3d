@@ -8,7 +8,13 @@
 // maps are filled, so the stubs are unreachable in a run.
 import type { Rng } from '../../learning/seeded-rng';
 import type { SkillTier } from '../../learning/skill-tiers';
-import type { EnglishItem, EnglishItemKind, EnglishSkillId, EnglishUnit } from '../english-types';
+import type {
+  EnglishItem,
+  EnglishItemKind,
+  EnglishSkillId,
+  EnglishUnit,
+  TrueFalseLayout,
+} from '../english-types';
 import { kindsForSkill } from './item-planner';
 import { fillPatternItem } from './items/fill-pattern-item';
 import { initialSoundItem } from './items/initial-sound-item';
@@ -33,6 +39,7 @@ export { CONFUSABLE_LETTER, poolFor };
 /** A workbook script's variant of a kind (a fill that shows the answer's picture). */
 export interface ItemVariant {
   readonly pictureFill?: boolean;
+  readonly trueFalseLayout?: TrueFalseLayout;
 }
 
 /** Build one item of `kind` for `skillId` at `tier` from the unit's own words. */
@@ -70,7 +77,7 @@ export function generateItem(
     case 'same-initial-sound':
       return initialSoundItem(skillId, tier, unit, rng);
     case 'true-false':
-      return trueFalseItem(skillId, rng);
+      return trueFalseItem(skillId, unit, rng, variant.trueFalseLayout);
     case 'number-pictures':
       return numberPicturesItem(skillId, unit, rng);
     case 'word-search':

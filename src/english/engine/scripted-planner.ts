@@ -16,6 +16,7 @@ export function createScriptedPlanner(script: readonly EnglishScriptSlot[]): Ite
         kind: slot.kind,
         source: 'own',
         ...(slot.pictureFill ? { pictureFill: true } : {}),
+        ...(slot.trueFalseLayout ? { trueFalseLayout: slot.trueFalseLayout } : {}),
       };
     },
   };

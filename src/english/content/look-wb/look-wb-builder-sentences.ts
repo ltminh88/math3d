@@ -44,6 +44,8 @@ export const BUILDER_SENTENCES: readonly BuilderSentence[] = [
   b(9, 'door', 'I|open|the|door'),
   b(9, 'window', 'I|close|the|window'),
   b(9, 'bed', 'I|make|my|bed'),
+  b(11, 'school', 'I|like|my|school'),
+  b(11, 'playground', 'We|love|the|playground'),
   b(12, 'dog', 'I|have|a|dog'),
   b(12, 'cat', 'I|feed|my|cat'),
   b(12, 'kite', 'I|fly|my|kite'),

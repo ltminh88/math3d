@@ -7,6 +7,7 @@ const SCRIPT: readonly EnglishScriptSlot[] = [
   { skillId: 'en-look-starter-colors', kind: 'listen-pick-picture' },
   { skillId: 'en-look-starter-colors', kind: 'listen-pick-picture' },
   { skillId: 'en-look-starter-numbers', kind: 'match-pairs' },
+  { skillId: 'en-lwb-true-false', kind: 'true-false', trueFalseLayout: 'row' },
 ];
 
 describe('scripted planner', () => {

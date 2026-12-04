@@ -8,7 +8,7 @@ import { mulberry32, shuffle } from '../../learning/seeded-rng';
 import { WORKBOOK_ONLY_SKILL_PREFIX } from '../../learning/workbook-only-keys';
 import { mappedNewKindSkills } from '../content/new-kind-stage-skills';
 import { mappedTraceSkills } from '../content/trace-stage-skills';
-import type { EnglishItemKind, EnglishSkillId } from '../english-types';
+import type { EnglishItemKind, EnglishSkillId, TrueFalseLayout } from '../english-types';
 import { kindsForSkill } from './kinds-for-skill';
 
 export { kindsForSkill };
@@ -43,6 +43,8 @@ export interface PlannedRound {
   readonly source: 'own' | 'review';
   /** A workbook script slot asked for a picture fill. */
   readonly pictureFill?: true;
+  /** A workbook script slot fixed its true/false card's layout. */
+  readonly trueFalseLayout?: TrueFalseLayout;
 }
 
 export interface ItemPlanner {

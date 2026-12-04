@@ -8,9 +8,9 @@
 //   its own, so the derivation IS the form — and it only uses words from the
 //   question and its own choices, so nothing is invented. Two grammar rules
 //   the derivation needs: a plural word takes Are, not Is ("Are the apples
-//   white?", "Are the hands big?"), and sports take no 'the' ("Do I like
-//   soccer?", but "Do I like the ball?"). Every one of the 24 reading
-//   questions derives — the test pins each Yes/No pair by hand.
+//   white?"), and sports and liked foods take no 'the' ("Do I like soccer?",
+//   "Do I like bread?", but "Do I like the ball?"). Every one of the 24
+//   reading questions derives — the test pins each Yes/No pair by hand.
 // R271: a "No" is only asked when the text states the opposite — a color, a
 // place, a count, or an explicit "don't like". Anything else only asks about
 // what the text says ("Are the eggs good?" is never a No: the text never says
@@ -20,12 +20,14 @@
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import { LOOK_READING_TEXTS } from '../../content/look/look-reading-texts';
+import { isLookWbUnit, lookWbReadings } from '../../content/look-wb/look-wb-item-rules';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
 
 const UNIT_NO = /U(\d+)/;
 
-/** Words that never take 'the' (sports and games). */
-const NO_THE = new Set(['soccer', 'basketball', 'games']);
+/** Words that never take 'the' here: sports and games, and foods liked in general. */
+const SPORTS = ['soccer', 'basketball', 'games'];
+const NO_THE = new Set([...SPORTS, 'fish', 'bread', 'eggs', 'apples', 'milk', 'juice', 'rice']);
 
 /** A plural word in this bank ends in 's' (hands, apples, eggs). */
 const isPlural = (word: string): boolean => word.endsWith('s');
@@ -56,10 +58,6 @@ export function yesNoQuestion(prompt: string, word: string): string {
   match = /^How many (.+) do I have\?$/.exec(prompt);
   if (match) {
     return `Do I have ${word} ${match[1]}?`;
-  }
-  match = /^What are (.+)\?$/.exec(prompt);
-  if (match) {
-    return `${isPlural(word) ? 'Are' : 'Is'} the ${word} ${match[1]}?`;
   }
   match = /^Where is the (.+)\?$/.exec(prompt);
   if (match) {
@@ -130,12 +128,29 @@ export function noIsValid(
   return false;
 }
 
+/** A workbook reading: the question as written, from a text the stage has the words for. */
+function workbookReadItem(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): EnglishItem {
+  const readings = lookWbReadings(unit);
+  if (readings.length === 0) throw new Error(`read-and-answer: no reading for stage ${unit.stage}`);
+  const { lines, question } = pick(rng, readings);
+  return {
+    kind: 'read-and-answer',
+    skillId,
+    source: 'own',
+    text: lines,
+    question: question.prompt,
+    choices: shuffle(rng, [...question.choices]),
+    answer: question.answer,
+  };
+}
+
 export function readAnswerItem(
   skillId: EnglishSkillId,
   _tier: SkillTier,
   unit: EnglishUnit,
   rng: Rng,
 ): EnglishItem {
+  if (isLookWbUnit(unit)) return workbookReadItem(skillId, unit, rng);
   const match = UNIT_NO.exec(unit.title);
   const unitNo = match ? Number(match[1]) : 1 + Math.floor(rng() * 12);
   const text = LOOK_READING_TEXTS[unitNo - 1];

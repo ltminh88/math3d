@@ -47,7 +47,10 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     ctx.usedPack.add(packIndex);
     item = ctx.packItems[packIndex] as EnglishItem;
   } else {
-    item = generateItem(planned.skillId, planned.kind, tier, unit, learning.rng, { pictureFill });
+    item = generateItem(planned.skillId, planned.kind, tier, unit, learning.rng, {
+      pictureFill,
+      trueFalseLayout: planned.trueFalseLayout,
+    });
   }
   const budget = new StepMissBudget();
   const startedAt = performance.now();

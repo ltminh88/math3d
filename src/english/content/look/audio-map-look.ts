@@ -160,6 +160,7 @@ export const ENGLISH_AUDIO_CLIPS_LOOK: Readonly<Record<string, string>> = {
   'How are you? I am tired': '/english-audio/look/how-are-you-i-am-tired-72ccb836.mp3',
   'How many hands do I have?': '/english-audio/look/how-many-hands-do-i-have-7608cbf0.mp3',
   'I have two hands.': '/english-audio/look/i-have-two-hands-f000e353.mp3',
+  'I like bread and milk.': '/english-audio/look/i-like-bread-and-milk-ee9e0fab.mp3',
   'I like my ball.': '/english-audio/look/i-like-my-ball-3448c9ca.mp3',
   'I like my dress.': '/english-audio/look/i-like-my-dress-a6b7724e.mp3',
   'I like my hands.': '/english-audio/look/i-like-my-hands-87b57541.mp3',
@@ -167,7 +168,6 @@ export const ENGLISH_AUDIO_CLIPS_LOOK: Readonly<Record<string, string>> = {
   'I like my mom.': '/english-audio/look/i-like-my-mom-bcc655ce.mp3',
   'I like my teacher.': '/english-audio/look/i-like-my-teacher-0ad88a76.mp3',
   'I like soccer.': '/english-audio/look/i-like-soccer-0c6f6e70.mp3',
-  'I like the bread.': '/english-audio/look/i-like-the-bread-cb31c00a.mp3',
   'I like the cow.': '/english-audio/look/i-like-the-cow-a97bdbf0.mp3',
   'I like the park.': '/english-audio/look/i-like-the-park-175d915d.mp3',
   'I like the sea.': '/english-audio/look/i-like-the-sea-5eabd4fd.mp3',
@@ -372,7 +372,6 @@ export const ENGLISH_AUDIO_CLIPS_LOOK: Readonly<Record<string, string>> = {
   water: '/english-audio/water-ed5d3b40.mp3',
   web: '/english-audio/look/web-f6f6a798.mp3',
   whale: '/english-audio/whale-d5c78f6e.mp3',
-  'What are big?': '/english-audio/look/what-are-big-143e92e4.mp3',
   "What are we doing? Let's fly a kite":
     '/english-audio/look/what-are-we-doing-let-s-fly-a-kite-97f7ef92.mp3',
   "What are we doing? Let's play soccer":

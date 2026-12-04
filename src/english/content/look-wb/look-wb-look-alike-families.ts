@@ -37,6 +37,10 @@ export const LOOK_ALIKE_FAMILIES: readonly (readonly string[])[] = [
   ],
   ['hat', 'cap', 'sun hat'],
   ['shirt', 't-shirt'],
+  ['head', 'face', 'fine'],
+  ['child', 'cousin', 'kid', 'boy', 'brother', 'friend', 'classmate'],
+  ['parents', 'family'],
+  ['bird', 'duck', 'chicken'],
 ];
 
 /** True when two words share a look-alike family (or are the same word). */

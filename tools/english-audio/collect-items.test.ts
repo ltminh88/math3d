@@ -49,9 +49,9 @@ describe('collectLookClipTexts', () => {
   it('covers all 72 pattern sentences as question + sentence, plus the Phase 4 question sentences, reading lines and prompts', () => {
     const sentences = collectLookClipTexts().filter((t) => t.kind === 'sentence');
     // 72 pattern + 78 question-form + 34 reading lines + 24 reading
-    // prompts, minus 6 prompts that repeat verbatim across units
-    // ("What is big?" ×2, "What do I like?" ×5 — one clip each).
-    expect(sentences).toHaveLength(72 + 78 + 34 + 24 - 6);
+    // prompts, minus 7 prompts that repeat verbatim across units
+    // ("What is big?" ×3, "What do I like?" ×5 — one clip each).
+    expect(sentences).toHaveLength(72 + 78 + 34 + 24 - 7);
     expect(sentences.map((s) => s.text)).toContain("What's this? It's a pen");
     expect(sentences.map((s) => s.text)).toContain('Whose toy is this? This is my ball');
     expect(sentences.map((s) => s.text)).toContain("What are we doing? Let's play soccer");

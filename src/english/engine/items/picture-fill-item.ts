@@ -15,6 +15,12 @@ import type { EnglishItem, EnglishSkillId } from '../../english-types';
 
 export const PICTURE_FILL_OPTIONS = 3;
 
+/** A LOOK question its picture fill cannot answer, and the one it asks instead ("This is my
+ * train." says what the toy is, not whose it is). */
+const PICTURE_FILL_QUESTIONS: Readonly<Record<string, string>> = {
+  'Whose toy is this?': 'What toy is this?',
+};
+
 /** The bank word a blank stands for: itself, or its singular ("shops" → "shop"). */
 const bankWord = (word: string): string => (lookWordByName(word) ? word : word.replace(/s$/, ''));
 
@@ -67,6 +73,6 @@ export function pictureFillItem(skillId: EnglishSkillId, rng: Rng): EnglishItem 
     blankIndex: picked.words.length - 1,
     options: shuffle(rng, [answer, ...wrong.slice(0, PICTURE_FILL_OPTIONS - 1)]),
     picture: pictureOf(answer) as string,
-    question: picked.question,
+    question: PICTURE_FILL_QUESTIONS[picked.question] ?? picked.question,
   };
 }

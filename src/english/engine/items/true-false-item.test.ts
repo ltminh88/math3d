@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../../learning/seeded-rng';
 import { lookWordByName } from '../../content/look/look-units';
+import { lookWbKnownWords } from '../../content/look-wb/look-wb-known-words';
+import { lookAlike } from '../../content/look-wb/look-wb-look-alike-families';
 import { lookWbUnitForStage } from '../../content/look-wb/look-wb-units';
 import type { TrueFalseItem } from '../../english-types';
 import { generateItem } from '../item-generators';
@@ -9,14 +11,22 @@ import {
   TRUE_FALSE_COLORS,
   TRUE_FALSE_NUMBERS,
   TRUE_FALSE_OBJECTS,
+  trueFalseObjectsFor,
   trueFalsePair,
 } from './true-false-item';
 
 const SKILL = 'en-lwb-true-false' as const;
-const unit = lookWbUnitForStage(1);
+const LAST_STAGE = 21;
+const unit = lookWbUnitForStage(LAST_STAGE);
 
-const make = (seed: number): TrueFalseItem =>
-  generateItem(SKILL, 'true-false', 1, unit, mulberry32(seed)) as TrueFalseItem;
+const make = (seed: number, stage = LAST_STAGE): TrueFalseItem =>
+  generateItem(
+    SKILL,
+    'true-false',
+    1,
+    lookWbUnitForStage(stage),
+    mulberry32(seed),
+  ) as TrueFalseItem;
 
 const words = (sentence: string): string[] => sentence.replace(/[.!?]$/, '').split(' ');
 
@@ -80,7 +90,7 @@ describe('true-false generator', () => {
 
   it('the item carries the true or the false sentence to match its answer', () => {
     for (let seed = 0; seed < 100; seed++) {
-      const pair = trueFalsePair(mulberry32(seed));
+      const pair = trueFalsePair(mulberry32(seed), trueFalseObjectsFor(unit));
       const item = make(seed);
       expect(item.pictures).toEqual(pair.pictures);
       expect(item.sentence).toBe(item.answer ? pair.trueSentence : pair.falseSentence);
@@ -124,5 +134,42 @@ describe('true-false generator', () => {
       pictures.add(bank?.picture as string);
     }
     expect(pictures.size).toBe(TRUE_FALSE_OBJECTS.length);
+  });
+
+  it('a stage names only the objects it has taught; the Starter checks colours only', () => {
+    for (let seed = 0; seed < 100; seed++) {
+      expect(make(seed, 1).pictures).toHaveLength(1);
+      expect(make(seed, 1).sentence).toMatch(/^It's [a-z]+\.$/);
+    }
+    for (const stage of [2, 3, 9, 12, 17]) {
+      const known = lookWbKnownWords(stage);
+      const objects = trueFalseObjectsFor(lookWbUnitForStage(stage));
+      expect(objects.length, `stage ${stage}`).toBeGreaterThanOrEqual(4);
+      for (const object of objects) expect(known.has(object.word), object.word).toBe(true);
+    }
+    expect(trueFalseObjectsFor(lookWbUnitForStage(2)).map((o) => o.word)).toEqual([
+      'pencil',
+      'book',
+      'bag',
+      'ruler',
+    ]);
+  });
+
+  it('never swaps in a word whose picture looks like one on the card', () => {
+    const objects = trueFalseObjectsFor(unit);
+    const wordOf = (picture: string) =>
+      objects.find((o) => lookWordByName(o.word)?.picture === picture)?.word;
+    for (let seed = 0; seed < 600; seed++) {
+      const pair = trueFalsePair(mulberry32(seed), objects);
+      if (pair.template !== 'object' && pair.template !== 'find') continue;
+      const named = words(pair.falseSentence)[2] as string;
+      for (const picture of pair.pictures) {
+        expect(lookAlike(named, wordOf(picture) as string), pair.falseSentence).toBe(false);
+      }
+      const shown = pair.pictures.map((p) => wordOf(p) as string);
+      for (const [i, a] of shown.entries()) {
+        for (const b of shown.slice(i + 1)) expect(lookAlike(a, b), shown.join()).toBe(false);
+      }
+    }
   });
 });

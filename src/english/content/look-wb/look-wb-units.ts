@@ -1,77 +1,37 @@
 // LOOK workbook units: 21 stages — Starter, U1–U12 with a review after each pair, and two
-// Starters stages. Stage 1 practises the LOOK Starter words with a fixed round script of
-// existing kinds. The other stages have no words or script yet (the workbook's own content
-// lands later): each names its LOOK word skills only, so a run there finds no word and
-// resolves with nothing played.
-import type { EnglishScriptSlot, EnglishSkillId, EnglishUnit } from '../../english-types';
-import { LOOK_STARTER_WORDS } from '../look/look-word-bank-starter';
+// Starters stages — built from the stage table. Each plays a fixed round script of existing kinds
+// (look-wb-stage-scripts.ts). A unit's `words` are every LOOK word its stage has taught, so a
+// generator that reads them never shows a word before its lesson; a words skill still serves only
+// its own unit's words. The skills are the ones its script records under.
+import type { EnglishSkillId, EnglishUnit } from '../../english-types';
+import { lookWbKnownWordList } from './look-wb-known-words';
+import { lookWbStageScript } from './look-wb-stage-scripts';
+import {
+  LOOK_WB_READY_STAGES,
+  LOOK_WB_STAGE_TABLE,
+  type LookWbStageRow,
+} from './look-wb-stage-table';
 
-const STARTER_SKILLS: readonly EnglishSkillId[] = [
-  'en-look-starter-numbers',
-  'en-look-starter-colors',
-  'en-look-starter-greetings',
-];
-
-const STARTER_SCRIPT: readonly EnglishScriptSlot[] = [
-  { skillId: 'en-look-starter-numbers', kind: 'listen-pick-picture' },
-  { skillId: 'en-look-starter-colors', kind: 'listen-pick-picture' },
-  { skillId: 'en-look-starter-greetings', kind: 'match-pairs' },
-  { skillId: 'en-look-starter-numbers', kind: 'match-pairs' },
-  { skillId: 'en-look-starter-colors', kind: 'match-pairs' },
-  { skillId: 'en-look-starter-greetings', kind: 'listen-pick-picture' },
-  { skillId: 'en-look-starter-numbers', kind: 'listen-pick-picture' },
-  { skillId: 'en-look-starter-colors', kind: 'listen-pick-picture' },
-];
-
-type Shape = Pick<EnglishUnit, 'kind' | 'rounds' | 'block'>;
-
-function wbUnit(
-  stage: number,
-  title: string,
-  skillIds: readonly EnglishSkillId[],
-  shape: Shape,
-): EnglishUnit {
-  return { id: `look-wb-unit-${stage}`, stage, title, skillIds, words: [], items: [], ...shape };
-}
-
-const wordsSkill = (unit: number): EnglishSkillId => `en-look-u${unit}-words` as EnglishSkillId;
-
-/** Blocks 1–6: two lesson stages and their review (U1, U2, Ôn tập 1 …). */
-function lessonBlocks(): EnglishUnit[] {
-  const units: EnglishUnit[] = [];
-  for (let block = 1; block <= 6; block++) {
-    const first = 2 + (block - 1) * 3;
-    const shape = (kind: 'unit' | 'review', rounds: number): Shape => ({
-      kind,
-      rounds,
-      block: `look-wb-${block}`,
-    });
-    const [odd, even] = [wordsSkill(block * 2 - 1), wordsSkill(block * 2)];
-    units.push(wbUnit(first, `U${block * 2 - 1}`, [odd], shape('unit', 8)));
-    units.push(wbUnit(first + 1, `U${block * 2}`, [even], shape('unit', 8)));
-    units.push(wbUnit(first + 2, `Ôn tập ${block}`, [odd, even], shape('review', 10)));
-  }
-  return units;
+function wbUnit(row: LookWbStageRow): EnglishUnit {
+  const script = lookWbStageScript(row);
+  const skillIds: EnglishSkillId[] = [...new Set(script.map((slot) => slot.skillId))];
+  return {
+    id: `look-wb-unit-${row.stage}`,
+    stage: row.stage,
+    title: row.title,
+    skillIds,
+    words: lookWbKnownWordList(row.stage),
+    items: [],
+    kind: row.kind === 'lesson' || row.kind === 'starter' ? 'unit' : 'review',
+    rounds: script.length,
+    block: `look-wb-${row.block}`,
+    script,
+    ...(LOOK_WB_READY_STAGES.includes(row.stage) ? { ready: true as const } : {}),
+  };
 }
 
 /** The 21 workbook stage units, in stage order. */
-export const LOOK_WB_UNITS: readonly EnglishUnit[] = [
-  {
-    id: 'look-wb-unit-1',
-    stage: 1,
-    title: 'Starter',
-    skillIds: STARTER_SKILLS,
-    words: LOOK_STARTER_WORDS,
-    items: [],
-    kind: 'unit',
-    rounds: STARTER_SCRIPT.length,
-    block: 'look-wb-0',
-    script: STARTER_SCRIPT,
-  },
-  ...lessonBlocks(),
-  wbUnit(20, 'Starters 1', STARTER_SKILLS, { kind: 'review', rounds: 8, block: 'look-wb-7' }),
-  wbUnit(21, 'Starters 2', STARTER_SKILLS, { kind: 'review', rounds: 8, block: 'look-wb-7' }),
-];
+export const LOOK_WB_UNITS: readonly EnglishUnit[] = LOOK_WB_STAGE_TABLE.map(wbUnit);
 
 /** The workbook unit for a stage (1–21); throws for any other stage. */
 export function lookWbUnitForStage(stage: number): EnglishUnit {

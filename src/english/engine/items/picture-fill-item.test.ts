@@ -45,6 +45,18 @@ function eachItem(check: (item: FillPatternItem, n: number, label: string) => vo
   }
 }
 
+describe('picture fill wording', () => {
+  it('asks a question the sentence answers: never "Whose toy is this?" for "This is my train."', () => {
+    for (const n of PICTURE_FILL_UNITS) {
+      const skillId = `en-look-u${n}-pattern` as EnglishSkillId;
+      for (let seed = 0; seed < SEEDS; seed++) {
+        const item = pictureFill(skillId, 2, seed);
+        expect(item.question, item.sentence.join(' ')).not.toBe('Whose toy is this?');
+      }
+    }
+  });
+});
+
 describe('picture fill (read the words, match the picture)', () => {
   it('is deterministic per seed', () => {
     expect(pictureFill('en-look-u2-pattern', 2, 9)).toEqual(
@@ -66,7 +78,9 @@ describe('picture fill (read the words, match the picture)', () => {
       const bank = LOOK_PATTERN_SENTENCES[n] ?? [];
       const source = bank.find((s) => s.words.join(' ') === item.sentence.join(' '));
       expect(source, label).toBeDefined();
-      expect(item.question, label).toBe(source?.question);
+      const asked =
+        source?.question === 'Whose toy is this?' ? 'What toy is this?' : source?.question;
+      expect(item.question, label).toBe(asked);
       expect(item.blankIndex, label).toBe(item.sentence.length - 1);
       expect(item.picture, label).toBe(pictureOf(item.sentence[item.blankIndex] as string));
     });

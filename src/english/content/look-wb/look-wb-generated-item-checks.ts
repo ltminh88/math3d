@@ -1,0 +1,113 @@
+// Test-side checks for generated LOOK workbook items: the text a child reads or hears in an item,
+// and the reasons an item could have more (or less) than one right answer.
+import { grammaticalOrders } from '../../engine/sentence-builder-grammar';
+import type { EnglishItem } from '../../english-types';
+import { lookWordByName } from '../look/look-units';
+import { LOOK_ALIKE_FAMILIES, lookAlike } from './look-wb-look-alike-families';
+
+/** Every word, sentence or choice the item shows or speaks. */
+export function itemTexts(item: EnglishItem): string[] {
+  switch (item.kind) {
+    case 'listen-pick-picture':
+      return [item.word, ...item.choices.map((c) => c.word)];
+    case 'match-pairs':
+      return item.pairs.map((p) => p.word);
+    case 'fill-pattern':
+      return [item.sentence.join(' '), ...item.options, item.question ?? ''];
+    case 'order-words':
+      return item.skillId === 'en-lwb-spell'
+        ? [item.words.join('')]
+        : [item.words.join(' '), item.question ?? ''];
+    case 'letter-pick':
+      return [item.prompt];
+    case 'read-and-answer':
+      return [...item.text, item.question, ...item.choices];
+    case 'true-false':
+      return [item.sentence];
+    case 'number-pictures':
+      return [...item.lines];
+    case 'word-search':
+      return item.words.map((w) => w.word);
+    case 'sentence-builder':
+      return [item.cards.join(' ')];
+    default:
+      return [];
+  }
+}
+
+const distinct = (values: readonly string[]): boolean => new Set(values).size === values.length;
+
+const pairsLookAlike = (words: readonly string[]): boolean =>
+  words.some((a, i) => words.some((b, j) => i < j && lookAlike(a, b)));
+
+const inFamily = (word: string): boolean => LOOK_ALIKE_FAMILIES.some((f) => f.includes(word));
+
+/** Why the item may not have exactly one right answer (empty: it has exactly one). */
+export function oneAnswerProblems(item: EnglishItem): string[] {
+  const problems: string[] = [];
+  const need = (ok: boolean, why: string) => {
+    if (!ok) problems.push(why);
+  };
+  switch (item.kind) {
+    case 'listen-pick-picture': {
+      const words = item.choices.map((c) => c.word);
+      need(words.filter((w) => w === item.word).length === 1, 'answer not once');
+      need(distinct(item.choices.map((c) => c.picture)), 'two choices share a picture');
+      need(!pairsLookAlike(words), 'two choices look alike');
+      need(words.length >= 3, 'fewer than 3 choices');
+      break;
+    }
+    case 'match-pairs': {
+      need(distinct(item.pairs.map((p) => p.word)), 'two cards say the same');
+      need(distinct(item.pairs.map((p) => p.picture)), 'two pictures are the same');
+      if (item.skillId !== 'en-lwb-sentence-match')
+        need(!pairsLookAlike(item.pairs.map((p) => p.word)), 'two pictures look alike');
+      need(item.pairs.length >= 3, 'fewer than 3 pairs');
+      break;
+    }
+    case 'fill-pattern': {
+      const answer = item.sentence[item.blankIndex] as string;
+      need(item.options.filter((o) => o === answer).length === 1, 'answer not once');
+      need(distinct(item.options), 'two options are the same');
+      need(item.picture !== undefined, 'a fill with no picture fits every option');
+      const others = item.options.filter((o) => o !== answer);
+      const picture = (w: string) =>
+        lookWordByName(w)?.picture ?? lookWordByName(w.replace(/s$/, ''))?.picture;
+      need(!others.some((o) => picture(o) === item.picture), 'a wrong option has the picture');
+      need(item.options.length >= 3, 'fewer than 3 options');
+      break;
+    }
+    case 'letter-pick':
+      need(item.choices.filter((c) => c === item.answer).length === 1, 'answer not once');
+      need(distinct(item.choices), 'two letters are the same');
+      need(!inFamily(item.prompt), 'the picture could be another word');
+      break;
+    case 'read-and-answer':
+      need(item.choices.filter((c) => c === item.answer).length === 1, 'answer not once');
+      need(distinct(item.choices), 'two choices are the same');
+      need(item.choices.length >= 3, 'a two-way choice: a hint leaves the answer');
+      break;
+    case 'order-words':
+      need(item.skillId === 'en-lwb-spell', 'plain word order');
+      need(item.words.length >= 3, 'too few tiles');
+      break;
+    case 'true-false':
+      need(typeof item.answer === 'boolean', 'no yes/no answer');
+      need(item.pictures.length >= 1, 'no picture to check');
+      break;
+    case 'number-pictures':
+      need(distinct(item.pictures), 'two pictures are the same');
+      need([...item.order].sort().join() === item.order.map((_, i) => i).join(), 'bad order');
+      break;
+    case 'word-search':
+      need(distinct(item.words.map((w) => w.word)), 'a word twice');
+      need(distinct(item.words.map((w) => w.picture)), 'a picture twice');
+      break;
+    case 'sentence-builder':
+      need(grammaticalOrders(item.cards).length === 1, 'more than one order');
+      break;
+    default:
+      problems.push(`kind ${item.kind} is not checked`);
+  }
+  return problems;
+}
