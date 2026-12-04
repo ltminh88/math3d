@@ -3,6 +3,9 @@
 
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
+import type { Misconception } from './reasoning-misconceptions';
+
+export type { Misconception } from './reasoning-misconceptions';
 
 /** Params of a prompt. A string starting with `i:` names an item noun (`i:candy`), translated when rendered. */
 export type PromptParams = Readonly<Record<string, number | string>>;
@@ -11,113 +14,6 @@ export interface PromptRef {
   readonly key: string;
   readonly params?: PromptParams;
 }
-
-/** Named wrong ideas a distractor stands for (also used for hints later). */
-export type Misconception =
-  | 'add-instead-of-times'
-  | 'minus-instead-of-divide'
-  | 'one-step-only'
-  | 'difference-not-quotient'
-  | 'quotient-not-difference'
-  | 'round-down-trap'
-  | 'remainder-too-big'
-  | 'left-to-right'
-  | 'ignore-brackets'
-  | 'wrong-inverse'
-  | 'wrong-step'
-  | 'near-miss'
-  // Geometry and measurement (src/geometry, src/measurement)
-  | 'whole-not-half'
-  | 'half-not-double'
-  | 'radius-diameter-swap'
-  | 'not-through-centre'
-  | 'all-sides'
-  | 'upright-only'
-  | 'not-a-right-angle'
-  | 'missed-count'
-  | 'right-angles-only'
-  | 'equal-sides-only'
-  | 'wrong-shape'
-  | 'flat-not-solid'
-  | 'two-equal-is-cube'
-  | 'visible-only'
-  | 'read-end-not-length'
-  | 'ignore-unit'
-  | 'count-marks'
-  | 'count-weights'
-  | 'one-side-missed'
-  | 'half-perimeter'
-  | 'square-times-two'
-  | 'perimeter-not-area'
-  | 'area-not-perimeter'
-  | 'wrong-unit'
-  // Fractions (src/fractions)
-  | 'unequal-parts'
-  | 'wrong-denominator'
-  | 'not-unit'
-  | 'forget-divide'
-  // Time (src/time)
-  | 'swapped-hands'
-  | 'five-min-misread'
-  | 'next-hour'
-  | 'kem-wrong-hour'
-  | 'am-pm-12h'
-  | 'inclusive-count'
-  | 'wrong-month-length'
-  | 'roman-subtractive'
-  | 'wrong-weekday'
-  | 'wrong-order'
-  | 'elapsed-hour'
-  // Money (src/money)
-  | 'extra-zero'
-  | 'wrong-note'
-  | 'missed-note'
-  | 'double-counted'
-  | 'wrong-exchange'
-  // Data (src/data)
-  | 'counted-all'
-  | 'counted-miss'
-  | 'wrong-cell'
-  | 'wrong-total'
-  | 'wrong-category'
-  | 'wrong-row'
-  | 'wrong-column'
-  | 'missed-one'
-  | 'certain-when-possible'
-  | 'possible-when-certain'
-  | 'impossible-when-certain'
-  | 'certain-when-impossible'
-  | 'possible-when-impossible'
-  | 'impossible-when-possible'
-  | 'wrong-face'
-  // Numbers (src/numbers)
-  | 'swapped-digits'
-  | 'dropped-zero'
-  | 'off-by-ten'
-  | 'wrong-place'
-  | 'wrong-sign'
-  // Add/sub with regrouping (boost, Phase 0: src/arithmetic 1A)
-  | 'forgot-carry'
-  | 'carry-not-added'
-  | 'smaller-from-larger'
-  | 'borrow-no-decrement'
-  | 'zero-borrow-skip'
-  | 'zero-minus-n-zero'
-  | 'misaligned-columns'
-  | 'second-regroup-dropped'
-  // Length conversion (boost, Phase 0: src/measurement 1B; 'ignore-unit' reused)
-  | 'unit-direction'
-  | 'unit-factor'
-  | 'dm-skipped'
-  | 'mixed-concat'
-  | 'mixed-drop-big'
-  // Table facts (Math plan Phase 8: src/arithmetic table-* generators)
-  | 'zero-rule'
-  | 'one-rule'
-  | 'compare-factors'
-  | 'sum-not-product'
-  | 'grid-wrong-row'
-  | 'grid-wrong-column';
 
 export interface ChoiceOption {
   readonly id: string;

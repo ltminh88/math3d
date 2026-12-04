@@ -3,6 +3,7 @@
 // before. Each skill's items for tiers 1–3 and seeds 0–99 are hashed; the pins were
 // measured on the phase-6 branch before Phase 8. A later phase that adds a form to
 // a skill changes its pin in the same commit, on purpose.
+// Re-pinned in Math plan Phase 9: the six 3–5-digit mul/div skills (missing-digit form; the form draw shifts T1 too).
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
@@ -38,21 +39,21 @@ const PINS: Readonly<Record<string, string>> = {
   'div-2d-1d-remainder': '419946e7',
   'div-tens-mental': 'f1322ec2',
   'div-2d-1d-wp': '5d11d4b4',
-  'mul-3d-1d': '892719a5',
+  'mul-3d-1d': '11f4a98f',
   'mul-hundreds-mental': '6a66437f',
   'mul-3d-1d-wp': '763bc317',
-  'div-3d-1d': '48f519fa',
+  'div-3d-1d': 'd6cad52c',
   'div-3d-1d-remainder': '1757c666',
   'div-hundreds-mental': '85acdd60',
   'div-reduce-times': 'ae6ec4fd',
   'mul-div-find-error': '077c8a03',
-  'mul-4d-1d': '9b60e910',
+  'mul-4d-1d': '87f4a372',
   'mul-thousands-mental': '5736ae37',
-  'div-4d-1d': 'd251643b',
+  'div-4d-1d': '84d6a471',
   'div-4d-1d-remainder': '5697e2ff',
   'div-thousands-mental': '6024fd14',
-  'mul-5d-1d': '3359d3bf',
-  'div-5d-1d': '193fbae2',
+  'mul-5d-1d': 'cafd6496',
+  'div-5d-1d': 'c83b89fb',
   'div-5d-1d-remainder': 'fc58d636',
   'mul-div-large-wp': '178b6e04',
   'mul-chain-operators': '4b5ff44c',
