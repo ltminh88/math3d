@@ -77,3 +77,18 @@ describe('resolvePackImages', () => {
     expect(resolvePackImages(pack([plain]), bank)[0]).toBe(plain);
   });
 });
+
+describe('resolvePackImages: true-false pictures', () => {
+  it('swaps each img: picture for pack data, a missing one for the placeholder, keeps emoji', () => {
+    const scene: EnglishItem = {
+      kind: 'true-false',
+      skillId: 'en-lwb-true-false',
+      source: 'pack',
+      pictures: ['img:dog', 'img:missing', '🐦'],
+      sentence: "There's a dog.",
+      answer: true,
+    };
+    const [out] = resolvePackImages(pack([scene], { dog: DOG }), bank);
+    expect(out).toEqual({ ...scene, pictures: [DOG, '🖼️', '🐦'] });
+  });
+});

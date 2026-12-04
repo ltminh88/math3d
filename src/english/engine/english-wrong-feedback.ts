@@ -14,7 +14,8 @@ export type EnglishWrongFeedbackKey =
   | 'wrongTrace'
   | 'wrongListenSentence'
   | 'wrongRead'
-  | 'wrongInitialSound';
+  | 'wrongInitialSound'
+  | 'wrongTrueFalse';
 
 export function englishWrongFeedback(item: EnglishItem): EnglishWrongFeedbackKey {
   switch (item.kind) {
@@ -36,5 +37,7 @@ export function englishWrongFeedback(item: EnglishItem): EnglishWrongFeedbackKey
       return 'wrongRead';
     case 'same-initial-sound':
       return 'wrongInitialSound';
+    case 'true-false':
+      return 'wrongTrueFalse';
   }
 }

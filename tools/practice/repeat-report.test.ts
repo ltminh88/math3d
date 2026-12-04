@@ -7,6 +7,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { lookUnitForStage } from '../../src/english/content/look/look-units';
+import { lookWbUnitForStage } from '../../src/english/content/look-wb/look-wb-units';
 import { newKindStageSkills } from '../../src/english/content/new-kind-stage-skills';
 import { unitForStage } from '../../src/english/content/units';
 import { generateItem } from '../../src/english/engine/item-generators';
@@ -474,6 +475,26 @@ describe('3B repeat rows', () => {
       return signature(generateItem(pair.skillId, kind, 2, pair.unit, rng));
     }, POOL_OPTS);
     expect(count.distinct).toBeGreaterThanOrEqual(minDistinct);
+  });
+});
+
+/**
+ * LOOK workbook repeat rows: the workbook kinds draw from their own banks, not a stage map, so
+ * each row generates from its workbook skill directly. The signature is what the child sees: the
+ * pictures and the sentence. Measured 2026-12-04 with the report params (2000 draws): true-false
+ * 766; the bar keeps a margin under it.
+ */
+const MIN_TRUE_FALSE_DISTINCT = 650;
+
+describe('LOOK workbook repeat rows', () => {
+  it('true-false clears its distinct-items bar', () => {
+    const unit = lookWbUnitForStage(1);
+    const count = countSignatures((rng) => {
+      const item = generateItem('en-lwb-true-false', 'true-false', 1, unit, rng);
+      if (item.kind !== 'true-false') throw new Error(`unexpected kind ${item.kind}`);
+      return `${item.pictures.join('')}|${item.sentence}`;
+    }, POOL_OPTS);
+    expect(count.distinct).toBeGreaterThanOrEqual(MIN_TRUE_FALSE_DISTINCT);
   });
 });
 

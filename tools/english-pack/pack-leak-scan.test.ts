@@ -98,3 +98,30 @@ describe('scanDeployForLeaks', () => {
     ]);
   });
 });
+
+describe('collectPackStrings: true-false items', () => {
+  it('collects the sentence, never the picture keys', () => {
+    const strings = collectPackStrings({
+      'look-wb': {
+        version: 1,
+        book: 'look-wb',
+        stages: {
+          '2': {
+            items: [
+              {
+                kind: 'true-false',
+                skillId: 'en-lwb-true-false',
+                source: 'pack',
+                pictures: ['img:scene-key-one', 'img:scene-key-two'],
+                sentence: 'Quokka statement line.',
+                answer: false,
+              },
+            ],
+          },
+        },
+      },
+    });
+    expect(strings).toContain('Quokka statement line.');
+    expect(strings.some((s) => s.includes('scene-key'))).toBe(false);
+  });
+});

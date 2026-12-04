@@ -116,10 +116,11 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
       const checked = checkAnswer(item, attempt);
       if (checked.correct) return { correct: true, reveal: false };
       if (checked.wrongPickIndex !== null) wrongAnswers.push(checked.wrongPickIndex);
-      if (budget.miss()) {
+      const { revealAfterMisses } = kindTraits(item.kind);
+      if (budget.miss(revealAfterMisses)) {
         widget?.revealAnswer();
         widget?.showGloss();
-        shell.say(tei('revealed'));
+        shell.say(tei(revealAfterMisses === 2 ? 'revealedAfterTwo' : 'revealed'));
         shell.hintButton.disabled = true;
         shell.nextButton.hidden = false;
         return { correct: false, reveal: true };

@@ -41,6 +41,15 @@ export function resolvePackImages(
         return item.picture?.startsWith(REF)
           ? { ...item, picture: imageFor(item.picture) ?? bankPicture(item.prompt) }
           : item;
+      case 'true-false':
+        return item.pictures.some((p) => p.startsWith(REF))
+          ? {
+              ...item,
+              pictures: item.pictures.map((p) =>
+                p.startsWith(REF) ? (imageFor(p) ?? PLACEHOLDER) : p,
+              ),
+            }
+          : item;
       default:
         return item;
     }

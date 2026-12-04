@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ENGLISH_ENTRIES, ENGLISH_SKILL_IDS } from './english-skill-entries';
-import { LOOK_SKILL_IDS } from './look-skill-ids';
+import { LOOK_SKILL_IDS, LOOK_WB_OWN_SKILL_IDS } from './look-skill-ids';
 
 describe('english skill entries', () => {
   it('has exactly the 52 en-* ids: 21 block skills + alphabet order + 19 topics + 7 patterns + 4 new-kind skills', () => {
@@ -21,9 +21,14 @@ describe('english skill entries', () => {
     ]);
   });
 
-  it('entries are family english with no SGK lesson: 52 CEC + 46 Look', () => {
-    expect(ENGLISH_ENTRIES).toHaveLength(98);
-    expect(ENGLISH_ENTRIES.map((e) => e.id)).toEqual([...ENGLISH_SKILL_IDS, ...LOOK_SKILL_IDS]);
+  it('entries are family english with no SGK lesson: 52 CEC + 46 Look + 1 workbook', () => {
+    expect(ENGLISH_ENTRIES).toHaveLength(99);
+    expect(ENGLISH_ENTRIES.map((e) => e.id)).toEqual([
+      ...ENGLISH_SKILL_IDS,
+      ...LOOK_SKILL_IDS,
+      'en-lwb-true-false',
+    ]);
+    expect(LOOK_WB_OWN_SKILL_IDS).toEqual(['en-lwb-true-false']);
     for (const e of ENGLISH_ENTRIES) {
       expect(e.family).toBe('english');
       expect(e.lessons).toEqual([]);
