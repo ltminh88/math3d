@@ -79,8 +79,17 @@ describe('number-pictures generator', () => {
     const variants = new Set<boolean>();
     for (let seed = 0; seed < 100; seed++) variants.add(isDescription(make(seed, 9)));
     expect([...variants].sort()).toEqual([false, true]);
-    const described = Array.from({ length: 100 }, (_, s) => make(s, 9)).find(isDescription);
-    expect(described?.lines[0]).toMatch(/^First (I|we) .+, then (I|we) .+\.$/);
+  });
+
+  it('a description joins the steps as one sentence each, "we" lower-case after its start', () => {
+    const described = Array.from({ length: 300 }, (_, s) => make(s, 9)).filter(isDescription);
+    expect(described.some((item) => /^First we /.test(item.lines[0] as string))).toBe(true);
+    for (const item of described) {
+      const [first, ...rest] = item.lines as string[];
+      expect(first).toMatch(/^First (I|we) [^,]+, then (I|we) [^,]+\.$/);
+      for (const line of rest) expect(line).toMatch(/^Then (I|we) [^,]+\.$/);
+      expect(item.lines.join(' ')).not.toMatch(/ We /);
+    }
   });
 
   it('lessons 1–4 (stages 1–7) keep to 3 pictures and 3 lines; later lessons also tell 4', () => {

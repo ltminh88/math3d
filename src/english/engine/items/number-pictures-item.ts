@@ -19,7 +19,8 @@ function pictureOf(word: string): string {
   return picture;
 }
 
-const clause = (step: PictureStoryStep): string => step.line.replace(/\.$/, '');
+const clause = (step: PictureStoryStep): string =>
+  step.line.replace(/\.$/, '').replace(/^We /, 'we ');
 
 /** "First I …, then I …." and one "Then I …." line per later step. */
 export function describedOrder(steps: readonly PictureStoryStep[]): string[] {
