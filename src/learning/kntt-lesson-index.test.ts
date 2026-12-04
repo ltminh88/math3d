@@ -85,9 +85,11 @@ describe('skillsOfLesson', () => {
 
   it('returns table facts plus its own skills for B4', () => {
     const keys = skillsOfLesson(4);
-    expect(keys).toHaveLength(36); // sk:pattern-skip-count + 35 facts (mul:2x5 deduped)
+    // sk:pattern-skip-count + sk:table-facts-compare (Math P8) + 35 facts (mul:2x5 deduped)
+    expect(keys).toHaveLength(37);
     expect(new Set(keys).size).toBe(keys.length);
     expect(keys).toContain('sk:pattern-skip-count');
+    expect(keys).toContain('sk:table-facts-compare');
     expect(keys).toContain('mul:2x5');
     expect(keys).toContain('div:10/2');
     expect(keys).toContain('div:50/5');
@@ -121,6 +123,16 @@ describe('skillsOfLesson', () => {
       'sk:geo-polyline-length',
       'sk:geo-collinear',
     ]);
+  });
+
+  it('Math P8: the 0/1 rules in B8, the table-fact forms in B4/B10/B12 and B15 through its mix', () => {
+    for (const n of [8, 44]) expect(skillsOfLesson(n), `B${n}`).toContain('sk:mul-div-zero-one');
+    for (const n of [4, 10, 12, 15, 41, 44])
+      expect(skillsOfLesson(n), `B${n}`).toContain('sk:table-facts-compare');
+    for (const n of [5, 6, 9, 11]) {
+      expect(skillsOfLesson(n), `B${n}`).not.toContain('sk:table-facts-compare');
+      expect(skillsOfLesson(n), `B${n}`).not.toContain('sk:mul-div-zero-one');
+    }
   });
 
   it('Math P10: polyline in B7/B8/B43/B58 (not B28), collinear in B7/B8/B16/B22/B79', () => {

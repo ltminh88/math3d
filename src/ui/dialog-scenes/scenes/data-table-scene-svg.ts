@@ -1,5 +1,6 @@
 // Data table picture (phase 17): the grid itself — translated headers (i:/l: refs
-// resolved through renderDataPrompt), row labels, and '?' in the hidden cell.
+// resolved through renderDataPrompt, n: refs shown as the number), row labels, and
+// '?' in the hidden cell.
 
 import type { DataTableScene } from '../../../data/data-scene-types';
 import { renderDataPrompt } from '../../../data/data-strings';
@@ -7,8 +8,10 @@ import { svgEl } from '../../../levels/workshop/workshop-shape-svg';
 import type { DialogSceneRenderer } from '../dialog-scene-registry';
 import { dsLabel, sceneRoot } from '../dialog-scene-svg';
 
-/** The label text of a table header ref ('i:dog' -> 'con chó', 'l:group_1' -> 'Tổ 1'). */
+/** The label text of a table header ref ('i:dog' -> 'con chó', 'l:group_1' -> 'Tổ 1',
+ *  'n:7' -> '7' for the times-table slice). */
 export function headerText(hRef: string): string {
+  if (hRef.startsWith('n:')) return hRef.slice(2);
   return hRef.startsWith('i:')
     ? renderDataPrompt({ key: `item_${hRef.slice(2)}` })
     : renderDataPrompt({ key: hRef.slice(2) });
@@ -38,7 +41,7 @@ function renderTable(scene: DataTableScene): SVGElement {
       const label = (scene.rowLabels as readonly string[])[r] as string;
       svg.append(
         svgEl('rect', { x: 0, y, width: LABEL_W - 2, height: ROW_H - 2, class: 'ds-table-head' }),
-        dsLabel(LABEL_W / 2, y + ROW_H / 2, renderDataPrompt({ key: label.slice(2) })),
+        dsLabel(LABEL_W / 2, y + ROW_H / 2, headerText(label)),
       );
     }
     row.forEach((cell, c) => {

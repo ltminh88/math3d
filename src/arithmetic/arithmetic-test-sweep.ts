@@ -79,7 +79,8 @@ export function sweepArithmeticItem(
   // picture), add-sub-column and add-sub-find-error T2+ (their column-calc
   // picture, boost 2A); every other arithmetic item is scene-free — except
   // the four large skills, whose column form (Math plan Phase 1, T2+) carries
-  // the same column-calc picture.
+  // the same column-calc picture, and table-facts-compare's grid-read form
+  // (Math plan Phase 8, T3), which carries a times-table slice.
   if (item.scene !== undefined) {
     expect([
       'add-sub-number-line',
@@ -89,9 +90,14 @@ export function sweepArithmeticItem(
       'sub-4digit',
       'add-5digit',
       'sub-5digit',
+      'table-facts-compare',
     ]).toContain(skillId);
     expect(item.scene.kind, where).toBe(
-      skillId === 'add-sub-number-line' ? 'number-line' : 'column-calc',
+      skillId === 'add-sub-number-line'
+        ? 'number-line'
+        : skillId === 'table-facts-compare'
+          ? 'data-table'
+          : 'column-calc',
     );
   }
   expect(item.steps.length, where).toBeGreaterThanOrEqual(1);
