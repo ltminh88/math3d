@@ -11,10 +11,12 @@ import { LENGTH_SKILLS } from '../measurement/length-item-for-skill';
 import { MEASUREMENT_SKILLS } from '../measurement/measurement-item-for-skill';
 import { MONEY_SKILLS } from '../money/money-item-for-skill';
 import { NUMBER_SKILLS } from '../numbers/number-item-for-skill';
+import { itemForSkill } from '../practice/item-for-skill';
 import { REASONING_SKILLS } from '../reasoning/reasoning-item-for-skill';
 import { TIME_SKILLS } from '../time/time-item-for-skill';
 import type { FactKey } from './fact-key';
 import { ALL_LESSONS, skillsOfLesson } from './kntt-lesson-index';
+import { mulberry32 } from './seeded-rng';
 import { type SkillFamily, skillEntry } from './skill-catalog';
 
 /** The reasoning module generates six legacy families; take the ids of one family. */
@@ -99,5 +101,51 @@ describe('lesson coverage (phase 21 strict)', () => {
     expect(lessonPasses([])).toBe(false);
     expect(lessonPasses(skillsOfLesson(1))).toBe(true); // B1: six skills, all generated (phase 07)
     expect(lessonPasses(skillsOfLesson(7))).toBe(true); // B7: twelve review skills (phase 21 + boost 1B)
+  });
+});
+
+/**
+ * Skills the Math "đủ dạng bài" plan (P1–P11) gave new question forms. Each form has its own
+ * story key or step prompt (decision M5), so distinct frames over tiers 1–3 count forms. A skill may drop
+ * below two forms only through this allow-list, with the reason next to it.
+ */
+const PLAN_FORM_SKILLS: readonly string[] = [
+  ...['add-4digit', 'sub-4digit', 'add-5digit', 'sub-5digit'],
+  ...['meas-gram', 'meas-gram-calc', 'meas-ml', 'meas-ml-calc', 'meas-temperature'],
+  ...['meas-len-add-sub', 'meas-ruler-read', 'meas-perimeter-rect', 'meas-area-square'],
+  ...['clock-read-5min', 'clock-read-minute', 'time-set-clock', 'clock-elapsed-minutes'],
+  'time-unit-convert',
+  ...['num-read-write-10000', 'num-read-write-100000', 'num-compare-10000'],
+  ...['num-compare-100000', 'num-place-value-10000', 'num-expand-100000'],
+  ...['mul-div-zero-one', 'table-facts-compare', 'times-more-vs-times', 'expr-choose-sign'],
+  ...['expr-order', 'expr-brackets', 'mul-3d-1d', 'div-3d-1d', 'mul-4d-1d', 'div-4d-1d'],
+  ...['mul-5d-1d', 'div-5d-1d', 'geo-polyline-length', 'geo-collinear'],
+  ...['geo-solid-identify', 'geo-shape-classify', 'geo-radius-diameter', 'meas-area-count'],
+];
+const ONE_FORM_ALLOWED: Readonly<Record<string, string>> = {};
+
+function formCount(skillId: string): number {
+  const rng = mulberry32(20261205);
+  const keys = new Set<string>();
+  for (const tier of [1, 2, 3] as const)
+    for (let i = 0; i < 400; i++) {
+      const item = itemForSkill(skillId, rng, tier);
+      keys.add([item.story.key, ...item.steps.map((s) => `${s.kind}:${s.prompt.key}`)].join('|'));
+    }
+  return keys.size;
+}
+
+describe('form count (Math plan Phase 12)', () => {
+  it('every skill the plan touched keeps at least two forms', () => {
+    for (const id of PLAN_FORM_SKILLS) {
+      expect(skillEntry(id), id).toBeDefined();
+      if (id in ONE_FORM_ALLOWED) continue;
+      expect(formCount(id), id).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('counts a single-form skill as one form, so a lost form would fail the check above', () => {
+    expect(formCount('roman-to-number')).toBe(1);
+    expect(formCount('mul-thousands-mental')).toBe(1);
   });
 });

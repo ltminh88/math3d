@@ -4,6 +4,7 @@
 // measured on the phase-6 branch before Phase 8. A later phase that adds a form to
 // a skill changes its pin in the same commit, on purpose.
 // Re-pinned in Math plan Phase 9: the six 3–5-digit mul/div skills (missing-digit form; the form draw shifts T1 too).
+// Re-pinned in Math plan Phase 12: add-4digit, sub-4digit (mental-round uses round hundreds at T2+).
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
@@ -24,8 +25,8 @@ const PINS: Readonly<Record<string, string>> = {
   'add-sub-1000': '1230bdbe',
   'add-sub-1000-wp': '76f204a9',
   'add-sub-1000-chain': 'b6a9d76b',
-  'add-4digit': '40a09ca6',
-  'sub-4digit': '2e770e98',
+  'add-4digit': 'ff839944',
+  'sub-4digit': '920b9ee1',
   'add-sub-10000-wp': '65d0ae4b',
   'add-5digit': '4c5c166d',
   'sub-5digit': 'fbd71b40',
