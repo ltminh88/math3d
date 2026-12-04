@@ -63,10 +63,10 @@ const BEFORE_P11: Readonly<Record<string, string>> = {
 
 /** Phase 11 re-pins on purpose: these skills gained dialog forms (one pickForm draw). */
 const P11_DIALOG: Readonly<Record<string, string>> = {
-  'geo-radius-diameter': 'f78378f0',
-  'geo-shape-classify': '6177d325',
+  'geo-radius-diameter': 'a1a7ebf2',
+  'geo-shape-classify': '1483091c',
   'geo-solid-identify': 'abbeb56f',
-  'meas-area-count': 'd6545d8b',
+  'meas-area-count': 'af37b0d8',
 };
 
 const dialogPin = (id: string) => P11_DIALOG[id] ?? BEFORE_P11[id];

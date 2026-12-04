@@ -41,7 +41,7 @@ export const circleInSquareForm: GeoGenerator = (rng, tier) => {
       numberStep(ref('askD'), s),
       qtyChoiceStep(rng, ref('askR'), half, 'cm', [
         c(s, 'whole-not-half'),
-        ...spreadCandidates(rng, below, above, 2),
+        ...spreadCandidates(rng, below, [...above, c(s + 2)], 2),
       ]),
     ];
     const story = ref('circleInSquareS', { s });

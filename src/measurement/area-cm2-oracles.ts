@@ -26,14 +26,16 @@ function cellsOf(i: GeoItem): number[] {
   return i.scene.groups.map((g) => area(g.cells));
 }
 
-/** The only step offers exactly these labels, the first one right. */
-function expectOptions(i: GeoItem, labels: readonly PromptRef[]): void {
+/** The only step offers exactly one of these label sets, the first label right. */
+function expectOptions(i: GeoItem, sets: readonly (readonly PromptRef[])[]): void {
   const step = i.steps[0];
   if (step?.kind !== 'choice') throw new Error('needs a choice');
   expect(i.steps).toHaveLength(1);
-  expect(step.options.map((o) => sig(o.label)).sort()).toEqual(labels.map(sig).sort());
+  const shown = step.options.map((o) => sig(o.label)).sort();
+  const labels = sets.find((set) => set.map(sig).sort().join('|') === shown.join('|'));
+  expect(labels, shown.join('|')).toBeDefined();
   expect(sig(step.options.find((o) => o.correct)?.label as PromptRef)).toBe(
-    sig(labels[0] as PromptRef),
+    sig(labels?.[0] as PromptRef),
   );
 }
 
@@ -47,28 +49,31 @@ export const CM2_ORACLES: Record<string, (i: GeoItem) => void> = {
   cm2Write: (i) => {
     const [n] = cellsOf(i) as [number];
     expect(i.story.params?.w).toBe(readTwoDigits(n));
-    expectOptions(i, [q(n, 'cm2'), q(n, 'cm'), q(swap(n), 'cm2'), q(swap(n), 'cm')]);
+    const set = (m: number) => [q(n, 'cm2'), q(n, 'cm'), q(m, 'cm2'), q(m, 'cm')];
+    expectOptions(i, [set(swap(n)), set(n - 1)]);
   },
   cm2Read: (i) => {
     const [n] = cellsOf(i) as [number];
     expect(i.story.params?.n).toBe(n);
-    const m = swap(n);
-    expectOptions(i, [
+    const set = (m: number) => [
       words(n, 'cm2Words'),
       words(n, 'cmWords'),
       words(m, 'cm2Words'),
       words(m, 'cmWords'),
-    ]);
+    ];
+    expectOptions(i, [set(swap(n)), set(n - 1)]);
   },
   cm2Sum: (i) => {
     const [a, b] = cellsOf(i) as [number, number];
     expect([i.story.params?.a, i.story.params?.b]).toEqual([a, b]);
-    expectOptions(i, [q(a + b, 'cm2'), q(a + b, 'cm'), q(a - b, 'cm2'), q(a - b, 'cm')]);
+    const set = (m: number) => [q(a + b, 'cm2'), q(a + b, 'cm'), q(m, 'cm2'), q(m, 'cm')];
+    expectOptions(i, [set(a - b), set(a + b + 1)]);
   },
   cm2Times: (i) => {
     const [a] = cellsOf(i) as [number];
     const n = Number(i.story.params?.n);
     expect(i.story.params?.a).toBe(a);
-    expectOptions(i, [q(n * a, 'cm2'), q(n * a, 'cm'), q(n + a, 'cm2'), q(n + a, 'cm')]);
+    const set = (m: number) => [q(n * a, 'cm2'), q(n * a, 'cm'), q(m, 'cm2'), q(m, 'cm')];
+    expectOptions(i, [set(n + a), set(n * a + a)]);
   },
 };

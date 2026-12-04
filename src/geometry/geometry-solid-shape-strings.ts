@@ -16,7 +16,7 @@ export const SOLID_SHAPE_VI = {
   askSideCD: 'Cạnh CD dài bao nhiêu xăng-ti-mét?',
   askSideDA: 'Cạnh DA dài bao nhiêu xăng-ti-mét?',
   askAntWalk:
-    'Một chú kiến bò một vòng quanh mép tấm bìa: từ A qua B, C, D rồi về lại A. Chú kiến đã bò bao nhiêu xăng-ti-mét?',
+    'Một chú kiến bò một vòng quanh mép tấm bìa: từ A qua B, C, D rồi về lại A. Chú kiến đã bò được bao nhiêu xăng-ti-mét?',
   circleInSquareS:
     'Hình tròn tâm O nằm trong hình vuông ABCD và chạm vào cả bốn cạnh của hình vuông. Cạnh hình vuông dài {s} cm.',
   circleInSquareR:

@@ -3,7 +3,8 @@
 // xăng-ti-mét vuông" as 15 cm², or read 15 cm² aloud. `cm2-calc` (T2+): a cm² + b cm² when two
 // shapes are put together, n × a cm² for n equal cards. Every option set is the right number and
 // one mistaken number, each with cm² and with cm, so neither the unit nor the number alone gives
-// the answer away. The shape drawn always has exactly the cells the text says.
+// the answer away. The mistaken number is drawn below or above the right one at random, so its
+// place gives nothing away either. The shape drawn always has exactly the cells the text says.
 import type { GeoGenerator } from '../geometry/geo-scene-types';
 import { geoItem, qtyLabel } from '../geometry/geometry-distractors';
 import { type Rng, randInt } from '../learning/seeded-rng';
@@ -29,19 +30,21 @@ export const AREA_COUNT_FORMS: readonly FormOption<AreaCountForm>[] = [
 ];
 
 type Pick = { readonly n: number; readonly unit: 'cm2' | 'cm' };
+type Slip = { readonly m: number; readonly tag: Misconception };
 
-/** Right = (n, cm²); wrong = (n, cm), (m, cm²) tagged `mistake`, (m, cm) untagged. */
+const belowOrAbove = (rng: Rng, below: Slip, above: Slip) => (rng() < 0.5 ? below : above);
+
+/** Right = (n, cm²); wrong = (n, cm), (m, cm²) tagged with the slip, (m, cm) untagged. */
 function unitNumberStep(
   rng: Rng,
   prompt: PromptRef,
   n: number,
-  m: number,
-  mistake: Misconception,
+  { m, tag }: Slip,
   label: (p: Pick) => PromptRef,
 ): ReasoningStep {
   const wrong = [
     { value: { n, unit: 'cm' as const }, misconception: 'wrong-unit' as const },
-    { value: { n: m, unit: 'cm2' as const }, misconception: mistake },
+    { value: { n: m, unit: 'cm2' as const }, misconception: tag },
     { value: { n: m, unit: 'cm' as const }, misconception: 'near-miss' as const },
   ];
   const options = optionsFrom(rng, { n, unit: 'cm2' as const }, wrong, label);
@@ -57,13 +60,17 @@ const spoken = (p: Pick) =>
 const readWriteCm2: GeoGenerator = (rng, tier) => {
   const n = randInt(rng, 12, 19);
   const s = cellsScene([{ label: 'A', cells: cellShape(rng, n) }]);
-  const m = swapDigits(n);
+  const slip = belowOrAbove(
+    rng,
+    { m: n - 1, tag: 'near-miss' },
+    { m: swapDigits(n), tag: 'swapped-digits' },
+  );
   if (rng() < 0.5) {
-    const step = unitNumberStep(rng, ref('askCm2Write'), n, m, 'swapped-digits', qty);
+    const step = unitNumberStep(rng, ref('askCm2Write'), n, slip, qty);
     const story = ref('cm2Write', { w: numberToVietnameseWords(n) });
     return geoItem('meas-area-count', tier, story, [step], s, 'cm2');
   }
-  const step = unitNumberStep(rng, ref('askCm2Read', { n }), n, m, 'swapped-digits', spoken);
+  const step = unitNumberStep(rng, ref('askCm2Read', { n }), n, slip, spoken);
   return geoItem('meas-area-count', tier, ref('cm2Read', { n }), [step], s, 'cm2');
 };
 
@@ -75,14 +82,24 @@ const cm2Calc: GeoGenerator = (rng, tier) => {
       { label: 'A', cells: cellShape(rng, a) },
       { label: 'B', cells: cellShape(rng, b) },
     ]);
-    const step = unitNumberStep(rng, ref('askCm2Sum'), a + b, a - b, 'wrong-step', qty);
+    const slip = belowOrAbove(
+      rng,
+      { m: a - b, tag: 'wrong-step' },
+      { m: a + b + 1, tag: 'near-miss' },
+    );
+    const step = unitNumberStep(rng, ref('askCm2Sum'), a + b, slip, qty);
     return geoItem('meas-area-count', tier, ref('cm2Sum', { a, b }), [step], s, 'cm2', [a + b]);
   }
   const a = randInt(rng, 4, 10);
   const n = randInt(rng, 2, Math.min(9, Math.floor(90 / a)));
   const s = cellsScene([{ label: 'A', cells: cellShape(rng, a) }]);
   const prompt = ref('askCm2Times', { n });
-  const step = unitNumberStep(rng, prompt, n * a, n + a, 'add-instead-of-times', qty);
+  const slip = belowOrAbove(
+    rng,
+    { m: n + a, tag: 'add-instead-of-times' },
+    { m: n * a + a, tag: 'near-miss' },
+  );
+  const step = unitNumberStep(rng, prompt, n * a, slip, qty);
   const story = ref('cm2Times', { who: pickName(rng), n, a });
   return geoItem('meas-area-count', tier, story, [step], s, 'cm2', [n * a]);
 };

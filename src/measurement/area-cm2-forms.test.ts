@@ -99,6 +99,33 @@ describe('Math Phase 11 cm² forms of meas-area-count (M5)', () => {
     ]);
   });
 
+  it('in each form the right number is the larger one in 35–65 % of items', () => {
+    const spoken = new Map<string, number>();
+    for (let n = 10; n < 100; n++) spoken.set(readTwoDigits(n), n);
+    const numberOf = (p: { params?: Record<string, string | number> }) =>
+      typeof p.params?.n === 'number'
+        ? p.params.n
+        : (spoken.get(String(p.params?.w).toLowerCase()) ?? Number.NaN);
+    const larger = new Map<string, number[]>();
+    for (let seed = 0; seed < 3000; seed++) {
+      const item = draw(seed, 2);
+      if (!CM2_ORACLES[item.story.key]) continue;
+      const step = item.steps[0];
+      if (step?.kind !== 'choice') throw new Error('needs a choice');
+      const values = step.options.map((o) => numberOf(o.label));
+      const right = numberOf(step.options.find((o) => o.correct)?.label ?? {});
+      expect(values.every(Number.isFinite), item.story.key).toBe(true);
+      const list = larger.get(item.story.key) ?? [];
+      larger.set(item.story.key, [...list, right === Math.max(...values) ? 1 : 0]);
+    }
+    expect([...larger.keys()].sort()).toEqual(Object.keys(CM2_ORACLES).sort());
+    for (const [key, list] of larger) {
+      const share = list.reduce((x, y) => x + y, 0) / list.length;
+      expect(share, key).toBeGreaterThanOrEqual(0.35);
+      expect(share, key).toBeLessThanOrEqual(0.65);
+    }
+  });
+
   it('every prompt renders fully in vi and en, with natural Vietnamese', () => {
     for (const lang of ['vi', 'en'] as const) {
       setLanguage(lang);
@@ -113,10 +140,11 @@ describe('Math Phase 11 cm² forms of meas-area-count (M5)', () => {
     expect(r('cm2Write', { w: 'mười lăm' })).toBe(
       'Hình A được ghép từ các ô vuông 1 cm². Diện tích hình A là mười lăm xăng-ti-mét vuông.',
     );
-    expect(r('askCm2Read', { n: 15 })).toBe('15 cm² đọc là gì?');
+    expect(r('askCm2Read', { n: 15 })).toBe('15 cm² đọc như thế nào?');
     expect(r('cm2Words', { w: 'Mười lăm' })).toBe('Mười lăm xăng-ti-mét vuông');
     expect(r('cm2Times', { who: 'Lan', n: 4, a: 6 })).toBe(
       'Lan cắt 4 tấm bìa giống hệt hình A. Mỗi tấm bìa có diện tích 6 cm².',
     );
+    expect(r('askCm2Times', { n: 4 })).toBe('Cả 4 tấm bìa có diện tích bao nhiêu?');
   });
 });

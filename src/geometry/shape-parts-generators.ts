@@ -136,7 +136,7 @@ const RECT_SIDE = [3, 16] as const;
 export const rectOppositeForm: GeoGenerator = (rng, tier) => {
   const a = randInt(rng, ...RECT_SIDE);
   const bs = Array.from({ length: 14 }, (_, k) => k + 3).filter(
-    (b) => b !== a && Math.max(a, b) <= 3 * Math.min(a, b),
+    (b) => Math.abs(a - b) >= 3 && Math.max(a, b) <= 3 * Math.min(a, b),
   );
   const b = pick(rng, bs);
   const vertices: Point[] = [
@@ -151,14 +151,19 @@ export const rectOppositeForm: GeoGenerator = (rng, tier) => {
     value,
     misconception,
   });
-  const below = [c(a + b, 'half-perimeter'), c(2 * a + b, 'one-side-missed')];
-  below.push(c(a + 2 * b, 'one-side-missed'));
+  const half = c(a + b, 'half-perimeter');
+  const bothOdd = a % 2 === 1 && b % 2 === 1;
+  const below = [c(2 * a + b, 'one-side-missed'), c(a + 2 * b, 'one-side-missed')];
+  if (!bothOdd) below.push(half);
   const above = [...new Set([4 * Math.max(a, b), walk + a, walk + b])].map((v) =>
     c(v, 'near-miss'),
   );
+  const wrong = bothOdd
+    ? [half, ...spreadCandidates(rng, below, above, 2)]
+    : spreadCandidates(rng, below, above, 3);
   const steps = [
     numberStep(ref(askCD ? 'askSideCD' : 'askSideDA'), askCD ? a : b),
-    qtyChoiceStep(rng, ref('askAntWalk'), walk, 'cm', spreadCandidates(rng, below, above, 3)),
+    qtyChoiceStep(rng, ref('askAntWalk'), walk, 'cm', wrong),
   ];
   const sc = figureScene({ vertices, vertexLabels: ['A', 'B', 'C', 'D'] });
   const story = ref('rectOpposite', { a, b });

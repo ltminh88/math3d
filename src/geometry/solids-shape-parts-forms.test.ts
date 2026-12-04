@@ -104,6 +104,39 @@ describe('Math Phase 11 geometry forms (M5)', () => {
     }
   });
 
+  it('rect-opposite never looks square and never gives away the only even total', () => {
+    let oddPairs = 0;
+    for (let seed = 0; seed < 3000; seed++) {
+      const item = draw('geo-shape-classify', seed, 3);
+      if (item.story.key !== 'rectOpposite') continue;
+      const [a, b] = [Number(item.story.params?.a), Number(item.story.params?.b)];
+      expect(Math.abs(a - b), `seed ${seed}`).toBeGreaterThanOrEqual(3);
+      if (a % 2 === 0 || b % 2 === 0) continue;
+      oddPairs++;
+      const step = item.steps[1];
+      if (step?.kind !== 'choice') throw new Error('needs a choice');
+      const evens = step.options.filter((o) => Number(o.label.params?.n) % 2 === 0);
+      expect(evens.length, `seed ${seed}`).toBeGreaterThan(1);
+    }
+    expect(oddPairs).toBeGreaterThan(50);
+  });
+
+  it('circle-in-square T3: the typed diameter is not always the largest option', () => {
+    let total = 0;
+    let trapIsMax = 0;
+    for (let seed = 0; seed < 3000; seed++) {
+      const item = draw('geo-radius-diameter', seed, 3);
+      if (item.story.key !== 'circleInSquareS') continue;
+      const step = item.steps[1];
+      if (step?.kind !== 'choice') throw new Error('needs a choice');
+      const values = step.options.map((o) => Number(o.label.params?.n));
+      total++;
+      if (Math.max(...values) === Number(item.story.params?.s)) trapIsMax++;
+    }
+    expect(trapIsMax / total).toBeLessThan(0.85);
+    expect(trapIsMax / total).toBeGreaterThan(0.15);
+  });
+
   it('every prompt renders fully in vi and en', () => {
     for (const lang of ['vi', 'en'] as const) {
       setLanguage(lang);
@@ -129,6 +162,7 @@ describe('Math Phase 11 geometry forms (M5)', () => {
     expect(r('rectOpposite', { a: 9, b: 5 })).toBe(
       'Tấm bìa hình chữ nhật ABCD có cạnh AB dài 9 cm, cạnh BC dài 5 cm.',
     );
+    expect(r('askAntWalk')).toMatch(/Chú kiến đã bò được bao nhiêu xăng-ti-mét\?$/);
     expect(r('circleInSquareS', { s: 12 })).toBe(
       'Hình tròn tâm O nằm trong hình vuông ABCD và chạm vào cả bốn cạnh của hình vuông. Cạnh hình vuông dài 12 cm.',
     );

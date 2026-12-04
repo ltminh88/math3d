@@ -24,7 +24,8 @@ the 3D boards have no cylinder/sphere block, no letters on a figure and no cm² 
     Wrong options are the extra segment and parts of sides — all visible on the picture.
   - `rect-opposite` (T3): card ABCD with AB, BC given; find CD or DA (opposite sides are
     equal), then an ant's walk once round the edge (AB + BC + CD + DA). The picture is the
-    rectangle to scale, so AB looks as long as the text says.
+    rectangle to scale, so AB looks as long as the text says. AB and BC differ by at least
+    3 cm, so the card never looks like a square.
 - `geo-radius-diameter`
   - `circle-in-square` (T2+): a circle that touches all four sides of square ABCD. T2: side
     → diameter, or radius → side; T3: side → diameter (number pad) → radius.
@@ -68,6 +69,10 @@ Distractor rules from the P6/P8/P9 reviews, applied from the start:
 - B51 word problems with cm² beyond add / multiply (e.g. "how much more"): the legacy T3
   `areaDiff` item already asks a − b with cm².
 - The valley and the workshop do not show the new forms (no 3D view for them).
+- The cave draws `geo-radius-diameter` through the dialog generator, so its T2/T3 chambers now
+  also get circle-in-square — as text only (the cave has no picture for it). The text fully
+  defines the problem ("chạm vào cả bốn cạnh… cạnh dài 30 cm"), like the legacy text-only cave
+  radius items.
 
 ## Pins and meters
 
@@ -82,3 +87,39 @@ Distractor rules from the P6/P8/P9 reviews, applied from the start:
   (T1 unchanged by design: no form below T2); meas-area-count 1972 / 2000 / 2000 →
   1984 / 2000 / 2000. Bars in `repeat-report.test.ts` ("Math P11"). Lesson repeat
   pins (B16, B52, B68, the table lessons) are unchanged.
+
+## Review round (review-p11-solids.md, findings 2–5 and 8–9)
+
+- cm² forms: the mistaken number now sits below or above the right one at random. read/write:
+  swapped digits (above) or one less (below). a + b: a − b (below) or a + b + 1 (above).
+  n × a: n + a (below) or n × a + a, one card too many (above). Still {right, mistaken} ×
+  {cm², cm}. Test: in each form the right number is the larger one in 35–65 % of 3000 seeds.
+- rect-opposite: |AB − BC| ≥ 3 cm (tested). When both sides are odd, the half perimeter
+  (a + b, even) is always offered, so the even total is never the only even option (tested).
+- circle-in-square T3: the radius step may also offer s + 2, so the typed diameter is no
+  longer always the largest option (tested: 15–85 % of items).
+- Wording: "{n} cm² đọc như thế nào?", "Cả {n} tấm bìa có diện tích bao nhiêu?", "Chú kiến
+  đã bò được bao nhiêu xăng-ti-mét?".
+- Cave note added above. The hint fallback (finding 1) gets its own PR.
+- Pins: `geo-radius-diameter` a1a7ebf2, `geo-shape-classify` 1483091c, `meas-area-count`
+  af37b0d8 re-pinned on purpose (dialog draw only); `geo-solid-identify` unchanged; valley,
+  workshop and every other skill unchanged.
+
+Fresh samples (generated, vi; **bold** = right, [tag] = misconception):
+
+1. cm2Write T2 — mười bảy xăng-ti-mét vuông → 17 cm [wrong-unit] | 16 cm² | 16 cm | **17 cm²**
+2. cm2Write T2 — mười bốn xăng-ti-mét vuông → 14 cm | 41 cm² [swapped-digits] | 41 cm | **14 cm²**
+3. cm2Read T2 — "15 cm² đọc như thế nào?" → Mười lăm xăng-ti-mét | **Mười lăm xăng-ti-mét
+   vuông** | Năm mươi mốt xăng-ti-mét | Năm mươi mốt xăng-ti-mét vuông [swapped-digits]
+4. cm2Read T2 — "17 cm² đọc như thế nào?" → Mười sáu xăng-ti-mét vuông | Mười sáu xăng-ti-mét |
+   **Mười bảy xăng-ti-mét vuông** | Mười bảy xăng-ti-mét [wrong-unit]
+5. cm2Sum T2 — 8 cm² + 5 cm² → 14 cm | 14 cm² | 13 cm [wrong-unit] | **13 cm²**
+6. cm2Sum T2 — 15 cm² + 6 cm² → 9 cm | 21 cm | 9 cm² [wrong-step] | **21 cm²**
+7. cm2Times T2 — "Cả 5 tấm bìa…", 9 cm² each → 54 cm | 45 cm | 54 cm² | **45 cm²**
+8. cm2Times T2 — "Cả 3 tấm bìa…", 9 cm² each → 12 cm² [add-instead-of-times] | 27 cm | 12 cm |
+   **27 cm²**
+9. rectOpposite T3 — AB 5, BC 14 → DA; walk: 33 [one-side-missed] | 56 | 24 [one-side-missed] |
+   **38**
+10. rectOpposite T3 — AB 9, BC 12 → DA; walk: 30 | 33 | **42** | 21 [half-perimeter]
+11. circleInSquareS T3 — side 36 → 36; radius: 38 | **18** | 19 | 36 [whole-not-half]
+12. circleInSquareS T3 — side 20 → 20; radius: **10** | 22 | 20 [whole-not-half] | 12
