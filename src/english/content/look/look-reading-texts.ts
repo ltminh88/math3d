@@ -68,7 +68,7 @@ export const LOOK_READING_TEXTS: readonly LookReadingText[] = [
         choices: ['two', 'three', 'ten'],
         answer: 'two',
       },
-      { prompt: 'What are big?', choices: ['hands', 'nose', 'mouth'], answer: 'hands' },
+      { prompt: 'What is big?', choices: ['hand', 'nose', 'mouth'], answer: 'hand' },
     ],
   },
   {
@@ -121,7 +121,7 @@ export const LOOK_READING_TEXTS: readonly LookReadingText[] = [
   },
   {
     unit: 10,
-    lines: ['Milk is white.', 'I like the bread.'],
+    lines: ['Milk is white.', 'I like bread and milk.'],
     questions: [
       { prompt: 'What is white?', choices: ['milk', 'apples', 'juice'], answer: 'milk' },
       { prompt: 'What do I like?', choices: ['bread', 'fish', 'eggs'], answer: 'bread' },

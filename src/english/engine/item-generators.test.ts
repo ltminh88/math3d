@@ -548,7 +548,7 @@ describe('generateItem for the three 3B kinds', () => {
       ['Who has a big bag?', 'mom', 'Does mom have a big bag?', 'Does dad have a big bag?'],
       ['What is big?', 'bag', 'Is the bag big?', 'Is the book big?'],
       ['How many hands do I have?', 'two', 'Do I have two hands?', 'Do I have three hands?'],
-      ['What are big?', 'hands', 'Are the hands big?', 'Is the nose big?'],
+      ['What is big?', 'hand', 'Is the hand big?', 'Is the nose big?'],
       [
         'Where is the table?',
         'kitchen',
@@ -573,7 +573,7 @@ describe('generateItem for the three 3B kinds', () => {
       ['What color is the dress?', 'blue', 'Is the dress blue?', 'Is the dress red?'],
       ['What do I like?', 'dress', 'Do I like the dress?', 'Do I like the shirt?'],
       ['What is white?', 'milk', 'Is the milk white?', 'Are the apples white?'],
-      ['What do I like?', 'bread', 'Do I like the bread?', 'Do I like the fish?'],
+      ['What do I like?', 'bread', 'Do I like bread?', 'Do I like fish?'],
       ['What is blue?', 'sea', 'Is the sea blue?', 'Is the sand blue?'],
       ['What do I like?', 'sea', 'Do I like the sea?', 'Do I like the sand?'],
       ['What do I play?', 'soccer', 'Do I play soccer?', 'Do I play bike?'],
@@ -621,7 +621,7 @@ describe('generateItem for the three 3B kinds', () => {
     expect(noIsValid('What is in the kitchen?', 'garden', 'table', u6.lines)).toBe(false);
     const u5 = LOOK_READING_TEXTS[4] as (typeof LOOK_READING_TEXTS)[number];
     expect(noIsValid('How many hands do I have?', 'three', 'two', u5.lines)).toBe(true);
-    expect(noIsValid('What are big?', 'nose', 'hands', u5.lines)).toBe(false);
+    expect(noIsValid('What is big?', 'nose', 'hand', u5.lines)).toBe(false);
     const u10 = LOOK_READING_TEXTS[9] as (typeof LOOK_READING_TEXTS)[number];
     expect(noIsValid('What do I like?', 'fish', 'bread', u10.lines)).toBe(false);
     expect(

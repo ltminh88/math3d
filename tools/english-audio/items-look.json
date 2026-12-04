@@ -2430,11 +2430,6 @@
     "seed": false
   },
   {
-    "text": "What are big?",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
     "text": "This is my kitchen.",
     "kind": "sentence",
     "seed": false
@@ -2525,7 +2520,7 @@
     "seed": false
   },
   {
-    "text": "I like the bread.",
+    "text": "I like bread and milk.",
     "kind": "sentence",
     "seed": false
   },
