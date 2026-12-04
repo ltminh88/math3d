@@ -39,7 +39,7 @@ export const ARITHMETIC_ENTRIES: readonly SkillEntry[] = Object.freeze([
   entry('div-3d-1d', 'arithmetic', [t1(37)]),
   entry('div-3d-1d-remainder', 'arithmetic', [t1(37)]),
   entry('div-hundreds-mental', 'arithmetic', [t1(37)]),
-  entry('div-reduce-times', 'arithmetic', [t1(27, 37)]),
+  entry('div-reduce-times', 'arithmetic', [t1(37)]),
   entry('mul-div-find-error', 'arithmetic', [t1(26), t1(37)]),
   entry('mul-4d-1d', 'arithmetic', [t2(56)]),
   entry('mul-thousands-mental', 'arithmetic', [t2(56)]),

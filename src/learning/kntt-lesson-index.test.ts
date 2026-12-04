@@ -135,13 +135,13 @@ describe('skillsOfLesson', () => {
     }
   });
 
-  it('Math P9: gấp in B24 (B29 through its mix), giảm in B27 + B37, choose-sign in B42/B78', () => {
-    for (const n of [24, 29])
+  it('Math P9: gấp/giảm in B24 + B27 (B29 through its mix), choose-sign in B42/B78', () => {
+    for (const n of [24, 27, 29])
       expect(skillsOfLesson(n), `B${n}`).toContain('sk:times-more-vs-times');
     for (const n of [23, 25, 38])
       expect(skillsOfLesson(n), `B${n}`).not.toContain('sk:times-more-vs-times');
-    for (const n of [27, 29, 37, 40, 41])
-      expect(skillsOfLesson(n), `B${n}`).toContain('sk:div-reduce-times');
+    expect(skillsOfLesson(27)).not.toContain('sk:div-reduce-times');
+    expect(skillsOfLesson(37)).toContain('sk:div-reduce-times');
     for (const n of [42, 78]) expect(skillsOfLesson(n), `B${n}`).toContain('sk:expr-choose-sign');
     for (const n of [38, 40, 77])
       expect(skillsOfLesson(n), `B${n}`).not.toContain('sk:expr-choose-sign');

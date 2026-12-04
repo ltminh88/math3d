@@ -85,6 +85,26 @@ describe('expr-order: compare-expr form', () => {
       expect(traps).toBeGreaterThan(compares / 4);
       expect(prints.size).toBeGreaterThanOrEqual(compares * 0.8);
     });
+
+  it('"the side with brackets is bigger" is no shortcut: it holds in 35–65% of bracket pairs', () => {
+    for (const tier of [2, 3] as SkillTier[]) {
+      let pairs = 0;
+      let bracketBigger = 0;
+      for (let seed = 0; seed < SEEDS; seed++) {
+        const item = draw('expr-order', seed, tier);
+        if (item.story.key !== 'compareExpr') continue;
+        const sides = [String(item.story.params?.left), String(item.story.params?.right)];
+        const withBrackets = sides.find((s) => s.includes('('));
+        const plain = sides.find((s) => !s.includes('('));
+        if (withBrackets === undefined || plain === undefined) continue;
+        pairs++;
+        if (evalExpr(withBrackets) > evalExpr(plain)) bracketBigger++;
+      }
+      expect(pairs, `t${tier}`).toBeGreaterThan(SEEDS / 8);
+      expect(bracketBigger / pairs, `t${tier}`).toBeGreaterThanOrEqual(0.35);
+      expect(bracketBigger / pairs, `t${tier}`).toBeLessThanOrEqual(0.65);
+    }
+  });
 });
 
 describe('expr-brackets: convenient form', () => {

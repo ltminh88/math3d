@@ -52,8 +52,27 @@ function orderSide(rng: Rng): Side {
   return { text: `${bc} : ${b} + ${d}`, value: c + d, ltr: c + d };
 }
 
-/** The same three numbers with and without brackets: x + y × z vs (x + y) × z, or x × y + z vs x × (y + z). */
+/** m × s − u vs m × (s − u): here the brackets make the value smaller, by u × (m − 1). */
+function smallerBracketPair(rng: Rng): [Side, Side] {
+  for (let t = 0; t < 500; t++) {
+    const [m, s, u] = [randInt(rng, 2, 9), randInt(rng, 3, 30), randInt(rng, 1, 9)];
+    if (m * s > MAX_NUMBER || u >= s) continue;
+    const plain = { text: `${m} × ${s} − ${u}`, value: m * s - u, ltr: m * s - u };
+    return [plain, { text: `${m} × (${s} − ${u})`, value: m * (s - u), ltr: m * s - u }];
+  }
+  return [
+    { text: '4 × 9 − 3', value: 33, ltr: 33 },
+    { text: '4 × (9 − 3)', value: 24, ltr: 33 },
+  ];
+}
+
+/**
+ * The same three numbers with and without brackets. Half the pairs are x + y × z vs
+ * (x + y) × z or x × y + z vs x × (y + z) (brackets bigger), half m × s − u vs
+ * m × (s − u) (brackets smaller), so "the side with brackets wins" is no shortcut.
+ */
 function bracketPair(rng: Rng): [Side, Side] {
+  if (rng() < 0.5) return smallerBracketPair(rng);
   for (let t = 0; t < 500; t++) {
     const [x, y, z] = [randInt(rng, 2, 30), randInt(rng, 2, 9), randInt(rng, 2, 9)];
     if (rng() < 0.5) {

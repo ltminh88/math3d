@@ -35,9 +35,11 @@ const ASK: Readonly<Record<ContrastOp, string>> = {
 export function pickContrastPair(rng: Rng, factors: readonly number[]): [number, number] {
   for (let t = 0; t < 500; t++) {
     const n = pick(rng, factors);
-    const a = n * randInt(rng, 2, 12);
+    const maxK = Math.floor(MAX_NUMBER / (n * n));
+    if (maxK < 2) continue;
+    const a = n * randInt(rng, 2, maxK);
     const values = Object.values(contrastValues(a, n));
-    if (a * n > MAX_NUMBER || a - n < 1) continue;
+    if (a - n < 1) continue;
     if (new Set(values).size === 4) return [a, n];
   }
   return [12, 3];

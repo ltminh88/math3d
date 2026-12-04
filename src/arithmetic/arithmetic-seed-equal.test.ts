@@ -3,8 +3,7 @@
 // before. Each skill's items for tiers 1–3 and seeds 0–99 are hashed; the pins were
 // measured on the phase-6 branch before Phase 8. A later phase that adds a form to
 // a skill changes its pin in the same commit, on purpose.
-// Re-pinned in Math plan Phase 9: div-reduce-times (giảm one step, bớt–giảm) and the six
-// 3–5-digit mul/div skills (missing-digit form; the form draw shifts T1 too).
+// Re-pinned in Math plan Phase 9: the six 3–5-digit mul/div skills (missing-digit form; the form draw shifts T1 too).
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
@@ -46,7 +45,7 @@ const PINS: Readonly<Record<string, string>> = {
   'div-3d-1d': 'd6cad52c',
   'div-3d-1d-remainder': '1757c666',
   'div-hundreds-mental': '85acdd60',
-  'div-reduce-times': 'f8befc17',
+  'div-reduce-times': 'ae6ec4fd',
   'mul-div-find-error': '077c8a03',
   'mul-4d-1d': '87f4a372',
   'mul-thousands-mental': '5736ae37',

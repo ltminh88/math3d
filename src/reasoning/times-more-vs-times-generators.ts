@@ -1,52 +1,33 @@
-// times-more-vs-times (Math plan Phase 9, B24; B29 through its mix): "gấp n lần" in
-// one step (T1+, a bare number or two children), the thêm–gấp contrast (T2+) and a
-// two-step chain gấp/giảm then thêm/bớt (T3). Every number stays within 0..100.
+// times-more-vs-times (Math plan Phase 9, B24 and B27; B29 through its mix): "gấp n
+// lần" and "giảm đi n lần" in one step (T1+, a bare number or two children), the
+// thêm–gấp and bớt–giảm contrasts (T2+) and a two-step chain gấp/giảm then thêm/bớt
+// (T3). Every number stays within 0..100.
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
-import { numberStep, pickNames, pickNoun, reasoningItem, ref } from './reasoning-distractors';
+import { numberStep, reasoningItem, ref } from './reasoning-distractors';
 import { MAX_NUMBER, TIER_RANGES } from './reasoning-ranges';
 import type { ReasoningGenerator, ReasoningItem } from './reasoning-types';
-import { contrastSteps, pickContrastPair } from './times-reduce-contrast';
+import { type ContrastOp, contrastSteps, pickContrastPair } from './times-reduce-contrast';
+import { gapOneStep, giamOneStep } from './times-reduce-one-step';
 
 const ID = 'times-more-vs-times';
 
-type TimesForm = 'gap-one-step' | 'them-vs-gap' | 'chain';
+type TimesForm = 'gap-one-step' | 'giam-one-step' | 'them-vs-gap' | 'bot-vs-giam' | 'chain';
 
 export const TIMES_FORMS: readonly FormOption<TimesForm>[] = [
   { form: 'gap-one-step', minTier: 1 },
+  { form: 'giam-one-step', minTier: 1 },
   { form: 'them-vs-gap', minTier: 2 },
+  { form: 'bot-vs-giam', minTier: 2 },
   { form: 'chain', minTier: 3 },
 ];
 
-const MAX_BASE: Readonly<Record<SkillTier, number>> = { 1: 10, 2: 20, 3: 25 };
-
-function gapOneStep(rng: Rng, tier: SkillTier): ReasoningItem {
-  let [a, n] = [4, 3];
-  for (let t = 0; t < 500; t++) {
-    n = pick(rng, TIER_RANGES[tier].factors);
-    a = randInt(rng, 2, MAX_BASE[tier]);
-    if (a * n <= MAX_NUMBER) break;
-  }
-  if (rng() < 0.5)
-    return reasoningItem(ID, tier, ref('gapBare', { a, n }), [
-      numberStep(ref('askGetWhat'), a * n),
-    ]);
-  const [who1, who2] = pickNames(rng);
-  const item = pickNoun(rng);
-  return reasoningItem(ID, tier, ref('gapStory', { who1, who2, a, n, item }), [
-    numberStep(ref('askWhoHas', { who: who2, item }), a * n),
-  ]);
-}
-
-function themVsGap(rng: Rng, tier: SkillTier): ReasoningItem {
-  const [a, n] = pickContrastPair(rng, TIER_RANGES[tier].factors);
-  return reasoningItem(
-    ID,
-    tier,
-    ref('contrastStart', { a, n }),
-    contrastSteps(rng, ['them', 'gap'], a, n),
-  );
+function contrast(pair: readonly [ContrastOp, ContrastOp]): ReasoningGenerator {
+  return (rng, tier) => {
+    const [a, n] = pickContrastPair(rng, TIER_RANGES[tier].factors);
+    return reasoningItem(ID, tier, ref('contrastStart', { a, n }), contrastSteps(rng, pair, a, n));
+  };
 }
 
 /** a → gấp/giảm n lần → ? → thêm/bớt d → ?, every box a whole number in 1..100. */
@@ -80,7 +61,9 @@ function chain(rng: Rng, tier: SkillTier): ReasoningItem {
 
 const FORM_GENERATORS: Readonly<Record<TimesForm, ReasoningGenerator>> = {
   'gap-one-step': gapOneStep,
-  'them-vs-gap': themVsGap,
+  'giam-one-step': giamOneStep,
+  'them-vs-gap': contrast(['them', 'gap']),
+  'bot-vs-giam': contrast(['bot', 'giam']),
   chain,
 };
 

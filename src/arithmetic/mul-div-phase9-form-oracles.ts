@@ -1,6 +1,6 @@
 // Test-only oracles (imported by the mul/div *.test.ts sweeps) for the Math plan Phase 9
-// forms of existing skills: the missing digit in × and :, giảm in one step and the
-// bớt–giảm contrast. Each answer is recomputed from the numbers on screen.
+// forms of existing skills: the missing digit in × and :. Each answer is recomputed from
+// the numbers on screen.
 import { expect } from 'vitest';
 import type { PracticeItem } from '../practice/practice-scene';
 
@@ -22,25 +22,7 @@ function checkMissingDigits(i: PracticeItem): void {
   expect(m[2] === '×' ? left * b : right * b).toBe(m[2] === '×' ? right : left);
 }
 
-function checkContrast(i: PracticeItem): void {
-  const [a, n] = [p(i, 'a'), p(i, 'n')];
-  const want: Record<string, number> = {
-    askThemN: a + n,
-    askGapN: a * n,
-    askBotN: a - n,
-    askGiamN: a / n,
-  };
-  for (const step of i.steps) {
-    if (step.kind !== 'choice') throw new Error('contrast steps are choices');
-    const correct = step.options.filter((o) => o.correct).map((o) => o.label.params?.n);
-    expect(correct).toEqual([want[step.prompt.key]]);
-  }
-}
-
 export const PHASE9_FORM_ORACLES: Readonly<Record<string, (i: PracticeItem) => void>> = {
   missingDigitEq: checkMissingDigits,
   missingDigitsEq: checkMissingDigits,
-  giamBare: (i) => expect(numbers(i)).toEqual([p(i, 'a') / p(i, 'n')]),
-  giamStory: (i) => expect(numbers(i)).toEqual([p(i, 'a') / p(i, 'n')]),
-  contrastStart: checkContrast,
 };

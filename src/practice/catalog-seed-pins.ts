@@ -1,7 +1,8 @@
 // Seed digests of every catalog skill outside the arithmetic family (English excluded:
 // itemForSkill has no English branch). Measured on the Phase 8 branch before Math plan
 // Phase 9; a phase that adds a form to one of these skills re-pins it on purpose.
-// Re-pinned in Phase 9: expr-order (compare-expr) and expr-brackets (convenient).
+// Re-pinned in Phase 9: expr-order (compare-expr; review round: brackets-smaller pairs)
+// and expr-brackets (convenient).
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-times-then-add': '72021f12',
   'wp-divide-then-add': '2696f460',
@@ -15,7 +16,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'pattern-add': '2e5806b5',
   'pattern-sub': '8bc8a44b',
   'pattern-skip-count': '847dc047',
-  'expr-order': '8a5fcfa0',
+  'expr-order': '454bcf34',
   'expr-brackets': 'e775a767',
   'expr-from-story': '2481ed2c',
   'choose-all-correct': '94cc9fd5',

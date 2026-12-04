@@ -44,10 +44,7 @@ function itemsWithStory(id: string, tier: SkillTier, keys: readonly string[], ma
 describe('Phase 9 explainers', () => {
   it('a swapped operation in the contrast forms names the operation picked', () => {
     const seen = new Set<string>();
-    const items = [
-      ...itemsWithStory('times-more-vs-times', 2, ['contrastStart']),
-      ...itemsWithStory('div-reduce-times', 2, ['contrastStart']),
-    ];
+    const items = itemsWithStory('times-more-vs-times', 2, ['contrastStart'], 600);
     expect(items.length).toBeGreaterThan(100);
     for (const item of items)
       item.steps.forEach((step, i) => {
@@ -72,7 +69,7 @@ describe('Phase 9 explainers', () => {
       expect(explain(item, 0, a + n)).toEqual({ key: 'themNotGap', params: { a, n } });
       expect(explain(item, 0, a * n + 1)).toBeNull();
     }
-    for (const item of itemsWithStory('div-reduce-times', 1, ['giamBare', 'giamStory'], 50)) {
+    for (const item of itemsWithStory('times-more-vs-times', 1, ['giamBare', 'giamStory'], 50)) {
       const [a, n] = [Number(item.story.params?.a), Number(item.story.params?.n)];
       if (a - n === a / n) continue;
       expect(explain(item, 0, a - n)).toEqual({ key: 'botNotGiam', params: { a, n } });

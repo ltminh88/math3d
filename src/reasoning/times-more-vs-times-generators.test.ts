@@ -1,5 +1,5 @@
-// times-more-vs-times (Math plan Phase 9, B24; B29 through its mix): gap-one-step (T1+),
-// them-vs-gap (T2+), chain (T3). Every answer is recomputed from the visible numbers.
+// times-more-vs-times (Math plan Phase 9, B24 + B27; B29 through its mix): gap-one-step and
+// giam-one-step (T1+), them-vs-gap and bot-vs-giam (T2+), chain (T3). Every answer is recomputed from the visible numbers.
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
@@ -18,6 +18,8 @@ const FACTORS: Record<SkillTier, readonly number[]> = {
 const FORM_OF: Record<string, string> = {
   gapBare: 'gap',
   gapStory: 'gap',
+  giamBare: 'giam',
+  giamStory: 'giam',
   contrastStart: 'contrast',
   chainGapThem: 'chain',
   chainGapBot: 'chain',
@@ -51,6 +53,19 @@ function checkGap(item: ReasoningItem, tier: SkillTier, where: string): void {
   }
 }
 
+const ASKED: Record<string, string> = {
+  askThemN: 'them',
+  askGapN: 'gap',
+  askBotN: 'bot',
+  askGiamN: 'giam',
+};
+const TAGS: Record<string, Record<string, string>> = {
+  them: { gap: 'gap-not-them', bot: 'wrong-inverse', giam: 'wrong-step' },
+  gap: { them: 'them-not-gap', giam: 'wrong-inverse', bot: 'wrong-step' },
+  bot: { giam: 'giam-not-bot', them: 'wrong-inverse', gap: 'wrong-step' },
+  giam: { bot: 'bot-not-giam', gap: 'wrong-inverse', them: 'wrong-step' },
+};
+
 function checkContrast(item: ReasoningItem, tier: SkillTier, where: string): void {
   const [a, n] = [p(item, 'a'), p(item, 'n')];
   expect(FACTORS[tier], where).toContain(n);
@@ -59,27 +74,21 @@ function checkContrast(item: ReasoningItem, tier: SkillTier, where: string): voi
   expect(new Set(Object.values(values)).size, `${where} four distinct values`).toBe(4);
   expect(values.bot, where).toBeGreaterThanOrEqual(1);
   const keys = item.steps.map((s) => s.prompt.key).sort();
-  expect(keys, where).toEqual(['askGapN', 'askThemN']);
+  const gapPair = keys.includes('askGapN');
+  expect(keys, where).toEqual(gapPair ? ['askGapN', 'askThemN'] : ['askBotN', 'askGiamN']);
   for (const step of item.steps.map(choiceOf)) {
     expect(step.options, where).toHaveLength(4);
     const shown = step.options.map((o) => Number(o.label.params?.n)).sort((x, y) => x - y);
     expect(shown, where).toEqual(Object.values(values).sort((x, y) => x - y));
-    const asked = step.prompt.key === 'askThemN' ? 'them' : 'gap';
+    const asked = ASKED[step.prompt.key] as keyof typeof values;
     const correct = step.options.filter((o) => o.correct);
     expect(
       correct.map((o) => o.label.params?.n),
       where,
     ).toEqual([values[asked]]);
     const tagOf = (v: number) => step.options.find((o) => o.label.params?.n === v)?.misconception;
-    if (asked === 'them') {
-      expect(tagOf(values.gap), where).toBe('gap-not-them');
-      expect(tagOf(values.bot), where).toBe('wrong-inverse');
-      expect(tagOf(values.giam), where).toBe('wrong-step');
-    } else {
-      expect(tagOf(values.them), where).toBe('them-not-gap');
-      expect(tagOf(values.giam), where).toBe('wrong-inverse');
-      expect(tagOf(values.bot), where).toBe('wrong-step');
-    }
+    for (const [op, tag] of Object.entries(TAGS[asked] ?? {}))
+      expect(tagOf(values[op as keyof typeof values]), `${where} ${asked}/${op}`).toBe(tag);
   }
 }
 
@@ -122,7 +131,11 @@ describe('times-more-vs-times', () => {
         if (form === 'chain') checkChain(item, where);
       }
       const want =
-        tier === 1 ? ['gap'] : tier === 2 ? ['contrast', 'gap'] : ['chain', 'contrast', 'gap'];
+        tier === 1
+          ? ['gap', 'giam']
+          : tier === 2
+            ? ['contrast', 'gap', 'giam']
+            : ['chain', 'contrast', 'gap', 'giam'];
       expect([...forms].sort()).toEqual(want);
     });
 

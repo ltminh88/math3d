@@ -18,20 +18,25 @@
 
 ## Key Insights
 - Gấp 1 step has no skill (only 2-step `wp-times-then-*`); `div-reduce-times` (giảm) sits at B37
-  only. → one new id `times-more-vs-times` (B24, B29) and relink `div-reduce-times` to add B27,
-  plus a contrast form there.
+  only. → one new id `times-more-vs-times` (B24, B27; B29 through its mix) that carries gấp and
+  giảm with both contrasts. `div-reduce-times` stays B37 only (its legacy item is 3-digit
+  division, which B27 must not draw; review round).
 - Choose-sign has no skill → new id `expr-choose-sign` (B42, B78), expression family.
 - Compare expressions and convenient computation match `expr-order` / `expr-brackets` → forms (M5).
 - Missing digit in ×/÷ matches `mul-3d-1d` … `div-5d-1d` → forms, like phase 3 did for +/−.
 
 ## Requirements
 - Functional
-  - `times-more-vs-times`: `gap-one-step` (T1: a gấp n lần → ?), `them-vs-gap` (T2: same a, n →
-    pick which is "thêm n", which "gấp n"), `chain` (T3: a → gấp 3 → bớt 4 → ?; arrows as text).
-  - `div-reduce-times`: add `t1(27)`; forms `giam-one-step` (T1), `bot-vs-giam` (T2).
-  - `expr-choose-sign`: `a ☐ b = c`, choose + − × : (T1 two signs plausible, T2 four), T3 two
+  - `times-more-vs-times`: `gap-one-step` and `giam-one-step` (T1: a gấp n lần / giảm đi n lần
+    → ?), `them-vs-gap` and `bot-vs-giam` (T2: same a, n → pick which is "thêm n", which "gấp n"),
+    `chain` (T3: a → gấp 3 → bớt 4 → ?; arrows as text). Stories about one child's things keep
+    the start count and the answer ≤ 40; the bare forms keep ≤ 100.
+  - `div-reduce-times`: unchanged (B37 only, legacy item, old seed pin).
+  - `expr-choose-sign`: `a ☐ b = c`, choose + − × : (all four signs shown at every tier; T1 uses
+    small numbers, b 2–5), T3 two
     blanks `a ☐ b ☐ c = d` with a unique solution (checked by brute force).
-  - `expr-order`: form `compare-expr` (T2+): `a + b × c ☐ (a + b) × c`.
+  - `expr-order`: form `compare-expr` (T2+): `a + b × c ☐ (a + b) × c`, and pairs where the
+    brackets make it smaller (`m × s − u ☐ m × (s − u)`), so the bracket side is not always bigger.
   - `expr-brackets`: form `convenient` (T2+): `a + b + c` where b + c is round; `2 × n × 5`.
   - Large mul/div skills: form `missing-digit` (T2+) — hidden digit in factor, product, dividend or
     quotient; answer unique (brute-force check).
@@ -45,8 +50,7 @@
 ## Related code files
 - Create: `src/reasoning/times-more-vs-times-generators.ts`, `expr-choose-sign-generators.ts`,
   `expr-compare-convenient-generators.ts`, `src/arithmetic/mul-div-missing-digit-generators.ts` (+ tests)
-- Modify: `src/learning/skill-catalog.ts` (append 2 entries), `src/arithmetic/arithmetic-skill-entries.ts`
-  (`div-reduce-times` adds `t1(27)` — a lesson link, not an id change), `reasoning-item-for-skill.ts`,
+- Modify: `src/learning/skill-catalog.ts` (append 2 entries), `reasoning-item-for-skill.ts`,
   `expression-generators.ts`, `reasoning-strings.ts` (188 → new keys in `reasoning-format-strings.ts`),
   `mul-div-large-generators.ts` (form hook only), `tools/practice/repeat-report.test.ts`,
   `src/learning/kntt-lesson-index.test.ts`
@@ -54,7 +58,7 @@
 
 ## Implementation Steps
 1. Branch from phase 8: `muse-min/math3-p09-expressions`.
-2. times-more-vs-times + div-reduce-times forms; tests (thêm ≠ gấp values, no negatives on bớt/giảm).
+2. times-more-vs-times gấp + giảm forms; tests (thêm ≠ gấp values, no negatives on bớt/giảm).
 3. expr-choose-sign with uniqueness brute force; tests.
 4. compare-expr + convenient forms; tests.
 5. mul/div missing-digit forms; uniqueness tests over 1 000 seeds.

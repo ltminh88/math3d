@@ -1,7 +1,7 @@
 // Math plan Phase 9 strings: gấp / giảm one step, the thêm–gấp and bớt–giảm contrast,
 // the gấp/giảm chain, choose the sign, compare two expressions, convenient computation
 // and the missing digit in × and :. Spread into the reasoning table; the arithmetic
-// renderer falls back to it for the div-reduce-times and missing-digit forms.
+// renderer falls back to it for the missing-digit forms.
 export const reasoningFormatStrings = {
   vi: {
     gapBare: 'Gấp {a} lên {n} lần.',
@@ -40,7 +40,7 @@ export const reasoningFormatStrings = {
     gapBare: 'Make {a} {n} times as big.',
     gapStory: '{who1} has {a} {item}. {who2} has {n} times as many {item} as {who1}.',
     giamBare: 'Make {a} {n} times smaller.',
-    giamStory: '{who1} has {a} {item}. {who2} has {n} times fewer {item} than {who1}.',
+    giamStory: '{who1} has {a} {item}. {who2} has {who1}’s number of {item} divided by {n}.',
     askGetWhat: 'What do you get?',
     askWhoHas: 'How many {item} does {who} have?',
     contrastStart: 'Start from the number {a}.',

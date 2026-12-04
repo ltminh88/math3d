@@ -157,8 +157,7 @@ export function explainWrongAnswer(input: WrongAnswerInput): WrongAnswerExplanat
     if (explain) return explain;
   }
   if (input.skillId.startsWith('unknown-')) return explainUnknown(ctx);
-  if (input.skillId === 'times-more-vs-times' || input.skillId === 'div-reduce-times')
-    return explainTimesReduceNumber(ctx);
+  if (input.skillId === 'times-more-vs-times') return explainTimesReduceNumber(ctx);
   if (input.skillId === 'wp-times-then-sub' || input.skillId === 'wp-divide-then-sub')
     return explainTwoStep(ctx);
   if (input.skillId === 'geo-midpoint-length') return explainMidpoint(ctx);

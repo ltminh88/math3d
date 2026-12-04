@@ -87,9 +87,9 @@ const LEGACY_CATALOG: readonly SkillEntry[] = Object.freeze([
   entry('meas-area-equal', 'measurement', [t2(51)]),
 ]);
 
-// Math plan Phase 9: one-step gấp (B24; B29 through its mix) and choose the sign (B42, B78).
+// Math plan Phase 9: one-step gấp / giảm (B24, B27; B29 through its mix) and choose the sign (B42, B78).
 const MATH_P9_ENTRIES: readonly SkillEntry[] = Object.freeze([
-  entry('times-more-vs-times', 'word-problem', [t1(24)]),
+  entry('times-more-vs-times', 'word-problem', [t1(24, 27)]),
   entry('expr-choose-sign', 'expression', [t1(42), t2(78)]),
 ]);
 

@@ -333,7 +333,7 @@ describe('planLessonRun', () => {
   it('B24 and B27 plan their three skills twice each (Math plan Phase 9)', () => {
     const three: Readonly<Record<number, readonly FactKey[]>> = {
       24: ['sk:wp-times-then-add', 'sk:wp-times-then-sub', 'sk:times-more-vs-times'],
-      27: ['sk:wp-divide-then-add', 'sk:wp-divide-then-sub', 'sk:div-reduce-times'],
+      27: ['sk:wp-divide-then-add', 'sk:wp-divide-then-sub', 'sk:times-more-vs-times'],
     };
     for (const [n, keys] of Object.entries(three)) {
       const run = planLessonRun(Number(n), {}, mulberry32(9));

@@ -360,16 +360,15 @@ describe('repeat meter guard', () => {
         ).toBeGreaterThanOrEqual(want[tier - 1] as number);
   }, 60_000);
   it('Toán P9: gấp/giảm, choose-sign and the missing-digit forms clear their bars', () => {
-    // Measured 2026-12-04 (2000 draws). New: times-more-vs-times 954 / 659 / 1142 (T2 half
-    // contrast items, whose (a, n) pairs are curriculum-bound: four distinct results ≤ 100),
-    // expr-choose-sign 166 / 1031 / 1756 (T1: b 2–5, a ≤ 20). Forms added, before -> after:
-    // div-reduce-times 48 / 1336 / 801 -> 567 / 1097 / 970 (T2 dips: half the draws are the
-    // ≤ 100 B27 forms), mul-3d-1d 178 / 447 / 528 -> 178 / 1001 / 1083, div-3d-1d
+    // Measured 2026-12-04 (2000 draws). New: times-more-vs-times 926 / 842 / 1104 (gấp and
+    // giảm; T2+ half contrast items, whose (a, n) pairs are curriculum-bound: four distinct
+    // results ≤ 100), expr-choose-sign 166 / 1031 / 1756 (T1: b 2–5, a ≤ 20). Forms added,
+    // before -> after: mul-3d-1d 178 / 447 / 528 -> 178 / 1001 / 1083, div-3d-1d
     // 425 / 593 / 224 -> 423 / 1144 / 749. The bars sit above the old pools where they grew.
+    // div-reduce-times stays the B37-only skill it was before Phase 9 (48 / 1336 / 801).
     const bars: Record<string, readonly [number, number, number]> = {
-      'times-more-vs-times': [900, 600, 1050],
+      'times-more-vs-times': [900, 800, 1050],
       'expr-choose-sign': [150, 950, 1650],
-      'div-reduce-times': [500, 1000, 900],
       'mul-3d-1d': [170, 900, 1000],
       'div-3d-1d': [400, 1050, 680],
     };
