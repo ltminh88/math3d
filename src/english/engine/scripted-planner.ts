@@ -15,7 +15,7 @@ export function createScriptedPlanner(script: readonly EnglishScriptSlot[]): Ite
         skillId: slot.skillId,
         kind: slot.kind,
         source: 'own',
-        ...(slot.optionPictures ? { optionPictures: true } : {}),
+        ...(slot.pictureFill ? { pictureFill: true } : {}),
       };
     },
   };

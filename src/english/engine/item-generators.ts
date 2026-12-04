@@ -28,9 +28,9 @@ import { trueFalseItem } from './items/true-false-item';
 
 export { CONFUSABLE_LETTER, poolFor };
 
-/** A workbook script's variant of a kind (a fill with a picture beside each option). */
+/** A workbook script's variant of a kind (a fill that shows the answer's picture). */
 export interface ItemVariant {
-  readonly optionPictures?: boolean;
+  readonly pictureFill?: boolean;
 }
 
 /** Build one item of `kind` for `skillId` at `tier` from the unit's own words. */
@@ -57,7 +57,7 @@ export function generateItem(
       if (skillId === 'en-lwb-spell') return spellLettersItem(skillId, unit, rng);
       return orderWordsItem(skillId, unit, rng);
     case 'fill-pattern':
-      if (variant.optionPictures) return pictureFillItem(skillId, tier, rng);
+      if (variant.pictureFill) return pictureFillItem(skillId, rng);
       return fillPatternItem(skillId, tier, unit, rng);
     case 'trace-letter':
       return traceLetterItem(skillId, tier, unit, rng);

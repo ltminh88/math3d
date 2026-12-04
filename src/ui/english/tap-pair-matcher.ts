@@ -178,15 +178,15 @@ export function mountTapPairMatcher(
       for (const pair of item.pairs) lockPair(pair.word);
     },
     helpOnce() {
-      if (done) return;
+      const open = done ? undefined : item.pairs.find((p) => !wordButtons.get(p.word)?.disabled);
+      if (!open) return false;
       clearSelection();
-      const open = item.pairs.find((p) => !wordButtons.get(p.word)?.disabled);
-      if (!open) return;
       lockPair(open.word);
       if (matched === item.pairs.length) {
         done = true;
         hooks.onSolved();
       }
+      return true;
     },
     showGloss() {
       renderGloss(gloss, options, doc);

@@ -8,8 +8,8 @@ import {
   isRecord,
   isStringArray,
   matchPairsVariantOk,
-  optionPicturesOk,
   orderWordsVariantOk,
+  pictureFillOk,
 } from './english-pack-shape-checks';
 import type { EnglishBookId, EnglishItem, EnglishPack } from './english-types';
 
@@ -81,7 +81,7 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
       if (!isStringArray(v.options) || v.options.length < 2 || v.options.length > 4) return false;
       if (!v.options.every(isNonEmptyString)) return false;
       if (v.question !== undefined && typeof v.question !== 'string') return false;
-      return v.options.includes(v.sentence[v.blankIndex] as string) && optionPicturesOk(v);
+      return v.options.includes(v.sentence[v.blankIndex] as string) && pictureFillOk(v);
     }
     case 'letter-pick':
       return (

@@ -108,12 +108,12 @@ export function mountInitialSoundGrid(
       check.disabled = true;
     },
     helpOnce() {
-      if (done) return;
+      if (done) return false;
       const wrong = buttons.filter((b, i) => {
         const choice = item.choices[i];
         return choice !== undefined && !answerWords.has(choice.word) && !b.disabled;
       });
-      if (wrong.length === 0) return;
+      if (wrong.length === 0) return false;
       const pick = wrong[Math.floor(Math.random() * wrong.length)] as HTMLButtonElement;
       pick.disabled = true;
       pick.classList.add('eliminated');
@@ -121,6 +121,7 @@ export function mountInitialSoundGrid(
       const choice = item.choices[index];
       if (choice) selected.delete(choice.word);
       refreshCheck();
+      return true;
     },
     showGloss() {
       renderGloss(gloss, options, doc);

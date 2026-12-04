@@ -1,6 +1,7 @@
 // Fill choice (Phase 1B): a sentence with one blank, tap the word that fits.
 // Same tap flow as the picture grid: wrong taps stay enabled, the right tap
-// locks the widget.
+// locks the widget. The workbook's picture fill shows the answer's picture
+// above the sentence; its options stay words, with larger targets.
 import { expectedOf } from '../../english/engine/answer-check';
 import type { FillPatternItem } from '../../english/english-types';
 import { pictureEl } from './english-picture';
@@ -15,22 +16,6 @@ import {
   renderGloss,
   widgetRoot,
 } from './english-widget-layout';
-
-/** The workbook's picture fill: the option's picture sits beside its word. */
-function addOptionPicture(
-  button: HTMLButtonElement,
-  picture: string,
-  word: string,
-  doc: Document,
-): void {
-  const art = doc.createElement('span');
-  art.className = 'english-fill-option__picture';
-  art.setAttribute('aria-hidden', 'true');
-  art.appendChild(pictureEl(picture, doc));
-  button.textContent = '';
-  button.append(art, englishWordEl(word, doc));
-  button.classList.add('english-fill-option');
-}
 
 export function mountFillChoice(
   item: FillPatternItem,
@@ -87,8 +72,7 @@ export function mountFillChoice(
       doc,
       true,
     );
-    const picture = item.optionPictures?.[index];
-    if (picture) addOptionPicture(button, picture, option, doc);
+    if (item.picture) button.classList.add('english-fill-option');
     grid.appendChild(button);
     return button;
   });
@@ -102,12 +86,13 @@ export function mountFillChoice(
       }
     },
     helpOnce() {
-      if (done) return;
+      if (done) return false;
       const wrong = buttons.filter((b, i) => i !== answerIndex && !b.disabled);
-      if (wrong.length === 0) return;
+      if (wrong.length === 0) return false;
       const pick = wrong[Math.floor(Math.random() * wrong.length)] as HTMLButtonElement;
       pick.disabled = true;
       pick.classList.add('eliminated');
+      return true;
     },
     showGloss() {
       renderGloss(gloss, options, doc);

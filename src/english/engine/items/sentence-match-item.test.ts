@@ -34,17 +34,17 @@ describe('sentence-match generator', () => {
     expect(boards.size).toBeGreaterThan(20);
   });
 
-  it('pairs each written sentence with its own picture, 2 or 3 pairs, both forms used', () => {
-    const sizes = new Set<number>();
-    for (let seed = 0; seed < 80; seed++) {
-      const item = matchAt(18, seed);
-      expect(item.skillId).toBe(SKILL);
-      sizes.add(item.pairs.length);
-      for (const pair of item.pairs) {
-        expect(pair.picture).toBe(lookWordByName(entryOf(pair.word).word)?.picture);
+  it('pairs each written sentence with its own picture, always 3 pairs', () => {
+    for (let stage = 2; stage <= 21; stage++) {
+      for (let seed = 0; seed < 40; seed++) {
+        const item = matchAt(stage, seed);
+        expect(item.skillId).toBe(SKILL);
+        expect(item.pairs, `stage ${stage} seed ${seed}`).toHaveLength(3);
+        for (const pair of item.pairs) {
+          expect(pair.picture).toBe(lookWordByName(entryOf(pair.word).word)?.picture);
+        }
       }
     }
-    expect([...sizes].sort()).toEqual([2, 3]);
   });
 
   it('never shows two look-alike or equal pictures on one board', () => {

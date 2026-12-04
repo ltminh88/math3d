@@ -45,7 +45,7 @@ describe('spelling miss rules', () => {
     expect(autoHelpAfterMisses(fill)).toBeNull();
   });
 
-  const coins = (item: OrderWordsItem, misses: number, placed: number): number => {
+  const coins = (item: EnglishItem, misses: number, placed: number): number => {
     const traits = kindTraits(item.kind);
     const usedHint = placed > 0;
     const tier = traceTier({
@@ -78,6 +78,25 @@ describe('spelling miss rules', () => {
     expect(coins(sentence, 1, 2)).toBe(2);
     expect(coins(sentence, 2, 0)).toBe(0);
   });
+
+  it('sentence match: each pair the hint locks counts as a miss', () => {
+    const board: EnglishItem = {
+      kind: 'match-pairs',
+      skillId: 'en-lwb-sentence-match',
+      source: 'own',
+      pairs: [
+        { word: 'I kick the ball.', picture: '⚽' },
+        { word: 'I play the drum.', picture: '🥁' },
+        { word: 'My kite is in the sky.', picture: '🪁' },
+      ],
+    };
+    expect(coins(board, 0, 0)).toBe(5);
+    expect(coins(board, 0, 1)).toBe(2);
+    expect(coins(board, 0, 2)).toBe(0);
+    expect(coins(board, 1, 0)).toBe(2);
+    const words: EnglishItem = { ...board, skillId: 'en-look-u2-words' };
+    expect(placedTilesForTier(words, 2)).toBe(0);
+  });
 });
 
 describe('sentence-match widget text', () => {
@@ -87,17 +106,17 @@ describe('sentence-match widget text', () => {
     source: 'own',
     pairs: [
       { word: 'I kick the ball.', picture: '⚽' },
-      { word: 'I have a pink doll.', picture: '🪆' },
+      { word: 'My doll is red.', picture: '🪆' },
     ],
   };
 
   it('the speaker reads the sentences one after another', () => {
-    expect(speakTextFor(board)).toBe('I kick the ball. I have a pink doll.');
+    expect(speakTextFor(board)).toBe('I kick the ball. My doll is red.');
   });
 
   it('the gloss names the LOOK words inside the sentences', () => {
     const words = glossesFor(board).map((g) => g.word);
-    expect(words).toEqual(expect.arrayContaining(['ball', 'pink', 'doll']));
+    expect(words).toEqual(expect.arrayContaining(['ball', 'red', 'doll']));
   });
 
   it('a plain word match keeps its phrases whole', () => {

@@ -1,6 +1,7 @@
-// LOOK workbook sentence match: a two-round workbook script (test seam `startWorkbookScript`) on
-// stage 12 matches one board of sentences to pictures right first time, then one board with a
-// wrong pair first (the second-try reward, as for any match). Both rounds record under
+// LOOK workbook sentence match: a three-round workbook script (test seam `startWorkbookScript`) on
+// stage 12 matches one board of 3 sentences to pictures right first time, then one board with a
+// wrong pair first (the second-try reward, as for any match), then one board where a hint locks a
+// pair (it counts as a miss: the second-try reward). All rounds record under
 // `en-lwb-sentence-match`. Cards are at least 64 px tall, and at 360×740 no sentence overflows
 // its card. Input goes only through `presser` (tap on touch).
 import { type Page, test } from '@playwright/test';
@@ -21,6 +22,7 @@ test.describe.configure({ timeout: SLOW_TEST_MS });
 
 const STAGE = 12;
 const SLOTS = [
+  { skillId: 'en-lwb-sentence-match', kind: 'match-pairs' },
   { skillId: 'en-lwb-sentence-match', kind: 'match-pairs' },
   { skillId: 'en-lwb-sentence-match', kind: 'match-pairs' },
 ] as const;
@@ -69,8 +71,7 @@ test('sentence match: one board right first time, one with a wrong pair first', 
   await expect(page.locator('.english-pair-columns--sentences')).toBeVisible();
 
   const first = await pairs(page);
-  expect(first.length).toBeGreaterThanOrEqual(2);
-  expect(first.length).toBeLessThanOrEqual(3);
+  expect(first).toHaveLength(3);
   await expectCardsFit(page);
   for (const pair of first) await match(page, press, pair.word, pair.word);
   await expect(feedback(page)).toHaveText('Đúng rồi! Giỏi lắm.');
@@ -78,6 +79,7 @@ test('sentence match: one board right first time, one with a wrong pair first', 
 
   await page.setViewportSize({ width: 360, height: 740 });
   const board = await pairs(page);
+  expect(board).toHaveLength(3);
   await expectCardsFit(page);
   const [a, b] = board;
   if (!a || !b) throw new Error('a sentence board has at least two pairs');
@@ -88,12 +90,25 @@ test('sentence match: one board right first time, one with a wrong pair first', 
   await expect(feedback(page)).toHaveText('Đúng rồi! Giỏi lắm.');
   await expect(page.locator('.english-pair-word.matched')).toHaveCount(board.length);
   await expectCardsFit(page);
+  await nextRound(page, press, 3);
+
+  const hinted = await pairs(page);
+  expect(hinted).toHaveLength(3);
+  await press(page.locator('.english-hint'));
+  await expect(feedback(page)).toHaveText('Một cặp đã được nối đúng.');
+  await expect(page.locator('.english-pair-word.matched')).toHaveCount(1);
+  for (const pair of hinted) {
+    if (await sentenceCard(page, pair.word).isDisabled()) continue;
+    await match(page, press, pair.word, pair.word);
+  }
+  await expect(feedback(page)).toHaveText('Đúng rồi! Giỏi lắm.');
 
   await press(page.locator('.english-next'));
-  await expect(page.locator('.english-test-summary')).toHaveText('Bạn đúng 2/2 câu.');
+  await expect(page.locator('.english-test-summary')).toHaveText('Bạn đúng 3/3 câu.');
   const stat = () =>
     page.evaluate(() => window.__game?.snapshot()?.factStats['sk:en-lwb-sentence-match']);
-  await expect.poll(async () => (await stat())?.correct).toBe(2);
-  expect(await coinsPaid(page)).toBe(coinsBefore + 5 + 2);
+  await expect.poll(async () => (await stat())?.correct).toBe(3);
+  // First try 5, one wrong pair 2, one pair locked by the hint 2.
+  expect(await coinsPaid(page)).toBe(coinsBefore + 5 + 2 + 2);
   expect(errors).toEqual([]);
 });

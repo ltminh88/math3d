@@ -45,18 +45,10 @@ export function resolvePackImages(
         return item.picture?.startsWith(REF)
           ? { ...item, picture: resolve(item.picture, item.words.join('')) }
           : item;
-      case 'fill-pattern': {
-        const answer = item.sentence[item.blankIndex] ?? '';
-        const resolved = item.optionPictures?.some((p) => p.startsWith(REF))
-          ? {
-              ...item,
-              optionPictures: item.optionPictures.map((p, i) => resolve(p, item.options[i] ?? '')),
-            }
-          : item;
+      case 'fill-pattern':
         return item.picture?.startsWith(REF)
-          ? { ...resolved, picture: resolve(item.picture, answer) }
-          : resolved;
-      }
+          ? { ...item, picture: resolve(item.picture, item.sentence[item.blankIndex] ?? '') }
+          : item;
       case 'true-false':
       case 'number-pictures':
         return item.pictures.some((p) => p.startsWith(REF))

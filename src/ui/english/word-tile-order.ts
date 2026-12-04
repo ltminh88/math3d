@@ -72,10 +72,11 @@ export function mountWordTileOrder(
     check.disabled = done || slotWords().length !== item.words.length;
   };
 
-  const help = () => {
-    if (done) return;
+  /** Places one tile where it belongs; false when every slot is already right. */
+  const place = (): boolean => {
+    if (done) return false;
     const move = helpPlacement(item.words, texts, slotTileIds());
-    if (!move) return;
+    if (!move) return false;
     const slot = slotEls()[move.slot] as HTMLElement;
     const occupant = slot.querySelector('.english-tile');
     if (occupant) {
@@ -85,7 +86,13 @@ export function mountWordTileOrder(
     const tile = tiles[move.tile] as HTMLButtonElement;
     tile.classList.remove('wrong');
     slot.appendChild(tile);
+    return true;
+  };
+
+  const help = (): boolean => {
+    const placed = place();
     refreshCheck();
+    return placed;
   };
 
   const check = createUiButton(
@@ -107,7 +114,7 @@ export function mountWordTileOrder(
             tile.classList.add('wrong');
           }
           check.disabled = true;
-          if (verdict.help) help();
+          if (verdict.help) place();
         }
       },
     },

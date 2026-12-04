@@ -18,6 +18,7 @@ import { StepMissBudget } from '../../levels/shared/step-miss-budget';
 import { appSettings } from '../../store/app-settings';
 import { activeLearner } from '../active-learner';
 import { autoHelpAfterMisses, kindTraits, placedTilesForTier } from './english-kind-traits';
+import { runHintStep } from './english-run-hint';
 import type { EnglishRoundContext, EnglishRoundResult } from './english-run-round-types';
 import { tei } from './english-strings';
 import type { EnglishWidget, EnglishWidgetHooks } from './english-widget-layout';
@@ -33,22 +34,20 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   const unit =
     planned.source === 'review' ? (ctx.reviewUnitFor?.(planned.skillId) ?? ctx.unit) : ctx.unit;
   // A stored pack item joins when its skill + kind (and picture fill or not) match the round.
-  const optionPictures = planned.optionPictures === true;
+  const pictureFill = planned.pictureFill === true;
   const packIndex = ctx.packItems.findIndex(
     (p, i) =>
       !ctx.usedPack.has(i) &&
       p.skillId === planned.skillId &&
       p.kind === planned.kind &&
-      (p.kind === 'fill-pattern' && p.optionPictures !== undefined) === optionPictures,
+      (p.kind === 'fill-pattern' && p.picture !== undefined) === pictureFill,
   );
   let item: EnglishItem;
   if (packIndex >= 0) {
     ctx.usedPack.add(packIndex);
     item = ctx.packItems[packIndex] as EnglishItem;
   } else {
-    item = generateItem(planned.skillId, planned.kind, tier, unit, learning.rng, {
-      optionPictures,
-    });
+    item = generateItem(planned.skillId, planned.kind, tier, unit, learning.rng, { pictureFill });
   }
   const budget = new StepMissBudget();
   const startedAt = performance.now();
@@ -133,20 +132,9 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     if (!widget || anyMissPaysNothing || shell.nextButton.hidden === false) return;
     const rung = budget.takeHint(2);
     showRung(rung);
-    if (rung === 1) {
-      // R143: on a word-order item the first hint must do something visible,
-      // not just a line of encouragement — it places the first word. The
-      // traits table drives which kinds help here (only order-words today).
-      if (kindTraits(item.kind).helpOnceOnRung1) {
-        widget.helpOnce();
-        placedTiles += 1;
-      }
-      shell.say(tei('hintEncourage'));
-    } else if (rung === 2) {
-      widget.helpOnce();
-      placedTiles += 1;
-      shell.say(tei('hintNarrowed'));
-    }
+    const step = runHintStep(item, rung, widget);
+    if (step.placed) placedTiles += 1;
+    shell.say(tei(step.message));
     shell.hintButton.disabled = budget.hint.rung >= 2;
   };
 

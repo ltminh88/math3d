@@ -158,8 +158,6 @@ export interface FillPatternItem {
   readonly blankIndex: number;
   readonly options: readonly string[];
   readonly question?: string;
-  /** A picture beside each option (same order as `options`); absent on a plain fill. */
-  readonly optionPictures?: readonly string[];
   /** Picture fill: the prompt picture that shows the answer; absent on a plain fill. */
   readonly picture?: string;
 }
@@ -304,8 +302,8 @@ export interface EnglishUnit {
 export interface EnglishScriptSlot {
   readonly skillId: EnglishSkillId;
   readonly kind: EnglishItemKind;
-  /** A fill-pattern round shows a picture beside each option (the workbook's picture fill). */
-  readonly optionPictures?: true;
+  /** A fill-pattern round shows the answer's picture above the sentence (picture fill). */
+  readonly pictureFill?: true;
 }
 
 /**

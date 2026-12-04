@@ -41,8 +41,8 @@ export interface PlannedRound {
   readonly kind: EnglishItemKind;
   /** 'own' drills this stage's skills; 'review' reaches back to earlier stages. */
   readonly source: 'own' | 'review';
-  /** A workbook script slot asked for a picture beside each fill option. */
-  readonly optionPictures?: true;
+  /** A workbook script slot asked for a picture fill. */
+  readonly pictureFill?: true;
 }
 
 export interface ItemPlanner {

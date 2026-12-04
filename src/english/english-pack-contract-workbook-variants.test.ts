@@ -17,7 +17,7 @@ const SENTENCES = {
   source: 'pack',
   pairs: [
     { word: 'I kick the ball.', picture: '⚽' },
-    { word: 'I have a pink doll.', picture: '🪆' },
+    { word: 'My doll is red.', picture: '🪆' },
     { word: 'My kite is in the sky.', picture: '🪁' },
   ],
 };
@@ -29,11 +29,10 @@ const FILL = {
   sentence: ['This', 'is', 'my', 'kite'],
   blankIndex: 3,
   options: ['kite', 'ball', 'doll'],
-  optionPictures: ['🪁', '⚽', 'img:doll'],
   picture: '🪁',
 };
 
-const PLAIN_FILL = { ...FILL, optionPictures: undefined, picture: undefined };
+const PLAIN_FILL = { ...FILL, options: ['kite', 'ball'], picture: undefined };
 
 describe('isEnglishPack: workbook spelling', () => {
   it('accepts 3–5 lower-case letter tiles with a picture, and one extra letter', () => {
@@ -51,6 +50,12 @@ describe('isEnglishPack: workbook spelling', () => {
     expect(isEnglishPack(wb({ ...SPELL, extraTiles: ['xy'] }))).toBe(false);
   });
 
+  it('rejects an extra tile that is already a letter of the word', () => {
+    expect(isEnglishPack(wb({ ...SPELL, extraTiles: ['a'] }))).toBe(false);
+    expect(isEnglishPack(wb({ ...SPELL, extraTiles: ['l'] }))).toBe(false);
+    expect(isEnglishPack(wb({ ...SPELL, extraTiles: ['t'] }))).toBe(true);
+  });
+
   it('a sentence order item may carry neither a picture nor extra tiles', () => {
     const sentence = { ...SPELL, skillId: 'en-look-u2-pattern', words: ['This', 'is', 'my'] };
     expect(isEnglishPack(wb({ ...sentence, picture: undefined }))).toBe(true);
@@ -60,39 +65,32 @@ describe('isEnglishPack: workbook spelling', () => {
 });
 
 describe('isEnglishPack: workbook sentence match', () => {
-  it('accepts 2–3 sentence pairs of at most 6 words with different pictures', () => {
+  it('accepts 3 sentence pairs of at most 6 words with different pictures', () => {
     expect(isEnglishPack(wb(SENTENCES))).toBe(true);
-    expect(isEnglishPack(wb({ ...SENTENCES, pairs: SENTENCES.pairs.slice(0, 2) }))).toBe(true);
   });
 
-  it('rejects 4 pairs, a 7-word sentence or two pairs with one picture', () => {
+  it('rejects 2 or 4 pairs, a 7-word sentence or two pairs with one picture', () => {
+    expect(isEnglishPack(wb({ ...SENTENCES, pairs: SENTENCES.pairs.slice(0, 2) }))).toBe(false);
     const four = [...SENTENCES.pairs, { word: 'I play the drum.', picture: '🥁' }];
     expect(isEnglishPack(wb({ ...SENTENCES, pairs: four }))).toBe(false);
-    const long = [{ word: 'I see a big red ball today.', picture: '⚽' }, SENTENCES.pairs[1]];
+    const [, doll, kite] = SENTENCES.pairs;
+    const long = [{ word: 'I see a big red ball today.', picture: '⚽' }, doll, kite];
     expect(isEnglishPack(wb({ ...SENTENCES, pairs: long }))).toBe(false);
-    const same = [SENTENCES.pairs[0], { word: 'I have a ball.', picture: '⚽' }];
+    const same = [...SENTENCES.pairs.slice(0, 2), { word: 'I have a ball.', picture: '⚽' }];
     expect(isEnglishPack(wb({ ...SENTENCES, pairs: same }))).toBe(false);
   });
 });
 
-describe('isEnglishPack: fill-pattern option pictures', () => {
-  it('accepts one non-empty picture per option with a prompt picture, or neither', () => {
+describe('isEnglishPack: picture fill', () => {
+  it('accepts a prompt picture with at least 3 word options, or a plain fill without one', () => {
     expect(isEnglishPack(wb(FILL))).toBe(true);
     expect(isEnglishPack(wb({ ...FILL, picture: 'img:kite' }))).toBe(true);
     expect(isEnglishPack(wb(PLAIN_FILL))).toBe(true);
   });
 
-  it('a picture fill needs its prompt picture; a plain fill may not have one', () => {
-    expect(isEnglishPack(wb({ ...FILL, picture: undefined }))).toBe(false);
+  it('rejects an empty or non-string prompt picture, or fewer than 3 options', () => {
     expect(isEnglishPack(wb({ ...FILL, picture: '' }))).toBe(false);
     expect(isEnglishPack(wb({ ...FILL, picture: 7 }))).toBe(false);
     expect(isEnglishPack(wb({ ...PLAIN_FILL, picture: '🪁' }))).toBe(false);
-  });
-
-  it('rejects a picture list of another length, an empty picture or a non-list', () => {
-    expect(isEnglishPack(wb({ ...FILL, optionPictures: ['🪁', '⚽'] }))).toBe(false);
-    expect(isEnglishPack(wb({ ...FILL, optionPictures: ['🪁', '⚽', 'x', 'y'] }))).toBe(false);
-    expect(isEnglishPack(wb({ ...FILL, optionPictures: ['🪁', '', '🪆'] }))).toBe(false);
-    expect(isEnglishPack(wb({ ...FILL, optionPictures: '🪁' }))).toBe(false);
   });
 });

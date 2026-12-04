@@ -40,8 +40,8 @@ export interface EnglishWidget {
   readonly element: HTMLElement;
   /** Third miss: highlight the right answer and lock the widget. */
   revealAnswer(): void;
-  /** Hint rung 2: drop one wrong option, or place one correct element. */
-  helpOnce(): void;
+  /** Hint rung 2: drop one wrong option, or place one correct element. True when it did. */
+  helpOnce(): boolean;
   /** Show the "word = nghĩa" line(s) after the item is done. */
   showGloss(): void;
   destroy(): void;

@@ -1,8 +1,9 @@
 // LOOK workbook spelling: a two-round workbook script (test seam `startWorkbookScript`) on stage 9
 // spells one word right first time, then one word wrong twice: the second miss places a letter for
-// the child (a hint), the child finishes it and the round pays nothing. A wrong check keeps the
-// letters in the slots, marked, and Check waits until a letter moves. A third word takes one hint
-// (one placed letter) and pays the second-try coins. All rounds record under `en-lwb-spell`. Letter tiles are at least 44 px, Check 64 px, all inside 360 px. Input goes
+// the child (a hint) and Check waits for the child's next move; the child finishes it and the round
+// pays nothing. A wrong check keeps the letters in the slots, marked, and Check waits until a letter
+// moves. A third word takes one hint (one placed letter, and the run says so) and pays the
+// second-try coins. All rounds record under `en-lwb-spell`. Letter tiles are at least 44 px, Check 64 px, all inside 360 px. Input goes
 // only through `presser` (tap on touch).
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
@@ -95,6 +96,7 @@ test('spelling: right first time pays full, a placed letter counts as a miss', a
   await press(page.locator('.english-check'));
   await expect(feedback(page)).toHaveText('Mình đặt giúp bạn một chữ cái rồi. Bạn xếp tiếp nhé.');
   expect((await slotText(page))[0]).toBe(word[0]);
+  await expect(page.locator('.english-check')).toBeDisabled();
   await expect(page.locator('.english-slot').first().locator('.english-tile')).not.toHaveClass(
     /wrong/,
   );
@@ -113,6 +115,7 @@ test('spelling: right first time pays full, a placed letter counts as a miss', a
   const third = await letters(page);
   await press(page.locator('.english-hint'));
   await expect.poll(async () => (await slotText(page))[0]).toBe(third[0]);
+  await expect(feedback(page)).toHaveText('Một chữ đã được đặt đúng chỗ.');
   await place(page, press, third.slice(1));
   await press(page.locator('.english-check'));
   await expect(feedback(page)).toHaveText('Đúng rồi! Giỏi lắm.');

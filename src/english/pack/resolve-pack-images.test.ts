@@ -125,21 +125,6 @@ describe('resolvePackImages: workbook spelling and picture fill', () => {
     expect(swapped).toEqual({ ...spell, picture: DOG });
   });
 
-  it('swaps each option picture, an unknown one to the bank picture or the placeholder', () => {
-    const fill: EnglishItem = {
-      kind: 'fill-pattern',
-      skillId: 'en-look-u8-pattern',
-      source: 'pack',
-      sentence: ['I', 'see', 'a', 'dog'],
-      blankIndex: 3,
-      options: ['dog', 'cat', 'fox'],
-      optionPictures: ['img:dog', 'img:none', 'img:none'],
-      picture: '🐶',
-    };
-    const [out] = resolvePackImages(pack([fill], { dog: DOG }), bank);
-    expect(out).toEqual({ ...fill, optionPictures: [DOG, '🐱', '🖼️'] });
-  });
-
   it('swaps the prompt picture, an unknown one to the bank picture of the answer word', () => {
     const fill: EnglishItem = {
       kind: 'fill-pattern',
@@ -147,8 +132,7 @@ describe('resolvePackImages: workbook spelling and picture fill', () => {
       source: 'pack',
       sentence: ['I', 'see', 'a', 'cat'],
       blankIndex: 3,
-      options: ['dog', 'cat'],
-      optionPictures: ['🐶', '🐱'],
+      options: ['dog', 'cat', 'fox'],
       picture: 'img:dog',
     };
     const [swapped, fallback] = resolvePackImages(

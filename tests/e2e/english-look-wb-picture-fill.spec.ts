@@ -1,8 +1,8 @@
 // LOOK workbook picture fill: a workbook script (test seam `startWorkbookScript`) on stage 3 asks
-// the U2 toys pattern skill for a fill with a picture beside each option and a prompt picture of
-// the answer (exactly one option shows it). One round right first
-// time, one wrong then right (the second-try reward), then a plain fill of the same skill that
-// the script does not ask pictures for. Options are at least 64 px tall and stay inside 360 px.
+// the U2 toys pattern skill for a picture fill: the answer's picture above the sentence and at
+// least 3 word options with no pictures, so the child reads them. One round right first time, one
+// wrong then right (the second-try reward), then a plain fill of the same skill that the script
+// does not ask a picture for. Options are at least 64 px tall and stay inside 360 px.
 // Input goes only through `presser` (tap on touch).
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
@@ -24,7 +24,7 @@ const STAGE = 3;
 const PICTURE_FILL = {
   skillId: 'en-look-u2-pattern',
   kind: 'fill-pattern',
-  optionPictures: true,
+  pictureFill: true,
 } as const;
 const SLOTS = [
   PICTURE_FILL,
@@ -41,16 +41,15 @@ async function answerIndex(page: Page): Promise<number> {
 const option = (page: Page, index: number) =>
   page.locator(`.english-choice[data-choice-index="${index}"]`);
 
-/** The prompt picture is visible and only the right option shows the same picture. */
-async function expectPromptShowsAnswer(page: Page): Promise<void> {
-  const prompt = page.locator('.english-fill__picture');
-  await expect(prompt).toBeVisible();
-  const shown = await prompt.innerHTML();
-  const pictures = await page
-    .locator('.english-fill-option__picture')
-    .evaluateAll((els) => els.map((el) => el.innerHTML));
-  const matching = pictures.flatMap((p, i) => (p === shown ? [i] : []));
-  expect(matching).toEqual([await answerIndex(page)]);
+/** The prompt picture is visible, and the options are at least 3 words with no picture. */
+async function expectPictureFill(page: Page): Promise<void> {
+  await expect(page.locator('.english-fill__picture')).toBeVisible();
+  const options = page.locator('.english-fill-option');
+  expect(await options.count()).toBeGreaterThanOrEqual(3);
+  await expect(
+    options.locator('img, .english-picture-emoji, .english-fill-option__picture'),
+  ).toHaveCount(0);
+  for (const text of await options.allTextContents()) expect(text).toMatch(/^[a-z]+$/);
 }
 
 test('picture fill: one right, one wrong then right, and a plain fill without pictures', async ({
@@ -62,20 +61,15 @@ test('picture fill: one right, one wrong then right, and a plain fill without pi
   const coinsBefore = await bootForWorkbook(page, press, STAGE);
   await startSlots(page, SLOTS, 7, STAGE);
   expect((await runState(page))?.skillId).toBe('en-look-u2-pattern');
-  const options = page.locator('.english-fill-option');
-  expect(await options.count()).toBeGreaterThanOrEqual(2);
-  await expectPromptShowsAnswer(page);
-  await expect(page.locator('.english-fill-option .english-fill-option__picture')).toHaveCount(
-    await options.count(),
-  );
-  await expectTargets(options, 64, page);
+  await expectPictureFill(page);
+  await expectTargets(page.locator('.english-fill-option'), 64, page);
   await press(option(page, await answerIndex(page)));
   await expect(feedback(page)).toHaveText('Đúng rồi! Giỏi lắm.');
   await nextRound(page, press, 2);
 
   await page.setViewportSize({ width: 360, height: 740 });
   await expectTargets(page.locator('.english-fill-option'), 64, page);
-  await expectPromptShowsAnswer(page);
+  await expectPictureFill(page);
   const right = await answerIndex(page);
   await press(option(page, right === 0 ? 1 : 0));
   await expect(feedback(page)).toHaveText('Từ này chưa đúng chỗ trống. Bạn thử từ khác nhé.');

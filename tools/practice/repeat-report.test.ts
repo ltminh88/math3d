@@ -535,12 +535,13 @@ const MIN_NUMBER_PICTURES_DISTINCT = 195;
  * Spelling, sentence match and picture fill, measured 2026-12-04 the same way (signature: the word
  * and its extra letter; the sentences in board order; the sentence and its options). Spelling:
  * stage 2 233, stage 9 502, stage 11 92 (CVC words only, 7 of them taught by then). Sentence
- * match: stage 2 124 (6 sentences), stage 21 1943. Picture fill on the U2 toys bank, tier 2: 360.
+ * match, always 3 pairs, re-measured the same day: stage 2 96 (every board its 6 sentences allow,
+ * pen and crayon never together), stage 21 1997. Picture fill on the U2 toys bank, tier 2: 360.
  */
 const MIN_SPELL_FIRST_DISTINCT = 210;
 const MIN_SPELL_DISTINCT = 450;
 const MIN_SPELL_CVC_DISTINCT = 85;
-const MIN_SENTENCE_MATCH_FIRST_DISTINCT = 110;
+const MIN_SENTENCE_MATCH_FIRST_DISTINCT = 86;
 const MIN_SENTENCE_MATCH_DISTINCT = 1700;
 const MIN_PICTURE_FILL_DISTINCT = 320;
 
@@ -605,7 +606,7 @@ describe('LOOK workbook repeat rows', () => {
     const unit = lookWbUnitForStage(3);
     const count = countSignatures((rng) => {
       const item = generateItem('en-look-u2-pattern', 'fill-pattern', 2, unit, rng, {
-        optionPictures: true,
+        pictureFill: true,
       });
       if (item.kind !== 'fill-pattern') throw new Error(`unexpected kind ${item.kind}`);
       return `${item.sentence.join(' ')}|${item.options.join(',')}`;
