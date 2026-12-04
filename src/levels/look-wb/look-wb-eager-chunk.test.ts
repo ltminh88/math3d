@@ -8,7 +8,10 @@ import { describe, expect, it } from 'vitest';
 
 const SRC = resolve(__dirname, '../..');
 
-/** Every source file reachable through static relative imports (`import type` skipped). */
+/**
+ * Every source file reachable through static relative imports, re-exports (`export … from`) and
+ * side-effect imports (`import type` and `export type` skipped).
+ */
 function staticImportGraph(entry: string): Set<string> {
   const seen = new Set<string>();
   const stack = [resolve(SRC, entry)];
@@ -17,9 +20,10 @@ function staticImportGraph(entry: string): Set<string> {
     if (seen.has(file)) continue;
     seen.add(file);
     const source = readFileSync(file, 'utf8');
-    const pattern = /^import\s+(?!type\b)[^;]*?from\s+'(\.[^']+)';/gms;
+    const pattern =
+      /^(?:import|export)\s+(?!type\b)[^;]*?from\s+'(\.[^']+)';|^import\s+'(\.[^']+)';/gms;
     for (const match of source.matchAll(pattern)) {
-      stack.push(resolve(dirname(file), `${match[1]}.ts`));
+      stack.push(resolve(dirname(file), `${match[1] ?? match[2]}.ts`));
     }
   }
   return seen;
@@ -32,6 +36,13 @@ const bytes = (files: Set<string>): number =>
   [...files].reduce((sum, f) => sum + statSync(f).size, 0);
 
 describe('LOOK workbook chunk split (R8)', () => {
+  it('the import graph also follows re-exports (`export … from`)', () => {
+    const graph = relative(
+      staticImportGraph('english/content/look-wb/look-wb-stage-gate-helpers.ts'),
+    );
+    expect(graph).toContain('english/content/look-wb/look-wb-bank-words.ts');
+  });
+
   it('readiness reads only the tiny per-stage table, never the units or any content', () => {
     const graph = staticImportGraph('levels/look-wb/look-wb-readiness.ts');
     expect(relative(graph)).toEqual([

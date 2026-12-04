@@ -20,6 +20,8 @@ const pictureFill = (unit: number): EnglishScriptSlot => ({
 });
 
 const TRUE_FALSE = slot('en-lwb-true-false', 'true-false');
+const TRUE_FALSE_SINGLE: EnglishScriptSlot = { ...TRUE_FALSE, trueFalseLayout: 'single' };
+const TRUE_FALSE_ROW: EnglishScriptSlot = { ...TRUE_FALSE, trueFalseLayout: 'row' };
 const NUMBER_PICTURES = slot('en-lwb-picture-order', 'number-pictures');
 const SENTENCE_MATCH = slot('en-lwb-sentence-match', 'match-pairs');
 const SPELL = slot('en-lwb-spell', 'order-words');
@@ -47,17 +49,14 @@ const STARTER_SCRIPT: readonly EnglishScriptSlot[] = [
 
 /**
  * A lesson: L2 is a picture fill where the unit's sentences can make one, else a true/false
- * check; L3 numbers a picture story from stage 6 (before that, a true/false check, or spelling
- * when L2 already was one); L5 picks the first letter of a unit word in U1–U6, spells in U7–U12.
+ * check; L3 numbers a picture story from stage 6 (before that, a spelling: few things are taught
+ * yet, so a second true/false check would repeat them); L5 picks the first letter of a unit word
+ * in U1–U6, spells in U7–U12.
  */
 function lessonScript(unit: number, stage: number): EnglishScriptSlot[] {
   const words = lookWordsSkill(unit);
   const grammar = hasPictureFill(unit) ? pictureFill(unit) : TRUE_FALSE;
-  const reading = canNumberPictures(stage)
-    ? NUMBER_PICTURES
-    : grammar === TRUE_FALSE
-      ? SPELL
-      : TRUE_FALSE;
+  const reading = canNumberPictures(stage) ? NUMBER_PICTURES : SPELL;
   return [
     slot(words, 'match-pairs'),
     slot(words, 'listen-pick-picture'),
@@ -93,16 +92,19 @@ function reviewScript([odd, even]: readonly number[], stage: number): EnglishScr
   ];
 }
 
-/** Starters 1: Reading & Writing parts 1–3 (true/false about a picture or a scene, spelling). */
+/**
+ * Starters 1: Reading & Writing parts 1–3 (true/false about three single pictures and two rows of
+ * pictures, spelling).
+ */
 const STARTERS_ONE: readonly EnglishScriptSlot[] = [
-  TRUE_FALSE,
-  TRUE_FALSE,
+  TRUE_FALSE_SINGLE,
+  TRUE_FALSE_SINGLE,
   SPELL,
-  TRUE_FALSE,
+  TRUE_FALSE_SINGLE,
   SPELL,
-  TRUE_FALSE,
+  TRUE_FALSE_ROW,
   SPELL,
-  TRUE_FALSE,
+  TRUE_FALSE_ROW,
 ];
 
 /** Starters 2: parts 4–5 (a word under a picture, answers about a text) and listening. */

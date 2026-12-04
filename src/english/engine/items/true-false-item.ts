@@ -12,7 +12,12 @@ import { lookWordByName } from '../../content/look/look-units';
 import { lessonDrawPool } from '../../content/look-wb/look-wb-item-rules';
 import { lookAlike } from '../../content/look-wb/look-wb-look-alike-families';
 import { TRUE_FALSE_OBJECT_WORDS } from '../../content/look-wb/look-wb-true-false-objects';
-import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
+import type {
+  EnglishItem,
+  EnglishSkillId,
+  EnglishUnit,
+  TrueFalseLayout,
+} from '../../english-types';
 
 export interface TrueFalseObject {
   readonly word: string;
@@ -35,9 +40,6 @@ export const TRUE_FALSE_COLORS: readonly string[] = [
 export const TRUE_FALSE_NUMBERS: readonly string[] = ['two', 'three', 'four'];
 
 export type TrueFalseTemplate = 'object' | 'color' | 'count' | 'find';
-
-/** One picture ("It's a kite.") or a row of pictures ("There are three cows."). */
-export type TrueFalseLayout = 'single' | 'row';
 
 export interface TrueFalsePair {
   readonly template: TrueFalseTemplate;

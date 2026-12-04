@@ -78,6 +78,7 @@ describe('LOOK workbook stage scripts', () => {
           const tier = ((seed % 3) + 1) as SkillTier;
           const item = generateItem(slot.skillId, slot.kind, tier, unit, mulberry32(seed), {
             pictureFill: slot.pictureFill === true,
+            trueFalseLayout: slot.trueFalseLayout,
           });
           expect(item.kind, `stage ${stage} ${label(slot)}`).toBe(slot.kind);
         }
@@ -95,6 +96,13 @@ describe('LOOK workbook stage scripts', () => {
     }
   });
 
+  it('a lesson has at most one true/false round before number-the-pictures starts', () => {
+    for (const stage of [2, 3, 5]) {
+      const rounds = scriptOf(stage).filter((s) => s.kind === 'true-false');
+      expect(rounds.length, `stage ${stage}`).toBeLessThanOrEqual(stage === 5 ? 2 : 1);
+    }
+  });
+
   it('builds at most one sentence per stage, from stage 2 on', () => {
     for (const stage of STAGES) {
       const builders = scriptOf(stage).filter((s) => s.kind === 'sentence-builder');
@@ -108,7 +116,7 @@ describe('LOOK workbook stage scripts', () => {
       'en-look-u1-words/match-pairs',
       'en-look-u1-words/listen-pick-picture',
       'en-look-u1-pattern/fill-pattern+picture',
-      'en-lwb-true-false/true-false',
+      'en-lwb-spell/order-words',
       'en-lwb-sentence-match/match-pairs',
       'en-lwb-true-false/true-false',
       'en-look-phonics-initial/letter-pick',
@@ -144,6 +152,23 @@ describe('LOOK workbook stage scripts', () => {
     const kinds = (stage: number) => new Set(scriptOf(stage).map((s) => s.kind));
     expect([...kinds(20)].sort()).toEqual(['order-words', 'true-false']);
     expect(scriptOf(20).filter((s) => s.kind === 'true-false')).toHaveLength(5);
+    // Reading & Writing part 1 is three single pictures, part 2 two rows of pictures.
+    const layouts = scriptOf(20)
+      .filter((s) => s.kind === 'true-false')
+      .map((s) => s.trueFalseLayout);
+    expect(layouts.filter((l) => l === 'single')).toHaveLength(3);
+    expect(layouts.filter((l) => l === 'row')).toHaveLength(2);
+    const unit = lookWbUnitForStage(20);
+    for (const layout of ['single', 'row'] as const) {
+      for (let seed = 0; seed < SEEDS; seed++) {
+        const item = generateItem('en-lwb-true-false', 'true-false', 1, unit, mulberry32(seed), {
+          trueFalseLayout: layout,
+        });
+        if (item.kind !== 'true-false') throw new Error(item.kind);
+        if (layout === 'single') expect(item.pictures, item.sentence).toHaveLength(1);
+        else expect(item.pictures.length, item.sentence).toBeGreaterThan(1);
+      }
+    }
     expect([...kinds(21)].sort()).toEqual([
       'fill-pattern',
       'listen-pick-picture',
