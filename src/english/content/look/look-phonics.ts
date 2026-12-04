@@ -14,7 +14,7 @@ export const LOOK_PHONICS_INITIAL: readonly EnglishWord[] = [
   { word: 'fish', gloss: 'con cá', picture: '🐟' },
   { word: 'goat', gloss: 'con dê', picture: '🐐' },
   { word: 'hat', gloss: 'mũ', picture: '🎩' },
-  { word: 'ice', gloss: 'nước đá', picture: '🧊' },
+  { word: 'insect', gloss: 'con côn trùng', picture: '🐛' },
   { word: 'juice', gloss: 'nước trái cây', picture: '🧃' },
   { word: 'kite', gloss: 'con diều', picture: '🪁' },
   { word: 'lion', gloss: 'con sư tử', picture: '🦁' },
@@ -33,6 +33,17 @@ export const LOOK_PHONICS_INITIAL: readonly EnglishWord[] = [
   { word: 'yo-yo', gloss: 'con quay yo-yo', picture: '🪀' },
   { word: 'zebra', gloss: 'ngựa vằn', picture: '🦓' },
 ];
+
+/**
+ * The phonics key word for a target letter (R304): the word the "🔊 Nghe"
+ * button reads for a same-initial-sound item, so the child hears the
+ * letter's sound through a word that starts with it. 'i' is 'insect'
+ * (short vowel); 'x-ray' exists as a word but never voices a hearOnly
+ * round (R304: it starts with /eks/, not the /ks/ the child learns).
+ */
+export function keyWordForLetter(letter: string): string | undefined {
+  return LOOK_PHONICS_INITIAL.find((w) => w.word[0] === letter.toLowerCase())?.word;
+}
 
 /** Short-vowel CVC words, six per vowel; the vowel is always the 2nd letter. */
 export const LOOK_PHONICS_SHORT_VOWELS: readonly EnglishWord[] = [

@@ -345,6 +345,8 @@ describe('phonics', () => {
     expect(LOOK_PHONICS_INITIAL.map((w) => w.word[0])).toEqual(
       'abcdefghijklmnopqrstuvwxyz'.split(''),
     );
+    // R304: the 'i' key word is the short-vowel 'insect', not the long-vowel 'ice'.
+    expect(LOOK_PHONICS_INITIAL.find((w) => w.word[0] === 'i')?.word).toBe('insect');
     for (const word of LOOK_PHONICS_SHORT_VOWELS) {
       expect(['a', 'e', 'i', 'o', 'u']).toContain(word.word[1]);
     }
