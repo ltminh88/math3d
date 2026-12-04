@@ -1,4 +1,5 @@
-// number-pictures generator (LOOK workbook, pure): one written picture story, its pictures
+// number-pictures generator (LOOK workbook, pure): one written picture story the stage has the
+// words for (its `minStage`; earlier stages have none and throw), its pictures
 // shuffled so they never already stand in story order. Two forms: the story lines (one picture
 // per line), or a description that joins the first two steps as "First …, then …" and adds
 // "Then …" for each later step.
@@ -46,10 +47,13 @@ export function numberPicturesItem(
   rng: Rng,
 ): EnglishItem {
   const maxSteps = unit.stage <= SHORT_STORY_LAST_STAGE ? 3 : 4;
-  const steps = pick(
-    rng,
-    PICTURE_STORIES.filter((story) => story.length <= maxSteps),
+  const stories = PICTURE_STORIES.filter(
+    (story) => story.minStage <= unit.stage && story.steps.length <= maxSteps,
   );
+  if (stories.length === 0) {
+    throw new Error(`number-pictures: no picture story for workbook stage ${unit.stage}`);
+  }
+  const { steps } = pick(rng, stories);
   const lines = rng() < 0.5 ? steps.map((step) => step.line) : describedOrder(steps);
   const shown = shownOrder(rng, steps.length);
   return {

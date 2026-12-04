@@ -486,11 +486,13 @@ describe('3B repeat rows', () => {
  */
 const MIN_TRUE_FALSE_DISTINCT = 650;
 /**
- * number-pictures, measured 2026-12-04 the same way: lessons 1–4 reach all 70 boards their 3-step
- * stories allow (7 stories × 2 forms × 5 non-story shuffles); from stage 8 on, 252 of the 254.
+ * number-pictures, measured 2026-12-04 the same way: stage 6 (the first stage with the words for
+ * a story) reaches all 10 boards its one story allows (2 forms × 5 non-story shuffles); stage 21
+ * reaches 205 of the 208 the whole set allows. The early-stage pool is small on purpose: stories
+ * only use words already taught.
  */
-const MIN_NUMBER_PICTURES_SHORT_DISTINCT = 70;
-const MIN_NUMBER_PICTURES_DISTINCT = 240;
+const MIN_NUMBER_PICTURES_SHORT_DISTINCT = 10;
+const MIN_NUMBER_PICTURES_DISTINCT = 195;
 
 describe('LOOK workbook repeat rows', () => {
   it('true-false clears its distinct-items bar', () => {
@@ -503,10 +505,10 @@ describe('LOOK workbook repeat rows', () => {
     expect(count.distinct).toBeGreaterThanOrEqual(MIN_TRUE_FALSE_DISTINCT);
   });
 
-  it('number-pictures clears its distinct-boards bar, in lessons 1–4 and after', () => {
+  it('number-pictures clears its distinct-boards bar, at its first stage and its last', () => {
     for (const [stage, bar] of [
-      [1, MIN_NUMBER_PICTURES_SHORT_DISTINCT],
-      [8, MIN_NUMBER_PICTURES_DISTINCT],
+      [6, MIN_NUMBER_PICTURES_SHORT_DISTINCT],
+      [21, MIN_NUMBER_PICTURES_DISTINCT],
     ] as const) {
       const unit = lookWbUnitForStage(stage);
       const count = countSignatures((rng) => {

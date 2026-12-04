@@ -37,7 +37,7 @@ const isStringArray = (v: unknown): v is readonly string[] =>
   Array.isArray(v) && v.every((x) => typeof x === 'string');
 
 /** Every index 0..n-1 exactly once. */
-function isOrderOf(v: unknown, n: number): boolean {
+function isOrderOf(v: unknown, n: number): v is readonly number[] {
   if (!Array.isArray(v) || v.length !== n) return false;
   if (!v.every((i) => Number.isInteger(i) && i >= 0 && i < n)) return false;
   return new Set(v).size === n;
@@ -141,7 +141,8 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
         return false;
       if (!v.pictures.every(isNonEmptyString)) return false;
       if (new Set(v.pictures).size !== v.pictures.length) return false;
-      return isOrderOf(v.order, v.pictures.length);
+      if (!isOrderOf(v.order, v.pictures.length)) return false;
+      return v.order.some((picture, place) => picture !== place);
     }
     default:
       return false;

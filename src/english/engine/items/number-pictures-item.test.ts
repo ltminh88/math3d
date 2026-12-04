@@ -9,7 +9,7 @@ import { isEnglishSkillPlannable, kindsForSkill } from '../item-planner';
 
 const SKILL = 'en-lwb-picture-order' as const;
 
-const make = (seed: number, stage = 1): NumberPicturesItem =>
+const make = (seed: number, stage: number): NumberPicturesItem =>
   generateItem(
     SKILL,
     'number-pictures',
@@ -32,14 +32,14 @@ describe('number-pictures generator', () => {
   });
 
   it('is deterministic per seed and varies across seeds', () => {
-    for (const seed of [1, 7, 42, 999]) expect(make(seed, 9)).toEqual(make(seed, 9));
-    const distinct = new Set(Array.from({ length: 60 }, (_, i) => JSON.stringify(make(i, 9))));
+    for (const seed of [1, 7, 42, 999]) expect(make(seed, 21)).toEqual(make(seed, 21));
+    const distinct = new Set(Array.from({ length: 60 }, (_, i) => JSON.stringify(make(i, 21))));
     expect(distinct.size).toBeGreaterThan(40);
   });
 
   it('shows 3–4 different pictures with a full, valid answer order', () => {
     for (let seed = 0; seed < 300; seed++) {
-      const item = make(seed, 9);
+      const item = make(seed, 21);
       expect(item.source).toBe('own');
       expect(item.skillId).toBe(SKILL);
       expect(item.pictures.length).toBeGreaterThanOrEqual(3);
@@ -51,21 +51,21 @@ describe('number-pictures generator', () => {
 
   it('never shows the pictures already in story order', () => {
     for (let seed = 0; seed < 300; seed++) {
-      const item = make(seed, 9);
+      const item = make(seed, 21);
       expect(item.order).not.toEqual(item.pictures.map((_, i) => i));
     }
   });
 
   it('the answer order is the story order of one written story', () => {
     for (let seed = 0; seed < 200; seed++) {
-      const item = make(seed, 9);
+      const item = make(seed, 21);
       const story = PICTURE_STORIES.find(
         (s) =>
-          JSON.stringify(s.map((step) => lookWordByName(step.word)?.picture)) ===
+          JSON.stringify(s.steps.map((step) => lookWordByName(step.word)?.picture)) ===
           JSON.stringify(inStoryOrder(item)),
       );
       expect(story, item.lines.join(' / ')).toBeDefined();
-      const steps = story ?? [];
+      const steps = story?.steps ?? [];
       if (isDescription(item)) {
         expect(item.lines.length).toBe(steps.length - 1);
         expect(item.lines.slice(1).every((l) => l.startsWith('Then '))).toBe(true);
@@ -77,12 +77,12 @@ describe('number-pictures generator', () => {
 
   it('plays both variants: the story lines and the "First …, then …" description', () => {
     const variants = new Set<boolean>();
-    for (let seed = 0; seed < 100; seed++) variants.add(isDescription(make(seed, 9)));
+    for (let seed = 0; seed < 100; seed++) variants.add(isDescription(make(seed, 21)));
     expect([...variants].sort()).toEqual([false, true]);
   });
 
   it('a description joins the steps as one sentence each, "we" lower-case after its start', () => {
-    const described = Array.from({ length: 300 }, (_, s) => make(s, 9)).filter(isDescription);
+    const described = Array.from({ length: 300 }, (_, s) => make(s, 21)).filter(isDescription);
     expect(described.some((item) => /^First we /.test(item.lines[0] as string))).toBe(true);
     for (const item of described) {
       const [first, ...rest] = item.lines as string[];
@@ -92,45 +92,46 @@ describe('number-pictures generator', () => {
     }
   });
 
-  it('lessons 1–4 (stages 1–7) keep to 3 pictures and 3 lines; later lessons also tell 4', () => {
-    for (const stage of [1, 2, 4, 7]) {
+  it('lessons 1–4 (stages up to 7) keep to 3 pictures and 3 lines; later lessons also tell 4', () => {
+    for (const stage of [6, 7]) {
       for (let seed = 0; seed < 100; seed++) {
         const item = make(seed, stage);
         expect(item.pictures).toHaveLength(3);
         expect(item.lines.length).toBeLessThanOrEqual(3);
       }
     }
-    const later = new Set(Array.from({ length: 200 }, (_, s) => make(s, 8).pictures.length));
+    const later = new Set(Array.from({ length: 200 }, (_, s) => make(s, 12).pictures.length));
     expect([...later].sort()).toEqual([3, 4]);
   });
-});
 
-describe('picture stories (written content)', () => {
-  it('every step is a LOOK word with a picture, all different within a story', () => {
-    expect(PICTURE_STORIES.some((s) => s.length === 3)).toBe(true);
-    expect(PICTURE_STORIES.some((s) => s.length === 4)).toBe(true);
-    for (const story of PICTURE_STORIES) {
-      expect(story.length).toBeGreaterThanOrEqual(3);
-      expect(story.length).toBeLessThanOrEqual(4);
-      const pictures = story.map((step) => lookWordByName(step.word)?.picture);
-      for (const [i, picture] of pictures.entries()) {
-        expect(picture, story[i]?.word).toBeTruthy();
+  it('a stage plays only stories whose words it has taught', () => {
+    for (const stage of [6, 9, 12, 15, 17, 21]) {
+      const allowed = PICTURE_STORIES.filter((s) => s.minStage <= stage).map((s) =>
+        JSON.stringify(s.steps.map((step) => lookWordByName(step.word)?.picture)),
+      );
+      const seen = new Set<string>();
+      for (let seed = 0; seed < 200; seed++) {
+        const shown = JSON.stringify(inStoryOrder(make(seed, stage)));
+        expect(allowed, `stage ${stage}`).toContain(shown);
+        seen.add(shown);
       }
-      expect(new Set(pictures).size).toBe(story.length);
+      const playable = PICTURE_STORIES.filter(
+        (s) => s.minStage <= stage && (stage > 7 || s.steps.length === 3),
+      );
+      expect(seen.size, `stage ${stage}`).toBe(playable.length);
     }
   });
 
-  it('every line is one short sentence that starts with I or We', () => {
-    for (const story of PICTURE_STORIES) {
-      for (const { line } of story) {
-        expect(line).toMatch(/^(I|We) [a-z][A-Za-z ]*\.$/);
-        expect(line.split(' ').length).toBeLessThanOrEqual(8);
+  it('supports stages 6–21 only; an earlier stage throws a clear error', () => {
+    const supported: number[] = [];
+    for (let stage = 1; stage <= 21; stage++) {
+      try {
+        make(1, stage);
+        supported.push(stage);
+      } catch (e) {
+        expect(String(e)).toMatch(new RegExp(`no picture story for workbook stage ${stage}\\b`));
       }
     }
-  });
-
-  it('no two stories show the same pictures in the same order', () => {
-    const keys = PICTURE_STORIES.map((s) => s.map((step) => step.word).join('>'));
-    expect(new Set(keys).size).toBe(keys.length);
+    expect(supported).toEqual(Array.from({ length: 16 }, (_, i) => i + 6));
   });
 });

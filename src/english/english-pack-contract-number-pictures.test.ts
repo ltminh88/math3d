@@ -44,6 +44,13 @@ describe('isEnglishPack: number-pictures', () => {
     expect(isEnglishPack(wb({ ...ITEM, order: ['1', '2', '0'] }))).toBe(false);
   });
 
+  it('rejects a board whose pictures are already shown in story order', () => {
+    expect(isEnglishPack(wb({ ...ITEM, order: [0, 1, 2] }))).toBe(false);
+    const four = { pictures: ['a', 'b', 'c', 'd'] };
+    expect(isEnglishPack(wb({ ...ITEM, ...four, order: [0, 1, 2, 3] }))).toBe(false);
+    expect(isEnglishPack(wb({ ...ITEM, ...four, order: [0, 1, 3, 2] }))).toBe(true);
+  });
+
   it('the workbook skill belongs to the look-wb book only', () => {
     expect(isEnglishPack({ ...wb(ITEM), book: 'look' })).toBe(false);
   });

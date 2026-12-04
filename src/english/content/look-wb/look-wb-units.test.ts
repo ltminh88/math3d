@@ -47,7 +47,8 @@ describe('look-wb placeholder units', () => {
     const rng = mulberry32(3);
     for (const id of own) {
       for (const kind of kindsForSkill(id)) {
-        expect(generateItem(id, kind, 1, LOOK_WB_UNITS[0] as EnglishUnit, rng).kind).toBe(kind);
+        const lastStage = LOOK_WB_UNITS[LOOK_WB_UNITS.length - 1] as EnglishUnit;
+        expect(generateItem(id, kind, 1, lastStage, rng).kind).toBe(kind);
       }
     }
     expect(ENGLISH_BOOKS['look-wb'].packKey).toBe('look-wb');
