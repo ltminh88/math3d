@@ -92,3 +92,18 @@ describe('resolvePackImages: true-false pictures', () => {
     expect(out).toEqual({ ...scene, pictures: [DOG, '🖼️', '🐦'] });
   });
 });
+
+describe('resolvePackImages: number-pictures pictures', () => {
+  it('swaps each img: picture for pack data, a missing one for the placeholder, keeps emoji', () => {
+    const board: EnglishItem = {
+      kind: 'number-pictures',
+      skillId: 'en-lwb-picture-order',
+      source: 'pack',
+      lines: ['I see a dog.', 'I see a bird.', 'We go home.'],
+      pictures: ['🐦', 'img:dog', 'img:missing'],
+      order: [1, 0, 2],
+    };
+    const [out] = resolvePackImages(pack([board], { dog: DOG }), bank);
+    expect(out).toEqual({ ...board, pictures: ['🐦', DOG, '🖼️'] });
+  });
+});

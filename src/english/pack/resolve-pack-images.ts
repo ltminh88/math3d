@@ -42,6 +42,7 @@ export function resolvePackImages(
           ? { ...item, picture: imageFor(item.picture) ?? bankPicture(item.prompt) }
           : item;
       case 'true-false':
+      case 'number-pictures':
         return item.pictures.some((p) => p.startsWith(REF))
           ? {
               ...item,

@@ -485,6 +485,12 @@ describe('3B repeat rows', () => {
  * 766; the bar keeps a margin under it.
  */
 const MIN_TRUE_FALSE_DISTINCT = 650;
+/**
+ * number-pictures, measured 2026-12-04 the same way: lessons 1–4 reach all 70 boards their 3-step
+ * stories allow (7 stories × 2 forms × 5 non-story shuffles); from stage 8 on, 252 of the 254.
+ */
+const MIN_NUMBER_PICTURES_SHORT_DISTINCT = 70;
+const MIN_NUMBER_PICTURES_DISTINCT = 240;
 
 describe('LOOK workbook repeat rows', () => {
   it('true-false clears its distinct-items bar', () => {
@@ -495,6 +501,21 @@ describe('LOOK workbook repeat rows', () => {
       return `${item.pictures.join('')}|${item.sentence}`;
     }, POOL_OPTS);
     expect(count.distinct).toBeGreaterThanOrEqual(MIN_TRUE_FALSE_DISTINCT);
+  });
+
+  it('number-pictures clears its distinct-boards bar, in lessons 1–4 and after', () => {
+    for (const [stage, bar] of [
+      [1, MIN_NUMBER_PICTURES_SHORT_DISTINCT],
+      [8, MIN_NUMBER_PICTURES_DISTINCT],
+    ] as const) {
+      const unit = lookWbUnitForStage(stage);
+      const count = countSignatures((rng) => {
+        const item = generateItem('en-lwb-picture-order', 'number-pictures', 1, unit, rng);
+        if (item.kind !== 'number-pictures') throw new Error(`unexpected kind ${item.kind}`);
+        return `${item.pictures.join('')}|${item.lines.join(' ')}`;
+      }, POOL_OPTS);
+      expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(bar);
+    }
   });
 });
 

@@ -58,4 +58,20 @@ describe('StepMissBudget', () => {
       misses: 0,
     });
   });
+
+  it('a step can show its answer on the second miss; without a limit it waits for the third', () => {
+    const early = new StepMissBudget();
+    expect(early.miss(2)).toBe(false);
+    expect(early.miss(2)).toBe(true);
+    expect(early.result()).toEqual({
+      correct: false,
+      firstTry: false,
+      usedHint: true,
+      misses: 2,
+    });
+    const plain = new StepMissBudget();
+    expect(plain.miss()).toBe(false);
+    expect(plain.miss()).toBe(false);
+    expect(plain.miss()).toBe(true);
+  });
 });

@@ -16,28 +16,35 @@ export interface EnglishKindTraits {
    * marked check), so the run offers no hint and any miss pays nothing.
    */
   readonly anyMissPaysNothing: boolean;
+  /** Misses before the run shows the answer: 2 for a board checked as a whole, 3 otherwise. */
+  readonly revealAfterMisses: 2 | 3;
 }
+
+const PLAIN: EnglishKindTraits = {
+  speakPrompt: true,
+  helpOnceOnRung1: false,
+  anyMissPaysNothing: false,
+  revealAfterMisses: 3,
+};
 
 export const ENGLISH_KIND_TRAITS: Readonly<Record<EnglishItemKind, EnglishKindTraits>> =
   Object.freeze({
-    'listen-pick-picture': { speakPrompt: true, helpOnceOnRung1: false, anyMissPaysNothing: false },
-    'match-pairs': { speakPrompt: true, helpOnceOnRung1: false, anyMissPaysNothing: false },
-    'order-words': { speakPrompt: true, helpOnceOnRung1: true, anyMissPaysNothing: false },
-    'fill-pattern': { speakPrompt: true, helpOnceOnRung1: false, anyMissPaysNothing: false },
-    'letter-pick': { speakPrompt: true, helpOnceOnRung1: false, anyMissPaysNothing: false },
+    'listen-pick-picture': PLAIN,
+    'match-pairs': PLAIN,
+    'order-words': { ...PLAIN, helpOnceOnRung1: true },
+    'fill-pattern': PLAIN,
+    'letter-pick': PLAIN,
     // 3A: the pad speaks the letter (the 🔊 button), no one-time help.
-    'trace-letter': { speakPrompt: true, helpOnceOnRung1: false, anyMissPaysNothing: false },
+    'trace-letter': PLAIN,
     // 3B: the sentence is the prompt; the read item speaks per line instead
     // (its widget gives each text line its own speaker button), so the run
     // button stays off for it.
-    'listen-choose-sentence': {
-      speakPrompt: true,
-      helpOnceOnRung1: false,
-      anyMissPaysNothing: false,
-    },
-    'read-and-answer': { speakPrompt: false, helpOnceOnRung1: false, anyMissPaysNothing: false },
-    'same-initial-sound': { speakPrompt: true, helpOnceOnRung1: false, anyMissPaysNothing: false },
-    'true-false': { speakPrompt: true, helpOnceOnRung1: false, anyMissPaysNothing: true },
+    'listen-choose-sentence': PLAIN,
+    'read-and-answer': { ...PLAIN, speakPrompt: false },
+    'same-initial-sound': PLAIN,
+    'true-false': { ...PLAIN, anyMissPaysNothing: true },
+    // The run button reads the whole story; each line also has its own speaker.
+    'number-pictures': { ...PLAIN, anyMissPaysNothing: true, revealAfterMisses: 2 },
   });
 
 export function kindTraits(kind: EnglishItemKind): EnglishKindTraits {

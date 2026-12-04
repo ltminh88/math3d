@@ -138,7 +138,8 @@ async function tapWrongChoice(page: Page, tap: boolean): Promise<void> {
     expected.kind === 'order-words' ||
     expected.kind === 'trace-letter' ||
     expected.kind === 'same-initial-sound' ||
-    expected.kind === 'true-false'
+    expected.kind === 'true-false' ||
+    expected.kind === 'number-pictures'
   ) {
     throw new Error('not a choice-kind round');
   }

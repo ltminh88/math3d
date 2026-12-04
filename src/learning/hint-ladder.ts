@@ -22,11 +22,11 @@ export function createHintState(): HintState {
   return { rung: 0, wrongAttempts: 0, hintsTaken: 0, revealed: false };
 }
 
-/** Register a wrong answer. The third wrong answer jumps to rung 5 (worked answer). */
-export function recordWrong(state: HintState): HintState {
+/** Register a wrong answer. The third (or `maxAttempts`-th) wrong answer jumps to rung 5 (worked answer). */
+export function recordWrong(state: HintState, maxAttempts: number = MAX_ATTEMPTS): HintState {
   if (state.revealed) return state;
   const wrongAttempts = state.wrongAttempts + 1;
-  return wrongAttempts >= MAX_ATTEMPTS
+  return wrongAttempts >= maxAttempts
     ? { ...state, wrongAttempts, rung: 5, revealed: true }
     : { ...state, wrongAttempts };
 }

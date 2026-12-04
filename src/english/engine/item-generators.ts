@@ -17,6 +17,7 @@ import { letterPickItem } from './items/letter-pick-item';
 import { listenPickPictureItem } from './items/listen-pick-picture-item';
 import { listenSentenceItem } from './items/listen-sentence-item';
 import { matchPairsItem } from './items/match-pairs-item';
+import { numberPicturesItem } from './items/number-pictures-item';
 import { orderWordsItem } from './items/order-words-item';
 import { readAnswerItem } from './items/read-answer-item';
 import { traceLetterItem } from './items/trace-letter-item';
@@ -56,5 +57,7 @@ export function generateItem(
       return initialSoundItem(skillId, tier, unit, rng);
     case 'true-false':
       return trueFalseItem(skillId, rng);
+    case 'number-pictures':
+      return numberPicturesItem(skillId, unit, rng);
   }
 }

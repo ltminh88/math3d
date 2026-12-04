@@ -3,9 +3,19 @@
 import type { EnglishItemKind, EnglishSkillId } from '../english-types';
 import { LOOK_WB_OWN_SKILL_IDS } from '../look-skill-ids';
 
+/** The one kind each workbook-own skill makes. */
+const LOOK_WB_OWN_KINDS: Readonly<Record<string, EnglishItemKind>> = {
+  'en-lwb-true-false': 'true-false',
+  'en-lwb-picture-order': 'number-pictures',
+};
+
 /** Which item kinds a skill can generate (2A owns the word/sentence banks). */
 export function kindsForSkill(skillId: EnglishSkillId): readonly EnglishItemKind[] {
-  if (LOOK_WB_OWN_SKILL_IDS.includes(skillId)) return ['true-false'];
+  if (LOOK_WB_OWN_SKILL_IDS.includes(skillId)) {
+    const kind = LOOK_WB_OWN_KINDS[skillId];
+    if (!kind) throw new Error(`kindsForSkill: no kind for workbook skill ${skillId}`);
+    return [kind];
+  }
   // The four new-kind skills first: the old prefix rules below would
   // mis-capture them (`en-look-trace` → the Look fallthrough, the CEC three
   // → the order/fill default).

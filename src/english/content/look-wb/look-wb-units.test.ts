@@ -42,7 +42,7 @@ describe('look-wb placeholder units', () => {
     const wbIds = ENGLISH_BOOKS['look-wb'].skillIds;
     expect(wbIds.slice(0, ENGLISH_BOOKS.look.skillIds.length)).toEqual(ENGLISH_BOOKS.look.skillIds);
     const own = wbIds.filter((id) => id.startsWith('en-lwb-'));
-    expect(own).toEqual(['en-lwb-true-false']);
+    expect(own).toEqual(['en-lwb-true-false', 'en-lwb-picture-order']);
     expect(wbIds).toHaveLength(ENGLISH_BOOKS.look.skillIds.length + own.length);
     const rng = mulberry32(3);
     for (const id of own) {

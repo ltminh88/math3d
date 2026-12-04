@@ -36,6 +36,13 @@ const isNonEmptyString = (v: unknown): v is string => typeof v === 'string' && v
 const isStringArray = (v: unknown): v is readonly string[] =>
   Array.isArray(v) && v.every((x) => typeof x === 'string');
 
+/** Every index 0..n-1 exactly once. */
+function isOrderOf(v: unknown, n: number): boolean {
+  if (!Array.isArray(v) || v.length !== n) return false;
+  if (!v.every((i) => Number.isInteger(i) && i >= 0 && i < n)) return false;
+  return new Set(v).size === n;
+}
+
 function isPictureChoice(v: unknown): boolean {
   return isRecord(v) && isNonEmptyString(v.word) && isNonEmptyString(v.picture);
 }
@@ -126,6 +133,15 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
         return false;
       if (!v.pictures.every(isNonEmptyString)) return false;
       return isNonEmptyString(v.sentence) && typeof v.answer === 'boolean';
+    }
+    case 'number-pictures': {
+      if (!isStringArray(v.lines) || v.lines.length < 1 || v.lines.length > 4) return false;
+      if (!v.lines.every(isNonEmptyString)) return false;
+      if (!isStringArray(v.pictures) || v.pictures.length < 3 || v.pictures.length > 4)
+        return false;
+      if (!v.pictures.every(isNonEmptyString)) return false;
+      if (new Set(v.pictures).size !== v.pictures.length) return false;
+      return isOrderOf(v.order, v.pictures.length);
     }
     default:
       return false;
