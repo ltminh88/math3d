@@ -493,6 +493,18 @@ const MIN_TRUE_FALSE_DISTINCT = 650;
  */
 const MIN_NUMBER_PICTURES_SHORT_DISTINCT = 10;
 const MIN_NUMBER_PICTURES_DISTINCT = 195;
+/**
+ * Spelling, sentence match and picture fill, measured 2026-12-04 the same way (signature: the word
+ * and its extra letter; the sentences in board order; the sentence and its options). Spelling:
+ * stage 2 233, stage 9 502, stage 11 92 (CVC words only, 7 of them taught by then). Sentence
+ * match: stage 2 124 (6 sentences), stage 21 1943. Picture fill on the U2 toys bank, tier 2: 360.
+ */
+const MIN_SPELL_FIRST_DISTINCT = 210;
+const MIN_SPELL_DISTINCT = 450;
+const MIN_SPELL_CVC_DISTINCT = 85;
+const MIN_SENTENCE_MATCH_FIRST_DISTINCT = 110;
+const MIN_SENTENCE_MATCH_DISTINCT = 1700;
+const MIN_PICTURE_FILL_DISTINCT = 320;
 
 describe('LOOK workbook repeat rows', () => {
   it('true-false clears its distinct-items bar', () => {
@@ -518,6 +530,49 @@ describe('LOOK workbook repeat rows', () => {
       }, POOL_OPTS);
       expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(bar);
     }
+  });
+
+  it('spelling clears its distinct-words bar, before lesson 7 and on CVC words after it', () => {
+    for (const [stage, bar] of [
+      [2, MIN_SPELL_FIRST_DISTINCT],
+      [9, MIN_SPELL_DISTINCT],
+      [11, MIN_SPELL_CVC_DISTINCT],
+    ] as const) {
+      const unit = lookWbUnitForStage(stage);
+      const count = countSignatures((rng) => {
+        const item = generateItem('en-lwb-spell', 'order-words', 1, unit, rng);
+        if (item.kind !== 'order-words') throw new Error(`unexpected kind ${item.kind}`);
+        return `${item.words.join('')}+${item.extraTiles?.join('') ?? ''}`;
+      }, POOL_OPTS);
+      expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(bar);
+    }
+  });
+
+  it('sentence match clears its distinct-boards bar, at its first stage and its last', () => {
+    for (const [stage, bar] of [
+      [2, MIN_SENTENCE_MATCH_FIRST_DISTINCT],
+      [21, MIN_SENTENCE_MATCH_DISTINCT],
+    ] as const) {
+      const unit = lookWbUnitForStage(stage);
+      const count = countSignatures((rng) => {
+        const item = generateItem('en-lwb-sentence-match', 'match-pairs', 1, unit, rng);
+        if (item.kind !== 'match-pairs') throw new Error(`unexpected kind ${item.kind}`);
+        return item.pairs.map((p) => p.word).join('|');
+      }, POOL_OPTS);
+      expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(bar);
+    }
+  });
+
+  it('picture fill clears its distinct-items bar on a toy-unit pattern skill', () => {
+    const unit = lookWbUnitForStage(3);
+    const count = countSignatures((rng) => {
+      const item = generateItem('en-look-u2-pattern', 'fill-pattern', 2, unit, rng, {
+        optionPictures: true,
+      });
+      if (item.kind !== 'fill-pattern') throw new Error(`unexpected kind ${item.kind}`);
+      return `${item.sentence.join(' ')}|${item.options.join(',')}`;
+    }, POOL_OPTS);
+    expect(count.distinct).toBeGreaterThanOrEqual(MIN_PICTURE_FILL_DISTINCT);
   });
 });
 

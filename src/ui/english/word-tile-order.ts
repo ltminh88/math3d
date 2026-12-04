@@ -1,9 +1,11 @@
 // Word-tile order (Phase 1B): tap tiles into the slots to build the sentence,
 // then tap Check. Tap-to-place only — no drag, so touch and keyboard play the
 // same way (every tile is a real <button>). A wrong order stays in the slots
-// for the child to rearrange.
+// for the child to rearrange. A spelling item (LOOK workbook) shows the word's
+// picture and lays letter tiles, maybe with one extra letter that fits no slot.
 import type { OrderWordsItem } from '../../english/english-types';
 import { createUiButton } from '../kit/ui-button';
+import { pictureEl } from './english-picture';
 import { tei } from './english-strings';
 import {
   type EnglishWidget,
@@ -13,6 +15,18 @@ import {
   renderGloss,
   widgetRoot,
 } from './english-widget-layout';
+import { helpPlacement, revealPlacement } from './word-tile-placement';
+
+function shuffledTiles(item: OrderWordsItem): string[] {
+  const order = [...item.words, ...(item.extraTiles ?? [])];
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j] as string, order[i] as string];
+  }
+  const solved = item.words.every((word, i) => order[i] === word);
+  if (solved && order.length > 1) order.push(order.shift() as string);
+  return order;
+}
 
 export function mountWordTileOrder(
   item: OrderWordsItem,
@@ -20,21 +34,59 @@ export function mountWordTileOrder(
   options: EnglishWidgetOptions,
 ): EnglishWidget {
   const doc = options.doc ?? document;
-  const { root, body, gloss } = widgetRoot(item, tei('cueOrder'), doc, options);
+  const spelling = item.picture !== undefined;
+  const cue = spelling ? tei('cueSpell') : tei('cueOrder');
+  const { root, body, gloss } = widgetRoot(item, cue, doc, options);
+  if (spelling) {
+    root.classList.add('english-spell');
+    const picture = doc.createElement('p');
+    picture.className = 'english-prompt english-prompt--picture english-spell__picture';
+    picture.appendChild(pictureEl(item.picture as string, doc));
+    body.appendChild(picture);
+  }
   const question = questionParagraph(item.question, doc);
   if (question) body.appendChild(question);
   const slots = doc.createElement('div');
   slots.className = 'english-slots';
   slots.setAttribute('role', 'group');
-  slots.setAttribute('aria-label', tei('cueOrder'));
+  slots.setAttribute('aria-label', cue);
   const bank = doc.createElement('div');
   bank.className = 'english-bank';
   bank.setAttribute('role', 'group');
 
   let done = false;
   const tiles: HTMLButtonElement[] = [];
+  const texts: string[] = [];
+  const slotEls = (): HTMLElement[] => [...slots.children] as HTMLElement[];
+  const slotTileIds = (): (number | null)[] =>
+    slotEls().map((slot) => {
+      const tile = slot.querySelector<HTMLElement>('.english-tile');
+      return tile ? Number(tile.dataset.tileId) : null;
+    });
   const slotWords = (): string[] =>
-    [...slots.querySelectorAll('.english-tile')].map((t) => t.textContent ?? '');
+    slotTileIds()
+      .filter((id): id is number => id !== null)
+      .map((id) => texts[id] as string);
+
+  const refreshCheck = () => {
+    check.disabled = done || slotWords().length !== item.words.length;
+  };
+
+  const help = () => {
+    if (done) return;
+    const move = helpPlacement(item.words, texts, slotTileIds());
+    if (!move) return;
+    const slot = slotEls()[move.slot] as HTMLElement;
+    const occupant = slot.querySelector('.english-tile');
+    if (occupant) {
+      occupant.classList.remove('wrong');
+      bank.appendChild(occupant);
+    }
+    const tile = tiles[move.tile] as HTMLButtonElement;
+    tile.classList.remove('wrong');
+    slot.appendChild(tile);
+    refreshCheck();
+  };
 
   const check = createUiButton(
     {
@@ -45,7 +97,7 @@ export function mountWordTileOrder(
         if (verdict.correct) {
           done = true;
           for (const tile of tiles) {
-            tile.classList.add('correct');
+            if (tile.parentElement !== bank) tile.classList.add('correct');
             tile.disabled = true;
           }
           check.disabled = true;
@@ -54,6 +106,8 @@ export function mountWordTileOrder(
           for (const tile of slots.querySelectorAll('.english-tile')) {
             tile.classList.add('wrong');
           }
+          check.disabled = true;
+          if (verdict.help) help();
         }
       },
     },
@@ -61,10 +115,6 @@ export function mountWordTileOrder(
   );
   check.classList.add('english-check');
   check.disabled = true;
-
-  const refreshCheck = () => {
-    check.disabled = done || slotWords().length !== item.words.length;
-  };
 
   /** One tap moves the tile: bank -> first empty slot, slot -> back to the bank. */
   const toggleTile = (tile: HTMLButtonElement) => {
@@ -74,26 +124,23 @@ export function mountWordTileOrder(
     if (inSlot) {
       bank.appendChild(tile);
     } else {
-      const empty = [...slots.children].find((s) => s.childElementCount === 0);
+      const empty = slotEls().find((s) => s.childElementCount === 0);
       if (empty) empty.appendChild(tile);
     }
     refreshCheck();
   };
 
-  const bankOrder = [...item.words];
-  for (let i = bankOrder.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [bankOrder[i], bankOrder[j]] = [bankOrder[j] as string, bankOrder[i] as string];
-  }
-  for (const word of bankOrder) {
+  for (const word of shuffledTiles(item)) {
     const tile = createUiButton(
       { label: word, variant: 'secondary', onClick: () => toggleTile(tile) },
       doc,
     );
     tile.classList.add('english-choice', 'english-tile');
+    tile.dataset.tileId = String(tiles.length);
     tile.lang = 'en';
     tile.translate = false;
     tiles.push(tile);
+    texts.push(word);
     bank.appendChild(tile);
   }
   for (let i = 0; i < item.words.length; i++) {
@@ -107,34 +154,23 @@ export function mountWordTileOrder(
     element: root,
     revealAnswer() {
       done = true;
-      for (const slot of [...slots.children]) slot.textContent = '';
-      for (const [index, word] of item.words.entries()) {
-        const tile = tiles.find((t) => t.textContent === word) as HTMLButtonElement;
-        (slots.children[index] as HTMLElement).appendChild(tile);
+      for (const tile of tiles) bank.appendChild(tile);
+      for (const [index, id] of revealPlacement(item.words, texts).entries()) {
+        const tile = tiles[id] as HTMLButtonElement;
+        (slotEls()[index] as HTMLElement).appendChild(tile);
         tile.classList.add('correct');
+      }
+      for (const tile of tiles) {
+        tile.classList.remove('wrong');
         tile.disabled = true;
       }
       check.disabled = true;
     },
-    helpOnce() {
-      if (done) return;
-      // R143: each hint places the next word that is not in its own slot yet
-      // (rung 1 → the first word, rung 2 → the second). A tile sitting in
-      // the wrong slot goes back to the bank first, so the hint never shows
-      // a word in the wrong place and never moves a word already right.
-      const nextIndex = item.words.findIndex((word, i) => {
-        const tile = slots.children[i]?.querySelector('.english-tile');
-        return (tile?.textContent ?? '') !== word;
-      });
-      if (nextIndex === -1) return;
-      const word = item.words[nextIndex] as string;
-      const tile = tiles.find((t) => t.textContent === word) as HTMLButtonElement;
-      const slot = slots.children[nextIndex] as HTMLElement;
-      const occupant = slot.querySelector('.english-tile');
-      if (occupant) bank.appendChild(occupant);
-      slot.appendChild(tile);
-      refreshCheck();
-    },
+    // R143: each hint places the next word that is not in its own slot yet
+    // (rung 1 → the first word, rung 2 → the second). A tile sitting in
+    // the wrong slot goes back to the bank first, so the hint never shows
+    // a word in the wrong place and never moves a word already right.
+    helpOnce: help,
     showGloss() {
       renderGloss(gloss, options, doc);
     },

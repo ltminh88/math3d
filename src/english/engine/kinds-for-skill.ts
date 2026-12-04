@@ -7,6 +7,8 @@ import { LOOK_WB_OWN_SKILL_IDS } from '../look-skill-ids';
 const LOOK_WB_OWN_KINDS: Readonly<Record<string, EnglishItemKind>> = {
   'en-lwb-true-false': 'true-false',
   'en-lwb-picture-order': 'number-pictures',
+  'en-lwb-spell': 'order-words',
+  'en-lwb-sentence-match': 'match-pairs',
 };
 
 /** Which item kinds a skill can generate (2A owns the word/sentence banks). */

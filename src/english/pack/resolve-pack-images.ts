@@ -41,6 +41,17 @@ export function resolvePackImages(
         return item.picture?.startsWith(REF)
           ? { ...item, picture: imageFor(item.picture) ?? bankPicture(item.prompt) }
           : item;
+      case 'order-words':
+        return item.picture?.startsWith(REF)
+          ? { ...item, picture: resolve(item.picture, item.words.join('')) }
+          : item;
+      case 'fill-pattern':
+        return item.optionPictures?.some((p) => p.startsWith(REF))
+          ? {
+              ...item,
+              optionPictures: item.optionPictures.map((p, i) => resolve(p, item.options[i] ?? '')),
+            }
+          : item;
       case 'true-false':
       case 'number-pictures':
         return item.pictures.some((p) => p.startsWith(REF))

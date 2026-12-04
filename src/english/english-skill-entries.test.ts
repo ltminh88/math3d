@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { skillKey } from '../learning/fact-key';
+import { isWorkbookOnlyKey } from '../learning/workbook-only-keys';
+import { isEnglishSkillPlannable } from './engine/item-planner';
 import { ENGLISH_ENTRIES, ENGLISH_SKILL_IDS } from './english-skill-entries';
 import { LOOK_SKILL_IDS, LOOK_WB_OWN_SKILL_IDS } from './look-skill-ids';
 
@@ -21,19 +24,31 @@ describe('english skill entries', () => {
     ]);
   });
 
-  it('entries are family english with no SGK lesson: 52 CEC + 46 Look + 2 workbook', () => {
-    expect(ENGLISH_ENTRIES).toHaveLength(100);
+  it('entries are family english with no SGK lesson: 52 CEC + 46 Look + 4 workbook', () => {
+    const own = [
+      'en-lwb-true-false',
+      'en-lwb-picture-order',
+      'en-lwb-spell',
+      'en-lwb-sentence-match',
+    ];
+    expect(ENGLISH_ENTRIES).toHaveLength(102);
     expect(ENGLISH_ENTRIES.map((e) => e.id)).toEqual([
       ...ENGLISH_SKILL_IDS,
       ...LOOK_SKILL_IDS,
-      'en-lwb-true-false',
-      'en-lwb-picture-order',
+      ...own,
     ]);
-    expect(LOOK_WB_OWN_SKILL_IDS).toEqual(['en-lwb-true-false', 'en-lwb-picture-order']);
+    expect(LOOK_WB_OWN_SKILL_IDS).toEqual(own);
     for (const e of ENGLISH_ENTRIES) {
       expect(e.family).toBe('english');
       expect(e.lessons).toEqual([]);
       expect(e.lesson).toBe('');
+    }
+  });
+
+  it('no workbook skill is plannable by Leitner, daily practice or the sticker book', () => {
+    for (const id of LOOK_WB_OWN_SKILL_IDS) {
+      expect(isEnglishSkillPlannable(id), id).toBe(false);
+      expect(isWorkbookOnlyKey(skillKey(id)), id).toBe(true);
     }
   });
 });

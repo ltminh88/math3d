@@ -24,7 +24,7 @@ import type { LevelLearning } from '../../levels/shared/level-types';
 import { StepMissBudget } from '../../levels/shared/step-miss-budget';
 import { appSettings } from '../../store/app-settings';
 import { activeLearner } from '../active-learner';
-import { kindTraits } from './english-kind-traits';
+import { autoHelpAfterMisses, kindTraits } from './english-kind-traits';
 import type { EnglishRunLive } from './english-run';
 import type { EnglishRunSpeech } from './english-run-speech';
 import type { EnglishRunShell } from './english-run-widgets';
@@ -74,16 +74,23 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   // generating from it would throw on an empty pool.
   const unit =
     planned.source === 'review' ? (ctx.reviewUnitFor?.(planned.skillId) ?? ctx.unit) : ctx.unit;
-  // A stored pack item joins when its skill + kind match the planned round.
+  // A stored pack item joins when its skill + kind (and picture fill or not) match the round.
+  const optionPictures = planned.optionPictures === true;
   const packIndex = ctx.packItems.findIndex(
-    (p, i) => !ctx.usedPack.has(i) && p.skillId === planned.skillId && p.kind === planned.kind,
+    (p, i) =>
+      !ctx.usedPack.has(i) &&
+      p.skillId === planned.skillId &&
+      p.kind === planned.kind &&
+      (p.kind === 'fill-pattern' && p.optionPictures !== undefined) === optionPictures,
   );
   let item: EnglishItem;
   if (packIndex >= 0) {
     ctx.usedPack.add(packIndex);
     item = ctx.packItems[packIndex] as EnglishItem;
   } else {
-    item = generateItem(planned.skillId, planned.kind, tier, unit, learning.rng);
+    item = generateItem(planned.skillId, planned.kind, tier, unit, learning.rng, {
+      optionPictures,
+    });
   }
   const budget = new StepMissBudget();
   const startedAt = performance.now();
@@ -93,20 +100,23 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
    * `wrongAnswers`, which only ever holds real picks. */
   let traceMisses = 0;
   shell.roundEl.textContent = tei('roundOf', { n: ctx.round + 1, total: ctx.total });
-  ctx.setLive({
-    round: ctx.round + 1,
-    total: ctx.total,
-    done: false,
-    skillId: planned.skillId,
-    item,
-    hintRung: 0,
-  });
+  const showRung = (hintRung: number) =>
+    ctx.setLive({
+      round: ctx.round + 1,
+      total: ctx.total,
+      done: false,
+      skillId: planned.skillId,
+      item,
+      hintRung,
+    });
+  showRung(0);
   shell.feedback.textContent = '';
   shell.nextButton.hidden = true;
   // R143: the hint is usable before the first miss — a button disabled
   // until the first mistake is why "Gợi ý" looked dead when tapped.
   shell.hintButton.disabled = false;
   const { anyMissPaysNothing, revealAfterMisses } = kindTraits(item.kind);
+  const autoHelpAt = autoHelpAfterMisses(item);
   shell.hintButton.hidden = anyMissPaysNothing;
 
   let widget: EnglishWidget | null = null;
@@ -126,8 +136,14 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
         shell.nextButton.hidden = false;
         return { correct: false, reveal: true };
       }
-      shell.say(tei(englishWrongFeedback(item)));
       shell.hintButton.disabled = false;
+      if (budget.hint.wrongAttempts === autoHelpAt) {
+        budget.noteAssisted();
+        showRung(Math.max(budget.hint.rung, 1));
+        shell.say(tei('spellLetterPlaced'));
+        return { correct: false, reveal: false, help: true };
+      }
+      shell.say(tei(englishWrongFeedback(item)));
       return { correct: false, reveal: false };
     },
     onSolved: () => {
@@ -141,14 +157,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     // live rung shows a hint was used so e2e can observe it.
     onHintUsed: () => {
       budget.noteAssisted();
-      ctx.setLive({
-        round: ctx.round + 1,
-        total: ctx.total,
-        done: false,
-        skillId: planned.skillId,
-        item,
-        hintRung: Math.max(budget.hint.rung, 1),
-      });
+      showRung(Math.max(budget.hint.rung, 1));
     },
   };
   // Tier 3 listen-only (3B): hide the word once audio exists for it.
@@ -163,14 +172,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   shell.hintButton.onclick = () => {
     if (!widget || anyMissPaysNothing || shell.nextButton.hidden === false) return;
     const rung = budget.takeHint(2);
-    ctx.setLive({
-      round: ctx.round + 1,
-      total: ctx.total,
-      done: false,
-      skillId: planned.skillId,
-      item,
-      hintRung: rung,
-    });
+    showRung(rung);
     if (rung === 1) {
       // R143: on a word-order item the first hint must do something visible,
       // not just a line of encouragement — it places the first word. The

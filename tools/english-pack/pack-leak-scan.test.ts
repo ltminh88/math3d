@@ -154,3 +154,48 @@ describe('collectPackStrings: number-pictures items', () => {
     expect(strings.some((s) => s.includes('board-key'))).toBe(false);
   });
 });
+
+describe('collectPackStrings: workbook variants', () => {
+  it('collects the sentences of a sentence board, never the option or spelling picture keys', () => {
+    const strings = collectPackStrings({
+      'look-wb': {
+        version: 1,
+        book: 'look-wb',
+        stages: {
+          '6': {
+            items: [
+              {
+                kind: 'match-pairs',
+                skillId: 'en-lwb-sentence-match',
+                source: 'pack',
+                pairs: [
+                  { word: 'Numbat sits by the lake.', picture: 'img:numbat-key' },
+                  { word: 'Bilby runs to the hill.', picture: 'img:bilby-key' },
+                ],
+              },
+              {
+                kind: 'fill-pattern',
+                skillId: 'en-look-u2-pattern',
+                source: 'pack',
+                sentence: ['Platypus', 'swims', 'in', 'water'],
+                blankIndex: 3,
+                options: ['water', 'sand'],
+                optionPictures: ['img:option-key-water', 'img:option-key-sand'],
+              },
+              {
+                kind: 'order-words',
+                skillId: 'en-lwb-spell',
+                source: 'pack',
+                words: ['c', 'a', 't'],
+                picture: 'img:spell-key-cat',
+              },
+            ],
+          },
+        },
+      },
+    });
+    expect(strings).toContain('Numbat sits by the lake.');
+    expect(strings).toContain('Platypus swims in water');
+    expect(strings.some((s) => s.includes('-key'))).toBe(false);
+  });
+});

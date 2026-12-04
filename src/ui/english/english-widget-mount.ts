@@ -6,7 +6,7 @@ import { keyWordForLetter } from '../../english/content/look/look-phonics';
 import { LOOK_WORD_BANK } from '../../english/content/look/look-units';
 import { ENGLISH_WORD_BANK } from '../../english/content/word-bank';
 import type { EnglishItem } from '../../english/english-types';
-import { kindTraits } from './english-kind-traits';
+import { isSentenceMatch, isSpellItem, kindTraits } from './english-kind-traits';
 import type {
   EnglishWidget,
   EnglishWidgetHooks,
@@ -23,6 +23,7 @@ import { mountTapPairMatcher } from './tap-pair-matcher';
 import { mountTraceLetterPad } from './trace-letter-pad';
 import { mountTrueFalseCard } from './true-false-card';
 import { mountWordTileOrder } from './word-tile-order';
+import './look-wb-variants.css';
 
 /**
  * Word → gloss pairs the widget reveals after the item is done. Looked up in
@@ -50,7 +51,7 @@ export function glossesFor(item: EnglishItem): { word: string; vi: string }[] {
         : item.kind === 'fill-pattern'
           ? [item.sentence[item.blankIndex] as string]
           : item.kind === 'match-pairs'
-            ? item.pairs.map((p) => p.word)
+            ? item.pairs.flatMap((p) => (isSentenceMatch(item) ? p.word.split(' ') : [p.word]))
             : item.kind === 'trace-letter'
               ? [item.letter]
               : item.kind === 'listen-choose-sentence'
@@ -63,7 +64,9 @@ export function glossesFor(item: EnglishItem): { word: string; vi: string }[] {
                       ? item.sentence.split(' ')
                       : item.kind === 'number-pictures'
                         ? item.lines.join(' ').split(' ')
-                        : item.words.map(singular).filter((w) => byWord.has(w));
+                        : isSpellItem(item)
+                          ? [item.words.join('')]
+                          : item.words.map(singular).filter((w) => byWord.has(w));
   const out: { word: string; vi: string }[] = [];
   for (const word of words) {
     // Sentences carry their punctuation (R271: listen-choose punctuates the
@@ -96,8 +99,9 @@ export function speakTextFor(item: EnglishItem): string {
         ? `${item.question} ${item.sentence.join(' ')}`
         : item.sentence.join(' ');
     case 'match-pairs':
-      return item.pairs.map((p) => p.word).join(', ');
+      return item.pairs.map((p) => p.word).join(isSentenceMatch(item) ? ' ' : ', ');
     case 'order-words':
+      if (isSpellItem(item)) return item.words.join('');
       return item.question ? `${item.question} ${item.words.join(' ')}` : item.words.join(' ');
     case 'trace-letter':
       return item.letter;

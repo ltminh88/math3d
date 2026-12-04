@@ -1,6 +1,6 @@
 // Leak scan for the deploy folder: no static file may carry pack text. Pack
 // strings are the content leaves of every item (metadata such as kind,
-// skillId, source and picture keys (`picture`, `pictures`) is excluded —
+// skillId, source and picture keys (`picture`, `pictures`, `optionPictures`) is excluded —
 // those legitimately appear in the bundle), every string array joined by spaces, the JSON form of word
 // arrays (`words`, `sentence`, `text`, `lines` — how a bundle would hold them), and
 // the image data. Only the emitted function itself is skipped. Results name
@@ -14,7 +14,15 @@ export const MIN_LEAK_LENGTH = 12;
 /** Minimum length for a pack string with a space (a phrase or sentence). */
 export const MIN_SPACED_LEAK_LENGTH = 8;
 export const PACK_FUNCTION_PATH = 'api/english-pack.mjs';
-const METADATA_KEYS = new Set(['kind', 'skillId', 'source', 'case', 'picture', 'pictures']);
+const METADATA_KEYS = new Set([
+  'kind',
+  'skillId',
+  'source',
+  'case',
+  'picture',
+  'pictures',
+  'optionPictures',
+]);
 const WORD_ARRAY_KEYS = new Set(['words', 'sentence', 'text', 'lines']);
 
 /** Content strings of `value` (and joined string arrays); JSON forms of word arrays into `jsonOut`. */

@@ -3,6 +3,7 @@
 // locks the widget.
 import { expectedOf } from '../../english/engine/answer-check';
 import type { FillPatternItem } from '../../english/english-types';
+import { pictureEl } from './english-picture';
 import { tei } from './english-strings';
 import {
   choiceButton,
@@ -14,6 +15,22 @@ import {
   renderGloss,
   widgetRoot,
 } from './english-widget-layout';
+
+/** The workbook's picture fill: the option's picture sits beside its word. */
+function addOptionPicture(
+  button: HTMLButtonElement,
+  picture: string,
+  word: string,
+  doc: Document,
+): void {
+  const art = doc.createElement('span');
+  art.className = 'english-fill-option__picture';
+  art.setAttribute('aria-hidden', 'true');
+  art.appendChild(pictureEl(picture, doc));
+  button.textContent = '';
+  button.append(art, englishWordEl(word, doc));
+  button.classList.add('english-fill-option');
+}
 
 export function mountFillChoice(
   item: FillPatternItem,
@@ -64,6 +81,8 @@ export function mountFillChoice(
       doc,
       true,
     );
+    const picture = item.optionPictures?.[index];
+    if (picture) addOptionPicture(button, picture, option, doc);
     grid.appendChild(button);
     return button;
   });

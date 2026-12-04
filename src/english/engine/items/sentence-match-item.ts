@@ -1,0 +1,42 @@
+// Sentence-match generator (LOOK workbook, pure): 2 or 3 written sentences the stage has the words
+// for, each paired with its own picture. No two pictures on a board are equal or look alike, and
+// the content tests make sure no sentence also fits another picture it can share a board with.
+import { type Rng, shuffle } from '../../../learning/seeded-rng';
+import { lookWordByName } from '../../content/look/look-units';
+import { lookAlike } from '../../content/look-wb/look-wb-look-alike-families';
+import { MATCH_SENTENCES, type MatchSentence } from '../../content/look-wb/look-wb-match-sentences';
+import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
+
+function pictureOf(entry: MatchSentence): string {
+  const picture = lookWordByName(entry.word)?.picture;
+  if (!picture) throw new Error(`sentence-match: no LOOK picture for "${entry.word}"`);
+  return picture;
+}
+
+export function sentenceMatchItem(
+  skillId: EnglishSkillId,
+  unit: EnglishUnit,
+  rng: Rng,
+): EnglishItem {
+  const size = rng() < 0.3 ? 2 : 3;
+  const chosen: MatchSentence[] = [];
+  for (const entry of shuffle(
+    rng,
+    MATCH_SENTENCES.filter((e) => e.minStage <= unit.stage),
+  )) {
+    if (chosen.length === size) break;
+    const clashes = chosen.some(
+      (c) => lookAlike(c.word, entry.word) || pictureOf(c) === pictureOf(entry),
+    );
+    if (!clashes) chosen.push(entry);
+  }
+  if (chosen.length < size) {
+    throw new Error(`sentence-match: not enough sentences for workbook stage ${unit.stage}`);
+  }
+  return {
+    kind: 'match-pairs',
+    skillId,
+    source: 'own',
+    pairs: chosen.map((entry) => ({ word: entry.sentence, picture: pictureOf(entry) })),
+  };
+}

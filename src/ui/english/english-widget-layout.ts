@@ -11,7 +11,7 @@ import { tei } from './english-strings';
 
 export interface EnglishWidgetHooks {
   /** One user action; the run checks it and returns the verdict. */
-  onAttempt(attempt: EnglishAttempt): { correct: boolean; reveal: boolean };
+  onAttempt(attempt: EnglishAttempt): { correct: boolean; reveal: boolean; help?: boolean };
   /** The widget calls this when the item is fully solved (right answer, all pairs matched). */
   onSolved(): void;
   /**

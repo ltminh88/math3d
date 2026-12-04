@@ -107,3 +107,35 @@ describe('resolvePackImages: number-pictures pictures', () => {
     expect(out).toEqual({ ...board, pictures: ['🐦', DOG, '🖼️'] });
   });
 });
+
+describe('resolvePackImages: workbook spelling and picture fill', () => {
+  it('swaps the spelling picture, falling back to the bank picture of the spelled word', () => {
+    const spell: EnglishItem = {
+      kind: 'order-words',
+      skillId: 'en-lwb-spell',
+      source: 'pack',
+      words: ['c', 'a', 't'],
+      picture: 'img:missing',
+    };
+    const [fallback, swapped] = resolvePackImages(
+      pack([spell, { ...spell, picture: 'img:dog' }], { dog: DOG }),
+      bank,
+    );
+    expect(fallback).toEqual({ ...spell, picture: '🐱' });
+    expect(swapped).toEqual({ ...spell, picture: DOG });
+  });
+
+  it('swaps each option picture, an unknown one to the bank picture or the placeholder', () => {
+    const fill: EnglishItem = {
+      kind: 'fill-pattern',
+      skillId: 'en-look-u8-pattern',
+      source: 'pack',
+      sentence: ['I', 'see', 'a', 'dog'],
+      blankIndex: 3,
+      options: ['dog', 'cat', 'fox'],
+      optionPictures: ['img:dog', 'img:none', 'img:none'],
+    };
+    const [out] = resolvePackImages(pack([fill], { dog: DOG }), bank);
+    expect(out).toEqual({ ...fill, optionPictures: [DOG, '🐱', '🖼️'] });
+  });
+});
