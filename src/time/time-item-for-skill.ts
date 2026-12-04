@@ -4,16 +4,15 @@
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { calendarDaysBetween, calendarWeekday, monthsDaysCount } from './calendar-generators';
+import { clockElapsedMinutes, timesOrderDigital } from './clock-elapsed-generators';
 import {
-  clockElapsedMinutes,
   clockRead5min,
   clockReadHourHalf,
   clockReadMinute,
   clockSangChieu24h,
   clockSetClock,
   romanClockHour,
-  timesOrderDigital,
-} from './clock-generators';
+} from './clock-read-generators';
 import type { TimeGenerator, TimeItem } from './time-scene-types';
 
 const GENERATORS: Readonly<Record<string, TimeGenerator>> = {
