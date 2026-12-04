@@ -137,9 +137,13 @@ export const twa = defineStrings('wrongAnswer', {
     // Nhóm 6 — đồng hồ số La Mã / sáng–chiều (roman-clock-hour / clock-sang-chieu-24h)
     clockWrongPeriodAfternoon: 'Đồng hồ chỉ {h} giờ, mà đang buổi chiều. Bạn cộng thêm 12 giờ nhé.',
     clockWrongPeriodEvening: 'Đồng hồ chỉ {h} giờ, mà đang buổi tối. Bạn cộng thêm 12 giờ nhé.',
+    clockKemWrongHour:
+      'Kim giờ đã qua số {wrong} và đang gần tới số {h} rồi. Khi đọc giờ kém, mình đọc số giờ sắp tới nhé.',
     clockFiveMin: 'Kim phút đang ở vạch {mark}. Mỗi vạch là 5 phút nhé.',
     clockRomanSubtractive: 'Bạn nhìn lại chữ La Mã nhé, chữ I đứng trước hay sau chữ {big} đó?',
     clockNearHour: 'Bạn nhìn lại kim giờ nhé, nó gần số nào nhất?',
+    clockNearMinute: 'Bạn nhìn lại kim phút nhé, đếm từng vạch 5 phút.',
+    clockNearMinuteOne: 'Bạn nhìn lại kim phút nhé, đếm thêm từng vạch nhỏ, mỗi vạch là 1 phút.',
     clockSangChieuFallback:
       'Bạn xem buổi trong đề rồi cộng thêm 12 giờ nếu là buổi chiều hay tối nhé.',
     clockRomanFallback:
@@ -426,9 +430,14 @@ export const twa = defineStrings('wrongAnswer', {
     clockWrongPeriodAfternoon:
       'The clock shows {h} o’clock, and it is the afternoon. Add 12 hours.',
     clockWrongPeriodEvening: 'The clock shows {h} o’clock, and it is the evening. Add 12 hours.',
+    clockKemWrongHour:
+      'The hour hand has passed {wrong} and is almost at {h}. When the time is "minutes to", read the hour that is coming.',
     clockFiveMin: 'The minute hand is on mark {mark}. Each mark is 5 minutes.',
     clockRomanSubtractive: 'Look at the Roman numeral again — is the I before or after the {big}?',
     clockNearHour: 'Look at the hour hand again — which number is it closest to?',
+    clockNearMinute: 'Look at the minute hand again and count the marks in fives.',
+    clockNearMinuteOne:
+      'Look at the minute hand again and count the small marks — each one is 1 minute.',
     clockSangChieuFallback:
       'Check whether it is morning or afternoon first, then add 12 hours for the afternoon or evening.',
     clockRomanFallback:

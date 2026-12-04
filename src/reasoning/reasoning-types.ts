@@ -60,6 +60,7 @@ export type Misconception =
   | 'swapped-hands'
   | 'five-min-misread'
   | 'next-hour'
+  | 'kem-wrong-hour'
   | 'am-pm-12h'
   | 'inclusive-count'
   | 'wrong-month-length'

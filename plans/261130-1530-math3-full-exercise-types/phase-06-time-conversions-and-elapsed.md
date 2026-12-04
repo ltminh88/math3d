@@ -13,7 +13,7 @@
   before N minutes, duration between two times; one new skill `time-unit-convert` (giờ↔phút,
   ngày↔giờ, tuần↔ngày, năm↔tháng); B67/B69/B79 get these through links and `mixOf`.
 - Priority: P1 (author priority 3)
-- Implementation status: pending
+- Implementation status: done (branch `reviewer/math3-p06-time`, PR not opened)
 - Review status: not reviewed
 - Owner: muse-min · Effort: 1.5d · Stackable on: 5
 
@@ -61,11 +61,11 @@
 7. Coverage table → `reports/coverage-p06.md`; gates; PR (`parity-change` only if clock shots move).
 
 ## Todo list
-- [ ] Split clock generators
-- [ ] "kém" reading + setting + explainer
-- [ ] after/before N minutes
-- [ ] `time-unit-convert` + B79 mixOf + M8
-- [ ] Fingerprint, meter, e2e, coverage table, PR
+- [x] Split clock generators
+- [x] "kém" reading + setting + explainer
+- [x] after/before N minutes
+- [x] `time-unit-convert` + B79 mixOf + M8
+- [x] Fingerprint, meter, e2e, coverage table, PR
 
 ## Success Criteria
 - "h giờ kém k" ⟺ (h−1):(60−k) for every generated item; no 24 h overflow surprises.

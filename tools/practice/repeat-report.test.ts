@@ -324,6 +324,25 @@ describe('repeat meter guard', () => {
       expect(countSkill('geo-collinear', tier, POOL_OPTS).distinct).toBeGreaterThanOrEqual(1500);
     }
   }, 60_000);
+  it('Toán P6: time forms and time-unit-convert pools clear their bars', () => {
+    // Measured 2026-12-04 (2000 draws). clock-elapsed-minutes before -> after the
+    // end-after / start-before forms: 529 / 1123 / 1385 -> 719 / 1156 / 1328 (T3 dips:
+    // half the draws now come from realistic activity windows). The T1 bar sits above
+    // the old pool, so dropping a form fails loudly. time-set-clock (kem-set from T2):
+    // 48 / 204 / 817. time-unit-convert: 14 / 123 / 177 — T1 is curriculum-bound
+    // (3 + 3 + 5 + 3 "a big unit = ? small units" facts), pinned as its ceiling.
+    const bars: Record<string, readonly [number, number, number]> = {
+      'clock-elapsed-minutes': [650, 1050, 1200],
+      'time-set-clock': [48, 180, 750],
+      'time-unit-convert': [14, 110, 160],
+    };
+    for (const [skillId, want] of Object.entries(bars))
+      for (const tier of [1, 2, 3] as const)
+        expect(
+          countSkill(skillId, tier, POOL_OPTS).distinct,
+          `${skillId} t${tier}`,
+        ).toBeGreaterThanOrEqual(want[tier - 1] as number);
+  }, 60_000);
   it('phase 05: the four new length forms widen their pools', () => {
     // Phase 5 adds one form per skill (unit-expr, choose-drawing,
     // mixed-units, from-perimeter). Each bar sits between the pre-Phase-5
@@ -395,8 +414,10 @@ describe('repeat meter guard', () => {
     // R251: B32 drops out (0.000 with forms off) — the convert split form
     // (+3 prompts per direction) grew the ml pool past the repeat bar.
     // Phase 5: B44 drops out too (0.000) — the four new length forms widen
-    // the pool B44 draws through B35's mixOf(30).
-    expect(over2.filter((n) => pct(n, false) > 0.02)).toHaveLength(18);
+    // the pool B44 draws through B35's mixOf(30). Toán P6: B69 drops out
+    // (0.000) — the end-after / start-before forms and time-unit-convert widen
+    // the time pools it draws through mixOf(66).
+    expect(over2.filter((n) => pct(n, false) > 0.02)).toHaveLength(17);
     // With forms + box advance, only the three non-table lessons stay above 2%.
     expect(over2.filter((n) => pct(n, true) > 0.02)).toHaveLength(3);
     expect(pct(8, true)).toBe(0);

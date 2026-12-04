@@ -149,6 +149,13 @@ describe('skillsOfLesson', () => {
     }
   });
 
+  it('Toán P6: time-unit-convert in B66/B67/B69; B79 reviews the clock through mixOf(66)', () => {
+    for (const n of [66, 67, 69, 79])
+      expect(skillsOfLesson(n), `B${n}`).toContain('sk:time-unit-convert');
+    for (const id of ['clock-read-5min', 'clock-elapsed-minutes', 'time-set-clock'])
+      expect(skillsOfLesson(79)).toContain(`sk:${id}`);
+  });
+
   it('no catalog skill is orphaned: every skill appears in at least one practicable lesson', () => {
     for (const s of SKILL_CATALOG) {
       // English skills live on the island, outside the 81 math lessons.

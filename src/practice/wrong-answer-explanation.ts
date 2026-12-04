@@ -164,7 +164,12 @@ export function explainWrongAnswer(input: WrongAnswerInput): WrongAnswerExplanat
     input.skillId === 'fraction-of-set-circle'
   )
     return explainFraction(ctx);
-  if (input.skillId === 'roman-clock-hour' || input.skillId === 'clock-sang-chieu-24h')
+  if (
+    input.skillId === 'roman-clock-hour' ||
+    input.skillId === 'clock-sang-chieu-24h' ||
+    input.skillId === 'clock-read-5min' ||
+    input.skillId === 'clock-read-minute'
+  )
     return explainClock(ctx);
   if (
     input.skillId === 'money-change-back' ||

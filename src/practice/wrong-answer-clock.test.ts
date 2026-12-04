@@ -50,6 +50,18 @@ const romanOpt = (id: string, r: string, correct: boolean, misconception?: Misco
   correct,
   ...(misconception ? { misconception } : {}),
 });
+const kem = (
+  id: string,
+  h: number,
+  k: number,
+  correct: boolean,
+  misconception?: Misconception,
+) => ({
+  id,
+  label: { key: 'kem', params: { h, k } },
+  correct,
+  ...(misconception ? { misconception } : {}),
+});
 const explain = (it: PracticeItem, stepIndex: number, answer: StepAnswer) =>
   explainWrongAnswer({
     skillId: it.skillId,
@@ -206,6 +218,67 @@ describe('explainWrongAnswer — group 6 clock', () => {
             const result = explain(it, s, wrong);
             if (result) expect(twa(result.key, result.params)).not.toContain('wrongAnswer.');
           });
+        }
+      }
+    }
+  });
+
+  test('kém reading: the passed hour is named, the coming hour is the answer', () => {
+    const it = clockItem('clock-read-5min', 2, 'clockStory', 7, 45, [
+      {
+        kind: 'choice',
+        prompt: { key: 'askClockKem' },
+        options: [
+          kem('o0', 8, 15, true),
+          kem('o1', 7, 15, false, 'kem-wrong-hour'),
+          kem('o2', 8, 20, false, 'near-miss'),
+        ],
+      },
+    ]);
+    expect(explain(it, 0, 'o1')).toEqual({
+      key: 'clockKemWrongHour',
+      params: { h: 8, wrong: 7 },
+    });
+    expect(explain(it, 0, 'o2')).toEqual({ key: 'clockNearMinute' });
+    expect(explain(it, 0, 'o0')).toBeNull();
+  });
+
+  test('kém reading at 12:45: the coming hour wraps to 1', () => {
+    const it = clockItem('clock-read-minute', 3, 'clockStory', 12, 45, [
+      {
+        kind: 'choice',
+        prompt: { key: 'askClockKem' },
+        options: [
+          kem('o0', 1, 15, true),
+          kem('o1', 12, 15, false, 'kem-wrong-hour'),
+          kem('o2', 1, 20, false, 'near-miss'),
+        ],
+      },
+    ]);
+    expect(explain(it, 0, 'o1')).toEqual({
+      key: 'clockKemWrongHour',
+      params: { h: 1, wrong: 12 },
+    });
+  });
+
+  test('generated read items: every wrong pick explains or keeps the generic sentence', () => {
+    for (const skillId of ['clock-read-5min', 'clock-read-minute']) {
+      for (const tier of [1, 2, 3] as const) {
+        for (let seed = 1; seed <= 50; seed++) {
+          const it = itemForSkill(skillId, mulberry32(seed), tier);
+          const step = it.steps[0];
+          if (step?.kind !== 'choice') continue;
+          const scene = it.scene as ClockScene | undefined;
+          expect(scene?.kind).toBe('clock');
+          for (const wrong of step.options.filter((o) => !o.correct)) {
+            const result = explain(it, 0, wrong.id);
+            if (result) expect(twa(result.key, result.params)).not.toContain('wrongAnswer.');
+            if (wrong.misconception === 'kem-wrong-hour')
+              expect(result).toEqual({
+                key: 'clockKemWrongHour',
+                params: { h: ((scene?.h ?? 1) % 12) + 1, wrong: scene?.h },
+              });
+          }
         }
       }
     }

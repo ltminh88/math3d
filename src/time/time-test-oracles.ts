@@ -2,6 +2,7 @@
 // (clock hands, calendar page) and from the step options, independently from the generators.
 import { numbersOfItem } from '../reasoning/reasoning-test-oracles';
 import type { ReasoningStep } from '../reasoning/reasoning-types';
+import { kemToFaceMinutes } from './time-format-strings';
 import { ROMAN, toMinutes12 } from './time-ranges';
 import type { ClockScene, MonthCalendarScene, TimeItem } from './time-scene-types';
 
@@ -16,6 +17,7 @@ export function stepValue(step: ReasoningStep | undefined): number {
     const { key, params } = correct.label;
     if (key === 'num') return Number(params?.n);
     if (key === 'digital') return Number(params?.h) * 60 + Number(params?.mm);
+    if (key === 'kem') return kemToFaceMinutes(Number(params?.h), Number(params?.k));
     if (key === 'roman') return ROMAN.indexOf(String(params?.r));
     if (key === 'hour') return Number(params?.h);
     if (key.startsWith('wd_')) return Number(key.slice(3));
