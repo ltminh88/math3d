@@ -142,6 +142,8 @@ export const twa = defineStrings('wrongAnswer', {
     clockFiveMin: 'Kim phút đang ở vạch {mark}. Mỗi vạch là 5 phút nhé.',
     clockRomanSubtractive: 'Bạn nhìn lại chữ La Mã nhé, chữ I đứng trước hay sau chữ {big} đó?',
     clockNearHour: 'Bạn nhìn lại kim giờ nhé, nó gần số nào nhất?',
+    clockNearMinute: 'Bạn nhìn lại kim phút nhé, đếm từng vạch 5 phút.',
+    clockNearMinuteOne: 'Bạn nhìn lại kim phút nhé, đếm thêm từng vạch nhỏ, mỗi vạch là 1 phút.',
     clockSangChieuFallback:
       'Bạn xem buổi trong đề rồi cộng thêm 12 giờ nếu là buổi chiều hay tối nhé.',
     clockRomanFallback:
@@ -433,6 +435,9 @@ export const twa = defineStrings('wrongAnswer', {
     clockFiveMin: 'The minute hand is on mark {mark}. Each mark is 5 minutes.',
     clockRomanSubtractive: 'Look at the Roman numeral again — is the I before or after the {big}?',
     clockNearHour: 'Look at the hour hand again — which number is it closest to?',
+    clockNearMinute: 'Look at the minute hand again and count the marks in fives.',
+    clockNearMinuteOne:
+      'Look at the minute hand again and count the small marks — each one is 1 minute.',
     clockSangChieuFallback:
       'Check whether it is morning or afternoon first, then add 12 hours for the afternoon or evening.',
     clockRomanFallback:

@@ -14,6 +14,24 @@ import type { WrongAnswerContext, WrongAnswerExplanation } from './wrong-answer-
 /** The big numeral of a subtractive pair: IV↔VI reads around V, IX↔XI around X. */
 const ROMAN_BIG: Record<number, string> = { 4: 'V', 6: 'V', 9: 'X', 11: 'X' };
 
+/** The minutes a digital or "kém" label names (kém counts down, the sign does not matter). */
+const minuteOf = (params: Record<string, string | number> | undefined): number =>
+  Number(params?.mm ?? params?.k);
+
+/** Hour hand only when the picked hour is wrong; a minutes-only miss points at the minute
+ * hand (5-minute marks, or the small 1-minute marks). */
+function nearMissHint(ctx: WrongAnswerContext): WrongAnswerExplanation {
+  const picked = ctx.option?.label;
+  const right =
+    ctx.step.kind === 'choice' ? ctx.step.options.find((o) => o.correct)?.label : undefined;
+  const timed = (key?: string) => key === 'digital' || key === 'kem';
+  if (!picked || !right || !timed(picked.key) || picked.key !== right.key)
+    return { key: 'clockNearHour' };
+  if (Number(picked.params?.h) !== Number(right.params?.h)) return { key: 'clockNearHour' };
+  const diff = Math.abs(minuteOf(picked.params) - minuteOf(right.params));
+  return { key: diff % 5 === 0 ? 'clockNearMinute' : 'clockNearMinuteOne' };
+}
+
 export function explainClock(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
   const roman = ctx.skillId === 'roman-clock-hour';
   const read = ctx.skillId === 'clock-read-5min' || ctx.skillId === 'clock-read-minute';
@@ -50,6 +68,6 @@ export function explainClock(ctx: WrongAnswerContext): WrongAnswerExplanation | 
     if (big) return { key: 'clockRomanSubtractive', params: { big } };
     return fallback;
   }
-  if (tag === 'near-miss') return { key: 'clockNearHour' };
+  if (tag === 'near-miss') return nearMissHint(ctx);
   return fallback;
 }

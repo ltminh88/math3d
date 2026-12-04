@@ -18,22 +18,37 @@ interface Activity {
   readonly from: number;
   readonly to: number;
   readonly durations: readonly number[];
+  /** Latest end the story's period word allows ("Buổi chiều" ends by 18:00). */
+  readonly endBy: number;
 }
 
 const at = (h: number, m = 0): number => h * 60 + m;
 
 const ACTIVITIES: readonly Activity[] = [
-  { id: 'Cartoon', from: at(18), to: at(19, 30), durations: [20, 25, 30] },
-  { id: 'Lesson', from: at(7), to: at(10, 30), durations: [35, 40] },
-  { id: 'Homework', from: at(19), to: at(20), durations: [30, 40, 45, 50, 60] },
-  { id: 'Football', from: at(16), to: at(17), durations: [45, 60, 75, 90] },
-  { id: 'Nap', from: at(11, 30), to: at(12, 30), durations: [30, 40, 45, 60] },
-  { id: 'Cooking', from: at(16, 30), to: at(17, 30), durations: [30, 40, 45, 50, 60] },
-  { id: 'CarTrip', from: at(7), to: at(8, 30), durations: [60, 70, 75, 80, 90, 100] },
-  { id: 'Lunch', from: at(11), to: at(11, 45), durations: [20, 25, 30] },
+  { id: 'Cartoon', from: at(18), to: at(19, 30), durations: [20, 25, 30], endBy: at(21) },
+  { id: 'Lesson', from: at(7), to: at(10, 30), durations: [35, 40], endBy: at(11, 59) },
+  { id: 'Homework', from: at(19), to: at(20), durations: [30, 40, 45, 50, 60], endBy: at(21) },
+  { id: 'Football', from: at(16), to: at(17), durations: [45, 60, 75, 90], endBy: at(18) },
+  { id: 'Nap', from: at(11, 30), to: at(12, 30), durations: [30, 40, 45, 60], endBy: at(13, 30) },
+  {
+    id: 'Cooking',
+    from: at(16, 30),
+    to: at(17, 30),
+    durations: [30, 40, 45, 50, 60],
+    endBy: at(18),
+  },
+  {
+    id: 'CarTrip',
+    from: at(7),
+    to: at(8, 30),
+    durations: [60, 70, 75, 80, 90, 100],
+    endBy: at(11, 59),
+  },
+  { id: 'Lunch', from: at(11), to: at(11, 45), durations: [20, 25, 30], endBy: at(13, 30) },
 ];
 
-const NEAR: readonly number[] = [5, -5, 10, -10, 60, -60];
+/** No ±60: the hour slip is its own trap, and n = 60 would repeat the clock. */
+const NEAR: readonly number[] = [5, -5, 10, -10, 15, -15];
 
 /** True when a start s (24 h minutes) and duration n fit the tier's rule. */
 function fitsTier(s: number, n: number, tier: SkillTier): boolean {
@@ -46,7 +61,7 @@ function fitsTier(s: number, n: number, tier: SkillTier): boolean {
 function pairsFor(act: Activity, tier: SkillTier): (readonly [number, number])[] {
   const out: (readonly [number, number])[] = [];
   for (let s = act.from; s <= act.to; s += 5)
-    for (const n of act.durations) if (fitsTier(s, n, tier)) out.push([s, n]);
+    for (const n of act.durations) if (fitsTier(s, n, tier) && s + n <= act.endBy) out.push([s, n]);
   return out;
 }
 
@@ -68,7 +83,7 @@ export function endStartItem(rng: Rng, tier: SkillTier, form: 'end' | 'start'): 
   const candidates: Candidate<readonly [number, number]>[] = [
     { value: faceOf(form === 'end' ? s - n : e + n), misconception: 'wrong-inverse' },
   ];
-  if (tier > 1)
+  if (tier > 1 && n !== 60)
     candidates.push({
       value: faceOf(form === 'end' ? e - 60 : s + 60),
       misconception: 'elapsed-hour',

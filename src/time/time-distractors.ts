@@ -154,13 +154,15 @@ const wrap12 = (x: number): number => ((x - 1) % 12) + 1;
 
 /** A choice of "kém" phrases for a shown time (h, m) with m >= 35: the right phrase
  * "{H} giờ kém {k}", then the classic bug (the passed hour h) and near misses on the
- * minutes and on the hour after. Exactly 4 options: the wrong-hour trap is always there. */
+ * minutes (always k < 30, as "kém" is read) and on the hour after. 3-4 options; the
+ * wrong-hour trap is always there. */
 export function kemChoiceStep(rng: Rng, h: number, m: number): ReasoningStep {
   const { h: H, k } = kemFromShown(h, m);
   const candidates: Candidate<{ h: number; k: number }>[] = [
     { value: { h, k }, misconception: 'kem-wrong-hour' as const },
-    { value: { h: H, k: k + 5 }, misconception: 'near-miss' as const },
   ];
+  if (k + 5 < 30)
+    candidates.push({ value: { h: H, k: k + 5 }, misconception: 'near-miss' as const });
   if (k >= 6) candidates.push({ value: { h: H, k: k - 5 }, misconception: 'near-miss' as const });
   candidates.push({ value: { h: wrap12(H + 1), k }, misconception: 'near-miss' as const });
   return {

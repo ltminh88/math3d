@@ -37,7 +37,7 @@ describe('time strings', () => {
       }),
     ).toBe('8:15, 9:30, 10:00');
     expect(renderTimePrompt({ key: 'kem', params: { h: 8, k: 15 } })).toBe('8 giờ kém 15 phút');
-    expect(renderTimePrompt({ key: 'askClockKem' })).toBe('Đồng hồ chỉ mấy giờ kém?');
+    expect(renderTimePrompt({ key: 'askClockKem' })).toBe('Đồng hồ chỉ mấy giờ kém mấy phút?');
     expect(renderTimePrompt({ key: 'askSetClockKem', params: { h: 8, k: 15 } })).toBe(
       'Đặt đồng hồ chỉ 8 giờ kém 15 phút.',
     );
@@ -45,7 +45,7 @@ describe('time strings', () => {
     expect(renderTimePrompt({ key: 'wd_1' })).toBe('Monday');
     expect(renderTimePrompt({ key: 'hour', params: { h: 8 } })).toBe("8 o'clock");
     expect(renderTimePrompt({ key: 'kem', params: { h: 8, k: 15 } })).toBe('15 minutes to 8');
-    expect(renderTimePrompt({ key: 'askClockKem' })).toBe('What time is it, minutes to the hour?');
+    expect(renderTimePrompt({ key: 'askClockKem' })).toBe('How many minutes to which hour?');
     expect(renderTimePrompt({ key: 'askSetClockKem', params: { h: 8, k: 15 } })).toBe(
       'Set the clock to 15 minutes to 8.',
     );

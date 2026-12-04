@@ -27,6 +27,7 @@ const kemReadingChecks = (i: TimeItem): void => {
   expect(wrongHour, 'the passed-hour trap is always offered').toBeDefined();
   expect(wrongHour?.label.params?.h).toBe(s.h);
   expect(wrongHour?.label.params?.k).toBe(60 - s.m);
+  for (const o of step.options) expect(Number(o.label.params?.k), 'kém k < 30').toBeLessThan(30);
 };
 
 /** True when the item is a "kém" form (reading or set-clock). */

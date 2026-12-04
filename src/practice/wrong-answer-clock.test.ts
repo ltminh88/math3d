@@ -239,7 +239,7 @@ describe('explainWrongAnswer — group 6 clock', () => {
       key: 'clockKemWrongHour',
       params: { h: 8, wrong: 7 },
     });
-    expect(explain(it, 0, 'o2')).toEqual({ key: 'clockNearHour' });
+    expect(explain(it, 0, 'o2')).toEqual({ key: 'clockNearMinute' });
     expect(explain(it, 0, 'o0')).toBeNull();
   });
 
