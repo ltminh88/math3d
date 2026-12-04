@@ -5,9 +5,11 @@
 // balls." / "There's a car.". Nouns are consonant-initial with a plain -s plural, so "a" and
 // the plural never need a special case; colours are the clearly different ones that also show
 // up on a light card. A stage names only the objects it has taught (the Starter has none, so
-// it checks colours only), and the swapped-in object never looks like one on the card.
+// it checks colours only), and the swapped-in object never looks like one on the card. A lesson
+// mostly puts its own unit's object on the card.
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import { lookWordByName } from '../../content/look/look-units';
+import { lessonDrawPool } from '../../content/look-wb/look-wb-item-rules';
 import { lookAlike } from '../../content/look-wb/look-wb-look-alike-families';
 import { TRUE_FALSE_OBJECT_WORDS } from '../../content/look-wb/look-wb-true-false-objects';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
@@ -33,6 +35,9 @@ export const TRUE_FALSE_COLORS: readonly string[] = [
 export const TRUE_FALSE_NUMBERS: readonly string[] = ['two', 'three', 'four'];
 
 export type TrueFalseTemplate = 'object' | 'color' | 'count' | 'find';
+
+/** One picture ("It's a kite.") or a row of pictures ("There are three cows."). */
+export type TrueFalseLayout = 'single' | 'row';
 
 export interface TrueFalsePair {
   readonly template: TrueFalseTemplate;
@@ -72,13 +77,16 @@ function colorPair(rng: Rng): TrueFalsePair {
   };
 }
 
-function singlePair(rng: Rng, objects: readonly TrueFalseObject[]): TrueFalsePair {
+function singlePair(
+  rng: Rng,
+  objects: readonly TrueFalseObject[],
+  main: readonly TrueFalseObject[],
+): TrueFalsePair {
   if (objects.length >= 2 && rng() < 0.5) {
-    const shown = pick(rng, objects);
-    const other = pick(
-      rng,
-      objects.filter((o) => unlike(o, [shown])),
-    );
+    const shown = pick(rng, main);
+    const others = objects.filter((o) => unlike(o, [shown]));
+    if (others.length === 0) return colorPair(rng);
+    const other = pick(rng, others);
     return {
       template: 'object',
       pictures: [pictureOf(shown.word)],
@@ -89,19 +97,27 @@ function singlePair(rng: Rng, objects: readonly TrueFalseObject[]): TrueFalsePai
   return colorPair(rng);
 }
 
-/** Three objects that look nothing alike, plus a fourth unlike all three (null: too few). */
-function findScene(rng: Rng, objects: readonly TrueFalseObject[]): TrueFalseObject[] | null {
-  const chosen: TrueFalseObject[] = [];
+/** One `main` object and two more that look nothing alike, plus a fourth unlike all three. */
+function findScene(
+  rng: Rng,
+  objects: readonly TrueFalseObject[],
+  main: readonly TrueFalseObject[],
+): TrueFalseObject[] | null {
+  const chosen: TrueFalseObject[] = [pick(rng, main)];
   for (const object of shuffle(rng, [...objects])) {
     if (chosen.length < 4 && unlike(object, chosen)) chosen.push(object);
   }
   return chosen.length === 4 ? chosen : null;
 }
 
-function scenePair(rng: Rng, objects: readonly TrueFalseObject[]): TrueFalsePair {
-  const scene = rng() < 0.5 ? null : findScene(rng, objects);
+function scenePair(
+  rng: Rng,
+  objects: readonly TrueFalseObject[],
+  main: readonly TrueFalseObject[],
+): TrueFalsePair {
+  const scene = rng() < 0.5 ? null : findScene(rng, objects, main);
   if (!scene) {
-    const thing = pick(rng, objects);
+    const thing = pick(rng, main);
     const [shown, other] = twoOf(rng, TRUE_FALSE_NUMBERS);
     const count = TRUE_FALSE_NUMBERS.indexOf(shown) + 2;
     return {
@@ -126,17 +142,30 @@ function scenePair(rng: Rng, objects: readonly TrueFalseObject[]): TrueFalsePair
   };
 }
 
-/** One picture set with its true sentence and the one-word-off false sentence. */
+/**
+ * One picture set with its true sentence and the one-word-off false sentence. The card's main
+ * object comes from `main` (default: any of `objects`); `layout` fixes one picture or a row.
+ */
 export function trueFalsePair(
   rng: Rng,
   objects: readonly TrueFalseObject[] = TRUE_FALSE_OBJECTS,
+  main: readonly TrueFalseObject[] = objects,
+  layout?: TrueFalseLayout,
 ): TrueFalsePair {
   if (objects.length === 0) return colorPair(rng);
-  return rng() < 0.5 ? singlePair(rng, objects) : scenePair(rng, objects);
+  const single = layout === undefined ? rng() < 0.5 : layout === 'single';
+  return single ? singlePair(rng, objects, main) : scenePair(rng, objects, main);
 }
 
-export function trueFalseItem(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): EnglishItem {
-  const pair = trueFalsePair(rng, trueFalseObjectsFor(unit));
+export function trueFalseItem(
+  skillId: EnglishSkillId,
+  unit: EnglishUnit,
+  rng: Rng,
+  layout?: TrueFalseLayout,
+): EnglishItem {
+  const objects = trueFalseObjectsFor(unit);
+  const main = lessonDrawPool(unit, objects, (o) => o.word, rng);
+  const pair = trueFalsePair(rng, objects, main, layout);
   const answer = rng() < 0.5;
   return {
     kind: 'true-false',

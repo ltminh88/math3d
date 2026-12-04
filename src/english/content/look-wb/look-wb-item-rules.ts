@@ -10,6 +10,7 @@ import {
   type LookReadingText,
 } from '../look/look-reading-texts';
 import { bankWordsIn } from './look-wb-bank-words';
+import { lookUnitWords } from './look-wb-known-words';
 import { lookAlike } from './look-wb-look-alike-families';
 import { LOOK_WB_STAGE_TABLE } from './look-wb-stage-table';
 
@@ -45,6 +46,44 @@ export function clearChoiceWords(
     throw new Error(`generateItem: need ${count} clearly different words besides ${answer.word}`);
   }
   return shuffle(rng, [answer, ...others]);
+}
+
+/** The LOOK unit a workbook lesson stage teaches (undefined on any other stage). */
+export function lessonUnitOf(unit: Pick<EnglishUnit, 'id' | 'stage'>): number | undefined {
+  if (!isLookWbUnit(unit)) return undefined;
+  const row = LOOK_WB_STAGE_TABLE.find((r) => r.stage === unit.stage);
+  return row?.kind === 'lesson' ? row.wordUnits[0] : undefined;
+}
+
+/** How often a lesson item draws from its own unit when earlier units have content too. */
+export const LESSON_OWN_SHARE = 0.75;
+
+/** `pool` split into entries about the lesson's own unit and the rest (undefined: no lesson). */
+export function splitByLessonUnit<T>(
+  unit: Pick<EnglishUnit, 'id' | 'stage'>,
+  pool: readonly T[],
+  wordOf: (entry: T) => string,
+): { own: T[]; earlier: T[] } | undefined {
+  const lesson = lessonUnitOf(unit);
+  if (lesson === undefined) return undefined;
+  const own = new Set(lookUnitWords(lesson).map((w) => w.word));
+  return {
+    own: pool.filter((entry) => own.has(wordOf(entry))),
+    earlier: pool.filter((entry) => !own.has(wordOf(entry))),
+  };
+}
+
+/** What one item draws from: on a lesson, mostly its own unit's entries, else earlier ones. */
+export function lessonDrawPool<T>(
+  unit: Pick<EnglishUnit, 'id' | 'stage'>,
+  pool: readonly T[],
+  wordOf: (entry: T) => string,
+  rng: Rng,
+): readonly T[] {
+  const split = splitByLessonUnit(unit, pool, wordOf);
+  if (!split || split.own.length === 0) return pool;
+  if (split.earlier.length === 0) return split.own;
+  return rng() < LESSON_OWN_SHARE ? split.own : split.earlier;
 }
 
 export interface WorkbookReading {
