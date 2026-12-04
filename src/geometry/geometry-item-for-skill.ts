@@ -2,17 +2,18 @@
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { geoCountRightAngles, geoRightAngle } from './angle-generators';
+import { geoCircleParts, geoRadiusDiameter } from './circle-generators';
 import { geoCollinear } from './collinear-point-generators';
 import type { GeoGenerator, GeoItem } from './geo-scene-types';
-import {
-  geoCircleParts,
-  geoMidpoint,
-  geoMidpointLength,
-  geoRadiusDiameter,
-} from './midpoint-and-circle-generators';
+import { geoMidpoint, geoMidpointLength } from './midpoint-generators';
 import { geoPolylineLength } from './polyline-length-generators';
 import { geoShapeClassify, geoShapeCount } from './shape-generators';
 import { geoSolidIdentify, geoSolidParts } from './solid-generators';
+import {
+  geoRadiusDiameterForms,
+  geoShapeClassifyForms,
+  geoSolidIdentifyForms,
+} from './solids-shapes-circle-forms';
 
 const GENERATORS: Readonly<Record<string, GeoGenerator>> = {
   'geo-midpoint': geoMidpoint,
@@ -43,9 +44,25 @@ export const POINT_PATH_SKILLS: readonly string[] = Object.keys(POINT_PATH_GENER
 export const isGeometrySkill = (id: string): boolean =>
   id in GENERATORS || id in POINT_PATH_GENERATORS;
 
-/** Pure and deterministic for a seeded `rng`; throws for skills without a geometry generator. */
+/** Math plan Phase 11: forms only the dialog draws (cylinder/sphere, vertex letters, a circle in
+ * a square have no 3D view on the valley board, which keeps the items above). */
+const DIALOG_FORMS: Readonly<Record<string, GeoGenerator>> = {
+  'geo-radius-diameter': geoRadiusDiameterForms,
+  'geo-shape-classify': geoShapeClassifyForms,
+  'geo-solid-identify': geoSolidIdentifyForms,
+};
+
+/** The item the lesson / daily dialog shows. Pure and deterministic for a seeded `rng`;
+ * throws for skills without a geometry generator. */
 export function geometryItemForSkill(id: string, rng: Rng, tier: SkillTier): GeoItem {
-  const generate = GENERATORS[id] ?? POINT_PATH_GENERATORS[id];
+  const generate = DIALOG_FORMS[id] ?? GENERATORS[id] ?? POINT_PATH_GENERATORS[id];
   if (!generate) throw new Error(`geometry: no generator for skill "${id}"`);
+  return generate(rng, tier);
+}
+
+/** The item the valley board shows (one of GEOMETRY_SKILLS); never a dialog-only form. */
+export function valleyItemForSkill(id: string, rng: Rng, tier: SkillTier): GeoItem {
+  const generate = GENERATORS[id];
+  if (!generate) throw new Error(`valley: no generator for skill "${id}"`);
   return generate(rng, tier);
 }

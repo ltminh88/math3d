@@ -6,7 +6,7 @@ import type { SkillTier } from '../../learning/skill-tiers';
 import { LENGTH_SKILLS, lengthItemForSkill } from '../../measurement/length-item-for-skill';
 import {
   MEASUREMENT_SKILLS,
-  measurementItemForSkill,
+  workshopItemForSkill,
 } from '../../measurement/measurement-item-for-skill';
 import { renderMeasurementPrompt } from '../../measurement/measurement-strings';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
@@ -45,7 +45,7 @@ describe('workshop hint ladder', () => {
     for (const id of MEASUREMENT_SKILLS)
       for (const tier of [1, 2, 3] as SkillTier[])
         for (let seed = 1; seed <= 150; seed++) {
-          const item = measurementItemForSkill(id, mulberry32(seed), tier);
+          const item = workshopItemForSkill(id, mulberry32(seed), tier);
           const seen = visibleNumbers(item);
           playableSteps(item).forEach((step, i) => {
             expect(workshopHint(item, 1, i).key).toBe('h1');
@@ -66,8 +66,8 @@ describe('workshop hint ladder', () => {
 
   it('perimeter hints walk the edge; area hints cover with squares', () => {
     const rng = () => mulberry32(3);
-    const perim = measurementItemForSkill('meas-perimeter-rect', rng(), 1);
-    const area = measurementItemForSkill('meas-area-count', rng(), 1);
+    const perim = workshopItemForSkill('meas-perimeter-rect', rng(), 1);
+    const area = workshopItemForSkill('meas-area-count', rng(), 1);
     expect(render(workshopHint(perim, 2, 0))).toContain('đi một vòng quanh viền');
     expect(render(workshopHint(area, 2, 0))).toContain('đếm ô vuông phủ kín');
   });

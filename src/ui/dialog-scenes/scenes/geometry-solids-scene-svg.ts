@@ -1,5 +1,7 @@
 // Solids as simple isometric boxes (phase 04): the valley shows them in 3D, the dialog
 // draws the same edges (dims are BoxGeometry(w, h, d) in cm) so equal edges look equal.
+// Math plan Phase 11: a cylinder (top ellipse + body) and a sphere (shaded disc + equator,
+// its back half dashed); round solids have no edges, so no length is written on them.
 import type { SceneBody } from '../../../geometry/geo-scene-types';
 import { svgEl } from '../../../levels/workshop/workshop-shape-svg';
 import type { DialogSceneRenderer } from '../dialog-scene-registry';
@@ -33,6 +35,58 @@ function drawBox(
   );
 }
 
+/** Cylinder of diameter d, height h: the body with its front bottom curve, then the top. */
+function drawCylinder(
+  svg: SVGSVGElement,
+  cx: number,
+  cy: number,
+  dims: readonly number[],
+  target: number,
+): void {
+  const [d, h] = dims as readonly [number, number];
+  const sc = target / Math.max(d, h);
+  const [rx, hh] = [(d * sc) / 2, h * sc];
+  const ry = rx * 0.3;
+  const [top, bottom] = [cy - hh / 2, cy + hh / 2];
+  const body = `M${cx - rx},${top} L${cx - rx},${bottom} A${rx},${ry} 0 0 0 ${cx + rx},${bottom} L${cx + rx},${top} Z`;
+  svg.append(
+    svgEl('path', { d: body, class: 'ds-solid-side' }),
+    svgEl('ellipse', { cx, cy: top, rx, ry, class: 'ds-solid-top' }),
+  );
+}
+
+/** Sphere of diameter d: a disc and its equator (front half solid, back half dashed). */
+function drawSphere(svg: SVGSVGElement, cx: number, cy: number, target: number): void {
+  const r = target / 2;
+  const ry = r * 0.3;
+  const half = (sweep: 0 | 1, dash: string) =>
+    svgEl('path', {
+      d: `M${cx - r},${cy} A${r},${ry} 0 0 ${sweep} ${cx + r},${cy}`,
+      class: 'ds-solid-equator',
+      fill: 'none',
+      stroke: '#5a4632',
+      'stroke-width': 2,
+      'stroke-dasharray': dash,
+    });
+  svg.append(
+    svgEl('circle', { cx, cy, r, class: 'ds-solid-front' }),
+    half(1, '5 4'),
+    half(0, 'none'),
+  );
+}
+
+function drawSolid(
+  svg: SVGSVGElement,
+  cx: number,
+  cy: number,
+  solid: Solids['solids'][number],
+  target: number,
+): void {
+  if (solid.solid === 'cylinder') drawCylinder(svg, cx, cy, solid.dims, target);
+  else if (solid.solid === 'sphere') drawSphere(svg, cx, cy, target);
+  else drawBox(svg, cx, cy, solid.dims, target);
+}
+
 function renderSolids(scene: Solids): SVGElement {
   const svg = sceneRoot(320, 280, 'Khối');
   const single = scene.solids.length === 1;
@@ -42,7 +96,7 @@ function renderSolids(scene: Solids): SVGElement {
       : { x: (i % 2) * 160, y: Math.floor(i / 2) * 140, w: 160, h: 140 };
     const cx = cell.x + cell.w / 2;
     const cy = cell.y + cell.h / 2 + 6;
-    drawBox(svg, cx, cy, solid.dims, single ? 110 : 56);
+    drawSolid(svg, cx, cy, solid, single ? 110 : 56);
     svg.append(dsLabel(cx, cell.y + 16, solid.label));
   });
   return svg;

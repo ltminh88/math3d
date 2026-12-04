@@ -324,6 +324,25 @@ describe('repeat meter guard', () => {
       expect(countSkill('geo-collinear', tier, POOL_OPTS).distinct).toBeGreaterThanOrEqual(1500);
     }
   }, 60_000);
+  it('Math P11: solids, lettered figures, circle in a square and cm² widen their pools', () => {
+    // Measured 2026-12-04 (2000 draws), legacy board draw -> dialog with the P11 forms:
+    // geo-solid-identify 452 / 2000 / 2000 -> 1367 / 2000 / 1999; geo-shape-classify
+    // 2000 / 2000 / 2000 -> 1999 / 2000 / 1810 (T3: rect-opposite is ~280 side pairs);
+    // geo-radius-diameter 12 / 24 / 32 -> 12 / 62 / 50 (T1 has no new form: its 12 radii are
+    // the ceiling); meas-area-count 1972 / 2000 / 2000 -> 1984 / 2000 / 2000.
+    const bars: Record<string, readonly [number, number, number]> = {
+      'geo-solid-identify': [1200, 1800, 1800],
+      'geo-shape-classify': [1800, 1800, 1650],
+      'geo-radius-diameter': [12, 55, 45],
+      'meas-area-count': [1800, 1800, 1800],
+    };
+    for (const [skillId, want] of Object.entries(bars))
+      for (const tier of [1, 2, 3] as const)
+        expect(
+          countSkill(skillId, tier, POOL_OPTS).distinct,
+          `${skillId} t${tier}`,
+        ).toBeGreaterThanOrEqual(want[tier - 1] as number);
+  }, 60_000);
   it('Toán P6: time forms and time-unit-convert pools clear their bars', () => {
     // Measured 2026-12-04 (2000 draws). clock-elapsed-minutes before -> after the
     // end-after / start-before forms: 529 / 1123 / 1385 -> 719 / 1156 / 1328 (T3 dips:

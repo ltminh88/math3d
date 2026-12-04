@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GEOMETRY_SKILLS, geometryItemForSkill } from '../../geometry/geometry-item-for-skill';
+import { GEOMETRY_SKILLS, valleyItemForSkill } from '../../geometry/geometry-item-for-skill';
 import { renderGeometryPrompt } from '../../geometry/geometry-strings';
 import { defineStrings } from '../../i18n/i18n';
 import { mulberry32 } from '../../learning/seeded-rng';
@@ -38,7 +38,7 @@ const answersOf = (step: ReasoningStep): string[] => {
 
 describe('valley hint ladder', () => {
   it('rung 1 encourages, rung 2 defines, rung 3 adds the visual aid', () => {
-    const item = geometryItemForSkill('geo-midpoint', mulberry32(1), 1);
+    const item = valleyItemForSkill('geo-midpoint', mulberry32(1), 1);
     expect(valleyHint(item, 1)).toEqual({ key: 'hint1', aid: false });
     expect(valleyHint(item, 2)).toEqual({ key: 'defMidpoint', aid: false });
     expect(valleyHint(item, 3)).toEqual({ key: 'aidMidpoint', aid: true });
@@ -46,13 +46,13 @@ describe('valley hint ladder', () => {
   });
 
   it('the right-angle definition is the ê-ke fit, also for turned figures', () => {
-    const item = geometryItemForSkill('geo-right-angle', mulberry32(2), 2);
+    const item = valleyItemForSkill('geo-right-angle', mulberry32(2), 2);
     expect(valleyText(vs, valleyHint(item, 2).key)).toMatch(/ê-ke/);
   });
 
   it('shape definitions follow the target and never call a square a rectangle', () => {
     for (let seed = 1; seed <= 200; seed++) {
-      const item = geometryItemForSkill('geo-shape-classify', mulberry32(seed), 2);
+      const item = valleyItemForSkill('geo-shape-classify', mulberry32(seed), 2);
       const target = playableSteps(item)[0]?.prompt.key.split('_')[1];
       expect(valleyHint(item, 2).key).toBe(`def_${target}`);
     }
@@ -64,7 +64,7 @@ describe('valley hint ladder', () => {
       expect(VALLEY_KIND[skill]).toBeDefined();
       for (const tier of TIERS) {
         for (let seed = 1; seed <= 300; seed++) {
-          const item = geometryItemForSkill(skill, mulberry32(seed), tier);
+          const item = valleyItemForSkill(skill, mulberry32(seed), tier);
           const answers = playableSteps(item).flatMap(answersOf);
           for (const rung of [2, 3] as const) {
             const { key } = valleyHint(item, rung);

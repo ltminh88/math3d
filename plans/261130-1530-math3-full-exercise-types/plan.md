@@ -32,7 +32,7 @@ skill ids append-only; files < 200 lines (split before adding).
 | 8 | [Tables: ×/÷ 0 and 1, compare products, grid](phase-08-table-facts-zero-one-and-compare.md) | muse-min | 3 merged | 7 | 1.25d | done (branch `reviewer/math3-p08-tables`) |
 | 9 | [Gấp/giảm, choose sign, compare expr, convenient, missing digit ×÷](phase-09-times-reduce-signs-and-expressions.md) | muse-min | 8 | 8 | 1.5d | pending |
 | 10 | [Geometry: polyline scene + collinear points](phase-10-polyline-and-collinear-points.md) | muse-min | 1 | 9 | 1.5d | done (#150) |
-| 11 | [Geometry: cylinder/sphere, vertex/edge names, cm²](phase-11-solids-shape-parts-and-square-cm.md) | muse-min | 10 | 10 | 1.25d | pending |
+| 11 | [Geometry: cylinder/sphere, vertex/edge names, cm²](phase-11-solids-shape-parts-and-square-cm.md) | muse-min | 10 | 10 | 1.25d | done (branch `reviewer/math3-p11-solids`) |
 | 12 | [Re-audit + docs (+ reviewer parity)](phase-12-re-audit-docs-and-parity.md) | muse-min (docs), reviewer (parity) | 1–11 merged | no | 0.5d | pending |
 
 **Stacking (protocol rule 11):** "stackable on N" = branch N+1 from N's branch while N is in CI.
