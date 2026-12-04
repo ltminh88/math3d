@@ -20,6 +20,7 @@ import { matchPairsItem } from './items/match-pairs-item';
 import { orderWordsItem } from './items/order-words-item';
 import { readAnswerItem } from './items/read-answer-item';
 import { traceLetterItem } from './items/trace-letter-item';
+import { trueFalseItem } from './items/true-false-item';
 
 export { CONFUSABLE_LETTER, poolFor };
 
@@ -53,5 +54,7 @@ export function generateItem(
       return readAnswerItem(skillId, tier, unit, rng);
     case 'same-initial-sound':
       return initialSoundItem(skillId, tier, unit, rng);
+    case 'true-false':
+      return trueFalseItem(skillId, rng);
   }
 }

@@ -121,6 +121,12 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
       if (new Set(v.answers).size !== v.answers.length) return false;
       return v.answers.every((a) => words.includes(a));
     }
+    case 'true-false': {
+      if (!isStringArray(v.pictures) || v.pictures.length < 1 || v.pictures.length > 4)
+        return false;
+      if (!v.pictures.every(isNonEmptyString)) return false;
+      return isNonEmptyString(v.sentence) && typeof v.answer === 'boolean';
+    }
     default:
       return false;
   }

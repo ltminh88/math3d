@@ -75,7 +75,8 @@ export type EnglishSkillId =
   | 'en-look-trace'
   | 'en-look-initial-sound-match'
   | 'en-look-listen-sentence'
-  | 'en-look-read-answer';
+  | 'en-look-read-answer'
+  | 'en-lwb-true-false';
 
 /** The English books: CEC (the island), Look 1 (two-modes) and the LOOK workbook. */
 export type EnglishBookId = 'cec' | 'look' | 'look-wb';
@@ -89,7 +90,8 @@ export type EnglishItemKind =
   | 'trace-letter'
   | 'listen-choose-sentence'
   | 'read-and-answer'
-  | 'same-initial-sound';
+  | 'same-initial-sound'
+  | 'true-false';
 
 /** `'own'`: our content in the repo. `'pack'`: the family-passphrase book pack. */
 export type EnglishItemSource = 'own' | 'pack';
@@ -175,7 +177,8 @@ export type EnglishItem =
   | TraceLetterItem
   | ListenChooseSentenceItem
   | ReadAndAnswerItem
-  | SameInitialSoundItem;
+  | SameInitialSoundItem
+  | TrueFalseItem;
 
 /**
  * Trace the letter along its dots (3A owns the generator and the pad widget).
@@ -228,6 +231,20 @@ export interface SameInitialSoundItem {
   readonly choices: readonly EnglishPictureChoice[];
   readonly answers: readonly string[];
   readonly hearOnly?: boolean;
+}
+
+/**
+ * Look at the 1–4 pictures, read (or hear) the sentence, tap ✓ or ✗.
+ * One picture: the sentence is about that picture. Several: they are one
+ * scene. `answer` is true when the sentence matches the pictures.
+ */
+export interface TrueFalseItem {
+  readonly kind: 'true-false';
+  readonly skillId: EnglishSkillId;
+  readonly source: EnglishItemSource;
+  readonly pictures: readonly string[];
+  readonly sentence: string;
+  readonly answer: boolean;
 }
 
 /** One word in the bank: English word, Vietnamese gloss, emoji/SVG picture or none. */

@@ -20,6 +20,7 @@ import { mountReadAnswerCard } from './read-answer-card';
 import { mountSentenceChoice } from './sentence-choice';
 import { mountTapPairMatcher } from './tap-pair-matcher';
 import { mountTraceLetterPad } from './trace-letter-pad';
+import { mountTrueFalseCard } from './true-false-card';
 import { mountWordTileOrder } from './word-tile-order';
 
 /**
@@ -34,7 +35,7 @@ import { mountWordTileOrder } from './word-tile-order';
 export function glossesFor(item: EnglishItem): { word: string; vi: string }[] {
   const cecByWord = new Map(ENGLISH_WORD_BANK.map((w) => [w.word, w.gloss]));
   const lookByWord = new Map(LOOK_WORD_BANK.map((w) => [w.word, w.gloss]));
-  const [primary, secondary] = item.skillId.startsWith('en-look-')
+  const [primary, secondary] = /^en-(look|lwb)-/.test(item.skillId)
     ? [lookByWord, cecByWord]
     : [cecByWord, lookByWord];
   const byWord = new Map([...secondary, ...primary]);
@@ -57,7 +58,9 @@ export function glossesFor(item: EnglishItem): { word: string; vi: string }[] {
                   ? [...item.text.join(' ').split(' '), ...item.question.split(' ')]
                   : item.kind === 'same-initial-sound'
                     ? item.choices.map((c) => c.word)
-                    : item.words.map(singular).filter((w) => byWord.has(w));
+                    : item.kind === 'true-false'
+                      ? item.sentence.split(' ')
+                      : item.words.map(singular).filter((w) => byWord.has(w));
   const out: { word: string; vi: string }[] = [];
   for (const word of words) {
     // Sentences carry their punctuation (R271: listen-choose punctuates the
@@ -106,6 +109,8 @@ export function speakTextFor(item: EnglishItem): string {
       // word has a clip, so this never falls back to Web Speech there;
       // tier 1 speaks the same word.
       return keyWordForLetter(item.sound) ?? item.sound;
+    case 'true-false':
+      return item.sentence;
   }
 }
 
@@ -143,5 +148,7 @@ export function mountWidget(
       return mountReadAnswerCard(item, hooks, options);
     case 'same-initial-sound':
       return mountInitialSoundGrid(item, hooks, options);
+    case 'true-false':
+      return mountTrueFalseCard(item, hooks, options);
   }
 }

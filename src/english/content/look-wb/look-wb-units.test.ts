@@ -3,6 +3,7 @@ import { mulberry32 } from '../../../learning/seeded-rng';
 import { generateItem } from '../../engine/item-generators';
 import { kindsForSkill } from '../../engine/item-planner';
 import { ENGLISH_BOOKS, englishBookHasWords } from '../../english-books';
+import type { EnglishUnit } from '../../english-types';
 import { LOOK_STARTER_WORDS } from '../look/look-word-bank-starter';
 import { LOOK_WB_UNITS } from './look-wb-units';
 
@@ -37,9 +38,18 @@ describe('look-wb placeholder units', () => {
     expect(englishBookHasWords(ENGLISH_BOOKS['look-wb'])).toBe(true);
   });
 
-  it('the book names the LOOK skills, so no en-lwb id ships before its content', () => {
-    expect(ENGLISH_BOOKS['look-wb'].skillIds).toBe(ENGLISH_BOOKS.look.skillIds);
-    expect(ENGLISH_BOOKS['look-wb'].skillIds.some((id) => id.startsWith('en-lwb-'))).toBe(false);
+  it('the book names the LOOK skills plus only the en-lwb ids that have a generator', () => {
+    const wbIds = ENGLISH_BOOKS['look-wb'].skillIds;
+    expect(wbIds.slice(0, ENGLISH_BOOKS.look.skillIds.length)).toEqual(ENGLISH_BOOKS.look.skillIds);
+    const own = wbIds.filter((id) => id.startsWith('en-lwb-'));
+    expect(own).toEqual(['en-lwb-true-false']);
+    expect(wbIds).toHaveLength(ENGLISH_BOOKS.look.skillIds.length + own.length);
+    const rng = mulberry32(3);
+    for (const id of own) {
+      for (const kind of kindsForSkill(id)) {
+        expect(generateItem(id, kind, 1, LOOK_WB_UNITS[0] as EnglishUnit, rng).kind).toBe(kind);
+      }
+    }
     expect(ENGLISH_BOOKS['look-wb'].packKey).toBe('look-wb');
     expect(ENGLISH_BOOKS['look-wb'].spelling).toBe('en-US');
   });

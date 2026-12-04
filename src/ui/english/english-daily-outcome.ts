@@ -1,12 +1,18 @@
 import type { EnglishBookId, EnglishItemKind, EnglishSkillId } from '../../english/english-types';
+import { LOOK_SKILL_IDS, LOOK_WB_OWN_SKILL_IDS } from '../../english/look-skill-ids';
 import { skillKey } from '../../learning/fact-key';
 import { rewardPolicyFor } from '../../learning/reward-policy';
 import type { QuestionOutcome } from '../../learning/session-recorder';
 import type { LearnerKind } from '../../store/save-schema';
 
-/** The daily item knows only its skill: Look skill ids start with `en-look-`, the rest are CEC. */
+/**
+ * The daily item knows only its skill: the book is the one whose id list holds it. The workbook
+ * also lists every LOOK skill, so its own ids are checked first and the shared ones stay LOOK.
+ */
 export function englishBookOfSkill(skillId: EnglishSkillId): EnglishBookId {
-  return skillId.startsWith('en-look-') ? 'look' : 'cec';
+  if (LOOK_WB_OWN_SKILL_IDS.includes(skillId)) return 'look-wb';
+  if (LOOK_SKILL_IDS.includes(skillId)) return 'look';
+  return 'cec';
 }
 
 export interface EnglishDailyAnswer {

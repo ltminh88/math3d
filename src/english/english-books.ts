@@ -9,7 +9,7 @@ import { LOOK_WB_UNITS, lookWbUnitForStage } from './content/look-wb/look-wb-uni
 import { ENGLISH_UNITS, unitForStage } from './content/units';
 import { ENGLISH_SKILL_IDS } from './english-skill-entries';
 import type { EnglishBookId, EnglishSkillId, EnglishUnit } from './english-types';
-import { LOOK_SKILL_IDS } from './look-skill-ids';
+import { LOOK_SKILL_IDS, LOOK_WB_SKILL_IDS } from './look-skill-ids';
 
 /**
  * One English book: the id the pack contract and storage use, the level that
@@ -95,7 +95,7 @@ export const ENGLISH_BOOKS: Readonly<Record<EnglishBookId, EnglishBook>> = Objec
     rounds: 8,
     roundsFor: (stage: number) => lookWbUnitForStage(stage).rounds ?? 8,
     stageNames: LOOK_WB_STAGE_NAMES,
-    skillIds: LOOK_SKILL_IDS,
+    skillIds: LOOK_WB_SKILL_IDS,
     unitForStage: lookWbUnitForStage,
     packKey: 'look-wb',
     spelling: 'en-US',

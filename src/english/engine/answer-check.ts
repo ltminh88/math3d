@@ -13,7 +13,11 @@ export type EnglishAttempt =
   | { kind: 'trace-letter'; misses: number }
   | { kind: 'listen-choose-sentence'; index: number }
   | { kind: 'read-and-answer'; index: number }
-  | { kind: 'same-initial-sound'; words: readonly string[] };
+  | { kind: 'same-initial-sound'; words: readonly string[] }
+  | { kind: 'true-false'; value: boolean };
+
+/** The ✓ button is choice 0, the ✗ button choice 1 (the recorder's wrong-pick index). */
+const trueFalseIndex = (value: boolean): number => (value ? 0 : 1);
 
 export interface CheckedAnswer {
   readonly correct: boolean;
@@ -89,6 +93,11 @@ export function checkAnswer(item: EnglishItem, attempt: EnglishAttempt): Checked
       const missingIdx = item.choices.findIndex((c) => answers.has(c.word) && !picked.has(c.word));
       return { correct: false, wrongPickIndex: missingIdx >= 0 ? missingIdx : null };
     }
+    case 'true-false': {
+      if (attempt.kind !== 'true-false') throw new Error('checkAnswer: kind mismatch');
+      const correct = attempt.value === item.answer;
+      return { correct, wrongPickIndex: correct ? null : trueFalseIndex(attempt.value) };
+    }
   }
 }
 
@@ -102,7 +111,8 @@ export type EnglishExpected =
   | { kind: 'trace-letter'; letter: string }
   | { kind: 'listen-choose-sentence'; index: number }
   | { kind: 'read-and-answer'; index: number }
-  | { kind: 'same-initial-sound'; words: readonly string[] };
+  | { kind: 'same-initial-sound'; words: readonly string[] }
+  | { kind: 'true-false'; value: boolean };
 
 export function expectedOf(item: EnglishItem): EnglishExpected {
   switch (item.kind) {
@@ -130,5 +140,7 @@ export function expectedOf(item: EnglishItem): EnglishExpected {
       return { kind: 'read-and-answer', index: item.choices.indexOf(item.answer) };
     case 'same-initial-sound':
       return { kind: 'same-initial-sound', words: item.answers };
+    case 'true-false':
+      return { kind: 'true-false', value: item.answer };
   }
 }
