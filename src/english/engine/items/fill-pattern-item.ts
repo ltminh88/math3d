@@ -2,7 +2,7 @@
 import { type Rng, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
-import { patternWords } from './item-shared';
+import { patternWords } from './pattern-sentence-words';
 
 export function fillPatternItem(
   skillId: EnglishSkillId,

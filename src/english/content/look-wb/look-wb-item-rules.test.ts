@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import { mulberry32 } from '../../../learning/seeded-rng';
+import { generateItem } from '../../engine/item-generators';
 import { LOOK_READING_TEXTS } from '../look/look-reading-texts';
-import { lookWbFirstLetterPool, lookWbReadings } from './look-wb-item-rules';
-import { lookWbKnownWords } from './look-wb-known-words';
+import { lookWbFirstLetterPool } from './look-wb-clear-pictures';
+import { lookWbReadings } from './look-wb-item-rules';
+import { lookUnitWords, lookWbKnownWords } from './look-wb-known-words';
 import { lookAlike } from './look-wb-look-alike-families';
+import { LOOK_WB_STAGE_TABLE } from './look-wb-stage-table';
 import { lookWbUnitForStage } from './look-wb-units';
 
 const FIRST_LETTER_STAGES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 16, 19];
@@ -31,6 +35,46 @@ describe('workbook rules for the shared LOOK generators', () => {
     const u7 = lookWbFirstLetterPool(lookWbUnitForStage(11)).map((w) => w.word);
     expect(u7).not.toContain('zoo');
     expect(u7).not.toContain('park');
+  });
+
+  it('a first-letter round drills its own unit first, topping up to 4 with earlier words', () => {
+    const own = (stage: number): Set<string> => {
+      const row = LOOK_WB_STAGE_TABLE.find((r) => r.stage === stage);
+      return new Set((row?.wordUnits ?? []).flatMap((n) => lookUnitWords(n).map((w) => w.word)));
+    };
+    /** Share of 500 generated first-letter items that show one of the stage's own words. */
+    const ownShare = (stage: number): number => {
+      const unit = lookWbUnitForStage(stage);
+      let hits = 0;
+      for (let seed = 0; seed < 500; seed++) {
+        const item = generateItem(
+          'en-look-phonics-initial',
+          'letter-pick',
+          1,
+          unit,
+          mulberry32(seed),
+        );
+        if (item.kind === 'letter-pick' && own(stage).has(item.prompt)) hits++;
+      }
+      return hits / 500;
+    };
+    const u3 = lookWbFirstLetterPool(lookWbUnitForStage(5)).map((w) => w.word);
+    expect(u3).toEqual(['museum', 'dinosaur', 'doll', 'robot']);
+    const u4 = lookWbFirstLetterPool(lookWbUnitForStage(6)).map((w) => w.word);
+    expect(u4).toEqual(['baby', 'museum', 'dinosaur', 'doll']);
+    expect(ownShare(5)).toBeGreaterThan(0.4);
+    // U4 has one clearly pictured word of its own (baby): a quarter is its realistic floor.
+    expect(ownShare(6)).toBeGreaterThan(0.18);
+    // Review 2 (U3 + U4) has three of its own: museum, dinosaur, baby.
+    expect(ownShare(7)).toBeGreaterThan(0.65);
+    for (const stage of FIRST_LETTER_STAGES.filter((s) => s < 5 || s > 7)) {
+      expect(ownShare(stage), `stage ${stage}`).toBe(1);
+    }
+    for (const stage of FIRST_LETTER_STAGES) {
+      expect(lookWbFirstLetterPool(lookWbUnitForStage(stage)).map((w) => w.word)).not.toContain(
+        'classmate',
+      );
+    }
   });
 
   it('a review reads its own units’ texts, three choices each, never "What do I like?"', () => {
