@@ -2,8 +2,10 @@
 // plus the operation of the step the child is on, with "?" where its result goes. A hint never
 // states the current step's answer; it only reuses numbers already on screen (the story, the
 // prompts and the answers of the steps already done).
+import type { PracticeItem } from '../../practice/practice-scene';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { ReasoningItem } from '../../reasoning/reasoning-types';
+import { familyHint, usesExpressionHints } from './reasoning-family-hints';
 import { type ReasoningStringKey, trr } from './reasoning-round-strings';
 
 type Key = ReasoningStringKey;
@@ -62,9 +64,13 @@ function stepOperation(item: ReasoningItem, stepIndex: number): string | null {
 }
 
 /** Hint text for `rung` (1-3) while the child is on playable step `stepIndex`. */
-export function reasoningHint(item: ReasoningItem, rung: number, stepIndex: number): string {
-  const [look, plan] = HINTS[item.skillId] ?? (['lookExpr', 'planExpr'] as const);
+export function reasoningHint(item: PracticeItem, rung: number, stepIndex: number): string {
+  const pair =
+    HINTS[item.skillId] ??
+    (usesExpressionHints(item.skillId) ? (['lookExpr', 'planExpr'] as const) : undefined);
   if (rung <= 1) return trr('encourage');
+  if (!pair) return familyHint(item, rung === 2 ? 2 : 3, stepIndex);
+  const [look, plan] = pair;
   if (rung === 2) return trr(look);
   const op = stepOperation(item, stepIndex);
   return op ? `${trr(plan)} ${trr('thisStep', { op })}` : trr(plan);
