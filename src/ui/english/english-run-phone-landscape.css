@@ -1,0 +1,76 @@
+/* Phone landscape (short screens, e.g. 740×360, 844×390, 915×412): the asking panel is
+   docked full height on the right (island/look level CSS) but is only ~340 px tall, too
+   short for cue, listen button and answers stacked. The widget goes to two columns —
+   cue and listen on the left, the answers on the right, the gloss on one line below —
+   and the feedback shares the footer's row, so every round fits with no inner scroll. Loaded after english-widgets.css (same specificity wins later).
+   Daily practice has no asking class, so it is unaffected. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  .english-panel--asking .english-widget {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-content: center;
+    align-items: center;
+    gap: 8px 12px;
+    max-width: none;
+  }
+  .english-panel--asking .english-widget > * {
+    grid-column: 1;
+  }
+  .english-panel--asking .english-widget > .english-widget__body {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .english-panel--asking .english-widget > .english-gloss {
+    grid-column: 1 / -1;
+    font-size: 14px;
+  }
+  .english-panel--asking .english-gloss__line {
+    display: inline;
+  }
+  .english-panel--asking .english-gloss__line + .english-gloss__line::before {
+    content: " · ";
+  }
+  .english-panel--asking .english-run {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .english-panel--asking .english-run > * {
+    grid-column: 1 / -1;
+  }
+  .english-panel--asking .english-run > .english-feedback {
+    grid-column: 1;
+    text-align: left;
+  }
+  .english-panel--asking .english-run > .english-run__footer {
+    grid-column: 2;
+  }
+  .english-panel--asking .english-cue {
+    text-align: left;
+  }
+  .english-panel--asking .english-listen {
+    justify-self: start;
+  }
+  .english-panel--asking .english-choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .english-panel--asking .english-choice-grid .kit-button,
+  .english-panel--asking .english-pair-column .kit-button {
+    min-height: 48px;
+  }
+  .english-panel--asking .english-choice-grid .english-picture-choice {
+    font-size: 40px;
+    line-height: 1;
+  }
+  .english-panel--asking .english-choice-grid .english-picture-choice img {
+    width: auto;
+    height: 40px;
+  }
+  .english-panel--asking .english-run__header {
+    align-items: center;
+  }
+  .english-panel--asking .english-run__title {
+    font-size: 18px;
+  }
+}

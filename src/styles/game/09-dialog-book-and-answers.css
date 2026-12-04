@@ -4,6 +4,20 @@
     transform: translateY(14px) scale(0.97);
   }
 }
+/* The shared dialog's frame never scrolls: its content scrolls under the pinned
+   close button, so a long list (lessons, shop, stickers) never carries the close
+   button or the frame edge off a short phone screen. */
+#dialog[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#dialog-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 dialog::backdrop {
   background: #153f3642;
   -webkit-backdrop-filter: blur(4px);
