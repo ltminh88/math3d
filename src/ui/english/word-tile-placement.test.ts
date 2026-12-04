@@ -24,6 +24,16 @@ describe('word tile placement with a repeated letter', () => {
     expect(helpPlacement(BALL, tiles, [1, 3, 2, 0])).toBeNull();
   });
 
+  it('auto-place after a wrong check fills the leftmost slot that is not right yet', () => {
+    // tiles: 0 l, 1 b, 2 l, 3 a; the board reads "b l a l" (slot 0 right)
+    const tiles = ['l', 'b', 'l', 'a'];
+    expect(helpPlacement(BALL, tiles, [1, 0, 3, 2])).toEqual({ slot: 1, tile: 3 });
+    // "c a a" with an extra "a": only slot 2 is wrong; "a a t": slot 0 is wrong
+    const cat = ['c', 'a', 't', 'a'];
+    expect(helpPlacement(['c', 'a', 't'], cat, [0, 3, 1])).toEqual({ slot: 2, tile: 2 });
+    expect(helpPlacement(['c', 'a', 't'], cat, [3, 1, 2])).toEqual({ slot: 0, tile: 0 });
+  });
+
   it('an extra tile is never placed', () => {
     const tiles = ['t', 'a', 'c', 'p'];
     expect(revealPlacement(['c', 'a', 't'], tiles)).toEqual([2, 1, 0]);

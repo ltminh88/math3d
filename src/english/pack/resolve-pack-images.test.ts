@@ -134,8 +134,28 @@ describe('resolvePackImages: workbook spelling and picture fill', () => {
       blankIndex: 3,
       options: ['dog', 'cat', 'fox'],
       optionPictures: ['img:dog', 'img:none', 'img:none'],
+      picture: '🐶',
     };
     const [out] = resolvePackImages(pack([fill], { dog: DOG }), bank);
     expect(out).toEqual({ ...fill, optionPictures: [DOG, '🐱', '🖼️'] });
+  });
+
+  it('swaps the prompt picture, an unknown one to the bank picture of the answer word', () => {
+    const fill: EnglishItem = {
+      kind: 'fill-pattern',
+      skillId: 'en-look-u8-pattern',
+      source: 'pack',
+      sentence: ['I', 'see', 'a', 'cat'],
+      blankIndex: 3,
+      options: ['dog', 'cat'],
+      optionPictures: ['🐶', '🐱'],
+      picture: 'img:dog',
+    };
+    const [swapped, fallback] = resolvePackImages(
+      pack([fill, { ...fill, picture: 'img:none' }], { dog: DOG }),
+      bank,
+    );
+    expect(swapped).toEqual({ ...fill, picture: DOG });
+    expect(fallback).toEqual({ ...fill, picture: '🐱' });
   });
 });

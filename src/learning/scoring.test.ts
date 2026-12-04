@@ -156,6 +156,32 @@ describe('scoring', () => {
     });
   });
 
+  it('traceTier: every tile the game placed counts as a miss', () => {
+    const base = {
+      budgetMisses: 0,
+      traceMisses: 0,
+      isTrace: false,
+      usedHint: false,
+      firstTry: true,
+    };
+    const full = { xp: 10, coins: 5 };
+    const coins = (input: Partial<typeof base> & { placedTiles?: number }) => {
+      const usedHint = input.usedHint ?? false;
+      return questionReward({ correct: true, ...traceTier({ ...base, ...input }), usedHint }, full)
+        .coins;
+    };
+    expect(traceTier({ ...base, placedTiles: 0 })).toEqual({ missCount: 0, firstTry: true });
+    expect(coins({ placedTiles: 0 })).toBe(5);
+    expect(traceTier({ ...base, placedTiles: 1, usedHint: true, firstTry: false })).toEqual({
+      missCount: 1,
+      firstTry: false,
+    });
+    expect(coins({ placedTiles: 1, usedHint: true, firstTry: false })).toBe(2);
+    expect(coins({ placedTiles: 2, usedHint: true, firstTry: false })).toBe(0);
+    expect(coins({ placedTiles: 1, budgetMisses: 1, usedHint: true, firstTry: false })).toBe(0);
+    expect(traceTier({ ...base, placedTiles: 1 }).firstTry).toBe(false);
+  });
+
   it('dailyRewardPopText shows the coins actually paid, nothing at the zero tier (R289/R290)', () => {
     const base = { correct: true, firstTry: true, usedHint: false, wrongAnswers: [] as number[] };
     expect(dailyRewardPopText({ ...base, missCount: 0 })).toBe('+5 xu');

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { EnglishItem, OrderWordsItem } from '../../english/english-types';
 import { questionReward, traceTier } from '../../learning/scoring';
-import { autoHelpAfterMisses, kindTraits } from './english-kind-traits';
+import { autoHelpAfterMisses, kindTraits, placedTilesForTier } from './english-kind-traits';
 import { glossesFor, speakTextFor } from './english-widget-mount';
 
 const spell: OrderWordsItem = {
@@ -45,24 +45,38 @@ describe('spelling miss rules', () => {
     expect(autoHelpAfterMisses(fill)).toBeNull();
   });
 
-  it('spelling pays by the normal tiers: a second try still pays, an auto-placed letter does not', () => {
-    const traits = kindTraits(spell.kind);
-    expect(traits.anyMissPaysNothing).toBe(false);
-    expect(traits.revealAfterMisses).toBe(3);
-    const coins = (misses: number, usedHint: boolean): number => {
-      const tier = traceTier({
-        budgetMisses: misses,
-        traceMisses: 0,
-        isTrace: false,
-        anyMissPaysNothing: traits.anyMissPaysNothing,
-        usedHint,
-        firstTry: misses === 0 && !usedHint,
-      });
-      return questionReward({ correct: true, ...tier, usedHint }).coins;
-    };
-    expect(coins(0, false)).toBe(5);
-    expect(coins(1, false)).toBe(2);
-    expect(coins(2, true)).toBe(0);
+  const coins = (item: OrderWordsItem, misses: number, placed: number): number => {
+    const traits = kindTraits(item.kind);
+    const usedHint = placed > 0;
+    const tier = traceTier({
+      budgetMisses: misses,
+      traceMisses: 0,
+      isTrace: false,
+      anyMissPaysNothing: traits.anyMissPaysNothing,
+      placedTiles: placedTilesForTier(item, placed),
+      usedHint,
+      firstTry: misses === 0 && !usedHint,
+    });
+    return questionReward({ correct: true, ...tier, usedHint }).coins;
+  };
+
+  it('spelling: full coins only with no miss and no placed letter', () => {
+    expect(kindTraits(spell.kind).revealAfterMisses).toBe(3);
+    expect(coins(spell, 0, 0)).toBe(5);
+    expect(coins(spell, 1, 0)).toBe(2);
+    expect(coins(spell, 0, 1)).toBe(2);
+    expect(coins(spell, 0, 2)).toBe(0);
+    expect(coins(spell, 0, 3)).toBe(0);
+    expect(coins(spell, 2, 1)).toBe(0);
+  });
+
+  it('a plain word-order sentence keeps its reward when the hint places words', () => {
+    expect(placedTilesForTier(sentence, 2)).toBe(0);
+    expect(coins(sentence, 0, 0)).toBe(5);
+    expect(coins(sentence, 0, 1)).toBe(5);
+    expect(coins(sentence, 0, 2)).toBe(5);
+    expect(coins(sentence, 1, 2)).toBe(2);
+    expect(coins(sentence, 2, 0)).toBe(0);
   });
 });
 

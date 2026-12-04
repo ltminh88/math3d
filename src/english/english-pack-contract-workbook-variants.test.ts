@@ -30,7 +30,10 @@ const FILL = {
   blankIndex: 3,
   options: ['kite', 'ball', 'doll'],
   optionPictures: ['🪁', '⚽', 'img:doll'],
+  picture: '🪁',
 };
+
+const PLAIN_FILL = { ...FILL, optionPictures: undefined, picture: undefined };
 
 describe('isEnglishPack: workbook spelling', () => {
   it('accepts 3–5 lower-case letter tiles with a picture, and one extra letter', () => {
@@ -73,9 +76,17 @@ describe('isEnglishPack: workbook sentence match', () => {
 });
 
 describe('isEnglishPack: fill-pattern option pictures', () => {
-  it('accepts one non-empty picture per option, or none at all', () => {
+  it('accepts one non-empty picture per option with a prompt picture, or neither', () => {
     expect(isEnglishPack(wb(FILL))).toBe(true);
-    expect(isEnglishPack(wb({ ...FILL, optionPictures: undefined }))).toBe(true);
+    expect(isEnglishPack(wb({ ...FILL, picture: 'img:kite' }))).toBe(true);
+    expect(isEnglishPack(wb(PLAIN_FILL))).toBe(true);
+  });
+
+  it('a picture fill needs its prompt picture; a plain fill may not have one', () => {
+    expect(isEnglishPack(wb({ ...FILL, picture: undefined }))).toBe(false);
+    expect(isEnglishPack(wb({ ...FILL, picture: '' }))).toBe(false);
+    expect(isEnglishPack(wb({ ...FILL, picture: 7 }))).toBe(false);
+    expect(isEnglishPack(wb({ ...PLAIN_FILL, picture: '🪁' }))).toBe(false);
   });
 
   it('rejects a picture list of another length, an empty picture or a non-list', () => {

@@ -29,9 +29,10 @@ export function matchPairsVariantOk(v: Record<string, unknown>): boolean {
   return v.pairs.every((p) => isRecord(p) && String(p.word).split(' ').length <= 6);
 }
 
-/** Picture fill: absent, or one non-empty picture per option. */
+/** Picture fill: one non-empty picture per option and a prompt picture, or neither. */
 export function optionPicturesOk(v: Record<string, unknown>): boolean {
-  if (v.optionPictures === undefined) return true;
+  if (v.optionPictures === undefined) return v.picture === undefined;
+  if (!isNonEmptyString(v.picture)) return false;
   if (!isStringArray(v.optionPictures) || !Array.isArray(v.options)) return false;
   return v.optionPictures.length === v.options.length && v.optionPictures.every(isNonEmptyString);
 }

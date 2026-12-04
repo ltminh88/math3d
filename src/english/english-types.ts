@@ -160,6 +160,8 @@ export interface FillPatternItem {
   readonly question?: string;
   /** A picture beside each option (same order as `options`); absent on a plain fill. */
   readonly optionPictures?: readonly string[];
+  /** Picture fill: the prompt picture that shows the answer; absent on a plain fill. */
+  readonly picture?: string;
 }
 
 /** Pick the letter for the cue (`prompt` is the English word or sound label). */

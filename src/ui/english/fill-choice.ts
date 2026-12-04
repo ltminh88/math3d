@@ -41,6 +41,12 @@ export function mountFillChoice(
   const { root, body, gloss } = widgetRoot(item, tei('cueFill'), doc, options);
   const question = questionParagraph(item.question, doc);
   if (question) body.appendChild(question);
+  if (item.picture) {
+    const prompt = doc.createElement('p');
+    prompt.className = 'english-prompt english-prompt--picture english-fill__picture';
+    prompt.appendChild(pictureEl(item.picture, doc));
+    body.appendChild(prompt);
+  }
   const sentence = doc.createElement('p');
   sentence.className = 'english-prompt';
   for (const [index, word] of item.sentence.entries()) {

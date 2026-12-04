@@ -3,7 +3,8 @@
    tall (the check button and the cards 64 px) and the layout fits a 360 px wide phone. The
    selectors outrank the shared widget rules, whatever order the two sheets load in. */
 
-.english-spell__picture {
+.english-spell__picture,
+.english-fill__picture {
   margin: 0;
   text-align: center;
   line-height: 1;

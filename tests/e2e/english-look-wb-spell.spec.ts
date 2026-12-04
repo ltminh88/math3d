@@ -1,8 +1,8 @@
 // LOOK workbook spelling: a two-round workbook script (test seam `startWorkbookScript`) on stage 9
 // spells one word right first time, then one word wrong twice: the second miss places a letter for
 // the child (a hint), the child finishes it and the round pays nothing. A wrong check keeps the
-// letters in the slots, marked, and Check waits until a letter moves. Both rounds record under
-// `en-lwb-spell`. Letter tiles are at least 44 px, Check 64 px, all inside 360 px. Input goes
+// letters in the slots, marked, and Check waits until a letter moves. A third word takes one hint
+// (one placed letter) and pays the second-try coins. All rounds record under `en-lwb-spell`. Letter tiles are at least 44 px, Check 64 px, all inside 360 px. Input goes
 // only through `presser` (tap on touch).
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
@@ -22,6 +22,7 @@ test.describe.configure({ timeout: SLOW_TEST_MS });
 
 const STAGE = 9;
 const SLOTS = [
+  { skillId: 'en-lwb-spell', kind: 'order-words' },
   { skillId: 'en-lwb-spell', kind: 'order-words' },
   { skillId: 'en-lwb-spell', kind: 'order-words' },
 ] as const;
@@ -50,7 +51,7 @@ async function clearSlots(page: Page, press: Press, from: number): Promise<void>
 const slotText = (page: Page): Promise<string[]> =>
   page.locator('.english-slot').evaluateAll((els) => els.map((el) => el.textContent ?? ''));
 
-test('spelling: one word right first time, one finished after a placed letter for no coins', async ({
+test('spelling: right first time pays full, a placed letter counts as a miss', async ({
   page,
 }, info) => {
   const press = presser(info);
@@ -107,11 +108,20 @@ test('spelling: one word right first time, one finished after a placed letter fo
   await press(page.locator('.english-check'));
   await expect(feedback(page)).toHaveText('Đúng rồi! Giỏi lắm.');
   expect(await slotText(page)).toEqual(word);
+  await nextRound(page, press, 3);
+
+  const third = await letters(page);
+  await press(page.locator('.english-hint'));
+  await expect.poll(async () => (await slotText(page))[0]).toBe(third[0]);
+  await place(page, press, third.slice(1));
+  await press(page.locator('.english-check'));
+  await expect(feedback(page)).toHaveText('Đúng rồi! Giỏi lắm.');
 
   await press(page.locator('.english-next'));
-  await expect(page.locator('.english-test-summary')).toHaveText('Bạn đúng 2/2 câu.');
+  await expect(page.locator('.english-test-summary')).toHaveText('Bạn đúng 3/3 câu.');
   const stat = () => page.evaluate(() => window.__game?.snapshot()?.factStats['sk:en-lwb-spell']);
-  await expect.poll(async () => (await stat())?.correct).toBe(2);
-  expect(await coinsPaid(page)).toBe(coinsBefore + 5);
+  await expect.poll(async () => (await stat())?.correct).toBe(3);
+  // First try 5, two misses and a placed letter 0, one placed letter by a hint 2.
+  expect(await coinsPaid(page)).toBe(coinsBefore + 5 + 2);
   expect(errors).toEqual([]);
 });

@@ -59,6 +59,11 @@ export const isSpellItem = (item: EnglishItem): boolean =>
 export const isSentenceMatch = (item: EnglishItem): boolean =>
   item.kind === 'match-pairs' && item.skillId === 'en-lwb-sentence-match';
 
+/** The tiles the game placed that the reward tier counts as misses: all on a spelling item. */
+export function placedTilesForTier(item: EnglishItem, placed: number): number {
+  return isSpellItem(item) ? placed : 0;
+}
+
 /** Misses after which the run places one tile for the child (counted as a hint), or null. */
 export function autoHelpAfterMisses(item: EnglishItem): number | null {
   return isSpellItem(item) ? 2 : null;
