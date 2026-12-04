@@ -14,7 +14,7 @@
   measuring (read the ruler, choose the drawing of a given length); perimeter with unit change
   (dm/m → cm, B53) and square area from perimeter (B81).
 - Priority: P1 (length, author priority 2)
-- Implementation status: pending
+- Implementation status: done (#149)
 - Review status: not reviewed
 - Owner: muse-min · Effort: 1.25d · Stackable on: 4
 

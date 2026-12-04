@@ -1,0 +1,83 @@
+// Seed-equal guard (Math plan Phase 8): the table-fact skills are new ids in new
+// files, so every existing arithmetic skill must draw exactly the same items as
+// before. Each skill's items for tiers 1–3 and seeds 0–99 are hashed; the pins were
+// measured on the phase-6 branch before Phase 8. A later phase that adds a form to
+// a skill changes its pin in the same commit, on purpose.
+import { describe, expect, it } from 'vitest';
+import { mulberry32 } from '../learning/seeded-rng';
+import type { SkillTier } from '../learning/skill-tiers';
+import { ARITHMETIC_SKILLS, arithmeticItemForSkill } from './arithmetic-item-for-skill';
+
+function digest(skillId: string): string {
+  let h = 0x811c9dc5;
+  for (const tier of [1, 2, 3] as SkillTier[])
+    for (let seed = 0; seed < 100; seed++) {
+      const text = JSON.stringify(arithmeticItemForSkill(skillId, mulberry32(seed), tier));
+      for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+    }
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
+
+const PINS: Readonly<Record<string, string>> = {
+  'add-sub-mental-round': 'f55e9d9f',
+  'add-sub-1000': '1230bdbe',
+  'add-sub-1000-wp': '76f204a9',
+  'add-sub-1000-chain': 'b6a9d76b',
+  'add-4digit': '40a09ca6',
+  'sub-4digit': '2e770e98',
+  'add-sub-10000-wp': '65d0ae4b',
+  'add-5digit': '4c5c166d',
+  'sub-5digit': 'fbd71b40',
+  'add-sub-100000-wp': '89e31cb0',
+  'add-sub-find-error': '5610e557',
+  'add-missing-digit': '1e433add',
+  'mul-2d-1d': 'a818c2f3',
+  'mul-tens-mental': '42225283',
+  'mul-2d-1d-wp': 'c203659b',
+  'div-2d-1d': '317b7d06',
+  'div-2d-1d-remainder': '419946e7',
+  'div-tens-mental': 'f1322ec2',
+  'div-2d-1d-wp': '5d11d4b4',
+  'mul-3d-1d': '892719a5',
+  'mul-hundreds-mental': '6a66437f',
+  'mul-3d-1d-wp': '763bc317',
+  'div-3d-1d': '48f519fa',
+  'div-3d-1d-remainder': '1757c666',
+  'div-hundreds-mental': '85acdd60',
+  'div-reduce-times': 'ae6ec4fd',
+  'mul-div-find-error': '077c8a03',
+  'mul-4d-1d': '9b60e910',
+  'mul-thousands-mental': '5736ae37',
+  'div-4d-1d': 'd251643b',
+  'div-4d-1d-remainder': '5697e2ff',
+  'div-thousands-mental': '6024fd14',
+  'mul-5d-1d': '3359d3bf',
+  'div-5d-1d': '193fbae2',
+  'div-5d-1d-remainder': 'fc58d636',
+  'mul-div-large-wp': '178b6e04',
+  'mul-chain-operators': '4b5ff44c',
+  'add-sub-bug-choice': 'e91ec232',
+  'add-sub-true-false': '2f3eb1e9',
+  'add-sub-compare-estimate': 'dd0b3a19',
+  'add-sub-number-line': 'a05a0c03',
+  'add-sub-bar-model-wp': '92dcb216',
+  'add-sub-column': '76ffd1db',
+  'add-sub-match': 'f7c8d7bb',
+  'add-sub-10000-bug-choice': '8b13129b',
+  'add-sub-100000-bug-choice': 'e1e78f03',
+};
+
+const NEW_IN_PHASE_8 = ['mul-div-zero-one', 'table-facts-compare'];
+
+describe('arithmetic seed-equal', () => {
+  it('pins every arithmetic skill except the Phase 8 ones', () => {
+    expect(Object.keys(PINS).sort()).toEqual(
+      ARITHMETIC_SKILLS.filter((id) => !NEW_IN_PHASE_8.includes(id)).sort(),
+    );
+  });
+
+  for (const skillId of Object.keys(PINS))
+    it(`${skillId}: same seed, same items`, () => {
+      expect(digest(skillId)).toBe(PINS[skillId]);
+    });
+});

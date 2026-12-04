@@ -13,7 +13,7 @@
   before N minutes, duration between two times; one new skill `time-unit-convert` (giờ↔phút,
   ngày↔giờ, tuần↔ngày, năm↔tháng); B67/B69/B79 get these through links and `mixOf`.
 - Priority: P1 (author priority 3)
-- Implementation status: done (branch `reviewer/math3-p06-time`, PR not opened)
+- Implementation status: in review (#161)
 - Review status: not reviewed
 - Owner: muse-min · Effort: 1.5d · Stackable on: 5
 

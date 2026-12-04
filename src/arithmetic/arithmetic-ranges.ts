@@ -57,6 +57,9 @@ const FIXED_RANGES: Record<string, number> = {
   'mul-5d-1d': RANGE_100000,
   'div-5d-1d': RANGE_100000,
   'div-5d-1d-remainder': RANGE_100000,
+  // Math plan Phase 8: table facts, every number ≤ 100 (10 × 10).
+  'mul-div-zero-one': 100,
+  'table-facts-compare': 100,
 };
 
 /** The range cap for a cross-range skill at a tier (find-error, missing-digit). */

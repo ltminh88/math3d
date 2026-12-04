@@ -343,6 +343,22 @@ describe('repeat meter guard', () => {
           `${skillId} t${tier}`,
         ).toBeGreaterThanOrEqual(want[tier - 1] as number);
   }, 60_000);
+  it('Toán P8: the two table-fact skills clear their bars', () => {
+    // Measured 2026-12-04 (2000 draws). mul-div-zero-one: 54 / 918 / 732 — T1 is
+    // curriculum-bound (6 rules × n = 2..10, the rule-calc form only), pinned as its
+    // ceiling; T2 adds a classmate's claim, T3 the missing number. table-facts-compare:
+    // 304 / 1237 / 1108 (T1 compares facts of tables 2 and 5 only).
+    const bars: Record<string, readonly [number, number, number]> = {
+      'mul-div-zero-one': [54, 850, 680],
+      'table-facts-compare': [280, 1150, 1000],
+    };
+    for (const [skillId, want] of Object.entries(bars))
+      for (const tier of [1, 2, 3] as const)
+        expect(
+          countSkill(skillId, tier, POOL_OPTS).distinct,
+          `${skillId} t${tier}`,
+        ).toBeGreaterThanOrEqual(want[tier - 1] as number);
+  }, 60_000);
   it('phase 05: the four new length forms widen their pools', () => {
     // Phase 5 adds one form per skill (unit-expr, choose-drawing,
     // mixed-units, from-perimeter). Each bar sits between the pre-Phase-5
@@ -407,7 +423,8 @@ describe('repeat meter guard', () => {
     // R188 target: the table lessons under 10% — they are at zero.
     for (const n of [4, 5, 6, 9, 10, 11, 12]) expect(pct(n, true)).toBe(0);
     // Forms alone (no box advance) cut the table lessons by about a third.
-    expect(pct(4, false)).toBeCloseTo(0.633, 3);
+    // Toán P8: B4 drops 0.633 → 0.583 — table-facts-compare joins its keys.
+    expect(pct(4, false)).toBeCloseTo(0.583, 3);
     expect(pct(5, false)).toBeCloseTo(0.417, 3);
     for (const n of [14, 17, 32, 47, 56, 69, 78]) expect(pct(n, true)).toBe(0);
     const over2 = [4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 32, 41, 44, 47, 52, 56, 68, 69, 78];

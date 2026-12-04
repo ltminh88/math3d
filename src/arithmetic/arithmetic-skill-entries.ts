@@ -64,4 +64,7 @@ export const ARITHMETIC_ENTRIES: readonly SkillEntry[] = Object.freeze([
   entry('add-sub-match', 'arithmetic', [t1(2)]),
   entry('add-sub-10000-bug-choice', 'arithmetic', [t2(54)]),
   entry('add-sub-100000-bug-choice', 'arithmetic', [t2(63)]),
+  // Math plan Phase 8: the 0/1 rules (B8) and the table-fact forms (B4, B10, B12).
+  entry('mul-div-zero-one', 'arithmetic', [t1(8)]),
+  entry('table-facts-compare', 'arithmetic', [t1(4, 10, 12)]),
 ]);
