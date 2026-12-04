@@ -12,28 +12,32 @@ export interface EnglishKindTraits {
   /** Hint rung 1 shows the widget's one-time help. */
   readonly helpOnceOnRung1: boolean;
   /**
-   * Two buttons only (true-false): one miss gives the answer away, so the run offers no hint
-   * and any miss pays nothing.
+   * One miss narrows the answer to a guess (true-false's two buttons, a numbered board after a
+   * marked check), so the run offers no hint and any miss pays nothing.
    */
-  readonly twoChoice: boolean;
+  readonly anyMissPaysNothing: boolean;
 }
 
 export const ENGLISH_KIND_TRAITS: Readonly<Record<EnglishItemKind, EnglishKindTraits>> =
   Object.freeze({
-    'listen-pick-picture': { speakPrompt: true, helpOnceOnRung1: false, twoChoice: false },
-    'match-pairs': { speakPrompt: true, helpOnceOnRung1: false, twoChoice: false },
-    'order-words': { speakPrompt: true, helpOnceOnRung1: true, twoChoice: false },
-    'fill-pattern': { speakPrompt: true, helpOnceOnRung1: false, twoChoice: false },
-    'letter-pick': { speakPrompt: true, helpOnceOnRung1: false, twoChoice: false },
+    'listen-pick-picture': { speakPrompt: true, helpOnceOnRung1: false, anyMissPaysNothing: false },
+    'match-pairs': { speakPrompt: true, helpOnceOnRung1: false, anyMissPaysNothing: false },
+    'order-words': { speakPrompt: true, helpOnceOnRung1: true, anyMissPaysNothing: false },
+    'fill-pattern': { speakPrompt: true, helpOnceOnRung1: false, anyMissPaysNothing: false },
+    'letter-pick': { speakPrompt: true, helpOnceOnRung1: false, anyMissPaysNothing: false },
     // 3A: the pad speaks the letter (the 🔊 button), no one-time help.
-    'trace-letter': { speakPrompt: true, helpOnceOnRung1: false, twoChoice: false },
+    'trace-letter': { speakPrompt: true, helpOnceOnRung1: false, anyMissPaysNothing: false },
     // 3B: the sentence is the prompt; the read item speaks per line instead
     // (its widget gives each text line its own speaker button), so the run
     // button stays off for it.
-    'listen-choose-sentence': { speakPrompt: true, helpOnceOnRung1: false, twoChoice: false },
-    'read-and-answer': { speakPrompt: false, helpOnceOnRung1: false, twoChoice: false },
-    'same-initial-sound': { speakPrompt: true, helpOnceOnRung1: false, twoChoice: false },
-    'true-false': { speakPrompt: true, helpOnceOnRung1: false, twoChoice: true },
+    'listen-choose-sentence': {
+      speakPrompt: true,
+      helpOnceOnRung1: false,
+      anyMissPaysNothing: false,
+    },
+    'read-and-answer': { speakPrompt: false, helpOnceOnRung1: false, anyMissPaysNothing: false },
+    'same-initial-sound': { speakPrompt: true, helpOnceOnRung1: false, anyMissPaysNothing: false },
+    'true-false': { speakPrompt: true, helpOnceOnRung1: false, anyMissPaysNothing: true },
   });
 
 export function kindTraits(kind: EnglishItemKind): EnglishKindTraits {

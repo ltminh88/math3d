@@ -106,8 +106,8 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   // R143: the hint is usable before the first miss — a button disabled
   // until the first mistake is why "Gợi ý" looked dead when tapped.
   shell.hintButton.disabled = false;
-  const { twoChoice } = kindTraits(item.kind);
-  shell.hintButton.hidden = twoChoice;
+  const { anyMissPaysNothing } = kindTraits(item.kind);
+  shell.hintButton.hidden = anyMissPaysNothing;
 
   let widget: EnglishWidget | null = null;
   const hooks: EnglishWidgetHooks = {
@@ -161,7 +161,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   if (!appSettings.get().sound) ctx.speech.promptMutedOnce();
 
   shell.hintButton.onclick = () => {
-    if (!widget || twoChoice || shell.nextButton.hidden === false) return;
+    if (!widget || anyMissPaysNothing || shell.nextButton.hidden === false) return;
     const rung = budget.takeHint(2);
     ctx.setLive({
       round: ctx.round + 1,
@@ -201,7 +201,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     budgetMisses: result.misses,
     traceMisses,
     isTrace: item.kind === 'trace-letter',
-    isTwoChoice: twoChoice,
+    anyMissPaysNothing,
     usedHint: result.usedHint,
     firstTry: result.firstTry,
   });

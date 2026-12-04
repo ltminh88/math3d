@@ -26,7 +26,7 @@ describe('true-false widget text', () => {
 
   it('only true-false is a two-choice kind: no hint, and any miss pays nothing', () => {
     for (const [kind, traits] of Object.entries(ENGLISH_KIND_TRAITS)) {
-      expect(traits.twoChoice, kind).toBe(kind === 'true-false');
+      expect(traits.anyMissPaysNothing, kind).toBe(kind === 'true-false');
       expect(Object.keys(traits), kind).not.toContain('revealAfterMisses');
     }
   });
