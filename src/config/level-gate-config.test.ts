@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { GATE_REACH } from '../levels/shared/level-gates';
 import { gateStatus, progressionState } from '../levels/shared/level-progression';
 import { LEVEL_GATES } from './level-gate-config';
 
@@ -14,7 +15,7 @@ const statuses = (bridge: boolean, completed: string[]) =>
   );
 
 describe('level gates', () => {
-  it('chain thirteen stages: bridge → field → forest → city → tower → garden → valley → workshop → cave → market, numberfort, island, look', () => {
+  it('chain thirteen stages: bridge → field → forest → city → tower → garden → valley → workshop → cave → market, numberfort, island, look, look-wb', () => {
     expect(LEVEL_GATES.map((g) => [g.levelId, g.regionId, g.requires])).toEqual([
       ['field', 'meadow', 'bridge'],
       ['forest', 'forest', 'field'],
@@ -28,7 +29,15 @@ describe('level gates', () => {
       ['numberfort', 'numberfort', 'cave'],
       ['island', 'island', 'bridge'],
       ['look', 'look', 'bridge'],
+      ['look-wb', 'look', 'bridge'],
     ]);
+  });
+
+  it('the LOOK workbook gate stands on the islet out of the LOOK gate reach', () => {
+    const at = (id: string) => LEVEL_GATES.find((g) => g.levelId === id)?.position ?? [0, 0];
+    const [lx, lz] = at('look');
+    const [wx, wz] = at('look-wb');
+    expect(Math.hypot(lx - wx, lz - wz)).toBeGreaterThan(2 * GATE_REACH);
   });
 
   it('chapter 2 opens only after the tower, one gate after another', () => {

@@ -65,6 +65,8 @@ export interface TraceTierInput {
   traceMisses: number;
   /** This round is a trace-letter item. */
   isTrace: boolean;
+  /** A kind where one miss narrows the answer to a guess (true-false, number-pictures): any miss pays nothing. */
+  anyMissPaysNothing?: boolean;
   /** A hint was used (on trace, a hint always plays a demo). */
   usedHint: boolean;
   /** The budget's firstTry: no miss and no demo assist. */
@@ -79,10 +81,12 @@ export interface TraceTierInput {
  * count up to 2. firstTry also requires zero misses — a failed drag or a
  * demo means the letter does not advance its Leitner box (reviewer R290:
  * not learned yet, so not up; no box drop, no phantom attempts).
+ * An any-miss-pays-nothing item tops any miss up to 2 the same way.
  */
 export function traceTier(input: TraceTierInput): { missCount: number; firstTry: boolean } {
   let missCount = input.budgetMisses + input.traceMisses;
   if (input.isTrace && input.usedHint && missCount < 2) missCount = 2;
+  if (input.anyMissPaysNothing && missCount === 1) missCount = 2;
   return { missCount, firstTry: input.firstTry && missCount === 0 };
 }
 

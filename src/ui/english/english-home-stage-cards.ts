@@ -3,13 +3,11 @@
 // Phase 2A groups the cards by block (stage-blocks.ts); the legacy gate (stages 1–8,
 // 1 star) and the 2-star gate after it come from the island stage plan.
 import { ENGLISH_BOOKS } from '../../english/english-books';
-import {
-  ISLAND_BLOCK_STARTS,
-  ISLAND_LEGACY_STAGES,
-  ISLAND_UNLOCK_STARS,
-} from '../../levels/island/island-stage-plan';
+import islandLevel from '../../levels/island';
+import { ISLAND_BLOCK_STARTS, ISLAND_LEGACY_STAGES } from '../../levels/island/island-stage-plan';
 import { nextStage, type StageStatus, stageStatus } from '../../levels/shared/level-stages';
 import { groupStages, type StageBlock } from '../../levels/shared/stage-blocks';
+import { stageProgressFor } from '../../levels/shared/stage-progress-for';
 
 export interface EnglishHomeCard {
   readonly stage: number;
@@ -37,12 +35,7 @@ const starsText = (stars: number): string => '★'.repeat(stars) + '☆'.repeat(
 
 export function englishHomeCards(stageStars: readonly number[]): EnglishHomeCard[] {
   const book = ENGLISH_BOOKS.cec;
-  const progress = {
-    stages: book.stages,
-    stageStars,
-    legacyStages: ISLAND_LEGACY_STAGES,
-    unlockStars: ISLAND_UNLOCK_STARS,
-  };
+  const progress = stageProgressFor(islandLevel, { island: { stageStars } });
   const next = nextStage(progress);
   return book.stageNames.map((name, index) => {
     const stage = index + 1;
@@ -64,12 +57,7 @@ export function englishHomeCards(stageStars: readonly number[]): EnglishHomeCard
 /** The home's blocks (Phase 2A): one block per stage-plan group, cards inside. */
 export function englishHomeBlocks(stageStars: readonly number[]): EnglishHomeBlock[] {
   const book = ENGLISH_BOOKS.cec;
-  const progress = {
-    stages: book.stages,
-    stageStars,
-    legacyStages: ISLAND_LEGACY_STAGES,
-    unlockStars: ISLAND_UNLOCK_STARS,
-  };
+  const progress = stageProgressFor(islandLevel, { island: { stageStars } });
   const cards = englishHomeCards(stageStars);
   return groupStages(book.stages, ISLAND_BLOCK_STARTS, progress).map((block) => ({
     ...block,

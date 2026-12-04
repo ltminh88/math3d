@@ -4,8 +4,8 @@ import { Vector3 } from 'three';
 import { areaAt, isAreaUnlocked } from '../config/expansion-region-lookup';
 import { tx } from '../config/expansion-region-strings';
 import { EXPANSION_SIGNPOSTS, LABELED_SIGNPOST_ID } from '../config/expansion-signposts';
-import { LEVEL_GATES } from '../config/level-gate-config';
 import { getLegacyLanguage } from '../i18n/legacy-translator';
+import { visibleLevelGates } from '../levels/shared/visible-level-gates';
 import { areaText } from '../map/area-display-text';
 import { LABELED_REGIONS } from './dom-template';
 import { gameState, getWorld } from './game-state';
@@ -62,7 +62,7 @@ export function projectWorldLabels(): void {
   const paused = getWorld().paused;
   projectLabel(byId('milo-label'), VLM_LABEL_AT, 'translate(-50%,-100%)', paused);
   projectLabel(byId('bridge-label'), BRIDGE_LABEL_AT, 'translate(-50%,15px)', paused);
-  for (const gate of LEVEL_GATES) {
+  for (const gate of visibleLevelGates()) {
     projectLabel(
       byId(`gate-${gate.levelId}-label`),
       new Vector3(gate.position[0], GATE_LABEL_HEIGHT, gate.position[1]),

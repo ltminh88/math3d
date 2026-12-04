@@ -1,0 +1,143 @@
+/* Number-pictures board: story lines with 64 px speakers, then 3–4 picture buttons in one row
+   (four 64 px cells and their gaps fit 360 px), then the 64 px "Kiểm tra" button. A number
+   badge sits above each numbered picture; a wrong one also shows ✗, so colour is never the only
+   cue. A revealed board uses a neutral blue, not the green of a solved one. */
+.english-np-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.english-np-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.english-np-line .english-np-line-speaker {
+  flex: none;
+  width: 64px;
+  min-width: 64px;
+  height: 64px;
+  min-height: 64px;
+  padding: 0;
+  font-size: 26px;
+  touch-action: manipulation;
+}
+
+.english-np-pictures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(64px, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.english-np-pictures[data-count="4"] {
+  grid-template-columns: repeat(4, minmax(64px, 1fr));
+}
+
+.english-np-pictures .english-np-picture {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  min-width: 64px;
+  min-height: 88px;
+  padding: 4px;
+  font-size: clamp(40px, 11vw, 72px);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.english-np-pictures[data-count="4"] .english-np-picture {
+  font-size: clamp(36px, 10vw, 64px);
+}
+
+.english-np-picture .english-picture-emoji {
+  display: block;
+  line-height: 1;
+}
+
+.english-np-picture .english-picture-img {
+  display: block;
+  width: 1em;
+  height: auto;
+}
+
+/* The badge row is always laid out (empty until numbered), so numbering never moves the picture
+   and the badge never covers it. */
+.english-np-badge {
+  align-self: flex-start;
+  order: -1;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px;
+  border-radius: 13px;
+  background: var(--gold-deep);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 26px;
+  text-align: center;
+}
+
+.english-np-badge:empty {
+  visibility: hidden;
+}
+
+.english-np-picture.numbered {
+  border-color: var(--gold-deep);
+  background: #ffe9a8;
+}
+
+.english-np-picture.wrong {
+  border-color: #c05050;
+  background: #f6d9d9;
+}
+
+.english-np-picture.wrong .english-np-badge {
+  background: #9a3333;
+}
+
+.english-np-picture.wrong::after {
+  content: "✗";
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  color: #9a3333;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.english-np-picture.correct {
+  border-color: #4c9a4c;
+  background: #dff0d2;
+}
+
+.english-np-picture.correct .english-np-badge {
+  background: #2f6b2f;
+}
+
+.english-np-picture.revealed {
+  border-color: #3b6ea8;
+  border-style: dashed;
+  background: #e3edf8;
+}
+
+.english-np-picture.revealed .english-np-badge {
+  background: #3b6ea8;
+}
+
+.english-widget .english-check.english-np-check {
+  min-width: 160px;
+  min-height: 64px;
+  font-size: 22px;
+}

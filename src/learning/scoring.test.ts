@@ -130,6 +130,32 @@ describe('scoring', () => {
     expect(tier({ budgetMisses: 1, firstTry: false })).toEqual({ missCount: 1, firstTry: false });
   });
 
+  it('traceTier: on a two-choice item any miss pays nothing, no miss pays full', () => {
+    const base = {
+      budgetMisses: 0,
+      traceMisses: 0,
+      isTrace: false,
+      anyMissPaysNothing: true,
+      usedHint: false,
+      firstTry: true,
+    };
+    const full = { xp: 10, coins: 5 };
+    const reward = (input: Partial<typeof base>) =>
+      questionReward({ correct: true, ...traceTier({ ...base, ...input }), usedHint: false }, full);
+    expect(traceTier(base)).toEqual({ missCount: 0, firstTry: true });
+    expect(reward({})).toEqual({ xp: 10, coins: 5 });
+    expect(traceTier({ ...base, budgetMisses: 1, firstTry: false })).toEqual({
+      missCount: 2,
+      firstTry: false,
+    });
+    expect(reward({ budgetMisses: 1, firstTry: false })).toEqual({ xp: 0, coins: 0 });
+    // Any other kind keeps the second-try tier.
+    expect(reward({ anyMissPaysNothing: false, budgetMisses: 1, firstTry: false })).toEqual({
+      xp: 5,
+      coins: 2,
+    });
+  });
+
   it('dailyRewardPopText shows the coins actually paid, nothing at the zero tier (R289/R290)', () => {
     const base = { correct: true, firstTry: true, usedHint: false, wrongAnswers: [] as number[] };
     expect(dailyRewardPopText({ ...base, missCount: 0 })).toBe('+5 xu');

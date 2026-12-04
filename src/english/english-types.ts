@@ -75,10 +75,12 @@ export type EnglishSkillId =
   | 'en-look-trace'
   | 'en-look-initial-sound-match'
   | 'en-look-listen-sentence'
-  | 'en-look-read-answer';
+  | 'en-look-read-answer'
+  | 'en-lwb-true-false'
+  | 'en-lwb-picture-order';
 
-/** The English books: CEC (the island) and Look 1 (two-modes). */
-export type EnglishBookId = 'cec' | 'look';
+/** The English books: CEC (the island), Look 1 (two-modes) and the LOOK workbook. */
+export type EnglishBookId = 'cec' | 'look' | 'look-wb';
 
 export type EnglishItemKind =
   | 'listen-pick-picture'
@@ -89,7 +91,9 @@ export type EnglishItemKind =
   | 'trace-letter'
   | 'listen-choose-sentence'
   | 'read-and-answer'
-  | 'same-initial-sound';
+  | 'same-initial-sound'
+  | 'true-false'
+  | 'number-pictures';
 
 /** `'own'`: our content in the repo. `'pack'`: the family-passphrase book pack. */
 export type EnglishItemSource = 'own' | 'pack';
@@ -175,7 +179,9 @@ export type EnglishItem =
   | TraceLetterItem
   | ListenChooseSentenceItem
   | ReadAndAnswerItem
-  | SameInitialSoundItem;
+  | SameInitialSoundItem
+  | TrueFalseItem
+  | NumberPicturesItem;
 
 /**
  * Trace the letter along its dots (3A owns the generator and the pad widget).
@@ -230,6 +236,33 @@ export interface SameInitialSoundItem {
   readonly hearOnly?: boolean;
 }
 
+/**
+ * Look at the 1–4 pictures, read (or hear) the sentence, tap ✓ or ✗.
+ * One picture: the sentence is about that picture. Several: they are one
+ * scene. `answer` is true when the sentence matches the pictures.
+ */
+export interface TrueFalseItem {
+  readonly kind: 'true-false';
+  readonly skillId: EnglishSkillId;
+  readonly source: EnglishItemSource;
+  readonly pictures: readonly string[];
+  readonly sentence: string;
+  readonly answer: boolean;
+}
+
+/**
+ * Read (or hear) the story lines, then tap the 3–4 shuffled pictures in story order to number
+ * them 1, 2, 3…. `order` lists picture indices in story order: `pictures[order[0]]` is number 1.
+ */
+export interface NumberPicturesItem {
+  readonly kind: 'number-pictures';
+  readonly skillId: EnglishSkillId;
+  readonly source: EnglishItemSource;
+  readonly lines: readonly string[];
+  readonly pictures: readonly string[];
+  readonly order: readonly number[];
+}
+
 /** One word in the bank: English word, Vietnamese gloss, emoji/SVG picture or none. */
 export interface EnglishWord {
   readonly word: string;
@@ -251,6 +284,16 @@ export interface EnglishUnit {
   readonly kind?: 'unit' | 'review' | 'reading' | 'phonics';
   /** Which block the stage belongs to (1A/2A own the grouping). */
   readonly block?: string;
+  /** Fixed rounds in order (length = rounds): the run plays these instead of planning. */
+  readonly script?: readonly EnglishScriptSlot[];
+  /** Finished content a child may play (the LOOK workbook gates its stages on it). */
+  readonly ready?: true;
+}
+
+/** One scripted round: the skill it records under and the kind it shows. */
+export interface EnglishScriptSlot {
+  readonly skillId: EnglishSkillId;
+  readonly kind: EnglishItemKind;
 }
 
 /**

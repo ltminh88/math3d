@@ -4,7 +4,10 @@ import { contentAccessFor, englishBookAllowed, levelAllowed } from './content-ac
 
 describe('contentAccessFor', () => {
   it('grade3 sees math and every English book', () => {
-    expect(contentAccessFor('grade3')).toEqual({ math: true, books: ['cec', 'look'] });
+    expect(contentAccessFor('grade3')).toEqual({
+      math: true,
+      books: ['cec', 'look', 'look-wb'],
+    });
   });
 
   it('grade1 sees only the CEC book, no math', () => {
@@ -14,7 +17,7 @@ describe('contentAccessFor', () => {
 
 describe('levelAllowed', () => {
   const MATH_LEVELS = LEVEL_GATES.map((g) => g.levelId).filter(
-    (id) => id !== 'island' && id !== 'look',
+    (id) => id !== 'island' && id !== 'look' && id !== 'look-wb',
   );
 
   it('grade3 may enter every level gate', () => {
@@ -25,6 +28,7 @@ describe('levelAllowed', () => {
   it('grade1 may enter only the CEC island', () => {
     expect(levelAllowed('grade1', 'island')).toBe(true);
     expect(levelAllowed('grade1', 'look')).toBe(false);
+    expect(levelAllowed('grade1', 'look-wb')).toBe(false);
     expect(MATH_LEVELS.length).toBeGreaterThan(5);
     for (const id of MATH_LEVELS) expect(levelAllowed('grade1', id)).toBe(false);
     expect(levelAllowed('grade1', 'bridge')).toBe(false);
@@ -36,5 +40,7 @@ describe('englishBookAllowed', () => {
     expect(englishBookAllowed('grade3', 'look')).toBe(true);
     expect(englishBookAllowed('grade1', 'cec')).toBe(true);
     expect(englishBookAllowed('grade1', 'look')).toBe(false);
+    expect(englishBookAllowed('grade3', 'look-wb')).toBe(true);
+    expect(englishBookAllowed('grade1', 'look-wb')).toBe(false);
   });
 });

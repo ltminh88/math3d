@@ -23,7 +23,11 @@ const savedEnv = process.env[ENV];
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), 'emitted-fn-'));
   const file = join(dir, 'english-pack.mjs');
-  const packs = { cec: buildDummyPack('cec'), look: buildDummyPack('look') };
+  const packs = {
+    cec: buildDummyPack('cec'),
+    look: buildDummyPack('look'),
+    'look-wb': buildDummyPack('look-wb'),
+  };
   writeFileSync(file, renderPackFunctionSource(packs));
   handler = (await import(pathToFileURL(file).href)).default;
 });
@@ -66,7 +70,7 @@ describe('emitted api/english-pack.mjs', () => {
 
   it('serves the last stage image part of each book', async () => {
     process.env[ENV] = FAKE;
-    for (const book of ['cec', 'look'] as const) {
+    for (const book of ['cec', 'look', 'look-wb'] as const) {
       const stage = ENGLISH_BOOKS[book].stages;
       const res = await call('POST', { passphrase: FAKE, part: 'images', book, stage });
       expect(res.status).toBe(200);
@@ -84,6 +88,7 @@ describe('emitted api/english-pack.mjs', () => {
     }
     const look = { passphrase: FAKE, part: 'images', book: 'look', stage: 53 };
     expect((await call('POST', look)).status).toBe(400);
+    expect((await call('POST', { ...look, book: 'look-wb', stage: 22 })).status).toBe(400);
     const get = await call('GET');
     expect(get.status).toBe(405);
     expect(get.headers.allow).toBe('POST');

@@ -7,6 +7,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { lookUnitForStage } from '../../src/english/content/look/look-units';
+import { lookWbUnitForStage } from '../../src/english/content/look-wb/look-wb-units';
 import { newKindStageSkills } from '../../src/english/content/new-kind-stage-skills';
 import { unitForStage } from '../../src/english/content/units';
 import { generateItem } from '../../src/english/engine/item-generators';
@@ -535,6 +536,49 @@ describe('3B repeat rows', () => {
       return signature(generateItem(pair.skillId, kind, 2, pair.unit, rng));
     }, POOL_OPTS);
     expect(count.distinct).toBeGreaterThanOrEqual(minDistinct);
+  });
+});
+
+/**
+ * LOOK workbook repeat rows: the workbook kinds draw from their own banks, not a stage map, so
+ * each row generates from its workbook skill directly. The signature is what the child sees: the
+ * pictures and the sentence. Measured 2026-12-04 with the report params (2000 draws): true-false
+ * 766; the bar keeps a margin under it.
+ */
+const MIN_TRUE_FALSE_DISTINCT = 650;
+/**
+ * number-pictures, measured 2026-12-04 the same way: stage 6 (the first stage with the words for
+ * a story) reaches all 10 boards its one story allows (2 forms × 5 non-story shuffles); stage 21
+ * reaches 205 of the 208 the whole set allows. The early-stage pool is small on purpose: stories
+ * only use words already taught.
+ */
+const MIN_NUMBER_PICTURES_SHORT_DISTINCT = 10;
+const MIN_NUMBER_PICTURES_DISTINCT = 195;
+
+describe('LOOK workbook repeat rows', () => {
+  it('true-false clears its distinct-items bar', () => {
+    const unit = lookWbUnitForStage(1);
+    const count = countSignatures((rng) => {
+      const item = generateItem('en-lwb-true-false', 'true-false', 1, unit, rng);
+      if (item.kind !== 'true-false') throw new Error(`unexpected kind ${item.kind}`);
+      return `${item.pictures.join('')}|${item.sentence}`;
+    }, POOL_OPTS);
+    expect(count.distinct).toBeGreaterThanOrEqual(MIN_TRUE_FALSE_DISTINCT);
+  });
+
+  it('number-pictures clears its distinct-boards bar, at its first stage and its last', () => {
+    for (const [stage, bar] of [
+      [6, MIN_NUMBER_PICTURES_SHORT_DISTINCT],
+      [21, MIN_NUMBER_PICTURES_DISTINCT],
+    ] as const) {
+      const unit = lookWbUnitForStage(stage);
+      const count = countSignatures((rng) => {
+        const item = generateItem('en-lwb-picture-order', 'number-pictures', 1, unit, rng);
+        if (item.kind !== 'number-pictures') throw new Error(`unexpected kind ${item.kind}`);
+        return `${item.pictures.join('')}|${item.lines.join(' ')}`;
+      }, POOL_OPTS);
+      expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(bar);
+    }
   });
 });
 

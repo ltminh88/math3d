@@ -21,6 +21,7 @@ import { SHIPPED_M3D4_CODE, SHIPPED_M3D4_IMPORT } from './save-code-shipped-m3d4
 import { M3D3_LEVELS } from './save-code-v3-payload';
 import { snapshotToCompactV5 } from './save-code-v5-payload';
 import { MAX_SKILL_TUPLES } from './save-code-v5-skills-lenient';
+import { M3D8_LEVELS } from './save-code-v8-payload';
 import { newProfile } from './save-schema';
 
 const AT = Date.UTC(2026, 9, 31, 8, 30, 15);
@@ -291,6 +292,7 @@ describe('M3D1/M3D3/M3D4 still decode exactly as shipped', () => {
   });
 
   it('knows every level a gate opens (a new gate needs no new version now)', () => {
-    for (const gate of LEVEL_GATES) expect(M3D3_LEVELS, gate.levelId).toContain(gate.levelId);
+    for (const gate of LEVEL_GATES) expect(M3D8_LEVELS, gate.levelId).toContain(gate.levelId);
+    expect(M3D3_LEVELS).not.toContain('look-wb');
   });
 });

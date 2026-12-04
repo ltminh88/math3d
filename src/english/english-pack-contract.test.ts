@@ -114,5 +114,26 @@ describe('isEnglishPack', () => {
     expect(isEnglishPack({ version: 1, items: [lookItem] })).toBe(false);
     expect(isEnglishPack({ version: 1, book: 'cec', items: [cecItem] })).toBe(true);
     expect(isEnglishPack({ version: 1, book: 'nope', items: [cecItem] })).toBe(false);
+    expect(isEnglishPack({ version: 1, book: 'toString', items: [] })).toBe(false);
+  });
+
+  it('accepts the LOOK workbook book with LOOK skills and its own stage range', () => {
+    const lookItem = {
+      kind: 'letter-pick',
+      skillId: 'en-look-starter-numbers',
+      source: 'pack',
+      prompt: 'one',
+      choices: ['1', '2'],
+      answer: '1',
+    };
+    const wb = { version: 1, book: 'look-wb', items: [lookItem] };
+    expect(isEnglishPack(wb)).toBe(true);
+    expect(isEnglishPack({ ...wb, stage: 21, images: { p1: 'data:image/webp;base64,AA' } })).toBe(
+      true,
+    );
+    expect(isEnglishPack({ ...wb, stage: 22 })).toBe(false);
+    expect(isEnglishPack({ ...wb, items: [{ ...lookItem, skillId: 'en-letters-a-d' }] })).toBe(
+      false,
+    );
   });
 });

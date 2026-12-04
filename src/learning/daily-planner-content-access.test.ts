@@ -69,6 +69,22 @@ describe('daily planner by content access', () => {
     ).toEqual([]);
   });
 
+  it('never picks a workbook-only skill, with or without an access rule', () => {
+    const LWB = ['sk:en-lwb-true-false', 'sk:en-lwb-word-search'] as const;
+    const withLwb = { ...stats, ...Object.fromEntries(LWB.map((k) => [k, seen(1)])) } as Record<
+      FactKey,
+      FactStat
+    >;
+    for (let seed = 1; seed <= 30; seed++) {
+      const input = { stats: withLwb, today: TODAY, seed, ...open };
+      for (const access of [undefined, contentAccessFor('grade3'), contentAccessFor('grade1')]) {
+        const set = planDailySet({ ...input, access });
+        expect(set.some((k) => k.startsWith('sk:en-lwb-'))).toBe(false);
+      }
+      expect(planDailySet(input)).toEqual(planDailySet({ ...input, stats }));
+    }
+  });
+
   it('grade3 plans exactly the set planned without an access rule', () => {
     for (let seed = 1; seed <= 30; seed++) {
       const input = { stats, today: TODAY, seed, ...open };

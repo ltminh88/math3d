@@ -40,3 +40,15 @@ export const LOOK_SKILL_IDS: readonly EnglishSkillId[] = Object.freeze([
   ...LOOK_LEGACY_SKILL_IDS,
   ...LOOK_2B_SKILL_IDS,
 ]);
+
+/** The LOOK workbook's own skill ids (`en-lwb-*`), append-only; each lands with its generator. */
+export const LOOK_WB_OWN_SKILL_IDS: readonly EnglishSkillId[] = Object.freeze([
+  'en-lwb-true-false',
+  'en-lwb-picture-order',
+]);
+
+/** The workbook practises the LOOK skills plus its own. */
+export const LOOK_WB_SKILL_IDS: readonly EnglishSkillId[] = Object.freeze([
+  ...LOOK_SKILL_IDS,
+  ...LOOK_WB_OWN_SKILL_IDS,
+]);

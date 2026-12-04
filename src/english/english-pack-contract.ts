@@ -3,9 +3,7 @@
 // this file only pins the shapes both sides agree on, so 1B/2A/3B can build
 // against them now. No passphrase or secret lives here — only the env var name.
 import { ENGLISH_BOOKS } from './english-books';
-import { ENGLISH_SKILL_IDS } from './english-skill-entries';
 import type { EnglishBookId, EnglishItem, EnglishPack } from './english-types';
-import { LOOK_SKILL_IDS } from './look-skill-ids';
 
 /** The pack endpoint (Vercel function, Phase 4). */
 export const ENGLISH_PACK_ENDPOINT = '/api/english-pack';
@@ -37,6 +35,13 @@ const isRecord = (v: unknown): v is Record<string, unknown> =>
 const isNonEmptyString = (v: unknown): v is string => typeof v === 'string' && v.length > 0;
 const isStringArray = (v: unknown): v is readonly string[] =>
   Array.isArray(v) && v.every((x) => typeof x === 'string');
+
+/** Every index 0..n-1 exactly once. */
+function isOrderOf(v: unknown, n: number): v is readonly number[] {
+  if (!Array.isArray(v) || v.length !== n) return false;
+  if (!v.every((i) => Number.isInteger(i) && i >= 0 && i < n)) return false;
+  return new Set(v).size === n;
+}
 
 function isPictureChoice(v: unknown): boolean {
   return isRecord(v) && isNonEmptyString(v.word) && isNonEmptyString(v.picture);
@@ -123,6 +128,22 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
       if (new Set(v.answers).size !== v.answers.length) return false;
       return v.answers.every((a) => words.includes(a));
     }
+    case 'true-false': {
+      if (!isStringArray(v.pictures) || v.pictures.length < 1 || v.pictures.length > 4)
+        return false;
+      if (!v.pictures.every(isNonEmptyString)) return false;
+      return isNonEmptyString(v.sentence) && typeof v.answer === 'boolean';
+    }
+    case 'number-pictures': {
+      if (!isStringArray(v.lines) || v.lines.length < 1 || v.lines.length > 4) return false;
+      if (!v.lines.every(isNonEmptyString)) return false;
+      if (!isStringArray(v.pictures) || v.pictures.length < 3 || v.pictures.length > 4)
+        return false;
+      if (!v.pictures.every(isNonEmptyString)) return false;
+      if (new Set(v.pictures).size !== v.pictures.length) return false;
+      if (!isOrderOf(v.order, v.pictures.length)) return false;
+      return v.order.some((picture, place) => picture !== place);
+    }
     default:
       return false;
   }
@@ -137,9 +158,10 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
 export function isEnglishPack(value: unknown): value is EnglishPack {
   if (!isRecord(value)) return false;
   if (value.version !== 1) return false;
-  const book: EnglishBookId = value.book === undefined ? 'cec' : (value.book as EnglishBookId);
-  if (book !== 'cec' && book !== 'look') return false;
-  const skillIds: readonly string[] = book === 'look' ? LOOK_SKILL_IDS : ENGLISH_SKILL_IDS;
+  const raw = value.book === undefined ? 'cec' : value.book;
+  if (typeof raw !== 'string' || !Object.hasOwn(ENGLISH_BOOKS, raw)) return false;
+  const book = raw as EnglishBookId;
+  const skillIds: readonly string[] = ENGLISH_BOOKS[book].skillIds;
   if (!Array.isArray(value.items) || !value.items.every((i) => isEnglishItem(i, skillIds)))
     return false;
   if (value.stage !== undefined) {

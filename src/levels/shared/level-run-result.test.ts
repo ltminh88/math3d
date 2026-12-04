@@ -2,7 +2,12 @@ import { describe, expect, it, vi } from 'vitest';
 import { mulKey } from '../../learning/fact-key';
 import { createSessionRecorder } from '../../learning/session-recorder';
 import type { GameStore } from '../../store/game-store-api';
-import { firstCompletionBonus, LEVEL_COMPLETE_BONUS, levelRunToCommit } from './level-run-result';
+import {
+  firstCompletionBonus,
+  isEnglishLevelId,
+  LEVEL_COMPLETE_BONUS,
+  levelRunToCommit,
+} from './level-run-result';
 
 const recorder = () =>
   createSessionRecorder({
@@ -132,5 +137,12 @@ describe('level run result', () => {
     expect(levelRunToCommit(recorder(), { completed: true })).toBe(undefined);
     expect(error).toHaveBeenCalledTimes(1);
     error.mockRestore();
+  });
+});
+
+describe('isEnglishLevelId', () => {
+  it('pays E coins for every English book level, never a math level', () => {
+    for (const id of ['island', 'look', 'look-wb']) expect(isEnglishLevelId(id), id).toBe(true);
+    for (const id of ['field', 'bridge', 'cave']) expect(isEnglishLevelId(id), id).toBe(false);
   });
 });

@@ -23,6 +23,7 @@ import { takeRequestedStage } from './level-stage-override';
 import { nextStage } from './level-stages';
 import type { LevelDefinition, LevelResult } from './level-types';
 import { saveRendererState } from './renderer-state-snapshot';
+import { stageProgressFor } from './stage-progress-for';
 
 const byFluency = (tables: readonly number[]): number[] =>
   [...tables].sort((a, b) => FLUENCY_ORDER.indexOf(a) - FLUENCY_ORDER.indexOf(b));
@@ -48,18 +49,12 @@ function openLevelRun(
   const canvas = world.renderer.domElement;
   const sessionNo = store.nextSessionNo();
   const stats = () => store.getSnapshot().factStats;
-  const progress = store.getSnapshot().levelProgress[definition.id];
   // A replay picked in the map panel wins for this one run of THIS level; otherwise the
   // next uncompleted stage (all done → the last stage, so a finished level can still be
   // entered from its gate). A request for another level is dropped, not kept.
   const stage =
     takeRequestedStage(definition.id, definition.stages) ??
-    nextStage({
-      stages: definition.stages,
-      stageStars: progress?.stageStars ?? [],
-      legacyStages: definition.legacyStages,
-      unlockStars: definition.unlockStars,
-    });
+    nextStage(stageProgressFor(definition, store.getSnapshot().levelProgress));
   const recorder = createSessionRecorder({
     profileId: store.getSnapshot().profile.id,
     levelId: definition.id,

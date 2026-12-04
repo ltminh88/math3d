@@ -21,12 +21,16 @@ const coinsPaid = (skillId: string, kind: EnglishItemKind, learner: LearnerKind)
   questionReward(answer(skillId, kind, learner), { xp: 0, coins: COINS_PER_CORRECT }).coins;
 
 describe('englishBookOfSkill', () => {
-  it('reads the book from the skill id prefix', () => {
+  it('finds the book that lists the skill', () => {
     expect(englishBookOfSkill('en-look-u1-words' as EnglishSkillId)).toBe('look');
     expect(englishBookOfSkill('en-look-trace' as EnglishSkillId)).toBe('look');
     expect(englishBookOfSkill('en-words-a-d' as EnglishSkillId)).toBe('cec');
     expect(englishBookOfSkill('en-topic-animals' as EnglishSkillId)).toBe('cec');
     expect(englishBookOfSkill('en-trace-lower' as EnglishSkillId)).toBe('cec');
+  });
+
+  it('a LOOK workbook skill belongs to look-wb, never to CEC', () => {
+    expect(englishBookOfSkill('en-lwb-true-false')).toBe('look-wb');
   });
 });
 
@@ -39,6 +43,11 @@ describe('englishDailyOutcome stamps the reward policy by book', () => {
   it('grade3 on a LOOK word item: full (+5 E coins)', () => {
     expect(answer('en-look-u1-words', 'match-pairs', 'grade3').rewardPolicy).toBe('full');
     expect(coinsPaid('en-look-u1-words', 'match-pairs', 'grade3')).toBe(5);
+  });
+
+  it('grade3 on a LOOK workbook item: full (+5 E coins), not the CEC half', () => {
+    expect(answer('en-lwb-true-false', 'true-false', 'grade3').rewardPolicy).toBe('full');
+    expect(coinsPaid('en-lwb-true-false', 'true-false', 'grade3')).toBe(5);
   });
 
   it('grade3 letters stay praise-only in both books', () => {

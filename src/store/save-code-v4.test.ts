@@ -16,6 +16,7 @@ import {
 import { SHIPPED_M3D2_CODE, SHIPPED_M3D2_IMPORT } from './save-code-shipped-m3d2-fixture';
 import { SHIPPED_M3D3_CODE, SHIPPED_M3D3_IMPORT } from './save-code-shipped-m3d3-fixture';
 import { M3D3_LEVELS } from './save-code-v3-payload';
+import { M3D8_LEVELS } from './save-code-v8-payload';
 import { newProfile } from './save-schema';
 
 const AT = Date.UTC(2026, 9, 31, 8, 30, 15);
@@ -101,7 +102,8 @@ describe('M3D4 save code', () => {
   });
 
   it('knows every level a gate opens (a new gate needs a new version)', () => {
-    for (const gate of LEVEL_GATES) expect(M3D3_LEVELS, gate.levelId).toContain(gate.levelId);
+    for (const gate of LEVEL_GATES) expect(M3D8_LEVELS, gate.levelId).toContain(gate.levelId);
+    expect(M3D3_LEVELS).not.toContain('look-wb');
   });
 
   it('repairs a drifted stage-1 entry to the level stars on import', () => {

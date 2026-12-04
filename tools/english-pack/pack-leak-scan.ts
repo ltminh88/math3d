@@ -1,8 +1,8 @@
 // Leak scan for the deploy folder: no static file may carry pack text. Pack
 // strings are the content leaves of every item (metadata such as kind,
-// skillId, source and picture keys is excluded — those legitimately appear in
-// the bundle), every string array joined by spaces, the JSON form of word
-// arrays (`words`, `sentence`, `text` — how a bundle would hold them), and
+// skillId, source and picture keys (`picture`, `pictures`) is excluded —
+// those legitimately appear in the bundle), every string array joined by spaces, the JSON form of word
+// arrays (`words`, `sentence`, `text`, `lines` — how a bundle would hold them), and
 // the image data. Only the emitted function itself is skipped. Results name
 // files only, never the matching text.
 import { readdirSync, readFileSync } from 'node:fs';
@@ -14,8 +14,8 @@ export const MIN_LEAK_LENGTH = 12;
 /** Minimum length for a pack string with a space (a phrase or sentence). */
 export const MIN_SPACED_LEAK_LENGTH = 8;
 export const PACK_FUNCTION_PATH = 'api/english-pack.mjs';
-const METADATA_KEYS = new Set(['kind', 'skillId', 'source', 'case', 'picture']);
-const WORD_ARRAY_KEYS = new Set(['words', 'sentence', 'text']);
+const METADATA_KEYS = new Set(['kind', 'skillId', 'source', 'case', 'picture', 'pictures']);
+const WORD_ARRAY_KEYS = new Set(['words', 'sentence', 'text', 'lines']);
 
 /** Content strings of `value` (and joined string arrays); JSON forms of word arrays into `jsonOut`. */
 export function collectLeaves(

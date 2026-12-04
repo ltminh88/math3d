@@ -13,7 +13,7 @@ import {
   ENGLISH_TOPICS,
   type EnglishSkillId,
 } from './english-types';
-import { LOOK_SKILL_IDS } from './look-skill-ids';
+import { LOOK_SKILL_IDS, LOOK_WB_OWN_SKILL_IDS } from './look-skill-ids';
 
 /** The 52 English skill ids, in catalog order. */
 export const ENGLISH_SKILL_IDS: readonly EnglishSkillId[] = Object.freeze([
@@ -31,8 +31,9 @@ export const ENGLISH_SKILL_IDS: readonly EnglishSkillId[] = Object.freeze([
   'en-listen-sentence',
 ]);
 
-/** English skills, in catalog order: the 52 CEC ids, then the 46 Look ids. */
+/** English skills, in catalog order: the 52 CEC ids, the 46 Look ids, then the workbook's own. */
 export const ENGLISH_ENTRIES: readonly SkillEntry[] = Object.freeze([
   ...ENGLISH_SKILL_IDS.map((id) => entry(id, 'english', [])),
   ...LOOK_SKILL_IDS.map((id) => entry(id, 'english', [])),
+  ...LOOK_WB_OWN_SKILL_IDS.map((id) => entry(id, 'english', [])),
 ]);
