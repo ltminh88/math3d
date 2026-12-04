@@ -1,6 +1,7 @@
 // Texts of reasoning items for 7-9 year olds (vi source, en mirror). Generators only name keys.
 // Word-problem context strings live in word-problem-context-strings.ts and are spread in.
 import { defineStrings } from '../i18n/i18n';
+import { reasoningFormatStrings } from './reasoning-format-strings';
 import type { PromptRef } from './reasoning-types';
 import { WORD_PROBLEM_CONTEXT_EN, WORD_PROBLEM_CONTEXT_VI } from './word-problem-context-strings';
 
@@ -87,6 +88,7 @@ const vi = {
   item_apple: 'quả táo',
   item_fish: 'con cá',
   ...WORD_PROBLEM_CONTEXT_VI,
+  ...reasoningFormatStrings.vi,
 };
 
 const en: Record<keyof typeof vi, string> = {
@@ -170,6 +172,7 @@ const en: Record<keyof typeof vi, string> = {
   item_apple: 'apples',
   item_fish: 'fish',
   ...WORD_PROBLEM_CONTEXT_EN,
+  ...reasoningFormatStrings.en,
 };
 
 const rs = defineStrings('reasoning', { vi, en });

@@ -378,6 +378,26 @@ describe('repeat meter guard', () => {
           `${skillId} t${tier}`,
         ).toBeGreaterThanOrEqual(want[tier - 1] as number);
   }, 60_000);
+  it('Toán P9: gấp/giảm, choose-sign and the missing-digit forms clear their bars', () => {
+    // Measured 2026-12-04 (2000 draws). New: times-more-vs-times 926 / 842 / 1104 (gấp and
+    // giảm; T2+ half contrast items, whose (a, n) pairs are curriculum-bound: four distinct
+    // results ≤ 100), expr-choose-sign 166 / 1031 / 1756 (T1: b 2–5, a ≤ 20). Forms added,
+    // before -> after: mul-3d-1d 178 / 447 / 528 -> 178 / 1001 / 1083, div-3d-1d
+    // 425 / 593 / 224 -> 423 / 1144 / 749. The bars sit above the old pools where they grew.
+    // div-reduce-times stays the B37-only skill it was before Phase 9 (48 / 1336 / 801).
+    const bars: Record<string, readonly [number, number, number]> = {
+      'times-more-vs-times': [900, 800, 1050],
+      'expr-choose-sign': [150, 950, 1650],
+      'mul-3d-1d': [170, 900, 1000],
+      'div-3d-1d': [400, 1050, 680],
+    };
+    for (const [skillId, want] of Object.entries(bars))
+      for (const tier of [1, 2, 3] as const)
+        expect(
+          countSkill(skillId, tier, POOL_OPTS).distinct,
+          `${skillId} t${tier}`,
+        ).toBeGreaterThanOrEqual(want[tier - 1] as number);
+  }, 60_000);
   it('phase 05: the four new length forms widen their pools', () => {
     // Phase 5 adds one form per skill (unit-expr, choose-drawing,
     // mixed-units, from-perimeter). Each bar sits between the pre-Phase-5
@@ -453,7 +473,9 @@ describe('repeat meter guard', () => {
     // the pool B44 draws through B35's mixOf(30). Toán P6: B69 drops out
     // (0.000) — the end-after / start-before forms and time-unit-convert widen
     // the time pools it draws through mixOf(66).
-    expect(over2.filter((n) => pct(n, false) > 0.02)).toHaveLength(17);
+    // Toán P9: B78 drops out (0.000) — expr-choose-sign joins it and the
+    // missing-digit forms widen the mul/div pools it draws through its mixOf.
+    expect(over2.filter((n) => pct(n, false) > 0.02)).toHaveLength(16);
     // With forms + box advance, only the three non-table lessons stay above 2%.
     expect(over2.filter((n) => pct(n, true) > 0.02)).toHaveLength(3);
     expect(pct(8, true)).toBe(0);
