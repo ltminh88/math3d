@@ -77,8 +77,8 @@ export type EnglishSkillId =
   | 'en-look-listen-sentence'
   | 'en-look-read-answer';
 
-/** The English books: CEC (the island) and Look 1 (two-modes). */
-export type EnglishBookId = 'cec' | 'look';
+/** The English books: CEC (the island), Look 1 (two-modes) and the LOOK workbook. */
+export type EnglishBookId = 'cec' | 'look' | 'look-wb';
 
 export type EnglishItemKind =
   | 'listen-pick-picture'
@@ -251,6 +251,16 @@ export interface EnglishUnit {
   readonly kind?: 'unit' | 'review' | 'reading' | 'phonics';
   /** Which block the stage belongs to (1A/2A own the grouping). */
   readonly block?: string;
+  /** Fixed rounds in order (length = rounds): the run plays these instead of planning. */
+  readonly script?: readonly EnglishScriptSlot[];
+  /** Finished content a child may play (the LOOK workbook gates its stages on it). */
+  readonly ready?: true;
+}
+
+/** One scripted round: the skill it records under and the kind it shows. */
+export interface EnglishScriptSlot {
+  readonly skillId: EnglishSkillId;
+  readonly kind: EnglishItemKind;
 }
 
 /**

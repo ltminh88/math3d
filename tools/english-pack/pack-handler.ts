@@ -4,7 +4,7 @@
 // erasable TypeScript syntax. It never logs and never echoes the request body.
 import { createHash, timingSafeEqual } from 'node:crypto';
 
-export type PackBookId = 'cec' | 'look';
+export type PackBookId = 'cec' | 'look' | 'look-wb';
 
 /** One stage of a local pack file: its items and its (optional) image part. */
 export interface PackStageSource {
@@ -36,7 +36,7 @@ export interface PackHttpResult {
   readonly body: string;
 }
 
-const BOOKS: readonly string[] = ['cec', 'look'];
+const BOOKS: readonly string[] = ['cec', 'look', 'look-wb'];
 const PARTS: readonly string[] = ['items', 'images'];
 const MAX_PASSPHRASE_LENGTH = 512;
 

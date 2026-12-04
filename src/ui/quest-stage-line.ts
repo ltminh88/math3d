@@ -2,6 +2,7 @@
 // chặng!"). The closing card shows the last level's line; the bridge card shows none. Split out
 // of quest-chain.ts so that file stays under 200 lines.
 import { levelDefinition } from '../levels/shared/level-registry';
+import { stageProgressFor } from '../levels/shared/stage-progress-for';
 import { byId } from './icons';
 import { connectedStore } from './progress-sync';
 import { CHAIN_LEVELS, type QuestStage, questStageLine } from './quest-chain-stage';
@@ -16,8 +17,8 @@ export function renderStageLine(stage: QuestStage): void {
   if (levelId) {
     const definition = levelDefinition(levelId);
     if (definition && definition.stages > 1) {
-      const progress = connectedStore()?.getSnapshot().levelProgress[levelId];
-      const result = questStageLine(definition.stages, progress?.stageStars ?? []);
+      const levels = connectedStore()?.getSnapshot().levelProgress ?? {};
+      const result = questStageLine(stageProgressFor(definition, levels));
       text =
         result === 'all-done'
           ? tq('stageAllDone')

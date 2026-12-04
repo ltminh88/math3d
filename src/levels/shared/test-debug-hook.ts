@@ -29,6 +29,7 @@ import {
 } from './level-gates';
 import type { EnterOutcome } from './level-host';
 import type { GateStatus } from './level-progression';
+import { visibleLevelGates } from './visible-level-gates';
 
 export interface SeedProgress {
   /** Mark the bridge quest built and completed. */
@@ -214,7 +215,7 @@ export function installTestDebugHook(): void {
     mountStepCard,
     teleport,
     teleportToGate(levelId) {
-      const gate = LEVEL_GATES.find((g) => g.levelId === levelId);
+      const gate = visibleLevelGates().find((g) => g.levelId === levelId);
       if (!gate) throw new Error(`no gate for ${levelId}`);
       const { x, z } = gateFrontPoint(gate);
       teleport(x, z);

@@ -1,6 +1,6 @@
-// Dummy book pack for both books, built only from our own placeholder text
+// Dummy book pack for every book, built only from our own placeholder text
 // (never book material). It exercises the deploy chain end to end: every
-// part, both books, the last stage of each book and the four expansion kinds.
+// part, every book, the last stage of each book and the four expansion kinds.
 import { ENGLISH_BOOKS } from '../../src/english/english-books';
 import type { LocalPackFile, PackBookId, PackStageSource } from './pack-handler';
 
@@ -17,6 +17,13 @@ const SKILLS = {
     read: null,
   },
   look: {
+    order: 'en-look-u1-pattern',
+    trace: 'en-look-trace',
+    initial: 'en-look-initial-sound-match',
+    listen: 'en-look-listen-sentence',
+    read: 'en-look-read-answer',
+  },
+  'look-wb': {
     order: 'en-look-u1-pattern',
     trace: 'en-look-trace',
     initial: 'en-look-initial-sound-match',

@@ -25,7 +25,8 @@ import { gateNameOf, tl } from './level-host-strings';
 import { type GateStatus, gateStatus, progressionState } from './level-progression';
 import { levelDefinition } from './level-registry';
 import { clearRequestedStage, requestStage } from './level-stage-override';
-import { nextStage, stagesCompleted } from './level-stages';
+import { blockedEntryHint, gateStageSuffix } from './stage-entry-block';
+import { visibleLevelGates } from './visible-level-gates';
 import './level-host.css';
 
 /** Reach of a gate from its centre (the player stands ~1.9 in front of the portal). */
@@ -76,24 +77,14 @@ export function gateStateText(levelId: string, status: GateStatus): string {
 }
 
 /**
- * Appends "Chặng {next}/{stages}" for a level with more than one stage — the next
- * uncompleted stage. A one-stage level shows nothing extra, so phase 01 changes no
- * visible gate text (every level has stages: 1 until phases 03–10).
+ * Appends "Chặng {next}/{stages}" for a level with more than one stage, or the lock hint when
+ * no stage is open (gateStageSuffix). A one-stage level shows nothing extra.
  */
 function withStageLine(levelId: string, base: string): string {
   const definition = levelDefinition(levelId);
-  if (!definition || definition.stages <= 1) return base;
-  const progress = connectedStore()?.getSnapshot().levelProgress[levelId];
-  const stageStars = progress?.stageStars ?? [];
-  const stageProgress = {
-    stages: definition.stages,
-    stageStars,
-    legacyStages: definition.legacyStages,
-    unlockStars: definition.unlockStars,
-  };
-  if (stagesCompleted(stageProgress) >= definition.stages) return base;
-  const next = nextStage(stageProgress);
-  return `${base} · ${tl('stageLine', { n: next, m: definition.stages })}`;
+  if (!definition) return base;
+  const suffix = gateStageSuffix(definition, connectedStore()?.getSnapshot().levelProgress ?? {});
+  return suffix ? `${base} · ${suffix}` : base;
 }
 
 /** Current status of `gate` (bridge from the progress view, levels from the store). */
@@ -104,14 +95,13 @@ export function currentGateStatus(gate: LevelGate): GateStatus {
 }
 
 /**
- * A level is ready when its folder ships — and, for Look, when its book has
- * words. The Look folder shipped in Phase 3 with a placeholder book (0
- * words), so the gate says "Sắp ra mắt" until Phase 4 fills the book; the
- * check reads the book at runtime, so the gate opens by itself on merge.
+ * A level is ready when its folder ships — and, for Look and its workbook, when the book has
+ * words: an empty book says "Sắp ra mắt" and opens by itself once content lands.
  */
 function levelReady(levelId: string): boolean {
   if (levelDefinition(levelId) === undefined) return false;
-  if (levelId === 'look') return englishBookHasWords(ENGLISH_BOOKS.look);
+  if (levelId === 'look' || levelId === 'look-wb')
+    return englishBookHasWords(ENGLISH_BOOKS[levelId]);
   return true;
 }
 
@@ -126,14 +116,20 @@ function interactLabel(gate: LevelGate): string {
 /** A level is loading or running: world keys, map and settings stay out of its way. */
 export const isLevelRunning = (): boolean => host?.running ?? false;
 
-async function enterGate(gate: LevelGate): Promise<EnterOutcome> {
+async function enterGate(gate: LevelGate, stage?: number): Promise<EnterOutcome> {
   if (!levelAllowed(activeLearner(), gate.levelId)) {
     showToast(th('notOpenYet'));
     return 'failed';
   }
   const definition = levelDefinition(gate.levelId);
-  if (!definition || !host || !connectedStore()) {
+  const store = connectedStore();
+  if (!definition || !host || !store) {
     showToast(tl('loadFailed'));
+    return 'failed';
+  }
+  const blocked = blockedEntryHint(definition, store.getSnapshot().levelProgress, stage);
+  if (blocked) {
+    showToast(blocked);
     return 'failed';
   }
   gameState.audio.unlock();
@@ -159,14 +155,14 @@ async function enterGate(gate: LevelGate): Promise<EnterOutcome> {
  * the entry failed.
  */
 export async function enterLevelFromMap(levelId: string, stage?: number): Promise<EnterOutcome> {
-  const gate = LEVEL_GATES.find((g) => g.levelId === levelId);
+  const gate = visibleLevelGates().find((g) => g.levelId === levelId);
   const definition = levelDefinition(levelId);
   if (!gate || !definition || !host || !connectedStore()) {
     showToast(tl('loadFailed'));
     return 'failed';
   }
   if (stage !== undefined) requestStage(levelId, stage);
-  const outcome = await enterGate(gate);
+  const outcome = await enterGate(gate, stage);
   // A run that never started must not leave a stale stage armed for a later entry.
   if (outcome !== 'entered') clearRequestedStage();
   return outcome;
@@ -216,7 +212,7 @@ export function refreshLevelGates(): void {
 /** Builds the gates into the world (once, after the world is built) and sets up the host. */
 export function initLevelGates(world: WorldPublicApi & WorldBuildContext): void {
   host = new LevelHost(createLevelHostPorts(world));
-  for (const gate of LEVEL_GATES) {
+  for (const gate of visibleLevelGates()) {
     const entry: GateEntry = { gate, view: buildLevelGate(world, gate), rendered: '' };
     gates.push(entry);
     world.registerInteractable({

@@ -13,9 +13,10 @@ import { englishClipUrl } from '../../english/content/audio-map';
 import { englishClipUrlLook } from '../../english/content/look/audio-map-look';
 import type { EnglishBookId } from '../../english/english-types';
 
-/** Clip URL for the exact text in the run's book (Phase 5: Look has its own map). */
+/** Clip URL for the exact text in the run's book (Phase 5: Look has its own map; the LOOK
+ * workbook practises Look words, so it reads the same map). */
 export function englishClipUrlForBook(bookId: EnglishBookId, text: string): string | null {
-  return bookId === 'look' ? englishClipUrlLook(text) : englishClipUrl(text);
+  return bookId === 'cec' ? englishClipUrl(text) : englishClipUrlLook(text);
 }
 
 /**

@@ -1,6 +1,8 @@
 // World map stage list (expansion Phase 2A): grouped replay rows, locked stages
 // disabled, the 2-star hint only past the legacy stages.
 import { describe, expect, it } from 'vitest';
+import lookWbLevel from '../levels/look-wb';
+import { stageProgressFor } from '../levels/shared/stage-progress-for';
 import { mapStageListHtml } from './map-stage-list';
 
 describe('mapStageListHtml', () => {
@@ -44,6 +46,32 @@ describe('mapStageListHtml', () => {
     expect(html).toContain('disabled data-replay-level="island" data-replay-stage="10"');
     expect(html).toContain('Cần 2 ⭐ ở chặng trước');
     expect(html).toContain('map-stage-block current');
+  });
+
+  it('workbook: its own blocks, LOOK-stage hints on locked stages only', () => {
+    const lookStars = Array.from({ length: 52 }, (_, i) => (i < 13 ? 2 : 0));
+    const notReady = mapStageListHtml({
+      levelId: 'look-wb',
+      ...stageProgressFor(lookWbLevel, { look: { stageStars: lookStars } }),
+      lockedHint: lookWbLevel.stageLockedHint,
+    });
+    expect(notReady).toContain('disabled data-replay-level="look-wb" data-replay-stage="1"');
+    expect(notReady.match(/Sắp ra mắt/g)).toHaveLength(21);
+    globalThis.__LOOK_WB_READY__ = true;
+    const html = mapStageListHtml({
+      levelId: 'look-wb',
+      ...stageProgressFor(lookWbLevel, { look: { stageStars: lookStars } }),
+      lockedHint: lookWbLevel.stageLockedHint,
+    });
+    globalThis.__LOOK_WB_READY__ = undefined;
+    expect(html.match(/map-stage-block-title/g)).toHaveLength(8);
+    expect(html).not.toContain('disabled data-replay-level="look-wb" data-replay-stage="1"');
+    expect(html).not.toContain('disabled data-replay-level="look-wb" data-replay-stage="2"');
+    expect(html).toContain('disabled data-replay-level="look-wb" data-replay-stage="3"');
+    expect(html).toContain('Qua chặng 16 của LOOK để mở');
+    expect(html).not.toContain('Qua chặng 13 của LOOK');
+    expect(html).not.toContain('Qua chặng 10 của LOOK');
+    expect(html).not.toContain('Cần 2 ⭐');
   });
 
   it('marks the block holding the next stage as current', () => {

@@ -1,5 +1,5 @@
 // Reads the git-ignored local pack files (`<dir>/pack-cec.json`,
-// `<dir>/pack-look.json`). A missing file means "no pack for that book"; a
+// `<dir>/pack-look.json`, `<dir>/pack-look-wb.json`). A missing file means "no pack for that book"; a
 // present one must pass validateLocalPack, else loading fails.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -7,7 +7,7 @@ import { validateLocalPack } from './local-pack-validation';
 import type { LocalPackFile, PackBookId, PackSet } from './pack-handler';
 
 export const DEFAULT_PACK_DIR = '.english-pack';
-export const PACK_BOOKS: readonly PackBookId[] = ['cec', 'look'];
+export const PACK_BOOKS: readonly PackBookId[] = ['cec', 'look', 'look-wb'];
 
 export const packFilePath = (dir: string, book: PackBookId): string =>
   join(dir, `pack-${book}.json`);

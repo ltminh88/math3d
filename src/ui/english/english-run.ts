@@ -1,21 +1,19 @@
 // English run (Phase 1B + 3B + 2A, split in two-modes Phase 1): the run
 // the island level shell (1A) calls. Rounds per stage, from the book: the
-// planner picks the weakest skill, the round builds the item (or a stored
-// pack item joins), a tap-only widget renders it, the miss budget reveals
-// after 3 misses, hints narrow the choices, and every round records under
-// `sk:en-*`.
-// 2A: each stage drills its own unit. R64: no finish screen — the run
-// resolves after the stage's last round; the level shell owns the ending
-// screen. 3B:
+// planner picks the weakest skill, the round builds the item (or a stored pack item
+// joins, its `img:` pictures resolved), a tap-only widget renders it, the miss budget
+// reveals after 3 misses, hints narrow the choices, every round records under `sk:en-*`.
+// 2A: each stage drills its own unit (a scripted unit plays its script).
+// R64: the run resolves after the last round; the shell owns the ending. 3B:
 // "🔊 Nghe" speaks the item, "Phụ huynh" unlocks the book pack, `signal`
 // aborts mid-run. Round: `english-run-round.ts`; shell: `english-run-widgets.ts`; speech: `english-run-speech.ts`.
-// R143: the widget CSS lives here (not only in the daily adapter) — the
-// island run never loaded it, so the bank/slots rendered unstyled and the
-// sentence tiles stacked one per row.
+// R143: the widget CSS lives here (not only in the daily adapter) — else the
+// island run renders the bank/slots unstyled, sentence tiles one per row.
 import './english-widgets.css';
 import { newKindStageSkills } from '../../english/content/new-kind-stage-skills';
 import { traceStageSkills } from '../../english/content/trace-stage-skills';
 import { createItemPlanner, type PlannedRound } from '../../english/engine/item-planner';
+import { plannerForUnit } from '../../english/engine/scripted-planner';
 import type { EnglishBook } from '../../english/english-books';
 import type {
   EnglishItem,
@@ -25,6 +23,7 @@ import type {
 } from '../../english/english-types';
 import { fetchEnglishPack } from '../../english/pack/pack-client';
 import { openPackStore } from '../../english/pack/pack-storage';
+import { resolvePackImages } from '../../english/pack/resolve-pack-images';
 import { type RewardPolicy, runBonusOf } from '../../learning/reward-policy';
 import type { LevelLearning } from '../../levels/shared/level-types';
 import { appSettings } from '../../store/app-settings';
@@ -178,15 +177,16 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   // weakest earlier skills, 2 rounds of the run.
   const rounds = port.book.roundsFor(port.stage);
   const reviewApplies = port.stage > (port.legacyStages ?? 8) && unit.kind !== 'review';
-  const planner = createItemPlanner({
-    // 3A, R238 (A): the unit's skills plus this stage's map skills — without
-    // the merge a mapped kind would never appear at its own stage.
-    skills: [...unit.skillIds, ...stageMapSkills(port.book, port.stage)],
-    stats: learning.stats(),
-    seed: learning.sessionNo,
-    rounds,
-    earlierSkills: reviewApplies ? earlierSkillIds(port.book, port.stage) : undefined,
-  });
+  const planner = plannerForUnit(unit, () =>
+    // 3A, R238 (A): the unit's skills plus this stage's map skills.
+    createItemPlanner({
+      skills: [...unit.skillIds, ...stageMapSkills(port.book, port.stage)],
+      stats: learning.stats(),
+      seed: learning.sessionNo,
+      rounds,
+      earlierSkills: reviewApplies ? earlierSkillIds(port.book, port.stage) : undefined,
+    }),
+  );
   const doc = port.ui.ownerDocument ?? document;
   // 3B: the speaker reads the game's sound setting; the pack loads in the
   // background so the first item mounts at once. The speaker looks up clips
@@ -215,7 +215,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
           return { ok: true, pack: result.pack };
         },
         onUnlocked: (pack: EnglishPack) => {
-          packItems = [...packItems, ...pack.items];
+          packItems = [...packItems, ...resolvePackImages(pack)];
           shell.root.dataset.packLoaded = 'true';
           shell.say(tei('packLoaded'));
         },
@@ -227,7 +227,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   void packStorePromise.then(async (store) => {
     const stored = await store.load();
     if (stored) {
-      packItems = [...stored.pack.items];
+      packItems = resolvePackImages(stored.pack);
       shell.root.dataset.packLoaded = 'true';
     }
   });

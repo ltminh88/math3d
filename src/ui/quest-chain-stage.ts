@@ -2,7 +2,7 @@
 // the field gate, then each level opens the next (forest, city, tower; chapter 2: garden, valley,
 // workshop, cave; chapter 3: market, numberfort); after the numberfort a closing card remains.
 import type { ProgressionState } from '../levels/shared/level-progression';
-import { nextStage, stagesCompleted } from '../levels/shared/level-stages';
+import { nextStage, type StageProgress, stagesCompleted } from '../levels/shared/level-stages';
 
 /** The levels of the chain in gate order (each one's gate opens once the previous is done). */
 export const CHAIN_LEVELS = [
@@ -75,12 +75,14 @@ export interface QuestStageLine {
  *   read as one stage's.
  */
 export function questStageLine(
-  stages: number,
-  stageStars: readonly number[],
+  level: number | StageProgress,
+  levelStars: readonly number[] = [],
 ): QuestStageLine | 'all-done' | null {
+  const progress = typeof level === 'number' ? { stages: level, stageStars: levelStars } : level;
+  const { stages, stageStars } = progress;
   if (stages <= 1) return null;
-  if (stagesCompleted({ stages, stageStars }) >= stages) return 'all-done';
-  const n = nextStage({ stages, stageStars });
+  if (stagesCompleted(progress) >= stages) return 'all-done';
+  const n = nextStage(progress);
   let stars = 0;
   for (let i = 0; i < stages; i++) stars += stageStars[i] ?? 0;
   return { n, m: stages, stars, max: stages * 3 };

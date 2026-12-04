@@ -16,6 +16,7 @@ export const tl = defineStrings('levelHost', {
     gateNumberfort: 'Cổng Lâu Đài Số',
     gateIsland: 'Cổng Đảo Tiếng Anh',
     gateLook: 'Cổng Đảo Look',
+    gateLookWb: 'Cổng Vở bài tập LOOK',
     enter: 'Vào {gate}',
     lockReasonBridge: 'Đi qua cầu để mở',
     lockReasonField: 'Hoàn thành Cánh Đồng để mở',
@@ -47,6 +48,7 @@ export const tl = defineStrings('levelHost', {
     mapReplayStage: 'Chặng {n} · {stars} sao',
     mapBlockMeta: 'Khối {n} · {passed}/{total} chặng',
     mapStageLockedHint: 'Cần 2 ⭐ ở chặng trước',
+    mapStageLookHint: 'Qua chặng {n} của LOOK để mở',
     leave: 'Về thế giới',
     loadFailed: 'Chưa mở được màn chơi. Bạn thử lại nhé!',
     reloadingNewBuild: 'Game vừa có bản mới, đang tải lại. Bạn chờ chút nhé!',
@@ -66,6 +68,7 @@ export const tl = defineStrings('levelHost', {
     gateNumberfort: 'Number Castle Gate',
     gateIsland: 'English Island Gate',
     gateLook: 'Look Island Gate',
+    gateLookWb: 'LOOK Workbook Gate',
     enter: 'Enter {gate}',
     lockReasonBridge: 'Cross the bridge to open',
     lockReasonField: 'Finish the Meadow to open',
@@ -97,6 +100,7 @@ export const tl = defineStrings('levelHost', {
     mapReplayStage: 'Stage {n} · {stars} stars',
     mapBlockMeta: 'Block {n} · {passed}/{total} stages',
     mapStageLockedHint: 'Needs 2 ⭐ on the previous stage',
+    mapStageLookHint: 'Pass LOOK stage {n} to open',
     leave: 'Back to the world',
     loadFailed: 'Could not open the level. Please try again!',
     reloadingNewBuild: 'A new version is ready, reloading. One moment!',
@@ -118,6 +122,7 @@ const GATE_NAME_KEYS = {
   numberfort: 'gateNumberfort',
   island: 'gateIsland',
   look: 'gateLook',
+  'look-wb': 'gateLookWb',
 } as const satisfies Record<LevelGate['levelId'], Parameters<typeof tl>[0]>;
 
 /** The gate's display name ("Cổng Thành Phố Con Số"). */

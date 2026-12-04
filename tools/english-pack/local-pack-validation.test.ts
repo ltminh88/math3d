@@ -14,7 +14,7 @@ const pack = (stages: Record<string, unknown>, book = 'cec') => ({ version: 1, b
 describe('validateLocalPack', () => {
   it('accepts the dummy pack of each book, covering the four expansion kinds', () => {
     const kinds = new Set<string>();
-    for (const book of ['cec', 'look'] as const) {
+    for (const book of ['cec', 'look', 'look-wb'] as const) {
       const dummy = buildDummyPack(book);
       expect(validateLocalPack(dummy, book)).toEqual([]);
       expect(Object.keys(dummy.stages)).toContain(String(ENGLISH_BOOKS[book].stages));
