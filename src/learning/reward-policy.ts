@@ -1,7 +1,8 @@
 // Which answers pay coins and XP, per child. 'praise-only' keeps the praise line, the fireworks
 // and the star sticker but pays nothing; 'half' pays half of the tiered reward (floored). The
-// learning record (Leitner box, stage stars, miss tiers) is the same either way. Read through
-// questionReward (scoring.ts), never by a caller.
+// learning record (Leitner box, stage stars, miss tiers) is the same either way. A question's
+// reward goes through questionReward (scoring.ts); the first-clear bonus goes through payUnder
+// with the run's bonus policy (runBonusOf).
 import type { EnglishBookId, EnglishItemKind } from '../english/english-types';
 import type { LearnerKind } from '../store/save-schema';
 
