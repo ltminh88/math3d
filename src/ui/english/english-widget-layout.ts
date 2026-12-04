@@ -32,6 +32,8 @@ export interface EnglishWidgetOptions {
   readonly speak?: { readonly onSpeak: () => void };
   /** Per-line speaker (3B read-and-answer): the widget speaks one line. */
   readonly speakLine?: (text: string) => void;
+  /** Read-aloud the widget starts on its own (a finished answer): never shows a notice. */
+  readonly readAloud?: (text: string) => void;
   /** Tier 3 listen-only: hide the word text when audio exists (3B). */
   readonly hideWord?: boolean;
 }

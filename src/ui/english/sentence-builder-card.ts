@@ -121,7 +121,7 @@ export function mountSentenceBuilderCard(
         const verdict = hooks.onAttempt({ kind: 'sentence-builder', cards: placed() });
         if (verdict.correct) {
           finish('solved');
-          options.speakLine?.(`${item.cards.join(' ')}.`);
+          options.readAloud?.(`${item.cards.join(' ')}.`);
           hooks.onSolved();
         } else if (!verdict.reveal) {
           for (const tile of slots.querySelectorAll('.english-tile')) tile.classList.add('wrong');

@@ -28,8 +28,8 @@ import { announce } from '../kit/aria-announcer';
 import { englishBookOfSkill, englishDailyOutcome } from './english-daily-outcome';
 import {
   dailySpeaker,
+  dailyWidgetSpeech,
   disposeDailySpeaker,
-  speakDaily,
   takeMutedPrompt,
 } from './english-daily-speaker';
 import { kindTraits } from './english-kind-traits';
@@ -198,7 +198,7 @@ export function mountEnglishDailyItem(opts: {
   widget = mountWidget(
     item,
     hooks,
-    (text) => void speakDaily(text, (notice) => say(tei(notice))),
+    dailyWidgetSpeech((notice) => say(tei(notice))),
     hideWord,
   );
   stepsHost.appendChild(widget.element);

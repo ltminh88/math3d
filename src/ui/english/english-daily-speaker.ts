@@ -34,20 +34,33 @@ export function takeMutedPrompt(): boolean {
   return true;
 }
 
-/** Speaks text; a muted or unavailable outcome is reported via onNotice. */
-export async function speakDaily(
-  text: string,
-  onNotice: (notice: 'soundOff' | 'noAudio') => void,
-): Promise<void> {
+function speakPrimed(text: string) {
   const sp = dailySpeaker();
   if (!unlockPrimed) {
     unlockPrimed = true;
     sp.unlock();
   }
-  const result = await sp.speak(text);
+  return sp.speak(text);
+}
+
+/** Speaks text; a muted or unavailable outcome is reported via onNotice. */
+export async function speakDaily(
+  text: string,
+  onNotice: (notice: 'soundOff' | 'noAudio') => void,
+): Promise<void> {
+  const result = await speakPrimed(text);
   if (!result.played && result.reason === 'muted') onNotice('soundOff');
   else if (!result.played && result.reason === 'unavailable' && !audioNoticeShown) {
     audioNoticeShown = true;
     onNotice('noAudio');
   }
+}
+
+/** The widget's speech: a speaker tap reports its notice; a read-aloud of a finished answer
+ * reports nothing, so the praise on the feedback line stays. */
+export function dailyWidgetSpeech(onNotice: (notice: 'soundOff' | 'noAudio') => void) {
+  return {
+    onSpeak: (text: string) => void speakDaily(text, onNotice),
+    readAloud: (text: string) => void speakPrimed(text),
+  };
 }

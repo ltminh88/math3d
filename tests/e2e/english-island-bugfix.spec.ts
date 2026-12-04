@@ -224,10 +224,10 @@ test('R143: the first hint places the first word, the second hint the second', a
   const expected = await findKind(page, tap, 'order-words');
   if (expected.kind !== 'order-words') throw new Error('expected an order-words round');
   await tapOrClick(page.locator('.english-hint'), tap);
-  await expect(page.locator('.english-feedback')).toContainText('nhìn kĩ');
+  await expect(page.locator('.english-feedback')).toContainText('Một từ đã được đặt đúng chỗ');
   await expect(page.locator('.english-slot').nth(0)).toHaveText(expected.words[0] as string);
   await tapOrClick(page.locator('.english-hint'), tap);
-  await expect(page.locator('.english-feedback')).toContainText('bỏ một đáp án sai');
+  await expect(page.locator('.english-feedback')).toContainText('Thêm một từ nữa đã vào đúng chỗ');
   await expect(page.locator('.english-slot').nth(1)).toHaveText(expected.words[1] as string);
   await expect(page.locator('.english-hint')).toBeDisabled();
 });

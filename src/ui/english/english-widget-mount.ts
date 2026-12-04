@@ -140,12 +140,19 @@ export function speakTextFor(item: EnglishItem): string {
   }
 }
 
+/** A tap on a speaker may show a notice (no voice, muted); a read-aloud on its own never does. */
+export interface WidgetSpeech {
+  readonly onSpeak: (text: string) => unknown;
+  readonly readAloud: (text: string) => unknown;
+}
+
 export function mountWidget(
   item: EnglishItem,
   hooks: EnglishWidgetHooks,
-  onSpeak: (text: string) => void,
+  speech: WidgetSpeech,
   hideWord: boolean,
 ): EnglishWidget {
+  const { onSpeak, readAloud } = speech;
   // The traits table gates the "🔊 Nghe" button: read-and-answer speaks per
   // text line from its own widget (3B), so the run button stays off for it.
   const traits = kindTraits(item.kind);
@@ -153,6 +160,7 @@ export function mountWidget(
     glosses: glossesFor(item),
     ...(traits.speakPrompt ? { speak: { onSpeak: () => onSpeak(speakTextFor(item)) } } : {}),
     speakLine: (text: string) => onSpeak(text),
+    readAloud: (text: string) => readAloud(text),
     hideWord,
   };
   switch (item.kind) {

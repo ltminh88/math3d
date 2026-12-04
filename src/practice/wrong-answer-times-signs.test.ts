@@ -1,0 +1,134 @@
+// Math plan Phase 9 explainers: thêm ↔ gấp and bớt ↔ giảm swaps (choice and number
+// steps), a sign that does not give the result, and a grouping that is right but not
+// the quick one. Every other wrong option keeps the generic sentence (null here).
+import { afterEach, describe, expect, it } from 'vitest';
+import { setLanguage } from '../i18n/i18n';
+import { mulberry32 } from '../learning/seeded-rng';
+import { isSkillId } from '../learning/skill-catalog';
+import type { SkillTier } from '../learning/skill-tiers';
+import type { StepAnswer } from '../reasoning/reasoning-step-answers';
+import { itemForSkill } from './item-for-skill';
+import type { PracticeItem } from './practice-scene';
+import { explainWrongAnswer } from './wrong-answer-explanation';
+import { twa } from './wrong-answer-strings';
+
+afterEach(() => setLanguage('vi'));
+
+const explain = (item: PracticeItem, stepIndex: number, answer: StepAnswer) =>
+  explainWrongAnswer({
+    skillId: item.skillId,
+    tier: item.tier,
+    item,
+    stepIndex,
+    answer,
+    missNumber: 1,
+  });
+
+const KEY_OF: Record<string, string> = {
+  'gap-not-them': 'gapNotThem',
+  'them-not-gap': 'themNotGap',
+  'giam-not-bot': 'giamNotBot',
+  'bot-not-giam': 'botNotGiam',
+};
+
+function itemsWithStory(id: string, tier: SkillTier, keys: readonly string[], max = 300) {
+  const out: PracticeItem[] = [];
+  if (!isSkillId(id)) return out;
+  for (let seed = 0; seed < 2000 && out.length < max; seed++) {
+    const item = itemForSkill(id, mulberry32(seed), tier);
+    if (keys.includes(item.story.key)) out.push(item);
+  }
+  return out;
+}
+
+describe('Phase 9 explainers', () => {
+  it('a swapped operation in the contrast forms names the operation picked', () => {
+    const seen = new Set<string>();
+    const items = itemsWithStory('times-more-vs-times', 2, ['contrastStart'], 600);
+    expect(items.length).toBeGreaterThan(100);
+    for (const item of items)
+      item.steps.forEach((step, i) => {
+        if (step.kind !== 'choice') throw new Error('contrast steps are choices');
+        for (const o of step.options.filter((x) => !x.correct)) {
+          const got = explain(item, i, o.id);
+          const want = KEY_OF[o.misconception as string];
+          expect(got?.key ?? null, `${item.story.params?.a} ${o.misconception}`).toBe(want ?? null);
+          if (want) {
+            seen.add(want);
+            expect(got?.params?.n).toBe(item.story.params?.n);
+          }
+        }
+      });
+    expect([...seen].sort()).toEqual(Object.values(KEY_OF).sort());
+  });
+
+  it('typing a + n for gấp, or a − n for giảm, gets the same hint on the number pad', () => {
+    for (const item of itemsWithStory('times-more-vs-times', 1, ['gapBare', 'gapStory'], 50)) {
+      const [a, n] = [Number(item.story.params?.a), Number(item.story.params?.n)];
+      if (a + n === a * n) continue;
+      expect(explain(item, 0, a + n)).toEqual({ key: 'themNotGap', params: { a, n } });
+      expect(explain(item, 0, a * n + 1)).toBeNull();
+    }
+    for (const item of itemsWithStory('times-more-vs-times', 1, ['giamBare', 'giamStory'], 50)) {
+      const [a, n] = [Number(item.story.params?.a), Number(item.story.params?.n)];
+      if (a - n === a / n) continue;
+      expect(explain(item, 0, a - n)).toEqual({ key: 'botNotGiam', params: { a, n } });
+    }
+  });
+
+  it('choose-sign: a wrong sign the child can work out asks them to try it; else generic', () => {
+    for (const item of itemsWithStory('expr-choose-sign', 2, ['chooseSign'], 100)) {
+      const [lhs, c] = String(item.story.params?.text).split(' = ');
+      const [a, b] = (lhs ?? '').split(' ? ').map(Number);
+      const step = item.steps[0];
+      if (step?.kind !== 'choice') throw new Error('choice');
+      for (const o of step.options.filter((x) => !x.correct)) {
+        const op = String(o.label.params?.text);
+        const [x, y] = [a as number, b as number];
+        const v = op === '+' ? x + y : op === '−' ? x - y : op === '×' ? x * y : x / y;
+        const workable = Number.isInteger(v) && v >= 0 && v <= 100;
+        expect(explain(item, 0, o.id), `${x} ${op} ${y}`).toEqual(
+          workable ? { key: 'signMismatch', params: { a: x, op, b: y, c: Number(c) } } : null,
+        );
+      }
+    }
+    for (const item of itemsWithStory('expr-choose-sign', 3, ['chooseSignTwo'], 50)) {
+      const step = item.steps[0];
+      if (step?.kind !== 'choice') throw new Error('choice');
+      for (const o of step.options.filter((x) => !x.correct))
+        expect(explain(item, 0, o.id)).toBeNull();
+    }
+  });
+
+  it('convenient: a slower grouping is called right but slow, + and × worded apart', () => {
+    const keys = new Set<string>();
+    for (const item of itemsWithStory('expr-brackets', 2, ['convenientCalc'])) {
+      const step = item.steps[0];
+      if (step?.kind !== 'choice') throw new Error('choice');
+      const mul = String(item.story.params?.text).includes('×');
+      for (const o of step.options.filter((x) => !x.correct)) {
+        const got = explain(item, 0, o.id);
+        expect(got?.key).toBe(mul ? 'notRoundPairMul' : 'notRoundPairAdd');
+        keys.add(got?.key as string);
+      }
+    }
+    expect([...keys].sort()).toEqual(['notRoundPairAdd', 'notRoundPairMul']);
+  });
+
+  it('the new sentences render in vi and en without placeholders', () => {
+    for (const lang of ['vi', 'en'] as const) {
+      setLanguage(lang);
+      const params = { a: 12, b: 3, c: 4, n: 3, op: '×' };
+      for (const key of [
+        'themNotGap',
+        'gapNotThem',
+        'botNotGiam',
+        'giamNotBot',
+        'signMismatch',
+        'notRoundPairAdd',
+        'notRoundPairMul',
+      ] as const)
+        expect(twa(key, params), `${lang} ${key}`).not.toMatch(/[{}]|^wrongAnswer\./);
+    }
+  });
+});
