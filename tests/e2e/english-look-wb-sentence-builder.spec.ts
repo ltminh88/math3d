@@ -2,8 +2,10 @@
 // `startWorkbookScript`) builds one sentence right first time, then one checked in a wrong order
 // first ("Kiểm tra" stays closed on the same order and a line says why; the second-try reward),
 // then one where the hint places a card (it counts as a miss: the second-try reward). A built
-// sentence shows its picture. Cards are at least 44 px, "Kiểm tra" 64 px, all inside the screen at
-// 360×740. Input goes only through `presser` (tap on touch).
+// sentence shows its picture. There is no run speaker (it would read the answer). Cards are at
+// least 44 px, "Kiểm tra" 64 px, all inside the screen at 360×740, where the slots and the full
+// stop stay on one line and no card's word is cut off. Input goes only through `presser` (tap on
+// touch).
 import { type Locator, type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { bootForWorkbook, coinsPaid } from './look-wb-number-pictures-helpers';
@@ -47,6 +49,27 @@ async function expectFits(page: Page): Promise<void> {
   await expectTargets(check(page), 64, page);
 }
 
+/** The slots and the full stop sit on one line inside the slot frame; no card text is cut off. */
+async function expectSlotsOnOneLine(page: Page): Promise<void> {
+  const layout = await page.locator('.english-sb-slots').evaluate((frame) => {
+    const box = (el: Element) => el.getBoundingClientRect();
+    const items = [...frame.querySelectorAll('.english-slot, .english-sb-stop')].map(box);
+    const tiles = [...frame.querySelectorAll('.english-tile')] as HTMLElement[];
+    return {
+      frameRight: box(frame).right,
+      viewport: window.innerWidth,
+      firstBottom: items[0]?.bottom ?? 0,
+      tops: items.map((r) => r.top),
+      rights: [...items, ...tiles.map(box)].map((r) => r.right),
+      clipped: tiles.filter((t) => t.scrollWidth > t.clientWidth + 1).map((t) => t.textContent),
+    };
+  });
+  expect(layout.frameRight).toBeLessThanOrEqual(layout.viewport);
+  for (const top of layout.tops) expect(top).toBeLessThan(layout.firstBottom);
+  for (const right of layout.rights) expect(right).toBeLessThanOrEqual(layout.frameRight + 0.5);
+  expect(layout.clipped).toEqual([]);
+}
+
 test('sentence builder: one right first time, one fixed after a wrong order, one after a hint', async ({
   page,
 }, info) => {
@@ -61,6 +84,7 @@ test('sentence builder: one right first time, one fixed after a wrong order, one
   );
 
   const first = await cards(page);
+  await expect(page.locator('.english-listen')).toHaveCount(0);
   await expect(page.locator('.english-sb-slots .english-slot')).toHaveCount(first.length);
   await expect(check(page)).toBeDisabled();
   await expectFits(page);
@@ -74,6 +98,7 @@ test('sentence builder: one right first time, one fixed after a wrong order, one
   await page.setViewportSize({ width: 360, height: 740 });
   const second = await cards(page);
   await expectFits(page);
+  await expectSlotsOnOneLine(page);
   const [w0, w1, ...rest] = second;
   if (!w0 || !w1) throw new Error('a sentence has at least two cards');
   await place(page, press, [w1, w0, ...rest]);
@@ -82,6 +107,7 @@ test('sentence builder: one right first time, one fixed after a wrong order, one
     'Câu chưa đúng thứ tự. Bạn đọc lại rồi đổi chỗ các thẻ từ nhé.',
   );
   await expect(page.locator('.english-sb-slots .english-tile.wrong')).toHaveCount(second.length);
+  await expectSlotsOnOneLine(page);
   await expect(check(page)).toBeDisabled();
   await expect(page.locator('.english-sb-status')).toHaveText(
     'Thứ tự này vừa kiểm tra rồi. Bạn đổi chỗ thẻ rồi bấm Kiểm tra nhé.',

@@ -95,8 +95,8 @@ describe('word-search and sentence-builder text', () => {
     expect(glossesFor(search).map((g) => g.word)).toEqual(['pen', 'kite']);
   });
 
-  it('the sentence builder speaker reads the whole sentence; its words gloss', () => {
-    expect(kindTraits('sentence-builder').speakPrompt).toBe(true);
+  it('the sentence builder has no run speaker (it would read the answer); its words gloss', () => {
+    expect(kindTraits('sentence-builder').speakPrompt).toBe(false);
     expect(speakTextFor(builder)).toBe('I fly my kite.');
     expect(glossesFor(builder).map((g) => g.word)).toEqual(expect.arrayContaining(['fly', 'kite']));
   });

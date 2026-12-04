@@ -94,6 +94,8 @@ describe('word-search generator', () => {
       'water',
       'kitchen',
       'dance',
+      'lamp',
+      'bridge',
     ];
     for (const words of Object.values(WORD_SEARCH_WORDS)) {
       for (const word of unclear) expect(words).not.toContain(word);
@@ -128,6 +130,33 @@ describe('word-search generator', () => {
         expect(strayWords(item.rows, item.words)).toEqual([]);
       }
     }
+  });
+
+  it('never hides two buildings in one grid', () => {
+    const buildings = ['school', 'shop', 'bank', 'museum', 'hospital', 'library', 'store'];
+    for (const stage of STAGES) {
+      for (let seed = 0; seed < 300; seed++) {
+        const words = make(seed, stage).words.map((w) => w.word);
+        expect(words.filter((w) => buildings.includes(w)).length, `${stage}/${seed}`).toBeLessThan(
+          2,
+        );
+      }
+    }
+  });
+
+  it('shows only pictures when every picture names its word by itself', () => {
+    const needsWord = ['school', 'shop', 'bank', 'museum', 'arm', 'mouth'];
+    let picturesOnly = 0;
+    for (const stage of STAGES) {
+      for (let seed = 0; seed < 300; seed++) {
+        const item = make(seed, stage);
+        if (item.showWords) continue;
+        picturesOnly++;
+        for (const { word } of item.words)
+          expect(needsWord, `${stage}/${seed}`).not.toContain(word);
+      }
+    }
+    expect(picturesOnly).toBeGreaterThan(500);
   });
 
   it('shows the word list in about half the items and pictures only in the rest', () => {

@@ -1,5 +1,6 @@
 // Shape checks the pack validator shares, the extra rules of the LOOK workbook's variants of
 // existing kinds (spelling tiles, sentence boards, picture fills) and the word-search grid.
+import { strayWords } from './engine/word-search-grid';
 
 export const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -53,7 +54,8 @@ function wordCells(w: Record<string, unknown>, size: number): number[] | null {
 }
 
 /** Word search: a 6×6 or 7×7 grid of lower-case letters and 3–5 different words, each with a
- * picture, on cells of its own, spelled by the grid where it says. */
+ * picture, on cells of its own, spelled by the grid where it says, and, as the generator
+ * guarantees, no second copy of a word and no other known or blocked word in any direction. */
 export function wordSearchOk(v: Record<string, unknown>): boolean {
   if (!isStringArray(v.rows) || v.rows.length < 6 || v.rows.length > 7) return false;
   const size = v.rows.length;
@@ -72,5 +74,8 @@ export function wordSearchOk(v: Record<string, unknown>): boolean {
     if (cells.some((cell) => taken.has(cell))) return false;
     for (const cell of cells) taken.add(cell);
   }
-  return true;
+  return (
+    strayWords(v.rows, v.words as { word: string; row: number; col: number; across: boolean }[])
+      .length === 0
+  );
 }

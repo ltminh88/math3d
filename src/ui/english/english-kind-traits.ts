@@ -47,7 +47,8 @@ export const ENGLISH_KIND_TRAITS: Readonly<Record<EnglishItemKind, EnglishKindTr
     'number-pictures': { ...PLAIN, anyMissPaysNothing: true, revealAfterMisses: 2 },
     // Each picture or word in the list has its own speaker; the run button would read the answers.
     'word-search': { ...PLAIN, speakPrompt: false },
-    'sentence-builder': { ...PLAIN, helpOnceOnRung1: true },
+    // The run button would read the answer; the card reads the sentence once it is built.
+    'sentence-builder': { ...PLAIN, speakPrompt: false, helpOnceOnRung1: true },
   });
 
 export function kindTraits(kind: EnglishItemKind): EnglishKindTraits {

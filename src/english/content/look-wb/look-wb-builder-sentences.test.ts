@@ -34,6 +34,16 @@ describe('sentence-builder sentences (written content)', () => {
     }
   });
 
+  it('shows only pictures that name their word, and reads naturally', () => {
+    const unclear = ['zoo', 'park', 'hair', 'friend', 'sandcastle'];
+    for (const entry of BUILDER_SENTENCES) expect(unclear).not.toContain(entry.word);
+    const sentences = BUILDER_SENTENCES.map((e) => sentenceOf(e.cards));
+    expect(sentences).not.toContain('We ride a bike.');
+    expect(sentences).not.toContain('We play the guitar.');
+    expect(sentences).toContain('We ride our bikes.');
+    expect(sentences).toContain('I play the guitar.');
+  });
+
   it('uses only taught words and words the grammar knows', () => {
     for (const { cards } of BUILDER_SENTENCES) {
       for (const card of cards)

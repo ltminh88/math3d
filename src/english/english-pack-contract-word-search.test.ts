@@ -5,7 +5,7 @@ const ITEM = {
   kind: 'word-search',
   skillId: 'en-lwb-word-search',
   source: 'pack',
-  rows: ['penxqz', 'qzxqkx', 'xqzxiz', 'zxqztq', 'qzxqex', 'drumqz'],
+  rows: ['penqzj', 'vjwxkz', 'jqzwiv', 'xvkjtz', 'kwqzej', 'drumwx'],
   words: [
     { word: 'pen', picture: '🖊️', row: 0, col: 0, across: true },
     { word: 'kite', picture: 'img:kite', row: 1, col: 4, across: false },
@@ -54,6 +54,18 @@ describe('isEnglishPack: word-search', () => {
     expect(isEnglishPack(wb(crossing))).toBe(false);
     const { showWords: _drop, ...noFlag } = ITEM;
     expect(isEnglishPack(wb(noFlag))).toBe(false);
+  });
+
+  it('rejects a grid that also shows a target, a known word or a blocked word elsewhere', () => {
+    const rowsWith = (index: number, row: string) =>
+      ITEM.rows.map((r, i) => (i === index ? row : r));
+    const rejects = (rows: string[]) => expect(isEnglishPack(wb({ ...ITEM, rows }))).toBe(false);
+    rejects(rowsWith(2, 'penwiv'));
+    rejects(['penqzj', 'vpwxkz', 'jqewiv', 'xvkntz', 'kwqzej', 'drumwx']);
+    rejects(rowsWith(2, 'tacwiv'));
+    rejects(['penqzj', 'cjwxkz', 'jazwiv', 'xvtjtz', 'kwqzej', 'drumwx']);
+    rejects(rowsWith(3, 'xnigtz'));
+    rejects(['penqzj', 'vjwxkz', 'wqzwiv', 'xokjtz', 'kwgzej', 'drumwx']);
   });
 
   it('the workbook skill belongs to the look-wb book only', () => {

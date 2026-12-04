@@ -2,7 +2,8 @@
 // workbook script (test seam `startWorkbookScript`) finds every word right first time, then one
 // grid with a wrong line first (the second-try reward), then one grid after the hint lights a
 // first letter (it counts as a miss: the second-try reward). A tap on a letter outside the marked
-// letter's row and column only moves the mark. Every letter cell is at least 44 px and inside the
+// letter's row and column, or right next to it, only moves the mark; a tap on the marked letter
+// lets it go. Neither spends a try. Every letter cell is at least 44 px and inside the
 // screen at 360×740. Input goes only through `presser` (tap on touch).
 import { type Locator, type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
@@ -40,18 +41,21 @@ async function findAll(page: Page, press: Press): Promise<void> {
   }
 }
 
-/** A cell in the first word's row or column whose line from the word's start is no word. */
+/** A cell in the first word's row or column whose 3+ letter line from the word's start is no
+ * word. */
 function wrongEnd(ends: readonly { from: number; to: number }[]): { from: number; to: number } {
   const { from } = ends[0] as { from: number; to: number };
   const row = Math.floor(from / SIZE);
   const inLine = [
-    ...Array.from({ length: SIZE }, (_, c) => row * SIZE + c),
-    ...Array.from({ length: SIZE }, (_, r) => r * SIZE + (from % SIZE)),
+    ...Array.from({ length: SIZE }, (_, c) => row * SIZE + c).filter(
+      (c) => Math.abs(c - from) >= 2,
+    ),
+    ...Array.from({ length: SIZE }, (_, r) => r * SIZE + (from % SIZE)).filter(
+      (c) => Math.abs(c - from) >= 2 * SIZE,
+    ),
   ];
   const to = inLine.find(
-    (c) =>
-      c !== from &&
-      !ends.some((e) => (e.from === from && e.to === c) || (e.to === from && e.from === c)),
+    (c) => !ends.some((e) => (e.from === from && e.to === c) || (e.to === from && e.from === c)),
   );
   if (to === undefined) throw new Error('no wrong line from the first word');
   return { from, to };
@@ -84,6 +88,16 @@ test('word search: one grid right first time, one with a wrong line, one after a
   await expect(cell(page, b)).toHaveClass(/selected/);
   await expect(cell(page, a)).not.toHaveClass(/selected/);
   await press(cell(page, b));
+  await expect(page.locator('.english-ws-cell.selected')).toHaveCount(0);
+
+  const { from } = (await wordEnds(page))[0] as { from: number; to: number };
+  const beside = from % SIZE < SIZE - 1 ? from + 1 : from - 1;
+  await press(cell(page, beside));
+  await press(cell(page, from));
+  await expect(cell(page, from)).toHaveClass(/selected/);
+  await expect(cell(page, beside)).not.toHaveClass(/selected/);
+  await expect(page.locator('.english-ws-cell.wrong')).toHaveCount(0);
+  await press(cell(page, from));
   await expect(page.locator('.english-ws-cell.selected')).toHaveCount(0);
 
   await findAll(page, press);

@@ -68,7 +68,7 @@ describe('word-search grid', () => {
 
 describe('stray word scan', () => {
   const pen: GridPlacement = { word: 'pen', row: 0, col: 0, across: true };
-  const base = ['penxqz', 'qzxqzx', 'xqzxqz', 'zxqzxq', 'qzxqzx', 'xqzxqz'];
+  const base = ['penqzj', 'vkwxqz', 'jqzvkw', 'xvkjqz', 'kwqzvj', 'zjvkwx'];
   const withRow = (index: number, row: string): string[] =>
     base.map((r, i) => (i === index ? row : r));
 
@@ -76,24 +76,28 @@ describe('stray word scan', () => {
     expect(strayWords(base, [pen])).toEqual([]);
   });
 
-  it('finds a second copy of a placed word', () => {
-    expect(strayWords(withRow(3, 'qzxpen'), [pen])).toEqual(['pen']);
+  it('finds a second copy of a placed word, also on a diagonal', () => {
+    expect(strayWords(withRow(3, 'xvkpen'), [pen])).toEqual(['pen']);
+    const diagonal = ['penqzj', 'vkwxqz', 'jqzpkw', 'xvkjez', 'kwqzvn', 'zjvkwx'];
+    expect(strayWords(diagonal, [pen])).toEqual(['pen']);
   });
 
-  it('finds a bank word read backwards or down', () => {
-    expect(strayWords(withRow(2, 'xtacqz'), [pen])).toEqual(['cat']);
-    const down = ['penxqz', 'qzxqdx', 'xqzxoz', 'zxqzgq', 'qzxqzx', 'xqzxqz'];
+  it('finds a bank word read backwards, down or on a diagonal', () => {
+    expect(strayWords(withRow(2, 'jtacqw'), [pen])).toEqual(['cat']);
+    const down = ['penqzj', 'vkwxdz', 'jqzvow', 'xvkjgz', 'kwqzvj', 'zjvkwx'];
     expect(strayWords(down, [pen])).toEqual(['dog']);
+    const diagonal = ['penqzj', 'vkwxqz', 'jcqvkw', 'xvaqqz', 'kwqtvj', 'zjvkwx'];
+    expect(strayWords(diagonal, [pen])).toEqual(['cat']);
   });
 
   it('finds a blocked word, even on a diagonal', () => {
     expect(WORD_SEARCH_BLOCKLIST).toContain('poo');
-    const diagonal = ['penxqz', 'qpxqzx', 'xqozqz', 'zxqoxq', 'qzxqzx', 'xqzxqz'];
+    const diagonal = ['penqzj', 'vpwxqz', 'jqovkw', 'xvkoqz', 'kwqzvj', 'zjvkwx'];
     expect(strayWords(diagonal, [pen])).toEqual(['poo']);
   });
 
   it('allows a word that sits inside a placed word ("hell" in "shell")', () => {
     const shell: GridPlacement = { word: 'shell', row: 0, col: 0, across: true };
-    expect(strayWords(withRow(0, 'shellz'), [shell])).toEqual([]);
+    expect(strayWords(withRow(0, 'shellj'), [shell])).toEqual([]);
   });
 });

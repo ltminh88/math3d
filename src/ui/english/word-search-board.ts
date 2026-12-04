@@ -1,9 +1,9 @@
 // Word-search board (LOOK workbook): the words to find (written, or only pictures), each a button
 // that says its word, above a square grid of letter buttons. Tap only: the first tap marks a
 // letter, a tap on another letter in the same row or column checks the line between them (in
-// either order), a tap anywhere else starts again from there, and a tap on the marked letter
-// lets it go. A found word stays marked in the grid and ticked in the list. Hint rung 2 lights up
-// the first letter of a word not found yet.
+// either order) when it is 3+ letters long, any other tap starts again from there, and a tap on
+// the marked letter lets it go. A found word stays marked in the grid and ticked in the list.
+// Hint rung 2 lights up the first letter of a word not found yet.
 import { placementCells, wordSearchEnds } from '../../english/engine/word-search-grid';
 import type { WordSearchItem } from '../../english/english-types';
 import { createUiButton } from '../kit/ui-button';
@@ -18,11 +18,9 @@ import {
   widgetRoot,
 } from './english-widget-layout';
 import './word-search-board.css';
+import { wordSearchTap } from './word-search-tap';
 
 const WRONG_FLASH_MS = 700;
-
-const sameLine = (a: number, b: number, size: number): boolean =>
-  Math.floor(a / size) === Math.floor(b / size) || a % size === b % size;
 
 function wordButton(
   word: WordSearchItem['words'][number],
@@ -111,12 +109,9 @@ export function mountWordSearchBoard(
 
   function tapCell(cell: number): void {
     if (done) return;
-    if (start === null || !sameLine(start, cell, size)) {
-      select(cell);
-      return;
-    }
-    if (cell === start) {
-      select(null);
+    const tap = wordSearchTap(start, cell, size);
+    if (tap !== 'check' || start === null) {
+      select(tap === 'unmark' ? null : cell);
       return;
     }
     const [from, to] = [start, cell];

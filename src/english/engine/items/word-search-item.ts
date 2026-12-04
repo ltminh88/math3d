@@ -1,12 +1,17 @@
 // Word-search generator (LOOK workbook, pure): a review stage hides 4 of its listed words (from
 // its own two lessons) in a 6×6 grid (reviews 4–6: 5 words in 7×7). No two words look alike,
-// share a picture, or sit inside each other. Two forms: the list
-// shows the words, or only their pictures, each with a speaker.
+// are both buildings, share a picture, or sit inside each other. Two forms: the list shows the
+// words, or only their pictures (only when every picture names its word by itself), each with a
+// speaker.
 import { type Rng, shuffle } from '../../../learning/seeded-rng';
 import { lookWordByName } from '../../content/look/look-units';
 import { WORD_SEARCH_GRID_SIZES } from '../../content/look-wb/look-wb-kind-support';
 import { lookAlike } from '../../content/look-wb/look-wb-look-alike-families';
-import { WORD_SEARCH_WORDS } from '../../content/look-wb/look-wb-word-search-words';
+import {
+  WORD_SEARCH_BUILDINGS,
+  WORD_SEARCH_PICTURE_NEEDS_WORD,
+  WORD_SEARCH_WORDS,
+} from '../../content/look-wb/look-wb-word-search-words';
 import type { EnglishItem, EnglishSkillId, EnglishUnit, EnglishWord } from '../../english-types';
 import { buildWordSearchGrid } from '../word-search-grid';
 
@@ -15,6 +20,8 @@ const reversed = (word: string): string => [...word].reverse().join('');
 /** Two words a grid can hide together. */
 function canShareGrid(a: EnglishWord, b: EnglishWord): boolean {
   if (lookAlike(a.word, b.word) || a.picture === b.picture) return false;
+  if (WORD_SEARCH_BUILDINGS.includes(a.word) && WORD_SEARCH_BUILDINGS.includes(b.word))
+    return false;
   const [long, short] = a.word.length >= b.word.length ? [a.word, b.word] : [b.word, a.word];
   return !long.includes(short) && !long.includes(reversed(short));
 }
@@ -41,7 +48,8 @@ export function wordSearchItem(skillId: EnglishSkillId, unit: EnglishUnit, rng: 
     size,
     rng,
   );
-  const showWords = rng() < 0.5;
+  const needsWords = chosen.some((w) => WORD_SEARCH_PICTURE_NEEDS_WORD.includes(w.word));
+  const showWords = rng() < 0.5 || needsWords;
   return {
     kind: 'word-search',
     skillId,

@@ -548,11 +548,11 @@ const MIN_PICTURE_FILL_DISTINCT = 320;
  * Word search and sentence building, measured 2026-12-04 the same way (signature: the grid and its
  * form; the sentence and its form). Word search: every one of the 2000 draws is a new grid on
  * stage 4 and on stage 19. Sentence building: stage 2 12 (every item its 6 sentences allow, two
- * forms each), stage 21 86 (all 43 sentences in both forms).
+ * forms each), stage 21 78 (all 39 sentences in both forms, 2026-12-05: 4 unclear ones dropped).
  */
 const MIN_WORD_SEARCH_DISTINCT = 1900;
 const MIN_SENTENCE_BUILDER_FIRST_DISTINCT = 12;
-const MIN_SENTENCE_BUILDER_DISTINCT = 84;
+const MIN_SENTENCE_BUILDER_DISTINCT = 76;
 
 describe('LOOK workbook repeat rows', () => {
   it('true-false clears its distinct-items bar', () => {

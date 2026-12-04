@@ -1,7 +1,7 @@
 // The words a review stage's word search may hide: things from its own two lessons whose LOOK
-// picture shows that thing and nothing else, so the picture-only form is fair. Left out: action
-// words, and words whose picture names something else (🕊️ for "fly", ⏳ for "sand", 🍳 for
-// "egg", 🚗 for "driver", 🦒 for "zoo", 🙂 for "head").
+// picture shows that thing and nothing else. Left out: action words, and words whose picture
+// names something else (🕊️ for "fly", ⏳ for "sand", 🍳 for "egg", 🚗 for "driver", 🦒 for
+// "zoo", 🙂 for "head", 💡 for "lamp", 🌉 for "bridge").
 export const WORD_SEARCH_WORDS: Readonly<Record<number, readonly string[]>> = {
   4: [
     'pen',
@@ -36,7 +36,6 @@ export const WORD_SEARCH_WORDS: Readonly<Record<number, readonly string[]>> = {
     'door',
     'clock',
     'chair',
-    'lamp',
     'house',
     'bath',
     'window',
@@ -45,7 +44,6 @@ export const WORD_SEARCH_WORDS: Readonly<Record<number, readonly string[]>> = {
     'school',
     'shop',
     'bank',
-    'bridge',
     'cow',
     'pig',
     'duck',
@@ -100,3 +98,26 @@ export const WORD_SEARCH_WORDS: Readonly<Record<number, readonly string[]>> = {
     'coconut',
   ],
 };
+
+/** Buildings look alike at a glance, so a grid hides at most one of them. */
+export const WORD_SEARCH_BUILDINGS: readonly string[] = [
+  'school',
+  'shop',
+  'store',
+  'bank',
+  'museum',
+  'hospital',
+  'library',
+];
+
+/** Words whose picture needs the written word next to it (a building told apart only by a small
+ * sign, 💪 that also reads "strong", 👄 that also reads "lips"): a grid with one of them always
+ * lists the words. */
+export const WORD_SEARCH_PICTURE_NEEDS_WORD: readonly string[] = [
+  'school',
+  'shop',
+  'bank',
+  'museum',
+  'arm',
+  'mouth',
+];
