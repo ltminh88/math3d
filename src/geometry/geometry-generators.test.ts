@@ -19,6 +19,7 @@ import {
   stepValue,
 } from './geometry-test-oracles';
 import { sweepItem } from './geometry-test-sweep';
+import { P11_CM_KEYS, P11_GEO_ORACLES } from './solids-shape-parts-oracles';
 
 const p = (i: GeoItem, k: string) => Number(i.story.params?.[k]);
 const scene = <K extends GeoItem['scene']['kind']>(i: GeoItem, kind: K) => {
@@ -27,17 +28,8 @@ const scene = <K extends GeoItem['scene']['kind']>(i: GeoItem, kind: K) => {
 };
 const firstPrompt = (i: GeoItem) => i.steps[0]?.prompt.key ?? '';
 const PARTS: Record<string, number> = { Faces: 6, Edges: 12, Vertices: 8 };
-const CM = [
-  'midFind',
-  'midDouble',
-  'midCheck',
-  'midPart',
-  'midSum',
-  'midHalf',
-  'circleR',
-  'circleD',
-  'circleRow',
-];
+const CM = ['midFind', 'midDouble', 'midCheck', 'midPart', 'midSum', 'midHalf', 'circleR'];
+CM.push('circleD', 'circleRow', ...P11_CM_KEYS);
 
 /** Independent answers per story key, from the story params and the scene's raw data. */
 const ORACLE: Record<string, (i: GeoItem) => void> = {
@@ -157,6 +149,7 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
     expect(stepValue(i.steps[0])).toBe(parts);
     expect(lastValue(i)).toBe(parts * p(i, 'per'));
   },
+  ...P11_GEO_ORACLES,
 };
 
 describe('geometry generators', () => {

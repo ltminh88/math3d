@@ -324,6 +324,25 @@ describe('repeat meter guard', () => {
       expect(countSkill('geo-collinear', tier, POOL_OPTS).distinct).toBeGreaterThanOrEqual(1500);
     }
   }, 60_000);
+  it('Math P11: solids, lettered figures, circle in a square and cm² widen their pools', () => {
+    // Measured 2026-12-04 (2000 draws), legacy board draw -> dialog with the P11 forms:
+    // geo-solid-identify 452 / 2000 / 2000 -> 1367 / 2000 / 1999; geo-shape-classify
+    // 2000 / 2000 / 2000 -> 1999 / 2000 / 1810 (T3: rect-opposite is ~280 side pairs);
+    // geo-radius-diameter 12 / 24 / 32 -> 12 / 62 / 50 (T1 has no new form: its 12 radii are
+    // the ceiling); meas-area-count 1972 / 2000 / 2000 -> 1984 / 2000 / 2000.
+    const bars: Record<string, readonly [number, number, number]> = {
+      'geo-solid-identify': [1200, 1800, 1800],
+      'geo-shape-classify': [1800, 1800, 1650],
+      'geo-radius-diameter': [12, 55, 45],
+      'meas-area-count': [1800, 1800, 1800],
+    };
+    for (const [skillId, want] of Object.entries(bars))
+      for (const tier of [1, 2, 3] as const)
+        expect(
+          countSkill(skillId, tier, POOL_OPTS).distinct,
+          `${skillId} t${tier}`,
+        ).toBeGreaterThanOrEqual(want[tier - 1] as number);
+  }, 60_000);
   it('Toán P6: time forms and time-unit-convert pools clear their bars', () => {
     // Measured 2026-12-04 (2000 draws). clock-elapsed-minutes before -> after the
     // end-after / start-before forms: 529 / 1123 / 1385 -> 719 / 1156 / 1328 (T3 dips:
@@ -566,6 +585,15 @@ const MIN_SPELL_CVC_DISTINCT = 85;
 const MIN_SENTENCE_MATCH_FIRST_DISTINCT = 86;
 const MIN_SENTENCE_MATCH_DISTINCT = 1700;
 const MIN_PICTURE_FILL_DISTINCT = 320;
+/**
+ * Word search and sentence building, measured 2026-12-04 the same way (signature: the grid and its
+ * form; the sentence and its form). Word search: every one of the 2000 draws is a new grid on
+ * stage 4 and on stage 19. Sentence building: stage 2 12 (every item its 6 sentences allow, two
+ * forms each), stage 21 78 (all 39 sentences in both forms, 2026-12-05: 4 unclear ones dropped).
+ */
+const MIN_WORD_SEARCH_DISTINCT = 1900;
+const MIN_SENTENCE_BUILDER_FIRST_DISTINCT = 12;
+const MIN_SENTENCE_BUILDER_DISTINCT = 76;
 
 describe('LOOK workbook repeat rows', () => {
   it('true-false clears its distinct-items bar', () => {
@@ -634,6 +662,33 @@ describe('LOOK workbook repeat rows', () => {
       return `${item.sentence.join(' ')}|${item.options.join(',')}`;
     }, POOL_OPTS);
     expect(count.distinct).toBeGreaterThanOrEqual(MIN_PICTURE_FILL_DISTINCT);
+  });
+
+  it('word search clears its distinct-grids bar on its first review and its last', () => {
+    for (const stage of [4, 19]) {
+      const unit = lookWbUnitForStage(stage);
+      const count = countSignatures((rng) => {
+        const item = generateItem('en-lwb-word-search', 'word-search', 1, unit, rng);
+        if (item.kind !== 'word-search') throw new Error(`unexpected kind ${item.kind}`);
+        return `${item.rows.join('')}|${item.showWords}`;
+      }, POOL_OPTS);
+      expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(MIN_WORD_SEARCH_DISTINCT);
+    }
+  }, 60_000);
+
+  it('sentence building clears its distinct-items bar, at its first stage and its last', () => {
+    for (const [stage, bar] of [
+      [2, MIN_SENTENCE_BUILDER_FIRST_DISTINCT],
+      [21, MIN_SENTENCE_BUILDER_DISTINCT],
+    ] as const) {
+      const unit = lookWbUnitForStage(stage);
+      const count = countSignatures((rng) => {
+        const item = generateItem('en-lwb-sentence-builder', 'sentence-builder', 1, unit, rng);
+        if (item.kind !== 'sentence-builder') throw new Error(`unexpected kind ${item.kind}`);
+        return `${item.cards.join(' ')}|${item.showPicture}`;
+      }, POOL_OPTS);
+      expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(bar);
+    }
   });
 });
 

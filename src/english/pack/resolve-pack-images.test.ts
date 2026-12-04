@@ -108,6 +108,30 @@ describe('resolvePackImages: number-pictures pictures', () => {
   });
 });
 
+describe('resolvePackImages: word-search pictures', () => {
+  it('swaps each word picture given as img: for pack data, else for the bank picture', () => {
+    const grid: EnglishItem = {
+      kind: 'word-search',
+      skillId: 'en-lwb-word-search',
+      source: 'pack',
+      rows: ['dogxqz', 'qzxqzx', 'catqzx', 'zxqzxq', 'qzxqzx', 'xqzxqz'],
+      words: [
+        { word: 'dog', picture: 'img:dog', row: 0, col: 0, across: true },
+        { word: 'cat', picture: 'img:missing', row: 2, col: 0, across: true },
+      ],
+      showWords: false,
+    };
+    const [out] = resolvePackImages(pack([grid], { dog: DOG }), bank);
+    expect(out).toEqual({
+      ...grid,
+      words: [
+        { ...grid.words[0], picture: DOG },
+        { ...grid.words[1], picture: bank('cat') ?? '🖼️' },
+      ],
+    });
+  });
+});
+
 describe('resolvePackImages: workbook spelling and picture fill', () => {
   it('swaps the spelling picture, falling back to the bank picture of the spelled word', () => {
     const spell: EnglishItem = {

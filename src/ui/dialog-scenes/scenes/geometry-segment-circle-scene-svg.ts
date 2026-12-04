@@ -27,9 +27,39 @@ function renderSegment(scene: Segment): SVGElement {
   return svg;
 }
 
+/** Math plan Phase 11: the square the circle fits in (drawn first, under it), corners from the top
+ * left, clockwise, each letter just outside its corner. */
+function drawSquareAround(
+  svg: SVGSVGElement,
+  cx: number,
+  cy: number,
+  r: number,
+  letters: readonly string[],
+): void {
+  const square = svgEl('rect', {
+    x: cx - r,
+    y: cy - r,
+    width: 2 * r,
+    height: 2 * r,
+    class: 'ds-shape',
+  });
+  svg.append(square);
+  const corners = [
+    [-1, -1],
+    [1, -1],
+    [1, 1],
+    [-1, 1],
+  ] as const;
+  letters.forEach((l, i) => {
+    const [sx, sy] = corners[i] as readonly [number, number];
+    svg.append(dsLabel(cx + sx * (r + 12), cy + sy * (r + 12), l));
+  });
+}
+
 function renderCircle(scene: Circle): SVGElement {
   const svg = sceneRoot(280, 280, 'Hình tròn');
   const [cx, cy, r] = [140, 140, 105];
+  if (scene.square) drawSquareAround(svg, cx, cy, r, scene.square);
   const at = new Map<string, readonly [number, number]>();
   for (const p of scene.points)
     at.set(p.label, p.angleDeg === null ? [cx, cy] : polar(cx, cy, r, p.angleDeg));

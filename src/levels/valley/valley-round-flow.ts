@@ -5,7 +5,7 @@
 // hint ladder for the whole round (the rung carries from the action to the steps).
 
 import type { GeoItem } from '../../geometry/geo-scene-types';
-import { geometryItemForSkill } from '../../geometry/geometry-item-for-skill';
+import { valleyItemForSkill } from '../../geometry/geometry-item-for-skill';
 import { skillKey } from '../../learning/fact-key';
 import type { HintState } from '../../learning/hint-ladder';
 import type { Rng } from '../../learning/seeded-rng';
@@ -27,7 +27,7 @@ export interface ValleyRound {
 
 export function buildValleyRounds(specs: readonly ValleyRoundSpec[], rng: Rng): ValleyRound[] {
   return specs.map(({ skillId, tier }) => {
-    const item = geometryItemForSkill(skillId, rng, tier);
+    const item = valleyItemForSkill(skillId, rng, tier);
     return { kind: VALLEY_KIND[skillId] as ValleyKind, item, layout: layoutFigure(item) };
   });
 }

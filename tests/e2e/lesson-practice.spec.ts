@@ -524,6 +524,84 @@ test('run B7: the polyline item draws its path and is solved by tap (Math P10)',
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 });
 
+/** Which Math P11 picture the item on screen shows, after checking it fits the screen. */
+async function p11SceneKind(page: Page): Promise<'round' | 'lettered' | 'square' | null> {
+  const scene = page.locator('#dialog-content .daily-scene svg.dialog-scene');
+  if ((await scene.count()) === 0) return null;
+  const box = await scene.boundingBox();
+  const vw = page.viewportSize()?.width ?? 0;
+  expect(box && box.x >= 0 && box.x + box.width <= vw, 'scene fits the screen').toBe(true);
+  if ((await scene.locator('ellipse.ds-solid-top').count()) > 0) {
+    await expect(scene.locator('path.ds-solid-equator')).toHaveCount(2);
+    return 'round';
+  }
+  if ((await scene.getAttribute('aria-label')) === 'Hình có các điểm') {
+    const dots = await scene.locator('circle.ds-point').count();
+    await expect(scene.locator('text')).toHaveCount(dots);
+    return 'lettered';
+  }
+  if ((await scene.locator('rect.ds-shape').count()) === 1) {
+    for (const l of ['A', 'B', 'C', 'D'])
+      await expect(scene.locator('text', { hasText: new RegExp(`^${l}$`) })).toHaveCount(1);
+    return 'square';
+  }
+  return null;
+}
+
+test('run B22: round solids, a lettered figure and a circle in a square, solved by tap (Math P11)', async ({
+  page,
+}, info) => {
+  const touch = isTouch(info);
+  await pinProfileUuid(page);
+  await boot(page);
+  await unpinProfileUuid(page);
+  // B22 mixes B16-B21. Every skill but the three Math P11 ones sits at box 5, so the runs
+  // lead with them; geo-radius-diameter at box 3 plays tier 2, where the circle in a
+  // square can show. The pinned profile makes every run's seed fixed.
+  const targets = ['sk:geo-solid-identify', 'sk:geo-shape-classify', 'sk:geo-radius-diameter'];
+  const seeded: Record<string, { box: number; attempts: number; correct: number }> =
+    Object.fromEntries(
+      skillsOfLesson(22)
+        .filter((k) => !targets.includes(k))
+        .map((k) => [k, { box: 5, attempts: 5, correct: 5 }]),
+    );
+  seeded['sk:geo-radius-diameter'] = { box: 3, attempts: 3, correct: 3 };
+  await page.evaluate((st) => window.__game?.seedFactStats(st), seeded);
+  await openPicker(page, touch);
+  await openTopic(page, 3, touch);
+  await pickLesson(page, 22, touch);
+  const seen = new Set<string>();
+  for (let run = 0; seen.size < 3; run++) {
+    if (run >= 6) throw new Error(`B22 showed only ${[...seen].join(', ')} in 6 runs`);
+    if (run > 0) {
+      const replay = page.locator('#lesson-replay');
+      if (touch) await replay.tap();
+      else await replay.click();
+    }
+    await expect(page.locator('#dialog-content')).toContainText('Bài 22 ·');
+    for (;;) {
+      const state = await page.evaluate(() => window.__lesson?.state() ?? null);
+      if (!state) throw new Error('lesson hook missing');
+      if (state.index >= state.total) break;
+      if (state.kind === 'skill') {
+        const kind = await p11SceneKind(page);
+        if (kind) seen.add(kind);
+        await solveSkillItem(page, touch);
+      } else await solveQuizItem(page, touch);
+      const nextQuiz = page.locator('#dialog-content #next-question');
+      const next = (await nextQuiz.isVisible())
+        ? nextQuiz
+        : page.locator('#dialog-content .daily-next');
+      if (touch) await next.tap();
+      else await next.click();
+    }
+    await expect(page.locator('#dialog-content')).toContainText('Xong bài 22!');
+  }
+  await waitDialogSettled(page);
+  await page.locator('#close-dialog').click();
+  await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
+});
+
 test('B54 four-digit answer: run 1 has a 4-digit answer and typing it completes the step', async ({
   page,
 }, info) => {

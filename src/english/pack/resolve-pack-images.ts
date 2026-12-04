@@ -59,6 +59,13 @@ export function resolvePackImages(
               ),
             }
           : item;
+      case 'word-search':
+        return item.words.some((w) => w.picture.startsWith(REF))
+          ? {
+              ...item,
+              words: item.words.map((w) => ({ ...w, picture: resolve(w.picture, w.word) })),
+            }
+          : item;
       default:
         return item;
     }

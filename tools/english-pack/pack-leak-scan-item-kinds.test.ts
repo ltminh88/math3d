@@ -101,3 +101,31 @@ describe('collectPackStrings: workbook variants', () => {
     expect(strings.some((s) => s.includes('-key'))).toBe(false);
   });
 });
+
+describe('collectPackStrings: word-search items', () => {
+  it('collects the grid rows as one string, never the picture keys', () => {
+    const rows = ['penxqz', 'qzxqkx', 'xqzxiz', 'zxqztq', 'qzxqex', 'drumqz'];
+    const strings = collectPackStrings({
+      'look-wb': {
+        version: 1,
+        book: 'look-wb',
+        stages: {
+          '4': {
+            items: [
+              {
+                kind: 'word-search',
+                skillId: 'en-lwb-word-search',
+                source: 'pack',
+                rows,
+                words: [{ word: 'pen', picture: 'img:grid-key-pen', row: 0, col: 0, across: true }],
+                showWords: true,
+              },
+            ],
+          },
+        },
+      },
+    });
+    expect(strings).toContain(rows.join(' '));
+    expect(strings.some((s) => s.includes('grid-key'))).toBe(false);
+  });
+});

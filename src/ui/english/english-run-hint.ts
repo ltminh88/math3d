@@ -24,6 +24,8 @@ function helpedMessage(item: EnglishItem, rung: number): EnglishStringKey {
     return again ? 'hintWordPlacedAgain' : 'hintWordPlaced';
   }
   if (item.kind === 'match-pairs') return again ? 'hintPairMatchedAgain' : 'hintPairMatched';
+  if (item.kind === 'sentence-builder') return again ? 'hintCardPlacedAgain' : 'hintCardPlaced';
+  if (item.kind === 'word-search') return 'hintFirstLetterShown';
   return 'hintNarrowed';
 }
 
@@ -34,6 +36,6 @@ export function runHintStep(
 ): RunHintStep {
   if (rung === 1 && !helpsOnRung1(item)) return { placed: false, message: 'hintEncourage' };
   if (widget.helpOnce()) return { placed: true, message: helpedMessage(item, rung) };
-  const tiles = item.kind === 'order-words';
+  const tiles = item.kind === 'order-words' || item.kind === 'sentence-builder';
   return { placed: false, message: tiles ? 'hintTilesInPlace' : 'hintEncourage' };
 }

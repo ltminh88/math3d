@@ -5,7 +5,7 @@ import { kindsForSkill } from '../../engine/item-planner';
 import { ENGLISH_BOOKS, englishBookHasWords } from '../../english-books';
 import type { EnglishUnit } from '../../english-types';
 import { LOOK_STARTER_WORDS } from '../look/look-word-bank-starter';
-import { LOOK_WB_UNITS } from './look-wb-units';
+import { LOOK_WB_UNITS, lookWbUnitForStage } from './look-wb-units';
 
 describe('look-wb placeholder units', () => {
   it('a scripted unit has one slot per round, each a kind its skill can make', () => {
@@ -47,13 +47,16 @@ describe('look-wb placeholder units', () => {
       'en-lwb-picture-order',
       'en-lwb-spell',
       'en-lwb-sentence-match',
+      'en-lwb-word-search',
+      'en-lwb-sentence-builder',
     ]);
     expect(wbIds).toHaveLength(ENGLISH_BOOKS.look.skillIds.length + own.length);
     const rng = mulberry32(3);
     for (const id of own) {
       for (const kind of kindsForSkill(id)) {
         const lastStage = LOOK_WB_UNITS[LOOK_WB_UNITS.length - 1] as EnglishUnit;
-        expect(generateItem(id, kind, 1, lastStage, rng).kind).toBe(kind);
+        const stage = kind === 'word-search' ? lookWbUnitForStage(19) : lastStage;
+        expect(generateItem(id, kind, 1, stage, rng).kind).toBe(kind);
       }
     }
     expect(ENGLISH_BOOKS['look-wb'].packKey).toBe('look-wb');

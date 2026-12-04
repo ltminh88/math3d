@@ -3,7 +3,7 @@
 // ordering. S2 and S4 drill two skills over six rounds, so a skill must recur across the
 // run: the plan alternates them, never twice in a row, each round a fresh seeded item.
 import { describe, expect, it } from 'vitest';
-import { geometryItemForSkill } from '../../geometry/geometry-item-for-skill';
+import { valleyItemForSkill } from '../../geometry/geometry-item-for-skill';
 import { allNumbers } from '../../geometry/geometry-test-oracles';
 import { skillKey } from '../../learning/fact-key';
 import type { FactStat } from '../../learning/learning-types';
@@ -174,7 +174,7 @@ describe('stage 4 choose-all', () => {
     const rounds = planValleyRun(learning({}), definition, 4).rounds;
     const rng = mulberry32(7);
     for (const spec of rounds) {
-      const item = geometryItemForSkill(spec.skillId, rng, spec.tier);
+      const item = valleyItemForSkill(spec.skillId, rng, spec.tier);
       const step = item.steps[0];
       if (spec.skillId === 'geo-shape-classify') {
         expect(step?.kind).toBe('multi');
@@ -197,7 +197,7 @@ describe('every number a child sees is at most 100', () => {
         const rounds = planValleyRun(learning(seen(), seed), definition, stage).rounds;
         const rng = mulberry32(seed);
         for (const spec of rounds) {
-          const item = geometryItemForSkill(spec.skillId, rng, spec.tier);
+          const item = valleyItemForSkill(spec.skillId, rng, spec.tier);
           for (const n of allNumbers(item)) {
             expect(n).toBeGreaterThanOrEqual(0);
             expect(n).toBeLessThanOrEqual(100);

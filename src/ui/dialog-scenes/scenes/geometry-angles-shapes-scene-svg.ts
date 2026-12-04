@@ -4,6 +4,7 @@ import type { Point, SceneBody } from '../../../geometry/geo-scene-types';
 import { svgEl } from '../../../levels/workshop/workshop-shape-svg';
 import type { DialogSceneRenderer } from '../dialog-scene-registry';
 import { dsLabel, polar, sceneRoot } from '../dialog-scene-svg';
+import { renderLabelledShape } from './geometry-labelled-shape-svg';
 
 type Angles = Extract<SceneBody, { kind: 'angles' }>;
 type Shapes = Extract<SceneBody, { kind: 'shapes' }>;
@@ -56,6 +57,8 @@ function cells(count: number): readonly (readonly [number, number, number, numbe
 }
 
 function renderShapes(scene: Shapes): SVGElement {
+  const [only] = scene.shapes;
+  if (scene.shapes.length === 1 && only?.vertexLabels) return renderLabelledShape(only);
   const svg = sceneRoot(320, 280, 'Các hình');
   const layout = cells(scene.shapes.length);
   scene.shapes.forEach((shape, i) => {
