@@ -5,7 +5,7 @@ import type { FactKey } from './fact-key';
 import type { DeltaFact, FactLocalState, FactStat, SessionDelta } from './learning-types';
 import { applyAttempt, LEITNER, newFactStat } from './leitner-box';
 import { rememberSeen } from './recent-items';
-import type { RewardPolicy } from './reward-policy';
+import { type RewardPolicy, runBonusOf } from './reward-policy';
 import { questionReward, starsFor } from './scoring';
 
 /** One wrong pick inside a question, in the order given. A number wrong carries
@@ -56,8 +56,8 @@ export interface SessionResult {
   delta: SessionDelta;
   /** Device-only per-fact state to persist next to the delta. */
   local: Record<FactKey, FactLocalState>;
-  /** Every recorded question was praise-only: the run earns no first-clear bonus either. */
-  praiseOnly?: true;
+  /** Absent = full. The first-clear bonus scales by this (runBonusOf over the recorded policies). */
+  bonusPolicy?: Exclude<RewardPolicy, 'full'>;
 }
 
 export interface RecorderOptions {
@@ -88,7 +88,7 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
   let total = 0;
   let firstTryClean = 0;
   let hintsUsed = 0;
-  let paidQuestions = 0;
+  const policies: (RewardPolicy | undefined)[] = [];
 
   return {
     recordQuestion(o) {
@@ -159,7 +159,7 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
       if ((o.coinKind ?? opts.coinKind) === 'E') eCoins += reward.coins;
       else coins += reward.coins;
       total += 1;
-      if (o.rewardPolicy !== 'praise-only') paidQuestions += 1;
+      policies.push(o.rewardPolicy);
       if (o.correct && o.firstTry && !o.usedHint) firstTryClean += 1;
       if (o.usedHint) hintsUsed += 1;
     },
@@ -199,9 +199,8 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
           recentCount: s.recentCount,
           seen: s.seen,
         };
-      return total > 0 && paidQuestions === 0
-        ? { delta, local, praiseOnly: true }
-        : { delta, local };
+      const bonusPolicy = runBonusOf(policies);
+      return bonusPolicy === 'full' ? { delta, local } : { delta, local, bonusPolicy };
     },
   };
 }

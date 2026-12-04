@@ -39,7 +39,10 @@ const fakeLearning = (record: Mock): LevelLearning =>
     rng: () => 0.5,
   }) as unknown as LevelLearning;
 
-async function playAndCollect(): Promise<{
+async function playAndCollect(
+  book: EnglishBook = lettersBook(),
+  stage = 9,
+): Promise<{
   kinds: EnglishItemKind[];
   outcomes: QuestionOutcome[];
   result: EnglishRunResult;
@@ -47,15 +50,15 @@ async function playAndCollect(): Promise<{
   const record = vi.fn();
   const ui = new FakeElement();
   const run: Promise<EnglishRunResult> = startEnglishRun({
-    book: lettersBook(),
-    stage: 9,
+    book,
+    stage,
     ui: ui as unknown as HTMLElement,
     learning: fakeLearning(record),
   });
   const root = ui.children[0] as FakeElement;
   const next = (root.children[3] as FakeElement).children[1] as FakeElement;
   const kinds: EnglishItemKind[] = [];
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < book.roundsFor(stage); i++) {
     await new Promise((resolve) => setTimeout(resolve, 0));
     const item = getEnglishRunLive().item;
     if (item) kinds.push(item.kind);
@@ -75,7 +78,7 @@ describe('English island round reward policy', () => {
     expect(outcomes).toHaveLength(10);
     expect(kinds).toHaveLength(10);
     const policies = outcomes.map((o) => o.rewardPolicy);
-    expect(policies).toEqual(kinds.map((k) => rewardPolicyFor(kind, k)));
+    expect(policies).toEqual(kinds.map((k) => rewardPolicyFor(kind, k, 'cec')));
     if (kind === 'grade3') expect(policies).toContain('praise-only');
     else expect(policies.every((p) => p === 'full')).toBe(true);
   });
@@ -84,8 +87,33 @@ describe('English island round reward policy', () => {
     learner.kind = 'grade3';
     const grade3 = await playAndCollect();
     expect(grade3.outcomes.every((o) => o.rewardPolicy === 'praise-only')).toBe(true);
-    expect(grade3.result.praiseOnly).toBe(true);
+    expect(grade3.result.bonusPolicy).toBe('praise-only');
     learner.kind = 'grade1';
-    expect((await playAndCollect()).result.praiseOnly).toBeUndefined();
+    expect((await playAndCollect()).result.bonusPolicy).toBeUndefined();
+  });
+
+  it('grade3 on CEC: every word round pays half', async () => {
+    learner.kind = 'grade3';
+    const { kinds, outcomes, result } = await playAndCollect(ENGLISH_BOOKS.cec, 1);
+    const policies = outcomes.map((o) => o.rewardPolicy);
+    expect(policies).toContain('half');
+    expect(policies).toEqual(kinds.map((k) => rewardPolicyFor('grade3', k, 'cec')));
+    expect(result.bonusPolicy).toBe('half');
+  });
+
+  it('grade3 on LOOK: word rounds pay in full', async () => {
+    learner.kind = 'grade3';
+    const { kinds, outcomes, result } = await playAndCollect(ENGLISH_BOOKS.look, 1);
+    const policies = outcomes.map((o) => o.rewardPolicy);
+    expect(policies).toContain('full');
+    expect(policies).not.toContain('half');
+    expect(policies).toEqual(kinds.map((k) => rewardPolicyFor('grade3', k, 'look')));
+    expect(result.bonusPolicy).toBeUndefined();
+  });
+
+  it('grade1 on CEC: every word round pays in full', async () => {
+    learner.kind = 'grade1';
+    const { outcomes } = await playAndCollect(ENGLISH_BOOKS.cec, 1);
+    expect(outcomes.every((o) => o.rewardPolicy === 'full')).toBe(true);
   });
 });

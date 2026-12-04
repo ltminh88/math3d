@@ -59,4 +59,22 @@ describe('reward policy through the recorder and the level tally', () => {
     expect(tally.earned()).toEqual({ xp: 15, coins: 7 });
     expect({ xp: delta.xp, coins: delta.eCoins }).toEqual(tally.earned());
   });
+
+  it('the celebration tally and the batch agree on a half run', () => {
+    const run = recorder();
+    const tally = createLevelRunTally();
+    const outcomes = [
+      clean('sk:en-word-1', { rewardPolicy: 'half' }),
+      clean('sk:en-word-2', { rewardPolicy: 'half', firstTry: false, missCount: 1 }),
+      clean('sk:en-letter-1', { rewardPolicy: 'praise-only' }),
+    ];
+    for (const o of outcomes) {
+      run.recordQuestion(o);
+      tally.add(o);
+    }
+    const result = run.finish();
+    expect(tally.earned()).toEqual({ xp: 7, coins: 3 });
+    expect({ xp: result.delta.xp, coins: result.delta.eCoins }).toEqual(tally.earned());
+    expect(result.bonusPolicy).toBe('half');
+  });
 });
