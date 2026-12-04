@@ -91,6 +91,8 @@ export const TOPIC_SKILLS: Readonly<Record<Exclude<StickerTopic, 'tables'>, read
     'wp-unit-then-times',
     'wp-times-compare',
     'wp-difference-compare',
+    'times-more-vs-times',
+    'expr-choose-sign',
   ],
   geometry: [
     'geo-midpoint',

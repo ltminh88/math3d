@@ -3,8 +3,19 @@
 // wrong first moves: left to right, or the brackets ignored. Pure; the item keeps its generator
 // steps after a "first part" choice and the value of that part.
 import type { Rng } from '../../learning/seeded-rng';
+import { exprBrackets, exprOrder } from '../../reasoning/expression-generators';
 import { expressionChoiceStep, numberStep, ref } from '../../reasoning/reasoning-distractors';
-import type { Misconception, ReasoningItem } from '../../reasoning/reasoning-types';
+import type {
+  Misconception,
+  ReasoningGenerator,
+  ReasoningItem,
+} from '../../reasoning/reasoning-types';
+
+/** The seed bag splits an expression's value into steps, so it keeps the value item only. */
+export const BAG_VALUE_ITEMS: Readonly<Record<string, ReasoningGenerator>> = {
+  'expr-order': exprOrder,
+  'expr-brackets': exprBrackets,
+};
 
 export interface FirstOperation {
   /** The part done first, as it reads in the expression (`28 + 12`). */
