@@ -60,6 +60,11 @@ export const UNIT: Record<string, Unit | null> = {
   areaCount: 'cm2',
   areaUnit: 'cm2',
   areaDiff: 'cm2',
+  // Math plan Phase 11: read / write cm², add and multiply with cm².
+  cm2Write: 'cm2',
+  cm2Read: 'cm2',
+  cm2Sum: 'cm2',
+  cm2Times: 'cm2',
   areaBigger: 'cm2',
   areaBiggerDiff: 'cm2',
   areaEqual: 'cm2',

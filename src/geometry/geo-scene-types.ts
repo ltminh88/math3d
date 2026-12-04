@@ -22,12 +22,14 @@ export type SceneBody =
       readonly length: number;
       readonly points: readonly (Labeled & { at: number })[];
     }
-  /** Circle; `angleDeg` null is the centre. `segments` join point labels. */
+  /** Circle; `angleDeg` null is the centre. `segments` join point labels. `square` (Math P11)
+   * draws the square the circle fits in, its corner letters from the top left, clockwise. */
   | {
       readonly kind: 'circle';
       readonly radius: number;
       readonly points: readonly (Labeled & { angleDeg: number | null })[];
       readonly segments: readonly (readonly [string, string])[];
+      readonly square?: readonly string[];
     }
   /** `count` equal circles in a row, touching; `radius` labelled on the first. */
   | { readonly kind: 'circle-row'; readonly radius: number; readonly count: number }
@@ -37,18 +39,18 @@ export type SceneBody =
       readonly angles: readonly (Labeled & { degrees: number; rotationDeg: number })[];
     }
   /** Polygons on a grid (vertices in grid units, drawn turned by `rotationDeg`). */
-  | {
-      readonly kind: 'shapes';
-      readonly shapes: readonly (Labeled & { vertices: readonly Point[]; rotationDeg: number })[];
-    }
+  | { readonly kind: 'shapes'; readonly shapes: readonly ShapeFigure[] }
   /** Outline split by segments [x1, y1, x2, y2] (grid units); count `ask` shapes in it. */
   | {
       readonly kind: 'figure';
       readonly ask: 'rectangle' | 'triangle';
       readonly segments: readonly (readonly [number, number, number, number])[];
     }
-  /** Solids by edge lengths in cm. */
-  | { readonly kind: 'solids'; readonly solids: readonly (Labeled & { dims: readonly number[] })[] }
+  /** Solids by edge lengths in cm (a cylinder: diameter, height; a sphere: diameter). */
+  | {
+      readonly kind: 'solids';
+      readonly solids: readonly (Labeled & { dims: readonly number[]; solid?: SolidKind })[];
+    }
   /** Ruler 0..`maxCm` with mm ticks; an object lies from `fromMm` to `toMm`. `showMmLabels`
    * numbers every mm tick 1-9 inside its centimetre (boost 2B, cm + mm reading). */
   | {
@@ -122,6 +124,19 @@ export type SceneBody =
       readonly paths: readonly (readonly string[])[];
       readonly sideLabels: readonly PathSideLabel[];
     };
+
+/** Math P11: `solid` is omitted for the legacy items (a cube or a box, told by its dims). */
+export type SolidKind = 'cube' | 'box' | 'cylinder' | 'sphere';
+
+/** One polygon of a `shapes` scene. Math P11 (all optional, omitted on legacy items): a letter
+ * per vertex, extra labelled points and extra segments (a diagonal), in the same grid units. */
+export interface ShapeFigure extends Labeled {
+  readonly vertices: readonly Point[];
+  readonly rotationDeg: number;
+  readonly vertexLabels?: readonly string[];
+  readonly marks?: readonly (Labeled & { at: Point })[];
+  readonly chords?: readonly (readonly [Point, Point])[];
+}
 
 /** A side length written next to the side `from`–`to` of a point-path scene. */
 export interface PathSideLabel {
