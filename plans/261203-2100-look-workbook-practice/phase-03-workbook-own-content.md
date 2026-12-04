@@ -94,3 +94,6 @@ look-word-bank-* + look-patterns* (có sẵn) → content/look-wb/*.ts → look-
 
 ## Next steps
 - Phase 5 xếp item của gói theo kịch bản này; Phase 6 thu âm clip cho câu mới.
+
+## Carry-over from the Phase 1 review
+- R8 is not yet true. `LOOK_WB_UNITS` loads eagerly in the `level-gates` chunk, through `english-books.ts` → `look-wb-readiness.ts` → `visible-level-gates.ts`. Before Phase 3 adds the real content, split the content out of that path. Readiness should read a tiny per-stage `ready` table, with the units loaded lazily. Add a chunk-size test.
