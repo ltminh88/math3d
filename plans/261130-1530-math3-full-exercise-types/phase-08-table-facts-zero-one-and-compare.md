@@ -12,7 +12,7 @@
   ×0, 0 : n — B8) and `table-facts-compare` (compare two table products/quotients, filter facts by
   a threshold, find two factors for a product, read the multiplication grid — B4, B10, B12, B15).
 - Priority: P2 (author priority 4)
-- Implementation status: pending
+- Implementation status: done (branch `reviewer/math3-p08-tables`, coverage in reports/coverage-p08.md)
 - Review status: not reviewed
 - Owner: muse-min · Effort: 1.25d · Stackable on: 7 (only once 1–3 are merged)
 
