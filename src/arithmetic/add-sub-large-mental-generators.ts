@@ -1,7 +1,7 @@
 // Large add/sub mental forms (Math plan Phase 2): round-number mental
 // sums and three-number sums for the 4/5-digit skills. Both operands of
-// mental-round are round (thousands for 4-digit; ten-thousands at T1 and
-// thousands at T2+ for 5-digit). Three-sum keeps one pair summing to a
+// mental-round are round (thousands at T1 and hundreds at T2+ for 4-digit;
+// ten-thousands at T1 and thousands at T2+ for 5-digit). Three-sum keeps one pair summing to a
 // round number so the child groups it first: a + b + c with a + b round,
 // a − b − c with b + c round; the operands themselves are ordinary.
 import { type Rng, randInt } from '../learning/seeded-rng';
@@ -12,9 +12,9 @@ import { RANGE_10000, RANGE_100000 } from './arithmetic-ranges';
 
 type LargeOp = 'add' | 'sub';
 
-/** Round unit for the mental-round operands: thousands, or ten-thousands. */
+/** Round unit for the mental-round operands: the big round unit at T1, one place lower at T2+. */
 const roundUnitOf = (maxSum: number, tier: SkillTier): number => {
-  if (maxSum === RANGE_10000) return 1000;
+  if (maxSum === RANGE_10000) return tier === 1 ? 1000 : 100;
   return tier === 1 ? 10000 : 1000;
 };
 

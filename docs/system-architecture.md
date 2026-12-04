@@ -79,7 +79,11 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
 - **Learning** (`src/learning/`, `src/practice/`, `src/arithmetic/` and the other
   skill families): pure logic, no `three`, no DOM — Leitner planner, distractors,
   recorder, fresh-draw item selection. `src/practice/item-for-skill.ts` dispatches one
-  skill id + rng + tier to the family that generates it.
+  skill id + rng + tier to the family that generates it. Inside a family, a skill with
+  several question forms picks one by tier through `pickForm`
+  (`src/practice/item-form-picker.ts`); seed-equal digest tests pin every skill's draws.
+  The dialog's hint rungs come from the skill's own hint table or, failing that, from
+  its catalog family (`src/levels/shared/reasoning-family-hints.ts`).
 - **Store** (`src/store/`): progress has one source of truth, the game store
   (IndexedDB); settings have one source, `src/store/app-settings.ts`. Save codes
   export the newest version (`M3D8`); shipped versions never change format.

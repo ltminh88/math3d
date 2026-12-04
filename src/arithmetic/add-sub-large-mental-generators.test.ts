@@ -34,7 +34,8 @@ describe('mentalRoundLarge', () => {
           const item = gen(mulberry32(seed), tier) as PracticeItem;
           expect(item.story.key).toBe('mentalRoundCalc');
           const { a, b } = item.story.params as { a: number; b: number };
-          const unit = maxSum === RANGE_10000 ? 1000 : tier === 1 ? 10000 : 1000;
+          const unit =
+            maxSum === RANGE_10000 ? (tier === 1 ? 1000 : 100) : tier === 1 ? 10000 : 1000;
           expect(a % unit).toBe(0);
           expect(b % unit).toBe(0);
           expect(a).toBeGreaterThanOrEqual(min);
@@ -46,6 +47,23 @@ describe('mentalRoundLarge', () => {
           // R239: mental-add never lands exactly on maxSum (a + b < maxSum).
           if (op === 'add') expect(a + b).toBeLessThan(maxSum);
         }
+      }
+    }
+  });
+
+  it('4-digit T2+ draws round hundreds that are not round thousands (B54/B55 round-hundred mental)', () => {
+    for (const { skill, maxSum, op } of SKILLS.filter((s) => s.maxSum === RANGE_10000)) {
+      const gen = mentalRoundLarge(skill, maxSum, op);
+      for (const tier of [2, 3] as const) {
+        let hundreds = 0;
+        for (let seed = 0; seed < 200; seed++) {
+          const { a, b } = (gen(mulberry32(seed), tier) as PracticeItem).story.params as {
+            a: number;
+            b: number;
+          };
+          if (a % 1000 !== 0 || b % 1000 !== 0) hundreds++;
+        }
+        expect(hundreds, `${skill} t${tier}`).toBeGreaterThan(100);
       }
     }
   });

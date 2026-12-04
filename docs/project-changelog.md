@@ -1,5 +1,35 @@
 # Project changelog
 
+## 2026-12-05 — Toán 3 KNTT: đủ dạng bài (Math plan P1–P12)
+
+Plan: `plans/261130-1530-math3-full-exercise-types/`. Closes the exercise-type gaps of the SGK
+coverage audit by adding question **forms** inside existing skills (M5), new ids only where a
+topic had none. Re-audit (`reports/audit-math-sgk-coverage-after.md`): lessons 36 Đ / 44 P →
+75 Đ / 5 P (0 K, 1 n/a); machine-doable exercise-type uses 82,7 % → 98,2 % (96,0 % counting
+drawing and hand measuring). Nine uses stay open, each with a reason or a proposed follow-up.
+
+- #127, #135 P1: column method to 10 000 / 100 000 for `add-4digit` … `sub-5digit` (from T1),
+  and the form picker `pickForm` (`src/practice/item-form-picker.ts`, frozen after P1).
+- #137 P2: mental-round, compare-results, pick-extreme, three-sum for the four large add/sub skills.
+- #138 P3: find-unknown, missing-digit-column, filter-threshold, bracket-expr (5-digit).
+- #140 P4: kg↔g, l↔ml (content rule M7), compare mixed units, unit expressions, pick weights,
+  estimate a mass / volume / temperature.
+- #149 P5: the 8 `meas-len-*` skills relinked from B7 to B30 (M4); unit-expr in mm/cm, choose the
+  drawing, perimeter with mixed units, square area from its perimeter.
+- #161 P6: "kém" reading and setting, end after / start before N minutes, `time-unit-convert`
+  (content rule M8); B79 now reviews the clock and calendar.
+- #148 P7: 4–5-digit neighbours, consecutive numbers, sequences, number line, compare with a sum,
+  digit cards, missing digit in a comparison, digit riddle.
+- #162 P8: `mul-div-zero-one` (×0, ×1, 0 :, : 1) and `table-facts-compare` (compare two facts,
+  filter, factor pair, times-table grid).
+- #163 P9: `times-more-vs-times` (gấp / giảm one step, thêm ↔ gấp, chains), `expr-choose-sign`,
+  compare expressions, convenient computation, missing digit in 3–5-digit × and :.
+- #150 P10: `point-path` scene kind; `geo-polyline-length` and `geo-collinear`.
+- #165 P11: cylinder / sphere, vertex and side names, opposite sides of a rectangle, circle in a
+  square, read / write and calculate with cm². The valley and workshop boards keep the legacy items.
+- P12: re-audit; 4-digit mental-round uses round hundreds from T2 (B54/B55 "nhẩm tròn trăm");
+  `lesson-coverage.test.ts` checks every skill the plan touched keeps ≥ 2 forms.
+
 ## 2026-12-03 — Two child profiles, phase 1
 
 Plan: `plans/261203-1430-two-child-profiles/` (phase 1). Exactly two fixed profiles: the older
