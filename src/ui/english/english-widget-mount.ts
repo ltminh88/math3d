@@ -18,12 +18,45 @@ import { mountLetterChoice } from './letter-choice';
 import { mountNumberPicturesBoard } from './number-pictures-board';
 import { mountPictureChoiceGrid } from './picture-choice-grid';
 import { mountReadAnswerCard } from './read-answer-card';
+import { mountSentenceBuilderCard } from './sentence-builder-card';
 import { mountSentenceChoice } from './sentence-choice';
 import { mountTapPairMatcher } from './tap-pair-matcher';
 import { mountTraceLetterPad } from './trace-letter-pad';
 import { mountTrueFalseCard } from './true-false-card';
+import { mountWordSearchBoard } from './word-search-board';
 import { mountWordTileOrder } from './word-tile-order';
 import './look-wb-variants.css';
+
+/** The words of an item whose gloss may show (a sentence order item is handled by its caller). */
+function glossCandidates(item: EnglishItem): readonly string[] {
+  switch (item.kind) {
+    case 'listen-pick-picture':
+      return [item.word];
+    case 'letter-pick':
+      return [item.prompt];
+    case 'fill-pattern':
+      return [item.sentence[item.blankIndex] as string];
+    case 'match-pairs':
+      return item.pairs.flatMap((p) => (isSentenceMatch(item) ? p.word.split(' ') : [p.word]));
+    case 'trace-letter':
+      return [item.letter];
+    case 'listen-choose-sentence':
+    case 'true-false':
+      return item.sentence.split(' ');
+    case 'read-and-answer':
+      return [...item.text.join(' ').split(' '), ...item.question.split(' ')];
+    case 'same-initial-sound':
+      return item.choices.map((c) => c.word);
+    case 'number-pictures':
+      return item.lines.join(' ').split(' ');
+    case 'order-words':
+      return [item.words.join('')];
+    case 'word-search':
+      return item.words.map((w) => w.word);
+    case 'sentence-builder':
+      return item.cards;
+  }
+}
 
 /**
  * Word → gloss pairs the widget reveals after the item is done. Looked up in
@@ -43,30 +76,10 @@ export function glossesFor(item: EnglishItem): { word: string; vi: string }[] {
   const byWord = new Map([...secondary, ...primary]);
   const singular = (word: string): string =>
     byWord.has(word) ? word : word.endsWith('s') ? word.slice(0, -1) : word;
-  const words: string[] =
-    item.kind === 'listen-pick-picture'
-      ? [item.word]
-      : item.kind === 'letter-pick'
-        ? [item.prompt]
-        : item.kind === 'fill-pattern'
-          ? [item.sentence[item.blankIndex] as string]
-          : item.kind === 'match-pairs'
-            ? item.pairs.flatMap((p) => (isSentenceMatch(item) ? p.word.split(' ') : [p.word]))
-            : item.kind === 'trace-letter'
-              ? [item.letter]
-              : item.kind === 'listen-choose-sentence'
-                ? item.sentence.split(' ')
-                : item.kind === 'read-and-answer'
-                  ? [...item.text.join(' ').split(' '), ...item.question.split(' ')]
-                  : item.kind === 'same-initial-sound'
-                    ? item.choices.map((c) => c.word)
-                    : item.kind === 'true-false'
-                      ? item.sentence.split(' ')
-                      : item.kind === 'number-pictures'
-                        ? item.lines.join(' ').split(' ')
-                        : isSpellItem(item)
-                          ? [item.words.join('')]
-                          : item.words.map(singular).filter((w) => byWord.has(w));
+  const words =
+    item.kind === 'order-words' && !isSpellItem(item)
+      ? item.words.map(singular).filter((w) => byWord.has(w))
+      : glossCandidates(item);
   const out: { word: string; vi: string }[] = [];
   for (const word of words) {
     // Sentences carry their punctuation (R271: listen-choose punctuates the
@@ -120,6 +133,10 @@ export function speakTextFor(item: EnglishItem): string {
       return item.sentence;
     case 'number-pictures':
       return item.lines.join(' ');
+    case 'word-search':
+      return item.words.map((w) => w.word).join(', ');
+    case 'sentence-builder':
+      return `${item.cards.join(' ')}.`;
   }
 }
 
@@ -161,5 +178,9 @@ export function mountWidget(
       return mountTrueFalseCard(item, hooks, options);
     case 'number-pictures':
       return mountNumberPicturesBoard(item, hooks, options);
+    case 'word-search':
+      return mountWordSearchBoard(item, hooks, options);
+    case 'sentence-builder':
+      return mountSentenceBuilderCard(item, hooks, options);
   }
 }

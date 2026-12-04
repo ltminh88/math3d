@@ -1,0 +1,38 @@
+/* Sentence-builder card: the shared tile slots and bank, a full stop after the last slot, a
+   64 px "Kiểm tra", and a short line while the order matches the last check. A shown answer uses
+   a neutral blue, unlike the green of a sentence the child built. */
+.english-sb-slots {
+  align-items: flex-end;
+}
+
+.english-sb-stop {
+  align-self: flex-end;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  padding-bottom: 8px;
+}
+
+.english-sb-slots .english-tile,
+.english-widget[data-kind="sentence-builder"] .english-bank .english-tile {
+  min-height: 56px;
+  font-size: 20px;
+  touch-action: manipulation;
+}
+
+.english-tile.revealed {
+  border-color: #4a78b0;
+  background: #dbe7f6;
+}
+
+.english-widget .english-check.english-sb-check {
+  min-width: 160px;
+  min-height: 64px;
+  font-size: 22px;
+}
+
+.english-sb-status {
+  margin: 6px 0 0;
+  text-align: center;
+  font-size: 16px;
+}

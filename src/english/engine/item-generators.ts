@@ -21,10 +21,12 @@ import { numberPicturesItem } from './items/number-pictures-item';
 import { orderWordsItem } from './items/order-words-item';
 import { pictureFillItem } from './items/picture-fill-item';
 import { readAnswerItem } from './items/read-answer-item';
+import { sentenceBuilderItem } from './items/sentence-builder-item';
 import { sentenceMatchItem } from './items/sentence-match-item';
 import { spellLettersItem } from './items/spell-letters-item';
 import { traceLetterItem } from './items/trace-letter-item';
 import { trueFalseItem } from './items/true-false-item';
+import { wordSearchItem } from './items/word-search-item';
 
 export { CONFUSABLE_LETTER, poolFor };
 
@@ -71,5 +73,9 @@ export function generateItem(
       return trueFalseItem(skillId, rng);
     case 'number-pictures':
       return numberPicturesItem(skillId, unit, rng);
+    case 'word-search':
+      return wordSearchItem(skillId, unit, rng);
+    case 'sentence-builder':
+      return sentenceBuilderItem(skillId, unit, rng);
   }
 }

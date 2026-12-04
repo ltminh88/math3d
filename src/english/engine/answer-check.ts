@@ -3,6 +3,7 @@
 // Leitner box drops once per wrong attempt; `errs` keeps the index of the
 // wrong choice, or the first misplaced position for order-words and number-pictures).
 import type { EnglishItem } from '../english-types';
+import { wordSearchEnds } from './word-search-grid';
 
 export type EnglishAttempt =
   | { kind: 'listen-pick-picture'; index: number }
@@ -15,7 +16,9 @@ export type EnglishAttempt =
   | { kind: 'read-and-answer'; index: number }
   | { kind: 'same-initial-sound'; words: readonly string[] }
   | { kind: 'true-false'; value: boolean }
-  | { kind: 'number-pictures'; order: readonly number[] };
+  | { kind: 'number-pictures'; order: readonly number[] }
+  | { kind: 'word-search'; from: number; to: number }
+  | { kind: 'sentence-builder'; cards: readonly string[] };
 
 /** The ✓ button is choice 0, the ✗ button choice 1 (the recorder's wrong-pick index). */
 const trueFalseIndex = (value: boolean): number => (value ? 0 : 1);
@@ -107,6 +110,20 @@ export function checkAnswer(item: EnglishItem, attempt: EnglishAttempt): Checked
       const firstWrong = item.order.findIndex((picture, place) => attempt.order[place] !== picture);
       return { correct: firstWrong < 0, wrongPickIndex: firstWrong < 0 ? null : firstWrong };
     }
+    case 'word-search': {
+      if (attempt.kind !== 'word-search') throw new Error('checkAnswer: kind mismatch');
+      const correct = wordSearchEnds(item).some(
+        ({ from, to }) =>
+          (from === attempt.from && to === attempt.to) ||
+          (from === attempt.to && to === attempt.from),
+      );
+      return { correct, wrongPickIndex: correct ? null : attempt.from };
+    }
+    case 'sentence-builder': {
+      if (attempt.kind !== 'sentence-builder') throw new Error('checkAnswer: kind mismatch');
+      const firstWrong = item.cards.findIndex((card, slot) => attempt.cards[slot] !== card);
+      return { correct: firstWrong < 0, wrongPickIndex: firstWrong < 0 ? null : firstWrong };
+    }
   }
 }
 
@@ -122,7 +139,9 @@ export type EnglishExpected =
   | { kind: 'read-and-answer'; index: number }
   | { kind: 'same-initial-sound'; words: readonly string[] }
   | { kind: 'true-false'; value: boolean }
-  | { kind: 'number-pictures'; order: readonly number[] };
+  | { kind: 'number-pictures'; order: readonly number[] }
+  | { kind: 'word-search'; words: readonly { from: number; to: number }[] }
+  | { kind: 'sentence-builder'; cards: readonly string[] };
 
 export function expectedOf(item: EnglishItem): EnglishExpected {
   switch (item.kind) {
@@ -154,5 +173,9 @@ export function expectedOf(item: EnglishItem): EnglishExpected {
       return { kind: 'true-false', value: item.answer };
     case 'number-pictures':
       return { kind: 'number-pictures', order: item.order };
+    case 'word-search':
+      return { kind: 'word-search', words: wordSearchEnds(item) };
+    case 'sentence-builder':
+      return { kind: 'sentence-builder', cards: item.cards };
   }
 }

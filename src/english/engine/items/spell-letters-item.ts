@@ -2,33 +2,17 @@
 // letter tiles under its picture. Two forms: the word's letters only, or one extra letter tile
 // that leaves no other real word to spell from the tiles.
 import { pick, type Rng } from '../../../learning/seeded-rng';
-import { LOOK_PATTERN_SENTENCE_LIST } from '../../content/look/look-patterns';
-import { LOOK_WORD_BANK, lookWordByName } from '../../content/look/look-units';
+import { lookWordByName } from '../../content/look/look-units';
 import { lookWbKnownWords } from '../../content/look-wb/look-wb-known-words';
 import {
   CVC_SPELL_FROM_STAGE,
   CVC_SPELL_WORDS,
   SPELL_WORDS,
 } from '../../content/look-wb/look-wb-spell-words';
-import { ENGLISH_WORD_BANK } from '../../content/word-bank';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
+import { knownRealWords } from '../known-real-words';
 
 const EXTRA_LETTERS = 'bcdfghklmnprstw';
-
-let realWords: readonly string[] | null = null;
-
-/** One-word entries of both word banks and the LOOK pattern words, lower case. */
-function knownRealWords(): readonly string[] {
-  realWords ??= [
-    ...new Set(
-      [
-        ...[...LOOK_WORD_BANK, ...ENGLISH_WORD_BANK].map((w) => w.word),
-        ...LOOK_PATTERN_SENTENCE_LIST.flatMap((s) => s.words),
-      ].map((w) => w.toLowerCase()),
-    ),
-  ].filter((w) => /^[a-z]+$/.test(w));
-  return realWords;
-}
 
 function formable(word: string, tiles: readonly string[]): boolean {
   const left = [...tiles];

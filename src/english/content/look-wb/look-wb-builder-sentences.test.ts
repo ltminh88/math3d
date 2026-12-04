@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest';
+import { cardTags, grammaticalOrders } from '../../engine/sentence-builder-grammar';
+import { lookWordByName } from '../look/look-units';
+import { LOOK_STARTER_WORDS } from '../look/look-word-bank-starter';
+import { BUILDER_SENTENCES } from './look-wb-builder-sentences';
+import { SENTENCE_BUILDER_FIRST_STAGE } from './look-wb-kind-support';
+import { bankWordsIn, earliestStage } from './look-wb-stage-gate-helpers';
+
+const sentenceOf = (cards: readonly string[]): string => `${cards.join(' ')}.`;
+const COLOR_WORDS = LOOK_STARTER_WORDS.map((w) => w.word).filter((w) =>
+  /^(red|blue|green|yellow|orange|purple|pink|black|white|brown)$/.test(w),
+);
+
+describe('sentence-builder sentences (written content)', () => {
+  it('has a pool on every stage from the first builder stage', () => {
+    expect(BUILDER_SENTENCES.length).toBeGreaterThanOrEqual(36);
+    expect(BUILDER_SENTENCES.map((e) => e.word)).not.toContain('sandcastle');
+    expect(BUILDER_SENTENCES.filter((e) => e.minStage <= 2).length).toBeGreaterThanOrEqual(4);
+    for (const entry of BUILDER_SENTENCES) {
+      expect(entry.minStage).toBeGreaterThanOrEqual(SENTENCE_BUILDER_FIRST_STAGE);
+    }
+    const sentences = BUILDER_SENTENCES.map((e) => sentenceOf(e.cards));
+    expect(new Set(sentences).size).toBe(sentences.length);
+  });
+
+  it('each sentence is 4–5 cards of one short American sentence about the child', () => {
+    for (const { cards } of BUILDER_SENTENCES) {
+      const sentence = sentenceOf(cards);
+      expect(cards.length, sentence).toBeGreaterThanOrEqual(4);
+      expect(cards.length, sentence).toBeLessThanOrEqual(5);
+      expect(sentence).toMatch(/^(I|We) [a-z' ]+\.$/);
+      expect(sentence).not.toMatch(/colour|favourite|\bmum\b|have a (bath|shower)|trainers/i);
+      for (const card of cards) expect(COLOR_WORDS, sentence).not.toContain(card);
+    }
+  });
+
+  it('uses only taught words and words the grammar knows', () => {
+    for (const { cards } of BUILDER_SENTENCES) {
+      for (const card of cards)
+        expect(cardTags(card), `${card} in ${cards.join(' ')}`).not.toBeNull();
+    }
+  });
+
+  it('each sentence names its picture word, a LOOK word with a picture', () => {
+    for (const entry of BUILDER_SENTENCES) {
+      expect(lookWordByName(entry.word)?.picture, entry.word).toBeTruthy();
+      expect(bankWordsIn(sentenceOf(entry.cards)), entry.word).toContain(entry.word);
+    }
+  });
+
+  it('each sentence starts at the first workbook stage that has taught all its words', () => {
+    for (const entry of BUILDER_SENTENCES) {
+      const needed = [...new Set([entry.word, ...bankWordsIn(sentenceOf(entry.cards))])];
+      expect(earliestStage(needed), sentenceOf(entry.cards)).toBe(entry.minStage);
+    }
+  });
+
+  it('only one order of the cards is grammatical: the sentence itself', () => {
+    for (const { cards } of BUILDER_SENTENCES) {
+      expect(grammaticalOrders(cards), cards.join(' ')).toEqual([[...cards]]);
+    }
+  });
+});

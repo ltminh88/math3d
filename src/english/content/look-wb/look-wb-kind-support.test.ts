@@ -6,7 +6,9 @@ import {
   LOOK_WB_LAST_STAGE,
   NUMBER_PICTURES_STAGES,
   PICTURE_FILL_UNITS,
+  SENTENCE_BUILDER_FIRST_STAGE,
   SENTENCE_MATCH_FIRST_STAGE,
+  WORD_SEARCH_GRID_SIZES,
 } from './look-wb-kind-support';
 import { lookWbUnitForStage } from './look-wb-units';
 
@@ -40,6 +42,18 @@ describe('where each LOOK workbook variant can run', () => {
     expect(NUMBER_PICTURES_STAGES).toEqual({ first: 6, last: 21 });
     expect(supportedStages('en-lwb-picture-order', 'number-pictures')).toEqual(
       range(NUMBER_PICTURES_STAGES.first, NUMBER_PICTURES_STAGES.last),
+    );
+  });
+
+  it('word search runs on the six review stages only', () => {
+    expect(supportedStages('en-lwb-word-search', 'word-search')).toEqual([4, 7, 10, 13, 16, 19]);
+    expect(Object.keys(WORD_SEARCH_GRID_SIZES).map(Number)).toEqual([4, 7, 10, 13, 16, 19]);
+  });
+
+  it('sentence building runs from its first stage to the last, never before', () => {
+    expect(SENTENCE_BUILDER_FIRST_STAGE).toBe(2);
+    expect(supportedStages('en-lwb-sentence-builder', 'sentence-builder')).toEqual(
+      range(SENTENCE_BUILDER_FIRST_STAGE, LOOK_WB_LAST_STAGE),
     );
   });
 

@@ -9,6 +9,8 @@ const LOOK_WB_OWN_KINDS: Readonly<Record<string, EnglishItemKind>> = {
   'en-lwb-picture-order': 'number-pictures',
   'en-lwb-spell': 'order-words',
   'en-lwb-sentence-match': 'match-pairs',
+  'en-lwb-word-search': 'word-search',
+  'en-lwb-sentence-builder': 'sentence-builder',
 };
 
 /** Which item kinds a skill can generate (2A owns the word/sentence banks). */

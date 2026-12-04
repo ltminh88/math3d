@@ -1,5 +1,5 @@
-// Shape checks the pack validator shares, and the extra rules of the LOOK workbook's variants of
-// existing kinds: spelling tiles (order-words), sentence boards (match-pairs) and picture fills.
+// Shape checks the pack validator shares, the extra rules of the LOOK workbook's variants of
+// existing kinds (spelling tiles, sentence boards, picture fills) and the word-search grid.
 
 export const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -38,4 +38,39 @@ export function matchPairsVariantOk(v: Record<string, unknown>): boolean {
 export function pictureFillOk(v: Record<string, unknown>): boolean {
   if (v.picture === undefined) return true;
   return isNonEmptyString(v.picture) && Array.isArray(v.options) && v.options.length >= 3;
+}
+
+/** The cells a hidden word covers, or null when it does not sit inside a `size` grid. */
+function wordCells(w: Record<string, unknown>, size: number): number[] | null {
+  const { word, row, col, across } = w;
+  if (typeof word !== 'string' || !/^[a-z]{3,}$/.test(word) || typeof across !== 'boolean')
+    return null;
+  if (!Number.isInteger(row) || !Number.isInteger(col)) return null;
+  const [r, c] = [row as number, col as number];
+  if (r < 0 || c < 0 || (across ? c : r) + word.length > size || (across ? r : c) >= size)
+    return null;
+  return [...word].map((_, i) => (across ? r * size + c + i : (r + i) * size + c));
+}
+
+/** Word search: a 6×6 or 7×7 grid of lower-case letters and 3–5 different words, each with a
+ * picture, on cells of its own, spelled by the grid where it says. */
+export function wordSearchOk(v: Record<string, unknown>): boolean {
+  if (!isStringArray(v.rows) || v.rows.length < 6 || v.rows.length > 7) return false;
+  const size = v.rows.length;
+  if (!v.rows.every((row) => row.length === size && /^[a-z]+$/.test(row))) return false;
+  if (typeof v.showWords !== 'boolean') return false;
+  if (!Array.isArray(v.words) || v.words.length < 3 || v.words.length > 5) return false;
+  const letters = v.rows.join('');
+  const taken = new Set<number>();
+  const seen = new Set<string>();
+  for (const w of v.words) {
+    if (!isRecord(w) || !isNonEmptyString(w.picture)) return false;
+    const cells = wordCells(w, size);
+    if (!cells || seen.has(w.word as string)) return false;
+    seen.add(w.word as string);
+    if (cells.map((cell) => letters[cell]).join('') !== w.word) return false;
+    if (cells.some((cell) => taken.has(cell))) return false;
+    for (const cell of cells) taken.add(cell);
+  }
+  return true;
 }

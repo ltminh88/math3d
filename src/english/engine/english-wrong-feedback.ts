@@ -17,7 +17,9 @@ export type EnglishWrongFeedbackKey =
   | 'wrongRead'
   | 'wrongInitialSound'
   | 'wrongTrueFalse'
-  | 'wrongPictureOrder';
+  | 'wrongPictureOrder'
+  | 'wrongWordSearch'
+  | 'wrongSentenceBuilder';
 
 export function englishWrongFeedback(item: EnglishItem): EnglishWrongFeedbackKey {
   switch (item.kind) {
@@ -43,5 +45,9 @@ export function englishWrongFeedback(item: EnglishItem): EnglishWrongFeedbackKey
       return 'wrongTrueFalse';
     case 'number-pictures':
       return 'wrongPictureOrder';
+    case 'word-search':
+      return 'wrongWordSearch';
+    case 'sentence-builder':
+      return 'wrongSentenceBuilder';
   }
 }
