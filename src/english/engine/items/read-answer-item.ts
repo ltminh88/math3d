@@ -8,9 +8,9 @@
 //   its own, so the derivation IS the form — and it only uses words from the
 //   question and its own choices, so nothing is invented. Two grammar rules
 //   the derivation needs: a plural word takes Are, not Is ("Are the apples
-//   white?"), and sports and liked foods take no 'the' ("Do I like
-//   soccer?", "Do I like fish?", but "Do I like the ball?"). Every one of the 24 reading
-//   questions derives — the test pins each Yes/No pair by hand.
+//   white?"), and sports and liked foods take no 'the' ("Do I like soccer?",
+//   "Do I like bread?", but "Do I like the ball?"). Every one of the 24
+//   reading questions derives — the test pins each Yes/No pair by hand.
 // R271: a "No" is only asked when the text states the opposite — a color, a
 // place, a count, or an explicit "don't like". Anything else only asks about
 // what the text says ("Are the eggs good?" is never a No: the text never says
@@ -26,18 +26,8 @@ import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-typ
 const UNIT_NO = /U(\d+)/;
 
 /** Words that never take 'the' here: sports and games, and foods liked in general. */
-const NO_THE = new Set([
-  'soccer',
-  'basketball',
-  'games',
-  'fish',
-  'bread',
-  'eggs',
-  'apples',
-  'milk',
-  'juice',
-  'rice',
-]);
+const SPORTS = ['soccer', 'basketball', 'games'];
+const NO_THE = new Set([...SPORTS, 'fish', 'bread', 'eggs', 'apples', 'milk', 'juice', 'rice']);
 
 /** A plural word in this bank ends in 's' (hands, apples, eggs). */
 const isPlural = (word: string): boolean => word.endsWith('s');
@@ -68,10 +58,6 @@ export function yesNoQuestion(prompt: string, word: string): string {
   match = /^How many (.+) do I have\?$/.exec(prompt);
   if (match) {
     return `Do I have ${word} ${match[1]}?`;
-  }
-  match = /^What are (.+)\?$/.exec(prompt);
-  if (match) {
-    return `${isPlural(word) ? 'Are' : 'Is'} the ${word} ${match[1]}?`;
   }
   match = /^Where is the (.+)\?$/.exec(prompt);
   if (match) {
