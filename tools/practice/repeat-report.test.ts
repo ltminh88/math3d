@@ -359,6 +359,26 @@ describe('repeat meter guard', () => {
           `${skillId} t${tier}`,
         ).toBeGreaterThanOrEqual(want[tier - 1] as number);
   }, 60_000);
+  it('Toán P9: gấp/giảm, choose-sign and the missing-digit forms clear their bars', () => {
+    // Measured 2026-12-04 (2000 draws). New: times-more-vs-times 926 / 842 / 1104 (gấp and
+    // giảm; T2+ half contrast items, whose (a, n) pairs are curriculum-bound: four distinct
+    // results ≤ 100), expr-choose-sign 166 / 1031 / 1756 (T1: b 2–5, a ≤ 20). Forms added,
+    // before -> after: mul-3d-1d 178 / 447 / 528 -> 178 / 1001 / 1083, div-3d-1d
+    // 425 / 593 / 224 -> 423 / 1144 / 749. The bars sit above the old pools where they grew.
+    // div-reduce-times stays the B37-only skill it was before Phase 9 (48 / 1336 / 801).
+    const bars: Record<string, readonly [number, number, number]> = {
+      'times-more-vs-times': [900, 800, 1050],
+      'expr-choose-sign': [150, 950, 1650],
+      'mul-3d-1d': [170, 900, 1000],
+      'div-3d-1d': [400, 1050, 680],
+    };
+    for (const [skillId, want] of Object.entries(bars))
+      for (const tier of [1, 2, 3] as const)
+        expect(
+          countSkill(skillId, tier, POOL_OPTS).distinct,
+          `${skillId} t${tier}`,
+        ).toBeGreaterThanOrEqual(want[tier - 1] as number);
+  }, 60_000);
   it('phase 05: the four new length forms widen their pools', () => {
     // Phase 5 adds one form per skill (unit-expr, choose-drawing,
     // mixed-units, from-perimeter). Each bar sits between the pre-Phase-5
@@ -434,7 +454,9 @@ describe('repeat meter guard', () => {
     // the pool B44 draws through B35's mixOf(30). Toán P6: B69 drops out
     // (0.000) — the end-after / start-before forms and time-unit-convert widen
     // the time pools it draws through mixOf(66).
-    expect(over2.filter((n) => pct(n, false) > 0.02)).toHaveLength(17);
+    // Toán P9: B78 drops out (0.000) — expr-choose-sign joins it and the
+    // missing-digit forms widen the mul/div pools it draws through its mixOf.
+    expect(over2.filter((n) => pct(n, false) > 0.02)).toHaveLength(16);
     // With forms + box advance, only the three non-table lessons stay above 2%.
     expect(over2.filter((n) => pct(n, true) > 0.02)).toHaveLength(3);
     expect(pct(8, true)).toBe(0);
@@ -531,6 +553,19 @@ const MIN_TRUE_FALSE_DISTINCT = 650;
  */
 const MIN_NUMBER_PICTURES_SHORT_DISTINCT = 10;
 const MIN_NUMBER_PICTURES_DISTINCT = 195;
+/**
+ * Spelling, sentence match and picture fill, measured 2026-12-04 the same way (signature: the word
+ * and its extra letter; the sentences in board order; the sentence and its options). Spelling:
+ * stage 2 233, stage 9 502, stage 11 92 (CVC words only, 7 of them taught by then). Sentence
+ * match, always 3 pairs, re-measured the same day: stage 2 96 (every board its 6 sentences allow,
+ * pen and crayon never together), stage 21 1997. Picture fill on the U2 toys bank, tier 2: 360.
+ */
+const MIN_SPELL_FIRST_DISTINCT = 210;
+const MIN_SPELL_DISTINCT = 450;
+const MIN_SPELL_CVC_DISTINCT = 85;
+const MIN_SENTENCE_MATCH_FIRST_DISTINCT = 86;
+const MIN_SENTENCE_MATCH_DISTINCT = 1700;
+const MIN_PICTURE_FILL_DISTINCT = 320;
 
 describe('LOOK workbook repeat rows', () => {
   it('true-false clears its distinct-items bar', () => {
@@ -556,6 +591,49 @@ describe('LOOK workbook repeat rows', () => {
       }, POOL_OPTS);
       expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(bar);
     }
+  });
+
+  it('spelling clears its distinct-words bar, before lesson 7 and on CVC words after it', () => {
+    for (const [stage, bar] of [
+      [2, MIN_SPELL_FIRST_DISTINCT],
+      [9, MIN_SPELL_DISTINCT],
+      [11, MIN_SPELL_CVC_DISTINCT],
+    ] as const) {
+      const unit = lookWbUnitForStage(stage);
+      const count = countSignatures((rng) => {
+        const item = generateItem('en-lwb-spell', 'order-words', 1, unit, rng);
+        if (item.kind !== 'order-words') throw new Error(`unexpected kind ${item.kind}`);
+        return `${item.words.join('')}+${item.extraTiles?.join('') ?? ''}`;
+      }, POOL_OPTS);
+      expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(bar);
+    }
+  });
+
+  it('sentence match clears its distinct-boards bar, at its first stage and its last', () => {
+    for (const [stage, bar] of [
+      [2, MIN_SENTENCE_MATCH_FIRST_DISTINCT],
+      [21, MIN_SENTENCE_MATCH_DISTINCT],
+    ] as const) {
+      const unit = lookWbUnitForStage(stage);
+      const count = countSignatures((rng) => {
+        const item = generateItem('en-lwb-sentence-match', 'match-pairs', 1, unit, rng);
+        if (item.kind !== 'match-pairs') throw new Error(`unexpected kind ${item.kind}`);
+        return item.pairs.map((p) => p.word).join('|');
+      }, POOL_OPTS);
+      expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(bar);
+    }
+  });
+
+  it('picture fill clears its distinct-items bar on a toy-unit pattern skill', () => {
+    const unit = lookWbUnitForStage(3);
+    const count = countSignatures((rng) => {
+      const item = generateItem('en-look-u2-pattern', 'fill-pattern', 2, unit, rng, {
+        pictureFill: true,
+      });
+      if (item.kind !== 'fill-pattern') throw new Error(`unexpected kind ${item.kind}`);
+      return `${item.sentence.join(' ')}|${item.options.join(',')}`;
+    }, POOL_OPTS);
+    expect(count.distinct).toBeGreaterThanOrEqual(MIN_PICTURE_FILL_DISTINCT);
   });
 });
 

@@ -22,6 +22,7 @@ import {
   verdictTruth,
 } from './arithmetic-test-oracles';
 import { sweepArithmeticItem } from './arithmetic-test-sweep';
+import { PHASE9_FORM_ORACLES } from './mul-div-phase9-form-oracles';
 
 const MUL_DIV_SKILLS = [
   'mul-2d-1d',
@@ -170,6 +171,7 @@ const ORACLE: Record<string, (i: PracticeItem) => void> = {
   },
   errorMul: (i) => checkError(i, '×'),
   errorDiv: (i) => checkError(i, ':'),
+  ...PHASE9_FORM_ORACLES,
 };
 
 /** The largest number a phase-10 item may show (2-digit skills ≤ 99, 3-digit ≤ 999). */

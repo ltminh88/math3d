@@ -91,12 +91,13 @@ export function mountLetterChoice(
       showWord?.();
     },
     helpOnce() {
-      if (done) return;
+      if (done) return false;
       const wrong = buttons.filter((b, i) => i !== answerIndex && !b.disabled);
-      if (wrong.length === 0) return;
+      if (wrong.length === 0) return false;
       const pick = wrong[Math.floor(Math.random() * wrong.length)] as HTMLButtonElement;
       pick.disabled = true;
       pick.classList.add('eliminated');
+      return true;
     },
     showGloss() {
       renderGloss(gloss, options, doc);

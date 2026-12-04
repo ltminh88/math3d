@@ -4,6 +4,7 @@
 import type { MatchPairsItem } from '../../english/english-types';
 import { shuffle } from '../../learning/seeded-rng';
 import { createUiButton } from '../kit/ui-button';
+import { isSentenceMatch } from './english-kind-traits';
 import { tei } from './english-strings';
 import {
   type EnglishWidget,
@@ -21,9 +22,11 @@ export function mountTapPairMatcher(
   options: EnglishWidgetOptions,
 ): EnglishWidget {
   const doc = options.doc ?? document;
-  const { root, body, gloss } = widgetRoot(item, tei('cuePairs'), doc, options);
+  const sentences = isSentenceMatch(item);
+  const cue = sentences ? tei('cueSentencePairs') : tei('cuePairs');
+  const { root, body, gloss } = widgetRoot(item, cue, doc, options);
   const columns = doc.createElement('div');
-  columns.className = 'english-pair-columns';
+  columns.className = `english-pair-columns${sentences ? ' english-pair-columns--sentences' : ''}`;
   const wordsCol = doc.createElement('div');
   wordsCol.className = 'english-pair-column';
   wordsCol.setAttribute('role', 'group');
@@ -175,15 +178,15 @@ export function mountTapPairMatcher(
       for (const pair of item.pairs) lockPair(pair.word);
     },
     helpOnce() {
-      if (done) return;
+      const open = done ? undefined : item.pairs.find((p) => !wordButtons.get(p.word)?.disabled);
+      if (!open) return false;
       clearSelection();
-      const open = item.pairs.find((p) => !wordButtons.get(p.word)?.disabled);
-      if (!open) return;
       lockPair(open.word);
       if (matched === item.pairs.length) {
         done = true;
         hooks.onSolved();
       }
+      return true;
     },
     showGloss() {
       renderGloss(gloss, options, doc);

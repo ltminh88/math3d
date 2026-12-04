@@ -52,6 +52,9 @@ export function checkAnswer(item: EnglishItem, attempt: EnglishAttempt): Checked
     }
     case 'order-words': {
       if (attempt.kind !== 'order-words') throw new Error('checkAnswer: kind mismatch');
+      if (item.skillId === 'en-lwb-spell' && attempt.words.join('') === item.words.join('')) {
+        return { correct: true, wrongPickIndex: null };
+      }
       let firstWrong: number | null = null;
       for (let i = 0; i < item.words.length; i++) {
         if (attempt.words[i] !== item.words[i]) {

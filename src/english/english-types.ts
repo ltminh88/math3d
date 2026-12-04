@@ -77,7 +77,9 @@ export type EnglishSkillId =
   | 'en-look-listen-sentence'
   | 'en-look-read-answer'
   | 'en-lwb-true-false'
-  | 'en-lwb-picture-order';
+  | 'en-lwb-picture-order'
+  | 'en-lwb-spell'
+  | 'en-lwb-sentence-match';
 
 /** The English books: CEC (the island), Look 1 (two-modes) and the LOOK workbook. */
 export type EnglishBookId = 'cec' | 'look' | 'look-wb';
@@ -137,6 +139,10 @@ export interface OrderWordsItem {
   readonly source: EnglishItemSource;
   readonly words: readonly string[];
   readonly question?: string;
+  /** Spelling (`en-lwb-spell`): the word's picture; `words` are then its lower-case letters. */
+  readonly picture?: string;
+  /** Spelling: extra letter tiles that belong in no slot. */
+  readonly extraTiles?: readonly string[];
 }
 
 /**
@@ -152,6 +158,8 @@ export interface FillPatternItem {
   readonly blankIndex: number;
   readonly options: readonly string[];
   readonly question?: string;
+  /** Picture fill: the prompt picture that shows the answer; absent on a plain fill. */
+  readonly picture?: string;
 }
 
 /** Pick the letter for the cue (`prompt` is the English word or sound label). */
@@ -294,6 +302,8 @@ export interface EnglishUnit {
 export interface EnglishScriptSlot {
   readonly skillId: EnglishSkillId;
   readonly kind: EnglishItemKind;
+  /** A fill-pattern round shows the answer's picture above the sentence (picture fill). */
+  readonly pictureFill?: true;
 }
 
 /**

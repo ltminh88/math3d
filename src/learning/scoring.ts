@@ -67,6 +67,8 @@ export interface TraceTierInput {
   isTrace: boolean;
   /** A kind where one miss narrows the answer to a guess (true-false, number-pictures): any miss pays nothing. */
   anyMissPaysNothing?: boolean;
+  /** Tiles the game placed for the child; each counts as a miss (spelling). */
+  placedTiles?: number;
   /** A hint was used (on trace, a hint always plays a demo). */
   usedHint: boolean;
   /** The budget's firstTry: no miss and no demo assist. */
@@ -84,7 +86,7 @@ export interface TraceTierInput {
  * An any-miss-pays-nothing item tops any miss up to 2 the same way.
  */
 export function traceTier(input: TraceTierInput): { missCount: number; firstTry: boolean } {
-  let missCount = input.budgetMisses + input.traceMisses;
+  let missCount = input.budgetMisses + input.traceMisses + (input.placedTiles ?? 0);
   if (input.isTrace && input.usedHint && missCount < 2) missCount = 2;
   if (input.anyMissPaysNothing && missCount === 1) missCount = 2;
   return { missCount, firstTry: input.firstTry && missCount === 0 };

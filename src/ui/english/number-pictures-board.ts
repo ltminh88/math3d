@@ -149,7 +149,7 @@ export function mountNumberPicturesBoard(
       wrongAt.clear();
       render();
     },
-    helpOnce() {},
+    helpOnce: () => false,
     showGloss() {
       renderGloss(gloss, options, doc);
     },

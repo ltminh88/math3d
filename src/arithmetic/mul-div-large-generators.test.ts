@@ -20,6 +20,7 @@ import {
   stepValues,
 } from './arithmetic-test-oracles';
 import { sweepArithmeticItem } from './arithmetic-test-sweep';
+import { PHASE9_FORM_ORACLES } from './mul-div-phase9-form-oracles';
 
 const LARGE_SKILLS = [
   'mul-4d-1d',
@@ -110,6 +111,7 @@ const ORACLE: Record<string, (i: PracticeItem) => void> = {
   wpMulThenSubSchool: checkMulThenSub,
   wpMoneyChange: checkMoneyChange,
   wpCompareLarge: checkCompare,
+  ...PHASE9_FORM_ORACLES,
 };
 
 /** The largest number a phase-11 item may show at a tier. */

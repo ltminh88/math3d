@@ -1,0 +1,89 @@
+import { describe, expect, it, vi } from 'vitest';
+import type { EnglishItem } from '../../english/english-types';
+import { runHintStep } from './english-run-hint';
+
+const spell: EnglishItem = {
+  kind: 'order-words',
+  skillId: 'en-lwb-spell',
+  source: 'own',
+  words: ['c', 'a', 't'],
+  picture: '🐱',
+};
+const sentence: EnglishItem = {
+  kind: 'order-words',
+  skillId: 'en-look-u2-pattern',
+  source: 'own',
+  words: ['This', 'is', 'my', 'ball'],
+};
+const board: EnglishItem = {
+  kind: 'match-pairs',
+  skillId: 'en-lwb-sentence-match',
+  source: 'own',
+  pairs: [
+    { word: 'I kick the ball.', picture: '⚽' },
+    { word: 'I play the drum.', picture: '🥁' },
+    { word: 'My kite is in the sky.', picture: '🪁' },
+  ],
+};
+const fill: EnglishItem = {
+  kind: 'fill-pattern',
+  skillId: 'en-look-u2-pattern',
+  source: 'own',
+  sentence: ['This', 'is', 'my', 'ball'],
+  blankIndex: 3,
+  options: ['ball', 'kite', 'robot'],
+  picture: '⚽',
+};
+
+const widget = (did: boolean) => ({ helpOnce: vi.fn(() => did) });
+
+describe('runHintStep', () => {
+  it('spelling: each rung places a letter and says so', () => {
+    const w = widget(true);
+    expect(runHintStep(spell, 1, w)).toEqual({ placed: true, message: 'hintLetterPlaced' });
+    expect(runHintStep(spell, 2, w)).toEqual({ placed: true, message: 'hintLetterPlacedAgain' });
+    expect(w.helpOnce).toHaveBeenCalledTimes(2);
+  });
+
+  it('spelling: a hint that places nothing is not counted and says everything is in place', () => {
+    for (const rung of [1, 2]) {
+      expect(runHintStep(spell, rung, widget(false))).toEqual({
+        placed: false,
+        message: 'hintTilesInPlace',
+      });
+    }
+  });
+
+  it('a word-order sentence says a word was placed', () => {
+    expect(runHintStep(sentence, 1, widget(true))).toEqual({
+      placed: true,
+      message: 'hintWordPlaced',
+    });
+    expect(runHintStep(sentence, 2, widget(true))).toEqual({
+      placed: true,
+      message: 'hintWordPlacedAgain',
+    });
+  });
+
+  it('sentence match: each rung locks one pair and says so', () => {
+    const w = widget(true);
+    expect(runHintStep(board, 1, w)).toEqual({ placed: true, message: 'hintPairMatched' });
+    expect(runHintStep(board, 2, w)).toEqual({ placed: true, message: 'hintPairMatchedAgain' });
+    expect(w.helpOnce).toHaveBeenCalledTimes(2);
+  });
+
+  it('a word match: rung 1 only encourages, rung 2 locks its first pair', () => {
+    const words: EnglishItem = { ...board, skillId: 'en-look-u2-words' };
+    const w = widget(true);
+    expect(runHintStep(words, 1, w)).toEqual({ placed: false, message: 'hintEncourage' });
+    expect(runHintStep(words, 2, w)).toEqual({ placed: true, message: 'hintPairMatched' });
+  });
+
+  it('a fill: rung 1 only encourages, rung 2 removes one wrong option', () => {
+    const w = widget(true);
+    expect(runHintStep(fill, 1, w)).toEqual({ placed: false, message: 'hintEncourage' });
+    expect(w.helpOnce).not.toHaveBeenCalled();
+    expect(runHintStep(fill, 2, w)).toEqual({ placed: true, message: 'hintNarrowed' });
+    expect(w.helpOnce).toHaveBeenCalledTimes(1);
+  });
+});

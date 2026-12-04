@@ -11,6 +11,7 @@ export type EnglishWrongFeedbackKey =
   | 'wrongFill'
   | 'wrongPairs'
   | 'wrongOrder'
+  | 'wrongSpell'
   | 'wrongTrace'
   | 'wrongListenSentence'
   | 'wrongRead'
@@ -29,7 +30,7 @@ export function englishWrongFeedback(item: EnglishItem): EnglishWrongFeedbackKey
     case 'match-pairs':
       return 'wrongPairs';
     case 'order-words':
-      return 'wrongOrder';
+      return item.skillId === 'en-lwb-spell' ? 'wrongSpell' : 'wrongOrder';
     case 'trace-letter':
       return 'wrongTrace';
     case 'listen-choose-sentence':

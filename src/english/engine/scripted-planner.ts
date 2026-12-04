@@ -11,7 +11,12 @@ export function createScriptedPlanner(script: readonly EnglishScriptSlot[]): Ite
     next() {
       const slot = script[round % script.length] as EnglishScriptSlot;
       round += 1;
-      return { skillId: slot.skillId, kind: slot.kind, source: 'own' };
+      return {
+        skillId: slot.skillId,
+        kind: slot.kind,
+        source: 'own',
+        ...(slot.pictureFill ? { pictureFill: true } : {}),
+      };
     },
   };
 }

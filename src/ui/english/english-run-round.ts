@@ -8,62 +8,21 @@ import type { EnglishAttempt } from '../../english/engine/answer-check';
 import { checkAnswer } from '../../english/engine/answer-check';
 import { englishWrongFeedback } from '../../english/engine/english-wrong-feedback';
 import { generateItem } from '../../english/engine/item-generators';
-import type { ItemPlanner, PlannedRound } from '../../english/engine/item-planner';
-import type {
-  EnglishBookId,
-  EnglishItem,
-  EnglishSkillId,
-  EnglishUnit,
-} from '../../english/english-types';
+import type { EnglishItem } from '../../english/english-types';
 import { skillKey } from '../../learning/fact-key';
-import { type RewardPolicy, rewardPolicyFor } from '../../learning/reward-policy';
+import { rewardPolicyFor } from '../../learning/reward-policy';
 import { traceTier } from '../../learning/scoring';
 import type { QuestionOutcome } from '../../learning/session-recorder';
 import { skillTierOf } from '../../learning/skill-tiers';
-import type { LevelLearning } from '../../levels/shared/level-types';
 import { StepMissBudget } from '../../levels/shared/step-miss-budget';
 import { appSettings } from '../../store/app-settings';
 import { activeLearner } from '../active-learner';
-import { kindTraits } from './english-kind-traits';
-import type { EnglishRunLive } from './english-run';
-import type { EnglishRunSpeech } from './english-run-speech';
-import type { EnglishRunShell } from './english-run-widgets';
-import type { EnglishSpeaker } from './english-speaker';
+import { autoHelpAfterMisses, kindTraits, placedTilesForTier } from './english-kind-traits';
+import { runHintStep } from './english-run-hint';
+import type { EnglishRoundContext, EnglishRoundResult } from './english-run-round-types';
 import { tei } from './english-strings';
 import type { EnglishWidget, EnglishWidgetHooks } from './english-widget-layout';
 import { mountWidget } from './english-widget-mount';
-
-export interface EnglishRoundContext {
-  /** 0-based round index. */
-  readonly round: number;
-  readonly total: number;
-  readonly planner: ItemPlanner;
-  readonly last: PlannedRound | null;
-  readonly unit: EnglishUnit;
-  readonly bookId: EnglishBookId;
-  /**
-   * The unit that owns an earlier skill, for review rounds (1A): the round
-   * drills the skill from its own unit's words, not the current unit's.
-   */
-  readonly reviewUnitFor?: (skillId: EnglishSkillId) => EnglishUnit;
-  readonly learning: LevelLearning;
-  readonly packItems: EnglishItem[];
-  readonly usedPack: Set<number>;
-  readonly shell: EnglishRunShell;
-  readonly speaker: EnglishSpeaker;
-  readonly speech: EnglishRunSpeech;
-  readonly aborted: () => boolean;
-  readonly setLive: (next: EnglishRunLive) => void;
-}
-
-export type EnglishRoundResult =
-  | { readonly aborted: true; readonly last: PlannedRound }
-  | {
-      readonly aborted: false;
-      readonly last: PlannedRound;
-      readonly correct: boolean;
-      readonly rewardPolicy: RewardPolicy;
-    };
 
 export async function playEnglishRound(ctx: EnglishRoundContext): Promise<EnglishRoundResult> {
   const { shell, learning } = ctx;
@@ -74,16 +33,21 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   // generating from it would throw on an empty pool.
   const unit =
     planned.source === 'review' ? (ctx.reviewUnitFor?.(planned.skillId) ?? ctx.unit) : ctx.unit;
-  // A stored pack item joins when its skill + kind match the planned round.
+  // A stored pack item joins when its skill + kind (and picture fill or not) match the round.
+  const pictureFill = planned.pictureFill === true;
   const packIndex = ctx.packItems.findIndex(
-    (p, i) => !ctx.usedPack.has(i) && p.skillId === planned.skillId && p.kind === planned.kind,
+    (p, i) =>
+      !ctx.usedPack.has(i) &&
+      p.skillId === planned.skillId &&
+      p.kind === planned.kind &&
+      (p.kind === 'fill-pattern' && p.picture !== undefined) === pictureFill,
   );
   let item: EnglishItem;
   if (packIndex >= 0) {
     ctx.usedPack.add(packIndex);
     item = ctx.packItems[packIndex] as EnglishItem;
   } else {
-    item = generateItem(planned.skillId, planned.kind, tier, unit, learning.rng);
+    item = generateItem(planned.skillId, planned.kind, tier, unit, learning.rng, { pictureFill });
   }
   const budget = new StepMissBudget();
   const startedAt = performance.now();
@@ -92,21 +56,25 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
    * at finish), so the round counts them here for the tier — apart from
    * `wrongAnswers`, which only ever holds real picks. */
   let traceMisses = 0;
+  let placedTiles = 0;
   shell.roundEl.textContent = tei('roundOf', { n: ctx.round + 1, total: ctx.total });
-  ctx.setLive({
-    round: ctx.round + 1,
-    total: ctx.total,
-    done: false,
-    skillId: planned.skillId,
-    item,
-    hintRung: 0,
-  });
+  const showRung = (hintRung: number) =>
+    ctx.setLive({
+      round: ctx.round + 1,
+      total: ctx.total,
+      done: false,
+      skillId: planned.skillId,
+      item,
+      hintRung,
+    });
+  showRung(0);
   shell.feedback.textContent = '';
   shell.nextButton.hidden = true;
   // R143: the hint is usable before the first miss — a button disabled
   // until the first mistake is why "Gợi ý" looked dead when tapped.
   shell.hintButton.disabled = false;
   const { anyMissPaysNothing, revealAfterMisses } = kindTraits(item.kind);
+  const autoHelpAt = autoHelpAfterMisses(item);
   shell.hintButton.hidden = anyMissPaysNothing;
 
   let widget: EnglishWidget | null = null;
@@ -126,8 +94,15 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
         shell.nextButton.hidden = false;
         return { correct: false, reveal: true };
       }
-      shell.say(tei(englishWrongFeedback(item)));
       shell.hintButton.disabled = false;
+      if (budget.hint.wrongAttempts === autoHelpAt) {
+        budget.noteAssisted();
+        placedTiles += 1;
+        showRung(Math.max(budget.hint.rung, 1));
+        shell.say(tei('spellLetterPlaced'));
+        return { correct: false, reveal: false, help: true };
+      }
+      shell.say(tei(englishWrongFeedback(item)));
       return { correct: false, reveal: false };
     },
     onSolved: () => {
@@ -141,14 +116,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     // live rung shows a hint was used so e2e can observe it.
     onHintUsed: () => {
       budget.noteAssisted();
-      ctx.setLive({
-        round: ctx.round + 1,
-        total: ctx.total,
-        done: false,
-        skillId: planned.skillId,
-        item,
-        hintRung: Math.max(budget.hint.rung, 1),
-      });
+      showRung(Math.max(budget.hint.rung, 1));
     },
   };
   // Tier 3 listen-only (3B): hide the word once audio exists for it.
@@ -163,24 +131,10 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   shell.hintButton.onclick = () => {
     if (!widget || anyMissPaysNothing || shell.nextButton.hidden === false) return;
     const rung = budget.takeHint(2);
-    ctx.setLive({
-      round: ctx.round + 1,
-      total: ctx.total,
-      done: false,
-      skillId: planned.skillId,
-      item,
-      hintRung: rung,
-    });
-    if (rung === 1) {
-      // R143: on a word-order item the first hint must do something visible,
-      // not just a line of encouragement — it places the first word. The
-      // traits table drives which kinds help here (only order-words today).
-      if (kindTraits(item.kind).helpOnceOnRung1) widget.helpOnce();
-      shell.say(tei('hintEncourage'));
-    } else if (rung === 2) {
-      widget.helpOnce();
-      shell.say(tei('hintNarrowed'));
-    }
+    showRung(rung);
+    const step = runHintStep(item, rung, widget);
+    if (step.placed) placedTiles += 1;
+    shell.say(tei(step.message));
     shell.hintButton.disabled = budget.hint.rung >= 2;
   };
 
@@ -202,6 +156,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     traceMisses,
     isTrace: item.kind === 'trace-letter',
     anyMissPaysNothing,
+    placedTiles: placedTilesForTier(item, placedTiles),
     usedHint: result.usedHint,
     firstTry: result.firstTry,
   });

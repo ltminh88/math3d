@@ -45,6 +45,8 @@ export const LOOK_SKILL_IDS: readonly EnglishSkillId[] = Object.freeze([
 export const LOOK_WB_OWN_SKILL_IDS: readonly EnglishSkillId[] = Object.freeze([
   'en-lwb-true-false',
   'en-lwb-picture-order',
+  'en-lwb-spell',
+  'en-lwb-sentence-match',
 ]);
 
 /** The workbook practises the LOOK skills plus its own. */

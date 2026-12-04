@@ -10,7 +10,7 @@ import { numberOptions } from '../../reasoning/reasoning-distractors';
 import { reasoningItemForSkill } from '../../reasoning/reasoning-item-for-skill';
 import type { ReasoningItem, ReasoningStep } from '../../reasoning/reasoning-types';
 import type { LevelDefinition, LevelLearning } from '../shared/level-types';
-import { withFirstOpStep } from './garden-expression-steps';
+import { BAG_VALUE_ITEMS, withFirstOpStep } from './garden-expression-steps';
 
 export type GardenKind = 'pattern' | 'balance' | 'bag' | 'addsub';
 
@@ -61,7 +61,8 @@ function withSeedPackets(item: ReasoningItem, rng: Rng): ReasoningItem {
 
 /** A reasoning item shaped for the garden's round kinds. */
 export function buildGardenItem(skillId: string, rng: Rng, tier: SkillTier): ReasoningItem {
-  const item = reasoningItemForSkill(skillId, rng, tier);
+  const valueItem = BAG_VALUE_ITEMS[skillId];
+  const item = valueItem ? valueItem(rng, tier) : reasoningItemForSkill(skillId, rng, tier);
   const kind = gardenKindOf(skillId);
   if (kind === 'pattern' && tier === 1) return withSeedPackets(item, rng);
   if (kind === 'bag') return withFirstOpStep(item, rng);

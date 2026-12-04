@@ -1,0 +1,60 @@
+/* LOOK workbook variants of the shared widgets: spelling with letter tiles, sentences matched to
+   pictures, and the picture fill's word choices under the answer's picture. Every target stays at least 44 px
+   tall (the check button and the cards 64 px) and the layout fits a 360 px wide phone. The
+   selectors outrank the shared widget rules, whatever order the two sheets load in. */
+
+.english-spell__picture,
+.english-fill__picture {
+  margin: 0;
+  text-align: center;
+  line-height: 1;
+}
+
+.english-spell .english-slots {
+  justify-content: center;
+}
+
+.english-spell .english-slots .english-slot,
+.english-panel--asking .english-spell .english-slots .english-slot {
+  flex: 0 0 52px;
+  min-width: 52px;
+  min-height: 52px;
+}
+
+.english-spell .english-bank .english-tile,
+.english-panel--asking .english-spell .english-bank .english-tile {
+  min-width: 52px;
+  min-height: 52px;
+  font-size: 26px;
+}
+
+.english-run .english-spell .english-check {
+  min-width: 160px;
+  min-height: 64px;
+}
+
+.english-pair-columns.english-pair-columns--sentences {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.english-pair-columns--sentences .english-pair-column .kit-button,
+.english-panel--asking .english-pair-columns--sentences .english-pair-column .kit-button {
+  min-height: 64px;
+}
+
+.english-pair-columns--sentences .english-pair-column .english-pair-word,
+.english-panel--asking .english-pair-columns--sentences .english-pair-column .english-pair-word {
+  height: auto;
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 17px;
+  line-height: 1.25;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.english-choice-grid .kit-button.english-fill-option,
+.english-panel--asking .english-choice-grid .kit-button.english-fill-option {
+  min-height: 64px;
+}
