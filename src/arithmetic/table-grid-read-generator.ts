@@ -1,8 +1,10 @@
 // grid-read (Math plan Phase 8, B12, T3): a 4×4 slice of the times table — row
 // numbers down the side, column numbers on top — with one inner cell hidden. The
 // child finds the hidden product. The answer never shows in another cell of the
-// slice, and every wrong option is the neighbour cell a child lands on when they
-// slip one row or one column.
+// slice. The wrong options mix neighbour cells (one row or one column off, tagged)
+// with plausible values that are not printed in the slice (the next row or column
+// just outside it, or row + column), so "pick the number missing from the grid"
+// never singles out the answer.
 
 import { tableScene } from '../data/data-distractors';
 import { type Rng, randInt, shuffle } from '../learning/seeded-rng';
@@ -41,17 +43,42 @@ function drawSlice(rng: Rng): GridSlice {
   return { rows: run4(6), cols: run4(3), row: 1, col: 2 };
 }
 
+/** Values a child might reach that are not printed in the slice: the product one
+ *  row above or below the slice (same column), one column left or right of it
+ *  (same row), or the row number plus the column number. */
+function offSliceValues(g: GridSlice): number[] {
+  const r = g.rows[g.row] as number;
+  const c = g.cols[g.col] as number;
+  const shown = new Set(g.rows.flatMap((rv) => g.cols.map((cv) => rv * cv)));
+  const outer = (list: readonly number[]) => [(list[0] as number) - 1, (list[3] as number) + 1];
+  const raw = [
+    ...outer(g.rows)
+      .filter((n) => n >= 1 && n <= 10)
+      .map((n) => n * c),
+    ...outer(g.cols)
+      .filter((n) => n >= 1 && n <= 10)
+      .map((n) => r * n),
+    r + c,
+  ];
+  return raw.filter((v, i) => v > 0 && !shown.has(v) && raw.indexOf(v) === i);
+}
+
 export function gridRead(rng: Rng, tier: SkillTier): PracticeItem {
   const g = drawSlice(rng);
   const r = g.rows[g.row] as number;
   const c = g.cols[g.col] as number;
-  const neighbour = (value: number, misconception: Misconception) => ({ value, misconception });
-  const candidates = shuffle(rng, [
-    neighbour((r - 1) * c, 'grid-wrong-row'),
-    neighbour((r + 1) * c, 'grid-wrong-row'),
-    neighbour(r * (c - 1), 'grid-wrong-column'),
-    neighbour(r * (c + 1), 'grid-wrong-column'),
-  ]);
+  const neighbours = shuffle(rng, [
+    { value: (r - 1) * c, misconception: 'grid-wrong-row' as Misconception },
+    { value: (r + 1) * c, misconception: 'grid-wrong-row' as Misconception },
+    { value: r * (c - 1), misconception: 'grid-wrong-column' as Misconception },
+    { value: r * (c + 1), misconception: 'grid-wrong-column' as Misconception },
+  ]).filter((n, i, all) => all.findIndex((m) => m.value === n.value) === i);
+  const off = shuffle(rng, offSliceValues(g)).map((value) => ({
+    value,
+    misconception: 'near-miss' as Misconception,
+  }));
+  const offCount = rng() < 0.5 ? 1 : 2;
+  const candidates = [...off.slice(0, offCount), ...neighbours, ...off.slice(offCount)];
   const options = optionsFrom(rng, r * c, candidates, (v: number) => ref('num', { n: v }), 4);
   const cells = g.rows.map((rv, i) =>
     g.cols.map((cv, j) => (i === g.row && j === g.col ? null : rv * cv)),

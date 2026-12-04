@@ -17,6 +17,10 @@ class FakeSvgElement {
     this.attrs.set(name, value);
   }
 
+  attr(name: string): string | undefined {
+    return this.attrs.get(name);
+  }
+
   append(...nodes: FakeSvgElement[]): void {
     this.children.push(...nodes);
   }
@@ -64,5 +68,34 @@ describe('data-table scene', () => {
     for (const n of ['3', '4', '5', '6', '7', '8', '9']) expect(texts).toContain(n);
     expect(texts.filter((t) => t === '?')).toHaveLength(1);
     expect(texts.join(' ')).not.toContain('data.');
+  });
+
+  it('a times-table slice puts × in the corner and reads as "Bảng nhân"', () => {
+    vi.stubGlobal('document', {
+      createElementNS: (_ns: string, tag: string) => new FakeSvgElement(tag),
+    });
+    const svg = sceneRenderer.render(GRID as never) as unknown as FakeSvgElement;
+    expect(svg.texts().filter((t) => t === '×')).toHaveLength(1);
+    expect(svg.attr('aria-label')).toBe('Bảng nhân');
+  });
+
+  it('a data table with label rows keeps its blank corner and label', () => {
+    vi.stubGlobal('document', {
+      createElementNS: (_ns: string, tag: string) => new FakeSvgElement(tag),
+    });
+    const scene: DataTableScene = {
+      kind: 'data-table',
+      headers: ['i:ball', 'i:dog'],
+      rows: [
+        [3, 4],
+        [5, null],
+      ],
+      rowLabels: ['l:week_last', 'l:week_this'],
+      hiddenCell: { row: 1, col: 1 },
+      minUnitPx: 40,
+    };
+    const svg = sceneRenderer.render(scene as never) as unknown as FakeSvgElement;
+    expect(svg.texts()).not.toContain('×');
+    expect(svg.attr('aria-label')).toBe('Bảng số liệu');
   });
 });

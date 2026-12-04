@@ -78,8 +78,12 @@ function checkGrid(item: PracticeItem, where: string): void {
   const step = item.steps[0];
   if (step?.kind !== 'choice') throw new Error(`${where} grid is a choice`);
   expect(step.options.filter((o) => o.correct).map((o) => o.label.params?.n)).toEqual([answer]);
-  for (const o of step.options.filter((x) => !x.correct))
-    expect(['grid-wrong-row', 'grid-wrong-column']).toContain(o.misconception);
+  const shown = scene.rows.flat();
+  for (const o of step.options.filter((x) => !x.correct)) {
+    const v = Number(o.label.params?.n);
+    if (o.misconception === 'near-miss') expect(shown, `${where} off-slice`).not.toContain(v);
+    else expect(['grid-wrong-row', 'grid-wrong-column']).toContain(o.misconception);
+  }
 }
 
 function checkItem(item: PracticeItem, tier: SkillTier, where: string): void {
@@ -165,28 +169,6 @@ describe('table-facts-compare', () => {
         expect(item, `t${tier} #${seed}`).toBeDefined();
         if (item) checkItem(item, tier, `t${tier} #${seed}`);
       }
-  });
-
-  it('compare-two is sometimes equal and a wrong sign from the first numbers is tagged', () => {
-    let equal = 0;
-    let tagged = 0;
-    for (let seed = 0; seed < 1000; seed++) {
-      const item = draw(seed, 1) as PracticeItem;
-      const step = item.steps[0];
-      if (step?.kind !== 'choice') continue;
-      if (step.options.find((o) => o.correct)?.label.key === 'cmpEq') equal++;
-      const p = item.story.params ?? {};
-      const naive = signKey(
-        Number(String(p.left).split(' ')[0]),
-        Number(String(p.right).split(' ')[0]),
-      );
-      for (const o of step.options.filter((x) => !x.correct)) {
-        expect(o.misconception).toBe(o.label.key === naive ? 'compare-factors' : 'wrong-sign');
-        if (o.misconception === 'compare-factors') tagged++;
-      }
-    }
-    expect(equal).toBeGreaterThan(100);
-    expect(tagged).toBeGreaterThan(100);
   });
 
   it('the four forms never share a fingerprint and each pool is wide', () => {

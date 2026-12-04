@@ -13,6 +13,7 @@ import {
   pickMulFact,
   pickTableFact,
   type TableFact,
+  tablesOfTier,
 } from './table-fact-pickers';
 
 const ID = 'table-facts-compare';
@@ -21,22 +22,30 @@ type SignKey = 'cmpLt' | 'cmpEq' | 'cmpGt';
 
 const signOf = (x: number, y: number): SignKey => (x < y ? 'cmpLt' : x === y ? 'cmpEq' : 'cmpGt');
 
-const equalPairs = (tier: SkillTier): [TableFact, TableFact][] => {
+type FactPair = [TableFact, TableFact];
+
+/** Equal-value pairs of the tier's multiplications, split into swapped twins
+ *  (2 × 5, 5 × 2) and different factors (2 × 6, 3 × 4). */
+const equalPairs = (tier: SkillTier): { twins: FactPair[]; others: FactPair[] } => {
   const facts = allMulFacts(tier);
-  return facts.flatMap((f) =>
-    facts
-      .filter((g) => g.value === f.value && g.expr !== f.expr)
-      .map((g): [TableFact, TableFact] => [f, g]),
+  const pairs = facts.flatMap((f) =>
+    facts.filter((g) => g.value === f.value && g.expr !== f.expr).map((g): FactPair => [f, g]),
   );
+  const isTwin = ([f, g]: FactPair) => f.first === g.value / g.first;
+  return { twins: pairs.filter(isTwin), others: pairs.filter((q) => !isTwin(q)) };
 };
 
-/** "3 × 4 ? 2 × 6": equal on purpose 1 in 4 draws; from T2 a side may be a division.
- *  The wrong sign a child gets by comparing only the first numbers is tagged. */
+/** "3 × 4 ? 2 × 6": equal on purpose 1 in 4 draws, two times in three with different
+ *  factors rather than a swapped pair; from T2 a side may be a division. The wrong
+ *  sign a child gets by comparing only the first numbers is tagged. */
 export function compareTwo(rng: Rng, tier: SkillTier): PracticeItem {
   const withDiv = tier >= 2;
   let left = pickTableFact(rng, tier, withDiv);
   let right = pickTableFact(rng, tier, withDiv);
-  if (rng() < 0.25) [left, right] = pick(rng, equalPairs(tier));
+  if (rng() < 0.25) {
+    const { twins, others } = equalPairs(tier);
+    [left, right] = pick(rng, others.length > 0 && rng() < 2 / 3 ? others : twins);
+  }
   for (let t = 0; t < 20 && right.expr === left.expr; t++)
     right = pickTableFact(rng, tier, withDiv);
   const correct = signOf(left.value, right.value);
@@ -67,27 +76,28 @@ const drawDistinct = (rng: Rng, tier: SkillTier): TableFact[] => {
 
 const SPACED: readonly TableFact[] = [mulFact(2, 3), mulFact(2, 6), mulFact(5, 4), mulFact(5, 8)];
 
-/** The roundest whole number strictly between lo and hi (tens, then fives, then ones). */
-function roundBetween(lo: number, hi: number): number {
-  for (const u of [10, 5, 1]) {
+/** A round threshold (a ten, else a five) strictly between the 2nd and 3rd smallest
+ *  of four results, or undefined when none fits. */
+function roundThreshold(fs: readonly TableFact[]): number | undefined {
+  if (fs.length !== 4) return undefined;
+  const v = fs.map((f) => f.value).sort((a, b) => a - b);
+  const lo = v[1] as number;
+  const hi = v[2] as number;
+  for (const u of [10, 5]) {
     const x = Math.floor((hi - 1) / u) * u;
     if (x > lo) return x;
   }
-  return hi - 1;
+  return undefined;
 }
 
 /** Four facts with different results; exactly two pass "greater than x" (or "less
- *  than x"), and x is never one of the results. */
+ *  than x"), x is a multiple of 5 and never one of the results. */
 export function filterThreshold(rng: Rng, tier: SkillTier): PracticeItem {
   let facts = drawDistinct(rng, tier);
-  const middleGap = (fs: TableFact[]) => {
-    const v = fs.map((f) => f.value).sort((a, b) => a - b);
-    return fs.length === 4 ? (v[2] as number) - (v[1] as number) : 0;
-  };
-  for (let t = 0; t < 20 && middleGap(facts) < 2; t++) facts = drawDistinct(rng, tier);
-  if (middleGap(facts) < 2) facts = [...SPACED];
-  const sorted = facts.map((f) => f.value).sort((a, b) => a - b);
-  const x = roundBetween(sorted[1] as number, sorted[2] as number);
+  for (let t = 0; t < 50 && roundThreshold(facts) === undefined; t++)
+    facts = drawDistinct(rng, tier);
+  if (roundThreshold(facts) === undefined) facts = [...SPACED];
+  const x = roundThreshold(facts) as number;
   const greater = rng() < 0.5;
   const options: ChoiceOption[] = facts.map((f) => {
     const correct = greater ? f.value > x : f.value < x;
@@ -121,16 +131,20 @@ const inTable = (n: number): boolean => n >= 2 && n <= 10;
 
 /** "Which multiplication has the product p?": the wrong pairs are one factor off
  *  (near-miss) or two numbers that ADD up to p (sum-not-product); no two options
- *  are the same pair in swapped order. */
+ *  are the same pair in swapped order. Every pair keeps one factor in the tier's
+ *  tables, so a child checking each option meets only facts they have learnt. */
 export function factorPair(rng: Rng, tier: SkillTier): PracticeItem {
   const f = pickMulFact(rng, tier);
   const a = f.first;
   const b = f.value / a;
   const p = f.value;
+  const tables = tablesOfTier(tier);
+  const taught = (q: Pair): boolean =>
+    inTable(q.a) && inTable(q.b) && (tables.includes(q.a) || tables.includes(q.b));
   const sums: Pair[] = [];
   for (let x = 2; x <= 10; x++) {
     const y = p - x;
-    if (y >= x && inTable(y) && x * y !== p) sums.push({ a: x, b: y });
+    if (y >= x && taught({ a: x, b: y }) && x * y !== p) sums.push({ a: x, b: y });
   }
   const offs: Pair[] = shuffle(rng, [
     { a: a - 1, b },
@@ -143,11 +157,11 @@ export function factorPair(rng: Rng, tier: SkillTier): PracticeItem {
     { a, b: b + 2 },
     { a: a - 2, b },
     { a, b: b - 2 },
+    { a, b: b + 3 },
+    { a, b: b - 3 },
   ];
   const wrong = (pairs: Pair[], misconception: Misconception) =>
-    pairs
-      .filter((q) => inTable(q.a) && inTable(q.b) && q.a * q.b !== p)
-      .map((value) => ({ value, misconception }));
+    pairs.filter((q) => taught(q) && q.a * q.b !== p).map((value) => ({ value, misconception }));
   const candidates = [
     ...(sums.length > 0 ? wrong([pick(rng, sums)], 'sum-not-product') : []),
     ...wrong(offs, 'near-miss'),

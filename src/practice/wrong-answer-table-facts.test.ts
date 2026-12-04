@@ -105,9 +105,10 @@ describe('table-fact explainers', () => {
     expect(hits).toBeGreaterThan(20);
   });
 
-  it('grid-read: a neighbour cell names the row or column to follow, never the wrong one', () => {
+  it('grid-read: a neighbour cell names the row or column to follow; an off-grid value gets the generic hint', () => {
     let rows = 0;
     let cols = 0;
+    let generic = 0;
     for (let seed = 0; seed < 600; seed++) {
       const item = draw('table-facts-compare', seed, 3);
       if (item.story.key !== 'gridReadStory') continue;
@@ -122,15 +123,20 @@ describe('table-fact explainers', () => {
           expect([(r - 1) * c, (r + 1) * c]).toContain(picked);
           expect(got).toEqual({ key: 'gridWrongRow', params: { r } });
           rows++;
-        } else {
-          expect(o.misconception).toBe('grid-wrong-column');
+        } else if (o.misconception === 'grid-wrong-column') {
           expect([r * (c - 1), r * (c + 1)]).toContain(picked);
           expect(got).toEqual({ key: 'gridWrongColumn', params: { c } });
           cols++;
+        } else {
+          expect(o.misconception).toBe('near-miss');
+          expect(scene.rows.flat()).not.toContain(picked);
+          expect(got).toBeNull();
+          generic++;
         }
       }
     }
     expect(rows).toBeGreaterThan(20);
     expect(cols).toBeGreaterThan(20);
+    expect(generic).toBeGreaterThan(20);
   });
 });

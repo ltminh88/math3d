@@ -1,6 +1,7 @@
 // Data table picture (phase 17): the grid itself — translated headers (i:/l: refs
 // resolved through renderDataPrompt, n: refs shown as the number), row labels, and
-// '?' in the hidden cell.
+// '?' in the hidden cell. A times-table slice (numbers on both edges) shows '×' in
+// its top-left corner and reads as "Bảng nhân".
 
 import type { DataTableScene } from '../../../data/data-scene-types';
 import { renderDataPrompt } from '../../../data/data-strings';
@@ -21,13 +22,24 @@ const COL_W = 84;
 const ROW_H = 40;
 const LABEL_W = 80;
 
+const isNumberRef = (hRef: string): boolean => hRef.startsWith('n:');
+
 function renderTable(scene: DataTableScene): SVGElement {
   const cols = scene.headers.length;
   const hasLabels = scene.rowLabels !== undefined;
   const labelW = hasLabels ? LABEL_W : 0;
   const width = labelW + cols * COL_W;
   const height = (scene.rows.length + 1) * ROW_H;
-  const svg = sceneRoot(width, height, 'Bảng số liệu');
+  const timesTable =
+    hasLabels &&
+    scene.headers.every(isNumberRef) &&
+    (scene.rowLabels as readonly string[]).every(isNumberRef);
+  const svg = sceneRoot(width, height, timesTable ? 'Bảng nhân' : 'Bảng số liệu');
+  if (timesTable)
+    svg.append(
+      svgEl('rect', { x: 0, y: 0, width: LABEL_W - 2, height: ROW_H - 2, class: 'ds-table-head' }),
+      dsLabel(LABEL_W / 2, ROW_H / 2, '×'),
+    );
   scene.headers.forEach((h, c) => {
     const x = labelW + c * COL_W;
     svg.append(
