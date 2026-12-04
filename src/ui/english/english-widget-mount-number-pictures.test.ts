@@ -3,6 +3,7 @@ import type { EnglishItemKind, NumberPicturesItem } from '../../english/english-
 import { questionReward, traceTier } from '../../learning/scoring';
 import { ENGLISH_KIND_TRAITS, kindTraits } from './english-kind-traits';
 import { glossesFor, speakTextFor } from './english-widget-mount';
+import { numberPicturesCue } from './number-pictures-board';
 
 const item: NumberPicturesItem = {
   kind: 'number-pictures',
@@ -35,6 +36,13 @@ describe('number-pictures widget text', () => {
     expect(words).toContain('socks');
     expect(words).toContain('shoes');
     expect(words).toContain('park');
+  });
+});
+
+describe('number-pictures cue', () => {
+  it('names as many numbers as the board has pictures', () => {
+    expect(numberPicturesCue(3)).toMatch(/1, 2, 3\.$/);
+    expect(numberPicturesCue(4)).toMatch(/1, 2, 3, 4\.$/);
   });
 });
 

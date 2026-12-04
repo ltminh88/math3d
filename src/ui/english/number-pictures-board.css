@@ -1,6 +1,7 @@
 /* Number-pictures board: story lines with 64 px speakers, then 3–4 picture buttons in one row
    (four 64 px cells and their gaps fit 360 px), then the 64 px "Kiểm tra" button. A number
-   badge sits on each numbered picture; a wrong one also shows ✗, so colour is never the only cue. */
+   badge sits above each numbered picture; a wrong one also shows ✗, so colour is never the only
+   cue. A revealed board uses a neutral blue, not the green of a solved one. */
 .english-np-lines {
   display: flex;
   flex-direction: column;
@@ -41,37 +42,55 @@
 
 .english-np-pictures .english-np-picture {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
   min-width: 64px;
   min-height: 88px;
-  padding: 6px;
-  aspect-ratio: 1;
+  padding: 4px;
   font-size: clamp(40px, 11vw, 72px);
-  line-height: 1;
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
 
+.english-np-pictures[data-count="4"] .english-np-picture {
+  font-size: clamp(36px, 10vw, 64px);
+}
+
+.english-np-picture .english-picture-emoji {
+  display: block;
+  line-height: 1;
+}
+
 .english-np-picture .english-picture-img {
-  width: clamp(40px, 11vw, 72px);
+  display: block;
+  width: 1em;
   height: auto;
 }
 
+/* The badge row is always laid out (empty until numbered), so numbering never moves the picture
+   and the badge never covers it. */
 .english-np-badge {
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  min-width: 30px;
-  height: 30px;
+  align-self: flex-start;
+  order: -1;
+  min-width: 26px;
+  height: 26px;
   padding: 0 4px;
-  border-radius: 15px;
+  border-radius: 13px;
   background: var(--gold-deep);
   color: #fff;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 800;
-  line-height: 30px;
+  line-height: 26px;
   text-align: center;
+}
+
+.english-np-badge:empty {
+  visibility: hidden;
 }
 
 .english-np-picture.numbered {
@@ -105,6 +124,16 @@
 
 .english-np-picture.correct .english-np-badge {
   background: #2f6b2f;
+}
+
+.english-np-picture.revealed {
+  border-color: #3b6ea8;
+  border-style: dashed;
+  background: #e3edf8;
+}
+
+.english-np-picture.revealed .english-np-badge {
+  background: #3b6ea8;
 }
 
 .english-widget .english-check.english-np-check {

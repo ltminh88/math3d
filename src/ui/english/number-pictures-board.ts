@@ -2,8 +2,9 @@
 // shuffled pictures. Tapping a picture gives it the next number; tapping a numbered picture takes
 // its number off and the higher numbers move down. "Kiểm tra" opens once every picture has a
 // number and the board differs from the one last checked, so a double tap cannot spend two
-// tries. A wrong check marks the pictures whose number is wrong (✗) until their number changes.
-// No help: the run hides the hint for this kind.
+// tries; a short line says why while the board still matches the last check. A wrong check
+// marks the pictures whose number is wrong (✗) until their number changes. A revealed board shows
+// the right numbers in a neutral style, unlike a solved one. No help: the run hides the hint.
 import {
   canCheckBoard,
   misplacedPictures,
@@ -24,6 +25,12 @@ import {
 } from './english-widget-layout';
 import './number-pictures-board.css';
 
+/** The cue names every number the board uses: "1, 2, 3" or "1, 2, 3, 4". */
+export function numberPicturesCue(count: number): string {
+  const numbers = Array.from({ length: count }, (_, i) => i + 1).join(', ');
+  return tei('cueNumberPictures', { numbers });
+}
+
 function storyLine(line: string, options: EnglishWidgetOptions, doc: Document): HTMLElement {
   const row = doc.createElement('p');
   row.className = 'english-np-line';
@@ -43,7 +50,12 @@ export function mountNumberPicturesBoard(
   options: EnglishWidgetOptions,
 ): EnglishWidget {
   const doc = options.doc ?? document;
-  const { root, body, gloss } = widgetRoot(item, tei('cueNumberPictures'), doc, options);
+  const { root, body, gloss } = widgetRoot(
+    item,
+    numberPicturesCue(item.pictures.length),
+    doc,
+    options,
+  );
   const lines = doc.createElement('div');
   lines.className = 'english-np-lines';
   for (const line of item.lines) lines.appendChild(storyLine(line, options, doc));
@@ -56,7 +68,7 @@ export function mountNumberPicturesBoard(
   let board: number[] = [];
   let lastChecked: number[] | null = null;
   const wrongAt = new Map<number, number>();
-  let done = false;
+  let state: 'open' | 'solved' | 'revealed' = 'open';
 
   const pictures = item.pictures.map((picture, index) => {
     const button = createUiButton(
@@ -65,7 +77,7 @@ export function mountNumberPicturesBoard(
         variant: 'secondary',
         ariaLabel: tei('pictureN', { n: index + 1 }),
         onClick: () => {
-          if (done) return;
+          if (state !== 'open') return;
           board = tapPicture(board, index);
           render();
         },
@@ -86,11 +98,11 @@ export function mountNumberPicturesBoard(
     {
       label: tei('check'),
       onClick: () => {
-        if (done || !canCheckBoard(board, item.pictures.length, lastChecked)) return;
+        if (state !== 'open' || !canCheckBoard(board, item.pictures.length, lastChecked)) return;
         lastChecked = [...board];
         const verdict = hooks.onAttempt({ kind: 'number-pictures', order: [...board] });
         if (verdict.correct) {
-          done = true;
+          state = 'solved';
           render();
           hooks.onSolved();
         } else if (!verdict.reveal) {
@@ -105,28 +117,34 @@ export function mountNumberPicturesBoard(
     doc,
   );
   check.classList.add('english-check', 'english-np-check');
-  body.appendChild(check);
+  const status = doc.createElement('p');
+  status.className = 'english-np-status';
+  status.setAttribute('aria-live', 'polite');
+  status.textContent = tei('numberPicturesSameBoard');
+  body.append(check, status);
 
   function render(): void {
     for (const [index, { button, badge }] of pictures.entries()) {
       const number = numberOfPicture(board, index);
       badge.textContent = number === null ? '' : String(number);
-      badge.hidden = number === null;
       button.dataset.number = number === null ? '' : String(number);
       button.classList.toggle('numbered', number !== null);
       if (wrongAt.has(index) && wrongAt.get(index) !== number) wrongAt.delete(index);
       button.classList.toggle('wrong', wrongAt.has(index));
-      button.classList.toggle('correct', done);
-      button.disabled = done;
+      button.classList.toggle('correct', state === 'solved');
+      button.classList.toggle('revealed', state === 'revealed');
+      button.disabled = state !== 'open';
     }
-    check.disabled = done || !canCheckBoard(board, item.pictures.length, lastChecked);
+    const canCheck = canCheckBoard(board, item.pictures.length, lastChecked);
+    check.disabled = state !== 'open' || !canCheck;
+    status.hidden = state !== 'open' || canCheck || board.length !== item.pictures.length;
   }
   render();
 
   return {
     element: root,
     revealAnswer() {
-      done = true;
+      state = 'revealed';
       board = [...item.order];
       wrongAt.clear();
       render();
