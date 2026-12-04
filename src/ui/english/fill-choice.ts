@@ -1,8 +1,10 @@
 // Fill choice (Phase 1B): a sentence with one blank, tap the word that fits.
 // Same tap flow as the picture grid: wrong taps stay enabled, the right tap
-// locks the widget.
+// locks the widget. The workbook's picture fill shows the answer's picture
+// above the sentence; its options stay words, with larger targets.
 import { expectedOf } from '../../english/engine/answer-check';
 import type { FillPatternItem } from '../../english/english-types';
+import { pictureEl } from './english-picture';
 import { tei } from './english-strings';
 import {
   choiceButton,
@@ -24,6 +26,12 @@ export function mountFillChoice(
   const { root, body, gloss } = widgetRoot(item, tei('cueFill'), doc, options);
   const question = questionParagraph(item.question, doc);
   if (question) body.appendChild(question);
+  if (item.picture) {
+    const prompt = doc.createElement('p');
+    prompt.className = 'english-prompt english-prompt--picture english-fill__picture';
+    prompt.appendChild(pictureEl(item.picture, doc));
+    body.appendChild(prompt);
+  }
   const sentence = doc.createElement('p');
   sentence.className = 'english-prompt';
   for (const [index, word] of item.sentence.entries()) {
@@ -64,6 +72,7 @@ export function mountFillChoice(
       doc,
       true,
     );
+    if (item.picture) button.classList.add('english-fill-option');
     grid.appendChild(button);
     return button;
   });
@@ -77,12 +86,13 @@ export function mountFillChoice(
       }
     },
     helpOnce() {
-      if (done) return;
+      if (done) return false;
       const wrong = buttons.filter((b, i) => i !== answerIndex && !b.disabled);
-      if (wrong.length === 0) return;
+      if (wrong.length === 0) return false;
       const pick = wrong[Math.floor(Math.random() * wrong.length)] as HTMLButtonElement;
       pick.disabled = true;
       pick.classList.add('eliminated');
+      return true;
     },
     showGloss() {
       renderGloss(gloss, options, doc);

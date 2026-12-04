@@ -87,7 +87,7 @@ export function mountTrueFalseCard(
       for (const b of buttons) b.disabled = true;
       answerButton.classList.add('correct');
     },
-    helpOnce() {},
+    helpOnce: () => false,
     showGloss() {
       renderGloss(gloss, options, doc);
     },

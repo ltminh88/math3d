@@ -159,14 +159,15 @@ export function mountTraceLetterPad(
       view.revealAll();
       S.done = true;
     },
-    helpOnce(): void {
-      if (S.done || S.demoPlaying) return;
+    helpOnce(): boolean {
+      if (S.done || S.demoPlaying) return false;
       // R246 (3): the rung-2 demo is a hint (the run already records it
       // through its own budget — this call is idempotent there), and asking
       // for it opens the tap path.
       tapOpen = true;
       hooks.onHintUsed?.();
       void runDemo(S.strokeIndex);
+      return true;
     },
     showGloss(): void {
       renderGloss(gloss, options, doc);

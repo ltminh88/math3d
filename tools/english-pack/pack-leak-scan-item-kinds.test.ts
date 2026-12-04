@@ -1,0 +1,103 @@
+import { describe, expect, it } from 'vitest';
+import { collectPackStrings } from './pack-leak-scan';
+
+describe('collectPackStrings: true-false items', () => {
+  it('collects the sentence, never the picture keys', () => {
+    const strings = collectPackStrings({
+      'look-wb': {
+        version: 1,
+        book: 'look-wb',
+        stages: {
+          '2': {
+            items: [
+              {
+                kind: 'true-false',
+                skillId: 'en-lwb-true-false',
+                source: 'pack',
+                pictures: ['img:scene-key-one', 'img:scene-key-two'],
+                sentence: 'Quokka statement line.',
+                answer: false,
+              },
+            ],
+          },
+        },
+      },
+    });
+    expect(strings).toContain('Quokka statement line.');
+    expect(strings.some((s) => s.includes('scene-key'))).toBe(false);
+  });
+});
+
+describe('collectPackStrings: number-pictures items', () => {
+  it('collects every line and the lines as a bundle would hold them, never the picture keys', () => {
+    const lines = ['Wombat line number one.', 'Wombat line number two.', 'Wombat line three.'];
+    const strings = collectPackStrings({
+      'look-wb': {
+        version: 1,
+        book: 'look-wb',
+        stages: {
+          '5': {
+            items: [
+              {
+                kind: 'number-pictures',
+                skillId: 'en-lwb-picture-order',
+                source: 'pack',
+                lines,
+                pictures: ['img:board-key-one', 'img:board-key-two', '🐟'],
+                order: [2, 0, 1],
+              },
+            ],
+          },
+        },
+      },
+    });
+    for (const line of lines) expect(strings).toContain(line);
+    expect(strings).toContain(JSON.stringify(lines));
+    expect(strings.some((s) => s.includes('board-key'))).toBe(false);
+  });
+});
+
+describe('collectPackStrings: workbook variants', () => {
+  it('collects the sentences of a sentence board, never the prompt or spelling picture keys', () => {
+    const strings = collectPackStrings({
+      'look-wb': {
+        version: 1,
+        book: 'look-wb',
+        stages: {
+          '6': {
+            items: [
+              {
+                kind: 'match-pairs',
+                skillId: 'en-lwb-sentence-match',
+                source: 'pack',
+                pairs: [
+                  { word: 'Numbat sits by the lake.', picture: 'img:numbat-key' },
+                  { word: 'Bilby runs to the hill.', picture: 'img:bilby-key' },
+                ],
+              },
+              {
+                kind: 'fill-pattern',
+                skillId: 'en-look-u2-pattern',
+                source: 'pack',
+                sentence: ['Platypus', 'swims', 'in', 'water'],
+                blankIndex: 3,
+                options: ['water', 'sand', 'grass'],
+                picture: 'img:fill-key-water',
+              },
+              {
+                kind: 'order-words',
+                skillId: 'en-lwb-spell',
+                source: 'pack',
+                words: ['c', 'a', 't'],
+                picture: 'img:spell-key-cat',
+              },
+            ],
+          },
+        },
+      },
+    });
+    expect(strings).toContain('Numbat sits by the lake.');
+    expect(strings).toContain('Platypus swims in water');
+    expect(strings.some((s) => s.includes('-key'))).toBe(false);
+  });
+});

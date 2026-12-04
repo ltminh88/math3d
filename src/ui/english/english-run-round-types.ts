@@ -1,0 +1,46 @@
+// What one English run round takes from the run, and what it hands back.
+import type { ItemPlanner, PlannedRound } from '../../english/engine/item-planner';
+import type {
+  EnglishBookId,
+  EnglishItem,
+  EnglishSkillId,
+  EnglishUnit,
+} from '../../english/english-types';
+import type { RewardPolicy } from '../../learning/reward-policy';
+import type { LevelLearning } from '../../levels/shared/level-types';
+import type { EnglishRunLive } from './english-run';
+import type { EnglishRunSpeech } from './english-run-speech';
+import type { EnglishRunShell } from './english-run-widgets';
+import type { EnglishSpeaker } from './english-speaker';
+
+export interface EnglishRoundContext {
+  /** 0-based round index. */
+  readonly round: number;
+  readonly total: number;
+  readonly planner: ItemPlanner;
+  readonly last: PlannedRound | null;
+  readonly unit: EnglishUnit;
+  readonly bookId: EnglishBookId;
+  /**
+   * The unit that owns an earlier skill, for review rounds (1A): the round
+   * drills the skill from its own unit's words, not the current unit's.
+   */
+  readonly reviewUnitFor?: (skillId: EnglishSkillId) => EnglishUnit;
+  readonly learning: LevelLearning;
+  readonly packItems: EnglishItem[];
+  readonly usedPack: Set<number>;
+  readonly shell: EnglishRunShell;
+  readonly speaker: EnglishSpeaker;
+  readonly speech: EnglishRunSpeech;
+  readonly aborted: () => boolean;
+  readonly setLive: (next: EnglishRunLive) => void;
+}
+
+export type EnglishRoundResult =
+  | { readonly aborted: true; readonly last: PlannedRound }
+  | {
+      readonly aborted: false;
+      readonly last: PlannedRound;
+      readonly correct: boolean;
+      readonly rewardPolicy: RewardPolicy;
+    };

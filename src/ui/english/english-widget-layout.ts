@@ -11,7 +11,7 @@ import { tei } from './english-strings';
 
 export interface EnglishWidgetHooks {
   /** One user action; the run checks it and returns the verdict. */
-  onAttempt(attempt: EnglishAttempt): { correct: boolean; reveal: boolean };
+  onAttempt(attempt: EnglishAttempt): { correct: boolean; reveal: boolean; help?: boolean };
   /** The widget calls this when the item is fully solved (right answer, all pairs matched). */
   onSolved(): void;
   /**
@@ -40,8 +40,8 @@ export interface EnglishWidget {
   readonly element: HTMLElement;
   /** Third miss: highlight the right answer and lock the widget. */
   revealAnswer(): void;
-  /** Hint rung 2: drop one wrong option, or place one correct element. */
-  helpOnce(): void;
+  /** Hint rung 2: drop one wrong option, or place one correct element. True when it did. */
+  helpOnce(): boolean;
   /** Show the "word = nghĩa" line(s) after the item is done. */
   showGloss(): void;
   destroy(): void;

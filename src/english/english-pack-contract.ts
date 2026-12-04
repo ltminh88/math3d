@@ -3,6 +3,14 @@
 // this file only pins the shapes both sides agree on, so 1B/2A/3B can build
 // against them now. No passphrase or secret lives here — only the env var name.
 import { ENGLISH_BOOKS } from './english-books';
+import {
+  isNonEmptyString,
+  isRecord,
+  isStringArray,
+  matchPairsVariantOk,
+  orderWordsVariantOk,
+  pictureFillOk,
+} from './english-pack-shape-checks';
 import type { EnglishBookId, EnglishItem, EnglishPack } from './english-types';
 
 /** The pack endpoint (Vercel function, Phase 4). */
@@ -29,12 +37,6 @@ export type EnglishPackErrorCode = 'bad-passphrase' | 'pack-unavailable';
 export type EnglishPackResponse =
   | { readonly ok: true; readonly pack: EnglishPack }
   | { readonly ok: false; readonly error: EnglishPackErrorCode };
-
-const isRecord = (v: unknown): v is Record<string, unknown> =>
-  typeof v === 'object' && v !== null && !Array.isArray(v);
-const isNonEmptyString = (v: unknown): v is string => typeof v === 'string' && v.length > 0;
-const isStringArray = (v: unknown): v is readonly string[] =>
-  Array.isArray(v) && v.every((x) => typeof x === 'string');
 
 /** Every index 0..n-1 exactly once. */
 function isOrderOf(v: unknown, n: number): v is readonly number[] {
@@ -63,13 +65,13 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
       if (!Array.isArray(v.pairs) || v.pairs.length < 2) return false;
       if (!v.pairs.every(isPictureChoice)) return false;
       const words = v.pairs.map((p) => (isRecord(p) ? p.word : undefined));
-      return new Set(words).size === words.length;
+      return new Set(words).size === words.length && matchPairsVariantOk(v);
     }
     case 'order-words': {
       if (!isStringArray(v.words) || v.words.length < 2) return false;
       if (!v.words.every(isNonEmptyString)) return false;
       if (v.question !== undefined && typeof v.question !== 'string') return false;
-      return true;
+      return orderWordsVariantOk(v);
     }
     case 'fill-pattern': {
       if (!isStringArray(v.sentence) || v.sentence.length < 2) return false;
@@ -79,7 +81,7 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
       if (!isStringArray(v.options) || v.options.length < 2 || v.options.length > 4) return false;
       if (!v.options.every(isNonEmptyString)) return false;
       if (v.question !== undefined && typeof v.question !== 'string') return false;
-      return v.options.includes(v.sentence[v.blankIndex] as string);
+      return v.options.includes(v.sentence[v.blankIndex] as string) && pictureFillOk(v);
     }
     case 'letter-pick':
       return (

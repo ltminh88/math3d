@@ -19,11 +19,19 @@ import { listenSentenceItem } from './items/listen-sentence-item';
 import { matchPairsItem } from './items/match-pairs-item';
 import { numberPicturesItem } from './items/number-pictures-item';
 import { orderWordsItem } from './items/order-words-item';
+import { pictureFillItem } from './items/picture-fill-item';
 import { readAnswerItem } from './items/read-answer-item';
+import { sentenceMatchItem } from './items/sentence-match-item';
+import { spellLettersItem } from './items/spell-letters-item';
 import { traceLetterItem } from './items/trace-letter-item';
 import { trueFalseItem } from './items/true-false-item';
 
 export { CONFUSABLE_LETTER, poolFor };
+
+/** A workbook script's variant of a kind (a fill that shows the answer's picture). */
+export interface ItemVariant {
+  readonly pictureFill?: boolean;
+}
 
 /** Build one item of `kind` for `skillId` at `tier` from the unit's own words. */
 export function generateItem(
@@ -32,6 +40,7 @@ export function generateItem(
   tier: SkillTier,
   unit: EnglishUnit,
   rng: Rng,
+  variant: ItemVariant = {},
 ): EnglishItem {
   if (!kindsForSkill(skillId).includes(kind)) {
     throw new Error(`generateItem: ${skillId} cannot make ${kind}`);
@@ -42,10 +51,13 @@ export function generateItem(
     case 'listen-pick-picture':
       return listenPickPictureItem(skillId, tier, unit, rng);
     case 'match-pairs':
+      if (skillId === 'en-lwb-sentence-match') return sentenceMatchItem(skillId, unit, rng);
       return matchPairsItem(skillId, unit, rng);
     case 'order-words':
+      if (skillId === 'en-lwb-spell') return spellLettersItem(skillId, unit, rng);
       return orderWordsItem(skillId, unit, rng);
     case 'fill-pattern':
+      if (variant.pictureFill) return pictureFillItem(skillId, rng);
       return fillPatternItem(skillId, tier, unit, rng);
     case 'trace-letter':
       return traceLetterItem(skillId, tier, unit, rng);

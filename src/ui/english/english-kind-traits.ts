@@ -4,7 +4,7 @@
 // rung 1 show the widget's one-time help. Only `order-words` uses the help
 // today — the traits table exists so 3A/3B can flip a kind without touching
 // the run or the daily adapter.
-import type { EnglishItemKind } from '../../english/english-types';
+import type { EnglishItem, EnglishItemKind } from '../../english/english-types';
 
 export interface EnglishKindTraits {
   /** The "🔊 Nghe" button speaks the item's prompt. */
@@ -49,4 +49,23 @@ export const ENGLISH_KIND_TRAITS: Readonly<Record<EnglishItemKind, EnglishKindTr
 
 export function kindTraits(kind: EnglishItemKind): EnglishKindTraits {
   return ENGLISH_KIND_TRAITS[kind];
+}
+
+/** A spelling item (letter tiles under a picture), as opposed to a word-order sentence. */
+export const isSpellItem = (item: EnglishItem): boolean =>
+  item.kind === 'order-words' && item.skillId === 'en-lwb-spell';
+
+/** A board that matches written sentences (not single words) to pictures. */
+export const isSentenceMatch = (item: EnglishItem): boolean =>
+  item.kind === 'match-pairs' && item.skillId === 'en-lwb-sentence-match';
+
+/** What the game placed that the reward tier counts as misses: letters on a spelling item, pairs
+ * on a sentence board. */
+export function placedTilesForTier(item: EnglishItem, placed: number): number {
+  return isSpellItem(item) || isSentenceMatch(item) ? placed : 0;
+}
+
+/** Misses after which the run places one tile for the child (counted as a hint), or null. */
+export function autoHelpAfterMisses(item: EnglishItem): number | null {
+  return isSpellItem(item) ? 2 : null;
 }
