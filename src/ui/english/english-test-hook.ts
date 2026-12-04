@@ -27,8 +27,8 @@ export interface IslandRunState {
 export interface IslandTestHook {
   /** Mounts a run in a full-screen test container (removes any previous one). */
   start(stage: number, seed?: number): void;
-  /** Mounts a LOOK workbook stage-1 run that plays `slots` instead of its own script. */
-  startWorkbookScript(slots: readonly EnglishScriptSlot[], seed?: number): void;
+  /** Mounts a LOOK workbook run on `stage` (default 1) that plays `slots` instead of its script. */
+  startWorkbookScript(slots: readonly EnglishScriptSlot[], seed?: number, stage?: number): void;
   /** The live run, or null before the first start. */
   state(): IslandRunState | null;
   /** What the current item expects, in the terms a spec taps. */
@@ -89,10 +89,10 @@ export function createIslandTestHook(): IslandTestHook {
     start(stage, seed) {
       run(ENGLISH_BOOKS.cec, stage, seed);
     },
-    startWorkbookScript(slots, seed) {
+    startWorkbookScript(slots, seed, stage = 1) {
       const base = ENGLISH_BOOKS['look-wb'];
-      const unit = { ...lookWbUnitForStage(1), script: slots, rounds: slots.length };
-      run({ ...base, roundsFor: () => slots.length, unitForStage: () => unit }, 1, seed);
+      const unit = { ...lookWbUnitForStage(stage), script: slots, rounds: slots.length };
+      run({ ...base, roundsFor: () => slots.length, unitForStage: () => unit }, stage, seed);
     },
     abort() {
       controller?.abort();

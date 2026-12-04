@@ -42,12 +42,13 @@ describe('look-wb placeholder units', () => {
     const wbIds = ENGLISH_BOOKS['look-wb'].skillIds;
     expect(wbIds.slice(0, ENGLISH_BOOKS.look.skillIds.length)).toEqual(ENGLISH_BOOKS.look.skillIds);
     const own = wbIds.filter((id) => id.startsWith('en-lwb-'));
-    expect(own).toEqual(['en-lwb-true-false']);
+    expect(own).toEqual(['en-lwb-true-false', 'en-lwb-picture-order']);
     expect(wbIds).toHaveLength(ENGLISH_BOOKS.look.skillIds.length + own.length);
     const rng = mulberry32(3);
     for (const id of own) {
       for (const kind of kindsForSkill(id)) {
-        expect(generateItem(id, kind, 1, LOOK_WB_UNITS[0] as EnglishUnit, rng).kind).toBe(kind);
+        const lastStage = LOOK_WB_UNITS[LOOK_WB_UNITS.length - 1] as EnglishUnit;
+        expect(generateItem(id, kind, 1, lastStage, rng).kind).toBe(kind);
       }
     }
     expect(ENGLISH_BOOKS['look-wb'].packKey).toBe('look-wb');

@@ -21,14 +21,15 @@ describe('english skill entries', () => {
     ]);
   });
 
-  it('entries are family english with no SGK lesson: 52 CEC + 46 Look + 1 workbook', () => {
-    expect(ENGLISH_ENTRIES).toHaveLength(99);
+  it('entries are family english with no SGK lesson: 52 CEC + 46 Look + 2 workbook', () => {
+    expect(ENGLISH_ENTRIES).toHaveLength(100);
     expect(ENGLISH_ENTRIES.map((e) => e.id)).toEqual([
       ...ENGLISH_SKILL_IDS,
       ...LOOK_SKILL_IDS,
       'en-lwb-true-false',
+      'en-lwb-picture-order',
     ]);
-    expect(LOOK_WB_OWN_SKILL_IDS).toEqual(['en-lwb-true-false']);
+    expect(LOOK_WB_OWN_SKILL_IDS).toEqual(['en-lwb-true-false', 'en-lwb-picture-order']);
     for (const e of ENGLISH_ENTRIES) {
       expect(e.family).toBe('english');
       expect(e.lessons).toEqual([]);

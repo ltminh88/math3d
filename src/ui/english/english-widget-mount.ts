@@ -15,6 +15,7 @@ import type {
 import { mountFillChoice } from './fill-choice';
 import { mountInitialSoundGrid } from './initial-sound-grid';
 import { mountLetterChoice } from './letter-choice';
+import { mountNumberPicturesBoard } from './number-pictures-board';
 import { mountPictureChoiceGrid } from './picture-choice-grid';
 import { mountReadAnswerCard } from './read-answer-card';
 import { mountSentenceChoice } from './sentence-choice';
@@ -60,7 +61,9 @@ export function glossesFor(item: EnglishItem): { word: string; vi: string }[] {
                     ? item.choices.map((c) => c.word)
                     : item.kind === 'true-false'
                       ? item.sentence.split(' ')
-                      : item.words.map(singular).filter((w) => byWord.has(w));
+                      : item.kind === 'number-pictures'
+                        ? item.lines.join(' ').split(' ')
+                        : item.words.map(singular).filter((w) => byWord.has(w));
   const out: { word: string; vi: string }[] = [];
   for (const word of words) {
     // Sentences carry their punctuation (R271: listen-choose punctuates the
@@ -111,6 +114,8 @@ export function speakTextFor(item: EnglishItem): string {
       return keyWordForLetter(item.sound) ?? item.sound;
     case 'true-false':
       return item.sentence;
+    case 'number-pictures':
+      return item.lines.join(' ');
   }
 }
 
@@ -150,5 +155,7 @@ export function mountWidget(
       return mountInitialSoundGrid(item, hooks, options);
     case 'true-false':
       return mountTrueFalseCard(item, hooks, options);
+    case 'number-pictures':
+      return mountNumberPicturesBoard(item, hooks, options);
   }
 }

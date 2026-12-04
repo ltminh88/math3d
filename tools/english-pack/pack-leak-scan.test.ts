@@ -125,3 +125,32 @@ describe('collectPackStrings: true-false items', () => {
     expect(strings.some((s) => s.includes('scene-key'))).toBe(false);
   });
 });
+
+describe('collectPackStrings: number-pictures items', () => {
+  it('collects every line and the lines as a bundle would hold them, never the picture keys', () => {
+    const lines = ['Wombat line number one.', 'Wombat line number two.', 'Wombat line three.'];
+    const strings = collectPackStrings({
+      'look-wb': {
+        version: 1,
+        book: 'look-wb',
+        stages: {
+          '5': {
+            items: [
+              {
+                kind: 'number-pictures',
+                skillId: 'en-lwb-picture-order',
+                source: 'pack',
+                lines,
+                pictures: ['img:board-key-one', 'img:board-key-two', '🐟'],
+                order: [2, 0, 1],
+              },
+            ],
+          },
+        },
+      },
+    });
+    for (const line of lines) expect(strings).toContain(line);
+    expect(strings).toContain(JSON.stringify(lines));
+    expect(strings.some((s) => s.includes('board-key'))).toBe(false);
+  });
+});

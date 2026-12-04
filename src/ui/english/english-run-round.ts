@@ -1,7 +1,7 @@
 // One English run round (two-modes Phase 1, split from english-run.ts,
 // move-only): plan the weakest skill, take a stored pack item when skill +
 // kind match, else generate from the unit; mount the tap-only widget, run
-// the miss budget (reveal after 3 misses, hints narrow the choices), and
+// the miss budget (reveal after 3 misses or the kind's own limit, hints narrow the choices), and
 // record the outcome. An abort mid-round destroys the widget, records
 // nothing, and reports `aborted: true`.
 import type { EnglishAttempt } from '../../english/engine/answer-check';
@@ -106,8 +106,8 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   // R143: the hint is usable before the first miss — a button disabled
   // until the first mistake is why "Gợi ý" looked dead when tapped.
   shell.hintButton.disabled = false;
-  const { twoChoice } = kindTraits(item.kind);
-  shell.hintButton.hidden = twoChoice;
+  const { anyMissPaysNothing, revealAfterMisses } = kindTraits(item.kind);
+  shell.hintButton.hidden = anyMissPaysNothing;
 
   let widget: EnglishWidget | null = null;
   const hooks: EnglishWidgetHooks = {
@@ -118,10 +118,10 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
       const checked = checkAnswer(item, attempt);
       if (checked.correct) return { correct: true, reveal: false };
       if (checked.wrongPickIndex !== null) wrongAnswers.push(checked.wrongPickIndex);
-      if (budget.miss()) {
+      if (budget.miss(revealAfterMisses)) {
         widget?.revealAnswer();
         widget?.showGloss();
-        shell.say(tei('revealed'));
+        shell.say(tei(revealAfterMisses === 2 ? 'revealedAfterTwo' : 'revealed'));
         shell.hintButton.disabled = true;
         shell.nextButton.hidden = false;
         return { correct: false, reveal: true };
@@ -161,7 +161,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   if (!appSettings.get().sound) ctx.speech.promptMutedOnce();
 
   shell.hintButton.onclick = () => {
-    if (!widget || twoChoice || shell.nextButton.hidden === false) return;
+    if (!widget || anyMissPaysNothing || shell.nextButton.hidden === false) return;
     const rung = budget.takeHint(2);
     ctx.setLive({
       round: ctx.round + 1,
@@ -201,7 +201,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     budgetMisses: result.misses,
     traceMisses,
     isTrace: item.kind === 'trace-letter',
-    isTwoChoice: twoChoice,
+    anyMissPaysNothing,
     usedHint: result.usedHint,
     firstTry: result.firstTry,
   });

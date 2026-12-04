@@ -135,7 +135,7 @@ describe('scoring', () => {
       budgetMisses: 0,
       traceMisses: 0,
       isTrace: false,
-      isTwoChoice: true,
+      anyMissPaysNothing: true,
       usedHint: false,
       firstTry: true,
     };
@@ -150,7 +150,7 @@ describe('scoring', () => {
     });
     expect(reward({ budgetMisses: 1, firstTry: false })).toEqual({ xp: 0, coins: 0 });
     // Any other kind keeps the second-try tier.
-    expect(reward({ isTwoChoice: false, budgetMisses: 1, firstTry: false })).toEqual({
+    expect(reward({ anyMissPaysNothing: false, budgetMisses: 1, firstTry: false })).toEqual({
       xp: 5,
       coins: 2,
     });

@@ -76,7 +76,8 @@ export type EnglishSkillId =
   | 'en-look-initial-sound-match'
   | 'en-look-listen-sentence'
   | 'en-look-read-answer'
-  | 'en-lwb-true-false';
+  | 'en-lwb-true-false'
+  | 'en-lwb-picture-order';
 
 /** The English books: CEC (the island), Look 1 (two-modes) and the LOOK workbook. */
 export type EnglishBookId = 'cec' | 'look' | 'look-wb';
@@ -91,7 +92,8 @@ export type EnglishItemKind =
   | 'listen-choose-sentence'
   | 'read-and-answer'
   | 'same-initial-sound'
-  | 'true-false';
+  | 'true-false'
+  | 'number-pictures';
 
 /** `'own'`: our content in the repo. `'pack'`: the family-passphrase book pack. */
 export type EnglishItemSource = 'own' | 'pack';
@@ -178,7 +180,8 @@ export type EnglishItem =
   | ListenChooseSentenceItem
   | ReadAndAnswerItem
   | SameInitialSoundItem
-  | TrueFalseItem;
+  | TrueFalseItem
+  | NumberPicturesItem;
 
 /**
  * Trace the letter along its dots (3A owns the generator and the pad widget).
@@ -245,6 +248,19 @@ export interface TrueFalseItem {
   readonly pictures: readonly string[];
   readonly sentence: string;
   readonly answer: boolean;
+}
+
+/**
+ * Read (or hear) the story lines, then tap the 3–4 shuffled pictures in story order to number
+ * them 1, 2, 3…. `order` lists picture indices in story order: `pictures[order[0]]` is number 1.
+ */
+export interface NumberPicturesItem {
+  readonly kind: 'number-pictures';
+  readonly skillId: EnglishSkillId;
+  readonly source: EnglishItemSource;
+  readonly lines: readonly string[];
+  readonly pictures: readonly string[];
+  readonly order: readonly number[];
 }
 
 /** One word in the bank: English word, Vietnamese gloss, emoji/SVG picture or none. */
