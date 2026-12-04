@@ -18,26 +18,28 @@ on 2/3 · Review 1 on 4 · … · U11/U12 on 17/18 · Review 6 on 19 · Starters
 | Read and draw (L1) | 1 | deferred: drawing → `place-sticker` (D6) | — |
 | Listen, read and circle the right word (L2, 2-way) | 1 | picture fill on `en-look-uN-pattern` (U1, U2, U5, U6); `true-false` elsewhere | 3 |
 | Read and colour / read and draw (L2) | 1 | deferred: `color-by-text` (D6) | — |
-| Number the picture / label a scene (L3) | 1 | `number-pictures` from stage 6; before it `true-false` (U1, U2) or spelling (U3) | 4 |
+| Number the picture / label a scene (L3) | 1 | `number-pictures` from stage 6; before it spelling (U1–U3) | 4 |
 | Read and circle, read again and match (L3) | 2 | sentence match (`en-lwb-sentence-match`) | 5 |
 | Read and check yes/no about pictures (L4) | 1 | `true-false` | 6 |
 | Listen and check; listen, number, then check (L4) | 2 | partly: `true-false` and `listen-pick-picture` (the game voice reads our own text, R6) | 2, 6 |
 | Trace and write letters (L5, U1–U6) | 1 | not hosted: the workbook has no `trace-letter` round (D7); LOOK traces them | — |
-| Write the letter / listen and circle the first letter (L5, U1–U6) | 2 | `letter-pick` on `en-look-phonics-initial` (the unit's own clearly pictured words; praise only for grade3) | 7 |
+| Write the letter / listen and circle the first letter (L5, U1–U6) | 2 | `letter-pick` on `en-look-phonics-initial` (the unit's own clearly pictured words, topped up to 4 from the latest earlier units when it has fewer: U3 has 2, U4 has 1; praise only for grade3) | 7 |
 | Match upper ↔ lower case (L5) | 1 | not hosted: no upper/lower pair kind yet; LOOK's trace rounds cover both cases | — |
 | CVC words, fill the middle vowel (L5, U7–U12) | 1–2 | spelling (`en-lwb-spell`, CVC words from stage 11) | 7 |
 | Look and check who shows the value (L6) | 1 | deferred: needs own value pictures (no LOOK bank words for values) | — |
 | Read and draw yourself / write about you (L6) | 1 | `sentence-builder` (card ordering, one per stage) | 8 |
 
+Counts sum the "≈ per unit" column above; "listen and check" counts as hosted (partly).
+
 | Unit | Stage | Template activities (≈) | Hosted in the script | Deferred or not hosted |
 |---|---|---|---|---|
-| U1 | 2 | 17 | 13 | read & draw, read & colour, upper/lower, value check (trace not hosted) |
-| U2 | 3 | 17 | 13 | same |
-| U3 | 5 | 17 | 13 | same |
-| U4 | 6 | 17 | 13 | same |
-| U5 | 8 | 17 | 13 | same |
-| U6 | 9 | 17 | 13 | same |
-| U7–U12 | 11, 12, 14, 15, 17, 18 | 16–17 | 13 | same, with CVC spelling in place of tracing |
+| U1 | 2 | 17 | 12 | 5: read & draw, read & colour, trace, upper/lower, value check |
+| U2 | 3 | 17 | 12 | 5: same |
+| U3 | 5 | 17 | 12 | 5: same |
+| U4 | 6 | 17 | 12 | 5: same |
+| U5 | 8 | 17 | 12 | 5: same |
+| U6 | 9 | 17 | 12 | 5: same |
+| U7–U12 | 11, 12, 14, 15, 17, 18 | 15–16 | 11–12 | 4: read & draw, read & colour, upper/lower, value check (no trace or first letter; CVC spelling instead) |
 
 ## Reviews (≈ one each per review, Reviews 1–6 on stages 4, 7, 10, 13, 16, 19)
 
@@ -57,7 +59,7 @@ on 2/3 · Review 1 on 4 · … · U11/U12 on 17/18 · Review 6 on 19 · Starters
 | Stage | Workbook part | ≈ count | Game kind |
 |---|---|---|---|
 | 1 Starter | numbers, colours, greetings (incl. read and colour) | 4 | `listen-pick-picture` ×5, `match-pairs` ×3; colouring deferred |
-| 20 Starters 1 | R&W P1 picture + sentence ✓/✗; P2 scene + yes/no | 2 parts | `true-false` ×5 (one picture or a row of pictures) |
+| 20 Starters 1 | R&W P1 picture + sentence ✓/✗; P2 scene + yes/no | 2 parts | `true-false` ×5 (three single pictures, two rows of pictures) |
 | 20 Starters 1 | R&W P3 picture + scrambled letters | 1 part | spelling ×3 |
 | 21 Starters 2 | R&W P4 gap text with a picture word box | 1 part | picture fill ×3 (U2, U5, U6 sentences) |
 | 21 Starters 2 | R&W P5 scene + one-word answers | 1 part | `read-and-answer` ×3 |
@@ -81,7 +83,14 @@ on 2/3 · Review 1 on 4 · … · U11/U12 on 17/18 · Review 6 on 19 · Starters
 
 - `look-wb-stage-scripts.test.ts`: script length = rounds for all 21 stages; every slot's kind is
   inside `look-wb-kind-support.ts` at its stage; every slot generates over 50 seeds × 3 tiers;
-  no plain fill or word order; at most one sentence builder per stage.
+  no plain fill or word order; at most one sentence builder per stage; Starters 1 plays three
+  single-picture and two row true/false rounds.
+- `look-wb-look-alike-pictures.test.ts`: over 21 stages × 200 seeds, no board (match, listen,
+  true-false, sentence match, picture fill) shows two equal or visually similar pictures, and no
+  word board shows a word whose picture names something else.
+- `look-wb-lesson-unit-focus.test.ts`: over 500 seeds, every lesson takes at least half its
+  true/false, sentence-board and builder content from its own unit (true/false: 0 for U3, U4,
+  U5, U7 and U12, which teach no true/false things), and earlier units fill the rest.
 - `look-wb-generated-items.test.ts`: every LOOK word in every generated item is taught by its
   stage; every item has exactly one right answer (no look-alike or shared pictures, 3+ choices).
 - `check-overlap --book look-wb`: the tool supports the book, but no local `look-wb` pack exists
