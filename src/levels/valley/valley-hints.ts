@@ -22,6 +22,7 @@ const AID_KEY: Readonly<Record<ValleyKind, string>> = {
 function definitionKey(item: GeoItem): string {
   switch (item.skillId) {
     case 'geo-midpoint':
+    case 'geo-midpoint-length':
       return 'defMidpoint';
     case 'geo-circle-parts':
     case 'geo-radius-diameter':

@@ -135,7 +135,15 @@ const en: Record<keyof typeof vi, string> = {
   mCountMarks: 'That is the number of marks, not the millilitres yet.',
 };
 
-export const workshopHintStrings = (defineFn: typeof defineStrings) =>
-  defineFn('workshopHints', { vi, en });
+const define = (defineFn: typeof defineStrings) => defineFn('workshopHints', { vi, en });
 
-export type WorkshopHintStrings = ReturnType<typeof workshopHintStrings>;
+export type WorkshopHintStrings = ReturnType<typeof define>;
+
+let cached: WorkshopHintStrings | undefined;
+
+/** The workshop hint translator (namespace registered on first use, shared by the workshop and
+ * the lesson dialog). */
+export function workshopHintStrings(defineFn: typeof defineStrings): WorkshopHintStrings {
+  cached ??= define(defineFn);
+  return cached;
+}

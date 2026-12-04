@@ -32,6 +32,17 @@ export const trr = defineStrings('reasoningRound', {
     planExpr: 'Tính phần làm trước rồi viết kết quả vào. Sau đó tính tiếp từ trái sang phải.',
     lookClaim: 'Bạn tự tính lại, rồi so với số bạn Nam nói.',
     planClaim: 'Hai số khác nhau thì bạn Nam nói sai. Hãy điền số bạn vừa tính.',
+    lookAny: 'Xem kĩ lại từng chữ, từng số trong bài. Điều gì giúp bạn trả lời câu hỏi?',
+    planAny: 'Thử làm từng bước một. Xong mỗi bước thì kiểm tra lại nhé.',
+    lookPolyline: 'Độ dài đường gấp khúc bằng tổng độ dài các đoạn thẳng của nó.',
+    lookCollinear:
+      'Ba điểm thẳng hàng khi cả ba cùng nằm trên một đường thẳng. Thử đặt thước qua ba điểm xem.',
+    planGeo: 'Chỉ tay vào từng điểm, từng cạnh trên hình, rồi đọc lại câu hỏi nhé.',
+    lookClock: 'Kim ngắn chỉ giờ, kim dài chỉ phút. Nhìn kim ngắn trước nhé.',
+    planClock: 'Đọc giờ theo kim ngắn. Rồi đếm phút theo kim dài: mỗi số là thêm năm phút.',
+    lookElapsed: 'Bắt đầu từ giờ lúc đầu, đếm thêm dần từng chút tới giờ lúc sau nhé.',
+    lookCalendar: 'Đếm lần lượt từng ngày, từng tháng. Đừng bỏ sót ngày nào nhé.',
+    lookTimeUnit: 'Nhớ lại xem: một giờ có bao nhiêu phút, một ngày có bao nhiêu giờ? Rồi đổi nhé.',
   },
   en: {
     badge: 'Thinking challenge',
@@ -62,6 +73,19 @@ export const trr = defineStrings('reasoningRound', {
     planExpr: 'Write down the part you work out first, then go on from left to right.',
     lookClaim: 'Work it out yourself and compare with what Nam says.',
     planClaim: 'If they differ the sentence is false: put in the result you worked out.',
+    lookAny: 'Look again at every word and number. Which of them helps you answer?',
+    planAny: 'Go one step at a time, and check each step when it is done.',
+    lookPolyline: 'The length of a broken line is the sum of the lengths of its segments.',
+    lookCollinear:
+      'Three points are in a line when one straight line goes through all three. Try a ruler.',
+    planGeo: 'Point at each point and each side of the picture, then read the question again.',
+    lookClock:
+      'The short hand shows the hour, the long hand the minutes. Read the short hand first.',
+    planClock:
+      'Read the hour from the short hand, then count the minutes on the long hand: five for each number.',
+    lookElapsed: 'Start at the first time and count on, bit by bit, to the later time.',
+    lookCalendar: 'Count the days and months one by one. Do not skip any.',
+    lookTimeUnit: 'Remember: how many minutes in an hour, how many hours in a day? Then convert.',
   },
 });
 
