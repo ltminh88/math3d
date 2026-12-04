@@ -7,6 +7,7 @@
 // level will be another.
 import { type Camera, Scene } from 'three';
 import type { EnglishBook } from '../../english/english-books';
+import { payUnder } from '../../learning/reward-policy';
 import type { EnglishRunResult } from '../../ui/english/english-run';
 import { startEnglishRun } from '../../ui/english/english-run';
 import { LEVEL_COMPLETE_BONUS } from './level-run-result';
@@ -165,7 +166,9 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
       // zoom group now (its "Về cổng" button would sit under it).
       zoomHandle.dispose();
       const bonus =
-        run.completed && ctx.firstCompletion && !run.praiseOnly ? LEVEL_COMPLETE_BONUS : null;
+        run.completed && ctx.firstCompletion && run.bonusPolicy !== 'praise-only'
+          ? payUnder(run.bonusPolicy, LEVEL_COMPLETE_BONUS)
+          : null;
       const exit = () => ctx.exit({ completed: run.completed });
       const stageLine = strings.stageLine(ctx.stage, ctx.definition.stages, stars);
       // R255: the run is over — the done card gets the old (small) panel back.

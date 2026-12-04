@@ -1,22 +1,62 @@
 // Which answers pay coins and XP, per child. 'praise-only' keeps the praise line, the fireworks
-// and the star sticker but pays nothing; the learning record (Leitner box, stage stars, miss
-// tiers) is the same either way. Read through questionReward (scoring.ts), never by a caller.
-import type { EnglishItemKind } from '../english/english-types';
+// and the star sticker but pays nothing; 'half' pays half of the tiered reward (floored). The
+// learning record (Leitner box, stage stars, miss tiers) is the same either way. Read through
+// questionReward (scoring.ts), never by a caller.
+import type { EnglishBookId, EnglishItemKind } from '../english/english-types';
 import type { LearnerKind } from '../store/save-schema';
 
-export type RewardPolicy = 'full' | 'praise-only';
+export type RewardPolicy = 'full' | 'half' | 'praise-only';
 
-const PRAISE_ONLY_KINDS: Readonly<Record<LearnerKind, ReadonlySet<EnglishItemKind>>> = {
-  grade3: new Set<EnglishItemKind>(['letter-pick', 'trace-letter']),
-  grade1: new Set<EnglishItemKind>(),
+interface LearnerRewardRules {
+  /** Wins over `byBook`: these kinds pay this policy in every book. */
+  readonly byKind: Readonly<Partial<Record<EnglishItemKind, RewardPolicy>>>;
+  readonly byBook: Readonly<Partial<Record<EnglishBookId, RewardPolicy>>>;
+}
+
+const REWARD_RULES: Readonly<Record<LearnerKind, LearnerRewardRules>> = {
+  grade3: {
+    byKind: { 'letter-pick': 'praise-only', 'trace-letter': 'praise-only' },
+    byBook: { cec: 'half' },
+  },
+  grade1: { byKind: {}, byBook: {} },
 };
 
-/** `itemKind` is the English item's kind; undefined for every non-English question. */
+/** `itemKind` and `book` are the English item's; undefined for every non-English question. */
 export function rewardPolicyFor(
   learner: LearnerKind,
   itemKind: EnglishItemKind | undefined,
+  book: EnglishBookId | undefined,
 ): RewardPolicy {
-  return itemKind !== undefined && PRAISE_ONLY_KINDS[learner].has(itemKind)
-    ? 'praise-only'
-    : 'full';
+  if (itemKind === undefined) return 'full';
+  const rules = REWARD_RULES[learner];
+  return rules.byKind[itemKind] ?? (book && rules.byBook[book]) ?? 'full';
+}
+
+export interface PaidReward {
+  readonly xp: number;
+  readonly coins: number;
+  readonly eCoins?: number;
+}
+
+/** Scales a reward by a policy: nothing, half floored, or as is. */
+export function payUnder<T extends PaidReward>(policy: RewardPolicy | undefined, reward: T): T {
+  if (policy !== 'praise-only' && policy !== 'half') return reward;
+  const scale = (n: number) => (policy === 'half' ? Math.floor(n / 2) : 0);
+  return {
+    ...reward,
+    xp: scale(reward.xp),
+    coins: scale(reward.coins),
+    ...(reward.eCoins === undefined ? {} : { eCoins: scale(reward.eCoins) }),
+  };
+}
+
+/**
+ * The first-clear bonus policy of a run from its recorded policies: praise-only when no question
+ * paid, half when every paying question paid half, full otherwise (and for an empty run).
+ */
+export function runBonusOf(policies: readonly (RewardPolicy | undefined)[]): RewardPolicy {
+  if (policies.length === 0) return 'full';
+  const paying = policies.filter((p) => p !== 'praise-only');
+  if (paying.length === 0) return 'praise-only';
+  return paying.every((p) => p === 'half') ? 'half' : 'full';
 }

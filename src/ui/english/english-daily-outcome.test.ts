@@ -1,0 +1,59 @@
+import { describe, expect, it } from 'vitest';
+import type { EnglishItemKind, EnglishSkillId } from '../../english/english-types';
+import { COINS_PER_CORRECT, questionReward } from '../../learning/scoring';
+import type { LearnerKind } from '../../store/save-schema';
+import { englishBookOfSkill, englishDailyOutcome } from './english-daily-outcome';
+
+const answer = (skillId: string, kind: EnglishItemKind, learner: LearnerKind) =>
+  englishDailyOutcome({
+    skillId: skillId as EnglishSkillId,
+    kind,
+    learner,
+    ms: 1500,
+    correct: true,
+    firstTry: true,
+    usedHint: false,
+    wrongAnswers: [],
+    missCount: 0,
+  });
+
+const coinsPaid = (skillId: string, kind: EnglishItemKind, learner: LearnerKind) =>
+  questionReward(answer(skillId, kind, learner), { xp: 0, coins: COINS_PER_CORRECT }).coins;
+
+describe('englishBookOfSkill', () => {
+  it('reads the book from the skill id prefix', () => {
+    expect(englishBookOfSkill('en-look-u1-words' as EnglishSkillId)).toBe('look');
+    expect(englishBookOfSkill('en-look-trace' as EnglishSkillId)).toBe('look');
+    expect(englishBookOfSkill('en-words-a-d' as EnglishSkillId)).toBe('cec');
+    expect(englishBookOfSkill('en-topic-animals' as EnglishSkillId)).toBe('cec');
+    expect(englishBookOfSkill('en-trace-lower' as EnglishSkillId)).toBe('cec');
+  });
+});
+
+describe('englishDailyOutcome stamps the reward policy by book', () => {
+  it('grade3 on a CEC word item: half (+2 E coins)', () => {
+    expect(answer('en-words-a-d', 'match-pairs', 'grade3').rewardPolicy).toBe('half');
+    expect(coinsPaid('en-words-a-d', 'listen-pick-picture', 'grade3')).toBe(2);
+  });
+
+  it('grade3 on a LOOK word item: full (+5 E coins)', () => {
+    expect(answer('en-look-u1-words', 'match-pairs', 'grade3').rewardPolicy).toBe('full');
+    expect(coinsPaid('en-look-u1-words', 'match-pairs', 'grade3')).toBe(5);
+  });
+
+  it('grade3 letters stay praise-only in both books', () => {
+    expect(answer('en-trace-lower', 'trace-letter', 'grade3').rewardPolicy).toBe('praise-only');
+    expect(answer('en-look-trace', 'trace-letter', 'grade3').rewardPolicy).toBe('praise-only');
+  });
+
+  it('grade1 on a CEC word item: full', () => {
+    expect(answer('en-words-a-d', 'match-pairs', 'grade1').rewardPolicy).toBe('full');
+  });
+
+  it('pays in the English wallet', () => {
+    expect(answer('en-words-a-d', 'match-pairs', 'grade3')).toMatchObject({
+      factKey: 'sk:en-words-a-d',
+      coinKind: 'E',
+    });
+  });
+});

@@ -14,8 +14,8 @@
 // now, expansion Phase 0): the same fields as M3D6, but the stage-star cap moves from 8
 // to 64 so the two English books can grow to 49/52 stages (save-code-v7-payload.ts).
 // M3D8 (written now, two-child-profiles phase 1): M3D7's fields plus the child the code
-// belongs to (`p`, save-code-v8-payload.ts); its nickname may be non-ASCII, so the JSON is
-// written with \u escapes (byte-identical for the all-ASCII older payloads).
+// belongs to (`p`, save-code-v8-payload.ts) and its own level set (M3D8_LEVELS); a nickname
+// may be non-ASCII, so the JSON has \u escapes (byte-identical for all-ASCII older payloads).
 // The checksum catches typos and truncation. A code is progress, not a credential: it
 // holds no secret, and every decoded field is validated.
 import { mulKey } from '../learning/fact-key';
