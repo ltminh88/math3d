@@ -1,10 +1,11 @@
 // Which item kinds a skill can generate. Rules match by prefix, so
 // exact ids (the LOOK workbook's `en-lwb-*` first) stand before the prefix rules.
 import type { EnglishItemKind, EnglishSkillId } from '../english-types';
+import { LOOK_WB_OWN_SKILL_IDS } from '../look-skill-ids';
 
 /** Which item kinds a skill can generate (2A owns the word/sentence banks). */
 export function kindsForSkill(skillId: EnglishSkillId): readonly EnglishItemKind[] {
-  if (skillId === 'en-lwb-true-false') return ['true-false'];
+  if (LOOK_WB_OWN_SKILL_IDS.includes(skillId)) return ['true-false'];
   // The four new-kind skills first: the old prefix rules below would
   // mis-capture them (`en-look-trace` → the Look fallthrough, the CEC three
   // → the order/fill default).

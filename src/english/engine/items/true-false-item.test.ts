@@ -111,6 +111,7 @@ describe('true-false generator', () => {
   });
 
   it('uses LOOK word-bank words and pictures only, each picture distinct', () => {
+    expect(TRUE_FALSE_COLORS).not.toContain('white');
     const pictures = new Set<string>();
     for (const word of [...TRUE_FALSE_COLORS, ...TRUE_FALSE_NUMBERS]) {
       expect(lookWordByName(word), word).toBeDefined();

@@ -3,7 +3,8 @@
 // child can check in the pictures (an object, a colour or a number), then shows one of the two.
 // One picture: "It's a kite." / "It's red.". A scene (a row of pictures): "There are three
 // balls." / "There's a car.". Nouns are consonant-initial with a plain -s plural, so "a" and
-// the plural never need a special case; colours are the clearly different ones.
+// the plural never need a special case; colours are the clearly different ones that also show
+// up on a light card.
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import { lookWordByName } from '../../content/look/look-units';
 import type { EnglishItem, EnglishSkillId } from '../../english-types';
@@ -37,7 +38,6 @@ export const TRUE_FALSE_COLORS: readonly string[] = [
   'yellow',
   'purple',
   'black',
-  'white',
 ];
 
 export const TRUE_FALSE_NUMBERS: readonly string[] = ['two', 'three', 'four'];
