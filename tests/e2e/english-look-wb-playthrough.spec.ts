@@ -107,7 +107,7 @@ test('workbook stage 2 (U1) plays its lesson script to the end', async ({ page }
     'match-pairs',
     'listen-pick-picture',
     'fill-pattern',
-    'true-false',
+    'order-words',
     'match-pairs',
     'true-false',
     'letter-pick',
