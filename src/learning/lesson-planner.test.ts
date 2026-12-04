@@ -305,13 +305,12 @@ describe('planLessonRun', () => {
   });
 
   it('two-skill lessons plan 6 items, 3 + 3, no repeated fact key (R8)', () => {
-    // B3, B13, B24, B27, B31, B32, B33, B51 each have two skills now:
-    // three items of each, round-robin, never a repeated fact.
+    // B3, B13, B31, B32, B33, B51 each have two skills now: three items of
+    // each, round-robin, never a repeated fact. (B24 and B27 gained a third in
+    // Math plan Phase 9, see below.)
     const two: Readonly<Record<number, readonly [FactKey, FactKey]>> = {
       3: ['sk:unknown-add-sub', 'sk:unknown-add-sub-wp'],
       13: ['sk:unknown-mul-div', 'sk:unknown-mul-div-wp'],
-      24: ['sk:wp-times-then-add', 'sk:wp-times-then-sub'],
-      27: ['sk:wp-divide-then-add', 'sk:wp-divide-then-sub'],
       31: ['sk:meas-gram', 'sk:meas-gram-calc'],
       32: ['sk:meas-ml', 'sk:meas-ml-calc'],
       33: ['sk:meas-temperature', 'sk:meas-temperature-compare'],
@@ -328,6 +327,22 @@ describe('planLessonRun', () => {
       }
       const facts = run.filter((k) => k.startsWith('mul:') || k.startsWith('div:'));
       expect(new Set(facts).size, `B${n}`).toBe(facts.length);
+    }
+  });
+
+  it('B24 and B27 plan their three skills twice each (Math plan Phase 9)', () => {
+    const three: Readonly<Record<number, readonly FactKey[]>> = {
+      24: ['sk:wp-times-then-add', 'sk:wp-times-then-sub', 'sk:times-more-vs-times'],
+      27: ['sk:wp-divide-then-add', 'sk:wp-divide-then-sub', 'sk:div-reduce-times'],
+    };
+    for (const [n, keys] of Object.entries(three)) {
+      const run = planLessonRun(Number(n), {}, mulberry32(9));
+      expect(run, `B${n}`).toHaveLength(6);
+      for (const key of keys)
+        expect(
+          run.filter((k) => k === key),
+          `B${n} ${key}`,
+        ).toHaveLength(2);
     }
   });
 

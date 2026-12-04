@@ -22,6 +22,7 @@ import {
   verdictTruth,
 } from './arithmetic-test-oracles';
 import { sweepArithmeticItem } from './arithmetic-test-sweep';
+import { PHASE9_FORM_ORACLES } from './mul-div-phase9-form-oracles';
 
 const MUL_DIV_SKILLS = [
   'mul-2d-1d',
@@ -170,6 +171,7 @@ const ORACLE: Record<string, (i: PracticeItem) => void> = {
   },
   errorMul: (i) => checkError(i, '×'),
   errorDiv: (i) => checkError(i, ':'),
+  ...PHASE9_FORM_ORACLES,
 };
 
 /** The largest number a phase-10 item may show (2-digit skills ≤ 99, 3-digit ≤ 999). */
@@ -431,6 +433,13 @@ function tierCheck(skillId: string, item: PracticeItem, tier: SkillTier): void {
     return;
   }
   if (skillId === 'div-reduce-times') {
+    // Math plan Phase 9 B27 forms: numbers ≤ 100, n from the tier's tables.
+    if (key !== 'wpReduceTimes') {
+      expect(p(item, 'a') % p(item, 'n'), where).toBe(0);
+      expect(p(item, 'a'), where).toBeLessThanOrEqual(100);
+      if (tier === 1) expect(p(item, 'n'), where).toBeLessThanOrEqual(5);
+      return;
+    }
     const a = p(item, 'a');
     const b = p(item, 'b');
     const q = oracleDivBySubtraction(a, b).q;
@@ -617,8 +626,10 @@ describe('arithmetic mul/div word-problem contexts', () => {
       for (let seed = 0; seed < 40; seed++) {
         const item = arithmeticItemForSkill('div-reduce-times', mulberry32(seed), tier);
         const story = renderArithmeticPrompt(item.story);
-        const step = renderArithmeticPrompt(stepAt(item, 0).prompt);
-        expect(story, `story: ${story}`).toContain('được bao nhiêu');
+        const step = item.steps.map((st) => renderArithmeticPrompt(st.prompt)).join(' ');
+        // Math plan Phase 9 forms ask in their own steps; the legacy story asks itself.
+        if (item.story.key === 'wpReduceTimes')
+          expect(story, `story: ${story}`).toContain('được bao nhiêu');
         expect(story, `story: ${story}`).not.toContain('còn lại');
         expect(step, `step: ${step}`).not.toContain('còn lại');
       }

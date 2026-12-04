@@ -12,7 +12,7 @@
   (incl. a chain diagram); choose the operation sign (+ − × :); compare two expressions; convenient
   computation (group to a round number, associative ×); missing digit in 3–5-digit × and :.
 - Priority: P2 (author priority 4)
-- Implementation status: pending
+- Implementation status: done (branch `reviewer/math3-p09-expressions`, stacked on P8; coverage in [reports/coverage-p09.md](reports/coverage-p09.md))
 - Review status: not reviewed
 - Owner: muse-min · Effort: 1.5d · Stackable on: 8
 
@@ -62,11 +62,11 @@
 7. Coverage table → `reports/coverage-p09.md`; gates; PR.
 
 ## Todo list
-- [ ] gấp / giảm / contrast / chain
-- [ ] choose sign (unique)
-- [ ] compare-expr, convenient
-- [ ] missing digit × ÷
-- [ ] Entries, relink, tests, meter, coverage table, PR
+- [x] gấp / giảm / contrast / chain
+- [x] choose sign (unique)
+- [x] compare-expr, convenient
+- [x] missing digit × ÷
+- [x] Entries, relink, tests, meter, coverage table (the PR is opened by the reviewer)
 
 ## Success Criteria
 - Every choose-sign and missing-digit item has exactly one correct answer.

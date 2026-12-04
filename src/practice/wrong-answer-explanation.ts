@@ -24,6 +24,7 @@ import { explainMoney } from './wrong-answer-money';
 import { explainRemainder } from './wrong-answer-remainder';
 import type { WrongAnswerKey } from './wrong-answer-strings';
 import { TABLE_FACT_EXPLAINERS } from './wrong-answer-table-facts';
+import { explainTimesReduceNumber, TIMES_SIGNS_EXPLAINERS } from './wrong-answer-times-signs';
 import { explainTwoStep } from './wrong-answer-two-step';
 import { explainUnknown } from './wrong-answer-unknown';
 
@@ -83,6 +84,7 @@ for (const [bug, fn] of LENGTH_BUG_EXPLAINERS) bugExplainables.set(bug, fn);
 // Boost, Phase 1A: the add/sub lane's explainers, merged the same way.
 for (const [bug, fn] of ADD_SUB_BUG_EXPLAINERS) bugExplainables.set(bug, fn);
 for (const [bug, fn] of TABLE_FACT_EXPLAINERS) bugExplainables.set(bug, fn);
+for (const [bug, fn] of TIMES_SIGNS_EXPLAINERS) bugExplainables.set(bug, fn);
 
 export function registerBugExplainer(bug: Misconception, fn: BugExplainer): void {
   bugExplainables.set(bug, fn);
@@ -155,6 +157,8 @@ export function explainWrongAnswer(input: WrongAnswerInput): WrongAnswerExplanat
     if (explain) return explain;
   }
   if (input.skillId.startsWith('unknown-')) return explainUnknown(ctx);
+  if (input.skillId === 'times-more-vs-times' || input.skillId === 'div-reduce-times')
+    return explainTimesReduceNumber(ctx);
   if (input.skillId === 'wp-times-then-sub' || input.skillId === 'wp-divide-then-sub')
     return explainTwoStep(ctx);
   if (input.skillId === 'geo-midpoint-length') return explainMidpoint(ctx);

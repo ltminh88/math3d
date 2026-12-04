@@ -2,10 +2,13 @@
 // Geometry and measurement skills get their generators in phase 02 (src/geometry, src/measurement).
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
-import { exprBrackets, exprFromStory, exprOrder } from './expression-generators';
+import { exprChooseSign } from './expr-choose-sign-generators';
+import { exprBracketsWithForms, exprOrderWithForms } from './expr-compare-convenient-generators';
+import { exprFromStory } from './expression-generators';
 import { chooseAllCorrect, tfExplain } from './logic-statement-generators';
 import type { ReasoningGenerator, ReasoningItem } from './reasoning-types';
 import { divRemCeil, divRemFloor } from './remainder-generators';
+import { timesMoreVsTimes } from './times-more-vs-times-generators';
 import {
   patternAdd,
   patternSkipCount,
@@ -42,12 +45,14 @@ const GENERATORS: Readonly<Record<string, ReasoningGenerator>> = {
   'pattern-add': patternAdd,
   'pattern-sub': patternSub,
   'pattern-skip-count': patternSkipCount,
-  'expr-order': exprOrder,
-  'expr-brackets': exprBrackets,
+  'expr-order': exprOrderWithForms,
+  'expr-brackets': exprBracketsWithForms,
   'expr-from-story': exprFromStory,
   'choose-all-correct': chooseAllCorrect,
   'tf-explain': tfExplain,
   'wp-difference-compare': wpDifferenceCompare,
+  'times-more-vs-times': timesMoreVsTimes,
+  'expr-choose-sign': exprChooseSign,
 };
 
 /** The reasoning skills (catalog order) that have a generator. */
