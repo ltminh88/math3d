@@ -40,10 +40,10 @@ export class StepMissBudget {
   /** `keepRung`: the hint rung carries over to the next step (one ladder for the whole round). */
   constructor(private readonly keepRung = false) {}
 
-  /** A miss on the live step; true when it was the step's third, or `maxAttempts`-th (show its answer, move on). */
-  miss(maxAttempts?: number): boolean {
+  /** A miss on the live step; true when it was the step's third (show its answer, move on). */
+  miss(): boolean {
     this.totalMisses += 1;
-    this.hint = recordWrong(this.hint, maxAttempts);
+    this.hint = recordWrong(this.hint);
     return this.hint.revealed;
   }
 

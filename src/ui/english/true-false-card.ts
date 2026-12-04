@@ -1,6 +1,7 @@
 // True/false card (LOOK workbook): the picture row, the sentence (the run's "🔊 Nghe" button
 // reads it) and two big buttons, ✓ Đúng and ✗ Sai, each with icon and text so colour is never
-// the only cue. A wrong tap stays tappable; the right tap locks the card.
+// the only cue. A wrong tap disables that button, so the child taps the other one; the right tap
+// locks the card. No help: removing the wrong button would give the answer away.
 import type { TrueFalseItem } from '../../english/english-types';
 import { createUiButton } from '../kit/ui-button';
 import { pictureEl } from './english-picture';
@@ -55,8 +56,9 @@ export function mountTrueFalseCard(
             button.classList.add('correct');
             for (const b of buttons) b.disabled = true;
             hooks.onSolved();
-          } else if (!verdict.reveal) {
-            button.classList.add('wrong');
+          } else {
+            button.disabled = true;
+            if (!verdict.reveal) button.classList.add('wrong');
           }
         },
       },
@@ -85,13 +87,7 @@ export function mountTrueFalseCard(
       for (const b of buttons) b.disabled = true;
       answerButton.classList.add('correct');
     },
-    helpOnce() {
-      if (done) return;
-      const wrong = buttons.find((b) => b !== answerButton && !b.disabled);
-      if (!wrong) return;
-      wrong.disabled = true;
-      wrong.classList.add('eliminated');
-    },
+    helpOnce() {},
     showGloss() {
       renderGloss(gloss, options, doc);
     },

@@ -24,9 +24,10 @@ describe('true-false widget text', () => {
     expect(words).toContain('ball');
   });
 
-  it('shows the answer after two misses; every other kind keeps three', () => {
+  it('only true-false is a two-choice kind: no hint, and any miss pays nothing', () => {
     for (const [kind, traits] of Object.entries(ENGLISH_KIND_TRAITS)) {
-      expect(traits.revealAfterMisses, kind).toBe(kind === 'true-false' ? 2 : 3);
+      expect(traits.twoChoice, kind).toBe(kind === 'true-false');
+      expect(Object.keys(traits), kind).not.toContain('revealAfterMisses');
     }
   });
 });

@@ -106,6 +106,8 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   // R143: the hint is usable before the first miss — a button disabled
   // until the first mistake is why "Gợi ý" looked dead when tapped.
   shell.hintButton.disabled = false;
+  const { twoChoice } = kindTraits(item.kind);
+  shell.hintButton.hidden = twoChoice;
 
   let widget: EnglishWidget | null = null;
   const hooks: EnglishWidgetHooks = {
@@ -116,11 +118,10 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
       const checked = checkAnswer(item, attempt);
       if (checked.correct) return { correct: true, reveal: false };
       if (checked.wrongPickIndex !== null) wrongAnswers.push(checked.wrongPickIndex);
-      const { revealAfterMisses } = kindTraits(item.kind);
-      if (budget.miss(revealAfterMisses)) {
+      if (budget.miss()) {
         widget?.revealAnswer();
         widget?.showGloss();
-        shell.say(tei(revealAfterMisses === 2 ? 'revealedAfterTwo' : 'revealed'));
+        shell.say(tei('revealed'));
         shell.hintButton.disabled = true;
         shell.nextButton.hidden = false;
         return { correct: false, reveal: true };
@@ -160,7 +161,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   if (!appSettings.get().sound) ctx.speech.promptMutedOnce();
 
   shell.hintButton.onclick = () => {
-    if (!widget || shell.nextButton.hidden === false) return;
+    if (!widget || twoChoice || shell.nextButton.hidden === false) return;
     const rung = budget.takeHint(2);
     ctx.setLive({
       round: ctx.round + 1,
@@ -200,6 +201,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     budgetMisses: result.misses,
     traceMisses,
     isTrace: item.kind === 'trace-letter',
+    isTwoChoice: twoChoice,
     usedHint: result.usedHint,
     firstTry: result.firstTry,
   });

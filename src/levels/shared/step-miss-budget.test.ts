@@ -58,16 +58,4 @@ describe('StepMissBudget', () => {
       misses: 0,
     });
   });
-
-  it('a two-choice step can show its answer on the second miss', () => {
-    const budget = new StepMissBudget();
-    expect(budget.miss(2)).toBe(false);
-    expect(budget.miss(2)).toBe(true);
-    expect(budget.result()).toEqual({
-      correct: false,
-      firstTry: false,
-      usedHint: true,
-      misses: 2,
-    });
-  });
 });
