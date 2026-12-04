@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { itemFingerprint } from '../practice/item-fingerprint';
+import { checkElapsedForm, elapsedFormOf } from './clock-elapsed-form-oracle';
 import { TIME_SKILLS, timeItemForSkill } from './time-item-for-skill';
 import type { TimeItem } from './time-scene-types';
 import { clockOf, correctSequence, faceMinutes, lastValue, stepValue } from './time-test-oracles';
@@ -60,7 +61,8 @@ const ORACLE: Record<string, (i: TimeItem, tier: SkillTier) => void> = {
     const expected = (morning ? s.h : s.h + 12) * 60 + s.m;
     expect(stepValue(i.steps[0])).toBe(expected);
   },
-  'clock-elapsed-minutes': (i) => {
+  'clock-elapsed-minutes': (i, tier) => {
+    if (elapsedFormOf(i)) return void checkElapsedForm(i, tier);
     const s = clockOf(i);
     const start = faceMinutes(s.h, s.m);
     const endRaw = faceMinutes(s.endH ?? 1, s.endM ?? 0);
@@ -170,5 +172,16 @@ describe('time generators (clock skills)', () => {
       expect(kem.size, `${skillId} draws kem items`).toBeGreaterThan(0);
       for (const fp of kem) expect(plain.has(fp), `${skillId} kem/plain collision`).toBe(false);
     }
+  });
+
+  it('12-hour digital options stay on the face (no "0:35" near miss after 12:30)', () => {
+    for (const skillId of ['clock-read-hour-half', 'clock-read-5min', 'clock-read-minute'])
+      for (const tier of [1, 2, 3] as SkillTier[])
+        for (let seed = 0; seed < 1000; seed++) {
+          const step = timeItemForSkill(skillId, mulberry32(seed), tier).steps[0];
+          if (step?.kind !== 'choice') continue;
+          for (const o of step.options)
+            if (o.label.key === 'digital') expect(Number(o.label.params?.h)).toBeGreaterThan(0);
+        }
   });
 });

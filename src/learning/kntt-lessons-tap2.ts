@@ -44,7 +44,7 @@ export const KNTT_LESSONS_TAP2: readonly KnttLesson[] = Object.freeze([
   { n: 76, book: 2, topic: 16, titleVi: 'Ôn tập các số đến 100 000', titleEn: 'Review numbers to 100 000', kind: 'mix', mixOf: [45, 46, 47, 48, 59, 60, 61], practicable: true },
   { n: 77, book: 2, topic: 16, titleVi: 'Ôn tập cộng, trừ trong phạm vi 100 000', titleEn: 'Review addition and subtraction within 100 000', kind: 'mix', mixOf: [54, 55, 63, 64], practicable: true },
   { n: 78, book: 2, topic: 16, titleVi: 'Ôn tập nhân, chia trong phạm vi 100 000', titleEn: 'Review multiplication and division within 100 000', kind: 'mix', mixOf: [56, 57, 70, 71], practicable: true },
-  { n: 79, book: 2, topic: 16, titleVi: 'Ôn tập hình học và đo lường', titleEn: 'Review geometry and measurement', kind: 'mix', mixOf: [16, 17, 18, 19, 21, 30, 31, 32, 33, 34, 50, 51, 52], practicable: true },
+  { n: 79, book: 2, topic: 16, titleVi: 'Ôn tập hình học và đo lường', titleEn: 'Review geometry and measurement', kind: 'mix', mixOf: [16, 17, 18, 19, 21, 30, 31, 32, 33, 34, 50, 51, 52, 66], practicable: true },
   { n: 80, book: 2, topic: 16, titleVi: 'Ôn tập bảng số liệu, khả năng xảy ra', titleEn: 'Review data tables and chance', kind: 'mix', mixOf: [73, 74], practicable: true },
   { n: 81, book: 2, topic: 16, titleVi: 'Ôn tập chung', titleEn: 'General review', kind: 'mix', mixOf: [49, 53, 58, 62, 65, 69, 72, 75, 76, 77, 78, 79, 80], practicable: true },
 ]);

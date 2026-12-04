@@ -84,7 +84,7 @@ export function labelChoiceStep(
 /** Shift a 12-hour-face time by `delta` minutes (wraps the hour, never leaves 1..12). */
 const shiftFace = (h: number, m: number, delta: number): { h: number; m: number } => {
   const total = (h === 12 ? 720 : h * 60) + m + delta;
-  return clock12(((total - 1) % 720) + 1);
+  return clock12(((((total - 60) % 720) + 720) % 720) + 60);
 };
 
 /** Shift a 24-hour time by `delta` minutes (wraps at midnight). */

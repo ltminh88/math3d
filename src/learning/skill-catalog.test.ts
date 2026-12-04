@@ -161,7 +161,7 @@ describe('skill catalog', () => {
       'fraction-of-set-number',
       'fraction-wp',
     ]);
-    // Time landed in phase 13 (B66, B47): its ten skills are in the catalog.
+    // Time landed in phase 13 (B66, B47); Toán P6 appends time-unit-convert.
     expect(skillsOfFamily('time')).toEqual([
       'clock-read-hour-half',
       'clock-read-5min',
@@ -174,6 +174,7 @@ describe('skill catalog', () => {
       'calendar-weekday',
       'calendar-days-between',
       'time-set-clock',
+      'time-unit-convert',
     ]);
     // Money landed in phase 14 (B68): its six skills are in the catalog.
     expect(skillsOfFamily('money')).toEqual([

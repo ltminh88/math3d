@@ -1,14 +1,27 @@
 // Elapsed minutes between two clocks and ordering digital times.
 // (Phase 6: tách từ clock-generators.ts — đọc/xem giờ ở clock-read-generators.ts.)
+// Toán P6: clock-elapsed-minutes also draws the end-after / start-before forms
+// (clock-end-start-generators.ts); the duration form keeps half of the draws.
 import { pick, shuffle } from '../learning/seeded-rng';
+import { type FormOption, pickForm } from '../practice/item-form-picker';
 import { type Candidate, numberChoiceStep, ref } from '../reasoning/reasoning-distractors';
+import { endStartItem } from './clock-end-start-generators';
 import { clockScene, labelChoiceStep, seqLabel, timeItem, timeSceneItem } from './time-distractors';
 import { clock12, digitalText } from './time-ranges';
 import type { TimeGenerator } from './time-scene-types';
 
 const FIVE_MIN = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55] as const;
 
+const ELAPSED_FORMS: readonly FormOption<'duration' | 'end' | 'start'>[] = [
+  { form: 'duration', minTier: 1 },
+  { form: 'duration', minTier: 1 },
+  { form: 'end', minTier: 1 },
+  { form: 'start', minTier: 1 },
+];
+
 export const clockElapsedMinutes: TimeGenerator = (rng, tier) => {
+  const form = pickForm(rng, tier, ELAPSED_FORMS);
+  if (form !== 'duration') return endStartItem(rng, tier, form);
   const startH = pick(rng, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] as const);
   // T1 stays inside one hour, so the start minute leaves room for at least 5 minutes.
   const startM =
