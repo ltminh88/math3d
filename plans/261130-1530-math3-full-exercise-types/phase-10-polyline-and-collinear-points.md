@@ -15,7 +15,7 @@
   B7 B28 B43 B58; B8 via mixOf 7) and `geo-collinear` (which three points lie on one line,
   B7 B16; B79 via mixOf 16).
 - Priority: P3 (author priority 5)
-- Implementation status: pending
+- Implementation status: done (#150)
 - Review status: not reviewed
 - Owner: muse-min · Effort: 1.5d · Stackable on: 9 (append next to geometry entries in `skill-catalog.ts`)
 

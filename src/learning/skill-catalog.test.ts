@@ -102,8 +102,9 @@ describe('skill catalog', () => {
     // Arithmetic landed in phase 09 (B2, B54-55, B63-64), grew in phase 10
     // (B23, B26, B36, B37) and in phase 11 (B56, B57, B70, B71), and gained
     // five B2 formats in boost Phase 1A, one more in boost Phase 2A and
-    // three more in boost Phase 3A (match + the two bug-choice ranges): its
-    // forty-six skills are in the catalog, in entries order.
+    // three more in boost Phase 3A (match + the two bug-choice ranges), and two
+    // table-fact skills in Math plan Phase 8: its forty-eight skills are in the
+    // catalog, in entries order.
     expect(skillsOfFamily('arithmetic')).toEqual([
       'add-sub-mental-round',
       'add-sub-1000',
@@ -151,6 +152,8 @@ describe('skill catalog', () => {
       'add-sub-match',
       'add-sub-10000-bug-choice',
       'add-sub-100000-bug-choice',
+      'mul-div-zero-one',
+      'table-facts-compare',
     ]);
     // Fraction landed in phase 12 (B14): its six skills are in the catalog.
     expect(skillsOfFamily('fraction')).toEqual([
@@ -161,7 +164,7 @@ describe('skill catalog', () => {
       'fraction-of-set-number',
       'fraction-wp',
     ]);
-    // Time landed in phase 13 (B66, B47): its ten skills are in the catalog.
+    // Time landed in phase 13 (B66, B47); Toán P6 appends time-unit-convert.
     expect(skillsOfFamily('time')).toEqual([
       'clock-read-hour-half',
       'clock-read-5min',
@@ -174,6 +177,7 @@ describe('skill catalog', () => {
       'calendar-weekday',
       'calendar-days-between',
       'time-set-clock',
+      'time-unit-convert',
     ]);
     // Money landed in phase 14 (B68): its six skills are in the catalog.
     expect(skillsOfFamily('money')).toEqual([

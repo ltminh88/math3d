@@ -25,8 +25,15 @@ function checkOptions(step: ReasoningStep, where: string): void {
   }
 }
 
-/** Shape, number cap and scene checks shared by all generator sweeps. */
-export function sweepItem(item: TimeItem, skillId: string, tier: SkillTier, seed: number): void {
+/** Shape, number cap and scene checks shared by all generator sweeps. `cap` is 100 for
+ * every time skill except time-unit-convert (M8: 3 giờ = 180 phút, cap 200). */
+export function sweepItem(
+  item: TimeItem,
+  skillId: string,
+  tier: SkillTier,
+  seed: number,
+  cap = 100,
+): void {
   const where = `${skillId} t${tier} #${seed}`;
   expect(item.skillId).toBe(skillId);
   expect(item.tier).toBe(tier);
@@ -40,7 +47,7 @@ export function sweepItem(item: TimeItem, skillId: string, tier: SkillTier, seed
   }
   for (const n of allNumbers(item)) {
     expect(Number.isInteger(n), `${where}: ${n}`).toBe(true);
-    expect(n >= 0 && n <= 100, `${where}: ${n}`).toBe(true);
+    expect(n >= 0 && n <= cap, `${where}: ${n}`).toBe(true);
   }
   for (const step of item.steps) checkOptions(step, where);
   const scene = item.scene;

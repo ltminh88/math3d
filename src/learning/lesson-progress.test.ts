@@ -68,7 +68,7 @@ describe('lessonStars', () => {
     expect(lessonStars(14, statsOf(keys, 4))).toBe(3);
   });
 
-  it('B66: 0-3 by hand (phase 13 time skills)', () => {
+  it('B66: 0-3 by hand (phase 13 time skills + Toán P6 time-unit-convert)', () => {
     const keys = [
       'sk:clock-read-hour-half',
       'sk:clock-read-5min',
@@ -80,6 +80,7 @@ describe('lessonStars', () => {
       'sk:calendar-weekday',
       'sk:calendar-days-between',
       'sk:time-set-clock',
+      'sk:time-unit-convert',
     ] as const;
     expect(lessonStars(66, {})).toBe(0);
     expect(lessonStars(66, statsOf(keys, 2))).toBe(1); // all attempted, none >= 3

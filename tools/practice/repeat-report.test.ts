@@ -324,6 +324,41 @@ describe('repeat meter guard', () => {
       expect(countSkill('geo-collinear', tier, POOL_OPTS).distinct).toBeGreaterThanOrEqual(1500);
     }
   }, 60_000);
+  it('Toán P6: time forms and time-unit-convert pools clear their bars', () => {
+    // Measured 2026-12-04 (2000 draws). clock-elapsed-minutes before -> after the
+    // end-after / start-before forms: 529 / 1123 / 1385 -> 719 / 1156 / 1328 (T3 dips:
+    // half the draws now come from realistic activity windows). The T1 bar sits above
+    // the old pool, so dropping a form fails loudly. time-set-clock (kem-set from T2):
+    // 48 / 204 / 817. time-unit-convert: 14 / 123 / 177 — T1 is curriculum-bound
+    // (3 + 3 + 5 + 3 "a big unit = ? small units" facts), pinned as its ceiling.
+    const bars: Record<string, readonly [number, number, number]> = {
+      'clock-elapsed-minutes': [650, 1050, 1200],
+      'time-set-clock': [48, 180, 750],
+      'time-unit-convert': [14, 110, 160],
+    };
+    for (const [skillId, want] of Object.entries(bars))
+      for (const tier of [1, 2, 3] as const)
+        expect(
+          countSkill(skillId, tier, POOL_OPTS).distinct,
+          `${skillId} t${tier}`,
+        ).toBeGreaterThanOrEqual(want[tier - 1] as number);
+  }, 60_000);
+  it('Toán P8: the two table-fact skills clear their bars', () => {
+    // Measured 2026-12-04 (2000 draws). mul-div-zero-one: 54 / 918 / 732 — T1 is
+    // curriculum-bound (6 rules × n = 2..10, the rule-calc form only), pinned as its
+    // ceiling; T2 adds a classmate's claim, T3 the missing number. table-facts-compare:
+    // 304 / 1237 / 1108 (T1 compares facts of tables 2 and 5 only).
+    const bars: Record<string, readonly [number, number, number]> = {
+      'mul-div-zero-one': [54, 850, 680],
+      'table-facts-compare': [280, 1150, 1000],
+    };
+    for (const [skillId, want] of Object.entries(bars))
+      for (const tier of [1, 2, 3] as const)
+        expect(
+          countSkill(skillId, tier, POOL_OPTS).distinct,
+          `${skillId} t${tier}`,
+        ).toBeGreaterThanOrEqual(want[tier - 1] as number);
+  }, 60_000);
   it('phase 05: the four new length forms widen their pools', () => {
     // Phase 5 adds one form per skill (unit-expr, choose-drawing,
     // mixed-units, from-perimeter). Each bar sits between the pre-Phase-5
@@ -388,15 +423,18 @@ describe('repeat meter guard', () => {
     // R188 target: the table lessons under 10% — they are at zero.
     for (const n of [4, 5, 6, 9, 10, 11, 12]) expect(pct(n, true)).toBe(0);
     // Forms alone (no box advance) cut the table lessons by about a third.
-    expect(pct(4, false)).toBeCloseTo(0.633, 3);
+    // Toán P8: B4 drops 0.633 → 0.583 — table-facts-compare joins its keys.
+    expect(pct(4, false)).toBeCloseTo(0.583, 3);
     expect(pct(5, false)).toBeCloseTo(0.417, 3);
     for (const n of [14, 17, 32, 47, 56, 69, 78]) expect(pct(n, true)).toBe(0);
     const over2 = [4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 32, 41, 44, 47, 52, 56, 68, 69, 78];
     // R251: B32 drops out (0.000 with forms off) — the convert split form
     // (+3 prompts per direction) grew the ml pool past the repeat bar.
     // Phase 5: B44 drops out too (0.000) — the four new length forms widen
-    // the pool B44 draws through B35's mixOf(30).
-    expect(over2.filter((n) => pct(n, false) > 0.02)).toHaveLength(18);
+    // the pool B44 draws through B35's mixOf(30). Toán P6: B69 drops out
+    // (0.000) — the end-after / start-before forms and time-unit-convert widen
+    // the time pools it draws through mixOf(66).
+    expect(over2.filter((n) => pct(n, false) > 0.02)).toHaveLength(17);
     // With forms + box advance, only the three non-table lessons stay above 2%.
     expect(over2.filter((n) => pct(n, true) > 0.02)).toHaveLength(3);
     expect(pct(8, true)).toBe(0);

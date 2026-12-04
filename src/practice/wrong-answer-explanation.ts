@@ -23,6 +23,7 @@ import { explainMidpoint } from './wrong-answer-midpoint';
 import { explainMoney } from './wrong-answer-money';
 import { explainRemainder } from './wrong-answer-remainder';
 import type { WrongAnswerKey } from './wrong-answer-strings';
+import { TABLE_FACT_EXPLAINERS } from './wrong-answer-table-facts';
 import { explainTwoStep } from './wrong-answer-two-step';
 import { explainUnknown } from './wrong-answer-unknown';
 
@@ -81,6 +82,7 @@ for (const [bug, fn] of LENGTH_BUG_EXPLAINERS) bugExplainables.set(bug, fn);
 
 // Boost, Phase 1A: the add/sub lane's explainers, merged the same way.
 for (const [bug, fn] of ADD_SUB_BUG_EXPLAINERS) bugExplainables.set(bug, fn);
+for (const [bug, fn] of TABLE_FACT_EXPLAINERS) bugExplainables.set(bug, fn);
 
 export function registerBugExplainer(bug: Misconception, fn: BugExplainer): void {
   bugExplainables.set(bug, fn);
@@ -164,7 +166,12 @@ export function explainWrongAnswer(input: WrongAnswerInput): WrongAnswerExplanat
     input.skillId === 'fraction-of-set-circle'
   )
     return explainFraction(ctx);
-  if (input.skillId === 'roman-clock-hour' || input.skillId === 'clock-sang-chieu-24h')
+  if (
+    input.skillId === 'roman-clock-hour' ||
+    input.skillId === 'clock-sang-chieu-24h' ||
+    input.skillId === 'clock-read-5min' ||
+    input.skillId === 'clock-read-minute'
+  )
     return explainClock(ctx);
   if (
     input.skillId === 'money-change-back' ||

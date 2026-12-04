@@ -13,7 +13,7 @@
   sum of places (B46), missing digit that makes a comparison true (B60), make the largest/smallest
   number from digit cards (B45/B46), digit riddles (B62/B76).
 - Priority: P2 (author priority 4, groundwork for large add/sub)
-- Implementation status: pending
+- Implementation status: done (#148)
 - Review status: not reviewed
 - Owner: muse-min · Effort: 1.25d · Stackable on: 6 (disjoint folder)
 

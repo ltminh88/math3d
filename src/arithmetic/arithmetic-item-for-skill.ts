@@ -18,6 +18,7 @@ import { LARGE_DIV_GENERATORS, LARGE_MUL_GENERATORS } from './mul-div-large-gene
 import { LARGE_WP_GENERATORS } from './mul-div-large-word-problems';
 import { MUL_DIV_WP_GENERATORS } from './mul-div-word-problems';
 import { MUL_GENERATORS } from './mul-generators';
+import { TABLE_EXTRA_GENERATORS } from './table-extra-generators';
 
 export type ArithmeticGenerator = (rng: Rng, tier: SkillTier) => PracticeItem;
 
@@ -32,6 +33,7 @@ const GENERATORS: Readonly<Record<string, ArithmeticGenerator>> = {
   ...LARGE_WP_GENERATORS,
   ...MUL_DIV_WP_GENERATORS,
   ...MUL_DIV_FIND_ERROR_GENERATORS,
+  ...TABLE_EXTRA_GENERATORS,
 };
 
 /** The arithmetic skills, in catalog order (the entries list is the order). */

@@ -60,6 +60,7 @@ export type Misconception =
   | 'swapped-hands'
   | 'five-min-misread'
   | 'next-hour'
+  | 'kem-wrong-hour'
   | 'am-pm-12h'
   | 'inclusive-count'
   | 'wrong-month-length'
@@ -109,7 +110,14 @@ export type Misconception =
   | 'unit-factor'
   | 'dm-skipped'
   | 'mixed-concat'
-  | 'mixed-drop-big';
+  | 'mixed-drop-big'
+  // Table facts (Math plan Phase 8: src/arithmetic table-* generators)
+  | 'zero-rule'
+  | 'one-rule'
+  | 'compare-factors'
+  | 'sum-not-product'
+  | 'grid-wrong-row'
+  | 'grid-wrong-column';
 
 export interface ChoiceOption {
   readonly id: string;

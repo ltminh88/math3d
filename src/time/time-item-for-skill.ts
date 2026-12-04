@@ -4,17 +4,17 @@
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { calendarDaysBetween, calendarWeekday, monthsDaysCount } from './calendar-generators';
+import { clockElapsedMinutes, timesOrderDigital } from './clock-elapsed-generators';
 import {
-  clockElapsedMinutes,
   clockRead5min,
   clockReadHourHalf,
   clockReadMinute,
   clockSangChieu24h,
-  clockSetClock,
   romanClockHour,
-  timesOrderDigital,
-} from './clock-generators';
+} from './clock-read-generators';
+import { clockSetClock } from './clock-set-generators';
 import type { TimeGenerator, TimeItem } from './time-scene-types';
+import { timeUnitConvert } from './time-unit-convert-generators';
 
 const GENERATORS: Readonly<Record<string, TimeGenerator>> = {
   'clock-read-hour-half': clockReadHourHalf,
@@ -28,6 +28,7 @@ const GENERATORS: Readonly<Record<string, TimeGenerator>> = {
   'calendar-weekday': calendarWeekday,
   'calendar-days-between': calendarDaysBetween,
   'time-set-clock': clockSetClock,
+  'time-unit-convert': timeUnitConvert,
 };
 
 /** The time skills (catalog order) that have a generator. */
@@ -35,12 +36,14 @@ export const TIME_SKILLS: readonly string[] = Object.keys(GENERATORS);
 
 export const isTimeSkill = (id: string): boolean => id in GENERATORS;
 
-/** The time skills whose items carry no scene: months-days-count and times-order-digital
- * render in the shared dialog, and time-set-clock draws its own clock in the step widget. */
+/** The time skills whose items carry no scene: months-days-count, times-order-digital and
+ * time-unit-convert render in the shared dialog, and time-set-clock draws its own clock in
+ * the step widget. */
 export const TIME_SCENE_FREE_SKILLS: readonly string[] = Object.freeze([
   'months-days-count',
   'times-order-digital',
   'time-set-clock',
+  'time-unit-convert',
 ]);
 
 /** True when the skill's items never need a picture. */

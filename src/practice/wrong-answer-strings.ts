@@ -137,9 +137,13 @@ export const twa = defineStrings('wrongAnswer', {
     // Nhóm 6 — đồng hồ số La Mã / sáng–chiều (roman-clock-hour / clock-sang-chieu-24h)
     clockWrongPeriodAfternoon: 'Đồng hồ chỉ {h} giờ, mà đang buổi chiều. Bạn cộng thêm 12 giờ nhé.',
     clockWrongPeriodEvening: 'Đồng hồ chỉ {h} giờ, mà đang buổi tối. Bạn cộng thêm 12 giờ nhé.',
+    clockKemWrongHour:
+      'Kim giờ đã qua số {wrong} và đang gần tới số {h} rồi. Khi đọc giờ kém, mình đọc số giờ sắp tới nhé.',
     clockFiveMin: 'Kim phút đang ở vạch {mark}. Mỗi vạch là 5 phút nhé.',
     clockRomanSubtractive: 'Bạn nhìn lại chữ La Mã nhé, chữ I đứng trước hay sau chữ {big} đó?',
     clockNearHour: 'Bạn nhìn lại kim giờ nhé, nó gần số nào nhất?',
+    clockNearMinute: 'Bạn nhìn lại kim phút nhé, đếm từng vạch 5 phút.',
+    clockNearMinuteOne: 'Bạn nhìn lại kim phút nhé, đếm thêm từng vạch nhỏ, mỗi vạch là 1 phút.',
     clockSangChieuFallback:
       'Bạn xem buổi trong đề rồi cộng thêm 12 giờ nếu là buổi chiều hay tối nhé.',
     clockRomanFallback:
@@ -292,6 +296,20 @@ export const twa = defineStrings('wrongAnswer', {
       'Bạn đặt các chữ số chưa thẳng hàng. Mình viết số dưới sao cho hàng đơn vị thẳng hàng đơn vị nhé.',
     bugSecondRegroupDropped:
       'Bạn nhớ lần đầu rồi nhưng quên nhớ lần thứ hai. Mình tính từng hàng, có nhớ thì cộng vào hàng tiếp theo nhé.',
+    // Math plan Phase 8: table facts (mul-div-zero-one, table-facts-compare)
+    ruleTimesZero: '{n} × 0 nghĩa là {n} được lấy 0 lần. Không lấy lần nào thì được bao nhiêu nhỉ?',
+    ruleZeroTimes:
+      '0 × {n} nghĩa là 0 được lấy {n} lần: 0 + 0 + … Cộng toàn số 0 thì được bao nhiêu nhỉ?',
+    ruleZeroDivided: '0 : {n} giống như chia 0 cái kẹo cho {n} bạn. Mỗi bạn được mấy cái nhỉ?',
+    ruleTimesOne: '{n} × 1 nghĩa là {n} được lấy 1 lần. Lấy đúng 1 lần thì được bao nhiêu nhỉ?',
+    ruleOneTimes:
+      '1 × {n} nghĩa là 1 được lấy {n} lần: cộng {n} số 1 với nhau. Được bao nhiêu nhỉ?',
+    ruleDividedByOne: '{n} : 1 giống như chia {n} cái kẹo cho 1 bạn. Bạn ấy được mấy cái nhỉ?',
+    tableCompareFactors:
+      'Bạn mới so sánh hai số đứng đầu thôi. Mình tính kết quả mỗi bên trước rồi mới so sánh nhé.',
+    factorPairSum: 'Bạn đang cộng: {a} + {b} = {p}. Đề hỏi phép nhân có tích bằng {p} nhé.',
+    gridWrongRow: 'Số đó cùng cột nhưng khác hàng. Bạn dò theo hàng có số {r} ở đầu nhé.',
+    gridWrongColumn: 'Số đó cùng hàng nhưng khác cột. Bạn dò theo cột có số {c} ở trên cùng nhé.',
   },
   en: {
     unknownWrongInverseAdd:
@@ -426,9 +444,14 @@ export const twa = defineStrings('wrongAnswer', {
     clockWrongPeriodAfternoon:
       'The clock shows {h} o’clock, and it is the afternoon. Add 12 hours.',
     clockWrongPeriodEvening: 'The clock shows {h} o’clock, and it is the evening. Add 12 hours.',
+    clockKemWrongHour:
+      'The hour hand has passed {wrong} and is almost at {h}. When the time is "minutes to", read the hour that is coming.',
     clockFiveMin: 'The minute hand is on mark {mark}. Each mark is 5 minutes.',
     clockRomanSubtractive: 'Look at the Roman numeral again — is the I before or after the {big}?',
     clockNearHour: 'Look at the hour hand again — which number is it closest to?',
+    clockNearMinute: 'Look at the minute hand again and count the marks in fives.',
+    clockNearMinuteOne:
+      'Look at the minute hand again and count the small marks — each one is 1 minute.',
     clockSangChieuFallback:
       'Check whether it is morning or afternoon first, then add 12 hours for the afternoon or evening.',
     clockRomanFallback:
@@ -583,6 +606,20 @@ export const twa = defineStrings('wrongAnswer', {
       'Your digits are not lined up. Write the lower number so the units line up under the units.',
     bugSecondRegroupDropped:
       'You remembered the first carry but forgot the second one. Work column by column and carry every regroup into the next column.',
+    ruleTimesZero: '{n} × 0 means {n} taken 0 times. If you take it no times, how much do you get?',
+    ruleZeroTimes: '0 × {n} means 0 taken {n} times: 0 + 0 + … What do you get adding only zeros?',
+    ruleZeroDivided: '0 : {n} is like sharing 0 sweets among {n} friends. How many does each get?',
+    ruleTimesOne: '{n} × 1 means {n} taken once. Taken just once, how much is it?',
+    ruleOneTimes: '1 × {n} means 1 taken {n} times: add {n} ones together. What do you get?',
+    ruleDividedByOne:
+      '{n} : 1 is like giving {n} sweets to 1 friend. How many does that friend get?',
+    tableCompareFactors:
+      'You only compared the first numbers. Work out each side first, then compare.',
+    factorPairSum: 'You are adding: {a} + {b} = {p}. The question asks for a product of {p}.',
+    gridWrongRow:
+      'That number is in the right column but the wrong row. Follow the row that starts with {r}.',
+    gridWrongColumn:
+      'That number is in the right row but the wrong column. Follow the column headed {c}.',
   },
 });
 
