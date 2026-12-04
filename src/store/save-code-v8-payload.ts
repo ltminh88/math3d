@@ -1,5 +1,7 @@
 // M3D8 payload (written by export since two-child-profiles phase 1): M3D7's fields plus
 //   p [learner, nickname] — the child the code was exported from.
+// M3D8 also has its own level set (M3D8_LEVELS). M3D3_LEVELS stays frozen for M3D3–M3D7, so
+// an M3D7 or older code that names a later level still drops it and imports the rest.
 // An import still lands in the child chosen on the device (that child keeps its name and
 // learner); the owner only lets the import dialog say whose code it is. M3D1–M3D7 carry no
 // owner and decode exactly as shipped.
@@ -9,8 +11,10 @@ import {
   isPlainObject,
   type SaveCodeAudio,
   type SaveCodeImport,
+  snapshotToCompactFields,
 } from './save-code-v2-payload';
-import { compactV7ToImport, snapshotToCompactV7 } from './save-code-v7-payload';
+import { M3D3_LEVELS } from './save-code-v3-payload';
+import { compactV7FieldsToImport, snapshotToCompactV7 } from './save-code-v7-payload';
 import { type LearnerKind, learnerOf } from './save-schema';
 
 export interface SaveCodeOwner {
@@ -18,15 +22,19 @@ export interface SaveCodeOwner {
   nickname: string;
 }
 
+/** Every M3D7 level plus the Look workbook slot. */
+export const M3D8_LEVELS: readonly string[] = [...M3D3_LEVELS, 'look-wb'];
+const LEVEL_SET: ReadonlySet<string> = new Set(M3D8_LEVELS);
+
 const MAX_NICKNAME_CHARS = 40;
 // biome-ignore lint/suspicious/noControlCharactersInRegex: rejecting control characters is the point
 const CONTROL_CHARS = /[\u0000-\u001f\u007f]/;
 
 export function snapshotToCompactV8(snapshot: GameSnapshot, audio: SaveCodeAudio): Compact {
-  return {
-    ...snapshotToCompactV7(snapshot, audio),
-    p: [learnerOf(snapshot.profile), snapshot.profile.nickname],
-  };
+  const out = snapshotToCompactV7(snapshot, audio);
+  const { l } = snapshotToCompactFields(snapshot, audio, LEVEL_SET);
+  if (l) out.l = l;
+  return { ...out, p: [learnerOf(snapshot.profile), snapshot.profile.nickname] };
 }
 
 function decodeOwner(raw: unknown): SaveCodeOwner | null {
@@ -45,6 +53,6 @@ export function compactV8ToImport(
   if (!isPlainObject(raw)) return null;
   const { p, ...fields } = raw;
   const owner = decodeOwner(p);
-  const data = owner && compactV7ToImport(fields);
+  const data = owner && compactV7FieldsToImport(fields, LEVEL_SET);
   return owner && data ? { data, owner } : null;
 }

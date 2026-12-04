@@ -1,10 +1,10 @@
 // M3D3 save-code payload (written by export since chapter 2): every M3D2 field
 // (save-code-v2-payload.ts) for the chapter-2 level set, plus
 //   k skill tuples (save-code-v3-skills.ts)
-// The level set below is shared by every version (v3–v6) and grows with new gates: chapter 3
-// added market and numberfort, the English island (1A) added island, and Look (Phase 3) added look. That is safe because export always writes the newest version,
-// whose decoder has been lenient since M3D5, and no v3/v4 code written before chapter 3 can
-// contain the new levels. Decoding of the old versions stays strict, like M3D2.
+// The level set below is shared by M3D3–M3D7 and grew with new gates: chapter 3 added market
+// and numberfort, the English island (1A) added island, and Look (Phase 3) added look. It is
+// frozen now: a later level goes into the newest version's own set (M3D8_LEVELS,
+// save-code-v8-payload.ts). Decoding of M3D3/M3D4 stays strict, like M3D2.
 import { BRIDGE_LEVEL_ID } from './legacy-save-import';
 import type { GameSnapshot } from './progress-repository';
 import {
