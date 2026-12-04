@@ -13,6 +13,8 @@ export const MATH_TOPIC_STICKER_EMOJI: Readonly<Record<string, string>> = {
   'expr-order': '🧮',
   'expr-brackets': '🔣',
   'expr-from-story': '📖',
+  'expr-choose-sign': '❓',
+  'times-more-vs-times': '🔁',
   'choose-all-correct': '✅',
   'tf-explain': '💡',
   'wp-times-then-add': '🛒',
