@@ -1,8 +1,8 @@
 # Development roadmap
 
-Status snapshot 2026-11-30. The math batches are tracked in
+Status snapshot 2026-12-05. The math batches are tracked in
 `docs/project-changelog.md`; this file tracks the English work (island + two modes),
-which is the open tail of the repo. Nothing here starts without a reviewer TASK or a
+which is the open tail of the repo, plus the math follow-ups the last re-audit left. Nothing here starts without a reviewer TASK or a
 direct order from the author.
 
 ## English Island (parent plan)
@@ -35,6 +35,23 @@ Plan: `plans/261126-2130-english-two-modes-look-island/`.
 | R180 | Daily speaker looks in both audio maps | done (#121) |
 | 6 | Per-book pack function | pending — reviewer |
 | 7 | Parity + docs | docs done (this PR); parity pending — reviewer |
+
+## Toán 3 KNTT: đủ dạng bài (math)
+
+Plan: `plans/261130-1530-math3-full-exercise-types/`. Phases 1–11 merged (#127, #135,
+#137, #138, #140, #148, #149, #150, #161, #162, #163, #165); Phase 12 re-audit + docs done.
+Coverage: 98,2 % of machine-doable exercise-type uses (75 / 81 lessons fully covered, 5
+partial, 1 drawing-only). Parity recapture after the UI merges stays with the reviewer.
+
+Proposed follow-ups (not planned; from `reports/audit-math-sgk-coverage-after.md`):
+
+| Lesson | Gap | Proposal |
+|---|---|---|
+| B7 | grade-2 clock, calendar, kg reading | link the existing clock/calendar skills to B7; a kg reading form (author decision, M4) |
+| B34 | combine jugs to reach a volume | `pick-jugs` form in `meas-ml-calc` (T3) |
+| B42 | filter ×/: and bracket expressions by a threshold | filter form for `expr-order` / `expr-brackets` (T3) |
+| B46 | digit cards | link `num-place-value-10000` to B46 (author decision) |
+| B80 | data table with money | money context for `table-read` / `table-sums` |
 
 ## What "pending — reviewer" means
 

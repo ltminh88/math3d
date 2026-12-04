@@ -11,7 +11,7 @@
   only), add a form-count check to the lesson-coverage test, update docs and the changelog; the
   reviewer recaptures parity after each `parity-change` merge (1, 3, 10, 11; 6 and 7 if their shots move).
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (2026-12-05, branch `reviewer/math3-p12-reaudit`; after-audit in `reports/audit-math-sgk-coverage-after.md`)
 - Review status: not reviewed
 - Owner: muse-min (audit + docs), reviewer (parity) · Effort: 0.5d · Stackable on: no
 
@@ -51,12 +51,12 @@
 6. Docs + changelog; gates; PR. Reviewer confirms parity is green on main.
 
 ## Todo list
-- [ ] After-audit written, % computed
-- [ ] Remaining gaps justified
-- [ ] Form-count test
-- [ ] Docs + changelog
+- [x] After-audit written, % computed
+- [x] Remaining gaps justified
+- [x] Form-count test
+- [x] Docs + changelog
 - [ ] Parity green (reviewer)
-- [ ] Plan status → done
+- [x] Plan status → done
 
 ## Success Criteria
 - ≥ 95% of exercise-type uses covered, or a follow-up plan names exactly what is missing.

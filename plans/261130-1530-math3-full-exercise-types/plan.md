@@ -1,7 +1,7 @@
 ---
 title: "Toán 3 KNTT: đủ dạng bài tập"
 description: "Close the exercise-type gaps found by the SGK coverage audit: large-number add/sub formats, mass/volume/time conversions, number sequences, table and expression forms, polyline/collinear/solids; re-audit to >= 95%"
-status: pending
+status: done
 priority: P1
 effort: 15.5d
 branch: main
@@ -27,13 +27,13 @@ skill ids append-only; files < 200 lines (split before adding).
 | 3 | [Large add/sub: unknowns, missing digit, filter](phase-03-large-add-sub-unknowns-and-missing-digit.md) | muse-min | 2 | 2 | 1.25d | done (#138) |
 | 4 | [Mass + volume: kg↔g, l↔ml, unit expressions, estimate](phase-04-mass-volume-conversion-and-estimation.md) | muse-min | 1 | 3 | 1.5d | done (#140) |
 | 5 | [Length relink + length/perimeter forms](phase-05-length-relink-and-perimeter-forms.md) | muse-min | 4 | 4 | 1.25d | done (#149) |
-| 6 | [Time: conversions, "kém", after/before N min](phase-06-time-conversions-and-elapsed.md) | muse-min | 1 | 5 | 1.5d | in review (#161) |
+| 6 | [Time: conversions, "kém", after/before N min](phase-06-time-conversions-and-elapsed.md) | muse-min | 1 | 5 | 1.5d | done (#161) |
 | 7 | [Numbers 4–5 digits: neighbours, sequences, cards](phase-07-large-number-sequences-and-neighbours.md) | muse-min | 1 | 6 | 1.25d | done (#148) |
-| 8 | [Tables: ×/÷ 0 and 1, compare products, grid](phase-08-table-facts-zero-one-and-compare.md) | muse-min | 3 merged | 7 | 1.25d | done (branch `reviewer/math3-p08-tables`) |
-| 9 | [Gấp/giảm, choose sign, compare expr, convenient, missing digit ×÷](phase-09-times-reduce-signs-and-expressions.md) | muse-min | 8 | 8 | 1.5d | done (branch `reviewer/math3-p09-expressions`) |
+| 8 | [Tables: ×/÷ 0 and 1, compare products, grid](phase-08-table-facts-zero-one-and-compare.md) | muse-min | 3 merged | 7 | 1.25d | done (#162) |
+| 9 | [Gấp/giảm, choose sign, compare expr, convenient, missing digit ×÷](phase-09-times-reduce-signs-and-expressions.md) | muse-min | 8 | 8 | 1.5d | done (#163) |
 | 10 | [Geometry: polyline scene + collinear points](phase-10-polyline-and-collinear-points.md) | muse-min | 1 | 9 | 1.5d | done (#150) |
-| 11 | [Geometry: cylinder/sphere, vertex/edge names, cm²](phase-11-solids-shape-parts-and-square-cm.md) | muse-min | 10 | 10 | 1.25d | done (branch `reviewer/math3-p11-solids`) |
-| 12 | [Re-audit + docs (+ reviewer parity)](phase-12-re-audit-docs-and-parity.md) | muse-min (docs), reviewer (parity) | 1–11 merged | no | 0.5d | pending |
+| 11 | [Geometry: cylinder/sphere, vertex/edge names, cm²](phase-11-solids-shape-parts-and-square-cm.md) | muse-min | 10 | 10 | 1.25d | done (#165) |
+| 12 | [Re-audit + docs (+ reviewer parity)](phase-12-re-audit-docs-and-parity.md) | muse-min (docs), reviewer (parity) | 1–11 merged | no | 0.5d | done (re-audit 98,2 %; parity: reviewer) |
 
 **Stacking (protocol rule 11):** "stackable on N" = branch N+1 from N's branch while N is in CI.
 Stacked pairs share no heavily edited file, only append-only lines (skill entries, form tables,
