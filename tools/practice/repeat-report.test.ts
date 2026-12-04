@@ -519,10 +519,13 @@ describe('3B repeat rows', () => {
 /**
  * LOOK workbook repeat rows: the workbook kinds draw from their own banks, not a stage map, so
  * each row generates from its workbook skill directly. The signature is what the child sees: the
- * pictures and the sentence. Measured 2026-12-04 with the report params (2000 draws): true-false
- * 766; the bar keeps a margin under it.
+ * pictures and the sentence. Measured 2026-12-05 with the report params (2000 draws): true-false
+ * 1078 at stage 21, where it knows every object; the bar keeps a margin under it.
  */
 const MIN_TRUE_FALSE_DISTINCT = 650;
+/** true-false at stage 2, the first stage that plays it: it knows only the four U1 objects, so it
+ * reaches 183 (measured 2026-12-05 the same way); the bar keeps a margin under it. */
+const MIN_TRUE_FALSE_FIRST_DISTINCT = 150;
 /**
  * number-pictures, measured 2026-12-04 the same way: stage 6 (the first stage with the words for
  * a story) reaches all 10 boards its one story allows (2 forms × 5 non-story shuffles); stage 21
@@ -555,14 +558,19 @@ const MIN_SENTENCE_BUILDER_FIRST_DISTINCT = 12;
 const MIN_SENTENCE_BUILDER_DISTINCT = 76;
 
 describe('LOOK workbook repeat rows', () => {
-  it('true-false clears its distinct-items bar', () => {
-    const unit = lookWbUnitForStage(1);
-    const count = countSignatures((rng) => {
-      const item = generateItem('en-lwb-true-false', 'true-false', 1, unit, rng);
-      if (item.kind !== 'true-false') throw new Error(`unexpected kind ${item.kind}`);
-      return `${item.pictures.join('')}|${item.sentence}`;
-    }, POOL_OPTS);
-    expect(count.distinct).toBeGreaterThanOrEqual(MIN_TRUE_FALSE_DISTINCT);
+  it('true-false clears its distinct-items bar, at its first stage and its last', () => {
+    for (const [stage, bar] of [
+      [2, MIN_TRUE_FALSE_FIRST_DISTINCT],
+      [21, MIN_TRUE_FALSE_DISTINCT],
+    ] as const) {
+      const unit = lookWbUnitForStage(stage);
+      const count = countSignatures((rng) => {
+        const item = generateItem('en-lwb-true-false', 'true-false', 1, unit, rng);
+        if (item.kind !== 'true-false') throw new Error(`unexpected kind ${item.kind}`);
+        return `${item.pictures.join('')}|${item.sentence}`;
+      }, POOL_OPTS);
+      expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(bar);
+    }
   });
 
   it('number-pictures clears its distinct-boards bar, at its first stage and its last', () => {

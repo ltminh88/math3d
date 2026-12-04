@@ -10,6 +10,7 @@ import {
 } from '../../content/look/look-patterns-questions';
 import { phonicsInitialPool, phonicsShortVowelPool } from '../../content/look/look-phonics';
 import { LOOK_SKILL_WORDS } from '../../content/look/look-units';
+import { isLookWbUnit, lookWbFirstLetterPool } from '../../content/look-wb/look-wb-item-rules';
 import { ENGLISH_PATTERN_SENTENCES } from '../../content/patterns';
 import { ENGLISH_TOPIC_WORDS } from '../../content/topics';
 import type { EnglishSkillId, EnglishUnit, EnglishWord } from '../../english-types';
@@ -42,12 +43,15 @@ export function blockLetters(skillId: EnglishSkillId): string[] {
  * The words a skill may serve: a topic skill serves only its topic's words;
  * a block skill serves only words starting in its block. A Look words skill
  * serves only its own unit's words; a Look phonics skill serves its own key
- * words for the unit's stage. The schema test checks every pool has enough
+ * words for the unit's stage (a workbook stage: its own units' clearly pictured
+ * words). The schema test checks every pool has enough
  * words; an empty pool is a content bug.
  */
 export function poolFor(skillId: EnglishSkillId, unit: EnglishUnit): EnglishWord[] {
   if (skillId.startsWith('en-look-')) {
-    if (skillId === 'en-look-phonics-initial') return phonicsInitialPool(unit.stage);
+    if (skillId === 'en-look-phonics-initial') {
+      return isLookWbUnit(unit) ? lookWbFirstLetterPool(unit) : phonicsInitialPool(unit.stage);
+    }
     if (skillId === 'en-look-phonics-short-vowels') return phonicsShortVowelPool(unit.stage);
     const words = LOOK_SKILL_WORDS[skillId];
     if (!words) return [...unit.words];

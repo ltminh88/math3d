@@ -20,6 +20,7 @@
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import { LOOK_READING_TEXTS } from '../../content/look/look-reading-texts';
+import { isLookWbUnit, lookWbReadings } from '../../content/look-wb/look-wb-item-rules';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
 
 const UNIT_NO = /U(\d+)/;
@@ -130,12 +131,29 @@ export function noIsValid(
   return false;
 }
 
+/** A workbook reading: the question as written, from a text the stage has the words for. */
+function workbookReadItem(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): EnglishItem {
+  const readings = lookWbReadings(unit);
+  if (readings.length === 0) throw new Error(`read-and-answer: no reading for stage ${unit.stage}`);
+  const { lines, question } = pick(rng, readings);
+  return {
+    kind: 'read-and-answer',
+    skillId,
+    source: 'own',
+    text: lines,
+    question: question.prompt,
+    choices: shuffle(rng, [...question.choices]),
+    answer: question.answer,
+  };
+}
+
 export function readAnswerItem(
   skillId: EnglishSkillId,
   _tier: SkillTier,
   unit: EnglishUnit,
   rng: Rng,
 ): EnglishItem {
+  if (isLookWbUnit(unit)) return workbookReadItem(skillId, unit, rng);
   const match = UNIT_NO.exec(unit.title);
   const unitNo = match ? Number(match[1]) : 1 + Math.floor(rng() * 12);
   const text = LOOK_READING_TEXTS[unitNo - 1];

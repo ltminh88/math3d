@@ -1,4 +1,4 @@
-// LOOK workbook (Phase 1): no workbook unit is ready content yet, so by default the gate is
+// LOOK workbook (Phase 1): no workbook unit is marked ready yet, so by default the gate is
 // not built and the map lists LOOK only. With every stage forced ready (test builds only,
 // `globalThis.__LOOK_WB_READY__`) its gate stands on the Look islet next to the LOOK gate, its
 // stages open from LOOK progress (2 stars on the LOOK stage that closes the unit), the map
@@ -68,12 +68,15 @@ test('LOOK stage 13 at 2★ opens workbook stage 2 while stage 3 stays locked', 
   await expect(row(2).locator('small')).toHaveCount(0);
   for (let stage = 4; stage <= 21; stage++) await expect(row(stage)).toBeDisabled();
 
-  // Stage 2 has no workbook content yet: the run opens and ends with nothing played.
+  // Stage 2 plays its own lesson script: 8 rounds, opening on the U1 words.
   await press(row(2));
   await expect(page.locator('#world-map')).toBeHidden();
   await expect(page.locator('.look-panel')).toContainText('Vở bài tập · Chặng 2/21 · U1');
-  await expect.poll(() => page.evaluate(() => window.__lookWb?.state().done)).toBe(true);
-  expect(await page.evaluate(() => window.__lookWb?.state().roundsPlayed)).toBe(0);
+  await expect
+    .poll(() => page.evaluate(() => window.__game?.island?.state()?.skillId))
+    .toBe('en-look-u1-words');
+  expect(await page.evaluate(() => window.__game?.island?.state()?.kind)).toBe('match-pairs');
+  expect(await page.evaluate(() => window.__lookWb?.state().total)).toBe(8);
   expect(errors).toEqual([]);
 });
 

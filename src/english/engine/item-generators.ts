@@ -70,7 +70,7 @@ export function generateItem(
     case 'same-initial-sound':
       return initialSoundItem(skillId, tier, unit, rng);
     case 'true-false':
-      return trueFalseItem(skillId, rng);
+      return trueFalseItem(skillId, unit, rng);
     case 'number-pictures':
       return numberPicturesItem(skillId, unit, rng);
     case 'word-search':

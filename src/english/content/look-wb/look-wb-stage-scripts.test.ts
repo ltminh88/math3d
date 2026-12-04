@@ -1,0 +1,158 @@
+import { describe, expect, it } from 'vitest';
+import { mulberry32 } from '../../../learning/seeded-rng';
+import type { SkillTier } from '../../../learning/skill-tiers';
+import { generateItem } from '../../engine/item-generators';
+import { kindsForSkill } from '../../engine/item-planner';
+import type { EnglishScriptSlot } from '../../english-types';
+import {
+  LOOK_WB_LAST_STAGE,
+  NUMBER_PICTURES_STAGES,
+  PICTURE_FILL_UNITS,
+  SENTENCE_BUILDER_FIRST_STAGE,
+  SENTENCE_MATCH_FIRST_STAGE,
+  WORD_SEARCH_GRID_SIZES,
+} from './look-wb-kind-support';
+import { LOOK_WB_UNITS, lookWbUnitForStage } from './look-wb-units';
+
+const STAGES = Array.from({ length: LOOK_WB_LAST_STAGE }, (_, i) => i + 1);
+const REVIEW_STAGES = [4, 7, 10, 13, 16, 19];
+const SEEDS = 50;
+
+const scriptOf = (stage: number): readonly EnglishScriptSlot[] => {
+  const script = lookWbUnitForStage(stage).script;
+  if (!script) throw new Error(`stage ${stage} has no script`);
+  return script;
+};
+
+const patternUnit = (slot: EnglishScriptSlot): number | null => {
+  const match = /^en-look-u(\d+)-pattern$/.exec(slot.skillId);
+  return match ? Number(match[1]) : null;
+};
+
+/** Whether `look-wb-kind-support` lets this slot run at this stage. */
+function supportedAt(slot: EnglishScriptSlot, stage: number): boolean {
+  if (slot.pictureFill) return PICTURE_FILL_UNITS.includes(patternUnit(slot) ?? -1);
+  switch (slot.skillId) {
+    case 'en-lwb-sentence-match':
+      return stage >= SENTENCE_MATCH_FIRST_STAGE;
+    case 'en-lwb-picture-order':
+      return stage >= NUMBER_PICTURES_STAGES.first && stage <= NUMBER_PICTURES_STAGES.last;
+    case 'en-lwb-word-search':
+      return WORD_SEARCH_GRID_SIZES[stage] !== undefined;
+    case 'en-lwb-sentence-builder':
+      return stage >= SENTENCE_BUILDER_FIRST_STAGE;
+    default:
+      return true;
+  }
+}
+
+const label = (slot: EnglishScriptSlot): string =>
+  `${slot.skillId}/${slot.kind}${slot.pictureFill ? '+picture' : ''}`;
+
+describe('LOOK workbook stage scripts', () => {
+  it('every stage has a script exactly as long as its rounds: 8, or 10 on a review', () => {
+    for (const stage of STAGES) {
+      const unit = lookWbUnitForStage(stage);
+      const rounds = REVIEW_STAGES.includes(stage) ? 10 : 8;
+      expect(unit.rounds, unit.title).toBe(rounds);
+      expect(scriptOf(stage), unit.title).toHaveLength(rounds);
+    }
+  });
+
+  it('every slot is a kind its skill makes, its skill is the unit’s, and the stage supports it', () => {
+    for (const stage of STAGES) {
+      const unit = lookWbUnitForStage(stage);
+      for (const slot of scriptOf(stage)) {
+        expect(kindsForSkill(slot.skillId), label(slot)).toContain(slot.kind);
+        expect(unit.skillIds, `${unit.title} ${label(slot)}`).toContain(slot.skillId);
+        expect(supportedAt(slot, stage), `stage ${stage} ${label(slot)}`).toBe(true);
+      }
+    }
+  });
+
+  it('every slot of every stage generates over 50 seeds at each tier', () => {
+    for (const stage of STAGES) {
+      const unit = lookWbUnitForStage(stage);
+      for (const slot of scriptOf(stage)) {
+        for (let seed = 0; seed < SEEDS; seed++) {
+          const tier = ((seed % 3) + 1) as SkillTier;
+          const item = generateItem(slot.skillId, slot.kind, tier, unit, mulberry32(seed), {
+            pictureFill: slot.pictureFill === true,
+          });
+          expect(item.kind, `stage ${stage} ${label(slot)}`).toBe(slot.kind);
+        }
+      }
+    }
+  });
+
+  it('never schedules a round where help or a guess can pay: no plain fill, no word-order', () => {
+    for (const stage of STAGES) {
+      for (const slot of scriptOf(stage)) {
+        if (slot.kind === 'fill-pattern') expect(slot.pictureFill, label(slot)).toBe(true);
+        if (slot.kind === 'order-words') expect(slot.skillId).toBe('en-lwb-spell');
+        expect(['listen-choose-sentence', 'trace-letter']).not.toContain(slot.kind);
+      }
+    }
+  });
+
+  it('builds at most one sentence per stage, from stage 2 on', () => {
+    for (const stage of STAGES) {
+      const builders = scriptOf(stage).filter((s) => s.kind === 'sentence-builder');
+      expect(builders.length, `stage ${stage}`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('a lesson stage follows the lesson rhythm, swapping what its stage cannot run', () => {
+    const kinds = (stage: number) => scriptOf(stage).map(label);
+    expect(kinds(2)).toEqual([
+      'en-look-u1-words/match-pairs',
+      'en-look-u1-words/listen-pick-picture',
+      'en-look-u1-pattern/fill-pattern+picture',
+      'en-lwb-true-false/true-false',
+      'en-lwb-sentence-match/match-pairs',
+      'en-lwb-true-false/true-false',
+      'en-look-phonics-initial/letter-pick',
+      'en-lwb-sentence-builder/sentence-builder',
+    ]);
+    expect(kinds(18)).toEqual([
+      'en-look-u12-words/match-pairs',
+      'en-look-u12-words/listen-pick-picture',
+      'en-lwb-true-false/true-false',
+      'en-lwb-picture-order/number-pictures',
+      'en-lwb-sentence-match/match-pairs',
+      'en-lwb-true-false/true-false',
+      'en-lwb-spell/order-words',
+      'en-lwb-sentence-builder/sentence-builder',
+    ]);
+  });
+
+  it('a review stage has two word searches, two spellings and one first-letter round', () => {
+    for (const stage of REVIEW_STAGES) {
+      const count = (kind: string) => scriptOf(stage).filter((s) => s.kind === kind).length;
+      expect(count('word-search'), `stage ${stage}`).toBe(2);
+      expect(scriptOf(stage).filter((s) => s.skillId === 'en-lwb-spell')).toHaveLength(2);
+      expect(count('letter-pick')).toBe(1);
+      expect(count('true-false')).toBe(2);
+      expect(count('read-and-answer')).toBe(1);
+      expect(scriptOf(stage).filter((s) => s.skillId === 'en-lwb-sentence-match')).toHaveLength(1);
+    }
+    expect(scriptOf(7).some((s) => s.kind === 'number-pictures')).toBe(true);
+    expect(scriptOf(4).some((s) => s.pictureFill)).toBe(true);
+  });
+
+  it('the two Starters stages use only existing kinds: true-false, spelling, fills, reading', () => {
+    const kinds = (stage: number) => new Set(scriptOf(stage).map((s) => s.kind));
+    expect([...kinds(20)].sort()).toEqual(['order-words', 'true-false']);
+    expect(scriptOf(20).filter((s) => s.kind === 'true-false')).toHaveLength(5);
+    expect([...kinds(21)].sort()).toEqual([
+      'fill-pattern',
+      'listen-pick-picture',
+      'read-and-answer',
+    ]);
+    expect(scriptOf(21).filter((s) => s.pictureFill)).toHaveLength(3);
+  });
+
+  it('no stage is marked ready: the owner opens the workbook', () => {
+    expect(LOOK_WB_UNITS.filter((u) => u.ready)).toEqual([]);
+  });
+});

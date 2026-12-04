@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../../learning/seeded-rng';
-import { LOOK_SKILL_WORDS, lookWordByName } from '../../content/look/look-units';
+import { lookWordByName } from '../../content/look/look-units';
 import { WORD_SEARCH_GRID_SIZES } from '../../content/look-wb/look-wb-kind-support';
+import { lookUnitWords } from '../../content/look-wb/look-wb-known-words';
 import { lookAlike } from '../../content/look-wb/look-wb-look-alike-families';
+import { LOOK_WB_STAGE_TABLE } from '../../content/look-wb/look-wb-stage-table';
 import { lookWbUnitForStage } from '../../content/look-wb/look-wb-units';
 import { WORD_SEARCH_WORDS } from '../../content/look-wb/look-wb-word-search-words';
 import type { WordSearchItem } from '../../english-types';
@@ -25,8 +27,8 @@ const make = (seed: number, stage: number): WordSearchItem =>
 /** The words of the review stage's own two lessons. */
 const reviewWords = (stage: number): Set<string> =>
   new Set(
-    lookWbUnitForStage(stage).skillIds.flatMap((id) =>
-      (LOOK_SKILL_WORDS[id] ?? []).map((w) => w.word),
+    (LOOK_WB_STAGE_TABLE.find((row) => row.stage === stage)?.wordUnits ?? []).flatMap((n) =>
+      lookUnitWords(n).map((w) => w.word),
     ),
   );
 
