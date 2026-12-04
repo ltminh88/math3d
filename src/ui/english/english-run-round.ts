@@ -124,7 +124,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     item.kind === 'listen-pick-picture' &&
     item.listenOnly === true &&
     ctx.speaker.isAvailable(item.word);
-  widget = mountWidget(item, hooks, ctx.speech.onSpeak, hideWord);
+  widget = mountWidget(item, hooks, ctx.speech, hideWord);
   shell.itemArea.appendChild(widget.element);
   if (!appSettings.get().sound) ctx.speech.promptMutedOnce();
 

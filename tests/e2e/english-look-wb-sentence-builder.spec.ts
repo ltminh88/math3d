@@ -5,7 +5,8 @@
 // sentence shows its picture. There is no run speaker (it would read the answer). Cards are at
 // least 44 px, "Kiểm tra" 64 px, all inside the screen at 360×740, where the slots and the full
 // stop stay on one line and no card's word is cut off. Input goes only through `presser` (tap on
-// touch).
+// touch). The device has no English voice (as on the CI runner or an iPad without one): the
+// built sentence's read-aloud must not replace the praise with the "no voice" note.
 import { type Locator, type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { bootForWorkbook, coinsPaid } from './look-wb-number-pictures-helpers';
@@ -31,6 +32,22 @@ async function cards(page: Page): Promise<string[]> {
   const expected = await currentAnswer(page);
   if (expected?.kind !== 'sentence-builder') throw new Error('no sentence-builder answer');
   return [...expected.cards];
+}
+
+/** No speech voice at all, so the read-aloud of a built sentence finds nothing to speak with. */
+async function noVoices(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'speechSynthesis', {
+      value: {
+        getVoices: () => [],
+        speak: () => {},
+        cancel: () => {},
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      },
+      configurable: true,
+    });
+  });
 }
 
 const escapeRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -76,6 +93,7 @@ test('sentence builder: one right first time, one fixed after a wrong order, one
   const press = presser(info);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
+  await noVoices(page);
   const coinsBefore = await bootForWorkbook(page, press, STAGE);
   await startSlots(page, [SLOT, SLOT, SLOT], 9, STAGE);
   expect((await runState(page))?.skillId).toBe('en-lwb-sentence-builder');
