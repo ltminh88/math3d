@@ -24,6 +24,7 @@ import type {
 import { fetchEnglishPack } from '../../english/pack/pack-client';
 import { openPackStore } from '../../english/pack/pack-storage';
 import { resolvePackImages } from '../../english/pack/resolve-pack-images';
+import { type RewardPolicy, runBonusOf } from '../../learning/reward-policy';
 import type { LevelLearning } from '../../levels/shared/level-types';
 import { appSettings } from '../../store/app-settings';
 import { playEnglishRound } from './english-run-round';
@@ -59,8 +60,8 @@ export interface EnglishRunResult {
   /** Rounds played in this run (the stage's rounds in a full run). */
   readonly roundsPlayed: number;
   readonly correctCount: number;
-  /** Every round played paid praise only: the first-clear bonus is not paid either. */
-  readonly praiseOnly?: true;
+  /** Absent = full. The first-clear bonus scales by this (runBonusOf over the rounds played). */
+  readonly bonusPolicy?: Exclude<RewardPolicy, 'full'>;
 }
 
 /**
@@ -233,7 +234,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
 
   let correctCount = 0;
   let completedRounds = 0;
-  let paidRounds = 0;
+  const policies: RewardPolicy[] = [];
   let last: PlannedRound | null = null;
   let aborted = false;
   // R157: a round that throws (empty book, broken content) must not reject
@@ -256,6 +257,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
         planner,
         last,
         unit,
+        bookId: port.book.id,
         reviewUnitFor: (skillId) => unitForSkill(port.book, port.stage, skillId),
         learning,
         packItems,
@@ -272,7 +274,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
       if (played.aborted) break;
       completedRounds += 1;
       if (played.correct) correctCount += 1;
-      if (!played.praiseOnly) paidRounds += 1;
+      policies.push(played.rewardPolicy);
     } catch (error) {
       if (!isEmptyBookError(error, unit)) console.error('[english-run] round failed', error);
       failed = true;
@@ -310,10 +312,11 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   // A failed run resolves with what was played (0 rounds for an empty book):
   // the scene shows the done card, the gate stays open, nothing is recorded
   // as completed.
+  const bonusPolicy = runBonusOf(policies);
   return {
     completed: !failed && completedRounds === rounds,
     roundsPlayed: completedRounds,
     correctCount,
-    ...(completedRounds > 0 && paidRounds === 0 ? { praiseOnly: true as const } : {}),
+    ...(bonusPolicy === 'full' ? {} : { bonusPolicy }),
   };
 }
