@@ -2,7 +2,7 @@
 // options ("28 cm" vs "49 cm²"), letter options for labelled figures and the unit-choice step.
 // Numeric distractors reuse the reasoning rules: misconception values first, then near misses,
 // all inside the number cap, never equal to the answer.
-import type { Rng } from '../learning/seeded-rng';
+import { type Rng, randInt, shuffle } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import {
   type Candidate,
@@ -79,4 +79,16 @@ export function letterOptions(figures: readonly LetterOption[]): ChoiceOption[] 
       ? { id: `o${i}`, label, correct: true }
       : { id: `o${i}`, label, correct: false, misconception: f.misconception ?? 'near-miss' };
   });
+}
+
+/** Up to `n` wrong values: a random number of them from `above` the answer, the rest from
+ * `below`, so the answer's place among the options varies (no "pick the biggest" shortcut). */
+export function spreadCandidates(
+  rng: Rng,
+  below: readonly Candidate<number>[],
+  above: readonly Candidate<number>[],
+  n: number,
+): Candidate<number>[] {
+  const k = randInt(rng, 0, n);
+  return [...shuffle(rng, above).slice(0, k), ...shuffle(rng, below).slice(0, n - k)];
 }

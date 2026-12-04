@@ -2,6 +2,7 @@
 import type { GeoGenerator, GeoItem } from '../geometry/geo-scene-types';
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
+import { measAreaCountForms } from './area-cm2-generators';
 import { measAreaCount, measAreaEqual } from './area-count-generators';
 import { measAreaRect, measAreaSquare } from './area-square-generators';
 import { measMmConvert, measRulerRead } from './length-and-unit-generators';
@@ -39,9 +40,22 @@ export const MEASUREMENT_SKILLS: readonly string[] = Object.keys(GENERATORS);
 
 export const isMeasurementSkill = (id: string): boolean => id in GENERATORS;
 
-/** Pure and deterministic for a seeded `rng`; throws for skills without a measurement generator. */
+/** Math plan Phase 11: cm² forms only the dialog draws (the workshop tiles a floor instead). */
+const DIALOG_FORMS: Readonly<Record<string, GeoGenerator>> = {
+  'meas-area-count': measAreaCountForms,
+};
+
+/** The item the lesson / daily dialog shows. Pure and deterministic for a seeded `rng`;
+ * throws for skills without a measurement generator. */
 export function measurementItemForSkill(id: string, rng: Rng, tier: SkillTier): GeoItem {
-  const generate = GENERATORS[id];
+  const generate = DIALOG_FORMS[id] ?? GENERATORS[id];
   if (!generate) throw new Error(`measurement: no generator for skill "${id}"`);
+  return generate(rng, tier);
+}
+
+/** The item the workshop shows; never a dialog-only form. */
+export function workshopItemForSkill(id: string, rng: Rng, tier: SkillTier): GeoItem {
+  const generate = GENERATORS[id];
+  if (!generate) throw new Error(`workshop: no generator for skill "${id}"`);
   return generate(rng, tier);
 }

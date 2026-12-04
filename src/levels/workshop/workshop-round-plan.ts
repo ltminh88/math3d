@@ -9,7 +9,7 @@ import type { Rng } from '../../learning/seeded-rng';
 import { type SkillTier, skillTierOf } from '../../learning/skill-tiers';
 import { isLengthSkill, lengthItemForSkill } from '../../measurement/length-item-for-skill';
 import type { LengthItem } from '../../measurement/length-scene-types';
-import { measurementItemForSkill } from '../../measurement/measurement-item-for-skill';
+import { workshopItemForSkill } from '../../measurement/measurement-item-for-skill';
 import { STATION_OF, type WorkshopStation } from './workshop-stations';
 import { tileTargets } from './workshop-tile-grid';
 
@@ -32,8 +32,8 @@ export function rectOf(item: GeoItem | LengthItem | undefined): [number, number]
 }
 
 function draw(id: string, rng: Rng, tier: SkillTier, fits: (item: GeoItem) => boolean): GeoItem {
-  let item = measurementItemForSkill(id, rng, tier);
-  for (let i = 1; i < MAX_DRAWS && !fits(item); i++) item = measurementItemForSkill(id, rng, tier);
+  let item = workshopItemForSkill(id, rng, tier);
+  for (let i = 1; i < MAX_DRAWS && !fits(item); i++) item = workshopItemForSkill(id, rng, tier);
   return item;
 }
 
@@ -62,7 +62,7 @@ export function planWorkshopRounds(
       // Length items carry the ladder scene; the tier still comes from the
       // child's Leitner box (the ladder), never from the workshop stage (3B).
       item = lengthItemForSkill(skillId, rng, tier);
-    } else item = measurementItemForSkill(skillId, rng, tier);
+    } else item = workshopItemForSkill(skillId, rng, tier);
     const station = STATION_OF[skillId] as WorkshopStation;
     const scene = item.scene;
     return {

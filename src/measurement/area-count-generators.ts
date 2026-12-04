@@ -13,7 +13,7 @@ import { pickOptions } from './measurement-distractors';
 import { AREA_CELLS, CELL_GRID } from './measurement-ranges';
 
 /** A connected shape of `size` unit cells grown cell by cell inside the grid. */
-function cellShape(rng: Rng, size: number): Point[] {
+export function cellShape(rng: Rng, size: number): Point[] {
   const key = (x: number, y: number) => `${x},${y}`;
   const start: Point = [randInt(rng, 0, CELL_GRID.w - 1), randInt(rng, 0, CELL_GRID.h - 1)];
   const cells: Point[] = [start];
@@ -39,7 +39,7 @@ function cellShape(rng: Rng, size: number): Point[] {
   return cells;
 }
 
-const cellsScene = (groups: { label: string; cells: Point[] }[]) =>
+export const cellsScene = (groups: { label: string; cells: Point[] }[]) =>
   scene({ kind: 'cells', groups }, 28);
 
 const range = (tier: SkillTier) => AREA_CELLS[tier];

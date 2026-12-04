@@ -43,7 +43,12 @@ function explainEqualChoice(
   return FALLBACK;
 }
 
+/** Math plan Phase 11 cm² forms: the count is given, so "count again" would miss the point. */
+const CM2_FORMS = new Set(['cm2Write', 'cm2Read', 'cm2Sum', 'cm2Times']);
+
 export function explainArea(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
+  if (CM2_FORMS.has(ctx.item.story.key))
+    return ctx.option?.misconception === 'wrong-unit' ? { key: 'areaWrongUnit' } : null;
   const counts = cellCounts(ctx.item);
   if (!counts) return FALLBACK;
   const { a, b } = counts;

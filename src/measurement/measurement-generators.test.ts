@@ -6,6 +6,7 @@ import { mulberry32 } from '../learning/seeded-rng';
 import { skillsOfFamily } from '../learning/skill-catalog';
 import type { SkillTier } from '../learning/skill-tiers';
 import { itemFingerprint } from '../practice/item-fingerprint';
+import { CM2_ORACLES } from './area-cm2-oracles';
 import { OBJECTS } from './length-everyday-objects';
 import { MM_PER_UNIT } from './length-units';
 import { PACKET_OBJECTS, SHARE_OBJECTS } from './mass-everyday-objects';
@@ -399,6 +400,7 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
   wireSquare: (i) => expect((last(i) as number) * 4).toBe(p(i, 'p')),
   areaCount: (i) => expect(last(i)).toBe(area(cellsOf(i)[0] ?? [])),
   areaUnit: (i) => expect(last(i)).toBe(area(cellsOf(i)[0] ?? [])),
+  ...CM2_ORACLES,
   areaDiff: (i) => {
     const [a, b] = cellsOf(i).map(area) as [number, number];
     expect(values(i)).toEqual([a, b, a - b]);

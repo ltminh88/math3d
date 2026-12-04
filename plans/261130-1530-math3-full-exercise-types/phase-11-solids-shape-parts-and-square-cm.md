@@ -14,7 +14,7 @@
   use "opposite sides of a rectangle are equal" (B19); circle inside a square, side ↔ diameter (B22);
   read/write cm² and add/subtract with cm² (B51).
 - Priority: P3 (author priority 5 + residual gaps)
-- Implementation status: pending
+- Implementation status: done (branch `reviewer/math3-p11-solids`; coverage in reports/coverage-p11.md)
 - Review status: not reviewed
 - Owner: muse-min · Effort: 1.25d · Stackable on: 10
 
@@ -63,10 +63,10 @@
 7. Coverage table → `reports/coverage-p11.md`; gates; PR with `parity-change`.
 
 ## Todo list
-- [ ] Split circle/midpoint generators
-- [ ] Cylinder + sphere render, vertex labels
-- [ ] 6 new forms
-- [ ] Fingerprint, meter, e2e, coverage table, PR
+- [x] Split circle/midpoint generators
+- [x] Cylinder + sphere render, vertex labels
+- [x] New forms (round-solids, name-vertices, name-sides, rect-opposite, circle-in-square, read-write-cm2, cm2-calc)
+- [x] Fingerprint, meter, e2e, coverage table (PR: reviewer pushes)
 
 ## Success Criteria
 - Legacy solids/shapes items render pixel-identical (parity diff only on new forms).

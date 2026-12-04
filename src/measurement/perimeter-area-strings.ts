@@ -1,5 +1,7 @@
 // Texts of perimeter and area items (KNTT T2 B50-B52), vi source, en mirror. Rendered through
 // renderMeasurementPrompt (measurement-strings.ts).
+import { AREA_CM2_EN, AREA_CM2_VI } from './area-cm2-strings';
+
 export const PERIMETER_AREA_VI = {
   perimSum: 'Quan sát độ dài các cạnh của hình.',
   askPerim: 'Chu vi của hình là bao nhiêu xăng-ti-mét?',
@@ -67,6 +69,7 @@ export const PERIMETER_AREA_VI = {
   askRedTileArea: 'Diện tích viên gạch hình chữ nhật là bao nhiêu xăng-ti-mét vuông?',
   askYellowTileArea: 'Diện tích viên gạch hình vuông là bao nhiêu xăng-ti-mét vuông?',
   askYellowTileSide: 'Cạnh viên gạch hình vuông dài bao nhiêu xăng-ti-mét?',
+  ...AREA_CM2_VI,
 };
 
 export const PERIMETER_AREA_EN: Record<keyof typeof PERIMETER_AREA_VI, string> = {
@@ -130,4 +133,5 @@ export const PERIMETER_AREA_EN: Record<keyof typeof PERIMETER_AREA_VI, string> =
   askRedTileArea: 'What is the area of the rectangular tile, in square centimetres?',
   askYellowTileArea: 'What is the area of the square tile, in square centimetres?',
   askYellowTileSide: 'How many centimetres long is a side of the square tile?',
+  ...AREA_CM2_EN,
 };
