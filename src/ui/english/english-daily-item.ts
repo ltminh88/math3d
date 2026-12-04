@@ -64,7 +64,7 @@ export function mountEnglishDailyItem(opts: {
   const { skillId, box, isLast, rng, signal, cb } = opts;
   // Look skills build from their Look home unit; CEC skills from the CEC one.
   const unit =
-    englishBookOfSkill(skillId) === 'look' ? lookUnitForSkill(skillId) : unitForSkill(skillId);
+    englishBookOfSkill(skillId) === 'cec' ? unitForSkill(skillId) : lookUnitForSkill(skillId);
   // 3A: trace skills mount the compact pad — the pad fits the dialog, so
   // trace-letter stays in the kind draw (gated per book by the stage map).
   // A trace skill lives in no unit, so the unit below is the stage-8 review
