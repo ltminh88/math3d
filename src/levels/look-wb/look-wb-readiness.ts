@@ -1,7 +1,8 @@
 // Which workbook stages may reach a child: only units marked `ready` (finished content). Until
 // one is, the workbook gate is not built and every stage reads "Sắp ra mắt". Test builds
 // (vitest, e2e, parity run `--mode test`) may force every stage ready through
-// `globalThis.__LOOK_WB_READY__ = true`; production builds drop that branch.
+// `globalThis.__LOOK_WB_READY__ = true`. A production build inlines MODE as 'production', so a
+// page script setting that global can never open the workbook.
 import { LOOK_WB_UNITS } from '../../english/content/look-wb/look-wb-units';
 
 declare global {
