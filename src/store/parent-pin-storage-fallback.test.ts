@@ -12,7 +12,11 @@ const throwingWrites = (): StorageLike => ({
 describe('parent PIN without working localStorage', () => {
   it('keeps the PIN and the lock across calls when storage is missing', () => {
     const clock = { now: 1000 };
-    const pin = createParentPinAccess(null, () => clock.now, () => 'ab'.repeat(16));
+    const pin = createParentPinAccess(
+      null,
+      () => clock.now,
+      () => 'ab'.repeat(16),
+    );
     expect(pin.set('0582').ok).toBe(true);
     expect(pin.hasPin()).toBe(true);
     for (let i = 0; i < 5; i++) pin.verify('9999');
@@ -20,7 +24,11 @@ describe('parent PIN without working localStorage', () => {
   });
 
   it('keeps the PIN in memory when the write throws', () => {
-    const pin = createParentPinAccess(throwingWrites(), () => 1000, () => 'cd'.repeat(16));
+    const pin = createParentPinAccess(
+      throwingWrites(),
+      () => 1000,
+      () => 'cd'.repeat(16),
+    );
     expect(pin.set('0582').ok).toBe(true);
     expect(pin.hasPin()).toBe(true);
     expect(pin.verify('0582').result).toBe('ok');
