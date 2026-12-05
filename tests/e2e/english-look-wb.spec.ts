@@ -1,12 +1,12 @@
-// LOOK workbook (Phase 1): no workbook unit is marked ready yet, so by default the gate is
-// not built and the map lists LOOK only. With every stage forced ready (test builds only,
-// `globalThis.__LOOK_WB_READY__`) its gate stands on the Look islet next to the LOOK gate, its
-// stages open from LOOK progress (2 stars on the LOOK stage that closes the unit), the map
-// shows its own list behind a switch, and a grade-1 child cannot enter it.
+// LOOK workbook: stages 1–3 are ready content, so with no override the gate is built, those
+// stages open from LOOK progress and stage 4+ reads "Sắp ra mắt". With every stage forced ready
+// (test builds only, `globalThis.__LOOK_WB_READY__`) its gate stands on the Look islet next to
+// the LOOK gate, its stages open from LOOK progress (2 stars on the LOOK stage that closes the
+// unit), the map shows its own list behind a switch, and a grade-1 child cannot enter it.
 // Uses the test-build hooks `window.__game`, `window.__lookWb` and `window.__game.island`.
 import { type Locator, type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
-import { GRADE1_NAME, openAs, presser } from './two-profiles-stand-in';
+import { GRADE1_NAME, GRADE3_NAME, openAs, presser } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
@@ -135,25 +135,42 @@ test('grade 1 cannot enter the workbook (blocked toast)', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('with no ready workbook unit there is no workbook gate, map entry or way in', async ({
+test('real readiness: grade 3 enters workbook stage 1 and plays a round; 4+ is coming soon', async ({
   page,
 }, info) => {
   const press = presser(info);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  await startPlaying(page, press);
+  await openAs(page, GRADE3_NAME);
+  await press(page.locator('#play'));
+  await expect(page.locator('body')).toHaveClass(/playing/);
+  await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
+  expect(await page.evaluate(() => '__LOOK_WB_READY__' in globalThis)).toBe(false);
   await page.evaluate(
     (stars) => window.__game?.seedStageProgress('look', stars),
-    LOOK_AT_2_STARS(52),
+    LOOK_AT_2_STARS(10),
   );
-  await expect(page.locator('#gate-look-label')).toHaveCount(1);
-  await expect(page.locator('#gate-look-wb-label')).toHaveCount(0);
-  await press(page.locator('#open-map'));
-  await press(page.locator('[data-region="look"]'));
-  await expect(page.locator('#map-detail .map-replay-stage')).toHaveCount(52);
-  await expect(page.locator('[data-map-level]')).toHaveCount(0);
-  await press(page.locator('#close-map'));
-  expect(await page.evaluate(() => window.__game?.enterLevel('look-wb'))).toBe('failed');
-  expect(await page.evaluate(() => window.__game?.levelRunning())).toBe(false);
+  await expect(page.locator('#gate-look-wb-label small')).toHaveText('Cổng đã mở · Chặng 1/21');
+
+  await openWorkbookOnMap(page, press);
+  const row = (stage: number) =>
+    page.locator(`#map-detail .map-replay-stage[data-replay-stage="${stage}"]`);
+  await expect(row(1)).toBeEnabled();
+  await expect(row(2).locator('small')).toHaveText('Qua chặng 13 của LOOK để mở');
+  await expect(row(3).locator('small')).toHaveText('Qua chặng 16 của LOOK để mở');
+  for (let stage = 2; stage <= 21; stage++) await expect(row(stage)).toBeDisabled();
+  for (let stage = 4; stage <= 21; stage++)
+    await expect(row(stage).locator('small')).toHaveText('Sắp ra mắt');
+
+  await press(row(1));
+  await expect(page.locator('#world-map')).toBeHidden();
+  await expect(page.locator('.look-panel')).toContainText('Vở bài tập · Chặng 1/21 · Starter');
+  await expect.poll(() => page.evaluate(() => window.__game?.island?.state()?.round)).toBe(1);
+  const answer = await page.evaluate(() => window.__game?.island.currentAnswer());
+  if (answer?.kind !== 'listen-pick-picture') throw new Error(`round 1 is ${answer?.kind}`);
+  await press(page.locator('.english-choice-grid .english-choice').nth(answer.index));
+  await expect(page.locator('.english-feedback')).toHaveText('Đúng rồi! Giỏi lắm.');
+  await press(page.locator('.english-next'));
+  await expect.poll(() => page.evaluate(() => window.__game?.island?.state()?.round)).toBe(2);
   expect(errors).toEqual([]);
 });
