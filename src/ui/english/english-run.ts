@@ -23,7 +23,7 @@ import type {
   EnglishUnit,
 } from '../../english/english-types';
 import { fetchEnglishPack } from '../../english/pack/pack-client';
-import { openPackStore } from '../../english/pack/pack-storage';
+import { openPackStore, type PackStore } from '../../english/pack/pack-storage';
 import { resolvePackImages } from '../../english/pack/resolve-pack-images';
 import { type RewardPolicy, runBonusOf } from '../../learning/reward-policy';
 import type { LevelLearning } from '../../levels/shared/level-types';
@@ -196,6 +196,15 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   const packStorePromise = openPackStore(port.book.packKey);
   let packItems: EnglishItem[] = [];
   const usedPack = new Set<number>();
+  // Device writes run one after another, so a late "clear the wrong passphrase" can never land
+  // on top of the pack a right passphrase saved just after it.
+  let storeWrites: Promise<void> = Promise.resolve();
+  const queueStoreWrite = (write: (store: PackStore) => Promise<void>): void => {
+    storeWrites = storeWrites
+      .then(() => packStorePromise)
+      .then(write)
+      .catch(() => {});
+  };
 
   const shell = buildEnglishRunShell(doc, {
     onParentUnlock: () => {
@@ -203,16 +212,18 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
         mount: port.ui,
         doc,
         unlock: async (passphrase) => {
-          const store = await packStorePromise;
           const result = await fetchEnglishPack(passphrase, {
             stage: port.stage,
             book: port.book.id,
           });
+          // The device store is written in the background: on iPad WebKit an IndexedDB open
+          // can stall forever, and the dialog must still answer.
           if (!result.ok) {
-            if (result.error === 'bad-passphrase') await store.clearPassphrase();
+            if (result.error === 'bad-passphrase')
+              queueStoreWrite((store) => store.clearPassphrase());
             return { ok: false, error: result.error };
           }
-          await store.save(passphrase, result.pack);
+          queueStoreWrite((store) => store.save(passphrase, result.pack));
           return { ok: true, pack: result.pack };
         },
         onUnlocked: (pack: EnglishPack) => {
@@ -226,8 +237,8 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   port.ui.appendChild(shell.root);
   const speech = createEnglishRunSpeech(speaker, shell.say);
   void packStorePromise.then(async (store) => {
-    const stored = await store.load();
-    if (stored) {
+    const stored = await store.load().catch(() => null);
+    if (stored && shell.root.dataset.packLoaded !== 'true') {
       packItems = resolvePackImages(stored.pack);
       shell.root.dataset.packLoaded = 'true';
     }
