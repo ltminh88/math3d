@@ -203,16 +203,16 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
         mount: port.ui,
         doc,
         unlock: async (passphrase) => {
-          const store = await packStorePromise;
           const result = await fetchEnglishPack(passphrase, {
             stage: port.stage,
             book: port.book.id,
           });
+          const store = await packStorePromise;
           if (!result.ok) {
-            if (result.error === 'bad-passphrase') await store.clearPassphrase();
+            if (result.error === 'bad-passphrase') await store.clearPassphrase().catch(() => {});
             return { ok: false, error: result.error };
           }
-          await store.save(passphrase, result.pack);
+          await store.save(passphrase, result.pack).catch(() => {});
           return { ok: true, pack: result.pack };
         },
         onUnlocked: (pack: EnglishPack) => {

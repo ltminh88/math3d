@@ -356,3 +356,44 @@ test('abort mid-run removes the widget and records nothing', async ({ page }) =>
     )
     .toBe(0);
 });
+
+test('Đóng closes the dialog while an unlock request hangs', async ({ page }, testInfo) => {
+  const tap = !!testInfo.project.use.hasTouch;
+  await page.route('**/api/english-pack', () => {
+    // never answers: the request hangs like a stalled mobile connection
+  });
+  await fakeSpeech(page);
+  await boot(page);
+  await seedPackSkills(page);
+  await startIsland(page);
+  await tapOrClick(page.getByRole('button', { name: 'Phụ huynh' }), tap);
+  await page.locator('.english-unlock-dialog__input').fill('gia-dinh');
+  await tapOrClick(page.getByRole('button', { name: 'Mở khóa' }), tap);
+  await tapOrClick(page.getByRole('button', { name: 'Đóng' }), tap);
+  await expect(page.locator('.english-unlock-dialog')).toHaveCount(0);
+});
+
+test('a pack that cannot be saved on the device still opens for this run', async ({
+  page,
+}, testInfo) => {
+  const tap = !!testInfo.project.use.hasTouch;
+  await page.route('**/api/english-pack', (route) =>
+    route.fulfill({ status: 200, json: { ok: true, pack: SYNTHETIC_PACK } }),
+  );
+  await fakeSpeech(page);
+  await boot(page);
+  await seedPackSkills(page);
+  await startIsland(page);
+  await page.evaluate(() => {
+    const put = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (this: IDBObjectStore, ...args) {
+      if (this.name === 'pack') throw new DOMException('quota', 'QuotaExceededError');
+      return put.apply(this, args as Parameters<typeof put>);
+    };
+  });
+  await tapOrClick(page.getByRole('button', { name: 'Phụ huynh' }), tap);
+  await page.locator('.english-unlock-dialog__input').fill('gia-dinh');
+  await tapOrClick(page.getByRole('button', { name: 'Mở khóa' }), tap);
+  await expect(page.locator('.english-unlock-dialog')).toHaveCount(0);
+  await expect(page.locator('.english-feedback')).toContainText('Đã mở gói bài tập');
+});
