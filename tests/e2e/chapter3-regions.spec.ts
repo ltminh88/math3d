@@ -179,14 +179,22 @@ test('the new regions add no draw calls', async ({ page }) => {
   // varies by run (lazy geometry upload during boot), and 312 is the value seen 5 times
   // in a row. The bound moves to 312; a future gate-sized addition (+3) still trips
   // it (315 > 312).
+  // LOOK workbook stages 1–3 open (2026-12-05) and the look-wb gate at (-10.5, -35) is
+  // built, the same 6-draw gate design, in view of the market spot only. Measured locally
+  // on desktop-chromium, 3 runs each: main calls 324–325 / 176–177 / 269–270, geometries
+  // 310, textures 29; this branch 325–326 / 183 / 269–270, geometries 314–315, textures
+  // 30 (CI run 47466350245: market 182). Hiding only that gate's group brings the market
+  // back to 177, so the +6 is the gate. Batching it would mean instancing every gate (each
+  // has its own sign texture and lock state), so the bounds take the gate's cost instead:
+  // market 177 + 6, geometries 312 + 3 (frame/sign/portal), textures 29 + 1 (its sign).
   const spawn = await drawCallsAt(page, -6, 0.5);
   expect(spawn.calls).toBeLessThanOrEqual(334);
   const market = await drawCallsAt(page, -32, -30);
-  expect(market.calls).toBeLessThanOrEqual(177);
+  expect(market.calls).toBeLessThanOrEqual(183);
   const numberfort = await drawCallsAt(page, 61, -2);
   expect(numberfort.calls).toBeLessThanOrEqual(278);
   for (const spot of [spawn, market, numberfort]) {
-    expect(spot.geometries).toBeLessThanOrEqual(312);
-    expect(spot.textures).toBeLessThanOrEqual(29);
+    expect(spot.geometries).toBeLessThanOrEqual(315);
+    expect(spot.textures).toBeLessThanOrEqual(30);
   }
 });

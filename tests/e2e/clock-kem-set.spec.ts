@@ -10,6 +10,7 @@ import { type Page, test } from '@playwright/test';
 import { skillsOfLesson } from '../../src/learning/kntt-lesson-index';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { boot, openPicker, setClockViaButtons } from './lesson-walkthrough-helpers';
+import { pinProfileUuid } from './pin-profile-uuid';
 
 test.use({ locale: 'vi-VN', hasTouch: true });
 test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
@@ -20,22 +21,6 @@ const PINNED_PROFILE_UUID = '00000000-0000-4000-8000-000000000066';
  * or rng change moves it, and the test then fails on the plain prompt instead of
  * passing by luck. */
 const SET_CLOCK_ATTEMPTS = 4;
-
-/** Pins the profile id created at boot; later randomUUID calls (batch ids) stay real. */
-async function pinProfileUuid(page: Page): Promise<void> {
-  await page.addInitScript((uuid: string) => {
-    const orig = Crypto.prototype.randomUUID;
-    let pinned: string | undefined = uuid;
-    Object.defineProperty(Crypto.prototype, 'randomUUID', {
-      value: function (this: Crypto) {
-        const id = pinned ?? orig.call(this);
-        pinned = undefined;
-        return id;
-      },
-      configurable: true,
-    });
-  }, PINNED_PROFILE_UUID);
-}
 
 async function seedB66(page: Page): Promise<void> {
   const stats: Record<string, { box: number; attempts: number; correct: number }> = {};
@@ -65,7 +50,7 @@ test('B66 kém set-clock: "H giờ kém k phút" set by taps, Xong finishes the 
     info.project.name !== 'desktop-chromium' && info.project.name !== 'tablet-portrait',
     'kém set-clock runs on desktop-chromium + tablet-portrait',
   );
-  await pinProfileUuid(page);
+  await pinProfileUuid(page, PINNED_PROFILE_UUID);
   await boot(page);
   await seedB66(page);
   await openPicker(page, true);

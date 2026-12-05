@@ -5,6 +5,10 @@
 // Seeding: the other nine B66 skills sit at box 4 and time-set-clock at box 1, so
 // the planner puts the set-clock item first; B66 is opened from its picker row,
 // not "Học tiếp" (nine skills at box 4 would already be 3 stars).
+// The run seed is (lesson, profile id, total attempts on the lesson's skills), so the
+// boot profile id is pinned: with a random id the target was random, and a 12 o'clock
+// target (1 in 12) made the hour drag start and end on the same point — a tap, which
+// moves the minute hand — so the readout fell back to 12:00 (CI run 47466350245).
 import { type Locator, type Page, test } from '@playwright/test';
 import { skillsOfLesson } from '../../src/learning/kntt-lesson-index';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
@@ -15,9 +19,14 @@ import {
   playLessonRun,
   setClockViaButtons,
 } from './lesson-walkthrough-helpers';
+import { pinProfileUuid } from './pin-profile-uuid';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
+
+/** Pinned boot profile id: its first B66 item is "set the clock to 8:45" (measured
+ * 2026-12-05), so both drags move their hand. */
+const PINNED_PROFILE_UUID = '00000000-0000-4000-8000-000000000064';
 
 const onlyClockProjects = (projectName: string) =>
   test.skip(
@@ -91,8 +100,12 @@ async function dragHand(
 test('B66 set-clock: drag minute then hour hands, Xong, run finishes', async ({ page }, info) => {
   onlyClockProjects(info.project.name);
   const touch = isTouch(info);
+  await pinProfileUuid(page, PINNED_PROFILE_UUID);
   await boot(page);
   const target = await openB66(page, touch);
+  // Each drag must move its hand: a 12 o'clock hour or a :00 minute is a no-move press.
+  expect(target.h, 'the hour drag moves the hour hand').not.toBe(12);
+  expect(target.m, 'the minute drag moves the minute hand').not.toBe(0);
   const panel = page.locator('#dialog-content');
   const row = panel.locator('.daily-steps .kit-step').nth(0);
   const face = row.locator('.kit-clock-setter__face');
@@ -124,6 +137,7 @@ test('B66 set-clock on mobile-pixel: tap the face for minutes, +/− for hours',
   page,
 }, info) => {
   test.skip(info.project.name !== 'mobile-pixel', 'touch-tap path runs on mobile-pixel only');
+  await pinProfileUuid(page, PINNED_PROFILE_UUID);
   await boot(page);
   const target = await openB66(page, true);
   const panel = page.locator('#dialog-content');
