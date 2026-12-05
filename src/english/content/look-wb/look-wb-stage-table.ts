@@ -15,10 +15,10 @@ export interface LookWbStageRow {
 }
 
 /**
- * Stages whose finished content a child may play. Empty until the owner opens the workbook; a
- * stage listed here is the only switch (the units read it too).
+ * Stages whose finished content a child may play: the owner opened Starter, U1 and U2. A stage
+ * listed here is the only switch (the units read it too).
  */
-export const LOOK_WB_READY_STAGES: readonly number[] = [];
+export const LOOK_WB_READY_STAGES: readonly number[] = [1, 2, 3];
 
 function lessonBlocks(): LookWbStageRow[] {
   const rows: LookWbStageRow[] = [];

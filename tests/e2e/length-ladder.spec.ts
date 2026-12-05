@@ -164,9 +164,9 @@ test('B7: two runs play only B7 skills — the length skills moved to B30 (Phase
   await pickLesson(page, 7, touch);
   await expect(page.locator('#dialog-content')).toContainText('Bài 7 ·');
   const played = await playTwoRuns(page, touch, 7);
-  // B7 keeps six skills (three geometry + ruler-read + polyline +
-  // collinear); the other eight length skills moved to B30 in Phase 5, so
-  // none of them may appear here.
+  // B7 keeps nine skills (three geometry + ruler-read + polyline +
+  // collinear + the grade-2 clock/calendar reading); the other eight length
+  // skills moved to B30 in Phase 5, so none of them may appear here.
   const b7 = skillsOfLesson(7).map((k) => k.replace(/^sk:/, ''));
   for (const id of played) expect(b7, id).toContain(id);
   expect(played, 'ruler-read is the only length skill left in B7').toContain('meas-ruler-read');

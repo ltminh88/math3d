@@ -21,8 +21,18 @@ describe('blockedEntryHint', () => {
   });
 
   it('a workbook stage that is not ready content is locked as "Sắp ra mắt", whatever LOOK says', () => {
-    expect(blockedEntryHint(lookWbLevel, lookStars(52))).toBe('Sắp ra mắt');
-    expect(blockedEntryHint(lookWbLevel, lookStars(52), 2)).toBe('Sắp ra mắt');
+    expect(blockedEntryHint(lookWbLevel, lookStars(52), 4)).toBe('Sắp ra mắt');
+    expect(blockedEntryHint(lookWbLevel, lookStars(52), 21)).toBe('Sắp ra mắt');
+    const firstThreeDone = { ...lookStars(52), 'look-wb': { stageStars: [3, 3, 3] } };
+    expect(blockedEntryHint(lookWbLevel, firstThreeDone)).toBe('Sắp ra mắt');
+  });
+
+  it('real readiness: stages 1–3 open from LOOK progress alone', () => {
+    expect(blockedEntryHint(lookWbLevel, {})).toBe('Qua chặng 10 của LOOK để mở');
+    expect(blockedEntryHint(lookWbLevel, lookStars(10))).toBe(null);
+    expect(blockedEntryHint(lookWbLevel, lookStars(52), 2)).toBe(null);
+    expect(blockedEntryHint(lookWbLevel, lookStars(52), 3)).toBe(null);
+    expect(blockedEntryHint(lookWbLevel, lookStars(13), 3)).toBe('Qua chặng 16 của LOOK để mở');
   });
 
   describe('with every workbook stage ready', () => {
@@ -59,7 +69,9 @@ describe('gateStageSuffix', () => {
     expect(gateStageSuffix(lookWbLevel, lookStars(10))).toBe('Chặng 1/21');
     expect(gateStageSuffix(lookWbLevel, {})).toBe('Qua chặng 10 của LOOK để mở');
     forceReady(false);
-    expect(gateStageSuffix(lookWbLevel, lookStars(10))).toBe('Sắp ra mắt');
+    expect(gateStageSuffix(lookWbLevel, lookStars(10))).toBe('Chặng 1/21');
+    const firstThreeDone = { ...lookStars(52), 'look-wb': { stageStars: [3, 3, 3] } };
+    expect(gateStageSuffix(lookWbLevel, firstThreeDone)).toBe('Sắp ra mắt');
   });
 
   it('keeps the sequential stage line and says nothing when every stage is done', () => {

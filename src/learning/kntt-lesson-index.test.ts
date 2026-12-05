@@ -105,7 +105,7 @@ describe('skillsOfLesson', () => {
     expect(keys).toContain('mul:2x3');
   });
 
-  it('B7 yields its six review skills (phase 21 + boost 1B + Math P10; ladder moved to B30 in Math Phase 5)', () => {
+  it('B7 yields its nine review skills (phase 21 + boost 1B + Math P10 + grade-2 clock/calendar)', () => {
     // B7 is a grade-2 review, so it uses only what a child learned before B7:
     // shape classify/count, solid identify, ruler read — all tier-1 easy.
     // geo-right-angle (B18) and meas-temperature (B33) are new grade-3
@@ -115,14 +115,23 @@ describe('skillsOfLesson', () => {
     // (m/dm/cm/mm, D1: whole numbers <= 1000, m<->mm from ladder L2) lived
     // here under boost 1B and moved to B30 in Math plan Phase 5 (M4): B7 has
     // no length-conversion exercises, and B35/B79 reach B30 through `mixOf`.
+    // The grade-2 clock and calendar reading (owner-approved after the P12 audit) also link here
+    // from B66; reading a kg scale has no form yet.
     expect(skillsOfLesson(7)).toEqual([
       'sk:geo-shape-classify',
       'sk:geo-shape-count',
       'sk:geo-solid-identify',
       'sk:meas-ruler-read',
+      'sk:clock-read-hour-half',
+      'sk:clock-sang-chieu-24h',
+      'sk:calendar-weekday',
       'sk:geo-polyline-length',
       'sk:geo-collinear',
     ]);
+    for (const id of ['clock-read-hour-half', 'clock-sang-chieu-24h', 'calendar-weekday'])
+      expect(skillsOfLesson(66), id).toContain(`sk:${id}`);
+    for (const id of ['clock-read-5min', 'clock-read-minute', 'calendar-days-between'])
+      expect(skillsOfLesson(7), id).not.toContain(`sk:${id}`);
   });
 
   it('Math P8: the 0/1 rules in B8, the table-fact forms in B4/B10/B12 and B15 through its mix', () => {
