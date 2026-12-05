@@ -115,8 +115,13 @@ test('five wrong PINs lock past a reload; forgot PIN resets it and both children
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   // The 60 s lock must still hold after the reload; a slow CI runner can spend longer than
-  // that between the fifth wrong PIN and the check, so the wall clock stands still here.
-  await page.clock.setFixedTime(new Date('2026-12-05T10:00:00'));
+  // that between the fifth wrong PIN and the check, so Date.now stands still here. Timers stay
+  // native: page.clock would fake them too, and on a timer-heavy page the fake clock runs far
+  // behind real time, so the 3 s hold below would take minutes.
+  await page.addInitScript(() => {
+    const frozen = Date.parse('2026-12-05T10:00:00');
+    Date.now = () => frozen;
+  });
   await playWithE(page, press);
   await openRewards(page, press);
   await buyGift(page, press);
