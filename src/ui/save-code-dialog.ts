@@ -8,7 +8,7 @@ import { appSettings } from '../store/app-settings';
 import {
   type DecodedSaveCode,
   decodeSaveCode,
-  encodeSaveCodeV8,
+  encodeSaveCodeCurrent,
   importOfDecodedSaveCode,
   SaveCodeError,
 } from '../store/save-code-codec';
@@ -45,7 +45,8 @@ function hasProgress(): boolean {
 async function applyImport(decoded: DecodedSaveCode, draft: string): Promise<void> {
   // Through the store API (one transaction, new active profile), never localStorage.
   const { records, audio } = importOfDecodedSaveCode(decoded, Date.now());
-  if (!(await replaceAllProgress(records))) {
+  const options = 'owner' in decoded ? { codeOwner: decoded.owner.learner } : {};
+  if (!(await replaceAllProgress(records, options))) {
     openSaveCodeImport(draft);
     showError(ts('errorStore'));
     return;
@@ -62,7 +63,7 @@ const activeNickname = (): string => connectedStore()?.getSnapshot().profile.nic
 /** A code exported by the other child (M3D8 carries its owner; older codes carry none). */
 function fromOtherChild(decoded: DecodedSaveCode): boolean {
   const profile = connectedStore()?.getSnapshot().profile;
-  return decoded.version === 8 && !!profile && decoded.owner.learner !== learnerOf(profile);
+  return 'owner' in decoded && !!profile && decoded.owner.learner !== learnerOf(profile);
 }
 
 function confirmOverwrite(decoded: DecodedSaveCode, draft: string): void {
@@ -72,7 +73,7 @@ function confirmOverwrite(decoded: DecodedSaveCode, draft: string): void {
     'save-code',
   );
   // As text: both names come from the device or the pasted code.
-  const owner = fromOtherChild(decoded) && decoded.version === 8 ? decoded.owner.nickname : '';
+  const owner = fromOtherChild(decoded) && 'owner' in decoded ? decoded.owner.nickname : '';
   byId('import-who').textContent = [
     tp('importInto', { name: activeNickname() }),
     owner ? tp('importOwner', { owner }) : '',
@@ -114,7 +115,7 @@ export async function openSaveCodeExport(): Promise<void> {
   const store = connectedStore();
   if (!store) return;
   const { sound, music } = appSettings.get();
-  const code = encodeSaveCodeV8(store.getSnapshot(), { sound, music });
+  const code = encodeSaveCodeCurrent(store.getSnapshot(), { sound, music });
   openDialog(
     ts('exportTitle'),
     `<p class="dialog-copy">${ts('exportIntro')}</p><textarea id="save-code-output" class="save-code-input" readonly spellcheck="false" aria-label="${ts('codeLabel')}"></textarea><button id="save-code-copy" class="primary wide">${icon('save')} ${ts('copy')}</button><button id="save-code-back" class="text-button centered">${ts('back')}</button>`,

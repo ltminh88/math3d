@@ -17,7 +17,7 @@ import { ProfileSwitchedError } from '../store/active-profile-guard';
 import type { GameStore } from '../store/game-store-api';
 import { BRIDGE_LEVEL_ID } from '../store/legacy-save-import';
 import { newId } from '../store/new-id';
-import type { ProgressRecords } from '../store/profile-replacement';
+import type { ProgressRecords, ReplaceOptions } from '../store/profile-replacement';
 import { type GameMeta, type LearnerKind, learnerOf } from '../store/save-schema';
 import { progressViewFromSnapshot } from '../store/store-to-save-v1';
 import { gameState } from './game-state';
@@ -203,10 +203,13 @@ export async function commitDailyAnswers(result: SessionResult): Promise<boolean
  * Replaces all progress (reset, save-code import) and re-hydrates the view; pending answers
  * belonged to the old progress and are dropped. False when the store refused (view unchanged).
  */
-export async function replaceAllProgress(records: ProgressRecords): Promise<boolean> {
+export async function replaceAllProgress(
+  records: ProgressRecords,
+  options?: ReplaceOptions,
+): Promise<boolean> {
   batch = undefined;
   unsent.clear();
-  const ok = await enqueue((s) => s.replaceProgress(records));
+  const ok = await enqueue((s) => s.replaceProgress(records, options));
   if (ok && store) gameState.progress = progressViewFromSnapshot(store.getSnapshot());
   return ok;
 }

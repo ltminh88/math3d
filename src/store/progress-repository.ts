@@ -4,6 +4,7 @@ import type { FactLocalState, FactStat, SessionDelta } from '../learning/learnin
 import { newFactStat } from '../learning/leitner-box';
 import type { GameDb } from './idb-database';
 import { mergeFactStat } from './progress-local-merge';
+import { metaRewardLogKey, parseRewardLog, type RewardLogEntry, rewardLogView } from './reward-log';
 import type { NumberStoneDb } from './save-migrations';
 import { migrateLevelProgress } from './save-migrations';
 import {
@@ -47,6 +48,11 @@ export interface GameSnapshot {
   /** The last real reward bought (R221.3): which reward and when; absent when the
    * stored week record carries no detail (old codes, imports without rw detail). */
   lastRewardPurchase?: { rewardId: string; at: number };
+  /** Real-reward log for the parent, newest first, incl. a virtual old-style purchase;
+   * absent = empty (like `daily`, so a child with no rewards has the same snapshot as before). */
+  rewardLog?: RewardLogEntry[];
+  /** The stored log only (what a save code carries); absent or empty = M3D8. */
+  storedRewardLog?: RewardLogEntry[];
 }
 
 /** Keeps only correctly typed fields of a stored game meta record. */
@@ -93,7 +99,7 @@ export function newLevelProgress(profileId: string, levelId: string): LevelProgr
 export async function loadSnapshot(db: GameDb, profile: Profile): Promise<GameSnapshot> {
   const id = profile.id;
   const tx = db.transaction(ALL_STORES, 'readonly');
-  const [facts, levels, wallet, owned, count, game, daily, rewardWeek] = await Promise.all([
+  const [facts, levels, wallet, owned, count, game, daily, rewardWeek, log] = await Promise.all([
     tx.objectStore('factStats').index('byProfile').getAll(id),
     tx.objectStore('levelProgress').index('byProfile').getAll(id),
     tx.objectStore('wallet').get(id),
@@ -102,12 +108,15 @@ export async function loadSnapshot(db: GameDb, profile: Profile): Promise<GameSn
     tx.objectStore('meta').get(metaGameKey(id)),
     tx.objectStore('meta').get(metaDailyKey(id)),
     tx.objectStore('meta').get(metaRewardWeekKey(id)),
+    tx.objectStore('meta').get(metaRewardLogKey(id)),
     tx.done,
   ]);
   const factStats: Record<FactKey, FactStat> = {};
   for (const { profileId: _p, key, ...stat } of facts) factStats[key] = stat;
   // R221.3: the week record may be a bare number (old) or { week, rewardId, at } (new).
   const weekRecord = parseRewardWeekRecord(rewardWeek?.value);
+  const storedRewardLog = parseRewardLog(log?.value);
+  const rewardLog = rewardLogView(storedRewardLog, weekRecord);
   return {
     profile,
     factStats,
@@ -126,6 +135,8 @@ export async function loadSnapshot(db: GameDb, profile: Profile): Promise<GameSn
     ...(weekRecord?.rewardId && weekRecord.at !== undefined
       ? { lastRewardPurchase: { rewardId: weekRecord.rewardId, at: weekRecord.at } }
       : {}),
+    ...(rewardLog.length > 0 ? { rewardLog } : {}),
+    ...(storedRewardLog.length > 0 ? { storedRewardLog } : {}),
   };
 }
 

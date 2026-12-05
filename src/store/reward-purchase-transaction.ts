@@ -1,6 +1,8 @@
 import type { SessionDelta } from '../learning/learning-types';
 import { assertActiveProfile } from './active-profile-guard';
 import { appendOutbox, applyDelta, type WriteTx } from './progress-repository';
+import { clampRewardTime, isValidRewardLogEntry, type RewardLogEntry } from './reward-log';
+import { appendPurchaseToRewardLog } from './reward-log-transaction';
 import { metaRewardWeekKey, parseRewardWeekRecord } from './save-schema';
 
 export type RewardPurchaseResult =
@@ -32,9 +34,9 @@ export function rewardPurchaseDelta(
   };
 }
 
-/** Debit + week record + outbox record inside the caller's transaction, or a refusal that
- * writes nothing. The week record and the debit land together, so a crash between them
- * cannot pay twice or reset the limit. */
+/** Debit + week record + outbox record + pending reward-log entry inside the caller's
+ * transaction, or a refusal that writes nothing. The week record and the debit land
+ * together, so a crash between them cannot pay twice or reset the limit. */
 export async function rewardPurchaseInTransaction(
   tx: WriteTx,
   delta: SessionDelta,
@@ -43,7 +45,14 @@ export async function rewardPurchaseInTransaction(
   now: number,
   sessionNo: number,
   rewardId: string,
+  entryId: string,
 ): Promise<RewardPurchaseResult> {
+  // A log entry that would not read back (or not decode from a code) is refused up front;
+  // a device clock past the decoder's range stores the latest valid time instead.
+  const at = clampRewardTime(now);
+  const entry: RewardLogEntry = { entryId, rewardId, at, status: 'pending' };
+  if (!isValidRewardLogEntry(entry))
+    throw new Error(`purchaseReward: invalid reward log entry ${JSON.stringify(entry)}`);
   await assertActiveProfile(tx, delta.profileId);
   const bought = await tx.objectStore('meta').get(metaRewardWeekKey(delta.profileId));
   const record = parseRewardWeekRecord(bought?.value);
@@ -54,10 +63,11 @@ export async function rewardPurchaseInTransaction(
   if ((wallet?.eCoins ?? 0) < price) return { ok: false, reason: 'insufficient-ecoins' };
   await applyDelta(tx, delta, { now, sessionNo });
   await appendOutbox(tx, delta, now);
+  await appendPurchaseToRewardLog(tx, delta.profileId, record, entry);
   // R221.3: the record keeps which reward was bought and when, so parents can see it.
   await tx.objectStore('meta').put({
     key: metaRewardWeekKey(delta.profileId),
-    value: { week: weekStart, rewardId, at: now },
+    value: { week: weekStart, rewardId, at },
   });
   return { ok: true };
 }

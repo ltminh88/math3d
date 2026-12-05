@@ -164,6 +164,6 @@ describe('M3D2 save code', () => {
     const i = 12;
     const typo = code.slice(0, i) + (code[i] === 'A' ? 'B' : 'A') + code.slice(i + 1);
     expect(reason(() => decodeSaveCode(typo))).toBe('checksum');
-    expect(reason(() => decodeSaveCode(code.replace('M3D2-', 'M3D9-')))).toBe('version');
+    expect(reason(() => decodeSaveCode(code.replace('M3D2-', 'M3D10-')))).toBe('version');
   });
 });
