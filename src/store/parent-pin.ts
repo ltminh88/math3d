@@ -53,20 +53,28 @@ export function newPinSalt(): string {
 
 export const isPinFormat = (pin: string): boolean => PIN_PATTERN.test(pin);
 
-/** Four equal digits, or a straight run up or down (0123, 1234, 9876, 3210). */
+/** Four equal digits, or a run up or down, also around 9-0 (1234, 9876, 7890, 0987). */
 export function isTrivialPin(pin: string): boolean {
   const d = [...pin].map(Number);
-  const steps = d.slice(1).map((v, i) => v - (d[i] as number));
-  return [0, 1, -1].some((step) => steps.every((s) => s === step));
+  const steps = d.slice(1).map((v, i) => (v - (d[i] as number) + 10) % 10);
+  return [0, 1, 9].some((step) => steps.every((s) => s === step));
 }
 
 export type SetPinResult =
   | { ok: true; state: ParentPinState }
-  | { ok: false; reason: 'trivial' | 'format' };
+  | { ok: false; reason: 'trivial' | 'format' | 'exists' };
 
-export function setPin(state: ParentPinState | undefined, pin: string, salt: string): SetPinResult {
+/** A new PIN. An existing one is replaced only with `replace` (after the old PIN was verified);
+ * otherwise a set screen opened before another tab set the PIN could overwrite it. */
+export function setPin(
+  state: ParentPinState | undefined,
+  pin: string,
+  salt: string,
+  options: { replace?: boolean } = {},
+): SetPinResult {
   if (!isPinFormat(pin)) return { ok: false, reason: 'format' };
   if (isTrivialPin(pin)) return { ok: false, reason: 'trivial' };
+  if (state?.hash && !options.replace) return { ok: false, reason: 'exists' };
   return {
     ok: true,
     state: {

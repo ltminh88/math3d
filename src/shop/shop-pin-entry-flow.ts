@@ -13,6 +13,7 @@ export type PinPurpose = 'set' | 'set-confirm' | 'verify' | 'change-old';
 export type PinNotice =
   | { kind: 'trivial' }
   | { kind: 'mismatch' }
+  | { kind: 'exists' }
   | { kind: 'wrong'; triesLeft: number }
   | { kind: 'locked'; retryInSec: number };
 
@@ -21,6 +22,8 @@ export interface PinEntry {
   readonly digits: string;
   /** The first entry of a new PIN, while it is typed again. */
   readonly first?: string;
+  /** The old PIN was just verified (change): the new one may replace it. */
+  readonly replace?: boolean;
   readonly intent: PinIntent;
   readonly notice?: PinNotice;
 }
@@ -61,7 +64,12 @@ export function submitPin(entry: PinEntry, access: PinAccess): PinSubmit {
   }
   if (entry.purpose === 'set-confirm') {
     if (pin !== entry.first) return again(entry, { purpose: 'set', notice: { kind: 'mismatch' } });
-    const result = access.set(pin);
+    const result = access.set(pin, { replace: entry.replace === true });
+    if (!result.ok && result.reason === 'exists') {
+      // Another tab set a PIN after this screen opened: check that one instead of replacing it.
+      const purpose = entry.intent.kind === 'change' ? 'change-old' : 'verify';
+      return again(entry, { purpose, replace: false, notice: { kind: 'exists' } });
+    }
     if (!result.ok) return again(entry, { purpose: 'set', notice: { kind: 'trivial' } });
     return { done: entry.intent, pinWasSet: true };
   }
@@ -71,6 +79,6 @@ export function submitPin(entry: PinEntry, access: PinAccess): PinSubmit {
     return again(entry, { notice: { kind: 'locked', retryInSec: outcome.retryInSec ?? 60 } });
   if (outcome.result === 'wrong')
     return again(entry, { notice: { kind: 'wrong', triesLeft: outcome.triesLeft ?? 0 } });
-  if (entry.purpose === 'change-old') return again(entry, { purpose: 'set' });
+  if (entry.purpose === 'change-old') return again(entry, { purpose: 'set', replace: true });
   return { done: entry.intent, pinWasSet: false };
 }

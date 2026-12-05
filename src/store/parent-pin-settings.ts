@@ -1,30 +1,28 @@
-// The parent PIN kept in the device settings (`math3d.settings`). Tabs keep their settings in
-// memory and never hear about each other's writes, so every call re-reads the stored copy
-// first: a lock or a wrong try made in another tab (or before a reload) always counts.
-import { appSettings } from './app-settings';
+// The device parent PIN in its own localStorage key, read and written only here. It is kept out
+// of `math3d.settings` on purpose: every tab rewrites that whole blob from its memory, so a tab
+// opened earlier would wipe the PIN, the lock and the reset trace. Every call re-reads the key,
+// so a lock or a wrong try made in another tab (or before a reload) always counts.
 import {
   newPinSalt,
   type ParentPinState,
   resetPin,
   type SetPinResult,
+  sanitizeParentPin,
   setPin,
   type VerifyPinOutcome,
   verifyPin,
 } from './parent-pin';
-import {
-  defaultStorage,
-  SETTINGS_STORAGE_KEY,
-  type SettingsStore,
-  type StorageLike,
-  sanitizeSettings,
-} from './settings-store';
+import { defaultStorage, type StorageLike } from './settings-store';
+
+export const PARENT_PIN_STORAGE_KEY = 'math3d.parentPin';
 
 export interface ParentPinAccess {
   hasPin(): boolean;
   /** Seconds left on the wrong-try lock (0 = not locked). */
   lockedForSec(): number;
   verify(pin: string): VerifyPinOutcome;
-  set(pin: string): SetPinResult;
+  /** Refuses (`exists`) to replace a PIN unless `replace` (the old PIN was just verified). */
+  set(pin: string, options?: { replace?: boolean }): SetPinResult;
   /** "Forgot PIN": drops the PIN and the lock, leaves a reset trace. */
   reset(): void;
   /** Reset times, oldest first. */
@@ -32,21 +30,31 @@ export interface ParentPinAccess {
 }
 
 export function createParentPinAccess(
-  settings: SettingsStore,
   storage: StorageLike | null = defaultStorage(),
   now: () => number = Date.now,
   salt: () => string = newPinSalt,
 ): ParentPinAccess {
+  // Private mode or blocked storage: the PIN lives in this tab's memory only.
+  let memory: ParentPinState | undefined;
   const fresh = (): ParentPinState | undefined => {
     try {
-      const stored = storage?.getItem(SETTINGS_STORAGE_KEY);
-      if (stored) return sanitizeSettings(JSON.parse(stored)).parentPin;
+      if (storage) {
+        const stored = storage.getItem(PARENT_PIN_STORAGE_KEY);
+        return stored === null ? undefined : sanitizeParentPin(JSON.parse(stored));
+      }
     } catch {
-      // unreadable storage: the in-memory copy is all there is
+      // unreadable or corrupt: fall back to memory
     }
-    return settings.get().parentPin;
+    return memory;
   };
-  const save = (parentPin: ParentPinState) => settings.update({ parentPin });
+  const save = (state: ParentPinState) => {
+    memory = state;
+    try {
+      storage?.setItem(PARENT_PIN_STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // quota or private mode: keep working in memory
+    }
+  };
 
   return {
     hasPin: () => fresh()?.hash !== undefined,
@@ -61,15 +69,15 @@ export function createParentPinAccess(
       if (outcome.result !== 'no-pin') save(outcome.state);
       return outcome;
     },
-    set(pin) {
-      const result = setPin(fresh(), pin, salt());
+    set(pin, options) {
+      const result = setPin(fresh(), pin, salt(), options);
       if (result.ok) save(result.state);
       return result;
     },
-    reset: () => void save(resetPin(fresh(), now())),
+    reset: () => save(resetPin(fresh(), now())),
     resets: () => fresh()?.resets ?? [],
   };
 }
 
-/** The app's parent PIN (device settings in localStorage). */
-export const appParentPin = (): ParentPinAccess => createParentPinAccess(appSettings);
+/** The app's parent PIN (localStorage). */
+export const appParentPin = (): ParentPinAccess => createParentPinAccess();

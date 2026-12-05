@@ -41,11 +41,24 @@ describe('hashPin', () => {
 });
 
 describe('isTrivialPin', () => {
-  it.each(['0000', '1111', '9999', '1234', '0123', '6789', '9876', '3210', '4321'])(
-    'rejects %s',
-    (pin) => expect(isTrivialPin(pin)).toBe(true),
-  );
-  it.each(['0582', '2580', '1357', '9012', '1123'])('accepts %s', (pin) =>
+  it.each([
+    '0000',
+    '1111',
+    '9999',
+    '1234',
+    '0123',
+    '6789',
+    '9876',
+    '3210',
+    '4321',
+    '7890',
+    '8901',
+    '9012',
+    '0987',
+    '1098',
+    '2109',
+  ])('rejects %s', (pin) => expect(isTrivialPin(pin)).toBe(true));
+  it.each(['0582', '2580', '1357', '1123', '1235'])('accepts %s', (pin) =>
     expect(isTrivialPin(pin)).toBe(false),
   );
 });
@@ -56,6 +69,13 @@ describe('setPin', () => {
     expect(setPin(undefined, '058', SALT)).toEqual({ ok: false, reason: 'format' });
     expect(setPin(undefined, '05a2', SALT)).toEqual({ ok: false, reason: 'format' });
     expect(setPin(undefined, '05821', SALT)).toEqual({ ok: false, reason: 'format' });
+  });
+
+  it('never replaces an existing PIN unless told to', () => {
+    const existing = withPin('0582');
+    expect(setPin(existing, '2580', SALT)).toEqual({ ok: false, reason: 'exists' });
+    const replaced = setPin(existing, '2580', SALT, { replace: true });
+    expect(replaced.ok && verifyPin(replaced.state, '2580', 0).result).toBe('ok');
   });
 
   it('keeps the reset trace and clears failures', () => {

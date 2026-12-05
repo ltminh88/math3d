@@ -88,9 +88,14 @@ test('a gift goes to Đã trao then Đã dùng xong behind the PIN, and stays af
   await expect(giftRow(page)).toHaveCount(0);
   await expect(page.locator('.gifts-card')).toContainText('Không có quà nào đang chờ.');
 
-  const settings = await page.evaluate(() => localStorage.getItem('math3d.settings') ?? '');
-  expect(settings).toContain('parentPin');
-  expect(settings).not.toContain(PIN);
+  const stored = await page.evaluate(() => ({
+    pin: JSON.parse(localStorage.getItem('math3d.parentPin') ?? 'null'),
+    settings: JSON.parse(localStorage.getItem('math3d.settings') ?? '{}'),
+  }));
+  expect(stored.pin.hash).toMatch(/^[0-9a-f]{8}$/);
+  expect(stored.pin.salt).toMatch(/^[0-9a-f]{32}$/);
+  expect(Object.values(stored.pin)).not.toContain(PIN);
+  expect(stored.settings).not.toHaveProperty('parentPin');
 
   await reopenAfterReload(page, press);
   await expect(giftRow(page)).toHaveCount(0);

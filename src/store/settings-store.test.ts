@@ -139,23 +139,4 @@ describe('settings store', () => {
         .quickCheckPending,
     ).toBeUndefined();
   });
-
-  it('keeps the parent PIN through other updates and a reload, and drops a broken one', () => {
-    const storage = memory();
-    const parentPin = {
-      hash: '0a1b2c3d',
-      salt: '00112233445566778899aabbccddeeff',
-      failedTries: 2,
-      lockedUntil: 9000,
-      resets: [100],
-    };
-    const store = createSettingsStore(storage);
-    store.update({ parentPin });
-    store.update({ sound: false });
-    expect(store.get().parentPin).toEqual(parentPin);
-    expect(createSettingsStore(storage).get().parentPin).toEqual(parentPin);
-    expect(
-      createSettingsStore(memory(JSON.stringify({ parentPin: { hash: 1 } }))).get().parentPin,
-    ).toBeUndefined();
-  });
 });

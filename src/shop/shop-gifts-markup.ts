@@ -36,9 +36,9 @@ const dateTime = (t: number): string =>
   });
 
 function stepButton(entry: RewardLogEntry): string {
-  const next = nextStatus(entry.status);
-  if (!next) return '';
-  return `<button type="button" class="primary gift-step" data-action="gift-advance" data-item="${entry.entryId}" data-from="${entry.status}">${giftStatusLabel(next)}</button>`;
+  if (entry.status === 'used') return '';
+  const label = entry.status === 'pending' ? tgift('stepGive') : tgift('stepUse');
+  return `<button type="button" class="primary gift-step" data-action="gift-advance" data-item="${entry.entryId}" data-from="${entry.status}">${label}</button>`;
 }
 
 function giftRowHtml(entry: RewardLogEntry, allStamps: boolean): string {

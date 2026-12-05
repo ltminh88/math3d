@@ -51,6 +51,7 @@ function noticeText(notice: PinNotice | undefined): string {
   if (!notice) return '';
   if (notice.kind === 'trivial') return tgift('pinTrivial');
   if (notice.kind === 'mismatch') return tgift('pinMismatch');
+  if (notice.kind === 'exists') return tgift('pinExists');
   if (notice.kind === 'wrong') return tgift('pinWrong', { count: notice.triesLeft });
   return tgift('pinLocked', { seconds: notice.retryInSec });
 }
@@ -77,8 +78,10 @@ async function finish(
   const entry = ctx.store.getSnapshot().rewardLog?.find((e) => e.entryId === intent.entryId);
   const result = await ctx.store.advanceRewardEntry(intent.entryId, intent.from);
   const next = nextStatus(intent.from);
-  if (!result.ok || !entry || !next) return leavePin(view, tgift('stale'));
-  const done = tgift('advanced', { name: giftName(entry.rewardId), status: giftStatusLabel(next) });
+  const done =
+    !result.ok || !entry || !next
+      ? tgift('stale')
+      : tgift('advanced', { name: giftName(entry.rewardId), status: giftStatusLabel(next) });
   return leavePin(view, pinWasSet ? `${tgift('pinSaved')} ${done}` : done);
 }
 

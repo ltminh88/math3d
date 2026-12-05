@@ -3,7 +3,7 @@ import { createParentPinAccess } from '../store/parent-pin-settings';
 import type { GameSnapshot } from '../store/progress-repository';
 import type { RewardLogEntry } from '../store/reward-log';
 import type { AdvanceRewardResult } from '../store/reward-log-transaction';
-import { createSettingsStore, type StorageLike } from '../store/settings-store';
+import type { StorageLike } from '../store/settings-store';
 import { type GiftContext, runGiftAction } from './shop-gift-actions';
 import type { ShopView } from './shop-panel-markup';
 
@@ -22,7 +22,6 @@ function setup(result: AdvanceRewardResult = { ok: true }, pin?: string) {
   };
   const clock = { now: 5000 };
   const access = createParentPinAccess(
-    createSettingsStore(storage),
     storage,
     () => clock.now,
     () => '00112233445566778899aabbccddeeff',
@@ -97,6 +96,15 @@ describe('PIN-gated gift steps', () => {
     const done = await typePin(ctx, await askStep(ctx), '0582');
     expect(done.pin).toBeUndefined();
     expect(done.message).toBe('Quà này vừa được cập nhật ở chỗ khác. Danh sách đã được làm mới.');
+  });
+
+  it('a new PIN is still reported saved when the step turns out stale', async () => {
+    const { ctx } = setup({ ok: false, reason: 'stale' });
+    const confirm = await typePin(ctx, await askStep(ctx), '0582');
+    const done = await typePin(ctx, confirm, '0582');
+    expect(done.message).toBe(
+      'Đã lưu mã PIN mới. Quà này vừa được cập nhật ở chỗ khác. Danh sách đã được làm mới.',
+    );
   });
 
   it('cancel leaves the keypad without a step', async () => {

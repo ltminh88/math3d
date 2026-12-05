@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createParentPinAccess } from './parent-pin-settings';
+import { createParentPinAccess, PARENT_PIN_STORAGE_KEY } from './parent-pin-settings';
 import { createSettingsStore, SETTINGS_STORAGE_KEY, type StorageLike } from './settings-store';
 
 const memory = (): StorageLike & { data: Map<string, string> } => {
@@ -10,14 +10,13 @@ const SALT = '00112233445566778899aabbccddeeff';
 
 function tab(storage: StorageLike, clock: { now: number }) {
   return createParentPinAccess(
-    createSettingsStore(storage),
     storage,
     () => clock.now,
     () => SALT,
   );
 }
 
-describe('parent PIN on the settings store', () => {
+describe('parent PIN in its own storage key', () => {
   it('sets a PIN without storing its digits, then verifies it', () => {
     const storage = memory();
     const clock = { now: 1000 };
@@ -27,7 +26,16 @@ describe('parent PIN on the settings store', () => {
     expect(pin.hasPin()).toBe(false);
     expect(pin.set('0582').ok).toBe(true);
     expect(pin.hasPin()).toBe(true);
-    expect(storage.data.get(SETTINGS_STORAGE_KEY)).not.toContain('0582');
+    const stored = JSON.parse(storage.data.get(PARENT_PIN_STORAGE_KEY) ?? '{}');
+    expect(Object.keys(stored).sort()).toEqual([
+      'failedTries',
+      'hash',
+      'lockedUntil',
+      'resets',
+      'salt',
+    ]);
+    expect(stored.hash).toMatch(/^[0-9a-f]{8}$/);
+    expect(Object.values(stored)).not.toContain('0582');
     expect(pin.verify('0582').result).toBe('ok');
   });
 
@@ -80,12 +88,40 @@ describe('parent PIN on the settings store', () => {
   it('works in memory when storage is missing', () => {
     const clock = { now: 1000 };
     const pin = createParentPinAccess(
-      createSettingsStore(null),
       null,
       () => clock.now,
       () => SALT,
     );
     pin.set('0582');
     expect(pin.verify('0582').result).toBe('ok');
+  });
+
+  it('a settings write from a tab opened earlier keeps the PIN, the lock and the reset trace', () => {
+    const storage = memory();
+    const clock = { now: 1000 };
+    const staleSettings = createSettingsStore(storage);
+    const b = tab(storage, clock);
+    b.set('2580');
+    b.reset();
+    b.set('0582');
+    for (let i = 0; i < 5; i++) b.verify('1111');
+    staleSettings.update({ sound: false });
+    const fresh = tab(storage, clock);
+    expect(fresh.hasPin()).toBe(true);
+    expect(fresh.lockedForSec()).toBe(60);
+    expect(fresh.resets()).toEqual([1000]);
+    expect(storage.data.get(SETTINGS_STORAGE_KEY) ?? '').not.toContain('parentPin');
+  });
+
+  it('a set screen opened before another tab set the PIN cannot replace it', () => {
+    const storage = memory();
+    const clock = { now: 1000 };
+    const a = tab(storage, clock);
+    const b = tab(storage, clock);
+    b.set('0582');
+    expect(a.set('2580')).toEqual({ ok: false, reason: 'exists' });
+    expect(a.verify('0582').result).toBe('ok');
+    expect(a.set('2580', { replace: true }).ok).toBe(true);
+    expect(b.verify('2580').result).toBe('ok');
   });
 });

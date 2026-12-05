@@ -1,5 +1,4 @@
 /** Device settings in localStorage with an in-memory fallback (private mode, blocked storage, node). */
-import { type ParentPinState, sanitizeParentPin } from './parent-pin';
 import { type QuickCheckState, sanitizeQuickCheckByProfile } from './quick-check-per-profile';
 
 export type QualityTier = 'auto' | 'low' | 'medium' | 'high';
@@ -26,8 +25,6 @@ export interface Settings {
   quickCheckPending?: readonly string[];
   /** The quick check per child (profile id); read through quick-check-per-profile.ts. */
   quickCheckByProfile?: Readonly<Record<string, QuickCheckState>>;
-  /** The device-wide parent PIN for real-reward deliveries; read through parent-pin-settings.ts. */
-  parentPin?: ParentPinState;
 }
 
 export const DEFAULT_SETTINGS: Readonly<Settings> = {
@@ -83,7 +80,6 @@ export function sanitizeSettings(raw: unknown): Settings {
         ? [...r.quickCheckPending]
         : undefined,
     quickCheckByProfile: sanitizeQuickCheckByProfile(r.quickCheckByProfile),
-    parentPin: sanitizeParentPin(r.parentPin),
   };
 }
 

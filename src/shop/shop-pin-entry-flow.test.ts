@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createParentPinAccess, type ParentPinAccess } from '../store/parent-pin-settings';
-import { createSettingsStore, type StorageLike } from '../store/settings-store';
+import type { StorageLike } from '../store/settings-store';
 import {
   type PinEntry,
   type PinIntent,
@@ -17,7 +17,6 @@ const clock = { now: 1000 };
 function access(pin?: string): ParentPinAccess {
   const storage = memory();
   const a = createParentPinAccess(
-    createSettingsStore(storage),
     storage,
     () => clock.now,
     () => '00112233445566778899aabbccddeeff',
@@ -68,6 +67,19 @@ describe('setting a PIN', () => {
       notice: { kind: 'mismatch' },
     });
     expect(a.hasPin()).toBe(false);
+  });
+
+  it('a set screen gone stale (PIN set elsewhere meanwhile) turns into a check, keeping that PIN', () => {
+    const a = access();
+    const first = submitPin(type(startPinEntry(ADVANCE, a), '2580'), a);
+    a.set('0582');
+    const step = 'entry' in first ? submitPin(type(first.entry, '2580'), a) : first;
+    expect('entry' in step && step.entry).toMatchObject({
+      purpose: 'verify',
+      digits: '',
+      notice: { kind: 'exists' },
+    });
+    expect(a.verify('0582').result).toBe('ok');
   });
 
   it('a trivial PIN is refused and not saved', () => {

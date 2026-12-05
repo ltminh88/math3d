@@ -26,8 +26,9 @@ describe('gift card', () => {
     expect(rows(html)).toEqual(['e4', 'e3', 'e2']);
     expect(advanceButtons(html)).toEqual(['e4:pending', 'e3:given', 'e2:pending']);
     expect(html).toContain('Chờ trao');
-    expect(html).toContain('>Đã trao</button>');
-    expect(html).toContain('>Đã dùng xong</button>');
+    expect(html).toContain('>Trao quà</button>');
+    expect(html).toContain('>Đánh dấu dùng xong</button>');
+    expect(html).toContain('Đổi quà ngày');
     expect(html).toContain('Một món quà 20 000đ');
     expect(html).toContain('data-action="gift-history"');
   });

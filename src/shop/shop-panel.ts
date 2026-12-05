@@ -32,7 +32,8 @@ import { buyCosmetic, equipCosmetic, type ShopStore, unequipItem } from './shop-
 import { cardFocus, rewardBuyStep } from './shop-reward-buy-steps';
 import { cosmeticName, tshop } from './shop-strings';
 import './shop-panel.css';
-import './shop-gifts-and-pin-keypad.css';
+import './shop-gifts-card-and-history.css';
+import './shop-pin-keypad.css';
 
 type PanelStore = ShopStore & GiftStore;
 
