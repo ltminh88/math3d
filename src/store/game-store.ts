@@ -222,7 +222,8 @@ export async function openGameStore(options: OpenStoreOptions = {}): Promise<Gam
         const result = await inTransaction<AdvanceRewardResult>(db, (tx) =>
           advanceRewardEntryInTransaction(tx, profileId, entryId, from, now()),
         );
-        if (result.ok) await refresh();
+        // A refused step (another tab moved it) also reloads, so the parent sees the stored status.
+        await refresh();
         return result;
       });
     },

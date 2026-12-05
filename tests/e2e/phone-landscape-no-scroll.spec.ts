@@ -90,6 +90,24 @@ for (const viewport of [
       }
     });
 
+    test('shop PIN keypad: keys of 56 px, the page never scrolls', async ({ page }) => {
+      await startPlaying(page);
+      await page.locator('#open-shop').tap();
+      await page.locator('#shop-tab-rewards').tap();
+      await page.locator('[data-action="gift-history"]').tap();
+      await page.locator('[data-action="pin-change"]').tap();
+      await expect(page.locator('.pin-key')).toHaveCount(12);
+      for (const key of await page.locator('.pin-key').all()) {
+        await key.scrollIntoViewIfNeeded();
+        const box = await boxOf(key);
+        expect(box.width, 'key width').toBeGreaterThanOrEqual(56);
+        expect(box.height, 'key height').toBeGreaterThanOrEqual(56);
+      }
+      await page.locator('.pin-key[data-digit="0"]').tap();
+      await expect(page.locator('.pin-dot.filled')).toHaveCount(1);
+      await expectDialogFrameFixed(page, 'shop PIN keypad');
+    });
+
     test('island run: every round fits, clear of the guide and the top buttons', async ({
       page,
     }) => {

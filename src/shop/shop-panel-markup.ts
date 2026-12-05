@@ -11,6 +11,8 @@ import {
 } from './cosmetic-catalog';
 import { REAL_REWARDS, type RealReward, realRewardById } from './real-rewards';
 import { weekStartDayNumber } from './reward-week';
+import { giftScreenHtml, giftsCardHtml, type ParentPinSummary } from './shop-gifts-markup';
+import type { PinEntry } from './shop-pin-entry-flow';
 import { itemState, rewardWeekState } from './shop-purchase-flow';
 import { cosmeticName, realRewardName, tshop } from './shop-strings';
 
@@ -25,6 +27,12 @@ export interface ShopView {
   /** Reward just bought this visit: the parent card shows until the tab changes.
    * After a reload the stored week record shows the card instead (R221.3). */
   readonly boughtReward?: { id: string; at: number };
+  /** 'gifts': the full gift history replaces the shelf. */
+  readonly mode?: 'shop' | 'gifts';
+  /** The parent-PIN keypad, drawn over the current mode until it finishes or is cancelled. */
+  readonly pin?: PinEntry;
+  /** The "forgot PIN" confirmation step. */
+  readonly forgotConfirm?: boolean;
 }
 
 /** Verb for using / removing an item of `slot` (outfits are worn, decor is placed). */
@@ -105,7 +113,17 @@ const parentCardHtml = (snapshot: GameSnapshot, view: ShopView, now: number): st
   return `<section class="reward-parent-card" role="status"><h3>${tshop('rewardParentTitle')}</h3><p class="reward-parent-name">${realRewardName(bought.id)}</p><p>${tshop('rewardParentLine', { name: realRewardName(bought.id), date })}</p></section>`;
 };
 
-export function shopPanelHtml(snapshot: GameSnapshot, view: ShopView, now: number): string {
+const statusHtml = (message: string): string =>
+  `<p id="shop-status" class="shop-status" role="status" aria-live="polite">${message}</p>`;
+
+export function shopPanelHtml(
+  snapshot: GameSnapshot,
+  view: ShopView,
+  now: number,
+  parent: ParentPinSummary = { hasPin: false, resets: [] },
+): string {
+  const screen = giftScreenHtml(snapshot, view, parent, statusHtml(view.message));
+  if (screen) return `<div class="shop-panel">${screen}</div>`;
   const tabs = SHOP_TABS.map((tab) => tabHtml(tab, tab === view.tab)).join('');
   const week = rewardWeekState(snapshot, now);
   const limit =
@@ -118,5 +136,5 @@ export function shopPanelHtml(snapshot: GameSnapshot, view: ShopView, now: numbe
       : itemsInSlot(view.tab)
           .map((item) => cardHtml(item, snapshot, view))
           .join('');
-  return `<div class="shop-panel"><div class="dialog-eyebrow">${tshop('eyebrow')}</div><p class="dialog-copy">${tshop('intro')}</p><p id="shop-wallet" class="shop-wallet"><span class="coin-t">${icon('coinT')}</span> ${tshop('walletT', { coins: snapshot.wallet.coins })} <span aria-hidden="true">·</span> <span class="coin-e">${icon('coinE')}</span> ${tshop('walletE', { ecoins: snapshot.wallet.eCoins })}</p>${parentCardHtml(snapshot, view, now)}<div class="shop-tabs" role="tablist" aria-label="${tshop('tabsLabel')}">${tabs}</div>${limit}<ul id="shop-items" class="shop-items" role="tabpanel" aria-labelledby="shop-tab-${view.tab}">${cards}</ul><p id="shop-status" class="shop-status" role="status" aria-live="polite">${view.message}</p></div>`;
+  return `<div class="shop-panel"><div class="dialog-eyebrow">${tshop('eyebrow')}</div><p class="dialog-copy">${tshop('intro')}</p><p id="shop-wallet" class="shop-wallet"><span class="coin-t">${icon('coinT')}</span> ${tshop('walletT', { coins: snapshot.wallet.coins })} <span aria-hidden="true">·</span> <span class="coin-e">${icon('coinE')}</span> ${tshop('walletE', { ecoins: snapshot.wallet.eCoins })}</p>${parentCardHtml(snapshot, view, now)}<div class="shop-tabs" role="tablist" aria-label="${tshop('tabsLabel')}">${tabs}</div>${limit}${view.tab === 'rewards' ? giftsCardHtml(snapshot.rewardLog ?? []) : ''}<ul id="shop-items" class="shop-items" role="tabpanel" aria-labelledby="shop-tab-${view.tab}">${cards}</ul>${statusHtml(view.message)}</div>`;
 }
