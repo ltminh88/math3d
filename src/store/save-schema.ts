@@ -1,6 +1,7 @@
 import type { FactKey } from '../learning/fact-key';
 import type { FactStat, SessionDelta } from '../learning/learning-types';
 import type { ProfileRoster } from './profile-roster';
+import type { RewardLogEntry } from './reward-log';
 
 export type { FactLocalState, FactStat, SessionDelta } from '../learning/learning-types';
 
@@ -118,6 +119,7 @@ export interface MetaRecord {
     | LegacyImportMarker
     | DailyProgress
     | RewardWeekRecord
+    | RewardLogEntry[]
     | ProfileRoster;
 }
 

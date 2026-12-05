@@ -2,6 +2,8 @@ import type { FactKey } from '../learning/fact-key';
 import type { FactStat } from '../learning/learning-types';
 import { newRosterProfile, rebindReplacedSlotInTx } from './profile-roster';
 import { newLevelProgress, type WriteTx } from './progress-repository';
+import type { RewardLogEntry } from './reward-log';
+import { carryRewardLogInTransaction } from './reward-log-transaction';
 import { migrateLevelProgress } from './save-migrations';
 import {
   type DailyProgress,
@@ -38,6 +40,8 @@ export interface ProgressRecords {
   daily?: DailyProgress;
   /** Monday's day number of the week a real reward was bought (M3D7 `rw` field); absent = never. */
   rewardWeekStart?: number;
+  /** Real-reward log carried by an M3D9 code; merged with the device log on import. */
+  rewardLog?: RewardLogEntry[];
 }
 
 /** The character id of a save that never picked one (empty records, codes without `a`). */
@@ -128,16 +132,21 @@ export async function writeReplacementProfile(
   // An import always creates a new profile id, so the active profile's week record
   // would be orphaned and the limit lost (buy, re-import the pre-buy code, buy again).
   // Keep the later of the stored week and the code's week.
-  const activeId = slot?.previous?.id ?? (await meta.get(META_ACTIVE_PROFILE))?.value;
-  const oldWeek =
-    typeof activeId === 'string' && activeId !== profileId
-      ? parseRewardWeekRecord((await meta.get(metaRewardWeekKey(activeId)))?.value)
-      : undefined;
+  const active = slot?.previous?.id ?? (await meta.get(META_ACTIVE_PROFILE))?.value;
+  const activeId = typeof active === 'string' && active !== profileId ? active : undefined;
+  const oldWeek = activeId
+    ? parseRewardWeekRecord((await meta.get(metaRewardWeekKey(activeId)))?.value)
+    : undefined;
   const mergedWeek = mergeRewardWeekRecords(
     oldWeek,
     records.rewardWeekStart !== undefined ? { week: records.rewardWeekStart } : undefined,
   );
   if (mergedWeek) await meta.put({ key: metaRewardWeekKey(profileId), value: mergedWeek });
+  // The reward log follows the device too (import and reset alike), merged with the code's.
+  await carryRewardLogInTransaction(tx, activeId, profileId, records.rewardLog ?? [], {
+    oldWeek,
+    newWeek: mergedWeek,
+  });
   if (records.sessionCount)
     await meta.put({ key: metaSessionCountKey(profileId), value: records.sessionCount });
   await meta.put({ key: META_ACTIVE_PROFILE, value: profileId });

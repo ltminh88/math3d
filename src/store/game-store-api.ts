@@ -4,6 +4,8 @@ import type { PurchaseResult } from './cosmetic-purchase-transaction';
 import type { OpenDbOrMemoryOptions } from './open-game-db-with-memory-fallback';
 import type { ProgressRecords, ReplaceOptions } from './profile-replacement';
 import type { GameSnapshot } from './progress-repository';
+import type { RewardStatus } from './reward-log';
+import type { AdvanceRewardResult } from './reward-log-transaction';
 import type { RewardPurchaseResult } from './reward-purchase-transaction';
 import type { DailyProgress, EquippedCosmetics, GameMeta, Profile } from './save-schema';
 
@@ -49,6 +51,12 @@ export interface GameStore {
    * week is refused without writing anything. Price semantics live in src/shop.
    */
   purchaseReward(rewardId: string, price: number, weekStart: number): Promise<RewardPurchaseResult>;
+  /**
+   * One delivery step of a real reward (pending -> given -> used) in its own transaction.
+   * `from` is the status the parent saw; if another tab already moved the entry the step is
+   * refused as `stale` and nothing is written. The weekly limit does not depend on it.
+   */
+  advanceRewardEntry(entryId: string, from: RewardStatus): Promise<AdvanceRewardResult>;
   /**
    * Stores the whole multi-equip value (phase 23). The caller computes it with the
    * shop reducer; ownership is the shop's concern (default items are never "purchased").

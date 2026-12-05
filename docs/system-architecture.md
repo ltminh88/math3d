@@ -97,6 +97,7 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   its catalog family (`src/levels/shared/reasoning-family-hints.ts`).
 - **Store** (`src/store/`): progress has one source of truth, the game store
   (IndexedDB); settings have one source, `src/store/app-settings.ts`. Save codes
-  export the newest version (`M3D8`); shipped versions never change format.
+  export the newest version (`M3D8`, or `M3D9` when the child has a reward log); shipped
+  versions never change format.
 - **Service worker** (VitePWA, `generateSW`): precaches the app shell; clips are
   excluded and runtime-cached instead. See `docs/deployment-guide.md`.

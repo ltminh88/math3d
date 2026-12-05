@@ -120,6 +120,6 @@ describe('M3D8 save code', () => {
     ]) {
       expect(reason(() => decodeSaveCode(code(8, { ...base, p })))).toBe('payload');
     }
-    expect(reason(() => decodeSaveCode(code(9, base)))).toBe('version');
+    expect(reason(() => decodeSaveCode(code(10, base)))).toBe('version');
   });
 });

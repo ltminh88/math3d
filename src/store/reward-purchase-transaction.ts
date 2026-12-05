@@ -1,6 +1,7 @@
 import type { SessionDelta } from '../learning/learning-types';
 import { assertActiveProfile } from './active-profile-guard';
 import { appendOutbox, applyDelta, type WriteTx } from './progress-repository';
+import { appendPurchaseToRewardLog } from './reward-log-transaction';
 import { metaRewardWeekKey, parseRewardWeekRecord } from './save-schema';
 
 export type RewardPurchaseResult =
@@ -32,9 +33,9 @@ export function rewardPurchaseDelta(
   };
 }
 
-/** Debit + week record + outbox record inside the caller's transaction, or a refusal that
- * writes nothing. The week record and the debit land together, so a crash between them
- * cannot pay twice or reset the limit. */
+/** Debit + week record + outbox record + pending reward-log entry inside the caller's
+ * transaction, or a refusal that writes nothing. The week record and the debit land
+ * together, so a crash between them cannot pay twice or reset the limit. */
 export async function rewardPurchaseInTransaction(
   tx: WriteTx,
   delta: SessionDelta,
@@ -43,6 +44,7 @@ export async function rewardPurchaseInTransaction(
   now: number,
   sessionNo: number,
   rewardId: string,
+  entryId: string,
 ): Promise<RewardPurchaseResult> {
   await assertActiveProfile(tx, delta.profileId);
   const bought = await tx.objectStore('meta').get(metaRewardWeekKey(delta.profileId));
@@ -54,6 +56,12 @@ export async function rewardPurchaseInTransaction(
   if ((wallet?.eCoins ?? 0) < price) return { ok: false, reason: 'insufficient-ecoins' };
   await applyDelta(tx, delta, { now, sessionNo });
   await appendOutbox(tx, delta, now);
+  await appendPurchaseToRewardLog(tx, delta.profileId, record, {
+    entryId,
+    rewardId,
+    at: now,
+    status: 'pending',
+  });
   // R221.3: the record keeps which reward was bought and when, so parents can see it.
   await tx.objectStore('meta').put({
     key: metaRewardWeekKey(delta.profileId),
