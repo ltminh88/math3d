@@ -24,7 +24,8 @@ export const ts = defineStrings('saveCode', {
     back: 'Quay lại cài đặt',
     errorFormat: 'Mã lưu chưa đúng định dạng. Hãy dán lại toàn bộ mã, bắt đầu bằng M3D1-.',
     errorPrefix: 'Đây không phải mã lưu của math3d (mã bắt đầu bằng M3D1-).',
-    errorVersion: 'Mã lưu này đến từ phiên bản mới hơn của trò chơi.',
+    errorVersion:
+      'Mã lưu này đến từ phiên bản mới hơn của trò chơi. Hãy cập nhật ứng dụng (tải lại trang) rồi thử lại.',
     errorChecksum: 'Mã lưu bị thiếu hoặc sai vài ký tự. Hãy sao chép lại nguyên mã.',
     errorPayload: 'Mã lưu bị hỏng, không đọc được tiến trình.',
     errorStore: 'Chưa lưu được tiến trình trên trình duyệt này. Hãy thử lại.',
@@ -57,7 +58,8 @@ export const ts = defineStrings('saveCode', {
     errorFormat:
       'This save code is not in the right format. Paste the whole code, starting with M3D1-.',
     errorPrefix: 'This is not a math3d save code (codes start with M3D1-).',
-    errorVersion: 'This save code comes from a newer version of the game.',
+    errorVersion:
+      'This save code comes from a newer version of the game. Update the app (reload the page) and try again.',
     errorChecksum:
       'Some characters of the save code are missing or wrong. Copy the whole code again.',
     errorPayload: 'This save code is damaged; the progress cannot be read.',

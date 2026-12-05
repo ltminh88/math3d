@@ -156,6 +156,27 @@ the head tooling and requires them to be equal. PR label `parity-change` skips i
   lastAnsweredSec, box?]` facts, bridge only, no levels or cosmetics) through the v1 validator.
   All versions import through `store.replaceProgress` (one transaction, new active profile). Import:
   start screen "Nhập mã lưu"; export: settings "Xuất mã lưu".
+  **M3D9** (`save-code-v9-payload.ts`): M3D8's fields plus `rl`, the real-reward log as tuples
+  `[entryId, rewardId, at, status, givenAt?, usedAt?]` (status 0 pending, 1 given + givenAt,
+  2 used + givenAt + usedAt; epoch ms). Export (`encodeSaveCodeCurrent`) writes M3D9 when there
+  is a log to carry (stored entries, or a purchase from before the log as its `legacy-{week}`
+  entry, Q24), else the exact M3D8 code (no-purchase case pinned in
+  `save-code-pre-reward-log-m3d8-fixture.ts`; that file's old-style-purchase M3D8 code still
+  imports, with `rw` only). `rl` empty, over 52 entries, a duplicate or
+  malformed id, a time outside [0, 2100-01-01] or stamps that disagree with the status or go
+  backwards -> `payload`. An app from before M3D9 shows the "newer version" error and touches
+  nothing. A purchase from before the log (week record with `rewardId` + `at`) shows as a
+  virtual `legacy-{week}` entry; a code carries it, and the import dedupes it by entry id
+  against the one the device's week record would show.
+- Reward log: meta `reward-log:<profileId>` (no IndexedDB version bump), newest first, at most
+  52 entries (the cut drops `used` oldest first, then `given`; `pending` only past 52 undelivered;
+  a purchase clamps its time to the decoder's range and refuses an id outside the grammar); written with the E debit in the purchase transaction, one status step per
+  transaction (`advanceRewardEntry`, re-read in the transaction; a stale step is refused). An
+  import or reset merges the device log into the new profile id (`mergeRewardLogs`: one entry
+  per id, the higher status wins, the device copy wins on a reward-id clash), like the weekly
+  limit (R221.1). Exception (Q25): a code whose owner (`p` learner, M3D8+) is the other child
+  than the slot brings only its own log, and the slot's week keeps only the week number (the
+  limit, not the other child's purchase detail); codes without an owner still merge.
 - Skill keys (chapter 2): `sk:<id>` next to `mul:`/`div:` in `factStats`, deltas and the
   outbox; `FACT_KEY_PATTERN_SOURCE` grew by alternation only
   (`^(mul:…|div:…|sk:[a-z][a-z0-9-]{1,38})$`). A future SQL check copies the pattern verbatim

@@ -23,6 +23,10 @@ import {
   readSessionCount,
 } from './progress-repository';
 import {
+  type AdvanceRewardResult,
+  advanceRewardEntryInTransaction,
+} from './reward-log-transaction';
+import {
   type RewardPurchaseResult,
   rewardPurchaseDelta,
   rewardPurchaseInTransaction,
@@ -40,6 +44,7 @@ export { ProfileSwitchedError } from './active-profile-guard';
 export type { PurchaseResult } from './cosmetic-purchase-transaction';
 export type { GameStore, OpenStoreOptions, SessionCommittedEvent } from './game-store-api';
 export type { GameSnapshot } from './progress-repository';
+export type { AdvanceRewardResult } from './reward-log-transaction';
 export type { RewardPurchaseResult } from './reward-purchase-transaction';
 
 function notify<A>(listeners: Set<(a: A) => void>, arg: A): void {
@@ -193,6 +198,7 @@ export async function openGameStore(options: OpenStoreOptions = {}): Promise<Gam
       return write(async () => {
         const at = now();
         const delta = rewardPurchaseDelta(snapshot.profile.id, rewardId, price, at, newId);
+        const entryId = newId();
         const result = await inTransaction<RewardPurchaseResult>(db, (tx) =>
           rewardPurchaseInTransaction(
             tx,
@@ -202,9 +208,21 @@ export async function openGameStore(options: OpenStoreOptions = {}): Promise<Gam
             at,
             snapshot.sessionCount,
             rewardId,
+            entryId,
           ),
         );
         if (result.ok) await afterCommit(delta);
+        return result;
+      });
+    },
+
+    advanceRewardEntry(entryId, from) {
+      return write(async () => {
+        const profileId = snapshot.profile.id;
+        const result = await inTransaction<AdvanceRewardResult>(db, (tx) =>
+          advanceRewardEntryInTransaction(tx, profileId, entryId, from, now()),
+        );
+        if (result.ok) await refresh();
         return result;
       });
     },

@@ -2,12 +2,15 @@ import type { FactKey } from '../learning/fact-key';
 import type { FactStat } from '../learning/learning-types';
 import { newRosterProfile, rebindReplacedSlotInTx } from './profile-roster';
 import { newLevelProgress, type WriteTx } from './progress-repository';
+import type { RewardLogEntry } from './reward-log';
+import { carryRewardLogInTransaction } from './reward-log-transaction';
 import { migrateLevelProgress } from './save-migrations';
 import {
   type DailyProgress,
   DEFAULT_GAME_META,
   type EquippedCosmetics,
   type GameMeta,
+  type LearnerKind,
   type LegacyImportMarker,
   type LevelProgress,
   META_ACTIVE_PROFILE,
@@ -38,6 +41,8 @@ export interface ProgressRecords {
   daily?: DailyProgress;
   /** Monday's day number of the week a real reward was bought (M3D7 `rw` field); absent = never. */
   rewardWeekStart?: number;
+  /** Real-reward log carried by an M3D9 code; merged with the device log on import. */
+  rewardLog?: RewardLogEntry[];
 }
 
 /** The character id of a save that never picked one (empty records, codes without `a`). */
@@ -57,6 +62,12 @@ export interface ReplaceOptions {
    * absent), so a reset or save-code import is never overwritten by a later legacy-import retry.
    */
   legacyImport?: boolean;
+  /**
+   * The child a save code says it was exported from (M3D8+ `p`). When it is the other child
+   * than the slot being replaced, the slot takes only the code's reward log (Q25); absent
+   * (older codes, reset) keeps the merge with the slot's log.
+   */
+  codeOwner?: LearnerKind;
 }
 
 export async function hasLegacyImportMarker(tx: WriteTx): Promise<boolean> {
@@ -128,16 +139,28 @@ export async function writeReplacementProfile(
   // An import always creates a new profile id, so the active profile's week record
   // would be orphaned and the limit lost (buy, re-import the pre-buy code, buy again).
   // Keep the later of the stored week and the code's week.
-  const activeId = slot?.previous?.id ?? (await meta.get(META_ACTIVE_PROFILE))?.value;
-  const oldWeek =
-    typeof activeId === 'string' && activeId !== profileId
-      ? parseRewardWeekRecord((await meta.get(metaRewardWeekKey(activeId)))?.value)
-      : undefined;
+  const active = slot?.previous?.id ?? (await meta.get(META_ACTIVE_PROFILE))?.value;
+  const activeId = typeof active === 'string' && active !== profileId ? active : undefined;
+  const oldWeek = activeId
+    ? parseRewardWeekRecord((await meta.get(metaRewardWeekKey(activeId)))?.value)
+    : undefined;
   const mergedWeek = mergeRewardWeekRecords(
     oldWeek,
     records.rewardWeekStart !== undefined ? { week: records.rewardWeekStart } : undefined,
   );
-  if (mergedWeek) await meta.put({ key: metaRewardWeekKey(profileId), value: mergedWeek });
+  const otherChild = !!slot && !!options.codeOwner && options.codeOwner !== slot.learner;
+  // The limit stays; the other child's purchase detail must not reappear as a legacy gift.
+  const keptWeek = otherChild && mergedWeek ? { week: mergedWeek.week } : mergedWeek;
+  if (keptWeek) await meta.put({ key: metaRewardWeekKey(profileId), value: keptWeek });
+  // The reward log follows the device too (import and reset alike), merged with the code's,
+  // except for the other child's code, which brings only its own log.
+  if (otherChild)
+    await carryRewardLogInTransaction(tx, undefined, profileId, records.rewardLog ?? [], {});
+  else
+    await carryRewardLogInTransaction(tx, activeId, profileId, records.rewardLog ?? [], {
+      oldWeek,
+      newWeek: mergedWeek,
+    });
   if (records.sessionCount)
     await meta.put({ key: metaSessionCountKey(profileId), value: records.sessionCount });
   await meta.put({ key: META_ACTIVE_PROFILE, value: profileId });

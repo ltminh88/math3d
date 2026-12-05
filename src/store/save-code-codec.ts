@@ -16,6 +16,8 @@
 // M3D8 (written now, two-child-profiles phase 1): M3D7's fields plus the child the code
 // belongs to (`p`, save-code-v8-payload.ts) and its own level set (M3D8_LEVELS); a nickname
 // may be non-ASCII, so the JSON has \u escapes (byte-identical for all-ASCII older payloads).
+// M3D9 (written when the child has a real-reward log): M3D8's fields plus the log (`rl`,
+// save-code-v9-payload.ts); with no log to carry export still writes the identical M3D8 code.
 // The checksum catches typos and truncation. A code is progress, not a credential: it
 // holds no secret, and every decoded field is validated.
 import { mulKey } from '../learning/fact-key';
@@ -36,10 +38,15 @@ import { compactV5ToImport, snapshotToCompactV5 } from './save-code-v5-payload';
 import { compactV6ToImport, snapshotToCompactV6 } from './save-code-v6-payload';
 import { compactV7ToImport, snapshotToCompactV7 } from './save-code-v7-payload';
 import { compactV8ToImport, type SaveCodeOwner, snapshotToCompactV8 } from './save-code-v8-payload';
+import {
+  compactV9ToImport,
+  exportableRewardLog,
+  snapshotToCompactV9,
+} from './save-code-v9-payload';
 
 export type { SaveCodeOwner } from './save-code-v8-payload';
 
-/** Version written by export. */
+/** Version written by export when there is no reward log (M3D9 otherwise). */
 export const SAVE_CODE_VERSION = 8;
 const PREFIX = 'M3D';
 /**
@@ -74,7 +81,7 @@ export type DecodedSaveCode =
       boxes: Record<string, number>;
     }
   | { version: 2 | 3 | 4 | 5 | 6 | 7; data: SaveCodeImport }
-  | { version: 8; data: SaveCodeImport; owner: SaveCodeOwner };
+  | { version: 8 | 9; data: SaveCodeImport; owner: SaveCodeOwner };
 
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
   let c = n;
@@ -141,6 +148,13 @@ export const encodeSaveCodeV7 = (snapshot: GameSnapshot, audio: SaveCodeAudio): 
 export const encodeSaveCodeV8 = (snapshot: GameSnapshot, audio: SaveCodeAudio): string =>
   frame(8, snapshotToCompactV8(snapshot, audio));
 
+/** What export writes: M3D9 when there is a reward log to carry (stored entries or an
+ * old-style pending purchase), else the exact M3D8. */
+export const encodeSaveCodeCurrent = (snapshot: GameSnapshot, audio: SaveCodeAudio): string =>
+  exportableRewardLog(snapshot).length > 0
+    ? frame(9, snapshotToCompactV9(snapshot, audio))
+    : encodeSaveCodeV8(snapshot, audio);
+
 /** Store records + audio settings to import for a decoded code of either version. */
 export function importOfDecodedSaveCode(decoded: DecodedSaveCode, now: number): SaveCodeImport {
   if (decoded.version !== 1) return decoded.data;
@@ -160,7 +174,7 @@ export function decodeSaveCode(input: string): DecodedSaveCode {
   const match = CODE_PATTERN.exec(code);
   if (!match) throw new SaveCodeError('format');
   const [, version, payload = '', crc] = match;
-  if (!/^[1-8]$/.test(version ?? '')) throw new SaveCodeError('version');
+  if (!/^[1-9]$/.test(version ?? '')) throw new SaveCodeError('version');
   if (crc32Hex(payload) !== crc) throw new SaveCodeError('checksum');
   let compact: unknown;
   try {
@@ -168,10 +182,10 @@ export function decodeSaveCode(input: string): DecodedSaveCode {
   } catch {
     throw new SaveCodeError('payload');
   }
-  if (version === '8') {
-    const decoded = compactV8ToImport(compact);
+  if (version === '8' || version === '9') {
+    const decoded = (version === '8' ? compactV8ToImport : compactV9ToImport)(compact);
     if (!decoded) throw new SaveCodeError('payload');
-    return { version: 8, ...decoded };
+    return { version: Number(version) as 8 | 9, ...decoded };
   }
   const importers: Record<string, (compact: unknown) => SaveCodeImport | null> = {
     '2': compactV2ToImport,
