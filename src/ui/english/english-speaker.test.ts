@@ -6,47 +6,8 @@
 // and speech started after an awaited clip failure may be silently blocked.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { UtteranceLike } from '../../core/audio/speech-narrator';
-import {
-  createBrowserEnglishSpeaker,
-  EnglishSpeaker,
-  type EnglishSpeakerDeps,
-} from './english-speaker';
-
-type FakeVoice = { lang: string; name: string; localService?: boolean };
-
-function fakeSynth(voices: FakeVoice[], speaking = false) {
-  return {
-    getVoices: () => voices,
-    speak: vi.fn(),
-    cancel: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    speaking,
-    pending: false,
-  };
-}
-
-function fakeUtterance(text: string): UtteranceLike {
-  return { text, lang: '', voice: null, volume: 1, rate: 1 };
-}
-
-const US = { lang: 'en-US', name: 'English US', localService: true };
-
-function deps(
-  overrides: Partial<EnglishSpeakerDeps<FakeVoice>> = {},
-): EnglishSpeakerDeps<FakeVoice> {
-  return {
-    clipUrlsFor: () => null,
-    playClips: vi.fn().mockResolvedValue(undefined),
-    synth: fakeSynth([US]),
-    createUtterance: fakeUtterance,
-    isMuted: () => false,
-    ...overrides,
-  };
-}
-
-const spokenAt = (synth: ReturnType<typeof fakeSynth>, i = 0) =>
-  synth.speak.mock.calls[i]?.[0] as UtteranceLike;
+import { createBrowserEnglishSpeaker, EnglishSpeaker } from './english-speaker';
+import { fakeDeps as deps, type FakeVoice, fakeSynth, spokenAt, US } from './english-speaker-fakes';
 
 afterEach(() => {
   vi.useRealTimers();

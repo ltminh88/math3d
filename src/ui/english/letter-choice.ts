@@ -47,7 +47,7 @@ export function mountLetterChoice(
       prompt.classList.remove('english-prompt--picture');
       prompt.append(englishWordEl(item.prompt, doc));
     };
-    options.speak?.onSpeak();
+    options.speak?.autoSpeak();
   }
   body.appendChild(prompt);
   const grid = doc.createElement('div');

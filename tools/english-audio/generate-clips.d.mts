@@ -48,6 +48,10 @@ export declare function planClips(
 ): PlannedClip[];
 export declare function emitAudioMap(
   entries: readonly { text: string; url: string }[],
-  book?: 'cec' | 'look',
+  book?: 'cec' | 'look' | 'look-sentences',
 ): string;
+export declare function audioMapFiles(
+  entries: readonly { text: string; kind: ClipItem['kind']; url: string }[],
+  book: 'cec' | 'look',
+): { rel: string[]; source: string }[];
 export declare function emitCredits(args: { kokoroVersion: string; speed: number }): string;

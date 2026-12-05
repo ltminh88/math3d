@@ -47,4 +47,42 @@ describe('createEnglishRunSpeech', () => {
     await speech.onSpeak('cat');
     expect(say.mock.calls).toEqual([[tei('noAudio')]]);
   });
+
+  it('a tap asks the speaker for tap speech; a read-aloud does not', async () => {
+    const { speaker, speak } = speakerThat(NO_VOICE);
+    const speech = createEnglishRunSpeech(speaker, vi.fn());
+    await speech.onSpeak('ball');
+    await speech.readAloud('ball');
+    expect(speak.mock.calls).toEqual([['ball', 'tap'], ['ball']]);
+  });
+
+  it('a stopped tap (next item, leaving) writes nothing and keeps the note', async () => {
+    const speak = vi
+      .fn()
+      .mockResolvedValueOnce({ played: false, reason: 'stopped' })
+      .mockResolvedValue(NO_VOICE);
+    const say = vi.fn();
+    const speech = createEnglishRunSpeech({ speak } as unknown as EnglishSpeaker, say);
+    await speech.onSpeak('ball');
+    expect(say).not.toHaveBeenCalled();
+    await speech.onSpeak('ball');
+    expect(say.mock.calls).toEqual([[tei('noAudio')]]);
+  });
+
+  it('an answer before a late "no voice" drops the note; a later tap still gets it', async () => {
+    let finish: (r: EnglishSpeakResult) => void = () => {};
+    const speak = vi
+      .fn()
+      .mockReturnValueOnce(new Promise<EnglishSpeakResult>((resolve) => (finish = resolve)))
+      .mockResolvedValue(NO_VOICE);
+    const say = vi.fn();
+    const speech = createEnglishRunSpeech({ speak } as unknown as EnglishSpeaker, say);
+    const late = speech.onSpeak('ball');
+    speech.cancelNotes?.();
+    finish(NO_VOICE);
+    await late;
+    expect(say).not.toHaveBeenCalled();
+    await speech.onSpeak('ball');
+    expect(say.mock.calls).toEqual([[tei('noAudio')]]);
+  });
 });

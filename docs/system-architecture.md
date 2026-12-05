@@ -59,7 +59,14 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   clips of its sentences / list words played back to back (`english-clip-player.ts`);
   `tools/english-audio/speakable-texts-coverage.test.ts` generates items of all three books
   and fails on any spoken text without clip files. Speech without a clip starts inside the
-  tap (iOS WebKit); speech after a refused clip counts only once it starts.
+  tap (iOS WebKit); speech after a refused clip counts only once it starts (3.5 s), and a
+  text whose clip a tap could not play is spoken inside the next tap. Speech a widget starts
+  on its own (letter-pick auto-play, a finished trace, a read-aloud) never shows the
+  "no voice" note; an answer, the next item, mute or leaving drops a pending note and stops
+  the clip list (`english-widget-speech.ts`). Look sentences sit in their own map
+  (`audio-map-look-sentences.ts`), imported only by `english-clip-urls.ts`, so they load
+  with the lazy English run chunk; the Look word map stays in the preloaded
+  `item-generators` chunk because the generators check key-word clips.
 - **Pack** (`src/english/pack/`, contract in `src/english/english-pack-contract.ts`):
   the client is shipped, the server function is not (parent Phase 4, reviewer-owned).
   The client POSTs to `/api/english-pack` with the family passphrase in the body only,

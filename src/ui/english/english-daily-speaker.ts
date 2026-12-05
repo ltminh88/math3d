@@ -32,28 +32,35 @@ export function takeMutedPrompt(): boolean {
   return true;
 }
 
-function speakNow(text: string) {
-  return dailySpeaker().speak(text);
-}
-
-/** Speaks text; a muted or unavailable outcome is reported via onNotice. */
+/** Speaks a tap's text; a muted or unavailable outcome is reported via onNotice, unless
+ * `stillWanted` says the child has answered or moved on since the tap. */
 export async function speakDaily(
   text: string,
   onNotice: (notice: 'soundOff' | 'noAudio') => void,
+  stillWanted: () => boolean = () => true,
 ): Promise<void> {
-  const result = await speakNow(text);
-  if (!result.played && result.reason === 'muted') onNotice('soundOff');
-  else if (!result.played && result.reason === 'unavailable' && !audioNoticeShown) {
+  const result = await dailySpeaker().speak(text, 'tap');
+  if (result.played || !stillWanted()) return;
+  if (result.reason === 'muted') onNotice('soundOff');
+  else if (result.reason === 'unavailable' && !audioNoticeShown) {
     audioNoticeShown = true;
     onNotice('noAudio');
   }
 }
 
-/** The widget's speech: a speaker tap reports its notice; a read-aloud of a finished answer
- * reports nothing, so the praise on the feedback line stays. */
+/** The widget's speech: a speaker tap reports its notice; speech the widget starts on its own
+ * (auto-play, a finished trace or answer) reports nothing, so the praise on the feedback line
+ * stays. An answer or the next item drops the notice of a tap still waiting. */
 export function dailyWidgetSpeech(onNotice: (notice: 'soundOff' | 'noAudio') => void) {
+  let notesTurn = 0;
   return {
-    onSpeak: (text: string) => void speakDaily(text, onNotice),
-    readAloud: (text: string) => void speakNow(text),
+    onSpeak: (text: string) => {
+      const turn = notesTurn;
+      void speakDaily(text, onNotice, () => turn === notesTurn);
+    },
+    readAloud: (text: string) => void dailySpeaker().speak(text),
+    cancelNotes: () => {
+      notesTurn += 1;
+    },
   };
 }

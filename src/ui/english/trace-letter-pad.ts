@@ -82,7 +82,7 @@ export function mountTraceLetterPad(
   const finish = (): void => {
     S.done = true;
     view.lock();
-    options.speak?.onSpeak();
+    options.speak?.autoSpeak();
     hooks.onAttempt({ kind: 'trace-letter', misses: totalMisses });
     hooks.onSolved();
   };
