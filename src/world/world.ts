@@ -21,6 +21,7 @@ import {
   DEFAULT_DISTANCE,
   DEFAULT_PITCH,
   DEFAULT_YAW,
+  snapCameraRig,
   updateCameraRig,
 } from './camera-rig';
 import { applyAvatar, type PlayerModelParts } from './characters-milo-avatar';
@@ -184,6 +185,10 @@ export class World implements WorldPublicApi {
     this.keys.clear();
     this.joystick = { x: 0, y: 0 };
     this.destination = undefined;
+  }
+
+  snapCamera(): void {
+    snapCameraRig(this);
   }
 
   resetCamera(): void {

@@ -44,6 +44,8 @@ export interface WorldPublicApi {
   setAvatar(avatar: Avatar): void;
   setBridge(segments: number, animate?: boolean): void;
   resetCamera(): void;
+  /** Ends the camera glide at once (test builds). */
+  snapCamera(): void;
   zoom(delta: number): void;
   jump(): void;
   clearInput(): void;
