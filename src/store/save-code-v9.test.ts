@@ -72,15 +72,30 @@ describe('M3D9 save code', () => {
     );
   });
 
-  it('an empty stored log still writes the exact M3D8 code, even with an old-style purchase', () => {
+  it('no stored log and no old-style purchase still writes the exact M3D8 code', () => {
     expect(encodeSaveCodeCurrent(PRE_REWARD_LOG_SNAPSHOT, audio)).toBe(PRE_REWARD_LOG_M3D8_CODE);
     expect(encodeSaveCodeCurrent(withLog([]), audio)).toBe(PRE_REWARD_LOG_M3D8_CODE);
-    const legacyView = {
-      ...PRE_REWARD_LOG_BOUGHT_SNAPSHOT,
-      rewardLog: [{ ...pending, entryId: 'legacy-20787' }],
-      storedRewardLog: [],
+  });
+
+  it('an old-style pending purchase is carried as its legacy entry (M3D9, Q24)', () => {
+    const legacy: RewardLogEntry = {
+      entryId: 'legacy-20787',
+      rewardId: 'reward-gift-20k',
+      at: Date.UTC(2026, 10, 30, 9, 0, 0),
+      status: 'pending',
     };
-    expect(encodeSaveCodeCurrent(legacyView, audio)).toBe(PRE_REWARD_LOG_BOUGHT_M3D8_CODE);
+    const encoded = encodeSaveCodeCurrent(PRE_REWARD_LOG_BOUGHT_SNAPSHOT, audio);
+    expect(encoded).toMatch(/^M3D9-/);
+    const { records } = importOfDecodedSaveCode(decodeSaveCode(encoded), AT);
+    expect(records.rewardLog).toEqual([legacy]);
+    expect(records.rewardWeekStart).toBe(20787);
+    const advanced = { ...legacy, status: 'given' as const, givenAt: legacy.at + 5 };
+    const stored = { ...PRE_REWARD_LOG_BOUGHT_SNAPSHOT, storedRewardLog: [advanced] };
+    const again = importOfDecodedSaveCode(decodeSaveCode(encodeSaveCodeCurrent(stored, audio)), AT);
+    expect(again.records.rewardLog).toEqual([advanced]);
+    const old = importOfDecodedSaveCode(decodeSaveCode(PRE_REWARD_LOG_BOUGHT_M3D8_CODE), AT);
+    expect(old.records.rewardWeekStart).toBe(20787);
+    expect(old.records.rewardLog).toBeUndefined();
   });
 
   it('round-trips the log and the owner; the rest imports like M3D8', () => {

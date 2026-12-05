@@ -17,7 +17,7 @@
 // belongs to (`p`, save-code-v8-payload.ts) and its own level set (M3D8_LEVELS); a nickname
 // may be non-ASCII, so the JSON has \u escapes (byte-identical for all-ASCII older payloads).
 // M3D9 (written when the child has a real-reward log): M3D8's fields plus the log (`rl`,
-// save-code-v9-payload.ts); with no stored log export still writes the identical M3D8 code.
+// save-code-v9-payload.ts); with no log to carry export still writes the identical M3D8 code.
 // The checksum catches typos and truncation. A code is progress, not a credential: it
 // holds no secret, and every decoded field is validated.
 import { mulKey } from '../learning/fact-key';
@@ -38,7 +38,11 @@ import { compactV5ToImport, snapshotToCompactV5 } from './save-code-v5-payload';
 import { compactV6ToImport, snapshotToCompactV6 } from './save-code-v6-payload';
 import { compactV7ToImport, snapshotToCompactV7 } from './save-code-v7-payload';
 import { compactV8ToImport, type SaveCodeOwner, snapshotToCompactV8 } from './save-code-v8-payload';
-import { compactV9ToImport, snapshotToCompactV9 } from './save-code-v9-payload';
+import {
+  compactV9ToImport,
+  exportableRewardLog,
+  snapshotToCompactV9,
+} from './save-code-v9-payload';
 
 export type { SaveCodeOwner } from './save-code-v8-payload';
 
@@ -144,9 +148,10 @@ export const encodeSaveCodeV7 = (snapshot: GameSnapshot, audio: SaveCodeAudio): 
 export const encodeSaveCodeV8 = (snapshot: GameSnapshot, audio: SaveCodeAudio): string =>
   frame(8, snapshotToCompactV8(snapshot, audio));
 
-/** What export writes: M3D9 when the stored reward log has entries, else the exact M3D8. */
+/** What export writes: M3D9 when there is a reward log to carry (stored entries or an
+ * old-style pending purchase), else the exact M3D8. */
 export const encodeSaveCodeCurrent = (snapshot: GameSnapshot, audio: SaveCodeAudio): string =>
-  snapshot.storedRewardLog?.length
+  exportableRewardLog(snapshot).length > 0
     ? frame(9, snapshotToCompactV9(snapshot, audio))
     : encodeSaveCodeV8(snapshot, audio);
 

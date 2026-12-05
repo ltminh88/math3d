@@ -45,7 +45,8 @@ function hasProgress(): boolean {
 async function applyImport(decoded: DecodedSaveCode, draft: string): Promise<void> {
   // Through the store API (one transaction, new active profile), never localStorage.
   const { records, audio } = importOfDecodedSaveCode(decoded, Date.now());
-  if (!(await replaceAllProgress(records))) {
+  const options = 'owner' in decoded ? { codeOwner: decoded.owner.learner } : {};
+  if (!(await replaceAllProgress(records, options))) {
     openSaveCodeImport(draft);
     showError(ts('errorStore'));
     return;

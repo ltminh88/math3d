@@ -10,6 +10,7 @@ import {
   DEFAULT_GAME_META,
   type EquippedCosmetics,
   type GameMeta,
+  type LearnerKind,
   type LegacyImportMarker,
   type LevelProgress,
   META_ACTIVE_PROFILE,
@@ -61,6 +62,12 @@ export interface ReplaceOptions {
    * absent), so a reset or save-code import is never overwritten by a later legacy-import retry.
    */
   legacyImport?: boolean;
+  /**
+   * The child a save code says it was exported from (M3D8+ `p`). When it is the other child
+   * than the slot being replaced, the slot takes only the code's reward log (Q25); absent
+   * (older codes, reset) keeps the merge with the slot's log.
+   */
+  codeOwner?: LearnerKind;
 }
 
 export async function hasLegacyImportMarker(tx: WriteTx): Promise<boolean> {
@@ -141,12 +148,19 @@ export async function writeReplacementProfile(
     oldWeek,
     records.rewardWeekStart !== undefined ? { week: records.rewardWeekStart } : undefined,
   );
-  if (mergedWeek) await meta.put({ key: metaRewardWeekKey(profileId), value: mergedWeek });
-  // The reward log follows the device too (import and reset alike), merged with the code's.
-  await carryRewardLogInTransaction(tx, activeId, profileId, records.rewardLog ?? [], {
-    oldWeek,
-    newWeek: mergedWeek,
-  });
+  const otherChild = !!slot && !!options.codeOwner && options.codeOwner !== slot.learner;
+  // The limit stays; the other child's purchase detail must not reappear as a legacy gift.
+  const keptWeek = otherChild && mergedWeek ? { week: mergedWeek.week } : mergedWeek;
+  if (keptWeek) await meta.put({ key: metaRewardWeekKey(profileId), value: keptWeek });
+  // The reward log follows the device too (import and reset alike), merged with the code's,
+  // except for the other child's code, which brings only its own log.
+  if (otherChild)
+    await carryRewardLogInTransaction(tx, undefined, profileId, records.rewardLog ?? [], {});
+  else
+    await carryRewardLogInTransaction(tx, activeId, profileId, records.rewardLog ?? [], {
+      oldWeek,
+      newWeek: mergedWeek,
+    });
   if (records.sessionCount)
     await meta.put({ key: metaSessionCountKey(profileId), value: records.sessionCount });
   await meta.put({ key: META_ACTIVE_PROFILE, value: profileId });

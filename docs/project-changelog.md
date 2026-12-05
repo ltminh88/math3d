@@ -7,10 +7,12 @@ Plan: `plans/261205-1310-real-reward-delivery-status/` phase 1. No new UI yet.
 - Each real-reward purchase now adds a per-child log entry (meta `reward-log:<profileId>`, newest
   52) with a status pending → given → used; the store's `advanceRewardEntry` moves one step per
   transaction and refuses a step another tab already made. The weekly limit is unchanged.
-- A purchase made before the log shows as pending (`legacy-{week}`) and is kept when the next
-  week's reward is bought.
-- Save code **M3D9** = M3D8 plus the log; written only when the log has entries, otherwise the
-  byte-identical M3D8 code. Import and reset keep the device log (merged, never downgraded).
+- A purchase made before the log shows as pending (`legacy-{week}`), is kept when the next
+  week's reward is bought, and travels in the save code.
+- Save code **M3D9** = M3D8 plus the log; written when there is a log to carry, otherwise the
+  byte-identical M3D8 code. Import and reset keep the device log (merged, never downgraded);
+  importing the other child's code brings only that child's log.
+- The 52-entry cap drops delivered gifts first; a pending gift is never cut before them.
 - The "newer version" save-code error now tells the player to reload the page to update.
 
 ## 2026-12-05 — English: every spoken text has a recorded clip; iPad speech fallback

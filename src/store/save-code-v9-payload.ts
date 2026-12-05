@@ -1,14 +1,17 @@
 // M3D9 payload (written since the real-reward delivery log): M3D8's fields plus
 //   rl [[entryId, rewardId, at, status, givenAt?, usedAt?], ...] — the stored reward log,
 // status 0 pending (no stamps), 1 given (givenAt), 2 used (givenAt, usedAt).
-// Written only when the stored log has entries; an empty log writes the exact M3D8 code,
-// so an app from before M3D9 meets this version only when there is a log to carry.
+// Carries the exportable log: the stored log plus a pending purchase made before the log
+// existed (`legacy-{week}`, Q24), so that gift survives a move to another device. With
+// neither, export writes the exact M3D8 code, so an app from before M3D9 meets this version
+// only when there is a log to carry.
 import type { GameSnapshot } from './progress-repository';
 import {
   isValidRewardLogEntry,
   MAX_REWARD_LOG,
   type RewardLogEntry,
   type RewardStatus,
+  rewardLogView,
 } from './reward-log';
 import { type Compact, isPlainObject, type SaveCodeAudio } from './save-code-v2-payload';
 import { compactV8ToImport, snapshotToCompactV8 } from './save-code-v8-payload';
@@ -24,8 +27,15 @@ const entryToTuple = (e: RewardLogEntry): unknown[] => [
   ...(e.usedAt !== undefined ? [e.usedAt] : []),
 ];
 
+/** The stored log plus the virtual legacy entry rebuilt from the snapshot's week record. */
+export function exportableRewardLog(snapshot: GameSnapshot): RewardLogEntry[] {
+  if (snapshot.rewardWeekStart === undefined) return [...(snapshot.storedRewardLog ?? [])];
+  const week = { week: snapshot.rewardWeekStart, ...snapshot.lastRewardPurchase };
+  return rewardLogView(snapshot.storedRewardLog ?? [], week);
+}
+
 export function snapshotToCompactV9(snapshot: GameSnapshot, audio: SaveCodeAudio): Compact {
-  const rl = (snapshot.storedRewardLog ?? []).map(entryToTuple);
+  const rl = exportableRewardLog(snapshot).map(entryToTuple);
   return { ...snapshotToCompactV8(snapshot, audio), rl };
 }
 
