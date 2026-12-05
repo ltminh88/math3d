@@ -36,7 +36,9 @@ export function createParentPinAccess(
 ): ParentPinAccess {
   // Private mode or blocked storage: the PIN lives in this tab's memory only.
   let memory: ParentPinState | undefined;
+  let writeFailed = false;
   const fresh = (): ParentPinState | undefined => {
+    if (writeFailed) return memory;
     try {
       if (storage) {
         const stored = storage.getItem(PARENT_PIN_STORAGE_KEY);
@@ -53,6 +55,7 @@ export function createParentPinAccess(
       storage?.setItem(PARENT_PIN_STORAGE_KEY, JSON.stringify(state));
     } catch {
       // quota or private mode: keep working in memory
+      writeFailed = true;
     }
   };
 
@@ -80,4 +83,8 @@ export function createParentPinAccess(
 }
 
 /** The app's parent PIN (localStorage). */
-export const appParentPin = (): ParentPinAccess => createParentPinAccess();
+let app: ParentPinAccess | undefined;
+export const appParentPin = (): ParentPinAccess => {
+  app ??= createParentPinAccess();
+  return app;
+};
