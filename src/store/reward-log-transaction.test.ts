@@ -113,6 +113,19 @@ describe('reward log in the store', () => {
     b.close();
   });
 
+  it('a refused step reloads the snapshot so the panel shows what another tab stored', async () => {
+    const a = await storeWithE(5000);
+    await a.store.purchaseReward('reward-gift-20k', 3000, MONDAY);
+    const b = await openGameStore({ dbName: a.name, now: () => T0 + 5000 });
+    const id = a.store.getSnapshot().rewardLog?.[0]?.entryId as string;
+    await a.store.advanceRewardEntry(id, 'pending');
+    expect(b.getSnapshot().rewardLog?.[0]?.status).toBe('pending');
+    expect(await b.advanceRewardEntry(id, 'pending')).toEqual({ ok: false, reason: 'stale' });
+    expect(b.getSnapshot().rewardLog?.[0]?.status).toBe('given');
+    a.store.close();
+    b.close();
+  });
+
   it('an old-style purchase shows as legacy, is kept when next week is bought, and advances for real', async () => {
     const { store, name } = await storeWithE(9000);
     const pid = store.getSnapshot().profile.id;

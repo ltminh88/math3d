@@ -177,6 +177,16 @@ the head tooling and requires them to be equal. PR label `parity-change` skips i
   limit (R221.1). Exception (Q25): a code whose owner (`p` learner, M3D8+) is the other child
   than the slot brings only its own log, and the slot's week keeps only the week number (the
   limit, not the other child's purchase detail); codes without an owner still merge.
+- Parent PIN (real-reward delivery steps): its own localStorage key `math3d.parentPin`
+  `{ hash, salt, failedTries, lockedUntil, resets }` (not inside `math3d.settings`, which each
+  tab rewrites whole from memory) — one PIN for the whole device, both children. Only the
+  salted, iterated FNV-1a hash is stored (no `crypto.subtle`, which a plain-http LAN address
+  lacks). Forgotten PIN: the shop's "Quên mã PIN" (hold 3 s, then confirm) clears
+  `hash`/`salt`/lock and appends the time to `resets` (newest 10), shown in both children's
+  "Lịch sử quà"; it works while locked. An adult with devtools can also run
+  `localStorage.removeItem('math3d.parentPin')` and reload (that also drops the reset trace).
+  Clearing site data removes the PIN and the traces together. The PIN never travels in save
+  codes or the outbox, so a new device starts without one.
 - Skill keys (chapter 2): `sk:<id>` next to `mul:`/`div:` in `factStats`, deltas and the
   outbox; `FACT_KEY_PATTERN_SOURCE` grew by alternation only
   (`^(mul:…|div:…|sk:[a-z][a-z0-9-]{1,38})$`). A future SQL check copies the pattern verbatim

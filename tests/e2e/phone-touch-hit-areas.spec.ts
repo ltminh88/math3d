@@ -140,3 +140,36 @@ test('logo and VLM label have 44 px touch targets; the explorer name stays on on
     expect(await hitsAround(page, selector, 0.5), selector).toEqual([true, true, true, true]);
   }
 });
+
+// Real-reward delivery: the parent-PIN keypad inside the shop panel takes taps on keys of at
+// least 56 x 56 px, and every other control of the PIN screen is at least 44 px tall.
+test('parent PIN keypad keys are 56 px and its other buttons 44 px', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto('/');
+  await waitForStoreBoot(page);
+  test.skip(!(await page.evaluate(() => matchMedia('(pointer: coarse)').matches)), 'touch only');
+  await page.locator('#play').tap();
+  await expect(page.locator('body')).toHaveClass(/playing/);
+  await page.locator('#open-shop').tap();
+  await waitDialogSettled(page);
+  await page.locator('#shop-tab-rewards').tap();
+  await page.locator('[data-action="gift-history"]').tap();
+  await page.locator('[data-action="pin-change"]').tap();
+  await expect(page.locator('.pin-key')).toHaveCount(12);
+  await waitDialogSettled(page);
+  for (const key of await page.locator('.pin-key').all()) {
+    await key.evaluate((el) => el.scrollIntoView({ block: 'nearest' }));
+    const box = await key.boundingBox();
+    expect(box?.width, 'key width').toBeGreaterThanOrEqual(56);
+    expect(box?.height, 'key height').toBeGreaterThanOrEqual(56);
+    const hit = await key.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === el;
+    });
+    expect(hit, 'key takes a tap at its centre').toBe(true);
+  }
+  for (const button of await page.locator('.pin-side button').all()) {
+    const box = await button.boundingBox();
+    expect(box?.height, 'pin screen button height').toBeGreaterThanOrEqual(44);
+  }
+});
