@@ -35,8 +35,16 @@
 * {
   box-sizing: border-box;
 }
+/* The game shell is fixed to the viewport, so the page itself never scrolls: inner
+   lists scroll inside their own frame, and an overscroll at their end must not
+   bounce or drag the whole page on a phone (iOS rubber-band). */
+html {
+  overscroll-behavior: none;
+}
 body {
   margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
   background: var(--sky);
 }
 [hidden] {

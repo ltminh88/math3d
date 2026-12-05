@@ -128,14 +128,30 @@
   }
 }
 
-/* R265 (5): on short screens (phone landscape 844×390) the asking panel
-   starts at 120 px instead of 140 px — 20 px more room in a 238 px frame.
-   The guide is compacted on short screens too so it still clears the panel. */
+/* Phone landscape (short screens, e.g. 740×360, 844×390, 915×412): a frame below
+   the top bar is too short for a question, so the panel docks on the right at full
+   height, clear of the leave and zoom buttons (they end at 306 px), and the guide
+   line sits in the left column under them — the two never overlap, and every kind
+   fits without scrolling inside the frame. */
 @media (max-height: 520px) and (max-width: 1000px) {
   .island-guide {
+    left: max(16px, env(safe-area-inset-left));
+    transform: none;
+    width: calc(306px - max(16px, env(safe-area-inset-left)));
     padding: 6px 10px;
   }
+  .island-panel {
+    top: max(8px, env(safe-area-inset-top));
+    bottom: auto;
+    left: 322px;
+    right: max(12px, env(safe-area-inset-right));
+    width: auto;
+    max-height: calc(100% - 16px);
+  }
   .island-panel.english-panel--asking {
-    top: 120px;
+    top: max(8px, env(safe-area-inset-top));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: 322px;
+    max-height: none;
   }
 }

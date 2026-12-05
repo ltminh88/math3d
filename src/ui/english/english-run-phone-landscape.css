@@ -1,0 +1,132 @@
+/* Phone landscape (short screens, e.g. 667×375, 740×360, 844×390, 915×412): the asking
+   panel is docked full height on the right (island/look level CSS) but is only ~340 px
+   tall. The run is three rows: a one-line header, the item area, and the feedback beside
+   the footer. The item area owns the middle row and scrolls inside itself when a widget
+   is taller than the row, so the widget never runs over the header, the feedback or the
+   footer, and every button stays reachable. Most widgets go to two columns — cue and
+   listen on the left, the answers on the right, the gloss on one line below; the tall
+   kinds (listed below) keep one column. Loaded after english-widgets.css
+   (same specificity wins later). Daily practice has no asking class, so it is unaffected. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  .english-panel--asking .english-run {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .english-panel--asking .english-run > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .english-panel--asking .english-run > .english-run__item {
+    align-self: stretch;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    justify-content: safe center;
+  }
+  .english-panel--asking .english-run > .english-feedback {
+    grid-column: 1;
+    text-align: left;
+  }
+  .english-panel--asking .english-run > .english-run__footer {
+    grid-column: 2;
+  }
+  .english-panel--asking .english-run__header {
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .english-panel--asking .english-run__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 17px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .english-panel--asking .english-run__header > .english-parent-unlock {
+    flex: none;
+  }
+
+  .english-panel--asking .english-widget {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-content: start;
+    align-items: center;
+    gap: 8px 12px;
+    max-width: none;
+  }
+  .english-panel--asking .english-widget > * {
+    grid-column: 1;
+    min-width: 0;
+  }
+  .english-panel--asking .english-widget > .english-widget__body {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .english-panel--asking .english-widget > .english-gloss {
+    grid-column: 1 / -1;
+    font-size: 14px;
+  }
+  .english-panel--asking .english-gloss__line {
+    display: inline;
+  }
+  .english-panel--asking .english-gloss__line + .english-gloss__line::before {
+    content: " · ";
+  }
+  .english-panel--asking .english-cue {
+    text-align: left;
+  }
+  .english-panel--asking .english-listen {
+    justify-self: start;
+  }
+
+  /* The tall kinds — a passage, a picture story, a six-picture board and long sentence
+     choices — do not fit beside a cue column: one column, scrolling in the item area. */
+  .english-panel--asking
+  .english-widget:is(
+    [data-kind="read-and-answer"],
+    [data-kind="same-initial-sound"],
+    [data-kind="number-pictures"],
+    [data-kind="listen-choose-sentence"]
+  ) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .english-panel--asking .english-widget > .english-listen {
+    align-self: flex-start;
+  }
+  .english-panel--asking .english-choice-grid.english-initial-sound-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* The trace pad is square: it fits both its column and the item row. */
+  .english-panel--asking .english-widget .trace-pad {
+    min-width: 0;
+    width: min(100%, calc(100dvh - 150px));
+  }
+
+  .english-panel--asking .english-choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* A long word wraps inside its choice instead of widening the column. */
+  .english-panel--asking .english-choice-grid > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .english-panel--asking .english-choice-grid .kit-button,
+  .english-panel--asking .english-pair-column .kit-button {
+    min-height: 48px;
+  }
+  .english-panel--asking .english-choice-grid .english-picture-choice {
+    font-size: 40px;
+    line-height: 1;
+  }
+  .english-panel--asking .english-choice-grid .english-picture-choice img {
+    width: auto;
+    height: 40px;
+  }
+}

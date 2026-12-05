@@ -10,6 +10,7 @@
 // R143: the widget CSS lives here (not only in the daily adapter) — else the
 // island run renders the bank/slots unstyled, sentence tiles one per row.
 import './english-widgets.css';
+import './english-run-phone-landscape.css';
 import { newKindStageSkills } from '../../english/content/new-kind-stage-skills';
 import { traceStageSkills } from '../../english/content/trace-stage-skills';
 import { createItemPlanner, type PlannedRound } from '../../english/engine/item-planner';

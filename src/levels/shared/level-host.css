@@ -44,3 +44,34 @@
 .map-gate {
   font-weight: 700;
 }
+
+/* iPad portrait (761–1100 px wide): the question panel keeps its right-hand column from
+   76 px down, so a guide card centred across the top ran into it (3 lines reach ~125 px).
+   The guide moves under the leave button into the left column beside the panel, like
+   the cave's; the zoom group sits at the right end of the top bar in portrait. The
+   levels that dock their panel at the bottom on portrait (field, garden, valley) or
+   already do this (cave) are not listed. */
+@media (orientation: portrait) and (min-width: 761px) and (max-width: 1100px) {
+  .level-layer
+    :is(
+      .forest-guide,
+      .city-guide,
+      .tower-guide,
+      .workshop-guide,
+      .market-guide,
+      .numberfort-guide,
+      .island-guide,
+      .look-guide
+    ) {
+    top: calc(max(16px, env(safe-area-inset-top)) + 60px);
+    left: max(16px, env(safe-area-inset-left));
+    transform: none;
+    width: calc(100% - 464px);
+  }
+}
+/* From 1000 px the island/look asking panel grows to 720 px: the guide column narrows. */
+@media (orientation: portrait) and (min-width: 1000px) and (max-width: 1100px) {
+  .level-layer :is(.island-guide, .look-guide) {
+    width: calc(100% - 784px);
+  }
+}
