@@ -78,4 +78,16 @@ describe('fetchEnglishPack', () => {
     await fetchEnglishPack('x', { book: 'look' }, fetchFn);
     expect(fetchFn.mock.calls[0]?.[1].body as string).toContain('"book":"look"');
   });
+
+  it('gives up on a request that never answers and reports offline', async () => {
+    vi.useFakeTimers();
+    try {
+      const fetchFn = vi.fn(() => new Promise<FakeResponse>(() => {}));
+      const pending = fetchEnglishPack('x', {}, fetchFn);
+      await vi.advanceTimersByTimeAsync(30_000);
+      expect(await pending).toEqual({ ok: false, error: 'offline' });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

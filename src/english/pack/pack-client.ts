@@ -24,14 +24,50 @@ export interface FetchEnglishPackOptions {
 
 type FetchFn = (
   url: string,
-  init: { method: string; headers: Record<string, string>; body: string; cache: string },
+  init: {
+    method: string;
+    headers: Record<string, string>;
+    body: string;
+    cache: string;
+    signal?: AbortSignal;
+  },
 ) => Promise<{ status: number; json: () => Promise<unknown> }>;
+
+/** A stalled connection must not leave the unlock dialog waiting forever. */
+export const PACK_REQUEST_TIMEOUT_MS = 30_000;
+
+const TIMED_OUT = Symbol('timed-out');
+
+function withTimeout<T>(work: Promise<T>, onTimeout: () => void): Promise<T | typeof TIMED_OUT> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<typeof TIMED_OUT>((resolve) => {
+    timer = setTimeout(() => {
+      onTimeout();
+      resolve(TIMED_OUT);
+    }, PACK_REQUEST_TIMEOUT_MS);
+  });
+  return Promise.race([work, timeout]).finally(() => clearTimeout(timer));
+}
 
 /** Fetch one pack part; `fetchFn` defaults to the browser `fetch`. */
 export async function fetchEnglishPack(
   passphrase: string,
   options: FetchEnglishPackOptions = {},
   fetchFn: FetchFn = fetch as unknown as FetchFn,
+): Promise<EnglishPackFetchResult> {
+  const controller = typeof AbortController === 'undefined' ? undefined : new AbortController();
+  const answered = withTimeout(requestPack(passphrase, options, fetchFn, controller?.signal), () =>
+    controller?.abort(),
+  );
+  const result = await answered;
+  return result === TIMED_OUT ? { ok: false, error: 'offline' } : result;
+}
+
+async function requestPack(
+  passphrase: string,
+  options: FetchEnglishPackOptions,
+  fetchFn: FetchFn,
+  signal: AbortSignal | undefined,
 ): Promise<EnglishPackFetchResult> {
   let response: { status: number; json: () => Promise<unknown> };
   try {
@@ -45,6 +81,7 @@ export async function fetchEnglishPack(
         ...(options.book !== undefined ? { book: options.book } : {}),
       }),
       cache: 'no-store',
+      ...(signal ? { signal } : {}),
     });
   } catch {
     return { ok: false, error: 'offline' };
