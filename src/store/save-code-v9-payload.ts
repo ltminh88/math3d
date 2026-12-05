@@ -31,7 +31,7 @@ const entryToTuple = (e: RewardLogEntry): unknown[] => [
 export function exportableRewardLog(snapshot: GameSnapshot): RewardLogEntry[] {
   if (snapshot.rewardWeekStart === undefined) return [...(snapshot.storedRewardLog ?? [])];
   const week = { week: snapshot.rewardWeekStart, ...snapshot.lastRewardPurchase };
-  return rewardLogView(snapshot.storedRewardLog ?? [], week);
+  return rewardLogView(snapshot.storedRewardLog ?? [], week).filter(isValidRewardLogEntry);
 }
 
 export function snapshotToCompactV9(snapshot: GameSnapshot, audio: SaveCodeAudio): Compact {
