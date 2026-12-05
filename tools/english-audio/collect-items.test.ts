@@ -50,8 +50,19 @@ describe('collectLookClipTexts', () => {
     const sentences = collectLookClipTexts().filter((t) => t.kind === 'sentence');
     // 72 pattern + 78 question-form + 34 reading lines + 24 reading
     // prompts, minus 7 prompts that repeat verbatim across units
-    // ("What is big?" ×3, "What do I like?" ×5 — one clip each).
-    expect(sentences).toHaveLength(72 + 78 + 34 + 24 - 7);
+    // ("What is big?" ×3, "What do I like?" ×5 — one clip each). Then the
+    // sentences items build at play time: 144 bare listen sentences, and
+    // 384 distinct workbook sentences of which 17 are already listed
+    // (reading lines, picture-fill prompts that are pattern Q+A).
+    expect(sentences).toHaveLength(72 + 78 + 34 + 24 - 7 + 144 + 384 - 17);
+    for (const text of [
+      'Can you run?',
+      'There are two rulers.',
+      'I open my lunchbox.',
+      'First I play in the garden, then I take a bath.',
+    ]) {
+      expect(sentences.map((s) => s.text)).toContain(text);
+    }
     expect(sentences.map((s) => s.text)).toContain("What's this? It's a pen");
     expect(sentences.map((s) => s.text)).toContain('Whose toy is this? This is my ball');
     expect(sentences.map((s) => s.text)).toContain("What are we doing? Let's play soccer");

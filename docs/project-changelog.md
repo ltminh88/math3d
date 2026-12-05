@@ -1,5 +1,20 @@
 # Project changelog
 
+## 2026-12-05 — English: every spoken text has a recorded clip; iPad speech fallback
+
+- 508 new Kokoro clips (af_heart, 0.9) for the text the items build at play time: bare Look
+  listen sentences and the LOOK workbook's true/false, built, match, picture-story and
+  picture-fill sentences. Match-board word lists and joined stories play their parts' clips
+  back to back; trace letters play the CEC letter-name clip in every book.
+- Speaker: no silent prime utterance before a clip, voices re-read at tap time, `cancel()`
+  only while speaking or queued, and speech after a refused clip reports "no audio" when it
+  never starts within 3.5 s. Only a 🔊 tap can show that note: auto-play on mount and a trace
+  finished by a drag never do, and an answer or the next item drops a pending one. A text whose
+  clip a tap could not play is spoken inside the next tap. Mute, leaving the run and a new
+  tap stop a clip list; a clip list and speech never overlap.
+- Size: the Look sentence clips' map moved out of the preloaded `item-generators` chunk into
+  the lazy English run chunk (`item-generators` 140.66 → 82.86 kB, 38.53 → 25.01 kB gzip).
+
 ## 2026-12-05 — Toán 3 KNTT: đủ dạng bài (Math plan P1–P12)
 
 Plan: `plans/261130-1530-math3-full-exercise-types/`. Closes the exercise-type gaps of the SGK

@@ -2563,5 +2563,2560 @@
     "text": "What do I play?",
     "kind": "sentence",
     "seed": false
+  },
+  {
+    "text": "It's a pen.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's an eraser.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a book.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a bag.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a pencil.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a ruler.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is it a pen?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is it an eraser?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is it a book?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is it a bag?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is it a pencil?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is it a ruler?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my ball.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my doll.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my kite.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my robot.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my car.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my train.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is this your ball?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is this your doll?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is this your kite?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is this your robot?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is this your car?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is this your train?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "He's a teacher.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "She's a doctor.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "He's a farmer.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "She's a cook.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "He's a driver.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "She's a singer.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is he a teacher?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is she a doctor?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is he a farmer?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is she a cook?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is he a driver?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is she a singer?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a brother.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a sister.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a baby.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a grandma.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a grandpa.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a dad.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is this his brother?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is this her sister?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is this his dad?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is this her mom?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is this his grandpa?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is this her grandma?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my hand.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my nose.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my mouth.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are my hands.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are my feet.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my ear.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Does he have hands?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Does she have feet?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Does he have ears?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Does she have eyes?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Does he have arms?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Does she have legs?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's in the kitchen.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's in the bedroom.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's in the bathroom.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's on the chair.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's on the table.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's under the chair.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Where's the kitchen?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Where's the bedroom?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Where's the bathroom?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Where's the chair?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Where's the table?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Where's the lamp?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a school.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a park.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are shops.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a hospital.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a bank.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a store.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is there a school?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is there a park?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is there a hospital?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is there a bank?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is there a store?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is there a library?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "A duck can swim.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "A horse can run.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "A pig can't fly.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "A sheep can jump.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "A duck can't climb.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "A goat can climb.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Can a duck swim?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Can a horse run?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Can a pig fly?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Can a sheep jump?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Can a duck climb?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Can a goat climb?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My shirt is red.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My dress is blue.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My shoes are pink.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My pants are black.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My hat is yellow.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My coat is green.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Are these your shoes?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Are these your pants?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Are these your socks?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Are these your gloves?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Are these your boots?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Are these your sunglasses?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like apples.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like milk.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I don't like fish.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I don't like eggs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like bread.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like juice.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Do you like apples?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Do you like milk?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Do you like fish?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Do you like eggs?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Do you like bread?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Do you like juice?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There isn't a shark.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There aren't any crabs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There isn't a boat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There aren't any shells.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There isn't a whale.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There aren't any fish.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Are there any turtles?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Are there any sandcastles?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Are there any buckets?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Are there any coconuts?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Are there any starfish?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Are there any sharks?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Let's play soccer.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Let's ride a bike.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Let's fly a kite.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Let's read a book.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We're at the beach.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We're in the park.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Can you swim?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Can you sing?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Can you dance?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Can you run?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Can you jump?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Can you fly?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's red.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's blue.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's green.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's yellow.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's purple.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's black.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a pencil.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two pencils.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three pencils.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four pencils.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a book.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two books.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three books.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four books.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a bag.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two bags.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three bags.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four bags.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a ruler.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two rulers.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three rulers.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four rulers.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a ball.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a ball.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two balls.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three balls.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four balls.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a kite.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a kite.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two kites.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three kites.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four kites.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a robot.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a robot.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two robots.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three robots.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four robots.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a car.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a car.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two cars.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three cars.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four cars.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a train.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a train.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two trains.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three trains.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four trains.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a balloon.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a balloon.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two balloons.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three balloons.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four balloons.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a drum.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a drum.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two drums.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three drums.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four drums.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a bike.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a bike.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two bikes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three bikes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four bikes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a doll.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a doll.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two dolls.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three dolls.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four dolls.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a plane.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a plane.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two planes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three planes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four planes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a guitar.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a guitar.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two guitars.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three guitars.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four guitars.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a puzzle.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a puzzle.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two puzzles.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three puzzles.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four puzzles.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a chair.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a chair.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two chairs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three chairs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four chairs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a clock.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a clock.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two clocks.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three clocks.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four clocks.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a door.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a door.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two doors.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three doors.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four doors.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a window.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a window.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two windows.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three windows.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four windows.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a cow.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a cow.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two cows.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three cows.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four cows.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a pig.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a pig.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two pigs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three pigs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four pigs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a duck.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a duck.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two ducks.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three ducks.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four ducks.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a horse.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a horse.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two horses.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three horses.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four horses.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a goat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a goat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two goats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three goats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four goats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a dog.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a dog.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two dogs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three dogs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four dogs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a cat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a cat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two cats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three cats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four cats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a frog.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a frog.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two frogs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three frogs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four frogs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a rabbit.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a rabbit.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two rabbits.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three rabbits.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four rabbits.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a bird.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a bird.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two birds.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three birds.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four birds.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a hat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a hat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two hats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three hats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four hats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a coat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a coat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two coats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three coats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four coats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a cap.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a cap.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two caps.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three caps.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four caps.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a shirt.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a shirt.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two shirts.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three shirts.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four shirts.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a banana.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a banana.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two bananas.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three bananas.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four bananas.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a cake.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a cake.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two cakes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three cakes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four cakes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a lemon.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a lemon.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two lemons.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three lemons.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four lemons.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a pizza.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a pizza.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two pizzas.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three pizzas.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four pizzas.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a crab.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a crab.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two crabs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three crabs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four crabs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a shell.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a shell.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two shells.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three shells.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four shells.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a boat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a boat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two boats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three boats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four boats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a shark.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a shark.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two sharks.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three sharks.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four sharks.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a whale.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a whale.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two whales.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three whales.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four whales.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a turtle.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a turtle.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are two turtles.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are three turtles.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are four turtles.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a pen.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I use my ruler.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I read my book.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I open my lunchbox.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I carry my bag.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I need my scissors.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I play the drum.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I kick the ball.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I hug my teddy bear.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a robot.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I ride my bike.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We ride our bikes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I play the guitar.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We see a dinosaur.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I love my grandma.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I hug the baby.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I help my dad.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I wash my hands.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I wash my face.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I open the door.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I close the window.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I make my bed.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my school.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We love the playground.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a dog.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I feed my cat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I fly my kite.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I pet my rabbit.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I wear my hat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I put on my coat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have new boots.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I eat an apple.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I drink my milk.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I want a banana.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a crab.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I find a shell.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a bucket.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I fly a kite.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We make a cake.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I read a book.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I write with my pen.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My bag is big and red.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my long ruler.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I cut paper with scissors.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a new book.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a red crayon.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My kite is in the sky.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My doll is red.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a big robot.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The train is very fast.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a red balloon.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "She is my teacher.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "He is a farmer.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a big dinosaur.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We go to the museum.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The baby is small.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My grandma is very kind.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I love my grandpa.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I smell with my nose.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I hear with my ears.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see with my eyes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I wave my hand.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My foot is big.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The clock is on the wall.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I sit on the chair.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Please open the door.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I look in the mirror.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I look out the window.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Sick people go to the hospital.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a giraffe at the zoo.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We wait at the bus stop.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We play at the playground.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I read at the library.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The duck can swim.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The horse can run fast.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The frog can jump.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "A bee is very small.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The butterfly is blue.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The pig is pink.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I put on my socks.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I need my umbrella today.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My scarf is warm.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I wear gloves in winter.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My boots are brown.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "A banana is yellow.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I drink milk every day.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We eat pizza for dinner.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The grapes are purple.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The mouse likes cheese.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "An apple is red.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "A crab is on the sand.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We go on a boat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a big bucket.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The turtle is slow.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I ride a bike to school.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We dance at the party.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We draw a picture together.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We play basketball after school.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We sing a song together.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I say good morning to Mom.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I put my book in my bag.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I say hello to my teacher.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "First I say good morning to Mom, then I put my book in my bag.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Then I say hello to my teacher.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I play in the garden.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I take a bath.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I go to bed.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "First I play in the garden, then I take a bath.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Then I go to bed.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I walk to the bus stop.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I go to school.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "First I put my book in my bag, then I walk to the bus stop.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Then I go to school.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I put on my shoes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I go to the park.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "First I put on my socks, then I put on my shoes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Then I go to the park.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I eat bread.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "First I say good morning to Mom, then I eat bread.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We go to a restaurant.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I eat pizza.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We go home.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "First we go to a restaurant, then I eat pizza.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Then we go home.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We go to the beach.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We catch a big fish.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We eat the fish for lunch.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "First we go to the beach, then we catch a big fish.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Then we eat the fish for lunch.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We go to the market.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We give the cake to Grandma.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "First we go to the market, then we make a cake.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Then we give the cake to Grandma.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I play soccer with my friends.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Then I play soccer with my friends.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I read a book in bed.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I say good night to Mom.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Then I read a book in bed.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Then I say good night to Mom.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What toy is this? This is my ball",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What toy is this? This is my doll",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What toy is this? This is my kite",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What toy is this? This is my robot",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What toy is this? This is my car",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What toy is this? This is my train",
+    "kind": "sentence",
+    "seed": false
   }
 ]

@@ -12,6 +12,12 @@ import type {
   EnglishWidgetHooks,
   EnglishWidgetOptions,
 } from './english-widget-layout';
+import {
+  hooksThatDropNotes,
+  type WidgetSpeech,
+  widgetSpeechOptions,
+  widgetThatDropsNotes,
+} from './english-widget-speech';
 import { mountFillChoice } from './fill-choice';
 import { mountInitialSoundGrid } from './initial-sound-grid';
 import { mountLetterChoice } from './letter-choice';
@@ -140,29 +146,27 @@ export function speakTextFor(item: EnglishItem): string {
   }
 }
 
-/** A tap on a speaker may show a notice (no voice, muted); a read-aloud on its own never does. */
-export interface WidgetSpeech {
-  readonly onSpeak: (text: string) => unknown;
-  readonly readAloud: (text: string) => unknown;
-}
-
 export function mountWidget(
   item: EnglishItem,
   hooks: EnglishWidgetHooks,
   speech: WidgetSpeech,
   hideWord: boolean,
 ): EnglishWidget {
-  const { onSpeak, readAloud } = speech;
   // The traits table gates the "🔊 Nghe" button: read-and-answer speaks per
   // text line from its own widget (3B), so the run button stays off for it.
-  const traits = kindTraits(item.kind);
   const options: EnglishWidgetOptions = {
     glosses: glossesFor(item),
-    ...(traits.speakPrompt ? { speak: { onSpeak: () => onSpeak(speakTextFor(item)) } } : {}),
-    speakLine: (text: string) => onSpeak(text),
-    readAloud: (text: string) => readAloud(text),
+    ...widgetSpeechOptions(speech, kindTraits(item.kind).speakPrompt ? speakTextFor(item) : null),
     hideWord,
   };
+  return widgetThatDropsNotes(mountKind(item, hooksThatDropNotes(hooks, speech), options), speech);
+}
+
+function mountKind(
+  item: EnglishItem,
+  hooks: EnglishWidgetHooks,
+  options: EnglishWidgetOptions,
+): EnglishWidget {
   switch (item.kind) {
     case 'listen-pick-picture':
       return mountPictureChoiceGrid(item, hooks, options);

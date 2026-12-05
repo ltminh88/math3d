@@ -7,6 +7,7 @@
 // Uses the test-build hooks `window.__game` and `window.__look`.
 import { type Locator, type Page, test } from '@playwright/test';
 import { ENGLISH_AUDIO_CLIPS_LOOK } from '../../src/english/content/look/audio-map-look';
+import { ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES } from '../../src/english/content/look/audio-map-look-sentences';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
@@ -254,7 +255,10 @@ test('Phase 5: "🔊 Nghe" plays Look clips from the Look map (look/ URLs)', asy
   await recordClipPlays(page);
   await startPlaying(page);
   await enterLookViaHook(page);
-  const lookUrls = new Set(Object.values(ENGLISH_AUDIO_CLIPS_LOOK));
+  const lookUrls = new Set([
+    ...Object.values(ENGLISH_AUDIO_CLIPS_LOOK),
+    ...Object.values(ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES),
+  ]);
   let sawLookClip = false;
   for (let round = 1; round <= 8; round++) {
     const state = await page.evaluate(() => window.__look?.state());

@@ -17,7 +17,7 @@ export const PICTURE_FILL_OPTIONS = 3;
 
 /** A LOOK question its picture fill cannot answer, and the one it asks instead ("This is my
  * train." says what the toy is, not whose it is). */
-const PICTURE_FILL_QUESTIONS: Readonly<Record<string, string>> = {
+export const PICTURE_FILL_QUESTIONS: Readonly<Record<string, string>> = {
   'Whose toy is this?': 'What toy is this?',
 };
 
