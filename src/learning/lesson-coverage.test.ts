@@ -100,7 +100,7 @@ describe('lesson coverage (phase 21 strict)', () => {
   it('a lesson with no skills does not pass (no escape hatch)', () => {
     expect(lessonPasses([])).toBe(false);
     expect(lessonPasses(skillsOfLesson(1))).toBe(true); // B1: six skills, all generated (phase 07)
-    expect(lessonPasses(skillsOfLesson(7))).toBe(true); // B7: twelve review skills (phase 21 + boost 1B)
+    expect(lessonPasses(skillsOfLesson(7))).toBe(true); // B7: nine review skills (phase 21 + boost 1B + P10 + grade-2 clock/calendar)
   });
 });
 
