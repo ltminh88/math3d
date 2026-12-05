@@ -166,7 +166,8 @@ the head tooling and requires them to be equal. PR label `parity-change` skips i
   nothing. A purchase from before the log (week record with `rewardId` + `at`) shows as a
   virtual `legacy-{week}` entry and is not carried by a code until a parent first advances it.
 - Reward log: meta `reward-log:<profileId>` (no IndexedDB version bump), newest first, at most
-  52 entries; written with the E debit in the purchase transaction, one status step per
+  52 entries (the cut drops `used` oldest first, then `given`; `pending` only past 52 undelivered;
+  a purchase clamps its time to the decoder's range and refuses an id outside the grammar); written with the E debit in the purchase transaction, one status step per
   transaction (`advanceRewardEntry`, re-read in the transaction; a stale step is refused). An
   import or reset merges the device log into the new profile id (`mergeRewardLogs`: one entry
   per id, the higher status wins, the device copy wins on a reward-id clash), like the weekly

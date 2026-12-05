@@ -49,6 +49,10 @@ const isTime = (v: unknown): v is number =>
   typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= MAX_REWARD_TIME;
 const isId = (v: unknown): v is string => typeof v === 'string' && REWARD_LOG_ID_PATTERN.test(v);
 
+/** A time clamped into the range the save-code decoder accepts. */
+export const clampRewardTime = (t: number): number =>
+  Math.min(Math.max(Math.trunc(t), 0), MAX_REWARD_TIME);
+
 /** Ids and stamps well-formed, and the stamps match the status in order:
  * pending has none, given has only givenAt, used has givenAt and usedAt. */
 export function isValidRewardLogEntry(e: RewardLogEntry): boolean {
@@ -62,14 +66,32 @@ export function isValidRewardLogEntry(e: RewardLogEntry): boolean {
   return isTime(used) && used >= given;
 }
 
-/** Newest first (stable for equal times), cut to the newest MAX_REWARD_LOG. */
-export const newestRewardEntries = (log: readonly RewardLogEntry[]): RewardLogEntry[] =>
-  [...log].sort((a, b) => b.at - a.at).slice(0, MAX_REWARD_LOG);
+const TRIM_ORDER: readonly RewardStatus[] = ['used', 'given', 'pending'];
+
+/** Newest first (stable for equal times), cut to MAX_REWARD_LOG entries. The cut drops
+ * delivered gifts first: `used` oldest first, then `given`; a `pending` gift only goes when
+ * more than 52 are undelivered (then the oldest pending; at one purchase a week that cannot
+ * happen in practice). */
+export function trimRewardLog(log: readonly RewardLogEntry[]): RewardLogEntry[] {
+  const sorted = [...log].sort((a, b) => b.at - a.at);
+  let excess = sorted.length - MAX_REWARD_LOG;
+  if (excess <= 0) return sorted;
+  const dropped = new Set<RewardLogEntry>();
+  for (const status of TRIM_ORDER) {
+    for (let i = sorted.length - 1; i >= 0 && excess > 0; i--) {
+      const e = sorted[i] as RewardLogEntry;
+      if (e.status !== status) continue;
+      dropped.add(e);
+      excess--;
+    }
+  }
+  return sorted.filter((e) => !dropped.has(e));
+}
 
 export const appendRewardEntry = (
   log: readonly RewardLogEntry[],
   entry: RewardLogEntry,
-): RewardLogEntry[] => newestRewardEntries([entry, ...log]);
+): RewardLogEntry[] => trimRewardLog([entry, ...log]);
 
 /** A stored log: broken rows and repeated entry ids are dropped, the rest kept in order. */
 export function parseRewardLog(raw: unknown): RewardLogEntry[] {
@@ -91,7 +113,7 @@ export function parseRewardLog(raw: unknown): RewardLogEntry[] {
     seen.add(entry.entryId);
     out.push(entry);
   }
-  return newestRewardEntries(out);
+  return trimRewardLog(out);
 }
 
 /** A purchase made before the log existed (week record with reward detail and no matching
@@ -132,5 +154,5 @@ export function mergeRewardLogs(
     )
       byId.set(incoming.entryId, incoming);
   }
-  return newestRewardEntries([...byId.values()]);
+  return trimRewardLog([...byId.values()]);
 }

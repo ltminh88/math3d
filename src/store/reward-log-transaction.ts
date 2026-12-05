@@ -8,10 +8,10 @@ import {
   legacyEntryFromWeek,
   mergeRewardLogs,
   metaRewardLogKey,
-  newestRewardEntries,
   parseRewardLog,
   type RewardLogEntry,
   type RewardStatus,
+  trimRewardLog,
 } from './reward-log';
 import { metaRewardWeekKey, parseRewardWeekRecord, type RewardWeekRecord } from './save-schema';
 
@@ -80,6 +80,6 @@ export async function advanceRewardEntryInTransaction(
   const next = advancedEntry(entry, now);
   if (!next) return { ok: false, reason: 'final' };
   const others = log.filter((e) => e.entryId !== entryId);
-  await writeRewardLog(tx, profileId, newestRewardEntries([next, ...others]));
+  await writeRewardLog(tx, profileId, trimRewardLog([next, ...others]));
   return { ok: true };
 }

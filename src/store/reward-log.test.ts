@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { REAL_REWARDS } from '../shop/real-rewards';
 import {
   advancedEntry,
   appendRewardEntry,
@@ -7,6 +8,7 @@ import {
   mergeRewardLogs,
   nextStatus,
   parseRewardLog,
+  REWARD_LOG_ID_PATTERN,
   type RewardLogEntry,
   rewardLogView,
 } from './reward-log';
@@ -133,5 +135,54 @@ describe('parseRewardLog', () => {
     expect(parseRewardLog(rows)).toEqual([used, good]);
     expect(parseRewardLog(undefined)).toEqual([]);
     expect(parseRewardLog({ entryId: 'x' })).toEqual([]);
+  });
+});
+
+describe('the 52-entry cap never drops an undelivered gift first', () => {
+  const used = (n: number): RewardLogEntry => ({
+    ...entry(n),
+    status: 'used',
+    givenAt: T + n * 1000,
+    usedAt: T + n * 1000,
+  });
+  const given = (n: number): RewardLogEntry => ({
+    ...entry(n),
+    status: 'given',
+    givenAt: T + n * 1000,
+  });
+
+  it('append drops the oldest used entry, not an older pending one', () => {
+    const log = Array.from({ length: 52 }, (_, i) => used(i + 10));
+    const out = appendRewardEntry([...log, entry(1)], entry(100));
+    expect(out).toHaveLength(52);
+    expect(out.map((e) => e.entryId)).toContain('e-1');
+    expect(out.map((e) => e.entryId)).toContain('e-100');
+    expect(out.map((e) => e.entryId)).not.toContain('e-10');
+    expect(out.map((e) => e.entryId)).not.toContain('e-11');
+  });
+
+  it('drops used first, then given, oldest first; pending stays', () => {
+    const log = [
+      ...Array.from({ length: 20 }, (_, i) => entry(i)),
+      ...Array.from({ length: 20 }, (_, i) => given(i + 100)),
+      ...Array.from({ length: 20 }, (_, i) => used(i + 200)),
+    ];
+    const out = mergeRewardLogs(log, [entry(300)]);
+    expect(out).toHaveLength(52);
+    expect(out.filter((e) => e.status === 'pending')).toHaveLength(21);
+    expect(out.filter((e) => e.status === 'given')).toHaveLength(20);
+    expect(out.filter((e) => e.status === 'used').map((e) => e.entryId)).toEqual(
+      Array.from({ length: 11 }, (_, i) => `e-${219 - i}`),
+    );
+    const moreGiven = mergeRewardLogs(
+      Array.from({ length: 30 }, (_, i) => given(i)),
+      Array.from({ length: 30 }, (_, i) => entry(i + 100)),
+    );
+    expect(moreGiven.filter((e) => e.status === 'pending')).toHaveLength(30);
+    expect(moreGiven.filter((e) => e.status === 'given').at(-1)?.entryId).toBe('e-8');
+  });
+
+  it('every real reward id fits the log id grammar', () => {
+    for (const reward of REAL_REWARDS) expect(reward.id).toMatch(REWARD_LOG_ID_PATTERN);
   });
 });
