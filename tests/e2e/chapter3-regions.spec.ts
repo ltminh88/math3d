@@ -187,7 +187,7 @@ test('the new regions add no draw calls', async ({ page }) => {
   // back to 177, so the +6 is the gate. Batching it would mean instancing every gate (each
   // has its own sign texture and lock state), so the bounds take the gate's cost instead:
   // market 177 + 6, geometries 312 + 3 (frame/sign/portal), textures 29 + 1 (its sign).
-  // CI run 47476xxx then measured geometries 316: the same ±1 boot-upload variance noted
+  // CI run 47474693874 then measured geometries 316: the same ±1 boot-upload variance noted
   // above, so the geometry bound is 316.
   const spawn = await drawCallsAt(page, -6, 0.5);
   expect(spawn.calls).toBeLessThanOrEqual(334);
