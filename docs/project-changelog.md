@@ -1,5 +1,18 @@
 # Project changelog
 
+## 2026-12-05 — Vở bài tập LOOK mở chặng 1–3; B7 ôn đồng hồ/lịch lớp 2
+
+- LOOK workbook: `LOOK_WB_READY_STAGES` = [1, 2, 3] (Starter, U1, U2). The workbook gate now shows
+  for the grade-3 child in production; stages 1–3 open from LOOK progress as before (workbook
+  stage 1 needs LOOK stage 10 at 2★, stage 2 needs 13, stage 3 needs 16); stages 4–21 read
+  "Sắp ra mắt". Grade 1 still has CEC only. Rewards, stars and the M3D8 `look-wb` save slot are
+  unchanged.
+- B7 (owner-approved after the P12 audit): `clock-read-hour-half`, `clock-sang-chieu-24h` and
+  `calendar-weekday` also link to B7 (still B66 too). Machine-doable coverage 481 → 484 / 490
+  (98,8 %); six uses stay open, among them a grade-2 "read a kg scale" form for B7 (follow-up).
+  B7 stars are derived from every linked skill, so a child who has not tried these three skills
+  sees B7 drop below its earlier stars until they do.
+
 ## 2026-12-05 — Toán 3 KNTT: đủ dạng bài (Math plan P1–P12)
 
 Plan: `plans/261130-1530-math3-full-exercise-types/`. Closes the exercise-type gaps of the SGK
