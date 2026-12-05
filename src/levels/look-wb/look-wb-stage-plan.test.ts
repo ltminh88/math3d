@@ -78,7 +78,11 @@ describe('look-wb stage plan', () => {
     const look = (stars: Record<number, number>) => ({
       look: { stageStars: Array.from({ length: 52 }, (_, i) => stars[i + 1] ?? 0) },
     });
-    expect(prereq(2, look({ 13: 2 }))).toBe(false);
+    expect(prereq(1, look({ 10: 2 }))).toBe(true);
+    expect(prereq(1, look({ 10: 1 }))).toBe(false);
+    expect(prereq(2, look({ 13: 2 }))).toBe(true);
+    expect(prereq(3, look({ 16: 2 }))).toBe(true);
+    expect(prereq(4, look({ 17: 2 }))).toBe(false);
     globalThis.__LOOK_WB_READY__ = true;
     try {
       expect(prereq(2, look({ 13: 2 }))).toBe(true);
@@ -91,6 +95,7 @@ describe('look-wb stage plan', () => {
     } finally {
       globalThis.__LOOK_WB_READY__ = undefined;
     }
-    expect(lookWbLevel.stageLockedHint?.(3)).toBe('Sắp ra mắt');
+    expect(lookWbLevel.stageLockedHint?.(3)).toBe('Qua chặng 16 của LOOK để mở');
+    expect(lookWbLevel.stageLockedHint?.(4)).toBe('Sắp ra mắt');
   });
 });

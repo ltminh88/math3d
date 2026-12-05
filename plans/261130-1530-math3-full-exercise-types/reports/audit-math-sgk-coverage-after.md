@@ -25,9 +25,12 @@
 | | Trước (bảng gốc, main `cb31992`) | Sau (P1–P12) |
 |---|---|---|
 | Bài Đ / P / K / n/a | 36 / 44 / 0 / 1 | **75 / 5 / 0 / 1** |
-| Dạng-lượt hở (trong 490 làm được trên máy) | 85 | **9** |
-| Phủ / dạng làm được trên máy | 405 / 490 = 82,7 % | **481 / 490 = 98,2 %** |
-| Phủ / mọi dạng-lượt (cả vẽ, đo tay) | 405 / 501 = 80,8 % | **481 / 501 = 96,0 %** |
+| Dạng-lượt hở (trong 490 làm được trên máy) | 85 | **6** (P12: 9) |
+| Phủ / dạng làm được trên máy | 405 / 490 = 82,7 % | **484 / 490 = 98,8 %** (P12: 98,2 %) |
+| Phủ / mọi dạng-lượt (cả vẽ, đo tay) | 405 / 501 = 80,8 % | **484 / 501 = 96,6 %** (P12: 96,0 %) |
+
+Cập nhật 2026-12-05: tác giả duyệt gắn đồng hồ/lịch lớp 2 vào B7 (đề xuất 1–4). Ba dạng đọc giờ,
+giờ sáng/chiều, xem lịch đã phủ; "đọc cân kg" vẫn hở vì chưa có form, nên B7 vẫn là **P**.
 
 Mục tiêu M6 (≥ 95 %) đạt theo cả hai cách đếm. Bảng gốc ước "70–75 %" bằng tay, cao hơn cách đếm
 ở đây vì nó gộp cả cảm giác lặp khung; con số 82,7 % là cùng cách đếm với cột "sau", để so cùng loại.
@@ -42,7 +45,7 @@ B68, B70, B71, B73, B74, B75) và B20 giữ **n/a**.
 |---|---|---|---|---|---|
 | B1 Ôn số đến 1 000 | 7 | Đ | Đ | — | (suy luận xếp thứ tự từ lời — nhỏ) |
 | B4 Bảng 2, 5 | 5 | P | Đ | so sánh hai phép tính → `table-facts-compare` compare-two (P8) | — |
-| B7 Ôn hình học, đo lường | 11 | P | **P** | khối trụ/cầu → round-solids (P11); thẳng hàng → `geo-collinear` (P10); đường gấp khúc → `geo-polyline-length` (P10) | đọc cân kg, đọc giờ, xem lịch, giờ sáng/chiều: có skill (B31, B66) nhưng không gắn B7 |
+| B7 Ôn hình học, đo lường | 11 | P | **P** | khối trụ/cầu → round-solids (P11); thẳng hàng → `geo-collinear` (P10); đường gấp khúc → `geo-polyline-length` (P10); đọc giờ, giờ sáng/chiều, xem lịch → `clock-read-hour-half`, `clock-sang-chieu-24h`, `calendar-weekday` gắn thêm B7 (2026-12-05, tác giả duyệt) | đọc cân kg (chưa có form đọc theo kg) |
 | B8 Luyện tập chung | 9 | P | Đ | ×1, :1, ×0, 0 : n → `mul-div-zero-one` (P8); gấp khúc qua mix B7 (P10) | — |
 | B10 Bảng 7 | 6 | P | Đ | so sánh, lọc theo ngưỡng → compare-two, filter-threshold (P8; bảng 7 từ T3) | — |
 | B12 Bảng 9 | 7 | P | Đ | tra lưới, cặp thừa số → grid-read (T3), factor-pair (P8) | — |
@@ -87,16 +90,16 @@ B68, B70, B71, B73, B74, B75) và B20 giữ **n/a**.
 | B80 Ôn số liệu, khả năng | 4 | P | **P** | — | bảng số liệu kết hợp tiền (tiết kiệm) |
 | B81 Ôn chung | 7 | P | Đ | diện tích từ chu vi → from-perimeter (P5, T3) | — |
 
-## Chín dạng-lượt còn hở
+## Sáu dạng-lượt còn hở (P12: chín)
 
 | # | Bài | Dạng (chung) | Lý do / đề xuất |
 |---|---|---|---|
-| 1–4 | B7 | đọc cân kg, đọc giờ, xem lịch, giờ sáng/chiều | Có skill ở B31/B66 nhưng B7 là ôn lớp 2. **Đề xuất:** gắn thêm `clock-read-hour-half`, `calendar-weekday`, `clock-sang-chieu-24h` vào B7 (chỉ đổi lesson link, không form mới). `meas-gram` đọc theo g (nội dung B31) nên kg lớp 2 cần một form "đọc cân kg" riêng. Cần tác giả chốt vì B7 đã được chỉnh có chủ ý ở M4. |
-| 5 | B34 | ghép ca/bình nước để được một lượng | **Đề xuất:** form `pick-jugs` cho `meas-ml-calc` (T3), soi gương `pick-weights` của P4. Khoảng 0,3 ngày. |
-| 6 | B42 | lọc biểu thức nhân/chia, có ngoặc theo ngưỡng | **Đề xuất:** form filter-threshold cho `expr-order`/`expr-brackets` (T3), dùng lại khung multi-select của P3/P8. Khoảng 0,3 ngày. |
-| 7 | B46 | lập số từ thẻ | Form `digitCards` có ở `num-place-value-10000` (B45), qua mix B49/B76 trẻ vẫn gặp. **Đề xuất:** gắn skill đó thêm vào B46 nếu tác giả muốn bài so sánh có dạng này. |
-| 8 | B80 | bảng số liệu có tiền (tiết kiệm) | **Đề xuất:** thêm ngữ cảnh tiền cho `table-read`/`table-sums` (đơn vị nghìn đồng). Khoảng 0,3 ngày. |
-| 9 | B1 | suy luận xếp thứ tự từ lời (nhỏ) | Đã ghi "nhỏ" từ bảng gốc. **Đề xuất:** để sau, gộp vào một kế hoạch "suy luận" nếu có. |
+| 1 | B7 | đọc cân kg | `meas-gram` đọc theo g (nội dung B31) nên kg lớp 2 cần một form "đọc cân kg" riêng. **Việc sau**, chưa làm. (Đọc giờ, xem lịch, giờ sáng/chiều đã gắn B7 ngày 2026-12-05.) |
+| 2 | B34 | ghép ca/bình nước để được một lượng | **Đề xuất:** form `pick-jugs` cho `meas-ml-calc` (T3), soi gương `pick-weights` của P4. Khoảng 0,3 ngày. |
+| 3 | B42 | lọc biểu thức nhân/chia, có ngoặc theo ngưỡng | **Đề xuất:** form filter-threshold cho `expr-order`/`expr-brackets` (T3), dùng lại khung multi-select của P3/P8. Khoảng 0,3 ngày. |
+| 4 | B46 | lập số từ thẻ | Form `digitCards` có ở `num-place-value-10000` (B45), qua mix B49/B76 trẻ vẫn gặp. **Đề xuất:** gắn skill đó thêm vào B46 nếu tác giả muốn bài so sánh có dạng này. |
+| 5 | B80 | bảng số liệu có tiền (tiết kiệm) | **Đề xuất:** thêm ngữ cảnh tiền cho `table-read`/`table-sums` (đơn vị nghìn đồng). Khoảng 0,3 ngày. |
+| 6 | B1 | suy luận xếp thứ tự từ lời (nhỏ) | Đã ghi "nhỏ" từ bảng gốc. **Đề xuất:** để sau, gộp vào một kế hoạch "suy luận" nếu có. |
 
 Ngoài phạm vi máy, giữ nguyên theo M3: vẽ (B7, B17, B18, B20), đo bằng thước thật, đố đong nước
 (B7, B35), xếp que tính (B47), tự đặt đề (B28). Ghi chú nhỏ không tính là hở: khối sơn mặt và đếm
@@ -114,6 +117,6 @@ khối xếp chồng (B22, cần cảnh 3D mới); bảng 7, 9 ở B10/B12 chỉ
 
 ## Câu hỏi còn mở
 
-1. B7: có gắn thêm đồng hồ/lịch lớp 2 vào B7 không (đề xuất 1–4)?
+1. ~~B7: có gắn thêm đồng hồ/lịch lớp 2 vào B7 không?~~ Đã chốt 2026-12-05: có (ba skill đồng hồ/lịch). Còn form "đọc cân kg" lớp 2 cho B7 là việc sau.
 2. Ba form nhỏ (pick-jugs, lọc biểu thức, bảng tiền) gộp thành một kế hoạch tiếp theo ≈ 1 ngày,
    hay để trong backlog?

@@ -177,7 +177,11 @@ describe('LOOK workbook stage scripts', () => {
     expect(scriptOf(21).filter((s) => s.pictureFill)).toHaveLength(3);
   });
 
-  it('no stage is marked ready: the owner opens the workbook', () => {
-    expect(LOOK_WB_UNITS.filter((u) => u.ready)).toEqual([]);
+  it('the owner opened exactly stages 1–3 (Starter, U1, U2)', () => {
+    expect(LOOK_WB_UNITS.filter((u) => u.ready).map((u) => u.title)).toEqual([
+      'Starter',
+      'U1',
+      'U2',
+    ]);
   });
 });

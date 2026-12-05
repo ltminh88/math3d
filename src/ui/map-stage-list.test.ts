@@ -50,13 +50,18 @@ describe('mapStageListHtml', () => {
 
   it('workbook: its own blocks, LOOK-stage hints on locked stages only', () => {
     const lookStars = Array.from({ length: 52 }, (_, i) => (i < 13 ? 2 : 0));
-    const notReady = mapStageListHtml({
+    const real = mapStageListHtml({
       levelId: 'look-wb',
       ...stageProgressFor(lookWbLevel, { look: { stageStars: lookStars } }),
       lockedHint: lookWbLevel.stageLockedHint,
     });
-    expect(notReady).toContain('disabled data-replay-level="look-wb" data-replay-stage="1"');
-    expect(notReady.match(/Sắp ra mắt/g)).toHaveLength(21);
+    expect(real).not.toContain('disabled data-replay-level="look-wb" data-replay-stage="1"');
+    expect(real).not.toContain('disabled data-replay-level="look-wb" data-replay-stage="2"');
+    expect(real).toContain('disabled data-replay-level="look-wb" data-replay-stage="3"');
+    expect(real).toContain('Qua chặng 16 của LOOK để mở');
+    for (let stage = 4; stage <= 21; stage++)
+      expect(real).toContain(`disabled data-replay-level="look-wb" data-replay-stage="${stage}"`);
+    expect(real.match(/Sắp ra mắt/g)).toHaveLength(18);
     globalThis.__LOOK_WB_READY__ = true;
     const html = mapStageListHtml({
       levelId: 'look-wb',
