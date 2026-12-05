@@ -1,0 +1,210 @@
+/* Real-gift delivery: the "Quà của bé" card, the gift history and the parent-PIN keypad.
+ * Every control is at least 44 px tall; keypad keys are at least 56 px. */
+.gifts-card,
+.gift-history {
+  margin: 0 0 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.gifts-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.gifts-head h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.gifts-card button,
+.gift-history button,
+.pin-screen button {
+  min-height: 44px;
+}
+
+.gift-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gift-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+}
+
+.gift-text {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gift-meta {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.gift-status {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--gold-deep);
+}
+
+.gift-row[data-status="given"] .gift-status {
+  color: var(--ink-soft);
+}
+
+.gift-row[data-status="used"] .gift-status {
+  color: var(--leaf);
+}
+
+.gift-step {
+  padding: 8px 14px;
+}
+
+.gift-reset {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted-2);
+}
+
+.gift-empty {
+  margin: 0;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.gift-pin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pin-screen {
+  display: grid;
+  gap: 14px;
+}
+
+.pin-side h3 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.pin-context {
+  margin: 0 0 8px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.pin-dots {
+  display: flex;
+  gap: 14px;
+  margin: 6px 0;
+}
+
+.pin-dot {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--ink-soft);
+  border-radius: 50%;
+}
+
+.pin-dot.filled {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.pin-side .shop-status {
+  margin: 6px 0;
+}
+
+.pin-side-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(56px, 88px));
+  grid-auto-rows: minmax(56px, auto);
+  gap: 8px;
+  justify-content: center;
+}
+
+.pin-key {
+  min-width: 56px;
+  min-height: 56px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 800;
+  touch-action: manipulation;
+}
+
+.pin-erase,
+.pin-ok {
+  font-size: 16px;
+}
+
+.pin-key:disabled {
+  opacity: 0.45;
+}
+
+.pin-forgot {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.pin-forgot-fill {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--gold-soft);
+}
+
+.pin-forgot.holding .pin-forgot-fill {
+  transform: scaleX(1);
+  transition: transform 3s linear;
+}
+
+.pin-forgot-label {
+  position: relative;
+}
+
+/* Phone held sideways: text beside the keypad so the keys fit the short screen. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .pin-screen {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .pin-keypad {
+    grid-template-columns: repeat(3, 64px);
+    gap: 6px;
+  }
+}
