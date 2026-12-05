@@ -8,7 +8,6 @@ import { createBrowserEnglishSpeaker } from './english-speaker';
 
 type DailySpeaker = ReturnType<typeof createBrowserEnglishSpeaker>;
 let speaker: DailySpeaker | null = null;
-let unlockPrimed = false;
 let mutedPromptShown = false;
 let audioNoticeShown = false;
 
@@ -22,7 +21,6 @@ export function dailySpeaker(): DailySpeaker {
 export function disposeDailySpeaker(): void {
   speaker?.dispose();
   speaker = null;
-  unlockPrimed = false;
   mutedPromptShown = false;
   audioNoticeShown = false;
 }
@@ -34,13 +32,8 @@ export function takeMutedPrompt(): boolean {
   return true;
 }
 
-function speakPrimed(text: string) {
-  const sp = dailySpeaker();
-  if (!unlockPrimed) {
-    unlockPrimed = true;
-    sp.unlock();
-  }
-  return sp.speak(text);
+function speakNow(text: string) {
+  return dailySpeaker().speak(text);
 }
 
 /** Speaks text; a muted or unavailable outcome is reported via onNotice. */
@@ -48,7 +41,7 @@ export async function speakDaily(
   text: string,
   onNotice: (notice: 'soundOff' | 'noAudio') => void,
 ): Promise<void> {
-  const result = await speakPrimed(text);
+  const result = await speakNow(text);
   if (!result.played && result.reason === 'muted') onNotice('soundOff');
   else if (!result.played && result.reason === 'unavailable' && !audioNoticeShown) {
     audioNoticeShown = true;
@@ -61,6 +54,6 @@ export async function speakDaily(
 export function dailyWidgetSpeech(onNotice: (notice: 'soundOff' | 'noAudio') => void) {
   return {
     onSpeak: (text: string) => void speakDaily(text, onNotice),
-    readAloud: (text: string) => void speakPrimed(text),
+    readAloud: (text: string) => void speakNow(text),
   };
 }

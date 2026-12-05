@@ -8,8 +8,7 @@ import { tei } from './english-strings';
 
 function speakerThat(result: EnglishSpeakResult) {
   const speak = vi.fn().mockResolvedValue(result);
-  const unlock = vi.fn();
-  return { speaker: { speak, unlock } as unknown as EnglishSpeaker, speak, unlock };
+  return { speaker: { speak } as unknown as EnglishSpeaker, speak };
 }
 
 const NO_VOICE: EnglishSpeakResult = { played: false, reason: 'unavailable' };

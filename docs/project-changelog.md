@@ -1,5 +1,14 @@
 # Project changelog
 
+## 2026-12-05 — English: every spoken text has a recorded clip; iPad speech fallback
+
+- 508 new Kokoro clips (af_heart, 0.9) for the text the items build at play time: bare Look
+  listen sentences and the LOOK workbook's true/false, built, match, picture-story and
+  picture-fill sentences. Match-board word lists and joined stories play their parts' clips
+  back to back; trace letters play the CEC letter-name clip in every book.
+- Speaker: no silent prime utterance before a clip, voices re-read at tap time, `cancel()`
+  only while speaking, and speech after a refused clip reports "no audio" when it never starts.
+
 ## 2026-12-05 — Toán 3 KNTT: đủ dạng bài (Math plan P1–P12)
 
 Plan: `plans/261130-1530-math3-full-exercise-types/`. Closes the exercise-type gaps of the SGK

@@ -2062,6 +2062,2050 @@
     "i-like-bread-and-milk": {
       "text": "I like bread and milk.",
       "hash": "ee9e0fab5119"
+    },
+    "it-s-a-pen": {
+      "text": "It's a pen.",
+      "hash": "0c40e753eae0"
+    },
+    "it-s-an-eraser": {
+      "text": "It's an eraser.",
+      "hash": "dce3db69133d"
+    },
+    "it-s-a-book": {
+      "text": "It's a book.",
+      "hash": "164602554eff"
+    },
+    "it-s-a-bag": {
+      "text": "It's a bag.",
+      "hash": "ea1af3a07641"
+    },
+    "it-s-a-pencil": {
+      "text": "It's a pencil.",
+      "hash": "8707fcc0a222"
+    },
+    "it-s-a-ruler": {
+      "text": "It's a ruler.",
+      "hash": "9d8af8080341"
+    },
+    "is-it-a-pen": {
+      "text": "Is it a pen?",
+      "hash": "21fc97f1adb5"
+    },
+    "is-it-an-eraser": {
+      "text": "Is it an eraser?",
+      "hash": "7a00f65f2ca2"
+    },
+    "is-it-a-book": {
+      "text": "Is it a book?",
+      "hash": "d4e2ef3033c4"
+    },
+    "is-it-a-bag": {
+      "text": "Is it a bag?",
+      "hash": "3caf65069ea1"
+    },
+    "is-it-a-pencil": {
+      "text": "Is it a pencil?",
+      "hash": "1469fce31bd8"
+    },
+    "is-it-a-ruler": {
+      "text": "Is it a ruler?",
+      "hash": "f7fab4326afb"
+    },
+    "this-is-my-ball": {
+      "text": "This is my ball.",
+      "hash": "2e1e2fe2dec0"
+    },
+    "this-is-my-doll": {
+      "text": "This is my doll.",
+      "hash": "8b6c88d82036"
+    },
+    "this-is-my-kite": {
+      "text": "This is my kite.",
+      "hash": "ce37f413b08c"
+    },
+    "this-is-my-robot": {
+      "text": "This is my robot.",
+      "hash": "7e4152276788"
+    },
+    "this-is-my-car": {
+      "text": "This is my car.",
+      "hash": "3d804d97c6ba"
+    },
+    "this-is-my-train": {
+      "text": "This is my train.",
+      "hash": "0d64eb485ad3"
+    },
+    "is-this-your-ball": {
+      "text": "Is this your ball?",
+      "hash": "6349e4c89558"
+    },
+    "is-this-your-doll": {
+      "text": "Is this your doll?",
+      "hash": "34053fc09222"
+    },
+    "is-this-your-kite": {
+      "text": "Is this your kite?",
+      "hash": "242856594884"
+    },
+    "is-this-your-robot": {
+      "text": "Is this your robot?",
+      "hash": "09071c7dbc92"
+    },
+    "is-this-your-car": {
+      "text": "Is this your car?",
+      "hash": "deb4978ccf23"
+    },
+    "is-this-your-train": {
+      "text": "Is this your train?",
+      "hash": "18ae5b7fbeec"
+    },
+    "he-s-a-teacher": {
+      "text": "He's a teacher.",
+      "hash": "e0dd4fa8464b"
+    },
+    "she-s-a-doctor": {
+      "text": "She's a doctor.",
+      "hash": "e74281b8ea37"
+    },
+    "he-s-a-farmer": {
+      "text": "He's a farmer.",
+      "hash": "f567988b887c"
+    },
+    "she-s-a-cook": {
+      "text": "She's a cook.",
+      "hash": "57b8501393a4"
+    },
+    "he-s-a-driver": {
+      "text": "He's a driver.",
+      "hash": "9f3c80645281"
+    },
+    "she-s-a-singer": {
+      "text": "She's a singer.",
+      "hash": "b7f515830856"
+    },
+    "is-he-a-teacher": {
+      "text": "Is he a teacher?",
+      "hash": "e91db5d4b5af"
+    },
+    "is-she-a-doctor": {
+      "text": "Is she a doctor?",
+      "hash": "46252e77ffdb"
+    },
+    "is-he-a-farmer": {
+      "text": "Is he a farmer?",
+      "hash": "de10e8a989d7"
+    },
+    "is-she-a-cook": {
+      "text": "Is she a cook?",
+      "hash": "e94ec68a549a"
+    },
+    "is-he-a-driver": {
+      "text": "Is he a driver?",
+      "hash": "934d155e087d"
+    },
+    "is-she-a-singer": {
+      "text": "Is she a singer?",
+      "hash": "e4ae250ef3ea"
+    },
+    "i-have-a-brother": {
+      "text": "I have a brother.",
+      "hash": "771c8da56279"
+    },
+    "i-have-a-sister": {
+      "text": "I have a sister.",
+      "hash": "a37159bf4e47"
+    },
+    "i-have-a-baby": {
+      "text": "I have a baby.",
+      "hash": "692e4d5d4d40"
+    },
+    "i-have-a-grandma": {
+      "text": "I have a grandma.",
+      "hash": "3ce457d7beed"
+    },
+    "i-have-a-grandpa": {
+      "text": "I have a grandpa.",
+      "hash": "021e9065dbde"
+    },
+    "i-have-a-dad": {
+      "text": "I have a dad.",
+      "hash": "390a2bb56f9d"
+    },
+    "is-this-his-brother": {
+      "text": "Is this his brother?",
+      "hash": "fd790a7d9ce6"
+    },
+    "is-this-her-sister": {
+      "text": "Is this her sister?",
+      "hash": "63bcbce639e0"
+    },
+    "is-this-his-dad": {
+      "text": "Is this his dad?",
+      "hash": "2aca6ea6686f"
+    },
+    "is-this-her-mom": {
+      "text": "Is this her mom?",
+      "hash": "201cc893ffb4"
+    },
+    "is-this-his-grandpa": {
+      "text": "Is this his grandpa?",
+      "hash": "41da7b900b5f"
+    },
+    "is-this-her-grandma": {
+      "text": "Is this her grandma?",
+      "hash": "c047618627db"
+    },
+    "this-is-my-hand": {
+      "text": "This is my hand.",
+      "hash": "f8b022f78050"
+    },
+    "this-is-my-nose": {
+      "text": "This is my nose.",
+      "hash": "901dab0fea9a"
+    },
+    "this-is-my-mouth": {
+      "text": "This is my mouth.",
+      "hash": "f04fe18d54c6"
+    },
+    "these-are-my-hands": {
+      "text": "These are my hands.",
+      "hash": "53899969323b"
+    },
+    "these-are-my-feet": {
+      "text": "These are my feet.",
+      "hash": "0e5716d3422a"
+    },
+    "this-is-my-ear": {
+      "text": "This is my ear.",
+      "hash": "8f202f7f6d0b"
+    },
+    "does-he-have-hands": {
+      "text": "Does he have hands?",
+      "hash": "0ac171e036e6"
+    },
+    "does-she-have-feet": {
+      "text": "Does she have feet?",
+      "hash": "cdae3ff055ec"
+    },
+    "does-he-have-ears": {
+      "text": "Does he have ears?",
+      "hash": "d0aea6dc0e27"
+    },
+    "does-she-have-eyes": {
+      "text": "Does she have eyes?",
+      "hash": "3b00abf053dc"
+    },
+    "does-he-have-arms": {
+      "text": "Does he have arms?",
+      "hash": "bd757dd36c31"
+    },
+    "does-she-have-legs": {
+      "text": "Does she have legs?",
+      "hash": "a56f3bd8b2b6"
+    },
+    "it-s-in-the-kitchen": {
+      "text": "It's in the kitchen.",
+      "hash": "e974c4b739c4"
+    },
+    "it-s-in-the-bedroom": {
+      "text": "It's in the bedroom.",
+      "hash": "9bf00514dde5"
+    },
+    "it-s-in-the-bathroom": {
+      "text": "It's in the bathroom.",
+      "hash": "22dbe1dfd06d"
+    },
+    "it-s-on-the-chair": {
+      "text": "It's on the chair.",
+      "hash": "8122b80ca84b"
+    },
+    "it-s-on-the-table": {
+      "text": "It's on the table.",
+      "hash": "a15cc1f6db17"
+    },
+    "it-s-under-the-chair": {
+      "text": "It's under the chair.",
+      "hash": "b5ed3e9938e7"
+    },
+    "where-s-the-kitchen": {
+      "text": "Where's the kitchen?",
+      "hash": "4606ab014176"
+    },
+    "where-s-the-bedroom": {
+      "text": "Where's the bedroom?",
+      "hash": "21e37b252de3"
+    },
+    "where-s-the-bathroom": {
+      "text": "Where's the bathroom?",
+      "hash": "48f32fea19b7"
+    },
+    "where-s-the-chair": {
+      "text": "Where's the chair?",
+      "hash": "35f5b74a70f3"
+    },
+    "where-s-the-table": {
+      "text": "Where's the table?",
+      "hash": "e0a623f6a781"
+    },
+    "where-s-the-lamp": {
+      "text": "Where's the lamp?",
+      "hash": "daf2d95c782a"
+    },
+    "there-s-a-school": {
+      "text": "There's a school.",
+      "hash": "209ece686b9c"
+    },
+    "there-s-a-park": {
+      "text": "There's a park.",
+      "hash": "5469b59b3acd"
+    },
+    "there-are-shops": {
+      "text": "There are shops.",
+      "hash": "fd134ed24f2b"
+    },
+    "there-s-a-hospital": {
+      "text": "There's a hospital.",
+      "hash": "546c092abefe"
+    },
+    "there-s-a-bank": {
+      "text": "There's a bank.",
+      "hash": "3f59743160c6"
+    },
+    "there-s-a-store": {
+      "text": "There's a store.",
+      "hash": "21b5461961bc"
+    },
+    "is-there-a-school": {
+      "text": "Is there a school?",
+      "hash": "2ffbdcfc694b"
+    },
+    "is-there-a-park": {
+      "text": "Is there a park?",
+      "hash": "758adcd6f1a7"
+    },
+    "is-there-a-hospital": {
+      "text": "Is there a hospital?",
+      "hash": "7bf80cbca919"
+    },
+    "is-there-a-bank": {
+      "text": "Is there a bank?",
+      "hash": "36ed37726b03"
+    },
+    "is-there-a-store": {
+      "text": "Is there a store?",
+      "hash": "b80f56452176"
+    },
+    "is-there-a-library": {
+      "text": "Is there a library?",
+      "hash": "50270bb450f6"
+    },
+    "a-duck-can-swim": {
+      "text": "A duck can swim.",
+      "hash": "167ab4696098"
+    },
+    "a-horse-can-run": {
+      "text": "A horse can run.",
+      "hash": "31663f64444d"
+    },
+    "a-pig-can-t-fly": {
+      "text": "A pig can't fly.",
+      "hash": "3023435f0b1b"
+    },
+    "a-sheep-can-jump": {
+      "text": "A sheep can jump.",
+      "hash": "9c2800c55cec"
+    },
+    "a-duck-can-t-climb": {
+      "text": "A duck can't climb.",
+      "hash": "2df6895294fb"
+    },
+    "a-goat-can-climb": {
+      "text": "A goat can climb.",
+      "hash": "4bb075f46443"
+    },
+    "can-a-duck-swim": {
+      "text": "Can a duck swim?",
+      "hash": "a8e29e30b0d7"
+    },
+    "can-a-horse-run": {
+      "text": "Can a horse run?",
+      "hash": "84162ca4a48a"
+    },
+    "can-a-pig-fly": {
+      "text": "Can a pig fly?",
+      "hash": "08ea96f03776"
+    },
+    "can-a-sheep-jump": {
+      "text": "Can a sheep jump?",
+      "hash": "9628e7ee882a"
+    },
+    "can-a-duck-climb": {
+      "text": "Can a duck climb?",
+      "hash": "6983d69deb1b"
+    },
+    "can-a-goat-climb": {
+      "text": "Can a goat climb?",
+      "hash": "6beddd3d4e9c"
+    },
+    "my-shirt-is-red": {
+      "text": "My shirt is red.",
+      "hash": "3ef179efe3b4"
+    },
+    "my-dress-is-blue": {
+      "text": "My dress is blue.",
+      "hash": "fe6796dd0a01"
+    },
+    "my-shoes-are-pink": {
+      "text": "My shoes are pink.",
+      "hash": "63abce49089f"
+    },
+    "my-pants-are-black": {
+      "text": "My pants are black.",
+      "hash": "7145cd7e7547"
+    },
+    "my-hat-is-yellow": {
+      "text": "My hat is yellow.",
+      "hash": "b4676c1e4663"
+    },
+    "my-coat-is-green": {
+      "text": "My coat is green.",
+      "hash": "683509d03b95"
+    },
+    "are-these-your-shoes": {
+      "text": "Are these your shoes?",
+      "hash": "698f72f36616"
+    },
+    "are-these-your-pants": {
+      "text": "Are these your pants?",
+      "hash": "8aadb6987000"
+    },
+    "are-these-your-socks": {
+      "text": "Are these your socks?",
+      "hash": "a4541d08332b"
+    },
+    "are-these-your-gloves": {
+      "text": "Are these your gloves?",
+      "hash": "78485d81022c"
+    },
+    "are-these-your-boots": {
+      "text": "Are these your boots?",
+      "hash": "36a8b846590c"
+    },
+    "are-these-your-sunglasses": {
+      "text": "Are these your sunglasses?",
+      "hash": "0c5fc56c1082"
+    },
+    "i-like-apples": {
+      "text": "I like apples.",
+      "hash": "e3bd49134530"
+    },
+    "i-like-milk": {
+      "text": "I like milk.",
+      "hash": "b27413e05cc2"
+    },
+    "i-don-t-like-fish": {
+      "text": "I don't like fish.",
+      "hash": "cf499cb1eced"
+    },
+    "i-don-t-like-eggs": {
+      "text": "I don't like eggs.",
+      "hash": "1f08ac740983"
+    },
+    "i-like-bread": {
+      "text": "I like bread.",
+      "hash": "73326c5b5756"
+    },
+    "i-like-juice": {
+      "text": "I like juice.",
+      "hash": "ec2f4f4c9702"
+    },
+    "do-you-like-apples": {
+      "text": "Do you like apples?",
+      "hash": "06bc4cd89676"
+    },
+    "do-you-like-milk": {
+      "text": "Do you like milk?",
+      "hash": "355d67f77619"
+    },
+    "do-you-like-fish": {
+      "text": "Do you like fish?",
+      "hash": "180fe0909e0e"
+    },
+    "do-you-like-eggs": {
+      "text": "Do you like eggs?",
+      "hash": "7e9292590e31"
+    },
+    "do-you-like-bread": {
+      "text": "Do you like bread?",
+      "hash": "3b7bbeb9f75b"
+    },
+    "do-you-like-juice": {
+      "text": "Do you like juice?",
+      "hash": "95fd38463488"
+    },
+    "there-isn-t-a-shark": {
+      "text": "There isn't a shark.",
+      "hash": "a0c6ed7b0d69"
+    },
+    "there-aren-t-any-crabs": {
+      "text": "There aren't any crabs.",
+      "hash": "33d1f6dda45a"
+    },
+    "there-isn-t-a-boat": {
+      "text": "There isn't a boat.",
+      "hash": "58acb10ff4ad"
+    },
+    "there-aren-t-any-shells": {
+      "text": "There aren't any shells.",
+      "hash": "15982808589a"
+    },
+    "there-isn-t-a-whale": {
+      "text": "There isn't a whale.",
+      "hash": "9f3a70599a60"
+    },
+    "there-aren-t-any-fish": {
+      "text": "There aren't any fish.",
+      "hash": "7cba19db52d3"
+    },
+    "are-there-any-turtles": {
+      "text": "Are there any turtles?",
+      "hash": "a71ee260e54d"
+    },
+    "are-there-any-sandcastles": {
+      "text": "Are there any sandcastles?",
+      "hash": "694c6a7c6db0"
+    },
+    "are-there-any-buckets": {
+      "text": "Are there any buckets?",
+      "hash": "755527966511"
+    },
+    "are-there-any-coconuts": {
+      "text": "Are there any coconuts?",
+      "hash": "d82069ced028"
+    },
+    "are-there-any-starfish": {
+      "text": "Are there any starfish?",
+      "hash": "0d2cfda97db9"
+    },
+    "are-there-any-sharks": {
+      "text": "Are there any sharks?",
+      "hash": "414bbc6b432a"
+    },
+    "let-s-play-soccer": {
+      "text": "Let's play soccer.",
+      "hash": "bb7db88661a5"
+    },
+    "let-s-ride-a-bike": {
+      "text": "Let's ride a bike.",
+      "hash": "4c92a324fb2b"
+    },
+    "let-s-fly-a-kite": {
+      "text": "Let's fly a kite.",
+      "hash": "fd898bd9cd28"
+    },
+    "let-s-read-a-book": {
+      "text": "Let's read a book.",
+      "hash": "9113348fb073"
+    },
+    "we-re-at-the-beach": {
+      "text": "We're at the beach.",
+      "hash": "5f38ae9081db"
+    },
+    "we-re-in-the-park": {
+      "text": "We're in the park.",
+      "hash": "29237cf3d8ff"
+    },
+    "can-you-swim": {
+      "text": "Can you swim?",
+      "hash": "acb415357bf1"
+    },
+    "can-you-sing": {
+      "text": "Can you sing?",
+      "hash": "da232d206f1d"
+    },
+    "can-you-dance": {
+      "text": "Can you dance?",
+      "hash": "bff498a63844"
+    },
+    "can-you-run": {
+      "text": "Can you run?",
+      "hash": "e8aec1fa907b"
+    },
+    "can-you-jump": {
+      "text": "Can you jump?",
+      "hash": "c496ec509bdc"
+    },
+    "can-you-fly": {
+      "text": "Can you fly?",
+      "hash": "9738c3c959fc"
+    },
+    "it-s-red": {
+      "text": "It's red.",
+      "hash": "86856c86c626"
+    },
+    "it-s-blue": {
+      "text": "It's blue.",
+      "hash": "f0ab168dc50c"
+    },
+    "it-s-green": {
+      "text": "It's green.",
+      "hash": "672b7e20939f"
+    },
+    "it-s-yellow": {
+      "text": "It's yellow.",
+      "hash": "8b50b2f9eb56"
+    },
+    "it-s-purple": {
+      "text": "It's purple.",
+      "hash": "d2f657284d59"
+    },
+    "it-s-black": {
+      "text": "It's black.",
+      "hash": "83f9dc64b796"
+    },
+    "there-s-a-pencil": {
+      "text": "There's a pencil.",
+      "hash": "87b5c01b52b3"
+    },
+    "there-are-two-pencils": {
+      "text": "There are two pencils.",
+      "hash": "a7c1bc00be8f"
+    },
+    "there-are-three-pencils": {
+      "text": "There are three pencils.",
+      "hash": "6cc5d58aa599"
+    },
+    "there-are-four-pencils": {
+      "text": "There are four pencils.",
+      "hash": "d59a91bdc357"
+    },
+    "there-s-a-book": {
+      "text": "There's a book.",
+      "hash": "5bdd464254dc"
+    },
+    "there-are-two-books": {
+      "text": "There are two books.",
+      "hash": "0ac06bd6110d"
+    },
+    "there-are-three-books": {
+      "text": "There are three books.",
+      "hash": "94b5e990571c"
+    },
+    "there-are-four-books": {
+      "text": "There are four books.",
+      "hash": "64af5d02d924"
+    },
+    "there-s-a-bag": {
+      "text": "There's a bag.",
+      "hash": "89f13328bda5"
+    },
+    "there-are-two-bags": {
+      "text": "There are two bags.",
+      "hash": "6e5c00a28112"
+    },
+    "there-are-three-bags": {
+      "text": "There are three bags.",
+      "hash": "d47669ef5cff"
+    },
+    "there-are-four-bags": {
+      "text": "There are four bags.",
+      "hash": "6c3ffd5f97dd"
+    },
+    "there-s-a-ruler": {
+      "text": "There's a ruler.",
+      "hash": "cb58d5998e2c"
+    },
+    "there-are-two-rulers": {
+      "text": "There are two rulers.",
+      "hash": "bab89fecb795"
+    },
+    "there-are-three-rulers": {
+      "text": "There are three rulers.",
+      "hash": "a205b4673b12"
+    },
+    "there-are-four-rulers": {
+      "text": "There are four rulers.",
+      "hash": "ef6220532ee4"
+    },
+    "it-s-a-ball": {
+      "text": "It's a ball.",
+      "hash": "b1a61e96df37"
+    },
+    "there-s-a-ball": {
+      "text": "There's a ball.",
+      "hash": "f4791a1c77b4"
+    },
+    "there-are-two-balls": {
+      "text": "There are two balls.",
+      "hash": "df5a474460df"
+    },
+    "there-are-three-balls": {
+      "text": "There are three balls.",
+      "hash": "6b0293693aa7"
+    },
+    "there-are-four-balls": {
+      "text": "There are four balls.",
+      "hash": "4952c6558e26"
+    },
+    "it-s-a-kite": {
+      "text": "It's a kite.",
+      "hash": "bad905f95d25"
+    },
+    "there-s-a-kite": {
+      "text": "There's a kite.",
+      "hash": "79b11580f416"
+    },
+    "there-are-two-kites": {
+      "text": "There are two kites.",
+      "hash": "4c15a9d4e36f"
+    },
+    "there-are-three-kites": {
+      "text": "There are three kites.",
+      "hash": "08eeb029887e"
+    },
+    "there-are-four-kites": {
+      "text": "There are four kites.",
+      "hash": "17f7aed39d25"
+    },
+    "it-s-a-robot": {
+      "text": "It's a robot.",
+      "hash": "e9206fb730d6"
+    },
+    "there-s-a-robot": {
+      "text": "There's a robot.",
+      "hash": "d6b1b8cb5af8"
+    },
+    "there-are-two-robots": {
+      "text": "There are two robots.",
+      "hash": "f7e1cdb4e85d"
+    },
+    "there-are-three-robots": {
+      "text": "There are three robots.",
+      "hash": "69ba59c8b8b8"
+    },
+    "there-are-four-robots": {
+      "text": "There are four robots.",
+      "hash": "c438b15e7747"
+    },
+    "it-s-a-car": {
+      "text": "It's a car.",
+      "hash": "523b59a794c8"
+    },
+    "there-s-a-car": {
+      "text": "There's a car.",
+      "hash": "3abc87534777"
+    },
+    "there-are-two-cars": {
+      "text": "There are two cars.",
+      "hash": "1988f7546ff8"
+    },
+    "there-are-three-cars": {
+      "text": "There are three cars.",
+      "hash": "c34389fa6875"
+    },
+    "there-are-four-cars": {
+      "text": "There are four cars.",
+      "hash": "ea5693090b73"
+    },
+    "it-s-a-train": {
+      "text": "It's a train.",
+      "hash": "6938ba9795a4"
+    },
+    "there-s-a-train": {
+      "text": "There's a train.",
+      "hash": "2d74d8d5ebdf"
+    },
+    "there-are-two-trains": {
+      "text": "There are two trains.",
+      "hash": "0fa582e9bd15"
+    },
+    "there-are-three-trains": {
+      "text": "There are three trains.",
+      "hash": "c7357cfe1722"
+    },
+    "there-are-four-trains": {
+      "text": "There are four trains.",
+      "hash": "832e61f0a22e"
+    },
+    "it-s-a-balloon": {
+      "text": "It's a balloon.",
+      "hash": "6771565f854b"
+    },
+    "there-s-a-balloon": {
+      "text": "There's a balloon.",
+      "hash": "d6539348d74b"
+    },
+    "there-are-two-balloons": {
+      "text": "There are two balloons.",
+      "hash": "8346ee181c41"
+    },
+    "there-are-three-balloons": {
+      "text": "There are three balloons.",
+      "hash": "c8023a03aa06"
+    },
+    "there-are-four-balloons": {
+      "text": "There are four balloons.",
+      "hash": "0b3f79abeeed"
+    },
+    "it-s-a-drum": {
+      "text": "It's a drum.",
+      "hash": "5e926ae3a0e3"
+    },
+    "there-s-a-drum": {
+      "text": "There's a drum.",
+      "hash": "c45a03377446"
+    },
+    "there-are-two-drums": {
+      "text": "There are two drums.",
+      "hash": "bc4cd661a351"
+    },
+    "there-are-three-drums": {
+      "text": "There are three drums.",
+      "hash": "131aa32941e8"
+    },
+    "there-are-four-drums": {
+      "text": "There are four drums.",
+      "hash": "c16888f2622a"
+    },
+    "it-s-a-bike": {
+      "text": "It's a bike.",
+      "hash": "9968043b63a9"
+    },
+    "there-s-a-bike": {
+      "text": "There's a bike.",
+      "hash": "a38dbfd2350e"
+    },
+    "there-are-two-bikes": {
+      "text": "There are two bikes.",
+      "hash": "0fe9a3af66a9"
+    },
+    "there-are-three-bikes": {
+      "text": "There are three bikes.",
+      "hash": "c019514fde35"
+    },
+    "there-are-four-bikes": {
+      "text": "There are four bikes.",
+      "hash": "2d2f8967fa3c"
+    },
+    "it-s-a-doll": {
+      "text": "It's a doll.",
+      "hash": "14b4a39aed35"
+    },
+    "there-s-a-doll": {
+      "text": "There's a doll.",
+      "hash": "51428ea41d74"
+    },
+    "there-are-two-dolls": {
+      "text": "There are two dolls.",
+      "hash": "6a65729840fa"
+    },
+    "there-are-three-dolls": {
+      "text": "There are three dolls.",
+      "hash": "f36bf602acfe"
+    },
+    "there-are-four-dolls": {
+      "text": "There are four dolls.",
+      "hash": "a67006ecc9d1"
+    },
+    "it-s-a-plane": {
+      "text": "It's a plane.",
+      "hash": "0e24027b446b"
+    },
+    "there-s-a-plane": {
+      "text": "There's a plane.",
+      "hash": "fc3d58293fb3"
+    },
+    "there-are-two-planes": {
+      "text": "There are two planes.",
+      "hash": "ae082da1b360"
+    },
+    "there-are-three-planes": {
+      "text": "There are three planes.",
+      "hash": "6d48de7314af"
+    },
+    "there-are-four-planes": {
+      "text": "There are four planes.",
+      "hash": "1b9c26765a16"
+    },
+    "it-s-a-guitar": {
+      "text": "It's a guitar.",
+      "hash": "03f2e81ed758"
+    },
+    "there-s-a-guitar": {
+      "text": "There's a guitar.",
+      "hash": "e7dc6323a899"
+    },
+    "there-are-two-guitars": {
+      "text": "There are two guitars.",
+      "hash": "53b908716d1a"
+    },
+    "there-are-three-guitars": {
+      "text": "There are three guitars.",
+      "hash": "a6d369a3d6cd"
+    },
+    "there-are-four-guitars": {
+      "text": "There are four guitars.",
+      "hash": "49d3c70a0360"
+    },
+    "it-s-a-puzzle": {
+      "text": "It's a puzzle.",
+      "hash": "6f8c4bf51875"
+    },
+    "there-s-a-puzzle": {
+      "text": "There's a puzzle.",
+      "hash": "841b4668d3c6"
+    },
+    "there-are-two-puzzles": {
+      "text": "There are two puzzles.",
+      "hash": "60e89800a8e8"
+    },
+    "there-are-three-puzzles": {
+      "text": "There are three puzzles.",
+      "hash": "941860f77bda"
+    },
+    "there-are-four-puzzles": {
+      "text": "There are four puzzles.",
+      "hash": "be37e0fbd94e"
+    },
+    "it-s-a-chair": {
+      "text": "It's a chair.",
+      "hash": "aabadf919acb"
+    },
+    "there-s-a-chair": {
+      "text": "There's a chair.",
+      "hash": "261237a28014"
+    },
+    "there-are-two-chairs": {
+      "text": "There are two chairs.",
+      "hash": "2068cdc75044"
+    },
+    "there-are-three-chairs": {
+      "text": "There are three chairs.",
+      "hash": "f0b969675f5a"
+    },
+    "there-are-four-chairs": {
+      "text": "There are four chairs.",
+      "hash": "9475af66b96d"
+    },
+    "it-s-a-clock": {
+      "text": "It's a clock.",
+      "hash": "d206b2209c11"
+    },
+    "there-s-a-clock": {
+      "text": "There's a clock.",
+      "hash": "889b6230054f"
+    },
+    "there-are-two-clocks": {
+      "text": "There are two clocks.",
+      "hash": "d6c91a564d80"
+    },
+    "there-are-three-clocks": {
+      "text": "There are three clocks.",
+      "hash": "bb93125c9765"
+    },
+    "there-are-four-clocks": {
+      "text": "There are four clocks.",
+      "hash": "7a1822f69f53"
+    },
+    "it-s-a-door": {
+      "text": "It's a door.",
+      "hash": "a9681e5adf54"
+    },
+    "there-s-a-door": {
+      "text": "There's a door.",
+      "hash": "009b8f3758e4"
+    },
+    "there-are-two-doors": {
+      "text": "There are two doors.",
+      "hash": "dd56dca64c8b"
+    },
+    "there-are-three-doors": {
+      "text": "There are three doors.",
+      "hash": "94ee5e4177ba"
+    },
+    "there-are-four-doors": {
+      "text": "There are four doors.",
+      "hash": "a77a943358c5"
+    },
+    "it-s-a-window": {
+      "text": "It's a window.",
+      "hash": "930e1be3b618"
+    },
+    "there-s-a-window": {
+      "text": "There's a window.",
+      "hash": "418cc61755ae"
+    },
+    "there-are-two-windows": {
+      "text": "There are two windows.",
+      "hash": "f407f9255635"
+    },
+    "there-are-three-windows": {
+      "text": "There are three windows.",
+      "hash": "813f658f0541"
+    },
+    "there-are-four-windows": {
+      "text": "There are four windows.",
+      "hash": "743f2570a771"
+    },
+    "it-s-a-cow": {
+      "text": "It's a cow.",
+      "hash": "9997f8e57ea3"
+    },
+    "there-s-a-cow": {
+      "text": "There's a cow.",
+      "hash": "030d45d01b25"
+    },
+    "there-are-two-cows": {
+      "text": "There are two cows.",
+      "hash": "bcc977b531d6"
+    },
+    "there-are-three-cows": {
+      "text": "There are three cows.",
+      "hash": "e0bb70a206bb"
+    },
+    "there-are-four-cows": {
+      "text": "There are four cows.",
+      "hash": "c48580bdd854"
+    },
+    "it-s-a-pig": {
+      "text": "It's a pig.",
+      "hash": "72982ef889d2"
+    },
+    "there-s-a-pig": {
+      "text": "There's a pig.",
+      "hash": "27c5ec66dc96"
+    },
+    "there-are-two-pigs": {
+      "text": "There are two pigs.",
+      "hash": "91c9580e8b9a"
+    },
+    "there-are-three-pigs": {
+      "text": "There are three pigs.",
+      "hash": "62c04f2ecdd1"
+    },
+    "there-are-four-pigs": {
+      "text": "There are four pigs.",
+      "hash": "4ceda40507de"
+    },
+    "it-s-a-duck": {
+      "text": "It's a duck.",
+      "hash": "d609c6cc5144"
+    },
+    "there-s-a-duck": {
+      "text": "There's a duck.",
+      "hash": "a4e059fc327c"
+    },
+    "there-are-two-ducks": {
+      "text": "There are two ducks.",
+      "hash": "7a9cd8a94518"
+    },
+    "there-are-three-ducks": {
+      "text": "There are three ducks.",
+      "hash": "4594e81bb3df"
+    },
+    "there-are-four-ducks": {
+      "text": "There are four ducks.",
+      "hash": "13b3377c9c35"
+    },
+    "it-s-a-horse": {
+      "text": "It's a horse.",
+      "hash": "104e6b9f56f7"
+    },
+    "there-s-a-horse": {
+      "text": "There's a horse.",
+      "hash": "7300f1cc851b"
+    },
+    "there-are-two-horses": {
+      "text": "There are two horses.",
+      "hash": "84f5e52809b7"
+    },
+    "there-are-three-horses": {
+      "text": "There are three horses.",
+      "hash": "901bb8210e5b"
+    },
+    "there-are-four-horses": {
+      "text": "There are four horses.",
+      "hash": "70a40153b5e6"
+    },
+    "it-s-a-goat": {
+      "text": "It's a goat.",
+      "hash": "2f5701dbe162"
+    },
+    "there-s-a-goat": {
+      "text": "There's a goat.",
+      "hash": "7a6e8bbdc94b"
+    },
+    "there-are-two-goats": {
+      "text": "There are two goats.",
+      "hash": "2dfeb9b77e88"
+    },
+    "there-are-three-goats": {
+      "text": "There are three goats.",
+      "hash": "deaa7b33592a"
+    },
+    "there-are-four-goats": {
+      "text": "There are four goats.",
+      "hash": "db1d84c3ba92"
+    },
+    "it-s-a-dog": {
+      "text": "It's a dog.",
+      "hash": "540105f370d4"
+    },
+    "there-s-a-dog": {
+      "text": "There's a dog.",
+      "hash": "dbef610cc807"
+    },
+    "there-are-two-dogs": {
+      "text": "There are two dogs.",
+      "hash": "aad87418377c"
+    },
+    "there-are-three-dogs": {
+      "text": "There are three dogs.",
+      "hash": "77867e1febda"
+    },
+    "there-are-four-dogs": {
+      "text": "There are four dogs.",
+      "hash": "fee8264346d0"
+    },
+    "it-s-a-cat": {
+      "text": "It's a cat.",
+      "hash": "967ae91ae30f"
+    },
+    "there-s-a-cat": {
+      "text": "There's a cat.",
+      "hash": "2081f992e618"
+    },
+    "there-are-two-cats": {
+      "text": "There are two cats.",
+      "hash": "851c2cc41410"
+    },
+    "there-are-three-cats": {
+      "text": "There are three cats.",
+      "hash": "8865b04f4d98"
+    },
+    "there-are-four-cats": {
+      "text": "There are four cats.",
+      "hash": "fdf894b759f3"
+    },
+    "it-s-a-frog": {
+      "text": "It's a frog.",
+      "hash": "19551fc96adf"
+    },
+    "there-s-a-frog": {
+      "text": "There's a frog.",
+      "hash": "7ee061ef71d7"
+    },
+    "there-are-two-frogs": {
+      "text": "There are two frogs.",
+      "hash": "943b82585f6f"
+    },
+    "there-are-three-frogs": {
+      "text": "There are three frogs.",
+      "hash": "e36ae84a7e11"
+    },
+    "there-are-four-frogs": {
+      "text": "There are four frogs.",
+      "hash": "2629688281b4"
+    },
+    "it-s-a-rabbit": {
+      "text": "It's a rabbit.",
+      "hash": "df8303e5d2a0"
+    },
+    "there-s-a-rabbit": {
+      "text": "There's a rabbit.",
+      "hash": "1892dbaad199"
+    },
+    "there-are-two-rabbits": {
+      "text": "There are two rabbits.",
+      "hash": "39e205a03908"
+    },
+    "there-are-three-rabbits": {
+      "text": "There are three rabbits.",
+      "hash": "7d11ffe6a584"
+    },
+    "there-are-four-rabbits": {
+      "text": "There are four rabbits.",
+      "hash": "b1b2ee8817f2"
+    },
+    "it-s-a-bird": {
+      "text": "It's a bird.",
+      "hash": "87fac0ba4889"
+    },
+    "there-s-a-bird": {
+      "text": "There's a bird.",
+      "hash": "9fcc0be4c0f9"
+    },
+    "there-are-two-birds": {
+      "text": "There are two birds.",
+      "hash": "14fabed649a3"
+    },
+    "there-are-three-birds": {
+      "text": "There are three birds.",
+      "hash": "d8d995bfcf90"
+    },
+    "there-are-four-birds": {
+      "text": "There are four birds.",
+      "hash": "d73c5b6cd001"
+    },
+    "it-s-a-hat": {
+      "text": "It's a hat.",
+      "hash": "5070f020bf95"
+    },
+    "there-s-a-hat": {
+      "text": "There's a hat.",
+      "hash": "3d9352d14a85"
+    },
+    "there-are-two-hats": {
+      "text": "There are two hats.",
+      "hash": "ca4e9f0034dc"
+    },
+    "there-are-three-hats": {
+      "text": "There are three hats.",
+      "hash": "8deb7328fe75"
+    },
+    "there-are-four-hats": {
+      "text": "There are four hats.",
+      "hash": "367f717620f9"
+    },
+    "it-s-a-coat": {
+      "text": "It's a coat.",
+      "hash": "464977f57f68"
+    },
+    "there-s-a-coat": {
+      "text": "There's a coat.",
+      "hash": "45cfa817990f"
+    },
+    "there-are-two-coats": {
+      "text": "There are two coats.",
+      "hash": "0a8ced55f6a6"
+    },
+    "there-are-three-coats": {
+      "text": "There are three coats.",
+      "hash": "83c87a28c175"
+    },
+    "there-are-four-coats": {
+      "text": "There are four coats.",
+      "hash": "18b07e8a4e1b"
+    },
+    "it-s-a-cap": {
+      "text": "It's a cap.",
+      "hash": "c72f9c062762"
+    },
+    "there-s-a-cap": {
+      "text": "There's a cap.",
+      "hash": "00da94c19c70"
+    },
+    "there-are-two-caps": {
+      "text": "There are two caps.",
+      "hash": "c897ad89bbb3"
+    },
+    "there-are-three-caps": {
+      "text": "There are three caps.",
+      "hash": "bfee9cbcdb69"
+    },
+    "there-are-four-caps": {
+      "text": "There are four caps.",
+      "hash": "915e20452389"
+    },
+    "it-s-a-shirt": {
+      "text": "It's a shirt.",
+      "hash": "bff7f13321e2"
+    },
+    "there-s-a-shirt": {
+      "text": "There's a shirt.",
+      "hash": "5380bd45a773"
+    },
+    "there-are-two-shirts": {
+      "text": "There are two shirts.",
+      "hash": "f5a503a08bdb"
+    },
+    "there-are-three-shirts": {
+      "text": "There are three shirts.",
+      "hash": "b524b2972e83"
+    },
+    "there-are-four-shirts": {
+      "text": "There are four shirts.",
+      "hash": "dbef9e8425b4"
+    },
+    "it-s-a-banana": {
+      "text": "It's a banana.",
+      "hash": "53f7ee4b3c99"
+    },
+    "there-s-a-banana": {
+      "text": "There's a banana.",
+      "hash": "ed7e587e484c"
+    },
+    "there-are-two-bananas": {
+      "text": "There are two bananas.",
+      "hash": "a9cce644c960"
+    },
+    "there-are-three-bananas": {
+      "text": "There are three bananas.",
+      "hash": "b4c308419a80"
+    },
+    "there-are-four-bananas": {
+      "text": "There are four bananas.",
+      "hash": "e234d7cb4313"
+    },
+    "it-s-a-cake": {
+      "text": "It's a cake.",
+      "hash": "62ba77c4900c"
+    },
+    "there-s-a-cake": {
+      "text": "There's a cake.",
+      "hash": "ed8d5ed006c6"
+    },
+    "there-are-two-cakes": {
+      "text": "There are two cakes.",
+      "hash": "5a692befa120"
+    },
+    "there-are-three-cakes": {
+      "text": "There are three cakes.",
+      "hash": "2b94d1c7c9f6"
+    },
+    "there-are-four-cakes": {
+      "text": "There are four cakes.",
+      "hash": "fb21b50a88fa"
+    },
+    "it-s-a-lemon": {
+      "text": "It's a lemon.",
+      "hash": "63be1bfb908b"
+    },
+    "there-s-a-lemon": {
+      "text": "There's a lemon.",
+      "hash": "94d20e33aeca"
+    },
+    "there-are-two-lemons": {
+      "text": "There are two lemons.",
+      "hash": "bef9eb1ef7f3"
+    },
+    "there-are-three-lemons": {
+      "text": "There are three lemons.",
+      "hash": "0887331fd7c4"
+    },
+    "there-are-four-lemons": {
+      "text": "There are four lemons.",
+      "hash": "6b397e77d8ab"
+    },
+    "it-s-a-pizza": {
+      "text": "It's a pizza.",
+      "hash": "a49701a31c46"
+    },
+    "there-s-a-pizza": {
+      "text": "There's a pizza.",
+      "hash": "cff0ce7ad535"
+    },
+    "there-are-two-pizzas": {
+      "text": "There are two pizzas.",
+      "hash": "a7262d36584b"
+    },
+    "there-are-three-pizzas": {
+      "text": "There are three pizzas.",
+      "hash": "75d4dd407738"
+    },
+    "there-are-four-pizzas": {
+      "text": "There are four pizzas.",
+      "hash": "3292accf06fa"
+    },
+    "it-s-a-crab": {
+      "text": "It's a crab.",
+      "hash": "549113f86558"
+    },
+    "there-s-a-crab": {
+      "text": "There's a crab.",
+      "hash": "01efe6a8263d"
+    },
+    "there-are-two-crabs": {
+      "text": "There are two crabs.",
+      "hash": "d8d3c9d12402"
+    },
+    "there-are-three-crabs": {
+      "text": "There are three crabs.",
+      "hash": "a959beb149bb"
+    },
+    "there-are-four-crabs": {
+      "text": "There are four crabs.",
+      "hash": "d2ca59345233"
+    },
+    "it-s-a-shell": {
+      "text": "It's a shell.",
+      "hash": "a42dc638f144"
+    },
+    "there-s-a-shell": {
+      "text": "There's a shell.",
+      "hash": "3a24a8c1d8df"
+    },
+    "there-are-two-shells": {
+      "text": "There are two shells.",
+      "hash": "0d27f78eb94d"
+    },
+    "there-are-three-shells": {
+      "text": "There are three shells.",
+      "hash": "dbac296e28db"
+    },
+    "there-are-four-shells": {
+      "text": "There are four shells.",
+      "hash": "5c53ae176208"
+    },
+    "it-s-a-boat": {
+      "text": "It's a boat.",
+      "hash": "f33a29338515"
+    },
+    "there-s-a-boat": {
+      "text": "There's a boat.",
+      "hash": "6207fd374bb7"
+    },
+    "there-are-two-boats": {
+      "text": "There are two boats.",
+      "hash": "d781d69279b5"
+    },
+    "there-are-three-boats": {
+      "text": "There are three boats.",
+      "hash": "799f20dfa01d"
+    },
+    "there-are-four-boats": {
+      "text": "There are four boats.",
+      "hash": "7f93a03d3c73"
+    },
+    "it-s-a-shark": {
+      "text": "It's a shark.",
+      "hash": "c6e0277849a7"
+    },
+    "there-s-a-shark": {
+      "text": "There's a shark.",
+      "hash": "56007c55bfcf"
+    },
+    "there-are-two-sharks": {
+      "text": "There are two sharks.",
+      "hash": "b25e66537b71"
+    },
+    "there-are-three-sharks": {
+      "text": "There are three sharks.",
+      "hash": "5b6d040d75f3"
+    },
+    "there-are-four-sharks": {
+      "text": "There are four sharks.",
+      "hash": "050cd1fe085a"
+    },
+    "it-s-a-whale": {
+      "text": "It's a whale.",
+      "hash": "35cd4d7f6f4c"
+    },
+    "there-s-a-whale": {
+      "text": "There's a whale.",
+      "hash": "dda70a1e70be"
+    },
+    "there-are-two-whales": {
+      "text": "There are two whales.",
+      "hash": "a20df77ff1ba"
+    },
+    "there-are-three-whales": {
+      "text": "There are three whales.",
+      "hash": "f1f40dbdf978"
+    },
+    "there-are-four-whales": {
+      "text": "There are four whales.",
+      "hash": "6f3b45df53ef"
+    },
+    "it-s-a-turtle": {
+      "text": "It's a turtle.",
+      "hash": "0059b923608c"
+    },
+    "there-s-a-turtle": {
+      "text": "There's a turtle.",
+      "hash": "c1d41641a5ea"
+    },
+    "there-are-two-turtles": {
+      "text": "There are two turtles.",
+      "hash": "be61a37404f1"
+    },
+    "there-are-three-turtles": {
+      "text": "There are three turtles.",
+      "hash": "970d64c071dc"
+    },
+    "there-are-four-turtles": {
+      "text": "There are four turtles.",
+      "hash": "b44a15d0623d"
+    },
+    "i-have-a-pen": {
+      "text": "I have a pen.",
+      "hash": "94d2fad76832"
+    },
+    "i-use-my-ruler": {
+      "text": "I use my ruler.",
+      "hash": "46ec983e1514"
+    },
+    "i-read-my-book": {
+      "text": "I read my book.",
+      "hash": "9f6fbb364240"
+    },
+    "i-open-my-lunchbox": {
+      "text": "I open my lunchbox.",
+      "hash": "13c234ee74f8"
+    },
+    "i-carry-my-bag": {
+      "text": "I carry my bag.",
+      "hash": "d7bf38171143"
+    },
+    "i-need-my-scissors": {
+      "text": "I need my scissors.",
+      "hash": "4bad7896877f"
+    },
+    "i-play-the-drum": {
+      "text": "I play the drum.",
+      "hash": "874128cc917d"
+    },
+    "i-kick-the-ball": {
+      "text": "I kick the ball.",
+      "hash": "bd429d0a098b"
+    },
+    "i-hug-my-teddy-bear": {
+      "text": "I hug my teddy bear.",
+      "hash": "92395a237048"
+    },
+    "i-have-a-robot": {
+      "text": "I have a robot.",
+      "hash": "96834d05a07d"
+    },
+    "i-ride-my-bike": {
+      "text": "I ride my bike.",
+      "hash": "430805a5da27"
+    },
+    "we-ride-our-bikes": {
+      "text": "We ride our bikes.",
+      "hash": "bef2d688f0dc"
+    },
+    "i-play-the-guitar": {
+      "text": "I play the guitar.",
+      "hash": "a5d6c4b9d91e"
+    },
+    "we-see-a-dinosaur": {
+      "text": "We see a dinosaur.",
+      "hash": "5cf6c7d4ec94"
+    },
+    "i-love-my-grandma": {
+      "text": "I love my grandma.",
+      "hash": "5e97e11f8044"
+    },
+    "i-hug-the-baby": {
+      "text": "I hug the baby.",
+      "hash": "96a7ab123a46"
+    },
+    "i-help-my-dad": {
+      "text": "I help my dad.",
+      "hash": "842d8976f1f5"
+    },
+    "i-wash-my-hands": {
+      "text": "I wash my hands.",
+      "hash": "57d0c0cb790c"
+    },
+    "i-wash-my-face": {
+      "text": "I wash my face.",
+      "hash": "736a21158e2c"
+    },
+    "i-open-the-door": {
+      "text": "I open the door.",
+      "hash": "35a9064089e8"
+    },
+    "i-close-the-window": {
+      "text": "I close the window.",
+      "hash": "b2a4b874f22b"
+    },
+    "i-make-my-bed": {
+      "text": "I make my bed.",
+      "hash": "578bdbc7c468"
+    },
+    "i-like-my-school": {
+      "text": "I like my school.",
+      "hash": "1e0f3d7f7234"
+    },
+    "we-love-the-playground": {
+      "text": "We love the playground.",
+      "hash": "5c99248262d5"
+    },
+    "i-have-a-dog": {
+      "text": "I have a dog.",
+      "hash": "57d8f447b863"
+    },
+    "i-feed-my-cat": {
+      "text": "I feed my cat.",
+      "hash": "203f51e50c6c"
+    },
+    "i-fly-my-kite": {
+      "text": "I fly my kite.",
+      "hash": "4e6b698c6ba6"
+    },
+    "i-pet-my-rabbit": {
+      "text": "I pet my rabbit.",
+      "hash": "256c57056fb9"
+    },
+    "i-wear-my-hat": {
+      "text": "I wear my hat.",
+      "hash": "ac25501b5c31"
+    },
+    "i-put-on-my-coat": {
+      "text": "I put on my coat.",
+      "hash": "11e53a3685b6"
+    },
+    "i-have-new-boots": {
+      "text": "I have new boots.",
+      "hash": "fbcaafa61c5d"
+    },
+    "i-eat-an-apple": {
+      "text": "I eat an apple.",
+      "hash": "45c083d1858d"
+    },
+    "i-drink-my-milk": {
+      "text": "I drink my milk.",
+      "hash": "6022dd1739c4"
+    },
+    "i-want-a-banana": {
+      "text": "I want a banana.",
+      "hash": "fbc870710a1d"
+    },
+    "i-see-a-crab": {
+      "text": "I see a crab.",
+      "hash": "11e0a543d0ea"
+    },
+    "i-find-a-shell": {
+      "text": "I find a shell.",
+      "hash": "4c0cf879489b"
+    },
+    "i-have-a-bucket": {
+      "text": "I have a bucket.",
+      "hash": "e72bac98858d"
+    },
+    "i-fly-a-kite": {
+      "text": "I fly a kite.",
+      "hash": "4876ab5d6ad3"
+    },
+    "we-make-a-cake": {
+      "text": "We make a cake.",
+      "hash": "73fdb14de460"
+    },
+    "i-read-a-book": {
+      "text": "I read a book.",
+      "hash": "4d0a7de332fe"
+    },
+    "i-write-with-my-pen": {
+      "text": "I write with my pen.",
+      "hash": "baba8b4c9e53"
+    },
+    "my-bag-is-big-and-red": {
+      "text": "My bag is big and red.",
+      "hash": "d737f9f4afa6"
+    },
+    "this-is-my-long-ruler": {
+      "text": "This is my long ruler.",
+      "hash": "d8c7182e9eda"
+    },
+    "i-cut-paper-with-scissors": {
+      "text": "I cut paper with scissors.",
+      "hash": "89153b869c38"
+    },
+    "i-have-a-new-book": {
+      "text": "I have a new book.",
+      "hash": "d691a7290204"
+    },
+    "i-have-a-red-crayon": {
+      "text": "I have a red crayon.",
+      "hash": "9f042eddf5a5"
+    },
+    "my-kite-is-in-the-sky": {
+      "text": "My kite is in the sky.",
+      "hash": "1336f8c64b20"
+    },
+    "my-doll-is-red": {
+      "text": "My doll is red.",
+      "hash": "a6274320cec6"
+    },
+    "i-have-a-big-robot": {
+      "text": "I have a big robot.",
+      "hash": "3b8dbcbeaf2b"
+    },
+    "the-train-is-very-fast": {
+      "text": "The train is very fast.",
+      "hash": "6173df190f2b"
+    },
+    "i-have-a-red-balloon": {
+      "text": "I have a red balloon.",
+      "hash": "ec9e912fb57e"
+    },
+    "she-is-my-teacher": {
+      "text": "She is my teacher.",
+      "hash": "229aaef1f362"
+    },
+    "he-is-a-farmer": {
+      "text": "He is a farmer.",
+      "hash": "33d4956a6e15"
+    },
+    "i-see-a-big-dinosaur": {
+      "text": "I see a big dinosaur.",
+      "hash": "7ed17028a3cf"
+    },
+    "we-go-to-the-museum": {
+      "text": "We go to the museum.",
+      "hash": "e8637e6d7488"
+    },
+    "the-baby-is-small": {
+      "text": "The baby is small.",
+      "hash": "bce45294fd63"
+    },
+    "my-grandma-is-very-kind": {
+      "text": "My grandma is very kind.",
+      "hash": "883630d7b37d"
+    },
+    "i-love-my-grandpa": {
+      "text": "I love my grandpa.",
+      "hash": "afb7728fb4d8"
+    },
+    "i-smell-with-my-nose": {
+      "text": "I smell with my nose.",
+      "hash": "54a8f6e2c9d0"
+    },
+    "i-hear-with-my-ears": {
+      "text": "I hear with my ears.",
+      "hash": "381e37cbae4a"
+    },
+    "i-see-with-my-eyes": {
+      "text": "I see with my eyes.",
+      "hash": "7ba700ad6515"
+    },
+    "i-wave-my-hand": {
+      "text": "I wave my hand.",
+      "hash": "a61787366418"
+    },
+    "my-foot-is-big": {
+      "text": "My foot is big.",
+      "hash": "13783e52c238"
+    },
+    "the-clock-is-on-the-wall": {
+      "text": "The clock is on the wall.",
+      "hash": "acb51dc61b93"
+    },
+    "i-sit-on-the-chair": {
+      "text": "I sit on the chair.",
+      "hash": "f67d53670b1f"
+    },
+    "please-open-the-door": {
+      "text": "Please open the door.",
+      "hash": "5bdac2aa115f"
+    },
+    "i-look-in-the-mirror": {
+      "text": "I look in the mirror.",
+      "hash": "4c5e9f77f2c2"
+    },
+    "i-look-out-the-window": {
+      "text": "I look out the window.",
+      "hash": "897c95b51643"
+    },
+    "sick-people-go-to-the-hospital": {
+      "text": "Sick people go to the hospital.",
+      "hash": "2690e18008e1"
+    },
+    "there-s-a-giraffe-at-the-zoo": {
+      "text": "There's a giraffe at the zoo.",
+      "hash": "bc40eb44f887"
+    },
+    "we-wait-at-the-bus-stop": {
+      "text": "We wait at the bus stop.",
+      "hash": "c6b6ad46d64a"
+    },
+    "we-play-at-the-playground": {
+      "text": "We play at the playground.",
+      "hash": "5067668add52"
+    },
+    "i-read-at-the-library": {
+      "text": "I read at the library.",
+      "hash": "51c49d5443b3"
+    },
+    "the-duck-can-swim": {
+      "text": "The duck can swim.",
+      "hash": "8c29f254c566"
+    },
+    "the-horse-can-run-fast": {
+      "text": "The horse can run fast.",
+      "hash": "653974bde153"
+    },
+    "the-frog-can-jump": {
+      "text": "The frog can jump.",
+      "hash": "6245628f4f48"
+    },
+    "a-bee-is-very-small": {
+      "text": "A bee is very small.",
+      "hash": "0f72d297af24"
+    },
+    "the-butterfly-is-blue": {
+      "text": "The butterfly is blue.",
+      "hash": "1e396d0bc131"
+    },
+    "the-pig-is-pink": {
+      "text": "The pig is pink.",
+      "hash": "6f7989e3770d"
+    },
+    "i-put-on-my-socks": {
+      "text": "I put on my socks.",
+      "hash": "ac5c403651d8"
+    },
+    "i-need-my-umbrella-today": {
+      "text": "I need my umbrella today.",
+      "hash": "7b8a96ec85d3"
+    },
+    "my-scarf-is-warm": {
+      "text": "My scarf is warm.",
+      "hash": "aafd259b4d69"
+    },
+    "i-wear-gloves-in-winter": {
+      "text": "I wear gloves in winter.",
+      "hash": "9a4969f6c54a"
+    },
+    "my-boots-are-brown": {
+      "text": "My boots are brown.",
+      "hash": "a7b74d88a220"
+    },
+    "a-banana-is-yellow": {
+      "text": "A banana is yellow.",
+      "hash": "9890f2118a0b"
+    },
+    "i-drink-milk-every-day": {
+      "text": "I drink milk every day.",
+      "hash": "199735ccc0d5"
+    },
+    "we-eat-pizza-for-dinner": {
+      "text": "We eat pizza for dinner.",
+      "hash": "b8a9127ee95d"
+    },
+    "the-grapes-are-purple": {
+      "text": "The grapes are purple.",
+      "hash": "11584f8c1d77"
+    },
+    "the-mouse-likes-cheese": {
+      "text": "The mouse likes cheese.",
+      "hash": "36f7476c7ca7"
+    },
+    "an-apple-is-red": {
+      "text": "An apple is red.",
+      "hash": "a08d6fac1d0c"
+    },
+    "a-crab-is-on-the-sand": {
+      "text": "A crab is on the sand.",
+      "hash": "6c7ceb3ac163"
+    },
+    "we-go-on-a-boat": {
+      "text": "We go on a boat.",
+      "hash": "6a920c84163e"
+    },
+    "i-have-a-big-bucket": {
+      "text": "I have a big bucket.",
+      "hash": "9aa19bbfe80e"
+    },
+    "the-turtle-is-slow": {
+      "text": "The turtle is slow.",
+      "hash": "dbc50800740a"
+    },
+    "i-ride-a-bike-to-school": {
+      "text": "I ride a bike to school.",
+      "hash": "64bc5c4985f5"
+    },
+    "we-dance-at-the-party": {
+      "text": "We dance at the party.",
+      "hash": "8cb77625b2dc"
+    },
+    "we-draw-a-picture-together": {
+      "text": "We draw a picture together.",
+      "hash": "50ca1fca1ea7"
+    },
+    "we-play-basketball-after-school": {
+      "text": "We play basketball after school.",
+      "hash": "10ef40090102"
+    },
+    "we-sing-a-song-together": {
+      "text": "We sing a song together.",
+      "hash": "49bb8846a9b8"
+    },
+    "i-say-good-morning-to-mom": {
+      "text": "I say good morning to Mom.",
+      "hash": "c50ea83b43d5"
+    },
+    "i-put-my-book-in-my-bag": {
+      "text": "I put my book in my bag.",
+      "hash": "0c22460812bf"
+    },
+    "i-say-hello-to-my-teacher": {
+      "text": "I say hello to my teacher.",
+      "hash": "6e43c8b71ba6"
+    },
+    "first-i-say-good-morning-to-mom-then-i-put-my-book-in-my-bag": {
+      "text": "First I say good morning to Mom, then I put my book in my bag.",
+      "hash": "6d9d509dc75d"
+    },
+    "then-i-say-hello-to-my-teacher": {
+      "text": "Then I say hello to my teacher.",
+      "hash": "1ad95610467c"
+    },
+    "i-play-in-the-garden": {
+      "text": "I play in the garden.",
+      "hash": "9f024f808618"
+    },
+    "i-take-a-bath": {
+      "text": "I take a bath.",
+      "hash": "adfbef5263de"
+    },
+    "i-go-to-bed": {
+      "text": "I go to bed.",
+      "hash": "e7f38d5935cb"
+    },
+    "first-i-play-in-the-garden-then-i-take-a-bath": {
+      "text": "First I play in the garden, then I take a bath.",
+      "hash": "730ccd3f8fe7"
+    },
+    "then-i-go-to-bed": {
+      "text": "Then I go to bed.",
+      "hash": "381f62013cd8"
+    },
+    "i-walk-to-the-bus-stop": {
+      "text": "I walk to the bus stop.",
+      "hash": "8b29a07cefda"
+    },
+    "i-go-to-school": {
+      "text": "I go to school.",
+      "hash": "4ed4aab8e8d9"
+    },
+    "first-i-put-my-book-in-my-bag-then-i-walk-to-the-bus-stop": {
+      "text": "First I put my book in my bag, then I walk to the bus stop.",
+      "hash": "04ee72bfe0c0"
+    },
+    "then-i-go-to-school": {
+      "text": "Then I go to school.",
+      "hash": "77366016782f"
+    },
+    "i-put-on-my-shoes": {
+      "text": "I put on my shoes.",
+      "hash": "ee51ad015723"
+    },
+    "i-go-to-the-park": {
+      "text": "I go to the park.",
+      "hash": "a3421dd8fa19"
+    },
+    "first-i-put-on-my-socks-then-i-put-on-my-shoes": {
+      "text": "First I put on my socks, then I put on my shoes.",
+      "hash": "f7c5e68f5d4e"
+    },
+    "then-i-go-to-the-park": {
+      "text": "Then I go to the park.",
+      "hash": "c358c2efcd39"
+    },
+    "i-eat-bread": {
+      "text": "I eat bread.",
+      "hash": "9d6f006aed73"
+    },
+    "first-i-say-good-morning-to-mom-then-i-eat-bread": {
+      "text": "First I say good morning to Mom, then I eat bread.",
+      "hash": "ce98fdc4ccf0"
+    },
+    "we-go-to-a-restaurant": {
+      "text": "We go to a restaurant.",
+      "hash": "574f21e40fc4"
+    },
+    "i-eat-pizza": {
+      "text": "I eat pizza.",
+      "hash": "37f9674fd3e3"
+    },
+    "we-go-home": {
+      "text": "We go home.",
+      "hash": "c6bb5506d08e"
+    },
+    "first-we-go-to-a-restaurant-then-i-eat-pizza": {
+      "text": "First we go to a restaurant, then I eat pizza.",
+      "hash": "1ae5a12cf241"
+    },
+    "then-we-go-home": {
+      "text": "Then we go home.",
+      "hash": "62d28ec47d81"
+    },
+    "we-go-to-the-beach": {
+      "text": "We go to the beach.",
+      "hash": "59fd981bff46"
+    },
+    "we-catch-a-big-fish": {
+      "text": "We catch a big fish.",
+      "hash": "fbacdbf8751d"
+    },
+    "we-eat-the-fish-for-lunch": {
+      "text": "We eat the fish for lunch.",
+      "hash": "dbb428ed3eef"
+    },
+    "first-we-go-to-the-beach-then-we-catch-a-big-fish": {
+      "text": "First we go to the beach, then we catch a big fish.",
+      "hash": "00e2dbc5c257"
+    },
+    "then-we-eat-the-fish-for-lunch": {
+      "text": "Then we eat the fish for lunch.",
+      "hash": "5cbdba6e44fc"
+    },
+    "we-go-to-the-market": {
+      "text": "We go to the market.",
+      "hash": "3419c219d102"
+    },
+    "we-give-the-cake-to-grandma": {
+      "text": "We give the cake to Grandma.",
+      "hash": "afefe361a9aa"
+    },
+    "first-we-go-to-the-market-then-we-make-a-cake": {
+      "text": "First we go to the market, then we make a cake.",
+      "hash": "d7bf935bf5cd"
+    },
+    "then-we-give-the-cake-to-grandma": {
+      "text": "Then we give the cake to Grandma.",
+      "hash": "ac713000f462"
+    },
+    "i-play-soccer-with-my-friends": {
+      "text": "I play soccer with my friends.",
+      "hash": "ddd5445b97e6"
+    },
+    "then-i-play-soccer-with-my-friends": {
+      "text": "Then I play soccer with my friends.",
+      "hash": "166c958d2373"
+    },
+    "i-read-a-book-in-bed": {
+      "text": "I read a book in bed.",
+      "hash": "e3b2b7277794"
+    },
+    "i-say-good-night-to-mom": {
+      "text": "I say good night to Mom.",
+      "hash": "3a04564d3758"
+    },
+    "then-i-read-a-book-in-bed": {
+      "text": "Then I read a book in bed.",
+      "hash": "514ed99555f8"
+    },
+    "then-i-say-good-night-to-mom": {
+      "text": "Then I say good night to Mom.",
+      "hash": "f249e36a679c"
+    },
+    "what-toy-is-this-this-is-my-ball": {
+      "text": "What toy is this? This is my ball",
+      "hash": "38da0db872f4"
+    },
+    "what-toy-is-this-this-is-my-doll": {
+      "text": "What toy is this? This is my doll",
+      "hash": "d76a2601f70f"
+    },
+    "what-toy-is-this-this-is-my-kite": {
+      "text": "What toy is this? This is my kite",
+      "hash": "889f5cd3aeae"
+    },
+    "what-toy-is-this-this-is-my-robot": {
+      "text": "What toy is this? This is my robot",
+      "hash": "2161f3d336f9"
+    },
+    "what-toy-is-this-this-is-my-car": {
+      "text": "What toy is this? This is my car",
+      "hash": "a66d85aca6d9"
+    },
+    "what-toy-is-this-this-is-my-train": {
+      "text": "What toy is this? This is my train",
+      "hash": "00bbea7066f7"
     }
   }
 }

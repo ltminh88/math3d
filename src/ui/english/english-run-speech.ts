@@ -21,14 +21,7 @@ export function createEnglishRunSpeech(
 ): EnglishRunSpeech {
   let mutedPromptShown = false;
   let audioNoticeShown = false;
-  let unlockPrimed = false;
-  const speak = (text: string) => {
-    if (!unlockPrimed) {
-      unlockPrimed = true;
-      speaker.unlock();
-    }
-    return speaker.speak(text);
-  };
+  const speak = (text: string) => speaker.speak(text);
   return {
     readAloud: async (text: string) => {
       await speak(text);

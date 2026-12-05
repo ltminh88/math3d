@@ -28,6 +28,10 @@ import { LOOK_WORD_BANK } from '../../src/english/content/look/look-units';
 import { ENGLISH_PATTERN_SENTENCES } from '../../src/english/content/patterns';
 import { ENGLISH_WORD_BANK } from '../../src/english/content/word-bank';
 import type { EnglishPattern } from '../../src/english/english-types';
+import {
+  lookListenSentenceTexts,
+  lookWorkbookSentenceTexts,
+} from './collect-look-sentence-clip-texts';
 
 export type ClipKind = 'word' | 'letter' | 'sentence';
 
@@ -161,6 +165,11 @@ export function collectLookClipTexts(): ClipText[] {
   for (const text of LOOK_READING_TEXTS) {
     for (const line of text.lines) push(line, 'sentence');
     for (const question of text.questions) push(question.prompt, 'sentence');
+  }
+  // Sentences the items build at play time: bare Look listen sentences and
+  // the LOOK workbook's own text (the workbook reads this map).
+  for (const text of [...lookListenSentenceTexts(), ...lookWorkbookSentenceTexts()]) {
+    push(text, 'sentence');
   }
   return texts;
 }
