@@ -397,3 +397,26 @@ test('a pack that cannot be saved on the device still opens for this run', async
   await expect(page.locator('.english-unlock-dialog')).toHaveCount(0);
   await expect(page.locator('.english-feedback')).toContainText('Đã mở gói bài tập');
 });
+
+test('unlock opens the pack even when IndexedDB never answers', async ({ page }, testInfo) => {
+  const tap = !!testInfo.project.use.hasTouch;
+  await page.route('**/api/english-pack', (route) =>
+    route.fulfill({ status: 200, json: { ok: true, pack: SYNTHETIC_PACK } }),
+  );
+  await fakeSpeech(page);
+  await boot(page);
+  await seedPackSkills(page);
+  await page.evaluate(() => {
+    const open = IDBFactory.prototype.open;
+    IDBFactory.prototype.open = function (this: IDBFactory, name: string, version?: number) {
+      if (name === 'english-pack-db') return {} as IDBOpenDBRequest;
+      return open.call(this, name, version);
+    };
+  });
+  await startIsland(page);
+  await tapOrClick(page.getByRole('button', { name: 'Phụ huynh' }), tap);
+  await page.locator('.english-unlock-dialog__input').fill('gia-dinh');
+  await tapOrClick(page.getByRole('button', { name: 'Mở khóa' }), tap);
+  await expect(page.locator('.english-unlock-dialog')).toHaveCount(0);
+  await expect(page.locator('.english-feedback')).toContainText('Đã mở gói bài tập');
+});

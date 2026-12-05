@@ -86,7 +86,7 @@ export function openPackUnlockDialog(options: PackUnlockDialogOptions): () => vo
     } catch {
       result = { ok: false, error: 'pack-unavailable' };
     }
-    if (!dialog.isConnected) return;
+    if (!dialog.open) return;
     if (result.ok) {
       dialog.close();
       options.onUnlocked(result.pack);

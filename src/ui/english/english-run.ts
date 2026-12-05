@@ -207,12 +207,16 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
             stage: port.stage,
             book: port.book.id,
           });
-          const store = await packStorePromise;
+          // The device store is written in the background: on iPad WebKit an IndexedDB open
+          // can stall forever, and the dialog must still answer.
           if (!result.ok) {
-            if (result.error === 'bad-passphrase') await store.clearPassphrase().catch(() => {});
+            if (result.error === 'bad-passphrase')
+              void packStorePromise.then((store) => store.clearPassphrase()).catch(() => {});
             return { ok: false, error: result.error };
           }
-          await store.save(passphrase, result.pack).catch(() => {});
+          void packStorePromise
+            .then((store) => store.save(passphrase, result.pack))
+            .catch(() => {});
           return { ok: true, pack: result.pack };
         },
         onUnlocked: (pack: EnglishPack) => {
@@ -226,8 +230,8 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   port.ui.appendChild(shell.root);
   const speech = createEnglishRunSpeech(speaker, shell.say);
   void packStorePromise.then(async (store) => {
-    const stored = await store.load();
-    if (stored) {
+    const stored = await store.load().catch(() => null);
+    if (stored && shell.root.dataset.packLoaded !== 'true') {
       packItems = resolvePackImages(stored.pack);
       shell.root.dataset.packLoaded = 'true';
     }
