@@ -114,6 +114,9 @@ test('five wrong PINs lock past a reload; forgot PIN resets it and both children
   const press = presser(info);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
+  // The 60 s lock must still hold after the reload; a slow CI runner can spend longer than
+  // that between the fifth wrong PIN and the check, so the wall clock stands still here.
+  await page.clock.setFixedTime(new Date('2026-12-05T10:00:00'));
   await playWithE(page, press);
   await openRewards(page, press);
   await buyGift(page, press);
