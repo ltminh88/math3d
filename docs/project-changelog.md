@@ -1,5 +1,21 @@
 # Project changelog
 
+## 2026-12-05 — Real rewards: parent PIN, gift card and gift history
+
+Plan: `plans/261205-1310-real-reward-delivery-status/` phase 2.
+
+- Rewards tab (both children): "Quà của bé" lists the 3 newest gifts not yet used up with a
+  button for the next step ("Đã trao", then "Đã dùng xong"); "Lịch sử quà" shows every gift with
+  its traded / given / used dates and every PIN reset of the device.
+- Every step asks a 4-digit parent PIN on a keypad inside the shop panel (keys ≥56 px, works in
+  phone landscape and on the iPad). The first step sets the PIN (typed twice); easy PINs
+  (0000, 1234, 9876…) are refused. A wrong PIN changes nothing; 5 wrong tries lock the keypad for
+  60 s, also across tabs and reloads. "Đổi mã PIN" asks the old PIN first.
+- "Quên mã PIN" (hold 3 s, then confirm) resets the PIN even while locked and leaves a
+  "Mã PIN đã được đặt lại lúc …" line in both children's history.
+- A step another tab already made is reported and the list refreshes. Shop buttons are now at
+  least 44 px tall.
+
 ## 2026-12-05 — Real rewards: delivery log and save code M3D9 (data layer)
 
 Plan: `plans/261205-1310-real-reward-delivery-status/` phase 1. No new UI yet.
