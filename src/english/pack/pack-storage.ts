@@ -49,14 +49,20 @@ const OPEN_TIMEOUT_MS = 5000;
 
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error('indexedDB open timed out')), OPEN_TIMEOUT_MS);
+    let gaveUp = false;
+    const giveUp = (reason: string) => {
+      gaveUp = true;
+      reject(new Error(reason));
+    };
+    const timer = setTimeout(() => giveUp('indexedDB open timed out'), OPEN_TIMEOUT_MS);
     const request = indexedDB.open(DB_NAME, 1);
     request.onupgradeneeded = () => {
       request.result.createObjectStore(STORE_NAME);
     };
     request.onsuccess = () => {
       clearTimeout(timer);
-      resolve(request.result);
+      if (gaveUp) request.result.close();
+      else resolve(request.result);
     };
     request.onerror = () => {
       clearTimeout(timer);
@@ -64,7 +70,7 @@ function openDb(): Promise<IDBDatabase> {
     };
     request.onblocked = () => {
       clearTimeout(timer);
-      reject(new Error('indexedDB open blocked'));
+      giveUp('indexedDB open blocked');
     };
   });
 }
