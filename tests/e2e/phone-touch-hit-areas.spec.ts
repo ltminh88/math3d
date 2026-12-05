@@ -91,13 +91,17 @@ test('logo and VLM label have 44 px touch targets; the explorer name stays on on
   // daily-practice button; from (-3, 6) it settles under that button and the quest card), then
   // wait for it to be placed below the top bar and stop moving.
   await page.waitForFunction(() => '__game' in window);
-  await page.evaluate(() => window.__game?.teleport(-3, -1));
+  await page.evaluate(() => {
+    window.__game?.teleport(-3, -1);
+    window.__game?.settleCamera();
+  });
   await expect(page.locator('#milo-label')).toBeVisible();
   // "Still" is counted in rendered frames, not wall time: the world clamps each frame's dt, so on
   // a slow CI renderer the glide stretches over many seconds and a 500 ms wait can pass with no
   // new frame painted (the label was then measured mid-glide, under the daily-practice button).
-  // The camera eases in, so the label creeps for a long time; moving under 2 px across 10
-  // frames puts it within a few px of where it stops.
+  // The camera glide is counted in frames (the world clamps dt to 50 ms), about 60 of them: a
+  // CI renderer at 0.5 fps needs over two minutes, longer than any sane wait. settleCamera()
+  // ends the glide at once; the frame check then only waits for the label to be projected there.
   test.setTimeout(90_000);
   const labelSettled = () =>
     page.evaluate(

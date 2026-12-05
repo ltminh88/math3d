@@ -64,6 +64,8 @@ export interface TestGameHook {
   seedProgress(seed: SeedProgress): Promise<void>;
   /** Places the player at (x, z), clearing any walk target. */
   teleport(x: number, z: number): void;
+  /** Ends the camera glide at once (it is counted in frames, so it crawls on a slow renderer). */
+  settleCamera(): void;
   /** Places the player in front of a level gate (where its interact prompt shows). */
   teleportToGate(levelId: string): void;
   gateStatus(levelId: string): GateStatus | undefined;
@@ -214,6 +216,7 @@ export function installTestDebugHook(): void {
     seedStageProgress,
     mountStepCard,
     teleport,
+    settleCamera: () => getWorld().snapCamera(),
     teleportToGate(levelId) {
       const gate = visibleLevelGates().find((g) => g.levelId === levelId);
       if (!gate) throw new Error(`no gate for ${levelId}`);

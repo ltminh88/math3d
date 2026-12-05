@@ -79,9 +79,14 @@ export function openPackUnlockDialog(options: PackUnlockDialogOptions): () => vo
     if (passphrase === '') return;
     busy = true;
     submit.disabled = true;
-    cancel.disabled = true;
     error.hidden = true;
-    const result = await options.unlock(passphrase);
+    let result: Awaited<ReturnType<PackUnlockDialogOptions['unlock']>>;
+    try {
+      result = await options.unlock(passphrase);
+    } catch {
+      result = { ok: false, error: 'pack-unavailable' };
+    }
+    if (!dialog.open) return;
     if (result.ok) {
       dialog.close();
       options.onUnlocked(result.pack);
@@ -91,7 +96,6 @@ export function openPackUnlockDialog(options: PackUnlockDialogOptions): () => vo
     error.hidden = false;
     busy = false;
     submit.disabled = false;
-    cancel.disabled = false;
     input.focus();
   }
   input.addEventListener('keydown', (event) => {

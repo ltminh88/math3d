@@ -44,14 +44,34 @@ const STORE_NAME = 'pack';
 /** The default IndexedDB key: CEC's `'current'` (back-compat). */
 const DEFAULT_PACK_KEY = 'current';
 
+/** WebKit (every iPad browser) can leave an IndexedDB open without any event. */
+const OPEN_TIMEOUT_MS = 5000;
+
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
+    let gaveUp = false;
+    const giveUp = (reason: string) => {
+      gaveUp = true;
+      reject(new Error(reason));
+    };
+    const timer = setTimeout(() => giveUp('indexedDB open timed out'), OPEN_TIMEOUT_MS);
     const request = indexedDB.open(DB_NAME, 1);
     request.onupgradeneeded = () => {
       request.result.createObjectStore(STORE_NAME);
     };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error ?? new Error('indexedDB open failed'));
+    request.onsuccess = () => {
+      clearTimeout(timer);
+      if (gaveUp) request.result.close();
+      else resolve(request.result);
+    };
+    request.onerror = () => {
+      clearTimeout(timer);
+      reject(request.error ?? new Error('indexedDB open failed'));
+    };
+    request.onblocked = () => {
+      clearTimeout(timer);
+      giveUp('indexedDB open blocked');
+    };
   });
 }
 
