@@ -9,6 +9,10 @@ import {
   ENGLISH_AUDIO_CLIPS_LOOK,
   englishClipUrlLook,
 } from '../../src/english/content/look/audio-map-look';
+import {
+  ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES,
+  englishClipUrlLookSentence,
+} from '../../src/english/content/look/audio-map-look-sentences';
 import { punctuateSentence } from '../../src/english/engine/items/listen-sentence-item';
 import { collectClipTexts, collectLookClipTexts } from './collect-items';
 
@@ -28,12 +32,23 @@ describe('audio coverage (Phase 4)', () => {
     expect(missing).toEqual([]);
   });
 
-  it('every Look text has a clip id, and the Look map lists exactly the collected texts', () => {
+  it('every Look text has a clip id, and the Look maps list exactly the collected texts', () => {
     const texts = collectLookClipTexts().map((i) => i.text);
-    const missing = texts.filter((t) => !(t in ENGLISH_AUDIO_CLIPS_LOOK));
+    const both = { ...ENGLISH_AUDIO_CLIPS_LOOK, ...ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES };
+    const missing = texts.filter((t) => !(t in both));
     expect(missing).toEqual([]);
-    expect(Object.keys(ENGLISH_AUDIO_CLIPS_LOOK).sort()).toEqual([...texts].sort());
+    expect(Object.keys(both).sort()).toEqual([...texts].sort());
     // Reused entries point at the CEC recording instead of a Look file.
     expect(englishClipUrlLook('cat')).toBe(englishClipUrl('cat'));
+  });
+
+  it('the Look word map (loaded with the item generators) holds no sentences', () => {
+    const sentences = collectLookClipTexts().filter((i) => i.kind === 'sentence');
+    const words = collectLookClipTexts().filter((i) => i.kind !== 'sentence');
+    expect(sentences.filter((i) => i.text in ENGLISH_AUDIO_CLIPS_LOOK)).toEqual([]);
+    expect(Object.keys(ENGLISH_AUDIO_CLIPS_LOOK).sort()).toEqual(words.map((i) => i.text).sort());
+    const sharks = ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES['Are there any sharks?'];
+    expect(sharks).toMatch(/^\/english-audio\/look\/are-there-any-sharks-[0-9a-f]{8}\.mp3$/);
+    expect(englishClipUrlLookSentence('Are there any sharks?')).toBe(sharks);
   });
 });

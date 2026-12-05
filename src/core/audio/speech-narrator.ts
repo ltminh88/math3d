@@ -7,8 +7,13 @@ export interface UtteranceLike {
   voice: unknown;
   volume: number;
   rate: number;
+  /** Fires when the engine really starts speaking (WebKit drops a blocked utterance silently). */
+  onstart?: (() => void) | null;
 }
 export interface SynthLike<V extends VoiceLike> {
+  /** An utterance is speaking, or queued (absent in fakes: treated as idle). */
+  readonly speaking?: boolean;
+  readonly pending?: boolean;
   getVoices(): V[];
   speak(utterance: UtteranceLike): void;
   cancel(): void;

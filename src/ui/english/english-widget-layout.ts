@@ -28,8 +28,9 @@ export interface EnglishWidgetOptions {
   /** Word → Vietnamese gloss pairs to reveal after the item is done. */
   readonly glosses: readonly { word: string; vi: string }[];
   readonly doc?: Document;
-  /** "🔊 Nghe" button: the run speaks the item's text (3B). */
-  readonly speak?: { readonly onSpeak: () => void };
+  /** "🔊 Nghe" button: the run speaks the item's text (3B). `autoSpeak` is the same text spoken
+   * without a tap (on mount, at a drag's end): it never shows a notice. */
+  readonly speak?: { readonly onSpeak: () => void; readonly autoSpeak: () => void };
   /** Per-line speaker (3B read-and-answer): the widget speaks one line. */
   readonly speakLine?: (text: string) => void;
   /** Read-aloud the widget starts on its own (a finished answer): never shows a notice. */

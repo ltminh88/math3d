@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  audioMapFiles,
   clipFileName,
   clipIdFor,
   emitAudioMap,
@@ -284,6 +285,40 @@ describe('emitAudioMap', () => {
     expect(src).toContain(
       "return (\n    ENGLISH_AUDIO_CLIPS_LOOK[text] ?? ENGLISH_AUDIO_CLIPS_LOOK[text.replace(/[.?!]+$/, '')] ?? null\n  );",
     );
+  });
+});
+
+describe('audioMapFiles (Look sentences kept out of the eager word map)', () => {
+  const entries = [
+    { text: 'cat', kind: 'word' as const, url: '/english-audio/cat-01234567.mp3' },
+    {
+      text: 'Are there any sharks?',
+      kind: 'sentence' as const,
+      url: '/english-audio/look/s-1.mp3',
+    },
+  ];
+
+  it('writes the Look words and the Look sentences to two maps', () => {
+    const files = audioMapFiles(entries, 'look');
+    expect(files.map((f) => f.rel.join('/'))).toEqual([
+      'src/english/content/look/audio-map-look.ts',
+      'src/english/content/look/audio-map-look-sentences.ts',
+    ]);
+    const [words, sentences] = files;
+    expect(words?.source).toContain(`cat: '/english-audio/cat-01234567.mp3'`);
+    expect(words?.source).not.toContain('sharks');
+    expect(sentences?.source).toContain('ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES');
+    expect(sentences?.source).toContain(
+      'export function englishClipUrlLookSentence(text: string): string | null',
+    );
+    expect(sentences?.source).toContain(`'Are there any sharks?': '/english-audio/look/s-1.mp3'`);
+    expect(sentences?.source).not.toContain('cat:');
+  });
+
+  it('writes the CEC map as one file', () => {
+    const files = audioMapFiles(entries, 'cec');
+    expect(files.map((f) => f.rel.join('/'))).toEqual(['src/english/content/audio-map.ts']);
+    expect(files[0]?.source).toContain('sharks');
   });
 });
 
