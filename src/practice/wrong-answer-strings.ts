@@ -133,6 +133,11 @@ export const twa = defineStrings('wrongAnswer', {
     fracKPartsWhole:
       'Bạn lấy cả {count} cái rồi. Bài hỏi {k} phần thôi, mình nhân một phần với {k} nhé.',
     fracKPartsK: 'Số {k} chỉ là số phần cần tính thôi. Bạn nhân một phần với {k} xem bằng mấy nhé.',
+    fracKFriendsOnePart:
+      'Bạn mới tính phần của một bạn thôi. Bài hỏi {k} bạn, mình nhân phần một bạn với {k} nhé.',
+    fracKFriendsWhole:
+      'Bạn lấy cả {count} cái rồi. Bài hỏi {k} bạn thôi, mình nhân phần một bạn với {k} nhé.',
+    fracKFriendsK: 'Số {k} chỉ là số bạn thôi. Bạn nhân phần một bạn với {k} xem bằng mấy nhé.',
     fracFallback: 'Nhớ nhé, 1/{n} là một phần trong {n} phần bằng nhau của {count}.',
     // Nhóm 6 — đồng hồ số La Mã / sáng–chiều (roman-clock-hour / clock-sang-chieu-24h)
     clockWrongPeriodAfternoon: 'Đồng hồ chỉ {h} giờ, mà đang buổi chiều. Bạn cộng thêm 12 giờ nhé.',
@@ -455,6 +460,12 @@ export const twa = defineStrings('wrongAnswer', {
       'You took all {count}. The question asks for {k} parts — multiply one part by {k}.',
     fracKPartsK:
       '{k} is only how many parts to count. Multiply one part by {k} and see what you get.',
+    fracKFriendsOnePart:
+      'You only worked out what one child gets. The question asks about {k} children — multiply one share by {k}.',
+    fracKFriendsWhole:
+      'You took all {count}. The question asks about {k} children only — multiply one share by {k}.',
+    fracKFriendsK:
+      '{k} is only how many children there are. Multiply one share by {k} and see what you get.',
     fracFallback: 'Remember, 1/{n} is one of {n} equal parts of {count}.',
     clockWrongPeriodAfternoon:
       'The clock shows {h} o’clock, and it is the afternoon. Add 12 hours.',

@@ -80,13 +80,9 @@ export const VARIETY_TODO: Readonly<Record<VarietyPhase, readonly string[]>> = {
     'meas-len-mixed',
     'meas-mm-convert',
   ],
-  M5: [
-    'clock-read-minute',
-    'times-order-digital',
-    'calendar-weekday',
-    'calendar-days-between',
-    'fraction-of-set-number',
-  ],
+  // M5 done: the 5 time/fraction forms meet the floor — removed from the list,
+  // TODO_CEILING lowered by 5.
+  M5: [],
   M6: [
     'num-compare-1000',
     'num-compare-10000',

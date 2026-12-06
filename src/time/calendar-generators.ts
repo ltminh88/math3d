@@ -2,8 +2,10 @@
 // two dates — all read off one month-calendar page (the scene), except month lengths,
 // which a child recalls (scene-free).
 import { pick } from '../learning/seeded-rng';
+import { type FormOption, pickForm } from '../practice/item-form-picker';
 import { type Candidate, numberChoiceStep, ref } from '../reasoning/reasoning-distractors';
 import { daysInMonth, weekdayOf } from './calendar-math';
+import { betweenStoryItem, weekdayStoryItem } from './calendar-story-generators';
 import {
   calendarScene,
   labelChoiceStep,
@@ -42,7 +44,16 @@ export const monthsDaysCount: TimeGenerator = (rng, tier) => {
   return timeItem('months-days-count', tier, ref('monthStory', { m, y }), [step]);
 };
 
+/** M5: a birthday or a class trip next to the bare date (calendar-story-generators.ts). */
+const WEEKDAY_FORMS: readonly FormOption<'date' | 'birthday' | 'trip'>[] = [
+  { form: 'date', minTier: 1 },
+  { form: 'birthday', minTier: 1 },
+  { form: 'trip', minTier: 1 },
+];
+
 export const calendarWeekday: TimeGenerator = (rng, tier) => {
+  const form = pickForm(rng, tier, WEEKDAY_FORMS);
+  if (form !== 'date') return weekdayStoryItem(rng, tier, form);
   const y = pick(rng, YEARS);
   const m = pick(rng, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const);
   const last = daysInMonth(y, m);
@@ -71,7 +82,16 @@ export const calendarWeekday: TimeGenerator = (rng, tier) => {
   );
 };
 
+/** M5: a birthday countdown or sprouting beans next to the bare two dates. */
+const BETWEEN_FORMS: readonly FormOption<'dates' | 'birthday' | 'sprout'>[] = [
+  { form: 'dates', minTier: 1 },
+  { form: 'birthday', minTier: 1 },
+  { form: 'sprout', minTier: 1 },
+];
+
 export const calendarDaysBetween: TimeGenerator = (rng, tier) => {
+  const form = pickForm(rng, tier, BETWEEN_FORMS);
+  if (form !== 'dates') return betweenStoryItem(rng, tier, form);
   const y = pick(rng, YEARS);
   const m = pick(rng, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const);
   const last = daysInMonth(y, m);
