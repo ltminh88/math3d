@@ -44,7 +44,7 @@ describe('countSkill stopAt', () => {
     const capped = countSkill('add-sub-match', 1, { draws: 2000, trials: 0, stopAt: 60 });
     expect(capped.distinct).toBe(60);
     expect(capped.medianBeforeRepeat).toBeNull();
-    expect(countSkill('add-sub-match', 1, { draws: 2000, trials: 0 }).distinct).toBeGreaterThan(60);
+    expect(countSkill('add-sub-match', 1, { draws: 200, trials: 0 }).distinct).toBeGreaterThan(60);
   });
 
   it('reports the real count when the pool is smaller than the floor', () => {
