@@ -28,13 +28,7 @@ export { BIG_THEN_SUB, BIG_TIMES } from './mul-3d-word-problems';
  *  named child never owns more than 40 things. T1 keeps no carry (ones < 10),
  *  T2 keeps one carry (ones 10–19); T3 keeps two carries (ones ≥ 20) like the
  *  bare mul-2d-1d T3. */
-export const MUL_WP_COLLECTIVES = [
-  'Lớp 3A',
-  'Lớp 3B',
-  'Lớp 3C',
-  'Cửa hàng',
-  'Thư viện',
-] as const;
+export const MUL_WP_COLLECTIVES = ['Lớp 3A', 'Lớp 3B', 'Lớp 3C', 'Cửa hàng', 'Thư viện'] as const;
 
 /** M2: a second situation — the same items lined up in rows instead of boxes. */
 const MUL_WP_FORMS: readonly FormOption<'groups' | 'rows'>[] = [

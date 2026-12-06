@@ -95,8 +95,7 @@ const en = {
   askWpTotal: 'How much does {name} have to pay?',
   wpTwoStory:
     '{name} buys {count1} {item1} at {price1} dong each and {count2} {item2} at {price2} dong each.',
-  wpLeftStory:
-    '{name} has {have} dong. {name} buys {count} {item}. Each one costs {price} dong.',
+  wpLeftStory: '{name} has {have} dong. {name} buys {count} {item}. Each one costs {price} dong.',
   askWpLeft: 'How much does {name} have left?',
   // M2 second situations (money-strings-extra.ts).
   ...moneyExtraStrings.en,

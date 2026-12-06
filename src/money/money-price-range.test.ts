@@ -10,7 +10,7 @@ import type { SkillTier } from '../learning/skill-tiers';
 import { CANTEEN_NOUNS } from '../reasoning/reasoning-distractors';
 import { moneyItemForSkill } from './money-item-for-skill';
 import { PRICE_BY_ITEM } from './money-prices';
-import { TOTAL_MAX, smallestNoteAbove } from './money-ranges';
+import { smallestNoteAbove, TOTAL_MAX } from './money-ranges';
 import type { MoneyItem } from './money-scene-types';
 import { parseMoney } from './money-test-oracles';
 
@@ -65,19 +65,13 @@ describe('money price realism (R328 B3)', () => {
             );
             expect(price % 1000, where).toBe(0);
           }
-          expect(totalOf(item), `${where}: total fits the lesson`).toBeLessThanOrEqual(
-            TOTAL_MAX,
-          );
+          expect(totalOf(item), `${where}: total fits the lesson`).toBeLessThanOrEqual(TOTAL_MAX);
           if (skillId === 'money-change-back') {
-            const paid = parseMoney(
-              String((item.story.params as Record<string, unknown>).paid),
-            );
+            const paid = parseMoney(String((item.story.params as Record<string, unknown>).paid));
             expect(paid, where).toBe(smallestNoteAbove(totalOf(item)));
           }
           if (item.story.key === 'changeStoryCanteen') {
-            const itemKey = String(
-              (item.story.params as Record<string, unknown>).item,
-            );
+            const itemKey = String((item.story.params as Record<string, unknown>).item);
             expect(CANTEEN_NOUNS, `${where}: canteen sells ${itemKey}`).toContain(itemKey);
           }
         }

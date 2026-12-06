@@ -28,8 +28,7 @@ export const moneyChangeBack: MoneyGenerator = (rng, tier) => {
   const name = pickName(rng);
   // R328 B3: the canteen sells food only; the shop sells no animals, and
   // every item costs its own realistic price from the price table.
-  const item =
-    form === 'canteen' ? pick(rng, CANTEEN_NOUNS) : pick(rng, NO_ANIMAL_NOUNS);
+  const item = form === 'canteen' ? pick(rng, CANTEEN_NOUNS) : pick(rng, NO_ANIMAL_NOUNS);
   const count = tier === 1 ? 1 : randInt(rng, 2, tier === 2 ? 3 : 5);
   const price = pickPrice(rng, item);
   const total = count * price;

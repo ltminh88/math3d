@@ -4,8 +4,8 @@
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import {
-  NO_ANIMAL_NOUNS,
   expressionChoiceStep,
+  NO_ANIMAL_NOUNS,
   numberChoiceStep,
   numberStep,
   pickNames,

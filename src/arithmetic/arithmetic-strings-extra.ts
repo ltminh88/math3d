@@ -18,8 +18,7 @@ export const arithmeticExtraStrings = {
     wpMulRows: '{name} lines up {item} in {n} rows, with {per} {item} in each row.',
     wpDivPlates: '{name} has {a} {item}. {name} shares them equally among {b} plates.',
     askEachPlate: 'How many {item} are on each plate?',
-    wpDivGroups:
-      '{name} has {a} {item}. {name} packs them into bags, with {b} {item} in each bag.',
+    wpDivGroups: '{name} has {a} {item}. {name} packs them into bags, with {b} {item} in each bag.',
     askGroups: 'How many bags are needed at least to hold them all?',
     askFullGroups: 'How many bags are filled completely?',
   },
