@@ -151,10 +151,10 @@ describe('letter sentences', () => {
 });
 
 describe('review sentences', () => {
-  it('has 4 sentences per template (how-many, o-clock, i-am)', () => {
+  it('has ≥ 6 sentences per template (how-many, o-clock, i-am)', () => {
     expect(Object.keys(CEC_REVIEW_SENTENCES).sort()).toEqual(['how-many', 'i-am', 'o-clock']);
     for (const sentences of Object.values(CEC_REVIEW_SENTENCES)) {
-      expect(sentences.length).toBe(4);
+      expect(sentences.length).toBeGreaterThanOrEqual(6);
       for (const sentence of sentences) {
         expect(sentence.length).toBeGreaterThanOrEqual(3);
         expect(sentence.length).toBeLessThanOrEqual(4);
@@ -164,10 +164,10 @@ describe('review sentences', () => {
     }
   });
 
-  it('how-many and i-am blank the last word, with 4 distinct blanks each', () => {
+  it('how-many and i-am blank the last word, one distinct blank per sentence', () => {
     for (const key of ['how-many', 'i-am'] as const) {
       const blanks = CEC_REVIEW_SENTENCES[key].map((s) => s[s.length - 1] as string);
-      expect(new Set(blanks).size).toBe(4);
+      expect(new Set(blanks).size).toBe(CEC_REVIEW_SENTENCES[key].length);
       for (const blank of blanks) expect(resolvesToBank(blank), blank).toBe(true);
     }
   });
@@ -176,11 +176,13 @@ describe('review sentences', () => {
     const numbers = new Set<string>();
     for (const sentence of CEC_REVIEW_SENTENCES['o-clock']) {
       expect(sentence[sentence.length - 1]).toBe("o'clock");
-      const number = sentence.find((w) => ['two', 'four', 'six', 'ten'].includes(w));
+      const number = sentence.find((w) =>
+        ['two', 'three', 'four', 'six', 'eight', 'ten'].includes(w),
+      );
       expect(number, sentence.join(' ')).toBeDefined();
       numbers.add(number as string);
     }
-    expect(numbers.size).toBe(4);
+    expect(numbers.size).toBe(CEC_REVIEW_SENTENCES['o-clock'].length);
   });
 
   it('duplicates no sentence in any other bank', () => {
