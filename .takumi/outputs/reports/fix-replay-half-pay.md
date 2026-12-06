@@ -87,3 +87,25 @@ coin line, only on a half-pay run.
   (parent action only).
 - Two open tabs: the decision reads the tab's snapshot at run start; the mark itself merges in the
   store.
+
+## Review follow-up (APPROVE_WITH_NITS)
+
+- N1: `level-host-ports.ts` close calls `replay.end()` before `ui.unmount()`; test
+  `level-host-ports-replay-pay.test.ts` "ends the gate even when unmounting the overlay throws"
+  (red on the old order: end called 0 times).
+- N2: `withPlayed` keeps a stored record from a later day (a mark for an older day never
+  overwrites it); test in `replay-pay.test.ts` (red on the old code).
+- N4: origin reference removed from the `replay-pay.ts` header.
+- N5: wiring tests `src/levels/shared/level-host-ports-replay-pay.test.ts` (gate key = own level +
+  stage, played on record, end on close) and `src/ui/practice-run-replay-pay.test.ts` (play key,
+  played on answer, end + `replayHalf: true` on finish, leave before an answer ends without a mark);
+  the recorder test now asserts both T (`coins` 2) and E (`eCoins` 4).
+
+## e2e values for the new rule (NOT applied; waiting on owner Q28)
+
+- `tests/e2e/daily-practice.spec.ts`: :442 `'110'` → `'80'`; :451 `'170'` → `'140'`;
+  :464 `'230'` → `'200'` (the same-day second set pays 10 × 2 = 20 instead of 50).
+- `tests/e2e/lesson-practice.spec.ts`: :417 `'+30 xu'` → `'+12 xu'`; :425
+  `String(runs * 30)` → `String(30 + (runs - 1) * 12)` and update the comment at :418-424 (first
+  run of the day 6 × 5 = 30, every same-day replay 6 × 2 = 12); :470 `'+30 xu'` → `'+12 xu'`;
+  :471 `'60'` → `'42'`.

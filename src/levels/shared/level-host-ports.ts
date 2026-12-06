@@ -117,8 +117,8 @@ function openLevelRun(
     close(result) {
       if (closed) return;
       closed = true;
-      ui.unmount();
       replay.end();
+      ui.unmount();
       const run = levelRunToCommit(recorder, result);
       if (run) commitRun(run, definition.id, replay.half);
       announce(tl('backAtGate'));

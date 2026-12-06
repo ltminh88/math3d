@@ -1,4 +1,4 @@
-// Owner rule (Q27): within one local day, the first play of a stage, a lesson or the daily set
+// Within one local day, the first play of a stage, a lesson or the daily set
 // pays in full; every later run of the same key that day pays half its coins. A "play" is a
 // run that recorded at least one answer. XP is unchanged (it only drives the player level).
 // The halving applies after the child's reward policy, floored, never below 1 coin for an
@@ -18,8 +18,9 @@ export function playedOn(played: PlayedToday | undefined, day: number, key: stri
   return played?.day === day && played.keys.includes(key);
 }
 
-/** The set with `key` played on `day`; a set from another day is dropped first. */
+/** The set with `key` played on `day`; an older day's set is dropped first, a later day's is kept. */
 export function withPlayed(played: PlayedToday | undefined, day: number, key: string): PlayedToday {
+  if (played && played.day > day) return played;
   const keys = played?.day === day ? played.keys : [];
   return { day, keys: keys.includes(key) ? [...keys] : [...keys, key] };
 }

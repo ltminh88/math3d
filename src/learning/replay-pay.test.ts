@@ -55,6 +55,8 @@ describe('played-today set', () => {
       day: DAY,
       keys: [lessonPlayKey(1)],
     });
+    const today = withPlayed(undefined, DAY, stage1);
+    expect(withPlayed(today, DAY - 1, lessonPlayKey(1))).toEqual(today);
     const twice = withPlayed(withPlayed(undefined, DAY, stage1), DAY, stage1);
     expect(twice).toEqual({ day: DAY, keys: [stage1] });
   });
@@ -108,17 +110,18 @@ describe('replay coins', () => {
     setRunReplayHalf(true);
     const recorder = createSessionRecorder({
       profileId: 'p1',
-      levelId: 'island',
+      levelId: 'daily',
       sessionNo: 1,
       getStat: () => undefined,
       now: () => 1000,
       newId: () => 'b1',
-      coinKind: 'E',
     });
-    recorder.recordQuestion(outcome({ factKey: 'sk:en-word-1' }));
-    recorder.recordQuestion(outcome({ factKey: 'mul:2x4', coinKind: undefined }));
+    recorder.recordQuestion(outcome({ factKey: 'sk:en-word-1', coinKind: 'E' }));
+    recorder.recordQuestion(outcome({ factKey: 'sk:en-word-2', coinKind: 'E' }));
+    recorder.recordQuestion(outcome({ factKey: 'mul:2x4' }));
     const { delta } = recorder.finish();
     expect(delta.eCoins).toBe(4);
-    expect(delta.xp).toBe(20);
+    expect(delta.coins).toBe(2);
+    expect(delta.xp).toBe(30);
   });
 });
