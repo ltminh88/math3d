@@ -109,3 +109,14 @@ coin line, only on a half-pay run.
   `String(runs * 30)` → `String(30 + (runs - 1) * 12)` and update the comment at :418-424 (first
   run of the day 6 × 5 = 30, every same-day replay 6 × 2 = 12); :470 `'+30 xu'` → `'+12 xu'`;
   :471 `'60'` → `'42'`.
+
+## Owner approved (Q28): e2e specs updated
+
+- Merged origin/main (conflicts were import lines only in `level-host-ports.ts` and
+  `lesson-practice.ts`: kept both `replay-pay` and `run-start-seed`).
+- Applied the values above. In lesson B2, the final screen is always a replay (13 skills never fit
+  one 6-item run), so `'+12 xu'` holds there.
+- `npx tsc --noEmit` 0, `npm run lint` 0, `npx vitest run src/learning src/store src/ui
+  src/levels/shared` 0 (162 files, 1198 tests), e2e desktop-chromium (daily-practice,
+  lesson-practice, daily-practice-english, shop-purchase, two-profiles-reward-rule,
+  english-stage-map) exit 0, 48 passed.
