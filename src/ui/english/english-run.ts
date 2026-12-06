@@ -183,7 +183,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
     createItemPlanner({
       skills: [...unit.skillIds, ...stageMapSkills(port.book, port.stage)],
       stats: learning.stats(),
-      seed: learning.sessionNo,
+      seed: learning.runSeed ?? learning.sessionNo,
       rounds,
       earlierSkills: reviewApplies ? earlierSkillIds(port.book, port.stage) : undefined,
     }),
