@@ -1431,10 +1431,6 @@
       "text": "I can dance",
       "hash": "e384b602366c"
     },
-    "i-can-play": {
-      "text": "I can play",
-      "hash": "3cc3a58a3437"
-    },
     "i-can-draw-a-cat": {
       "text": "I can draw a cat",
       "hash": "ad299cbe8c6e"
@@ -1510,6 +1506,10 @@
     "i-am-quiet": {
       "text": "I am quiet",
       "hash": "d5f65a977013"
+    },
+    "i-can-eat-an-apple": {
+      "text": "I can eat an apple",
+      "hash": "6955ada380c7"
     }
   }
 }

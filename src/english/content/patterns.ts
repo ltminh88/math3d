@@ -49,7 +49,7 @@ export const ENGLISH_PATTERN_SENTENCES: Readonly<
     ['I', 'can', 'write'],
     ['I', 'can', 'draw'],
     ['I', 'can', 'dance'],
-    ['I', 'can', 'play'],
+    ['I', 'can', 'eat', 'an', 'apple'],
     ['I', 'can', 'draw', 'a', 'cat'],
   ],
   'i-see': [

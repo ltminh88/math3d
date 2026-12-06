@@ -14,7 +14,7 @@ Branch `reviewer/e7-cec-sentences`, on `origin/main` `1720bfd9`. Local commit on
 | this-is | 1 | This is my brother · This is a duck · This is my bike |
 | i-like | 1 | I like bananas · I like cake · I like books |
 | i-have | 2 | I have a hat · I have an egg · I have a guitar |
-| i-can | 3 | I can dance · I can play · I can draw a cat |
+| i-can | 3 | I can dance · I can eat an apple · I can draw a cat |
 | i-see | 4 | I see the moon · I see a mouse · I see an owl |
 | what-is | 5 | It is a rabbit (What is this?) · It is a robot (What is that?) · It is a tiger (What is this?) |
 | my-favourite | 6 | My favourite drink is water · My favourite animal is a whale · My favourite toy is a kite |
@@ -72,3 +72,6 @@ In-run repeats unchanged (119, all forced). Small ±1 shifts on letter stages 10
 - The phase's success metric "`en-pattern-*` distinct 10/14 → ≥ 15/≥ 20" has no per-skill column in the E1 report; the stage rows above are what the meter gives.
 - Venv at `/tmp/kk-venv-cec` (deleted after). `generate-clips.mjs` reads `items.json`, so `npx tsx tools/english-audio/collect-items.ts --book cec` must run first (the recipe does not say so).
 - Independent content review (recipe step 10) not done here.
+
+## Review fix (B1)
+`I can play` → `I can eat an apple` (`play` is taught at stage 4, i-can starts at stage 3; `eat` is a stage-3 action, `apple` A–D). One new clip, orphan `i-can-play-3cc3a58a.mp3` deleted, stale `i-can-play` manifest entry removed by hand (the generator merges the manifest and never prunes). T5 digest `691ed8f6` → `f1556328`. tsc 0, lint 0, `npx vitest run src/english tools/english-audio` 0 (553 passed). Repeat report not regenerated for this one-sentence swap.
