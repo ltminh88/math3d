@@ -61,7 +61,9 @@ describe('mapStageListHtml', () => {
     expect(real).toContain('Qua chặng 16 của LOOK để mở');
     for (let stage = 4; stage <= 21; stage++)
       expect(real).toContain(`disabled data-replay-level="look-wb" data-replay-stage="${stage}"`);
-    expect(real.match(/Sắp ra mắt/g)).toHaveLength(18);
+    expect(real).toContain('Qua chặng 17 của LOOK để mở');
+    expect(real).toContain('Qua chặng 52 của LOOK để mở');
+    expect(real).not.toContain('Sắp ra mắt');
     globalThis.__LOOK_WB_READY__ = true;
     const html = mapStageListHtml({
       levelId: 'look-wb',

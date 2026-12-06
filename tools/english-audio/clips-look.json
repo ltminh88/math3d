@@ -3803,10 +3803,6 @@
       "text": "Sick people go to the hospital.",
       "hash": "2690e18008e1"
     },
-    "there-s-a-giraffe-at-the-zoo": {
-      "text": "There's a giraffe at the zoo.",
-      "hash": "bc40eb44f887"
-    },
     "we-wait-at-the-bus-stop": {
       "text": "We wait at the bus stop.",
       "hash": "c6b6ad46d64a"
@@ -4418,6 +4414,10 @@
     "these-are-my-arms": {
       "text": "These are my arms.",
       "hash": "537c3232f902"
+    },
+    "we-go-to-the-zoo": {
+      "text": "We go to the zoo.",
+      "hash": "33defb07f080"
     }
   }
 }
