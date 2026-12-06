@@ -1680,12 +1680,12 @@
     "seed": false
   },
   {
-    "text": "Who is he? He's a pilot",
+    "text": "Who is she? She's a pilot",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "Who is she? She's a nurse",
+    "text": "Who is he? He's a nurse",
     "kind": "sentence",
     "seed": false
   },
@@ -1780,7 +1780,7 @@
     "seed": false
   },
   {
-    "text": "What body part is this? This is my hair",
+    "text": "What body part is this? These are my arms",
     "kind": "sentence",
     "seed": false
   },
@@ -2130,7 +2130,7 @@
     "seed": false
   },
   {
-    "text": "Yes, he is. Is he a firefighter",
+    "text": "Yes, she is. Is she a firefighter",
     "kind": "sentence",
     "seed": false
   },
@@ -2486,6 +2486,21 @@
   },
   {
     "text": "How are you? I am tired",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How old are you? I am seven",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How old are you? I am eight",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How old are you? I am nine",
     "kind": "sentence",
     "seed": false
   },
@@ -2955,12 +2970,12 @@
     "seed": false
   },
   {
-    "text": "He's a pilot.",
+    "text": "She's a pilot.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "She's a nurse.",
+    "text": "He's a nurse.",
     "kind": "sentence",
     "seed": false
   },
@@ -3000,7 +3015,7 @@
     "seed": false
   },
   {
-    "text": "Is he a firefighter?",
+    "text": "Is she a firefighter?",
     "kind": "sentence",
     "seed": false
   },
@@ -3145,7 +3160,7 @@
     "seed": false
   },
   {
-    "text": "This is my hair.",
+    "text": "These are my arms.",
     "kind": "sentence",
     "seed": false
   },
