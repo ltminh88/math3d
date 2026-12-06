@@ -1,10 +1,14 @@
-// The 12 Look reading texts (Phase 2B, self-written): one per unit, a small
+// The Look reading texts (Phase 2B, self-written), stored by unit in
+// look-reading-texts-u1-u6.ts and look-reading-texts-u7-u12.ts: each a small
 // own scene about the unit's topic — never a paraphrase of the book's
 // reading pages. Each text is 2–3 lines of ≤ 6 words, present tense, with
 // words only from the unit + earlier banks + the phonics words + the
 // function-word allowlist (see the schema test); each question has 2–3
 // choices and exactly one correct answer. 3B turns each question into one
 // read-and-answer item (one line per speaker button).
+import { LOOK_READING_TEXTS_U1_U6 } from './look-reading-texts-u1-u6';
+import { LOOK_READING_TEXTS_U7_U12 } from './look-reading-texts-u7-u12';
+
 export interface LookReadingQuestion {
   readonly prompt: string;
   readonly choices: readonly string[];
@@ -17,138 +21,8 @@ export interface LookReadingText {
   readonly questions: readonly LookReadingQuestion[];
 }
 
-/** Unit number (1–12) → its reading text. */
+/** Every reading text, ordered by unit (1–12). */
 export const LOOK_READING_TEXTS: readonly LookReadingText[] = [
-  {
-    unit: 1,
-    lines: ['This is my bag.', 'It is red.', 'My book is in the bag.'],
-    questions: [
-      { prompt: 'What color is the bag?', choices: ['red', 'blue', 'green'], answer: 'red' },
-      { prompt: 'What is in the bag?', choices: ['book', 'bed', 'lion'], answer: 'book' },
-    ],
-  },
-  {
-    unit: 2,
-    lines: ['My ball is red.', 'It is big.', 'I like my ball.'],
-    questions: [
-      { prompt: 'What is big and red?', choices: ['ball', 'doll', 'kite'], answer: 'ball' },
-      { prompt: 'What do I like?', choices: ['ball', 'car', 'train'], answer: 'ball' },
-    ],
-  },
-  {
-    unit: 3,
-    lines: ['He is a teacher.', 'She is a doctor.', 'I like my teacher.'],
-    questions: [
-      {
-        prompt: 'Who is a teacher?',
-        choices: ['he', 'she', 'they'],
-        answer: 'he',
-      },
-      {
-        prompt: 'Who is a doctor?',
-        choices: ['she', 'he', 'they'],
-        answer: 'she',
-      },
-    ],
-  },
-  {
-    unit: 4,
-    lines: ['This is my mom.', 'She has a big bag.', 'I like my mom.'],
-    questions: [
-      { prompt: 'Who has a big bag?', choices: ['mom', 'dad', 'baby'], answer: 'mom' },
-      { prompt: 'What is big?', choices: ['bag', 'book', 'pen'], answer: 'bag' },
-    ],
-  },
-  {
-    unit: 5,
-    lines: ['My hand is big.', 'I have two hands.', 'I like my hands.'],
-    questions: [
-      {
-        prompt: 'How many hands do I have?',
-        choices: ['two', 'three', 'ten'],
-        answer: 'two',
-      },
-      { prompt: 'What is big?', choices: ['hand', 'nose', 'mouth'], answer: 'hand' },
-    ],
-  },
-  {
-    unit: 6,
-    lines: ['This is my kitchen.', 'The table is in the kitchen.', 'I like my kitchen.'],
-    questions: [
-      {
-        prompt: 'Where is the table?',
-        choices: ['kitchen', 'bedroom', 'bathroom'],
-        answer: 'kitchen',
-      },
-      {
-        prompt: 'What is in the kitchen?',
-        choices: ['table', 'garden', 'bath'],
-        answer: 'table',
-      },
-    ],
-  },
-  {
-    unit: 7,
-    lines: ['There is a big park.', 'My school is near the park.', 'I like the park.'],
-    questions: [
-      { prompt: 'What is big?', choices: ['park', 'pen', 'cup'], answer: 'park' },
-      {
-        prompt: 'What is near the park?',
-        choices: ['school', 'sun'],
-        answer: 'school',
-      },
-    ],
-  },
-  {
-    unit: 8,
-    lines: ['This is a cow.', 'The cow can run.', 'I like the cow.'],
-    questions: [
-      { prompt: 'What can the cow do?', choices: ['run', 'sing', 'fly'], answer: 'run' },
-      { prompt: 'What do I like?', choices: ['cow', 'pig', 'duck'], answer: 'cow' },
-    ],
-  },
-  {
-    unit: 9,
-    lines: ['This is my dress.', 'It is blue.', 'I like my dress.'],
-    questions: [
-      {
-        prompt: 'What color is the dress?',
-        choices: ['blue', 'red', 'pink'],
-        answer: 'blue',
-      },
-      { prompt: 'What do I like?', choices: ['dress', 'shirt', 'hat'], answer: 'dress' },
-    ],
-  },
-  {
-    unit: 10,
-    lines: ['Milk is white.', 'I like bread and milk.'],
-    questions: [
-      { prompt: 'What is white?', choices: ['milk', 'apples', 'juice'], answer: 'milk' },
-      { prompt: 'What do I like?', choices: ['bread', 'fish', 'eggs'], answer: 'bread' },
-    ],
-  },
-  {
-    unit: 11,
-    lines: ['This is the beach.', 'The sea is blue.', 'I like the sea.'],
-    questions: [
-      { prompt: 'What is blue?', choices: ['sea', 'sand', 'sun'], answer: 'sea' },
-      { prompt: 'What do I like?', choices: ['sea', 'sand', 'crab'], answer: 'sea' },
-    ],
-  },
-  {
-    unit: 12,
-    lines: ['I play soccer.', 'I like soccer.'],
-    questions: [
-      {
-        prompt: 'What do I play?',
-        choices: ['soccer', 'bike', 'book'],
-        answer: 'soccer',
-      },
-      {
-        prompt: 'What do I like?',
-        choices: ['soccer', 'basketball', 'bike'],
-        answer: 'soccer',
-      },
-    ],
-  },
+  ...LOOK_READING_TEXTS_U1_U6,
+  ...LOOK_READING_TEXTS_U7_U12,
 ];
