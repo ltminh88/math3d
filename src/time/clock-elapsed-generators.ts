@@ -1,4 +1,5 @@
-// Elapsed minutes between two clocks and ordering digital times.
+// Elapsed minutes between two clocks and ordering digital times (M5: or the times of
+// three things in one child's day, day-activity-clock-generators.ts).
 // (Phase 6: tách từ clock-generators.ts — đọc/xem giờ ở clock-read-generators.ts.)
 // Toán P6: clock-elapsed-minutes also draws the end-after / start-before forms
 // (clock-end-start-generators.ts); the duration form keeps half of the draws.
@@ -6,7 +7,8 @@ import { pick, shuffle } from '../learning/seeded-rng';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
 import { type Candidate, numberChoiceStep, ref } from '../reasoning/reasoning-distractors';
 import { endStartItem } from './clock-end-start-generators';
-import { clockScene, labelChoiceStep, seqLabel, timeItem, timeSceneItem } from './time-distractors';
+import { dayOrderItem, orderSeqStep } from './day-activity-clock-generators';
+import { clockScene, timeItem, timeSceneItem } from './time-distractors';
 import { clock12, digitalText } from './time-ranges';
 import type { TimeGenerator } from './time-scene-types';
 
@@ -50,7 +52,14 @@ export const clockElapsedMinutes: TimeGenerator = (rng, tier) => {
   );
 };
 
+/** times-order-digital: bare times, or the times of three things one child does (M5). */
+const ORDER_FORMS: readonly FormOption<'times' | 'day'>[] = [
+  { form: 'times', minTier: 1 },
+  { form: 'day', minTier: 1 },
+];
+
 export const timesOrderDigital: TimeGenerator = (rng, tier) => {
+  if (pickForm(rng, tier, ORDER_FORMS) === 'day') return dayOrderItem(rng, tier);
   // Three distinct 24h times: T1 hour-only far apart, T2 mixed minutes, T3 close together.
   let times: { h: number; m: number }[];
   if (tier === 1) {
@@ -89,34 +98,5 @@ export const timesOrderDigital: TimeGenerator = (rng, tier) => {
     b: digitalText(shuffled[1]?.h ?? 0, shuffled[1]?.m ?? 0),
     c: digitalText(shuffled[2]?.h ?? 0, shuffled[2]?.m ?? 0),
   });
-  const correctSeq = seqLabel(
-    digitalText(sorted[0]?.h ?? 0, sorted[0]?.m ?? 0),
-    digitalText(sorted[1]?.h ?? 0, sorted[1]?.m ?? 0),
-    digitalText(sorted[2]?.h ?? 0, sorted[2]?.m ?? 0),
-  );
-  const PERMS = [
-    [0, 2, 1],
-    [1, 0, 2],
-    [1, 2, 0],
-    [2, 0, 1],
-    [2, 1, 0],
-  ] as const;
-  const perms = shuffle(
-    rng,
-    PERMS.map(([a, b, c]) => [sorted[a], sorted[b], sorted[c]]),
-  ).slice(0, 3);
-  const step = labelChoiceStep(
-    rng,
-    ref('askOrder'),
-    correctSeq,
-    perms.map((seq) => ({
-      value: seqLabel(
-        digitalText(seq[0]?.h ?? 0, seq[0]?.m ?? 0),
-        digitalText(seq[1]?.h ?? 0, seq[1]?.m ?? 0),
-        digitalText(seq[2]?.h ?? 0, seq[2]?.m ?? 0),
-      ),
-      misconception: 'wrong-order' as const,
-    })),
-  );
-  return timeItem('times-order-digital', tier, story, [step]);
+  return timeItem('times-order-digital', tier, story, [orderSeqStep(rng, ref('askOrder'), sorted)]);
 };

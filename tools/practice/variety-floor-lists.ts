@@ -79,16 +79,9 @@ export const VARIETY_TODO: Readonly<Record<VarietyPhase, readonly string[]>> = {
     'meas-area-equal',
     'meas-area-rect',
   ],
-  // M4 done: the 7 meas-len-* forms (62 → 55), then meas-ruler-read and
-  // meas-mm-convert (55 → 53) meet the floor — removed from the list.
+  // M4 and M5 done: their forms meet the floor and left the list.
   M4: [],
-  M5: [
-    'clock-read-minute',
-    'times-order-digital',
-    'calendar-weekday',
-    'calendar-days-between',
-    'fraction-of-set-number',
-  ],
+  M5: [],
   M6: [
     'num-compare-1000',
     'num-compare-10000',

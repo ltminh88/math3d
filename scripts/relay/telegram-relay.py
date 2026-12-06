@@ -208,10 +208,13 @@ def waiter_alive():
 
 
 def poll(env, hold=0):
-    state = load_state()
-    updates = api(env, 'getUpdates', {'offset': state['offset'], 'timeout': hold,
+    offset = load_state()['offset']
+    updates = api(env, 'getUpdates', {'offset': offset, 'timeout': hold,
                                       'allowed_updates': json.dumps(['message'])},
                   timeout=hold + 15)
+    # The long poll can block for most of an hour while `ask` adds questions;
+    # re-read so this save does not drop them.
+    state = load_state()
     results = []
     for update in updates:
         state['offset'] = update['update_id'] + 1
