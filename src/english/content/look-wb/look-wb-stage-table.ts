@@ -15,10 +15,11 @@ export interface LookWbStageRow {
 }
 
 /**
- * Stages whose finished content a child may play: the owner opened Starter, U1 and U2. A stage
- * listed here is the only switch (the units read it too).
+ * Stages whose finished content a child may play: the owner opened all 21 stages (each still opens
+ * only after 2 stars on its LOOK prerequisite stage). A stage listed here is the only switch (the
+ * units read it too).
  */
-export const LOOK_WB_READY_STAGES: readonly number[] = [1, 2, 3];
+export const LOOK_WB_READY_STAGES: readonly number[] = Array.from({ length: 21 }, (_, i) => i + 1);
 
 function lessonBlocks(): LookWbStageRow[] {
   const rows: LookWbStageRow[] = [];

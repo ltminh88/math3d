@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-06 — Vở bài tập LOOK mở đủ 21 chặng
+
+- LOOK workbook: `LOOK_WB_READY_STAGES` = stages 1–21 (owner decision Q26 = A). Each stage still
+  opens only at 2★ on its LOOK prerequisite stage (stage 4 needs LOOK 17 … stage 21 needs 52);
+  no stage reads "Sắp ra mắt" any more.
+- Content fixes from the stages 4–21 review: picture fill never asks for a word its picture does
+  not show (head 🙂, kitchen 🍳, garden) and never offers "house" when the answer is a room;
+  `pants`/`jeans`, `dress`/`skirt` and `hand`/`finger`/`thumb` never share a board; the zoo
+  sentence is now "We go to the zoo." (new clip); "gay" joins the word-search filler blocklist.
+
 ## 2026-12-05 — Real rewards: parent PIN, gift card and gift history
 
 Plan: `plans/261205-1310-real-reward-delivery-status/` phase 2.
