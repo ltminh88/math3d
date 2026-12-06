@@ -6,6 +6,7 @@ import { measAreaCountForms } from './area-cm2-generators';
 import { measAreaCount, measAreaEqual } from './area-count-generators';
 import { measAreaRect, measAreaSquare } from './area-square-generators';
 import { measMmConvert, measRulerRead } from './length-and-unit-generators';
+import { measMmConvertForms, measRulerReadForms } from './length-ruler-mm-story-forms';
 import { measGram, measGramCalc } from './mass-generators';
 import {
   measPerimeterPolygon,
@@ -43,6 +44,9 @@ export const isMeasurementSkill = (id: string): boolean => id in GENERATORS;
 /** Math plan Phase 11: cm² forms only the dialog draws (the workshop tiles a floor instead). */
 const DIALOG_FORMS: Readonly<Record<string, GeoGenerator>> = {
   'meas-area-count': measAreaCountForms,
+  // Question-variety M4: a named child measures (ruler, cm ↔ mm T2+).
+  'meas-ruler-read': measRulerReadForms,
+  'meas-mm-convert': measMmConvertForms,
 };
 
 /** The item the lesson / daily dialog shows. Pure and deterministic for a seeded `rng`;

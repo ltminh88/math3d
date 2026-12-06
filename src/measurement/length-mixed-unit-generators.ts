@@ -2,7 +2,13 @@
 // Bug values come from the catalogue, so a bug and its value can never drift apart.
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
-import { type Candidate, numberStep, reasoningItem, ref } from '../reasoning/reasoning-distractors';
+import {
+  type Candidate,
+  numberStep,
+  pickName,
+  reasoningItem,
+  ref,
+} from '../reasoning/reasoning-distractors';
 import type { Misconception } from '../reasoning/reasoning-types';
 import {
   bugMixedPair,
@@ -11,6 +17,8 @@ import {
   lenQtyChoiceStep,
   lenTextChoiceStep,
 } from './length-bug-catalogue';
+import { pickLengthForm } from './length-forms';
+import { pickFittingObject, unitWord } from './length-objects';
 import { type LengthItem, ladderScene, lengthItem } from './length-scene-types';
 import { formatMixed, type LengthUnit, MM_PER_UNIT, mixedToMm } from './length-units';
 
@@ -50,22 +58,26 @@ function pickMixed(rng: Rng, ladder: number): Mixed {
 
 /** meas-len-mixed: 1 m 5 cm <-> 105 cm, both ways. */
 export const measLenMixed = (rng: Rng, tier: SkillTier, ladder: number): LengthItem => {
+  const asStory = pickLengthForm(rng, tier, 'meas-len-mixed') === 'story';
   const m = pickMixed(rng, ladder);
   const to: LengthUnit = m.smallUnit;
   const total = mixedMm(m) / MM_PER_UNIT[to];
   const scene = ladderScene(m.bigUnit, m.smallUnit);
-  const storyToSingle = ref('lenMixedToSingle', {
-    a: m.big,
-    ua: m.bigUnit,
-    b: m.small,
-    ub: m.smallUnit,
-    to,
-  });
+  // M4: a child measured a real object of this length (both units natural for it).
+  const item = asStory
+    ? pickFittingObject(rng, { mms: [mixedMm(m)], units: [m.bigUnit, m.smallUnit] })
+    : null;
+  const who = item ? pickName(rng) : '';
+  const nums = { a: m.big, ua: m.bigUnit, b: m.small, ub: m.smallUnit, to };
+  const storyToSingle = item
+    ? ref('lenMixedToSingleStory', { who, item, ...nums })
+    : ref('lenMixedToSingle', nums);
+  const ask = item ? ref('askLenHowLongIn', { item, toWord: unitWord(to) }) : ref('askNumber');
   // Direction A: mixed -> single. Number step at tier 1, bug choices above.
   if (tier === 1 || rng() < 0.5) {
     if (tier === 1)
       return lengthItem(
-        reasoningItem('meas-len-mixed', tier, storyToSingle, [numberStep(ref('askNumber'), total)]),
+        reasoningItem('meas-len-mixed', tier, storyToSingle, [numberStep(ask, total)]),
         scene,
       );
     const candidates = dedupeCandidates(
@@ -77,13 +89,16 @@ export const measLenMixed = (rng: Rng, tier: SkillTier, ladder: number): LengthI
     );
     return lengthItem(
       reasoningItem('meas-len-mixed', tier, storyToSingle, [
-        lenQtyChoiceStep(rng, ref('askNumber'), total, to, candidates),
+        lenQtyChoiceStep(rng, ask, total, to, candidates),
       ]),
       scene,
     );
   }
   // Direction B: single -> mixed. Options are mixed pairs, as text.
-  const story = ref('lenMixedFromSingle', { n: total, from: to, to: m.bigUnit, to2: m.smallUnit });
+  const fromNums = { n: total, from: to, to: m.bigUnit, to2: m.smallUnit };
+  const story = item
+    ? ref('lenMixedFromSingleStory', { who, item, ...fromNums })
+    : ref('lenMixedFromSingle', fromNums);
   const correctPair = { big: m.big, small: m.small };
   const wrongPairs: { pair: { big: number; small: number }; bug: Misconception }[] = [];
   const factor = bugMixedPair('unit-factor', mixedMm(m), m.bigUnit, m.smallUnit);

@@ -153,6 +153,14 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
     expectObjectFits(i.story.params?.x as string, 10 * p(i, 'a'));
     expectObjectFits(i.story.params?.y as string, p(i, 'b'));
   },
+  // M4 (T28): the measuring-child story keeps the legacy params and answers,
+  // so its key may be one of [legacy, story].
+  rulerOwnCm: (i) => ORACLE.rulerCm?.(i),
+  rulerOwnMm: (i) => ORACLE.rulerMm?.(i),
+  rulerOwnShift: (i) => ORACLE.rulerShift?.(i),
+  rulerOwnChoose: (i) => ORACLE.rulerChooseDrawing?.(i),
+  compareCmMmKids: (i) => ORACLE.compareCmMm?.(i),
+  diffCmMmKids: (i) => ORACLE.diffCmMm?.(i),
   balanceRead: (i) => {
     expect(scene(i, 'balance').count).toBe(1);
     expect(last(i)).toBe(sum(scene(i, 'balance').weights));

@@ -5,18 +5,13 @@
 // Dynamically imported from practice-run.ts, so the widgets, the speaker and
 // their CSS stay out of the daily dialog's chunk until the first English item.
 import './english-widgets.css';
-import { lookUnitForSkill } from '../../english/content/look/look-units';
-import { unitForSkill } from '../../english/content/units';
 import type { EnglishAttempt } from '../../english/engine/answer-check';
 import { checkAnswer } from '../../english/engine/answer-check';
 import { englishWrongFeedback } from '../../english/engine/english-wrong-feedback';
-import { generateItem } from '../../english/engine/item-generators';
-import { kindsForSkill } from '../../english/engine/item-planner';
-import type { EnglishItemKind, EnglishSkillId } from '../../english/english-types';
+import type { EnglishSkillId } from '../../english/english-types';
 import { COINS_PER_CORRECT, questionReward, traceTier } from '../../learning/scoring';
 import type { Rng } from '../../learning/seeded-rng';
 import type { QuestionOutcome } from '../../learning/session-recorder';
-import { skillTierOf } from '../../learning/skill-tiers';
 import { StepMissBudget } from '../../levels/shared/step-miss-budget';
 import { appSettings } from '../../store/app-settings';
 import { activeLearner } from '../active-learner';
@@ -25,7 +20,8 @@ import { skillItemHtml } from '../daily-skill-item';
 import { gameState } from '../game-state';
 import { byId } from '../icons';
 import { announce } from '../kit/aria-announcer';
-import { englishBookOfSkill, englishDailyOutcome } from './english-daily-outcome';
+import { drawDailyEnglishItem } from './english-daily-item-draw';
+import { englishDailyOutcome } from './english-daily-outcome';
 import {
   dailySpeaker,
   dailyWidgetSpeech,
@@ -58,21 +54,13 @@ export function mountEnglishDailyItem(opts: {
   box: number;
   isLast: boolean;
   rng: Rng;
+  /** Fingerprints the child saw lately (the skill's `seen`, then this run's shown). */
+  seen: readonly number[];
   signal: AbortSignal;
   cb: EnglishDailyItemCallbacks;
-}): { destroy(): void } {
-  const { skillId, box, isLast, rng, signal, cb } = opts;
-  // Look skills build from their Look home unit; CEC skills from the CEC one.
-  const unit =
-    englishBookOfSkill(skillId) === 'cec' ? unitForSkill(skillId) : lookUnitForSkill(skillId);
-  // 3A: trace skills mount the compact pad — the pad fits the dialog, so
-  // trace-letter stays in the kind draw (gated per book by the stage map).
-  // A trace skill lives in no unit, so the unit below is the stage-8 review
-  // unit and the generator draws a random letter (R238-accepted).
-  const kinds = kindsForSkill(skillId);
-  if (kinds.length === 0) throw new Error('mountEnglishDailyItem: no daily kind');
-  const kind = kinds[Math.floor(rng() * kinds.length)] as EnglishItemKind;
-  const item = generateItem(skillId, kind, skillTierOf({ box }), unit, rng);
+}): { destroy(): void; readonly fingerprint: number } {
+  const { skillId, box, isLast, rng, seen, signal, cb } = opts;
+  const { item, fingerprint } = drawDailyEnglishItem(skillId, box, rng, seen);
   const budget = new StepMissBudget();
   const startedAt = performance.now();
   const wrongAnswers: number[] = [];
@@ -128,6 +116,7 @@ export function mountEnglishDailyItem(opts: {
       usedHint: result.usedHint,
       wrongAnswers,
       missCount,
+      seenFingerprint: fingerprint,
     });
     cb.onAnswered(outcome);
     say(tei(correct ? 'correct' : 'revealed'), correct ? 'success' : 'gentle');
@@ -234,6 +223,7 @@ export function mountEnglishDailyItem(opts: {
   );
 
   return {
+    fingerprint,
     destroy: () => {
       widget?.destroy();
       clearLive();

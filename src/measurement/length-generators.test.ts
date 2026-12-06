@@ -265,6 +265,16 @@ const ORACLE: Record<string, (item: ReasoningItem, tier: SkillTier, seed: number
       expect(pair, where).toEqual(want);
     }
   },
+  // M4 (T28): the measured-object situation keeps each legacy item's params
+  // and answer, so the story key may be one of [legacy, story].
+  lenLadderStory: (item, tier, seed) => ORACLE.lenLadder?.(item, tier, seed),
+  lenConvertStory: lenConvertOracle,
+  lenConvertFarStory: lenConvertOracle,
+  lenCompareStory: (item, tier, seed) => ORACLE.lenCompare?.(item, tier, seed),
+  lenOrderStory: (item, tier, seed) => ORACLE.lenOrder?.(item, tier, seed),
+  lenChooseStory: (item, tier, seed) => ORACLE.lenChooseObj?.(item, tier, seed),
+  lenMixedToSingleStory: (item, tier, seed) => ORACLE.lenMixedToSingle?.(item, tier, seed),
+  lenMixedFromSingleStory: (item, tier, seed) => ORACLE.lenMixedFromSingle?.(item, tier, seed),
   lenAddStory: (item, tier, seed) => addSubOracle(item, tier, seed, true),
   lenSubStory: (item, tier, seed) => addSubOracle(item, tier, seed, false),
   lenAddMixedStory: (item, tier, seed) => addSubMixedOracle(item, tier, seed, true),
@@ -453,7 +463,7 @@ describe('length generators', () => {
         `ladder #${seed}`,
       ).toHaveLength(2);
       const mixed = lengthItemForSkill('meas-len-mixed', mulberry32(seed), 1);
-      if (mixed.story.key === 'lenMixedToSingle')
+      if (mixed.story.key === 'lenMixedToSingle' || mixed.story.key === 'lenMixedToSingleStory')
         expect([ps(mixed, 'ua'), ps(mixed, 'ub')], `mixed #${seed}`).not.toContain('m');
       else expect(ps(mixed, 'to'), `mixed #${seed}`).not.toBe('m');
       const choose = lengthItemForSkill('meas-len-choose-unit', mulberry32(seed), 1);

@@ -77,6 +77,15 @@ describe('workbook rules for the shared LOOK generators', () => {
     }
   });
 
+  it('a review stage reads only texts of the units it reviews', () => {
+    for (const row of LOOK_WB_STAGE_TABLE.filter((r) => r.kind === 'review')) {
+      for (const reading of lookWbReadings(lookWbUnitForStage(row.stage))) {
+        const unit = LOOK_READING_TEXTS.find((t) => t.lines === reading.lines)?.unit;
+        expect(row.wordUnits, `stage ${row.stage}: ${reading.lines.join(' ')}`).toContain(unit);
+      }
+    }
+  });
+
   it('a review reads its own units’ texts, three choices each, never "What do I like?"', () => {
     const units = (stage: number) =>
       lookWbReadings(lookWbUnitForStage(stage)).map(

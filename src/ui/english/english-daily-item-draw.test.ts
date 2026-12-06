@@ -1,0 +1,74 @@
+// Daily practice seeds its rng from the day, so two daily runs on the same day
+// draw from the same rng. The English item must still avoid what the child saw
+// (the skill's `seen` + this run's shown), and the outcome must carry the shown
+// item's fingerprint so the recorder stores it.
+import { describe, expect, it } from 'vitest';
+import { englishItemFingerprint } from '../../english/engine/english-item-fingerprint';
+import type { EnglishSkillId } from '../../english/english-types';
+import { skillKey } from '../../learning/fact-key';
+import { mulberry32 } from '../../learning/seeded-rng';
+import { createSessionRecorder } from '../../learning/session-recorder';
+import { drawDailyEnglishItem } from './english-daily-item-draw';
+import { englishDailyOutcome } from './english-daily-outcome';
+
+const SAME_DAY_SEED = 20261206;
+
+const answerOf = (skillId: EnglishSkillId, seenFingerprint: number) =>
+  englishDailyOutcome({
+    skillId,
+    kind: 'listen-pick-picture',
+    learner: 'grade3',
+    ms: 1200,
+    correct: true,
+    firstTry: true,
+    usedHint: false,
+    wrongAnswers: [],
+    missCount: 0,
+    seenFingerprint,
+  });
+
+describe('drawDailyEnglishItem', () => {
+  it.each(['en-words-a-d', 'en-look-u1-words'] as EnglishSkillId[])(
+    '%s: a second daily the same day does not repeat the first item',
+    (skillId) => {
+      const first = drawDailyEnglishItem(skillId, 1, mulberry32(SAME_DAY_SEED), []);
+      const second = drawDailyEnglishItem(skillId, 1, mulberry32(SAME_DAY_SEED), [
+        first.fingerprint,
+      ]);
+      expect(second.fingerprint).not.toBe(first.fingerprint);
+    },
+  );
+
+  it('the fingerprint is the shown item’s', () => {
+    const drawn = drawDailyEnglishItem('en-words-a-d', 1, mulberry32(3), []);
+    expect(drawn.fingerprint).toBe(englishItemFingerprint(drawn.item));
+  });
+
+  it('five same-day dailies, each remembering the last ones, show five different items', () => {
+    const seen: number[] = [];
+    for (let visit = 0; visit < 5; visit++) {
+      seen.push(
+        drawDailyEnglishItem('en-words-a-d', 1, mulberry32(SAME_DAY_SEED), seen).fingerprint,
+      );
+    }
+    expect(new Set(seen).size).toBe(5);
+  });
+});
+
+describe('englishDailyOutcome carries the seen fingerprint', () => {
+  it('the recorder stores it in the skill’s seen', () => {
+    const skillId: EnglishSkillId = 'en-words-a-d';
+    const recorder = createSessionRecorder({
+      profileId: 'p1',
+      levelId: 'daily',
+      sessionNo: 3,
+      getStat: () => undefined,
+      now: () => 1000,
+      newId: () => 'id',
+    });
+    const outcome = answerOf(skillId, 4242);
+    expect(outcome.seenFingerprint).toBe(4242);
+    recorder.recordQuestion(outcome);
+    expect(recorder.finish(true).local[skillKey(skillId)]?.seen).toEqual([4242]);
+  });
+});

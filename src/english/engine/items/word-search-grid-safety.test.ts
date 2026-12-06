@@ -28,7 +28,7 @@ const MUST_BLOCK = [
   ...'nig wog coon paki gook dyke kike anus anal homo nude boob cunt porn rape wank arse turd pube'.split(
     ' ',
   ),
-  ...'spic jap chink slut fuck shit dick cock tits sex'.split(' '),
+  ...'spic jap chink slut fuck shit dick cock tits sex gay'.split(' '),
   ...'dit buoi lon cac dcm dmm vcl dkm dml cmm deo cut'.split(' '),
 ];
 

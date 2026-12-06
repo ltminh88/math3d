@@ -46,8 +46,8 @@
       "stagesWithInRun": 1,
       "forcedInRun": 20,
       "stagesWithAvoidable": 0,
-      "seenPrev": 1060,
-      "seenPct": 0.262,
+      "seenPrev": 860,
+      "seenPct": 0.213,
       "poolBelowRounds": 0
     },
     {
@@ -58,8 +58,8 @@
       "stagesWithInRun": 1,
       "forcedInRun": 20,
       "stagesWithAvoidable": 0,
-      "seenPrev": 839,
-      "seenPct": 0.318,
+      "seenPrev": 726,
+      "seenPct": 0.275,
       "poolBelowRounds": 0
     },
     {
@@ -82,32 +82,44 @@
       "stagesWithInRun": 0,
       "forcedInRun": 0,
       "stagesWithAvoidable": 0,
-      "seenPrev": 221,
-      "seenPct": 0.307,
+      "seenPrev": 134,
+      "seenPct": 0.186,
       "poolBelowRounds": 0
     },
     {
       "group": "look-wb (all)",
-      "stages": 3,
-      "items": 240,
+      "stages": 21,
+      "items": 1800,
       "inRun": 0,
       "stagesWithInRun": 0,
       "forcedInRun": 0,
       "stagesWithAvoidable": 0,
-      "seenPrev": 15,
-      "seenPct": 0.063,
+      "seenPrev": 128,
+      "seenPct": 0.071,
       "poolBelowRounds": 0
     },
     {
       "group": "look-wb unit",
-      "stages": 3,
-      "items": 240,
+      "stages": 13,
+      "items": 1040,
       "inRun": 0,
       "stagesWithInRun": 0,
       "forcedInRun": 0,
       "stagesWithAvoidable": 0,
-      "seenPrev": 15,
-      "seenPct": 0.063,
+      "seenPrev": 74,
+      "seenPct": 0.071,
+      "poolBelowRounds": 0
+    },
+    {
+      "group": "look-wb review",
+      "stages": 8,
+      "items": 760,
+      "inRun": 0,
+      "stagesWithInRun": 0,
+      "forcedInRun": 0,
+      "stagesWithAvoidable": 0,
+      "seenPrev": 54,
+      "seenPct": 0.071,
       "poolBelowRounds": 0
     }
   ],
@@ -872,9 +884,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 6,
-      "seenPct": 0.075,
-      "distinct": 63,
+      "seenPrev": 4,
+      "seenPct": 0.05,
+      "distinct": 72,
       "poolBelowRounds": false
     },
     {
@@ -887,9 +899,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 6,
-      "seenPct": 0.075,
-      "distinct": 63,
+      "seenPrev": 4,
+      "seenPct": 0.05,
+      "distinct": 72,
       "poolBelowRounds": false
     },
     {
@@ -902,9 +914,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 2,
-      "seenPct": 0.025,
-      "distinct": 65,
+      "seenPrev": 0,
+      "seenPct": 0,
+      "distinct": 74,
       "poolBelowRounds": false
     },
     {
@@ -992,9 +1004,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 48,
-      "seenPct": 0.6,
-      "distinct": 32,
+      "seenPrev": 42,
+      "seenPct": 0.525,
+      "distinct": 38,
       "poolBelowRounds": false
     },
     {
@@ -1007,9 +1019,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 25,
-      "seenPct": 0.313,
-      "distinct": 55,
+      "seenPrev": 22,
+      "seenPct": 0.275,
+      "distinct": 58,
       "poolBelowRounds": false
     },
     {
@@ -1022,9 +1034,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 41,
-      "seenPct": 0.513,
-      "distinct": 37,
+      "seenPrev": 27,
+      "seenPct": 0.338,
+      "distinct": 46,
       "poolBelowRounds": false
     },
     {
@@ -1037,9 +1049,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 17,
-      "seenPct": 0.283,
-      "distinct": 43,
+      "seenPrev": 2,
+      "seenPct": 0.033,
+      "distinct": 51,
       "poolBelowRounds": false
     },
     {
@@ -1052,9 +1064,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 24,
-      "seenPct": 0.3,
-      "distinct": 56,
+      "seenPrev": 21,
+      "seenPct": 0.263,
+      "distinct": 58,
       "poolBelowRounds": false
     },
     {
@@ -1067,9 +1079,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 40,
-      "seenPct": 0.5,
-      "distinct": 38,
+      "seenPrev": 26,
+      "seenPct": 0.325,
+      "distinct": 47,
       "poolBelowRounds": false
     },
     {
@@ -1082,9 +1094,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 19,
-      "seenPct": 0.317,
-      "distinct": 41,
+      "seenPrev": 13,
+      "seenPct": 0.217,
+      "distinct": 47,
       "poolBelowRounds": false
     },
     {
@@ -1099,7 +1111,7 @@
       "forcedInRun": 0,
       "seenPrev": 0,
       "seenPct": 0,
-      "distinct": 94,
+      "distinct": 97,
       "poolBelowRounds": false
     },
     {
@@ -1112,9 +1124,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 24,
-      "seenPct": 0.3,
-      "distinct": 56,
+      "seenPrev": 21,
+      "seenPct": 0.263,
+      "distinct": 59,
       "poolBelowRounds": false
     },
     {
@@ -1127,9 +1139,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 41,
-      "seenPct": 0.513,
-      "distinct": 37,
+      "seenPrev": 27,
+      "seenPct": 0.338,
+      "distinct": 46,
       "poolBelowRounds": false
     },
     {
@@ -1142,9 +1154,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 19,
-      "seenPct": 0.317,
-      "distinct": 41,
+      "seenPrev": 15,
+      "seenPct": 0.25,
+      "distinct": 45,
       "poolBelowRounds": false
     },
     {
@@ -1157,9 +1169,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 24,
-      "seenPct": 0.3,
-      "distinct": 56,
+      "seenPrev": 22,
+      "seenPct": 0.275,
+      "distinct": 58,
       "poolBelowRounds": false
     },
     {
@@ -1172,9 +1184,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 40,
-      "seenPct": 0.5,
-      "distinct": 38,
+      "seenPrev": 26,
+      "seenPct": 0.325,
+      "distinct": 47,
       "poolBelowRounds": false
     },
     {
@@ -1187,9 +1199,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 19,
-      "seenPct": 0.317,
-      "distinct": 41,
+      "seenPrev": 13,
+      "seenPct": 0.217,
+      "distinct": 47,
       "poolBelowRounds": false
     },
     {
@@ -1204,7 +1216,7 @@
       "forcedInRun": 0,
       "seenPrev": 0,
       "seenPct": 0,
-      "distinct": 94,
+      "distinct": 97,
       "poolBelowRounds": false
     },
     {
@@ -1217,9 +1229,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 24,
-      "seenPct": 0.3,
-      "distinct": 56,
+      "seenPrev": 21,
+      "seenPct": 0.263,
+      "distinct": 59,
       "poolBelowRounds": false
     },
     {
@@ -1232,9 +1244,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 40,
-      "seenPct": 0.5,
-      "distinct": 38,
+      "seenPrev": 26,
+      "seenPct": 0.325,
+      "distinct": 47,
       "poolBelowRounds": false
     },
     {
@@ -1247,9 +1259,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 17,
-      "seenPct": 0.283,
-      "distinct": 43,
+      "seenPrev": 8,
+      "seenPct": 0.133,
+      "distinct": 49,
       "poolBelowRounds": false
     },
     {
@@ -1262,9 +1274,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 25,
-      "seenPct": 0.313,
-      "distinct": 55,
+      "seenPrev": 22,
+      "seenPct": 0.275,
+      "distinct": 58,
       "poolBelowRounds": false
     },
     {
@@ -1277,9 +1289,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 41,
-      "seenPct": 0.513,
-      "distinct": 37,
+      "seenPrev": 27,
+      "seenPct": 0.338,
+      "distinct": 46,
       "poolBelowRounds": false
     },
     {
@@ -1292,9 +1304,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 18,
-      "seenPct": 0.3,
-      "distinct": 42,
+      "seenPrev": 11,
+      "seenPct": 0.183,
+      "distinct": 48,
       "poolBelowRounds": false
     },
     {
@@ -1309,7 +1321,7 @@
       "forcedInRun": 0,
       "seenPrev": 0,
       "seenPct": 0,
-      "distinct": 96,
+      "distinct": 99,
       "poolBelowRounds": false
     },
     {
@@ -1352,9 +1364,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 19,
-      "seenPct": 0.317,
-      "distinct": 41,
+      "seenPrev": 15,
+      "seenPct": 0.25,
+      "distinct": 45,
       "poolBelowRounds": false
     },
     {
@@ -1397,9 +1409,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 19,
-      "seenPct": 0.317,
-      "distinct": 41,
+      "seenPrev": 13,
+      "seenPct": 0.217,
+      "distinct": 47,
       "poolBelowRounds": false
     },
     {
@@ -1457,9 +1469,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 17,
-      "seenPct": 0.283,
-      "distinct": 43,
+      "seenPrev": 8,
+      "seenPct": 0.133,
+      "distinct": 49,
       "poolBelowRounds": false
     },
     {
@@ -1502,9 +1514,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 19,
-      "seenPct": 0.317,
-      "distinct": 41,
+      "seenPrev": 8,
+      "seenPct": 0.133,
+      "distinct": 49,
       "poolBelowRounds": false
     },
     {
@@ -1562,9 +1574,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 19,
-      "seenPct": 0.317,
-      "distinct": 41,
+      "seenPrev": 13,
+      "seenPct": 0.217,
+      "distinct": 47,
       "poolBelowRounds": false
     },
     {
@@ -1607,9 +1619,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 19,
-      "seenPct": 0.317,
-      "distinct": 40,
+      "seenPrev": 15,
+      "seenPct": 0.25,
+      "distinct": 44,
       "poolBelowRounds": false
     },
     {
@@ -1652,9 +1664,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 5,
-      "seenPct": 0.063,
-      "distinct": 70,
+      "seenPrev": 0,
+      "seenPct": 0,
+      "distinct": 73,
       "poolBelowRounds": false
     },
     {
@@ -1669,7 +1681,277 @@
       "forcedInRun": 0,
       "seenPrev": 0,
       "seenPct": 0,
+      "distinct": 79,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "look-wb",
+      "stage": 4,
+      "title": "Ôn tập 1",
+      "kind": "review",
+      "rounds": 10,
+      "items": 100,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 0,
+      "seenPct": 0,
+      "distinct": 95,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "look-wb",
+      "stage": 5,
+      "title": "U3",
+      "kind": "unit",
+      "rounds": 8,
+      "items": 80,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 6,
+      "seenPct": 0.075,
+      "distinct": 74,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "look-wb",
+      "stage": 6,
+      "title": "U4",
+      "kind": "unit",
+      "rounds": 8,
+      "items": 80,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 15,
+      "seenPct": 0.188,
+      "distinct": 65,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "look-wb",
+      "stage": 7,
+      "title": "Ôn tập 2",
+      "kind": "review",
+      "rounds": 10,
+      "items": 100,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 21,
+      "seenPct": 0.21,
+      "distinct": 79,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "look-wb",
+      "stage": 8,
+      "title": "U5",
+      "kind": "unit",
+      "rounds": 8,
+      "items": 80,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 14,
+      "seenPct": 0.175,
+      "distinct": 66,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "look-wb",
+      "stage": 9,
+      "title": "U6",
+      "kind": "unit",
+      "rounds": 8,
+      "items": 80,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 8,
+      "seenPct": 0.1,
+      "distinct": 65,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "look-wb",
+      "stage": 10,
+      "title": "Ôn tập 3",
+      "kind": "review",
+      "rounds": 10,
+      "items": 100,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 0,
+      "seenPct": 0,
+      "distinct": 92,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "look-wb",
+      "stage": 11,
+      "title": "U7",
+      "kind": "unit",
+      "rounds": 8,
+      "items": 80,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 8,
+      "seenPct": 0.1,
+      "distinct": 69,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "look-wb",
+      "stage": 12,
+      "title": "U8",
+      "kind": "unit",
+      "rounds": 8,
+      "items": 80,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 7,
+      "seenPct": 0.088,
+      "distinct": 73,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "look-wb",
+      "stage": 13,
+      "title": "Ôn tập 4",
+      "kind": "review",
+      "rounds": 10,
+      "items": 100,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 12,
+      "seenPct": 0.12,
+      "distinct": 80,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "look-wb",
+      "stage": 14,
+      "title": "U9",
+      "kind": "unit",
+      "rounds": 8,
+      "items": 80,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 6,
+      "seenPct": 0.075,
+      "distinct": 74,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "look-wb",
+      "stage": 15,
+      "title": "U10",
+      "kind": "unit",
+      "rounds": 8,
+      "items": 80,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 0,
+      "seenPct": 0,
       "distinct": 76,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "look-wb",
+      "stage": 16,
+      "title": "Ôn tập 5",
+      "kind": "review",
+      "rounds": 10,
+      "items": 100,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 0,
+      "seenPct": 0,
+      "distinct": 85,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "look-wb",
+      "stage": 17,
+      "title": "U11",
+      "kind": "unit",
+      "rounds": 8,
+      "items": 80,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 0,
+      "seenPct": 0,
+      "distinct": 77,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "look-wb",
+      "stage": 18,
+      "title": "U12",
+      "kind": "unit",
+      "rounds": 8,
+      "items": 80,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 0,
+      "seenPct": 0,
+      "distinct": 80,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "look-wb",
+      "stage": 19,
+      "title": "Ôn tập 6",
+      "kind": "review",
+      "rounds": 10,
+      "items": 100,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 0,
+      "seenPct": 0,
+      "distinct": 88,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "look-wb",
+      "stage": 20,
+      "title": "Starters 1",
+      "kind": "review",
+      "rounds": 8,
+      "items": 80,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 16,
+      "seenPct": 0.2,
+      "distinct": 62,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "look-wb",
+      "stage": 21,
+      "title": "Starters 2",
+      "kind": "review",
+      "rounds": 8,
+      "items": 80,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 5,
+      "seenPct": 0.063,
+      "distinct": 69,
       "poolBelowRounds": false
     }
   ]

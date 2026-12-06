@@ -2530,6 +2530,31 @@
     "seed": false
   },
   {
+    "text": "My pencil is yellow.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is on the desk.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My eraser is in the lunchbox.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is the pencil?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Where is the eraser?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "My ball is red.",
     "kind": "sentence",
     "seed": false
@@ -2551,6 +2576,31 @@
   },
   {
     "text": "What do I like?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My kite is green.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My robot is in the box.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The box is big.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is the kite?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is in the box?",
     "kind": "sentence",
     "seed": false
   },
@@ -2580,6 +2630,31 @@
     "seed": false
   },
   {
+    "text": "This man is a farmer.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "He has a big hat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This woman is a cook.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who is a cook?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is big?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "This is my mom.",
     "kind": "sentence",
     "seed": false
@@ -2600,7 +2675,27 @@
     "seed": false
   },
   {
-    "text": "What is big?",
+    "text": "This is my grandpa.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "He has a small dog.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The dog is brown.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who has a small dog?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is the dog?",
     "kind": "sentence",
     "seed": false
   },
@@ -2621,6 +2716,31 @@
   },
   {
     "text": "How many hands do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have ten fingers.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My nose is small.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My eyes are brown.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many fingers do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is small?",
     "kind": "sentence",
     "seed": false
   },
@@ -2650,6 +2770,31 @@
     "seed": false
   },
   {
+    "text": "The lamp is in the bedroom.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The cat is on the bed.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The bed is small.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Where is the lamp?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is on the bed?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "There is a big park.",
     "kind": "sentence",
     "seed": false
@@ -2666,6 +2811,26 @@
   },
   {
     "text": "What is near the park?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My house is near the zoo.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The zoo has a big tiger.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is near the zoo?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is at the zoo?",
     "kind": "sentence",
     "seed": false
   },
@@ -2690,6 +2855,31 @@
     "seed": false
   },
   {
+    "text": "The farmer has a horse.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is brown.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The horse can jump.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What can the horse do?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is the horse?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "This is my dress.",
     "kind": "sentence",
     "seed": false
@@ -2710,6 +2900,26 @@
     "seed": false
   },
   {
+    "text": "Grandma has a pink scarf.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Her coat is purple.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who has a pink scarf?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is the coat?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Milk is white.",
     "kind": "sentence",
     "seed": false
@@ -2721,6 +2931,31 @@
   },
   {
     "text": "What is white?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My lunch is on the tray.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have rice and two eggs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The apple is green.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many eggs do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is the apple?",
     "kind": "sentence",
     "seed": false
   },
@@ -2745,6 +2980,31 @@
     "seed": false
   },
   {
+    "text": "We are at the beach.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The crab is on the sand.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My bucket is yellow.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is on the sand?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is the bucket?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I play soccer.",
     "kind": "sentence",
     "seed": false
@@ -2756,6 +3016,21 @@
   },
   {
     "text": "What do I play?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Dad has a big kite.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We fly it in the park.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who has a big kite?",
     "kind": "sentence",
     "seed": false
   },
@@ -5115,7 +5390,7 @@
     "seed": false
   },
   {
-    "text": "There's a giraffe at the zoo.",
+    "text": "We go to the zoo.",
     "kind": "sentence",
     "seed": false
   },

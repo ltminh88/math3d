@@ -8,6 +8,7 @@ import type { FactKey } from '../learning/fact-key';
 import { lessonByNumber, skillsOfLesson } from '../learning/kntt-lesson-index';
 import { planLessonRun } from '../learning/lesson-planner';
 import { lessonStars } from '../learning/lesson-progress';
+import { type RunStartSeeds, runStartSeeds } from '../learning/run-start-seed';
 import { mulberry32 } from '../learning/seeded-rng';
 import { isLevelRunning } from '../levels/shared/level-gates';
 import type { GameStore } from '../store/game-store-api';
@@ -39,6 +40,20 @@ export function lessonSeed(lessonN: number, profileId: string, totalAttempts: nu
   return h >>> 0;
 }
 
+/** The seed of one lesson start: `lessonSeed`, re-mixed when the lesson is started again
+ * before any attempt was recorded. */
+export function lessonStartSeed(
+  lessonN: number,
+  profileId: string,
+  totalAttempts: number,
+  seeds: RunStartSeeds = runStartSeeds,
+): number {
+  return seeds.seedFor(
+    `${profileId}:lesson:${lessonN}:attempts:${totalAttempts}`,
+    lessonSeed(lessonN, profileId, totalAttempts),
+  );
+}
+
 /** Opens the picker; a picked lesson starts its run. */
 export function openLessonPicker(): void {
   showLessonPicker(startLessonRun);
@@ -63,7 +78,7 @@ export function startLessonRun(lessonN: number): void {
     (sum, key) => sum + (stats[key]?.attempts ?? 0),
     0,
   );
-  const seed = lessonSeed(lessonN, snapshot.profile.id, totalAttempts);
+  const seed = lessonStartSeed(lessonN, snapshot.profile.id, totalAttempts);
   const keys = planLessonRun(lessonN, stats, mulberry32(seed), { renderable });
   if (keys.length === 0) {
     // Nothing playable (yet): back to the picker, where the lesson shows "Sắp có".
