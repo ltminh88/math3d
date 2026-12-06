@@ -75,3 +75,13 @@ In-run repeats unchanged (119, all forced). Small ±1 shifts on letter stages 10
 
 ## Review fix (B1)
 `I can play` → `I can eat an apple` (`play` is taught at stage 4, i-can starts at stage 3; `eat` is a stage-3 action, `apple` A–D). One new clip, orphan `i-can-play-3cc3a58a.mp3` deleted, stale `i-can-play` manifest entry removed by hand (the generator merges the manifest and never prunes). T5 digest `691ed8f6` → `f1556328`. tsc 0, lint 0, `npx vitest run src/english tools/english-audio` 0 (553 passed). Repeat report not regenerated for this one-sentence swap.
+
+## Owner fix Q25: existing i-can verbs taught after stage 3
+| old | new |
+|---|---|
+| I can swim | I can go to school |
+| I can run | I can jump like a frog |
+| I can sing | I can eat grapes |
+| I can write | I can draw my hand |
+
+New test `content-schema.test.ts` "i-can uses only words taught by its first stage (3)": every i-can word must be in the stage 1–3 unit pools (multi-word bank entries split, e.g. `go to school`), the stage 1–2 pattern sentences (this-is, i-like, i-have), or `can`. RED before the swap (`I can swim: swim`). No existing test pinned the old sentences. 4 new clips, 4 orphan mp3s and their `clips.json` entries removed (no stale manifest entry left). T5 digest `f1556328` → `83ab9331`. tsc 0, lint 0, `npx vitest run src/english tools/english-audio` 0 (554 passed). The comment in `src/ui/english/english-widget-mount.ts:71` still cites "I can swim" as an example; left as is (outside CEC content scope).

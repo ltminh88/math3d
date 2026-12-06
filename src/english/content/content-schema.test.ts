@@ -78,6 +78,25 @@ describe('patterns', () => {
     }
   });
 
+  it('i-can uses only words taught by its first stage (3)', () => {
+    const taught = new Set<string>(['can']);
+    for (const stage of [1, 2, 3]) {
+      for (const w of unitForStage(stage).words) {
+        for (const part of w.word.split(' ')) taught.add(part.toLowerCase());
+      }
+    }
+    for (const pattern of ['this-is', 'i-like', 'i-have'] as const) {
+      for (const s of ENGLISH_PATTERN_SENTENCES[pattern]) {
+        for (const w of s) taught.add(w.toLowerCase());
+      }
+    }
+    for (const sentence of ENGLISH_PATTERN_SENTENCES['i-can']) {
+      for (const word of sentence) {
+        expect(taught.has(word.toLowerCase()), `${sentence.join(' ')}: ${word}`).toBe(true);
+      }
+    }
+  });
+
   it('every sentence contains a bank word, so the gloss line is never empty', () => {
     const singular = (word: string): string => (word.endsWith('s') ? word.slice(0, -1) : word);
     for (const sentences of Object.values(ENGLISH_PATTERN_SENTENCES)) {

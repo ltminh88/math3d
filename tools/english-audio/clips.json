@@ -819,25 +819,9 @@
       "text": "I have two books",
       "hash": "5a7e032c2aa3"
     },
-    "i-can-swim": {
-      "text": "I can swim",
-      "hash": "5cbf64eaf119"
-    },
-    "i-can-run": {
-      "text": "I can run",
-      "hash": "cf79076ff609"
-    },
     "i-can-jump": {
       "text": "I can jump",
       "hash": "baa14fdc6560"
-    },
-    "i-can-sing": {
-      "text": "I can sing",
-      "hash": "ae483938c3f0"
-    },
-    "i-can-write": {
-      "text": "I can write",
-      "hash": "b13b6545f96d"
     },
     "i-can-draw": {
       "text": "I can draw",
@@ -1510,6 +1494,22 @@
     "i-can-eat-an-apple": {
       "text": "I can eat an apple",
       "hash": "6955ada380c7"
+    },
+    "i-can-go-to-school": {
+      "text": "I can go to school",
+      "hash": "f66ea3b410e4"
+    },
+    "i-can-jump-like-a-frog": {
+      "text": "I can jump like a frog",
+      "hash": "16518e73461a"
+    },
+    "i-can-eat-grapes": {
+      "text": "I can eat grapes",
+      "hash": "812bc6765f96"
+    },
+    "i-can-draw-my-hand": {
+      "text": "I can draw my hand",
+      "hash": "874fcf2cdafc"
     }
   }
 }
