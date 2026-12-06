@@ -1,0 +1,29 @@
+// Story contexts for div-rem-floor (M1): the same division with remainder as packing
+// boxes, sharing into groups, or cutting a rope. Each context carries the nouns
+// that fit its frame — groups leave out live animals, rope needs no noun at all
+// (its story counts centimetres, not things).
+import { GENERIC_NOUNS } from './reasoning-distractors';
+import type { WpContext } from './word-problem-contexts';
+
+const GROUP_NOUNS = [
+  'i:marble',
+  'i:candy',
+  'i:ball',
+  'i:book',
+  'i:apple',
+  'i:orange',
+  'i:cake',
+  'i:banana',
+  'i:mango',
+  'i:pencil',
+  'i:notebook',
+  'i:eraser',
+  'i:crayon',
+  'i:flower',
+] as const;
+
+export const WP_DIV_REM_FLOOR: readonly WpContext[] = [
+  { key: 'divRemFloor', nouns: GENERIC_NOUNS, lesson: 'T1 B25' },
+  { key: 'divRemFloorGroups', nouns: GROUP_NOUNS, lesson: 'T1 B25' },
+  { key: 'divRemFloorRope', nouns: ['i:rope'], lesson: 'T1 B25' },
+];

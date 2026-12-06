@@ -2,11 +2,11 @@
 // remainder > 0 and total <= 100.
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
+import { WP_DIV_REM_FLOOR } from './div-rem-contexts';
 import {
   numberChoiceStep,
   numberStep,
   optionsFrom,
-  pickNoun,
   reasoningItem,
   ref,
 } from './reasoning-distractors';
@@ -32,18 +32,38 @@ function split(rng: Rng, tier: SkillTier): Split {
   return { total: q * per + r, per, q, r };
 }
 
-const qrLabel = ({ q, r }: { q: number; r: number }): PromptRef => ({
-  key: 'qr',
-  params: { q, r },
-});
+interface FloorAsk {
+  readonly q: string;
+  readonly left: string;
+  readonly leftCheck: string;
+  readonly qr: string;
+}
 
-/** "Xếp được nhiều nhất mấy hộp, còn thừa mấy cái?": q and r. */
+/** Ask prompts per div-rem-floor context: the box wording stays, groups ask about
+ * groups, rope asks about pieces and centimetres. */
+const FLOOR_ASK: Readonly<Record<string, FloorAsk>> = {
+  divRemFloor: { q: 'askBoxes', left: 'askLeft', leftCheck: 'askLeftCheck', qr: 'qr' },
+  divRemFloorGroups: { q: 'askGroups', left: 'askLeft', leftCheck: 'askLeftCheck', qr: 'qrGroups' },
+  divRemFloorRope: { q: 'askPieces', left: 'askLeftCm', leftCheck: 'askLeftCheckCm', qr: 'qrRope' },
+};
+
+/** "Xếp được nhiều nhất mấy hộp, còn thừa mấy cái?": q and r. M1 draws the context
+ * first (boxes / groups / rope); the maths and the step shapes stay the same. */
 export const divRemFloor: ReasoningGenerator = (rng, tier) => {
+  const ctx = pick(rng, WP_DIV_REM_FLOOR);
+  const item = pick(rng, ctx.nouns);
   const s = split(rng, tier);
-  const item = pickNoun(rng);
-  const story = ref('divRemFloor', { total: s.total, per: s.per, item });
-  const askQ = numberStep(ref('askBoxes'), s.q);
-  const askR = numberStep(ref('askLeft', { item }), s.r);
+  const ask = FLOOR_ASK[ctx.key] as FloorAsk;
+  const rope = ctx.key === 'divRemFloorRope';
+  const story = ref(
+    ctx.key,
+    rope ? { total: s.total, per: s.per } : { total: s.total, per: s.per, item },
+  );
+  const askQ = numberStep(ref(ask.q), s.q);
+  const askR =
+    tier === 3
+      ? numberStep(ref(ask.leftCheck, rope ? { per: s.per } : { per: s.per, item }), s.r)
+      : numberStep(ref(ask.left, rope ? undefined : { item }), s.r);
   let steps: ReasoningStep[];
   if (tier === 2) {
     const candidates = [
@@ -52,11 +72,16 @@ export const divRemFloor: ReasoningGenerator = (rng, tier) => {
       { value: { q: s.q, r: s.per - s.r }, misconception: 'wrong-step' as const },
       { value: { q: s.r, r: s.q }, misconception: 'near-miss' as const },
     ].filter((c) => c.value.q >= 0 && c.value.r <= MAX_NUMBER);
-    const options = optionsFrom(rng, { q: s.q, r: s.r }, candidates, qrLabel);
+    const options = optionsFrom(
+      rng,
+      { q: s.q, r: s.r },
+      candidates,
+      ({ q, r }): PromptRef => ({ key: ask.qr, params: { q, r } }),
+    );
     steps = [{ kind: 'choice', prompt: ref('pickBoxesLeft'), options }];
   } else {
     // Tier 3 adds the check "số dư phải bé hơn số chia" as a prompt on the remainder step.
-    steps = [askQ, tier === 3 ? numberStep(ref('askLeftCheck', { per: s.per, item }), s.r) : askR];
+    steps = [askQ, askR];
   }
   return reasoningItem('div-rem-floor', tier, story, steps, [s.q * s.per, s.r]);
 };

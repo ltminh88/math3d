@@ -3,23 +3,28 @@
 // Phase 9; a phase that adds a form to one of these skills re-pins it on purpose.
 // Re-pinned in Phase 9: expr-order (compare-expr; review round: brackets-smaller pairs)
 // and expr-brackets (convenient).
+// Re-pinned in M1 (question-variety plan): the 7 reasoning forms above gained a second
+// situation (div-rem-floor, pattern-add, pattern-sub, pattern-skip-count, expr-order,
+// expr-brackets, choose-all-correct). tf-explain is NOT in M1's scope (R312/R313: it
+// already meets the M0 threshold) and keeps its old pin. expr-choose-sign has no pin:
+// it is in NEW_IN_PHASE_9 in catalog-seed-equal.test.ts.
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-times-then-add': '72021f12',
   'wp-divide-then-add': '2696f460',
   'wp-more-less-then-total': '7317ca23',
   'wp-unit-then-times': '33c64981',
   'wp-times-compare': '9cb7d5ec',
-  'div-rem-floor': '2d729c6a',
+  'div-rem-floor': 'c4b3b8af',
   'div-rem-ceil': 'ffa10b48',
   'unknown-add-sub': '5a415336',
   'unknown-mul-div': '962287cd',
-  'pattern-add': '2e5806b5',
-  'pattern-sub': '8bc8a44b',
-  'pattern-skip-count': '847dc047',
-  'expr-order': '454bcf34',
-  'expr-brackets': 'e775a767',
+  'pattern-add': '4df357be',
+  'pattern-sub': 'cc46380b',
+  'pattern-skip-count': '956d97f6',
+  'expr-order': '90fecf1f',
+  'expr-brackets': 'a1ebbaae',
   'expr-from-story': '2481ed2c',
-  'choose-all-correct': '94cc9fd5',
+  'choose-all-correct': '7e741ed0',
   'tf-explain': 'aedc1089',
   'wp-difference-compare': 'cc822f73',
   'geo-midpoint': '1bfa994b',

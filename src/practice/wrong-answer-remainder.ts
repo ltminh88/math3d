@@ -48,6 +48,11 @@ function explainFloor(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
   const total = numParam(params, 'total');
   const per = numParam(params, 'per');
   if (total === undefined || per === undefined) return null;
+  // M1: the groups/rope contexts share the maths but not the box wording — the
+  // box explanations would name the wrong container, so they get one neutral hint.
+  // The string has {total}/{per} placeholders, so the params must travel with it.
+  if (ctx.item.story.key !== 'divRemFloor')
+    return { key: 'remFloorFallbackOther', params: { total, per } };
   if (ctx.step.kind === 'choice') {
     // T2 pickBoxesLeft: the options are {q, r} pairs; the tag names the error.
     // q and r come back from work: [q·per, r].

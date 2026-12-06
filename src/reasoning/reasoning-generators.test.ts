@@ -124,6 +124,15 @@ const ORACLE: Record<string, (item: ReasoningItem) => void> = {
       expect(step.options.find((o) => o.correct)?.label.params?.text).toBe(want);
       return;
     }
+    // M1: the check form (T1) asks for a verdict on a claimed value, not a number.
+    if (i.story.key === 'exprCheck') {
+      const step = i.steps[0];
+      if (step?.kind !== 'verdict') throw new Error('expr-check needs a verdict step');
+      expect(step.answer).toBe(
+        Number(i.story.params?.claimed) === evalExpr(String(i.story.params?.text)),
+      );
+      return;
+    }
     expect(finalNumber(i)).toBe(evalExpr(String(i.story.params?.text)));
   },
   'expr-brackets': (i) => {

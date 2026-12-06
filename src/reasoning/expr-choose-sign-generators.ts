@@ -4,13 +4,25 @@
 // : is only right when it divides exactly, and no divisor is below 2.
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
-import { reasoningItem, ref } from './reasoning-distractors';
+import { type FormOption, pickForm } from '../practice/item-form-picker';
+import { pickName, pickNames, pickNoun, reasoningItem, ref } from './reasoning-distractors';
 import { MAX_NUMBER } from './reasoning-ranges';
-import type { Misconception, ReasoningGenerator, ReasoningStep } from './reasoning-types';
+import type {
+  Misconception,
+  PromptRef,
+  ReasoningGenerator,
+  ReasoningStep,
+} from './reasoning-types';
 
 const ID = 'expr-choose-sign';
 const SIGNS = ['+', '−', '×', ':'] as const;
 type Sign = (typeof SIGNS)[number];
+
+/** Bare expression or a one-line story, picked uniformly at every tier. */
+const SIGN_FORMS: readonly FormOption<'bare' | 'story'>[] = [
+  { form: 'bare', minTier: 1 },
+  { form: 'story', minTier: 1 },
+];
 
 const apply = (x: number, op: Sign, y: number): number =>
   op === '+' ? x + y : op === '−' ? x - y : op === '×' ? x * y : x / y;
@@ -63,23 +75,53 @@ function operands(rng: Rng, tier: SkillTier, op: Sign): [number, number] {
   return [randInt(rng, 2, top - b), b];
 }
 
-function singleBlank(rng: Rng, tier: SkillTier) {
+/** Story key per sign: the story says what happened, the sign must match it. */
+const SINGLE_STORY_KEY: Record<Sign, string> = {
+  '+': 'chooseSignStoryAdd',
+  '−': 'chooseSignStorySub',
+  '×': 'chooseSignStoryMul',
+  ':': 'chooseSignStoryDiv',
+};
+
+/** One-line story for a single blank; `text` rides along for the explainer. */
+function singleStoryRef(rng: Rng, op: Sign, a: number, b: number, c: number): PromptRef {
+  const text = `${a} ? ${b} = ${c}`;
+  const base = { a, b, c, item: pickNoun(rng), text };
+  if (op === '+' || op === '−') {
+    const [who1, who2] = pickNames(rng);
+    return ref(SINGLE_STORY_KEY[op], { ...base, who1, who2 });
+  }
+  return ref(SINGLE_STORY_KEY[op], base);
+}
+
+function singleBlank(rng: Rng, tier: SkillTier, story: boolean) {
   for (let t = 0; t < 500; t++) {
     const op = pick(rng, SIGNS);
     const [a, b] = operands(rng, tier, op);
     const c = apply(a, op, b);
     if (!whole(c) || (tier === 1 && c > 50)) continue;
     if (allCombos(1).filter(([s]) => near(apply(a, s as Sign, b), c)).length !== 1) continue;
-    return reasoningItem(ID, tier, ref('chooseSign', { text: `${a} ? ${b} = ${c}` }), [
-      signStep('askSign', op, () => 'sign-mismatch'),
-    ]);
+    const storyRef = story
+      ? singleStoryRef(rng, op, a, b, c)
+      : ref('chooseSign', { text: `${a} ? ${b} = ${c}` });
+    return reasoningItem(ID, tier, storyRef, [signStep('askSign', op, () => 'sign-mismatch')]);
   }
-  return reasoningItem(ID, tier, ref('chooseSign', { text: '6 ? 3 = 18' }), [
-    signStep('askSign', '×', () => 'sign-mismatch'),
-  ]);
+  const storyRef = story
+    ? singleStoryRef(rng, '×', 6, 3, 18)
+    : ref('chooseSign', { text: '6 ? 3 = 18' });
+  return reasoningItem(ID, tier, storyRef, [signStep('askSign', '×', () => 'sign-mismatch')]);
 }
 
-function twoBlanks(rng: Rng, tier: SkillTier) {
+/** Story key for two blanks: the name starts with the FIRST-computed operation,
+ * then the other one, so each evaluation order is its own situation. */
+const OP_NAME: Record<Sign, 'Add' | 'Sub' | 'Mul' | 'Div'> = {
+  '+': 'Add',
+  '−': 'Sub',
+  '×': 'Mul',
+  ':': 'Div',
+};
+
+function twoBlanks(rng: Rng, tier: SkillTier, story: boolean) {
   let nums = [4, 5, 3];
   let ops: Sign[] = ['+', '×'];
   let target = 19;
@@ -99,11 +141,42 @@ function twoBlanks(rng: Rng, tier: SkillTier) {
     (s: Sign): Misconception =>
       ltrAt(k, s) ? 'left-to-right' : 'sign-mismatch';
   const text = `${nums[0]} ? ${nums[1]} ? ${nums[2]} = ${target}`;
-  return reasoningItem(ID, tier, ref('chooseSignTwo', { text }), [
-    signStep('askSignFirst', ops[0] as Sign, tag(0)),
-    signStep('askSignSecond', ops[1] as Sign, tag(1)),
-  ]);
+  if (!story) {
+    return reasoningItem(ID, tier, ref('chooseSignTwo', { text }), [
+      signStep('askSignFirst', ops[0] as Sign, tag(0)),
+      signStep('askSignSecond', ops[1] as Sign, tag(1)),
+    ]);
+  }
+  // The story tells the first-computed group (x ? y = r) first, then applies z.
+  const [o1, o2] = ops as [Sign, Sign];
+  const rightFirst = isProduct(o2) && !isProduct(o1);
+  const groupOp = rightFirst ? o2 : o1;
+  const restOp = rightFirst ? o1 : o2;
+  const { parts } = evaluate(nums, ops);
+  const intermediate = parts[0] as number;
+  const [n0, n1, n2] = nums as [number, number, number];
+  const [x, y, r, z] = rightFirst ? [n1, n2, intermediate, n0] : [n0, n1, intermediate, n2];
+  return reasoningItem(
+    ID,
+    tier,
+    ref(`chooseSignTwoStory${OP_NAME[groupOp]}${OP_NAME[restOp]}`, {
+      who: pickName(rng),
+      x,
+      y,
+      r,
+      z,
+      target,
+      item: pickNoun(rng),
+      text,
+    }),
+    [
+      signStep('askSignFirst', ops[0] as Sign, tag(0)),
+      signStep('askSignSecond', ops[1] as Sign, tag(1)),
+    ],
+  );
 }
 
-export const exprChooseSign: ReasoningGenerator = (rng, tier) =>
-  tier === 3 ? twoBlanks(rng, tier) : singleBlank(rng, tier);
+export const exprChooseSign: ReasoningGenerator = (rng, tier) => {
+  const story = pickForm(rng, tier, SIGN_FORMS) === 'story';
+  return tier === 3 ? twoBlanks(rng, tier, story) : singleBlank(rng, tier, story);
+};

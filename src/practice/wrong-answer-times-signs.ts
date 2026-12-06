@@ -27,7 +27,8 @@ const swap =
   };
 
 const signMismatch: BugExplainer = (ctx) => {
-  if (ctx.item.story.key !== 'chooseSign' || !ctx.option) return null;
+  // M1: the one-line story forms carry the same `text` param as the bare form.
+  if (!ctx.item.story.key.startsWith('chooseSign') || !ctx.option) return null;
   const m = /^(\d+) \? (\d+) = (\d+)$/.exec(String(ctx.item.story.params?.text));
   if (!m) return null;
   const [a, b, c] = [Number(m[1]), Number(m[2]), Number(m[3])];

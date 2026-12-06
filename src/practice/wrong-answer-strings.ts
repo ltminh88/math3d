@@ -256,6 +256,8 @@ export const twa = defineStrings('wrongAnswer', {
     remFloorPickSwapped:
       'Bạn điền ngược hai số rồi. Số hộp là số lần xếp được, số thừa là phần còn lại nhé.',
     remFloorFallback: 'Bạn thử lại nhé: xếp {per} cái một hộp thì được mấy hộp, còn thừa mấy?',
+    remFloorFallbackOther:
+      'Bạn thử lại nhé: {total} chia {per} được mấy lần, còn thừa mấy? Nhớ số dư phải bé hơn {per}.',
     remCeilFullOneMore: 'Bạn tính cả xe chưa đầy rồi. Mình tính xe đầy thôi nhé.',
     remCeilFullRemainder:
       'Bạn điền số thừa vào ô xe đầy rồi. Xe đầy là xe chở đủ {per} bạn, bạn thử lại nhé.',
@@ -575,6 +577,8 @@ export const twa = defineStrings('wrongAnswer', {
       'You swapped the two numbers. The boxes are how many times you packed; the leftover is what is left.',
     remFloorFallback:
       'Try again: packing {per} in each box, how many boxes do you get, and what is left?',
+    remFloorFallbackOther:
+      'Try again: how many times does {per} go into {total}, and what is left over? Remember: the remainder must be less than {per}.',
     remCeilFullOneMore: 'You counted the part-filled car too. Count only the full cars.',
     remCeilFullRemainder:
       'You put the leftover in the full-cars box. A full car carries {per} children.',

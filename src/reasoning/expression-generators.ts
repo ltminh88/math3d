@@ -45,7 +45,7 @@ const product = (rng: Rng, max: number): [number, number] => {
 };
 
 /** a + b × c, a − b × c, b × c − a, a + b × c − d (tier 3). */
-function orderExpr(rng: Rng, tier: SkillTier): Expr {
+export function orderExpr(rng: Rng, tier: SkillTier): Expr {
   const [b, c] = product(rng, 60);
   const bc = b * c;
   const part = { text: `${b} × ${c}`, value: bc };
@@ -67,8 +67,16 @@ function orderExpr(rng: Rng, tier: SkillTier): Expr {
   return { text: `${b} × ${c} − ${a}`, value: bc - a, part, trap: b * (c - a) };
 }
 
+/** A bracket expression plus its shape and numbers, for story forms. */
+export interface BracketExpr extends Expr {
+  /** 0 (a+b)×c, 1 (a+b):c, 2 a−(b+c), 3 (a+b)×c−d. */
+  form: 0 | 1 | 2 | 3;
+  /** The numbers behind the text (d is 0 when the shape has no d). */
+  nums: { a: number; b: number; c: number; d: number };
+}
+
 /** (a + b) × c, (a + b) : c, a − (b + c); tier 3: (a + b) × c − d. */
-function bracketExpr(rng: Rng, tier: SkillTier): Expr {
+export function bracketExpr(rng: Rng, tier: SkillTier): BracketExpr {
   const form = tier === 3 ? 3 : randInt(rng, 0, 2);
   if (form === 1) {
     const c = randInt(rng, 2, 9);
@@ -76,14 +84,28 @@ function bracketExpr(rng: Rng, tier: SkillTier): Expr {
     const a = randInt(rng, 1, sum - 1);
     const text = `(${a} + ${sum - a}) : ${c}`;
     const trap = (sum - a) % c === 0 ? a + (sum - a) / c : -1;
-    return { text, value: sum / c, part: { text: `${a} + ${sum - a}`, value: sum }, trap };
+    return {
+      text,
+      value: sum / c,
+      part: { text: `${a} + ${sum - a}`, value: sum },
+      trap,
+      form: 1,
+      nums: { a, b: sum - a, c, d: 0 },
+    };
   }
   if (form === 2) {
     const a = randInt(rng, 10, MAX_NUMBER);
     const b = randInt(rng, 1, a - 1);
     const c = randInt(rng, 1, a - b);
     const part = { text: `${b} + ${c}`, value: b + c };
-    return { text: `${a} − (${b} + ${c})`, value: a - b - c, part, trap: a - b + c };
+    return {
+      text: `${a} − (${b} + ${c})`,
+      value: a - b - c,
+      part,
+      trap: a - b + c,
+      form: 2,
+      nums: { a, b, c, d: 0 },
+    };
   }
   const c = randInt(rng, 2, 9);
   const sum = randInt(rng, 2, Math.floor(MAX_NUMBER / c));
@@ -93,9 +115,16 @@ function bracketExpr(rng: Rng, tier: SkillTier): Expr {
   if (form === 3) {
     const d = randInt(rng, 1, sum * c);
     const text = `(${a} + ${b}) × ${c} − ${d}`;
-    return { text, value: sum * c - d, part, trap: a + b * c - d };
+    return { text, value: sum * c - d, part, trap: a + b * c - d, form: 3, nums: { a, b, c, d } };
   }
-  return { text: `(${a} + ${b}) × ${c}`, value: sum * c, part, trap: a + b * c };
+  return {
+    text: `(${a} + ${b}) × ${c}`,
+    value: sum * c,
+    part,
+    trap: a + b * c,
+    form: 0,
+    nums: { a, b, c, d: 0 },
+  };
 }
 
 export const exprOrder: ReasoningGenerator = (rng, tier) => {

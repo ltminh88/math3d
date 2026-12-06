@@ -1,4 +1,5 @@
-// M1 (R311): second situations for the 9 reasoning forms. Test-first: each new
+// M1 (R311): second situations for the 8 reasoning forms in scope (tf-explain is
+// NOT included: R312/R313 — it already meets the M0 threshold). Test-first: each new
 // story key must appear at every tier, with correct answers, distinct wrong options
 // and realistic numbers. The VARIETY_TODO removal lives in M0 (not on main yet),
 // so these tests are the red step for this PR.
@@ -47,10 +48,8 @@ function rendersFully(item: ReasoningItem): void {
     const prompts = [item.story];
     for (const s of item.steps) {
       prompts.push(s.prompt);
-      if (s.kind === 'choice' || s.kind === 'multi')
-        prompts.push(...s.options.map((o) => o.label));
-      if (s.kind === 'verdict')
-        prompts.push(s.statement, ...(s.fix ? [s.fix.prompt] : []));
+      if (s.kind === 'choice' || s.kind === 'multi') prompts.push(...s.options.map((o) => o.label));
+      if (s.kind === 'verdict') prompts.push(s.statement, ...(s.fix ? [s.fix.prompt] : []));
     }
     for (const p of prompts) {
       const text = renderPrompt(p);
@@ -74,7 +73,10 @@ describe('M1 second situations', () => {
       const found = withStory('div-rem-floor', tier, 'divRemFloorGroups');
       expect(found.length).toBeGreaterThan(0);
       for (const item of found.slice(0, 20)) {
-        const [q, r] = item.steps.map((s) => (s.kind === 'number' ? s.answer : -1));
+        const [q, r] = item.steps.map((s) => (s.kind === 'number' ? s.answer : -1)) as [
+          number,
+          number,
+        ];
         const total = Number(item.story.params?.total);
         const per = Number(item.story.params?.per);
         expect(item.steps[0]?.prompt.key).toBe('askGroups');
@@ -105,9 +107,7 @@ describe('M1 second situations', () => {
       expect(correct?.label.key).toBe('qrGroups');
       expect(correct?.label.params).toEqual({
         q: Math.floor(Number(item.story.params?.total) / Number(item.story.params?.per)),
-        r:
-          Number(item.story.params?.total) %
-          Number(item.story.params?.per),
+        r: Number(item.story.params?.total) % Number(item.story.params?.per),
       });
     }
     for (const item of withStory('div-rem-floor', 2, 'divRemFloorRope').slice(0, 10)) {
@@ -117,9 +117,7 @@ describe('M1 second situations', () => {
       expect(correct?.label.key).toBe('qrRope');
       expect(correct?.label.params).toEqual({
         q: Math.floor(Number(item.story.params?.total) / Number(item.story.params?.per)),
-        r:
-          Number(item.story.params?.total) %
-          Number(item.story.params?.per),
+        r: Number(item.story.params?.total) % Number(item.story.params?.per),
       });
     }
   });
@@ -131,7 +129,7 @@ describe('M1 second situations', () => {
       expect(keys.has('patternAddStory')).toBe(true);
       for (const item of withStory('pattern-add', tier, 'patternAddStory').slice(0, 30)) {
         const terms = termsOf(item);
-        const d = terms[1] as number - (terms[0] as number);
+        const d = (terms[1] as number) - (terms[0] as number);
         expect(d).toBeGreaterThan(0);
         expect(terms[0]).toBeGreaterThanOrEqual(1);
         expect(Number(item.story.params?.d)).toBe(d);
@@ -169,7 +167,10 @@ describe('M1 second situations', () => {
         expect(terms[1]).toBeGreaterThan(terms[0] as number);
         rendersFully(item);
       }
-      for (const item of withStory('pattern-skip-count', tier, 'patternSkipStoryDown').slice(0, 30)) {
+      for (const item of withStory('pattern-skip-count', tier, 'patternSkipStoryDown').slice(
+        0,
+        30,
+      )) {
         const terms = termsOf(item);
         const d = Number(item.story.params?.d);
         expect(terms.every((t) => t % d === 0)).toBe(true);
@@ -209,15 +210,18 @@ describe('M1 second situations', () => {
       'exprBracketsStoryMul',
       'exprBracketsStoryDiv',
       'exprBracketsStorySub',
-      'exprBracketsStoryMulSub',
     ] as const)
       expect(keys.has(key)).toBe(true);
-    const found = withStories('expr-brackets', 1, [
-      'exprBracketsStoryMul',
-      'exprBracketsStoryDiv',
-      'exprBracketsStorySub',
-      'exprBracketsStoryMulSub',
-    ]);
+    // The (a+b)×c−d shape only exists at tier 3.
+    expect(storyKeys('expr-brackets', 3).has('exprBracketsStoryMulSub')).toBe(true);
+    const found = [
+      ...withStories('expr-brackets', 1, [
+        'exprBracketsStoryMul',
+        'exprBracketsStoryDiv',
+        'exprBracketsStorySub',
+      ]),
+      ...withStory('expr-brackets', 3, 'exprBracketsStoryMulSub'),
+    ];
     expect(found.length).toBeGreaterThan(0);
     for (const item of found.slice(0, 40)) {
       const text = String(item.story.params?.text);
@@ -229,6 +233,10 @@ describe('M1 second situations', () => {
       const last = item.steps[item.steps.length - 1] as ReasoningStep;
       if (last.kind !== 'number') throw new Error('brackets story needs a value step');
       expect(last.answer).toBe(evalExpr(text));
+      // No wrong option may evaluate to the correct value: a child who works
+      // out a trap's value must not be marked wrong for the right number.
+      for (const o of first.options.filter((x) => !x.correct))
+        expect(evalExpr(String(o.label.params?.text))).not.toBe(last.answer);
       rendersFully(item);
     }
   });
@@ -252,34 +260,8 @@ describe('M1 second situations', () => {
     }
   });
 
-  it('tf-explain: worded statements at every tier', () => {
-    const worded = ['stmtRemWords', 'stmtTimesWords', 'stmtMoreWords', 'stmtEqWords'] as const;
-    const want: Record<string, (s: Record<string, unknown>) => number> = {
-      stmtRemWords: (s) => Number(s.total) % Number(s.per),
-      stmtEqWords: (s) => evalExpr(String(s.text)),
-      stmtTimesWords: (s) => Number(s.big) / Number(s.small),
-      stmtMoreWords: (s) => Number(s.big) - Number(s.small),
-    };
-    for (const tier of TIERS) {
-      const keys = storyKeys('tf-explain', tier);
-      expect(keys.has('tfExplain')).toBe(true);
-      expect(keys.has('tfExplainWords')).toBe(true);
-      for (const item of withStory('tf-explain', tier, 'tfExplainWords').slice(0, 30)) {
-        const step = item.steps[0] as ReasoningStep;
-        if (step.kind !== 'verdict') throw new Error('tf-explain needs a verdict step');
-        expect(worded).toContain(step.statement.key);
-        expect(statementTruth(step.statement)).toBe(step.answer);
-        expect(step.fix !== undefined).toBe(!step.answer);
-        if (step.fix)
-          expect(step.fix.answer).toBe(
-            (want[step.statement.key] as (s: Record<string, unknown>) => number)(
-              step.statement.params ?? {},
-            ),
-          );
-        rendersFully(item);
-      }
-    }
-  });
+  // tf-explain is NOT in M1's scope (R312/R313: already meets the M0 threshold),
+  // so there is no worded-form test for it here.
 
   it('expr-choose-sign: a story form at every tier', () => {
     for (const tier of [1, 2] as SkillTier[]) {
@@ -308,13 +290,7 @@ describe('M1 second situations', () => {
         if (step.kind !== 'choice') throw new Error('choose-sign needs a choice step');
         const correct = step.options.find((o) => o.correct)?.label.params?.text as string;
         const v =
-          correct === '+'
-            ? a + b
-            : correct === '−'
-              ? a - b
-              : correct === '×'
-                ? a * b
-                : a / b;
+          correct === '+' ? a + b : correct === '−' ? a - b : correct === '×' ? a * b : a / b;
         expect(v).toBe(c);
         rendersFully(item);
       }
@@ -322,10 +298,32 @@ describe('M1 second situations', () => {
     // Tier 3: two blanks, story in evaluation order.
     const keys3 = storyKeys('expr-choose-sign', 3);
     expect(keys3.has('chooseSignTwo')).toBe(true);
-    const story3 = items('expr-choose-sign', 3).filter((i) =>
+    const story3 = items('expr-choose-sign', 3, 2000).filter((i) =>
       i.story.key.startsWith('chooseSignTwoStory'),
     );
     expect(story3.length).toBeGreaterThan(0);
+    // Exactly 12 two-blank story keys can exist: a ×/: second operation always
+    // computes first and becomes the group, so AddMul/AddDiv/SubMul/SubDiv
+    // never occur. Assert all 12 show up. (2000 draws: DivDiv is rare — both
+    // divisions must divide evenly — about 4 in 2000, so 300 draws miss it.)
+    expect(new Set(story3.map((i) => i.story.key))).toEqual(
+      new Set(
+        [
+          'AddAdd',
+          'AddSub',
+          'SubAdd',
+          'SubSub',
+          'MulAdd',
+          'MulSub',
+          'MulMul',
+          'MulDiv',
+          'DivAdd',
+          'DivSub',
+          'DivMul',
+          'DivDiv',
+        ].map((k) => `chooseSignTwoStory${k}`),
+      ),
+    );
     for (const item of story3.slice(0, 40)) {
       const m = /^(\d+) \? (\d+) \? (\d+) = (\d+)$/.exec(String(item.story.params?.text));
       expect(m, 'story text carries the two-blank expression').not.toBeNull();
