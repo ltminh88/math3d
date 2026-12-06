@@ -62,7 +62,7 @@ export const LOOK_PATTERN_SENTENCES: Readonly<Record<number, readonly LookPatter
     { words: ['I', 'have', 'a', 'dad'], question: 'Who is in your family?' },
     { words: ['I', 'have', 'a', 'cousin'], question: 'Who is in your family?' },
     { words: ['I', 'have', 'an', 'aunt'], question: 'Who is in your family?' },
-    { words: ['I', 'have', 'a', 'friend'], question: 'Who is in your family?' },
+    { words: ['I', 'have', 'a', 'mom'], question: 'Who is in your family?' },
   ],
   // U5: This is my ___ / These are my ___s. — What body part is this?
   5: [

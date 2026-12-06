@@ -4151,10 +4151,6 @@
       "text": "Who is in your family? I have an aunt",
       "hash": "d3a6b0de0640"
     },
-    "who-is-in-your-family-i-have-a-friend": {
-      "text": "Who is in your family? I have a friend",
-      "hash": "4b69e6b0bc34"
-    },
     "what-body-part-is-this-this-is-my-eye": {
       "text": "What body part is this? This is my eye",
       "hash": "53bb761667ab"
@@ -4331,10 +4327,6 @@
       "text": "I have an aunt.",
       "hash": "6028bca42e2f"
     },
-    "i-have-a-friend": {
-      "text": "I have a friend.",
-      "hash": "7e89465874fc"
-    },
     "is-this-her-cousin": {
       "text": "Is this her cousin?",
       "hash": "81de203eff39"
@@ -4406,6 +4398,14 @@
     "what-toy-is-this-this-is-my-drum": {
       "text": "What toy is this? This is my drum",
       "hash": "dcc4557c8fae"
+    },
+    "who-is-in-your-family-i-have-a-mom": {
+      "text": "Who is in your family? I have a mom",
+      "hash": "4a0486a284dd"
+    },
+    "i-have-a-mom": {
+      "text": "I have a mom.",
+      "hash": "5fd1d569dd27"
     }
   }
 }

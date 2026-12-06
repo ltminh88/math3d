@@ -1735,7 +1735,7 @@
     "seed": false
   },
   {
-    "text": "Who is in your family? I have a friend",
+    "text": "Who is in your family? I have a mom",
     "kind": "sentence",
     "seed": false
   },
@@ -3055,7 +3055,7 @@
     "seed": false
   },
   {
-    "text": "I have a friend.",
+    "text": "I have a mom.",
     "kind": "sentence",
     "seed": false
   },

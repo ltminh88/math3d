@@ -115,9 +115,9 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'I have a cousin.': '/english-audio/look/i-have-a-cousin-b38db7cc.mp3',
   'I have a dad.': '/english-audio/look/i-have-a-dad-390a2bb5.mp3',
   'I have a dog.': '/english-audio/i-have-a-dog-57d8f447.mp3',
-  'I have a friend.': '/english-audio/look/i-have-a-friend-7e894658.mp3',
   'I have a grandma.': '/english-audio/look/i-have-a-grandma-3ce457d7.mp3',
   'I have a grandpa.': '/english-audio/look/i-have-a-grandpa-021e9065.mp3',
+  'I have a mom.': '/english-audio/look/i-have-a-mom-5fd1d569.mp3',
   'I have a new book.': '/english-audio/look/i-have-a-new-book-d691a729.mp3',
   'I have a pen.': '/english-audio/i-have-a-pen-94d2fad7.mp3',
   'I have a red balloon.': '/english-audio/look/i-have-a-red-balloon-ec9e912f.mp3',
@@ -784,12 +784,12 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/who-is-in-your-family-i-have-a-cousin-fb532ec9.mp3',
   'Who is in your family? I have a dad':
     '/english-audio/look/who-is-in-your-family-i-have-a-dad-caf07047.mp3',
-  'Who is in your family? I have a friend':
-    '/english-audio/look/who-is-in-your-family-i-have-a-friend-4b69e6b0.mp3',
   'Who is in your family? I have a grandma':
     '/english-audio/look/who-is-in-your-family-i-have-a-grandma-32de5fc4.mp3',
   'Who is in your family? I have a grandpa':
     '/english-audio/look/who-is-in-your-family-i-have-a-grandpa-838ad17d.mp3',
+  'Who is in your family? I have a mom':
+    '/english-audio/look/who-is-in-your-family-i-have-a-mom-4a0486a2.mp3',
   'Who is in your family? I have a sister':
     '/english-audio/look/who-is-in-your-family-i-have-a-sister-d2648046.mp3',
   'Who is in your family? I have an aunt':
