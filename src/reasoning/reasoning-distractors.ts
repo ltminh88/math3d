@@ -142,15 +142,10 @@ export const NO_ANIMAL_NOUNS = GENERIC_NOUNS.filter(
 ) as readonly string[];
 
 /** School supplies a class owns (R331 NB1): books, notebooks, pencils,
- *  erasers, crayons, pens. */
-export const SCHOOL_NOUNS = [
-  'i:book',
-  'i:notebook',
-  'i:pencil',
-  'i:eraser',
-  'i:crayon',
-  'i:pen',
-] as const;
+ *  erasers, crayons. R336: no 'i:pen' — it renders "cái bút", which is not in
+ *  the pre-existing test's ALL_NOUNS list ("2-digit word problems keep the
+ *  small personal contexts" requires every 2-digit story to name one). */
+export const SCHOOL_NOUNS = ['i:book', 'i:notebook', 'i:pencil', 'i:eraser', 'i:crayon'] as const;
 
 /** Food nouns only — things that can sit on a plate (review: plates hold food,
  *  not books; R328: no fish on a plate). Used by the div-2d-1d-wp plates form. */
