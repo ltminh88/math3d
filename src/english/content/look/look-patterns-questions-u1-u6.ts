@@ -35,6 +35,9 @@ export const LOOK_PATTERN_QUESTION_SENTENCES_U1_U6: Readonly<
     { words: ['Is', 'it', 'a', 'bag'], question: 'Yes, it is.' },
     { words: ['Is', 'it', 'a', 'pencil'], question: 'Yes, it is.' },
     { words: ['Is', 'it', 'a', 'ruler'], question: 'Yes, it is.' },
+    { words: ['Is', 'it', 'a', 'desk'], question: 'Yes, it is.' },
+    { words: ['Is', 'it', 'a', 'board'], question: 'Yes, it is.' },
+    { words: ['Is', 'it', 'a', 'poster'], question: 'Yes, it is.' },
   ],
   // U2: Is this your ___? — Yes, it is.
   2: [
@@ -44,6 +47,9 @@ export const LOOK_PATTERN_QUESTION_SENTENCES_U1_U6: Readonly<
     { words: ['Is', 'this', 'your', 'robot'], question: 'Yes, it is.' },
     { words: ['Is', 'this', 'your', 'car'], question: 'Yes, it is.' },
     { words: ['Is', 'this', 'your', 'train'], question: 'Yes, it is.' },
+    { words: ['Is', 'this', 'your', 'guitar'], question: 'Yes, it is.' },
+    { words: ['Is', 'this', 'your', 'yo-yo'], question: 'Yes, it is.' },
+    { words: ['Is', 'this', 'your', 'plane'], question: 'Yes, it is.' },
   ],
   // U3: Is he/she a ___? — Yes, he/she is. (Same he/she map as bank 1.)
   3: [
@@ -53,6 +59,9 @@ export const LOOK_PATTERN_QUESTION_SENTENCES_U1_U6: Readonly<
     { words: ['Is', 'she', 'a', 'cook'], question: 'Yes, she is.' },
     { words: ['Is', 'he', 'a', 'driver'], question: 'Yes, he is.' },
     { words: ['Is', 'she', 'a', 'singer'], question: 'Yes, she is.' },
+    { words: ['Is', 'he', 'a', 'firefighter'], question: 'Yes, he is.' },
+    { words: ['Is', 'she', 'a', 'classmate'], question: 'Yes, she is.' },
+    { words: ['Is', 'he', 'a', 'worker'], question: 'Yes, he is.' },
   ],
   // U4: Is this his/her ___? — Yes, he/she is.
   4: [
@@ -62,6 +71,9 @@ export const LOOK_PATTERN_QUESTION_SENTENCES_U1_U6: Readonly<
     { words: ['Is', 'this', 'her', 'mom'], question: 'Yes, she is.' },
     { words: ['Is', 'this', 'his', 'grandpa'], question: 'Yes, he is.' },
     { words: ['Is', 'this', 'her', 'grandma'], question: 'Yes, she is.' },
+    { words: ['Is', 'this', 'her', 'cousin'], question: 'Yes, she is.' },
+    { words: ['Is', 'this', 'her', 'aunt'], question: 'Yes, she is.' },
+    { words: ['Is', 'this', 'his', 'uncle'], question: 'Yes, he is.' },
   ],
   // U5: Does he/she have ___? — Yes, he/she does.
   5: [
@@ -71,6 +83,9 @@ export const LOOK_PATTERN_QUESTION_SENTENCES_U1_U6: Readonly<
     { words: ['Does', 'she', 'have', 'eyes'], question: 'Yes, she does.' },
     { words: ['Does', 'he', 'have', 'arms'], question: 'Yes, he does.' },
     { words: ['Does', 'she', 'have', 'legs'], question: 'Yes, she does.' },
+    { words: ['Does', 'he', 'have', 'fingers'], question: 'Yes, he does.' },
+    { words: ['Does', 'she', 'have', 'thumbs'], question: 'Yes, she does.' },
+    { words: ['Does', 'he', 'have', 'hair'], question: 'Yes, he does.' },
   ],
   // U6: Where's the ___? — a real short answer ("It's in the house.").
   6: [
@@ -80,5 +95,8 @@ export const LOOK_PATTERN_QUESTION_SENTENCES_U1_U6: Readonly<
     { words: ["Where's", 'the', 'chair'], question: "It's in the kitchen." },
     { words: ["Where's", 'the', 'table'], question: "It's in the kitchen." },
     { words: ["Where's", 'the', 'lamp'], question: "It's in the bedroom." },
+    { words: ["Where's", 'the', 'bed'], question: "It's in the bedroom." },
+    { words: ["Where's", 'the', 'TV'], question: "It's in the living room." },
+    { words: ["Where's", 'the', 'mirror'], question: "It's in the bathroom." },
   ],
 };
