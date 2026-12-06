@@ -95,13 +95,16 @@ export async function renderEnglishItemStep(
   if (!run || run.keys[run.index] !== key) return;
   const { store } = run;
   openDialog(title, mod.englishItemHtml(run.index, run.keys.length, run.alreadyCounted), run.kind);
+  const stat = store.getSnapshot().factStats[key];
   const mounted = mod.mountEnglishDailyItem({
     skillId,
-    box: store.getSnapshot().factStats[key]?.box ?? 1,
+    box: stat?.box ?? 1,
     isLast,
     rng: run.rng,
+    seen: [...(stat?.seen ?? []), ...run.shown],
     signal: run.signal.signal,
     cb,
   });
+  run.shown.push(mounted.fingerprint);
   run.current = { destroy: () => mounted.destroy(), missed: () => null };
 }
