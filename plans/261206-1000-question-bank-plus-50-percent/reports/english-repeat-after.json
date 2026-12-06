@@ -10,8 +10,8 @@
       "stagesWithInRun": 32,
       "forcedInRun": 119,
       "stagesWithAvoidable": 0,
-      "seenPrev": 2058,
-      "seenPct": 0.434,
+      "seenPrev": 2016,
+      "seenPct": 0.425,
       "poolBelowRounds": 0
     },
     {
@@ -22,8 +22,8 @@
       "stagesWithInRun": 32,
       "forcedInRun": 119,
       "stagesWithAvoidable": 0,
-      "seenPrev": 1753,
-      "seenPct": 0.454,
+      "seenPrev": 1736,
+      "seenPct": 0.45,
       "poolBelowRounds": 0
     },
     {
@@ -34,8 +34,8 @@
       "stagesWithInRun": 0,
       "forcedInRun": 0,
       "stagesWithAvoidable": 0,
-      "seenPrev": 305,
-      "seenPct": 0.347,
+      "seenPrev": 280,
+      "seenPct": 0.318,
       "poolBelowRounds": 0
     },
     {
@@ -122,60 +122,15 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 7,
-      "seenPct": 0.088,
-      "distinct": 65,
+      "seenPrev": 4,
+      "seenPct": 0.05,
+      "distinct": 72,
       "poolBelowRounds": false
     },
     {
       "book": "cec",
       "stage": 2,
       "title": "E–H",
-      "kind": "unit",
-      "rounds": 8,
-      "items": 80,
-      "inRun": 0,
-      "runsWithInRun": 0,
-      "forcedInRun": 0,
-      "seenPrev": 7,
-      "seenPct": 0.088,
-      "distinct": 68,
-      "poolBelowRounds": false
-    },
-    {
-      "book": "cec",
-      "stage": 3,
-      "title": "I–L",
-      "kind": "unit",
-      "rounds": 8,
-      "items": 80,
-      "inRun": 0,
-      "runsWithInRun": 0,
-      "forcedInRun": 0,
-      "seenPrev": 6,
-      "seenPct": 0.075,
-      "distinct": 67,
-      "poolBelowRounds": false
-    },
-    {
-      "book": "cec",
-      "stage": 4,
-      "title": "M–P",
-      "kind": "unit",
-      "rounds": 8,
-      "items": 80,
-      "inRun": 0,
-      "runsWithInRun": 0,
-      "forcedInRun": 0,
-      "seenPrev": 5,
-      "seenPct": 0.063,
-      "distinct": 69,
-      "poolBelowRounds": false
-    },
-    {
-      "book": "cec",
-      "stage": 5,
-      "title": "Q–T",
       "kind": "unit",
       "rounds": 8,
       "items": 80,
@@ -189,6 +144,51 @@
     },
     {
       "book": "cec",
+      "stage": 3,
+      "title": "I–L",
+      "kind": "unit",
+      "rounds": 8,
+      "items": 80,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 4,
+      "seenPct": 0.05,
+      "distinct": 71,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "cec",
+      "stage": 4,
+      "title": "M–P",
+      "kind": "unit",
+      "rounds": 8,
+      "items": 80,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 4,
+      "seenPct": 0.05,
+      "distinct": 71,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "cec",
+      "stage": 5,
+      "title": "Q–T",
+      "kind": "unit",
+      "rounds": 8,
+      "items": 80,
+      "inRun": 0,
+      "runsWithInRun": 0,
+      "forcedInRun": 0,
+      "seenPrev": 4,
+      "seenPct": 0.05,
+      "distinct": 71,
+      "poolBelowRounds": false
+    },
+    {
+      "book": "cec",
       "stage": 6,
       "title": "U–X",
       "kind": "unit",
@@ -197,9 +197,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 12,
-      "seenPct": 0.15,
-      "distinct": 64,
+      "seenPrev": 7,
+      "seenPct": 0.088,
+      "distinct": 70,
       "poolBelowRounds": false
     },
     {
@@ -227,9 +227,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 5,
-      "seenPct": 0.063,
-      "distinct": 75,
+      "seenPrev": 2,
+      "seenPct": 0.025,
+      "distinct": 77,
       "poolBelowRounds": false
     },
     {
@@ -257,9 +257,9 @@
       "inRun": 1,
       "runsWithInRun": 1,
       "forcedInRun": 1,
-      "seenPrev": 58,
-      "seenPct": 0.58,
-      "distinct": 39,
+      "seenPrev": 57,
+      "seenPct": 0.57,
+      "distinct": 40,
       "poolBelowRounds": false
     },
     {
@@ -272,9 +272,9 @@
       "inRun": 1,
       "runsWithInRun": 1,
       "forcedInRun": 1,
-      "seenPrev": 44,
-      "seenPct": 0.44,
-      "distinct": 54,
+      "seenPrev": 43,
+      "seenPct": 0.43,
+      "distinct": 55,
       "poolBelowRounds": false
     },
     {
@@ -287,9 +287,9 @@
       "inRun": 1,
       "runsWithInRun": 1,
       "forcedInRun": 1,
-      "seenPrev": 54,
-      "seenPct": 0.54,
-      "distinct": 42,
+      "seenPrev": 53,
+      "seenPct": 0.53,
+      "distinct": 43,
       "poolBelowRounds": false
     },
     {
@@ -304,7 +304,7 @@
       "forcedInRun": 1,
       "seenPrev": 53,
       "seenPct": 0.53,
-      "distinct": 44,
+      "distinct": 43,
       "poolBelowRounds": false
     },
     {
@@ -334,7 +334,7 @@
       "forcedInRun": 0,
       "seenPrev": 30,
       "seenPct": 0.3,
-      "distinct": 63,
+      "distinct": 65,
       "poolBelowRounds": false
     },
     {
@@ -422,8 +422,8 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 25,
-      "seenPct": 0.25,
+      "seenPrev": 30,
+      "seenPct": 0.3,
       "distinct": 66,
       "poolBelowRounds": false
     },
@@ -469,7 +469,7 @@
       "forcedInRun": 1,
       "seenPrev": 54,
       "seenPct": 0.54,
-      "distinct": 43,
+      "distinct": 42,
       "poolBelowRounds": false
     },
     {
@@ -482,9 +482,9 @@
       "inRun": 1,
       "runsWithInRun": 1,
       "forcedInRun": 1,
-      "seenPrev": 54,
-      "seenPct": 0.54,
-      "distinct": 43,
+      "seenPrev": 55,
+      "seenPct": 0.55,
+      "distinct": 42,
       "poolBelowRounds": false
     },
     {
@@ -512,8 +512,8 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 27,
-      "seenPct": 0.27,
+      "seenPrev": 26,
+      "seenPct": 0.26,
       "distinct": 70,
       "poolBelowRounds": false
     },
@@ -572,9 +572,9 @@
       "inRun": 1,
       "runsWithInRun": 1,
       "forcedInRun": 1,
-      "seenPrev": 42,
-      "seenPct": 0.42,
-      "distinct": 56,
+      "seenPrev": 41,
+      "seenPct": 0.41,
+      "distinct": 57,
       "poolBelowRounds": false
     },
     {
@@ -604,7 +604,7 @@
       "forcedInRun": 0,
       "seenPrev": 34,
       "seenPct": 0.34,
-      "distinct": 60,
+      "distinct": 64,
       "poolBelowRounds": false
     },
     {
@@ -662,9 +662,9 @@
       "inRun": 1,
       "runsWithInRun": 1,
       "forcedInRun": 1,
-      "seenPrev": 45,
-      "seenPct": 0.45,
-      "distinct": 52,
+      "seenPrev": 44,
+      "seenPct": 0.44,
+      "distinct": 53,
       "poolBelowRounds": false
     },
     {
@@ -692,9 +692,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 31,
-      "seenPct": 0.31,
-      "distinct": 61,
+      "seenPrev": 29,
+      "seenPct": 0.29,
+      "distinct": 62,
       "poolBelowRounds": false
     },
     {
@@ -724,7 +724,7 @@
       "forcedInRun": 1,
       "seenPrev": 54,
       "seenPct": 0.54,
-      "distinct": 43,
+      "distinct": 42,
       "poolBelowRounds": false
     },
     {
@@ -767,9 +767,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 50,
-      "seenPct": 0.5,
-      "distinct": 44,
+      "seenPrev": 51,
+      "seenPct": 0.51,
+      "distinct": 43,
       "poolBelowRounds": false
     },
     {
@@ -784,7 +784,7 @@
       "forcedInRun": 0,
       "seenPrev": 33,
       "seenPct": 0.33,
-      "distinct": 60,
+      "distinct": 63,
       "poolBelowRounds": false
     },
     {
@@ -827,9 +827,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 60,
-      "seenPct": 0.6,
-      "distinct": 40,
+      "seenPrev": 48,
+      "seenPct": 0.48,
+      "distinct": 44,
       "poolBelowRounds": false
     },
     {
@@ -842,9 +842,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 60,
-      "seenPct": 0.6,
-      "distinct": 40,
+      "seenPrev": 48,
+      "seenPct": 0.48,
+      "distinct": 44,
       "poolBelowRounds": false
     },
     {

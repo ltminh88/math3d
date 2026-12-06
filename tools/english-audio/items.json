@@ -1335,6 +1335,21 @@
     "seed": false
   },
   {
+    "text": "This is my brother",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is a duck",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my bike",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I like cats",
     "kind": "sentence",
     "seed": false
@@ -1361,6 +1376,21 @@
   },
   {
     "text": "I like red cars",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like bananas",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like cake",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like books",
     "kind": "sentence",
     "seed": false
   },
@@ -1395,6 +1425,21 @@
     "seed": false
   },
   {
+    "text": "I have a hat",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have an egg",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a guitar",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I can swim",
     "kind": "sentence",
     "seed": false
@@ -1421,6 +1466,21 @@
   },
   {
     "text": "I can draw",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I can dance",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I can play",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I can draw a cat",
     "kind": "sentence",
     "seed": false
   },
@@ -1455,6 +1515,21 @@
     "seed": false
   },
   {
+    "text": "I see the moon",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a mouse",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see an owl",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "It is a cat",
     "kind": "sentence",
     "seed": false
@@ -1481,6 +1556,21 @@
   },
   {
     "text": "It is an apple",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is a rabbit",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is a robot",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is a tiger",
     "kind": "sentence",
     "seed": false
   },
@@ -1515,6 +1605,21 @@
     "seed": false
   },
   {
+    "text": "My favourite drink is water",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My favourite animal is a whale",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My favourite toy is a kite",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "What is this? It is a cat",
     "kind": "sentence",
     "seed": true
@@ -1541,6 +1646,21 @@
   },
   {
     "text": "What is that? It is an apple",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is this? It is a rabbit",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is that? It is a robot",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is this? It is a tiger",
     "kind": "sentence",
     "seed": false
   },
@@ -1695,6 +1815,16 @@
     "seed": false
   },
   {
+    "text": "How many ducks",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many balls",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "It is two o'clock",
     "kind": "sentence",
     "seed": false
@@ -1715,6 +1845,16 @@
     "seed": false
   },
   {
+    "text": "It is three o'clock",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is eight o'clock",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I am happy",
     "kind": "sentence",
     "seed": false
@@ -1731,6 +1871,16 @@
   },
   {
     "text": "I am hungry",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I am six",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I am quiet",
     "kind": "sentence",
     "seed": false
   }

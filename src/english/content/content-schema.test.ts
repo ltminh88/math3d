@@ -72,6 +72,12 @@ describe('patterns', () => {
     }
   });
 
+  it('have ≥ 9 sentences each, so a stage rarely repeats a sentence', () => {
+    for (const [pattern, sentences] of Object.entries(ENGLISH_PATTERN_SENTENCES)) {
+      expect(sentences.length, pattern).toBeGreaterThanOrEqual(9);
+    }
+  });
+
   it('every sentence contains a bank word, so the gloss line is never empty', () => {
     const singular = (word: string): string => (word.endsWith('s') ? word.slice(0, -1) : word);
     for (const sentences of Object.values(ENGLISH_PATTERN_SENTENCES)) {
