@@ -24,6 +24,9 @@ export const LOOK_PATTERN_SENTENCES: Readonly<Record<number, readonly LookPatter
     { words: ["It's", 'a', 'bag'], question: "What's this?" },
     { words: ["It's", 'a', 'pencil'], question: "What's this?" },
     { words: ["It's", 'a', 'ruler'], question: "What's this?" },
+    { words: ["It's", 'a', 'crayon'], question: "What's this?" },
+    { words: ["It's", 'a', 'notebook'], question: "What's this?" },
+    { words: ["It's", 'a', 'lunchbox'], question: "What's this?" },
   ],
   // U2: This is my ___. — Whose toy is this?
   2: [
@@ -33,6 +36,9 @@ export const LOOK_PATTERN_SENTENCES: Readonly<Record<number, readonly LookPatter
     { words: ['This', 'is', 'my', 'robot'], question: 'Whose toy is this?' },
     { words: ['This', 'is', 'my', 'car'], question: 'Whose toy is this?' },
     { words: ['This', 'is', 'my', 'train'], question: 'Whose toy is this?' },
+    { words: ['This', 'is', 'my', 'balloon'], question: 'Whose toy is this?' },
+    { words: ['This', 'is', 'my', 'puzzle'], question: 'Whose toy is this?' },
+    { words: ['This', 'is', 'my', 'drum'], question: 'Whose toy is this?' },
   ],
   // U3: He's / She's a ___. — Who is he? / Who is she?
   3: [
@@ -42,6 +48,9 @@ export const LOOK_PATTERN_SENTENCES: Readonly<Record<number, readonly LookPatter
     { words: ["She's", 'a', 'cook'], question: 'Who is she?' },
     { words: ["He's", 'a', 'driver'], question: 'Who is he?' },
     { words: ["She's", 'a', 'singer'], question: 'Who is she?' },
+    { words: ["She's", 'a', 'pilot'], question: 'Who is she?' },
+    { words: ["He's", 'a', 'nurse'], question: 'Who is he?' },
+    { words: ["She's", 'an', 'artist'], question: 'Who is she?' },
   ],
   // U4: I have a ___. — Who is in your family?
   4: [
@@ -51,6 +60,9 @@ export const LOOK_PATTERN_SENTENCES: Readonly<Record<number, readonly LookPatter
     { words: ['I', 'have', 'a', 'grandma'], question: 'Who is in your family?' },
     { words: ['I', 'have', 'a', 'grandpa'], question: 'Who is in your family?' },
     { words: ['I', 'have', 'a', 'dad'], question: 'Who is in your family?' },
+    { words: ['I', 'have', 'a', 'cousin'], question: 'Who is in your family?' },
+    { words: ['I', 'have', 'an', 'aunt'], question: 'Who is in your family?' },
+    { words: ['I', 'have', 'a', 'mom'], question: 'Who is in your family?' },
   ],
   // U5: This is my ___ / These are my ___s. — What body part is this?
   5: [
@@ -60,6 +72,9 @@ export const LOOK_PATTERN_SENTENCES: Readonly<Record<number, readonly LookPatter
     { words: ['These', 'are', 'my', 'hands'], question: 'What body part is this?' },
     { words: ['These', 'are', 'my', 'feet'], question: 'What body part is this?' },
     { words: ['This', 'is', 'my', 'ear'], question: 'What body part is this?' },
+    { words: ['This', 'is', 'my', 'eye'], question: 'What body part is this?' },
+    { words: ['This', 'is', 'my', 'head'], question: 'What body part is this?' },
+    { words: ['These', 'are', 'my', 'arms'], question: 'What body part is this?' },
   ],
   // U6: It's in / on / under the ___. — Where is it?
   6: [
@@ -69,6 +84,9 @@ export const LOOK_PATTERN_SENTENCES: Readonly<Record<number, readonly LookPatter
     { words: ["It's", 'on', 'the', 'chair'], question: 'Where is it?' },
     { words: ["It's", 'on', 'the', 'table'], question: 'Where is it?' },
     { words: ["It's", 'under', 'the', 'chair'], question: 'Where is it?' },
+    { words: ["It's", 'in', 'the', 'garden'], question: 'Where is it?' },
+    { words: ["It's", 'on', 'the', 'bed'], question: 'Where is it?' },
+    { words: ["It's", 'in', 'the', 'house'], question: 'Where is it?' },
   ],
   // U7: There's a ___ / There are ___s. — What is in the town?
   7: [
