@@ -494,8 +494,10 @@ describe('generateItem for the three 3B kinds', () => {
         );
         expect(item.kind).toBe('listen-choose-sentence');
         if (item.kind !== 'listen-choose-sentence') continue;
+        const want = expected[item.sentence];
         expect(Object.keys(expected)).toContain(item.sentence);
-        expect([...item.choices].sort()).toEqual([...expected[item.sentence]].sort());
+        expect(want).toBeDefined();
+        expect([...item.choices].sort()).toEqual([...(want ?? [])].sort());
       }
     }
   });
