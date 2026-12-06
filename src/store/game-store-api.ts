@@ -64,6 +64,12 @@ export interface GameStore {
   setEquipped(equipped: EquippedCosmetics): Promise<void>;
   setAvatar(avatarId: string): Promise<void>;
   updateGameMeta(patch: Partial<GameMeta>): Promise<void>;
+  /**
+   * Records that `key` (a stage, a lesson or the daily set; see learning/replay-pay.ts) was
+   * played on local day `day`. Day-local state: a new day starts an empty set, and it never
+   * goes into the outbox or a save code.
+   */
+  markPlayedToday(key: string, day: number): Promise<void>;
   /** Marks a level's quest as accepted (first call wins). */
   acceptLevel(levelId: string): Promise<void>;
   /**

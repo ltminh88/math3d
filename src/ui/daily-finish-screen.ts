@@ -4,6 +4,7 @@
 import { DAILY_FINISH_COINS } from '../learning/daily-streak';
 import type { DailyProgress } from '../store/save-schema';
 import { td } from './daily-practice-strings';
+import { trp } from './replay-pay-strings';
 
 export function finishScreenHtml(
   daily: DailyProgress | undefined,
@@ -12,6 +13,7 @@ export function finishScreenHtml(
   counted: boolean,
   firstTry = 0,
   total = 0,
+  replayHalf = false,
 ): string {
-  return `<p class="dialog-copy">${td('streak', { n: daily?.dailyStreak ?? 0 })}</p><p class="dialog-copy">${td('finishCoins', { coins })}</p>${eCoins > 0 ? `<p class="dialog-copy">${td('finishECoins', { coins: eCoins })}</p>` : ''}${counted ? `<p class="dialog-copy">${td('finishBonus', { coins: DAILY_FINISH_COINS })}</p>` : ''}${total > 0 ? `<p class="dialog-copy">${td('firstTryLine', { n: firstTry, total })}</p>` : ''}<button type="button" class="primary wide" id="daily-back">${td('backToWorld')}</button>`;
+  return `<p class="dialog-copy">${td('streak', { n: daily?.dailyStreak ?? 0 })}</p><p class="dialog-copy">${td('finishCoins', { coins })}</p>${replayHalf ? `<p class="dialog-copy">${trp('note')}</p>` : ''}${eCoins > 0 ? `<p class="dialog-copy">${td('finishECoins', { coins: eCoins })}</p>` : ''}${counted ? `<p class="dialog-copy">${td('finishBonus', { coins: DAILY_FINISH_COINS })}</p>` : ''}${total > 0 ? `<p class="dialog-copy">${td('firstTryLine', { n: firstTry, total })}</p>` : ''}<button type="button" class="primary wide" id="daily-back">${td('backToWorld')}</button>`;
 }

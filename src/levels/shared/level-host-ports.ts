@@ -6,6 +6,7 @@ import { PointerInput } from '../../core/input/pointer-input';
 import type { SceneDisposer } from '../../core/scene-disposer';
 import { defineStrings } from '../../i18n/i18n';
 import { FLUENCY_ORDER } from '../../learning/curriculum-tables';
+import { levelPlayKey } from '../../learning/replay-pay';
 import { planSession } from '../../learning/session-planner';
 import { createSessionRecorder, type SessionResult } from '../../learning/session-recorder';
 import { newId } from '../../store/new-id';
@@ -13,6 +14,8 @@ import { gameState } from '../../ui/game-state';
 import { refreshHud } from '../../ui/hud';
 import { announce } from '../../ui/kit/aria-announcer';
 import { commitLevelRun, connectedStore } from '../../ui/progress-sync';
+import { openReplayPayGate } from '../../ui/replay-pay-gate';
+import { trp } from '../../ui/replay-pay-strings';
 import { showToast } from '../../ui/toast-and-persist';
 import type { WorldPublicApi } from '../../world/world-public-api';
 import type { LevelHostPorts, LevelRun } from './level-host';
@@ -29,11 +32,12 @@ const byFluency = (tables: readonly number[]): number[] =>
   [...tables].sort((a, b) => FLUENCY_ORDER.indexOf(a) - FLUENCY_ORDER.indexOf(b));
 
 /** Commits the run in the background; a completed run thanks the child with its rewards. */
-function commitRun(run: SessionResult, levelId: string): void {
+function commitRun(run: SessionResult, levelId: string, replayHalf: boolean): void {
   void commitLevelRun(run, firstCompletionBonus(levelId, run)).then((committed) => {
     refreshHud();
     if (committed && levelId in committed.levels) {
-      showToast(tl('levelDone', { xp: committed.xp, coins: committed.coins }));
+      const done = tl('levelDone', { xp: committed.xp, coins: committed.coins });
+      showToast(replayHalf ? `${done} ${trp('note')}` : done);
     }
   });
 }
@@ -67,6 +71,7 @@ function openLevelRun(
     coinKind: isEnglishLevelId(definition.id) ? 'E' : undefined,
   });
   const ui = mountLevelRunUi(gateNameOf(definition.id), () => exit({ completed: false }));
+  const replay = openReplayPayGate(store, levelPlayKey(definition.id, stage));
   let closed = false;
   return {
     context: {
@@ -88,7 +93,10 @@ function openLevelRun(
             rng: Math.random,
             length,
           }),
-        record: (outcome) => recorder.recordQuestion(outcome),
+        record: (outcome) => {
+          recorder.recordQuestion(outcome);
+          void replay.played();
+        },
       },
       input: {
         createInteraction(camera) {
@@ -110,8 +118,9 @@ function openLevelRun(
       if (closed) return;
       closed = true;
       ui.unmount();
+      replay.end();
       const run = levelRunToCommit(recorder, result);
-      if (run) commitRun(run, definition.id);
+      if (run) commitRun(run, definition.id, replay.half);
       announce(tl('backAtGate'));
     },
   };

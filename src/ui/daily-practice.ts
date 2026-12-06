@@ -10,6 +10,7 @@ import { dailySeed, dailyUnlocked, planDailySet } from '../learning/daily-planne
 import { DAILY_FINISH_COINS, dailyCountedToday } from '../learning/daily-streak';
 import type { FactKey } from '../learning/fact-key';
 import type { FactStat } from '../learning/learning-types';
+import { DAILY_PLAY_KEY } from '../learning/replay-pay';
 import { isLevelRunning } from '../levels/shared/level-gates';
 import type { GameStore } from '../store/game-store-api';
 import { activeLearner } from './active-learner';
@@ -101,6 +102,7 @@ function startDailyRun(store: GameStore, keys: FactKey[], today: number, seed: n
     keys,
     seed,
     kind: 'daily',
+    playKey: DAILY_PLAY_KEY,
     titleFor: (index, total) => `${td('title')} · ${td('itemOf', { n: index + 1, total })}`,
     alreadyCounted,
     onFinish: (earned) => void finishDailyRun(store, today, earned),
@@ -139,7 +141,15 @@ async function finishDailyRun(
   const eCoins = earned.eCoins;
   openDialog(
     td('finishTitle'),
-    finishScreenHtml(daily, coins, eCoins, counted, earned.firstTry, earned.total),
+    finishScreenHtml(
+      daily,
+      coins,
+      eCoins,
+      counted,
+      earned.firstTry,
+      earned.total,
+      earned.replayHalf,
+    ),
     'daily',
   );
   byId('daily-back').onclick = () => {

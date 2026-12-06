@@ -2,6 +2,7 @@ import type { IDBPTransaction, StoreNames } from 'idb';
 import type { FactKey } from '../learning/fact-key';
 import type { FactLocalState, FactStat, SessionDelta } from '../learning/learning-types';
 import { newFactStat } from '../learning/leitner-box';
+import { type PlayedToday, sanitizePlayedToday } from '../learning/replay-pay';
 import type { GameDb } from './idb-database';
 import { mergeFactStat } from './progress-local-merge';
 import { metaRewardLogKey, parseRewardLog, type RewardLogEntry, rewardLogView } from './reward-log';
@@ -14,6 +15,7 @@ import {
   type LevelProgress,
   metaDailyKey,
   metaGameKey,
+  metaPlayedTodayKey,
   metaRewardWeekKey,
   metaSessionCountKey,
   type Profile,
@@ -53,6 +55,8 @@ export interface GameSnapshot {
   rewardLog?: RewardLogEntry[];
   /** The stored log only (what a save code carries); absent or empty = M3D8. */
   storedRewardLog?: RewardLogEntry[];
+  /** Stages, lessons and the daily set played on `day` (replay half pay); absent = none. */
+  playedToday?: PlayedToday;
 }
 
 /** Keeps only correctly typed fields of a stored game meta record. */
@@ -99,24 +103,27 @@ export function newLevelProgress(profileId: string, levelId: string): LevelProgr
 export async function loadSnapshot(db: GameDb, profile: Profile): Promise<GameSnapshot> {
   const id = profile.id;
   const tx = db.transaction(ALL_STORES, 'readonly');
-  const [facts, levels, wallet, owned, count, game, daily, rewardWeek, log] = await Promise.all([
-    tx.objectStore('factStats').index('byProfile').getAll(id),
-    tx.objectStore('levelProgress').index('byProfile').getAll(id),
-    tx.objectStore('wallet').get(id),
-    tx.objectStore('ownedCosmetics').index('byProfile').getAll(id),
-    tx.objectStore('meta').get(metaSessionCountKey(id)),
-    tx.objectStore('meta').get(metaGameKey(id)),
-    tx.objectStore('meta').get(metaDailyKey(id)),
-    tx.objectStore('meta').get(metaRewardWeekKey(id)),
-    tx.objectStore('meta').get(metaRewardLogKey(id)),
-    tx.done,
-  ]);
+  const [facts, levels, wallet, owned, count, game, daily, rewardWeek, log, played] =
+    await Promise.all([
+      tx.objectStore('factStats').index('byProfile').getAll(id),
+      tx.objectStore('levelProgress').index('byProfile').getAll(id),
+      tx.objectStore('wallet').get(id),
+      tx.objectStore('ownedCosmetics').index('byProfile').getAll(id),
+      tx.objectStore('meta').get(metaSessionCountKey(id)),
+      tx.objectStore('meta').get(metaGameKey(id)),
+      tx.objectStore('meta').get(metaDailyKey(id)),
+      tx.objectStore('meta').get(metaRewardWeekKey(id)),
+      tx.objectStore('meta').get(metaRewardLogKey(id)),
+      tx.objectStore('meta').get(metaPlayedTodayKey(id)),
+      tx.done,
+    ]);
   const factStats: Record<FactKey, FactStat> = {};
   for (const { profileId: _p, key, ...stat } of facts) factStats[key] = stat;
   // R221.3: the week record may be a bare number (old) or { week, rewardId, at } (new).
   const weekRecord = parseRewardWeekRecord(rewardWeek?.value);
   const storedRewardLog = parseRewardLog(log?.value);
   const rewardLog = rewardLogView(storedRewardLog, weekRecord);
+  const playedToday = sanitizePlayedToday(played?.value);
   return {
     profile,
     factStats,
@@ -137,6 +144,7 @@ export async function loadSnapshot(db: GameDb, profile: Profile): Promise<GameSn
       : {}),
     ...(rewardLog.length > 0 ? { rewardLog } : {}),
     ...(storedRewardLog.length > 0 ? { storedRewardLog } : {}),
+    ...(playedToday ? { playedToday } : {}),
   };
 }
 

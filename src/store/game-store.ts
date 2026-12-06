@@ -11,6 +11,7 @@ import type { GameStore, OpenStoreOptions, SessionCommittedEvent } from './game-
 import { isMemoryGameDb } from './memory-database';
 import { newId as randomId } from './new-id';
 import { openDbOrMemory } from './open-game-db-with-memory-fallback';
+import { markPlayedInTransaction } from './played-today-transaction';
 import { hasLegacyImportMarker, writeReplacementProfile } from './profile-replacement';
 import { loadOrCreateActiveProfile } from './profile-repository';
 import { readRosterProfiles, switchActiveProfileInTx } from './profile-roster';
@@ -258,6 +259,18 @@ export async function openGameStore(options: OpenStoreOptions = {}): Promise<Gam
           await tx.objectStore('meta').put({ key: metaGameKey(profileId), value: gameMeta });
         });
         snapshot = { ...snapshot, gameMeta };
+        notify(snapshotListeners, snapshot);
+      });
+    },
+
+    markPlayedToday(key, day) {
+      return write(async () => {
+        const profileId = snapshot.profile.id;
+        const playedToday = await inTransaction(db, async (tx) => {
+          await assertActiveProfile(tx, profileId);
+          return markPlayedInTransaction(tx, profileId, day, key);
+        });
+        snapshot = { ...snapshot, playedToday };
         notify(snapshotListeners, snapshot);
       });
     },
