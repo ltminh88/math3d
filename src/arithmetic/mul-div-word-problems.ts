@@ -7,6 +7,7 @@
 // keep the personal nouns.
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
+import { type FormOption, pickForm } from '../practice/item-form-picker';
 import { pickName, pickNoun } from '../reasoning/reasoning-distractors';
 import type { ReasoningGenerator } from '../reasoning/reasoning-types';
 import { arithmeticItem, numberStep, ref } from './arithmetic-distractors';
@@ -33,11 +34,22 @@ export const BIG_TIMES = [
 ] as const;
 
 /** One step: n boxes with the same count in each (2-digit product ≤ 99). */
+/** M2: a second situation — the same items lined up in rows instead of boxes. */
+const MUL_WP_FORMS: readonly FormOption<'groups' | 'rows'>[] = [
+  { form: 'groups', minTier: 1 },
+  { form: 'rows', minTier: 1 },
+];
+
 const mulWp2d: ReasoningGenerator = (rng, tier) => {
+  const form = pickForm(rng, tier, MUL_WP_FORMS);
   const [per, n] = pickMulPair(rng, RANGE_99, tier);
   const name = pickName(rng);
   const item = pickNoun(rng);
-  return arithmeticItem('mul-2d-1d-wp', tier, ref('wpMulGroups', { name, item, per, n }), [
+  const story =
+    form === 'rows'
+      ? ref('wpMulRows', { name, item, per, n })
+      : ref('wpMulGroups', { name, item, per, n });
+  return arithmeticItem('mul-2d-1d-wp', tier, story, [
     numberStep(ref('askTotal', { name, item }), per * n),
   ]);
 };
@@ -99,24 +111,34 @@ const mulWp3d: ReasoningGenerator = (rng, tier) => {
 };
 
 /** One step: share a items equally among b friends. */
+/** M2: a second situation — the same share, onto plates instead of among friends. */
+const DIV_SHARE_FORMS: readonly FormOption<'share' | 'plates'>[] = [
+  { form: 'share', minTier: 1 },
+  { form: 'plates', minTier: 1 },
+];
+
 function divShare(rng: Rng, tier: SkillTier) {
+  const form = pickForm(rng, tier, DIV_SHARE_FORMS);
   const name = pickName(rng);
   const item = pickNoun(rng);
+  const story =
+    form === 'plates'
+      ? (a: number, b: number) => ref('wpDivPlates', { name, item, a, b })
+      : (a: number, b: number) => ref('wpDivShare', { name, item, a, b });
+  const ask = form === 'plates' ? ref('askEachPlate', { item }) : ref('askEach', { item });
   for (let t = 0; t < 500; t++) {
     const b = randInt(rng, 2, 9);
     const q = randInt(rng, 2, Math.floor(RANGE_99 / b));
     const a = q * b;
     if (a < 21) continue;
-    return arithmeticItem('div-2d-1d-wp', tier, ref('wpDivShare', { name, item, a, b }), [
-      numberStep(ref('askEach', { item }), q),
-    ]);
+    return arithmeticItem('div-2d-1d-wp', tier, story(a, b), [numberStep(ask, q)]);
   }
   const name2 = pickName(rng);
   return arithmeticItem(
     'div-2d-1d-wp',
     tier,
-    ref('wpDivShare', { name: name2, item, a: 48, b: 4 }),
-    [numberStep(ref('askEach', { item }), 12)],
+    ref(form === 'plates' ? 'wpDivPlates' : 'wpDivShare', { name: name2, item, a: 48, b: 4 }),
+    [numberStep(ask, 12)],
   );
 }
 
@@ -124,9 +146,19 @@ function divShare(rng: Rng, tier: SkillTier) {
  *  (round up). T3 asks three steps in order — full boxes, leftover, boxes needed
  *  to hold them all — because the leftover only makes sense once the full boxes
  *  are counted. */
+/** M2: a second situation — the same packing, into groups instead of boxes. */
+const DIV_BOXES_FORMS: readonly FormOption<'boxes' | 'groups'>[] = [
+  { form: 'boxes', minTier: 1 },
+  { form: 'groups', minTier: 1 },
+];
+
 function divBoxes(rng: Rng, tier: SkillTier) {
+  const form = pickForm(rng, tier, DIV_BOXES_FORMS);
   const name = pickName(rng);
   const item = pickNoun(rng);
+  const storyKey = form === 'groups' ? 'wpDivGroups' : 'wpDivBoxes';
+  const askOne = form === 'groups' ? ref('askGroups') : ref('askBoxes');
+  const askFull = form === 'groups' ? ref('askFullGroups') : ref('askFullBoxes');
   for (let t = 0; t < 500; t++) {
     const b = randInt(rng, 2, 9);
     const q = randInt(rng, 2, Math.floor(RANGE_99 / b));
@@ -135,17 +167,17 @@ function divBoxes(rng: Rng, tier: SkillTier) {
     if (a < 21 || a > RANGE_99) continue;
     const boxes = q + 1;
     if (tier === 2)
-      return arithmeticItem('div-2d-1d-wp', tier, ref('wpDivBoxes', { name, item, a, b }), [
-        numberStep(ref('askBoxes'), boxes),
+      return arithmeticItem('div-2d-1d-wp', tier, ref(storyKey, { name, item, a, b }), [
+        numberStep(askOne, boxes),
       ]);
     return arithmeticItem(
       'div-2d-1d-wp',
       tier,
-      ref('wpDivBoxes', { name, item, a, b }),
+      ref(storyKey, { name, item, a, b }),
       [
-        numberStep(ref('askFullBoxes'), q),
+        numberStep(askFull, q),
         numberStep(ref('askLeftover', { item }), r),
-        numberStep(ref('askBoxes'), boxes),
+        numberStep(askOne, boxes),
       ],
       [q, r],
     );
@@ -153,13 +185,13 @@ function divBoxes(rng: Rng, tier: SkillTier) {
   return arithmeticItem(
     'div-2d-1d-wp',
     tier,
-    ref('wpDivBoxes', { name, item, a: 50, b: 4 }),
+    ref(storyKey, { name, item, a: 50, b: 4 }),
     tier === 2
-      ? [numberStep(ref('askBoxes'), 13)]
+      ? [numberStep(askOne, 13)]
       : [
-          numberStep(ref('askFullBoxes'), 12),
+          numberStep(askFull, 12),
           numberStep(ref('askLeftover', { item }), 2),
-          numberStep(ref('askBoxes'), 13),
+          numberStep(askOne, 13),
         ],
     tier === 2 ? [] : [12, 2],
   );

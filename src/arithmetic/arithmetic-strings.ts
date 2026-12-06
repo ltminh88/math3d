@@ -7,6 +7,7 @@ import { renderPrompt as renderReasoningPrompt } from '../reasoning/reasoning-st
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { addSubFormatStrings } from './add-sub-format-strings';
 import { addSubLargeFormatStrings } from './add-sub-large-format-strings';
+import { arithmeticExtraStrings } from './arithmetic-strings-extra';
 import { tableExtraStrings } from './table-extra-strings';
 
 const vi = {
@@ -121,6 +122,8 @@ const vi = {
   // Math plan Phase 2 large forms (add-sub-large-format-strings.ts).
   ...addSubLargeFormatStrings.vi,
   ...tableExtraStrings.vi,
+  // M2 second situations (arithmetic-strings-extra.ts).
+  ...arithmeticExtraStrings.vi,
 };
 
 const en = {
@@ -240,6 +243,8 @@ const en = {
   // Math plan Phase 2 large forms (add-sub-large-format-strings.ts).
   ...addSubLargeFormatStrings.en,
   ...tableExtraStrings.en,
+  // M2 second situations (arithmetic-strings-extra.ts).
+  ...arithmeticExtraStrings.en,
 };
 
 const ns = defineStrings('arithmetic', { vi, en });
