@@ -27,7 +27,7 @@ function promptAndAnswer(item: EnglishItem): string {
     case 'same-initial-sound':
       return `${item.sound}|${sorted(item.answers)}`;
     case 'true-false':
-      return `${item.sentence}|${item.answer}|${item.pictures.join(',')}`;
+      return `${item.sentence}|${item.answer}|${sorted(item.pictures)}`;
     case 'number-pictures':
       return item.lines.join('/');
     case 'word-search':

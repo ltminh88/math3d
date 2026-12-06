@@ -111,6 +111,18 @@ describe('englishItemFingerprint', () => {
     expect(fpWith(kind, patch)).toBe(fp(oneOfEach[kind]));
   });
 
+  it('keeps the kind in the fingerprint when the prompt and answer are equal', () => {
+    const word = fpWith('listen-pick-picture', { word: 'cat' });
+    const sentence = fpWith('listen-choose-sentence', { sentence: 'cat' });
+    expect(word).not.toBe(sentence);
+  });
+
+  it('true-false: the same scene in another picture order is the same question', () => {
+    const scene = fpWith('true-false', { pictures: ['🐱', '🐶', '🐟'] });
+    expect(fpWith('true-false', { pictures: ['🐟', '🐱', '🐶'] })).toBe(scene);
+    expect(fpWith('true-false', { pictures: ['🐱', '🐶'] })).not.toBe(scene);
+  });
+
   it('tells kinds apart even when the visible sentence is the same', () => {
     expect(fp(oneOfEach['fill-pattern'])).not.toBe(fp(oneOfEach['order-words']));
     const listen = fpWith('listen-choose-sentence', { sentence: 'It is a cat.' });
