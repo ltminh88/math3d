@@ -19,7 +19,7 @@
 // mul-2d-1d T3 also keeps two carries.
 import { describe, expect, it } from 'vitest';
 import { renderArithmeticPrompt } from '../arithmetic/arithmetic-strings';
-import { MUL_WP_COLLECTIVES } from '../arithmetic/mul-div-word-problems';
+import { MUL_WP_COLLECTIVE_REFS, MUL_WP_OWNER_ITEMS } from '../arithmetic/mul-div-word-problems';
 import type { DataItem } from '../data/data-scene-types';
 import { renderDataPrompt } from '../data/data-strings';
 import { setLanguage } from '../i18n/i18n';
@@ -113,8 +113,26 @@ function checkStory(skillId: string, item: ReasoningItem, text: string): void {
     // R328 B6: the old pair range is kept; the owner is a collective exactly
     // when the total is over 40 (a named child never owns more than 40).
     expect(total, where).toBeLessThanOrEqual(99);
-    if (total > 40) expect(MUL_WP_COLLECTIVES, where).toContain(owner);
-    else expect(MUL_WP_COLLECTIVES, where).not.toContain(owner);
+    if (total > 40) expect(MUL_WP_COLLECTIVE_REFS, where).toContain(owner);
+    else expect(MUL_WP_COLLECTIVE_REFS, where).not.toContain(owner);
+    // R331 NB1: the owner decides the items — a library holds books, a class
+    // holds school supplies; no fruit, candy, marbles or balls in a library.
+    const itemKey = String(params(item).item);
+    if (total > 40) {
+      expect(MUL_WP_OWNER_ITEMS[owner], `${where}: ${owner} owns ${itemKey}`).toContain(itemKey);
+    }
+    // R331 NB1: no capitalised collective mid-sentence — the ask says "Hỏi
+    // thư viện/cửa hàng/lớp 3A có…", and the English ask says "does the
+    // library/the shop/class 3A…". The story itself starts with the owner,
+    // so its capital is correct.
+    const ask = render(skillId, item.steps[0]?.prompt as PromptRef);
+    expect(ask, where).not.toMatch(/Hỏi (Cửa hàng|Thư viện|Lớp)/);
+    expect(ask, where).not.toMatch(/o:/);
+    setLanguage('en');
+    const askEn = render(skillId, item.steps[0]?.prompt as PromptRef);
+    expect(askEn, where).not.toMatch(/does (The library|The shop|Class)/);
+    expect(askEn, where).not.toMatch(/o:/);
+    setLanguage('vi');
   }
   if (skillId === 'div-2d-1d-wp') {
     expect(num(item, 'a'), where).toBeLessThanOrEqual(40);

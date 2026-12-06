@@ -18,6 +18,27 @@ const SKILLS = ['money-change-back', 'money-wp'] as const;
 const TIERS: SkillTier[] = [1, 2, 3];
 const SEEDS = 2000;
 
+/** Independent price ceilings per item (R331 "nên sửa"): the test pins the
+ *  maxima itself, so a mutant that raises the table still fails — the
+ *  "price comes from the table" check alone would let it through. */
+const PRICE_CEILING: Readonly<Record<string, number>> = {
+  'i:marble': 1000,
+  'i:candy': 2000,
+  'i:flower': 5000,
+  'i:book': 10000,
+  'i:apple': 10000,
+  'i:orange': 10000,
+  'i:ball': 10000,
+  'i:notebook': 10000,
+  'i:pencil': 5000,
+  'i:cake': 10000,
+  'i:banana': 5000,
+  'i:mango': 10000,
+  'i:eraser': 2000,
+  'i:crayon': 5000,
+  'i:pen': 5000,
+};
+
 /** The (item, price) pairs of an item: change-back has one, money-wp T2 has two. */
 function pricePairs(item: MoneyItem): { itemKey: string; price: number }[] {
   const p = item.story.params as Record<string, string | number | undefined>;
@@ -64,6 +85,10 @@ describe('money price realism (R328 B3)', () => {
               price,
             );
             expect(price % 1000, where).toBe(0);
+            expect(
+              price,
+              `${where}: ${itemKey} costs at most ${PRICE_CEILING[itemKey]}`,
+            ).toBeLessThanOrEqual(PRICE_CEILING[itemKey] ?? 0);
           }
           expect(totalOf(item), `${where}: total fits the lesson`).toBeLessThanOrEqual(TOTAL_MAX);
           if (skillId === 'money-change-back') {

@@ -13,6 +13,7 @@ import {
   NO_ANIMAL_NOUNS,
   pickName,
   pickNoun,
+  SCHOOL_NOUNS,
 } from '../reasoning/reasoning-distractors';
 import type { ReasoningGenerator } from '../reasoning/reasoning-types';
 import { arithmeticItem, numberStep, ref } from './arithmetic-distractors';
@@ -27,8 +28,25 @@ export { BIG_THEN_SUB, BIG_TIMES } from './mul-3d-word-problems';
  *  a class, a shop or a library owns the boxes, so the bigger pair fits — a
  *  named child never owns more than 40 things. T1 keeps no carry (ones < 10),
  *  T2 keeps one carry (ones 10–19); T3 keeps two carries (ones ≥ 20) like the
- *  bare mul-2d-1d T3. */
-export const MUL_WP_COLLECTIVES = ['Lớp 3A', 'Lớp 3B', 'Lớp 3C', 'Cửa hàng', 'Thư viện'] as const;
+ *  bare mul-2d-1d T3. R331 NB1: the owner decides the items — a library holds
+ *  books and notebooks, a class holds school supplies, a shop sells anything
+ *  a child can own. The owner is an "o:" ref (resolved per language by the
+ *  string table), with a mid-sentence form for the ask ("Hỏi thư viện có…"). */
+export const MUL_WP_OWNERS = {
+  library: { ref: 'o:library', refMid: 'o:library_mid', items: ['i:book', 'i:notebook'] },
+  shop: { ref: 'o:shop', refMid: 'o:shop_mid', items: NO_ANIMAL_NOUNS },
+  classA: { ref: 'o:class_a', refMid: 'o:class_a_mid', items: SCHOOL_NOUNS },
+  classB: { ref: 'o:class_b', refMid: 'o:class_b_mid', items: SCHOOL_NOUNS },
+  classC: { ref: 'o:class_c', refMid: 'o:class_c_mid', items: SCHOOL_NOUNS },
+} as const;
+export type MulWpOwnerKey = keyof typeof MUL_WP_OWNERS;
+export const MUL_WP_OWNER_KEYS = Object.keys(MUL_WP_OWNERS) as MulWpOwnerKey[];
+/** The owner refs ("o:library", …) — a collective owns the item exactly when
+ *  the total is over 40. */
+export const MUL_WP_COLLECTIVE_REFS = MUL_WP_OWNER_KEYS.map((k) => MUL_WP_OWNERS[k].ref);
+export const MUL_WP_OWNER_ITEMS: Record<string, readonly string[]> = Object.fromEntries(
+  MUL_WP_OWNER_KEYS.map((k) => [MUL_WP_OWNERS[k].ref, MUL_WP_OWNERS[k].items]),
+);
 
 /** M2: a second situation — the same items lined up in rows instead of boxes. */
 const MUL_WP_FORMS: readonly FormOption<'groups' | 'rows'>[] = [
@@ -46,14 +64,19 @@ const mulWp2d: ReasoningGenerator = (rng, tier) => {
   const total = per * n;
   // R328 B6: a named child owns at most 40 things; a bigger total belongs
   // to a class, a shop or a library. R328 B2: rows and boxes hold no animals.
-  const name = total <= 40 ? pickName(rng) : pick(rng, MUL_WP_COLLECTIVES);
-  const item = pick(rng, NO_ANIMAL_NOUNS);
+  // R331 NB1: the owner decides the items (no fruit in the library), and the
+  // ask uses the mid-sentence form ("Hỏi thư viện có…", "does the library…").
+  const ownerKey = total <= 40 ? null : pick(rng, MUL_WP_OWNER_KEYS);
+  const owner = ownerKey === null ? null : MUL_WP_OWNERS[ownerKey];
+  const name = owner === null ? pickName(rng) : owner.ref;
+  const nameMid = owner === null ? name : owner.refMid;
+  const item = pick(rng, owner === null ? NO_ANIMAL_NOUNS : owner.items);
   const story =
     form === 'rows'
       ? ref('wpMulRows', { name, item, per, n })
       : ref('wpMulGroups', { name, item, per, n });
   return arithmeticItem('mul-2d-1d-wp', tier, story, [
-    numberStep(ref('askTotal', { name, item }), total),
+    numberStep(ref('askTotal', { name: nameMid, item }), total),
   ]);
 };
 

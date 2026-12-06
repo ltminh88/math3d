@@ -35,7 +35,7 @@ const PINS: Readonly<Record<string, string>> = {
   'add-missing-digit': '1e433add',
   'mul-2d-1d': 'a818c2f3',
   'mul-tens-mental': '42225283',
-  'mul-2d-1d-wp': '8b7d5f59',
+  'mul-2d-1d-wp': 'e729c391', // R331 NB1: owner decides the items (refs)
   'div-2d-1d': '317b7d06',
   'div-2d-1d-remainder': '419946e7',
   'div-tens-mental': 'f1322ec2',
