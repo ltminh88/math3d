@@ -4131,14 +4131,6 @@
       "text": "Whose toy is this? This is my drum",
       "hash": "dc946324675e"
     },
-    "who-is-he-he-s-a-pilot": {
-      "text": "Who is he? He's a pilot",
-      "hash": "e237e232fd74"
-    },
-    "who-is-she-she-s-a-nurse": {
-      "text": "Who is she? She's a nurse",
-      "hash": "bb1de55b7de7"
-    },
     "who-is-she-she-s-an-artist": {
       "text": "Who is she? She's an artist",
       "hash": "3c8fd6c49d10"
@@ -4158,10 +4150,6 @@
     "what-body-part-is-this-this-is-my-head": {
       "text": "What body part is this? This is my head",
       "hash": "043723041dae"
-    },
-    "what-body-part-is-this-this-is-my-hair": {
-      "text": "What body part is this? This is my hair",
-      "hash": "929bda4567ac"
     },
     "where-is-it-it-s-in-the-garden": {
       "text": "Where is it? It's in the garden",
@@ -4198,10 +4186,6 @@
     "yes-it-is-is-this-your-plane": {
       "text": "Yes, it is. Is this your plane",
       "hash": "de31428b9f76"
-    },
-    "yes-he-is-is-he-a-firefighter": {
-      "text": "Yes, he is. Is he a firefighter",
-      "hash": "21dc65d1729b"
     },
     "yes-she-is-is-she-a-classmate": {
       "text": "Yes, she is. Is she a classmate",
@@ -4295,21 +4279,9 @@
       "text": "Is this your plane?",
       "hash": "1dc2dbb80331"
     },
-    "he-s-a-pilot": {
-      "text": "He's a pilot.",
-      "hash": "1f16becf17ba"
-    },
-    "she-s-a-nurse": {
-      "text": "She's a nurse.",
-      "hash": "8847863c5921"
-    },
     "she-s-an-artist": {
       "text": "She's an artist.",
       "hash": "d168e9af9917"
-    },
-    "is-he-a-firefighter": {
-      "text": "Is he a firefighter?",
-      "hash": "36558324acad"
     },
     "is-she-a-classmate": {
       "text": "Is she a classmate?",
@@ -4346,10 +4318,6 @@
     "this-is-my-head": {
       "text": "This is my head.",
       "hash": "1e21cc60ffc3"
-    },
-    "this-is-my-hair": {
-      "text": "This is my hair.",
-      "hash": "a192ed98f74c"
     },
     "does-he-have-fingers": {
       "text": "Does he have fingers?",
@@ -4406,6 +4374,50 @@
     "i-have-a-mom": {
       "text": "I have a mom.",
       "hash": "5fd1d569dd27"
+    },
+    "who-is-she-she-s-a-pilot": {
+      "text": "Who is she? She's a pilot",
+      "hash": "77c354d5c08f"
+    },
+    "who-is-he-he-s-a-nurse": {
+      "text": "Who is he? He's a nurse",
+      "hash": "3fe8c6250634"
+    },
+    "what-body-part-is-this-these-are-my-arms": {
+      "text": "What body part is this? These are my arms",
+      "hash": "2a7cbe4627c6"
+    },
+    "yes-she-is-is-she-a-firefighter": {
+      "text": "Yes, she is. Is she a firefighter",
+      "hash": "960c9f862948"
+    },
+    "how-old-are-you-i-am-seven": {
+      "text": "How old are you? I am seven",
+      "hash": "0a47564b5596"
+    },
+    "how-old-are-you-i-am-eight": {
+      "text": "How old are you? I am eight",
+      "hash": "edf01e225ad6"
+    },
+    "how-old-are-you-i-am-nine": {
+      "text": "How old are you? I am nine",
+      "hash": "7dce149a7a62"
+    },
+    "she-s-a-pilot": {
+      "text": "She's a pilot.",
+      "hash": "99a56adf827b"
+    },
+    "he-s-a-nurse": {
+      "text": "He's a nurse.",
+      "hash": "d2e2924288ad"
+    },
+    "is-she-a-firefighter": {
+      "text": "Is she a firefighter?",
+      "hash": "6cf7bae142c3"
+    },
+    "these-are-my-arms": {
+      "text": "These are my arms.",
+      "hash": "537c3232f902"
     }
   }
 }

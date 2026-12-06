@@ -81,7 +81,7 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'He is a teacher.': '/english-audio/look/he-is-a-teacher-f5649587.mp3',
   "He's a driver.": '/english-audio/look/he-s-a-driver-9f3c8064.mp3',
   "He's a farmer.": '/english-audio/look/he-s-a-farmer-f567988b.mp3',
-  "He's a pilot.": '/english-audio/look/he-s-a-pilot-1f16becf.mp3',
+  "He's a nurse.": '/english-audio/look/he-s-a-nurse-d2e29242.mp3',
   "He's a teacher.": '/english-audio/look/he-s-a-teacher-e0dd4fa8.mp3',
   'How are you? I am fine': '/english-audio/look/how-are-you-i-am-fine-9c47e09e.mp3',
   'How are you? I am good': '/english-audio/look/how-are-you-i-am-good-0f2638ca.mp3',
@@ -90,6 +90,9 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'How are you? I am sad': '/english-audio/look/how-are-you-i-am-sad-1ba786b8.mp3',
   'How are you? I am tired': '/english-audio/look/how-are-you-i-am-tired-72ccb836.mp3',
   'How many hands do I have?': '/english-audio/look/how-many-hands-do-i-have-7608cbf0.mp3',
+  'How old are you? I am eight': '/english-audio/look/how-old-are-you-i-am-eight-edf01e22.mp3',
+  'How old are you? I am nine': '/english-audio/look/how-old-are-you-i-am-nine-7dce149a.mp3',
+  'How old are you? I am seven': '/english-audio/look/how-old-are-you-i-am-seven-0a47564b.mp3',
   'I carry my bag.': '/english-audio/look/i-carry-my-bag-d7bf3817.mp3',
   'I close the window.': '/english-audio/look/i-close-the-window-b2a4b874.mp3',
   'I cut paper with scissors.': '/english-audio/look/i-cut-paper-with-scissors-89153b86.mp3',
@@ -194,7 +197,6 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'I write with my pen.': '/english-audio/look/i-write-with-my-pen-baba8b4c.mp3',
   'Is he a driver?': '/english-audio/look/is-he-a-driver-934d155e.mp3',
   'Is he a farmer?': '/english-audio/look/is-he-a-farmer-de10e8a9.mp3',
-  'Is he a firefighter?': '/english-audio/look/is-he-a-firefighter-36558324.mp3',
   'Is he a teacher?': '/english-audio/look/is-he-a-teacher-e91db5d4.mp3',
   'Is he a worker?': '/english-audio/look/is-he-a-worker-b8890026.mp3',
   'Is it a bag?': '/english-audio/look/is-it-a-bag-3caf6506.mp3',
@@ -209,6 +211,7 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'Is she a classmate?': '/english-audio/look/is-she-a-classmate-5177ef44.mp3',
   'Is she a cook?': '/english-audio/look/is-she-a-cook-e94ec68a.mp3',
   'Is she a doctor?': '/english-audio/look/is-she-a-doctor-46252e77.mp3',
+  'Is she a firefighter?': '/english-audio/look/is-she-a-firefighter-6cf7bae1.mp3',
   'Is she a singer?': '/english-audio/look/is-she-a-singer-e4ae250e.mp3',
   'Is there a bank?': '/english-audio/look/is-there-a-bank-36ed3772.mp3',
   'Is there a hospital?': '/english-audio/look/is-there-a-hospital-7bf80cbc.mp3',
@@ -354,7 +357,7 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'She is my teacher.': '/english-audio/look/she-is-my-teacher-229aaef1.mp3',
   "She's a cook.": '/english-audio/look/she-s-a-cook-57b85013.mp3',
   "She's a doctor.": '/english-audio/look/she-s-a-doctor-e74281b8.mp3',
-  "She's a nurse.": '/english-audio/look/she-s-a-nurse-8847863c.mp3',
+  "She's a pilot.": '/english-audio/look/she-s-a-pilot-99a56adf.mp3',
   "She's a singer.": '/english-audio/look/she-s-a-singer-b7f51583.mp3',
   "She's an artist.": '/english-audio/look/she-s-an-artist-d168e9af.mp3',
   'Sick people go to the hospital.':
@@ -577,6 +580,7 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   "There's a turtle.": '/english-audio/look/there-s-a-turtle-c1d41641.mp3',
   "There's a whale.": '/english-audio/look/there-s-a-whale-dda70a1e.mp3',
   "There's a window.": '/english-audio/look/there-s-a-window-418cc617.mp3',
+  'These are my arms.': '/english-audio/look/these-are-my-arms-537c3232.mp3',
   'These are my feet.': '/english-audio/look/these-are-my-feet-0e5716d3.mp3',
   'These are my hands.': '/english-audio/look/these-are-my-hands-53899969.mp3',
   'This is a cow.': '/english-audio/look/this-is-a-cow-e279af63.mp3',
@@ -589,7 +593,6 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'This is my drum.': '/english-audio/look/this-is-my-drum-1d39e957.mp3',
   'This is my ear.': '/english-audio/look/this-is-my-ear-8f202f7f.mp3',
   'This is my eye.': '/english-audio/look/this-is-my-eye-50319385.mp3',
-  'This is my hair.': '/english-audio/look/this-is-my-hair-a192ed98.mp3',
   'This is my hand.': '/english-audio/look/this-is-my-hand-f8b022f7.mp3',
   'This is my head.': '/english-audio/look/this-is-my-head-1e21cc60.mp3',
   'This is my kitchen.': '/english-audio/look/this-is-my-kitchen-24e70b71.mp3',
@@ -637,6 +640,8 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/what-are-we-doing-we-re-at-the-beach-93046ffd.mp3',
   "What are we doing? We're in the park":
     '/english-audio/look/what-are-we-doing-we-re-in-the-park-72c5ee13.mp3',
+  'What body part is this? These are my arms':
+    '/english-audio/look/what-body-part-is-this-these-are-my-arms-2a7cbe46.mp3',
   'What body part is this? These are my feet':
     '/english-audio/look/what-body-part-is-this-these-are-my-feet-f243b7e2.mp3',
   'What body part is this? These are my hands':
@@ -645,8 +650,6 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/what-body-part-is-this-this-is-my-ear-8b624a42.mp3',
   'What body part is this? This is my eye':
     '/english-audio/look/what-body-part-is-this-this-is-my-eye-53bb7616.mp3',
-  'What body part is this? This is my hair':
-    '/english-audio/look/what-body-part-is-this-this-is-my-hair-929bda45.mp3',
   'What body part is this? This is my hand':
     '/english-audio/look/what-body-part-is-this-this-is-my-hand-c088ff45.mp3',
   'What body part is this? This is my head':
@@ -774,7 +777,7 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'Who is a teacher?': '/english-audio/look/who-is-a-teacher-8013ab1a.mp3',
   "Who is he? He's a driver": '/english-audio/look/who-is-he-he-s-a-driver-3b049829.mp3',
   "Who is he? He's a farmer": '/english-audio/look/who-is-he-he-s-a-farmer-dce7f916.mp3',
-  "Who is he? He's a pilot": '/english-audio/look/who-is-he-he-s-a-pilot-e237e232.mp3',
+  "Who is he? He's a nurse": '/english-audio/look/who-is-he-he-s-a-nurse-3fe8c625.mp3',
   "Who is he? He's a teacher": '/english-audio/look/who-is-he-he-s-a-teacher-26e92e39.mp3',
   'Who is in your family? I have a baby':
     '/english-audio/look/who-is-in-your-family-i-have-a-baby-3298bd26.mp3',
@@ -796,7 +799,7 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/who-is-in-your-family-i-have-an-aunt-d3a6b0de.mp3',
   "Who is she? She's a cook": '/english-audio/look/who-is-she-she-s-a-cook-9857b4db.mp3',
   "Who is she? She's a doctor": '/english-audio/look/who-is-she-she-s-a-doctor-ca1e7594.mp3',
-  "Who is she? She's a nurse": '/english-audio/look/who-is-she-she-s-a-nurse-bb1de55b.mp3',
+  "Who is she? She's a pilot": '/english-audio/look/who-is-she-she-s-a-pilot-77c354d5.mp3',
   "Who is she? She's a singer": '/english-audio/look/who-is-she-she-s-a-singer-332086cc.mp3',
   "Who is she? She's an artist": '/english-audio/look/who-is-she-she-s-an-artist-3c8fd6c4.mp3',
   'Whose toy is this? This is my ball':
@@ -829,8 +832,6 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/yes-he-does-does-he-have-hands-2c759f5f.mp3',
   'Yes, he is. Is he a driver': '/english-audio/look/yes-he-is-is-he-a-driver-52c4a9a3.mp3',
   'Yes, he is. Is he a farmer': '/english-audio/look/yes-he-is-is-he-a-farmer-bd7e2ada.mp3',
-  'Yes, he is. Is he a firefighter':
-    '/english-audio/look/yes-he-is-is-he-a-firefighter-21dc65d1.mp3',
   'Yes, he is. Is he a teacher': '/english-audio/look/yes-he-is-is-he-a-teacher-22158065.mp3',
   'Yes, he is. Is he a worker': '/english-audio/look/yes-he-is-is-he-a-worker-8436d630.mp3',
   'Yes, he is. Is this his brother':
@@ -883,6 +884,8 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/yes-she-is-is-she-a-classmate-2a1ff134.mp3',
   'Yes, she is. Is she a cook': '/english-audio/look/yes-she-is-is-she-a-cook-aababde4.mp3',
   'Yes, she is. Is she a doctor': '/english-audio/look/yes-she-is-is-she-a-doctor-58c9811a.mp3',
+  'Yes, she is. Is she a firefighter':
+    '/english-audio/look/yes-she-is-is-she-a-firefighter-960c9f86.mp3',
   'Yes, she is. Is she a singer': '/english-audio/look/yes-she-is-is-she-a-singer-1ff60599.mp3',
   'Yes, she is. Is this her aunt': '/english-audio/look/yes-she-is-is-this-her-aunt-4427beca.mp3',
   'Yes, she is. Is this her cousin':
