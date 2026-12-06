@@ -1,5 +1,5 @@
-// read-and-answer generator (expansion Phase 3B, pure): one Look reading
-// text plus one of its two questions. Two forms, drawn by rng:
+// read-and-answer generator (expansion Phase 3B, pure): one of the unit's Look
+// reading texts plus one of its two questions. Two forms, drawn by rng:
 // - 'wh': the question as written ("What color is the bag?"), its own
 //   choices shuffled.
 // - 'yes-no': a yes/no question derived from the Wh question and its own
@@ -9,7 +9,7 @@
 //   question and its own choices, so nothing is invented. Two grammar rules
 //   the derivation needs: a plural word takes Are, not Is ("Are the apples
 //   white?"), and sports and liked foods take no 'the' ("Do I like soccer?",
-//   "Do I like bread?", but "Do I like the ball?"). Every one of the 24
+//   "Do I like bread?", but "Do I like the ball?"). Every one of the 48
 //   reading questions derives — the test pins each Yes/No pair by hand.
 // R271: a "No" is only asked when the text states the opposite — a color, a
 // place, a count, or an explicit "don't like". Anything else only asks about
@@ -19,7 +19,7 @@
 // by rng (R238 accepts this for review draws).
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
-import { LOOK_READING_TEXTS } from '../../content/look/look-reading-texts';
+import { lookReadingTextsForUnit } from '../../content/look/look-reading-texts';
 import { isLookWbUnit, lookWbReadings } from '../../content/look-wb/look-wb-item-rules';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
 
@@ -153,10 +153,11 @@ export function readAnswerItem(
   if (isLookWbUnit(unit)) return workbookReadItem(skillId, unit, rng);
   const match = UNIT_NO.exec(unit.title);
   const unitNo = match ? Number(match[1]) : 1 + Math.floor(rng() * 12);
-  const text = LOOK_READING_TEXTS[unitNo - 1];
-  if (!text) {
+  const texts = lookReadingTextsForUnit(unitNo);
+  if (texts.length === 0) {
     throw new Error(`read-and-answer: no reading text for unit ${unitNo}`);
   }
+  const text = pick(rng, texts);
   const question = pick(rng, text.questions);
   if (rng() < 0.5) {
     return {

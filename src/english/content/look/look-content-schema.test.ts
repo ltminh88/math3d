@@ -270,8 +270,10 @@ describe('patterns', () => {
 });
 
 describe('reading texts', () => {
-  it('has one text per unit 1–12, in order', () => {
-    expect(LOOK_READING_TEXTS.map((t) => t.unit)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  it('has exactly 2 texts per unit 1–12, ordered by unit', () => {
+    expect(LOOK_READING_TEXTS.map((t) => t.unit)).toEqual(
+      Array.from({ length: 12 }, (_, i) => [i + 1, i + 1]).flat(),
+    );
   });
 
   it('has 2–3 lines of ≤ 6 words each, ending with a period', () => {

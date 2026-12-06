@@ -26,3 +26,8 @@ export const LOOK_READING_TEXTS: readonly LookReadingText[] = [
   ...LOOK_READING_TEXTS_U1_U6,
   ...LOOK_READING_TEXTS_U7_U12,
 ];
+
+/** The reading texts of one unit (empty for a unit that has none). */
+export function lookReadingTextsForUnit(unit: number): readonly LookReadingText[] {
+  return LOOK_READING_TEXTS.filter((text) => text.unit === unit);
+}

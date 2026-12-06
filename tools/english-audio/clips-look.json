@@ -4106,6 +4106,226 @@
     "what-toy-is-this-this-is-my-train": {
       "text": "What toy is this? This is my train",
       "hash": "00bbea7066f7"
+    },
+    "my-pencil-is-yellow": {
+      "text": "My pencil is yellow.",
+      "hash": "e28a6ead8c0b"
+    },
+    "it-is-on-the-desk": {
+      "text": "It is on the desk.",
+      "hash": "8ea9c781b589"
+    },
+    "my-eraser-is-in-the-lunchbox": {
+      "text": "My eraser is in the lunchbox.",
+      "hash": "124522371812"
+    },
+    "what-color-is-the-pencil": {
+      "text": "What color is the pencil?",
+      "hash": "9bd739b2cc51"
+    },
+    "where-is-the-eraser": {
+      "text": "Where is the eraser?",
+      "hash": "697bbfe19a19"
+    },
+    "my-kite-is-green": {
+      "text": "My kite is green.",
+      "hash": "21dda0bb8232"
+    },
+    "my-robot-is-in-the-box": {
+      "text": "My robot is in the box.",
+      "hash": "2239213cd20d"
+    },
+    "the-box-is-big": {
+      "text": "The box is big.",
+      "hash": "16d32e68b29e"
+    },
+    "what-color-is-the-kite": {
+      "text": "What color is the kite?",
+      "hash": "11ccb8ef1284"
+    },
+    "what-is-in-the-box": {
+      "text": "What is in the box?",
+      "hash": "629fb7b2862e"
+    },
+    "this-man-is-a-farmer": {
+      "text": "This man is a farmer.",
+      "hash": "194b636f9679"
+    },
+    "he-has-a-big-hat": {
+      "text": "He has a big hat.",
+      "hash": "2e7ec014db37"
+    },
+    "this-woman-is-a-cook": {
+      "text": "This woman is a cook.",
+      "hash": "6902950624c4"
+    },
+    "who-is-a-cook": {
+      "text": "Who is a cook?",
+      "hash": "218125bf4224"
+    },
+    "this-is-my-grandpa": {
+      "text": "This is my grandpa.",
+      "hash": "846d00076b6e"
+    },
+    "he-has-a-small-dog": {
+      "text": "He has a small dog.",
+      "hash": "a3027cec0e2d"
+    },
+    "the-dog-is-brown": {
+      "text": "The dog is brown.",
+      "hash": "a64d0be9d923"
+    },
+    "who-has-a-small-dog": {
+      "text": "Who has a small dog?",
+      "hash": "113d79646665"
+    },
+    "what-color-is-the-dog": {
+      "text": "What color is the dog?",
+      "hash": "d04cd2380a4e"
+    },
+    "i-have-ten-fingers": {
+      "text": "I have ten fingers.",
+      "hash": "a6c7c6ed6e0d"
+    },
+    "my-nose-is-small": {
+      "text": "My nose is small.",
+      "hash": "9971e365e997"
+    },
+    "my-eyes-are-brown": {
+      "text": "My eyes are brown.",
+      "hash": "c8ca1ccc1aee"
+    },
+    "how-many-fingers-do-i-have": {
+      "text": "How many fingers do I have?",
+      "hash": "6d79e02bb0d7"
+    },
+    "what-is-small": {
+      "text": "What is small?",
+      "hash": "44f7254e9b4e"
+    },
+    "the-lamp-is-in-the-bedroom": {
+      "text": "The lamp is in the bedroom.",
+      "hash": "dc8c190cfa0c"
+    },
+    "the-cat-is-on-the-bed": {
+      "text": "The cat is on the bed.",
+      "hash": "aeb1c8e3d829"
+    },
+    "the-bed-is-small": {
+      "text": "The bed is small.",
+      "hash": "fbbcb063247f"
+    },
+    "where-is-the-lamp": {
+      "text": "Where is the lamp?",
+      "hash": "953b395a0428"
+    },
+    "what-is-on-the-bed": {
+      "text": "What is on the bed?",
+      "hash": "7d1587d0c290"
+    },
+    "my-house-is-near-the-zoo": {
+      "text": "My house is near the zoo.",
+      "hash": "39f4e17a52d5"
+    },
+    "the-zoo-has-a-big-tiger": {
+      "text": "The zoo has a big tiger.",
+      "hash": "513cb7d615cd"
+    },
+    "what-is-near-the-zoo": {
+      "text": "What is near the zoo?",
+      "hash": "ffa540ff3514"
+    },
+    "what-is-at-the-zoo": {
+      "text": "What is at the zoo?",
+      "hash": "6738d2c7d378"
+    },
+    "the-farmer-has-a-horse": {
+      "text": "The farmer has a horse.",
+      "hash": "9b1e2de1f061"
+    },
+    "it-is-brown": {
+      "text": "It is brown.",
+      "hash": "b5b4b5c0e96c"
+    },
+    "the-horse-can-jump": {
+      "text": "The horse can jump.",
+      "hash": "60de1525409e"
+    },
+    "what-can-the-horse-do": {
+      "text": "What can the horse do?",
+      "hash": "56bd32b9f52e"
+    },
+    "what-color-is-the-horse": {
+      "text": "What color is the horse?",
+      "hash": "06d9344763ad"
+    },
+    "grandma-has-a-pink-scarf": {
+      "text": "Grandma has a pink scarf.",
+      "hash": "aaaa9ff1ab2c"
+    },
+    "her-coat-is-purple": {
+      "text": "Her coat is purple.",
+      "hash": "8e5d0b963cd3"
+    },
+    "who-has-a-pink-scarf": {
+      "text": "Who has a pink scarf?",
+      "hash": "af359143cce3"
+    },
+    "what-color-is-the-coat": {
+      "text": "What color is the coat?",
+      "hash": "e7eed2dfa888"
+    },
+    "my-lunch-is-on-the-tray": {
+      "text": "My lunch is on the tray.",
+      "hash": "38a377caeb35"
+    },
+    "i-have-rice-and-two-eggs": {
+      "text": "I have rice and two eggs.",
+      "hash": "50e28789fb9a"
+    },
+    "the-apple-is-green": {
+      "text": "The apple is green.",
+      "hash": "7fef4363b0b6"
+    },
+    "how-many-eggs-do-i-have": {
+      "text": "How many eggs do I have?",
+      "hash": "df3f7b1df53f"
+    },
+    "what-color-is-the-apple": {
+      "text": "What color is the apple?",
+      "hash": "a68e1ee3e70f"
+    },
+    "we-are-at-the-beach": {
+      "text": "We are at the beach.",
+      "hash": "160c82860519"
+    },
+    "the-crab-is-on-the-sand": {
+      "text": "The crab is on the sand.",
+      "hash": "dfbb10c576b2"
+    },
+    "my-bucket-is-yellow": {
+      "text": "My bucket is yellow.",
+      "hash": "07b4a2b4dccd"
+    },
+    "what-is-on-the-sand": {
+      "text": "What is on the sand?",
+      "hash": "6861f343d455"
+    },
+    "what-color-is-the-bucket": {
+      "text": "What color is the bucket?",
+      "hash": "928eaa62b9f4"
+    },
+    "dad-has-a-big-kite": {
+      "text": "Dad has a big kite.",
+      "hash": "28e92ac81d21"
+    },
+    "we-fly-it-in-the-park": {
+      "text": "We fly it in the park.",
+      "hash": "37609399e750"
+    },
+    "who-has-a-big-kite": {
+      "text": "Who has a big kite?",
+      "hash": "8bea7587ad10"
     }
   }
 }
