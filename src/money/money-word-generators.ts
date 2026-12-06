@@ -2,26 +2,20 @@
 // problems. Scene-free: the story carries every amount as formatted text, so these two
 // skills play in the dialog today. Change is a number-pad step (phase file).
 import { pick, randInt, shuffle } from '../learning/seeded-rng';
-import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
 import type { Candidate } from '../reasoning/reasoning-distractors';
 import {
   CANTEEN_NOUNS,
+  NO_ANIMAL_NOUNS,
   numberStep,
   pickName,
-  pickNoun,
   ref,
 } from '../reasoning/reasoning-distractors';
 import { moneyChoiceStep, moneyItem } from './money-distractors';
+import { pickPrice } from './money-prices';
 import { DENOMINATIONS, smallestNoteAbove, TOTAL_MAX } from './money-ranges';
 import type { MoneyGenerator } from './money-scene-types';
 import { formatMoney } from './money-strings';
-
-const PRICES: Record<SkillTier, readonly number[]> = {
-  1: [1000, 2000, 5000, 10000],
-  2: [1000, 2000, 5000],
-  3: [2000, 5000, 10000],
-};
 
 /** M2: a second situation — the same purchase at the school canteen. */
 const CHANGE_FORMS: readonly FormOption<'shop' | 'canteen'>[] = [
@@ -32,10 +26,12 @@ const CHANGE_FORMS: readonly FormOption<'shop' | 'canteen'>[] = [
 export const moneyChangeBack: MoneyGenerator = (rng, tier) => {
   const form = pickForm(rng, tier, CHANGE_FORMS);
   const name = pickName(rng);
-  // A canteen sells stationery and food, not balls or chickens (review B2).
-  const item = form === 'canteen' ? pick(rng, CANTEEN_NOUNS) : pickNoun(rng);
+  // R328 B3: the canteen sells food only; the shop sells no animals, and
+  // every item costs its own realistic price from the price table.
+  const item =
+    form === 'canteen' ? pick(rng, CANTEEN_NOUNS) : pick(rng, NO_ANIMAL_NOUNS);
   const count = tier === 1 ? 1 : randInt(rng, 2, tier === 2 ? 3 : 5);
-  const price = pick(rng, PRICES[tier]);
+  const price = pickPrice(rng, item);
   const total = count * price;
   const paid = smallestNoteAbove(total) as number;
   const story =
@@ -94,7 +90,8 @@ export const moneyWp: MoneyGenerator = (rng, tier) => {
     const form = pickForm(rng, tier, MONEY_WP_T1_FORMS);
     const item = pick(rng, WP_NOUNS);
     const count = randInt(rng, 2, 4);
-    const price = pick(rng, [1000, 2000, 5000] as const);
+    // R328 B3: the price is the item's own realistic price.
+    const price = pickPrice(rng, item);
     const total = count * price;
     const candidates: Candidate<number>[] = [
       // Review #40: no "count + price" glue ("1 003 đồng"). The add-instead-of-times
@@ -124,8 +121,9 @@ export const moneyWp: MoneyGenerator = (rng, tier) => {
     const item2 = shuffled[1] as (typeof WP_NOUNS)[number];
     const count1 = randInt(rng, 2, 3);
     const count2 = randInt(rng, 2, 3);
-    const price1 = pick(rng, [1000, 2000, 5000] as const);
-    const price2 = pick(rng, [1000, 2000, 5000] as const);
+    // R328 B3: each gift costs its own realistic price.
+    const price1 = pickPrice(rng, item1);
+    const price2 = pickPrice(rng, item2);
     const total = count1 * price1 + count2 * price2;
     const candidates: Candidate<number>[] = [
       { value: count1 * price1, misconception: 'one-step-only' },
@@ -161,7 +159,8 @@ export const moneyWp: MoneyGenerator = (rng, tier) => {
   const form = pickForm(rng, tier, MONEY_WP_T3_FORMS);
   const item = pick(rng, WP_NOUNS);
   const count = randInt(rng, 2, 4);
-  const price = pick(rng, [2000, 5000, 10000] as const);
+  // R328 B3: the price is the item's own realistic price.
+  const price = pickPrice(rng, item);
   const total = count * price;
   const have = (DENOMINATIONS.find((d) => d > total && d <= TOTAL_MAX) ?? 100000) as number;
   return moneyItem(

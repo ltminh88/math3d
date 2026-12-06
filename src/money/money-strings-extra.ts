@@ -15,13 +15,13 @@ export const moneyExtraStrings = {
   },
   en: {
     changeStoryCanteen:
-      '{name} buys {count} {item} at the school canteen. Each {item} costs {price} dong. {name} pays with a {paid} dong note.',
+      '{name} buys {count} {item} at the school canteen. Each one costs {price} dong. {name} pays with a {paid} dong note.',
     pickStoryBuy: '{name} buys one thing that costs {target} dong.',
     wpSaveStory: '{name} puts {price} dong into a piggy bank every day, for {count} days.',
     askSaveTotal: 'How much does {name} save altogether?',
     wpGiftStory:
       '{name} buys {count1} {item1} at {price1} dong each and {count2} {item2} at {price2} dong each as a gift for a friend.',
     wpClassStory:
-      '{name} has {have} dong. {name} buys {count} {item} as gifts for friends in the study group. Each {item} costs {price} dong.',
+      '{name} has {have} dong. {name} buys {count} {item} as gifts for friends in the study group. Each one costs {price} dong.',
   },
 };

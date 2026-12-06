@@ -152,15 +152,9 @@ export const FOOD_NOUNS = [
   'i:candy',
 ] as const;
 
-/** Things a school canteen sells — stationery plus fruit and snacks (review:
- *  no balls, flowers, fish, chickens or marbles at the canteen). Used by the
- *  money-change-back canteen form. */
+/** Things a school canteen sells — fruit and snacks only (R328 B3: a canteen
+ *  sells no books or stationery). Used by the money-change-back canteen form. */
 export const CANTEEN_NOUNS = [
-  'i:book',
-  'i:notebook',
-  'i:pencil',
-  'i:eraser',
-  'i:crayon',
   'i:apple',
   'i:orange',
   'i:banana',
