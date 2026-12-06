@@ -2,7 +2,8 @@
 // fraction-of-set-number / fraction-of-set-circle (same traps, one matcher; Q5 pending —
 // dropping the two siblings is one line in the dispatcher). Story params carry
 // {count, n}; the main step always asks for one part (count / n). Tier 3 adds a second
-// step: what is left (fraction-wp, fraction-of-set-circle) or k parts (of-set-number).
+// step: what is left (fraction-wp, fraction-of-set-circle) or k parts (of-set-number;
+// M5's share story asks it as k children, `askKFriends`).
 // The noun ({item}) is NOT named: twa interpolates plainly, so an `i:` ref would print
 // literally — the sentences use the generic classifier "cái" instead.
 import {
@@ -19,7 +20,7 @@ export function explainFraction(ctx: WrongAnswerContext): WrongAnswerExplanation
   if (count === undefined || n === undefined) return FALLBACK;
   const part = count / n;
   const key = ctx.step.prompt.key;
-  if (key === 'askKParts') {
+  if (key === 'askKParts' || key === 'askKFriends') {
     const k = numParam(ctx.step.prompt.params, 'k');
     if (k === undefined) return FALLBACK;
     const w = ctx.wrongNumber;

@@ -55,7 +55,9 @@ const PERIODS: readonly (readonly [string, number, number])[] = [
   ['Buổi tối', at(17, 45), at(22)],
 ];
 
-const SCHOOL_MONTHS = [1, 2, 3, 4, 5, 9, 10, 11, 12];
+/** A class trip: no summer, no school-year start, no Tết months; 30/4 and 1/5 are off. */
+const TRIP_MONTHS = [3, 4, 5, 10, 11, 12];
+const DAYS_OFF = ['30/4', '1/5'];
 const inside = (t: number, [lo, hi]: readonly [number, number]) => t >= lo && t <= hi;
 const toMin = (s: string | number | undefined): number => {
   const [h, m] = String(s).split(':');
@@ -98,7 +100,8 @@ function checkCalendar(item: TimeItem, tier: SkillTier, text: string): void {
   const y = num(p.y);
   const m = num(p.m);
   if (item.story.key === 'weekdayTripStory') {
-    expect(SCHOOL_MONTHS, where).toContain(m);
+    expect(TRIP_MONTHS, where).toContain(m);
+    expect(DAYS_OFF, where).not.toContain(`${num(ask.d)}/${m}`);
     const wd = weekdayOf(y, m, num(ask.d));
     expect(wd >= 1 && wd <= 5, where).toBe(true);
   }

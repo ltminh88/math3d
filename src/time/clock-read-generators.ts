@@ -1,16 +1,20 @@
 // KNTT T2 B66 (xem đồng hồ) and B47 (số La Mã): clock reading MCQ on an analog face,
-// sáng/chiều ↔ 24h (Roman faces: clock-roman-generators.ts). The clock scene is plain data; the phase-17 renderer draws the face.
+// sáng/chiều ↔ 24h (Roman faces: clock-roman-generators.ts). The clock scene is plain
+// data; the phase-17 renderer draws the face.
 // (Phase 6: tách từ clock-generators.ts — elapsed + ordering ở clock-elapsed-generators.ts.)
 import type { Rng } from '../learning/seeded-rng';
 import { pick } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
 import { type Candidate, ref } from '../reasoning/reasoning-distractors';
+import { activityReadItem } from './day-activity-clock-generators';
 import {
   clockScene,
   digitalChoiceStep,
+  fiveMinMisread,
   kemChoiceStep,
   NEAR_BY_TIER,
+  swapped,
   timeSceneItem,
 } from './time-distractors';
 import type { TimeGenerator, TimeItem } from './time-scene-types';
@@ -26,18 +30,6 @@ const READ_FORMS: readonly FormOption<'read' | 'kem'>[] = [
   { form: 'read', minTier: 1 },
   { form: 'kem', minTier: 2 },
 ];
-
-/** The swapped-hands trap: the minute hand read as the hour, the hour hand as minutes. */
-const swapped = (h: number, m: number): Candidate<readonly [number, number]>[] =>
-  m % 5 === 0 && m > 0 && h <= 11
-    ? [{ value: [m / 5, h * 5] as const, misconception: 'swapped-hands' as const }]
-    : [];
-
-/** The 5-minute misread: the minute hand on 3 read as 3 minutes, not 15. */
-const fiveMinMisread = (h: number, m: number): Candidate<readonly [number, number]>[] =>
-  m % 5 === 0 && m > 0
-    ? [{ value: [h, m / 5] as const, misconception: 'five-min-misread' as const }]
-    : [];
 
 export const clockReadHourHalf: TimeGenerator = (rng, tier) => {
   const h = pick(rng, HOURS_1_12);
@@ -74,8 +66,16 @@ export const clockRead5min: TimeGenerator = (rng, tier) => {
   return timeSceneItem('clock-read-5min', tier, ref('clockStory'), [step], clockScene(h, m));
 };
 
+/** clock-read-minute adds the daily-activity read (M5) to the two reading forms. */
+const MINUTE_FORMS: readonly FormOption<'read' | 'activity' | 'kem'>[] = [
+  { form: 'read', minTier: 1 },
+  { form: 'activity', minTier: 1 },
+  { form: 'kem', minTier: 2 },
+];
+
 export const clockReadMinute: TimeGenerator = (rng, tier) => {
-  const form = pickForm(rng, tier, READ_FORMS);
+  const form = pickForm(rng, tier, MINUTE_FORMS);
+  if (form === 'activity') return activityReadItem(rng, tier);
   const h = pick(rng, HOURS_1_12);
   const m =
     form === 'kem'
