@@ -7,7 +7,7 @@ import { englishClipUrlLook } from '../content/look/audio-map-look';
 import { LOOK_PATTERN_SENTENCES } from '../content/look/look-patterns';
 import { LOOK_PATTERN_QUESTION_SENTENCES } from '../content/look/look-patterns-questions';
 import { keyWordForLetter } from '../content/look/look-phonics';
-import { LOOK_READING_TEXTS } from '../content/look/look-reading-texts';
+import { LOOK_READING_TEXTS, lookReadingTextsForUnit } from '../content/look/look-reading-texts';
 import { LOOK_SKILL_WORDS, lookUnitForStage } from '../content/look/look-units';
 import { newKindStageSkills } from '../content/new-kind-stage-skills';
 import { ENGLISH_PATTERN_SENTENCES } from '../content/patterns';
@@ -496,12 +496,13 @@ describe('generateItem for the three 3B kinds', () => {
   it('read-and-answer: one text, one of its two questions, choices shuffled', () => {
     for (const [index, stage] of LOOK_READ_STAGES.entries()) {
       const unit = lookUnitForStage(stage);
-      const text = LOOK_READING_TEXTS[index] as (typeof LOOK_READING_TEXTS)[number];
       for (let seed = 0; seed < 20; seed++) {
         const item = generateItem('en-look-read-answer', 'read-and-answer', 1, unit, gen(seed));
         expect(item.kind).toBe('read-and-answer');
         if (item.kind !== 'read-and-answer') continue;
-        expect(item.text).toEqual(text.lines);
+        const text = lookReadingTextsForUnit(index + 1).find((t) => t.lines === item.text);
+        expect(text, `stage ${stage}: ${item.text.join(' ')}`).toBeDefined();
+        if (!text) continue;
         const wh = text.questions.find((q) => q.prompt === item.question);
         if (wh) {
           expect([...item.choices].sort()).toEqual([...wh.choices].sort());
@@ -578,10 +579,59 @@ describe('generateItem for the three 3B kinds', () => {
       ['What do I like?', 'sea', 'Do I like the sea?', 'Do I like the sand?'],
       ['What do I play?', 'soccer', 'Do I play soccer?', 'Do I play bike?'],
       ['What do I like?', 'soccer', 'Do I like soccer?', 'Do I like basketball?'],
+      ['What color is the pencil?', 'yellow', 'Is the pencil yellow?', 'Is the pencil green?'],
+      [
+        'Where is the eraser?',
+        'lunchbox',
+        'Is the eraser in the lunchbox?',
+        'Is the eraser in the bag?',
+      ],
+      ['What color is the kite?', 'green', 'Is the kite green?', 'Is the kite red?'],
+      ['What is in the box?', 'robot', 'Is the robot in the box?', 'Is the doll in the box?'],
+      ['Who is a cook?', 'she', 'Is she a cook?', 'Is he a cook?'],
+      ['What is big?', 'hat', 'Is the hat big?', 'Is the bag big?'],
+      [
+        'Who has a small dog?',
+        'grandpa',
+        'Does grandpa have a small dog?',
+        'Does grandma have a small dog?',
+      ],
+      ['What color is the dog?', 'brown', 'Is the dog brown?', 'Is the dog black?'],
+      ['How many fingers do I have?', 'ten', 'Do I have ten fingers?', 'Do I have four fingers?'],
+      ['What is small?', 'nose', 'Is the nose small?', 'Is the hand small?'],
+      [
+        'Where is the lamp?',
+        'bedroom',
+        'Is the lamp in the bedroom?',
+        'Is the lamp in the bathroom?',
+      ],
+      ['What is on the bed?', 'cat', 'Is the cat on the bed?', 'Is the dog on the bed?'],
+      [
+        'What is near the zoo?',
+        'house',
+        'Is the house near the zoo?',
+        'Is the hospital near the zoo?',
+      ],
+      ['What is at the zoo?', 'tiger', 'Is the tiger at the zoo?', 'Is the car at the zoo?'],
+      ['What can the horse do?', 'jump', 'Can the horse jump?', 'Can the horse fly?'],
+      ['What color is the horse?', 'brown', 'Is the horse brown?', 'Is the horse white?'],
+      [
+        'Who has a pink scarf?',
+        'grandma',
+        'Does grandma have a pink scarf?',
+        'Does mom have a pink scarf?',
+      ],
+      ['What color is the coat?', 'purple', 'Is the coat purple?', 'Is the coat black?'],
+      ['How many eggs do I have?', 'two', 'Do I have two eggs?', 'Do I have four eggs?'],
+      ['What color is the apple?', 'green', 'Is the apple green?', 'Is the apple red?'],
+      ['What is on the sand?', 'crab', 'Is the crab on the sand?', 'Is the boat on the sand?'],
+      ['What color is the bucket?', 'yellow', 'Is the bucket yellow?', 'Is the bucket green?'],
+      ['Who has a big kite?', 'dad', 'Does dad have a big kite?', 'Does mom have a big kite?'],
+      ['What is big?', 'kite', 'Is the kite big?', 'Is the ball big?'],
     ];
     const all = LOOK_READING_TEXTS.flatMap((t) => t.questions);
-    expect(all).toHaveLength(24);
-    expect(expected).toHaveLength(24);
+    expect(all).toHaveLength(48);
+    expect(expected).toHaveLength(48);
     const seen = new Set<string>();
     for (const [prompt, answer, yes, no] of expected) {
       const question = all.find((q) => q.prompt === prompt && q.answer === answer);
@@ -603,7 +653,7 @@ describe('generateItem for the three 3B kinds', () => {
         expect(derived).toContain(word);
       }
     }
-    expect(seen.size).toBe(24);
+    expect(seen.size).toBe(48);
     expect(() => yesNoQuestion('Why is the sky blue?', 'blue')).toThrow('no yes/no pattern');
     // R271: "Does baby have…" takes 'the'.
     expect(yesNoQuestion('Who has a big bag?', 'baby')).toBe('Does the baby have a big bag?');
@@ -613,16 +663,18 @@ describe('generateItem for the three 3B kinds', () => {
     // Direct rule: color, place and count are exclusive (the text states the
     // answer); "like" is a No only with an explicit "don't like" line; every
     // other shape never says No.
-    const u1 = LOOK_READING_TEXTS[0] as (typeof LOOK_READING_TEXTS)[number];
+    const firstText = (unit: number) =>
+      lookReadingTextsForUnit(unit)[0] as (typeof LOOK_READING_TEXTS)[number];
+    const u1 = firstText(1);
     expect(noIsValid('What color is the bag?', 'blue', 'red', u1.lines)).toBe(true);
     expect(noIsValid('What is in the bag?', 'bed', 'book', u1.lines)).toBe(false);
-    const u6 = LOOK_READING_TEXTS[5] as (typeof LOOK_READING_TEXTS)[number];
+    const u6 = firstText(6);
     expect(noIsValid('Where is the table?', 'bedroom', 'kitchen', u6.lines)).toBe(true);
     expect(noIsValid('What is in the kitchen?', 'garden', 'table', u6.lines)).toBe(false);
-    const u5 = LOOK_READING_TEXTS[4] as (typeof LOOK_READING_TEXTS)[number];
+    const u5 = firstText(5);
     expect(noIsValid('How many hands do I have?', 'three', 'two', u5.lines)).toBe(true);
     expect(noIsValid('What is big?', 'nose', 'hand', u5.lines)).toBe(false);
-    const u10 = LOOK_READING_TEXTS[9] as (typeof LOOK_READING_TEXTS)[number];
+    const u10 = firstText(10);
     expect(noIsValid('What do I like?', 'fish', 'bread', u10.lines)).toBe(false);
     expect(
       noIsValid('What do I like?', 'fish', 'bread', ['I like bread.', "I don't like fish."]),
@@ -630,11 +682,13 @@ describe('generateItem for the three 3B kinds', () => {
     // Generated items: a "No" always traces back to a No-valid derivation.
     for (const [index, stage] of LOOK_READ_STAGES.entries()) {
       const unit = lookUnitForStage(stage);
-      const text = LOOK_READING_TEXTS[index] as (typeof LOOK_READING_TEXTS)[number];
       for (let seed = 0; seed < 40; seed++) {
         const item = generateItem('en-look-read-answer', 'read-and-answer', 1, unit, gen(seed));
         if (item.kind !== 'read-and-answer') continue;
         if (item.answer !== 'No') continue;
+        const text = lookReadingTextsForUnit(index + 1).find((t) => t.lines === item.text);
+        expect(text, `stage ${stage}: ${item.text.join(' ')}`).toBeDefined();
+        if (!text) continue;
         const derived = text.questions.flatMap((q) =>
           q.choices
             .filter((c) => c !== q.answer)

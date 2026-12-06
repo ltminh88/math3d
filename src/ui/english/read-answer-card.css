@@ -2,8 +2,9 @@
    button; the question sits above the choice buttons. */
 .english-read-line {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 2px 8px;
   margin: 0 0 8px;
   font-size: 20px;
   line-height: 1.4;

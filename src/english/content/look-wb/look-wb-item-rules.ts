@@ -97,15 +97,22 @@ export interface WorkbookReading {
  * the text, question and choices taught by the stage. A review reads its own units' texts when
  * it has the words for one; the Starters read any.
  */
-export function lookWbReadings(unit: Pick<EnglishUnit, 'stage' | 'words'>): WorkbookReading[] {
-  const all = taughtReadings(unit, LOOK_READING_TEXTS);
+export function lookWbReadings(
+  unit: Pick<EnglishUnit, 'stage' | 'words'>,
+): readonly WorkbookReading[] {
+  const cached = readingsByUnit.get(unit);
+  if (cached) return cached;
   const own = LOOK_WB_STAGE_TABLE.find((r) => r.stage === unit.stage)?.wordUnits ?? [];
   const ownReadings = taughtReadings(
     unit,
     LOOK_READING_TEXTS.filter((text) => own.includes(text.unit)),
   );
-  return ownReadings.length > 0 ? ownReadings : all;
+  const readings = ownReadings.length > 0 ? ownReadings : taughtReadings(unit, LOOK_READING_TEXTS);
+  readingsByUnit.set(unit, readings);
+  return readings;
 }
+
+const readingsByUnit = new WeakMap<Pick<EnglishUnit, 'stage' | 'words'>, WorkbookReading[]>();
 
 function taughtReadings(
   unit: Pick<EnglishUnit, 'words'>,

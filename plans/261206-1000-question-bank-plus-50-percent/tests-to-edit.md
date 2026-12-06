@@ -14,7 +14,7 @@ Số dòng đo trên `main` `aca28b02`.
 | T1 | `src/english/content/look/look-content-schema.test.ts:189-191` | Câu mẫu LOOK đúng 6 câu mỗi bài (`toBe(6)`) | PR a: `≥ 6` cho mọi bài và `≥ 9` cho Starter–U6. PR b: `≥ 9` cho mọi bài. Tên test đổi theo. Các kiểm về số từ, câu hỏi giữ nguyên | E4 |
 | T2 | cùng tệp `:203-211` | Kho câu dạng hỏi đúng 6 câu mỗi bài | Như T1 | E4 |
 | T3 | cùng tệp `:273-275` | `LOOK_READING_TEXTS` đúng 12 bài, thứ tự `[1..12]` | "Mỗi bài 1–12 có đúng 2 bài đọc, xếp theo số bài" | E5 |
-| T4 | `src/english/content/look/look-reading-texts-natural-english.test.ts:575-586` | Đúng 24 câu hỏi và bảng `expected` 24 dòng | 48 câu hỏi; thêm 24 dòng `expected` cho câu hỏi mới | E5 |
+| T4 | `src/english/engine/item-generators.test.ts:579-656` (bảng ghi nhầm tệp lúc lập kế hoạch) | Đúng 24 câu hỏi và bảng `expected` 24 dòng | 48 câu hỏi; thêm 24 dòng `expected` cho câu hỏi mới | E5 |
 | T5 | `src/english/engine/items/fill-pattern-golden.test.ts:37` | Digest `50119b9b` của mọi câu điền chỗ trống | Ghim lại digest mới (3 lần: E4 PR a, E4 PR b, E7). Hàm `fillPatternItem` không đổi | E4, E7 |
 | T6 | `src/english/content/cec-1b-content.test.ts:157` | Câu ôn CEC đúng 4 câu mỗi khuôn | `≥ 6` | E7 |
 | T7 | cùng tệp `:167-170` | 4 từ điền khác nhau mỗi khuôn | "Số từ điền khác nhau = số câu của khuôn" (mọi câu một từ điền riêng) | E7 |
