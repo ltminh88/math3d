@@ -101,8 +101,10 @@ export const unknownAddSubWp: ReasoningGenerator = (rng, tier) => {
   const cap = Math.min(TIER_RANGES[tier].maxAddend + 10, MAX_NUMBER);
   if (tier === 3) {
     const b = randInt(rng, 2, 9);
-    const c = randInt(rng, 2, Math.floor(60 / b));
-    const a = randInt(rng, 1, MAX_NUMBER - b * c);
+    // R325: the packed remainder plus the given amount is the child's own
+    // start total — at most 40 things (the bare ? − a = b × c keeps 60).
+    const c = randInt(rng, 2, Math.floor(39 / b));
+    const a = randInt(rng, 1, 40 - b * c);
     const [who1, who2] = pickNames(rng);
     const item = pick(rng, GENERIC_NOUNS);
     const form = pickForm(rng, tier, UNKNOWN_ADD_SUB_WP_T3_FORMS);
@@ -117,7 +119,9 @@ export const unknownAddSubWp: ReasoningGenerator = (rng, tier) => {
     const steps = unknownSteps(rng, tier, b * c + a, 0, { text: `${b} × ${c}`, value: b * c });
     return reasoningItem('unknown-add-sub-wp', tier, story, steps, [b * c, b * c + a]);
   }
-  const s = randInt(rng, 10, cap);
+  // R325: the child's start and final totals are at most 40 things (T1's
+  // cap is already 40; T2's was 70).
+  const s = randInt(rng, 10, Math.min(cap, 40));
   const a = randInt(rng, 1, s - 1);
   const form = randInt(rng, 0, tier === 1 ? 1 : 3);
   const [who1, who2] = pickNames(rng);
@@ -137,7 +141,9 @@ export const unknownAddSubWp: ReasoningGenerator = (rng, tier) => {
 export const unknownMulDivWp: ReasoningGenerator = (rng, tier) => {
   const factors = TIER_RANGES[tier].factors;
   const n = pick(rng, factors);
-  const q = randInt(rng, 2, tier === 1 ? 5 : Math.min(10, Math.floor(MAX_NUMBER / n)));
+  // R325: the hidden total is the child's own — at most 40 things (the bare
+  // ? × n = p keeps 100; T1's q ≤ 5 already caps its total at 25).
+  const q = randInt(rng, 2, tier === 1 ? 5 : Math.min(10, Math.floor(40 / n)));
   const p = n * q;
   if (tier === 3) {
     const a = randInt(rng, 1, p - 1);

@@ -1,0 +1,146 @@
+// Blocking realism test for the M2 word-problem / money / data stories (R325):
+// with 11 forms × 3 tiers × 2000 seeds, render every story in Vietnamese and
+// check: (a) a named child's own things are at most 40; (b) the giver is never
+// the receiver; (c) a "whole group" count matches any friend count mentioned
+// earlier in the same story; (d) no story ends with "còn lại 0". Only story
+// items are checked (bare items have no story text).
+// Scope notes: money amounts are đồng, not things — only the bought-item counts
+// are capped; tally / table / chance stories name no child (class, group and bag
+// counts may be larger — the table cells reach 99, class totals 120); the T3
+// unknown stories hide the total as a sum of two children's counts, so each
+// child's share is capped. The mul-2d-1d-wp T3 pair keeps one carry (ones
+// 10–19): two carries (ones ≥ 20) cannot fit a total ≤ 40, while the bare
+// mul-2d-1d T3 keeps two carries.
+import { describe, expect, it } from 'vitest';
+import { renderArithmeticPrompt } from '../arithmetic/arithmetic-strings';
+import { renderDataPrompt } from '../data/data-strings';
+import { setLanguage } from '../i18n/i18n';
+import { mulberry32 } from '../learning/seeded-rng';
+import type { SkillTier } from '../learning/skill-tiers';
+import { renderMoneyPrompt } from '../money/money-strings';
+import { renderPrompt as renderReasoningPrompt } from '../reasoning/reasoning-strings';
+import type { PromptRef, ReasoningItem } from '../reasoning/reasoning-types';
+import { itemForSkill } from './item-for-skill';
+
+const FORMS = [
+  'mul-2d-1d-wp',
+  'div-2d-1d-wp',
+  'money-change-back',
+  'money-pick-notes',
+  'money-wp',
+  'tally-count',
+  'table-fill-missing',
+  'chance-bag',
+  'unknown-add-sub-wp',
+  'unknown-mul-div-wp',
+  'table-max-min',
+] as const;
+const TIERS: SkillTier[] = [1, 2, 3];
+const SEEDS = 2000;
+
+type P = Record<string, string | number>;
+const params = (item: ReasoningItem): P => (item.story.params ?? {}) as P;
+const num = (item: ReasoningItem, key: string): number => Number(params(item)[key]);
+
+/** Every rendered prompt of an item (story, steps, options, verdicts). */
+function allPrompts(item: ReasoningItem): PromptRef[] {
+  const out: PromptRef[] = [item.story];
+  for (const s of item.steps) {
+    out.push(s.prompt);
+    if (s.kind === 'choice' || s.kind === 'multi') out.push(...s.options.map((o) => o.label));
+    if (s.kind === 'verdict') out.push(s.statement, ...(s.fix ? [s.fix.prompt] : []));
+  }
+  return out;
+}
+
+const render = (skillId: string, prompt: PromptRef): string => {
+  if (skillId === 'unknown-add-sub-wp' || skillId === 'unknown-mul-div-wp')
+    return renderReasoningPrompt(prompt);
+  if (skillId.startsWith('money-')) return renderMoneyPrompt(prompt);
+  if (
+    skillId === 'tally-count' ||
+    skillId === 'table-fill-missing' ||
+    skillId === 'chance-bag' ||
+    skillId === 'table-max-min'
+  )
+    return renderDataPrompt(prompt);
+  return renderArithmeticPrompt(prompt);
+};
+
+function checkStory(skillId: string, item: ReasoningItem, text: string): void {
+  const key = item.story.key;
+  const where = `${skillId} ${key}`;
+  // (d) No story ends with "còn lại 0".
+  expect(text, where).not.toMatch(/còn lại 0/);
+  // (c) A "whole group" count must match any friend count said earlier in
+  // the same story (no M2 story says it today — the check guards the future).
+  const whole = text.match(/Cả nhóm có (\d+) bạn/);
+  if (whole) {
+    const before = text.slice(0, text.indexOf('Cả nhóm'));
+    for (const m of before.matchAll(/(\d+) bạn/g))
+      expect(Number(m[1]), where).toBe(Number(whole[1]));
+  }
+  // (b) The giver is never the receiver (unknown stories name both children).
+  if (key.startsWith('unknownWp')) {
+    expect(String(params(item).who1), where).not.toBe(String(params(item).who2));
+  }
+  // (a) A named child's own things are at most 40.
+  if (skillId === 'mul-2d-1d-wp') {
+    expect(num(item, 'per') * num(item, 'n'), where).toBeLessThanOrEqual(40);
+  }
+  if (skillId === 'div-2d-1d-wp') {
+    expect(num(item, 'a'), where).toBeLessThanOrEqual(40);
+  }
+  if (skillId === 'money-change-back' || skillId === 'money-wp') {
+    // Money is đồng; only the bought-item counts are capped.
+    for (const k of ['count', 'count1', 'count2'])
+      if (params(item)[k] !== undefined)
+        expect(num(item, k), where).toBeLessThanOrEqual(40);
+  }
+  if (skillId === 'unknown-add-sub-wp') {
+    if (key === 'unknownWpSubBags' || key === 'unknownWpSubPack') {
+      // T3: the child starts with the given amount plus the packed remainder.
+      expect(num(item, 'a') + num(item, 'b') * num(item, 'c'), where).toBeLessThanOrEqual(40);
+      expect(num(item, 'b') * num(item, 'c'), where).toBeLessThanOrEqual(40);
+    } else if (key === 'unknownWpSubFirst') {
+      // The start total is the unknown itself: given a + remaining b.
+      expect(num(item, 'a') + num(item, 'b'), where).toBeLessThanOrEqual(40);
+      expect(num(item, 'b'), where).toBeLessThanOrEqual(40);
+    } else {
+      expect(num(item, 'a'), where).toBeLessThanOrEqual(40);
+      expect(num(item, 's'), where).toBeLessThanOrEqual(40);
+    }
+  }
+  if (skillId === 'unknown-mul-div-wp') {
+    if (key === 'unknownWpMulTeacher' || key === 'unknownWpMulSum') {
+      // T3: each child owns one share of the hidden total.
+      expect(num(item, 'a'), where).toBeLessThanOrEqual(40);
+      expect(num(item, 'b'), where).toBeLessThanOrEqual(40);
+    } else if (key === 'unknownWpDivShare') {
+      expect(num(item, 'n') * num(item, 'q'), where).toBeLessThanOrEqual(40);
+    } else {
+      expect(num(item, 'p'), where).toBeLessThanOrEqual(40);
+    }
+  }
+}
+
+describe('M2 story realism (R325)', () => {
+  for (const skillId of FORMS) {
+    for (const tier of TIERS) {
+      it(`${skillId} tier ${tier}: ${SEEDS} seeds`, { timeout: 30000 }, () => {
+        setLanguage('vi');
+        const seen = new Set<string>();
+        for (let seed = 0; seed < SEEDS; seed++) {
+          const item = itemForSkill(skillId, mulberry32(seed), tier) as ReasoningItem;
+          seen.add(item.story.key);
+          checkStory(skillId, item, render(skillId, item.story));
+          for (const p of allPrompts(item))
+            expect(render(skillId, p), `${skillId} ${item.story.key}`).not.toMatch(/còn lại 0/);
+        }
+        // A story form that vanished would make this test vacuous.
+        expect(seen.size, `${skillId} tier ${tier}`).toBeGreaterThanOrEqual(2);
+        setLanguage('vi');
+      });
+    }
+  }
+});

@@ -11,7 +11,7 @@ import { type FormOption, pickForm } from '../practice/item-form-picker';
 import { FOOD_NOUNS, pickName, pickNoun } from '../reasoning/reasoning-distractors';
 import type { ReasoningGenerator } from '../reasoning/reasoning-types';
 import { arithmeticItem, numberStep, ref } from './arithmetic-distractors';
-import { RANGE_99, RANGE_999 } from './arithmetic-ranges';
+import { RANGE_999 } from './arithmetic-ranges';
 import { countMulCarries, countSubBorrows } from './carry-count';
 import { pickMulPair } from './mul-generators';
 
@@ -33,7 +33,12 @@ export const BIG_TIMES = [
   { story: 'wpMulTimesStudents', ask: 'askTotalStudents' },
 ] as const;
 
-/** One step: n boxes with the same count in each (2-digit product ≤ 99). */
+/** One step: n boxes with the same count in each (2-digit product ≤ 40 — R325:
+ * a named child owns at most 40 things, so the pair is drawn for the word
+ * problem instead of reusing pickMulPair's ≤ 99 range. T1 keeps no carry
+ * (ones < 10), T2 keeps one carry (ones 10–19); T3 would need two carries
+ * (ones ≥ 20), which cannot fit a total ≤ 40, so it keeps one carry too —
+ * the bare mul-2d-1d T3 keeps two carries. */
 /** M2: a second situation — the same items lined up in rows instead of boxes. */
 const MUL_WP_FORMS: readonly FormOption<'groups' | 'rows'>[] = [
   { form: 'groups', minTier: 1 },
@@ -42,7 +47,21 @@ const MUL_WP_FORMS: readonly FormOption<'groups' | 'rows'>[] = [
 
 const mulWp2d: ReasoningGenerator = (rng, tier) => {
   const form = pickForm(rng, tier, MUL_WP_FORMS);
-  const [per, n] = pickMulPair(rng, RANGE_99, tier);
+  // Fallback pair by tier (the loop above always finds one in practice):
+  // T1 no carry, T2/T3 one carry, total ≤ 40 either way.
+  let per = tier === 1 ? 12 : 15;
+  let n = 2;
+  for (let t = 0; t < 500; t++) {
+    const a = randInt(rng, 11, 40);
+    const b = randInt(rng, 2, 9);
+    if (a * b > 40) continue;
+    const ones = (a % 10) * b;
+    if (tier === 1 && ones >= 10) continue;
+    if (tier !== 1 && (ones < 10 || ones >= 20)) continue;
+    per = a;
+    n = b;
+    break;
+  }
   const name = pickName(rng);
   const item = pickNoun(rng);
   const story =
@@ -129,7 +148,8 @@ function divShare(rng: Rng, tier: SkillTier) {
   const ask = form === 'plates' ? ref('askEachPlate', { item }) : ref('askEach', { item });
   for (let t = 0; t < 500; t++) {
     const b = randInt(rng, 2, 9);
-    const q = randInt(rng, 2, Math.floor(RANGE_99 / b));
+    // R325: the child owns the shared total — at most 40 things.
+    const q = randInt(rng, 2, Math.floor(40 / b));
     const a = q * b;
     if (a < 21) continue;
     return arithmeticItem('div-2d-1d-wp', tier, story(a, b), [numberStep(ask, q)]);
@@ -138,8 +158,8 @@ function divShare(rng: Rng, tier: SkillTier) {
   return arithmeticItem(
     'div-2d-1d-wp',
     tier,
-    ref(form === 'plates' ? 'wpDivPlates' : 'wpDivShare', { name: name2, item, a: 48, b: 4 }),
-    [numberStep(ask, 12)],
+    ref(form === 'plates' ? 'wpDivPlates' : 'wpDivShare', { name: name2, item, a: 36, b: 4 }),
+    [numberStep(ask, 9)],
   );
 }
 
@@ -162,10 +182,11 @@ function divBoxes(rng: Rng, tier: SkillTier) {
   const askFull = form === 'groups' ? ref('askFullGroups') : ref('askFullBoxes');
   for (let t = 0; t < 500; t++) {
     const b = randInt(rng, 2, 9);
-    const q = randInt(rng, 2, Math.floor(RANGE_99 / b));
+    // R325: the child owns the packed total — at most 40 things.
+    const q = randInt(rng, 2, Math.floor(40 / b));
     const r = randInt(rng, 1, b - 1);
     const a = q * b + r;
-    if (a < 21 || a > RANGE_99) continue;
+    if (a < 21 || a > 40) continue;
     const boxes = q + 1;
     if (tier === 2)
       return arithmeticItem('div-2d-1d-wp', tier, ref(storyKey, { name, item, a, b }), [
@@ -186,15 +207,15 @@ function divBoxes(rng: Rng, tier: SkillTier) {
   return arithmeticItem(
     'div-2d-1d-wp',
     tier,
-    ref(storyKey, { name, item, a: 50, b: 4 }),
+    ref(storyKey, { name, item, a: 38, b: 4 }),
     tier === 2
-      ? [numberStep(askOne, 13)]
+      ? [numberStep(askOne, 10)]
       : [
-          numberStep(askFull, 12),
+          numberStep(askFull, 9),
           numberStep(ref('askLeftover', { item }), 2),
-          numberStep(askOne, 13),
+          numberStep(askOne, 10),
         ],
-    tier === 2 ? [] : [12, 2],
+    tier === 2 ? [] : [9, 2],
   );
 }
 
