@@ -24,6 +24,9 @@ export const LOOK_PATTERN_QUESTION_SENTENCES_U7_U12: Readonly<
     { words: ['Is', 'there', 'a', 'bank'], question: 'Yes, there is.' },
     { words: ['Is', 'there', 'a', 'store'], question: 'Yes, there is.' },
     { words: ['Is', 'there', 'a', 'library'], question: 'Yes, there is.' },
+    { words: ['Is', 'there', 'a', 'cinema'], question: 'Yes, there is.' },
+    { words: ['Is', 'there', 'a', 'zoo'], question: 'Yes, there is.' },
+    { words: ['Is', 'there', 'a', 'museum'], question: 'Yes, there is.' },
   ],
   // U8: Can a ___ ___? — Yes, it can. / No, it can't. (Same as bank 1.)
   8: [
@@ -33,6 +36,9 @@ export const LOOK_PATTERN_QUESTION_SENTENCES_U7_U12: Readonly<
     { words: ['Can', 'a', 'sheep', 'jump'], question: 'Yes, it can.' },
     { words: ['Can', 'a', 'duck', 'climb'], question: "No, it can't." },
     { words: ['Can', 'a', 'goat', 'climb'], question: 'Yes, it can.' },
+    { words: ['Can', 'a', 'bird', 'sing'], question: 'Yes, it can.' },
+    { words: ['Can', 'a', 'donkey', 'walk'], question: 'Yes, it can.' },
+    { words: ['Can', 'a', 'cow', 'eat'], question: 'Yes, it can.' },
   ],
   // U9: Are these your ___? — Yes, they are.
   9: [
@@ -42,6 +48,9 @@ export const LOOK_PATTERN_QUESTION_SENTENCES_U7_U12: Readonly<
     { words: ['Are', 'these', 'your', 'gloves'], question: 'Yes, they are.' },
     { words: ['Are', 'these', 'your', 'boots'], question: 'Yes, they are.' },
     { words: ['Are', 'these', 'your', 'sunglasses'], question: 'Yes, they are.' },
+    { words: ['Are', 'these', 'your', 'jeans'], question: 'Yes, they are.' },
+    { words: ['Are', 'these', 'your', 'skirts'], question: 'Yes, they are.' },
+    { words: ['Are', 'these', 'your', 'caps'], question: 'Yes, they are.' },
   ],
   // U10: Do you like ___? — Yes, I do. / No, I don't. (Same as bank 1.)
   10: [
@@ -51,10 +60,15 @@ export const LOOK_PATTERN_QUESTION_SENTENCES_U7_U12: Readonly<
     { words: ['Do', 'you', 'like', 'eggs'], question: "No, I don't." },
     { words: ['Do', 'you', 'like', 'bread'], question: 'Yes, I do.' },
     { words: ['Do', 'you', 'like', 'juice'], question: 'Yes, I do.' },
+    { words: ['Do', 'you', 'like', 'cake'], question: 'Yes, I do.' },
+    { words: ['Do', 'you', 'like', 'cheese'], question: 'Yes, I do.' },
+    { words: ['Do', 'you', 'like', 'soup'], question: "No, I don't." },
   ],
   // U11: Are there any ___? — Yes, there are. / No, there aren't.
-  // No sharks on this beach (bank 1 agrees); the other blanks are items
-  // bank 1 never negates.
+  // No sharks on this beach (bank 1 agrees); masks and flippers answer no
+  // too (bank 1 negates them in E4 PR b); islands answers yes (bank 1 never
+  // negates it). The other blanks (turtles, sandcastles, buckets, coconuts,
+  // starfish) are items bank 1 never negates, so they answer yes.
   11: [
     { words: ['Are', 'there', 'any', 'turtles'], question: 'Yes, there are.' },
     { words: ['Are', 'there', 'any', 'sandcastles'], question: 'Yes, there are.' },
@@ -62,6 +76,9 @@ export const LOOK_PATTERN_QUESTION_SENTENCES_U7_U12: Readonly<
     { words: ['Are', 'there', 'any', 'coconuts'], question: 'Yes, there are.' },
     { words: ['Are', 'there', 'any', 'starfish'], question: 'Yes, there are.' },
     { words: ['Are', 'there', 'any', 'sharks'], question: "No, there aren't." },
+    { words: ['Are', 'there', 'any', 'masks'], question: "No, there aren't." },
+    { words: ['Are', 'there', 'any', 'islands'], question: 'Yes, there are.' },
+    { words: ['Are', 'there', 'any', 'flippers'], question: "No, there aren't." },
   ],
   // U12: Can you ___? — Yes, I can, except fly: no, I can't (a person
   // can't fly; bank 1 agrees — a pig can't fly). (Bare verbs; swim/run/jump/
@@ -73,5 +90,8 @@ export const LOOK_PATTERN_QUESTION_SENTENCES_U7_U12: Readonly<
     { words: ['Can', 'you', 'run'], question: 'Yes, I can.' },
     { words: ['Can', 'you', 'jump'], question: 'Yes, I can.' },
     { words: ['Can', 'you', 'fly'], question: "No, I can't." },
+    { words: ['Can', 'you', 'climb'], question: 'Yes, I can.' },
+    { words: ['Can', 'you', 'walk'], question: 'Yes, I can.' },
+    { words: ['Can', 'you', 'talk'], question: 'Yes, I can.' },
   ],
 };
