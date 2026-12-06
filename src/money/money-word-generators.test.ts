@@ -38,17 +38,17 @@ const ORACLE: Record<string, (i: MoneyItem, tier: SkillTier) => void> = {
   'money-wp': (i, tier) => {
     expect(i.scene).toBeUndefined();
     if (tier === 1) {
-      expect(i.story.key).toBe('wpBuyStory');
+      expect(['wpBuyStory', 'wpSaveStory']).toContain(i.story.key);
       expect(i.steps).toHaveLength(1);
       expect(lastValue(i)).toBe(countOf(i) * priceOf(i));
     } else if (tier === 2) {
-      expect(i.story.key).toBe('wpTwoStory');
+      expect(['wpTwoStory', 'wpGiftStory']).toContain(i.story.key);
       expect(i.steps).toHaveLength(1);
       const total =
         countOf(i, 'count1') * priceOf(i, 'price1') + countOf(i, 'count2') * priceOf(i, 'price2');
       expect(lastValue(i)).toBe(total);
     } else {
-      expect(i.story.key).toBe('wpLeftStory');
+      expect(['wpLeftStory', 'wpClassStory']).toContain(i.story.key);
       expect(i.steps).toHaveLength(2);
       const have = parseMoney(String(i.story.params?.have));
       const total = countOf(i) * priceOf(i);

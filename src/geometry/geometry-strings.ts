@@ -167,7 +167,13 @@ export function renderPromptWith(tr: Translator, prompt: PromptRef): string {
   const params: Record<string, string | number> = {};
   for (const [name, value] of Object.entries(prompt.params ?? {}))
     params[name] =
-      typeof value === 'string' && value.startsWith('i:') ? tr(`item_${value.slice(2)}`) : value;
+      typeof value === 'string' && value.startsWith('i:')
+        ? tr(`item_${value.slice(2)}`)
+        : typeof value === 'string' && value.startsWith('o:')
+          ? // R331 NB1: collective owners ("o:library" → "Thư viện" / "The
+            // library") resolve per language like the "i:" nouns do.
+            tr(`owner_${value.slice(2)}`)
+          : value;
   return tr(prompt.key, params);
 }
 

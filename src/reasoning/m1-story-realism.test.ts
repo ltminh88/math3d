@@ -30,6 +30,9 @@ const FORMS = [
   'expr-brackets',
   'choose-all-correct',
   'expr-choose-sign',
+  // R328 B2: the expr-from-story bag/box stories (exprStoryEat/Box) — not an
+  // M1 form, but its animal-in-a-bag case is the reviewer's B2 example.
+  'expr-from-story',
 ] as const;
 const TIERS: SkillTier[] = [1, 2, 3];
 const SEEDS = 2000;
@@ -56,6 +59,7 @@ const STORY_KEYS: Record<string, readonly string[]> = {
     'chooseSignStoryDiv',
     ...TWO_KEYS,
   ],
+  'expr-from-story': ['exprStoryEat', 'exprStoryBox', 'exprStoryShare', 'exprStoryShareFriends'],
 };
 
 type P = Record<string, string | number>;
@@ -97,6 +101,9 @@ function checkStory(skillId: string, item: ReasoningItem, text: string): void {
   }
   if (key === 'chooseSignStoryAdd' || key === 'chooseSignStorySub')
     expect(String(params(item).who1), where).not.toBe(String(params(item).who2));
+  // R328 B2: bags and boxes hold no animals.
+  if (key === 'exprStoryEat' || key === 'exprStoryBox')
+    expect(text, where).not.toMatch(/con gà|con cá/);
   // (a) A named child's own things are at most 40.
   if (skillId === 'pattern-add') expect(Math.max(...termsOf(item)), where).toBeLessThanOrEqual(30);
   if (skillId === 'pattern-sub') expect(termsOf(item)[0] as number, where).toBeLessThanOrEqual(30);

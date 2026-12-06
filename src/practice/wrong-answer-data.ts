@@ -16,9 +16,15 @@ import {
 
 const FALLBACK: WrongAnswerExplanation = { key: 'dataFallback' };
 
-/** A prompt param that is a raw ref ('i:swim' / 'l:week_this') rendered in language. */
+/** A prompt param that is a raw ref ('i:swim' / 'l:week_this') rendered in language.
+ *  A ref is NOT a string key — strip its prefix first, exactly like
+ *  renderPromptWith does for params, or the child sees the raw key
+ *  ("data.i:doll"). */
 function renderRef(value: unknown): string | undefined {
   if (typeof value !== 'string') return undefined;
+  if (value.startsWith('i:')) return renderDataPrompt({ key: `item_${value.slice(2)}` });
+  if (value.startsWith('c:')) return renderDataPrompt({ key: `colour_${value.slice(2)}` });
+  if (value.startsWith('l:')) return renderDataPrompt({ key: value.slice(2) });
   return renderDataPrompt({ key: value });
 }
 
@@ -84,19 +90,28 @@ function explainTableFill(ctx: WrongAnswerContext): WrongAnswerExplanation | nul
   if (!ctx.option) return null;
   const tag = ctx.option.misconception;
   const scene = table(ctx.item);
+  // The total row is "Cả lớp" for the boys/girls table and "Cả khối" for the
+  // classes table (review B6) — render it from the scene, never hardcode it.
+  const total = renderRef(scene?.rowLabels?.[2]);
   if (tag === 'wrong-cell') {
     const hidden = scene?.hiddenCell;
     if (hidden === undefined) return FALLBACK;
-    if (hidden.row === 2) return { key: 'dataFillWrongCellAll' };
-    // A Boys/Girls cell: the child copied the other row's value.
+    if (hidden.row === 2) {
+      if (total === undefined) return FALLBACK;
+      return { key: 'dataFillWrongCellAll', params: { total } };
+    }
+    // A first/second-row cell: the child copied the other row's value.
     const rowLabel = scene?.rowLabels?.[hidden.row];
     const otherLabel = scene?.rowLabels?.[hidden.row === 0 ? 1 : 0];
     const row = renderRef(rowLabel);
     const other = renderRef(otherLabel);
-    if (row === undefined || other === undefined) return FALLBACK;
-    return { key: 'dataFillWrongCellRow', params: { row, other } };
+    if (row === undefined || other === undefined || total === undefined) return FALLBACK;
+    return { key: 'dataFillWrongCellRow', params: { row, other, total } };
   }
-  if (tag === 'wrong-total') return { key: 'dataFillWrongTotal' };
+  if (tag === 'wrong-total') {
+    if (total === undefined) return FALLBACK;
+    return { key: 'dataFillWrongTotal', params: { total } };
+  }
   return FALLBACK;
 }
 
@@ -116,11 +131,11 @@ function explainTableMaxMin(ctx: WrongAnswerContext): WrongAnswerExplanation | n
   const min = Math.min(...values);
   const key = ctx.step.prompt.key;
   if (value === undefined) return FALLBACK;
-  if (key === 'askMost') {
+  if (key === 'askMost' || key === 'askMostBooks') {
     if (value === min) return { key: 'dataMaxReversed' };
     return { key: 'dataMaxNear' };
   }
-  if (key === 'askLeast') {
+  if (key === 'askLeast' || key === 'askLeastBooks') {
     if (value === max) return { key: 'dataMinReversed' };
     return { key: 'dataMinNear' };
   }
@@ -132,6 +147,9 @@ function explainTally(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
   const tag = ctx.option.misconception;
   if (tag === 'counted-all') return { key: 'dataTallyCountedAll' };
   if (tag === 'counted-miss') return { key: 'dataTallyCountedMiss' };
+  // The fallback names what O and X mean — the vehicles story means something
+  // else (review B7), so it gets its own key.
+  if (ctx.item.story.key === 'tallyStoryVehicles') return { key: 'dataTallyFallbackVehicles' };
   return { key: 'dataTallyFallback' };
 }
 

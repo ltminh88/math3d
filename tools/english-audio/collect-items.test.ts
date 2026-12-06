@@ -3,7 +3,10 @@
 // deterministic order, with no duplicates. The seed list is the fixed step-1
 // subset (R74 step 1): 12 words + 5 letters + 4 sentences.
 import { describe, expect, it } from 'vitest';
+import { CEC_LETTER_SENTENCES } from '../../src/english/content/cec-letter-sentences';
+import { CEC_REVIEW_SENTENCES } from '../../src/english/content/cec-review-sentences';
 import { LOOK_WORD_BANK } from '../../src/english/content/look/look-units';
+import { ENGLISH_PATTERN_SENTENCES } from '../../src/english/content/patterns';
 import { ENGLISH_WORD_BANK } from '../../src/english/content/word-bank';
 import { collectClipTexts, collectLookClipTexts, SEED_TEXTS } from './collect-items';
 import { SEED_TEXTS as MJS_SEED_TEXTS } from './generate-clips.mjs';
@@ -48,14 +51,14 @@ describe('collectLookClipTexts', () => {
 
   it('covers all 90 pattern sentences as question + sentence, plus the Phase 4 question sentences, reading lines and prompts', () => {
     const sentences = collectLookClipTexts().filter((t) => t.kind === 'sentence');
-    // 90 pattern + 99 question-form (96 + 3 Starter age questions) + 34
-    // reading lines + 24 reading prompts, minus 7 prompts that repeat
-    // verbatim across units ("What is big?" ×3, "What do I like?" ×5 — one
+    // 90 pattern + 99 question-form (96 + 3 Starter age questions) + 67
+    // reading lines + 48 reading prompts, minus 9 prompts that repeat
+    // verbatim across texts ("What is big?" ×5, "What do I like?" ×6 — one
     // clip each). Then the sentences items build at play time: 180 bare
     // listen sentences, and 398 distinct workbook sentences of which 28 are
     // already listed (reading lines, picture-fill prompts that are pattern
     // Q+A).
-    expect(sentences).toHaveLength(90 + 99 + 34 + 24 - 7 + 180 + 398 - 28);
+    expect(sentences).toHaveLength(90 + 99 + 67 + 48 - 9 + 180 + 398 - 28);
     for (const text of [
       'Can you run?',
       'There are two rulers.',
@@ -99,10 +102,24 @@ describe('collectClipTexts', () => {
     expect(letters.map((l) => l.text)).toEqual('abcdefghijklmnopqrstuvwxyz'.split(''));
   });
 
-  it('covers all 42 pattern sentences plus 6 what-is Q+A combos, plus the Phase 4 letter and review sentences', () => {
+  it('covers every pattern sentence plus every what-is Q+A combo, plus the Phase 4 letter and review sentences', () => {
     const texts = collectClipTexts();
     const sentences = texts.filter((t) => t.kind === 'sentence');
-    expect(sentences).toHaveLength(42 + 6 + 26 + 12);
+    const patternTexts = Object.values(ENGLISH_PATTERN_SENTENCES).flatMap((bank) =>
+      bank.map((words) => words.join(' ')),
+    );
+    const whatIsTexts = ENGLISH_PATTERN_SENTENCES['what-is'].map(
+      (words, index) => `${index % 2 === 0 ? 'What is this?' : 'What is that?'} ${words.join(' ')}`,
+    );
+    const letterTexts = Object.values(CEC_LETTER_SENTENCES).map((words) => words.join(' '));
+    const reviewTexts = Object.values(CEC_REVIEW_SENTENCES).flatMap((bank) =>
+      bank.map((words) => words.join(' ')),
+    );
+    const expected = [...patternTexts, ...whatIsTexts, ...letterTexts, ...reviewTexts];
+    expect(sentences).toHaveLength(expected.length);
+    expect(new Set(sentences.map((s) => s.text))).toEqual(new Set(expected));
+    expect(patternTexts.length).toBeGreaterThanOrEqual(63);
+    expect(reviewTexts.length).toBeGreaterThanOrEqual(18);
     expect(sentences.map((s) => s.text)).toContain('This is a cat');
     expect(sentences.map((s) => s.text)).toContain('What is this? It is a cat');
     expect(sentences.map((s) => s.text)).toContain('What is that? It is a dog');

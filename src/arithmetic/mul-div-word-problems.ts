@@ -1,151 +1,157 @@
 // Word problems (phase 10): 1–2 steps, reused contexts, random names and objects.
-// 2-digit WPs (B23, B26) stay one step; 3-digit mul WPs (B36) add a two-step form
-// (multiply, then use some up); div WPs ask "cần ít nhất bao nhiêu hộp?" and round
-// up when there is a remainder.
+// 2-digit WPs (B23, B26) stay one step; div WPs ask "cần ít nhất bao nhiêu hộp?"
+// and round up when there is a remainder.
 // Big-number contexts (le, 22/11): counts in the hundreds belong to a warehouse, a
 // library or a school — never to one child's marbles or sweets. The 2-digit forms
 // keep the personal nouns.
+// (R328: the 3-digit mul forms live in mul-3d-word-problems.ts now.)
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
-import { pickName, pickNoun } from '../reasoning/reasoning-distractors';
+import { type FormOption, pickForm } from '../practice/item-form-picker';
+import {
+  FOOD_NOUNS,
+  NO_ANIMAL_NOUNS,
+  pickName,
+  pickNoun,
+  SCHOOL_NOUNS,
+} from '../reasoning/reasoning-distractors';
 import type { ReasoningGenerator } from '../reasoning/reasoning-types';
 import { arithmeticItem, numberStep, ref } from './arithmetic-distractors';
-import { RANGE_99, RANGE_999 } from './arithmetic-ranges';
-import { countMulCarries, countSubBorrows } from './carry-count';
+import { RANGE_99 } from './arithmetic-ranges';
+import { mulWp3d } from './mul-3d-word-problems';
 import { pickMulPair } from './mul-generators';
 
-/** A big-number two-step context: the story key, the step-1 key (which asks how much
- *  was bought in all — one purchase only, so never "Sau lần mua thứ nhất"), and the
- *  `i:` item for the generic final step. Exported for the phase-11 large word
- *  problems, which reuse the same contexts. */
-export const BIG_THEN_SUB = [
-  { story: 'wpMulThenSubRice', askFirst: 'askTotalBoughtRice', item: 'i:riceKg' },
-  { story: 'wpMulThenSubBooks', askFirst: 'askTotalBoughtBooks', item: 'i:book' },
-  { story: 'wpMulThenSubSchool', askFirst: 'askTotalBoughtSchool', item: 'i:book' },
-] as const;
+/** Re-exported for the phase-11 large word problems (mul-div-large-word-problems.ts). */
+export { BIG_THEN_SUB, BIG_TIMES } from './mul-3d-word-problems';
 
-/** A big-number "gấp n lần" context: the story key and its step key. Exported for
- *  the phase-11 large word problems, which reuse the same contexts. */
-export const BIG_TIMES = [
-  { story: 'wpMulTimesRice', ask: 'askTotalRice' },
-  { story: 'wpMulTimesBooks', ask: 'askTotalBooks' },
-  { story: 'wpMulTimesStudents', ask: 'askTotalStudents' },
-] as const;
+/** Collective owners for a word problem whose total is over 40 (R326/R328 B6):
+ *  a class, a shop or a library owns the boxes, so the bigger pair fits — a
+ *  named child never owns more than 40 things. T1 keeps no carry (ones < 10),
+ *  T2 keeps one carry (ones 10–19); T3 keeps two carries (ones ≥ 20) like the
+ *  bare mul-2d-1d T3. R331 NB1: the owner decides the items — a library holds
+ *  books and notebooks, a class holds school supplies, a shop sells anything
+ *  a child can own. The owner is an "o:" ref (resolved per language by the
+ *  string table), with a mid-sentence form for the ask ("Hỏi thư viện có…"). */
+export const MUL_WP_OWNERS = {
+  library: { ref: 'o:library', refMid: 'o:library_mid', items: ['i:book', 'i:notebook'] },
+  shop: { ref: 'o:shop', refMid: 'o:shop_mid', items: NO_ANIMAL_NOUNS },
+  classA: { ref: 'o:class_a', refMid: 'o:class_a_mid', items: SCHOOL_NOUNS },
+  classB: { ref: 'o:class_b', refMid: 'o:class_b_mid', items: SCHOOL_NOUNS },
+  classC: { ref: 'o:class_c', refMid: 'o:class_c_mid', items: SCHOOL_NOUNS },
+} as const;
+export type MulWpOwnerKey = keyof typeof MUL_WP_OWNERS;
+export const MUL_WP_OWNER_KEYS = Object.keys(MUL_WP_OWNERS) as MulWpOwnerKey[];
+/** The owner refs ("o:library", …) — a collective owns the item exactly when
+ *  the total is over 40. */
+export const MUL_WP_COLLECTIVE_REFS = MUL_WP_OWNER_KEYS.map((k) => MUL_WP_OWNERS[k].ref);
+export const MUL_WP_OWNER_ITEMS: Record<string, readonly string[]> = Object.fromEntries(
+  MUL_WP_OWNER_KEYS.map((k) => [MUL_WP_OWNERS[k].ref, MUL_WP_OWNERS[k].items]),
+);
 
-/** One step: n boxes with the same count in each (2-digit product ≤ 99). */
+/** M2: a second situation — the same items lined up in rows instead of boxes. */
+const MUL_WP_FORMS: readonly FormOption<'groups' | 'rows'>[] = [
+  { form: 'groups', minTier: 1 },
+  { form: 'rows', minTier: 1 },
+];
+
+/** One step: n boxes with the same count in each. R328 B6: the old pair range
+ *  is kept (pickMulPair, ≤ 99) — the ≤ 40 cap had shrunk T1 from 40 pairs to
+ *  8 and T2 from 36 to 5. The owner follows the total instead: at most 40
+ *  things belong to a named child, more than 40 belong to a collective. */
 const mulWp2d: ReasoningGenerator = (rng, tier) => {
+  const form = pickForm(rng, tier, MUL_WP_FORMS);
   const [per, n] = pickMulPair(rng, RANGE_99, tier);
-  const name = pickName(rng);
-  const item = pickNoun(rng);
-  return arithmeticItem('mul-2d-1d-wp', tier, ref('wpMulGroups', { name, item, per, n }), [
-    numberStep(ref('askTotal', { name, item }), per * n),
-  ]);
-};
-
-/** Two steps: a warehouse / library / school buys n boxes with the same count, then
- *  uses c up. Step 1 asks how much was bought in all (a single purchase). */
-function mulThenSub(rng: Rng, tier: SkillTier, wantZero: boolean) {
-  const ctx = pick(rng, BIG_THEN_SUB);
-  for (let t = 0; t < 500; t++) {
-    const per = randInt(rng, 101, 999);
-    const n = randInt(rng, 2, 9);
-    const total = per * n;
-    if (total > RANGE_999) continue;
-    const c = randInt(rng, 10, total);
-    const carries = countMulCarries(per, n) + countSubBorrows(total, c);
-    if (wantZero && carries !== 0) continue;
-    if (!wantZero && carries < 1) continue;
-    return arithmeticItem(
-      'mul-3d-1d-wp',
-      tier,
-      ref(ctx.story, { per, n, c }),
-      [
-        numberStep(ref(ctx.askFirst), total),
-        numberStep(ref('askFinalLeftBig', { item: ctx.item }), total - c),
-      ],
-      [total],
-    );
-  }
-  const per = wantZero ? 111 : 115;
-  const n = 2;
-  const c = wantZero ? 22 : 30;
   const total = per * n;
-  return arithmeticItem(
-    'mul-3d-1d-wp',
-    tier,
-    ref(ctx.story, { per, n, c }),
-    [
-      numberStep(ref(ctx.askFirst), total),
-      numberStep(ref('askFinalLeftBig', { item: ctx.item }), total - c),
-    ],
-    [total],
-  );
-}
-
-/** One step: one warehouse / library / school has a, another has b times as many. */
-function mulTimes(rng: Rng, tier: SkillTier) {
-  const [a, b] = pickMulPair(rng, RANGE_999, tier);
-  const ctx = pick(rng, BIG_TIMES);
-  return arithmeticItem('mul-3d-1d-wp', tier, ref(ctx.story, { a, b }), [
-    numberStep(ref(ctx.ask), a * b),
+  // R328 B6: a named child owns at most 40 things; a bigger total belongs
+  // to a class, a shop or a library. R328 B2: rows and boxes hold no animals.
+  // R331 NB1: the owner decides the items (no fruit in the library), and the
+  // ask uses the mid-sentence form ("Hỏi thư viện có…", "does the library…").
+  const ownerKey = total <= 40 ? null : pick(rng, MUL_WP_OWNER_KEYS);
+  const owner = ownerKey === null ? null : MUL_WP_OWNERS[ownerKey];
+  const name = owner === null ? pickName(rng) : owner.ref;
+  const nameMid = owner === null ? name : owner.refMid;
+  const item = pick(rng, owner === null ? NO_ANIMAL_NOUNS : owner.items);
+  const story =
+    form === 'rows'
+      ? ref('wpMulRows', { name, item, per, n })
+      : ref('wpMulGroups', { name, item, per, n });
+  return arithmeticItem('mul-2d-1d-wp', tier, story, [
+    numberStep(ref('askTotal', { name: nameMid, item }), total),
   ]);
-}
-
-/** 3-digit mul WP: T1 one step with no carry, T2 one step with one carry or two
- *  steps with none, T3 two steps with a carry or one step with two carries. */
-const mulWp3d: ReasoningGenerator = (rng, tier) => {
-  const twoStepAt = tier === 1 ? false : tier === 2 ? rng() < 0.5 : rng() < 0.7;
-  return twoStepAt ? mulThenSub(rng, tier, tier === 2) : mulTimes(rng, tier);
 };
+
+/** M2: a second situation — the same share, onto plates instead of among friends. */
+const DIV_SHARE_FORMS: readonly FormOption<'share' | 'plates'>[] = [
+  { form: 'share', minTier: 1 },
+  { form: 'plates', minTier: 1 },
+];
 
 /** One step: share a items equally among b friends. */
 function divShare(rng: Rng, tier: SkillTier) {
+  const form = pickForm(rng, tier, DIV_SHARE_FORMS);
   const name = pickName(rng);
-  const item = pickNoun(rng);
+  // Plates hold food, not books (review B1) — the plates form draws food nouns only.
+  const item = form === 'plates' ? pick(rng, FOOD_NOUNS) : pickNoun(rng);
+  const story =
+    form === 'plates'
+      ? (a: number, b: number) => ref('wpDivPlates', { name, item, a, b })
+      : (a: number, b: number) => ref('wpDivShare', { name, item, a, b });
+  const ask = form === 'plates' ? ref('askEachPlate', { item }) : ref('askEach', { item });
   for (let t = 0; t < 500; t++) {
     const b = randInt(rng, 2, 9);
-    const q = randInt(rng, 2, Math.floor(RANGE_99 / b));
+    // R325: the child owns the shared total — at most 40 things.
+    const q = randInt(rng, 2, Math.floor(40 / b));
     const a = q * b;
     if (a < 21) continue;
-    return arithmeticItem('div-2d-1d-wp', tier, ref('wpDivShare', { name, item, a, b }), [
-      numberStep(ref('askEach', { item }), q),
-    ]);
+    return arithmeticItem('div-2d-1d-wp', tier, story(a, b), [numberStep(ask, q)]);
   }
   const name2 = pickName(rng);
   return arithmeticItem(
     'div-2d-1d-wp',
     tier,
-    ref('wpDivShare', { name: name2, item, a: 48, b: 4 }),
-    [numberStep(ref('askEach', { item }), 12)],
+    ref(form === 'plates' ? 'wpDivPlates' : 'wpDivShare', { name: name2, item, a: 36, b: 4 }),
+    [numberStep(ask, 9)],
   );
 }
+
+/** M2: a second situation — the same packing, into groups instead of boxes. */
+const DIV_BOXES_FORMS: readonly FormOption<'boxes' | 'groups'>[] = [
+  { form: 'boxes', minTier: 1 },
+  { form: 'groups', minTier: 1 },
+];
 
 /** One or two steps: a items, b per box. T2 asks "cần ít nhất bao nhiêu hộp?"
  *  (round up). T3 asks three steps in order — full boxes, leftover, boxes needed
  *  to hold them all — because the leftover only makes sense once the full boxes
  *  are counted. */
 function divBoxes(rng: Rng, tier: SkillTier) {
+  const form = pickForm(rng, tier, DIV_BOXES_FORMS);
   const name = pickName(rng);
-  const item = pickNoun(rng);
+  // R328 B2: boxes and bags hold no animals.
+  const item = pick(rng, NO_ANIMAL_NOUNS);
+  const storyKey = form === 'groups' ? 'wpDivGroups' : 'wpDivBoxes';
+  const askOne = form === 'groups' ? ref('askGroups') : ref('askBoxes');
+  const askFull = form === 'groups' ? ref('askFullGroups') : ref('askFullBoxes');
   for (let t = 0; t < 500; t++) {
     const b = randInt(rng, 2, 9);
-    const q = randInt(rng, 2, Math.floor(RANGE_99 / b));
+    // R325: the child owns the packed total — at most 40 things.
+    const q = randInt(rng, 2, Math.floor(40 / b));
     const r = randInt(rng, 1, b - 1);
     const a = q * b + r;
-    if (a < 21 || a > RANGE_99) continue;
+    if (a < 21 || a > 40) continue;
     const boxes = q + 1;
     if (tier === 2)
-      return arithmeticItem('div-2d-1d-wp', tier, ref('wpDivBoxes', { name, item, a, b }), [
-        numberStep(ref('askBoxes'), boxes),
+      return arithmeticItem('div-2d-1d-wp', tier, ref(storyKey, { name, item, a, b }), [
+        numberStep(askOne, boxes),
       ]);
     return arithmeticItem(
       'div-2d-1d-wp',
       tier,
-      ref('wpDivBoxes', { name, item, a, b }),
+      ref(storyKey, { name, item, a, b }),
       [
-        numberStep(ref('askFullBoxes'), q),
+        numberStep(askFull, q),
         numberStep(ref('askLeftover', { item }), r),
-        numberStep(ref('askBoxes'), boxes),
+        numberStep(askOne, boxes),
       ],
       [q, r],
     );
@@ -153,15 +159,15 @@ function divBoxes(rng: Rng, tier: SkillTier) {
   return arithmeticItem(
     'div-2d-1d-wp',
     tier,
-    ref('wpDivBoxes', { name, item, a: 50, b: 4 }),
+    ref(storyKey, { name, item, a: 38, b: 4 }),
     tier === 2
-      ? [numberStep(ref('askBoxes'), 13)]
+      ? [numberStep(askOne, 10)]
       : [
-          numberStep(ref('askFullBoxes'), 12),
+          numberStep(askFull, 9),
           numberStep(ref('askLeftover', { item }), 2),
-          numberStep(ref('askBoxes'), 13),
+          numberStep(askOne, 10),
         ],
-    tier === 2 ? [] : [12, 2],
+    tier === 2 ? [] : [9, 2],
   );
 }
 

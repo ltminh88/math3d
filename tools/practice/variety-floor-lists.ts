@@ -54,19 +54,9 @@ export const VARIETY_TODO: Readonly<Record<VarietyPhase, readonly string[]>> = {
   // M1 done (PR #183, rebase R324): all 8 forms meet the floor (≥ 2 shapes,
   // ≥ 60 distinct per tier) — removed from the list, TODO_CEILING 70 → 62.
   M1: [],
-  M2: [
-    'mul-2d-1d-wp',
-    'div-2d-1d-wp',
-    'money-change-back',
-    'money-pick-notes',
-    'money-wp',
-    'tally-count',
-    'table-fill-missing',
-    'chance-bag',
-    'unknown-add-sub-wp',
-    'unknown-mul-div-wp',
-    'table-max-min',
-  ],
+  // M2 done (PR #184, rebase R327): all 11 forms meet the floor (≥ 2 shapes,
+  // ≥ 60 distinct per tier) — removed from the list, TODO_CEILING 62 → 51.
+  M2: [],
   M3: [
     'geo-circle-parts',
     'geo-right-angle',
@@ -79,24 +69,9 @@ export const VARIETY_TODO: Readonly<Record<VarietyPhase, readonly string[]>> = {
     'meas-area-equal',
     'meas-area-rect',
   ],
-  M4: [
-    'meas-ruler-read',
-    'meas-len-ladder',
-    'meas-len-convert',
-    'meas-len-convert-far',
-    'meas-len-compare',
-    'meas-len-order',
-    'meas-len-choose-unit',
-    'meas-len-mixed',
-    'meas-mm-convert',
-  ],
-  M5: [
-    'clock-read-minute',
-    'times-order-digital',
-    'calendar-weekday',
-    'calendar-days-between',
-    'fraction-of-set-number',
-  ],
+  // M4 and M5 done: their forms meet the floor and left the list.
+  M4: [],
+  M5: [],
   M6: [
     'num-compare-1000',
     'num-compare-10000',

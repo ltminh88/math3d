@@ -112,9 +112,13 @@ function explainMoneyWp(ctx: WrongAnswerContext): WrongAnswerExplanation | null 
     const tag = ctx.option.misconception;
     if (tag === 'add-instead-of-times') {
       const count = numParam(params, 'count');
-      const item = renderNoun(params?.item);
       const price = typeof params?.price === 'string' ? params.price : undefined;
-      if (count === undefined || item === undefined || price === undefined) return FALLBACK;
+      if (count === undefined || price === undefined) return FALLBACK;
+      // The save story has no item to buy (review B5) — its hint talks about days.
+      if (ctx.item.story.key === 'wpSaveStory')
+        return { key: 'moneyWpSaveShort', params: { count, price } };
+      const item = renderNoun(params?.item);
+      if (item === undefined) return FALLBACK;
       return { key: 'moneyWpAddShort', params: { count, item, price } };
     }
     if (tag === 'one-step-only') return { key: 'moneyWpOneItem' };

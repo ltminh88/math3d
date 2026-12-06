@@ -3,10 +3,18 @@
 // Every item carries its `length-ladder` scene (2B).
 import { pick, type Rng, randInt, shuffle } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
-import { type Candidate, reasoningItem, ref } from '../reasoning/reasoning-distractors';
+import {
+  type Candidate,
+  pickName,
+  pickNames,
+  reasoningItem,
+  ref,
+} from '../reasoning/reasoning-distractors';
 import type { Misconception } from '../reasoning/reasoning-types';
 import { lenTextChoiceStep } from './length-bug-catalogue';
 import { OBJECTS, randomObjectLength } from './length-everyday-objects';
+import { pickLengthForm } from './length-forms';
+import { pickFittingObject } from './length-objects';
 import { type LengthItem, lengthItem, plainLadderScene } from './length-scene-types';
 import { formatQty, LENGTH_LADDER, type LengthUnit, MM_PER_UNIT } from './length-units';
 
@@ -26,6 +34,7 @@ function twoUnits(rng: Rng, ladder: number): readonly [LengthUnit, LengthUnit] {
 
 /** meas-len-compare: < = > across units. */
 export const measLenCompare = (rng: Rng, tier: SkillTier, ladder: number): LengthItem => {
+  const asStory = pickLengthForm(rng, tier, 'meas-len-compare') === 'story';
   const [ua, ub] = twoUnits(rng, ladder);
   const stepA = MM_PER_UNIT[ua];
   const aMm = randInt(rng, Math.ceil(20 / stepA), Math.floor(1000 / stepA)) * stepA;
@@ -59,8 +68,15 @@ export const measLenCompare = (rng: Rng, tier: SkillTier, ladder: number): Lengt
         ? 'ignore-unit'
         : 'unit-direction') as Misconception,
   }));
+  // M4: two children measure the same kind of thing they each own.
+  const item = asStory
+    ? pickFittingObject(rng, { mms: [a.mm, b.mm], units: [ua, ub], ownable: true })
+    : null;
+  const nums = { a: a.n, ua, b: b.n, ub };
+  const [p, q] = item ? pickNames(rng) : ['', ''];
+  const story = item ? ref('lenCompareStory', { p, q, item, ...nums }) : ref('lenCompare', nums);
   return lengthItem(
-    reasoningItem('meas-len-compare', tier, ref('lenCompare', { a: a.n, ua, b: b.n, ub }), [
+    reasoningItem('meas-len-compare', tier, story, [
       lenTextChoiceStep(rng, ref('lenPickSign'), sign, candidates, (s) => ref('lenSign', { s })),
     ]),
     plainLadderScene(),
@@ -69,6 +85,7 @@ export const measLenCompare = (rng: Rng, tier: SkillTier, ladder: number): Lengt
 
 /** Three quantities, smallest first; the child taps the tiles in order. */
 export const measLenOrder = (rng: Rng, tier: SkillTier, ladder: number): LengthItem => {
+  const asStory = pickLengthForm(rng, tier, 'meas-len-order') === 'story';
   const pool: readonly LengthUnit[] = ladder < 2 ? ['dm', 'cm', 'mm'] : ['m', 'dm', 'cm', 'mm'];
   const mms = new Set<number>();
   while (mms.size < 3) mms.add(randInt(rng, 1, 100) * 10);
@@ -90,22 +107,62 @@ export const measLenOrder = (rng: Rng, tier: SkillTier, ladder: number): LengthI
   // Tiles in display order; the answer lists tile indices smallest first.
   const tiles = shown.map((q) => ref('lenQty', { n: q.n, unit: q.unit }));
   const answer = correct.map((q) => shown.indexOf(q));
+  const objects = asStory ? orderObjects(rng, shown) : null;
+  const story = objects
+    ? ref('lenOrderStory', { who: pickName(rng), ...objects, ...labelFor(shown) })
+    : ref('lenOrder', labelFor(shown));
   return lengthItem(
-    reasoningItem('meas-len-order', tier, ref('lenOrder', labelFor(shown)), [
+    reasoningItem('meas-len-order', tier, story, [
       { kind: 'order', prompt: ref('lenPickOrder'), tiles, answer },
     ]),
     plainLadderScene(),
   );
 };
 
+/** M4: three different things a child owns, each really that long (null: none fits). */
+function orderObjects(rng: Rng, shown: readonly Qty[]): { x: string; y: string; z: string } | null {
+  const picked: string[] = [];
+  for (const q of shown) {
+    const item = pickFittingObject(rng, {
+      mms: [q.mm],
+      units: [q.unit],
+      ownable: true,
+      exclude: picked,
+    });
+    if (item === null) return null;
+    picked.push(item);
+  }
+  const [x = '', y = '', z = ''] = picked;
+  return { x, y, z };
+}
+
+/** Objects a child does not measure with a ruler or tape: too big or tall,
+ * or too small to measure (the mm grains and insects). */
+export const NOT_MEASURED_BY_CHILD: readonly string[] = [
+  'i:tree',
+  'i:road',
+  'i:door',
+  'i:ant',
+  'i:rice',
+  'i:sesame',
+  'i:pinhead',
+  'i:sand',
+];
+
 /** meas-len-choose-unit: an everyday object, pick its unit (mm objects at L2+). */
 export const measLenChooseUnit = (rng: Rng, tier: SkillTier, ladder: number): LengthItem => {
+  const asStory = pickLengthForm(rng, tier, 'meas-len-choose-unit') === 'story';
   const pool = ladder >= 2 ? OBJECTS : OBJECTS.filter((o) => o.unit !== 'mm');
   const obj = pick(rng, pool);
   const n = randomObjectLength(rng, obj);
   const wrong = (['m', 'dm', 'cm', 'mm'] as const).filter((u) => u !== obj.unit);
+  // M4: a child measured it but forgot the unit (same object and number).
+  const story =
+    asStory && !NOT_MEASURED_BY_CHILD.includes(obj.item)
+      ? ref('lenChooseStory', { who: pickName(rng), item: obj.item, n })
+      : ref('lenChooseObj', { item: obj.item, n });
   return lengthItem(
-    reasoningItem('meas-len-choose-unit', tier, ref('lenChooseObj', { item: obj.item, n }), [
+    reasoningItem('meas-len-choose-unit', tier, story, [
       lenTextChoiceStep(
         rng,
         ref('lenPickUnit'),
