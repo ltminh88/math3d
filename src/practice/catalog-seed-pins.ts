@@ -8,6 +8,8 @@
 // expr-brackets, choose-all-correct). tf-explain is NOT in M1's scope (R312/R313: it
 // already meets the M0 threshold) and keeps its old pin. expr-choose-sign has no pin:
 // it is in NEW_IN_PHASE_9 in catalog-seed-equal.test.ts.
+// Re-pinned in M4 (question-variety plan): the meas-len-* forms except
+// meas-len-add-sub gained a measured-object situation (one pickForm draw).
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-times-then-add': '72021f12',
   'wp-divide-then-add': '2696f460',
@@ -110,13 +112,13 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'table-fill-missing': '493a9c36',
   'chance-bag': '69c2a36d',
   'chance-dice': '952af86f',
-  'meas-len-ladder': 'a71a84df',
-  'meas-len-convert': '10ffb669',
-  'meas-len-convert-far': '71eba0e8',
-  'meas-len-compare': 'f55abc14',
-  'meas-len-order': '29af198e',
-  'meas-len-choose-unit': '5ad1dda6',
-  'meas-len-mixed': '7c79dd95',
+  'meas-len-ladder': '4ec99770',
+  'meas-len-convert': '6b94c1ca',
+  'meas-len-convert-far': 'dbfc8a89',
+  'meas-len-compare': '9c26c517',
+  'meas-len-order': '2d78c7d1',
+  'meas-len-choose-unit': '023bfe2f',
+  'meas-len-mixed': '60a3fbed',
   'meas-len-add-sub': '6df03b12',
   'geo-polyline-length': '57d11491',
   'geo-collinear': 'b4d8f45f',
