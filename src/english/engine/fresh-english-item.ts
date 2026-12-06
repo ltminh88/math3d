@@ -11,9 +11,10 @@ import type { PlannedRound } from './item-planner';
 
 /**
  * Tries per round. English slots are small (4-6 questions for many skills), so
- * 8 tries would often miss the one fresh question left; generating is cheap.
+ * 8 tries would often miss the one fresh question left (with 8 of 9 seen, 32 tries
+ * still miss about 2%, 64 about 0.05%); generating is cheap.
  */
-export const ENGLISH_FRESH_TRIES = 32;
+export const ENGLISH_FRESH_TRIES = 64;
 
 export interface FreshEnglishItem {
   readonly item: EnglishItem;

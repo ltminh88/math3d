@@ -46,7 +46,7 @@
       "stagesWithInRun": 1,
       "forcedInRun": 20,
       "stagesWithAvoidable": 0,
-      "seenPrev": 1059,
+      "seenPrev": 1060,
       "seenPct": 0.262,
       "poolBelowRounds": 0
     },
@@ -58,8 +58,8 @@
       "stagesWithInRun": 1,
       "forcedInRun": 20,
       "stagesWithAvoidable": 0,
-      "seenPrev": 838,
-      "seenPct": 0.317,
+      "seenPrev": 839,
+      "seenPct": 0.318,
       "poolBelowRounds": 0
     },
     {
@@ -122,9 +122,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 5,
-      "seenPct": 0.063,
-      "distinct": 67,
+      "seenPrev": 7,
+      "seenPct": 0.088,
+      "distinct": 65,
       "poolBelowRounds": false
     },
     {
@@ -139,7 +139,7 @@
       "forcedInRun": 0,
       "seenPrev": 7,
       "seenPct": 0.088,
-      "distinct": 67,
+      "distinct": 68,
       "poolBelowRounds": false
     },
     {
@@ -152,9 +152,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 5,
-      "seenPct": 0.063,
-      "distinct": 68,
+      "seenPrev": 6,
+      "seenPct": 0.075,
+      "distinct": 67,
       "poolBelowRounds": false
     },
     {
@@ -182,9 +182,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 3,
-      "seenPct": 0.038,
-      "distinct": 72,
+      "seenPrev": 5,
+      "seenPct": 0.063,
+      "distinct": 71,
       "poolBelowRounds": false
     },
     {
@@ -197,9 +197,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 11,
-      "seenPct": 0.138,
-      "distinct": 65,
+      "seenPrev": 12,
+      "seenPct": 0.15,
+      "distinct": 64,
       "poolBelowRounds": false
     },
     {
@@ -212,9 +212,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 21,
-      "seenPct": 0.263,
-      "distinct": 53,
+      "seenPrev": 22,
+      "seenPct": 0.275,
+      "distinct": 52,
       "poolBelowRounds": false
     },
     {
@@ -287,9 +287,9 @@
       "inRun": 1,
       "runsWithInRun": 1,
       "forcedInRun": 1,
-      "seenPrev": 55,
-      "seenPct": 0.55,
-      "distinct": 41,
+      "seenPrev": 54,
+      "seenPct": 0.54,
+      "distinct": 42,
       "poolBelowRounds": false
     },
     {
@@ -334,7 +334,7 @@
       "forcedInRun": 0,
       "seenPrev": 30,
       "seenPct": 0.3,
-      "distinct": 64,
+      "distinct": 63,
       "poolBelowRounds": false
     },
     {
@@ -379,7 +379,7 @@
       "forcedInRun": 1,
       "seenPrev": 48,
       "seenPct": 0.48,
-      "distinct": 48,
+      "distinct": 49,
       "poolBelowRounds": false
     },
     {
@@ -392,9 +392,9 @@
       "inRun": 1,
       "runsWithInRun": 1,
       "forcedInRun": 1,
-      "seenPrev": 57,
-      "seenPct": 0.57,
-      "distinct": 40,
+      "seenPrev": 54,
+      "seenPct": 0.54,
+      "distinct": 42,
       "poolBelowRounds": false
     },
     {
@@ -407,9 +407,9 @@
       "inRun": 15,
       "runsWithInRun": 10,
       "forcedInRun": 15,
-      "seenPrev": 54,
-      "seenPct": 0.54,
-      "distinct": 31,
+      "seenPrev": 53,
+      "seenPct": 0.53,
+      "distinct": 32,
       "poolBelowRounds": false
     },
     {
@@ -424,7 +424,7 @@
       "forcedInRun": 0,
       "seenPrev": 25,
       "seenPct": 0.25,
-      "distinct": 65,
+      "distinct": 66,
       "poolBelowRounds": false
     },
     {
@@ -452,9 +452,9 @@
       "inRun": 1,
       "runsWithInRun": 1,
       "forcedInRun": 1,
-      "seenPrev": 45,
-      "seenPct": 0.45,
-      "distinct": 53,
+      "seenPrev": 44,
+      "seenPct": 0.44,
+      "distinct": 54,
       "poolBelowRounds": false
     },
     {
@@ -482,9 +482,9 @@
       "inRun": 1,
       "runsWithInRun": 1,
       "forcedInRun": 1,
-      "seenPrev": 55,
-      "seenPct": 0.55,
-      "distinct": 42,
+      "seenPrev": 54,
+      "seenPct": 0.54,
+      "distinct": 43,
       "poolBelowRounds": false
     },
     {
@@ -512,8 +512,8 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 26,
-      "seenPct": 0.26,
+      "seenPrev": 27,
+      "seenPct": 0.27,
       "distinct": 70,
       "poolBelowRounds": false
     },
@@ -602,9 +602,9 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 35,
-      "seenPct": 0.35,
-      "distinct": 61,
+      "seenPrev": 34,
+      "seenPct": 0.34,
+      "distinct": 60,
       "poolBelowRounds": false
     },
     {
@@ -662,9 +662,9 @@
       "inRun": 1,
       "runsWithInRun": 1,
       "forcedInRun": 1,
-      "seenPrev": 44,
-      "seenPct": 0.44,
-      "distinct": 53,
+      "seenPrev": 45,
+      "seenPct": 0.45,
+      "distinct": 52,
       "poolBelowRounds": false
     },
     {
@@ -722,9 +722,9 @@
       "inRun": 1,
       "runsWithInRun": 1,
       "forcedInRun": 1,
-      "seenPrev": 55,
-      "seenPct": 0.55,
-      "distinct": 42,
+      "seenPrev": 54,
+      "seenPct": 0.54,
+      "distinct": 43,
       "poolBelowRounds": false
     },
     {
@@ -784,7 +784,7 @@
       "forcedInRun": 0,
       "seenPrev": 33,
       "seenPct": 0.33,
-      "distinct": 61,
+      "distinct": 60,
       "poolBelowRounds": false
     },
     {
@@ -1442,8 +1442,8 @@
       "inRun": 0,
       "runsWithInRun": 0,
       "forcedInRun": 0,
-      "seenPrev": 39,
-      "seenPct": 0.488,
+      "seenPrev": 40,
+      "seenPct": 0.5,
       "distinct": 38,
       "poolBelowRounds": false
     },

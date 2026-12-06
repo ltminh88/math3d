@@ -12,7 +12,7 @@ interface Slot {
   readonly unit: EnglishUnit;
 }
 
-/** LOOK stage 12 "U1 Câu hỏi": 6 question sentences to order. */
+/** LOOK stage 12 "U1 Câu hỏi": the unit's question sentences to order (6 or more). */
 const sixPool: Slot = {
   skillId: 'en-look-u1-pattern-questions',
   kind: 'order-words',
@@ -63,13 +63,14 @@ describe('freshEnglishItem', () => {
     }
   });
 
-  it('the slots really hold 6 and 4 questions', () => {
-    expect(poolOf(sixPool).size).toBe(6);
+  it('the slots hold at least 6 and exactly 4 questions', () => {
+    expect(poolOf(sixPool).size).toBeGreaterThanOrEqual(6);
     expect(poolOf(fourPool).size).toBe(4);
   });
 
   it.each(SEEDS)('seed %i: a run never repeats while the pool has a fresh question', (seed) => {
-    expect(new Set(drawRun(sixPool, seed, 6)).size).toBe(6);
+    const size = poolOf(sixPool).size;
+    expect(new Set(drawRun(sixPool, seed, size)).size).toBe(size);
   });
 
   it.each(SEEDS)(
@@ -84,8 +85,8 @@ describe('freshEnglishItem', () => {
 
   it.each(SEEDS)('seed %i: questions remembered from earlier runs come last', (seed) => {
     const pool = [...poolOf(sixPool)];
-    const remembered = pool.slice(0, 4);
+    const remembered = pool.slice(0, pool.length - 2);
     const run = drawRun(sixPool, seed, 2, remembered);
-    expect(new Set(run)).toEqual(new Set(pool.slice(4)));
+    expect(new Set(run)).toEqual(new Set(pool.slice(pool.length - 2)));
   });
 });
