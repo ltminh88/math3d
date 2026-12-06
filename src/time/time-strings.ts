@@ -4,6 +4,7 @@
 import { defineStrings } from '../i18n/i18n';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { END_START_EN, END_START_VI } from './time-end-start-strings';
+import { TIME_EXTRA_EN, TIME_EXTRA_VI } from './time-strings-extra';
 import { UNIT_CONVERT_EN, UNIT_CONVERT_VI } from './time-unit-convert-strings';
 
 const vi = {
@@ -49,6 +50,7 @@ const vi = {
   askSetClockKem: 'Đặt đồng hồ chỉ {h} giờ kém {k} phút.',
   ...END_START_VI,
   ...UNIT_CONVERT_VI,
+  ...TIME_EXTRA_VI,
 };
 
 const en = {
@@ -94,6 +96,7 @@ const en = {
   askSetClockKem: 'Set the clock to {k} minutes to {h}.',
   ...END_START_EN,
   ...UNIT_CONVERT_EN,
+  ...TIME_EXTRA_EN,
 };
 
 const ts = defineStrings('time', { vi, en });

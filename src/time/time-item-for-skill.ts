@@ -10,8 +10,8 @@ import {
   clockReadHourHalf,
   clockReadMinute,
   clockSangChieu24h,
-  romanClockHour,
 } from './clock-read-generators';
+import { romanClockHour } from './clock-roman-generators';
 import { clockSetClock } from './clock-set-generators';
 import type { TimeGenerator, TimeItem } from './time-scene-types';
 import { timeUnitConvert } from './time-unit-convert-generators';

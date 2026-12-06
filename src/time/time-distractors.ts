@@ -171,3 +171,15 @@ export function kemChoiceStep(rng: Rng, h: number, m: number): ReasoningStep {
     options: optionsFrom(rng, { h: H, k }, candidates, (v) => kemLabel(v.h, v.k)),
   };
 }
+
+/** The swapped-hands trap: the minute hand read as the hour, the hour hand as minutes. */
+export const swapped = (h: number, m: number): Candidate<readonly [number, number]>[] =>
+  m % 5 === 0 && m > 0 && h <= 11
+    ? [{ value: [m / 5, h * 5] as const, misconception: 'swapped-hands' as const }]
+    : [];
+
+/** The 5-minute misread: the minute hand on 3 read as 3 minutes, not 15. */
+export const fiveMinMisread = (h: number, m: number): Candidate<readonly [number, number]>[] =>
+  m % 5 === 0 && m > 0
+    ? [{ value: [h, m / 5] as const, misconception: 'five-min-misread' as const }]
+    : [];
