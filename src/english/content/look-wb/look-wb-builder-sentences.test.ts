@@ -3,8 +3,11 @@ import { cardTags, grammaticalOrders } from '../../engine/sentence-builder-gramm
 import { lookWordByName } from '../look/look-units';
 import { LOOK_STARTER_WORDS } from '../look/look-word-bank-starter';
 import { BUILDER_SENTENCES } from './look-wb-builder-sentences';
+import { splitByLessonUnit } from './look-wb-item-rules';
 import { SENTENCE_BUILDER_FIRST_STAGE } from './look-wb-kind-support';
 import { bankWordsIn, earliestStage } from './look-wb-stage-gate-helpers';
+import { LOOK_WB_STAGE_TABLE } from './look-wb-stage-table';
+import { lookWbUnitForStage } from './look-wb-units';
 
 const sentenceOf = (cards: readonly string[]): string => `${cards.join(' ')}.`;
 const COLOR_WORDS = LOOK_STARTER_WORDS.map((w) => w.word).filter((w) =>
@@ -21,6 +24,18 @@ describe('sentence-builder sentences (written content)', () => {
     }
     const sentences = BUILDER_SENTENCES.map((e) => sentenceOf(e.cards));
     expect(new Set(sentences).size).toBe(sentences.length);
+  });
+
+  it('every lesson has a varied pool of sentences about its own unit', () => {
+    const ownCount = (stage: number): number => {
+      const pool = BUILDER_SENTENCES.filter((e) => e.minStage <= stage);
+      return splitByLessonUnit(lookWbUnitForStage(stage), pool, (e) => e.word)?.own.length ?? 0;
+    };
+    expect(BUILDER_SENTENCES.filter((e) => e.minStage <= 2).length).toBeGreaterThanOrEqual(9);
+    expect(ownCount(3)).toBeGreaterThanOrEqual(11);
+    for (const row of LOOK_WB_STAGE_TABLE.filter((r) => r.kind === 'lesson')) {
+      expect(ownCount(row.stage), `stage ${row.stage}`).toBeGreaterThanOrEqual(4);
+    }
   });
 
   it('each sentence is 4–5 cards of one short American sentence about the child', () => {
