@@ -153,7 +153,7 @@ export function collectLookClipTexts(): ClipText[] {
     }
   }
   // Phase 4 audio: the 2B question-form sentences (72 + 6 Starter), the
-  // 12 reading texts line by line, and the reading question prompts (3B
+  // 24 reading texts line by line, and the reading question prompts (3B
   // read-and-answer) — all own text. The push() dedup keeps one entry
   // when a text is already listed.
   for (const sentence of [
