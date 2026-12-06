@@ -136,8 +136,18 @@ function orderObjects(rng: Rng, shown: readonly Qty[]): { x: string; y: string; 
   return { x, y, z };
 }
 
-/** Objects a child does not measure with a ruler or tape (or too small to). */
-const NOT_MEASURED_BY_CHILD = ['i:tree', 'i:road', 'i:door', 'i:sand', 'i:pinhead'];
+/** Objects a child does not measure with a ruler or tape: too big or tall,
+ * or too small to measure (the mm grains and insects). */
+export const NOT_MEASURED_BY_CHILD: readonly string[] = [
+  'i:tree',
+  'i:road',
+  'i:door',
+  'i:ant',
+  'i:rice',
+  'i:sesame',
+  'i:pinhead',
+  'i:sand',
+];
 
 /** meas-len-choose-unit: an everyday object, pick its unit (mm objects at L2+). */
 export const measLenChooseUnit = (rng: Rng, tier: SkillTier, ladder: number): LengthItem => {

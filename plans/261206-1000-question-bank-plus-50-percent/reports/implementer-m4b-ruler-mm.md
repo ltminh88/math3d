@@ -146,3 +146,15 @@ it('samples', () => {
   writeFileSync(process.env.OUT ?? '/dev/stdout', `${out.join('\n')}\n`);
 });
 ```
+
+## Sửa theo review M4a (`review-m4-length.md`)
+- **N1 — đa dạng đồ vật.** `pickFittingObject` rút có trọng số (một lần rút): đồ vật "dài gì cũng hợp" (`wide`: sợi chỉ, sợi dây, sợi len, dải ruy băng, băng giấy, thanh gỗ, thước mét) nặng 1, đồ vật khác nặng 4. Thêm đồ vật để lấp chỗ trống mà trước đây chỉ sợi dây/sợi chỉ hợp: băng giấy, thanh gỗ (10 cm–1 m), dây phơi quần áo (3–8 m), bức tường lớp học (4–10 m), vòi nước (3–15 m); bảng lớp thêm cm; quyển vở/quyển sách thêm mm (vở ghi khổ theo mm); sợi chỉ thêm m.
+  - Test mới `src/measurement/m4-length-object-variety.test.ts`: mỗi dạng × bậc, 2000 seed, không đồ vật nào quá 35% số đồ vật được nêu. Trên mã cũ (4c75b924) đỏ 11/21 ca (sợi chỉ 43%, sợi dây 40%, thước mét 36%, sợi chỉ 38% ở so sánh).
+  - Tỉ lệ sau khi sửa (đồ vật cao nhất): ladder t1 dây phơi 15%, t2/t3 dây phơi 20%; convert sợi dây 17%; convert-far t1 dây phơi 18%, t2/t3 sợi chỉ 22%; compare t1 18%, t2/t3 thanh gỗ 31% (sợi chỉ 29%: các cặp mm ↔ m chỉ hai vật này hợp); order thanh gỗ 16%; choose-unit ≤ 4%; mixed t1 viên phấn 12%, t2/t3 tấm thảm 16%. Ngưỡng 35% chọn theo số đo (cao nhất 31%).
+- **N3.** Câu "bạn nhỏ đo… quên ghi đơn vị" bỏ cả con kiến, hạt gạo, hạt vừng (cùng hạt cát, đầu ghim, cây, đường, cửa); test realism kiểm cả danh sách.
+- **N4.** `LENGTH_OBJECTS`: đồng xu 2–3 cm (mm và cm), con kiến 2–5 mm — khớp bảng cũ `OBJECTS`.
+- **"của mình".** Câu thước kẻ bỏ "của mình" (chiếc lá, cái cốc… không phải đồ của bé); "của mình" chỉ còn ở câu so sánh, nơi đồ vật bắt buộc thuộc về bé.
+- Bảng khoảng thật `REAL_CM` gộp vào một tệp test dùng chung `src/measurement/m4-length-real-ranges.ts` (hai test realism dùng chung).
+- Digest đổi (T24, chỉ 7 dạng meas-len-*): ladder 866906d2, convert 8a4747c0, convert-far f75f8c9a, compare f1418efe, order c4cfe087, choose-unit 81e33e6b, mixed 64e2e2d9. Ruler/mm (`catalog-seed-pins` và `P11_DIALOG`) không đổi — digest băm khoá và tham số, không băm câu đã dịch.
+- Không sửa N2 (bảy dòng chưa dạng nào dùng: hạt vừng, con kiến, hạt gạo, lớp học, hành lang, bể bơi, sân trường — để dành cho dạng chỉ dùng m/mm sau này).
+- Lệnh: `npx tsc --noEmit` 0; `npm run lint` 0 (cảnh báo CSS cũ); `npx vitest run --maxWorkers=4 src/measurement src/geometry tools/practice src/practice` 0 (47 tệp, 499 pass, 4 skip).

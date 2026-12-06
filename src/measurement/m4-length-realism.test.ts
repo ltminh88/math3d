@@ -9,50 +9,10 @@ import type { ReasoningItem } from '../reasoning/reasoning-types';
 import { OBJECTS } from './length-everyday-objects';
 import { lengthItemForSkill } from './length-item-for-skill';
 import { LENGTH_OBJECTS } from './length-objects';
-import { type LengthUnit, MM_PER_UNIT, mixedToMm } from './length-units';
-import { renderMeasurementPrompt } from './measurement-strings';
 
-/** True lengths in cm (what a grade-3 child sees in real life). */
-const REAL_CM: Readonly<Record<string, readonly [number, number]>> = {
-  'i:sesame': [0.2, 0.3],
-  'i:ant': [0.3, 0.8],
-  'i:rice': [0.5, 0.7],
-  'i:button': [1, 2.5],
-  'i:coin': [1.8, 2.6],
-  'i:stamp': [2, 4],
-  'i:paperclip': [2.5, 5],
-  'i:eraser': [3, 6],
-  'i:key': [5, 7],
-  'i:chalk': [6, 9],
-  'i:crayon': [8, 11],
-  'i:handspan': [10, 15],
-  'i:pencil': [12, 18],
-  'i:toothbrush': [15, 19],
-  'i:ruler': [15, 30],
-  'i:thread': [10, 100],
-  'i:towel': [30, 50],
-  'i:umbrella': [60, 90],
-  'i:scarf': [80, 120],
-  'i:yarn': [10, 300],
-  'i:metreStick': [100, 100],
-  'i:bed': [180, 200],
-  'i:curtain': [150, 300],
-  'i:carpet': [100, 300],
-  'i:notebook': [20, 25],
-  'i:book': [20, 30],
-  'i:schoolbagLen': [30, 45],
-  'i:pillow': [40, 60],
-  'i:ribbon': [30, 100],
-  'i:desk': [100, 150],
-  'i:cloth': [100, 500],
-  'i:rope': [100, 1000],
-  'i:jumpRope': [200, 300],
-  'i:blackboard': [200, 400],
-  'i:classroom': [600, 1000],
-  'i:corridor': [2000, 6000],
-  'i:swimPool': [2500, 5000],
-  'i:schoolyard': [3000, 10000],
-};
+import { type LengthUnit, MM_PER_UNIT, mixedToMm } from './length-units';
+import { NOT_MEASURED, REAL_CM } from './m4-length-real-ranges';
+import { renderMeasurementPrompt } from './measurement-strings';
 
 const SKILLS = [
   'meas-len-ladder',
@@ -149,7 +109,7 @@ function checkItem(item: ReasoningItem, where: string): void {
     expect(obj, where).toBeDefined();
     expect(num(item, 'n'), where).toBeGreaterThanOrEqual(obj?.lo ?? 0);
     expect(num(item, 'n'), where).toBeLessThanOrEqual(obj?.hi ?? 0);
-    expect(['i:tree', 'i:road', 'i:door'], where).not.toContain(str(item, 'item'));
+    expect(NOT_MEASURED, where).not.toContain(str(item, 'item'));
   }
   if (key === 'lenMixedToSingleStory') {
     const [ua, ub] = [str(item, 'ua') as LengthUnit, str(item, 'ub') as LengthUnit];

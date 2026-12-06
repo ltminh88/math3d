@@ -6,28 +6,9 @@ import { describe, expect, it } from 'vitest';
 import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
+import { REAL_CM } from './m4-length-real-ranges';
 import { measurementItemForSkill, workshopItemForSkill } from './measurement-item-for-skill';
 import { renderMeasurementPrompt } from './measurement-strings';
-
-/** True lengths in cm of the objects these two skills name. */
-const REAL_CM: Readonly<Record<string, readonly [number, number]>> = {
-  'i:pencil': [12, 18],
-  'i:eraser': [3, 6],
-  'i:ribbon': [30, 100],
-  'i:leaf': [5, 12],
-  'i:crayon': [7, 12],
-  'i:key': [4, 8],
-  'i:stamp': [2, 4],
-  'i:button': [1, 3],
-  'i:paperclip': [2.5, 5],
-  'i:coin': [1.8, 3],
-  'i:cup': [8, 12],
-  'i:candle': [10, 20],
-  'i:spoon': [12, 18],
-  'i:toothbrush': [15, 19],
-  'i:phone': [14, 17],
-  'i:scissors': [12, 20],
-};
 
 const NEW_KEYS: Readonly<Record<string, readonly string[]>> = {
   'meas-ruler-read': ['rulerOwnCm', 'rulerOwnMm', 'rulerOwnShift', 'rulerOwnChoose'],
