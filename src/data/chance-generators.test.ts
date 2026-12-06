@@ -34,9 +34,9 @@ const ORACLE: Record<(typeof CHANCE_SKILLS)[number], (item: DataItem, tier: Skil
         'chance_possible',
       ]);
     const event: BagEvent =
-      prompt?.key === 'bagEventOne'
+      prompt?.key === 'bagEventOne' || prompt?.key === 'pencilEventOne'
         ? { kind: 'one', colour: String(prompt.params?.colour).slice(2) }
-        : prompt?.key === 'bagEventTwo'
+        : prompt?.key === 'bagEventTwo' || prompt?.key === 'pencilEventTwo'
           ? { kind: 'two', colour: String(prompt.params?.colour).slice(2) }
           : {
               kind: 'mixed',
@@ -46,19 +46,19 @@ const ORACLE: Record<(typeof CHANCE_SKILLS)[number], (item: DataItem, tier: Skil
     expect(stepLabel(step)).toBe(`chance_${verdictOfBag(bag.items, bag.pick, event)}`);
     if (tier === 1) {
       expect(bag.pick).toBe(1);
-      expect(prompt?.key).toBe('bagEventOne');
+      expect(['bagEventOne', 'pencilEventOne']).toContain(prompt?.key);
       const colour = (event as { colour: string }).colour;
       expect(i.work).toEqual([bag.items.find((b) => b.colour === colour)?.count ?? 0]);
     }
     if (tier === 2) {
       expect(bag.pick).toBe(2);
-      expect(prompt?.key).toBe('bagEventTwo');
+      expect(['bagEventTwo', 'pencilEventTwo']).toContain(prompt?.key);
       const colour = (event as { colour: string }).colour;
       expect(i.work).toEqual([bag.items.find((b) => b.colour === colour)?.count ?? 0]);
     }
     if (tier === 3) {
       expect(bag.pick).toBe(2);
-      expect(prompt?.key).toBe('bagEventMixed');
+      expect(['bagEventMixed', 'pencilEventMixed']).toContain(prompt?.key);
       const { colour1, colour2 } = event as { colour1: string; colour2: string };
       expect(i.work).toEqual([
         bag.items.find((b) => b.colour === colour1)?.count ?? 0,

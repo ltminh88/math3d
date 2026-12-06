@@ -143,6 +143,8 @@ const ORACLE: Record<string, (i: PracticeItem) => void> = {
     expect(last(i)).toBe(evalExpr(expr));
   },
   wpMulGroups: (i) => expect(last(i)).toBe(p(i, 'per') * p(i, 'n')),
+  // M2: rows — the same per × n as boxes.
+  wpMulRows: (i) => expect(last(i)).toBe(p(i, 'per') * p(i, 'n')),
   wpMulTimesRice: checkMulTimes,
   wpMulTimesBooks: checkMulTimes,
   wpMulTimesStudents: checkMulTimes,
@@ -154,12 +156,29 @@ const ORACLE: Record<string, (i: PracticeItem) => void> = {
     expect(r).toBe(0);
     expect(last(i)).toBe(q);
   },
+  // M2: plates — the same exact share as among friends.
+  wpDivPlates: (i) => {
+    const { q, r } = oracleDivBySubtraction(p(i, 'a'), p(i, 'b'));
+    expect(r).toBe(0);
+    expect(last(i)).toBe(q);
+  },
   wpDivBoxes: (i) => {
     const { q, r } = oracleDivBySubtraction(p(i, 'a'), p(i, 'b'));
     expect(r).toBeGreaterThan(0);
     if (i.steps.length === 1) expect(last(i)).toBe(ceilDiv(p(i, 'a'), p(i, 'b')));
     else {
       // T3, three steps in order: full boxes, leftover, boxes needed to hold them all.
+      expect(values(i)).toEqual([q, r, ceilDiv(p(i, 'a'), p(i, 'b'))]);
+      expect(i.work).toEqual([q, r]);
+    }
+  },
+  // M2: groups — the same packing as boxes, counted in groups.
+  wpDivGroups: (i) => {
+    const { q, r } = oracleDivBySubtraction(p(i, 'a'), p(i, 'b'));
+    expect(r).toBeGreaterThan(0);
+    if (i.steps.length === 1) expect(last(i)).toBe(ceilDiv(p(i, 'a'), p(i, 'b')));
+    else {
+      // T3, three steps in order: full groups, leftover, groups needed to share them all.
       expect(values(i)).toEqual([q, r, ceilDiv(p(i, 'a'), p(i, 'b'))]);
       expect(i.work).toEqual([q, r]);
     }
@@ -196,8 +215,8 @@ function tierCheck(skillId: string, item: PracticeItem, tier: SkillTier): void {
     if (key === 'mentalCalc') {
       [a, b] = missingPair(item, '×');
     } else {
-      a = key === 'wpMulGroups' ? p(item, 'per') : p(item, 'a');
-      b = key === 'wpMulGroups' ? p(item, 'n') : p(item, 'b');
+      a = key === 'wpMulGroups' || key === 'wpMulRows' ? p(item, 'per') : p(item, 'a');
+      b = key === 'wpMulGroups' || key === 'wpMulRows' ? p(item, 'n') : p(item, 'b');
     }
     const ones = (a % 10) * b;
     if (tier === 1) expect(ones, where).toBeLessThan(10);
@@ -407,12 +426,12 @@ function tierCheck(skillId: string, item: PracticeItem, tier: SkillTier): void {
     return;
   }
   if (skillId === 'div-2d-1d-wp') {
-    if (tier === 1) expect(key, where).toBe('wpDivShare');
+    if (tier === 1) expect(['wpDivShare', 'wpDivPlates'], where).toContain(key);
     else if (tier === 2) {
-      expect(key, where).toBe('wpDivBoxes');
+      expect(['wpDivBoxes', 'wpDivGroups'], where).toContain(key);
       expect(item.steps.length, where).toBe(1);
     } else {
-      expect(key, where).toBe('wpDivBoxes');
+      expect(['wpDivBoxes', 'wpDivGroups'], where).toContain(key);
       expect(item.steps.length, where).toBe(3);
     }
     return;

@@ -53,7 +53,7 @@ const ORACLE: Record<string, (item: ReasoningItem) => void> = {
   'unknown-mul-div': (i) => checkUnknown(i),
   'unknown-add-sub-wp': (i) => {
     const key = i.story.key;
-    if (key === 'unknownWpSubPack') {
+    if (key === 'unknownWpSubPack' || key === 'unknownWpSubBags') {
       const first = i.steps[0] as ReasoningStep;
       expect(first.kind === 'number' ? first.answer : -1).toBe(p(i, 'b') * p(i, 'c'));
       expect(finalNumber(i)).toBe(p(i, 'b') * p(i, 'c') + p(i, 'a'));
@@ -65,7 +65,7 @@ const ORACLE: Record<string, (item: ReasoningItem) => void> = {
   },
   'unknown-mul-div-wp': (i) => {
     const key = i.story.key;
-    if (key === 'unknownWpMulSum') {
+    if (key === 'unknownWpMulSum' || key === 'unknownWpMulTeacher') {
       const first = i.steps[0] as ReasoningStep;
       expect(first.kind === 'number' ? first.answer : -1).toBe(p(i, 'a') + p(i, 'b'));
       expect(finalNumber(i)).toBe((p(i, 'a') + p(i, 'b')) / p(i, 'n'));

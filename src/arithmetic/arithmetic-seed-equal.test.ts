@@ -35,11 +35,11 @@ const PINS: Readonly<Record<string, string>> = {
   'add-missing-digit': '1e433add',
   'mul-2d-1d': 'a818c2f3',
   'mul-tens-mental': '42225283',
-  'mul-2d-1d-wp': 'c203659b',
+  'mul-2d-1d-wp': 'be95ff5b', // R336: class drops 'i:pen' (not in ALL_NOUNS)
   'div-2d-1d': '317b7d06',
   'div-2d-1d-remainder': '419946e7',
   'div-tens-mental': 'f1322ec2',
-  'div-2d-1d-wp': '5d11d4b4',
+  'div-2d-1d-wp': 'd1848c17',
   'mul-3d-1d': '11f4a98f',
   'mul-hundreds-mental': '6a66437f',
   'mul-3d-1d-wp': '763bc317',

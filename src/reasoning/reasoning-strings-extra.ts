@@ -1,7 +1,9 @@
-// Second-situation strings for the M1 reasoning forms (plan
+// Second-situation strings for the M1 + M2 reasoning forms (plan
 // 261206-1000-question-bank-plus-50-percent, R311): a genuinely different story or
-// way of asking for each of the 9 one-situation forms. Spread into the reasoning
+// way of asking for each one-situation form. Spread into the reasoning
 // namespace (reasoning-strings.ts) so the same renderer reads them.
+// (M2 rebase: the M2 branch created this same file with its own two keys;
+// resolved as the union of both key sets, no overlapping keys.)
 export const REASONING_EXTRA_VI = {
   // div-rem-floor: two more contexts (groups, rope).
   divRemFloorGroups: 'Có {total} {item}. Chia thành các nhóm, mỗi nhóm {per} {item}.',
@@ -87,6 +89,14 @@ export const REASONING_EXTRA_VI = {
     'Bạn {who} có {z} {item}. Cô giáo chia đều {x} {item} cho {y} bạn, bạn {who} được {r} {item}. Bây giờ bạn {who} có {target} {item}. Phép tính: {text}.',
   chooseSignTwoStorySubDiv:
     'Bạn {who} có {z} {item}. Bạn {who} xếp {x} {item} vào {y} hộp, mỗi hộp {r} {item}. Bạn {who} cho em một hộp. Còn lại {target} {item}. Phép tính: {text}.',
+  // M2 unknown word problems, tier 3 only.
+  // unknown-add-sub-wp T3: bags instead of boxes (same numbers, same steps).
+  unknownWpSubBags:
+    '{who1} có một số {item}. {who1} cho {who2} {a} {item}. Bây giờ {who1} còn {b} túi, mỗi túi có {c} {item}.',
+  // unknown-mul-div-wp T3: the teacher packs the two children's items into
+  // equal boxes (same numbers, same steps as unknownWpMulSum).
+  unknownWpMulTeacher:
+    'Cô giáo gom {a} {item} của {who1} và {b} {item} của {who2}, rồi xếp đều vào các hộp, mỗi hộp {n} {item}.',
 };
 
 export const REASONING_EXTRA_EN: Record<keyof typeof REASONING_EXTRA_VI, string> = {
@@ -164,4 +174,8 @@ export const REASONING_EXTRA_EN: Record<keyof typeof REASONING_EXTRA_VI, string>
     '{who} has {z} {item}. The teacher shares {x} {item} equally between {y} friends, and {who} gets {r} {item}. Now {who} has {target} {item}. The calculation is: {text}.',
   chooseSignTwoStorySubDiv:
     '{who} has {z} {item}. {who} packs {x} {item} into {y} boxes, with {r} {item} in each box. {who} gives one box to a little brother or sister. {who} has {target} {item} left. The calculation is: {text}.',
+  unknownWpSubBags:
+    '{who1} has some {item}. {who1} gives {who2} {a} {item}. Now {who1} has {b} bags left, with {c} {item} in each.',
+  unknownWpMulTeacher:
+    'The teacher gathers {a} {item} from {who1} and {b} {item} from {who2}, then packs them into equal boxes with {n} {item} in each box.',
 };

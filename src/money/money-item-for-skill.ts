@@ -3,7 +3,8 @@
 // consults it.
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
-import { moneyExchange, moneyPickNotes, moneyRecognize, moneyTotalNotes } from './money-generators';
+import { moneyExchange, moneyRecognize, moneyTotalNotes } from './money-generators';
+import { moneyPickNotes } from './money-pick-generators';
 import type { MoneyGenerator, MoneyItem } from './money-scene-types';
 import { moneyChangeBack, moneyWp } from './money-word-generators';
 

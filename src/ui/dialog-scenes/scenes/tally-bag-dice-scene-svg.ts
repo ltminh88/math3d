@@ -75,21 +75,42 @@ function renderBag(scene: BagScene): SVGElement {
   const total = scene.items.reduce((sum, item) => sum + item.count, 0);
   const cols = Math.min(perRow, total);
   const rows = Math.ceil(total / perRow);
-  const svg = sceneRoot(cols * cell, rows * cell, 'Túi bi');
+  // R328 B5: the pencil story shows pencils, not marbles.
+  const pencil = scene.contents === 'pencil';
+  const svg = sceneRoot(cols * cell, rows * cell, pencil ? 'Túi bút chì màu' : 'Túi bi');
   let i = 0;
   for (const item of scene.items) {
     for (let k = 0; k < item.count; k++) {
       const cx = (i % perRow) * cell + cell / 2;
       const cy = Math.floor(i / perRow) * cell + cell / 2;
-      svg.append(
-        svgEl('circle', {
-          cx,
-          cy,
-          r: 14,
-          class: 'ds-marble',
-          fill: MARBLE_FILL[item.colour] ?? '#b9b4aa',
-        }),
-      );
+      if (pencil) {
+        // One upright pencil per item: a coloured body with a wooden tip.
+        svg.append(
+          svgEl('rect', {
+            x: cx - 7,
+            y: cy - 14,
+            width: 14,
+            height: 22,
+            rx: 3,
+            class: 'ds-pencil',
+            fill: MARBLE_FILL[item.colour] ?? '#b9b4aa',
+          }),
+          svgEl('polygon', {
+            points: `${cx - 7},${cy + 8} ${cx + 7},${cy + 8} ${cx},${cy + 15}`,
+            class: 'ds-pencil-tip',
+          }),
+        );
+      } else {
+        svg.append(
+          svgEl('circle', {
+            cx,
+            cy,
+            r: 14,
+            class: 'ds-marble',
+            fill: MARBLE_FILL[item.colour] ?? '#b9b4aa',
+          }),
+        );
+      }
       i += 1;
     }
   }

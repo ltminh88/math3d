@@ -5,6 +5,7 @@ import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import {
   expressionChoiceStep,
+  NO_ANIMAL_NOUNS,
   numberChoiceStep,
   numberStep,
   pickNames,
@@ -172,7 +173,8 @@ export const exprFromStory: ReasoningGenerator = (rng, tier) => {
   }
   const [n, p] = product(rng, 90);
   const e = randInt(rng, 1, n * p - 1);
-  const item = pickNoun(rng);
+  // R328 B2: the Eat story packs into bags and the Box story into boxes.
+  const item = pick(rng, NO_ANIMAL_NOUNS);
   // Phase 02: the same n × p − e as boxes, not bags.
   const story = ref(pick(rng, ['exprStoryEat', 'exprStoryBox'] as const), { n, p, e, item });
   const left = numberStep(ref('askLeftOver', { item }), n * p - e);

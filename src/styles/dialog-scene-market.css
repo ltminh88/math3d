@@ -81,6 +81,18 @@
   stroke-width: 2;
 }
 
+.ds-pencil {
+  stroke: #5a4632;
+  stroke-width: 2;
+}
+
+.ds-pencil-tip {
+  fill: #f2d5a0;
+  stroke: #5a4632;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
 .ds-die {
   fill: #fffdf8;
   stroke: #5a4632;
