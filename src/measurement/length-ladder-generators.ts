@@ -4,10 +4,24 @@
 // tier (tier 1 -> L0-1, tier 2 -> L2-3, tier 3 -> L4-5); m<->mm only at L2+.
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
-import { type Candidate, numberStep, reasoningItem, ref } from '../reasoning/reasoning-distractors';
+import {
+  type Candidate,
+  numberStep,
+  pickName,
+  reasoningItem,
+  ref,
+} from '../reasoning/reasoning-distractors';
 import { bugConvertValue, dedupeCandidates, lenQtyChoiceStep } from './length-bug-catalogue';
+import { pickLengthForm } from './length-forms';
+import { pickFittingObject, unitWord } from './length-objects';
 import { type LengthItem, ladderScene, lengthItem } from './length-scene-types';
-import { convertLength, formatQty, LENGTH_LADDER, type LengthUnit } from './length-units';
+import {
+  convertLength,
+  formatQty,
+  LENGTH_LADDER,
+  type LengthUnit,
+  MM_PER_UNIT,
+} from './length-units';
 import { LENGTH_LADDER_MAX } from './measurement-ranges';
 
 const ADJACENT: readonly (readonly [LengthUnit, LengthUnit])[] = [
@@ -19,9 +33,6 @@ const FAR: readonly (readonly [LengthUnit, LengthUnit])[] = [
   ['m', 'cm'],
   ['dm', 'mm'],
 ];
-
-/** Long things measured in far conversions (any far range fits all four). */
-const CONVERT_FAR_NOUNS = ['i:rope', 'i:ribbon', 'i:cloth', 'i:fence'] as const;
 
 /** One rung of a chain: the value in that unit, or '?' for the blank. */
 function chainString(values: readonly (number | null)[], units: readonly LengthUnit[]): string {
@@ -35,6 +46,7 @@ function chainString(values: readonly (number | null)[], units: readonly LengthU
  * only go down (x10); L2+ chains have 3 rungs and may divide.
  */
 export const measLenLadder = (rng: Rng, tier: SkillTier, ladder: number): LengthItem => {
+  const story = pickLengthForm(rng, tier, 'meas-len-ladder') === 'story';
   const down = ladder === 0 ? true : rng() < 0.5;
   const rungs = ladder >= 2 ? 3 : 2;
   const start = randInt(rng, 0, LENGTH_LADDER.length - rungs);
@@ -59,11 +71,21 @@ export const measLenLadder = (rng: Rng, tier: SkillTier, ladder: number): Length
     ...ladderScene(units[blankAt] as LengthUnit, units[neighbour] as LengthUnit),
     arrows: (down ? '×10' : ':10') as '×10' | ':10',
   };
+  const chain = chainString(shown, units);
+  // M4: the chain is the length of a real object, stated in its natural units.
+  const item = story
+    ? pickFittingObject(rng, {
+        mms: [(values[0] as number) * MM_PER_UNIT[units[0] as LengthUnit]],
+        units,
+      })
+    : null;
   return lengthItem(
     reasoningItem(
       'meas-len-ladder',
       tier,
-      ref('lenLadder', { chain: chainString(shown, units) }),
+      item
+        ? ref('lenLadderStory', { who: pickName(rng), item, chain })
+        : ref('lenLadder', { chain }),
       [numberStep(ref('askLadderBlank'), answer)],
       values,
     ),
@@ -73,17 +95,25 @@ export const measLenLadder = (rng: Rng, tier: SkillTier, ladder: number): Length
 
 /** One adjacent conversion; number step at tier 1, bug-tagged choices above. */
 export const measLenConvert = (rng: Rng, tier: SkillTier, _ladder: number): LengthItem => {
+  const asStory = pickLengthForm(rng, tier, 'meas-len-convert') === 'story';
   const [big, small] = pick(rng, ADJACENT);
   const down = rng() < 0.5;
   const from = down ? big : small;
   const to = down ? small : big;
   const n = down ? randInt(rng, 1, 100) : randInt(rng, 1, 100) * 10;
   const answer = convertLength(n, from, to) as number;
-  const story = ref('lenConvert', { n, from, to });
+  // M4: a child measured a real object (fallback: the plain fill-in).
+  const item = asStory
+    ? pickFittingObject(rng, { mms: [n * MM_PER_UNIT[from]], units: [from, to] })
+    : null;
+  const story = item
+    ? ref('lenConvertStory', { who: pickName(rng), item, n, from, to })
+    : ref('lenConvert', { n, from, to });
+  const ask = item ? ref('askLenHowLongIn', { item, toWord: unitWord(to) }) : ref('askNumber');
   const scene = ladderScene(from, to);
   if (tier === 1)
     return lengthItem(
-      reasoningItem('meas-len-convert', tier, story, [numberStep(ref('askNumber'), answer)]),
+      reasoningItem('meas-len-convert', tier, story, [numberStep(ask, answer)]),
       scene,
     );
   const candidates = dedupeCandidates(
@@ -95,7 +125,7 @@ export const measLenConvert = (rng: Rng, tier: SkillTier, _ladder: number): Leng
   );
   return lengthItem(
     reasoningItem('meas-len-convert', tier, story, [
-      lenQtyChoiceStep(rng, ref('askNumber'), answer, to, candidates),
+      lenQtyChoiceStep(rng, ask, answer, to, candidates),
     ]),
     scene,
   );
@@ -103,6 +133,7 @@ export const measLenConvert = (rng: Rng, tier: SkillTier, _ladder: number): Leng
 
 /** One far conversion (2 rungs, or m<->mm at L2+); number step at tier 1. */
 export const measLenConvertFar = (rng: Rng, tier: SkillTier, ladder: number): LengthItem => {
+  const asStory = pickLengthForm(rng, tier, 'meas-len-convert-far') === 'story';
   const pairs = ladder >= 2 ? [...FAR, ['m', 'mm'] as const] : FAR;
   const [big, small] = pick(rng, pairs);
   const down = rng() < 0.5;
@@ -113,14 +144,16 @@ export const measLenConvertFar = (rng: Rng, tier: SkillTier, ladder: number): Le
     ? randInt(rng, 1, Math.floor(LENGTH_LADDER_MAX / factor))
     : randInt(rng, 1, Math.floor(LENGTH_LADDER_MAX / factor)) * factor;
   const answer = convertLength(n, from, to) as number;
-  // R113: four long nouns so each question feels different (the 42 conversion
-  // pairs themselves are curriculum-bound — see plan.md T2).
-  const item = pick(rng, CONVERT_FAR_NOUNS);
-  const story = ref('lenConvertFar', { item, n, from, to });
+  // M4: the noun really has this length in both units (a "1 dm fence" was
+  // possible before); every far value fits at least the thread or the rope.
+  const item = pickFittingObject(rng, { mms: [n * MM_PER_UNIT[from]], units: [from, to] });
+  if (item === null) throw new Error(`meas-len-convert-far: no object for ${n} ${from}`);
+  const story = ref(asStory ? 'lenConvertFarStory' : 'lenConvertFar', { item, n, from, to });
+  const ask = asStory ? ref('askLenHowLongIn', { item, toWord: unitWord(to) }) : ref('askNumber');
   const scene = ladderScene(from, to);
   if (tier === 1)
     return lengthItem(
-      reasoningItem('meas-len-convert-far', tier, story, [numberStep(ref('askNumber'), answer)]),
+      reasoningItem('meas-len-convert-far', tier, story, [numberStep(ask, answer)]),
       scene,
     );
   const candidates = dedupeCandidates(
@@ -132,7 +165,7 @@ export const measLenConvertFar = (rng: Rng, tier: SkillTier, ladder: number): Le
   );
   return lengthItem(
     reasoningItem('meas-len-convert-far', tier, story, [
-      lenQtyChoiceStep(rng, ref('askNumber'), answer, to, candidates),
+      lenQtyChoiceStep(rng, ask, answer, to, candidates),
     ]),
     scene,
   );

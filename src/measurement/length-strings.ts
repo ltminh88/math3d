@@ -1,6 +1,8 @@
 // Texts of the length-ladder items (boost, Phase 1B; KNTT T1 B7 + B30), vi source,
 // en mirror. Rendered through renderMeasurementPrompt (measurement-strings.ts),
 // which spreads these records in — the same pattern as PERIMETER_AREA_*.
+import { LENGTH_STORY_EN, LENGTH_STORY_VI } from './length-story-strings';
+
 export const LENGTH_VI = {
   lenLadder: 'Điền số còn thiếu: {chain}',
   askLadderBlank: 'Số còn thiếu là mấy?',
@@ -79,6 +81,7 @@ export const LENGTH_VI = {
   item_wire: 'sợi dây điện',
   item_hose: 'vòi nước',
   item_thread: 'sợi chỉ',
+  ...LENGTH_STORY_VI,
 };
 
 export const LENGTH_EN: Record<keyof typeof LENGTH_VI, string> = {
@@ -153,4 +156,5 @@ export const LENGTH_EN: Record<keyof typeof LENGTH_VI, string> = {
   item_wire: 'wire',
   item_hose: 'hose',
   item_thread: 'thread',
+  ...LENGTH_STORY_EN,
 };

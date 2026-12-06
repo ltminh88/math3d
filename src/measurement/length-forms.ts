@@ -16,7 +16,8 @@ export type LengthForm =
   | 'unit-expr'
   | 'choose-drawing'
   | 'mixed-units'
-  | 'from-perimeter';
+  | 'from-perimeter'
+  | 'story';
 
 /** Repeat a form entry N times (table weight, R235): pickForm draws uniformly
  * among eligible entries, so repeats ARE the weight. */
@@ -28,6 +29,19 @@ export const LENGTH_FORMS: Readonly<Record<string, readonly FormOption<LengthFor
   'meas-ruler-read': [...weighted('legacy', 1, 3), ...weighted('choose-drawing', 2, 1)],
   'meas-perimeter-rect': [...weighted('legacy', 1, 3), ...weighted('mixed-units', 2, 1)],
   'meas-area-square': [...weighted('legacy', 1, 3), ...weighted('from-perimeter', 3, 1)],
+  // Question-variety M4: the seven ladder skills get a measured-object
+  // situation (length-objects.ts) at every tier, half of the draws.
+  ...Object.fromEntries(
+    [
+      'meas-len-ladder',
+      'meas-len-convert',
+      'meas-len-convert-far',
+      'meas-len-compare',
+      'meas-len-order',
+      'meas-len-choose-unit',
+      'meas-len-mixed',
+    ].map((id) => [id, [...weighted('legacy', 1, 1), ...weighted('story', 1, 1)]]),
+  ),
 };
 
 /** Draw one form for a skill (throws for skills without a form table). */

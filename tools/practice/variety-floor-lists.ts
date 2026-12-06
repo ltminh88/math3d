@@ -79,19 +79,8 @@ export const VARIETY_TODO: Readonly<Record<VarietyPhase, readonly string[]>> = {
     'meas-area-equal',
     'meas-area-rect',
   ],
-  M4: [
-    'meas-ruler-read',
-    'meas-len-ladder',
-    'meas-len-convert',
-    'meas-len-convert-far',
-    'meas-len-compare',
-    'meas-len-order',
-    'meas-len-choose-unit',
-    'meas-len-mixed',
-    'meas-mm-convert',
-  ],
-  // M5 done: the 5 time/fraction forms meet the floor — removed from the list,
-  // TODO_CEILING lowered by 5.
+  // M4 and M5 done: their forms meet the floor and left the list.
+  M4: [],
   M5: [],
   M6: [
     'num-compare-1000',
