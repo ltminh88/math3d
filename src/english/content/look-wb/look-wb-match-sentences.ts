@@ -49,7 +49,7 @@ export const MATCH_SENTENCES: readonly MatchSentence[] = [
   s(9, 'mirror', 'I look in the mirror.'),
   s(9, 'window', 'I look out the window.'),
   s(11, 'hospital', 'Sick people go to the hospital.'),
-  s(11, 'zoo', "There's a giraffe at the zoo."),
+  s(11, 'zoo', 'We go to the zoo.'),
   s(11, 'bus stop', 'We wait at the bus stop.'),
   s(11, 'playground', 'We play at the playground.'),
   s(11, 'library', 'I read at the library.'),

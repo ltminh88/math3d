@@ -8,6 +8,9 @@
 // expr-brackets, choose-all-correct). tf-explain is NOT in M1's scope (R312/R313: it
 // already meets the M0 threshold) and keeps its old pin. expr-choose-sign has no pin:
 // it is in NEW_IN_PHASE_9 in catalog-seed-equal.test.ts.
+// Re-pinned in M4 (question-variety plan): the meas-len-* forms except
+// meas-len-add-sub gained a measured-object situation (one pickForm draw).
+// M4b: meas-ruler-read and meas-mm-convert gained a dialog-only measuring-child situation.
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-times-then-add': '72021f12',
   'wp-divide-then-add': '2696f460',
@@ -36,8 +39,8 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'geo-shape-count': '7ee6ce83',
   'geo-solid-identify': 'abbeb56f',
   'geo-solid-parts': '54cf96fc',
-  'meas-ruler-read': '7541a2cb',
-  'meas-mm-convert': '2faf3fb7',
+  'meas-ruler-read': '862f1c8e',
+  'meas-mm-convert': 'a2b21d12',
   'meas-gram': '37e2008b',
   'meas-ml': 'ac2e1f61',
   'meas-temperature': 'c16f4de2',
@@ -110,13 +113,13 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'table-fill-missing': 'f1a4d9bb',
   'chance-bag': '3f4304c4',
   'chance-dice': '952af86f',
-  'meas-len-ladder': 'a71a84df',
-  'meas-len-convert': '10ffb669',
-  'meas-len-convert-far': '71eba0e8',
-  'meas-len-compare': 'f55abc14',
-  'meas-len-order': '29af198e',
-  'meas-len-choose-unit': '5ad1dda6',
-  'meas-len-mixed': '7c79dd95',
+  'meas-len-ladder': '866906d2',
+  'meas-len-convert': '8a4747c0',
+  'meas-len-convert-far': 'f75f8c9a',
+  'meas-len-compare': 'f1418efe',
+  'meas-len-order': 'c4cfe087',
+  'meas-len-choose-unit': '81e33e6b',
+  'meas-len-mixed': '64e2e2d9',
   'meas-len-add-sub': '6df03b12',
   'geo-polyline-length': '57d11491',
   'geo-collinear': 'b4d8f45f',

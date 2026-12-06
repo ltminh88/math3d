@@ -31,6 +31,11 @@ const SIMILAR: readonly (readonly [string, string])[] = [
   ['🦆', '🐔'],
   ['👩', '👧'],
   ['👨', '👦'],
+  ['👖', pictureOf('jeans') as string],
+  ['👗', pictureOf('skirt') as string],
+  ['✋', '👆'],
+  ['✋', pictureOf('thumb') as string],
+  ['👆', pictureOf('thumb') as string],
 ];
 
 /** A short label for a picture: the emoji, or "svg" for a drawn picture. */

@@ -14,7 +14,7 @@ const ENGLISH_SEXUAL =
 const ENGLISH_SLURS =
   'nig nigs nigga niggas nigger negro coon coons wog wogs paki pakis gook gooks chink spic spics ' +
   'kike kikes dyke dykes fag fags faggot homo homos jap japs wop kraut tranny retard retards ' +
-  'spaz cripple gimp nazi nazis hitler';
+  'spaz cripple gimp gay nazi nazis hitler';
 
 const ENGLISH_UNKIND =
   'kill kills killer die dies died dead death gun guns stab shoot murder bomb bombs blood hate ' +

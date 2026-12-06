@@ -25,6 +25,8 @@ export interface EnglishDailyAnswer {
   readonly usedHint: boolean;
   readonly wrongAnswers: number[];
   readonly missCount: number;
+  /** Fingerprint of the shown item: the recorder keeps it in the skill's `seen`. */
+  readonly seenFingerprint?: number;
 }
 
 /** The outcome an English daily item records: E coins, stamped with the child's reward policy. */
@@ -38,6 +40,7 @@ export function englishDailyOutcome(a: EnglishDailyAnswer): QuestionOutcome {
     wrongAnswers: a.wrongAnswers,
     missCount: a.missCount,
     coinKind: 'E',
+    ...(a.seenFingerprint === undefined ? {} : { seenFingerprint: a.seenFingerprint }),
     rewardPolicy: rewardPolicyFor(a.learner, a.kind, englishBookOfSkill(a.skillId)),
   };
 }

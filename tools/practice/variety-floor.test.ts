@@ -10,7 +10,7 @@ const MIN_DISTINCT = 60;
 const SHAPE_DRAWS = 1000;
 const DISTINCT_DRAWS = 2000;
 const TIERS: readonly SkillTier[] = [1, 2, 3];
-const TODO_CEILING = 46; // M1: 70 → 62; M5: → 57; M2: → 46.
+const TODO_CEILING = 37; // M1: 70 → 62; M4: → 53; M5: → 48; M2: → 37.
 const ALLOW_TIER_CEILING = 70;
 
 interface Cell {
