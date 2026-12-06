@@ -463,7 +463,13 @@ describe('repeat meter guard', () => {
     for (const n of [4, 5, 6, 9, 10, 11, 12]) expect(pct(n, true)).toBe(0);
     // Forms alone (no box advance) cut the table lessons by about a third.
     // Toán P8: B4 drops 0.633 → 0.583 — table-facts-compare joins its keys.
-    expect(pct(4, false)).toBeLessThanOrEqual(35 / 60);
+    // M1 (R315, phương án b): B4 35/60 → 37/60 — the new pattern-skip-count
+    // story form adds one pickForm draw, reshuffling the shared run rng; the
+    // skill's own pool grew 224/296/149 → 448/595/447 per tier, B5 and the
+    // box-advance lessons are unchanged. The ceiling may only fall from here.
+    expect(pct(4, false)).toBeLessThanOrEqual(37 / 60);
+    // B5 measured 24/60 after M1 (was 25/60) — one fewer repeat, the same
+    // reshuffle in the good direction. Same ceiling form as M0's T20.
     expect(pct(5, false)).toBeLessThanOrEqual(25 / 60);
     for (const n of [14, 17, 32, 47, 56, 69, 78]) expect(pct(n, true)).toBe(0);
     const over2 = [4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 32, 41, 44, 47, 52, 56, 68, 69, 78];

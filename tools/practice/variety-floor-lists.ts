@@ -51,16 +51,9 @@ export const VARIETY_ALLOW: Readonly<Record<string, VarietyAllowEntry>> = {
 export type VarietyPhase = 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M6' | 'M7' | 'M8';
 
 export const VARIETY_TODO: Readonly<Record<VarietyPhase, readonly string[]>> = {
-  M1: [
-    'div-rem-floor',
-    'pattern-add',
-    'pattern-sub',
-    'pattern-skip-count',
-    'expr-order',
-    'expr-brackets',
-    'choose-all-correct',
-    'expr-choose-sign',
-  ],
+  // M1 done (PR #183, rebase R324): all 8 forms meet the floor (≥ 2 shapes,
+  // ≥ 60 distinct per tier) — removed from the list, TODO_CEILING 70 → 62.
+  M1: [],
   M2: [
     'mul-2d-1d-wp',
     'div-2d-1d-wp',

@@ -3,11 +3,19 @@
 // choose-all-correct: tick every true statement of four; tf-explain: Đúng/Sai, then fix it.
 import { pick, type Rng, randInt, shuffle } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
+import { type FormOption, pickForm } from '../practice/item-form-picker';
+import { BOX_NOUNS } from './div-rem-contexts';
 import { reasoningItem, ref } from './reasoning-distractors';
 import { MAX_NUMBER, REMAINDER_DIVISORS, TIER_RANGES } from './reasoning-ranges';
 import type { ChoiceOption, Misconception, PromptRef, ReasoningGenerator } from './reasoning-types';
 
 type Kind = 'rem' | 'times' | 'more' | 'eq';
+
+/** Symbolic statements or the same claims in words. */
+const LOGIC_FORMS: readonly FormOption<'symbolic' | 'worded'>[] = [
+  { form: 'symbolic', minTier: 1 },
+  { form: 'worded', minTier: 1 },
+];
 
 interface Statement {
   label: PromptRef;
@@ -23,15 +31,19 @@ const KINDS: Readonly<Record<SkillTier, readonly Kind[]>> = {
   3: ['rem', 'times', 'more', 'eq'],
 };
 
-function remStatement(rng: Rng, tier: SkillTier, truth: boolean): Statement {
+function remStatement(rng: Rng, tier: SkillTier, truth: boolean, worded: boolean): Statement {
   const per = pick(rng, REMAINDER_DIVISORS[tier]);
   const r = randInt(rng, 1, per - 1);
   const q = randInt(rng, 2, Math.floor((MAX_NUMBER - r) / per));
   const total = q * per + r;
   const fix = { prompt: ref('fixRem', { total, per }), answer: r };
-  if (truth) return { label: ref('stmtRem', { total, per, q, r }), truth, fix };
-  const label = ref('stmtRem', { total, per, q: q - 1, r: r + per });
-  return { label, truth, misconception: 'remainder-too-big', fix };
+  const shown = truth ? { q, r } : { q: q - 1, r: r + per };
+  const label = worded
+    ? // R321: the worded statements pack the noun into a box or a basket, so
+      // they draw from BOX_NOUNS (no flowers or books in a box or a basket).
+      ref('stmtRemWords', { total, per, ...shown, item: pick(rng, BOX_NOUNS) })
+    : ref('stmtRem', { total, per, ...shown });
+  return truth ? { label, truth, fix } : { label, truth, misconception: 'remainder-too-big', fix };
 }
 
 function compareStatement(
@@ -39,6 +51,7 @@ function compareStatement(
   tier: SkillTier,
   kind: 'times' | 'more',
   truth: boolean,
+  worded: boolean,
 ): Statement {
   const n = pick(
     rng,
@@ -49,19 +62,24 @@ function compareStatement(
   if (kind === 'times') {
     const fix = { prompt: ref('fixTimes', { big, small }), answer: n };
     const shown = truth ? n : big - small;
-    const label = ref('stmtTimes', { big, small, op: truth ? ':' : '−', n: shown });
+    const label = worded
+      ? ref('stmtTimesWords', { big, small, n: shown, item: pick(rng, BOX_NOUNS) })
+      : ref('stmtTimes', { big, small, op: truth ? ':' : '−', n: shown });
     return truth
       ? { label, truth, fix }
       : { label, truth, misconception: 'difference-not-quotient', fix };
   }
   const fix = { prompt: ref('fixMore', { big, small }), answer: big - small };
-  const label = ref('stmtMore', { big, small, op: truth ? '−' : ':', d: truth ? big - small : n });
+  const shown = truth ? big - small : n;
+  const label = worded
+    ? ref('stmtMoreWords', { big, small, d: shown, item: pick(rng, BOX_NOUNS) })
+    : ref('stmtMore', { big, small, op: truth ? '−' : ':', d: shown });
   return truth
     ? { label, truth, fix }
     : { label, truth, misconception: 'quotient-not-difference', fix };
 }
 
-function eqStatement(rng: Rng, tier: SkillTier, truth: boolean): Statement {
+function eqStatement(rng: Rng, tier: SkillTier, truth: boolean, worded: boolean): Statement {
   const b = randInt(rng, 2, 9);
   const c = randInt(rng, 2, Math.floor(50 / b));
   const a = randInt(rng, 1, Math.min(MAX_NUMBER - b * c, Math.floor(MAX_NUMBER / c) - b));
@@ -70,26 +88,37 @@ function eqStatement(rng: Rng, tier: SkillTier, truth: boolean): Statement {
   const value = brackets ? (a + b) * c : a + b * c;
   const wrong = brackets ? a + b * c : (a + b) * c;
   const fix = { prompt: ref('fixEq', { text }), answer: value };
-  if (truth) return { label: ref('stmtEq', { text, value }), truth, fix };
+  const shown = truth ? value : wrong;
+  const label = worded
+    ? ref('stmtEqWords', { text, value: shown })
+    : ref('stmtEq', { text, value: shown });
+  if (truth) return { label, truth, fix };
   const misconception = brackets ? 'ignore-brackets' : 'left-to-right';
-  return { label: ref('stmtEq', { text, value: wrong }), truth, misconception, fix };
+  return { label, truth, misconception, fix };
 }
 
-function statement(rng: Rng, tier: SkillTier, kind: Kind, truth: boolean): Statement {
-  if (kind === 'rem') return remStatement(rng, tier, truth);
-  if (kind === 'eq') return eqStatement(rng, tier, truth);
-  return compareStatement(rng, tier, kind, truth);
+function statement(
+  rng: Rng,
+  tier: SkillTier,
+  kind: Kind,
+  truth: boolean,
+  worded: boolean,
+): Statement {
+  if (kind === 'rem') return remStatement(rng, tier, truth, worded);
+  if (kind === 'eq') return eqStatement(rng, tier, truth, worded);
+  return compareStatement(rng, tier, kind, truth, worded);
 }
 
 export const chooseAllCorrect: ReasoningGenerator = (rng, tier) => {
+  const worded = pickForm(rng, tier, LOGIC_FORMS) === 'worded';
   const kinds = shuffle(rng, [...KINDS[tier], ...KINDS[tier]]).slice(0, 4);
   const truths = kinds.map(() => rng() < 0.5);
   if (!truths.includes(true)) truths[randInt(rng, 0, 3)] = true;
   const seen = new Set<string>();
   const options: ChoiceOption[] = kinds.map((kind, i) => {
-    let s = statement(rng, tier, kind, truths[i] as boolean);
+    let s = statement(rng, tier, kind, truths[i] as boolean, worded);
     // Redraw the rare exact repeat so the four statements stay distinct.
-    while (seen.has(JSON.stringify(s.label))) s = statement(rng, tier, kind, s.truth);
+    while (seen.has(JSON.stringify(s.label))) s = statement(rng, tier, kind, s.truth, worded);
     seen.add(JSON.stringify(s.label));
     return s.truth
       ? { id: `o${i}`, label: s.label, correct: true }
@@ -101,12 +130,19 @@ export const chooseAllCorrect: ReasoningGenerator = (rng, tier) => {
         };
   });
   const steps = [{ kind: 'multi' as const, prompt: ref('pickAllTrue'), options }];
-  return reasoningItem('choose-all-correct', tier, ref('chooseAll'), steps);
+  return reasoningItem(
+    'choose-all-correct',
+    tier,
+    ref(worded ? 'chooseAllWords' : 'chooseAll'),
+    steps,
+  );
 };
 
 export const tfExplain: ReasoningGenerator = (rng, tier) => {
+  // R312/R313: tf-explain already meets the M0 threshold, so it is NOT in M1's
+  // scope — no worded form here (choose-all-correct keeps its worded form).
   const truth = rng() < 0.5;
-  const s = statement(rng, tier, pick(rng, KINDS[tier]), truth);
+  const s = statement(rng, tier, pick(rng, KINDS[tier]), truth, false);
   const step = {
     kind: 'verdict' as const,
     prompt: ref('isItTrue'),

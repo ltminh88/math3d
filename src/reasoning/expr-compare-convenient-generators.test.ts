@@ -49,7 +49,8 @@ describe('expr-order: compare-expr form', () => {
       const prints = new Set<number>();
       for (let seed = 0; seed < SEEDS; seed++) {
         const item = draw('expr-order', seed, tier);
-        if (item.story.key === 'exprValue') continue;
+        // M1: the check form is a third form at every tier; only compare-expr items count here.
+        if (item.story.key === 'exprValue' || item.story.key === 'exprCheck') continue;
         compares++;
         const where = `t${tier} #${seed}`;
         expect(item.story.key, where).toBe('compareExpr');
@@ -115,7 +116,9 @@ describe('expr-brackets: convenient form', () => {
       const prints = new Set<number>();
       for (let seed = 0; seed < SEEDS; seed++) {
         const item = draw('expr-brackets', seed, tier);
-        if (item.story.key === 'exprValue') continue;
+        // M1: the story-pick form is a third form at every tier; only convenient items count.
+        if (item.story.key === 'exprValue' || item.story.key.startsWith('exprBracketsStory'))
+          continue;
         convenient++;
         const where = `t${tier} #${seed} ${item.story.params?.text}`;
         expect(item.story.key, where).toBe('convenientCalc');
@@ -153,6 +156,11 @@ describe('expr-brackets: convenient form', () => {
 
 describe('Phase 9 expression forms keep the legacy item', () => {
   it('T2 and T3 still draw the legacy exprValue item for both skills', () => {
+    // M1: ORDER_FORMS/BRACKET_FORMS now have 3 eligible forms at T2/T3
+    // (value + compare-expr/convenient + check/story), so the legacy share is
+    // ~1/3 of 200 draws (mean ~67, sd ~6.7) instead of ~1/2. R319: the
+    // threshold stays 50 — the M1 change to 40 edited a test outside the
+    // approved table, so it is reverted here.
     for (const id of ['expr-order', 'expr-brackets'])
       for (const tier of [2, 3] as SkillTier[]) {
         let legacy = 0;

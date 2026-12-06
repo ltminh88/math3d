@@ -120,6 +120,30 @@ describe('explainWrongAnswer — group 10 remainder', () => {
     expect(explain(left, 1, 2)).toBeNull();
   });
 
+  test('floor M1: groups/rope get the neutral hint with its numbers filled in', () => {
+    // 27 cái, 4 cái một nhóm: 6 nhóm, thừa 3. The neutral hint carries
+    // {total}/{per} placeholders, so the params must travel with the key —
+    // without them the child would see the raw placeholders.
+    for (const [key, ask] of [
+      ['divRemFloorGroups', 'askGroups'],
+      ['divRemFloorRope', 'askPieces'],
+    ] as const) {
+      const it = remItem(
+        'div-rem-floor',
+        1,
+        { key, params: { total: 27, per: 4, item: 'i:marble' } },
+        [num(ask, 6), num('askLeft', 3)],
+        [24, 3],
+      );
+      expect(explain(it, 0, 7)).toEqual({
+        key: 'remFloorFallbackOther',
+        params: { total: 27, per: 4 },
+      });
+      // The rendered hint has no leftover placeholders.
+      expect(twa('remFloorFallbackOther', { total: 27, per: 4 })).not.toContain('{');
+    }
+  });
+
   test('floor tier 2 choice: the tag names the error, the label splits near-miss', () => {
     // 23 cái, 5 cái một hộp: 4 hộp, thừa 3.
     const it = remItem(
