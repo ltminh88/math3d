@@ -67,6 +67,9 @@ const P11_DIALOG: Readonly<Record<string, string>> = {
   'geo-shape-classify': '1483091c',
   'geo-solid-identify': 'abbeb56f',
   'meas-area-count': 'af37b0d8',
+  // Question-variety M4 (T29): dialog-only measuring-child situation.
+  'meas-ruler-read': '862f1c8e',
+  'meas-mm-convert': 'a2b21d12',
 };
 
 const dialogPin = (id: string) => P11_DIALOG[id] ?? BEFORE_P11[id];

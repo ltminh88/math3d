@@ -12,6 +12,13 @@ export const UNIT: Record<string, Unit | null> = {
   mmToCm: 'cm',
   compareCmMm: null,
   diffCmMm: 'mm',
+  // Question-variety M4 (T28): the measuring-child keys keep the legacy unit.
+  rulerOwnCm: 'cm',
+  rulerOwnMm: 'mm',
+  rulerOwnShift: 'mm',
+  rulerOwnChoose: 'mm',
+  compareCmMmKids: null,
+  diffCmMmKids: 'mm',
   balanceRead: 'g',
   heavier: 'g',
   balanceShare: 'g',
