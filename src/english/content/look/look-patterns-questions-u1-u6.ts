@@ -1,6 +1,7 @@
 // The Look question patterns, Starter + units 1–6 (split from
-// look-patterns-questions.ts in E4 PR a): the question form of each unit's
-// pattern, plus a Starter bank answering "How are you?". Every sentence is
+// look-patterns-questions.ts): the question form of each unit's
+// pattern, plus a Starter bank answering "How are you?" and
+// "How old are you?". Every sentence is
 // 3–4 words with all-distinct words and ends with the fill blank. Every
 // sentence carries the displayed line the item shows: for the question banks
 // the short answer to the question the sentence asks ("Yes, it is."), for
@@ -8,7 +9,8 @@
 // line never contains the blank word. American spelling.
 //
 // The answers agree with bank 1 wherever both speak: U3 keeps the same
-// he/she mapping (he → teacher/farmer/driver, she → doctor/cook/singer).
+// he/she split (bank 1: he → teacher/farmer/driver/nurse, she →
+// doctor/cook/singer/pilot; bank 2: he → worker, she → firefighter/classmate).
 // (U8/U11/U12 notes live with their units in
 // look-patterns-questions-u7-u12.ts.)
 import type { LookPatternSentence } from './look-patterns';
@@ -21,6 +23,9 @@ export const LOOK_STARTER_PATTERN_SENTENCES: readonly LookPatternSentence[] = [
   { words: ['I', 'am', 'great'], question: 'How are you?' },
   { words: ['I', 'am', 'sad'], question: 'How are you?' },
   { words: ['I', 'am', 'tired'], question: 'How are you?' },
+  { words: ['I', 'am', 'seven'], question: 'How old are you?' },
+  { words: ['I', 'am', 'eight'], question: 'How old are you?' },
+  { words: ['I', 'am', 'nine'], question: 'How old are you?' },
 ];
 
 /** Unit number (1–6) → its question-form sentences. */
@@ -51,7 +56,8 @@ export const LOOK_PATTERN_QUESTION_SENTENCES_U1_U6: Readonly<
     { words: ['Is', 'this', 'your', 'yo-yo'], question: 'Yes, it is.' },
     { words: ['Is', 'this', 'your', 'plane'], question: 'Yes, it is.' },
   ],
-  // U3: Is he/she a ___? — Yes, he/she is. (Same he/she map as bank 1.)
+  // U3: Is he/she a ___? — Yes, he/she is. (Jobs are split across he/she
+  // in both banks — see the map at the top of this file.)
   3: [
     { words: ['Is', 'he', 'a', 'teacher'], question: 'Yes, he is.' },
     { words: ['Is', 'she', 'a', 'doctor'], question: 'Yes, she is.' },
@@ -59,7 +65,7 @@ export const LOOK_PATTERN_QUESTION_SENTENCES_U1_U6: Readonly<
     { words: ['Is', 'she', 'a', 'cook'], question: 'Yes, she is.' },
     { words: ['Is', 'he', 'a', 'driver'], question: 'Yes, he is.' },
     { words: ['Is', 'she', 'a', 'singer'], question: 'Yes, she is.' },
-    { words: ['Is', 'he', 'a', 'firefighter'], question: 'Yes, he is.' },
+    { words: ['Is', 'she', 'a', 'firefighter'], question: 'Yes, she is.' },
     { words: ['Is', 'she', 'a', 'classmate'], question: 'Yes, she is.' },
     { words: ['Is', 'he', 'a', 'worker'], question: 'Yes, he is.' },
   ],

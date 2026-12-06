@@ -1,5 +1,5 @@
 // The Look question patterns, units 7–12 (split from
-// look-patterns-questions.ts in E4 PR a). Same shape as the Starter + U1–U6
+// look-patterns-questions.ts). Same shape as the Starter + U1–U6
 // half: every sentence is 3–4 words with all-distinct words and ends with
 // the fill blank; the displayed line is the short answer to the question the
 // sentence asks. American spelling. Merged with the other half in

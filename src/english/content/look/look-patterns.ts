@@ -48,8 +48,8 @@ export const LOOK_PATTERN_SENTENCES: Readonly<Record<number, readonly LookPatter
     { words: ["She's", 'a', 'cook'], question: 'Who is she?' },
     { words: ["He's", 'a', 'driver'], question: 'Who is he?' },
     { words: ["She's", 'a', 'singer'], question: 'Who is she?' },
-    { words: ["He's", 'a', 'pilot'], question: 'Who is he?' },
-    { words: ["She's", 'a', 'nurse'], question: 'Who is she?' },
+    { words: ["She's", 'a', 'pilot'], question: 'Who is she?' },
+    { words: ["He's", 'a', 'nurse'], question: 'Who is he?' },
     { words: ["She's", 'an', 'artist'], question: 'Who is she?' },
   ],
   // U4: I have a ___. — Who is in your family?
@@ -74,7 +74,7 @@ export const LOOK_PATTERN_SENTENCES: Readonly<Record<number, readonly LookPatter
     { words: ['This', 'is', 'my', 'ear'], question: 'What body part is this?' },
     { words: ['This', 'is', 'my', 'eye'], question: 'What body part is this?' },
     { words: ['This', 'is', 'my', 'head'], question: 'What body part is this?' },
-    { words: ['This', 'is', 'my', 'hair'], question: 'What body part is this?' },
+    { words: ['These', 'are', 'my', 'arms'], question: 'What body part is this?' },
   ],
   // U6: It's in / on / under the ___. — Where is it?
   6: [

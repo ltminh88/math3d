@@ -200,14 +200,14 @@ describe('patterns', () => {
     }
   });
 
-  it('question bank: ≥ 9 sentences per unit for units 1–6 (≥ 6 for Starter and units 7–12), of 3–4 distinct words, prompt ends with . or ?', () => {
+  it('question bank: ≥ 9 sentences per unit for units 1–6 and Starter (≥ 6 for units 7–12), of 3–4 distinct words, prompt ends with . or ?', () => {
     // The question bank's displayed line is the short answer ("Yes, it is.";
     // U6 answers where the thing is: "It's in the house.").
-    // PR a (E4) raises units 1–6 to 9; the Starter bank stays at 6 until the
-    // reviewer answers QUESTION M285 (it has only 6 natural "How are you?"
-    // answers in the taught vocabulary).
+    // The Starter bank reaches 9 with three age questions ("How old are
+    // you?" → "I am seven/eight/nine.") alongside the six "How are you?"
+    // answers; units 7–12 reach 9 in PR b.
     const banks: [string, readonly LookPatternSentence[], number][] = [
-      ['starter', LOOK_STARTER_PATTERN_SENTENCES, 6],
+      ['starter', LOOK_STARTER_PATTERN_SENTENCES, 9],
       ...Object.entries(LOOK_PATTERN_QUESTION_SENTENCES).map(
         ([n, sentences]): [string, readonly LookPatternSentence[], number] => [
           `u${n}`,
