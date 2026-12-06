@@ -819,25 +819,9 @@
       "text": "I have two books",
       "hash": "5a7e032c2aa3"
     },
-    "i-can-swim": {
-      "text": "I can swim",
-      "hash": "5cbf64eaf119"
-    },
-    "i-can-run": {
-      "text": "I can run",
-      "hash": "cf79076ff609"
-    },
     "i-can-jump": {
       "text": "I can jump",
       "hash": "baa14fdc6560"
-    },
-    "i-can-sing": {
-      "text": "I can sing",
-      "hash": "ae483938c3f0"
-    },
-    "i-can-write": {
-      "text": "I can write",
-      "hash": "b13b6545f96d"
     },
     "i-can-draw": {
       "text": "I can draw",
@@ -1390,6 +1374,142 @@
     "i-am-hungry": {
       "text": "I am hungry",
       "hash": "093b01a3cae1"
+    },
+    "this-is-my-brother": {
+      "text": "This is my brother",
+      "hash": "ebe2a7e53f87"
+    },
+    "this-is-a-duck": {
+      "text": "This is a duck",
+      "hash": "18eeb31630e6"
+    },
+    "this-is-my-bike": {
+      "text": "This is my bike",
+      "hash": "171f55ccd37e"
+    },
+    "i-like-bananas": {
+      "text": "I like bananas",
+      "hash": "40c9abc634d9"
+    },
+    "i-like-cake": {
+      "text": "I like cake",
+      "hash": "2a0b2335509d"
+    },
+    "i-like-books": {
+      "text": "I like books",
+      "hash": "bbafc9259b40"
+    },
+    "i-have-a-hat": {
+      "text": "I have a hat",
+      "hash": "e3cb374e8670"
+    },
+    "i-have-an-egg": {
+      "text": "I have an egg",
+      "hash": "42e54d910906"
+    },
+    "i-have-a-guitar": {
+      "text": "I have a guitar",
+      "hash": "fa28941e84aa"
+    },
+    "i-can-dance": {
+      "text": "I can dance",
+      "hash": "e384b602366c"
+    },
+    "i-can-draw-a-cat": {
+      "text": "I can draw a cat",
+      "hash": "ad299cbe8c6e"
+    },
+    "i-see-the-moon": {
+      "text": "I see the moon",
+      "hash": "1f958be29147"
+    },
+    "i-see-a-mouse": {
+      "text": "I see a mouse",
+      "hash": "85a8de57b80c"
+    },
+    "i-see-an-owl": {
+      "text": "I see an owl",
+      "hash": "b1da65b4fab8"
+    },
+    "it-is-a-rabbit": {
+      "text": "It is a rabbit",
+      "hash": "7c381e44463a"
+    },
+    "it-is-a-robot": {
+      "text": "It is a robot",
+      "hash": "0aa9039dd989"
+    },
+    "it-is-a-tiger": {
+      "text": "It is a tiger",
+      "hash": "5a8e42943645"
+    },
+    "my-favourite-drink-is-water": {
+      "text": "My favourite drink is water",
+      "hash": "a18476295ba1"
+    },
+    "my-favourite-animal-is-a-whale": {
+      "text": "My favourite animal is a whale",
+      "hash": "caacdfbb02e4"
+    },
+    "my-favourite-toy-is-a-kite": {
+      "text": "My favourite toy is a kite",
+      "hash": "e3d212749fb5"
+    },
+    "what-is-this-it-is-a-rabbit": {
+      "text": "What is this? It is a rabbit",
+      "hash": "36a5e79bb340"
+    },
+    "what-is-that-it-is-a-robot": {
+      "text": "What is that? It is a robot",
+      "hash": "8884976cec9b"
+    },
+    "what-is-this-it-is-a-tiger": {
+      "text": "What is this? It is a tiger",
+      "hash": "c5e7296a8b8d"
+    },
+    "how-many-ducks": {
+      "text": "How many ducks",
+      "hash": "01296cfc9301"
+    },
+    "how-many-balls": {
+      "text": "How many balls",
+      "hash": "025442be74fd"
+    },
+    "it-is-three-o-clock": {
+      "text": "It is three o'clock",
+      "hash": "c2ded9d38672"
+    },
+    "it-is-eight-o-clock": {
+      "text": "It is eight o'clock",
+      "hash": "bc8febcf225f"
+    },
+    "i-am-six": {
+      "text": "I am six",
+      "hash": "cbb0ce117b56"
+    },
+    "i-am-quiet": {
+      "text": "I am quiet",
+      "hash": "d5f65a977013"
+    },
+    "i-can-eat-an-apple": {
+      "text": "I can eat an apple",
+      "hash": "6955ada380c7"
+    },
+    "i-can-go-to-school": {
+      "text": "I can go to school",
+      "hash": "f66ea3b410e4"
+    },
+    "i-can-jump-like-a-frog": {
+      "text": "I can jump like a frog",
+      "hash": "16518e73461a"
+    },
+    "i-can-eat-grapes": {
+      "text": "I can eat grapes",
+      "hash": "812bc6765f96"
+    },
+    "i-can-draw-my-hand": {
+      "text": "I can draw my hand",
+      "hash": "874fcf2cdafc"
     }
   }
 }
