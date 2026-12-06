@@ -5,7 +5,13 @@ import { pick, randInt, shuffle } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
 import type { Candidate } from '../reasoning/reasoning-distractors';
-import { numberStep, pickName, pickNoun, ref } from '../reasoning/reasoning-distractors';
+import {
+  CANTEEN_NOUNS,
+  numberStep,
+  pickName,
+  pickNoun,
+  ref,
+} from '../reasoning/reasoning-distractors';
 import { moneyChoiceStep, moneyItem } from './money-distractors';
 import { DENOMINATIONS, smallestNoteAbove, TOTAL_MAX } from './money-ranges';
 import type { MoneyGenerator } from './money-scene-types';
@@ -26,7 +32,8 @@ const CHANGE_FORMS: readonly FormOption<'shop' | 'canteen'>[] = [
 export const moneyChangeBack: MoneyGenerator = (rng, tier) => {
   const form = pickForm(rng, tier, CHANGE_FORMS);
   const name = pickName(rng);
-  const item = pickNoun(rng);
+  // A canteen sells stationery and food, not balls or chickens (review B2).
+  const item = form === 'canteen' ? pick(rng, CANTEEN_NOUNS) : pickNoun(rng);
   const count = tier === 1 ? 1 : randInt(rng, 2, tier === 2 ? 3 : 5);
   const price = pick(rng, PRICES[tier]);
   const total = count * price;

@@ -11,7 +11,7 @@ export const moneyExtraStrings = {
     wpGiftStory:
       '{name} mua {count1} {item1} giá {price1} đồng và {count2} {item2} giá {price2} đồng để tặng bạn.',
     wpClassStory:
-      '{name} có {have} đồng. {name} mua {count} {item} cho cả lớp. Mỗi {item} giá {price} đồng.',
+      '{name} có {have} đồng. {name} mua {count} {item} tặng các bạn trong tổ. Mỗi {item} giá {price} đồng.',
   },
   en: {
     changeStoryCanteen:
@@ -22,6 +22,6 @@ export const moneyExtraStrings = {
     wpGiftStory:
       '{name} buys {count1} {item1} at {price1} dong each and {count2} {item2} at {price2} dong each as a gift for a friend.',
     wpClassStory:
-      '{name} has {have} dong. {name} buys {count} {item} for the whole class. Each {item} costs {price} dong.',
+      '{name} has {have} dong. {name} buys {count} {item} as gifts for friends in the study group. Each {item} costs {price} dong.',
   },
 };

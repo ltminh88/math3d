@@ -8,7 +8,7 @@
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
-import { pickName, pickNoun } from '../reasoning/reasoning-distractors';
+import { FOOD_NOUNS, pickName, pickNoun } from '../reasoning/reasoning-distractors';
 import type { ReasoningGenerator } from '../reasoning/reasoning-types';
 import { arithmeticItem, numberStep, ref } from './arithmetic-distractors';
 import { RANGE_99, RANGE_999 } from './arithmetic-ranges';
@@ -120,7 +120,8 @@ const DIV_SHARE_FORMS: readonly FormOption<'share' | 'plates'>[] = [
 function divShare(rng: Rng, tier: SkillTier) {
   const form = pickForm(rng, tier, DIV_SHARE_FORMS);
   const name = pickName(rng);
-  const item = pickNoun(rng);
+  // Plates hold food, not books (review B1) — the plates form draws food nouns only.
+  const item = form === 'plates' ? pick(rng, FOOD_NOUNS) : pickNoun(rng);
   const story =
     form === 'plates'
       ? (a: number, b: number) => ref('wpDivPlates', { name, item, a, b })

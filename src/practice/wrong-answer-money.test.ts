@@ -221,6 +221,27 @@ describe('explainWrongAnswer — group 7 money', () => {
     expect(explain(it, 0, 'o0')).toBeNull();
   });
 
+  test('money-wp tier 1 save story: the short-add hint talks about days, not items', () => {
+    const it = moneyItem(
+      'money-wp',
+      1,
+      { key: 'wpSaveStory', params: { name: 'An', count: 3, item: 'i:notebook', price: '2 000' } },
+      [
+        choice('askSaveTotal', [
+          qty('o0', 6000, true),
+          qty('o1', 4000, false, 'add-instead-of-times'),
+          qty('o2', 8000, false, 'near-miss'),
+        ]),
+      ],
+    );
+    expect(explain(it, 0, 'o1')).toEqual({
+      key: 'moneyWpSaveShort',
+      params: { count: 3, price: '2 000' },
+    });
+    expect(explain(it, 0, 'o2')).toEqual({ key: 'moneyFallback' });
+    expect(explain(it, 0, 'o0')).toBeNull();
+  });
+
   test('money-wp tier 2: only one item so far / near miss', () => {
     const it = moneyItem(
       'money-wp',

@@ -72,12 +72,16 @@ export const tableMaxMin: DataGenerator = (rng, tier) => {
     const others = headers
       .filter((_, i) => i !== col)
       .map((h) => ({ value: headerRef(h), misconception: 'wrong-category' as const }));
-    return labelChoiceStep(
-      rng,
-      ref(which === 'most' ? 'askMost' : 'askLeast'),
-      headerRef(headers[col] as string),
-      others,
-    );
+    // The books form asks about groups, not kinds (review B4).
+    const askKey =
+      which === 'most'
+        ? form === 'books'
+          ? 'askMostBooks'
+          : 'askMost'
+        : form === 'books'
+          ? 'askLeastBooks'
+          : 'askLeast';
+    return labelChoiceStep(rng, ref(askKey), headerRef(headers[col] as string), others);
   });
   return dataSceneItem(
     'table-max-min',
@@ -85,7 +89,7 @@ export const tableMaxMin: DataGenerator = (rng, tier) => {
     ref(TABLE_STORY[group]),
     steps,
     tableScene(headers, [values]),
-    steps.map((s) => (s.prompt.key === 'askMost' ? max : min)),
+    asked.map((which) => (which === 'most' ? max : min)),
   );
 };
 
@@ -107,7 +111,7 @@ export const tableFillMissing: DataGenerator = (rng, tier) => {
   const boys = headers.map(() => value(lo, hi));
   const girls = headers.map(() => value(lo, hi));
   const all = headers.map((_, i) => (boys[i] as number) + (girls[i] as number));
-  // T1 hides a Cả-lớp cell (add); T2/T3 hide a Nam/Nữ cell (subtract).
+  // T1 hides a total-row cell (add); T2/T3 hide a first/second-row cell (subtract).
   const row = tier === 1 ? 2 : randInt(rng, 0, 1);
   const col = randInt(rng, 0, 2);
   const missing =

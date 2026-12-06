@@ -80,12 +80,17 @@ const ORACLE: Record<(typeof TABLE_SKILLS)[number], (item: DataItem, tier: Skill
       expect(i.steps.length).toBe(1);
     }
     for (const step of i.steps) {
-      const asked = step.prompt.key === 'askMost' ? max : min;
+      const isMost = step.prompt.key === 'askMost' || step.prompt.key === 'askMostBooks';
+      const asked = isMost ? max : min;
       const col = row.indexOf(asked);
       expect(stepLabel(step)).toBe(headerKey(table.headers[col] as string));
     }
     // One numeric answer per step, in step order.
-    expect(i.work).toEqual(i.steps.map((s) => (s.prompt.key === 'askMost' ? max : min)));
+    expect(i.work).toEqual(
+      i.steps.map((s) =>
+        s.prompt.key === 'askMost' || s.prompt.key === 'askMostBooks' ? max : min,
+      ),
+    );
   },
   'table-sums': (i, tier) => {
     const table = tableOf(i);

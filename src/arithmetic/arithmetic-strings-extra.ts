@@ -12,7 +12,7 @@ export const arithmeticExtraStrings = {
   },
   en: {
     wpMulRows: '{name} lines up {item} in {n} rows, with {per} {item} in each row.',
-    wpDivPlates: '{name} has {a} {item}. {name} shares them equally onto {b} plates.',
+    wpDivPlates: '{name} has {a} {item}. {name} shares them equally among {b} plates.',
     askEachPlate: 'How many {item} are on each plate?',
     wpDivGroups:
       '{name} has {a} {item}. {name} splits them into groups, with {b} {item} in each group.',

@@ -13,6 +13,8 @@ export const dataExtraStrings = {
     pencilEventOne: 'Lấy ra 1 cây bút màu {colour}.',
     pencilEventTwo: 'Lấy ra 2 cây bút màu {colour}.',
     pencilEventMixed: 'Lấy ra 1 cây bút màu {colour1} và 1 cây bút màu {colour2}.',
+    askMostBooks: 'Tổ nào đọc nhiều sách nhất?',
+    askLeastBooks: 'Tổ nào đọc ít sách nhất?',
   },
   en: {
     tallyStoryVehicles:
@@ -22,9 +24,11 @@ export const dataExtraStrings = {
     row_class_b: 'Class 3B',
     row_grade: 'Whole grade',
     pencilStory:
-      'There are some coloured pencils in the pouch. Say whether the sentence below is certain, possible or impossible.',
+      'There are some coloured pencils in the bag. Say whether the sentence below is certain, possible or impossible.',
     pencilEventOne: 'Take out 1 {colour} pencil.',
     pencilEventTwo: 'Take out 2 {colour} pencils.',
     pencilEventMixed: 'Take out 1 {colour1} pencil and 1 {colour2} pencil.',
+    askMostBooks: 'Which group read the most books?',
+    askLeastBooks: 'Which group read the fewest books?',
   },
 };

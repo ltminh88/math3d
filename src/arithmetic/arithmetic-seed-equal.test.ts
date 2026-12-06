@@ -39,7 +39,7 @@ const PINS: Readonly<Record<string, string>> = {
   'div-2d-1d': '317b7d06',
   'div-2d-1d-remainder': '419946e7',
   'div-tens-mental': 'f1322ec2',
-  'div-2d-1d-wp': '0c9d7b34',
+  'div-2d-1d-wp': 'aca9fb92',
   'mul-3d-1d': '11f4a98f',
   'mul-hundreds-mental': '6a66437f',
   'mul-3d-1d-wp': '763bc317',

@@ -114,7 +114,7 @@ describe('explainWrongAnswer — group 8 data', () => {
       [5],
       scene,
     );
-    const header = renderDataPrompt({ key: 'i:swim' });
+    const header = renderDataPrompt({ key: 'item_swim' });
     expect(explain(it, 0, 'o1')).toEqual({ key: 'dataReadWrongCell', params: { header } });
     expect(explain(it, 0, 'o2')).toEqual({ key: 'dataReadWrongTotal', params: { header } });
     expect(explain(it, 0, 'o0')).toBeNull();
@@ -149,11 +149,11 @@ describe('explainWrongAnswer — group 8 data', () => {
     );
     expect(explain(it, 0, 'o1')).toEqual({
       key: 'dataReadWrongCell',
-      params: { header: renderDataPrompt({ key: 'i:chess' }) },
+      params: { header: renderDataPrompt({ key: 'item_chess' }) },
     });
     expect(explain(it, 0, 'o2')).toEqual({
       key: 'dataReadWrongTotal',
-      params: { header: renderDataPrompt({ key: 'i:chess' }) },
+      params: { header: renderDataPrompt({ key: 'item_chess' }) },
     });
   });
 
@@ -183,7 +183,7 @@ describe('explainWrongAnswer — group 8 data', () => {
       [8],
       scene,
     );
-    const row = renderDataPrompt({ key: 'l:week_last' });
+    const row = renderDataPrompt({ key: 'week_last' });
     expect(explain(it, 0, 'o1')).toEqual({ key: 'dataSumsWrongRow', params: { row } });
     expect(explain(it, 0, 'o2')).toEqual({ key: 'dataSumsWrongColumnRow', params: { row } });
     expect(explain(it, 0, 'o0')).toBeNull();
@@ -215,7 +215,7 @@ describe('explainWrongAnswer — group 8 data', () => {
       [9],
       scene,
     );
-    const header = renderDataPrompt({ key: 'i:swim' });
+    const header = renderDataPrompt({ key: 'item_swim' });
     expect(explain(it, 0, 'o1')).toEqual({ key: 'dataSumsWrongColumn', params: { header } });
     expect(explain(it, 0, 'o2')).toEqual({ key: 'dataSumsWrongRowCol', params: { header } });
   });
@@ -259,7 +259,7 @@ describe('explainWrongAnswer — group 8 data', () => {
         [4, 6],
         [9, null],
       ],
-      ['l:boys', 'l:girls', 'l:all'],
+      ['l:row_boys', 'l:row_girls', 'l:row_all'],
       { row: 2, col: 1 },
     );
     const it = dataItem(
@@ -280,8 +280,9 @@ describe('explainWrongAnswer — group 8 data', () => {
       [9],
       scene,
     );
-    expect(explain(it, 0, 'o1')).toEqual({ key: 'dataFillWrongCellAll' });
-    expect(explain(it, 0, 'o2')).toEqual({ key: 'dataFillWrongTotal' });
+    const total = renderDataPrompt({ key: 'row_all' });
+    expect(explain(it, 0, 'o1')).toEqual({ key: 'dataFillWrongCellAll', params: { total } });
+    expect(explain(it, 0, 'o2')).toEqual({ key: 'dataFillWrongTotal', params: { total } });
     expect(explain(it, 0, 'o0')).toBeNull();
   });
 
@@ -293,7 +294,7 @@ describe('explainWrongAnswer — group 8 data', () => {
         [4, 6],
         [9, 9],
       ],
-      ['l:boys', 'l:girls', 'l:all'],
+      ['l:row_boys', 'l:row_girls', 'l:row_all'],
       { row: 0, col: 1 },
     );
     const it = dataItem(
@@ -314,14 +315,91 @@ describe('explainWrongAnswer — group 8 data', () => {
       [3],
       scene,
     );
+    const total = renderDataPrompt({ key: 'row_all' });
     expect(explain(it, 0, 'o1')).toEqual({
       key: 'dataFillWrongCellRow',
       params: {
-        row: renderDataPrompt({ key: 'l:boys' }),
-        other: renderDataPrompt({ key: 'l:girls' }),
+        row: renderDataPrompt({ key: 'row_boys' }),
+        other: renderDataPrompt({ key: 'row_girls' }),
+        total,
       },
     });
-    expect(explain(it, 0, 'o2')).toEqual({ key: 'dataFillWrongTotal' });
+    expect(explain(it, 0, 'o2')).toEqual({ key: 'dataFillWrongTotal', params: { total } });
+  });
+
+  test('table-fill-missing classes form: the total row is "Cả khối", not "Cả lớp"', () => {
+    const scene = tableScene(
+      ['i:swim', 'i:chess'],
+      [
+        [5, 3],
+        [4, 6],
+        [9, null],
+      ],
+      ['l:row_class_a', 'l:row_class_b', 'l:row_grade'],
+      { row: 2, col: 1 },
+    );
+    const it = dataItem(
+      'table-fill-missing',
+      1,
+      { key: 'tableStoryClasses' },
+      [
+        {
+          kind: 'choice',
+          prompt: { key: 'askFill' },
+          options: [
+            qty('o0', 9, true),
+            qty('o1', 6, false, 'wrong-cell'),
+            qty('o2', 3, false, 'wrong-total'),
+          ],
+        },
+      ],
+      [9],
+      scene,
+    );
+    const total = renderDataPrompt({ key: 'row_grade' });
+    expect(total).toBe('Cả khối');
+    expect(explain(it, 0, 'o1')).toEqual({ key: 'dataFillWrongCellAll', params: { total } });
+    expect(explain(it, 0, 'o2')).toEqual({ key: 'dataFillWrongTotal', params: { total } });
+    expect(explain(it, 0, 'o0')).toBeNull();
+    // Same form, hidden cell in the first row: the row/other labels are classes too.
+    const scene2 = tableScene(
+      ['i:swim', 'i:chess'],
+      [
+        [5, null],
+        [4, 6],
+        [9, 9],
+      ],
+      ['l:row_class_a', 'l:row_class_b', 'l:row_grade'],
+      { row: 0, col: 1 },
+    );
+    const it2 = dataItem(
+      'table-fill-missing',
+      1,
+      { key: 'tableStoryClasses' },
+      [
+        {
+          kind: 'choice',
+          prompt: { key: 'askFill' },
+          options: [
+            qty('o0', 3, true),
+            qty('o1', 6, false, 'wrong-cell'),
+            qty('o2', 9, false, 'wrong-total'),
+          ],
+        },
+      ],
+      [3],
+      scene2,
+    );
+    expect(explain(it2, 0, 'o1')).toEqual({
+      key: 'dataFillWrongCellRow',
+      params: {
+        row: renderDataPrompt({ key: 'row_class_a' }),
+        other: renderDataPrompt({ key: 'row_class_b' }),
+        total,
+      },
+    });
+    expect(explain(it2, 0, 'o2')).toEqual({ key: 'dataFillWrongTotal', params: { total } });
+    expect(explain(it2, 0, 'o0')).toBeNull();
   });
 
   test('table-max-min: near miss vs reversed, most and least', () => {
@@ -391,6 +469,25 @@ describe('explainWrongAnswer — group 8 data', () => {
     );
     expect(explain(it, 0, 'o1')).toEqual({ key: 'dataTallyCountedAll' });
     expect(explain(it, 0, 'o2')).toEqual({ key: 'dataTallyCountedMiss' });
+    expect(explain(it, 0, 'o0')).toBeNull();
+  });
+
+  test('tally-count vehicles story: the fallback names bikes and motorbikes', () => {
+    const it = dataItem(
+      'tally-count',
+      1,
+      { key: 'tallyStoryVehicles' },
+      [
+        {
+          kind: 'choice',
+          prompt: { key: 'askTally' },
+          options: [qty('o0', 4, true), qty('o1', 5, false, 'near-miss')],
+        },
+      ],
+      [4],
+      tallyScene([true, true, true, true, false, false]),
+    );
+    expect(explain(it, 0, 'o1')).toEqual({ key: 'dataTallyFallbackVehicles' });
     expect(explain(it, 0, 'o0')).toBeNull();
   });
 

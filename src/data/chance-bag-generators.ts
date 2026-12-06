@@ -126,7 +126,7 @@ export const chanceBag: DataGenerator = (rng, tier) => {
     return dataSceneItem('chance-bag', tier, ref(storyKey), [step], bagScene(items, 2), [count]);
   }
   // T3: draw 2, one of each of two colours — certain only when the bag holds exactly
-  // those two marbles; possible when both colours are in the bag; impossible when one
+  // those two items; possible when both colours are in the bag; impossible when one
   // colour is missing.
   const [colour1, colour2] = shuffle(rng, [...COLOURS]).slice(0, 2) as [Colour, Colour];
   const branch = randInt(rng, 1, 4);

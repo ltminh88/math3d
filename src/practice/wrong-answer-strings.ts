@@ -171,6 +171,8 @@ export const twa = defineStrings('wrongAnswer', {
     moneyPickFallback: 'Bạn cộng lại các tờ đã chọn xem đủ {target} đồng chưa nhé.',
     moneyWpAddShort:
       'Bạn cộng thiếu một lần rồi. {count} {item} thì mình cộng {price} đủ {count} lần nhé.',
+    moneyWpSaveShort:
+      'Bạn cộng thiếu một lần rồi. Bỏ ống {count} ngày, mỗi ngày {price} đồng thì mình cộng {price} đủ {count} lần nhé.',
     moneyWpOneItem: 'Bạn mới tính một món thôi. Mình cộng thêm món còn lại nữa nhé.',
     moneyWpLeftTotal: 'Bạn điền tổng tiền rồi. Còn lại thì lấy {have} trừ đi tổng đó nhé.',
     moneyWpLeftHave: 'Bạn điền số tiền có rồi. Còn lại thì lấy {have} trừ đi tổng tiền nhé.',
@@ -186,10 +188,10 @@ export const twa = defineStrings('wrongAnswer', {
     dataSumsOneRow: 'Bạn mới cộng một hàng thôi. Mình cộng hết các số trong bảng nhé.',
     dataSumsMissedOne: 'Bạn sót một ô rồi. Mình đếm lại xem đã cộng đủ mọi ô chưa nhé.',
     dataSumsFallback: 'Bạn đọc lại đề rồi cộng lại từng số một nhé.',
-    dataFillWrongCellAll: 'Ô trống ở hàng Cả lớp mà. Mình cộng hai hàng trên lại nhé.',
-    dataFillWrongTotal: 'Bạn lấy số ở hàng Cả lớp rồi. Mình lấy số đó trừ đi hàng đã biết nhé.',
+    dataFillWrongCellAll: 'Ô trống ở hàng {total} mà. Mình cộng hai hàng trên lại nhé.',
+    dataFillWrongTotal: 'Bạn lấy số ở hàng {total} rồi. Mình lấy số đó trừ đi hàng đã biết nhé.',
     dataFillWrongCellRow:
-      'Bạn lấy số ở hàng {other} rồi. Ô trống ở hàng {row} cơ, mình lấy số Cả lớp trừ đi nhé.',
+      'Bạn lấy số ở hàng {other} rồi. Ô trống ở hàng {row} cơ, mình lấy số {total} trừ đi nhé.',
     dataFillFallback: 'Bạn nhìn lại bảng nhé, ô trống ở hàng nào, cột nào?',
     dataMaxNear: 'Cột bạn chọn cũng nhiều, nhưng chưa phải nhiều nhất. Mình so lại các cột nhé.',
     dataMinNear: 'Cột bạn chọn cũng ít, nhưng chưa phải ít nhất. Mình so lại các cột nhé.',
@@ -199,6 +201,7 @@ export const twa = defineStrings('wrongAnswer', {
     dataTallyCountedAll: 'Bạn đếm cả dấu X rồi. Đề chỉ hỏi dấu O thôi, bạn đếm lại nhé.',
     dataTallyCountedMiss: 'Bạn đếm dấu X rồi. Đề hỏi dấu O cơ, bạn đếm lại nhé.',
     dataTallyFallback: 'Bạn đếm lại từng dấu một nhé, O là trúng, X là trượt.',
+    dataTallyFallbackVehicles: 'Bạn đếm lại từng dấu một nhé, O là xe đạp, X là xe máy.',
     dataChanceBagCertain:
       'Bạn thấy màu đó có trong túi, nhưng trong túi còn màu khác nữa. Mình xem lại trong túi có những màu nào nhé.',
     dataChanceBagIsThere: 'Màu đó có trong túi đó. Mình xem lại trong túi có những màu nào nhé.',
@@ -487,6 +490,8 @@ export const twa = defineStrings('wrongAnswer', {
     moneyPickTooMany: 'You reached {target} dong, but try using fewer notes.',
     moneyPickFallback: 'Add your chosen notes again and check whether they make {target} dong.',
     moneyWpAddShort: 'You added one time too few. For {count} {item}, add {price} {count} times.',
+    moneyWpSaveShort:
+      'You added one time too few. Saving for {count} days at {price} dong a day means adding {price} {count} times.',
     moneyWpOneItem: 'You worked out only one item. Add the other item too.',
     moneyWpLeftTotal: 'You wrote the total. For what is left, take it away from {have}.',
     moneyWpLeftHave:
@@ -503,10 +508,11 @@ export const twa = defineStrings('wrongAnswer', {
     dataSumsOneRow: 'You only added one row. Add all the numbers in the table.',
     dataSumsMissedOne: 'You missed one cell. Check that you added every cell.',
     dataSumsFallback: 'Read the question again, then add the numbers one by one.',
-    dataFillWrongCellAll: 'The empty cell is in the All row. Add the two rows above it.',
-    dataFillWrongTotal: 'You took the All-row number. Take that number and subtract the known row.',
+    dataFillWrongCellAll: 'The empty cell is in the {total} row. Add the two rows above it.',
+    dataFillWrongTotal:
+      'You took the {total}-row number. Take that number and subtract the known row.',
     dataFillWrongCellRow:
-      'You took the {other} row’s number. The empty cell is in the {row} row — take it away from the All row.',
+      'You took the {other} row’s number. The empty cell is in the {row} row — take it away from the {total} row.',
     dataFillFallback: 'Look at the table again: which row and column is the empty cell in?',
     dataMaxNear: 'Your column is big, but not the biggest. Compare the columns again.',
     dataMinNear: 'Your column is small, but not the smallest. Compare the columns again.',
@@ -518,6 +524,8 @@ export const twa = defineStrings('wrongAnswer', {
     dataTallyCountedAll: 'You counted the X marks too. Only count the O marks.',
     dataTallyCountedMiss: 'You counted the X marks. The question asks for the O marks.',
     dataTallyFallback: 'Count the marks again one by one: O is a hit, X is a miss.',
+    dataTallyFallbackVehicles:
+      'Count the marks again one by one: O is a bicycle, X is a motorbike.',
     dataChanceBagCertain:
       'That colour is in the bag, but there are other colours too. Look again at which colours are in the bag.',
     dataChanceBagIsThere: 'That colour is in the bag. Look again at which colours are in the bag.',

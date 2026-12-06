@@ -132,6 +132,35 @@ const NAMES = [
 ] as const;
 
 export const pickNoun = (rng: Rng): string => pick(rng, GENERIC_NOUNS);
+
+/** Food nouns only — things that can sit on a plate (review: plates hold food,
+ *  not books). Used by the div-2d-1d-wp plates form. */
+export const FOOD_NOUNS = [
+  'i:apple',
+  'i:orange',
+  'i:banana',
+  'i:mango',
+  'i:cake',
+  'i:candy',
+  'i:fish',
+] as const;
+
+/** Things a school canteen sells — stationery plus fruit and snacks (review:
+ *  no balls, flowers, fish, chickens or marbles at the canteen). Used by the
+ *  money-change-back canteen form. */
+export const CANTEEN_NOUNS = [
+  'i:book',
+  'i:notebook',
+  'i:pencil',
+  'i:eraser',
+  'i:crayon',
+  'i:apple',
+  'i:orange',
+  'i:banana',
+  'i:mango',
+  'i:cake',
+  'i:candy',
+] as const;
 export const pickNames = (rng: Rng): readonly [string, string] => pick(rng, NAMES);
 /** One name (a context that names a single child, not a pair). */
 export const pickName = (rng: Rng): string => pick(rng, NAMES.flat());
