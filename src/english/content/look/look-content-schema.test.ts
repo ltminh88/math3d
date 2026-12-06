@@ -186,9 +186,9 @@ describe('word bank', () => {
 });
 
 describe('patterns', () => {
-  it('have 6 sentences of 3–4 distinct words each, with a question', () => {
+  it('have ≥ 9 sentences of 3–4 distinct words each for units 1–6 (≥ 6 for units 7–12), with a question', () => {
     for (const [n, sentences] of Object.entries(LOOK_PATTERN_SENTENCES)) {
-      expect(sentences.length, `u${n}`).toBe(6);
+      expect(sentences.length, `u${n}`).toBeGreaterThanOrEqual(Number(n) <= 6 ? 9 : 6);
       for (const sentence of sentences) {
         expect(sentence.words.length).toBeGreaterThanOrEqual(3);
         expect(sentence.words.length).toBeLessThanOrEqual(4);
@@ -200,15 +200,24 @@ describe('patterns', () => {
     }
   });
 
-  it('question bank: 6 sentences per unit of 3–4 distinct words, prompt ends with . or ?', () => {
+  it('question bank: ≥ 9 sentences per unit for units 1–6 (≥ 6 for Starter and units 7–12), of 3–4 distinct words, prompt ends with . or ?', () => {
     // The question bank's displayed line is the short answer ("Yes, it is.";
     // U6 answers where the thing is: "It's in the house.").
-    const banks: readonly (readonly LookPatternSentence[])[] = [
-      LOOK_STARTER_PATTERN_SENTENCES,
-      ...Object.values(LOOK_PATTERN_QUESTION_SENTENCES),
+    // PR a (E4) raises units 1–6 to 9; the Starter bank stays at 6 until the
+    // reviewer answers QUESTION M285 (it has only 6 natural "How are you?"
+    // answers in the taught vocabulary).
+    const banks: [string, readonly LookPatternSentence[], number][] = [
+      ['starter', LOOK_STARTER_PATTERN_SENTENCES, 6],
+      ...Object.entries(LOOK_PATTERN_QUESTION_SENTENCES).map(
+        ([n, sentences]): [string, readonly LookPatternSentence[], number] => [
+          `u${n}`,
+          sentences,
+          Number(n) <= 6 ? 9 : 6,
+        ],
+      ),
     ];
-    for (const sentences of banks) {
-      expect(sentences.length).toBe(6);
+    for (const [label, sentences, minimum] of banks) {
+      expect(sentences.length, label).toBeGreaterThanOrEqual(minimum);
       for (const sentence of sentences) {
         expect(sentence.words.length).toBeGreaterThanOrEqual(3);
         expect(sentence.words.length).toBeLessThanOrEqual(4);
