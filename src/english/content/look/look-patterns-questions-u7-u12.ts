@@ -37,7 +37,7 @@ export const LOOK_PATTERN_QUESTION_SENTENCES_U7_U12: Readonly<
     { words: ['Can', 'a', 'goat', 'climb'], question: 'Yes, it can.' },
     { words: ['Can', 'a', 'bird', 'sing'], question: 'Yes, it can.' },
     { words: ['Can', 'a', 'donkey', 'walk'], question: 'Yes, it can.' },
-    { words: ['Can', 'a', 'cow', 'eat'], question: 'Yes, it can.' },
+    { words: ['Can', 'a', 'rabbit', 'jump'], question: 'Yes, it can.' },
   ],
   // U9: Are these your ___? — Yes, they are.
   9: [

@@ -110,7 +110,7 @@ export const LOOK_PATTERN_SENTENCES: Readonly<Record<number, readonly LookPatter
     { words: ['A', 'goat', 'can', 'climb'], question: 'What can a goat do?' },
     { words: ['A', 'bird', 'can', 'sing'], question: 'What can a bird do?' },
     { words: ['A', 'donkey', 'can', 'walk'], question: 'What can a donkey do?' },
-    { words: ['A', 'cow', 'can', 'eat'], question: 'What can a cow do?' },
+    { words: ['A', 'rabbit', 'can', 'jump'], question: 'What can a rabbit do?' },
   ],
   // U9: My ___ is/are ___. — What color is it? / What color are they?
   9: [
