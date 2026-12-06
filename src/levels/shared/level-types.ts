@@ -54,6 +54,8 @@ export interface LevelLearning {
   stats(): Readonly<Record<FactKey, FactStat>>;
   /** Session number this run is recorded under. */
   readonly sessionNo: number;
+  /** Seed of this run's item plan; absent = `sessionNo`. */
+  readonly runSeed?: number;
   /** Plans the facts for this run from `pool` over the level's tables. */
   planSession(pool: readonly FactKey[], length?: number): FactKey[];
   /** Records one finished question; XP/coins follow `src/learning/scoring.ts`. */
