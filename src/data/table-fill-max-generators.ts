@@ -4,7 +4,13 @@
 import { pick, type Rng, randInt, shuffle } from '../learning/seeded-rng';
 import type { Candidate } from '../reasoning/reasoning-distractors';
 import { ref } from '../reasoning/reasoning-distractors';
-import { dataChoiceStep, dataSceneItem, headerRef, labelChoiceStep, tableScene } from './data-distractors';
+import {
+  dataChoiceStep,
+  dataSceneItem,
+  headerRef,
+  labelChoiceStep,
+  tableScene,
+} from './data-distractors';
 import type { DataGenerator } from './data-scene-types';
 import { HEADER_GROUPS, type HeaderGroup, TABLE_STORY } from './data-topics';
 

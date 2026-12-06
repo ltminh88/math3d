@@ -2,7 +2,13 @@
 import { pick, shuffle } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { ref } from '../reasoning/reasoning-distractors';
-import { LETTERS, letterOptions, moneySceneItem, multiPickStep, notesScene } from './money-distractors';
+import {
+  LETTERS,
+  letterOptions,
+  moneySceneItem,
+  multiPickStep,
+  notesScene,
+} from './money-distractors';
 import { DENOMINATIONS } from './money-ranges';
 import type { MoneyGenerator } from './money-scene-types';
 import { formatMoney } from './money-strings';

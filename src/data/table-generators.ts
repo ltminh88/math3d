@@ -4,12 +4,7 @@
 import { randInt, shuffle } from '../learning/seeded-rng';
 import type { Candidate } from '../reasoning/reasoning-distractors';
 import { ref } from '../reasoning/reasoning-distractors';
-import {
-  dataChoiceStep,
-  dataSceneItem,
-  tableScene,
-  tallyScene,
-} from './data-distractors';
+import { dataChoiceStep, dataSceneItem, tableScene, tallyScene } from './data-distractors';
 import { TALLY_MAX_MARKS, TALLY_MIN_MARKS } from './data-ranges';
 import type { DataGenerator } from './data-scene-types';
 import { TABLE_STORY } from './data-topics';
