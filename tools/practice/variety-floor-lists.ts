@@ -54,19 +54,9 @@ export const VARIETY_TODO: Readonly<Record<VarietyPhase, readonly string[]>> = {
   // M1 done (PR #183, rebase R324): all 8 forms meet the floor (≥ 2 shapes,
   // ≥ 60 distinct per tier) — removed from the list, TODO_CEILING 70 → 62.
   M1: [],
-  M2: [
-    'mul-2d-1d-wp',
-    'div-2d-1d-wp',
-    'money-change-back',
-    'money-pick-notes',
-    'money-wp',
-    'tally-count',
-    'table-fill-missing',
-    'chance-bag',
-    'unknown-add-sub-wp',
-    'unknown-mul-div-wp',
-    'table-max-min',
-  ],
+  // M2 done (PR #184, rebase R327): all 11 forms meet the floor (≥ 2 shapes,
+  // ≥ 60 distinct per tier) — removed from the list, TODO_CEILING 62 → 51.
+  M2: [],
   M3: [
     'geo-circle-parts',
     'geo-right-angle',

@@ -82,7 +82,8 @@ function parseWordProblem(story: PromptRef): UnknownForm | null {
       const [a, b] = pair('a', 'b') ?? [];
       return a === undefined || b === undefined ? null : { op: 'subFirst', a, r: b };
     }
-    case 'unknownWpSubPack': {
+    case 'unknownWpSubPack':
+    case 'unknownWpSubBags': {
       const [a, b, c] = pair('a', 'b', 'c') ?? [];
       return a === undefined || b === undefined || c === undefined ? null : { op: 'sub3', a, b, c };
     }
@@ -99,7 +100,8 @@ function parseWordProblem(story: PromptRef): UnknownForm | null {
       const [nn, q] = pair('n', 'q') ?? [];
       return nn === undefined || q === undefined ? null : { op: 'divShare', n: nn, q };
     }
-    case 'unknownWpMulSum': {
+    case 'unknownWpMulSum':
+    case 'unknownWpMulTeacher': {
       const [a, b, nn] = pair('a', 'b', 'n') ?? [];
       return a === undefined || b === undefined || nn === undefined
         ? null

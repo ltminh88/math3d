@@ -34,11 +34,14 @@ export interface BagItem {
   readonly count: number;
 }
 
-/** A bag of marbles: how many of each colour, and how many are drawn at once. */
+/** A bag of marbles, or a pouch of coloured pencils (R328 B5): the picture
+ *  must match the story — pencils for the pencil story, marbles otherwise.
+ *  Optional so older fixtures without the field still read as marbles. */
 export interface BagScene {
   readonly kind: 'bag';
   readonly items: readonly BagItem[];
   readonly pick: number;
+  readonly contents?: 'marble' | 'pencil';
   readonly minUnitPx: number;
 }
 

@@ -1,17 +1,14 @@
 // Money generators (note skills, phase 14): recognize a note, total notes, exchange one
 // note for smaller ones, pick notes for an amount. Scenes are plain-data 'notes' cards;
 // the phase-17 renderer draws them.
-import { pick, shuffle } from '../learning/seeded-rng';
+import { pick } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { type Candidate, ref } from '../reasoning/reasoning-distractors';
 import {
   countChoiceStep,
   denominationChoiceStep,
-  LETTERS,
-  letterOptions,
   moneyChoiceStep,
   moneySceneItem,
-  multiPickStep,
   notesScene,
 } from './money-distractors';
 import { DENOMINATIONS, TOTAL_MAX } from './money-ranges';
@@ -128,74 +125,5 @@ export const moneyExchange: MoneyGenerator = (rng, tier) => {
     [step],
     notesScene([{ value: big }]),
     [count],
-  );
-};
-
-/** Notes shown per tier (answer notes + distractors), and the answer size range. */
-const PICK_SHOWN: Record<SkillTier, number> = { 1: 3, 2: 4, 3: 5 };
-
-/** True when exactly one subset of `notes` sums to `target` and it has `size` notes. */
-function uniqueMinimal(notes: readonly number[], target: number, size: number): boolean {
-  let min = Number.POSITIVE_INFINITY;
-  let count = 0;
-  for (let mask = 1; mask < 1 << notes.length; mask++) {
-    let s = 0;
-    let n = 0;
-    for (let i = 0; i < notes.length; i++) {
-      if (mask & (1 << i)) {
-        s += notes[i] as number;
-        n++;
-      }
-    }
-    if (s !== target) continue;
-    if (n < min) {
-      min = n;
-      count = 1;
-    } else if (n === min) {
-      count++;
-    }
-  }
-  return min === size && count === 1;
-}
-
-export const moneyPickNotes: MoneyGenerator = (rng, tier) => {
-  const shown = PICK_SHOWN[tier];
-  const answerSize = tier === 1 ? 2 : (pick(rng, tier === 2 ? [2, 3] : [2, 3, 4]) as number);
-  // Answer notes: distinct denominations, so a value identifies its card unambiguously.
-  const answerPool = shuffle(rng, [50000, 20000, 10000, 5000, 2000, 1000]);
-  const answer = answerPool.slice(0, answerSize);
-  const target = answer.reduce((a, b) => a + b, 0);
-  // Distractors: denominations outside the answer, re-rolled until the minimal set is
-  // unique (brute-forced here; the test oracle re-checks independently).
-  const distractorPool = DENOMINATIONS.filter((d) => !answer.includes(d) && d <= 50000);
-  let notes: number[] = [];
-  for (let attempt = 0; attempt < 50; attempt++) {
-    const distractors = shuffle(rng, distractorPool).slice(0, shown - answerSize);
-    const candidate = shuffle(rng, [...answer, ...distractors]);
-    if (uniqueMinimal(candidate, target, answerSize)) {
-      notes = candidate;
-      break;
-    }
-  }
-  if (notes.length === 0) {
-    // Fallback: fill to `shown` notes without the uniqueness check (the sweep re-checks;
-    // the 50 attempts above make this near-impossible to reach).
-    const distractors = shuffle(rng, distractorPool).slice(0, shown - answerSize);
-    notes = shuffle(rng, [...answer, ...distractors]);
-  }
-  const answerSet = new Set(answer);
-  const sceneNotes = notes.map((value, i) => ({ value, label: LETTERS[i] as string }));
-  const options = letterOptions(notes.map((v) => ({ correct: answerSet.has(v) })));
-  const step = multiPickStep(
-    ref(tier === 3 ? 'askPickFewest' : 'askPick', { target: formatMoney(target) }),
-    options,
-  );
-  return moneySceneItem(
-    'money-pick-notes',
-    tier,
-    ref('pickStory'),
-    [step],
-    notesScene(sceneNotes),
-    [target],
   );
 };

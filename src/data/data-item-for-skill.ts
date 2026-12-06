@@ -2,15 +2,11 @@
 // Every data skill needs its picture (table, tally, bag, die), so none is scene-free.
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
-import { chanceBag, chanceDice } from './chance-generators';
+import { chanceBag } from './chance-bag-generators';
+import { chanceDice } from './chance-generators';
 import type { DataGenerator, DataItem } from './data-scene-types';
-import {
-  tableFillMissing,
-  tableMaxMin,
-  tableRead,
-  tableSums,
-  tallyCount,
-} from './table-generators';
+import { tableFillMissing, tableMaxMin } from './table-fill-max-generators';
+import { tableRead, tableSums, tallyCount } from './table-generators';
 
 const GENERATORS: Readonly<Record<string, DataGenerator>> = {
   'tally-count': tallyCount,

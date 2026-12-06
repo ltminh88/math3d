@@ -3,6 +3,7 @@
 import { defineStrings } from '../i18n/i18n';
 import { formatNumber } from '../numbers/numbers-format';
 import type { PromptRef } from '../reasoning/reasoning-types';
+import { moneyExtraStrings } from './money-strings-extra';
 
 /** Money amounts reuse the shared SGK formatter (phase 07): 10000 → "10 000". */
 export function formatMoney(n: number): string {
@@ -52,6 +53,8 @@ const vi = {
     '{name} mua {count1} {item1} giá {price1} đồng và {count2} {item2} giá {price2} đồng.',
   wpLeftStory: '{name} có {have} đồng. {name} mua {count} {item}. Mỗi {item} giá {price} đồng.',
   askWpLeft: '{name} còn lại bao nhiêu đồng?',
+  // M2 second situations (money-strings-extra.ts).
+  ...moneyExtraStrings.vi,
 };
 
 const en = {
@@ -82,19 +85,20 @@ const en = {
   exchangeStory: 'Exchange 1 {big} dong note for {small} dong notes.',
   askExchange: 'How many {small} dong notes is that?',
   changeStory:
-    '{name} buys {count} {item}. Each {item} costs {price} dong. {name} pays with a {paid} dong note.',
+    '{name} buys {count} {item}. Each one costs {price} dong. {name} pays with a {paid} dong note.',
   askChangeTotal: 'How much is that altogether?',
   askChange: 'How much change is given back?',
   pickStory: 'Here are some banknotes.',
   askPick: 'Choose banknotes that add up to {target} dong.',
   askPickFewest: 'Choose banknotes that add up to {target} dong, using as few notes as possible.',
-  wpBuyStory: '{name} buys {count} {item}. Each {item} costs {price} dong.',
+  wpBuyStory: '{name} buys {count} {item}. Each one costs {price} dong.',
   askWpTotal: 'How much does {name} have to pay?',
   wpTwoStory:
     '{name} buys {count1} {item1} at {price1} dong each and {count2} {item2} at {price2} dong each.',
-  wpLeftStory:
-    '{name} has {have} dong. {name} buys {count} {item}. Each {item} costs {price} dong.',
+  wpLeftStory: '{name} has {have} dong. {name} buys {count} {item}. Each one costs {price} dong.',
   askWpLeft: 'How much does {name} have left?',
+  // M2 second situations (money-strings-extra.ts).
+  ...moneyExtraStrings.en,
 };
 
 const ms = defineStrings('money', { vi, en });

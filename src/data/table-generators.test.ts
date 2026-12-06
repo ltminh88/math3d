@@ -73,18 +73,24 @@ const ORACLE: Record<(typeof TABLE_SKILLS)[number], (item: DataItem, tier: Skill
     if (tier === 1) expect(table.headers.length).toBe(3);
     if (tier === 2) expect(table.headers.length).toBe(4);
     if (tier === 3) {
-      expect(table.headers.length).toBe(5);
+      // M2: farm has 5 columns, the books form has 3.
+      expect([3, 5]).toContain(table.headers.length);
       expect(i.steps.length).toBe(2);
     } else {
       expect(i.steps.length).toBe(1);
     }
     for (const step of i.steps) {
-      const asked = step.prompt.key === 'askMost' ? max : min;
+      const isMost = step.prompt.key === 'askMost' || step.prompt.key === 'askMostBooks';
+      const asked = isMost ? max : min;
       const col = row.indexOf(asked);
       expect(stepLabel(step)).toBe(headerKey(table.headers[col] as string));
     }
     // One numeric answer per step, in step order.
-    expect(i.work).toEqual(i.steps.map((s) => (s.prompt.key === 'askMost' ? max : min)));
+    expect(i.work).toEqual(
+      i.steps.map((s) =>
+        s.prompt.key === 'askMost' || s.prompt.key === 'askMostBooks' ? max : min,
+      ),
+    );
   },
   'table-sums': (i, tier) => {
     const table = tableOf(i);

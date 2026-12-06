@@ -133,9 +133,9 @@ export function sweepItem(skillId: string, tier: SkillTier, item: DataItem): voi
     const step = item.steps[0];
     const prompt = step?.prompt;
     const event: BagEvent =
-      prompt?.key === 'bagEventOne'
+      prompt?.key === 'bagEventOne' || prompt?.key === 'pencilEventOne'
         ? { kind: 'one', colour: String(prompt.params?.colour).slice(2) }
-        : prompt?.key === 'bagEventTwo'
+        : prompt?.key === 'bagEventTwo' || prompt?.key === 'pencilEventTwo'
           ? { kind: 'two', colour: String(prompt.params?.colour).slice(2) }
           : {
               kind: 'mixed',

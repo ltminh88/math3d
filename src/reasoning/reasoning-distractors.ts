@@ -132,6 +132,42 @@ const NAMES = [
 ] as const;
 
 export const pickNoun = (rng: Rng): string => pick(rng, GENERIC_NOUNS);
+
+/** Things that can be lined up in rows or packed into boxes and bags: the
+ *  generic nouns minus the animals (R328 B2: no chickens or fish in a row,
+ *  a box or a bag). Used by the mul/div word problems, the unknown word
+ *  problems and the expr-order bag/box stories. */
+export const NO_ANIMAL_NOUNS = GENERIC_NOUNS.filter(
+  (n) => n !== 'i:fish' && n !== 'i:chicken',
+) as readonly string[];
+
+/** School supplies a class owns (R331 NB1): books, notebooks, pencils,
+ *  erasers, crayons. R336: no 'i:pen' — it renders "cái bút", which is not in
+ *  the pre-existing test's ALL_NOUNS list ("2-digit word problems keep the
+ *  small personal contexts" requires every 2-digit story to name one). */
+export const SCHOOL_NOUNS = ['i:book', 'i:notebook', 'i:pencil', 'i:eraser', 'i:crayon'] as const;
+
+/** Food nouns only — things that can sit on a plate (review: plates hold food,
+ *  not books; R328: no fish on a plate). Used by the div-2d-1d-wp plates form. */
+export const FOOD_NOUNS = [
+  'i:apple',
+  'i:orange',
+  'i:banana',
+  'i:mango',
+  'i:cake',
+  'i:candy',
+] as const;
+
+/** Things a school canteen sells — fruit and snacks only (R328 B3: a canteen
+ *  sells no books or stationery). Used by the money-change-back canteen form. */
+export const CANTEEN_NOUNS = [
+  'i:apple',
+  'i:orange',
+  'i:banana',
+  'i:mango',
+  'i:cake',
+  'i:candy',
+] as const;
 export const pickNames = (rng: Rng): readonly [string, string] => pick(rng, NAMES);
 /** One name (a context that names a single child, not a pair). */
 export const pickName = (rng: Rng): string => pick(rng, NAMES.flat());
