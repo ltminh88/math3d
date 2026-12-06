@@ -49,16 +49,16 @@ describe('collectLookClipTexts', () => {
     expect(skeletons.map((s) => s.text)).toContain('f_sh');
   });
 
-  it('covers all 90 pattern sentences as question + sentence, plus the Phase 4 question sentences, reading lines and prompts', () => {
+  it('covers all 126 pattern sentences as question + sentence, plus the Phase 4 question sentences, reading lines and prompts', () => {
     const sentences = collectLookClipTexts().filter((t) => t.kind === 'sentence');
-    // 90 pattern + 99 question-form (96 + 3 Starter age questions) + 67
-    // reading lines + 48 reading prompts, minus 9 prompts that repeat
-    // verbatim across texts ("What is big?" ×5, "What do I like?" ×6 — one
-    // clip each). Then the sentences items build at play time: 180 bare
-    // listen sentences, and 465 distinct workbook sentences (398 + 67 match
-    // and built sentences in E6) of which 28 are already listed (reading
-    // lines, picture-fill prompts that are pattern Q+A).
-    expect(sentences).toHaveLength(90 + 99 + 67 + 48 - 9 + 180 + 465 - 28);
+    // 126 pattern + 135 question-form (96 + 3 Starter age questions + 36
+    // new U7–U12) + 67 reading lines + 48 reading prompts, minus 9 prompts
+    // that repeat verbatim across texts ("What is big?" ×5, "What do I
+    // like?" ×6 — one clip each). Then the sentences items build at play
+    // time: 180 bare listen sentences, and 465 distinct workbook sentences
+    // (398 + 67 match and built sentences in E6) of which 28 are already
+    // listed (reading lines, picture-fill prompts that are pattern Q+A).
+    expect(sentences).toHaveLength(126 + 135 + 67 + 48 - 9 + 180 + 465 - 28);
     for (const text of [
       'Can you run?',
       'There are two rulers.',
