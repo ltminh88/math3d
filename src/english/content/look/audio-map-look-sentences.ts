@@ -55,10 +55,13 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'Do you like milk?': '/english-audio/look/do-you-like-milk-355d67f7.mp3',
   'Does he have arms?': '/english-audio/look/does-he-have-arms-bd757dd3.mp3',
   'Does he have ears?': '/english-audio/look/does-he-have-ears-d0aea6dc.mp3',
+  'Does he have fingers?': '/english-audio/look/does-he-have-fingers-7a51b3db.mp3',
+  'Does he have hair?': '/english-audio/look/does-he-have-hair-7d1634da.mp3',
   'Does he have hands?': '/english-audio/look/does-he-have-hands-0ac171e0.mp3',
   'Does she have eyes?': '/english-audio/look/does-she-have-eyes-3b00abf0.mp3',
   'Does she have feet?': '/english-audio/look/does-she-have-feet-cdae3ff0.mp3',
   'Does she have legs?': '/english-audio/look/does-she-have-legs-a56f3bd8.mp3',
+  'Does she have thumbs?': '/english-audio/look/does-she-have-thumbs-46c92cdd.mp3',
   'First I play in the garden, then I take a bath.':
     '/english-audio/look/first-i-play-in-the-garden-then-i-take-a-bath-730ccd3f.mp3',
   'First I put my book in my bag, then I walk to the bus stop.':
@@ -82,6 +85,7 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'He is a teacher.': '/english-audio/look/he-is-a-teacher-f5649587.mp3',
   "He's a driver.": '/english-audio/look/he-s-a-driver-9f3c8064.mp3',
   "He's a farmer.": '/english-audio/look/he-s-a-farmer-f567988b.mp3',
+  "He's a nurse.": '/english-audio/look/he-s-a-nurse-d2e29242.mp3',
   "He's a teacher.": '/english-audio/look/he-s-a-teacher-e0dd4fa8.mp3',
   'Her coat is purple.': '/english-audio/look/her-coat-is-purple-8e5d0b96.mp3',
   'How are you? I am fine': '/english-audio/look/how-are-you-i-am-fine-9c47e09e.mp3',
@@ -93,6 +97,9 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'How many eggs do I have?': '/english-audio/look/how-many-eggs-do-i-have-df3f7b1d.mp3',
   'How many fingers do I have?': '/english-audio/look/how-many-fingers-do-i-have-6d79e02b.mp3',
   'How many hands do I have?': '/english-audio/look/how-many-hands-do-i-have-7608cbf0.mp3',
+  'How old are you? I am eight': '/english-audio/look/how-old-are-you-i-am-eight-edf01e22.mp3',
+  'How old are you? I am nine': '/english-audio/look/how-old-are-you-i-am-nine-7dce149a.mp3',
+  'How old are you? I am seven': '/english-audio/look/how-old-are-you-i-am-seven-0a47564b.mp3',
   'I carry my bag.': '/english-audio/look/i-carry-my-bag-d7bf3817.mp3',
   'I close the window.': '/english-audio/look/i-close-the-window-b2a4b874.mp3',
   'I cut paper with scissors.': '/english-audio/look/i-cut-paper-with-scissors-89153b86.mp3',
@@ -115,16 +122,19 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'I have a big robot.': '/english-audio/look/i-have-a-big-robot-3b8dbcbe.mp3',
   'I have a brother.': '/english-audio/look/i-have-a-brother-771c8da5.mp3',
   'I have a bucket.': '/english-audio/look/i-have-a-bucket-e72bac98.mp3',
+  'I have a cousin.': '/english-audio/look/i-have-a-cousin-b38db7cc.mp3',
   'I have a dad.': '/english-audio/look/i-have-a-dad-390a2bb5.mp3',
   'I have a dog.': '/english-audio/i-have-a-dog-57d8f447.mp3',
   'I have a grandma.': '/english-audio/look/i-have-a-grandma-3ce457d7.mp3',
   'I have a grandpa.': '/english-audio/look/i-have-a-grandpa-021e9065.mp3',
+  'I have a mom.': '/english-audio/look/i-have-a-mom-5fd1d569.mp3',
   'I have a new book.': '/english-audio/look/i-have-a-new-book-d691a729.mp3',
   'I have a pen.': '/english-audio/i-have-a-pen-94d2fad7.mp3',
   'I have a red balloon.': '/english-audio/look/i-have-a-red-balloon-ec9e912f.mp3',
   'I have a red crayon.': '/english-audio/look/i-have-a-red-crayon-9f042edd.mp3',
   'I have a robot.': '/english-audio/look/i-have-a-robot-96834d05.mp3',
   'I have a sister.': '/english-audio/look/i-have-a-sister-a37159bf.mp3',
+  'I have an aunt.': '/english-audio/look/i-have-an-aunt-6028bca4.mp3',
   'I have new boots.': '/english-audio/look/i-have-new-boots-fbcaafa6.mp3',
   'I have rice and two eggs.': '/english-audio/look/i-have-rice-and-two-eggs-50e28789.mp3',
   'I have ten fingers.': '/english-audio/look/i-have-ten-fingers-a6c7c6ed.mp3',
@@ -197,14 +207,20 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'Is he a driver?': '/english-audio/look/is-he-a-driver-934d155e.mp3',
   'Is he a farmer?': '/english-audio/look/is-he-a-farmer-de10e8a9.mp3',
   'Is he a teacher?': '/english-audio/look/is-he-a-teacher-e91db5d4.mp3',
+  'Is he a worker?': '/english-audio/look/is-he-a-worker-b8890026.mp3',
   'Is it a bag?': '/english-audio/look/is-it-a-bag-3caf6506.mp3',
+  'Is it a board?': '/english-audio/look/is-it-a-board-0ff5372d.mp3',
   'Is it a book?': '/english-audio/look/is-it-a-book-d4e2ef30.mp3',
+  'Is it a desk?': '/english-audio/look/is-it-a-desk-97ad8e65.mp3',
   'Is it a pen?': '/english-audio/look/is-it-a-pen-21fc97f1.mp3',
   'Is it a pencil?': '/english-audio/look/is-it-a-pencil-1469fce3.mp3',
+  'Is it a poster?': '/english-audio/look/is-it-a-poster-b6a6f9c0.mp3',
   'Is it a ruler?': '/english-audio/look/is-it-a-ruler-f7fab432.mp3',
   'Is it an eraser?': '/english-audio/look/is-it-an-eraser-7a00f65f.mp3',
+  'Is she a classmate?': '/english-audio/look/is-she-a-classmate-5177ef44.mp3',
   'Is she a cook?': '/english-audio/look/is-she-a-cook-e94ec68a.mp3',
   'Is she a doctor?': '/english-audio/look/is-she-a-doctor-46252e77.mp3',
+  'Is she a firefighter?': '/english-audio/look/is-she-a-firefighter-6cf7bae1.mp3',
   'Is she a singer?': '/english-audio/look/is-she-a-singer-e4ae250e.mp3',
   'Is there a bank?': '/english-audio/look/is-there-a-bank-36ed3772.mp3',
   'Is there a hospital?': '/english-audio/look/is-there-a-hospital-7bf80cbc.mp3',
@@ -212,18 +228,24 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'Is there a park?': '/english-audio/look/is-there-a-park-758adcd6.mp3',
   'Is there a school?': '/english-audio/look/is-there-a-school-2ffbdcfc.mp3',
   'Is there a store?': '/english-audio/look/is-there-a-store-b80f5645.mp3',
+  'Is this her aunt?': '/english-audio/look/is-this-her-aunt-9ac21ec4.mp3',
+  'Is this her cousin?': '/english-audio/look/is-this-her-cousin-81de203e.mp3',
   'Is this her grandma?': '/english-audio/look/is-this-her-grandma-c0476186.mp3',
   'Is this her mom?': '/english-audio/look/is-this-her-mom-201cc893.mp3',
   'Is this her sister?': '/english-audio/look/is-this-her-sister-63bcbce6.mp3',
   'Is this his brother?': '/english-audio/look/is-this-his-brother-fd790a7d.mp3',
   'Is this his dad?': '/english-audio/look/is-this-his-dad-2aca6ea6.mp3',
   'Is this his grandpa?': '/english-audio/look/is-this-his-grandpa-41da7b90.mp3',
+  'Is this his uncle?': '/english-audio/look/is-this-his-uncle-28934d44.mp3',
   'Is this your ball?': '/english-audio/look/is-this-your-ball-6349e4c8.mp3',
   'Is this your car?': '/english-audio/look/is-this-your-car-deb4978c.mp3',
   'Is this your doll?': '/english-audio/look/is-this-your-doll-34053fc0.mp3',
+  'Is this your guitar?': '/english-audio/look/is-this-your-guitar-40fb5d82.mp3',
   'Is this your kite?': '/english-audio/look/is-this-your-kite-24285659.mp3',
+  'Is this your plane?': '/english-audio/look/is-this-your-plane-1dc2dbb8.mp3',
   'Is this your robot?': '/english-audio/look/is-this-your-robot-09071c7d.mp3',
   'Is this your train?': '/english-audio/look/is-this-your-train-18ae5b7f.mp3',
+  'Is this your yo-yo?': '/english-audio/look/is-this-your-yo-yo-aee8b2d6.mp3',
   'It is big.': '/english-audio/look/it-is-big-96a56474.mp3',
   'It is blue.': '/english-audio/look/it-is-blue-e142b65a.mp3',
   'It is brown.': '/english-audio/look/it-is-brown-b5b4b5c0.mp3',
@@ -246,6 +268,7 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   "It's a coat.": '/english-audio/look/it-s-a-coat-464977f5.mp3',
   "It's a cow.": '/english-audio/look/it-s-a-cow-9997f8e5.mp3',
   "It's a crab.": '/english-audio/look/it-s-a-crab-549113f8.mp3',
+  "It's a crayon.": '/english-audio/look/it-s-a-crayon-57c01ef4.mp3',
   "It's a dog.": '/english-audio/look/it-s-a-dog-540105f3.mp3',
   "It's a doll.": '/english-audio/look/it-s-a-doll-14b4a39a.mp3',
   "It's a door.": '/english-audio/look/it-s-a-door-a9681e5a.mp3',
@@ -258,6 +281,8 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   "It's a horse.": '/english-audio/look/it-s-a-horse-104e6b9f.mp3',
   "It's a kite.": '/english-audio/look/it-s-a-kite-bad905f9.mp3',
   "It's a lemon.": '/english-audio/look/it-s-a-lemon-63be1bfb.mp3',
+  "It's a lunchbox.": '/english-audio/look/it-s-a-lunchbox-bd390a50.mp3',
+  "It's a notebook.": '/english-audio/look/it-s-a-notebook-c24454ae.mp3',
   "It's a pen.": '/english-audio/look/it-s-a-pen-0c40e753.mp3',
   "It's a pencil.": '/english-audio/look/it-s-a-pencil-8707fcc0.mp3',
   "It's a pig.": '/english-audio/look/it-s-a-pig-72982ef8.mp3',
@@ -279,9 +304,15 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   "It's blue.": '/english-audio/look/it-s-blue-f0ab168d.mp3',
   "It's green.": '/english-audio/look/it-s-green-672b7e20.mp3',
   "It's in the bathroom.": '/english-audio/look/it-s-in-the-bathroom-22dbe1df.mp3',
+  "It's in the bathroom. Where's the mirror":
+    '/english-audio/look/it-s-in-the-bathroom-where-s-the-mirror-318b2e66.mp3',
   "It's in the bedroom.": '/english-audio/look/it-s-in-the-bedroom-9bf00514.mp3',
+  "It's in the bedroom. Where's the bed":
+    '/english-audio/look/it-s-in-the-bedroom-where-s-the-bed-5f677cfd.mp3',
   "It's in the bedroom. Where's the lamp":
     '/english-audio/look/it-s-in-the-bedroom-where-s-the-lamp-a7ce5da3.mp3',
+  "It's in the garden.": '/english-audio/look/it-s-in-the-garden-39c56b10.mp3',
+  "It's in the house.": '/english-audio/look/it-s-in-the-house-061570ad.mp3',
   "It's in the house. Where's the bathroom":
     '/english-audio/look/it-s-in-the-house-where-s-the-bathroom-f49eb501.mp3',
   "It's in the house. Where's the kitchen":
@@ -291,6 +322,9 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/it-s-in-the-kitchen-where-s-the-chair-a6280118.mp3',
   "It's in the kitchen. Where's the table":
     '/english-audio/look/it-s-in-the-kitchen-where-s-the-table-a606cc9f.mp3',
+  "It's in the living room. Where's the TV":
+    '/english-audio/look/it-s-in-the-living-room-where-s-the-tv-0f8f5e41.mp3',
+  "It's on the bed.": '/english-audio/look/it-s-on-the-bed-748a7bfc.mp3',
   "It's on the chair.": '/english-audio/look/it-s-on-the-chair-8122b80c.mp3',
   "It's on the table.": '/english-audio/look/it-s-on-the-table-a15cc1f6.mp3',
   "It's purple.": '/english-audio/look/it-s-purple-d2f65728.mp3',
@@ -343,7 +377,9 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'She is my teacher.': '/english-audio/look/she-is-my-teacher-229aaef1.mp3',
   "She's a cook.": '/english-audio/look/she-s-a-cook-57b85013.mp3',
   "She's a doctor.": '/english-audio/look/she-s-a-doctor-e74281b8.mp3',
+  "She's a pilot.": '/english-audio/look/she-s-a-pilot-99a56adf.mp3',
   "She's a singer.": '/english-audio/look/she-s-a-singer-b7f51583.mp3',
+  "She's an artist.": '/english-audio/look/she-s-an-artist-d168e9af.mp3',
   'Sick people go to the hospital.':
     '/english-audio/look/sick-people-go-to-the-hospital-2690e180.mp3',
   'The apple is green.': '/english-audio/look/the-apple-is-green-7fef4363.mp3',
@@ -574,23 +610,29 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   "There's a turtle.": '/english-audio/look/there-s-a-turtle-c1d41641.mp3',
   "There's a whale.": '/english-audio/look/there-s-a-whale-dda70a1e.mp3',
   "There's a window.": '/english-audio/look/there-s-a-window-418cc617.mp3',
+  'These are my arms.': '/english-audio/look/these-are-my-arms-537c3232.mp3',
   'These are my feet.': '/english-audio/look/these-are-my-feet-0e5716d3.mp3',
   'These are my hands.': '/english-audio/look/these-are-my-hands-53899969.mp3',
   'This is a cow.': '/english-audio/look/this-is-a-cow-e279af63.mp3',
   'This is my bag.': '/english-audio/look/this-is-my-bag-4f336b57.mp3',
   'This is my ball.': '/english-audio/look/this-is-my-ball-2e1e2fe2.mp3',
+  'This is my balloon.': '/english-audio/look/this-is-my-balloon-79c96707.mp3',
   'This is my car.': '/english-audio/look/this-is-my-car-3d804d97.mp3',
   'This is my doll.': '/english-audio/look/this-is-my-doll-8b6c88d8.mp3',
   'This is my dress.': '/english-audio/look/this-is-my-dress-68f21baa.mp3',
+  'This is my drum.': '/english-audio/look/this-is-my-drum-1d39e957.mp3',
   'This is my ear.': '/english-audio/look/this-is-my-ear-8f202f7f.mp3',
   'This is my grandpa.': '/english-audio/look/this-is-my-grandpa-846d0007.mp3',
+  'This is my eye.': '/english-audio/look/this-is-my-eye-50319385.mp3',
   'This is my hand.': '/english-audio/look/this-is-my-hand-f8b022f7.mp3',
+  'This is my head.': '/english-audio/look/this-is-my-head-1e21cc60.mp3',
   'This is my kitchen.': '/english-audio/look/this-is-my-kitchen-24e70b71.mp3',
   'This is my kite.': '/english-audio/look/this-is-my-kite-ce37f413.mp3',
   'This is my long ruler.': '/english-audio/look/this-is-my-long-ruler-d8c7182e.mp3',
   'This is my mom.': '/english-audio/look/this-is-my-mom-025b1944.mp3',
   'This is my mouth.': '/english-audio/look/this-is-my-mouth-f04fe18d.mp3',
   'This is my nose.': '/english-audio/look/this-is-my-nose-901dab0f.mp3',
+  'This is my puzzle.': '/english-audio/look/this-is-my-puzzle-740478c9.mp3',
   'This is my robot.': '/english-audio/look/this-is-my-robot-7e415227.mp3',
   'This is my train.': '/english-audio/look/this-is-my-train-0d64eb48.mp3',
   'This is the beach.': '/english-audio/look/this-is-the-beach-9efaec28.mp3',
@@ -633,14 +675,20 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/what-are-we-doing-we-re-at-the-beach-93046ffd.mp3',
   "What are we doing? We're in the park":
     '/english-audio/look/what-are-we-doing-we-re-in-the-park-72c5ee13.mp3',
+  'What body part is this? These are my arms':
+    '/english-audio/look/what-body-part-is-this-these-are-my-arms-2a7cbe46.mp3',
   'What body part is this? These are my feet':
     '/english-audio/look/what-body-part-is-this-these-are-my-feet-f243b7e2.mp3',
   'What body part is this? These are my hands':
     '/english-audio/look/what-body-part-is-this-these-are-my-hands-634c8c6a.mp3',
   'What body part is this? This is my ear':
     '/english-audio/look/what-body-part-is-this-this-is-my-ear-8b624a42.mp3',
+  'What body part is this? This is my eye':
+    '/english-audio/look/what-body-part-is-this-this-is-my-eye-53bb7616.mp3',
   'What body part is this? This is my hand':
     '/english-audio/look/what-body-part-is-this-this-is-my-hand-c088ff45.mp3',
+  'What body part is this? This is my head':
+    '/english-audio/look/what-body-part-is-this-this-is-my-head-04372304.mp3',
   'What body part is this? This is my mouth':
     '/english-audio/look/what-body-part-is-this-this-is-my-mouth-4349f9c5.mp3',
   'What body part is this? This is my nose':
@@ -721,18 +769,27 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'What is white?': '/english-audio/look/what-is-white-263478c6.mp3',
   "What's this? It's a bag": '/english-audio/look/what-s-this-it-s-a-bag-5e14687d.mp3',
   "What's this? It's a book": '/english-audio/look/what-s-this-it-s-a-book-243a5064.mp3',
+  "What's this? It's a crayon": '/english-audio/look/what-s-this-it-s-a-crayon-b11ff097.mp3',
+  "What's this? It's a lunchbox": '/english-audio/look/what-s-this-it-s-a-lunchbox-f6486a7b.mp3',
+  "What's this? It's a notebook": '/english-audio/look/what-s-this-it-s-a-notebook-7a09271d.mp3',
   "What's this? It's a pen": '/english-audio/look/what-s-this-it-s-a-pen-abaceaa0.mp3',
   "What's this? It's a pencil": '/english-audio/look/what-s-this-it-s-a-pencil-c92a42d8.mp3',
   "What's this? It's a ruler": '/english-audio/look/what-s-this-it-s-a-ruler-013b0cf8.mp3',
   "What's this? It's an eraser": '/english-audio/look/what-s-this-it-s-an-eraser-3fdf0b1e.mp3',
   'What toy is this? This is my ball':
     '/english-audio/look/what-toy-is-this-this-is-my-ball-38da0db8.mp3',
+  'What toy is this? This is my balloon':
+    '/english-audio/look/what-toy-is-this-this-is-my-balloon-d0a5d71e.mp3',
   'What toy is this? This is my car':
     '/english-audio/look/what-toy-is-this-this-is-my-car-a66d85ac.mp3',
   'What toy is this? This is my doll':
     '/english-audio/look/what-toy-is-this-this-is-my-doll-d76a2601.mp3',
+  'What toy is this? This is my drum':
+    '/english-audio/look/what-toy-is-this-this-is-my-drum-dcc4557c.mp3',
   'What toy is this? This is my kite':
     '/english-audio/look/what-toy-is-this-this-is-my-kite-889f5cd3.mp3',
+  'What toy is this? This is my puzzle':
+    '/english-audio/look/what-toy-is-this-this-is-my-puzzle-bd62354d.mp3',
   'What toy is this? This is my robot':
     '/english-audio/look/what-toy-is-this-this-is-my-robot-2161f3d3.mp3',
   'What toy is this? This is my train':
@@ -741,8 +798,13 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/where-is-it-it-s-in-the-bathroom-20b444d9.mp3',
   "Where is it? It's in the bedroom":
     '/english-audio/look/where-is-it-it-s-in-the-bedroom-c0efde75.mp3',
+  "Where is it? It's in the garden":
+    '/english-audio/look/where-is-it-it-s-in-the-garden-3dcde977.mp3',
+  "Where is it? It's in the house":
+    '/english-audio/look/where-is-it-it-s-in-the-house-4255c6d4.mp3',
   "Where is it? It's in the kitchen":
     '/english-audio/look/where-is-it-it-s-in-the-kitchen-a52f65c1.mp3',
+  "Where is it? It's on the bed": '/english-audio/look/where-is-it-it-s-on-the-bed-dd2d4a61.mp3',
   "Where is it? It's on the chair":
     '/english-audio/look/where-is-it-it-s-on-the-chair-5a3ffee9.mp3',
   "Where is it? It's on the table":
@@ -753,11 +815,14 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'Where is the lamp?': '/english-audio/look/where-is-the-lamp-953b395a.mp3',
   'Where is the table?': '/english-audio/look/where-is-the-table-510dec54.mp3',
   "Where's the bathroom?": '/english-audio/look/where-s-the-bathroom-48f32fea.mp3',
+  "Where's the bed?": '/english-audio/look/where-s-the-bed-12dc45a2.mp3',
   "Where's the bedroom?": '/english-audio/look/where-s-the-bedroom-21e37b25.mp3',
   "Where's the chair?": '/english-audio/look/where-s-the-chair-35f5b74a.mp3',
   "Where's the kitchen?": '/english-audio/look/where-s-the-kitchen-4606ab01.mp3',
   "Where's the lamp?": '/english-audio/look/where-s-the-lamp-daf2d95c.mp3',
+  "Where's the mirror?": '/english-audio/look/where-s-the-mirror-76db7d1b.mp3',
   "Where's the table?": '/english-audio/look/where-s-the-table-e0a623f6.mp3',
+  "Where's the TV?": '/english-audio/look/where-s-the-tv-880d3241.mp3',
   'Who has a big bag?': '/english-audio/look/who-has-a-big-bag-f9a82b37.mp3',
   'Who has a big kite?': '/english-audio/look/who-has-a-big-kite-8bea7587.mp3',
   'Who has a pink scarf?': '/english-audio/look/who-has-a-pink-scarf-af359143.mp3',
@@ -767,30 +832,45 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'Who is a teacher?': '/english-audio/look/who-is-a-teacher-8013ab1a.mp3',
   "Who is he? He's a driver": '/english-audio/look/who-is-he-he-s-a-driver-3b049829.mp3',
   "Who is he? He's a farmer": '/english-audio/look/who-is-he-he-s-a-farmer-dce7f916.mp3',
+  "Who is he? He's a nurse": '/english-audio/look/who-is-he-he-s-a-nurse-3fe8c625.mp3',
   "Who is he? He's a teacher": '/english-audio/look/who-is-he-he-s-a-teacher-26e92e39.mp3',
   'Who is in your family? I have a baby':
     '/english-audio/look/who-is-in-your-family-i-have-a-baby-3298bd26.mp3',
   'Who is in your family? I have a brother':
     '/english-audio/look/who-is-in-your-family-i-have-a-brother-004d5f8d.mp3',
+  'Who is in your family? I have a cousin':
+    '/english-audio/look/who-is-in-your-family-i-have-a-cousin-fb532ec9.mp3',
   'Who is in your family? I have a dad':
     '/english-audio/look/who-is-in-your-family-i-have-a-dad-caf07047.mp3',
   'Who is in your family? I have a grandma':
     '/english-audio/look/who-is-in-your-family-i-have-a-grandma-32de5fc4.mp3',
   'Who is in your family? I have a grandpa':
     '/english-audio/look/who-is-in-your-family-i-have-a-grandpa-838ad17d.mp3',
+  'Who is in your family? I have a mom':
+    '/english-audio/look/who-is-in-your-family-i-have-a-mom-4a0486a2.mp3',
   'Who is in your family? I have a sister':
     '/english-audio/look/who-is-in-your-family-i-have-a-sister-d2648046.mp3',
+  'Who is in your family? I have an aunt':
+    '/english-audio/look/who-is-in-your-family-i-have-an-aunt-d3a6b0de.mp3',
   "Who is she? She's a cook": '/english-audio/look/who-is-she-she-s-a-cook-9857b4db.mp3',
   "Who is she? She's a doctor": '/english-audio/look/who-is-she-she-s-a-doctor-ca1e7594.mp3',
+  "Who is she? She's a pilot": '/english-audio/look/who-is-she-she-s-a-pilot-77c354d5.mp3',
   "Who is she? She's a singer": '/english-audio/look/who-is-she-she-s-a-singer-332086cc.mp3',
+  "Who is she? She's an artist": '/english-audio/look/who-is-she-she-s-an-artist-3c8fd6c4.mp3',
   'Whose toy is this? This is my ball':
     '/english-audio/look/whose-toy-is-this-this-is-my-ball-6ec67046.mp3',
+  'Whose toy is this? This is my balloon':
+    '/english-audio/look/whose-toy-is-this-this-is-my-balloon-aca14458.mp3',
   'Whose toy is this? This is my car':
     '/english-audio/look/whose-toy-is-this-this-is-my-car-d9143376.mp3',
   'Whose toy is this? This is my doll':
     '/english-audio/look/whose-toy-is-this-this-is-my-doll-983c0669.mp3',
+  'Whose toy is this? This is my drum':
+    '/english-audio/look/whose-toy-is-this-this-is-my-drum-dc946324.mp3',
   'Whose toy is this? This is my kite':
     '/english-audio/look/whose-toy-is-this-this-is-my-kite-8a619e7c.mp3',
+  'Whose toy is this? This is my puzzle':
+    '/english-audio/look/whose-toy-is-this-this-is-my-puzzle-58d28dba.mp3',
   'Whose toy is this? This is my robot':
     '/english-audio/look/whose-toy-is-this-this-is-my-robot-ec2c301f.mp3',
   'Whose toy is this? This is my train':
@@ -799,16 +879,22 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/yes-he-does-does-he-have-arms-a546f9ce.mp3',
   'Yes, he does. Does he have ears':
     '/english-audio/look/yes-he-does-does-he-have-ears-a97b400d.mp3',
+  'Yes, he does. Does he have fingers':
+    '/english-audio/look/yes-he-does-does-he-have-fingers-fafd7124.mp3',
+  'Yes, he does. Does he have hair':
+    '/english-audio/look/yes-he-does-does-he-have-hair-9598c5a9.mp3',
   'Yes, he does. Does he have hands':
     '/english-audio/look/yes-he-does-does-he-have-hands-2c759f5f.mp3',
   'Yes, he is. Is he a driver': '/english-audio/look/yes-he-is-is-he-a-driver-52c4a9a3.mp3',
   'Yes, he is. Is he a farmer': '/english-audio/look/yes-he-is-is-he-a-farmer-bd7e2ada.mp3',
   'Yes, he is. Is he a teacher': '/english-audio/look/yes-he-is-is-he-a-teacher-22158065.mp3',
+  'Yes, he is. Is he a worker': '/english-audio/look/yes-he-is-is-he-a-worker-8436d630.mp3',
   'Yes, he is. Is this his brother':
     '/english-audio/look/yes-he-is-is-this-his-brother-0cb330ca.mp3',
   'Yes, he is. Is this his dad': '/english-audio/look/yes-he-is-is-this-his-dad-a2838bbe.mp3',
   'Yes, he is. Is this his grandpa':
     '/english-audio/look/yes-he-is-is-this-his-grandpa-b1e7e1be.mp3',
+  'Yes, he is. Is this his uncle': '/english-audio/look/yes-he-is-is-this-his-uncle-adbabee0.mp3',
   'Yes, I can. Can you dance': '/english-audio/look/yes-i-can-can-you-dance-0d16c07a.mp3',
   'Yes, I can. Can you jump': '/english-audio/look/yes-i-can-can-you-jump-8cd31869.mp3',
   'Yes, I can. Can you run': '/english-audio/look/yes-i-can-can-you-run-e3072029.mp3',
@@ -823,26 +909,42 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'Yes, it can. Can a horse run': '/english-audio/look/yes-it-can-can-a-horse-run-15ce3398.mp3',
   'Yes, it can. Can a sheep jump': '/english-audio/look/yes-it-can-can-a-sheep-jump-3277d33b.mp3',
   'Yes, it is. Is it a bag': '/english-audio/look/yes-it-is-is-it-a-bag-b601420d.mp3',
+  'Yes, it is. Is it a board': '/english-audio/look/yes-it-is-is-it-a-board-0fbcf7a2.mp3',
   'Yes, it is. Is it a book': '/english-audio/look/yes-it-is-is-it-a-book-448b24b7.mp3',
+  'Yes, it is. Is it a desk': '/english-audio/look/yes-it-is-is-it-a-desk-a480cc26.mp3',
   'Yes, it is. Is it a pen': '/english-audio/look/yes-it-is-is-it-a-pen-5a82c62f.mp3',
   'Yes, it is. Is it a pencil': '/english-audio/look/yes-it-is-is-it-a-pencil-494af571.mp3',
+  'Yes, it is. Is it a poster': '/english-audio/look/yes-it-is-is-it-a-poster-09da92a8.mp3',
   'Yes, it is. Is it a ruler': '/english-audio/look/yes-it-is-is-it-a-ruler-01c5bf11.mp3',
   'Yes, it is. Is it an eraser': '/english-audio/look/yes-it-is-is-it-an-eraser-91fd8495.mp3',
   'Yes, it is. Is this your ball': '/english-audio/look/yes-it-is-is-this-your-ball-698a400a.mp3',
   'Yes, it is. Is this your car': '/english-audio/look/yes-it-is-is-this-your-car-7bd36baa.mp3',
   'Yes, it is. Is this your doll': '/english-audio/look/yes-it-is-is-this-your-doll-29b9e2cf.mp3',
+  'Yes, it is. Is this your guitar':
+    '/english-audio/look/yes-it-is-is-this-your-guitar-220056db.mp3',
   'Yes, it is. Is this your kite': '/english-audio/look/yes-it-is-is-this-your-kite-9649a436.mp3',
+  'Yes, it is. Is this your plane': '/english-audio/look/yes-it-is-is-this-your-plane-de31428b.mp3',
   'Yes, it is. Is this your robot': '/english-audio/look/yes-it-is-is-this-your-robot-49dacf93.mp3',
   'Yes, it is. Is this your train': '/english-audio/look/yes-it-is-is-this-your-train-b8be2c2c.mp3',
+  'Yes, it is. Is this your yo-yo': '/english-audio/look/yes-it-is-is-this-your-yo-yo-97eadcb3.mp3',
   'Yes, she does. Does she have eyes':
     '/english-audio/look/yes-she-does-does-she-have-eyes-2f65cb86.mp3',
   'Yes, she does. Does she have feet':
     '/english-audio/look/yes-she-does-does-she-have-feet-39bc682f.mp3',
   'Yes, she does. Does she have legs':
     '/english-audio/look/yes-she-does-does-she-have-legs-6dcafacd.mp3',
+  'Yes, she does. Does she have thumbs':
+    '/english-audio/look/yes-she-does-does-she-have-thumbs-0286ba48.mp3',
+  'Yes, she is. Is she a classmate':
+    '/english-audio/look/yes-she-is-is-she-a-classmate-2a1ff134.mp3',
   'Yes, she is. Is she a cook': '/english-audio/look/yes-she-is-is-she-a-cook-aababde4.mp3',
   'Yes, she is. Is she a doctor': '/english-audio/look/yes-she-is-is-she-a-doctor-58c9811a.mp3',
+  'Yes, she is. Is she a firefighter':
+    '/english-audio/look/yes-she-is-is-she-a-firefighter-960c9f86.mp3',
   'Yes, she is. Is she a singer': '/english-audio/look/yes-she-is-is-she-a-singer-1ff60599.mp3',
+  'Yes, she is. Is this her aunt': '/english-audio/look/yes-she-is-is-this-her-aunt-4427beca.mp3',
+  'Yes, she is. Is this her cousin':
+    '/english-audio/look/yes-she-is-is-this-her-cousin-a436f97a.mp3',
   'Yes, she is. Is this her grandma':
     '/english-audio/look/yes-she-is-is-this-her-grandma-df3720c9.mp3',
   'Yes, she is. Is this her mom': '/english-audio/look/yes-she-is-is-this-her-mom-b7a5d006.mp3',

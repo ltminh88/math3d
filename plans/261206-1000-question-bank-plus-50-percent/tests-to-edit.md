@@ -43,3 +43,4 @@ Không sửa: `repeat-report.test.ts:265` và `pool-counter.test.ts:33-41` (nhi�
 
 ## Vì sao `≤` không làm yếu phép kiểm (T20–T22)
 Các số này sinh ra để chặn độ lặp **tăng**. Kho lớn lên thì độ lặp chỉ giảm; ghim đúng từng số khiến mỗi PR toán phải sửa lại cùng một tệp. Đổi sang `≤` một lần ở M0 thì M1–M8 không đụng tệp này nữa, và M9 ghi số mới vào báo cáo.
+| T29 | `src/geometry/geometry-measurement-seed-equal.test.ts` (`P11_DIALOG`, `BEFORE_P11`) | Digest hội thoại của các dạng đo lường/hình học | Ghim lại **chỉ** digest của các dạng PR đó sửa (anh duyệt trên Telegram 2026-12-06, "cho") | M3, M4 |

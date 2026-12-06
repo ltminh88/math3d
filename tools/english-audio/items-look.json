@@ -1590,6 +1590,21 @@
     "seed": false
   },
   {
+    "text": "What's this? It's a crayon",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What's this? It's a notebook",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What's this? It's a lunchbox",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Whose toy is this? This is my ball",
     "kind": "sentence",
     "seed": false
@@ -1616,6 +1631,21 @@
   },
   {
     "text": "Whose toy is this? This is my train",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Whose toy is this? This is my balloon",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Whose toy is this? This is my puzzle",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Whose toy is this? This is my drum",
     "kind": "sentence",
     "seed": false
   },
@@ -1650,6 +1680,21 @@
     "seed": false
   },
   {
+    "text": "Who is she? She's a pilot",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who is he? He's a nurse",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who is she? She's an artist",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Who is in your family? I have a brother",
     "kind": "sentence",
     "seed": false
@@ -1676,6 +1721,21 @@
   },
   {
     "text": "Who is in your family? I have a dad",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who is in your family? I have a cousin",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who is in your family? I have an aunt",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who is in your family? I have a mom",
     "kind": "sentence",
     "seed": false
   },
@@ -1710,6 +1770,21 @@
     "seed": false
   },
   {
+    "text": "What body part is this? This is my eye",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What body part is this? This is my head",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What body part is this? These are my arms",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Where is it? It's in the kitchen",
     "kind": "sentence",
     "seed": false
@@ -1736,6 +1811,21 @@
   },
   {
     "text": "Where is it? It's under the chair",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Where is it? It's in the garden",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Where is it? It's on the bed",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Where is it? It's in the house",
     "kind": "sentence",
     "seed": false
   },
@@ -1950,6 +2040,21 @@
     "seed": false
   },
   {
+    "text": "Yes, it is. Is it a desk",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it is. Is it a board",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it is. Is it a poster",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Yes, it is. Is this your ball",
     "kind": "sentence",
     "seed": false
@@ -1976,6 +2081,21 @@
   },
   {
     "text": "Yes, it is. Is this your train",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it is. Is this your guitar",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it is. Is this your yo-yo",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it is. Is this your plane",
     "kind": "sentence",
     "seed": false
   },
@@ -2010,6 +2130,21 @@
     "seed": false
   },
   {
+    "text": "Yes, she is. Is she a firefighter",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, she is. Is she a classmate",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, he is. Is he a worker",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Yes, he is. Is this his brother",
     "kind": "sentence",
     "seed": false
@@ -2036,6 +2171,21 @@
   },
   {
     "text": "Yes, she is. Is this her grandma",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, she is. Is this her cousin",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, she is. Is this her aunt",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, he is. Is this his uncle",
     "kind": "sentence",
     "seed": false
   },
@@ -2070,6 +2220,21 @@
     "seed": false
   },
   {
+    "text": "Yes, he does. Does he have fingers",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, she does. Does she have thumbs",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, he does. Does he have hair",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "It's in the house. Where's the kitchen",
     "kind": "sentence",
     "seed": false
@@ -2096,6 +2261,21 @@
   },
   {
     "text": "It's in the bedroom. Where's the lamp",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's in the bedroom. Where's the bed",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's in the living room. Where's the TV",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's in the bathroom. Where's the mirror",
     "kind": "sentence",
     "seed": false
   },
@@ -2306,6 +2486,21 @@
   },
   {
     "text": "How are you? I am tired",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How old are you? I am seven",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How old are you? I am eight",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How old are you? I am nine",
     "kind": "sentence",
     "seed": false
   },
@@ -2870,6 +3065,21 @@
     "seed": false
   },
   {
+    "text": "It's a crayon.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a notebook.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's a lunchbox.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Is it a pen?",
     "kind": "sentence",
     "seed": false
@@ -2896,6 +3106,21 @@
   },
   {
     "text": "Is it a ruler?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is it a desk?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is it a board?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is it a poster?",
     "kind": "sentence",
     "seed": false
   },
@@ -2930,6 +3155,21 @@
     "seed": false
   },
   {
+    "text": "This is my balloon.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my puzzle.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my drum.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Is this your ball?",
     "kind": "sentence",
     "seed": false
@@ -2956,6 +3196,21 @@
   },
   {
     "text": "Is this your train?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is this your guitar?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is this your yo-yo?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is this your plane?",
     "kind": "sentence",
     "seed": false
   },
@@ -2990,6 +3245,21 @@
     "seed": false
   },
   {
+    "text": "She's a pilot.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "He's a nurse.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "She's an artist.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Is he a teacher?",
     "kind": "sentence",
     "seed": false
@@ -3016,6 +3286,21 @@
   },
   {
     "text": "Is she a singer?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is she a firefighter?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is she a classmate?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is he a worker?",
     "kind": "sentence",
     "seed": false
   },
@@ -3050,6 +3335,21 @@
     "seed": false
   },
   {
+    "text": "I have a cousin.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have an aunt.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a mom.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Is this his brother?",
     "kind": "sentence",
     "seed": false
@@ -3076,6 +3376,21 @@
   },
   {
     "text": "Is this her grandma?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is this her cousin?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is this her aunt?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is this his uncle?",
     "kind": "sentence",
     "seed": false
   },
@@ -3110,6 +3425,21 @@
     "seed": false
   },
   {
+    "text": "This is my eye.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my head.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are my arms.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Does he have hands?",
     "kind": "sentence",
     "seed": false
@@ -3136,6 +3466,21 @@
   },
   {
     "text": "Does she have legs?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Does he have fingers?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Does she have thumbs?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Does he have hair?",
     "kind": "sentence",
     "seed": false
   },
@@ -3170,6 +3515,21 @@
     "seed": false
   },
   {
+    "text": "It's in the garden.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's on the bed.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It's in the house.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Where's the kitchen?",
     "kind": "sentence",
     "seed": false
@@ -3196,6 +3556,21 @@
   },
   {
     "text": "Where's the lamp?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Where's the bed?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Where's the TV?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Where's the mirror?",
     "kind": "sentence",
     "seed": false
   },
@@ -5391,6 +5766,21 @@
   },
   {
     "text": "What toy is this? This is my train",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What toy is this? This is my balloon",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What toy is this? This is my puzzle",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What toy is this? This is my drum",
     "kind": "sentence",
     "seed": false
   }

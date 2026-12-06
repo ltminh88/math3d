@@ -4326,6 +4326,318 @@
     "who-has-a-big-kite": {
       "text": "Who has a big kite?",
       "hash": "8bea7587ad10"
+    },
+    "what-s-this-it-s-a-crayon": {
+      "text": "What's this? It's a crayon",
+      "hash": "b11ff097a657"
+    },
+    "what-s-this-it-s-a-notebook": {
+      "text": "What's this? It's a notebook",
+      "hash": "7a09271dedf3"
+    },
+    "what-s-this-it-s-a-lunchbox": {
+      "text": "What's this? It's a lunchbox",
+      "hash": "f6486a7b566b"
+    },
+    "whose-toy-is-this-this-is-my-balloon": {
+      "text": "Whose toy is this? This is my balloon",
+      "hash": "aca14458a683"
+    },
+    "whose-toy-is-this-this-is-my-puzzle": {
+      "text": "Whose toy is this? This is my puzzle",
+      "hash": "58d28dba9024"
+    },
+    "whose-toy-is-this-this-is-my-drum": {
+      "text": "Whose toy is this? This is my drum",
+      "hash": "dc946324675e"
+    },
+    "who-is-she-she-s-an-artist": {
+      "text": "Who is she? She's an artist",
+      "hash": "3c8fd6c49d10"
+    },
+    "who-is-in-your-family-i-have-a-cousin": {
+      "text": "Who is in your family? I have a cousin",
+      "hash": "fb532ec9e3d4"
+    },
+    "who-is-in-your-family-i-have-an-aunt": {
+      "text": "Who is in your family? I have an aunt",
+      "hash": "d3a6b0de0640"
+    },
+    "what-body-part-is-this-this-is-my-eye": {
+      "text": "What body part is this? This is my eye",
+      "hash": "53bb761667ab"
+    },
+    "what-body-part-is-this-this-is-my-head": {
+      "text": "What body part is this? This is my head",
+      "hash": "043723041dae"
+    },
+    "where-is-it-it-s-in-the-garden": {
+      "text": "Where is it? It's in the garden",
+      "hash": "3dcde977f5ca"
+    },
+    "where-is-it-it-s-on-the-bed": {
+      "text": "Where is it? It's on the bed",
+      "hash": "dd2d4a61e969"
+    },
+    "where-is-it-it-s-in-the-house": {
+      "text": "Where is it? It's in the house",
+      "hash": "4255c6d4d95f"
+    },
+    "yes-it-is-is-it-a-desk": {
+      "text": "Yes, it is. Is it a desk",
+      "hash": "a480cc26a132"
+    },
+    "yes-it-is-is-it-a-board": {
+      "text": "Yes, it is. Is it a board",
+      "hash": "0fbcf7a22f65"
+    },
+    "yes-it-is-is-it-a-poster": {
+      "text": "Yes, it is. Is it a poster",
+      "hash": "09da92a8bd79"
+    },
+    "yes-it-is-is-this-your-guitar": {
+      "text": "Yes, it is. Is this your guitar",
+      "hash": "220056dbdd50"
+    },
+    "yes-it-is-is-this-your-yo-yo": {
+      "text": "Yes, it is. Is this your yo-yo",
+      "hash": "97eadcb3692a"
+    },
+    "yes-it-is-is-this-your-plane": {
+      "text": "Yes, it is. Is this your plane",
+      "hash": "de31428b9f76"
+    },
+    "yes-she-is-is-she-a-classmate": {
+      "text": "Yes, she is. Is she a classmate",
+      "hash": "2a1ff13408cb"
+    },
+    "yes-he-is-is-he-a-worker": {
+      "text": "Yes, he is. Is he a worker",
+      "hash": "8436d630056d"
+    },
+    "yes-she-is-is-this-her-cousin": {
+      "text": "Yes, she is. Is this her cousin",
+      "hash": "a436f97a82c1"
+    },
+    "yes-she-is-is-this-her-aunt": {
+      "text": "Yes, she is. Is this her aunt",
+      "hash": "4427becaf282"
+    },
+    "yes-he-is-is-this-his-uncle": {
+      "text": "Yes, he is. Is this his uncle",
+      "hash": "adbabee0c404"
+    },
+    "yes-he-does-does-he-have-fingers": {
+      "text": "Yes, he does. Does he have fingers",
+      "hash": "fafd71248cff"
+    },
+    "yes-she-does-does-she-have-thumbs": {
+      "text": "Yes, she does. Does she have thumbs",
+      "hash": "0286ba48fcce"
+    },
+    "yes-he-does-does-he-have-hair": {
+      "text": "Yes, he does. Does he have hair",
+      "hash": "9598c5a93775"
+    },
+    "it-s-in-the-bedroom-where-s-the-bed": {
+      "text": "It's in the bedroom. Where's the bed",
+      "hash": "5f677cfd0b18"
+    },
+    "it-s-in-the-living-room-where-s-the-tv": {
+      "text": "It's in the living room. Where's the TV",
+      "hash": "0f8f5e417f3c"
+    },
+    "it-s-in-the-bathroom-where-s-the-mirror": {
+      "text": "It's in the bathroom. Where's the mirror",
+      "hash": "318b2e66aa1f"
+    },
+    "it-s-a-crayon": {
+      "text": "It's a crayon.",
+      "hash": "57c01ef428f8"
+    },
+    "it-s-a-notebook": {
+      "text": "It's a notebook.",
+      "hash": "c24454aef31a"
+    },
+    "it-s-a-lunchbox": {
+      "text": "It's a lunchbox.",
+      "hash": "bd390a50b44f"
+    },
+    "is-it-a-desk": {
+      "text": "Is it a desk?",
+      "hash": "97ad8e6539ba"
+    },
+    "is-it-a-board": {
+      "text": "Is it a board?",
+      "hash": "0ff5372d74fa"
+    },
+    "is-it-a-poster": {
+      "text": "Is it a poster?",
+      "hash": "b6a6f9c0b34c"
+    },
+    "this-is-my-balloon": {
+      "text": "This is my balloon.",
+      "hash": "79c96707d440"
+    },
+    "this-is-my-puzzle": {
+      "text": "This is my puzzle.",
+      "hash": "740478c94084"
+    },
+    "this-is-my-drum": {
+      "text": "This is my drum.",
+      "hash": "1d39e957cef4"
+    },
+    "is-this-your-guitar": {
+      "text": "Is this your guitar?",
+      "hash": "40fb5d82adda"
+    },
+    "is-this-your-yo-yo": {
+      "text": "Is this your yo-yo?",
+      "hash": "aee8b2d65b93"
+    },
+    "is-this-your-plane": {
+      "text": "Is this your plane?",
+      "hash": "1dc2dbb80331"
+    },
+    "she-s-an-artist": {
+      "text": "She's an artist.",
+      "hash": "d168e9af9917"
+    },
+    "is-she-a-classmate": {
+      "text": "Is she a classmate?",
+      "hash": "5177ef44ce43"
+    },
+    "is-he-a-worker": {
+      "text": "Is he a worker?",
+      "hash": "b8890026d81e"
+    },
+    "i-have-a-cousin": {
+      "text": "I have a cousin.",
+      "hash": "b38db7cc3462"
+    },
+    "i-have-an-aunt": {
+      "text": "I have an aunt.",
+      "hash": "6028bca42e2f"
+    },
+    "is-this-her-cousin": {
+      "text": "Is this her cousin?",
+      "hash": "81de203eff39"
+    },
+    "is-this-her-aunt": {
+      "text": "Is this her aunt?",
+      "hash": "9ac21ec450d8"
+    },
+    "is-this-his-uncle": {
+      "text": "Is this his uncle?",
+      "hash": "28934d440902"
+    },
+    "this-is-my-eye": {
+      "text": "This is my eye.",
+      "hash": "503193858438"
+    },
+    "this-is-my-head": {
+      "text": "This is my head.",
+      "hash": "1e21cc60ffc3"
+    },
+    "does-he-have-fingers": {
+      "text": "Does he have fingers?",
+      "hash": "7a51b3dbbb6b"
+    },
+    "does-she-have-thumbs": {
+      "text": "Does she have thumbs?",
+      "hash": "46c92cdd0c10"
+    },
+    "does-he-have-hair": {
+      "text": "Does he have hair?",
+      "hash": "7d1634da467b"
+    },
+    "it-s-in-the-garden": {
+      "text": "It's in the garden.",
+      "hash": "39c56b101331"
+    },
+    "it-s-on-the-bed": {
+      "text": "It's on the bed.",
+      "hash": "748a7bfcf240"
+    },
+    "it-s-in-the-house": {
+      "text": "It's in the house.",
+      "hash": "061570ad84ee"
+    },
+    "where-s-the-bed": {
+      "text": "Where's the bed?",
+      "hash": "12dc45a27f4e"
+    },
+    "where-s-the-tv": {
+      "text": "Where's the TV?",
+      "hash": "880d32418c4f"
+    },
+    "where-s-the-mirror": {
+      "text": "Where's the mirror?",
+      "hash": "76db7d1bd49e"
+    },
+    "what-toy-is-this-this-is-my-balloon": {
+      "text": "What toy is this? This is my balloon",
+      "hash": "d0a5d71edd08"
+    },
+    "what-toy-is-this-this-is-my-puzzle": {
+      "text": "What toy is this? This is my puzzle",
+      "hash": "bd62354df51c"
+    },
+    "what-toy-is-this-this-is-my-drum": {
+      "text": "What toy is this? This is my drum",
+      "hash": "dcc4557c8fae"
+    },
+    "who-is-in-your-family-i-have-a-mom": {
+      "text": "Who is in your family? I have a mom",
+      "hash": "4a0486a284dd"
+    },
+    "i-have-a-mom": {
+      "text": "I have a mom.",
+      "hash": "5fd1d569dd27"
+    },
+    "who-is-she-she-s-a-pilot": {
+      "text": "Who is she? She's a pilot",
+      "hash": "77c354d5c08f"
+    },
+    "who-is-he-he-s-a-nurse": {
+      "text": "Who is he? He's a nurse",
+      "hash": "3fe8c6250634"
+    },
+    "what-body-part-is-this-these-are-my-arms": {
+      "text": "What body part is this? These are my arms",
+      "hash": "2a7cbe4627c6"
+    },
+    "yes-she-is-is-she-a-firefighter": {
+      "text": "Yes, she is. Is she a firefighter",
+      "hash": "960c9f862948"
+    },
+    "how-old-are-you-i-am-seven": {
+      "text": "How old are you? I am seven",
+      "hash": "0a47564b5596"
+    },
+    "how-old-are-you-i-am-eight": {
+      "text": "How old are you? I am eight",
+      "hash": "edf01e225ad6"
+    },
+    "how-old-are-you-i-am-nine": {
+      "text": "How old are you? I am nine",
+      "hash": "7dce149a7a62"
+    },
+    "she-s-a-pilot": {
+      "text": "She's a pilot.",
+      "hash": "99a56adf827b"
+    },
+    "he-s-a-nurse": {
+      "text": "He's a nurse.",
+      "hash": "d2e2924288ad"
+    },
+    "is-she-a-firefighter": {
+      "text": "Is she a firefighter?",
+      "hash": "6cf7bae142c3"
+    },
+    "these-are-my-arms": {
+      "text": "These are my arms.",
+      "hash": "537c3232f902"
     }
   }
 }
