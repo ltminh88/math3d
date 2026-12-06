@@ -2,11 +2,13 @@
 // fraction-of-set-circle shows the set as a picture (scene); fraction-of-set-number and
 // fraction-wp are pure numbers (scene-free), so B14 is playable before phase 16.
 import { pick, type Rng } from '../learning/seeded-rng';
+import { type FormOption, pickForm } from '../practice/item-form-picker';
 import { numberChoiceStep, numberStep, ref } from '../reasoning/reasoning-distractors';
 import type { ReasoningStep } from '../reasoning/reasoning-types';
 import { fractionItem, fractionSceneItem, setScene } from './fraction-distractors';
 import { DENOMINATORS, SET_MAX } from './fraction-ranges';
 import type { FractionGenerator } from './fraction-scene-types';
+import { shareEqualItem } from './fraction-share-generators';
 
 /** Nouns a set can be made of: shareable and edible, so both the share and the
  *  eat stories read right (Phase 5: was 4). */
@@ -73,6 +75,12 @@ export const fractionOfSetCircle: FractionGenerator = (rng, tier) => {
   );
 };
 
+/** M5: the teacher shares school things among n children (fraction-share-generators.ts). */
+const SET_NUMBER_FORMS: readonly FormOption<'parts' | 'share'>[] = [
+  { form: 'parts', minTier: 1 },
+  { form: 'share', minTier: 1 },
+];
+
 export const fractionOfSetNumber: FractionGenerator = (rng, tier) => {
   const n =
     tier === 1
@@ -81,6 +89,7 @@ export const fractionOfSetNumber: FractionGenerator = (rng, tier) => {
         ? pick(rng, [2, 3, 4, 5, 6])
         : pick(rng, DENOMINATORS);
   const max = tier === 1 ? 12 : tier === 2 ? 30 : SET_MAX;
+  if (pickForm(rng, tier, SET_NUMBER_FORMS) === 'share') return shareEqualItem(rng, tier, n, max);
   const total = setSize(rng, n, max);
   const part = total / n;
   const item = pick(rng, NOUNS);

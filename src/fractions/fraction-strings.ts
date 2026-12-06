@@ -3,6 +3,7 @@
 // template cannot map a number to its Vietnamese word. The symbol form is one key, `frac`.
 import { defineStrings } from '../i18n/i18n';
 import type { PromptRef } from '../reasoning/reasoning-types';
+import { FRACTION_EXTRA_EN, FRACTION_EXTRA_VI } from './fraction-strings-extra';
 
 const vi = {
   frac: '{n}/{d}',
@@ -52,6 +53,7 @@ const vi = {
   wpRead: 'Quyển sách có {count} trang. Minh đã đọc 1/{n} số trang.',
   askWpRead: 'Minh đã đọc mấy trang?',
   askWpLeft: 'Còn lại mấy {item}?',
+  ...FRACTION_EXTRA_VI,
 };
 
 const en = {
@@ -102,6 +104,7 @@ const en = {
   wpRead: 'The book has {count} pages. Minh has read 1/{n} of them.',
   askWpRead: 'How many pages has Minh read?',
   askWpLeft: 'How many {item} are left?',
+  ...FRACTION_EXTRA_EN,
 };
 
 const fs = defineStrings('fraction', { vi, en });
