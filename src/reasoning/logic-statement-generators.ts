@@ -4,7 +4,7 @@
 import { pick, type Rng, randInt, shuffle } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
-import { GROUP_NOUNS } from './div-rem-contexts';
+import { BOX_NOUNS } from './div-rem-contexts';
 import { reasoningItem, ref } from './reasoning-distractors';
 import { MAX_NUMBER, REMAINDER_DIVISORS, TIER_RANGES } from './reasoning-ranges';
 import type { ChoiceOption, Misconception, PromptRef, ReasoningGenerator } from './reasoning-types';
@@ -39,7 +39,9 @@ function remStatement(rng: Rng, tier: SkillTier, truth: boolean, worded: boolean
   const fix = { prompt: ref('fixRem', { total, per }), answer: r };
   const shown = truth ? { q, r } : { q: q - 1, r: r + per };
   const label = worded
-    ? ref('stmtRemWords', { total, per, ...shown, item: pick(rng, GROUP_NOUNS) })
+    ? // R321: the worded statements pack the noun into a box or a basket, so
+      // they draw from BOX_NOUNS (no flowers or books in a box or a basket).
+      ref('stmtRemWords', { total, per, ...shown, item: pick(rng, BOX_NOUNS) })
     : ref('stmtRem', { total, per, ...shown });
   return truth ? { label, truth, fix } : { label, truth, misconception: 'remainder-too-big', fix };
 }
@@ -61,7 +63,7 @@ function compareStatement(
     const fix = { prompt: ref('fixTimes', { big, small }), answer: n };
     const shown = truth ? n : big - small;
     const label = worded
-      ? ref('stmtTimesWords', { big, small, n: shown, item: pick(rng, GROUP_NOUNS) })
+      ? ref('stmtTimesWords', { big, small, n: shown, item: pick(rng, BOX_NOUNS) })
       : ref('stmtTimes', { big, small, op: truth ? ':' : '−', n: shown });
     return truth
       ? { label, truth, fix }
@@ -70,7 +72,7 @@ function compareStatement(
   const fix = { prompt: ref('fixMore', { big, small }), answer: big - small };
   const shown = truth ? big - small : n;
   const label = worded
-    ? ref('stmtMoreWords', { big, small, d: shown, item: pick(rng, GROUP_NOUNS) })
+    ? ref('stmtMoreWords', { big, small, d: shown, item: pick(rng, BOX_NOUNS) })
     : ref('stmtMore', { big, small, op: truth ? '−' : ':', d: shown });
   return truth
     ? { label, truth, fix }

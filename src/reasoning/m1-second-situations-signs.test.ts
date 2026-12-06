@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { setLanguage } from '../i18n/i18n';
 import type { SkillTier } from '../learning/skill-tiers';
-import { GROUP_NOUNS } from './div-rem-contexts';
+import { BOX_NOUNS, GROUP_NOUNS } from './div-rem-contexts';
 import { items, rendersFully, storyKeys, withStories } from './m1-test-helpers';
 import { renderPrompt } from './reasoning-strings';
 import type { ReasoningItem, ReasoningStep } from './reasoning-types';
@@ -125,5 +125,74 @@ describe('M1 second situations: signs', () => {
     };
     for (const item of singles.slice(0, 60)) check(item, false);
     for (const item of doubles.slice(0, 60)) check(item, true);
+  });
+
+  it('expr-choose-sign: tier-2 single +/− stories keep a child to at most 40 things (R321 NB3)', () => {
+    // A grade-3 child does not own 88 erasers: a tier-2 story stash and result
+    // are both at most 40 (the bare form keeps the full range).
+    const stories = withStories('expr-choose-sign', 2, [
+      'chooseSignStoryAdd',
+      'chooseSignStorySub',
+    ]);
+    expect(stories.length).toBeGreaterThan(20);
+    for (const item of stories.slice(0, 60)) {
+      setLanguage('vi');
+      const text = renderPrompt(item.story);
+      const shown = text.match(/\d+/g)?.map(Number) ?? [];
+      expect(shown.length).toBeGreaterThan(0);
+      for (const n of shown) expect(n, text).toBeLessThanOrEqual(40);
+    }
+  });
+
+  it('expr-choose-sign: tier-3 division stories belong to the child (R321 NB1)', () => {
+    // AddDiv: the teacher shares, the child receives the share — the division
+    // has an owner and a recipient. SubDiv: the child packs {x} of their {z}
+    // items into boxes and gives one box away, so {x} never exceeds {z}.
+    const drawn = items('expr-choose-sign', 3, 2000);
+    const addDiv = drawn.filter((i) => i.story.key === 'chooseSignTwoStoryAddDiv');
+    const subDiv = drawn.filter((i) => i.story.key === 'chooseSignTwoStorySubDiv');
+    expect(addDiv.length).toBeGreaterThan(0);
+    expect(subDiv.length).toBeGreaterThan(0);
+    for (const item of addDiv.slice(0, 20)) {
+      setLanguage('vi');
+      expect(renderPrompt(item.story)).toContain('Cô giáo');
+    }
+    for (const item of subDiv.slice(0, 20)) {
+      const x = Number(item.story.params?.x);
+      const z = Number(item.story.params?.z);
+      expect(x, `packed ${x} of ${z}`).toBeLessThanOrEqual(z);
+      setLanguage('vi');
+      expect(renderPrompt(item.story)).toContain('cho em một hộp');
+    }
+  });
+
+  it('expr-choose-sign: tier-3 MulMul/DivMul totals count the child in the group (R321 NB2)', () => {
+    // "Có {z} bạn, mỗi bạn cũng có {r}" reads as z OTHER friends, so the
+    // true total was (z+1)×r; the group must include the child.
+    const drawn = items('expr-choose-sign', 3, 2000);
+    const both = drawn.filter((i) =>
+      ['chooseSignTwoStoryMulMul', 'chooseSignTwoStoryDivMul'].includes(i.story.key),
+    );
+    expect(both.length).toBeGreaterThan(0);
+    for (const item of both.slice(0, 20)) {
+      setLanguage('vi');
+      expect(renderPrompt(item.story)).toContain('kể cả');
+    }
+  });
+
+  it('expr-choose-sign: box stories never pack flowers or books (R321)', () => {
+    // The ×/: single stories and every two-blank story pack the noun into a
+    // box at some point, so their noun comes from BOX_NOUNS.
+    const boxSingles = withStories('expr-choose-sign', 2, [
+      'chooseSignStoryMul',
+      'chooseSignStoryDiv',
+    ]);
+    const doubles = items('expr-choose-sign', 3, 300).filter((i) =>
+      i.story.key.startsWith('chooseSignTwoStory'),
+    );
+    expect(boxSingles.length).toBeGreaterThan(0);
+    expect(doubles.length).toBeGreaterThan(0);
+    for (const item of [...boxSingles.slice(0, 30), ...doubles.slice(0, 30)])
+      expect(BOX_NOUNS).toContain(item.story.params?.item as string);
   });
 });

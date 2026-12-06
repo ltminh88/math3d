@@ -135,9 +135,23 @@ function exprCheck(rng: Rng, tier: SkillTier): ReasoningItem {
 }
 
 /** M1: pick the expression that fits a short story, then work it out. The story key
- * follows the bracket shape, so each shape is its own situation. */
+ * follows the bracket shape, so each shape is its own situation. R321 NB4: the
+ * Sub story redraws until the stash is at most 40 sweets, each gift at most 30
+ * and at least one sweet is left; the MulSub story redraws until the gift is at
+ * most 40 and at least one marble is left. */
 function exprBracketsStory(rng: Rng, tier: SkillTier): ReasoningItem {
-  const e = bracketExpr(rng, tier);
+  let e = bracketExpr(rng, tier);
+  for (let t = 0; t < 100; t++) {
+    const { a, b, c, d } = e.nums;
+    const ok =
+      e.form === 2
+        ? a <= 40 && b <= 30 && c <= 30 && e.value >= 1
+        : e.form === 3
+          ? d <= 40 && e.value >= 1
+          : true;
+    if (ok) break;
+    e = bracketExpr(rng, tier);
+  }
   const { a, b, c, d } = e.nums;
   const [key, allTraps] = [
     [
@@ -185,7 +199,9 @@ function exprBracketsStory(rng: Rng, tier: SkillTier): ReasoningItem {
   return reasoningItem(
     'expr-brackets',
     tier,
-    ref(key, { a, b, c, d, text: e.text }),
+    // R321 NB4: the Sub and MulSub stories name the child who owns the sweets
+    // (and the boxes) — the old stories opened with a nameless "Bạn có".
+    ref(key, { a, b, c, d, who: pickName(rng), text: e.text }),
     [
       expressionChoiceStep(rng, ref('pickExpr'), e.text, traps),
       numberStep(ref('askValue'), e.value),

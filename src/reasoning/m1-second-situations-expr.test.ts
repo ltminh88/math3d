@@ -2,8 +2,10 @@
 // (expr-order, expr-brackets, choose-all-correct).
 // The choose-sign forms live in m1-second-situations-signs.test.ts (split, R319).
 import { describe, expect, it } from 'vitest';
-import { GROUP_NOUNS } from './div-rem-contexts';
+import { setLanguage } from '../i18n/i18n';
+import { BOX_NOUNS } from './div-rem-contexts';
 import { items, rendersFully, storyKeys, TIERS, withStories, withStory } from './m1-test-helpers';
+import { renderPrompt } from './reasoning-strings';
 import { evalExpr, statementTruth } from './reasoning-test-oracles';
 import type { ReasoningStep } from './reasoning-types';
 
@@ -97,6 +99,42 @@ describe('M1 second situations: expressions', () => {
     }
   });
 
+  it('expr-brackets: Sub/MulSub stories name the child and keep the numbers small (R321 NB4)', () => {
+    // Sub: the stash is at most 40 sweets, each gift at most 30, and at least
+    // one sweet is left; the story opens with the child's name, not "Bạn có".
+    // MulSub: the gift is at most 40 marbles, at least one is left, and the
+    // story names who owns the boxes.
+    const subs = withStory('expr-brackets', 1, 'exprBracketsStorySub');
+    const mulSubs = withStory('expr-brackets', 3, 'exprBracketsStoryMulSub');
+    expect(subs.length).toBeGreaterThan(0);
+    expect(mulSubs.length).toBeGreaterThan(0);
+    for (const item of subs.slice(0, 30)) {
+      const a = Number(item.story.params?.a);
+      const b = Number(item.story.params?.b);
+      const c = Number(item.story.params?.c);
+      expect(a).toBeLessThanOrEqual(40);
+      expect(b).toBeLessThanOrEqual(30);
+      expect(c).toBeLessThanOrEqual(30);
+      expect(a - b - c).toBeGreaterThanOrEqual(1);
+      const last = item.steps[item.steps.length - 1] as ReasoningStep;
+      if (last.kind !== 'number') throw new Error('brackets story needs a value step');
+      expect(last.answer).toBeGreaterThanOrEqual(1);
+      setLanguage('vi');
+      const text = renderPrompt(item.story);
+      expect(text).toMatch(/^Bạn \S+ có \d+ cái kẹo/);
+    }
+    for (const item of mulSubs.slice(0, 30)) {
+      const d = Number(item.story.params?.d);
+      expect(d).toBeLessThanOrEqual(40);
+      const last = item.steps[item.steps.length - 1] as ReasoningStep;
+      if (last.kind !== 'number') throw new Error('brackets story needs a value step');
+      expect(last.answer).toBeGreaterThanOrEqual(1);
+      setLanguage('vi');
+      const text = renderPrompt(item.story);
+      expect(text).toMatch(/Bạn \S+ có \d+ hộp/);
+    }
+  });
+
   it('choose-all-correct: worded statements at every tier', () => {
     const worded = ['stmtRemWords', 'stmtTimesWords', 'stmtMoreWords', 'stmtEqWords'] as const;
     for (const tier of TIERS) {
@@ -110,9 +148,10 @@ describe('M1 second situations: expressions', () => {
         for (const o of step.options) {
           expect(worded).toContain(o.label.key);
           expect(statementTruth(o.label)).toBe(o.correct);
-          // R319 B6: a worded statement never puts a live animal in a box/basket.
+          // R319 B6 + R321: a worded statement never puts a live animal in a
+          // box/basket — and never a flower or a book either (BOX_NOUNS).
           const itemNoun = o.label.params?.item as string | undefined;
-          if (itemNoun !== undefined) expect(GROUP_NOUNS).toContain(itemNoun);
+          if (itemNoun !== undefined) expect(BOX_NOUNS).toContain(itemNoun);
         }
         rendersFully(item);
       }

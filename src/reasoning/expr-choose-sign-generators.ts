@@ -5,7 +5,7 @@
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
-import { GROUP_NOUNS } from './div-rem-contexts';
+import { BOX_NOUNS, GROUP_NOUNS } from './div-rem-contexts';
 import { pickName, pickNames, reasoningItem, ref } from './reasoning-distractors';
 import { MAX_NUMBER } from './reasoning-ranges';
 import type {
@@ -87,7 +87,10 @@ const SINGLE_STORY_KEY: Record<Sign, string> = {
 /** One-line story for a single blank; `text` rides along for the explainer. */
 function singleStoryRef(rng: Rng, op: Sign, a: number, b: number, c: number): PromptRef {
   const text = `${a} ? ${b} = ${c}`;
-  const base = { a, b, c, item: pick(rng, GROUP_NOUNS), text };
+  // R321: the ×/: stories pack the noun into a box, so they draw from
+  // BOX_NOUNS (no flowers or books in a box); +/− stories keep GROUP_NOUNS.
+  const item = pick(rng, op === '×' || op === ':' ? BOX_NOUNS : GROUP_NOUNS);
+  const base = { a, b, c, item, text };
   if (op === '+' || op === '−') {
     const [who1, who2] = pickNames(rng);
     return ref(SINGLE_STORY_KEY[op], { ...base, who1, who2 });
@@ -101,6 +104,10 @@ function singleBlank(rng: Rng, tier: SkillTier, story: boolean) {
     const [a, b] = operands(rng, tier, op);
     const c = apply(a, op, b);
     if (!whole(c) || (tier === 1 && c > 50)) continue;
+    // R321 NB3: a tier-2 child does not own more than ~40 of one thing, so a
+    // single-blank +/− story keeps both the stash and the result at or below
+    // 40 (the bare form keeps the full range).
+    if (story && tier === 2 && (op === '+' || op === '−') && (a > 40 || c > 40)) continue;
     if (allCombos(1).filter(([s]) => near(apply(a, s as Sign, b), c)).length !== 1) continue;
     const storyRef = story
       ? singleStoryRef(rng, op, a, b, c)
@@ -134,6 +141,11 @@ function twoBlanks(rng: Rng, tier: SkillTier, story: boolean) {
     const tryOps = [pick(rng, SIGNS), pick(rng, SIGNS)];
     const { value, parts } = evaluate(tryNums, tryOps);
     if (!whole(value) || !parts.every(whole)) continue;
+    // R321 NB1: in a SubDiv story the child packs {n1} of their {n0} items
+    // into boxes and gives one box away, so the packed amount must not exceed
+    // what they have — otherwise the story divides more than the child owns.
+    if (tryOps[0] === '−' && tryOps[1] === ':' && (tryNums[1] as number) > (tryNums[0] as number))
+      continue;
     if (allCombos(2).filter((c) => near(evaluate(tryNums, c).value, value)).length !== 1) continue;
     [nums, ops, target] = [tryNums, tryOps, value];
     break;
@@ -169,7 +181,9 @@ function twoBlanks(rng: Rng, tier: SkillTier, story: boolean) {
       r,
       z,
       target,
-      item: pick(rng, GROUP_NOUNS),
+      // R321: every two-blank story packs the noun into boxes at some point,
+      // so the noun always comes from BOX_NOUNS (no flowers or books).
+      item: pick(rng, BOX_NOUNS),
       text,
     }),
     [

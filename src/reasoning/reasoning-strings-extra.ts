@@ -16,7 +16,7 @@ export const REASONING_EXTRA_VI = {
   patternAddStory:
     'Bạn An xếp ghế thành các hàng. Mỗi hàng sau nhiều hơn hàng trước {d} chiếc ghế. Số ghế mỗi hàng là: {terms}',
   patternSubStory:
-    'Hộp có {start} viên kẹo. Bạn An ăn {d} viên mỗi ngày. Số kẹo còn lại là: {terms}',
+    'Hộp có {start} viên kẹo. Bạn An ăn {d} viên mỗi ngày. Số kẹo lúc đầu và sau mỗi ngày là: {terms}',
   patternSkipStoryUp:
     'Bạn An đếm tiếp số cam theo từng túi, mỗi túi có {d} quả cam. Số cam đếm được là: {terms}',
   patternSkipStoryDown:
@@ -30,9 +30,9 @@ export const REASONING_EXTRA_VI = {
   exprBracketsStoryDiv:
     'Bạn An có {a} cái kẹo, bạn Bình có {b} cái kẹo. Chia đều cho {c} bạn. Mỗi bạn được bao nhiêu cái kẹo?',
   exprBracketsStorySub:
-    'Bạn có {a} cái kẹo. Bạn cho em {b} cái, cho Bình {c} cái. Bạn còn lại bao nhiêu cái kẹo?',
+    'Bạn {who} có {a} cái kẹo. Bạn {who} cho em {b} cái, cho Bình {c} cái. Bạn {who} còn lại bao nhiêu cái kẹo?',
   exprBracketsStoryMulSub:
-    'Mỗi hộp có {a} viên bi đỏ và {b} viên bi xanh. Có {c} hộp, đã cho Bình {d} viên. Bạn còn lại bao nhiêu viên bi?',
+    'Bạn {who} có {c} hộp, mỗi hộp có {a} viên bi đỏ và {b} viên bi xanh. Bạn {who} đã cho Bình {d} viên. Bạn {who} còn lại bao nhiêu viên bi?',
   // Logic statements in words (two children talking).
   stmtRemWords:
     'Có {total} {item}, xếp mỗi hộp {per} {item} thì được {q} hộp, còn thừa {r} {item}.',
@@ -68,25 +68,25 @@ export const REASONING_EXTRA_VI = {
   chooseSignTwoStoryMulSub:
     'Bạn {who} có {x} hộp, mỗi hộp {y} {item}, được {r} {item}. Bạn {who} cho đi {z} {item}. Còn lại {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryMulMul:
-    'Bạn {who} có {x} hộp, mỗi hộp {y} {item}, được {r} {item}. Có {z} bạn, mỗi bạn cũng có {r} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
+    'Bạn {who} có {x} hộp, mỗi hộp {y} {item}, được {r} {item}. Cả nhóm có {z} bạn, kể cả bạn {who}, mỗi bạn có {r} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryMulDiv:
     'Bạn {who} có {x} hộp, mỗi hộp {y} {item}, được {r} {item}. Bạn {who} chia đều {r} {item} cho {z} bạn. Mỗi bạn được {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryDivAdd:
-    'Chia đều {x} {item} cho {y} bạn, bạn {who} được {r} {item}. Bạn {who} mua thêm {z} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
+    'Chia đều {x} {item} cho {y} bạn, bạn {who} được {r} {item}. Bạn {who} mua thêm {z} {item}. Bây giờ bạn {who} có {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryDivSub:
     'Chia đều {x} {item} cho {y} bạn, bạn {who} được {r} {item}. Bạn {who} cho đi {z} {item}. Còn lại {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryDivMul:
-    'Chia đều {x} {item} cho {y} bạn, bạn {who} được {r} {item}. Có {z} bạn, mỗi bạn cũng có {r} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
+    'Chia đều {x} {item} cho {y} bạn, bạn {who} được {r} {item}. Cả nhóm có {z} bạn, kể cả bạn {who}, mỗi bạn có {r} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryDivDiv:
     'Chia đều {x} {item} cho {y} bạn, bạn {who} được {r} {item}. Bạn {who} chia đều {r} {item} cho {z} bạn. Mỗi bạn được {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryAddMul:
-    'Bạn {who} có {z} {item}. Bạn {who} mua thêm {r} {item}. Số {item} đó đựng trong {x} hộp, mỗi hộp {y} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
+    'Bạn {who} có {z} {item}. Bạn {who} mua thêm {x} hộp, mỗi hộp {y} {item}, được {r} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
   chooseSignTwoStorySubMul:
-    'Bạn {who} có {z} {item}. Bạn {who} cho đi {r} {item}. Số {item} đó đựng trong {x} hộp, mỗi hộp {y} {item}. Còn lại {target} {item}. Phép tính: {text}.',
+    'Bạn {who} có {z} {item}. Bạn {who} cho đi {x} hộp, mỗi hộp {y} {item}, tất cả {r} {item}. Còn lại {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryAddDiv:
-    'Bạn {who} có {z} {item}. Bạn {who} được thêm {r} {item}. Chia đều {x} {item} cho {y} bạn thì mỗi bạn được {r} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
+    'Bạn {who} có {z} {item}. Cô giáo chia đều {x} {item} cho {y} bạn, bạn {who} được {r} {item}. Bây giờ bạn {who} có {target} {item}. Phép tính: {text}.',
   chooseSignTwoStorySubDiv:
-    'Bạn {who} có {z} {item}. Bạn {who} cho đi {r} {item}. Chia đều {x} {item} cho {y} bạn thì mỗi bạn được {r} {item}. Còn lại {target} {item}. Phép tính: {text}.',
+    'Bạn {who} có {z} {item}. Bạn {who} xếp {x} {item} vào {y} hộp, mỗi hộp {r} {item}. Bạn {who} cho em một hộp. Còn lại {target} {item}. Phép tính: {text}.',
 };
 
 export const REASONING_EXTRA_EN: Record<keyof typeof REASONING_EXTRA_VI, string> = {
@@ -101,7 +101,7 @@ export const REASONING_EXTRA_EN: Record<keyof typeof REASONING_EXTRA_VI, string>
   patternAddStory:
     'An arranges chairs in rows. Each row has {d} more chairs than the one before. The chairs in each row are: {terms}',
   patternSubStory:
-    'The box has {start} sweets. An eats {d} sweets every day. The sweets left are: {terms}',
+    'The box has {start} sweets. An eats {d} sweets every day. The sweets at the start and after each day are: {terms}',
   patternSkipStoryUp:
     'An keeps counting the oranges bag by bag, with {d} in each bag. The oranges counted are: {terms}',
   patternSkipStoryDown:
@@ -113,9 +113,9 @@ export const REASONING_EXTRA_EN: Record<keyof typeof REASONING_EXTRA_VI, string>
   exprBracketsStoryDiv:
     'An has {a} sweets and Bình has {b} sweets. Share them equally between {c} friends. How many sweets does each friend get?',
   exprBracketsStorySub:
-    'You have {a} sweets. You give {b} to your little brother or sister and {c} to Bình. How many sweets do you have left?',
+    '{who} has {a} sweets. {who} gives {b} to a little brother or sister and {c} to Bình. How many sweets does {who} have left?',
   exprBracketsStoryMulSub:
-    'Each box has {a} red marbles and {b} blue marbles. There are {c} boxes, and Bình has been given {d} marbles. How many marbles are left?',
+    '{who} has {c} boxes, each with {a} red marbles and {b} blue marbles. {who} has given Bình {d} marbles. How many marbles does {who} have left?',
   stmtRemWords:
     'With {total} {item}, packing {per} to a box gives {q} boxes and {r} {item} left over.',
   stmtTimesWords:
@@ -145,23 +145,23 @@ export const REASONING_EXTRA_EN: Record<keyof typeof REASONING_EXTRA_VI, string>
   chooseSignTwoStoryMulSub:
     '{who} has {x} boxes, with {y} {item} in each box, and {r} {item} in all. {who} gives away {z} {item}. {who} has {target} {item} left. The calculation is: {text}.',
   chooseSignTwoStoryMulMul:
-    '{who} has {x} boxes, with {y} {item} in each box, and {r} {item} in all. There are {z} friends, and each friend also has {r} {item}. In all there are {target} {item}. The calculation is: {text}.',
+    '{who} has {x} boxes, with {y} {item} in each box, and {r} {item} in all. The whole group has {z} friends, including {who}, and each friend has {r} {item}. In all there are {target} {item}. The calculation is: {text}.',
   chooseSignTwoStoryMulDiv:
     '{who} has {x} boxes, with {y} {item} in each box, and {r} {item} in all. {who} shares {r} {item} equally between {z} friends. Each friend gets {target} {item}. The calculation is: {text}.',
   chooseSignTwoStoryDivAdd:
-    'Share {x} {item} equally between {y} friends, and {who} gets {r} {item}. {who} buys {z} more {item}. In all {who} has {target} {item}. The calculation is: {text}.',
+    'Share {x} {item} equally between {y} friends, and {who} gets {r} {item}. {who} buys {z} more {item}. Now {who} has {target} {item}. The calculation is: {text}.',
   chooseSignTwoStoryDivSub:
     'Share {x} {item} equally between {y} friends, and {who} gets {r} {item}. {who} gives away {z} {item}. {who} has {target} {item} left. The calculation is: {text}.',
   chooseSignTwoStoryDivMul:
-    'Share {x} {item} equally between {y} friends, and {who} gets {r} {item}. There are {z} friends, and each friend also has {r} {item}. In all there are {target} {item}. The calculation is: {text}.',
+    'Share {x} {item} equally between {y} friends, and {who} gets {r} {item}. The whole group has {z} friends, including {who}, and each friend has {r} {item}. In all there are {target} {item}. The calculation is: {text}.',
   chooseSignTwoStoryDivDiv:
     'Share {x} {item} equally between {y} friends, and {who} gets {r} {item}. {who} shares {r} {item} equally between {z} friends. Each friend gets {target} {item}. The calculation is: {text}.',
   chooseSignTwoStoryAddMul:
-    '{who} has {z} {item}. {who} buys {r} more {item}. Those {item} are packed in {x} boxes, with {y} {item} in each box. In all {who} has {target} {item}. The calculation is: {text}.',
+    '{who} has {z} {item}. {who} buys {x} boxes, with {y} {item} in each box, and {r} {item} in all. In all {who} has {target} {item}. The calculation is: {text}.',
   chooseSignTwoStorySubMul:
-    '{who} has {z} {item}. {who} gives away {r} {item}. Those {item} are packed in {x} boxes, with {y} {item} in each box. {who} has {target} {item} left. The calculation is: {text}.',
+    '{who} has {z} {item}. {who} gives away {x} boxes, with {y} {item} in each box, {r} {item} in all. {who} has {target} {item} left. The calculation is: {text}.',
   chooseSignTwoStoryAddDiv:
-    '{who} has {z} {item}. {who} gets {r} more {item}. Share {x} {item} equally between {y} friends, and each friend gets {r} {item}. In all {who} has {target} {item}. The calculation is: {text}.',
+    '{who} has {z} {item}. The teacher shares {x} {item} equally between {y} friends, and {who} gets {r} {item}. Now {who} has {target} {item}. The calculation is: {text}.',
   chooseSignTwoStorySubDiv:
-    '{who} has {z} {item}. {who} gives away {r} {item}. Share {x} {item} equally between {y} friends, and each friend gets {r} {item}. {who} has {target} {item} left. The calculation is: {text}.',
+    '{who} has {z} {item}. {who} packs {x} {item} into {y} boxes, with {r} {item} in each box. {who} gives one box to a little brother or sister. {who} has {target} {item} left. The calculation is: {text}.',
 };

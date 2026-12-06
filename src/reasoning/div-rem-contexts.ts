@@ -25,6 +25,11 @@ export const GROUP_NOUNS = [
   'i:flower',
 ] as const;
 
+/** The group nouns that also fit inside a box or a basket (R321: flowers and
+ * books do not go in a box or a basket). Used wherever the story packs the
+ * noun into a container — choose-sign box stories, the worded statements. */
+export const BOX_NOUNS = GROUP_NOUNS.filter((n) => n !== 'i:flower' && n !== 'i:book');
+
 export const WP_DIV_REM_FLOOR: readonly WpContext[] = [
   { key: 'divRemFloor', nouns: GENERIC_NOUNS, lesson: 'T1 B25' },
   { key: 'divRemFloorGroups', nouns: GROUP_NOUNS, lesson: 'T1 B25' },
