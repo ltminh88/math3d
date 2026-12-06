@@ -9,7 +9,9 @@
 // Only story items are checked (bare items have no story text).
 // Scope notes: money amounts are đồng, not things — only the bought-item counts
 // are capped; tally / table / chance stories name no child (class, group and bag
-// counts may be larger — the table cells reach 99, class totals 120); the T3
+// counts may be larger — the table cells reach 99, class totals 120 — except
+// the table-fill-missing classes form (R328 B4): one class has at most 35
+// children in an activity, so the grade total is at most 70); the T3
 // unknown stories hide the total as a sum of two children's counts, so each
 // child's share is capped. The mul-2d-1d-wp pair range is the old one (R328 B6):
 // the owner is a collective (class, shop, library) exactly when the total is
@@ -18,6 +20,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderArithmeticPrompt } from '../arithmetic/arithmetic-strings';
 import { MUL_WP_COLLECTIVES } from '../arithmetic/mul-div-word-problems';
+import type { DataItem } from '../data/data-scene-types';
 import { renderDataPrompt } from '../data/data-strings';
 import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
@@ -122,6 +125,21 @@ function checkStory(skillId: string, item: ReasoningItem, text: string): void {
     // Money is đồng; only the bought-item counts are capped.
     for (const k of ['count', 'count1', 'count2'])
       if (params(item)[k] !== undefined) expect(num(item, k), where).toBeLessThanOrEqual(40);
+  }
+  if (skillId === 'table-fill-missing' && key === 'tableStoryClasses') {
+    // R328 B4: one class has at most 35 children in an activity, so the
+    // grade total (both classes) is at most 70. The numbers live in the
+    // scene, not in the story text.
+    const scene = (item as DataItem).scene;
+    if (scene?.kind === 'data-table') {
+      for (const r of [0, 1])
+        for (const v of scene.rows[r] ?? [])
+          if (v !== null) expect(v, where).toBeLessThanOrEqual(35);
+      for (const v of scene.rows[2] ?? [])
+        if (v !== null) expect(v, where).toBeLessThanOrEqual(70);
+    } else {
+      throw new Error(`${where}: expected a data-table scene`);
+    }
   }
   if (skillId === 'unknown-add-sub-wp') {
     if (key === 'unknownWpSubBags' || key === 'unknownWpSubPack') {

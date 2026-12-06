@@ -107,7 +107,22 @@ export const tableFillMissing: DataGenerator = (rng, tier) => {
   const rowLabels = form === 'classes' ? CLASS_ROWS_CLASSES : CLASS_ROWS;
   const headers = pickHeaders(rng, 'likes', 3);
   const value = (min: number, max: number): number => randInt(rng, min, max);
-  const [lo, hi] = tier === 1 ? [5, 20] : tier === 2 ? [10, 40] : [20, 60];
+  // R328 B4: one primary class has at most 35 children in an activity — the
+  // classes form caps its rows at 35 (the grade total then stays ≤ 70). The
+  // likes form keeps the old ranges: its rows are boys/girls splits, and the
+  // reviewer flagged only the class rows.
+  const [lo, hi] =
+    form === 'classes'
+      ? tier === 1
+        ? [5, 20]
+        : tier === 2
+          ? [10, 35]
+          : [20, 35]
+      : tier === 1
+        ? [5, 20]
+        : tier === 2
+          ? [10, 40]
+          : [20, 60];
   const boys = headers.map(() => value(lo, hi));
   const girls = headers.map(() => value(lo, hi));
   const all = headers.map((_, i) => (boys[i] as number) + (girls[i] as number));
