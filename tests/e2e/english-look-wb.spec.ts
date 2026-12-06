@@ -1,5 +1,5 @@
-// LOOK workbook: stages 1–3 are ready content, so with no override the gate is built, those
-// stages open from LOOK progress and stage 4+ reads "Sắp ra mắt". With every stage forced ready
+// LOOK workbook: all 21 stages are ready content, so with no override the gate is built and
+// every stage opens from LOOK progress (none reads "Sắp ra mắt"). With every stage forced ready
 // (test builds only, `globalThis.__LOOK_WB_READY__`) its gate stands on the Look islet next to
 // the LOOK gate, its stages open from LOOK progress (2 stars on the LOOK stage that closes the
 // unit), the map shows its own list behind a switch, and a grade-1 child cannot enter it.
@@ -135,7 +135,7 @@ test('grade 1 cannot enter the workbook (blocked toast)', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('real readiness: grade 3 enters workbook stage 1 and plays a round; 4+ is coming soon', async ({
+test('real readiness: grade 3 enters workbook stage 1 and plays a round; 4+ wait for LOOK', async ({
   page,
 }, info) => {
   const press = presser(info);
@@ -159,8 +159,9 @@ test('real readiness: grade 3 enters workbook stage 1 and plays a round; 4+ is c
   await expect(row(2).locator('small')).toHaveText('Qua chặng 13 của LOOK để mở');
   await expect(row(3).locator('small')).toHaveText('Qua chặng 16 của LOOK để mở');
   for (let stage = 2; stage <= 21; stage++) await expect(row(stage)).toBeDisabled();
-  for (let stage = 4; stage <= 21; stage++)
-    await expect(row(stage).locator('small')).toHaveText('Sắp ra mắt');
+  await expect(row(4).locator('small')).toHaveText('Qua chặng 17 của LOOK để mở');
+  await expect(row(21).locator('small')).toHaveText('Qua chặng 52 của LOOK để mở');
+  await expect(page.locator('#map-detail')).not.toContainText('Sắp ra mắt');
 
   await press(row(1));
   await expect(page.locator('#world-map')).toBeHidden();

@@ -82,7 +82,9 @@ describe('look-wb stage plan', () => {
     expect(prereq(1, look({ 10: 1 }))).toBe(false);
     expect(prereq(2, look({ 13: 2 }))).toBe(true);
     expect(prereq(3, look({ 16: 2 }))).toBe(true);
-    expect(prereq(4, look({ 17: 2 }))).toBe(false);
+    expect(prereq(4, look({ 17: 2 }))).toBe(true);
+    expect(prereq(4, look({ 17: 1 }))).toBe(false);
+    expect(prereq(21, look({ 52: 2 }))).toBe(true);
     globalThis.__LOOK_WB_READY__ = true;
     try {
       expect(prereq(2, look({ 13: 2 }))).toBe(true);
@@ -96,6 +98,7 @@ describe('look-wb stage plan', () => {
       globalThis.__LOOK_WB_READY__ = undefined;
     }
     expect(lookWbLevel.stageLockedHint?.(3)).toBe('Qua chặng 16 của LOOK để mở');
-    expect(lookWbLevel.stageLockedHint?.(4)).toBe('Sắp ra mắt');
+    expect(lookWbLevel.stageLockedHint?.(4)).toBe('Qua chặng 17 của LOOK để mở');
+    expect(lookWbLevel.stageLockedHint?.(21)).toBe('Qua chặng 52 của LOOK để mở');
   });
 });
