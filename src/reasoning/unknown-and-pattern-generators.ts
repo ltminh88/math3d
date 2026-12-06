@@ -2,6 +2,7 @@
 // need a calculation on the other side first; tier 3 patterns hide a middle term too.
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
+import { type FormOption, pickForm } from '../practice/item-form-picker';
 import {
   GENERIC_NOUNS,
   numberChoiceStep,
@@ -83,6 +84,16 @@ export const unknownMulDiv: ReasoningGenerator = (rng, tier) => {
   return reasoningItem('unknown-mul-div', tier, unknownStory(rng, text), steps, [x]);
 };
 
+/** M2: tier 3 picks between the old frame and the new one (boxes/bags, sum/teacher). */
+const UNKNOWN_ADD_SUB_WP_T3_FORMS: readonly FormOption<'pack' | 'bags'>[] = [
+  { form: 'pack', minTier: 3 },
+  { form: 'bags', minTier: 3 },
+];
+const UNKNOWN_MUL_DIV_WP_T3_FORMS: readonly FormOption<'sum' | 'teacher'>[] = [
+  { form: 'sum', minTier: 3 },
+  { form: 'teacher', minTier: 3 },
+];
+
 /** Word-problem form of the same 4 add/sub unknowns (B3): the story names who has what,
  * and the missing number is a count of things, not a bare equation. Tier 3 packs the
  * remaining count as `b` boxes of `c` each, like the bare `? − a = b × c`. */
@@ -94,7 +105,15 @@ export const unknownAddSubWp: ReasoningGenerator = (rng, tier) => {
     const a = randInt(rng, 1, MAX_NUMBER - b * c);
     const [who1, who2] = pickNames(rng);
     const item = pick(rng, GENERIC_NOUNS);
-    const story = ref('unknownWpSubPack', { who1, who2, a, b, c, item });
+    const form = pickForm(rng, tier, UNKNOWN_ADD_SUB_WP_T3_FORMS);
+    const story = ref(form === 'bags' ? 'unknownWpSubBags' : 'unknownWpSubPack', {
+      who1,
+      who2,
+      a,
+      b,
+      c,
+      item,
+    });
     const steps = unknownSteps(rng, tier, b * c + a, 0, { text: `${b} × ${c}`, value: b * c });
     return reasoningItem('unknown-add-sub-wp', tier, story, steps, [b * c, b * c + a]);
   }
@@ -124,7 +143,15 @@ export const unknownMulDivWp: ReasoningGenerator = (rng, tier) => {
     const a = randInt(rng, 1, p - 1);
     const [who1, who2] = pickNames(rng);
     const item = pick(rng, GENERIC_NOUNS);
-    const story = ref('unknownWpMulSum', { who1, who2, a, b: p - a, n, item });
+    const form = pickForm(rng, tier, UNKNOWN_MUL_DIV_WP_T3_FORMS);
+    const story = ref(form === 'teacher' ? 'unknownWpMulTeacher' : 'unknownWpMulSum', {
+      who1,
+      who2,
+      a,
+      b: p - a,
+      n,
+      item,
+    });
     const steps = unknownSteps(rng, tier, q, 0, { text: `${a} + ${p - a}`, value: p });
     return reasoningItem('unknown-mul-div-wp', tier, story, steps, [p, q]);
   }
