@@ -1,0 +1,147 @@
+import { describe, expect, it } from 'vitest';
+import type { EnglishItem, EnglishItemKind } from '../english-types';
+import { englishItemFingerprint, englishItemSignature } from './english-item-fingerprint';
+
+const base = { skillId: 'en-words-a-d', source: 'own' } as const;
+const cat = { word: 'cat', picture: '🐱' };
+const dog = { word: 'dog', picture: '🐶' };
+const bee = { word: 'bee', picture: '🐝' };
+
+const oneOfEach: Record<EnglishItemKind, EnglishItem> = {
+  'listen-pick-picture': { ...base, kind: 'listen-pick-picture', word: 'cat', choices: [cat, dog] },
+  'match-pairs': { ...base, kind: 'match-pairs', pairs: [cat, dog, bee] },
+  'order-words': { ...base, kind: 'order-words', words: ['It', 'is', 'a', 'cat'] },
+  'fill-pattern': {
+    ...base,
+    kind: 'fill-pattern',
+    sentence: ['It', 'is', 'a', 'cat'],
+    blankIndex: 3,
+    options: ['cat', 'dog'],
+  },
+  'letter-pick': { ...base, kind: 'letter-pick', prompt: 'cat', choices: ['c', 'd'], answer: 'c' },
+  'trace-letter': { ...base, kind: 'trace-letter', letter: 'a', case: 'lower' },
+  'listen-choose-sentence': {
+    ...base,
+    kind: 'listen-choose-sentence',
+    sentence: 'I like cats.',
+    choices: ['I like cats.', 'I like dogs.'],
+  },
+  'read-and-answer': {
+    ...base,
+    kind: 'read-and-answer',
+    text: ['I have a cat.', 'It is black.'],
+    question: 'What color is the cat?',
+    choices: ['black', 'white'],
+    answer: 'black',
+  },
+  'same-initial-sound': {
+    ...base,
+    kind: 'same-initial-sound',
+    sound: 'b',
+    choices: [cat, dog, bee],
+    answers: ['bee'],
+  },
+  'true-false': {
+    ...base,
+    kind: 'true-false',
+    pictures: ['🐱'],
+    sentence: 'It is a cat.',
+    answer: true,
+  },
+  'number-pictures': {
+    ...base,
+    kind: 'number-pictures',
+    lines: ['I get up.', 'I eat.', 'I go.'],
+    pictures: ['a', 'b', 'c'],
+    order: [0, 1, 2],
+  },
+  'word-search': {
+    ...base,
+    kind: 'word-search',
+    rows: ['cat', 'xxx', 'dog'],
+    words: [
+      { ...cat, row: 0, col: 0, across: true },
+      { ...dog, row: 2, col: 0, across: true },
+    ],
+    showWords: true,
+  },
+  'sentence-builder': {
+    ...base,
+    kind: 'sentence-builder',
+    cards: ['I', 'see', 'a', 'cat'],
+    picture: '🐱',
+    showPicture: true,
+  },
+};
+
+type Patch = Record<string, unknown>;
+const fp = englishItemFingerprint;
+const fpWith = (kind: EnglishItemKind, patch: Patch): number =>
+  fp({ ...oneOfEach[kind], ...patch } as EnglishItem);
+
+describe('englishItemFingerprint', () => {
+  it.each(Object.entries(oneOfEach))('%s: signature names its kind', (kind, item) => {
+    expect(englishItemSignature(item).startsWith(`${kind}|`)).toBe(true);
+  });
+
+  it('gives every kind its own fingerprint, as an unsigned 32-bit number', () => {
+    const fps = Object.values(oneOfEach).map(fp);
+    expect(new Set(fps).size).toBe(fps.length);
+    for (const f of fps) {
+      expect(Number.isInteger(f)).toBe(true);
+      expect(f).toBeGreaterThanOrEqual(0);
+      expect(f).toBeLessThan(2 ** 32);
+    }
+  });
+
+  const dogFirst = [
+    { ...dog, row: 2, col: 0, across: true },
+    { ...cat, row: 0, col: 0, across: true },
+  ];
+  it.each<[EnglishItemKind, Patch]>([
+    ['listen-pick-picture', { choices: [dog, cat] }],
+    ['match-pairs', { pairs: [bee, cat, dog] }],
+    ['fill-pattern', { options: ['dog', 'cat', 'bee'] }],
+    ['letter-pick', { choices: ['d', 'c', 'k'] }],
+    ['same-initial-sound', { choices: [bee, dog] }],
+    ['number-pictures', { pictures: ['c', 'a', 'b'], order: [1, 2, 0] }],
+    ['word-search', { words: dogFirst }],
+    ['order-words', { skillId: 'en-alphabet-order', source: 'pack' }],
+  ])('%s: ignores choices, their order, the skill and the source', (kind, patch) => {
+    expect(fpWith(kind, patch)).toBe(fp(oneOfEach[kind]));
+  });
+
+  it('tells kinds apart even when the visible sentence is the same', () => {
+    expect(fp(oneOfEach['fill-pattern'])).not.toBe(fp(oneOfEach['order-words']));
+    const listen = fpWith('listen-choose-sentence', { sentence: 'It is a cat.' });
+    expect(listen).not.toBe(fp(oneOfEach['true-false']));
+  });
+
+  it.each<[EnglishItemKind, Patch]>([
+    ['listen-pick-picture', { word: 'dog' }],
+    ['match-pairs', { pairs: [cat, dog] }],
+    ['order-words', { words: ['It', 'is', 'a', 'dog'] }],
+    ['order-words', { question: 'What is this?' }],
+    ['order-words', { picture: '🐈' }],
+    ['fill-pattern', { blankIndex: 2 }],
+    ['fill-pattern', { question: 'What is this?' }],
+    ['fill-pattern', { picture: '🐱' }],
+    ['letter-pick', { answer: 'k' }],
+    ['letter-pick', { prompt: 'kite' }],
+    ['trace-letter', { case: 'upper' }],
+    ['trace-letter', { letter: 'b' }],
+    ['listen-choose-sentence', { sentence: 'I like dogs.' }],
+    ['read-and-answer', { question: 'Is it black?', answer: 'yes' }],
+    ['read-and-answer', { text: ['I have a dog.', 'It is black.'] }],
+    ['same-initial-sound', { answers: ['bee', 'bed'] }],
+    ['same-initial-sound', { sound: 'c', answers: ['cat'] }],
+    ['true-false', { answer: false }],
+    ['true-false', { pictures: ['🐶'] }],
+    ['true-false', { sentence: 'It is a dog.' }],
+    ['number-pictures', { lines: ['I eat.', 'I get up.', 'I go.'] }],
+    ['word-search', { words: [{ ...bee, row: 0, col: 0, across: true }] }],
+    ['sentence-builder', { cards: ['I', 'see', 'a', 'dog'] }],
+  ])('%s changes with the visible prompt or right answer: %o', (kind, patch) => {
+    expect(fpWith(kind, patch)).not.toBe(fp(oneOfEach[kind]));
+  });
+});
