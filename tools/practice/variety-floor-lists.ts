@@ -79,10 +79,9 @@ export const VARIETY_TODO: Readonly<Record<VarietyPhase, readonly string[]>> = {
     'meas-area-equal',
     'meas-area-rect',
   ],
-  // M4: the 7 meas-len-* forms meet the floor (≥ 2 shapes, ≥ 60 distinct per
-  // tier) — removed, TODO_CEILING 62 → 55. The ruler and mm forms stay: their
-  // dialog draws are also pinned in geometry-measurement-seed-equal.test.ts.
-  M4: ['meas-ruler-read', 'meas-mm-convert'],
+  // M4 done: the 7 meas-len-* forms (62 → 55), then meas-ruler-read and
+  // meas-mm-convert (55 → 53) meet the floor — removed from the list.
+  M4: [],
   M5: [
     'clock-read-minute',
     'times-order-digital',

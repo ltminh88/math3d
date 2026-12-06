@@ -14,6 +14,15 @@ export const LENGTH_STORY_VI = {
   askLenHowLongIn: 'Hỏi {item} dài bao nhiêu {toWord}?',
   lenMixedFromSingleStory:
     'Bạn {who} đo được {item} dài {n} {from}. Viết số đo đó thành ? {to} ? {to2}.',
+  rulerOwnCm:
+    'Bạn {who} muốn biết {item} của mình dài bao nhiêu nên đặt nó sát vạch 0 của thước kẻ.',
+  rulerOwnMm:
+    'Bạn {who} muốn biết {item} của mình dài bao nhiêu nên đặt nó sát vạch 0 của thước kẻ. Mỗi vạch nhỏ là 1 mm.',
+  rulerOwnShift: 'Bạn {who} đặt {item} lên thước kẻ nhưng không đặt ở vạch 0. Xem kĩ cả hai đầu.',
+  rulerOwnChoose:
+    'Bạn {who} đo {item} của mình bằng thước kẻ. Nhìn kĩ cả hai đầu rồi chọn độ dài đúng.',
+  compareCmMmKids: 'Bạn {p} đo {x} được {a} cm, bạn {q} đo {y} được {b} mm.',
+  diffCmMmKids: 'Bạn {p} đo {x} được {a} cm, bạn {q} đo {y} được {b} mm.',
   item_chalk: 'viên phấn',
   item_metreStick: 'thước mét',
   item_scarf: 'chiếc khăn quàng',
@@ -47,6 +56,15 @@ export const LENGTH_STORY_EN: Record<keyof typeof LENGTH_STORY_VI, string> = {
   askLenHowLongIn: 'How many {toWord} long is the {item}?',
   lenMixedFromSingleStory:
     '{who} measures the {item}: {n} {from}. Write that length as ? {to} ? {to2}.',
+  rulerOwnCm:
+    '{who} wants to know how long their {item} is, so they put it at the 0 mark of the ruler.',
+  rulerOwnMm:
+    '{who} wants to know how long their {item} is, so they put it at the 0 mark of the ruler. Each small mark is 1 mm.',
+  rulerOwnShift: '{who} puts the {item} on the ruler, but not at the 0 mark. Look at both ends.',
+  rulerOwnChoose:
+    '{who} measures their {item} with a ruler. Look at both ends, then pick the right length.',
+  compareCmMmKids: '{p} measures the {x}: {a} cm. {q} measures the {y}: {b} mm.',
+  diffCmMmKids: '{p} measures the {x}: {a} cm. {q} measures the {y}: {b} mm.',
   item_chalk: 'piece of chalk',
   item_metreStick: 'metre stick',
   item_scarf: 'scarf',

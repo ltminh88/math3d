@@ -10,6 +10,7 @@
 // it is in NEW_IN_PHASE_9 in catalog-seed-equal.test.ts.
 // Re-pinned in M4 (question-variety plan): the meas-len-* forms except
 // meas-len-add-sub gained a measured-object situation (one pickForm draw).
+// M4b: meas-ruler-read and meas-mm-convert gained a dialog-only measuring-child situation.
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-times-then-add': '72021f12',
   'wp-divide-then-add': '2696f460',
@@ -38,8 +39,8 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'geo-shape-count': '7ee6ce83',
   'geo-solid-identify': 'abbeb56f',
   'geo-solid-parts': '54cf96fc',
-  'meas-ruler-read': '7541a2cb',
-  'meas-mm-convert': '2faf3fb7',
+  'meas-ruler-read': '862f1c8e',
+  'meas-mm-convert': 'a2b21d12',
   'meas-gram': '37e2008b',
   'meas-ml': 'ac2e1f61',
   'meas-temperature': 'c16f4de2',
