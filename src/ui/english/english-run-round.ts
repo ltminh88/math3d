@@ -9,6 +9,7 @@ import { checkAnswer } from '../../english/engine/answer-check';
 import { englishItemFingerprint } from '../../english/engine/english-item-fingerprint';
 import { englishWrongFeedback } from '../../english/engine/english-wrong-feedback';
 import { freshPlannedItem } from '../../english/engine/fresh-english-item';
+import { pickPackItem } from '../../english/engine/pack-item-pick';
 import type { EnglishItem } from '../../english/english-types';
 import { skillKey } from '../../learning/fact-key';
 import { rewardPolicyFor } from '../../learning/reward-policy';
@@ -35,21 +36,15 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   // generating from it would throw on an empty pool.
   const unit =
     planned.source === 'review' ? (ctx.reviewUnitFor?.(planned.skillId) ?? ctx.unit) : ctx.unit;
-  // A stored pack item joins when its skill + kind (and picture fill or not) match the round.
-  const pictureFill = planned.pictureFill === true;
-  const packIndex = ctx.packItems.findIndex(
-    (p, i) =>
-      !ctx.usedPack.has(i) &&
-      p.skillId === planned.skillId &&
-      p.kind === planned.kind &&
-      (p.kind === 'fill-pattern' && p.picture !== undefined) === pictureFill,
-  );
+  // A stored pack item joins when its skill + kind (and picture fill or not) match the
+  // round, preferring one this child has not seen yet so surplus items rotate in.
+  const seen = [...(stat?.seen ?? []), ...ctx.shown];
+  const packIndex = pickPackItem(ctx.packItems, ctx.usedPack, planned, seen);
   let item: EnglishItem;
   if (packIndex >= 0) {
     ctx.usedPack.add(packIndex);
     item = ctx.packItems[packIndex] as EnglishItem;
   } else {
-    const seen = [...(stat?.seen ?? []), ...ctx.shown];
     item = freshPlannedItem(planned, tier, unit, learning.rng, seen).item;
   }
   // A pack item is remembered too, so a generated twin does not follow it.
