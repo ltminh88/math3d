@@ -30,7 +30,8 @@ class FakeSvgElement {
 
   /** Every descendant with this tag (and optional class). */
   findAll(tag: string, cls?: string): FakeSvgElement[] {
-    const self = this.tag === tag && (cls === undefined || this.attr('class') === cls) ? [this] : [];
+    const self =
+      this.tag === tag && (cls === undefined || this.attr('class') === cls) ? [this] : [];
     return [...self, ...this.children.flatMap((c) => c.findAll(tag, cls))];
   }
 }

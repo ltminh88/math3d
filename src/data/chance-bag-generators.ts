@@ -88,7 +88,9 @@ export const chanceBag: DataGenerator = (rng, tier) => {
     }
     const count = items.find((b) => b.colour === colour)?.count ?? 0;
     const step = chanceStep(rng, ref(eventOne, { colour: colourParam(colour) }), verdict);
-    return dataSceneItem('chance-bag', tier, ref(storyKey), [step], bagScene(items, 1, contents), [count]);
+    return dataSceneItem('chance-bag', tier, ref(storyKey), [step], bagScene(items, 1, contents), [
+      count,
+    ]);
   }
   if (tier === 2) {
     const colour = pick(rng, COLOURS);
@@ -125,7 +127,9 @@ export const chanceBag: DataGenerator = (rng, tier) => {
     }
     const count = items.find((b) => b.colour === colour)?.count ?? 0;
     const step = chanceStep(rng, ref(eventTwo, { colour: colourParam(colour) }), verdict);
-    return dataSceneItem('chance-bag', tier, ref(storyKey), [step], bagScene(items, 2, contents), [count]);
+    return dataSceneItem('chance-bag', tier, ref(storyKey), [step], bagScene(items, 2, contents), [
+      count,
+    ]);
   }
   // T3: draw 2, one of each of two colours — certain only when the bag holds exactly
   // those two items; possible when both colours are in the bag; impossible when one
