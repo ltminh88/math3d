@@ -38,10 +38,10 @@ Match (stage: sentence):
 - 2: My pencil is very long. · I need a new eraser. · I carry my pencil case. · This is my new notebook.
 - 3: My car is very fast. · I play with my blocks. · I have a new guitar. · I use the computer.
 - 5: The doctor is very kind. · Look at the firefighter.
-- 6: My mom is happy. · My brother is ten. · We are a big family.
-- 8: I open my mouth. · My arm is very big. · My finger is small.
+- 6: My mom is happy. · My brother is ten. · This is my family.
+- 8: I open my mouth. · I have two arms. · My finger is small.
 - 9: Our house is very big. · My bed is small.
-- 11: I like the cinema. · The bridge is very long.
+- 11: We go to the cinema. · The bridge is very long.
 - 12: My cat is very small. · We feed the goat.
 - 14: My dress is very long. · I wear a cap every day.
 - 15: I like rice. · We have bread for lunch.
@@ -125,3 +125,6 @@ still repeats 18/30: three sentences per board against a 10-sentence pool means 
 - Independent content review (recipe step 10) is for the reviewer.
 - `pack:check-overlap` not run (no pack on this machine, Q37) — run before deploy.
 - U12 builder own pool 4 (+1 only), see above.
+
+## Review round 1 (B1, N1, N2)
+Swapped three match rows: stage 8 `My arm is very big.` → `I have two arms.` (B1); stage 11 `I like the cinema.` → `We go to the cinema.` (N1); stage 6 `We are a big family.` → `This is my family.` (N2). None of the new lines exists elsewhere in `src/english/content`; vocabulary and board checks green, allow-lists unchanged. 3 clips regenerated, the 3 old mp3s and their `clips-look.json` entries removed; Q39 count unchanged. Repeat numbers above were measured before the swaps (same pool sizes).

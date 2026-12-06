@@ -4831,17 +4831,9 @@
       "text": "My brother is ten.",
       "hash": "f862feecc021"
     },
-    "we-are-a-big-family": {
-      "text": "We are a big family.",
-      "hash": "059462ec6f07"
-    },
     "i-open-my-mouth": {
       "text": "I open my mouth.",
       "hash": "61b80ea1724c"
-    },
-    "my-arm-is-very-big": {
-      "text": "My arm is very big.",
-      "hash": "09d21b7d6e5b"
     },
     "my-finger-is-small": {
       "text": "My finger is small.",
@@ -4854,10 +4846,6 @@
     "my-bed-is-small": {
       "text": "My bed is small.",
       "hash": "3a4b13be650e"
-    },
-    "i-like-the-cinema": {
-      "text": "I like the cinema.",
-      "hash": "fe1337cb811c"
     },
     "the-bridge-is-very-long": {
       "text": "The bridge is very long.",
@@ -4906,6 +4894,18 @@
     "i-paint-a-picture-at-school": {
       "text": "I paint a picture at school.",
       "hash": "df199968f33b"
+    },
+    "this-is-my-family": {
+      "text": "This is my family.",
+      "hash": "192c7ce81bfc"
+    },
+    "i-have-two-arms": {
+      "text": "I have two arms.",
+      "hash": "67eefcfd29af"
+    },
+    "we-go-to-the-cinema": {
+      "text": "We go to the cinema.",
+      "hash": "1f49a92513f7"
     }
   }
 }
