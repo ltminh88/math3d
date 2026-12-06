@@ -5,129 +5,29 @@
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
-import { exprBrackets, exprOrder } from './expression-generators';
-import { expressionChoiceStep, numberStep, reasoningItem, ref } from './reasoning-distractors';
+import { compareExpr } from './expr-compare-generators';
+import { evalExpr } from './expression-eval';
+import { bracketExpr, exprBrackets, exprOrder, orderExpr } from './expression-generators';
+import {
+  expressionChoiceStep,
+  numberStep,
+  pickName,
+  reasoningItem,
+  ref,
+} from './reasoning-distractors';
 import { MAX_NUMBER } from './reasoning-ranges';
 import type { ReasoningGenerator, ReasoningItem } from './reasoning-types';
 
-const ORDER_FORMS: readonly FormOption<'value' | 'compare-expr'>[] = [
+const ORDER_FORMS: readonly FormOption<'value' | 'compare-expr' | 'check'>[] = [
   { form: 'value', minTier: 1 },
   { form: 'compare-expr', minTier: 2 },
+  { form: 'check', minTier: 1 },
 ];
-const BRACKET_FORMS: readonly FormOption<'value' | 'convenient'>[] = [
+const BRACKET_FORMS: readonly FormOption<'value' | 'convenient' | 'story'>[] = [
   { form: 'value', minTier: 1 },
   { form: 'convenient', minTier: 2 },
+  { form: 'story', minTier: 1 },
 ];
-
-interface Side {
-  text: string;
-  value: number;
-  /** Value read strictly left to right, brackets ignored (the order slip). */
-  ltr: number;
-}
-
-const SIGNS = ['<', '=', '>'] as const;
-const signOf = (x: number, y: number): (typeof SIGNS)[number] =>
-  x < y ? '<' : x === y ? '=' : '>';
-
-/** One order expression: a + b × c, a − b × c, b × c − a or ab : b + d. */
-function orderSide(rng: Rng): Side {
-  const b = randInt(rng, 2, 9);
-  const c = randInt(rng, 2, 9);
-  const bc = b * c;
-  const shape = randInt(rng, 0, 3);
-  if (shape === 0) {
-    const a = randInt(rng, 1, MAX_NUMBER - bc);
-    return { text: `${a} + ${b} × ${c}`, value: a + bc, ltr: (a + b) * c };
-  }
-  if (shape === 1) {
-    const a = randInt(rng, bc, MAX_NUMBER);
-    return { text: `${a} − ${b} × ${c}`, value: a - bc, ltr: (a - b) * c };
-  }
-  if (shape === 2) {
-    const a = randInt(rng, 1, bc);
-    return { text: `${b} × ${c} − ${a}`, value: bc - a, ltr: bc - a };
-  }
-  const d = randInt(rng, 1, MAX_NUMBER - c);
-  return { text: `${bc} : ${b} + ${d}`, value: c + d, ltr: c + d };
-}
-
-/** m × s − u vs m × (s − u): here the brackets make the value smaller, by u × (m − 1). */
-function smallerBracketPair(rng: Rng): [Side, Side] {
-  for (let t = 0; t < 500; t++) {
-    const [m, s, u] = [randInt(rng, 2, 9), randInt(rng, 3, 30), randInt(rng, 1, 9)];
-    if (m * s > MAX_NUMBER || u >= s) continue;
-    const plain = { text: `${m} × ${s} − ${u}`, value: m * s - u, ltr: m * s - u };
-    return [plain, { text: `${m} × (${s} − ${u})`, value: m * (s - u), ltr: m * s - u }];
-  }
-  return [
-    { text: '4 × 9 − 3', value: 33, ltr: 33 },
-    { text: '4 × (9 − 3)', value: 24, ltr: 33 },
-  ];
-}
-
-/**
- * The same three numbers with and without brackets. Half the pairs are x + y × z vs
- * (x + y) × z or x × y + z vs x × (y + z) (brackets bigger), half m × s − u vs
- * m × (s − u) (brackets smaller), so "the side with brackets wins" is no shortcut.
- */
-function bracketPair(rng: Rng): [Side, Side] {
-  if (rng() < 0.5) return smallerBracketPair(rng);
-  for (let t = 0; t < 500; t++) {
-    const [x, y, z] = [randInt(rng, 2, 30), randInt(rng, 2, 9), randInt(rng, 2, 9)];
-    if (rng() < 0.5) {
-      if ((x + y) * z > MAX_NUMBER) continue;
-      const plain = { text: `${x} + ${y} × ${z}`, value: x + y * z, ltr: (x + y) * z };
-      return [plain, { text: `(${x} + ${y}) × ${z}`, value: (x + y) * z, ltr: (x + y) * z }];
-    }
-    const [m, s, u] = [y, x, z];
-    if (m * (s + u) > MAX_NUMBER) continue;
-    const plain = { text: `${m} × ${s} + ${u}`, value: m * s + u, ltr: m * s + u };
-    return [plain, { text: `${m} × (${s} + ${u})`, value: m * (s + u), ltr: m * s + u }];
-  }
-  return [
-    { text: '4 + 3 × 5', value: 19, ltr: 35 },
-    { text: '(4 + 3) × 5', value: 35, ltr: 35 },
-  ];
-}
-
-function twoSides(rng: Rng): [Side, Side] {
-  const left = orderSide(rng);
-  const wantEqual = rng() < 1 / 3;
-  let right = orderSide(rng);
-  for (
-    let t = 0;
-    wantEqual && t < 300 && (right.value !== left.value || right.text === left.text);
-    t++
-  )
-    right = orderSide(rng);
-  return [left, right];
-}
-
-function compareExpr(rng: Rng, tier: SkillTier): ReasoningItem {
-  const pair = rng() < 0.5 ? bracketPair(rng) : twoSides(rng);
-  const [left, right] = rng() < 0.5 ? pair : [pair[1], pair[0]];
-  const correct = signOf(left.value, right.value);
-  const trap = signOf(left.ltr, right.ltr);
-  return reasoningItem(
-    'expr-order',
-    tier,
-    ref('compareExpr', { left: left.text, right: right.text }),
-    [
-      {
-        kind: 'choice',
-        prompt: ref('askCompareExpr'),
-        options: SIGNS.map((s, i) => ({
-          id: `o${i}`,
-          label: ref('expr', { text: s }),
-          correct: s === correct,
-          ...(s === correct ? {} : { misconception: s === trap ? 'left-to-right' : 'wrong-sign' }),
-        })),
-      },
-    ],
-    [left.value, right.value],
-  );
-}
 
 /** Three terms where exactly one pair makes a round number; it sits apart from the start. */
 function convenientTerms(rng: Rng): { terms: number[]; op: '+' | '×'; pair: [number, number] } {
@@ -184,12 +84,161 @@ function convenient(rng: Rng, tier: SkillTier): ReasoningItem {
   );
 }
 
-export const exprOrderWithForms: ReasoningGenerator = (rng, tier) =>
-  pickForm(rng, tier, ORDER_FORMS) === 'compare-expr'
-    ? compareExpr(rng, tier)
-    : exprOrder(rng, tier);
+/** M1: "a classmate worked this out — right or wrong?" The claim is the right
+ * value half the time and the order slip otherwise. R319: the slip must be a
+ * real wrong value (0..100, not the answer) — the old code fell back to the
+ * right value whenever the slip was out of range, so ~90% of claims were true.
+ * Redraw the expression until the slip is usable, then flip a fair coin. */
+function exprCheck(rng: Rng, tier: SkillTier): ReasoningItem {
+  for (let t = 0; t < 100; t++) {
+    const e = orderExpr(rng, tier);
+    const trapOk = e.trap >= 0 && e.trap <= MAX_NUMBER && e.trap !== e.value;
+    if (!trapOk) continue;
+    const who = pickName(rng);
+    const claimed = rng() < 0.5 ? e.value : e.trap;
+    return reasoningItem(
+      'expr-order',
+      tier,
+      ref('exprCheck', { who, text: e.text, claimed }),
+      [
+        {
+          kind: 'verdict',
+          prompt: ref('askRightWrong'),
+          statement: ref('stmtEq', { text: e.text, value: claimed }),
+          answer: claimed === e.value,
+          ...(claimed === e.value
+            ? {}
+            : { fix: { prompt: ref('fixEq', { text: e.text }), answer: e.value } }),
+        },
+      ],
+      [e.part.value, e.value],
+    );
+  }
+  // Unreachable in practice (a usable slip shows up within a few draws):
+  // fall back to a true claim rather than an invalid one.
+  const e = orderExpr(rng, tier);
+  const who = pickName(rng);
+  return reasoningItem(
+    'expr-order',
+    tier,
+    ref('exprCheck', { who, text: e.text, claimed: e.value }),
+    [
+      {
+        kind: 'verdict',
+        prompt: ref('askRightWrong'),
+        statement: ref('stmtEq', { text: e.text, value: e.value }),
+        answer: true,
+      },
+    ],
+    [e.part.value, e.value],
+  );
+}
 
-export const exprBracketsWithForms: ReasoningGenerator = (rng, tier) =>
-  pickForm(rng, tier, BRACKET_FORMS) === 'convenient'
-    ? convenient(rng, tier)
-    : exprBrackets(rng, tier);
+/** M1: pick the expression that fits a short story, then work it out. The story key
+ * follows the bracket shape, so each shape is its own situation. R321 NB4: the
+ * Sub story redraws until the stash is at most 40 sweets, each gift at most 30
+ * and at least one sweet is left; the MulSub story redraws until the gift is at
+ * most 40 and at least one marble is left. R322 B4: the Div story redraws until
+ * each child has at most 40 sweets and the share is at most 40 (a+b ≤ 80 with
+ * c ≥ 2 already implies the share, but the check states it). R322 B2: the
+ * owner is never Bình, because the Sub/MulSub stories give sweets to Bình.
+ * R323 R4-B2: the MulSub story redraws until the child OWNS at most 40 marbles
+ * in total, c*(a+b) ≤ 40 (the gift alone was already capped, but the total
+ * reached 100). R323 nit: the story shape is drawn once and kept — redrawing
+ * the whole expression re-rolled the shape, so the unconstrained Mul shape
+ * crowded out Sub/Div (55/29/15% at T1/T2); the loop now retries within the
+ * same shape, so the shapes stay even. The budget is 300 tries because a
+ * same-shape retry accepts less often than a free re-roll. */
+function exprBracketsStory(rng: Rng, tier: SkillTier): ReasoningItem {
+  let e = bracketExpr(rng, tier);
+  const form = e.form;
+  for (let t = 0; t < 300; t++) {
+    const { a, b, c, d } = e.nums;
+    const ok =
+      e.form === form &&
+      (e.form === 1
+        ? a <= 40 && b <= 40 && e.value >= 1 && e.value <= 40
+        : e.form === 2
+          ? a <= 40 && b <= 30 && c <= 30 && e.value >= 1
+          : e.form === 3
+            ? c * (a + b) <= 40 && d <= 40 && e.value >= 1
+            : true);
+    if (ok) break;
+    e = bracketExpr(rng, tier);
+  }
+  const { a, b, c, d } = e.nums;
+  const [key, allTraps] = [
+    [
+      'exprBracketsStoryMul',
+      [
+        { value: `${a} + ${b} × ${c}`, misconception: 'ignore-brackets' as const },
+        { value: `${a} × (${b} + ${c})`, misconception: 'wrong-step' as const },
+        { value: `(${a} × ${b}) + ${c}`, misconception: 'wrong-step' as const },
+      ],
+    ],
+    [
+      'exprBracketsStoryDiv',
+      [
+        { value: `${a} + ${b} : ${c}`, misconception: 'ignore-brackets' as const },
+        { value: `(${a} + ${b}) × ${c}`, misconception: 'wrong-inverse' as const },
+        { value: `(${a} × ${b}) : ${c}`, misconception: 'wrong-step' as const },
+      ],
+    ],
+    [
+      'exprBracketsStorySub',
+      [
+        { value: `${a} − ${b} + ${c}`, misconception: 'ignore-brackets' as const },
+        { value: `${a} + (${b} + ${c})`, misconception: 'wrong-inverse' as const },
+        { value: `(${a} + ${b}) − ${c}`, misconception: 'wrong-step' as const },
+      ],
+    ],
+    [
+      'exprBracketsStoryMulSub',
+      [
+        { value: `${a} + ${b} × ${c} − ${d}`, misconception: 'ignore-brackets' as const },
+        // Adds d instead of subtracting it: always non-negative (grade 3 has
+        // no negative numbers) and never equal to the answer.
+        { value: `(${a} + ${b}) × (${c} + ${d})`, misconception: 'wrong-step' as const },
+        { value: `(${a} + ${b}) × ${c} + ${d}`, misconception: 'wrong-step' as const },
+      ],
+    ],
+  ][e.form] as [
+    string,
+    { value: string; misconception: 'ignore-brackets' | 'wrong-inverse' | 'wrong-step' }[],
+  ];
+  // A trap that evaluates to the correct value would mark a child wrong for
+  // the right number (e.g. Mul trap `a × (b + c)` when a == c). Drop such
+  // traps; the choice step still has 3–4 options (oracle allows 3).
+  const traps = allTraps.filter((t) => evalExpr(t.value) !== e.value);
+  // R322 B2: the Sub and MulSub stories give sweets to "Bình", so the owner
+  // must never be Bình — otherwise the child gives sweets to themself. (The
+  // Mul/Div stories use fixed names and ignore this param.)
+  let who = pickName(rng);
+  while (who === 'Bình') who = pickName(rng);
+  return reasoningItem(
+    'expr-brackets',
+    tier,
+    // R321 NB4: the Sub and MulSub stories name the child who owns the sweets
+    // (and the boxes) — the old stories opened with a nameless "Bạn có".
+    ref(key, { a, b, c, d, who, text: e.text }),
+    [
+      expressionChoiceStep(rng, ref('pickExpr'), e.text, traps),
+      numberStep(ref('askValue'), e.value),
+    ],
+    [e.part.value, e.value],
+  );
+}
+
+export const exprOrderWithForms: ReasoningGenerator = (rng, tier) => {
+  const form = pickForm(rng, tier, ORDER_FORMS);
+  if (form === 'compare-expr') return compareExpr(rng, tier);
+  if (form === 'check') return exprCheck(rng, tier);
+  return exprOrder(rng, tier);
+};
+
+export const exprBracketsWithForms: ReasoningGenerator = (rng, tier) => {
+  const form = pickForm(rng, tier, BRACKET_FORMS);
+  if (form === 'convenient') return convenient(rng, tier);
+  if (form === 'story') return exprBracketsStory(rng, tier);
+  return exprBrackets(rng, tier);
+};

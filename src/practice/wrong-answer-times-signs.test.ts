@@ -77,7 +77,22 @@ describe('Phase 9 explainers', () => {
   });
 
   it('choose-sign: a wrong sign the child can work out asks them to try it; else generic', () => {
-    for (const item of itemsWithStory('expr-choose-sign', 2, ['chooseSign'], 100)) {
+    // M1: the story forms carry the same `text` param, so the widened guard
+    // must explain them exactly like the bare form.
+    const sampled = itemsWithStory(
+      'expr-choose-sign',
+      2,
+      [
+        'chooseSign',
+        'chooseSignStoryAdd',
+        'chooseSignStorySub',
+        'chooseSignStoryMul',
+        'chooseSignStoryDiv',
+      ],
+      100,
+    );
+    expect(new Set(sampled.map((i) => i.story.key)).size).toBe(5);
+    for (const item of sampled) {
       const [lhs, c] = String(item.story.params?.text).split(' = ');
       const [a, b] = (lhs ?? '').split(' ? ').map(Number);
       const step = item.steps[0];

@@ -6,13 +6,11 @@ import { exprChooseSign } from './expr-choose-sign-generators';
 import { exprBracketsWithForms, exprOrderWithForms } from './expr-compare-convenient-generators';
 import { exprFromStory } from './expression-generators';
 import { chooseAllCorrect, tfExplain } from './logic-statement-generators';
+import { patternAdd, patternSkipCount, patternSub } from './pattern-generators';
 import type { ReasoningGenerator, ReasoningItem } from './reasoning-types';
 import { divRemCeil, divRemFloor } from './remainder-generators';
 import { timesMoreVsTimes } from './times-more-vs-times-generators';
 import {
-  patternAdd,
-  patternSkipCount,
-  patternSub,
   unknownAddSub,
   unknownAddSubWp,
   unknownMulDiv,

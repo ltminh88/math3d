@@ -61,7 +61,11 @@ describe('expr-choose-sign', () => {
         expect(item, `t${tier} #${seed}`).toBeDefined();
         if (!item) return;
         const where = `t${tier} #${seed} ${item.story.params?.text}`;
-        expect(item.story.key, where).toBe(tier === 3 ? 'chooseSignTwo' : 'chooseSign');
+        // M1: the one-line story form carries the same `text` param as the bare form.
+        const bare = tier === 3 ? 'chooseSignTwo' : 'chooseSign';
+        expect(item.story.key === bare || item.story.key.startsWith(`${bare}Story`), where).toBe(
+          true,
+        );
         const { nums, target } = parse(item);
         expect(nums, where).toHaveLength(tier === 3 ? 3 : 2);
         for (const n of nums.slice(1))

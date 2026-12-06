@@ -2,6 +2,7 @@
 // Word-problem context strings live in word-problem-context-strings.ts and are spread in.
 import { defineStrings } from '../i18n/i18n';
 import { reasoningFormatStrings } from './reasoning-format-strings';
+import { REASONING_EXTRA_EN, REASONING_EXTRA_VI } from './reasoning-strings-extra';
 import type { PromptRef } from './reasoning-types';
 import { WORD_PROBLEM_CONTEXT_EN, WORD_PROBLEM_CONTEXT_VI } from './word-problem-context-strings';
 
@@ -89,6 +90,7 @@ const vi = {
   item_fish: 'con cá',
   ...WORD_PROBLEM_CONTEXT_VI,
   ...reasoningFormatStrings.vi,
+  ...REASONING_EXTRA_VI,
 };
 
 const en: Record<keyof typeof vi, string> = {
@@ -173,6 +175,7 @@ const en: Record<keyof typeof vi, string> = {
   item_fish: 'fish',
   ...WORD_PROBLEM_CONTEXT_EN,
   ...reasoningFormatStrings.en,
+  ...REASONING_EXTRA_EN,
 };
 
 const rs = defineStrings('reasoning', { vi, en });

@@ -1,34 +1,10 @@
 // Test-only helpers (imported by *.test.ts): collect every number of an item and recompute the
 // truth of a statement or an expression text independently from the generators.
+
+import { evalExpr } from './expression-eval';
 import type { PromptRef, ReasoningItem } from './reasoning-types';
 
-/** Evaluates `12 + 3 × (8 − 2) : 3` with the usual order (× : before + −, brackets first). */
-export function evalExpr(text: string): number {
-  const tokens = text.match(/\d+|[+−×:()]/g) ?? [];
-  let i = 0;
-  const peek = () => tokens[i];
-  const atom = (): number => {
-    const tok = tokens[i++];
-    if (tok === '(') {
-      const v = sum();
-      i++;
-      return v;
-    }
-    return Number(tok);
-  };
-  const product = (): number => {
-    let v = atom();
-    while (peek() === '×' || peek() === ':') v = tokens[i++] === '×' ? v * atom() : v / atom();
-    return v;
-  };
-  const sum = (): number => {
-    let v = product();
-    while (peek() === '+' || peek() === '−')
-      v = tokens[i++] === '+' ? v + product() : v - product();
-    return v;
-  };
-  return sum();
-}
+export { evalExpr };
 
 /** Every number in a prompt's params, including numbers inside expression / pattern texts. */
 export function numbersOfPrompt(ref: PromptRef | undefined): number[] {
@@ -60,13 +36,19 @@ export function numbersOfItem(item: ReasoningItem): number[] {
   return out;
 }
 
-/** Truth of a statement label (stmtRem / stmtEq / stmtTimes / stmtMore), or undefined. */
+/** Truth of a statement label (stmtRem / stmtEq / stmtTimes / stmtMore, plus the M1
+ * worded twins stmtRemWords / stmtEqWords / stmtTimesWords / stmtMoreWords, which carry
+ * the same numbers), or undefined. */
 export function statementTruth(ref: PromptRef): boolean | undefined {
   const p = ref.params ?? {};
   const n = (k: string) => Number(p[k]);
-  if (ref.key === 'stmtRem') return n('q') * n('per') + n('r') === n('total') && n('r') < n('per');
-  if (ref.key === 'stmtEq') return evalExpr(String(p.text)) === n('value');
-  if (ref.key === 'stmtTimes') return n('small') * n('n') === n('big');
-  if (ref.key === 'stmtMore') return n('big') - n('small') === n('d');
+  if (ref.key === 'stmtRem' || ref.key === 'stmtRemWords')
+    return n('q') * n('per') + n('r') === n('total') && n('r') < n('per');
+  if (ref.key === 'stmtEq' || ref.key === 'stmtEqWords')
+    return evalExpr(String(p.text)) === n('value');
+  if (ref.key === 'stmtTimes' || ref.key === 'stmtTimesWords')
+    return n('small') * n('n') === n('big');
+  if (ref.key === 'stmtMore' || ref.key === 'stmtMoreWords')
+    return n('big') - n('small') === n('d');
   return undefined;
 }
