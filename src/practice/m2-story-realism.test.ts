@@ -126,6 +126,16 @@ function checkStory(skillId: string, item: ReasoningItem, text: string): void {
     for (const k of ['count', 'count1', 'count2'])
       if (params(item)[k] !== undefined) expect(num(item, k), where).toBeLessThanOrEqual(40);
   }
+  if (skillId === 'chance-bag') {
+    // R328 B5: the picture must match the text — pencils for the pencil
+    // story, marbles for the marble story.
+    const scene = (item as DataItem).scene;
+    if (scene?.kind === 'bag') {
+      expect(scene.contents, where).toBe(key === 'pencilStory' ? 'pencil' : 'marble');
+    } else {
+      throw new Error(`${where}: expected a bag scene`);
+    }
+  }
   if (skillId === 'table-fill-missing' && key === 'tableStoryClasses') {
     // R328 B4: one class has at most 35 children in an activity, so the
     // grade total (both classes) is at most 70. The numbers live in the
@@ -135,8 +145,7 @@ function checkStory(skillId: string, item: ReasoningItem, text: string): void {
       for (const r of [0, 1])
         for (const v of scene.rows[r] ?? [])
           if (v !== null) expect(v, where).toBeLessThanOrEqual(35);
-      for (const v of scene.rows[2] ?? [])
-        if (v !== null) expect(v, where).toBeLessThanOrEqual(70);
+      for (const v of scene.rows[2] ?? []) if (v !== null) expect(v, where).toBeLessThanOrEqual(70);
     } else {
       throw new Error(`${where}: expected a data-table scene`);
     }

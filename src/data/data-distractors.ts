@@ -42,11 +42,17 @@ export const tallyScene = (marks: readonly boolean[]): DataScene => ({
   minUnitPx: MIN_UNIT_PX,
 });
 
-/** A bag scene: how many marbles of each colour, and how many are drawn at once. */
-export const bagScene = (items: readonly BagItem[], pick: number): DataScene => ({
+/** A bag scene: how many of each colour, and how many are drawn at once.
+ *  `contents` says what is in the bag — marbles, or coloured pencils. */
+export const bagScene = (
+  items: readonly BagItem[],
+  pick: number,
+  contents: 'marble' | 'pencil' = 'marble',
+): DataScene => ({
   kind: 'bag',
   items,
   pick,
+  contents,
   minUnitPx: MIN_UNIT_PX,
 });
 

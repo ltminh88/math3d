@@ -48,6 +48,8 @@ const BAG_FORMS: readonly FormOption<'bag' | 'pencil'>[] = [
 export const chanceBag: DataGenerator = (rng, tier) => {
   const form = pickForm(rng, tier, BAG_FORMS);
   const storyKey = form === 'pencil' ? 'pencilStory' : 'bagStory';
+  // R328 B5: the picture matches the story — the pouch holds pencils.
+  const contents = form === 'pencil' ? 'pencil' : 'marble';
   const eventOne = form === 'pencil' ? 'pencilEventOne' : 'bagEventOne';
   const eventTwo = form === 'pencil' ? 'pencilEventTwo' : 'bagEventTwo';
   const eventMixed = form === 'pencil' ? 'pencilEventMixed' : 'bagEventMixed';
@@ -86,7 +88,7 @@ export const chanceBag: DataGenerator = (rng, tier) => {
     }
     const count = items.find((b) => b.colour === colour)?.count ?? 0;
     const step = chanceStep(rng, ref(eventOne, { colour: colourParam(colour) }), verdict);
-    return dataSceneItem('chance-bag', tier, ref(storyKey), [step], bagScene(items, 1), [count]);
+    return dataSceneItem('chance-bag', tier, ref(storyKey), [step], bagScene(items, 1, contents), [count]);
   }
   if (tier === 2) {
     const colour = pick(rng, COLOURS);
@@ -123,7 +125,7 @@ export const chanceBag: DataGenerator = (rng, tier) => {
     }
     const count = items.find((b) => b.colour === colour)?.count ?? 0;
     const step = chanceStep(rng, ref(eventTwo, { colour: colourParam(colour) }), verdict);
-    return dataSceneItem('chance-bag', tier, ref(storyKey), [step], bagScene(items, 2), [count]);
+    return dataSceneItem('chance-bag', tier, ref(storyKey), [step], bagScene(items, 2, contents), [count]);
   }
   // T3: draw 2, one of each of two colours — certain only when the bag holds exactly
   // those two items; possible when both colours are in the bag; impossible when one
@@ -167,7 +169,7 @@ export const chanceBag: DataGenerator = (rng, tier) => {
     ref(eventMixed, { colour1: colourParam(colour1), colour2: colourParam(colour2) }),
     verdict,
   );
-  return dataSceneItem('chance-bag', tier, ref(storyKey), [step], bagScene(items, 2), [
+  return dataSceneItem('chance-bag', tier, ref(storyKey), [step], bagScene(items, 2, contents), [
     count1,
     count2,
   ]);

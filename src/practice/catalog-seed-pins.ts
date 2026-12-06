@@ -108,7 +108,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'table-max-min': '67c1ab65',
   'table-sums': 'f4ee0204',
   'table-fill-missing': 'f1a4d9bb',
-  'chance-bag': '776a113e',
+  'chance-bag': '3f4304c4',
   'chance-dice': '952af86f',
   'meas-len-ladder': 'a71a84df',
   'meas-len-convert': '10ffb669',
