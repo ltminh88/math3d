@@ -1,7 +1,8 @@
 // Money pick-notes generator (split from money-generators.ts, M2 — no behavior change).
 import { pick, shuffle } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
-import { ref } from '../reasoning/reasoning-distractors';
+import { type FormOption, pickForm } from '../practice/item-form-picker';
+import { pickName, ref } from '../reasoning/reasoning-distractors';
 import {
   LETTERS,
   letterOptions,
@@ -40,7 +41,14 @@ function uniqueMinimal(notes: readonly number[], target: number, size: number): 
   return min === size && count === 1;
 }
 
+/** M2: a second situation — the same notes, picked to pay for one thing bought. */
+const PICK_FORMS: readonly FormOption<'plain' | 'buy'>[] = [
+  { form: 'plain', minTier: 1 },
+  { form: 'buy', minTier: 1 },
+];
+
 export const moneyPickNotes: MoneyGenerator = (rng, tier) => {
+  const form = pickForm(rng, tier, PICK_FORMS);
   const shown = PICK_SHOWN[tier];
   const answerSize = tier === 1 ? 2 : (pick(rng, tier === 2 ? [2, 3] : [2, 3, 4]) as number);
   // Answer notes: distinct denominations, so a value identifies its card unambiguously.
@@ -72,12 +80,9 @@ export const moneyPickNotes: MoneyGenerator = (rng, tier) => {
     ref(tier === 3 ? 'askPickFewest' : 'askPick', { target: formatMoney(target) }),
     options,
   );
-  return moneySceneItem(
-    'money-pick-notes',
-    tier,
-    ref('pickStory'),
-    [step],
-    notesScene(sceneNotes),
-    [target],
-  );
+  const story =
+    form === 'buy'
+      ? ref('pickStoryBuy', { name: pickName(rng), target: formatMoney(target) })
+      : ref('pickStory');
+  return moneySceneItem('money-pick-notes', tier, story, [step], notesScene(sceneNotes), [target]);
 };

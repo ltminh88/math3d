@@ -3,6 +3,7 @@
 import { defineStrings } from '../i18n/i18n';
 import { formatNumber } from '../numbers/numbers-format';
 import type { PromptRef } from '../reasoning/reasoning-types';
+import { moneyExtraStrings } from './money-strings-extra';
 
 /** Money amounts reuse the shared SGK formatter (phase 07): 10000 → "10 000". */
 export function formatMoney(n: number): string {
@@ -52,6 +53,8 @@ const vi = {
     '{name} mua {count1} {item1} giá {price1} đồng và {count2} {item2} giá {price2} đồng.',
   wpLeftStory: '{name} có {have} đồng. {name} mua {count} {item}. Mỗi {item} giá {price} đồng.',
   askWpLeft: '{name} còn lại bao nhiêu đồng?',
+  // M2 second situations (money-strings-extra.ts).
+  ...moneyExtraStrings.vi,
 };
 
 const en = {
@@ -95,6 +98,8 @@ const en = {
   wpLeftStory:
     '{name} has {have} dong. {name} buys {count} {item}. Each {item} costs {price} dong.',
   askWpLeft: 'How much does {name} have left?',
+  // M2 second situations (money-strings-extra.ts).
+  ...moneyExtraStrings.en,
 };
 
 const ms = defineStrings('money', { vi, en });

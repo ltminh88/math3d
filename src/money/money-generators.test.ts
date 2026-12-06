@@ -60,7 +60,7 @@ const ORACLE: Record<string, (i: MoneyItem, tier: SkillTier) => void> = {
     if (tier === 2) expect(notes).toHaveLength(4);
     if (tier === 3) expect(notes).toHaveLength(5);
     expect(targetOfPick(i)).toBeLessThanOrEqual(TOTAL_MAX);
-    expect(i.story.key).toBe('pickStory');
+    expect(['pickStory', 'pickStoryBuy']).toContain(i.story.key);
     const prompt = i.steps[0]?.prompt.key;
     if (tier === 3) expect(prompt).toBe('askPickFewest');
     else expect(prompt).toBe('askPick');
