@@ -85,3 +85,9 @@ Từ vựng mới; 18 chặng look-wb chưa mở; truyện tranh look-wb (xem Q3
 - Q36 toán làm tới M5, đo lại rồi anh quyết làm tiếp M6–M8.
 - Q37 kiểm trùng câu sách trước khi deploy như hiện nay. Q38 CEC giữ câu theo chữ cái, chỉ thêm câu mẫu 6→9, câu ôn 4→6.
 - Kế hoạch đã duyệt. Bắt đầu cùng lúc E1 và M0.
+- Q39 (2026-12-06, "cho sửa"): `tools/english-audio/collect-items.test.ts:57` đếm tổng câu cần tiếng đọc được đổi theo số câu mới (E4).
+- Q40 (2026-12-06, "cho nới"): trần T20 bài B4 thành ≤ 37/60 trong PR M1 (rng xáo do câu mới, kho câu tăng gấp đôi).
+- Q41 (2026-12-06, "ok"): LOOK Starter thêm 3 câu hỏi tuổi "How old are you?" → "I am seven/eight/nine." để lên 9 câu.
+- 2026-12-06 anh "ok": khi muse-min chạm 98%, reviewer làm nốt #184 (M2); muse-88 nhận M3–M5 song song với E4b–E7.
+- Q42 (2026-12-06, "ok cho cả 2"): PR M2 được sửa `wrong-answer-data.test.ts` (sửa lỗi "data.i:swim") và `table-generators` T3 chấp nhận bảng 3 hoặc 5 dòng.
+- Q43 = Telegram [Q24] (2026-12-06, "cho"): E5 được sửa 2 test trong `item-generators.test.ts` (tra bài đọc theo bài) và `collect-items.test.ts:57` (số câu). Từ đây đánh số câu hỏi theo số trên Telegram.
