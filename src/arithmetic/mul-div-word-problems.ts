@@ -33,12 +33,16 @@ export const BIG_TIMES = [
   { story: 'wpMulTimesStudents', ask: 'askTotalStudents' },
 ] as const;
 
-/** One step: n boxes with the same count in each (2-digit product ≤ 40 — R325:
- * a named child owns at most 40 things, so the pair is drawn for the word
- * problem instead of reusing pickMulPair's ≤ 99 range. T1 keeps no carry
- * (ones < 10), T2 keeps one carry (ones 10–19); T3 would need two carries
- * (ones ≥ 20), which cannot fit a total ≤ 40, so it keeps one carry too —
- * the bare mul-2d-1d T3 keeps two carries. */
+/** Collective owners for the T3 word problem (R326): a class owns the boxes,
+ * so the two-carry pair fits — a named child never owns more than 40 things.
+ * T1 keeps no carry (ones < 10), T2 keeps one carry (ones 10–19); T3 keeps
+ * two carries (ones ≥ 20) like the bare mul-2d-1d T3. */
+const MUL_WP_CLASSES = ['Lớp 3A', 'Lớp 3B', 'Lớp 3C'] as const;
+
+/** One step: n boxes with the same count in each. T1/T2 totals are capped at
+ * 40 (a named child's things, R325); T3 belongs to a class (R326) and may
+ * reach 99, the skill cap. The pair is drawn for the word problem instead of
+ * reusing pickMulPair's ≤ 99 range, so the tier's carry rule stays exact. */
 /** M2: a second situation — the same items lined up in rows instead of boxes. */
 const MUL_WP_FORMS: readonly FormOption<'groups' | 'rows'>[] = [
   { form: 'groups', minTier: 1 },
@@ -48,21 +52,24 @@ const MUL_WP_FORMS: readonly FormOption<'groups' | 'rows'>[] = [
 const mulWp2d: ReasoningGenerator = (rng, tier) => {
   const form = pickForm(rng, tier, MUL_WP_FORMS);
   // Fallback pair by tier (the loop above always finds one in practice):
-  // T1 no carry, T2/T3 one carry, total ≤ 40 either way.
-  let per = tier === 1 ? 12 : 15;
-  let n = 2;
+  // T1 no carry, T2 one carry, T3 two carries; T1/T2 totals ≤ 40, T3 ≤ 99.
+  let per = tier === 1 ? 12 : tier === 2 ? 15 : 15;
+  let n = tier === 3 ? 4 : 2;
+  const cap = tier === 3 ? 99 : 40;
   for (let t = 0; t < 500; t++) {
-    const a = randInt(rng, 11, 40);
+    const a = randInt(rng, 11, cap);
     const b = randInt(rng, 2, 9);
-    if (a * b > 40) continue;
+    if (a * b > cap) continue;
     const ones = (a % 10) * b;
     if (tier === 1 && ones >= 10) continue;
-    if (tier !== 1 && (ones < 10 || ones >= 20)) continue;
+    if (tier === 2 && (ones < 10 || ones >= 20)) continue;
+    if (tier === 3 && ones < 20) continue;
     per = a;
     n = b;
     break;
   }
-  const name = pickName(rng);
+  // R326: T3 belongs to a class; T1/T2 belong to a named child.
+  const name = tier === 3 ? pick(rng, MUL_WP_CLASSES) : pickName(rng);
   const item = pickNoun(rng);
   const story =
     form === 'rows'

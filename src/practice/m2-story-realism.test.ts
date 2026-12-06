@@ -8,9 +8,10 @@
 // are capped; tally / table / chance stories name no child (class, group and bag
 // counts may be larger — the table cells reach 99, class totals 120); the T3
 // unknown stories hide the total as a sum of two children's counts, so each
-// child's share is capped. The mul-2d-1d-wp T3 pair keeps one carry (ones
-// 10–19): two carries (ones ≥ 20) cannot fit a total ≤ 40, while the bare
-// mul-2d-1d T3 keeps two carries.
+// child's share is capped. The mul-2d-1d-wp T3 pair keeps two carries (ones
+// ≥ 20) and belongs to a class (R326: Lớp 3A/3B/3C), so its total may reach
+// 99; T1/T2 belong to a named child and stay ≤ 40. The bare mul-2d-1d T3
+// also keeps two carries.
 import { describe, expect, it } from 'vitest';
 import { renderArithmeticPrompt } from '../arithmetic/arithmetic-strings';
 import { renderDataPrompt } from '../data/data-strings';
@@ -67,7 +68,7 @@ const render = (skillId: string, prompt: PromptRef): string => {
   return renderArithmeticPrompt(prompt);
 };
 
-function checkStory(skillId: string, item: ReasoningItem, text: string): void {
+function checkStory(skillId: string, item: ReasoningItem, text: string, tier: SkillTier): void {
   const key = item.story.key;
   const where = `${skillId} ${key}`;
   // (d) No story ends with "còn lại 0".
@@ -86,7 +87,13 @@ function checkStory(skillId: string, item: ReasoningItem, text: string): void {
   }
   // (a) A named child's own things are at most 40.
   if (skillId === 'mul-2d-1d-wp') {
-    expect(num(item, 'per') * num(item, 'n'), where).toBeLessThanOrEqual(40);
+    if (tier === 3) {
+      // R326: the T3 owner is a class, so the total may reach 99.
+      expect(String(params(item).name), where).toMatch(/^Lớp 3[ABC]$/);
+      expect(num(item, 'per') * num(item, 'n'), where).toBeLessThanOrEqual(99);
+    } else {
+      expect(num(item, 'per') * num(item, 'n'), where).toBeLessThanOrEqual(40);
+    }
   }
   if (skillId === 'div-2d-1d-wp') {
     expect(num(item, 'a'), where).toBeLessThanOrEqual(40);
@@ -94,8 +101,7 @@ function checkStory(skillId: string, item: ReasoningItem, text: string): void {
   if (skillId === 'money-change-back' || skillId === 'money-wp') {
     // Money is đồng; only the bought-item counts are capped.
     for (const k of ['count', 'count1', 'count2'])
-      if (params(item)[k] !== undefined)
-        expect(num(item, k), where).toBeLessThanOrEqual(40);
+      if (params(item)[k] !== undefined) expect(num(item, k), where).toBeLessThanOrEqual(40);
   }
   if (skillId === 'unknown-add-sub-wp') {
     if (key === 'unknownWpSubBags' || key === 'unknownWpSubPack') {
@@ -133,7 +139,7 @@ describe('M2 story realism (R325)', () => {
         for (let seed = 0; seed < SEEDS; seed++) {
           const item = itemForSkill(skillId, mulberry32(seed), tier) as ReasoningItem;
           seen.add(item.story.key);
-          checkStory(skillId, item, render(skillId, item.story));
+          checkStory(skillId, item, render(skillId, item.story), tier);
           for (const p of allPrompts(item))
             expect(render(skillId, p), `${skillId} ${item.story.key}`).not.toMatch(/còn lại 0/);
         }
