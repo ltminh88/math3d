@@ -1,8 +1,10 @@
 // M1 (R311): second situations for div-rem-floor and the three pattern forms.
 // The expression forms live in m1-second-situations-expr.test.ts (split, R319).
 import { describe, expect, it } from 'vitest';
+import { setLanguage } from '../i18n/i18n';
 import type { SkillTier } from '../learning/skill-tiers';
 import { rendersFully, storyKeys, TIERS, termsOf, withStory } from './m1-test-helpers';
+import { renderPrompt } from './reasoning-strings';
 import type { ReasoningStep } from './reasoning-types';
 
 describe('M1 second situations', () => {
@@ -129,6 +131,12 @@ describe('M1 second situations', () => {
         expect(terms.every((t) => t % d === 0)).toBe(true);
         expect(terms[1]).toBeLessThan(terms[0] as number);
         expect(Number(item.story.params?.start)).toBe(terms[0]);
+        // R322 N5: the first term is the starting count, not "what is left"
+        // — the lead-in says so, as the pattern-sub story already does.
+        setLanguage('vi');
+        const text = renderPrompt(item.story);
+        expect(text).toContain('lúc đầu và sau mỗi ngày');
+        expect(text).not.toContain('còn lại');
         rendersFully(item);
       }
     }

@@ -20,7 +20,7 @@ export const REASONING_EXTRA_VI = {
   patternSkipStoryUp:
     'Bạn An đếm tiếp số cam theo từng túi, mỗi túi có {d} quả cam. Số cam đếm được là: {terms}',
   patternSkipStoryDown:
-    'Rổ có {start} quả cam. Mỗi ngày bạn An lấy ra {d} quả. Số cam còn lại là: {terms}',
+    'Rổ có {start} quả cam. Mỗi ngày bạn An lấy ra {d} quả. Số cam lúc đầu và sau mỗi ngày là: {terms}',
   // expr-order: "a classmate worked this out — right or wrong?"
   exprCheck: 'Bạn {who} tính {text} được {claimed}.',
   askRightWrong: 'Đúng hay sai?',
@@ -76,13 +76,13 @@ export const REASONING_EXTRA_VI = {
   chooseSignTwoStoryDivSub:
     'Chia đều {x} {item} cho {y} bạn, bạn {who} được {r} {item}. Bạn {who} cho đi {z} {item}. Còn lại {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryDivMul:
-    'Chia đều {x} {item} cho {y} bạn, bạn {who} được {r} {item}. Cả nhóm có {z} bạn, kể cả bạn {who}, mỗi bạn có {r} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
+    'Chia đều {x} {item} cho {y} bạn, bạn {who} được {r} {item}. Bạn {who} có {z} hộp, mỗi hộp {r} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryDivDiv:
     'Chia đều {x} {item} cho {y} bạn, bạn {who} được {r} {item}. Bạn {who} chia đều {r} {item} cho {z} bạn. Mỗi bạn được {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryAddMul:
     'Bạn {who} có {z} {item}. Bạn {who} mua thêm {x} hộp, mỗi hộp {y} {item}, được {r} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
   chooseSignTwoStorySubMul:
-    'Bạn {who} có {z} {item}. Bạn {who} cho đi {x} hộp, mỗi hộp {y} {item}, tất cả {r} {item}. Còn lại {target} {item}. Phép tính: {text}.',
+    'Bạn {who} có {z} {item}. Bạn {who} xếp {r} {item} vào {x} hộp, mỗi hộp {y} {item}, rồi cho đi. Còn lại {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryAddDiv:
     'Bạn {who} có {z} {item}. Cô giáo chia đều {x} {item} cho {y} bạn, bạn {who} được {r} {item}. Bây giờ bạn {who} có {target} {item}. Phép tính: {text}.',
   chooseSignTwoStorySubDiv:
@@ -105,7 +105,7 @@ export const REASONING_EXTRA_EN: Record<keyof typeof REASONING_EXTRA_VI, string>
   patternSkipStoryUp:
     'An keeps counting the oranges bag by bag, with {d} in each bag. The oranges counted are: {terms}',
   patternSkipStoryDown:
-    'The basket has {start} oranges. Each day An takes out {d} oranges. The oranges left are: {terms}',
+    'The basket has {start} oranges. Each day An takes out {d} oranges. The oranges at the start and after each day are: {terms}',
   exprCheck: '{who} works out {text} and gets {claimed}.',
   askRightWrong: 'Right or wrong?',
   exprBracketsStoryMul:
@@ -153,13 +153,13 @@ export const REASONING_EXTRA_EN: Record<keyof typeof REASONING_EXTRA_VI, string>
   chooseSignTwoStoryDivSub:
     'Share {x} {item} equally between {y} friends, and {who} gets {r} {item}. {who} gives away {z} {item}. {who} has {target} {item} left. The calculation is: {text}.',
   chooseSignTwoStoryDivMul:
-    'Share {x} {item} equally between {y} friends, and {who} gets {r} {item}. The whole group has {z} friends, including {who}, and each friend has {r} {item}. In all there are {target} {item}. The calculation is: {text}.',
+    'Share {x} {item} equally between {y} friends, and {who} gets {r} {item}. {who} has {z} boxes, each with {r} {item}. In all there are {target} {item}. The calculation is: {text}.',
   chooseSignTwoStoryDivDiv:
     'Share {x} {item} equally between {y} friends, and {who} gets {r} {item}. {who} shares {r} {item} equally between {z} friends. Each friend gets {target} {item}. The calculation is: {text}.',
   chooseSignTwoStoryAddMul:
     '{who} has {z} {item}. {who} buys {x} boxes, with {y} {item} in each box, and {r} {item} in all. In all {who} has {target} {item}. The calculation is: {text}.',
   chooseSignTwoStorySubMul:
-    '{who} has {z} {item}. {who} gives away {x} boxes, with {y} {item} in each box, {r} {item} in all. {who} has {target} {item} left. The calculation is: {text}.',
+    '{who} has {z} {item}. {who} packs {r} {item} into {x} boxes, with {y} {item} in each box, then gives them away. {who} has {target} {item} left. The calculation is: {text}.',
   chooseSignTwoStoryAddDiv:
     '{who} has {z} {item}. The teacher shares {x} {item} equally between {y} friends, and {who} gets {r} {item}. Now {who} has {target} {item}. The calculation is: {text}.',
   chooseSignTwoStorySubDiv:

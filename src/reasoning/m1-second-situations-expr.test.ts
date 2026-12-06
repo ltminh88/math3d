@@ -99,14 +99,17 @@ describe('M1 second situations: expressions', () => {
     }
   });
 
-  it('expr-brackets: Sub/MulSub stories name the child and keep the numbers small (R321 NB4)', () => {
+  it('expr-brackets: Sub/Div/MulSub stories name the child and keep the numbers small (R321 NB4, R322 B4)', () => {
     // Sub: the stash is at most 40 sweets, each gift at most 30, and at least
     // one sweet is left; the story opens with the child's name, not "Bạn có".
     // MulSub: the gift is at most 40 marbles, at least one is left, and the
-    // story names who owns the boxes.
+    // story names who owns the boxes. Div (R322 B4): each child has at most
+    // 40 sweets and the share is at most 40.
     const subs = withStory('expr-brackets', 1, 'exprBracketsStorySub');
+    const divs = withStory('expr-brackets', 1, 'exprBracketsStoryDiv');
     const mulSubs = withStory('expr-brackets', 3, 'exprBracketsStoryMulSub');
     expect(subs.length).toBeGreaterThan(0);
+    expect(divs.length).toBeGreaterThan(0);
     expect(mulSubs.length).toBeGreaterThan(0);
     for (const item of subs.slice(0, 30)) {
       const a = Number(item.story.params?.a);
@@ -123,6 +126,19 @@ describe('M1 second situations: expressions', () => {
       const text = renderPrompt(item.story);
       expect(text).toMatch(/^Bạn \S+ có \d+ cái kẹo/);
     }
+    for (const item of divs.slice(0, 30)) {
+      const a = Number(item.story.params?.a);
+      const b = Number(item.story.params?.b);
+      expect(a).toBeLessThanOrEqual(40);
+      expect(b).toBeLessThanOrEqual(40);
+      const last = item.steps[item.steps.length - 1] as ReasoningStep;
+      if (last.kind !== 'number') throw new Error('brackets story needs a value step');
+      expect(last.answer).toBeGreaterThanOrEqual(1);
+      expect(last.answer).toBeLessThanOrEqual(40);
+      setLanguage('vi');
+      const text = renderPrompt(item.story);
+      expect(text).toMatch(/Bạn An có \d+ cái kẹo, bạn Bình có \d+ cái kẹo/);
+    }
     for (const item of mulSubs.slice(0, 30)) {
       const d = Number(item.story.params?.d);
       expect(d).toBeLessThanOrEqual(40);
@@ -132,6 +148,24 @@ describe('M1 second situations: expressions', () => {
       setLanguage('vi');
       const text = renderPrompt(item.story);
       expect(text).toMatch(/Bạn \S+ có \d+ hộp/);
+    }
+  });
+
+  it('expr-brackets: the owner is never Bình — the stories give sweets to Bình (R322 B2)', () => {
+    // The Sub/MulSub stories give sweets to "Bình", so a child named Bình
+    // would give sweets to themself (5.1% of Sub, 5.8% of MulSub stories).
+    const subs = items('expr-brackets', 1, 2000).filter(
+      (i) => i.story.key === 'exprBracketsStorySub',
+    );
+    const mulSubs = items('expr-brackets', 3, 2000).filter(
+      (i) => i.story.key === 'exprBracketsStoryMulSub',
+    );
+    expect(subs.length).toBeGreaterThan(0);
+    expect(mulSubs.length).toBeGreaterThan(0);
+    for (const item of [...subs, ...mulSubs]) {
+      expect(item.story.params?.who).not.toBe('Bình');
+      setLanguage('vi');
+      expect(renderPrompt(item.story)).not.toMatch(/Bạn Bình[^.]*cho Bình/);
     }
   });
 

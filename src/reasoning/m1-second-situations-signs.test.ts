@@ -166,17 +166,106 @@ describe('M1 second situations: signs', () => {
     }
   });
 
-  it('expr-choose-sign: tier-3 MulMul/DivMul totals count the child in the group (R321 NB2)', () => {
+  it('expr-choose-sign: tier-3 MulMul totals count the child in the group (R321 NB2)', () => {
     // "Có {z} bạn, mỗi bạn cũng có {r}" reads as z OTHER friends, so the
     // true total was (z+1)×r; the group must include the child.
     const drawn = items('expr-choose-sign', 3, 2000);
-    const both = drawn.filter((i) =>
-      ['chooseSignTwoStoryMulMul', 'chooseSignTwoStoryDivMul'].includes(i.story.key),
-    );
-    expect(both.length).toBeGreaterThan(0);
-    for (const item of both.slice(0, 20)) {
+    const mulMul = drawn.filter((i) => i.story.key === 'chooseSignTwoStoryMulMul');
+    expect(mulMul.length).toBeGreaterThan(0);
+    for (const item of mulMul.slice(0, 20)) {
       setLanguage('vi');
       expect(renderPrompt(item.story)).toContain('kể cả');
+    }
+  });
+
+  it('expr-choose-sign: tier-3 DivMul never changes the friend count mid-story (R322 B1)', () => {
+    // The old second sentence said "Cả nhóm có {z} bạn" after the first said
+    // the sharing was among {y} friends — 100% of DivMul stories changed the
+    // count. The story now counts boxes instead.
+    const drawn = items('expr-choose-sign', 3, 2000);
+    const divMul = drawn.filter((i) => i.story.key === 'chooseSignTwoStoryDivMul');
+    expect(divMul.length).toBeGreaterThan(0);
+    for (const item of divMul.slice(0, 20)) {
+      setLanguage('vi');
+      const text = renderPrompt(item.story);
+      expect(text).not.toContain('Cả nhóm');
+      expect(text).toContain('hộp');
+      // Exactly one friend count in the whole story (the first sharing).
+      expect(text.match(/(\d+) bạn/g)?.length).toBe(1);
+    }
+  });
+
+  it('expr-choose-sign: tier-3 stories keep a child to at most 40 things (R322 B3)', () => {
+    // 20.8% of tier-3 stories gave one child more than 40 things (mainly
+    // MulAdd, MulSub, AddMul); the intermediate amount and the answer are
+    // now both capped at 40 for stories (bare keeps the full range).
+    const doubles = items('expr-choose-sign', 3, 2000).filter((i) =>
+      i.story.key.startsWith('chooseSignTwoStory'),
+    );
+    expect(doubles.length).toBeGreaterThan(100);
+    for (const item of doubles) {
+      expect(Number(item.story.params?.r)).toBeLessThanOrEqual(40);
+      expect(Number(item.story.params?.target)).toBeLessThanOrEqual(40);
+    }
+  });
+
+  it('expr-choose-sign: tier-2 signs stay near half ×/: after the story caps (R322 N1)', () => {
+    // Redrawing the sign on a rejected +/− story pushed ×/: to 74% at tier 2;
+    // the sign is now drawn once, so the share must be near half.
+    const drawn = items('expr-choose-sign', 2, 2000);
+    expect(drawn.length).toBeGreaterThan(1000);
+    let product = 0;
+    for (const item of drawn) {
+      const step = item.steps[0] as ReasoningStep;
+      if (step.kind !== 'choice') throw new Error('choose-sign needs a choice step');
+      const sign = step.options.find((o) => o.correct)?.label.params?.text as string;
+      if (sign === '×' || sign === ':') product++;
+    }
+    const share = product / drawn.length;
+    expect(share).toBeGreaterThan(0.35);
+    expect(share).toBeLessThan(0.65);
+  });
+
+  it('expr-choose-sign: a sharing in a story gives at least 2 per friend/box (R322 N2)', () => {
+    // "6 viên bi vào 6 hộp, mỗi hộp 1 viên" reads as degenerate — every
+    // division result in a story is at least 2.
+    const singles = [1, 2].flatMap((tier) =>
+      withStories('expr-choose-sign', tier as SkillTier, ['chooseSignStoryDiv']),
+    );
+    expect(singles.length).toBeGreaterThan(20);
+    for (const item of singles) expect(Number(item.story.params?.c)).toBeGreaterThanOrEqual(2);
+    const doubles = items('expr-choose-sign', 3, 2000).filter((i) =>
+      i.story.key.startsWith('chooseSignTwoStory'),
+    );
+    expect(doubles.length).toBeGreaterThan(100);
+    for (const item of doubles) {
+      const suffix = item.story.key.replace('chooseSignTwoStory', '');
+      const o1 = suffix.slice(0, 3);
+      const o2 = suffix.slice(3);
+      const r = Number(item.story.params?.r);
+      const target = Number(item.story.params?.target);
+      // A division result is the intermediate amount when the division is
+      // the first blank or computes first, otherwise the answer.
+      if (o1 === 'Div') expect(r, item.story.key).toBeGreaterThanOrEqual(2);
+      if (o2 === 'Div') {
+        if (o1 === 'Add' || o1 === 'Sub') expect(r, item.story.key).toBeGreaterThanOrEqual(2);
+        else expect(target, item.story.key).toBeGreaterThanOrEqual(2);
+      }
+    }
+  });
+
+  it('expr-choose-sign: the SubMul story packs the boxes before giving them away (R322 N6)', () => {
+    // The old story gave away boxes never said to exist ("cho đi {x} hộp"
+    // after only saying the child had {z} loose items).
+    const subs = items('expr-choose-sign', 3, 2000).filter(
+      (i) => i.story.key === 'chooseSignTwoStorySubMul',
+    );
+    expect(subs.length).toBeGreaterThan(0);
+    for (const item of subs.slice(0, 20)) {
+      setLanguage('vi');
+      const text = renderPrompt(item.story);
+      expect(text).toContain('xếp');
+      expect(text).toContain('rồi cho đi');
     }
   });
 

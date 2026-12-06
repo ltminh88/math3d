@@ -98,26 +98,48 @@ function singleStoryRef(rng: Rng, op: Sign, a: number, b: number, c: number): Pr
   return ref(SINGLE_STORY_KEY[op], base);
 }
 
+// R322 N1: the sign is drawn ONCE before the retry loop. Before, a rejected
+// +/− story redrew the sign too, so ×/: survived more often (74% at tier 2
+// instead of ~50%). Fallback triples are valid for their sign (exactly one
+// sign gives the answer).
+const SINGLE_FALLBACK: Record<Sign, [number, number, number]> = {
+  '+': [6, 3, 9],
+  '−': [9, 3, 6],
+  '×': [6, 3, 18],
+  ':': [12, 3, 4],
+};
+
 function singleBlank(rng: Rng, tier: SkillTier, story: boolean) {
+  const op = pick(rng, SIGNS);
   for (let t = 0; t < 500; t++) {
-    const op = pick(rng, SIGNS);
     const [a, b] = operands(rng, tier, op);
     const c = apply(a, op, b);
     if (!whole(c) || (tier === 1 && c > 50)) continue;
-    // R321 NB3: a tier-2 child does not own more than ~40 of one thing, so a
-    // single-blank +/− story keeps both the stash and the result at or below
-    // 40 (the bare form keeps the full range).
-    if (story && tier === 2 && (op === '+' || op === '−') && (a > 40 || c > 40)) continue;
+    // R321 NB3 + R322 B3: a named child does not own more than ~40 of one
+    // thing, so a single-blank +/− story keeps both the stash and the result
+    // at or below 40 at tiers 2–3 (the bare form keeps the full range).
+    // R322 (d): a story never ends with "còn lại 0".
+    if (story && (op === '+' || op === '−') && (a > 40 || c > 40)) continue;
+    if (story && c < 1) continue;
+    // R322 N2: a sharing that gives 1 per box ("6 viên bi vào 6 hộp, mỗi hộp
+    // 1 viên") reads as degenerate — redraw until each box gets at least 2.
+    if (story && op === ':' && c < 2) continue;
+    // R322 N7: a tier-2 ×/: story has no owner and can run to 50 boxes —
+    // cap the box count at 20 for the story form.
+    if (story && tier === 2 && op === '×' && a > 20) continue;
+    if (story && tier === 2 && op === ':' && c > 20) continue;
     if (allCombos(1).filter(([s]) => near(apply(a, s as Sign, b), c)).length !== 1) continue;
     const storyRef = story
       ? singleStoryRef(rng, op, a, b, c)
       : ref('chooseSign', { text: `${a} ? ${b} = ${c}` });
     return reasoningItem(ID, tier, storyRef, [signStep('askSign', op, () => 'sign-mismatch')]);
   }
+  // Unreachable in practice (500 tries); a valid item for the drawn sign.
+  const [fa, fb, fc] = SINGLE_FALLBACK[op];
   const storyRef = story
-    ? singleStoryRef(rng, '×', 6, 3, 18)
-    : ref('chooseSign', { text: '6 ? 3 = 18' });
-  return reasoningItem(ID, tier, storyRef, [signStep('askSign', '×', () => 'sign-mismatch')]);
+    ? singleStoryRef(rng, op, fa, fb, fc)
+    : ref('chooseSign', { text: `${fa} ? ${fb} = ${fc}` });
+  return reasoningItem(ID, tier, storyRef, [signStep('askSign', op, () => 'sign-mismatch')]);
 }
 
 /** Story key for two blanks: the name follows the BLANK order (left to right as
@@ -136,9 +158,12 @@ function twoBlanks(rng: Rng, tier: SkillTier, story: boolean) {
   let nums = [4, 5, 3];
   let ops: Sign[] = ['+', '×'];
   let target = 19;
+  // R322: the two signs are drawn ONCE before the retry loop (same reason as
+  // N1 in singleBlank — a rejected draw must not redraw the signs, or the 16
+  // sign pairs drift and the rarest pair starves).
+  const tryOps = [pick(rng, SIGNS), pick(rng, SIGNS)] as [Sign, Sign];
   for (let t = 0; t < 1000; t++) {
     const tryNums = [randInt(rng, 2, 20), randInt(rng, 2, 9), randInt(rng, 2, 9)];
-    const tryOps = [pick(rng, SIGNS), pick(rng, SIGNS)];
     const { value, parts } = evaluate(tryNums, tryOps);
     if (!whole(value) || !parts.every(whole)) continue;
     // R321 NB1: in a SubDiv story the child packs {n1} of their {n0} items
@@ -146,6 +171,19 @@ function twoBlanks(rng: Rng, tier: SkillTier, story: boolean) {
     // what they have — otherwise the story divides more than the child owns.
     if (tryOps[0] === '−' && tryOps[1] === ':' && (tryNums[1] as number) > (tryNums[0] as number))
       continue;
+    // R322 B3: a tier-3 child does not own more than ~40 of one thing, so a
+    // story keeps the intermediate amount and the answer at or below 40
+    // (the bare form keeps the full range). R322 (d): a story never ends
+    // with "còn lại 0".
+    if (story && ((parts[0] as number) > 40 || value > 40)) continue;
+    if (story && value < 1) continue;
+    // R322 N2: every sharing in a story gives at least 2 per friend/box.
+    // A division result is the intermediate amount when the division is the
+    // first blank or computes first, otherwise the answer.
+    const divResults: number[] = [];
+    if (tryOps[0] === ':') divResults.push(parts[0] as number);
+    if (tryOps[1] === ':') divResults.push(isProduct(tryOps[0]) ? value : (parts[0] as number));
+    if (story && divResults.some((d) => d < 2)) continue;
     if (allCombos(2).filter((c) => near(evaluate(tryNums, c).value, value)).length !== 1) continue;
     [nums, ops, target] = [tryNums, tryOps, value];
     break;

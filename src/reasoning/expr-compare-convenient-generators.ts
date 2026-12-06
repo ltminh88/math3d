@@ -138,17 +138,22 @@ function exprCheck(rng: Rng, tier: SkillTier): ReasoningItem {
  * follows the bracket shape, so each shape is its own situation. R321 NB4: the
  * Sub story redraws until the stash is at most 40 sweets, each gift at most 30
  * and at least one sweet is left; the MulSub story redraws until the gift is at
- * most 40 and at least one marble is left. */
+ * most 40 and at least one marble is left. R322 B4: the Div story redraws until
+ * each child has at most 40 sweets and the share is at most 40 (a+b ≤ 80 with
+ * c ≥ 2 already implies the share, but the check states it). R322 B2: the
+ * owner is never Bình, because the Sub/MulSub stories give sweets to Bình. */
 function exprBracketsStory(rng: Rng, tier: SkillTier): ReasoningItem {
   let e = bracketExpr(rng, tier);
   for (let t = 0; t < 100; t++) {
     const { a, b, c, d } = e.nums;
     const ok =
-      e.form === 2
-        ? a <= 40 && b <= 30 && c <= 30 && e.value >= 1
-        : e.form === 3
-          ? d <= 40 && e.value >= 1
-          : true;
+      e.form === 1
+        ? a <= 40 && b <= 40 && e.value >= 1 && e.value <= 40
+        : e.form === 2
+          ? a <= 40 && b <= 30 && c <= 30 && e.value >= 1
+          : e.form === 3
+            ? d <= 40 && e.value >= 1
+            : true;
     if (ok) break;
     e = bracketExpr(rng, tier);
   }
@@ -196,12 +201,17 @@ function exprBracketsStory(rng: Rng, tier: SkillTier): ReasoningItem {
   // the right number (e.g. Mul trap `a × (b + c)` when a == c). Drop such
   // traps; the choice step still has 3–4 options (oracle allows 3).
   const traps = allTraps.filter((t) => evalExpr(t.value) !== e.value);
+  // R322 B2: the Sub and MulSub stories give sweets to "Bình", so the owner
+  // must never be Bình — otherwise the child gives sweets to themself. (The
+  // Mul/Div stories use fixed names and ignore this param.)
+  let who = pickName(rng);
+  while (who === 'Bình') who = pickName(rng);
   return reasoningItem(
     'expr-brackets',
     tier,
     // R321 NB4: the Sub and MulSub stories name the child who owns the sweets
     // (and the boxes) — the old stories opened with a nameless "Bạn có".
-    ref(key, { a, b, c, d, who: pickName(rng), text: e.text }),
+    ref(key, { a, b, c, d, who, text: e.text }),
     [
       expressionChoiceStep(rng, ref('pickExpr'), e.text, traps),
       numberStep(ref('askValue'), e.value),
