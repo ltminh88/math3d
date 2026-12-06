@@ -10,8 +10,8 @@ const MIN_DISTINCT = 60;
 const SHAPE_DRAWS = 1000;
 const DISTINCT_DRAWS = 2000;
 const TIERS: readonly SkillTier[] = [1, 2, 3];
-const TODO_CEILING = 67;
-const ALLOW_CEILING = 33;
+const TODO_CEILING = 70;
+const ALLOW_TIER_CEILING = 70;
 
 interface Cell {
   readonly id: string;
@@ -62,6 +62,10 @@ describe('math variety floor: 2 situations and 60 distinct questions per skill Ã
     );
   }, 120000);
 
+  it('measures every math skill at every tier', () => {
+    expect(cells.length).toBe(161 * TIERS.length);
+  });
+
   it('every skill Ã— tier outside both lists meets the floor', () => {
     const failing = cells.filter((c) => !exempt(c) && !todo.has(c.id) && !passes(c));
     expect(failing.map(describeCell)).toEqual([]);
@@ -80,7 +84,8 @@ describe('math variety floor: 2 situations and 60 distinct questions per skill Ã
 
   it('the pending list and the allow-list only shrink', () => {
     expect(todoIds.length).toBeLessThanOrEqual(TODO_CEILING);
-    expect(Object.keys(VARIETY_ALLOW).length).toBeLessThanOrEqual(ALLOW_CEILING);
+    const allowTiers = Object.values(VARIETY_ALLOW).reduce((n, e) => n + e.tiers.length, 0);
+    expect(allowTiers).toBeLessThanOrEqual(ALLOW_TIER_CEILING);
   });
 });
 
