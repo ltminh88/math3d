@@ -1,0 +1,87 @@
+---
+title: "Bé ít gặp lại câu cũ: tiếng Anh không lặp + toán thêm tình huống"
+description: "Hai luồng PR nhỏ chạy song song. Tiếng Anh: đo, thêm luật không lặp, xoay câu trong gói, rồi thêm câu. Toán: mỗi dạng chỉ có một kiểu bài được thêm tình huống thứ hai."
+status: pending
+priority: P2
+effort: 23 ngày công (≈12–13 ngày lịch vì hai luồng chạy song song)
+branch: main
+tags: [question-variety, anti-repeat, english, math, content]
+created: 2026-12-06
+---
+
+# Bé ít gặp lại câu cũ: tiếng Anh không lặp + toán thêm tình huống
+Nguồn: `reports/brainstorm-01-question-bank-plus-50-percent.md`, `research/researcher-01-english-draw-and-content.md`, `research/researcher-02-math-thin-skills.md`.
+
+## Đích (thay cho "+50% mọi dạng")
+1. Trong một lượt chơi không có câu trùng.
+2. Chơi lại một chặng 5 lần liền, số câu gặp lại không quá 10%.
+3. Toán: mọi dạng × bậc ngoài danh sách miễn có ít nhất 2 tình huống và ít nhất 60 câu khác nhau.
+4. Mong muốn chính của anh (Q31): **đa dạng tình huống** — cùng dạng bài như sách, khác câu chuyện, khác bối cảnh, khác cách hỏi. Không chép câu của sách.
+
+## Phạm vi toán (đọc rộng theo Q31)
+- 99 trên 161 dạng đang chỉ có một kiểu bài. Trừ 29 dạng trong danh sách miễn, còn **70 dạng** được thêm tình huống thứ hai.
+- Danh sách miễn: 33 ô đã chấp nhận ở `plans/261127-1620-question-variety-anti-repeat/reports/repeat-after.md` và các dạng bị chương trình giới hạn (tờ tiền, số La Mã, đọc phân số, đồng hồ giờ đúng). Chi tiết ở `phase-m0-variety-floor-test.md`.
+- **Vạch cắt**: M1–M5 là 41 dạng có câu chuyện hoặc bối cảnh đời thường (lợi nhiều nhất). M6–M8 là 29 dạng tính trần (số, cộng trừ nhân chia). Anh có thể dừng sau M5; M9 (đo lại) chạy ở bất kỳ điểm dừng nào.
+
+## Quyết định đã chốt (không bàn lại)
+- CEC của Linh My: có cả luật không lặp và câu mới. look-wb: chỉ thêm câu cho 3 chặng đang mở.
+- Câu tiếng Anh mới chỉ dùng từ sách đã dạy; mỗi câu đọc thành tiếng cần một clip.
+- Toán: số liệu hợp lý ngoài đời và tiếng Việt tự nhiên là điều kiện chặn PR. Mỗi PR toán kèm bảng mẫu 10 câu sinh ra cho mỗi dạng đã sửa. Không sửa `GENERIC_NOUNS` / `NAMES`. Chuỗi phải có cả vi và en.
+- Mã lưu, id màn, id chặng không đổi. Tệp dưới 200 dòng. Không đụng Supabase. Deploy chỉ khi anh nói "deploy đi".
+- Mỗi PR: viết test trước (đỏ ở assertion), có subagent độc lập soát trước khi merge.
+
+## Quyết định kỹ thuật (planner tự chốt)
+- Trí nhớ tiếng Anh giữ 24 câu mỗi kỹ năng như toán: dùng chung `rememberSeen`, không đổi cách lưu.
+- Dấu vân tay câu tiếng Anh gồm cả dạng bài (`kind`); mỗi kỹ năng một danh sách `seen`.
+- Kho nhỏ hơn số vòng (vài chặng look-wb, CEC chủ đề 4–5 từ): cho lặp câu cũ nhất; máy đo ghi rõ là ô miễn.
+- Xoay câu trong gói dựa trên `seen` (một cơ chế cho cả hai việc), không dựa trên số thứ tự lượt.
+- Bài đọc LOOK: mỗi bài sách 2 bài đọc; bộ sinh chọn theo bài, không theo vị trí trong mảng.
+- "Tình huống" máy đếm bằng `shapeSignature` (khung chuyện + kiểu câu hỏi). Người soát kiểm thêm: dạng kể chuyện được thì tình huống mới phải là bối cảnh khác, không chỉ đổi câu hỏi.
+- Parity: ảnh chuẩn chỉ chụp phần hỏi bảng nhân chia của Milo, không có tiếng Anh. Chỉ chụp lại khi `npm run test:parity` báo khác.
+- Bài tiếng Anh trong "Luyện tập hôm nay" (tối đa 2 câu mỗi ngày) chưa thêm luật không lặp ở đợt này.
+
+## Phases
+| Phase | Name | Status |
+|-------|------|--------|
+| E1 | [Đo độ lặp thật của tiếng Anh (không đổi hành vi)](phase-e1-english-repeat-meter.md) | pending |
+| E2 | [Luật không lặp cho tiếng Anh](phase-e2-english-anti-repeat-draw.md) | pending |
+| E3 | [Xoay câu trong gói mật khẩu](phase-e3-pack-rotation.md) | pending |
+| E4 | [Câu mẫu LOOK 6 → 9 mỗi bài (2 PR)](phase-e4-look-pattern-banks.md) | pending |
+| E5 | [Bài đọc LOOK 12 → 24](phase-e5-look-reading-texts.md) | pending |
+| E6 | [look-wb: thêm câu cho chặng U1, U2](phase-e6-look-wb-open-stages.md) | pending |
+| E7 | [CEC: thêm câu mẫu và câu ôn](phase-e7-cec-sentences.md) | pending |
+| E8 | [Đo lại tiếng Anh + sửa tài liệu](phase-e8-english-remeasure-docs.md) | pending |
+| M0 | [Bài kiểm "2 tình huống, 60 câu" + danh sách miễn](phase-m0-variety-floor-test.md) | pending |
+| M1 | [Suy luận: 9 dạng](phase-m1-reasoning.md) | pending |
+| M2 | [Bài toán có lời nhân chia, tiền, bảng số liệu: 8 dạng](phase-m2-word-problems-money-data.md) | pending |
+| M3 | [Hình học và chu vi, diện tích: 10 dạng](phase-m3-geometry-perimeter-area.md) | pending |
+| M4 | [Đo độ dài: 8 dạng](phase-m4-length.md) | pending |
+| M5 | [Thời gian và phân số: 6 dạng — vạch cắt](phase-m5-time-fractions.md) | pending |
+| M6 | [Số và làm tròn: 10 dạng](phase-m6-numbers.md) | pending |
+| M7 | [Cộng trừ, bảng nhân chia: 9 dạng](phase-m7-arithmetic-a.md) | pending |
+| M8 | [Nhân chia số lớn: 10 dạng](phase-m8-arithmetic-b.md) | pending |
+| M9 | [Đo lại toán + tài liệu](phase-m9-math-remeasure-docs.md) | pending |
+
+Cách làm chung: M1–M8 theo `math-wording-pr-recipe.md`, E4–E7 theo `english-content-pr-recipe.md`.
+
+## Phụ thuộc và chia tệp giữa hai luồng
+- Thứ tự: E1 → E2 → E3 → (E4, E5, E6, E7 lần lượt) → E8. M0 → M1 … M8 lần lượt → M9. Hai luồng không chờ nhau.
+- Q32 đã xong: Kokoro không cài cố định trên máy; trước khi tạo clip ở E4–E7 thì dựng lại venv Kokoro tạm: `uv venv -p 3.12 /tmp/kk-venv`, `uv pip install --python /tmp/kk-venv/bin/python kokoro==0.9.4 soundfile ffmpeg-normalize pip`, rồi chạy `generate-clips.mjs --venv=/tmp/kk-venv` (đường dẫn phải ngắn vì espeak). Không phase nào bị chặn.
+- Luồng tiếng Anh chỉ sửa: `src/english/`, `src/ui/english/`, `tools/english-audio/`, `public/english-audio/`, và tệp **mới** `tools/practice/english-repeat-*.ts`.
+- Luồng toán chỉ sửa: các thư mục dạng toán, `src/practice/catalog-seed-pins.ts`, `src/arithmetic/arithmetic-seed-equal.test.ts`, và các tệp có sẵn trong `tools/practice/` (`repeat-report.test.ts`, `repeat-run-simulators.ts`, `repeat-metrics.ts`, `pool-count*.ts`). Luồng tiếng Anh chỉ **đọc** `recordRuns` từ `repeat-metrics.ts`.
+- Ngoại lệ duy nhất: E2 tách hàm rút chung ra `src/learning/fresh-draw.ts` và sửa `src/practice/fresh-item-draw.ts`. Không phase toán nào đụng hai tệp này.
+- `docs/code-standards.md` và `docs/project-changelog.md`: chỉ E8 và M9 sửa; hai PR này không mở cùng lúc.
+- Vùng an toàn: E2 ghi vào `FactStat.seen` (dữ liệu học đã lưu) → chạy trọn nhóm test `session-recorder`, `recent-items`, `fresh-item-draw`, mã lưu.
+
+## Test có sẵn sẽ phải sửa — cần anh duyệt
+Bảng đầy đủ (tệp:dòng, đang ghim gì, giá trị hoặc luật mới): [`tests-to-edit.md`](tests-to-edit.md). Một lần duyệt cho cả kế hoạch (Q35). Việc gì ngoài bảng thì dừng lại hỏi.
+
+## Ngoài phạm vi
+Từ vựng mới; 18 chặng look-wb chưa mở; truyện tranh look-wb (xem Q33); câu theo chữ cái của CEC; dạng toán trong danh sách miễn; thêm câu vào gói mật khẩu; Supabase.
+
+## Câu trả lời của anh (2026-12-06: "ok theo đề xuất")
+- Q33 bỏ truyện tranh look-wb khỏi đợt này. Q34 `time-unit-convert` bậc 1 vào danh sách miễn.
+- Q35 duyệt một lần bảng `tests-to-edit.md`; sửa test ngoài bảng thì dừng lại hỏi.
+- Q36 toán làm tới M5, đo lại rồi anh quyết làm tiếp M6–M8.
+- Q37 kiểm trùng câu sách trước khi deploy như hiện nay. Q38 CEC giữ câu theo chữ cái, chỉ thêm câu mẫu 6→9, câu ôn 4→6.
+- Kế hoạch đã duyệt. Bắt đầu cùng lúc E1 và M0.
