@@ -1,6 +1,5 @@
-// The Look question patterns, Starter + units 1–6 (split from
-// look-patterns-questions.ts): the question form of each unit's
-// pattern, plus a Starter bank answering "How are you?" and
+// The Look question patterns, Starter + units 1–6: the question form of
+// each unit's pattern, plus a Starter bank answering "How are you?" and
 // "How old are you?". Every sentence is
 // 3–4 words with all-distinct words and ends with the fill blank. Every
 // sentence carries the displayed line the item shows: for the question banks
@@ -10,12 +9,12 @@
 //
 // The answers agree with bank 1 wherever both speak: U3 keeps the same
 // he/she split (bank 1: he → teacher/farmer/driver/nurse, she →
-// doctor/cook/singer/pilot; bank 2: he → worker, she → firefighter/classmate).
+// doctor/cook/singer/pilot/artist; bank 2: he → worker, she → firefighter/classmate).
 // (U8/U11/U12 notes live with their units in
 // look-patterns-questions-u7-u12.ts.)
 import type { LookPatternSentence } from './look-patterns';
 
-/** Starter answers to "How are you?" (the 13th bank; the spec counts 72). */
+/** Starter answers to "How are you?" (the 13th bank). */
 export const LOOK_STARTER_PATTERN_SENTENCES: readonly LookPatternSentence[] = [
   { words: ['I', 'am', 'fine'], question: 'How are you?' },
   { words: ['I', 'am', 'good'], question: 'How are you?' },

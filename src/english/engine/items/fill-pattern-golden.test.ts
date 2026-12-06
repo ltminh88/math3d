@@ -34,6 +34,6 @@ describe('plain fill-pattern items (golden)', () => {
       }
     }
     expect(items).toHaveLength(fillSkills.length * 60);
-    expect(digest(JSON.stringify(items))).toBe('8bc29f7e'); // E4 PR a (R318+R320): gender-swapped jobs, U5 plural, Starter age questions
+    expect(digest(JSON.stringify(items))).toBe('8bc29f7e');
   });
 });
