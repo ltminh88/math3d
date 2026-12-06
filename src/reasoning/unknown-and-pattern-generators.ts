@@ -5,6 +5,7 @@ import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
 import {
   GENERIC_NOUNS,
+  NO_ANIMAL_NOUNS,
   numberChoiceStep,
   numberStep,
   pickName,
@@ -106,7 +107,8 @@ export const unknownAddSubWp: ReasoningGenerator = (rng, tier) => {
     const c = randInt(rng, 2, Math.floor(39 / b));
     const a = randInt(rng, 1, 40 - b * c);
     const [who1, who2] = pickNames(rng);
-    const item = pick(rng, GENERIC_NOUNS);
+    // R328 B2: the T3 stories pack the remainder into bags — no animals.
+    const item = pick(rng, NO_ANIMAL_NOUNS);
     const form = pickForm(rng, tier, UNKNOWN_ADD_SUB_WP_T3_FORMS);
     const story = ref(form === 'bags' ? 'unknownWpSubBags' : 'unknownWpSubPack', {
       who1,
@@ -148,7 +150,8 @@ export const unknownMulDivWp: ReasoningGenerator = (rng, tier) => {
   if (tier === 3) {
     const a = randInt(rng, 1, p - 1);
     const [who1, who2] = pickNames(rng);
-    const item = pick(rng, GENERIC_NOUNS);
+    // R328 B2: the teacher form packs the two children's items into boxes.
+    const item = pick(rng, NO_ANIMAL_NOUNS);
     const form = pickForm(rng, tier, UNKNOWN_MUL_DIV_WP_T3_FORMS);
     const story = ref(form === 'teacher' ? 'unknownWpMulTeacher' : 'unknownWpMulSum', {
       who1,
@@ -163,7 +166,8 @@ export const unknownMulDivWp: ReasoningGenerator = (rng, tier) => {
   }
   const form = randInt(rng, 0, 3);
   const who1 = pickName(rng);
-  const item = pick(rng, GENERIC_NOUNS);
+  // R328 B2: three of the four forms pack items into boxes — no animals.
+  const item = pick(rng, NO_ANIMAL_NOUNS);
   const [key, params, x, trap] = [
     ['unknownWpMulBoxes', { who1, n, p, item }, q, p - n],
     ['unknownWpMulEach', { who1, n, p, item }, q, p - n],

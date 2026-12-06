@@ -8,19 +8,33 @@
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
-import { FOOD_NOUNS, pickName, pickNoun } from '../reasoning/reasoning-distractors';
+import {
+  FOOD_NOUNS,
+  NO_ANIMAL_NOUNS,
+  pickName,
+  pickNoun,
+} from '../reasoning/reasoning-distractors';
 import type { ReasoningGenerator } from '../reasoning/reasoning-types';
 import { arithmeticItem, numberStep, ref } from './arithmetic-distractors';
+import { RANGE_99 } from './arithmetic-ranges';
 import { mulWp3d } from './mul-3d-word-problems';
+import { pickMulPair } from './mul-generators';
 
 /** Re-exported for the phase-11 large word problems (mul-div-large-word-problems.ts). */
 export { BIG_THEN_SUB, BIG_TIMES } from './mul-3d-word-problems';
 
-/** Collective owners for the T3 word problem (R326): a class owns the boxes,
- * so the two-carry pair fits — a named child never owns more than 40 things.
- * T1 keeps no carry (ones < 10), T2 keeps one carry (ones 10–19); T3 keeps
- * two carries (ones ≥ 20) like the bare mul-2d-1d T3. */
-const MUL_WP_CLASSES = ['Lớp 3A', 'Lớp 3B', 'Lớp 3C'] as const;
+/** Collective owners for a word problem whose total is over 40 (R326/R328 B6):
+ *  a class, a shop or a library owns the boxes, so the bigger pair fits — a
+ *  named child never owns more than 40 things. T1 keeps no carry (ones < 10),
+ *  T2 keeps one carry (ones 10–19); T3 keeps two carries (ones ≥ 20) like the
+ *  bare mul-2d-1d T3. */
+export const MUL_WP_COLLECTIVES = [
+  'Lớp 3A',
+  'Lớp 3B',
+  'Lớp 3C',
+  'Cửa hàng',
+  'Thư viện',
+] as const;
 
 /** M2: a second situation — the same items lined up in rows instead of boxes. */
 const MUL_WP_FORMS: readonly FormOption<'groups' | 'rows'>[] = [
@@ -28,38 +42,24 @@ const MUL_WP_FORMS: readonly FormOption<'groups' | 'rows'>[] = [
   { form: 'rows', minTier: 1 },
 ];
 
-/** One step: n boxes with the same count in each. T1/T2 totals are capped at
- *  40 (a named child's things, R325); T3 belongs to a class (R326) and may
- *  reach 99, the skill cap. The pair is drawn for the word problem instead of
- *  reusing pickMulPair's ≤ 99 range, so the tier's carry rule stays exact. */
+/** One step: n boxes with the same count in each. R328 B6: the old pair range
+ *  is kept (pickMulPair, ≤ 99) — the ≤ 40 cap had shrunk T1 from 40 pairs to
+ *  8 and T2 from 36 to 5. The owner follows the total instead: at most 40
+ *  things belong to a named child, more than 40 belong to a collective. */
 const mulWp2d: ReasoningGenerator = (rng, tier) => {
   const form = pickForm(rng, tier, MUL_WP_FORMS);
-  // Fallback pair by tier (the loop above always finds one in practice):
-  // T1 no carry, T2 one carry, T3 two carries; T1/T2 totals ≤ 40, T3 ≤ 99.
-  let per = tier === 1 ? 12 : tier === 2 ? 15 : 15;
-  let n = tier === 3 ? 4 : 2;
-  const cap = tier === 3 ? 99 : 40;
-  for (let t = 0; t < 500; t++) {
-    const a = randInt(rng, 11, cap);
-    const b = randInt(rng, 2, 9);
-    if (a * b > cap) continue;
-    const ones = (a % 10) * b;
-    if (tier === 1 && ones >= 10) continue;
-    if (tier === 2 && (ones < 10 || ones >= 20)) continue;
-    if (tier === 3 && ones < 20) continue;
-    per = a;
-    n = b;
-    break;
-  }
-  // R326: T3 belongs to a class; T1/T2 belong to a named child.
-  const name = tier === 3 ? pick(rng, MUL_WP_CLASSES) : pickName(rng);
-  const item = pickNoun(rng);
+  const [per, n] = pickMulPair(rng, RANGE_99, tier);
+  const total = per * n;
+  // R328 B6: a named child owns at most 40 things; a bigger total belongs
+  // to a class, a shop or a library. R328 B2: rows and boxes hold no animals.
+  const name = total <= 40 ? pickName(rng) : pick(rng, MUL_WP_COLLECTIVES);
+  const item = pick(rng, NO_ANIMAL_NOUNS);
   const story =
     form === 'rows'
       ? ref('wpMulRows', { name, item, per, n })
       : ref('wpMulGroups', { name, item, per, n });
   return arithmeticItem('mul-2d-1d-wp', tier, story, [
-    numberStep(ref('askTotal', { name, item }), per * n),
+    numberStep(ref('askTotal', { name, item }), total),
   ]);
 };
 
@@ -110,7 +110,8 @@ const DIV_BOXES_FORMS: readonly FormOption<'boxes' | 'groups'>[] = [
 function divBoxes(rng: Rng, tier: SkillTier) {
   const form = pickForm(rng, tier, DIV_BOXES_FORMS);
   const name = pickName(rng);
-  const item = pickNoun(rng);
+  // R328 B2: boxes and bags hold no animals.
+  const item = pick(rng, NO_ANIMAL_NOUNS);
   const storyKey = form === 'groups' ? 'wpDivGroups' : 'wpDivBoxes';
   const askOne = form === 'groups' ? ref('askGroups') : ref('askBoxes');
   const askFull = form === 'groups' ? ref('askFullGroups') : ref('askFullBoxes');

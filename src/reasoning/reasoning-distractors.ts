@@ -133,8 +133,16 @@ const NAMES = [
 
 export const pickNoun = (rng: Rng): string => pick(rng, GENERIC_NOUNS);
 
+/** Things that can be lined up in rows or packed into boxes and bags: the
+ *  generic nouns minus the animals (R328 B2: no chickens or fish in a row,
+ *  a box or a bag). Used by the mul/div word problems, the unknown word
+ *  problems and the expr-order bag/box stories. */
+export const NO_ANIMAL_NOUNS = GENERIC_NOUNS.filter(
+  (n) => n !== 'i:fish' && n !== 'i:chicken',
+) as readonly string[];
+
 /** Food nouns only — things that can sit on a plate (review: plates hold food,
- *  not books). Used by the div-2d-1d-wp plates form. */
+ *  not books; R328: no fish on a plate). Used by the div-2d-1d-wp plates form. */
 export const FOOD_NOUNS = [
   'i:apple',
   'i:orange',
@@ -142,7 +150,6 @@ export const FOOD_NOUNS = [
   'i:mango',
   'i:cake',
   'i:candy',
-  'i:fish',
 ] as const;
 
 /** Things a school canteen sells — stationery plus fruit and snacks (review:

@@ -124,4 +124,23 @@ describe('m2 second situations', () => {
   it('table-max-min: tableStoryBooks appears at T3', () => {
     expect(storyKeysSeen('table-max-min', 3).has('tableStoryBooks')).toBe(true);
   });
+
+  it('mul-2d-1d-wp: the old pair range is kept (R328 B6)', () => {
+    // The ≤ 40 cap shrank T1 from 40 pairs (×2–×9) to 8 and T2 from 36 to 5;
+    // the restored range must show the full variety again.
+    for (const [tier, min] of [
+      [1, 30],
+      [2, 25],
+    ] as [SkillTier, number][]) {
+      const pairs = new Set<string>();
+      let seed = 0;
+      for (let d = 0; d < 2000; d++) {
+        const item = itemForSkill('mul-2d-1d-wp', mulberry32(seed++), tier) as Item & {
+          story: { params: Record<string, unknown> };
+        };
+        pairs.add(`${item.story.params.per}x${item.story.params.n}`);
+      }
+      expect(pairs.size, `tier ${tier}`).toBeGreaterThanOrEqual(min);
+    }
+  });
 });
