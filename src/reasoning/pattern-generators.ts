@@ -45,9 +45,16 @@ function patternStory(
 
 export const patternAdd: ReasoningGenerator = (rng, tier) => {
   const story = pickForm(rng, tier, PATTERN_FORMS) === 'story';
-  const d = pick(rng, PATTERN_STEPS[tier]);
+  // R319 B3: a row of chairs stays plausible — the story form caps the step
+  // at 5 and the largest row at 30 chairs (bare form keeps the full range).
+  const d = story
+    ? pick(
+        rng,
+        PATTERN_STEPS[tier].filter((x) => x <= 5),
+      )
+    : pick(rng, PATTERN_STEPS[tier]);
   // Story rows start at 1 chair — a row with 0 chairs is not a row.
-  const start = randInt(rng, story ? 1 : 0, MAX_NUMBER - 4 * d);
+  const start = randInt(rng, story ? 1 : 0, story ? 30 - 4 * d : MAX_NUMBER - 4 * d);
   const terms = [0, 1, 2, 3, 4].map((i) => start + i * d);
   if (story) return patternStory('pattern-add', tier, terms, 'patternAddStory', { d });
   return pattern('pattern-add', tier, terms);
@@ -55,8 +62,15 @@ export const patternAdd: ReasoningGenerator = (rng, tier) => {
 
 export const patternSub: ReasoningGenerator = (rng, tier) => {
   const story = pickForm(rng, tier, PATTERN_FORMS) === 'story';
-  const d = pick(rng, PATTERN_STEPS[tier]);
-  const start = randInt(rng, 4 * d, MAX_NUMBER);
+  // R319 B4: a box of sweets stays plausible — the story form caps the step
+  // at 5 and the box at 30 sweets (bare form keeps the full range).
+  const d = story
+    ? pick(
+        rng,
+        PATTERN_STEPS[tier].filter((x) => x <= 5),
+      )
+    : pick(rng, PATTERN_STEPS[tier]);
+  const start = randInt(rng, 4 * d, story ? 30 : MAX_NUMBER);
   const terms = [0, 1, 2, 3, 4].map((i) => start - i * d);
   if (story) return patternStory('pattern-sub', tier, terms, 'patternSubStory', { start, d });
   return pattern('pattern-sub', tier, terms);

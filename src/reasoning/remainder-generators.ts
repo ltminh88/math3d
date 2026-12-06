@@ -20,13 +20,13 @@ interface Split {
   r: number;
 }
 
-function split(rng: Rng, tier: SkillTier): Split {
+function split(rng: Rng, tier: SkillTier, minTotal = 0): Split {
   const per = pick(rng, REMAINDER_DIVISORS[tier]);
   const maxTotal = tier === 1 ? 30 : MAX_NUMBER;
   const r = randInt(rng, 1, per - 1);
   const q = randInt(
     rng,
-    tier === 3 ? 3 : 1,
+    Math.max(tier === 3 ? 3 : 1, Math.ceil((minTotal - r) / per)),
     Math.max(tier === 3 ? 3 : 1, Math.floor((maxTotal - r) / per)),
   );
   return { total: q * per + r, per, q, r };
@@ -52,9 +52,10 @@ const FLOOR_ASK: Readonly<Record<string, FloorAsk>> = {
 export const divRemFloor: ReasoningGenerator = (rng, tier) => {
   const ctx = pick(rng, WP_DIV_REM_FLOOR);
   const item = pick(rng, ctx.nouns);
-  const s = split(rng, tier);
-  const ask = FLOOR_ASK[ctx.key] as FloorAsk;
+  // R319: a rope shorter than 20 cm is not a rope a child would cut.
   const rope = ctx.key === 'divRemFloorRope';
+  const s = split(rng, tier, rope ? 20 : 0);
+  const ask = FLOOR_ASK[ctx.key] as FloorAsk;
   const story = ref(
     ctx.key,
     rope ? { total: s.total, per: s.per } : { total: s.total, per: s.per, item },

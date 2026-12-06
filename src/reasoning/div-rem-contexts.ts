@@ -5,7 +5,10 @@
 import { GENERIC_NOUNS } from './reasoning-distractors';
 import type { WpContext } from './word-problem-contexts';
 
-const GROUP_NOUNS = [
+/** Nouns that fit a box, basket or group — never a live animal (R319 B6:
+ * pickNoun could put a chicken or a fish in a box). Shared by the choose-sign
+ * stories and the worded logic statements. */
+export const GROUP_NOUNS = [
   'i:marble',
   'i:candy',
   'i:ball',

@@ -5,7 +5,8 @@
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
-import { pickName, pickNames, pickNoun, reasoningItem, ref } from './reasoning-distractors';
+import { GROUP_NOUNS } from './div-rem-contexts';
+import { pickName, pickNames, reasoningItem, ref } from './reasoning-distractors';
 import { MAX_NUMBER } from './reasoning-ranges';
 import type {
   Misconception,
@@ -86,7 +87,7 @@ const SINGLE_STORY_KEY: Record<Sign, string> = {
 /** One-line story for a single blank; `text` rides along for the explainer. */
 function singleStoryRef(rng: Rng, op: Sign, a: number, b: number, c: number): PromptRef {
   const text = `${a} ? ${b} = ${c}`;
-  const base = { a, b, c, item: pickNoun(rng), text };
+  const base = { a, b, c, item: pick(rng, GROUP_NOUNS), text };
   if (op === '+' || op === '−') {
     const [who1, who2] = pickNames(rng);
     return ref(SINGLE_STORY_KEY[op], { ...base, who1, who2 });
@@ -112,8 +113,11 @@ function singleBlank(rng: Rng, tier: SkillTier, story: boolean) {
   return reasoningItem(ID, tier, storyRef, [signStep('askSign', '×', () => 'sign-mismatch')]);
 }
 
-/** Story key for two blanks: the name starts with the FIRST-computed operation,
- * then the other one, so each evaluation order is its own situation. */
+/** Story key for two blanks: the name follows the BLANK order (left to right as
+ * written), so the story can always tell the first blank's event first. R319:
+ * the old group-first names made the story tell the second blank's event first
+ * in 21% of tier-3 stories, and the same key served two shapes with different
+ * roles for x and z. (x, y, r) is still the first-computed group. */
 const OP_NAME: Record<Sign, 'Add' | 'Sub' | 'Mul' | 'Div'> = {
   '+': 'Add',
   '−': 'Sub',
@@ -147,11 +151,10 @@ function twoBlanks(rng: Rng, tier: SkillTier, story: boolean) {
       signStep('askSignSecond', ops[1] as Sign, tag(1)),
     ]);
   }
-  // The story tells the first-computed group (x ? y = r) first, then applies z.
+  // (x, y, r) is the first-computed group; z is the other operand. The story
+  // key follows the blank order (see the comment on OP_NAME above).
   const [o1, o2] = ops as [Sign, Sign];
   const rightFirst = isProduct(o2) && !isProduct(o1);
-  const groupOp = rightFirst ? o2 : o1;
-  const restOp = rightFirst ? o1 : o2;
   const { parts } = evaluate(nums, ops);
   const intermediate = parts[0] as number;
   const [n0, n1, n2] = nums as [number, number, number];
@@ -159,14 +162,14 @@ function twoBlanks(rng: Rng, tier: SkillTier, story: boolean) {
   return reasoningItem(
     ID,
     tier,
-    ref(`chooseSignTwoStory${OP_NAME[groupOp]}${OP_NAME[restOp]}`, {
+    ref(`chooseSignTwoStory${OP_NAME[o1]}${OP_NAME[o2]}`, {
       who: pickName(rng),
       x,
       y,
       r,
       z,
       target,
-      item: pickNoun(rng),
+      item: pick(rng, GROUP_NOUNS),
       text,
     }),
     [
