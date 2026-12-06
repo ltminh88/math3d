@@ -5075,6 +5075,26 @@
     "seed": false
   },
   {
+    "text": "I have a new pencil.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I open my pencil case.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I use my eraser.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I need my crayons.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I play the drum.",
     "kind": "sentence",
     "seed": false
@@ -5110,7 +5130,42 @@
     "seed": false
   },
   {
+    "text": "I hug my doll.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We ride the train.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a big balloon.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a new car.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "We see a dinosaur.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my doctor.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We help the farmer.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We see a pilot.",
     "kind": "sentence",
     "seed": false
   },
@@ -5130,12 +5185,42 @@
     "seed": false
   },
   {
+    "text": "I love my family.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I hug my sister.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We help our mom.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I wash my hands.",
     "kind": "sentence",
     "seed": false
   },
   {
     "text": "I wash my face.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I close my eyes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have long legs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a small nose.",
     "kind": "sentence",
     "seed": false
   },
@@ -5155,12 +5240,42 @@
     "seed": false
   },
   {
+    "text": "I like my bedroom.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We need a new table.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I open the cabinet.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I like my school.",
     "kind": "sentence",
     "seed": false
   },
   {
     "text": "We love the playground.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I love the library.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We like the swimming pool.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We have a new school.",
     "kind": "sentence",
     "seed": false
   },
@@ -5185,6 +5300,21 @@
     "seed": false
   },
   {
+    "text": "We feed the chickens.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I ride a horse.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a big cow.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I wear my hat.",
     "kind": "sentence",
     "seed": false
@@ -5196,6 +5326,21 @@
   },
   {
     "text": "I have new boots.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I wear my new shoes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I need my gloves.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a new dress.",
     "kind": "sentence",
     "seed": false
   },
@@ -5215,6 +5360,21 @@
     "seed": false
   },
   {
+    "text": "I drink my juice.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We make a salad.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like the grapes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I see a crab.",
     "kind": "sentence",
     "seed": false
@@ -5230,6 +5390,21 @@
     "seed": false
   },
   {
+    "text": "We love the beach.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I wear my sun hat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We see a whale.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I fly a kite.",
     "kind": "sentence",
     "seed": false
@@ -5241,6 +5416,11 @@
   },
   {
     "text": "I read a book.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I ride a bike.",
     "kind": "sentence",
     "seed": false
   },
@@ -5275,6 +5455,26 @@
     "seed": false
   },
   {
+    "text": "My pencil is very long.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I need a new eraser.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I carry my pencil case.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my new notebook.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "My kite is in the sky.",
     "kind": "sentence",
     "seed": false
@@ -5300,6 +5500,26 @@
     "seed": false
   },
   {
+    "text": "My car is very fast.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I play with my blocks.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a new guitar.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I use the computer.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "She is my teacher.",
     "kind": "sentence",
     "seed": false
@@ -5320,6 +5540,16 @@
     "seed": false
   },
   {
+    "text": "The doctor is very kind.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look at the firefighter.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "The baby is small.",
     "kind": "sentence",
     "seed": false
@@ -5331,6 +5561,21 @@
   },
   {
     "text": "I love my grandpa.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My mom is happy.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My brother is ten.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We are a big family.",
     "kind": "sentence",
     "seed": false
   },
@@ -5360,6 +5605,21 @@
     "seed": false
   },
   {
+    "text": "I open my mouth.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My arm is very big.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My finger is small.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "The clock is on the wall.",
     "kind": "sentence",
     "seed": false
@@ -5385,6 +5645,16 @@
     "seed": false
   },
   {
+    "text": "Our house is very big.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My bed is small.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Sick people go to the hospital.",
     "kind": "sentence",
     "seed": false
@@ -5406,6 +5676,16 @@
   },
   {
     "text": "I read at the library.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like the cinema.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The bridge is very long.",
     "kind": "sentence",
     "seed": false
   },
@@ -5440,6 +5720,16 @@
     "seed": false
   },
   {
+    "text": "My cat is very small.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We feed the goat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I put on my socks.",
     "kind": "sentence",
     "seed": false
@@ -5461,6 +5751,16 @@
   },
   {
     "text": "My boots are brown.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My dress is very long.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I wear a cap every day.",
     "kind": "sentence",
     "seed": false
   },
@@ -5495,6 +5795,16 @@
     "seed": false
   },
   {
+    "text": "I like rice.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We have bread for lunch.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "A crab is on the sand.",
     "kind": "sentence",
     "seed": false
@@ -5511,6 +5821,21 @@
   },
   {
     "text": "The turtle is slow.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like ice cream.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a shark.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My sun hat is new.",
     "kind": "sentence",
     "seed": false
   },
@@ -5536,6 +5861,16 @@
   },
   {
     "text": "We sing a song together.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We play soccer together.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I paint a picture at school.",
     "kind": "sentence",
     "seed": false
   },

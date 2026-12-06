@@ -4638,6 +4638,274 @@
     "we-go-to-the-zoo": {
       "text": "We go to the zoo.",
       "hash": "33defb07f080"
+    },
+    "i-have-a-new-pencil": {
+      "text": "I have a new pencil.",
+      "hash": "d000b0989cf8"
+    },
+    "i-open-my-pencil-case": {
+      "text": "I open my pencil case.",
+      "hash": "d1b27d976422"
+    },
+    "i-use-my-eraser": {
+      "text": "I use my eraser.",
+      "hash": "039989ee3de1"
+    },
+    "i-need-my-crayons": {
+      "text": "I need my crayons.",
+      "hash": "ccccde8d32a3"
+    },
+    "i-hug-my-doll": {
+      "text": "I hug my doll.",
+      "hash": "fe2d908e4a6b"
+    },
+    "we-ride-the-train": {
+      "text": "We ride the train.",
+      "hash": "348cc1f02237"
+    },
+    "i-have-a-big-balloon": {
+      "text": "I have a big balloon.",
+      "hash": "51cf3c86e37b"
+    },
+    "i-have-a-new-car": {
+      "text": "I have a new car.",
+      "hash": "0bc2bee7fb31"
+    },
+    "i-like-my-doctor": {
+      "text": "I like my doctor.",
+      "hash": "f2fd13eb9fb5"
+    },
+    "we-help-the-farmer": {
+      "text": "We help the farmer.",
+      "hash": "22fb050a5306"
+    },
+    "we-see-a-pilot": {
+      "text": "We see a pilot.",
+      "hash": "9636d29e0b62"
+    },
+    "i-love-my-family": {
+      "text": "I love my family.",
+      "hash": "fcb5945fcf54"
+    },
+    "i-hug-my-sister": {
+      "text": "I hug my sister.",
+      "hash": "2f6d0cef2979"
+    },
+    "we-help-our-mom": {
+      "text": "We help our mom.",
+      "hash": "ec83a7344df6"
+    },
+    "i-close-my-eyes": {
+      "text": "I close my eyes.",
+      "hash": "399547218c0e"
+    },
+    "i-have-long-legs": {
+      "text": "I have long legs.",
+      "hash": "0402cfdcc685"
+    },
+    "i-have-a-small-nose": {
+      "text": "I have a small nose.",
+      "hash": "b569041d3b0f"
+    },
+    "i-like-my-bedroom": {
+      "text": "I like my bedroom.",
+      "hash": "a3a037d908a1"
+    },
+    "we-need-a-new-table": {
+      "text": "We need a new table.",
+      "hash": "7f466d17c27c"
+    },
+    "i-open-the-cabinet": {
+      "text": "I open the cabinet.",
+      "hash": "fa6e5ef29127"
+    },
+    "i-love-the-library": {
+      "text": "I love the library.",
+      "hash": "d8519b1481ee"
+    },
+    "we-like-the-swimming-pool": {
+      "text": "We like the swimming pool.",
+      "hash": "a61874ee64cd"
+    },
+    "we-have-a-new-school": {
+      "text": "We have a new school.",
+      "hash": "f147c82082b8"
+    },
+    "we-feed-the-chickens": {
+      "text": "We feed the chickens.",
+      "hash": "074de4734b03"
+    },
+    "i-ride-a-horse": {
+      "text": "I ride a horse.",
+      "hash": "5cc43fcb6442"
+    },
+    "i-see-a-big-cow": {
+      "text": "I see a big cow.",
+      "hash": "aeea3245fd62"
+    },
+    "i-wear-my-new-shoes": {
+      "text": "I wear my new shoes.",
+      "hash": "a26675712f51"
+    },
+    "i-need-my-gloves": {
+      "text": "I need my gloves.",
+      "hash": "79566c661209"
+    },
+    "i-have-a-new-dress": {
+      "text": "I have a new dress.",
+      "hash": "bf7975f4f16f"
+    },
+    "i-drink-my-juice": {
+      "text": "I drink my juice.",
+      "hash": "f302b99868b5"
+    },
+    "we-make-a-salad": {
+      "text": "We make a salad.",
+      "hash": "4fa30ed5b4a0"
+    },
+    "i-like-the-grapes": {
+      "text": "I like the grapes.",
+      "hash": "3798abd8cddc"
+    },
+    "we-love-the-beach": {
+      "text": "We love the beach.",
+      "hash": "7a0c3c91e878"
+    },
+    "i-wear-my-sun-hat": {
+      "text": "I wear my sun hat.",
+      "hash": "7b4c681105b7"
+    },
+    "we-see-a-whale": {
+      "text": "We see a whale.",
+      "hash": "c416f54ac1fa"
+    },
+    "i-ride-a-bike": {
+      "text": "I ride a bike.",
+      "hash": "3d45ef84d8d0"
+    },
+    "my-pencil-is-very-long": {
+      "text": "My pencil is very long.",
+      "hash": "b6324c8d9f79"
+    },
+    "i-need-a-new-eraser": {
+      "text": "I need a new eraser.",
+      "hash": "c53442ba3df3"
+    },
+    "i-carry-my-pencil-case": {
+      "text": "I carry my pencil case.",
+      "hash": "f151c4d90647"
+    },
+    "this-is-my-new-notebook": {
+      "text": "This is my new notebook.",
+      "hash": "f20e5d22c215"
+    },
+    "my-car-is-very-fast": {
+      "text": "My car is very fast.",
+      "hash": "3d7d3d5578d7"
+    },
+    "i-play-with-my-blocks": {
+      "text": "I play with my blocks.",
+      "hash": "1f066d4d7d96"
+    },
+    "i-have-a-new-guitar": {
+      "text": "I have a new guitar.",
+      "hash": "eabfb4b92ffd"
+    },
+    "i-use-the-computer": {
+      "text": "I use the computer.",
+      "hash": "a869d44636a9"
+    },
+    "the-doctor-is-very-kind": {
+      "text": "The doctor is very kind.",
+      "hash": "c8d00434ddb4"
+    },
+    "look-at-the-firefighter": {
+      "text": "Look at the firefighter.",
+      "hash": "bcef9b3e82e6"
+    },
+    "my-mom-is-happy": {
+      "text": "My mom is happy.",
+      "hash": "4092ff3dcc4f"
+    },
+    "my-brother-is-ten": {
+      "text": "My brother is ten.",
+      "hash": "f862feecc021"
+    },
+    "we-are-a-big-family": {
+      "text": "We are a big family.",
+      "hash": "059462ec6f07"
+    },
+    "i-open-my-mouth": {
+      "text": "I open my mouth.",
+      "hash": "61b80ea1724c"
+    },
+    "my-arm-is-very-big": {
+      "text": "My arm is very big.",
+      "hash": "09d21b7d6e5b"
+    },
+    "my-finger-is-small": {
+      "text": "My finger is small.",
+      "hash": "8cde0c45dbc5"
+    },
+    "our-house-is-very-big": {
+      "text": "Our house is very big.",
+      "hash": "2ffb48601321"
+    },
+    "my-bed-is-small": {
+      "text": "My bed is small.",
+      "hash": "3a4b13be650e"
+    },
+    "i-like-the-cinema": {
+      "text": "I like the cinema.",
+      "hash": "fe1337cb811c"
+    },
+    "the-bridge-is-very-long": {
+      "text": "The bridge is very long.",
+      "hash": "30d12bbf2969"
+    },
+    "my-cat-is-very-small": {
+      "text": "My cat is very small.",
+      "hash": "10d43c6403e4"
+    },
+    "we-feed-the-goat": {
+      "text": "We feed the goat.",
+      "hash": "cb2870acadd0"
+    },
+    "my-dress-is-very-long": {
+      "text": "My dress is very long.",
+      "hash": "8bc2b6786a32"
+    },
+    "i-wear-a-cap-every-day": {
+      "text": "I wear a cap every day.",
+      "hash": "9c96d8c3348f"
+    },
+    "i-like-rice": {
+      "text": "I like rice.",
+      "hash": "c80c7d834b9c"
+    },
+    "we-have-bread-for-lunch": {
+      "text": "We have bread for lunch.",
+      "hash": "9558ab1fdd21"
+    },
+    "i-like-ice-cream": {
+      "text": "I like ice cream.",
+      "hash": "7b6ba64d2914"
+    },
+    "i-see-a-shark": {
+      "text": "I see a shark.",
+      "hash": "1632a301303f"
+    },
+    "my-sun-hat-is-new": {
+      "text": "My sun hat is new.",
+      "hash": "a5168ef25cda"
+    },
+    "we-play-soccer-together": {
+      "text": "We play soccer together.",
+      "hash": "e0e02ca9484f"
+    },
+    "i-paint-a-picture-at-school": {
+      "text": "I paint a picture at school.",
+      "hash": "df199968f33b"
     }
   }
 }

@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { lookWordByName } from '../look/look-units';
+import { splitByLessonUnit } from './look-wb-item-rules';
 import { lookAlike } from './look-wb-look-alike-families';
 import { MATCH_SENTENCES, type MatchSentence } from './look-wb-match-sentences';
 import { bankWordsIn, earliestStage } from './look-wb-stage-gate-helpers';
+import { LOOK_WB_STAGE_TABLE } from './look-wb-stage-table';
+import { lookWbUnitForStage } from './look-wb-units';
 
 const pictureOf = (entry: MatchSentence): string | null | undefined =>
   lookWordByName(entry.word)?.picture;
@@ -19,6 +22,18 @@ describe('match sentences (written content)', () => {
       expect(sentence).not.toMatch(/colour|favourite|\bmum\b|\bfilms?\b|have a (bath|shower)/i);
     }
     expect(new Set(MATCH_SENTENCES.map((e) => e.sentence)).size).toBe(MATCH_SENTENCES.length);
+  });
+
+  it('every lesson has a varied pool of sentences about its own unit', () => {
+    const ownCount = (stage: number): number => {
+      const pool = MATCH_SENTENCES.filter((e) => e.minStage <= stage);
+      return splitByLessonUnit(lookWbUnitForStage(stage), pool, (e) => e.word)?.own.length ?? 0;
+    };
+    expect(MATCH_SENTENCES.filter((e) => e.minStage <= 2).length).toBeGreaterThanOrEqual(9);
+    expect(ownCount(3)).toBeGreaterThanOrEqual(12);
+    for (const row of LOOK_WB_STAGE_TABLE.filter((r) => r.kind === 'lesson')) {
+      expect(ownCount(row.stage), `stage ${row.stage}`).toBeGreaterThanOrEqual(6);
+    }
   });
 
   it('each sentence names its own picture word, a LOOK word with a picture', () => {
