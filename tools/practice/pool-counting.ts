@@ -37,9 +37,9 @@ const median = (xs: readonly number[]): number => {
 /** Counts a pool by drawing from it. `draw` returns one signature per call. */
 export function countSignatures(
   draw: (rng: Rng) => string,
-  opts: { draws?: number; trials?: number; cap?: number; seed?: number } = {},
+  opts: { draws?: number; trials?: number; cap?: number; seed?: number; stopAt?: number } = {},
 ): PoolCount {
-  const { draws = 10_000, trials = 20, cap = 1000, seed = 20261113 } = opts;
+  const { draws = 10_000, trials = 20, cap = 1000, seed = 20261113, stopAt } = opts;
   const seen = new Set<string>();
   let firstRepeatAt: number | null = null;
   const rng = mulberry32(seed);
@@ -47,6 +47,7 @@ export function countSignatures(
     const sig = draw(rng);
     if (firstRepeatAt === null && seen.has(sig)) firstRepeatAt = i;
     seen.add(sig);
+    if (stopAt !== undefined && seen.size >= stopAt) break;
   }
   const before: number[] = [];
   for (let t = 0; t < trials; t++) {
@@ -63,7 +64,7 @@ export function countSignatures(
     }
     before.push(at);
   }
-  const med = median(before);
+  const med = before.length === 0 ? cap : median(before);
   return { distinct: seen.size, draws, firstRepeatAt, medianBeforeRepeat: med >= cap ? null : med };
 }
 
