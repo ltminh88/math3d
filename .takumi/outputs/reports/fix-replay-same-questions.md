@@ -55,8 +55,12 @@ See the commit's hand-off report for commands and exit codes.
 
 ## Open
 
-- Counter is per page load: a full reload (or app restart) before answering
-  still replays the first-start plan. sessionStorage would cover reloads; left
-  out (KISS) pending owner call.
+- Follow-up commit: the counter now persists in localStorage under
+  `math3d.runStarts` (scope → count, newest 200 scopes kept), so a closed and
+  reopened app still gets a new plan. Read/write are wrapped; blocked or
+  throwing storage falls back to the in-memory count. Only a scope never
+  started on this device keeps the old seed. Not in save codes or the store
+  snapshot. Tests: `src/learning/run-start-seed-storage.test.ts` (reload,
+  throwing storage, corrupt value, cap trimming).
 - `english-run.ts` (336 lines) and `english-daily-item.ts` (232) were already
   over 200 lines; this change does not grow them.

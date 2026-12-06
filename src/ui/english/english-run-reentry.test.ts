@@ -55,7 +55,7 @@ describe('English run re-entry without a recorded round', () => {
   ] as const)(
     '%s stage %i: 8 starts at one session number do not all open on the same round',
     async (bookId, stage) => {
-      const seeds = createRunStartSeeds();
+      const seeds = createRunStartSeeds(null);
       const scope = `p1:${bookId}:${stage}:${SESSION_NO}`;
       const rounds: string[] = [];
       for (let i = 0; i < 8; i++) {
