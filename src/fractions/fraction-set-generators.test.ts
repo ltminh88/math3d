@@ -48,6 +48,23 @@ const ORACLE: Record<string, (i: FractionItem, tier: SkillTier) => void> = {
     }
     void total;
   },
+  // M5 (T28): the teacher-shares story of fraction-of-set-number, same answers as
+  // setNumberStory (one part; at T3 then k parts) with the friend-worded asks.
+  shareEqualStory: (i, tier) => {
+    expect(i.scene).toBeUndefined();
+    const [n, , part] = partOf(i);
+    if (tier === 3) {
+      const k = Number(i.steps[1]?.prompt.params?.k);
+      expect(i.steps[0]?.prompt.key).toBe('askEachFriend');
+      expect(i.steps[1]?.prompt.key).toBe('askKFriends');
+      expect(k).toBeGreaterThanOrEqual(2);
+      expect(k).toBeLessThanOrEqual(n);
+      expect(stepValue(i.steps[0])).toBe(part);
+      expect(lastValue(i)).toBe(k * part);
+    } else {
+      expect(lastValue(i)).toBe(part);
+    }
+  },
   wpShare: (i, tier) => {
     expect(i.scene).toBeUndefined();
     const [, total, part] = partOf(i);
