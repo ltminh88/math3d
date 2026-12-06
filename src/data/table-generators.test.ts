@@ -73,7 +73,8 @@ const ORACLE: Record<(typeof TABLE_SKILLS)[number], (item: DataItem, tier: Skill
     if (tier === 1) expect(table.headers.length).toBe(3);
     if (tier === 2) expect(table.headers.length).toBe(4);
     if (tier === 3) {
-      expect(table.headers.length).toBe(5);
+      // M2: farm has 5 columns, the books form has 3.
+      expect([3, 5]).toContain(table.headers.length);
       expect(i.steps.length).toBe(2);
     } else {
       expect(i.steps.length).toBe(1);

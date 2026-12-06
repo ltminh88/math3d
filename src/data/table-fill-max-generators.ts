@@ -2,6 +2,7 @@
 // no behavior change). The shared pick helpers live here too; table-generators.ts
 // imports them back for table-read and table-sums.
 import { pick, type Rng, randInt, shuffle } from '../learning/seeded-rng';
+import { type FormOption, pickForm } from '../practice/item-form-picker';
 import type { Candidate } from '../reasoning/reasoning-distractors';
 import { ref } from '../reasoning/reasoning-distractors';
 import {
@@ -15,6 +16,9 @@ import type { DataGenerator } from './data-scene-types';
 import { HEADER_GROUPS, type HeaderGroup, TABLE_STORY } from './data-topics';
 
 const CLASS_ROWS = ['l:row_boys', 'l:row_girls', 'l:row_all'] as const;
+
+/** M2: the same class table with class rows instead of boy/girl rows. */
+const CLASS_ROWS_CLASSES = ['l:row_class_a', 'l:row_class_b', 'l:row_grade'] as const;
 
 /** Pick a topic group with at least `minSize` headers, then `n` of its headers. */
 export function pickGroup(rng: Rng, minSize: number): HeaderGroup {
@@ -36,14 +40,24 @@ export function distinctValues(rng: Rng, n: number, min: number, max: number): n
 }
 
 /** Which category has the most / fewest — a label choice, never a number. */
+/** M2: at T3 a second situation — the books table (3 columns) instead of the
+ *  farm table (5 columns). T1/T2 already have several groups, so only T3 picks. */
+const MAXMIN_T3_FORMS: readonly FormOption<'farm' | 'books'>[] = [
+  { form: 'farm', minTier: 3 },
+  { form: 'books', minTier: 3 },
+];
+
 export const tableMaxMin: DataGenerator = (rng, tier) => {
-  const group = pickGroup(rng, tier === 1 ? 3 : tier === 2 ? 4 : 5);
+  const form = tier === 3 ? pickForm(rng, tier, MAXMIN_T3_FORMS) : 'farm';
+  const group = form === 'books' ? 'books' : pickGroup(rng, tier === 1 ? 3 : tier === 2 ? 4 : 5);
   const headers =
-    tier === 1
+    form === 'books'
       ? pickHeaders(rng, group, 3)
-      : tier === 2
-        ? pickHeaders(rng, group, 4)
-        : pickHeaders(rng, group, 5);
+      : tier === 1
+        ? pickHeaders(rng, group, 3)
+        : tier === 2
+          ? pickHeaders(rng, group, 4)
+          : pickHeaders(rng, group, 5);
   const values =
     tier === 1
       ? distinctValues(rng, headers.length, 5, 50)
@@ -77,7 +91,16 @@ export const tableMaxMin: DataGenerator = (rng, tier) => {
 
 /** Fill the empty cell of the class table (Nam + Nữ = Cả lớp per column). The columns
  * are activities children can like (bơi / cờ vua / vẽ) — never animals. */
+/** M2: a second situation — the same activities, split by class (3A / 3B / Cả khối)
+ *  instead of by gender. */
+const FILL_FORMS: readonly FormOption<'likes' | 'classes'>[] = [
+  { form: 'likes', minTier: 1 },
+  { form: 'classes', minTier: 1 },
+];
+
 export const tableFillMissing: DataGenerator = (rng, tier) => {
+  const form = pickForm(rng, tier, FILL_FORMS);
+  const rowLabels = form === 'classes' ? CLASS_ROWS_CLASSES : CLASS_ROWS;
   const headers = pickHeaders(rng, 'likes', 3);
   const value = (min: number, max: number): number => randInt(rng, min, max);
   const [lo, hi] = tier === 1 ? [5, 20] : tier === 2 ? [10, 40] : [20, 60];
@@ -110,9 +133,9 @@ export const tableFillMissing: DataGenerator = (rng, tier) => {
   return dataSceneItem(
     'table-fill-missing',
     tier,
-    ref('tableStoryLikes'),
+    ref(form === 'classes' ? 'tableStoryClasses' : 'tableStoryLikes'),
     [step],
-    tableScene(headers, rows, [...CLASS_ROWS], { row, col }),
+    tableScene(headers, rows, [...rowLabels], { row, col }),
     [missing],
   );
 };

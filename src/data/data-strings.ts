@@ -3,6 +3,7 @@
 // 'l:' label keys, 'c:' colours) so both languages render from the same scene.
 import { defineStrings } from '../i18n/i18n';
 import type { PromptRef } from '../reasoning/reasoning-types';
+import { dataExtraStrings } from './data-strings-extra';
 
 const vi = {
   num: '{n}',
@@ -62,6 +63,8 @@ const vi = {
   diceStory: 'Xem con xúc xắc. Chọn xem điều dưới đây chắc chắn, có thể hay không thể xảy ra.',
   diceEventFace: 'Gieo xúc xắc một lần, ra mặt {face} chấm.',
   diceEventAll: 'Gieo xúc xắc một lần, ra một mặt có từ 1 đến 6 chấm.',
+  // M2 second situations (data-strings-extra.ts).
+  ...dataExtraStrings.vi,
 };
 
 const en: Record<keyof typeof vi, string> = {
@@ -122,6 +125,8 @@ const en: Record<keyof typeof vi, string> = {
   diceStory: 'Look at the die. Say whether the sentence below is certain, possible or impossible.',
   diceEventFace: 'Roll the die once and get {face} dots.',
   diceEventAll: 'Roll the die once and get a face with 1 to 6 dots.',
+  // M2 second situations (data-strings-extra.ts).
+  ...dataExtraStrings.en,
 };
 
 const ds = defineStrings('data', { vi, en });

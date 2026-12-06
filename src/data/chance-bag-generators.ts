@@ -2,6 +2,7 @@
 // The shared chance helpers live here too; chance-generators.ts imports them back
 // for the die generator.
 import { pick, type Rng, randInt, shuffle } from '../learning/seeded-rng';
+import { type FormOption, pickForm } from '../practice/item-form-picker';
 import type { Candidate } from '../reasoning/reasoning-distractors';
 import { ref } from '../reasoning/reasoning-distractors';
 import type { PromptRef } from '../reasoning/reasoning-types';
@@ -38,7 +39,18 @@ export function chanceStep(rng: Rng, prompt: PromptRef, verdict: ChanceVerdict) 
 }
 
 /** One colour, drawn once (T1): certain when the bag is all that colour. */
+/** M2: a second situation — coloured pencils in a pouch, not marbles in a bag. */
+const BAG_FORMS: readonly FormOption<'bag' | 'pencil'>[] = [
+  { form: 'bag', minTier: 1 },
+  { form: 'pencil', minTier: 1 },
+];
+
 export const chanceBag: DataGenerator = (rng, tier) => {
+  const form = pickForm(rng, tier, BAG_FORMS);
+  const storyKey = form === 'pencil' ? 'pencilStory' : 'bagStory';
+  const eventOne = form === 'pencil' ? 'pencilEventOne' : 'bagEventOne';
+  const eventTwo = form === 'pencil' ? 'pencilEventTwo' : 'bagEventTwo';
+  const eventMixed = form === 'pencil' ? 'pencilEventMixed' : 'bagEventMixed';
   if (tier === 1) {
     const colour = pick(rng, COLOURS);
     const branch = randInt(rng, 1, 3);
@@ -73,8 +85,8 @@ export const chanceBag: DataGenerator = (rng, tier) => {
       verdict = 'impossible';
     }
     const count = items.find((b) => b.colour === colour)?.count ?? 0;
-    const step = chanceStep(rng, ref('bagEventOne', { colour: colourParam(colour) }), verdict);
-    return dataSceneItem('chance-bag', tier, ref('bagStory'), [step], bagScene(items, 1), [count]);
+    const step = chanceStep(rng, ref(eventOne, { colour: colourParam(colour) }), verdict);
+    return dataSceneItem('chance-bag', tier, ref(storyKey), [step], bagScene(items, 1), [count]);
   }
   if (tier === 2) {
     const colour = pick(rng, COLOURS);
@@ -110,8 +122,8 @@ export const chanceBag: DataGenerator = (rng, tier) => {
       verdict = 'impossible';
     }
     const count = items.find((b) => b.colour === colour)?.count ?? 0;
-    const step = chanceStep(rng, ref('bagEventTwo', { colour: colourParam(colour) }), verdict);
-    return dataSceneItem('chance-bag', tier, ref('bagStory'), [step], bagScene(items, 2), [count]);
+    const step = chanceStep(rng, ref(eventTwo, { colour: colourParam(colour) }), verdict);
+    return dataSceneItem('chance-bag', tier, ref(storyKey), [step], bagScene(items, 2), [count]);
   }
   // T3: draw 2, one of each of two colours — certain only when the bag holds exactly
   // those two marbles; possible when both colours are in the bag; impossible when one
@@ -152,10 +164,10 @@ export const chanceBag: DataGenerator = (rng, tier) => {
   const count2 = items.find((b) => b.colour === colour2)?.count ?? 0;
   const step = chanceStep(
     rng,
-    ref('bagEventMixed', { colour1: colourParam(colour1), colour2: colourParam(colour2) }),
+    ref(eventMixed, { colour1: colourParam(colour1), colour2: colourParam(colour2) }),
     verdict,
   );
-  return dataSceneItem('chance-bag', tier, ref('bagStory'), [step], bagScene(items, 2), [
+  return dataSceneItem('chance-bag', tier, ref(storyKey), [step], bagScene(items, 2), [
     count1,
     count2,
   ]);

@@ -2,6 +2,7 @@
 // with a cell to fill. All contexts and numbers are invented (copyright rule); table
 // values run to 3 digits (B73), never past 999.
 import { randInt, shuffle } from '../learning/seeded-rng';
+import { type FormOption, pickForm } from '../practice/item-form-picker';
 import type { Candidate } from '../reasoning/reasoning-distractors';
 import { ref } from '../reasoning/reasoning-distractors';
 import { dataChoiceStep, dataSceneItem, tableScene, tallyScene } from './data-distractors';
@@ -13,7 +14,14 @@ import { pickGroup, pickHeaders, tableFillMissing, tableMaxMin } from './table-f
 const WEEKS = ['l:week_last', 'l:week_this'] as const;
 
 /** Tally: a strip of O (hit) / X (miss) marks — count the O's. */
+/** M2: a second situation — vehicles passing the school gate, not ball throws. */
+const TALLY_FORMS: readonly FormOption<'ball' | 'vehicles'>[] = [
+  { form: 'ball', minTier: 1 },
+  { form: 'vehicles', minTier: 1 },
+];
+
 export const tallyCount: DataGenerator = (rng, tier) => {
+  const form = pickForm(rng, tier, TALLY_FORMS);
   const len =
     tier === 1
       ? randInt(rng, TALLY_MIN_MARKS, 10)
@@ -29,7 +37,14 @@ export const tallyCount: DataGenerator = (rng, tier) => {
     { value: len, misconception: 'counted-all' },
     { value: len - hits, misconception: 'counted-miss' },
   ]);
-  return dataSceneItem('tally-count', tier, ref('tallyStory'), [step], tallyScene(marks), [hits]);
+  return dataSceneItem(
+    'tally-count',
+    tier,
+    ref(form === 'vehicles' ? 'tallyStoryVehicles' : 'tallyStory'),
+    [step],
+    tallyScene(marks),
+    [hits],
+  );
 };
 
 /** Read one cell of a 1-row (T1/T2) or 2-row (T3) table, all of one topic. */

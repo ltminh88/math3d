@@ -38,9 +38,7 @@ function itemsWithKey(
 }
 
 function finalNumber(item: Item): number {
-  const steps = (
-    item as unknown as { steps: readonly { kind: string; answer?: number }[] }
-  ).steps;
+  const steps = (item as unknown as { steps: readonly { kind: string; answer?: number }[] }).steps;
   const last = steps[steps.length - 1];
   if (last?.kind !== 'number') throw new Error('expected a final number step');
   return last.answer as number;
@@ -97,9 +95,9 @@ describe('m2 second situations', () => {
       expect(storyKeysSeen('tally-count', tier).has('tallyStoryVehicles')).toBe(true);
   });
 
-  it('table-fill-missing: tableStoryTrees appears at every tier', () => {
+  it('table-fill-missing: tableStoryClasses appears at every tier', () => {
     for (const tier of [1, 2, 3] as SkillTier[])
-      expect(storyKeysSeen('table-fill-missing', tier).has('tableStoryTrees')).toBe(true);
+      expect(storyKeysSeen('table-fill-missing', tier).has('tableStoryClasses')).toBe(true);
   });
 
   it('chance-bag: pencilStory appears at every tier', () => {
