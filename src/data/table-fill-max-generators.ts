@@ -1,0 +1,112 @@
+// Table fill-missing + max-min generators (split from table-generators.ts, M2 —
+// no behavior change). The shared pick helpers live here too; table-generators.ts
+// imports them back for table-read and table-sums.
+import { pick, type Rng, randInt, shuffle } from '../learning/seeded-rng';
+import type { Candidate } from '../reasoning/reasoning-distractors';
+import { ref } from '../reasoning/reasoning-distractors';
+import { dataChoiceStep, dataSceneItem, headerRef, labelChoiceStep, tableScene } from './data-distractors';
+import type { DataGenerator } from './data-scene-types';
+import { HEADER_GROUPS, type HeaderGroup, TABLE_STORY } from './data-topics';
+
+const CLASS_ROWS = ['l:row_boys', 'l:row_girls', 'l:row_all'] as const;
+
+/** Pick a topic group with at least `minSize` headers, then `n` of its headers. */
+export function pickGroup(rng: Rng, minSize: number): HeaderGroup {
+  const groups = (Object.keys(HEADER_GROUPS) as HeaderGroup[]).filter(
+    (g) => HEADER_GROUPS[g].length >= minSize,
+  );
+  return pick(rng, groups);
+}
+
+export function pickHeaders(rng: Rng, group: HeaderGroup, n: number): string[] {
+  return shuffle(rng, [...HEADER_GROUPS[group]]).slice(0, n);
+}
+
+/** `n` distinct integers in [min, max] (a unique most/least needs distinct values). */
+export function distinctValues(rng: Rng, n: number, min: number, max: number): number[] {
+  const pool: number[] = [];
+  for (let v = min; v <= max; v++) pool.push(v);
+  return shuffle(rng, pool).slice(0, n);
+}
+
+/** Which category has the most / fewest — a label choice, never a number. */
+export const tableMaxMin: DataGenerator = (rng, tier) => {
+  const group = pickGroup(rng, tier === 1 ? 3 : tier === 2 ? 4 : 5);
+  const headers =
+    tier === 1
+      ? pickHeaders(rng, group, 3)
+      : tier === 2
+        ? pickHeaders(rng, group, 4)
+        : pickHeaders(rng, group, 5);
+  const values =
+    tier === 1
+      ? distinctValues(rng, headers.length, 5, 50)
+      : distinctValues(rng, headers.length, 10, 99);
+  const max = Math.max(...values);
+  const min = Math.min(...values);
+  const asked =
+    tier === 3 ? (['most', 'least'] as const) : ([pick(rng, ['most', 'least'] as const)] as const);
+  const steps = asked.map((which) => {
+    const target = which === 'most' ? max : min;
+    const col = values.indexOf(target);
+    const others = headers
+      .filter((_, i) => i !== col)
+      .map((h) => ({ value: headerRef(h), misconception: 'wrong-category' as const }));
+    return labelChoiceStep(
+      rng,
+      ref(which === 'most' ? 'askMost' : 'askLeast'),
+      headerRef(headers[col] as string),
+      others,
+    );
+  });
+  return dataSceneItem(
+    'table-max-min',
+    tier,
+    ref(TABLE_STORY[group]),
+    steps,
+    tableScene(headers, [values]),
+    steps.map((s) => (s.prompt.key === 'askMost' ? max : min)),
+  );
+};
+
+/** Fill the empty cell of the class table (Nam + Nữ = Cả lớp per column). The columns
+ * are activities children can like (bơi / cờ vua / vẽ) — never animals. */
+export const tableFillMissing: DataGenerator = (rng, tier) => {
+  const headers = pickHeaders(rng, 'likes', 3);
+  const value = (min: number, max: number): number => randInt(rng, min, max);
+  const [lo, hi] = tier === 1 ? [5, 20] : tier === 2 ? [10, 40] : [20, 60];
+  const boys = headers.map(() => value(lo, hi));
+  const girls = headers.map(() => value(lo, hi));
+  const all = headers.map((_, i) => (boys[i] as number) + (girls[i] as number));
+  // T1 hides a Cả-lớp cell (add); T2/T3 hide a Nam/Nữ cell (subtract).
+  const row = tier === 1 ? 2 : randInt(rng, 0, 1);
+  const col = randInt(rng, 0, 2);
+  const missing =
+    row === 2
+      ? (all[col] as number)
+      : (all[col] as number) - (row === 0 ? (girls[col] as number) : (boys[col] as number));
+  const rows: (readonly (number | null)[])[] = [
+    boys.map((v, i) => (row === 0 && i === col ? null : v)),
+    girls.map((v, i) => (row === 1 && i === col ? null : v)),
+    all.map((v, i) => (row === 2 && i === col ? null : v)),
+  ];
+  const candidates: Candidate<number>[] =
+    row === 2
+      ? [{ value: boys[col] as number, misconception: 'wrong-cell' }]
+      : [
+          { value: all[col] as number, misconception: 'wrong-total' },
+          {
+            value: (row === 0 ? girls : boys)[col] as number,
+            misconception: 'wrong-cell',
+          },
+        ];
+  const step = dataChoiceStep(rng, ref('askFill'), missing, candidates);
+  return dataSceneItem(
+    'table-fill-missing',
+    tier,
+    ref('tableStoryLikes'),
+    [step],
+    tableScene(headers, rows, [...CLASS_ROWS], { row, col }),
+    [missing],
+  );
+};
