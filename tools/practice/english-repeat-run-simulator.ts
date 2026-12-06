@@ -2,10 +2,12 @@
 // `startEnglishRun` + `playEnglishRound` do — the unit's planner (script or
 // Leitner + review, `seed = sessionNo`), the review unit for review rounds, the
 // skill's tier — and draws each round through `draw`. Returns each run's item
-// fingerprints. `seen` per skill is kept like the math meter's fresh draw, so E2
-// can plug its draw in; today's game draw ignores it. Runs without a pack.
+// fingerprints. `seen` per skill is kept like the game keeps it: `generateDraw`
+// is the draw before E2 (ignores it), `freshDraw` the game's draw since E2.
+// Runs without a pack.
 
 import { englishItemFingerprint } from '../../src/english/engine/english-item-fingerprint';
+import { freshPlannedItem } from '../../src/english/engine/fresh-english-item';
 import { generateItem } from '../../src/english/engine/item-generators';
 import { createItemPlanner, type PlannedRound } from '../../src/english/engine/item-planner';
 import { plannerForUnit } from '../../src/english/engine/scripted-planner';
@@ -32,12 +34,16 @@ export interface EnglishDrawInput {
 
 export type EnglishDraw = (input: EnglishDrawInput) => EnglishItem;
 
-/** Today's game draw (`english-run-round.ts`): one `generateItem` per round. */
+/** The game's draw before E2: one `generateItem` per round, `seen` ignored. */
 export const generateDraw: EnglishDraw = ({ planned, tier, unit, rng }) =>
   generateItem(planned.skillId, planned.kind, tier, unit, rng, {
     pictureFill: planned.pictureFill === true,
     trueFalseLayout: planned.trueFalseLayout,
   });
+
+/** The game's draw since E2 (`english-run-round.ts`): re-rolls what `seen` holds. */
+export const freshDraw: EnglishDraw = ({ planned, tier, unit, rng, seen }) =>
+  freshPlannedItem(planned, tier, unit, rng, seen).item;
 
 /** The level definitions' `legacyStages`: review rounds start after these. */
 const LEGACY_STAGES: Readonly<Record<EnglishBookId, number>> = {
@@ -88,6 +94,11 @@ export function simulateEnglishStageRuns(
       shown.map((s) => s.key),
       sessionNo,
     );
+    // The game stamps the session on every played skill (the planner's tie-break).
+    for (const { key } of shown) {
+      const stat = stats[key];
+      if (stat) stat.lastSeenSession = sessionNo;
+    }
     out.push(shown.map((s) => s.fp));
   }
   return out;

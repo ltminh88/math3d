@@ -6,6 +6,18 @@ import type { EnglishItem } from '../english-types';
 
 const sorted = (values: readonly string[]): string => [...values].sort().join(',');
 
+const clauseOf = (line: string): string => line.replace(/\.$/, '').replace(/^We /, 'we ');
+
+/** A picture story's steps as clauses, whether shown as its lines or as the
+ * "First …, then …" description (`describedOrder`): one story, one key. */
+function storyKey(lines: readonly string[]): string {
+  const described = /^First (.+?), then (.+)\.$/.exec(lines[0] ?? '');
+  const clauses = described
+    ? [described[1], described[2], ...lines.slice(1).map((l) => clauseOf(l.replace(/^Then /, '')))]
+    : lines.map(clauseOf);
+  return clauses.join('/');
+}
+
 function promptAndAnswer(item: EnglishItem): string {
   switch (item.kind) {
     case 'listen-pick-picture':
@@ -29,7 +41,7 @@ function promptAndAnswer(item: EnglishItem): string {
     case 'true-false':
       return `${item.sentence}|${item.answer}|${sorted(item.pictures)}`;
     case 'number-pictures':
-      return item.lines.join('/');
+      return storyKey(item.lines);
     case 'word-search':
       return sorted(item.words.map((w) => w.word));
     case 'sentence-builder':

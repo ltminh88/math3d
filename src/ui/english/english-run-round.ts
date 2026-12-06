@@ -6,8 +6,9 @@
 // nothing, and reports `aborted: true`.
 import type { EnglishAttempt } from '../../english/engine/answer-check';
 import { checkAnswer } from '../../english/engine/answer-check';
+import { englishItemFingerprint } from '../../english/engine/english-item-fingerprint';
 import { englishWrongFeedback } from '../../english/engine/english-wrong-feedback';
-import { generateItem } from '../../english/engine/item-generators';
+import { freshPlannedItem } from '../../english/engine/fresh-english-item';
 import type { EnglishItem } from '../../english/english-types';
 import { skillKey } from '../../learning/fact-key';
 import { rewardPolicyFor } from '../../learning/reward-policy';
@@ -27,7 +28,8 @@ import { mountWidget } from './english-widget-mount';
 export async function playEnglishRound(ctx: EnglishRoundContext): Promise<EnglishRoundResult> {
   const { shell, learning } = ctx;
   const planned = ctx.planner.next(ctx.last);
-  const tier = skillTierOf(learning.stats()[`sk:${planned.skillId}`]);
+  const stat = learning.stats()[`sk:${planned.skillId}`];
+  const tier = skillTierOf(stat);
   // 1A: a review round drills an earlier skill from that skill's own unit —
   // the current unit has no words in the earlier skill's range, so
   // generating from it would throw on an empty pool.
@@ -47,11 +49,12 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     ctx.usedPack.add(packIndex);
     item = ctx.packItems[packIndex] as EnglishItem;
   } else {
-    item = generateItem(planned.skillId, planned.kind, tier, unit, learning.rng, {
-      pictureFill,
-      trueFalseLayout: planned.trueFalseLayout,
-    });
+    const seen = [...(stat?.seen ?? []), ...ctx.shown];
+    item = freshPlannedItem(planned, tier, unit, learning.rng, seen).item;
   }
+  // A pack item is remembered too, so a generated twin does not follow it.
+  const seenFingerprint = englishItemFingerprint(item);
+  ctx.shown.push(seenFingerprint);
   const budget = new StepMissBudget();
   const startedAt = performance.now();
   const wrongAnswers: number[] = [];
@@ -176,6 +179,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     wrongAnswers,
     missCount,
     rewardPolicy,
+    seenFingerprint,
   };
   learning.record(outcome);
   widget.destroy();

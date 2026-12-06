@@ -29,6 +29,8 @@ export interface EnglishRoundContext {
   readonly learning: LevelLearning;
   readonly packItems: EnglishItem[];
   readonly usedPack: Set<number>;
+  /** Fingerprints of the items this run showed so far, in order (E2 anti-repeat). */
+  readonly shown: number[];
   readonly shell: EnglishRunShell;
   readonly speaker: EnglishSpeaker;
   readonly speech: EnglishRunSpeech;
