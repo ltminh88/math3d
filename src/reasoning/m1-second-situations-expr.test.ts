@@ -99,12 +99,14 @@ describe('M1 second situations: expressions', () => {
     }
   });
 
-  it('expr-brackets: Sub/Div/MulSub stories name the child and keep the numbers small (R321 NB4, R322 B4)', () => {
+  it('expr-brackets: Sub/Div/MulSub stories name the child and keep the numbers small (R321 NB4, R322 B4, R323 R4-B2)', () => {
     // Sub: the stash is at most 40 sweets, each gift at most 30, and at least
     // one sweet is left; the story opens with the child's name, not "Bạn có".
     // MulSub: the gift is at most 40 marbles, at least one is left, and the
     // story names who owns the boxes. Div (R322 B4): each child has at most
-    // 40 sweets and the share is at most 40.
+    // 40 sweets and the share is at most 40. MulSub total (R323 R4-B2): the
+    // child OWNS c*(a+b) marbles — at most 40 (the gift alone was already
+    // capped, but the total reached 100).
     const subs = withStory('expr-brackets', 1, 'exprBracketsStorySub');
     const divs = withStory('expr-brackets', 1, 'exprBracketsStoryDiv');
     const mulSubs = withStory('expr-brackets', 3, 'exprBracketsStoryMulSub');
@@ -140,7 +142,11 @@ describe('M1 second situations: expressions', () => {
       expect(text).toMatch(/Bạn An có \d+ cái kẹo, bạn Bình có \d+ cái kẹo/);
     }
     for (const item of mulSubs.slice(0, 30)) {
+      const a = Number(item.story.params?.a);
+      const b = Number(item.story.params?.b);
+      const c = Number(item.story.params?.c);
       const d = Number(item.story.params?.d);
+      expect(c * (a + b)).toBeLessThanOrEqual(40);
       expect(d).toBeLessThanOrEqual(40);
       const last = item.steps[item.steps.length - 1] as ReasoningStep;
       if (last.kind !== 'number') throw new Error('brackets story needs a value step');

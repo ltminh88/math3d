@@ -22,7 +22,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'pattern-sub': '5ef10440',
   'pattern-skip-count': '956d97f6',
   'expr-order': '2017dfa3',
-  'expr-brackets': '29ae7899',
+  'expr-brackets': '401adf3a',
   'expr-from-story': '2481ed2c',
   'choose-all-correct': 'bd6289fc',
   'tf-explain': 'aedc1089',

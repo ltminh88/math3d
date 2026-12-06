@@ -5,6 +5,9 @@
 // (b) the giver is never the receiver; (c) a "whole group" count matches any
 // friend count mentioned earlier in the same story; (d) no story ends with
 // "còn lại 0". Only story items are checked (bare items have no story text).
+// R323 adds: the brackets MulSub TOTAL c*(a+b) is the child's own (at most
+// 40); the DivMul story shares into boxes first, then buys more (no friends
+// at all); a two-blank Mul story opens with at most 10 boxes.
 // Scope notes: div-rem has no named owner ("Có … Mình xếp…"); pattern-skip
 // terms are running counts, not things a child owns; expr-order and
 // choose-all worded statements have no named owner; the brackets Mul story
@@ -110,6 +113,9 @@ function checkStory(skillId: string, item: ReasoningItem, text: string): void {
       expect(value, where).toBeGreaterThanOrEqual(1);
       expect(value, where).toBeLessThanOrEqual(40);
     } else if (key === 'exprBracketsStoryMulSub') {
+      // R323 R4-B2: the child OWNS the total c*(a+b) — at most 40 marbles
+      // (the gift alone was already capped; the total reached 100).
+      expect(num(item, 'c') * (num(item, 'a') + num(item, 'b')), where).toBeLessThanOrEqual(40);
       expect(num(item, 'd'), where).toBeLessThanOrEqual(40);
       expect(value, where).toBeGreaterThanOrEqual(1);
     }
@@ -127,12 +133,21 @@ function checkStory(skillId: string, item: ReasoningItem, text: string): void {
       expect(num(item, 'r'), where).toBeLessThanOrEqual(40);
       expect(num(item, 'target'), where).toBeLessThanOrEqual(40);
       // R322 B1: the DivMul story counts boxes now, never a second group.
-      if (key === 'chooseSignTwoStoryDivMul') expect(text, where).not.toContain('Cả nhóm');
+      // R323 R4-B1: the boxes are shared first, then bought — no friends
+      // are mentioned at all, so a child cannot answer r + z.
+      if (key === 'chooseSignTwoStoryDivMul') {
+        expect(text, where).not.toContain('Cả nhóm');
+        expect(text, where).not.toContain('bạn');
+        expect(text, where).toContain('mua');
+      }
+      // R323 nit: a two-blank Mul story opens with at most 10 boxes.
+      if (key.startsWith('chooseSignTwoStoryMul'))
+        expect(num(item, 'x'), where).toBeLessThanOrEqual(10);
     }
   }
 }
 
-describe('M1 story realism (R322)', () => {
+describe('M1 story realism (R322, R323)', () => {
   for (const skillId of FORMS) {
     for (const tier of TIERS) {
       it(`${skillId} tier ${tier}: ${SEEDS} seeds`, { timeout: 20000 }, () => {

@@ -178,10 +178,11 @@ describe('M1 second situations: signs', () => {
     }
   });
 
-  it('expr-choose-sign: tier-3 DivMul never changes the friend count mid-story (R322 B1)', () => {
-    // The old second sentence said "Cả nhóm có {z} bạn" after the first said
-    // the sharing was among {y} friends — 100% of DivMul stories changed the
-    // count. The story now counts boxes instead.
+  it('expr-choose-sign: tier-3 DivMul boxes come from the first sharing (R323 R4-B1)', () => {
+    // The old second sentence said "{who} has {z} boxes" after the first said
+    // the sharing was among {y} friends — the boxes came from nowhere, and a
+    // child could answer r + z. The story now shares into boxes first, then
+    // buys more boxes like those, so no friends are mentioned at all.
     const drawn = items('expr-choose-sign', 3, 2000);
     const divMul = drawn.filter((i) => i.story.key === 'chooseSignTwoStoryDivMul');
     expect(divMul.length).toBeGreaterThan(0);
@@ -189,9 +190,21 @@ describe('M1 second situations: signs', () => {
       setLanguage('vi');
       const text = renderPrompt(item.story);
       expect(text).not.toContain('Cả nhóm');
+      expect(text).not.toContain('bạn');
       expect(text).toContain('hộp');
-      // Exactly one friend count in the whole story (the first sharing).
-      expect(text.match(/(\d+) bạn/g)?.length).toBe(1);
+      expect(text).toContain('mua');
+    }
+  });
+
+  it('expr-choose-sign: tier-3 Mul* stories have at most 10 boxes (R323 nit)', () => {
+    // A two-blank Mul story opens with "{who} has {x} boxes" where x was the
+    // first operand (up to 20); a child does not pack 20 boxes.
+    const doubles = items('expr-choose-sign', 3, 2000).filter((i) =>
+      i.story.key.startsWith('chooseSignTwoStoryMul'),
+    );
+    expect(doubles.length).toBeGreaterThan(100);
+    for (const item of doubles) {
+      expect(Number(item.story.params?.x)).toBeLessThanOrEqual(10);
     }
   });
 

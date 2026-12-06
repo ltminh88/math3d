@@ -76,7 +76,7 @@ export const REASONING_EXTRA_VI = {
   chooseSignTwoStoryDivSub:
     'Chia đều {x} {item} cho {y} bạn, bạn {who} được {r} {item}. Bạn {who} cho đi {z} {item}. Còn lại {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryDivMul:
-    'Chia đều {x} {item} cho {y} bạn, bạn {who} được {r} {item}. Bạn {who} có {z} hộp, mỗi hộp {r} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
+    'Chia đều {x} {item} vào {y} hộp, mỗi hộp {r} {item}. Bạn {who} mua {z} hộp giống như thế. Bạn {who} có {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryDivDiv:
     'Chia đều {x} {item} cho {y} bạn, bạn {who} được {r} {item}. Bạn {who} chia đều {r} {item} cho {z} bạn. Mỗi bạn được {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryAddMul:
@@ -153,7 +153,7 @@ export const REASONING_EXTRA_EN: Record<keyof typeof REASONING_EXTRA_VI, string>
   chooseSignTwoStoryDivSub:
     'Share {x} {item} equally between {y} friends, and {who} gets {r} {item}. {who} gives away {z} {item}. {who} has {target} {item} left. The calculation is: {text}.',
   chooseSignTwoStoryDivMul:
-    'Share {x} {item} equally between {y} friends, and {who} gets {r} {item}. {who} has {z} boxes, each with {r} {item}. In all there are {target} {item}. The calculation is: {text}.',
+    'Share {x} {item} equally into {y} boxes, {r} {item} in each box. {who} buys {z} boxes just like that. {who} has {target} {item}. The calculation is: {text}.',
   chooseSignTwoStoryDivDiv:
     'Share {x} {item} equally between {y} friends, and {who} gets {r} {item}. {who} shares {r} {item} equally between {z} friends. Each friend gets {target} {item}. The calculation is: {text}.',
   chooseSignTwoStoryAddMul:

@@ -141,19 +141,28 @@ function exprCheck(rng: Rng, tier: SkillTier): ReasoningItem {
  * most 40 and at least one marble is left. R322 B4: the Div story redraws until
  * each child has at most 40 sweets and the share is at most 40 (a+b ≤ 80 with
  * c ≥ 2 already implies the share, but the check states it). R322 B2: the
- * owner is never Bình, because the Sub/MulSub stories give sweets to Bình. */
+ * owner is never Bình, because the Sub/MulSub stories give sweets to Bình.
+ * R323 R4-B2: the MulSub story redraws until the child OWNS at most 40 marbles
+ * in total, c*(a+b) ≤ 40 (the gift alone was already capped, but the total
+ * reached 100). R323 nit: the story shape is drawn once and kept — redrawing
+ * the whole expression re-rolled the shape, so the unconstrained Mul shape
+ * crowded out Sub/Div (55/29/15% at T1/T2); the loop now retries within the
+ * same shape, so the shapes stay even. The budget is 300 tries because a
+ * same-shape retry accepts less often than a free re-roll. */
 function exprBracketsStory(rng: Rng, tier: SkillTier): ReasoningItem {
   let e = bracketExpr(rng, tier);
-  for (let t = 0; t < 100; t++) {
+  const form = e.form;
+  for (let t = 0; t < 300; t++) {
     const { a, b, c, d } = e.nums;
     const ok =
-      e.form === 1
+      e.form === form &&
+      (e.form === 1
         ? a <= 40 && b <= 40 && e.value >= 1 && e.value <= 40
         : e.form === 2
           ? a <= 40 && b <= 30 && c <= 30 && e.value >= 1
           : e.form === 3
-            ? d <= 40 && e.value >= 1
-            : true;
+            ? c * (a + b) <= 40 && d <= 40 && e.value >= 1
+            : true);
     if (ok) break;
     e = bracketExpr(rng, tier);
   }

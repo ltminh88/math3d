@@ -177,6 +177,9 @@ function twoBlanks(rng: Rng, tier: SkillTier, story: boolean) {
     // with "còn lại 0".
     if (story && ((parts[0] as number) > 40 || value > 40)) continue;
     if (story && value < 1) continue;
+    // R323 nit: a two-blank Mul story opens with "{who} has {x} boxes" where
+    // x is the first operand (up to 20); a child does not pack 20 boxes.
+    if (story && tryOps[0] === '×' && (tryNums[0] as number) > 10) continue;
     // R322 N2: every sharing in a story gives at least 2 per friend/box.
     // A division result is the intermediate amount when the division is the
     // first blank or computes first, otherwise the answer.
