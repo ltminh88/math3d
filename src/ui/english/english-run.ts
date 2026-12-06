@@ -196,6 +196,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   const packStorePromise = openPackStore(port.book.packKey);
   let packItems: EnglishItem[] = [];
   const usedPack = new Set<number>();
+  const shown: number[] = [];
   // Device writes run one after another, so a late "clear the wrong passphrase" can never land
   // on top of the pack a right passphrase saved just after it.
   let storeWrites: Promise<void> = Promise.resolve();
@@ -274,6 +275,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
         learning,
         packItems,
         usedPack,
+        shown,
         shell,
         speaker,
         speech,

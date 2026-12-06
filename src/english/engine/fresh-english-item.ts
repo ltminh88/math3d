@@ -1,0 +1,60 @@
+// Fresh English item (question-bank E2): one round's generated item, re-rolled
+// while it repeats a question the child saw lately (the skill's `seen`) or
+// earlier in this run. Pure; the round, the repeat meter and tests share it.
+import { drawFresh } from '../../learning/fresh-draw';
+import type { Rng } from '../../learning/seeded-rng';
+import type { SkillTier } from '../../learning/skill-tiers';
+import type { EnglishItem, EnglishItemKind, EnglishSkillId, EnglishUnit } from '../english-types';
+import { englishItemFingerprint } from './english-item-fingerprint';
+import { generateItem, type ItemVariant } from './item-generators';
+import type { PlannedRound } from './item-planner';
+
+/**
+ * Tries per round. English slots are small (4-6 questions for many skills), so
+ * 8 tries would often miss the one fresh question left; generating is cheap.
+ */
+export const ENGLISH_FRESH_TRIES = 32;
+
+export interface FreshEnglishItem {
+  readonly item: EnglishItem;
+  readonly fingerprint: number;
+}
+
+/**
+ * The first generated item not in `seen` (oldest first, newest last); when
+ * every try hits, the least recently seen one. With empty `seen` it is exactly
+ * one `generateItem` call. Throws only what `generateItem` throws.
+ */
+export function freshEnglishItem(
+  skillId: EnglishSkillId,
+  kind: EnglishItemKind,
+  tier: SkillTier,
+  unit: EnglishUnit,
+  rng: Rng,
+  variant: ItemVariant,
+  seen: readonly number[],
+  maxTries = ENGLISH_FRESH_TRIES,
+): FreshEnglishItem {
+  const item = drawFresh(
+    () => generateItem(skillId, kind, tier, unit, rng, variant),
+    englishItemFingerprint,
+    seen,
+    maxTries,
+  );
+  return { item, fingerprint: englishItemFingerprint(item) };
+}
+
+/** `freshEnglishItem` for a planned round: its skill, kind and variant. */
+export function freshPlannedItem(
+  planned: PlannedRound,
+  tier: SkillTier,
+  unit: EnglishUnit,
+  rng: Rng,
+  seen: readonly number[],
+): FreshEnglishItem {
+  const variant = {
+    pictureFill: planned.pictureFill === true,
+    trueFalseLayout: planned.trueFalseLayout,
+  };
+  return freshEnglishItem(planned.skillId, planned.kind, tier, unit, rng, variant, seen);
+}

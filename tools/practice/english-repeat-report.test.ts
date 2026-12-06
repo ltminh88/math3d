@@ -9,9 +9,11 @@ import { ENGLISH_BOOKS } from '../../src/english/english-books';
 import { buildEnglishRepeatReport, englishStageRow } from './english-repeat-report-table';
 import {
   type EnglishDraw,
+  freshDraw,
   generateDraw,
   simulateEnglishStageRuns,
 } from './english-repeat-run-simulator';
+import { forcedInRunRepeats, slotPool } from './english-repeat-slot-pool';
 
 const { cec, look } = ENGLISH_BOOKS;
 const lookWb = ENGLISH_BOOKS['look-wb'];
@@ -87,6 +89,60 @@ describe('English repeat rows (before E2)', () => {
       mkdirSync(dir, { recursive: true });
       writeFileSync(join(dir, 'english-repeat-before.md'), report.md);
       writeFileSync(join(dir, 'english-repeat-before.json'), `${report.json}\n`);
+    },
+    300000,
+  );
+});
+
+const AFTER = {
+  name: 'after',
+  drawText: "the game's fresh draw since E2 (`freshEnglishItem`, no pack)",
+};
+
+describe('English repeat rows (after E2)', () => {
+  it('LOOK stage 12 "U1 Câu hỏi" no longer repeats a question inside a run', () => {
+    expect(englishStageRow(look, 12, freshDraw).inRun).toBe(0);
+  });
+
+  it('counts a forced repeat only past the questions the slots share', () => {
+    const slots: Parameters<EnglishDraw>[0][] = [];
+    const spy: EnglishDraw = (input) => {
+      slots.push(input);
+      return generateDraw(input);
+    };
+    simulateEnglishStageRuns(cec, 9, 1, spy);
+    const letters = slots.find((s) => s.planned.skillId === 'en-letters-a-d');
+    const sounds = slots.find((s) => s.planned.skillId === 'en-sounds-a-d');
+    if (!letters || !sounds) throw new Error('CEC 9 plays letters and sounds of A-D');
+    expect(slotPool(letters).size).toBe(4);
+    expect(forcedInRunRepeats(Array.from({ length: 4 }, () => letters))).toBe(0);
+    expect(forcedInRunRepeats(Array.from({ length: 7 }, () => letters))).toBe(3);
+    // Letters and sounds of A-D ask the same 4 questions: 6 rounds force 2 repeats.
+    expect(slotPool(sounds)).toEqual(slotPool(letters));
+    expect(forcedInRunRepeats([letters, letters, letters, sounds, sounds, sounds])).toBe(2);
+  });
+
+  it('every stage repeats inside a run only where the slot pool forces it', () => {
+    const rows = JSON.parse(buildEnglishRepeatReport(freshDraw, AFTER).json).rows as {
+      book: string;
+      stage: number;
+      inRun: number;
+      forcedInRun: number;
+    }[];
+    const avoidable = rows
+      .filter((r) => r.inRun > r.forcedInRun)
+      .map((r) => `${r.book} ${r.stage}`);
+    expect(avoidable).toEqual([]);
+  }, 120000);
+
+  it.runIf(process.env.REPEAT_REPORT === '1')(
+    'writes english-repeat-after.md and .json',
+    () => {
+      const report = buildEnglishRepeatReport(freshDraw, AFTER);
+      const dir = join(process.cwd(), 'plans/261206-1000-question-bank-plus-50-percent/reports');
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, 'english-repeat-after.md'), report.md);
+      writeFileSync(join(dir, 'english-repeat-after.json'), `${report.json}\n`);
     },
     300000,
   );
