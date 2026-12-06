@@ -3,7 +3,7 @@
 // dropping the two siblings is one line in the dispatcher). Story params carry
 // {count, n}; the main step always asks for one part (count / n). Tier 3 adds a second
 // step: what is left (fraction-wp, fraction-of-set-circle) or k parts (of-set-number;
-// M5's share story asks it as k children, `askKFriends`).
+// M5's share story asks it as k children, `askKFriends`, with friend-worded hints).
 // The noun ({item}) is NOT named: twa interpolates plainly, so an `i:` ref would print
 // literally — the sentences use the generic classifier "cái" instead.
 import {
@@ -25,9 +25,10 @@ export function explainFraction(ctx: WrongAnswerContext): WrongAnswerExplanation
     if (k === undefined) return FALLBACK;
     const w = ctx.wrongNumber;
     if (w === undefined) return null;
-    if (w === part) return { key: 'fracKPartsOnePart', params: { k } };
-    if (w === count) return { key: 'fracKPartsWhole', params: { count, k } };
-    if (w === k) return { key: 'fracKPartsK', params: { k } };
+    const by = key === 'askKFriends' ? 'fracKFriends' : 'fracKParts';
+    if (w === part) return { key: `${by}OnePart`, params: { k } };
+    if (w === count) return { key: `${by}Whole`, params: { count, k } };
+    if (w === k) return { key: `${by}K`, params: { k } };
     return FALLBACK;
   }
   if (key === 'askWpLeft' || key === 'askLeft') {

@@ -1,11 +1,12 @@
 // M5 second situation of fraction-of-set-number (the teacher shares school things):
 // the sentence reads back whole, the T2 wrong options are the named traps, and the T3
-// "k children" step gets the same explanations as "k parts".
+// "k children" step gets the "k parts" explanations worded for children.
 import { afterEach, describe, expect, it } from 'vitest';
 import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { explainWrongAnswer } from '../practice/wrong-answer-explanation';
+import { twa } from '../practice/wrong-answer-strings';
 import { fractionItemForSkill } from './fraction-item-for-skill';
 import type { FractionItem } from './fraction-scene-types';
 import { renderFractionPrompt } from './fraction-strings';
@@ -49,7 +50,7 @@ describe('M5 fraction situation: the teacher shares equally', () => {
     if (n !== count / n) expect(tags).toContain('wrong-denominator');
   });
 
-  it('T3 "k children" wrong answers are explained like "k parts"', () => {
+  it('T3 "k children" wrong answers get the k-parts hints worded for children', () => {
     const item = shareItem(3);
     const count = Number(item.story.params?.count);
     const n = Number(item.story.params?.n);
@@ -66,8 +67,13 @@ describe('M5 fraction situation: the teacher shares equally', () => {
         missNumber: 1,
       });
     if (part !== k * part)
-      expect(explain(part)).toEqual({ key: 'fracKPartsOnePart', params: { k } });
+      expect(explain(part)).toEqual({ key: 'fracKFriendsOnePart', params: { k } });
     if (count !== k * part)
-      expect(explain(count)).toEqual({ key: 'fracKPartsWhole', params: { count, k } });
+      expect(explain(count)).toEqual({ key: 'fracKFriendsWhole', params: { count, k } });
+    if (k !== part && k !== k * part && k !== count)
+      expect(explain(k)).toEqual({ key: 'fracKFriendsK', params: { k } });
+    expect(twa('fracKFriendsOnePart', { k })).toBe(
+      `Bạn mới tính phần của một bạn thôi. Bài hỏi ${k} bạn, mình nhân phần một bạn với ${k} nhé.`,
+    );
   });
 });

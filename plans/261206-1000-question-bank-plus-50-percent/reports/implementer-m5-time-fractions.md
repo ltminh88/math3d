@@ -113,3 +113,11 @@ Phép tính, khoảng số, đáp án, id dạng không đổi; tình huống m�
 - `times-order-digital` tình huống mới vẫn trả lời bằng dãy giờ (không phải dãy tên việc): oracle có sẵn `correctSequence` đọc nhãn `seq` là giờ, đổi sang tên việc thì phải sửa test ngoài bảng. Bối cảnh khác (một ngày của Lan), cách hỏi khác ("theo thứ tự Lan làm từng việc").
 - Câu cũ `setNumberStory` vẫn có "Chia 42 con cá…" (ngoài phạm vi, không đổi lời cũ).
 - `ORACLE` của `fraction-set-generators.test.ts` thêm một dòng theo T28 (xem trên).
+
+## Sửa theo review (review-m5-time-fractions.md)
+- B1: hôm "lớp em gieo hạt đậu" giờ là ngày đi học: tháng 3–5, 10–12, thứ Hai–thứ Sáu, không ngày nghỉ lễ (dùng chung `isSchoolDay` với chuyến tham quan). Test hợp lý kiểm cùng luật cho ngày gieo.
+- B2: ngày nghỉ theo năm: 30/4, 1/5 hằng năm và Giỗ Tổ Hùng Vương 18/4/2024, 7/4/2025, 26/4/2026, 16/4/2027; test thêm `DATED_DAYS_OFF`.
+- N1: gợi ý sai riêng cho câu hỏi "{k} bạn": `fracKFriendsOnePart`, `fracKFriendsWhole`, `fracKFriendsK` (vi + en). N3 không làm (đổi "cái kẹo" là đổi lời câu cũ).
+- Ghim lại: `calendar-weekday` 6dbbc441, `calendar-days-between` c74d5870. `fraction-of-set-number` không đổi (gợi ý không vào digest).
+- Đột biến: ép tháng gieo = 7 → 3/3 bậc days-between đỏ ("Ngày 15 tháng 7 năm 2025, lớp em gieo hạt đậu…"); bỏ ngày Giỗ Tổ → 5 ca đỏ (tham quan 7/4/2025); cho phép thứ Bảy/Chủ nhật → 6 ca đỏ; khôi phục → xanh.
+- `npx tsc --noEmit` 0; `npm run lint` 0; `npx vitest run tools/practice src/practice src/time src/fractions --maxWorkers=3` 0 (425 xanh, 4 bỏ qua có sẵn).

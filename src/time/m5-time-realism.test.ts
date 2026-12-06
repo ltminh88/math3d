@@ -1,8 +1,9 @@
 // Blocking realism test for the M5 time stories: 4 skills × 3 tiers × 2000 seeds.
 // Each daily-activity story must name a time that fits a grade-3 child's day (the
 // windows below are this test's own table, not the generator's), the period word must
-// match the time, a class trip falls on a school day in a school month, and bean seeds
-// sprout 3–10 days after planting. Every M5 story key must actually be drawn.
+// match the time, a class trip and the class's bean planting fall on a school day (no
+// holiday, no Giỗ Tổ), and bean seeds sprout 3–10 days after planting. Every M5 story
+// key must actually be drawn.
 import { describe, expect, it } from 'vitest';
 import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
@@ -58,6 +59,17 @@ const PERIODS: readonly (readonly [string, number, number])[] = [
 /** A class trip: no summer, no school-year start, no Tết months; 30/4 and 1/5 are off. */
 const TRIP_MONTHS = [3, 4, 5, 10, 11, 12];
 const DAYS_OFF = ['30/4', '1/5'];
+/** Giỗ Tổ Hùng Vương (a day off) in the calendar years 2024–2027. */
+const DATED_DAYS_OFF = ['18/4/2024', '7/4/2025', '26/4/2026', '16/4/2027'];
+
+/** The class is at school that day: trip months, Monday–Friday, not a day off. */
+function expectSchoolDay(y: number, m: number, d: number, where: string): void {
+  expect(TRIP_MONTHS, where).toContain(m);
+  expect(DAYS_OFF, where).not.toContain(`${d}/${m}`);
+  expect(DATED_DAYS_OFF, where).not.toContain(`${d}/${m}/${y}`);
+  const wd = weekdayOf(y, m, d);
+  expect(wd >= 1 && wd <= 5, where).toBe(true);
+}
 const inside = (t: number, [lo, hi]: readonly [number, number]) => t >= lo && t <= hi;
 const toMin = (s: string | number | undefined): number => {
   const [h, m] = String(s).split(':');
@@ -99,17 +111,14 @@ function checkCalendar(item: TimeItem, tier: SkillTier, text: string): void {
   const ask = item.steps[0]?.prompt.params ?? {};
   const y = num(p.y);
   const m = num(p.m);
-  if (item.story.key === 'weekdayTripStory') {
-    expect(TRIP_MONTHS, where).toContain(m);
-    expect(DAYS_OFF, where).not.toContain(`${num(ask.d)}/${m}`);
-    const wd = weekdayOf(y, m, num(ask.d));
-    expect(wd >= 1 && wd <= 5, where).toBe(true);
-  }
+  if (item.story.key === 'weekdayTripStory') expectSchoolDay(y, m, num(ask.d), where);
   if (item.story.key === 'weekdayBirthdayStory')
     expect(num(ask.d), where).toBeLessThanOrEqual(daysInMonth(y, m));
   if (item.story.key === 'betweenSproutStory') {
     const gap = num(ask.d2) - num(ask.d1);
     expect(gap >= 3 && gap <= 10, where).toBe(true);
+    // The class plants the beans: the planting day is a school day.
+    expectSchoolDay(y, m, num(ask.d1), where);
   }
   if (item.story.key === 'betweenBirthdayStory')
     expect(num(ask.d2), where).toBeGreaterThan(num(ask.d1));
