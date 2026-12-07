@@ -1,18 +1,30 @@
 // Pack item pick (question-bank E3): which stored passphrase-pack item fills a round.
 // Pure: compares fingerprints only, never the pack's text.
-import type { EnglishItem, EnglishItemKind, EnglishSkillId } from '../english-types';
+import type {
+  EnglishItem,
+  EnglishItemKind,
+  EnglishSkillId,
+  TrueFalseLayout,
+} from '../english-types';
 import { englishItemFingerprint } from './english-item-fingerprint';
 
 export interface PackSlot {
   readonly skillId: EnglishSkillId;
   readonly kind: EnglishItemKind;
   readonly pictureFill?: true;
+  readonly trueFalseLayout?: TrueFalseLayout;
 }
+
+const layoutFits = (item: EnglishItem, layout: TrueFalseLayout | undefined): boolean =>
+  item.kind !== 'true-false' ||
+  layout === undefined ||
+  (item.pictures.length === 1) === (layout === 'single');
 
 const matchesSlot = (item: EnglishItem, slot: PackSlot): boolean =>
   item.skillId === slot.skillId &&
   item.kind === slot.kind &&
-  (item.kind === 'fill-pattern' && item.picture !== undefined) === (slot.pictureFill === true);
+  (item.kind === 'fill-pattern' && item.picture !== undefined) === (slot.pictureFill === true) &&
+  layoutFits(item, slot.trueFalseLayout);
 
 /**
  * The index of the pack item for this round, or -1. Among items not used this run

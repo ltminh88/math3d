@@ -90,4 +90,26 @@ describe('pickPackItem', () => {
     expect(pickPackItem(pack, new Set(), plain, [fp(pack[1])])).toBe(1);
     expect(pickPackItem(pack, new Set(), { ...plain, pictureFill: true }, [fp(pack[2])])).toBe(2);
   });
+
+  it('a slot with a true-false layout takes only items of that layout (single = one picture)', () => {
+    const trueFalse = (pictures: string[]): EnglishItem => ({
+      kind: 'true-false',
+      skillId: 'en-lwb-true-false',
+      source: 'pack',
+      pictures,
+      sentence: `Zibbet sees ${pictures.length} quokka.`,
+      answer: true,
+    });
+    const pack = [trueFalse(['a', 'b', 'c']), trueFalse(['a'])];
+    const slot: PackSlot = { skillId: 'en-lwb-true-false', kind: 'true-false' };
+    expect(pickPackItem(pack, new Set(), { ...slot, trueFalseLayout: 'single' }, [])).toBe(1);
+    expect(pickPackItem(pack, new Set(), { ...slot, trueFalseLayout: 'row' }, [])).toBe(0);
+    expect(
+      pickPackItem([pack[1] as EnglishItem], new Set(), { ...slot, trueFalseLayout: 'row' }, []),
+    ).toBe(-1);
+    expect(
+      pickPackItem([pack[0] as EnglishItem], new Set(), { ...slot, trueFalseLayout: 'single' }, []),
+    ).toBe(-1);
+    expect(pickPackItem(pack, new Set(), slot, [])).toBe(0);
+  });
 });

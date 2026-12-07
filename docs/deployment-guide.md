@@ -149,7 +149,8 @@ just retries later. Check the plan's current firewall limits before relying on i
 The function is never committed. `tools/english-pack/emit-pack-function.mjs`
 writes it into the built deploy folder as `api/english-pack.mjs` (a zero-config
 Vercel Node function, default export `(req, res)`), inlining whatever local packs
-exist in the git-ignored `.english-pack/` (`pack-cec.json`, `pack-look.json`).
+exist in the git-ignored `.english-pack/` (`pack-cec.json`, `pack-look.json`,
+`pack-look-wb.json`).
 No pack for a book → 503 for that book. The handler (`pack-handler.ts`): POST only
 (else 405); `book`/`part`/`stage` whitelisted (else 400); timing-safe passphrase
 compare, wrong → ~400 ms delay then 401; every response JSON + `no-store`; the
@@ -163,8 +164,11 @@ npm run pack:emit        # overlap check per book + emit api/english-pack.mjs + 
 npx vercel@65.9.0 deploy .preview/deploy --prod --yes --project mathgame
 ```
 
-`pack:emit` fails (exit 1) when an own string in `src/english/content/**`
-equals a pack sentence or contains one of 3+ words, when any deployed file other
+`pack:emit` runs the overlap check for `cec`, `look` and `look-wb`, and fails
+(exit 1) when an own string in `src/english/content/**` equals a pack sentence or
+contains one of 3+ words (a picture card's vocabulary label of 1–2 words —
+`choices[].word`, `pairs[].word`, `words[].word`, `answers` — is a word, not a
+sentence, and is not checked), when any deployed file other
 than `api/english-pack.mjs` carries a pack string (≥ 8 chars with a space, ≥ 12
 without; word arrays also as joined text and as JSON), or when the function file
 exceeds its size cap (45 MB). It must run
@@ -181,16 +185,25 @@ Pack files (reviewer only, built locally from the books, never committed):
 ```sh
 npm run pack:build -- --book cec --src <extracted.json>   # → .english-pack/pack-cec.json
 npm run pack:build -- --book look --src <extracted.json>  # → .english-pack/pack-look.json
+npm run pack:build -- --book look-wb --src <extracted.json>  # → .english-pack/pack-look-wb.json
 npm run pack:build -- --dummy                             # → .english-pack-dummy/ (own placeholder text)
 ```
 
-The source JSON is `{ "version": 1, "book": "cec"|"look", "stages": { "<n>":
+The source JSON is `{ "version": 1, "book": "cec"|"look"|"look-wb", "stages": { "<n>":
 { "items": [EnglishItem…], "images": { "<picture key>": "<data URI>" } } } }`;
 `build-pack` checks every stage key is 1..`book.stages`, every stage passes
 `isEnglishPack`, every item has `source: "pack"`, and each served response
 (all items; one stage's images) is under 4.5 MB. Dummy packs go to their own
 folder so the default `pack:emit` can never ship them; to try a dummy on a
 preview, run `npx tsx tools/english-pack/emit-pack-function.mjs .preview/deploy --packs .english-pack-dummy`.
+
+Pictures: an item names a picture as `img:<book>-<stage>-<slug>` (unique in the
+whole book); the stage's `images` part holds it as a `data:image/` URI. After an
+unlock — and when a stored pack with its passphrase loads without them — the game
+asks the `images` part of every stage of the book one after another, merges the
+maps, stores them with the pack and resolves the pictures. A stage that fails or
+times out is skipped and asked again on the next load; until a picture arrives
+the item shows the word bank's picture (or 🖼️).
 
 ## Save codes and origins
 

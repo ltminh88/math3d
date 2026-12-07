@@ -59,6 +59,10 @@ export function resolvePackImages(
               ),
             }
           : item;
+      case 'sentence-builder':
+        return item.picture.startsWith(REF)
+          ? { ...item, picture: resolve(item.picture, item.cards.at(-1) ?? '') }
+          : item;
       case 'word-search':
         return item.words.some((w) => w.picture.startsWith(REF))
           ? {
