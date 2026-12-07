@@ -129,6 +129,15 @@ describe('scanDeployForLeaks: picture-card vocabulary labels', () => {
     expect(scanDeployForLeaks(root, collectPackStrings(packs))).toEqual([]);
   });
 
+  it('a 2-word card with an end mark inside closing quotes still leaks', () => {
+    const packs = labelPacks([
+      { kind: 'listen-pick-picture', word: 'tib', choices: [card('"Quokka sings!"'), card('tib')] },
+    ]);
+    expect(
+      scanDeployForLeaks(bundle('x = \'"Quokka sings!"\';'), collectPackStrings(packs)),
+    ).toEqual(['app.js']);
+  });
+
   it('a 2-word sentence of a sentence-match pair still leaks', () => {
     const packs = labelPacks([
       {

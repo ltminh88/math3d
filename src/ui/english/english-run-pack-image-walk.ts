@@ -1,8 +1,9 @@
 // The picture walk of one book pack: asks the `images` part stage by stage, a few stages per step,
-// and after each step merges what arrived into the stored record (load → merge → save), so an
-// abandoned walk never loses what it fetched and never drops pictures another walk stored. One
-// walk per book pack key runs on the page: `start` supersedes the running one, `startIfIdle`
-// leaves it be, and a superseded or disposed walk stops before its next stage and saves nothing.
+// and after each step merges what arrived into the stored record (load → merge → save), so it
+// never drops pictures another walk stored. One walk per book pack key runs on the page: `start`
+// supersedes the running one, `startIfIdle` leaves it be. A disposed walk (its run ended) frees
+// its slot at once, stops before its next stage and still saves the stages it fetched, unless a
+// newer walk superseded it — then it saves nothing.
 import type { EnglishBook } from '../../english/english-books';
 import type { EnglishPack } from '../../english/english-types';
 import {
@@ -42,6 +43,7 @@ export function createPackImageWalk(options: PackImageWalkOptions) {
     return next;
   };
   let disposed = false;
+  let ownWalk = -1;
 
   const saveStep = (passphrase: string, pack: EnglishPack, step: number[], got: AllStep) => {
     const mine = generation();
@@ -69,9 +71,9 @@ export function createPackImageWalk(options: PackImageWalkOptions) {
           queueStoreWrite((store) => store.clearPassphrase());
           return;
         }
+        saveStep(passphrase, pack, step, got);
         if (disposed) return;
         options.onImages(got.images);
-        saveStep(passphrase, pack, step, got);
         missing += got.missingStages.length;
         if (got.stopped) {
           missing += stages.length - i - step.length;
@@ -87,6 +89,7 @@ export function createPackImageWalk(options: PackImageWalkOptions) {
   const start = (passphrase: string, pack: EnglishPack, stages: number[]): void => {
     if (disposed || !passphrase || stages.length === 0) return;
     const mine = supersede();
+    ownWalk = mine;
     running.set(key, mine);
     void run(passphrase, pack, stages, mine);
   };
@@ -101,6 +104,7 @@ export function createPackImageWalk(options: PackImageWalkOptions) {
     },
     dispose(): void {
       disposed = true;
+      if (running.get(key) === ownWalk) running.delete(key);
     },
   };
 }

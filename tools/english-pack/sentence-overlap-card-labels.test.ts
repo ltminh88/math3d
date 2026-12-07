@@ -85,6 +85,14 @@ describe('packSentences: picture-card vocabulary labels', () => {
       { kind: 'listen-pick-picture', word: 'tib', choices: [card('Zib wug!'), card('tib')] },
     ]);
     expect(findSentenceOverlaps(packSentences(ended), own)).toEqual([{ file: 'own.ts', line: 1 }]);
+    for (const quoted of ['"Zib wug!"', "'Zib wug.'", '“Zib wug?”', '(Zib wug.)', '[Zib wug!] '])
+      expect(
+        findSentenceOverlaps(
+          packSentences(labelPack([{ kind: 'match-pairs', pairs: [card(quoted), card('tib')] }])),
+          own,
+        ),
+        quoted,
+      ).toEqual([{ file: 'own.ts', line: 1 }]);
     const other = labelPack([
       { kind: 'future-kind', choices: [card('zib wug')], answers: ['zib wug'] },
     ]);

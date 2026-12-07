@@ -16,7 +16,9 @@ export function normalizeSentence(text: string): string {
 const CARD_KEYS = ['choices', 'pairs', 'words'] as const;
 
 const isLabel = (v: unknown): v is string =>
-  typeof v === 'string' && !/[.?!]\s*$/.test(v) && normalizeSentence(v).split(' ').length <= 2;
+  typeof v === 'string' &&
+  !/[.?!]["'”’)\]]*\s*$/.test(v) &&
+  normalizeSentence(v).split(' ').length <= 2;
 
 const VOCABULARY_KINDS = new Set(['listen-pick-picture', 'same-initial-sound', 'word-search']);
 

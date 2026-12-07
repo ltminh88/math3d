@@ -52,7 +52,7 @@ describe('createEnglishRunPack image walk', () => {
     const second = t.create(t.newRoot());
     await settle();
     await t.release(10);
-    expect(t.imageStages()).toEqual([1, 2, 3, 4, 5, 6, 6, 7, 8, 9, 10, 11, 12]);
+    expect(t.imageStages()).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
     expect((await t.store.load())?.missingImageStages).toBeUndefined();
     expect(Object.keys((await t.store.load())?.pack.images ?? {})).toHaveLength(12);
     second.dispose();
@@ -74,5 +74,71 @@ describe('createEnglishRunPack image walk', () => {
     expect(t.imageStages()).toEqual([1, 2, 3]);
     first.dispose();
     second.dispose();
+  });
+
+  it('a run ending mid-step saves what it fetched; the rest stays missing', async () => {
+    const t = setupRunPack(
+      (part, stage) =>
+        part === 'items'
+          ? Promise.resolve({ ok: true, pack: itemsPack(['zib']) })
+          : Promise.resolve(stageImage(stage)),
+      12,
+    );
+    await t.store.save('pw', itemsPack(['zib']));
+    t.holdImages();
+    const first = t.create();
+    await settle();
+    await t.release(3);
+    first.dispose();
+    await t.release(3);
+    expect(t.imageStages()).toEqual([1, 2, 3, 4]);
+    const stored = await t.store.load();
+    expect(Object.keys(stored?.pack.images ?? {}).sort()).toEqual(
+      ['cec-1-zib', 'cec-2-zib', 'cec-3-zib', 'cec-4-zib'].sort(),
+    );
+    expect(stored?.missingImageStages).toEqual([5, 6, 7, 8, 9, 10, 11, 12]);
+  });
+
+  it('play again while a request is still in flight: the new run gets its own walk', async () => {
+    const t = setupRunPack(
+      (part, stage) =>
+        part === 'items'
+          ? Promise.resolve({ ok: true, pack: itemsPack(['zib']) })
+          : Promise.resolve(stageImage(stage)),
+      12,
+    );
+    await t.store.save('pw', itemsPack(['zib']));
+    t.holdImages();
+    const first = t.create();
+    await settle();
+    await t.release(2);
+    first.dispose();
+    const secondRoot = t.newRoot();
+    const second = t.create(secondRoot);
+    await settle();
+    await t.release(15);
+    expect(secondRoot.dataset.packImages).toBe('loaded');
+    expect(Object.keys((await t.store.load())?.pack.images ?? {})).toHaveLength(12);
+    expect((await t.store.load())?.missingImageStages).toBeUndefined();
+    second.dispose();
+  });
+
+  it('a successful unlock outranks a step the stored walk finishes before it joins', async () => {
+    const t = setupRunPack((part, stage) =>
+      part === 'items'
+        ? Promise.resolve({ ok: true, pack: itemsPack(['wug']) })
+        : Promise.resolve(imagesFor(stage)),
+    );
+    await t.store.save('old', itemsPack(['zib']));
+    t.holdImages();
+    const pack = t.create();
+    await settle();
+    const result = await pack.unlock('new');
+    if (!result.ok) throw new Error('unlock failed');
+    await t.release(4);
+    const stored = await t.store.load();
+    expect(stored?.passphrase).toBe('new');
+    expect(stored?.pack.items.map((i) => (i as { word: string }).word)).toEqual(['wug']);
+    pack.dispose();
   });
 });

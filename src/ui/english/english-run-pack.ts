@@ -100,6 +100,7 @@ export function createEnglishRunPack(
         return { ok: false, error: result.error };
       }
       unlocked = { passphrase, pack: result.pack };
+      walk.supersede();
       queueStoreWrite(async (store) => {
         const kept = (await store.load().catch(() => null))?.pack.images;
         await store.save(
