@@ -2,7 +2,9 @@
 // really drawn at every tier, and its numbers stay inside their real ranges —
 // a card's sides are 5–20 cm, a photo frame is 10–20 cm long and 5 cm or wider,
 // a flower bed is 4–20 m with a 1–3 m path, temperatures stay in the place's
-// own range with 3–12 °C drops, paper sheets hold AREA_CELLS cells, and a tile
+// own range with a 3–8 °C morning-to-evening rise, three days around one base
+// temperature (spread ≤ 8 °C) and 3–12 °C drops whose noon readings sit
+// within 6 °C, paper sheets hold AREA_CELLS cells, and a tile
 // is 3–10 cm by 2–9 cm. The range table is the test: every new story key names
 // the range its numbers must fit.
 import { afterEach, describe, expect, it } from 'vitest';
@@ -81,16 +83,23 @@ function checkItem(item: ReasoningItem, tier: SkillTier, where: string): void {
     for (const r of scene.readings) inRange(r.value, lo, hi, where, `${place} reading (°C)`);
     if (key === 'tempSameDay') {
       const [morning, evening] = scene.readings.map((r) => r.value) as [number, number];
-      inRange(evening - morning, 3, 12, where, 'morning → evening rise (°C)');
+      inRange(evening - morning, 3, 8, where, 'morning → evening rise (°C)');
     }
     if (key === 'tempSameDays') {
       expect(new Set(scene.readings.map((r) => r.value)).size, `${where} distinct days`).toBe(3);
+      const values = scene.readings.map((r) => r.value);
+      expect(
+        Math.max(...values) - Math.min(...values),
+        `${where} three days around one base temperature: spread ≤ 8 °C`,
+      ).toBeLessThanOrEqual(8);
     }
     if (key === 'tempDropSamePlace') {
       const [a, b, c, d] = [num(item, 'a'), num(item, 'b'), num(item, 'c'), num(item, 'd')];
       inRange(a - b, 3, 12, where, 'Monday drop (°C)');
       inRange(c - d, 3, 12, where, 'Tuesday drop (°C)');
       expect(a - b, `${where} the two drops differ`).not.toBe(c - d);
+      expect(Math.abs(a - c), `${where} noon readings one day apart: within 6 °C`)
+        .toBeLessThanOrEqual(6);
     }
   }
   if (key.startsWith('areaPaper')) {

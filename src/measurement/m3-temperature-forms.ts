@@ -1,9 +1,11 @@
 // Same-place form for meas-temperature-compare (question-variety M3), dialog only:
 // the workshop keeps drawing the legacy two-place items (its digest is pinned).
 // Tier 1 compares two times of day, tier 2 compares three days at noon (any day
-// can be the hottest), tier 3 compares two days' noon → evening drops. Drops
-// are 3–12 °C and every reading sits inside the place's own range, as in the
-// legacy two-place form.
+// can be the hottest), tier 3 compares two days' noon → evening drops. The tier 1
+// rise is 3–8 °C, the three tier-2 days sit around one base temperature (each day
+// within 4 °C of it, so the spread never exceeds 8 °C), the tier-3 drops are
+// 3–12 °C with the two noon readings within 6 °C of each other, and every
+// reading sits inside the place's own range, as in the legacy two-place form.
 import type { GeoGenerator, GeoItem } from '../geometry/geo-scene-types';
 import { geoItem, scene } from '../geometry/geometry-distractors';
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
@@ -28,8 +30,8 @@ const temperatureCompareSamePlace = (rng: Rng, tier: SkillTier): GeoItem => {
   const place = pick(rng, PLACES);
   const [lo, hi] = PLACE_TEMP[place] ?? [5, 40];
   if (tier === 1) {
-    const morning = randInt(rng, lo, hi - 12);
-    const evening = morning + randInt(rng, 3, 12);
+    const morning = randInt(rng, lo, hi - 8);
+    const evening = morning + randInt(rng, 3, 8);
     const s = scene(
       {
         kind: 'thermometers',
@@ -51,9 +53,13 @@ const temperatureCompareSamePlace = (rng: Rng, tier: SkillTier): GeoItem => {
     );
   }
   if (tier === 2) {
+    // The three days share one base temperature: each day sits within 4 °C
+    // of it, so the hottest–coldest spread never exceeds 8 °C (three
+    // independent draws from the whole place range spread ~15 °C).
+    const base = randInt(rng, lo + 4, hi - 4);
     const values: number[] = [];
     while (values.length < 3) {
-      const v = randInt(rng, lo, hi);
+      const v = randInt(rng, base - 4, base + 4);
       if (!values.includes(v)) values.push(v);
     }
     const options = pickOptions(
@@ -88,7 +94,9 @@ const temperatureCompareSamePlace = (rng: Rng, tier: SkillTier): GeoItem => {
     return [a, a - dx, c, c - dy];
   };
   let [a, b, c, d] = dropPair();
-  while (a - b === c - d) [a, b, c, d] = dropPair();
+  // The two noon readings are one day apart, so they sit within 6 °C of each
+  // other (two independent draws from the whole place range spread ~15 °C).
+  while (a - b === c - d || Math.abs(a - c) > 6) [a, b, c, d] = dropPair();
   const [dx, dy] = [a - b, c - d];
   const options = pickOptions(rng, [
     { label: ref('letter', { l: 'Thứ hai' }), correct: dx > dy, misconception: 'wrong-step' },

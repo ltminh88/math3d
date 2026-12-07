@@ -3,8 +3,9 @@
 // en, and the new-logic forms hold their oracles over 2000 seeds per tier:
 // the card perimeter is the sum of the scene sides, the frame perimeter is
 // 2 × (a + b) from the story, the same-place temperatures stay in the place's
-// own range with 3–12 °C drops, the paper areas match the cell counts, and
-// the tile area is a × b.
+// own range with a 3–8 °C morning-to-evening rise, three days within 8 °C of
+// each other and 3–12 °C drops whose noon readings sit within 6 °C, the paper
+// areas match the cell counts, and the tile area is a × b.
 import { afterEach, describe, expect, it } from 'vitest';
 import type { GeoItem } from '../geometry/geo-scene-types';
 import { promptsOf, UNRENDERED } from '../geometry/geometry-test-prompts';
@@ -231,14 +232,18 @@ describe('M3 measurement forms', () => {
         }
         if (key === 'tempSameDay') {
           const [morning, evening] = values as [number, number];
-          expect(evening - morning, `${where} evening is 3–12 °C warmer`).toBeGreaterThanOrEqual(3);
-          expect(evening - morning, `${where} evening is 3–12 °C warmer`).toBeLessThanOrEqual(12);
+          expect(evening - morning, `${where} evening is 3–8 °C warmer`).toBeGreaterThanOrEqual(3);
+          expect(evening - morning, `${where} evening is 3–8 °C warmer`).toBeLessThanOrEqual(8);
           expect(numericAnswer(item.steps[0] as ReasoningStep), `${where} difference`).toBe(
             evening - morning,
           );
         }
         if (key === 'tempSameDays') {
           expect(new Set(values).size, `${where} three distinct days`).toBe(3);
+          expect(
+            Math.max(...values) - Math.min(...values),
+            `${where} three days around one base temperature: spread ≤ 8 °C`,
+          ).toBeLessThanOrEqual(8);
           const hottest = correctLabel(item.steps[0] as ReasoningStep);
           const max = Math.max(...values);
           expect(hottest?.params?.l, `${where} hottest day`).toBe(
@@ -262,6 +267,8 @@ describe('M3 measurement forms', () => {
             expect(drop, `${where} drop is 3–12 °C`).toBeLessThanOrEqual(12);
           }
           expect(dx, `${where} the two drops differ`).not.toBe(dy);
+          expect(Math.abs(a - c), `${where} noon readings one day apart: within 6 °C`)
+            .toBeLessThanOrEqual(6);
           expect(item.work, `${where} work is the two drops`).toEqual([dx, dy]);
           const bigger = correctLabel(item.steps[0] as ReasoningStep);
           expect(bigger?.params?.l, `${where} bigger drop`).toBe(dx > dy ? 'Thứ hai' : 'Thứ ba');

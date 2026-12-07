@@ -182,9 +182,10 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
     const [a, b] = scene(i, 'thermometers').readings.map((r) => r.value) as [number, number];
     expect(a).not.toBe(b);
     expect(last(i)).toBe(Math.abs(a - b));
-    // R254: the evening is 3–12 °C warmer than the morning.
+    // R254: the evening is warmer than the morning; M3 caps the rise at 8 °C
+    // (a morning-to-evening rise above that is rare).
     expect((b ?? 0) - (a ?? 0)).toBeGreaterThanOrEqual(3);
-    expect((b ?? 0) - (a ?? 0)).toBeLessThanOrEqual(12);
+    expect((b ?? 0) - (a ?? 0)).toBeLessThanOrEqual(8);
     const [lo, hi] = PLACE_TEMP[i.story.params?.place as string] ?? [5, 40];
     for (const v of [a, b]) {
       expect(v).toBeGreaterThanOrEqual(lo);
