@@ -65,10 +65,15 @@ const AREA_KEYS: Readonly<Record<string, string>> = {
   areaEqual: 'areaPaperEqual',
 };
 
+/** The difference question names the paper sheets, not abstract shapes. */
+const AREA_PROMPTS: Readonly<Record<string, string>> = {
+  askAreaMore: 'askPaperMore',
+};
+
 export const measAreaEqualForms: GeoGenerator = (rng, tier) => {
   const story = asStory(rng, tier);
   const item = measAreaEqual(rng, tier);
-  return story ? remap(item, AREA_KEYS) : item;
+  return story ? remapPrompts(remap(item, AREA_KEYS), AREA_PROMPTS) : item;
 };
 
 /** A coloured paper sheet, instead of a bare rectangle. The same (a, b) pairs

@@ -178,6 +178,23 @@ describe('explainWrongAnswer — group 4 area', () => {
     expect(explain(it, 0, 4)).toBeNull();
   });
 
+  test('equal tier 2 paper: the same explanations under the paper prompt', () => {
+    const it = areaItem(
+      'meas-area-equal',
+      2,
+      { key: 'areaPaperBiggerDiff' },
+      [num('askPaperMore', 4)],
+      10,
+      6,
+    );
+    expect(explain(it, 0, 10)).toEqual({ key: 'areaForgotSub', params: { a: 10, b: 6 } });
+    expect(explain(it, 0, 16)).toEqual({ key: 'areaAddInstead' });
+    expect(explain(it, 0, 3)).toEqual({ key: 'areaMissOne' });
+    expect(explain(it, 0, 5)).toEqual({ key: 'areaExtraOne' });
+    expect(explain(it, 0, 7)).toEqual({ key: 'areaFallback' });
+    expect(explain(it, 0, 4)).toBeNull();
+  });
+
   test('equal tier 3: verdict step, then the count', () => {
     const it = areaItem(
       'meas-area-equal',

@@ -37,6 +37,9 @@ export const MEASUREMENT_EXTRA_VI = {
   areaPaperBiggerDiff:
     'Hai mảnh giấy A và B được ghép từ các ô vuông 1 cm². Mảnh giấy A có diện tích lớn hơn mảnh giấy B.',
   areaPaperEqual: 'Hai mảnh giấy được ghép từ các ô vuông 1 cm².',
+  // The difference question names the paper sheets, not abstract shapes
+  // (the legacy askAreaMore says "hình A"/"hình B").
+  askPaperMore: 'Mảnh giấy A lớn hơn mảnh giấy B bao nhiêu xăng-ti-mét vuông?',
   rectAreaPaper: 'Miếng giấy màu hình chữ nhật dài {a} cm, rộng {b} cm.',
   rectPaperCut:
     'Miếng giấy màu hình chữ nhật dài {a} cm, rộng {b} cm. Bạn cắt đi một hình vuông cạnh {c} cm ở một góc.',
@@ -72,6 +75,7 @@ export const MEASUREMENT_EXTRA_EN: Record<keyof typeof MEASUREMENT_EXTRA_VI, str
   areaPaperBiggerDiff:
     'Two paper sheets A and B are made of 1 cm² squares. Sheet A has a bigger area than sheet B.',
   areaPaperEqual: 'Two paper sheets are made of 1 cm² squares.',
+  askPaperMore: 'How many square centimetres bigger is paper sheet A than paper sheet B?',
   rectAreaPaper: 'A coloured paper sheet is {a} cm long and {b} cm wide.',
   rectPaperCut:
     'A coloured paper sheet is {a} cm long and {b} cm wide. A square with {c} cm sides is cut off a corner.',
