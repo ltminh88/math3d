@@ -1,7 +1,8 @@
 // Second situations for the M3 measurement skills (question-variety M3), dialog only:
 // a card for the polygon perimeter, a photo frame for the rectangle perimeter,
 // a flower bed for the fence, two times / two days in one place for temperature
-// compare, paper sheets for area-equal, a tile for the rectangle area. Spread
+// compare, paper sheets for area-equal, a coloured paper sheet for the
+// rectangle area. Spread
 // into the measurement namespace (measurement-strings.ts) so the same renderer
 // reads them.
 export const MEASUREMENT_EXTRA_VI = {
@@ -36,12 +37,12 @@ export const MEASUREMENT_EXTRA_VI = {
   areaPaperBiggerDiff:
     'Hai mảnh giấy A và B được ghép từ các ô vuông 1 cm². Mảnh giấy A có diện tích lớn hơn mảnh giấy B.',
   areaPaperEqual: 'Hai mảnh giấy được ghép từ các ô vuông 1 cm².',
-  rectAreaTile: 'Viên gạch hình chữ nhật dài {a} cm, rộng {b} cm.',
-  rectTileCut:
-    'Viên gạch hình chữ nhật dài {a} cm, rộng {b} cm. Bạn cắt đi một hình vuông cạnh {c} cm ở một góc.',
-  // The tile is not a cardboard sheet: the cut form asks about the tile
-  // (the legacy askRectArea says "tấm bìa").
-  askTileArea: 'Diện tích viên gạch lúc đầu là bao nhiêu xăng-ti-mét vuông?',
+  rectAreaPaper: 'Miếng giấy màu hình chữ nhật dài {a} cm, rộng {b} cm.',
+  rectPaperCut:
+    'Miếng giấy màu hình chữ nhật dài {a} cm, rộng {b} cm. Bạn cắt đi một hình vuông cạnh {c} cm ở một góc.',
+  // The paper sheet is not a cardboard sheet: the cut form asks about the paper
+  // sheet (the legacy askRectArea says "tấm bìa").
+  askPaperArea: 'Diện tích miếng giấy màu lúc đầu là bao nhiêu xăng-ti-mét vuông?',
 };
 
 export const MEASUREMENT_EXTRA_EN: Record<keyof typeof MEASUREMENT_EXTRA_VI, string> = {
@@ -71,8 +72,8 @@ export const MEASUREMENT_EXTRA_EN: Record<keyof typeof MEASUREMENT_EXTRA_VI, str
   areaPaperBiggerDiff:
     'Two paper sheets A and B are made of 1 cm² squares. Sheet A has a bigger area than sheet B.',
   areaPaperEqual: 'Two paper sheets are made of 1 cm² squares.',
-  rectAreaTile: 'A rectangular tile is {a} cm long and {b} cm wide.',
-  rectTileCut:
-    'A rectangular tile is {a} cm long and {b} cm wide. A square with {c} cm sides is cut off a corner.',
-  askTileArea: 'What was the area of the tile at first, in square centimetres?',
+  rectAreaPaper: 'A coloured paper sheet is {a} cm long and {b} cm wide.',
+  rectPaperCut:
+    'A coloured paper sheet is {a} cm long and {b} cm wide. A square with {c} cm sides is cut off a corner.',
+  askPaperArea: 'What was the area of the paper sheet at first, in square centimetres?',
 };

@@ -161,7 +161,7 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
   rulerOwnChoose: (i) => ORACLE.rulerChooseDrawing?.(i),
   compareCmMmKids: (i) => ORACLE.compareCmMm?.(i),
   diffCmMmKids: (i) => ORACLE.diffCmMm?.(i),
-  // M3 (T28): the card, frame, flower-bed, paper and tile stories keep the
+  // M3 (T28): the card, frame, flower-bed and paper stories keep the
   // legacy params and answers, so their keys reuse the legacy oracle.
   perimCard: (i) => ORACLE.perimSum?.(i),
   perimCardMissing: (i) => ORACLE.perimMissing?.(i),
@@ -174,8 +174,8 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
   areaPaperBigger: (i) => ORACLE.areaBigger?.(i),
   areaPaperBiggerDiff: (i) => ORACLE.areaBiggerDiff?.(i),
   areaPaperEqual: (i) => ORACLE.areaEqual?.(i),
-  rectAreaTile: (i) => ORACLE.rectArea?.(i),
-  rectTileCut: (i) => ORACLE.rectCut?.(i),
+  rectAreaPaper: (i) => ORACLE.rectArea?.(i),
+  rectPaperCut: (i) => ORACLE.rectCut?.(i),
   // M3 (T28): the same-place readings are labelled by time/day, not by place,
   // so the place's range comes from the story params, not the reading labels.
   tempSameDay: (i) => {

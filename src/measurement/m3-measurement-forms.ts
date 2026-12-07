@@ -1,8 +1,8 @@
 // Second situations for the M3 measurement skills (question-variety M3), dialog only:
 // the workshop keeps drawing the legacy items (its digests are pinned). The
 // numbers, steps and answers are the legacy item's where only the story
-// changes (a flower bed for the fence, paper sheets for area-equal, a tile
-// for the rectangle area). The perimeter forms live in m3-perimeter-forms.ts
+// changes (a flower bed for the fence, paper sheets for area-equal, a coloured
+// paper sheet for the rectangle area). The perimeter forms live in m3-perimeter-forms.ts
 // (they draw their own numbers: a frame is tens of centimetres, a card's
 // sides are 5–20 cm) and the temperature form in m3-temperature-forms.ts
 // (this file would pass 200 lines with them).
@@ -32,7 +32,7 @@ const remap = (item: GeoItem, keys: Readonly<Record<string, string>>): GeoItem =
 };
 
 /** Swap a step's question so it names the new story's object, not the legacy
- * one (the bed has edging, not a fence; the tile is not a cardboard sheet). */
+ * one (the bed has edging, not a fence; the paper sheet is not a cardboard sheet). */
 const remapPrompts = (item: GeoItem, prompts: Readonly<Record<string, string>>): GeoItem => ({
   ...item,
   steps: item.steps.map((s) =>
@@ -71,19 +71,19 @@ export const measAreaEqualForms: GeoGenerator = (rng, tier) => {
   return story ? remap(item, AREA_KEYS) : item;
 };
 
-/** A rectangular tile, instead of a bare rectangle. The same (a, b) pairs under
- * a new story key add 36 distinct items at tiers 1–2 (36 + 36 ≥ 60). */
-const TILE_KEYS: Readonly<Record<string, string>> = {
-  rectArea: 'rectAreaTile',
-  rectCut: 'rectTileCut',
+/** A coloured paper sheet, instead of a bare rectangle. The same (a, b) pairs
+ * under a new story key add 36 distinct items at tiers 1–2 (36 + 36 ≥ 60). */
+const PAPER_KEYS: Readonly<Record<string, string>> = {
+  rectArea: 'rectAreaPaper',
+  rectCut: 'rectPaperCut',
 };
 
-const TILE_PROMPTS: Readonly<Record<string, string>> = {
-  askRectArea: 'askTileArea',
+const PAPER_PROMPTS: Readonly<Record<string, string>> = {
+  askRectArea: 'askPaperArea',
 };
 
 export const measAreaRectForms: GeoGenerator = (rng, tier) => {
   const story = asStory(rng, tier);
   const item = measAreaRect(rng, tier);
-  return story ? remapPrompts(remap(item, TILE_KEYS), TILE_PROMPTS) : item;
+  return story ? remapPrompts(remap(item, PAPER_KEYS), PAPER_PROMPTS) : item;
 };

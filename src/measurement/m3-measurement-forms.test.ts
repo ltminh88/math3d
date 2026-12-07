@@ -5,7 +5,7 @@
 // 2 × (a + b) from the story, the same-place temperatures stay in the place's
 // own range with a 3–8 °C morning-to-evening rise, three days within 8 °C of
 // each other and 3–12 °C drops whose noon readings sit within 6 °C, the paper
-// areas match the cell counts, and the tile area is a × b.
+// areas match the cell counts, and the paper area is a × b.
 import { afterEach, describe, expect, it } from 'vitest';
 import type { GeoItem } from '../geometry/geo-scene-types';
 import { promptsOf, UNRENDERED } from '../geometry/geometry-test-prompts';
@@ -51,9 +51,9 @@ const KEYS: Readonly<Record<string, Readonly<Record<SkillTier, readonly string[]
     3: ['areaEqual', 'areaPaperEqual'],
   },
   'meas-area-rect': {
-    1: ['rectArea', 'rectAreaTile'],
-    2: ['rectArea', 'rectAreaTile'],
-    3: ['rectCut', 'rectTileCut'],
+    1: ['rectArea', 'rectAreaPaper'],
+    2: ['rectArea', 'rectAreaPaper'],
+    3: ['rectCut', 'rectPaperCut'],
   },
 };
 
@@ -315,14 +315,14 @@ describe('M3 measurement forms', () => {
     }
   });
 
-  it('rectAreaTile: the area is a × b', { timeout: 30_000 }, () => {
+  it('rectAreaPaper: the area is a × b', { timeout: 30_000 }, () => {
     for (const tier of TIERS) {
-      let tiles = 0;
+      let papers = 0;
       for (let seed = 0; seed < 2000; seed++) {
         const item = draw('meas-area-rect', seed, tier);
-        if (!item.story.key.startsWith('rectAreaTile') && item.story.key !== 'rectTileCut')
+        if (!item.story.key.startsWith('rectAreaPaper') && item.story.key !== 'rectPaperCut')
           continue;
-        tiles++;
+        papers++;
         const where = `t${tier} #${seed} ${item.story.key}`;
         const a = Number(item.story.params?.a);
         const b = Number(item.story.params?.b);
@@ -330,11 +330,11 @@ describe('M3 measurement forms', () => {
         expect(a, `${where} length is 3–10 cm`).toBeLessThanOrEqual(10);
         expect(b, `${where} width is 2 cm or wider`).toBeGreaterThanOrEqual(2);
         expect(b, `${where} width is narrower than the length`).toBeLessThan(a);
-        if (item.story.key === 'rectTileCut') {
+        if (item.story.key === 'rectPaperCut') {
           const c = Number(item.story.params?.c);
           expect(c, `${where} cut side`).toBeGreaterThanOrEqual(1);
           expect(c, `${where} cut side is narrower than the width`).toBeLessThan(b);
-          expect(numericAnswer(item.steps[0] as ReasoningStep), `${where} tile area`).toBe(a * b);
+          expect(numericAnswer(item.steps[0] as ReasoningStep), `${where} paper area`).toBe(a * b);
           expect(numericAnswer(item.steps[1] as ReasoningStep), `${where} cut area`).toBe(c * c);
           expect(numericAnswer(item.steps[2] as ReasoningStep), `${where} left area`).toBe(
             a * b - c * c,
@@ -343,7 +343,7 @@ describe('M3 measurement forms', () => {
           expect(numericAnswer(item.steps[0] as ReasoningStep), `${where} area`).toBe(a * b);
         }
       }
-      expect(tiles, `t${tier} tile forms drawn`).toBeGreaterThanOrEqual(200);
+      expect(papers, `t${tier} paper forms drawn`).toBeGreaterThanOrEqual(200);
     }
   });
 });

@@ -4,7 +4,7 @@
 // a flower bed is 4–20 m with a 1–3 m path, temperatures stay in the place's
 // own range with a 3–8 °C morning-to-evening rise, three days around one base
 // temperature (spread ≤ 8 °C) and 3–12 °C drops whose noon readings sit
-// within 6 °C, paper sheets hold AREA_CELLS cells, and a tile
+// within 6 °C, paper sheets hold AREA_CELLS cells, and a coloured paper sheet
 // is 3–10 cm by 2–9 cm. The range table is the test: every new story key names
 // the range its numbers must fit.
 import { afterEach, describe, expect, it } from 'vitest';
@@ -33,7 +33,7 @@ const NEW_KEYS: Readonly<Record<(typeof SKILLS)[number], readonly string[]>> = {
   'meas-wp-fence': ['fenceBed', 'fenceBedGate', 'fenceBedWall'],
   'meas-temperature-compare': ['tempSameDay', 'tempSameDays', 'tempDropSamePlace'],
   'meas-area-equal': ['areaPaperBigger', 'areaPaperBiggerDiff', 'areaPaperEqual'],
-  'meas-area-rect': ['rectAreaTile', 'rectTileCut'],
+  'meas-area-rect': ['rectAreaPaper', 'rectPaperCut'],
 };
 const TIERS: SkillTier[] = [1, 2, 3];
 const SEEDS = 2000;
@@ -108,12 +108,12 @@ function checkItem(item: ReasoningItem, tier: SkillTier, where: string): void {
     const [lo, hi] = AREA_CELLS[tier];
     for (const g of scene.groups) inRange(g.cells.length, lo, hi, where, 'paper cells');
   }
-  if (key === 'rectAreaTile' || key === 'rectTileCut') {
+  if (key === 'rectAreaPaper' || key === 'rectPaperCut') {
     const a = num(item, 'a');
     const b = num(item, 'b');
-    inRange(a, 3, 10, where, 'tile length (cm)');
-    inRange(b, 2, a - 1, where, 'tile width (cm)');
-    if (key === 'rectTileCut') inRange(num(item, 'c'), 1, b - 1, where, 'cut side (cm)');
+    inRange(a, 3, 10, where, 'paper length (cm)');
+    inRange(b, 2, a - 1, where, 'paper width (cm)');
+    if (key === 'rectPaperCut') inRange(num(item, 'c'), 1, b - 1, where, 'cut side (cm)');
   }
 }
 

@@ -87,12 +87,12 @@ export const UNIT: Record<string, Unit | null> = {
   areaEqual: 'cm2',
   rectArea: 'cm2',
   rectCut: 'cm2',
-  // Question-variety M3 (T28): the paper and tile keys keep the legacy unit.
+  // Question-variety M3 (T28): the paper keys keep the legacy unit.
   areaPaperBigger: 'cm2',
   areaPaperBiggerDiff: 'cm2',
   areaPaperEqual: 'cm2',
-  rectAreaTile: 'cm2',
-  rectTileCut: 'cm2',
+  rectAreaPaper: 'cm2',
+  rectPaperCut: 'cm2',
   squareArea: 'cm2',
   squareAreaTile: 'cm2',
   squareAreaCard: 'cm2',
