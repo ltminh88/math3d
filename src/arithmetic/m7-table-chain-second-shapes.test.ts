@@ -127,7 +127,7 @@ describe('M7 table and chain second shapes', () => {
               : 'optTeamTwo';
         for (const o of s.options)
           if (!o.correct && o.label.key === naive) expect(o.misconception).toBe('compare-factors');
-        expect(textVi(item)).toMatch(/^Tổ Một .+ Tổ Hai .+ Tổ nào .+ hơn\?$/);
+        expect(textVi(item)).toMatch(/^Tổ Một .+ Tổ Hai .+ Tổ nào .+ hơn, hay hai tổ bằng nhau\?$/);
       }
   });
 

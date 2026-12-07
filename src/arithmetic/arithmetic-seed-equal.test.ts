@@ -24,7 +24,7 @@ const PINS: Readonly<Record<string, string>> = {
   'add-sub-mental-round': '1318911c', // M7: second shape (pickForm draw)
   'add-sub-1000': '1230bdbe',
   'add-sub-1000-wp': '76f204a9',
-  'add-sub-1000-chain': '4896b13a', // M7: second shape (pickForm draw)
+  'add-sub-1000-chain': '0d783cfa', // M7: second shape (pickForm draw)
   'add-4digit': 'ff839944',
   'sub-4digit': '920b9ee1',
   'add-sub-10000-wp': '65d0ae4b',
@@ -61,7 +61,7 @@ const PINS: Readonly<Record<string, string>> = {
   'add-sub-bug-choice': 'e91ec232',
   'add-sub-true-false': '2f3eb1e9',
   'add-sub-compare-estimate': 'dd0b3a19',
-  'add-sub-number-line': 'f9210e0a', // M7: second shape (pickForm draw)
+  'add-sub-number-line': 'bef9135d', // M7: second shape (pickForm draw)
   'add-sub-bar-model-wp': '92dcb216',
   'add-sub-column': '76ffd1db',
   'add-sub-match': 'bef8c83b', // M7: second shape (pickForm draw)

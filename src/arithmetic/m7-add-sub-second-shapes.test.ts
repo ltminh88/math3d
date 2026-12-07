@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
+import { reasoningHint } from '../levels/shared/reasoning-round-hints';
 import type { PracticeItem } from '../practice/practice-scene';
 import type { ReasoningStep } from '../reasoning/reasoning-types';
 import { arithmeticItemForSkill } from './arithmetic-item-for-skill';
@@ -40,6 +41,8 @@ const textVi = (item: PracticeItem): string => {
   return [item.story, ...item.steps.map((s) => s.prompt)].map(renderArithmeticPrompt).join(' ');
 };
 
+const FROG_KEYS = [1, 2, 3].flatMap((n) => [`numberLineFrogBack${n}`, `numberLineFrogForward${n}`]);
+
 const OLD_AND_NEW: Record<string, readonly [string, readonly string[]]> = {
   'add-sub-mental-round': ['mentalCalc', ['mentalCheck']],
   'add-sub-1000-chain': [
@@ -47,7 +50,7 @@ const OLD_AND_NEW: Record<string, readonly [string, readonly string[]]> = {
     ['chainShopBuyBuy', 'chainShopBuySell', 'chainShopSellBuy', 'chainShopSellSell'],
   ],
   'add-missing-digit': ['missingDigit', ['missingDigitSmudge']],
-  'add-sub-number-line': ['numberLineJumps', ['numberLineFrog']],
+  'add-sub-number-line': ['numberLineJumps', FROG_KEYS],
   'add-sub-match': ['matchAddSub', ['matchMailbox']],
 };
 
@@ -104,6 +107,19 @@ describe('M7 add/sub second shapes', () => {
         for (const v of [a, first, final]) expect(v).toBeLessThanOrEqual(1000);
         const buy = (op: unknown) => (op === '+' ? 'Buy' : 'Sell');
         expect(item.story.key).toBe(`chainShop${buy(op1)}${buy(op2)}`);
+        if (op1 === '−') expect(b).toBeLessThan(a);
+        expect(s1.prompt.key).toBe(op2 === '−' ? 'askShopFinalLeft' : 'askShopFinal');
+      }
+  });
+
+  it('1000-chain bookshop: hints talk about the story, not brackets or ×', () => {
+    for (const tier of TIERS)
+      for (const item of drawAll('add-sub-1000-chain', tier).slice(0, 60)) {
+        if (!item.story.key.startsWith('chainShop')) continue;
+        setLanguage('vi');
+        for (const rung of [2, 3])
+          for (const at of [0, 1])
+            expect(reasoningHint(item, rung, at)).not.toMatch(/ngoặc|Nhân, chia/);
       }
   });
 
@@ -115,7 +131,7 @@ describe('M7 add/sub second shapes', () => {
     expect(textVi(item)).toBe(
       `Nhà sách có ${a} quyển vở. Nhà sách nhập thêm ${b} quyển, sau đó bán đi ${c} quyển. ` +
         `Sau khi nhập thêm ${b} quyển, nhà sách có bao nhiêu quyển vở? ` +
-        'Cuối cùng nhà sách có bao nhiêu quyển vở?',
+        'Cuối cùng nhà sách còn lại bao nhiêu quyển vở?',
     );
   });
 
@@ -137,7 +153,13 @@ describe('M7 add/sub second shapes', () => {
   it('number-line frog: same jumps and scene, the right landing is an option', () => {
     for (const tier of TIERS)
       for (const item of drawAll('add-sub-number-line', tier)) {
-        if (item.story.key !== 'numberLineFrog') continue;
+        if (!FROG_KEYS.includes(item.story.key)) continue;
+        const vi = textVi(item);
+        expect(vi).not.toMatch(/[-−+]\d/);
+        expect(vi).toMatch(/(lùi|tiến) \d/);
+        expect(item.story.key).toMatch(
+          new RegExp(`${String(p(item, 'jumps')).split(', ').length}$`),
+        );
         expect(item.scene?.kind).toBe('number-line');
         const s = step(item);
         if (s.kind !== 'choice') throw new Error('frog needs a choice step');

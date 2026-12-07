@@ -39,10 +39,20 @@ export const arithmeticExtraStrings = {
     askShopAfterBuy: 'Sau khi nhập thêm {b} quyển, nhà sách có bao nhiêu quyển vở?',
     askShopAfterSell: 'Sau khi bán đi {b} quyển, nhà sách còn bao nhiêu quyển vở?',
     askShopFinal: 'Cuối cùng nhà sách có bao nhiêu quyển vở?',
+    askShopFinalLeft: 'Cuối cùng nhà sách còn lại bao nhiêu quyển vở?',
     missingDigitSmudge:
       '{name} đã làm đúng phép tính dưới đây, nhưng vở bị dính nước nên nhòe mất một chữ số: {equation}',
     askSmudgedDigit: 'Chữ số bị nhòe là chữ số nào?',
-    numberLineFrog: 'Chú ếch đứng ở số {start} trên tia số rồi nhảy lần lượt: {jumps}.',
+    numberLineFrogBack1: 'Chú ếch đứng ở số {start} trên tia số rồi nhảy lùi {j1}.',
+    numberLineFrogBack2:
+      'Chú ếch đứng ở số {start} trên tia số rồi nhảy lần lượt: lùi {j1}, lùi {j2}.',
+    numberLineFrogBack3:
+      'Chú ếch đứng ở số {start} trên tia số rồi nhảy lần lượt: lùi {j1}, lùi {j2}, lùi {j3}.',
+    numberLineFrogForward1: 'Chú ếch đứng ở số {start} trên tia số rồi nhảy tiến {j1}.',
+    numberLineFrogForward2:
+      'Chú ếch đứng ở số {start} trên tia số rồi nhảy lần lượt: tiến {j1}, tiến {j2}.',
+    numberLineFrogForward3:
+      'Chú ếch đứng ở số {start} trên tia số rồi nhảy lần lượt: tiến {j1}, tiến {j2}, tiến {j3}.',
     askFrogLanding: 'Chú ếch dừng lại ở số nào?',
     matchMailbox:
       'Mỗi lá thư ghi một phép tính, mỗi hộp thư ghi một số. Hãy bỏ mỗi lá thư vào hộp thư có số bằng kết quả của phép tính.',
@@ -56,13 +66,13 @@ export const arithmeticExtraStrings = {
     askOneBoxCakes: 'Hỏi trong hộp có bao nhiêu cái bánh?',
     cmpCandyBags:
       'Tổ Một mang đến {g1} túi kẹo, mỗi túi có {p1} cái kẹo. Tổ Hai mang đến {g2} túi kẹo, mỗi túi có {p2} cái kẹo.',
-    askTeamMoreCandy: 'Tổ nào mang nhiều kẹo hơn?',
+    askTeamMoreCandy: 'Tổ nào mang nhiều kẹo hơn, hay hai tổ bằng nhau?',
     cmpCakePlates:
       'Tổ Một bày {g1} đĩa bánh, mỗi đĩa có {p1} cái. Tổ Hai bày {g2} đĩa bánh, mỗi đĩa có {p2} cái.',
-    askTeamMoreCakes: 'Tổ nào có nhiều bánh hơn?',
+    askTeamMoreCakes: 'Tổ nào có nhiều bánh hơn, hay hai tổ bằng nhau?',
     cmpFlowerVases:
       'Tổ Một cắm {g1} lọ hoa, mỗi lọ có {p1} bông. Tổ Hai cắm {g2} lọ hoa, mỗi lọ có {p2} bông.',
-    askTeamMoreFlowers: 'Tổ nào có nhiều bông hoa hơn?',
+    askTeamMoreFlowers: 'Tổ nào có nhiều bông hoa hơn, hay hai tổ bằng nhau?',
     optTeamOne: 'Tổ Một',
     optTeamTwo: 'Tổ Hai',
     optTeamsEqual: 'Hai tổ bằng nhau',
@@ -96,10 +106,20 @@ export const arithmeticExtraStrings = {
     askShopAfterBuy: 'After taking in {b} more, how many notebooks does the bookshop have?',
     askShopAfterSell: 'After selling {b}, how many notebooks does the bookshop have left?',
     askShopFinal: 'In the end, how many notebooks does the bookshop have?',
+    askShopFinalLeft: 'In the end, how many notebooks are left?',
     missingDigitSmudge:
       '{name} got this calculation right, but water smudged one digit in the notebook: {equation}',
     askSmudgedDigit: 'Which digit was smudged?',
-    numberLineFrog: 'A frog sits on {start} on the number line, then jumps: {jumps}.',
+    numberLineFrogBack1: 'A frog sits on {start} on the number line, then jumps back {j1}.',
+    numberLineFrogBack2:
+      'A frog sits on {start} on the number line, then jumps back {j1}, back {j2}.',
+    numberLineFrogBack3:
+      'A frog sits on {start} on the number line, then jumps back {j1}, back {j2}, back {j3}.',
+    numberLineFrogForward1: 'A frog sits on {start} on the number line, then jumps forward {j1}.',
+    numberLineFrogForward2:
+      'A frog sits on {start} on the number line, then jumps forward {j1}, forward {j2}.',
+    numberLineFrogForward3:
+      'A frog sits on {start} on the number line, then jumps forward {j1}, forward {j2}, forward {j3}.',
     askFrogLanding: 'Which number does the frog stop on?',
     matchMailbox:
       'Each letter shows a calculation and each mailbox shows a number. Put every letter in the mailbox whose number is its result.',
@@ -113,15 +133,15 @@ export const arithmeticExtraStrings = {
     askOneBoxCakes: 'How many cakes are in the box?',
     cmpCandyBags:
       'Team One brings {g1} bags of sweets with {p1} in each bag. Team Two brings {g2} bags with {p2} in each bag.',
-    askTeamMoreCandy: 'Which team brings more sweets?',
+    askTeamMoreCandy: 'Which team brings more sweets, or do both have the same?',
     cmpCakePlates:
       'Team One sets out {g1} plates of cakes with {p1} on each plate. Team Two sets out {g2} plates with {p2} on each plate.',
-    askTeamMoreCakes: 'Which team has more cakes?',
+    askTeamMoreCakes: 'Which team has more cakes, or do both have the same?',
     cmpFlowerVases:
       'Team One fills {g1} vases with {p1} flowers in each vase. Team Two fills {g2} vases with {p2} flowers in each vase.',
-    askTeamMoreFlowers: 'Which team has more flowers?',
+    askTeamMoreFlowers: 'Which team has more flowers, or do both have the same?',
     optTeamOne: 'Team One',
     optTeamTwo: 'Team Two',
-    optTeamsEqual: 'Both teams the same',
+    optTeamsEqual: 'Both teams have the same',
   },
 };

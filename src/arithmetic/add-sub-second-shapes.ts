@@ -79,7 +79,10 @@ const SHOP_STORY: Readonly<Record<string, string>> = {
 
 /** The chain as a bookshop's notebooks: gets (+) or sells (−) twice. */
 const chainShop: ShapeGenerator = (rng, tier) => {
-  const base = addSubChain(rng, tier);
+  let base = addSubChain(rng, tier);
+  const sellsAll = (i: PracticeItem) =>
+    i.story.params?.op1 === '−' && Number(i.story.params?.b) >= Number(i.story.params?.a);
+  for (let t = 0; t < 20 && sellsAll(base); t++) base = addSubChain(rng, tier);
   const { a, b, c, op1, op2 } = base.story.params ?? {};
   const story = SHOP_STORY[`${op1}${op2}`] ?? 'chainShopBuyBuy';
   const [s0, s1] = base.steps as [ReasoningStep, ReasoningStep];
@@ -89,9 +92,20 @@ const chainShop: ShapeGenerator = (rng, tier) => {
     story: ref(story, { a: a ?? 0, b: b ?? 0, c: c ?? 0, op1: op1 ?? '+', op2: op2 ?? '+' }),
     steps: [
       { ...s0, prompt: ref(after, { b: b ?? 0 }) },
-      { ...s1, prompt: ref('askShopFinal') },
+      { ...s1, prompt: ref(op2 === '−' ? 'askShopFinalLeft' : 'askShopFinal') },
     ],
   };
+};
+
+/** The jumps as a frog's hops, "lùi 500, lùi 10" — no signed numbers in Grade 3. */
+const numberLineFrog: ShapeGenerator = (rng, tier) => {
+  const base = numberLine(rng, tier);
+  const jumps = String(base.story.params?.jumps ?? '0')
+    .split(', ')
+    .map(Number);
+  const dir = jumps.some((by) => by < 0) ? 'Back' : 'Forward';
+  const hops = Object.fromEntries(jumps.map((by, i) => [`j${i + 1}`, Math.abs(by)]));
+  return reask(base, `numberLineFrog${dir}${Math.max(1, jumps.length)}`, ['askFrogLanding'], hops);
 };
 
 /** The missing digit as a smudge in a classmate's (correct) notebook. */
@@ -104,9 +118,7 @@ export const ADD_SUB_SECOND_SHAPE_GENERATORS: Readonly<Record<string, ShapeGener
   'add-sub-mental-round': twoShapes(mentalRound, mentalCheck),
   'add-sub-1000-chain': twoShapes(addSubChain, chainShop),
   'add-missing-digit': twoShapes(missingDigit, missingSmudge),
-  'add-sub-number-line': twoShapes(numberLine, (rng, tier) =>
-    reask(numberLine(rng, tier), 'numberLineFrog', ['askFrogLanding']),
-  ),
+  'add-sub-number-line': twoShapes(numberLine, numberLineFrog),
   'add-sub-match': twoShapes(matchAddSub, (rng, tier) =>
     reask(matchAddSub(rng, tier), 'matchMailbox', ['matchMailboxPrompt']),
   ),

@@ -65,9 +65,10 @@ function stepOperation(item: ReasoningItem, stepIndex: number): string | null {
 
 /** Hint text for `rung` (1-3) while the child is on playable step `stepIndex`. */
 export function reasoningHint(item: PracticeItem, rung: number, stepIndex: number): string {
+  const story = item.story.key.startsWith('chainShop');
   const pair =
     HINTS[item.skillId] ??
-    (usesExpressionHints(item.skillId) ? (['lookExpr', 'planExpr'] as const) : undefined);
+    (!story && usesExpressionHints(item.skillId) ? (['lookExpr', 'planExpr'] as const) : undefined);
   if (rung <= 1) return trr('encourage');
   if (!pair) return familyHint(item, rung === 2 ? 2 : 3, stepIndex);
   const [look, plan] = pair;
