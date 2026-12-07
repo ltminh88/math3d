@@ -20,7 +20,7 @@ function digest(skillId: string): string {
 const PINS: Readonly<Record<string, string>> = {
   'num-read-write-1000': 'cfc5a46f',
   'num-place-value-1000': '2ce632e7',
-  'num-neighbors-1000': 'ad4b43b2',
+  'num-neighbors-1000': '5ad0b1c9',
   'num-compare-1000': 'a424b4ef',
   'num-order-1000': 'a2112b76',
   'num-sequence-1000': '304d3b1c',

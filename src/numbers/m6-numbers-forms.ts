@@ -51,7 +51,7 @@ export const numCompare1000Forms: NumberGenerator = (rng, tier) => {
   return compareBooksForm(rng, tier);
 };
 
-/** House numbers on a street: the number line is the street itself. */
+/** House numbers in an alley: the houses are numbered in a row. */
 const SEQUENCE_KEYS: Readonly<Record<string, string>> = {
   sequence: 'sequenceHouses',
   sequenceTwoGaps: 'sequenceHousesTwoGaps',
@@ -113,21 +113,21 @@ const neighborsPageForm: NumberGenerator = (rng, tier) => {
       ? randInt(rng, 1, 9) * 10 + randInt(rng, 2, 8)
       : randInt(rng, 1, 9) * 100 + randInt(rng, 0, 9) * 10 + randInt(rng, 2, 8);
     return numberItem(skillId, 1, ref('neighborsPage', { n }), [
-      numberStep(ref('askPrev'), n - 1),
-      numberStep(ref('askNext'), n + 1),
+      numberStep(ref('askPrevPage'), n - 1),
+      numberStep(ref('askNextPage'), n + 1),
     ]);
   }
   if (tier === 2) {
     const n = randInt(rng, 100, 999);
     return numberItem(skillId, 2, ref('neighborsPage', { n }), [
-      numberStep(ref('askPrev'), n - 1),
-      numberStep(ref('askNext'), n + 1),
+      numberStep(ref('askPrevPage'), n - 1),
+      numberStep(ref('askNextPage'), n + 1),
     ]);
   }
   const s = pick(rng, [1, -1] as const);
   const a = s === 1 ? (rng() < 0.15 ? 998 : randInt(rng, 100, 997)) : randInt(rng, 3, 1000);
   return numberItem(skillId, 3, ref('neighborsPageTrio', { a, b: a + s }), [
-    numberStep(ref('askMissing'), a + 2 * s),
+    numberStep(ref('askMissingPage'), a + 2 * s),
   ]);
 };
 

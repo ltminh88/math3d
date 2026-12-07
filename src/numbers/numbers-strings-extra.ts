@@ -1,6 +1,6 @@
 // Second situations for the M6 numbers/rounding skills: the same numbers, steps
 // and answers as the legacy item, only the story changes — two school libraries,
-// two communes, two stadiums, house numbers on a street, book pages, district
+// two communes, two stadiums, house numbers in an alley, book pages, district
 // populations, and a named child rounding a number. Plain records merged into the
 // numbers strings table; own wording, numbers grouped at render time.
 export const numbersStringsExtra = {
@@ -13,10 +13,13 @@ export const numbersStringsExtra = {
     compareSeats: 'Sân vận động A có {a} chỗ ngồi, sân vận động B có {b} chỗ ngồi. {a} ☐ {b}',
     compareSeatsExpr:
       'Sân vận động A có {a} chỗ ngồi, sân vận động B có {expr} chỗ ngồi. {a} ☐ {expr}',
-    sequenceHouses: 'Số nhà trên dãy phố: {a}, {b}, ?, {d}.',
-    sequenceHousesTwoGaps: 'Số nhà trên dãy phố: {a}, ? (ô A), {c}, ? (ô B).',
+    sequenceHouses: 'Số nhà trong ngõ: {a}, {b}, ?, {d}.',
+    sequenceHousesTwoGaps: 'Số nhà trong ngõ: {a}, ? (ô A), {c}, ? (ô B).',
     neighborsPage: 'Quyển sách đang mở ở trang {n}.',
     neighborsPageTrio: 'Ba trang liên tiếp của quyển sách: {a}, {b}, ?',
+    askPrevPage: 'Trang liền trước là trang nào?',
+    askNextPage: 'Trang liền sau là trang nào?',
+    askMissingPage: 'Trang còn thiếu là trang nào?',
     orderPopAsc: 'Số dân của các huyện là: {list} người. Sắp xếp theo thứ tự tăng dần.',
     orderPopDesc: 'Số dân của các huyện là: {list} người. Sắp xếp theo thứ tự giảm dần.',
     orderPopMaxMin: 'Số dân của các huyện là: {list} người.',
@@ -32,10 +35,13 @@ export const numbersStringsExtra = {
     comparePop: 'Commune A has {a} people, commune B has {b} people. {a} ☐ {b}',
     compareSeats: 'Stadium A has {a} seats, stadium B has {b} seats. {a} ☐ {b}',
     compareSeatsExpr: 'Stadium A has {a} seats, stadium B has {expr} seats. {a} ☐ {expr}',
-    sequenceHouses: 'The house numbers on the street: {a}, {b}, ?, {d}.',
-    sequenceHousesTwoGaps: 'The house numbers on the street: {a}, ? (box A), {c}, ? (box B).',
+    sequenceHouses: 'The house numbers in the alley: {a}, {b}, ?, {d}.',
+    sequenceHousesTwoGaps: 'The house numbers in the alley: {a}, ? (box A), {c}, ? (box B).',
     neighborsPage: 'The book is open at page {n}.',
     neighborsPageTrio: 'Three pages in a row in the book: {a}, {b}, ?',
+    askPrevPage: 'What is the page just before?',
+    askNextPage: 'What is the page just after?',
+    askMissingPage: 'What is the missing page?',
     orderPopAsc:
       'The populations of the districts are: {list} people. Order them from smallest to largest.',
     orderPopDesc:

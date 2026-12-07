@@ -12,7 +12,7 @@ export const NUMBER_CONTEXTS: Readonly<
 > = {
   // A school library holds hundreds of books.
   books: { 1000: [100, 999] },
-  // House numbers on one street: the legacy tier-2 sequence sometimes starts
+  // House numbers in one alley: the legacy tier-2 sequence sometimes starts
   // down from 1000, so 1000 is in range.
   houseNumbers: { 1000: [100, 1000] },
   // The pages of a book: tier 1 opens as low as page 12, the tier-3 trio as

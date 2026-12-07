@@ -64,7 +64,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'meas-area-equal': 'ebd7fb08',
   'num-read-write-1000': 'f319fda4',
   'num-place-value-1000': '75a36604',
-  'num-neighbors-1000': '207eb5f3',
+  'num-neighbors-1000': 'b503aad9',
   'num-compare-1000': 'f7cbfeea',
   'num-order-1000': 'd8ea185a',
   'num-sequence-1000': 'f241b05e',
