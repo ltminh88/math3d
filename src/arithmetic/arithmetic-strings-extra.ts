@@ -1,5 +1,5 @@
-// Arithmetic extra strings (M2, question variety): second situations for the
-// mul/div word problems. Merged into the arithmetic strings table; the en mirror
+// Arithmetic extra strings (M2, M8 question variety): second situations for the
+// mul/div word problems and the large mul/div calculations. Merged into the arithmetic strings table; the en mirror
 // must carry exactly the same keys as vi.
 export const arithmeticExtraStrings = {
   vi: {
@@ -25,6 +25,19 @@ export const arithmeticExtraStrings = {
     owner_class_b_mid: 'lớp 3B',
     owner_class_c: 'Lớp 3C',
     owner_class_c_mid: 'lớp 3C',
+    // M8: second shapes of the large mul/div calculations (mul-div-check-forms.ts).
+    checkFindDividend: 'Tìm số bị chia: □ : {b} = {a}.',
+    askDividend: 'Số bị chia là số nào?',
+    divDigitsFirst: 'Cho phép chia {a} : {b}.',
+    askQuotientDigits: 'Chưa cần tính hết, thương có mấy chữ số?',
+    digitsLabel: '{n} chữ số',
+    askQuotientNow: 'Bây giờ bạn tính xem thương bằng bao nhiêu?',
+    divRemPick: 'Bốn bạn cùng tính {a} : {b} và ra bốn kết quả khác nhau.',
+    askRightResult: 'Kết quả nào đúng?',
+    quotRemLabel: '{q} (dư {r})',
+    reduceTimesOp: 'Giảm {a} {unit} đi {b} lần thì được bao nhiêu {unit}?',
+    askWhichCalc: 'Để tìm kết quả, ta làm phép tính nào?',
+    askResultUnit: 'Kết quả là bao nhiêu {unit}?',
   },
   en: {
     wpMulRows: '{name} lines up {item} in {n} rows, with {per} {item} in each row.',
@@ -43,5 +56,17 @@ export const arithmeticExtraStrings = {
     owner_class_b_mid: 'class 3B',
     owner_class_c: 'Class 3C',
     owner_class_c_mid: 'class 3C',
+    checkFindDividend: 'Find the dividend: □ : {b} = {a}.',
+    askDividend: 'Which number is the dividend?',
+    divDigitsFirst: 'Look at the division {a} : {b}.',
+    askQuotientDigits: 'Before working it all out: how many digits does the quotient have?',
+    digitsLabel: '{n}',
+    askQuotientNow: 'Now work it out: what is the quotient?',
+    divRemPick: 'Four friends work out {a} : {b} and get four different results.',
+    askRightResult: 'Which result is right?',
+    quotRemLabel: '{q} (remainder {r})',
+    reduceTimesOp: 'Reduce {a} {unit} by {b} times. How many {unit} is that?',
+    askWhichCalc: 'Which calculation finds the result?',
+    askResultUnit: 'How many {unit} is the result?',
   },
 };

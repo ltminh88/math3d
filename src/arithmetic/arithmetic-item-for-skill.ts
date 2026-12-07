@@ -13,6 +13,7 @@ import { WORD_PROBLEM_GENERATORS } from './add-sub-word-problems';
 import { RANGE_1000 } from './arithmetic-ranges';
 import { ARITHMETIC_ENTRIES } from './arithmetic-skill-entries';
 import { DIV_GENERATORS } from './div-generators';
+import { MUL_DIV_CHECK_GENERATORS } from './mul-div-check-generators';
 import { MUL_DIV_FIND_ERROR_GENERATORS } from './mul-div-find-error';
 import { LARGE_DIV_GENERATORS, LARGE_MUL_GENERATORS } from './mul-div-large-generators';
 import { LARGE_WP_GENERATORS } from './mul-div-large-word-problems';
@@ -36,6 +37,7 @@ const GENERATORS: Readonly<Record<string, ArithmeticGenerator>> = {
   ...MUL_DIV_FIND_ERROR_GENERATORS,
   ...TABLE_EXTRA_GENERATORS,
   ...MUL_DIV_MISSING_DIGIT_GENERATORS,
+  ...MUL_DIV_CHECK_GENERATORS,
 };
 
 /** The arithmetic skills, in catalog order (the entries list is the order). */

@@ -43,6 +43,20 @@ export const trr = defineStrings('reasoningRound', {
     lookElapsed: 'Bắt đầu từ giờ lúc đầu, đếm thêm dần từng chút tới giờ lúc sau nhé.',
     lookCalendar: 'Đếm lần lượt từng ngày, từng tháng. Đừng bỏ sót ngày nào nhé.',
     lookTimeUnit: 'Nhớ lại xem: một giờ có bao nhiêu phút, một ngày có bao nhiêu giờ? Rồi đổi nhé.',
+    lookFindDividend: 'Muốn tìm số bị chia, ta lấy thương nhân với số chia.',
+    planFindDividend:
+      'Đặt tính nhân, nhân lần lượt từ hàng đơn vị, có nhớ thì nhớ sang hàng bên trái. Rồi tìm số đó trong các đáp án.',
+    lookQuotientDigits:
+      'Lấy chữ số đầu tiên của số bị chia so với số chia. Nếu bé hơn số chia thì phải lấy hai chữ số đầu để chia.',
+    planQuotientDigits:
+      'Chia lần lượt từ trái sang phải. Mỗi lần chia viết một chữ số vào thương, kể cả chữ số 0.',
+    lookRemCheck: 'Số dư luôn bé hơn số chia. Kết quả nào có số dư không bé hơn số chia là sai.',
+    planRemCheck:
+      'Thử lại từng kết quả: lấy thương nhân với số chia, rồi cộng số dư, phải ra đúng số bị chia.',
+    lookReduceTimes:
+      '“Giảm đi một số lần” khác với “giảm đi một số đơn vị”. Nhớ lại xem mỗi kiểu làm phép tính gì nhé.',
+    planReduceTimes:
+      '“Gấp lên mấy lần” là phép nhân. “Giảm đi mấy lần” làm phép tính ngược lại với gấp.',
   },
   en: {
     badge: 'Thinking challenge',
@@ -86,6 +100,20 @@ export const trr = defineStrings('reasoningRound', {
     lookElapsed: 'Start at the first time and count on, bit by bit, to the later time.',
     lookCalendar: 'Count the days and months one by one. Do not skip any.',
     lookTimeUnit: 'Remember: how many minutes in an hour, how many hours in a day? Then convert.',
+    lookFindDividend: 'To find the dividend, multiply the quotient by the divisor.',
+    planFindDividend:
+      'Set out the multiplication and work from the ones, carrying to the left. Then find that number among the answers.',
+    lookQuotientDigits:
+      'Compare the first digit of the dividend with the divisor. If it is smaller, divide the first two digits instead.',
+    planQuotientDigits:
+      'Divide from left to right. Each division writes one digit of the quotient, zeros too.',
+    lookRemCheck:
+      'The remainder is always smaller than the divisor. A result whose remainder is not smaller is wrong.',
+    planRemCheck:
+      'Check each result: multiply the quotient by the divisor, add the remainder, and you must get the dividend.',
+    lookReduceTimes:
+      '“Reduce by n times” is not “reduce by n”. Remember which calculation each one needs.',
+    planReduceTimes: '“n times as many” is a multiplication. “Reduce by n times” is the opposite.',
   },
 });
 
