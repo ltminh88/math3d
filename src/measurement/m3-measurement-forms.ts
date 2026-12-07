@@ -6,7 +6,7 @@
 // for the rectangle area). Temperature-compare's same-place form lives in
 // m3-temperature-forms.ts (this file would pass 200 lines with it).
 import type { GeoGenerator, GeoItem } from '../geometry/geo-scene-types';
-import { type Rng } from '../learning/seeded-rng';
+import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
 import { ref } from '../reasoning/reasoning-distractors';

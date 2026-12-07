@@ -77,8 +77,7 @@ const countRightClaimForm = (rng: Rng, tier: SkillTier): GeoItem => {
   const kind = pick(rng, COUNT_KINDS);
   const k = SHAPE_FACTS[kind].rightAngles;
   const vertices = makeShape(rng, kind);
-  const rotationDeg =
-    tier === 1 ? 0 : tier === 2 ? turned(rng) : pick(rng, [0, turned(rng)]);
+  const rotationDeg = tier === 1 ? 0 : tier === 2 ? turned(rng) : pick(rng, [0, turned(rng)]);
   const truth = rng() < 0.5;
   const n = truth ? k : wrongClaim(rng, k, vertices.length);
   const name = pickName(rng);
@@ -115,8 +114,7 @@ export const geoCountRightAnglesForms: GeoGenerator = (rng, tier) => {
 const shapeCountMoreForm = (rng: Rng, tier: SkillTier): GeoItem => {
   const ask = rng() < 0.5 ? 'rectangle' : 'triangle';
   const size = SIZE[tier];
-  const segments =
-    ask === 'rectangle' ? rectFigure(rng, ...size.rect) : fanFigure(rng, size.cuts);
+  const segments = ask === 'rectangle' ? rectFigure(rng, ...size.rect) : fanFigure(rng, size.cuts);
   const count = ask === 'rectangle' ? size.answer[0] : size.answer[1];
   const delta = randInt(rng, 2, 4);
   const target = count + delta;
@@ -124,9 +122,7 @@ const shapeCountMoreForm = (rng: Rng, tier: SkillTier): GeoItem => {
   const prompt = ref(ask === 'rectangle' ? 'askMoreRect' : 'askMoreTri');
   const step =
     tier === 1
-      ? qtyChoiceStep(rng, prompt, delta, null, [
-          { value: 1, misconception: 'missed-count' },
-        ])
+      ? qtyChoiceStep(rng, prompt, delta, null, [{ value: 1, misconception: 'missed-count' }])
       : numberStep(prompt, delta);
   return geoItem(
     'geo-shape-count',
