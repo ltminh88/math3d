@@ -2,8 +2,8 @@
 // time, while its `items` part holds every stage's items. The client asks each stage in turn
 // and merges the maps, so an item resolves its `img:<book>-<stage>-<slug>` whatever stage it
 // came from. A stage that fails or times out is skipped (listed in `missingStages` for a later
-// retry); 3 failed stages in a row (offline, a rate limit) or a wrong passphrase stop the walk,
-// the rest counted missing. Only `data:image/` values are kept.
+// retry); 3 failed stages in a row (offline, a rate limit), a wrong passphrase or `shouldStop`
+// stop the walk, the rest counted missing. Only `data:image/` values are kept.
 import type { EnglishBookId, EnglishPack } from '../english-types';
 import {
   type EnglishPackFetchResult,
@@ -21,6 +21,8 @@ export interface AllPackImages {
   readonly images: Record<string, string>;
   readonly missingStages: number[];
   readonly badPassphrase: boolean;
+  /** The walk ended before its last stage (give-up, wrong passphrase or `shouldStop`). */
+  readonly stopped: boolean;
 }
 
 const MAX_FAILURES_IN_A_ROW = 3;
@@ -33,11 +35,22 @@ export async function fetchAllPackImages(
   book: EnglishBookId,
   stages: readonly number[],
   fetchPart: PackPartFetch = fetchEnglishPack,
+  shouldStop: () => boolean = () => false,
 ): Promise<AllPackImages> {
   const images = new Map<string, string>();
   const missingStages: number[] = [];
+  const done = (badPassphrase: boolean, stopped: boolean): AllPackImages => ({
+    images: Object.fromEntries(images),
+    missingStages,
+    badPassphrase,
+    stopped,
+  });
   let failuresInARow = 0;
   for (const [index, stage] of stages.entries()) {
+    if (shouldStop()) {
+      missingStages.push(...stages.slice(index));
+      return done(false, true);
+    }
     let result: EnglishPackFetchResult;
     try {
       result = await fetchPart(passphrase, { part: 'images', stage, book });
@@ -49,7 +62,7 @@ export async function fetchAllPackImages(
       const badPassphrase = result.error === 'bad-passphrase';
       if (badPassphrase || failuresInARow >= MAX_FAILURES_IN_A_ROW) {
         missingStages.push(...stages.slice(index));
-        return { images: Object.fromEntries(images), missingStages, badPassphrase };
+        return done(badPassphrase, true);
       }
       missingStages.push(stage);
       continue;
@@ -59,7 +72,7 @@ export async function fetchAllPackImages(
       if (data.startsWith('data:image/') && !images.has(key)) images.set(key, data);
     }
   }
-  return { images: Object.fromEntries(images), missingStages, badPassphrase: false };
+  return done(false, false);
 }
 
 export function withPackImages(

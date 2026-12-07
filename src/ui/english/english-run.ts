@@ -261,6 +261,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   if (aborted) {
     port.signal?.removeEventListener('abort', onAbort);
     speaker.dispose();
+    pack.dispose();
     live = {
       round: completedRounds,
       total: rounds,
@@ -285,6 +286,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   shell.root.textContent = '';
   port.signal?.removeEventListener('abort', onAbort);
   speaker.dispose();
+  pack.dispose();
   // A failed run resolves with what was played (0 rounds for an empty book):
   // the scene shows the done card, the gate stays open, nothing is recorded
   // as completed.

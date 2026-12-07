@@ -98,3 +98,71 @@ describe('scanDeployForLeaks', () => {
     ]);
   });
 });
+
+describe('scanDeployForLeaks: picture-card vocabulary labels', () => {
+  const card = (word: string) => ({ word, picture: 'img:look-2-card' });
+  const labelPacks = (items: unknown[]): PackSet => ({
+    look: { version: 1, book: 'look', stages: { '2': { items } } },
+  });
+  const bundle = (text: string): string => {
+    dir = mkdtempSync(join(tmpdir(), 'leak-scan-'));
+    writeFileSync(join(dir, 'app.js'), text);
+    return dir;
+  };
+
+  it('a 1–2 word card label our own bundle also has is no leak, in every card field', () => {
+    const packs = labelPacks([
+      {
+        kind: 'listen-pick-picture',
+        word: 'quokka hat',
+        choices: [card('quokka hat'), card('tib')],
+      },
+      { kind: 'match-pairs', pairs: [card('quokka hat'), card('numbatcastle')] },
+      { kind: 'word-search', rows: [], words: [{ ...card('quokka hat'), row: 0, col: 0 }] },
+      {
+        kind: 'same-initial-sound',
+        choices: [card('quokka hat'), card('quill')],
+        answers: ['quokka hat', 'quill'],
+      },
+    ]);
+    const root = bundle('const words = ["quokka hat", "numbatcastle"]; x = "quokka hat quill";');
+    expect(scanDeployForLeaks(root, collectPackStrings(packs))).toEqual([]);
+  });
+
+  it('a 2-word sentence of a sentence-match pair still leaks', () => {
+    const packs = labelPacks([
+      {
+        kind: 'match-pairs',
+        skillId: 'en-lwb-sentence-match',
+        pairs: [card('Quokka sings.'), card('Numbat naps.'), card('Bilby hops away.')],
+      },
+    ]);
+    expect(scanDeployForLeaks(bundle('x = "Quokka sings.";'), collectPackStrings(packs))).toEqual([
+      'app.js',
+    ]);
+  });
+
+  it('the same two words in a sentence field still leak', () => {
+    const packs = labelPacks([
+      { kind: 'listen-choose-sentence', sentence: 'quokka hat', choices: ['quokka hat', 'tib'] },
+    ]);
+    expect(scanDeployForLeaks(bundle('x = "quokka hat";'), collectPackStrings(packs))).toEqual([
+      'app.js',
+    ]);
+  });
+
+  it('a label of 3 words still leaks, and so does a top-level word that is no card label', () => {
+    const three = labelPacks([
+      { kind: 'match-pairs', pairs: [card('big quokka hat'), card('tib')] },
+    ]);
+    expect(scanDeployForLeaks(bundle('x = "big quokka hat";'), collectPackStrings(three))).toEqual([
+      'app.js',
+    ]);
+    const lone = labelPacks([
+      { kind: 'listen-pick-picture', word: 'quokka hat', choices: [card('tib'), card('zap')] },
+    ]);
+    expect(scanDeployForLeaks(bundle('x = "quokka hat";'), collectPackStrings(lone))).toEqual([
+      'app.js',
+    ]);
+  });
+});

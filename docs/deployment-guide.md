@@ -168,14 +168,18 @@ npx vercel@65.9.0 deploy .preview/deploy --prod --yes --project mathgame
 
 `pack:emit` runs the overlap check for `cec`, `look` and `look-wb`, and fails
 (exit 1) when an own string in `src/english/content/**` equals a pack sentence or
-contains one of 3+ words (a picture card's vocabulary label of 1–2 words —
-`choices[].word`, `pairs[].word`, `words[].word`, `answers` — is a word, not a
-sentence, and is not checked), when any deployed file other
+contains one of 3+ words, when any deployed file other
 than `api/english-pack.mjs` carries a pack string (≥ 8 chars with a space, ≥ 12
 without; word arrays also as joined text and as JSON), or when the function file
 exceeds its size cap (45 MB). It must run
 after the build and before the deploy; a fresh build (`--emptyOutDir`) drops any
-old `api/` folder.
+old `api/` folder. Both checks skip a picture card's vocabulary label of 1–2 words
+with no end mark (`choices[].word`, `pairs[].word`, `words[].word`, `answers`, and
+a top-level `word` naming one of those cards) on the picture-card kinds
+(listen-pick-picture, same-initial-sound, word-search, match-pairs other than
+`en-lwb-sentence-match`, whose cards are sentences): the game's own word bank may
+hold the same word. Every sentence field and every longer label is still checked
+(`tools/english-pack/pack-card-labels.ts`).
 
 Routing: `public/vercel.json` keeps `/api/*` out of the SPA rewrite
 (`/((?!api/|…).*)` → `/index.html`) and the service worker has
@@ -202,11 +206,12 @@ preview, run `npx tsx tools/english-pack/emit-pack-function.mjs .preview/deploy 
 Pictures: an item names a picture as `img:<book>-<stage>-<slug>` (unique in the
 whole book); the stage's `images` part holds it as a `data:image/` URI. After an
 unlock — and when a stored pack with its passphrase loads without them — the game
-asks the `images` part of every stage of the book one after another, merges the
-maps, stores them with the pack and resolves the pictures. A stage that fails or
-times out is skipped (3 in a row stop the walk) and asked again on the next load;
-a new unlock keeps the stored pictures until its own walk replaces them; until a picture arrives
-the item shows the word bank's picture (or 🖼️).
+asks the `images` part of every stage of the book one after another, resolves
+the pictures, and every 5 stages merges what arrived into the stored record. A
+stage that fails or times out is skipped (3 in a row stop the walk) and asked
+again on the next load. One walk per book runs at a time; it stops when its run
+ends, and a new unlock replaces it while keeping the stored pictures. Until a
+picture arrives the item shows the word bank's picture (or 🖼️).
 
 ## Save codes and origins
 

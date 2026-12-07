@@ -3,10 +3,12 @@
 // skillId, source and picture keys (`picture`, `pictures`) is excluded —
 // those legitimately appear in the bundle), every string array joined by spaces, the JSON form of word
 // arrays (`words`, `sentence`, `text`, `lines` — how a bundle would hold them), and
-// the image data. Only the emitted function itself is skipped. Results name
+// the image data. A picture card's vocabulary label of 1–2 words is left out
+// (`pack-card-labels.ts`). Only the emitted function itself is skipped. Results name
 // files only, never the matching text.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { withoutCardLabels } from './pack-card-labels';
 import type { PackSet } from './pack-handler';
 
 /** Minimum length for a pack string without a space (a single token). */
@@ -48,7 +50,7 @@ export function collectPackStrings(packs: PackSet): string[] {
   const json = new Set<string>();
   for (const pack of Object.values(packs)) {
     for (const stage of Object.values(pack?.stages ?? {})) {
-      collectLeaves(stage.items, out, json);
+      collectLeaves(stage.items.map(withoutCardLabels), out, json);
       for (const data of Object.values(stage.images ?? {})) out.add(data);
     }
   }

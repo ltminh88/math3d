@@ -39,6 +39,7 @@ describe('fetchAllPackImages', () => {
       images: { 'look-1-zib': DATA(1), 'look-2-wug': DATA(2), 'look-2-tib': DATA(3) },
       missingStages: [],
       badPassphrase: false,
+      stopped: false,
     });
   });
 
@@ -66,6 +67,7 @@ describe('fetchAllPackImages', () => {
       images: { 'look-1-zib': DATA(1) },
       missingStages: [2, 3, 4, 5, 6],
       badPassphrase: false,
+      stopped: true,
     });
   });
 
@@ -79,6 +81,7 @@ describe('fetchAllPackImages', () => {
       images: { 'look-2-wug': DATA(2) },
       missingStages: [1],
       badPassphrase: false,
+      stopped: false,
     });
   });
 
@@ -94,6 +97,7 @@ describe('fetchAllPackImages', () => {
       images: { 'look-1-zib': DATA(1) },
       missingStages: [2, 3],
       badPassphrase: true,
+      stopped: true,
     });
   });
 
@@ -124,8 +128,30 @@ describe('fetchAllPackImages', () => {
       images: {},
       missingStages: [],
       badPassphrase: false,
+      stopped: false,
     });
     expect(calls).toEqual([]);
+  });
+
+  it('stops before the next stage once asked to: the rest is missing', async () => {
+    const { calls, fetchPart } = fakeFetch({
+      1: imagesPack({ 'look-1-zib': DATA(1) }),
+      2: imagesPack({ 'look-2-wug': DATA(2) }),
+    });
+    const result = await fetchAllPackImages(
+      'pw',
+      'look',
+      [1, 2, 3],
+      fetchPart,
+      () => calls.length >= 1,
+    );
+    expect(calls.map((c) => c.stage)).toEqual([1]);
+    expect(result).toEqual({
+      images: { 'look-1-zib': DATA(1) },
+      missingStages: [2, 3],
+      badPassphrase: false,
+      stopped: true,
+    });
   });
 });
 

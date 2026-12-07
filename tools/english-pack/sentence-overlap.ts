@@ -11,46 +11,14 @@
 // helpers that assemble words) are not seen; a literal spanning a line break
 // or split across several literals is read piecewise; a 2-word pack sentence
 // is only caught on exact equality; paraphrase is never detected.
+
+import { normalizeSentence, withoutCardLabels } from './pack-card-labels';
 import type { LocalPackFile } from './pack-handler';
 import { collectLeaves } from './pack-leak-scan';
 
-export function normalizeSentence(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/-/g, ' ')
-    .replace(/[^\p{L}\p{N}\s]/gu, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
+export { normalizeSentence };
 
 const isSentence = (normalized: string): boolean => normalized.includes(' ');
-
-const CARD_KEYS = ['choices', 'pairs', 'words'] as const;
-
-const isLabel = (v: unknown): v is string =>
-  typeof v === 'string' && normalizeSentence(v).split(' ').length <= 2;
-
-/** The item without its vocabulary labels: a picture card's `word`, the `answers` and the
- * top-level `word` naming one of those cards, each only when 2 words or fewer. */
-function withoutCardLabels(item: unknown): unknown {
-  if (typeof item !== 'object' || item === null || Array.isArray(item)) return item;
-  const out: Record<string, unknown> = { ...item };
-  const labels = new Set<string>();
-  for (const key of CARD_KEYS) {
-    const cards = out[key];
-    if (!Array.isArray(cards)) continue;
-    out[key] = cards.map((card: unknown) => {
-      if (typeof card !== 'object' || card === null || !isLabel((card as { word?: unknown }).word))
-        return card;
-      const { word, ...rest } = card as { word: string };
-      labels.add(word);
-      return rest;
-    });
-  }
-  if (Array.isArray(out.answers)) out.answers = out.answers.filter((a: unknown) => !isLabel(a));
-  if (isLabel(out.word) && labels.has(out.word)) delete out.word;
-  return out;
-}
 
 /** Normalized multi-word sentences of a pack (content fields and joined arrays). */
 export function packSentences(pack: LocalPackFile): string[] {
