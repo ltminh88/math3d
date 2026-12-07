@@ -16,7 +16,7 @@ function ruleExplainer(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
   const p = ctx.item.story.params;
   const a = num(p?.a);
   const b = num(p?.b);
-  if (ctx.item.story.key !== 'zeroOneCalc' || a === undefined || b === undefined) return null;
+  if (!ctx.item.story.key.startsWith('zeroOne') || a === undefined || b === undefined) return null;
   if (p?.op === ':')
     return a === 0
       ? { key: 'ruleZeroDivided', params: { n: b } }

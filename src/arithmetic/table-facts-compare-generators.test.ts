@@ -86,6 +86,9 @@ function checkGrid(item: PracticeItem, where: string): void {
   }
 }
 
+/** M7 (T28): the compare-teams form's story keys, checked as one form. */
+const TEAM_KEYS = ['cmpCakePlates', 'cmpCandyBags', 'cmpFlowerVases'];
+
 function checkItem(item: PracticeItem, tier: SkillTier, where: string): void {
   sweepArithmeticItem(item, ID, tier, 0);
   const p = item.story.params ?? {};
@@ -135,6 +138,12 @@ function checkItem(item: PracticeItem, tier: SkillTier, where: string): void {
     );
     for (const o of step.options.filter((x) => x.misconception === 'sum-not-product'))
       expect(Number(o.label.params?.a) + Number(o.label.params?.b)).toBe(target);
+  } else if (TEAM_KEYS.includes(item.story.key)) {
+    if (step?.kind !== 'choice') throw new Error(where);
+    const one = evalFact(`${p.p1} × ${p.g1}`, tier);
+    const two = evalFact(`${p.p2} × ${p.g2}`, tier);
+    const want = one > two ? 'optTeamOne' : one < two ? 'optTeamTwo' : 'optTeamsEqual';
+    expect(step.options.filter((o) => o.correct).map((o) => o.label.key)).toEqual([want]);
   } else {
     expect(item.story.key).toBe('gridReadStory');
     checkGrid(item, where);
@@ -152,9 +161,15 @@ describe('table-facts-compare', () => {
       for (let seed = 0; seed < 300; seed++) set.add(draw(seed, tier)?.story.key ?? 'none');
       return [...set].sort();
     };
-    expect(keys(1)).toEqual(['tableCompare']);
-    expect(keys(2)).toEqual(['factorPairStory', 'filterThresholdStory', 'tableCompare']);
+    expect(keys(1)).toEqual([...TEAM_KEYS, 'tableCompare']);
+    expect(keys(2)).toEqual([
+      ...TEAM_KEYS,
+      'factorPairStory',
+      'filterThresholdStory',
+      'tableCompare',
+    ]);
     expect(keys(3)).toEqual([
+      ...TEAM_KEYS,
       'factorPairStory',
       'filterThresholdStory',
       'gridReadStory',
@@ -176,12 +191,13 @@ describe('table-facts-compare', () => {
     for (const tier of TIERS)
       for (let seed = 0; seed < 800; seed++) {
         const item = draw(seed, tier) as PracticeItem;
-        const set = byForm.get(item.story.key) ?? new Set<number>();
+        const form = TEAM_KEYS.includes(item.story.key) ? 'compareTeams' : item.story.key;
+        const set = byForm.get(form) ?? new Set<number>();
         set.add(itemFingerprint(item));
-        byForm.set(item.story.key, set);
+        byForm.set(form, set);
       }
     const sets = [...byForm.values()];
-    expect(sets).toHaveLength(4);
+    expect(sets).toHaveLength(5);
     for (let i = 0; i < sets.length; i++)
       for (let j = i + 1; j < sets.length; j++)
         for (const f of sets[i] as Set<number>) expect((sets[j] as Set<number>).has(f)).toBe(false);
