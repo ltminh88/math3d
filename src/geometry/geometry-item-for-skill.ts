@@ -5,6 +5,13 @@ import { geoCountRightAngles, geoRightAngle } from './angle-generators';
 import { geoCircleParts, geoRadiusDiameter } from './circle-generators';
 import { geoCollinear } from './collinear-point-generators';
 import type { GeoGenerator, GeoItem } from './geo-scene-types';
+import {
+  geoCirclePartsForms,
+  geoCollinearForms,
+  geoCountRightAnglesForms,
+  geoRightAngleForms,
+  geoShapeCountForms,
+} from './m3-geometry-forms';
 import { geoMidpoint, geoMidpointLength } from './midpoint-generators';
 import { geoPolylineLength } from './polyline-length-generators';
 import { geoShapeClassify, geoShapeCount } from './shape-generators';
@@ -50,6 +57,13 @@ const DIALOG_FORMS: Readonly<Record<string, GeoGenerator>> = {
   'geo-radius-diameter': geoRadiusDiameterForms,
   'geo-shape-classify': geoShapeClassifyForms,
   'geo-solid-identify': geoSolidIdentifyForms,
+  // Question-variety M3: second situations (dialog only; the valley keeps the
+  // legacy items, so its digests stay pinned).
+  'geo-circle-parts': geoCirclePartsForms,
+  'geo-right-angle': geoRightAngleForms,
+  'geo-count-right-angles': geoCountRightAnglesForms,
+  'geo-shape-count': geoShapeCountForms,
+  'geo-collinear': geoCollinearForms,
 };
 
 /** The item the lesson / daily dialog shows. Pure and deterministic for a seeded `rng`;

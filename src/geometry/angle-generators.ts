@@ -63,7 +63,7 @@ export const geoRightAngle: GeoGenerator = (rng, tier) => {
   return geoItem('geo-right-angle', tier, ref('rightAngle'), [step], s, null);
 };
 
-const COUNT_KINDS: readonly ShapeKind[] = [
+export const COUNT_KINDS: readonly ShapeKind[] = [
   'rect',
   'rightTriangle',
   'rightTrapezoid',
