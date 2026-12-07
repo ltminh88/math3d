@@ -4906,6 +4906,294 @@
     "we-go-to-the-cinema": {
       "text": "We go to the cinema.",
       "hash": "1f49a92513f7"
+    },
+    "a-bird-can-sing": {
+      "text": "A bird can sing.",
+      "hash": "e3905f01efab"
+    },
+    "a-donkey-can-walk": {
+      "text": "A donkey can walk.",
+      "hash": "b41ef521e466"
+    },
+    "a-rabbit-can-jump": {
+      "text": "A rabbit can jump.",
+      "hash": "684ab10778db"
+    },
+    "are-there-any-flippers": {
+      "text": "Are there any flippers?",
+      "hash": "63c72d0f7218"
+    },
+    "are-there-any-islands": {
+      "text": "Are there any islands?",
+      "hash": "15d0e541d78b"
+    },
+    "are-there-any-masks": {
+      "text": "Are there any masks?",
+      "hash": "6b7882178ed3"
+    },
+    "are-these-your-caps": {
+      "text": "Are these your caps?",
+      "hash": "c966b834bd3b"
+    },
+    "are-these-your-jeans": {
+      "text": "Are these your jeans?",
+      "hash": "d5a2de0db27c"
+    },
+    "are-these-your-skirts": {
+      "text": "Are these your skirts?",
+      "hash": "bfe7b997b9b3"
+    },
+    "can-a-bird-sing": {
+      "text": "Can a bird sing?",
+      "hash": "81bc7d964f3c"
+    },
+    "can-a-donkey-walk": {
+      "text": "Can a donkey walk?",
+      "hash": "644eea608a23"
+    },
+    "can-a-rabbit-jump": {
+      "text": "Can a rabbit jump?",
+      "hash": "38258c53f257"
+    },
+    "can-you-climb": {
+      "text": "Can you climb?",
+      "hash": "0290a3f559f6"
+    },
+    "can-you-talk": {
+      "text": "Can you talk?",
+      "hash": "0919ee6f2bb2"
+    },
+    "can-you-walk": {
+      "text": "Can you walk?",
+      "hash": "2b575dbc4f1a"
+    },
+    "do-you-like-cake": {
+      "text": "Do you like cake?",
+      "hash": "39e0f2faedbf"
+    },
+    "do-you-like-cheese": {
+      "text": "Do you like cheese?",
+      "hash": "e939e2bf0548"
+    },
+    "do-you-like-it-i-don-t-like-soup": {
+      "text": "Do you like it? I don't like soup",
+      "hash": "d627871a1f4f"
+    },
+    "do-you-like-it-i-like-bananas": {
+      "text": "Do you like it? I like bananas",
+      "hash": "b744bfe8dc1f"
+    },
+    "do-you-like-it-i-like-pizza": {
+      "text": "Do you like it? I like pizza",
+      "hash": "83f984720303"
+    },
+    "do-you-like-soup": {
+      "text": "Do you like soup?",
+      "hash": "3f9523505bb9"
+    },
+    "i-don-t-like-soup": {
+      "text": "I don't like soup.",
+      "hash": "00edd9d261ab"
+    },
+    "i-like-bananas": {
+      "text": "I like bananas.",
+      "hash": "40c9abc634d9"
+    },
+    "i-like-pizza": {
+      "text": "I like pizza.",
+      "hash": "2ff29e972c0a"
+    },
+    "is-there-a-cinema": {
+      "text": "Is there a cinema?",
+      "hash": "962a6b36c677"
+    },
+    "is-there-a-museum": {
+      "text": "Is there a museum?",
+      "hash": "836179c32aa4"
+    },
+    "is-there-a-zoo": {
+      "text": "Is there a zoo?",
+      "hash": "dd5a7b6ce007"
+    },
+    "let-s-go-fishing": {
+      "text": "Let's go fishing.",
+      "hash": "c9fef4c7739e"
+    },
+    "let-s-play-basketball": {
+      "text": "Let's play basketball.",
+      "hash": "8a0b40410b42"
+    },
+    "let-s-sing-a-song": {
+      "text": "Let's sing a song.",
+      "hash": "d6324bb8b7ce"
+    },
+    "my-cap-is-purple": {
+      "text": "My cap is purple.",
+      "hash": "e6d90d68c835"
+    },
+    "my-scarf-is-orange": {
+      "text": "My scarf is orange.",
+      "hash": "96c910d42201"
+    },
+    "my-socks-are-white": {
+      "text": "My socks are white.",
+      "hash": "a85d2e1c1344"
+    },
+    "no-i-don-t-do-you-like-soup": {
+      "text": "No, I don't. Do you like soup",
+      "hash": "4d9f7d76eb80"
+    },
+    "no-there-aren-t-are-there-any-flippers": {
+      "text": "No, there aren't. Are there any flippers",
+      "hash": "15d89f622a33"
+    },
+    "no-there-aren-t-are-there-any-masks": {
+      "text": "No, there aren't. Are there any masks",
+      "hash": "334fa8a70289"
+    },
+    "there-aren-t-any-flippers": {
+      "text": "There aren't any flippers.",
+      "hash": "5adf3dbf0e20"
+    },
+    "there-isn-t-a-mask": {
+      "text": "There isn't a mask.",
+      "hash": "67d0306daca8"
+    },
+    "there-isn-t-an-octopus": {
+      "text": "There isn't an octopus.",
+      "hash": "56c3e47c8cf6"
+    },
+    "there-s-a-library": {
+      "text": "There's a library.",
+      "hash": "01013d0cf2b9"
+    },
+    "there-s-a-museum": {
+      "text": "There's a museum.",
+      "hash": "d538b334272e"
+    },
+    "there-s-a-zoo": {
+      "text": "There's a zoo.",
+      "hash": "a7c820e25a30"
+    },
+    "what-are-we-doing-let-s-go-fishing": {
+      "text": "What are we doing? Let's go fishing",
+      "hash": "1117aa109b76"
+    },
+    "what-are-we-doing-let-s-play-basketball": {
+      "text": "What are we doing? Let's play basketball",
+      "hash": "5995d8988727"
+    },
+    "what-are-we-doing-let-s-sing-a-song": {
+      "text": "What are we doing? Let's sing a song",
+      "hash": "a1e1350e3cfe"
+    },
+    "what-can-a-bird-do-a-bird-can-sing": {
+      "text": "What can a bird do? A bird can sing",
+      "hash": "41ebb69794b2"
+    },
+    "what-can-a-donkey-do-a-donkey-can-walk": {
+      "text": "What can a donkey do? A donkey can walk",
+      "hash": "b59dbc6e5342"
+    },
+    "what-can-a-rabbit-do-a-rabbit-can-jump": {
+      "text": "What can a rabbit do? A rabbit can jump",
+      "hash": "eed4508f194c"
+    },
+    "what-color-are-they-my-socks-are-white": {
+      "text": "What color are they? My socks are white",
+      "hash": "ccc8b51c43fa"
+    },
+    "what-color-is-it-my-cap-is-purple": {
+      "text": "What color is it? My cap is purple",
+      "hash": "088eb3c92c12"
+    },
+    "what-color-is-it-my-scarf-is-orange": {
+      "text": "What color is it? My scarf is orange",
+      "hash": "1e77adc905ea"
+    },
+    "what-is-at-the-beach-there-aren-t-any-flippers": {
+      "text": "What is at the beach? There aren't any flippers",
+      "hash": "47bd41fee6ac"
+    },
+    "what-is-at-the-beach-there-isn-t-a-mask": {
+      "text": "What is at the beach? There isn't a mask",
+      "hash": "944c57c685f6"
+    },
+    "what-is-at-the-beach-there-isn-t-an-octopus": {
+      "text": "What is at the beach? There isn't an octopus",
+      "hash": "32ec992d8cde"
+    },
+    "what-is-in-the-town-there-s-a-library": {
+      "text": "What is in the town? There's a library",
+      "hash": "4eab4cddadda"
+    },
+    "what-is-in-the-town-there-s-a-museum": {
+      "text": "What is in the town? There's a museum",
+      "hash": "207131f5e9fb"
+    },
+    "what-is-in-the-town-there-s-a-zoo": {
+      "text": "What is in the town? There's a zoo",
+      "hash": "a0f65ffa87c2"
+    },
+    "yes-i-can-can-you-climb": {
+      "text": "Yes, I can. Can you climb",
+      "hash": "7114212099bd"
+    },
+    "yes-i-can-can-you-talk": {
+      "text": "Yes, I can. Can you talk",
+      "hash": "77a0120fee64"
+    },
+    "yes-i-can-can-you-walk": {
+      "text": "Yes, I can. Can you walk",
+      "hash": "95e70251065a"
+    },
+    "yes-i-do-do-you-like-cake": {
+      "text": "Yes, I do. Do you like cake",
+      "hash": "865eef2eb3f8"
+    },
+    "yes-i-do-do-you-like-cheese": {
+      "text": "Yes, I do. Do you like cheese",
+      "hash": "0eff7505f853"
+    },
+    "yes-it-can-can-a-bird-sing": {
+      "text": "Yes, it can. Can a bird sing",
+      "hash": "20167e9e9834"
+    },
+    "yes-it-can-can-a-donkey-walk": {
+      "text": "Yes, it can. Can a donkey walk",
+      "hash": "e79094c5b21f"
+    },
+    "yes-it-can-can-a-rabbit-jump": {
+      "text": "Yes, it can. Can a rabbit jump",
+      "hash": "4057eb356cc7"
+    },
+    "yes-there-are-are-there-any-islands": {
+      "text": "Yes, there are. Are there any islands",
+      "hash": "d47ab158a2c9"
+    },
+    "yes-there-is-is-there-a-cinema": {
+      "text": "Yes, there is. Is there a cinema",
+      "hash": "c86220e67a05"
+    },
+    "yes-there-is-is-there-a-museum": {
+      "text": "Yes, there is. Is there a museum",
+      "hash": "35d9034c54c7"
+    },
+    "yes-there-is-is-there-a-zoo": {
+      "text": "Yes, there is. Is there a zoo",
+      "hash": "954b78c99d16"
+    },
+    "yes-they-are-are-these-your-caps": {
+      "text": "Yes, they are. Are these your caps",
+      "hash": "63bf4c8eecff"
+    },
+    "yes-they-are-are-these-your-jeans": {
+      "text": "Yes, they are. Are these your jeans",
+      "hash": "94de1e8b061a"
+    },
+    "yes-they-are-are-these-your-skirts": {
+      "text": "Yes, they are. Are these your skirts",
+      "hash": "0da6a4c4194c"
     }
   }
 }
