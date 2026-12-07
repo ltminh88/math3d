@@ -36,12 +36,14 @@ describe('U8 fill: one true option', () => {
       animal: 'pig',
       positive: false,
     });
-    expect(
-      lookU8Claim({ words: ['Can', 'a', 'duck', 'swim'], question: 'Yes, it can.' }),
-    ).toEqual({ animal: 'duck', positive: true });
-    expect(
-      lookU8Claim({ words: ['Can', 'a', 'pig', 'fly'], question: "No, it can't." }),
-    ).toEqual({ animal: 'pig', positive: false });
+    expect(lookU8Claim({ words: ['Can', 'a', 'duck', 'swim'], question: 'Yes, it can.' })).toEqual({
+      animal: 'duck',
+      positive: true,
+    });
+    expect(lookU8Claim({ words: ['Can', 'a', 'pig', 'fly'], question: "No, it can't." })).toEqual({
+      animal: 'pig',
+      positive: false,
+    });
     expect(lookU8Claim({ words: ["It's", 'a', 'pen'], question: "What's this?" })).toBeUndefined();
   });
 
