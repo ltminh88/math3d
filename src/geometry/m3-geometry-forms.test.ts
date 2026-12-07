@@ -10,10 +10,10 @@ import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { itemFingerprint } from '../practice/item-fingerprint';
 import type { ReasoningStep } from '../reasoning/reasoning-types';
+import type { GeoItem } from './geo-scene-types';
 import { geometryItemForSkill } from './geometry-item-for-skill';
 import { renderGeometryPrompt } from './geometry-strings';
 import { promptsOf, UNRENDERED } from './geometry-test-prompts';
-import type { GeoItem } from './geo-scene-types';
 
 afterEach(() => setLanguage('vi'));
 
@@ -106,7 +106,9 @@ describe('M3 geometry forms', () => {
     setLanguage('vi');
   });
 
-  it('countRightClaim: the claim is true exactly when n is the true count, ~50% true', { timeout: 30_000 }, () => {
+  it('countRightClaim: the claim is true exactly when n is the true count, ~50% true', {
+    timeout: 30_000,
+  }, () => {
     for (const tier of TIERS) {
       let claims = 0;
       let trues = 0;
@@ -119,8 +121,7 @@ describe('M3 geometry forms', () => {
         if (step.kind !== 'verdict') continue;
         const scene = (item as GeoItem).scene;
         expect(scene.kind).toBe('shapes');
-        const corners =
-          scene.kind === 'shapes' ? (scene.shapes[0]?.vertices.length ?? 0) : 0;
+        const corners = scene.kind === 'shapes' ? (scene.shapes[0]?.vertices.length ?? 0) : 0;
         const k = item.work[0] as number;
         const n = Number(step.statement.params?.n);
         expect(n, `t${tier} #${seed} claim within the corners`).toBeGreaterThanOrEqual(0);

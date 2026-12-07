@@ -184,10 +184,7 @@ describe('M3 measurement forms', () => {
           const width = p / 2 - a;
           expect(width, `${where} implied width is 5 cm or wider`).toBeGreaterThanOrEqual(5);
           expect(width, `${where} implied width is narrower than the length`).toBeLessThan(a);
-          expect(
-            numericAnswer(item.steps[1] as ReasoningStep),
-            `${where} width`,
-          ).toBe(width);
+          expect(numericAnswer(item.steps[1] as ReasoningStep), `${where} width`).toBe(width);
           continue;
         }
         expect(a, `${where} length is 10–20 cm`).toBeGreaterThanOrEqual(10);
@@ -209,7 +206,9 @@ describe('M3 measurement forms', () => {
     }
   });
 
-  it('tempSameDay/tempSameDays/tempDropSamePlace: same-place temperatures hold', { timeout: 30_000 }, () => {
+  it('tempSameDay/tempSameDays/tempDropSamePlace: same-place temperatures hold', {
+    timeout: 30_000,
+  }, () => {
     for (const tier of TIERS) {
       let sames = 0;
       for (let seed = 0; seed < 2000; seed++) {

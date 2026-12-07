@@ -12,11 +12,7 @@ import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
 import { numberStep, ref } from '../reasoning/reasoning-distractors';
 import { pickLengthForm } from './length-forms';
-import {
-  measPerimeterPolygon,
-  measPerimeterRect,
-  rectScene,
-} from './perimeter-generators';
+import { measPerimeterPolygon, measPerimeterRect, rectScene } from './perimeter-generators';
 
 type StoryForm = 'legacy' | 'story';
 
@@ -90,15 +86,10 @@ function rectFrameMixedForm(rng: Rng, tier: SkillTier): GeoItem {
   const p = 2 * (widthCm + b);
   const steps = [numberStep(ref('askDmToCm'), widthCm), numberStep(ref('askPerimRect'), p)];
   const s = rectScene(widthCm, b, 'cm', { showWidth: false, showHeight: false });
-  return geoItem(
-    'meas-perimeter-rect',
-    tier,
-    ref('rectFrameMixed', { a, b }),
-    steps,
-    s,
-    'cm',
-    [widthCm, p],
-  );
+  return geoItem('meas-perimeter-rect', tier, ref('rectFrameMixed', { a, b }), steps, s, 'cm', [
+    widthCm,
+    p,
+  ]);
 }
 
 const rectFrameForm = (rng: Rng, tier: SkillTier): GeoItem => {
@@ -117,15 +108,10 @@ const rectFrameForm = (rng: Rng, tier: SkillTier): GeoItem => {
       ]),
     ];
     const s = rectScene(a, b, 'cm', { showHeight: false });
-    return geoItem(
-      'meas-perimeter-rect',
-      tier,
-      ref('rectFrameBack', { p, a }),
-      steps,
-      s,
-      'cm',
-      [half, b],
-    );
+    return geoItem('meas-perimeter-rect', tier, ref('rectFrameBack', { p, a }), steps, s, 'cm', [
+      half,
+      b,
+    ]);
   }
   const ask = ref('askPerimRect');
   const steps =

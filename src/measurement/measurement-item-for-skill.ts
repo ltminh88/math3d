@@ -7,11 +7,7 @@ import { measAreaCount, measAreaEqual } from './area-count-generators';
 import { measAreaRect, measAreaSquare } from './area-square-generators';
 import { measMmConvert, measRulerRead } from './length-and-unit-generators';
 import { measMmConvertForms, measRulerReadForms } from './length-ruler-mm-story-forms';
-import {
-  measAreaEqualForms,
-  measAreaRectForms,
-  measWpFenceForms,
-} from './m3-measurement-forms';
+import { measAreaEqualForms, measAreaRectForms, measWpFenceForms } from './m3-measurement-forms';
 import { measPerimeterPolygonForms, measPerimeterRectForms } from './m3-perimeter-forms';
 import { measTemperatureCompareForms } from './m3-temperature-forms';
 import { measGram, measGramCalc } from './mass-generators';
