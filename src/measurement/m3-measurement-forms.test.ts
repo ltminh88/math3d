@@ -267,8 +267,10 @@ describe('M3 measurement forms', () => {
             expect(drop, `${where} drop is 3–12 °C`).toBeLessThanOrEqual(12);
           }
           expect(dx, `${where} the two drops differ`).not.toBe(dy);
-          expect(Math.abs(a - c), `${where} noon readings one day apart: within 6 °C`)
-            .toBeLessThanOrEqual(6);
+          expect(
+            Math.abs(a - c),
+            `${where} noon readings one day apart: within 6 °C`,
+          ).toBeLessThanOrEqual(6);
           expect(item.work, `${where} work is the two drops`).toEqual([dx, dy]);
           const bigger = correctLabel(item.steps[0] as ReasoningStep);
           expect(bigger?.params?.l, `${where} bigger drop`).toBe(dx > dy ? 'Thứ hai' : 'Thứ ba');

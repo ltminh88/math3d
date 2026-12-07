@@ -98,8 +98,10 @@ function checkItem(item: ReasoningItem, tier: SkillTier, where: string): void {
       inRange(a - b, 3, 12, where, 'Monday drop (°C)');
       inRange(c - d, 3, 12, where, 'Tuesday drop (°C)');
       expect(a - b, `${where} the two drops differ`).not.toBe(c - d);
-      expect(Math.abs(a - c), `${where} noon readings one day apart: within 6 °C`)
-        .toBeLessThanOrEqual(6);
+      expect(
+        Math.abs(a - c),
+        `${where} noon readings one day apart: within 6 °C`,
+      ).toBeLessThanOrEqual(6);
     }
   }
   if (key.startsWith('areaPaper')) {
