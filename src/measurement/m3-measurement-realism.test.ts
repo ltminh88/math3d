@@ -1,7 +1,7 @@
 // M3 measurement realism (6 skills × 3 tiers × 2000 seeds): the new situation is
 // really drawn at every tier, and its numbers stay inside their real ranges —
 // a card's sides are 5–20 cm, a photo frame is 10–20 cm long and 5 cm or wider,
-// a flower bed is 4–20 m with a 1–3 m path, temperatures stay in the place's
+// a flower bed is 3–6 m with a 1 m path, temperatures stay in the place's
 // own range with a 3–8 °C morning-to-evening rise, three days around one base
 // temperature (spread ≤ 8 °C) and 3–12 °C drops whose noon readings sit
 // within 6 °C, paper sheets hold AREA_CELLS cells, and a coloured paper sheet
@@ -71,9 +71,9 @@ function checkItem(item: ReasoningItem, tier: SkillTier, where: string): void {
   if (key.startsWith('fenceBed')) {
     const a = num(item, 'a');
     const b = num(item, 'b');
-    inRange(a, 4, 20, where, 'bed length (m)');
+    inRange(a, 3, 6, where, 'bed length (m)');
     inRange(b, 2, a - 1, where, 'bed width (m)');
-    if (key === 'fenceBedGate') inRange(num(item, 'g'), 1, 3, where, 'path (m)');
+    if (key === 'fenceBedGate') expect(num(item, 'g'), `${where} path is 1 m`).toBe(1);
   }
   if (key === 'tempSameDay' || key === 'tempSameDays' || key === 'tempDropSamePlace') {
     const place = String(params(item).place);
