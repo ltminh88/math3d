@@ -9,8 +9,8 @@ Replayed with seed 20261113 + stage: 10 runs per stage, the game's planner (scri
 | cec (all) | 49 | 4740 | 119 | 119 | 32 | 0 | 2016 | 42.5% | 0 |
 | cec unit | 40 | 3860 | 119 | 119 | 32 | 0 | 1736 | 45.0% | 0 |
 | cec review | 9 | 880 | 0 | 0 | 0 | 0 | 280 | 31.8% | 0 |
-| look (all) | 52 | 4040 | 20 | 20 | 1 | 0 | 860 | 21.3% | 0 |
-| look unit | 33 | 2640 | 20 | 20 | 1 | 0 | 726 | 27.5% | 0 |
+| look (all) | 52 | 4040 | 0 | 0 | 0 | 0 | 773 | 19.1% | 0 |
+| look unit | 33 | 2640 | 0 | 0 | 0 | 0 | 639 | 24.2% | 0 |
 | look review | 7 | 680 | 0 | 0 | 0 | 0 | 0 | 0.0% | 0 |
 | look reading | 12 | 720 | 0 | 0 | 0 | 0 | 134 | 18.6% | 0 |
 | look-wb (all) | 21 | 1800 | 0 | 0 | 0 | 0 | 128 | 7.1% | 0 |
@@ -74,16 +74,16 @@ Replayed with seed 20261113 + stage: 10 runs per stage, the game's planner (scri
 | look | 2 | U1–2 | unit | 8 | 0 | 0 | 0 | 4 | 5.0% | 72 |  |
 | look | 3 | U3–4 | unit | 8 | 0 | 0 | 0 | 4 | 5.0% | 72 |  |
 | look | 4 | U5–6 | unit | 8 | 0 | 0 | 0 | 0 | 0.0% | 74 |  |
-| look | 5 | U7–8 | unit | 8 | 0 | 0 | 0 | 2 | 2.5% | 67 |  |
-| look | 6 | U9–10 | unit | 8 | 0 | 0 | 0 | 2 | 2.5% | 67 |  |
-| look | 7 | U11–12 | unit | 8 | 0 | 0 | 0 | 2 | 2.5% | 70 |  |
+| look | 5 | U7–8 | unit | 8 | 0 | 0 | 0 | 0 | 0.0% | 76 |  |
+| look | 6 | U9–10 | unit | 8 | 0 | 0 | 0 | 0 | 0.0% | 76 |  |
+| look | 7 | U11–12 | unit | 8 | 0 | 0 | 0 | 0 | 0.0% | 79 |  |
 | look | 8 | Review | review | 8 | 0 | 0 | 0 | 0 | 0.0% | 80 |  |
 | look | 9 | Starter Từ mới | unit | 8 | 0 | 0 | 0 | 4 | 5.0% | 75 |  |
 | look | 10 | Starter Câu hỏi | unit | 8 | 0 | 0 | 0 | 42 | 52.5% | 38 |  |
 | look | 11 | U1 Từ mới | unit | 8 | 0 | 0 | 0 | 22 | 27.5% | 58 |  |
 | look | 12 | U1 Câu hỏi | unit | 8 | 0 | 0 | 0 | 27 | 33.8% | 46 |  |
 | look | 13 | U1 Luyện từ | reading | 6 | 0 | 0 | 0 | 2 | 3.3% | 51 |  |
-| look | 14 | U2 Từ mới | unit | 8 | 0 | 0 | 0 | 21 | 26.3% | 58 |  |
+| look | 14 | U2 Từ mới | unit | 8 | 0 | 0 | 0 | 21 | 26.3% | 59 |  |
 | look | 15 | U2 Câu hỏi | unit | 8 | 0 | 0 | 0 | 26 | 32.5% | 47 |  |
 | look | 16 | U2 Luyện từ | reading | 6 | 0 | 0 | 0 | 13 | 21.7% | 47 |  |
 | look | 17 | Ôn tập 1 | review | 10 | 0 | 0 | 0 | 0 | 0.0% | 97 |  |
@@ -101,29 +101,29 @@ Replayed with seed 20261113 + stage: 10 runs per stage, the game's planner (scri
 | look | 29 | U6 Câu hỏi | unit | 8 | 0 | 0 | 0 | 27 | 33.8% | 46 |  |
 | look | 30 | U6 Luyện từ | reading | 6 | 0 | 0 | 0 | 11 | 18.3% | 48 |  |
 | look | 31 | Ôn tập 3 | review | 10 | 0 | 0 | 0 | 0 | 0.0% | 99 |  |
-| look | 32 | U7 Từ mới | unit | 8 | 0 | 0 | 0 | 25 | 31.3% | 55 |  |
-| look | 33 | U7 Câu hỏi | unit | 8 | 0 | 0 | 0 | 40 | 50.0% | 38 |  |
+| look | 32 | U7 Từ mới | unit | 8 | 0 | 0 | 0 | 21 | 26.3% | 59 |  |
+| look | 33 | U7 Câu hỏi | unit | 8 | 0 | 0 | 0 | 26 | 32.5% | 47 |  |
 | look | 34 | U7 Luyện từ | reading | 6 | 0 | 0 | 0 | 15 | 25.0% | 45 |  |
-| look | 35 | U8 Từ mới | unit | 8 | 0 | 0 | 0 | 24 | 30.0% | 56 |  |
-| look | 36 | U8 Câu hỏi | unit | 8 | 0 | 0 | 0 | 40 | 50.0% | 38 |  |
+| look | 35 | U8 Từ mới | unit | 8 | 0 | 0 | 0 | 21 | 26.3% | 59 |  |
+| look | 36 | U8 Câu hỏi | unit | 8 | 0 | 0 | 0 | 26 | 32.5% | 47 |  |
 | look | 37 | U8 Luyện từ | reading | 6 | 0 | 0 | 0 | 13 | 21.7% | 47 |  |
-| look | 38 | Ôn tập 4 | review | 10 | 0 | 0 | 0 | 0 | 0.0% | 97 |  |
-| look | 39 | U9 Từ mới | unit | 8 | 0 | 0 | 0 | 24 | 30.0% | 56 |  |
-| look | 40 | U9 Câu hỏi | unit | 8 | 0 | 0 | 0 | 40 | 50.0% | 38 |  |
+| look | 38 | Ôn tập 4 | review | 10 | 0 | 0 | 0 | 0 | 0.0% | 100 |  |
+| look | 39 | U9 Từ mới | unit | 8 | 0 | 0 | 0 | 21 | 26.3% | 59 |  |
+| look | 40 | U9 Câu hỏi | unit | 8 | 0 | 0 | 0 | 26 | 32.5% | 47 |  |
 | look | 41 | U9 Luyện từ | reading | 6 | 0 | 0 | 0 | 8 | 13.3% | 49 |  |
-| look | 42 | U10 Từ mới | unit | 8 | 0 | 0 | 0 | 24 | 30.0% | 56 |  |
-| look | 43 | U10 Câu hỏi | unit | 8 | 0 | 0 | 0 | 40 | 50.0% | 38 |  |
+| look | 42 | U10 Từ mới | unit | 8 | 0 | 0 | 0 | 21 | 26.3% | 59 |  |
+| look | 43 | U10 Câu hỏi | unit | 8 | 0 | 0 | 0 | 26 | 32.5% | 47 |  |
 | look | 44 | U10 Luyện từ | reading | 6 | 0 | 0 | 0 | 8 | 13.3% | 49 |  |
-| look | 45 | Ôn tập 5 | review | 10 | 0 | 0 | 0 | 0 | 0.0% | 97 |  |
-| look | 46 | U11 Từ mới | unit | 8 | 0 | 0 | 0 | 24 | 30.0% | 56 |  |
-| look | 47 | U11 Câu hỏi | unit | 8 | 0 | 0 | 0 | 40 | 50.0% | 38 |  |
+| look | 45 | Ôn tập 5 | review | 10 | 0 | 0 | 0 | 0 | 0.0% | 100 |  |
+| look | 46 | U11 Từ mới | unit | 8 | 0 | 0 | 0 | 22 | 27.5% | 58 |  |
+| look | 47 | U11 Câu hỏi | unit | 8 | 0 | 0 | 0 | 26 | 32.5% | 47 |  |
 | look | 48 | U11 Luyện từ | reading | 6 | 0 | 0 | 0 | 13 | 21.7% | 47 |  |
-| look | 49 | U12 Từ mới | unit | 8 | 20 | 20 | 10 | 9 | 11.3% | 50 |  |
-| look | 50 | U12 Câu hỏi | unit | 8 | 0 | 0 | 0 | 41 | 51.3% | 37 |  |
+| look | 49 | U12 Từ mới | unit | 8 | 0 | 0 | 0 | 27 | 33.8% | 52 |  |
+| look | 50 | U12 Câu hỏi | unit | 8 | 0 | 0 | 0 | 27 | 33.8% | 46 |  |
 | look | 51 | U12 Luyện từ | reading | 6 | 0 | 0 | 0 | 15 | 25.0% | 44 |  |
-| look | 52 | Ôn tập 6 | review | 10 | 0 | 0 | 0 | 0 | 0.0% | 97 |  |
+| look | 52 | Ôn tập 6 | review | 10 | 0 | 0 | 0 | 0 | 0.0% | 100 |  |
 | look-wb | 1 | Starter | unit | 8 | 0 | 0 | 0 | 10 | 12.5% | 58 |  |
-| look-wb | 2 | U1 | unit | 8 | 0 | 0 | 0 | 0 | 0.0% | 73 |  |
+| look-wb | 2 | U1 | unit | 8 | 0 | 0 | 0 | 0 | 0.0% | 77 |  |
 | look-wb | 3 | U2 | unit | 8 | 0 | 0 | 0 | 0 | 0.0% | 79 |  |
 | look-wb | 4 | Ôn tập 1 | review | 10 | 0 | 0 | 0 | 0 | 0.0% | 95 |  |
 | look-wb | 5 | U3 | unit | 8 | 0 | 0 | 0 | 6 | 7.5% | 74 |  |

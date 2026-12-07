@@ -43,14 +43,14 @@ Nguồn: `reports/brainstorm-01-question-bank-plus-50-percent.md`, `research/res
 ## Phases
 | Phase | Name | Status |
 |-------|------|--------|
-| E1 | [Đo độ lặp thật của tiếng Anh (không đổi hành vi)](phase-e1-english-repeat-meter.md) | pending |
-| E2 | [Luật không lặp cho tiếng Anh](phase-e2-english-anti-repeat-draw.md) | pending |
-| E3 | [Xoay câu trong gói mật khẩu](phase-e3-pack-rotation.md) | pending |
-| E4 | [Câu mẫu LOOK 6 → 9 mỗi bài (2 PR)](phase-e4-look-pattern-banks.md) | pending |
-| E5 | [Bài đọc LOOK 12 → 24](phase-e5-look-reading-texts.md) | pending |
-| E6 | [look-wb: thêm câu cho chặng U1, U2](phase-e6-look-wb-open-stages.md) | pending |
-| E7 | [CEC: thêm câu mẫu và câu ôn](phase-e7-cec-sentences.md) | pending |
-| E8 | [Đo lại tiếng Anh + sửa tài liệu](phase-e8-english-remeasure-docs.md) | pending |
+| E1 | [Đo độ lặp thật của tiếng Anh (không đổi hành vi)](phase-e1-english-repeat-meter.md) | completed |
+| E2 | [Luật không lặp cho tiếng Anh](phase-e2-english-anti-repeat-draw.md) | completed |
+| E3 | [Xoay câu trong gói mật khẩu](phase-e3-pack-rotation.md) | completed |
+| E4 | [Câu mẫu LOOK 6 → 9 mỗi bài (2 PR)](phase-e4-look-pattern-banks.md) | completed |
+| E5 | [Bài đọc LOOK 12 → 24](phase-e5-look-reading-texts.md) | completed |
+| E6 | [look-wb: thêm câu cho chặng U1, U2](phase-e6-look-wb-open-stages.md) | completed |
+| E7 | [CEC: thêm câu mẫu và câu ôn](phase-e7-cec-sentences.md) | completed |
+| E8 | [Đo lại tiếng Anh + sửa tài liệu](phase-e8-english-remeasure-docs.md) | completed |
 | M0 | [Bài kiểm "2 tình huống, 60 câu" + danh sách miễn](phase-m0-variety-floor-test.md) | pending |
 | M1 | [Suy luận: 9 dạng](phase-m1-reasoning.md) | pending |
 | M2 | [Bài toán có lời nhân chia, tiền, bảng số liệu: 8 dạng](phase-m2-word-problems-money-data.md) | pending |
