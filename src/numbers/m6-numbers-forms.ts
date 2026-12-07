@@ -2,9 +2,10 @@
 // of the 8 shapes gains one new form at all 3 tiers, with the same numbers, steps
 // and answers as the legacy item — only the story changes. The three compare skills
 // draw their own plain (a, b) pair per tier, mirroring the legacy tier drawing
-// (T1 different leading place, T2+ the same leading place); the sequence,
-// neighbours and order skills reuse the legacy item and swap only the story key,
-// so their scenes and traps stay exactly as drawn; round-which-place reuses the
+// (T1 different leading place, T2+ the same leading place); the sequence and
+// order skills reuse the legacy item and swap only the story key, so their
+// scenes and traps stay exactly as drawn; the neighbours form draws its own
+// numbers (its tier-2 pool is widened — see below); round-which-place reuses the
 // legacy scan and names the child doing the rounding; expand asks the reverse
 // question (\"which number is this sum?\"). The direct skills pick legacy/story
 // 50/50 (HALF, the M3 pattern); the three large-number skills add one row to
@@ -182,15 +183,37 @@ export const numOrder100000Forms: NumberGenerator = (rng, tier) => {
   return key ? withStory(item, key) : item;
 };
 
-/** Book pages: the page before and after the open page, or three pages in a row. */
-const NEIGHBOR_KEYS: Readonly<Record<string, string>> = {
-  neighbors: 'neighborsPage',
-  neighborsTrio: 'neighborsPageTrio',
+/** Book pages: the page before and after the open page, or three pages in a row.
+ * Tier 2 draws any 3-digit page: the legacy tier-2 pool is only the 27 numbers
+ * that cross a hundred, so 27 x 2 forms = 54 distinct, under the 60 floor. The
+ * hundred-crossing trap stays in the legacy form (half the draws). */
+const neighborsPageForm: NumberGenerator = (rng, tier) => {
+  const skillId = 'num-neighbors-1000';
+  if (tier === 1) {
+    const twoDigit = rng() < 0.4;
+    const n = twoDigit
+      ? randInt(rng, 1, 9) * 10 + randInt(rng, 2, 8)
+      : randInt(rng, 1, 9) * 100 + randInt(rng, 0, 9) * 10 + randInt(rng, 2, 8);
+    return numberItem(skillId, 1, ref('neighborsPage', { n }), [
+      numberStep(ref('askPrev'), n - 1),
+      numberStep(ref('askNext'), n + 1),
+    ]);
+  }
+  if (tier === 2) {
+    const n = randInt(rng, 100, 999);
+    return numberItem(skillId, 2, ref('neighborsPage', { n }), [
+      numberStep(ref('askPrev'), n - 1),
+      numberStep(ref('askNext'), n + 1),
+    ]);
+  }
+  const s = pick(rng, [1, -1] as const);
+  const a = s === 1 ? (rng() < 0.15 ? 998 : randInt(rng, 100, 997)) : randInt(rng, 3, 1000);
+  return numberItem(skillId, 3, ref('neighborsPageTrio', { a, b: a + s }), [
+    numberStep(ref('askMissing'), a + 2 * s),
+  ]);
 };
 
 export const numNeighbors1000Forms: NumberGenerator = (rng, tier) => {
-  const item = numNeighbors1000(rng, tier);
-  if (!asStory(rng, tier)) return item;
-  const key = NEIGHBOR_KEYS[item.story.key];
-  return key ? withStory(item, key) : item;
+  if (!asStory(rng, tier)) return numNeighbors1000(rng, tier);
+  return neighborsPageForm(rng, tier);
 };
