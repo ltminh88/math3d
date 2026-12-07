@@ -10,10 +10,9 @@ import { measMmConvertForms, measRulerReadForms } from './length-ruler-mm-story-
 import {
   measAreaEqualForms,
   measAreaRectForms,
-  measPerimeterPolygonForms,
-  measPerimeterRectForms,
   measWpFenceForms,
 } from './m3-measurement-forms';
+import { measPerimeterPolygonForms, measPerimeterRectForms } from './m3-perimeter-forms';
 import { measTemperatureCompareForms } from './m3-temperature-forms';
 import { measGram, measGramCalc } from './mass-generators';
 import {

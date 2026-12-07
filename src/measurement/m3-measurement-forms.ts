@@ -1,10 +1,11 @@
 // Second situations for the M3 measurement skills (question-variety M3), dialog only:
 // the workshop keeps drawing the legacy items (its digests are pinned). The
 // numbers, steps and answers are the legacy item's where only the story
-// changes (a card for the polygon perimeter, a photo frame for the rectangle
-// perimeter, a flower bed for the fence, paper sheets for area-equal, a tile
-// for the rectangle area). Temperature-compare's same-place form lives in
-// m3-temperature-forms.ts (this file would pass 200 lines with it).
+// changes (a flower bed for the fence, paper sheets for area-equal, a tile
+// for the rectangle area). The perimeter forms live in m3-perimeter-forms.ts
+// (they draw their own numbers: a frame is tens of centimetres, a card's
+// sides are 5–20 cm) and the temperature form in m3-temperature-forms.ts
+// (this file would pass 200 lines with them).
 import type { GeoGenerator, GeoItem } from '../geometry/geo-scene-types';
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
@@ -12,7 +13,7 @@ import { type FormOption, pickForm } from '../practice/item-form-picker';
 import { ref } from '../reasoning/reasoning-distractors';
 import { measAreaEqual } from './area-count-generators';
 import { measAreaRect } from './area-square-generators';
-import { measPerimeterPolygon, measPerimeterRect, measWpFence } from './perimeter-generators';
+import { measWpFence } from './perimeter-generators';
 
 type StoryForm = 'legacy' | 'story';
 
@@ -28,31 +29,6 @@ const remap = (item: GeoItem, keys: Readonly<Record<string, string>>): GeoItem =
   const key = keys[item.story.key];
   if (!key) return item;
   return { ...item, story: ref(key, { ...item.story.params }) };
-};
-
-/** The polygon perimeter as edging a card. */
-const PERIM_KEYS: Readonly<Record<string, string>> = {
-  perimSum: 'perimCard',
-  perimMissing: 'perimCardMissing',
-};
-
-export const measPerimeterPolygonForms: GeoGenerator = (rng, tier) => {
-  const story = asStory(rng, tier);
-  const item = measPerimeterPolygon(rng, tier);
-  return story ? remap(item, PERIM_KEYS) : item;
-};
-
-/** The rectangle perimeter as edging a photo frame. */
-const RECT_KEYS: Readonly<Record<string, string>> = {
-  rectPerim: 'rectFrame',
-  rectPerimMixed: 'rectFrameMixed',
-  rectPerimBack: 'rectFrameBack',
-};
-
-export const measPerimeterRectForms: GeoGenerator = (rng, tier) => {
-  const story = asStory(rng, tier);
-  const item = measPerimeterRect(rng, tier);
-  return story ? remap(item, RECT_KEYS) : item;
 };
 
 /** The fence as edging a flower bed (the gate becomes a path). */
