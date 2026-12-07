@@ -4,6 +4,7 @@
 // paints its own states (correct / wrong / revealed / gloss).
 import { keyWordForLetter } from '../../english/content/look/look-phonics';
 import { LOOK_WORD_BANK } from '../../english/content/look/look-units';
+import { verbSenseGloss } from '../../english/content/look/look-verb-senses';
 import { ENGLISH_WORD_BANK } from '../../english/content/word-bank';
 import type { EnglishItem } from '../../english/english-types';
 import { isSentenceMatch, isSpellItem, kindTraits } from './english-kind-traits';
@@ -86,6 +87,7 @@ export function glossesFor(item: EnglishItem): { word: string; vi: string }[] {
     item.kind === 'order-words' && !isSpellItem(item)
       ? item.words.map(singular).filter((w) => byWord.has(w))
       : glossCandidates(item);
+  const text = speakTextFor(item);
   const out: { word: string; vi: string }[] = [];
   for (const word of words) {
     // Sentences carry their punctuation (R271: listen-choose punctuates the
@@ -100,7 +102,7 @@ export function glossesFor(item: EnglishItem): { word: string; vi: string }[] {
       (candidate) => byWord.has(candidate),
     );
     if (!key) continue;
-    const vi = byWord.get(key);
+    const vi = verbSenseGloss(key, text) ?? byWord.get(key);
     if (vi && !out.some((g) => g.word === key)) out.push({ word: key, vi });
   }
   return out;
