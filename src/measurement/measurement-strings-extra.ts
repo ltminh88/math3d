@@ -25,7 +25,7 @@ export const MEASUREMENT_EXTRA_VI = {
   tempSameDay: 'Nhiệt độ ở {place} trong một ngày:',
   tempSameDays: 'Nhiệt độ buổi trưa ở {place} trong ba ngày:',
   tempDropSamePlace:
-    'Nhiệt kế A và B đo ở {place} ngày thứ Hai: buổi trưa {a}°C, buổi tối {b}°C. Nhiệt kế C và D đo ở {place} ngày thứ Ba: buổi trưa {c}°C, buổi tối {d}°C.',
+    'Ngày Thứ hai ở {place}, nhiệt kế A đo buổi trưa {a}°C, nhiệt kế B đo buổi tối {b}°C. Ngày Thứ ba, nhiệt kế C đo buổi trưa {c}°C, nhiệt kế D đo buổi tối {d}°C.',
   // One place, two times / three days: the questions name the times and the
   // days, not "nơi" (the legacy askTempDiff/askHottest/askBiggerDrop/askDropDiff).
   askTempDiffDay: 'Buổi sáng và buổi tối chênh nhau bao nhiêu độ C?',
@@ -33,17 +33,20 @@ export const MEASUREMENT_EXTRA_VI = {
   askTempDiffDays: 'Ngày nóng nhất và ngày lạnh nhất chênh nhau bao nhiêu độ C?',
   askBiggerDropDay: 'Ngày nào lạnh đi nhiều hơn?',
   askDropDiffDays: 'Hai ngày giảm nhiệt độ chênh nhau bao nhiêu độ C?',
-  areaPaperBigger: 'Hai mảnh giấy A và B, mỗi mảnh được ghép từ các ô vuông 1 cm².',
+  areaPaperBigger: 'Hai mảnh giấy kẻ ô vuông A và B, mỗi ô 1 cm².',
   areaPaperBiggerDiff:
-    'Hai mảnh giấy A và B được ghép từ các ô vuông 1 cm². Mảnh giấy A có diện tích lớn hơn mảnh giấy B.',
-  areaPaperEqual: 'Hai mảnh giấy được ghép từ các ô vuông 1 cm².',
+    'Hai mảnh giấy kẻ ô vuông A và B, mỗi ô 1 cm². Mảnh giấy A có diện tích lớn hơn mảnh giấy B.',
+  areaPaperEqual: 'Hai mảnh giấy kẻ ô vuông, mỗi ô 1 cm².',
   // The bigger/difference questions name the paper sheets, not abstract shapes
   // (the legacy askBigger says "Hình nào", askAreaMore says "hình A"/"hình B").
   askPaperMore: 'Mảnh giấy A lớn hơn mảnh giấy B bao nhiêu xăng-ti-mét vuông?',
   askPaperBigger: 'Mảnh giấy nào có diện tích lớn hơn?',
+  // The tier-3 count step names the paper sheet too (the legacy askArea says
+  // "Diện tích của hình" — askArea itself stays shared with meas-area-count).
+  askPaperAreaEqual: 'Diện tích của mảnh giấy là bao nhiêu xăng-ti-mét vuông?',
   rectAreaPaper: 'Miếng giấy màu hình chữ nhật dài {a} cm, rộng {b} cm.',
   rectPaperCut:
-    'Miếng giấy màu hình chữ nhật dài {a} cm, rộng {b} cm. Bạn cắt đi một hình vuông cạnh {c} cm ở một góc.',
+    'Miếng giấy màu hình chữ nhật dài {a} cm, rộng {b} cm. Bạn {name} cắt đi một hình vuông cạnh {c} cm ở một góc.',
   // The paper sheet is not a cardboard sheet: the cut form asks about the paper
   // sheet (the legacy askRectArea says "tấm bìa").
   askPaperArea: 'Diện tích miếng giấy màu lúc đầu là bao nhiêu xăng-ti-mét vuông?',
@@ -72,14 +75,15 @@ export const MEASUREMENT_EXTRA_EN: Record<keyof typeof MEASUREMENT_EXTRA_VI, str
   askTempDiffDays: 'How many degrees Celsius apart are the hottest day and the coldest day?',
   askBiggerDropDay: 'Which day cooled down more?',
   askDropDiffDays: 'How many degrees Celsius apart are the two days’ temperature drops?',
-  areaPaperBigger: 'Two paper sheets A and B, each made of 1 cm² squares.',
+  areaPaperBigger: 'Two sheets of squared paper, A and B, each square 1 cm².',
   areaPaperBiggerDiff:
-    'Two paper sheets A and B are made of 1 cm² squares. Sheet A has a bigger area than sheet B.',
-  areaPaperEqual: 'Two paper sheets are made of 1 cm² squares.',
+    'Two sheets of squared paper, A and B, each square 1 cm². Sheet A has a bigger area than sheet B.',
+  areaPaperEqual: 'Two sheets of squared paper, each square 1 cm².',
   askPaperMore: 'How many square centimetres bigger is paper sheet A than paper sheet B?',
   askPaperBigger: 'Which paper sheet has the bigger area?',
+  askPaperAreaEqual: 'What is the area of the paper sheet, in square centimetres?',
   rectAreaPaper: 'A coloured paper sheet is {a} cm long and {b} cm wide.',
   rectPaperCut:
-    'A coloured paper sheet is {a} cm long and {b} cm wide. A square of side {c} cm is cut off a corner.',
+    'A coloured paper sheet is {a} cm long and {b} cm wide. {name} cuts off a square of side {c} cm from a corner.',
   askPaperArea: 'What was the area of the paper sheet at first, in square centimetres?',
 };

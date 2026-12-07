@@ -141,6 +141,8 @@ describe('M3 measurement forms', () => {
           expect(s, `${where} card side is 5–20 cm`).toBeGreaterThanOrEqual(5);
           expect(s, `${where} card side is 5–20 cm`).toBeLessThanOrEqual(20);
         }
+        expect(scene.sides[0], `${where} opposite sides are equal`).toBe(scene.sides[2]);
+        expect(scene.sides[1], `${where} opposite sides are equal`).toBe(scene.sides[3]);
         if (item.story.key === 'perimCardMissing') {
           expect(Number(item.story.params?.p), `${where} story perimeter`).toBe(p);
           const hidden = scene.hidden[0] as number;

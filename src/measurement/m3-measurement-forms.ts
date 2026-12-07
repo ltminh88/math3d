@@ -9,10 +9,10 @@
 // m3-temperature-forms.ts (this file would pass 200 lines with them).
 import type { GeoGenerator, GeoItem } from '../geometry/geo-scene-types';
 import { geoItem, qtyChoiceStep } from '../geometry/geometry-distractors';
-import { randInt, type Rng } from '../learning/seeded-rng';
+import { type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
-import { numberStep, ref } from '../reasoning/reasoning-distractors';
+import { numberStep, pickName, ref } from '../reasoning/reasoning-distractors';
 import { measAreaEqual } from './area-count-generators';
 import { measAreaRect } from './area-square-generators';
 import { measWpFence, rectScene } from './perimeter-generators';
@@ -104,10 +104,13 @@ const AREA_KEYS: Readonly<Record<string, string>> = {
   areaEqual: 'areaPaperEqual',
 };
 
-/** The bigger/difference questions name the paper sheets, not abstract shapes. */
+/** The bigger/difference questions name the paper sheets, not abstract shapes.
+ * The tier-3 count step names the sheet too (askArea itself stays shared
+ * with meas-area-count). */
 const AREA_PROMPTS: Readonly<Record<string, string>> = {
   askAreaMore: 'askPaperMore',
   askBigger: 'askPaperBigger',
+  askArea: 'askPaperAreaEqual',
 };
 
 export const measAreaEqualForms: GeoGenerator = (rng, tier) => {
@@ -130,5 +133,13 @@ const PAPER_PROMPTS: Readonly<Record<string, string>> = {
 export const measAreaRectForms: GeoGenerator = (rng, tier) => {
   const story = asStory(rng, tier);
   const item = measAreaRect(rng, tier);
-  return story ? remapPrompts(remap(item, PAPER_KEYS), PAPER_PROMPTS) : item;
+  if (!story) return item;
+  const mapped = remapPrompts(remap(item, PAPER_KEYS), PAPER_PROMPTS);
+  // The cut form names the child doing the cutting (the legacy "Bạn cắt đi…"
+  // has no name, unlike the other M3 stories).
+  if (mapped.story.key !== 'rectPaperCut') return mapped;
+  return {
+    ...mapped,
+    story: ref('rectPaperCut', { ...mapped.story.params, name: pickName(rng) }),
+  };
 };

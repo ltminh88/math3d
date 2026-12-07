@@ -118,7 +118,7 @@ const shapeCountMoreForm = (rng: Rng, tier: SkillTier): GeoItem => {
   const delta = randInt(rng, 2, 4);
   const target = count + delta;
   const name = pickName(rng);
-  const prompt = ref(ask === 'rectangle' ? 'askMoreRect' : 'askMoreTri');
+  const prompt = ref(ask === 'rectangle' ? 'askMoreRect' : 'askMoreTri', { target });
   const step =
     tier === 1
       ? qtyChoiceStep(rng, prompt, delta, null, [{ value: 1, misconception: 'missed-count' }])

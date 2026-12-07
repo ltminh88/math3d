@@ -281,6 +281,43 @@ describe('explainWrongAnswer — group 4 area', () => {
     expect(explain(it, 1, 8)).toBeNull();
   });
 
+  test('equal tier 3 paper: verdict step, then the count', () => {
+    const it = areaItem(
+      'meas-area-equal',
+      3,
+      { key: 'areaPaperEqual' },
+      [
+        {
+          kind: 'choice',
+          prompt: { key: 'askPaperBigger' },
+          options: [
+            {
+              id: 'o0',
+              label: { key: 'letter', params: { l: 'A' } },
+              correct: false,
+              misconception: 'wrong-step',
+            },
+            {
+              id: 'o1',
+              label: { key: 'letter', params: { l: 'B' } },
+              correct: false,
+              misconception: 'wrong-step',
+            },
+            { id: 'o2', label: { key: 'sameArea' }, correct: true },
+          ],
+        },
+        num('askPaperAreaEqual', 8),
+      ],
+      8,
+      8,
+      [8],
+    );
+    expect(explain(it, 0, 'o0')).toEqual({ key: 'areaEqualThoughtBigger' });
+    expect(explain(it, 1, 7)).toEqual({ key: 'areaMissOne' });
+    expect(explain(it, 1, 9)).toEqual({ key: 'areaExtraOne' });
+    expect(explain(it, 1, 8)).toBeNull();
+  });
+
   test('generated items never crash the selector and every key renders', () => {
     for (const skillId of ['meas-area-count', 'meas-area-equal']) {
       for (const tier of [1, 2, 3] as const) {
