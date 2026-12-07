@@ -1,7 +1,7 @@
 // Second situations for the M3 geometry skills (question-variety M3), dialog only:
 // a clock face / a wheel for circle parts, angles on real objects for right
 // angles, a claimed count to judge for count-right-angles, "how many more"
-// for shape-count, fence posts for collinear points. Spread into the geometry
+// for shape-count, posts stuck in the grass for collinear points. Spread into the geometry
 // namespace (geometry-strings.ts) so the same renderer reads them.
 export const GEOMETRY_EXTRA_VI = {
   circleClock: 'Mặt đồng hồ hình tròn, tâm O.',
@@ -14,12 +14,12 @@ export const GEOMETRY_EXTRA_VI = {
   countMoreTri: 'Bạn {name} muốn có tất cả {target} hình tam giác.',
   askMoreRect: 'Cần thêm mấy hình chữ nhật nữa?',
   askMoreTri: 'Cần thêm mấy hình tam giác nữa?',
-  colFencePick: 'Quan sát các cọc trên hàng rào. Em có thể đặt thước thẳng lên hình để kiểm tra.',
-  colFenceCheck: 'Quan sát các cọc trên hàng rào.',
-  colFenceCount: 'Quan sát các cọc trên hàng rào. Dùng thước thẳng kiểm tra từng bộ ba cọc.',
-  askColFencePick: 'Ba cọc nào thẳng hàng?',
-  stmtColFence: 'Ba cọc {a}, {b}, {c} thẳng hàng.',
-  askColFenceCount: 'Trên hàng rào có mấy bộ ba cọc thẳng hàng?',
+  colGrassPick: 'Quan sát các cọc cắm trên bãi cỏ. Em có thể đặt thước thẳng lên hình để kiểm tra.',
+  colGrassCheck: 'Quan sát các cọc cắm trên bãi cỏ.',
+  colGrassCount: 'Quan sát các cọc cắm trên bãi cỏ. Dùng thước thẳng kiểm tra từng bộ ba cọc.',
+  askColGrassPick: 'Ba cọc nào thẳng hàng?',
+  stmtColGrass: 'Ba cọc {a}, {b}, {c} thẳng hàng.',
+  askColGrassCount: 'Trên bãi cỏ có mấy bộ ba cọc thẳng hàng?',
 };
 
 export const GEOMETRY_EXTRA_EN: Record<keyof typeof GEOMETRY_EXTRA_VI, string> = {
@@ -33,10 +33,10 @@ export const GEOMETRY_EXTRA_EN: Record<keyof typeof GEOMETRY_EXTRA_VI, string> =
   countMoreTri: '{name} wants {target} triangles in all.',
   askMoreRect: 'How many more rectangles are needed?',
   askMoreTri: 'How many more triangles are needed?',
-  colFencePick: 'Look at the posts on the fence. You can lay a ruler on it to check.',
-  colFenceCheck: 'Look at the posts on the fence.',
-  colFenceCount: 'Look at the posts on the fence. Check every set of three posts with a ruler.',
-  askColFencePick: 'Which three posts are in a straight line?',
-  stmtColFence: 'Posts {a}, {b} and {c} are in a straight line.',
-  askColFenceCount: 'How many sets of three posts in a straight line are on the fence?',
+  colGrassPick: 'Look at the posts stuck in the grass. You can lay a ruler on it to check.',
+  colGrassCheck: 'Look at the posts stuck in the grass.',
+  colGrassCount: 'Look at the posts stuck in the grass. Check every set of three posts with a ruler.',
+  askColGrassPick: 'Which three posts are in a straight line?',
+  stmtColGrass: 'Posts {a}, {b} and {c} are in a straight line.',
+  askColGrassCount: 'How many sets of three posts in a straight line are on the grass?',
 };

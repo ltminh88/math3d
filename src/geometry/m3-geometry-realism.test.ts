@@ -25,7 +25,7 @@ const NEW_KEYS: Readonly<Record<(typeof SKILLS)[number], readonly string[]>> = {
   'geo-right-angle': ['rightAngleObjects'],
   'geo-count-right-angles': ['countRightClaim'],
   'geo-shape-count': ['countMoreRect', 'countMoreTri'],
-  'geo-collinear': ['colFencePick', 'colFenceCheck', 'colFenceCount'],
+  'geo-collinear': ['colGrassPick', 'colGrassCheck', 'colGrassCount'],
 };
 const TIERS: SkillTier[] = [1, 2, 3];
 const SEEDS = 2000;
@@ -60,7 +60,7 @@ function checkItem(item: ReasoningItem, where: string): void {
     expect(target - count, `${where} how many more`).toBeLessThanOrEqual(4);
     expect(scene.kind, where).toBe('figure');
   }
-  if (key.startsWith('colFence')) {
+  if (key.startsWith('colGrass')) {
     expect(scene.kind, where).toBe('point-path');
   }
 }

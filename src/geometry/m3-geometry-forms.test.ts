@@ -43,15 +43,15 @@ const KEYS: Readonly<Record<string, Readonly<Record<SkillTier, readonly string[]
     3: ['countShapes', 'countMoreRect', 'countMoreTri'],
   },
   'geo-collinear': {
-    1: ['colPickLook', 'colFencePick'],
-    2: ['colPickLook', 'colFencePick', 'colCheckLook', 'colFenceCheck'],
+    1: ['colPickLook', 'colGrassPick'],
+    2: ['colPickLook', 'colGrassPick', 'colCheckLook', 'colGrassCheck'],
     3: [
       'colPickLook',
-      'colFencePick',
+      'colGrassPick',
       'colCheckLook',
-      'colFenceCheck',
+      'colGrassCheck',
       'colCountLook',
-      'colFenceCount',
+      'colGrassCount',
     ],
   },
 };

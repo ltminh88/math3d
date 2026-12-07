@@ -24,17 +24,17 @@ const KEYS_BY_TIER: Record<string, Record<SkillTier, readonly string[]>> = {
       'polyCompare',
     ],
   },
-  // M3 (T28): the fence-post story doubles each legacy form.
+  // M3 (T28): the grass-post story doubles each legacy form.
   'geo-collinear': {
-    1: ['colPickLook', 'colFencePick'],
-    2: ['colPickLook', 'colCheckLook', 'colFencePick', 'colFenceCheck'],
+    1: ['colPickLook', 'colGrassPick'],
+    2: ['colPickLook', 'colCheckLook', 'colGrassPick', 'colGrassCheck'],
     3: [
       'colPickLook',
       'colCheckLook',
       'colCountLook',
-      'colFencePick',
-      'colFenceCheck',
-      'colFenceCount',
+      'colGrassPick',
+      'colGrassCheck',
+      'colGrassCount',
     ],
   },
 };

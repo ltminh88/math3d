@@ -139,28 +139,28 @@ export const geoShapeCountForms: GeoGenerator = (rng, tier) => {
   return shapeCountMoreForm(rng, tier);
 };
 
-/** Collinear points as fence posts: the story and the question name the posts,
- * the points and the answer stay the legacy item's. */
-const COL_FENCE_STORY: Readonly<Record<string, string>> = {
-  colPickLook: 'colFencePick',
-  colCheckLook: 'colFenceCheck',
-  colCountLook: 'colFenceCount',
+/** Collinear points as posts stuck in the grass: the story and the question
+ * name the posts, the points and the answer stay the legacy item's. */
+const COL_GRASS_STORY: Readonly<Record<string, string>> = {
+  colPickLook: 'colGrassPick',
+  colCheckLook: 'colGrassCheck',
+  colCountLook: 'colGrassCount',
 };
 
 const remapCollinearStep = (step: ReasoningStep): ReasoningStep => {
   if (step.kind === 'choice' && step.prompt.key === 'askColPick')
-    return { ...step, prompt: ref('askColFencePick') };
+    return { ...step, prompt: ref('askColGrassPick') };
   if (step.kind === 'verdict' && step.statement.key === 'stmtCol')
-    return { ...step, statement: ref('stmtColFence', { ...step.statement.params }) };
+    return { ...step, statement: ref('stmtColGrass', { ...step.statement.params }) };
   // The tier-3 count step is a choice step, not a number step.
-  if (step.prompt.key === 'askColCount') return { ...step, prompt: ref('askColFenceCount') };
+  if (step.prompt.key === 'askColCount') return { ...step, prompt: ref('askColGrassCount') };
   return step;
 };
 
 export const geoCollinearForms: GeoGenerator = (rng, tier) => {
-  const fence = asStory(rng, tier);
+  const grass = asStory(rng, tier);
   const item = geoCollinear(rng, tier);
-  const key = COL_FENCE_STORY[item.story.key];
-  if (!fence || !key) return item;
+  const key = COL_GRASS_STORY[item.story.key];
+  if (!grass || !key) return item;
   return { ...item, story: ref(key), steps: item.steps.map(remapCollinearStep) };
 };
