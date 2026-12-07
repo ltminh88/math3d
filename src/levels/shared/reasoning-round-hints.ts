@@ -22,6 +22,14 @@ const HINTS: Readonly<Record<string, readonly [look: Key, plan: Key]>> = {
   'tf-explain': ['lookClaim', 'planClaim'],
 };
 
+/** M8: hints for a second shape, keyed by its story (the skill's other shapes keep theirs). */
+const STORY_HINTS: Readonly<Record<string, readonly [look: Key, plan: Key]>> = {
+  checkFindDividend: ['lookFindDividend', 'planFindDividend'],
+  divDigitsFirst: ['lookQuotientDigits', 'planQuotientDigits'],
+  divRemPick: ['lookRemCheck', 'planRemCheck'],
+  reduceTimesOp: ['lookReduceTimes', 'planReduceTimes'],
+};
+
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** The expression with its first worked part replaced by that part's value ("49 × 2"). */
@@ -67,6 +75,7 @@ function stepOperation(item: ReasoningItem, stepIndex: number): string | null {
 export function reasoningHint(item: PracticeItem, rung: number, stepIndex: number): string {
   const pair =
     HINTS[item.skillId] ??
+    STORY_HINTS[item.story.key] ??
     (usesExpressionHints(item.skillId) ? (['lookExpr', 'planExpr'] as const) : undefined);
   if (rung <= 1) return trr('encourage');
   if (!pair) return familyHint(item, rung === 2 ? 2 : 3, stepIndex);

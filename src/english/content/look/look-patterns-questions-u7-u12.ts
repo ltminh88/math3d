@@ -13,7 +13,7 @@ import type { LookPatternSentence } from './look-patterns';
 export const LOOK_PATTERN_QUESTION_SENTENCES_U7_U12: Readonly<
   Record<number, readonly LookPatternSentence[]>
 > = {
-  // U7: Is there a ___? — Yes, there is.
+  // U7: Is there a ___? — Yes, there is, except cinema: no, there isn't.
   7: [
     { words: ['Is', 'there', 'a', 'school'], question: 'Yes, there is.' },
     { words: ['Is', 'there', 'a', 'park'], question: 'Yes, there is.' },
@@ -37,7 +37,7 @@ export const LOOK_PATTERN_QUESTION_SENTENCES_U7_U12: Readonly<
     { words: ['Can', 'a', 'chicken', 'fly'], question: "No, it can't." },
     { words: ['Can', 'a', 'rabbit', 'jump'], question: 'Yes, it can.' },
   ],
-  // U9: Are these your ___? — Yes, they are.
+  // U9: Are these your ___? — Yes, they are, except skirts: no, they aren't.
   9: [
     { words: ['Are', 'these', 'your', 'shoes'], question: 'Yes, they are.' },
     { words: ['Are', 'these', 'your', 'pants'], question: 'Yes, they are.' },
