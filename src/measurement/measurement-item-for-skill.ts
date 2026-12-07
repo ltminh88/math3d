@@ -7,6 +7,14 @@ import { measAreaCount, measAreaEqual } from './area-count-generators';
 import { measAreaRect, measAreaSquare } from './area-square-generators';
 import { measMmConvert, measRulerRead } from './length-and-unit-generators';
 import { measMmConvertForms, measRulerReadForms } from './length-ruler-mm-story-forms';
+import {
+  measAreaEqualForms,
+  measAreaRectForms,
+  measPerimeterPolygonForms,
+  measPerimeterRectForms,
+  measTemperatureCompareForms,
+  measWpFenceForms,
+} from './m3-measurement-forms';
 import { measGram, measGramCalc } from './mass-generators';
 import {
   measPerimeterPolygon,
@@ -47,6 +55,14 @@ const DIALOG_FORMS: Readonly<Record<string, GeoGenerator>> = {
   // Question-variety M4: a named child measures (ruler, cm ↔ mm T2+).
   'meas-ruler-read': measRulerReadForms,
   'meas-mm-convert': measMmConvertForms,
+  // Question-variety M3: second situations (dialog only; the workshop keeps the
+  // legacy items, so its digests stay pinned).
+  'meas-perimeter-polygon': measPerimeterPolygonForms,
+  'meas-perimeter-rect': measPerimeterRectForms,
+  'meas-wp-fence': measWpFenceForms,
+  'meas-temperature-compare': measTemperatureCompareForms,
+  'meas-area-equal': measAreaEqualForms,
+  'meas-area-rect': measAreaRectForms,
 };
 
 /** The item the lesson / daily dialog shows. Pure and deterministic for a seeded `rng`;

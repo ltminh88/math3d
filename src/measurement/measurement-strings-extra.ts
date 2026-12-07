@@ -17,6 +17,7 @@ export const MEASUREMENT_EXTRA_VI = {
   fenceBedWall:
     'Bồn hoa hình chữ nhật dài {a} m, rộng {b} m. Một cạnh dài nằm sát tường nhà, không cần viền.',
   tempSameDay: 'Nhiệt độ ở {place} trong một ngày:',
+  tempSameDays: 'Nhiệt độ buổi trưa ở {place} trong ba ngày:',
   tempDropSamePlace:
     'Nhiệt kế A và B đo ở {place} ngày thứ Hai: buổi trưa {a}°C, buổi tối {b}°C. Nhiệt kế C và D đo ở {place} ngày thứ Ba: buổi trưa {c}°C, buổi tối {d}°C.',
   areaPaperBigger: 'Hai mảnh giấy A và B, mỗi mảnh được ghép từ các ô vuông 1 cm².',
@@ -41,6 +42,7 @@ export const MEASUREMENT_EXTRA_EN: Record<keyof typeof MEASUREMENT_EXTRA_VI, str
   fenceBedWall:
     'A flower bed is {a} m long and {b} m wide. One long side runs along the house wall, so it needs no edging.',
   tempSameDay: 'Temperatures in {place} in one day:',
+  tempSameDays: 'Midday temperatures in {place} over three days:',
   tempDropSamePlace:
     'Thermometers A and B are in {place} on Monday: {a}°C at noon, {b}°C in the evening. Thermometers C and D are in {place} on Tuesday: {c}°C at noon, {d}°C in the evening.',
   areaPaperBigger: 'Two paper sheets A and B, each made of 1 cm² squares.',
