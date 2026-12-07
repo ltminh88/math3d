@@ -20,8 +20,8 @@
 // A sentence that can build no distractor ("It's an eraser" — the only 'an'
 // sentence in U1; "There are shops") is skipped, never forced: the generator
 // draws only among usable sentences, so it never throws for a thin bank.
-// U12 "Từ mới" has exactly one usable sentence ("We're at the beach"), so it
-// yields 2 choices at every tier — the bank is thin there, not the generator.
+// U12 "Từ mới" has three usable sentences, so it yields 2 choices at every
+// tier — the bank is thin there, not the generator.
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import { CEC_LETTER_SENTENCES } from '../../content/cec-letter-sentences';

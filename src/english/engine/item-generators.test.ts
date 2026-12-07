@@ -472,10 +472,17 @@ describe('generateItem for the three 3B kinds', () => {
     }
   });
 
-  it('listen-choose-sentence: U12 "Từ mới" has one usable sentence, so it stays at 2 choices', () => {
-    // The four "Let's …" sentences cannot build a one-word distractor (each
-    // verb takes exactly one object), and "We're in the park" has no other
-    // "in the" place — only "We're at the beach" (→ "We're at the park") works.
+  it('listen-choose-sentence: U12 "Từ mới" has three usable sentences, each stays at 2 choices', () => {
+    // A sentence is usable when another sentence differs from it by exactly
+    // one word. "Let's play basketball." gives old "Let's play soccer." a
+    // one-word sibling; "We're at the beach" pairs with "We're at the park".
+    // The other "Let's …" sentences still cannot build a one-word distractor.
+    const expected: Record<string, string[]> = {
+      "Let's play basketball.": ["Let's play basketball.", "Let's play soccer."],
+      "Let's play soccer.": ["Let's play basketball.", "Let's play soccer."],
+      "We're at the beach.": ["We're at the beach.", "We're at the park."],
+    };
+    const seen = new Set<string>();
     for (let seed = 0; seed < 20; seed++) {
       for (const tier of [1, 2, 3] as const) {
         const item = generateItem(
@@ -487,10 +494,14 @@ describe('generateItem for the three 3B kinds', () => {
         );
         expect(item.kind).toBe('listen-choose-sentence');
         if (item.kind !== 'listen-choose-sentence') continue;
-        expect(item.sentence).toBe("We're at the beach.");
-        expect([...item.choices].sort()).toEqual(["We're at the beach.", "We're at the park."]);
+        seen.add(item.sentence);
+        const want = expected[item.sentence];
+        expect(Object.keys(expected)).toContain(item.sentence);
+        expect(want).toBeDefined();
+        expect([...item.choices].sort()).toEqual([...(want ?? [])].sort());
       }
     }
+    expect([...seen].sort()).toEqual(Object.keys(expected).sort());
   });
 
   it('read-and-answer: one text, one of its two questions, choices shuffled', () => {

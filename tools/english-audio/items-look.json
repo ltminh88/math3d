@@ -1860,6 +1860,21 @@
     "seed": false
   },
   {
+    "text": "What is in the town? There's a library",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is in the town? There are museums",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is in the town? There's a zoo",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "What can a duck do? A duck can swim",
     "kind": "sentence",
     "seed": false
@@ -1886,6 +1901,21 @@
   },
   {
     "text": "What can a goat do? A goat can climb",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What can a bird do? A bird can sing",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What can't a chicken do? A chicken can't fly",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What can a rabbit do? A rabbit can jump",
     "kind": "sentence",
     "seed": false
   },
@@ -1920,6 +1950,21 @@
     "seed": false
   },
   {
+    "text": "What color are they? My socks are white",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is it? My cap is purple",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is it? My scarf is orange",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Do you like it? I like apples",
     "kind": "sentence",
     "seed": false
@@ -1946,6 +1991,21 @@
   },
   {
     "text": "Do you like it? I like juice",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Do you like it? I like grapes",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Do you like it? I like pizza",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Do you like it? I don't like soup",
     "kind": "sentence",
     "seed": false
   },
@@ -1980,6 +2040,21 @@
     "seed": false
   },
   {
+    "text": "What is at the beach? There isn't an octopus",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is at the beach? There aren't any flippers",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is at the beach? There isn't a mask",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "What are we doing? Let's play soccer",
     "kind": "sentence",
     "seed": false
@@ -2006,6 +2081,21 @@
   },
   {
     "text": "What are we doing? We're in the park",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What are we doing? Let's go fishing",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What are we doing? Let's play basketball",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What are we doing? Let's sing a song",
     "kind": "sentence",
     "seed": false
   },
@@ -2310,6 +2400,21 @@
     "seed": false
   },
   {
+    "text": "No, there isn't. Is there a cinema",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, there is. Is there a zoo",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, there is. Is there a museum",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Yes, it can. Can a duck swim",
     "kind": "sentence",
     "seed": false
@@ -2336,6 +2441,21 @@
   },
   {
     "text": "Yes, it can. Can a goat climb",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it can. Can a bird sing",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "No, it can't. Can a chicken fly",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, it can. Can a rabbit jump",
     "kind": "sentence",
     "seed": false
   },
@@ -2370,6 +2490,21 @@
     "seed": false
   },
   {
+    "text": "Yes, they are. Are these your jeans",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "No, they aren't. Are these your skirts",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, they are. Are these your caps",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Yes, I do. Do you like apples",
     "kind": "sentence",
     "seed": false
@@ -2396,6 +2531,21 @@
   },
   {
     "text": "Yes, I do. Do you like juice",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, I do. Do you like cake",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, I do. Do you like cheese",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "No, I don't. Do you like soup",
     "kind": "sentence",
     "seed": false
   },
@@ -2430,6 +2580,21 @@
     "seed": false
   },
   {
+    "text": "No, there aren't. Are there any masks",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, there are. Are there any islands",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "No, there aren't. Are there any flippers",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Yes, I can. Can you swim",
     "kind": "sentence",
     "seed": false
@@ -2456,6 +2621,21 @@
   },
   {
     "text": "No, I can't. Can you fly",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, I can. Can you climb",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, I can. Can you fish",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Yes, I can. Can you cook",
     "kind": "sentence",
     "seed": false
   },
@@ -3605,6 +3785,21 @@
     "seed": false
   },
   {
+    "text": "There's a library.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There are museums.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There's a zoo.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Is there a school?",
     "kind": "sentence",
     "seed": false
@@ -3631,6 +3826,21 @@
   },
   {
     "text": "Is there a library?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is there a cinema?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is there a zoo?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Is there a museum?",
     "kind": "sentence",
     "seed": false
   },
@@ -3665,6 +3875,21 @@
     "seed": false
   },
   {
+    "text": "A bird can sing.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "A chicken can't fly.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "A rabbit can jump.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Can a duck swim?",
     "kind": "sentence",
     "seed": false
@@ -3691,6 +3916,21 @@
   },
   {
     "text": "Can a goat climb?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Can a bird sing?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Can a chicken fly?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Can a rabbit jump?",
     "kind": "sentence",
     "seed": false
   },
@@ -3725,6 +3965,21 @@
     "seed": false
   },
   {
+    "text": "My socks are white.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My cap is purple.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My scarf is orange.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Are these your shoes?",
     "kind": "sentence",
     "seed": false
@@ -3751,6 +4006,21 @@
   },
   {
     "text": "Are these your sunglasses?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Are these your jeans?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Are these your skirts?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Are these your caps?",
     "kind": "sentence",
     "seed": false
   },
@@ -3785,6 +4055,21 @@
     "seed": false
   },
   {
+    "text": "I like grapes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like pizza.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I don't like soup.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Do you like apples?",
     "kind": "sentence",
     "seed": false
@@ -3811,6 +4096,21 @@
   },
   {
     "text": "Do you like juice?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Do you like cake?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Do you like cheese?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Do you like soup?",
     "kind": "sentence",
     "seed": false
   },
@@ -3845,6 +4145,21 @@
     "seed": false
   },
   {
+    "text": "There isn't an octopus.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There aren't any flippers.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "There isn't a mask.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Are there any turtles?",
     "kind": "sentence",
     "seed": false
@@ -3871,6 +4186,21 @@
   },
   {
     "text": "Are there any sharks?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Are there any masks?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Are there any islands?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Are there any flippers?",
     "kind": "sentence",
     "seed": false
   },
@@ -3905,6 +4235,21 @@
     "seed": false
   },
   {
+    "text": "Let's go fishing.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Let's play basketball.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Let's sing a song.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "Can you swim?",
     "kind": "sentence",
     "seed": false
@@ -3931,6 +4276,21 @@
   },
   {
     "text": "Can you fly?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Can you climb?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Can you fish?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Can you cook?",
     "kind": "sentence",
     "seed": false
   },
