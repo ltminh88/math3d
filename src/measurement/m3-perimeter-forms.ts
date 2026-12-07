@@ -23,15 +23,15 @@ const HALF: readonly FormOption<StoryForm>[] = [
 
 const sum = (ns: readonly number[]) => ns.reduce((a, b) => a + b, 0);
 
-/** A card's sides: 5–20 cm (a greeting card is ~10–15 cm), 3 or 4 sides where
- * each side is shorter than the others together (a real polygon). */
+/** A card's sides: 5–20 cm (a greeting card is ~10–15 cm), 4 sides where
+ * each side is shorter than the others together (a real polygon — a greeting
+ * card is a rectangle, not a triangle). */
 const CARD_MIN = 5;
 const CARD_MAX = 20;
 
 function cardSides(rng: Rng): number[] {
-  const n = rng() < 0.5 ? 3 : 4;
   for (;;) {
-    const sides = Array.from({ length: n }, () => randInt(rng, CARD_MIN, CARD_MAX));
+    const sides = Array.from({ length: 4 }, () => randInt(rng, CARD_MIN, CARD_MAX));
     if (sides.every((s) => s < sum(sides) - s)) return sides;
   }
 }
