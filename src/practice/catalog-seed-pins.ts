@@ -11,6 +11,8 @@
 // Re-pinned in M4 (question-variety plan): the meas-len-* forms except
 // meas-len-add-sub gained a measured-object situation (one pickForm draw).
 // M4b: meas-ruler-read and meas-mm-convert gained a dialog-only measuring-child situation.
+// Re-pinned in M3 (question-variety plan): the 11 geometry + measurement skills
+// below gained a second situation (one pickForm draw, dialog only).
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-times-then-add': '72021f12',
   'wp-divide-then-add': '2696f460',
@@ -31,12 +33,12 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'tf-explain': 'aedc1089',
   'wp-difference-compare': 'cc822f73',
   'geo-midpoint': '1bfa994b',
-  'geo-circle-parts': '574b6cad',
+  'geo-circle-parts': 'dc5be7b8',
   'geo-radius-diameter': 'a1a7ebf2',
-  'geo-right-angle': 'c38b7a35',
-  'geo-count-right-angles': '97524975',
+  'geo-right-angle': '65126274',
+  'geo-count-right-angles': '310f4007',
   'geo-shape-classify': '1483091c',
-  'geo-shape-count': '7ee6ce83',
+  'geo-shape-count': 'e0ec6bf2',
   'geo-solid-identify': 'abbeb56f',
   'geo-solid-parts': '54cf96fc',
   'meas-ruler-read': '862f1c8e',
@@ -44,13 +46,13 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'meas-gram': '37e2008b',
   'meas-ml': 'ac2e1f61',
   'meas-temperature': 'c16f4de2',
-  'meas-perimeter-polygon': 'fdea8c11',
-  'meas-perimeter-rect': '566dc0c4',
+  'meas-perimeter-polygon': 'ed3c1269',
+  'meas-perimeter-rect': '82a9528a',
   'meas-perimeter-square': '990f4673',
   'meas-area-count': 'af37b0d8',
-  'meas-area-rect': '6511db39',
+  'meas-area-rect': '0e066df1',
   'meas-area-square': '9c031cad',
-  'meas-wp-fence': '74445072',
+  'meas-wp-fence': 'bc32903a',
   'unknown-add-sub-wp': '0776e8f2',
   'unknown-mul-div-wp': 'd66312ef',
   'geo-midpoint-length': '5cfe02cf',
@@ -58,8 +60,8 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-divide-then-sub': '4299e974',
   'meas-gram-calc': 'dd39febf',
   'meas-ml-calc': '881a1499',
-  'meas-temperature-compare': '6d1cd862',
-  'meas-area-equal': 'c3e30316',
+  'meas-temperature-compare': '0d566db5',
+  'meas-area-equal': 'ebd7fb08',
   'num-read-write-1000': 'f319fda4',
   'num-place-value-1000': '75a36604',
   'num-neighbors-1000': '022081a2',
@@ -122,5 +124,5 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'meas-len-mixed': '64e2e2d9',
   'meas-len-add-sub': '6df03b12',
   'geo-polyline-length': '57d11491',
-  'geo-collinear': 'b4d8f45f',
+  'geo-collinear': '20c45f17',
 };
