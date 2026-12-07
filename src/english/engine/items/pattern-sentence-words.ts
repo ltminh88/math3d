@@ -7,6 +7,7 @@ import {
   LOOK_PATTERN_QUESTION_SENTENCES,
   LOOK_STARTER_PATTERN_SENTENCES,
 } from '../../content/look/look-patterns-questions';
+import { lookU8Claim, lookU8WrongOption } from '../../content/look/look-u8-animal-abilities';
 import { ENGLISH_PATTERN_SENTENCES } from '../../content/patterns';
 import type { EnglishSkillId, EnglishUnit } from '../../english-types';
 
@@ -49,7 +50,7 @@ export function patternWords(
           .map((s) => s.words[s.words.length - 1] as string)
           .filter((w) => w !== keyWord),
       ),
-    ];
+    ].filter((w) => !lookU8Claim(picked) || lookU8WrongOption(picked, w));
     return { words, keyWord, siblings, question: picked.question };
   }
   // R277: at a CEC review stage the pattern skills drill the review bank,
