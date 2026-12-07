@@ -27,7 +27,7 @@ export function fillPatternItem(
         : 3;
   // A Look U8 can/can't sentence keeps only the verbs that are false for its
   // animal, so it may offer fewer options than its tier, never fewer than 2.
-  const minimum = skillId.startsWith('en-look-') ? 1 : count;
+  const minimum = skillId.startsWith('en-look-u8-') ? 1 : count;
   if (siblings.length < minimum) {
     throw new Error(
       `generateItem: need ${minimum + 1} sibling words for ${skillId}, bank has ${siblings.length + 1}`,

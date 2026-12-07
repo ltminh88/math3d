@@ -9,7 +9,7 @@ interface AnimalAbilities {
 }
 
 export const LOOK_U8_ANIMAL_ABILITIES: Readonly<Record<string, AnimalAbilities>> = {
-  duck: { can: ['swim', 'fly', 'walk'], cannot: ['climb', 'sing', 'talk'] },
+  duck: { can: ['swim', 'walk'], cannot: ['climb', 'sing', 'talk'] },
   horse: { can: ['run', 'jump', 'walk'], cannot: ['fly', 'climb', 'sing', 'talk'] },
   pig: { can: ['run', 'walk'], cannot: ['fly', 'climb', 'sing', 'talk'] },
   sheep: { can: ['run', 'jump', 'walk'], cannot: ['fly', 'sing', 'talk'] },
