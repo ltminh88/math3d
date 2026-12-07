@@ -55,6 +55,20 @@ describe('fetchAllPackImages', () => {
     expect(result.badPassphrase).toBe(false);
   });
 
+  it('gives up after 3 failed stages in a row (offline, rate limit): the rest is missing', async () => {
+    const { calls, fetchPart } = fakeFetch({
+      1: imagesPack({ 'look-1-zib': DATA(1) }),
+      5: imagesPack({ 'look-5-wug': DATA(5) }),
+    });
+    const result = await fetchAllPackImages('pw', 'look', [1, 2, 3, 4, 5, 6], fetchPart);
+    expect(calls.map((c) => c.stage)).toEqual([1, 2, 3, 4]);
+    expect(result).toEqual({
+      images: { 'look-1-zib': DATA(1) },
+      missingStages: [2, 3, 4, 5, 6],
+      badPassphrase: false,
+    });
+  });
+
   it('a thrown fetch counts as a missing stage', async () => {
     const fetchPart: PackPartFetch = async (_p, { stage }) => {
       if (stage === 1) throw new Error('boom');

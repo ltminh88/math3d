@@ -142,9 +142,11 @@ clears the stored passphrase, the stored pack stays).
 
 Optional rate limit: in the Vercel dashboard (project `mathgame` → Firewall →
 Rules) add a custom rule — "Request path equals `/api/english-pack`" → Rate
-limit, e.g. 10 requests per 60 s per IP, action deny (429). The client treats
-any non-200 other than 401 as "pack unavailable", so a limited family device
-just retries later. Check the plan's current firewall limits before relying on it.
+limit, action deny (429). One unlock sends 1 `items` request plus one `images`
+request per stage of the book (CEC: 50 in all), so the limit must allow that
+burst — e.g. 120 requests per 60 s per IP. The client treats any non-200 other
+than 401 as "pack unavailable": after 3 failed stages in a row it stops and asks
+the missing stages again on the next run. Check the plan's current firewall limits before relying on it.
 
 The function is never committed. `tools/english-pack/emit-pack-function.mjs`
 writes it into the built deploy folder as `api/english-pack.mjs` (a zero-config
@@ -202,7 +204,8 @@ whole book); the stage's `images` part holds it as a `data:image/` URI. After an
 unlock — and when a stored pack with its passphrase loads without them — the game
 asks the `images` part of every stage of the book one after another, merges the
 maps, stores them with the pack and resolves the pictures. A stage that fails or
-times out is skipped and asked again on the next load; until a picture arrives
+times out is skipped (3 in a row stop the walk) and asked again on the next load;
+a new unlock keeps the stored pictures until its own walk replaces them; until a picture arrives
 the item shows the word bank's picture (or 🖼️).
 
 ## Save codes and origins

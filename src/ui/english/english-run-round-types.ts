@@ -28,6 +28,8 @@ export interface EnglishRoundContext {
   readonly reviewUnitFor?: (skillId: EnglishSkillId) => EnglishUnit;
   readonly learning: LevelLearning;
   readonly packItems: EnglishItem[];
+  /** `packItems` with their `img:` refs, index for index: what pick and fingerprints read. */
+  readonly packRefItems: EnglishItem[];
   readonly usedPack: Set<number>;
   /** Fingerprints of the items this run showed so far, in order (E2 anti-repeat). */
   readonly shown: number[];

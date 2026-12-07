@@ -1,13 +1,15 @@
 // The run's book pack: the stored pack joins in the background, "Phụ huynh" unlocks it with the
-// passphrase, and the book's pictures (the `images` part, one stage at a time) load after both,
-// are stored with the pack and swap the `img:` references of the items already joined. The
-// device store is written in the background, one write after another: on iPad WebKit an
-// IndexedDB open can stall forever, and the run and the dialog must still answer.
+// passphrase, and the book's pictures (the `images` part, one stage at a time) load after both.
+// Every picture known in the run (stored or fetched) resolves every joined item, so indexes stay
+// stable and an earlier range never keeps a fallback. A newer unlock, or a wrong passphrase,
+// drops an older walk's result. The device store is written in the background, one write after
+// another: on iPad WebKit an IndexedDB open can stall forever, and the run and dialog must answer.
 import type { EnglishBook } from '../../english/english-books';
 import type { EnglishItem, EnglishPack } from '../../english/english-types';
 import {
   allStages,
   fetchAllPackImages,
+  type PackPartFetch,
   stagesNeedingImages,
   withPackImages,
 } from '../../english/pack/fetch-all-pack-images';
@@ -19,17 +21,29 @@ import type { PackUnlockDialogOptions } from './pack-unlock-dialog';
 export interface EnglishRunPack {
   /** Resolved pack items; indexes stay stable as pictures arrive. */
   items(): EnglishItem[];
+  /** The same items with their `img:` refs (stable identity for fingerprints). */
+  refItems(): EnglishItem[];
   readonly unlock: PackUnlockDialogOptions['unlock'];
   readonly onUnlocked: PackUnlockDialogOptions['onUnlocked'];
+}
+
+export interface EnglishRunPackDeps {
+  readonly fetchPart?: PackPartFetch;
+  readonly openStore?: (packKey: string) => Promise<PackStore>;
 }
 
 export function createEnglishRunPack(
   book: EnglishBook,
   stage: number,
   root: HTMLElement,
+  deps: EnglishRunPackDeps = {},
 ): EnglishRunPack {
-  const storePromise = openPackStore(book.packKey);
+  const fetchPart = deps.fetchPart ?? fetchEnglishPack;
+  const storePromise = (deps.openStore ?? openPackStore)(book.packKey);
+  const joined: EnglishPack[] = [];
+  let images: Readonly<Record<string, string>> = {};
   let items: EnglishItem[] = [];
+  let refItems: EnglishItem[] = [];
   let unlocked: { passphrase: string; pack: EnglishPack } | null = null;
   let generation = 0;
   let storeWrites: Promise<void> = Promise.resolve();
@@ -40,51 +54,71 @@ export function createEnglishRunPack(
       .catch(() => {});
   };
 
-  const join = (pack: EnglishPack, start: number, count: number): void => {
-    items = [...items.slice(0, start), ...resolvePackImages(pack), ...items.slice(start + count)];
+  const refresh = (): void => {
+    refItems = joined.flatMap((p) => p.items);
+    items = joined.flatMap((p) => resolvePackImages(withPackImages(p, images)));
     root.dataset.packLoaded = 'true';
   };
+  const addImages = (more: Readonly<Record<string, string>> | undefined): void => {
+    images = withPackImages({ version: 1, items: [], images }, more ?? {}).images ?? {};
+  };
 
-  const loadImages = (passphrase: string, pack: EnglishPack, stages: number[], start: number) => {
+  const loadImages = (passphrase: string, pack: EnglishPack, stages: number[]): void => {
     if (stages.length === 0) return;
     const mine = ++generation;
-    void fetchAllPackImages(passphrase, book.id, stages).then((result) => {
+    void fetchAllPackImages(passphrase, book.id, stages, fetchPart).then((result) => {
       if (mine !== generation) return;
       if (result.badPassphrase) {
         queueStoreWrite((store) => store.clearPassphrase());
         return;
       }
-      const withImages = withPackImages(pack, result.images);
-      queueStoreWrite((store) => store.save(passphrase, withImages, result.missingStages));
-      join(withImages, start, pack.items.length);
-      root.dataset.packImages = result.missingStages.length === 0 ? 'loaded' : 'partial';
+      addImages(result.images);
+      const missing = result.missingStages;
+      queueStoreWrite((store) => store.save(passphrase, withPackImages(pack, images), missing));
+      refresh();
+      root.dataset.packImages = missing.length === 0 ? 'loaded' : 'partial';
     });
   };
 
   void storePromise.then(async (store) => {
     const stored = await store.load().catch(() => null);
     if (!stored || root.dataset.packLoaded === 'true') return;
-    join(stored.pack, 0, items.length);
-    loadImages(stored.passphrase, stored.pack, stagesNeedingImages(stored, book.stages), 0);
+    const { images: storedImages, ...pack } = stored.pack;
+    addImages(storedImages);
+    joined.splice(0, joined.length, pack);
+    refresh();
+    loadImages(stored.passphrase, pack, stagesNeedingImages(stored, book.stages));
   });
 
   return {
     items: () => items,
+    refItems: () => refItems,
     async unlock(passphrase) {
-      const result = await fetchEnglishPack(passphrase, { stage, book: book.id });
+      const result = await fetchPart(passphrase, { stage, book: book.id });
       if (!result.ok) {
-        if (result.error === 'bad-passphrase') queueStoreWrite((store) => store.clearPassphrase());
+        if (result.error === 'bad-passphrase') {
+          generation += 1;
+          queueStoreWrite((store) => store.clearPassphrase());
+        }
         return { ok: false, error: result.error };
       }
       unlocked = { passphrase, pack: result.pack };
-      queueStoreWrite((store) => store.save(passphrase, result.pack));
+      queueStoreWrite(async (store) => {
+        const kept = (await store.load().catch(() => null))?.pack.images;
+        await store.save(
+          passphrase,
+          withPackImages(result.pack, kept ?? {}),
+          allStages(book.stages),
+        );
+      });
       return { ok: true, pack: result.pack };
     },
     onUnlocked(pack) {
-      const start = items.length;
-      join(pack, start, 0);
-      if (unlocked?.pack === pack)
-        loadImages(unlocked.passphrase, pack, allStages(book.stages), start);
+      const { images: packImages, ...withoutImages } = pack;
+      addImages(packImages);
+      joined.push(withoutImages);
+      refresh();
+      if (unlocked?.pack === pack) loadImages(unlocked.passphrase, pack, allStages(book.stages));
     },
   };
 }

@@ -2,7 +2,8 @@
 // time, while its `items` part holds every stage's items. The client asks each stage in turn
 // and merges the maps, so an item resolves its `img:<book>-<stage>-<slug>` whatever stage it
 // came from. A stage that fails or times out is skipped (listed in `missingStages` for a later
-// retry); a wrong passphrase stops the walk. Only `data:image/` values are kept.
+// retry); 3 failed stages in a row (offline, a rate limit) or a wrong passphrase stop the walk,
+// the rest counted missing. Only `data:image/` values are kept.
 import type { EnglishBookId, EnglishPack } from '../english-types';
 import {
   type EnglishPackFetchResult,
@@ -22,6 +23,8 @@ export interface AllPackImages {
   readonly badPassphrase: boolean;
 }
 
+const MAX_FAILURES_IN_A_ROW = 3;
+
 export const allStages = (count: number): number[] =>
   Array.from({ length: count }, (_, i) => i + 1);
 
@@ -33,6 +36,7 @@ export async function fetchAllPackImages(
 ): Promise<AllPackImages> {
   const images = new Map<string, string>();
   const missingStages: number[] = [];
+  let failuresInARow = 0;
   for (const [index, stage] of stages.entries()) {
     let result: EnglishPackFetchResult;
     try {
@@ -41,13 +45,16 @@ export async function fetchAllPackImages(
       result = { ok: false, error: 'offline' };
     }
     if (!result.ok) {
-      if (result.error === 'bad-passphrase') {
+      failuresInARow += 1;
+      const badPassphrase = result.error === 'bad-passphrase';
+      if (badPassphrase || failuresInARow >= MAX_FAILURES_IN_A_ROW) {
         missingStages.push(...stages.slice(index));
-        return { images: Object.fromEntries(images), missingStages, badPassphrase: true };
+        return { images: Object.fromEntries(images), missingStages, badPassphrase };
       }
       missingStages.push(stage);
       continue;
     }
+    failuresInARow = 0;
     for (const [key, data] of Object.entries(result.pack.images ?? {})) {
       if (data.startsWith('data:image/') && !images.has(key)) images.set(key, data);
     }

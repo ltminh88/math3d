@@ -235,6 +235,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
         reviewUnitFor: (skillId) => unitForSkill(port.book, port.stage, skillId),
         learning,
         packItems: pack.items(),
+        packRefItems: pack.refItems(),
         usedPack,
         shown,
         shell,
