@@ -20,8 +20,8 @@ export const NUMBER_CONTEXTS: Readonly<
   bookPages: { 1000: [2, 1000] },
   // A commune (xã) has a few thousand people.
   communePeople: { 10000: [1000, 9999] },
-  // A stadium has at most about 50 000 seats (R358); a commune's population is
-  // counted in tens of thousands when ordering the biggest ones.
+  // A stadium has at most about 50 000 seats (R358).
   stadiumSeats: { 100000: [10000, 50000] },
-  communePopulation: { 100000: [10000, 99999] },
+  // A district (huyện) has tens of thousands of people.
+  districtPopulation: { 100000: [10000, 99999] },
 } as const;

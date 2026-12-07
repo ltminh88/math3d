@@ -35,10 +35,10 @@ const CONTEXT: Readonly<Record<string, { object: string; tier: NumberTier }>> = 
   sequenceHousesTwoGaps: { object: 'houseNumbers', tier: 1000 },
   neighborsPage: { object: 'bookPages', tier: 1000 },
   neighborsPageTrio: { object: 'bookPages', tier: 1000 },
-  orderPopAsc: { object: 'communePopulation', tier: 100000 },
-  orderPopDesc: { object: 'communePopulation', tier: 100000 },
-  orderPopMaxMin: { object: 'communePopulation', tier: 100000 },
-  orderPopDigits: { object: 'communePopulation', tier: 100000 },
+  orderPopAsc: { object: 'districtPopulation', tier: 100000 },
+  orderPopDesc: { object: 'districtPopulation', tier: 100000 },
+  orderPopMaxMin: { object: 'districtPopulation', tier: 100000 },
+  orderPopDigits: { object: 'districtPopulation', tier: 100000 },
 };
 
 const p = (i: { story: { params?: Record<string, unknown> } }, k: string) =>

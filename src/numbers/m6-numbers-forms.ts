@@ -86,7 +86,7 @@ export const roundWhichPlaceForms: NumberGenerator = (rng, tier) => {
   };
 };
 
-/** Village populations, ordered: the list is the communes' populations. */
+/** District populations, ordered: the list is the districts' populations. */
 const ORDER_KEYS: Readonly<Record<string, string>> = {
   orderAsc: 'orderPopAsc',
   orderDesc: 'orderPopDesc',

@@ -1,6 +1,6 @@
 // Second situations for the M6 numbers/rounding skills: the same numbers, steps
 // and answers as the legacy item, only the story changes — two school libraries,
-// two communes, two stadiums, house numbers on a street, book pages, village
+// two communes, two stadiums, house numbers on a street, book pages, district
 // populations, and a named child rounding a number. Plain records merged into the
 // numbers strings table; own wording, numbers grouped at render time.
 export const numbersStringsExtra = {
@@ -17,10 +17,11 @@ export const numbersStringsExtra = {
     sequenceHousesTwoGaps: 'Số nhà trên dãy phố: {a}, ? (ô A), {c}, ? (ô B).',
     neighborsPage: 'Quyển sách đang mở ở trang {n}.',
     neighborsPageTrio: 'Ba trang liên tiếp của quyển sách: {a}, {b}, ?',
-    orderPopAsc: 'Số dân của các xã là: {list} người. Sắp xếp theo thứ tự tăng dần.',
-    orderPopDesc: 'Số dân của các xã là: {list} người. Sắp xếp theo thứ tự giảm dần.',
-    orderPopMaxMin: 'Số dân của các xã là: {list} người.',
-    orderPopDigits: 'Dùng các chữ số {digits} để lập số dân của một xã.',
+    orderPopAsc: 'Số dân của các huyện là: {list} người. Sắp xếp theo thứ tự tăng dần.',
+    orderPopDesc: 'Số dân của các huyện là: {list} người. Sắp xếp theo thứ tự giảm dần.',
+    orderPopMaxMin: 'Số dân của các huyện là: {list} người.',
+    orderPopDigits:
+      'Số dân của một huyện là số có năm chữ số gồm các chữ số {digits}. Huyện đó có nhiều nhất bao nhiêu người? Ít nhất bao nhiêu người?',
     roundWhichPlaceName: 'Bạn {name} làm tròn số {n} thành {r}.',
     expandReverse: 'Tổng {sum} là số nào?',
   },
@@ -36,11 +37,12 @@ export const numbersStringsExtra = {
     neighborsPage: 'The book is open at page {n}.',
     neighborsPageTrio: 'Three pages in a row in the book: {a}, {b}, ?',
     orderPopAsc:
-      'The populations of the communes are: {list} people. Order them from smallest to largest.',
+      'The populations of the districts are: {list} people. Order them from smallest to largest.',
     orderPopDesc:
-      'The populations of the communes are: {list} people. Order them from largest to smallest.',
-    orderPopMaxMin: 'The populations of the communes are: {list} people.',
-    orderPopDigits: 'Use the digits {digits} to make the population of a commune.',
+      'The populations of the districts are: {list} people. Order them from largest to smallest.',
+    orderPopMaxMin: 'The populations of the districts are: {list} people.',
+    orderPopDigits:
+      'The population of a district is a five-digit number made of the digits {digits}. How many people can there be at most? At least?',
     roundWhichPlaceName: '{name} rounds {n} to {r}.',
     expandReverse: 'Which number is the sum {sum}?',
   },
