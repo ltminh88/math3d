@@ -9,6 +9,7 @@ import { defineStrings } from '../i18n/i18n';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { LENGTH_EN, LENGTH_VI } from './length-strings';
 import { massVolumeFormatStrings } from './mass-volume-format-strings';
+import { MEASUREMENT_EXTRA_EN, MEASUREMENT_EXTRA_VI } from './measurement-strings-extra';
 import { PERIMETER_AREA_EN, PERIMETER_AREA_VI } from './perimeter-area-strings';
 
 const vi = {
@@ -98,6 +99,7 @@ const vi = {
   ...LENGTH_VI,
   // Math plan Phase 4 mass/volume forms (mass-volume-format-strings.ts).
   ...massVolumeFormatStrings.vi,
+  ...MEASUREMENT_EXTRA_VI,
 };
 
 const en: Record<keyof typeof vi, string> = {
@@ -180,6 +182,7 @@ const en: Record<keyof typeof vi, string> = {
   ...LENGTH_EN,
   // Math plan Phase 4 mass/volume forms (mass-volume-format-strings.ts).
   ...massVolumeFormatStrings.en,
+  ...MEASUREMENT_EXTRA_EN,
 };
 
 const ms = defineStrings('measurement', { vi, en });
