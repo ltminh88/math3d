@@ -12,10 +12,8 @@ export const GEOMETRY_EXTRA_VI = {
   stmtRightCount: 'Bạn {name} nói hình này có {n} góc vuông.',
   countMoreRect: 'Bạn {name} muốn có tất cả {target} hình chữ nhật.',
   countMoreTri: 'Bạn {name} muốn có tất cả {target} hình tam giác.',
-  askMoreRect:
-    'Trong hình đã có một số hình chữ nhật. Muốn có tất cả {target} hình chữ nhật thì cần thêm mấy hình nữa?',
-  askMoreTri:
-    'Trong hình đã có một số hình tam giác. Muốn có tất cả {target} hình tam giác thì cần thêm mấy hình nữa?',
+  askMoreRect: 'Trong hình đã có một số hình chữ nhật. Cần thêm mấy hình nữa?',
+  askMoreTri: 'Trong hình đã có một số hình tam giác. Cần thêm mấy hình nữa?',
   colGrassPick: 'Quan sát các cọc cắm trên bãi cỏ. Em có thể đặt thước thẳng lên hình để kiểm tra.',
   colGrassCheck: 'Quan sát các cọc cắm trên bãi cỏ.',
   colGrassCount: 'Quan sát các cọc cắm trên bãi cỏ. Dùng thước thẳng kiểm tra từng bộ ba cọc.',
@@ -33,10 +31,8 @@ export const GEOMETRY_EXTRA_EN: Record<keyof typeof GEOMETRY_EXTRA_VI, string> =
   stmtRightCount: '{name} says this shape has {n} right angles.',
   countMoreRect: '{name} wants {target} rectangles in all.',
   countMoreTri: '{name} wants {target} triangles in all.',
-  askMoreRect:
-    'The picture already has some rectangles. To have {target} rectangles in all, how many more are needed?',
-  askMoreTri:
-    'The picture already has some triangles. To have {target} triangles in all, how many more are needed?',
+  askMoreRect: 'The picture already has some rectangles. How many more are needed?',
+  askMoreTri: 'The picture already has some triangles. How many more are needed?',
   colGrassPick: 'Look at the posts stuck in the grass. You can lay a ruler on it to check.',
   colGrassCheck: 'Look at the posts stuck in the grass.',
   colGrassCount:

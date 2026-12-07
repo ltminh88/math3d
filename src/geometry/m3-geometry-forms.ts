@@ -118,7 +118,9 @@ const shapeCountMoreForm = (rng: Rng, tier: SkillTier): GeoItem => {
   const delta = randInt(rng, 2, 4);
   const target = count + delta;
   const name = pickName(rng);
-  const prompt = ref(ask === 'rectangle' ? 'askMoreRect' : 'askMoreTri', { target });
+  // The target lives in the story only (R351 nit 1): the question asks how
+  // many more shapes are needed, it does not repeat the target number.
+  const prompt = ref(ask === 'rectangle' ? 'askMoreRect' : 'askMoreTri');
   const step =
     tier === 1
       ? qtyChoiceStep(rng, prompt, delta, null, [{ value: 1, misconception: 'missed-count' }])
