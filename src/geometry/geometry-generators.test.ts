@@ -127,6 +127,35 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
       expect(lastValue(i)).toBe(rects);
     }
   },
+  // M3 (T28): the clock/wheel and object-corner stories keep the legacy scene
+  // and steps, so their keys reuse the legacy oracle.
+  circleClock: (i) => ORACLE.circleParts?.(i),
+  circleWheel: (i) => ORACLE.circleParts?.(i),
+  rightAngleObjects: (i) => ORACLE.rightAngle?.(i),
+  // M3 (T28): the verdict form claims the shape has N right angles; the
+  // answer is whether the claim matches the scene, the fix is the true count.
+  countRightClaim: (i) => {
+    const [shape] = scene(i, 'shapes').shapes;
+    const k = rightAngles(shape?.vertices ?? []);
+    expect(isConvex(shape?.vertices ?? [])).toBe(true);
+    const step = i.steps[0];
+    if (step?.kind !== 'verdict') throw new Error('countRightClaim needs a verdict');
+    const n = Number(step.statement.params?.n);
+    expect(step.answer).toBe(n === k);
+    expect(step.fix?.answer).toBe(step.answer ? undefined : k);
+  },
+  // M3 (T28): the reverse form asks how many more shapes to reach the target;
+  // the answer is target minus the count in the figure.
+  countMoreRect: (i) => {
+    const s = scene(i, 'figure');
+    const { rects, squares } = countRectangles(s.segments);
+    expect(squares).toBe(0);
+    expect(lastValue(i)).toBe(p(i, 'target') - rects);
+  },
+  countMoreTri: (i) => {
+    const s = scene(i, 'figure');
+    expect(lastValue(i)).toBe(p(i, 'target') - countTriangles(s.segments));
+  },
   solidName: (i) => {
     const [solid] = scene(i, 'solids').solids;
     const cube = new Set(solid?.dims).size === 1;

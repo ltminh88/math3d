@@ -161,6 +161,68 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
   rulerOwnChoose: (i) => ORACLE.rulerChooseDrawing?.(i),
   compareCmMmKids: (i) => ORACLE.compareCmMm?.(i),
   diffCmMmKids: (i) => ORACLE.diffCmMm?.(i),
+  // M3 (T28): the card, frame, flower-bed, paper and tile stories keep the
+  // legacy params and answers, so their keys reuse the legacy oracle.
+  perimCard: (i) => ORACLE.perimSum?.(i),
+  perimCardMissing: (i) => ORACLE.perimMissing?.(i),
+  rectFrame: (i) => ORACLE.rectPerim?.(i),
+  rectFrameBack: (i) => ORACLE.rectPerimBack?.(i),
+  rectFrameMixed: (i) => ORACLE.rectPerimMixed?.(i),
+  fenceBed: (i) => ORACLE.fence?.(i),
+  fenceBedGate: (i) => ORACLE.fenceGate?.(i),
+  fenceBedWall: (i) => ORACLE.fenceWall?.(i),
+  areaPaperBigger: (i) => ORACLE.areaBigger?.(i),
+  areaPaperBiggerDiff: (i) => ORACLE.areaBiggerDiff?.(i),
+  areaPaperEqual: (i) => ORACLE.areaEqual?.(i),
+  rectAreaTile: (i) => ORACLE.rectArea?.(i),
+  rectTileCut: (i) => ORACLE.rectCut?.(i),
+  // M3 (T28): the same-place readings are labelled by time/day, not by place,
+  // so the place's range comes from the story params, not the reading labels.
+  tempSameDay: (i) => {
+    const [a, b] = scene(i, 'thermometers').readings.map((r) => r.value) as [number, number];
+    expect(a).not.toBe(b);
+    expect(last(i)).toBe(Math.abs(a - b));
+    // R254: the evening is 3–12 °C warmer than the morning.
+    expect((b ?? 0) - (a ?? 0)).toBeGreaterThanOrEqual(3);
+    expect((b ?? 0) - (a ?? 0)).toBeLessThanOrEqual(12);
+    const [lo, hi] = PLACE_TEMP[i.story.params?.place as string] ?? [5, 40];
+    for (const v of [a, b]) {
+      expect(v).toBeGreaterThanOrEqual(lo);
+      expect(v).toBeLessThanOrEqual(hi);
+    }
+  },
+  tempSameDays: (i) => {
+    const readings = scene(i, 'thermometers').readings;
+    const temps = readings.map((r) => r.value);
+    const best = Math.max(...temps);
+    const winners = readings.filter((r) => r.value === best).map((r) => r.label);
+    expect(winners).toHaveLength(1);
+    expect(correctLabels(i)).toEqual(winners);
+    expect(last(i)).toBe(Math.max(...temps) - Math.min(...temps));
+    const [lo, hi] = PLACE_TEMP[i.story.params?.place as string] ?? [5, 40];
+    for (const v of temps) {
+      expect(v).toBeGreaterThanOrEqual(lo);
+      expect(v).toBeLessThanOrEqual(hi);
+    }
+  },
+  tempDropSamePlace: (i) => {
+    const [a, b, c, d] = [p(i, 'a'), p(i, 'b'), p(i, 'c'), p(i, 'd')];
+    const [dx, dy] = [a - b, c - d];
+    expect(dx).not.toBe(dy);
+    const want = dx > dy ? 'Thứ hai' : 'Thứ ba';
+    expect(correctLabels(i)).toEqual([want]);
+    expect(last(i)).toBe(Math.abs(dx - dy));
+    // R254: each drop is 3–12 °C and every reading sits inside the place's range.
+    for (const drop of [dx, dy]) {
+      expect(drop).toBeGreaterThanOrEqual(3);
+      expect(drop).toBeLessThanOrEqual(12);
+    }
+    const [lo, hi] = PLACE_TEMP[i.story.params?.place as string] ?? [5, 40];
+    for (const v of [a, b, c, d]) {
+      expect(v).toBeGreaterThanOrEqual(lo);
+      expect(v).toBeLessThanOrEqual(hi);
+    }
+  },
   balanceRead: (i) => {
     expect(scene(i, 'balance').count).toBe(1);
     expect(last(i)).toBe(sum(scene(i, 'balance').weights));

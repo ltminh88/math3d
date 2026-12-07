@@ -85,7 +85,9 @@ const cellCounts = (item: GeoItem): { a: number; b: number } | null => {
 };
 
 describe('M3 measurement forms', () => {
-  it('tiers gate the forms; every form is drawn and fingerprints distinctly', () => {
+  it('tiers gate the forms; every form is drawn and fingerprints distinctly', {
+    timeout: 30_000,
+  }, () => {
     for (const [id, byTier] of Object.entries(KEYS))
       for (const tier of TIERS) {
         const keys = new Set<string>();

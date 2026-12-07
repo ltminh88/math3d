@@ -56,12 +56,22 @@ export const UNIT: Record<string, Unit | null> = {
   tempCompare: 'degC',
   tempHotDiff: 'degC',
   tempDropCompare: 'degC',
+  // Question-variety M3 (T28): the same-place keys keep the legacy unit.
+  tempSameDay: 'degC',
+  tempSameDays: 'degC',
+  tempDropSamePlace: 'degC',
   perimSum: 'cm',
   perimMissing: 'cm',
   rectPerim: 'cm',
   rectPerimBack: 'cm',
   // Math plan Phase 5: sides in dm + cm, perimeter in cm.
   rectPerimMixed: 'cm',
+  // Question-variety M3 (T28): the card and frame keys keep the legacy unit.
+  perimCard: 'cm',
+  perimCardMissing: 'cm',
+  rectFrame: 'cm',
+  rectFrameBack: 'cm',
+  rectFrameMixed: 'cm',
   squarePerim: 'cm',
   wireSquare: 'cm',
   areaCount: 'cm2',
@@ -77,6 +87,12 @@ export const UNIT: Record<string, Unit | null> = {
   areaEqual: 'cm2',
   rectArea: 'cm2',
   rectCut: 'cm2',
+  // Question-variety M3 (T28): the paper and tile keys keep the legacy unit.
+  areaPaperBigger: 'cm2',
+  areaPaperBiggerDiff: 'cm2',
+  areaPaperEqual: 'cm2',
+  rectAreaTile: 'cm2',
+  rectTileCut: 'cm2',
   squareArea: 'cm2',
   squareAreaTile: 'cm2',
   squareAreaCard: 'cm2',
@@ -87,6 +103,10 @@ export const UNIT: Record<string, Unit | null> = {
   fence: 'm',
   fenceGate: 'm',
   fenceWall: 'm',
+  // Question-variety M3 (T28): the flower-bed keys keep the legacy unit.
+  fenceBed: 'm',
+  fenceBedGate: 'm',
+  fenceBedWall: 'm',
 };
 
 /** Unique, edge-connected cells; returns the area in cm². */

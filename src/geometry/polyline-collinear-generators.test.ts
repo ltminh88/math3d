@@ -125,6 +125,11 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
     expect(n >= 1 && n <= 3).toBe(true);
     expect(lastValue(i)).toBe(n);
   },
+  // M3 (T28): the fence-post stories keep the legacy points and steps, so
+  // their keys reuse the legacy oracle.
+  colFencePick: (i) => ORACLE.colPickLook?.(i),
+  colFenceCheck: (i) => ORACLE.colCheckLook?.(i),
+  colFenceCount: (i) => ORACLE.colCountLook?.(i),
 };
 
 describe('polyline + collinear generators (Math Phase 10)', () => {
