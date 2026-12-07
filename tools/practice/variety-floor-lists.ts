@@ -57,18 +57,11 @@ export const VARIETY_TODO: Readonly<Record<VarietyPhase, readonly string[]>> = {
   // M2 done (PR #184, rebase R327): all 11 forms meet the floor (≥ 2 shapes,
   // ≥ 60 distinct per tier) — removed from the list, TODO_CEILING 62 → 51.
   M2: [],
-  M3: [
-    'geo-circle-parts',
-    'geo-right-angle',
-    'geo-count-right-angles',
-    'geo-collinear',
-    'meas-perimeter-polygon',
-    'meas-perimeter-rect',
-    'meas-wp-fence',
-    'meas-temperature-compare',
-    'meas-area-equal',
-    'meas-area-rect',
-  ],
+  // M3 done (PR pending): all 10 forms meet the floor (≥ 2 shapes,
+  // ≥ 60 distinct per tier) — removed from the list, TODO_CEILING 37 → 27.
+  // geo-shape-count is not listed: it already meets the floor, but the phase
+  // adds a reverse form for it anyway (see m3-geometry-forms.ts).
+  M3: [],
   // M4 and M5 done: their forms meet the floor and left the list.
   M4: [],
   M5: [],
