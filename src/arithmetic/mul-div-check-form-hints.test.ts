@@ -52,3 +52,12 @@ describe('M8 hints: every new shape has its own rungs 2 and 3, never the answer'
         }
       });
 });
+
+describe('M8 remainder-pick rung 3', () => {
+  it('names both checks, so the remainder-too-big option fails it (q-1, r+b also gives a)', () => {
+    const item = firstOfShape('div-2d-1d-remainder', 1, 'divRemPick');
+    const three = reasoningHint(item, 3, 0);
+    expect(three).toContain('cộng số dư');
+    expect(three).toContain('bé hơn số chia');
+  });
+});
