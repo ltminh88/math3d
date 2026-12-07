@@ -148,7 +148,7 @@ const ORACLE: Record<string, (i: PracticeItem) => void> = {
       expect(step.fix.answer).toBe(evalExpr(String(step.statement.params?.text)));
   },
   makeMaxMin: (i) => {
-    const digits = String(i.story.params?.digits).split(' ').map(Number);
+    const digits = String(i.story.params?.digits).split(/[, ]+/).filter(Boolean).map(Number);
     const desc = [...digits].sort((x, y) => y - x);
     const asc = [...digits].sort((x, y) => x - y);
     expect(values(i)).toEqual([fromDigits(desc), fromDigits(asc)]);
@@ -224,7 +224,7 @@ const ORACLE: Record<string, (i: PracticeItem) => void> = {
     expect(stepNumber(stepAt(i, 0))).toBe(want);
   },
   orderPopDigits: (i) => {
-    const digits = String(i.story.params?.digits).split(' ').map(Number);
+    const digits = String(i.story.params?.digits).split(/[, ]+/).filter(Boolean).map(Number);
     const desc = [...digits].sort((x, y) => y - x);
     const asc = [...digits].sort((x, y) => x - y);
     expect(values(i)).toEqual([fromDigits(desc), fromDigits(asc)]);
