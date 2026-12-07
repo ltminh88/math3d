@@ -241,6 +241,28 @@ test('no request before a passphrase; unlock joins pack items from the next roun
   await expectPackWord(page);
 });
 
+test('a pack item of a later stage never fills a round of an earlier stage', async ({
+  page,
+}, testInfo) => {
+  const tap = !!testInfo.project.use.hasTouch;
+  const laterStage = { ...SYNTHETIC_PACK, itemStages: SYNTHETIC_PACK.items.map(() => 2) };
+  await page.route('**/api/english-pack', (route) =>
+    route.fulfill({ status: 200, json: { ok: true, pack: laterStage } }),
+  );
+  await boot(page);
+  await seedPackSkills(page);
+  await startIsland(page);
+  await tapOrClick(page.getByRole('button', { name: 'Phụ huynh' }), tap);
+  await page.locator('.english-unlock-dialog__input').fill('gia-dinh');
+  await tapOrClick(page.getByRole('button', { name: 'Mở khóa' }), tap);
+  await expect(page.locator('.english-feedback')).toContainText('Đã mở gói bài tập');
+  await answerRight(page, tap);
+  await nextRound(page, tap);
+  await expect(page.locator('.english-widget')).toBeVisible();
+  await expect(page.locator('.english-widget')).not.toContainText('zib');
+  await expect(page.locator('.english-run img[src*="f59e0b"]')).toHaveCount(0);
+});
+
 test('401 clears the stored passphrase but keeps the pack', async ({ page }, testInfo) => {
   const tap = !!testInfo.project.use.hasTouch;
   let mode: 'ok' | 'unauthorized' = 'ok';
@@ -345,7 +367,10 @@ test('unlock loads every stage image part, stores it and shows the pack picture'
     if (body.part !== 'images') {
       await route.fulfill({
         status: 200,
-        json: { ok: true, pack: { version: 1, items: REF_ITEMS } },
+        json: {
+          ok: true,
+          pack: { version: 1, items: REF_ITEMS, itemStages: SYNTHETIC_PACK.itemStages },
+        },
       });
       return;
     }

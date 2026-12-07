@@ -47,5 +47,7 @@ export const SYNTHETIC_PACK: EnglishPack = {
       ],
     },
   ],
+  // Every item belongs to stage 1, the stage the e2e island run plays.
+  itemStages: [1, 1, 1],
   images: SYNTHETIC_IMAGES,
 };

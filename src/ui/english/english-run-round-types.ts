@@ -1,5 +1,6 @@
 // What one English run round takes from the run, and what it hands back.
 import type { ItemPlanner, PlannedRound } from '../../english/engine/item-planner';
+import type { PackStageGate } from '../../english/engine/pack-item-pick';
 import type {
   EnglishBookId,
   EnglishItem,
@@ -30,6 +31,8 @@ export interface EnglishRoundContext {
   readonly packItems: EnglishItem[];
   /** `packItems` with their `img:` refs, index for index: what pick and fingerprints read. */
   readonly packRefItems: EnglishItem[];
+  /** The run's stage and each pack item's stage: a later stage's item never fills a round. */
+  readonly packGate: PackStageGate;
   readonly usedPack: Set<number>;
   /** Fingerprints of the items this run showed so far, in order (E2 anti-repeat). */
   readonly shown: number[];

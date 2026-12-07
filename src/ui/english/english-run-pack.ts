@@ -25,6 +25,8 @@ export interface EnglishRunPack {
   items(): EnglishItem[];
   /** The same items with their `img:` refs (stable identity for fingerprints). */
   refItems(): EnglishItem[];
+  /** Each item's book stage, index for index (none for a pack stored before stages were sent). */
+  itemStages(): (number | undefined)[];
   readonly unlock: PackUnlockDialogOptions['unlock'];
   readonly onUnlocked: PackUnlockDialogOptions['onUnlocked'];
   /** The run ended: its picture walk stops before the next stage. */
@@ -46,6 +48,7 @@ export function createEnglishRunPack(
   const storePromise = (deps.openStore ?? openPackStore)(book.packKey);
   let refItems: EnglishItem[] = [];
   let items: EnglishItem[] = [];
+  let itemStages: (number | undefined)[] = [];
   let images: Readonly<Record<string, string>> = {};
   let unlocked: { passphrase: string; pack: EnglishPack } | null = null;
   let storeWrites: Promise<void> = Promise.resolve();
@@ -61,9 +64,21 @@ export function createEnglishRunPack(
     items = resolvePackImages({ version: 1, items: refItems, images });
   };
   const join = (pack: EnglishPack): void => {
-    const earlier = new Set(refItems.map(englishItemFingerprint));
-    const fresh = pack.items.filter((item) => !earlier.has(englishItemFingerprint(item)));
+    const earlier = new Map(refItems.map((item, i) => [englishItemFingerprint(item), i]));
+    const fresh: EnglishItem[] = [];
+    const freshStages: (number | undefined)[] = [];
+    pack.items.forEach((item, k) => {
+      const stage = pack.itemStages?.[k];
+      const at = earlier.get(englishItemFingerprint(item));
+      if (at === undefined) {
+        fresh.push(item);
+        freshStages.push(stage);
+      } else if (itemStages[at] === undefined) {
+        itemStages[at] = stage;
+      }
+    });
     refItems = [...refItems, ...fresh];
+    itemStages = [...itemStages, ...freshStages];
     addImages(pack.images);
     root.dataset.packLoaded = 'true';
   };
@@ -90,6 +105,7 @@ export function createEnglishRunPack(
   return {
     items: () => items,
     refItems: () => refItems,
+    itemStages: () => itemStages,
     async unlock(passphrase) {
       const result = await fetchPart(passphrase, { stage, book: book.id });
       if (!result.ok) {

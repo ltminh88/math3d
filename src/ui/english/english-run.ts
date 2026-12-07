@@ -236,6 +236,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
         learning,
         packItems: pack.items(),
         packRefItems: pack.refItems(),
+        packGate: { stage: port.stage, itemStages: pack.itemStages() },
         usedPack,
         shown,
         shell,
