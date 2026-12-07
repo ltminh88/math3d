@@ -123,4 +123,30 @@ describe('scoring', () => {
     expect(starsFor(t(10, 0, false))).toBe(0);
     expect(starsFor({ total: 0, firstTryClean: 0, hintsUsed: 0, completed: true })).toBe(0);
   });
+
+  it('3 stars allow max(1, floor(total / 6)) hints (Q38)', () => {
+    const t = (total: number, firstTryClean: number, hintsUsed: number) => ({
+      total,
+      firstTryClean,
+      hintsUsed,
+      completed: true,
+    });
+    // 15-item daily: 2 hints allowed, a third drops to 2 stars.
+    expect(starsFor(t(15, 14, 2))).toBe(3);
+    expect(starsFor(t(15, 14, 3))).toBe(2);
+    // 12 items is the first total that allows 2 hints; 11 still allows 1.
+    expect(starsFor(t(12, 11, 2))).toBe(3);
+    expect(starsFor(t(11, 10, 2))).toBe(2);
+    expect(starsFor(t(11, 10, 1))).toBe(3);
+    // Short runs never go below 1 allowed hint.
+    expect(starsFor(t(5, 5, 1))).toBe(3);
+    expect(starsFor(t(5, 5, 2))).toBe(2);
+    expect(starsFor(t(1, 1, 1))).toBe(3);
+    // 18 items: 3 hints allowed, 4 are not.
+    expect(starsFor(t(18, 17, 3))).toBe(3);
+    expect(starsFor(t(18, 17, 4))).toBe(2);
+    // The 90% first-try bar still applies whatever the hint allowance.
+    expect(starsFor(t(15, 13, 0))).toBe(2);
+    expect(starsFor(t(15, 14, 0))).toBe(3);
+  });
 });

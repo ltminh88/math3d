@@ -1,5 +1,5 @@
-// Daily focus slots (boost, Phase 4A): 6 focus (weakest first, ≤ 2 per skill,
-// add/sub interleaved with length) + 3 due review + 1 mastered. The hand-traced
+// Daily focus slots (boost, Phase 4A; Q38 lengths): 9 focus (weakest first, ≤ 2 per
+// skill, add/sub interleaved with length) + 4 due review + 2 mastered. The hand-traced
 // cases below use accuracy without `recent` (seeded-stat fallback) so the
 // scores are plain correct/attempts.
 import { describe, expect, it } from 'vitest';
@@ -28,7 +28,7 @@ const weakAdd = (id: string, correct: number, box = 1): [FactKey, FactStat] => [
 ];
 
 describe('planFocusDay', () => {
-  it('6 focus weakest-first interleaved + 3 review + 1 mastered', () => {
+  it('4 focus skills fill 8 focus slots (≤ 2 each), then review + mastered', () => {
     const stats: Record<FactKey, FactStat> = {
       ...Object.fromEntries([
         weakAdd('add-sub-1000', 2), // score 0.8
@@ -59,12 +59,53 @@ describe('planFocusDay', () => {
       'sk:meas-ruler-read',
       'sk:add-sub-1000',
       'sk:meas-len-convert',
+      'sk:add-sub-column',
+      'sk:meas-ruler-read',
       'mul:3x4',
       'mul:3x5',
       'div:12/3',
       'mul:4x4',
     ]);
     expect(spill).toEqual([]);
+  });
+
+  it('5 focus skills: 9 focus + 4 review + 2 mastered (Q38)', () => {
+    const stats: Record<FactKey, FactStat> = Object.fromEntries([
+      weakAdd('add-sub-1000', 2), // score 0.8
+      weakAdd('meas-len-convert', 5, 2), // score 0.5
+      weakAdd('add-sub-column', 8), // score 0.2
+      weakAdd('meas-ruler-read', 9, 3), // score 0.1
+      weakAdd('add-sub-match', 9), // score 0.1
+    ]);
+    const { picked, spill } = planFocusDay({
+      pool: Object.keys(stats) as FactKey[],
+      due: ['mul:3x4', 'mul:3x5', 'mul:3x6'],
+      notDue: ['div:12/3', 'div:15/3'],
+      mastered: ['mul:4x4', 'mul:5x5', 'mul:6x6'],
+      stats,
+      rng: mulberry32(7),
+    });
+    // Focus alternates add/sub and length queues; a skill's second slot waits
+    // for the rest of its group. The length queue empties after 4 slots, so
+    // add/sub-column's second slot is the ninth.
+    expect(picked).toEqual([
+      'sk:add-sub-1000',
+      'sk:meas-len-convert',
+      'sk:add-sub-column',
+      'sk:meas-ruler-read',
+      'sk:add-sub-match',
+      'sk:meas-len-convert',
+      'sk:add-sub-1000',
+      'sk:meas-ruler-read',
+      'sk:add-sub-column',
+      'mul:3x4',
+      'mul:3x5',
+      'mul:3x6',
+      'div:12/3',
+      'mul:4x4',
+      'mul:5x5',
+    ]);
+    expect(spill).toEqual(['div:15/3', 'mul:6x6']);
   });
 
   it('review takes due items before weaker not-due ones', () => {

@@ -1,5 +1,18 @@
 # Project changelog
 
+## 2026-12-07 — Longer practice runs (owner decision Q38)
+
+- Daily practice: 15 questions instead of 10 — 9 due + 4 weakest + 2 mastered (focus days:
+  9 focus + 4 review + 2 mastered); at most 3 English items instead of 2. A child with fewer
+  learned facts still gets fewer questions (no top-up).
+- "Ôn theo bài": 10 questions instead of 6; a single-skill lesson fills 10 with re-rolls, and
+  a run still never shows the same item twice.
+- Coins and XP per correct answer and the fixed per-run bonuses are unchanged, so a longer run
+  pays more.
+- 3 stars now allow one hint per 6 questions (at least 1) instead of exactly 1 — shared by
+  practice and map levels; the ≥ 90 % first-try bar is unchanged. Map-level and English round
+  counts, the bridge quiz and the save code are unchanged.
+
 ## 2026-12-07 — Math: a second situation for 43 thin skills
 
 Plan: `plans/261206-1000-question-bank-plus-50-percent/` phases M0–M5 (M6–M8 wait for the owner);

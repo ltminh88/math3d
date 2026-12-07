@@ -1,6 +1,6 @@
 // Daily planner (phase 11): the day's set from what the child has learned so far.
 // Pool = attempted facts/skills only — never an untaught fact, and fewer items
-// when the pool is under 10 (no top-up). Below the focus threshold a skill key
+// when the pool is under 15 (no top-up). Below the focus threshold a skill key
 // never repeats within one day; on a focus day (Phase 4A) a focus skill may
 // appear twice (a re-rolled skill is a new question). Due uses calendar days
 // (daily-intervals.ts), not sessions: a box-1 fact seen yesterday is due today.
@@ -22,12 +22,12 @@ import { skillEntry } from './skill-catalog';
 import { isWorkbookOnlyKey } from './workbook-only-keys';
 
 export const DAILY_UNLOCK_LEVEL = 'field';
-export const DAILY_LENGTH = 10;
-export const DAILY_DUE_COUNT = 6;
-export const DAILY_WEAK_COUNT = 3;
-export const DAILY_MASTERED_COUNT = 1;
-/** English Island (Phase 6): at most 2 English items in one daily run. */
-export const DAILY_ENGLISH_MAX = 2;
+export const DAILY_LENGTH = 15;
+export const DAILY_DUE_COUNT = 9;
+export const DAILY_WEAK_COUNT = 4;
+export const DAILY_MASTERED_COUNT = 2;
+/** English Island (Phase 6): at most 3 English items in one daily run. */
+export const DAILY_ENGLISH_MAX = 3;
 /** Letter tracing (3A): at most 1 trace item in one daily run. */
 export const DAILY_TRACE_MAX = 1;
 
@@ -135,10 +135,10 @@ const oldestFirst = (a: FactStat, b: FactStat): number => a.lastSeenAt - b.lastS
 
 /**
  * The day's picks in priority order (before interleaving). With at least
- * FOCUS_MIN_POOL focus skills in the pool (boost, Phase 4A) the day is 6 focus
- * (weakest first, ≤ 2 per skill, add/sub interleaved with length) + 3 due review
- * + 1 mastered; below that the day is exactly today's set — 6 due/weak first
- * (lowest box, then oldest), 3 weakest not-due, 1 mastered check. Spill follows
+ * FOCUS_MIN_POOL focus skills in the pool (boost, Phase 4A) the day is 9 focus
+ * (weakest first, ≤ 2 per skill, add/sub interleaved with length) + 4 due review
+ * + 2 mastered; below that the day is exactly today's set — 9 due/weak first
+ * (lowest box, then oldest), 4 weakest not-due, 2 mastered checks. Spill follows
  * the same priority when a bucket is short, mirroring planSession; the pool is
  * never topped up with untaught facts. The focus branch takes no rng before the
  * decision, so a below-threshold pool plans byte-identically to before.
@@ -201,8 +201,8 @@ export function pickDailyItems({
     if (picked.length >= DAILY_LENGTH) break;
     if (!picked.includes(k)) picked.push(k);
   }
-  // English cap (Phase 6): at most 2 English items per day; a child without math plays an
-  // English-only day, which the cap would cut to 2 items. Trace cap (3A): at most 1 trace
+  // English cap (Phase 6): at most 3 English items per day; a child without math plays an
+  // English-only day, which the cap would cut to 3 items. Trace cap (3A): at most 1 trace
   // item — the pad is a slow, hands-on round. The excess give their slots to the next spill
   // items outside the capped group, in priority order; with no spill left the day is shorter.
   capPicked(picked, spill, isEnglishKey, access?.math === false ? DAILY_LENGTH : DAILY_ENGLISH_MAX);

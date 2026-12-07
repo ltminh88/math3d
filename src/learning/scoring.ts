@@ -114,11 +114,16 @@ export interface SessionTally {
   completed: boolean;
 }
 
-/** 3 stars: >= 90% first-try (no hint) and <= 1 hint; 2: >= 70%; 1: completed; 0: abandoned. */
+/** Hints a run may use and still earn 3 stars: one per 6 items, never fewer than 1. */
+export function threeStarHintAllowance(total: number): number {
+  return Math.max(1, Math.floor(total / 6));
+}
+
+/** 3 stars: >= 90% first-try (no hint) and <= the hint allowance; 2: >= 70%; 1: completed; 0: abandoned. */
 export function starsFor(t: SessionTally): 0 | 1 | 2 | 3 {
   if (!t.completed || t.total <= 0) return 0;
   const ratio = t.firstTryClean / t.total;
-  if (ratio >= 0.9 && t.hintsUsed <= 1) return 3;
+  if (ratio >= 0.9 && t.hintsUsed <= threeStarHintAllowance(t.total)) return 3;
   if (ratio >= 0.7) return 2;
   return 1;
 }

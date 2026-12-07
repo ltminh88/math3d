@@ -162,7 +162,7 @@ async function solveSkillItem(page: Page, touch: boolean): Promise<void> {
   await expect(panel.locator('.feedback')).toHaveClass(/success/);
 }
 
-/** Plays one whole daily run (10 items) and leaves the finish screen showing. */
+/** Plays one whole daily run and leaves the finish screen showing; returns the item count. */
 async function playDailyRun(page: Page, touch: boolean): Promise<number> {
   let items = 0;
   for (;;) {
@@ -404,21 +404,22 @@ test('geo/meas items show their picture in daily and are answerable by tap', asy
 test('day 1 → replay → day 2 → skipped day: streak 1 → 1 → 2 → 1, coins, no sad copy', async ({
   page,
 }, info) => {
-  // 40 items × 2 clicks: under SwiftShader the dialog's backdrop blur holds the world near
+  // 48 items × 2 clicks: under SwiftShader the dialog's backdrop blur holds the world near
   // 1 frame/s, so Playwright's stability check alone costs seconds per click (trace: 1–21 s).
   // The behaviour is correct; the test just needs a longer budget on this machine (tablets
-  // run ~1.5× slower than desktop here, so the budget is 28 minutes).
-  test.setTimeout(SLOW_TEST_MS * 7);
+  // run ~1.5× slower than desktop here, so the budget is 36 minutes).
+  test.setTimeout(SLOW_TEST_MS * 9);
   const touch = isTouch(info);
   await boot(page, true);
 
-  // Day 1: first run, 10 items, streak 1, +60 coins (10 × 5 + 10 finish).
+  // Day 1: first run, streak 1. The 12 seeded facts are under the 15-item day, so the
+  // run is 12 items (no top-up): +70 coins (12 × 5 + 10 finish).
   await expect(page.locator('#quest-daily')).toHaveText('Hôm nay: chưa luyện');
   await openDaily(page, touch);
   await expect(page.locator('#dialog-content .daily-note')).toHaveCount(0);
-  expect(await playDailyRun(page, touch)).toBe(10);
+  expect(await playDailyRun(page, touch)).toBe(12);
   await expect(page.locator('#dialog-content')).toContainText('Bạn đã luyện 1 ngày liên tiếp!');
-  await expect(coins(page)).toHaveText('60');
+  await expect(coins(page)).toHaveText('70');
   const day1 = await dailyOf(page);
   expect(day1?.dailyStreak).toBe(1);
   await closeDaily(page, touch);
@@ -437,18 +438,18 @@ test('day 1 → replay → day 2 → skipped day: streak 1 → 1 → 2 → 1, co
   await expect(page.locator('#dialog-content .daily-note')).toContainText(
     'Hôm nay bạn đã luyện rồi.',
   );
-  expect(await playDailyRun(page, touch)).toBe(10);
+  expect(await playDailyRun(page, touch)).toBe(12);
   await expect(page.locator('#dialog-content')).toContainText('Bạn đã luyện 1 ngày liên tiếp!');
-  await expect(coins(page)).toHaveText('80');
+  await expect(coins(page)).toHaveText('94');
   expect(await dailyOf(page)).toEqual(day1);
   await closeDaily(page, touch);
 
   // Day 2: a new set, streak 2.
   await page.evaluate(() => window.__advanceDays?.(1));
   await openDaily(page, touch);
-  expect(await playDailyRun(page, touch)).toBe(10);
+  expect(await playDailyRun(page, touch)).toBe(12);
   await expect(page.locator('#dialog-content')).toContainText('Bạn đã luyện 2 ngày liên tiếp!');
-  await expect(coins(page)).toHaveText('140');
+  await expect(coins(page)).toHaveText('164');
   const day2 = await dailyOf(page);
   expect(day2?.dailyStreak).toBe(2);
   expect(day2?.lastDailyDay).toBe((day1?.lastDailyDay ?? 0) + 1);
@@ -457,11 +458,11 @@ test('day 1 → replay → day 2 → skipped day: streak 1 → 1 → 2 → 1, co
   // Day 4 (day 3 skipped): the streak restarts at 1, with no sad copy anywhere.
   await page.evaluate(() => window.__advanceDays?.(2));
   await openDaily(page, touch);
-  expect(await playDailyRun(page, touch)).toBe(10);
+  expect(await playDailyRun(page, touch)).toBe(12);
   const content = page.locator('#dialog-content');
   await expect(content).toContainText('Bạn đã luyện 1 ngày liên tiếp!');
   await expect(content).not.toContainText(/mất chuỗi|đứt chuỗi|buồn/i);
-  await expect(coins(page)).toHaveText('200');
+  await expect(coins(page)).toHaveText('234');
   const day4 = await dailyOf(page);
   expect(day4?.dailyStreak).toBe(1);
   expect(day4?.lastDailyDay).toBe((day1?.lastDailyDay ?? 0) + 3);

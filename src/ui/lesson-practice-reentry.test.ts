@@ -1,5 +1,5 @@
 // Starting a lesson again before any attempt was recorded: the attempts total
-// has not moved, so the start seed must, or the child gets the same 6 items.
+// has not moved, so the start seed must, or the child gets the same 10 items.
 import { describe, expect, it } from 'vitest';
 import { planLessonRun } from '../learning/lesson-planner';
 import { createRunStartSeeds } from '../learning/run-start-seed';
@@ -19,12 +19,12 @@ describe('lessonStartSeed', () => {
     expect(new Set(got).size).toBe(5);
   });
 
-  it('re-entries without a recorded attempt plan a different 6 items', () => {
+  it('re-entries without a recorded attempt plan a different 10 items', () => {
     const seeds = createRunStartSeeds(null);
     const plans = Array.from({ length: 4 }, () =>
       planLessonRun(25, {}, mulberry32(lessonStartSeed(25, 'p1', 0, seeds))).join(','),
     );
-    expect(plans[0]?.split(',')).toHaveLength(6);
+    expect(plans[0]?.split(',')).toHaveLength(10);
     expect(new Set(plans).size).toBeGreaterThan(1);
   });
 });

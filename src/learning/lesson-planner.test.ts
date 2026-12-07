@@ -39,7 +39,7 @@ const B25_SKILLS: readonly FactKey[] = [
 describe('planLessonRun', () => {
   it('B25 run uses only B25 skills', () => {
     const run = planLessonRun(25, {}, mulberry32(1));
-    expect(run).toHaveLength(6);
+    expect(run).toHaveLength(10);
     for (const key of run) expect(B25_SKILLS).toContain(key);
     expect(run).toContain('sk:div-rem-floor');
     expect(run).toContain('sk:div-rem-ceil');
@@ -59,8 +59,8 @@ describe('planLessonRun', () => {
 
   it('same box: least-recently-seen first (R174 tie-break)', () => {
     // All four keys in box 1: the two not seen since 1000 lead, then the
-    // one seen at 3000, then the one seen at 5000. (The run is 6 items:
-    // the 4 keys in order, then the first 2 re-rolled — only the first 4
+    // one seen at 3000, then the one seen at 5000. (The run is 10 items:
+    // the 4 keys in order, then re-rolls — only the first 4
     // carry the order.)
     const stats: Record<FactKey, FactStat> = {
       'sk:div-rem-floor': { ...stat(1), lastSeenAt: 5000 },
@@ -92,7 +92,7 @@ describe('planLessonRun', () => {
     // B5 also carries sk:pattern-skip-count (tagged 4-12); it may appear once, but a
     // fact key never repeats.
     const run = planLessonRun(5, {}, mulberry32(3));
-    expect(run).toHaveLength(6);
+    expect(run).toHaveLength(10);
     const facts = run.filter((k) => k.startsWith('mul:') || k.startsWith('div:'));
     expect(new Set(facts).size).toBe(facts.length);
     const b5Keys = ['sk:pattern-skip-count', ...mulFactsForTables([3]), ...divFactsForTables([3])];
@@ -100,8 +100,9 @@ describe('planLessonRun', () => {
   });
 
   it('B44 mix spreads over its source lessons', () => {
-    // Attribution via the public lesson table (the oracle — 6 distinct sources — is
-    // hand-decided from the round-robin design, not computed by the planner).
+    // Attribution via the public lesson table. The oracle is hand-decided from the
+    // round-robin design, not computed by the planner: a 10-item run (Q38) has room
+    // for one key from every source that has a plannable key, so it touches them all.
     const mixOf = [8, 15, 22, 29, 35, 40, 41, 42, 43];
     const sourceOf = (key: FactKey): number => {
       const src = mixOf.find((m) => skillsOfLesson(m).includes(key));
@@ -109,8 +110,10 @@ describe('planLessonRun', () => {
       return src;
     };
     const run = planLessonRun(44, {}, mulberry32(7));
-    expect(run).toHaveLength(6);
-    expect(new Set(run.map(sourceOf)).size).toBe(6);
+    const sources = new Set(plannableKeys(44).map(sourceOf));
+    expect(sources.size).toBeLessThanOrEqual(10);
+    expect(run).toHaveLength(10);
+    expect(new Set(run.map(sourceOf)).size).toBe(sources.size);
     expect(run.some((k) => k.startsWith('sk:'))).toBe(true);
   });
 
@@ -121,11 +124,11 @@ describe('planLessonRun', () => {
     // meas-temperature, new grade-3 content), Math P10 added the polyline
     // and collinear-point skills, and Phase 5 moved the eight length-ladder
     // skills to B30 (the book teaches no length conversion in B7); the grade-2
-    // clock and calendar reading skills also link here: six of the nine
-    // skills per run, no repeats.
+    // clock and calendar reading skills also link here: ten items,
+    // all nine skills plus one re-roll per run.
     const b7 = planLessonRun(7, {}, mulberry32(4));
-    expect(b7).toHaveLength(6);
-    expect(new Set(b7).size).toBe(6);
+    expect(b7).toHaveLength(10);
+    expect(new Set(b7).size).toBe(9);
     for (const key of b7)
       expect([
         'sk:geo-shape-classify',
@@ -140,71 +143,71 @@ describe('planLessonRun', () => {
       ]).toContain(key);
     // B14 plans its six fraction skills now that phase 12 landed them.
     const b14 = planLessonRun(14, {}, mulberry32(4));
-    expect(b14).toHaveLength(6);
+    expect(b14).toHaveLength(10);
     expect(new Set(b14).size).toBe(6);
     expect(b14.every((k) => k.startsWith('sk:fraction-'))).toBe(true);
     // B66 plans its ten time skills now that phase 13 landed them (plus R37's set-clock).
     const b66 = planLessonRun(66, {}, mulberry32(4));
-    expect(b66).toHaveLength(6);
-    expect(new Set(b66).size).toBe(6);
+    expect(b66).toHaveLength(10);
+    expect(new Set(b66).size).toBe(10);
     expect(
       b66.every((k) => /^(sk:clock-|sk:times-|sk:roman-|sk:months-|sk:calendar-|sk:time-)/.test(k)),
     ).toBe(true);
     // B47 has one time skill (roman-clock-hour) plus three number skills now that
-    // phase 08 landed Roman numerals: six items, the four unique, two repeats.
+    // phase 08 landed Roman numerals: ten items, the four unique, six re-rolls.
     const b47 = planLessonRun(47, {}, mulberry32(4));
-    expect(b47).toHaveLength(6);
+    expect(b47).toHaveLength(10);
     expect(new Set(b47).size).toBe(4);
     expect(b47.every((k) => /^(sk:roman-|sk:number-to-roman)/.test(k))).toBe(true);
-    // B48 plans its two rounding skills now that phase 08 landed them: six items,
-    // three rounds of the two.
+    // B48 plans its two rounding skills now that phase 08 landed them: ten items,
+    // five rounds of the two.
     const b48 = planLessonRun(48, {}, mulberry32(4));
-    expect(b48).toHaveLength(6);
+    expect(b48).toHaveLength(10);
     expect(new Set(b48).size).toBe(2);
     expect(b48.every((k) => k.startsWith('sk:round-'))).toBe(true);
-    // B61 plans its three rounding skills now that phase 08 landed them: six items,
-    // two rounds of the three.
+    // B61 plans its three rounding skills now that phase 08 landed them: ten items,
+    // round-robin over the three.
     const b61 = planLessonRun(61, {}, mulberry32(4));
-    expect(b61).toHaveLength(6);
+    expect(b61).toHaveLength(10);
     expect(new Set(b61).size).toBe(3);
     expect(b61.every((k) => k.startsWith('sk:round-'))).toBe(true);
     // B68 plans its six money skills now that phase 14 landed them.
     const b68 = planLessonRun(68, {}, mulberry32(4));
-    expect(b68).toHaveLength(6);
+    expect(b68).toHaveLength(10);
     expect(new Set(b68).size).toBe(6);
     expect(b68.every((k) => k.startsWith('sk:money-'))).toBe(true);
-    // B69 mixes B66, B67 and B68: six items, all time or money keys.
+    // B69 mixes B66, B67 and B68: ten items, all time or money keys.
     const b69 = planLessonRun(69, {}, mulberry32(4));
-    expect(b69).toHaveLength(6);
-    expect(new Set(b69).size).toBe(6);
+    expect(b69).toHaveLength(10);
+    expect(new Set(b69).size).toBe(10);
     expect(
       b69.every((k) =>
         /^(sk:clock-|sk:times-|sk:roman-|sk:months-|sk:calendar-|sk:money-|sk:time-)/.test(k),
       ),
     ).toBe(true);
-    // B73 plans its five data table skills now that phase 15 landed them: six items,
-    // the first five unique, the sixth a repeat of one skill.
+    // B73 plans its five data table skills now that phase 15 landed them: ten items,
+    // two rounds of the five.
     const b73 = planLessonRun(73, {}, mulberry32(4));
-    expect(b73).toHaveLength(6);
+    expect(b73).toHaveLength(10);
     expect(new Set(b73).size).toBe(5);
     expect(b73.every((k) => /^(sk:tally-|sk:table-)/.test(k))).toBe(true);
-    // B74 has two chance skills: six items, three rounds of the two.
+    // B74 has two chance skills: ten items, five rounds of the two.
     const b74 = planLessonRun(74, {}, mulberry32(4));
-    expect(b74).toHaveLength(6);
+    expect(b74).toHaveLength(10);
     expect(new Set(b74).size).toBe(2);
     expect(b74.every((k) => k.startsWith('sk:chance-'))).toBe(true);
-    // B75 and B80 mix B73 and B74: six items, all data keys.
+    // B75 and B80 mix B73 and B74: ten items, all data keys.
     for (const n of [75, 80]) {
       const run = planLessonRun(n, {}, mulberry32(4));
-      expect(run).toHaveLength(6);
+      expect(run).toHaveLength(10);
       expect(run.every((k) => /^(sk:tally-|sk:table-|sk:chance-)/.test(k))).toBe(true);
     }
     // B2 plans its thirteen arithmetic skills (phase 09 + boost 1A + 2A + 3A).
     const b2 = planLessonRun(2, {}, mulberry32(4));
-    expect(b2).toHaveLength(6);
-    expect(new Set(b2).size).toBe(6);
+    expect(b2).toHaveLength(10);
+    expect(new Set(b2).size).toBe(10);
     expect(b2.every((k) => /^(sk:add-|sk:sub-)/.test(k))).toBe(true);
-    // B54/B55/B63/B64 plan their arithmetic skills each: six items; B54 and
+    // B54/B55/B63/B64 plan their arithmetic skills each: ten items; B54 and
     // B63 have five distinct now that boost 3A added the bug-choice range
     // variants, B55 and B64 still four.
     const B54_SKILLS = [
@@ -240,22 +243,22 @@ describe('planLessonRun', () => {
       [64, B64_SKILLS, 4],
     ] as const) {
       const run = planLessonRun(n, {}, mulberry32(4));
-      expect(run).toHaveLength(6);
+      expect(run).toHaveLength(10);
       expect(new Set(run).size).toBe(size);
       for (const key of run) expect(skills).toContain(key);
     }
-    // B58/B65/B77 mix the 4-digit and 5-digit lessons: six items; B58 has six
-    // distinct skills now that phase 11 landed B56/B57, B65 has six now that
-    // boost 3A added the 100 000 bug-choice range to B63, B77 six
-    // (eight skills in its pool). B58's run now mixes mul/div skills in with the
-    // add/sub ones; B65/B77 stay add/sub only.
+    // B58/B65/B77 mix the 4-digit and 5-digit lessons: ten items (Q38); B58 and
+    // B77 have at least ten skills in their pools, so ten distinct; B65 has six
+    // (boost 3A added the 100 000 bug-choice range to B63), so six distinct.
+    // B58's run mixes mul/div skills in with the add/sub ones; B65/B77 stay
+    // add/sub only.
     for (const [n, distinct, pattern] of [
-      [58, 6, /^(sk:add-|sk:sub-|sk:mul-|sk:div-|sk:geo-polyline-length$)/],
+      [58, 10, /^(sk:add-|sk:sub-|sk:mul-|sk:div-|sk:geo-polyline-length$)/],
       [65, 6, /^(sk:add-|sk:sub-)/],
-      [77, 6, /^(sk:add-|sk:sub-)/],
+      [77, 10, /^(sk:add-|sk:sub-)/],
     ] as const) {
       const run = planLessonRun(n, {}, mulberry32(4));
-      expect(run).toHaveLength(6);
+      expect(run).toHaveLength(10);
       expect(new Set(run).size).toBe(distinct);
       expect(run.every((k) => pattern.test(k))).toBe(true);
     }
@@ -283,7 +286,7 @@ describe('planLessonRun', () => {
       [37, B37_SKILLS, 5],
     ] as const) {
       const run = planLessonRun(n, {}, mulberry32(4));
-      expect(run).toHaveLength(6);
+      expect(run).toHaveLength(10);
       expect(new Set(run).size).toBe(distinct);
       for (const key of run) expect(skills).toContain(key);
     }
@@ -293,23 +296,23 @@ describe('planLessonRun', () => {
     const onlyCeil = planLessonRun(25, {}, mulberry32(5), {
       renderable: (k) => k === 'sk:div-rem-ceil',
     });
-    expect(onlyCeil).toHaveLength(6); // one skill, at most 6 items (phase 21)
+    expect(onlyCeil).toHaveLength(10); // one skill, at most 10 items (Q38)
     expect(onlyCeil.every((k) => k === 'sk:div-rem-ceil')).toBe(true);
     expect(planLessonRun(25, {}, mulberry32(5), { renderable: () => false })).toEqual([]);
   });
 
-  it('one skill contributes at most 6 items; items opt is honoured', () => {
+  it('one skill contributes at most 10 items; items opt is honoured', () => {
     expect(planLessonRun(25, {}, mulberry32(6), { items: 2 })).toHaveLength(2);
     // B3 now has two skills (R8); the renderable filter keeps one skill only.
     const one = planLessonRun(3, {}, mulberry32(6), {
       renderable: (k) => k === 'sk:unknown-add-sub',
     });
-    expect(one).toHaveLength(6);
+    expect(one).toHaveLength(10);
     expect(one.every((k) => k === 'sk:unknown-add-sub')).toBe(true);
   });
 
-  it('two-skill lessons plan 6 items, 3 + 3, no repeated fact key (R8)', () => {
-    // B3, B13, B31, B32, B33, B51 each have two skills now: three items of
+  it('two-skill lessons plan 10 items, 5 + 5, no repeated fact key (R8)', () => {
+    // B3, B13, B31, B32, B33, B51 each have two skills now: five items of
     // each, round-robin, never a repeated fact. (B24 and B27 gained a third in
     // Math plan Phase 9, see below.)
     const two: Readonly<Record<number, readonly [FactKey, FactKey]>> = {
@@ -322,42 +325,40 @@ describe('planLessonRun', () => {
     };
     for (const [n, keys] of Object.entries(two)) {
       const run = planLessonRun(Number(n), {}, mulberry32(9));
-      expect(run, `B${n}`).toHaveLength(6);
+      expect(run, `B${n}`).toHaveLength(10);
       for (const key of keys) {
         expect(
           run.filter((k) => k === key),
           `B${n} ${key}`,
-        ).toHaveLength(3);
+        ).toHaveLength(5);
       }
       const facts = run.filter((k) => k.startsWith('mul:') || k.startsWith('div:'));
       expect(new Set(facts).size, `B${n}`).toBe(facts.length);
     }
   });
 
-  it('B24 and B27 plan their three skills twice each (Math plan Phase 9)', () => {
+  it('B24 and B27 plan their three skills 4 + 3 + 3 (Math plan Phase 9, Q38)', () => {
     const three: Readonly<Record<number, readonly FactKey[]>> = {
       24: ['sk:wp-times-then-add', 'sk:wp-times-then-sub', 'sk:times-more-vs-times'],
       27: ['sk:wp-divide-then-add', 'sk:wp-divide-then-sub', 'sk:times-more-vs-times'],
     };
     for (const [n, keys] of Object.entries(three)) {
       const run = planLessonRun(Number(n), {}, mulberry32(9));
-      expect(run, `B${n}`).toHaveLength(6);
-      for (const key of keys)
-        expect(
-          run.filter((k) => k === key),
-          `B${n} ${key}`,
-        ).toHaveLength(2);
+      expect(run, `B${n}`).toHaveLength(10);
+      expect(keys.map((key) => run.filter((k) => k === key).length).sort(), `B${n}`).toEqual([
+        3, 3, 4,
+      ]);
     }
   });
 
-  it('B16 plans its three skills twice each (Math P10 adds geo-collinear)', () => {
+  it('B16 plans its three skills 4 + 3 + 3 (Math P10 adds geo-collinear, Q38)', () => {
     const run = planLessonRun(16, {}, mulberry32(9));
-    expect(run).toHaveLength(6);
-    for (const key of ['sk:geo-midpoint', 'sk:geo-midpoint-length', 'sk:geo-collinear'])
-      expect(
-        run.filter((k) => k === key),
-        key,
-      ).toHaveLength(2);
+    expect(run).toHaveLength(10);
+    expect(
+      ['sk:geo-midpoint', 'sk:geo-midpoint-length', 'sk:geo-collinear']
+        .map((key) => run.filter((k) => k === key).length)
+        .sort(),
+    ).toEqual([3, 3, 4]);
   });
 
   it('mix run picks the weakest keys first, even from a late source group (B8, R25)', () => {
@@ -370,7 +371,7 @@ describe('planLessonRun', () => {
     for (const k of skillsOfLesson(8)) stats[k] = stat(4);
     for (const k of ['mul:4x4', 'div:32/4', 'div:36/4'] as const) stats[k] = stat(3);
     const run = planLessonRun(8, stats, mulberry32(21));
-    expect(run).toHaveLength(6);
+    expect(run).toHaveLength(10);
     expect(run).toContain('mul:4x4');
     expect(run).toContain('div:32/4');
     expect(run).toContain('div:36/4');
