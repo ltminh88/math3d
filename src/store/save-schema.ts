@@ -1,5 +1,6 @@
 import type { FactKey } from '../learning/fact-key';
 import type { FactStat, SessionDelta } from '../learning/learning-types';
+import type { PlayedToday } from '../learning/replay-pay';
 import type { ProfileRoster } from './profile-roster';
 import type { RewardLogEntry } from './reward-log';
 
@@ -120,7 +121,8 @@ export interface MetaRecord {
     | DailyProgress
     | RewardWeekRecord
     | RewardLogEntry[]
-    | ProfileRoster;
+    | ProfileRoster
+    | PlayedToday;
 }
 
 /** The stored real-reward week record (S3, R221.3): the Monday day number of the week
@@ -174,6 +176,8 @@ export const metaGameKey = (profileId: string): string => `game:${profileId}`;
 export const metaDailyKey = (profileId: string): string => `daily:${profileId}`;
 /** Monday's day number of the week a real reward was bought (S3); absent = never. */
 export const metaRewardWeekKey = (profileId: string): string => `reward-week:${profileId}`;
+/** Stages/lessons/daily played today (replay half pay); day-local, never in a save code. */
+export const metaPlayedTodayKey = (profileId: string): string => `played-today:${profileId}`;
 
 /** Daily-practice progress (phase 01: shape frozen for M3D4; phase 11 owns the semantics). */
 export interface DailyProgress {

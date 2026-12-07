@@ -1,3 +1,4 @@
+import { replayCoins, runReplayHalf } from './replay-pay';
 import { payUnder, type RewardPolicy } from './reward-policy';
 
 export const XP_FIRST_TRY = 10;
@@ -55,7 +56,8 @@ export function questionReward(
   // number of wrong answers, the hint-ladder count, or firstTry.
   const wrongCount =
     r.missCount ?? Math.max(r.wrongAnswers?.length ?? 0, r.wrongCount ?? 0, r.firstTry ? 0 : 1);
-  return payUnder(r.rewardPolicy, tieredReward(wrongCount, r.usedHint, full));
+  const paid = payUnder(r.rewardPolicy, tieredReward(wrongCount, r.usedHint, full));
+  return runReplayHalf() ? { xp: paid.xp, coins: replayCoins(paid.coins) } : paid;
 }
 
 export interface TraceTierInput {

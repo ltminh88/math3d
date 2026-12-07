@@ -439,7 +439,7 @@ test('day 1 → replay → day 2 → skipped day: streak 1 → 1 → 2 → 1, co
   );
   expect(await playDailyRun(page, touch)).toBe(10);
   await expect(page.locator('#dialog-content')).toContainText('Bạn đã luyện 1 ngày liên tiếp!');
-  await expect(coins(page)).toHaveText('110');
+  await expect(coins(page)).toHaveText('80');
   expect(await dailyOf(page)).toEqual(day1);
   await closeDaily(page, touch);
 
@@ -448,7 +448,7 @@ test('day 1 → replay → day 2 → skipped day: streak 1 → 1 → 2 → 1, co
   await openDaily(page, touch);
   expect(await playDailyRun(page, touch)).toBe(10);
   await expect(page.locator('#dialog-content')).toContainText('Bạn đã luyện 2 ngày liên tiếp!');
-  await expect(coins(page)).toHaveText('170');
+  await expect(coins(page)).toHaveText('140');
   const day2 = await dailyOf(page);
   expect(day2?.dailyStreak).toBe(2);
   expect(day2?.lastDailyDay).toBe((day1?.lastDailyDay ?? 0) + 1);
@@ -461,7 +461,7 @@ test('day 1 → replay → day 2 → skipped day: streak 1 → 1 → 2 → 1, co
   const content = page.locator('#dialog-content');
   await expect(content).toContainText('Bạn đã luyện 1 ngày liên tiếp!');
   await expect(content).not.toContainText(/mất chuỗi|đứt chuỗi|buồn/i);
-  await expect(coins(page)).toHaveText('230');
+  await expect(coins(page)).toHaveText('200');
   const day4 = await dailyOf(page);
   expect(day4?.dailyStreak).toBe(1);
   expect(day4?.lastDailyDay).toBe((day1?.lastDailyDay ?? 0) + 3);

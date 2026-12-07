@@ -25,6 +25,7 @@ import { byId } from './icons';
 import { isEnglishKeyRenderable, renderEnglishItemStep } from './practice-run-english-step';
 import { renderSkillItemStep } from './practice-run-skill-step';
 import { commitDailyAnswers } from './progress-sync';
+import { openReplayPayGate, type ReplayPayGate } from './replay-pay-gate';
 
 export interface PracticeRunState {
   readonly keys: readonly FactKey[];
@@ -50,6 +51,8 @@ export interface PracticeRunState {
   readonly alreadyCounted: boolean;
   readonly onFinish: (earned: PracticeRunEarnings) => void;
   readonly testHook?: PracticeTestHook;
+  /** Same-day replay half pay for this run's key (lesson N or the daily set). */
+  readonly replay: ReplayPayGate;
 }
 
 /** Test builds only: installs the run's `window.__*` hook, removed with the run. */
@@ -68,6 +71,8 @@ export interface PracticeRunEarnings {
   firstTry: number;
   /** Questions in the run. */
   total: number;
+  /** A same-day replay: the coins above are half pay (the finish screen says so). */
+  replayHalf: boolean;
 }
 
 export interface StartPracticeRunOptions {
@@ -77,6 +82,8 @@ export interface StartPracticeRunOptions {
   kind: DialogKind;
   /** Dialog title for item `index` of `total` (0-based). */
   titleFor(index: number, total: number): string;
+  /** Replay half-pay key (learning/replay-pay.ts): the lesson's, or the daily set's. */
+  playKey: string;
   /** True when the run replays already-counted work (daily only): shows the note. */
   alreadyCounted?: boolean;
   /** Called after the batch is committed on a finished run; shows the finish screen. */
@@ -140,6 +147,7 @@ export function startPracticeRun(opts: StartPracticeRunOptions): PracticeRunStat
     alreadyCounted: opts.alreadyCounted ?? false,
     onFinish: opts.onFinish,
     testHook: opts.testHook,
+    replay: openReplayPayGate(opts.store, opts.playKey),
   };
   byId<HTMLDialogElement>('dialog').addEventListener('close', onDialogClosed, { once: true });
   if (import.meta.env.MODE === 'test') opts.testHook?.install(() => run);
@@ -162,6 +170,7 @@ const onAnswered = (outcome: QuestionOutcome): void => {
   // the coins (5 / 2 / 0).
   const reward = questionReward(outcome, { xp: 0, coins: COINS_PER_CORRECT });
   run.batch.recordQuestion(outcome, reward);
+  void run.replay.played();
   if (outcome.correct) {
     if (outcome.firstTry) run.firstTryCount += 1;
     // S5: the optimistic wallet update follows the outcome's coin kind (E for English).
@@ -225,6 +234,7 @@ function renderItem(): void {
 async function finishRun(): Promise<void> {
   if (!run || run.committed) return;
   run.committed = true;
+  run.replay.end();
   const { batch, onFinish } = run;
   // The daily batch commit is the shared practice commit (facts + per-answer coins);
   // the caller's onFinish adds only its own finish reward and screen.
@@ -234,6 +244,7 @@ async function finishRun(): Promise<void> {
     eCoins: run.earnedECoins,
     firstTry: run.firstTryCount,
     total: run.keys.length,
+    replayHalf: run.replay.half,
   });
 }
 
@@ -252,6 +263,7 @@ async function leaveRun(): Promise<void> {
 export function destroyPracticeRun(): void {
   if (!run) return;
   run.current?.destroy();
+  run.replay.end();
   run.signal.abort();
   if (import.meta.env.MODE === 'test') run.testHook?.remove();
   run = null;

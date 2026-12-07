@@ -8,6 +8,7 @@ import type { FactKey } from '../learning/fact-key';
 import { lessonByNumber, skillsOfLesson } from '../learning/kntt-lesson-index';
 import { planLessonRun } from '../learning/lesson-planner';
 import { lessonStars } from '../learning/lesson-progress';
+import { lessonPlayKey } from '../learning/replay-pay';
 import { type RunStartSeeds, runStartSeeds } from '../learning/run-start-seed';
 import { mulberry32 } from '../learning/seeded-rng';
 import { isLevelRunning } from '../levels/shared/level-gates';
@@ -25,6 +26,7 @@ import {
   startPracticeRun,
 } from './practice-run';
 import { connectedStore } from './progress-sync';
+import { trp } from './replay-pay-strings';
 import { showToast } from './toast-and-persist';
 
 /** Deterministic run seed per (lesson, profile, total attempts on the lesson's
@@ -93,6 +95,7 @@ export function startLessonRun(lessonN: number): void {
     keys,
     seed,
     kind: 'lesson',
+    playKey: lessonPlayKey(lessonN),
     titleFor: (index, total) => tl('runTitle', { n: lessonN, title, i: index + 1, total }),
     onFinish: (earned) => finishLessonRun(store, lessonN, starsBefore, earned),
     testHook: {
@@ -117,7 +120,7 @@ function finishLessonRun(
   const coins = earned.coins;
   openDialog(
     tl('finishTitle', { n: lessonN }),
-    `<p class="dialog-copy">${tl('finishStars', { before: stars(starsBefore), after: stars(starsAfter) })}</p><p class="dialog-copy">${tl('finishCoins', { coins })}</p><p class="dialog-copy">${tl('firstTryLine', { n: earned.firstTry, total: earned.total })}</p><div class="lesson-finish-buttons"><button type="button" class="secondary" id="lesson-replay">${tl('replay')}</button><button type="button" class="primary" id="lesson-back">${tl('backToPicker')}</button></div>`,
+    `<p class="dialog-copy">${tl('finishStars', { before: stars(starsBefore), after: stars(starsAfter) })}</p><p class="dialog-copy">${tl('finishCoins', { coins })}</p>${earned.replayHalf ? `<p class="dialog-copy">${trp('note')}</p>` : ''}<p class="dialog-copy">${tl('firstTryLine', { n: earned.firstTry, total: earned.total })}</p><div class="lesson-finish-buttons"><button type="button" class="secondary" id="lesson-replay">${tl('replay')}</button><button type="button" class="primary" id="lesson-back">${tl('backToPicker')}</button></div>`,
     'lesson',
   );
   byId('lesson-back').onclick = () => {
