@@ -10,6 +10,7 @@ import {
   matchPairsVariantOk,
   orderWordsVariantOk,
   pictureFillOk,
+  sentenceBuilderOk,
   wordSearchOk,
 } from './english-pack-shape-checks';
 import type { EnglishBookId, EnglishItem, EnglishPack } from './english-types';
@@ -149,6 +150,8 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
     }
     case 'word-search':
       return wordSearchOk(v);
+    case 'sentence-builder':
+      return sentenceBuilderOk(v);
     default:
       return false;
   }

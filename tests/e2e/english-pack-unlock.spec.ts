@@ -6,7 +6,8 @@
 // mp3 and never calls speechSynthesis.
 import { type Page, test } from '@playwright/test';
 import { englishClipUrl } from '../../src/english/content/audio-map';
-import { SYNTHETIC_PACK } from '../../src/english/fixtures/synthetic-pack';
+import { ENGLISH_BOOKS } from '../../src/english/english-books';
+import { SYNTHETIC_IMAGES, SYNTHETIC_PACK } from '../../src/english/fixtures/synthetic-pack';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
@@ -208,8 +209,8 @@ test('no request before a passphrase; unlock joins pack items from the next roun
   const tap = !!testInfo.project.use.hasTouch;
   let requests = 0;
   await page.route('**/api/english-pack', async (route) => {
-    requests += 1;
-    const body = (route.request().postDataJSON() ?? {}) as { passphrase?: string };
+    const body = (route.request().postDataJSON() ?? {}) as { passphrase?: string; part?: string };
+    if (body.part !== 'images') requests += 1;
     if (body.passphrase === 'gia-dinh') {
       await route.fulfill({ status: 200, json: { ok: true, pack: SYNTHETIC_PACK } });
     } else {
@@ -271,7 +272,7 @@ test('reload offline keeps the pack', async ({ page }, testInfo) => {
   const tap = !!testInfo.project.use.hasTouch;
   let requests = 0;
   await page.route('**/api/english-pack', async (route) => {
-    requests += 1;
+    if (route.request().postDataJSON()?.part !== 'images') requests += 1;
     await route.fulfill({ status: 200, json: { ok: true, pack: SYNTHETIC_PACK } });
   });
   await boot(page);
@@ -297,6 +298,85 @@ test('reload offline keeps the pack', async ({ page }, testInfo) => {
   await nextRound(page, tap);
   await expectPackWord(page);
   expect(requests).toBe(1);
+});
+
+/** The synthetic pack with its pictures as `img:cec-2-<word>` refs, served per stage like the function. */
+const REF_ITEMS = JSON.parse(
+  Object.entries(SYNTHETIC_IMAGES).reduce(
+    (json, [word, data]) => json.split(data).join(`img:cec-2-${word}`),
+    JSON.stringify(SYNTHETIC_PACK.items),
+  ),
+);
+const STAGE_2_IMAGES = Object.fromEntries(
+  Object.entries(SYNTHETIC_IMAGES).map(([word, data]) => [`cec-2-${word}`, data]),
+);
+
+const readStoredImages = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<{ keys: string[]; missing: number[] | null }>((resolve) => {
+        const open = indexedDB.open('english-pack-db', 1);
+        open.onsuccess = () => {
+          const get = open.result
+            .transaction('pack', 'readonly')
+            .objectStore('pack')
+            .get('current');
+          get.onsuccess = () => {
+            const v = get.result as
+              | { pack?: { images?: Record<string, string> }; missingImageStages?: number[] }
+              | undefined;
+            resolve({
+              keys: Object.keys(v?.pack?.images ?? {}).sort(),
+              missing: v?.missingImageStages ?? null,
+            });
+            open.result.close();
+          };
+        };
+      }),
+  );
+
+test('unlock loads every stage image part, stores it and shows the pack picture', async ({
+  page,
+}, testInfo) => {
+  const tap = !!testInfo.project.use.hasTouch;
+  const imageStages: number[] = [];
+  await page.route('**/api/english-pack', async (route) => {
+    const body = route.request().postDataJSON() as { part?: string; stage?: number };
+    if (body.part !== 'images') {
+      await route.fulfill({
+        status: 200,
+        json: { ok: true, pack: { version: 1, items: REF_ITEMS } },
+      });
+      return;
+    }
+    imageStages.push(body.stage ?? 0);
+    if (body.stage === 3) {
+      await route.fulfill({ status: 500, json: { ok: false, error: 'pack-unavailable' } });
+      return;
+    }
+    const images = body.stage === 2 ? STAGE_2_IMAGES : {};
+    const pack = { version: 1, stage: body.stage, items: [], images };
+    await route.fulfill({ status: 200, json: { ok: true, pack } });
+  });
+  await boot(page);
+  await seedPackSkills(page);
+  await startIsland(page);
+  await tapOrClick(page.getByRole('button', { name: 'Phụ huynh' }), tap);
+  await page.locator('.english-unlock-dialog__input').fill('gia-dinh');
+  await tapOrClick(page.getByRole('button', { name: 'Mở khóa' }), tap);
+  await expect(page.locator('.english-feedback')).toContainText('Đã mở gói bài tập');
+  await expect(page.locator('.english-run')).toHaveAttribute('data-pack-images', 'partial', {
+    timeout: 20_000,
+  });
+  expect(imageStages).toEqual(Array.from({ length: ENGLISH_BOOKS.cec.stages }, (_, i) => i + 1));
+  await expect
+    .poll(() => readStoredImages(page))
+    .toEqual({ keys: Object.keys(STAGE_2_IMAGES).sort(), missing: [3] });
+
+  await answerRight(page, tap);
+  await nextRound(page, tap);
+  await expectPackWord(page);
+  await expect(page.locator('.english-widget img[src*="f59e0b"]').first()).toBeVisible();
 });
 
 test('Nghe speaks the shown word through a clip or speechSynthesis', async ({ page }, testInfo) => {

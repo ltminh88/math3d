@@ -16,18 +16,11 @@ import { traceStageSkills } from '../../english/content/trace-stage-skills';
 import { createItemPlanner, type PlannedRound } from '../../english/engine/item-planner';
 import { plannerForUnit } from '../../english/engine/scripted-planner';
 import type { EnglishBook } from '../../english/english-books';
-import type {
-  EnglishItem,
-  EnglishPack,
-  EnglishSkillId,
-  EnglishUnit,
-} from '../../english/english-types';
-import { fetchEnglishPack } from '../../english/pack/pack-client';
-import { openPackStore, type PackStore } from '../../english/pack/pack-storage';
-import { resolvePackImages } from '../../english/pack/resolve-pack-images';
+import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english/english-types';
 import { type RewardPolicy, runBonusOf } from '../../learning/reward-policy';
 import type { LevelLearning } from '../../levels/shared/level-types';
 import { appSettings } from '../../store/app-settings';
+import { createEnglishRunPack } from './english-run-pack';
 import { playEnglishRound } from './english-run-round';
 import { createEnglishRunSpeech } from './english-run-speech';
 import { buildEnglishRunShell } from './english-run-widgets';
@@ -193,57 +186,25 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   // background so the first item mounts at once. The speaker looks up clips
   // in the run's book map (Phase 5: Look has its own map).
   const speaker = createBrowserEnglishSpeaker(() => !appSettings.get().sound, port.book.id);
-  const packStorePromise = openPackStore(port.book.packKey);
-  let packItems: EnglishItem[] = [];
   const usedPack = new Set<number>();
   const shown: number[] = [];
-  // Device writes run one after another, so a late "clear the wrong passphrase" can never land
-  // on top of the pack a right passphrase saved just after it.
-  let storeWrites: Promise<void> = Promise.resolve();
-  const queueStoreWrite = (write: (store: PackStore) => Promise<void>): void => {
-    storeWrites = storeWrites
-      .then(() => packStorePromise)
-      .then(write)
-      .catch(() => {});
-  };
 
   const shell = buildEnglishRunShell(doc, {
     onParentUnlock: () => {
       openPackUnlockDialog({
         mount: port.ui,
         doc,
-        unlock: async (passphrase) => {
-          const result = await fetchEnglishPack(passphrase, {
-            stage: port.stage,
-            book: port.book.id,
-          });
-          // The device store is written in the background: on iPad WebKit an IndexedDB open
-          // can stall forever, and the dialog must still answer.
-          if (!result.ok) {
-            if (result.error === 'bad-passphrase')
-              queueStoreWrite((store) => store.clearPassphrase());
-            return { ok: false, error: result.error };
-          }
-          queueStoreWrite((store) => store.save(passphrase, result.pack));
-          return { ok: true, pack: result.pack };
-        },
-        onUnlocked: (pack: EnglishPack) => {
-          packItems = [...packItems, ...resolvePackImages(pack)];
-          shell.root.dataset.packLoaded = 'true';
+        unlock: pack.unlock,
+        onUnlocked: (unlocked) => {
+          pack.onUnlocked(unlocked);
           shell.say(tei('packLoaded'));
         },
       });
     },
   });
+  const pack = createEnglishRunPack(port.book, port.stage, shell.root);
   port.ui.appendChild(shell.root);
   const speech = createEnglishRunSpeech(speaker, shell.say);
-  void packStorePromise.then(async (store) => {
-    const stored = await store.load().catch(() => null);
-    if (stored && shell.root.dataset.packLoaded !== 'true') {
-      packItems = resolvePackImages(stored.pack);
-      shell.root.dataset.packLoaded = 'true';
-    }
-  });
 
   let correctCount = 0;
   let completedRounds = 0;
@@ -273,7 +234,8 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
         bookId: port.book.id,
         reviewUnitFor: (skillId) => unitForSkill(port.book, port.stage, skillId),
         learning,
-        packItems,
+        packItems: pack.items(),
+        packRefItems: pack.refItems(),
         usedPack,
         shown,
         shell,
@@ -299,6 +261,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   if (aborted) {
     port.signal?.removeEventListener('abort', onAbort);
     speaker.dispose();
+    pack.dispose();
     live = {
       round: completedRounds,
       total: rounds,
@@ -323,6 +286,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   shell.root.textContent = '';
   port.signal?.removeEventListener('abort', onAbort);
   speaker.dispose();
+  pack.dispose();
   // A failed run resolves with what was played (0 rounds for an empty book):
   // the scene shows the done card, the gate stays open, nothing is recorded
   // as completed.
