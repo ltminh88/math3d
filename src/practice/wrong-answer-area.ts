@@ -58,7 +58,8 @@ export function explainArea(ctx: WrongAnswerContext): WrongAnswerExplanation | n
       if (ctx.option?.misconception === 'wrong-unit') return { key: 'areaWrongUnit' };
       return ctx.option ? FALLBACK : null;
     }
-    if (key === 'askBigger') {
+    // meas-area-equal tiers 1+3 (legacy 'askBigger', paper 'askPaperBigger').
+    if (key === 'askBigger' || key === 'askPaperBigger') {
       const label = ctx.option?.label;
       if (!label) return null;
       if (b === undefined) return FALLBACK;

@@ -161,6 +161,55 @@ describe('explainWrongAnswer — group 4 area', () => {
     expect(explain(unequal, 0, 'o0')).toBeNull();
   });
 
+  test('equal tier 1 paper: the same explanations under the paper prompt', () => {
+    const bigger = (correct: 'A' | 'B' | 'same'): ReasoningStep => ({
+      kind: 'choice',
+      prompt: { key: 'askPaperBigger' },
+      options: [
+        {
+          id: 'o0',
+          label: { key: 'letter', params: { l: 'A' } },
+          correct: correct === 'A',
+          ...(correct === 'A' ? {} : { misconception: 'wrong-step' as const }),
+        },
+        {
+          id: 'o1',
+          label: { key: 'letter', params: { l: 'B' } },
+          correct: correct === 'B',
+          ...(correct === 'B' ? {} : { misconception: 'wrong-step' as const }),
+        },
+        {
+          id: 'o2',
+          label: { key: 'sameArea' },
+          correct: correct === 'same',
+          ...(correct === 'same' ? {} : { misconception: 'near-miss' as const }),
+        },
+      ],
+    });
+    const equal = areaItem(
+      'meas-area-equal',
+      1,
+      { key: 'areaPaperBigger' },
+      [bigger('same')],
+      8,
+      8,
+    );
+    expect(explain(equal, 0, 'o0')).toEqual({ key: 'areaEqualThoughtBigger' });
+    expect(explain(equal, 0, 'o1')).toEqual({ key: 'areaEqualThoughtBigger' });
+    expect(explain(equal, 0, 'o2')).toBeNull();
+    const unequal = areaItem(
+      'meas-area-equal',
+      1,
+      { key: 'areaPaperBigger' },
+      [bigger('A')],
+      10,
+      6,
+    );
+    expect(explain(unequal, 0, 'o2')).toEqual({ key: 'areaEqualThoughtSame' });
+    expect(explain(unequal, 0, 'o1')).toEqual({ key: 'areaEqualReversed' });
+    expect(explain(unequal, 0, 'o0')).toBeNull();
+  });
+
   test('equal tier 2: forgot to subtract, added, off by one', () => {
     const it = areaItem(
       'meas-area-equal',

@@ -65,9 +65,10 @@ const AREA_KEYS: Readonly<Record<string, string>> = {
   areaEqual: 'areaPaperEqual',
 };
 
-/** The difference question names the paper sheets, not abstract shapes. */
+/** The bigger/difference questions name the paper sheets, not abstract shapes. */
 const AREA_PROMPTS: Readonly<Record<string, string>> = {
   askAreaMore: 'askPaperMore',
+  askBigger: 'askPaperBigger',
 };
 
 export const measAreaEqualForms: GeoGenerator = (rng, tier) => {

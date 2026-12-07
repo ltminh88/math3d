@@ -80,7 +80,7 @@ const P11_DIALOG: Readonly<Record<string, string>> = {
   'meas-perimeter-rect': '82a9528a',
   'meas-wp-fence': '9b9b6e69',
   'meas-temperature-compare': '0d566db5',
-  'meas-area-equal': '216a4f32',
+  'meas-area-equal': 'e6686840',
   'meas-area-rect': '09fc2bae',
 };
 
