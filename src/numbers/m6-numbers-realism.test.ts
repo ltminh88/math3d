@@ -27,8 +27,10 @@ const SEEDS = 500;
 /** The new story key → the object it counts and the number tier of that object. */
 const CONTEXT: Readonly<Record<string, { object: string; tier: NumberTier }>> = {
   compareBooks: { object: 'books', tier: 1000 },
+  compareBooksExpr: { object: 'books', tier: 1000 },
   comparePop: { object: 'communePeople', tier: 10000 },
   compareSeats: { object: 'stadiumSeats', tier: 100000 },
+  compareSeatsExpr: { object: 'stadiumSeats', tier: 100000 },
   sequenceHouses: { object: 'houseNumbers', tier: 1000 },
   sequenceHousesTwoGaps: { object: 'houseNumbers', tier: 1000 },
   neighborsPage: { object: 'bookPages', tier: 1000 },
@@ -81,7 +83,13 @@ describe('M6 numbers realism', () => {
         for (let seed = 0; seed < SEEDS; seed++) {
           const item = numberItemForSkill(id, mulberry32(seed), tier);
           if (!item.story.key.startsWith('compare')) continue;
-          if (item.story.key === 'compareExpr' || item.story.key === 'compareSum') continue;
+          if (
+            item.story.key === 'compareExpr' ||
+            item.story.key === 'compareSum' ||
+            item.story.key === 'compareBooksExpr' ||
+            item.story.key === 'compareSeatsExpr'
+          )
+            continue;
           expect(p(item, 'a'), `${id} t${tier} #${seed}`).not.toBe(p(item, 'b'));
         }
   });

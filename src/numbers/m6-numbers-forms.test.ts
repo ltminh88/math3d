@@ -27,7 +27,7 @@ const KEYS: Readonly<Record<string, Readonly<Record<SkillTier, readonly string[]
   'num-compare-1000': {
     1: ['compare', 'compareBooks'],
     2: ['compare', 'compareBooks'],
-    3: ['compareExpr', 'compareBooks'],
+    3: ['compareExpr', 'compareBooksExpr'],
   },
   'num-compare-10000': {
     1: ['compare', 'comparePop'],
@@ -37,7 +37,7 @@ const KEYS: Readonly<Record<string, Readonly<Record<SkillTier, readonly string[]
   'num-compare-100000': {
     1: ['compare', 'compareSeats'],
     2: ['compare', 'compareSeats'],
-    3: ['compareExpr', 'missingDigitCompare', 'compareSeats'],
+    3: ['compareExpr', 'missingDigitCompare', 'compareSeatsExpr'],
   },
   'num-sequence-1000': {
     1: ['sequence', 'sequenceHouses'],
@@ -127,8 +127,10 @@ describe('M6 numbers forms', () => {
     // show the expression/question, never hide it in the step alone).
     const SHOWN: Readonly<Record<string, readonly string[]>> = {
       compareBooks: ['a', 'b'],
+      compareBooksExpr: ['a', 'expr'],
       comparePop: ['a', 'b'],
       compareSeats: ['a', 'b'],
+      compareSeatsExpr: ['a', 'expr'],
       sequenceHouses: ['a', 'b', 'd'],
       sequenceHousesTwoGaps: ['a', 'c'],
       neighborsPage: ['n'],
@@ -157,7 +159,7 @@ describe('M6 numbers forms', () => {
                     .split(/[, ]+/)
                     .filter(Boolean)
                     .map((s) => formatNumber(Number(s)))
-                : k === 'sum'
+                : k === 'sum' || k === 'expr'
                   ? raw.split(' + ').map((s) => formatNumber(Number(s)))
                   : [formatNumber(Number(raw))];
             for (const n of want)

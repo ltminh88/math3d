@@ -186,6 +186,17 @@ const ORACLE: Record<string, (i: PracticeItem) => void> = {
     const [a, b] = [p(i, 'a'), p(i, 'b')];
     expect(stepSign(stepAt(i, 0))).toBe(a > b ? '>' : a < b ? '<' : '=');
   },
+  // M6 tier-3 compare stories: the same expansion comparison as the legacy tier.
+  compareBooksExpr: (i) => {
+    const a = p(i, 'a');
+    const v = evalExpr(String(i.story.params?.expr));
+    expect(stepSign(stepAt(i, 0))).toBe(a > v ? '>' : a < v ? '<' : '=');
+  },
+  compareSeatsExpr: (i) => {
+    const a = p(i, 'a');
+    const v = evalExpr(String(i.story.params?.expr));
+    expect(stepSign(stepAt(i, 0))).toBe(a > v ? '>' : a < v ? '<' : '=');
+  },
   sequenceHouses: (i) => {
     const [a, b, d] = [p(i, 'a'), p(i, 'b'), p(i, 'd')];
     const missing = a + 2 * (b - a);

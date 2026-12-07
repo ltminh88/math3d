@@ -5,9 +5,14 @@
 // numbers strings table; own wording, numbers grouped at render time.
 export const numbersStringsExtra = {
   vi: {
-    compareBooks: 'Thư viện trường A có {a} quyển sách, thư viện trường B có {b} quyển sách.',
-    comparePop: 'Xã A có {a} người, xã B có {b} người.',
-    compareSeats: 'Sân vận động A có {a} chỗ ngồi, sân vận động B có {b} chỗ ngồi.',
+    compareBooks:
+      'Thư viện trường A có {a} quyển sách, thư viện trường B có {b} quyển sách. {a} ☐ {b}',
+    compareBooksExpr:
+      'Thư viện trường A có {a} quyển sách, thư viện trường B có {expr} quyển sách. {a} ☐ {expr}',
+    comparePop: 'Xã A có {a} người, xã B có {b} người. {a} ☐ {b}',
+    compareSeats: 'Sân vận động A có {a} chỗ ngồi, sân vận động B có {b} chỗ ngồi. {a} ☐ {b}',
+    compareSeatsExpr:
+      'Sân vận động A có {a} chỗ ngồi, sân vận động B có {expr} chỗ ngồi. {a} ☐ {expr}',
     sequenceHouses: 'Số nhà trên dãy phố: {a}, {b}, ?, {d}.',
     sequenceHousesTwoGaps: 'Số nhà trên dãy phố: {a}, ? (ô A), {c}, ? (ô B).',
     neighborsPage: 'Quyển sách đang mở ở trang {n}.',
@@ -20,9 +25,12 @@ export const numbersStringsExtra = {
     expandReverse: 'Tổng {sum} là số nào?',
   },
   en: {
-    compareBooks: 'School library A has {a} books, school library B has {b} books.',
-    comparePop: 'Commune A has {a} people, commune B has {b} people.',
-    compareSeats: 'Stadium A has {a} seats, stadium B has {b} seats.',
+    compareBooks: 'School library A has {a} books, school library B has {b} books. {a} ☐ {b}',
+    compareBooksExpr:
+      'School library A has {a} books, school library B has {expr} books. {a} ☐ {expr}',
+    comparePop: 'Commune A has {a} people, commune B has {b} people. {a} ☐ {b}',
+    compareSeats: 'Stadium A has {a} seats, stadium B has {b} seats. {a} ☐ {b}',
+    compareSeatsExpr: 'Stadium A has {a} seats, stadium B has {expr} seats. {a} ☐ {expr}',
     sequenceHouses: 'The house numbers on the street: {a}, {b}, ?, {d}.',
     sequenceHousesTwoGaps: 'The house numbers on the street: {a}, ? (box A), {c}, ? (box B).',
     neighborsPage: 'The book is open at page {n}.',
