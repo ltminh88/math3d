@@ -303,12 +303,12 @@ describe('English in daily practice (Phase 6)', () => {
   });
 
   it('unlocked island: at most 3 English items, the day stays full', () => {
-    // 12 math + 4 English due: any 15 of the 16 hold at least 3 English, so
-    // the cap (not the shuffle) decides the English count.
+    // 12 math + 4 English due; at seed 1 the uncapped pick holds 4 English, so
+    // the cap trims one.
     const stats = statsOf({ ...enDue, ...mathDue });
     delete stats['mul:5x6'];
     delete stats['mul:5x7'];
-    const set = planDailySet({ stats, today: TODAY, seed: 7, islandUnlocked: true });
+    const set = planDailySet({ stats, today: TODAY, seed: 1, islandUnlocked: true });
     expect(set).toHaveLength(DAILY_LENGTH);
     expect(set.filter((k) => k.startsWith('sk:en-'))).toHaveLength(3);
   });
@@ -457,7 +457,7 @@ describe('Look 1 in daily practice (two-modes Phase 4)', () => {
     const set = planDailySet({
       stats,
       today: TODAY,
-      seed: 7,
+      seed: 1,
       islandUnlocked: true,
       lookUnlocked: true,
     });

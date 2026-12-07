@@ -119,13 +119,15 @@ async function checkLesson(
 // and the Leitner box only promotes under 8 s (see checkLesson).
 // 'progress': 4–10 skills — one run earns 1–2 stars, "Học tiếp" stays (B30: its
 //   10 skills arrive fresh after the Phase 5 relink, and one 10-item run attempts
-//   each once: 1 star).
-// 'stays0': one run cannot move the stars yet (tables B9: 10/19 keys attempted,
-//   under the 70% share; B66: 11 skills, 10 items cover only 10 of them).
+//   each once: 1 star; B9: with the facts seeded by earlier lessons, 15/19 table
+//   keys are attempted, over the 70% share; B66: one key is seeded earlier and the
+//   10 items cover the other 10).
+// 'stays0': one run cannot move the stars yet (no sampled lesson is in this bucket
+//   with 10-item runs).
 const SAMPLE: readonly { n: number; kind: Expectation }[] = [
   { n: 1, kind: 'progress' },
   { n: 3, kind: 'finish' },
-  { n: 9, kind: 'stays0' },
+  { n: 9, kind: 'progress' },
   { n: 13, kind: 'finish' },
   { n: 15, kind: 'mix' },
   { n: 16, kind: 'finish' },
@@ -154,7 +156,7 @@ const SAMPLE: readonly { n: number; kind: Expectation }[] = [
   { n: 62, kind: 'mix' },
   { n: 63, kind: 'progress' },
   { n: 65, kind: 'mix' },
-  { n: 66, kind: 'stays0' },
+  { n: 66, kind: 'progress' },
   { n: 69, kind: 'mix' },
   { n: 70, kind: 'finish' },
   { n: 72, kind: 'mix' },

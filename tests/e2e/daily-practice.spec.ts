@@ -251,7 +251,7 @@ test('VLM entry: the Milo dialog opens the daily run by tap', async ({ page }, i
   expect(dialogBox.y + dialogBox.height).toBeLessThanOrEqual(viewport.height);
   if (touch) await button.tap();
   else await button.click();
-  await expect(page.locator('#dialog-content')).toContainText('Luyện tập hôm nay · Câu 1/10');
+  await expect(page.locator('#dialog-content')).toContainText('Luyện tập hôm nay · Câu 1/12');
   await expect(
     page.locator(
       '#dialog-content .equation, #dialog-content .daily-steps, #dialog-content .quiz-word-story',

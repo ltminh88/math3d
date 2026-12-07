@@ -102,7 +102,8 @@ describe('planLessonRun', () => {
   it('B44 mix spreads over its source lessons', () => {
     // Attribution via the public lesson table. The oracle is hand-decided from the
     // round-robin design, not computed by the planner: a 10-item run (Q38) has room
-    // for one key from every source that has a plannable key, so it touches them all.
+    // for one key from each of the 7 sources with plannable keys (8, 15, 22, 29, 35,
+    // 40, 42), so it touches them all.
     const mixOf = [8, 15, 22, 29, 35, 40, 41, 42, 43];
     const sourceOf = (key: FactKey): number => {
       const src = mixOf.find((m) => skillsOfLesson(m).includes(key));
@@ -110,10 +111,8 @@ describe('planLessonRun', () => {
       return src;
     };
     const run = planLessonRun(44, {}, mulberry32(7));
-    const sources = new Set(plannableKeys(44).map(sourceOf));
-    expect(sources.size).toBeLessThanOrEqual(10);
     expect(run).toHaveLength(10);
-    expect(new Set(run.map(sourceOf)).size).toBe(sources.size);
+    expect(new Set(run.map(sourceOf)).size).toBe(7);
     expect(run.some((k) => k.startsWith('sk:'))).toBe(true);
   });
 
