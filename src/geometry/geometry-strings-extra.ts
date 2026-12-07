@@ -8,8 +8,6 @@ export const GEOMETRY_EXTRA_VI = {
   circleWheel: 'Bánh xe hình tròn, tâm O.',
   rightAngleObjects:
     'Góc bảng, góc vở và góc kim đồng hồ lúc 3 giờ có trong các góc dưới đây. Dùng ê-ke để kiểm tra.',
-  mostRightObjects:
-    'Góc bảng, góc vở và góc kim đồng hồ có trong các hình dưới đây. Dùng ê-ke kiểm tra các góc của từng hình.',
   countRightClaim: 'Bạn {name} đếm các góc vuông trong hình.',
   stmtRightCount: 'Bạn {name} nói hình này có {n} góc vuông.',
   countMoreRect: 'Bạn {name} muốn có tất cả {target} hình chữ nhật.',
@@ -29,8 +27,6 @@ export const GEOMETRY_EXTRA_EN: Record<keyof typeof GEOMETRY_EXTRA_VI, string> =
   circleWheel: 'A wheel is a circle with centre O.',
   rightAngleObjects:
     'Board corners, notebook corners and clock hands at 3 o’clock are among the angles below. Check them with a set square.',
-  mostRightObjects:
-    'Board corners, notebook corners and clock hands are among the shapes below. Check the corners of each shape with a set square.',
   countRightClaim: '{name} counts the right angles in the shape.',
   stmtRightCount: '{name} says this shape has {n} right angles.',
   countMoreRect: '{name} wants {target} rectangles in all.',

@@ -53,7 +53,6 @@ export const geoCirclePartsForms: GeoGenerator = (rng, tier) => {
 /** Right angles on real objects: a board corner, a notebook corner, clock hands. */
 const RIGHT_KEYS: Readonly<Record<string, string>> = {
   rightAngle: 'rightAngleObjects',
-  mostRight: 'mostRightObjects',
 };
 
 export const geoRightAngleForms: GeoGenerator = (rng, tier) => {
