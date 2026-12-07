@@ -65,7 +65,10 @@ export function quotientDigitsItem(
   const candidates = counts
     .filter((n) => n !== right)
     .map((n) => ({ value: n, misconception: 'near-miss' as const }));
-  const label = (n: number): PromptRef => ({ key: 'digitsLabel', params: { n } });
+  const label = (n: number): PromptRef => ({
+    key: n === 1 ? 'digitsLabelOne' : 'digitsLabel',
+    params: { n },
+  });
   return arithmeticItem(skillId, tier, ref('divDigitsFirst', { a, b }), [
     {
       kind: 'choice',

@@ -238,7 +238,7 @@ export const twa = defineStrings('wrongAnswer', {
       'Bạn dừng sớm một lần chia rồi. Mình xem {a} còn chia {b} được nữa không nhé.',
     remQuotientRemainder:
       'Bạn điền số dư vào ô thương rồi. Thương là số lần chia được, bạn thử lại nhé.',
-    remQuotientZero: 'Thương có chữ số 0 ở giữa, bạn đừng bỏ mất nhé. Mình chia lại từng hàng nhé.',
+    remQuotientZero: 'Thương có chữ số 0, bạn đừng bỏ mất. Mình chia lại từng hàng nhé.',
     remRemainderTooBig:
       'Số dư {w} còn lớn hơn {b} thì vẫn chia tiếp được. Mình chia thêm một lần nữa nhé.',
     remRemainderQuotient:

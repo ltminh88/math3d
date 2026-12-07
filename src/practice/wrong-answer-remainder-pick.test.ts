@@ -3,9 +3,11 @@
 // divisor gets the remainder-too-big line with its own numbers; a dropped zero
 // gets the zero line; any other pick gets the fallback with the item's a and b.
 import { describe, expect, test } from 'vitest';
+import { setLanguage } from '../i18n/i18n';
 import type { Misconception, ReasoningStep } from '../reasoning/reasoning-types';
 import type { PracticeItem } from './practice-scene';
 import { explainWrongAnswer } from './wrong-answer-explanation';
+import { twa } from './wrong-answer-strings';
 
 const opt = (
   id: string,
@@ -64,5 +66,37 @@ describe('explainWrongAnswer — M8 remainder pick', () => {
 
   test('the right pick is never explained', () => {
     expect(explain('o0')).toBeNull();
+  });
+
+  test('a trailing zero dropped (62 : 3 = 20 dư 2, picked 2 dư 2): the line fits, no "ở giữa"', () => {
+    setLanguage('vi');
+    const trailing: PracticeItem = {
+      ...item,
+      story: { key: 'divRemPick', params: { a: 62, b: 3 } },
+      steps: [
+        {
+          kind: 'choice',
+          prompt: { key: 'askRightResult' },
+          options: [
+            opt('o0', 20, 2, true),
+            opt('o1', 2, 2, false, 'dropped-zero'),
+            opt('o2', 19, 5, false, 'remainder-too-big'),
+            opt('o3', 21, 2, false, 'near-miss'),
+          ],
+        },
+      ],
+    };
+    const got = explainWrongAnswer({
+      skillId: 'div-2d-1d-remainder',
+      tier: 1,
+      item: trailing,
+      stepIndex: 0,
+      answer: 'o1',
+      missNumber: 1,
+    });
+    expect(got).toEqual({ key: 'remQuotientZero' });
+    const text = twa('remQuotientZero');
+    expect(text).toContain('chữ số 0');
+    expect(text).not.toContain('ở giữa');
   });
 });

@@ -187,6 +187,7 @@ function tierCheck(skillId: string, item: PracticeItem, tier: SkillTier): void {
     const { q, r } = oracleDivBySubtraction(a, b);
     // M8: the divRemPick shape answers by a choice; its oracle checks q and r.
     if (item.story.key === 'divRemainderCalc') expect(values(item)).toEqual([q, r]);
+    else expect(item.story.key, where).toBe('divRemPick');
     expect(r, where).toBeGreaterThan(0);
     expect(r, where).toBeLessThan(b);
     if (tier === 1) expect(b, where).toBeLessThanOrEqual(3);

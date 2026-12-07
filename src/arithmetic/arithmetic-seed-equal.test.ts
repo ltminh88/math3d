@@ -44,7 +44,7 @@ const PINS: Readonly<Record<string, string>> = {
   'mul-3d-1d': 'a43569da',
   'mul-hundreds-mental': '6a66437f',
   'mul-3d-1d-wp': '763bc317',
-  'div-3d-1d': 'acee6cbf',
+  'div-3d-1d': '1750b3fd',
   'div-3d-1d-remainder': 'bcc231dd',
   'div-hundreds-mental': '85acdd60',
   'div-reduce-times': '01ebaf3d',

@@ -89,7 +89,7 @@ describe('M8 thương có mấy chữ số (exact div skills)', () => {
           expect(correctOf(first.options).map((o) => o.label.params?.n)).toEqual([
             String(q).length,
           ]);
-          expect(first.options.map((o) => num(o.label.params?.n)).sort()).toEqual([
+          expect(first.options.map((o) => num(o.label.params?.n)).sort((x, y) => x - y)).toEqual([
             digits - 2,
             digits - 1,
             digits,
