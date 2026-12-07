@@ -1,4 +1,4 @@
-# Phase M8 — Nhân chia số lớn: 10 dạng (1 PR)
+# Phase M8 — Nhân chia số lớn: 11 dạng (1 PR)
 
 ## Context links
 - `plan.md` · `math-wording-pr-recipe.md` (các bước chung, luật nội dung, Scope Contract chung) · `tests-to-edit.md` (T25, T28)
@@ -6,10 +6,10 @@
 
 ## Overview
 - Ưu tiên: P2 · Trạng thái: pending · Công: 1,5 ngày · Phụ thuộc: M7 · Không bị chặn
-- Mười dạng đặt tính nhân chia: nhân số có 3, 4, 5 chữ số với số có một chữ số; chia hết và chia có dư từ 2 đến 5 chữ số.
+- Mười dạng đặt tính nhân chia: nhân số có 3, 4, 5 chữ số với số có một chữ số; chia hết và chia có dư từ 2 đến 5 chữ số. Thêm `div-reduce-times` (giảm đi một số lần), có trong danh sách `VARIETY_TODO.M8`.
 - Nằm **sau vạch cắt** (dạng tính trần): chỉ làm nếu anh chọn làm hết 70 dạng (Q36).
 
-### Dạng trong PR (10 dạng)
+### Dạng trong PR (11 dạng)
 | Dạng | Bài SGK | Tình huống hiện có | Hướng cho tình huống thứ hai |
 |---|---|---|---|
 | `mul-3d-1d` | T1 B36 | Đặt tính nhân | "Tìm chỗ sai trong bài làm của bạn …" / điền chữ số còn thiếu |
@@ -22,6 +22,7 @@
 | `div-3d-1d-remainder` | T1 B37 | Chia có dư | Như trên |
 | `div-4d-1d-remainder` | T2 B57 | Chia có dư | Như trên |
 | `div-5d-1d-remainder` | T2 B71 | Chia có dư | Như trên |
+| `div-reduce-times` | T1 B37 | "Giảm … đi n lần thì được bao nhiêu …?" | Chọn phép tính (: hay − × +) rồi tính |
 
 Cột cuối là gợi ý để bắt đầu; người làm được đổi nếu có bối cảnh tự nhiên hơn, miễn đúng luật ở recipe.
 
@@ -33,7 +34,7 @@ Cột cuối là gợi ý để bắt đầu; người làm được đổi nế
 - Khoảng số theo bài (đến 100 000); không cần kiểm "đồ vật hợp lý" vì không có đồ vật, nhưng tiếng Việt của câu hỏi vẫn phải tự nhiên.
 
 ## Requirements
-1. Mỗi dạng ở trên có ít nhất 2 tình huống ở cả ba bậc (`countShapes ≥ 2`) và ít nhất 60 câu khác nhau mỗi bậc; bài kiểm M0 xanh sau khi rút 10 dạng khỏi `VARIETY_TODO`.
+1. Mỗi dạng ở trên có ít nhất 2 tình huống ở cả ba bậc (`countShapes ≥ 2`) và ít nhất 60 câu khác nhau mỗi bậc; bài kiểm M0 xanh sau khi rút 11 dạng khỏi `VARIETY_TODO`.
 2. Phép tính, khoảng số, đáp án, id dạng không đổi. Tình huống mới có đủ gợi ý các bậc và lựa chọn sai hợp lý.
 3. Số liệu hợp lý ngoài đời, tiếng Việt tự nhiên, chuỗi có cả vi và en.
 
@@ -42,7 +43,7 @@ Cột cuối là gợi ý để bắt đầu; người làm được đổi nế
 - Mỗi dạng thêm một dòng `FormOption` trỏ tới hàm chung.
 
 ## Related code files
-Sửa: `src/arithmetic/mul-generators.ts`, `div-calc-generators.ts`, `mul-div-large-generators.ts`, `arithmetic-strings-extra.ts`, `arithmetic-seed-equal.test.ts` (10 dòng), `variety-floor-lists.ts`.
+Sửa: `src/arithmetic/mul-generators.ts`, `div-calc-generators.ts`, `mul-div-large-generators.ts`, `arithmetic-strings-extra.ts`, `arithmetic-seed-equal.test.ts` (11 dòng), `variety-floor-lists.ts`.
 Tạo: `src/arithmetic/mul-div-check-forms.ts`, test.
 Xoá: không.
 (Xác nhận lại danh sách bằng `grep` id dạng ở bước 1 của recipe.)
@@ -63,14 +64,14 @@ Theo 10 bước của `math-wording-pr-recipe.md`. Điểm riêng của phase n�
 - [ ] Subagent soát độc lập; anh xem bảng mẫu
 
 ## Success Criteria
-- Bài kiểm M0 xanh với 10 dạng đã rút khỏi danh sách nợ; digest chỉ đổi ở đúng 10 dạng này.
-- PR body có bảng mẫu 100 câu tiếng Việt (10 dạng × 10) và lệnh sinh lại bảng.
+- Bài kiểm M0 xanh với 11 dạng đã rút khỏi danh sách nợ; digest chỉ đổi ở đúng 11 dạng này.
+- PR body có bảng mẫu tiếng Việt và lệnh sinh lại bảng; bảng đầy đủ 11 dạng × 3 bậc ở `reports/m8-arithmetic-b-samples.md`.
 - Người soát độc lập không còn ý kiến chặn về số liệu hoặc câu chữ.
-- Scope Contract — theo Scope Contract chung của recipe. **Changed** thêm: 10 digest; `mul-div-check-forms.ts`. **Will verify** thêm: test riêng của `src/arithmetic/mul-*`, `div-*`; `VARIETY_TODO` rỗng. **Deliberately skipped** thêm: `mul-div-find-error`, `mul-div-large-wp` (đã đủ tình huống).
+- Scope Contract — theo Scope Contract chung của recipe. **Changed** thêm: 11 digest; `mul-div-check-forms.ts`. **Will verify** thêm: test riêng của `src/arithmetic/mul-*`, `div-*`; `VARIETY_TODO` rỗng. **Deliberately skipped** thêm: `mul-div-find-error`, `mul-div-large-wp` (đã đủ tình huống).
 
 ## Risk Assessment
 - Cách hỏi mới trùng ý với `mul-div-find-error` → người soát so bảng mẫu của hai dạng.
-- Digest của cả 10 dạng đổi một lúc: nếu một dạng ngoài danh sách đổi theo thì hàm chung đã làm lệch rng ở chỗ khác → dừng, tìm.
+- Digest của cả 11 dạng đổi một lúc: nếu một dạng ngoài danh sách đổi theo thì hàm chung đã làm lệch rng ở chỗ khác → dừng, tìm.
 
 ## Security Considerations
 - Không có dữ liệu cá nhân, không đụng mã lưu. Không lấy câu, số, hình của SGK.

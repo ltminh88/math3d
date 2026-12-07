@@ -12,7 +12,21 @@ import {
 
 const FALLBACK: WrongAnswerExplanation = { key: 'remFallback' };
 
+/** M8 "bốn bạn, bốn kết quả": the picked "q (dư r)" label names the mistake. */
+function explainRemainderPick(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
+  const a = numParam(ctx.item.story.params, 'a');
+  const b = numParam(ctx.item.story.params, 'b');
+  if (!ctx.option || a === undefined || b === undefined) return null;
+  const r = numParam(ctx.option.label.params, 'r');
+  if (ctx.option.misconception === 'remainder-too-big' && r !== undefined)
+    return { key: 'remRemainderTooBig', params: { w: r, b } };
+  if (ctx.option.misconception === 'dropped-zero') return { key: 'remQuotientZero' };
+  return { key: 'remFallback', params: { a, b } };
+}
+
 function explainRemainderDiv(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
+  if (ctx.item.story.key === 'divRemPick' && ctx.step.kind === 'choice')
+    return explainRemainderPick(ctx);
   if (ctx.step.kind !== 'number') return FALLBACK;
   const params = ctx.item.story.params;
   const a = numParam(params, 'a');

@@ -5,6 +5,7 @@
 // a skill changes its pin in the same commit, on purpose.
 // Re-pinned in Math plan Phase 9: the six 3–5-digit mul/div skills (missing-digit form; the form draw shifts T1 too).
 // Re-pinned in Math plan Phase 12: add-4digit, sub-4digit (mental-round uses round hundreds at T2+).
+// Re-pinned in M8: the eleven large mul/div skills (a second shape one draw in three).
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
@@ -37,25 +38,25 @@ const PINS: Readonly<Record<string, string>> = {
   'mul-tens-mental': '42225283',
   'mul-2d-1d-wp': 'be95ff5b', // R336: class drops 'i:pen' (not in ALL_NOUNS)
   'div-2d-1d': '317b7d06',
-  'div-2d-1d-remainder': '419946e7',
+  'div-2d-1d-remainder': '911933a5',
   'div-tens-mental': 'f1322ec2',
   'div-2d-1d-wp': 'd1848c17',
-  'mul-3d-1d': '11f4a98f',
+  'mul-3d-1d': 'a43569da',
   'mul-hundreds-mental': '6a66437f',
   'mul-3d-1d-wp': '763bc317',
-  'div-3d-1d': 'd6cad52c',
-  'div-3d-1d-remainder': '1757c666',
+  'div-3d-1d': '1750b3fd',
+  'div-3d-1d-remainder': 'bcc231dd',
   'div-hundreds-mental': '85acdd60',
-  'div-reduce-times': 'ae6ec4fd',
+  'div-reduce-times': '01ebaf3d',
   'mul-div-find-error': '077c8a03',
-  'mul-4d-1d': '87f4a372',
+  'mul-4d-1d': 'f31216c3',
   'mul-thousands-mental': '5736ae37',
-  'div-4d-1d': '84d6a471',
-  'div-4d-1d-remainder': '5697e2ff',
+  'div-4d-1d': '33b7b27e',
+  'div-4d-1d-remainder': '90df8b71',
   'div-thousands-mental': '6024fd14',
-  'mul-5d-1d': 'cafd6496',
-  'div-5d-1d': 'c83b89fb',
-  'div-5d-1d-remainder': 'fc58d636',
+  'mul-5d-1d': 'c56d74ed',
+  'div-5d-1d': '69d91561',
+  'div-5d-1d-remainder': 'f6ff72e2',
   'mul-div-large-wp': '178b6e04',
   'mul-chain-operators': '4b5ff44c',
   'add-sub-bug-choice': 'e91ec232',
