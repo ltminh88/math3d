@@ -1,7 +1,7 @@
 // Overlap gate: fails (exit 1) when any own sentence in src/english/content/**
 // equals a sentence of the book's local pack. Prints file:line only, never the
 // sentence. No pack for the book → nothing to check (exit 0).
-// Usage: npx tsx tools/english-pack/check-overlap.mjs --book cec|look [--packs <dir>]
+// Usage: npx tsx tools/english-pack/check-overlap.mjs --book cec|look|look-wb [--packs <dir>]
 import { parseArgs } from 'node:util';
 import { DEFAULT_PACK_DIR, isPackBook, loadLocalPack, readSourceTree } from './local-pack-files.ts';
 import { findSentenceOverlaps, packSentences } from './sentence-overlap.ts';
@@ -12,7 +12,7 @@ const { values } = parseArgs({
   options: { book: { type: 'string' }, packs: { type: 'string', default: DEFAULT_PACK_DIR } },
 });
 if (!isPackBook(values.book)) {
-  console.error('usage: check-overlap.mjs --book cec|look [--packs <dir>]');
+  console.error('usage: check-overlap.mjs --book cec|look|look-wb [--packs <dir>]');
   process.exit(2);
 }
 
