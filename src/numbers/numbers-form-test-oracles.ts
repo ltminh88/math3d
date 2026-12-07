@@ -101,6 +101,10 @@ export const FORM_ORACLE: Record<string, (i: PracticeItem) => void> = {
       expect(digitAtPlace(want, place), `${place} of ${want}`).toBe(d);
     }
   },
+  // M6: the reverse expansion — the number step answers the number the sum makes.
+  expandReverse: (i) => {
+    expect(stepValues(i)).toEqual([evalExpr(s(i, 'sum'))]);
+  },
 };
 
 /** Known terms follow the stated step; each answer is the term at its gap. */
