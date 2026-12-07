@@ -1,5 +1,7 @@
 # Toán: đo lại sau M1–M5 (M9)
 
+**Tóm tắt:** 104/161 dạng toán đã có ít nhất 2 tình huống và 60 câu khác nhau ở cả 3 bậc (trước là 61). Còn 27 dạng chưa đạt, đúng là phần M6–M8 đang chờ anh quyết. Trong một lượt chơi không còn câu lặp.
+
 Đo ngày 2026-12-07 trên `main` `ab0e1858` (đã có M3, PR #198). Luồng toán dừng ở vạch cắt M5 (Q36); M6–M8 chờ anh
 quyết. Số chi tiết: `math-variety-after.md` (từng dạng × bậc, trước → sau) và `repeat-after-variety.md|.json`
 (máy đo lặp). Số trước: `math-variety-before.md` (M0).
