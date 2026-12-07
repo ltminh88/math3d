@@ -12,9 +12,9 @@ import {
   measAreaRectForms,
   measPerimeterPolygonForms,
   measPerimeterRectForms,
-  measTemperatureCompareForms,
   measWpFenceForms,
 } from './m3-measurement-forms';
+import { measTemperatureCompareForms } from './m3-temperature-forms';
 import { measGram, measGramCalc } from './mass-generators';
 import {
   measPerimeterPolygon,
