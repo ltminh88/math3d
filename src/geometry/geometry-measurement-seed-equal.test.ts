@@ -70,6 +70,18 @@ const P11_DIALOG: Readonly<Record<string, string>> = {
   // Question-variety M4 (T29): dialog-only measuring-child situation.
   'meas-ruler-read': '862f1c8e',
   'meas-mm-convert': 'a2b21d12',
+  // Question-variety M3 (T29): dialog-only second situations.
+  'geo-circle-parts': 'dc5be7b8',
+  'geo-right-angle': '65126274',
+  'geo-count-right-angles': '310f4007',
+  'geo-shape-count': 'e0ec6bf2',
+  'geo-collinear': '20c45f17',
+  'meas-perimeter-polygon': 'ed3c1269',
+  'meas-perimeter-rect': '82a9528a',
+  'meas-wp-fence': 'bc32903a',
+  'meas-temperature-compare': '0d566db5',
+  'meas-area-equal': 'ebd7fb08',
+  'meas-area-rect': '0e066df1',
 };
 
 const dialogPin = (id: string) => P11_DIALOG[id] ?? BEFORE_P11[id];

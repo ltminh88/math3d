@@ -108,7 +108,7 @@ function noSquareSplit(rng: Rng, cols: number, rows: number): { ws: number[]; hs
 const prefix = (parts: readonly number[]) =>
   parts.map((_, i) => parts.slice(0, i + 1).reduce((a, b) => a + b, 0));
 
-function rectFigure(rng: Rng, cols: number, rows: number): Seg[] {
+export function rectFigure(rng: Rng, cols: number, rows: number): Seg[] {
   const { ws, hs } = noSquareSplit(rng, cols, rows);
   const xs = prefix(ws);
   const ys = prefix(hs);
@@ -123,7 +123,7 @@ function rectFigure(rng: Rng, cols: number, rows: number): Seg[] {
 }
 
 /** A triangle with `cuts` segments from the apex to the base. */
-function fanFigure(rng: Rng, cuts: number): Seg[] {
+export function fanFigure(rng: Rng, cuts: number): Seg[] {
   const W = GRID_MAX.w;
   const base = shuffle(rng, [1, 2, 3, 4, 5, 6, 7])
     .slice(0, cuts)
@@ -132,7 +132,7 @@ function fanFigure(rng: Rng, cuts: number): Seg[] {
   return [[0, 0, W, 0], ...[0, ...base, W].map((x): Seg => [apex[0], apex[1], x, 0])];
 }
 
-const SIZE: Readonly<
+export const SIZE: Readonly<
   Record<SkillTier, { rect: [number, number]; cuts: number; answer: [number, number] }>
 > = {
   1: { rect: [2, 1], cuts: 1, answer: [3, 3] },

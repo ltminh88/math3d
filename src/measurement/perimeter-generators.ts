@@ -52,7 +52,7 @@ function rectSides(rng: Rng, min = MIN_SIDE): [number, number] {
   return [a, randInt(rng, 1, a - 1)];
 }
 
-const rectScene = (a: number, b: number, unit: 'cm' | 'm', extra = {}) =>
+export const rectScene = (a: number, b: number, unit: 'cm' | 'm', extra = {}) =>
   scene({ kind: 'rect', width: a, height: b, unit, showWidth: true, showHeight: true, ...extra });
 
 export const measPerimeterRect: GeoGenerator = (rng, tier) => {

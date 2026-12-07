@@ -58,7 +58,8 @@ export function explainArea(ctx: WrongAnswerContext): WrongAnswerExplanation | n
       if (ctx.option?.misconception === 'wrong-unit') return { key: 'areaWrongUnit' };
       return ctx.option ? FALLBACK : null;
     }
-    if (key === 'askBigger') {
+    // meas-area-equal tiers 1+3 (legacy 'askBigger', paper 'askPaperBigger').
+    if (key === 'askBigger' || key === 'askPaperBigger') {
       const label = ctx.option?.label;
       if (!label) return null;
       if (b === undefined) return FALLBACK;
@@ -81,8 +82,9 @@ export function explainArea(ctx: WrongAnswerContext): WrongAnswerExplanation | n
   if (ctx.step.kind !== 'number') return FALLBACK;
   const w = ctx.wrongNumber;
   if (w === undefined) return null;
-  if (key === 'askAreaMore') {
-    // meas-area-equal tier 2: one number step, the difference.
+  if (key === 'askAreaMore' || key === 'askPaperMore') {
+    // meas-area-equal tier 2 (legacy 'askAreaMore', paper 'askPaperMore'):
+    // one number step, the difference.
     if (b === undefined) return FALLBACK;
     if (w === a) return { key: 'areaForgotSub', params: { a, b } };
     if (w === a + b) return { key: 'areaAddInstead' };

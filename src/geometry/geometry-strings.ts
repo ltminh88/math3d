@@ -4,6 +4,7 @@ import { defineStrings } from '../i18n/i18n';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { POINT_PATH_EN, POINT_PATH_VI } from './geometry-point-path-strings';
 import { SOLID_SHAPE_EN, SOLID_SHAPE_VI } from './geometry-solid-shape-strings';
+import { GEOMETRY_EXTRA_EN, GEOMETRY_EXTRA_VI } from './geometry-strings-extra';
 
 const vi = {
   midFind: 'Đoạn thẳng AB dài {len} cm. M là trung điểm của đoạn thẳng AB.',
@@ -90,6 +91,7 @@ const vi = {
   u_degC: '°C',
   ...POINT_PATH_VI,
   ...SOLID_SHAPE_VI,
+  ...GEOMETRY_EXTRA_VI,
 };
 
 const en: Record<keyof typeof vi, string> = {
@@ -156,6 +158,7 @@ const en: Record<keyof typeof vi, string> = {
   pickUnit: 'Pick the right unit for the answer:',
   ...POINT_PATH_EN,
   ...SOLID_SHAPE_EN,
+  ...GEOMETRY_EXTRA_EN,
 };
 
 const gs = defineStrings('geometry', { vi, en });

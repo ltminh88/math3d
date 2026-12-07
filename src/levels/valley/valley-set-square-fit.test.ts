@@ -49,11 +49,14 @@ describe('ê-ke fit (pure)', () => {
           } else if (item.scene.kind === 'shapes' && item.scene.shapes.length === 1) {
             const step = item.steps[0];
             const answer =
-              step?.kind === 'number'
-                ? step.answer
-                : Number(
-                    step?.kind === 'choice' && step.options.find((o) => o.correct)?.label.params?.n,
-                  );
+              step?.kind === 'verdict'
+                ? (item.work[0] ?? 0)
+                : step?.kind === 'number'
+                  ? step.answer
+                  : Number(
+                      step?.kind === 'choice' &&
+                        step.options.find((o) => o.correct)?.label.params?.n,
+                    );
             expect(corners.filter((c) => c.fits)).toHaveLength(answer);
           }
         }
