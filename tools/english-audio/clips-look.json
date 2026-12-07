@@ -707,10 +707,6 @@
       "text": "cat",
       "hash": "1fd6647cab41"
     },
-    "ice": {
-      "text": "ice",
-      "hash": "e4523e497111"
-    },
     "lion": {
       "text": "lion",
       "hash": "63e09342ea0f"
@@ -1098,10 +1094,6 @@
     "what-can-a-sheep-do-a-sheep-can-jump": {
       "text": "What can a sheep do? A sheep can jump",
       "hash": "8658a1bcb408"
-    },
-    "what-can-t-a-chicken-do-a-chicken-can-t-swim": {
-      "text": "What can't a chicken do? A chicken can't swim",
-      "hash": "176b8db6b241"
     },
     "what-can-a-goat-do-a-goat-can-climb": {
       "text": "What can a goat do? A goat can climb",
@@ -5123,10 +5115,6 @@
       "text": "Yes, there are. Are there any islands",
       "hash": "d47ab158a2c9"
     },
-    "yes-there-is-is-there-a-cinema": {
-      "text": "Yes, there is. Is there a cinema",
-      "hash": "c86220e67a05"
-    },
     "yes-there-is-is-there-a-museum": {
       "text": "Yes, there is. Is there a museum",
       "hash": "35d9034c54c7"
@@ -5142,10 +5130,6 @@
     "yes-they-are-are-these-your-jeans": {
       "text": "Yes, they are. Are these your jeans",
       "hash": "94de1e8b061a"
-    },
-    "yes-they-are-are-these-your-skirts": {
-      "text": "Yes, they are. Are these your skirts",
-      "hash": "0da6a4c4194c"
     },
     "what-is-in-the-town-there-are-museums": {
       "text": "What is in the town? There are museums",

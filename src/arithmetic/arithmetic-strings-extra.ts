@@ -1,6 +1,7 @@
-// Arithmetic extra strings (M2, M7 question variety): second situations for the
-// mul/div word problems and for the bare add/sub, chain and table skills. Merged
-// into the arithmetic strings table; the en mirror carries the same keys as vi.
+// Arithmetic extra strings (M2, M7, M8 question variety): second situations for the
+// mul/div word problems, the bare add/sub, chain and table skills, and the large
+// mul/div calculations. Merged into the arithmetic strings table; the en mirror
+// must carry exactly the same keys as vi.
 export const arithmeticExtraStrings = {
   vi: {
     // R328 B2: "xếp các {item}" — the bare "xếp {item}" reads as one item.
@@ -76,6 +77,20 @@ export const arithmeticExtraStrings = {
     optTeamOne: 'Tổ Một',
     optTeamTwo: 'Tổ Hai',
     optTeamsEqual: 'Hai tổ bằng nhau',
+    // M8: second shapes of the large mul/div calculations (mul-div-check-forms.ts).
+    checkFindDividend: 'Tìm số bị chia: □ : {b} = {a}.',
+    askDividend: 'Số bị chia là số nào?',
+    divDigitsFirst: 'Cho phép chia {a} : {b}.',
+    askQuotientDigits: 'Chưa cần tính hết, thương có mấy chữ số?',
+    digitsLabel: '{n} chữ số',
+    digitsLabelOne: '1 chữ số',
+    askQuotientNow: 'Bây giờ bạn tính xem thương bằng bao nhiêu?',
+    divRemPick: 'Bốn bạn cùng tính {a} : {b} và ra bốn kết quả khác nhau.',
+    askRightResult: 'Kết quả nào đúng?',
+    quotRemLabel: '{q} (dư {r})',
+    reduceTimesOp: 'Giảm {a} {unit} đi {b} lần thì được bao nhiêu {unit}?',
+    askWhichCalc: 'Để tìm kết quả, ta làm phép tính nào?',
+    askResultUnit: 'Kết quả là bao nhiêu {unit}?',
   },
   en: {
     wpMulRows: '{name} lines up {item} in {n} rows, with {per} {item} in each row.',
@@ -143,5 +158,18 @@ export const arithmeticExtraStrings = {
     optTeamOne: 'Team One',
     optTeamTwo: 'Team Two',
     optTeamsEqual: 'Both teams have the same',
+    checkFindDividend: 'Find the dividend: □ : {b} = {a}.',
+    askDividend: 'Which number is the dividend?',
+    divDigitsFirst: 'Here is a division: {a} : {b}.',
+    askQuotientDigits: 'Before working it all out: how many digits does the quotient have?',
+    digitsLabel: '{n} digits',
+    digitsLabelOne: '1 digit',
+    askQuotientNow: 'Now work it out: what is the quotient?',
+    divRemPick: 'Four friends work out {a} : {b} and get four different results.',
+    askRightResult: 'Which result is right?',
+    quotRemLabel: '{q} (remainder {r})',
+    reduceTimesOp: 'Make {a} {unit} {b} times smaller. How many {unit} is that?',
+    askWhichCalc: 'Which calculation finds the result?',
+    askResultUnit: 'How many {unit} is the result?',
   },
 };

@@ -79,17 +79,7 @@ export const VARIETY_TODO: Readonly<Record<VarietyPhase, readonly string[]>> = {
   // ≥ 60 distinct per tier) — removed from the list, TODO_CEILING 27 → 19.
   // add-sub-column already met the floor and was never listed.
   M7: [],
-  M8: [
-    'mul-3d-1d',
-    'mul-4d-1d',
-    'mul-5d-1d',
-    'div-3d-1d',
-    'div-4d-1d',
-    'div-5d-1d',
-    'div-2d-1d-remainder',
-    'div-3d-1d-remainder',
-    'div-4d-1d-remainder',
-    'div-5d-1d-remainder',
-    'div-reduce-times',
-  ],
+  // M8 done: the 11 large mul/div forms meet the floor (≥ 2 shapes, ≥ 60
+  // distinct per tier) — removed from the list, TODO_CEILING 27 → 16.
+  M8: [],
 };

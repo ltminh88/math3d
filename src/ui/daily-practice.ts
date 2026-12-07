@@ -11,6 +11,7 @@ import { DAILY_FINISH_COINS, dailyCountedToday } from '../learning/daily-streak'
 import type { FactKey } from '../learning/fact-key';
 import type { FactStat } from '../learning/learning-types';
 import { DAILY_PLAY_KEY } from '../learning/replay-pay';
+import { runStartSeeds } from '../learning/run-start-seed';
 import { isLevelRunning } from '../levels/shared/level-gates';
 import type { GameStore } from '../store/game-store-api';
 import { activeLearner } from './active-learner';
@@ -91,7 +92,10 @@ export function openDailyPractice(): void {
     openDialog(td('title'), `<p class="dialog-copy">${td(lockedLine(access))}</p>`, 'daily');
     return;
   }
-  startDailyRun(store, keys, today, seed);
+  // The set stays the day's set; the items re-draw on each start of the day, so a set
+  // left before an answer (nothing committed) never shows the same item again.
+  const itemSeed = runStartSeeds.seedFor(`${snapshot.profile.id}:daily:${today}`, seed);
+  startDailyRun(store, keys, today, itemSeed);
 }
 
 function startDailyRun(store: GameStore, keys: FactKey[], today: number, seed: number): void {
