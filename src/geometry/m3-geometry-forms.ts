@@ -152,8 +152,8 @@ const remapCollinearStep = (step: ReasoningStep): ReasoningStep => {
     return { ...step, prompt: ref('askColFencePick') };
   if (step.kind === 'verdict' && step.statement.key === 'stmtCol')
     return { ...step, statement: ref('stmtColFence', { ...step.statement.params }) };
-  if (step.kind === 'number' && step.prompt.key === 'askColCount')
-    return { ...step, prompt: ref('askColFenceCount') };
+  // The tier-3 count step is a choice step, not a number step.
+  if (step.prompt.key === 'askColCount') return { ...step, prompt: ref('askColFenceCount') };
   return step;
 };
 

@@ -75,13 +75,13 @@ const P11_DIALOG: Readonly<Record<string, string>> = {
   'geo-right-angle': '65126274',
   'geo-count-right-angles': '310f4007',
   'geo-shape-count': 'e0ec6bf2',
-  'geo-collinear': 'a0de0967',
+  'geo-collinear': '578e1edf',
   'meas-perimeter-polygon': '2d12c7db',
   'meas-perimeter-rect': '82a9528a',
-  'meas-wp-fence': '04476841',
-  'meas-temperature-compare': 'bfa9359e',
+  'meas-wp-fence': '9b9b6e69',
+  'meas-temperature-compare': '968a11e0',
   'meas-area-equal': '58890548',
-  'meas-area-rect': 'c7cadb74',
+  'meas-area-rect': '5859f728',
 };
 
 const dialogPin = (id: string) => P11_DIALOG[id] ?? BEFORE_P11[id];

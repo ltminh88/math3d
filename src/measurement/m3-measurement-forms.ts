@@ -31,6 +31,15 @@ const remap = (item: GeoItem, keys: Readonly<Record<string, string>>): GeoItem =
   return { ...item, story: ref(key, { ...item.story.params }) };
 };
 
+/** Swap a step's question so it names the new story's object, not the legacy
+ * one (the bed has edging, not a fence; the tile is not a cardboard sheet). */
+const remapPrompts = (item: GeoItem, prompts: Readonly<Record<string, string>>): GeoItem => ({
+  ...item,
+  steps: item.steps.map((s) =>
+    prompts[s.prompt.key] ? { ...s, prompt: ref(prompts[s.prompt.key] as string) } : s,
+  ),
+});
+
 /** The fence as edging a flower bed (the gate becomes a path). */
 const FENCE_KEYS: Readonly<Record<string, string>> = {
   fence: 'fenceBed',
@@ -38,10 +47,15 @@ const FENCE_KEYS: Readonly<Record<string, string>> = {
   fenceWall: 'fenceBedWall',
 };
 
+const FENCE_PROMPTS: Readonly<Record<string, string>> = {
+  askPerimM: 'askPerimBed',
+  askFence: 'askBedEdge',
+};
+
 export const measWpFenceForms: GeoGenerator = (rng, tier) => {
   const story = asStory(rng, tier);
   const item = measWpFence(rng, tier);
-  return story ? remap(item, FENCE_KEYS) : item;
+  return story ? remapPrompts(remap(item, FENCE_KEYS), FENCE_PROMPTS) : item;
 };
 
 /** Two paper sheets made of 1 cm² squares, instead of two abstract shapes. */
@@ -64,8 +78,12 @@ const TILE_KEYS: Readonly<Record<string, string>> = {
   rectCut: 'rectTileCut',
 };
 
+const TILE_PROMPTS: Readonly<Record<string, string>> = {
+  askRectArea: 'askTileArea',
+};
+
 export const measAreaRectForms: GeoGenerator = (rng, tier) => {
   const story = asStory(rng, tier);
   const item = measAreaRect(rng, tier);
-  return story ? remap(item, TILE_KEYS) : item;
+  return story ? remapPrompts(remap(item, TILE_KEYS), TILE_PROMPTS) : item;
 };

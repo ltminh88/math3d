@@ -45,7 +45,7 @@ const temperatureCompareSamePlace = (rng: Rng, tier: SkillTier): GeoItem => {
       'meas-temperature-compare',
       tier,
       ref('tempSameDay', { place }),
-      [numberStep(ref('askTempDiff'), evening - morning)],
+      [numberStep(ref('askTempDiffDay'), evening - morning)],
       s,
       'degC',
     );
@@ -68,8 +68,8 @@ const temperatureCompareSamePlace = (rng: Rng, tier: SkillTier): GeoItem => {
     const readings = DAY_LABELS.map((label, i) => ({ label, value: values[i] as number }));
     const s = scene({ kind: 'thermometers', minorStep: 1, readings }, 32);
     const steps: ReasoningStep[] = [
-      { kind: 'choice', prompt: ref('askHottest'), options },
-      numberStep(ref('askTempDiff'), Math.max(...values) - Math.min(...values)),
+      { kind: 'choice', prompt: ref('askHottestDay'), options },
+      numberStep(ref('askTempDiffDays'), Math.max(...values) - Math.min(...values)),
     ];
     return geoItem(
       'meas-temperature-compare',
@@ -103,8 +103,8 @@ const temperatureCompareSamePlace = (rng: Rng, tier: SkillTier): GeoItem => {
   ];
   const s = scene({ kind: 'thermometers', minorStep: 1, readings }, 32);
   const steps: ReasoningStep[] = [
-    { kind: 'choice', prompt: ref('askBiggerDrop'), options },
-    numberStep(ref('askDropDiff'), Math.abs(dx - dy)),
+    { kind: 'choice', prompt: ref('askBiggerDropDay'), options },
+    numberStep(ref('askDropDiffDays'), Math.abs(dx - dy)),
   ];
   return geoItem(
     'meas-temperature-compare',
