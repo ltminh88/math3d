@@ -1865,7 +1865,7 @@
     "seed": false
   },
   {
-    "text": "What is in the town? There's a museum",
+    "text": "What is in the town? There are museums",
     "kind": "sentence",
     "seed": false
   },
@@ -1910,7 +1910,7 @@
     "seed": false
   },
   {
-    "text": "What can a donkey do? A donkey can walk",
+    "text": "What can't a chicken do? A chicken can't fly",
     "kind": "sentence",
     "seed": false
   },
@@ -1995,7 +1995,7 @@
     "seed": false
   },
   {
-    "text": "Do you like it? I like bananas",
+    "text": "Do you like it? I like grapes",
     "kind": "sentence",
     "seed": false
   },
@@ -2400,7 +2400,7 @@
     "seed": false
   },
   {
-    "text": "Yes, there is. Is there a cinema",
+    "text": "No, there isn't. Is there a cinema",
     "kind": "sentence",
     "seed": false
   },
@@ -2450,7 +2450,7 @@
     "seed": false
   },
   {
-    "text": "Yes, it can. Can a donkey walk",
+    "text": "No, it can't. Can a chicken fly",
     "kind": "sentence",
     "seed": false
   },
@@ -2495,7 +2495,7 @@
     "seed": false
   },
   {
-    "text": "Yes, they are. Are these your skirts",
+    "text": "No, they aren't. Are these your skirts",
     "kind": "sentence",
     "seed": false
   },
@@ -2630,12 +2630,12 @@
     "seed": false
   },
   {
-    "text": "Yes, I can. Can you walk",
+    "text": "Yes, I can. Can you fish",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "Yes, I can. Can you talk",
+    "text": "Yes, I can. Can you cook",
     "kind": "sentence",
     "seed": false
   },
@@ -3790,7 +3790,7 @@
     "seed": false
   },
   {
-    "text": "There's a museum.",
+    "text": "There are museums.",
     "kind": "sentence",
     "seed": false
   },
@@ -3880,7 +3880,7 @@
     "seed": false
   },
   {
-    "text": "A donkey can walk.",
+    "text": "A chicken can't fly.",
     "kind": "sentence",
     "seed": false
   },
@@ -3925,7 +3925,7 @@
     "seed": false
   },
   {
-    "text": "Can a donkey walk?",
+    "text": "Can a chicken fly?",
     "kind": "sentence",
     "seed": false
   },
@@ -4055,7 +4055,7 @@
     "seed": false
   },
   {
-    "text": "I like bananas.",
+    "text": "I like grapes.",
     "kind": "sentence",
     "seed": false
   },
@@ -4285,12 +4285,12 @@
     "seed": false
   },
   {
-    "text": "Can you walk?",
+    "text": "Can you fish?",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "Can you talk?",
+    "text": "Can you cook?",
     "kind": "sentence",
     "seed": false
   },

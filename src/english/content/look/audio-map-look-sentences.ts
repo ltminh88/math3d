@@ -7,8 +7,8 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'A banana is yellow.': '/english-audio/look/a-banana-is-yellow-9890f211.mp3',
   'A bee is very small.': '/english-audio/look/a-bee-is-very-small-0f72d297.mp3',
   'A bird can sing.': '/english-audio/look/a-bird-can-sing-e3905f01.mp3',
+  "A chicken can't fly.": '/english-audio/look/a-chicken-can-t-fly-dee05c12.mp3',
   'A crab is on the sand.': '/english-audio/look/a-crab-is-on-the-sand-6c7ceb3a.mp3',
-  'A donkey can walk.': '/english-audio/look/a-donkey-can-walk-b41ef521.mp3',
   'A duck can swim.': '/english-audio/look/a-duck-can-swim-167ab469.mp3',
   "A duck can't climb.": '/english-audio/look/a-duck-can-t-climb-2df68952.mp3',
   'A goat can climb.': '/english-audio/look/a-goat-can-climb-4bb075f4.mp3',
@@ -36,7 +36,7 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'Are these your socks?': '/english-audio/look/are-these-your-socks-a4541d08.mp3',
   'Are these your sunglasses?': '/english-audio/look/are-these-your-sunglasses-0c5fc56c.mp3',
   'Can a bird sing?': '/english-audio/look/can-a-bird-sing-81bc7d96.mp3',
-  'Can a donkey walk?': '/english-audio/look/can-a-donkey-walk-644eea60.mp3',
+  'Can a chicken fly?': '/english-audio/look/can-a-chicken-fly-7bdb495f.mp3',
   'Can a duck climb?': '/english-audio/look/can-a-duck-climb-6983d69d.mp3',
   'Can a duck swim?': '/english-audio/look/can-a-duck-swim-a8e29e30.mp3',
   'Can a goat climb?': '/english-audio/look/can-a-goat-climb-6beddd3d.mp3',
@@ -45,14 +45,14 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'Can a rabbit jump?': '/english-audio/look/can-a-rabbit-jump-38258c53.mp3',
   'Can a sheep jump?': '/english-audio/look/can-a-sheep-jump-9628e7ee.mp3',
   'Can you climb?': '/english-audio/look/can-you-climb-0290a3f5.mp3',
+  'Can you cook?': '/english-audio/look/can-you-cook-ebdd310e.mp3',
   'Can you dance?': '/english-audio/look/can-you-dance-bff498a6.mp3',
+  'Can you fish?': '/english-audio/look/can-you-fish-e9a4b2ca.mp3',
   'Can you fly?': '/english-audio/look/can-you-fly-9738c3c9.mp3',
   'Can you jump?': '/english-audio/look/can-you-jump-c496ec50.mp3',
   'Can you run?': '/english-audio/look/can-you-run-e8aec1fa.mp3',
   'Can you sing?': '/english-audio/look/can-you-sing-da232d20.mp3',
   'Can you swim?': '/english-audio/look/can-you-swim-acb41535.mp3',
-  'Can you talk?': '/english-audio/look/can-you-talk-0919ee6f.mp3',
-  'Can you walk?': '/english-audio/look/can-you-walk-2b575dbc.mp3',
   'Dad has a big kite.': '/english-audio/look/dad-has-a-big-kite-28e92ac8.mp3',
   'Do you like apples?': '/english-audio/look/do-you-like-apples-06bc4cd8.mp3',
   'Do you like bread?': '/english-audio/look/do-you-like-bread-3b7bbeb9.mp3',
@@ -67,9 +67,8 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   "Do you like it? I don't like soup":
     '/english-audio/look/do-you-like-it-i-don-t-like-soup-d627871a.mp3',
   'Do you like it? I like apples': '/english-audio/look/do-you-like-it-i-like-apples-9b08406f.mp3',
-  'Do you like it? I like bananas':
-    '/english-audio/look/do-you-like-it-i-like-bananas-b744bfe8.mp3',
   'Do you like it? I like bread': '/english-audio/look/do-you-like-it-i-like-bread-b25db9b9.mp3',
+  'Do you like it? I like grapes': '/english-audio/look/do-you-like-it-i-like-grapes-52e2ba24.mp3',
   'Do you like it? I like juice': '/english-audio/look/do-you-like-it-i-like-juice-d6d6be0c.mp3',
   'Do you like it? I like milk': '/english-audio/look/do-you-like-it-i-like-milk-ecad7d14.mp3',
   'Do you like it? I like pizza': '/english-audio/look/do-you-like-it-i-like-pizza-83f98472.mp3',
@@ -182,9 +181,9 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'I hug the baby.': '/english-audio/look/i-hug-the-baby-96a7ab12.mp3',
   'I kick the ball.': '/english-audio/look/i-kick-the-ball-bd429d0a.mp3',
   'I like apples.': '/english-audio/i-like-apples-e3bd4913.mp3',
-  'I like bananas.': '/english-audio/look/i-like-bananas-40c9abc6.mp3',
   'I like bread.': '/english-audio/look/i-like-bread-73326c5b.mp3',
   'I like bread and milk.': '/english-audio/look/i-like-bread-and-milk-ee9e0fab.mp3',
+  'I like grapes.': '/english-audio/look/i-like-grapes-40f70c0a.mp3',
   'I like ice cream.': '/english-audio/look/i-like-ice-cream-7b6ba64d.mp3',
   'I like juice.': '/english-audio/look/i-like-juice-ec2f4f4c.mp3',
   'I like milk.': '/english-audio/look/i-like-milk-b27413e0.mp3',
@@ -450,6 +449,8 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   "No, I don't. Do you like eggs": '/english-audio/look/no-i-don-t-do-you-like-eggs-9a404537.mp3',
   "No, I don't. Do you like fish": '/english-audio/look/no-i-don-t-do-you-like-fish-ef342d90.mp3',
   "No, I don't. Do you like soup": '/english-audio/look/no-i-don-t-do-you-like-soup-4d9f7d76.mp3',
+  "No, it can't. Can a chicken fly":
+    '/english-audio/look/no-it-can-t-can-a-chicken-fly-b2e0baa4.mp3',
   "No, it can't. Can a duck climb": '/english-audio/look/no-it-can-t-can-a-duck-climb-550c0648.mp3',
   "No, it can't. Can a pig fly": '/english-audio/look/no-it-can-t-can-a-pig-fly-b3a8c132.mp3',
   "No, there aren't. Are there any flippers":
@@ -458,6 +459,10 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/no-there-aren-t-are-there-any-masks-334fa8a7.mp3',
   "No, there aren't. Are there any sharks":
     '/english-audio/look/no-there-aren-t-are-there-any-sharks-acd4de1d.mp3',
+  "No, there isn't. Is there a cinema":
+    '/english-audio/look/no-there-isn-t-is-there-a-cinema-bed5c128.mp3',
+  "No, they aren't. Are these your skirts":
+    '/english-audio/look/no-they-aren-t-are-these-your-skirts-5a76a635.mp3',
   'Our house is very big.': '/english-audio/look/our-house-is-very-big-2ffb4860.mp3',
   'Please open the door.': '/english-audio/look/please-open-the-door-5bdac2aa.mp3',
   'She has a big bag.': '/english-audio/look/she-has-a-big-bag-d41b4adb.mp3',
@@ -554,6 +559,7 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'There are four turtles.': '/english-audio/look/there-are-four-turtles-b44a15d0.mp3',
   'There are four whales.': '/english-audio/look/there-are-four-whales-6f3b45df.mp3',
   'There are four windows.': '/english-audio/look/there-are-four-windows-743f2570.mp3',
+  'There are museums.': '/english-audio/look/there-are-museums-a039d1b0.mp3',
   'There are shops.': '/english-audio/look/there-are-shops-fd134ed2.mp3',
   'There are three bags.': '/english-audio/look/there-are-three-bags-d47669ef.mp3',
   'There are three balloons.': '/english-audio/look/there-are-three-balloons-c8023a03.mp3',
@@ -685,7 +691,6 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   "There's a kite.": '/english-audio/look/there-s-a-kite-79b11580.mp3',
   "There's a lemon.": '/english-audio/look/there-s-a-lemon-94d20e33.mp3',
   "There's a library.": '/english-audio/look/there-s-a-library-01013d0c.mp3',
-  "There's a museum.": '/english-audio/look/there-s-a-museum-d538b334.mp3',
   "There's a park.": '/english-audio/look/there-s-a-park-5469b59b.mp3',
   "There's a pencil.": '/english-audio/look/there-s-a-pencil-87b5c01b.mp3',
   "There's a pig.": '/english-audio/look/there-s-a-pig-27c5ec66.mp3',
@@ -814,8 +819,6 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/what-body-part-is-this-this-is-my-nose-8cbd9998.mp3',
   'What can a bird do? A bird can sing':
     '/english-audio/look/what-can-a-bird-do-a-bird-can-sing-41ebb697.mp3',
-  'What can a donkey do? A donkey can walk':
-    '/english-audio/look/what-can-a-donkey-do-a-donkey-can-walk-b59dbc6e.mp3',
   'What can a duck do? A duck can swim':
     '/english-audio/look/what-can-a-duck-do-a-duck-can-swim-3ecec536.mp3',
   'What can a goat do? A goat can climb':
@@ -826,6 +829,8 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/what-can-a-rabbit-do-a-rabbit-can-jump-eed4508f.mp3',
   'What can a sheep do? A sheep can jump':
     '/english-audio/look/what-can-a-sheep-do-a-sheep-can-jump-8658a1bc.mp3',
+  "What can't a chicken do? A chicken can't fly":
+    '/english-audio/look/what-can-t-a-chicken-do-a-chicken-can-t-fly-b3d5c013.mp3',
   "What can't a duck do? A duck can't climb":
     '/english-audio/look/what-can-t-a-duck-do-a-duck-can-t-climb-3e7706fb.mp3',
   "What can't a pig do? A pig can't fly":
@@ -886,6 +891,8 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'What is in the bag?': '/english-audio/look/what-is-in-the-bag-de1e6890.mp3',
   'What is in the box?': '/english-audio/look/what-is-in-the-box-629fb7b2.mp3',
   'What is in the kitchen?': '/english-audio/look/what-is-in-the-kitchen-d8132540.mp3',
+  'What is in the town? There are museums':
+    '/english-audio/look/what-is-in-the-town-there-are-museums-f64ddb72.mp3',
   'What is in the town? There are shops':
     '/english-audio/look/what-is-in-the-town-there-are-shops-37d3b323.mp3',
   "What is in the town? There's a bank":
@@ -894,8 +901,6 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/what-is-in-the-town-there-s-a-hospital-5a88c361.mp3',
   "What is in the town? There's a library":
     '/english-audio/look/what-is-in-the-town-there-s-a-library-4eab4cdd.mp3',
-  "What is in the town? There's a museum":
-    '/english-audio/look/what-is-in-the-town-there-s-a-museum-207131f5.mp3',
   "What is in the town? There's a park":
     '/english-audio/look/what-is-in-the-town-there-s-a-park-d59df87f.mp3',
   "What is in the town? There's a school":
@@ -1039,13 +1044,13 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/yes-he-is-is-this-his-grandpa-b1e7e1be.mp3',
   'Yes, he is. Is this his uncle': '/english-audio/look/yes-he-is-is-this-his-uncle-adbabee0.mp3',
   'Yes, I can. Can you climb': '/english-audio/look/yes-i-can-can-you-climb-71142120.mp3',
+  'Yes, I can. Can you cook': '/english-audio/look/yes-i-can-can-you-cook-cff52037.mp3',
   'Yes, I can. Can you dance': '/english-audio/look/yes-i-can-can-you-dance-0d16c07a.mp3',
+  'Yes, I can. Can you fish': '/english-audio/look/yes-i-can-can-you-fish-7a416061.mp3',
   'Yes, I can. Can you jump': '/english-audio/look/yes-i-can-can-you-jump-8cd31869.mp3',
   'Yes, I can. Can you run': '/english-audio/look/yes-i-can-can-you-run-e3072029.mp3',
   'Yes, I can. Can you sing': '/english-audio/look/yes-i-can-can-you-sing-63044910.mp3',
   'Yes, I can. Can you swim': '/english-audio/look/yes-i-can-can-you-swim-c3b0c5bc.mp3',
-  'Yes, I can. Can you talk': '/english-audio/look/yes-i-can-can-you-talk-77a0120f.mp3',
-  'Yes, I can. Can you walk': '/english-audio/look/yes-i-can-can-you-walk-95e70251.mp3',
   'Yes, I do. Do you like apples': '/english-audio/look/yes-i-do-do-you-like-apples-ad002c88.mp3',
   'Yes, I do. Do you like bread': '/english-audio/look/yes-i-do-do-you-like-bread-d7f6aa35.mp3',
   'Yes, I do. Do you like cake': '/english-audio/look/yes-i-do-do-you-like-cake-865eef2e.mp3',
@@ -1053,7 +1058,6 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'Yes, I do. Do you like juice': '/english-audio/look/yes-i-do-do-you-like-juice-60bdacda.mp3',
   'Yes, I do. Do you like milk': '/english-audio/look/yes-i-do-do-you-like-milk-538c8a73.mp3',
   'Yes, it can. Can a bird sing': '/english-audio/look/yes-it-can-can-a-bird-sing-20167e9e.mp3',
-  'Yes, it can. Can a donkey walk': '/english-audio/look/yes-it-can-can-a-donkey-walk-e79094c5.mp3',
   'Yes, it can. Can a duck swim': '/english-audio/look/yes-it-can-can-a-duck-swim-b95d5728.mp3',
   'Yes, it can. Can a goat climb': '/english-audio/look/yes-it-can-can-a-goat-climb-ffe0c810.mp3',
   'Yes, it can. Can a horse run': '/english-audio/look/yes-it-can-can-a-horse-run-15ce3398.mp3',
@@ -1114,8 +1118,6 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'Yes, there are. Are there any turtles':
     '/english-audio/look/yes-there-are-are-there-any-turtles-e5c7a3f2.mp3',
   'Yes, there is. Is there a bank': '/english-audio/look/yes-there-is-is-there-a-bank-b2858e77.mp3',
-  'Yes, there is. Is there a cinema':
-    '/english-audio/look/yes-there-is-is-there-a-cinema-c86220e6.mp3',
   'Yes, there is. Is there a hospital':
     '/english-audio/look/yes-there-is-is-there-a-hospital-c1489f80.mp3',
   'Yes, there is. Is there a library':
@@ -1140,8 +1142,6 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/yes-they-are-are-these-your-pants-c1ca2045.mp3',
   'Yes, they are. Are these your shoes':
     '/english-audio/look/yes-they-are-are-these-your-shoes-15b34383.mp3',
-  'Yes, they are. Are these your skirts':
-    '/english-audio/look/yes-they-are-are-these-your-skirts-0da6a4c4.mp3',
   'Yes, they are. Are these your socks':
     '/english-audio/look/yes-they-are-are-these-your-socks-e90ef6f9.mp3',
   'Yes, they are. Are these your sunglasses':
