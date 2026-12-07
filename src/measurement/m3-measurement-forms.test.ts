@@ -145,9 +145,16 @@ describe('M3 measurement forms', () => {
         expect(scene.sides[1], `${where} opposite sides are equal`).toBe(scene.sides[3]);
         if (item.story.key === 'perimCardMissing') {
           expect(Number(item.story.params?.p), `${where} story perimeter`).toBe(p);
-          const hidden = scene.hidden[0] as number;
-          expect(numericAnswer(item.steps[0] as ReasoningStep), `${where} missing side`).toBe(
-            scene.sides[hidden],
+          // R351 nit 2: the perimeter and one side are given, the other side
+          // is asked — both copies of it are hidden, and it differs from the
+          // shown side, so the answer is not readable off the figure.
+          expect(scene.hidden, `${where} both copies of the asked side hidden`).toEqual([1, 3]);
+          expect(Number(item.story.params?.a), `${where} shown side`).toBe(scene.sides[0]);
+          expect(scene.sides[0], `${where} the two lengths differ`).not.toBe(scene.sides[1]);
+          const answer = numericAnswer(item.steps[0] as ReasoningStep);
+          expect(answer, `${where} missing side`).toBe(scene.sides[1]);
+          expect(answer, `${where} missing side from the perimeter`).toBe(
+            p / 2 - Number(item.story.params?.a),
           );
         } else {
           expect(numericAnswer(item.steps[0] as ReasoningStep), `${where} perimeter`).toBe(p);

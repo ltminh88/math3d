@@ -7,7 +7,7 @@
 // reads them.
 export const MEASUREMENT_EXTRA_VI = {
   perimCard: 'Tấm thiệp có các cạnh như hình vẽ. Dán viền quanh tấm thiệp.',
-  perimCardMissing: 'Tấm thiệp có chu vi {p} cm. Một cạnh chưa biết dài bao nhiêu.',
+  perimCardMissing: 'Tấm thiệp hình chữ nhật có chu vi {p} cm. Một cạnh dài {a} cm.',
   rectFrame: 'Khung ảnh hình chữ nhật dài {a} cm, rộng {b} cm. Dán viền quanh khung ảnh.',
   rectFrameMixed:
     'Khung ảnh hình chữ nhật dài {a} dm, rộng {b} cm. Đổi chiều dài sang xăng-ti-mét rồi dán viền quanh khung ảnh.',
@@ -54,7 +54,7 @@ export const MEASUREMENT_EXTRA_VI = {
 
 export const MEASUREMENT_EXTRA_EN: Record<keyof typeof MEASUREMENT_EXTRA_VI, string> = {
   perimCard: 'A card has the sides shown in the picture. Put a border around the card.',
-  perimCardMissing: 'A card has a perimeter of {p} cm. One side length is unknown.',
+  perimCardMissing: 'A rectangular card has a perimeter of {p} cm. One side is {a} cm long.',
   rectFrame: 'A photo frame is {a} cm long and {b} cm wide. Put a border around the frame.',
   rectFrameMixed:
     'A photo frame is {a} dm long and {b} cm wide. Change the length to centimetres, then put a border around the frame.',

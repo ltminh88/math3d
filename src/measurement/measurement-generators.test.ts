@@ -162,9 +162,24 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
   compareCmMmKids: (i) => ORACLE.compareCmMm?.(i),
   diffCmMmKids: (i) => ORACLE.diffCmMm?.(i),
   // M3 (T28): the card, frame, flower-bed and paper stories keep the
-  // legacy params and answers, so their keys reuse the legacy oracle.
+  // legacy params and answers, so their keys reuse the legacy oracle —
+  // except perimCardMissing, whose tier-3 form gives the perimeter and one
+  // side (R351 nit 2) and has its own oracle below.
   perimCard: (i) => ORACLE.perimSum?.(i),
-  perimCardMissing: (i) => ORACLE.perimMissing?.(i),
+  // M3 (R351 nit 2): the card is a rectangle, so the missing form gives the
+  // perimeter and one side and asks for the other side (b = P/2 − a). Both
+  // b sides are hidden — a single hidden side would show its opposite twin.
+  perimCardMissing: (i) => {
+    const s = scene(i, 'side-polygon');
+    expect(s.hidden).toEqual([1, 3]);
+    expect(sum(s.sides)).toBe(p(i, 'p'));
+    expect(s.sides[0]).toBe(p(i, 'a'));
+    expect(s.sides[2]).toBe(p(i, 'a'));
+    expect(s.sides[1]).toBe(s.sides[3]);
+    expect(s.sides[0]).not.toBe(s.sides[1]);
+    expect(last(i)).toBe(p(i, 'p') / 2 - p(i, 'a'));
+    expect(last(i)).toBe(s.sides[1]);
+  },
   rectFrame: (i) => ORACLE.rectPerim?.(i),
   rectFrameBack: (i) => ORACLE.rectPerimBack?.(i),
   rectFrameMixed: (i) => ORACLE.rectPerimMixed?.(i),

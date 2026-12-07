@@ -40,18 +40,25 @@ const perimCardForm = (rng: Rng, tier: SkillTier): GeoItem => {
   const sides = cardSides(rng);
   const p = sum(sides);
   if (tier === 3) {
-    const hidden = randInt(rng, 0, sides.length - 1);
-    const answer = sides[hidden] as number;
-    const s = scene({ kind: 'side-polygon', sides, hidden: [hidden] });
-    const step = numberStep(ref('askMissing'), answer);
+    // Give the perimeter and one side, ask for the other side (b = P/2 − a).
+    // The old form hid one side, but its opposite side showed the same
+    // length, so the answer was readable off the figure (R351 nit 2). Both
+    // b sides are hidden now, and a ≠ b, or the answer would equal the shown
+    // side. Work mirrors rectFrameBack: half-perimeter, then the other side.
+    let card = sides;
+    while (card[0] === card[1]) card = cardSides(rng);
+    const [a, b] = [card[0] as number, card[1] as number];
+    const p3 = sum(card);
+    const s = scene({ kind: 'side-polygon', sides: card, hidden: [1, 3] });
+    const step = numberStep(ref('askMissing'), b);
     return geoItem(
       'meas-perimeter-polygon',
       tier,
-      ref('perimCardMissing', { p }),
+      ref('perimCardMissing', { p: p3, a }),
       [step],
       s,
       'cm',
-      [p - answer],
+      [p3 / 2, b],
     );
   }
   const prompt = ref('askPerim');
