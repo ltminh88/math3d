@@ -323,7 +323,7 @@ describe('numbers review fixes (phase 07 follow-up)', () => {
       for (const tier of [1, 2, 3] as SkillTier[])
         for (let seed = 0; seed < 200; seed++) {
           const item = numberItemForSkill(skillId, mulberry32(seed), tier);
-          // M6: the district-population form asks the same question with the same list.
+          // M6: the ward-population form asks the same question with the same list.
           if (item.story.key !== 'maxMin' && item.story.key !== 'orderPopMaxMin') continue;
           const list = listOf(item);
           const step = stepAt(item, 0);

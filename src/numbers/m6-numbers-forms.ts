@@ -51,7 +51,7 @@ export const numCompare1000Forms: NumberGenerator = (rng, tier) => {
   return compareBooksForm(rng, tier);
 };
 
-/** House numbers in an alley: the houses are numbered in a row. */
+/** Exam numbers: students sitting next to each other have consecutive numbers. */
 const SEQUENCE_KEYS: Readonly<Record<string, string>> = {
   sequence: 'sequenceHouses',
   sequenceTwoGaps: 'sequenceHousesTwoGaps',
@@ -86,7 +86,7 @@ export const roundWhichPlaceForms: NumberGenerator = (rng, tier) => {
   };
 };
 
-/** District populations, ordered: the list is the districts' populations. */
+/** Ward populations, ordered: the list is the wards' populations. */
 const ORDER_KEYS: Readonly<Record<string, string>> = {
   orderAsc: 'orderPopAsc',
   orderDesc: 'orderPopDesc',

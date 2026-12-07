@@ -136,7 +136,7 @@ export const compareBooksForm: NumberGenerator = (rng, tier) => {
   return compareStoryItem('num-compare-1000', tier, rng, 'compareBooks', a, b);
 };
 
-/** Two communes: which has more people? (large-number form, see large-number-forms.) */
+/** Two villages: which has more people? (large-number form, see large-number-forms.) */
 export const comparePopForm: NumberGenerator = (rng, tier) => {
   const [a, b] = comparePair10000(rng, tier);
   return compareStoryItem('num-compare-10000', tier, rng, 'comparePop', a, b);

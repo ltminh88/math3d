@@ -28,17 +28,17 @@ const SEEDS = 500;
 const CONTEXT: Readonly<Record<string, { object: string; tier: NumberTier }>> = {
   compareBooks: { object: 'books', tier: 1000 },
   compareBooksExpr: { object: 'books', tier: 1000 },
-  comparePop: { object: 'communePeople', tier: 10000 },
+  comparePop: { object: 'villagePeople', tier: 10000 },
   compareSeats: { object: 'stadiumSeats', tier: 100000 },
   compareSeatsExpr: { object: 'stadiumSeats', tier: 100000 },
-  sequenceHouses: { object: 'houseNumbers', tier: 1000 },
-  sequenceHousesTwoGaps: { object: 'houseNumbers', tier: 1000 },
+  sequenceHouses: { object: 'examNumbers', tier: 1000 },
+  sequenceHousesTwoGaps: { object: 'examNumbers', tier: 1000 },
   neighborsPage: { object: 'bookPages', tier: 1000 },
   neighborsPageTrio: { object: 'bookPages', tier: 1000 },
-  orderPopAsc: { object: 'districtPopulation', tier: 100000 },
-  orderPopDesc: { object: 'districtPopulation', tier: 100000 },
-  orderPopMaxMin: { object: 'districtPopulation', tier: 100000 },
-  orderPopDigits: { object: 'districtPopulation', tier: 100000 },
+  orderPopAsc: { object: 'wardPopulation', tier: 100000 },
+  orderPopDesc: { object: 'wardPopulation', tier: 100000 },
+  orderPopMaxMin: { object: 'wardPopulation', tier: 100000 },
+  orderPopDigits: { object: 'wardPopulation', tier: 100000 },
 };
 
 const p = (i: { story: { params?: Record<string, unknown> } }, k: string) =>
