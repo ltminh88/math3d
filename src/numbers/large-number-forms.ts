@@ -21,7 +21,8 @@ import {
   largeNumberLine,
   largeSequence,
 } from './large-neighbour-sequence-generators';
-import { comparePopForm, compareSeatsForm, expandReverseForm } from './m6-numbers-forms';
+import { comparePopForm, compareSeatsForm } from './m6-numbers-compare-forms';
+import { expandReverseForm } from './m6-numbers-forms';
 
 type Generator = (rng: Rng, tier: SkillTier) => PracticeItem;
 
