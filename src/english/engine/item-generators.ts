@@ -22,6 +22,7 @@ import { CONFUSABLE_LETTER, poolFor } from './items/item-shared';
 import { letterPickItem } from './items/letter-pick-item';
 import { listenPickPictureItem } from './items/listen-pick-picture-item';
 import { listenSentenceItem } from './items/listen-sentence-item';
+import { CAN_YOU_FILL_SKILL, canYouPictureFillItem } from './items/look-can-you-picture-fill';
 import { matchPairsItem } from './items/match-pairs-item';
 import { numberPicturesItem } from './items/number-pictures-item';
 import { orderWordsItem } from './items/order-words-item';
@@ -67,6 +68,7 @@ export function generateItem(
       return orderWordsItem(skillId, unit, rng);
     case 'fill-pattern':
       if (variant.pictureFill) return pictureFillItem(skillId, rng);
+      if (skillId === CAN_YOU_FILL_SKILL) return canYouPictureFillItem(rng);
       return fillPatternItem(skillId, tier, unit, rng);
     case 'trace-letter':
       return traceLetterItem(skillId, tier, unit, rng);
