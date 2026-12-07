@@ -1,5 +1,24 @@
 # Project changelog
 
+## 2026-12-07 — Math: a second situation for 43 thin skills
+
+Plan: `plans/261206-1000-question-bank-plus-50-percent/` phases M0–M5 (M6–M8 wait for the owner);
+numbers in `reports/math-remeasure-final.md`.
+
+- New floor test `tools/practice/variety-floor.test.ts`: every math skill × tier needs ≥ 2
+  situations and ≥ 60 distinct questions, except an allow-list with reasons (30 skills, 70 tiers:
+  notes, Roman numerals, unit fractions, clock and calendar, small figures, round-number mental
+  maths) and a shrinking list of skills still owed (M0, #179).
+- Same operation and numbers, new story, setting or way to ask: reasoning — remainders, patterns,
+  expressions, "choose all correct" (M1, #183, 8 skills); word problems, money, tally and tables,
+  chance (M2, #184, 11); geometry, perimeter, area, temperature (M3, #198, 10); ruler, mm and
+  the seven length skills (M4, #186, 9); clock minutes, digital times, calendar, fraction of a
+  set (M5, #187, 5).
+- Measured (M9): skills meeting the floor at all three tiers 61 → 104 of 161; skills still owed
+  70 → 27 (M6 numbers 8, M7 add/sub and tables 8, M8 large mul/div 11). In-run repeats stay 0;
+  lessons seeing > 10 % repeats over 5 replays stay 15 of 81 — times-table facts and
+  allow-listed skills, not the new situations.
+
 ## 2026-12-07 — English: no repeated question in a run, more sentences, fairer replays
 
 Plan: `plans/261206-1000-question-bank-plus-50-percent/` phases E1–E8; numbers in

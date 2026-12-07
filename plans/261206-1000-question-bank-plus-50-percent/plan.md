@@ -51,16 +51,18 @@ Nguồn: `reports/brainstorm-01-question-bank-plus-50-percent.md`, `research/res
 | E6 | [look-wb: thêm câu cho chặng U1, U2](phase-e6-look-wb-open-stages.md) | completed |
 | E7 | [CEC: thêm câu mẫu và câu ôn](phase-e7-cec-sentences.md) | completed |
 | E8 | [Đo lại tiếng Anh + sửa tài liệu](phase-e8-english-remeasure-docs.md) | completed |
-| M0 | [Bài kiểm "2 tình huống, 60 câu" + danh sách miễn](phase-m0-variety-floor-test.md) | pending |
-| M1 | [Suy luận: 9 dạng](phase-m1-reasoning.md) | pending |
-| M2 | [Bài toán có lời nhân chia, tiền, bảng số liệu: 8 dạng](phase-m2-word-problems-money-data.md) | pending |
-| M3 | [Hình học và chu vi, diện tích: 10 dạng](phase-m3-geometry-perimeter-area.md) | pending |
-| M4 | [Đo độ dài: 8 dạng](phase-m4-length.md) | pending |
-| M5 | [Thời gian và phân số: 6 dạng — vạch cắt](phase-m5-time-fractions.md) | pending |
+| M0 | [Bài kiểm "2 tình huống, 60 câu" + danh sách miễn](phase-m0-variety-floor-test.md) | completed |
+| M1 | [Suy luận: 9 dạng](phase-m1-reasoning.md) | completed |
+| M2 | [Bài toán có lời nhân chia, tiền, bảng số liệu: 8 dạng](phase-m2-word-problems-money-data.md) | completed |
+| M3 | [Hình học và chu vi, diện tích: 10 dạng](phase-m3-geometry-perimeter-area.md) | completed |
+| M4 | [Đo độ dài: 8 dạng](phase-m4-length.md) | completed |
+| M5 | [Thời gian và phân số: 6 dạng — vạch cắt](phase-m5-time-fractions.md) | completed |
 | M6 | [Số và làm tròn: 10 dạng](phase-m6-numbers.md) | pending |
 | M7 | [Cộng trừ, bảng nhân chia: 9 dạng](phase-m7-arithmetic-a.md) | pending |
 | M8 | [Nhân chia số lớn: 10 dạng](phase-m8-arithmetic-b.md) | pending |
-| M9 | [Đo lại toán + tài liệu](phase-m9-math-remeasure-docs.md) | pending |
+| M9 | [Đo lại toán + tài liệu](phase-m9-math-remeasure-docs.md) | completed |
+
+M9 completed cho phạm vi M1–M5 (2026-12-07): `reports/math-remeasure-final.md`. Còn nợ 27 dạng, giữ nguyên trong `VARIETY_TODO` (bài kiểm vẫn xanh): M6 8 dạng số và làm tròn, M7 8 dạng cộng trừ và bảng nhân chia, M8 11 dạng nhân chia số lớn. Làm tiếp M6–M8 thì chạy lại M9.
 
 Cách làm chung: M1–M8 theo `math-wording-pr-recipe.md`, E4–E7 theo `english-content-pr-recipe.md`.
 
