@@ -2,7 +2,7 @@
 // prompt picture of that word. The options are words only, all from sentences of the same frame
 // ("It's a ___"), so the child must read them to find the one the picture shows. The answer's
 // picture shows it and nothing else; no wrong option is its look-alike, shares its picture, or is
-// a place it is in (a kitchen is in the house), so only one option is true.
+// a place it is in or a place in it (a kitchen is in the house), so only one option is true.
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import {
   LOOK_PATTERN_SENTENCES,
@@ -34,13 +34,14 @@ const clearlyPictured = (word: string): boolean => {
   return entry !== undefined && clearOnBoard(entry);
 };
 
-/** Places that hold other blank words: "It's in the house." is also true of a kitchen. */
+/** Places that hold other blank words: "It's in the house." is also true of a kitchen, and a
+ * house picture also shows its kitchen. */
 const PLACES_WITHIN: Readonly<Record<string, readonly string[]>> = {
   house: ['kitchen', 'bedroom', 'bathroom', 'living room'],
 };
 
-const holds = (place: string, answer: string): boolean =>
-  PLACES_WITHIN[place]?.includes(answer) ?? false;
+const holds = (place: string, word: string): boolean =>
+  PLACES_WITHIN[place]?.includes(word) ?? false;
 
 const frameOf = (sentence: LookPatternSentence): string => sentence.words.slice(0, -1).join(' ');
 
@@ -59,7 +60,8 @@ function wrongWordsFor(
       picture !== null &&
       picture !== pictureOf(answer) &&
       !lookAlike(bankWord(word), bankWord(answer)) &&
-      !holds(word, answer)
+      !holds(word, answer) &&
+      !holds(answer, word)
     );
   });
 }
