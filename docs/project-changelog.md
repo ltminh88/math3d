@@ -1,5 +1,27 @@
 # Project changelog
 
+## 2026-12-07 — English: no repeated question in a run, more sentences, fairer replays
+
+Plan: `plans/261206-1000-question-bank-plus-50-percent/` phases E1–E8; numbers in
+`reports/english-repeat-final.md`.
+
+- A run never asks the same English question twice unless the stage has too few questions for its
+  rounds (CEC letter stages only), and it skips questions the child saw lately: the round re-rolls
+  up to 64 times against the skill's last 24 questions plus the run's own (E2). Pack items rotate
+  the same way: an item this child has not seen comes first (E3).
+- More own sentences, every one with a Kokoro clip: LOOK pattern banks 6 → 9 per unit, both banks
+  (E4); LOOK reading texts 12 → 24, two per unit (E5); workbook match sentences 62 → 93 and
+  sentence-builder 41 → 77 (E6); CEC pattern sentences 6 → 9, review sentences 4 → 6 (E7).
+- Measured over 10 replays per stage (E1 meter, E8): avoidable in-run repeats 0 in all 122 stages
+  (before: 95 of 104 stages had in-run repeats); seen again within 5 replays CEC 43.8 → 42.5 %, LOOK 29.5 → 19.1 %, workbook
+  7.1 % over 21 stages. The ≤ 10 % target is met in 38 stages; the rest are held by small
+  book-bound pools (letter blocks, trace letters, LOOK listen sentences).
+- LOOK workbook stages 1–21 are open (see 2026-12-06).
+- Replays: entering a stage, lesson or daily set again before answering deals a new plan (the
+  start count is kept in `localStorage` across app restarts), and the daily English item no longer
+  repeats on a same-day replay (#189). A second run of the same stage, lesson or daily set on the
+  same day pays half its coins, at least 1 per paying answer; XP unchanged (#192).
+
 ## 2026-12-06 — Vở bài tập LOOK mở đủ 21 chặng
 
 - LOOK workbook: `LOOK_WB_READY_STAGES` = stages 1–21 (owner decision Q26 = A). Each stage still
