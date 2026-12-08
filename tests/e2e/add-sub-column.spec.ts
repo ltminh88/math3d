@@ -159,7 +159,7 @@ test('column-calc: B2 reaches the column skill, its scene draws, digits + carry 
   await openPicker(page, touch);
   await pickLesson(page, 2, touch);
   await expect(page.locator('#dialog-content')).toContainText(
-    'Bài 2 · Cộng, trừ trong phạm vi 1 000 · Câu 1/6',
+    'Bài 2 · Cộng, trừ trong phạm vi 1 000 · Câu 1/10',
   );
   const panel = page.locator('#dialog-content');
   let runs = 0;
@@ -169,11 +169,11 @@ test('column-calc: B2 reaches the column skill, its scene draws, digits + carry 
     if (!state) throw new Error('lesson hook missing');
     if (state.index >= state.total) {
       runs++;
-      if (runs >= 40) throw new Error('add-sub-column not found in 8 B2 replays');
+      if (runs >= 8) throw new Error('add-sub-column not found in 8 B2 replays');
       const replay = page.locator('#lesson-replay');
       if (touch) await replay.tap();
       else await replay.click();
-      await expect(panel).toContainText('Bài 2 · Cộng, trừ trong phạm vi 1 000 · Câu 1/6');
+      await expect(panel).toContainText('Bài 2 · Cộng, trừ trong phạm vi 1 000 · Câu 1/10');
       continue;
     }
     if (state.kind !== 'skill') throw new Error('B2 has no quiz items');
@@ -197,7 +197,7 @@ test('column-calc: B2 reaches the column skill, its scene draws, digits + carry 
   }
   expect(solvedColumn, 'a column item was played').toBe(true);
   // After the column item, the run continues (next item) or finishes.
-  await expect(panel).toContainText(/Câu \d\/6|Xong bài 2!/);
+  await expect(panel).toContainText(/Câu \d+\/10|Xong bài 2!/);
   await waitDialogSettled(page);
   await page.locator('#close-dialog').click();
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
@@ -226,7 +226,7 @@ test('missing-digit-column: B55 reaches sub-4digit at T2+, its "?" scene draws a
   // topic is open) — its row is hidden until the topic is opened.
   await openTopic(page, 10, touch);
   await pickLesson(page, 55, touch);
-  await expect(page.locator('#dialog-content')).toContainText(/Bài 55.*Câu 1\/6/);
+  await expect(page.locator('#dialog-content')).toContainText(/Bài 55.*Câu 1\/10/);
   const panel = page.locator('#dialog-content');
   let runs = 0;
   let solvedMissingDigit = false;
@@ -239,7 +239,7 @@ test('missing-digit-column: B55 reaches sub-4digit at T2+, its "?" scene draws a
       const replay = page.locator('#lesson-replay');
       if (touch) await replay.tap();
       else await replay.click();
-      await expect(panel).toContainText(/Bài 55.*Câu 1\/6/);
+      await expect(panel).toContainText(/Bài 55.*Câu 1\/10/);
       continue;
     }
     if (state.kind !== 'skill') throw new Error('B55 has no quiz items');
@@ -284,7 +284,7 @@ test('missing-digit-column: B55 reaches sub-4digit at T2+, its "?" scene draws a
   }
   expect(solvedMissingDigit, 'a missing-digit-column item was played').toBe(true);
   // After the missing-digit item, the run continues (next item) or finishes.
-  await expect(panel).toContainText(/Câu \d\/6|Xong bài 55!/);
+  await expect(panel).toContainText(/Câu \d+\/10|Xong bài 55!/);
   await waitDialogSettled(page);
   await page.locator('#close-dialog').click();
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
@@ -316,7 +316,7 @@ test('column form: B63 reaches add-5digit at T2+, its 5-column scene draws and s
   // topic is open) — its row is hidden until the topic is opened.
   await openTopic(page, 12, touch);
   await pickLesson(page, 63, touch);
-  await expect(page.locator('#dialog-content')).toContainText(/Bài 63.*Câu 1\/6/);
+  await expect(page.locator('#dialog-content')).toContainText(/Bài 63.*Câu 1\/10/);
   const panel = page.locator('#dialog-content');
   let runs = 0;
   let solvedColumn = false;
@@ -325,11 +325,11 @@ test('column form: B63 reaches add-5digit at T2+, its 5-column scene draws and s
     if (!state) throw new Error('lesson hook missing');
     if (state.index >= state.total) {
       runs++;
-      if (runs >= 40) throw new Error('add-5digit column item not found in 8 B63 replays');
+      if (runs >= 8) throw new Error('add-5digit column item not found in 8 B63 replays');
       const replay = page.locator('#lesson-replay');
       if (touch) await replay.tap();
       else await replay.click();
-      await expect(panel).toContainText(/Bài 63.*Câu 1\/6/);
+      await expect(panel).toContainText(/Bài 63.*Câu 1\/10/);
       continue;
     }
     if (state.kind !== 'skill') throw new Error('B63 has no quiz items');
@@ -359,7 +359,7 @@ test('column form: B63 reaches add-5digit at T2+, its 5-column scene draws and s
   }
   expect(solvedColumn, 'a 5-digit column item was played').toBe(true);
   // After the column item, the run continues (next item) or finishes.
-  await expect(panel).toContainText(/Câu \d\/6|Xong bài 63!/);
+  await expect(panel).toContainText(/Câu \d+\/10|Xong bài 63!/);
   await waitDialogSettled(page);
   await page.locator('#close-dialog').click();
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
