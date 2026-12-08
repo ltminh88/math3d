@@ -1,8 +1,13 @@
 // Overlap check: no own string in src/english/content/** may equal a pack
 // sentence, nor contain a pack sentence of 3+ words (on word boundaries).
 // Both sides are normalized (case, punctuation incl. curly quotes, hyphen as a
-// space, whitespace; non-ASCII letters kept). Own sentences are read from the
-// source text — quoted string literals plus string arrays joined with spaces
+// space, whitespace; non-ASCII letters kept). A sentence needs a space AND at
+// least one word longer than one character (R367): a run of single letters or
+// digits ("c-a-t" → "c a t", "a b c", "1 2 3") is not a sentence on either
+// side, so it never overlaps. A real sentence that merely contains a
+// one-letter word ("I am a boy", "this is the letter b") still is one, and
+// the 3+-word containment rule still catches it. Own sentences are read from
+// the source text — quoted string literals plus string arrays joined with spaces
 // (word-order sentences) — so no content module has to be imported. Results
 // name file:line only. A picture card's vocabulary label of 1–2 words (`choices[].word`,
 // `pairs[].word`, `words[].word`, `answers`) is a word, not a sentence: it is not checked, so a
@@ -18,7 +23,11 @@ import { collectLeaves } from './pack-leak-scan';
 
 export { normalizeSentence };
 
-const isSentence = (normalized: string): boolean => normalized.includes(' ');
+/** A normalized string is a sentence when it has a space and at least one word
+ *  longer than one character (R367) — a run of single letters or digits is a
+ *  letter-pick, not a sentence. */
+const isSentence = (normalized: string): boolean =>
+  normalized.includes(' ') && normalized.split(' ').some((w) => w.length > 1);
 
 /** Normalized multi-word sentences of a pack (content fields and joined arrays). */
 export function packSentences(pack: LocalPackFile): string[] {
