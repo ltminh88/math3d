@@ -37,9 +37,10 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   const unit =
     planned.source === 'review' ? (ctx.reviewUnitFor?.(planned.skillId) ?? ctx.unit) : ctx.unit;
   // A stored pack item joins when its skill + kind (and picture fill or not) match the
-  // round, preferring one this child has not seen yet so surplus items rotate in.
+  // round and it belongs to this stage or an earlier one, preferring one this child has
+  // not seen yet so surplus items rotate in.
   const seen = [...(stat?.seen ?? []), ...ctx.shown];
-  const packIndex = pickPackItem(ctx.packRefItems, ctx.usedPack, planned, seen);
+  const packIndex = pickPackItem(ctx.packRefItems, ctx.usedPack, planned, seen, ctx.packGate);
   let item: EnglishItem;
   if (packIndex >= 0) {
     ctx.usedPack.add(packIndex);

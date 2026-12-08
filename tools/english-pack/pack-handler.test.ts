@@ -76,6 +76,7 @@ describe('pack handler', () => {
     expect(isEnglishPack(body.pack)).toBe(true);
     expect(body.pack.book).toBe('cec');
     expect(body.pack.items.map((i: { words: string[] }) => i.words[1])).toEqual(['one', 'two']);
+    expect(body.pack.itemStages).toEqual([1, 2]);
     expect(delay).not.toHaveBeenCalled();
   });
 
