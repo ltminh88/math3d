@@ -18,15 +18,22 @@ import {
   type TableQuestionForm,
 } from './table-question-forms';
 
-/** A 3-choice question for a learned × / : fact. Throws for skill keys. */
-export function buildDailyQuestion(key: FactKey, stat: FactStat | undefined, rng: Rng): Question {
+/** A 3-choice question for a learned × / : fact, its form steered off `avoid`
+ * (pickTableForm). Throws for skill keys. */
+export function buildDailyQuestion(
+  key: FactKey,
+  stat: FactStat | undefined,
+  rng: Rng,
+  avoid: readonly number[] = [],
+): Question {
   const parsed = parseFactKey(key);
   if (!parsed) throw new Error(`daily: not an arithmetic fact "${key}"`);
-  if (parsed.op === 'mul') return buildQuizQuestion(key, { mode: 'practice', table: 0, stat }, rng);
+  if (parsed.op === 'mul')
+    return buildQuizQuestion(key, { mode: 'practice', table: 0, stat, avoid }, rng);
   const { dividend, divisor } = parsed;
   const quotient = dividend / divisor;
   const box = stat?.box ?? 1;
-  const form: TableQuestionForm = pickTableForm('div', box, 0, key, stat?.seen, rng);
+  const form: TableQuestionForm = pickTableForm('div', box, 0, key, stat?.seen, rng, avoid);
   let ask: number;
   let distractors: number[];
   let nounIndex: number | undefined;
