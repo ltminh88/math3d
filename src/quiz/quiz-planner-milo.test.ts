@@ -102,15 +102,7 @@ describe('createQuizPlanner with Milo avoid', () => {
     const pool = [...plan, ...met, ...unmet];
     const seenStats: Record<FactKey, FactStat | undefined> = {};
     for (const k of met) seenStats[k] = stat(2, [miloFp(k)]);
-    const picked = pickMiloQuestion(
-      [...plan],
-      '',
-      seenStats,
-      plan.map(miloFp),
-      [],
-      pool,
-      mulberry32(7),
-    );
+    const picked = pickMiloQuestion([...plan], '', seenStats, plan.map(miloFp), [], pool);
     expect(met).toContain(picked);
   });
 
@@ -123,9 +115,25 @@ describe('createQuizPlanner with Milo avoid', () => {
       [miloFp('mul:2x3'), miloFp('mul:2x2'), miloFp('mul:2x4')],
       [miloFp('mul:2x2')],
       [...plan],
-      mulberry32(7),
     );
     expect(picked).toBe('mul:2x3');
+  });
+
+  it('a fact shown this run loses to a met pool fact, then to a previous-run fact', () => {
+    const plan = ['mul:2x2', 'mul:2x3'] as FactKey[];
+    const pool = [...plan, 'mul:4x4'] as FactKey[];
+    const runStats: Record<FactKey, FactStat | undefined> = {
+      'mul:2x2': stat(1, [miloFp('mul:2x2')]),
+      'mul:2x3': stat(1, [miloFp('mul:2x3')]),
+      'mul:4x4': stat(1, [miloFp('mul:4x4')]),
+    };
+    const avoid = [miloFp('mul:2x3')];
+    const shown: number[] = [miloFp('mul:2x2')];
+    const first = pickMiloQuestion([...plan], '', runStats, avoid, shown, pool);
+    expect(first).toBe('mul:4x4');
+    shown.push(miloFp(first));
+    const second = pickMiloQuestion([...plan], '', runStats, avoid, shown, pool);
+    expect(second).toBe('mul:2x3');
   });
 
   it('a third run steers off the second run only', () => {
@@ -149,7 +157,7 @@ describe('createQuizPlanner with Milo avoid', () => {
       const keys: FactKey[] = [];
       let last = '';
       for (let i = 0; i < 6; i++) {
-        const k = pickMiloQuestion(plan, last, {}, avoid, shown, pool12, mulberry32(7));
+        const k = pickMiloQuestion(plan, last, {}, avoid, shown, pool12);
         keys.push(k);
         shown.push(miloFp(k));
         last = k;

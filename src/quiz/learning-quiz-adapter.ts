@@ -155,7 +155,7 @@ export interface PlannerContext {
   sessionNo: number;
   /** Fingerprints the previous Milo run (bridge mode only). */
   avoid?: readonly number[];
-  /** Fingerprints this Milo run showed, for ordering only (bridge mode only). */
+  /** Fingerprints this Milo run showed (bridge mode only). */
   shown?: readonly number[];
 }
 
@@ -186,7 +186,7 @@ export function createQuizPlanner(rng: Rng): QuizPlanner {
       };
       if (planTable !== ctx.table || !plan.some((k) => k !== lastKey)) replan();
       const pool = quizFactPool(ctx.table).pool;
-      const key = pickMiloQuestion(plan, lastKey, ctx.stats, ctx.avoid, ctx.shown ?? [], pool, rng);
+      const key = pickMiloQuestion(plan, lastKey, ctx.stats, ctx.avoid, ctx.shown ?? [], pool);
       return buildQuizQuestion(
         key,
         { mode: ctx.mode, table: ctx.table, stat: ctx.stats[key] },
