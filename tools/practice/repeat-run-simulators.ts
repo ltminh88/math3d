@@ -20,7 +20,7 @@ import {
   recordRuns,
   syntheticStats,
 } from './repeat-metrics';
-import { type DrawItem, drawFor, signatureOfKey } from './repeat-sim-draws';
+import { type DrawItem, drawFor, type FreshDrawOpts, signatureOfKey } from './repeat-sim-draws';
 
 export { createFreshDraw, type DrawItem, type FreshDrawState } from './repeat-sim-draws';
 
@@ -64,13 +64,13 @@ export function simulateLessonRuns(
   opts: {
     profileId?: string;
     draw?: DrawItem;
-    freshDraw?: boolean;
+    freshDraw?: boolean | FreshDrawOpts;
     boxAdvance?: boolean;
     stats?: Record<FactKey, FactStat>;
   } = {},
 ): RunRecord[] {
   const { profileId = SIM_PROFILE } = opts;
-  const { draw, endRun } = drawFor(opts);
+  const sim = drawFor(opts);
   const stats = cloneStats(opts.stats ?? syntheticStats(plannableKeys(lessonN)));
   const lessonKeys = plannableKeys(lessonN);
   const allSigs: string[][] = [];
@@ -79,8 +79,8 @@ export function simulateLessonRuns(
     const seed = lessonSeedFor(lessonN, profileId, totalAttempts);
     const keys = planLessonRun(lessonN, stats, mulberry32(seed));
     const runRng = mulberry32(seed ^ DRAW_XOR);
-    allSigs.push(keys.map((k) => signatureOfKey(k, stats, runRng, draw)));
-    endRun();
+    allSigs.push(keys.map((k) => signatureOfKey(k, stats, runRng, sim)));
+    sim.endRun();
     // R174: stamp lastSeenAt with the run number (+1, so a played key sorts
     // after a never-played one) when boxes advance, so the planner's
     // least-recently-seen tie-break can rotate the run to fresh keys.
@@ -101,7 +101,7 @@ export function simulateDailyDays(
   opts: { profileId?: string; startDay?: number; draw?: DrawItem; freshDraw?: boolean } = {},
 ): RunRecord[] {
   const { profileId = SIM_PROFILE, startDay = 20000 } = opts;
-  const { draw, endRun } = drawFor(opts);
+  const sim = drawFor(opts);
   const simStats = cloneStats(stats);
   const allSigs: string[][] = [];
   for (let d = 0; d < days; d++) {
@@ -109,8 +109,8 @@ export function simulateDailyDays(
     const seed = dailySeed(today, profileId);
     const keys = planDailySet({ stats: simStats, today, seed });
     const runRng = mulberry32(seed ^ DRAW_XOR);
-    allSigs.push(keys.map((k) => signatureOfKey(k, simStats, runRng, draw)));
-    endRun();
+    allSigs.push(keys.map((k) => signatureOfKey(k, simStats, runRng, sim)));
+    sim.endRun();
     for (const k of keys) {
       const s = simStats[k];
       if (s) {
@@ -133,15 +133,15 @@ export function simulateDailyReplay(
   opts: { profileId?: string; startDay?: number } = {},
 ): RunRecord[] {
   const { profileId = SIM_PROFILE, startDay = 20000 } = opts;
-  const { draw, endRun } = drawFor({ freshDraw: true });
+  const sim = drawFor({ freshDraw: true });
   const simStats = cloneStats(stats);
   const allSigs: string[][] = [];
   const seed = dailySeed(startDay, profileId);
   for (let r = 0; r < 2; r++) {
     const keys = planDailySet({ stats: simStats, today: startDay, seed });
     const runRng = mulberry32(seed ^ DRAW_XOR);
-    allSigs.push(keys.map((k) => signatureOfKey(k, simStats, runRng, draw)));
-    endRun();
+    allSigs.push(keys.map((k) => signatureOfKey(k, simStats, runRng, sim)));
+    sim.endRun();
     for (const k of keys) {
       const s = simStats[k];
       if (s) {
@@ -176,7 +176,7 @@ export function simulateLevelRounds(
   seed: number,
   opts: { draw?: DrawItem; freshDraw?: boolean; stats?: Record<FactKey, FactStat> } = {},
 ): RunRecord[] {
-  const { draw, endRun } = drawFor(opts);
+  const { draw, endRun } = drawFor(opts, { lastRun: false });
   const stats = cloneStats(opts.stats ?? syntheticStats(skills.map((id) => skillKey(id))));
   const rng = mulberry32(seed);
   const allSigs: string[][] = [];
