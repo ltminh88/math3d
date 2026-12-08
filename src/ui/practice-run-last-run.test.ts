@@ -73,10 +73,16 @@ describe('practice run steps and the last run', () => {
       fp('find-factor-b'),
       fp('div-link'),
       fp('groups'),
+      fp('which-fact'),
     ];
     const stats = { [key]: { ...newFactStat(), box: 2, seen: all } };
     for (const seed of SEEDS) {
-      const { run, recorded } = fakeRun(key, seed, stats, all.slice(0, 4));
+      const { run, recorded } = fakeRun(
+        key,
+        seed,
+        stats,
+        all.filter((f) => f !== fp('groups')),
+      );
       renderQuizItemStep(key as FactKey, '', false, () => run, cb);
       expect(recorded, `seed ${seed}`).toEqual([fp('groups')]);
       expect(run.shown).toEqual([fp('groups')]);

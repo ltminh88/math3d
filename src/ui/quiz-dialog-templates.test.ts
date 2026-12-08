@@ -74,6 +74,49 @@ describe('quiz dialog templates', () => {
     expect(mul('find-factor-b', 4)).toContain('3 <span>×</span> ? <span>=</span> 12');
     expect(mul('div-link', 3)).toContain('12 <span>:</span> 4 <span>=</span> ?');
     expect(mul('count-on', 12)).toContain('3, 6, 9, ?');
+    const whichFactMul = quizBodyHtml(
+      {
+        id: 'm3_8',
+        factKey: 'mul:3x8',
+        a: 3,
+        b: 8,
+        answer: 24,
+        c: 24,
+        options: [
+          { value: 24, label: '3 × 8' },
+          { value: 18, label: '3 × 6' },
+          { value: 21, label: '3 × 7' },
+        ],
+        review: false,
+        form: 'which-fact',
+      },
+      view,
+    );
+    expect(whichFactMul).toContain('Phép tính nào có kết quả bằng 24?');
+    expect(whichFactMul).toContain('CHỌN PHÉP TÍNH');
+    expect(whichFactMul).not.toContain('class="equation"');
+    const compareSignMul = quizBodyHtml(
+      {
+        id: 'm6_4',
+        factKey: 'mul:6x4',
+        a: 6,
+        b: 4,
+        answer: 1,
+        c: 24,
+        options: [
+          { value: 1, label: '<' },
+          { value: 2, label: '=' },
+          { value: 3, label: '>' },
+        ],
+        review: false,
+        form: 'compare-sign',
+        compareTo: 25,
+      },
+      view,
+    );
+    expect(compareSignMul).toContain('Điền dấu thích hợp: 6 × 4 ☐ 25');
+    expect(compareSignMul).toContain('ĐIỀN DẤU');
+    expect(compareSignMul).not.toContain('class="equation"');
     const groupsMul = mul('groups', 12, 0);
     expect(groupsMul).toContain('Có 4 nhóm, mỗi nhóm 3 🍎 quả táo.');
     expect(groupsMul).toContain('Có tất cả bao nhiêu?');

@@ -7,7 +7,7 @@ import type { Question } from '../quiz/question-types';
 import { tableTriple } from '../quiz/table-question-forms';
 import { icon } from './icons';
 import { wordProblemTexts } from './quiz-word-problem-strings';
-import { groupsTexts } from './table-form-strings';
+import { compareSignTexts, groupsTexts, whichFactTexts } from './table-form-strings';
 
 export interface QuizView {
   bridgeMode: boolean;
@@ -73,9 +73,25 @@ function groupsBodyHtml(question: Question, view: QuizView): string {
   return `<div class="dialog-eyebrow">${eyebrow}</div><p class="quiz-word-story">${texts.story}</p><p class="quiz-word-ask">${texts.ask}</p>${answersHtml(question)}${footerHtml()}`;
 }
 
+/** Ask of the which-fact form: no story, the ask names the target. */
+function whichFactBodyHtml(question: Question, view: QuizView): string {
+  const texts = whichFactTexts(question);
+  const eyebrow = view.bridgeMode ? bridgeEyebrow(view) : texts.eyebrow;
+  return `<div class="dialog-eyebrow">${eyebrow}</div><p class="quiz-word-ask">${texts.ask}</p>${answersHtml(question)}${footerHtml()}`;
+}
+
+/** Ask of the compare-sign form: the fact vs its comparison number. */
+function compareSignBodyHtml(question: Question, view: QuizView): string {
+  const texts = compareSignTexts(question);
+  const eyebrow = view.bridgeMode ? bridgeEyebrow(view) : texts.eyebrow;
+  return `<div class="dialog-eyebrow">${eyebrow}</div><p class="quiz-word-ask">${texts.ask}</p>${answersHtml(question)}${footerHtml()}`;
+}
+
 export function quizBodyHtml(question: Question, view: QuizView): string {
   if (question.word) return wordBodyHtml(question, view);
   if (question.form === 'groups') return groupsBodyHtml(question, view);
+  if (question.form === 'which-fact') return whichFactBodyHtml(question, view);
+  if (question.form === 'compare-sign') return compareSignBodyHtml(question, view);
   return parseFactKey(question.factKey)?.op === 'div'
     ? divBodyHtml(question, view)
     : mulBodyHtml(question, view);

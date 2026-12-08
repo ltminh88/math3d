@@ -37,11 +37,22 @@ export function renderHint(): void {
     return;
   }
   area.innerHTML = translateLongText(
-    `<p>${hintText(question, gameState.hintLevel)}</p><div class="stone-groups" aria-label="${question.a} nhóm, mỗi nhóm có ${question.b} viên đá">${Array.from(
-      { length: question.a },
-      () => `<div class="stone-group">${'<i></i>'.repeat(question.b)}</div>`,
-    ).join('')}</div>`,
+    `<p>${hintText(question, gameState.hintLevel)}</p>${stoneGroupsHtml(question)}`,
   );
+}
+
+/**
+ * The a×b stone groups shown under a hint. Hidden for the two new
+ * forms — the stones are the fact's own expression, so they would point
+ * straight at the answer (one of the which-fact choices; the compare-sign
+ * result). Their hint text guides the computation instead.
+ */
+function stoneGroupsHtml(question: NonNullable<typeof gameState.question>): string {
+  if (question.form === 'which-fact' || question.form === 'compare-sign') return '';
+  return `<div class="stone-groups" aria-label="${question.a} nhóm, mỗi nhóm có ${question.b} viên đá">${Array.from(
+    { length: question.a },
+    () => `<div class="stone-group">${'<i></i>'.repeat(question.b)}</div>`,
+  ).join('')}</div>`;
 }
 
 function showRewardPop(button: HTMLElement, reward: { xp: number; coins: number }): void {

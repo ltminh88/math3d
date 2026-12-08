@@ -37,13 +37,13 @@ describe('pickTableForm with avoid', () => {
     const got = new Set(
       SEEDS.map((seed) => pickTableForm('mul', 2, 3, KEY, seen, mulberry32(seed), avoid)),
     );
-    expect([...got].sort()).toEqual(['count-on', 'find-factor-b', 'groups']);
+    expect([...got].sort()).toEqual(['count-on', 'find-factor-b', 'groups', 'which-fact']);
   });
 
   it('when the previous run showed every form, any form may come back (never throws)', () => {
-    const avoid = fps(KEY, ['direct', 'div-link']);
+    const avoid = fps(KEY, ['direct', 'div-link', 'groups']);
     for (const seed of SEEDS)
-      expect(['direct', 'div-link']).toContain(
+      expect(['direct', 'div-link', 'groups']).toContain(
         pickTableForm('mul', 1, 3, KEY, avoid, mulberry32(seed), avoid),
       );
   });
