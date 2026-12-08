@@ -85,9 +85,12 @@ export const STAGE_LEVELS: Readonly<
   workshop: {
     definition: workshop,
     items: (l, d, s) =>
-      planWorkshopRounds(planWorkshopSkills(l.stats(), l.rng, d.rounds, s), l.stats(), l.rng).map(
-        (r) => r.item,
-      ),
+      planWorkshopRounds(
+        planWorkshopSkills(l.stats(), l.rng, d.rounds, s),
+        l.stats(),
+        l.rng,
+        l.lastRun?.previous ?? [],
+      ).map((r) => r.item),
   },
   cave: { definition: cave, items: (l, d, s) => planCaveRun(l, d, s).chambers.map((c) => c.item) },
   market: {

@@ -48,8 +48,10 @@ function start(ctx: LevelContext): LevelSession {
   ctx.ui.dataset.zoomFactor = '1';
   const stats = ctx.learning.stats();
   const skills = planWorkshopSkills(stats, ctx.learning.rng, ctx.definition.rounds, ctx.stage);
-  const flow = new WorkshopRoundFlow(planWorkshopRounds(skills, stats, ctx.learning.rng), () =>
-    performance.now(),
+  const flow = new WorkshopRoundFlow(
+    planWorkshopRounds(skills, stats, ctx.learning.rng, ctx.learning.lastRun?.previous ?? []),
+    () => performance.now(),
+    ctx.learning.lastRun,
   );
   const controller: { current?: WorkshopRoundController } = {};
   const panel = new WorkshopPanel(ctx.ui, ws, {
