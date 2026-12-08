@@ -168,7 +168,9 @@ export function syntheticDailyStats(
 
 /**
  * Simulates `rounds` reasoning rounds over `skills` (least-attempted first,
- * like `chooseReasoningSkill`). One item per round. Returns one record per round.
+ * like `chooseReasoningSkill`). One item per round, each round one run of the
+ * stage: with the fresh draw it is drawn around the round before it, like the
+ * stage's last-run list in the game. Returns one record per round.
  */
 export function simulateLevelRounds(
   skills: readonly string[],
@@ -176,7 +178,7 @@ export function simulateLevelRounds(
   seed: number,
   opts: { draw?: DrawItem; freshDraw?: boolean; stats?: Record<FactKey, FactStat> } = {},
 ): RunRecord[] {
-  const { draw, endRun } = drawFor(opts, { lastRun: false });
+  const { draw, endRun } = drawFor(opts);
   const stats = cloneStats(opts.stats ?? syntheticStats(skills.map((id) => skillKey(id))));
   const rng = mulberry32(seed);
   const allSigs: string[][] = [];

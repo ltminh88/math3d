@@ -2,7 +2,7 @@
 // the plain or fresh draw a sim uses for skill keys, and the signature of one
 // planned key — a skill's drawn item, or a table fact's `key|form`.
 import { type FactKey, isSkillKey, parseFactKey, parseKey } from '../../src/learning/fact-key';
-import { createLastRunItems, NO_LAST_RUN } from '../../src/learning/last-run-items';
+import { createLastRunItems } from '../../src/learning/last-run-items';
 import type { FactStat } from '../../src/learning/learning-types';
 import { RECENT_ITEMS_KEPT, rememberSeen } from '../../src/learning/recent-items';
 import type { Rng } from '../../src/learning/seeded-rng';
@@ -44,17 +44,14 @@ export interface FreshDrawOpts {
   /** Items each skill's `seen` keeps across runs (default RECENT_ITEMS_KEPT);
    * 0 models a list that draws elsewhere already pushed this scope's items out of. */
   seenKept?: number;
-  /** Draw around the previous run (default on; map levels stay off until their stages keep a last run). */
-  lastRun?: boolean;
 }
 
 export function createFreshDraw({
   seenKept = RECENT_ITEMS_KEPT,
-  lastRun = true,
 }: FreshDrawOpts = {}): FreshDrawState {
   const seenBySkill = new Map<string, number[]>();
-  const lastRuns = lastRun ? createLastRunItems(null) : null;
-  let run = lastRuns?.begin('sim') ?? NO_LAST_RUN;
+  const lastRuns = createLastRunItems(null);
+  let run = lastRuns.begin('sim');
   const shown: { skillId?: string; fp: number }[] = [];
   const shownFps = (): number[] => shown.map((s) => s.fp);
   const show = (fp: number, skillId?: string): void => {
@@ -77,18 +74,17 @@ export function createFreshDraw({
         seenBySkill.set(skillId, kept.slice(Math.max(0, kept.length - seenKept)));
       }
       shown.length = 0;
-      run = lastRuns?.begin('sim') ?? NO_LAST_RUN;
+      run = lastRuns.begin('sim');
     },
   };
 }
 
-/** Picks the draw for a sim: fresh state when `opts.freshDraw` is set, over `defaults`. */
-export function drawFor(
-  opts: { draw?: DrawItem; freshDraw?: boolean | FreshDrawOpts },
-  defaults: FreshDrawOpts = {},
-): FreshDrawState {
-  if (opts.freshDraw)
-    return createFreshDraw({ ...defaults, ...(opts.freshDraw === true ? {} : opts.freshDraw) });
+/** Picks the draw for a sim: fresh state when `opts.freshDraw` is set. */
+export function drawFor(opts: {
+  draw?: DrawItem;
+  freshDraw?: boolean | FreshDrawOpts;
+}): FreshDrawState {
+  if (opts.freshDraw) return createFreshDraw(opts.freshDraw === true ? {} : opts.freshDraw);
   return { draw: opts.draw ?? defaultDraw, avoid: () => [], show: () => {}, endRun: () => {} };
 }
 
