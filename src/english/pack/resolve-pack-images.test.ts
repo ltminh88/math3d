@@ -72,6 +72,33 @@ describe('resolvePackImages', () => {
     expect(other?.kind === 'listen-pick-picture' && other.choices[0]?.picture).toBe('🖼️');
   });
 
+  it('resolves the sentence-builder picture, falling back to the bank, then the placeholder', () => {
+    const builder: EnglishItem = {
+      kind: 'sentence-builder',
+      skillId: 'en-lwb-sentence-builder',
+      source: 'pack',
+      cards: ['Zibbet', 'pats', 'a', 'dog'],
+      picture: 'img:dog',
+      showPicture: true,
+    };
+    const [found, bankHit, none] = resolvePackImages(
+      pack(
+        [
+          builder,
+          { ...builder, cards: ['Zibbet', 'pats', 'a', 'cat'], picture: 'img:gone' },
+          { ...builder, picture: 'img:gone' },
+        ],
+        { dog: DOG },
+      ),
+      (word) => (word === 'cat' ? '🐱' : null),
+    );
+    expect(found).toEqual({ ...builder, picture: DOG });
+    expect(bankHit).toMatchObject({ picture: '🐱' });
+    expect(none).toMatchObject({ picture: '🖼️' });
+    const plain = { ...builder, picture: '🐶' };
+    expect(resolvePackImages(pack([plain]), bank)[0]).toBe(plain);
+  });
+
   it('leaves items without img: refs as they are', () => {
     const plain: EnglishItem = { ...listen, choices: [{ word: 'bird', picture: '🐦' }] };
     expect(resolvePackImages(pack([plain]), bank)[0]).toBe(plain);

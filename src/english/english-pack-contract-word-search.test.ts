@@ -72,17 +72,3 @@ describe('isEnglishPack: word-search', () => {
     expect(isEnglishPack({ ...wb(ITEM), book: 'look' })).toBe(false);
   });
 });
-
-describe('isEnglishPack: sentence-builder never comes from a pack', () => {
-  it('rejects a well-formed sentence-builder item', () => {
-    const item = {
-      kind: 'sentence-builder',
-      skillId: 'en-lwb-sentence-builder',
-      source: 'pack',
-      cards: ['I', 'have', 'a', 'pen'],
-      picture: '🖊️',
-      showPicture: true,
-    };
-    expect(isEnglishPack(wb(item))).toBe(false);
-  });
-});

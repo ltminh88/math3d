@@ -126,7 +126,14 @@ export function createPackHandler(options: PackHandlerOptions) {
         pack: { version: 1, book: bookId, stage, items: [], images },
       });
     }
-    const items = stageNumbers(pack).flatMap((s) => pack.stages[String(s)]?.items ?? []);
-    return respond(200, { ok: true, pack: { version: 1, book: bookId, items } });
+    const items: unknown[] = [];
+    const itemStages: number[] = [];
+    for (const s of stageNumbers(pack)) {
+      for (const item of pack.stages[String(s)]?.items ?? []) {
+        items.push(item);
+        itemStages.push(s);
+      }
+    }
+    return respond(200, { ok: true, pack: { version: 1, book: bookId, items, itemStages } });
   };
 }

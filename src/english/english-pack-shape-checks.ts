@@ -41,6 +41,14 @@ export function pictureFillOk(v: Record<string, unknown>): boolean {
   return isNonEmptyString(v.picture) && Array.isArray(v.options) && v.options.length >= 3;
 }
 
+/** Sentence builder: 2+ word cards in order, none ending in the end mark the board adds after
+ * the slots, a picture and the picture flag. */
+export function sentenceBuilderOk(v: Record<string, unknown>): boolean {
+  if (!isStringArray(v.cards) || v.cards.length < 2) return false;
+  if (!v.cards.every((card) => isNonEmptyString(card) && !/[.?!]$/.test(card))) return false;
+  return isNonEmptyString(v.picture) && typeof v.showPicture === 'boolean';
+}
+
 /** The cells a hidden word covers, or null when it does not sit inside a `size` grid. */
 function wordCells(w: Record<string, unknown>, size: number): number[] | null {
   const { word, row, col, across } = w;

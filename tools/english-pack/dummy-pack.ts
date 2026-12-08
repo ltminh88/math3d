@@ -35,7 +35,7 @@ const SKILLS = {
 function dummyStage(book: PackBookId, stage: number): PackStageSource {
   const skills = SKILLS[book];
   const tag = `${book} placeholder stage ${stage}`;
-  const pic = (n: number) => `dummy-${book}-${stage}-${n}`;
+  const pic = (n: number) => `${book}-${stage}-dummy${n}`;
   const items: unknown[] = [
     {
       kind: 'order-words',
@@ -49,7 +49,7 @@ function dummyStage(book: PackBookId, stage: number): PackStageSource {
       skillId: skills.initial,
       source: 'pack',
       sound: 'z',
-      choices: [1, 2, 3, 4, 5, 6].map((n) => ({ word: `zq${n}x`, picture: pic(n) })),
+      choices: [1, 2, 3, 4, 5, 6].map((n) => ({ word: `zq${n}x`, picture: `img:${pic(n)}` })),
       answers: ['zq1x', 'zq2x'],
     },
     {
@@ -69,6 +69,16 @@ function dummyStage(book: PackBookId, stage: number): PackStageSource {
       question: 'What color is the placeholder kite?',
       choices: ['teal', 'plum'],
       answer: 'teal',
+    });
+  }
+  if (book === 'look-wb') {
+    items.push({
+      kind: 'sentence-builder',
+      skillId: 'en-lwb-sentence-builder',
+      source: 'pack',
+      cards: ['Zibbet', 'hugs', `quokka${stage}`],
+      picture: `img:${pic(1)}`,
+      showPicture: true,
     });
   }
   const images = Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [pic(n), PIXEL_SVG]));
