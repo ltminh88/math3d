@@ -74,7 +74,13 @@ export const STAGE_LEVELS: Readonly<
   },
   valley: {
     definition: valley,
-    items: (l, d, s) => buildValleyRounds(planValleyRun(l, d, s).rounds, l.rng).map((r) => r.item),
+    items: (l, d, s) =>
+      buildValleyRounds(
+        planValleyRun(l, d, s).rounds,
+        l.rng,
+        l.stats(),
+        l.lastRun?.previous ?? [],
+      ).map((r) => r.item),
   },
   workshop: {
     definition: workshop,

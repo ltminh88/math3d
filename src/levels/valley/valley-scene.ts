@@ -51,8 +51,15 @@ function start(ctx: LevelContext): LevelSession {
   });
   const zoom = zoomHandle.zoom;
   ctx.ui.dataset.zoomFactor = '1';
-  const flow = new ValleyRoundFlow(buildValleyRounds(planRounds(ctx), ctx.learning.rng), () =>
-    performance.now(),
+  const flow = new ValleyRoundFlow(
+    buildValleyRounds(
+      planRounds(ctx),
+      ctx.learning.rng,
+      ctx.learning.stats(),
+      ctx.learning.lastRun?.previous ?? [],
+    ),
+    () => performance.now(),
+    ctx.learning.lastRun,
   );
   const ref: { controller?: ValleyRoundController } = {};
   const board = new ValleyBoardViews(
