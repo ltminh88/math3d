@@ -31,7 +31,7 @@ const PINS: Readonly<Record<string, string>> = {
   'num-read-write-100000': '72733d54',
   'num-expand-100000': 'dca17c18',
   'num-compare-100000': '57015f86',
-  'num-order-100000': '2150198a',
+  'num-order-100000': '04feb34a',
   'round-tens': 'a7b50bf7',
   'round-hundreds': '818093fa',
   'round-thousands': 'a4d47359',
