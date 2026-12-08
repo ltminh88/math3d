@@ -1,9 +1,9 @@
-// The two new table-question forms (phase 04): which-fact (box ≥ 2) and
+// The two new table-question forms: which-fact (box ≥ 2) and
 // compare-sign (box ≥ 3). Pure builders: the adapters pick the form, these
 // build its answer + 3 options; the templates render the prompt. Every number
-// a child sees stays ≤ 100. Decision (a): 3 × 7 and 7 × 3 are the same fact,
-// so the three which-fact choices are three different facts of one table
-// (never the same fact twice, swapped or not).
+// a child sees stays ≤ 100. 3 × 7 and 7 × 3 are the same question, so the
+// three which-fact choices are three different facts of one table (never the
+// same fact twice, swapped or not).
 import { pick, type Rng, randInt, shuffle } from '../learning/seeded-rng';
 import type { AnswerOption } from './question-types';
 import { type CompareSign, compareSignCode } from './table-question-forms';

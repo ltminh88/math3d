@@ -73,14 +73,14 @@ function groupsBodyHtml(question: Question, view: QuizView): string {
   return `<div class="dialog-eyebrow">${eyebrow}</div><p class="quiz-word-story">${texts.story}</p><p class="quiz-word-ask">${texts.ask}</p>${answersHtml(question)}${footerHtml()}`;
 }
 
-/** Ask of the which-fact form (phase 04): no story, the ask names the target. */
+/** Ask of the which-fact form: no story, the ask names the target. */
 function whichFactBodyHtml(question: Question, view: QuizView): string {
   const texts = whichFactTexts(question);
   const eyebrow = view.bridgeMode ? bridgeEyebrow(view) : texts.eyebrow;
   return `<div class="dialog-eyebrow">${eyebrow}</div><p class="quiz-word-ask">${texts.ask}</p>${answersHtml(question)}${footerHtml()}`;
 }
 
-/** Ask of the compare-sign form (phase 04): the fact vs its comparison number. */
+/** Ask of the compare-sign form: the fact vs its comparison number. */
 function compareSignBodyHtml(question: Question, view: QuizView): string {
   const texts = compareSignTexts(question);
   const eyebrow = view.bridgeMode ? bridgeEyebrow(view) : texts.eyebrow;
