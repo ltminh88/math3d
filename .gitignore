@@ -37,3 +37,6 @@ supabase/.branches
 # public/english-audio/ are committed.
 tools/english-audio/wav/
 tools/english-audio/wav-norm/
+
+# test coverage reports
+coverage/
