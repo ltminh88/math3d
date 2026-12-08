@@ -18,6 +18,33 @@ import type { PracticeItem } from './practice-scene';
 /** Tries of the second look (the English fresh draw's budget). */
 export const LAST_RUN_DRAW_TRIES = 64;
 
+/**
+ * One item drawn around the previous run with the caller's own generator:
+ * `draw(avoid, tries)` draws one candidate (the generator may shape it — the
+ * fingerprint is taken after shaping, so what the child sees is what the draw
+ * avoids). The first candidate whose fingerprint avoids `seen`, then the
+ * previous run, then this run's shown items (mergeAvoid) wins; with no
+ * previous run it is exactly the caller's first draw, so a device that
+ * remembers nothing deals as before. A draw whose first pick landed on the
+ * two runs gets a second, longer look before reusing one of their items,
+ * kept only when it is no newer than the first (the drawRunItem rule).
+ */
+export function drawAroundPreviousRun<T>(
+  draw: (avoid: readonly number[], maxTries: number) => T,
+  fingerprint: (item: T) => number,
+  seen: readonly number[],
+  previous: readonly number[],
+  shown: readonly number[],
+): T {
+  const avoid = mergeAvoid(seen, previous, shown);
+  const item = draw(avoid, 8);
+  if (previous.length === 0) return item;
+  const fp = fingerprint(item);
+  if (!previous.includes(fp) && !shown.includes(fp)) return item;
+  const again = draw(avoid, LAST_RUN_DRAW_TRIES);
+  return avoid.indexOf(fingerprint(again)) <= avoid.indexOf(fp) ? again : item;
+}
+
 export function drawRunItem(
   id: string,
   rng: Rng,
@@ -26,11 +53,11 @@ export function drawRunItem(
   previous: readonly number[],
   shown: readonly number[],
 ): PracticeItem {
-  const avoid = mergeAvoid(seen, previous, shown);
-  const item = drawFreshItem(id, rng, tier, avoid);
-  if (previous.length === 0) return item;
-  const fp = itemFingerprint(item);
-  if (!previous.includes(fp) && !shown.includes(fp)) return item;
-  const again = drawFreshItem(id, rng, tier, avoid, LAST_RUN_DRAW_TRIES);
-  return avoid.indexOf(itemFingerprint(again)) <= avoid.indexOf(fp) ? again : item;
+  return drawAroundPreviousRun(
+    (avoid, maxTries) => drawFreshItem(id, rng, tier, avoid, maxTries),
+    itemFingerprint,
+    seen,
+    previous,
+    shown,
+  );
 }
