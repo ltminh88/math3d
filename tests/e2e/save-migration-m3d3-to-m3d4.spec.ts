@@ -72,10 +72,11 @@ test('importing a shipped M3D3 code migrates every level to stage 1 done', async
   await page.locator('#open-daily').click();
   await expect(page.locator('#dialog-content')).toContainText('Luyện tập hôm nay · Câu 1/1');
   // The fact renders as 3 × 7 or 7 × 3 (multiplication commutes; the set shuffles it) —
-  // in whichever of the six R188 forms the draw picks: direct, div-link,
-  // find-factor, count-on (orientation 7,3 only: "7, 14, ?") or groups.
+  // in whichever of the eight forms the draw picks: direct, div-link,
+  // find-factor, count-on (orientation 7,3 only: "7, 14, ?"), groups,
+  // which-fact or compare-sign (phase 04: the fact is at box 3).
   await expect(page.locator('#dialog-content')).toContainText(
-    /[37] × [37] = \?|21 : [37] = \?|\? × [37] = 21|[37] × \? = 21|7, 14, \?|Có [37] nhóm, mỗi nhóm [37]|Có 21 .*chia đều vào [37] nhóm/,
+    /[37] × [37] = \?|21 : [37] = \?|\? × [37] = 21|[37] × \? = 21|7, 14, \?|Có [37] nhóm, mỗi nhóm [37]|Có 21 .*chia đều vào [37] nhóm|Phép tính nào có kết quả bằng 21|Điền dấu thích hợp: [37] × [37] ☐ \d+/,
   );
   await waitDialogSettled(page);
   await page.locator('#close-dialog').click();
