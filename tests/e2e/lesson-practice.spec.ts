@@ -1,5 +1,5 @@
 // Lesson mode (phase 06): the "Ôn theo bài" picker — 81 lessons in 16 topics, stars 1-3,
-// "Học tiếp" points at the first unfinished lesson, a 6-item run through the extracted
+// "Học tiếp" points at the first unfinished lesson, a 10-item run through the extracted
 // daily run loop, coins +5 per correct answer, no streak/daily-finish reward. Entry is the
 // HUD button by tap, plus the VLM dialog entry. All 81 lessons are playable since
 // phase 21 (B7 reviews).
@@ -371,17 +371,17 @@ test('run B2: replays cover all 13 skills, stars show once covered, coins in sto
   page,
 }, info) => {
   const touch = isTouch(info);
-  // 30 items × 2 taps: under SwiftShader the dialog's backdrop blur holds the world near
+  // Up to 40 items × 2 taps: under SwiftShader the dialog's backdrop blur holds the world near
   // 1 frame/s, so Playwright's stability check alone costs seconds per click (same
-  // reason daily-practice sets SLOW_TEST_MS * 7 for its 40-item test). Desktop needs
+  // reason daily-practice sets a long budget for its multi-run test). Desktop needs
   // ~4.3 min; tablets run ~3× slower here and the 12-min default cuts the test off
   // mid-run-4, so the budget is 20 minutes.
   test.setTimeout(SLOW_TEST_MS * 5);
   // The pinned profile makes the replay sequence deterministic: B2 is a
   // 'skills' lesson (not 'mix'), so each run shuffles the 13 skills and plays
-  // 6 — a replay does NOT prefer the unseen ones. The seed chain (profile +
-  // total attempts) covers all 13 after 3 replays (verified offline with
-  // lessonSeed + planLessonRun; the slow regime — answers over 8 s, so the
+  // 10 — a replay does NOT prefer the unseen ones. The seed chain (profile +
+  // total attempts) covers all 13 within a few replays (lessonSeed +
+  // planLessonRun; the slow regime — answers over 8 s, so the
   // Leitner box never advances mid-run — is what the pinned chain assumes).
   // The assert is ≤ so a planner change that covers faster does not break it
   // (R105) — the loop's own cap of 8 is the hard bound.
@@ -391,15 +391,15 @@ test('run B2: replays cover all 13 skills, stars show once covered, coins in sto
   await openPicker(page, touch);
   await pickLesson(page, 2, touch);
   await expect(page.locator('#dialog-content')).toContainText(
-    'Bài 2 · Cộng, trừ trong phạm vi 1 000 · Câu 1/6',
+    'Bài 2 · Cộng, trừ trong phạm vi 1 000 · Câu 1/10',
   );
   const played: (string | undefined)[] = [];
   // B2 has thirteen skills since boost 3A (six legacy + five 1A formats +
-  // column-calc + match), so one 6-item run cannot earn the first star: it needs every
+  // column-calc + match), so one 10-item run cannot earn the first star: it needs every
   // skill attempted. Replay until all 13 have been played, then the star lands.
   let runs = 0;
   for (;;) {
-    expect(await playLessonRun(page, touch, (id) => played.push(id))).toBe(6);
+    expect(await playLessonRun(page, touch, (id) => played.push(id))).toBe(10);
     runs++;
     if (new Set(played).size >= 13) break;
     if (runs >= 8) throw new Error('B2 did not cover all 13 skills in 8 runs');
@@ -407,21 +407,20 @@ test('run B2: replays cover all 13 skills, stars show once covered, coins in sto
     if (touch) await replay.tap();
     else await replay.click();
     await expect(page.locator('#dialog-content')).toContainText(
-      'Bài 2 · Cộng, trừ trong phạm vi 1 000 · Câu 1/6',
+      'Bài 2 · Cộng, trừ trong phạm vi 1 000 · Câu 1/10',
     );
   }
   expect(runs, 'pinned profile covers B2 in at most 4 replays').toBeLessThanOrEqual(4);
   const content = page.locator('#dialog-content');
   await expect(content).toContainText('Xong bài 2!');
   await expect(content).toContainText('☆☆☆ → ★☆☆');
-  await expect(content).toContainText('+12 xu');
+  await expect(content).toContainText('+20 xu');
   // Coins follow the run count, they are not a fixed total: the day's first
-  // all-correct 6-item run pays 6 × 5 = 30 xu and every same-day replay of the
-  // lesson pays half, 6 × 2 = 12 xu (13 skills never fit one run, so the star
-  // lands on a replay). The pinned chain covers all 13 skills in 3 replays
-  // (verified offline with lessonSeed + planLessonRun). A planner change that
-  // covers faster still passes, a lost award still fails (derived, not loosened).
-  await expect(coins(page)).toHaveText(String(30 + (runs - 1) * 12));
+  // all-correct 10-item run pays 10 × 5 = 50 xu and every same-day replay of the
+  // lesson pays half, 10 × 2 = 20 xu (13 skills never fit one run, so the star
+  // lands on a replay). A planner change that covers faster still passes, a
+  // lost award still fails (derived, not loosened).
+  await expect(coins(page)).toHaveText(String(50 + (runs - 1) * 20));
   const snap = await page.evaluate(() => window.__game?.snapshot());
   for (const key of skillsOfLesson(2))
     expect(snap?.factStats[key]?.attempts ?? 0, key).toBeGreaterThanOrEqual(1);
@@ -439,7 +438,7 @@ test('run B2: replays cover all 13 skills, stars show once covered, coins in sto
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 });
 
-test('run B7: two runs cover all 9 skills, the star lands on the second, coins in store, picker stars update', async ({
+test('run B7: one 10-item run covers all 9 skills and earns the star, coins in store, picker stars update', async ({
   page,
 }, info) => {
   const touch = isTouch(info);
@@ -447,32 +446,23 @@ test('run B7: two runs cover all 9 skills, the star lands on the second, coins i
   await openPicker(page, touch);
   await pickLesson(page, 7, touch);
   await expect(page.locator('#dialog-content')).toContainText(
-    'Bài 7 · Ôn tập hình học và đo lường · Câu 1/6',
+    'Bài 7 · Ôn tập hình học và đo lường · Câu 1/10',
   );
   const played: (string | undefined)[] = [];
   // B7 has nine skills: three geometry + ruler-read + polyline + collinear, and the grade-2
-  // clock/calendar reading (hour/half-hour, morning/afternoon, weekday). One 6-item run
-  // cannot attempt them all, so the first star waits; the replay leads with the three
-  // unseen skills (box 1, never seen sorts first) and earns it.
-  expect(await playLessonRun(page, touch, (id) => played.push(id))).toBe(6);
+  // clock/calendar reading (hour/half-hour, morning/afternoon, weekday). One 10-item run
+  // plays every skill once (one round-robin pass) plus one re-roll, so the first run
+  // attempts them all and earns the first star.
+  expect(await playLessonRun(page, touch, (id) => played.push(id))).toBe(10);
   const content = page.locator('#dialog-content');
   await expect(content).toContainText('Xong bài 7!');
-  await expect(content).not.toContainText('→ ★');
-  await expect(content).toContainText('+30 xu');
-  expect(new Set(played).size, 'the first run plays six different skills').toBe(6);
-  const replay = page.locator('#lesson-replay');
-  if (touch) await replay.tap();
-  else await replay.click();
-  await expect(content).toContainText('Bài 7 · Ôn tập hình học và đo lường · Câu 1/6');
-  expect(await playLessonRun(page, touch, (id) => played.push(id))).toBe(6);
-  await expect(content).toContainText('Xong bài 7!');
   await expect(content).toContainText('☆☆☆ → ★☆☆');
-  await expect(content).toContainText('+12 xu');
-  await expect(coins(page)).toHaveText('42');
+  await expect(content).toContainText('+50 xu');
+  await expect(coins(page)).toHaveText('50');
   const snap = await page.evaluate(() => window.__game?.snapshot());
   for (const key of skillsOfLesson(7))
     expect(snap?.factStats[key]?.attempts ?? 0, key).toBeGreaterThanOrEqual(1);
-  expect(new Set(played).size, 'two runs play all 9 skills').toBe(9);
+  expect(new Set(played).size, 'the run plays all 9 skills').toBe(9);
   // Back to the picker: B7 now shows 1 star.
   const back = page.locator('#lesson-back');
   if (touch) await back.tap();
@@ -623,7 +613,7 @@ test('B54 four-digit answer: run 1 has a 4-digit answer and typing it completes 
   await openTopic(page, 10, touch);
   await pickLesson(page, 54, touch);
   await expect(page.locator('#dialog-content')).toContainText(
-    'Bài 54 · Phép cộng trong phạm vi 10 000 · Câu 1/6',
+    'Bài 54 · Phép cộng trong phạm vi 10 000 · Câu 1/10',
   );
   // B54 has only four skills, so run 1 plays all of them — and add-4digit
   // always answers >= 2000 by construction (add-sub-10000-wp can top 1000
@@ -635,7 +625,7 @@ test('B54 four-digit answer: run 1 has a 4-digit answer and typing it completes 
   let runs = 0;
   for (let r = 0; r < 6 && !sawThousand; r++) {
     const { items, sawThousand: saw } = await playLessonRunTracked(page, touch);
-    expect(items).toBe(6);
+    expect(items).toBe(10);
     sawThousand = saw;
     runs++;
     if (!sawThousand) {
@@ -643,7 +633,7 @@ test('B54 four-digit answer: run 1 has a 4-digit answer and typing it completes 
       if (touch) await replay.tap();
       else await replay.click();
       await expect(page.locator('#dialog-content')).toContainText(
-        'Bài 54 · Phép cộng trong phạm vi 10 000 · Câu 1/6',
+        'Bài 54 · Phép cộng trong phạm vi 10 000 · Câu 1/10',
       );
     }
   }
@@ -682,7 +672,7 @@ test('B54 pad fits six digits: typing 100000 shows all six, keys stay ≥ 44 px,
       if (touch) await replay.tap();
       else await replay.click();
       await expect(page.locator('#dialog-content')).toContainText(
-        'Bài 54 · Phép cộng trong phạm vi 10 000 · Câu 1/6',
+        'Bài 54 · Phép cộng trong phạm vi 10 000 · Câu 1/10',
       );
       continue;
     }
@@ -752,7 +742,7 @@ test('B54 pad fits six digits: typing 100000 shows all six, keys stay ≥ 44 px,
   }
 });
 
-test('run B26: answer all 6, remainder two-step by tap, stars before/after show, coins in store, picker stars update', async ({
+test('run B26: answer all 10, remainder two-step by tap, stars before/after show, coins in store, picker stars update', async ({
   page,
 }, info) => {
   const touch = isTouch(info);
@@ -761,14 +751,14 @@ test('run B26: answer all 6, remainder two-step by tap, stars before/after show,
   await openTopic(page, 4, touch);
   await pickLesson(page, 26, touch);
   await expect(page.locator('#dialog-content')).toContainText(
-    'Bài 26 · Chia số hai chữ số cho số một chữ số · Câu 1/6',
+    'Bài 26 · Chia số hai chữ số cho số một chữ số · Câu 1/10',
   );
-  expect(await playLessonRun(page, touch)).toBe(6);
+  expect(await playLessonRun(page, touch)).toBe(10);
   const content = page.locator('#dialog-content');
   await expect(content).toContainText('Xong bài 26!');
   await expect(content).toContainText('☆☆☆ → ★☆☆');
-  await expect(content).toContainText('+30 xu');
-  await expect(coins(page)).toHaveText('30');
+  await expect(content).toContainText('+50 xu');
+  await expect(coins(page)).toHaveText('50');
   const snap = await page.evaluate(() => window.__game?.snapshot());
   for (const id of [
     'div-2d-1d',
@@ -791,7 +781,7 @@ test('run B26: answer all 6, remainder two-step by tap, stars before/after show,
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 });
 
-test('run B25: answer all 6, stars before/after show, coins in store, picker stars update', async ({
+test('run B25: answer all 10, stars before/after show, coins in store, picker stars update', async ({
   page,
 }, info) => {
   const touch = isTouch(info);
@@ -800,14 +790,14 @@ test('run B25: answer all 6, stars before/after show, coins in store, picker sta
   await openTopic(page, 4, touch);
   await pickLesson(page, 25, touch);
   await expect(page.locator('#dialog-content')).toContainText(
-    'Bài 25 · Phép chia hết, phép chia có dư · Câu 1/6',
+    'Bài 25 · Phép chia hết, phép chia có dư · Câu 1/10',
   );
-  expect(await playLessonRun(page, touch)).toBe(6);
+  expect(await playLessonRun(page, touch)).toBe(10);
   const content = page.locator('#dialog-content');
   await expect(content).toContainText('Xong bài 25!');
   await expect(content).toContainText('☆☆☆ → ★☆☆');
-  await expect(content).toContainText('+30 xu');
-  await expect(coins(page)).toHaveText('30');
+  await expect(content).toContainText('+50 xu');
+  await expect(coins(page)).toHaveText('50');
   const snap = await page.evaluate(() => window.__game?.snapshot());
   for (const id of ['div-rem-floor', 'div-rem-ceil', 'choose-all-correct', 'tf-explain'])
     expect(snap?.factStats[`sk:${id}`]?.attempts ?? 0).toBeGreaterThanOrEqual(1);
@@ -826,7 +816,7 @@ test('run B25: answer all 6, stars before/after show, coins in store, picker sta
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 });
 
-test('run B47: answer all 6, Roman numerals, stars before/after show, coins in store', async ({
+test('run B47: answer all 10, Roman numerals, stars before/after show, coins in store', async ({
   page,
 }, info) => {
   const touch = isTouch(info);
@@ -834,13 +824,13 @@ test('run B47: answer all 6, Roman numerals, stars before/after show, coins in s
   await openPicker(page, touch);
   await openTopic(page, 8, touch);
   await pickLesson(page, 47, touch);
-  await expect(page.locator('#dialog-content')).toContainText('Bài 47 · Số La Mã · Câu 1/6');
-  expect(await playLessonRun(page, touch)).toBe(6);
+  await expect(page.locator('#dialog-content')).toContainText('Bài 47 · Số La Mã · Câu 1/10');
+  expect(await playLessonRun(page, touch)).toBe(10);
   const content = page.locator('#dialog-content');
   await expect(content).toContainText('Xong bài 47!');
   await expect(content).toContainText('☆☆☆ → ★☆☆');
-  await expect(content).toContainText('+30 xu');
-  await expect(coins(page)).toHaveText('30');
+  await expect(content).toContainText('+50 xu');
+  await expect(coins(page)).toHaveText('50');
   const snap = await page.evaluate(() => window.__game?.snapshot());
   for (const id of ['roman-to-number', 'number-to-roman', 'roman-sequence', 'roman-clock-hour'])
     expect(snap?.factStats[`sk:${id}`]?.attempts ?? 0).toBeGreaterThanOrEqual(1);
@@ -849,7 +839,7 @@ test('run B47: answer all 6, Roman numerals, stars before/after show, coins in s
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 });
 
-test('run B48: answer all 6, rounding to tens/hundreds, stars before/after show', async ({
+test('run B48: answer all 10, rounding to tens/hundreds, stars before/after show', async ({
   page,
 }, info) => {
   const touch = isTouch(info);
@@ -858,14 +848,14 @@ test('run B48: answer all 6, rounding to tens/hundreds, stars before/after show'
   await openTopic(page, 8, touch);
   await pickLesson(page, 48, touch);
   await expect(page.locator('#dialog-content')).toContainText(
-    'Bài 48 · Làm tròn số đến hàng chục, hàng trăm · Câu 1/6',
+    'Bài 48 · Làm tròn số đến hàng chục, hàng trăm · Câu 1/10',
   );
-  expect(await playLessonRun(page, touch)).toBe(6);
+  expect(await playLessonRun(page, touch)).toBe(10);
   const content = page.locator('#dialog-content');
   await expect(content).toContainText('Xong bài 48!');
   await expect(content).toContainText('☆☆☆ → ★☆☆');
-  await expect(content).toContainText('+30 xu');
-  await expect(coins(page)).toHaveText('30');
+  await expect(content).toContainText('+50 xu');
+  await expect(coins(page)).toHaveText('50');
   const snap = await page.evaluate(() => window.__game?.snapshot());
   for (const id of ['round-tens', 'round-hundreds'])
     expect(snap?.factStats[`sk:${id}`]?.attempts ?? 0).toBeGreaterThanOrEqual(1);
@@ -874,7 +864,7 @@ test('run B48: answer all 6, rounding to tens/hundreds, stars before/after show'
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 });
 
-test('run B61: answer all 6, rounding to thousands/ten-thousands, 6-digit pad', async ({
+test('run B61: answer all 10, rounding to thousands/ten-thousands, 6-digit pad', async ({
   page,
 }, info) => {
   const touch = isTouch(info);
@@ -883,14 +873,14 @@ test('run B61: answer all 6, rounding to thousands/ten-thousands, 6-digit pad', 
   await openTopic(page, 11, touch);
   await pickLesson(page, 61, touch);
   await expect(page.locator('#dialog-content')).toContainText(
-    'Bài 61 · Làm tròn đến hàng nghìn, chục nghìn · Câu 1/6',
+    'Bài 61 · Làm tròn đến hàng nghìn, chục nghìn · Câu 1/10',
   );
-  expect(await playLessonRun(page, touch)).toBe(6);
+  expect(await playLessonRun(page, touch)).toBe(10);
   const content = page.locator('#dialog-content');
   await expect(content).toContainText('Xong bài 61!');
   await expect(content).toContainText('☆☆☆ → ★☆☆');
-  await expect(content).toContainText('+30 xu');
-  await expect(coins(page)).toHaveText('30');
+  await expect(content).toContainText('+50 xu');
+  await expect(coins(page)).toHaveText('50');
   const snap = await page.evaluate(() => window.__game?.snapshot());
   for (const id of ['round-thousands', 'round-ten-thousands', 'round-which-place'])
     expect(snap?.factStats[`sk:${id}`]?.attempts ?? 0).toBeGreaterThanOrEqual(1);
@@ -899,7 +889,7 @@ test('run B61: answer all 6, rounding to thousands/ten-thousands, 6-digit pad', 
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 });
 
-test('run B56: answer all 6, mul 4-digit by 1-digit, stars before/after show, coins in store', async ({
+test('run B56: answer all 10, mul 4-digit by 1-digit, stars before/after show, coins in store', async ({
   page,
 }, info) => {
   const touch = isTouch(info);
@@ -908,14 +898,14 @@ test('run B56: answer all 6, mul 4-digit by 1-digit, stars before/after show, co
   await openTopic(page, 10, touch);
   await pickLesson(page, 56, touch);
   await expect(page.locator('#dialog-content')).toContainText(
-    'Bài 56 · Nhân số bốn chữ số với số một chữ số · Câu 1/6',
+    'Bài 56 · Nhân số bốn chữ số với số một chữ số · Câu 1/10',
   );
-  expect(await playLessonRun(page, touch)).toBe(6);
+  expect(await playLessonRun(page, touch)).toBe(10);
   const content = page.locator('#dialog-content');
   await expect(content).toContainText('Xong bài 56!');
   await expect(content).toContainText('☆☆☆ → ★☆☆');
-  await expect(content).toContainText('+30 xu');
-  await expect(coins(page)).toHaveText('30');
+  await expect(content).toContainText('+50 xu');
+  await expect(coins(page)).toHaveText('50');
   const snap = await page.evaluate(() => window.__game?.snapshot());
   for (const id of ['mul-4d-1d', 'mul-thousands-mental', 'mul-div-large-wp', 'mul-chain-operators'])
     expect(snap?.factStats[`sk:${id}`]?.attempts ?? 0).toBeGreaterThanOrEqual(1);
@@ -924,7 +914,7 @@ test('run B56: answer all 6, mul 4-digit by 1-digit, stars before/after show, co
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 });
 
-test('run B57: answer all 6, div 4-digit by 1-digit, stars before/after show, coins in store', async ({
+test('run B57: answer all 10, div 4-digit by 1-digit, stars before/after show, coins in store', async ({
   page,
 }, info) => {
   const touch = isTouch(info);
@@ -933,14 +923,14 @@ test('run B57: answer all 6, div 4-digit by 1-digit, stars before/after show, co
   await openTopic(page, 10, touch);
   await pickLesson(page, 57, touch);
   await expect(page.locator('#dialog-content')).toContainText(
-    'Bài 57 · Chia số bốn chữ số cho số một chữ số · Câu 1/6',
+    'Bài 57 · Chia số bốn chữ số cho số một chữ số · Câu 1/10',
   );
-  expect(await playLessonRun(page, touch)).toBe(6);
+  expect(await playLessonRun(page, touch)).toBe(10);
   const content = page.locator('#dialog-content');
   await expect(content).toContainText('Xong bài 57!');
   await expect(content).toContainText('☆☆☆ → ★☆☆');
-  await expect(content).toContainText('+30 xu');
-  await expect(coins(page)).toHaveText('30');
+  await expect(content).toContainText('+50 xu');
+  await expect(coins(page)).toHaveText('50');
   const snap = await page.evaluate(() => window.__game?.snapshot());
   for (const id of [
     'div-4d-1d',
@@ -955,7 +945,7 @@ test('run B57: answer all 6, div 4-digit by 1-digit, stars before/after show, co
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 });
 
-test('run B70: answer all 6, mul 5-digit by 1-digit, stars before/after show, coins in store', async ({
+test('run B70: answer all 10, mul 5-digit by 1-digit, stars before/after show, coins in store', async ({
   page,
 }, info) => {
   const touch = isTouch(info);
@@ -964,14 +954,14 @@ test('run B70: answer all 6, mul 5-digit by 1-digit, stars before/after show, co
   await openTopic(page, 14, touch);
   await pickLesson(page, 70, touch);
   await expect(page.locator('#dialog-content')).toContainText(
-    'Bài 70 · Nhân số năm chữ số với số một chữ số · Câu 1/6',
+    'Bài 70 · Nhân số năm chữ số với số một chữ số · Câu 1/10',
   );
-  expect(await playLessonRun(page, touch)).toBe(6);
+  expect(await playLessonRun(page, touch)).toBe(10);
   const content = page.locator('#dialog-content');
   await expect(content).toContainText('Xong bài 70!');
   await expect(content).toContainText('☆☆☆ → ★☆☆');
-  await expect(content).toContainText('+30 xu');
-  await expect(coins(page)).toHaveText('30');
+  await expect(content).toContainText('+50 xu');
+  await expect(coins(page)).toHaveText('50');
   const snap = await page.evaluate(() => window.__game?.snapshot());
   for (const id of ['mul-5d-1d', 'mul-div-large-wp', 'mul-chain-operators'])
     expect(snap?.factStats[`sk:${id}`]?.attempts ?? 0).toBeGreaterThanOrEqual(1);
@@ -980,7 +970,7 @@ test('run B70: answer all 6, mul 5-digit by 1-digit, stars before/after show, co
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 });
 
-test('run B71: answer all 6, div 5-digit by 1-digit, stars before/after show, coins in store', async ({
+test('run B71: answer all 10, div 5-digit by 1-digit, stars before/after show, coins in store', async ({
   page,
 }, info) => {
   const touch = isTouch(info);
@@ -989,14 +979,14 @@ test('run B71: answer all 6, div 5-digit by 1-digit, stars before/after show, co
   await openTopic(page, 14, touch);
   await pickLesson(page, 71, touch);
   await expect(page.locator('#dialog-content')).toContainText(
-    'Bài 71 · Chia số năm chữ số cho số một chữ số · Câu 1/6',
+    'Bài 71 · Chia số năm chữ số cho số một chữ số · Câu 1/10',
   );
-  expect(await playLessonRun(page, touch)).toBe(6);
+  expect(await playLessonRun(page, touch)).toBe(10);
   const content = page.locator('#dialog-content');
   await expect(content).toContainText('Xong bài 71!');
   await expect(content).toContainText('☆☆☆ → ★☆☆');
-  await expect(content).toContainText('+30 xu');
-  await expect(coins(page)).toHaveText('30');
+  await expect(content).toContainText('+50 xu');
+  await expect(coins(page)).toHaveText('50');
   const snap = await page.evaluate(() => window.__game?.snapshot());
   for (const id of ['div-5d-1d', 'div-5d-1d-remainder', 'mul-div-large-wp', 'mul-chain-operators'])
     expect(snap?.factStats[`sk:${id}`]?.attempts ?? 0).toBeGreaterThanOrEqual(1);
@@ -1052,11 +1042,11 @@ test('tables lesson B5: quiz items play through the same run loop', async ({ pag
   await openPicker(page, touch);
   await pickLesson(page, 5, touch);
   await expect(page.locator('#dialog-content')).toContainText(
-    'Bài 5 · Bảng nhân 3, bảng chia 3 · Câu 1/6',
+    'Bài 5 · Bảng nhân 3, bảng chia 3 · Câu 1/10',
   );
-  expect(await playLessonRun(page, touch)).toBe(6);
+  expect(await playLessonRun(page, touch)).toBe(10);
   await expect(page.locator('#dialog-content')).toContainText('Xong bài 5!');
-  await expect(coins(page)).toHaveText('30');
+  await expect(coins(page)).toHaveText('50');
   await waitDialogSettled(page);
   await page.locator('#close-dialog').click();
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
@@ -1066,20 +1056,20 @@ test('R188: B5 table forms — easy forms first, hard forms once boxes advance',
   page,
 }, info) => {
   const touch = isTouch(info);
-  // Up to 5 runs of 6 items: B5 has 16 table facts, so the first 3 runs play
-  // box-1 facts (easy forms only) and the 4th reaches the box-2 facts again.
+  // Up to 5 runs of 10 items: B5 has 16 table facts, so the first runs play
+  // box-1 facts (easy forms only) and a later run reaches the box-2 facts again.
   test.setTimeout(SLOW_TEST_MS * 5);
   await boot(page);
   await openPicker(page, touch);
   await pickLesson(page, 5, touch);
   await expect(page.locator('#dialog-content')).toContainText(
-    'Bài 5 · Bảng nhân 3, bảng chia 3 · Câu 1/6',
+    'Bài 5 · Bảng nhân 3, bảng chia 3 · Câu 1/10',
   );
   const seen = new Set<string>();
   const hard = ['find-factor-a', 'find-factor-b', 'groups', 'count-on'];
   let runs = 0;
   for (;;) {
-    expect(await playLessonRun(page, touch, undefined, (f) => seen.add(f))).toBe(6);
+    expect(await playLessonRun(page, touch, undefined, (f) => seen.add(f))).toBe(10);
     runs++;
     if (seen.has('direct') && seen.has('div-link') && hard.some((f) => seen.has(f))) break;
     if (runs >= 5)
@@ -1090,7 +1080,7 @@ test('R188: B5 table forms — easy forms first, hard forms once boxes advance',
     if (touch) await replay.tap();
     else await replay.click();
     await expect(page.locator('#dialog-content')).toContainText(
-      'Bài 5 · Bảng nhân 3, bảng chia 3 · Câu 1/6',
+      'Bài 5 · Bảng nhân 3, bảng chia 3 · Câu 1/10',
     );
   }
   await expect(page.locator('#dialog-content')).toContainText('Xong bài 5!');
@@ -1111,7 +1101,7 @@ declare global {
   }
 }
 
-test('R8: B3 run mixes two skills (unknown-add-sub + unknown-add-sub-wp), 3 + 3', async ({
+test('R8: B3 run mixes two skills (unknown-add-sub + unknown-add-sub-wp), 5 + 5', async ({
   page,
 }, info) => {
   const touch = isTouch(info);
@@ -1120,12 +1110,12 @@ test('R8: B3 run mixes two skills (unknown-add-sub + unknown-add-sub-wp), 3 + 3'
   await openTopic(page, 1, touch);
   await pickLesson(page, 3, touch);
   await expect(page.locator('#dialog-content')).toContainText(
-    'Bài 3 · Tìm thành phần trong phép cộng, trừ · Câu 1/6',
+    'Bài 3 · Tìm thành phần trong phép cộng, trừ · Câu 1/10',
   );
   const skills: (string | undefined)[] = [];
-  expect(await playLessonRun(page, touch, (id) => skills.push(id))).toBe(6);
-  expect(skills.filter((s) => s === 'unknown-add-sub')).toHaveLength(3);
-  expect(skills.filter((s) => s === 'unknown-add-sub-wp')).toHaveLength(3);
+  expect(await playLessonRun(page, touch, (id) => skills.push(id))).toBe(10);
+  expect(skills.filter((s) => s === 'unknown-add-sub')).toHaveLength(5);
+  expect(skills.filter((s) => s === 'unknown-add-sub-wp')).toHaveLength(5);
   const content = page.locator('#dialog-content');
   await expect(content).toContainText('Xong bài 3!');
   await waitDialogSettled(page);

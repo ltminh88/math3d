@@ -16,7 +16,7 @@ import { TIME_SKILLS } from '../../time/time-item-for-skill';
 import type { LevelDefinition, LevelLearning } from '../shared/level-types';
 import { levelSkillItem, type ReasoningRoundPlan } from '../shared/reasoning-round-slot';
 
-/** Rounds per market run (a lesson run is six items, as in "Ôn theo bài"). */
+/** Rounds per market run. */
 export const MARKET_ROUNDS = 6;
 
 /** Clock skills (B66): reading the clock face, elapsed time, Roman hours, ordering times. */

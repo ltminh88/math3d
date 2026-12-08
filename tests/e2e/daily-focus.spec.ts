@@ -1,5 +1,5 @@
 // Daily focus mix (boost, Phase 4A): a seeded weak add/sub + length profile plans
-// a daily set of 10 with exactly 6 focus items. The keys are collected by walking
+// a daily set of 15 with exactly 8 focus items (4 skills, 2 each). The keys are collected by walking
 // the run with the daily test hook; each item is solved through the same step UI
 // as daily-practice.spec.ts (plus the order step, which the length skills use).
 import { type Locator, type Page, type TestInfo, test } from '@playwright/test';
@@ -186,14 +186,16 @@ async function collectDailyKeys(page: Page, touch: boolean): Promise<string[]> {
   return keys;
 }
 
-test('a seeded weak profile gets 6 focus items out of 10', async ({ page }, info) => {
+test('a seeded weak profile gets 8 focus items out of 15 (4 skills, 2 each)', async ({
+  page,
+}, info) => {
   const touch = isTouch(info);
   await boot(page);
   await openDaily(page, touch);
   const keys = await collectDailyKeys(page, touch);
-  expect(keys).toHaveLength(10);
+  expect(keys).toHaveLength(15);
   const focus = keys.filter((k) => k.startsWith('sk:'));
-  expect(focus).toHaveLength(6);
+  expect(focus).toHaveLength(8);
   // The weakest skill (add-sub-1000, accuracy 0.2) is practised twice.
   expect(focus.filter((k) => k === 'sk:add-sub-1000')).toHaveLength(2);
   expect(new Set(focus).size).toBe(4);

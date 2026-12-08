@@ -3,12 +3,16 @@
 // and the round's outcome carries the item so the recorder stores it into
 // `seen` (Phase 2) — a replay the same day draws a new set.
 import { describe, expect, it } from 'vitest';
+import { parseKey } from '../learning/fact-key';
+import { ALL_LESSONS } from '../learning/kntt-lesson-index';
+import { planLessonRun } from '../learning/lesson-planner';
 import { mulberry32 } from '../learning/seeded-rng';
 import { ReasoningRoundFlow } from '../levels/shared/reasoning-round-flow';
 import { itemFingerprint, itemSignature } from '../practice/item-fingerprint';
 import { itemForSkill } from '../practice/item-for-skill';
 import { playableSteps } from '../reasoning/reasoning-step-answers';
 import { skillPlan } from './daily-skill-item';
+import { isKeyRenderable } from './practice-run';
 
 /** Draws `n` items the way the run does: one shared shown set, seen carried in. */
 function drawRun(
@@ -66,6 +70,31 @@ describe('skillPlan fresh draw (Phase 3)', () => {
     const second = drawRun('add-sub-1000', 6, mulberry32(3), fps);
     expect(second.some((s) => first.includes(s))).toBe(false);
   });
+});
+
+describe('10-item lesson runs never repeat an item (Q38)', () => {
+  it('every lesson, every box: the skill items of one run are all distinct', () => {
+    const repeats: string[] = [];
+    for (const lesson of ALL_LESSONS) {
+      for (const box of [1, 2, 3, 4, 5]) {
+        for (let seed = 1; seed <= 6; seed++) {
+          const keys = planLessonRun(lesson.n, {}, mulberry32(seed), {
+            renderable: (k) => isKeyRenderable(k, box),
+          });
+          const rng = mulberry32(seed * 7919 + lesson.n);
+          const shown: number[] = [];
+          for (const key of keys) {
+            const parsed = parseKey(key);
+            if (parsed?.op !== 'skill') continue;
+            const fp = itemFingerprint(skillPlan(parsed.id, box, rng, [], shown).item);
+            if (shown.includes(fp)) repeats.push(`B${lesson.n} box ${box} seed ${seed}: ${key}`);
+            shown.push(fp);
+          }
+        }
+      }
+    }
+    expect(repeats).toEqual([]);
+  }, 30_000);
 });
 
 describe('round outcome carries the item (Phase 3)', () => {

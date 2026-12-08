@@ -258,7 +258,7 @@ export async function playViaContinue(page: Page, touch: boolean, n: number): Pr
   if (touch) await cont.tap();
   else await cont.click();
   await expect(page.locator('#dialog-content')).toContainText(`Bài ${n} ·`);
-  expect(await playLessonRun(page, touch)).toBe(6);
+  expect(await playLessonRun(page, touch)).toBe(10);
   await expect(page.locator('#dialog-content')).toContainText(`Xong bài ${n}!`);
 }
 

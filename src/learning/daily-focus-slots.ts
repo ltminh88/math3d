@@ -1,6 +1,6 @@
-// Daily focus slots (boost, Phase 4A): the 6/3/1 daily mix when the pool holds at
-// least FOCUS_MIN_POOL focus skills — 6 focus (weakest first, ≤ 2 per skill,
-// add/sub interleaved with length) + 3 due review (any family) + 1 mastered.
+// Daily focus slots (boost, Phase 4A): the 9/4/2 daily mix when the pool holds at
+// least FOCUS_MIN_POOL focus skills — 9 focus (weakest first, ≤ 2 per skill,
+// add/sub interleaved with length) + 4 due review (any family) + 2 mastered.
 // The caller (daily-planner.ts) merges the result with its spill/English-cap tail.
 // A focus slot uses the skill's own key, so the item is generated at the skill's
 // ladder tier; a skill's second slot uses a bug-targeting format key (find-error /
@@ -17,11 +17,11 @@ import { labelledBugs, weakScore } from './weak-skill-score';
 /** Focus branch runs when at least this many focus skills are in the pool. */
 export const FOCUS_MIN_POOL = 3;
 /** Focus slots in one daily set. */
-export const FOCUS_SLOT_COUNT = 6;
+export const FOCUS_SLOT_COUNT = 9;
 /** Due-review slots in a focus day. */
-export const FOCUS_REVIEW_COUNT = 3;
+export const FOCUS_REVIEW_COUNT = 4;
 /** Mastered-check slots in a focus day. */
-export const FOCUS_MASTERED_COUNT = 1;
+export const FOCUS_MASTERED_COUNT = 2;
 /** One skill contributes at most this many items to a focus day. */
 export const MAX_ITEMS_PER_FOCUS_SKILL = 2;
 
@@ -112,7 +112,7 @@ export function planFocusDay({
   }
   const picked = [...focusSlots];
   const taken = new Set<FactKey>(picked);
-  // 3 due review: due first (any family), then weakest not-due; 1 mastered.
+  // 4 due review: due first (any family), then weakest not-due; 2 mastered.
   for (const k of [...due, ...notDue]) {
     if (picked.length >= FOCUS_SLOT_COUNT + FOCUS_REVIEW_COUNT) break;
     if (!taken.has(k)) {
