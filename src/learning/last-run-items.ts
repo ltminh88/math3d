@@ -1,6 +1,6 @@
-// The last run of each scope: the fingerprints a
-// run showed, per scope (`${profile}:daily`, `${profile}:lesson:${n}`), so
-// the next run of the same scope draws around them. An item is recorded the
+// The last run of each scope: the fingerprints a run showed, per scope
+// (`${profile}:daily`, `${profile}:lesson:${n}`, `${profile}:level:${levelId}:${stage}`),
+// so the next run of the same scope draws around them. An item is recorded the
 // moment it shows: the first item of a new run replaces the scope's list (a
 // run left early still counts), and a run that showed nothing keeps the old
 // one. Device-only like the start counter (run-start-seed.ts): its own
@@ -11,8 +11,9 @@
 import { deviceStorage, type StartCountStorage } from './run-start-seed';
 
 export const LAST_RUN_ITEMS_STORAGE_KEY = 'math3d.lastRunItems';
-/** Scopes kept; the least recently played are dropped first. */
-export const LAST_RUN_SCOPES_KEPT = 200;
+/** Scopes kept, the least recently played dropped first: two children's lessons, map stages
+ * and daily runs all fit, with room left for English stages (about 200 KB of storage at most). */
+export const LAST_RUN_SCOPES_KEPT = 400;
 /** Fingerprints kept per scope: the newest of a long run. */
 export const LAST_RUN_ITEMS_KEPT = 40;
 
