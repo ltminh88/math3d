@@ -50,6 +50,8 @@ export interface OverlapRow {
   readonly overlapPct: number;
   readonly forcedPct: number;
   readonly forcedCells: readonly string[];
+  /** Table-fact pools used here (distinct key|form shown): phase 05 must reuse them. */
+  readonly factPools?: Readonly<Record<string, number>>;
 }
 
 /** Pool group of a math signature: the table facts of one op, else skill + tier. */
@@ -86,7 +88,16 @@ export function mathRow(scope: OverlapRow['scope'], name: string, rs: RunRecord[
     return g.endsWith(' facts') ? seen : Math.max(seen, skillPool(g));
   };
   const share = lastRunShare(rs, forcedOverlapPerRun(groups, poolOf));
-  return { scope, name, runs: rs.length, ...share, forcedCells: forcedCells(groups, poolOf) };
+  const facts = [...shown.keys()].filter((g) => g.endsWith(' facts'));
+  const factPools = Object.fromEntries(facts.map((g) => [g, poolOf(g)]));
+  return {
+    scope,
+    name,
+    runs: rs.length,
+    ...share,
+    forcedCells: forcedCells(groups, poolOf),
+    factPools,
+  };
 }
 
 function mathRows(): OverlapRow[] {
@@ -161,7 +172,7 @@ export function buildLastRunOverlapReport(sha: string): { md: string; json: stri
     `- Tiếng Anh: trung bình ${avg(english, (r) => r.overlap)}% (bắt buộc ${avg(english, (r) => r.forced)}%); nặng nhất ${topEnglish[0]?.name} ${topEnglish[0]?.overlapPct.toFixed(1)}%.`,
     `- ${avoidable}/${rows.length} dòng có trùng vượt mức bắt buộc (tránh được); ${forcedRows.length} dòng có ô kho nhỏ buộc phải trùng.`,
     '',
-    `Đo trên main \`${sha}\`, hạt giống ${REPEAT_SEED}, rút mới (fresh draw) ở mọi đường. Chưa có M6 (#207): đo lại sau khi M6 vào main. ${LESSON_REPLAYS} lượt mỗi bài, ${DAILY_DAYS} ngày hôm nay + chơi lại cùng ngày, ${LEVEL_ROUNDS} vòng mỗi màn (một câu mỗi vòng), ${ENGLISH_REPEAT_RUNS} lượt mỗi chặng tiếng Anh. Trùng lượt trước = số câu khác nhau của lượt đã có ở lượt liền trước, chia cho số câu của lượt 2..N. Bắt buộc = max(0, 2 × phần − kho) theo từng nhóm (toán: kỹ năng + bậc, kho lấy mẫu 2000 lần, dừng ở ${POOL_STOP}; phép bảng: số câu khác nhau đã hiện; tiếng Anh: ô lượt, kho 400 mẫu), phần và kho đều chặn ở kho.`,
+    `Đo trên commit \`${sha}\`, hạt giống ${REPEAT_SEED}, rút mới (fresh draw) ở mọi đường. Chưa có M6 (#207): đo lại sau khi M6 vào main. ${LESSON_REPLAYS} lượt mỗi bài, ${DAILY_DAYS} ngày hôm nay + chơi lại cùng ngày, ${LEVEL_ROUNDS} vòng mỗi màn (một câu mỗi vòng), ${ENGLISH_REPEAT_RUNS} lượt mỗi chặng tiếng Anh. Trùng lượt trước = số câu khác nhau của lượt đã có ở lượt liền trước, chia cho số câu của lượt 2..N. Bắt buộc = max(0, 2 × phần − kho) theo từng nhóm (toán: kỹ năng + bậc, kho lấy mẫu 2000 lần, dừng ở ${POOL_STOP}; phép bảng: số câu khác nhau (phép, cách hỏi) đã hiện, ghi ở factPools trong json — phase 05 phải dùng lại đúng các số này; tiếng Anh: tính đúng theo từng câu thay cho công thức — số câu khác nhau nhiều nhất của lượt trừ số câu nhiều nhất lấy được ngoài lượt trước, ghép mỗi ô với kho 400 mẫu của nó theo dấu vân tay, nên các bậc và kỹ năng anh em hỏi cùng câu dùng chung kho; kho lấy mẫu có thể thiếu câu hiếm nên bắt buộc chỉ có thể hơi cao, không thấp hơn thật), phần và kho đều chặn ở kho.`,
     '',
     '## Top 15 trùng nhiều nhất — toán (bài, hôm nay, màn)',
     '',

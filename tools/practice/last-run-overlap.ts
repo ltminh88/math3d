@@ -79,3 +79,62 @@ export function lastRunShare(
   const pct = (x: number): number => (items === 0 ? 0 : Math.round((x / items) * 1000) / 10);
   return { items, overlap, forced, overlapPct: pct(overlap), forcedPct: pct(forced) };
 }
+
+export interface PooledForced {
+  /** Forced overlap per run (first run 0). */
+  readonly perRun: number[];
+  /** Labels of slots that could not get an item outside the previous run, as `label (pool N)`. */
+  readonly cells: string[];
+}
+
+/** Which slots get a different item each, using only `allowed` items (Kuhn's
+ * augmenting paths). Augmenting never unmatches an item, so a maximum
+ * matching can keep every item a fresh-only matching used. */
+function matchSlots(
+  pools: readonly ReadonlySet<number>[],
+  allowed: (fp: number) => boolean,
+): boolean[] {
+  const owner = new Map<number, number>();
+  const assign = (slot: number, visited: Set<number>): boolean => {
+    for (const fp of pools[slot] ?? []) {
+      if (!allowed(fp) || visited.has(fp)) continue;
+      visited.add(fp);
+      const other = owner.get(fp);
+      if (other === undefined || assign(other, visited)) {
+        owner.set(fp, slot);
+        return true;
+      }
+    }
+    return false;
+  };
+  return pools.map((_, slot) => assign(slot, new Set()));
+}
+
+/**
+ * Forced overlap from the items each slot can draw (English: one pool per
+ * slot, compared by fingerprint, so tiers and sibling skills that ask the
+ * same questions share them). A run that shows as many distinct items as
+ * its slots allow (D) and as many outside the previous run as possible (F)
+ * overlaps it by exactly D - F: the least any draw can reach.
+ */
+export function forcedByItemPools(
+  runPools: readonly (readonly ReadonlySet<number>[])[],
+  runItems: readonly (readonly number[])[],
+  runLabels: readonly (readonly string[])[],
+): PooledForced {
+  const cells = new Set<string>();
+  const perRun = runPools.map((pools, r) => {
+    const prev = new Set(runItems[r - 1] ?? []);
+    if (r === 0) return 0;
+    const distinct = matchSlots(pools, () => true).filter(Boolean).length;
+    const fresh = matchSlots(pools, (fp) => !prev.has(fp));
+    const forced = distinct - fresh.filter(Boolean).length;
+    if (forced > 0) {
+      fresh.forEach((ok, slot) => {
+        if (!ok) cells.add(`${runLabels[r]?.[slot]} (pool ${pools[slot]?.size ?? 0})`);
+      });
+    }
+    return forced;
+  });
+  return { perRun, cells: [...cells].sort() };
+}

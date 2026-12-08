@@ -12,7 +12,7 @@ import {
   simulateEnglishStageRuns,
 } from './english-repeat-run-simulator';
 import { forcedInRunRepeats, slotKey, slotPool } from './english-repeat-slot-pool';
-import { forcedCells, forcedOverlapPerRun, lastRunShare } from './last-run-overlap';
+import { forcedByItemPools, lastRunShare } from './last-run-overlap';
 import { REPEAT_SEED, REPEAT_WINDOW, recordRuns } from './repeat-metrics';
 
 export const ENGLISH_REPEAT_RUNS = 10;
@@ -58,16 +58,16 @@ export function englishStageRow(
   const distinct = new Set(runs.flat()).size;
   const rounds = book.roundsFor(stage);
   let forcedInRun = 0;
-  const slotRuns: string[][] = [];
-  const poolBySlot = new Map<string, number>();
-  for (let r = 0; r < runs.length; r++) {
-    const runSlots = slots.slice(r * rounds, (r + 1) * rounds);
-    forcedInRun += forcedInRunRepeats(runSlots);
-    slotRuns.push(runSlots.map(slotKey));
-    for (const s of runSlots) poolBySlot.set(slotKey(s), slotPool(s).size);
-  }
-  const poolOf = (slot: string): number => poolBySlot.get(slot) ?? 0;
-  const last = lastRunShare(records, forcedOverlapPerRun(slotRuns, poolOf));
+  const runSlots = runs.map((_, r) => slots.slice(r * rounds, (r + 1) * rounds));
+  for (const rs of runSlots) forcedInRun += forcedInRunRepeats(rs);
+  // Labelled without the tier: fingerprints ignore it, so tiers share questions.
+  const untiered = (s: EnglishDrawInput): string => slotKey(s).split('|').toSpliced(3, 1).join('|');
+  const forced = forcedByItemPools(
+    runSlots.map((rs) => rs.map(slotPool)),
+    runs,
+    runSlots.map((rs) => rs.map(untiered)),
+  );
+  const last = lastRunShare(records, forced.perRun);
   const unit = book.unitForStage(stage);
   return {
     book: book.id,
@@ -87,7 +87,7 @@ export function englishStageRow(
     lastRunPct: last.overlapPct,
     forcedLast: last.forced,
     forcedLastPct: last.forcedPct,
-    forcedLastSlots: forcedCells(slotRuns, poolOf),
+    forcedLastSlots: forced.cells,
   };
 }
 
@@ -162,7 +162,7 @@ export function buildEnglishRepeatReport(
   const md = [
     `# English repeat ${label.name} (question-bank E1/E2)`,
     '',
-    `Replayed with seed ${REPEAT_SEED} + stage: ${ENGLISH_REPEAT_RUNS} runs per stage, the game's planner (script or Leitner + review from past the legacy stages, seed = run number, the session stamped on played skills) and ${label.drawText}. Synthetic profile: every skill attempted once, boxes spread 1-5, every round answered right. In-run = a draw whose fingerprint already showed in the same run; forced = in-run repeats no draw can avoid (a slot, skill + kind + unit + tier, drawn more often in a run than the distinct questions it made in 400 samples). Seen = distinct items of a run that showed in any of the previous ${REPEAT_WINDOW} runs, over all items. Pool < rounds = fewer distinct items in all ${ENGLISH_REPEAT_RUNS} runs than one run's rounds (allowed repeat). Trùng lượt trước = distinct items of a run that showed in the run right before, over the items of runs 2-${ENGLISH_REPEAT_RUNS}; Bắt buộc = the part of it the slot pools force (max(0, 2 x slot rounds - slot pool) per slot).`,
+    `Replayed with seed ${REPEAT_SEED} + stage: ${ENGLISH_REPEAT_RUNS} runs per stage, the game's planner (script or Leitner + review from past the legacy stages, seed = run number, the session stamped on played skills) and ${label.drawText}. Synthetic profile: every skill attempted once, boxes spread 1-5, every round answered right. In-run = a draw whose fingerprint already showed in the same run; forced = in-run repeats no draw can avoid (a slot, skill + kind + unit + tier, drawn more often in a run than the distinct questions it made in 400 samples). Seen = distinct items of a run that showed in any of the previous ${REPEAT_WINDOW} runs, over all items. Pool < rounds = fewer distinct items in all ${ENGLISH_REPEAT_RUNS} runs than one run's rounds (allowed repeat). Trùng lượt trước = distinct items of a run that showed in the run right before, over the items of runs 2-${ENGLISH_REPEAT_RUNS}; Bắt buộc = the least overlap any draw can reach given the previous run's items: the run's most distinct items minus the most it can take from outside the previous run (matching each slot's 400-sample pool by fingerprint, so tiers and sibling skills that ask the same questions share them; exact for these pools, not a pool-size estimate).`,
     '',
     '## By group',
     '',

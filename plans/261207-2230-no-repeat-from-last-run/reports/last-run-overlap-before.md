@@ -1,10 +1,10 @@
 # Trùng với lượt trước — số đo nền (no-repeat phase 01)
 
 - Toán: trung bình 2.4% câu của một lượt đã có ở lượt liền trước (bắt buộc 0.2%); nặng nhất B4 Bảng nhân 2, 5 và bảng chia 2, 5 36.7%.
-- Tiếng Anh: trung bình 14.0% (bắt buộc 8.5%); nặng nhất cec 16 E 46.7%.
-- 64/210 dòng có trùng vượt mức bắt buộc (tránh được); 38 dòng có ô kho nhỏ buộc phải trùng.
+- Tiếng Anh: trung bình 14.0% (bắt buộc 12.2%); nặng nhất cec 16 E 46.7%.
+- 51/210 dòng có trùng vượt mức bắt buộc (tránh được); 41 dòng có ô kho nhỏ buộc phải trùng.
 
-Đo trên main `0b617b8a3cf5d4d3117d8e69f166199804df3b94`, hạt giống 20261113, rút mới (fresh draw) ở mọi đường. Chưa có M6 (#207): đo lại sau khi M6 vào main. 10 lượt mỗi bài, 30 ngày hôm nay + chơi lại cùng ngày, 50 vòng mỗi màn (một câu mỗi vòng), 10 lượt mỗi chặng tiếng Anh. Trùng lượt trước = số câu khác nhau của lượt đã có ở lượt liền trước, chia cho số câu của lượt 2..N. Bắt buộc = max(0, 2 × phần − kho) theo từng nhóm (toán: kỹ năng + bậc, kho lấy mẫu 2000 lần, dừng ở 100; phép bảng: số câu khác nhau đã hiện; tiếng Anh: ô lượt, kho 400 mẫu), phần và kho đều chặn ở kho.
+Đo trên commit `867aac51d1578bea510b3a51bc2055f6cbfa439d`, hạt giống 20261113, rút mới (fresh draw) ở mọi đường. Chưa có M6 (#207): đo lại sau khi M6 vào main. 10 lượt mỗi bài, 30 ngày hôm nay + chơi lại cùng ngày, 50 vòng mỗi màn (một câu mỗi vòng), 10 lượt mỗi chặng tiếng Anh. Trùng lượt trước = số câu khác nhau của lượt đã có ở lượt liền trước, chia cho số câu của lượt 2..N. Bắt buộc = max(0, 2 × phần − kho) theo từng nhóm (toán: kỹ năng + bậc, kho lấy mẫu 2000 lần, dừng ở 100; phép bảng: số câu khác nhau (phép, cách hỏi) đã hiện, ghi ở factPools trong json — phase 05 phải dùng lại đúng các số này; tiếng Anh: tính đúng theo từng câu thay cho công thức — số câu khác nhau nhiều nhất của lượt trừ số câu nhiều nhất lấy được ngoài lượt trước, ghép mỗi ô với kho 400 mẫu của nó theo dấu vân tay, nên các bậc và kỹ năng anh em hỏi cùng câu dùng chung kho; kho lấy mẫu có thể thiếu câu hiếm nên bắt buộc chỉ có thể hơi cao, không thấp hơn thật), phần và kho đều chặn ở kho.
 
 ## Top 15 trùng nhiều nhất — toán (bài, hôm nay, màn)
 
@@ -30,21 +30,21 @@
 
 | phạm vi | bài / chặng | lượt | câu (lượt 2..N) | trùng | Trùng lượt trước | Bắt buộc |
 |---|---|---|---|---|---|---|
-| english | cec 16 E | 10 | 90 | 42 | 46.7% | 34.4% |
-| english | cec 43 X | 10 | 90 | 41 | 45.6% | 33.3% |
-| english | cec 18 G | 10 | 90 | 38 | 42.2% | 26.7% |
-| english | cec 24 K | 10 | 90 | 38 | 42.2% | 26.7% |
-| english | cec 40 U | 10 | 90 | 38 | 42.2% | 27.8% |
-| english | cec 19 H | 10 | 90 | 37 | 41.1% | 26.7% |
-| english | cec 25 L | 10 | 90 | 37 | 41.1% | 26.7% |
-| english | cec 14 E–H nhận biết | 10 | 90 | 36 | 40.0% | 23.3% |
-| english | cec 20 I–L nhận biết | 10 | 90 | 36 | 40.0% | 23.3% |
-| english | cec 26 M–P nhận biết | 10 | 90 | 36 | 40.0% | 23.3% |
-| english | cec 32 Q–T nhận biết | 10 | 90 | 36 | 40.0% | 23.3% |
-| english | cec 38 U–X nhận biết | 10 | 90 | 36 | 40.0% | 23.3% |
-| english | cec 48 A–Z · Xếp chữ 1 | 10 | 90 | 36 | 40.0% | 0.0% |
-| english | cec 49 A–Z · Xếp chữ 2 | 10 | 90 | 36 | 40.0% | 0.0% |
-| english | cec 9 A–D nhận biết | 10 | 90 | 36 | 40.0% | 23.3% |
+| english | cec 16 E | 10 | 90 | 42 | 46.7% | 43.3% |
+| english | cec 43 X | 10 | 90 | 41 | 45.6% | 42.2% |
+| english | cec 18 G | 10 | 90 | 38 | 42.2% | 34.4% |
+| english | cec 24 K | 10 | 90 | 38 | 42.2% | 34.4% |
+| english | cec 40 U | 10 | 90 | 38 | 42.2% | 35.6% |
+| english | cec 19 H | 10 | 90 | 37 | 41.1% | 34.4% |
+| english | cec 25 L | 10 | 90 | 37 | 41.1% | 34.4% |
+| english | cec 14 E–H nhận biết | 10 | 90 | 36 | 40.0% | 40.0% |
+| english | cec 20 I–L nhận biết | 10 | 90 | 36 | 40.0% | 40.0% |
+| english | cec 26 M–P nhận biết | 10 | 90 | 36 | 40.0% | 40.0% |
+| english | cec 32 Q–T nhận biết | 10 | 90 | 36 | 40.0% | 40.0% |
+| english | cec 38 U–X nhận biết | 10 | 90 | 36 | 40.0% | 40.0% |
+| english | cec 48 A–Z · Xếp chữ 1 | 10 | 90 | 36 | 40.0% | 40.0% |
+| english | cec 49 A–Z · Xếp chữ 2 | 10 | 90 | 36 | 40.0% | 40.0% |
+| english | cec 9 A–D nhận biết | 10 | 90 | 36 | 40.0% | 40.0% |
 
 ## Ô kho nhỏ (buộc phải trùng)
 
@@ -52,42 +52,45 @@
 |---|---|---|
 | lesson | B14 Một phần mấy | fraction-read\|t1 (pool 3) |
 | lesson | B56 Nhân số bốn chữ số với số một chữ số | mul-thousands-mental\|t1 (pool 5) |
-| english | cec 9 A–D nhận biết | en-letters-a-d\|letter-pick\|unit-9\|3\|false\| (pool 4); en-sounds-a-d\|letter-pick\|unit-9\|3\|false\| (pool 4) |
-| english | cec 10 A | en-initial-sound-match\|same-initial-sound\|unit-10\|3\|false\| (pool 3); en-listen-sentence\|listen-choose-sentence\|unit-10\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-10\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-10\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-10\|3\|false\| (pool 1) |
-| english | cec 11 B | en-listen-sentence\|listen-choose-sentence\|unit-11\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-11\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-11\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-11\|3\|false\| (pool 1) |
-| english | cec 12 C | en-listen-sentence\|listen-choose-sentence\|unit-12\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-12\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-12\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-12\|3\|false\| (pool 1) |
-| english | cec 13 D | en-listen-sentence\|listen-choose-sentence\|unit-13\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-13\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-13\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-13\|3\|false\| (pool 1) |
-| english | cec 14 E–H nhận biết | en-letters-e-h\|letter-pick\|unit-14\|3\|false\| (pool 4); en-sounds-e-h\|letter-pick\|unit-14\|3\|false\| (pool 4) |
-| english | cec 16 E | en-initial-sound-match\|same-initial-sound\|unit-16\|3\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-16\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-16\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-16\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-16\|3\|false\| (pool 1) |
-| english | cec 17 F | en-listen-sentence\|listen-choose-sentence\|unit-17\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-17\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-17\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-17\|3\|false\| (pool 1) |
-| english | cec 18 G | en-listen-sentence\|listen-choose-sentence\|unit-18\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-18\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-18\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-18\|3\|false\| (pool 1) |
-| english | cec 19 H | en-listen-sentence\|listen-choose-sentence\|unit-19\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-19\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-19\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-19\|3\|false\| (pool 1) |
-| english | cec 20 I–L nhận biết | en-letters-i-l\|letter-pick\|unit-20\|3\|false\| (pool 4); en-sounds-i-l\|letter-pick\|unit-20\|3\|false\| (pool 4) |
-| english | cec 22 I | en-initial-sound-match\|same-initial-sound\|unit-22\|3\|false\| (pool 3); en-listen-sentence\|listen-choose-sentence\|unit-22\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-22\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-22\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-22\|3\|false\| (pool 1) |
-| english | cec 23 J | en-listen-sentence\|listen-choose-sentence\|unit-23\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-23\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-23\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-23\|3\|false\| (pool 1) |
-| english | cec 24 K | en-listen-sentence\|listen-choose-sentence\|unit-24\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-24\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-24\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-24\|3\|false\| (pool 1) |
-| english | cec 25 L | en-listen-sentence\|listen-choose-sentence\|unit-25\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-25\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-25\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-25\|3\|false\| (pool 1) |
-| english | cec 26 M–P nhận biết | en-letters-m-p\|letter-pick\|unit-26\|3\|false\| (pool 4); en-sounds-m-p\|letter-pick\|unit-26\|3\|false\| (pool 4) |
-| english | cec 28 M | en-listen-sentence\|listen-choose-sentence\|unit-28\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-28\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-28\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-28\|3\|false\| (pool 1) |
-| english | cec 29 N | en-listen-sentence\|listen-choose-sentence\|unit-29\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-29\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-29\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-29\|3\|false\| (pool 1) |
-| english | cec 30 O | en-listen-sentence\|listen-choose-sentence\|unit-30\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-30\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-30\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-30\|3\|false\| (pool 1) |
-| english | cec 31 P | en-listen-sentence\|listen-choose-sentence\|unit-31\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-31\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-31\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-31\|3\|false\| (pool 1) |
-| english | cec 32 Q–T nhận biết | en-letters-q-t\|letter-pick\|unit-32\|3\|false\| (pool 4); en-sounds-q-t\|letter-pick\|unit-32\|3\|false\| (pool 4) |
-| english | cec 34 Q | en-listen-sentence\|listen-choose-sentence\|unit-34\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-34\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-34\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-34\|3\|false\| (pool 1) |
-| english | cec 35 R | en-listen-sentence\|listen-choose-sentence\|unit-35\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-35\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-35\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-35\|3\|false\| (pool 1) |
-| english | cec 36 S | en-listen-sentence\|listen-choose-sentence\|unit-36\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-36\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-36\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-36\|3\|false\| (pool 1) |
-| english | cec 37 T | en-listen-sentence\|listen-choose-sentence\|unit-37\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-37\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-37\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-37\|3\|false\| (pool 1) |
-| english | cec 38 U–X nhận biết | en-letters-u-x\|letter-pick\|unit-38\|3\|false\| (pool 4); en-sounds-u-x\|letter-pick\|unit-38\|3\|false\| (pool 4) |
-| english | cec 40 U | en-initial-sound-match\|same-initial-sound\|unit-40\|3\|false\| (pool 3); en-listen-sentence\|listen-choose-sentence\|unit-40\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-40\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-40\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-40\|3\|false\| (pool 1) |
-| english | cec 41 V | en-listen-sentence\|listen-choose-sentence\|unit-41\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-41\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-41\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-41\|3\|false\| (pool 1) |
-| english | cec 42 W | en-listen-sentence\|listen-choose-sentence\|unit-42\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-42\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-42\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-42\|3\|false\| (pool 1) |
-| english | cec 43 X | en-initial-sound-match\|same-initial-sound\|unit-43\|3\|false\| (pool 2); en-listen-sentence\|listen-choose-sentence\|unit-43\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-43\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-43\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-43\|3\|false\| (pool 1) |
-| english | cec 46 Y | en-listen-sentence\|listen-choose-sentence\|unit-46\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-46\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-46\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-46\|3\|false\| (pool 1) |
-| english | cec 47 Z | en-listen-sentence\|listen-choose-sentence\|unit-47\|2\|false\| (pool 1); en-listen-sentence\|listen-choose-sentence\|unit-47\|3\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-47\|3\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-47\|3\|false\| (pool 1) |
-| english | look 49 U12 Từ mới | en-look-listen-sentence\|listen-choose-sentence\|look-unit-49\|3\|false\| (pool 3) |
-| english | look-wb 6 U4 | en-lwb-picture-order\|number-pictures\|look-wb-unit-6\|2\|false\| (pool 1); en-lwb-picture-order\|number-pictures\|look-wb-unit-6\|3\|false\| (pool 1) |
-| english | look-wb 7 Ôn tập 2 | en-lwb-picture-order\|number-pictures\|look-wb-unit-7\|2\|false\| (pool 1); en-lwb-picture-order\|number-pictures\|look-wb-unit-7\|3\|false\| (pool 1) |
-| english | look-wb 8 U5 | en-lwb-picture-order\|number-pictures\|look-wb-unit-8\|2\|false\| (pool 1); en-lwb-picture-order\|number-pictures\|look-wb-unit-8\|3\|false\| (pool 1) |
+| english | cec 9 A–D nhận biết | en-letters-a-d\|letter-pick\|unit-9\|false\| (pool 4); en-sounds-a-d\|letter-pick\|unit-9\|false\| (pool 4) |
+| english | cec 10 A | en-initial-sound-match\|same-initial-sound\|unit-10\|false\| (pool 3); en-letters-a-d\|letter-pick\|unit-10\|false\| (pool 4); en-listen-sentence\|listen-choose-sentence\|unit-10\|false\| (pool 1); en-sounds-a-d\|letter-pick\|unit-10\|false\| (pool 4); en-trace-lower\|trace-letter\|unit-10\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-10\|false\| (pool 1) |
+| english | cec 11 B | en-listen-sentence\|listen-choose-sentence\|unit-11\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-11\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-11\|false\| (pool 1) |
+| english | cec 12 C | en-letters-a-d\|letter-pick\|unit-12\|false\| (pool 4); en-listen-sentence\|listen-choose-sentence\|unit-12\|false\| (pool 1); en-sounds-a-d\|letter-pick\|unit-12\|false\| (pool 4); en-trace-lower\|trace-letter\|unit-12\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-12\|false\| (pool 1) |
+| english | cec 13 D | en-letters-a-d\|letter-pick\|unit-13\|false\| (pool 4); en-listen-sentence\|listen-choose-sentence\|unit-13\|false\| (pool 1); en-sounds-a-d\|letter-pick\|unit-13\|false\| (pool 4); en-trace-lower\|trace-letter\|unit-13\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-13\|false\| (pool 1) |
+| english | cec 14 E–H nhận biết | en-letters-e-h\|letter-pick\|unit-14\|false\| (pool 4); en-sounds-e-h\|letter-pick\|unit-14\|false\| (pool 4) |
+| english | cec 16 E | en-initial-sound-match\|same-initial-sound\|unit-16\|false\| (pool 1); en-letters-e-h\|letter-pick\|unit-16\|false\| (pool 4); en-listen-sentence\|listen-choose-sentence\|unit-16\|false\| (pool 1); en-sounds-e-h\|letter-pick\|unit-16\|false\| (pool 4); en-trace-lower\|trace-letter\|unit-16\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-16\|false\| (pool 1) |
+| english | cec 17 F | en-listen-sentence\|listen-choose-sentence\|unit-17\|false\| (pool 1); en-sounds-e-h\|letter-pick\|unit-17\|false\| (pool 5); en-trace-lower\|trace-letter\|unit-17\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-17\|false\| (pool 1) |
+| english | cec 18 G | en-letters-e-h\|letter-pick\|unit-18\|false\| (pool 4); en-listen-sentence\|listen-choose-sentence\|unit-18\|false\| (pool 1); en-sounds-e-h\|letter-pick\|unit-18\|false\| (pool 4); en-trace-lower\|trace-letter\|unit-18\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-18\|false\| (pool 1) |
+| english | cec 19 H | en-letters-e-h\|letter-pick\|unit-19\|false\| (pool 4); en-listen-sentence\|listen-choose-sentence\|unit-19\|false\| (pool 1); en-sounds-e-h\|letter-pick\|unit-19\|false\| (pool 4); en-trace-lower\|trace-letter\|unit-19\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-19\|false\| (pool 1) |
+| english | cec 20 I–L nhận biết | en-letters-i-l\|letter-pick\|unit-20\|false\| (pool 4); en-sounds-i-l\|letter-pick\|unit-20\|false\| (pool 4) |
+| english | cec 22 I | en-initial-sound-match\|same-initial-sound\|unit-22\|false\| (pool 3); en-letters-i-l\|letter-pick\|unit-22\|false\| (pool 4); en-listen-sentence\|listen-choose-sentence\|unit-22\|false\| (pool 1); en-sounds-i-l\|letter-pick\|unit-22\|false\| (pool 4); en-trace-lower\|trace-letter\|unit-22\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-22\|false\| (pool 1) |
+| english | cec 23 J | en-listen-sentence\|listen-choose-sentence\|unit-23\|false\| (pool 1); en-sounds-i-l\|letter-pick\|unit-23\|false\| (pool 5); en-trace-lower\|trace-letter\|unit-23\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-23\|false\| (pool 1) |
+| english | cec 24 K | en-letters-i-l\|letter-pick\|unit-24\|false\| (pool 4); en-listen-sentence\|listen-choose-sentence\|unit-24\|false\| (pool 1); en-sounds-i-l\|letter-pick\|unit-24\|false\| (pool 4); en-trace-lower\|trace-letter\|unit-24\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-24\|false\| (pool 1) |
+| english | cec 25 L | en-letters-i-l\|letter-pick\|unit-25\|false\| (pool 4); en-listen-sentence\|listen-choose-sentence\|unit-25\|false\| (pool 1); en-sounds-i-l\|letter-pick\|unit-25\|false\| (pool 4); en-trace-lower\|trace-letter\|unit-25\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-25\|false\| (pool 1) |
+| english | cec 26 M–P nhận biết | en-letters-m-p\|letter-pick\|unit-26\|false\| (pool 4); en-sounds-m-p\|letter-pick\|unit-26\|false\| (pool 4) |
+| english | cec 28 M | en-listen-sentence\|listen-choose-sentence\|unit-28\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-28\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-28\|false\| (pool 1) |
+| english | cec 29 N | en-letters-m-p\|letter-pick\|unit-29\|false\| (pool 4); en-listen-sentence\|listen-choose-sentence\|unit-29\|false\| (pool 1); en-sounds-m-p\|letter-pick\|unit-29\|false\| (pool 4); en-trace-lower\|trace-letter\|unit-29\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-29\|false\| (pool 1) |
+| english | cec 30 O | en-letters-m-p\|letter-pick\|unit-30\|false\| (pool 4); en-listen-sentence\|listen-choose-sentence\|unit-30\|false\| (pool 1); en-sounds-m-p\|letter-pick\|unit-30\|false\| (pool 4); en-trace-lower\|trace-letter\|unit-30\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-30\|false\| (pool 1) |
+| english | cec 31 P | en-listen-sentence\|listen-choose-sentence\|unit-31\|false\| (pool 1); en-trace-lower\|trace-letter\|unit-31\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-31\|false\| (pool 1) |
+| english | cec 32 Q–T nhận biết | en-letters-q-t\|letter-pick\|unit-32\|false\| (pool 4); en-sounds-q-t\|letter-pick\|unit-32\|false\| (pool 4) |
+| english | cec 34 Q | en-letters-q-t\|letter-pick\|unit-34\|false\| (pool 4); en-listen-sentence\|listen-choose-sentence\|unit-34\|false\| (pool 1); en-sounds-q-t\|letter-pick\|unit-34\|false\| (pool 4); en-trace-lower\|trace-letter\|unit-34\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-34\|false\| (pool 1) |
+| english | cec 35 R | en-listen-sentence\|listen-choose-sentence\|unit-35\|false\| (pool 1); en-sounds-q-t\|letter-pick\|unit-35\|false\| (pool 5); en-trace-lower\|trace-letter\|unit-35\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-35\|false\| (pool 1) |
+| english | cec 36 S | en-listen-sentence\|listen-choose-sentence\|unit-36\|false\| (pool 1); en-sounds-q-t\|letter-pick\|unit-36\|false\| (pool 5); en-trace-lower\|trace-letter\|unit-36\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-36\|false\| (pool 1) |
+| english | cec 37 T | en-listen-sentence\|listen-choose-sentence\|unit-37\|false\| (pool 1); en-sounds-q-t\|letter-pick\|unit-37\|false\| (pool 5); en-trace-lower\|trace-letter\|unit-37\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-37\|false\| (pool 1) |
+| english | cec 38 U–X nhận biết | en-letters-u-x\|letter-pick\|unit-38\|false\| (pool 4); en-sounds-u-x\|letter-pick\|unit-38\|false\| (pool 4) |
+| english | cec 40 U | en-initial-sound-match\|same-initial-sound\|unit-40\|false\| (pool 3); en-letters-u-x\|letter-pick\|unit-40\|false\| (pool 4); en-listen-sentence\|listen-choose-sentence\|unit-40\|false\| (pool 1); en-sounds-u-x\|letter-pick\|unit-40\|false\| (pool 4); en-trace-lower\|trace-letter\|unit-40\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-40\|false\| (pool 1) |
+| english | cec 41 V | en-letters-u-x\|letter-pick\|unit-41\|false\| (pool 4); en-listen-sentence\|listen-choose-sentence\|unit-41\|false\| (pool 1); en-sounds-u-x\|letter-pick\|unit-41\|false\| (pool 4); en-trace-lower\|trace-letter\|unit-41\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-41\|false\| (pool 1) |
+| english | cec 42 W | en-letters-u-x\|letter-pick\|unit-42\|false\| (pool 4); en-listen-sentence\|listen-choose-sentence\|unit-42\|false\| (pool 1); en-sounds-u-x\|letter-pick\|unit-42\|false\| (pool 4); en-trace-lower\|trace-letter\|unit-42\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-42\|false\| (pool 1) |
+| english | cec 43 X | en-initial-sound-match\|same-initial-sound\|unit-43\|false\| (pool 2); en-letters-u-x\|letter-pick\|unit-43\|false\| (pool 4); en-listen-sentence\|listen-choose-sentence\|unit-43\|false\| (pool 1); en-sounds-u-x\|letter-pick\|unit-43\|false\| (pool 4); en-trace-lower\|trace-letter\|unit-43\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-43\|false\| (pool 1) |
+| english | cec 44 W–Z nhận biết | en-letters-u-x\|letter-pick\|unit-44\|false\| (pool 4); en-letters-y-z\|letter-pick\|unit-44\|false\| (pool 4); en-sounds-u-x\|letter-pick\|unit-44\|false\| (pool 4); en-sounds-y-z\|letter-pick\|unit-44\|false\| (pool 4) |
+| english | cec 46 Y | en-letters-y-z\|letter-pick\|unit-46\|false\| (pool 4); en-listen-sentence\|listen-choose-sentence\|unit-46\|false\| (pool 1); en-sounds-y-z\|letter-pick\|unit-46\|false\| (pool 4); en-trace-lower\|trace-letter\|unit-46\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-46\|false\| (pool 1) |
+| english | cec 47 Z | en-listen-sentence\|listen-choose-sentence\|unit-47\|false\| (pool 1); en-sounds-y-z\|letter-pick\|unit-47\|false\| (pool 5); en-trace-lower\|trace-letter\|unit-47\|false\| (pool 1); en-trace-upper\|trace-letter\|unit-47\|false\| (pool 1) |
+| english | cec 48 A–Z · Xếp chữ 1 | en-letters-y-z\|letter-pick\|unit-48\|false\| (pool 4); en-sounds-y-z\|letter-pick\|unit-48\|false\| (pool 4) |
+| english | cec 49 A–Z · Xếp chữ 2 | en-letters-y-z\|letter-pick\|unit-49\|false\| (pool 4); en-sounds-y-z\|letter-pick\|unit-49\|false\| (pool 4) |
+| english | look 49 U12 Từ mới | en-look-listen-sentence\|listen-choose-sentence\|look-unit-49\|false\| (pool 3) |
+| english | look-wb 6 U4 | en-lwb-picture-order\|number-pictures\|look-wb-unit-6\|false\| (pool 1) |
+| english | look-wb 7 Ôn tập 2 | en-lwb-picture-order\|number-pictures\|look-wb-unit-7\|false\| (pool 1) |
+| english | look-wb 8 U5 | en-lwb-picture-order\|number-pictures\|look-wb-unit-8\|false\| (pool 1) |
 
 ## Tất cả
 
@@ -189,47 +192,47 @@
 | english | cec 6 U–X | 10 | 72 | 5 | 6.9% | 0.0% |
 | english | cec 7 Y–Z | 10 | 72 | 4 | 5.6% | 0.0% |
 | english | cec 8 A–Z | 10 | 72 | 0 | 0.0% | 0.0% |
-| english | cec 9 A–D nhận biết | 10 | 90 | 36 | 40.0% | 23.3% |
-| english | cec 10 A | 10 | 90 | 35 | 38.9% | 27.8% |
-| english | cec 11 B | 10 | 90 | 29 | 32.2% | 26.7% |
-| english | cec 12 C | 10 | 90 | 35 | 38.9% | 26.7% |
-| english | cec 13 D | 10 | 90 | 34 | 37.8% | 26.7% |
-| english | cec 14 E–H nhận biết | 10 | 90 | 36 | 40.0% | 23.3% |
+| english | cec 9 A–D nhận biết | 10 | 90 | 36 | 40.0% | 40.0% |
+| english | cec 10 A | 10 | 90 | 35 | 38.9% | 35.6% |
+| english | cec 11 B | 10 | 90 | 29 | 32.2% | 30.0% |
+| english | cec 12 C | 10 | 90 | 35 | 38.9% | 34.4% |
+| english | cec 13 D | 10 | 90 | 34 | 37.8% | 34.4% |
+| english | cec 14 E–H nhận biết | 10 | 90 | 36 | 40.0% | 40.0% |
 | english | cec 15 Ôn tập 1 | 10 | 90 | 10 | 11.1% | 0.0% |
-| english | cec 16 E | 10 | 90 | 42 | 46.7% | 34.4% |
-| english | cec 17 F | 10 | 90 | 35 | 38.9% | 26.7% |
-| english | cec 18 G | 10 | 90 | 38 | 42.2% | 26.7% |
-| english | cec 19 H | 10 | 90 | 37 | 41.1% | 26.7% |
-| english | cec 20 I–L nhận biết | 10 | 90 | 36 | 40.0% | 23.3% |
+| english | cec 16 E | 10 | 90 | 42 | 46.7% | 43.3% |
+| english | cec 17 F | 10 | 90 | 35 | 38.9% | 31.1% |
+| english | cec 18 G | 10 | 90 | 38 | 42.2% | 34.4% |
+| english | cec 19 H | 10 | 90 | 37 | 41.1% | 34.4% |
+| english | cec 20 I–L nhận biết | 10 | 90 | 36 | 40.0% | 40.0% |
 | english | cec 21 Ôn tập 2 | 10 | 90 | 3 | 3.3% | 0.0% |
-| english | cec 22 I | 10 | 90 | 32 | 35.6% | 27.8% |
-| english | cec 23 J | 10 | 90 | 31 | 34.4% | 26.7% |
-| english | cec 24 K | 10 | 90 | 38 | 42.2% | 26.7% |
-| english | cec 25 L | 10 | 90 | 37 | 41.1% | 26.7% |
-| english | cec 26 M–P nhận biết | 10 | 90 | 36 | 40.0% | 23.3% |
+| english | cec 22 I | 10 | 90 | 32 | 35.6% | 35.6% |
+| english | cec 23 J | 10 | 90 | 31 | 34.4% | 31.1% |
+| english | cec 24 K | 10 | 90 | 38 | 42.2% | 34.4% |
+| english | cec 25 L | 10 | 90 | 37 | 41.1% | 34.4% |
+| english | cec 26 M–P nhận biết | 10 | 90 | 36 | 40.0% | 40.0% |
 | english | cec 27 Ôn tập 3 | 10 | 90 | 3 | 3.3% | 0.0% |
-| english | cec 28 M | 10 | 90 | 34 | 37.8% | 26.7% |
-| english | cec 29 N | 10 | 90 | 34 | 37.8% | 26.7% |
-| english | cec 30 O | 10 | 90 | 32 | 35.6% | 26.7% |
-| english | cec 31 P | 10 | 90 | 30 | 33.3% | 26.7% |
-| english | cec 32 Q–T nhận biết | 10 | 90 | 36 | 40.0% | 23.3% |
+| english | cec 28 M | 10 | 90 | 34 | 37.8% | 30.0% |
+| english | cec 29 N | 10 | 90 | 34 | 37.8% | 34.4% |
+| english | cec 30 O | 10 | 90 | 32 | 35.6% | 34.4% |
+| english | cec 31 P | 10 | 90 | 30 | 33.3% | 30.0% |
+| english | cec 32 Q–T nhận biết | 10 | 90 | 36 | 40.0% | 40.0% |
 | english | cec 33 Ôn tập 4 | 10 | 90 | 11 | 12.2% | 0.0% |
-| english | cec 34 Q | 10 | 90 | 34 | 37.8% | 26.7% |
-| english | cec 35 R | 10 | 90 | 32 | 35.6% | 26.7% |
-| english | cec 36 S | 10 | 90 | 33 | 36.7% | 26.7% |
-| english | cec 37 T | 10 | 90 | 35 | 38.9% | 26.7% |
-| english | cec 38 U–X nhận biết | 10 | 90 | 36 | 40.0% | 23.3% |
+| english | cec 34 Q | 10 | 90 | 34 | 37.8% | 34.4% |
+| english | cec 35 R | 10 | 90 | 32 | 35.6% | 31.1% |
+| english | cec 36 S | 10 | 90 | 33 | 36.7% | 31.1% |
+| english | cec 37 T | 10 | 90 | 35 | 38.9% | 31.1% |
+| english | cec 38 U–X nhận biết | 10 | 90 | 36 | 40.0% | 40.0% |
 | english | cec 39 Ôn tập 5 | 10 | 90 | 13 | 14.4% | 0.0% |
-| english | cec 40 U | 10 | 90 | 38 | 42.2% | 27.8% |
-| english | cec 41 V | 10 | 90 | 35 | 38.9% | 26.7% |
-| english | cec 42 W | 10 | 90 | 34 | 37.8% | 26.7% |
-| english | cec 43 X | 10 | 90 | 41 | 45.6% | 33.3% |
-| english | cec 44 W–Z nhận biết | 10 | 90 | 24 | 26.7% | 0.0% |
+| english | cec 40 U | 10 | 90 | 38 | 42.2% | 35.6% |
+| english | cec 41 V | 10 | 90 | 35 | 38.9% | 34.4% |
+| english | cec 42 W | 10 | 90 | 34 | 37.8% | 34.4% |
+| english | cec 43 X | 10 | 90 | 41 | 45.6% | 42.2% |
+| english | cec 44 W–Z nhận biết | 10 | 90 | 24 | 26.7% | 23.3% |
 | english | cec 45 Ôn tập 6 | 10 | 90 | 7 | 7.8% | 0.0% |
-| english | cec 46 Y | 10 | 90 | 34 | 37.8% | 26.7% |
-| english | cec 47 Z | 10 | 90 | 32 | 35.6% | 26.7% |
-| english | cec 48 A–Z · Xếp chữ 1 | 10 | 90 | 36 | 40.0% | 0.0% |
-| english | cec 49 A–Z · Xếp chữ 2 | 10 | 90 | 36 | 40.0% | 0.0% |
+| english | cec 46 Y | 10 | 90 | 34 | 37.8% | 34.4% |
+| english | cec 47 Z | 10 | 90 | 32 | 35.6% | 31.1% |
+| english | cec 48 A–Z · Xếp chữ 1 | 10 | 90 | 36 | 40.0% | 40.0% |
+| english | cec 49 A–Z · Xếp chữ 2 | 10 | 90 | 36 | 40.0% | 40.0% |
 | english | look 1 Starter | 10 | 72 | 0 | 0.0% | 0.0% |
 | english | look 2 U1–2 | 10 | 72 | 0 | 0.0% | 0.0% |
 | english | look 3 U3–4 | 10 | 72 | 0 | 0.0% | 0.0% |
@@ -278,7 +281,7 @@
 | english | look 46 U11 Từ mới | 10 | 72 | 0 | 0.0% | 0.0% |
 | english | look 47 U11 Câu hỏi | 10 | 72 | 0 | 0.0% | 0.0% |
 | english | look 48 U11 Luyện từ | 10 | 54 | 0 | 0.0% | 0.0% |
-| english | look 49 U12 Từ mới | 10 | 72 | 27 | 37.5% | 33.3% |
+| english | look 49 U12 Từ mới | 10 | 72 | 27 | 37.5% | 37.5% |
 | english | look 50 U12 Câu hỏi | 10 | 72 | 0 | 0.0% | 0.0% |
 | english | look 51 U12 Luyện từ | 10 | 54 | 0 | 0.0% | 0.0% |
 | english | look 52 Ôn tập 6 | 10 | 90 | 0 | 0.0% | 0.0% |
@@ -287,9 +290,9 @@
 | english | look-wb 3 U2 | 10 | 72 | 0 | 0.0% | 0.0% |
 | english | look-wb 4 Ôn tập 1 | 10 | 90 | 0 | 0.0% | 0.0% |
 | english | look-wb 5 U3 | 10 | 72 | 0 | 0.0% | 0.0% |
-| english | look-wb 6 U4 | 10 | 72 | 9 | 12.5% | 11.1% |
-| english | look-wb 7 Ôn tập 2 | 10 | 90 | 9 | 10.0% | 7.8% |
-| english | look-wb 8 U5 | 10 | 72 | 9 | 12.5% | 11.1% |
+| english | look-wb 6 U4 | 10 | 72 | 9 | 12.5% | 12.5% |
+| english | look-wb 7 Ôn tập 2 | 10 | 90 | 9 | 10.0% | 10.0% |
+| english | look-wb 8 U5 | 10 | 72 | 9 | 12.5% | 12.5% |
 | english | look-wb 9 U6 | 10 | 72 | 0 | 0.0% | 0.0% |
 | english | look-wb 10 Ôn tập 3 | 10 | 90 | 0 | 0.0% | 0.0% |
 | english | look-wb 11 U7 | 10 | 72 | 0 | 0.0% | 0.0% |

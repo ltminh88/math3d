@@ -1,5 +1,5 @@
 {
-  "sha": "0b617b8a3cf5d4d3117d8e69f166199804df3b94",
+  "sha": "867aac51d1578bea510b3a51bc2055f6cbfa439d",
   "seed": 20261113,
   "rows": [
     {
@@ -11,7 +11,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -22,7 +23,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -33,7 +35,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -44,7 +47,11 @@
       "forced": 0,
       "overlapPct": 36.7,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {
+        "mul facts": 12,
+        "div facts": 19
+      }
     },
     {
       "scope": "lesson",
@@ -55,7 +62,11 @@
       "forced": 0,
       "overlapPct": 23.3,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {
+        "div facts": 24,
+        "mul facts": 23
+      }
     },
     {
       "scope": "lesson",
@@ -66,7 +77,11 @@
       "forced": 0,
       "overlapPct": 17.8,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {
+        "mul facts": 25,
+        "div facts": 21
+      }
     },
     {
       "scope": "lesson",
@@ -77,7 +92,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -88,7 +104,11 @@
       "forced": 0,
       "overlapPct": 8.9,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {
+        "mul facts": 10,
+        "div facts": 16
+      }
     },
     {
       "scope": "lesson",
@@ -99,7 +119,11 @@
       "forced": 0,
       "overlapPct": 18.9,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {
+        "div facts": 22,
+        "mul facts": 22
+      }
     },
     {
       "scope": "lesson",
@@ -110,7 +134,11 @@
       "forced": 0,
       "overlapPct": 17.8,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {
+        "div facts": 21,
+        "mul facts": 19
+      }
     },
     {
       "scope": "lesson",
@@ -121,7 +149,11 @@
       "forced": 0,
       "overlapPct": 20,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {
+        "mul facts": 22,
+        "div facts": 24
+      }
     },
     {
       "scope": "lesson",
@@ -132,7 +164,11 @@
       "forced": 0,
       "overlapPct": 18.9,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {
+        "mul facts": 17,
+        "div facts": 22
+      }
     },
     {
       "scope": "lesson",
@@ -143,7 +179,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -156,7 +193,8 @@
       "forcedPct": 10,
       "forcedCells": [
         "fraction-read|t1 (pool 3)"
-      ]
+      ],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -167,7 +205,11 @@
       "forced": 0,
       "overlapPct": 20,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {
+        "div facts": 15,
+        "mul facts": 10
+      }
     },
     {
       "scope": "lesson",
@@ -178,7 +220,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -189,7 +232,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -200,7 +244,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -211,7 +256,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -222,7 +268,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -233,7 +280,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -244,7 +292,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -255,7 +304,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -266,7 +316,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -277,7 +328,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -288,7 +340,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -299,7 +352,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -310,7 +364,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -321,7 +376,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -332,7 +388,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -343,7 +400,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -354,7 +412,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -365,7 +424,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -376,7 +436,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -387,7 +448,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -398,7 +460,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -409,7 +472,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -420,7 +484,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -431,7 +496,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -442,7 +508,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -453,7 +520,11 @@
       "forced": 0,
       "overlapPct": 6.7,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {
+        "mul facts": 14,
+        "div facts": 25
+      }
     },
     {
       "scope": "lesson",
@@ -464,7 +535,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -475,7 +547,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -486,7 +559,11 @@
       "forced": 0,
       "overlapPct": 2.2,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {
+        "div facts": 13,
+        "mul facts": 12
+      }
     },
     {
       "scope": "lesson",
@@ -497,7 +574,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -508,7 +586,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -519,7 +598,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -530,7 +610,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -541,7 +622,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -552,7 +634,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -563,7 +646,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -574,7 +658,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -585,7 +670,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -596,7 +682,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -607,7 +694,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -620,7 +708,8 @@
       "forcedPct": 10,
       "forcedCells": [
         "mul-thousands-mental|t1 (pool 5)"
-      ]
+      ],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -631,7 +720,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -642,7 +732,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -653,7 +744,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -664,7 +756,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -675,7 +768,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -686,7 +780,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -697,7 +792,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -708,7 +804,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -719,7 +816,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -730,7 +828,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -741,7 +840,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -752,7 +852,8 @@
       "forced": 0,
       "overlapPct": 2.2,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -763,7 +864,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -774,7 +876,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -785,7 +888,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -796,7 +900,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -807,7 +912,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -818,7 +924,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -829,7 +936,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -840,7 +948,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -851,7 +960,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -862,7 +972,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -873,7 +984,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -884,7 +996,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "lesson",
@@ -895,7 +1008,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "daily",
@@ -906,7 +1020,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "daily",
@@ -917,7 +1032,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "level",
@@ -928,7 +1044,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "level",
@@ -939,7 +1056,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "level",
@@ -950,7 +1068,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "level",
@@ -961,7 +1080,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "level",
@@ -972,7 +1092,8 @@
       "forced": 0,
       "overlapPct": 0,
       "forcedPct": 0,
-      "forcedCells": []
+      "forcedCells": [],
+      "factPools": {}
     },
     {
       "scope": "english",
@@ -1068,12 +1189,12 @@
       "runs": 10,
       "items": 90,
       "overlap": 36,
-      "forced": 21,
+      "forced": 36,
       "overlapPct": 40,
-      "forcedPct": 23.3,
+      "forcedPct": 40,
       "forcedCells": [
-        "en-letters-a-d|letter-pick|unit-9|3|false| (pool 4)",
-        "en-sounds-a-d|letter-pick|unit-9|3|false| (pool 4)"
+        "en-letters-a-d|letter-pick|unit-9|false| (pool 4)",
+        "en-sounds-a-d|letter-pick|unit-9|false| (pool 4)"
       ]
     },
     {
@@ -1082,15 +1203,16 @@
       "runs": 10,
       "items": 90,
       "overlap": 35,
-      "forced": 25,
+      "forced": 32,
       "overlapPct": 38.9,
-      "forcedPct": 27.8,
+      "forcedPct": 35.6,
       "forcedCells": [
-        "en-initial-sound-match|same-initial-sound|unit-10|3|false| (pool 3)",
-        "en-listen-sentence|listen-choose-sentence|unit-10|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-10|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-10|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-10|3|false| (pool 1)"
+        "en-initial-sound-match|same-initial-sound|unit-10|false| (pool 3)",
+        "en-letters-a-d|letter-pick|unit-10|false| (pool 4)",
+        "en-listen-sentence|listen-choose-sentence|unit-10|false| (pool 1)",
+        "en-sounds-a-d|letter-pick|unit-10|false| (pool 4)",
+        "en-trace-lower|trace-letter|unit-10|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-10|false| (pool 1)"
       ]
     },
     {
@@ -1099,14 +1221,13 @@
       "runs": 10,
       "items": 90,
       "overlap": 29,
-      "forced": 24,
+      "forced": 27,
       "overlapPct": 32.2,
-      "forcedPct": 26.7,
+      "forcedPct": 30,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-11|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-11|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-11|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-11|3|false| (pool 1)"
+        "en-listen-sentence|listen-choose-sentence|unit-11|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-11|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-11|false| (pool 1)"
       ]
     },
     {
@@ -1115,14 +1236,15 @@
       "runs": 10,
       "items": 90,
       "overlap": 35,
-      "forced": 24,
+      "forced": 31,
       "overlapPct": 38.9,
-      "forcedPct": 26.7,
+      "forcedPct": 34.4,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-12|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-12|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-12|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-12|3|false| (pool 1)"
+        "en-letters-a-d|letter-pick|unit-12|false| (pool 4)",
+        "en-listen-sentence|listen-choose-sentence|unit-12|false| (pool 1)",
+        "en-sounds-a-d|letter-pick|unit-12|false| (pool 4)",
+        "en-trace-lower|trace-letter|unit-12|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-12|false| (pool 1)"
       ]
     },
     {
@@ -1131,14 +1253,15 @@
       "runs": 10,
       "items": 90,
       "overlap": 34,
-      "forced": 24,
+      "forced": 31,
       "overlapPct": 37.8,
-      "forcedPct": 26.7,
+      "forcedPct": 34.4,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-13|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-13|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-13|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-13|3|false| (pool 1)"
+        "en-letters-a-d|letter-pick|unit-13|false| (pool 4)",
+        "en-listen-sentence|listen-choose-sentence|unit-13|false| (pool 1)",
+        "en-sounds-a-d|letter-pick|unit-13|false| (pool 4)",
+        "en-trace-lower|trace-letter|unit-13|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-13|false| (pool 1)"
       ]
     },
     {
@@ -1147,12 +1270,12 @@
       "runs": 10,
       "items": 90,
       "overlap": 36,
-      "forced": 21,
+      "forced": 36,
       "overlapPct": 40,
-      "forcedPct": 23.3,
+      "forcedPct": 40,
       "forcedCells": [
-        "en-letters-e-h|letter-pick|unit-14|3|false| (pool 4)",
-        "en-sounds-e-h|letter-pick|unit-14|3|false| (pool 4)"
+        "en-letters-e-h|letter-pick|unit-14|false| (pool 4)",
+        "en-sounds-e-h|letter-pick|unit-14|false| (pool 4)"
       ]
     },
     {
@@ -1172,15 +1295,16 @@
       "runs": 10,
       "items": 90,
       "overlap": 42,
-      "forced": 31,
+      "forced": 39,
       "overlapPct": 46.7,
-      "forcedPct": 34.4,
+      "forcedPct": 43.3,
       "forcedCells": [
-        "en-initial-sound-match|same-initial-sound|unit-16|3|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-16|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-16|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-16|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-16|3|false| (pool 1)"
+        "en-initial-sound-match|same-initial-sound|unit-16|false| (pool 1)",
+        "en-letters-e-h|letter-pick|unit-16|false| (pool 4)",
+        "en-listen-sentence|listen-choose-sentence|unit-16|false| (pool 1)",
+        "en-sounds-e-h|letter-pick|unit-16|false| (pool 4)",
+        "en-trace-lower|trace-letter|unit-16|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-16|false| (pool 1)"
       ]
     },
     {
@@ -1189,14 +1313,14 @@
       "runs": 10,
       "items": 90,
       "overlap": 35,
-      "forced": 24,
+      "forced": 28,
       "overlapPct": 38.9,
-      "forcedPct": 26.7,
+      "forcedPct": 31.1,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-17|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-17|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-17|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-17|3|false| (pool 1)"
+        "en-listen-sentence|listen-choose-sentence|unit-17|false| (pool 1)",
+        "en-sounds-e-h|letter-pick|unit-17|false| (pool 5)",
+        "en-trace-lower|trace-letter|unit-17|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-17|false| (pool 1)"
       ]
     },
     {
@@ -1205,14 +1329,15 @@
       "runs": 10,
       "items": 90,
       "overlap": 38,
-      "forced": 24,
+      "forced": 31,
       "overlapPct": 42.2,
-      "forcedPct": 26.7,
+      "forcedPct": 34.4,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-18|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-18|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-18|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-18|3|false| (pool 1)"
+        "en-letters-e-h|letter-pick|unit-18|false| (pool 4)",
+        "en-listen-sentence|listen-choose-sentence|unit-18|false| (pool 1)",
+        "en-sounds-e-h|letter-pick|unit-18|false| (pool 4)",
+        "en-trace-lower|trace-letter|unit-18|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-18|false| (pool 1)"
       ]
     },
     {
@@ -1221,14 +1346,15 @@
       "runs": 10,
       "items": 90,
       "overlap": 37,
-      "forced": 24,
+      "forced": 31,
       "overlapPct": 41.1,
-      "forcedPct": 26.7,
+      "forcedPct": 34.4,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-19|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-19|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-19|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-19|3|false| (pool 1)"
+        "en-letters-e-h|letter-pick|unit-19|false| (pool 4)",
+        "en-listen-sentence|listen-choose-sentence|unit-19|false| (pool 1)",
+        "en-sounds-e-h|letter-pick|unit-19|false| (pool 4)",
+        "en-trace-lower|trace-letter|unit-19|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-19|false| (pool 1)"
       ]
     },
     {
@@ -1237,12 +1363,12 @@
       "runs": 10,
       "items": 90,
       "overlap": 36,
-      "forced": 21,
+      "forced": 36,
       "overlapPct": 40,
-      "forcedPct": 23.3,
+      "forcedPct": 40,
       "forcedCells": [
-        "en-letters-i-l|letter-pick|unit-20|3|false| (pool 4)",
-        "en-sounds-i-l|letter-pick|unit-20|3|false| (pool 4)"
+        "en-letters-i-l|letter-pick|unit-20|false| (pool 4)",
+        "en-sounds-i-l|letter-pick|unit-20|false| (pool 4)"
       ]
     },
     {
@@ -1262,15 +1388,16 @@
       "runs": 10,
       "items": 90,
       "overlap": 32,
-      "forced": 25,
+      "forced": 32,
       "overlapPct": 35.6,
-      "forcedPct": 27.8,
+      "forcedPct": 35.6,
       "forcedCells": [
-        "en-initial-sound-match|same-initial-sound|unit-22|3|false| (pool 3)",
-        "en-listen-sentence|listen-choose-sentence|unit-22|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-22|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-22|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-22|3|false| (pool 1)"
+        "en-initial-sound-match|same-initial-sound|unit-22|false| (pool 3)",
+        "en-letters-i-l|letter-pick|unit-22|false| (pool 4)",
+        "en-listen-sentence|listen-choose-sentence|unit-22|false| (pool 1)",
+        "en-sounds-i-l|letter-pick|unit-22|false| (pool 4)",
+        "en-trace-lower|trace-letter|unit-22|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-22|false| (pool 1)"
       ]
     },
     {
@@ -1279,14 +1406,14 @@
       "runs": 10,
       "items": 90,
       "overlap": 31,
-      "forced": 24,
+      "forced": 28,
       "overlapPct": 34.4,
-      "forcedPct": 26.7,
+      "forcedPct": 31.1,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-23|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-23|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-23|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-23|3|false| (pool 1)"
+        "en-listen-sentence|listen-choose-sentence|unit-23|false| (pool 1)",
+        "en-sounds-i-l|letter-pick|unit-23|false| (pool 5)",
+        "en-trace-lower|trace-letter|unit-23|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-23|false| (pool 1)"
       ]
     },
     {
@@ -1295,14 +1422,15 @@
       "runs": 10,
       "items": 90,
       "overlap": 38,
-      "forced": 24,
+      "forced": 31,
       "overlapPct": 42.2,
-      "forcedPct": 26.7,
+      "forcedPct": 34.4,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-24|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-24|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-24|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-24|3|false| (pool 1)"
+        "en-letters-i-l|letter-pick|unit-24|false| (pool 4)",
+        "en-listen-sentence|listen-choose-sentence|unit-24|false| (pool 1)",
+        "en-sounds-i-l|letter-pick|unit-24|false| (pool 4)",
+        "en-trace-lower|trace-letter|unit-24|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-24|false| (pool 1)"
       ]
     },
     {
@@ -1311,14 +1439,15 @@
       "runs": 10,
       "items": 90,
       "overlap": 37,
-      "forced": 24,
+      "forced": 31,
       "overlapPct": 41.1,
-      "forcedPct": 26.7,
+      "forcedPct": 34.4,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-25|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-25|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-25|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-25|3|false| (pool 1)"
+        "en-letters-i-l|letter-pick|unit-25|false| (pool 4)",
+        "en-listen-sentence|listen-choose-sentence|unit-25|false| (pool 1)",
+        "en-sounds-i-l|letter-pick|unit-25|false| (pool 4)",
+        "en-trace-lower|trace-letter|unit-25|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-25|false| (pool 1)"
       ]
     },
     {
@@ -1327,12 +1456,12 @@
       "runs": 10,
       "items": 90,
       "overlap": 36,
-      "forced": 21,
+      "forced": 36,
       "overlapPct": 40,
-      "forcedPct": 23.3,
+      "forcedPct": 40,
       "forcedCells": [
-        "en-letters-m-p|letter-pick|unit-26|3|false| (pool 4)",
-        "en-sounds-m-p|letter-pick|unit-26|3|false| (pool 4)"
+        "en-letters-m-p|letter-pick|unit-26|false| (pool 4)",
+        "en-sounds-m-p|letter-pick|unit-26|false| (pool 4)"
       ]
     },
     {
@@ -1352,14 +1481,13 @@
       "runs": 10,
       "items": 90,
       "overlap": 34,
-      "forced": 24,
+      "forced": 27,
       "overlapPct": 37.8,
-      "forcedPct": 26.7,
+      "forcedPct": 30,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-28|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-28|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-28|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-28|3|false| (pool 1)"
+        "en-listen-sentence|listen-choose-sentence|unit-28|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-28|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-28|false| (pool 1)"
       ]
     },
     {
@@ -1368,14 +1496,15 @@
       "runs": 10,
       "items": 90,
       "overlap": 34,
-      "forced": 24,
+      "forced": 31,
       "overlapPct": 37.8,
-      "forcedPct": 26.7,
+      "forcedPct": 34.4,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-29|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-29|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-29|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-29|3|false| (pool 1)"
+        "en-letters-m-p|letter-pick|unit-29|false| (pool 4)",
+        "en-listen-sentence|listen-choose-sentence|unit-29|false| (pool 1)",
+        "en-sounds-m-p|letter-pick|unit-29|false| (pool 4)",
+        "en-trace-lower|trace-letter|unit-29|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-29|false| (pool 1)"
       ]
     },
     {
@@ -1384,14 +1513,15 @@
       "runs": 10,
       "items": 90,
       "overlap": 32,
-      "forced": 24,
+      "forced": 31,
       "overlapPct": 35.6,
-      "forcedPct": 26.7,
+      "forcedPct": 34.4,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-30|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-30|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-30|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-30|3|false| (pool 1)"
+        "en-letters-m-p|letter-pick|unit-30|false| (pool 4)",
+        "en-listen-sentence|listen-choose-sentence|unit-30|false| (pool 1)",
+        "en-sounds-m-p|letter-pick|unit-30|false| (pool 4)",
+        "en-trace-lower|trace-letter|unit-30|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-30|false| (pool 1)"
       ]
     },
     {
@@ -1400,14 +1530,13 @@
       "runs": 10,
       "items": 90,
       "overlap": 30,
-      "forced": 24,
+      "forced": 27,
       "overlapPct": 33.3,
-      "forcedPct": 26.7,
+      "forcedPct": 30,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-31|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-31|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-31|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-31|3|false| (pool 1)"
+        "en-listen-sentence|listen-choose-sentence|unit-31|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-31|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-31|false| (pool 1)"
       ]
     },
     {
@@ -1416,12 +1545,12 @@
       "runs": 10,
       "items": 90,
       "overlap": 36,
-      "forced": 21,
+      "forced": 36,
       "overlapPct": 40,
-      "forcedPct": 23.3,
+      "forcedPct": 40,
       "forcedCells": [
-        "en-letters-q-t|letter-pick|unit-32|3|false| (pool 4)",
-        "en-sounds-q-t|letter-pick|unit-32|3|false| (pool 4)"
+        "en-letters-q-t|letter-pick|unit-32|false| (pool 4)",
+        "en-sounds-q-t|letter-pick|unit-32|false| (pool 4)"
       ]
     },
     {
@@ -1441,14 +1570,15 @@
       "runs": 10,
       "items": 90,
       "overlap": 34,
-      "forced": 24,
+      "forced": 31,
       "overlapPct": 37.8,
-      "forcedPct": 26.7,
+      "forcedPct": 34.4,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-34|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-34|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-34|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-34|3|false| (pool 1)"
+        "en-letters-q-t|letter-pick|unit-34|false| (pool 4)",
+        "en-listen-sentence|listen-choose-sentence|unit-34|false| (pool 1)",
+        "en-sounds-q-t|letter-pick|unit-34|false| (pool 4)",
+        "en-trace-lower|trace-letter|unit-34|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-34|false| (pool 1)"
       ]
     },
     {
@@ -1457,14 +1587,14 @@
       "runs": 10,
       "items": 90,
       "overlap": 32,
-      "forced": 24,
+      "forced": 28,
       "overlapPct": 35.6,
-      "forcedPct": 26.7,
+      "forcedPct": 31.1,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-35|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-35|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-35|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-35|3|false| (pool 1)"
+        "en-listen-sentence|listen-choose-sentence|unit-35|false| (pool 1)",
+        "en-sounds-q-t|letter-pick|unit-35|false| (pool 5)",
+        "en-trace-lower|trace-letter|unit-35|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-35|false| (pool 1)"
       ]
     },
     {
@@ -1473,14 +1603,14 @@
       "runs": 10,
       "items": 90,
       "overlap": 33,
-      "forced": 24,
+      "forced": 28,
       "overlapPct": 36.7,
-      "forcedPct": 26.7,
+      "forcedPct": 31.1,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-36|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-36|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-36|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-36|3|false| (pool 1)"
+        "en-listen-sentence|listen-choose-sentence|unit-36|false| (pool 1)",
+        "en-sounds-q-t|letter-pick|unit-36|false| (pool 5)",
+        "en-trace-lower|trace-letter|unit-36|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-36|false| (pool 1)"
       ]
     },
     {
@@ -1489,14 +1619,14 @@
       "runs": 10,
       "items": 90,
       "overlap": 35,
-      "forced": 24,
+      "forced": 28,
       "overlapPct": 38.9,
-      "forcedPct": 26.7,
+      "forcedPct": 31.1,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-37|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-37|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-37|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-37|3|false| (pool 1)"
+        "en-listen-sentence|listen-choose-sentence|unit-37|false| (pool 1)",
+        "en-sounds-q-t|letter-pick|unit-37|false| (pool 5)",
+        "en-trace-lower|trace-letter|unit-37|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-37|false| (pool 1)"
       ]
     },
     {
@@ -1505,12 +1635,12 @@
       "runs": 10,
       "items": 90,
       "overlap": 36,
-      "forced": 21,
+      "forced": 36,
       "overlapPct": 40,
-      "forcedPct": 23.3,
+      "forcedPct": 40,
       "forcedCells": [
-        "en-letters-u-x|letter-pick|unit-38|3|false| (pool 4)",
-        "en-sounds-u-x|letter-pick|unit-38|3|false| (pool 4)"
+        "en-letters-u-x|letter-pick|unit-38|false| (pool 4)",
+        "en-sounds-u-x|letter-pick|unit-38|false| (pool 4)"
       ]
     },
     {
@@ -1530,15 +1660,16 @@
       "runs": 10,
       "items": 90,
       "overlap": 38,
-      "forced": 25,
+      "forced": 32,
       "overlapPct": 42.2,
-      "forcedPct": 27.8,
+      "forcedPct": 35.6,
       "forcedCells": [
-        "en-initial-sound-match|same-initial-sound|unit-40|3|false| (pool 3)",
-        "en-listen-sentence|listen-choose-sentence|unit-40|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-40|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-40|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-40|3|false| (pool 1)"
+        "en-initial-sound-match|same-initial-sound|unit-40|false| (pool 3)",
+        "en-letters-u-x|letter-pick|unit-40|false| (pool 4)",
+        "en-listen-sentence|listen-choose-sentence|unit-40|false| (pool 1)",
+        "en-sounds-u-x|letter-pick|unit-40|false| (pool 4)",
+        "en-trace-lower|trace-letter|unit-40|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-40|false| (pool 1)"
       ]
     },
     {
@@ -1547,14 +1678,15 @@
       "runs": 10,
       "items": 90,
       "overlap": 35,
-      "forced": 24,
+      "forced": 31,
       "overlapPct": 38.9,
-      "forcedPct": 26.7,
+      "forcedPct": 34.4,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-41|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-41|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-41|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-41|3|false| (pool 1)"
+        "en-letters-u-x|letter-pick|unit-41|false| (pool 4)",
+        "en-listen-sentence|listen-choose-sentence|unit-41|false| (pool 1)",
+        "en-sounds-u-x|letter-pick|unit-41|false| (pool 4)",
+        "en-trace-lower|trace-letter|unit-41|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-41|false| (pool 1)"
       ]
     },
     {
@@ -1563,14 +1695,15 @@
       "runs": 10,
       "items": 90,
       "overlap": 34,
-      "forced": 24,
+      "forced": 31,
       "overlapPct": 37.8,
-      "forcedPct": 26.7,
+      "forcedPct": 34.4,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-42|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-42|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-42|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-42|3|false| (pool 1)"
+        "en-letters-u-x|letter-pick|unit-42|false| (pool 4)",
+        "en-listen-sentence|listen-choose-sentence|unit-42|false| (pool 1)",
+        "en-sounds-u-x|letter-pick|unit-42|false| (pool 4)",
+        "en-trace-lower|trace-letter|unit-42|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-42|false| (pool 1)"
       ]
     },
     {
@@ -1579,15 +1712,16 @@
       "runs": 10,
       "items": 90,
       "overlap": 41,
-      "forced": 30,
+      "forced": 38,
       "overlapPct": 45.6,
-      "forcedPct": 33.3,
+      "forcedPct": 42.2,
       "forcedCells": [
-        "en-initial-sound-match|same-initial-sound|unit-43|3|false| (pool 2)",
-        "en-listen-sentence|listen-choose-sentence|unit-43|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-43|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-43|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-43|3|false| (pool 1)"
+        "en-initial-sound-match|same-initial-sound|unit-43|false| (pool 2)",
+        "en-letters-u-x|letter-pick|unit-43|false| (pool 4)",
+        "en-listen-sentence|listen-choose-sentence|unit-43|false| (pool 1)",
+        "en-sounds-u-x|letter-pick|unit-43|false| (pool 4)",
+        "en-trace-lower|trace-letter|unit-43|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-43|false| (pool 1)"
       ]
     },
     {
@@ -1596,10 +1730,15 @@
       "runs": 10,
       "items": 90,
       "overlap": 24,
-      "forced": 0,
+      "forced": 21,
       "overlapPct": 26.7,
-      "forcedPct": 0,
-      "forcedCells": []
+      "forcedPct": 23.3,
+      "forcedCells": [
+        "en-letters-u-x|letter-pick|unit-44|false| (pool 4)",
+        "en-letters-y-z|letter-pick|unit-44|false| (pool 4)",
+        "en-sounds-u-x|letter-pick|unit-44|false| (pool 4)",
+        "en-sounds-y-z|letter-pick|unit-44|false| (pool 4)"
+      ]
     },
     {
       "scope": "english",
@@ -1618,14 +1757,15 @@
       "runs": 10,
       "items": 90,
       "overlap": 34,
-      "forced": 24,
+      "forced": 31,
       "overlapPct": 37.8,
-      "forcedPct": 26.7,
+      "forcedPct": 34.4,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-46|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-46|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-46|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-46|3|false| (pool 1)"
+        "en-letters-y-z|letter-pick|unit-46|false| (pool 4)",
+        "en-listen-sentence|listen-choose-sentence|unit-46|false| (pool 1)",
+        "en-sounds-y-z|letter-pick|unit-46|false| (pool 4)",
+        "en-trace-lower|trace-letter|unit-46|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-46|false| (pool 1)"
       ]
     },
     {
@@ -1634,14 +1774,14 @@
       "runs": 10,
       "items": 90,
       "overlap": 32,
-      "forced": 24,
+      "forced": 28,
       "overlapPct": 35.6,
-      "forcedPct": 26.7,
+      "forcedPct": 31.1,
       "forcedCells": [
-        "en-listen-sentence|listen-choose-sentence|unit-47|2|false| (pool 1)",
-        "en-listen-sentence|listen-choose-sentence|unit-47|3|false| (pool 1)",
-        "en-trace-lower|trace-letter|unit-47|3|false| (pool 1)",
-        "en-trace-upper|trace-letter|unit-47|3|false| (pool 1)"
+        "en-listen-sentence|listen-choose-sentence|unit-47|false| (pool 1)",
+        "en-sounds-y-z|letter-pick|unit-47|false| (pool 5)",
+        "en-trace-lower|trace-letter|unit-47|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-47|false| (pool 1)"
       ]
     },
     {
@@ -1650,10 +1790,13 @@
       "runs": 10,
       "items": 90,
       "overlap": 36,
-      "forced": 0,
+      "forced": 36,
       "overlapPct": 40,
-      "forcedPct": 0,
-      "forcedCells": []
+      "forcedPct": 40,
+      "forcedCells": [
+        "en-letters-y-z|letter-pick|unit-48|false| (pool 4)",
+        "en-sounds-y-z|letter-pick|unit-48|false| (pool 4)"
+      ]
     },
     {
       "scope": "english",
@@ -1661,10 +1804,13 @@
       "runs": 10,
       "items": 90,
       "overlap": 36,
-      "forced": 0,
+      "forced": 36,
       "overlapPct": 40,
-      "forcedPct": 0,
-      "forcedCells": []
+      "forcedPct": 40,
+      "forcedCells": [
+        "en-letters-y-z|letter-pick|unit-49|false| (pool 4)",
+        "en-sounds-y-z|letter-pick|unit-49|false| (pool 4)"
+      ]
     },
     {
       "scope": "english",
@@ -2200,11 +2346,11 @@
       "runs": 10,
       "items": 72,
       "overlap": 27,
-      "forced": 24,
+      "forced": 27,
       "overlapPct": 37.5,
-      "forcedPct": 33.3,
+      "forcedPct": 37.5,
       "forcedCells": [
-        "en-look-listen-sentence|listen-choose-sentence|look-unit-49|3|false| (pool 3)"
+        "en-look-listen-sentence|listen-choose-sentence|look-unit-49|false| (pool 3)"
       ]
     },
     {
@@ -2301,12 +2447,11 @@
       "runs": 10,
       "items": 72,
       "overlap": 9,
-      "forced": 8,
+      "forced": 9,
       "overlapPct": 12.5,
-      "forcedPct": 11.1,
+      "forcedPct": 12.5,
       "forcedCells": [
-        "en-lwb-picture-order|number-pictures|look-wb-unit-6|2|false| (pool 1)",
-        "en-lwb-picture-order|number-pictures|look-wb-unit-6|3|false| (pool 1)"
+        "en-lwb-picture-order|number-pictures|look-wb-unit-6|false| (pool 1)"
       ]
     },
     {
@@ -2315,12 +2460,11 @@
       "runs": 10,
       "items": 90,
       "overlap": 9,
-      "forced": 7,
+      "forced": 9,
       "overlapPct": 10,
-      "forcedPct": 7.8,
+      "forcedPct": 10,
       "forcedCells": [
-        "en-lwb-picture-order|number-pictures|look-wb-unit-7|2|false| (pool 1)",
-        "en-lwb-picture-order|number-pictures|look-wb-unit-7|3|false| (pool 1)"
+        "en-lwb-picture-order|number-pictures|look-wb-unit-7|false| (pool 1)"
       ]
     },
     {
@@ -2329,12 +2473,11 @@
       "runs": 10,
       "items": 72,
       "overlap": 9,
-      "forced": 8,
+      "forced": 9,
       "overlapPct": 12.5,
-      "forcedPct": 11.1,
+      "forcedPct": 12.5,
       "forcedCells": [
-        "en-lwb-picture-order|number-pictures|look-wb-unit-8|2|false| (pool 1)",
-        "en-lwb-picture-order|number-pictures|look-wb-unit-8|3|false| (pool 1)"
+        "en-lwb-picture-order|number-pictures|look-wb-unit-8|false| (pool 1)"
       ]
     },
     {

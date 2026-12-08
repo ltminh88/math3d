@@ -1,7 +1,13 @@
 // Overlap with the last run (no-repeat plan, phase 01): the k = 1 repeat
 // count per run and the overlap the pool forces.
 import { describe, expect, it } from 'vitest';
-import { forcedCells, forcedOverlap, forcedOverlapPerRun, lastRunShare } from './last-run-overlap';
+import {
+  forcedByItemPools,
+  forcedCells,
+  forcedOverlap,
+  forcedOverlapPerRun,
+  lastRunShare,
+} from './last-run-overlap';
 import { mathGroupOf, mathRow } from './last-run-overlap-table';
 import { recordRuns } from './repeat-metrics';
 
@@ -106,5 +112,55 @@ describe('math last-run rows', () => {
     const row = mathRow('lesson', 'tables', rs);
     expect(row).toMatchObject({ items: 2, overlap: 1, forced: 1, overlapPct: 50, forcedPct: 50 });
     expect(row.forcedCells).toEqual(['mul facts (pool 3)']);
+  });
+});
+
+describe('forcedByItemPools (English slots)', () => {
+  const four = new Set([1, 2, 3, 4]);
+
+  it('slots that differ only in tier or skill but share one pool of 4 force 4', () => {
+    // letters t1 x3 + sounds t1 x3, then letters t2 x3 + sounds t3 x3: one pool.
+    const pools = [Array.from({ length: 6 }, () => four), Array.from({ length: 6 }, () => four)];
+    const items = [
+      [1, 2, 3, 4, 1, 2],
+      [1, 2, 3, 4, 3, 4],
+    ];
+    const labels = [
+      ['letters', 'letters', 'letters', 'sounds', 'sounds', 'sounds'],
+      ['letters', 'letters', 'letters', 'sounds', 'sounds', 'sounds'],
+    ];
+    expect(forcedByItemPools(pools, items, labels)).toEqual({
+      perRun: [0, 4],
+      cells: ['letters (pool 4)', 'sounds (pool 4)'],
+    });
+  });
+
+  it('a narrow pool inside the previous run forces even next to a wide pool', () => {
+    const pools = [[new Set([1]), new Set([1, 2, 3])], [new Set([1])]];
+    const out = forcedByItemPools(pools, [[1, 2], [1]], [['narrow', 'wide'], ['narrow']]);
+    expect(out).toEqual({ perRun: [0, 1], cells: ['narrow (pool 1)'] });
+  });
+
+  it('forces only what fresh items cannot cover', () => {
+    const wide = new Set([1, 2, 3]);
+    const pools = [
+      [wide, wide],
+      [wide, wide],
+      [wide, wide],
+    ];
+    const labels = pools.map(() => ['w', 'w']);
+    expect(
+      forcedByItemPools(
+        pools,
+        [
+          [1, 2],
+          [3, 1],
+          [2, 3],
+        ],
+        labels,
+      ).perRun,
+    ).toEqual([0, 1, 1]);
+    const roomy = [[new Set([1, 2, 3, 4])], [new Set([1, 2, 3, 4])]];
+    expect(forcedByItemPools(roomy, [[1], [2]], [['r'], ['r']]).perRun).toEqual([0, 0]);
   });
 });
