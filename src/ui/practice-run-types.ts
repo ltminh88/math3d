@@ -2,6 +2,7 @@
 // state its item steps read and write, the start options daily and lesson pass
 // in, the test hook and what a finished run earned.
 import type { FactKey } from '../learning/fact-key';
+import type { LastRun } from '../learning/last-run-items';
 import type { Rng } from '../learning/seeded-rng';
 import type { QuestionOutcome } from '../learning/session-recorder';
 import type { ReasoningRoundPlan } from '../levels/shared/reasoning-round-slot';
@@ -36,6 +37,8 @@ export interface PracticeRunState {
   readonly testHook?: PracticeTestHook;
   /** Same-day replay half pay for this run's key (lesson N or the daily set). */
   readonly replay: ReplayPayGate;
+  /** The scope's previous run, drawn around, and this run's record of what it shows. */
+  readonly lastRun: LastRun;
 }
 
 /** Test builds only: installs the run's `window.__*` hook, removed with the run. */
@@ -72,4 +75,6 @@ export interface StartPracticeRunOptions {
   /** Called after the batch is committed on a finished run; shows the finish screen. */
   onFinish(earned: PracticeRunEarnings): void;
   testHook?: PracticeTestHook;
+  /** The scope's last run (`lastRunItems.begin`); absent: nothing avoided or kept. */
+  lastRun?: LastRun;
 }

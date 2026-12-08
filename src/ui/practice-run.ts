@@ -7,6 +7,7 @@
 
 import type { EnglishSkillId } from '../english/english-types';
 import { type FactKey, isSkillKey, parseKey } from '../learning/fact-key';
+import { NO_LAST_RUN } from '../learning/last-run-items';
 import { COINS_PER_CORRECT, questionReward } from '../learning/scoring';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { QuestionOutcome } from '../learning/session-recorder';
@@ -25,12 +26,7 @@ import type { PracticeRunState, StartPracticeRunOptions } from './practice-run-t
 import { commitDailyAnswers } from './progress-sync';
 import { openReplayPayGate } from './replay-pay-gate';
 
-export type {
-  PracticeRunEarnings,
-  PracticeRunState,
-  PracticeTestHook,
-  StartPracticeRunOptions,
-} from './practice-run-types';
+export type { PracticeRunEarnings, PracticeRunState } from './practice-run-types';
 
 let run: PracticeRunState | null = null;
 
@@ -89,6 +85,7 @@ export function startPracticeRun(opts: StartPracticeRunOptions): PracticeRunStat
     onFinish: opts.onFinish,
     testHook: opts.testHook,
     replay: openReplayPayGate(opts.store, opts.playKey),
+    lastRun: opts.lastRun ?? NO_LAST_RUN,
   };
   byId<HTMLDialogElement>('dialog').addEventListener('close', onDialogClosed, { once: true });
   if (import.meta.env.MODE === 'test') opts.testHook?.install(() => run);
