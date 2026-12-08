@@ -4,8 +4,8 @@
 // the fact under its plain form; word problems have no table fact and are
 // never recorded. The pick, in order: a planned fact outside the previous
 // run and not shown yet this run (seen forms only order it), a pool fact
-// the child has already met — the oldest by recency — and finally the
-// oldest planned fact by recency. With no previous run the pick is exactly
+// the child has already met — freshest first, then the oldest by recency —
+// and finally the oldest planned fact by recency. With no previous run the
 // the old one, and the new pick spends no rng.
 
 import type { FactKey } from '../learning/fact-key';
@@ -35,7 +35,8 @@ export function miloBridgeFingerprint(q: {
 
 /**
  * Orders candidates by recency (`mergeAvoid`): the fact whose last
- * appearance is oldest comes first; a fact in none of the lists sorts last.
+ * appearance is oldest comes first; a fact in none of the lists is the
+ * freshest and sorts first, like `drawFresh`.
  */
 function byMergeAvoidOrder(
   cands: readonly FactKey[],
@@ -48,7 +49,7 @@ function byMergeAvoidOrder(
   const order = mergeAvoid(seen, avoid, shown);
   const rank = (k: FactKey): number => {
     const i = order.indexOf(fp(k));
-    return i === -1 ? Number.POSITIVE_INFINITY : i;
+    return i === -1 ? -1 : i;
   };
   return [...cands].sort((a, b) => rank(a) - rank(b));
 }

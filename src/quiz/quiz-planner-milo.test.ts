@@ -119,6 +119,17 @@ describe('createQuizPlanner with Milo avoid', () => {
     expect(picked).toBe('mul:2x3');
   });
 
+  it('the pool fallback picks the met fact with no seen record first', () => {
+    const plan = ['mul:2x2'] as FactKey[];
+    const pool = ['mul:2x2', 'mul:3x3', 'mul:4x4'] as FactKey[];
+    const runStats: Record<FactKey, FactStat | undefined> = {
+      'mul:3x3': stat(1, [miloFp('mul:3x3')]),
+      'mul:4x4': stat(1, []),
+    };
+    const picked = pickMiloQuestion([...plan], '', runStats, [miloFp('mul:2x2')], [], pool);
+    expect(picked).toBe('mul:4x4');
+  });
+
   it('a fact shown this run loses to a met pool fact, then to a previous-run fact', () => {
     const plan = ['mul:2x2', 'mul:2x3'] as FactKey[];
     const pool = [...plan, 'mul:4x4'] as FactKey[];
