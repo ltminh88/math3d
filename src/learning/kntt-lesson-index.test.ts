@@ -136,10 +136,9 @@ describe('skillsOfLesson', () => {
 
   it('Math P8: the 0/1 rules in B8, the table-fact forms in B4/B10/B12 and B15 through its mix', () => {
     for (const n of [8, 44]) expect(skillsOfLesson(n), `B${n}`).toContain('sk:mul-div-zero-one');
-    for (const n of [4, 10, 12, 15, 41, 44])
+    for (const n of [4, 5, 6, 9, 10, 11, 12, 15, 41, 44])
       expect(skillsOfLesson(n), `B${n}`).toContain('sk:table-facts-compare');
     for (const n of [5, 6, 9, 11]) {
-      expect(skillsOfLesson(n), `B${n}`).not.toContain('sk:table-facts-compare');
       expect(skillsOfLesson(n), `B${n}`).not.toContain('sk:mul-div-zero-one');
     }
   });

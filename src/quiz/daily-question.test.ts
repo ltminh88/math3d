@@ -63,24 +63,41 @@ describe('buildDailyQuestion', () => {
 
   it('shows every form of a fact across seeds, each with a valid answer', () => {
     const seen = new Set<string>();
-    for (let seed = 1; seed <= 60; seed++) {
+    for (let seed = 1; seed <= 120; seed++) {
       const q = buildDailyQuestion('mul:3x4', stat(3), mulberry32(seed));
       seen.add(q.form ?? '');
       expectValidTableQuestion(q);
     }
-    // Box 3, count 4: all six form values appear.
+    // Box 3, count 4: all eight form values appear.
     expect(seen).toEqual(
-      new Set(['direct', 'find-factor-a', 'find-factor-b', 'div-link', 'groups', 'count-on']),
+      new Set([
+        'direct',
+        'find-factor-a',
+        'find-factor-b',
+        'div-link',
+        'groups',
+        'count-on',
+        'which-fact',
+        'compare-sign',
+      ]),
     );
     const divSeen = new Set<string>();
-    for (let seed = 1; seed <= 60; seed++) {
+    for (let seed = 1; seed <= 120; seed++) {
       const q = buildDailyQuestion('div:12/3', stat(3), mulberry32(seed));
       divSeen.add(q.form ?? '');
       expectValidTableQuestion(q);
     }
     // Div facts have no count-on form.
     expect(divSeen).toEqual(
-      new Set(['direct', 'find-factor-a', 'find-factor-b', 'div-link', 'groups']),
+      new Set([
+        'direct',
+        'find-factor-a',
+        'find-factor-b',
+        'div-link',
+        'groups',
+        'which-fact',
+        'compare-sign',
+      ]),
     );
   });
 });

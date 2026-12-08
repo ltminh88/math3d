@@ -17,6 +17,7 @@ import {
   TABLE_GROUP_NOUN_COUNT,
   type TableQuestionForm,
 } from './table-question-forms';
+import { buildCompareSign, buildWhichFact } from './table-question-new-forms';
 
 /** A 3-choice question for a learned × / : fact. Throws for skill keys. */
 export function buildDailyQuestion(key: FactKey, stat: FactStat | undefined, rng: Rng): Question {
@@ -27,6 +28,37 @@ export function buildDailyQuestion(key: FactKey, stat: FactStat | undefined, rng
   const quotient = dividend / divisor;
   const box = stat?.box ?? 1;
   const form: TableQuestionForm = pickTableForm('div', box, 0, key, stat?.seen, rng);
+  const review = (stat?.attempts ?? 0) > 0 && stat?.box === 1;
+  // Phase 04: the two new forms build their own answer + options.
+  if (form === 'which-fact') {
+    const built = buildWhichFact('div', divisor, quotient, rng);
+    return {
+      id: `d${dividend}_${divisor}`,
+      factKey: key,
+      a: dividend,
+      b: divisor,
+      answer: built.answer,
+      options: built.options,
+      review,
+      form,
+      c: dividend,
+    };
+  }
+  if (form === 'compare-sign') {
+    const built = buildCompareSign(quotient, rng);
+    return {
+      id: `d${dividend}_${divisor}`,
+      factKey: key,
+      a: dividend,
+      b: divisor,
+      answer: built.answer,
+      options: built.options,
+      review,
+      form,
+      c: dividend,
+      compareTo: built.compareTo,
+    };
+  }
   let ask: number;
   let distractors: number[];
   let nounIndex: number | undefined;
@@ -62,7 +94,7 @@ export function buildDailyQuestion(key: FactKey, stat: FactStat | undefined, rng
     b: divisor,
     answer: ask,
     options: choices.map((value) => ({ value, label: String(value) })),
-    review: (stat?.attempts ?? 0) > 0 && stat?.box === 1,
+    review,
     form,
     c: dividend,
     nounIndex,

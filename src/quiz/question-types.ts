@@ -38,6 +38,8 @@ export interface Question {
   form?: TableQuestionForm;
   /** The big number of the triple: product (mul) or dividend (div). Set when `form` is set. */
   c?: number;
+  /** The number the fact's result is compared against (compare-sign only). */
+  compareTo?: number;
   /** Index into the groups-story nouns (table-form-strings); set for the `groups` form. */
   nounIndex?: number;
   /** Set for a reasoning word problem (`factKey` is its `sk:` key, options are numbers). */

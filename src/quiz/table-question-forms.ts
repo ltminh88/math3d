@@ -14,10 +14,24 @@ export type TableQuestionForm =
   | 'find-factor-b'
   | 'div-link'
   | 'groups'
-  | 'count-on';
+  | 'count-on'
+  | 'which-fact'
+  | 'compare-sign';
 
 /** The five form kinds (R188): find-factor covers both orientations. */
 export type TableFormKind = 'direct' | 'find-factor' | 'div-link' | 'groups' | 'count-on';
+
+/** A compare-sign option. Its numeric code ('<' = 1, '=' = 2, '>' = 3) is the
+ *  option value: option values must stay ≥ 1 (daily-question.test.ts). */
+export type CompareSign = '<' | '=' | '>';
+
+export function compareSignCode(sign: CompareSign): number {
+  return sign === '<' ? 1 : sign === '=' ? 2 : 3;
+}
+
+export function compareSignOfCode(code: number): CompareSign {
+  return code === 1 ? '<' : code === 2 ? '=' : '>';
+}
 
 /** How many nouns the groups story can use (table-form-strings.ts defines them). */
 export const TABLE_GROUP_NOUN_COUNT = 4;
@@ -61,8 +75,10 @@ export function orientTableFact(key: FactKey, table: number, rng: Rng): [number,
 }
 
 /**
- * Forms a fact may show at this Leitner box. Box 1 shows only the easy forms
- * (direct, div-link); the hard forms (find-factor, groups, count-on) need box ≥ 2.
+ * Forms a fact may show at this Leitner box. Box 1 shows the easy forms
+ * (direct, div-link) plus groups (R370 decision e); box ≥ 2 adds the hard
+ * forms (find-factor, count-on, which-fact); box ≥ 3 adds compare-sign; box ≥ 4
+ * drops direct (the child knows the fact by then — ask it another way).
  * Count-on only counts by a small step: the sequence shows `count - 1` terms
  * before "?", so it is offered only when 2 ≤ count ≤ 5.
  */
@@ -71,11 +87,14 @@ export function eligibleTableForms(
   box: number,
   count: number,
 ): TableQuestionForm[] {
-  const easy: TableQuestionForm[] = ['direct', 'div-link'];
-  if (box < 2) return easy;
-  const hard: TableQuestionForm[] = ['find-factor-a', 'find-factor-b', 'groups'];
-  if (op === 'mul' && count >= 2 && count <= 5) hard.push('count-on');
-  return [...easy, ...hard];
+  const forms: TableQuestionForm[] = ['direct', 'div-link'];
+  if (box < 2) return [...forms, 'groups'];
+  forms.push('find-factor-a', 'find-factor-b', 'groups');
+  if (op === 'mul' && count >= 2 && count <= 5) forms.push('count-on');
+  forms.push('which-fact');
+  if (box >= 3) forms.push('compare-sign');
+  if (box >= 4) return forms.filter((f) => f !== 'direct');
+  return forms;
 }
 
 /**
@@ -133,8 +152,14 @@ export function expectedTableAnswer(q: {
   answer: number;
   c?: number;
   form?: TableQuestionForm;
+  compareTo?: number;
 }): number {
   const { x, y, z } = tableTriple(q);
+  if (q.form === 'compare-sign') {
+    if (q.compareTo === undefined) throw new Error('table-forms: compare-sign needs compareTo');
+    const result = q.factKey.startsWith('div:') ? x : z;
+    return compareSignCode(result < q.compareTo ? '<' : result > q.compareTo ? '>' : '=');
+  }
   if (q.factKey.startsWith('div:')) {
     if (q.form === 'find-factor-b') return y;
     if (q.form === 'div-link') return z;

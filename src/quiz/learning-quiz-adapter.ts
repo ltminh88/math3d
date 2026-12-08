@@ -20,6 +20,7 @@ import {
   TABLE_GROUP_NOUN_COUNT,
   type TableQuestionForm,
 } from './table-question-forms';
+import { buildCompareSign, buildWhichFact } from './table-question-new-forms';
 
 /** Facts drilled for a table filter (0 = all tables, the original 90 directed facts pooled). */
 export function quizFactPool(table: number): { pool: FactKey[]; tables: number[] } {
@@ -45,6 +46,36 @@ export function buildQuizQuestion(key: FactKey, ctx: QuizQuestionContext, rng: R
   // the hard forms and the fact's `seen` list keeps the just-shown form away.
   const box = ctx.stat?.box ?? 1;
   const form: TableQuestionForm = pickTableForm('mul', box, b, key, ctx.stat?.seen, rng);
+  // Phase 04: the two new forms build their own answer + options.
+  if (form === 'which-fact') {
+    const built = buildWhichFact('mul', a, b, rng);
+    return {
+      id: `m${a}_${b}`,
+      factKey: key,
+      a,
+      b,
+      answer: built.answer,
+      options: built.options,
+      review,
+      form,
+      c: product,
+    };
+  }
+  if (form === 'compare-sign') {
+    const built = buildCompareSign(product, rng);
+    return {
+      id: `m${a}_${b}`,
+      factKey: key,
+      a,
+      b,
+      answer: built.answer,
+      options: built.options,
+      review,
+      form,
+      c: product,
+      compareTo: built.compareTo,
+    };
+  }
   const errorBank = ctx.stat?.errs ?? [];
   let ask: number;
   let distractors: number[];

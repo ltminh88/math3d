@@ -1028,6 +1028,14 @@ async function formOfQuizItem(page: Page): Promise<string> {
   const factKey = await page.evaluate(() => window.__lesson?.state().factKey ?? '');
   const content = page.locator('#dialog-content');
   if ((await content.locator('.quiz-word-story').count()) > 0) return 'groups';
+  // Phase 04: the two new forms have no story and no equation — read the ask.
+  // Direct templates have no .quiz-word-ask (only .question-intro + .equation),
+  // so check it exists first: textContent() would wait forever on a missing node.
+  if ((await content.locator('.quiz-word-ask').count()) > 0) {
+    const ask = ((await content.locator('.quiz-word-ask').textContent()) ?? '').trim();
+    if (ask.startsWith('Phép tính nào') || ask.startsWith('Phép chia nào')) return 'which-fact';
+    if (ask.startsWith('Điền dấu')) return 'compare-sign';
+  }
   const eq = ((await content.locator('.equation').textContent()) ?? '').trim();
   if (/,/.test(eq)) return 'count-on';
   if (eq.startsWith('?')) return eq.includes('×') ? 'find-factor-a' : 'div-link';
@@ -1066,7 +1074,14 @@ test('R188: B5 table forms — easy forms first, hard forms once boxes advance',
     'Bài 5 · Bảng nhân 3, bảng chia 3 · Câu 1/10',
   );
   const seen = new Set<string>();
-  const hard = ['find-factor-a', 'find-factor-b', 'groups', 'count-on'];
+  const hard = [
+    'find-factor-a',
+    'find-factor-b',
+    'groups',
+    'count-on',
+    'which-fact',
+    'compare-sign',
+  ];
   let runs = 0;
   for (;;) {
     expect(await playLessonRun(page, touch, undefined, (f) => seen.add(f))).toBe(10);

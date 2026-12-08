@@ -2,8 +2,29 @@
 // anything else (0, 3+) = full worked answer.
 import type { Question } from './question-types';
 
-export function hintText(question: Pick<Question, 'a' | 'b' | 'answer'>, level: number): string {
+type HintQuestion = Pick<Question, 'a' | 'b' | 'answer' | 'form' | 'compareTo'> & {
+  /** Absent in the golden ladder test: mul wording (the div branch needs it). */
+  factKey?: string;
+};
+
+export function hintText(question: HintQuestion, level: number): string {
   const { a, b } = question;
+  const div = question.factKey?.startsWith('div:') ?? false;
+  // Phase 04: the two new forms never leak the answer at any rung — the stone
+  // groups and the worked answer would both point straight at it (the fact's
+  // own expression is one of the choices; its result is the comparison).
+  // Every rung is guidance to compute, never the result.
+  if (question.form === 'which-fact') {
+    if (level === 1)
+      return `Tính từng phép một nhé! Phép nào có kết quả bằng ${question.answer} thì chọn phép đó.`;
+    return `Tính cả ba phép rồi so với ${question.answer} nhé! Chỉ có một phép bằng ${question.answer} thôi.`;
+  }
+  if (question.form === 'compare-sign') {
+    const op = div ? `${a} : ${b}` : `${a} × ${b}`;
+    const compareTo = question.compareTo ?? 0;
+    if (level === 1) return `Tính phép ${op} trước, rồi so với ${compareTo} nhé!`;
+    return `Kết quả lớn hơn hay nhỏ hơn ${compareTo}? Nhớ: dấu > là lớn hơn, dấu < là nhỏ hơn nhé!`;
+  }
   switch (level) {
     case 1:
       return `Có ${a} nhóm, mỗi nhóm ${b} viên đá. Hãy đếm từng nhóm nhé!`;

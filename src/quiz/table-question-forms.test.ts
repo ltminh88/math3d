@@ -14,9 +14,9 @@ import {
 } from './table-question-forms';
 
 describe('eligibleTableForms', () => {
-  it('box 1 shows only the easy forms', () => {
-    expect(eligibleTableForms('mul', 1, 4)).toEqual(['direct', 'div-link']);
-    expect(eligibleTableForms('div', 1, 0)).toEqual(['direct', 'div-link']);
+  it('box 1 shows the easy forms plus groups (R370 decision e)', () => {
+    expect(eligibleTableForms('mul', 1, 4)).toEqual(['direct', 'div-link', 'groups']);
+    expect(eligibleTableForms('div', 1, 0)).toEqual(['direct', 'div-link', 'groups']);
   });
 
   it('box 2+ adds the hard forms; count-on needs a small count', () => {
@@ -27,16 +27,49 @@ describe('eligibleTableForms', () => {
       'find-factor-b',
       'groups',
       'count-on',
+      'which-fact',
     ]);
     // Count 6 would show five terms before "?" — no count-on form.
     expect(eligibleTableForms('mul', 2, 6)).not.toContain('count-on');
     // Div facts never count on.
     expect(eligibleTableForms('div', 5, 0)).toEqual([
+      'div-link',
+      'find-factor-a',
+      'find-factor-b',
+      'groups',
+      'which-fact',
+      'compare-sign',
+    ]);
+  });
+
+  it('box 3 adds compare-sign; box 4 drops direct', () => {
+    expect(eligibleTableForms('mul', 3, 4)).toEqual([
       'direct',
       'div-link',
       'find-factor-a',
       'find-factor-b',
       'groups',
+      'count-on',
+      'which-fact',
+      'compare-sign',
+    ]);
+    expect(eligibleTableForms('mul', 4, 4)).toEqual([
+      'div-link',
+      'find-factor-a',
+      'find-factor-b',
+      'groups',
+      'count-on',
+      'which-fact',
+      'compare-sign',
+    ]);
+    expect(eligibleTableForms('div', 3, 0)).toEqual([
+      'direct',
+      'div-link',
+      'find-factor-a',
+      'find-factor-b',
+      'groups',
+      'which-fact',
+      'compare-sign',
     ]);
   });
 });
@@ -44,9 +77,15 @@ describe('eligibleTableForms', () => {
 describe('pickTableForm', () => {
   it('avoids the forms the fact has just seen', () => {
     const key = 'mul:3x4';
-    const seen = ['direct', 'div-link', 'find-factor-a', 'find-factor-b', 'groups'].map((f) =>
-      tableFormFingerprint(key, f as 'direct'),
-    );
+    const seen = [
+      'direct',
+      'div-link',
+      'find-factor-a',
+      'find-factor-b',
+      'groups',
+      'which-fact',
+      'compare-sign',
+    ].map((f) => tableFormFingerprint(key, f as 'direct'));
     // Only count-on is fresh: every seed picks it.
     for (let seed = 1; seed <= 10; seed++) {
       expect(pickTableForm('mul', 3, 4, key, seen, mulberry32(seed))).toBe('count-on');
@@ -55,9 +94,16 @@ describe('pickTableForm', () => {
 
   it('falls back to an eligible form when every form is seen', () => {
     const key = 'mul:3x4';
-    const seen = ['direct', 'div-link', 'find-factor-a', 'find-factor-b', 'groups', 'count-on'].map(
-      (f) => tableFormFingerprint(key, f as 'direct'),
-    );
+    const seen = [
+      'direct',
+      'div-link',
+      'find-factor-a',
+      'find-factor-b',
+      'groups',
+      'count-on',
+      'which-fact',
+      'compare-sign',
+    ].map((f) => tableFormFingerprint(key, f as 'direct'));
     const form = pickTableForm('mul', 3, 4, key, seen, mulberry32(1));
     expect(eligibleTableForms('mul', 3, 4)).toContain(form);
   });
