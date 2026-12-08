@@ -1,7 +1,7 @@
 // The cave records each chamber into the stage's last-run list when the
 // chamber shows: the first one as the run opens, each next one when the child
 // moves on.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createLastRunItems } from '../../learning/last-run-items';
 import { mulberry32 } from '../../learning/seeded-rng';
 import { itemFingerprint } from '../../practice/item-fingerprint';
@@ -36,5 +36,17 @@ describe("CaveRoundFlow and the stage's last run", () => {
     flow.next();
     expect(flow.index).toBe(0);
     expect(store.begin(SCOPE).previous).toEqual(fps.slice(0, 1));
+  });
+
+  it('records each chamber once: an early next(), hints and answers add nothing', () => {
+    const chambers = buildCaveChambers(CAVE_SKILLS.slice(0, 3), {}, mulberry32(6));
+    const fps = chambers.map((c) => itemFingerprint(c.item));
+    const record = vi.fn();
+    const flow = new CaveRoundFlow(chambers, () => 0, { previous: [], record });
+    flow.next();
+    flow.takeHint();
+    revealChamber(flow);
+    flow.next();
+    expect(record.mock.calls).toEqual([[fps[0]], [fps[1]]]);
   });
 });

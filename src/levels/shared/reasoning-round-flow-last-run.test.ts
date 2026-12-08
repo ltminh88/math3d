@@ -1,7 +1,7 @@
 // A level's reasoning round records its item into the stage's last-run list
 // the moment the round opens, so a child who leaves mid-round still gets
 // another item next time.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { skillKey } from '../../learning/fact-key';
 import { createLastRunItems } from '../../learning/last-run-items';
 import { mulberry32 } from '../../learning/seeded-rng';
@@ -43,5 +43,15 @@ describe("ReasoningRoundFlow and the stage's last run", () => {
     const previous = store.begin(SCOPE).previous;
     expect(previous).toEqual([itemFingerprint(b.item), itemFingerprint(a.item)]);
     expect(previous).not.toContain(itemFingerprint(never.item));
+  });
+
+  it('records once per round: hints and answers add nothing', () => {
+    const record = vi.fn();
+    const plan = stagePlanner()('wp-times-then-add');
+    const flow = new ReasoningRoundFlow(plan, () => 0, { previous: [], record });
+    flow.takeHint();
+    flow.answer({ stepIndex: 0, correct: false, answer: -1 });
+    flow.answer({ stepIndex: 0, correct: true, answer: 0 });
+    expect(record.mock.calls).toEqual([[itemFingerprint(plan.item)]]);
   });
 });
