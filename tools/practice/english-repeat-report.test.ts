@@ -148,7 +148,7 @@ describe('English repeat rows (after E2)', () => {
   );
 });
 
-describe('English last-run overlap (phase 03)', () => {
+describe('English last-run overlap', () => {
   it('LOOK stage 12 replays with zero overlap against the previous run', () => {
     const row = englishStageRow(look, 12, freshDraw);
     expect(row.lastRun).toBe(0);

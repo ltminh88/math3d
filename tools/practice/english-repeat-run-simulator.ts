@@ -68,8 +68,8 @@ export function simulateEnglishStageRuns(
   const rng = mulberry32(REPEAT_SEED + stage);
   // One store for the whole simulation, like the game keeps one per child:
   // each session begins its stage scope, reads the previous run and records
-  // every item it shows. `generateDraw` ignores `seen`, so the before-E2
-  // numbers this also reports stay exactly as they were.
+  // every item it shows. `generateDraw` ignores `seen`, so the numbers this
+  // also reports stay exactly as they were.
   const lastRunItems = createLastRunItems(null);
   const out: number[][] = [];
   for (let sessionNo = 1; sessionNo <= runs; sessionNo++) {

@@ -12,7 +12,8 @@ import { deviceStorage, type StartCountStorage } from './run-start-seed';
 
 export const LAST_RUN_ITEMS_STORAGE_KEY = 'math3d.lastRunItems';
 /** Scopes kept, the least recently played dropped first: two children's lessons, map stages,
- * daily runs and English stages all fit (2 x 248 at most), with room to spare. */
+ * daily runs and English stages all fit (2 x 248 at most), with room to spare. Worst case
+ * about 300 KB of JSON (600 scopes x 40 fingerprints each, scope keys included). */
 export const LAST_RUN_SCOPES_KEPT = 600;
 /** Fingerprints kept per scope: the newest of a long run. */
 export const LAST_RUN_ITEMS_KEPT = 40;
