@@ -6,67 +6,26 @@ import { type FactKey, skillKey } from '../../learning/fact-key';
 import type { FactStat } from '../../learning/learning-types';
 import type { Rng } from '../../learning/seeded-rng';
 import { type SkillTier, skillTierOf } from '../../learning/skill-tiers';
-import { numberOptions } from '../../reasoning/reasoning-distractors';
-import { reasoningItemForSkill } from '../../reasoning/reasoning-item-for-skill';
-import type { ReasoningItem, ReasoningStep } from '../../reasoning/reasoning-types';
+import type { ReasoningItem } from '../../reasoning/reasoning-types';
 import type { LevelDefinition, LevelLearning } from '../shared/level-types';
-import { BAG_VALUE_ITEMS, withFirstOpStep } from './garden-expression-steps';
+import {
+  drawGardenItem,
+  GARDEN_SKILLS,
+  type GardenKind,
+  gardenKindOf,
+  gardenSkillPool,
+  KINDS,
+} from './garden-item-draw';
 
-export type GardenKind = 'pattern' | 'balance' | 'bag' | 'addsub';
-
-const SKILLS_BY_KIND: Readonly<Record<GardenKind, readonly string[]>> = {
-  pattern: ['pattern-add', 'pattern-sub', 'pattern-skip-count'],
-  balance: ['unknown-add-sub', 'unknown-mul-div'],
-  bag: ['expr-order', 'expr-brackets', 'expr-from-story'],
-  // 'addsub' has no garden skills: its rounds come from the arithmetic
-  // family (garden-add-sub-slots), never from this pool.
-  addsub: [],
-};
-const KINDS: readonly GardenKind[] = ['pattern', 'balance', 'bag'];
-
-export const GARDEN_SKILLS: readonly string[] = KINDS.flatMap((k) => SKILLS_BY_KIND[k]);
+export type { GardenKind } from './garden-item-draw';
+export { buildGardenItem, GARDEN_SKILLS } from './garden-item-draw';
+export { gardenKindOf, gardenSkillPool };
 
 export interface GardenRound {
   readonly kind: GardenKind;
   readonly skillId: string;
   readonly factKey: FactKey;
   readonly item: ReasoningItem;
-}
-
-export function gardenKindOf(skillId: string): GardenKind {
-  const kind = KINDS.find((k) => SKILLS_BY_KIND[k].includes(skillId));
-  if (!kind) throw new Error(`garden: "${skillId}" is not a garden skill`);
-  return kind;
-}
-
-export const gardenSkillPool = (): FactKey[] => GARDEN_SKILLS.map(skillKey);
-
-/** Tier 1 patterns: pick the last term from three seed packets (the next term and a near miss). */
-function withSeedPackets(item: ReasoningItem, rng: Rng): ReasoningItem {
-  const [a = 0, b = 0, , d = 0, e = 0] = item.work;
-  const step = item.steps[0];
-  if (item.steps.length !== 1 || step?.kind !== 'number') return item;
-  const options = numberOptions(
-    rng,
-    e,
-    [
-      { value: d, misconception: 'wrong-step' },
-      { value: e + (b - a), misconception: 'wrong-step' },
-    ],
-    3,
-  ).map((o) => ({ ...o, label: { key: 'gardenPacket', params: { n: o.label.params?.n ?? 0 } } }));
-  const packets: ReasoningStep = { kind: 'choice', prompt: step.prompt, options };
-  return { ...item, steps: [packets] };
-}
-
-/** A reasoning item shaped for the garden's round kinds. */
-export function buildGardenItem(skillId: string, rng: Rng, tier: SkillTier): ReasoningItem {
-  const valueItem = BAG_VALUE_ITEMS[skillId];
-  const item = valueItem ? valueItem(rng, tier) : reasoningItemForSkill(skillId, rng, tier);
-  const kind = gardenKindOf(skillId);
-  if (kind === 'pattern' && tier === 1) return withSeedPackets(item, rng);
-  if (kind === 'bag') return withFirstOpStep(item, rng);
-  return item;
 }
 
 /**
@@ -84,6 +43,7 @@ export function planGardenRounds(
   length: number,
   allowed?: readonly string[],
   floor?: number,
+  previous: readonly number[] = [],
 ): GardenRound[] {
   const pool = allowed ?? GARDEN_SKILLS;
   const ids = planned.map((k) => k.slice(3)).filter((id) => pool.includes(id));
@@ -118,7 +78,7 @@ export function planGardenRounds(
     const skillId = queues.get(kind)?.shift() ?? fallback;
     used.set(skillId, (used.get(skillId) ?? 0) + 1);
     const factKey = skillKey(skillId);
-    const item = buildGardenItem(skillId, rng, skillTierOf(stats[factKey]));
+    const item = drawGardenItem(skillId, rng, skillTierOf(stats[factKey]), stats, previous);
     rounds.push({ kind, skillId, factKey, item });
   }
   return rounds;
@@ -190,5 +150,13 @@ export function planGardenRun(
     stage === 5
       ? [...planned].sort((a, b) => (stats[a]?.box ?? 1) - (stats[b]?.box ?? 1))
       : planned;
-  return planGardenRounds(ordered, stats, learning.rng, definition.rounds, allowed, floor);
+  return planGardenRounds(
+    ordered,
+    stats,
+    learning.rng,
+    definition.rounds,
+    allowed,
+    floor,
+    learning.lastRun?.previous ?? [],
+  );
 }
