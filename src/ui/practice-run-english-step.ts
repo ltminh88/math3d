@@ -101,8 +101,9 @@ export async function renderEnglishItemStep(
     box: stat?.box ?? 1,
     isLast,
     rng: run.rng,
-    seen: [...(stat?.seen ?? []), ...run.shown],
+    seen: stat?.seen ?? [],
     previous: run.lastRun.previous,
+    shown: [...run.shown],
     signal: run.signal.signal,
     cb,
   });

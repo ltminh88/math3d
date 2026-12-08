@@ -21,6 +21,8 @@ export function drawDailyEnglishItem(
   seen: readonly number[],
   /** What the previous daily run showed: drawn last, like the skill's own `seen`. */
   previous: readonly number[] = [],
+  /** What this run already showed: drawn last, after the previous run. */
+  shown: readonly number[] = [],
 ): FreshEnglishItem {
   const unit =
     englishBookOfSkill(skillId) === 'cec' ? unitForSkill(skillId) : lookUnitForSkill(skillId);
@@ -34,6 +36,6 @@ export function drawDailyEnglishItem(
     unit,
     rng,
     {},
-    mergeAvoid(seen, previous, []),
+    mergeAvoid(seen, previous, shown),
   );
 }
