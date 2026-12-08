@@ -3,7 +3,9 @@
 // a step show that step's answer and the chamber goes on (recorded not correct). The hint ladder
 // restarts at each new step (hints taken still count for the chamber), as in the garden.
 import { type HintRung, type HintState, shouldOfferHint } from '../../learning/hint-ladder';
+import { type LastRun, NO_LAST_RUN } from '../../learning/last-run-items';
 import type { QuestionOutcome } from '../../learning/session-recorder';
+import { itemFingerprint } from '../../practice/item-fingerprint';
 import { isStepAnswerCorrect, type StepAnswer } from '../../reasoning/reasoning-step-answers';
 import type { ReasoningStep } from '../../reasoning/reasoning-types';
 import { StepMissBudget } from '../shared/step-miss-budget';
@@ -26,11 +28,19 @@ export class CaveRoundFlow {
   private wrongAnswers: number[] = [];
   private startedAt: number;
 
+  /** The first chamber opens here and each next one in `next()`: each counts as shown for `lastRun`. */
   constructor(
     readonly chambers: readonly CaveChamber[],
     private readonly now: () => number,
+    private readonly lastRun: LastRun = NO_LAST_RUN,
   ) {
     this.startedAt = now();
+    this.recordShown();
+  }
+
+  private recordShown(): void {
+    const chamber = this.chamber;
+    if (chamber) this.lastRun.record(itemFingerprint(chamber.item));
   }
 
   /** The live step's hint ladder (its misses and rungs). */
@@ -89,6 +99,7 @@ export class CaveRoundFlow {
     this.roundComplete = false;
     this.wrongAnswers = [];
     this.startedAt = this.now();
+    this.recordShown();
   }
 
   private finish(chamber: CaveChamber): QuestionOutcome {

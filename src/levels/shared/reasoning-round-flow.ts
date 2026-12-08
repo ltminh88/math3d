@@ -3,7 +3,9 @@
 // One hint ladder for the round: 1 encourage, 2 the picture, 3 the strategy + this step's
 // operation (no rung 4).
 import type { HintState } from '../../learning/hint-ladder';
+import { type LastRun, NO_LAST_RUN } from '../../learning/last-run-items';
 import type { QuestionOutcome, WrongAttempt } from '../../learning/session-recorder';
+import { itemFingerprint } from '../../practice/item-fingerprint';
 import {
   firstWrongPair,
   orderBug,
@@ -44,12 +46,15 @@ export class ReasoningRoundFlow {
   private readonly questionBugs = new Set<Misconception>();
   private readonly startedAt: number;
 
+  /** The round opens here: its item counts as shown for the stage's `lastRun`. */
   constructor(
     readonly plan: ReasoningRoundPlan,
     private readonly now: () => number,
+    lastRun: LastRun = NO_LAST_RUN,
   ) {
     this.stepCount = playableSteps(plan.item).length;
     this.startedAt = now();
+    lastRun.record(itemFingerprint(plan.item));
   }
 
   /** The live step's hint ladder (its misses, the round's rung). */

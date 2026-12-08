@@ -27,6 +27,7 @@ export function startFieldReasoningRound(
     audio: ctx.audio,
     announce: ctx.announce,
     plan,
+    lastRun: ctx.learning.lastRun,
     eyebrow: tf('round', { n: total, total }).toUpperCase(),
     title: tf('reasoningTitle'),
     onRecorded: (outcome) => {

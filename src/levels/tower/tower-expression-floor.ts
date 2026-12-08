@@ -32,6 +32,7 @@ export function startTowerReasoningFloor(
     audio: ctx.audio,
     announce: ctx.announce,
     plan: run.reasoning,
+    lastRun: ctx.learning.lastRun,
     eyebrow: ts('floor', { n: run.total, total: run.total }).toUpperCase(),
     title: ts('reasoningTitle'),
     onRecorded: (outcome) => {

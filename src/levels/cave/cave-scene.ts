@@ -44,7 +44,7 @@ function start(ctx: LevelContext): LevelSession {
   const zoom = zoomHandle.zoom;
   ctx.ui.dataset.zoomFactor = '1';
   const run = planCaveRun(ctx.learning, ctx.definition, ctx.stage);
-  const flow = new CaveRoundFlow(run.chambers, () => performance.now());
+  const flow = new CaveRoundFlow(run.chambers, () => performance.now(), ctx.learning.lastRun);
   const controller: { current?: CaveRoundController } = {};
   const panel = new CavePanel(ctx.ui, cs, {
     onHint: () => controller.current?.hint(),

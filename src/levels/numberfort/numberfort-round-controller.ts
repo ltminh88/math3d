@@ -91,7 +91,7 @@ export class NumberfortRoundController {
     const [title, guide] = STAGE_TEXT[this.ctx.stage] ??
       STAGE_TEXT[1] ?? ['stageTenThousand', 'guideTenThousand'];
     this.panel.showRound(this.index, this.total, this.cs(title), this.cs(guide));
-    this.flow = new ReasoningRoundFlow(plan, () => performance.now());
+    this.flow = new ReasoningRoundFlow(plan, () => performance.now(), this.ctx.learning.lastRun);
     this.card?.destroy();
     const scene = plan.item.scene;
     this.panel.sceneHost.replaceChildren();

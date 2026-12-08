@@ -70,6 +70,7 @@ export function planTowerRun(
     skills: stageReasoningSkills(stage),
     rng,
     force: mode === 'forced',
+    previous: learning.lastRun?.previous,
   });
   const forced = stageForcedFormat(stage);
   const questions = planTowerQuestions(

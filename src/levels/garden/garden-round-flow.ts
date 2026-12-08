@@ -3,7 +3,9 @@
 // recorded outcome per round. Rules: no timer, no lives; three misses on a step show that step's
 // answer and the round goes on (recorded as not correct).
 import { type HintRung, type HintState, shouldOfferHint } from '../../learning/hint-ladder';
+import { type LastRun, NO_LAST_RUN } from '../../learning/last-run-items';
 import type { QuestionOutcome } from '../../learning/session-recorder';
+import { itemFingerprint } from '../../practice/item-fingerprint';
 import {
   isStepAnswerCorrect,
   playableSteps,
@@ -40,11 +42,19 @@ export class GardenRoundFlow {
   private readonly questionBugs = new Set<Misconception>();
   private startedAt: number;
 
+  /** The first round opens here and each next one in `next()`: each counts as shown for `lastRun`. */
   constructor(
     readonly rounds: readonly GardenRound[],
     private readonly now: () => number,
+    private readonly lastRun: LastRun = NO_LAST_RUN,
   ) {
     this.startedAt = now();
+    this.recordShown();
+  }
+
+  private recordShown(): void {
+    const round = this.round;
+    if (round) this.lastRun.record(itemFingerprint(round.item));
   }
 
   /** The live step's hint ladder (its misses and rungs). */
@@ -121,6 +131,7 @@ export class GardenRoundFlow {
     this.wrongAnswers = [];
     this.questionBugs.clear();
     this.startedAt = this.now();
+    this.recordShown();
   }
 
   private finish(round: GardenRound): QuestionOutcome {
