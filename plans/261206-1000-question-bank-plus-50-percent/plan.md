@@ -105,3 +105,9 @@ Từ vựng mới; 18 chặng look-wb chưa mở; truyện tranh look-wb (xem Q3
 - Telegram [Q35] (2026-12-07, "ok phương án A"): tạo gói sách thật (CEC/LOOK/LOOK-WB) từ thư mục sách trên máy, chỉ lưu local, không commit, có người duyệt, rồi xin deploy.
 - Telegram [Q36] (2026-12-07, "cho"): M6 được ghim lại digest `src/numbers/numbers-seed-equal.test.ts` (PINS), chỉ 8 dạng M6 — T31.
 - Telegram [Q38] (2026-12-07, "A, a, có"): lượt dài hơn — luyện tập hằng ngày 15 câu, ôn theo bài 10 câu, xu mỗi câu giữ nguyên, 3 sao khi gợi ý ≤ max(1, floor(số câu/6)).
+- Telegram [Q39] (2026-12-08, "ok"): duyệt kế hoạch "lượt mới không trùng lượt trước" (`plans/261207-2230-no-repeat-from-last-run/`), cả 5 câu (b)–(f) theo đề xuất và bảng sửa test T40–T46.
+- Telegram [Q40] (2026-12-08, "ok"): M7 #205 được sửa 2 test e2e cũ nêu trong câu hỏi. Ở `add-sub-column` chỉ B55 được nâng lên 40 lượt; B2 và B63 giữ 8 lượt (lỡ nâng cả hai trong #205, đã trả lại trong #210).
+- Telegram [Q41] (2026-12-08, "ok"): đẩy PR lượt dài hơn (#210), sửa các test đếm số câu theo 15/10 câu, và (a) đo lại trần lặp t4 cho lượt 10 câu.
+- Telegram [Q42] (2026-12-08, "a"): gói LOOK chặng 25 giữ số nhiều cho chữ khớp hình trong sách.
+- Telegram [Q43] (2026-12-08, "cho, cứ deploy luôn lên prod"): duyệt sửa test của #209 (chặn câu theo chặng trong gói) và deploy bản chính cho đợt này; bé sẽ chơi thử.
+- Telegram [Q44] (2026-12-08, "ok"): M6 #207 được ghim lại digest của đúng dạng `num-order-100000` (T31 và T24) để viết chữ số cách nhau bằng dấu phẩy "4, 9, 7, 5, 6".

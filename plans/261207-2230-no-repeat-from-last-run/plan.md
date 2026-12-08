@@ -43,11 +43,12 @@ Effort: 01 = 1 ngày, 02 = 2,5 ngày, 03 = 1 ngày, 04 = 2,5 ngày, 05 = 1 ngày
 - 03 chỉ sửa `src/english/`, `src/ui/english/`, `tools/practice/english-repeat-*`. 04 chỉ sửa `src/quiz/`, `src/ui/quiz-dialog-templates*`, chuỗi bảng. Không đụng nhau.
 - `docs/` chỉ phase 05 sửa.
 
-## Câu hỏi còn mở (cần anh trả lời)
+## Câu hỏi đã chốt (Telegram [Q39], 2026-12-08: "ok" — theo đề xuất)
 1. **(b) Kho nhỏ** (số La Mã, tờ tiền, đọc phân số, chặng CEC theo chữ cái 4 từ): cho lặp câu **ít gặp gần đây nhất** và máy đo ghi số trùng bắt buộc? — *Đề xuất: đồng ý.* Không có cách khác ngoài bịa câu lạ, mà sách chỉ có chừng đó.
 2. **(c) Ghi câu lúc hiện hay lúc xong lượt?** — *Đề xuất: lúc câu hiện ra.* Bé bỏ ngang thì lần sau vẫn tránh được những câu vừa thấy; lượt chưa hiện câu nào thì không xoá ghi nhớ cũ.
 3. **(d) Gắn dạng `table-facts-compare` (so sánh hai phép, "phép nào bằng 24", bảng có ô trống) vào thêm B5, B6, B9, B11?** — *Đề xuất: có*, kèm một hàng sửa test `kntt-lesson-index.test.ts:138-144` (T45). Nếu anh không muốn, phase 04 vẫn đủ đích nhờ cách hỏi mới.
 4. **(e) Cho cách hỏi "nhóm đồ vật" (`groups`) xuất hiện từ hộp 1?** Hiện hộp 1 chỉ có 2 cách hỏi nên bé mới học một bảng sẽ gặp lại phép cũ. — *Đề xuất: có* (câu chuyện nhóm là cách dễ nhất, sách lớp 3 dạy từ đầu bài).
 5. Ghi nhớ chỉ trên máy: bé đổi sang máy khác thì lượt đầu ở máy đó có thể trùng. — *Đề xuất: chấp nhận* (giống `seen` hiện nay).
 
-- Telegram [Q39] (2026-12-07 21:52): đã gửi anh 5 câu mở (b)–(f) + duyệt T40–T46; chờ anh trả lời. Chưa làm phase nào cần các câu này.
+- Telegram [Q39] (2026-12-07 21:52): đã gửi anh 5 câu (b)–(f) + bảng sửa test T40–T46.
+- 2026-12-08 anh trả lời "ok": duyệt cả 5 câu theo đề xuất và T40–T46. Phase 01 bắt đầu khi M6 (#207) vào main.
