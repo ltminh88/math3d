@@ -10,7 +10,7 @@ type HintQuestion = Pick<Question, 'a' | 'b' | 'answer' | 'form' | 'compareTo'> 
 export function hintText(question: HintQuestion, level: number): string {
   const { a, b } = question;
   const div = question.factKey?.startsWith('div:') ?? false;
-  // Phase 04: the two new forms never leak the answer at any rung — the stone
+  // The two new forms never leak the answer at any rung — the stone
   // groups and the worked answer would both point straight at it (the fact's
   // own expression is one of the choices; its result is the comparison).
   // Every rung is guidance to compute, never the result.
@@ -23,7 +23,7 @@ export function hintText(question: HintQuestion, level: number): string {
     const op = div ? `${a} : ${b}` : `${a} × ${b}`;
     const compareTo = question.compareTo ?? 0;
     if (level === 1) return `Tính phép ${op} trước, rồi so với ${compareTo} nhé!`;
-    return `Kết quả lớn hơn hay nhỏ hơn ${compareTo}? Nhớ: dấu > là lớn hơn, dấu < là nhỏ hơn nhé!`;
+    return `Kết quả lớn hơn, nhỏ hơn hay bằng ${compareTo}? Nhớ: dấu > là lớn hơn, dấu < là nhỏ hơn, dấu = là bằng nhau nhé!`;
   }
   switch (level) {
     case 1:

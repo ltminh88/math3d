@@ -36,7 +36,7 @@ export function buildDailyQuestion(
   const box = stat?.box ?? 1;
   const form: TableQuestionForm = pickTableForm('div', box, 0, key, stat?.seen, rng, avoid);
   const review = (stat?.attempts ?? 0) > 0 && stat?.box === 1;
-  // Phase 04: the two new forms build their own answer + options.
+  // The two new forms build their own answer + options.
   if (form === 'which-fact') {
     const built = buildWhichFact('div', divisor, quotient, rng);
     return {

@@ -26,7 +26,7 @@ export function parseTableQuestion(
   choices: { label: string; value: number }[] = [],
 ): Omit<TableQuestion, 'label'> {
   const a = ask.trim();
-  // Phase 04 which-fact: "Phép tính nào có kết quả bằng 24?" — the answer is
+  // which-fact: "Phép tính nào có kết quả bằng 24?" — the answer is
   // the target; the factors come from the correct choice's label.
   let am = a.match(/(?:bằng|equals)\s*(\d+)\s*\?/);
   if (am) {
@@ -39,7 +39,7 @@ export function parseTableQuestion(
     if (div) return { answer: target, fx: Number(div[1]) / Number(div[2]), fy: Number(div[2]) };
     throw new Error(`cannot parse which-fact choices for target ${target}`);
   }
-  // Phase 04 compare-sign: "Điền dấu thích hợp: 6 × 4 ☐ 25" — the answer is
+  // compare-sign: "Điền dấu thích hợp: 6 × 4 ☐ 25" — the answer is
   // the sign code ('<' = 1, '=' = 2, '>' = 3, matching the option values).
   am = a.match(/(\d+)\s*([×:])\s*(\d+)\s*☐\s*(\d+)/);
   if (am) {
@@ -107,7 +107,7 @@ export async function readTableQuestion(content: Locator): Promise<TableQuestion
   const equation = (await eqEl.count()) > 0 ? ((await eqEl.textContent()) ?? '') : '';
   const story = (await storyEl.count()) > 0 ? ((await storyEl.textContent()) ?? '') : '';
   const ask = (await askEl.count()) > 0 ? ((await askEl.textContent()) ?? '') : '';
-  // Phase 04: which-fact needs the choice labels (the kbd digit is part of
+  // which-fact needs the choice labels (the kbd digit is part of
   // the button text, so read the label span, not the whole button).
   const choices = await content.locator('.answers .answer').evaluateAll((els) =>
     els.map((el) => ({

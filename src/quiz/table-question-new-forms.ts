@@ -45,14 +45,18 @@ const SIGNS: CompareSign[] = ['<', '=', '>'];
  * compare-sign: "Pick the sign: a × b ☐ n". The sign is drawn first, evenly
  * across the three, then the comparison number follows it (±1..±3, or equal).
  * Every sign must be reachable: '>' needs a comparison number ≥ 1 below the
- * result, so a result of 1 can only be '<' or '='.
+ * result, so a result of 1 can only be '<' or '='; '<' needs one above the
+ * result but at most 100, so a result of 100 (10 × 10) can only be '=' or '>'.
  */
 export function buildCompareSign(result: number, rng: Rng): BuiltNewTableForm {
-  const feasible: CompareSign[] = result > 1 ? SIGNS : ['<', '='];
+  const feasible: CompareSign[] = [];
+  if (result < 100) feasible.push('<');
+  feasible.push('=');
+  if (result > 1) feasible.push('>');
   const sign = pick(rng, feasible);
   let compareTo: number;
   if (sign === '=') compareTo = result;
-  else if (sign === '<') compareTo = result + randInt(rng, 1, 3);
+  else if (sign === '<') compareTo = result + randInt(rng, 1, Math.min(3, 100 - result));
   else compareTo = result - randInt(rng, 1, Math.min(3, result - 1));
   const options = shuffle(
     rng,

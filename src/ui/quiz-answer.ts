@@ -42,7 +42,7 @@ export function renderHint(): void {
 }
 
 /**
- * The a×b stone groups shown under a hint. Phase 04: hidden for the two new
+ * The a×b stone groups shown under a hint. Hidden for the two new
  * forms — the stones are the fact's own expression, so they would point
  * straight at the answer (one of the which-fact choices; the compare-sign
  * result). Their hint text guides the computation instead.

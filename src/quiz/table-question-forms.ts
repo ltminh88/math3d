@@ -76,7 +76,7 @@ export function orientTableFact(key: FactKey, table: number, rng: Rng): [number,
 
 /**
  * Forms a fact may show at this Leitner box. Box 1 shows the easy forms
- * (direct, div-link) plus groups (R370 decision e); box ≥ 2 adds the hard
+ * (direct, div-link) plus groups; box ≥ 2 adds the hard
  * forms (find-factor, count-on, which-fact); box ≥ 3 adds compare-sign; box ≥ 4
  * drops direct (the child knows the fact by then — ask it another way).
  * Count-on only counts by a small step: the sequence shows `count - 1` terms

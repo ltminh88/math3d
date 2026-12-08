@@ -29,7 +29,7 @@ export function quizItemHtml(question: Question, alreadyCounted: boolean): strin
 }
 
 function hintHtml(question: Question, level: number): string {
-  // Phase 04: the two new forms get guidance text only — the stone groups are
+  // The two new forms get guidance text only — the stone groups are
   // the fact's own expression and would point straight at the answer.
   if (question.form === 'which-fact' || question.form === 'compare-sign')
     return `<p>${hintText(question, level)}</p>`;

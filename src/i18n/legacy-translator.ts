@@ -34,6 +34,24 @@ const SENTENCE_RULES: ReadonlyArray<readonly [RegExp, string]> = [
     "$1 groups with $2 stones each: $3 × $4 = $5. Let's try again!",
   ],
   [/(\d+) nhóm, mỗi nhóm có (\d+) viên đá/g, '$1 groups with $2 stones each'],
+  // The two new table-question forms: their hints are guidance only, so the
+  // English rules translate the whole sentence (numbers included).
+  [
+    /Tính từng phép một nhé! Phép nào có kết quả bằng (\d+) thì chọn phép đó\./g,
+    'Work out each expression! Pick the one that equals $1.',
+  ],
+  [
+    /Tính cả ba phép rồi so với (\d+) nhé! Chỉ có một phép bằng (\d+) thôi\./g,
+    'Work out all three expressions and compare them with $1! Only one equals $2.',
+  ],
+  [
+    /Tính phép ([\d ×:]+) trước, rồi so với (\d+) nhé!/g,
+    'Work out $1 first, then compare it with $2!',
+  ],
+  [
+    /Kết quả lớn hơn, nhỏ hơn hay bằng (\d+)\? Nhớ: dấu > là lớn hơn, dấu < là nhỏ hơn, dấu = là bằng nhau nhé!/g,
+    'Is the result greater than, less than, or equal to $1? Remember: > means greater than, < means less than, and = means equal!',
+  ],
 ];
 
 export function getLegacyLanguage(): LegacyLanguage {

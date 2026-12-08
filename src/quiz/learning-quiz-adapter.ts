@@ -46,7 +46,7 @@ export function buildQuizQuestion(key: FactKey, ctx: QuizQuestionContext, rng: R
   // the hard forms and the fact's `seen` list keeps the just-shown form away.
   const box = ctx.stat?.box ?? 1;
   const form: TableQuestionForm = pickTableForm('mul', box, b, key, ctx.stat?.seen, rng, ctx.avoid);
-  // Phase 04: the two new forms build their own answer + options.
+  // The two new forms build their own answer + options.
   if (form === 'which-fact') {
     const built = buildWhichFact('mul', a, b, rng);
     return {

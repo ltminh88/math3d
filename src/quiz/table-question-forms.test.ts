@@ -14,7 +14,7 @@ import {
 } from './table-question-forms';
 
 describe('eligibleTableForms', () => {
-  it('box 1 shows the easy forms plus groups (R370 decision e)', () => {
+  it('box 1 shows the easy forms plus groups', () => {
     expect(eligibleTableForms('mul', 1, 4)).toEqual(['direct', 'div-link', 'groups']);
     expect(eligibleTableForms('div', 1, 0)).toEqual(['direct', 'div-link', 'groups']);
   });
