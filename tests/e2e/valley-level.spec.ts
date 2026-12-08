@@ -131,8 +131,10 @@ async function playRound(page: Page, index: number, touch: boolean, project: str
   await expect(page.locator(`.valley-panel[data-round="${index}"]`)).toBeVisible();
   let s = await state(page);
   expect(s.skillId).toBe(PLAN[index]?.skillId);
-  // Flat figures are judged top-down (solids keep their 3/4 view).
+  // Flat figures are judged top-down (solids keep their 3/4 view). Either way the eased
+  // camera must settle before a tap: the DOM targets follow it frame by frame.
   if (s.kind !== 'solids') await expectTrueAngles(page);
+  else await expect.poll(async () => (await state(page)).viewSettled).toBe(true);
   if (s.phase === 'action') {
     if (index === 0) {
       // A wrong stone: gentle words, a hint offered and taken (rung 1).
@@ -214,8 +216,10 @@ async function playStageRound(
 ): Promise<void> {
   await expect(page.locator(`.valley-panel[data-round="${index}"]`)).toBeVisible();
   let s = await state(page);
-  // Flat figures are judged top-down (solids keep their 3/4 view).
+  // Flat figures are judged top-down (solids keep their 3/4 view). Either way the eased
+  // camera must settle before a tap: the DOM targets follow it frame by frame.
   if (s.kind !== 'solids') await expectTrueAngles(page);
+  else await expect.poll(async () => (await state(page)).viewSettled).toBe(true);
   if (s.phase === 'action') {
     const corner = s.corners.find((c) => !c.fits) ?? s.corners[0];
     const target = s.action === 'set-square' && corner ? corner.id : (s.rightTargets[0] as string);
