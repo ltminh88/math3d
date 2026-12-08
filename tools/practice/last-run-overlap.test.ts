@@ -8,7 +8,8 @@ import {
   forcedOverlapPerRun,
   lastRunShare,
 } from './last-run-overlap';
-import { mathGroupOf, mathRow } from './last-run-overlap-table';
+import { mathRow } from './last-run-overlap-table';
+import { mathGroupOf } from './math-skill-pool-groups';
 import { recordRuns } from './repeat-metrics';
 
 describe('overlapWithLastRun', () => {
@@ -162,5 +163,21 @@ describe('forcedByItemPools (English slots)', () => {
     ).toEqual([0, 1, 1]);
     const roomy = [[new Set([1, 2, 3, 4])], [new Set([1, 2, 3, 4])]];
     expect(forcedByItemPools(roomy, [[1], [2]], [['r'], ['r']]).perRun).toEqual([0, 0]);
+  });
+
+  it('matches slots for real, not greedily', () => {
+    // Pools {1,2} and {1}: a greedy pick gives item 1 to the first slot and
+    // leaves the second empty. A real matching shows 2 distinct items.
+    const pools = [[new Set([9])], [new Set([1, 2]), new Set([1])]];
+    const labels = [['p'], ['a', 'b']];
+    // Previous run [9]: both items are fresh, nothing forced.
+    expect(forcedByItemPools(pools, [[9], [2, 1]], labels).perRun).toEqual([0, 0]);
+    // Previous run [2]: D = 2 but only item 1 is fresh (F = 1), so 1 is forced;
+    // greedy would see D = 1 and report 0.
+    const afterTwo = [[new Set([2])], pools[1] ?? []];
+    expect(forcedByItemPools(afterTwo, [[2], [2, 1]], labels)).toEqual({
+      perRun: [0, 1],
+      cells: ['b (pool 1)'],
+    });
   });
 });

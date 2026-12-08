@@ -6,7 +6,6 @@
 import { ENGLISH_BOOKS } from '../../src/english/english-books';
 import { ALL_LESSONS } from '../../src/learning/kntt-lesson-index';
 import { SKILL_CATALOG } from '../../src/learning/skill-catalog';
-import type { SkillTier } from '../../src/learning/skill-tiers';
 import { CITY_REASONING_SKILLS } from '../../src/levels/city/city-stage-plan';
 import { FIELD_REASONING_SKILLS } from '../../src/levels/field/field-stage-plan';
 import { FOREST_REASONING_SKILLS } from '../../src/levels/forest/forest-stage-plan';
@@ -15,7 +14,7 @@ import { TOWER_REASONING_SKILLS } from '../../src/levels/tower/tower-stage-plan'
 import { ENGLISH_REPEAT_RUNS, englishStageRow, stagesOf } from './english-repeat-report-table';
 import { freshDraw } from './english-repeat-run-simulator';
 import { forcedCells, forcedOverlapPerRun, lastRunShare } from './last-run-overlap';
-import { countSkill } from './pool-counting';
+import { mathGroupOf, POOL_STOP, skillPool } from './math-skill-pool-groups';
 import { REPEAT_SEED, type RunRecord } from './repeat-metrics';
 import {
   simulateDailyDays,
@@ -29,8 +28,6 @@ const LESSON_REPLAYS = 10;
 const DAILY_DAYS = 30;
 const LEVEL_ROUNDS = 50;
 const START_DAY = 20000;
-/** Pools at or past this many distinct items never force an overlap here. */
-const POOL_STOP = 100;
 const LEVELS = [
   { level: 'field', skills: FIELD_REASONING_SKILLS },
   { level: 'forest', skills: FOREST_REASONING_SKILLS },
@@ -53,24 +50,6 @@ export interface OverlapRow {
   /** Table-fact pools used here (distinct key|form shown): phase 05 must reuse them. */
   readonly factPools?: Readonly<Record<string, number>>;
 }
-
-/** Pool group of a math signature: the table facts of one op, else skill + tier. */
-export function mathGroupOf(signature: string): string {
-  const [head = '', tier = ''] = signature.split('|');
-  if (head.includes(':')) return `${head.split(':')[0]} facts`;
-  return `${head}|${tier}`;
-}
-
-const skillPools = new Map<string, number>();
-const skillPool = (group: string): number => {
-  const known = skillPools.get(group);
-  if (known !== undefined) return known;
-  const [skill = '', tier = 't1'] = group.split('|');
-  const opts = { draws: 2000, trials: 0, seed: REPEAT_SEED, stopAt: POOL_STOP };
-  const n = countSkill(skill, Number(tier.slice(1)) as SkillTier, opts).distinct;
-  skillPools.set(group, n);
-  return n;
-};
 
 /** One math row. A group's pool is the larger of the sampled pool (skills) and
  * the distinct items the runs showed (table facts: only that). */
@@ -172,7 +151,7 @@ export function buildLastRunOverlapReport(sha: string): { md: string; json: stri
     `- Tiếng Anh: trung bình ${avg(english, (r) => r.overlap)}% (bắt buộc ${avg(english, (r) => r.forced)}%); nặng nhất ${topEnglish[0]?.name} ${topEnglish[0]?.overlapPct.toFixed(1)}%.`,
     `- ${avoidable}/${rows.length} dòng có trùng vượt mức bắt buộc (tránh được); ${forcedRows.length} dòng có ô kho nhỏ buộc phải trùng.`,
     '',
-    `Đo trên commit \`${sha}\`, hạt giống ${REPEAT_SEED}, rút mới (fresh draw) ở mọi đường. Chưa có M6 (#207): đo lại sau khi M6 vào main. ${LESSON_REPLAYS} lượt mỗi bài, ${DAILY_DAYS} ngày hôm nay + chơi lại cùng ngày, ${LEVEL_ROUNDS} vòng mỗi màn (một câu mỗi vòng), ${ENGLISH_REPEAT_RUNS} lượt mỗi chặng tiếng Anh. Trùng lượt trước = số câu khác nhau của lượt đã có ở lượt liền trước, chia cho số câu của lượt 2..N. Bắt buộc = max(0, 2 × phần − kho) theo từng nhóm (toán: kỹ năng + bậc, kho lấy mẫu 2000 lần, dừng ở ${POOL_STOP}; phép bảng: số câu khác nhau (phép, cách hỏi) đã hiện, ghi ở factPools trong json — phase 05 phải dùng lại đúng các số này; tiếng Anh: tính đúng theo từng câu thay cho công thức — số câu khác nhau nhiều nhất của lượt trừ số câu nhiều nhất lấy được ngoài lượt trước, ghép mỗi ô với kho 400 mẫu của nó theo dấu vân tay, nên các bậc và kỹ năng anh em hỏi cùng câu dùng chung kho; kho lấy mẫu có thể thiếu câu hiếm nên bắt buộc chỉ có thể hơi cao, không thấp hơn thật), phần và kho đều chặn ở kho.`,
+    `Đo trên commit \`${sha}\`, hạt giống ${REPEAT_SEED}, rút mới (fresh draw) ở mọi đường. Chưa có M6 (#207): đo lại sau khi M6 vào main. ${LESSON_REPLAYS} lượt mỗi bài, ${DAILY_DAYS} ngày hôm nay + chơi lại cùng ngày, ${LEVEL_ROUNDS} vòng mỗi màn (một câu mỗi vòng), ${ENGLISH_REPEAT_RUNS} lượt mỗi chặng tiếng Anh. Trùng lượt trước = số câu khác nhau của lượt đã có ở lượt liền trước, chia cho số câu của lượt 2..N. Bắt buộc = max(0, 2 × phần − kho) theo từng nhóm (toán: kỹ năng + bậc, kho lấy mẫu 2000 lần, dừng ở ${POOL_STOP}; phép bảng: số câu khác nhau (phép, cách hỏi) đã hiện, ghi ở factPools trong json — phase 05 phải dùng lại đúng các số này; tiếng Anh: tính đúng theo từng câu thay cho công thức — số câu khác nhau nhiều nhất của lượt trừ số câu nhiều nhất lấy được ngoài lượt trước, ghép mỗi ô với kho 400 mẫu của nó theo dấu vân tay, nên các bậc và kỹ năng anh em hỏi cùng câu dùng chung kho; gần đúng; kho lấy mẫu 400 lần có thể sót vài câu hiếm), phần và kho đều chặn ở kho.`,
     '',
     '## Top 15 trùng nhiều nhất — toán (bài, hôm nay, màn)',
     '',
