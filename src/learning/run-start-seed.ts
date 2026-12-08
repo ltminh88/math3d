@@ -42,7 +42,8 @@ export function createRunStartSeeds(
   };
 }
 
-function deviceStorage(): StartCountStorage | null {
+/** This device's localStorage, or null where it is missing or blocked. */
+export function deviceStorage(): StartCountStorage | null {
   try {
     return typeof localStorage === 'undefined' ? null : localStorage;
   } catch {
