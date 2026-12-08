@@ -1,4 +1,4 @@
-// No-repeat plan, phase 02: a table fact steers away from the forms the
+// A table fact steers away from the forms the
 // previous run of the same lesson / daily showed (`avoid`). Order: a form
 // never seen, then one the previous run did not show, then any.
 import { describe, expect, it } from 'vitest';

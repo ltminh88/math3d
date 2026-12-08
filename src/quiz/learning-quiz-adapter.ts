@@ -112,7 +112,7 @@ export interface QuizQuestionContext {
   mode: QuizMode;
   table: number;
   stat?: FactStat;
-  /** Form fingerprints the previous run of this lesson / daily showed (practice mode). */
+  /** Form fingerprints the previous run of this lesson / daily and this run showed (practice mode). */
   avoid?: readonly number[];
 }
 

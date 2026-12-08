@@ -1,4 +1,4 @@
-// The last run of each scope (no-repeat plan, phase 02): what a run showed, so
+// The last run of each scope: what a run showed, so
 // the next run of the same lesson / daily / stage can draw around it.
 import { describe, expect, it } from 'vitest';
 import { createLastRunItems, LAST_RUN_ITEMS_KEPT, mergeAvoid, NO_LAST_RUN } from './last-run-items';

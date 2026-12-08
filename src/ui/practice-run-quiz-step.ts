@@ -1,7 +1,7 @@
 // The table-fact branch of the practice run (split out of practice-run.ts like
 // the skill and English branches): one × / : fact in the quiz dialog's
 // 3-choice rendering, its question built from the run's rng. Its form steers
-// off the scope's previous run and this run (no-repeat phase 02), and the
+// off the scope's previous run and this run, and the
 // shown form is pushed onto the run's shown set and recorded as this run's.
 import type { FactKey } from '../learning/fact-key';
 import { buildDailyQuestion } from '../quiz/daily-question';

@@ -1,4 +1,4 @@
-// No-repeat plan, phase 02: replaying a lesson draws around the run right
+// Replaying a lesson draws around the run right
 // before it (the device's last-run list), measured with the run sims.
 import { describe, expect, it } from 'vitest';
 import type { FactKey } from '../../src/learning/fact-key';
@@ -41,7 +41,7 @@ function groupOverlap(rs: readonly RunRecord[], group: string): number[] {
 const share = (r: RunRecord | undefined, group: string): number =>
   r?.items.filter((s) => mathGroupOf(s) === group).length ?? 0;
 
-describe('replays avoid the last run (no-repeat phase 02)', () => {
+describe('replays avoid the last run', () => {
   it('B5 at box 2, every form already seen: no run repeats a (fact, form) of the run before', () => {
     const rs = simulateLessonRuns(5, REPLAYS, { freshDraw: true, stats: b5AtBox2() });
     expect(rs.every((r) => r.items.length === 10)).toBe(true);

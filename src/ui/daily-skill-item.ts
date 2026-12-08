@@ -37,7 +37,7 @@ export interface DailySkillCallbacks {
 
 /**
  * The step-kit's plan for one learned skill: its tier comes from the Leitner box.
- * Draws fresh (anti-repeat Phase 3, no-repeat phase 02): the candidate avoids
+ * Draws fresh (anti-repeat Phase 3): the candidate avoids
  * the skill's `seen` list, the previous run of this lesson / daily, and the
  * fingerprints already shown this run (drawRunItem).
  */

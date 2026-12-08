@@ -25,7 +25,7 @@ const defaultDraw: DrawItem = (skillId, tier, rng) => itemForSkill(skillId, rng,
 /**
  * Fresh-draw state for one simulation (anti-repeat Phase 3): `seen` per skill
  * (persisted across runs, capped at RECENT_ITEMS_KEPT, like the recorder),
- * the current run's shown fingerprints and (no-repeat phase 02) the previous
+ * the current run's shown fingerprints and the previous
  * run's, kept by the game's own last-run store — one sim is one scope.
  * Mirrors the runtime wiring: practice-run.ts keeps one flat shown set per
  * run, draws a skill with `drawRunItem(seen, previous, shown)` and a table
@@ -44,7 +44,7 @@ export interface FreshDrawOpts {
   /** Items each skill's `seen` keeps across runs (default RECENT_ITEMS_KEPT);
    * 0 models a list that draws elsewhere already pushed this scope's items out of. */
   seenKept?: number;
-  /** Draw around the previous run (default on; map levels stay off until phase 02b). */
+  /** Draw around the previous run (default on; map levels stay off until their stages keep a last run). */
   lastRun?: boolean;
 }
 

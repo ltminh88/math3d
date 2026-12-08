@@ -1,4 +1,4 @@
-// No-repeat plan, phase 02: a practice run's steps draw around the previous
+// A practice run's steps draw around the previous
 // run of the scope and record each item the moment it shows.
 import { describe, expect, it, vi } from 'vitest';
 import type { FactKey } from '../learning/fact-key';

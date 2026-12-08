@@ -1,4 +1,4 @@
-// A run's skill draw (no-repeat plan, phase 02): around `seen`, the previous
+// A run's skill draw: around `seen`, the previous
 // run of the scope and this run's shown items. No previous run = the old draw.
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';

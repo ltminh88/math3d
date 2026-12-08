@@ -1,4 +1,4 @@
-// No-repeat plan, phase 02: daily and lesson runs open the last-run list of
+// Daily and lesson runs open the last-run list of
 // their own scope — per child, the daily set without its day, a lesson by number.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { LastRun } from '../learning/last-run-items';

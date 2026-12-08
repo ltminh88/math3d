@@ -1,4 +1,4 @@
-// The last run of each scope (no-repeat plan, phase 02): the fingerprints a
+// The last run of each scope: the fingerprints a
 // run showed, per scope (`${profile}:daily`, `${profile}:lesson:${n}`), so
 // the next run of the same scope draws around them. An item is recorded the
 // moment it shows: the first item of a new run replaces the scope's list (a
