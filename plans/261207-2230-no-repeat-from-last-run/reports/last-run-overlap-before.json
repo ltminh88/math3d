@@ -1,0 +1,2484 @@
+{
+  "sha": "0b617b8a3cf5d4d3117d8e69f166199804df3b94",
+  "seed": 20261113,
+  "rows": [
+    {
+      "scope": "lesson",
+      "name": "B1 Ôn các số đến 1 000",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B2 Cộng, trừ trong phạm vi 1 000",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B3 Tìm thành phần trong phép cộng, trừ",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B4 Bảng nhân 2, 5 và bảng chia 2, 5",
+      "runs": 10,
+      "items": 90,
+      "overlap": 33,
+      "forced": 0,
+      "overlapPct": 36.7,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B5 Bảng nhân 3, bảng chia 3",
+      "runs": 10,
+      "items": 90,
+      "overlap": 21,
+      "forced": 0,
+      "overlapPct": 23.3,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B6 Bảng nhân 4, bảng chia 4",
+      "runs": 10,
+      "items": 90,
+      "overlap": 16,
+      "forced": 0,
+      "overlapPct": 17.8,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B7 Ôn tập hình học và đo lường",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B8 Luyện tập chung",
+      "runs": 10,
+      "items": 90,
+      "overlap": 8,
+      "forced": 0,
+      "overlapPct": 8.9,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B9 Bảng nhân 6, bảng chia 6",
+      "runs": 10,
+      "items": 90,
+      "overlap": 17,
+      "forced": 0,
+      "overlapPct": 18.9,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B10 Bảng nhân 7, bảng chia 7",
+      "runs": 10,
+      "items": 90,
+      "overlap": 16,
+      "forced": 0,
+      "overlapPct": 17.8,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B11 Bảng nhân 8, bảng chia 8",
+      "runs": 10,
+      "items": 90,
+      "overlap": 18,
+      "forced": 0,
+      "overlapPct": 20,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B12 Bảng nhân 9, bảng chia 9",
+      "runs": 10,
+      "items": 90,
+      "overlap": 17,
+      "forced": 0,
+      "overlapPct": 18.9,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B13 Tìm thành phần trong phép nhân, chia",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B14 Một phần mấy",
+      "runs": 10,
+      "items": 90,
+      "overlap": 9,
+      "forced": 9,
+      "overlapPct": 10,
+      "forcedPct": 10,
+      "forcedCells": [
+        "fraction-read|t1 (pool 3)"
+      ]
+    },
+    {
+      "scope": "lesson",
+      "name": "B15 Luyện tập chung",
+      "runs": 10,
+      "items": 90,
+      "overlap": 18,
+      "forced": 0,
+      "overlapPct": 20,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B16 Điểm ở giữa, trung điểm",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B17 Hình tròn, tâm, bán kính, đường kính",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B18 Góc vuông, góc không vuông",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B19 Các hình phẳng cơ bản",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B20 Thực hành vẽ hình",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B21 Khối lập phương, khối hộp chữ nhật",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B22 Luyện tập chung",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B23 Nhân số hai chữ số với số một chữ số",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B24 Gấp một số lên một số lần",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B25 Phép chia hết, phép chia có dư",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B26 Chia số hai chữ số cho số một chữ số",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B27 Giảm một số đi một số lần",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B28 Bài toán giải bằng hai bước tính",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B29 Luyện tập chung",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B30 Mi-li-mét",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B31 Gam",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B32 Mi-li-lít",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B33 Nhiệt độ",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B34 Thực hành với các đơn vị đo",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B35 Luyện tập chung",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B36 Nhân số ba chữ số với số một chữ số",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B37 Chia số ba chữ số cho số một chữ số",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B38 Biểu thức số",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B39 Số lớn gấp mấy lần số bé",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B40 Luyện tập chung",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B41 Ôn tập nhân, chia phạm vi 100, 1 000",
+      "runs": 10,
+      "items": 90,
+      "overlap": 6,
+      "forced": 0,
+      "overlapPct": 6.7,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B42 Ôn tập biểu thức số",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B43 Ôn tập hình học và đo lường",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B44 Ôn tập chung",
+      "runs": 10,
+      "items": 90,
+      "overlap": 2,
+      "forced": 0,
+      "overlapPct": 2.2,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B45 Các số có bốn chữ số, số 10 000",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B46 So sánh các số trong phạm vi 10 000",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B47 Số La Mã",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B48 Làm tròn số đến hàng chục, hàng trăm",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B49 Luyện tập chung",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B50 Chu vi các hình phẳng",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B51 Diện tích, xăng-ti-mét vuông",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B52 Diện tích hình chữ nhật, hình vuông",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B53 Luyện tập chung",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B54 Phép cộng trong phạm vi 10 000",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B55 Phép trừ trong phạm vi 10 000",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B56 Nhân số bốn chữ số với số một chữ số",
+      "runs": 10,
+      "items": 90,
+      "overlap": 9,
+      "forced": 9,
+      "overlapPct": 10,
+      "forcedPct": 10,
+      "forcedCells": [
+        "mul-thousands-mental|t1 (pool 5)"
+      ]
+    },
+    {
+      "scope": "lesson",
+      "name": "B57 Chia số bốn chữ số cho số một chữ số",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B58 Luyện tập chung",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B59 Các số có năm chữ số, số 100 000",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B60 So sánh các số trong phạm vi 100 000",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B61 Làm tròn đến hàng nghìn, chục nghìn",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B62 Luyện tập chung",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B63 Phép cộng trong phạm vi 100 000",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B64 Phép trừ trong phạm vi 100 000",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B65 Luyện tập chung",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B66 Xem đồng hồ, tháng – năm",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B67 Thực hành xem đồng hồ, xem lịch",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B68 Tiền Việt Nam",
+      "runs": 10,
+      "items": 90,
+      "overlap": 2,
+      "forced": 0,
+      "overlapPct": 2.2,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B69 Luyện tập chung",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B70 Nhân số năm chữ số với số một chữ số",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B71 Chia số năm chữ số cho số một chữ số",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B72 Luyện tập chung",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B73 Thu thập số liệu, bảng số liệu",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B74 Khả năng xảy ra của một sự kiện",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B75 Thực hành thu thập, đọc bảng số liệu",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B76 Ôn tập các số đến 100 000",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B77 Ôn tập cộng, trừ trong phạm vi 100 000",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B78 Ôn tập nhân, chia trong phạm vi 100 000",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B79 Ôn tập hình học và đo lường",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B80 Ôn tập bảng số liệu, khả năng xảy ra",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "lesson",
+      "name": "B81 Ôn tập chung",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "daily",
+      "name": "hôm nay (30 ngày liền)",
+      "runs": 30,
+      "items": 435,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "daily",
+      "name": "hôm nay (chơi lại cùng ngày)",
+      "runs": 2,
+      "items": 15,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "level",
+      "name": "field",
+      "runs": 50,
+      "items": 49,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "level",
+      "name": "forest",
+      "runs": 50,
+      "items": 49,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "level",
+      "name": "city",
+      "runs": 50,
+      "items": 49,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "level",
+      "name": "tower",
+      "runs": 50,
+      "items": 49,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "level",
+      "name": "garden",
+      "runs": 50,
+      "items": 49,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "cec 1 A–D",
+      "runs": 10,
+      "items": 72,
+      "overlap": 2,
+      "forced": 0,
+      "overlapPct": 2.8,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "cec 2 E–H",
+      "runs": 10,
+      "items": 72,
+      "overlap": 2,
+      "forced": 0,
+      "overlapPct": 2.8,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "cec 3 I–L",
+      "runs": 10,
+      "items": 72,
+      "overlap": 1,
+      "forced": 0,
+      "overlapPct": 1.4,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "cec 4 M–P",
+      "runs": 10,
+      "items": 72,
+      "overlap": 1,
+      "forced": 0,
+      "overlapPct": 1.4,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "cec 5 Q–T",
+      "runs": 10,
+      "items": 72,
+      "overlap": 2,
+      "forced": 0,
+      "overlapPct": 2.8,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "cec 6 U–X",
+      "runs": 10,
+      "items": 72,
+      "overlap": 5,
+      "forced": 0,
+      "overlapPct": 6.9,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "cec 7 Y–Z",
+      "runs": 10,
+      "items": 72,
+      "overlap": 4,
+      "forced": 0,
+      "overlapPct": 5.6,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "cec 8 A–Z",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "cec 9 A–D nhận biết",
+      "runs": 10,
+      "items": 90,
+      "overlap": 36,
+      "forced": 21,
+      "overlapPct": 40,
+      "forcedPct": 23.3,
+      "forcedCells": [
+        "en-letters-a-d|letter-pick|unit-9|3|false| (pool 4)",
+        "en-sounds-a-d|letter-pick|unit-9|3|false| (pool 4)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 10 A",
+      "runs": 10,
+      "items": 90,
+      "overlap": 35,
+      "forced": 25,
+      "overlapPct": 38.9,
+      "forcedPct": 27.8,
+      "forcedCells": [
+        "en-initial-sound-match|same-initial-sound|unit-10|3|false| (pool 3)",
+        "en-listen-sentence|listen-choose-sentence|unit-10|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-10|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-10|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-10|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 11 B",
+      "runs": 10,
+      "items": 90,
+      "overlap": 29,
+      "forced": 24,
+      "overlapPct": 32.2,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-11|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-11|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-11|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-11|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 12 C",
+      "runs": 10,
+      "items": 90,
+      "overlap": 35,
+      "forced": 24,
+      "overlapPct": 38.9,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-12|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-12|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-12|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-12|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 13 D",
+      "runs": 10,
+      "items": 90,
+      "overlap": 34,
+      "forced": 24,
+      "overlapPct": 37.8,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-13|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-13|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-13|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-13|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 14 E–H nhận biết",
+      "runs": 10,
+      "items": 90,
+      "overlap": 36,
+      "forced": 21,
+      "overlapPct": 40,
+      "forcedPct": 23.3,
+      "forcedCells": [
+        "en-letters-e-h|letter-pick|unit-14|3|false| (pool 4)",
+        "en-sounds-e-h|letter-pick|unit-14|3|false| (pool 4)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 15 Ôn tập 1",
+      "runs": 10,
+      "items": 90,
+      "overlap": 10,
+      "forced": 0,
+      "overlapPct": 11.1,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "cec 16 E",
+      "runs": 10,
+      "items": 90,
+      "overlap": 42,
+      "forced": 31,
+      "overlapPct": 46.7,
+      "forcedPct": 34.4,
+      "forcedCells": [
+        "en-initial-sound-match|same-initial-sound|unit-16|3|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-16|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-16|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-16|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-16|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 17 F",
+      "runs": 10,
+      "items": 90,
+      "overlap": 35,
+      "forced": 24,
+      "overlapPct": 38.9,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-17|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-17|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-17|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-17|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 18 G",
+      "runs": 10,
+      "items": 90,
+      "overlap": 38,
+      "forced": 24,
+      "overlapPct": 42.2,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-18|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-18|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-18|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-18|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 19 H",
+      "runs": 10,
+      "items": 90,
+      "overlap": 37,
+      "forced": 24,
+      "overlapPct": 41.1,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-19|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-19|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-19|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-19|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 20 I–L nhận biết",
+      "runs": 10,
+      "items": 90,
+      "overlap": 36,
+      "forced": 21,
+      "overlapPct": 40,
+      "forcedPct": 23.3,
+      "forcedCells": [
+        "en-letters-i-l|letter-pick|unit-20|3|false| (pool 4)",
+        "en-sounds-i-l|letter-pick|unit-20|3|false| (pool 4)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 21 Ôn tập 2",
+      "runs": 10,
+      "items": 90,
+      "overlap": 3,
+      "forced": 0,
+      "overlapPct": 3.3,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "cec 22 I",
+      "runs": 10,
+      "items": 90,
+      "overlap": 32,
+      "forced": 25,
+      "overlapPct": 35.6,
+      "forcedPct": 27.8,
+      "forcedCells": [
+        "en-initial-sound-match|same-initial-sound|unit-22|3|false| (pool 3)",
+        "en-listen-sentence|listen-choose-sentence|unit-22|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-22|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-22|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-22|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 23 J",
+      "runs": 10,
+      "items": 90,
+      "overlap": 31,
+      "forced": 24,
+      "overlapPct": 34.4,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-23|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-23|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-23|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-23|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 24 K",
+      "runs": 10,
+      "items": 90,
+      "overlap": 38,
+      "forced": 24,
+      "overlapPct": 42.2,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-24|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-24|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-24|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-24|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 25 L",
+      "runs": 10,
+      "items": 90,
+      "overlap": 37,
+      "forced": 24,
+      "overlapPct": 41.1,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-25|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-25|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-25|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-25|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 26 M–P nhận biết",
+      "runs": 10,
+      "items": 90,
+      "overlap": 36,
+      "forced": 21,
+      "overlapPct": 40,
+      "forcedPct": 23.3,
+      "forcedCells": [
+        "en-letters-m-p|letter-pick|unit-26|3|false| (pool 4)",
+        "en-sounds-m-p|letter-pick|unit-26|3|false| (pool 4)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 27 Ôn tập 3",
+      "runs": 10,
+      "items": 90,
+      "overlap": 3,
+      "forced": 0,
+      "overlapPct": 3.3,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "cec 28 M",
+      "runs": 10,
+      "items": 90,
+      "overlap": 34,
+      "forced": 24,
+      "overlapPct": 37.8,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-28|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-28|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-28|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-28|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 29 N",
+      "runs": 10,
+      "items": 90,
+      "overlap": 34,
+      "forced": 24,
+      "overlapPct": 37.8,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-29|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-29|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-29|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-29|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 30 O",
+      "runs": 10,
+      "items": 90,
+      "overlap": 32,
+      "forced": 24,
+      "overlapPct": 35.6,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-30|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-30|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-30|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-30|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 31 P",
+      "runs": 10,
+      "items": 90,
+      "overlap": 30,
+      "forced": 24,
+      "overlapPct": 33.3,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-31|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-31|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-31|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-31|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 32 Q–T nhận biết",
+      "runs": 10,
+      "items": 90,
+      "overlap": 36,
+      "forced": 21,
+      "overlapPct": 40,
+      "forcedPct": 23.3,
+      "forcedCells": [
+        "en-letters-q-t|letter-pick|unit-32|3|false| (pool 4)",
+        "en-sounds-q-t|letter-pick|unit-32|3|false| (pool 4)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 33 Ôn tập 4",
+      "runs": 10,
+      "items": 90,
+      "overlap": 11,
+      "forced": 0,
+      "overlapPct": 12.2,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "cec 34 Q",
+      "runs": 10,
+      "items": 90,
+      "overlap": 34,
+      "forced": 24,
+      "overlapPct": 37.8,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-34|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-34|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-34|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-34|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 35 R",
+      "runs": 10,
+      "items": 90,
+      "overlap": 32,
+      "forced": 24,
+      "overlapPct": 35.6,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-35|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-35|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-35|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-35|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 36 S",
+      "runs": 10,
+      "items": 90,
+      "overlap": 33,
+      "forced": 24,
+      "overlapPct": 36.7,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-36|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-36|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-36|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-36|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 37 T",
+      "runs": 10,
+      "items": 90,
+      "overlap": 35,
+      "forced": 24,
+      "overlapPct": 38.9,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-37|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-37|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-37|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-37|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 38 U–X nhận biết",
+      "runs": 10,
+      "items": 90,
+      "overlap": 36,
+      "forced": 21,
+      "overlapPct": 40,
+      "forcedPct": 23.3,
+      "forcedCells": [
+        "en-letters-u-x|letter-pick|unit-38|3|false| (pool 4)",
+        "en-sounds-u-x|letter-pick|unit-38|3|false| (pool 4)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 39 Ôn tập 5",
+      "runs": 10,
+      "items": 90,
+      "overlap": 13,
+      "forced": 0,
+      "overlapPct": 14.4,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "cec 40 U",
+      "runs": 10,
+      "items": 90,
+      "overlap": 38,
+      "forced": 25,
+      "overlapPct": 42.2,
+      "forcedPct": 27.8,
+      "forcedCells": [
+        "en-initial-sound-match|same-initial-sound|unit-40|3|false| (pool 3)",
+        "en-listen-sentence|listen-choose-sentence|unit-40|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-40|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-40|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-40|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 41 V",
+      "runs": 10,
+      "items": 90,
+      "overlap": 35,
+      "forced": 24,
+      "overlapPct": 38.9,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-41|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-41|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-41|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-41|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 42 W",
+      "runs": 10,
+      "items": 90,
+      "overlap": 34,
+      "forced": 24,
+      "overlapPct": 37.8,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-42|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-42|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-42|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-42|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 43 X",
+      "runs": 10,
+      "items": 90,
+      "overlap": 41,
+      "forced": 30,
+      "overlapPct": 45.6,
+      "forcedPct": 33.3,
+      "forcedCells": [
+        "en-initial-sound-match|same-initial-sound|unit-43|3|false| (pool 2)",
+        "en-listen-sentence|listen-choose-sentence|unit-43|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-43|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-43|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-43|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 44 W–Z nhận biết",
+      "runs": 10,
+      "items": 90,
+      "overlap": 24,
+      "forced": 0,
+      "overlapPct": 26.7,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "cec 45 Ôn tập 6",
+      "runs": 10,
+      "items": 90,
+      "overlap": 7,
+      "forced": 0,
+      "overlapPct": 7.8,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "cec 46 Y",
+      "runs": 10,
+      "items": 90,
+      "overlap": 34,
+      "forced": 24,
+      "overlapPct": 37.8,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-46|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-46|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-46|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-46|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 47 Z",
+      "runs": 10,
+      "items": 90,
+      "overlap": 32,
+      "forced": 24,
+      "overlapPct": 35.6,
+      "forcedPct": 26.7,
+      "forcedCells": [
+        "en-listen-sentence|listen-choose-sentence|unit-47|2|false| (pool 1)",
+        "en-listen-sentence|listen-choose-sentence|unit-47|3|false| (pool 1)",
+        "en-trace-lower|trace-letter|unit-47|3|false| (pool 1)",
+        "en-trace-upper|trace-letter|unit-47|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "cec 48 A–Z · Xếp chữ 1",
+      "runs": 10,
+      "items": 90,
+      "overlap": 36,
+      "forced": 0,
+      "overlapPct": 40,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "cec 49 A–Z · Xếp chữ 2",
+      "runs": 10,
+      "items": 90,
+      "overlap": 36,
+      "forced": 0,
+      "overlapPct": 40,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 1 Starter",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 2 U1–2",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 3 U3–4",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 4 U5–6",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 5 U7–8",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 6 U9–10",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 7 U11–12",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 8 Review",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 9 Starter Từ mới",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 10 Starter Câu hỏi",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 11 U1 Từ mới",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 12 U1 Câu hỏi",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 13 U1 Luyện từ",
+      "runs": 10,
+      "items": 54,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 14 U2 Từ mới",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 15 U2 Câu hỏi",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 16 U2 Luyện từ",
+      "runs": 10,
+      "items": 54,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 17 Ôn tập 1",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 18 U3 Từ mới",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 19 U3 Câu hỏi",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 20 U3 Luyện từ",
+      "runs": 10,
+      "items": 54,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 21 U4 Từ mới",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 22 U4 Câu hỏi",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 23 U4 Luyện từ",
+      "runs": 10,
+      "items": 54,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 24 Ôn tập 2",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 25 U5 Từ mới",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 26 U5 Câu hỏi",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 27 U5 Luyện từ",
+      "runs": 10,
+      "items": 54,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 28 U6 Từ mới",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 29 U6 Câu hỏi",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 30 U6 Luyện từ",
+      "runs": 10,
+      "items": 54,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 31 Ôn tập 3",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 32 U7 Từ mới",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 33 U7 Câu hỏi",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 34 U7 Luyện từ",
+      "runs": 10,
+      "items": 54,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 35 U8 Từ mới",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 36 U8 Câu hỏi",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 37 U8 Luyện từ",
+      "runs": 10,
+      "items": 54,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 38 Ôn tập 4",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 39 U9 Từ mới",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 40 U9 Câu hỏi",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 41 U9 Luyện từ",
+      "runs": 10,
+      "items": 54,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 42 U10 Từ mới",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 43 U10 Câu hỏi",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 44 U10 Luyện từ",
+      "runs": 10,
+      "items": 54,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 45 Ôn tập 5",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 46 U11 Từ mới",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 47 U11 Câu hỏi",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 48 U11 Luyện từ",
+      "runs": 10,
+      "items": 54,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 49 U12 Từ mới",
+      "runs": 10,
+      "items": 72,
+      "overlap": 27,
+      "forced": 24,
+      "overlapPct": 37.5,
+      "forcedPct": 33.3,
+      "forcedCells": [
+        "en-look-listen-sentence|listen-choose-sentence|look-unit-49|3|false| (pool 3)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "look 50 U12 Câu hỏi",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 51 U12 Luyện từ",
+      "runs": 10,
+      "items": 54,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look 52 Ôn tập 6",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 1 Starter",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 2 U1",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 3 U2",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 4 Ôn tập 1",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 5 U3",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 6 U4",
+      "runs": 10,
+      "items": 72,
+      "overlap": 9,
+      "forced": 8,
+      "overlapPct": 12.5,
+      "forcedPct": 11.1,
+      "forcedCells": [
+        "en-lwb-picture-order|number-pictures|look-wb-unit-6|2|false| (pool 1)",
+        "en-lwb-picture-order|number-pictures|look-wb-unit-6|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 7 Ôn tập 2",
+      "runs": 10,
+      "items": 90,
+      "overlap": 9,
+      "forced": 7,
+      "overlapPct": 10,
+      "forcedPct": 7.8,
+      "forcedCells": [
+        "en-lwb-picture-order|number-pictures|look-wb-unit-7|2|false| (pool 1)",
+        "en-lwb-picture-order|number-pictures|look-wb-unit-7|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 8 U5",
+      "runs": 10,
+      "items": 72,
+      "overlap": 9,
+      "forced": 8,
+      "overlapPct": 12.5,
+      "forcedPct": 11.1,
+      "forcedCells": [
+        "en-lwb-picture-order|number-pictures|look-wb-unit-8|2|false| (pool 1)",
+        "en-lwb-picture-order|number-pictures|look-wb-unit-8|3|false| (pool 1)"
+      ]
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 9 U6",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 10 Ôn tập 3",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 11 U7",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 12 U8",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 13 Ôn tập 4",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 14 U9",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 15 U10",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 16 Ôn tập 5",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 17 U11",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 18 U12",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 19 Ôn tập 6",
+      "runs": 10,
+      "items": 90,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 20 Starters 1",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    },
+    {
+      "scope": "english",
+      "name": "look-wb 21 Starters 2",
+      "runs": 10,
+      "items": 72,
+      "overlap": 0,
+      "forced": 0,
+      "overlapPct": 0,
+      "forcedPct": 0,
+      "forcedCells": []
+    }
+  ]
+}

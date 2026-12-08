@@ -3,6 +3,7 @@
 // a child can meet and how often a run repeats an item from itself or the
 // last 5 runs. Skipped unless REPEAT_REPORT=1; writes the markdown + json
 // under the plan's reports/ dir. Two runs give byte-identical output.
+import { execSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -26,6 +27,7 @@ import { FIELD_REASONING_SKILLS } from '../../src/levels/field/field-stage-plan'
 import { FOREST_REASONING_SKILLS } from '../../src/levels/forest/forest-stage-plan';
 import { GARDEN_ADD_SUB_SKILLS } from '../../src/levels/garden/garden-add-sub-slots';
 import { TOWER_REASONING_SKILLS } from '../../src/levels/tower/tower-stage-plan';
+import { buildLastRunOverlapReport } from './last-run-overlap-table';
 import {
   countSignatures,
   countSkill,
@@ -779,5 +781,23 @@ describe('repeat baseline report', () => {
       writeFileSync(join(dir, 'repeat-after.json'), `${after.json}\n`);
     },
     300000,
+  );
+});
+
+describe('last-run overlap report', () => {
+  it.runIf(process.env.REPEAT_REPORT === '1')(
+    'writes last-run-overlap-before.md and .json (REPEAT_REPORT=1)',
+    () => {
+      const sha = execSync('git rev-parse HEAD').toString().trim();
+      const report = buildLastRunOverlapReport(sha);
+      const dir = join(
+        process.cwd(),
+        process.env.REPEAT_REPORT_DIR ?? 'plans/261207-2230-no-repeat-from-last-run/reports',
+      );
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, 'last-run-overlap-before.md'), report.md);
+      writeFileSync(join(dir, 'last-run-overlap-before.json'), `${report.json}\n`);
+    },
+    600000,
   );
 });
