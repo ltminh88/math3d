@@ -107,7 +107,7 @@ describe('findSentenceOverlaps', () => {
   });
 });
 
-// Letter-only runs are not sentences (R367): "c-a-t" normalizes to "c a t" and
+// Letter-only runs are not sentences: "c-a-t" normalizes to "c a t" and
 // "a b c" is three one-letter words — neither may count as a sentence on
 // either side, so they never overlap. A real sentence that merely contains a
 // one-letter word ("I am a boy", "this is the letter b") still is one.
@@ -135,7 +135,7 @@ const letterPack: LocalPackFile = {
   },
 };
 
-describe('letter-only runs are not sentences (R367)', () => {
+describe('letter-only runs are not sentences', () => {
   it('packSentences drops a letter run but keeps a real sentence with a one-letter word', () => {
     const s = packSentences(letterPack);
     expect(s).not.toContain('c a t');

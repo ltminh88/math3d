@@ -2,7 +2,7 @@
 // sentence, nor contain a pack sentence of 3+ words (on word boundaries).
 // Both sides are normalized (case, punctuation incl. curly quotes, hyphen as a
 // space, whitespace; non-ASCII letters kept). A sentence needs a space AND at
-// least one word longer than one character (R367): a run of single letters or
+// least one word longer than one character: a run of single letters or
 // digits ("c-a-t" → "c a t", "a b c", "1 2 3") is not a sentence on either
 // side, so it never overlaps. A real sentence that merely contains a
 // one-letter word ("I am a boy", "this is the letter b") still is one, and
@@ -24,7 +24,7 @@ import { collectLeaves } from './pack-leak-scan';
 export { normalizeSentence };
 
 /** A normalized string is a sentence when it has a space and at least one word
- *  longer than one character (R367) — a run of single letters or digits is a
+ *  longer than one character — a run of single letters or digits is a
  *  letter-pick, not a sentence. */
 const isSentence = (normalized: string): boolean =>
   normalized.includes(' ') && normalized.split(' ').some((w) => w.length > 1);
