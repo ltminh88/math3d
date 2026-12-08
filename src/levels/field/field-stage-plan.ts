@@ -99,6 +99,7 @@ export function planFieldRun(
           skills: stageReasoningSkills(stage),
           rng,
           force: mode === 'forced',
+          previous: learning.lastRun?.previous,
         });
   const rounds = planFieldRounds({
     facts: standardFacts(facts, reasoning),

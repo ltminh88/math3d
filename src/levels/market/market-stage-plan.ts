@@ -135,7 +135,7 @@ export function planMarketRun(
       skillId,
       tier,
       factKey: skillKey(skillId),
-      item: levelSkillItem(skillId, rng, tier, stats, shown),
+      item: levelSkillItem(skillId, rng, tier, stats, shown, learning.lastRun?.previous),
     };
   });
   return { rounds: plans, total: plans.length };

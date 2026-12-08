@@ -99,8 +99,10 @@ export function eligibleTableForms(
 
 /**
  * Picks a form by rng, avoiding forms this fact has just seen (their fingerprints
- * are in `seen`). When every eligible form is already seen, any eligible form
- * may repeat — the seen list is capped, so a fact cycles through its forms.
+ * are in `seen`) and, after them, the forms in `avoid` (the previous run of this
+ * lesson / daily plus this run). Order: a form in neither, else one not in
+ * `avoid`, else any eligible form — the seen list is capped, so a fact cycles
+ * through its forms. An empty `avoid` picks exactly as without it.
  */
 export function pickTableForm(
   op: 'mul' | 'div',
@@ -109,10 +111,14 @@ export function pickTableForm(
   factKey: string,
   seen: readonly number[] | undefined,
   rng: Rng,
+  avoid: readonly number[] = [],
 ): TableQuestionForm {
   const eligible = eligibleTableForms(op, box, count);
-  const fresh = eligible.filter((f) => !(seen ?? []).includes(tableFormFingerprint(factKey, f)));
-  return pick(rng, fresh.length > 0 ? fresh : eligible);
+  const outside = (fps: readonly number[]) =>
+    eligible.filter((f) => !fps.includes(tableFormFingerprint(factKey, f)));
+  const fresh = outside([...(seen ?? []), ...avoid]);
+  const notLastRun = outside(avoid);
+  return pick(rng, fresh.length > 0 ? fresh : notLastRun.length > 0 ? notLastRun : eligible);
 }
 
 /**

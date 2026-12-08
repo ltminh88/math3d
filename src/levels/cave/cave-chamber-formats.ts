@@ -148,13 +148,19 @@ export function planCaveSkills(
   return arrangeNoRepeat(sorted);
 }
 
-/** Generates each chamber's item at the tier of its skill's Leitner box. */
-export function buildCaveChambers(ids: readonly string[], stats: Stats, rng: Rng): CaveChamber[] {
+/** Each chamber's item at its skill's Leitner-box tier, drawn around the stage's previous run. */
+export function buildCaveChambers(
+  ids: readonly string[],
+  stats: Stats,
+  rng: Rng,
+  previous: readonly number[] = [],
+): CaveChamber[] {
   // One flat shown set for the run: a skill drawn twice (a stage re-plays a
   // chamber's skill) draws a different item the second time.
   const shown = new Set<number>();
   return ids.map((skillId) => {
-    const item = levelSkillItem(skillId, rng, skillTierOf(stats[`sk:${skillId}`]), stats, shown);
+    const tier = skillTierOf(stats[`sk:${skillId}`]);
+    const item = levelSkillItem(skillId, rng, tier, stats, shown, previous);
     return {
       skillId,
       format: caveFormatOf(skillId),

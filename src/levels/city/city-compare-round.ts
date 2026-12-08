@@ -27,6 +27,7 @@ export function startCityReasoningRound(
     audio: ctx.audio,
     announce: ctx.announce,
     plan: run.reasoning,
+    lastRun: ctx.learning.lastRun,
     eyebrow: ts('round', { n: run.total, total: run.total }).toUpperCase(),
     title: ts('reasoningTitle'),
     onRecorded: (outcome) => {

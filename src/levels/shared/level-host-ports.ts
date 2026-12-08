@@ -6,6 +6,7 @@ import { PointerInput } from '../../core/input/pointer-input';
 import type { SceneDisposer } from '../../core/scene-disposer';
 import { defineStrings } from '../../i18n/i18n';
 import { FLUENCY_ORDER } from '../../learning/curriculum-tables';
+import { lastRunItems } from '../../learning/last-run-items';
 import { levelPlayKey } from '../../learning/replay-pay';
 import { runStartSeeds } from '../../learning/run-start-seed';
 import { planSession } from '../../learning/session-planner';
@@ -87,6 +88,9 @@ function openLevelRun(
         runSeed: runStartSeeds.seedFor(
           `${store.getSnapshot().profile.id}:${definition.id}:${stage}:${sessionNo}`,
           sessionNo,
+        ),
+        lastRun: lastRunItems.begin(
+          `${store.getSnapshot().profile.id}:level:${definition.id}:${stage}`,
         ),
         rng: Math.random,
         planSession: (pool, length) =>

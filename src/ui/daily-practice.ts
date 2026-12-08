@@ -9,6 +9,7 @@ import { dayNumber } from '../learning/daily-intervals';
 import { dailySeed, dailyUnlocked, planDailySet } from '../learning/daily-planner';
 import { DAILY_FINISH_COINS, dailyCountedToday } from '../learning/daily-streak';
 import type { FactKey } from '../learning/fact-key';
+import { lastRunItems } from '../learning/last-run-items';
 import type { FactStat } from '../learning/learning-types';
 import { DAILY_PLAY_KEY } from '../learning/replay-pay';
 import { runStartSeeds } from '../learning/run-start-seed';
@@ -109,6 +110,7 @@ function startDailyRun(store: GameStore, keys: FactKey[], today: number, seed: n
     playKey: DAILY_PLAY_KEY,
     titleFor: (index, total) => `${td('title')} · ${td('itemOf', { n: index + 1, total })}`,
     alreadyCounted,
+    lastRun: lastRunItems.begin(`${snapshot.profile.id}:daily`),
     onFinish: (earned) => void finishDailyRun(store, today, earned),
     testHook: {
       install: installDailyTestHook,

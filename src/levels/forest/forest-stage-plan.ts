@@ -94,6 +94,7 @@ export function planForestRun(
           skills: stageReasoningSkills(stage),
           rng: learning.rng,
           force: mode === 'forced',
+          previous: learning.lastRun?.previous,
         });
   const rounds = planForestRounds(standardFacts(facts, reasoning), stats, (fact, index, box) =>
     stageRoundKind(stage, fact, index, box),

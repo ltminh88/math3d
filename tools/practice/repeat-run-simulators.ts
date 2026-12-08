@@ -6,28 +6,12 @@
 
 import { dailyIntervalDays } from '../../src/learning/daily-intervals';
 import { dailySeed, planDailySet } from '../../src/learning/daily-planner';
-import {
-  type FactKey,
-  isSkillKey,
-  parseFactKey,
-  parseKey,
-  skillKey,
-} from '../../src/learning/fact-key';
+import { type FactKey, skillKey } from '../../src/learning/fact-key';
 import type { FactStat } from '../../src/learning/learning-types';
 import { planLessonRun, plannableKeys } from '../../src/learning/lesson-planner';
-import { RECENT_ITEMS_KEPT, rememberSeen } from '../../src/learning/recent-items';
-import { mulberry32, type Rng } from '../../src/learning/seeded-rng';
-import { type SkillTier, skillTierOf } from '../../src/learning/skill-tiers';
+import { mulberry32 } from '../../src/learning/seeded-rng';
+import { skillTierOf } from '../../src/learning/skill-tiers';
 import { chooseReasoningSkill } from '../../src/levels/shared/reasoning-round-slot';
-import { drawFreshItem } from '../../src/practice/fresh-item-draw';
-import { itemFingerprint } from '../../src/practice/item-fingerprint';
-import { itemForSkill } from '../../src/practice/item-for-skill';
-import {
-  orientTableFact,
-  pickTableForm,
-  tableFormFingerprint,
-} from '../../src/quiz/table-question-forms';
-import type { ReasoningItem } from '../../src/reasoning/reasoning-types';
 import { itemSignature } from './pool-counting';
 import {
   advanceAttempts,
@@ -36,6 +20,9 @@ import {
   recordRuns,
   syntheticStats,
 } from './repeat-metrics';
+import { type DrawItem, drawFor, type FreshDrawOpts, signatureOfKey } from './repeat-sim-draws';
+
+export { createFreshDraw, type DrawItem, type FreshDrawState } from './repeat-sim-draws';
 
 /** The game's run-draw rng: the run seed xored with the golden-ratio constant
  * (`practice-run.ts`), so planning and drawing never share a stream. */
@@ -53,77 +40,6 @@ export function lessonSeedFor(lessonN: number, profileId: string, totalAttempts:
     h = Math.imul(h, 0x01000193);
   }
   return h >>> 0;
-}
-
-/** Draws one item for a skill (Phase 3 passes the fresh draw here). */
-export type DrawItem = (skillId: string, tier: SkillTier, rng: Rng) => ReasoningItem;
-const defaultDraw: DrawItem = (skillId, tier, rng) => itemForSkill(skillId, rng, tier);
-
-/**
- * Fresh-draw state for one simulation (anti-repeat Phase 3): `seen` per skill
- * (persisted across runs, capped at RECENT_ITEMS_KEPT, like the recorder)
- * plus the current run's shown fingerprints. Mirrors the runtime wiring:
- * practice-run.ts keeps one flat shown set per run and passes
- * `seen + shown` to drawFreshItem. Call `endRun` between runs.
- */
-export interface FreshDrawState {
-  draw: DrawItem;
-  endRun(): void;
-}
-
-export function createFreshDraw(): FreshDrawState {
-  const seenBySkill = new Map<string, number[]>();
-  const shown: { skillId: string; fp: number }[] = [];
-  return {
-    draw: (skillId, tier, rng) => {
-      const item = drawFreshItem(skillId, rng, tier, [
-        ...(seenBySkill.get(skillId) ?? []),
-        ...shown.map((s) => s.fp),
-      ]);
-      shown.push({ skillId, fp: itemFingerprint(item) });
-      return item;
-    },
-    endRun: () => {
-      for (const { skillId, fp } of shown) {
-        const cur = seenBySkill.get(skillId) ?? [];
-        seenBySkill.set(skillId, [...cur.filter((x) => x !== fp), fp].slice(-RECENT_ITEMS_KEPT));
-      }
-      shown.length = 0;
-    },
-  };
-}
-
-/** Picks the draw for a sim: fresh state when `opts.freshDraw` is set. */
-function drawFor(opts: { draw?: DrawItem; freshDraw?: boolean }): {
-  draw: DrawItem;
-  endRun(): void;
-} {
-  if (opts.freshDraw) return createFreshDraw();
-  return { draw: opts.draw ?? defaultDraw, endRun: () => {} };
-}
-
-/** A skill key draws an item through the hook; a table fact shows in several
- * forms (R188), so its signature is `key|form` — and the form's fingerprint
- * goes into the fact's `seen`, exactly like the recorder does at runtime. */
-function signatureOfKey(
-  key: FactKey,
-  stats: Record<FactKey, FactStat>,
-  rng: Rng,
-  draw: DrawItem,
-): string {
-  if (isSkillKey(key)) {
-    const parsed = parseKey(key);
-    const id = parsed?.op === 'skill' ? parsed.id : '';
-    return itemSignature(draw(id, skillTierOf(stats[key]), rng));
-  }
-  const parsed = parseFactKey(key);
-  if (parsed?.op !== 'mul' && parsed?.op !== 'div') return key;
-  const op = parsed.op;
-  const count = op === 'mul' ? orientTableFact(key, 0, rng)[1] : 0;
-  const st = stats[key];
-  const form = pickTableForm(op, st?.box ?? 1, count, key, st?.seen, rng);
-  if (st) stats[key] = rememberSeen(st, tableFormFingerprint(key, form));
-  return `${key}|${form}`;
 }
 
 function cloneStats(
@@ -148,13 +64,13 @@ export function simulateLessonRuns(
   opts: {
     profileId?: string;
     draw?: DrawItem;
-    freshDraw?: boolean;
+    freshDraw?: boolean | FreshDrawOpts;
     boxAdvance?: boolean;
     stats?: Record<FactKey, FactStat>;
   } = {},
 ): RunRecord[] {
   const { profileId = SIM_PROFILE } = opts;
-  const { draw, endRun } = drawFor(opts);
+  const sim = drawFor(opts);
   const stats = cloneStats(opts.stats ?? syntheticStats(plannableKeys(lessonN)));
   const lessonKeys = plannableKeys(lessonN);
   const allSigs: string[][] = [];
@@ -163,8 +79,8 @@ export function simulateLessonRuns(
     const seed = lessonSeedFor(lessonN, profileId, totalAttempts);
     const keys = planLessonRun(lessonN, stats, mulberry32(seed));
     const runRng = mulberry32(seed ^ DRAW_XOR);
-    allSigs.push(keys.map((k) => signatureOfKey(k, stats, runRng, draw)));
-    endRun();
+    allSigs.push(keys.map((k) => signatureOfKey(k, stats, runRng, sim)));
+    sim.endRun();
     // R174: stamp lastSeenAt with the run number (+1, so a played key sorts
     // after a never-played one) when boxes advance, so the planner's
     // least-recently-seen tie-break can rotate the run to fresh keys.
@@ -185,7 +101,7 @@ export function simulateDailyDays(
   opts: { profileId?: string; startDay?: number; draw?: DrawItem; freshDraw?: boolean } = {},
 ): RunRecord[] {
   const { profileId = SIM_PROFILE, startDay = 20000 } = opts;
-  const { draw, endRun } = drawFor(opts);
+  const sim = drawFor(opts);
   const simStats = cloneStats(stats);
   const allSigs: string[][] = [];
   for (let d = 0; d < days; d++) {
@@ -193,8 +109,8 @@ export function simulateDailyDays(
     const seed = dailySeed(today, profileId);
     const keys = planDailySet({ stats: simStats, today, seed });
     const runRng = mulberry32(seed ^ DRAW_XOR);
-    allSigs.push(keys.map((k) => signatureOfKey(k, simStats, runRng, draw)));
-    endRun();
+    allSigs.push(keys.map((k) => signatureOfKey(k, simStats, runRng, sim)));
+    sim.endRun();
     for (const k of keys) {
       const s = simStats[k];
       if (s) {
@@ -217,15 +133,15 @@ export function simulateDailyReplay(
   opts: { profileId?: string; startDay?: number } = {},
 ): RunRecord[] {
   const { profileId = SIM_PROFILE, startDay = 20000 } = opts;
-  const { draw, endRun } = drawFor({ freshDraw: true });
+  const sim = drawFor({ freshDraw: true });
   const simStats = cloneStats(stats);
   const allSigs: string[][] = [];
   const seed = dailySeed(startDay, profileId);
   for (let r = 0; r < 2; r++) {
     const keys = planDailySet({ stats: simStats, today: startDay, seed });
     const runRng = mulberry32(seed ^ DRAW_XOR);
-    allSigs.push(keys.map((k) => signatureOfKey(k, simStats, runRng, draw)));
-    endRun();
+    allSigs.push(keys.map((k) => signatureOfKey(k, simStats, runRng, sim)));
+    sim.endRun();
     for (const k of keys) {
       const s = simStats[k];
       if (s) {
@@ -252,7 +168,9 @@ export function syntheticDailyStats(
 
 /**
  * Simulates `rounds` reasoning rounds over `skills` (least-attempted first,
- * like `chooseReasoningSkill`). One item per round. Returns one record per round.
+ * like `chooseReasoningSkill`). One item per round, each round one run of the
+ * stage: with the fresh draw it is drawn around the round before it, like the
+ * stage's last-run list in the game. Returns one record per round.
  */
 export function simulateLevelRounds(
   skills: readonly string[],

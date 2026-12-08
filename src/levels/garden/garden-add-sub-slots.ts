@@ -52,13 +52,15 @@ export function buildGardenAddSubRound(
   stats: Readonly<Record<FactKey, FactStat | undefined>>,
   rng: Rng,
   stage: number,
+  previous: readonly number[] = [],
 ): GardenRound {
   const skillId = pickGardenAddSubSkill(stats);
   const factKey = skillKey(skillId);
   const tier: SkillTier = stage === 1 ? 1 : skillTierOf(stats[factKey]);
-  // Anti-repeat Phase 9 (R167): fresh draw — avoids items already seen for
-  // this skill (the same pattern as Phase 4's level rounds).
-  return { kind: 'addsub', skillId, factKey, item: levelSkillItem(skillId, rng, tier, stats) };
+  // Fresh draw, like the level rounds: avoids the items already seen for this
+  // skill and what the stage's previous run showed.
+  const item = levelSkillItem(skillId, rng, tier, stats, new Set(), previous);
+  return { kind: 'addsub', skillId, factKey, item };
 }
 
 /**
@@ -73,6 +75,7 @@ export function withGardenAddSubRound(
   stats: Readonly<Record<FactKey, FactStat | undefined>>,
   rng: Rng,
   stage: number,
+  previous: readonly number[] = [],
 ): GardenRound[] {
   const out = [...rounds];
   let at = -1;
@@ -83,6 +86,6 @@ export function withGardenAddSubRound(
     }
   }
   if (at < 0) return out;
-  out[at] = buildGardenAddSubRound(stats, rng, stage);
+  out[at] = buildGardenAddSubRound(stats, rng, stage, previous);
   return out;
 }
