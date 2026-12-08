@@ -14,9 +14,8 @@ import { ValleyGardenStonesView } from './valley-garden-stones-view';
 import { listenValleyKeys } from './valley-input';
 import { ValleyPanel } from './valley-panel';
 import { ValleyRoundController } from './valley-round-controller';
-import { buildValleyRounds, ValleyRoundFlow } from './valley-round-flow';
-import type { ValleyRoundSpec } from './valley-round-plan';
-import { planValleyRun } from './valley-stage-plan';
+import { ValleyRoundFlow } from './valley-round-flow';
+import { planValleyRunRounds } from './valley-stage-plan';
 import { valleyStrings, valleyText } from './valley-strings';
 import { installValleyTestHook } from './valley-test-hook';
 import './valley-level.css';
@@ -24,12 +23,6 @@ import './valley-board-targets.css';
 import './valley-responsive.css';
 
 const TEST_BUILD = import.meta.env.MODE === 'test';
-
-function planRounds(ctx: LevelContext): ValleyRoundSpec[] {
-  const forced = TEST_BUILD ? window.__valleyPlan : undefined;
-  if (forced && forced.length > 0) return forced;
-  return planValleyRun(ctx.learning, ctx.definition, ctx.stage).rounds;
-}
 
 function start(ctx: LevelContext): LevelSession {
   const vs = valleyStrings(ctx.defineStrings);
@@ -52,11 +45,11 @@ function start(ctx: LevelContext): LevelSession {
   const zoom = zoomHandle.zoom;
   ctx.ui.dataset.zoomFactor = '1';
   const flow = new ValleyRoundFlow(
-    buildValleyRounds(
-      planRounds(ctx),
-      ctx.learning.rng,
-      ctx.learning.stats(),
-      ctx.learning.lastRun?.previous ?? [],
+    planValleyRunRounds(
+      ctx.learning,
+      ctx.definition,
+      ctx.stage,
+      TEST_BUILD ? window.__valleyPlan : undefined,
     ),
     () => performance.now(),
     ctx.learning.lastRun,

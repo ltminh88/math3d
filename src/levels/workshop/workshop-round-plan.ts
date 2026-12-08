@@ -13,7 +13,8 @@ import type { LengthItem } from '../../measurement/length-scene-types';
 import { workshopItemForSkill } from '../../measurement/measurement-item-for-skill';
 import { itemFingerprint } from '../../practice/item-fingerprint';
 import { drawAroundPreviousRun } from '../../practice/run-item-draw';
-import { STATION_OF, type WorkshopStation } from './workshop-stations';
+import type { LevelDefinition, LevelLearning } from '../shared/level-types';
+import { planWorkshopSkills, STATION_OF, type WorkshopStation } from './workshop-stations';
 import { tileTargets } from './workshop-tile-grid';
 
 export interface WorkshopRound {
@@ -127,4 +128,20 @@ export function planWorkshopRounds(
         station === 'tiles' && scene.kind !== 'length-ladder' && tileTargets(scene, tier) !== null,
     };
   });
+}
+
+/**
+ * The stage's rounds, each item drawn around the stage's previous run: the
+ * skill plan picks the slots, the draw avoids the run before it. With no
+ * previous run it is exactly the draw the workshop always made. Pure and
+ * seeded.
+ */
+export function planWorkshopRunRounds(
+  learning: LevelLearning,
+  definition: LevelDefinition,
+  stage: number,
+): WorkshopRound[] {
+  const stats = learning.stats();
+  const skills = planWorkshopSkills(stats, learning.rng, definition.rounds, stage);
+  return planWorkshopRounds(skills, stats, learning.rng, learning.lastRun?.previous ?? []);
 }

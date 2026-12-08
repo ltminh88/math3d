@@ -18,6 +18,7 @@ import { GEOMETRY_SKILLS } from '../../geometry/geometry-item-for-skill';
 import { skillKey } from '../../learning/fact-key';
 import type { SkillTier } from '../../learning/skill-tiers';
 import type { LevelDefinition, LevelLearning } from '../shared/level-types';
+import { buildValleyRounds, type ValleyRound } from './valley-round-flow';
 import { planValleyRounds, type ValleyRoundSpec, valleyFactPool } from './valley-round-plan';
 
 /** The valley has 5 stages (phase 08). */
@@ -90,4 +91,22 @@ export function planValleyRun(
     tierFloor: config.tierFloor,
   });
   return { rounds };
+}
+
+/**
+ * The stage's rounds, each item drawn around the stage's previous run: the
+ * host planner picks the skills, the draw avoids the run before it. With no
+ * previous run it is exactly the draw the valley always made. `forced` is the
+ * test-build plan the scene passes through (an empty forced list plans
+ * normally). Pure and seeded.
+ */
+export function planValleyRunRounds(
+  learning: LevelLearning,
+  definition: LevelDefinition,
+  stage: number,
+  forced?: readonly ValleyRoundSpec[],
+): ValleyRound[] {
+  const specs =
+    forced && forced.length > 0 ? forced : planValleyRun(learning, definition, stage).rounds;
+  return buildValleyRounds(specs, learning.rng, learning.stats(), learning.lastRun?.previous ?? []);
 }

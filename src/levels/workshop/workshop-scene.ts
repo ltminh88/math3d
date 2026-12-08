@@ -15,8 +15,7 @@ import { listenWorkshopKeys } from './workshop-input';
 import { WorkshopPanel } from './workshop-panel';
 import { WorkshopRoundController } from './workshop-round-controller';
 import { WorkshopRoundFlow } from './workshop-round-flow';
-import { planWorkshopRounds } from './workshop-round-plan';
-import { planWorkshopSkills } from './workshop-stations';
+import { planWorkshopRunRounds } from './workshop-round-plan';
 import { workshopStrings } from './workshop-strings';
 import { installWorkshopTestHook } from './workshop-test-hook';
 import './workshop-level.css';
@@ -46,10 +45,8 @@ function start(ctx: LevelContext): LevelSession {
   });
   const zoom = zoomHandle.zoom;
   ctx.ui.dataset.zoomFactor = '1';
-  const stats = ctx.learning.stats();
-  const skills = planWorkshopSkills(stats, ctx.learning.rng, ctx.definition.rounds, ctx.stage);
   const flow = new WorkshopRoundFlow(
-    planWorkshopRounds(skills, stats, ctx.learning.rng, ctx.learning.lastRun?.previous ?? []),
+    planWorkshopRunRounds(ctx.learning, ctx.definition, ctx.stage),
     () => performance.now(),
     ctx.learning.lastRun,
   );
