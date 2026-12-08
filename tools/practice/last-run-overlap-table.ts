@@ -1,8 +1,8 @@
-// Last-run overlap report (no-repeat plan, phase 01): one row per lesson
-// ("Ôn theo bài"), daily ("Luyện tập hôm nay"), map level and English stage —
-// how much of a run the run right before already had ("Trùng lượt trước") and
-// how much of that a small pool forces ("Bắt buộc"). Fresh draw on every path,
-// like the game today. Only numbers and ids: no item text, no pack.
+// Last-run overlap report: one row per lesson ("Ôn theo bài"), daily ("Luyện tập
+// hôm nay"), map level and English stage — how much of a run the run right before
+// already had ("Trùng lượt trước") and how much of that a small pool forces
+// ("Bắt buộc") — and each map stage played again. Fresh draw on every path, like
+// the game today. Only numbers and ids: no item text, no pack.
 import { ENGLISH_BOOKS } from '../../src/english/english-books';
 import { ALL_LESSONS } from '../../src/learning/kntt-lesson-index';
 import { SKILL_CATALOG } from '../../src/learning/skill-catalog';
@@ -14,6 +14,7 @@ import { TOWER_REASONING_SKILLS } from '../../src/levels/tower/tower-stage-plan'
 import { ENGLISH_REPEAT_RUNS, englishStageRow, stagesOf } from './english-repeat-report-table';
 import { freshDraw } from './english-repeat-run-simulator';
 import { forcedCells, forcedOverlapPerRun, lastRunShare } from './last-run-overlap';
+import { STAGE_LEVELS, simulateStageReplays } from './level-stage-replay-sim';
 import { mathGroupOf, POOL_STOP, skillPool } from './math-skill-pool-groups';
 import { REPEAT_SEED, type RunRecord } from './repeat-metrics';
 import {
@@ -27,6 +28,7 @@ import {
 const LESSON_REPLAYS = 10;
 const DAILY_DAYS = 30;
 const LEVEL_ROUNDS = 50;
+const STAGE_REPLAYS = 10;
 const START_DAY = 20000;
 const LEVELS = [
   { level: 'field', skills: FIELD_REASONING_SKILLS },
@@ -104,6 +106,14 @@ function mathRows(): OverlapRow[] {
   return [...lessons, ...daily, ...levels];
 }
 
+/** Every stage of the levels whose skill items draw fresh, played STAGE_REPLAYS times. */
+const stageRows = (): OverlapRow[] =>
+  Object.entries(STAGE_LEVELS).flatMap(([id, { definition }]) =>
+    Array.from({ length: definition.stages }, (_, i) =>
+      mathRow('level', `${id} chặng ${i + 1}`, simulateStageReplays(id, i + 1, STAGE_REPLAYS)),
+    ),
+  );
+
 function englishRows(): OverlapRow[] {
   const books = [ENGLISH_BOOKS.cec, ENGLISH_BOOKS.look, ENGLISH_BOOKS['look-wb']];
   return books.flatMap((book) =>
@@ -137,6 +147,7 @@ const HEAD = [
 
 export function buildLastRunOverlapReport(sha: string): { md: string; json: string } {
   const rows = [...mathRows(), ...englishRows()];
+  const stages = stageRows();
   const math = rows.filter((r) => r.scope !== 'english');
   const english = rows.filter((r) => r.scope === 'english');
   const top = (rs: readonly OverlapRow[]): OverlapRow[] =>
@@ -176,6 +187,13 @@ export function buildLastRunOverlapReport(sha: string): { md: string; json: stri
     ...HEAD,
     ...rows.map(line),
     '',
+    '## Màn — chơi lại từng chặng',
+    '',
+    `Mỗi chặng ${STAGE_REPLAYS} lượt theo kế hoạch chặng của chính màn đó, chỉ đếm câu kỹ năng rút mới (vòng suy luận, ô cộng trừ của vườn, hang, chợ, pháo đài; thung lũng và xưởng không rút mới). \`seen\` giữ nguyên như lúc đầu, nên câu của lượt trước không nằm trong \`seen\` (bị câu nơi khác đẩy ra, hoặc lượt bỏ ngang chưa lưu). Không tính vào các số ở trên.`,
+    '',
+    ...HEAD,
+    ...stages.map(line),
+    '',
   ].join('\n');
-  return { md, json: JSON.stringify({ sha, seed: REPEAT_SEED, rows }, null, 2) };
+  return { md, json: JSON.stringify({ sha, seed: REPEAT_SEED, rows, stages }, null, 2) };
 }

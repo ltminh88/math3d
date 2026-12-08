@@ -1,0 +1,80 @@
+// The practice run's shared types (split out of practice-run.ts): the live run
+// state its item steps read and write, the start options daily and lesson pass
+// in, the test hook and what a finished run earned.
+import type { FactKey } from '../learning/fact-key';
+import type { LastRun } from '../learning/last-run-items';
+import type { Rng } from '../learning/seeded-rng';
+import type { QuestionOutcome } from '../learning/session-recorder';
+import type { ReasoningRoundPlan } from '../levels/shared/reasoning-round-slot';
+import type { QuizAnswerBatch } from '../quiz/quiz-answer-batch';
+import type { GameStore } from '../store/game-store-api';
+import type { DialogKind } from './game-state';
+import type { ReplayPayGate } from './replay-pay-gate';
+
+export interface PracticeRunState {
+  readonly keys: readonly FactKey[];
+  index: number;
+  plan: ReasoningRoundPlan | null;
+  readonly store: GameStore;
+  readonly batch: QuizAnswerBatch;
+  /** Coins actually earned this run (tiered, R285/R286) — the finish screen
+   * shows these, never a correct-count × 5. */
+  earnedCoins: number;
+  earnedECoins: number;
+  /** Correct answers on the first try ("Đúng ngay lần đầu: X/Y"). */
+  firstTryCount: number;
+  committed: boolean;
+  readonly rng: Rng;
+  /** Fingerprints shown this run (anti-repeat Phase 3): the fresh draw avoids
+   * them, and the recorder stores them into each skill's `seen` (Phase 2). */
+  readonly shown: number[];
+  readonly signal: AbortController;
+  current: { destroy(): void; missed(): QuestionOutcome | null } | null;
+  readonly kind: DialogKind;
+  readonly titleFor: (index: number, total: number) => string;
+  readonly alreadyCounted: boolean;
+  readonly onFinish: (earned: PracticeRunEarnings) => void;
+  readonly testHook?: PracticeTestHook;
+  /** Same-day replay half pay for this run's key (lesson N or the daily set). */
+  readonly replay: ReplayPayGate;
+  /** The scope's previous run, drawn around, and this run's record of what it shows. */
+  readonly lastRun: LastRun;
+}
+
+/** Test builds only: installs the run's `window.__*` hook, removed with the run. */
+export interface PracticeTestHook {
+  install(getRun: () => PracticeRunState | null): void;
+  remove(): void;
+}
+
+/** What a finished run actually earned (R285/R286): the finish screens show
+ * these tiered totals, never correctCount × 5. */
+export interface PracticeRunEarnings {
+  /** Coins actually earned, split by wallet (T / E). */
+  coins: number;
+  eCoins: number;
+  /** Questions answered correctly on the first try. */
+  firstTry: number;
+  /** Questions in the run. */
+  total: number;
+  /** A same-day replay: the coins above are half pay (the finish screen says so). */
+  replayHalf: boolean;
+}
+
+export interface StartPracticeRunOptions {
+  store: GameStore;
+  keys: readonly FactKey[];
+  seed: number;
+  kind: DialogKind;
+  /** Dialog title for item `index` of `total` (0-based). */
+  titleFor(index: number, total: number): string;
+  /** Replay half-pay key (learning/replay-pay.ts): the lesson's, or the daily set's. */
+  playKey: string;
+  /** True when the run replays already-counted work (daily only): shows the note. */
+  alreadyCounted?: boolean;
+  /** Called after the batch is committed on a finished run; shows the finish screen. */
+  onFinish(earned: PracticeRunEarnings): void;
+  testHook?: PracticeTestHook;
+  /** The scope's last run (`lastRunItems.begin`); absent: nothing avoided or kept. */
+  lastRun?: LastRun;
+}

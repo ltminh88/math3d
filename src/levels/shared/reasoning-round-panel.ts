@@ -4,6 +4,7 @@
 // records the outcome and adds it to its tally (`onRecorded`).
 import './reasoning-round.css';
 import type { SynthAudio } from '../../audio/synth-audio';
+import type { LastRun } from '../../learning/last-run-items';
 import type { QuestionOutcome } from '../../learning/session-recorder';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import { createStepCard } from '../../ui/kit/step-card';
@@ -19,6 +20,8 @@ export interface ReasoningRoundPanelOptions {
   audio: SynthAudio;
   announce(message: string): void;
   plan: ReasoningRoundPlan;
+  /** The stage's last run: the round's item is recorded there as it shows. */
+  lastRun?: LastRun;
   /** The level's round eyebrow ("LUỐNG 6/6") and its intro line for the round. */
   eyebrow: string;
   title: string;
@@ -43,7 +46,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, pa
 }
 
 export function mountReasoningRound(o: ReasoningRoundPanelOptions): ReasoningRoundPanel {
-  const flow = new ReasoningRoundFlow(o.plan, () => performance.now());
+  const flow = new ReasoningRoundFlow(o.plan, () => performance.now(), o.lastRun);
   const root = el('section', 'reasoning-round glass', o.ui);
   root.setAttribute('aria-label', trr('badge'));
   root.dataset.skill = o.plan.skillId;

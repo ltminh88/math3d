@@ -44,7 +44,7 @@ export function buildQuizQuestion(key: FactKey, ctx: QuizQuestionContext, rng: R
   // Practice mode (R188): the same fact shows in several forms; the box gates
   // the hard forms and the fact's `seen` list keeps the just-shown form away.
   const box = ctx.stat?.box ?? 1;
-  const form: TableQuestionForm = pickTableForm('mul', box, b, key, ctx.stat?.seen, rng);
+  const form: TableQuestionForm = pickTableForm('mul', box, b, key, ctx.stat?.seen, rng, ctx.avoid);
   const errorBank = ctx.stat?.errs ?? [];
   let ask: number;
   let distractors: number[];
@@ -112,6 +112,8 @@ export interface QuizQuestionContext {
   mode: QuizMode;
   table: number;
   stat?: FactStat;
+  /** Form fingerprints the previous run of this lesson / daily and this run showed (practice mode). */
+  avoid?: readonly number[];
 }
 
 export interface PlannerContext {

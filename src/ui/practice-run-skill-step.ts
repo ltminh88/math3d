@@ -1,9 +1,9 @@
 // The skill branch of the practice run (anti-repeat Phase 3, split out of
 // practice-run.ts like the English branch): one learned skill in the shared
-// dialog. Draws fresh — the plan avoids the skill's `seen` list plus the
-// fingerprints already shown this run, and the accepted fingerprint is pushed
-// onto the run's shown set, so a run never repeats an item and the next run
-// (whose recorder stored these fingerprints into `seen`, Phase 2) avoids them.
+// dialog. Draws fresh — the plan avoids the skill's `seen` list, the scope's
+// previous run and the fingerprints already shown this run, and the accepted
+// fingerprint is pushed onto the run's shown set and recorded as this run's,
+// so a run never repeats an item and the next run of the scope avoids them.
 import type { FactKey } from '../learning/fact-key';
 import type { QuestionOutcome } from '../learning/session-recorder';
 import { itemFingerprint } from '../practice/item-fingerprint';
@@ -31,10 +31,12 @@ export function renderSkillItemStep(
 ): void {
   const run = getRun();
   if (!run || run.keys[run.index] !== key) return;
-  const { store } = run;
-  const stats = store.getSnapshot().factStats;
-  const plan = skillPlan(skillId, stats[key]?.box ?? 1, run.rng, stats[key]?.seen ?? [], run.shown);
-  run.shown.push(itemFingerprint(plan.item));
+  const stat = run.store.getSnapshot().factStats[key];
+  const { previous } = run.lastRun;
+  const plan = skillPlan(skillId, stat?.box ?? 1, run.rng, stat?.seen ?? [], run.shown, previous);
+  const fp = itemFingerprint(plan.item);
+  run.shown.push(fp);
+  run.lastRun.record(fp);
   run.plan = plan;
   openDialog(title, skillItemHtml(run.index, run.keys.length, run.alreadyCounted), run.kind);
   const skill = mountSkillItem(plan, isLast, run.signal.signal, cb);

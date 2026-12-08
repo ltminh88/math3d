@@ -108,6 +108,7 @@ export function planCityRun(
     skills: stageReasoningSkills(stage),
     rng,
     force: mode === 'forced',
+    previous: learning.lastRun?.previous,
   });
   const rounds = planCityRounds({
     facts: standardFacts(facts, reasoning),

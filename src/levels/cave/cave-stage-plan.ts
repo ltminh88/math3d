@@ -106,6 +106,6 @@ export function planCaveRun(
     ids = planCaveStageSkills(stats, rounds, stage);
     if (ids.length < rounds) ids = planCaveSkills(planned, stats, rng, rounds);
   }
-  const chambers = buildCaveChambers(ids, stats, rng);
+  const chambers = buildCaveChambers(ids, stats, rng, learning.lastRun?.previous);
   return { chambers, total: chambers.length };
 }

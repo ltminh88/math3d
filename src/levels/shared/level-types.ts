@@ -9,6 +9,7 @@ import type { InteractionController } from '../../core/input/interaction-control
 import type { SceneDisposer } from '../../core/scene-disposer';
 import type { defineStrings } from '../../i18n/i18n';
 import type { FactKey } from '../../learning/fact-key';
+import type { LastRun } from '../../learning/last-run-items';
 import type { FactStat } from '../../learning/learning-types';
 import type { Rng } from '../../learning/seeded-rng';
 import type { QuestionOutcome } from '../../learning/session-recorder';
@@ -62,6 +63,9 @@ export interface LevelLearning {
   record(outcome: QuestionOutcome): void;
   /** Random source for the run (seeded in parity builds through Math.random). */
   readonly rng: Rng;
+  /** The stage's previous run, drawn around, and this run's record of the items it shows;
+   * absent: nothing is avoided or kept. */
+  readonly lastRun?: LastRun;
 }
 
 /** Input helpers on the shared canvas; everything created here is disposed on exit. */

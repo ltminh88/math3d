@@ -59,8 +59,9 @@ function start(ctx: LevelContext): LevelSession {
     ctx.learning.stats(),
     ctx.learning.rng,
     ctx.stage,
+    ctx.learning.lastRun?.previous,
   );
-  const flow = new GardenRoundFlow(plan, () => performance.now());
+  const flow = new GardenRoundFlow(plan, () => performance.now(), ctx.learning.lastRun);
   // The garden renderer only knows the garden skills' stories; the add/sub
   // round renders through its own family's renderer (the market pattern).
   const gardenRender = gardenPromptRenderer(gs);

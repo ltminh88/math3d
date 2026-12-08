@@ -6,6 +6,7 @@
 import { getLanguage } from '../i18n/i18n';
 import type { FactKey } from '../learning/fact-key';
 import { lessonByNumber, skillsOfLesson } from '../learning/kntt-lesson-index';
+import { lastRunItems } from '../learning/last-run-items';
 import { planLessonRun } from '../learning/lesson-planner';
 import { lessonStars } from '../learning/lesson-progress';
 import { lessonPlayKey } from '../learning/replay-pay';
@@ -97,6 +98,7 @@ export function startLessonRun(lessonN: number): void {
     kind: 'lesson',
     playKey: lessonPlayKey(lessonN),
     titleFor: (index, total) => tl('runTitle', { n: lessonN, title, i: index + 1, total }),
+    lastRun: lastRunItems.begin(`${snapshot.profile.id}:lesson:${lessonN}`),
     onFinish: (earned) => finishLessonRun(store, lessonN, starsBefore, earned),
     testHook: {
       install: installLessonTestHook,
