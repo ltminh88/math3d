@@ -3,7 +3,6 @@
 // tier (T1: 2 and 5, T2: 2–5, T3: 2–9). Every answer is checked against an
 // independent oracle built from the visible numbers.
 import { describe, expect, it } from 'vitest';
-import type { DataTableScene } from '../data/data-scene-types';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { itemFingerprint } from '../practice/item-fingerprint';
@@ -15,14 +14,10 @@ import {
   isArithmeticSkill,
 } from './arithmetic-item-for-skill';
 import { sweepArithmeticItem } from './arithmetic-test-sweep';
+import { checkGrid, TABLES } from './table-facts-compare-test-grid';
 
 const ID = 'table-facts-compare';
 const TIERS = [1, 2, 3] as const;
-const TABLES: Record<SkillTier, readonly number[]> = {
-  1: [2, 5],
-  2: [2, 3, 4, 5],
-  3: [2, 3, 4, 5, 6, 7, 8, 9],
-};
 
 const draw = (seed: number, tier: SkillTier): PracticeItem | undefined =>
   isArithmeticSkill(ID) ? arithmeticItemForSkill(ID, mulberry32(seed), tier) : undefined;
@@ -48,43 +43,8 @@ function evalFact(expr: string, tier: SkillTier): number {
 
 const signKey = (x: number, y: number): string => (x < y ? 'cmpLt' : x === y ? 'cmpEq' : 'cmpGt');
 
-const headerNum = (ref: string): number => {
-  expect(ref.startsWith('n:'), ref).toBe(true);
-  return Number(ref.slice(2));
-};
-
-function checkGrid(item: PracticeItem, where: string): void {
-  const scene = item.scene as DataTableScene;
-  expect(scene.kind).toBe('data-table');
-  expect(scene.rows).toHaveLength(4);
-  const cols = scene.headers.map(headerNum);
-  const rows = (scene.rowLabels ?? []).map(headerNum);
-  expect(cols).toHaveLength(4);
-  expect(rows).toHaveLength(4);
-  for (const r of rows) expect(TABLES[3]).toContain(r);
-  const hidden = scene.hiddenCell as { row: number; col: number };
-  expect([1, 2], `${where} interior row`).toContain(hidden.row);
-  expect([1, 2], `${where} interior col`).toContain(hidden.col);
-  const answer = (rows[hidden.row] as number) * (cols[hidden.col] as number);
-  scene.rows.forEach((row, r) => {
-    row.forEach((cell, c) => {
-      if (r === hidden.row && c === hidden.col) expect(cell).toBeNull();
-      else {
-        expect(cell, where).toBe((rows[r] as number) * (cols[c] as number));
-        expect(cell, `${where} answer visible elsewhere`).not.toBe(answer);
-      }
-    });
-  });
-  const step = item.steps[0];
-  if (step?.kind !== 'choice') throw new Error(`${where} grid is a choice`);
-  expect(step.options.filter((o) => o.correct).map((o) => o.label.params?.n)).toEqual([answer]);
-  const shown = scene.rows.flat();
-  for (const o of step.options.filter((x) => !x.correct)) {
-    const v = Number(o.label.params?.n);
-    if (o.misconception === 'near-miss') expect(shown, `${where} off-slice`).not.toContain(v);
-    else expect(['grid-wrong-row', 'grid-wrong-column']).toContain(o.misconception);
-  }
-}
+/** M7 (T28): the compare-teams form's story keys, checked as one form. */
+const TEAM_KEYS = ['cmpCakePlates', 'cmpCandyBags', 'cmpFlowerVases'];
 
 function checkItem(item: PracticeItem, tier: SkillTier, where: string): void {
   sweepArithmeticItem(item, ID, tier, 0);
@@ -135,6 +95,12 @@ function checkItem(item: PracticeItem, tier: SkillTier, where: string): void {
     );
     for (const o of step.options.filter((x) => x.misconception === 'sum-not-product'))
       expect(Number(o.label.params?.a) + Number(o.label.params?.b)).toBe(target);
+  } else if (TEAM_KEYS.includes(item.story.key)) {
+    if (step?.kind !== 'choice') throw new Error(where);
+    const one = evalFact(`${p.p1} × ${p.g1}`, tier);
+    const two = evalFact(`${p.p2} × ${p.g2}`, tier);
+    const want = one > two ? 'optTeamOne' : one < two ? 'optTeamTwo' : 'optTeamsEqual';
+    expect(step.options.filter((o) => o.correct).map((o) => o.label.key)).toEqual([want]);
   } else {
     expect(item.story.key).toBe('gridReadStory');
     checkGrid(item, where);
@@ -152,9 +118,15 @@ describe('table-facts-compare', () => {
       for (let seed = 0; seed < 300; seed++) set.add(draw(seed, tier)?.story.key ?? 'none');
       return [...set].sort();
     };
-    expect(keys(1)).toEqual(['tableCompare']);
-    expect(keys(2)).toEqual(['factorPairStory', 'filterThresholdStory', 'tableCompare']);
+    expect(keys(1)).toEqual([...TEAM_KEYS, 'tableCompare']);
+    expect(keys(2)).toEqual([
+      ...TEAM_KEYS,
+      'factorPairStory',
+      'filterThresholdStory',
+      'tableCompare',
+    ]);
     expect(keys(3)).toEqual([
+      ...TEAM_KEYS,
       'factorPairStory',
       'filterThresholdStory',
       'gridReadStory',
@@ -176,12 +148,13 @@ describe('table-facts-compare', () => {
     for (const tier of TIERS)
       for (let seed = 0; seed < 800; seed++) {
         const item = draw(seed, tier) as PracticeItem;
-        const set = byForm.get(item.story.key) ?? new Set<number>();
+        const form = TEAM_KEYS.includes(item.story.key) ? 'compareTeams' : item.story.key;
+        const set = byForm.get(form) ?? new Set<number>();
         set.add(itemFingerprint(item));
-        byForm.set(item.story.key, set);
+        byForm.set(form, set);
       }
     const sets = [...byForm.values()];
-    expect(sets).toHaveLength(4);
+    expect(sets).toHaveLength(5);
     for (let i = 0; i < sets.length; i++)
       for (let j = i + 1; j < sets.length; j++)
         for (const f of sets[i] as Set<number>) expect((sets[j] as Set<number>).has(f)).toBe(false);

@@ -9,6 +9,7 @@ import { ADD_SUB_COLUMN_GENERATORS } from './add-sub-column-generator';
 import { bugChoiceForced } from './add-sub-forced-choice';
 import { ADD_SUB_GENERATORS } from './add-sub-generators';
 import { ladderOfSkillTier } from './add-sub-pair-pickers';
+import { ADD_SUB_SECOND_SHAPE_GENERATORS } from './add-sub-second-shapes';
 import { WORD_PROBLEM_GENERATORS } from './add-sub-word-problems';
 import { RANGE_1000 } from './arithmetic-ranges';
 import { ARITHMETIC_ENTRIES } from './arithmetic-skill-entries';
@@ -36,6 +37,7 @@ const GENERATORS: Readonly<Record<string, ArithmeticGenerator>> = {
   ...MUL_DIV_WP_GENERATORS,
   ...MUL_DIV_FIND_ERROR_GENERATORS,
   ...TABLE_EXTRA_GENERATORS,
+  ...ADD_SUB_SECOND_SHAPE_GENERATORS,
   ...MUL_DIV_MISSING_DIGIT_GENERATORS,
   ...MUL_DIV_CHECK_GENERATORS,
 };

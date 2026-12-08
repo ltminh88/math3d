@@ -93,11 +93,36 @@ function unknownAnswer(text: string): number {
   return text.startsWith('?') ? a : b;
 }
 
+/** M7 (T28): a classmate's claimed result — Đúng exactly when it is the true value. */
+const checkClaim = (i: PracticeItem): void => {
+  const step = stepAt(i, 0);
+  if (step.kind !== 'verdict') throw new Error(`${i.story.key} step is not a verdict`);
+  const truth = evalExpr(s(i, 'expr'));
+  expect(step.answer).toBe(p(i, 'shown') === truth);
+  if (!step.answer) expect(step.fix?.answer).toBe(truth);
+};
+
+/** M7 (T28): the second shape of a skill is checked as its first shape. */
+const FIRST_SHAPE_KEY: Readonly<Record<string, string>> = {
+  mentalCheck: 'mentalCalc',
+  chainShopBuyBuy: 'chainCalc',
+  chainShopBuySell: 'chainCalc',
+  chainShopSellBuy: 'chainCalc',
+  chainShopSellSell: 'chainCalc',
+  missingDigitSmudge: 'missingDigit',
+};
+
+const asFirstShape = (i: PracticeItem): PracticeItem => {
+  const key = FIRST_SHAPE_KEY[i.story.key];
+  return key ? { ...i, story: { ...i.story, key } } : i;
+};
+
 /** Independent answers per story key, from the story params. */
 const ORACLE: Record<string, (i: PracticeItem) => void> = {
   addCalc: (i) => expect(last(i)).toBe(p(i, 'a') + p(i, 'b')),
   subCalc: (i) => expect(last(i)).toBe(p(i, 'a') - p(i, 'b')),
   mentalCalc: (i) => expect(last(i)).toBe(evalExpr(s(i, 'expr'))),
+  mentalCheck: checkClaim,
   chainCalc: (i) => {
     const first = applyOp(p(i, 'a'), s(i, 'op1'), p(i, 'b'));
     expect(values(i)).toEqual([first, applyOp(first, s(i, 'op2'), p(i, 'c'))]);
@@ -530,10 +555,10 @@ describe('arithmetic generators', () => {
         for (let seed = 0; seed < 40; seed++) {
           const item = arithmeticItemForSkill(id, mulberry32(seed), tier);
           sweepArithmeticItem(item, id, tier, seed);
-          const check = ORACLE[item.story.key];
+          const check = ORACLE[item.story.key] ?? ORACLE[asFirstShape(item).story.key];
           expect(check, `${id} story ${item.story.key}`).toBeDefined();
-          check?.(item);
-          tierCheck(id, item, tier);
+          check?.(item.story.key in ORACLE ? item : asFirstShape(item));
+          tierCheck(id, asFirstShape(item), tier);
         }
       }
     }

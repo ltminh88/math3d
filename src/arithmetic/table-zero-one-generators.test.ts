@@ -16,6 +16,8 @@ import { renderArithmeticPrompt } from './arithmetic-strings';
 import { sweepArithmeticItem } from './arithmetic-test-sweep';
 
 const ID = 'mul-div-zero-one';
+/** M7 (T28): the plates form's story keys (one orange each, ring toss, one box). */
+const STORY_KEYS = ['zeroOneOneBox', 'zeroOnePlatesOne', 'zeroOneRingToss'];
 const TIERS = [1, 2, 3] as const;
 
 const draw = (seed: number, tier: SkillTier): PracticeItem | undefined =>
@@ -54,9 +56,15 @@ describe('mul-div-zero-one', () => {
       for (let seed = 0; seed < 300; seed++) set.add(draw(seed, tier)?.story.key ?? 'none');
       return [...set].sort();
     };
-    expect(keys(1)).toEqual(['zeroOneCalc']);
-    expect(keys(2)).toEqual(['errorDiv', 'errorMul', 'zeroOneCalc']);
-    expect(keys(3)).toEqual(['errorDiv', 'errorMul', 'zeroOneCalc', 'zeroOneMissing']);
+    expect(keys(1)).toEqual(['zeroOneCalc', ...STORY_KEYS]);
+    expect(keys(2)).toEqual(['errorDiv', 'errorMul', 'zeroOneCalc', ...STORY_KEYS]);
+    expect(keys(3)).toEqual([
+      'errorDiv',
+      'errorMul',
+      'zeroOneCalc',
+      'zeroOneMissing',
+      ...STORY_KEYS,
+    ]);
   });
 
   it('every answer matches the oracle; 3 options, exactly one right', () => {
@@ -68,7 +76,7 @@ describe('mul-div-zero-one', () => {
         sweepArithmeticItem(item, ID, tier, seed);
         const p = item.story.params ?? {};
         const step = item.steps[0];
-        if (item.story.key === 'zeroOneCalc') {
+        if (item.story.key === 'zeroOneCalc' || STORY_KEYS.includes(item.story.key)) {
           const want = calc(Number(p.a), String(p.op), Number(p.b));
           expect(want, `t${tier} #${seed}`).toBeDefined();
           expect(step?.kind).toBe('choice');
@@ -126,19 +134,21 @@ describe('mul-div-zero-one', () => {
     for (const tier of TIERS)
       for (let seed = 0; seed < 600; seed++) {
         const item = draw(seed, tier) as PracticeItem;
-        const form = item.story.key.startsWith('error') ? 'tf' : item.story.key;
+        const key = item.story.key;
+        const form = key.startsWith('error') ? 'tf' : STORY_KEYS.includes(key) ? 'story' : key;
         const set = byForm.get(form) ?? new Set<number>();
         set.add(itemFingerprint(item));
         byForm.set(form, set);
       }
     const sets = [...byForm.values()];
-    expect(sets).toHaveLength(3);
+    expect(sets).toHaveLength(4);
     for (let i = 0; i < sets.length; i++)
       for (let j = i + 1; j < sets.length; j++)
         for (const f of sets[i] as Set<number>) expect((sets[j] as Set<number>).has(f)).toBe(false);
     expect(byForm.get('zeroOneCalc')?.size).toBeGreaterThanOrEqual(40);
     expect(byForm.get('tf')?.size).toBeGreaterThanOrEqual(60);
     expect(byForm.get('zeroOneMissing')?.size).toBeGreaterThanOrEqual(40);
+    expect(byForm.get('story')?.size).toBeGreaterThanOrEqual(40);
   });
 
   it('true/false items are true about half the time and a false one shows a real slip', () => {
