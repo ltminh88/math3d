@@ -8,88 +8,29 @@
 import type { EnglishSkillId } from '../english/english-types';
 import { type FactKey, isSkillKey, parseKey } from '../learning/fact-key';
 import { COINS_PER_CORRECT, questionReward } from '../learning/scoring';
-import { mulberry32, type Rng } from '../learning/seeded-rng';
+import { mulberry32 } from '../learning/seeded-rng';
 import type { QuestionOutcome } from '../learning/session-recorder';
 import { skillTierOf } from '../learning/skill-tiers';
-import type { ReasoningRoundPlan } from '../levels/shared/reasoning-round-slot';
 import { dialogRenderable, familyOfSkill, itemForSkill } from '../practice/item-for-skill';
-import { buildDailyQuestion } from '../quiz/daily-question';
-import { createQuizAnswerBatch, type QuizAnswerBatch } from '../quiz/quiz-answer-batch';
-import type { GameStore } from '../store/game-store-api';
+import { createQuizAnswerBatch } from '../quiz/quiz-answer-batch';
 import { newId } from '../store/new-id';
-import { mountQuizItem, quizItemHtml } from './daily-quiz-item';
-import { closeDialog, openDialog } from './dialog';
-import { type DialogKind, gameState } from './game-state';
+import { closeDialog } from './dialog';
+import { gameState } from './game-state';
 import { refreshHud } from './hud';
 import { byId } from './icons';
 import { isEnglishKeyRenderable, renderEnglishItemStep } from './practice-run-english-step';
+import { renderQuizItemStep } from './practice-run-quiz-step';
 import { renderSkillItemStep } from './practice-run-skill-step';
+import type { PracticeRunState, StartPracticeRunOptions } from './practice-run-types';
 import { commitDailyAnswers } from './progress-sync';
-import { openReplayPayGate, type ReplayPayGate } from './replay-pay-gate';
+import { openReplayPayGate } from './replay-pay-gate';
 
-export interface PracticeRunState {
-  readonly keys: readonly FactKey[];
-  index: number;
-  plan: ReasoningRoundPlan | null;
-  readonly store: GameStore;
-  readonly batch: QuizAnswerBatch;
-  /** Coins actually earned this run (tiered, R285/R286) — the finish screen
-   * shows these, never a correct-count × 5. */
-  earnedCoins: number;
-  earnedECoins: number;
-  /** Correct answers on the first try ("Đúng ngay lần đầu: X/Y"). */
-  firstTryCount: number;
-  committed: boolean;
-  readonly rng: Rng;
-  /** Fingerprints shown this run (anti-repeat Phase 3): the fresh draw avoids
-   * them, and the recorder stores them into each skill's `seen` (Phase 2). */
-  readonly shown: number[];
-  readonly signal: AbortController;
-  current: { destroy(): void; missed(): QuestionOutcome | null } | null;
-  readonly kind: DialogKind;
-  readonly titleFor: (index: number, total: number) => string;
-  readonly alreadyCounted: boolean;
-  readonly onFinish: (earned: PracticeRunEarnings) => void;
-  readonly testHook?: PracticeTestHook;
-  /** Same-day replay half pay for this run's key (lesson N or the daily set). */
-  readonly replay: ReplayPayGate;
-}
-
-/** Test builds only: installs the run's `window.__*` hook, removed with the run. */
-export interface PracticeTestHook {
-  install(getRun: () => PracticeRunState | null): void;
-  remove(): void;
-}
-
-/** What a finished run actually earned (R285/R286): the finish screens show
- * these tiered totals, never correctCount × 5. */
-export interface PracticeRunEarnings {
-  /** Coins actually earned, split by wallet (T / E). */
-  coins: number;
-  eCoins: number;
-  /** Questions answered correctly on the first try. */
-  firstTry: number;
-  /** Questions in the run. */
-  total: number;
-  /** A same-day replay: the coins above are half pay (the finish screen says so). */
-  replayHalf: boolean;
-}
-
-export interface StartPracticeRunOptions {
-  store: GameStore;
-  keys: readonly FactKey[];
-  seed: number;
-  kind: DialogKind;
-  /** Dialog title for item `index` of `total` (0-based). */
-  titleFor(index: number, total: number): string;
-  /** Replay half-pay key (learning/replay-pay.ts): the lesson's, or the daily set's. */
-  playKey: string;
-  /** True when the run replays already-counted work (daily only): shows the note. */
-  alreadyCounted?: boolean;
-  /** Called after the batch is committed on a finished run; shows the finish screen. */
-  onFinish(earned: PracticeRunEarnings): void;
-  testHook?: PracticeTestHook;
-}
+export type {
+  PracticeRunEarnings,
+  PracticeRunState,
+  PracticeTestHook,
+  StartPracticeRunOptions,
+} from './practice-run-types';
 
 let run: PracticeRunState | null = null;
 
@@ -192,9 +133,11 @@ const onNext = (): void => {
   else renderItem();
 };
 
+const callbacks = { onAnswered, onNext, onLeave: () => void leaveRun() };
+
 function renderItem(): void {
   if (!run) return;
-  const { keys, index, store } = run;
+  const { keys, index } = run;
   const key = keys[index] as FactKey;
   const title = run.titleFor(index, keys.length);
   const isLast = index === keys.length - 1;
@@ -207,28 +150,13 @@ function renderItem(): void {
     // widgets load lazily (dynamic import) so the daily dialog's chunk does
     // not carry them until the first English item is shown.
     if (familyOfSkill(id) === 'english') {
-      void renderEnglishItemStep(key, id as EnglishSkillId, title, isLast, () => run, {
-        onAnswered,
-        onNext,
-        onLeave: () => void leaveRun(),
-      });
+      void renderEnglishItemStep(key, id as EnglishSkillId, title, isLast, () => run, callbacks);
       return;
     }
-    renderSkillItemStep(key, id, title, isLast, () => run, {
-      onAnswered,
-      onNext,
-      onLeave: () => void leaveRun(),
-    });
+    renderSkillItemStep(key, id, title, isLast, () => run, callbacks);
     return;
   }
-  const question = buildDailyQuestion(key, store.getSnapshot().factStats[key], run.rng);
-  openDialog(title, quizItemHtml(question, run.alreadyCounted), run.kind);
-  const missed = mountQuizItem(question, isLast, {
-    onAnswered,
-    onNext,
-    onLeave: () => void leaveRun(),
-  });
-  run.current = { destroy: () => {}, missed };
+  renderQuizItemStep(key, title, isLast, () => run, callbacks);
 }
 
 async function finishRun(): Promise<void> {
