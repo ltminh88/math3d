@@ -148,7 +148,7 @@ const ORACLE: Record<string, (i: PracticeItem) => void> = {
       expect(step.fix.answer).toBe(evalExpr(String(step.statement.params?.text)));
   },
   makeMaxMin: (i) => {
-    const digits = String(i.story.params?.digits).split(' ').map(Number);
+    const digits = String(i.story.params?.digits).split(/[, ]+/).filter(Boolean).map(Number);
     const desc = [...digits].sort((x, y) => y - x);
     const asc = [...digits].sort((x, y) => x - y);
     expect(values(i)).toEqual([fromDigits(desc), fromDigits(asc)]);
@@ -163,6 +163,75 @@ const ORACLE: Record<string, (i: PracticeItem) => void> = {
   roundWhichPlace: (i) => {
     const step = stepAt(i, 0);
     if (step.kind !== 'choice') throw new Error('roundWhichPlace needs a choice step');
+    const place = String(correctLabel(step).key).replace(/^item_/, '');
+    expect(roundToOracle(p(i, 'n'), place)).toBe(p(i, 'r'));
+    for (const o of step.options) {
+      if (o.correct) continue;
+      expect(roundToOracle(p(i, 'n'), String(o.label.key).replace(/^item_/, ''))).not.toBe(
+        p(i, 'r'),
+      );
+    }
+  },
+  // M6 second situations: the same answers as the legacy story, only the story key
+  // changes (the reverse expansion answers from its sum instead).
+  compareBooks: (i) => {
+    const [a, b] = [p(i, 'a'), p(i, 'b')];
+    expect(stepSign(stepAt(i, 0))).toBe(a > b ? '>' : a < b ? '<' : '=');
+  },
+  comparePop: (i) => {
+    const [a, b] = [p(i, 'a'), p(i, 'b')];
+    expect(stepSign(stepAt(i, 0))).toBe(a > b ? '>' : a < b ? '<' : '=');
+  },
+  compareSeats: (i) => {
+    const [a, b] = [p(i, 'a'), p(i, 'b')];
+    expect(stepSign(stepAt(i, 0))).toBe(a > b ? '>' : a < b ? '<' : '=');
+  },
+  // M6 tier-3 compare stories: the same expansion comparison as the legacy tier.
+  compareBooksExpr: (i) => {
+    const a = p(i, 'a');
+    const v = evalExpr(String(i.story.params?.expr));
+    expect(stepSign(stepAt(i, 0))).toBe(a > v ? '>' : a < v ? '<' : '=');
+  },
+  compareSeatsExpr: (i) => {
+    const a = p(i, 'a');
+    const v = evalExpr(String(i.story.params?.expr));
+    expect(stepSign(stepAt(i, 0))).toBe(a > v ? '>' : a < v ? '<' : '=');
+  },
+  sequenceHouses: (i) => {
+    const [a, b, d] = [p(i, 'a'), p(i, 'b'), p(i, 'd')];
+    const missing = a + 2 * (b - a);
+    expect(d).toBe(a + 3 * (b - a));
+    expect(last(i)).toBe(missing);
+    checkNumberLineScene(i, [a, b, missing, d], [2]);
+  },
+  sequenceHousesTwoGaps: (i) => {
+    const [a, c] = [p(i, 'a'), p(i, 'c')];
+    const s = (c - a) / 2;
+    expect(Number.isInteger(s)).toBe(true);
+    expect(values(i)).toEqual([a + s, a + 3 * s]);
+    checkNumberLineScene(i, [a, a + s, c, a + 3 * s], [1, 3]);
+  },
+  neighborsPage: (i) => expect(values(i)).toEqual([p(i, 'n') - 1, p(i, 'n') + 1]),
+  neighborsPageTrio: (i) => {
+    const [a, b] = [p(i, 'a'), p(i, 'b')];
+    expect(last(i)).toBe(b + (b - a));
+  },
+  orderPopAsc: (i) => expect(values(i)).toEqual([...listOf(i)].sort((x, y) => x - y)),
+  orderPopDesc: (i) => expect(values(i)).toEqual([...listOf(i)].sort((x, y) => y - x)),
+  orderPopMaxMin: (i) => {
+    const list = listOf(i);
+    const want = stepAt(i, 0).prompt.key === 'askMax' ? Math.max(...list) : Math.min(...list);
+    expect(stepNumber(stepAt(i, 0))).toBe(want);
+  },
+  orderPopDigits: (i) => {
+    const digits = String(i.story.params?.digits).split(/[, ]+/).filter(Boolean).map(Number);
+    const desc = [...digits].sort((x, y) => y - x);
+    const asc = [...digits].sort((x, y) => x - y);
+    expect(values(i)).toEqual([fromDigits(desc), fromDigits(asc)]);
+  },
+  roundWhichPlaceName: (i) => {
+    const step = stepAt(i, 0);
+    if (step.kind !== 'choice') throw new Error('roundWhichPlaceName needs a choice step');
     const place = String(correctLabel(step).key).replace(/^item_/, '');
     expect(roundToOracle(p(i, 'n'), place)).toBe(p(i, 'r'));
     for (const o of step.options) {
@@ -254,7 +323,8 @@ describe('numbers review fixes (phase 07 follow-up)', () => {
       for (const tier of [1, 2, 3] as SkillTier[])
         for (let seed = 0; seed < 200; seed++) {
           const item = numberItemForSkill(skillId, mulberry32(seed), tier);
-          if (item.story.key !== 'maxMin') continue;
+          // M6: the ward-population form asks the same question with the same list.
+          if (item.story.key !== 'maxMin' && item.story.key !== 'orderPopMaxMin') continue;
           const list = listOf(item);
           const step = stepAt(item, 0);
           if (step.kind !== 'choice') throw new Error('maxMin needs a choice step');

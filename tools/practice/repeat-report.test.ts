@@ -276,13 +276,16 @@ describe('repeat meter guard', () => {
     // expand-100000 1954/1598/1956 -> 1973/1617/1952. The read/write T2/T3 dip
     // is the round-number runs (neighbours, sequences, number line) sharing the
     // draw; every pool stays far above a run's length. Story shapes per tier:
+    // M6 (measured 2026-12-07, 2000 draws): the second situations add one story
+    // key per tier — compare-10000 [1,2,2] -> [2,3,3], compare-100000 [1,1,2] ->
+    // [2,2,3], expand-100000 [1,1,2] -> [2,2,3]; pools stay wide (>= 1300).
     const shapes: Record<string, readonly [number, number, number]> = {
       'num-read-write-10000': [4, 8, 8],
       'num-read-write-100000': [4, 8, 8],
-      'num-compare-10000': [1, 2, 2],
-      'num-compare-100000': [1, 1, 2],
+      'num-compare-10000': [2, 3, 3],
+      'num-compare-100000': [2, 2, 3],
       'num-place-value-10000': [2, 3, 4],
-      'num-expand-100000': [1, 1, 2],
+      'num-expand-100000': [2, 2, 3],
     };
     for (const [skillId, want] of Object.entries(shapes))
       for (const tier of [1, 2, 3] as const) {

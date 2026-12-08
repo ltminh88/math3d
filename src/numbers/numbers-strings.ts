@@ -10,6 +10,7 @@ import { renderPrompt as renderReasoningPrompt } from '../reasoning/reasoning-st
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { formatDigitRuns, formatNumber } from './numbers-format';
 import { numbersLargeFormatStrings } from './numbers-large-format-strings';
+import { numbersStringsExtra } from './numbers-strings-extra';
 
 const vi = {
   readWords: 'Số đọc là “{words}”.',
@@ -75,6 +76,7 @@ const vi = {
   item_largest: 'lớn nhất',
   item_next: 'tiếp theo',
   ...numbersLargeFormatStrings.vi,
+  ...numbersStringsExtra.vi,
 };
 
 const en = {
@@ -142,6 +144,7 @@ const en = {
   item_largest: 'largest',
   item_next: 'next',
   ...numbersLargeFormatStrings.en,
+  ...numbersStringsExtra.en,
 };
 
 const ns = defineStrings('numbers', { vi, en });

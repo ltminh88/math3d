@@ -173,7 +173,7 @@ export const numOrder100000 = (rng: Rng, tier: SkillTier): PracticeItem => {
   const digits = shuffle(rng, [1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 5);
   const desc = [...digits].sort((x, y) => y - x);
   const asc = [...digits].sort((x, y) => x - y);
-  return numberItem(skillId, 3, ref('makeMaxMin', { digits: digits.join(' ') }), [
+  return numberItem(skillId, 3, ref('makeMaxMin', { digits: digits.join(', ') }), [
     numberStep(ref('askLargest'), fromDigits(desc)),
     numberStep(ref('askSmallest'), fromDigits(asc)),
   ]);
