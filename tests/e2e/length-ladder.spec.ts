@@ -1,7 +1,7 @@
 // Length ladder (boost, Phase 1B): B30 lesson runs, tap() only.
 // Seeding: the lesson's other skills sit at box 5 and the eight meas-len-*
 // skills stay unseeded (box 1), so the planner puts a length item first; two
-// 6-item runs cover all eight ids (longest unseen first in the second run).
+// 10-item runs cover all eight ids (longest unseen first in the second run).
 // B7 used to hold the eight too; Phase 5 moved all eight of them to B30, so the
 // B7 test below only pins that B7 plays its own six skills.
 import { type Locator, type Page, type TestInfo, test } from '@playwright/test';
@@ -146,10 +146,10 @@ async function playTwoRuns(page: Page, touch: boolean, lessonN: number): Promise
   const collect = (id: string | undefined) => {
     if (id) played.push(id);
   };
-  expect(await playRun(page, touch, collect)).toBe(6);
+  expect(await playRun(page, touch, collect)).toBe(10);
   await replay(page, touch);
   await expect(page.locator('#dialog-content')).toContainText(`Bài ${lessonN} ·`);
-  expect(await playRun(page, touch, collect)).toBe(6);
+  expect(await playRun(page, touch, collect)).toBe(10);
   return played;
 }
 

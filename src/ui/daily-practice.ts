@@ -1,5 +1,5 @@
 // Daily practice (phase 11): "Luyện tập hôm nay" in the shared world dialog (same layer
-// as the bridge quiz). Up to 10 items due from the Leitner boxes; × / : items use the quiz
+// as the bridge quiz). Up to 15 items due from the Leitner boxes; × / : items use the quiz
 // dialog, `sk:` skills the step kit. +5 coins per correct answer (R285/R286: tiered —
 // 2 on a second try, none from the third), +10 for a counted finish.
 // The run loop itself lives in practice-run.ts (phase 06 extraction, no behaviour change);

@@ -211,10 +211,11 @@ async function tapTraceLetter(page: Page, tap: boolean): Promise<void> {
     // A tap that lands while the 900 ms demo still plays is ignored, so tap
     // again until the stroke completes. The tap is idempotent while the
     // stroke is open (a swallowed tap changes nothing), and once the stroke
-    // is done a further tap on the same dot is a no-op.
+    // is done its dot is disabled, so it is not tapped again.
     let completed = false;
     for (let attempt = 0; attempt < 3 && !completed; attempt++) {
-      await tapOrClick(page.locator(`[data-trace-dot="${i}"]`), tap);
+      const dot = page.locator(`[data-trace-dot="${i}"]`);
+      if (!(await dot.isDisabled())) await tapOrClick(dot, tap);
       try {
         if (i + 1 < count) {
           await expect(page.locator(`[data-trace-dot="${i + 1}"]`)).toBeEnabled({ timeout: 3000 });

@@ -4,29 +4,27 @@
 // space, whitespace; non-ASCII letters kept). Own sentences are read from the
 // source text — quoted string literals plus string arrays joined with spaces
 // (word-order sentences) — so no content module has to be imported. Results
-// name file:line only.
+// name file:line only. A picture card's vocabulary label of 1–2 words (`choices[].word`,
+// `pairs[].word`, `words[].word`, `answers`) is a word, not a sentence: it is not checked, so a
+// compound noun the word bank also has does not fail the gate.
 // Known gaps: strings built at runtime (concatenation, `${}` templates,
 // helpers that assemble words) are not seen; a literal spanning a line break
 // or split across several literals is read piecewise; a 2-word pack sentence
 // is only caught on exact equality; paraphrase is never detected.
+
+import { normalizeSentence, withoutCardLabels } from './pack-card-labels';
 import type { LocalPackFile } from './pack-handler';
 import { collectLeaves } from './pack-leak-scan';
 
-export function normalizeSentence(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/-/g, ' ')
-    .replace(/[^\p{L}\p{N}\s]/gu, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
+export { normalizeSentence };
 
 const isSentence = (normalized: string): boolean => normalized.includes(' ');
 
 /** Normalized multi-word sentences of a pack (content fields and joined arrays). */
 export function packSentences(pack: LocalPackFile): string[] {
   const leaves = new Set<string>();
-  for (const stage of Object.values(pack.stages)) collectLeaves(stage.items, leaves);
+  for (const stage of Object.values(pack.stages))
+    collectLeaves(stage.items.map(withoutCardLabels), leaves);
   return [...new Set([...leaves].map(normalizeSentence))].filter(isSentence);
 }
 

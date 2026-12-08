@@ -113,33 +113,35 @@ async function checkLesson(
   await closePicker(page);
 }
 
-// 'finish': 1–2 skills — one perfect run (6 items) earns 3 stars in the pure
+// 'finish': 1–3 skills — one perfect run (10 items) earns 3 stars in the pure
 // layer. Desktop asserts exactly that (up to 3 runs of timing slack); tablet
 // only asserts the stars moved, because a tablet item takes 9–24 s wall time
 // and the Leitner box only promotes under 8 s (see checkLesson).
-// 'progress': 3–6 skills — one run earns 1–2 stars, "Học tiếp" stays.
-// 'stays0': one run cannot move the stars yet (tables B9: 6/19 keys attempted;
-//   B66: 9 skills, 6 items cover only 6 of them; B30 after the Phase 5 relink:
-//   9 of its 10 skills arrive fresh — B7 no longer pre-seeds them — so one
-//   6-item run cannot attempt them all and the stars stay 0).
+// 'progress': 4–10 skills — one run earns 1–2 stars, "Học tiếp" stays (B30: its
+//   10 skills arrive fresh after the Phase 5 relink, and one 10-item run attempts
+//   each once: 1 star; B9: with the facts seeded by earlier lessons, 15/19 table
+//   keys are attempted, over the 70% share; B66: one key is seeded earlier and the
+//   10 items cover the other 10).
+// 'stays0': one run cannot move the stars yet (no sampled lesson is in this bucket
+//   with 10-item runs).
 const SAMPLE: readonly { n: number; kind: Expectation }[] = [
   { n: 1, kind: 'progress' },
   { n: 3, kind: 'finish' },
-  { n: 9, kind: 'stays0' },
+  { n: 9, kind: 'progress' },
   { n: 13, kind: 'finish' },
   { n: 15, kind: 'mix' },
   { n: 16, kind: 'finish' },
   { n: 22, kind: 'mix' },
-  { n: 23, kind: 'progress' },
+  { n: 23, kind: 'finish' },
   { n: 24, kind: 'finish' },
   { n: 27, kind: 'finish' },
   { n: 29, kind: 'mix' },
-  { n: 30, kind: 'stays0' },
+  { n: 30, kind: 'progress' },
   { n: 31, kind: 'finish' },
   { n: 32, kind: 'finish' },
   { n: 33, kind: 'finish' },
   { n: 35, kind: 'mix' },
-  { n: 36, kind: 'progress' },
+  { n: 36, kind: 'finish' },
   { n: 40, kind: 'mix' },
   { n: 41, kind: 'mix' },
   { n: 44, kind: 'mix' },
@@ -154,9 +156,9 @@ const SAMPLE: readonly { n: number; kind: Expectation }[] = [
   { n: 62, kind: 'mix' },
   { n: 63, kind: 'progress' },
   { n: 65, kind: 'mix' },
-  { n: 66, kind: 'stays0' },
+  { n: 66, kind: 'progress' },
   { n: 69, kind: 'mix' },
-  { n: 70, kind: 'progress' },
+  { n: 70, kind: 'finish' },
   { n: 72, kind: 'mix' },
   { n: 73, kind: 'progress' },
   { n: 75, kind: 'mix' },

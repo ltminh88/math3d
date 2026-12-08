@@ -76,7 +76,7 @@ describe('planDailySet', () => {
     expect(planDailySet({ stats: {}, today: TODAY, seed: 1 })).toEqual([]);
   });
 
-  it('is deterministic for (seed, today, stats) and caps at 10', () => {
+  it('is deterministic for (seed, today, stats) and caps at 15', () => {
     const stats = statsOf({
       'mul:3x4': stat(1, [2026, 10, 20]),
       'mul:3x5': stat(2, [2026, 10, 18]),
@@ -90,6 +90,10 @@ describe('planDailySet', () => {
       'sk:pattern-skip-count': stat(1, [2026, 10, 20]),
       'div:12/3': stat(1, [2026, 10, 19]),
       'div:20/4': stat(3, [2026, 10, 15]),
+      'mul:5x4': stat(1, [2026, 10, 19]),
+      'mul:5x5': stat(2, [2026, 10, 17]),
+      'mul:5x6': stat(3, [2026, 10, 12]),
+      'div:15/5': stat(1, [2026, 10, 20]),
     });
     const first = planDailySet({ stats, today: TODAY, seed: 11 });
     const second = planDailySet({ stats, today: TODAY, seed: 11 });
@@ -98,10 +102,45 @@ describe('planDailySet', () => {
     expect(new Set(first).size).toBe(DAILY_LENGTH);
   });
 
+  it('a full pool plans 15: 9 due + 4 weakest not-due + 2 mastered (Q38)', () => {
+    const entries: Record<string, FactStat> = {};
+    // 12 due box-1 facts, seen Nov 5..16 (oldest first is the due order).
+    const dueKeys = [2, 3, 4, 5, 6, 7, 8, 9, 10].map((m) => `mul:6x${m}`);
+    dueKeys.push('mul:7x2', 'mul:7x3', 'mul:7x4');
+    dueKeys.forEach((k, i) => {
+      entries[k] = stat(1, [2026, 10, 5 + i]);
+    });
+    // 6 not-due facts: box 2 seen within 2 days, box 3 seen within 4 days.
+    entries['mul:8x2'] = stat(2, [2026, 10, 20]);
+    entries['mul:8x3'] = stat(2, [2026, 10, 21]);
+    entries['mul:8x4'] = stat(3, [2026, 10, 18]);
+    entries['mul:8x5'] = stat(3, [2026, 10, 19]);
+    entries['mul:8x6'] = stat(3, [2026, 10, 20]);
+    entries['mul:8x7'] = stat(3, [2026, 10, 21]);
+    // 3 mastered box-5 facts, none due yet (16-day interval).
+    entries['mul:9x2'] = stat(5, [2026, 10, 10]);
+    entries['mul:9x3'] = stat(5, [2026, 10, 12]);
+    entries['mul:9x4'] = stat(5, [2026, 10, 14]);
+    const picked = pickDailyItems({ stats: statsOf(entries), today: TODAY, seed: 5 });
+    expect(picked).toEqual([
+      ...dueKeys.slice(0, 9),
+      'mul:8x2',
+      'mul:8x3',
+      'mul:8x4',
+      'mul:8x5',
+      'mul:9x2',
+      'mul:9x3',
+    ]);
+  });
+
   it('interleaves tables where avoidable: no two neighbours from the same table', () => {
     const entries: Record<string, FactStat> = {};
-    for (let m = 4; m <= 8; m++) entries[`mul:3x${m}`] = stat(1, [2026, 10, 20]);
-    for (let m = 4; m <= 8; m++) entries[`mul:4x${m}`] = stat(1, [2026, 10, 20]);
+    // Multipliers that keep each fact in its own table group (FLUENCY_ORDER
+    // puts 5 and 10 before 3 and 4, so 3x5 would group as 5): 8 + 8 keys, a
+    // 15-item day can still alternate.
+    const multipliers = [4, 6, 7, 8, 9, 11, 12, 13];
+    for (const m of multipliers) entries[`mul:3x${m}`] = stat(1, [2026, 10, 20]);
+    for (const m of multipliers) entries[`mul:4x${m}`] = stat(1, [2026, 10, 20]);
     const set = planDailySet({ stats: statsOf(entries), today: TODAY, seed: 9 });
     expect(set).toHaveLength(DAILY_LENGTH);
     const tableOf = (k: string): number => Number(k.split(':')[1]?.split('x')[0]);
@@ -133,7 +172,7 @@ describe('focus mix (Phase 4A)', () => {
     'mul:4x4': stat(5, [2026, 10, 1]),
   });
 
-  it('a seeded weak profile gets 6 focus items, weakest first', () => {
+  it('a seeded weak profile gets 8 focus items (4 skills, 2 each), weakest first', () => {
     const picked = pickDailyItems({ stats: focusStats(), today: TODAY, seed: 7 });
     expect(picked).toEqual([
       'sk:add-sub-1000',
@@ -142,18 +181,25 @@ describe('focus mix (Phase 4A)', () => {
       'sk:meas-ruler-read',
       'sk:add-sub-1000',
       'sk:meas-len-convert',
+      'sk:add-sub-column',
+      'sk:meas-ruler-read',
+      // Review fills to 13 (9 focus + 4; the focus slots ran short): the due
+      // facts weakest first, then the weakest not-due; 1 mastered; the spill.
       'mul:3x6',
       'mul:3x4',
       'mul:3x5',
+      'mul:4x6',
+      'mul:3x7',
       'mul:4x4',
+      'mul:4x5',
     ]);
-    expect(picked.filter((k) => k.startsWith('sk:'))).toHaveLength(6);
+    expect(picked.filter((k) => k.startsWith('sk:'))).toHaveLength(8);
   });
 
-  it('the interleaved set keeps 6 focus items', () => {
+  it('the interleaved set keeps 8 focus items', () => {
     const set = planDailySet({ stats: focusStats(), today: TODAY, seed: 7 });
     expect(set).toHaveLength(DAILY_LENGTH);
-    expect(set.filter((k) => k.startsWith('sk:'))).toHaveLength(6);
+    expect(set.filter((k) => k.startsWith('sk:'))).toHaveLength(8);
   });
 
   it('is deterministic for (seed, today, stats)', () => {
@@ -224,6 +270,7 @@ describe('English in daily practice (Phase 6)', () => {
     'sk:en-letters-a-d': stat(1, [2026, 10, 20]),
     'sk:en-words-a-d': stat(1, [2026, 10, 20]),
     'sk:en-topic-animals': stat(1, [2026, 10, 20]),
+    'sk:en-pattern-this-is': stat(1, [2026, 10, 20]),
   });
   const mathDue = statsOf({
     'mul:3x4': stat(1, [2026, 10, 20]),
@@ -236,6 +283,10 @@ describe('English in daily practice (Phase 6)', () => {
     'mul:4x7': stat(1, [2026, 10, 20]),
     'div:12/3': stat(1, [2026, 10, 20]),
     'div:20/4': stat(1, [2026, 10, 20]),
+    'mul:5x4': stat(1, [2026, 10, 20]),
+    'mul:5x5': stat(1, [2026, 10, 20]),
+    'mul:5x6': stat(1, [2026, 10, 20]),
+    'mul:5x7': stat(1, [2026, 10, 20]),
   });
 
   it('locked island (default and explicit): no English items', () => {
@@ -251,11 +302,15 @@ describe('English in daily practice (Phase 6)', () => {
     }
   });
 
-  it('unlocked island: at most 2 English items, the day stays full', () => {
+  it('unlocked island: at most 3 English items, the day stays full', () => {
+    // 12 math + 4 English due; at seed 1 the uncapped pick holds 4 English, so
+    // the cap trims one.
     const stats = statsOf({ ...enDue, ...mathDue });
-    const set = planDailySet({ stats, today: TODAY, seed: 7, islandUnlocked: true });
+    delete stats['mul:5x6'];
+    delete stats['mul:5x7'];
+    const set = planDailySet({ stats, today: TODAY, seed: 1, islandUnlocked: true });
     expect(set).toHaveLength(DAILY_LENGTH);
-    expect(set.filter((k) => k.startsWith('sk:en-'))).toHaveLength(2);
+    expect(set.filter((k) => k.startsWith('sk:en-'))).toHaveLength(3);
   });
 
   it('3A: at most 1 trace item per day, the day stays full', () => {
@@ -275,9 +330,9 @@ describe('English in daily practice (Phase 6)', () => {
     expect(sawTrace).toBe(true);
   });
 
-  it('unlocked island with only English learned: the day is 2 items, both English', () => {
+  it('unlocked island with only English learned: the day is 3 items, all English', () => {
     const set = planDailySet({ stats: enDue, today: TODAY, seed: 7, islandUnlocked: true });
-    expect(set).toHaveLength(2);
+    expect(set).toHaveLength(3);
     expect(set.every((k) => k.startsWith('sk:en-'))).toBe(true);
   });
 
@@ -365,6 +420,10 @@ describe('Look 1 in daily practice (two-modes Phase 4)', () => {
     'mul:4x7': stat(1, [2026, 10, 20]),
     'div:12/3': stat(1, [2026, 10, 20]),
     'div:20/4': stat(1, [2026, 10, 20]),
+    'mul:5x4': stat(1, [2026, 10, 20]),
+    'mul:5x5': stat(1, [2026, 10, 20]),
+    'mul:5x6': stat(1, [2026, 10, 20]),
+    'mul:5x7': stat(1, [2026, 10, 20]),
   });
   const cecDue = statsOf({
     'sk:en-letters-a-d': stat(1, [2026, 10, 20]),
@@ -379,7 +438,7 @@ describe('Look 1 in daily practice (two-modes Phase 4)', () => {
     expect(set).not.toContain('sk:en-look-phonics-initial');
     expect(set.filter((k) => k.startsWith('sk:en-look-'))).toHaveLength(0);
     // The two CEC skills are the only English keys the open island may serve;
-    // the seed-7 draw picks one of them into the day (the cap is 2).
+    // the seed-7 draw picks at least one of them into the day (the cap is 3).
     const cec = set.filter((k) => k.startsWith('sk:en-') && !k.startsWith('sk:en-look-'));
     expect(cec.length).toBeGreaterThan(0);
     expect(cec.length).toBeLessThanOrEqual(2);
@@ -393,17 +452,17 @@ describe('Look 1 in daily practice (two-modes Phase 4)', () => {
     expect(set.filter((k) => k.startsWith('sk:en-look-')).length).toBeGreaterThan(0);
   });
 
-  it('both gates open: English items (CEC + Look together) cap at 2', () => {
+  it('both gates open: English items (CEC + Look together) cap at 3', () => {
     const stats = statsOf({ ...lookDue, ...cecDue, ...mathDue });
     const set = planDailySet({
       stats,
       today: TODAY,
-      seed: 7,
+      seed: 1,
       islandUnlocked: true,
       lookUnlocked: true,
     });
     expect(set).toHaveLength(DAILY_LENGTH);
-    expect(set.filter((k) => k.startsWith('sk:en-'))).toHaveLength(2);
+    expect(set.filter((k) => k.startsWith('sk:en-'))).toHaveLength(3);
   });
 
   it('both gates locked: the deck equals the math-only deck', () => {

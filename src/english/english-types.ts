@@ -336,5 +336,7 @@ export interface EnglishPack {
   readonly stage?: number;
   readonly book?: EnglishBookId;
   readonly items: readonly EnglishItem[];
+  /** The book stage each item belongs to, index for index (the `items` part sends it). */
+  readonly itemStages?: readonly number[];
   readonly images?: Readonly<Record<string, string>>;
 }

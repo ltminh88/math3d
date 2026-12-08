@@ -1,4 +1,4 @@
-// Lesson mode runs (phase 06): one lesson's 6 items through the shared practice run loop.
+// Lesson mode runs (phase 06): one lesson's 10 items through the shared practice run loop.
 // A run introduces untaught skills (unlike daily) and pays +5 coins per correct answer
 // (R285/R286: tiered — 2 on a second try, none from the third), no streak, no finish
 // bonus. The finish screen shows the lesson's stars before/after,
@@ -31,7 +31,7 @@ import { showToast } from './toast-and-persist';
 
 /** Deterministic run seed per (lesson, profile, total attempts on the lesson's
  * skills): a replay re-plans once the previous round's attempts are recorded,
- * so "Luyện lại bài này" never deals the same 6 items back-to-back. */
+ * so "Luyện lại bài này" never deals the same 10 items back-to-back. */
 export function lessonSeed(lessonN: number, profileId: string, totalAttempts: number): number {
   let h = 0x811c9dc5;
   const s = `${profileId}:lesson:${lessonN}:attempts:${totalAttempts}`;

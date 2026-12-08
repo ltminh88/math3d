@@ -22,11 +22,11 @@ type SignKey = 'cmpLt' | 'cmpEq' | 'cmpGt';
 
 const signOf = (x: number, y: number): SignKey => (x < y ? 'cmpLt' : x === y ? 'cmpEq' : 'cmpGt');
 
-type FactPair = [TableFact, TableFact];
+export type FactPair = [TableFact, TableFact];
 
 /** Equal-value pairs of the tier's multiplications, split into swapped twins
  *  (2 × 5, 5 × 2) and different factors (2 × 6, 3 × 4). */
-const equalPairs = (tier: SkillTier): { twins: FactPair[]; others: FactPair[] } => {
+export const equalPairs = (tier: SkillTier): { twins: FactPair[]; others: FactPair[] } => {
   const facts = allMulFacts(tier);
   const pairs = facts.flatMap((f) =>
     facts.filter((g) => g.value === f.value && g.expr !== f.expr).map((g): FactPair => [f, g]),

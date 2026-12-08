@@ -16,6 +16,20 @@ describe('createMemoryPackStore', () => {
     expect(await store.load()).toEqual({ passphrase: 'gia-dinh', pack: SYNTHETIC_PACK });
   });
 
+  it('keeps the stages whose images did not load, and drops them on a plain save', async () => {
+    const store = createMemoryPackStore();
+    await store.save('gia-dinh', SYNTHETIC_PACK, [2, 5]);
+    expect(await store.load()).toEqual({
+      passphrase: 'gia-dinh',
+      pack: SYNTHETIC_PACK,
+      missingImageStages: [2, 5],
+    });
+    await store.clearPassphrase();
+    expect((await store.load())?.missingImageStages).toEqual([2, 5]);
+    await store.save('gia-dinh', SYNTHETIC_PACK);
+    expect(await store.load()).toEqual({ passphrase: 'gia-dinh', pack: SYNTHETIC_PACK });
+  });
+
   it('clearPassphrase keeps the pack for offline play', async () => {
     const store = createMemoryPackStore();
     await store.save('gia-dinh', SYNTHETIC_PACK);

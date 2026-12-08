@@ -10,10 +10,25 @@ import type { EnglishPack } from '../english-types';
 export interface StoredEnglishPack {
   readonly passphrase: string;
   readonly pack: EnglishPack;
+  /** Stages whose `images` part did not load last time (asked again on the next load). */
+  readonly missingImageStages?: readonly number[];
 }
 
+const storedOf = (
+  passphrase: string,
+  pack: EnglishPack,
+  missingImageStages?: readonly number[],
+): StoredEnglishPack =>
+  missingImageStages?.length
+    ? { passphrase, pack, missingImageStages: [...missingImageStages] }
+    : { passphrase, pack };
+
 export interface PackStore {
-  save(passphrase: string, pack: EnglishPack): Promise<void>;
+  save(
+    passphrase: string,
+    pack: EnglishPack,
+    missingImageStages?: readonly number[],
+  ): Promise<void>;
   load(): Promise<StoredEnglishPack | null>;
   /** 401: forget the passphrase; the pack stays for offline play. */
   clearPassphrase(): Promise<void>;
@@ -24,14 +39,14 @@ export interface PackStore {
 export function createMemoryPackStore(): PackStore {
   let stored: StoredEnglishPack | null = null;
   return {
-    async save(passphrase, pack) {
-      stored = { passphrase, pack };
+    async save(passphrase, pack, missingImageStages) {
+      stored = storedOf(passphrase, pack, missingImageStages);
     },
     async load() {
       return stored;
     },
     async clearPassphrase() {
-      if (stored) stored = { passphrase: '', pack: stored.pack };
+      if (stored) stored = storedOf('', stored.pack, stored.missingImageStages);
     },
     async clear() {
       stored = null;
@@ -125,11 +140,12 @@ export function createIndexedDbPackStore(packKey = DEFAULT_PACK_KEY): PackStore 
     }
   };
   return {
-    save: (passphrase, pack) => saveStored({ passphrase, pack }),
+    save: (passphrase, pack, missingImageStages) =>
+      saveStored(storedOf(passphrase, pack, missingImageStages)),
     load: loadStored,
     async clearPassphrase() {
       const stored = await loadStored();
-      if (stored) await saveStored({ passphrase: '', pack: stored.pack });
+      if (stored) await saveStored(storedOf('', stored.pack, stored.missingImageStages));
     },
     clear: deleteStored,
   };

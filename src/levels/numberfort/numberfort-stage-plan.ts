@@ -17,7 +17,7 @@ import type { LevelDefinition, LevelLearning } from '../shared/level-types';
 import { levelSkillItem, type ReasoningRoundPlan } from '../shared/reasoning-round-slot';
 import { withBugChoiceRound } from './numberfort-bug-choice-slots';
 
-/** Rounds per numberfort run (a lesson run is six items, as in "Ôn theo bài"). */
+/** Rounds per numberfort run. */
 export const NUMBERFORT_ROUNDS = 6;
 
 /** Numbers to 10 000 + compare (B1, B45, B46). */

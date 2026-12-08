@@ -38,9 +38,9 @@ import { rememberSeen } from './recent-items';
 import { mulberry32 } from './seeded-rng';
 import { skillTierOf } from './skill-tiers';
 
-/** Perfect play needs at most this many 6-item runs per lesson (measured: B4 needs
- * 17 — 36 keys at 6 items per run; the mix lessons need far fewer because their
- * keys are shared with earlier lessons). */
+/** Perfect play needs at most this many runs per lesson (measured with 6-item runs:
+ * B4 needed 17 — 36 keys at 6 items per run; 10-item runs need fewer; the mix
+ * lessons need far fewer because their keys are shared with earlier lessons). */
 export const MAX_WALKTHROUGH_RUNS = 20;
 /** Fixed seed base: the whole walk is deterministic. */
 export const WALKTHROUGH_SEED = 20261124;
@@ -189,7 +189,7 @@ function emptyResult(
 }
 
 /**
- * Plays one lesson perfectly (6-item runs, all correct) until it reaches 3 stars.
+ * Plays one lesson perfectly (lesson-length runs, all correct) until it reaches 3 stars.
  * Mutates `stats` — the chain walk passes the accumulating stats, like a real child
  * who keeps what earlier lessons taught. Returns the lesson's walk result.
  */

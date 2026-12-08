@@ -136,4 +136,25 @@ describe('isEnglishPack', () => {
       false,
     );
   });
+
+  it("checks itemStages: one stage per item, each within the pack's book", () => {
+    const lookItem = {
+      kind: 'letter-pick',
+      skillId: 'en-look-starter-numbers',
+      source: 'pack',
+      prompt: 'zib',
+      choices: ['z', 'w'],
+      answer: 'z',
+    };
+    const wb = { version: 1, book: 'look-wb', items: [lookItem, lookItem] };
+    expect(isEnglishPack({ ...wb, itemStages: [1, 21] })).toBe(true);
+    expect(isEnglishPack({ ...wb, itemStages: [1, 22] })).toBe(false);
+    expect(isEnglishPack({ ...wb, itemStages: [0, 2] })).toBe(false);
+    expect(isEnglishPack({ ...wb, itemStages: [1.5, 2] })).toBe(false);
+    expect(isEnglishPack({ ...wb, itemStages: [1] })).toBe(false);
+    expect(isEnglishPack({ ...wb, itemStages: [1, 2, 3] })).toBe(false);
+    expect(isEnglishPack({ ...wb, itemStages: ['1', 2] })).toBe(false);
+    expect(isEnglishPack({ ...wb, itemStages: { 0: 1, 1: 2 } })).toBe(false);
+    expect(isEnglishPack({ version: 1, items: [], itemStages: [] })).toBe(true);
+  });
 });

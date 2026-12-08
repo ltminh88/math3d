@@ -65,19 +65,13 @@ export const VARIETY_TODO: Readonly<Record<VarietyPhase, readonly string[]>> = {
   // M4 and M5 done: their forms meet the floor and left the list.
   M4: [],
   M5: [],
-  // M6 done (PR pending): all 8 forms meet the floor (≥ 2 shapes,
-  // ≥ 60 distinct per tier) — removed from the list, TODO_CEILING 16 → 8.
+  // M6 done: all 8 forms meet the floor (≥ 2 shapes, ≥ 60 distinct per
+  // tier) — removed from the list.
   M6: [],
-  M7: [
-    'add-sub-mental-round',
-    'add-sub-1000-chain',
-    'add-missing-digit',
-    'add-sub-number-line',
-    'add-sub-match',
-    'mul-chain-operators',
-    'mul-div-zero-one',
-    'table-facts-compare',
-  ],
+  // M7 done: the 8 bare-arithmetic forms meet the floor (≥ 2 shapes,
+  // ≥ 60 distinct per tier) — removed from the list.
+  // add-sub-column already met the floor and was never listed.
+  M7: [],
   // M8 done: the 11 large mul/div forms meet the floor (≥ 2 shapes, ≥ 60
   // distinct per tier) — removed from the list, TODO_CEILING 27 → 16.
   M8: [],

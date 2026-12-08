@@ -10,6 +10,7 @@ import {
   matchPairsVariantOk,
   orderWordsVariantOk,
   pictureFillOk,
+  sentenceBuilderOk,
   wordSearchOk,
 } from './english-pack-shape-checks';
 import type { EnglishBookId, EnglishItem, EnglishPack } from './english-types';
@@ -149,6 +150,8 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
     }
     case 'word-search':
       return wordSearchOk(v);
+    case 'sentence-builder':
+      return sentenceBuilderOk(v);
     default:
       return false;
   }
@@ -157,7 +160,8 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
 /**
  * Pure pack validator: version 1, an items array of well-formed items whose
  * skill ids exist in the pack's book (`cec` when absent), an optional stage
- * within the book (`stage ≤ book.stages`), and optional image data (string
+ * within the book (`stage ≤ book.stages`), optional `itemStages` (one stage of
+ * the book per item, index for index), and optional image data (string
  * map). It checks shape only — never the passphrase, never the content's origin.
  */
 export function isEnglishPack(value: unknown): value is EnglishPack {
@@ -169,9 +173,14 @@ export function isEnglishPack(value: unknown): value is EnglishPack {
   const skillIds: readonly string[] = ENGLISH_BOOKS[book].skillIds;
   if (!Array.isArray(value.items) || !value.items.every((i) => isEnglishItem(i, skillIds)))
     return false;
-  if (value.stage !== undefined) {
-    if (typeof value.stage !== 'number' || !Number.isInteger(value.stage)) return false;
-    if (value.stage < 1 || value.stage > ENGLISH_BOOKS[book].stages) return false;
+  const stages = ENGLISH_BOOKS[book].stages;
+  const inBook = (s: unknown) =>
+    typeof s === 'number' && Number.isInteger(s) && s >= 1 && s <= stages;
+  if (value.stage !== undefined && !inBook(value.stage)) return false;
+  if (value.itemStages !== undefined) {
+    if (!Array.isArray(value.itemStages) || value.itemStages.length !== value.items.length)
+      return false;
+    if (!value.itemStages.every(inBook)) return false;
   }
   if (value.images !== undefined) {
     if (!isRecord(value.images)) return false;

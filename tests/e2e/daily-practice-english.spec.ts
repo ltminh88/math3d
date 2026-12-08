@@ -99,15 +99,15 @@ async function answerEnglishRight(page: Page, tap: boolean): Promise<void> {
   await expect(page.locator('.daily-next')).toBeVisible();
 }
 
-test('unlocked island: at most 2 English items, answerable by tap', async ({ page }, testInfo) => {
+test('unlocked island: at most 3 English items, answerable by tap', async ({ page }, testInfo) => {
   const tap = isTouch(testInfo);
   await boot(page, true);
   await openDaily(page, tap);
   await page.waitForFunction(() => '__daily' in window);
   const state = await dailyState(page);
-  // Three English skills are learned; the Phase 6 cap keeps two.
-  expect(state?.total).toBe(2);
-  for (let i = 0; i < 2; i++) {
+  // Three English skills are learned; the cap of 3 keeps all three.
+  expect(state?.total).toBe(3);
+  for (let i = 0; i < 3; i++) {
     const at = await dailyState(page);
     expect(at?.skillId?.startsWith('en-')).toBe(true);
     await expect(page.locator('.daily-badge')).toContainText('Tiếng Anh');
@@ -118,7 +118,7 @@ test('unlocked island: at most 2 English items, answerable by tap', async ({ pag
     await waitDialogSettled(page);
   }
   await expect(page.locator('#dialog-content')).toContainText('Xong rồi!');
-  // Both played skills recorded one more attempt under sk:en-*.
+  // All three played skills recorded one more attempt under sk:en-*.
   await expect
     .poll(
       async () =>
@@ -129,7 +129,7 @@ test('unlocked island: at most 2 English items, answerable by tap', async ({ pag
           ).length;
         }),
     )
-    .toBe(2);
+    .toBe(3);
 });
 
 test('locked island: no English items are planned', async ({ page }, testInfo) => {

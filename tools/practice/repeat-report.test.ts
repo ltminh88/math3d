@@ -462,8 +462,22 @@ describe('repeat meter guard', () => {
       const seen = runs.reduce((a, r) => a + r.seenInPreviousRuns, 0);
       return items === 0 ? 0 : seen / items;
     };
-    // R188 target: the table lessons under 10% — they are at zero.
-    for (const n of [4, 5, 6, 9, 10, 11, 12]) expect(pct(n, true)).toBe(0);
+    // R188 target: the table lessons under 10%. They were at zero with 6-item
+    // runs; Q41 (10-item lesson runs, 100 items over 10 replays) re-measured
+    // them 2026-12-08 (after M7, #205): B4 0, B5 6, B6 4, B9 5, B10 2, B11 6, B12 6
+    // per 100.
+    // These ceilings may only fall (the no-repeat-from-last-run plan).
+    const tableCeil: Readonly<Record<number, number>> = {
+      4: 0,
+      5: 6 / 100,
+      6: 4 / 100,
+      9: 5 / 100,
+      10: 2 / 100,
+      11: 6 / 100,
+      12: 6 / 100,
+    };
+    for (const [n, ceil] of Object.entries(tableCeil))
+      expect(pct(Number(n), true), `B${n}`).toBeLessThanOrEqual(ceil);
     // Forms alone (no box advance) cut the table lessons by about a third.
     // Toán P8: B4 drops 0.633 → 0.583 — table-facts-compare joins its keys.
     // M1 (R315, phương án b): B4 35/60 → 37/60 — the new pattern-skip-count
@@ -474,7 +488,11 @@ describe('repeat meter guard', () => {
     // B5 measured 24/60 after M1 (was 25/60) — one fewer repeat, the same
     // reshuffle in the good direction. Same ceiling form as M0's T20.
     expect(pct(5, false)).toBeLessThanOrEqual(25 / 60);
-    for (const n of [14, 17, 32, 47, 56, 69, 78]) expect(pct(n, true)).toBe(0);
+    for (const n of [14, 17, 32, 56, 78]) expect(pct(n, true), `B${n}`).toBe(0);
+    // Q41 re-measure (10-item runs): B47 12/100 and B69 2/100 (both 0 with
+    // 6-item runs).
+    expect(pct(47, true)).toBeLessThanOrEqual(12 / 100);
+    expect(pct(69, true)).toBeLessThanOrEqual(2 / 100);
     const over2 = [4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 32, 41, 44, 47, 52, 56, 68, 69, 78];
     // R251: B32 drops out (0.000 with forms off) — the convert split form
     // (+3 prompts per direction) grew the ml pool past the repeat bar.
@@ -484,9 +502,12 @@ describe('repeat meter guard', () => {
     // the time pools it draws through mixOf(66).
     // Toán P9: B78 drops out (0.000) — expr-choose-sign joins it and the
     // missing-digit forms widen the mul/div pools it draws through its mixOf.
-    expect(over2.filter((n) => pct(n, false) > 0.02).length).toBeLessThanOrEqual(16);
-    // With forms + box advance, only the three non-table lessons stay above 2%.
-    expect(over2.filter((n) => pct(n, true) > 0.02).length).toBeLessThanOrEqual(3);
+    // Q41 re-measure (10-item runs): 20 lessons above 2% without box advance
+    // (was 16 with 6-item runs) — only B78 stays at 0; B44 is at 3/100.
+    expect(over2.filter((n) => pct(n, false) > 0.02).length).toBeLessThanOrEqual(20);
+    // With forms + box advance: was 3 (B16, B52, B68) with 6-item runs; 10-item
+    // runs add B5, B6, B9, B11, B12 and B47, so 9.
+    expect(over2.filter((n) => pct(n, true) > 0.02).length).toBeLessThanOrEqual(9);
     expect(pct(8, true)).toBe(0);
     expect(pct(41, true)).toBe(0);
     // B16/B52/B68 have no table facts, so forms cannot move them: same as
@@ -494,9 +515,11 @@ describe('repeat meter guard', () => {
     // 2000/2000 distinct, so B16 drops from 0.300 to 0.117 (measured 2026-12-03).
     // B52 drops 0.2 → 0.033 in Phase 5: the new from-perimeter form for
     // meas-area-square widens its pool.
-    expect(pct(16, true)).toBeLessThanOrEqual(7 / 60);
-    expect(pct(52, true)).toBeLessThanOrEqual(2 / 60);
-    expect(pct(68, true)).toBeLessThanOrEqual(3 / 60);
+    // Q41 re-measure (10-item runs, 100 items): B16 25, B52 20, B68 22 per 100
+    // (6-item ceilings were 7/60, 2/60, 3/60).
+    expect(pct(16, true)).toBeLessThanOrEqual(25 / 100);
+    expect(pct(52, true)).toBeLessThanOrEqual(20 / 100);
+    expect(pct(68, true)).toBeLessThanOrEqual(22 / 100);
   });
 });
 

@@ -125,11 +125,11 @@ test('B66 set-clock: drag minute then hour hands, Xong, run finishes', async ({ 
   if (touch) await done.tap();
   else await done.click();
   await expect(row).toHaveClass(/kit-step--done/);
-  // The run advances and finishes through the shared solver (5 items left).
+  // The run advances and finishes through the shared solver (9 items left).
   const next = panel.locator('.daily-next');
   if (touch) await next.tap();
   else await next.click();
-  expect(await playLessonRun(page, touch)).toBe(5);
+  expect(await playLessonRun(page, touch)).toBe(9);
   await expect(panel).toContainText('Xong bài 66!');
 });
 

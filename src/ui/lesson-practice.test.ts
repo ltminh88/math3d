@@ -52,8 +52,8 @@ describe('lessonSeed', () => {
       second,
       mulberry32(lessonSeed(lessonN, 'p1', totalAttempts(lessonN, second))),
     );
-    expect(run1).toHaveLength(6);
-    expect(run2).toHaveLength(6);
+    expect(run1).toHaveLength(10);
+    expect(run2).toHaveLength(10);
     expect(run2.some((key, i) => key !== run1[i])).toBe(true);
   });
 });
