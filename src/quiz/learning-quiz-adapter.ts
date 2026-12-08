@@ -153,8 +153,10 @@ export interface PlannerContext {
   table: number;
   stats: Readonly<Record<FactKey, FactStat | undefined>>;
   sessionNo: number;
-  /** Fingerprints the previous Milo run and this run showed (bridge mode only). */
+  /** Fingerprints the previous Milo run (bridge mode only). */
   avoid?: readonly number[];
+  /** Fingerprints this Milo run showed, for ordering only (bridge mode only). */
+  shown?: readonly number[];
 }
 
 export interface QuizPlanner {
@@ -184,7 +186,7 @@ export function createQuizPlanner(rng: Rng): QuizPlanner {
       };
       if (planTable !== ctx.table || !plan.some((k) => k !== lastKey)) replan();
       const pool = quizFactPool(ctx.table).pool;
-      const key = pickMiloQuestion(plan, lastKey, ctx.stats, ctx.avoid, pool, rng);
+      const key = pickMiloQuestion(plan, lastKey, ctx.stats, ctx.avoid, ctx.shown ?? [], pool, rng);
       return buildQuizQuestion(
         key,
         { mode: ctx.mode, table: ctx.table, stat: ctx.stats[key] },

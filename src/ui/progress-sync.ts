@@ -4,11 +4,10 @@
 // (pending-session-commits.ts); every other change is written at once. Writes run in order
 // through one queue.
 import type { FactKey } from '../learning/fact-key';
-import { type LastRun, lastRunItems } from '../learning/last-run-items';
 import type { SessionDelta } from '../learning/learning-types';
 import type { QuestionOutcome, SessionResult } from '../learning/session-recorder';
 import { createQuizPlanner } from '../quiz/learning-quiz-adapter';
-import { miloBridgeFingerprint } from '../quiz/milo-bridge-pick';
+import { createMiloBridgeRun } from '../quiz/milo-bridge-run';
 import type { Question, QuizMode } from '../quiz/question-types';
 import {
   createQuizAnswerBatch,
@@ -38,8 +37,8 @@ let onProfileSwitched: (before: LearnerKind) => void = () => {};
 let heldLearner: LearnerKind = 'grade3';
 // Math.random is seeded in parity runs, so quiz content stays deterministic there.
 const planner = createQuizPlanner(Math.random);
-/** Milo's current bridge run (`${profile}:milo`): its LastRun, the fingerprints it showed, and whose profile it belongs to. A run starts on the dialog's first question (lastKey '') and ends when the dialog closes; the next bridge question starts a fresh one. */
-let milo: { run: LastRun; shown: number[]; profile: string } | null = null;
+/** Milo's current bridge run (`${profile}:milo`); see milo-bridge-run.ts. */
+const miloRun = createMiloBridgeRun();
 
 function reportFailure(err: unknown): void {
   console.error('Saving progress failed', err);
@@ -104,30 +103,20 @@ export const connectedStore = (): GameStore | undefined => store;
 
 export function nextQuizQuestion(mode: QuizMode, lastKey: string): Question {
   const profileId = store?.getSnapshot().profile.id;
-  if (
-    mode === 'bridge' &&
-    profileId !== undefined &&
-    (lastKey === '' || milo?.profile !== profileId)
-  ) {
-    milo = { run: lastRunItems.begin(`${profileId}:milo`), shown: [], profile: profileId };
-  }
+  if (mode === 'bridge' && profileId !== undefined)
+    miloRun.beginIfNeeded(profileId, lastKey === '');
   const question = planner.next(
     {
       mode,
       table: gameState.progress.table,
       stats: store?.getSnapshot().factStats ?? {},
       sessionNo: store?.nextSessionNo() ?? 1,
-      avoid: mode === 'bridge' && milo ? [...milo.run.previous, ...milo.shown] : undefined,
+      avoid: mode === 'bridge' ? miloRun.avoid : undefined,
+      shown: mode === 'bridge' ? miloRun.shown : undefined,
     },
     lastKey,
   );
-  if (mode === 'bridge' && milo) {
-    const fp = miloBridgeFingerprint(question);
-    if (fp !== undefined) {
-      milo.shown.push(fp);
-      milo.run.record(fp);
-    }
-  }
+  if (mode === 'bridge') miloRun.record(question);
   return question;
 }
 

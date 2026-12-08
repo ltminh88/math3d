@@ -2,9 +2,14 @@
 // time Milo asks at a bridge until the dialog closes). A bridge question
 // asks the fact itself — pick the expression for it — so its fingerprint is
 // the fact under its plain form; word problems have no table fact and are
-// never recorded. The pick spends no rng when there is nothing fresh to
-// steer toward, so a fully avoided pool draws exactly as before.
+// never recorded. The pick, in order: a planned fact outside the previous
+// run (this run's questions and seen forms only order it, never exclude
+// it), a pool fact the child has already met (Leitner-introduced), and
+// finally the oldest planned fact by recency. With no previous run the
+// pick is exactly the old one, and the oldest fallback spends no rng.
+
 import type { FactKey } from '../learning/fact-key';
+import { mergeAvoid } from '../learning/last-run-items';
 import type { FactStat } from '../learning/learning-types';
 import { pick, type Rng } from '../learning/seeded-rng';
 import {
@@ -30,53 +35,92 @@ export function miloBridgeFingerprint(q: {
 }
 
 /**
- * Picks the next planned fact for a Milo bridge question: a fact whose
- * question is in neither its seen forms nor `avoid` (the previous Milo run
- * plus this run), then one not in `avoid`. Undefined when the plan holds
- * no question outside `avoid` — or when there is no Milo run (`avoid`
- * undefined) and the caller should use the old pick.
+ * Picks the next planned fact for a Milo bridge question: one outside the
+ * previous run, ordered so a question this run already showed comes last,
+ * then one seen before; plan order is kept inside each group. Undefined
+ * when the plan holds no question outside the previous run — or when there
+ * is no Milo run (`avoid` undefined) and the caller should use the old pick.
  */
 export function pickMiloFact(
   plan: readonly FactKey[],
   lastKey: string,
   stats: Readonly<Record<FactKey, FactStat | undefined>>,
   avoid: readonly number[] | undefined,
+  shown: readonly number[],
 ): FactKey | undefined {
   if (avoid === undefined) return undefined;
   const fp = miloFactFingerprint;
   const cands = plan.filter((k) => k !== lastKey);
-  const fresh = cands.filter(
-    (k) => !(stats[k]?.seen ?? []).includes(fp(k)) && !avoid.includes(fp(k)),
-  );
-  const notLastRun = cands.filter((k) => !avoid.includes(fp(k)));
-  return fresh[0] ?? notLastRun[0];
+  const outside = cands.filter((k) => !avoid.includes(fp(k)));
+  if (outside.length === 0) return undefined;
+  const rank = (k: FactKey): number =>
+    (shown.includes(fp(k)) ? 2 : 0) + ((stats[k]?.seen ?? []).includes(fp(k)) ? 1 : 0);
+  return [...outside].sort((a, b) => rank(a) - rank(b))[0];
+}
+
+/**
+ * The oldest planned fact by recency: seen forms, then the previous run,
+ * then this run — the order `mergeAvoid` keeps. Used only when every
+ * planned fact is in the previous run, so a question this run already
+ * showed comes back only after one the previous run showed but this run
+ * has not.
+ */
+function pickOldestMiloFact(
+  plan: readonly FactKey[],
+  lastKey: string,
+  stats: Readonly<Record<FactKey, FactStat | undefined>>,
+  avoid: readonly number[],
+  shown: readonly number[],
+): FactKey | undefined {
+  const fp = miloFactFingerprint;
+  const cands = plan.filter((k) => k !== lastKey);
+  if (cands.length === 0) return undefined;
+  const seen = [...new Set(cands.flatMap((k) => stats[k]?.seen ?? []))];
+  const order = mergeAvoid(seen, avoid, shown);
+  const rank = (k: FactKey): number => {
+    const i = order.indexOf(fp(k));
+    return i === -1 ? Number.POSITIVE_INFINITY : i;
+  };
+  return [...cands].sort((a, b) => rank(a) - rank(b))[0];
 }
 
 /**
  * Picks the next Milo bridge fact. With a Milo run (`avoid` defined): a
- * planned fact outside the avoid list first, then a pool fact outside it
- * (rng, a never-seen one before one seen before), then the old plan pick.
- * The picked plan fact leaves the plan; a pool fact is not in it, so the
- * plan is left alone. With no avoid — or a fully avoided pool — the pick
- * is exactly the old one, so no rng is spent then.
+ * planned fact outside the previous run first, then a pool fact the child
+ * has already met (never one Leitner has not introduced yet), then the
+ * oldest planned fact. The picked plan fact leaves the plan; a pool fact
+ * is not in it, so the plan is left alone. With no avoid — or an empty
+ * plan — the pick is exactly the old one, so no rng is spent then.
  */
 export function pickMiloQuestion(
   plan: FactKey[],
   lastKey: string,
   stats: Readonly<Record<FactKey, FactStat | undefined>>,
   avoid: readonly number[] | undefined,
+  shown: readonly number[],
   pool: readonly FactKey[],
   rng: Rng,
 ): FactKey {
+  const fp = miloFactFingerprint;
   if (avoid !== undefined) {
-    const milo = pickMiloFact(plan, lastKey, stats, avoid);
-    if (milo !== undefined) {
-      plan.splice(plan.indexOf(milo), 1);
-      return milo;
+    const planned = pickMiloFact(plan, lastKey, stats, avoid, shown);
+    if (planned !== undefined) {
+      plan.splice(plan.indexOf(planned), 1);
+      return planned;
     }
-    const outside = pool.filter((k) => k !== lastKey && !avoid.includes(miloFactFingerprint(k)));
-    const fresh = outside.filter((k) => !(stats[k]?.seen ?? []).includes(miloFactFingerprint(k)));
-    if (outside.length > 0) return pick(rng, fresh.length > 0 ? fresh : outside);
+    const outside = pool.filter(
+      (k) =>
+        k !== lastKey &&
+        !avoid.includes(fp(k)) &&
+        !shown.includes(fp(k)) &&
+        (stats[k]?.attempts ?? 0) > 0,
+    );
+    if (outside.length > 0) return pick(rng, outside);
+    const oldest = pickOldestMiloFact(plan, lastKey, stats, avoid, shown);
+    if (oldest !== undefined) {
+      plan.splice(plan.indexOf(oldest), 1);
+      return oldest;
+    }
   }
   const idx = plan.findIndex((k) => k !== lastKey);
   const [key] = plan.splice(idx === -1 ? 0 : idx, 1) as [FactKey];
