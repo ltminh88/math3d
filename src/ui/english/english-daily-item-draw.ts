@@ -9,6 +9,7 @@ import { unitForSkill } from '../../english/content/units';
 import { type FreshEnglishItem, freshEnglishItem } from '../../english/engine/fresh-english-item';
 import { kindsForSkill } from '../../english/engine/item-planner';
 import type { EnglishItemKind, EnglishSkillId } from '../../english/english-types';
+import { mergeAvoid } from '../../learning/last-run-items';
 import type { Rng } from '../../learning/seeded-rng';
 import { skillTierOf } from '../../learning/skill-tiers';
 import { englishBookOfSkill } from './english-daily-outcome';
@@ -18,11 +19,21 @@ export function drawDailyEnglishItem(
   box: number,
   rng: Rng,
   seen: readonly number[],
+  /** What the previous daily run showed: drawn last, like the skill's own `seen`. */
+  previous: readonly number[] = [],
 ): FreshEnglishItem {
   const unit =
     englishBookOfSkill(skillId) === 'cec' ? unitForSkill(skillId) : lookUnitForSkill(skillId);
   const kinds = kindsForSkill(skillId);
   if (kinds.length === 0) throw new Error('mountEnglishDailyItem: no daily kind');
   const kind = kinds[Math.floor(rng() * kinds.length)] as EnglishItemKind;
-  return freshEnglishItem(skillId, kind, skillTierOf({ box }), unit, rng, {}, seen);
+  return freshEnglishItem(
+    skillId,
+    kind,
+    skillTierOf({ box }),
+    unit,
+    rng,
+    {},
+    mergeAvoid(seen, previous, []),
+  );
 }

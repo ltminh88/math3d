@@ -56,11 +56,13 @@ export function mountEnglishDailyItem(opts: {
   rng: Rng;
   /** Fingerprints the child saw lately (the skill's `seen`, then this run's shown). */
   seen: readonly number[];
+  /** What the previous daily run showed: drawn last, like `seen`. */
+  previous?: readonly number[];
   signal: AbortSignal;
   cb: EnglishDailyItemCallbacks;
 }): { destroy(): void; readonly fingerprint: number } {
-  const { skillId, box, isLast, rng, seen, signal, cb } = opts;
-  const { item, fingerprint } = drawDailyEnglishItem(skillId, box, rng, seen);
+  const { skillId, box, isLast, rng, seen, previous, signal, cb } = opts;
+  const { item, fingerprint } = drawDailyEnglishItem(skillId, box, rng, seen, previous);
   const budget = new StepMissBudget();
   const startedAt = performance.now();
   const wrongAnswers: number[] = [];

@@ -102,9 +102,13 @@ export async function renderEnglishItemStep(
     isLast,
     rng: run.rng,
     seen: [...(stat?.seen ?? []), ...run.shown],
+    previous: run.lastRun.previous,
     signal: run.signal.signal,
     cb,
   });
   run.shown.push(mounted.fingerprint);
+  // Recorded at show time, mirroring the maths skill step: a run left early
+  // still counts as the previous run.
+  run.lastRun.record(mounted.fingerprint);
   run.current = { destroy: () => mounted.destroy(), missed: () => null };
 }

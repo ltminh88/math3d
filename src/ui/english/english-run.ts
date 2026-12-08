@@ -17,6 +17,7 @@ import { createItemPlanner, type PlannedRound } from '../../english/engine/item-
 import { plannerForUnit } from '../../english/engine/scripted-planner';
 import type { EnglishBook } from '../../english/english-books';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english/english-types';
+import { NO_LAST_RUN } from '../../learning/last-run-items';
 import { type RewardPolicy, runBonusOf } from '../../learning/reward-policy';
 import type { LevelLearning } from '../../levels/shared/level-types';
 import { appSettings } from '../../store/app-settings';
@@ -234,6 +235,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
         bookId: port.book.id,
         reviewUnitFor: (skillId) => unitForSkill(port.book, port.stage, skillId),
         learning,
+        lastRun: learning.lastRun ?? NO_LAST_RUN,
         packItems: pack.items(),
         packRefItems: pack.refItems(),
         packGate: { stage: port.stage, itemStages: pack.itemStages() },

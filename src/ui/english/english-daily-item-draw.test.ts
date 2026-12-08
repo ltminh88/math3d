@@ -72,3 +72,26 @@ describe('englishDailyOutcome carries the seen fingerprint', () => {
     expect(recorder.finish(true).local[skillKey(skillId)]?.seen).toEqual([4242]);
   });
 });
+
+describe('drawDailyEnglishItem avoids the previous run', () => {
+  it.each(['en-words-a-d', 'en-look-u1-words'] as EnglishSkillId[])(
+    '%s: the same seed with the first item in previous draws a different item',
+    (skillId) => {
+      const first = drawDailyEnglishItem(skillId, 1, mulberry32(SAME_DAY_SEED), []);
+      const second = drawDailyEnglishItem(
+        skillId,
+        1,
+        mulberry32(SAME_DAY_SEED),
+        [],
+        [first.fingerprint],
+      );
+      expect(second.fingerprint).not.toBe(first.fingerprint);
+    },
+  );
+
+  it('an empty previous draws exactly as before', () => {
+    const a = drawDailyEnglishItem('en-words-a-d', 1, mulberry32(SAME_DAY_SEED), []);
+    const b = drawDailyEnglishItem('en-words-a-d', 1, mulberry32(SAME_DAY_SEED), [], []);
+    expect(b.fingerprint).toBe(a.fingerprint);
+  });
+});

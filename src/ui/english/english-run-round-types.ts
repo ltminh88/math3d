@@ -7,6 +7,7 @@ import type {
   EnglishSkillId,
   EnglishUnit,
 } from '../../english/english-types';
+import type { LastRun } from '../../learning/last-run-items';
 import type { RewardPolicy } from '../../learning/reward-policy';
 import type { LevelLearning } from '../../levels/shared/level-types';
 import type { EnglishRunLive } from './english-run';
@@ -28,6 +29,8 @@ export interface EnglishRoundContext {
    */
   readonly reviewUnitFor?: (skillId: EnglishSkillId) => EnglishUnit;
   readonly learning: LevelLearning;
+  /** The run's previous run in this scope: its items come last in the draw order. */
+  readonly lastRun: LastRun;
   readonly packItems: EnglishItem[];
   /** `packItems` with their `img:` refs, index for index: what pick and fingerprints read. */
   readonly packRefItems: EnglishItem[];
