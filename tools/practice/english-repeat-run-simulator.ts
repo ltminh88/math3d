@@ -14,6 +14,7 @@ import { plannerForUnit } from '../../src/english/engine/scripted-planner';
 import type { EnglishBook } from '../../src/english/english-books';
 import type { EnglishBookId, EnglishItem, EnglishUnit } from '../../src/english/english-types';
 import { type FactKey, skillKey } from '../../src/learning/fact-key';
+import { createLastRunItems, mergeAvoid } from '../../src/learning/last-run-items';
 import { rememberSeen } from '../../src/learning/recent-items';
 import { mulberry32, type Rng } from '../../src/learning/seeded-rng';
 import { type SkillTier, skillTierOf } from '../../src/learning/skill-tiers';
@@ -65,8 +66,14 @@ export function simulateEnglishStageRuns(
   const earlier = reviewApplies ? earlierSkillIds(book, stage) : undefined;
   const stats = syntheticStats([...new Set([...own, ...(earlier ?? [])])].map(skillKey));
   const rng = mulberry32(REPEAT_SEED + stage);
+  // One store for the whole simulation, like the game keeps one per child:
+  // each session begins its stage scope, reads the previous run and records
+  // every item it shows. `generateDraw` ignores `seen`, so the numbers this
+  // also reports stay exactly as they were.
+  const lastRunItems = createLastRunItems(null);
   const out: number[][] = [];
   for (let sessionNo = 1; sessionNo <= runs; sessionNo++) {
+    const lastRun = lastRunItems.begin(`english:${book.id}:${stage}`);
     const planner = plannerForUnit(unit, () =>
       createItemPlanner({ skills: own, stats, seed: sessionNo, rounds, earlierSkills: earlier }),
     );
@@ -80,9 +87,15 @@ export function simulateEnglishStageRuns(
         tier: skillTierOf(stats[key]),
         unit: planned.source === 'review' ? unitForSkill(book, stage, planned.skillId) : unit,
         rng,
-        seen: [...(stats[key]?.seen ?? []), ...shown.map((s) => s.fp)],
+        seen: mergeAvoid(
+          stats[key]?.seen ?? [],
+          lastRun.previous,
+          shown.map((s) => s.fp),
+        ),
       });
-      shown.push({ key, fp: englishItemFingerprint(item) });
+      const fp = englishItemFingerprint(item);
+      shown.push({ key, fp });
+      lastRun.record(fp);
       last = planned;
     }
     for (const { key, fp } of shown) {

@@ -147,3 +147,28 @@ describe('English repeat rows (after E2)', () => {
     300000,
   );
 });
+
+describe('English last-run overlap', () => {
+  it('LOOK stage 12 replays with zero overlap against the previous run', () => {
+    const row = englishStageRow(look, 12, freshDraw);
+    expect(row.lastRun).toBe(0);
+  });
+
+  it('CEC stage 39 (letter stage) replays with zero overlap against the previous run', () => {
+    const row = englishStageRow(cec, 39, freshDraw);
+    expect(row.lastRun).toBe(0);
+  });
+
+  it('every stage overlaps the previous run only where the slot pool forces it', () => {
+    const rows = JSON.parse(buildEnglishRepeatReport(freshDraw, AFTER).json).rows as {
+      book: string;
+      stage: number;
+      lastRun: number;
+      forcedLast: number;
+    }[];
+    const over = rows
+      .filter((r) => r.lastRun > r.forcedLast)
+      .map((r) => `${r.book} ${r.stage}: ${r.lastRun} > ${r.forcedLast}`);
+    expect(over).toEqual([]);
+  }, 120000);
+});

@@ -4,6 +4,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { EnglishSkillId } from '../english/english-types';
 import type { FactKey } from '../learning/fact-key';
+import { NO_LAST_RUN } from '../learning/last-run-items';
 import { newFactStat } from '../learning/leitner-box';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { PracticeRunState } from './practice-run';
@@ -33,6 +34,7 @@ describe('renderEnglishItemStep (seen)', () => {
       },
       alreadyCounted: false,
       kind: 'daily',
+      lastRun: NO_LAST_RUN,
       rng: mulberry32(1),
       signal: new AbortController(),
       shown: [5],

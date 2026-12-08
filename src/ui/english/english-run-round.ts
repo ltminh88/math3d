@@ -12,6 +12,7 @@ import { freshPlannedItem } from '../../english/engine/fresh-english-item';
 import { pickPackItem } from '../../english/engine/pack-item-pick';
 import type { EnglishItem } from '../../english/english-types';
 import { skillKey } from '../../learning/fact-key';
+import { mergeAvoid } from '../../learning/last-run-items';
 import { rewardPolicyFor } from '../../learning/reward-policy';
 import { traceTier } from '../../learning/scoring';
 import type { QuestionOutcome } from '../../learning/session-recorder';
@@ -38,8 +39,9 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     planned.source === 'review' ? (ctx.reviewUnitFor?.(planned.skillId) ?? ctx.unit) : ctx.unit;
   // A stored pack item joins when its skill + kind (and picture fill or not) match the
   // round and it belongs to this stage or an earlier one, preferring one this child has
-  // not seen yet so surplus items rotate in.
-  const seen = [...(stat?.seen ?? []), ...ctx.shown];
+  // not seen yet so surplus items rotate in. The previous run's items come last:
+  // they return only after older ones, and this run's never before them.
+  const seen = mergeAvoid(stat?.seen ?? [], ctx.lastRun.previous, ctx.shown);
   const packIndex = pickPackItem(ctx.packRefItems, ctx.usedPack, planned, seen, ctx.packGate);
   let item: EnglishItem;
   if (packIndex >= 0) {
@@ -54,6 +56,8 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     packIndex >= 0 ? (ctx.packRefItems[packIndex] as EnglishItem) : item,
   );
   ctx.shown.push(seenFingerprint);
+  // Recorded at show time: a run left early still counts as the previous run.
+  ctx.lastRun.record(seenFingerprint);
   const budget = new StepMissBudget();
   const startedAt = performance.now();
   const wrongAnswers: number[] = [];
