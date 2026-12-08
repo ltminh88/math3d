@@ -119,6 +119,31 @@ describe('last-run lists in device storage', () => {
     expect(stored(storage)).toEqual({ s: [1] });
   });
 
+  it('full storage that frees up again: the stored list wins over the memory copy', () => {
+    const storage = memoryStorage();
+    let full = true;
+    const flaky: StartCountStorage = {
+      getItem: (key) => storage.getItem(key),
+      setItem: (key, value) => {
+        if (full) throw new Error('QuotaExceededError');
+        storage.setItem(key, value);
+      },
+    };
+    const items = createLastRunItems(flaky);
+    items.begin('s').record(1);
+    full = false;
+    items.begin('s').record(2);
+    expect(items.begin('s').previous).toEqual([2]);
+    expect(stored(storage)).toEqual({ s: [2] });
+  });
+
+  it('a stored list longer than the cap reads back as its newest items', () => {
+    const storage = memoryStorage();
+    const long = Array.from({ length: 45 }, (_, i) => i);
+    storage.data.set(LAST_RUN_ITEMS_STORAGE_KEY, JSON.stringify({ s: long }));
+    expect(createLastRunItems(storage).begin('s').previous).toEqual(long.slice(-40));
+  });
+
   it('no storage at all (node, private mode) keeps the lists in memory', () => {
     const items = createLastRunItems(null);
     items.begin('s').record(3);
