@@ -50,6 +50,8 @@ export interface RunRecord {
   inRunRepeats: number;
   /** Distinct items whose signature appeared in any of the previous K runs. */
   seenInPreviousRuns: number;
+  /** Distinct items whose signature appeared in the run right before (window 1). */
+  overlapWithLastRun: number;
 }
 
 /** Turns raw per-run signature lists into repeat records (window K = 5). */
@@ -67,7 +69,15 @@ export function recordRuns(runs: readonly (readonly string[])[], k = REPEAT_WIND
     for (const h of history.slice(-k)) for (const s of h) prev.add(s);
     let seenPrev = 0;
     for (const s of seen) if (prev.has(s)) seenPrev++;
-    out.push({ items: [...items], inRunRepeats: inRun, seenInPreviousRuns: seenPrev });
+    const last = history[history.length - 1];
+    let lastRun = 0;
+    if (last) for (const s of seen) if (last.has(s)) lastRun++;
+    out.push({
+      items: [...items],
+      inRunRepeats: inRun,
+      seenInPreviousRuns: seenPrev,
+      overlapWithLastRun: lastRun,
+    });
     history.push(seen);
   }
   return out;
