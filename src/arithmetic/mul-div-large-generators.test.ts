@@ -89,6 +89,15 @@ function checkCompare(i: PracticeItem): void {
   expect(Number(correct[0]?.label.params?.n)).toBe(want);
 }
 
+/** M7 (T28): a classmate's claimed result — Đúng exactly when it is the true value. */
+const checkClaim = (i: PracticeItem): void => {
+  const step = stepAt(i, 0);
+  if (step.kind !== 'verdict') throw new Error(`${i.story.key} step is not a verdict`);
+  const truth = evalExpr(s(i, 'expr'));
+  expect(step.answer).toBe(p(i, 'shown') === truth);
+  if (!step.answer) expect(step.fix?.answer).toBe(truth);
+};
+
 const ORACLE: Record<string, (i: PracticeItem) => void> = {
   mulCalc: (i) => expect(last(i)).toBe(p(i, 'a') * p(i, 'b')),
   divCalc: (i) => {
@@ -103,6 +112,7 @@ const ORACLE: Record<string, (i: PracticeItem) => void> = {
   },
   mentalCalc: (i) => expect(last(i)).toBe(evalExpr(s(i, 'expr'))),
   chainCalc: (i) => expect(last(i)).toBe(evalExpr(s(i, 'expr'))),
+  chainCheck: checkClaim,
   wpMulTimesRice: (i) => expect(last(i)).toBe(p(i, 'a') * p(i, 'b')),
   wpMulTimesBooks: (i) => expect(last(i)).toBe(p(i, 'a') * p(i, 'b')),
   wpMulTimesStudents: (i) => expect(last(i)).toBe(p(i, 'a') * p(i, 'b')),

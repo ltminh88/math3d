@@ -169,7 +169,7 @@ test('column-calc: B2 reaches the column skill, its scene draws, digits + carry 
     if (!state) throw new Error('lesson hook missing');
     if (state.index >= state.total) {
       runs++;
-      if (runs >= 8) throw new Error('add-sub-column not found in 8 B2 replays');
+      if (runs >= 40) throw new Error('add-sub-column not found in 8 B2 replays');
       const replay = page.locator('#lesson-replay');
       if (touch) await replay.tap();
       else await replay.click();
@@ -235,7 +235,7 @@ test('missing-digit-column: B55 reaches sub-4digit at T2+, its "?" scene draws a
     if (!state) throw new Error('lesson hook missing');
     if (state.index >= state.total) {
       runs++;
-      if (runs >= 8) throw new Error('sub-4digit missing-digit item not found in 8 B55 replays');
+      if (runs >= 40) throw new Error('sub-4digit missing-digit item not found in 40 B55 replays');
       const replay = page.locator('#lesson-replay');
       if (touch) await replay.tap();
       else await replay.click();
@@ -251,7 +251,7 @@ test('missing-digit-column: B55 reaches sub-4digit at T2+, its "?" scene draws a
     // The sub-4digit item: the column and missing-digit forms draw the
     // scene, the other forms do not. The missing-digit form is the one whose
     // story asks for the missing digit (verified offline with lessonSeed +
-    // planLessonRun: it appears in replay 2 of the pinned profile).
+    // planLessonRun: the form is drawn in roughly 1 of 9 replays, so the cap is 40).
     const scene = panel.locator('.daily-scene svg.dialog-scene');
     if ((await scene.count()) === 0) {
       await solveSkillItem(page, touch);
@@ -325,7 +325,7 @@ test('column form: B63 reaches add-5digit at T2+, its 5-column scene draws and s
     if (!state) throw new Error('lesson hook missing');
     if (state.index >= state.total) {
       runs++;
-      if (runs >= 8) throw new Error('add-5digit column item not found in 8 B63 replays');
+      if (runs >= 40) throw new Error('add-5digit column item not found in 8 B63 replays');
       const replay = page.locator('#lesson-replay');
       if (touch) await replay.tap();
       else await replay.click();

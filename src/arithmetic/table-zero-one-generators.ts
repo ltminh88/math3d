@@ -1,7 +1,8 @@
 // mul-div-zero-one (Math plan Phase 8, B8): the rules n × 1 = 1 × n = n : 1 = n and
 // n × 0 = 0 × n = 0 : n = 0, with n in 2..10. Three forms: rule-calc (T1+, pick the
 // result), rule-true-false (T2+, a classmate's claim with the usual slip) and
-// missing (T3, one blank that has exactly one solution — "? × 0 = 0" never appears).
+// missing (T3, one blank that has exactly one solution — "? × 0 = 0" never appears);
+// M7 adds plates (T1+, the rules told as a story).
 // A divisor is never 0.
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
@@ -110,17 +111,46 @@ function ruleMissing(rng: Rng, tier: SkillTier): PracticeItem {
   ]);
 }
 
-type ZeroOneForm = 'rule-calc' | 'rule-true-false' | 'missing';
+/** M7 second shape: the rules in a story — one orange on each plate (1 × n),
+ *  0 points on every ring-toss turn (0 × n), every cake packed into one box (n : 1). */
+const PLATES: readonly { story: string; shape: RuleShape; ask: string }[] = [
+  { story: 'zeroOnePlatesOne', shape: 'one-times', ask: 'askPlatesOranges' },
+  { story: 'zeroOneRingToss', shape: 'zero-times', ask: 'askRingTossPoints' },
+  { story: 'zeroOneOneBox', shape: 'div-one', ask: 'askOneBoxCakes' },
+];
+
+function rulePlates(rng: Rng, tier: SkillTier): PracticeItem {
+  const { story, shape, ask } = pick(rng, PLATES);
+  const n = randInt(rng, 2, 10);
+  const fact = ruleFact(shape, n);
+  const misconception = misconceptionOf(fact);
+  const options = optionsFrom(
+    rng,
+    fact.answer,
+    ruleSlips(shape, n).map((value) => ({ value, misconception })),
+    (v: number) => ref('num', { n: v }),
+    3,
+  );
+  const { a, op, b } = fact;
+  const name = pickName(rng);
+  return arithmeticItem('mul-div-zero-one', tier, ref(story, { name, n, a, op, b }), [
+    { kind: 'choice', prompt: ref(ask, { name }), options },
+  ]);
+}
+
+type ZeroOneForm = 'rule-calc' | 'rule-true-false' | 'missing' | 'plates';
 
 export const ZERO_ONE_FORMS: readonly FormOption<ZeroOneForm>[] = [
   { form: 'rule-calc', minTier: 1 },
   { form: 'rule-true-false', minTier: 2 },
   { form: 'missing', minTier: 3 },
+  { form: 'plates', minTier: 1 },
 ];
 
 export function mulDivZeroOne(rng: Rng, tier: SkillTier): PracticeItem {
   const form = pickForm(rng, tier, ZERO_ONE_FORMS);
   if (form === 'missing') return ruleMissing(rng, tier);
   if (form === 'rule-true-false') return ruleTrueFalse(rng, tier);
+  if (form === 'plates') return rulePlates(rng, tier);
   return ruleCalc(rng, tier);
 }

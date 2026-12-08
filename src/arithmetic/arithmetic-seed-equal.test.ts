@@ -22,10 +22,10 @@ function digest(skillId: string): string {
 }
 
 const PINS: Readonly<Record<string, string>> = {
-  'add-sub-mental-round': 'f55e9d9f',
+  'add-sub-mental-round': '1318911c', // M7: second shape (pickForm draw)
   'add-sub-1000': '1230bdbe',
   'add-sub-1000-wp': '76f204a9',
-  'add-sub-1000-chain': 'b6a9d76b',
+  'add-sub-1000-chain': '0d783cfa', // M7: second shape (pickForm draw)
   'add-4digit': 'ff839944',
   'sub-4digit': '920b9ee1',
   'add-sub-10000-wp': '65d0ae4b',
@@ -33,7 +33,7 @@ const PINS: Readonly<Record<string, string>> = {
   'sub-5digit': 'fbd71b40',
   'add-sub-100000-wp': '89e31cb0',
   'add-sub-find-error': '5610e557',
-  'add-missing-digit': '1e433add',
+  'add-missing-digit': '64a72bc7', // M7: second shape (pickForm draw)
   'mul-2d-1d': 'a818c2f3',
   'mul-tens-mental': '42225283',
   'mul-2d-1d-wp': 'be95ff5b', // R336: class drops 'i:pen' (not in ALL_NOUNS)
@@ -58,14 +58,14 @@ const PINS: Readonly<Record<string, string>> = {
   'div-5d-1d': '69d91561',
   'div-5d-1d-remainder': 'f6ff72e2',
   'mul-div-large-wp': '178b6e04',
-  'mul-chain-operators': '4b5ff44c',
+  'mul-chain-operators': 'e7a2f7d9', // M7: second shape (pickForm draw)
   'add-sub-bug-choice': 'e91ec232',
   'add-sub-true-false': '2f3eb1e9',
   'add-sub-compare-estimate': 'dd0b3a19',
-  'add-sub-number-line': 'a05a0c03',
+  'add-sub-number-line': 'bef9135d', // M7: second shape (pickForm draw)
   'add-sub-bar-model-wp': '92dcb216',
   'add-sub-column': '76ffd1db',
-  'add-sub-match': 'f7c8d7bb',
+  'add-sub-match': 'bef8c83b', // M7: second shape (pickForm draw)
   'add-sub-10000-bug-choice': '8b13129b',
   'add-sub-100000-bug-choice': 'e1e78f03',
 };
