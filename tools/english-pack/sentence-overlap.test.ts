@@ -106,3 +106,73 @@ describe('findSentenceOverlaps', () => {
     ).toEqual([]);
   });
 });
+
+// Letter-only runs are not sentences (R367): "c-a-t" normalizes to "c a t" and
+// "a b c" is three one-letter words — neither may count as a sentence on
+// either side, so they never overlap. A real sentence that merely contains a
+// one-letter word ("I am a boy", "this is the letter b") still is one.
+const letterPack: LocalPackFile = {
+  version: 1,
+  book: 'look',
+  stages: {
+    '4': {
+      items: [
+        {
+          kind: 'order-words',
+          skillId: 'en-look-u1-pattern',
+          source: 'pack',
+          words: ['c', 'a', 't'],
+        },
+        {
+          kind: 'listen-choose-sentence',
+          skillId: 'en-look-listen-sentence',
+          source: 'pack',
+          sentence: 'This is the letter b!',
+          choices: ['This is the letter b!', 'Letter c.'],
+        },
+      ],
+    },
+  },
+};
+
+describe('letter-only runs are not sentences (R367)', () => {
+  it('packSentences drops a letter run but keeps a real sentence with a one-letter word', () => {
+    const s = packSentences(letterPack);
+    expect(s).not.toContain('c a t');
+    expect(s).toContain('this is the letter b');
+  });
+
+  it("extractSourceSentences drops 'c-a-t', 'a b c' and '1 2 3' but keeps 'I am a boy'", () => {
+    const source = [
+      "const a = 'c-a-t';",
+      "const b = 'a b c';",
+      "const c = '1 2 3';",
+      "const d = 'I am a boy.';",
+    ].join('\n');
+    const found = extractSourceSentences(source);
+    expect(found.some((f) => f.sentence === 'c a t')).toBe(false);
+    expect(found.some((f) => f.sentence === 'a b c')).toBe(false);
+    expect(found.some((f) => f.sentence === '1 2 3')).toBe(false);
+    expect(found).toContainEqual({ sentence: 'i am a boy', line: 4 });
+  });
+
+  it("'c-a-t' against pack 'c a t' and 'a b c' do not overlap", () => {
+    const files = {
+      'a.ts': "x = 'c-a-t';",
+      'b.ts': "y = 'a b c';",
+    };
+    expect(findSentenceOverlaps(packSentences(letterPack), files)).toEqual([]);
+  });
+
+  it('a real sentence equal to a pack sentence still overlaps', () => {
+    const files = { 'a.ts': "x = 'The quokka hums softly!';" };
+    expect(findSentenceOverlaps(packSentences(pack), files)).toEqual([{ file: 'a.ts', line: 1 }]);
+  });
+
+  it('a pack sentence of 3+ words with a one-letter word inside is still caught', () => {
+    const files = { 'a.ts': "x = 'Look! This is the letter b today.';" };
+    expect(findSentenceOverlaps(packSentences(letterPack), files)).toEqual([
+      { file: 'a.ts', line: 1 },
+    ]);
+  });
+});
