@@ -27,7 +27,7 @@ describe('daily / lesson hints in English', () => {
   it('translates the old multiplication hint the way the bridge quiz does', async () => {
     const hint = await loadHints('en');
     expect(textOf(hint(mul, 2))).toBe('Add the groups: 4 + 4 + 4 = ?');
-    expect(hint(mul, 1)).toContain('aria-label="3 nhóm, mỗi nhóm có 4 stones"');
+    expect(hint(mul, 1)).toContain('aria-label="3 groups of 4 stones"');
   });
 
   it('translates the which-fact and compare-sign hints', async () => {

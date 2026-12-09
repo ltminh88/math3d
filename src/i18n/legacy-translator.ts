@@ -21,19 +21,30 @@ const ENTRIES_LONGEST_FIRST = Object.entries(LEGACY_TRANSLATIONS_EN).sort(
   ([a], [b]) => b.length - a.length,
 );
 
-// Hint sentence patterns. Note: they run AFTER the substring pass, which has already turned
-// 'viên đá' into 'stones', so the three "viên đá" patterns never match (original quirk, kept).
+const plural = (n: string, one: string, many: string) => `${n} ${n === '1' ? one : many}`;
+const groupsOf = (a: string, b: string) =>
+  `${plural(a, 'group', 'groups')} of ${plural(b, 'stone', 'stones')}`;
+
+// The multiplication hint ladder and its stone groups' aria-label. They run AFTER the
+// substring pass, which has already turned 'viên đá' into 'stones'.
+const STONE_GROUP_RULES: ReadonlyArray<readonly [RegExp, (...m: string[]) => string]> = [
+  [
+    /Có (\d+) nhóm, mỗi nhóm (\d+) stones\. Hãy đếm từng nhóm nhé!/g,
+    (_, a, b) => `There ${a === '1' ? 'is' : 'are'} ${groupsOf(a, b)}. Count each group!`,
+  ],
+  [
+    /(\d+) nhóm, mỗi nhóm (\d+) stones: (\d+) × (\d+) = (\d+)\. Mình cùng thử lại nhé!/g,
+    (_, a, b, x, y, product) => `${groupsOf(a, b)}: ${x} × ${y} = ${product}. Let's try again!`,
+  ],
+  [
+    /aria-label="(\d+) nhóm, mỗi nhóm có (\d+) stones"/g,
+    (_, a, b) => `aria-label="${groupsOf(a, b)}"`,
+  ],
+];
+
+// Hint sentence patterns, applied after the stone-group rules.
 const SENTENCE_RULES: ReadonlyArray<readonly [RegExp, string]> = [
-  [
-    /Có (\d+) nhóm, mỗi nhóm (\d+) viên đá\. Hãy đếm từng nhóm nhé!/g,
-    'There are $1 groups with $2 stones each. Count each group!',
-  ],
   [/Cộng các nhóm lại: ([\d +]+) = \?/g, 'Add the groups: $1 = ?'],
-  [
-    /(\d+) nhóm, mỗi nhóm (\d+) viên đá: (\d+) × (\d+) = (\d+)\. Mình cùng thử lại nhé!/g,
-    "$1 groups with $2 stones each: $3 × $4 = $5. Let's try again!",
-  ],
-  [/(\d+) nhóm, mỗi nhóm có (\d+) viên đá/g, '$1 groups with $2 stones each'],
   // The two new table-question forms: their hints are guidance only, so the
   // English rules translate the whole sentence (numbers included).
   [
@@ -84,6 +95,7 @@ export function translateText(text: string): string {
 export function translateLongText(text: string): string {
   if (currentLanguage === 'vi') return text;
   let out = ENTRIES_LONGEST_FIRST.reduce((acc, [vi, en]) => acc.split(vi).join(en), text);
+  for (const [pattern, replace] of STONE_GROUP_RULES) out = out.replace(pattern, replace);
   for (const [pattern, replacement] of SENTENCE_RULES) out = out.replace(pattern, replacement);
   return applyEnglishTermOverrides(out);
 }

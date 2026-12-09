@@ -15,10 +15,32 @@ const corpus: Corpus = JSON.parse(
 // (math3d / VLM), so the table and translator equal the original ones modulo the rename.
 const rename = applyProductRename;
 const renamedEntries = corpus.entries.map((e) => e.map(rename) as [string, string, string]);
+// The original left the multiplication hint ladder (count the groups, worked answer) and the
+// stone groups' aria-label half in Vietnamese; their long-text output is now fully English.
+const count = (n: string, noun: string) => (n === '1' ? `1 ${noun}` : `${n} ${noun}s`);
+const fullEnglishHints = (ln: string) =>
+  ln
+    .replace(
+      /Có (\d+) nhóm, mỗi nhóm (\d+) stones\. Hãy đếm từng nhóm nhé!/g,
+      (_, a, b) =>
+        `There ${a === '1' ? 'is' : 'are'} ${count(a, 'group')} of ${count(b, 'stone')}. Count each group!`,
+    )
+    .replace(
+      /(\d+) nhóm, mỗi nhóm (\d+) stones: (\d+ × \d+ = \d+)\. Mình cùng thử lại nhé!/g,
+      (_, a, b, work) => `${count(a, 'group')} of ${count(b, 'stone')}: ${work}. Let's try again!`,
+    )
+    .replace(
+      /aria-label="(\d+) nhóm, mỗi nhóm có (\d+) stones"/g,
+      (_, a, b) => `aria-label="${count(a, 'group')} of ${count(b, 'stone')}"`,
+    );
 // English outputs also pass through the documented English term overrides (QA m-9).
 const expectedEnEntries = renamedEntries.map(
   ([input, cn, ln]) =>
-    [input, applyEnglishTermOverrides(cn), applyEnglishTermOverrides(ln)] as const,
+    [
+      input,
+      applyEnglishTermOverrides(cn),
+      applyEnglishTermOverrides(fullEnglishHints(ln)),
+    ] as const,
 );
 
 function fakeStorage(initial: Record<string, string>) {
