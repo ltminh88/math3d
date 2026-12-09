@@ -9,7 +9,12 @@ import type { EnglishAttempt } from '../../english/engine/answer-check';
 import { checkAnswer } from '../../english/engine/answer-check';
 import { englishWrongFeedback } from '../../english/engine/english-wrong-feedback';
 import type { EnglishSkillId } from '../../english/english-types';
-import { COINS_PER_CORRECT, questionReward, traceTier } from '../../learning/scoring';
+import {
+  COINS_PER_CORRECT,
+  englishCoinsPopText,
+  questionReward,
+  traceTier,
+} from '../../learning/scoring';
 import type { Rng } from '../../learning/seeded-rng';
 import type { QuestionOutcome } from '../../learning/session-recorder';
 import { StepMissBudget } from '../../levels/shared/step-miss-budget';
@@ -139,7 +144,7 @@ export function mountEnglishDailyItem(opts: {
       if (reward.coins > 0) {
         const pop = document.createElement('b');
         pop.className = 'reward-pop';
-        pop.textContent = `+${reward.coins} xu tiếng Anh`;
+        pop.textContent = englishCoinsPopText(reward.coins);
         nextButton.append(pop);
         pop.addEventListener('animationend', () => pop.remove());
       }
