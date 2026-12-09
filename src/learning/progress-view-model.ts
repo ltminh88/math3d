@@ -45,7 +45,10 @@ export function progressRows(factStats: Readonly<Record<string, FactStat>>): Pro
 }
 
 /** True when the fact key belongs to a focus skill with at least one attempt. */
-export function isProgressRowKey(key: string, factStats: Readonly<Record<string, FactStat>>): boolean {
+export function isProgressRowKey(
+  key: string,
+  factStats: Readonly<Record<string, FactStat>>,
+): boolean {
   if (!isFocusSkillKey(key)) return false;
   return (factStats[key]?.attempts ?? 0) >= 1;
 }

@@ -3,6 +3,7 @@
 // coins or the shop. It never opens while a level runs (openDialog enforces that).
 // Empty family pages stay hidden until their first skill exists.
 
+import { progressRows } from '../learning/progress-view-model';
 import { skillEntry } from '../learning/skill-catalog';
 import {
   createEarningTracker,
@@ -12,7 +13,6 @@ import {
   topicProgress,
   visibleTopics,
 } from '../learning/sticker-book';
-import { progressRows } from '../learning/progress-view-model';
 import { openDialog } from './dialog';
 import { byId } from './icons';
 import { connectedStore } from './progress-sync';

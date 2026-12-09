@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { FOCUS_SKILL_IDS } from './focus-skills';
 import type { FactStat } from './learning-types';
-import { progressRows, type ProgressRow } from './progress-view-model';
+import { type ProgressRow, progressRows } from './progress-view-model';
 
 const stat = (partial: Partial<FactStat>): FactStat => ({
   attempts: 0,
