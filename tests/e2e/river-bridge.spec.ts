@@ -27,9 +27,11 @@ async function dragYaw(page: Page, dx: number): Promise<void> {
 async function play(page: Page, lang?: 'en'): Promise<void> {
   await page.goto('/');
   if (lang) {
+    // Settings are read at boot, so set them before the (second) load.
     await page.evaluate(() =>
       localStorage.setItem('math3d.settings', JSON.stringify({ lang: 'en' })),
     );
+    await page.goto('/');
   }
   await waitForStoreBoot(page);
   await page.waitForFunction(() => '__game' in window);
