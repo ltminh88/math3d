@@ -123,4 +123,21 @@ describe('city camera framing', () => {
       expectInside(view, area, points);
     }
   });
+
+  it("a house number badge box stays below VLM's line", () => {
+    // The chip hangs above its anchor (translate -50%,-100%) and is about 30 px tall
+    // (.city-chip: 18 px font, 2 px padding + 2 px border top and bottom), so the anchor
+    // alone clearing the line is not enough — the whole box must clear it.
+    const chipHeightPx = 30;
+    for (const area of [PHONE, LANDSCAPE]) {
+      const view = new CityCamera();
+      view.setFrame(STREET_FRAME);
+      view.setArea(area);
+      for (const x of HOUSE_X) {
+        const { y } = screenOf(view, area, new Vector3(x, 3.9, -0.6));
+        expect(y - chipHeightPx).toBeGreaterThanOrEqual(area.coverTop);
+        expect(y).toBeLessThanOrEqual(area.height - area.coverBottom);
+      }
+    }
+  });
 });
