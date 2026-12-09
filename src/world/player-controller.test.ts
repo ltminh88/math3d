@@ -31,6 +31,13 @@ describe('stepPlayer at the river', () => {
     expect(s.riverStuck).toBe(true);
   });
 
+  it('flags riverStuck even with a sideways drift from an inexact camera yaw', () => {
+    const s = state({ x: 3.5, z: 6.2, keys: new Set(['d']), yaw: 0.018 });
+    stepPlayer(s, 0.1);
+    expect(s.player.position.x).toBeCloseTo(3.5, 6);
+    expect(s.riverStuck).toBe(true);
+  });
+
   it('does not flag riverStuck when the bridge is not done', () => {
     const s = state({ x: 3.5, z: 6.2, keys: new Set(['d']), bridgeCount: 0 });
     stepPlayer(s, 0.1);

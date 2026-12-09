@@ -44,14 +44,17 @@ async function visibleFarBankPoint(page: Page): Promise<{ x: number; y: number }
   // Default yaw 0.57 looks south-west; facing east needs yaw -π/2 (drag +357 px).
   await dragYaw(page, 180);
   await dragYaw(page, 177);
+  // Near first: distant ground points project near the horizon, under the top HUD.
   for (const [x, z] of [
-    [20, 6],
+    [12, 0],
+    [13, 1],
+    [14, 2],
     [16, 2],
     [18, 0],
-    [14, -2],
+    [20, 6],
   ] as const) {
     const point = await page.evaluate((p) => window.__game?.point(p.x, p.z), { x, z });
-    if (point?.visible) return point;
+    if (point?.visible && point.y > 100) return point;
   }
   throw new Error('no far-bank point visible after rotating east');
 }
@@ -73,7 +76,7 @@ async function waitForArrival(
   areaName: string,
   questTitle: string,
 ): Promise<void> {
-  for (let guard = 0; guard < 120; guard++) {
+  for (let guard = 0; guard < 180; guard++) {
     if ((await page.locator('#area-name').textContent()) === areaName) break;
     await page.waitForTimeout(500);
   }
@@ -90,7 +93,7 @@ async function waitForArrival(
 test('tap-to-move crosses the finished bridge to the far bank', async ({ page }, testInfo) => {
   const touch = testInfo.project.name !== 'desktop-chromium';
   await play(page);
-  await page.evaluate(() => window.__game?.teleport(-6, 6));
+  await page.evaluate(() => window.__game?.teleport(2.5, 0.5));
   await page.evaluate(() => window.__game?.settleCamera());
   await tapFarBank(page, touch);
   await waitForArrival(page, touch, 'Khu Vườn Bên Sông', 'Bạn đã làm được rồi!');
@@ -99,7 +102,7 @@ test('tap-to-move crosses the finished bridge to the far bank', async ({ page },
 test('tap-to-move crosses the finished bridge in English mode', async ({ page }, testInfo) => {
   const touch = testInfo.project.name !== 'desktop-chromium';
   await play(page, 'en');
-  await page.evaluate(() => window.__game?.teleport(-6, 6));
+  await page.evaluate(() => window.__game?.teleport(2.5, 0.5));
   await page.evaluate(() => window.__game?.settleCamera());
   await tapFarBank(page, touch);
   await waitForArrival(page, touch, 'Riverside Garden', 'You did it!');

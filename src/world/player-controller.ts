@@ -125,8 +125,13 @@ export function stepPlayer(state: PlayerControlState, dt: number): void {
     const riverAhead = inputDriven && pushingIntoRiver(state, dx, dz);
     const beforeX = player.position.x;
     const beforeZ = player.position.z;
-    walk(state, dx, dz, WALK_SPEED * dt);
-    const stuck = Math.hypot(player.position.x - beforeX, player.position.z - beforeZ) < 0.001;
+    const step = WALK_SPEED * dt;
+    walk(state, dx, dz, step);
+    // Stuck means no progress in the pushed direction: the axis-separated walk
+    // slides along a wall, so the position still changes sideways (and the
+    // camera yaw is rarely exact, which adds a sideways drift too).
+    const progress = (player.position.x - beforeX) * dx + (player.position.z - beforeZ) * dz;
+    const stuck = progress < step * 0.05;
     if (stuck) {
       if (riverAhead) state.riverStuck = true;
       if (state.destination) {
