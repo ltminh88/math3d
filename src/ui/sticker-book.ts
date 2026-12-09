@@ -3,6 +3,7 @@
 // coins or the shop. It never opens while a level runs (openDialog enforces that).
 // Empty family pages stay hidden until their first skill exists.
 
+import { progressRows } from '../learning/progress-view-model';
 import { skillEntry } from '../learning/skill-catalog';
 import {
   createEarningTracker,
@@ -15,6 +16,8 @@ import {
 import { openDialog } from './dialog';
 import { byId } from './icons';
 import { connectedStore } from './progress-sync';
+import { progressViewHtml } from './progress-view';
+import { ts as progressTs } from './progress-view-strings';
 import './sticker-book.css';
 import { stickerName, ts } from './sticker-book-strings';
 import { stickerEmoji } from './sticker-emoji';
@@ -57,22 +60,29 @@ const topicAt = (topics: readonly StickerTopic[], index: number): StickerTopic =
   topics[((index % topics.length) + topics.length) % topics.length] as StickerTopic;
 
 /** Opens the book on `topic` (default: the first page). Re-renders on every page flip. */
-export function openStickerBook(topic: StickerTopic = 'tables'): void {
-  const stickers = deriveStickers(connectedStore()?.getSnapshot().factStats ?? {});
+export function openStickerBook(topic: StickerTopic | 'progress' = 'tables'): void {
+  const factStats = connectedStore()?.getSnapshot().factStats ?? {};
+  const stickers = deriveStickers(factStats);
   const topics = visibleTopics(stickers);
-  const shown = topics.includes(topic) ? topic : (topics[0] ?? 'tables');
-  const page = stickers.filter((s) => s.topic === shown);
-  const { earned, total } = topicProgress(stickers, shown);
-  openDialog(
-    ts('title'),
-    `<div class="dialog-eyebrow">${ts('eyebrow')}</div><div class="sticker-tabs" role="group" aria-label="${ts('title')}">${topics.map((t) => `<button type="button" data-topic="${t}" aria-pressed="${t === shown}">${ts(TOPIC_TITLE[t])}</button>`).join('')}</div><p class="sticker-count" aria-label="${ts('countLabel', { earned, total })}">${earned}/${total}</p><div class="sticker-grid">${page.map(stickerButtonHtml).join('')}</div><p class="sticker-detail" aria-live="polite">${ts('bookNote')}</p><div class="sticker-nav"><button type="button" id="sticker-prev" class="secondary">← ${ts('prevPage')}</button><button type="button" id="sticker-next" class="secondary">${ts('nextPage')} →</button></div>`,
-    'sticker-book',
-  );
+  const isProgress = topic === 'progress';
+  const shown = isProgress ? topic : topics.includes(topic) ? topic : (topics[0] ?? 'tables');
+  const page = isProgress ? [] : stickers.filter((s) => s.topic === shown);
+  const { earned, total } = isProgress
+    ? { earned: 0, total: 0 }
+    : topicProgress(stickers, shown as StickerTopic);
+  const tabsHtml = `<div class="sticker-tabs" role="group" aria-label="${ts('title')}">${topics.map((t) => `<button type="button" data-topic="${t}" aria-pressed="${t === shown}">${ts(TOPIC_TITLE[t])}</button>`).join('')}<button type="button" data-progress aria-pressed="${isProgress}">${progressTs('tab')}</button></div>`;
+  const bodyHtml = isProgress
+    ? `<div class="dialog-eyebrow">${ts('eyebrow')}</div>${tabsHtml}<div class="progress-view">${progressViewHtml(progressRows(factStats))}</div>`
+    : `<div class="dialog-eyebrow">${ts('eyebrow')}</div>${tabsHtml}<p class="sticker-count" aria-label="${ts('countLabel', { earned, total })}">${earned}/${total}</p><div class="sticker-grid">${page.map(stickerButtonHtml).join('')}</div><p class="sticker-detail" aria-live="polite">${ts('bookNote')}</p><div class="sticker-nav"><button type="button" id="sticker-prev" class="secondary">← ${ts('prevPage')}</button><button type="button" id="sticker-next" class="secondary">${ts('nextPage')} →</button></div>`;
+  openDialog(ts('title'), bodyHtml, 'sticker-book');
   // openDialog refuses while a level runs: nothing to wire then (the book stays closed).
   const dialog = document.getElementById('dialog');
   if (!(dialog instanceof HTMLDialogElement) || !dialog.open) return;
   for (const tab of document.querySelectorAll<HTMLButtonElement>('[data-topic]')) {
     tab.onclick = () => openStickerBook(tab.dataset.topic as StickerTopic);
+  }
+  for (const tab of document.querySelectorAll<HTMLButtonElement>('[data-progress]')) {
+    tab.onclick = () => openStickerBook('progress');
   }
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-sticker]')) {
     button.onclick = () => {
@@ -80,9 +90,11 @@ export function openStickerBook(topic: StickerTopic = 'tables'): void {
       if (sticker) showDetail(sticker);
     };
   }
-  const index = topics.indexOf(shown);
-  byId('sticker-prev').onclick = () => openStickerBook(topicAt(topics, index - 1));
-  byId('sticker-next').onclick = () => openStickerBook(topicAt(topics, index + 1));
+  if (!isProgress) {
+    const index = topics.indexOf(shown as StickerTopic);
+    byId('sticker-prev').onclick = () => openStickerBook(topicAt(topics, index - 1));
+    byId('sticker-next').onclick = () => openStickerBook(topicAt(topics, index + 1));
+  }
 }
 
 /** Earning lines VLM has not said yet, oldest first (the guide-dialog patch reads these). */
