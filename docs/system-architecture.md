@@ -97,7 +97,7 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   profile. Facts, levels, stickers, wallet, purchases, reward log, daily state and save
   code are per child. Real names live only on the device; test builds use stand-in names.
 - **What each child may play** (`src/learning/content-access.ts`): grade 3 gets math and
-  the CEC and LOOK books; grade 1 gets CEC only and lands straight on the English home.
+  the CEC, LOOK and LOOK workbook books; grade 1 gets CEC only and lands straight on the English home.
 - **Pay per answer** (`src/learning/scoring.ts`, `reward-policy.ts`, `replay-pay.ts`):
   first try full, one miss half, two or more nothing; then the child's policy (grade 3:
   CEC items half, letter-pick and tracing praise only); then the first run of a key each
