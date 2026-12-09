@@ -1,5 +1,13 @@
 # Project changelog
 
+## 2026-12-09 — A new run avoids the questions of the previous run
+
+- Playing a lesson, today's practice, a map stage, the Milo bridge or an English stage again
+  shows different questions from the last time: only a stage whose question pool is too small
+  for two runs (CEC letter stages, unit fractions, round-thousand mental maths) repeats, and
+  then it repeats the questions seen longest ago. Plan `plans/261207-2230-no-repeat-from-last-run/`
+  (#212, #214, #216, #218, #219, #221, #222); numbers in `reports/last-run-overlap-final.md`.
+
 ## 2026-12-07 — Longer practice runs (owner decision Q38)
 
 - Daily practice: 15 questions instead of 10 — 9 due + 4 weakest + 2 mastered (focus days:
@@ -13,10 +21,10 @@
   practice and map levels; the ≥ 90 % first-try bar is unchanged. Map-level and English round
   counts, the bridge quiz and the save code are unchanged.
 
-## 2026-12-07 — Math: a second situation for 43 thin skills
+## 2026-12-07 — Math: a second situation for 70 thin skills
 
-Plan: `plans/261206-1000-question-bank-plus-50-percent/` phases M0–M5 (M6–M8 wait for the owner);
-numbers in `reports/math-remeasure-final.md`.
+Plan: `plans/261206-1000-question-bank-plus-50-percent/` phases M0–M9; numbers in
+`reports/math-remeasure-final.md`.
 
 - New floor test `tools/practice/variety-floor.test.ts`: every math skill × tier needs ≥ 2
   situations and ≥ 60 distinct questions, except an allow-list with reasons (30 skills, 70 tiers:
@@ -26,11 +34,12 @@ numbers in `reports/math-remeasure-final.md`.
   expressions, "choose all correct" (M1, #183, 8 skills); word problems, money, tally and tables,
   chance (M2, #184, 11); geometry, perimeter, area, temperature (M3, #198, 10); ruler, mm and
   the seven length skills (M4, #186, 9); clock minutes, digital times, calendar, fraction of a
-  set (M5, #187, 5).
-- Measured (M9): skills meeting the floor at all three tiers 61 → 104 of 161; skills still owed
-  70 → 27 (M6 numbers 8, M7 add/sub and tables 8, M8 large mul/div 11). In-run repeats stay 0;
-  lessons seeing > 10 % repeats over 5 replays stay 15 of 81 — times-table facts and
-  allow-listed skills, not the new situations.
+  set (M5, #187, 5); numbers and rounding (M6, #207, 8); add/sub chains, number lines and
+  table-fact checks (M7, #205, 8); large multiplication and division (M8, #204, 11).
+- Measured (M9, 2026-12-09 on `a7d0cad9`): skills meeting the floor at all three tiers
+  61 → 131 of 161, the other 30 on the allow-list; skills still owed 70 → 0. In-run repeats
+  stay 0; lessons seeing > 10 % repeats over 5 replays are 20 of 81 with 10-question runs
+  (15 of 81 with 6) — times-table facts and allow-listed skills only, none of the 70.
 
 ## 2026-12-07 — English: no repeated question in a run, more sentences, fairer replays
 

@@ -1,29 +1,31 @@
-# Toán: đo lại sau M1–M5 (M9)
+# Toán: đo lại sau M1–M8 (M9)
 
-**Tóm tắt:** 104/161 dạng toán đã có ít nhất 2 tình huống và 60 câu khác nhau ở cả 3 bậc (trước là 61). Còn 27 dạng chưa đạt, đúng là phần M6–M8 đang chờ anh quyết. Trong một lượt chơi không còn câu lặp.
+**Tóm tắt:** cả 161 dạng toán đã đạt luật "ít nhất 2 tình huống và 60 câu khác nhau" ở mọi bậc không được miễn:
+131 dạng đạt cả 3 bậc (trước M1 là 61, sau M5 là 104), 30 dạng còn lại nằm trong danh sách miễn như cũ. Danh sách
+nợ `VARIETY_TODO` về **0** (70 → 27 → 0). Trong một lượt chơi không còn câu lặp.
 
-Đo ngày 2026-12-07 trên `main` `ab0e1858` (đã có M3, PR #198). Luồng toán dừng ở vạch cắt M5 (Q36); M6–M8 chờ anh
-quyết. Số chi tiết: `math-variety-after.md` (từng dạng × bậc, trước → sau) và `repeat-after-variety.md|.json`
-(máy đo lặp). Số trước: `math-variety-before.md` (M0).
+Đo ngày 2026-12-09 trên `main` `a7d0cad9` (đã có M8 #204, M7 #205, M6 #207). Lần đo M9 trước (#202, 2026-12-07,
+`ab0e1858`) chỉ phủ M1–M5; lần này đo lại đủ M1–M8 bằng đúng cách cũ. Số chi tiết: `math-variety-after.md` (từng
+dạng × bậc, M0 → nay) và `repeat-after-variety.md|.json` (máy đo lặp). Số trước: `math-variety-before.md` (M0).
 
 ## Kết luận theo ba đích
 
-| Đích | Trước (M0) | Sau M1–M5 | Kết quả |
-|---|---|---|---|
-| 1. Không câu trùng trong một lượt | 0 ở mọi bài, hôm nay, màn | 0 ở mọi bài, hôm nay, màn | đạt |
-| 2. Chơi lại 5 lần, gặp lại ≤ 10% | 15/81 bài vượt | 15/81 bài vượt (B16 10,0 → 8,3%) | chưa đạt — bảng dưới |
-| 3. Mỗi dạng × bậc ≥ 2 tình huống và ≥ 60 câu (trừ miễn) | 61/161 dạng đạt cả 3 bậc | **104/161** | đạt cho M1–M5; còn 27 dạng nợ M6–M8 |
+| Đích | Trước (M0) | Sau M1–M5 | Sau M1–M8 | Kết quả |
+|---|---|---|---|---|
+| 1. Không câu trùng trong một lượt | 0 | 0 | 0 | đạt |
+| 2. Chơi lại 5 lần, gặp lại ≤ 10% | 15/81 bài vượt | 15/81 | 20/81 (lượt dài 10 câu) | chưa đạt — chỉ phép bảng và dạng miễn, bảng dưới |
+| 3. Mỗi dạng × bậc ≥ 2 tình huống và ≥ 60 câu (trừ miễn) | 61/161 dạng | 104/161 | **131/161 + 30 miễn** | **đạt hết** |
 
 ## Đích 3: đa dạng tình huống
 
-| Chỉ số | Trước | Sau |
-|---|---|---|
-| Dạng đạt cả 3 bậc (không cần miễn) | 61 | **104** |
-| Ô dạng × bậc đạt luật (trên 483) | 248 | **356** |
-| Dạng chỉ có 1 tình huống ở cả 3 bậc | 61 | 29 |
-| Dạng có ít nhất 1 bậc chỉ 1 tình huống | 89 | 46 |
-| `VARIETY_TODO` (dạng nợ) | 70 | **27** |
-| `VARIETY_ALLOW` (dạng / ô bậc miễn) | 30 / 70 | 30 / 70 |
+| Chỉ số | Trước (M0) | Sau M1–M5 | Sau M1–M8 |
+|---|---|---|---|
+| Dạng đạt cả 3 bậc (không cần miễn) | 61 | 104 | **131** |
+| Ô dạng × bậc đạt luật (trên 483; 70 ô miễn) | 248 | 356 | **413** (mọi ô không miễn) |
+| Dạng chỉ có 1 tình huống ở cả 3 bậc | 61 | 29 | 15 (đều trong danh sách miễn) |
+| Dạng có ít nhất 1 bậc chỉ 1 tình huống | 89 | 46 | 19 (đều là bậc miễn) |
+| `VARIETY_TODO` (dạng nợ) | 70 | 27 | **0** |
+| `VARIETY_ALLOW` (dạng / ô bậc miễn) | 30 / 70 | 30 / 70 | 30 / 70 |
 
 Mỗi phase rút khỏi danh sách nợ:
 
@@ -34,30 +36,20 @@ Mỗi phase rút khỏi danh sách nợ:
 | M3 Hình học, chu vi, diện tích | #198 | 10 | `geo-circle-parts`, `geo-right-angle`, `geo-count-right-angles`, `geo-collinear`, `meas-perimeter-polygon`, `meas-perimeter-rect`, `meas-wp-fence`, `meas-temperature-compare`, `meas-area-equal`, `meas-area-rect` |
 | M4 Đo độ dài | #186 | 9 | `meas-ruler-read`, `meas-mm-convert`, 7 dạng `meas-len-*` |
 | M5 Thời gian, phân số | #187 | 5 | `fraction-of-set-number`, `clock-read-minute`, `times-order-digital`, `calendar-weekday`, `calendar-days-between` |
-| **Cộng** | | **43** | 70 → 27 |
+| M6 Số, làm tròn | #207 | 8 | `num-compare-1000`, `num-compare-10000`, `num-compare-100000`, `num-sequence-1000`, `num-expand-100000`, `round-which-place`, `num-order-100000`, `num-neighbors-1000` |
+| M7 Cộng trừ, bảng nhân chia | #205 | 8 | `add-sub-mental-round`, `add-sub-1000-chain`, `add-missing-digit`, `add-sub-number-line`, `add-sub-match`, `mul-chain-operators`, `mul-div-zero-one`, `table-facts-compare` |
+| M8 Nhân chia số lớn | #204 | 11 | `mul-3d-1d`, `mul-4d-1d`, `mul-5d-1d`, `div-3d-1d`, `div-4d-1d`, `div-5d-1d`, `div-2d-1d-remainder`, `div-3d-1d-remainder`, `div-4d-1d-remainder`, `div-5d-1d-remainder`, `div-reduce-times` |
+| **Cộng** | | **70** | 70 → 0 |
 
-Kế hoạch ghi 41 dạng cho M1–M5; thực tế 43 vì M0 thêm 3 dạng "chưa có phase" vào M2 (`unknown-*-wp`,
-`table-max-min`) và review M0 chuyển `meas-area-rect` từ miễn sang nợ (M3). Ngoài danh sách, M3 thêm tình huống
-cho `geo-shape-count` (đã đạt sẵn, 2 → 4 tình huống).
+Ba ô từng dưới 60 câu ở M6–M8 nay đã qua ngưỡng: `num-neighbors-1000` bậc 2 27 → 635, `mul-div-zero-one` bậc 1
+54 → 501, `div-reduce-times` bậc 1 48 → 96 (ô mỏng nhất, vẫn trên 60). Ô mỏng khác ngoài danh sách miễn:
+`meas-mm-convert` bậc 1 (2 / 60, sát ngưỡng, không đổi từ M4 — bậc 1 chỉ có 20 cặp mm–cm). Bảng A của máy đo lặp:
+ô dưới 60 câu 35 → 33 → 30.
 
-Mọi dạng M1–M5 giờ có ≥ 2 tình huống và ≥ 60 câu ở cả 3 bậc. Ô mỏng nhất: `meas-mm-convert` bậc 1 (2 / 60, sát
-ngưỡng, không đổi so với trước — bậc 1 chỉ có 20 cặp mm–cm), `geo-right-angle` bậc 1 (2 / 192), `meas-wp-fence`
-(2 / 176). Vài dạng có số câu khác nhau giảm (vd. `money-change-back` bậc 1 1009 → 652, `mul-2d-1d-wp` bậc 3
-1719 → 938) vì lượt rút chia cho 2 tình huống; vẫn xa ngưỡng 60.
+Thước đo giữ nguyên: mọi dạng ngoài 27 dạng M6–M8 ra đúng từng con số như lần đo M9 trước.
 
-Bài kiểm `tools/practice/variety-floor.test.ts` xanh: không dạng nào ngoài hai danh sách bị trượt, không dạng nợ
-nào đã đạt mà còn nằm trong danh sách, không ô miễn nào đã đạt.
-
-## Còn nợ: 27 dạng (M6–M8, chờ anh quyết)
-
-| Phase | Dạng (tình huống / câu ở bậc 1, 2, 3) |
-|---|---|
-| M6 Số, làm tròn (8) | `num-compare-1000` (1/1999, 1/1974, 1/1775), `num-compare-10000` (1/≥2000 ở bậc 1), `num-compare-100000` (1 ở bậc 1, 2), `num-sequence-1000` (1/807, 1/794, 1/1222), `num-expand-100000` (1 ở bậc 1, 2), `round-which-place` (1 ở cả 3 bậc), `num-order-100000` (1 ở bậc 3), `num-neighbors-1000` (1/591, **1/27**, 1/1171) |
-| M7 Cộng trừ, bảng nhân chia (8) | `add-sub-mental-round` (**1/90** bậc 1), `add-sub-1000-chain`, `add-missing-digit`, `add-sub-number-line`, `add-sub-match`, `mul-chain-operators` (1 ở cả 3 bậc), `mul-div-zero-one` (**1/54** bậc 1), `table-facts-compare` (1/305 bậc 1) |
-| M8 Nhân chia số lớn (11) | `mul-3d-1d`, `mul-4d-1d`, `mul-5d-1d`, `div-3d-1d`, `div-4d-1d`, `div-5d-1d` (1 ở bậc 1), `div-2d-1d-remainder` (1/92, 1/256, 1/139), `div-3d-1d-remainder`, `div-4d-1d-remainder`, `div-5d-1d-remainder` (1 ở cả 3 bậc), `div-reduce-times` (1/**48**, 1/1336, 1/801) |
-
-Đều là dạng tính trần: số câu đã nhiều (đa số > 500), chỉ thiếu tình huống thứ hai. Ba ô dưới 60 câu
-(`num-neighbors-1000` bậc 2, `mul-div-zero-one` bậc 1, `div-reduce-times` bậc 1) cần thêm cả bộ số.
+Bài kiểm `tools/practice/variety-floor.test.ts` xanh với `TODO_CEILING = 0`: không dạng nào ngoài danh sách miễn
+bị trượt, không ô miễn nào đã đạt.
 
 ## Danh sách miễn (không đổi: 30 dạng, 70 ô bậc)
 
@@ -71,37 +63,32 @@ nào đã đạt mà còn nằm trong danh sách, không ô miễn nào đã đ�
 | Nhẩm tròn chục, trăm, nghìn | `mul/div-tens-mental`, `mul/div-hundreds-mental` bậc 1, 2; `mul/div-thousands-mental` cả 3 bậc | Khoảng nhẩm có hạn |
 | Chấp nhận từ đợt trước | `chance-dice` bậc 1, `meas-ml` bậc 1, 2, `meas-temperature` bậc 1 | Ô mỏng đã duyệt ở kế hoạch chống lặp |
 
-Danh sách ở `tools/practice/variety-floor-lists.ts`. Không ô miễn nào đã đạt luật (bài kiểm sẽ đỏ nếu có).
+Danh sách ở `tools/practice/variety-floor-lists.ts`.
 
-## Đích 2: 15 bài còn gặp lại > 10%
+## Đích 2: 20 bài còn gặp lại > 10% trong 5 lượt trước
+
+Từ #210 (Q38) một lượt "Ôn theo bài" có 10 câu thay cho 6: 10 lần chơi lại là 100 câu, 5 lượt trước chứa 50 câu.
+Kho nhỏ bị phủ kín nhanh hơn, nên tỉ lệ của bài có kho nhỏ tăng; số không so thẳng được với lần đo trước (60 câu).
 
 | Bài | Gặp lại | Lý do | Việc tiếp |
 |---|---|---|---|
-| B4, B5, B6, B9, B10, B11, B12 (bảng nhân chia 2–9) | 38–62% | Câu là phép trong bảng (mỗi bảng khoảng 20 phép); luật "2 tình huống" đo theo dạng, không theo phép bảng | Ngoài phạm vi đợt này; đợt chống lặp trước đo riêng có "lên hộp" thì các bài này về 0% (`plans/261127-1620-.../reports/repeat-after.md`), máy đo này không bật lên hộp |
-| B41 Ôn nhân chia, B15 Luyện tập chung, B8 Luyện tập chung | 33%, 28%, 15% | Phần lớn khoá là phép bảng (B15 66/76, B8 66/101) | Như trên; B8 còn `mul-div-zero-one` (M7) |
-| B17 Hình tròn | 30% | `geo-radius-diameter` miễn bậc 1, 3 | Miễn |
-| B47 Số La Mã | 25% | 3 dạng La Mã miễn | Miễn |
-| B56 Nhân số bốn chữ số | 25% | `mul-thousands-mental` miễn; `mul-4d-1d` nợ M8, `mul-chain-operators` nợ M7 | M7, M8 |
-| B68 Tiền Việt Nam | 20% | 3 dạng tờ tiền miễn | Miễn |
-| B14 Một phần mấy | 17% | 3 dạng đọc phân số miễn | Miễn |
+| B4, B5, B6, B9, B10, B11, B12 (bảng nhân chia 2–9) | 25–48% (trước 38–62%) | Câu là phép trong bảng (mỗi bảng khoảng 20 phép, 10 câu một lượt) | Giảm nhờ cách hỏi mới (#218); khác lượt liền trước đã 0% (`261207-2230-.../reports/last-run-overlap-final.md`) |
+| B15, B41, B8 (luyện tập, ôn nhân chia) | 42%, 12%, 11% | Phép bảng; B15 thêm `fraction-read` (miễn) | Như trên |
+| B68, B47, B14 | 42%, 41%, 31% | Tờ tiền, số La Mã, đọc phân số (miễn) | Miễn |
+| B17, B16 | 38%, 28% | `geo-radius-diameter` bậc 1, `geo-midpoint` bậc 1 (miễn, kho 12) | Miễn |
+| B56, B57 | 25%, 14% | `mul-thousands-mental`, `div-thousands-mental` (miễn) | Miễn |
+| B21, B52, B32 | 15%, 14%, 11% | `geo-solid-parts` bậc 1, `meas-area-square`, `meas-ml` bậc 1 (miễn) | Miễn; mới vượt 10% vì lượt dài 10 câu |
 
-B4 tăng 58,3 → 61,7% và B15 26,7 → 28,3%: dạng mới thêm tình huống trong bài làm xáo thứ tự rút phép bảng; câu lặp
-vẫn là phép bảng, không phải câu của dạng mới. Anh đã cho trần B4 ≤ 37/60 (Q40). Không bài nào khác tăng.
+Không câu gặp lại nào thuộc 70 dạng M1–M8. Năm bài mới vượt 10% (B16, B21, B32, B52, B57) đều do dạng miễn và lượt
+dài hơn, không do dạng mới.
 
-## Kiểm tra đã chạy (mã thoát thật)
+## Kiểm tra đã chạy (mã thoát thật, trên `a7d0cad9`)
 
 | Lệnh | Kết quả |
 |---|---|
-| `REPEAT_REPORT=1 REPEAT_REPORT_DIR=… npx vitest run tools/practice/repeat-report.test.ts` | 27/27 xanh, 0 (bảng dựng 2 lần, giống hệt) |
-| Cùng lệnh trên `aca28b02` (số "trước") | 1 xanh, 26 bỏ qua theo `-t`, 0 |
-| `npx vitest run tools/practice/` (gồm `variety-floor.test.ts`) | 58 xanh, 4 bỏ qua, 0 |
+| `REPEAT_REPORT=1 REPEAT_REPORT_DIR=… npx vitest run tools/practice/repeat-report.test.ts -t "repeat baseline report"` | 1 xanh, 0 (bảng dựng 2 lần, giống hệt) |
+| Tệp test tạm đếm `countShapes` / `countSkill` (như M0) và nhóm câu gặp lại theo kỹ năng | 1 xanh, 0; đã xoá trước khi commit |
+| `npx vitest run tools/practice` (gồm `variety-floor.test.ts` và test chốt mới `last-run-overlap-guard.test.ts`) | 101 xanh, 6 bỏ qua (chỉ chạy khi `REPEAT_REPORT=1`), 0 |
 | `npx tsc --noEmit` | 0 |
-| `npm run lint` | 0 (10 cảnh báo có sẵn) |
-| `npm run test:parity` | **1** — 19/20 xanh; `language-en` desktop lệch 1 878 điểm ảnh (0,2%) ở `language-en--play.dom.png` |
 
-Parity: cảnh lệch là bản đồ làng ở chế độ tiếng Anh, không có câu toán; nhìn bằng mắt giống hệt ảnh chuẩn. Ảnh
-chuẩn chụp lần cuối ở `a435fd76` (2026-12-06), trước các PR #178–#199, nên chỗ lệch có từ trước M9 (M9 chỉ đổi
-tài liệu). Chưa chụp lại: theo quy trình, chụp lại trên `main` bằng `npm run parity:baselines`, commit riêng.
-
-Không đổi mã game hay mã test; bảng số liệu sinh bằng một tệp test tạm (gọi `countShapes`, `countSkill` như M0),
-đã xoá trước khi commit.
+Parity không chạy lại: M9 chỉ đổi báo cáo và tài liệu, không đổi mã game.

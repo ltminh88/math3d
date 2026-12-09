@@ -1,7 +1,7 @@
 ---
 title: "Bé ít gặp lại câu cũ: tiếng Anh không lặp + toán thêm tình huống"
 description: "Hai luồng PR nhỏ chạy song song. Tiếng Anh: đo, thêm luật không lặp, xoay câu trong gói, rồi thêm câu. Toán: mỗi dạng chỉ có một kiểu bài được thêm tình huống thứ hai."
-status: pending
+status: completed
 priority: P2
 effort: 23 ngày công (≈12–13 ngày lịch vì hai luồng chạy song song)
 branch: main
@@ -57,12 +57,12 @@ Nguồn: `reports/brainstorm-01-question-bank-plus-50-percent.md`, `research/res
 | M3 | [Hình học và chu vi, diện tích: 10 dạng](phase-m3-geometry-perimeter-area.md) | completed |
 | M4 | [Đo độ dài: 8 dạng](phase-m4-length.md) | completed |
 | M5 | [Thời gian và phân số: 6 dạng — vạch cắt](phase-m5-time-fractions.md) | completed |
-| M6 | [Số và làm tròn: 10 dạng](phase-m6-numbers.md) | pending |
-| M7 | [Cộng trừ, bảng nhân chia: 9 dạng](phase-m7-arithmetic-a.md) | pending |
-| M8 | [Nhân chia số lớn: 10 dạng](phase-m8-arithmetic-b.md) | pending |
+| M6 | [Số và làm tròn: 10 dạng](phase-m6-numbers.md) | completed (#207) |
+| M7 | [Cộng trừ, bảng nhân chia: 9 dạng](phase-m7-arithmetic-a.md) | completed (#205) |
+| M8 | [Nhân chia số lớn: 10 dạng](phase-m8-arithmetic-b.md) | completed (#204) |
 | M9 | [Đo lại toán + tài liệu](phase-m9-math-remeasure-docs.md) | completed |
 
-M9 completed cho phạm vi M1–M5 (2026-12-07): `reports/math-remeasure-final.md`. Còn nợ 27 dạng, giữ nguyên trong `VARIETY_TODO` (bài kiểm vẫn xanh): M6 8 dạng số và làm tròn, M7 8 dạng cộng trừ và bảng nhân chia, M8 11 dạng nhân chia số lớn. Làm tiếp M6–M8 thì chạy lại M9.
+M9 đo hai lần: M1–M5 ở #202 (2026-12-07, `ab0e1858`), rồi đủ M1–M8 (2026-12-09, `a7d0cad9`): `reports/math-remeasure-final.md`. 131/161 dạng đạt luật ở cả 3 bậc, 30 dạng miễn như cũ, `VARIETY_TODO` 70 → 27 → 0.
 
 Cách làm chung: M1–M8 theo `math-wording-pr-recipe.md`, E4–E7 theo `english-content-pr-recipe.md`.
 

@@ -6,7 +6,7 @@
   "levelRounds": 50,
   "freshDraw": true,
   "garden": true,
-  "below60": 33,
+  "below60": 30,
   "tableA": [
     {
       "skill": "fraction-read",
@@ -489,30 +489,6 @@
       "shapes": 3
     },
     {
-      "skill": "num-neighbors-1000",
-      "family": "number",
-      "lesson": "T1 B1",
-      "t1": {
-        "distinct": 591,
-        "draws": 2000,
-        "firstRepeatAt": 41,
-        "medianBeforeRepeat": 26.5
-      },
-      "t2": {
-        "distinct": 27,
-        "draws": 2000,
-        "firstRepeatAt": 6,
-        "medianBeforeRepeat": 5
-      },
-      "t3": {
-        "distinct": 1171,
-        "draws": 2000,
-        "firstRepeatAt": 19,
-        "medianBeforeRepeat": 14
-      },
-      "shapes": 1
-    },
-    {
       "skill": "mul-tens-mental",
       "family": "arithmetic",
       "lesson": "T1 B23",
@@ -729,30 +705,6 @@
       "shapes": 1
     },
     {
-      "skill": "div-reduce-times",
-      "family": "arithmetic",
-      "lesson": "T1 B37",
-      "t1": {
-        "distinct": 48,
-        "draws": 2000,
-        "firstRepeatAt": 9,
-        "medianBeforeRepeat": 10
-      },
-      "t2": {
-        "distinct": 1336,
-        "draws": 2000,
-        "firstRepeatAt": 55,
-        "medianBeforeRepeat": 70.5
-      },
-      "t3": {
-        "distinct": 801,
-        "draws": 2000,
-        "firstRepeatAt": 15,
-        "medianBeforeRepeat": 33.5
-      },
-      "shapes": 1
-    },
-    {
       "skill": "time-set-clock",
       "family": "time",
       "lesson": "T2 B66",
@@ -775,30 +727,6 @@
         "medianBeforeRepeat": 34.5
       },
       "shapes": 2
-    },
-    {
-      "skill": "mul-div-zero-one",
-      "family": "arithmetic",
-      "lesson": "T1 B8",
-      "t1": {
-        "distinct": 54,
-        "draws": 2000,
-        "firstRepeatAt": 3,
-        "medianBeforeRepeat": 9
-      },
-      "t2": {
-        "distinct": 918,
-        "draws": 2000,
-        "firstRepeatAt": 23,
-        "medianBeforeRepeat": 17.5
-      },
-      "t3": {
-        "distinct": 732,
-        "draws": 2000,
-        "firstRepeatAt": 44,
-        "medianBeforeRepeat": 24
-      },
-      "shapes": 1
     },
     {
       "skill": "meas-mm-convert",
@@ -945,54 +873,6 @@
       "shapes": 6
     },
     {
-      "skill": "add-sub-mental-round",
-      "family": "arithmetic",
-      "lesson": "T1 B2",
-      "t1": {
-        "distinct": 90,
-        "draws": 2000,
-        "firstRepeatAt": 5,
-        "medianBeforeRepeat": 6
-      },
-      "t2": {
-        "distinct": 1693,
-        "draws": 2000,
-        "firstRepeatAt": 69,
-        "medianBeforeRepeat": 90.5
-      },
-      "t3": {
-        "distinct": 1878,
-        "draws": 2000,
-        "firstRepeatAt": 212,
-        "medianBeforeRepeat": 131.5
-      },
-      "shapes": 1
-    },
-    {
-      "skill": "div-2d-1d-remainder",
-      "family": "arithmetic",
-      "lesson": "T1 B26",
-      "t1": {
-        "distinct": 92,
-        "draws": 2000,
-        "firstRepeatAt": 5,
-        "medianBeforeRepeat": 9
-      },
-      "t2": {
-        "distinct": 256,
-        "draws": 2000,
-        "firstRepeatAt": 5,
-        "medianBeforeRepeat": 16
-      },
-      "t3": {
-        "distinct": 139,
-        "draws": 2000,
-        "firstRepeatAt": 5,
-        "medianBeforeRepeat": 22
-      },
-      "shapes": 1
-    },
-    {
       "skill": "div-2d-1d",
       "family": "arithmetic",
       "lesson": "T1 B26",
@@ -1015,6 +895,30 @@
         "medianBeforeRepeat": 9
       },
       "shapes": 3
+    },
+    {
+      "skill": "div-reduce-times",
+      "family": "arithmetic",
+      "lesson": "T1 B37",
+      "t1": {
+        "distinct": 96,
+        "draws": 2000,
+        "firstRepeatAt": 10,
+        "medianBeforeRepeat": 8
+      },
+      "t2": {
+        "distinct": 1562,
+        "draws": 2000,
+        "firstRepeatAt": 132,
+        "medianBeforeRepeat": 67.5
+      },
+      "t3": {
+        "distinct": 1173,
+        "draws": 2000,
+        "firstRepeatAt": 63,
+        "medianBeforeRepeat": 40.5
+      },
+      "shapes": 2
     },
     {
       "skill": "fraction-of-set-number",
@@ -1089,28 +993,28 @@
       "shapes": 2
     },
     {
-      "skill": "mul-3d-1d",
+      "skill": "div-2d-1d-remainder",
       "family": "arithmetic",
-      "lesson": "T1 B36",
+      "lesson": "T1 B26",
       "t1": {
-        "distinct": 178,
+        "distinct": 184,
         "draws": 2000,
-        "firstRepeatAt": 22,
-        "medianBeforeRepeat": 20
+        "firstRepeatAt": 26,
+        "medianBeforeRepeat": 17
       },
       "t2": {
-        "distinct": 1001,
+        "distinct": 493,
         "draws": 2000,
-        "firstRepeatAt": 13,
-        "medianBeforeRepeat": 43
+        "firstRepeatAt": 26,
+        "medianBeforeRepeat": 22.5
       },
       "t3": {
-        "distinct": 1083,
+        "distinct": 276,
         "draws": 2000,
-        "firstRepeatAt": 58,
-        "medianBeforeRepeat": 26.5
+        "firstRepeatAt": 14,
+        "medianBeforeRepeat": 20
       },
-      "shapes": 1
+      "shapes": 2
     },
     {
       "skill": "geo-right-angle",
@@ -1257,30 +1161,6 @@
       "shapes": 2
     },
     {
-      "skill": "table-facts-compare",
-      "family": "arithmetic",
-      "lesson": "T1 B4, B10, B12",
-      "t1": {
-        "distinct": 305,
-        "draws": 2000,
-        "firstRepeatAt": 7,
-        "medianBeforeRepeat": 14
-      },
-      "t2": {
-        "distinct": 1206,
-        "draws": 2000,
-        "firstRepeatAt": 10,
-        "medianBeforeRepeat": 27.5
-      },
-      "t3": {
-        "distinct": 1086,
-        "draws": 2000,
-        "firstRepeatAt": 47,
-        "medianBeforeRepeat": 53
-      },
-      "shapes": 1
-    },
-    {
       "skill": "num-read-write-1000",
       "family": "number",
       "lesson": "T1 B1",
@@ -1301,6 +1181,30 @@
         "draws": 2000,
         "firstRepeatAt": 47,
         "medianBeforeRepeat": 22.5
+      },
+      "shapes": 2
+    },
+    {
+      "skill": "mul-3d-1d",
+      "family": "arithmetic",
+      "lesson": "T1 B36",
+      "t1": {
+        "distinct": 350,
+        "draws": 2000,
+        "firstRepeatAt": 28,
+        "medianBeforeRepeat": 16
+      },
+      "t2": {
+        "distinct": 1152,
+        "draws": 2000,
+        "firstRepeatAt": 17,
+        "medianBeforeRepeat": 52.5
+      },
+      "t3": {
+        "distinct": 1245,
+        "draws": 2000,
+        "firstRepeatAt": 31,
+        "medianBeforeRepeat": 61.5
       },
       "shapes": 2
     },
@@ -1377,30 +1281,6 @@
       "shapes": 3
     },
     {
-      "skill": "div-3d-1d",
-      "family": "arithmetic",
-      "lesson": "T1 B37",
-      "t1": {
-        "distinct": 423,
-        "draws": 2000,
-        "firstRepeatAt": 34,
-        "medianBeforeRepeat": 25.5
-      },
-      "t2": {
-        "distinct": 1144,
-        "draws": 2000,
-        "firstRepeatAt": 62,
-        "medianBeforeRepeat": 38.5
-      },
-      "t3": {
-        "distinct": 749,
-        "draws": 2000,
-        "firstRepeatAt": 11,
-        "medianBeforeRepeat": 32
-      },
-      "shapes": 1
-    },
-    {
       "skill": "meas-ruler-read",
       "family": "measurement",
       "lesson": "T1 B7, T1 B30",
@@ -1423,6 +1303,30 @@
         "medianBeforeRepeat": 70
       },
       "shapes": 2
+    },
+    {
+      "skill": "mul-div-zero-one",
+      "family": "arithmetic",
+      "lesson": "T1 B8",
+      "t1": {
+        "distinct": 501,
+        "draws": 2000,
+        "firstRepeatAt": 22,
+        "medianBeforeRepeat": 17.5
+      },
+      "t2": {
+        "distinct": 1052,
+        "draws": 2000,
+        "firstRepeatAt": 27,
+        "medianBeforeRepeat": 23.5
+      },
+      "t3": {
+        "distinct": 902,
+        "draws": 2000,
+        "firstRepeatAt": 33,
+        "medianBeforeRepeat": 19.5
+      },
+      "shapes": 4
     },
     {
       "skill": "mul-3d-1d-wp",
@@ -1469,6 +1373,30 @@
         "draws": 2000,
         "firstRepeatAt": 32,
         "medianBeforeRepeat": 33
+      },
+      "shapes": 2
+    },
+    {
+      "skill": "num-neighbors-1000",
+      "family": "number",
+      "lesson": "T1 B1",
+      "t1": {
+        "distinct": 924,
+        "draws": 2000,
+        "firstRepeatAt": 47,
+        "medianBeforeRepeat": 29.5
+      },
+      "t2": {
+        "distinct": 635,
+        "draws": 2000,
+        "firstRepeatAt": 4,
+        "medianBeforeRepeat": 12
+      },
+      "t3": {
+        "distinct": 1428,
+        "draws": 2000,
+        "firstRepeatAt": 13,
+        "medianBeforeRepeat": 22.5
       },
       "shapes": 2
     },
@@ -1665,30 +1593,6 @@
       "shapes": 15
     },
     {
-      "skill": "mul-4d-1d",
-      "family": "arithmetic",
-      "lesson": "T2 B56",
-      "t1": {
-        "distinct": 725,
-        "draws": 2000,
-        "firstRepeatAt": 26,
-        "medianBeforeRepeat": 38
-      },
-      "t2": {
-        "distinct": 1705,
-        "draws": 2000,
-        "firstRepeatAt": 93,
-        "medianBeforeRepeat": 106.5
-      },
-      "t3": {
-        "distinct": 1878,
-        "draws": 2000,
-        "firstRepeatAt": 198,
-        "medianBeforeRepeat": 138.5
-      },
-      "shapes": 1
-    },
-    {
       "skill": "money-wp",
       "family": "money",
       "lesson": "T2 B68",
@@ -1713,28 +1617,52 @@
       "shapes": 2
     },
     {
-      "skill": "num-sequence-1000",
-      "family": "number",
-      "lesson": "T1 B1",
+      "skill": "div-3d-1d",
+      "family": "arithmetic",
+      "lesson": "T1 B37",
       "t1": {
-        "distinct": 807,
+        "distinct": 761,
         "draws": 2000,
-        "firstRepeatAt": 52,
-        "medianBeforeRepeat": 33.5
+        "firstRepeatAt": 38,
+        "medianBeforeRepeat": 43.5
       },
       "t2": {
-        "distinct": 794,
+        "distinct": 1305,
         "draws": 2000,
-        "firstRepeatAt": 67,
-        "medianBeforeRepeat": 28
+        "firstRepeatAt": 61,
+        "medianBeforeRepeat": 53
       },
       "t3": {
-        "distinct": 1222,
+        "distinct": 788,
         "draws": 2000,
-        "firstRepeatAt": 31,
-        "medianBeforeRepeat": 43
+        "firstRepeatAt": 48,
+        "medianBeforeRepeat": 42
       },
-      "shapes": 1
+      "shapes": 2
+    },
+    {
+      "skill": "table-facts-compare",
+      "family": "arithmetic",
+      "lesson": "T1 B4-B6, B9-B12",
+      "t1": {
+        "distinct": 801,
+        "draws": 2000,
+        "firstRepeatAt": 27,
+        "medianBeforeRepeat": 14
+      },
+      "t2": {
+        "distinct": 1342,
+        "draws": 2000,
+        "firstRepeatAt": 15,
+        "medianBeforeRepeat": 25
+      },
+      "t3": {
+        "distinct": 1281,
+        "draws": 2000,
+        "firstRepeatAt": 90,
+        "medianBeforeRepeat": 45
+      },
+      "shapes": 4
     },
     {
       "skill": "times-more-vs-times",
@@ -1759,30 +1687,6 @@
         "medianBeforeRepeat": 29
       },
       "shapes": 4
-    },
-    {
-      "skill": "div-3d-1d-remainder",
-      "family": "arithmetic",
-      "lesson": "T1 B37",
-      "t1": {
-        "distinct": 895,
-        "draws": 2000,
-        "firstRepeatAt": 43,
-        "medianBeforeRepeat": 45.5
-      },
-      "t2": {
-        "distinct": 1459,
-        "draws": 2000,
-        "firstRepeatAt": 5,
-        "medianBeforeRepeat": 84.5
-      },
-      "t3": {
-        "distinct": 844,
-        "draws": 2000,
-        "firstRepeatAt": 41,
-        "medianBeforeRepeat": 44
-      },
-      "shapes": 1
     },
     {
       "skill": "num-order-1000",
@@ -1881,6 +1785,30 @@
       "shapes": 2
     },
     {
+      "skill": "add-sub-mental-round",
+      "family": "arithmetic",
+      "lesson": "T1 B2",
+      "t1": {
+        "distinct": 958,
+        "draws": 2000,
+        "firstRepeatAt": 22,
+        "medianBeforeRepeat": 16.5
+      },
+      "t2": {
+        "distinct": 1919,
+        "draws": 2000,
+        "firstRepeatAt": 78,
+        "medianBeforeRepeat": 158
+      },
+      "t3": {
+        "distinct": 1965,
+        "draws": 2000,
+        "firstRepeatAt": 328,
+        "medianBeforeRepeat": null
+      },
+      "shapes": 2
+    },
+    {
       "skill": "expr-choose-sign",
       "family": "expression",
       "lesson": "T1 B42, T2 B78",
@@ -1929,30 +1857,6 @@
       "shapes": 3
     },
     {
-      "skill": "round-which-place",
-      "family": "number",
-      "lesson": "T2 B61",
-      "t1": {
-        "distinct": 1046,
-        "draws": 2000,
-        "firstRepeatAt": 11,
-        "medianBeforeRepeat": 44
-      },
-      "t2": {
-        "distinct": 1898,
-        "draws": 2000,
-        "firstRepeatAt": 208,
-        "medianBeforeRepeat": 185.5
-      },
-      "t3": {
-        "distinct": 1991,
-        "draws": 2000,
-        "firstRepeatAt": 334,
-        "medianBeforeRepeat": null
-      },
-      "shapes": 1
-    },
-    {
       "skill": "meas-len-ladder",
       "family": "measurement",
       "lesson": "T1 B30",
@@ -1999,6 +1903,30 @@
         "medianBeforeRepeat": 231
       },
       "shapes": 3
+    },
+    {
+      "skill": "mul-4d-1d",
+      "family": "arithmetic",
+      "lesson": "T2 B56",
+      "t1": {
+        "distinct": 1098,
+        "draws": 2000,
+        "firstRepeatAt": 62,
+        "medianBeforeRepeat": 45.5
+      },
+      "t2": {
+        "distinct": 1763,
+        "draws": 2000,
+        "firstRepeatAt": 55,
+        "medianBeforeRepeat": 129
+      },
+      "t3": {
+        "distinct": 1927,
+        "draws": 2000,
+        "firstRepeatAt": 168,
+        "medianBeforeRepeat": 243.5
+      },
+      "shapes": 2
     },
     {
       "skill": "meas-len-mixed",
@@ -2121,6 +2049,30 @@
       "shapes": 2
     },
     {
+      "skill": "div-3d-1d-remainder",
+      "family": "arithmetic",
+      "lesson": "T1 B37",
+      "t1": {
+        "distinct": 1205,
+        "draws": 2000,
+        "firstRepeatAt": 45,
+        "medianBeforeRepeat": 48
+      },
+      "t2": {
+        "distinct": 1655,
+        "draws": 2000,
+        "firstRepeatAt": 92,
+        "medianBeforeRepeat": 84
+      },
+      "t3": {
+        "distinct": 1174,
+        "draws": 2000,
+        "firstRepeatAt": 37,
+        "medianBeforeRepeat": 63
+      },
+      "shapes": 2
+    },
+    {
       "skill": "tally-count",
       "family": "data",
       "lesson": "T2 B73",
@@ -2165,6 +2117,30 @@
         "draws": 2000,
         "firstRepeatAt": 7,
         "medianBeforeRepeat": 43.5
+      },
+      "shapes": 2
+    },
+    {
+      "skill": "num-sequence-1000",
+      "family": "number",
+      "lesson": "T1 B1",
+      "t1": {
+        "distinct": 1185,
+        "draws": 2000,
+        "firstRepeatAt": 70,
+        "medianBeforeRepeat": 34.5
+      },
+      "t2": {
+        "distinct": 1194,
+        "draws": 2000,
+        "firstRepeatAt": 48,
+        "medianBeforeRepeat": 38.5
+      },
+      "t3": {
+        "distinct": 1542,
+        "draws": 2000,
+        "firstRepeatAt": 80,
+        "medianBeforeRepeat": 84
       },
       "shapes": 2
     },
@@ -2361,30 +2337,6 @@
       "shapes": 2
     },
     {
-      "skill": "mul-5d-1d",
-      "family": "arithmetic",
-      "lesson": "T2 B70",
-      "t1": {
-        "distinct": 1418,
-        "draws": 2000,
-        "firstRepeatAt": 15,
-        "medianBeforeRepeat": 24
-      },
-      "t2": {
-        "distinct": 1938,
-        "draws": 2000,
-        "firstRepeatAt": 92,
-        "medianBeforeRepeat": 265.5
-      },
-      "t3": {
-        "distinct": 1983,
-        "draws": 2000,
-        "firstRepeatAt": 382,
-        "medianBeforeRepeat": null
-      },
-      "shapes": 1
-    },
-    {
       "skill": "wp-divide-then-add",
       "family": "word-problem",
       "lesson": "T1 B27, B28",
@@ -2457,28 +2409,28 @@
       "shapes": 2
     },
     {
-      "skill": "div-4d-1d",
+      "skill": "mul-5d-1d",
       "family": "arithmetic",
-      "lesson": "T2 B57",
+      "lesson": "T2 B70",
       "t1": {
-        "distinct": 1582,
+        "distinct": 1577,
         "draws": 2000,
-        "firstRepeatAt": 34,
-        "medianBeforeRepeat": 96
+        "firstRepeatAt": 31,
+        "medianBeforeRepeat": 28
       },
       "t2": {
-        "distinct": 1843,
+        "distinct": 1960,
         "draws": 2000,
-        "firstRepeatAt": 288,
-        "medianBeforeRepeat": 146
+        "firstRepeatAt": 160,
+        "medianBeforeRepeat": 274.5
       },
       "t3": {
-        "distinct": 1757,
+        "distinct": 1990,
         "draws": 2000,
-        "firstRepeatAt": 71,
-        "medianBeforeRepeat": 105.5
+        "firstRepeatAt": 219,
+        "medianBeforeRepeat": null
       },
-      "shapes": 1
+      "shapes": 2
     },
     {
       "skill": "num-order-10000",
@@ -2529,28 +2481,28 @@
       "shapes": 4
     },
     {
-      "skill": "num-expand-100000",
+      "skill": "round-which-place",
       "family": "number",
-      "lesson": "T2 B59",
+      "lesson": "T2 B61",
       "t1": {
-        "distinct": 1973,
+        "distinct": 1660,
         "draws": 2000,
-        "firstRepeatAt": 520,
-        "medianBeforeRepeat": null
+        "firstRepeatAt": 49,
+        "medianBeforeRepeat": 71
       },
       "t2": {
-        "distinct": 1617,
+        "distinct": 1978,
         "draws": 2000,
-        "firstRepeatAt": 146,
-        "medianBeforeRepeat": 83.5
+        "firstRepeatAt": 309,
+        "medianBeforeRepeat": null
       },
       "t3": {
-        "distinct": 1952,
+        "distinct": 1997,
         "draws": 2000,
-        "firstRepeatAt": 178,
-        "medianBeforeRepeat": 168
+        "firstRepeatAt": 439,
+        "medianBeforeRepeat": null
       },
-      "shapes": 1
+      "shapes": 2
     },
     {
       "skill": "mul-div-find-error",
@@ -2649,30 +2601,6 @@
       "shapes": 3
     },
     {
-      "skill": "mul-chain-operators",
-      "family": "arithmetic",
-      "lesson": "T2 B56, T2 B57, T2 B70, T2 B71",
-      "t1": {
-        "distinct": 1725,
-        "draws": 2000,
-        "firstRepeatAt": 110,
-        "medianBeforeRepeat": 57
-      },
-      "t2": {
-        "distinct": 1981,
-        "draws": 2000,
-        "firstRepeatAt": 111,
-        "medianBeforeRepeat": null
-      },
-      "t3": {
-        "distinct": 1980,
-        "draws": 2000,
-        "firstRepeatAt": 103,
-        "medianBeforeRepeat": null
-      },
-      "shapes": 1
-    },
-    {
       "skill": "add-5digit",
       "family": "arithmetic",
       "lesson": "T2 B63",
@@ -2721,6 +2649,30 @@
       "shapes": 4
     },
     {
+      "skill": "num-expand-100000",
+      "family": "number",
+      "lesson": "T2 B59",
+      "t1": {
+        "distinct": 1983,
+        "draws": 2000,
+        "firstRepeatAt": 378,
+        "medianBeforeRepeat": 181
+      },
+      "t2": {
+        "distinct": 1747,
+        "draws": 2000,
+        "firstRepeatAt": 70,
+        "medianBeforeRepeat": 90.5
+      },
+      "t3": {
+        "distinct": 1951,
+        "draws": 2000,
+        "firstRepeatAt": 157,
+        "medianBeforeRepeat": 210.5
+      },
+      "shapes": 2
+    },
+    {
       "skill": "wp-times-then-add",
       "family": "word-problem",
       "lesson": "T1 B24, B28",
@@ -2745,28 +2697,28 @@
       "shapes": 4
     },
     {
-      "skill": "num-compare-1000",
-      "family": "number",
-      "lesson": "T1 B1",
+      "skill": "div-4d-1d",
+      "family": "arithmetic",
+      "lesson": "T2 B57",
       "t1": {
-        "distinct": 1999,
+        "distinct": 1773,
         "draws": 2000,
-        "firstRepeatAt": 489,
-        "medianBeforeRepeat": null
+        "firstRepeatAt": 38,
+        "medianBeforeRepeat": 142.5
       },
       "t2": {
-        "distinct": 1974,
+        "distinct": 1897,
         "draws": 2000,
-        "firstRepeatAt": 345,
-        "medianBeforeRepeat": null
+        "firstRepeatAt": 119,
+        "medianBeforeRepeat": 124.5
       },
       "t3": {
-        "distinct": 1775,
+        "distinct": 1818,
         "draws": 2000,
-        "firstRepeatAt": 22,
-        "medianBeforeRepeat": 122
+        "firstRepeatAt": 39,
+        "medianBeforeRepeat": 112
       },
-      "shapes": 1
+      "shapes": 2
     },
     {
       "skill": "geo-shape-classify",
@@ -2889,30 +2841,6 @@
       "shapes": 3
     },
     {
-      "skill": "div-4d-1d-remainder",
-      "family": "arithmetic",
-      "lesson": "T2 B57",
-      "t1": {
-        "distinct": 1821,
-        "draws": 2000,
-        "firstRepeatAt": 84,
-        "medianBeforeRepeat": 150.5
-      },
-      "t2": {
-        "distinct": 1931,
-        "draws": 2000,
-        "firstRepeatAt": 145,
-        "medianBeforeRepeat": 271.5
-      },
-      "t3": {
-        "distinct": 1866,
-        "draws": 2000,
-        "firstRepeatAt": 151,
-        "medianBeforeRepeat": 119.5
-      },
-      "shapes": 1
-    },
-    {
       "skill": "num-place-value-10000",
       "family": "number",
       "lesson": "T2 B45",
@@ -2961,9 +2889,9 @@
       "shapes": 3
     },
     {
-      "skill": "num-order-100000",
+      "skill": "num-compare-1000",
       "family": "number",
-      "lesson": "T2 B60",
+      "lesson": "T1 B1",
       "t1": {
         "distinct": 2000,
         "draws": 2000,
@@ -2971,18 +2899,18 @@
         "medianBeforeRepeat": null
       },
       "t2": {
-        "distinct": 2000,
+        "distinct": 1991,
         "draws": 2000,
-        "firstRepeatAt": null,
+        "firstRepeatAt": 842,
         "medianBeforeRepeat": null
       },
       "t3": {
-        "distinct": 1875,
+        "distinct": 1857,
         "draws": 2000,
-        "firstRepeatAt": 105,
-        "medianBeforeRepeat": 138
+        "firstRepeatAt": 220,
+        "medianBeforeRepeat": 90
       },
-      "shapes": 4
+      "shapes": 2
     },
     {
       "skill": "choose-all-correct",
@@ -3005,6 +2933,30 @@
         "draws": 2000,
         "firstRepeatAt": 198,
         "medianBeforeRepeat": 242
+      },
+      "shapes": 2
+    },
+    {
+      "skill": "div-4d-1d-remainder",
+      "family": "arithmetic",
+      "lesson": "T2 B57",
+      "t1": {
+        "distinct": 1881,
+        "draws": 2000,
+        "firstRepeatAt": 256,
+        "medianBeforeRepeat": 152
+      },
+      "t2": {
+        "distinct": 1957,
+        "draws": 2000,
+        "firstRepeatAt": 210,
+        "medianBeforeRepeat": 250.5
+      },
+      "t3": {
+        "distinct": 1926,
+        "draws": 2000,
+        "firstRepeatAt": 250,
+        "medianBeforeRepeat": 145.5
       },
       "shapes": 2
     },
@@ -3129,6 +3081,30 @@
       "shapes": 3
     },
     {
+      "skill": "mul-chain-operators",
+      "family": "arithmetic",
+      "lesson": "T2 B56, T2 B57, T2 B70, T2 B71",
+      "t1": {
+        "distinct": 1925,
+        "draws": 2000,
+        "firstRepeatAt": 144,
+        "medianBeforeRepeat": 152
+      },
+      "t2": {
+        "distinct": 1994,
+        "draws": 2000,
+        "firstRepeatAt": 103,
+        "medianBeforeRepeat": null
+      },
+      "t3": {
+        "distinct": 1993,
+        "draws": 2000,
+        "firstRepeatAt": 105,
+        "medianBeforeRepeat": null
+      },
+      "shapes": 2
+    },
+    {
       "skill": "expr-from-story",
       "family": "expression",
       "lesson": "T1 B38, B42",
@@ -3177,28 +3153,28 @@
       "shapes": 2
     },
     {
-      "skill": "div-5d-1d",
-      "family": "arithmetic",
-      "lesson": "T2 B71",
+      "skill": "num-order-100000",
+      "family": "number",
+      "lesson": "T2 B60",
       "t1": {
-        "distinct": 1945,
+        "distinct": 2000,
         "draws": 2000,
-        "firstRepeatAt": 315,
-        "medianBeforeRepeat": 260
+        "firstRepeatAt": null,
+        "medianBeforeRepeat": null
       },
       "t2": {
-        "distinct": 1989,
+        "distinct": 2000,
         "draws": 2000,
-        "firstRepeatAt": 288,
+        "firstRepeatAt": null,
         "medianBeforeRepeat": null
       },
       "t3": {
-        "distinct": 1978,
+        "distinct": 1942,
         "draws": 2000,
-        "firstRepeatAt": 192,
-        "medianBeforeRepeat": null
+        "firstRepeatAt": 201,
+        "medianBeforeRepeat": 238.5
       },
-      "shapes": 1
+      "shapes": 8
     },
     {
       "skill": "wp-more-less-then-total",
@@ -3273,28 +3249,28 @@
       "shapes": 2
     },
     {
-      "skill": "add-sub-number-line",
+      "skill": "div-5d-1d",
       "family": "arithmetic",
-      "lesson": "T1 B2",
+      "lesson": "T2 B71",
       "t1": {
-        "distinct": 1980,
+        "distinct": 1974,
         "draws": 2000,
-        "firstRepeatAt": 46,
-        "medianBeforeRepeat": 268
+        "firstRepeatAt": 410,
+        "medianBeforeRepeat": 295.5
       },
       "t2": {
-        "distinct": 1993,
+        "distinct": 1992,
         "draws": 2000,
-        "firstRepeatAt": 1108,
+        "firstRepeatAt": 119,
         "medianBeforeRepeat": null
       },
       "t3": {
-        "distinct": 1964,
+        "distinct": 1990,
         "draws": 2000,
-        "firstRepeatAt": 217,
-        "medianBeforeRepeat": 296
+        "firstRepeatAt": 630,
+        "medianBeforeRepeat": null
       },
-      "shapes": 1
+      "shapes": 2
     },
     {
       "skill": "add-sub-column",
@@ -3345,28 +3321,28 @@
       "shapes": 2
     },
     {
-      "skill": "div-5d-1d-remainder",
+      "skill": "add-sub-number-line",
       "family": "arithmetic",
-      "lesson": "T2 B71",
+      "lesson": "T1 B2",
       "t1": {
-        "distinct": 1984,
+        "distinct": 1991,
         "draws": 2000,
-        "firstRepeatAt": 256,
+        "firstRepeatAt": 198,
         "medianBeforeRepeat": null
       },
       "t2": {
-        "distinct": 1995,
+        "distinct": 1998,
         "draws": 2000,
-        "firstRepeatAt": 600,
+        "firstRepeatAt": 1224,
         "medianBeforeRepeat": null
       },
       "t3": {
-        "distinct": 1987,
+        "distinct": 1984,
         "draws": 2000,
-        "firstRepeatAt": 185,
+        "firstRepeatAt": 435,
         "medianBeforeRepeat": null
       },
-      "shapes": 1
+      "shapes": 7
     },
     {
       "skill": "add-sub-100000-wp",
@@ -3393,28 +3369,28 @@
       "shapes": 9
     },
     {
-      "skill": "num-compare-10000",
-      "family": "number",
-      "lesson": "T2 B46",
+      "skill": "div-5d-1d-remainder",
+      "family": "arithmetic",
+      "lesson": "T2 B71",
       "t1": {
-        "distinct": 2000,
+        "distinct": 1989,
         "draws": 2000,
-        "firstRepeatAt": null,
+        "firstRepeatAt": 1034,
         "medianBeforeRepeat": null
       },
       "t2": {
-        "distinct": 1989,
+        "distinct": 1998,
         "draws": 2000,
-        "firstRepeatAt": 1012,
+        "firstRepeatAt": 1072,
         "medianBeforeRepeat": null
       },
       "t3": {
-        "distinct": 1990,
+        "distinct": 1995,
         "draws": 2000,
-        "firstRepeatAt": 980,
+        "firstRepeatAt": 473,
         "medianBeforeRepeat": null
       },
-      "shapes": 1
+      "shapes": 2
     },
     {
       "skill": "meas-area-count",
@@ -3441,13 +3417,37 @@
       "shapes": 3
     },
     {
+      "skill": "num-compare-10000",
+      "family": "number",
+      "lesson": "T2 B46",
+      "t1": {
+        "distinct": 2000,
+        "draws": 2000,
+        "firstRepeatAt": null,
+        "medianBeforeRepeat": null
+      },
+      "t2": {
+        "distinct": 1992,
+        "draws": 2000,
+        "firstRepeatAt": 816,
+        "medianBeforeRepeat": null
+      },
+      "t3": {
+        "distinct": 1993,
+        "draws": 2000,
+        "firstRepeatAt": 882,
+        "medianBeforeRepeat": null
+      },
+      "shapes": 2
+    },
+    {
       "skill": "add-missing-digit",
       "family": "arithmetic",
       "lesson": "T1 B2, T2 B54, T2 B55, T2 B63, T2 B64",
       "t1": {
-        "distinct": 1992,
+        "distinct": 1996,
         "draws": 2000,
-        "firstRepeatAt": 454,
+        "firstRepeatAt": 1309,
         "medianBeforeRepeat": null
       },
       "t2": {
@@ -3462,7 +3462,7 @@
         "firstRepeatAt": null,
         "medianBeforeRepeat": null
       },
-      "shapes": 1
+      "shapes": 2
     },
     {
       "skill": "num-compare-100000",
@@ -3483,10 +3483,10 @@
       "t3": {
         "distinct": 1998,
         "draws": 2000,
-        "firstRepeatAt": 832,
+        "firstRepeatAt": 269,
         "medianBeforeRepeat": null
       },
-      "shapes": 1
+      "shapes": 2
     },
     {
       "skill": "add-sub-10000-bug-choice",
@@ -3534,7 +3534,7 @@
         "firstRepeatAt": null,
         "medianBeforeRepeat": null
       },
-      "shapes": 1
+      "shapes": 5
     },
     {
       "skill": "add-sub-1000-wp",
@@ -3678,7 +3678,7 @@
         "firstRepeatAt": null,
         "medianBeforeRepeat": null
       },
-      "shapes": 1
+      "shapes": 2
     },
     {
       "skill": "add-sub-true-false",
@@ -3876,567 +3876,567 @@
   "tableB": [
     {
       "name": "B4 Bảng nhân 2, 5 và bảng chia 2, 5",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
-      "seenPrev": 37,
-      "seenPct": 0.6166666666666667
-    },
-    {
-      "name": "B12 Bảng nhân 9, bảng chia 9",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 25,
-      "seenPct": 0.4166666666666667
-    },
-    {
-      "name": "B5 Bảng nhân 3, bảng chia 3",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 24,
-      "seenPct": 0.4
-    },
-    {
-      "name": "B6 Bảng nhân 4, bảng chia 4",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 24,
-      "seenPct": 0.4
-    },
-    {
-      "name": "B9 Bảng nhân 6, bảng chia 6",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 24,
-      "seenPct": 0.4
-    },
-    {
-      "name": "B10 Bảng nhân 7, bảng chia 7",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 24,
-      "seenPct": 0.4
-    },
-    {
-      "name": "B11 Bảng nhân 8, bảng chia 8",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 23,
-      "seenPct": 0.38333333333333336
-    },
-    {
-      "name": "B41 Ôn tập nhân, chia phạm vi 100, 1 000",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 20,
-      "seenPct": 0.3333333333333333
-    },
-    {
-      "name": "B17 Hình tròn, tâm, bán kính, đường kính",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 18,
-      "seenPct": 0.3
+      "seenPrev": 48,
+      "seenPct": 0.48
     },
     {
       "name": "B15 Luyện tập chung",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
-      "seenPrev": 17,
-      "seenPct": 0.2833333333333333
+      "seenPrev": 42,
+      "seenPct": 0.42
+    },
+    {
+      "name": "B68 Tiền Việt Nam",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 42,
+      "seenPct": 0.42
     },
     {
       "name": "B47 Số La Mã",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
-      "seenPrev": 15,
+      "seenPrev": 41,
+      "seenPct": 0.41
+    },
+    {
+      "name": "B17 Hình tròn, tâm, bán kính, đường kính",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 38,
+      "seenPct": 0.38
+    },
+    {
+      "name": "B14 Một phần mấy",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 31,
+      "seenPct": 0.31
+    },
+    {
+      "name": "B5 Bảng nhân 3, bảng chia 3",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 28,
+      "seenPct": 0.28
+    },
+    {
+      "name": "B6 Bảng nhân 4, bảng chia 4",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 28,
+      "seenPct": 0.28
+    },
+    {
+      "name": "B10 Bảng nhân 7, bảng chia 7",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 28,
+      "seenPct": 0.28
+    },
+    {
+      "name": "B16 Điểm ở giữa, trung điểm",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 28,
+      "seenPct": 0.28
+    },
+    {
+      "name": "B9 Bảng nhân 6, bảng chia 6",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 26,
+      "seenPct": 0.26
+    },
+    {
+      "name": "B11 Bảng nhân 8, bảng chia 8",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 26,
+      "seenPct": 0.26
+    },
+    {
+      "name": "B12 Bảng nhân 9, bảng chia 9",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 25,
       "seenPct": 0.25
     },
     {
       "name": "B56 Nhân số bốn chữ số với số một chữ số",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
-      "seenPrev": 15,
+      "seenPrev": 25,
       "seenPct": 0.25
     },
     {
-      "name": "B68 Tiền Việt Nam",
-      "items": 60,
+      "name": "B21 Khối lập phương, khối hộp chữ nhật",
+      "items": 100,
       "inRun": 0,
-      "seenPrev": 12,
-      "seenPct": 0.2
-    },
-    {
-      "name": "B14 Một phần mấy",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 10,
-      "seenPct": 0.16666666666666666
-    },
-    {
-      "name": "B8 Luyện tập chung",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 9,
+      "seenPrev": 15,
       "seenPct": 0.15
     },
     {
-      "name": "B16 Điểm ở giữa, trung điểm",
-      "items": 60,
+      "name": "B52 Diện tích hình chữ nhật, hình vuông",
+      "items": 100,
       "inRun": 0,
-      "seenPrev": 5,
-      "seenPct": 0.08333333333333333
+      "seenPrev": 14,
+      "seenPct": 0.14
+    },
+    {
+      "name": "B57 Chia số bốn chữ số cho số một chữ số",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 14,
+      "seenPct": 0.14
+    },
+    {
+      "name": "B41 Ôn tập nhân, chia phạm vi 100, 1 000",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 12,
+      "seenPct": 0.12
+    },
+    {
+      "name": "B8 Luyện tập chung",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 11,
+      "seenPct": 0.11
+    },
+    {
+      "name": "B32 Mi-li-lít",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 11,
+      "seenPct": 0.11
+    },
+    {
+      "name": "B69 Luyện tập chung",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 6,
+      "seenPct": 0.06
+    },
+    {
+      "name": "B20 Thực hành vẽ hình",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 4,
+      "seenPct": 0.04
+    },
+    {
+      "name": "B33 Nhiệt độ",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 4,
+      "seenPct": 0.04
+    },
+    {
+      "name": "B74 Khả năng xảy ra của một sự kiện",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 2,
+      "seenPct": 0.02
+    },
+    {
+      "name": "B13 Tìm thành phần trong phép nhân, chia",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 1,
+      "seenPct": 0.01
+    },
+    {
+      "name": "B44 Ôn tập chung",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 1,
+      "seenPct": 0.01
+    },
+    {
+      "name": "B48 Làm tròn số đến hàng chục, hàng trăm",
+      "items": 100,
+      "inRun": 0,
+      "seenPrev": 1,
+      "seenPct": 0.01
     },
     {
       "name": "B1 Ôn các số đến 1 000",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B2 Cộng, trừ trong phạm vi 1 000",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B3 Tìm thành phần trong phép cộng, trừ",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B7 Ôn tập hình học và đo lường",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 0,
-      "seenPct": 0
-    },
-    {
-      "name": "B13 Tìm thành phần trong phép nhân, chia",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B18 Góc vuông, góc không vuông",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B19 Các hình phẳng cơ bản",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 0,
-      "seenPct": 0
-    },
-    {
-      "name": "B20 Thực hành vẽ hình",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 0,
-      "seenPct": 0
-    },
-    {
-      "name": "B21 Khối lập phương, khối hộp chữ nhật",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B22 Luyện tập chung",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B23 Nhân số hai chữ số với số một chữ số",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B24 Gấp một số lên một số lần",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B25 Phép chia hết, phép chia có dư",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B26 Chia số hai chữ số cho số một chữ số",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B27 Giảm một số đi một số lần",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B28 Bài toán giải bằng hai bước tính",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B29 Luyện tập chung",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B30 Mi-li-mét",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B31 Gam",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 0,
-      "seenPct": 0
-    },
-    {
-      "name": "B32 Mi-li-lít",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 0,
-      "seenPct": 0
-    },
-    {
-      "name": "B33 Nhiệt độ",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B34 Thực hành với các đơn vị đo",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B35 Luyện tập chung",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B36 Nhân số ba chữ số với số một chữ số",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B37 Chia số ba chữ số cho số một chữ số",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B38 Biểu thức số",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B39 Số lớn gấp mấy lần số bé",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B40 Luyện tập chung",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B42 Ôn tập biểu thức số",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B43 Ôn tập hình học và đo lường",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 0,
-      "seenPct": 0
-    },
-    {
-      "name": "B44 Ôn tập chung",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B45 Các số có bốn chữ số, số 10 000",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B46 So sánh các số trong phạm vi 10 000",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 0,
-      "seenPct": 0
-    },
-    {
-      "name": "B48 Làm tròn số đến hàng chục, hàng trăm",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B49 Luyện tập chung",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B50 Chu vi các hình phẳng",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B51 Diện tích, xăng-ti-mét vuông",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 0,
-      "seenPct": 0
-    },
-    {
-      "name": "B52 Diện tích hình chữ nhật, hình vuông",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B53 Luyện tập chung",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B54 Phép cộng trong phạm vi 10 000",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B55 Phép trừ trong phạm vi 10 000",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 0,
-      "seenPct": 0
-    },
-    {
-      "name": "B57 Chia số bốn chữ số cho số một chữ số",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B58 Luyện tập chung",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B59 Các số có năm chữ số, số 100 000",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B60 So sánh các số trong phạm vi 100 000",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B61 Làm tròn đến hàng nghìn, chục nghìn",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B62 Luyện tập chung",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B63 Phép cộng trong phạm vi 100 000",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B64 Phép trừ trong phạm vi 100 000",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B65 Luyện tập chung",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B66 Xem đồng hồ, tháng – năm",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B67 Thực hành xem đồng hồ, xem lịch",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 0,
-      "seenPct": 0
-    },
-    {
-      "name": "B69 Luyện tập chung",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B70 Nhân số năm chữ số với số một chữ số",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B71 Chia số năm chữ số cho số một chữ số",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B72 Luyện tập chung",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B73 Thu thập số liệu, bảng số liệu",
-      "items": 60,
-      "inRun": 0,
-      "seenPrev": 0,
-      "seenPct": 0
-    },
-    {
-      "name": "B74 Khả năng xảy ra của một sự kiện",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B75 Thực hành thu thập, đọc bảng số liệu",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B76 Ôn tập các số đến 100 000",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B77 Ôn tập cộng, trừ trong phạm vi 100 000",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B78 Ôn tập nhân, chia trong phạm vi 100 000",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B79 Ôn tập hình học và đo lường",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B80 Ôn tập bảng số liệu, khả năng xảy ra",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
     },
     {
       "name": "B81 Ôn tập chung",
-      "items": 60,
+      "items": 100,
       "inRun": 0,
       "seenPrev": 0,
       "seenPct": 0
@@ -4444,7 +4444,7 @@
   ],
   "tableC": {
     "name": "daily (30 days)",
-    "items": 300,
+    "items": 450,
     "inRun": 0,
     "seenPrev": 0,
     "seenPct": 0
@@ -4488,84 +4488,84 @@
   ],
   "topRepeaters": [
     {
-      "signature": "mul:6x6|direct",
-      "count": 11
+      "signature": "fraction-read|t1|readWordStory()|choice:word_2()|4|frac(d=2,n=1)",
+      "count": 10
     },
     {
-      "signature": "div:42/7|direct",
+      "signature": "fraction-read|t1|readWordStory()|choice:word_3()|4|frac(d=3,n=1)",
       "count": 10
+    },
+    {
+      "signature": "fraction-read|t1|readWordStory()|choice:word_4()|4|frac(d=4,n=1)",
+      "count": 10
+    },
+    {
+      "signature": "geo-radius-diameter|t1|circleR(r=1)|n:askD()=2|{\"kind\":\"circle\",\"radius\":1,\"points\":[{\"label\":\"O\",\"angleDeg\":null},{\"label\":\"A\",\"angleDeg\":0},{\"label\":\"B\",\"angleDeg\":180}],\"segments\":[[\"O\",\"A\"]],\"minUnitPx\":24}",
+      "count": 8
+    },
+    {
+      "signature": "geo-radius-diameter|t1|circleR(r=12)|n:askD()=24|{\"kind\":\"circle\",\"radius\":12,\"points\":[{\"label\":\"O\",\"angleDeg\":null},{\"label\":\"A\",\"angleDeg\":0},{\"label\":\"B\",\"angleDeg\":180}],\"segments\":[[\"O\",\"A\"]],\"minUnitPx\":24}",
+      "count": 8
+    },
+    {
+      "signature": "geo-radius-diameter|t1|circleR(r=5)|n:askD()=10|{\"kind\":\"circle\",\"radius\":5,\"points\":[{\"label\":\"O\",\"angleDeg\":null},{\"label\":\"A\",\"angleDeg\":0},{\"label\":\"B\",\"angleDeg\":180}],\"segments\":[[\"O\",\"A\"]],\"minUnitPx\":24}",
+      "count": 8
+    },
+    {
+      "signature": "geo-radius-diameter|t1|circleR(r=8)|n:askD()=16|{\"kind\":\"circle\",\"radius\":8,\"points\":[{\"label\":\"O\",\"angleDeg\":null},{\"label\":\"A\",\"angleDeg\":0},{\"label\":\"B\",\"angleDeg\":180}],\"segments\":[[\"O\",\"A\"]],\"minUnitPx\":24}",
+      "count": 8
+    },
+    {
+      "signature": "money-recognize|t1|recognizeStory()|choice:askRecognize()|3|vnd(s=1 000)|{\"kind\":\"notes\",\"notes\":[{\"value\":1000}],\"minUnitPx\":24}",
+      "count": 8
+    },
+    {
+      "signature": "money-recognize|t1|recognizeStory()|choice:askRecognize()|4|vnd(s=10 000)|{\"kind\":\"notes\",\"notes\":[{\"value\":10000}],\"minUnitPx\":24}",
+      "count": 8
     },
     {
       "signature": "mul:5x7|direct",
-      "count": 10
+      "count": 8
     },
     {
       "signature": "mul:5x7|div-link",
-      "count": 10
-    },
-    {
-      "signature": "div:42/6|direct",
       "count": 8
     },
     {
-      "signature": "div:6/3|div-link",
+      "signature": "mul:5x8|groups",
       "count": 8
     },
     {
-      "signature": "div:8/4|direct",
-      "count": 8
-    },
-    {
-      "signature": "mul:2x5|direct",
-      "count": 8
-    },
-    {
-      "signature": "mul:7x10|div-link",
-      "count": 8
-    },
-    {
-      "signature": "div:12/6|direct",
+      "signature": "div:36/6|direct",
       "count": 7
     },
     {
-      "signature": "div:12/6|div-link",
+      "signature": "div:36/6|groups",
       "count": 7
-    },
-    {
-      "signature": "div:16/8|direct",
-      "count": 7
-    },
-    {
-      "signature": "div:42/6|div-link",
-      "count": 7
-    },
-    {
-      "signature": "mul:5x9|direct",
-      "count": 7
-    },
-    {
-      "signature": "mul:6x8|direct",
-      "count": 7
-    },
-    {
-      "signature": "mul:6x8|div-link",
-      "count": 7
-    },
-    {
-      "signature": "mul:9x10|div-link",
-      "count": 7
-    },
-    {
-      "signature": "div:21/3|div-link",
-      "count": 6
-    },
-    {
-      "signature": "div:28/4|direct",
-      "count": 6
     },
     {
       "signature": "div:42/7|div-link",
-      "count": 6
+      "count": 7
+    },
+    {
+      "signature": "geo-midpoint|t1|midFind(len=16)|n:askAM()=8|{\"kind\":\"segment\",\"length\":16,\"points\":[{\"label\":\"A\",\"at\":0},{\"label\":\"M\",\"at\":8},{\"label\":\"B\",\"at\":16}],\"minUnitPx\":24}",
+      "count": 7
+    },
+    {
+      "signature": "geo-midpoint|t1|midFind(len=6)|n:askAM()=3|{\"kind\":\"segment\",\"length\":6,\"points\":[{\"label\":\"A\",\"at\":0},{\"label\":\"M\",\"at\":3},{\"label\":\"B\",\"at\":6}],\"minUnitPx\":24}",
+      "count": 7
+    },
+    {
+      "signature": "geo-midpoint|t1|midFind(len=8)|n:askAM()=4|{\"kind\":\"segment\",\"length\":8,\"points\":[{\"label\":\"A\",\"at\":0},{\"label\":\"M\",\"at\":4},{\"label\":\"B\",\"at\":8}],\"minUnitPx\":24}",
+      "count": 7
+    },
+    {
+      "signature": "geo-radius-diameter|t1|circleR(r=11)|n:askD()=22|{\"kind\":\"circle\",\"radius\":11,\"points\":[{\"label\":\"O\",\"angleDeg\":null},{\"label\":\"A\",\"angleDeg\":0},{\"label\":\"B\",\"angleDeg\":180}],\"segments\":[[\"O\",\"A\"]],\"minUnitPx\":24}",
+      "count": 7
+    },
+    {
+      "signature": "geo-radius-diameter|t1|circleR(r=4)|n:askD()=8|{\"kind\":\"circle\",\"radius\":4,\"points\":[{\"label\":\"O\",\"angleDeg\":null},{\"label\":\"A\",\"angleDeg\":0},{\"label\":\"B\",\"angleDeg\":180}],\"segments\":[[\"O\",\"A\"]],\"minUnitPx\":24}",
+      "count": 7
     }
   ]
 }

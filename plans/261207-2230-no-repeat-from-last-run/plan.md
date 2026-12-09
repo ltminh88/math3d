@@ -1,7 +1,7 @@
 ---
 title: "Lần chơi mới khác lần gần nhất"
 description: "Đo độ trùng với lượt trước, nhớ câu của lượt gần nhất theo từng chặng/bài/luyện tập hôm nay trên máy, rút câu tránh chúng; thêm cách hỏi mới cho bảng nhân chia."
-status: pending
+status: completed
 priority: P2
 effort: 8 ngày công (≈6 ngày lịch nếu 03 và 04 chạy song song)
 branch: main
@@ -29,11 +29,11 @@ Nguồn: `research/researcher-01-anti-repeat-machinery.md`, `research/researcher
 ## Phases
 | Phase | Name | Status |
 |-------|------|--------|
-| 01 | [Đo "trùng với lượt trước" + số đo nền trên main](phase-01-measure-last-run-overlap.md) | pending |
-| 02 | [Bộ nhớ lượt gần nhất + nối vào toán (màn, hôm nay, theo bài)](phase-02-last-run-store-and-math-plumbing.md) | pending |
-| 03 | [Lượt tiếng Anh tránh câu lượt trước (cả gói)](phase-03-english-runs.md) | pending |
-| 04 | [Cách hỏi mới cho phép bảng nhân chia](phase-04-table-fact-question-shapes.md) | pending |
-| 05 | [Đo lại + tài liệu](phase-05-remeasure-and-docs.md) | pending |
+| 01 | [Đo "trùng với lượt trước" + số đo nền trên main](phase-01-measure-last-run-overlap.md) | completed (#212) |
+| 02 | [Bộ nhớ lượt gần nhất + nối vào toán (màn, hôm nay, theo bài)](phase-02-last-run-store-and-math-plumbing.md) | completed (#214 hôm nay + theo bài, #216 màn; nối thêm #221 câu Milo qua cầu, #222 vườn, thung lũng, xưởng; #224 parity) |
+| 03 | [Lượt tiếng Anh tránh câu lượt trước (cả gói)](phase-03-english-runs.md) | completed (#219) |
+| 04 | [Cách hỏi mới cho phép bảng nhân chia](phase-04-table-fact-question-shapes.md) | completed (#218) |
+| 05 | [Đo lại + tài liệu](phase-05-remeasure-and-docs.md) | completed (nhánh `reviewer/remeasure-no-repeat-and-variety`, đo trên `a7d0cad9`) |
 
 Effort: 01 = 1 ngày, 02 = 2,5 ngày, 03 = 1 ngày, 04 = 2,5 ngày, 05 = 1 ngày.
 
@@ -52,3 +52,17 @@ Effort: 01 = 1 ngày, 02 = 2,5 ngày, 03 = 1 ngày, 04 = 2,5 ngày, 05 = 1 ngày
 
 - Telegram [Q39] (2026-12-07 21:52): đã gửi anh 5 câu (b)–(f) + bảng sửa test T40–T46.
 - 2026-12-08 anh trả lời "ok": duyệt cả 5 câu theo đề xuất và T40–T46. Phase 01 bắt đầu khi M6 (#207) vào main.
+
+## Kết quả (phase 05, đo trên `a7d0cad9`)
+Chi tiết: `reports/last-run-overlap-final.md`. 0/210 dòng (bài, hôm nay, màn, chặng tiếng Anh) và 0/54 chặng màn
+có trùng lượt trước vượt mức bắt buộc (trước: 51/210). Toán 2,4% → 0,2%, tiếng Anh 14,0% → 12,2% — cả hai bằng đúng
+mức bắt buộc của kho nhỏ. Test chốt `tools/practice/last-run-overlap-guard.test.ts` đỏ nếu dòng nào vượt.
+
+## Quyết định của anh trong lúc làm (trích từ PR)
+- Telegram [Q51] (2026-12-08): #219 được sửa fixture `src/ui/practice-run-english-step-seen.test.ts` — lượt giả
+  mang `lastRun: NO_LAST_RUN` (1 dòng + 1 dòng import, không đổi phép kiểm nào).
+- Telegram [Q52] (2026-12-08, "cho"): #218 được sửa đúng 3 kỳ vọng của 02a/02b theo tập cách hỏi mới:
+  `table-question-forms-avoid.test.ts` (2 test: thêm `which-fact`; thêm `groups` vào `avoid` và `toContain`) và
+  `practice-run-last-run.test.ts` (1 test: thêm `which-fact` vào `all`, `avoid` bỏ `groups`, không ghim lại seed).
+- Không tìm thấy trong thân hay bình luận PR các câu Q45, Q46, Q48, Q49, Q53–Q56. Q47 (#215 công cụ đo độ phủ),
+  Q50 (#217 e2e thung lũng) và Q57 (#225 dịch gợi ý) thuộc việc khác, không thuộc kế hoạch này.
