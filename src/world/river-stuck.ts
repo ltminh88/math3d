@@ -79,6 +79,9 @@ export interface RerouteState {
   detour?: Vector3;
   obstacles: readonly ObstacleCircle[];
   player: { position: Vector3 };
+  /** Progress guard: the leg target this tracker follows, the best distance to
+   * it, and simulated seconds since it improved by at least 0.1. */
+  walkProgress?: { target: Vector3; best: number; staleSeconds: number };
 }
 
 /**
@@ -87,23 +90,64 @@ export interface RerouteState {
  * a circular obstacle on the direct walk to the leg target, and drop the
  * detour as soon as the direct walk is clear again. Recomputed every step, so
  * it follows the player around the obstacle instead of waiting for a wedge.
+ * The final leg (no waypoints left) walks straight to the tap, exactly like a
+ * plain tap on main — no detour. A detour there orbits forever when the tap
+ * sits inside an obstacle's clearance: arrival is blocked while a detour
+ * stands, and the sidestep flips sides every step. A leg target no detour
+ * can ever reach (inside an obstacle's collision circle, past the 0.2
+ * arrival window) ends the walk instead of orbiting. And every leg must keep
+ * getting closer to its target: a walk sliding in an obstacle's shadow crawls
+ * without ever arriving, so it ends after 2 s without real progress.
  */
-export function updateReroute(state: RerouteState, moved: boolean, playerRadius: number): void {
+export function updateReroute(
+  state: RerouteState,
+  moved: boolean,
+  playerRadius: number,
+  dt: number,
+): void {
   if (state.waypoints === undefined) return;
   if (!moved) {
     state.destination = undefined;
     state.waypoints = undefined;
     state.detour = undefined;
+    state.walkProgress = undefined;
     return;
   }
   if (!state.destination) return;
   const p = state.player.position;
-  state.detour = tangentDetour(
-    state.obstacles,
-    { x: p.x, z: p.z },
-    state.destination,
-    playerRadius,
+  const target = state.destination;
+  const d = Math.hypot(target.x - p.x, target.z - p.z);
+  const prog = state.walkProgress;
+  if (!prog || prog.target !== target) {
+    state.walkProgress = { target, best: d, staleSeconds: 0 };
+  } else if (d < prog.best - 0.1) {
+    prog.best = d;
+    prog.staleSeconds = 0;
+  } else {
+    prog.staleSeconds += dt;
+    if (prog.staleSeconds >= 2) {
+      state.destination = undefined;
+      state.waypoints = undefined;
+      state.detour = undefined;
+      state.walkProgress = undefined;
+      return;
+    }
+  }
+  if (state.waypoints.length === 0) {
+    state.detour = undefined;
+    return;
+  }
+  const unreachable = state.obstacles.some(
+    (o) => Math.hypot(target.x - o.x, target.z - o.z) < o.radius + playerRadius - 0.2,
   );
+  if (unreachable) {
+    state.destination = undefined;
+    state.waypoints = undefined;
+    state.detour = undefined;
+    state.walkProgress = undefined;
+    return;
+  }
+  state.detour = tangentDetour(state.obstacles, { x: p.x, z: p.z }, target, playerRadius);
 }
 
 /** Distance from a point to a segment, with the nearest point's parameter. */

@@ -33,6 +33,9 @@ export interface PlayerControlState {
   waypoints?: Vector3[];
   /** Steering point around a circle on the way to `destination` (not a leg target). */
   detour?: Vector3;
+  /** Progress guard for a reroute leg: the leg target, the best distance to
+   * it, and simulated seconds since it improved. Reset when the target changes. */
+  walkProgress?: { target: Vector3; best: number; staleSeconds: number };
   /** True this frame when a key/joystick push into the river cannot move the player. */
   riverStuck?: boolean;
   jumpVelocity: number;
@@ -98,6 +101,7 @@ export function stepPlayer(state: PlayerControlState, dt: number): void {
     state.destination = undefined;
     state.waypoints = undefined;
     state.detour = undefined;
+    state.walkProgress = undefined;
   } else {
     // A reached detour is dropped; the walk resumes to the leg target.
     if (
@@ -152,7 +156,7 @@ export function stepPlayer(state: PlayerControlState, dt: number): void {
       // A reroute never gives up sooner than a plain tap: it keeps sliding
       // around an obstacle like main, and only stops when the walk moves
       // nothing at all (both axes blocked).
-      updateReroute(state, moved, PLAYER_RADIUS);
+      updateReroute(state, moved, PLAYER_RADIUS, dt);
     }
   } else {
     for (const leg of state.legs) leg.rotation.x *= 0.8;
