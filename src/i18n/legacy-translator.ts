@@ -52,6 +52,16 @@ const SENTENCE_RULES: ReadonlyArray<readonly [RegExp, string]> = [
     /Kết quả lớn hơn, nhỏ hơn hay bằng (\d+)\? Nhớ: dấu > là lớn hơn, dấu < là nhỏ hơn, dấu = là bằng nhau nhé!/g,
     'Is the result greater than, less than, or equal to $1? Remember: > means greater than, < means less than, and = means equal!',
   ],
+  // The daily / lesson division hints ('viên đá' is already 'stones' here).
+  [
+    /Chia (\d+) stones đều cho (\d+) bạn\. Mỗi bạn được mấy viên\? Đếm từng nhóm nhé!/g,
+    'Share $1 stones equally among $2 friends. How many stones does each friend get? Count each group!',
+  ],
+  [
+    /Đếm thêm (\d+): ([\d, ]+)… Đếm xem có mấy lần (\d+)\?/g,
+    'Skip count by $1: $2… How many $3s did you count?',
+  ],
+  [/(\d+) : (\d+) = (\d+)\. Mình cùng thử lại nhé!/g, "$1 : $2 = $3. Let's try again!"],
 ];
 
 export function getLegacyLanguage(): LegacyLanguage {
