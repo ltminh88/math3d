@@ -6,8 +6,10 @@ import { defineStrings } from '../i18n/i18n';
 export const tq = defineStrings('quiz', {
   vi: {
     noRewardPraise: 'Lần sau mình thử đúng ngay từ lần đầu nhé!',
+    hintsUsedUp: 'Đã xem hết gợi ý',
   },
   en: {
     noRewardPraise: "Next time, let's try to get it right the first time!",
+    hintsUsedUp: 'No more hints',
   },
 });

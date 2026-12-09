@@ -14,6 +14,9 @@ export interface MapDrawState {
   readonly selected?: string | undefined;
   /** Full-map style: bigger markers plus region name pills. */
   readonly labels: boolean;
+  /** Name pills move above their icon, or are left out, rather than cover each other (the
+   *  overlay sets it; absent: the recovered placement, call for call). */
+  readonly avoidLabelOverlap?: boolean | undefined;
   readonly translate: (text: string) => string;
   /** Seconds; drives the player pulse. */
   readonly time: number;

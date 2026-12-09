@@ -1,0 +1,29 @@
+/* A phone turned sideways: the region panel stands beside the map, under the close button, as on
+   wide screens (`mapHasSidePanel` fits the map into the space left of it) instead of a bottom
+   sheet over the lower half of the map; the title card shrinks off the top of the map. */
+@media (max-height: 620px) and (orientation: landscape) {
+  #world-map .map-head {
+    top: 14px;
+    padding: 8px 14px;
+  }
+  #world-map .map-head h2 {
+    font-size: 19px;
+  }
+  #world-map .map-head p {
+    display: none;
+  }
+  #world-map .map-close {
+    top: 14px;
+  }
+  #world-map .map-panel {
+    top: 66px;
+    bottom: 14px;
+    left: auto;
+    right: var(--gutter);
+    width: 330px;
+    max-height: none;
+  }
+  #world-map .map-regions {
+    grid-template-columns: 1fr;
+  }
+}
