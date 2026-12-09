@@ -12,6 +12,7 @@ import {
 import { routeFontSnapshot, waitForUsedFontFaces } from './capture-fonts-snapshot.mjs';
 import { routeOracle } from './capture-oracle-routes.mjs';
 import { createParityDriver } from './capture-parity-driver.mjs';
+import { stableStorageWrites } from './capture-stable-profile-scopes.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const hooksPath = join(here, 'capture-parity-hooks.js');
@@ -80,6 +81,7 @@ export async function runScenario(browser, project, scenario, outDir, written, f
       storageWrites: window.__parityStorage,
       audio: window.__parityAudio,
     }));
+    trace.storageWrites = stableStorageWrites(trace.storageWrites);
     const name = `${scenario.id}.trace.json`;
     writeFileSync(join(outDir, name), `${JSON.stringify({ ...trace, pageErrors }, null, 1)}\n`);
     written.push(name);
