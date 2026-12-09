@@ -28,6 +28,10 @@ export interface PlayerControlState {
   /** Seconds since start, drives the leg swing. */
   readonly time: number;
   destination: Vector3 | undefined;
+  /** Queued tap-to-move stops after `destination` (bridge mouths, then the tap). */
+  waypoints?: Vector3[];
+  /** True this frame when a key/joystick push into the river cannot move the player. */
+  riverStuck?: boolean;
   jumpVelocity: number;
 }
 
@@ -78,28 +82,58 @@ function keyAxis(keys: ReadonlySet<string>, positive: string[], negative: string
   );
 }
 
+/** True when one step in (dx, dz) would land in the river band outside the bridge. */
+function pushingIntoRiver(state: PlayerControlState, dx: number, dz: number): boolean {
+  if (state.bridgeCount !== BRIDGE_SEGMENTS) return false;
+  const aheadX = state.player.position.x + dx * 0.5;
+  const aheadZ = state.player.position.z + dz * 0.5;
+  return aheadX > RIVER.riverMin - 0.3 && aheadX < RIVER.riverMax + 0.3 && Math.abs(aheadZ) > 1.25;
+}
+
 /** Advances the player by `dt` seconds. */
 export function stepPlayer(state: PlayerControlState, dt: number): void {
   const player = state.player;
+  state.riverStuck = false;
   const inputX = keyAxis(state.keys, ['d', 'arrowright'], ['a', 'arrowleft']) + state.joystick.x;
   const inputZ = keyAxis(state.keys, ['s', 'arrowdown'], ['w', 'arrowup']) + state.joystick.y;
+  const inputDriven = inputX !== 0 || inputZ !== 0;
   let dx = inputX * Math.cos(state.yaw) + inputZ * Math.sin(state.yaw);
   let dz = -inputX * Math.sin(state.yaw) + inputZ * Math.cos(state.yaw);
-  if (inputX || inputZ) {
+  if (inputDriven) {
     state.destination = undefined;
+    state.waypoints = undefined;
   } else if (state.destination) {
     dx = state.destination.x - player.position.x;
     dz = state.destination.z - player.position.z;
     if (Math.hypot(dx, dz) < 0.2) {
-      state.destination = undefined;
-      dx = dz = 0;
+      state.destination = state.waypoints?.shift();
+      if (state.destination) {
+        dx = state.destination.x - player.position.x;
+        dz = state.destination.z - player.position.z;
+      } else {
+        dx = dz = 0;
+      }
     }
   }
   const length = Math.hypot(dx, dz);
   if (length > 0.05) {
     dx /= length;
     dz /= length;
+    // A step that changes nothing means the walk is blocked: the axis-separated
+    // walk reports "moved" when the free axis has a zero-length step, so only
+    // the position tells the truth.
+    const riverAhead = inputDriven && pushingIntoRiver(state, dx, dz);
+    const beforeX = player.position.x;
+    const beforeZ = player.position.z;
     walk(state, dx, dz, WALK_SPEED * dt);
+    const stuck = Math.hypot(player.position.x - beforeX, player.position.z - beforeZ) < 0.001;
+    if (stuck) {
+      if (riverAhead) state.riverStuck = true;
+      if (state.destination) {
+        state.destination = undefined;
+        state.waypoints = undefined;
+      }
+    }
   } else {
     for (const leg of state.legs) leg.rotation.x *= 0.8;
   }

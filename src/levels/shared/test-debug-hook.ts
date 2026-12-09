@@ -1,6 +1,7 @@
 // Test builds only (`vite build --mode test`): `window.__game` lets e2e specs seed progress,
 // teleport the player and read the store and gate states. Imported behind
 // `import.meta.env.MODE === 'test'`, so production bundles never contain it.
+import { Vector3 } from 'three';
 import { LEVEL_GATES } from '../../config/level-gate-config';
 import { BRIDGE_SEGMENTS } from '../../config/world-constants';
 import type { FactKey } from '../../learning/fact-key';
@@ -64,6 +65,8 @@ export interface TestGameHook {
   seedProgress(seed: SeedProgress): Promise<void>;
   /** Places the player at (x, z), clearing any walk target. */
   teleport(x: number, z: number): void;
+  /** Projects a ground point to canvas CSS pixels (for tap-to-move specs). */
+  point(x: number, z: number): { x: number; y: number; visible: boolean };
   /** Ends the camera glide at once (it is counted in frames, so it crawls on a slow renderer). */
   settleCamera(): void;
   /** Places the player in front of a level gate (where its interact prompt shows). */
@@ -216,6 +219,10 @@ export function installTestDebugHook(): void {
     seedStageProgress,
     mountStepCard,
     teleport,
+    point(x, z) {
+      const projected = getWorld().project(new Vector3(x, 0, z));
+      return { x: projected.x, y: projected.y, visible: projected.visible };
+    },
     settleCamera: () => getWorld().snapCamera(),
     teleportToGate(levelId) {
       const gate = visibleLevelGates().find((g) => g.levelId === levelId);

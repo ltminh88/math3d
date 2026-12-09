@@ -15,6 +15,7 @@ import {
 import { attachContextLossHandler } from '../core/context-loss-handler';
 import type { Avatar } from '../save/save-types';
 import { showBridgeSegments } from './bridge-segments';
+import { bridgeWaypoints } from './bridge-waypoints';
 import { type Spark, spawnSparkBurst } from './burst-sparks';
 import {
   clampZoom,
@@ -62,6 +63,10 @@ export class World implements WorldPublicApi {
   readonly target = new Vector3(8, 0, 0);
   readonly wanted = new Vector3();
   destination: Vector3 | undefined;
+  /** Queued tap-to-move stops after `destination` (bridge mouths, then the tap). */
+  waypoints: Vector3[] | undefined = undefined;
+  /** True this frame when a key/joystick push into the river cannot move the player. */
+  riverStuck = false;
   jumpVelocity = 0;
   yaw = DEFAULT_YAW;
   pitch = DEFAULT_PITCH;
@@ -185,6 +190,7 @@ export class World implements WorldPublicApi {
     this.keys.clear();
     this.joystick = { x: 0, y: 0 };
     this.destination = undefined;
+    this.waypoints = undefined;
   }
 
   snapCamera(): void {
@@ -205,7 +211,15 @@ export class World implements WorldPublicApi {
       this.onSceneClick?.(true);
       return;
     }
-    this.destination = point;
+    // Bridge done and the tap is on the far bank: walk via the bridge mouths.
+    const waypoints = bridgeWaypoints(this.player.position, point, this.bridgeCount);
+    if (waypoints) {
+      this.destination = waypoints[0];
+      this.waypoints = waypoints.slice(1);
+    } else {
+      this.destination = point;
+      this.waypoints = undefined;
+    }
   }
 
   nearMilo(): boolean {
