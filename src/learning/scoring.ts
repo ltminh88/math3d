@@ -1,5 +1,12 @@
+import { defineStrings } from '../i18n/i18n';
 import { replayCoins, runReplayHalf } from './replay-pay';
 import { payUnder, type RewardPolicy } from './reward-policy';
+
+/** The coin unit is "xu" in Vietnamese, "coins" in English (like the level bonus lines). */
+const ts = defineStrings('scoring', {
+  vi: { coinsPop: '+{coins} xu' },
+  en: { coinsPop: '+{coins} coins' },
+});
 
 export const XP_FIRST_TRY = 10;
 export const XP_WITH_HINT = 5;
@@ -104,7 +111,7 @@ export function dailyRewardPopText(
   outcome: QuestionResult & { wrongAnswers?: readonly unknown[]; missCount?: number },
 ): string | null {
   const reward = questionReward(outcome, { xp: 0, coins: COINS_PER_CORRECT });
-  return reward.coins > 0 ? `+${reward.coins} xu` : null;
+  return reward.coins > 0 ? ts('coinsPop', { coins: reward.coins }) : null;
 }
 
 export interface SessionTally {
