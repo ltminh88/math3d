@@ -54,11 +54,48 @@ describe('progressRows', () => {
     expect(rowFor(rows, 'meas-len-convert')).toMatchObject({ accuracy10: 0.9, ladder: 4 });
   });
 
-  it('falls back to the overall ratio when fewer than 3 tries are recorded', () => {
+  it('carries the counted window: 3 of 4 recent tries, not a /10 guess', () => {
     const rows = progressRows({
-      [key('add-sub-1000')]: stat({ attempts: 2, correct: 1, box: 1 }),
+      [key('add-sub-1000')]: stat({
+        attempts: 4,
+        correct: 3,
+        box: 2,
+        // Lowest 4 bits: 3 correct (bit 0 = most recent), 1 wrong.
+        recent: 0b1011,
+        recentCount: 4,
+      }),
     });
-    expect(rowFor(rows, 'add-sub-1000')).toMatchObject({ accuracy10: 0.5, ladder: 1 });
+    expect(rowFor(rows, 'add-sub-1000')).toMatchObject({
+      accuracy10: 0.75,
+      tried: 4,
+      correct: 3,
+      basis: 'recent',
+    });
+  });
+
+  it('falls back to lifetime counts when the recent window is too small', () => {
+    const rows = progressRows({
+      [key('add-sub-1000')]: stat({
+        attempts: 2,
+        correct: 1,
+        box: 1,
+        recent: 0b01,
+        recentCount: 2,
+      }),
+      [key('meas-len-convert')]: stat({ attempts: 10, correct: 7, box: 3 }),
+    });
+    expect(rowFor(rows, 'add-sub-1000')).toMatchObject({
+      accuracy10: 0.5,
+      tried: 2,
+      correct: 1,
+      basis: 'lifetime',
+    });
+    expect(rowFor(rows, 'meas-len-convert')).toMatchObject({
+      accuracy10: 0.7,
+      tried: 10,
+      correct: 7,
+      basis: 'lifetime',
+    });
   });
 
   it('skips skills outside the focus set, even with attempts', () => {

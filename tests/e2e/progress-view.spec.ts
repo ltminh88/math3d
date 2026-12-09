@@ -1,6 +1,8 @@
 // Parent "Tiến bộ" tab in the sticker book: seeded focus skills show weakest first
-// with last-10 accuracy, ladder step and (no) labelled bugs; non-focus skills stay
-// out. Tap-only on tablet; the tab reads in English in English mode.
+// with counted accuracy, ladder step and (no) labelled bugs; non-focus skills stay
+// out. The seeds carry no recent window, so the tab shows the lifetime percent
+// (30% / 90%); the counted last-10 window is covered by the unit tests.
+// Tap-only on tablet; the tab reads in English in English mode.
 import { type Page, test } from '@playwright/test';
 import {
   expect,
@@ -58,11 +60,11 @@ test('progress tab: weak focus skill first with accuracy and ladder', async ({
   await expect(rows).toHaveCount(2);
   await expect(rows.nth(0)).toHaveAttribute('data-skill', 'add-sub-1000');
   await expect(rows.nth(0)).toContainText('Cộng trừ trong 1000');
-  await expect(rows.nth(0)).toContainText('3/10 đúng');
+  await expect(rows.nth(0)).toContainText('30% đúng');
   await expect(rows.nth(0)).toContainText('Bậc 2/5');
   await expect(rows.nth(0)).toContainText('Chưa thấy lỗi lặp lại.');
   await expect(rows.nth(1)).toHaveAttribute('data-skill', 'meas-len-convert');
-  await expect(rows.nth(1)).toContainText('9/10 đúng');
+  await expect(rows.nth(1)).toContainText('90% đúng');
   await expect(rows.nth(1)).toContainText('Bậc 4/5');
   await expect(page.locator('.progress-row[data-skill="wp-times-then-add"]')).toHaveCount(0);
   // The dialog still fits the viewport with the progress rows in it.
@@ -91,7 +93,7 @@ test('progress tab reads in English in English mode', async ({ page }, testInfo)
   await expect(page.locator('[data-progress]')).toHaveText('Progress');
   const row = page.locator('.progress-row[data-skill="add-sub-1000"]');
   await expect(row).toContainText('Addition and subtraction within 1000');
-  await expect(row).toContainText('3 of 10 correct');
+  await expect(row).toContainText('30% correct');
   await expect(row).toContainText('Step 2 of 5');
   await waitDialogSettled(page);
   await page.locator('#close-dialog').dispatchEvent('click');
