@@ -8,7 +8,7 @@
 - Date: 2026-10-18
 - Description: Recover the rest of `$m`: seeded scatter (instanced trees/rocks/flowers), Milo + avatar, bridge, clouds/mountains, mergeStatic, player controller, camera rig, pointer/wheel input, frame loop. Replace the legacy class with a composed `World` in TS that keeps the same public API used by UI.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (tag `recovery-p06`)
 - Review status: not reviewed
 
 ## Key Insights

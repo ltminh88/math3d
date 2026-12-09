@@ -6,7 +6,7 @@
 - Learning core: `mulFactsForTables`, `divFactsForTables`, session planner (fluency order), distractor picker, expression choice, hint ladder
 
 ## Overview
-- Priority: P1. Status: done (worktree branch, awaiting 04 merge). Depends on 01. Parallel with 02.
+- Priority: P1. Status: done (tag `tower-level`, merged in `full-map`). Depends on 01. Parallel with 02.
 - Story: the floating number stones of the tower fell down. Each correct answer puts a stone back and lights a floor; the child climbs up with VLM to the beacon at the top.
 
 ## Key Insights

@@ -11,7 +11,7 @@
   from the book, completion against those rounds, CEC/Look levels use the 2-star gate past stage
   8, the planner injects spaced review, and every "/8" literal is gone.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#126)
 - Review status: pending
 - Owner: lane A muse-88 · Effort: 1.5d
 

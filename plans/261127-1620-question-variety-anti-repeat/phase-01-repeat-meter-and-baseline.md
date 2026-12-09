@@ -14,7 +14,7 @@
   distinct items and shapes a child can meet and how often a run repeats an item from the run
   itself or the last 5 runs; ranked worst-first. Fixes the tsx crash by running under vitest.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#95)
 - Review status: not reviewed
 - Owner: first free lane (no shared files)
 - Effort: 0.5d

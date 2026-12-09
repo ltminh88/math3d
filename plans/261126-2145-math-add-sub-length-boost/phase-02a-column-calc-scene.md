@@ -14,7 +14,7 @@
   right→left one digit at a time, with a tap-toggle carry/borrow mark; the scene highlights the
   current column and fills digits as they are answered.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#96)
 - Review status: not reviewed
 - Owner: Lane A, muse-88
 - Effort: 1.25d

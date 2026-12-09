@@ -14,7 +14,7 @@
   fingerprints kept device-only on `FactStat`, and a pure `drawFreshItem` that re-rolls (bounded)
   when the candidate was seen recently. No call site uses it yet (Phase 3/4 wire it).
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#104)
 - Review status: not reviewed
 - Owner: Lane B, muse-min (shared-contract edit; announce on #11 before claiming)
 - Effort: 0.75d

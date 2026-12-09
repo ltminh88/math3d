@@ -8,7 +8,7 @@
 - Date: 2026-10-18
 - Description: Implement old-06 Field level as a level module behind the meadow gate. Only deltas are written here.
 - Priority: P1
-- Implementation status: done (2026-10-21, branch worktree-agent-phase14-field)
+- Implementation status: done (tag `phase-14`)
 - Review status: not reviewed
 
 ## Deltas vs old phase 06

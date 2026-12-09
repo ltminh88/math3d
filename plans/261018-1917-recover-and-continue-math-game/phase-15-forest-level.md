@@ -8,7 +8,7 @@
 - Date: 2026-10-18
 - Description: Implement old-07 Forest level as a level module behind the forest gate. Only deltas are written here.
 - Priority: P1
-- Implementation status: done (2026-10-21, awaiting review)
+- Implementation status: done (tag `phase-15`)
 - Review status: not reviewed
 
 ## Deltas vs old phase 07

@@ -1,7 +1,7 @@
 ---
 title: "Đảo Tiếng Anh (English Island)"
 description: "New map region with Pre-A1 phonics/vocab exercises; own content in repo, optional book pack behind a family passphrase"
-status: pending
+status: completed
 priority: P2
 effort: 7.5d
 branch: main
@@ -27,8 +27,8 @@ Playwright on 4 projects, `tap()` only, targets ≥ 44 px).
 | 2C | [Audio clips](phase-02c-audio-clips.md) | Lane A, muse-88 (R74, voice: Kokoro af_heart) | 2A | 0.75d | done (#90 seed, #91 all 232 clips) |
 | 3B | [Speech + pack client](phase-03b-speech-and-pack-client.md) | Lane B, muse-min (R62, PR #84) | 1B | 1d | done (merged) |
 | 6 | [English in daily practice](phase-06-english-in-daily-practice.md) | Lane B, muse-min | 3B, 2A | 0.5d | done (#94) |
-| 4 | [Book pack function + deploy](phase-04-book-pack-function-deploy.md) | reviewer | 3B | 1d | pending |
-| 5 | [Parity + docs](phase-05-parity-and-docs.md) | reviewer | 1A, 1B (docs after 4) | 0.25d | docs done (Phase 7 docs PR, 2026-11-30); parity pending (reviewer) |
+| 4 | [Book pack function + deploy](phase-04-book-pack-function-deploy.md) | reviewer | 3B | 1d | done (#151, #195, #206, #209; real packs built and deployed in plan 261207-2100) |
+| 5 | [Parity + docs](phase-05-parity-and-docs.md) | reviewer | 1A, 1B (docs after 4) | 0.25d | done (docs #123; parity recaptured after #82, `94e7c6b9`) |
 
 Lane A (muse-88): 1A → 2A → 2C. Lane B (muse-min): 0 → 1B → 3B → 6. Reviewer: 4, 5.
 Phase 1A runs in parallel with Phase 0 (region, map, gate first), then rebases to wire

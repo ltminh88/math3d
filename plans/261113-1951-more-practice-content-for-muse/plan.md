@@ -104,7 +104,7 @@ table was kept. Merge commits are the `main` merge of each phase PR.
 | 11 Daily practice with VLM | done | #6 / `091d5ff` (+ follow-ups #10 / `2f1dfab`) |
 | 12 Sticker book (mastery goals) | done | #9 / `70fcccb` |
 | 13 Quest card / HUD copy / migration / docs | done | #23 / `8b3468f` |
-| 14 Merge, full e2e, parity, staging, author review | in progress | #27 / `eaf4f88` (merge + e2e + reports); production 2026-11-19 from `0a86d75` (PR #28) |
+| 14 Merge, full e2e, parity, staging, author review | partial: playtime and author-review templates open (author) | #27 / `eaf4f88` (merge + e2e + reports); production 2026-11-19 from `0a86d75` (PR #28) |
 
 Related fixes merged alongside the phases (not phase work, listed so the
 table above is not misread as the whole batch): #19 end card "nine

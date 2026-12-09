@@ -172,6 +172,26 @@ and 1-step items keep 8 s / 3 s. Re-measured: all 22 (skill, tier) rows
 with median ≥ 3 steps advance at 2–4 s/step, up from 0–50% under the flat
 8 s (numbers in `reports/repeat-after-box-threshold.json`).
 
+## 2026-11-30 — Add/sub + length boost (PRs #87–#101, #122)
+
+Plan: `plans/261126-2145-math-add-sub-length-boost/` (phases 0–5B, 7; 6B parent view still open).
+
+- Contracts (#87): 12 new add/sub and length misconception ids; `FactStat.bugs` (last 5) and
+  `recent` (last 10 first tries) stay on the device, never in a save code; `ladderTierOf`.
+- Add/sub (B2: 6 → 13 skills): bug catalogue of 8 carry/borrow mistakes with a Vietnamese
+  explanation each, 5 new formats — bug choice, true/false, estimate compare, number line with
+  jumps, bar model (#93); `add-sub-column` step-by-step column scene with carry/borrow toggles
+  (#96); add/sub rounds in the garden and numberfort stages 3/5, `add-sub-match` (#98).
+- Length: 8 `meas-len-*` skills on the m/dm/cm/mm ladder (#88, author rule D1: whole numbers
+  ≤ 1 000); `order` and `match` steps, the `length-ladder` scene, mm labels on the ruler (#89);
+  length rounds at the workshop's ruler station, stage by stage (#92).
+- Weak-spot weighting (#101): with ≥ 3 focus skills in the pool, daily practice plays the
+  weakest add/sub and length skills first (6 focus + 3 due + 1 mastered at the time), and
+  "Học tiếp" reviews a 3-star lesson whose focus skill is weak, at most one run in three.
+- Quick check (#122): 12 adaptive questions (8 add/sub bugs + 4 length bugs) opened from
+  daily practice; results go to the normal stats, no XP or coins.
+- Parity recaptured after #89, #92, #93, #96, #98.
+
 ## 2026-11-30 — English two-modes + Look island (Phases 2–5, PRs #105, #110, #111, #114, #120, #121)
 
 Plan: `plans/261126-2130-english-two-modes-look-island/` (phases 1–7). Builds on the

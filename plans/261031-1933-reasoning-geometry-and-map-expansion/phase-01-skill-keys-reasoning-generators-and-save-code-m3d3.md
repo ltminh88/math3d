@@ -5,7 +5,7 @@
 - `src/learning/fact-key.ts`, `curriculum-tables.ts`, `session-planner.ts`, `session-recorder.ts`; `src/store/delta-validation.ts`, `save-code-*.ts`; `docs/recovery-notes.md` "Progress storage and save codes"
 
 ## Overview
-- Date 2026-10-31. Priority P1. Status **done** (branch `feat/ch2-p01-skill-keys`, not merged). Review: not started. No deps; parallel with 03.
+- Date 2026-10-31. Priority P1. Status **done** (merged, tag `chapter2`). Review: not started. No deps; parallel with 03.
 - Foundation for every later phase: a bounded skill-key grammar so non-table items get Leitner stats, pure seeded reasoning generators with box-based tiers, a new save-code version that carries skills, shared step-answer widgets, and a tablet e2e project.
 
 ## Key Insights

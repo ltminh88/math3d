@@ -11,7 +11,7 @@
   (normal play) on a phone and an iPad: stages grouped by block, the current block open, others
   collapsed, vertical scroll, lock hint for the 2-star gate.
 - Priority: P1 (1B/2B may not append stages before this merges)
-- Implementation status: pending
+- Implementation status: done (#130)
 - Review status: pending
 - Owner: lane A muse-88 · Effort: 1.5d
 

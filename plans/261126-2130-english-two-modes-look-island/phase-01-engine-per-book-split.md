@@ -13,7 +13,7 @@
   Extract the island scene into a shared English level scene so `look` is a thin shell.
   Pin the Look contract (skill ids, prompt field, pack `book` field, storage key per book).
 - Priority: P2 (blocks 3 wiring, 4, 6, parent 6)
-- Implementation status: pending
+- Implementation status: done (#97)
 - Owner: muse-min (owns 1B/3B engine + widgets)
 - Effort: 1d
 

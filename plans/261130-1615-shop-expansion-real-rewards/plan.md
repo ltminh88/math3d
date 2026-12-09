@@ -1,7 +1,7 @@
 ---
 title: "Shop expansion + real-life rewards"
 description: "20 new pricier cosmetics (150–1 000 coins) and a 'Phần thưởng thật' shelf (1 per week) without changing old prices."
-status: pending
+status: in-progress
 priority: P1
 effort: 4d
 branch: main
@@ -18,8 +18,9 @@ rewards** the parent honours.
 ## Phases
 | # | Phase | Owner | Depends | Effort | Status |
 |---|---|---|---|---|---|
-| 1 | 20 new cosmetics, 150–1 000 coins | muse-min | — | 2d | pending |
-| 2 | Two coins (T toán / E tiếng Anh) + "Phần thưởng thật" shelf paid in E, 1 per week | muse-min | — (stack on 1) | 2d | pending |
+| 1 | 20 new cosmetics, 150–1 000 coins | muse-min | — | 2d | done (#129) |
+| 2 | Two coins (T toán / E tiếng Anh) + "Phần thưởng thật" shelf paid in E, 1 per week | muse-min | — (stack on 1) | 2d | done (#133; delivery log #173, parent PIN + gift card #174) |
+| S8 | Price review after 1–2 weeks of E earning | reviewer | 2 + play data | — | pending (waits for real play data; E rate also changed by #146, #157, #192) |
 
 ## Decisions (author, 2026-11-30)
 - S1 Old 31 items keep their prices. New items: **20**, priced **150–1 000** in two tiers

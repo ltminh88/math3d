@@ -6,7 +6,7 @@
   `src/ui/english/english-run-round.ts`, `english-daily-item.ts`, `practice-run.ts`, sticker book
 
 ## Overview
-- Priority: P1 · Status: done · Owner: reviewer · Effort: 0.5d
+- Priority: P1 · Status: done (#153) · Owner: reviewer · Effort: 0.5d
 - Minh Vũ (`grade3`): ở 2 dạng `letter-pick` và `trace-letter` của tiếng Anh → 0 xu, 0 XP, nhưng vẫn
   lời khen + pháo hoa + sticker sao. Mọi chỗ khác và Linh My giữ bậc thưởng #146.
 

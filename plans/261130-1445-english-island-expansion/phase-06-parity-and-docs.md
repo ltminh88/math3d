@@ -11,7 +11,7 @@
   M3D7, kinds, tracing rule and pack build into the docs; close the folded-in phases of the
   two earlier English plans.
 - Priority: P2
-- Implementation status: pending
+- Implementation status: done (parity recaptured; docs in the docs-sync PR)
 - Review status: n/a (reviewer-owned)
 - Owner: reviewer · Effort: 0.5d
 

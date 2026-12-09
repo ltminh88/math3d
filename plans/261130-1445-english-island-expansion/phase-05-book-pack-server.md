@@ -16,7 +16,7 @@
   per-stage image parts for stages 1–49 (CEC) and 1–52 (Look); verify on a preview with a dummy
   pack first. The game works fully without the pack.
 - Priority: P2
-- Implementation status: pending
+- Implementation status: done (#151, #195, #206, #209; real packs: plan 261207-2100)
 - Review status: n/a (reviewer-owned)
 - Owner: reviewer only (Muses never open `English /`) · Effort: 1.5d
 

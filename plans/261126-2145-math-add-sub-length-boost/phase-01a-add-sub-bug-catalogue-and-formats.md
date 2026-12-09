@@ -13,7 +13,7 @@
 - Description: split `add-sub-generators.ts`, build a pure bug catalogue (one wrong-value
   function per bug), the T0–T5 ladder, five new item formats and per-bug explanations.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#93)
 - Review status: not reviewed
 - Owner: Lane A, muse-88
 - Effort: 1.5d

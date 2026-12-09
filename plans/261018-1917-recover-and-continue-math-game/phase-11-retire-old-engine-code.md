@@ -8,7 +8,7 @@
 - Date: 2026-10-18
 - Description: One engine only: the recovered world. Delete old engine pieces the recovered game replaces; keep the parts needed by Field/Forest and account UI, moved/renamed only if necessary.
 - Priority: P2
-- Implementation status: pending
+- Implementation status: done (tag `recovery-p11`)
 - Review status: not reviewed
 
 ## Key Insights

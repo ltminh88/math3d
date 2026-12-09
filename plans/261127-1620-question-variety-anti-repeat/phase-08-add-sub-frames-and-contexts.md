@@ -15,7 +15,7 @@
   one or two frames and big-number stories use 3 places. Add frames and contexts so a run of
   B2 / B54–55 / B63–64 reads like different problems.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#103)
 - Review status: not reviewed
 - Owner: Lane A, muse-88 (owns `src/arithmetic/add-sub-*`)
 - Effort: 0.75d

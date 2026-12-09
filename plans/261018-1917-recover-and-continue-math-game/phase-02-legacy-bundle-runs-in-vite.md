@@ -9,7 +9,7 @@
 - Date: 2026-10-18
 - Description: Make the original app code run from the repo with `three` imported from npm (0.180.0), split mechanically into ES-module chunks along inventory group boundaries, wired through per-group shims so later phases swap one group at a time. Recovery tooling (strip-three, unminify, rename-map applier) set up here.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (bd357af, gate 5c4f9dd)
 - Review status: not reviewed
 
 ## Key Insights

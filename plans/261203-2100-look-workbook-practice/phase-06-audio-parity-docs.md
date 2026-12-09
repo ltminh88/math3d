@@ -11,7 +11,7 @@
   - Chụp lại parity.
   - Cập nhật tài liệu: sách thứ ba, M3D9, luật mở chặng, các kind mới, thưởng hoàn thành.
 - Priority: P2
-- Implementation status: pending · Review status: pending
+- Implementation status: partial (clip #172, tài liệu; còn kiểm parity widget vở bài tập) · Review status: pending
 - Owner: lane A muse-88 (clip) + reviewer (parity, tài liệu) · Effort: 1d
 
 ## Key Insights

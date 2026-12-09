@@ -6,7 +6,7 @@
 - Round planners: `levels/field/field-round-flow.ts`, `forest/forest-round-flow.ts`, `city/city-round-flow.ts`, `tower/tower-question-formats.ts` (`TowerStep`)
 
 ## Overview
-- Date 2026-10-31. Priority P1. Status **done** (branch `feat/ch2-p04-reasoning-rounds`, not merged). Review: not started. Depends on 01. Parallel with 05–08.
+- Date 2026-10-31. Priority P1. Status **done** (merged, tag `chapter2`). Review: not started. Depends on 01. Parallel with 05–08.
 - Each existing activity gains one reasoning round kind that appears once the child has mastered its tables, getting harder with the skill's box. Gameplay, rewards and round counts unchanged. Also fixes tablet/touch gaps in these four levels.
 
 ## Key Insights

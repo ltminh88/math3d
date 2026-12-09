@@ -5,7 +5,7 @@
 - Reference levels: `src/levels/city/**`, `src/levels/tower/**` (multi-step, test hook, leak spec); garden scenery `src/world/regions/village-garden-builder.ts:64-81`
 
 ## Overview
-- Date 2026-10-31. Priority P1. Status done on branch `feat/ch2-p05-garden` (awaiting 09 merge). Review: not started. Depends on 01, 03. Parallel with 04, 06–08.
+- Date 2026-10-31. Priority P1. Status done (merged, tag `chapter2`). Review: not started. Depends on 01, 03. Parallel with 04, 06–08.
 - Story: the riverside garden's gardener planted everything by rules; the rules got muddled. VLM and the child continue flower rows, balance watering cans to find the hidden number, and work out seed-bag expressions step by step.
 
 ## Key Insights

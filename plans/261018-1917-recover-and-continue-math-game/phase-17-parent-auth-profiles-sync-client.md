@@ -8,7 +8,7 @@
 - Date: 2026-10-18
 - Description: Old 09 implemented inside the recovered UI with the deltas below. Whole feature behind `VITE_ENABLE_CLOUD`.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: deferred (with 16, author 2026-11-24)
 - Review status: not reviewed
 
 ## Prerequisites

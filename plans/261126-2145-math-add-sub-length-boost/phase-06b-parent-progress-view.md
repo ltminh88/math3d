@@ -12,7 +12,7 @@
 - Description: a read-only "Tiến bộ" tab in the sticker book: per focus skill, accuracy of the
   last 10, a 5-step ladder level and the top labelled bugs in plain Vietnamese. Local only.
 - Priority: P2 (optional)
-- Implementation status: pending (waits for D5)
+- Implementation status: in progress (assigned; D5 = yes)
 - Review status: not reviewed
 - Owner: Lane B, muse-min
 - Effort: 0.5d

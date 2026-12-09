@@ -10,7 +10,7 @@
   real-input playthrough, deploy, author review).
 
 ## Overview
-- Priority P1. Status **in progress**. Depends on all phases. Last.
+- Priority P1. Status **partial** (merged and in production; `reports/playtime-measured.md` and `reports/author-review.md` are still blank templates — author). Depends on all phases. Last.
   Effort **14 h** (branch `muse/merge-more-practice`, one PR).
 - Merge the phase branches in order, run every gate, deploy the *merged*
   preview (never production), and put the game in front of the author on

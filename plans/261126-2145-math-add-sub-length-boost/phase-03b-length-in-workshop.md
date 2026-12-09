@@ -12,7 +12,7 @@
 - Description: the workshop's ruler station draws from the new `meas-len-*` ids by stage, so
   length practice happens in play, not only in daily/lesson runs.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#92)
 - Review status: not reviewed
 - Owner: Lane B, muse-min
 - Effort: 0.5d

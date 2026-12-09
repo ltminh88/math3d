@@ -1,7 +1,7 @@
 ---
 title: "Tăng cường cộng trừ và đổi đơn vị độ dài"
 description: "Bug-driven add/sub ≤1000 and m/dm/cm/mm length items, weak-spot weighting in daily practice and Học tiếp, quick diagnostic, items in play"
-status: pending
+status: in-progress
 priority: P1
 effort: 10d
 branch: main
@@ -28,9 +28,9 @@ the AGENTS.md gates; UI PRs carry `parity-change`; `tap()` only, targets ≥ 44 
 | 1B | [Length ladder generators](phase-01b-length-ladder-generators.md) | Lane B, muse-min (R81) | 0, D1 | 1.5d | done (#88) |
 | 2B | [Order/match steps + length scenes](phase-02b-order-match-steps-and-length-scenes.md) | Lane B, muse-min (R81, after 1B) | 0 | 1.25d | done (#89) |
 | 3B | [Length in the workshop](phase-03b-length-in-workshop.md) | Lane B, muse-min | 1B, 2B | 0.5d | done (#92) |
-| 5B | [Quick diagnostic](phase-05b-quick-diagnostic.md) | Lane B, muse-min | 1A, 1B, 4A | 1d | pending |
-| 6B | [Parent progress view (optional)](phase-06b-parent-progress-view.md) | Lane B, muse-min | 4A, D5 | 0.5d | pending |
-| 7 | [Parity + docs](phase-07-parity-and-docs.md) | reviewer | all UI phases | 0.25d | pending |
+| 5B | [Quick diagnostic](phase-05b-quick-diagnostic.md) | Lane B, muse-min | 1A, 1B, 4A | 1d | done (#122) |
+| 6B | [Parent progress view (optional)](phase-06b-parent-progress-view.md) | Lane B, muse-min | 4A, D5 | 0.5d | in progress (assigned; D5 = yes) |
+| 7 | [Parity + docs](phase-07-parity-and-docs.md) | reviewer | all UI phases | 0.25d | done (parity recaptured after #89, #92, #93, #96, #98; changelog in the docs-sync PR) |
 
 Lane A (muse-88): 0 → 1A → 2A → 4A → 3A. Lane B (muse-min, after English PR #85): 1B and 2B
 (either order) → 3B → 5B → 6B. If muse-min stays busy, muse-88 may take 2B after 2A; the board

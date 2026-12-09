@@ -6,7 +6,7 @@
 - Rules: `src/levels/shared/level-types.ts` doc comments; `docs/code-standards.md`
 
 ## Overview
-- Priority: P1. Status: done (awaiting phase 04 merge). Depends on 01. Parallel with 03.
+- Priority: P1. Status: done (tag `city-level`, merged in `full-map`). Depends on 01. Parallel with 03.
 - Story: VLM and the child help the city postman, who has mixed up the parcels. Each parcel shows a multiplication; each house shows a product. Then the lights in a building went out, and the child turns them on floor by floor.
 
 ## Key Insights

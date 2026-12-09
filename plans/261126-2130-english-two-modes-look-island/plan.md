@@ -1,7 +1,7 @@
 ---
 title: "Hai chế độ Tiếng Anh + đảo Look 1"
 description: "Mode 1 'Tiếng Anh lớp 1' (English home, CEC only, no 3D walk) + a second English island `look` for the Look 1 book in normal play"
-status: pending
+status: completed
 priority: P2
 effort: 7d
 branch: main
@@ -24,8 +24,8 @@ vitest, build, golden `--check`, Playwright on 4 projects, `tap()` only, targets
 | 3 | [Look island region + level shell](phase-03-look-island-region-level-shell.md) | muse-88 | 2 (lane order); wiring needs 1 | 1.5d | done (#110, #111) |
 | 4 | [Look own content, skills, stickers](phase-04-look-own-content-skills-stickers.md) | muse-min | 1; e2e needs 3; parent 6 | 1.5d | done (#114) |
 | 5 | [Look audio clips](phase-05-look-audio-clips.md) | muse-88 | 4, parent 2C | 0.5d | done (#120; R180 daily-speaker follow-up #121) |
-| 6 | [Per-book pack function](phase-06-per-book-pack-function.md) | reviewer | 1, parent 4 | 0.75d | pending |
-| 7 | [Parity + docs](phase-07-parity-and-docs.md) | reviewer | 2, 3 (docs after 4–6) | 0.25d | docs done (Phase 7 docs PR, 2026-11-30); parity pending (reviewer) |
+| 6 | [Per-book pack function](phase-06-per-book-pack-function.md) | reviewer | 1, parent 4 | 0.75d | done (#151 per-book handler, #195 overlap gate; real packs: plan 261207-2100) |
+| 7 | [Parity + docs](phase-07-parity-and-docs.md) | reviewer | 2, 3 (docs after 4–6) | 0.25d | done (docs #123; parity recaptured after #105, #110, #111, #114) |
 
 Lane muse-min: parent 2A → **1** → parent 6 (now book-aware) → **4**.
 Lane muse-88: parent 2C → **2** → **3** → **5** (quota tight until 27/11 20:37; 3 may move to

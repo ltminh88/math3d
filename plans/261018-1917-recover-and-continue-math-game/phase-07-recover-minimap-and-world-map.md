@@ -8,7 +8,7 @@
 - Date: 2026-10-18
 - Description: Recover the 2D canvas map system (`ag, og, Jl, lg, cg, hg, Ql`): seeded decor (LCG 23 and 7), view transform, minimap + full map drawing, hit-test, locked-region rendering. Overlay DOM wiring (2320-2394) stays with UI (08).
 - Priority: P2
-- Implementation status: pending
+- Implementation status: done (tag `recovery-p07`)
 - Review status: not reviewed
 
 ## Key Insights

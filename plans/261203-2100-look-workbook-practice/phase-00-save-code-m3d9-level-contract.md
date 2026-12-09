@@ -10,7 +10,7 @@
 - Description: M3D9 mang thêm level `look-wb`. M3D1–M3D8 vẫn nhập y như cũ. Thêm test kiểm delta
   của store cho level mới.
 - Priority: P2 (vùng an toàn dữ liệu, làm trước nhất)
-- Implementation status: pending · Review status: pending
+- Implementation status: done (#154) · Review status: done
 - Owner: reviewer · Effort: 1d
 
 ## Key Insights

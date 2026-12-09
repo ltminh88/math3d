@@ -8,7 +8,7 @@
   `src/ui/menu-language-start.ts`, `bootstrap-game.ts`
 
 ## Overview
-- Priority: P1 · Status: pending · Owner: reviewer · Effort: 1.5d
+- Priority: P1 · Status: done (#152, #154) · Owner: reviewer · Effort: 1.5d
 - Thêm trường `learner: 'grade3' | 'grade1'` vào `Profile`; tạo đúng 2 hồ sơ cố định
   (Minh Vũ / Linh My); màn chọn hồ sơ trước menu; đổi hồ sơ = đổi `META_ACTIVE_PROFILE` rồi nạp lại.
 

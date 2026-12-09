@@ -14,7 +14,7 @@
 - Description: speaker (clip → Web Speech → read item), muted prompt, pack client with its own
   IndexedDB, parent passphrase dialog.
 - Priority: P2
-- Implementation status: pending
+- Implementation status: done (#84)
 - Review status: not reviewed
 - Owner: Lane B, muse-min
 - Effort: 1d

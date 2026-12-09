@@ -11,7 +11,7 @@
 - Description: types, skill ids, content schema, pack API contract, synthetic fixture and a stub
   `startEnglishRun`. No runtime UI change.
 - Priority: P2 (blocks 1B, 2A, 3B, 6)
-- Implementation status: assigned (message R51, branch `muse-min/english-contracts`)
+- Implementation status: done (#80)
 - Review status: not reviewed
 - Owner: Lane B, muse-min
 - Effort: 0.5d

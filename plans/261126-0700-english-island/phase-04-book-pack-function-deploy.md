@@ -11,7 +11,7 @@
 - Description: build the pack from the local `English /` folder, emit a passphrase-gated
   Vercel function into the deploy folder, adjust rewrites and SW, verify on a preview.
 - Priority: P2
-- Implementation status: pending
+- Implementation status: done (#151, #195, #206, #209; real packs: plan 261207-2100)
 - Review status: n/a (reviewer-owned)
 - Owner: reviewer only (Muses never open `English /`)
 - Effort: 1d

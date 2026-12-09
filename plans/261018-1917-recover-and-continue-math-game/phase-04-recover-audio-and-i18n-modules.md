@@ -8,7 +8,7 @@
 - Date: 2026-10-18
 - Description: Recover the WebAudio synth (`ng`) and the VI->EN translation system (`jl` map ~185 entries, `Cn`, `Ln` long-text translator, `Wa` DOM tree translator) as TS modules with identical output.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (tag `recovery-p04`)
 - Review status: not reviewed
 
 ## Key Insights

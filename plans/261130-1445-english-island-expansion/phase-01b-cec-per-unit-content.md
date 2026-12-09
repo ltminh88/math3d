@@ -12,7 +12,7 @@
   existing skill ids + its own key words; ~45 missing key words with picture + Vietnamese gloss;
   ~26 own short alliterative sentences (one per letter) + ~10 own review sentences.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#128, #132)
 - Review status: pending
 - Owner: lane B muse-min · Effort: 3d (words/sentences 2d ∥ Phase 0; unit append 1d)
 

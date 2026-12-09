@@ -11,7 +11,7 @@
 - Description: twelfth region `island` (🏝️), its gate after the bridge, map entry, level shell
   with 8 stages × 8 rounds, save-code support.
 - Priority: P2
-- Implementation status: assigned (message R52, branch `muse/english-island-region`)
+- Implementation status: done (#82)
 - Review status: not reviewed
 - Owner: Lane A, muse-88
 - Effort: 1d

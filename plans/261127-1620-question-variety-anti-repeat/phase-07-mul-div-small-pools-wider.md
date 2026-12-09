@@ -14,7 +14,7 @@
   repeat inside one lesson run. Widen ranges where the lesson allows and add a second form per
   skill (missing factor "□ × 3 = 60" and a true/false check) so calc skills have ≥ 2 shapes.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#102)
 - Review status: not reviewed
 - Owner: Lane B, muse-min (non add/sub arithmetic files; Lane A owns `add-sub-*`)
 - Effort: 0.75d

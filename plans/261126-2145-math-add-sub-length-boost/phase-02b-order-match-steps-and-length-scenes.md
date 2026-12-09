@@ -15,7 +15,7 @@
   `match` (tap left, then right) — plus the `length-ladder` scene (m→dm→cm→mm staircase with
   ×10 / :10 arrows) and a ruler tweak for cm + mm reading.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#89)
 - Review status: not reviewed
 - Owner: Lane B, muse-min
 - Effort: 1.25d

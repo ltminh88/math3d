@@ -13,7 +13,7 @@
   bug-tagged choice item, offered from the "Luyện tập hôm nay" screen. Results go into the normal
   stats (attempts, `bugs`, `recent`), so focus weighting starts from real data.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#122)
 - Review status: not reviewed
 - Owner: Lane B, muse-min
 - Effort: 1d

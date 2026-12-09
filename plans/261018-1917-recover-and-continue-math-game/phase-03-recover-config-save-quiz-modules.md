@@ -8,7 +8,7 @@
 - Date: 2026-10-18
 - Description: Replace legacy config/save/quiz chunks with typed TS modules (meaningful names via rename maps), proven equal to the original by golden-trace Vitest. Behavior frozen, quirks included.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (tag `recovery-p03`)
 - Review status: not reviewed
 
 ## Key Insights

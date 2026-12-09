@@ -8,7 +8,7 @@
 - Date: 2026-10-18
 - Description: Split the single-scope UI chunk (~580 lines, ~12 shared mutable `let`s) into typed modules around one `gameState` object; recover the innerHTML template, HUD, quest card, dialogs (milo, quiz, book, help, settings, reset, complete), map overlay wiring, keyboard/joystick, projected world labels, area toasts, bootstrap with WebGL-failure fallback, and the WebMCP read-only tool.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (tag `recovery-p08`)
 - Review status: not reviewed
 
 ## Key Insights

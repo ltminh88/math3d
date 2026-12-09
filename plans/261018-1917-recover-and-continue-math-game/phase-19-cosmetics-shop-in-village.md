@@ -8,7 +8,7 @@
 - Date: 2026-10-18
 - Description: Re-add the old-04 cosmetics shop, adapted to the recovered world: a shop stall in the village region opens a shop panel styled like recovered dialogs; coins buy visual-only items for VLM (guide NPC), the player avatar and village decor. Spending goes through the existing `purchaseCosmetic`/`equipCosmetic` store API.
 - Priority: P2
-- Implementation status: done (2026-10-21), parity re-baseline pending (controller)
+- Implementation status: done (tag `phase-19`; later shop PRs #49, #50, #52, #68, #129, #133)
 - Review status: not reviewed
 
 ## Key Insights

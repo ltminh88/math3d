@@ -1,7 +1,7 @@
 ---
 title: "Mở rộng đảo Tiếng Anh: một chặng mỗi bài"
 description: "One stage per book unit (CEC 9–49, Look 9–52 appended), 2-star gate with spaced review, four new item kinds (finger tracing, listen→sentence, read→answer, same initial sound), own vocab/patterns per unit, passphrase-gated book pack"
-status: pending
+status: completed
 priority: P1
 effort: 20.5d
 branch: main
@@ -21,16 +21,16 @@ Playwright on 4 projects, `tap()` only, targets ≥ 44 px).
 ## Phases
 | # | Phase | Lane / owner | Depends | Effort | Status |
 |---|---|---|---|---|---|
-| 0 | [Shared contracts + save caps](phase-00-shared-contracts-save-caps.md) | A muse-88 | — | 2d | done |
-| 1A | [Stage engine: gate, rounds, review](phase-01a-stage-engine-gate-review.md) | A muse-88 | 0 | 1.5d | done |
-| 2A | [Stage map UI grouping](phase-02a-stage-map-ui-grouping.md) | A muse-88 | 1A | 1.5d | done |
-| 1B | [CEC per-unit content](phase-01b-cec-per-unit-content.md) | B muse-min | words ∥ 0; units after 1A + 2A | 3d | done (#132) |
+| 0 | [Shared contracts + save caps](phase-00-shared-contracts-save-caps.md) | A muse-88 | — | 2d | done (#125) |
+| 1A | [Stage engine: gate, rounds, review](phase-01a-stage-engine-gate-review.md) | A muse-88 | 0 | 1.5d | done (#126) |
+| 2A | [Stage map UI grouping](phase-02a-stage-map-ui-grouping.md) | A muse-88 | 1A | 1.5d | done (#130) |
+| 1B | [CEC per-unit content](phase-01b-cec-per-unit-content.md) | B muse-min | words ∥ 0; units after 1A + 2A | 3d | done (#128, #132) |
 | 2B | [Look per-unit content](phase-02b-look-per-unit-content.md) | B muse-min | 1B (lane); units after 1A + 2A | 3d | done (#134); extra topics #136 |
 | 3A | [Letter tracing kind](phase-03a-letter-tracing-kind.md) | A muse-88 | 0, 2A (lane); stage wiring after 1B | 4d | done (#139) |
 | 3B | [Sentence, reading, initial-sound kinds](phase-03b-sentence-reading-initial-sound-kinds.md) | B muse-min | 0, 2B (texts) | 2.5d | done (#143) |
-| 4 | [Audio clips for new content](phase-04-audio-clips-new-content.md) | A muse-88 | 1B, 2B, 3B | 1d | pending |
-| 5 | [Book pack server](phase-05-book-pack-server.md) | reviewer | 0 (dummy preview); real pack after 1B, 2B | 1.5d | pending |
-| 6 | [Parity + docs](phase-06-parity-and-docs.md) | reviewer | all | 0.5d | pending |
+| 4 | [Audio clips for new content](phase-04-audio-clips-new-content.md) | A muse-88 | 1B, 2B, 3B | 1d | done (#147, #172) |
+| 5 | [Book pack server](phase-05-book-pack-server.md) | reviewer | 0 (dummy preview); real pack after 1B, 2B | 1.5d | done (#151, #195, #206, #209; real packs: plan 261207-2100) |
+| 6 | [Parity + docs](phase-06-parity-and-docs.md) | reviewer | all | 0.5d | done (parity recaptured after #126–#144; docs in the docs-sync PR) |
 
 Lane A (muse-88): **0 → 1A → 2A → 3A → 4** (10d). Lane B (muse-min): **1B** word banks and own
 sentences start the same day as 0 (no shared file); unit append waits for 1A + 2A merged →

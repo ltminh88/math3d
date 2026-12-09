@@ -14,7 +14,7 @@
   (add/sub + length ids), and planner changes so the daily set and "Học tiếp" lean toward weak
   focus skills with a 60/25/15 mix.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#101)
 - Review status: not reviewed
 - Owner: Lane A, muse-88
 - Effort: 1d

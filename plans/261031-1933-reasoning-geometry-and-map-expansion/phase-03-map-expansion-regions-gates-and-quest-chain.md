@@ -6,7 +6,7 @@
 - `docs/recovery-notes.md` (preserved quirks, parity method)
 
 ## Overview
-- Date 2026-10-31. Priority P1. Status done (branch `feat/ch2-p03-map-expansion`, 2026-11-01, not merged). Review: author review of map screenshots pending. No deps; parallel with 01/02.
+- Date 2026-10-31. Priority P1. Status done (merged, tag `chapter2`). Review: author review of map screenshots pending. No deps; parallel with 01/02.
 - Three new regions + roads inside current bounds without touching `REGIONS`/`ROADS`/`WALKABLE_BOUNDS`; gates for garden/valley/workshop/cave; map, minimap, HUD and EN names see both lists; 9-stage quest chain; every shell step reachable by touch.
 
 ## Key Insights

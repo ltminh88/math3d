@@ -10,7 +10,7 @@
 - Description: recapture parity baselines after the UI phases merge; document the `english/`
   layer, the content and audio rules, the pack step and env var.
 - Priority: P2
-- Implementation status: pending
+- Implementation status: done (parity `94e7c6b9`, docs #123)
 - Review status: n/a (reviewer-owned)
 - Owner: reviewer
 - Effort: 0.25d

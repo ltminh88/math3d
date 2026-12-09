@@ -4,7 +4,7 @@
 - `docs/deployment-guide.md` (mục gói) · `plan.md`
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 0,5 ngày · Phụ thuộc: 01 (đã merge), 06
+- Ưu tiên: P2 · Trạng thái: done (anh duyệt, Telegram Q43) · Công: 0,5 ngày · Phụ thuộc: 01 (đã merge), 06
 
 ## Key Insights
 - Hàm đọc mật khẩu từ biến môi trường của Vercel lúc chạy; không có biến → 503. Preview dùng biến môi trường phạm vi Preview (anh tự đặt; không ai khác thấy giá trị).

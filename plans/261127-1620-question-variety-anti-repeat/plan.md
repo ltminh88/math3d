@@ -1,7 +1,7 @@
 ---
 title: "Nhiều câu hỏi hơn, ít lặp lại hơn"
 description: "Measure repeats per skill × tier and per run, widen the smallest pools and templates within grade-3 rules, and stop re-serving items the child saw in recent runs"
-status: pending
+status: completed
 priority: P1
 effort: 5.5d
 branch: main
@@ -22,15 +22,15 @@ gates; files < 200 lines; `tap()` only; catalog append-only; R79 untouched.
 ## Phases
 | # | Phase | Owner | Depends | Effort | Status |
 |---|---|---|---|---|---|
-| 1 | [Repeat meter + baseline report](phase-01-repeat-meter-and-baseline.md) | first free lane | — | 0.5d | pending |
-| 2 | [Item fingerprint + recent-item store](phase-02-item-fingerprint-and-recent-store.md) | Lane B, muse-min | 1 | 0.75d | pending |
-| 3 | [Fresh draw in lesson + daily runs](phase-03-fresh-draw-in-lesson-and-daily-runs.md) | Lane B, muse-min | 2, English 6 merged | 0.5d | pending |
-| 4 | [Fresh draw in level rounds](phase-04-fresh-draw-in-level-rounds.md) | Lane A, muse-88 | 2, boost 3A merged | 0.5d | pending |
-| 5 | [Story variety: names, nouns, contexts](phase-05-story-names-nouns-contexts.md) | Lane B, muse-min | 1 | 0.75d | pending |
-| 6 | [Length pools wider](phase-06-length-pools-wider.md) | Lane B, muse-min | 1 | 0.75d | pending |
-| 7 | [Mul/div mental + small pools wider](phase-07-mul-div-small-pools-wider.md) | Lane B, muse-min | 1 | 0.75d | pending |
-| 8 | [Add/sub frames + contexts wider](phase-08-add-sub-frames-and-contexts.md) | Lane A, muse-88 | 1, boost 2A merged | 0.75d | pending |
-| 9 | [After-report + docs](phase-09-after-report-and-docs.md) | reviewer | 3–8 | 0.25d | pending |
+| 1 | [Repeat meter + baseline report](phase-01-repeat-meter-and-baseline.md) | first free lane | — | 0.5d | done (#95) |
+| 2 | [Item fingerprint + recent-item store](phase-02-item-fingerprint-and-recent-store.md) | Lane B, muse-min | 1 | 0.75d | done (#104) |
+| 3 | [Fresh draw in lesson + daily runs](phase-03-fresh-draw-in-lesson-and-daily-runs.md) | Lane B, muse-min | 2, English 6 merged | 0.5d | done (#112; follow-ups #189, #201, #214) |
+| 4 | [Fresh draw in level rounds](phase-04-fresh-draw-in-level-rounds.md) | Lane A, muse-88 | 2, boost 3A merged | 0.5d | done (#113; follow-ups #216, #222) |
+| 5 | [Story variety: names, nouns, contexts](phase-05-story-names-nouns-contexts.md) | Lane B, muse-min | 1 | 0.75d | done (#100) |
+| 6 | [Length pools wider](phase-06-length-pools-wider.md) | Lane B, muse-min | 1 | 0.75d | done (#99) |
+| 7 | [Mul/div mental + small pools wider](phase-07-mul-div-small-pools-wider.md) | Lane B, muse-min | 1 | 0.75d | done (#102) |
+| 8 | [Add/sub frames + contexts wider](phase-08-add-sub-frames-and-contexts.md) | Lane A, muse-88 | 1, boost 2A merged | 0.75d | done (#103) |
+| 9 | [After-report + docs](phase-09-after-report-and-docs.md) | reviewer | 3–8 | 0.25d | done (#115; T4 follow-ups #118, #119, #124) |
 
 Lane B (muse-min, after English 6): 1 → 6 → 5 → 7 → 2 → 3. Lane A (muse-88, after boost 2A):
 8 → (after 3A) 4. Phase 1 has no file conflicts with anyone: whichever lane idles first takes it.
