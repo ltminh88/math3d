@@ -13,6 +13,7 @@ import {
   quizAnswerIndex,
   snapshotDomState,
 } from './capture-page-probes.mjs';
+import { stableStorage } from './capture-stable-profile-scopes.mjs';
 
 // Canvas hidden (not masked: a mask paints over overlays too); page background shows through.
 // transition:none ends any running CSS transition (spec: changing transition-property cancels
@@ -142,6 +143,7 @@ export function createParityDriver({ page, scenarioId, outDir, written }) {
       // currentTime before any computed style is read.
       await page.evaluate(() => window.__paritySyncAnimations());
       const dom = await page.evaluate(snapshotDomState);
+      dom.storage = stableStorage(dom.storage);
       const { computedStyles, ...rest } = dom;
       // PARITY_DEBUG_CSS=1 keeps the full computed-style text to diff a cssHash mismatch.
       if (process.env.PARITY_DEBUG_CSS) write(`${base}.styles.txt`, computedStyles);
