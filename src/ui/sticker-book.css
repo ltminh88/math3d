@@ -92,3 +92,56 @@
   min-height: 44px;
   margin-top: 12px;
 }
+/* Parent "Tiến bộ" tab: one row per attempted focus skill, weakest first. */
+.progress-view__heading {
+  margin: 12px 0 4px;
+  font-size: 20px;
+  font-weight: 900;
+}
+.progress-view__intro {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.progress-row {
+  padding: 12px 0;
+  border-top: 1px solid #d6dfc7;
+}
+.progress-row__title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.progress-row__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+.progress-row__accuracy {
+  font-weight: 800;
+  color: var(--gold-deep);
+}
+.progress-row__ladder {
+  letter-spacing: 2px;
+  color: var(--gold-deep);
+}
+.progress-row__bugs {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.progress-row__bugs-label {
+  font-weight: 800;
+  color: var(--ink);
+}
+.progress-view__empty {
+  margin: 12px 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
