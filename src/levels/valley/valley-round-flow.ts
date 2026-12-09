@@ -6,10 +6,15 @@
 
 import type { GeoItem } from '../../geometry/geo-scene-types';
 import { valleyItemForSkill } from '../../geometry/geometry-item-for-skill';
-import { skillKey } from '../../learning/fact-key';
+import { type FactKey, skillKey } from '../../learning/fact-key';
+import { drawFresh } from '../../learning/fresh-draw';
 import type { HintState } from '../../learning/hint-ladder';
+import { type LastRun, NO_LAST_RUN } from '../../learning/last-run-items';
+import type { FactStat } from '../../learning/learning-types';
 import type { Rng } from '../../learning/seeded-rng';
 import type { QuestionOutcome } from '../../learning/session-recorder';
+import { itemFingerprint } from '../../practice/item-fingerprint';
+import { drawAroundPreviousRun } from '../../practice/run-item-draw';
 import type { StepAnswer } from '../../reasoning/reasoning-step-answers';
 import { StepMissBudget } from '../shared/step-miss-budget';
 import { layoutFigure } from './valley-figure-layout';
@@ -25,9 +30,27 @@ export interface ValleyRound {
   readonly layout: FigureLayout;
 }
 
-export function buildValleyRounds(specs: readonly ValleyRoundSpec[], rng: Rng): ValleyRound[] {
+/**
+ * The stage's rounds from its skill list, each item drawn around the stage's
+ * previous run (and the skill's `seen` list): a round never repeats the run
+ * before it. With no previous run it is exactly the draw the valley always made.
+ */
+export function buildValleyRounds(
+  specs: readonly ValleyRoundSpec[],
+  rng: Rng,
+  stats: Readonly<Record<FactKey, FactStat | undefined>> = {},
+  previous: readonly number[] = [],
+): ValleyRound[] {
   return specs.map(({ skillId, tier }) => {
-    const item = valleyItemForSkill(skillId, rng, tier);
+    const key = skillKey(skillId);
+    const item = drawAroundPreviousRun(
+      (avoid, maxTries) =>
+        drawFresh(() => valleyItemForSkill(skillId, rng, tier), itemFingerprint, avoid, maxTries),
+      itemFingerprint,
+      stats[key]?.seen ?? [],
+      previous,
+      [],
+    );
     return { kind: VALLEY_KIND[skillId] as ValleyKind, item, layout: layoutFigure(item) };
   });
 }
@@ -39,15 +62,19 @@ export class ValleyRoundFlow {
   index = 0;
   phase: ValleyPhase = 'steps';
   private readonly budget = new StepMissBudget(true);
+  private readonly lastRun: LastRun;
   private wrongAnswers: number[] = [];
   private startedAt: number;
 
   constructor(
     readonly rounds: readonly ValleyRound[],
     private readonly now: () => number,
+    lastRun: LastRun = NO_LAST_RUN,
   ) {
+    this.lastRun = lastRun;
     this.startedAt = now();
     this.phase = this.firstPhase();
+    this.recordShown();
   }
 
   /** The live step's (or action's) hint ladder: its misses, the round's rung. */
@@ -116,6 +143,13 @@ export class ValleyRoundFlow {
     this.wrongAnswers = [];
     this.startedAt = this.now();
     this.phase = this.firstPhase();
+    this.recordShown();
+  }
+
+  /** The round now showing goes into the stage's last-run list. */
+  private recordShown(): void {
+    const round = this.round;
+    if (round) this.lastRun.record(itemFingerprint(round.item));
   }
 
   private firstPhase(): ValleyPhase {

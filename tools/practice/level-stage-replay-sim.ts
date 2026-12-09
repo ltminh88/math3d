@@ -5,7 +5,7 @@
 // `${profile}:level:${levelId}:${stage}`. Stats stay as they were, so the runs'
 // items are never in `seen` (pushed out by draws elsewhere, or a run left
 // before it was saved): only the last-run list keeps a replay off the run
-// before it. Valley and workshop are left out: their items never draw fresh.
+// before it.
 import { FLUENCY_ORDER } from '../../src/learning/curriculum-tables';
 import { type FactKey, skillKey } from '../../src/learning/fact-key';
 import { createLastRunItems } from '../../src/learning/last-run-items';
@@ -32,6 +32,12 @@ import type { LevelDefinition, LevelLearning } from '../../src/levels/shared/lev
 import type { ReasoningRoundPlan } from '../../src/levels/shared/reasoning-round-slot';
 import tower from '../../src/levels/tower';
 import { planTowerRun } from '../../src/levels/tower/tower-stage-plan';
+import valley from '../../src/levels/valley';
+import { buildValleyRounds } from '../../src/levels/valley/valley-round-flow';
+import { planValleyRun } from '../../src/levels/valley/valley-stage-plan';
+import workshop from '../../src/levels/workshop';
+import { planWorkshopRounds } from '../../src/levels/workshop/workshop-round-plan';
+import { planWorkshopSkills } from '../../src/levels/workshop/workshop-stations';
 import { itemFingerprint, itemSignature } from '../../src/practice/item-fingerprint';
 import type { ReasoningItem } from '../../src/reasoning/reasoning-types';
 import { REPEAT_SEED, type RunRecord, recordRuns, syntheticStats } from './repeat-metrics';
@@ -57,13 +63,34 @@ export const STAGE_LEVELS: Readonly<
   },
   city: { definition: city, items: (l, d, s) => reasoningItem(planCityRun(l, d, s).reasoning) },
   tower: { definition: tower, items: (l, d, s) => reasoningItem(planTowerRun(l, d, s).reasoning) },
-  // The garden scene splices its add/sub round into the planned run; only that round draws fresh.
+  // The garden scene splices its add/sub round into the planned run; the
+  // pattern, balance and bag rounds draw through the same plan.
   garden: {
     definition: garden,
     items: (l, d, s) =>
-      withGardenAddSubRound(planGardenRun(l, d, s), l.stats(), l.rng, s, l.lastRun?.previous)
-        .filter((r) => r.kind === 'addsub')
-        .map((r) => r.item),
+      withGardenAddSubRound(planGardenRun(l, d, s), l.stats(), l.rng, s, l.lastRun?.previous).map(
+        (r) => r.item,
+      ),
+  },
+  valley: {
+    definition: valley,
+    items: (l, d, s) =>
+      buildValleyRounds(
+        planValleyRun(l, d, s).rounds,
+        l.rng,
+        l.stats(),
+        l.lastRun?.previous ?? [],
+      ).map((r) => r.item),
+  },
+  workshop: {
+    definition: workshop,
+    items: (l, d, s) =>
+      planWorkshopRounds(
+        planWorkshopSkills(l.stats(), l.rng, d.rounds, s),
+        l.stats(),
+        l.rng,
+        l.lastRun?.previous ?? [],
+      ).map((r) => r.item),
   },
   cave: { definition: cave, items: (l, d, s) => planCaveRun(l, d, s).chambers.map((c) => c.item) },
   market: {

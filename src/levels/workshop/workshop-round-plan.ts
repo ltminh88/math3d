@@ -4,13 +4,17 @@
 // drawing items from the run's rng until one fits (bounded).
 import type { GeoItem } from '../../geometry/geo-scene-types';
 import { type FactKey, skillKey } from '../../learning/fact-key';
+import { drawFresh } from '../../learning/fresh-draw';
 import type { FactStat } from '../../learning/learning-types';
 import type { Rng } from '../../learning/seeded-rng';
 import { type SkillTier, skillTierOf } from '../../learning/skill-tiers';
 import { isLengthSkill, lengthItemForSkill } from '../../measurement/length-item-for-skill';
 import type { LengthItem } from '../../measurement/length-scene-types';
 import { workshopItemForSkill } from '../../measurement/measurement-item-for-skill';
-import { STATION_OF, type WorkshopStation } from './workshop-stations';
+import { itemFingerprint } from '../../practice/item-fingerprint';
+import { drawAroundPreviousRun } from '../../practice/run-item-draw';
+import type { LevelDefinition, LevelLearning } from '../shared/level-types';
+import { planWorkshopSkills, STATION_OF, type WorkshopStation } from './workshop-stations';
 import { tileTargets } from './workshop-tile-grid';
 
 export interface WorkshopRound {
@@ -37,16 +41,48 @@ function draw(id: string, rng: Rng, tier: SkillTier, fits: (item: GeoItem) => bo
   return item;
 }
 
+/**
+ * One workshop item drawn around the stage's previous run (and the skill's
+ * `seen` list): a round never repeats the run before it. With no previous run
+ * it is exactly the draw the workshop always made.
+ */
+function drawWorkshopItem<T extends GeoItem | LengthItem>(
+  make: () => T,
+  id: string,
+  stats: Readonly<Record<string, FactStat | undefined>>,
+  previous: readonly number[],
+): T {
+  return drawAroundPreviousRun(
+    (avoid, maxTries) => drawFresh(make, itemFingerprint, avoid, maxTries),
+    itemFingerprint,
+    stats[skillKey(id)]?.seen ?? [],
+    previous,
+    [],
+  );
+}
+
 export function planWorkshopRounds(
   skills: readonly string[],
   stats: Readonly<Record<string, FactStat | undefined>>,
   rng: Rng,
+  previous: readonly number[] = [],
 ): WorkshopRound[] {
   const tierOf = (id: string) => skillTierOf(stats[skillKey(id)]);
   // The floor to tile comes first, so the fence round can be drawn around the same rectangle.
   const areaTier = tierOf('meas-area-rect');
   const floor = skills.includes('meas-area-rect')
-    ? draw('meas-area-rect', rng, areaTier, (it) => areaTier !== 1 || !!tileTargets(it.scene, 1))
+    ? drawWorkshopItem(
+        () =>
+          draw(
+            'meas-area-rect',
+            rng,
+            areaTier,
+            (it) => areaTier !== 1 || !!tileTargets(it.scene, 1),
+          ),
+        'meas-area-rect',
+        stats,
+        previous,
+      )
     : null;
   const same = rectOf(floor ?? undefined);
   return skills.map((skillId) => {
@@ -54,15 +90,32 @@ export function planWorkshopRounds(
     let item: GeoItem | LengthItem;
     if (skillId === 'meas-area-rect' && floor) item = floor;
     else if (skillId === 'meas-perimeter-rect' && same) {
-      item = draw(skillId, rng, tier, (it) => {
-        const r = rectOf(it);
-        return !!r && r[0] === same[0] && r[1] === same[1];
-      });
+      item = drawWorkshopItem(
+        () =>
+          draw(skillId, rng, tier, (it) => {
+            const r = rectOf(it);
+            return !!r && r[0] === same[0] && r[1] === same[1];
+          }),
+        skillId,
+        stats,
+        previous,
+      );
     } else if (isLengthSkill(skillId)) {
       // Length items carry the ladder scene; the tier still comes from the
       // child's Leitner box (the ladder), never from the workshop stage (3B).
-      item = lengthItemForSkill(skillId, rng, tier);
-    } else item = workshopItemForSkill(skillId, rng, tier);
+      item = drawWorkshopItem(
+        () => lengthItemForSkill(skillId, rng, tier),
+        skillId,
+        stats,
+        previous,
+      );
+    } else
+      item = drawWorkshopItem(
+        () => workshopItemForSkill(skillId, rng, tier),
+        skillId,
+        stats,
+        previous,
+      );
     const station = STATION_OF[skillId] as WorkshopStation;
     const scene = item.scene;
     return {
@@ -75,4 +128,20 @@ export function planWorkshopRounds(
         station === 'tiles' && scene.kind !== 'length-ladder' && tileTargets(scene, tier) !== null,
     };
   });
+}
+
+/**
+ * The stage's rounds, each item drawn around the stage's previous run: the
+ * skill plan picks the slots, the draw avoids the run before it. With no
+ * previous run it is exactly the draw the workshop always made. Pure and
+ * seeded.
+ */
+export function planWorkshopRunRounds(
+  learning: LevelLearning,
+  definition: LevelDefinition,
+  stage: number,
+): WorkshopRound[] {
+  const stats = learning.stats();
+  const skills = planWorkshopSkills(stats, learning.rng, definition.rounds, stage);
+  return planWorkshopRounds(skills, stats, learning.rng, learning.lastRun?.previous ?? []);
 }

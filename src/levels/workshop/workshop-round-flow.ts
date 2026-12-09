@@ -2,7 +2,9 @@
 // the reveal after three misses, and the outcome recorded under the skill's `sk:` key. The step
 // card checks each answer; the controller reports it here with
 // `answer(correct, wrongValue?, bug?)` — `wrongValue` only when the answer is a number.
+import { type LastRun, NO_LAST_RUN } from '../../learning/last-run-items';
 import type { QuestionOutcome } from '../../learning/session-recorder';
+import { itemFingerprint } from '../../practice/item-fingerprint';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { Misconception } from '../../reasoning/reasoning-types';
 import type { WorkshopRound } from './workshop-round-plan';
@@ -32,13 +34,17 @@ export class WorkshopRoundFlow {
    * a wrong pick that stands for a bug fills only the bug bank — it adds
    * no attempt and moves no box. */
   private readonly questionBugs = new Set<Misconception>();
+  private readonly lastRun: LastRun;
   private startedAt: number;
 
   constructor(
     readonly rounds: readonly WorkshopRound[],
     private readonly now: () => number,
+    lastRun: LastRun = NO_LAST_RUN,
   ) {
+    this.lastRun = lastRun;
     this.startedAt = now();
+    this.recordShown();
   }
 
   get round(): WorkshopRound | null {
@@ -115,6 +121,13 @@ export class WorkshopRoundFlow {
     this.revealed = false;
     this.totalMisses = 0;
     this.startedAt = this.now();
+    this.recordShown();
+  }
+
+  /** The round now showing goes into the stage's last-run list. */
+  private recordShown(): void {
+    const round = this.round;
+    if (round) this.lastRun.record(itemFingerprint(round.item));
   }
 
   private nextStep(): void {
