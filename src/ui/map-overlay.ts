@@ -9,13 +9,14 @@ import { clearRequestedStage } from '../levels/shared/level-stage-override';
 import { areaAtMapPoint } from '../map/map-area-hit-test';
 import { drawMap, type MapDrawState } from '../map/map-render';
 import {
-  fitWorldMapView,
-  type MapView,
+  computeWorldMapView,
+  mapShowsLabels,
   prepareMapCanvas,
   screenToWorld,
 } from '../map/map-view-transform';
 import { gameState, getWorld } from './game-state';
 import { byId, icon } from './icons';
+import './map-overlay-short-landscape.css';
 import { regionLevelHtml, wireMapLevelSwitches } from './map-region-levels';
 import { scrollCurrentMapBlockIntoView } from './map-stage-list';
 
@@ -29,6 +30,7 @@ function mapDrawState(labels: boolean, withSelection = labels): MapDrawState {
     questComplete: gameState.progress.questComplete,
     selected: withSelection ? gameState.selectedRegionId : undefined,
     labels,
+    avoidLabelOverlap: true,
     translate: translateText,
     time: performance.now() / 1000,
     expansion: { name: (region) => expansionRegionText(region, 'name') },
@@ -44,22 +46,10 @@ export function drawMinimap(): void {
   drawMap(ctx, w, h, view, mapDrawState(false));
 }
 
-/** World-map view: leaves room for the side panel (wide) or the bottom sheet (narrow). */
-function overlayView(w: number, h: number): MapView {
-  const wide = w > 820;
-  const view = fitWorldMapView(wide ? w - 360 : w, wide ? h : h * 0.62, wide ? 56 : 22);
-  if (wide) {
-    view.cx += 180 / view.scale;
-  } else {
-    view.cz += (h * 0.19) / view.scale;
-  }
-  return view;
-}
-
 function drawOverlayFrame(): void {
   if (!gameState.mapOpen) return;
   const { ctx, w, h } = prepareMapCanvas(byId<HTMLCanvasElement>('map-canvas'));
-  drawMap(ctx, w, h, overlayView(w, h), mapDrawState(w > 600, true));
+  drawMap(ctx, w, h, computeWorldMapView(w, h), mapDrawState(mapShowsLabels(w, h), true));
   requestAnimationFrame(drawOverlayFrame);
 }
 
@@ -146,7 +136,7 @@ export function wireMapOverlay(): void {
   byId('map-canvas').addEventListener('click', (event) => {
     const canvas = event.currentTarget as HTMLElement;
     const rect = canvas.getBoundingClientRect();
-    const view = overlayView(rect.width, rect.height);
+    const view = computeWorldMapView(rect.width, rect.height);
     const point = screenToWorld(
       view,
       rect.width,

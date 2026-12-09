@@ -8,9 +8,9 @@ import { EXPANSION_REGIONS } from '../config/expansion-regions';
 import { EXPANSION_ROADS } from '../config/expansion-roads';
 import type { MapDrawState } from './map-draw-state';
 import { roundedRectPath } from './map-draw-state';
+import { drawNamePill, LABEL_TEXT_COLOR, type PillBox } from './map-name-pill';
 
 const SELECTED_STROKE = '#f3b53d';
-const LABEL_TEXT_COLOR = '#194f42';
 
 /** World-space pass, inside the world transform (after the original world layer). */
 export function drawExpansionWorldLayer(ctx: CanvasRenderingContext2D, state: MapDrawState): void {
@@ -56,6 +56,7 @@ export function drawExpansionLabels(
   state: MapDrawState,
   scale: number,
   toScreen: (x: number, z: number) => { x: number; y: number },
+  placed?: PillBox[],
 ): void {
   const expansion = state.expansion;
   if (!expansion) return;
@@ -70,17 +71,7 @@ export function drawExpansionLabels(
     ctx.fillStyle = LABEL_TEXT_COLOR;
     ctx.font = `${iconSize}px sans-serif`;
     ctx.fillText(open ? region.icon : '🔒', at.x, at.y - (state.labels ? 10 : 0));
-    if (state.labels) {
-      ctx.font = '800 14px Nunito, "Trebuchet MS", sans-serif';
-      const name = expansion.name(region);
-      const pillWidth = ctx.measureText(name).width + 18;
-      ctx.fillStyle = '#fffbeaee';
-      ctx.beginPath();
-      ctx.roundRect(at.x - pillWidth / 2, at.y + 8, pillWidth, 24, 12);
-      ctx.fill();
-      ctx.fillStyle = LABEL_TEXT_COLOR;
-      ctx.fillText(name, at.x, at.y + 20.5);
-    }
+    if (state.labels) drawNamePill(ctx, expansion.name(region), at, placed);
   }
   ctx.restore();
 }
