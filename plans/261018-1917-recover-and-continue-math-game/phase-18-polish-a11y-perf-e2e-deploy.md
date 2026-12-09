@@ -8,7 +8,7 @@
 - Date: 2026-10-18
 - Description: Old 10 with deltas: deploy "math3d" to Vercel at the NEW domain `mathgame.vercel.app` (decided 2026-10-18); math.aigame3d.com is left as is (see plan Q1 for the old-domain options). Old-site progress moves only via save code (12). The PWA service worker is introduced for the first time.
 - Priority: P1
-- Implementation status: partial — done: service worker + update toast (#71), perf and leak guards (#73), a11y 44 px/contrast/focus (#74, #78), kill-switch SW, `vercel.json` cache headers, CI, live at math3d-game.vercel.app; open: CSP/security headers, real-device perf (iPad 9th gen, Windows i5), kid playtest + Lighthouse PWA check, old-domain question Q1; privacy pages and Supabase prod wait on deferred 16/17
+- Implementation status: partial — done: service worker + update toast (#71), perf and leak guards (#73), a11y 44 px/contrast/focus (#74, #78), kill-switch SW, `vercel.json` cache headers, CSP + security headers, CI, live at math3d-game.vercel.app; open: real-device perf (iPad 9th gen, Windows i5), kid playtest + Lighthouse PWA check, old-domain question Q1; privacy pages and Supabase prod wait on deferred 16/17
 - Review status: not reviewed
 
 ## Deltas vs old phase 10
