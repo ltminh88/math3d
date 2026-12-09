@@ -98,4 +98,52 @@ describe('stepPlayer at the river', () => {
     expect(s.destination).toEqual(new Vector3(3, 0, 6));
     expect(s.riverStuck).toBe(false);
   });
+
+  it('does not clear the reroute on a zero-length frame', () => {
+    const s = state({
+      x: 3.5,
+      z: 6.2,
+      destination: new Vector3(3, 0, 0),
+      waypoints: [new Vector3(11, 0, 0), new Vector3(20, 0, 6.2)],
+    });
+    stepPlayer(s, 1 / 60);
+    stepPlayer(s, 0);
+    expect(s.destination).toEqual(new Vector3(3, 0, 0));
+    expect(s.waypoints).toEqual([new Vector3(11, 0, 0), new Vector3(20, 0, 6.2)]);
+  });
+});
+
+describe('riverStuck across frame rates', () => {
+  // Same push, same verdict at 120/60/20 Hz: the measure is progress as a
+  // fraction of the attempted step, never progress per frame.
+  const pushes = [
+    { name: 'key D, yaw +0.10', over: { keys: new Set(['d']), yaw: 0.1 } },
+    { name: 'key D, yaw -0.10', over: { keys: new Set(['d']), yaw: -0.1 } },
+    { name: 'joystick (1, 0.15)', over: { joystick: { x: 1, y: 0.15 } } },
+    { name: 'joystick (1, -0.15)', over: { joystick: { x: 1, y: -0.15 } } },
+    { name: 'joystick (1, 0.3)', over: { joystick: { x: 1, y: 0.3 } } },
+    { name: 'joystick (1, -0.3)', over: { joystick: { x: 1, y: -0.3 } } },
+  ] as const;
+  for (const dt of [1 / 120, 1 / 60, 1 / 20]) {
+    it.each(pushes.map((p) => [p.name, p.over] as const))(
+      `flags riverStuck within 1 s at dt ${dt}: %s`,
+      (_name, over) => {
+        const s = state({ x: 3.5, z: 6.2, ...over });
+        for (let t = 0; t < 1; t += dt) stepPlayer(s, dt);
+        expect(s.riverStuck).toBe(true);
+      },
+    );
+  }
+  for (const dt of [1 / 120, 1 / 60, 1 / 20]) {
+    it(`does not flag riverStuck for a push away from the river at dt ${dt}`, () => {
+      const s = state({ x: 3.5, z: 6.2, keys: new Set(['a']) });
+      for (let t = 0; t < 1; t += dt) stepPlayer(s, dt);
+      expect(s.riverStuck).toBe(false);
+    });
+    it(`does not flag riverStuck for a walk along the bank at dt ${dt}`, () => {
+      const s = state({ x: 3.5, z: 6.2, keys: new Set(['s']) });
+      for (let t = 0; t < 1; t += dt) stepPlayer(s, dt);
+      expect(s.riverStuck).toBe(false);
+    });
+  }
 });

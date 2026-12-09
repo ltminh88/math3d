@@ -7,6 +7,13 @@ import { bridgeWaypoints } from './bridge-waypoints';
 import type { ObstacleCircle } from './world-build-context';
 
 const WALK_SPEED = 6.5;
+/**
+ * A push counts as stuck when it advances less than this fraction of the
+ * attempted step in the pushed direction — a push up to ~23° off the straight
+ * line into the river. A more angled push slides along the bank towards the
+ * bridge instead (and reaches it by itself), so it is not stuck.
+ */
+const STUCK_PROGRESS_RATIO = 0.15;
 const JUMP_VELOCITY = 6.5;
 const GRAVITY = 18;
 const PLAYER_RADIUS = 0.35;
@@ -126,25 +133,30 @@ export function stepPlayer(state: PlayerControlState, dt: number): void {
     const riverAhead = inputDriven && pushingIntoRiver(state, dx, dz);
     const beforeX = player.position.x;
     const beforeZ = player.position.z;
-    walk(state, dx, dz, WALK_SPEED * dt);
-    // Stuck means no progress in the pushed direction: the axis-separated walk
-    // slides along a wall, so the position still changes sideways (and the
-    // camera yaw is rarely exact, which adds a sideways drift too).
-    const progress = (player.position.x - beforeX) * dx + (player.position.z - beforeZ) * dz;
-    const stuck = progress < 0.001;
-    if (stuck) {
-      if (riverAhead) state.riverStuck = true;
-      // Only a reroute stops when it cannot move: a bridge reroute in
-      // progress, or a walk whose destination stands on the far bank with
-      // the bridge done. Any other blocked tap keeps its destination and
-      // keeps trying, as on main.
-      const rerouting = state.waypoints !== undefined && state.waypoints.length > 0;
-      const farBank =
-        state.destination !== undefined &&
-        bridgeWaypoints(player.position, state.destination, state.bridgeCount) !== undefined;
-      if (rerouting || farBank) {
-        state.destination = undefined;
-        state.waypoints = undefined;
+    const step = WALK_SPEED * dt;
+    walk(state, dx, dz, step);
+    // Stuck means almost no progress in the pushed direction, measured as a
+    // fraction of the attempted step so the verdict does not depend on the
+    // frame rate: the same push gives the same answer at 120, 60 and 20 Hz.
+    // A zero-length frame (dt = 0, e.g. World.resume or the first frame)
+    // attempted no step, so it judges nothing and clears nothing.
+    if (step > 0) {
+      const progress = (player.position.x - beforeX) * dx + (player.position.z - beforeZ) * dz;
+      const stuck = progress / step < STUCK_PROGRESS_RATIO;
+      if (stuck) {
+        if (riverAhead) state.riverStuck = true;
+        // Only a reroute stops when it cannot move: a bridge reroute in
+        // progress, or a walk whose destination stands on the far bank with
+        // the bridge done. Any other blocked tap keeps its destination and
+        // keeps trying, as on main.
+        const rerouting = state.waypoints !== undefined && state.waypoints.length > 0;
+        const farBank =
+          state.destination !== undefined &&
+          bridgeWaypoints(player.position, state.destination, state.bridgeCount) !== undefined;
+        if (rerouting || farBank) {
+          state.destination = undefined;
+          state.waypoints = undefined;
+        }
       }
     }
   } else {

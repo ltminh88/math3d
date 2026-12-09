@@ -10,6 +10,7 @@ import { mulberry32 } from '../../learning/seeded-rng';
 import type { SkillTier } from '../../learning/skill-tiers';
 import { renderPromptFor } from '../../practice/family-prompt-registry';
 import { familyOfSkill, itemForSkill } from '../../practice/item-for-skill';
+import { questCompleteDelta } from '../../quiz/quiz-answer-batch';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import { newId } from '../../store/new-id';
 import type { GameSnapshot } from '../../store/progress-repository';
@@ -35,6 +36,12 @@ import { visibleLevelGates } from './visible-level-gates';
 export interface SeedProgress {
   /** Mark the bridge quest built and completed. */
   bridgeComplete?: boolean;
+  /**
+   * Mark the bridge quest already crossed once (no quest-complete dialog on
+   * the next crossing): the real post-quest state, e.g. for a westward
+   * tap-to-move test — the dialog only fires on the first east crossing.
+   */
+  questComplete?: boolean;
   /** Level ids to mark completed (1 star). */
   completedLevels?: readonly string[];
   /** English coins to grant (Shop Phase 2: the reward shelf pays in E). */
@@ -115,6 +122,11 @@ async function seedProgress(seed: SeedProgress): Promise<void> {
     coins: 0,
     ...(seed.eCoins ? { eCoins: seed.eCoins } : {}),
   });
+  if (seed.questComplete) {
+    await store.commitSession(
+      questCompleteDelta(store.getSnapshot().profile.id, newId(), Date.now()),
+    );
+  }
   gameState.progress = progressViewFromSnapshot(store.getSnapshot());
   renderProgress();
   refreshLevelGates();
