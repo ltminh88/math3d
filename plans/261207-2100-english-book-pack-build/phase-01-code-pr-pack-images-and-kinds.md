@@ -6,7 +6,7 @@
 - Code: `src/ui/english/english-run.ts:196-246`, `src/english/pack/pack-client.ts`, `src/english/pack/pack-storage.ts`, `src/english/pack/resolve-pack-images.ts`, `src/english/english-pack-contract.ts`, `src/english/engine/pack-item-pick.ts`, `tools/english-pack/check-overlap.mjs`, `tools/english-pack/sentence-overlap.ts`, `tools/english-pack/dummy-pack.ts`, `package.json` (`pack:check-overlap`), `docs/deployment-guide.md` (mục gói, ~dòng 140–195)
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 1 ngày · Không phụ thuộc phase khác
+- Ưu tiên: P2 · Trạng thái: done (#206, #195, #209, #213) · Công: 1 ngày · Không phụ thuộc phase khác
 - PR này chỉ có code + test + docs, **không có chữ nào của sách**; test dùng câu giả tự viết (như `dummy-pack.ts`).
 
 ## Key Insights

@@ -15,7 +15,7 @@
     - ô chọn có hình (`fill-pattern`).
   - Bốn skill mới: `en-lwb-true-false`, `en-lwb-picture-order`, `en-lwb-spell`, `en-lwb-sentence-match`.
 - Priority: P2
-- Implementation status: pending · Review status: pending
+- Implementation status: done (#159, #160, #164) · Review status: done
 - Owner: lane A muse-88 · Effort: 2d
 
 ## Key Insights

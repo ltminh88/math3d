@@ -6,7 +6,7 @@
   `world.ts` (`setAvatar`), `src/shop/equipped-cosmetics.ts` (gắn đồ theo `CharacterAnchor`)
 
 ## Overview
-- Priority: P2 · Status: pending · Owner: muse-min (sau Toán P6) · Effort: 1.25d
+- Priority: P2 · Status: partial (mới đổi màu + tóc đuôi ngựa; mô hình riêng còn mở) · Owner: muse-min (sau Toán P6) · Effort: 1.25d
 - Mô hình bé gái riêng (low-poly như bé trai): tóc dài/buộc, váy, dáng nhỏ hơn một chút, khuôn mặt
   riêng; hồ sơ Linh My mặc định bé gái, Minh Vũ bé trai.
 

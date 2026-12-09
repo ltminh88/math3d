@@ -15,7 +15,7 @@
   the skill's `seen` list plus the run's own shown set, so a run never repeats an item and the
   next run avoids the last ~4 runs' items.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#112)
 - Review status: not reviewed
 - Owner: Lane B, muse-min
 - Effort: 0.5d

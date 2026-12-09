@@ -12,7 +12,7 @@
 - Description: "Luyện tập hôm nay" mixes in at most 2 English items once the island is
   unlocked; the English sticker page shows.
 - Priority: P2
-- Implementation status: pending
+- Implementation status: done (#94)
 - Review status: not reviewed
 - Owner: Lane B, muse-min
 - Effort: 0.5d

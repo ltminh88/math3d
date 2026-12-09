@@ -15,7 +15,7 @@
   - thẻ sách trên English home và cổng trên đảo Look;
   - gói nhận book `look-wb` và thay `img:<id>` bằng hình thật.
 - Priority: P2
-- Implementation status: pending · Review status: pending
+- Implementation status: done (#158, #171, #190) · Review status: done
 - Owner: lane A muse-88 · Effort: 2.5d
 
 ## Key Insights

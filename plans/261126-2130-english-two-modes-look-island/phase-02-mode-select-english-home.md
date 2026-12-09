@@ -13,7 +13,7 @@
   DOM English home (CEC stage cards + stars), card → island scene, exit → back to the home.
   Last choice stored per device; "Về menu" switches.
 - Priority: P2 (author's first request)
-- Implementation status: pending
+- Implementation status: done (#105)
 - Owner: muse-88 (after 2C; quota resets 27/11 20:37)
 - Effort: 1.5d
 

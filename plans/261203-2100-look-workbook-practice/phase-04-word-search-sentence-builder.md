@@ -10,7 +10,7 @@
   - Tìm chữ trong lưới, dùng ở 6 chặng ôn.
   - Ghép câu về mình bằng thẻ, thay cho phần viết tự do trong vở (có ở 12 bài và chặng Starter).
 - Priority: P2
-- Implementation status: pending · Review status: pending
+- Implementation status: done (#167) · Review status: done
 - Owner: lane A muse-88 · Effort: 2.5d
 
 ## Key Insights

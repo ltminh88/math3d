@@ -5,7 +5,7 @@
 - Bảng chặng: `src/english/content/units.ts`, `cec-units-block-*.ts`, `new-kind-stage-skills.ts`, `trace-stage-skills.ts`
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 2 ngày · Phụ thuộc: 02
+- Ưu tiên: P2 · Trạng thái: done (APPROVE; còn cắt lại hình chữ V nét mảnh) · Công: 2 ngày · Phụ thuộc: 02
 - Thí điểm đã làm chặng 10 (7 câu, 7 hình). Phase này phủ các chặng còn lại có tư liệu sách.
 
 ## Key Insights (ô mà gói lấp được)

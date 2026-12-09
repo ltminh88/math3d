@@ -8,7 +8,7 @@
 - Date: 2026-10-18
 - Description: Extract the static scene builders of world class `$m` into TS functions that take a typed `WorldBuildContext` (scene, material cache, obstacle registry, lowPower flag). The legacy class keeps its constructor and order, but its builder methods now delegate to the TS functions.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (tag `recovery-p05`)
 - Review status: not reviewed
 
 ## Key Insights

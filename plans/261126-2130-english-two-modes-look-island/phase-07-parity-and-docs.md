@@ -10,7 +10,7 @@
 - Description: recapture the Mac parity baselines after each `parity-change` PR; update docs for
   the two modes, the Look island and the per-book pack.
 - Priority: P2
-- Implementation status: pending
+- Implementation status: done (docs #123; parity recaptured)
 - Owner: reviewer
 - Effort: 0.25d
 

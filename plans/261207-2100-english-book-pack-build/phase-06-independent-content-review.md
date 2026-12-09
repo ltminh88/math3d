@@ -4,7 +4,7 @@
 - `plan.md` · phase 03, 04, 05 · `.english-pack/work/` (tờ ghép, coverage cục bộ)
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 1 ngày · Phụ thuộc: 03, 04, 05
+- Ưu tiên: P2 · Trạng thái: done (0 lỗi chặn) · Công: 1 ngày · Phụ thuộc: 03, 04, 05
 - Một subagent soát không thấy quá trình dựng, chỉ nhận gói + tờ ghép + luật. Kết luận ghi vào `reports/review-pack-content.md` chỉ bằng số và mã câu (chỉ số trong mảng), không chép chữ sách.
 
 ## Key Insights

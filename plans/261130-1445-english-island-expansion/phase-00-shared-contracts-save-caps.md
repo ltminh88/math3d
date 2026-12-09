@@ -12,7 +12,7 @@
   per-stage rounds and derived stage counts in the book descriptor, the 4 new item kinds and 8 new
   skill ids as contracts, and dispatch wiring to per-kind modules owned by 3A/3B.
 - Priority: P1 (safety-critical: save codes, data validation, progress gating → full test run)
-- Implementation status: pending · Review status: pending
+- Implementation status: done (#125) · Review status: done
 - Owner: lane A muse-88 · Effort: 2d
 
 ## Key Insights

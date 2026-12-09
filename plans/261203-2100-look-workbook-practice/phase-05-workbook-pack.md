@@ -11,7 +11,7 @@
   - Kiểm trùng nội dung và kiểm rò rỉ.
   - Không bao giờ commit gói.
 - Priority: P2
-- Implementation status: pending · Review status: n/a (reviewer làm)
+- Implementation status: done (#206, #195; gói lên prod theo plan 261207-2100) · Review status: n/a (reviewer làm)
 - Owner: reviewer · Effort: 1.5d
 
 ## Key Insights

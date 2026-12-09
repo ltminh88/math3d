@@ -14,7 +14,7 @@
   and emoji/SVG pictures, our own sentences on the pattern templates, question prompts for
   fill/order items, phonics keys; register `en-look-*` skills; a "Look 1" sticker page.
 - Priority: P2
-- Implementation status: pending
+- Implementation status: done (#114)
 - Owner: muse-min
 - Effort: 1.5d
 

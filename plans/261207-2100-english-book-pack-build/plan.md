@@ -1,7 +1,7 @@
 ---
 title: "Gói sách tiếng Anh thật (mở bằng mật khẩu): CEC, LOOK, LOOK-WB"
 description: "Dựng gói thật từ ba cuốn sách, giữ toàn bộ chữ và hình của sách ngoài repo, qua cổng trùng câu + quét rò rỉ, thử trên bản preview rồi mới lên prod khi anh nói deploy đi."
-status: pending
+status: completed
 priority: P2
 effort: ≈10,5 ngày công
 branch: main
@@ -23,14 +23,14 @@ Anh đã duyệt (Telegram Q35 = A, 2026-12-07). Prod chưa từng có gói th�
 ## Phases
 | Phase | Name | Status |
 |-------|------|--------|
-| 01 | [PR code: tải hình của gói + dạng còn thiếu + cổng look-wb](phase-01-code-pr-pack-images-and-kinds.md) — 1 ngày, cần: — | pending |
-| 02 | [Bộ công cụ trích cục bộ (không vào git)](phase-02-local-extractor-tooling.md) — 0,5 ngày, cần: — | pending |
-| 03 | [Gói CEC (49 chặng)](phase-03-cec-pack.md) — 2 ngày, cần: 02 | pending |
-| 04 | [Gói LOOK (52 chặng)](phase-04-look-pack.md) — 3 ngày, cần: 02 | pending |
-| 05 | [Gói LOOK-WB (21 chặng)](phase-05-look-wb-pack.md) — 2 ngày, cần: 01, 02 | pending |
-| 06 | [Soát nội dung độc lập](phase-06-independent-content-review.md) — 1 ngày, cần: 03, 04, 05 | pending |
-| 07 | [Deploy preview có gói + anh thử](phase-07-preview-deploy-owner-check.md) — 0,5 ngày, cần: 01, 06 | pending |
-| 08 | [Deploy prod (chỉ khi "deploy đi")](phase-08-prod-deploy.md) — 0,25 ngày, cần: 07 | pending |
+| 01 | [PR code: tải hình của gói + dạng còn thiếu + cổng look-wb](phase-01-code-pr-pack-images-and-kinds.md) — 1 ngày, cần: — | done (#206, #195, #209, #213) |
+| 02 | [Bộ công cụ trích cục bộ (không vào git)](phase-02-local-extractor-tooling.md) — 0,5 ngày, cần: — | done (công cụ cục bộ trong `.english-pack/`, ngoài git) |
+| 03 | [Gói CEC (49 chặng)](phase-03-cec-pack.md) — 2 ngày, cần: 02 | done (soát APPROVE; còn ghi chú: cắt lại hình chữ V nét mảnh khi tiện) |
+| 04 | [Gói LOOK (52 chặng)](phase-04-look-pack.md) — 3 ngày, cần: 02 | done (soát APPROVE; chặng 25 giữ số nhiều theo Telegram Q42) |
+| 05 | [Gói LOOK-WB (21 chặng)](phase-05-look-wb-pack.md) — 2 ngày, cần: 01, 02 | done (soát APPROVE) |
+| 06 | [Soát nội dung độc lập](phase-06-independent-content-review.md) — 1 ngày, cần: 03, 04, 05 | done (0 lỗi chặn; báo cáo cục bộ `reports/content-review-*.md`) |
+| 07 | [Deploy preview có gói + anh thử](phase-07-preview-deploy-owner-check.md) — 0,5 ngày, cần: 01, 06 | done (anh duyệt lên prod, Telegram Q43 2026-12-08; bé chơi thử, chưa ghi nhận xét) |
+| 08 | [Deploy prod (chỉ khi "deploy đi")](phase-08-prod-deploy.md) — 0,25 ngày, cần: 07 | done (gói cec, look, look-wb lên prod; còn: sao lưu `.english-pack/` ra ngoài máy) |
 
 03 và 04 chạy song song được; 05 cần PR 01 cho dạng `sentence-builder`. Gói CEC/LOOK dựng được trước khi PR 01 vào, nhưng hình của sách chỉ hiện trong game sau PR 01.
 

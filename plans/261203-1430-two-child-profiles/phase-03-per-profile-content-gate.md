@@ -6,7 +6,7 @@
   `english-books.ts`, bản đồ thế giới / cổng vùng
 
 ## Overview
-- Priority: P1 · Status: done · Owner: reviewer · Effort: 0.75d
+- Priority: P1 · Status: done (#153) · Owner: reviewer · Effort: 0.75d
 - Linh My (`grade1`): vào thẳng đảo tiếng Anh, chỉ thấy sách CEC; toán, các đảo khác, LOOK bị ẩn
   hoặc khoá kèm lời nhắn dễ thương. Minh Vũ: không đổi gì.
 

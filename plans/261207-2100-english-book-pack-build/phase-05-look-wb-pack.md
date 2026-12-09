@@ -5,7 +5,7 @@
 - Kịch bản chặng: `src/english/content/look-wb/*`, `src/english/look-skill-ids.ts`
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 2 ngày · Phụ thuộc: 01 (sentence-builder, bố cục true-false), 02
+- Ưu tiên: P2 · Trạng thái: done (APPROVE) · Công: 2 ngày · Phụ thuộc: 01 (sentence-builder, bố cục true-false), 02
 
 ## Key Insights (ô kịch bản theo đếm từ code)
 - 21 chặng đều có `script` cố định: 12 chặng bài (8 vòng), 6 Ôn tập (10 vòng), 2 Starters (8 vòng), Starter (8 vòng).

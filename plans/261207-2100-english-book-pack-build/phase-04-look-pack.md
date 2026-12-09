@@ -5,7 +5,7 @@
 - Bảng chặng: `src/english/content/look/look-units*.ts`, `look-patterns*.ts`, `look-reading-texts*.ts`, `look-phonics.ts`
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 3 ngày · Phụ thuộc: 02
+- Ưu tiên: P2 · Trạng thái: done (APPROVE) · Công: 3 ngày · Phụ thuộc: 02
 - Thí điểm đã làm chặng 11 (5 câu, 7 hình ảnh màu).
 
 ## Key Insights (ô mà gói lấp được)

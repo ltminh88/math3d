@@ -6,7 +6,7 @@
 - Verification report from 02 (terms, ranges, square-as-rectangle)
 
 ## Overview
-- Date 2026-10-31. Priority P1. Status done (2026-11-02, branch `feat/ch2-p06-valley`). Review: not started. Depends on 01, 02, 03. Parallel with 04, 05, 07, 08.
+- Date 2026-10-31. Priority P1. Status done (merged, tag `chapter2`). Review: not started. Depends on 01, 02, 03. Parallel with 04, 05, 07, 08.
 - Story: the valley's shape stones were scattered by the wind. VLM and the child find midpoints, measure circles, test corners with a big ê ke, sort shapes and build boxes to rebuild the stone garden.
 
 ## Key Insights

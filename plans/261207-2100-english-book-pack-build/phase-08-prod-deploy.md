@@ -4,7 +4,7 @@
 - `docs/deployment-guide.md` · `phase-07-preview-deploy-owner-check.md`
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 0,25 ngày · Phụ thuộc: 07 + lời "deploy đi"
+- Ưu tiên: P2 · Trạng thái: done (còn sao lưu `.english-pack/` ra ngoài máy) · Công: 0,25 ngày · Phụ thuộc: 07 + lời "deploy đi"
 
 ## Key Insights
 - Từ nay mọi lần deploy prod phải có `.english-pack/` trên máy deploy; thiếu là prod quay về 503. Ghi điều này vào bước kiểm trước deploy.

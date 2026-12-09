@@ -1,7 +1,7 @@
 ---
 title: "Vở bài tập LOOK 1: luyện tập theo từng bài"
 description: "Sách riêng look-wb (21 chặng: Starter, 12 bài, 6 ôn, 2 Starters), mở theo bài LOOK đã qua, 4 dạng bài mới chạm được trên iPad, mã lưu M3D9, gói vở bài tập có mật khẩu"
-status: pending
+status: in-progress
 priority: P2
 effort: 14.5d
 branch: main
@@ -22,14 +22,14 @@ mỗi bài của vở: Words, Grammar, Reading, Grammar, Phonics, Value.
 ## Phases
 | # | Phase | Lane / owner | Depends | Effort | Status |
 |---|---|---|---|---|---|
-| 0 | [Chỗ cho level look-wb trong mã lưu](phase-00-save-code-m3d9-level-contract.md) | reviewer | — | 0.5d | pending |
-| 0b | Bảng hoạt động theo từng bài (xem đủ 138 trang) | reviewer | — | 0.5d | pending |
-| 1 | [Khung sách look-wb, mở chặng theo bài LOOK](phase-01-workbook-book-shell-unlock.md) | reviewer | 0; hồ sơ P3 | 2d | pending |
-| 2 | [Dạng bài rẻ: đúng/sai, xếp tranh, đánh vần, nối câu](phase-02-cheap-item-kinds.md) | reviewer | 1 | 2d | pending |
-| 3 | [Nội dung tự viết cho 21 chặng](phase-03-workbook-own-content.md) | B muse-min | ngân hàng câu ∥ 0; kịch bản sau 1 + 2 | 3d | pending |
-| 4 | [Tìm chữ + ghép câu về mình](phase-04-word-search-sentence-builder.md) | reviewer | 2 | 2.5d | pending |
-| 5 | [Gói vở bài tập](phase-05-workbook-pack.md) | reviewer | 1, 3; server gói | 3d | pending |
-| 6 | [Âm thanh, parity, tài liệu](phase-06-audio-parity-docs.md) | reviewer (muse-88 nếu đã có hạn mức) | 3, 4, 5 | 1d | pending |
+| 0 | [Chỗ cho level look-wb trong mã lưu](phase-00-save-code-m3d9-level-contract.md) | reviewer | — | 0.5d | done (#154: chỗ look-wb trong M3D8; M3D9 dùng cho nhật ký quà #173) |
+| 0b | Bảng hoạt động theo từng bài (xem đủ 138 trang) | reviewer | — | 0.5d | done (`reports/reviewer-01-workbook-activity-inventory.md`) |
+| 1 | [Khung sách look-wb, mở chặng theo bài LOOK](phase-01-workbook-book-shell-unlock.md) | reviewer | 0; hồ sơ P3 | 2d | done (#158; mở chặng #171, #190) |
+| 2 | [Dạng bài rẻ: đúng/sai, xếp tranh, đánh vần, nối câu](phase-02-cheap-item-kinds.md) | reviewer | 1 | 2d | done (#159, #160, #164) |
+| 3 | [Nội dung tự viết cho 21 chặng](phase-03-workbook-own-content.md) | B muse-min | ngân hàng câu ∥ 0; kịch bản sau 1 + 2 | 3d | done (#168, #191); hoãn: read-and-draw, colour-by-text, value check, cặp hoa/thường; bỏ 12 truyện xếp tranh (Q33) |
+| 4 | [Tìm chữ + ghép câu về mình](phase-04-word-search-sentence-builder.md) | reviewer | 2 | 2.5d | done (#167) |
+| 5 | [Gói vở bài tập](phase-05-workbook-pack.md) | reviewer | 1, 3; server gói | 3d | done (#206, #195; gói lên prod theo plan 261207-2100) |
+| 6 | [Âm thanh, parity, tài liệu](phase-06-audio-parity-docs.md) | reviewer (muse-88 nếu đã có hạn mức) | 3, 4, 5 | 1d | partial: clip #172, tài liệu xong; còn kiểm parity cho widget vở bài tập + thẻ ở trang chủ |
 
 Thứ tự từng làn:
 - Lane A (7d): **1 → 2 → 4 → 6** (âm thanh).

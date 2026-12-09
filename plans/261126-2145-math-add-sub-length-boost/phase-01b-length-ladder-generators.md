@@ -13,7 +13,7 @@
 - Description: new `meas-len-*` skills over the ladder L0–L5 (unit sense → adjacent → far →
   compare/order → mixed units → add/sub of lengths), bug-tagged distractors and per-bug explanations.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#88)
 - Review status: not reviewed
 - Owner: Lane B, muse-min
 - Effort: 1.5d

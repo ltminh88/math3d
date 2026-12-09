@@ -12,7 +12,7 @@
   câu nối, khung câu "về mình" và bộ đề Starters. Chỉ dùng từ và mẫu câu đã có trong ngân hàng LOOK,
   chính tả Mỹ.
 - Priority: P2
-- Implementation status: pending · Review status: pending
+- Implementation status: done (#168, #191; hoãn các dạng read-and-draw, colour-by-text, value check, cặp hoa/thường; bỏ truyện xếp tranh theo Q33) · Review status: done
 - Owner: lane B muse-min · Effort: 3d
 
 ## Key Insights

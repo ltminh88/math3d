@@ -13,7 +13,7 @@
   walkable ground, its road, signpost board, strings, gate after the bridge, map entry, level
   shell `levels/look/` (8 stages × 8 rounds), save-code support.
 - Priority: P2
-- Implementation status: pending
+- Implementation status: done (#110, #111)
 - Owner: muse-88 (may move to muse-min via #11 if quota is short)
 - Effort: 1.5d
 

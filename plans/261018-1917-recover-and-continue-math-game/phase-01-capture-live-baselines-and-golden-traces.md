@@ -8,7 +8,7 @@
 - Date: 2026-10-18
 - Description: Freeze the oracle before it changes: seeded, time-controlled Playwright captures of the live site (screenshots, DOM, renderer stats, localStorage traces) plus golden JSON traces of pure logic produced by running the ORIGINAL minified functions in node.
 - Priority: P1 (do first; live site may change or vanish)
-- Implementation status: pending
+- Implementation status: done (5255e31)
 - Review status: not reviewed
 
 ## Key Insights

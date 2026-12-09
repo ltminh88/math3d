@@ -15,7 +15,7 @@
   ≤ 1000, m↔mm from L2, no decimals) and the ≤100 rule for the old ids (`meas-ruler-read`,
   `meas-mm-convert`).
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#99)
 - Review status: not reviewed
 - Owner: Lane B, muse-min (owns `src/measurement/length-*`)
 - Effort: 0.75d

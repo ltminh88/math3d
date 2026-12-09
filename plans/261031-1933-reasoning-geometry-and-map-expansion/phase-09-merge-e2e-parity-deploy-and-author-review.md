@@ -6,7 +6,7 @@
 - `docs/recovery-notes.md` (parity method), `docs/code-standards.md`
 
 ## Overview
-- Date 2026-10-31. Priority P1. Status pending. Review: not started. Depends on 01–08.
+- Date 2026-10-31. Priority P1. Status partial: merge, e2e, parity and deploy done (tags `chapter2`, `chapter2-reviewed`); author review ("Decisions to confirm") open. Review: done (`reports/reviewer-chapter2.md`). Depends on 01–08.
 - Integrate everything, prove the 9-stage chain on all projects, refresh parity once (attributed), play it for real on a production build on desktop, phone and tablet, deploy to Vercel, and get the author's sign-off.
 
 ## Key Insights

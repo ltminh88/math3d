@@ -13,7 +13,7 @@
   and countable nouns from `reasoning-distractors.ts`; today 3 name pairs × 6 nouns. Grow to
   ~10 pairs × ~16 nouns and add 4–6 compare contexts, so the same story frame reads differently.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#100)
 - Review status: not reviewed
 - Owner: Lane B, muse-min
 - Effort: 0.75d

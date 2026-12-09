@@ -12,7 +12,7 @@
 - Description: one `/api/english-pack` function serves both books; `build-pack.mjs` and
   `check-overlap.mjs` run per book; a local Look pack source next to the CEC one.
 - Priority: P2 (Look works fully on own content without it)
-- Implementation status: pending
+- Implementation status: done (#151, #195; real packs: plan 261207-2100)
 - Owner: reviewer only (Muses never open `English /`)
 - Effort: 0.75d
 

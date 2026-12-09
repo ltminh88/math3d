@@ -5,7 +5,7 @@
 - Reference: `src/levels/tower/**` (multi-step floors, verdict + fix, climb camera, rung rules from the review fixes)
 
 ## Overview
-- Date 2026-10-31. Priority P1. Status done (branch `feat/ch2-p08-cave`, not merged). Review: not started. Depends on 01, 02, 03. Parallel with 04–07.
+- Date 2026-10-31. Priority P1. Status done (merged, tag `chapter2`). Review: not started. Depends on 01, 02, 03. Parallel with 04–07.
 - Story: a cave of riddles. Each solved riddle lights a crystal and opens the next chamber; at the end a treasure chest of light. Final challenge of chapter 2: mixed reasoning across all skills, weakest first.
 
 ## Key Insights

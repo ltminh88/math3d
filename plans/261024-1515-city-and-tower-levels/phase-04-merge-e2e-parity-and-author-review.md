@@ -4,7 +4,7 @@
 - [plan.md](plan.md), [02](phase-02-city-level.md), [03](phase-03-tower-level.md)
 
 ## Overview
-- Priority: P1. Status: pending. Depends on 02 and 03.
+- Priority: P1. Status: partial (merged: tags `full-map`, `full-map-reviewed`, `qa-fixes`; open: QA m-6, m-7, m-8, p-1..p-4, p-9 and the author look/difficulty sign-off). Depends on 02 and 03.
 - Integrate both levels, prove the whole chain bridge → tower, refresh parity once, and get the author's sign-off on the look.
 
 ## Requirements

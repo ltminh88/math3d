@@ -11,7 +11,7 @@
 - Description: give the B2 add/sub formats a home in play (no level plays them today) and let
   numberfort stages 3/5 use bug-choice/column variants at their own range; add `add-sub-match`.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#98)
 - Review status: not reviewed
 - Owner: Lane A, muse-88
 - Effort: 0.75d

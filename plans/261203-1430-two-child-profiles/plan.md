@@ -1,7 +1,7 @@
 ---
 title: "Hai hồ sơ người chơi: Minh Vũ (lớp 3) và Linh My (lớp 1)"
 description: "Màn 'Ai đang chơi?', tiến độ/ví/mã lưu riêng từng bé, luật thưởng và nội dung theo bé, nhân vật bé gái mới"
-status: pending
+status: in-progress
 priority: P1
 effort: 4d
 branch: main
@@ -30,10 +30,10 @@ nhầm hồ sơ khi đổi tab; `playMode: 'english'` đã có màn chỉ-tiến
 
 | # | Phase | Owner | Depends | Effort | Status |
 |---|---|---|---|---|---|
-| 1 | [Hai hồ sơ + màn "Ai đang chơi?"](phase-01-profile-picker-and-migration.md) | reviewer | — | 1.5d | pending |
-| 2 | [Luật thưởng theo hồ sơ](phase-02-per-profile-reward-rule.md) | reviewer | 1 | 0.5d | done |
-| 3 | [Nội dung theo hồ sơ (Linh My chỉ CEC)](phase-03-per-profile-content-gate.md) | reviewer | 1 | 0.75d | done |
-| 4 | [Nhân vật bé gái mới](phase-04-girl-character-model.md) | muse-min | 1 (chỉ cần `avatarId`) | 1.25d | pending |
+| 1 | [Hai hồ sơ + màn "Ai đang chơi?"](phase-01-profile-picker-and-migration.md) | reviewer | — | 1.5d | done (#152; M3D8 #154) |
+| 2 | [Luật thưởng theo hồ sơ](phase-02-per-profile-reward-rule.md) | reviewer | 1 | 0.5d | done (#153; sau đó #157, #192) |
+| 3 | [Nội dung theo hồ sơ (Linh My chỉ CEC)](phase-03-per-profile-content-gate.md) | reviewer | 1 | 0.75d | done (#153) |
+| 4 | [Nhân vật bé gái mới](phase-04-girl-character-model.md) | muse-min | 1 (chỉ cần `avatarId`) | 1.25d | partial: mới đổi màu áo + tóc đuôi ngựa (`characters-milo-avatar.ts`); mô hình riêng (tóc, váy, dáng, điểm gắn đồ) còn mở |
 
 ## Ràng buộc chung
 - Phần lưu tiến độ là vùng bắt buộc kiểm thử kỹ: test mới phải đỏ trên main, có test chuyển dữ liệu cũ.

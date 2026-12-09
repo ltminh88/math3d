@@ -19,9 +19,10 @@ remembered button is pre-selected, but the child still taps one every time.
   resumes on exit.
 - **English mode** (`startEnglishHome`, `src/ui/english/english-home.ts`): lazily
   imported as its own chunk — the world is never activated from here, so English mode
-  loads no 3D. The home shows 8 stage cards with stars from
+  loads no 3D. The home shows the 49 CEC stage cards, grouped by block, with stars from
   `levelProgress.island.stageStars`; a card tap enters that island stage via
-  `enterLevelFromMap('island', stage)`. "Về menu" returns to the welcome.
+  `enterLevelFromMap('island', stage)`. "Về menu" returns to the welcome (a child
+  without math never sees the welcome: see "Two children" below).
 - **Exit target** (`src/levels/shared/level-exit-target.ts`, `'world' | 'english-home'`):
   the home sets the target when it opens and the level host reads it on every exit
   path. In English mode a run ends back on the home, and the world stays built but
@@ -35,20 +36,28 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
 ## English layer
 
 - **Books** (`src/english/english-books.ts`): one `EnglishBook` descriptor per book —
-  id, hosting level, 8 stages, 8 rounds per run, stage names, skill ids, unit lookup,
-  pack key, spelling. `cec` → level `island`, pack key `'current'`; `look` → level
-  `look`, pack key `'look'`.
+  id, hosting level, stages, rounds per stage, stage names, skill ids, unit lookup,
+  pack key, spelling. `cec` → level `island`, 49 stages, pack key `'current'`; `look` →
+  level `look`, 52 stages, pack key `'look'`; `look-wb` → level `look-wb`, 21 scripted
+  stages, pack key `'look-wb'`.
+- **Stages**: one stage per book unit after the 8 legacy stages. The shared gate
+  (`src/levels/shared/level-stages.ts`, built by `stageProgressFor`) opens a stage at 1★
+  on a legacy stage before it and at 2★ after that; a stage that already has a star stays
+  completed (old saves keep everything). The workbook opens a stage by its LOOK unit at 2★.
 - **Engine** (`src/english/engine/`): pure, seeded item planner, item generators,
   answer check and wrong-answer feedback. A unit's `items` stays empty; items are
-  generated from the unit's words and the pattern banks.
+  generated from the unit's words and the pattern banks. From stage 9 a quarter of the
+  rounds review the weakest skills of earlier stages; workbook stages play a fixed
+  script (`scripted-planner.ts`). Kinds include tracing (with a tap path that opens after
+  a miss), listen-and-choose sentence, read-and-answer and same initial sound.
 - **Content** (`src/english/content/`): own content only — word banks by letter block
   (CEC) and by unit (Look), topics, sentence patterns, phonics, SVG pictures. English
   words never go through `t()`; the Vietnamese gloss is revealed only after the item
   is answered.
-- **Levels** (`src/levels/island/`, `src/levels/look/`): thin shells over one shared
-  scene, `createEnglishLevelScene` (`src/levels/shared/english-level-scene.ts`). Both
-  gates require the bridge; the Look gate shows "Sắp ra mắt" while its book has no
-  words and opens itself when content lands.
+- **Levels** (`src/levels/island/`, `src/levels/look/`, `src/levels/look-wb/`): thin
+  shells over one shared scene, `createEnglishLevelScene`
+  (`src/levels/shared/english-level-scene.ts`). Every gate requires the bridge; the Look
+  and workbook gates show "Sắp ra mắt" while their book has no words.
 - **Speaker** (`src/ui/english/english-speaker.ts`): pre-generated MP3 clip first, then
   Web Speech en-US, then a read item; never throws. A muted game shows the "bật âm
   thanh" prompt instead of skipping silently. Island runs use the run's book map; the
@@ -68,14 +77,36 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   with the lazy English run chunk; the Look word map stays in the preloaded
   `item-generators` chunk because the generators check key-word clips.
 - **Pack** (`src/english/pack/`, contract in `src/english/english-pack-contract.ts`):
-  the client is shipped, the server function is not (parent Phase 4, reviewer-owned).
-  The client POSTs to `/api/english-pack` with the family passphrase in the body only,
-  validates every response, and stores one pack per book in IndexedDB. The pack never
-  joins daily practice.
+  the client POSTs to `/api/english-pack` with the family passphrase in the body only,
+  validates every response, and stores one pack per book (items plus every stage's
+  images) in IndexedDB. The server function is emitted at deploy time from
+  `tools/english-pack/` and the git-ignored `.english-pack/` files (never committed);
+  `cec`, `look` and `look-wb` packs are live. A run takes only pack items of its own or
+  an earlier stage, nearest stage first (`pack-item-pick.ts`). The pack never joins daily practice.
 - **Daily practice**: at most 2 English items per run, only once the island is
   unlocked; Look items join only when the Look gate is open. Daily items are
   dynamically imported, so the English widgets, speaker and CSS stay out of the daily
   dialog's chunk until the first English item.
+
+## Two children, rewards and the shop
+
+- **Profiles** (`src/store/profile-roster.ts`): a fixed roster of two children, grade 3 and
+  grade 1. The first open of the two-profile version hands the device's existing progress
+  to the grade-3 child; the grade-1 child starts empty. "Ai đang chơi?"
+  (`src/ui/profile-picker.ts`) opens on every start; switching only changes the active
+  profile. Facts, levels, stickers, wallet, purchases, reward log, daily state and save
+  code are per child. Real names live only on the device; test builds use stand-in names.
+- **What each child may play** (`src/learning/content-access.ts`): grade 3 gets math and
+  the CEC and LOOK books; grade 1 gets CEC only and lands straight on the English home.
+- **Pay per answer** (`src/learning/scoring.ts`, `reward-policy.ts`, `replay-pay.ts`):
+  first try full, one miss half, two or more nothing; then the child's policy (grade 3:
+  CEC items half, letter-pick and tracing praise only); then the first run of a key each
+  day pays in full and later runs the same day pay half the coins.
+- **Two coins**: math pays T coins, English levels and English daily items pay E coins;
+  both sit in the child's `wallet` and on the HUD. Cosmetics cost T; the "Phần thưởng
+  thật" shelf (`src/shop/real-rewards.ts`) costs E, one reward per week. A bought reward
+  goes into the reward log (waiting → given → used up), each step behind the device-wide
+  parent PIN; the log travels in save code M3D9.
 
 ## The rest of the app
 

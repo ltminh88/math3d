@@ -12,7 +12,7 @@
 - Description: bug ids, device-only bug + recent-outcome tracking, ladder tier function, bug
   explanation registry, length entries hook, content-rule update. No visible UI change.
 - Priority: P1 (blocks every other phase)
-- Implementation status: pending
+- Implementation status: done (#87)
 - Review status: not reviewed
 - Owner: Lane A, muse-88
 - Effort: 0.5d

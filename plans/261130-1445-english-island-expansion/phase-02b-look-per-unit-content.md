@@ -13,7 +13,7 @@
   initial sound). Adds ~54 missing words, a second own pattern bank (12 × 6 = 72 sentences) and
   12 own short reading texts (2–3 sentences + 2 questions each).
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#134, #136)
 - Review status: pending
 - Owner: lane B muse-min · Effort: 3d
 

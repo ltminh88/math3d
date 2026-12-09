@@ -5,7 +5,7 @@
 - Reference: `src/levels/city/city-building-view.ts` (instanced tiles/windows), `src/levels/field/planting-grid*.ts` (grid by tap)
 
 ## Overview
-- Date 2026-10-31. Priority P1. Status done (branch feat/ch2-p07-workshop). Review: not started. Depends on 01, 02, 03. Parallel with 04–06, 08.
+- Date 2026-10-31. Priority P1. Status done (merged, tag `chapter2`). Review: not started. Depends on 01, 02, 03. Parallel with 04–06, 08.
 - Story: the workshop's carpenter must finish orders — fences for gardens, tiled floors, packages to weigh, juice to pour, a thermometer to read. The child measures and computes with VLM.
 
 ## Key Insights

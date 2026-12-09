@@ -10,7 +10,7 @@
 - Description: recapture parity baselines after each `parity-change` merge; update docs
   (content rule, step kinds, focus weighting, diagnostic) and the changelog.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (parity recaptured, changelog added)
 - Review status: not reviewed
 - Owner: reviewer
 - Effort: 0.25d

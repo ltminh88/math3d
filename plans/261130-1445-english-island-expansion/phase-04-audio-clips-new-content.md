@@ -12,7 +12,7 @@
   sentences (CEC letter/review, Look question bank), 12 reading texts line by line, the 3B
   prompts; regenerate `audio-map.ts` and `audio-map-look.ts`.
 - Priority: P2 (TTS fallback works meanwhile)
-- Implementation status: pending
+- Implementation status: done (#147, #172)
 - Review status: pending
 - Owner: lane A muse-88 (owner of `tools/english-audio/*`) · Effort: 1d
 

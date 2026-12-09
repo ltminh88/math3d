@@ -14,7 +14,7 @@
 - Description: every level that drops a skill item into a round (reasoning slot, market,
   numberfort, cave) draws it with `drawFreshItem` and the skill's `seen` list.
 - Priority: P2
-- Implementation status: pending
+- Implementation status: done (#113)
 - Review status: not reviewed
 - Owner: Lane A, muse-88
 - Effort: 0.5d

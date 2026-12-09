@@ -14,7 +14,7 @@
   choices, read-aloud button), `same-initial-sound` (grid of 6 pictures, tap all 1–3 that start
   with the sound). Generators, widgets, stage-skill map, e2e.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#143)
 - Review status: pending
 - Owner: lane B muse-min · Effort: 2.5d
 

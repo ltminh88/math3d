@@ -12,7 +12,7 @@
 - Description: pure item planner/generators/answer check plus five tap-only widgets, wired
   into `startEnglishRun`.
 - Priority: P2
-- Implementation status: pending
+- Implementation status: done (#81)
 - Review status: not reviewed
 - Owner: Lane B, muse-min
 - Effort: 1.5d

@@ -10,7 +10,7 @@
 - Description: re-run the meter with fresh draw on, compare to baseline and targets T1–T4,
   recapture parity for the `parity-change` phases, write the rules into the docs.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#115)
 - Review status: not reviewed
 - Owner: reviewer
 - Effort: 0.25d

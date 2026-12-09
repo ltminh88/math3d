@@ -5,7 +5,7 @@
 - [research 01](research/researcher-01-kntt-grade3-geometry-and-reasoning.md) §1–2, §4
 
 ## Overview
-- Date 2026-10-31. Priority P1. Status done (2026-11-01). Review: not started. Starts after 01's `skill-catalog.ts` commit; parallel with rest of 01 and 03.
+- Date 2026-10-31. Priority P1. Status done (2026-11-01, merged, tag `chapter2`). Review: not started. Starts after 01's `skill-catalog.ts` commit; parallel with rest of 01 and 03.
 - Pure, seeded item generators for the geometry and measurement skills (catalog ids `geo-*`, `meas-*`), returning the same `ReasoningItem` shape plus a small scene descriptor that 06/07 render (segment, circle, angle, polygon on a grid, solid, ruler, scale, jug, thermometer).
 
 ## Key Insights

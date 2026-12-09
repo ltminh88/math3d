@@ -10,7 +10,7 @@
 - Description: our own word bank, topics, patterns, units and SVG pictures for 8 stages
   (blocks A–D, E–H+R1, I–L+R2, M–P+R3, Q–T+R4, U–X+R5, Y–Z+R6, A–Z review).
 - Priority: P2
-- Implementation status: pending
+- Implementation status: done (#85)
 - Review status: not reviewed (reviewer reads the content to confirm it is ours)
 - Owner: Lane A, muse-88
 - Effort: 1d

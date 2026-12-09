@@ -8,7 +8,7 @@
 - Date: 2026-10-18
 - Description: Old 08 implemented with the deltas below. Local-first Supabase project in `supabase/`; production = user-created Free project.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: deferred (author, 2026-11-24: local save only for now)
 - Review status: not reviewed
 
 ## Prerequisites

@@ -5,7 +5,7 @@
 - Nguồn: `English /CEC-Student-Book-1.pdf`, `English /NAT-GEO-LOOK-1.pdf`, `English /LOOK-1-Workbook.pdf`, `English /syllabus.md`, `English /syllabus-look1.md` (đều bị git bỏ qua; tên thư mục có dấu cách ở cuối)
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 0,5 ngày
+- Ưu tiên: P2 · Trạng thái: done (cục bộ, ngoài git) · Công: 0,5 ngày
 - Mọi script và tệp trung gian nằm trong `.english-pack/work/`. Không tạo tệp nào trong `tools/` hay `src/` cho việc trích.
 
 ## Key Insights

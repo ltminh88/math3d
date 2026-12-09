@@ -11,7 +11,7 @@
 - Description: deterministic offline generator for ~490 MP3 clips (words, letter names,
   sentences), the clip map, credits, and SW caching rules.
 - Priority: P2
-- Implementation status: pending
+- Implementation status: done (#90, #91)
 - Review status: not reviewed
 - Owner: Lane A, muse-88
 - Effort: 0.75d

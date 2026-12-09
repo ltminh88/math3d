@@ -12,7 +12,7 @@
   generator, pure checker, widget, 52 hand-authored glyphs (a–z first, then A–Z), stage wiring
   (each CEC single-letter unit and each Look "Ôn & Phonics" stage), tablet e2e.
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#139, #144)
 - Review status: pending
 - Owner: lane A muse-88 · Effort: 4d (engine + widget 2d, glyphs 1.5d, e2e + device 0.5d)
 

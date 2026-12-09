@@ -11,7 +11,7 @@
 - Description: run 2C's generator over the Look content: word, sentence, prompt and phonics-key
   clips, a separate generated `audio-map-look.ts`, credits line.
 - Priority: P2
-- Implementation status: pending
+- Implementation status: done (#120, #121)
 - Owner: muse-88 (owner of 2C's generator)
 - Effort: 0.5d
 
