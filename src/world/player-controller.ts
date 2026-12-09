@@ -3,17 +3,10 @@
 // jump with gravity; leg swing. Speed 6.5 u/s, jump velocity 6.5, gravity 18.
 import type { Object3D, Vector3 } from 'three';
 import { BRIDGE_SEGMENTS, RIVER, WALKABLE_BOUNDS } from '../config/world-constants';
-import { bridgeWaypoints } from './bridge-waypoints';
+import { riverStuckVerdict, updateReroute } from './river-stuck';
 import type { ObstacleCircle } from './world-build-context';
 
 const WALK_SPEED = 6.5;
-/**
- * A push counts as stuck when it advances less than this fraction of the
- * attempted step in the pushed direction — a push up to ~23° off the straight
- * line into the river. A more angled push slides along the bank towards the
- * bridge instead (and reaches it by itself), so it is not stuck.
- */
-const STUCK_PROGRESS_RATIO = 0.15;
 const JUMP_VELOCITY = 6.5;
 const GRAVITY = 18;
 const PLAYER_RADIUS = 0.35;
@@ -38,6 +31,8 @@ export interface PlayerControlState {
   destination: Vector3 | undefined;
   /** Queued tap-to-move stops after `destination` (bridge mouths, then the tap). */
   waypoints?: Vector3[];
+  /** Steering point around a circle on the way to `destination` (not a leg target). */
+  detour?: Vector3;
   /** True this frame when a key/joystick push into the river cannot move the player. */
   riverStuck?: boolean;
   jumpVelocity: number;
@@ -90,14 +85,6 @@ function keyAxis(keys: ReadonlySet<string>, positive: string[], negative: string
   );
 }
 
-/** True when one step in (dx, dz) would land in the river band outside the bridge. */
-function pushingIntoRiver(state: PlayerControlState, dx: number, dz: number): boolean {
-  if (state.bridgeCount !== BRIDGE_SEGMENTS) return false;
-  const aheadX = state.player.position.x + dx * 0.5;
-  const aheadZ = state.player.position.z + dz * 0.5;
-  return aheadX > RIVER.riverMin - 0.3 && aheadX < RIVER.riverMax + 0.3 && Math.abs(aheadZ) > 1.25;
-}
-
 /** Advances the player by `dt` seconds. */
 export function stepPlayer(state: PlayerControlState, dt: number): void {
   const player = state.player;
@@ -110,16 +97,27 @@ export function stepPlayer(state: PlayerControlState, dt: number): void {
   if (inputDriven) {
     state.destination = undefined;
     state.waypoints = undefined;
-  } else if (state.destination) {
-    dx = state.destination.x - player.position.x;
-    dz = state.destination.z - player.position.z;
-    if (Math.hypot(dx, dz) < 0.2) {
-      state.destination = state.waypoints?.shift();
-      if (state.destination) {
-        dx = state.destination.x - player.position.x;
-        dz = state.destination.z - player.position.z;
-      } else {
-        dx = dz = 0;
+    state.detour = undefined;
+  } else {
+    // A reached detour is dropped; the walk resumes to the leg target.
+    if (
+      state.detour &&
+      Math.hypot(state.detour.x - player.position.x, state.detour.z - player.position.z) < 0.2
+    ) {
+      state.detour = undefined;
+    }
+    const target = state.destination ? (state.detour ?? state.destination) : undefined;
+    if (target) {
+      dx = target.x - player.position.x;
+      dz = target.z - player.position.z;
+      if (!state.detour && Math.hypot(dx, dz) < 0.2) {
+        state.destination = state.waypoints?.shift();
+        if (state.destination) {
+          dx = state.destination.x - player.position.x;
+          dz = state.destination.z - player.position.z;
+        } else {
+          dx = dz = 0;
+        }
       }
     }
   }
@@ -130,34 +128,31 @@ export function stepPlayer(state: PlayerControlState, dt: number): void {
     // A step that changes nothing means the walk is blocked: the axis-separated
     // walk reports "moved" when the free axis has a zero-length step, so only
     // the position tells the truth.
-    const riverAhead = inputDriven && pushingIntoRiver(state, dx, dz);
     const beforeX = player.position.x;
     const beforeZ = player.position.z;
     const step = WALK_SPEED * dt;
     walk(state, dx, dz, step);
-    // Stuck means almost no progress in the pushed direction, measured as a
-    // fraction of the attempted step so the verdict does not depend on the
-    // frame rate: the same push gives the same answer at 120, 60 and 20 Hz.
     // A zero-length frame (dt = 0, e.g. World.resume or the first frame)
     // attempted no step, so it judges nothing and clears nothing.
     if (step > 0) {
       const progress = (player.position.x - beforeX) * dx + (player.position.z - beforeZ) * dz;
-      const stuck = progress / step < STUCK_PROGRESS_RATIO;
-      if (stuck) {
-        if (riverAhead) state.riverStuck = true;
-        // Only a reroute stops when it cannot move: a bridge reroute in
-        // progress, or a walk whose destination stands on the far bank with
-        // the bridge done. Any other blocked tap keeps its destination and
-        // keeps trying, as on main.
-        const rerouting = state.waypoints !== undefined && state.waypoints.length > 0;
-        const farBank =
-          state.destination !== undefined &&
-          bridgeWaypoints(player.position, state.destination, state.bridgeCount) !== undefined;
-        if (rerouting || farBank) {
-          state.destination = undefined;
-          state.waypoints = undefined;
-        }
+      const progressRatio = progress / step;
+      const moved = player.position.x !== beforeX || player.position.z !== beforeZ;
+      const zApproaching = Math.abs(player.position.z) < Math.abs(beforeZ);
+      if (inputDriven) {
+        state.riverStuck = riverStuckVerdict({
+          bridgeCount: state.bridgeCount,
+          x: beforeX,
+          z: beforeZ,
+          dx,
+          progressRatio,
+          zApproaching,
+        });
       }
+      // A reroute never gives up sooner than a plain tap: it keeps sliding
+      // around an obstacle like main, and only stops when the walk moves
+      // nothing at all (both axes blocked).
+      updateReroute(state, moved, PLAYER_RADIUS);
     }
   } else {
     for (const leg of state.legs) leg.rotation.x *= 0.8;

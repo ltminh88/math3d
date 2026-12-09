@@ -1,8 +1,9 @@
-// m-6: tap-to-move across the finished bridge routes via the bridge mouths, and
-// holding a key/joystick into the river shows VLM's bridge hint instead of standing
-// still. The stuck verdict is a fraction of the attempted step, so the same push
-// gives the same answer at any frame rate (R416). Tap-only on tablet; the keyboard
-// hint is desktop-only (no keys on a tablet), the joystick hint is tablet-only.
+// Tap-to-move across the finished bridge routes via the bridge mouths, and
+// holding a key/joystick into the river shows VLM's bridge hint instead of
+// standing still. The stuck verdict is a fraction of the attempted step, so
+// the same push gives the same answer at any frame rate. Tap-only on tablet;
+// the keyboard hint is desktop-only (no keys on a tablet), the joystick hint
+// is tablet-only.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
 
@@ -46,24 +47,98 @@ async function play(page: Page, lang?: 'en', questComplete = false): Promise<voi
   await page.evaluate(() => window.__game?.settleCamera());
 }
 
-/** A far-bank point the camera can see, after rotating it to face east. */
-async function visibleFarBankPoint(page: Page): Promise<{ x: number; y: number }> {
+/** The player's current ground position, for the tap helpers. */
+async function playerPosition(page: Page): Promise<{ x: number; z: number }> {
+  const pos = await page.evaluate(() => {
+    const p = window.__parity?.player.position;
+    return p ? { x: p.x, z: p.z } : undefined;
+  });
+  if (!pos) throw new Error('no player position');
+  return pos;
+}
+
+/** Far-bank tap candidates, near first. Off-axis only (|z| >= 4): a near-axis
+ * tap passes even when the player only slides along the bank, so it proves
+ * nothing about the route. The closest points (just past the east mouth)
+ * project lowest, which is what fits on the narrow mobile-pixel screen. */
+const FAR_BANK_CANDIDATES = [
+  [12, 4],
+  [12, 6],
+  [13, 5],
+  [12, -4],
+  [12, -6],
+  [13, -5],
+  [14, 5],
+  [16, 5],
+  [18, 4],
+  [20, 6],
+  [14, -5],
+  [16, -4],
+  [20, -5],
+] as const;
+
+/** West-bank tap candidates, near first (off-axis only). */
+const WEST_BANK_CANDIDATES = [
+  [0, 5],
+  [0, -5],
+  [-2, 4],
+  [-2, -4],
+  [-4, 5],
+  [-4, -5],
+  [-6, 6],
+] as const;
+
+/**
+ * Taps a far-bank point and returns its world coordinates. A tap that lands
+ * on a HUD element instead of the ground never starts the walk, so after
+ * each tap the player must have left the start point — otherwise the next
+ * candidate is tried. Throws when no candidate starts a walk.
+ */
+async function tapFarBank(
+  page: Page,
+  touch: boolean,
+): Promise<{
+  world: { x: number; z: number };
+}> {
   // Default yaw 0.57 looks south-west; facing east needs yaw -π/2 (drag +357 px).
   await dragYaw(page, 180);
   await dragYaw(page, 177);
-  // Near first: distant ground points project near the horizon, under the top HUD.
-  for (const [x, z] of [
-    [12, 0],
-    [13, 1],
-    [14, 2],
-    [16, 2],
-    [18, 0],
-    [20, 6],
-  ] as const) {
-    const point = await visibleCanvasPoint(page, x, z);
-    if (point) return point;
+  await page.evaluate(() => window.__game?.settleCamera());
+  const start = await playerPosition(page);
+  for (const [x, z] of FAR_BANK_CANDIDATES) {
+    const screen = await visibleCanvasPoint(page, x, z);
+    if (!screen) continue;
+    if (touch) await page.touchscreen.tap(screen.x, screen.y);
+    else await page.mouse.click(screen.x, screen.y);
+    await page.waitForTimeout(5000);
+    const now = await playerPosition(page);
+    if (Math.hypot(now.x - start.x, now.z - start.z) > 0.1) return { world: { x, z } };
   }
-  throw new Error('no far-bank point visible after rotating east');
+  throw new Error('no far-bank tap started a walk');
+}
+
+/** Taps a west-bank village point (same retry as the far bank). */
+async function tapWestBank(
+  page: Page,
+  touch: boolean,
+): Promise<{
+  world: { x: number; z: number };
+}> {
+  // Default yaw 0.57 looks south-west; facing west needs yaw +π/2 (drag −164 px).
+  await dragYaw(page, -82);
+  await dragYaw(page, -82);
+  await page.evaluate(() => window.__game?.settleCamera());
+  const start = await playerPosition(page);
+  for (const [x, z] of WEST_BANK_CANDIDATES) {
+    const screen = await visibleCanvasPoint(page, x, z);
+    if (!screen) continue;
+    if (touch) await page.touchscreen.tap(screen.x, screen.y);
+    else await page.mouse.click(screen.x, screen.y);
+    await page.waitForTimeout(5000);
+    const now = await playerPosition(page);
+    if (Math.hypot(now.x - start.x, now.z - start.z) > 0.1) return { world: { x, z } };
+  }
+  throw new Error('no west-bank tap started a walk');
 }
 
 /**
@@ -86,44 +161,14 @@ async function visibleCanvasPoint(
   return onCanvas ? point : null;
 }
 
-async function tapFarBank(page: Page, touch: boolean): Promise<void> {
-  const point = await visibleFarBankPoint(page);
-  if (touch) await page.touchscreen.tap(point.x, point.y);
-  else await page.mouse.click(point.x, point.y);
-}
-
-/** A west-bank village point the camera can see, after rotating it to face west. */
-async function visibleWestBankPoint(page: Page): Promise<{ x: number; y: number }> {
-  // Default yaw 0.57 looks south-west; facing west needs yaw +π/2 (drag −164 px).
-  await dragYaw(page, -82);
-  await dragYaw(page, -82);
-  // Near first: distant ground points project near the horizon, under the top HUD.
-  for (const [x, z] of [
-    [2, 0],
-    [0, 2],
-    [0, 4],
-    [-2, 2],
-    [-4, 0],
-    [-6, 6],
-  ] as const) {
-    const point = await visibleCanvasPoint(page, x, z);
-    if (point) return point;
-  }
-  throw new Error('no west-bank point visible after rotating west');
-}
-
-async function tapWestBank(page: Page, touch: boolean): Promise<void> {
-  const point = await visibleWestBankPoint(page);
-  if (touch) await page.touchscreen.tap(point.x, point.y);
-  else await page.mouse.click(point.x, point.y);
-}
-
 /**
- * Holds the touch joystick mostly forward with a slight right skew: with the
- * camera facing east that pushes the player into the river at ~8° off straight,
- * the way a child on a tablet naturally holds it — not forced perpendicular.
+ * Holds the touch joystick at a pixel offset from the pad centre: (0, -34)
+ * is straight forward, (5, -34) mostly forward with a slight right skew.
+ * With the camera facing east that pushes the player into the river at ~8°
+ * off straight, the way a child on a tablet naturally holds it — not forced
+ * perpendicular.
  */
-async function holdJoystick(page: Page): Promise<void> {
+async function holdJoystick(page: Page, dx = 5, dy = -34): Promise<void> {
   const pad = page.locator('#joystick');
   await expect(pad).toBeVisible();
   const box = await pad.boundingBox();
@@ -132,15 +177,32 @@ async function holdJoystick(page: Page): Promise<void> {
   const startY = box.y + box.height / 2;
   await page.mouse.move(startX, startY);
   await page.mouse.down();
-  await page.mouse.move(startX + 5, startY - 34, { steps: 5 });
+  await page.mouse.move(startX + dx, startY + dy, { steps: 5 });
+}
+
+/** Waits until the player stands within 1 unit of (x, z) — the route itself, not just the area. */
+async function waitForPosition(page: Page, x: number, z: number): Promise<void> {
+  await expect
+    .poll(
+      async () => {
+        const pos = await page.evaluate(() => {
+          const p = window.__parity?.player.position;
+          return p ? { x: p.x, z: p.z } : undefined;
+        });
+        return pos ? Math.hypot(pos.x - x, pos.z - z) : Number.POSITIVE_INFINITY;
+      },
+      { timeout: 200_000 },
+    )
+    .toBeLessThan(1);
 }
 
 /**
  * Waits for the far-bank area name, then closes the quest-complete dialog if it
  * opened mid-crossing (it pauses the world and wipes the walk target, so the
  * player stops on the far bank — the area name already proves the crossing).
+ * Only for the first-crossing case; position checks seed the quest complete.
  */
-async function waitForArrival(
+async function waitForFirstCrossing(
   page: Page,
   touch: boolean,
   areaName: string,
@@ -166,16 +228,16 @@ test('tap-to-move crosses the finished bridge to the far bank', async ({ page },
   await page.evaluate(() => window.__game?.teleport(2.5, 0.5));
   await page.evaluate(() => window.__game?.settleCamera());
   await tapFarBank(page, touch);
-  await waitForArrival(page, touch, 'Khu Vườn Bên Sông', 'Bạn đã làm được rồi!');
+  await waitForFirstCrossing(page, touch, 'Khu Vườn Bên Sông', 'Bạn đã làm được rồi!');
 });
 
 test('tap-to-move crosses the finished bridge in English mode', async ({ page }, testInfo) => {
   const touch = testInfo.project.name !== 'desktop-chromium';
-  await play(page, 'en');
+  await play(page, 'en', true);
   await page.evaluate(() => window.__game?.teleport(2.5, 0.5));
   await page.evaluate(() => window.__game?.settleCamera());
-  await tapFarBank(page, touch);
-  await waitForArrival(page, touch, 'Riverside Garden', 'You did it!');
+  const { world } = await tapFarBank(page, touch);
+  await waitForPosition(page, world.x, world.z);
 });
 
 test('holding east at the river shows VLM’s bridge hint', async ({ page }, testInfo) => {
@@ -197,11 +259,11 @@ test('holding east at the river shows VLM’s bridge hint', async ({ page }, tes
 
 test('tap-to-move crosses from the village start to the far bank', async ({ page }, testInfo) => {
   const touch = testInfo.project.name !== 'desktop-chromium';
-  await play(page);
+  await play(page, undefined, true);
   await page.evaluate(() => window.__game?.teleport(-6, 6));
   await page.evaluate(() => window.__game?.settleCamera());
-  await tapFarBank(page, touch);
-  await waitForArrival(page, touch, 'Khu Vườn Bên Sông', 'Bạn đã làm được rồi!');
+  const { world } = await tapFarBank(page, touch);
+  await waitForPosition(page, world.x, world.z);
 });
 
 test('tap-to-move crosses back from the far bank to the village', async ({ page }, testInfo) => {
@@ -210,8 +272,17 @@ test('tap-to-move crosses back from the far bank to the village', async ({ page 
   await play(page, undefined, true);
   await page.evaluate(() => window.__game?.teleport(13, 2));
   await page.evaluate(() => window.__game?.settleCamera());
-  await tapWestBank(page, touch);
-  await waitForArrival(page, touch, 'Làng Khởi Đầu', 'Bạn đã làm được rồi!');
+  const { world } = await tapWestBank(page, touch);
+  await waitForPosition(page, world.x, world.z);
+});
+
+test('tap-to-move from next to VLM still reaches the far bank', async ({ page }, testInfo) => {
+  const touch = testInfo.project.name !== 'desktop-chromium';
+  await play(page, undefined, true);
+  await page.evaluate(() => window.__game?.teleport(-4.5, 3));
+  await page.evaluate(() => window.__game?.settleCamera());
+  const { world } = await tapFarBank(page, touch);
+  await waitForPosition(page, world.x, world.z);
 });
 
 test('holding east with a skewed camera still shows the hint', async ({ page }, testInfo) => {
@@ -263,5 +334,42 @@ test('the river hint reads in English in English mode', async ({ page }, testInf
     });
   } finally {
     await page.keyboard.up('d');
+  }
+});
+
+test('holding D at the default camera still shows the hint', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-chromium', 'keys are a desktop input');
+  await play(page);
+  // North bank, no dragYaw: at the default yaw 0.57, D pushes toward the
+  // river and away from the bridge, so the hint must come at once — not
+  // after sliding to the map corner.
+  await page.evaluate(() => window.__game?.teleport(3.5, -6.2));
+  await page.evaluate(() => window.__game?.settleCamera());
+  await page.keyboard.down('d');
+  try {
+    await expect(page.locator('#toast')).toContainText('Cầu ở phía trước', {
+      timeout: 60_000,
+    });
+  } finally {
+    await page.keyboard.up('d');
+  }
+});
+
+test('holding the joystick at the default camera shows the hint on tablet', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name === 'desktop-chromium', 'the joystick is a tablet input');
+  await play(page);
+  await page.evaluate(() => window.__game?.teleport(3.5, 6.2));
+  await page.evaluate(() => window.__game?.settleCamera());
+  // No dragYaw: at the default yaw 0.57, holding the stick down-right pushes
+  // toward the river and away from the bridge (world joystick about (1, 0.5)).
+  await holdJoystick(page, 7, 33);
+  try {
+    await expect(page.locator('#toast')).toContainText('Cầu ở phía trước', {
+      timeout: 60_000,
+    });
+  } finally {
+    await page.mouse.up();
   }
 });

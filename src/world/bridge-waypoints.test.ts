@@ -42,7 +42,28 @@ describe('bridgeWaypoints', () => {
     expect(bridgeWaypoints(westBank, { x: 7, z: 0 }, 6)).toBeUndefined();
   });
 
-  it('walks straight when the player already stands on the bridge', () => {
-    expect(bridgeWaypoints({ x: 7, z: 0 }, eastBank, 6)).toBeUndefined();
+  it('routes from the bridge itself via the far mouth only', () => {
+    expect(bridgeWaypoints({ x: 7, z: 0 }, eastBank, 6)).toEqual([
+      mouthEast,
+      new Vector3(20, 0, 6),
+    ]);
+    expect(bridgeWaypoints({ x: 7, z: 0 }, westBank, 6)).toEqual([
+      mouthWest,
+      new Vector3(-6, 0, 6),
+    ]);
+  });
+
+  it('does not walk back to its own mouth when already past it', () => {
+    // Standing just past the west mouth (in the river band, on the deck):
+    // straight to the far mouth, not back to (3, 0) first.
+    expect(bridgeWaypoints({ x: 3.8, z: 0 }, eastBank, 6)).toEqual([
+      mouthEast,
+      new Vector3(20, 0, 6),
+    ]);
+    // Standing just past the east mouth, heading west: straight to (3, 0).
+    expect(bridgeWaypoints({ x: 10.2, z: 0 }, westBank, 6)).toEqual([
+      mouthWest,
+      new Vector3(-6, 0, 6),
+    ]);
   });
 });

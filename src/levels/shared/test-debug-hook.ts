@@ -3,14 +3,12 @@
 // `import.meta.env.MODE === 'test'`, so production bundles never contain it.
 import { Vector3 } from 'three';
 import { LEVEL_GATES } from '../../config/level-gate-config';
-import { BRIDGE_SEGMENTS } from '../../config/world-constants';
 import type { FactKey } from '../../learning/fact-key';
-import type { DeltaFact, DeltaLevel } from '../../learning/learning-types';
+import type { DeltaFact } from '../../learning/learning-types';
 import { mulberry32 } from '../../learning/seeded-rng';
 import type { SkillTier } from '../../learning/skill-tiers';
 import { renderPromptFor } from '../../practice/family-prompt-registry';
 import { familyOfSkill, itemForSkill } from '../../practice/item-for-skill';
-import { questCompleteDelta } from '../../quiz/quiz-answer-batch';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import { newId } from '../../store/new-id';
 import type { GameSnapshot } from '../../store/progress-repository';
@@ -31,22 +29,8 @@ import {
 } from './level-gates';
 import type { EnterOutcome } from './level-host';
 import type { GateStatus } from './level-progression';
+import { type SeedProgress, seedProgress } from './test-seed-progress';
 import { visibleLevelGates } from './visible-level-gates';
-
-export interface SeedProgress {
-  /** Mark the bridge quest built and completed. */
-  bridgeComplete?: boolean;
-  /**
-   * Mark the bridge quest already crossed once (no quest-complete dialog on
-   * the next crossing): the real post-quest state, e.g. for a westward
-   * tap-to-move test — the dialog only fires on the first east crossing.
-   */
-  questComplete?: boolean;
-  /** Level ids to mark completed (1 star). */
-  completedLevels?: readonly string[];
-  /** English coins to grant (Shop Phase 2: the reward shelf pays in E). */
-  eCoins?: number;
-}
 
 /** Per key: the Leitner box to reach (and optionally the counters). */
 export type SeedFactStats = Record<FactKey, { box: number; attempts?: number; correct?: number }>;
@@ -102,34 +86,6 @@ declare global {
   interface Window {
     __game?: TestGameHook;
   }
-}
-
-async function seedProgress(seed: SeedProgress): Promise<void> {
-  const store = connectedStore();
-  if (!store) throw new Error('store not connected');
-  await flushProgress();
-  const levels: Record<string, DeltaLevel> = {};
-  if (seed.bridgeComplete) levels.bridge = { stars: 1, bestScore: 0, progress: BRIDGE_SEGMENTS };
-  for (const levelId of seed.completedLevels ?? []) levels[levelId] = { stars: 1, bestScore: 0 };
-  await store.commitSession({
-    batchId: newId(),
-    profileId: store.getSnapshot().profile.id,
-    clientTs: Date.now(),
-    v: 1,
-    facts: {},
-    levels,
-    xp: 0,
-    coins: 0,
-    ...(seed.eCoins ? { eCoins: seed.eCoins } : {}),
-  });
-  if (seed.questComplete) {
-    await store.commitSession(
-      questCompleteDelta(store.getSnapshot().profile.id, newId(), Date.now()),
-    );
-  }
-  gameState.progress = progressViewFromSnapshot(store.getSnapshot());
-  renderProgress();
-  refreshLevelGates();
 }
 
 async function seedStageProgress(levelId: string, stageStars: readonly number[]): Promise<void> {

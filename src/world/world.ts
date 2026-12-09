@@ -63,8 +63,9 @@ export class World implements WorldPublicApi {
   readonly target = new Vector3(8, 0, 0);
   readonly wanted = new Vector3();
   destination: Vector3 | undefined;
-  /** Queued tap-to-move stops after `destination` (bridge mouths, then the tap). */
+  /** Queued tap-to-move stops after `destination`; `detour` steers around a circle. */
   waypoints: Vector3[] | undefined = undefined;
+  detour: Vector3 | undefined = undefined;
   /** True this frame when a key/joystick push into the river cannot move the player. */
   riverStuck = false;
   jumpVelocity = 0;
@@ -189,8 +190,7 @@ export class World implements WorldPublicApi {
   clearInput(): void {
     this.keys.clear();
     this.joystick = { x: 0, y: 0 };
-    this.destination = undefined;
-    this.waypoints = undefined;
+    this.destination = this.waypoints = this.detour = undefined;
   }
 
   snapCamera(): void {
@@ -211,8 +211,8 @@ export class World implements WorldPublicApi {
       this.onSceneClick?.(true);
       return;
     }
-    // Bridge done and the tap is on the far bank: walk via the bridge mouths.
     const waypoints = bridgeWaypoints(this.player.position, point, this.bridgeCount);
+    this.detour = undefined;
     if (waypoints) {
       this.destination = waypoints[0];
       this.waypoints = waypoints.slice(1);
