@@ -10,6 +10,7 @@ import { type FactKey, mulKey } from '../learning/fact-key';
 import type { FactStat } from '../learning/learning-types';
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import { planSession } from '../learning/session-planner';
+import { pickMiloQuestion } from './milo-bridge-pick';
 import type { Question, QuizMode } from './question-types';
 import { chooseWordProblemSkill, wordProblemDue } from './quiz-reasoning-slot';
 import { buildWordProblemQuestion, WORD_PROBLEM_SKILLS } from './quiz-word-problem-question';
@@ -152,6 +153,10 @@ export interface PlannerContext {
   table: number;
   stats: Readonly<Record<FactKey, FactStat | undefined>>;
   sessionNo: number;
+  /** Fingerprints the previous Milo run (bridge mode only). */
+  avoid?: readonly number[];
+  /** Fingerprints this Milo run showed (bridge mode only). */
+  shown?: readonly number[];
 }
 
 export interface QuizPlanner {
@@ -180,8 +185,8 @@ export function createQuizPlanner(rng: Rng): QuizPlanner {
         planTable = ctx.table;
       };
       if (planTable !== ctx.table || !plan.some((k) => k !== lastKey)) replan();
-      const idx = plan.findIndex((k) => k !== lastKey);
-      const [key] = plan.splice(idx === -1 ? 0 : idx, 1) as [FactKey];
+      const pool = quizFactPool(ctx.table).pool;
+      const key = pickMiloQuestion(plan, lastKey, ctx.stats, ctx.avoid, ctx.shown ?? [], pool);
       return buildQuizQuestion(
         key,
         { mode: ctx.mode, table: ctx.table, stat: ctx.stats[key] },
