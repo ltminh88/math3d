@@ -3,7 +3,7 @@
 // answer pays +5 coins, no XP; a wrong answer just climbs the hint ladder — the child keeps
 // trying until it is right, or leaves (a half-answered item is recorded as missed).
 import { BRIDGE_SEGMENTS } from '../config/world-constants';
-import { COINS_PER_CORRECT, questionReward } from '../learning/scoring';
+import { COINS_PER_CORRECT, coinsPopText, questionReward } from '../learning/scoring';
 import type { QuestionOutcome } from '../learning/session-recorder';
 import type { Question } from '../quiz/question-types';
 import { tableQuestionFingerprint, tableQuestionSolved } from '../quiz/table-question-forms';
@@ -92,7 +92,7 @@ export function mountQuizItem(
         if (reward.coins > 0) {
           const pop = document.createElement('b');
           pop.className = 'reward-pop';
-          pop.textContent = `+${reward.coins} xu`;
+          pop.textContent = coinsPopText(reward.coins);
           button.append(pop);
           pop.addEventListener('animationend', () => pop.remove());
         }

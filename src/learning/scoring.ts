@@ -4,8 +4,8 @@ import { payUnder, type RewardPolicy } from './reward-policy';
 
 /** The coin unit is "xu" in Vietnamese, "coins" in English (like the level bonus lines). */
 const ts = defineStrings('scoring', {
-  vi: { coinsPop: '+{coins} xu' },
-  en: { coinsPop: '+{coins} coins' },
+  vi: { coinsPop: '+{coins} xu', englishCoinsPop: '+{coins} xu tiếng Anh' },
+  en: { coinsPop: '+{coins} coins', englishCoinsPop: '+{coins} English coins' },
 });
 
 export const XP_FIRST_TRY = 10;
@@ -111,7 +111,17 @@ export function dailyRewardPopText(
   outcome: QuestionResult & { wrongAnswers?: readonly unknown[]; missCount?: number },
 ): string | null {
   const reward = questionReward(outcome, { xp: 0, coins: COINS_PER_CORRECT });
-  return reward.coins > 0 ? ts('coinsPop', { coins: reward.coins }) : null;
+  return reward.coins > 0 ? coinsPopText(reward.coins) : null;
+}
+
+/** The floating "+N coins" pop over a solved answer. */
+export function coinsPopText(coins: number): string {
+  return ts('coinsPop', { coins });
+}
+
+/** The floating pop for English-island coins (the E wallet). */
+export function englishCoinsPopText(coins: number): string {
+  return ts('englishCoinsPop', { coins });
 }
 
 export interface SessionTally {
