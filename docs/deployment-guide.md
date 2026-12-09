@@ -27,8 +27,19 @@ project settings (or the reviewer's session) when checking headers with `curl`.
 ## Headers and SPA fallback (`public/vercel.json`)
 
 `vercel.json` lives in `public/` so the build copies it to the root of the deployed
-folder (`dist/vercel.json`). It does three things:
+folder (`dist/vercel.json`). It does four things:
 
+- Every path (`/(.*)`) — security headers: a Content-Security-Policy that allows
+  only same-origin scripts, styles, fonts, audio, fetches and workers (plus
+  `data:` images for the SVG word pictures and pack pictures, and inline style
+  attributes for the map region tint); `X-Content-Type-Options: nosniff`,
+  `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`,
+  `Cross-Origin-Opener-Policy: same-origin`, and a `Permissions-Policy` that
+  denies camera, microphone, geolocation, sensors, payment, USB and MIDI. A new
+  external origin (a CDN, Supabase in prod) must be added to the policy first;
+  `tools/deploy/security-headers-config.test.ts` pins every directive and
+  `tests/e2e/csp-security-headers.spec.ts` walks the built app under the same
+  headers and fails on any CSP violation.
 - `/sw.js` and `/manifest.webmanifest` — `Cache-Control: no-cache`, so the browser
   always revalidates the worker and the manifest and a new build is noticed.
 - `/assets/*` — `Cache-Control: public, max-age=31536000, immutable`. Vite hashes
@@ -46,6 +57,7 @@ curl -I <preview-url>/sw.js                 # Cache-Control: no-cache
 curl -I <preview-url>/manifest.webmanifest  # Cache-Control: no-cache
 curl -I <preview-url>/assets/index-<hash>.js # Cache-Control: ... immutable
 curl -I <preview-url>/khong-co-trang-nay    # 200, content-type: text/html
+curl -I <preview-url>/                      # content-security-policy: default-src 'self'; ...
 ```
 
 ## Service worker and the update prompt
