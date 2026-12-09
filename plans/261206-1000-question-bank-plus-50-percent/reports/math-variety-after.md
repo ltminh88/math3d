@@ -1,16 +1,18 @@
-# Toán: số tình huống và số câu khác nhau sau M1–M5 (đo ở M9)
+# Toán: số tình huống và số câu khác nhau sau M1–M8 (đo lại ở M9)
 
-Đo ngày 2026-12-07 trên `main` `ab0e1858` (đã có PR #198 — M3), nhánh `reviewer/m9-math-remeasure-docs`.
+Đo ngày 2026-12-09 trên `main` `a7d0cad9` (đã có M6 #207, M7 #205, M8 #204), nhánh
+`reviewer/remeasure-no-repeat-and-variety`. Lần đo M9 trước (2026-12-07, `ab0e1858`) chỉ phủ M1–M5.
 
 Cách đo giống hệt `math-variety-before.md` (M0): tình huống = `countShapes(id, bậc)`, 1 000 lần rút; câu khác nhau =
-`countSkill(id, bậc).distinct`, 2 000 lần rút; hạt giống `REPEAT_SEED` (20261113). Các dạng M1–M5 không đụng giữ
-nguyên từng con số so với M0 — đây là bằng chứng hai lần đo cùng một thước.
+`countSkill(id, bậc).distinct`, 2 000 lần rút; hạt giống `REPEAT_SEED` (20261113). Bảng sinh bằng một tệp test tạm,
+đã xoá trước khi commit. Mọi dạng ngoài 27 dạng M6–M8 giữ nguyên từng con số so với lần đo M9 trước — bằng chứng
+hai lần đo cùng một thước.
 
-Ô đổi ghi "trước → sau". Ô **đậm** là chưa đạt luật (≥ 2 tình huống và ≥ 60 câu) và không được miễn — giờ chỉ còn
-ở 27 dạng nợ M6–M8. "(miễn)" là ô trong `VARIETY_ALLOW`.
+Ô đổi ghi "trước (M0) → sau". Ô **đậm** là chưa đạt luật (≥ 2 tình huống và ≥ 60 câu) và không được miễn — giờ
+không còn ô nào. "(miễn)" là ô trong `VARIETY_ALLOW`.
 
-Tổng: 161 dạng. Đạt cả 3 bậc, không cần miễn: 61 → **104**. Dạng có miễn ít nhất một bậc: 30 (70 ô bậc, không đổi).
-Còn nợ (`VARIETY_TODO`): 70 → **27** (M6 8, M7 8, M8 11).
+Tổng: 161 dạng. Đạt cả 3 bậc, không cần miễn: 61 → 104 (M1–M5) → **131**. Dạng có miễn ít nhất một bậc: 30
+(70 ô bậc, không đổi). Còn nợ (`VARIETY_TODO`): 70 → 27 → **0**.
 
 | dạng | nhóm | bậc 1 (tình huống / câu) | bậc 2 | bậc 3 | trạng thái |
 |---|---|---|---|---|---|
@@ -64,30 +66,30 @@ Còn nợ (`VARIETY_TODO`): 70 → **27** (M6 8, M7 8, M8 11).
 | meas-area-equal | measurement | 1 / ≥2000 → 2 / ≥2000 | 1 / ≥2000 → 2 / ≥2000 | 1 / ≥2000 → 2 / ≥2000 | đạt (M1–M5) |
 | num-read-write-1000 | number | 2 / 1089 | 2 / 342 | 2 / 446 | đạt |
 | num-place-value-1000 | number | 2 / 1363 | 2 / 616 | 3 / 849 | đạt |
-| num-neighbors-1000 | number | **1 / 591** | **1 / 27** | **1 / 1171** | nợ — M6 |
-| num-compare-1000 | number | **1 / 1999** | **1 / 1974** | **1 / 1775** | nợ — M6 |
+| num-neighbors-1000 | number | 1 / 591 → 2 / 924 | 1 / 27 → 2 / 635 | 1 / 1171 → 2 / 1428 | đạt (M6) |
+| num-compare-1000 | number | 1 / 1999 → 2 / ≥2000 | 1 / 1974 → 2 / 1991 | 1 / 1775 → 2 / 1857 | đạt (M6) |
 | num-order-1000 | number | 4 / ≥2000 | 2 / 862 | 4 / 1610 | đạt |
-| num-sequence-1000 | number | **1 / 807** | **1 / 794** | **1 / 1222** | nợ — M6 |
+| num-sequence-1000 | number | 1 / 807 → 2 / 1185 | 1 / 794 → 2 / 1194 | 1 / 1222 → 2 / 1542 | đạt (M6) |
 | num-read-write-10000 | number | 4 / 1935 | 8 / 1406 | 8 / 1348 | đạt |
 | num-place-value-10000 | number | 2 / 1907 | 3 / 1844 | 4 / 1828 | đạt |
-| num-compare-10000 | number | **1 / ≥2000** | 2 / 1989 | 2 / 1990 | nợ — M6 |
+| num-compare-10000 | number | 1 / ≥2000 → 2 / ≥2000 | 2 / 1989 → 3 / 1992 | 2 / 1990 → 3 / 1993 | đạt (M6) |
 | num-order-10000 | number | 4 / ≥2000 | 2 / ≥2000 | 4 / 1582 | đạt |
 | num-read-write-100000 | number | 4 / 1987 | 8 / 1635 | 8 / 1589 | đạt |
-| num-expand-100000 | number | **1 / 1973** | **1 / 1617** | 2 / 1952 | nợ — M6 |
-| num-compare-100000 | number | **1 / ≥2000** | **1 / ≥2000** | 2 / 1998 | nợ — M6 |
-| num-order-100000 | number | 4 / ≥2000 | 2 / ≥2000 | **1 / 1875** | nợ — M6 |
+| num-expand-100000 | number | 1 / 1973 → 2 / 1983 | 1 / 1617 → 2 / 1747 | 2 / 1952 → 3 / 1951 | đạt (M6) |
+| num-compare-100000 | number | 1 / ≥2000 → 2 / ≥2000 | 1 / ≥2000 → 2 / ≥2000 | 2 / 1998 → 3 / 1998 | đạt (M6) |
+| num-order-100000 | number | 4 / ≥2000 → 8 / ≥2000 | 2 / ≥2000 → 4 / ≥2000 | 1 / 1875 → 2 / 1942 | đạt (M6) |
 | round-tens | number | 2 / 1120 | 2 / 1165 | 2 / 1146 | đạt |
 | round-hundreds | number | 2 / 1119 | 2 / 1189 | 2 / 1174 | đạt |
 | round-thousands | number | 2 / 1873 | 2 / 1880 | 2 / 1802 | đạt |
 | round-ten-thousands | number | 2 / 1983 | 2 / 1985 | 2 / 1891 | đạt |
-| round-which-place | number | **1 / 1046** | **1 / 1898** | **1 / 1991** | nợ — M6 |
+| round-which-place | number | 1 / 1046 → 2 / 1660 | 1 / 1898 → 2 / 1978 | 1 / 1991 → 2 / 1997 | đạt (M6) |
 | roman-to-number | number | 1 / 10 (miễn) | 1 / 10 (miễn) | 1 / 20 (miễn) | miễn bậc 1, 2, 3 |
 | number-to-roman | number | 1 / 10 (miễn) | 1 / 10 (miễn) | 1 / 20 (miễn) | miễn bậc 1, 2, 3 |
 | roman-sequence | number | 2 / 64 | 2 / 64 | 2 / 128 | đạt |
-| add-sub-mental-round | arithmetic | **1 / 90** | 2 / 1693 | 2 / 1878 | nợ — M7 |
+| add-sub-mental-round | arithmetic | 1 / 90 → 2 / 958 | 2 / 1693 → 3 / 1919 | 2 / 1878 → 3 / 1965 | đạt (M7) |
 | add-sub-1000 | arithmetic | 2 / 1977 | 2 / 1989 | 2 / 1942 | đạt |
 | add-sub-1000-wp | arithmetic | 7 / ≥2000 | 9 / ≥2000 | 11 / ≥2000 | đạt |
-| add-sub-1000-chain | arithmetic | **1 / ≥2000** | **1 / ≥2000** | **1 / ≥2000** | nợ — M7 |
+| add-sub-1000-chain | arithmetic | 1 / ≥2000 → 5 / ≥2000 | 1 / ≥2000 → 5 / ≥2000 | 1 / ≥2000 → 5 / ≥2000 | đạt (M7) |
 | add-4digit | arithmetic | 3 / 1705 | 13 / 1993 | 21 / 1997 | đạt |
 | sub-4digit | arithmetic | 3 / 1693 | 13 / 1988 | 21 / 1997 | đạt |
 | add-sub-10000-wp | arithmetic | 9 / ≥2000 | 12 / ≥2000 | 12 / ≥2000 | đạt |
@@ -95,43 +97,43 @@ Còn nợ (`VARIETY_TODO`): 70 → **27** (M6 8, M7 8, M8 11).
 | sub-5digit | arithmetic | 3 / 1700 | 13 / 1989 | 28 / 1991 | đạt |
 | add-sub-100000-wp | arithmetic | 9 / ≥2000 | 12 / 1985 | 12 / ≥2000 | đạt |
 | add-sub-find-error | arithmetic | 2 / ≥2000 | 2 / ≥2000 | 2 / ≥2000 | đạt |
-| add-missing-digit | arithmetic | **1 / 1992** | **1 / ≥2000** | **1 / ≥2000** | nợ — M7 |
+| add-missing-digit | arithmetic | 1 / 1992 → 2 / 1996 | 1 / ≥2000 → 2 / ≥2000 | 1 / ≥2000 → 2 / ≥2000 | đạt (M7) |
 | mul-2d-1d | arithmetic | 3 / 120 | 3 / 108 | 3 / 66 | đạt |
 | mul-tens-mental | arithmetic | 3 / 30 (miễn) | 3 / 42 (miễn) | 2 / 764 | miễn bậc 1, 2 |
 | mul-2d-1d-wp | arithmetic | 1 / 1872 → 2 / 1369 | 1 / 1845 → 2 / 1328 | 1 / 1719 → 2 / 938 | đạt (M1–M5) |
 | div-2d-1d | arithmetic | 3 / 111 | 3 / 162 | 3 / 93 | đạt |
-| div-2d-1d-remainder | arithmetic | **1 / 92** | **1 / 256** | **1 / 139** | nợ — M8 |
+| div-2d-1d-remainder | arithmetic | 1 / 92 → 2 / 184 | 1 / 256 → 2 / 493 | 1 / 139 → 2 / 276 | đạt (M8) |
 | div-tens-mental | arithmetic | 3 / 42 (miễn) | 3 / 42 (miễn) | 2 / 772 | miễn bậc 1, 2 |
 | div-2d-1d-wp | arithmetic | 1 / 1949 → 2 / 1797 | 1 / 1982 → 2 / 1981 | 1 / 1982 → 2 / 1981 | đạt (M1–M5) |
-| mul-3d-1d | arithmetic | **1 / 178** | 2 / 1001 | 2 / 1083 | nợ — M8 |
+| mul-3d-1d | arithmetic | 1 / 178 → 2 / 350 | 2 / 1001 → 3 / 1152 | 2 / 1083 → 3 / 1245 | đạt (M8) |
 | mul-hundreds-mental | arithmetic | 3 / 27 (miễn) | 3 / 42 (miễn) | 2 / 769 | miễn bậc 1, 2 |
 | mul-3d-1d-wp | arithmetic | 3 / 511 | 6 / 1669 | 6 / 1896 | đạt |
-| div-3d-1d | arithmetic | **1 / 423** | 2 / 1144 | 2 / 749 | nợ — M8 |
-| div-3d-1d-remainder | arithmetic | **1 / 895** | **1 / 1459** | **1 / 844** | nợ — M8 |
+| div-3d-1d | arithmetic | 1 / 423 → 2 / 761 | 2 / 1144 → 3 / 1305 | 2 / 749 → 3 / 788 | đạt (M8) |
+| div-3d-1d-remainder | arithmetic | 1 / 895 → 2 / 1205 | 1 / 1459 → 2 / 1655 | 1 / 844 → 2 / 1174 | đạt (M8) |
 | div-hundreds-mental | arithmetic | 3 / 42 (miễn) | 3 / 42 (miễn) | 2 / 772 | miễn bậc 1, 2 |
-| div-reduce-times | arithmetic | **1 / 48** | **1 / 1336** | **1 / 801** | nợ — M8 |
+| div-reduce-times | arithmetic | 1 / 48 → 2 / 96 | 1 / 1336 → 2 / 1562 | 1 / 801 → 2 / 1173 | đạt (M8) |
 | mul-div-find-error | arithmetic | 2 / 1661 | 2 / 1959 | 2 / 1929 | đạt |
-| mul-4d-1d | arithmetic | **1 / 725** | 2 / 1705 | 2 / 1878 | nợ — M8 |
+| mul-4d-1d | arithmetic | 1 / 725 → 2 / 1098 | 2 / 1705 → 3 / 1763 | 2 / 1878 → 3 / 1927 | đạt (M8) |
 | mul-thousands-mental | arithmetic | 1 / 5 (miễn) | 1 / 11 (miễn) | 1 / 158 (miễn) | miễn bậc 1, 2, 3 |
-| div-4d-1d | arithmetic | **1 / 1582** | 2 / 1843 | 2 / 1757 | nợ — M8 |
-| div-4d-1d-remainder | arithmetic | **1 / 1821** | **1 / 1931** | **1 / 1866** | nợ — M8 |
+| div-4d-1d | arithmetic | 1 / 1582 → 2 / 1773 | 2 / 1843 → 3 / 1897 | 2 / 1757 → 3 / 1818 | đạt (M8) |
+| div-4d-1d-remainder | arithmetic | 1 / 1821 → 2 / 1881 | 1 / 1931 → 2 / 1957 | 1 / 1866 → 2 / 1926 | đạt (M8) |
 | div-thousands-mental | arithmetic | 1 / 8 (miễn) | 1 / 6 (miễn) | 1 / 140 (miễn) | miễn bậc 1, 2, 3 |
-| mul-5d-1d | arithmetic | **1 / 1418** | 2 / 1938 | 2 / 1983 | nợ — M8 |
-| div-5d-1d | arithmetic | **1 / 1945** | 2 / 1989 | 2 / 1978 | nợ — M8 |
-| div-5d-1d-remainder | arithmetic | **1 / 1984** | **1 / 1995** | **1 / 1987** | nợ — M8 |
+| mul-5d-1d | arithmetic | 1 / 1418 → 2 / 1577 | 2 / 1938 → 3 / 1960 | 2 / 1983 → 3 / 1990 | đạt (M8) |
+| div-5d-1d | arithmetic | 1 / 1945 → 2 / 1974 | 2 / 1989 → 3 / 1992 | 2 / 1978 → 3 / 1990 | đạt (M8) |
+| div-5d-1d-remainder | arithmetic | 1 / 1984 → 2 / 1989 | 1 / 1995 → 2 / 1998 | 1 / 1987 → 2 / 1995 | đạt (M8) |
 | mul-div-large-wp | arithmetic | 3 / 1326 | 6 / 1309 | 6 / 1978 | đạt |
-| mul-chain-operators | arithmetic | **1 / 1725** | **1 / 1981** | **1 / 1980** | nợ — M7 |
+| mul-chain-operators | arithmetic | 1 / 1725 → 2 / 1925 | 1 / 1981 → 2 / 1994 | 1 / 1980 → 2 / 1993 | đạt (M7) |
 | add-sub-bug-choice | arithmetic | 2 / 1980 | 2 / 1993 | 2 / 1964 | đạt |
 | add-sub-true-false | arithmetic | 2 / ≥2000 | 2 / ≥2000 | 2 / ≥2000 | đạt |
 | add-sub-compare-estimate | arithmetic | 2 / 1961 | 2 / 1998 | 2 / 1981 | đạt |
-| add-sub-number-line | arithmetic | **1 / 1980** | **1 / 1993** | **1 / 1964** | nợ — M7 |
+| add-sub-number-line | arithmetic | 1 / 1980 → 7 / 1991 | 1 / 1993 → 7 / 1998 | 1 / 1964 → 6 / 1984 | đạt (M7) |
 | add-sub-bar-model-wp | arithmetic | 2 / ≥2000 | 2 / ≥2000 | 2 / ≥2000 | đạt |
 | add-sub-column | arithmetic | 3 / 1977 | 3 / 1994 | 2 / 1977 | đạt |
-| add-sub-match | arithmetic | **1 / ≥2000** | **1 / ≥2000** | **1 / ≥2000** | nợ — M7 |
+| add-sub-match | arithmetic | 1 / ≥2000 → 2 / ≥2000 | 1 / ≥2000 → 2 / ≥2000 | 1 / ≥2000 → 2 / ≥2000 | đạt (M7) |
 | add-sub-10000-bug-choice | arithmetic | 2 / 1999 | 2 / 1999 | 2 / 1999 | đạt |
 | add-sub-100000-bug-choice | arithmetic | 2 / ≥2000 | 2 / ≥2000 | 2 / ≥2000 | đạt |
-| mul-div-zero-one | arithmetic | **1 / 54** | 3 / 918 | 4 / 732 | nợ — M7 |
-| table-facts-compare | arithmetic | **1 / 305** | 4 / 1206 | 5 / 1086 | nợ — M7 |
+| mul-div-zero-one | arithmetic | 1 / 54 → 4 / 501 | 3 / 918 → 6 / 1052 | 4 / 732 → 7 / 902 | đạt (M7) |
+| table-facts-compare | arithmetic | 1 / 305 → 4 / 801 | 4 / 1206 → 7 / 1342 | 5 / 1086 → 8 / 1281 | đạt (M7) |
 | fraction-read | fraction | 3 / 3 (miễn) | 1 / 8 (miễn) | 8 / 56 (miễn) | miễn bậc 1, 2, 3 |
 | fraction-shaded | fraction | 1 / 6 (miễn) | 1 / 13 (miễn) | 1 / 30 (miễn) | miễn bậc 1, 2, 3 |
 | fraction-pick-picture | fraction | 3 / 1056 | 8 / 1959 | 8 / 1959 | đạt |
