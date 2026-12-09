@@ -1,6 +1,6 @@
 // Player movement: the river-bank cases — a keyboard push into the river flags
-// riverStuck (the UI hints at the bridge), and tap-to-move waypoints advance on
-// arrival and clear when the walk is truly stuck.
+// riverStuck (the UI hints at the bridge), tap-to-move waypoints advance on
+// arrival, a stuck reroute clears, and a stuck same-bank tap keeps trying.
 import { Group, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { type PlayerControlState, stepPlayer } from './player-controller';
@@ -84,5 +84,18 @@ describe('stepPlayer at the river', () => {
     expect(s.player.position.x).toBeCloseTo(3.5, 6);
     expect(s.destination).toBeUndefined();
     expect(s.waypoints).toBeUndefined();
+  });
+
+  it('keeps the destination when a same-bank tap is blocked by an obstacle', () => {
+    const s = state({
+      x: 1,
+      z: 6,
+      obstacles: [{ x: 2, z: 6, radius: 0.5 }],
+      destination: new Vector3(3, 0, 6),
+    });
+    stepPlayer(s, 0.1);
+    expect(s.player.position.x).toBeCloseTo(1, 6);
+    expect(s.destination).toEqual(new Vector3(3, 0, 6));
+    expect(s.riverStuck).toBe(false);
   });
 });

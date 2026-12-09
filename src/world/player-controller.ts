@@ -3,6 +3,7 @@
 // jump with gravity; leg swing. Speed 6.5 u/s, jump velocity 6.5, gravity 18.
 import type { Object3D, Vector3 } from 'three';
 import { BRIDGE_SEGMENTS, RIVER, WALKABLE_BOUNDS } from '../config/world-constants';
+import { bridgeWaypoints } from './bridge-waypoints';
 import type { ObstacleCircle } from './world-build-context';
 
 const WALK_SPEED = 6.5;
@@ -125,16 +126,23 @@ export function stepPlayer(state: PlayerControlState, dt: number): void {
     const riverAhead = inputDriven && pushingIntoRiver(state, dx, dz);
     const beforeX = player.position.x;
     const beforeZ = player.position.z;
-    const step = WALK_SPEED * dt;
-    walk(state, dx, dz, step);
+    walk(state, dx, dz, WALK_SPEED * dt);
     // Stuck means no progress in the pushed direction: the axis-separated walk
     // slides along a wall, so the position still changes sideways (and the
     // camera yaw is rarely exact, which adds a sideways drift too).
     const progress = (player.position.x - beforeX) * dx + (player.position.z - beforeZ) * dz;
-    const stuck = progress < step * 0.05;
+    const stuck = progress < 0.001;
     if (stuck) {
       if (riverAhead) state.riverStuck = true;
-      if (state.destination) {
+      // Only a reroute stops when it cannot move: a bridge reroute in
+      // progress, or a walk whose destination stands on the far bank with
+      // the bridge done. Any other blocked tap keeps its destination and
+      // keeps trying, as on main.
+      const rerouting = state.waypoints !== undefined && state.waypoints.length > 0;
+      const farBank =
+        state.destination !== undefined &&
+        bridgeWaypoints(player.position, state.destination, state.bridgeCount) !== undefined;
+      if (rerouting || farBank) {
         state.destination = undefined;
         state.waypoints = undefined;
       }
