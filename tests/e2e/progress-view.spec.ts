@@ -38,6 +38,9 @@ async function openProgressTab(page: Page, touch: boolean): Promise<void> {
   await page.evaluate((s) => window.__game?.seedFactStats(s), SEED);
   await tapOrClick(page, '#sticker-book-button', touch);
   await expect(page.locator('#dialog')).toHaveAttribute('open', '');
+  // The dialog pops in (0.3 s scale animation): measure only once it settles,
+  // or the tab reads ~42.7 px mid-animation instead of its 44 px target.
+  await waitDialogSettled(page);
   const tab = page.locator('[data-progress]');
   const box = await tab.boundingBox();
   expect(box?.height).toBeGreaterThanOrEqual(44);
