@@ -3,6 +3,8 @@
 // jump with gravity; leg swing. Speed 6.5 u/s, jump velocity 6.5, gravity 18.
 import type { Object3D, Vector3 } from 'three';
 import { BRIDGE_SEGMENTS, RIVER, WALKABLE_BOUNDS } from '../config/world-constants';
+import { updateReroute, type WalkProgress } from './river-detour';
+import { riverStuckVerdict } from './river-stuck';
 import type { ObstacleCircle } from './world-build-context';
 
 const WALK_SPEED = 6.5;
@@ -28,6 +30,14 @@ export interface PlayerControlState {
   /** Seconds since start, drives the leg swing. */
   readonly time: number;
   destination: Vector3 | undefined;
+  /** Queued tap-to-move stops after `destination` (bridge mouths, then the tap). */
+  waypoints?: Vector3[];
+  /** Steering point around a circle on the way to `destination` (not a leg target). */
+  detour?: Vector3;
+  /** Progress guard for a reroute leg: the target and where the player last moved. */
+  walkProgress?: WalkProgress;
+  /** True this frame when a key/joystick push into the river cannot move the player. */
+  riverStuck?: boolean;
   jumpVelocity: number;
 }
 
@@ -81,25 +91,71 @@ function keyAxis(keys: ReadonlySet<string>, positive: string[], negative: string
 /** Advances the player by `dt` seconds. */
 export function stepPlayer(state: PlayerControlState, dt: number): void {
   const player = state.player;
+  state.riverStuck = false;
   const inputX = keyAxis(state.keys, ['d', 'arrowright'], ['a', 'arrowleft']) + state.joystick.x;
   const inputZ = keyAxis(state.keys, ['s', 'arrowdown'], ['w', 'arrowup']) + state.joystick.y;
+  const inputDriven = inputX !== 0 || inputZ !== 0;
   let dx = inputX * Math.cos(state.yaw) + inputZ * Math.sin(state.yaw);
   let dz = -inputX * Math.sin(state.yaw) + inputZ * Math.cos(state.yaw);
-  if (inputX || inputZ) {
+  if (inputDriven) {
     state.destination = undefined;
-  } else if (state.destination) {
-    dx = state.destination.x - player.position.x;
-    dz = state.destination.z - player.position.z;
-    if (Math.hypot(dx, dz) < 0.2) {
-      state.destination = undefined;
-      dx = dz = 0;
+    state.waypoints = undefined;
+    state.detour = undefined;
+    state.walkProgress = undefined;
+  } else {
+    // A reached detour is dropped; the walk resumes to the leg target.
+    if (
+      state.detour &&
+      Math.hypot(state.detour.x - player.position.x, state.detour.z - player.position.z) < 0.2
+    ) {
+      state.detour = undefined;
+    }
+    const target = state.destination ? (state.detour ?? state.destination) : undefined;
+    if (target) {
+      dx = target.x - player.position.x;
+      dz = target.z - player.position.z;
+      if (!state.detour && Math.hypot(dx, dz) < 0.2) {
+        state.destination = state.waypoints?.shift();
+        if (state.destination) {
+          dx = state.destination.x - player.position.x;
+          dz = state.destination.z - player.position.z;
+        } else {
+          dx = dz = 0;
+        }
+      }
     }
   }
   const length = Math.hypot(dx, dz);
   if (length > 0.05) {
     dx /= length;
     dz /= length;
-    walk(state, dx, dz, WALK_SPEED * dt);
+    // A step that changes nothing means the walk is blocked: only the
+    // position tells the truth, since a zero-length free-axis step still counts.
+    const beforeX = player.position.x;
+    const beforeZ = player.position.z;
+    const step = WALK_SPEED * dt;
+    walk(state, dx, dz, step);
+    // A zero-length frame (dt = 0, e.g. World.resume or the first frame)
+    // attempted no step, so it judges nothing and clears nothing.
+    if (step > 0) {
+      const progress = (player.position.x - beforeX) * dx + (player.position.z - beforeZ) * dz;
+      const progressRatio = progress / step;
+      const moved = player.position.x !== beforeX || player.position.z !== beforeZ;
+      const zApproaching = Math.abs(player.position.z) < Math.abs(beforeZ);
+      if (inputDriven) {
+        state.riverStuck = riverStuckVerdict({
+          bridgeCount: state.bridgeCount,
+          x: beforeX,
+          z: beforeZ,
+          dx,
+          progressRatio,
+          zApproaching,
+        });
+      }
+      // A reroute never gives up sooner than a plain tap: it keeps sliding
+      // around an obstacle like main, and only stops when the walk moves nothing.
+      updateReroute(state, moved, PLAYER_RADIUS, dt);
+    }
   } else {
     for (const leg of state.legs) leg.rotation.x *= 0.8;
   }

@@ -4,6 +4,36 @@
    "set",
    "math3d.settings",
    "{\"lang\":\"vi\",\"sound\":true,\"volume\":0.8,\"readAloud\":true,\"reducedMotion\":false,\"qualityTier\":\"auto\",\"music\":false,\"questCollapsed\":false,\"playMode\":\"game\"}"
+  ],
+  [
+   "set",
+   "math3d.lastRunItems",
+   "{\"<profile>:milo\":[2888997130]}"
+  ],
+  [
+   "set",
+   "math3d.lastRunItems",
+   "{\"<profile>:milo\":[2888997130,2189361435]}"
+  ],
+  [
+   "set",
+   "math3d.lastRunItems",
+   "{\"<profile>:milo\":[2189361435,2888997130]}"
+  ],
+  [
+   "set",
+   "math3d.lastRunItems",
+   "{\"<profile>:milo\":[2189361435,2888997130,1324974511]}"
+  ],
+  [
+   "set",
+   "math3d.lastRunItems",
+   "{\"<profile>:milo\":[2189361435,1324974511,2888997130]}"
+  ],
+  [
+   "set",
+   "math3d.lastRunItems",
+   "{\"<profile>:milo\":[1324974511,2888997130,2189361435]}"
   ]
  ],
  "audio": [

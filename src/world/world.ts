@@ -15,6 +15,7 @@ import {
 import { attachContextLossHandler } from '../core/context-loss-handler';
 import type { Avatar } from '../save/save-types';
 import { showBridgeSegments } from './bridge-segments';
+import { bridgeWaypoints } from './bridge-waypoints';
 import { type Spark, spawnSparkBurst } from './burst-sparks';
 import {
   clampZoom,
@@ -27,6 +28,7 @@ import {
 import { applyAvatar, type PlayerModelParts } from './characters-milo-avatar';
 import { type JoystickVector, stepPlayer, tryJump } from './player-controller';
 import { RedrawFlag } from './redraw-flag';
+import type { WalkProgress } from './river-detour';
 import { createSkyDome } from './sky-dome';
 import type { Floater, ObstacleCircle } from './world-build-context';
 import { buildWorldScene } from './world-build-pipeline';
@@ -37,7 +39,6 @@ import type { ProjectedPoint, WorldPublicApi } from './world-public-api';
 import { addWorldLights, createWorldRenderer, updateSunShadow } from './world-renderer-setup';
 import { projectToCanvas } from './world-screen-projection';
 import { WorldSuspension } from './world-suspension';
-
 export class World implements WorldPublicApi {
   readonly canvas: HTMLCanvasElement;
   readonly renderer: WebGLRenderer;
@@ -62,6 +63,12 @@ export class World implements WorldPublicApi {
   readonly target = new Vector3(8, 0, 0);
   readonly wanted = new Vector3();
   destination: Vector3 | undefined;
+  /** Queued tap-to-move stops after `destination`; `detour` steers around a circle. */
+  waypoints: Vector3[] | undefined = undefined;
+  detour: Vector3 | undefined = undefined;
+  walkProgress: WalkProgress | undefined = undefined;
+  /** True this frame when a key/joystick push into the river cannot move the player. */
+  riverStuck = false;
   jumpVelocity = 0;
   yaw = DEFAULT_YAW;
   pitch = DEFAULT_PITCH;
@@ -86,7 +93,6 @@ export class World implements WorldPublicApi {
   private readonly detachContextLoss: () => void;
   private readonly observer: ResizeObserver;
   private frame = 0;
-
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
     const { renderer, lowPower } = createWorldRenderer(canvas);
@@ -184,7 +190,7 @@ export class World implements WorldPublicApi {
   clearInput(): void {
     this.keys.clear();
     this.joystick = { x: 0, y: 0 };
-    this.destination = undefined;
+    this.destination = this.waypoints = this.detour = this.walkProgress = undefined;
   }
 
   snapCamera(): void {
@@ -205,7 +211,15 @@ export class World implements WorldPublicApi {
       this.onSceneClick?.(true);
       return;
     }
-    this.destination = point;
+    const waypoints = bridgeWaypoints(this.player.position, point, this.bridgeCount);
+    this.detour = this.walkProgress = undefined;
+    if (waypoints) {
+      this.destination = waypoints[0];
+      this.waypoints = waypoints.slice(1);
+    } else {
+      this.destination = point;
+      this.waypoints = undefined;
+    }
   }
 
   nearMilo(): boolean {

@@ -14,6 +14,9 @@ import { drawMinimap } from './map-overlay';
 import { isCoarsePointer } from './pointer-kind';
 import { saveQuestComplete } from './progress-sync';
 import { tq } from './quest-chain-strings';
+import { createRiverHintGate } from './river-hint-gate';
+import { riverHint } from './river-hint-strings';
+import { showToast } from './toast-and-persist';
 import { projectWorldLabels, updateCurrentArea } from './world-labels';
 
 function completeQuest(): void {
@@ -34,6 +37,9 @@ function completeQuest(): void {
   byId('keep-playing').onclick = closeDialog;
 }
 
+/** One river-hint toast per stuck episode (see river-hint-gate). */
+const riverHintGate = createRiverHintGate();
+
 /**
  * World `onFrame` handler. UI work runs every 2nd frame while playing (minimap every 6th);
  * `crossedBridge` is the world's east-bank check (x > 12, |z| < 4).
@@ -49,6 +55,11 @@ export function onWorldFrame(nearMilo: boolean, crossedBridge: boolean): void {
   updateCurrentArea();
   if (gameState.frameCount % 6 === 0) {
     drawMinimap();
+  }
+  // Pushing keys/joystick into the river with the bridge done: VLM points at
+  // the bridge, once per stuck episode. Tap-to-move reroutes instead.
+  if (world.active && !world.paused && riverHintGate(world.riverStuck, Date.now())) {
+    showToast(riverHint());
   }
   const progress = gameState.progress;
   if (

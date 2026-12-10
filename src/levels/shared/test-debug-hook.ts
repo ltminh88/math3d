@@ -1,10 +1,10 @@
 // Test builds only (`vite build --mode test`): `window.__game` lets e2e specs seed progress,
 // teleport the player and read the store and gate states. Imported behind
 // `import.meta.env.MODE === 'test'`, so production bundles never contain it.
+import { Vector3 } from 'three';
 import { LEVEL_GATES } from '../../config/level-gate-config';
-import { BRIDGE_SEGMENTS } from '../../config/world-constants';
 import type { FactKey } from '../../learning/fact-key';
-import type { DeltaFact, DeltaLevel } from '../../learning/learning-types';
+import type { DeltaFact } from '../../learning/learning-types';
 import { mulberry32 } from '../../learning/seeded-rng';
 import type { SkillTier } from '../../learning/skill-tiers';
 import { renderPromptFor } from '../../practice/family-prompt-registry';
@@ -29,16 +29,8 @@ import {
 } from './level-gates';
 import type { EnterOutcome } from './level-host';
 import type { GateStatus } from './level-progression';
+import { type SeedProgress, seedProgress } from './test-seed-progress';
 import { visibleLevelGates } from './visible-level-gates';
-
-export interface SeedProgress {
-  /** Mark the bridge quest built and completed. */
-  bridgeComplete?: boolean;
-  /** Level ids to mark completed (1 star). */
-  completedLevels?: readonly string[];
-  /** English coins to grant (Shop Phase 2: the reward shelf pays in E). */
-  eCoins?: number;
-}
 
 /** Per key: the Leitner box to reach (and optionally the counters). */
 export type SeedFactStats = Record<FactKey, { box: number; attempts?: number; correct?: number }>;
@@ -64,6 +56,8 @@ export interface TestGameHook {
   seedProgress(seed: SeedProgress): Promise<void>;
   /** Places the player at (x, z), clearing any walk target. */
   teleport(x: number, z: number): void;
+  /** Projects a ground point to canvas CSS pixels (for tap-to-move specs). */
+  point(x: number, z: number): { x: number; y: number; visible: boolean };
   /** Ends the camera glide at once (it is counted in frames, so it crawls on a slow renderer). */
   settleCamera(): void;
   /** Places the player in front of a level gate (where its interact prompt shows). */
@@ -92,29 +86,6 @@ declare global {
   interface Window {
     __game?: TestGameHook;
   }
-}
-
-async function seedProgress(seed: SeedProgress): Promise<void> {
-  const store = connectedStore();
-  if (!store) throw new Error('store not connected');
-  await flushProgress();
-  const levels: Record<string, DeltaLevel> = {};
-  if (seed.bridgeComplete) levels.bridge = { stars: 1, bestScore: 0, progress: BRIDGE_SEGMENTS };
-  for (const levelId of seed.completedLevels ?? []) levels[levelId] = { stars: 1, bestScore: 0 };
-  await store.commitSession({
-    batchId: newId(),
-    profileId: store.getSnapshot().profile.id,
-    clientTs: Date.now(),
-    v: 1,
-    facts: {},
-    levels,
-    xp: 0,
-    coins: 0,
-    ...(seed.eCoins ? { eCoins: seed.eCoins } : {}),
-  });
-  gameState.progress = progressViewFromSnapshot(store.getSnapshot());
-  renderProgress();
-  refreshLevelGates();
 }
 
 async function seedStageProgress(levelId: string, stageStars: readonly number[]): Promise<void> {
@@ -216,6 +187,10 @@ export function installTestDebugHook(): void {
     seedStageProgress,
     mountStepCard,
     teleport,
+    point(x, z) {
+      const projected = getWorld().project(new Vector3(x, 0, z));
+      return { x: projected.x, y: projected.y, visible: projected.visible };
+    },
     settleCamera: () => getWorld().snapCamera(),
     teleportToGate(levelId) {
       const gate = visibleLevelGates().find((g) => g.levelId === levelId);
