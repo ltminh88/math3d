@@ -25,6 +25,8 @@ export interface LastAreaRestore {
   remember(areaId: string): void;
   /** Call when a reset has put the model back at the village start. */
   forgetOnReset(): void;
+  /** Call when the store refused that reset: the profile keeps its id. */
+  resetDidNotLand(): void;
 }
 
 export function createLastAreaRestore(deps: LastAreaRestoreDeps): LastAreaRestore {
@@ -73,6 +75,9 @@ export function createLastAreaRestore(deps: LastAreaRestoreDeps): LastAreaRestor
       // to start is placed from their own memory.
       resetFrom = profileId;
       if (placedFor !== profileId) placedFor = undefined;
+    },
+    resetDidNotLand() {
+      resetFrom = undefined;
     },
   };
 }

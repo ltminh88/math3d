@@ -27,3 +27,6 @@ export const rememberCurrentArea = (areaId: string): void => restore.remember(ar
 
 /** Call when a reset has put the player back at the village start. */
 export const forgetLastArea = (): void => restore.forgetOnReset();
+
+/** Call when the store refused that reset. */
+export const lastAreaResetDidNotLand = (): void => restore.resetDidNotLand();

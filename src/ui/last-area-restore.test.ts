@@ -164,6 +164,20 @@ describe('a journey started over', () => {
     expect(placed).toEqual([[21.8, -4.1]]);
   });
 
+  it('follows no new id after a reset the store refused', () => {
+    const { store, state, placed, restore } = setup();
+    restore.placeOnStart();
+    restore.forgetOnReset();
+    restore.resetDidNotLand();
+    restore.remember('city');
+    // A save code imported later brings a new id: that journey opens at the village.
+    state.profile = 'imported';
+    restore.remember('tower');
+    expect(store.read('imported')).toBeUndefined();
+    expect(restore.placeOnStart()).toBe(false);
+    expect(placed).toEqual([VILLAGE_START]);
+  });
+
   it('does not treat a later child as the reset profile', () => {
     const { store, state, restore } = setup();
     restore.placeOnStart();
