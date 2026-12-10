@@ -10,7 +10,6 @@ import { areaText } from '../map/area-display-text';
 import { LABELED_REGIONS } from './dom-template';
 import { gameState, getWorld } from './game-state';
 import { byId } from './icons';
-import { rememberCurrentArea } from './last-area-game-hooks';
 import { showToast } from './toast-and-persist';
 import {
   ABOVE,
@@ -79,9 +78,15 @@ function labelDecision(
 ): LabelDecision {
   const projected = getWorld().project(at);
   const opacity = Math.max(0, Math.min(1, 1 - (projected.distance - 70) / 70));
-  const box = labelBox({ x: projected.x, y: projected.y }, labelSize(label), offset);
-  const covered = decideHiddenByOverlap(box, blockers, overlapHidden.get(label) ?? false);
-  overlapHidden.set(label, covered);
+  const prevHidden = overlapHidden.get(label) ?? false;
+  // Off-screen or behind the camera, the projected coordinates are meaningless, so
+  // the hysteresis state is left alone instead of being overwritten with a guess.
+  let covered = false;
+  if (projected.visible) {
+    const box = labelBox({ x: projected.x, y: projected.y }, labelSize(label), offset);
+    covered = decideHiddenByOverlap(box, blockers, prevHidden);
+    overlapHidden.set(label, covered);
+  }
   const lift = offset.liftPx === 0 ? '' : ` translateY(${offset.liftPx}px)`;
   return {
     label,
@@ -149,7 +154,6 @@ export function updateCurrentArea(): void {
   if (region.id === gameState.currentRegionId) return;
   const firstCheck = gameState.currentRegionId === '';
   gameState.currentRegionId = region.id;
-  rememberCurrentArea(region.id);
   byId('area-icon').textContent = region.icon;
   byId('area-name').textContent = areaText(region, 'name');
   byId('area-sub').textContent = areaText(region, 'subtitle');
