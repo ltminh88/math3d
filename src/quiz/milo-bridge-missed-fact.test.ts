@@ -5,18 +5,14 @@
 import { describe, expect, it } from 'vitest';
 import type { FactKey } from '../learning/fact-key';
 import type { FactStat } from '../learning/learning-types';
-import { createSessionRecorder } from '../learning/session-recorder';
 import { mulberry32 } from '../learning/seeded-rng';
+import { createSessionRecorder } from '../learning/session-recorder';
 import { BRIDGE_LEVEL_ID } from '../store/legacy-save-import';
 import { createQuizPlanner } from './learning-quiz-adapter';
 import { miloFactFingerprint } from './milo-bridge-pick';
 
 /** A minimal fact stat: `attempts` marks the fact introduced (Leitner). */
-const stat = (
-  attempts: number,
-  box = 1,
-  lastSeenSession = 1,
-): FactStat => ({
+const stat = (attempts: number, box = 1, lastSeenSession = 1): FactStat => ({
   attempts,
   correct: attempts,
   totalMs: attempts * 1000,

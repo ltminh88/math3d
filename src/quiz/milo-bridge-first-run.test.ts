@@ -16,11 +16,7 @@ import { createQuizPlanner, quizFactPool } from './learning-quiz-adapter';
 import { createMiloBridgeRun } from './milo-bridge-run';
 
 /** A minimal fact stat: `attempts` marks the fact introduced (Leitner). */
-const stat = (
-  attempts: number,
-  box = 1,
-  lastSeenSession = 1,
-): FactStat => ({
+const stat = (attempts: number, box = 1, lastSeenSession = 1): FactStat => ({
   attempts,
   correct: attempts,
   totalMs: attempts * 1000,
