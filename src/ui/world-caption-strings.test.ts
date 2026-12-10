@@ -1,5 +1,5 @@
-// World-caption copy (R417 bug 1): the welcome caption stayed Vietnamese in English mode.
-// The title translated (legacy table) but the region-count line is one dynamic text node
+// World-caption copy: the welcome caption stayed Vietnamese in English mode. The title
+// translated (legacy table) but the region-count line is one dynamic text node
 // ("8 vùng đất · Bảng ×2 – ×10"), so no whole-node legacy entry ever matches it. The
 // caption must render from the vi/en string table instead.
 import { afterEach, describe, expect, it } from 'vitest';
