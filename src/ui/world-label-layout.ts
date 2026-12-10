@@ -134,7 +134,11 @@ export function ensureHudWatchers(): void {
           childList: true,
           subtree: true,
           attributes: true,
-          attributeFilter: ['hidden'],
+          // Collapsing the quest card only toggles a class, which moves the
+          // buttons after it without resizing them — so .hud-left must also watch
+          // class changes, or their boxes would stay at the old position. The
+          // other chrome panels only need hidden.
+          attributeFilter: sel === '.hud-left' ? ['hidden', 'class'] : ['hidden'],
         });
       }
     }

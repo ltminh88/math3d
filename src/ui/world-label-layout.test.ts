@@ -349,6 +349,45 @@ describe('world-label-layout', () => {
       ]);
     });
 
+    it('re-measures the button after #quest-card when the quest card collapses', async () => {
+      const mod = await freshModule();
+      mod.ensureHudWatchers();
+      // Collapsing #quest-card only toggles a class, which moves the buttons after
+      // it without resizing them — so the .hud-left watch must include class
+      // changes, or their boxes would stay at the old position.
+      const hudLeftWatch = firstMutationObserver().observed.find(
+        (o) => o.target === (hudLeft as unknown as Node),
+      );
+      expect(hudLeftWatch?.options?.attributeFilter).toContain('class');
+      // Collapse moves the daily-practice button up (it does not resize).
+      openDaily.setSize(270, 44, 24, 340);
+      firstMutationObserver().fire([]);
+      expect(mod.getBlockerBoxes()).toEqual([
+        { x: 24, y: 182, w: 270, h: 44 },
+        { x: 24, y: 340, w: 270, h: 44 },
+      ]);
+    });
+
+    it('does not re-measure blockers when a world label changes class', async () => {
+      const mod = await freshModule();
+      mod.ensureHudWatchers();
+      const worldLabel = new FakeElement();
+      worldLabel.textContent = 'Hang Đố Vui';
+      worldLabel.setSize(165, 45);
+      // World labels are children of #hud, not of the watched chrome, so a class
+      // change on one fires no callback in a real browser — nothing re-measures.
+      const mutationTargets = firstMutationObserver().observed.map((o) => o.target);
+      expect(mutationTargets).not.toContain(hud as unknown as Node);
+      expect(mutationTargets).not.toContain(worldLabel as unknown as Node);
+      expect(hudLeft.children).not.toContain(worldLabel);
+      const rectCallsBefore = questToggle.rectCalls;
+      expect(mod.getBlockerBoxes()).toEqual([
+        { x: 24, y: 182, w: 270, h: 44 },
+        { x: 24, y: 464, w: 270, h: 44 },
+      ]);
+      expect(questToggle.rectCalls).toBe(rectCallsBefore);
+    });
+
     it('does not watch #hud itself, only the HUD chrome', async () => {
       const mod = await freshModule();
       mod.ensureHudWatchers();
