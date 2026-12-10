@@ -41,10 +41,9 @@ interface LabelCheck {
 }
 
 /** Visible world-label boxes vs the HUD chrome they must never cover. The blockers are
- * only the things the child TOUCHES — `button`, `a`, `[role="button"]` inside the HUD
- * panels, plus the joystick, `#minimap` and `#interact` when shown. The bodies of info
- * panels (`#quest-card`, the player card, `.controls-hint`) are NOT blockers: a label
- * over them is allowed, as on main. */
+ * the VISIBLE elements inside the HUD panels — not the panels themselves, which span
+ * the full width (a label in the empty gap between the joystick and the buttons is
+ * allowed) — plus #minimap and #interact when shown. */
 async function labelCheck(page: Page): Promise<LabelCheck> {
   return page.evaluate(() => {
     const rect = (el: Element): Box => {
@@ -64,11 +63,8 @@ async function labelCheck(page: Page): Promise<LabelCheck> {
       };
       for (const sel of ['.hud-left', '.bottom-bar', '#touch-controls']) {
         const panel = hud.querySelector(sel);
-        if (panel) {
-          for (const el of panel.querySelectorAll('button, a, [role="button"]')) add(el);
-        }
+        if (panel) for (const child of panel.children) add(child);
       }
-      add(hud.querySelector('#joystick'));
       add(hud.querySelector('#minimap'));
       add(hud.querySelector('#interact'));
     }
@@ -114,6 +110,47 @@ test('no world label overlaps the HUD at the village start', async ({ page }, te
     check.labels.some((l) => l.id === 'milo-label'),
     `VLM label visible (labels: ${JSON.stringify(check.labels.map((l) => l.id))})`,
   ).toBe(true);
+});
+
+// At 810x1080 the HUD column covers a third of the width and sits above the world
+// labels (z-index), so a label that only peeks out from behind the quest card is
+// still a bug: the child cannot read it. No label that is currently shown may
+// intersect any card or button of .hud-left, even by a single pixel.
+test('no visible label peeks out from behind the quest card at 810x1080', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'tablet-portrait', '810x1080 is the tablet-portrait size');
+  await play(page);
+  const check = await page.evaluate(() => {
+    const rect = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      return { id: el.id || el.className, x: r.x, y: r.y, width: r.width, height: r.height };
+    };
+    const labels = [...document.querySelectorAll('.world-label')]
+      .filter((el) => !(el as HTMLElement).hidden && el.getBoundingClientRect().width > 0)
+      .map(rect);
+    const hudLeft = document.querySelector('.hud-left');
+    const cards = hudLeft
+      ? [...hudLeft.children]
+          .filter((el) => !(el as HTMLElement).hidden && el.getBoundingClientRect().width > 0)
+          .map(rect)
+      : [];
+    const overlaps: { label: string; card: string; area: number }[] = [];
+    for (const label of labels) {
+      for (const card of cards) {
+        const w = Math.min(label.x + label.width, card.x + card.width) - Math.max(label.x, card.x);
+        const h =
+          Math.min(label.y + label.height, card.y + card.height) - Math.max(label.y, card.y);
+        if (w > 0 && h > 0) overlaps.push({ label: label.id, card: card.id, area: w * h });
+      }
+    }
+    return { labels: labels.map((l) => l.id), cards: cards.map((c) => c.id), overlaps };
+  });
+  await page.screenshot({ path: testInfo.outputPath('world-labels-quest-card.png') });
+  expect(
+    check.overlaps,
+    `visible labels overlapping .hud-left: ${JSON.stringify(check.overlaps)} (labels: ${JSON.stringify(check.labels)}, cards: ${JSON.stringify(check.cards)})`,
+  ).toEqual([]);
 });
 
 test('a label in the gap between joystick and buttons stays visible', async ({
