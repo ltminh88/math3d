@@ -9,7 +9,11 @@ import { expressionChoice } from '../learning/expression-choice';
 import { type FactKey, mulKey } from '../learning/fact-key';
 import type { FactStat } from '../learning/learning-types';
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
-import { planSession } from '../learning/session-planner';
+import {
+  BRIDGE_MAX_NEW_PER_SESSION,
+  BRIDGE_SESSION_LENGTH,
+  planSession,
+} from '../learning/session-planner';
 import { pickMiloQuestion } from './milo-bridge-pick';
 import type { Question, QuizMode } from './question-types';
 import { chooseWordProblemSkill, wordProblemDue } from './quiz-reasoning-slot';
@@ -165,8 +169,9 @@ export interface QuizPlanner {
 }
 
 /**
- * Walks Leitner session plans (10 facts each), replanning when exhausted or the table changes.
- * Every 5th question is a word problem once the table is mastered (quiz-reasoning-slot.ts).
+ * Walks Leitner session plans (10 facts each; 6 for bridge runs, which ask six questions),
+ * replanning when exhausted or the table changes. Every 5th question is a word problem once the
+ * table is mastered (quiz-reasoning-slot.ts).
  */
 export function createQuizPlanner(rng: Rng): QuizPlanner {
   let plan: FactKey[] = [];
@@ -181,7 +186,19 @@ export function createQuizPlanner(rng: Rng): QuizPlanner {
       }
       const replan = (): void => {
         const { pool, tables } = quizFactPool(ctx.table);
-        plan = planSession({ stats: ctx.stats, pool, tables, sessionNo: ctx.sessionNo, rng });
+        // A 10-slot plan holds only three new facts, so a fresh table's bridge run repeats
+        // each one twice. The bridge plan holds six new facts in six slots; practice
+        // keeps the shared 10 / 3 plan.
+        plan = planSession({
+          stats: ctx.stats,
+          pool,
+          tables,
+          sessionNo: ctx.sessionNo,
+          rng,
+          ...(ctx.mode === 'bridge'
+            ? { length: BRIDGE_SESSION_LENGTH, maxNew: BRIDGE_MAX_NEW_PER_SESSION }
+            : {}),
+        });
         planTable = ctx.table;
       };
       if (planTable !== ctx.table || !plan.some((k) => k !== lastKey)) replan();
