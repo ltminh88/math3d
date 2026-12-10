@@ -47,13 +47,16 @@ export function fitWorldMapView(width: number, height: number, padding = 40): Ma
 }
 
 /** Whether the full-map overlay's region panel sits beside the map, as the CSS lays it out:
- *  wider than 900 px, or a short landscape screen (a phone turned sideways). */
+ *  wider than 900 px, or a short landscape screen at least 720 px wide (a phone turned
+ *  sideways). Below that the panel would shrink the map under the bottom-sheet size, so the
+ *  screen keeps the bottom sheet. */
 export function mapHasSidePanel(width: number, height: number): boolean {
-  return width > 900 || (width > height && height <= 620);
+  return width > 900 || (width >= 720 && width > height && height <= 620);
 }
 
-/** Map px per world unit under which neighbouring 14 px name pills cover each other. */
-const MIN_LABEL_SCALE = 3.5;
+/** Map px per world unit under which the name pills stay hidden: phones sit at 3.00 and
+ *  below, while the narrowest screen that still shows names sits at 3.33. */
+const MIN_LABEL_SCALE = 3.2;
 
 /** Whether the full map draws region name pills at this canvas size. */
 export function mapShowsLabels(width: number, height: number): boolean {

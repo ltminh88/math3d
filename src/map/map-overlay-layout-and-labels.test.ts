@@ -4,7 +4,12 @@ import { EXPANSION_REGIONS } from '../config/expansion-regions';
 import { REGIONS } from '../config/regions';
 import type { MapDrawState } from './map-draw-state';
 import { drawMap } from './map-render';
-import { computeWorldMapView, mapHasSidePanel, mapShowsLabels } from './map-view-transform';
+import {
+  computeWorldMapView,
+  fitWorldMapView,
+  mapHasSidePanel,
+  mapShowsLabels,
+} from './map-view-transform';
 import { type CanvasCall, createRecordingContext } from './record-canvas-calls-for-tests';
 
 // The full-map overlay: the region panel sits where the CSS puts it (beside the map on wide or
@@ -25,7 +30,7 @@ const PHONES = [
 
 type Pill = { x: number; y: number; w: number; h: number };
 
-function namePills(width: number, height: number): Pill[] {
+function namePills(width: number, height: number, shown = true): Pill[] {
   const calls: CanvasCall[] = [];
   const state: MapDrawState = {
     player: { x: 58, z: 10, facing: 0 },
@@ -34,7 +39,7 @@ function namePills(width: number, height: number): Pill[] {
     time: 0,
     bridge: 6,
     questComplete: true,
-    labels: true,
+    labels: shown,
     avoidLabelOverlap: true,
     expansion: { name: (region) => expansionRegionText(region, 'name') },
   };
@@ -68,6 +73,49 @@ describe('world map overlay layout', () => {
       expect(mapShowsLabels(w, h)).toBe(true);
       const pills = namePills(w, h);
       expect(pills.length, `${w}x${h}`).toBe(regions);
+      for (let i = 0; i < pills.length; i++)
+        for (let j = i + 1; j < pills.length; j++)
+          expect(overlap(pills[i] as Pill, pills[j] as Pill), `${w}x${h} pills ${i}/${j}`).toBe(
+            false,
+          );
+    }
+  });
+
+  it('every size in the table shows the names the old map shows, at a map no smaller', () => {
+    // [width, height, labels shown, side panel]: phones hide the names, every other size
+    // shows all thirteen; narrow landscape phones keep the bottom sheet so the map stays
+    // as large as the old one.
+    const table: readonly (readonly [number, number, boolean, boolean])[] = [
+      [412, 839, false, false],
+      [839, 412, false, true],
+      [667, 375, false, false],
+      [568, 320, false, false],
+      [810, 1080, true, false],
+      [1080, 810, true, true],
+      [834, 1194, true, false],
+      [912, 1368, true, true],
+      [940, 700, true, true],
+      [960, 540, true, true],
+      [1024, 768, true, true],
+      [1280, 720, true, true],
+    ];
+    const regions = REGIONS.length + EXPANSION_REGIONS.length;
+    for (const [w, h, labels, side] of table) {
+      expect(mapShowsLabels(w, h), `${w}x${h} labels`).toBe(labels);
+      expect(mapHasSidePanel(w, h), `${w}x${h} side panel`).toBe(side);
+      // The old map: a side panel past 820 px wide, a bottom sheet under it.
+      const mainWide = w > 820;
+      const mainScale = fitWorldMapView(
+        mainWide ? w - 360 : w,
+        mainWide ? h : h * 0.62,
+        mainWide ? 56 : 22,
+      ).scale;
+      expect(
+        computeWorldMapView(w, h).scale,
+        `${w}x${h} scale no smaller than the old map`,
+      ).toBeGreaterThanOrEqual(mainScale);
+      const pills = namePills(w, h, labels);
+      expect(pills.length, `${w}x${h} pills`).toBe(labels ? regions : 0);
       for (let i = 0; i < pills.length; i++)
         for (let j = i + 1; j < pills.length; j++)
           expect(overlap(pills[i] as Pill, pills[j] as Pill), `${w}x${h} pills ${i}/${j}`).toBe(
