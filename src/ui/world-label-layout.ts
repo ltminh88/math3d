@@ -45,11 +45,16 @@ export function getBlockerBoxes(): readonly Box[] {
 }
 
 /**
- * The visible HUD chrome a world label must never cover: the VISIBLE elements inside
- * the HUD panels, not the panels themselves — `.bottom-bar` and `#touch-controls` span
- * the full width, so a label in the empty gap between the joystick and the buttons
- * must stay visible. Plus `#minimap` and `#interact` when shown.
+ * The visible HUD chrome a world label must never cover: only the things the child
+ * TOUCHES — `button`, `a`, `[role="button"]` inside the HUD panels, plus the joystick
+ * (a div, but the child drags it). The bodies of info panels (`#quest-card`, the
+ * player card, `.controls-hint`) are NOT blockers: a label over them behaves as on
+ * main — readable, and hiding it would lose wayfinding info. The quest panel's
+ * collapse/expand title button (`#quest-toggle`) is a blocker because it is a button.
+ * Plus `#minimap` and `#interact` when shown.
  */
+const TOUCHABLE_SELECTOR = 'button, a, [role="button"]';
+
 function collectBlockerElements(): HTMLElement[] {
   const hud = document.getElementById('hud');
   if (!hud) return [];
@@ -61,8 +66,9 @@ function collectBlockerElements(): HTMLElement[] {
   };
   for (const sel of ['.hud-left', '.bottom-bar', '#touch-controls']) {
     const panel = hud.querySelector(sel);
-    if (panel) for (const child of panel.children) add(child);
+    if (panel) for (const el of panel.querySelectorAll(TOUCHABLE_SELECTOR)) add(el);
   }
+  add(hud.querySelector('#joystick'));
   add(hud.querySelector('#minimap'));
   add(hud.querySelector('#interact'));
   return els;

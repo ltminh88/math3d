@@ -41,9 +41,10 @@ interface LabelCheck {
 }
 
 /** Visible world-label boxes vs the HUD chrome they must never cover. The blockers are
- * the VISIBLE elements inside the HUD panels — not the panels themselves, which span
- * the full width (a label in the empty gap between the joystick and the buttons is
- * allowed) — plus #minimap and #interact when shown. */
+ * only the things the child TOUCHES — `button`, `a`, `[role="button"]` inside the HUD
+ * panels, plus the joystick, `#minimap` and `#interact` when shown. The bodies of info
+ * panels (`#quest-card`, the player card, `.controls-hint`) are NOT blockers: a label
+ * over them is allowed, as on main. */
 async function labelCheck(page: Page): Promise<LabelCheck> {
   return page.evaluate(() => {
     const rect = (el: Element): Box => {
@@ -63,8 +64,11 @@ async function labelCheck(page: Page): Promise<LabelCheck> {
       };
       for (const sel of ['.hud-left', '.bottom-bar', '#touch-controls']) {
         const panel = hud.querySelector(sel);
-        if (panel) for (const child of panel.children) add(child);
+        if (panel) {
+          for (const el of panel.querySelectorAll('button, a, [role="button"]')) add(el);
+        }
       }
+      add(hud.querySelector('#joystick'));
       add(hud.querySelector('#minimap'));
       add(hud.querySelector('#interact'));
     }
