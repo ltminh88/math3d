@@ -38,7 +38,7 @@ jobs:
       - run: npm test
       - run: npm run build
 
-  # Ten e2e jobs in parallel, sharded by load (see the matrix below). Each job
+  # Eleven e2e jobs in parallel, sharded by load (see the matrix below). Each job
   # uploads its own test-results on failure.
   # Push to main only builds + unit-tests: the merged PR already ran e2e on the
   # merge ref. The daily schedule and workflow_dispatch run the full suite.
@@ -53,7 +53,8 @@ jobs:
       # (desktop 3 shards; tablet-portrait 4, after its shard 2/3 took ~95 of the
       # 120 minutes on slow runners); mobile + tablet-landscape skip viewport-independent specs
       # (playwright.config.ts). tablet-landscape runs ~200 tests and reached the 120-minute cap
-      # on slow runners, so it is split in two.
+      # on slow runners, so it is split in two. mobile-pixel grew to ~83 minutes in one job
+      # and was the slowest check on every PR, so it is split in two as well.
       matrix:
         include:
           - { project: desktop-chromium, shard: 1, of: 3 }
@@ -63,7 +64,8 @@ jobs:
           - { project: tablet-portrait, shard: 2, of: 4 }
           - { project: tablet-portrait, shard: 3, of: 4 }
           - { project: tablet-portrait, shard: 4, of: 4 }
-          - { project: mobile-pixel, shard: 1, of: 1 }
+          - { project: mobile-pixel, shard: 1, of: 2 }
+          - { project: mobile-pixel, shard: 2, of: 2 }
           - { project: tablet-landscape, shard: 1, of: 2 }
           - { project: tablet-landscape, shard: 2, of: 2 }
     steps:
