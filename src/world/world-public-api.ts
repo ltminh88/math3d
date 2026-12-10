@@ -31,6 +31,8 @@ export interface WorldPublicApi {
   readonly renderer: WebGLRenderer;
   readonly lowPower: boolean;
   readonly player: Object3D;
+  /** True this frame when a key/joystick push into the river cannot move the player. */
+  readonly riverStuck: boolean;
   /** Collision circles; content added after the build (level gates) never re-runs the scatter. */
   readonly obstacles: ObstacleCircle[];
   readonly milo: Object3D;
