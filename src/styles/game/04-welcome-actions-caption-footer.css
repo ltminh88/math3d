@@ -28,6 +28,13 @@
   font-size: 14px;
   font-weight: 800;
 }
+/* The quiz's own hint button (bridge, practice and the daily item share it) fades once its
+   ladder is spent, so the child sees it is locked instead of only reading it. Other levels'
+   hint buttons keep their look. */
+#hint:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
 /* The hint-offer nudge animates this span (the 💡), not the button itself, so the
    button's box never moves while it bounces. Inline-block so transform applies. */
 .text-button .hint-nudge {

@@ -6,6 +6,9 @@ import { type Rng, shuffle } from './seeded-rng';
 
 export const SESSION_LENGTH = 10;
 export const MAX_NEW_PER_SESSION = 3;
+/** Bridge runs ask six questions: the bridge plan holds six new facts in six slots. */
+export const BRIDGE_SESSION_LENGTH = 6;
+export const BRIDGE_MAX_NEW_PER_SESSION = 6;
 /** Sessions between reviews per box (kids play irregularly, so this counts sessions, not days). */
 export const BOX_INTERVAL: Readonly<Record<number, number>> = { 1: 1, 2: 2, 3: 4, 4: 8, 5: 16 };
 const KNOWN_BOX = 3;
@@ -48,9 +51,10 @@ export function interleaveFacts(keys: FactKey[], tables: readonly number[]): Fac
 }
 
 /**
- * ~60% due/weak, ~30% new (max 3), ~10% mastered check; shortages spill to the next source and
- * finally repeat the chosen facts. Interleaves tables once two are known, otherwise teaches them blocked;
- * skills (`sk:`) are never blocked and are spread by family.
+ * ~60% due/weak, ~30% new (at most three new facts, six on the bridge), ~10% mastered check;
+ * shortages spill to the next source and finally repeat the chosen facts. Interleaves tables
+ * once two are known, otherwise teaches them blocked; skills (`sk:`) are never blocked and
+ * are spread by family.
  */
 export function planSession(input: PlanInput): FactKey[] {
   const { stats, pool, tables, sessionNo, rng } = input;

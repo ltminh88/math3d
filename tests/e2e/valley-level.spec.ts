@@ -363,6 +363,8 @@ test('a wrong midpoint-length step shows a midpoint-specific explanation', async
   await expect(page.locator('.valley-panel')).toBeVisible();
   let s = await state(page);
   expect(s.skillId).toBe('geo-midpoint-length');
+  // The eased camera must settle before a tap: the DOM targets follow it frame by frame.
+  await expect.poll(async () => (await state(page)).viewSettled).toBe(true);
   if (s.phase === 'action') {
     await tapTarget(page, s.rightTargets[0] as string, touch);
     s = await state(page);

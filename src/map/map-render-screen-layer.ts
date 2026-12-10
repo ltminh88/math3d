@@ -2,10 +2,9 @@
 // pills, VLM marker and the pulsing player arrow. Runs after the world transform is restored.
 import { REGIONS } from '../config/regions';
 import type { MapDrawState, RegionUnlockPredicate } from './map-draw-state';
+import { drawNamePill, type PillBox } from './map-name-pill';
 import { drawExpansionLabels } from './map-render-expansion-layer';
 import type { MapView } from './map-view-transform';
-
-const LABEL_TEXT_COLOR = '#194f42';
 
 type ToScreen = (x: number, z: number) => { x: number; y: number };
 
@@ -25,6 +24,7 @@ function drawRegionLabels(
   scale: number,
   toScreen: ToScreen,
   isUnlocked: RegionUnlockPredicate,
+  placed: PillBox[] | undefined,
 ): void {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -36,17 +36,7 @@ function drawRegionLabels(
     ctx.font = `${iconSize}px sans-serif`;
     // Fill style is inherited from the previous draw on purpose (original behaviour).
     ctx.fillText(open ? region.icon : '🔒', at.x, at.y - (state.labels ? 10 : 0));
-    if (state.labels) {
-      ctx.font = '800 14px Nunito, "Trebuchet MS", sans-serif';
-      const name = state.translate(region.name);
-      const pillWidth = ctx.measureText(name).width + 18;
-      ctx.fillStyle = '#fffbeaee';
-      ctx.beginPath();
-      ctx.roundRect(at.x - pillWidth / 2, at.y + 8, pillWidth, 24, 12);
-      ctx.fill();
-      ctx.fillStyle = LABEL_TEXT_COLOR;
-      ctx.fillText(name, at.x, at.y + 20.5);
-    }
+    if (state.labels) drawNamePill(ctx, state.translate(region.name), at, placed);
     ctx.globalAlpha = 1;
   }
 }
@@ -110,8 +100,9 @@ export function drawMapScreenLayer(
   isUnlocked: RegionUnlockPredicate,
 ): void {
   const toScreen = createToScreen(width, height, view);
-  drawRegionLabels(ctx, state, view.scale, toScreen, isUnlocked);
-  drawExpansionLabels(ctx, state, view.scale, toScreen);
+  const placed = state.avoidLabelOverlap ? [] : undefined;
+  drawRegionLabels(ctx, state, view.scale, toScreen, isUnlocked, placed);
+  drawExpansionLabels(ctx, state, view.scale, toScreen, placed);
   drawMiloMarker(ctx, state, toScreen);
   drawPlayerMarker(ctx, state, view, toScreen);
 }

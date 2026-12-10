@@ -7,7 +7,7 @@ import { BRIDGE_SEGMENTS } from '../config/world-constants';
 import { levelForXp } from '../game/xp-levels';
 import { translateLongText, translateText } from '../i18n/legacy-translator';
 import { questionReward } from '../learning/scoring';
-import { hintText } from '../quiz/hint-text';
+import { hintExhausted, hintText } from '../quiz/hint-text';
 import type { Question } from '../quiz/question-types';
 import {
   BRIDGE_SEGMENTS_PER_CORRECT,
@@ -24,12 +24,16 @@ import { tq } from './quiz-answer-strings';
 import { wordProblemCorrect, wordProblemHint, wordProblemWrong } from './quiz-word-problem-strings';
 import { bump, showToast } from './toast-and-persist';
 
+/** Rungs on the hint ladder; once the last is up the hint button closes instead of repeating it. */
+export const HINT_RUNGS = 3;
+
 /** Shows the hint text for the current rung plus the a×b stone groups (word problems: text). */
 export function renderHint(): void {
   const question = gameState.question;
   if (!question) return;
   const area = byId('hint-area');
   area.hidden = false;
+  if (hintExhausted(question, gameState.hintLevel, HINT_RUNGS)) lockHintButton();
   if (question.word) {
     const p = document.createElement('p');
     p.textContent = wordProblemHint(question, gameState.hintLevel);
@@ -39,6 +43,12 @@ export function renderHint(): void {
   area.innerHTML = translateLongText(
     `<p>${hintText(question, gameState.hintLevel)}</p>${stoneGroupsHtml(question)}`,
   );
+}
+
+export function lockHintButton(): void {
+  const button = byId<HTMLButtonElement>('hint');
+  button.disabled = true;
+  button.innerHTML = `${icon('help')} ${tq('hintsUsedUp')}`;
 }
 
 /**
@@ -116,7 +126,7 @@ function onCorrect(
 }
 
 function onWrong(question: Question, button: HTMLButtonElement): void {
-  gameState.hintLevel = Math.min(3, gameState.hintLevel + 1);
+  gameState.hintLevel = Math.min(HINT_RUNGS, gameState.hintLevel + 1);
   button.classList.add('incorrect');
   button.disabled = true;
   byId('feedback').className = 'feedback gentle';

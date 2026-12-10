@@ -16,7 +16,8 @@ import { addSign } from '../world-text-sign';
 
 const MEADOW_FLOWER_COLORS: readonly number[] = [0xf2bd55, 0xe98567, 0x74b9a7];
 
-/** Tree offsets from the forest centre; index + 2 is the tree variant. */
+/** Tree offsets from the forest centre; index + 2 is the tree variant. None may stand between
+ *  the default camera and the level gate on the north edge, or the child at it. */
 const FOREST_TREES: readonly (readonly [dx: number, dz: number])[] = [
   [-8, -6],
   [-5.5, -4],
@@ -25,8 +26,8 @@ const FOREST_TREES: readonly (readonly [dx: number, dz: number])[] = [
   [-8, 5],
   [-4.5, 6],
   [-2.5, 2.5],
-  [3, -5],
-  [5.5, -6.5],
+  [-5, -7.5],
+  [8, -7.5],
   [8, -4],
   [5, -1],
   [8, 1.5],
@@ -72,14 +73,19 @@ export function buildMathMeadow(ctx: WorldBuildContext): void {
   addSign(barn, '2 × 3', -1.6, 2.4, 0, 1.8, '#fffbea', '#8a4a3e', -Math.PI / 2);
 }
 
-export function buildForest(ctx: WorldBuildContext): void {
-  const forest = addRegionGroup(ctx, 'forest');
+/** The forest's tree ring, added straight to the scene with its collision circles. */
+export function buildForestTrees(ctx: WorldBuildContext): void {
   const [centerX, centerZ] = requireRegion('forest').center;
-  addBox(ctx, forest, 0, 0.04, 0, 20, 0.08, 16, 0x6fa55b);
-  addBox(ctx, forest, 0, 0.08, -2, 1.8, 0.12, 12, 0xd2b77d);
   FOREST_TREES.forEach(([dx, dz], i) => {
     buildTree(ctx, centerX + dx, centerZ + dz, 0.85 + (i % 3) * 0.2, i + 2);
   });
+}
+
+export function buildForest(ctx: WorldBuildContext): void {
+  const forest = addRegionGroup(ctx, 'forest');
+  addBox(ctx, forest, 0, 0.04, 0, 20, 0.08, 16, 0x6fa55b);
+  addBox(ctx, forest, 0, 0.08, -2, 1.8, 0.12, 12, 0xd2b77d);
+  buildForestTrees(ctx);
   for (let i = 0; i < 5; i++) {
     const z = -6 + i * 2.6;
     const x = i % 2 ? 2 : -2;

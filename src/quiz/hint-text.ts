@@ -7,6 +7,14 @@ type HintQuestion = Pick<Question, 'a' | 'b' | 'answer' | 'form' | 'compareTo'> 
   factKey?: string;
 };
 
+/**
+ * True when the ladder has nothing new left to show: the last rung, or the next rung
+ * repeating the one on screen (the two new forms have only two distinct rungs).
+ */
+export function hintExhausted(question: HintQuestion, level: number, rungs: number): boolean {
+  return level >= rungs || hintText(question, level + 1) === hintText(question, level);
+}
+
 export function hintText(question: HintQuestion, level: number): string {
   const { a, b } = question;
   const div = question.factKey?.startsWith('div:') ?? false;
