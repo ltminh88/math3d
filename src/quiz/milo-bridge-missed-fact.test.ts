@@ -1,7 +1,8 @@
 // A missed bridge fact comes back: within the run the same question stays on screen for a
 // retry (quiz-answer.ts: a wrong pick only climbs the hint ladder), and the miss drops its
-// Leitner box so the next run's plan picks it up before new facts. A missed fact never leaves
-// the plan: it is due next session, and due facts fill the plan before new ones.
+// Leitner box so the fact is due next session. The bridge ends after six segments, so the
+// fact returns in practice after the bridge, within the first nine questions. A missed fact
+// never leaves the plan: it is due next session, and due facts fill the plan before new ones.
 import { describe, expect, it } from 'vitest';
 import type { FactKey } from '../learning/fact-key';
 import type { FactStat } from '../learning/learning-types';
@@ -9,7 +10,6 @@ import { mulberry32 } from '../learning/seeded-rng';
 import { createSessionRecorder } from '../learning/session-recorder';
 import { BRIDGE_LEVEL_ID } from '../store/legacy-save-import';
 import { createQuizPlanner } from './learning-quiz-adapter';
-import { miloFactFingerprint } from './milo-bridge-pick';
 
 /** A minimal fact stat: `attempts` marks the fact introduced (Leitner). */
 const stat = (attempts: number, box = 1, lastSeenSession = 1): FactStat => ({
@@ -62,10 +62,11 @@ describe('a missed bridge fact', () => {
     expect(local['mul:2x4']?.errs).toEqual([9]);
   });
 
-  it('comes back in the next run, after the fresh facts', () => {
-    // Run 1 asked these six; mul:2x3 was missed (box 1, seen last session), the other
-    // five were answered (box 2, seen last session). Four table-2 facts are still unseen.
-    const run1 = ['mul:2x2', 'mul:2x3', 'mul:2x4', 'mul:2x5', 'mul:2x6', 'mul:2x7'] as FactKey[];
+  it('comes back in practice after the bridge, within the first nine questions', () => {
+    // The bridge run asked these six; mul:2x3 was missed (box 1, seen last session), the
+    // other five were answered (box 2, seen last session). Four table-2 facts are still
+    // unseen. The bridge is over after six segments, so the missed fact returns in
+    // practice: it is due, and due facts fill the practice plan before new ones.
     const stats: Record<FactKey, FactStat | undefined> = {
       'mul:2x3': stat(2, 1, 1),
       'mul:2x2': stat(1, 2, 1),
@@ -74,25 +75,16 @@ describe('a missed bridge fact', () => {
       'mul:2x6': stat(1, 2, 1),
       'mul:2x7': stat(1, 2, 1),
     };
-    const avoid = run1.map(miloFactFingerprint);
-    for (let seed = 1; seed <= 20; seed++) {
+    for (let seed = 1; seed <= 100; seed++) {
       const planner = createQuizPlanner(mulberry32(seed));
-      const shown: number[] = [];
       const keys: FactKey[] = [];
       let last = '';
-      for (let i = 0; i < 6; i++) {
-        const q = planner.next(
-          { mode: 'bridge', table: 2, stats, sessionNo: 2, avoid, shown: [...shown] },
-          last,
-        );
+      for (let i = 0; i < 9; i++) {
+        const q = planner.next({ mode: 'practice', table: 2, stats, sessionNo: 2 }, last);
         keys.push(q.factKey);
-        shown.push(miloFactFingerprint(q.factKey));
         last = q.factKey;
       }
-      expect(new Set(keys).size).toBe(6);
-      expect(keys).toContain('mul:2x3');
-      // The four fresh facts come first; the missed fact returns after them, not never.
-      expect(keys.slice(0, 4).every((k) => !run1.includes(k))).toBe(true);
+      expect(keys, `seed ${seed}`).toContain('mul:2x3');
     }
   });
 });

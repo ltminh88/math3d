@@ -108,6 +108,7 @@ describe('first Milo bridge run', () => {
       expect(first).toContain('mul:2x3');
       expect(first).toContain('mul:2x7');
     }
+    const dueKeys = ['mul:2x3', 'mul:2x4', 'mul:2x7', 'mul:2x8'] as FactKey[];
     const fourDue: Record<FactKey, FactStat | undefined> = {
       'mul:2x3': stat(2, 1, 0),
       'mul:2x4': stat(2, 1, 0),
@@ -116,8 +117,9 @@ describe('first Milo bridge run', () => {
     };
     for (let seed = 1; seed <= 20; seed++) {
       const [first] = bridgeRuns(seed, 1, { stats: fourDue });
-      for (const k of ['mul:2x3', 'mul:2x4', 'mul:2x7', 'mul:2x8'] as FactKey[])
-        expect(first).toContain(k);
+      // Four due facts fill four of the six slots; the other two are new.
+      expect(first?.filter((k) => dueKeys.includes(k))).toHaveLength(4);
+      for (const k of dueKeys) expect(first).toContain(k);
     }
   });
 
