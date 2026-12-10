@@ -7,6 +7,7 @@ import { openDialog } from './dialog';
 import { defaultProgressView, gameState, getWorld } from './game-state';
 import { refreshHud } from './hud';
 import { byId, icon } from './icons';
+import { forgetLastArea, lastAreaResetDidNotLand } from './last-area-game-hooks';
 import { returnToMenu } from './menu-language-start';
 import { openProfilePicker } from './profile-picker';
 import { tp } from './profile-picker-strings';
@@ -30,10 +31,12 @@ function confirmReset(): void {
   // The child keeps their character: once the reset is saved, draw what the store holds.
   void replaceAllProgress(emptyProgressRecords()).then((ok) => {
     if (ok) renderProgress();
+    else lastAreaResetDidNotLand();
   });
   const world = getWorld();
   world.setBridge(0);
   world.player.position.set(-6, 0, 6);
+  forgetLastArea();
   world.setAvatar(gameState.progress.avatar);
   world.resetCamera();
   returnToMenu();

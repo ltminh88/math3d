@@ -46,7 +46,7 @@ export interface WorldPublicApi {
   setAvatar(avatar: Avatar): void;
   setBridge(segments: number, animate?: boolean): void;
   resetCamera(): void;
-  /** Ends the camera glide at once (test builds). */
+  /** Ends the camera glide at once: test builds, and when the game opens in a remembered area. */
   snapCamera(): void;
   zoom(delta: number): void;
   jump(): void;

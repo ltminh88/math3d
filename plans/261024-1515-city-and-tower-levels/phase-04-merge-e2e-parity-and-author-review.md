@@ -74,3 +74,10 @@ Fixes for `reports/qa-full-playthrough.md` (M-1..M-7, m-1..m-5, m-9..m-12, p-5..
 
 Gates on the merged main: lint 0 errors / 9 pre-existing warnings, typecheck clean, unit 77 files / 497 tests, build ok, e2e 77 passed + 5 skipped (project-gated phone/desktop-only specs) of 82, no flake, parity 9/20 → re-baselined (`reports/parity-rebaseline-qa-fixes.md`) → 20/20, golden byte-identical.
 Screens: `reports/qa-fix-screens/`. Open: m-6, m-7, m-8, p-1..p-4, p-9.
+
+Later decisions on the open items:
+- m-7 (a reload or a language change always put the child back at the village): fixed. The
+  game opens at the gate of the area the child last stood in (`src/ui/last-area.ts`,
+  `src/ui/last-area-restore.ts`); device-only and per child, not in the save code.
+- m-8 (leaving a level midway keeps the coins and XP of the answers already given): the author
+  decided on 2026-12-09 to keep this behaviour. No code change.
