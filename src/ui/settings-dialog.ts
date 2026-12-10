@@ -7,7 +7,7 @@ import { openDialog } from './dialog';
 import { defaultProgressView, gameState, getWorld } from './game-state';
 import { refreshHud } from './hud';
 import { byId, icon } from './icons';
-import { forgetLastArea } from './last-area-restore';
+import { forgetLastArea } from './last-area-game-hooks';
 import { returnToMenu } from './menu-language-start';
 import { openProfilePicker } from './profile-picker';
 import { tp } from './profile-picker-strings';

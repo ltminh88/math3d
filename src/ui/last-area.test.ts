@@ -52,13 +52,18 @@ function gameObstacles(): ObstacleCircle[] {
     lowPower: false,
   };
   buildWorldScene(ctx);
+  // Each gate: a post on each side and the portal between them (level-gate-builder.ts).
   for (const gate of LEVEL_GATES) {
     for (const [dx, radius] of [
       [-1.3, 0.3],
       [0, 0.95],
       [1.3, 0.3],
     ] as const) {
-      ctx.obstacles.push({ x: gate.position[0] + dx, z: gate.position[1], radius });
+      ctx.obstacles.push({
+        x: gate.position[0] + dx * Math.cos(gate.facing),
+        z: gate.position[1] - dx * Math.sin(gate.facing),
+        radius,
+      });
     }
   }
   ctx.obstacles.push({ x: SHOP_STALL.position[0], z: SHOP_STALL.position[1], radius: 1.5 });
@@ -101,6 +106,35 @@ describe('last area store', () => {
       store.write('vu', 'forest');
       expect(createLastAreaStore(storage).read('vu'), raw).toBe('forest');
     }
+  });
+
+  it('serves the newest area when storage stops taking writes', () => {
+    const storage = fakeStorage();
+    const store = createLastAreaStore(storage);
+    store.write('vu', 'forest');
+    storage.setItem = () => {
+      throw new Error('quota');
+    };
+    store.write('vu', 'city');
+    expect(store.read('vu')).toBe('city');
+    store.clear('vu');
+    expect(store.read('vu')).toBeUndefined();
+  });
+
+  it('keeps the twenty profiles written last', () => {
+    const storage = fakeStorage();
+    const store = createLastAreaStore(storage);
+    for (let i = 0; i < 25; i++) store.write(`p${i}`, 'city');
+    store.write('p5', 'tower');
+    expect(Object.keys(JSON.parse(storage.data.get(LAST_AREA_STORAGE_KEY) ?? '{}'))).toHaveLength(
+      20,
+    );
+    expect(store.read('p4')).toBeUndefined();
+    expect(store.read('p5')).toBe('tower');
+    expect(store.read('p24')).toBe('city');
+    store.write('p25', 'city');
+    expect(store.read('p6')).toBeUndefined();
+    expect(store.read('p5')).toBe('tower');
   });
 
   it('falls back to memory when storage is blocked or missing', () => {

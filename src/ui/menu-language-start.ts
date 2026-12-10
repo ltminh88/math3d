@@ -10,7 +10,7 @@ import { th } from './english/english-home-strings';
 import { gameState, getWorld } from './game-state';
 import { refreshHud } from './hud';
 import { byId, icon } from './icons';
-import { placePlayerAtLastArea } from './last-area-restore';
+import { placePlayerAtLastArea } from './last-area-game-hooks';
 import { landOnEnglishHome, mathAllowed, openEnglishHome } from './learner-landing';
 import { closeMap, drawMinimap } from './map-overlay';
 import { saveAvatar, saveGameMeta } from './progress-sync';
@@ -34,7 +34,7 @@ export function startAdventure(): void {
   world.active = true;
   world.paused = false;
   world.setAvatar(gameState.progress.avatar);
-  placePlayerAtLastArea();
+  const openedAwayFromVillage = placePlayerAtLastArea();
   byId('welcome').hidden = true;
   byId('hud').hidden = false;
   byId('area-label').hidden = false;
@@ -47,7 +47,8 @@ export function startAdventure(): void {
   gameState.currentRegionId = '';
   updateCurrentArea();
   requestAnimationFrame(drawMinimap);
-  showToast('Chào bạn! Di chuyển đến VLM, hoặc chạm xuống đất để đi.');
+  // The greeting points at VLM in the village: not for a child who opens in another area.
+  if (!openedAwayFromVillage) showToast('Chào bạn! Di chuyển đến VLM, hoặc chạm xuống đất để đi.');
 }
 
 /** Back to the welcome menu: closes dialog/map, deactivates the world, stops music. */

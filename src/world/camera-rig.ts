@@ -68,7 +68,8 @@ export function updateCameraRig(state: CameraRigState, dt: number): void {
 /**
  * Jumps every eased value to where the glide ends (focus on the player, chosen distance and
  * pitch), then places the camera. Test builds use it: the glide is counted in frames, not in
- * seconds, so a slow renderer takes minutes to finish it.
+ * seconds, so a slow renderer takes minutes to finish it. The game uses it when it opens in a
+ * remembered area, so the camera does not sweep across the map from the village.
  */
 export function snapCameraRig(state: CameraRigState): void {
   state.wanted.copy(state.player.position).setY(0);
