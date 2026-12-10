@@ -68,10 +68,6 @@ async function labelCheck(page: Page): Promise<LabelCheck> {
 }
 
 test('no world label overlaps the HUD at the village start', async ({ page }, testInfo) => {
-  test.skip(
-    testInfo.project.name !== 'tablet-portrait' && testInfo.project.name !== 'mobile-pixel',
-    'label/HUD overlap is checked on the two narrow portrait projects',
-  );
   await play(page);
   const check = await labelCheck(page);
   await page.screenshot({ path: `world-labels-hud-${testInfo.project.name}.png` });
