@@ -1,10 +1,8 @@
-// River-stuck verdict and the local detour around a circular obstacle, split
-// out of the player controller. The verdict answers "is the child pushing into
-// the river and getting nowhere" for the bridge hint; the detour answers how a
-// bridge reroute gets around VLM without general pathfinding.
-import { Vector3 } from 'three';
+// The "stuck in the river" verdict for the bridge hint: is the child pushing
+// into the river and getting nowhere, so VLM should point at the bridge.
+// The detour around an obstacle and the reroute progress guard live in
+// river-detour.ts.
 import { BRIDGE_SEGMENTS, RIVER } from '../config/world-constants';
-import type { ObstacleCircle } from './world-build-context';
 
 /**
  * A push counts as stuck when it advances less than this fraction of the
@@ -16,9 +14,6 @@ export const STUCK_PROGRESS_RATIO = 0.15;
 
 /** The push must point at the river at least this strongly to count. */
 const TOWARD_RIVER_MIN = 0.5;
-
-/** How far outside a blocking circle a detour point stands. */
-const DETOUR_MARGIN = 0.1;
 
 /** The river band, widened by the same 0.3 the collision test uses. */
 const BAND_MIN = RIVER.riverMin - 0.3;
@@ -70,168 +65,4 @@ export function riverStuckVerdict(options: {
     towardRiverComponent(x, dx) >= TOWARD_RIVER_MIN &&
     (progressRatio < STUCK_PROGRESS_RATIO || !zApproaching)
   );
-}
-
-/** The walk state a reroute update touches (a slice of the player-control state). */
-export interface RerouteState {
-  destination: Vector3 | undefined;
-  waypoints?: Vector3[];
-  detour?: Vector3;
-  obstacles: readonly ObstacleCircle[];
-  player: { position: Vector3 };
-  /** Progress guard: the leg target this tracker follows, the best distance to
-   * it, and simulated seconds since it improved by at least 0.1. */
-  walkProgress?: { target: Vector3; best: number; staleSeconds: number };
-}
-
-/**
- * After a step on a reroute leg: stop only when the walk moved nothing at all
- * (both axes blocked — as a plain tap stops on main), otherwise steer around
- * a circular obstacle on the direct walk to the leg target, and drop the
- * detour as soon as the direct walk is clear again. Recomputed every step, so
- * it follows the player around the obstacle instead of waiting for a wedge.
- * The final leg (no waypoints left) walks straight to the tap, exactly like a
- * plain tap on main — no detour. A detour there orbits forever when the tap
- * sits inside an obstacle's clearance: arrival is blocked while a detour
- * stands, and the sidestep flips sides every step. A leg target no detour
- * can ever reach (inside an obstacle's collision circle, past the 0.2
- * arrival window) ends the walk instead of orbiting. And every leg must keep
- * getting closer to its target: a walk sliding in an obstacle's shadow crawls
- * without ever arriving, so it ends after 2 s without real progress.
- */
-export function updateReroute(
-  state: RerouteState,
-  moved: boolean,
-  playerRadius: number,
-  dt: number,
-): void {
-  if (state.waypoints === undefined) return;
-  if (!moved) {
-    state.destination = undefined;
-    state.waypoints = undefined;
-    state.detour = undefined;
-    state.walkProgress = undefined;
-    return;
-  }
-  if (!state.destination) return;
-  const p = state.player.position;
-  const target = state.destination;
-  const d = Math.hypot(target.x - p.x, target.z - p.z);
-  const prog = state.walkProgress;
-  if (!prog || prog.target !== target) {
-    state.walkProgress = { target, best: d, staleSeconds: 0 };
-  } else if (d < prog.best - 0.1) {
-    prog.best = d;
-    prog.staleSeconds = 0;
-  } else {
-    prog.staleSeconds += dt;
-    if (prog.staleSeconds >= 2) {
-      state.destination = undefined;
-      state.waypoints = undefined;
-      state.detour = undefined;
-      state.walkProgress = undefined;
-      return;
-    }
-  }
-  if (state.waypoints.length === 0) {
-    state.detour = undefined;
-    return;
-  }
-  const unreachable = state.obstacles.some(
-    (o) => Math.hypot(target.x - o.x, target.z - o.z) < o.radius + playerRadius - 0.2,
-  );
-  if (unreachable) {
-    state.destination = undefined;
-    state.waypoints = undefined;
-    state.detour = undefined;
-    state.walkProgress = undefined;
-    return;
-  }
-  state.detour = tangentDetour(state.obstacles, { x: p.x, z: p.z }, target, playerRadius);
-}
-
-/** Distance from a point to a segment, with the nearest point's parameter. */
-function segmentDistance(
-  px: number,
-  pz: number,
-  ax: number,
-  az: number,
-  bx: number,
-  bz: number,
-): { distance: number; t: number } {
-  const abx = bx - ax;
-  const abz = bz - az;
-  const len2 = abx * abx + abz * abz;
-  const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((px - ax) * abx + (pz - az) * abz) / len2));
-  const cx = ax + abx * t;
-  const cz = az + abz * t;
-  return { distance: Math.hypot(px - cx, pz - cz), t };
-}
-
-/**
- * The first circular obstacle the straight walk from `from` to `to` would
- * run into, nearest first (true radius: obstacle + player). Undefined when
- * the way is clear of every circle.
- */
-export function blockingCircle(
-  obstacles: readonly ObstacleCircle[],
-  from: { x: number; z: number },
-  to: { x: number; z: number },
-  playerRadius: number,
-): ObstacleCircle | undefined {
-  let best: ObstacleCircle | undefined;
-  let bestT = Number.POSITIVE_INFINITY;
-  for (const o of obstacles) {
-    const clearance = o.radius + playerRadius;
-    const { distance, t } = segmentDistance(o.x, o.z, from.x, from.z, to.x, to.z);
-    if (distance < clearance && t < bestT) {
-      best = o;
-      bestT = t;
-    }
-  }
-  return best;
-}
-
-/**
- * A waypoint around the blocking circle on the way from `from` to `to`: the
- * tangent point from the player to the circle, on the side toward the
- * destination (the tangent line touches the circle at exactly that point, so
- * the walk there stays outside it). Undefined when nothing blocks the way.
- */
-export function tangentDetour(
-  obstacles: readonly ObstacleCircle[],
-  from: { x: number; z: number },
-  to: { x: number; z: number },
-  playerRadius: number,
-): Vector3 | undefined {
-  const o = blockingCircle(obstacles, from, to, playerRadius);
-  if (!o) return undefined;
-  const clearance = o.radius + playerRadius + DETOUR_MARGIN;
-  const dx = o.x - from.x;
-  const dz = o.z - from.z;
-  const d = Math.hypot(dx, dz);
-  if (d <= clearance) {
-    // Already on the circle's clearance: no tangent exists, so steer along
-    // the circle's surface toward the destination instead.
-    if (d === 0) return new Vector3(to.x, 0, to.z);
-    const nx = -dx / d;
-    const nz = -dz / d;
-    const tx = -nz;
-    const tz = nx;
-    const toward = tx * (to.x - from.x) + tz * (to.z - from.z) >= 0 ? 1 : -1;
-    return new Vector3(from.x + toward * tx * 0.5, 0, from.z + toward * tz * 0.5);
-  }
-  // The triangle player-centre-tangent point is right-angled at the tangent
-  // point, so the angle between the line to the centre and the line to a
-  // tangent point is asin(R / d).
-  const phi = Math.atan2(dz, dx);
-  const beta = Math.asin(clearance / d);
-  const len = Math.sqrt(d * d - clearance * clearance);
-  const candidates = [phi + beta, phi - beta].map(
-    (a) => new Vector3(from.x + len * Math.cos(a), 0, from.z + len * Math.sin(a)),
-  );
-  candidates.sort(
-    (a, b) => Math.hypot(a.x - to.x, a.z - to.z) - Math.hypot(b.x - to.x, b.z - to.z),
-  );
-  return candidates[0];
 }

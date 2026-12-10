@@ -3,7 +3,8 @@
 // jump with gravity; leg swing. Speed 6.5 u/s, jump velocity 6.5, gravity 18.
 import type { Object3D, Vector3 } from 'three';
 import { BRIDGE_SEGMENTS, RIVER, WALKABLE_BOUNDS } from '../config/world-constants';
-import { riverStuckVerdict, updateReroute } from './river-stuck';
+import { updateReroute, type WalkProgress } from './river-detour';
+import { riverStuckVerdict } from './river-stuck';
 import type { ObstacleCircle } from './world-build-context';
 
 const WALK_SPEED = 6.5;
@@ -33,9 +34,8 @@ export interface PlayerControlState {
   waypoints?: Vector3[];
   /** Steering point around a circle on the way to `destination` (not a leg target). */
   detour?: Vector3;
-  /** Progress guard for a reroute leg: the leg target, the best distance to
-   * it, and simulated seconds since it improved. Reset when the target changes. */
-  walkProgress?: { target: Vector3; best: number; staleSeconds: number };
+  /** Progress guard for a reroute leg: the target and where the player last moved. */
+  walkProgress?: WalkProgress;
   /** True this frame when a key/joystick push into the river cannot move the player. */
   riverStuck?: boolean;
   jumpVelocity: number;
@@ -129,9 +129,8 @@ export function stepPlayer(state: PlayerControlState, dt: number): void {
   if (length > 0.05) {
     dx /= length;
     dz /= length;
-    // A step that changes nothing means the walk is blocked: the axis-separated
-    // walk reports "moved" when the free axis has a zero-length step, so only
-    // the position tells the truth.
+    // A step that changes nothing means the walk is blocked: only the
+    // position tells the truth, since a zero-length free-axis step still counts.
     const beforeX = player.position.x;
     const beforeZ = player.position.z;
     const step = WALK_SPEED * dt;
@@ -154,8 +153,7 @@ export function stepPlayer(state: PlayerControlState, dt: number): void {
         });
       }
       // A reroute never gives up sooner than a plain tap: it keeps sliding
-      // around an obstacle like main, and only stops when the walk moves
-      // nothing at all (both axes blocked).
+      // around an obstacle like main, and only stops when the walk moves nothing.
       updateReroute(state, moved, PLAYER_RADIUS, dt);
     }
   } else {

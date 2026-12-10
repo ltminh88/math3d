@@ -370,15 +370,26 @@ test('holding D at the default camera still shows the hint', async ({ page }, te
   await play(page);
   // North bank, no dragYaw: at the default yaw 0.57, D pushes toward the
   // river and away from the bridge, so the hint must come at once — not
-  // after sliding to the map corner. A 3 s wait is the bound: the old
-  // corner-slide took 10 s to show it, so a 60 s wait would pass that too.
+  // after sliding to the map corner. The gate is game space, not the clock:
+  // when the toast shows, the child must still be within 1 of the placed
+  // point (the old corner-slide drifted ~40 units before showing it, so it
+  // stays red there). The clock timeout is wide because SwiftShader can run
+  // ~1 frame/second on this machine.
   await page.evaluate(() => window.__game?.teleport(3.5, -6.2));
   await page.evaluate(() => window.__game?.settleCamera());
   await page.keyboard.down('d');
   try {
-    await expect(page.locator('#toast')).toContainText('Cầu ở phía trước', {
-      timeout: 3_000,
-    });
+    await expect
+      .poll(
+        async () => {
+          const text = (await page.locator('#toast').textContent()) ?? '';
+          if (!text.includes('Cầu ở phía trước')) return 999;
+          const pos = await playerPosition(page);
+          return Math.hypot(pos.x - 3.5, pos.z - -6.2);
+        },
+        { timeout: 60_000 },
+      )
+      .toBeLessThanOrEqual(1);
   } finally {
     await page.keyboard.up('d');
   }
@@ -393,12 +404,22 @@ test('holding the joystick at the default camera shows the hint on tablet', asyn
   await page.evaluate(() => window.__game?.settleCamera());
   // No dragYaw: at the default yaw 0.57, holding the stick down-right pushes
   // toward the river and away from the bridge (world joystick about (1, 0.5)).
-  // The hint must come at once, so the wait is 3 s, not 60 s (see the D-key case).
+  // The hint must come at once, so the gate is game space (see the D-key
+  // case): within 1 of the placed point when the toast shows, with a wide
+  // clock timeout.
   await holdJoystick(page, 7, 33);
   try {
-    await expect(page.locator('#toast')).toContainText('Cầu ở phía trước', {
-      timeout: 3_000,
-    });
+    await expect
+      .poll(
+        async () => {
+          const text = (await page.locator('#toast').textContent()) ?? '';
+          if (!text.includes('Cầu ở phía trước')) return 999;
+          const pos = await playerPosition(page);
+          return Math.hypot(pos.x - 3.5, pos.z - 6.2);
+        },
+        { timeout: 60_000 },
+      )
+      .toBeLessThanOrEqual(1);
   } finally {
     await page.mouse.up();
   }
