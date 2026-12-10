@@ -12,33 +12,43 @@
   ],
   [
    "set",
-   "math3d.lastRunItems",
-   "{\"<profile>:milo\":[2888997130]}"
+   "math3d.lastArea",
+   "{\"<profile>\":\"village\"}"
   ],
   [
    "set",
    "math3d.lastRunItems",
-   "{\"<profile>:milo\":[2888997130,2189361435]}"
+   "{\"<profile>:milo\":[999417204]}"
   ],
   [
    "set",
    "math3d.lastRunItems",
-   "{\"<profile>:milo\":[2189361435,2888997130]}"
+   "{\"<profile>:milo\":[999417204,2925537608]}"
   ],
   [
    "set",
    "math3d.lastRunItems",
-   "{\"<profile>:milo\":[2189361435,2888997130,1324974511]}"
+   "{\"<profile>:milo\":[999417204,2925537608,2189361435]}"
   ],
   [
    "set",
    "math3d.lastRunItems",
-   "{\"<profile>:milo\":[2189361435,1324974511,2888997130]}"
+   "{\"<profile>:milo\":[999417204,2925537608,2189361435,1324974511]}"
   ],
   [
    "set",
    "math3d.lastRunItems",
-   "{\"<profile>:milo\":[1324974511,2888997130,2189361435]}"
+   "{\"<profile>:milo\":[999417204,2925537608,2189361435,1324974511,3418063918]}"
+  ],
+  [
+   "set",
+   "math3d.lastRunItems",
+   "{\"<profile>:milo\":[999417204,2925537608,2189361435,1324974511,3418063918,2888997130]}"
+  ],
+  [
+   "set",
+   "math3d.lastArea",
+   "{\"<profile>\":\"garden\"}"
   ]
  ],
  "audio": [
