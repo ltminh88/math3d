@@ -38,7 +38,7 @@ jobs:
       - run: npm test
       - run: npm run build
 
-  # Eleven e2e jobs in parallel, sharded by load (see the matrix below). Each job
+  # Fourteen e2e jobs in parallel, sharded by load (see the matrix below). Each job
   # uploads its own test-results on failure.
   # Push to main only builds + unit-tests: the merged PR already ran e2e on the
   # merge ref. The daily schedule and workflow_dispatch run the full suite.
@@ -49,25 +49,30 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      # Shards follow the load: desktop + tablet-portrait run the full suite
-      # (desktop 3 shards; tablet-portrait 4, after its shard 2/3 took ~95 of the
-      # 120 minutes on slow runners); mobile + tablet-landscape skip viewport-independent specs
-      # (playwright.config.ts). tablet-landscape runs ~200 tests and reached the 120-minute cap
-      # on slow runners, so it is split in two. mobile-pixel grew to ~83 minutes in one job
-      # and was the slowest check on every PR, so it is split in two as well.
+      # Shards follow the load. desktop + tablet-portrait run the full suite; mobile +
+      # tablet-landscape skip viewport-independent specs (playwright.config.ts). History:
+      # tablet-landscape (~200 tests) reached the 120-minute cap on slow runners and was split;
+      # tablet-portrait went to four shards when one took ~95 minutes; mobile-pixel took ~83
+      # minutes in one job and was split in two. With ~100 tests a shard still ran 60-95
+      # minutes (one tablet-portrait shard held both the 10-minute garden leak spec and the
+      # 8-minute full chain), so desktop (4), tablet-portrait (5) and tablet-landscape (3)
+      # each got one more shard.
       matrix:
         include:
-          - { project: desktop-chromium, shard: 1, of: 3 }
-          - { project: desktop-chromium, shard: 2, of: 3 }
-          - { project: desktop-chromium, shard: 3, of: 3 }
-          - { project: tablet-portrait, shard: 1, of: 4 }
-          - { project: tablet-portrait, shard: 2, of: 4 }
-          - { project: tablet-portrait, shard: 3, of: 4 }
-          - { project: tablet-portrait, shard: 4, of: 4 }
+          - { project: desktop-chromium, shard: 1, of: 4 }
+          - { project: desktop-chromium, shard: 2, of: 4 }
+          - { project: desktop-chromium, shard: 3, of: 4 }
+          - { project: desktop-chromium, shard: 4, of: 4 }
+          - { project: tablet-portrait, shard: 1, of: 5 }
+          - { project: tablet-portrait, shard: 2, of: 5 }
+          - { project: tablet-portrait, shard: 3, of: 5 }
+          - { project: tablet-portrait, shard: 4, of: 5 }
+          - { project: tablet-portrait, shard: 5, of: 5 }
           - { project: mobile-pixel, shard: 1, of: 2 }
           - { project: mobile-pixel, shard: 2, of: 2 }
-          - { project: tablet-landscape, shard: 1, of: 2 }
-          - { project: tablet-landscape, shard: 2, of: 2 }
+          - { project: tablet-landscape, shard: 1, of: 3 }
+          - { project: tablet-landscape, shard: 2, of: 3 }
+          - { project: tablet-landscape, shard: 3, of: 3 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
