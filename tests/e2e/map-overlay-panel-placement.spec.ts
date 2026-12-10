@@ -36,7 +36,7 @@ async function expectPanelPlacement(page: Page): Promise<void> {
   const close = await page.locator('#close-map').boundingBox();
   if (!viewport || !panel || !close) throw new Error('map boxes missing');
   const { width, height } = viewport;
-  const side = width > 900 || (width > height && height <= 620);
+  const side = width > 900 || (width >= 720 && width > height && height <= 480);
   if (side) {
     // The canvas fits the map into the width left of a 360 px column.
     expect(panel.x).toBeGreaterThanOrEqual(width - 360);

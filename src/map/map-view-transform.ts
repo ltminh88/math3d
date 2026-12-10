@@ -47,11 +47,12 @@ export function fitWorldMapView(width: number, height: number, padding = 40): Ma
 }
 
 /** Whether the full-map overlay's region panel sits beside the map, as the CSS lays it out:
- *  wider than 900 px, or a short landscape screen at least 720 px wide (a phone turned
- *  sideways). Below that the panel would shrink the map under the bottom-sheet size, so the
- *  screen keeps the bottom sheet. */
+ *  wider than 900 px, or a phone turned sideways (landscape, at least 720 px wide and at most
+ *  480 px high). A narrower phone or a taller small window keeps the bottom sheet: beside the
+ *  panel its map would be smaller than above the sheet, and a window such as 800x600 would
+ *  lose its region names. */
 export function mapHasSidePanel(width: number, height: number): boolean {
-  return width > 900 || (width >= 720 && width > height && height <= 620);
+  return width > 900 || (width >= 720 && width > height && height <= 480);
 }
 
 /** Map px per world unit under which the name pills stay hidden: phones sit at 3.00 and

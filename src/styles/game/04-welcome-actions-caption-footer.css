@@ -28,8 +28,10 @@
   font-size: 14px;
   font-weight: 800;
 }
-/* A locked hint button fades so the child sees it is spent, not just reads it. */
-.text-button:disabled {
+/* The quiz's own hint button (bridge, practice and the daily item share it) fades once its
+   ladder is spent, so the child sees it is locked instead of only reading it. Other levels'
+   hint buttons keep their look. */
+#hint:disabled {
   opacity: 0.45;
   cursor: default;
 }

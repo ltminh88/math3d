@@ -1,6 +1,5 @@
 // Builds one 3-choice quiz question from a fact: the expression choices on the bridge, the
-// table forms in practice (which-fact, compare-sign, find-factor, count-on, groups). Moved
-// here from learning-quiz-adapter.ts so that file stays under two hundred lines.
+// table forms in practice (which-fact, compare-sign, find-factor, count-on, groups).
 import type { DistractorContext } from '../learning/distractor-classes';
 import { pickDistractors, placeAnswer } from '../learning/distractor-picker';
 import { expressionChoice } from '../learning/expression-choice';
@@ -42,7 +41,7 @@ export function buildQuizQuestion(key: FactKey, ctx: QuizQuestionContext, rng: R
     }));
     return { id: `m${a}_${b}`, factKey: key, a, b, answer: product, options, review };
   }
-  // Practice mode (R188): the same fact shows in several forms; the box gates
+  // Practice mode: the same fact shows in several forms; the box gates
   // the hard forms and the fact's `seen` list keeps the just-shown form away.
   const box = ctx.stat?.box ?? 1;
   const form: TableQuestionForm = pickTableForm('mul', box, b, key, ctx.stat?.seen, rng, ctx.avoid);

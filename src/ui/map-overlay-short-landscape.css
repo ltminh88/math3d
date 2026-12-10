@@ -1,8 +1,8 @@
-/* A phone turned sideways (at least 720 px wide): the region panel stands beside the map,
-   under the close button, as on wide screens (`mapHasSidePanel` fits the map into the space
-   left of it) instead of a bottom sheet over the lower half of the map; the title card
-   shrinks off the top of the map. Narrower screens keep the bottom sheet. */
-@media (max-height: 620px) and (min-width: 720px) and (orientation: landscape) {
+/* A phone turned sideways (at least 720 px wide, at most 480 px high): the region panel stands
+   beside the map, under the close button, as on wide screens (`mapHasSidePanel` fits the map
+   into the space left of it) instead of a bottom sheet over the lower half of the map; the
+   title card shrinks off the top of the map. Narrower or taller screens keep the bottom sheet. */
+@media (max-height: 480px) and (min-width: 720px) and (orientation: landscape) {
   #world-map .map-head {
     top: 14px;
     padding: 8px 14px;
