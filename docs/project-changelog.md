@@ -1,5 +1,13 @@
 # Project changelog
 
+## 2026-12-10 — The game opens where the child last stood (owner decision Q58)
+
+- After a reload or a language change the child no longer starts at the village: the game
+  opens at the gate of the area they last stood in. Only the area is remembered, on this
+  device and per child (never in a save code); a child who has not crossed the bridge, or a
+  journey started over, still opens at the village. Coming back from the menu without a
+  reload keeps the exact spot.
+
 ## 2026-12-09 — A new run avoids the questions of the previous run
 
 - Playing a lesson, today's practice, a map stage, the Milo bridge or an English stage again

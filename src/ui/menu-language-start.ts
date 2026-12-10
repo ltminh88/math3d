@@ -10,6 +10,7 @@ import { th } from './english/english-home-strings';
 import { gameState, getWorld } from './game-state';
 import { refreshHud } from './hud';
 import { byId, icon } from './icons';
+import { placePlayerAtLastArea } from './last-area-restore';
 import { landOnEnglishHome, mathAllowed, openEnglishHome } from './learner-landing';
 import { closeMap, drawMinimap } from './map-overlay';
 import { saveAvatar, saveGameMeta } from './progress-sync';
@@ -33,6 +34,7 @@ export function startAdventure(): void {
   world.active = true;
   world.paused = false;
   world.setAvatar(gameState.progress.avatar);
+  placePlayerAtLastArea();
   byId('welcome').hidden = true;
   byId('hud').hidden = false;
   byId('area-label').hidden = false;
