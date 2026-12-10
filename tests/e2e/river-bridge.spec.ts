@@ -191,7 +191,11 @@ async function holdJoystick(page: Page, dx = 5, dy = -34): Promise<void> {
   const startY = box.y + box.height / 2;
   await page.mouse.move(startX, startY);
   await page.mouse.down();
-  await page.mouse.move(startX + dx, startY + dy, { steps: 5 });
+  // One jump, not a stepped drag: each step is a round-trip on a slow
+  // machine, and the child slides along the bank while the stick is still
+  // travelling — the default-camera hint test measures drift from the placed
+  // point, so the stick must be at its offset before the child has slid far.
+  await page.mouse.move(startX + dx, startY + dy, { steps: 1 });
 }
 
 /** Waits until the player stands within 1 unit of (x, z) — the route itself, not just the area. */
