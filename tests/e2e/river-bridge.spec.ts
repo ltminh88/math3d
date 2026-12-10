@@ -198,6 +198,50 @@ async function holdJoystick(page: Page, dx = 5, dy = -34): Promise<void> {
   await page.mouse.move(startX + dx, startY + dy, { steps: 1 });
 }
 
+/**
+ * Records the player's drift from (sx, sz) at the exact moment the toast
+ * first shows the river hint. A MutationObserver on the toast (always in the
+ * DOM, hidden until a message shows) reads the position in the same page task
+ * that sees the hint text, so a fast machine cannot slide the child past 1
+ * unit between the toast appearing and the test reading the position — the old
+ * poll read the toast, then the position in a separate round-trip, and the
+ * child slid ~6 units/second in between. Install BEFORE holding the
+ * key/joystick, then poll for the recorded value.
+ */
+async function armToastDrift(page: Page, sx: number, sz: number): Promise<void> {
+  await page.evaluate(
+    ({ x, z }) => {
+      const toast = document.querySelector('#toast');
+      if (!toast) throw new Error('no toast element');
+      if ((toast.textContent ?? '').includes('Cầu ở phía trước')) {
+        throw new Error('hint already showing before the input is held');
+      }
+      const win = window as unknown as { __toastDrift?: number };
+      win.__toastDrift = undefined;
+      const record = () => {
+        if (win.__toastDrift !== undefined) return;
+        if (!(toast.textContent ?? '').includes('Cầu ở phía trước')) return;
+        const p = window.__parity?.player.position;
+        if (!p) return;
+        win.__toastDrift = Math.hypot(p.x - x, p.z - z);
+      };
+      record();
+      new MutationObserver(record).observe(toast, {
+        attributes: true,
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+    },
+    { x: sx, z: sz },
+  );
+}
+
+/** The drift recorded by armToastDrift, undefined until the toast shows the hint. */
+async function toastDrift(page: Page): Promise<number | undefined> {
+  return page.evaluate(() => (window as unknown as { __toastDrift?: number }).__toastDrift);
+}
+
 /** Waits until the player stands within 1 unit of (x, z) — the route itself, not just the area. */
 async function waitForPosition(page: Page, x: number, z: number): Promise<void> {
   await expect
@@ -377,22 +421,17 @@ test('holding D at the default camera still shows the hint', async ({ page }, te
   // after sliding to the map corner. The gate is game space, not the clock:
   // when the toast shows, the child must still be within 1 of the placed
   // point (the old corner-slide drifted ~40 units before showing it, so it
-  // stays red there). The clock timeout is wide because SwiftShader can run
-  // ~1 frame/second on this machine.
+  // stays red there). The drift is recorded by a MutationObserver at the
+  // moment the toast shows, not read by the poll afterwards. The clock
+  // timeout is wide because SwiftShader can run ~1 frame/second on this
+  // machine.
   await page.evaluate(() => window.__game?.teleport(3.5, -6.2));
   await page.evaluate(() => window.__game?.settleCamera());
+  await armToastDrift(page, 3.5, -6.2);
   await page.keyboard.down('d');
   try {
     await expect
-      .poll(
-        async () => {
-          const text = (await page.locator('#toast').textContent()) ?? '';
-          if (!text.includes('Cầu ở phía trước')) return 999;
-          const pos = await playerPosition(page);
-          return Math.hypot(pos.x - 3.5, pos.z - -6.2);
-        },
-        { timeout: 60_000 },
-      )
+      .poll(async () => (await toastDrift(page)) ?? 999, { timeout: 60_000 })
       .toBeLessThanOrEqual(1);
   } finally {
     await page.keyboard.up('d');
@@ -410,19 +449,13 @@ test('holding the joystick at the default camera shows the hint on tablet', asyn
   // toward the river and away from the bridge (world joystick about (1, 0.5)).
   // The hint must come at once, so the gate is game space (see the D-key
   // case): within 1 of the placed point when the toast shows, with a wide
-  // clock timeout.
+  // clock timeout. The drift is recorded by a MutationObserver at the moment
+  // the toast shows, not read by the poll afterwards.
+  await armToastDrift(page, 3.5, 6.2);
   await holdJoystick(page, 7, 33);
   try {
     await expect
-      .poll(
-        async () => {
-          const text = (await page.locator('#toast').textContent()) ?? '';
-          if (!text.includes('Cầu ở phía trước')) return 999;
-          const pos = await playerPosition(page);
-          return Math.hypot(pos.x - 3.5, pos.z - 6.2);
-        },
-        { timeout: 60_000 },
-      )
+      .poll(async () => (await toastDrift(page)) ?? 999, { timeout: 60_000 })
       .toBeLessThanOrEqual(1);
   } finally {
     await page.mouse.up();

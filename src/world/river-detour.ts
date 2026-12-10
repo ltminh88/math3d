@@ -13,6 +13,12 @@ const DETOUR_MARGIN = 0.1;
  * 2 s, so it stops; a real slide along an obstacle moves far more. */
 const PROGRESS_EPS = 0.01;
 
+/** The same radius on a leg with waypoints after it (the walk to a bridge
+ * mouth): the child can oscillate 0.1–0.3 around a gate post at dt 0.05, so
+ * the guard still ends it after 2 s. The final leg keeps the tight radius,
+ * so it never stops sooner than a plain tap on main. */
+const PROGRESS_EPS_NON_FINAL = 0.5;
+
 /** Simulated seconds without moving more than PROGRESS_EPS before a walk ends. */
 const PROGRESS_STALE_SECONDS = 2;
 
@@ -76,9 +82,12 @@ export function updateReroute(
   const p = state.player.position;
   const target = state.destination;
   const prog = state.walkProgress;
+  // A leg with waypoints after it tolerates the 0.1–0.3 gate-post oscillation;
+  // the final leg keeps the tight radius so it never stops sooner than main.
+  const eps = state.waypoints.length === 0 ? PROGRESS_EPS : PROGRESS_EPS_NON_FINAL;
   if (!prog || prog.target !== target) {
     state.walkProgress = { target, x: p.x, z: p.z, staleSeconds: 0 };
-  } else if (Math.hypot(p.x - prog.x, p.z - prog.z) > PROGRESS_EPS) {
+  } else if (Math.hypot(p.x - prog.x, p.z - prog.z) > eps) {
     prog.x = p.x;
     prog.z = p.z;
     prog.staleSeconds = 0;
