@@ -6,6 +6,7 @@ import { getLegacyLanguage, translateLongText } from '../i18n/legacy-translator'
 import { visibleLevelGates } from '../levels/shared/visible-level-gates';
 import { icon } from './icons';
 import { ts } from './save-code-strings';
+import { twc } from './world-caption-strings';
 
 /** Regions with a floating world label (all but the starting village). */
 export const LABELED_REGIONS: readonly Region[] = REGIONS.filter((r) => r.id !== 'village');
@@ -32,7 +33,7 @@ export const gameShellHtml = (): string => `
       <button id="import-save-code" class="text-button">${icon('save')} ${ts('importButton')}</button>
       <div class="welcome-notes"><span>✦ Học qua những chuyến đi</span><span>Không giới hạn thời gian</span></div>
     </section>
-    <div id="world-caption" class="world-caption"><span>0${(REGIONS.at(-1) as Region).world}</span><div>Vương Quốc Cửu Chương<small>${REGIONS.length} vùng đất · Bảng ×2 – ×10</small></div></div>
+    <div id="world-caption" class="world-caption"><span>0${(REGIONS.at(-1) as Region).world}</span><div>${twc('kingdom')}<small>${twc('regions', { count: REGIONS.length })}</small></div></div>
     <div id="hud" class="hud" hidden>
       <div class="hud-left">
         <div class="player-card"><span id="avatar-face" class="avatar-face">👦</span><div class="player-info"><strong><span id="player-name">Nhà thám hiểm</span> <span class="level-badge" title="Cấp độ"><span id="level">1</span></span></strong><div class="xp-track" role="progressbar" aria-label="Tiến độ cấp độ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="xp-fill"></i></div><small id="xp-text">0 / 100 XP</small></div><div id="wallet" class="wallet" title="Xu Toán · Xu tiếng Anh"><span class="coin-row"><span class="coin-t">${icon('coinT')}</span><strong id="coins">0</strong></span><span class="coin-sep" aria-hidden="true">·</span><span class="coin-row"><span class="coin-e">${icon('coinE')}</span><strong id="ecoins">0</strong></span></div></div>
