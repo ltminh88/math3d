@@ -10,6 +10,7 @@ import { areaText } from '../map/area-display-text';
 import { LABELED_REGIONS } from './dom-template';
 import { gameState, getWorld } from './game-state';
 import { byId } from './icons';
+import { rememberCurrentArea } from './last-area-game-hooks';
 import { showToast } from './toast-and-persist';
 
 const VLM_LABEL_AT = new Vector3(-3, 3.5, 1.5);
@@ -98,6 +99,7 @@ export function updateCurrentArea(): void {
   if (region.id === gameState.currentRegionId) return;
   const firstCheck = gameState.currentRegionId === '';
   gameState.currentRegionId = region.id;
+  rememberCurrentArea(region.id);
   byId('area-icon').textContent = region.icon;
   byId('area-name').textContent = areaText(region, 'name');
   byId('area-sub').textContent = areaText(region, 'subtitle');

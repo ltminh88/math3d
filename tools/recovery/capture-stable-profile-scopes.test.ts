@@ -36,6 +36,18 @@ describe('stable profile scopes in parity captures', () => {
     expect(stableStorage({ 'math3d.settings': value })).toEqual({ 'math3d.settings': value });
   });
 
+  it('makes the last-area map equal across profile ids and keeps the area visible', () => {
+    const city = (id: string) => JSON.stringify({ [id]: 'city' });
+    expect(stableStoredValue('math3d.lastArea', city(A))).toBe('{"<profile>":"city"}');
+    expect(stableStoredValue('math3d.lastArea', city(B))).toBe('{"<profile>":"city"}');
+    expect(stableStoredValue('math3d.lastArea', JSON.stringify({ [A]: 'tower' }))).toBe(
+      '{"<profile>":"tower"}',
+    );
+    expect(stableStorageWrites([['set', 'math3d.lastArea', city(A)]])).toEqual([
+      ['set', 'math3d.lastArea', '{"<profile>":"city"}'],
+    ]);
+  });
+
   it('normalises snapshot values and set writes, keeps remove and clear as they are', () => {
     const value = lastRun(A, [7]);
     expect(stableStorage({ 'math3d.lastRunItems': value })).toEqual({
