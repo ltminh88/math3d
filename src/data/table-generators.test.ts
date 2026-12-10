@@ -137,9 +137,15 @@ const ORACLE: Record<(typeof TABLE_SKILLS)[number], (item: DataItem, tier: Skill
   },
 };
 
+// Each sweep checks 3000 generated items and takes under a second alone, but passes the 5 s
+// default when the whole suite runs in parallel on a busy machine.
+const HEAVY_SWEEP_MS = 20_000;
+
 describe('table generators', () => {
   for (const skillId of TABLE_SKILLS)
-    it(`${skillId}: exact answers, unique options, numbers <= 999, deterministic`, () => {
+    it(`${skillId}: exact answers, unique options, numbers <= 999, deterministic`, {
+      timeout: HEAVY_SWEEP_MS,
+    }, () => {
       for (const tier of [1, 2, 3] as SkillTier[])
         for (let seed = 0; seed < 1000; seed++) {
           const item = dataItemForSkill(skillId, mulberry32(seed), tier);
