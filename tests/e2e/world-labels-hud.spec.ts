@@ -1,8 +1,7 @@
 // World labels must never draw over the HUD: on iPad portrait the English Island gate
 // label landed under the "Luyện tập hôm nay" button at the village start. At spawn, no
-// visible world label may intersect any HUD panel, and the VLM label must stay visible
-// (the parity scenario tap-to-milo taps it). A label in the empty gap between the
-// joystick and the buttons must also stay visible — the gap is not HUD chrome.
+// visible world label may intersect any HUD panel, and the VLM label must stay visible;
+// a label in the gap between joystick and buttons must also stay visible (not HUD chrome).
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
 
@@ -112,10 +111,8 @@ test('no world label overlaps the HUD at the village start', async ({ page }, te
   ).toBe(true);
 });
 
-// At 810x1080 the HUD column covers a third of the width and sits above the world
-// labels (z-index), so a label that only peeks out from behind the quest card is
-// still a bug: the child cannot read it. No label that is currently shown may
-// intersect any card or button of .hud-left, even by a single pixel.
+// At 810x1080 the HUD column sits above the world labels (z-index), so a label
+// that only peeks out from behind the quest card is still a bug: unreadable.
 test('no visible label peeks out from behind the quest card at 810x1080', async ({
   page,
 }, testInfo) => {
@@ -147,6 +144,9 @@ test('no visible label peeks out from behind the quest card at 810x1080', async 
     return { labels: labels.map((l) => l.id), cards: cards.map((c) => c.id), overlaps };
   });
   await page.screenshot({ path: testInfo.outputPath('world-labels-quest-card.png') });
+  // The overlap check passes even if every label is hidden, so assert VLM is on screen.
+  expect(check.labels.length, 'at least one world label is visible').toBeGreaterThan(0);
+  expect(check.labels).toContain('milo-label');
   expect(
     check.overlaps,
     `visible labels overlapping .hud-left: ${JSON.stringify(check.overlaps)} (labels: ${JSON.stringify(check.labels)}, cards: ${JSON.stringify(check.cards)})`,
