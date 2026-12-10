@@ -1,10 +1,10 @@
 // Pure box math for world labels: where a label sits on screen, whether it touches HUD
-// chrome, and whether it stays hidden, with a margin so a label at a blocker's edge
-// does not flicker as the camera moves. No DOM here; the caller supplies sizes (a label
-// hidden from the first frame reports 0x0, so the caller passes its cached size).
-// The hide/show margins differ on purpose: a visible label hides when it comes within
-// HIDE_MARGIN of a blocker, and a hidden one only shows again once it is SHOW_MARGIN
-// clear, so the band between the two margins keeps the current state.
+// chrome, and whether it stays hidden. A visible label hides only when it really overlaps
+// a blocker — a label 1 px clear of a button is fully readable, so hiding it would be
+// wrong. A hidden label only shows again once it is SHOW_MARGIN clear, so the band
+// between the two keeps the current state and the label does not flicker as the camera
+// moves. No DOM here; the caller supplies sizes (a label hidden from the first frame
+// reports 0x0, so the caller passes its cached size).
 
 /** A label's anchor relative to its projected point: fractions of its own size, plus a lift. */
 export interface LabelOffset {
@@ -55,15 +55,15 @@ export function overlaps(box: Box, blockers: readonly Box[], margin: number): bo
   return blockers.some((b) => intersects(grown, b));
 }
 
-/** Hide a visible label when it comes within this many px of HUD chrome. */
-export const HIDE_MARGIN = 4;
+/** Hide a visible label only when it really overlaps HUD chrome (no margin). */
+export const HIDE_MARGIN = 0;
 /** Show a hidden label again only once it is this far clear of HUD chrome. */
 export const SHOW_MARGIN = 12;
 
 /**
  * Whether the label stays hidden by HUD overlap, with hysteresis: a visible label
- * hides within HIDE_MARGIN, a hidden one only shows once SHOW_MARGIN clear, and the
- * band between the two margins keeps the current state.
+ * hides only on a real overlap, a hidden one only shows once SHOW_MARGIN clear, and
+ * the band between the two keeps the current state.
  */
 export function decideHiddenByOverlap(
   box: Box,

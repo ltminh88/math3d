@@ -92,11 +92,21 @@ describe('decideHiddenByOverlap', () => {
   const blocker = { x: 100, y: 100, w: 50, h: 50 };
   const far = { x: 0, y: 0, w: 10, h: 10 };
   const touching = { x: 90, y: 90, w: 20, h: 20 };
-  // Within the show margin (12 px) but outside the hide margin (4 px): 8 px clear.
+  // Within the show margin (12 px) but clear of the blocker: 8 px clear.
   const near = { x: 80, y: 100, w: 12, h: 10 };
+  // 1 px of real overlap with the blocker.
+  const overlap1px = { x: 99, y: 100, w: 10, h: 10 };
+  // 5 px clear: inside the dead band, so a hidden label stays hidden.
+  const clear5px = { x: 85, y: 100, w: 10, h: 10 };
+  // 13 px clear: outside the show margin, so a hidden label shows again.
+  const clear13px = { x: 77, y: 100, w: 10, h: 10 };
 
-  it('hides a visible label that comes within the hide margin', () => {
+  it('hides a visible label that really overlaps a blocker', () => {
     expect(decideHiddenByOverlap(touching, [blocker], false)).toBe(true);
+  });
+
+  it('hides a visible label on a 1 px overlap', () => {
+    expect(decideHiddenByOverlap(overlap1px, [blocker], false)).toBe(true);
   });
 
   it('keeps a visible label that is clear', () => {
@@ -104,10 +114,18 @@ describe('decideHiddenByOverlap', () => {
   });
 
   it('keeps a visible label that is only within the show margin (dead band)', () => {
-    // 8 px clear sits between the hide margin (4) and the show margin (12).
+    // 8 px clear sits between the hide margin (0) and the show margin (12).
     expect(overlaps(near, [blocker], HIDE_MARGIN)).toBe(false);
     expect(overlaps(near, [blocker], SHOW_MARGIN)).toBe(true);
     expect(decideHiddenByOverlap(near, [blocker], false)).toBe(false);
+  });
+
+  it('keeps a hidden label hidden while it is only 5 px clear', () => {
+    expect(decideHiddenByOverlap(clear5px, [blocker], true)).toBe(true);
+  });
+
+  it('shows a hidden label once it is 13 px clear', () => {
+    expect(decideHiddenByOverlap(clear13px, [blocker], true)).toBe(false);
   });
 
   it('keeps a hidden label hidden until it is clear by the show margin', () => {
@@ -120,5 +138,14 @@ describe('decideHiddenByOverlap', () => {
 
   it('hides a hidden label that is still touching', () => {
     expect(decideHiddenByOverlap(touching, [blocker], true)).toBe(true);
+  });
+
+  it('keeps the VLM label visible 1.4 px clear of the lesson button', () => {
+    // Measured on mobile-pixel at (-3, -1): the VLM label box is 128–214 x 367–411
+    // and the lesson button is 14–127 x 349–393, so the label is 1.4 px clear and
+    // fully readable — the old 4 px hide margin hid it and broke the touch test.
+    const label = { x: 128.36, y: 366.85, w: 86, h: 44 };
+    const lessonButton = { x: 14, y: 349, w: 113, h: 44 };
+    expect(decideHiddenByOverlap(label, [lessonButton], false)).toBe(false);
   });
 });
