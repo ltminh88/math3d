@@ -28,6 +28,11 @@
   font-size: 14px;
   font-weight: 800;
 }
+/* A locked hint button fades so the child sees it is spent, not just reads it. */
+.text-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
 /* The hint-offer nudge animates this span (the 💡), not the button itself, so the
    button's box never moves while it bounces. Inline-block so transform applies. */
 .text-button .hint-nudge {

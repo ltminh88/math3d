@@ -56,3 +56,21 @@ test('wrong answers climb the same ladder and also close it', async ({ page }, i
   await expect(page.locator('#hint')).toBeDisabled();
   await expect(page.locator('#hint')).toContainText('Đã xem hết gợi ý');
 });
+
+test('after the hint button locks, keys 1-3 still answer and taps still answer', async ({
+  page,
+}, info) => {
+  const touch = isTouch(info);
+  await openBridgeQuiz(page, touch);
+  const hint = page.locator('#hint');
+  for (let i = 0; i < 3; i++) {
+    await expect(hint).toBeEnabled();
+    await press(hint, touch);
+  }
+  await expect(hint).toBeDisabled();
+  // The locked button keeps the focus it had; keys and taps must still reach the answers.
+  const first = page.locator('.answers .answer').first();
+  if (touch) await first.tap();
+  else await page.keyboard.press('1');
+  await expect(first).toBeDisabled();
+});

@@ -7,7 +7,7 @@ import { BRIDGE_SEGMENTS } from '../config/world-constants';
 import { levelForXp } from '../game/xp-levels';
 import { translateLongText, translateText } from '../i18n/legacy-translator';
 import { questionReward } from '../learning/scoring';
-import { hintText } from '../quiz/hint-text';
+import { hintExhausted, hintText } from '../quiz/hint-text';
 import type { Question } from '../quiz/question-types';
 import {
   BRIDGE_SEGMENTS_PER_CORRECT,
@@ -33,7 +33,7 @@ export function renderHint(): void {
   if (!question) return;
   const area = byId('hint-area');
   area.hidden = false;
-  if (gameState.hintLevel >= HINT_RUNGS) closeHintButton();
+  if (hintExhausted(question, gameState.hintLevel, HINT_RUNGS)) lockHintButton();
   if (question.word) {
     const p = document.createElement('p');
     p.textContent = wordProblemHint(question, gameState.hintLevel);
@@ -45,7 +45,7 @@ export function renderHint(): void {
   );
 }
 
-function closeHintButton(): void {
+export function lockHintButton(): void {
   const button = byId<HTMLButtonElement>('hint');
   button.disabled = true;
   button.innerHTML = `${icon('help')} ${tq('hintsUsedUp')}`;
