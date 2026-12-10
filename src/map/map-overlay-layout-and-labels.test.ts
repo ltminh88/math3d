@@ -81,11 +81,13 @@ describe('world map overlay layout', () => {
     }
   });
 
-  it('every size in the table shows the names the old map shows, at a map no smaller', () => {
-    // [width, height, labels shown, side panel]: phones hide the names, every other size
-    // shows all thirteen; narrow landscape phones keep the bottom sheet so the map stays
-    // as large as the old one. Only a phone turned sideways (up to 480 px high) gets the
-    // side panel: a small window such as 800x600 keeps the bottom sheet and its names.
+  it('every size in the table has its names and panel side, at a map no smaller than the old one', () => {
+    // [width, height, labels shown, side panel]. Names show only where they fit without
+    // covering each other (map scale 3.2 and up): phones and a low window such as 760x500
+    // hide them, where the old map drew all thirteen in a pile. Narrow landscape phones keep
+    // the bottom sheet so the map stays as large as the old one. Only a phone turned sideways
+    // (up to 480 px high) gets the side panel: a small window such as 800x600 keeps the
+    // bottom sheet and its names.
     const table: readonly (readonly [number, number, boolean, boolean])[] = [
       [412, 839, false, false],
       [839, 412, false, true],
