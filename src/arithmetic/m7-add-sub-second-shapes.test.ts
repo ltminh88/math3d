@@ -54,9 +54,15 @@ const OLD_AND_NEW: Record<string, readonly [string, readonly string[]]> = {
   'add-sub-match': ['matchAddSub', ['matchMailbox']],
 };
 
+// The two add-sub-match sweeps draw every tier's items and take about a second alone, but
+// pass the 5 s default when the whole suite runs in parallel on a busy machine.
+const HEAVY_SWEEP_MS = 20_000;
+
 describe('M7 add/sub second shapes', () => {
   for (const [id, [oldKey, newKeys]] of Object.entries(OLD_AND_NEW))
-    it(`${id}: the old and the new shape both appear at every tier`, () => {
+    it(`${id}: the old and the new shape both appear at every tier`, {
+      ...(id === 'add-sub-match' ? { timeout: HEAVY_SWEEP_MS } : {}),
+    }, () => {
       for (const tier of TIERS) {
         const keys = new Set(drawAll(id, tier).map((i) => i.story.key));
         expect(keys.has(oldKey), `${id} t${tier}`).toBe(true);
@@ -175,7 +181,9 @@ describe('M7 add/sub second shapes', () => {
       }
   });
 
-  it('match mailbox: every letter goes to the mailbox with its result', () => {
+  it('match mailbox: every letter goes to the mailbox with its result', {
+    timeout: HEAVY_SWEEP_MS,
+  }, () => {
     for (const tier of TIERS)
       for (const item of drawAll('add-sub-match', tier)) {
         if (item.story.key !== 'matchMailbox') continue;
