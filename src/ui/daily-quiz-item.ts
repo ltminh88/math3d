@@ -5,12 +5,14 @@
 import { BRIDGE_SEGMENTS } from '../config/world-constants';
 import { COINS_PER_CORRECT, coinsPopText, questionReward } from '../learning/scoring';
 import type { QuestionOutcome } from '../learning/session-recorder';
+import { hintExhausted } from '../quiz/hint-text';
 import type { Question } from '../quiz/question-types';
 import { tableQuestionFingerprint, tableQuestionSolved } from '../quiz/table-question-forms';
 import { td } from './daily-practice-strings';
 import { dailyQuizHintHtml } from './daily-quiz-hint-html';
 import { gameState } from './game-state';
 import { byId } from './icons';
+import { lockHintButton } from './quiz-answer';
 import { quizBodyHtml } from './quiz-dialog-templates';
 
 export interface DailyQuizCallbacks {
@@ -58,6 +60,7 @@ export function mountQuizItem(
     const area = byId('hint-area');
     area.hidden = false;
     area.innerHTML = dailyQuizHintHtml(question, hintLevel);
+    if (hintExhausted(question, hintLevel, 3)) lockHintButton();
   };
   const feedback = (text: string, tone: 'success' | 'gentle') => {
     const el = byId('feedback');

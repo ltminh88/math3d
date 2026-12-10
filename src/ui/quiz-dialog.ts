@@ -8,7 +8,7 @@ import { closeDialog, openDialog } from './dialog';
 import { gameState } from './game-state';
 import { byId } from './icons';
 import { nextQuizQuestion } from './progress-sync';
-import { answerQuestion, renderHint } from './quiz-answer';
+import { answerQuestion, HINT_RUNGS, renderHint } from './quiz-answer';
 import { quizBodyHtml } from './quiz-dialog-templates';
 import './quiz-touch-and-word-problem.css';
 import { showToast } from './toast-and-persist';
@@ -36,7 +36,7 @@ export function openQuiz(mode: QuizMode, lastKey = ''): void {
     button.onclick = () => answerQuestion(Number(button.dataset.value), button);
   }
   byId('hint').onclick = () => {
-    gameState.hintLevel = Math.min(3, gameState.hintLevel + 1);
+    gameState.hintLevel = Math.min(HINT_RUNGS, gameState.hintLevel + 1);
     renderHint();
   };
   byId('next-question').onclick = () => {

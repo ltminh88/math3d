@@ -46,9 +46,27 @@ export function fitWorldMapView(width: number, height: number, padding = 40): Ma
   };
 }
 
-/** Full-map overlay view: side panel on wide (> 820 px) canvases, bottom sheet otherwise. */
+/** Whether the full-map overlay's region panel sits beside the map, as the CSS lays it out:
+ *  wider than 900 px, or a phone turned sideways (landscape, at least 720 px wide and at most
+ *  480 px high). A narrower phone or a taller small window keeps the bottom sheet: beside the
+ *  panel its map would be smaller than above the sheet, and a window such as 800x600 would
+ *  lose its region names. */
+export function mapHasSidePanel(width: number, height: number): boolean {
+  return width > 900 || (width >= 720 && width > height && height <= 480);
+}
+
+/** Map px per world unit under which the name pills stay hidden: phones sit at 3.00 and
+ *  below, while the narrowest screen that still shows names sits at 3.33. */
+const MIN_LABEL_SCALE = 3.2;
+
+/** Whether the full map draws region name pills at this canvas size. */
+export function mapShowsLabels(width: number, height: number): boolean {
+  return computeWorldMapView(width, height).scale >= MIN_LABEL_SCALE;
+}
+
+/** Full-map overlay view: room for the side panel or the bottom sheet (`mapHasSidePanel`). */
 export function computeWorldMapView(width: number, height: number): MapView {
-  const wide = width > 820;
+  const wide = mapHasSidePanel(width, height);
   const view = fitWorldMapView(
     wide ? width - 360 : width,
     wide ? height : height * 0.62,
