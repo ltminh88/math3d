@@ -5,6 +5,9 @@
 // earlier things). The three stickers and the three places are all clearly unlike, so only the
 // commanded pair is right.
 
+/** Place-sticker needs stage 2: the Starter teaches no pictured thing to put anywhere. */
+export const PLACE_STICKER_FIRST_STAGE = 2;
+
 export type PlaceStickerRelation = 'in' | 'on' | 'under' | 'next to';
 
 export interface PlaceStickerPlace {

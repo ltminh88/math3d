@@ -6,11 +6,11 @@ import {
   LOOK_WB_LAST_STAGE,
   NUMBER_PICTURES_STAGES,
   PICTURE_FILL_UNITS,
-  PLACE_STICKER_FIRST_STAGE,
   SENTENCE_BUILDER_FIRST_STAGE,
   SENTENCE_MATCH_FIRST_STAGE,
   WORD_SEARCH_GRID_SIZES,
 } from './look-wb-kind-support';
+import { PLACE_STICKER_FIRST_STAGE } from './look-wb-place-sticker';
 import { lookWbUnitForStage } from './look-wb-units';
 
 const STAGES = Array.from({ length: LOOK_WB_LAST_STAGE }, (_, i) => i + 1);

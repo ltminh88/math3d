@@ -1,5 +1,5 @@
 // The round script of every LOOK workbook stage, following the workbook's lesson rhythm (L1 Words
-// ×2, L2 place-sticker, L3 Reading ×2, L4 Grammar, L5 Phonics, L6 Value). A kind a stage cannot
+// ×2, L2 Grammar, L3 Reading ×2, L4 Grammar, L5 Phonics, L6 Value). A kind a stage cannot
 // run (look-wb-kind-support.ts) is swapped for one it can. No script uses a plain fill or word
 // order: without a picture every option of a fill can be true, and a hint can place a short
 // sentence's tiles until only one is left, which would pay for help.
@@ -49,17 +49,19 @@ const STARTER_SCRIPT: readonly EnglishScriptSlot[] = [
 ];
 
 /**
- * A lesson: L2 puts a sticker where the command says; L3 numbers a picture story from stage 6
- * (before that, a spelling: few things are taught yet, so a second true/false check would repeat
- * them); L5 picks the first letter of a unit word in U1–U6, spells in U7–U12.
+ * A lesson: L2 is a picture fill where the unit's sentences can make one; where they cannot, the
+ * second true/false check gives its round to place-sticker (a new form only replaces a duplicated
+ * old one). L3 numbers a picture story from stage 6 (before that, a spelling); L5 picks the first
+ * letter of a unit word in U1–U6, spells in U7–U12.
  */
 function lessonScript(unit: number, stage: number): EnglishScriptSlot[] {
   const words = lookWordsSkill(unit);
+  const grammar = hasPictureFill(unit) ? pictureFill(unit) : PLACE_STICKER;
   const reading = canNumberPictures(stage) ? NUMBER_PICTURES : SPELL;
   return [
     slot(words, 'match-pairs'),
     slot(words, 'listen-pick-picture'),
-    PLACE_STICKER,
+    grammar,
     reading,
     SENTENCE_MATCH,
     TRUE_FALSE,

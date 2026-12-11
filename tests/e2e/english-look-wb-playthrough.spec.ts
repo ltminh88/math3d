@@ -111,7 +111,7 @@ test('workbook stage 2 (U1) plays its lesson script to the end', async ({ page }
   await playToEnd(page, presser(info), 2, [
     'match-pairs',
     'listen-pick-picture',
-    'place-sticker',
+    'fill-pattern',
     'order-words',
     'match-pairs',
     'true-false',

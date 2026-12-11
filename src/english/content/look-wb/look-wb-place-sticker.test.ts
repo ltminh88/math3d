@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { lookWordByName } from '../look/look-units';
 import { splitByLessonUnit } from './look-wb-item-rules';
-import { PLACE_STICKER_FIRST_STAGE } from './look-wb-kind-support';
 import { lookAlike } from './look-wb-look-alike-families';
 import {
+  PLACE_STICKER_FIRST_STAGE,
   PLACE_STICKER_SCENES,
   placeStickerInstruction,
   placeStickerPhrase,

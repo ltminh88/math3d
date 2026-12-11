@@ -8,11 +8,11 @@ import {
   LOOK_WB_LAST_STAGE,
   NUMBER_PICTURES_STAGES,
   PICTURE_FILL_UNITS,
-  PLACE_STICKER_FIRST_STAGE,
   SENTENCE_BUILDER_FIRST_STAGE,
   SENTENCE_MATCH_FIRST_STAGE,
   WORD_SEARCH_GRID_SIZES,
 } from './look-wb-kind-support';
+import { PLACE_STICKER_FIRST_STAGE } from './look-wb-place-sticker';
 import { LOOK_WB_UNITS, lookWbUnitForStage } from './look-wb-units';
 
 const STAGES = Array.from({ length: LOOK_WB_LAST_STAGE }, (_, i) => i + 1);
@@ -118,7 +118,7 @@ describe('LOOK workbook stage scripts', () => {
     expect(kinds(2)).toEqual([
       'en-look-u1-words/match-pairs',
       'en-look-u1-words/listen-pick-picture',
-      'en-lwb-place-sticker/place-sticker',
+      'en-look-u1-pattern/fill-pattern+picture',
       'en-lwb-spell/order-words',
       'en-lwb-sentence-match/match-pairs',
       'en-lwb-true-false/true-false',
