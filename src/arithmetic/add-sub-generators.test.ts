@@ -601,6 +601,18 @@ function renderedNumbers(text: string): number[] {
   return text.replace(/[  ]/g, '').match(/\d+/g)?.map(Number) ?? [];
 }
 
+/** The two-step story keys: has a, buys b, then buys c more / gives c away.
+ *  Step 1 asks for the amount after the first purchase, so it must name that
+ *  purchase — "after buying more" is ambiguous when the story buys twice. */
+const TWO_STEP_KEYS = [
+  'wpTwoStepAdd',
+  'wpTwoStepLeft',
+  'wpTwoStepLeftOut',
+  'wpTwoStepLeftLend',
+  'wpTwoStepLeftHandout',
+  'wpTwoStepLeftSell',
+] as const;
+
 describe('arithmetic add/sub word-problem contexts', () => {
   it('a word problem with any number ≥ 1000 uses a big-number context, never a personal noun', () => {
     setLanguage('vi');
@@ -637,6 +649,23 @@ describe('arithmetic add/sub word-problem contexts', () => {
             for (const v of stepValues(item))
               expect(v, `${story}: personal noun with answer ${v} ≥ 1000`).toBeLessThan(1000);
           }
+        }
+  });
+
+  it('a two-step word problem asks step 1 after the first purchase', () => {
+    setLanguage('vi');
+    for (const id of WP_SKILLS)
+      for (const tier of [1, 2, 3] as SkillTier[])
+        for (let seed = 0; seed < 200; seed++) {
+          const item = arithmeticItemForSkill(id, mulberry32(seed), tier);
+          if (!(TWO_STEP_KEYS as readonly string[]).includes(item.story.key)) continue;
+          const step = stepAt(item, 0);
+          expect(step.prompt.key, `${id} t${tier} #${seed} step 1`).toBe('askAfterBuy');
+          const asked = renderArithmeticPrompt(step.prompt);
+          expect(
+            asked,
+            `${id} t${tier} #${seed}: step 1 "${asked}" does not name the first purchase`,
+          ).toMatch(/lần \S+ thứ nhất/);
         }
   });
 });
