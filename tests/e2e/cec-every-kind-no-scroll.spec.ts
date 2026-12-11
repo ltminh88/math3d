@@ -105,12 +105,12 @@ test('CEC seeded runs: all eight kinds fit without inner scrolling', async ({ pa
   page.on('pageerror', (e) => errors.push(String(e)));
   await startPlaying(page);
   // The island level's stylesheet loads with the level; entering through
-  // the test hook seeds nothing and leaving before any answer commits
-  // nothing, so the seeded runs below still start with a fresh session.
+  // the test hook seeds nothing and no round of the real run is answered,
+  // so the seeded runs below still start with a fresh session. The level
+  // stays open: its layer is the frame the panel really sits in, and the
+  // world behind it stays suspended instead of redrawing under every tap.
   expect(await page.evaluate(() => window.__game?.enterLevel('island'))).toBe('entered');
   await expect(page.locator('.island-panel')).toBeVisible();
-  await page.locator('.level-leave').tap();
-  await expect.poll(() => page.evaluate(() => window.__game?.levelRunning())).toBe(false);
 
   const failures: string[] = [];
   const seen = { asking: new Set<string>(), answered: new Set<string>() };
@@ -157,11 +157,19 @@ test('CEC seeded runs: all eight kinds fit without inner scrolling', async ({ pa
       run.stage,
       run.seed,
     ] as const);
-    // The seam mounts a full-screen container; give it the island panel's
-    // own asking classes so the run is measured in the frame a child sees.
-    await page.locator('#english-test-run').evaluate((el: HTMLElement) => {
+    // The seam mounts a full-screen container; put it in the level layer
+    // in place of the real panel, with the panel's own asking classes, so
+    // the run is measured in the frame a child sees.
+    await page.evaluate(() => {
+      const layer = document.querySelector('.level-layer');
+      const el = document.getElementById('english-test-run');
+      if (!layer || !el) throw new Error('level layer or test run missing');
+      for (const panel of layer.querySelectorAll('.island-panel')) {
+        if (panel !== el) panel.remove();
+      }
       el.className = 'island-panel glass english-panel--asking';
       el.style.cssText = 'z-index: 10000';
+      layer.appendChild(el);
     });
     await expect(page.locator('.english-run')).toBeVisible();
     await expect.poll(() => islandAnswer(page)).not.toBeNull();
