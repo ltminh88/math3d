@@ -11,6 +11,8 @@ on:
     types: [opened, synchronize, reopened, labeled]
     paths-ignore: ['**/*.md', 'plans/**', 'docs/**', 'tests/parity/baselines/**']
   # Safety net: e2e and parity run on PRs only, so main gets one full run a day.
+  # GitHub starts this schedule anywhere from 20 minutes to 20 hours late on this repository
+  # (ten runs measured), so the hour below does not decide when the run happens.
   schedule:
     - cron: '0 20 * * *'
   workflow_dispatch:
@@ -84,16 +86,22 @@ jobs:
       - run: npm run test:e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}/${{ matrix.of }}
       # On failure keep the evidence: test-results/ holds the per-test trace.zip,
       # error-context.md and failure screenshots (trace is 'retain-on-failure' in
-      # playwright.config.ts). The old playwright-report upload is gone: the CI
-      # reporter is 'github', so no playwright-report/ dir is ever written and the
-      # step uploaded nothing — verified: 0 artifacts on runs 44275820774 (#20)
-      # and 44290541240 (#22), both with a failed e2e job.
+      # playwright.config.ts).
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: test-results-${{ matrix.project }}-${{ matrix.shard }}
           path: test-results
           retention-days: 7
+      # Per-test durations of this shard, green or red: the only place a slow spec shows up,
+      # and the input for balancing the shards by load.
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: e2e-timing-${{ matrix.project }}-${{ matrix.shard }}
+          path: playwright-report/e2e-timing.json
+          if-no-files-found: warn
+          retention-days: 14
 
   # Visual/behavior parity. Baselines are machine-specific (SwiftShader raster depends on the CPU
   # and the Chromium build), so CI never compares against the committed Mac baselines in

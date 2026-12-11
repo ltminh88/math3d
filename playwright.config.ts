@@ -34,7 +34,11 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? 'github' : 'list',
+  // CI also writes per-test durations as JSON: its log shows annotations and a row of dots,
+  // so it cannot say which spec made a shard slow. CI uploads the file (see ci.yml).
+  reporter: process.env.CI
+    ? [['github'], ['json', { outputFile: 'playwright-report/e2e-timing.json' }]]
+    : 'list',
   use: {
     baseURL,
     trace: 'retain-on-failure',
