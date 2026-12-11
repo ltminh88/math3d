@@ -69,7 +69,10 @@ export const tei = defineStrings('english-island', {
     wrongPlaceSticker: 'Chưa đúng rồi. Bạn nghe lại câu rồi thử đặt lại nhé.',
     cuePlaceSticker: 'Nghe câu rồi chạm một hình dán và chạm chỗ của nó.',
     placeStickerSameBoard:
-      'Cách đặt này vừa kiểm tra rồi. Bạn đổi hình hoặc chỗ rồi bấm Kiểm tra nhé.',
+      'Cách đặt này bạn vừa kiểm tra rồi. Bạn đổi hình hoặc chỗ rồi bấm Kiểm tra nhé.',
+    placeStickerTray: 'Hình dán',
+    placeStickerScene: 'Chỗ đặt',
+    placeStickerHolding: 'đang có {word}',
     pictureN: 'Hình {n}',
     traceDot: 'Nét {n}',
     check: 'Kiểm tra',
@@ -153,6 +156,9 @@ export const tei = defineStrings('english-island', {
     cuePlaceSticker: 'Listen, then tap a sticker and tap its place.',
     placeStickerSameBoard:
       'You just checked this placing. Change the sticker or place, then tap Check.',
+    placeStickerTray: 'Stickers',
+    placeStickerScene: 'Places',
+    placeStickerHolding: 'holding {word}',
     pictureN: 'Picture {n}',
     traceDot: 'Stroke {n}',
     check: 'Check',

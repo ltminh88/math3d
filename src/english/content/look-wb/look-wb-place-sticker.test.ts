@@ -80,6 +80,14 @@ describe('place-sticker scenes (written content)', () => {
       expect(new Set(stickers).size).toBe(3);
       expect(new Set(places.map(placeStickerPhrase)).size).toBe(3);
       expect(new Set(places.map((place) => place.anchor)).size).toBe(3);
+      // No word is both a sticker and a place anchor: the child could otherwise read the
+      // command two ways (a sticker that is also one of the places it might go).
+      for (const word of stickers) {
+        expect(
+          places.map((place) => place.anchor),
+          word,
+        ).not.toContain(word);
+      }
       for (const word of [...stickers, ...places.map((place) => place.anchor)]) {
         expect(lookWordByName(word)?.picture, word).toBeTruthy();
       }

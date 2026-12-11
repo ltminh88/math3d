@@ -32,9 +32,11 @@ export function mountPlaceStickerBoard(
   const tray = doc.createElement('div');
   tray.className = 'english-ps-tray';
   tray.setAttribute('role', 'group');
+  tray.setAttribute('aria-label', tei('placeStickerTray'));
   const scene = doc.createElement('div');
   scene.className = 'english-ps-scene';
   scene.setAttribute('role', 'group');
+  scene.setAttribute('aria-label', tei('placeStickerScene'));
   body.append(command, tray, scene);
 
   let sticker: number | null = null;
@@ -85,7 +87,6 @@ export function mountPlaceStickerBoard(
     button.textContent = '';
     const placed = doc.createElement('span');
     placed.className = 'english-ps-placed';
-    placed.setAttribute('aria-hidden', 'true');
     button.append(pictureEl(spot.picture, doc), englishWordEl(spot.phrase, doc), placed);
     button.classList.add('english-choice', 'english-ps-place');
     button.dataset.placeIndex = String(index);
@@ -146,9 +147,15 @@ export function mountPlaceStickerBoard(
       button.setAttribute('aria-pressed', String(place === index));
       button.disabled = state !== 'open';
       placed.textContent = '';
-      if (place === index && sticker !== null) {
-        placed.appendChild(pictureEl(item.stickers[sticker]?.picture ?? '', doc));
-      }
+      const holding = place === index && sticker !== null ? item.stickers[sticker] : undefined;
+      if (holding) placed.appendChild(pictureEl(holding.picture, doc));
+      // The placed sticker is part of the place's name, so it is read out, not hidden.
+      button.setAttribute(
+        'aria-label',
+        holding
+          ? `${item.places[index]?.phrase}, ${tei('placeStickerHolding', { word: holding.word })}`
+          : (item.places[index]?.phrase ?? ''),
+      );
     }
     const canCheck = placing !== null && placing !== lastChecked;
     check.disabled = state !== 'open' || !canCheck;

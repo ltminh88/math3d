@@ -136,7 +136,7 @@ test('place-sticker: right first time, fixed after a miss, after hints, then rev
   await expect(place(page, second.place)).toHaveClass(/wrong/);
   await expect(check(page)).toBeDisabled();
   await expect(page.locator('.english-ps-status')).toHaveText(
-    'Cách đặt này vừa kiểm tra rồi. Bạn đổi hình hoặc chỗ rồi bấm Kiểm tra nhé.',
+    'Cách đặt này bạn vừa kiểm tra rồi. Bạn đổi hình hoặc chỗ rồi bấm Kiểm tra nhé.',
   );
   await expect(page.locator('.english-next')).toBeHidden();
   await press(sticker(page, second.sticker));

@@ -3,6 +3,7 @@ import { mulberry32 } from '../../../learning/seeded-rng';
 import {
   PLACE_STICKER_SCENES,
   placeStickerInstruction,
+  placeStickerPhrase,
 } from '../../content/look-wb/look-wb-place-sticker';
 import { lookWbUnitForStage } from '../../content/look-wb/look-wb-units';
 import type { PlaceStickerItem } from '../../english-types';
@@ -49,9 +50,7 @@ describe('place-sticker generator', () => {
       expect(scene, item.instruction).toBeDefined();
       expect(item.stickers[item.answerSticker]?.word).toBe(scene?.sticker);
       expect(item.places[item.answerPlace]?.anchor).toBe(scene?.place.anchor);
-      expect(item.places[item.answerPlace]?.phrase).toBe(
-        `${scene?.place.relation} the ${scene?.place.anchor}`,
-      );
+      expect(item.places[item.answerPlace]?.phrase).toBe(scene && placeStickerPhrase(scene.place));
     }
   });
 

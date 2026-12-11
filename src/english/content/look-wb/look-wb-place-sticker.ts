@@ -22,8 +22,11 @@ export interface PlaceStickerScene {
   readonly placeDistractors: readonly [PlaceStickerPlace, PlaceStickerPlace];
 }
 
+/** Family names take no article: "next to Mom", never "next to the mom". */
+const NO_ARTICLE: Readonly<Record<string, string>> = { mom: 'Mom' };
+
 export const placeStickerPhrase = (place: PlaceStickerPlace): string =>
-  `${place.relation} the ${place.anchor}`;
+  `${place.relation} ${NO_ARTICLE[place.anchor] ?? `the ${place.anchor}`}`;
 
 export const placeStickerInstruction = (scene: PlaceStickerScene): string =>
   `Put the ${scene.sticker} ${placeStickerPhrase(scene.place)}.`;
@@ -62,8 +65,8 @@ export const PLACE_STICKER_SCENES: readonly PlaceStickerScene[] = [
   s(2, 'lunchbox', 'lunchbox', 'book,paper', 'next to:bag,on:desk,next to:board'),
   s(3, 'ball', 'ball', 'doll,robot', 'under:desk,on:bag,next to:book'),
   s(3, 'teddy bear', 'teddy bear', 'kite,car', 'on:desk,in:bag,next to:book'),
-  s(3, 'robot', 'robot', 'train,drum', 'next to:bag,on:desk,in:pencil case'),
-  s(3, 'kite', 'kite', 'balloon,plane', 'next to:board,on:desk,under:bag'),
+  s(3, 'robot', 'robot', 'train,drum', 'next to:bag,on:desk,next to:book'),
+  s(3, 'kite', 'kite', 'balloon,plane', 'next to:bag,under:desk,next to:notebook'),
   s(5, 'teacher', 'book', 'pen,ball', 'next to:teacher,on:desk,under:bag'),
   s(5, 'doctor', 'robot', 'doll,train', 'next to:doctor,in:bag,on:desk'),
   s(5, 'farmer', 'ball', 'kite,book', 'next to:farmer,under:desk,in:bag'),
@@ -72,14 +75,14 @@ export const PLACE_STICKER_SCENES: readonly PlaceStickerScene[] = [
   s(6, 'baby', 'teddy bear', 'robot,doll', 'next to:baby,in:bag,on:desk'),
   s(8, 'foot', 'ball', 'doll,book', 'next to:foot,on:desk,in:bag'),
   s(8, 'hand', 'crayon', 'ruler,eraser', 'next to:hand,in:pencil case,on:desk'),
-  s(8, 'eye', 'eye', 'ear,mouth', 'next to:nose,next to:ear,under:mouth'),
+  s(8, 'eye', 'eye', 'ear,mouth', 'on:desk,next to:book,in:bag'),
   s(9, 'table', 'ball', 'doll,robot', 'under:table,on:chair,next to:bed'),
   s(9, 'chair', 'book', 'paper,pen', 'on:chair,under:table,next to:door'),
   s(9, 'bed', 'teddy bear', 'kite,car', 'on:bed,under:table,next to:chair'),
   s(9, 'cabinet', 'robot', 'train,drum', 'in:cabinet,on:table,under:bed'),
   s(11, 'library', 'book', 'pen,ball', 'next to:library,on:desk,in:bag'),
   s(11, 'playground', 'ball', 'doll,robot', 'next to:playground,under:table,in:bag'),
-  s(11, 'school', 'bike', 'car,train', 'next to:school,next to:library,on:desk'),
+  s(11, 'school', 'bike', 'car,train', 'next to:school,next to:library,next to:door'),
   s(12, 'cat', 'cat', 'dog,rabbit', 'under:table,on:chair,next to:bed'),
   s(12, 'dog', 'dog', 'cat,frog', 'next to:chair,under:table,on:bed'),
   s(12, 'duck', 'duck', 'frog,bee', 'in:bath,next to:bed,under:table'),
@@ -92,7 +95,7 @@ export const PLACE_STICKER_SCENES: readonly PlaceStickerScene[] = [
   s(15, 'cake', 'cake', 'pizza,cheese', 'in:lunchbox,on:table,next to:bag'),
   s(17, 'shell', 'shell', 'crab,coconut', 'in:bucket,on:table,next to:boat'),
   s(17, 'beach ball', 'beach ball', 'shell,crab', 'next to:boat,in:bucket,on:chair'),
-  s(17, 'crab', 'crab', 'shell,turtle', 'next to:island,in:bucket,under:table'),
+  s(17, 'crab', 'crab', 'shell,turtle', 'on:island,in:bucket,next to:boat'),
   s(18, 'kite', 'kite', 'ball,robot', 'next to:bike,on:table,next to:door'),
   s(18, 'cake', 'cake', 'apple,banana', 'on:table,in:lunchbox,next to:chair'),
   s(18, 'book', 'book', 'pen,ball', 'next to:door,on:chair,under:table'),
