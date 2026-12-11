@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { lookWordByName } from '../look/look-units';
 import { LOOK_STARTER_COLORS } from '../look/look-word-bank-starter';
-import { COLOR_BY_TEXT_SCENES, colorByTextSentence } from './look-wb-color-by-text';
+import {
+  COLOR_BY_TEXT_FIRST_STAGE,
+  COLOR_BY_TEXT_SCENES,
+  colorByTextSentence,
+} from './look-wb-color-by-text';
 import { splitByLessonUnit } from './look-wb-item-rules';
-import { COLOR_BY_TEXT_FIRST_STAGE, COLOR_BY_TEXT_UNITS } from './look-wb-kind-support';
+import { COLOR_BY_TEXT_UNITS } from './look-wb-kind-support';
 import { lookAlike } from './look-wb-look-alike-families';
 import { bankWordsIn, earliestStage } from './look-wb-stage-gate-helpers';
 import { LOOK_WB_STAGE_TABLE } from './look-wb-stage-table';
