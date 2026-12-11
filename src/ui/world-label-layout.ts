@@ -48,7 +48,9 @@ export function getBlockerBoxes(): readonly Box[] {
  * The visible HUD chrome a world label must never cover: the VISIBLE elements inside
  * the HUD panels, not the panels themselves — `.bottom-bar` and `#touch-controls` span
  * the full width, so a label in the empty gap between the joystick and the buttons
- * must stay visible. Plus `#minimap` and `#interact` when shown.
+ * must stay visible. Plus `#minimap` and `#interact` when shown, and the visible
+ * children of the top bar (brand, area card, top-right buttons) — the top bar sits
+ * outside `#hud` but above the labels (z-index 6), so a label must never hide behind it.
  */
 function collectBlockerElements(): HTMLElement[] {
   const hud = document.getElementById('hud');
@@ -65,6 +67,8 @@ function collectBlockerElements(): HTMLElement[] {
   }
   add(hud.querySelector('#minimap'));
   add(hud.querySelector('#interact'));
+  const topbar = document.querySelector('.topbar');
+  if (topbar) for (const child of topbar.children) add(child);
   return els;
 }
 
@@ -104,7 +108,9 @@ function refreshBlockers(): void {
   if (!boxesEqual(boxes, blockerBoxes)) blockerBoxes = boxes;
 }
 
-/** The HUD chrome that can be a blocker. World labels are children of `#hud` itself. */
+/** The HUD chrome that can be a blocker, watched inside `#hud`. World labels are
+ * children of `#hud` itself. The top bar is watched separately (it sits outside
+ * `#hud`) in `ensureHudWatchers`. */
 const WATCHED_CHROME = ['.hud-left', '.bottom-bar', '#touch-controls', '#minimap', '#interact'];
 
 /**
@@ -135,6 +141,17 @@ export function ensureHudWatchers(): void {
           attributeFilter: sel === '.hud-left' ? ['hidden', 'class'] : ['hidden'],
         });
       }
+    }
+    // The top bar sits outside #hud, so it is watched separately with the same
+    // options as the other panels: the area card toggles hidden when play starts.
+    const topbar = document.querySelector('.topbar');
+    if (topbar) {
+      mutationObserver.observe(topbar, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['hidden'],
+      });
     }
   }
   window.addEventListener('resize', () => {
