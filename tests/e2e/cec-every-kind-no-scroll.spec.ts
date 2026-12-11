@@ -1,0 +1,201 @@
+// Every CEC question kind, by name, must fit the asking panel without
+// scrolling inside it — on the phone in portrait and on the tablet in
+// portrait, while asking and after the right answer (the gloss lines and
+// the praise sentence are showing then, which is the tall state).
+//
+// The older no-scroll spec stops a stage as soon as its target kind has
+// been seen, so a kind that only turns up later in the run was never
+// measured: the six-picture initial-sound board scrolled on a real phone
+// while that spec stayed green. Playing whole stages through the map
+// cannot fix that by itself either, because what a stage deals there
+// depends on the stats and the session number the previous run committed,
+// so a kind can quietly drop out of the coverage. This spec therefore
+// starts fixed-seed runs through the test seam, in a frame carrying the
+// island panel's own asking classes (the real level is entered and left
+// unanswered first, so its stylesheet is loaded and nothing is committed;
+// each seeded run is likewise left uncommitted, so the stats and the
+// session number stay fresh and every run deals the same rounds on every
+// machine). The three runs between them hold all eight CEC kinds plus both
+// shapes of the initial-sound board: emoji pictures only, and a board with
+// two drawn image pictures, which are far taller than an emoji when
+// nothing sizes them. The kinds and both shapes are asserted below, so a
+// plan or content change that drops one goes red instead of quietly
+// shrinking what is measured.
+import { type Page, test } from '@playwright/test';
+import {
+  answerRight,
+  islandAnswer,
+  islandTotal,
+  nextRound,
+  startPlaying,
+} from './island-run-play-helpers';
+import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
+
+test.use({ locale: 'vi-VN' });
+test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
+
+const CEC_KINDS = [
+  'letter-pick',
+  'listen-pick-picture',
+  'match-pairs',
+  'order-words',
+  'fill-pattern',
+  'trace-letter',
+  'listen-choose-sentence',
+  'same-initial-sound',
+] as const;
+
+/**
+ * The seeded runs and what each one is played for. A run stops as soon as
+ * its kinds (and, for the initial-sound stage, both board shapes) have
+ * been measured asking and answered, so no round is played for nothing.
+ */
+const RUNS = [
+  {
+    stage: 1,
+    seed: 3,
+    kinds: ['fill-pattern', 'listen-pick-picture', 'letter-pick', 'order-words'],
+    boards: false,
+  },
+  { stage: 7, seed: 3, kinds: ['match-pairs'], boards: false },
+  {
+    stage: 10,
+    seed: 38,
+    kinds: ['same-initial-sound', 'listen-choose-sentence', 'trace-letter'],
+    boards: true,
+  },
+] as const;
+
+interface Measured {
+  scroll: number;
+  client: number;
+  /** Initial-sound board shape: drawn image pictures, or emoji only. */
+  board: 'image' | 'emoji' | null;
+  images: number;
+  choices: { width: number; height: number }[];
+}
+
+async function measureRun(page: Page): Promise<Measured> {
+  return page.evaluate(async () => {
+    await document.fonts.ready;
+    const run = document.querySelector('.english-run');
+    if (!run) throw new Error('english run missing');
+    const grid = run.querySelector('.english-initial-sound-grid');
+    const images = grid?.querySelectorAll('img').length ?? 0;
+    return {
+      scroll: run.scrollHeight,
+      client: run.clientHeight,
+      board: grid ? (images > 0 ? ('image' as const) : ('emoji' as const)) : null,
+      images,
+      choices: [...(grid?.querySelectorAll('button') ?? [])].map((button) => {
+        const box = button.getBoundingClientRect();
+        return { width: box.width, height: box.height };
+      }),
+    };
+  });
+}
+
+test('CEC seeded runs: all eight kinds fit without inner scrolling', async ({ page }, testInfo) => {
+  test.skip(
+    testInfo.project.name !== 'mobile-pixel' && testInfo.project.name !== 'tablet-portrait',
+    'phone and tablet portrait only',
+  );
+  const phone = testInfo.project.name === 'mobile-pixel';
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await startPlaying(page);
+  // The island level's stylesheet loads with the level; entering through
+  // the test hook seeds nothing and leaving before any answer commits
+  // nothing, so the seeded runs below still start with a fresh session.
+  expect(await page.evaluate(() => window.__game?.enterLevel('island'))).toBe('entered');
+  await expect(page.locator('.island-panel')).toBeVisible();
+  await page.locator('.level-leave').tap();
+  await expect.poll(() => page.evaluate(() => window.__game?.levelRunning())).toBe(false);
+
+  const failures: string[] = [];
+  const seen = { asking: new Set<string>(), answered: new Set<string>() };
+  const boards = { asking: new Set<string>(), answered: new Set<string>() };
+  const heights: string[] = [];
+  let measuredStates = 0;
+
+  const check = async (label: string, kind: string, state: 'asking' | 'answered') => {
+    const measured = await measureRun(page);
+    measuredStates += 1;
+    seen[state].add(kind);
+    if (measured.board) boards[state].add(measured.board);
+    const board = measured.board
+      ? ` (${measured.board} board, ${measured.images} drawn pictures)`
+      : '';
+    heights.push(`${label} ${kind}${board} ${state}: ${measured.scroll}/${measured.client}`);
+    if (measured.scroll > measured.client) {
+      failures.push(
+        `${label} ${kind}${board} ${state}: scrollHeight ${measured.scroll} > ` +
+          `clientHeight ${measured.client} (+${measured.scroll - measured.client} px)`,
+      );
+    }
+    if (kind === 'same-initial-sound') {
+      expect(measured.choices.length, `${label} ${state}: pictures on the board`).toBe(6);
+      // The picture cells are the widget's own tap targets: on the phone
+      // they keep the 64 px floor the choice grid sets outside the panel.
+      if (phone) {
+        const smallest = measured.choices.reduce((a, b) =>
+          Math.min(a.width, a.height) <= Math.min(b.width, b.height) ? a : b,
+        );
+        if (smallest.width < 64 || smallest.height < 64) {
+          failures.push(
+            `${label} ${kind} ${state}: smallest picture cell ` +
+              `${Math.round(smallest.width)}x${Math.round(smallest.height)} px is under 64 px`,
+          );
+        }
+      }
+    }
+    return measured;
+  };
+
+  for (const run of RUNS) {
+    await page.evaluate(([stage, seed]) => window.__game?.island.start(stage, seed), [
+      run.stage,
+      run.seed,
+    ] as const);
+    // The seam mounts a full-screen container; give it the island panel's
+    // own asking classes so the run is measured in the frame a child sees.
+    await page.locator('#english-test-run').evaluate((el: HTMLElement) => {
+      el.className = 'island-panel glass english-panel--asking';
+      el.style.cssText = 'z-index: 10000';
+    });
+    await expect(page.locator('.english-run')).toBeVisible();
+    await expect.poll(() => islandAnswer(page)).not.toBeNull();
+    const total = await islandTotal(page);
+    expect(total, `stage ${run.stage} rounds`).toBeGreaterThan(1);
+    const runBoards = new Set<string>();
+    let done = false;
+    for (let round = 1; round <= total && !done; round += 1) {
+      const kind = (await islandAnswer(page))?.kind ?? '';
+      expect(kind, `stage ${run.stage} round ${round} kind`).not.toBe('');
+      await expect(page.locator('.english-widget')).toHaveAttribute('data-kind', kind);
+      const label = `stage ${run.stage} seed ${run.seed} round ${round}`;
+      await check(label, kind, 'asking');
+      await answerRight(page, true);
+      const answered = await check(label, kind, 'answered');
+      if (answered.board) runBoards.add(answered.board);
+      done =
+        run.kinds.every((k) => seen.asking.has(k) && seen.answered.has(k)) &&
+        (!run.boards || (runBoards.has('emoji') && runBoards.has('image')));
+      if (!done && round < total) await nextRound(page, true, round + 1);
+    }
+    expect(done, `stage ${run.stage} seed ${run.seed} dealt ${run.kinds.join(', ')}`).toBe(true);
+  }
+
+  console.log(`CEC no-scroll heights (${measuredStates} states):\n${heights.join('\n')}`);
+  expect(measuredStates, 'states measured').toBeGreaterThan(1);
+  for (const kind of CEC_KINDS) {
+    expect(seen.asking.has(kind), `${kind} measured asking`).toBe(true);
+    expect(seen.answered.has(kind), `${kind} measured answered`).toBe(true);
+  }
+  for (const board of ['emoji', 'image']) {
+    expect(boards.asking.has(board), `initial-sound ${board} board measured asking`).toBe(true);
+    expect(boards.answered.has(board), `initial-sound ${board} board measured answered`).toBe(true);
+  }
+  expect(failures, 'rounds that scroll inside the panel or shrink a picture cell').toEqual([]);
+  expect(errors).toEqual([]);
+});
