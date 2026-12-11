@@ -11,12 +11,10 @@ on:
     types: [opened, synchronize, reopened, labeled]
     paths-ignore: ['**/*.md', 'plans/**', 'docs/**', 'tests/parity/baselines/**']
   # Safety net: e2e and parity run on PRs only, so main gets one full run a day.
-  # GitHub starts this schedule 8-14 hours late on this repository (the 20:00 UTC cron started
-  # at 06:36, 04:28, 08:40 and 09:55 UTC on four days running), which put the full run in the
-  # Vietnamese afternoon, on top of the day's pull requests. 07:00 UTC plus that delay lands
-  # between 22:30 and 04:00 in Vietnam, when the runners are idle.
+  # GitHub starts this schedule anywhere from 20 minutes to 20 hours late on this repository
+  # (ten runs measured), so the hour below does not decide when the run happens.
   schedule:
-    - cron: '0 7 * * *'
+    - cron: '0 20 * * *'
   workflow_dispatch:
 
 permissions:
