@@ -1,9 +1,19 @@
 // Touch-target audit of the math screens a child opens from the world: the
-// profile picker, the question dialog (asking and answered), the shop (every
-// tab, the buy confirmation and the gift history), the sticker book (every
-// topic and the progress tab) and settings (with its save-code export and
-// reset confirmation). On a coarse pointer every tappable control must take
-// taps over at least 44 x 44 px and nothing else may sit on its centre.
+// profile picker, the welcome screen and its save-code import, the HUD while
+// playing (top bar, quest card, daily and lesson buttons, minimap, bottom
+// toolbar, joystick and jump), the question dialog (asking and answered),
+// the shop (every tab, the buy confirmation and the gift history), the
+// sticker book (every topic and the progress tab) and settings (with its
+// save-code export and reset confirmation). On a coarse pointer every
+// tappable control must take taps over at least 44 x 44 px and nothing else
+// may sit on its centre.
+//
+// Not audited here: the floating world labels and the interact button (they
+// move with the camera or only appear in reach of something; the VLM label
+// is pinned by phone-touch-hit-areas.spec.ts), the zoom buttons (hidden on a
+// coarse pointer), the world map, the parent-PIN keypad (also pinned by
+// phone-touch-hit-areas.spec.ts), the panels inside each level, and the
+// English island.
 //
 // The size measured is the effective hit area, not the painted box: several
 // controls look smaller than 44 px on purpose and grow an invisible hit area
@@ -82,13 +92,26 @@ async function settleDialogContent(page: Page): Promise<void> {
  * middle of its scroll area, checks the centre, then walks the hit test out
  * along both axes. Returns how many were checked and the ones that fall short.
  */
+interface AuditTarget {
+  /** Sweep every tappable control inside this root. */
+  root?: string;
+  /** Or measure exactly these controls; a missing or hidden one is a failure. */
+  selectors?: readonly string[];
+  /**
+   * Fewest controls this screen may turn up: a little under the count the
+   * screen really has, so a screen that opens broken or loses its buttons
+   * goes red instead of passing on whatever is left.
+   */
+  floor: number;
+}
+
 async function auditScreen(
   page: Page,
   screen: string,
-  root: string,
+  target: AuditTarget,
 ): Promise<{ checked: number; failures: Failure[] }> {
   const result = await page.evaluate(
-    ({ root, min }) => {
+    ({ root, selectors, min }) => {
       const describe = (el: Element): string => {
         const data = ['action', 'item', 'tab', 'topic', 'sticker', 'value']
           .map((key) => {
@@ -100,20 +123,30 @@ async function auditScreen(
         return `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}${cls}${data}`;
       };
       const round1 = (n: number) => Math.round(n * 10) / 10;
-      const container = document.querySelector(root);
-      if (!container) return { checked: 0, failures: [] as Omit<Failure, 'screen'>[] };
-      const controls = [
-        ...container.querySelectorAll<HTMLElement>(
-          'button, a[href], input, select, textarea, summary, [role="button"], [role="tab"], [role="switch"]',
-        ),
-      ].filter((el) => {
+      const visible = (el: HTMLElement) => {
         const style = getComputedStyle(el);
         const r = el.getBoundingClientRect();
         return (
           style.display !== 'none' && style.visibility !== 'hidden' && r.width > 0 && r.height > 0
         );
-      });
+      };
       const failures: Omit<Failure, 'screen'>[] = [];
+      let controls: HTMLElement[] = [];
+      if (selectors) {
+        for (const selector of selectors) {
+          const el = document.querySelector<HTMLElement>(selector);
+          if (el && visible(el)) controls.push(el);
+          else failures.push({ control: selector, hit: el ? 'hidden' : 'missing', box: '0x0' });
+        }
+      } else {
+        const container = root ? document.querySelector(root) : null;
+        if (!container) return { checked: 0, failures };
+        controls = [
+          ...container.querySelectorAll<HTMLElement>(
+            'button, a[href], input, select, textarea, summary, [role="button"], [role="tab"], [role="switch"]',
+          ),
+        ].filter(visible);
+      }
       for (const el of controls) {
         const target = el.closest('label') ?? el;
         target.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
@@ -163,9 +196,9 @@ async function auditScreen(
       }
       return { checked: controls.length, failures };
     },
-    { root, min: MIN_TAP_PX },
+    { root: target.root, selectors: target.selectors, min: MIN_TAP_PX },
   );
-  expect(result.checked, `${screen}: controls found`).toBeGreaterThan(0);
+  expect(result.checked, `${screen}: controls found`).toBeGreaterThanOrEqual(target.floor);
   return {
     checked: result.checked,
     failures: result.failures.map((f) => ({ screen, ...f })),
@@ -197,18 +230,64 @@ test('math screens: every control takes taps over at least 44 x 44 px', async ({
 
   const failures: Failure[] = [];
   const checked: Record<string, number> = {};
-  const audit = async (screen: string, root = '#dialog') => {
-    const result = await auditScreen(page, screen, root);
+  const audit = async (screen: string, floor: number, root = '#dialog') => {
+    const result = await auditScreen(page, screen, { root, floor });
     checked[screen] = result.checked;
     failures.push(...result.failures);
   };
 
   // Who is playing?
   await expect(page.locator('#profile-picker')).toBeVisible();
-  await audit('profile picker', '#profile-picker');
+  await audit('profile picker', 2, '#profile-picker');
   await pickProfile(page);
+
+  // The welcome screen (avatar choice, play, the text buttons under it) and
+  // the save-code import behind one of them.
+  await expect(page.locator('#play')).toBeVisible();
+  await audit('welcome', 5, '#welcome');
+  await page.locator('#import-save-code').tap();
+  await expect(page.locator('#save-code-input')).toBeVisible();
+  await settleDialogContent(page);
+  await audit('save-code import', 2);
+  await closeDialog(page);
+
   await page.locator('#play').tap();
   await expect(page.locator('body')).toHaveClass(/playing/);
+
+  // The HUD while playing, named control by control: a root sweep would also
+  // catch the floating world labels, which move with the camera. Stand just
+  // north of VLM with the camera settled, the spot the phone hit-area spec
+  // uses, so no label is mid-glide across the chrome while it is measured.
+  await page.waitForFunction(() => '__game' in window);
+  await page.evaluate(() => {
+    window.__game?.teleport(-3, -1);
+    window.__game?.settleCamera();
+  });
+  await expect(page.locator('#open-daily')).toBeVisible();
+  await expect(page.locator('#open-lesson')).toBeVisible();
+  const hud = [
+    '.brand',
+    '#language',
+    '#sound',
+    '#settings',
+    '#quest-toggle',
+    '#sticker-book-button',
+    '#open-daily',
+    '#open-lesson',
+    '#minimap',
+    '#open-map',
+    '#open-shop',
+    '#learn',
+    '#help',
+    '#joystick',
+    '#jump',
+  ];
+  const hudResult = await auditScreen(page, 'HUD while playing', {
+    selectors: hud,
+    floor: hud.length,
+  });
+  checked['HUD while playing'] = hudResult.checked;
+  failures.push(...hudResult.failures);
 
   // The question dialog, asking and answered.
   await page.locator('#learn').tap();
@@ -217,12 +296,12 @@ test('math screens: every control takes taps over at least 44 x 44 px', async ({
   await page.locator('#practice-all').tap();
   await expect(page.locator('.answers .answer').first()).toBeVisible();
   await settleDialogContent(page);
-  await audit('question asking');
+  await audit('question asking', 4);
   const { answer } = await readTableQuestion(page.locator('#dialog-content'));
   await page.locator(`.answer[data-value="${answer}"]`).dispatchEvent('click');
   await expect(page.locator('#next-question')).toBeVisible();
   await settleDialogContent(page);
-  await audit('question answered');
+  await audit('question answered', 4);
   await closeDialog(page);
 
   // The shop: the buy confirmation on the first shelf, then every tab and
@@ -232,19 +311,20 @@ test('math screens: every control takes taps over at least 44 x 44 px', async ({
   await settleDialogContent(page);
   await switchState(page, '.shop-card [data-action="ask"]');
   await expect(page.locator('.shop-confirm-actions')).toBeVisible();
-  await audit('shop buy confirmation');
+  await audit('shop buy confirmation', 18);
   await switchState(page, '.shop-confirm-actions [data-action="cancel"]');
   const shopTabs = await page
     .locator('.shop-tab')
     .evaluateAll((tabs) => tabs.map((t) => (t as HTMLElement).dataset.tab ?? ''));
+  expect(shopTabs.length, 'shop tabs found').toBeGreaterThan(1);
   for (const tab of shopTabs) {
     await switchState(page, `#shop-tab-${tab}`);
     await expect(page.locator(`#shop-tab-${tab}`)).toHaveAttribute('aria-selected', 'true');
-    await audit(`shop tab ${tab}`);
+    await audit(`shop tab ${tab}`, 10);
   }
   await switchState(page, '[data-action="gift-history"]');
   await expect(page.locator('.gift-history')).toBeVisible();
-  await audit('shop gift history');
+  await audit('shop gift history', 2);
   await closeDialog(page);
 
   // The sticker book: every topic, then the progress tab.
@@ -254,31 +334,32 @@ test('math screens: every control takes taps over at least 44 x 44 px', async ({
   const topics = await page
     .locator('.sticker-tabs [data-topic]')
     .evaluateAll((tabs) => tabs.map((t) => (t as HTMLElement).dataset.topic ?? ''));
+  expect(topics.length, 'sticker topics found').toBeGreaterThan(1);
   for (const topic of topics) {
     await switchState(page, `.sticker-tabs [data-topic="${topic}"]`);
     await expect(page.locator(`.sticker-tabs [data-topic="${topic}"]`)).toHaveAttribute(
       'aria-pressed',
       'true',
     );
-    await audit(`sticker book ${topic}`);
+    await audit(`sticker book ${topic}`, 15);
   }
   await switchState(page, '.sticker-tabs [data-progress]');
-  await audit('sticker book progress');
+  await audit('sticker book progress', 12);
   await closeDialog(page);
 
   // Settings, its save-code export and its reset confirmation.
   await page.locator('#settings').tap();
   await expect(page.locator('#toggle-sound')).toBeVisible();
   await settleDialogContent(page);
-  await audit('settings');
+  await audit('settings', 6);
   await switchState(page, '#export-save-code');
   await expect(page.locator('#save-code-output')).toBeVisible();
-  await audit('settings save-code export');
+  await audit('settings save-code export', 3);
   await switchState(page, '#save-code-back');
   await expect(page.locator('#toggle-sound')).toBeVisible();
   await switchState(page, '#reset-progress');
   await expect(page.locator('#confirm-reset')).toBeVisible();
-  await audit('settings reset confirmation');
+  await audit('settings reset confirmation', 2);
   await closeDialog(page);
 
   // One line per distinct shortfall: the same tab row is measured on every

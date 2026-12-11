@@ -67,12 +67,14 @@
     position: absolute;
     inset: -9px 0;
   }
-  /* Text buttons inside the shared dialog (the hint, "Về màn hình chính", a confirmation's
-     way back): 12 px of padding around 14 px text renders 43 px tall on some platform
-     fonts, so the height must not depend on the font. The level hint buttons already carry
-     the same guard; here it is a real min-height rather than a grown hit area, because two
-     of these can sit directly on top of each other in settings and grown areas would take
-     each other's taps. */
+  /* Every text button inside the shared dialog, whatever opens it: the hint, "Về màn hình
+     chính", the daily and practice ways out, a confirmation's way back, the save-code
+     screens' back button, the shop's cancels, and any text button a later dialog adds.
+     12 px of padding around 14 px text renders 43 px tall on some platform fonts, so the
+     height must not depend on the font. The level hint buttons already carry the same
+     guard; here it is a real min-height rather than a grown hit area, because two of these
+     can sit directly on top of each other in settings and grown areas would take each
+     other's taps. */
   #dialog .text-button {
     min-height: 44px;
   }
