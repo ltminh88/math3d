@@ -5,6 +5,7 @@ import { gameState, getWorld } from './game-state';
 import { createLastAreaStore } from './last-area';
 import { createLastAreaRestore } from './last-area-restore';
 
+const store = createLastAreaStore();
 const restore = createLastAreaRestore({
   profileId: () => activeProfile()?.id,
   crossedBridge: () => gameState.progress.questComplete,
@@ -15,8 +16,16 @@ const restore = createLastAreaRestore({
     world.player.position.set(x, 0, z);
     world.snapCamera();
   },
-  store: createLastAreaStore(),
+  store,
 });
+
+// When the page hides, the next write may be minutes away: try once more to store the
+// profiles a refused write left behind, while the page is still alive.
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) store.flushUnsaved();
+  });
+}
 
 /** Call when the adventure starts, before the area badge is refreshed. True when the child
  *  opens in a remembered area instead of the village. */
