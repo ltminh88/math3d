@@ -5354,6 +5354,190 @@
     "put-the-crab-on-the-island": {
       "text": "Put the crab on the island.",
       "hash": "ee77fee7a901"
+    },
+    "the-pen-is-red": {
+      "text": "The pen is red.",
+      "hash": "0affacf171b5"
+    },
+    "the-bag-is-blue": {
+      "text": "The bag is blue.",
+      "hash": "e402cced1e8a"
+    },
+    "the-book-is-green": {
+      "text": "The book is green.",
+      "hash": "10d9f77e3189"
+    },
+    "the-crayon-is-orange": {
+      "text": "The crayon is orange.",
+      "hash": "0afc853840bd"
+    },
+    "the-desk-is-brown": {
+      "text": "The desk is brown.",
+      "hash": "c6fd66ce387c"
+    },
+    "the-ruler-is-yellow": {
+      "text": "The ruler is yellow.",
+      "hash": "ff0937cf0274"
+    },
+    "the-ball-is-red": {
+      "text": "The ball is red.",
+      "hash": "4e6dd236805c"
+    },
+    "the-kite-is-green": {
+      "text": "The kite is green.",
+      "hash": "40af492b001c"
+    },
+    "the-doll-is-pink": {
+      "text": "The doll is pink.",
+      "hash": "b522ee17ed7f"
+    },
+    "the-robot-is-blue": {
+      "text": "The robot is blue.",
+      "hash": "4478fb5e6222"
+    },
+    "the-car-is-yellow": {
+      "text": "The car is yellow.",
+      "hash": "af1bd7fbdbf2"
+    },
+    "the-teddy-bear-is-brown": {
+      "text": "The teddy bear is brown.",
+      "hash": "4e4aac072c35"
+    },
+    "the-eye-is-blue": {
+      "text": "The eye is blue.",
+      "hash": "7fd65d941bc9"
+    },
+    "the-hair-is-brown": {
+      "text": "The hair is brown.",
+      "hash": "6a0f5c1efea6"
+    },
+    "the-nose-is-red": {
+      "text": "The nose is red.",
+      "hash": "2be375951473"
+    },
+    "the-mouth-is-pink": {
+      "text": "The mouth is pink.",
+      "hash": "795bf823ec4a"
+    },
+    "the-tooth-is-white": {
+      "text": "The tooth is white.",
+      "hash": "61f96989e0fb"
+    },
+    "the-chair-is-brown": {
+      "text": "The chair is brown.",
+      "hash": "5f49ed34e945"
+    },
+    "the-bed-is-pink": {
+      "text": "The bed is pink.",
+      "hash": "4c90343ab465"
+    },
+    "the-lamp-is-yellow": {
+      "text": "The lamp is yellow.",
+      "hash": "a456e103c9b3"
+    },
+    "the-door-is-green": {
+      "text": "The door is green.",
+      "hash": "9b642c491f54"
+    },
+    "the-table-is-white": {
+      "text": "The table is white.",
+      "hash": "80efe2b1ad75"
+    },
+    "the-clock-is-black": {
+      "text": "The clock is black.",
+      "hash": "d05bc641ce03"
+    },
+    "the-cat-is-orange": {
+      "text": "The cat is orange.",
+      "hash": "64c437afcf02"
+    },
+    "the-frog-is-green": {
+      "text": "The frog is green.",
+      "hash": "ad73a341946d"
+    },
+    "the-bee-is-yellow": {
+      "text": "The bee is yellow.",
+      "hash": "8d423bc7790a"
+    },
+    "the-rabbit-is-white": {
+      "text": "The rabbit is white.",
+      "hash": "a26d7bfae76d"
+    },
+    "the-cow-is-black": {
+      "text": "The cow is black.",
+      "hash": "f82cd2106582"
+    },
+    "the-hat-is-red": {
+      "text": "The hat is red.",
+      "hash": "38284c927c60"
+    },
+    "the-dress-is-blue": {
+      "text": "The dress is blue.",
+      "hash": "65044b81e06b"
+    },
+    "the-shirt-is-green": {
+      "text": "The shirt is green.",
+      "hash": "a5b4c326cc30"
+    },
+    "the-coat-is-purple": {
+      "text": "The coat is purple.",
+      "hash": "c45d44d14eb4"
+    },
+    "the-umbrella-is-yellow": {
+      "text": "The umbrella is yellow.",
+      "hash": "8b426cbf713a"
+    },
+    "the-scarf-is-pink": {
+      "text": "The scarf is pink.",
+      "hash": "fad202f44312"
+    },
+    "the-apple-is-red": {
+      "text": "The apple is red.",
+      "hash": "bbc674f9b2f6"
+    },
+    "the-banana-is-yellow": {
+      "text": "The banana is yellow.",
+      "hash": "2ed22ea74724"
+    },
+    "the-cheese-is-yellow": {
+      "text": "The cheese is yellow.",
+      "hash": "66bf52e3c95d"
+    },
+    "the-cake-is-pink": {
+      "text": "The cake is pink.",
+      "hash": "5d0288fad7bb"
+    },
+    "the-egg-is-white": {
+      "text": "The egg is white.",
+      "hash": "c861729d96ed"
+    },
+    "the-tomato-is-red": {
+      "text": "The tomato is red.",
+      "hash": "78e4dfe395a1"
+    },
+    "the-boat-is-blue": {
+      "text": "The boat is blue.",
+      "hash": "e3e6d023803a"
+    },
+    "the-shell-is-pink": {
+      "text": "The shell is pink.",
+      "hash": "e468db3b107a"
+    },
+    "the-crab-is-red": {
+      "text": "The crab is red.",
+      "hash": "b16bafd712c3"
+    },
+    "the-bucket-is-yellow": {
+      "text": "The bucket is yellow.",
+      "hash": "5cfb5d16b12b"
+    },
+    "the-starfish-is-orange": {
+      "text": "The starfish is orange.",
+      "hash": "c298d632f7ce"
+    },
+    "the-beach-ball-is-red": {
+      "text": "The beach ball is red.",
+      "hash": "b826ea60fc71"
     }
   }
 }
