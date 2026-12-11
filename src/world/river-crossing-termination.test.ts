@@ -230,7 +230,6 @@ describe('river crossing always ends', () => {
     const obstacles = realObstacles();
     const random = createSeededLcg(420);
     const failed: string[] = [];
-    let stoppedBeforeFinalLeg = 0;
     const check = (startX: number, startZ: number, tap: Vector3, dt: number, dir: string) => {
       const s = state({ x: startX, z: startZ, obstacles });
       rerouteTo(s, tap);
@@ -248,7 +247,6 @@ describe('river crossing always ends', () => {
       // a plain tap walks straight across the river, so the paths differ.)
       if (!arrived(s, tap)) {
         if (run.finalLegStart === undefined) {
-          stoppedBeforeFinalLeg++;
           return;
         }
         const start = run.finalLegStart;
@@ -293,11 +291,6 @@ describe('river crossing always ends', () => {
         check(20, 6, tap, dt, 'east->west');
       }
     }
-    // Walks that stop on the way to the bridge mouth (never reaching the
-    // final leg) are counted, not failed: the plain-tap comparison does not
-    // apply there, but the count shows how often the wider guard cuts a
-    // leg that was still heading for the mouth.
-    console.log(`stopped before the final leg: ${stoppedBeforeFinalLeg}`);
     expect(failed).toEqual([]);
   });
 });
