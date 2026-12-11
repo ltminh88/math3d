@@ -5,11 +5,13 @@ import { describe, expect, it } from 'vitest';
 import {
   ABOVE,
   BELOW,
+  boxStill,
   decideHiddenByOverlap,
   HIDE_MARGIN,
   intersects,
   labelBox,
   overlaps,
+  SETTLE_FRAMES,
   SHOW_MARGIN,
 } from './world-label-box';
 
@@ -88,6 +90,25 @@ describe('overlaps with a margin', () => {
   });
 });
 
+describe('boxStill', () => {
+  it('is still for identical boxes', () => {
+    expect(boxStill({ x: 10, y: 20, w: 30, h: 40 }, { x: 10, y: 20, w: 30, h: 40 })).toBe(true);
+  });
+
+  it('is still when the box moves 1 px', () => {
+    expect(boxStill({ x: 10, y: 20, w: 30, h: 40 }, { x: 11, y: 21, w: 30, h: 40 })).toBe(true);
+  });
+
+  it('is not still when the box moves 2 px', () => {
+    expect(boxStill({ x: 10, y: 20, w: 30, h: 40 }, { x: 12, y: 20, w: 30, h: 40 })).toBe(false);
+    expect(boxStill({ x: 10, y: 20, w: 30, h: 40 }, { x: 10, y: 22, w: 30, h: 40 })).toBe(false);
+  });
+
+  it('is not still when the size changes', () => {
+    expect(boxStill({ x: 10, y: 20, w: 30, h: 40 }, { x: 10, y: 20, w: 31, h: 40 })).toBe(false);
+  });
+});
+
 describe('decideHiddenByOverlap', () => {
   const blocker = { x: 100, y: 100, w: 50, h: 50 };
   const far = { x: 0, y: 0, w: 10, h: 10 };
@@ -147,5 +168,24 @@ describe('decideHiddenByOverlap', () => {
     const label = { x: 128.36, y: 366.85, w: 86, h: 44 };
     const lessonButton = { x: 14, y: 349, w: 113, h: 44 };
     expect(decideHiddenByOverlap(label, [lessonButton], false)).toBe(false);
+  });
+
+  it('shows a hidden label 8 px clear once its box has sat still for 30 frames', () => {
+    // The dead band (0–12 px clear) must not hold a label hidden forever once the
+    // camera has settled: after SETTLE_FRAMES still frames, a fully clear label
+    // shows again. Measured case: the VLM label sweeping past the daily button.
+    expect(decideHiddenByOverlap(near, [blocker], true, SETTLE_FRAMES)).toBe(false);
+  });
+
+  it('keeps a hidden label hidden 8 px clear while its box is still moving', () => {
+    // While the camera moves, the 12 px show margin stands, so a label that only
+    // just cleared the blocker does not flicker in and out.
+    expect(decideHiddenByOverlap(near, [blocker], true, 0)).toBe(true);
+    expect(decideHiddenByOverlap(near, [blocker], true, SETTLE_FRAMES - 1)).toBe(true);
+  });
+
+  it('keeps a hidden label hidden on a 1 px overlap even after 30 still frames', () => {
+    // Settling never shows a label that still really overlaps a blocker.
+    expect(decideHiddenByOverlap(overlap1px, [blocker], true, SETTLE_FRAMES)).toBe(true);
   });
 });
