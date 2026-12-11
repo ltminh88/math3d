@@ -183,7 +183,8 @@ test('touch screens show no key hints: Enter button, minimap and help name the t
 // bank. A signpost label hangs over the fork past the village (locked look until the bridge).
 test('the west-bank signpost label points the way to the cave', async ({ page }) => {
   await startPlaying(page);
-  await page.evaluate(() => window.__game?.teleport(-24, 1));
+  await page.evaluate(() => window.__game?.teleport(-28, 6));
+  await page.evaluate(() => window.__game?.settleCamera());
   const label = page.locator('#signpost-label');
   await expect(label).toBeVisible();
   await expect(label.locator('strong')).toHaveText('Hang Đố Vui');

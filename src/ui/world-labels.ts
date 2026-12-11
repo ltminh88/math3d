@@ -12,6 +12,15 @@ import { gameState, getWorld } from './game-state';
 import { byId } from './icons';
 import { rememberCurrentArea } from './last-area-game-hooks';
 import { showToast } from './toast-and-persist';
+import {
+  ABOVE,
+  BELOW,
+  type Box,
+  decideHiddenByOverlap,
+  type LabelOffset,
+  labelBox,
+} from './world-label-box';
+import { ensureHudWatchers, getBlockerBoxes, labelSize } from './world-label-layout';
 
 const VLM_LABEL_AT = new Vector3(-3, 3.5, 1.5);
 const BRIDGE_LABEL_AT = new Vector3(7, 0.8, 0);
@@ -47,45 +56,92 @@ function signpostLabelElement(): HTMLElement {
   return signpostLabel;
 }
 
-/** Places `label` over world point `at`, fading it out between 70 and 140 units away. */
-function projectLabel(label: HTMLElement, at: Vector3, offset: string, hide: boolean): void {
-  const projected = getWorld().project(at);
-  const opacity = Math.max(0, Math.min(1, 1 - (projected.distance - 70) / 70));
-  label.hidden = hide || !projected.visible || opacity <= 0;
-  if (!label.hidden) {
-    label.style.transform = `translate(${projected.x}px,${projected.y}px) ${offset}`;
-    label.style.opacity = String(opacity);
-  }
+/** Whether each label was hidden by HUD overlap on the previous frame (hysteresis). */
+const overlapHidden = new WeakMap<HTMLElement, boolean>();
+
+interface LabelDecision {
+  label: HTMLElement;
+  hidden: boolean;
+  transform: string;
+  opacity: number;
 }
 
-/** Repositions every floating label (all hidden while the world is paused). */
+/**
+ * Where `label` goes this frame, from cached boxes only (no layout reads): its screen
+ * box, whether HUD overlap hides it (with hysteresis), and its distance fade.
+ */
+function labelDecision(
+  label: HTMLElement,
+  at: Vector3,
+  offset: LabelOffset,
+  hide: boolean,
+  blockers: readonly Box[],
+): LabelDecision {
+  const projected = getWorld().project(at);
+  const opacity = Math.max(0, Math.min(1, 1 - (projected.distance - 70) / 70));
+  const prevHidden = overlapHidden.get(label) ?? false;
+  // Off-screen or behind the camera, the projected coordinates are meaningless, so
+  // the hysteresis state is left alone instead of being overwritten with a guess.
+  let covered = false;
+  if (projected.visible) {
+    const box = labelBox({ x: projected.x, y: projected.y }, labelSize(label), offset);
+    covered = decideHiddenByOverlap(box, blockers, prevHidden);
+    overlapHidden.set(label, covered);
+  }
+  const lift = offset.liftPx === 0 ? '' : ` translateY(${offset.liftPx}px)`;
+  return {
+    label,
+    hidden: hide || !projected.visible || opacity <= 0 || covered,
+    transform: `translate(${projected.x}px,${projected.y}px) translate(${offset.dx * 100}%,${offset.dy * 100}%)${lift}`,
+    opacity,
+  };
+}
+
+/**
+ * Repositions every floating label (all hidden while the world is paused). Reads every
+ * decision first, then writes them all, so no layout read is interleaved with a write.
+ */
 export function projectWorldLabels(): void {
+  ensureHudWatchers();
   const paused = getWorld().paused;
-  projectLabel(byId('milo-label'), VLM_LABEL_AT, 'translate(-50%,-100%)', paused);
-  projectLabel(byId('bridge-label'), BRIDGE_LABEL_AT, 'translate(-50%,15px)', paused);
+  const blockers = getBlockerBoxes();
+  const decisions: LabelDecision[] = [];
+  decisions.push(labelDecision(byId('milo-label'), VLM_LABEL_AT, ABOVE, paused, blockers));
+  decisions.push(labelDecision(byId('bridge-label'), BRIDGE_LABEL_AT, BELOW, paused, blockers));
   for (const gate of visibleLevelGates()) {
-    projectLabel(
-      byId(`gate-${gate.levelId}-label`),
-      new Vector3(gate.position[0], GATE_LABEL_HEIGHT, gate.position[1]),
-      // The garden gate stands inside the small garden region, so at the opening view its
-      // label lands on the region label (measured overlap 3828 px² on mobile-pixel,
-      // 6732 px² on desktop-chromium, both in English mode). Lift it one label height so
-      // both labels read; the other gates stand clear of their region labels.
-      gate.levelId === 'garden'
-        ? 'translate(-50%,-100%) translateY(-56px)'
-        : 'translate(-50%,-100%)',
-      paused,
+    decisions.push(
+      labelDecision(
+        byId(`gate-${gate.levelId}-label`),
+        new Vector3(gate.position[0], GATE_LABEL_HEIGHT, gate.position[1]),
+        // The garden gate stands inside the small garden region, so at the opening view its
+        // label lands on the region label (measured overlap 3828 px² on mobile-pixel,
+        // 6732 px² on desktop-chromium, both in English mode). Lift it one label height so
+        // both labels read; the other gates stand clear of their region labels.
+        gate.levelId === 'garden' ? { dx: -0.5, dy: -1, liftPx: -56 } : ABOVE,
+        paused,
+        blockers,
+      ),
     );
   }
   for (const region of LABELED_REGIONS) {
-    projectLabel(
-      byId(`${region.id}-label`),
-      new Vector3(region.center[0], region.labelHeight, region.center[1]),
-      'translate(-50%,-100%)',
-      paused,
+    decisions.push(
+      labelDecision(
+        byId(`${region.id}-label`),
+        new Vector3(region.center[0], region.labelHeight, region.center[1]),
+        ABOVE,
+        paused,
+        blockers,
+      ),
     );
   }
-  projectLabel(signpostLabelElement(), SIGNPOST_LABEL_AT, 'translate(-50%,-100%)', paused);
+  decisions.push(labelDecision(signpostLabelElement(), SIGNPOST_LABEL_AT, ABOVE, paused, blockers));
+  for (const d of decisions) {
+    d.label.hidden = d.hidden;
+    if (!d.hidden) {
+      d.label.style.transform = d.transform;
+      d.label.style.opacity = String(d.opacity);
+    }
+  }
 }
 
 /**
