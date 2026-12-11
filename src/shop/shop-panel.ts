@@ -13,6 +13,7 @@ import { englishHomeOpen } from '../ui/learner-landing';
 import { connectedStore, flushProgress } from '../ui/progress-sync';
 import { showToast } from '../ui/toast-and-persist';
 import { cosmeticById } from './cosmetic-catalog';
+import { addDesignTryShopPreview } from './design-try-preview';
 import { realRewardById } from './real-rewards';
 import {
   type GiftActionData,
@@ -47,6 +48,7 @@ function render(store: PanelStore, focus?: string): void {
   openDialog(tshop('title'), shopPanelHtml(store.getSnapshot(), view, Date.now(), parent), 'shop');
   const panel = document.querySelector<HTMLElement>('.shop-panel');
   if (!panel) return;
+  addDesignTryShopPreview(panel, view.tab);
   panel.onclick = (event) => onClick(store, event);
   panel.onkeydown = (event) => {
     const key = view.pin ? pinActionForKey(event) : undefined;

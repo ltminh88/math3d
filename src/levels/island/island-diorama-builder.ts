@@ -18,6 +18,7 @@ import type { WorldBuildContext } from '../../world/world-build-context';
 import { WORLD_LIGHTING } from '../../world/world-lighting-tuning';
 import { addBox, addCylinder, addSphere } from '../../world/world-primitives';
 import { bakeVertexColoredGeometry } from '../shared/bake-vertex-colored-geometry';
+import { addDesignTryPlayer } from './design-try-player';
 
 const COLORS = {
   background: 0xdff3f0,
@@ -48,9 +49,10 @@ function buildIslet(ctx: WorldBuildContext, root: Object3D): void {
   for (let i = 0; i < 4; i++) {
     addBox(ctx, root, -2, 0.16, 4.6 + i * 0.5, 1.2, 0.08, 0.5, COLORS.wood);
   }
+  const tryPalms = new URLSearchParams(location.search).has('tpalm'); // design try
   addIslandPalm(ctx, root, -2.5, -1.5);
-  addIslandPalm(ctx, root, 2.5, -2);
-  addIslandPalm(ctx, root, 2.8, 1.5);
+  addIslandPalm(ctx, root, tryPalms ? 1.1 : 2.5, tryPalms ? -1.9 : -2);
+  addIslandPalm(ctx, root, tryPalms ? 1.7 : 2.8, tryPalms ? 1.1 : 1.5);
   // A small flag marks the islet.
   addCylinder(ctx, root, 0.5, 0.9, -0.5, 0.05, 0.05, 1.8, COLORS.trunk, 6);
   addBox(ctx, root, 0.9, 1.6, -0.5, 0.8, 0.4, 0.04, COLORS.flag);
@@ -80,10 +82,11 @@ function bakedMesh(build: (ctx: WorldBuildContext, root: Object3D) => void, lit:
 /** Builds the islet, its background colour, fog and the soft daylight into `scene`. */
 export function buildIslandDiorama(scene: Scene): void {
   scene.background = new Color(COLORS.background);
-  scene.fog = new Fog(COLORS.background, 18, 60);
+  scene.fog = new Fog(COLORS.background, Number(new URLSearchParams(location.search).get('tfog') ?? 18), 70); // design try
   scene.add(bakedMesh(buildIslet, true), bakedMesh(buildGlow, false));
   scene.add(new HemisphereLight(0xf2f6ff, 0x8a7a5a, 1.1));
   const key = new DirectionalLight(0xfff2d8, 1.2);
   key.position.set(-6, 12, 10);
   scene.add(key, key.target);
+  addDesignTryPlayer(scene);
 }
