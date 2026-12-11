@@ -3,8 +3,10 @@
 // a blocker — a label 1 px clear of a button is fully readable, so hiding it would be
 // wrong. A hidden label only shows again once it is SHOW_MARGIN clear, so the band
 // between the two keeps the current state and the label does not flicker as the camera
-// moves. No DOM here; the caller supplies sizes (a label hidden from the first frame
-// reports 0x0, so the caller passes its cached size).
+// moves — except once its box has sat still for SETTLE_FRAMES frames, when a fully
+// clear label shows again instead of staying stuck in the band. No DOM here; the caller
+// supplies sizes (a label hidden from the first frame reports 0x0, so the caller passes
+// its cached size).
 
 /** A label's anchor relative to its projected point: fractions of its own size, plus a lift. */
 export interface LabelOffset {
@@ -59,17 +61,38 @@ export function overlaps(box: Box, blockers: readonly Box[], margin: number): bo
 export const HIDE_MARGIN = 0;
 /** Show a hidden label again only once it is this far clear of HUD chrome. */
 export const SHOW_MARGIN = 12;
+/**
+ * Frames a hidden label's box must stay still before it shows again from the dead
+ * band (0–SHOW_MARGIN clear). While the camera moves, the box shifts every frame,
+ * so the 12 px show margin stands and the label does not flicker; once the camera
+ * has settled and the box sits still, a fully clear label must not stay hidden.
+ */
+export const SETTLE_FRAMES = 30;
+
+/** Whether the box has not moved more than 1 px since the previous frame. */
+export function boxStill(prev: Box, next: Box): boolean {
+  return (
+    Math.abs(next.x - prev.x) <= 1 &&
+    Math.abs(next.y - prev.y) <= 1 &&
+    next.w === prev.w &&
+    next.h === prev.h
+  );
+}
 
 /**
  * Whether the label stays hidden by HUD overlap, with hysteresis: a visible label
- * hides only on a real overlap, a hidden one only shows once SHOW_MARGIN clear, and
- * the band between the two keeps the current state.
+ * hides only on a real overlap, a hidden one only shows once SHOW_MARGIN clear —
+ * or, once its box has sat still for SETTLE_FRAMES frames, as soon as it is fully
+ * clear. The band between the two keeps the current state while the camera moves.
  */
 export function decideHiddenByOverlap(
   box: Box,
   blockers: readonly Box[],
   currentlyHidden: boolean,
+  stillFrames = 0,
 ): boolean {
-  if (currentlyHidden) return overlaps(box, blockers, SHOW_MARGIN);
-  return overlaps(box, blockers, HIDE_MARGIN);
+  if (!currentlyHidden) return overlaps(box, blockers, HIDE_MARGIN);
+  if (!overlaps(box, blockers, SHOW_MARGIN)) return false;
+  if (stillFrames >= SETTLE_FRAMES && !overlaps(box, blockers, HIDE_MARGIN)) return false;
+  return true;
 }
