@@ -42,6 +42,12 @@ function glossCandidates(item: EnglishItem): readonly string[] {
         ...item.stickers.map((sticker) => sticker.word),
         ...item.places.map((place) => place.anchor),
       ];
+    case 'color-by-text':
+      return [
+        ...item.sentence.split(' '),
+        ...item.colors.map((color) => color.word),
+        ...item.objects.map((object) => object.word),
+      ];
   }
 }
 
@@ -126,5 +132,7 @@ export function speakTextFor(item: EnglishItem): string {
       return `${item.cards.join(' ')}.`;
     case 'place-sticker':
       return item.instruction;
+    case 'color-by-text':
+      return item.sentence;
   }
 }

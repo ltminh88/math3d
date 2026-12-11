@@ -1,6 +1,11 @@
 // Item shapes of the LOOK workbook's larger kinds: find the words in a letter grid, build a
-// sentence from word cards, and put a sticker in the commanded place.
-import type { EnglishItemSource, EnglishPictureChoice, EnglishSkillId } from './english-types';
+// sentence from word cards, put a sticker in the commanded place, and color a thing by text.
+import type {
+  EnglishItemKind,
+  EnglishItemSource,
+  EnglishPictureChoice,
+  EnglishSkillId,
+} from './english-types';
 
 /** One word hidden in the grid: it starts at (row, col) and reads left to right or top down. */
 export interface WordSearchWord {
@@ -87,4 +92,33 @@ export interface NumberPicturesItem {
   readonly lines: readonly string[];
   readonly pictures: readonly string[];
   readonly order: readonly number[];
+}
+
+/**
+ * Hear or read the sentence, tap a color swatch, tap the thing it names, then tap Check.
+ * Right only when both taps are the named ones: `colors[answerColor]` on
+ * `objects[answerObject]`.
+ */
+export interface ColorByTextItem {
+  readonly kind: 'color-by-text';
+  readonly skillId: EnglishSkillId;
+  readonly source: EnglishItemSource;
+  readonly sentence: string;
+  readonly colors: readonly EnglishPictureChoice[];
+  readonly objects: readonly EnglishPictureChoice[];
+  readonly answerColor: number;
+  readonly answerObject: number;
+}
+
+/** A true/false card: one picture ("It's a kite.") or a row ("There are three cows."). */
+export type TrueFalseLayout = 'single' | 'row';
+
+/** One scripted workbook round: the skill it records under and the kind it shows. */
+export interface EnglishScriptSlot {
+  readonly skillId: EnglishSkillId;
+  readonly kind: EnglishItemKind;
+  /** A fill-pattern round shows the answer's picture above the sentence (picture fill). */
+  readonly pictureFill?: true;
+  /** A true-false round fixes its card's layout (else either, by chance). */
+  readonly trueFalseLayout?: TrueFalseLayout;
 }

@@ -85,6 +85,19 @@ const oneOfEach: Record<EnglishItemKind, EnglishItem> = {
     answerSticker: 0,
     answerPlace: 0,
   },
+  'color-by-text': {
+    ...base,
+    kind: 'color-by-text',
+    sentence: 'The cat is orange.',
+    colors: [
+      { word: 'orange', picture: '🟠' },
+      { word: 'blue', picture: '🔵' },
+      { word: 'green', picture: '🟢' },
+    ],
+    objects: [cat, dog, bee],
+    answerColor: 0,
+    answerObject: 0,
+  },
 };
 
 type Patch = Record<string, unknown>;
@@ -131,6 +144,19 @@ describe('englishItemFingerprint', () => {
         ],
         answerSticker: 1,
         answerPlace: 1,
+      },
+    ],
+    [
+      'color-by-text',
+      {
+        colors: [
+          { word: 'blue', picture: '🔵' },
+          { word: 'orange', picture: '🟠' },
+          { word: 'green', picture: '🟢' },
+        ],
+        objects: [dog, cat, bee],
+        answerColor: 1,
+        answerObject: 1,
       },
     ],
   ])('%s: ignores choices, their order, the skill and the source', (kind, patch) => {
@@ -180,6 +206,7 @@ describe('englishItemFingerprint', () => {
     ['word-search', { words: [{ ...bee, row: 0, col: 0, across: true }] }],
     ['sentence-builder', { cards: ['I', 'see', 'a', 'dog'] }],
     ['place-sticker', { instruction: 'Put the dog on the chair.', answerSticker: 1 }],
+    ['color-by-text', { sentence: 'The dog is orange.', answerObject: 1 }],
   ])('%s changes with the visible prompt or right answer: %o', (kind, patch) => {
     expect(fpWith(kind, patch)).not.toBe(fp(oneOfEach[kind]));
   });

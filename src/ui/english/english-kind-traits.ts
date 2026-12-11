@@ -53,6 +53,10 @@ export const ENGLISH_KIND_TRAITS: Readonly<Record<EnglishItemKind, EnglishKindTr
     // placing marks both taps without saying which half is wrong, so the hint stays and a
     // corrected second try pays; two wrong placings show the answer.
     'place-sticker': { ...PLAIN, helpOnceOnRung1: true, revealAfterMisses: 2 },
+    // The speaker reads the sentence; a hint lights the thing, then the color. A wrong
+    // coloring marks both taps without saying which half is wrong, so the hint stays and a
+    // corrected second try pays; two wrong colorings show the answer.
+    'color-by-text': { ...PLAIN, helpOnceOnRung1: true, revealAfterMisses: 2 },
   });
 
 export function kindTraits(kind: EnglishItemKind): EnglishKindTraits {
@@ -69,14 +73,15 @@ export const isSentenceMatch = (item: EnglishItem): boolean =>
 
 /** What the game placed that the reward tier counts as misses: letters on a spelling item, pairs
  * on a sentence board, cards on a built sentence, first letters lit in a word search, and a
- * place or sticker lit by a place-sticker hint. */
+ * place, sticker, thing or color lit by a two-tap hint. */
 export function placedTilesForTier(item: EnglishItem, placed: number): number {
   const counts =
     isSpellItem(item) ||
     isSentenceMatch(item) ||
     item.kind === 'sentence-builder' ||
     item.kind === 'word-search' ||
-    item.kind === 'place-sticker';
+    item.kind === 'place-sticker' ||
+    item.kind === 'color-by-text';
   return counts ? placed : 0;
 }
 

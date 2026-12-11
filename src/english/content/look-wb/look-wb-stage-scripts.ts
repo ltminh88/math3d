@@ -4,6 +4,7 @@
 // order: without a picture every option of a fill can be true, and a hint can place a short
 // sentence's tiles until only one is left, which would pay for help.
 import type { EnglishScriptSlot, EnglishSkillId } from '../../english-types';
+import { COLOR_BY_TEXT_UNITS } from './look-wb-color-by-text';
 import { NUMBER_PICTURES_STAGES, PICTURE_FILL_UNITS } from './look-wb-kind-support';
 import { lookWordsSkill } from './look-wb-known-words';
 import type { LookWbStageRow } from './look-wb-stage-table';
@@ -28,6 +29,7 @@ const SPELL = slot('en-lwb-spell', 'order-words');
 const FIRST_LETTER = slot('en-look-phonics-initial', 'letter-pick');
 const BUILDER = slot('en-lwb-sentence-builder', 'sentence-builder');
 const PLACE_STICKER = slot('en-lwb-place-sticker', 'place-sticker');
+const COLOR_BY_TEXT = slot('en-lwb-color-by-text', 'color-by-text');
 const WORD_SEARCH = slot('en-lwb-word-search', 'word-search');
 const READING = slot('en-look-read-answer', 'read-and-answer');
 
@@ -51,7 +53,8 @@ const STARTER_SCRIPT: readonly EnglishScriptSlot[] = [
 /**
  * A lesson: L2 is a picture fill where the unit's sentences can make one; where they cannot, the
  * second true/false check gives its round to place-sticker (a new form only replaces a duplicated
- * old one). L3 numbers a picture story from stage 6 (before that, a spelling); L5 picks the first
+ * old one). L3 numbers a picture story from stage 6 (before that, a spelling), then color-by-text
+ * takes the sentence-match round where the unit teaches a thing to color. L5 picks the first
  * letter of a unit word in U1–U6, spells in U7–U12.
  */
 function lessonScript(unit: number, stage: number): EnglishScriptSlot[] {
@@ -63,7 +66,7 @@ function lessonScript(unit: number, stage: number): EnglishScriptSlot[] {
     slot(words, 'listen-pick-picture'),
     grammar,
     reading,
-    SENTENCE_MATCH,
+    COLOR_BY_TEXT_UNITS.includes(unit) ? COLOR_BY_TEXT : SENTENCE_MATCH,
     TRUE_FALSE,
     unit <= 6 ? FIRST_LETTER : SPELL,
     BUILDER,

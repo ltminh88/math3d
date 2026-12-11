@@ -1,9 +1,9 @@
-// Shared English Island types (Phase 0): the nine item kinds, the 52 skill ids,
-// the word/unit/topic/pattern shapes 2A fills in, and the book-pack shape.
-// Pure logic: no DOM, no `three`. English words are never translated — they travel
-// as plain strings (`lang="en" translate="no"` at the UI layer, never through `t()`).
+// Shared English Island types: item kinds, skill ids, word/unit/topic/pattern shapes, and the
+// book-pack shape. Pure logic; English words travel as plain strings, never through `t()`.
 
 import type {
+  ColorByTextItem,
+  EnglishScriptSlot,
   NumberPicturesItem,
   PlaceStickerItem,
   SentenceBuilderItem,
@@ -12,11 +12,14 @@ import type {
 } from './english-workbook-item-types';
 
 export type {
+  ColorByTextItem,
+  EnglishScriptSlot,
   NumberPicturesItem,
   PlaceStickerItem,
   PlaceStickerSpot,
   SentenceBuilderItem,
   TrueFalseItem,
+  TrueFalseLayout,
   WordSearchItem,
   WordSearchWord,
 } from './english-workbook-item-types';
@@ -100,7 +103,8 @@ export type EnglishSkillId =
   | 'en-lwb-sentence-match'
   | 'en-lwb-word-search'
   | 'en-lwb-sentence-builder'
-  | 'en-lwb-place-sticker';
+  | 'en-lwb-place-sticker'
+  | 'en-lwb-color-by-text';
 
 /** The English books: CEC (the island), Look 1 (two-modes) and the LOOK workbook. */
 export type EnglishBookId = 'cec' | 'look' | 'look-wb';
@@ -119,7 +123,8 @@ export type EnglishItemKind =
   | 'number-pictures'
   | 'word-search'
   | 'sentence-builder'
-  | 'place-sticker';
+  | 'place-sticker'
+  | 'color-by-text';
 
 /** `'own'`: our content in the repo. `'pack'`: the family-passphrase book pack. */
 export type EnglishItemSource = 'own' | 'pack';
@@ -216,7 +221,8 @@ export type EnglishItem =
   | NumberPicturesItem
   | WordSearchItem
   | SentenceBuilderItem
-  | PlaceStickerItem;
+  | PlaceStickerItem
+  | ColorByTextItem;
 
 /**
  * Trace the letter along its dots (3A owns the generator and the pad widget).
@@ -296,19 +302,6 @@ export interface EnglishUnit {
   readonly script?: readonly EnglishScriptSlot[];
   /** Finished content a child may play (the LOOK workbook gates its stages on it). */
   readonly ready?: true;
-}
-
-/** A true/false card: one picture ("It's a kite.") or a row ("There are three cows."). */
-export type TrueFalseLayout = 'single' | 'row';
-
-/** One scripted round: the skill it records under and the kind it shows. */
-export interface EnglishScriptSlot {
-  readonly skillId: EnglishSkillId;
-  readonly kind: EnglishItemKind;
-  /** A fill-pattern round shows the answer's picture above the sentence (picture fill). */
-  readonly pictureFill?: true;
-  /** A true-false round fixes its card's layout (else either, by chance). */
-  readonly trueFalseLayout?: TrueFalseLayout;
 }
 
 /**

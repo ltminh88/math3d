@@ -1,0 +1,159 @@
+/* Color-by-text board: the sentence, three color swatches, three thing buttons and the 64 px
+   "Kiểm tra" button. Every tap target is at least 64 px; a wrong coloring shows ✗ on both taps,
+   so color is never the only cue. A revealed pair uses a neutral dashed blue, not the green of
+   a solved one; a hinted thing or color keeps a steady outline after its pulse. */
+.english-cbt-sentence {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.english-cbt-palette,
+.english-cbt-scene {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(64px, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.english-cbt-palette .english-cbt-swatch,
+.english-cbt-scene .english-cbt-object {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 64px;
+  min-height: 88px;
+  padding: 6px 4px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.english-cbt-scene .english-cbt-object {
+  min-height: 104px;
+}
+
+.english-cbt-swatch .english-picture-emoji,
+.english-cbt-object .english-picture-emoji {
+  display: block;
+  font-size: clamp(36px, 10vw, 56px);
+  line-height: 1;
+}
+
+.english-cbt-swatch .english-picture-img,
+.english-cbt-object .english-picture-img {
+  display: block;
+  width: clamp(36px, 10vw, 56px);
+  height: auto;
+}
+
+.english-cbt-swatch .english-word,
+.english-cbt-object .english-word {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* The paint on the swatch, and the chosen color shown on the chosen thing; the painted
+   circle is always laid out so choosing never moves the thing's picture or word. */
+.english-cbt-paint {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border: 2px solid rgb(0 0 0 / 25%);
+  border-radius: 50%;
+}
+
+.english-cbt-painted {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid rgb(0 0 0 / 18%);
+  border-radius: 50%;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.english-cbt-painted .english-picture-img {
+  width: 24px;
+}
+
+.english-cbt-swatch.selected,
+.english-cbt-object.selected {
+  border-color: var(--gold-deep);
+  background: #ffe9a8;
+}
+
+.english-cbt-swatch.wrong,
+.english-cbt-object.wrong {
+  border-color: #c05050;
+  background: #f6d9d9;
+}
+
+.english-cbt-swatch.wrong::after,
+.english-cbt-object.wrong::after {
+  content: "✗";
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  color: #9a3333;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.english-cbt-swatch.correct,
+.english-cbt-object.correct {
+  border-color: #4c9a4c;
+  background: #dff0d2;
+}
+
+.english-cbt-swatch.revealed,
+.english-cbt-object.revealed {
+  border-color: #3b6ea8;
+  border-style: dashed;
+  background: #e3edf8;
+}
+
+.english-cbt-swatch.hinted,
+.english-cbt-object.hinted {
+  outline: 4px solid var(--gold-deep);
+  outline-offset: 2px;
+}
+
+@keyframes english-cbt-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+.english-cbt-swatch.pulse,
+.english-cbt-object.pulse {
+  animation: english-cbt-pulse 0.45s ease-in-out 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .english-cbt-swatch.pulse,
+  .english-cbt-object.pulse {
+    animation: none;
+  }
+}
+
+.english-widget .english-check.english-cbt-check {
+  min-width: 160px;
+  min-height: 64px;
+  font-size: 22px;
+}
