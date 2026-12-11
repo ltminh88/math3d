@@ -235,4 +235,24 @@ export const PARITY_SCENARIOS: readonly ParityScenario[] = [
       await d.capture('settings');
     },
   },
+  {
+    // Workbook (look-wb): the stage list in the map. The workbook has no card on the
+    // English home; its listing is the map's workbook switch, and its stages open from
+    // LOOK progress — with no LOOK stars here they all read locked. The bridge quest is
+    // seeded complete so the Look region (unlock: bridge) and its workbook gate are open.
+    id: 'workbook',
+    storage: {
+      [SAVE_KEY]: save({ bridge: 6, questAccepted: true, questComplete: true, xp: 60, coins: 30 }),
+    },
+    async run(d) {
+      await d.frames(30);
+      await d.click('#play');
+      await d.frames(90);
+      await d.press('m');
+      await d.frames(2);
+      await d.click('[data-region="look"]');
+      await d.click('[data-map-level="look-wb"]');
+      await d.capture('stages');
+    },
+  },
 ];
