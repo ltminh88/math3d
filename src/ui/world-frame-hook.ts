@@ -5,6 +5,7 @@ import { BRIDGE_SEGMENTS } from '../config/world-constants';
 import { refreshLevelGates } from '../levels/shared/level-gates';
 import { tl } from '../levels/shared/level-host-strings';
 import { QUEST_COMPLETE_REWARD } from '../quiz/quiz-rewards';
+import { renderCrossBridgeButton } from './cross-bridge-button';
 import { closeDialog, openDialog } from './dialog';
 import { gameState, getWorld } from './game-state';
 import { refreshHud } from './hud';
@@ -49,6 +50,7 @@ export function onWorldFrame(nearMilo: boolean, crossedBridge: boolean): void {
   gameState.nearMilo = nearMilo;
   if (++gameState.frameCount % 2 !== 0 || !world.active) return;
   renderInteractButton(world.nearestInteractable(), world.paused);
+  renderCrossBridgeButton(world);
   refreshLevelGates();
   projectWorldLabels();
   byId('milo-label').classList.toggle('near', nearMilo);

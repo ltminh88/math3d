@@ -52,6 +52,8 @@ export interface WorldPublicApi {
   jump(): void;
   clearInput(): void;
   moveToScreen(clientX: number, clientY: number): void;
+  /** The "Qua cầu" button: walks across the finished bridge to the east bank. */
+  crossBridge(): void;
   nearMilo(): boolean;
   project(point: Vector3): ProjectedPoint;
   burst(at: Vector3): void;

@@ -461,3 +461,40 @@ test('holding the joystick at the default camera shows the hint on tablet', asyn
     await page.mouse.up();
   }
 });
+
+test('the Qua cầu button shows on the west bank and walks across the finished bridge', async ({
+  page,
+}, testInfo) => {
+  const touch = testInfo.project.name !== 'desktop-chromium';
+  // The quest is already complete, so no quest-complete dialog opens mid-crossing.
+  await play(page, undefined, true);
+  await page.evaluate(() => window.__game?.teleport(-5, 3));
+  await page.evaluate(() => window.__game?.settleCamera());
+  const button = page.locator('#cross-bridge');
+  await expect(button).toBeVisible();
+  await expect(button).toHaveText('Qua cầu');
+  await tapOrClick(page, '#cross-bridge', touch);
+  await waitForPosition(page, 13, 0);
+  await expect(button).toBeHidden();
+});
+
+test('the Qua cầu button hides on the east bank', async ({ page }) => {
+  await play(page, undefined, true);
+  await page.evaluate(() => window.__game?.teleport(15, 2));
+  await page.evaluate(() => window.__game?.settleCamera());
+  await page.waitForTimeout(2000);
+  await expect(page.locator('#cross-bridge')).toBeHidden();
+});
+
+test('the Qua cầu button hides while the bridge is unfinished', async ({ page }) => {
+  await page.goto('/');
+  await waitForStoreBoot(page);
+  await page.waitForFunction(() => '__game' in window);
+  await page.locator('#play').click();
+  await expect(page.locator('body')).toHaveClass(/playing/);
+  await page.evaluate(() => window.__game?.settleCamera());
+  await page.evaluate(() => window.__game?.teleport(-5, 3));
+  await page.evaluate(() => window.__game?.settleCamera());
+  await page.waitForTimeout(2000);
+  await expect(page.locator('#cross-bridge')).toBeHidden();
+});
