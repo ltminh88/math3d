@@ -4,6 +4,7 @@
 // must be at least MIN_VISIBLE_FRACTION. Body volumes live in
 // characters-milo-avatar.ts (GUIDE_BODY / PLAYER_BODY) and mirror the model builders.
 import { describe, expect, it } from 'vitest';
+import { GIRL_BODY } from '../world/characters-girl-model';
 import type { BodyPrimitive } from '../world/characters-milo-avatar';
 import {
   GUIDE_ANCHORS,
@@ -76,6 +77,36 @@ describe('cosmetic visibility (phase 22)', () => {
   it('every worn cosmetic is at least 80% outside the wearer (village decor excluded)', () => {
     const failures = COSMETIC_CATALOG.filter((item) => item.anchor !== 'ground')
       .map((item) => ({ id: item.id, fraction: visibleFraction(item) }))
+      .filter(({ fraction }) => fraction < MIN_VISIBLE_FRACTION);
+    expect(failures).toEqual([]);
+  });
+});
+
+describe('cosmetic visibility on the girl model (same anchors)', () => {
+  /** Share of the item's merged vertices lying outside the girl body volume. */
+  const girlVisibleFraction = (item: CosmeticItem): number => {
+    if (item.anchor === 'ground') return 1;
+    const anchor = PLAYER_ANCHORS[item.anchor];
+    const geometry = mergeParts(item.buildParts());
+    const pos = geometry.getAttribute('position');
+    let outside = 0;
+    for (let i = 0; i < pos.count; i++) {
+      const p = [
+        pos.getX(i) + anchor[0],
+        pos.getY(i) + anchor[1],
+        pos.getZ(i) + anchor[2],
+      ] as const;
+      if (!insideBody(p, GIRL_BODY)) outside += 1;
+    }
+    geometry.dispose();
+    return outside / pos.count;
+  };
+
+  it('every avatar cosmetic is at least 80% outside the girl body', () => {
+    const failures = COSMETIC_CATALOG.filter(
+      (item) => item.slot === 'avatar-outfit' && item.anchor !== 'ground',
+    )
+      .map((item) => ({ id: item.id, fraction: girlVisibleFraction(item) }))
       .filter(({ fraction }) => fraction < MIN_VISIBLE_FRACTION);
     expect(failures).toEqual([]);
   });

@@ -25,8 +25,8 @@ import {
   snapCameraRig,
   updateCameraRig,
 } from './camera-rig';
-import { applyAvatar, type PlayerModelParts } from './characters-milo-avatar';
 import { type JoystickVector, stepPlayer, tryJump } from './player-controller';
+import { type PlayerModelParts, swapPlayerModel } from './player-model-swap';
 import { RedrawFlag } from './redraw-flag';
 import type { WalkProgress } from './river-detour';
 import { createSkyDome } from './sky-dome';
@@ -86,7 +86,7 @@ export class World implements WorldPublicApi {
   onFrame: ((nearMilo: boolean, crossedBridge: boolean, fps: number) => void) | undefined;
   onJump: (() => void) | undefined;
   onSceneClick: ((nearMilo: boolean) => void) | undefined;
-  private readonly playerParts: PlayerModelParts;
+  private playerParts: PlayerModelParts;
   private readonly interactables = new InteractableRegistry();
   private readonly suspension = new WorldSuspension();
   private readonly redraw = new RedrawFlag();
@@ -157,7 +157,7 @@ export class World implements WorldPublicApi {
   }
 
   setAvatar(avatar: Avatar): void {
-    applyAvatar(this, this.playerParts, avatar);
+    this.playerParts = swapPlayerModel(this, this.player, this.playerParts, avatar);
     this.redraw.request();
   }
 
