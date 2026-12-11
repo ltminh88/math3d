@@ -10,6 +10,11 @@ import { LOOK_PATTERN_SENTENCES } from '../../src/english/content/look/look-patt
 import { LOOK_PATTERN_QUESTION_SENTENCES } from '../../src/english/content/look/look-patterns-questions';
 import { BUILDER_SENTENCES } from '../../src/english/content/look-wb/look-wb-builder-sentences';
 import {
+  casePairHint,
+  casePairLetters,
+  casePairPrompt,
+} from '../../src/english/content/look-wb/look-wb-case-pair';
+import {
   COLOR_BY_TEXT_SCENES,
   colorByTextSentence,
 } from '../../src/english/content/look-wb/look-wb-color-by-text';
@@ -75,5 +80,6 @@ export function lookWorkbookSentenceTexts(): string[] {
     ...pictureFillTexts(),
     ...PLACE_STICKER_SCENES.map((scene) => placeStickerInstruction(scene)),
     ...COLOR_BY_TEXT_SCENES.map(colorByTextSentence),
+    ...casePairLetters(10).flatMap((letter) => [casePairPrompt(letter), casePairHint(letter)]),
   ];
 }

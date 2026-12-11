@@ -136,3 +136,19 @@ export function colorByTextOk(v: Record<string, unknown>): boolean {
   if (!pictureRowsOk(v.colors) || !pictureRowsOk(v.objects)) return false;
   return isIndexOf(v.answerColor, v.colors.length) && isIndexOf(v.answerObject, v.objects.length);
 }
+
+/** Value-check: a prompt, value and hint, 3–4 unlike scene options, the answer index. */
+  if (!isNonEmptyString(v.prompt) || !isNonEmptyString(v.value) || !isNonEmptyString(v.hint))
+    return false;
+  if (!pictureRowsOk(v.options)) return false;
+  return isIndexOf(v.answer, v.options.length);
+}
+
+/** Case-pair: a prompt, one lowercase target letter, its key word, 4 letter choices. */
+export function casePairOk(v: Record<string, unknown>): boolean {
+  if (!isNonEmptyString(v.prompt) || !isNonEmptyString(v.keyWord)) return false;
+  if (typeof v.letter !== 'string' || !/^[a-z]$/.test(v.letter)) return false;
+  if (!Array.isArray(v.choices) || v.choices.length !== 4) return false;
+  if (!v.choices.every((c) => typeof c === 'string' && /^[a-z]$/.test(c))) return false;
+  return isIndexOf(v.answer, v.choices.length) && v.choices[v.answer as number] === v.letter;
+}

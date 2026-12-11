@@ -22,7 +22,8 @@ export type EnglishAttempt =
   | { kind: 'word-search'; from: number; to: number }
   | { kind: 'sentence-builder'; cards: readonly string[] }
   | { kind: 'place-sticker'; sticker: number; place: number }
-  | { kind: 'color-by-text'; color: number; object: number };
+  | { kind: 'color-by-text'; color: number; object: number }
+  | { kind: 'case-pair'; index: number };
 
 /** The ✓ button is choice 0, the ✗ button choice 1 (the recorder's wrong-pick index). */
 const trueFalseIndex = (value: boolean): number => (value ? 0 : 1);
@@ -160,6 +161,14 @@ export function checkAnswer(item: EnglishItem, attempt: EnglishAttempt): Checked
         item.answerObject,
         item.colors.length,
       );
+    }
+      const correct = attempt.index === item.answer;
+      return { correct, wrongPickIndex: correct ? null : attempt.index };
+    }
+    case 'case-pair': {
+      if (attempt.kind !== 'case-pair') throw new Error('checkAnswer: kind mismatch');
+      const correct = attempt.index === item.answer;
+      return { correct, wrongPickIndex: correct ? null : attempt.index };
     }
   }
 }

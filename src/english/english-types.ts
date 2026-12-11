@@ -2,6 +2,7 @@
 // book-pack shape. Pure logic; English words travel as plain strings, never through `t()`.
 
 import type {
+  CasePairItem,
   ColorByTextItem,
   EnglishScriptSlot,
   NumberPicturesItem,
@@ -12,6 +13,7 @@ import type {
 } from './english-workbook-item-types';
 
 export type {
+  CasePairItem,
   ColorByTextItem,
   EnglishScriptSlot,
   NumberPicturesItem,
@@ -28,7 +30,7 @@ export type {
 export const ENGLISH_LETTER_BLOCKS = ['a-d', 'e-h', 'i-l', 'm-p', 'q-t', 'u-x', 'y-z'] as const;
 export type EnglishLetterBlock = (typeof ENGLISH_LETTER_BLOCKS)[number];
 
-/** The 19 word topics (2A owns the sets; 1B-units adds numbers, emotions, fruit, nature; R219 adds shapes, vegetables, routines). */
+/** The 19 word topics. */
 export const ENGLISH_TOPICS = [
   'animals',
   'colors',
@@ -64,15 +66,7 @@ export const ENGLISH_PATTERNS = [
 ] as const;
 export type EnglishPattern = (typeof ENGLISH_PATTERNS)[number];
 
-/**
- * The 52 `en-*` skill ids: 7 letter blocks × (letters + sounds + words),
- * alphabet order, 19 topics, 7 sentence patterns — plus the 46 `en-look-*`
- * ids of the Look book (two-modes Phase 1 pins them here; Phase 4 fills
- * the content and registers the entries — they must not surface early;
- * 2B adds the Starter pattern skill + the 12 question-form pattern skills).
- * Expansion Phase 0 appends the four new-kind skills per book (3A/3B own
- * the content and the stage maps; the ids are contracts only, until then).
- */
+/** The `en-*` skill ids, including the workbook's own `en-lwb-*` ids (append-only). */
 export type EnglishSkillId =
   | `en-letters-${EnglishLetterBlock}`
   | `en-sounds-${EnglishLetterBlock}`
@@ -104,7 +98,8 @@ export type EnglishSkillId =
   | 'en-lwb-word-search'
   | 'en-lwb-sentence-builder'
   | 'en-lwb-place-sticker'
-  | 'en-lwb-color-by-text';
+  | 'en-lwb-color-by-text'
+  | 'en-lwb-case-pair';
 
 /** The English books: CEC (the island), Look 1 (two-modes) and the LOOK workbook. */
 export type EnglishBookId = 'cec' | 'look' | 'look-wb';
@@ -124,7 +119,8 @@ export type EnglishItemKind =
   | 'word-search'
   | 'sentence-builder'
   | 'place-sticker'
-  | 'color-by-text';
+  | 'color-by-text'
+  | 'case-pair';
 
 /** `'own'`: our content in the repo. `'pack'`: the family-passphrase book pack. */
 export type EnglishItemSource = 'own' | 'pack';
@@ -157,11 +153,7 @@ export interface MatchPairsItem {
   readonly pairs: readonly EnglishPictureChoice[];
 }
 
-/**
- * Tap the word tiles into the one correct order (`words` is that order).
- * `question` is the displayed question when the sentence answers one
- * (what-is: "What is this?" while the child orders "It is a cat").
- */
+/** Tap the word tiles into the one correct order (`words` is that order). */
 export interface OrderWordsItem {
   readonly kind: 'order-words';
   readonly skillId: EnglishSkillId;
@@ -222,7 +214,8 @@ export type EnglishItem =
   | WordSearchItem
   | SentenceBuilderItem
   | PlaceStickerItem
-  | ColorByTextItem;
+  | ColorByTextItem
+  | CasePairItem;
 
 /**
  * Trace the letter along its dots (3A owns the generator and the pad widget).
