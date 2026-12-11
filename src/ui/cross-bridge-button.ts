@@ -3,7 +3,7 @@
 // this file is the pure show/hide decision, so every input is testable.
 import { BRIDGE_SEGMENTS } from '../config/world-constants';
 import { BRIDGE_MOUTH_EAST, BRIDGE_MOUTH_WEST } from '../world/bridge-waypoints';
-import { CROSS_BRIDGE_RADIUS } from '../world/cross-bridge-walk';
+import { CROSS_BRIDGE_RADIUS, onRiverBank } from '../world/cross-bridge-walk';
 
 /** Every fact the show/hide decision needs. */
 export interface CrossBridgeVisibility {
@@ -26,9 +26,9 @@ export interface CrossBridgeVisibility {
 
 /**
  * True while the "Qua cầu" target shows on the #interact button: the bridge
- * is finished, the player stands near one of the two bridge mouths, the
- * world is playing normally, no other invitation is showing, and the screen
- * is touch. The spawn (-6, 6) is 10.8 from the west mouth, outside the
+ * is finished, the player stands on a bank near one of the two bridge mouths
+ * (on the bridge itself the crossing is already under way), the world is
+ * playing normally, no other invitation is showing, and the screen is touch. The spawn (-6, 6) is 10.8 from the west mouth, outside the
  * radius 8, so the button never shows there.
  */
 export function shouldShowCrossBridge(input: CrossBridgeVisibility): boolean {
@@ -36,6 +36,7 @@ export function shouldShowCrossBridge(input: CrossBridgeVisibility): boolean {
   if (input.hasOtherInvitation) return false;
   if (input.paused || input.dialogOpen || input.inLevel) return false;
   if (!input.isTouch) return false;
+  if (!onRiverBank(input.playerX)) return false;
   const nearWest =
     Math.hypot(input.playerX - BRIDGE_MOUTH_WEST, input.playerZ) < CROSS_BRIDGE_RADIUS;
   const nearEast =

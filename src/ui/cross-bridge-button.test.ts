@@ -59,4 +59,17 @@ describe('shouldShowCrossBridge', () => {
   it('hides on a non-touch screen', () => {
     expect(shouldShowCrossBridge(input({ isTouch: false }))).toBe(false);
   });
+
+  it('hides on the bridge deck and over the water, between the two banks', () => {
+    expect(shouldShowCrossBridge(input({ playerX: 7, playerZ: 0 }))).toBe(false);
+    expect(shouldShowCrossBridge(input({ playerX: 5, playerZ: 0 }))).toBe(false);
+    expect(shouldShowCrossBridge(input({ playerX: 9, playerZ: 0 }))).toBe(false);
+  });
+
+  it('shows up to the edge of each bank and not one step past it', () => {
+    expect(shouldShowCrossBridge(input({ playerX: 3.7, playerZ: 0 }))).toBe(true);
+    expect(shouldShowCrossBridge(input({ playerX: 3.8, playerZ: 0 }))).toBe(false);
+    expect(shouldShowCrossBridge(input({ playerX: 10.3, playerZ: 0 }))).toBe(true);
+    expect(shouldShowCrossBridge(input({ playerX: 10.2, playerZ: 0 }))).toBe(false);
+  });
 });

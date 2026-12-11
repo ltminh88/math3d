@@ -11,9 +11,10 @@ import {
   CROSS_BRIDGE_RADIUS,
   CROSS_BRIDGE_TARGET_EAST_X,
   CROSS_BRIDGE_TARGET_WEST_X,
-  crossBridgeTarget,
+  crossBridgeDestination,
   crossBridgeWalk,
   crossBridgeWaypoints,
+  onRiverBank,
 } from './cross-bridge-walk';
 import { type PlayerControlState, stepPlayer } from './player-controller';
 import type { ObstacleCircle } from './world-build-context';
@@ -107,16 +108,16 @@ describe('cross-bridge walk', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it('targets the far bank from either bank (and keeps going on the bridge)', () => {
-    expect(crossBridgeTarget({ x: -6, z: 6 })).toEqual(
+    expect(crossBridgeDestination({ x: -6, z: 6 })).toEqual(
       new Vector3(CROSS_BRIDGE_TARGET_EAST_X, 0, 0),
     );
-    expect(crossBridgeTarget({ x: 15, z: 2 })).toEqual(
+    expect(crossBridgeDestination({ x: 15, z: 2 })).toEqual(
       new Vector3(CROSS_BRIDGE_TARGET_WEST_X, 0, 0),
     );
-    expect(crossBridgeTarget({ x: 5, z: 0 })).toEqual(
+    expect(crossBridgeDestination({ x: 5, z: 0 })).toEqual(
       new Vector3(CROSS_BRIDGE_TARGET_EAST_X, 0, 0),
     );
-    expect(crossBridgeTarget({ x: 9, z: 0 })).toEqual(
+    expect(crossBridgeDestination({ x: 9, z: 0 })).toEqual(
       new Vector3(CROSS_BRIDGE_TARGET_WEST_X, 0, 0),
     );
   });
@@ -187,7 +188,7 @@ describe('cross-bridge walk', () => {
     const grid: { x: number; z: number }[] = [];
     for (let x = 3 - CROSS_BRIDGE_RADIUS; x <= 3 + CROSS_BRIDGE_RADIUS; x += 1) {
       for (let z = -CROSS_BRIDGE_RADIUS; z <= CROSS_BRIDGE_RADIUS; z += 1) {
-        if (x > 3.7) continue;
+        if (!onRiverBank(x)) continue;
         if (Math.hypot(x - 3, z) >= CROSS_BRIDGE_RADIUS) continue;
         if (!walkable(x, z)) continue;
         grid.push({ x, z });
@@ -195,7 +196,7 @@ describe('cross-bridge walk', () => {
     }
     for (let x = 11 - CROSS_BRIDGE_RADIUS; x <= 11 + CROSS_BRIDGE_RADIUS; x += 1) {
       for (let z = -CROSS_BRIDGE_RADIUS; z <= CROSS_BRIDGE_RADIUS; z += 1) {
-        if (x < 10.3) continue;
+        if (!onRiverBank(x)) continue;
         if (Math.hypot(x - 11, z) >= CROSS_BRIDGE_RADIUS) continue;
         if (!walkable(x, z)) continue;
         grid.push({ x, z });
@@ -210,7 +211,7 @@ describe('cross-bridge walk', () => {
           failed.push(`dt=${dt} (${p.x},${p.z}) no route`);
           continue;
         }
-        const target = crossBridgeTarget(p);
+        const target = crossBridgeDestination(p);
         const ended = walkUntilDone(s, dt);
         if (!ended || !arrived(s, target)) {
           failed.push(

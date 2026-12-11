@@ -15,6 +15,15 @@ import type { WalkProgress } from './river-detour';
  */
 export const CROSS_BRIDGE_RADIUS = 8;
 
+/** A bank ends this far before the water: closer to the river the player is on the bridge
+ * deck or over the water, and the walk sweep proves arrival only from bank starts. */
+const BANK_EDGE = 0.3;
+
+/** True while `x` is on the west or the east bank (not on the bridge, not over the water). */
+export function onRiverBank(x: number): boolean {
+  return x <= RIVER.riverMin - BANK_EDGE || x >= RIVER.riverMax + BANK_EDGE;
+}
+
 /** Landing past a mouth, a few steps onto the bank (the quest's crossing
  * check is x > 12 east; the west mirror is x < 2). */
 export const CROSS_BRIDGE_TARGET_EAST_X = BRIDGE_MOUTH_EAST + 2;
@@ -25,7 +34,7 @@ export const CROSS_BRIDGE_TARGET_WEST_X = BRIDGE_MOUTH_WEST - 2;
  * river's midpoint, west otherwise (on the bridge, keep going the way the
  * player has already come).
  */
-export function crossBridgeTarget(from: { x: number; z: number }): Vector3 {
+export function crossBridgeDestination(from: { x: number; z: number }): Vector3 {
   const midX = (RIVER.riverMin + RIVER.riverMax) / 2;
   return from.x < midX
     ? new Vector3(CROSS_BRIDGE_TARGET_EAST_X, 0, 0)
@@ -38,7 +47,7 @@ export function crossBridgeWaypoints(
   from: { x: number; z: number },
   bridgeCount: number,
 ): Vector3[] | undefined {
-  return bridgeWaypoints(from, crossBridgeTarget(from), bridgeCount);
+  return bridgeWaypoints(from, crossBridgeDestination(from), bridgeCount);
 }
 
 /** Minimal world surface the walk needs (the World class and the test

@@ -464,14 +464,47 @@ test('holding the joystick at the default camera shows the hint on tablet', asyn
 
 const touchButtonProjects = ['mobile-pixel', 'tablet-portrait'];
 
-/** True when the button's centre is the topmost element there (nothing covers it). */
-async function buttonCentreTappable(page: Page, selector: string): Promise<boolean> {
+/**
+ * Lets the world run `n` frames. The interact button is refreshed from the world's frame
+ * hook, so a "stays hidden" check must not run before those frames have happened: the
+ * button is hidden by default and would pass without the rule ever being evaluated.
+ */
+async function worldFrames(page: Page, n = 12): Promise<void> {
+  await page.evaluate(
+    (frames) =>
+      new Promise<void>((resolve) => {
+        let seen = 0;
+        const tick = () => (++seen >= frames ? resolve() : requestAnimationFrame(tick));
+        requestAnimationFrame(tick);
+      }),
+    n,
+  );
+}
+
+/**
+ * True when taps land on the button over at least `size` x `size` px around its centre:
+ * the centre and the four points half a size away all hit the button, so nothing covers
+ * it and its tap area (which may be larger than the drawn box) is big enough.
+ */
+async function tapAreaAtLeast(page: Page, selector: string, size: number): Promise<boolean> {
   const box = await page.locator(selector).boundingBox();
   if (!box) return false;
+  const half = size / 2 - 0.5;
   return page.evaluate(
-    ([x, y, sel]: [number, number, string]) =>
-      document.elementFromPoint(x, y)?.closest(sel) !== null,
-    [box.x + box.width / 2, box.y + box.height / 2, selector] as [number, number, string],
+    ([cx, cy, reach, sel]: [number, number, number, string]) =>
+      [
+        { dx: 0, dy: 0 },
+        { dx: -reach, dy: 0 },
+        { dx: reach, dy: 0 },
+        { dx: 0, dy: -reach },
+        { dx: 0, dy: reach },
+      ].every(({ dx, dy }) => document.elementFromPoint(cx + dx, cy + dy)?.closest(sel) !== null),
+    [box.x + box.width / 2, box.y + box.height / 2, half, selector] as [
+      number,
+      number,
+      number,
+      string,
+    ],
   );
 }
 
@@ -490,10 +523,7 @@ test('the Qua cầu button shows near the west mouth and walks to the east bank'
   const button = page.locator('#interact');
   await expect(button).toBeVisible();
   await expect(button).toContainText('Qua cầu');
-  const box = await button.boundingBox();
-  expect(box?.width).toBeGreaterThanOrEqual(48);
-  expect(box?.height).toBeGreaterThanOrEqual(48);
-  expect(await buttonCentreTappable(page, '#interact')).toBe(true);
+  expect(await tapAreaAtLeast(page, '#interact', 48)).toBe(true);
   await tapOrClick(page, '#interact', touch);
   await waitForPosition(page, 13, 0);
   // On the east bank the button offers the return trip.
@@ -529,7 +559,7 @@ test('the Qua cầu button hides at the spawn (-6, 6)', async ({ page }, testInf
   await play(page, undefined, true);
   await page.evaluate(() => window.__game?.teleport(-6, 6));
   await page.evaluate(() => window.__game?.settleCamera());
-  await page.waitForTimeout(2000);
+  await worldFrames(page);
   await expect(page.locator('#interact')).toBeHidden();
 });
 
@@ -546,8 +576,37 @@ test('the Qua cầu button hides while the bridge is unfinished', async ({ page 
   await page.evaluate(() => window.__game?.settleCamera());
   await page.evaluate(() => window.__game?.teleport(3, 5));
   await page.evaluate(() => window.__game?.settleCamera());
-  await page.waitForTimeout(2000);
+  await worldFrames(page);
   await expect(page.locator('#interact')).toBeHidden();
+});
+
+test('the Qua cầu button hides while the child stands on the bridge', async ({
+  page,
+}, testInfo) => {
+  test.skip(
+    !touchButtonProjects.includes(testInfo.project.name),
+    'the Qua cầu button is touch-only',
+  );
+  await play(page, undefined, true);
+  // First on the bank, where the button shows: proves the frames below really re-decide it.
+  await page.evaluate(() => window.__game?.teleport(3, 5));
+  await page.evaluate(() => window.__game?.settleCamera());
+  await expect(page.locator('#interact')).toContainText('Qua cầu');
+  await page.evaluate(() => window.__game?.teleport(7, 0));
+  await page.evaluate(() => window.__game?.settleCamera());
+  await worldFrames(page);
+  await expect(page.locator('#interact')).toBeHidden();
+});
+
+test('the button reads "Cross the bridge" in English', async ({ page }, testInfo) => {
+  test.skip(
+    !touchButtonProjects.includes(testInfo.project.name),
+    'the Qua cầu button is touch-only',
+  );
+  await play(page, 'en', true);
+  await page.evaluate(() => window.__game?.teleport(3, 5));
+  await page.evaluate(() => window.__game?.settleCamera());
+  await expect(page.locator('#interact')).toContainText('Cross the bridge');
 });
 
 test('the Qua cầu button never shows on desktop', async ({ page }, testInfo) => {
@@ -555,6 +614,6 @@ test('the Qua cầu button never shows on desktop', async ({ page }, testInfo) =
   await play(page, undefined, true);
   await page.evaluate(() => window.__game?.teleport(3, 5));
   await page.evaluate(() => window.__game?.settleCamera());
-  await page.waitForTimeout(2000);
+  await worldFrames(page);
   await expect(page.locator('#interact')).toBeHidden();
 });
