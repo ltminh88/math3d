@@ -12,3 +12,40 @@
 .english-initial-sound-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+
+/* Phone portrait, asking panel only: the panel's compact choice grid
+   (auto-fit, minmax(120px, 200px)) outranks the 3 columns above and counts
+   its tracks by the 200 px maximum, so a 362 px run got ONE 200 px column
+   of six pictures; and these buttons never took the picture-choice class,
+   so an emoji stayed at the button's 18 px text size while a drawn SVG
+   picture, which carries no width of its own, filled the whole cell
+   (184 px). Six stacked rows, taller again for every drawn picture, plus
+   six gloss lines after the answer scrolled well past the frame.
+   Here the board is the 3 columns it was drawn as, with every picture
+   sized the same way: cells about 115x80 px on a 412 px phone (over the
+   grid's 64 px floor), emoji at 48 px and drawn pictures at 56 px, and
+   the gloss keeps its full 17 px lines. Tablets (834 px portrait),
+   landscape phones and daily practice are outside this query and keep
+   the layout they have. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .english-panel--asking .english-choice-grid.english-initial-sound-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .english-panel--asking .english-initial-sound-grid .kit-button {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+  }
+  .english-panel--asking .english-initial-sound-grid .english-picture-emoji {
+    font-size: 48px;
+    line-height: 1;
+  }
+  .english-panel--asking .english-initial-sound-grid .english-picture-img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+  }
+}
