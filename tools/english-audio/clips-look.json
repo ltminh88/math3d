@@ -5186,6 +5186,174 @@
     "can-you-cook": {
       "text": "Can you cook?",
       "hash": "ebdd310e7daa"
+    },
+    "put-the-pen-on-the-desk": {
+      "text": "Put the pen on the desk.",
+      "hash": "c7e34e1b957e"
+    },
+    "put-the-book-in-the-bag": {
+      "text": "Put the book in the bag.",
+      "hash": "df05ae0dd253"
+    },
+    "put-the-ruler-next-to-the-notebook": {
+      "text": "Put the ruler next to the notebook.",
+      "hash": "9487ba6021df"
+    },
+    "put-the-crayon-in-the-pencil-case": {
+      "text": "Put the crayon in the pencil case.",
+      "hash": "c64bd833cd4b"
+    },
+    "put-the-eraser-under-the-desk": {
+      "text": "Put the eraser under the desk.",
+      "hash": "45f1de36fdba"
+    },
+    "put-the-lunchbox-next-to-the-bag": {
+      "text": "Put the lunchbox next to the bag.",
+      "hash": "603310d44fd0"
+    },
+    "put-the-ball-under-the-desk": {
+      "text": "Put the ball under the desk.",
+      "hash": "13e1b455b4b4"
+    },
+    "put-the-teddy-bear-on-the-desk": {
+      "text": "Put the teddy bear on the desk.",
+      "hash": "2843d7b496a9"
+    },
+    "put-the-robot-next-to-the-bag": {
+      "text": "Put the robot next to the bag.",
+      "hash": "62c8b3adde98"
+    },
+    "put-the-kite-next-to-the-board": {
+      "text": "Put the kite next to the board.",
+      "hash": "4cfd94731ac8"
+    },
+    "put-the-book-next-to-the-teacher": {
+      "text": "Put the book next to the teacher.",
+      "hash": "fba34114f762"
+    },
+    "put-the-robot-next-to-the-doctor": {
+      "text": "Put the robot next to the doctor.",
+      "hash": "f342511b60ed"
+    },
+    "put-the-ball-next-to-the-farmer": {
+      "text": "Put the ball next to the farmer.",
+      "hash": "c636211dce0b"
+    },
+    "put-the-dinosaur-next-to-the-museum": {
+      "text": "Put the dinosaur next to the museum.",
+      "hash": "fb8186f4c1ca"
+    },
+    "put-the-book-next-to-the-mom": {
+      "text": "Put the book next to the mom.",
+      "hash": "3e7e402a0af3"
+    },
+    "put-the-teddy-bear-next-to-the-baby": {
+      "text": "Put the teddy bear next to the baby.",
+      "hash": "c34f2f8165cc"
+    },
+    "put-the-ball-next-to-the-foot": {
+      "text": "Put the ball next to the foot.",
+      "hash": "bb7486dffe05"
+    },
+    "put-the-crayon-next-to-the-hand": {
+      "text": "Put the crayon next to the hand.",
+      "hash": "92f0fee50e89"
+    },
+    "put-the-eye-next-to-the-nose": {
+      "text": "Put the eye next to the nose.",
+      "hash": "86df5aa44431"
+    },
+    "put-the-ball-under-the-table": {
+      "text": "Put the ball under the table.",
+      "hash": "1f1fcd5b7688"
+    },
+    "put-the-book-on-the-chair": {
+      "text": "Put the book on the chair.",
+      "hash": "445f119731f5"
+    },
+    "put-the-teddy-bear-on-the-bed": {
+      "text": "Put the teddy bear on the bed.",
+      "hash": "8c1e3cea063d"
+    },
+    "put-the-robot-in-the-cabinet": {
+      "text": "Put the robot in the cabinet.",
+      "hash": "61167054786d"
+    },
+    "put-the-book-next-to-the-library": {
+      "text": "Put the book next to the library.",
+      "hash": "5f3bb8c1aba0"
+    },
+    "put-the-ball-next-to-the-playground": {
+      "text": "Put the ball next to the playground.",
+      "hash": "f4995651eb8a"
+    },
+    "put-the-bike-next-to-the-school": {
+      "text": "Put the bike next to the school.",
+      "hash": "82da53a9383c"
+    },
+    "put-the-cat-under-the-table": {
+      "text": "Put the cat under the table.",
+      "hash": "8507ff3c7b89"
+    },
+    "put-the-dog-next-to-the-chair": {
+      "text": "Put the dog next to the chair.",
+      "hash": "a0a7cde29b6d"
+    },
+    "put-the-duck-in-the-bath": {
+      "text": "Put the duck in the bath.",
+      "hash": "1adf7b152196"
+    },
+    "put-the-butterfly-next-to-the-window": {
+      "text": "Put the butterfly next to the window.",
+      "hash": "cba93d2984a7"
+    },
+    "put-the-hat-on-the-chair": {
+      "text": "Put the hat on the chair.",
+      "hash": "74e4162da057"
+    },
+    "put-the-umbrella-next-to-the-door": {
+      "text": "Put the umbrella next to the door.",
+      "hash": "632c121af61d"
+    },
+    "put-the-shoes-under-the-bed": {
+      "text": "Put the shoes under the bed.",
+      "hash": "824c2b433804"
+    },
+    "put-the-apple-on-the-table": {
+      "text": "Put the apple on the table.",
+      "hash": "63d5b474015a"
+    },
+    "put-the-banana-in-the-bag": {
+      "text": "Put the banana in the bag.",
+      "hash": "c98841516e72"
+    },
+    "put-the-cake-in-the-lunchbox": {
+      "text": "Put the cake in the lunchbox.",
+      "hash": "7ea8117c68e8"
+    },
+    "put-the-shell-in-the-bucket": {
+      "text": "Put the shell in the bucket.",
+      "hash": "d382a5c3c9ca"
+    },
+    "put-the-beach-ball-next-to-the-boat": {
+      "text": "Put the beach ball next to the boat.",
+      "hash": "7d0fc3e86b19"
+    },
+    "put-the-crab-next-to-the-island": {
+      "text": "Put the crab next to the island.",
+      "hash": "6c02d221cf6c"
+    },
+    "put-the-kite-next-to-the-bike": {
+      "text": "Put the kite next to the bike.",
+      "hash": "4f3d73396462"
+    },
+    "put-the-cake-on-the-table": {
+      "text": "Put the cake on the table.",
+      "hash": "c178cd572bbf"
+    },
+    "put-the-book-next-to-the-door": {
+      "text": "Put the book next to the door.",
+      "hash": "3b1b8b760793"
     }
   }
 }

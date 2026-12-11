@@ -1,9 +1,8 @@
 // The round script of every LOOK workbook stage, following the workbook's lesson rhythm (L1 Words
-// ×2, L2 Grammar as place-sticker, L3 Reading ×2, L4 Grammar, L5 Phonics, L6 Value). A kind a
-// stage cannot run
-// (look-wb-kind-support.ts) is swapped for one it can. No script uses a plain fill or word order:
-// without a picture every option of a fill can be true, and a hint can place a short sentence's
-// tiles until only one is left, which would pay for help.
+// ×2, L2 place-sticker, L3 Reading ×2, L4 Grammar, L5 Phonics, L6 Value). A kind a stage cannot
+// run (look-wb-kind-support.ts) is swapped for one it can. No script uses a plain fill or word
+// order: without a picture every option of a fill can be true, and a hint can place a short
+// sentence's tiles until only one is left, which would pay for help.
 import type { EnglishScriptSlot, EnglishSkillId } from '../../english-types';
 import { NUMBER_PICTURES_STAGES, PICTURE_FILL_UNITS } from './look-wb-kind-support';
 import { lookWordsSkill } from './look-wb-known-words';
@@ -50,10 +49,9 @@ const STARTER_SCRIPT: readonly EnglishScriptSlot[] = [
 ];
 
 /**
- * A lesson: L2 puts a sticker where the command says (the unit's own word, mostly); L3 numbers a
- * picture story from stage 6 (before that, a spelling: few things are taught yet, so a second
- * true/false check would repeat them); L5 picks the first letter of a unit word in U1–U6, spells
- * in U7–U12.
+ * A lesson: L2 puts a sticker where the command says; L3 numbers a picture story from stage 6
+ * (before that, a spelling: few things are taught yet, so a second true/false check would repeat
+ * them); L5 picks the first letter of a unit word in U1–U6, spells in U7–U12.
  */
 function lessonScript(unit: number, stage: number): EnglishScriptSlot[] {
   const words = lookWordsSkill(unit);
