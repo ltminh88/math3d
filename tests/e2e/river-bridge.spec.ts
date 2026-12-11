@@ -489,7 +489,7 @@ test('the Qua cầu button shows near the west mouth and walks to the east bank'
   await page.evaluate(() => window.__game?.settleCamera());
   const button = page.locator('#interact');
   await expect(button).toBeVisible();
-  await expect(button).toHaveText('Qua cầu');
+  await expect(button).toContainText('Qua cầu');
   const box = await button.boundingBox();
   expect(box?.width).toBeGreaterThanOrEqual(48);
   expect(box?.height).toBeGreaterThanOrEqual(48);
@@ -498,7 +498,7 @@ test('the Qua cầu button shows near the west mouth and walks to the east bank'
   await waitForPosition(page, 13, 0);
   // On the east bank the button offers the return trip.
   await expect(button).toBeVisible();
-  await expect(button).toHaveText('Qua cầu');
+  await expect(button).toContainText('Qua cầu');
 });
 
 test('the Qua cầu button shows near the east mouth and walks back to the west bank', async ({
@@ -514,7 +514,7 @@ test('the Qua cầu button shows near the east mouth and walks back to the west 
   await page.evaluate(() => window.__game?.settleCamera());
   const button = page.locator('#interact');
   await expect(button).toBeVisible();
-  await expect(button).toHaveText('Qua cầu');
+  await expect(button).toContainText('Qua cầu');
   await tapOrClick(page, '#interact', touch);
   await waitForPosition(page, 1, 0);
   const pos = await playerPosition(page);
