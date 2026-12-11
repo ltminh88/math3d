@@ -24,7 +24,7 @@ describe('english skill entries', () => {
     ]);
   });
 
-  it('entries are family english with no SGK lesson: 52 CEC + 46 Look + 7 workbook', () => {
+  it('entries are family english with no SGK lesson: 52 CEC + 46 Look + 8 workbook', () => {
     const own = [
       'en-lwb-true-false',
       'en-lwb-picture-order',
@@ -33,8 +33,9 @@ describe('english skill entries', () => {
       'en-lwb-word-search',
       'en-lwb-sentence-builder',
       'en-lwb-place-sticker',
+      'en-lwb-color-by-text',
     ];
-    expect(ENGLISH_ENTRIES).toHaveLength(105);
+    expect(ENGLISH_ENTRIES).toHaveLength(106);
     expect(ENGLISH_ENTRIES.map((e) => e.id)).toEqual([
       ...ENGLISH_SKILL_IDS,
       ...LOOK_SKILL_IDS,

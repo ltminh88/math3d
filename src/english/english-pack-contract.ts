@@ -4,6 +4,7 @@
 // against them now. No passphrase or secret lives here — only the env var name.
 import { ENGLISH_BOOKS } from './english-books';
 import {
+  colorByTextOk,
   isNonEmptyString,
   isRecord,
   isStringArray,
@@ -155,6 +156,8 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
       return sentenceBuilderOk(v);
     case 'place-sticker':
       return placeStickerOk(v);
+    case 'color-by-text':
+      return colorByTextOk(v);
     default:
       return false;
   }

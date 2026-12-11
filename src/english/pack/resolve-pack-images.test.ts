@@ -237,3 +237,46 @@ describe('resolvePackImages: place-sticker pictures', () => {
     expect(resolvePackImages(pack([plain]), bank)[0]).toBe(plain);
   });
 });
+
+describe('resolvePackImages: color-by-text pictures', () => {
+  it('swaps color and object img: pictures, falling back to each bank picture', () => {
+    const item: EnglishItem = {
+      kind: 'color-by-text',
+      skillId: 'en-lwb-color-by-text',
+      source: 'pack',
+      sentence: 'The dog is orange.',
+      colors: [
+        { word: 'orange', picture: 'img:dog' },
+        { word: 'blue', picture: 'img:missing' },
+        { word: 'green', picture: '🟢' },
+      ],
+      objects: [
+        { word: 'dog', picture: 'img:dog' },
+        { word: 'cat', picture: 'img:missing' },
+        { word: 'bird', picture: '🐦' },
+      ],
+      answerColor: 0,
+      answerObject: 0,
+    };
+    const [out] = resolvePackImages(pack([item], { dog: DOG }), bank);
+    expect(out).toEqual({
+      ...item,
+      colors: [
+        { word: 'orange', picture: DOG },
+        { word: 'blue', picture: '🖼️' },
+        { word: 'green', picture: '🟢' },
+      ],
+      objects: [
+        { word: 'dog', picture: DOG },
+        { word: 'cat', picture: '🐱' },
+        { word: 'bird', picture: '🐦' },
+      ],
+    });
+    const plain: EnglishItem = {
+      ...item,
+      colors: [{ word: 'green', picture: '🟢' }],
+      objects: [{ word: 'bird', picture: '🐦' }],
+    };
+    expect(resolvePackImages(pack([plain]), bank)[0]).toBe(plain);
+  });
+});
