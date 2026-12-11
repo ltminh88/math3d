@@ -1,9 +1,9 @@
-// One English run round (two-modes Phase 1, split from english-run.ts,
-// move-only): plan the weakest skill, take a stored pack item when skill +
+// One English run round (split from english-run.ts, move-only): plan the
+// weakest skill, take a stored pack item when skill +
 // kind match, else generate from the unit; mount the tap-only widget, run
-// the miss budget (reveal after 3 misses or the kind's own limit, hints narrow the choices), and
-// record the outcome. An abort mid-round destroys the widget, records
-// nothing, and reports `aborted: true`.
+// the miss budget (reveal after 3 misses or the kind's own limit), and
+// record it. An abort mid-round destroys the widget, records nothing,
+// and reports `aborted: true`.
 import type { EnglishAttempt } from '../../english/engine/answer-check';
 import { checkAnswer } from '../../english/engine/answer-check';
 import { englishItemFingerprint } from '../../english/engine/english-item-fingerprint';
@@ -87,6 +87,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   shell.hintButton.hidden = anyMissPaysNothing;
 
   let widget: EnglishWidget | null = null;
+  let solved = false;
   const hooks: EnglishWidgetHooks = {
     onAttempt: (attempt: EnglishAttempt) => {
       // R289: the pad reports its total failed drags at finish — each one
@@ -116,6 +117,8 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     },
     onSolved: () => {
       shell.say(tei('correct'));
+      if (!solved) ctx.onSolved?.();
+      solved = true;
       widget?.showGloss();
       shell.hintButton.disabled = true;
       shell.nextButton.hidden = false;

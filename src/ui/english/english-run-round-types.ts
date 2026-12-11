@@ -44,6 +44,8 @@ export interface EnglishRoundContext {
   readonly speech: EnglishRunSpeech;
   readonly aborted: () => boolean;
   readonly setLive: (next: EnglishRunLive) => void;
+  /** This round was solved, the moment the praise shows (once per round). */
+  readonly onSolved?: () => void;
 }
 
 export type EnglishRoundResult =

@@ -7,6 +7,7 @@
 import type { Camera, Scene } from 'three';
 import type { EnglishBook } from '../../english/english-books';
 import type { EnglishRunResult } from '../../ui/english/english-run';
+import type { LevelPlayerState, LevelPlayerWalk } from './level-player';
 import type { LevelContext } from './level-types';
 
 /** The level's camera/view: the shared scene only drives it, never builds it. */
@@ -43,6 +44,8 @@ export interface EnglishLevelTestState {
   readonly done: boolean;
   readonly result: EnglishRunResult | null;
   readonly stars: number;
+  /** The walking child, when the level stands one in its scene. */
+  readonly player: LevelPlayerState | null;
 }
 
 export interface EnglishLevelKit<S extends EnglishLevelStrings = EnglishLevelStrings> {
@@ -63,6 +66,8 @@ export interface EnglishLevelKit<S extends EnglishLevelStrings = EnglishLevelStr
     bonus: { xp: number; coins: number } | null,
     stageLine: string,
   ) => void;
+  /** The child walks this path as the run is played (absent: no child). */
+  readonly playerWalk?: LevelPlayerWalk;
   /** Test-mode hook installer (receives the live state reader, returns dispose). */
   readonly installTestHook?: (read: () => EnglishLevelTestState) => () => void;
 }

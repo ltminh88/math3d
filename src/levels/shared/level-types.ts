@@ -13,6 +13,7 @@ import type { LastRun } from '../../learning/last-run-items';
 import type { FactStat } from '../../learning/learning-types';
 import type { Rng } from '../../learning/seeded-rng';
 import type { QuestionOutcome } from '../../learning/session-recorder';
+import type { Avatar } from '../../save/save-types';
 import type { StageLevels } from './level-stages';
 
 export type { GateRequirement as LevelRequirement } from '../../config/level-gate-config';
@@ -68,6 +69,14 @@ export interface LevelLearning {
   readonly lastRun?: LastRun;
 }
 
+/** Who is playing: the profile's model and the outfit items it has on,
+ * so a level can stand the child in its scene. The host always fills it;
+ * absent in hand-built test contexts. */
+export interface LevelPlayerProfile {
+  readonly avatar: Avatar;
+  readonly wornItemIds: readonly string[];
+}
+
 /** Input helpers on the shared canvas; everything created here is disposed on exit. */
 export interface LevelInput {
   /** Drag + tap-select + keyboard facade for `camera` (WCAG 2.5.7 alternatives built in). */
@@ -107,6 +116,7 @@ export interface LevelContext {
    */
   readonly disposer: SceneDisposer;
   readonly reducedMotion: boolean;
+  readonly player?: LevelPlayerProfile;
   /**
    * Read-only: the store had no completion of this level when the run opened, so a run that ends
    * completed with a star earns the one-time bonus (`LEVEL_COMPLETE_BONUS`) for the celebration

@@ -9,9 +9,12 @@ import { clampZoomFactor } from '../shared/level-zoom';
 const FOV = 45;
 const DIRECTION = new Vector3(0.12, 0.42, 1).normalize();
 const MIN_DISTANCE = 7;
-/** World half-extents to keep on screen: the islet, its palms and the flag. */
-const HALF_WIDTH = 6.5;
-const HALF_HEIGHT = 3;
+/** World half-extents to keep on screen: the islet and the child walking it.
+ * Closer than the old postcard framing (6.5 / 3, which left the child too
+ * small to recognise): the lagoon is cropped at the sides, the island and
+ * the child read about 1.6x larger. */
+const HALF_WIDTH = 5.1;
+const HALF_HEIGHT = 2.7;
 const LOOK_Y = 1.2;
 
 export interface FreeArea {
@@ -49,7 +52,7 @@ export class IslandCamera {
   }
 
   update(): void {
-    // Fixed framing: nothing walks, but keep the hook so the scene loop stays uniform.
+    // Fixed framing: the child walks inside it; the hook keeps the loop uniform.
   }
 
   private apply(): void {

@@ -23,6 +23,8 @@ export interface SeedProgress {
   completedLevels?: readonly string[];
   /** English coins to grant (Shop Phase 2: the reward shelf pays in E). */
   eCoins?: number;
+  /** Avatar outfit items worn, by spot (the level player shows them). */
+  wornAvatar?: Partial<Record<'head' | 'neck' | 'back', string>>;
 }
 
 export async function seedProgress(seed: SeedProgress): Promise<void> {
@@ -47,6 +49,10 @@ export async function seedProgress(seed: SeedProgress): Promise<void> {
     await store.commitSession(
       questCompleteDelta(store.getSnapshot().profile.id, newId(), Date.now()),
     );
+  }
+  if (seed.wornAvatar) {
+    const equipped = store.getSnapshot().profile.settings.equipped;
+    await store.setEquipped({ ...equipped, avatar: { ...equipped.avatar, ...seed.wornAvatar } });
   }
   gameState.progress = progressViewFromSnapshot(store.getSnapshot());
   renderProgress();

@@ -121,6 +121,12 @@ function openLevelRun(
       defineStrings,
       announce: (message) => announce(message),
       reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      player: {
+        avatar: store.getSnapshot().profile.avatarId === 'girl' ? 'girl' : 'boy',
+        wornItemIds: Object.values(
+          store.getSnapshot().profile.settings?.equipped?.avatar ?? {},
+        ).filter((id): id is string => typeof id === 'string'),
+      },
       firstCompletion: !((store.getSnapshot().levelProgress[definition.id]?.completedAt ?? 0) > 0),
     },
     close(result) {

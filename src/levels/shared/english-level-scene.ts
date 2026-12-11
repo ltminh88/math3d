@@ -10,6 +10,7 @@ import { payUnder } from '../../learning/reward-policy';
 import type { EnglishRunResult } from '../../ui/english/english-run';
 import { startEnglishRun } from '../../ui/english/english-run';
 import type { EnglishLevelKit, EnglishLevelStrings } from './english-level-kit';
+import { createLevelPlayer } from './level-player';
 import { LEVEL_COMPLETE_BONUS } from './level-run-result';
 import type { LevelContext, LevelModule, LevelSession } from './level-types';
 import { attachLevelZoom } from './level-zoom';
@@ -46,6 +47,10 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
     const scene = new Scene();
     scene.name = kit.sceneName;
     kit.buildDiorama(scene);
+    const player =
+      kit.playerWalk && ctx.player
+        ? createLevelPlayer(scene, ctx.player, kit.playerWalk, ctx.reducedMotion)
+        : null;
     const view = kit.createView();
     // Phase 25b: pinch + wheel + +/− buttons zoom the camera around the
     // auto-fit distance.
@@ -98,6 +103,7 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
           done: result !== null,
           result,
           stars,
+          player: player?.state() ?? null,
         })),
       );
     }
@@ -111,6 +117,9 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
     const showDone = (run: EnglishRunResult): void => {
       if (disposed) return;
       result = run;
+      // However the run went, the child walks the rest of the way to the goal
+      // while the done card shows (a run left early never reaches here).
+      if (run.completed) player?.finish();
       stars = kit.starsForResult(run);
       // There is nothing left to zoom once the run is done — dispose the
       // zoom group now (its "Về cổng" button would sit under it).
@@ -140,6 +149,7 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
       ui: panel.runRoot,
       learning: ctx.learning,
       signal: runAbort.signal,
+      onCorrect: (k, n) => player?.correct(k, n),
     })
       .then(showDone)
       .catch((error: unknown) => {
@@ -157,8 +167,9 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
     return {
       scene,
       camera: view.camera,
-      update(_dt, _time) {
+      update(dt, _time) {
         view.update();
+        player?.update(dt);
         frames += 1;
         if (TRACK_DRAW_CALLS && frames > 2) {
           // The previous frame's level render (the host renders after update).

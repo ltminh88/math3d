@@ -155,3 +155,16 @@
     max-height: none;
   }
 }
+
+/* Phone portrait: an island band above the question panel, so the child
+   sees herself walk the shore instead of the panel covering the islet
+   whole. The guide line shrinks into the band's top; the panel starts
+   below the islet. Short landscape keeps its side dock above. */
+@media (max-width: 760px) and (min-height: 521px) {
+  .island-panel.english-panel--asking {
+    top: 348px;
+  }
+  .island-guide {
+    font-size: 11px;
+  }
+}

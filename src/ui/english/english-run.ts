@@ -47,6 +47,9 @@ export interface EnglishRunPort {
    * and the in-progress round is not recorded.
    */
   readonly signal?: AbortSignal;
+  /** A round was just answered correctly (k correct of n rounds), called the
+   * moment the praise shows, before Next — the scene walks its child. */
+  readonly onCorrect?: (k: number, n: number) => void;
 }
 
 export interface EnglishRunResult {
@@ -208,6 +211,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   const speech = createEnglishRunSpeech(speaker, shell.say);
 
   let correctCount = 0;
+  let solvedCount = 0;
   let completedRounds = 0;
   const policies: RewardPolicy[] = [];
   let last: PlannedRound | null = null;
@@ -245,6 +249,10 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
         speaker,
         speech,
         aborted: () => aborted,
+        onSolved: () => {
+          solvedCount += 1;
+          port.onCorrect?.(solvedCount, rounds);
+        },
         setLive: (next) => {
           live = next;
         },
