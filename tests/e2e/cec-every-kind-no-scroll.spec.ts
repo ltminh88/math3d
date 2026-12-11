@@ -1,7 +1,9 @@
 // Every CEC question kind, by name, must fit the asking panel without
 // scrolling inside it — on the phone in portrait and on the tablet in
 // portrait, while asking and after the right answer (the gloss lines and
-// the praise sentence are showing then, which is the tall state).
+// the praise sentence are showing then, which is the tall state). A
+// second test at the bottom of this file covers the initial-sound board
+// alone on desktop-chromium 1280×720, whose run is only 626 px tall.
 //
 // The older no-scroll spec stops a stage as soon as its target kind has
 // been seen, so a kind that only turns up later in the run was never
@@ -205,5 +207,102 @@ test('CEC seeded runs: all eight kinds fit without inner scrolling', async ({ pa
     expect(boards.answered.has(board), `initial-sound ${board} board measured answered`).toBe(true);
   }
   expect(failures, 'rounds that scroll inside the panel or shrink a picture cell').toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+// The initial-sound board on desktop 1280×720 (R50 item 1): the run is
+// only 626 px tall, and the 88 px board answered at 706 px, so short
+// wide frames get the smaller board in initial-sound-grid.css. This test
+// plays only the stage-10 seeded run and measures the board itself —
+// both shapes, asking and answered — instead of re-running all eight
+// kinds on desktop; the other kinds are covered by the phone/tablet
+// test above and were not part of the R50 ask.
+test('initial-sound board fits on desktop-chromium 1280x720', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-chromium', 'desktop only');
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await startPlaying(page);
+  expect(await page.evaluate(() => window.__game?.enterLevel('island'))).toBe('entered');
+  await expect(page.locator('.island-panel')).toBeVisible();
+
+  await page.evaluate(() => window.__game?.island.start(10, 38));
+  await page.evaluate(() => {
+    const layer = document.querySelector('.level-layer');
+    const el = document.getElementById('english-test-run');
+    if (!layer || !el) throw new Error('level layer or test run missing');
+    for (const panel of layer.querySelectorAll('.island-panel')) {
+      if (panel !== el) panel.remove();
+    }
+    el.className = 'island-panel glass english-panel--asking';
+    el.style.cssText = 'z-index: 10000';
+    layer.appendChild(el);
+  });
+  await expect(page.locator('.english-run')).toBeVisible();
+  await expect.poll(() => islandAnswer(page)).not.toBeNull();
+  const total = await islandTotal(page);
+  expect(total, 'stage 10 rounds').toBeGreaterThan(1);
+
+  const failures: string[] = [];
+  const boards = { asking: new Set<string>(), answered: new Set<string>() };
+  const heights: string[] = [];
+  let measuredStates = 0;
+  const checkBoard = async (label: string, state: 'asking' | 'answered') => {
+    const measured = await measureRun(page);
+    measuredStates += 1;
+    if (measured.board) boards[state].add(measured.board);
+    const board = measured.board
+      ? ` (${measured.board} board, ${measured.images} drawn pictures)`
+      : '';
+    heights.push(`${label}${board} ${state}: ${measured.scroll}/${measured.client}`);
+    if (measured.scroll > measured.client) {
+      failures.push(
+        `${label}${board} ${state}: scrollHeight ${measured.scroll} > ` +
+          `clientHeight ${measured.client} (+${measured.scroll - measured.client} px)`,
+      );
+    }
+    expect(measured.choices.length, `${label} ${state}: pictures on the board`).toBe(6);
+    // The short-frame board keeps the 64 px tap-target floor.
+    const smallest = measured.choices.reduce((a, b) =>
+      Math.min(a.width, a.height) <= Math.min(b.width, b.height) ? a : b,
+    );
+    if (smallest.width < 64 || smallest.height < 64) {
+      failures.push(
+        `${label} ${state}: smallest picture cell ` +
+          `${Math.round(smallest.width)}x${Math.round(smallest.height)} px is under 64 px`,
+      );
+    }
+  };
+
+  let done = false;
+  for (let round = 1; round <= total && !done; round += 1) {
+    const kind = (await islandAnswer(page))?.kind ?? '';
+    expect(kind, `stage 10 round ${round} kind`).not.toBe('');
+    await expect(page.locator('.english-widget')).toHaveAttribute('data-kind', kind);
+    const label = `stage 10 seed 38 round ${round}`;
+    if (kind === 'same-initial-sound') {
+      await checkBoard(label, 'asking');
+      await answerRight(page, false);
+      await checkBoard(label, 'answered');
+    } else {
+      await answerRight(page, false);
+    }
+    done =
+      boards.asking.has('emoji') &&
+      boards.asking.has('image') &&
+      boards.answered.has('emoji') &&
+      boards.answered.has('image');
+    if (!done && round < total) await nextRound(page, false, round + 1);
+  }
+  expect(done, 'stage 10 seed 38 dealt both initial-sound boards').toBe(true);
+
+  console.log(`desktop initial-sound heights (${measuredStates} states):\n${heights.join('\n')}`);
+  expect(measuredStates, 'states measured').toBeGreaterThan(1);
+  for (const board of ['emoji', 'image']) {
+    expect(boards.asking.has(board), `initial-sound ${board} board measured asking`).toBe(true);
+    expect(boards.answered.has(board), `initial-sound ${board} board measured answered`).toBe(true);
+  }
+  expect(failures, 'board states that scroll inside the panel or shrink a picture cell').toEqual(
+    [],
+  );
   expect(errors).toEqual([]);
 });
