@@ -11,7 +11,7 @@
   - Chụp lại parity.
   - Cập nhật tài liệu: sách thứ ba, M3D9, luật mở chặng, các kind mới, thưởng hoàn thành.
 - Priority: P2
-- Implementation status: partial (clip #172, tài liệu; còn kiểm parity widget vở bài tập) · Review status: pending
+- Implementation status: partial (clip #172, tài liệu; parity vở xong qua kịch bản `workbook`) · Review status: pending
 - Owner: lane A muse-88 (clip) + reviewer (parity, tài liệu) · Effort: 1d
 
 ## Key Insights
@@ -21,7 +21,9 @@
 
 ## Requirements
 - Clip dùng giọng `af_heart`, tốc độ 0.9, không đưa vào precache.
-- Chụp parity cho home (có thêm thẻ thứ ba) và 4 widget mới.
+- Chụp parity cho vở: kịch bản `workbook` trong `tests/parity/scenarios/parity-scenarios.ts` (danh sách 21 chặng vở trong bản đồ; chặng mở từ tiến độ LOOK nên ở đây đều đọc là khóa).
+- Bỏ mục "thẻ vở ở trang chủ": trang chủ tiếng Anh không có thẻ vở (không tồn tại từ sau quyết định bỏ thẻ sách thứ ba; vào vở chỉ qua cổng cạnh cổng LOOK trong thế giới 3D).
+- Bỏ mục "mỗi widget một ảnh": không mở được chặng vở trên bản live khi chỉ seed localStorage (sao chặng LOOK nằm ở IndexedDB); mở rộng harness để seed IndexedDB là đổi lớn, rủi ro — không làm; các widget đã có e2e phủ.
 - Tài liệu khớp với code.
 
 ## Architecture
@@ -40,7 +42,7 @@
 
 ## Todo list
 - [ ] Clip + test
-- [ ] Parity
+- [x] Parity (kịch bản `workbook`; hai mục bỏ ghi ở Requirements)
 - [ ] Docs
 
 ## Success Criteria
