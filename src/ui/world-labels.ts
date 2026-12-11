@@ -16,6 +16,7 @@ import {
   ABOVE,
   BELOW,
   type Box,
+  boxStill,
   decideHiddenByOverlap,
   type LabelOffset,
   labelBox,
@@ -56,8 +57,14 @@ function signpostLabelElement(): HTMLElement {
   return signpostLabel;
 }
 
-/** Whether each label was hidden by HUD overlap on the previous frame (hysteresis). */
-const overlapHidden = new WeakMap<HTMLElement, boolean>();
+/** Per-label overlap state from the previous frame: whether it was hidden by HUD
+ * overlap, its last box, and how many frames that box has sat still. */
+interface LabelOverlapState {
+  hidden: boolean;
+  lastBox?: Box;
+  stillFrames: number;
+}
+const overlapState = new WeakMap<HTMLElement, LabelOverlapState>();
 
 interface LabelDecision {
   label: HTMLElement;
@@ -69,6 +76,9 @@ interface LabelDecision {
 /**
  * Where `label` goes this frame, from cached boxes only (no layout reads): its screen
  * box, whether HUD overlap hides it (with hysteresis), and its distance fade.
+ * A label with `exemptFromBlockers` never hides for HUD overlap — the VLM label is
+ * the quest marker ("!") and the tap-to-talk button, so losing it on a phone leaves
+ * the child with no way to find VLM. It still hides when paused or out of view.
  */
 function labelDecision(
   label: HTMLElement,
@@ -76,17 +86,22 @@ function labelDecision(
   offset: LabelOffset,
   hide: boolean,
   blockers: readonly Box[],
+  exemptFromBlockers = false,
 ): LabelDecision {
   const projected = getWorld().project(at);
   const opacity = Math.max(0, Math.min(1, 1 - (projected.distance - 70) / 70));
-  const prevHidden = overlapHidden.get(label) ?? false;
+  const prev = overlapState.get(label) ?? { hidden: false, stillFrames: 0 };
   // Off-screen or behind the camera, the projected coordinates are meaningless, so
   // the hysteresis state is left alone instead of being overwritten with a guess.
   let covered = false;
   if (projected.visible) {
     const box = labelBox({ x: projected.x, y: projected.y }, labelSize(label), offset);
-    covered = decideHiddenByOverlap(box, blockers, prevHidden);
-    overlapHidden.set(label, covered);
+    const stillFrames =
+      prev.lastBox !== undefined && boxStill(prev.lastBox, box) ? prev.stillFrames + 1 : 0;
+    covered = exemptFromBlockers
+      ? false
+      : decideHiddenByOverlap(box, blockers, prev.hidden, stillFrames);
+    overlapState.set(label, { hidden: covered, lastBox: box, stillFrames });
   }
   const lift = offset.liftPx === 0 ? '' : ` translateY(${offset.liftPx}px)`;
   return {
@@ -106,7 +121,7 @@ export function projectWorldLabels(): void {
   const paused = getWorld().paused;
   const blockers = getBlockerBoxes();
   const decisions: LabelDecision[] = [];
-  decisions.push(labelDecision(byId('milo-label'), VLM_LABEL_AT, ABOVE, paused, blockers));
+  decisions.push(labelDecision(byId('milo-label'), VLM_LABEL_AT, ABOVE, paused, blockers, true));
   decisions.push(labelDecision(byId('bridge-label'), BRIDGE_LABEL_AT, BELOW, paused, blockers));
   for (const gate of visibleLevelGates()) {
     decisions.push(
