@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../../learning/seeded-rng';
 import { generateItem } from '../../engine/item-generators';
 import type { EnglishItemKind, EnglishSkillId } from '../../english-types';
+import { COLOR_BY_TEXT_FIRST_STAGE } from './look-wb-color-by-text';
 import {
-  COLOR_BY_TEXT_FIRST_STAGE,
   LOOK_WB_LAST_STAGE,
   NUMBER_PICTURES_STAGES,
   PICTURE_FILL_UNITS,
