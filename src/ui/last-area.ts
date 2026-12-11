@@ -19,6 +19,8 @@ export interface LastAreaStore {
   read(profileId: string): string | undefined;
   write(profileId: string, areaId: string): void;
   clear(profileId: string): void;
+  /** Tries again to store the profiles a refused write left behind; kept ones leave the set. */
+  flushUnsaved(): void;
 }
 
 type Areas = Map<string, string>;
@@ -71,12 +73,37 @@ export function createLastAreaStore(
   const memory: Areas = new Map();
   /** Profiles whose newest value storage refused: memory is the truth for them on this page. */
   const unsaved = new Set<string>();
+  /** Writes the memory values of the refused profiles back into a fresh read: a value still
+   *  held in memory lands again, a profile cleared since leaves storage too. */
+  const applyUnsaved = (stored: Areas): void => {
+    for (const profileId of unsaved) {
+      const areaId = memory.get(profileId);
+      if (areaId === undefined) stored.delete(profileId);
+      else setNewest(stored, profileId, areaId);
+    }
+  };
+  const flush = (): void => {
+    if (!storage || unsaved.size === 0) return;
+    const stored = readAreas(storage);
+    if (!stored) return;
+    applyUnsaved(stored);
+    if (writeAreas(storage, stored)) unsaved.clear();
+  };
   const update = (profileId: string, change: (areas: Areas) => void): void => {
     change(memory);
     const stored = storage ? readAreas(storage) : null;
-    if (!storage || !stored) return;
+    if (!storage) return;
+    if (!stored) {
+      // The read was refused, so this change never reached storage: keep the profile
+      // unsaved so the next write or flush retries it. No storage at all stays as is.
+      unsaved.add(profileId);
+      return;
+    }
     change(stored);
-    if (writeAreas(storage, stored)) unsaved.delete(profileId);
+    // The next touch of storage is the retry for the refused profiles: their memory values
+    // land with this write, or stay unsaved for the next one.
+    applyUnsaved(stored);
+    if (writeAreas(storage, stored)) unsaved.clear();
     else unsaved.add(profileId);
   };
   return {
@@ -89,6 +116,9 @@ export function createLastAreaStore(
     },
     clear(profileId) {
       update(profileId, (areas) => areas.delete(profileId));
+    },
+    flushUnsaved() {
+      flush();
     },
   };
 }

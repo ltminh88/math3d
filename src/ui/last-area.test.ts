@@ -147,6 +147,78 @@ describe('last area store', () => {
       expect(store.read('vu')).toBeUndefined();
     }
   });
+
+  it('retries a refused profile on the next write for another profile', () => {
+    const storage = fakeStorage();
+    const store = createLastAreaStore(storage);
+    store.write('vu', 'forest');
+    const workingSetItem = storage.setItem;
+    storage.setItem = () => {
+      throw new Error('quota');
+    };
+    store.write('vu', 'city');
+    expect(store.read('vu')).toBe('city');
+    storage.setItem = workingSetItem;
+    store.write('my', 'garden');
+    expect(createLastAreaStore(storage).read('vu')).toBe('city');
+    expect(createLastAreaStore(storage).read('my')).toBe('garden');
+  });
+
+  it('retries the refused profiles when asked, and drops the ones that land', () => {
+    const storage = fakeStorage();
+    const store = createLastAreaStore(storage);
+    store.write('vu', 'forest');
+    const workingSetItem = storage.setItem;
+    storage.setItem = () => {
+      throw new Error('quota');
+    };
+    store.write('vu', 'city');
+    store.write('my', 'garden');
+    storage.setItem = workingSetItem;
+    store.flushUnsaved();
+    expect(createLastAreaStore(storage).read('vu')).toBe('city');
+    expect(createLastAreaStore(storage).read('my')).toBe('garden');
+    storage.setItem = () => {
+      throw new Error('quota');
+    };
+    store.clear('vu');
+    expect(store.read('vu')).toBeUndefined();
+    storage.setItem = workingSetItem;
+    store.flushUnsaved();
+    expect(createLastAreaStore(storage).read('vu')).toBeUndefined();
+    expect(createLastAreaStore(storage).read('my')).toBe('garden');
+  });
+
+  it('retries a profile when storage refuses the read during the write', () => {
+    const storage = fakeStorage();
+    const store = createLastAreaStore(storage);
+    store.write('vu', 'forest');
+    const workingGetItem = storage.getItem;
+    storage.getItem = () => {
+      throw new Error('blocked');
+    };
+    store.write('vu', 'city');
+    expect(store.read('vu')).toBe('city');
+    storage.getItem = workingGetItem;
+    store.flushUnsaved();
+    expect(createLastAreaStore(storage).read('vu')).toBe('city');
+  });
+
+  it('keeps the refused profiles when the retry is refused too', () => {
+    const storage = fakeStorage();
+    const store = createLastAreaStore(storage);
+    const workingSetItem = storage.setItem;
+    storage.setItem = () => {
+      throw new Error('quota');
+    };
+    store.write('vu', 'city');
+    expect(store.read('vu')).toBe('city');
+    store.flushUnsaved();
+    expect(store.read('vu')).toBe('city');
+    storage.setItem = workingSetItem;
+    store.flushUnsaved();
+    expect(createLastAreaStore(storage).read('vu')).toBe('city');
+  });
 });
 
 describe('area spawn point', () => {
