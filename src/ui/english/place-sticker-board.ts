@@ -160,6 +160,10 @@ export function mountPlaceStickerBoard(
     const canCheck = placing !== null && placing !== lastChecked;
     check.disabled = state !== 'open' || !canCheck;
     status.hidden = state !== 'open' || canCheck || placing === null;
+    // The status line takes the check button's place while it shows, and a
+    // solved or revealed board needs no check button: either way the board
+    // keeps one fixed feedback area instead of growing past the panel.
+    check.classList.toggle('english-ps-check--away', state !== 'open' || !status.hidden);
   }
   render();
 
