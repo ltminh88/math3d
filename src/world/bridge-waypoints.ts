@@ -8,10 +8,6 @@ import { BRIDGE_SEGMENTS, RIVER } from '../config/world-constants';
 export const BRIDGE_MOUTH_WEST = RIVER.riverMin - 1;
 export const BRIDGE_MOUTH_EAST = RIVER.riverMax + 1;
 
-/** East-bank landing for the "Qua cầu" button: just past the east mouth, so the
- * walk ends clearly on the east bank (x > 12, the quest's crossing check). */
-export const CROSS_BRIDGE_TARGET_X = BRIDGE_MOUTH_EAST + 2;
-
 type Point = Pick<Vector3, 'x' | 'z'>;
 
 /**

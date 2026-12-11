@@ -15,7 +15,7 @@ import {
 import { attachContextLossHandler } from '../core/context-loss-handler';
 import type { Avatar } from '../save/save-types';
 import { showBridgeSegments } from './bridge-segments';
-import { bridgeWaypoints, CROSS_BRIDGE_TARGET_X } from './bridge-waypoints';
+import { bridgeWaypoints } from './bridge-waypoints';
 import { type Spark, spawnSparkBurst } from './burst-sparks';
 import {
   clampZoom,
@@ -25,6 +25,7 @@ import {
   snapCameraRig,
   updateCameraRig,
 } from './camera-rig';
+import { crossBridgeWalk } from './cross-bridge-walk';
 import { type JoystickVector, stepPlayer, tryJump } from './player-controller';
 import { type PlayerModelParts, swapPlayerModel } from './player-model-swap';
 import { RedrawFlag } from './redraw-flag';
@@ -222,16 +223,9 @@ export class World implements WorldPublicApi {
     }
   }
 
-  /** The "Qua cầu" button: walks across the finished bridge to the east bank,
-   * via the bridge mouths (the same routing as a far-bank tap). A no-op when
-   * the bridge is unfinished or the walk cannot start from here. */
+  /** The "Qua cầu" button: walks across the finished bridge to the far bank. */
   crossBridge(): void {
-    const target = new Vector3(CROSS_BRIDGE_TARGET_X, 0, 0);
-    const waypoints = bridgeWaypoints(this.player.position, target, this.bridgeCount);
-    if (!waypoints) return;
-    this.detour = this.walkProgress = undefined;
-    this.destination = waypoints[0];
-    this.waypoints = waypoints.slice(1);
+    crossBridgeWalk(this);
   }
 
   nearMilo(): boolean {

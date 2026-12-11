@@ -64,8 +64,7 @@
   font-size: 14px;
   font-weight: 800;
 }
-.interact,
-.cross-bridge {
+.interact {
   position: absolute;
   left: 50%;
   bottom: 100px;
@@ -84,18 +83,13 @@
   box-shadow: var(--shadow-lift);
   animation: rise-in 0.25s ease;
 }
-/** Above the interact button, so both can show at once without overlapping. */
-.cross-bridge {
-  bottom: 165px;
-}
 @keyframes rise-in {
   0% {
     opacity: 0;
     margin-bottom: -10px;
   }
 }
-.interact:not(:disabled):active,
-.cross-bridge:not(:disabled):active {
+.interact:not(:disabled):active {
   transform: translate(-50%) translateY(2px);
 }
 .interact kbd {

@@ -51,7 +51,6 @@ export const gameShellHtml = (): string => `
         .join('')}
       <div class="bottom-bar"><div class="controls-hint"><span class="key-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Di chuyển</span><span class="divider"></span><kbd>Space</kbd><span>Nhảy</span><span class="divider"></span><kbd>M</kbd><span>Bản đồ</span><span class="divider"></span><span>Kéo chuột để xoay</span></div><div class="toolbar"><div class="zoom-group"><button id="zoom-in" class="icon-button" aria-label="Phóng to" title="Phóng to">${icon('plus')}</button><button id="zoom-out" class="icon-button" aria-label="Thu nhỏ" title="Thu nhỏ">${icon('minus')}</button></div><button id="open-map" class="tool-button">${icon('map')}<span>Bản đồ</span></button><button id="learn" class="tool-button">${icon('book')}<span>Sổ cửu chương</span></button><button id="help" class="icon-button" aria-label="Hướng dẫn chơi" title="Hướng dẫn chơi">${icon('help')}</button></div></div>
       <button id="interact" class="interact" hidden><kbd>E</kbd> Nói chuyện với VLM ${icon('arrow')}</button>
-      <button id="cross-bridge" class="cross-bridge" hidden>Qua cầu</button>
       <div id="touch-controls" class="touch-controls"><div id="joystick" class="joystick" role="group" aria-label="Cần điều khiển di chuyển"><div id="joystick-knob"></div></div><button id="jump" class="jump-button" aria-label="Nhảy">${icon('jump')}</button></div>
     </div>
     <section id="world-map" class="map-overlay" role="dialog" aria-modal="true" aria-labelledby="map-title" hidden>
