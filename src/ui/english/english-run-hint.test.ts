@@ -25,6 +25,24 @@ const board: EnglishItem = {
     { word: 'My kite is in the sky.', picture: '🪁' },
   ],
 };
+const placeSticker: EnglishItem = {
+  kind: 'place-sticker',
+  skillId: 'en-lwb-place-sticker',
+  source: 'own',
+  instruction: 'Put the ball under the desk.',
+  stickers: [
+    { word: 'ball', picture: '⚽' },
+    { word: 'doll', picture: '🪆' },
+    { word: 'robot', picture: '🤖' },
+  ],
+  places: [
+    { phrase: 'under the desk', anchor: 'desk', picture: '🪑' },
+    { phrase: 'on the bag', anchor: 'bag', picture: '🎒' },
+    { phrase: 'next to the book', anchor: 'book', picture: '📖' },
+  ],
+  answerSticker: 0,
+  answerPlace: 0,
+};
 const fill: EnglishItem = {
   kind: 'fill-pattern',
   skillId: 'en-look-u2-pattern',
@@ -77,6 +95,16 @@ describe('runHintStep', () => {
     const w = widget(true);
     expect(runHintStep(words, 1, w)).toEqual({ placed: false, message: 'hintEncourage' });
     expect(runHintStep(words, 2, w)).toEqual({ placed: true, message: 'hintPairMatched' });
+  });
+
+  it('place-sticker: rung 1 lights the place, rung 2 lights the sticker', () => {
+    const w = widget(true);
+    expect(runHintStep(placeSticker, 1, w)).toEqual({ placed: true, message: 'hintPlaceShown' });
+    expect(runHintStep(placeSticker, 2, w)).toEqual({
+      placed: true,
+      message: 'hintStickerShown',
+    });
+    expect(w.helpOnce).toHaveBeenCalledTimes(2);
   });
 
   it('a fill: rung 1 only encourages, rung 2 removes one wrong option', () => {

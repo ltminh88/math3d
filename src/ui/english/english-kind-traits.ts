@@ -49,6 +49,10 @@ export const ENGLISH_KIND_TRAITS: Readonly<Record<EnglishItemKind, EnglishKindTr
     'word-search': { ...PLAIN, speakPrompt: false },
     // The run button would read the answer; the card reads the sentence once it is built.
     'sentence-builder': { ...PLAIN, speakPrompt: false, helpOnceOnRung1: true },
+    // The speaker reads the command; a hint lights the place, then the sticker. A wrong
+    // placing marks both taps without saying which half is wrong, so the hint stays and a
+    // corrected second try pays; two wrong placings show the answer.
+    'place-sticker': { ...PLAIN, helpOnceOnRung1: true, revealAfterMisses: 2 },
   });
 
 export function kindTraits(kind: EnglishItemKind): EnglishKindTraits {
@@ -64,13 +68,15 @@ export const isSentenceMatch = (item: EnglishItem): boolean =>
   item.kind === 'match-pairs' && item.skillId === 'en-lwb-sentence-match';
 
 /** What the game placed that the reward tier counts as misses: letters on a spelling item, pairs
- * on a sentence board, cards on a built sentence, first letters lit in a word search. */
+ * on a sentence board, cards on a built sentence, first letters lit in a word search, and a
+ * place or sticker lit by a place-sticker hint. */
 export function placedTilesForTier(item: EnglishItem, placed: number): number {
   const counts =
     isSpellItem(item) ||
     isSentenceMatch(item) ||
     item.kind === 'sentence-builder' ||
-    item.kind === 'word-search';
+    item.kind === 'word-search' ||
+    item.kind === 'place-sticker';
   return counts ? placed : 0;
 }
 

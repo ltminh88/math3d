@@ -6,6 +6,7 @@ import {
   LOOK_WB_LAST_STAGE,
   NUMBER_PICTURES_STAGES,
   PICTURE_FILL_UNITS,
+  PLACE_STICKER_FIRST_STAGE,
   SENTENCE_BUILDER_FIRST_STAGE,
   SENTENCE_MATCH_FIRST_STAGE,
   WORD_SEARCH_GRID_SIZES,
@@ -54,6 +55,13 @@ describe('where each LOOK workbook variant can run', () => {
     expect(SENTENCE_BUILDER_FIRST_STAGE).toBe(2);
     expect(supportedStages('en-lwb-sentence-builder', 'sentence-builder')).toEqual(
       range(SENTENCE_BUILDER_FIRST_STAGE, LOOK_WB_LAST_STAGE),
+    );
+  });
+
+  it('place-sticker runs from its first stage to the last, never before', () => {
+    expect(PLACE_STICKER_FIRST_STAGE).toBe(2);
+    expect(supportedStages('en-lwb-place-sticker', 'place-sticker')).toEqual(
+      range(PLACE_STICKER_FIRST_STAGE, LOOK_WB_LAST_STAGE),
     );
   });
 

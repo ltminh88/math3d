@@ -71,9 +71,11 @@ describe('number-pictures reward and reveal', () => {
     }
   });
 
-  it('shows the order after 2 wrong checks; every other kind keeps 3 tries', () => {
+  it('shows the answer after 2 wrong checks on the whole-board kinds; others keep 3 tries', () => {
     for (const [kind, traits] of Object.entries(ENGLISH_KIND_TRAITS)) {
-      expect(traits.revealAfterMisses, kind).toBe(kind === 'number-pictures' ? 2 : 3);
+      expect(traits.revealAfterMisses, kind).toBe(
+        kind === 'number-pictures' || kind === 'place-sticker' ? 2 : 3,
+      );
     }
   });
 });

@@ -87,3 +87,37 @@ export function wordSearchOk(v: Record<string, unknown>): boolean {
       .length === 0
   );
 }
+
+const isIndexOf = (v: unknown, length: number): boolean =>
+  typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < length;
+
+const distinctField = (rows: readonly Record<string, unknown>[], field: string): boolean =>
+  new Set(rows.map((row) => row[field])).size === rows.length;
+
+/** Place-sticker: a command, 3–4 unlike stickers, 3–4 unlike places, both answer indices. */
+export function placeStickerOk(v: Record<string, unknown>): boolean {
+  if (!isNonEmptyString(v.instruction)) return false;
+  if (!Array.isArray(v.stickers) || v.stickers.length < 3 || v.stickers.length > 4) return false;
+  if (!Array.isArray(v.places) || v.places.length < 3 || v.places.length > 4) return false;
+  const stickers = v.stickers as unknown[];
+  const places = v.places as unknown[];
+  if (
+    !stickers.every((s) => isRecord(s) && isNonEmptyString(s.word) && isNonEmptyString(s.picture))
+  )
+    return false;
+  if (
+    !places.every(
+      (place) =>
+        isRecord(place) &&
+        isNonEmptyString(place.phrase) &&
+        isNonEmptyString(place.anchor) &&
+        isNonEmptyString(place.picture),
+    )
+  )
+    return false;
+  const stickerRows = stickers as Record<string, unknown>[];
+  const placeRows = places as Record<string, unknown>[];
+  if (!distinctField(stickerRows, 'word') || !distinctField(stickerRows, 'picture')) return false;
+  if (!distinctField(placeRows, 'phrase') || !distinctField(placeRows, 'picture')) return false;
+  return isIndexOf(v.answerSticker, stickers.length) && isIndexOf(v.answerPlace, places.length);
+}

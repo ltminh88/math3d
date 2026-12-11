@@ -72,6 +72,19 @@ const oneOfEach: Record<EnglishItemKind, EnglishItem> = {
     picture: '🐱',
     showPicture: true,
   },
+  'place-sticker': {
+    ...base,
+    kind: 'place-sticker',
+    instruction: 'Put the cat on the chair.',
+    stickers: [cat, dog, bee],
+    places: [
+      { phrase: 'on the chair', anchor: 'chair', picture: '🪑' },
+      { phrase: 'under the table', anchor: 'table', picture: '🪵' },
+      { phrase: 'in the bag', anchor: 'bag', picture: '🎒' },
+    ],
+    answerSticker: 0,
+    answerPlace: 0,
+  },
 };
 
 type Patch = Record<string, unknown>;
@@ -107,6 +120,19 @@ describe('englishItemFingerprint', () => {
     ['number-pictures', { pictures: ['c', 'a', 'b'], order: [1, 2, 0] }],
     ['word-search', { words: dogFirst }],
     ['order-words', { skillId: 'en-alphabet-order', source: 'pack' }],
+    [
+      'place-sticker',
+      {
+        stickers: [dog, cat, bee],
+        places: [
+          { phrase: 'in the bag', anchor: 'bag', picture: '🎒' },
+          { phrase: 'on the chair', anchor: 'chair', picture: '🪑' },
+          { phrase: 'under the table', anchor: 'table', picture: '🪵' },
+        ],
+        answerSticker: 1,
+        answerPlace: 1,
+      },
+    ],
   ])('%s: ignores choices, their order, the skill and the source', (kind, patch) => {
     expect(fpWith(kind, patch)).toBe(fp(oneOfEach[kind]));
   });
@@ -153,6 +179,7 @@ describe('englishItemFingerprint', () => {
     ['number-pictures', { lines: ['I eat.', 'I get up.', 'I go.'] }],
     ['word-search', { words: [{ ...bee, row: 0, col: 0, across: true }] }],
     ['sentence-builder', { cards: ['I', 'see', 'a', 'dog'] }],
+    ['place-sticker', { instruction: 'Put the dog on the chair.', answerSticker: 1 }],
   ])('%s changes with the visible prompt or right answer: %o', (kind, patch) => {
     expect(fpWith(kind, patch)).not.toBe(fp(oneOfEach[kind]));
   });

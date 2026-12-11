@@ -8,6 +8,7 @@ import {
   LOOK_WB_LAST_STAGE,
   NUMBER_PICTURES_STAGES,
   PICTURE_FILL_UNITS,
+  PLACE_STICKER_FIRST_STAGE,
   SENTENCE_BUILDER_FIRST_STAGE,
   SENTENCE_MATCH_FIRST_STAGE,
   WORD_SEARCH_GRID_SIZES,
@@ -41,6 +42,8 @@ function supportedAt(slot: EnglishScriptSlot, stage: number): boolean {
       return WORD_SEARCH_GRID_SIZES[stage] !== undefined;
     case 'en-lwb-sentence-builder':
       return stage >= SENTENCE_BUILDER_FIRST_STAGE;
+    case 'en-lwb-place-sticker':
+      return stage >= PLACE_STICKER_FIRST_STAGE;
     default:
       return true;
   }
@@ -115,7 +118,7 @@ describe('LOOK workbook stage scripts', () => {
     expect(kinds(2)).toEqual([
       'en-look-u1-words/match-pairs',
       'en-look-u1-words/listen-pick-picture',
-      'en-look-u1-pattern/fill-pattern+picture',
+      'en-lwb-place-sticker/place-sticker',
       'en-lwb-spell/order-words',
       'en-lwb-sentence-match/match-pairs',
       'en-lwb-true-false/true-false',
@@ -125,7 +128,7 @@ describe('LOOK workbook stage scripts', () => {
     expect(kinds(18)).toEqual([
       'en-look-u12-words/match-pairs',
       'en-look-u12-words/listen-pick-picture',
-      'en-lwb-true-false/true-false',
+      'en-lwb-place-sticker/place-sticker',
       'en-lwb-picture-order/number-pictures',
       'en-lwb-sentence-match/match-pairs',
       'en-lwb-true-false/true-false',

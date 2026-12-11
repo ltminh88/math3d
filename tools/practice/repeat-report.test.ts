@@ -629,6 +629,12 @@ const MIN_PICTURE_FILL_DISTINCT = 320;
  * forms each), stage 21 78 (all 39 sentences in both forms, 2026-12-05: 4 unclear ones dropped).
  */
 const MIN_WORD_SEARCH_DISTINCT = 1900;
+/**
+ * Place-sticker (signature: the command and both shown orders): stage 2 has 6 scenes × 36
+ * orders; stage 21 has 42 scenes. Bars keep a margin under the reachable distinct count.
+ */
+const MIN_PLACE_STICKER_FIRST_DISTINCT = 190;
+const MIN_PLACE_STICKER_DISTINCT = 850;
 const MIN_SENTENCE_BUILDER_FIRST_DISTINCT = 12;
 const MIN_SENTENCE_BUILDER_DISTINCT = 76;
 
@@ -717,6 +723,23 @@ describe('LOOK workbook repeat rows', () => {
       expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(MIN_WORD_SEARCH_DISTINCT);
     }
   }, 60_000);
+
+  it('place-sticker clears its distinct-items bar, at its first stage and its last', () => {
+    for (const [stage, bar] of [
+      [2, MIN_PLACE_STICKER_FIRST_DISTINCT],
+      [21, MIN_PLACE_STICKER_DISTINCT],
+    ] as const) {
+      const unit = lookWbUnitForStage(stage);
+      const count = countSignatures((rng) => {
+        const item = generateItem('en-lwb-place-sticker', 'place-sticker', 1, unit, rng);
+        if (item.kind !== 'place-sticker') throw new Error(`unexpected kind ${item.kind}`);
+        return `${item.instruction}|${item.stickers.map((s) => s.word).join(',')}|${item.places
+          .map((place) => place.phrase)
+          .join(',')}`;
+      }, POOL_OPTS);
+      expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(bar);
+    }
+  });
 
   it('sentence building clears its distinct-items bar, at its first stage and its last', () => {
     for (const [stage, bar] of [

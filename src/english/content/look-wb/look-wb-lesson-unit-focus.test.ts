@@ -1,5 +1,7 @@
-// A lesson drills its own unit: true/false, the sentence board and the sentence builder take at
-// least half of what they show from the lesson's LOOK unit, and the rest from earlier units.
+// A lesson drills its own unit: true/false, the sentence board, the sentence builder and
+// place-sticker take at least half of what they show from the lesson's LOOK unit, and the rest
+// from earlier units (the last lesson's activity phrases name no placeable thing, so its
+// place-sticker round reviews earlier ones).
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../../learning/seeded-rng';
 import { generateItem } from '../../engine/item-generators';
@@ -47,6 +49,8 @@ function ownShare(stage: number, unit: number, skillId: EnglishSkillId, kind: En
       for (const pair of item.pairs) hits.push(usesOwn(pair.word, own));
     } else if (item.kind === 'sentence-builder') {
       hits.push(usesOwn(item.cards.join(' '), own));
+    } else if (item.kind === 'place-sticker') {
+      hits.push(usesOwn(item.instruction, own));
     }
   }
   return hits.filter(Boolean).length / hits.length;
@@ -56,17 +60,23 @@ const KINDS: readonly [EnglishSkillId, EnglishItemKind][] = [
   ['en-lwb-true-false', 'true-false'],
   ['en-lwb-sentence-match', 'match-pairs'],
   ['en-lwb-sentence-builder', 'sentence-builder'],
+  ['en-lwb-place-sticker', 'place-sticker'],
 ];
 
 describe('LOOK workbook lessons drill their own unit', () => {
-  it('takes at least half its true/false, sentence board and builder content from the lesson unit', () => {
+  it('takes at least half its true/false, sentence board, builder and place-sticker content from the lesson unit', () => {
     const report: string[] = [];
     for (const { stage, unit } of LESSONS) {
       for (const [skillId, kind] of KINDS) {
         const share = ownShare(stage, unit, skillId, kind);
         report.push(`U${unit} ${kind} ${Math.round(share * 100)}%`);
-        // A unit with no true/false things of its own can only check earlier units' things.
-        const floor = kind === 'true-false' && ownObjects(unit).length === 0 ? 0 : MIN_OWN_SHARE;
+        // A unit with no true/false things of its own can only check earlier units' things;
+        // the activity-phrase unit has no placeable thing of its own either.
+        const floor =
+          (kind === 'true-false' && ownObjects(unit).length === 0) ||
+          (kind === 'place-sticker' && unit === 12)
+            ? 0
+            : MIN_OWN_SHARE;
         expect(share, `U${unit} (stage ${stage}) ${kind}`).toBeGreaterThanOrEqual(floor);
         // From U2 on, earlier units fill the rest.
         if (stage > 2) expect(share, `U${unit} ${kind}`).toBeLessThan(MAX_OWN_SHARE);

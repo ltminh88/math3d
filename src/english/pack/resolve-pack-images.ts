@@ -63,6 +63,18 @@ export function resolvePackImages(
         return item.picture.startsWith(REF)
           ? { ...item, picture: resolve(item.picture, item.cards.at(-1) ?? '') }
           : item;
+      case 'place-sticker': {
+        const stickers = hasRef(item.stickers) ? resolveAll(item.stickers) : item.stickers;
+        const places = item.places.some((place) => place.picture.startsWith(REF))
+          ? item.places.map((place) => ({
+              ...place,
+              picture: resolve(place.picture, place.anchor),
+            }))
+          : item.places;
+        return stickers === item.stickers && places === item.places
+          ? item
+          : { ...item, stickers, places };
+      }
       case 'word-search':
         return item.words.some((w) => w.picture.startsWith(REF))
           ? {

@@ -46,6 +46,10 @@ function promptAndAnswer(item: EnglishItem): string {
       return sorted(item.words.map((w) => w.word));
     case 'sentence-builder':
       return item.cards.join(' ');
+    case 'place-sticker':
+      return `${item.instruction}|${item.stickers[item.answerSticker]?.word ?? ''}|${
+        item.places[item.answerPlace]?.phrase ?? ''
+      }`;
   }
 }
 

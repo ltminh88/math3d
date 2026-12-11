@@ -194,3 +194,46 @@ describe('resolvePackImages: workbook spelling and picture fill', () => {
     expect(fallback).toEqual({ ...fill, picture: '🐱' });
   });
 });
+
+describe('resolvePackImages: place-sticker pictures', () => {
+  it('swaps sticker and place img: pictures, falling back to each bank picture', () => {
+    const item: EnglishItem = {
+      kind: 'place-sticker',
+      skillId: 'en-lwb-place-sticker',
+      source: 'pack',
+      instruction: 'Put the dog next to the cat.',
+      stickers: [
+        { word: 'dog', picture: 'img:dog' },
+        { word: 'cat', picture: 'img:missing' },
+        { word: 'bird', picture: '🐦' },
+      ],
+      places: [
+        { phrase: 'next to the cat', anchor: 'cat', picture: 'img:missing' },
+        { phrase: 'on the bag', anchor: 'bag', picture: '🎒' },
+        { phrase: 'under the desk', anchor: 'desk', picture: 'img:dog' },
+      ],
+      answerSticker: 0,
+      answerPlace: 0,
+    };
+    const [out] = resolvePackImages(pack([item], { dog: DOG }), bank);
+    expect(out).toEqual({
+      ...item,
+      stickers: [
+        { word: 'dog', picture: DOG },
+        { word: 'cat', picture: '🐱' },
+        { word: 'bird', picture: '🐦' },
+      ],
+      places: [
+        { phrase: 'next to the cat', anchor: 'cat', picture: '🐱' },
+        { phrase: 'on the bag', anchor: 'bag', picture: '🎒' },
+        { phrase: 'under the desk', anchor: 'desk', picture: DOG },
+      ],
+    });
+    const plain: EnglishItem = {
+      ...item,
+      stickers: [{ word: 'bird', picture: '🐦' }],
+      places: [{ phrase: 'on the bag', anchor: 'bag', picture: '🎒' }],
+    };
+    expect(resolvePackImages(pack([plain]), bank)[0]).toBe(plain);
+  });
+});

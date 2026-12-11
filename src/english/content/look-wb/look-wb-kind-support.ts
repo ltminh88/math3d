@@ -29,5 +29,8 @@ export const WORD_SEARCH_GRID_SIZES: Readonly<Record<number, 6 | 7>> = {
 /** Sentence building needs stage 2: stage 1 teaches no pictured thing to build a sentence about. */
 export const SENTENCE_BUILDER_FIRST_STAGE = 2;
 
+/** Place-sticker needs stage 2: the Starter teaches no pictured thing to put anywhere. */
+export const PLACE_STICKER_FIRST_STAGE = 2;
+
 /** Number-the-pictures runs from the first stage with a picture story to the last stage. */
 export const NUMBER_PICTURES_STAGES = { first: 6, last: LOOK_WB_LAST_STAGE } as const;

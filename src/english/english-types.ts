@@ -3,10 +3,20 @@
 // Pure logic: no DOM, no `three`. English words are never translated — they travel
 // as plain strings (`lang="en" translate="no"` at the UI layer, never through `t()`).
 
-import type { SentenceBuilderItem, WordSearchItem } from './english-workbook-item-types';
+import type {
+  NumberPicturesItem,
+  PlaceStickerItem,
+  SentenceBuilderItem,
+  TrueFalseItem,
+  WordSearchItem,
+} from './english-workbook-item-types';
 
 export type {
+  NumberPicturesItem,
+  PlaceStickerItem,
+  PlaceStickerSpot,
   SentenceBuilderItem,
+  TrueFalseItem,
   WordSearchItem,
   WordSearchWord,
 } from './english-workbook-item-types';
@@ -54,9 +64,9 @@ export type EnglishPattern = (typeof ENGLISH_PATTERNS)[number];
 /**
  * The 52 `en-*` skill ids: 7 letter blocks × (letters + sounds + words),
  * alphabet order, 19 topics, 7 sentence patterns — plus the 46 `en-look-*`
- * ids of the Look book (two-modes Phase 1 pins them here; Phase 4 fills
- * the content and registers the entries — they must not surface early;
- * 2B adds the Starter pattern skill + the 12 question-form pattern skills).
+ * ids of the Look book (two-modes Phase 1 pins them here; Phase 4 fills the
+ * content and registers the entries — they must not surface early; 2B adds
+ * the Starter pattern skill + the 12 question-form pattern skills).
  * Expansion Phase 0 appends the four new-kind skills per book (3A/3B own
  * the content and the stage maps; the ids are contracts only, until then).
  */
@@ -89,7 +99,8 @@ export type EnglishSkillId =
   | 'en-lwb-spell'
   | 'en-lwb-sentence-match'
   | 'en-lwb-word-search'
-  | 'en-lwb-sentence-builder';
+  | 'en-lwb-sentence-builder'
+  | 'en-lwb-place-sticker';
 
 /** The English books: CEC (the island), Look 1 (two-modes) and the LOOK workbook. */
 export type EnglishBookId = 'cec' | 'look' | 'look-wb';
@@ -107,7 +118,8 @@ export type EnglishItemKind =
   | 'true-false'
   | 'number-pictures'
   | 'word-search'
-  | 'sentence-builder';
+  | 'sentence-builder'
+  | 'place-sticker';
 
 /** `'own'`: our content in the repo. `'pack'`: the family-passphrase book pack. */
 export type EnglishItemSource = 'own' | 'pack';
@@ -203,7 +215,8 @@ export type EnglishItem =
   | TrueFalseItem
   | NumberPicturesItem
   | WordSearchItem
-  | SentenceBuilderItem;
+  | SentenceBuilderItem
+  | PlaceStickerItem;
 
 /**
  * Trace the letter along its dots (3A owns the generator and the pad widget).
@@ -256,33 +269,6 @@ export interface SameInitialSoundItem {
   readonly choices: readonly EnglishPictureChoice[];
   readonly answers: readonly string[];
   readonly hearOnly?: boolean;
-}
-
-/**
- * Look at the 1–4 pictures, read (or hear) the sentence, tap ✓ or ✗.
- * One picture: the sentence is about that picture. Several: they are one
- * scene. `answer` is true when the sentence matches the pictures.
- */
-export interface TrueFalseItem {
-  readonly kind: 'true-false';
-  readonly skillId: EnglishSkillId;
-  readonly source: EnglishItemSource;
-  readonly pictures: readonly string[];
-  readonly sentence: string;
-  readonly answer: boolean;
-}
-
-/**
- * Read (or hear) the story lines, then tap the 3–4 shuffled pictures in story order to number
- * them 1, 2, 3…. `order` lists picture indices in story order: `pictures[order[0]]` is number 1.
- */
-export interface NumberPicturesItem {
-  readonly kind: 'number-pictures';
-  readonly skillId: EnglishSkillId;
-  readonly source: EnglishItemSource;
-  readonly lines: readonly string[];
-  readonly pictures: readonly string[];
-  readonly order: readonly number[];
 }
 
 /** One word in the bank: English word, Vietnamese gloss, emoji/SVG picture or none. */
