@@ -12,3 +12,39 @@
 .english-initial-sound-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+
+/* Alternative board for a phone in portrait, kept on its own branch while
+   the look is being decided: two wide columns of three rows instead of
+   three columns of two, and the six gloss lines in two 15 px columns so
+   the taller board still fits the frame after the answer. Cells are about
+   177x76 px on a 412 px phone, emoji 48 px, drawn pictures 56 px.
+   Tablets, landscape phones and daily practice are outside this query. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .english-panel--asking .english-choice-grid.english-initial-sound-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .english-panel--asking .english-initial-sound-grid .kit-button {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+  }
+  .english-panel--asking .english-initial-sound-grid .english-picture-emoji {
+    font-size: 48px;
+    line-height: 1;
+  }
+  .english-panel--asking .english-initial-sound-grid .english-picture-img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] .english-gloss {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2px 12px;
+    font-size: 15px;
+    text-align: left;
+  }
+}
