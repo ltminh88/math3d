@@ -99,6 +99,15 @@ class FakeElement {
     if (el) this.queryMap.set(sel, el);
     else this.queryMap.delete(sel);
   }
+  private listeners = new Map<string, Array<() => void>>();
+  addEventListener(type: string, listener: () => void): void {
+    const list = this.listeners.get(type) ?? [];
+    list.push(listener);
+    this.listeners.set(type, list);
+  }
+  fireAnimationEnd(): void {
+    for (const listener of this.listeners.get('animationend') ?? []) listener();
+  }
 }
 
 /** Stand-in for document.fonts: a controllable ready promise and loadingdone. */
@@ -471,6 +480,24 @@ describe('world-label-layout', () => {
       areaLabel.setSize(186, 52, 324, 22);
       observer.fire();
       expect(mod.getBlockerBoxes()).toContainEqual({ x: 324, y: 22, w: 186, h: 52 });
+    });
+
+    it('re-measures blockers when an animation inside the top bar ends', async () => {
+      // The area card plays a scale animation when it appears; a box measured
+      // mid-animation is ~15% too small, and transforms fire neither
+      // ResizeObserver nor the hidden mutation, so without an animation-end
+      // re-measure the wrong box would stay until some other trigger.
+      const bar = new FakeElement();
+      bar.children = [brand, areaLabel, topRight];
+      topbar = bar;
+      const mod = await freshModule();
+      mod.ensureHudWatchers();
+      expect(mod.getBlockerBoxes()).toContainEqual({ x: 64, y: 15, w: 142, h: 40 });
+      // The animation ends and the card is full size again.
+      areaLabel.setSize(167, 47, 51, 12);
+      bar.fireAnimationEnd();
+      expect(mod.getBlockerBoxes()).toContainEqual({ x: 51, y: 12, w: 167, h: 47 });
+      expect(mod.getBlockerBoxes()).not.toContainEqual({ x: 64, y: 15, w: 142, h: 40 });
     });
   });
 });

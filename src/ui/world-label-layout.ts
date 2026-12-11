@@ -153,6 +153,12 @@ export function ensureHudWatchers(): void {
         attributeFilter: ['hidden'],
       });
     }
+    // A blocker measured mid-animation keeps the wrong box: the area card's
+    // arrive animation scales it to 0.85, and a transform fires neither
+    // ResizeObserver nor the hidden mutation, so nothing else would re-measure
+    // it. Re-measure when an animation inside the chrome ends (it bubbles).
+    hud.addEventListener('animationend', () => refreshBlockers());
+    topbar?.addEventListener('animationend', () => refreshBlockers());
   }
   window.addEventListener('resize', () => {
     labelSizeVersion += 1;
