@@ -15,7 +15,13 @@
 // the kinds they must turn up, so a script change that drops one goes red
 // instead of quietly shrinking the audit.
 //
-// Not audited here: the 3D diorama behind the panel (no controls of its
+// The workbook kinds above mount through the test seam, so one more test
+// walks the real path (seeded profile, map, workbook gate list, stage 2)
+// and measures the first widget inside the real docked panel, HUD and all,
+// so anything the real layout covers goes red too.
+//
+// Not audited here: the book-pack unlock dialog (pack-unlock-dialog, only a
+// grown-up with the pack code opens it), the 3D diorama behind the panel (no controls of its
 // own), the finish card of a run (the same level shell card the math levels
 // show), the daily-practice English cards (the same widgets in the dialog
 // the math audit measures), controls that take no taps by design
@@ -280,6 +286,9 @@ test('CEC island stages 1 and 10: every round at least 44 x 44 px', async ({ pag
   const tenth = await auditStage(page, '.island-panel', 'cec stage 10', checked, failures);
   for (const kind of ['trace-letter', 'same-initial-sound', 'listen-choose-sentence'])
     expect(tenth.has(kind), `stage 10 plays ${kind}`).toBe(true);
+  const cec = new Set([...first, ...tenth]);
+  for (const kind of ['letter-pick', 'listen-pick-picture'])
+    expect(cec.has(kind), `CEC stages 1 and 10 play ${kind}`).toBe(true);
   report(checked, failures);
 });
 
@@ -354,6 +363,10 @@ test('LOOK workbook kinds: every widget at least 44 x 44 px', async ({ page }) =
     });
     await expect(root.locator('.english-widget')).toBeVisible();
     const kind = slots[0].kind;
+    await expect(
+      root.locator('.english-widget'),
+      `workbook stage ${stage} widget kind`,
+    ).toHaveAttribute('data-kind', kind);
     const label = `workbook ${kind} stage ${stage}`;
     await settle(page, '#english-test-run');
     const asking = await auditScreen(
@@ -371,5 +384,53 @@ test('LOOK workbook kinds: every widget at least 44 x 44 px', async ({ page }) =
     checked[`${label} answered`] = answered.checked;
     failures.push(...answered.failures);
   }
+  report(checked, failures);
+});
+
+test('LOOK workbook by the real path: first widget in the real panel at least 44 x 44 px', async ({
+  page,
+}) => {
+  // Same real entry as english-look-wb-playthrough.spec.ts: every workbook
+  // stage forced ready (test builds only), LOOK seeded open, then the stage
+  // is tapped in the map's workbook list - no test seam, no restyled frame.
+  await page.addInitScript(() => {
+    (globalThis as { __LOOK_WB_READY__?: unknown }).__LOOK_WB_READY__ = true;
+  });
+  await startPlaying(page);
+  await touchOnly(page);
+  await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
+  await page.evaluate(() => window.__game?.seedStageProgress('look', Array(52).fill(2)));
+  await page.locator('#open-map').tap();
+  await page.locator('[data-region="look"]').tap();
+  await page.locator('[data-map-level="look-wb"]').tap();
+  const row = page.locator('#map-detail .map-replay-stage[data-replay-stage="2"]');
+  await expect(row).toBeEnabled();
+  await row.tap();
+  await expect(page.locator('#world-map')).toBeHidden();
+  await expect(page.locator('.look-panel .english-widget')).toBeVisible();
+  const kind = (await islandAnswer(page))?.kind ?? '';
+  expect(kind, 'workbook stage 2 first round kind').not.toBe('');
+  await expect(page.locator('.look-panel .english-widget')).toHaveAttribute('data-kind', kind);
+  const checked: Record<string, number> = {};
+  const failures: Failure[] = [];
+  await settle(page, '.look-panel');
+  const asking = await auditScreen(
+    page,
+    `workbook real panel ${kind} asking`,
+    '.look-panel',
+    KIND_FLOOR[kind] ?? 3,
+  );
+  checked[`workbook real panel ${kind} asking`] = asking.checked;
+  failures.push(...asking.failures);
+  await answerRight(page, true);
+  await settle(page, '.look-panel');
+  const answered = await auditScreen(
+    page,
+    `workbook real panel ${kind} answered`,
+    '.look-panel',
+    3,
+  );
+  checked[`workbook real panel ${kind} answered`] = answered.checked;
+  failures.push(...answered.failures);
   report(checked, failures);
 });
