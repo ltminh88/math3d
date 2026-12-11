@@ -81,8 +81,34 @@ async function fakeSpeech(page: Page): Promise<void> {
   });
 }
 
-const spokenTexts = (page: Page): Promise<string[]> =>
-  page.evaluate(() => (window as unknown as { __spoken?: string[] }).__spoken ?? []);
+/** Record every Audio URL the page constructs (the clip path) on `window.__playedClips`. */
+async function recordClipPlays(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __playedClips: string[]; Audio: typeof Audio };
+    w.__playedClips = [];
+    const RealAudio = w.Audio;
+    w.Audio = class extends RealAudio {
+      constructor(url?: string) {
+        super(url);
+        if (url) w.__playedClips.push(url);
+      }
+    } as typeof Audio;
+  });
+}
+
+const playedClips = (page: Page): Promise<string[]> =>
+  page.evaluate(() => (window as unknown as { __playedClips?: string[] }).__playedClips ?? []);
+
+/** The command has a recorded clip, so replaying it plays that clip, not speech synthesis. */
+async function expectCommandClip(page: Page, command: string, before: number): Promise<void> {
+  const slug = command
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  await expect
+    .poll(async () => (await playedClips(page)).slice(before))
+    .toEqual(expect.arrayContaining([expect.stringContaining(`/${slug}-`)]));
+}
 
 async function expectFits(page: Page): Promise<void> {
   await expectTargets(page.locator('.english-ps-sticker, .english-ps-place'), 64, page);
@@ -96,6 +122,7 @@ test('place-sticker: right first time, fixed after a miss, after hints, then rev
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await fakeSpeech(page);
+  await recordClipPlays(page);
   const coinsBefore = await bootForWorkbook(page, press, STAGE);
   await startSlots(page, [SLOT, SLOT, SLOT, SLOT], 9, STAGE);
   expect((await runState(page))?.skillId).toBe('en-lwb-place-sticker');
@@ -109,9 +136,9 @@ test('place-sticker: right first time, fixed after a miss, after hints, then rev
   await expect(page.locator('.english-listen')).toBeVisible();
   await expect(check(page)).toBeDisabled();
   await expectFits(page);
-  const spokenBefore = (await spokenTexts(page)).length;
+  const clipsBefore = (await playedClips(page)).length;
   await press(page.locator('.english-listen'));
-  await expect.poll(async () => (await spokenTexts(page)).slice(spokenBefore)).toContain(command);
+  await expectCommandClip(page, command, clipsBefore);
 
   const first = await answer(page);
   await placePair(page, press, first);
@@ -149,13 +176,11 @@ test('place-sticker: right first time, fixed after a miss, after hints, then rev
 
   const third = await answer(page);
   const thirdCommand = await page.locator('.english-ps-command').innerText();
-  const spokenBeforeHint = (await spokenTexts(page)).length;
+  const clipsBeforeHint = (await playedClips(page)).length;
   await press(page.locator('.english-hint'));
   await expect(feedback(page)).toHaveText('Chỗ đúng đã sáng lên. Bạn đặt hình dán vào đó nhé.');
   await expect(place(page, third.place)).toHaveClass(/hinted/);
-  await expect
-    .poll(async () => (await spokenTexts(page)).slice(spokenBeforeHint))
-    .toContain(thirdCommand);
+  await expectCommandClip(page, thirdCommand, clipsBeforeHint);
   await press(page.locator('.english-hint'));
   await expect(feedback(page)).toHaveText(
     'Hình dán đúng đã sáng lên. Bạn đặt hình đó vào chỗ sáng nhé.',
