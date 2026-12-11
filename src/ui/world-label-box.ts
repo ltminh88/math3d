@@ -3,8 +3,8 @@
 // a blocker — a label 1 px clear of a button is fully readable, so hiding it would be
 // wrong. A hidden label only shows again once it is SHOW_MARGIN clear, so the band
 // between the two keeps the current state and the label does not flicker as the camera
-// moves — except once its box has sat still for SETTLE_FRAMES frames, when a fully
-// clear label shows again instead of staying stuck in the band. No DOM here; the caller
+// moves — except once its box has sat still for SETTLE_FRAMES frames, when a label
+// SETTLE_MARGIN clear shows again instead of staying stuck in the band. No DOM here; the caller
 // supplies sizes (a label hidden from the first frame reports 0x0, so the caller passes
 // its cached size).
 
@@ -62,10 +62,19 @@ export const HIDE_MARGIN = 0;
 /** Show a hidden label again only once it is this far clear of HUD chrome. */
 export const SHOW_MARGIN = 12;
 /**
+ * Clearance a settled hidden label needs before it shows again. The settled
+ * branch must ask for more than the 1 px jitter `boxStill` allows, or a label
+ * sitting on the edge would show at 0.5 px clear and hide again on the next
+ * frame's 0.5 px overlap — flickering every frame while its counter stays
+ * above SETTLE_FRAMES. 3 px is larger than the allowed jitter and smaller
+ * than the 12 px show margin, so a settled label shows once it is really clear.
+ */
+export const SETTLE_MARGIN = 3;
+/**
  * Frames a hidden label's box must stay still before it shows again from the dead
  * band (0–SHOW_MARGIN clear). While the camera moves, the box shifts every frame,
  * so the 12 px show margin stands and the label does not flicker; once the camera
- * has settled and the box sits still, a fully clear label must not stay hidden.
+ * has settled and the box sits still, a label clear by SETTLE_MARGIN must not stay hidden.
  */
 export const SETTLE_FRAMES = 30;
 
@@ -82,8 +91,10 @@ export function boxStill(prev: Box, next: Box): boolean {
 /**
  * Whether the label stays hidden by HUD overlap, with hysteresis: a visible label
  * hides only on a real overlap, a hidden one only shows once SHOW_MARGIN clear —
- * or, once its box has sat still for SETTLE_FRAMES frames, as soon as it is fully
- * clear. The band between the two keeps the current state while the camera moves.
+ * or, once its box has sat still for SETTLE_FRAMES frames, as soon as it is
+ * SETTLE_MARGIN clear. The band between the two keeps the current state while
+ * the camera moves, and the settle margin keeps a label on the edge from
+ * flickering as its box jitters ±1 px.
  */
 export function decideHiddenByOverlap(
   box: Box,
@@ -93,6 +104,35 @@ export function decideHiddenByOverlap(
 ): boolean {
   if (!currentlyHidden) return overlaps(box, blockers, HIDE_MARGIN);
   if (!overlaps(box, blockers, SHOW_MARGIN)) return false;
-  if (stillFrames >= SETTLE_FRAMES && !overlaps(box, blockers, HIDE_MARGIN)) return false;
+  if (stillFrames >= SETTLE_FRAMES && !overlaps(box, blockers, SETTLE_MARGIN)) return false;
   return true;
+}
+
+/** Per-label overlap state carried across frames: whether it was hidden by HUD
+ * overlap, its last box, and how many frames that box has sat still. */
+export interface LabelOverlapState {
+  hidden: boolean;
+  lastBox?: Box;
+  stillFrames: number;
+}
+
+/**
+ * Next overlap state for one frame, from the previous state and the label's
+ * current box: counts how long the box has sat still, decides whether HUD
+ * overlap hides the label, and returns the state to store. Pure — the caller
+ * keeps the map. An exempt label never hides for HUD overlap, but its box and
+ * still count are still tracked so the stored state does not lie.
+ */
+export function nextOverlapState(
+  prev: LabelOverlapState | undefined,
+  box: Box,
+  blockers: readonly Box[],
+  exemptFromBlockers = false,
+): LabelOverlapState {
+  const stillFrames =
+    prev?.lastBox !== undefined && boxStill(prev.lastBox, box) ? prev.stillFrames + 1 : 0;
+  const hidden = exemptFromBlockers
+    ? false
+    : decideHiddenByOverlap(box, blockers, prev?.hidden ?? false, stillFrames);
+  return { hidden, lastBox: box, stillFrames };
 }

@@ -1,8 +1,13 @@
-// Per-frame ambient animation after the camera is placed: windmill, dropping bridge planks,
-// drifting clouds, bobbing floaters, VLM's beacon, sparks and river ripples (in this order).
-import type { Group, Mesh, Object3D, Scene } from 'three';
+// The world frame loop and the per-frame ambient animation it runs after the camera is
+// placed: windmill, dropping bridge planks, drifting clouds, bobbing floaters, VLM's beacon,
+// sparks and river ripples (in this order).
+import type { Group, Mesh, Object3D, Scene, Timer, WebGLRenderer } from 'three';
 import { type Spark, updateSparks } from './burst-sparks';
+import { type CameraRigState, updateCameraRig } from './camera-rig';
+import { type PlayerControlState, stepPlayer } from './player-controller';
+import type { RedrawFlag } from './redraw-flag';
 import type { Floater } from './world-build-context';
+import { type SunShadowState, updateSunShadow } from './world-renderer-setup';
 
 /** Largest simulated step: long frames (tab switch, hitch) never jump the simulation. */
 export const MAX_FRAME_DELTA = 0.05;
@@ -49,4 +54,81 @@ export function animateAmbient(state: AmbientAnimationState, dt: number): void {
       ripple.position.z = -43;
     }
   }
+}
+
+/** World fields one frame reads and writes (the world object itself satisfies this). */
+export type WorldFrameState = PlayerControlState &
+  CameraRigState &
+  SunShadowState &
+  AmbientAnimationState & {
+    readonly sky: Object3D;
+    readonly renderer: WebGLRenderer;
+    readonly timer: Timer;
+    readonly paused: boolean;
+    time: number;
+    onFrame: ((nearMilo: boolean, crossedBridge: boolean, fps: number) => void) | undefined;
+    nearMilo(): boolean;
+  };
+
+/**
+ * True while a reward effect is still playing: a bridge segment still falling
+ * (its group sits above y=0 until the loop lowers it) or sparks still alive.
+ * The ambient animation (windmill, clouds, floaters, ripples, beacon) is NOT
+ * an effect: it keeps moving in the simulation while paused, but nobody sees
+ * it, and rendering it every frame is exactly what starved the shop dialog.
+ */
+function rewardEffectsActive(state: Pick<WorldFrameState, 'sparks' | 'bridge'>): boolean {
+  if (state.sparks.length > 0) return true;
+  return state.bridge.children.some((segment) => segment.position.y > 0);
+}
+
+/** Owns the requestAnimationFrame id; the world starts it on build and resume, stops it on
+ * suspend and dispose. */
+export class WorldFrameLoop {
+  private frame = 0;
+
+  constructor(
+    private readonly world: WorldFrameState,
+    private readonly redraw: RedrawFlag,
+  ) {}
+
+  start(): void {
+    // Clock started on its first getDelta (delta 0); reset() keeps that: first frame dt = 0.
+    this.world.timer.reset();
+    this.animate();
+  }
+
+  stop(): void {
+    cancelAnimationFrame(this.frame);
+  }
+
+  private readonly animate = (): void => {
+    const world = this.world;
+    this.frame = requestAnimationFrame(this.animate);
+    world.timer.update();
+    const dt = Math.min(world.timer.getDelta(), MAX_FRAME_DELTA);
+    world.time += dt;
+    if (world.active && !world.paused) {
+      stepPlayer(world, dt);
+    }
+    updateCameraRig(world, dt);
+    world.sky.position.copy(world.camera.position);
+    updateSunShadow(world);
+    animateAmbient(world, dt);
+    // While a dialog or the map is open the world is paused: do not re-render the
+    // scene every frame — each software-rendered frame costs seconds on weak
+    // hardware, which starves the modal UI (shop-purchase.spec.ts:143 timed out
+    // this way). A redraw still happens on demand through the flag: entering
+    // pause, a resize, a context restore, a scene change while paused, or a
+    // parity capture (toDataURL reads black when no render happened in its task).
+    // Exception: a reward effect that is still playing (a bridge segment dropping
+    // in, a spark burst) keeps rendering every frame until it finishes — the
+    // child watches it behind the quiz dialog, and the shop never spawns these
+    // effects, so shop:143 keeps its one-frame-while-paused behaviour.
+    if (!world.paused || this.redraw.take() || rewardEffectsActive(world)) {
+      world.renderer.render(world.scene, world.camera);
+    }
+    const { x, z } = world.player.position;
+    world.onFrame?.(world.nearMilo(), x > 12 && Math.abs(z) < 4, 1 / Math.max(dt, 0.001));
+  };
 }
