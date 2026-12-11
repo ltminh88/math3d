@@ -13,13 +13,17 @@
 // M4b: meas-ruler-read and meas-mm-convert gained a dialog-only measuring-child situation.
 // Re-pinned in M3 (question-variety plan): the 11 geometry + measurement skills
 // below gained a second situation (one pickForm draw, dialog only).
+// Re-pinned for story realism: wp-unit-then-times and div-rem-floor name only things that
+// fit a box; fraction-wp names only food in its eat story (one child eats two or three,
+// folded from the drawn share) and nothing alive in its pack story. No draw is added or
+// removed, so everything else in these items is as before.
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-times-then-add': '72021f12',
   'wp-divide-then-add': '2696f460',
   'wp-more-less-then-total': '7317ca23',
-  'wp-unit-then-times': '33c64981',
+  'wp-unit-then-times': '8fa82732',
   'wp-times-compare': '9cb7d5ec',
-  'div-rem-floor': 'f181834d',
+  'div-rem-floor': '90ffe97e',
   'div-rem-ceil': 'ffa10b48',
   'unknown-add-sub': '5a415336',
   'unknown-mul-div': '962287cd',
@@ -89,7 +93,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'fraction-pick-picture': 'a0593e58',
   'fraction-of-set-circle': '762f2f01',
   'fraction-of-set-number': '2ec91d47',
-  'fraction-wp': '0fcbfec1',
+  'fraction-wp': '865e7e2e',
   'clock-read-hour-half': 'ddaf8034',
   'clock-read-5min': 'db36d9a0',
   'clock-read-minute': 'ab62a170',

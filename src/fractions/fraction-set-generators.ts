@@ -10,8 +10,8 @@ import { DENOMINATORS, SET_MAX } from './fraction-ranges';
 import type { FractionGenerator } from './fraction-scene-types';
 import { shareEqualItem } from './fraction-share-generators';
 
-/** Nouns a set can be made of: shareable and edible, so both the share and the
- *  eat stories read right (Phase 5: was 4). */
+/** Nouns a set can be made of. Not every one fits every story: see the edible and the
+ *  packable subsets below. */
 const NOUNS = [
   'i:marble',
   'i:candy',
@@ -23,6 +23,11 @@ const NOUNS = [
   'i:fish',
   'i:chicken',
 ] as const;
+
+/** What a child can eat: the eat story never names a marble or a live animal. */
+const EDIBLE_NOUNS = NOUNS.filter((n) => n !== 'i:marble' && n !== 'i:fish' && n !== 'i:chicken');
+/** What can be put in a box: the pack story never names a live animal. */
+const PACKABLE_NOUNS = NOUNS.filter((n) => n !== 'i:fish' && n !== 'i:chicken');
 
 /** A set size N divisible by n, at least 2n (so one part is at least 2), at most `max`. */
 const setSize = (rng: Rng, n: number, max: number): number => {
@@ -137,16 +142,19 @@ export const fractionWp: FractionGenerator = (rng, tier) => {
         ? pick(rng, [2, 3, 4, 5, 6])
         : pick(rng, DENOMINATORS);
   const max = tier === 1 ? 24 : tier === 2 ? 36 : SET_MAX;
-  const total = setSize(rng, n, max);
-  const part = total / n;
+  const drawnPart = setSize(rng, n, max) / n;
   // Tier 3 asks a second step ("how many are left?"), which only the stories
   // with a noun can phrase (share/eat/give/pack).
   const ctx =
     tier === 3
       ? pick(rng, ['share', 'eat', 'give', 'pack'] as const)
       : pick(rng, ['share', 'eat', 'class', 'read', 'give', 'pack'] as const);
+  // One child eats two or three of something, not ten: a larger drawn share folds into 2–3
+  // (no extra draw, so the other stories keep the amounts they had).
+  const part = ctx === 'eat' ? 2 + ((drawnPart - 2) % 2) : drawnPart;
+  const total = part * n;
   const { story, ask } = WP_STORIES[ctx];
-  const item = pick(rng, NOUNS);
+  const item = pick(rng, ctx === 'eat' ? EDIBLE_NOUNS : ctx === 'pack' ? PACKABLE_NOUNS : NOUNS);
   const withNoun = ctx !== 'class' && ctx !== 'read';
   const storyRef = ref(story, withNoun ? { item, count: total, n } : { count: total, n });
   const askRef = ref(ask, withNoun ? { item } : undefined);
