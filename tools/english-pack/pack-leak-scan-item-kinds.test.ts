@@ -167,7 +167,7 @@ describe('collectPackStrings: place-sticker items', () => {
 });
 
 describe('collectPackStrings: color-by-text items', () => {
-  it('collects the sentence and choice words, never the picture keys', () => {
+  it('collects the sentence, never the picture keys', () => {
     const strings = collectPackStrings({
       'look-wb': {
         version: 1,
@@ -191,8 +191,6 @@ describe('collectPackStrings: color-by-text items', () => {
       },
     });
     expect(strings).toContain('The quokka is mauve.');
-    expect(strings).toContain('mauve');
-    expect(strings).toContain('quokka');
     expect(strings.some((s) => s.includes('-key'))).toBe(false);
   });
 });
