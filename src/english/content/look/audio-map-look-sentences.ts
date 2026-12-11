@@ -480,11 +480,11 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'Put the bike next to the school.':
     '/english-audio/look/put-the-bike-next-to-the-school-82da53a9.mp3',
   'Put the book in the bag.': '/english-audio/look/put-the-book-in-the-bag-df05ae0d.mp3',
+  'Put the book next to Mom.': '/english-audio/look/put-the-book-next-to-mom-f6d7797f.mp3',
   'Put the book next to the door.':
     '/english-audio/look/put-the-book-next-to-the-door-3b1b8b76.mp3',
   'Put the book next to the library.':
     '/english-audio/look/put-the-book-next-to-the-library-5f3bb8c1.mp3',
-  'Put the book next to the mom.': '/english-audio/look/put-the-book-next-to-the-mom-3e7e402a.mp3',
   'Put the book next to the teacher.':
     '/english-audio/look/put-the-book-next-to-the-teacher-fba34114.mp3',
   'Put the book on the chair.': '/english-audio/look/put-the-book-on-the-chair-445f1197.mp3',
@@ -493,8 +493,7 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'Put the cake in the lunchbox.': '/english-audio/look/put-the-cake-in-the-lunchbox-7ea8117c.mp3',
   'Put the cake on the table.': '/english-audio/look/put-the-cake-on-the-table-c178cd57.mp3',
   'Put the cat under the table.': '/english-audio/look/put-the-cat-under-the-table-8507ff3c.mp3',
-  'Put the crab next to the island.':
-    '/english-audio/look/put-the-crab-next-to-the-island-6c02d221.mp3',
+  'Put the crab on the island.': '/english-audio/look/put-the-crab-on-the-island-ee77fee7.mp3',
   'Put the crayon in the pencil case.':
     '/english-audio/look/put-the-crayon-in-the-pencil-case-c64bd833.mp3',
   'Put the crayon next to the hand.':
@@ -506,12 +505,11 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'Put the duck in the bath.': '/english-audio/look/put-the-duck-in-the-bath-1adf7b15.mp3',
   'Put the eraser under the desk.':
     '/english-audio/look/put-the-eraser-under-the-desk-45f1de36.mp3',
-  'Put the eye next to the nose.': '/english-audio/look/put-the-eye-next-to-the-nose-86df5aa4.mp3',
+  'Put the eye on the desk.': '/english-audio/look/put-the-eye-on-the-desk-ed562a55.mp3',
   'Put the hat on the chair.': '/english-audio/look/put-the-hat-on-the-chair-74e4162d.mp3',
+  'Put the kite next to the bag.': '/english-audio/look/put-the-kite-next-to-the-bag-b02d964f.mp3',
   'Put the kite next to the bike.':
     '/english-audio/look/put-the-kite-next-to-the-bike-4f3d7339.mp3',
-  'Put the kite next to the board.':
-    '/english-audio/look/put-the-kite-next-to-the-board-4cfd9473.mp3',
   'Put the lunchbox next to the bag.':
     '/english-audio/look/put-the-lunchbox-next-to-the-bag-603310d4.mp3',
   'Put the pen on the desk.': '/english-audio/look/put-the-pen-on-the-desk-c7e34e1b.mp3',

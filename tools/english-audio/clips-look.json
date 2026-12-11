@@ -5223,10 +5223,6 @@
       "text": "Put the robot next to the bag.",
       "hash": "62c8b3adde98"
     },
-    "put-the-kite-next-to-the-board": {
-      "text": "Put the kite next to the board.",
-      "hash": "4cfd94731ac8"
-    },
     "put-the-book-next-to-the-teacher": {
       "text": "Put the book next to the teacher.",
       "hash": "fba34114f762"
@@ -5243,10 +5239,6 @@
       "text": "Put the dinosaur next to the museum.",
       "hash": "fb8186f4c1ca"
     },
-    "put-the-book-next-to-the-mom": {
-      "text": "Put the book next to the mom.",
-      "hash": "3e7e402a0af3"
-    },
     "put-the-teddy-bear-next-to-the-baby": {
       "text": "Put the teddy bear next to the baby.",
       "hash": "c34f2f8165cc"
@@ -5258,10 +5250,6 @@
     "put-the-crayon-next-to-the-hand": {
       "text": "Put the crayon next to the hand.",
       "hash": "92f0fee50e89"
-    },
-    "put-the-eye-next-to-the-nose": {
-      "text": "Put the eye next to the nose.",
-      "hash": "86df5aa44431"
     },
     "put-the-ball-under-the-table": {
       "text": "Put the ball under the table.",
@@ -5339,10 +5327,6 @@
       "text": "Put the beach ball next to the boat.",
       "hash": "7d0fc3e86b19"
     },
-    "put-the-crab-next-to-the-island": {
-      "text": "Put the crab next to the island.",
-      "hash": "6c02d221cf6c"
-    },
     "put-the-kite-next-to-the-bike": {
       "text": "Put the kite next to the bike.",
       "hash": "4f3d73396462"
@@ -5354,6 +5338,22 @@
     "put-the-book-next-to-the-door": {
       "text": "Put the book next to the door.",
       "hash": "3b1b8b760793"
+    },
+    "put-the-kite-next-to-the-bag": {
+      "text": "Put the kite next to the bag.",
+      "hash": "b02d964f80f8"
+    },
+    "put-the-book-next-to-mom": {
+      "text": "Put the book next to Mom.",
+      "hash": "f6d7797fbf0a"
+    },
+    "put-the-eye-on-the-desk": {
+      "text": "Put the eye on the desk.",
+      "hash": "ed562a558120"
+    },
+    "put-the-crab-on-the-island": {
+      "text": "Put the crab on the island.",
+      "hash": "ee77fee7a901"
     }
   }
 }
