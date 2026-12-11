@@ -1,0 +1,68 @@
+// The pieces a book level hands the shared English level scene: its
+// camera view, the HUD panel framing the run, the strings the scene
+// itself reads, what the test hook reads, and the kit tying them
+// together. The lifecycle that drives them stays in
+// english-level-scene.ts, which re-exports these types for callers.
+
+import type { Camera, Scene } from 'three';
+import type { EnglishBook } from '../../english/english-books';
+import type { EnglishRunResult } from '../../ui/english/english-run';
+import type { LevelContext } from './level-types';
+
+/** The level's camera/view: the shared scene only drives it, never builds it. */
+export interface EnglishLevelView {
+  readonly camera: Camera;
+  setArea(area: { width: number; height: number; coverRight: number; coverBottom: number }): void;
+  setZoomFactor(factor: number): void;
+  update(): void;
+}
+
+/** The HUD panel framing the run (stage title + the run's own DOM). */
+export interface EnglishLevelPanel {
+  readonly panel: HTMLElement;
+  readonly runRoot: HTMLElement;
+  showStage(stage: number, name: string, total: number): void;
+  say(text: string): void;
+  destroy(): void;
+}
+
+/** The strings the shared scene itself reads (intro, zoom labels, stage line).
+ * `intro` takes the run's round count: stages 1–8 have 8 rounds, appended
+ * stages 10, so the "Đủ … câu" line must say the true count. */
+export interface EnglishLevelStrings {
+  readonly intro: (rounds: number) => string;
+  readonly zoomIn: string;
+  readonly zoomOut: string;
+  stageLine(stage: number, stages: number, stars: number): string;
+}
+
+/** What the test hook reads (the level's own hook shapes it for `window`). */
+export interface EnglishLevelTestState {
+  readonly stage: number;
+  readonly total: number;
+  readonly done: boolean;
+  readonly result: EnglishRunResult | null;
+  readonly stars: number;
+}
+
+export interface EnglishLevelKit<S extends EnglishLevelStrings = EnglishLevelStrings> {
+  readonly book: EnglishBook;
+  /** Scene name (`scene.name`). */
+  readonly sceneName: string;
+  readonly buildDiorama: (scene: Scene) => void;
+  readonly createView: () => EnglishLevelView;
+  readonly strings: (defineStrings: LevelContext['defineStrings']) => S;
+  readonly createPanel: (ui: HTMLElement, strings: S) => EnglishLevelPanel;
+  readonly starsForResult: (run: EnglishRunResult) => number;
+  readonly showCelebration: (
+    root: HTMLElement,
+    strings: S,
+    run: EnglishRunResult,
+    stars: number,
+    onBack: () => void,
+    bonus: { xp: number; coins: number } | null,
+    stageLine: string,
+  ) => void;
+  /** Test-mode hook installer (receives the live state reader, returns dispose). */
+  readonly installTestHook?: (read: () => EnglishLevelTestState) => () => void;
+}
