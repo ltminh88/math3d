@@ -33,6 +33,7 @@ const WORKBOOK = [
   { stage: 6, slots: [{ skillId: 'en-lwb-picture-order', kind: 'number-pictures' }] },
   { stage: 9, slots: [{ skillId: 'en-lwb-spell', kind: 'order-words' }] },
   { stage: 12, slots: [{ skillId: 'en-lwb-sentence-match', kind: 'match-pairs' }] },
+  { stage: 2, slots: [{ skillId: 'en-lwb-place-sticker', kind: 'place-sticker' }] },
   {
     stage: 3,
     slots: [{ skillId: 'en-look-u2-pattern', kind: 'fill-pattern', pictureFill: true }],

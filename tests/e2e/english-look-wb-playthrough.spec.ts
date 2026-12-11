@@ -75,6 +75,11 @@ async function answerRight(page: Page, press: Press): Promise<void> {
       for (const card of expected.cards) await press(bankTile(page, card));
       await press(page.locator('.english-sb-check'));
       return;
+    case 'place-sticker':
+      await press(page.locator(`.english-ps-sticker[data-sticker-index="${expected.sticker}"]`));
+      await press(page.locator(`.english-ps-place[data-place-index="${expected.place}"]`));
+      await press(page.locator('.english-ps-check'));
+      return;
     default:
       throw new Error(`no answer helper for ${expected.kind}`);
   }
@@ -106,7 +111,7 @@ test('workbook stage 2 (U1) plays its lesson script to the end', async ({ page }
   await playToEnd(page, presser(info), 2, [
     'match-pairs',
     'listen-pick-picture',
-    'fill-pattern',
+    'place-sticker',
     'order-words',
     'match-pairs',
     'true-false',
