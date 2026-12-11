@@ -73,6 +73,13 @@ describe('where each LOOK workbook variant can run', () => {
     );
   });
 
+    );
+  });
+
+  it('case-pair runs from review 1 to the last stage, never before', () => {
+    expect(supportedStages('en-lwb-case-pair', 'case-pair')).toEqual(range(4, LOOK_WB_LAST_STAGE));
+  });
+
   it('picture fill runs on its listed LOOK units only', () => {
     const unit = lookWbUnitForStage(3);
     const supported = range(1, 12).filter((n) => {

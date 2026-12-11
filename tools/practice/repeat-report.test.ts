@@ -641,6 +641,16 @@ const MIN_PLACE_STICKER_DISTINCT = 850;
  */
 const MIN_COLOR_BY_TEXT_FIRST_DISTINCT = 190;
 const MIN_COLOR_BY_TEXT_DISTINCT = 900;
+/**
+ * Value-check (signature: the prompt and the shown order): stage 2 has 3 scenes × 6 orders;
+ * stage 21 has 34 scenes. Bars keep a margin under the reachable distinct count.
+ */
+/**
+ * Case-pair (signature: the prompt and the shown order): review 1 has 7 letters, review 3
+ * has 15, each with many distractor sets and orders. Bars keep a margin under reachable.
+ */
+const MIN_CASE_PAIR_FIRST_DISTINCT = 120;
+const MIN_CASE_PAIR_DISTINCT = 300;
 const MIN_SENTENCE_BUILDER_FIRST_DISTINCT = 12;
 const MIN_SENTENCE_BUILDER_DISTINCT = 76;
 
@@ -759,6 +769,31 @@ describe('LOOK workbook repeat rows', () => {
         return `${item.sentence}|${item.colors.map((c) => c.word).join(',')}|${item.objects
           .map((o) => o.word)
           .join(',')}`;
+      }, POOL_OPTS);
+      expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(bar);
+    }
+  });
+
+    for (const [stage, bar] of [
+    ] as const) {
+      const unit = lookWbUnitForStage(stage);
+      const count = countSignatures((rng) => {
+        return `${item.prompt}|${item.options.map((o) => o.word).join(',')}`;
+      }, POOL_OPTS);
+      expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(bar);
+    }
+  });
+
+  it('case-pair clears its distinct-items bar, at its first stage and its last', () => {
+    for (const [stage, bar] of [
+      [4, MIN_CASE_PAIR_FIRST_DISTINCT],
+      [10, MIN_CASE_PAIR_DISTINCT],
+    ] as const) {
+      const unit = lookWbUnitForStage(stage);
+      const count = countSignatures((rng) => {
+        const item = generateItem('en-lwb-case-pair', 'case-pair', 1, unit, rng);
+        if (item.kind !== 'case-pair') throw new Error(`unexpected kind ${item.kind}`);
+        return `${item.prompt}|${item.choices.join('')}`;
       }, POOL_OPTS);
       expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(bar);
     }

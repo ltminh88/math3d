@@ -1,10 +1,8 @@
-// The round script of every LOOK workbook stage, following the workbook's lesson rhythm (L1 Words
-// ×2, L2 Grammar, L3 Reading ×2, L4 Grammar, L5 Phonics, L6 Value). A kind a stage cannot
-// run (look-wb-kind-support.ts) is swapped for one it can. No script uses a plain fill or word
-// order: without a picture every option of a fill can be true, and a hint can place a short
-// sentence's tiles until only one is left, which would pay for help.
+// The round script of every LOOK workbook stage. No plain fill or word order: without a
+// picture every fill option can be true, and a hint can place tiles until one is left.
 import type { EnglishScriptSlot, EnglishSkillId } from '../../english-types';
 import {
+  CASE_PAIR_REVIEW_STAGES,
   COLOR_BY_TEXT_UNITS,
   NUMBER_PICTURES_STAGES,
   PICTURE_FILL_UNITS,
@@ -33,6 +31,7 @@ const FIRST_LETTER = slot('en-look-phonics-initial', 'letter-pick');
 const BUILDER = slot('en-lwb-sentence-builder', 'sentence-builder');
 const PLACE_STICKER = slot('en-lwb-place-sticker', 'place-sticker');
 const COLOR_BY_TEXT = slot('en-lwb-color-by-text', 'color-by-text');
+const CASE_PAIR = slot('en-lwb-case-pair', 'case-pair');
 const WORD_SEARCH = slot('en-lwb-word-search', 'word-search');
 const READING = slot('en-look-read-answer', 'read-and-answer');
 
@@ -54,11 +53,9 @@ const STARTER_SCRIPT: readonly EnglishScriptSlot[] = [
 ];
 
 /**
- * A lesson: L2 is a picture fill where the unit's sentences can make one; where they cannot, the
- * second true/false check gives its round to place-sticker (a new form only replaces a duplicated
- * old one). L3 numbers a picture story from stage 6 (before that, a spelling), then color-by-text
- * takes the sentence-match round where the unit teaches a thing to color. L5 picks the first
- * letter of a unit word in U1–U6, spells in U7–U12.
+ * A lesson: L2 is a picture fill where the unit can make one, else place-sticker takes the
+ * duplicated true/false round. L3 numbers a picture story from stage 6 (before that, a
+ * spelling), then color-by-text takes the sentence-match round where it runs.
  */
 function lessonScript(unit: number, stage: number): EnglishScriptSlot[] {
   const words = lookWordsSkill(unit);
@@ -77,8 +74,8 @@ function lessonScript(unit: number, stage: number): EnglishScriptSlot[] {
 }
 
 /**
- * A review: two word searches, two spellings, a first letter, two true/false checks, a sentence
- * board, a reading; the last round is a picture fill after reviews 1 and 3, else number-pictures.
+ * A review: two word searches, two spellings (reviews 1–3 give the first to case-pair), a
+ * first letter, two true/false checks, a sentence board, a reading, and a last round.
  */
 function reviewScript([odd, even]: readonly number[], stage: number): EnglishScriptSlot[] {
   const fillUnit = [even, odd].find((unit) => unit !== undefined && hasPictureFill(unit));
@@ -86,7 +83,7 @@ function reviewScript([odd, even]: readonly number[], stage: number): EnglishScr
   const last = block % 2 === 1 && fillUnit !== undefined ? pictureFill(fillUnit) : NUMBER_PICTURES;
   return [
     WORD_SEARCH,
-    SPELL,
+    CASE_PAIR_REVIEW_STAGES.includes(stage) ? CASE_PAIR : SPELL,
     FIRST_LETTER,
     TRUE_FALSE,
     SENTENCE_MATCH,

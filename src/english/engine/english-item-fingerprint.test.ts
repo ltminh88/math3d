@@ -98,6 +98,22 @@ const oneOfEach: Record<EnglishItemKind, EnglishItem> = {
     answerColor: 0,
     answerObject: 0,
   },
+    ...base,
+    prompt: 'Who is kind?',
+    value: 'kind',
+    hint: 'Look for someone sharing.',
+    options: [cat, dog, bee],
+    answer: 0,
+  },
+  'case-pair': {
+    ...base,
+    kind: 'case-pair',
+    prompt: 'Which letter goes with A?',
+    letter: 'a',
+    keyWord: 'apple',
+    choices: ['a', 'b', 'e', 'g'],
+    answer: 0,
+  },
 };
 
 type Patch = Record<string, unknown>;

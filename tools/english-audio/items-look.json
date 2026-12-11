@@ -6918,5 +6918,240 @@
     "text": "The beach ball is red.",
     "kind": "sentence",
     "seed": false
+  },
+  {
+    "text": "Who is kind?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone sharing.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who is helpful?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone helping.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who is tidy?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone tidying up.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who is friendly?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone playing together.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone saying hello.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who is honest?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone telling the truth.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who is brave?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone brave.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone being kind.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone friendly.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone honest.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone waiting.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Which letter goes with A?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "A is for apple.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Which letter goes with B?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "B is for ball.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Which letter goes with D?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "D is for dog.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Which letter goes with E?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "E is for egg.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Which letter goes with F?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "F is for fish.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Which letter goes with G?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "G is for goat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Which letter goes with H?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "H is for hat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Which letter goes with J?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "J is for juice.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Which letter goes with K?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "K is for kite.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Which letter goes with M?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "M is for monkey.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Which letter goes with N?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "N is for nose.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Which letter goes with Q?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Q is for queen.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Which letter goes with R?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "R is for rabbit.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Which letter goes with T?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "T is for tiger.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Which letter goes with Y?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Y is for yo-yo.",
+    "kind": "sentence",
+    "seed": false
   }
 ]
