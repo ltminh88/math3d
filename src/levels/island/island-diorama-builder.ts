@@ -48,11 +48,13 @@ function buildIslet(ctx: WorldBuildContext, root: Object3D): void {
   for (let i = 0; i < 4; i++) {
     addBox(ctx, root, -2, 0.16, 4.6 + i * 0.5, 1.2, 0.08, 0.5, COLORS.wood);
   }
-  // The palms cluster around the flag, off the shore path the child walks:
-  // on the east shore they hid the east and back stops behind their fronds.
-  addIslandPalm(ctx, root, -2.5, -1.5);
-  addIslandPalm(ctx, root, 0.7, -2.2);
-  addIslandPalm(ctx, root, 1.8, 2.6);
+  // The palms stand on the far rim, behind the shore path the child walks
+  // and outside its loop: anywhere inside the loop a palm is between the
+  // camera and some stop, and its fronds hid her face or body there
+  // (island-player-visibility.test.ts rays every stop in every framing).
+  addIslandPalm(ctx, root, -3.2, -3.1);
+  addIslandPalm(ctx, root, -0.9, -4.4);
+  addIslandPalm(ctx, root, 1.4, -4.25);
   // The flag the walk ends at: tall enough to stay the visible goal all run.
   addCylinder(ctx, root, 0.5, 1.35, -0.5, 0.05, 0.05, 2.7, COLORS.trunk, 6);
   addBox(ctx, root, 0.9, 2.45, -0.5, 0.8, 0.4, 0.04, COLORS.flag);

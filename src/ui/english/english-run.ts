@@ -16,11 +16,12 @@ import { traceStageSkills } from '../../english/content/trace-stage-skills';
 import { createItemPlanner, type PlannedRound } from '../../english/engine/item-planner';
 import { plannerForUnit } from '../../english/engine/scripted-planner';
 import type { EnglishBook } from '../../english/english-books';
-import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english/english-types';
+import type { EnglishSkillId, EnglishUnit } from '../../english/english-types';
 import { NO_LAST_RUN } from '../../learning/last-run-items';
 import { type RewardPolicy, runBonusOf } from '../../learning/reward-policy';
 import type { LevelLearning } from '../../levels/shared/level-types';
 import { appSettings } from '../../store/app-settings';
+import { setEnglishRunLive } from './english-run-live';
 import { createEnglishRunPack } from './english-run-pack';
 import { playEnglishRound } from './english-run-round';
 import { createEnglishRunSpeech } from './english-run-speech';
@@ -137,35 +138,7 @@ function isEmptyBookError(error: unknown, unit: EnglishUnit): boolean {
   );
 }
 
-/** Live run state for the test hook (`window.__game.island`). */
-export interface EnglishRunLive {
-  readonly round: number;
-  readonly total: number;
-  readonly done: boolean;
-  readonly skillId: string | null;
-  readonly item: EnglishItem | null;
-  readonly hintRung: number;
-}
-
-let live: EnglishRunLive = {
-  round: 0,
-  // Pre-run placeholder; the first round overwrites it with the stage's rounds.
-  total: 8,
-  done: false,
-  skillId: null,
-  item: null,
-  hintRung: 0,
-};
-
-export function getEnglishRunLive(): EnglishRunLive {
-  return live;
-}
-
-/** Daily practice (Phase 6) plays one English item outside the island run
- * and reports it here for the same test hook. The runs never play at once. */
-export function setEnglishRunLive(next: EnglishRunLive): void {
-  live = next;
-}
+export { type EnglishRunLive, getEnglishRunLive, setEnglishRunLive } from './english-run-live';
 
 export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunResult> {
   const unit = port.book.unitForStage(port.stage);
@@ -253,9 +226,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
           solvedCount += 1;
           port.onCorrect?.(solvedCount, rounds);
         },
-        setLive: (next) => {
-          live = next;
-        },
+        setLive: setEnglishRunLive,
       });
       last = played.last;
       if (played.aborted) break;
@@ -273,26 +244,26 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
     port.signal?.removeEventListener('abort', onAbort);
     speaker.dispose();
     pack.dispose();
-    live = {
+    setEnglishRunLive({
       round: completedRounds,
       total: rounds,
       done: true,
       skillId: null,
       item: null,
       hintRung: 0,
-    };
+    });
     shell.root.remove();
     return { completed: false, roundsPlayed: completedRounds, correctCount };
   }
 
-  live = {
+  setEnglishRunLive({
     round: completedRounds,
     total: rounds,
     done: true,
     skillId: null,
     item: null,
     hintRung: 0,
-  };
+  });
   // R64: no finish screen — resolve at once; clear the controls so nothing stale stays tappable.
   shell.root.textContent = '';
   port.signal?.removeEventListener('abort', onAbort);

@@ -83,7 +83,7 @@ export function createLevelPlayer(
     profile.avatar === 'girl' ? buildGirlModel(ctx, group) : buildPlayerModel(ctx, group);
   for (const id of profile.wornItemIds) {
     const item = cosmeticById(id);
-    if (!item || item.slot !== 'avatar-outfit' || item.anchor === 'ground') continue;
+    if (item?.slot !== 'avatar-outfit' || item.anchor === 'ground') continue;
     const mesh = partsMesh(`cosmetic:${item.id}`, item.buildParts());
     // The shop meshes share one material for the whole game; a clone keeps
     // the level disposer from disposing the shared one on exit.

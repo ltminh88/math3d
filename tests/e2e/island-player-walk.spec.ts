@@ -5,7 +5,13 @@
 // and again leaks no GPU geometry. Phone portrait and tablet portrait:
 // the two shapes where the panel could hide her.
 import { type Page, test } from '@playwright/test';
-import { answerRight, islandTotal, nextRound, tapOrClick } from './island-run-play-helpers';
+import {
+  answerRight,
+  islandAnswer,
+  islandTotal,
+  nextRound,
+  tapOrClick,
+} from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
 import { rendererMemory, settledMemory } from './settled-renderer-memory';
 import { GRADE1_NAME, openAs, type Press, presser } from './two-profiles-stand-in';
@@ -131,4 +137,53 @@ test('entering and leaving with items on leaks no geometry', async ({ page }, in
     await expect.poll(() => page.evaluate(() => window.__game?.levelRunning())).toBe(false);
   }
   await expect.poll(() => rendererMemory(page)).toEqual(baseline);
+});
+
+test('a revealed round earns no leg, and she walks the rest at the end', async ({ page }, info) => {
+  const tap = info.project.use.hasTouch === true;
+  await enterStageOne(page, presser(info));
+  const total = await islandTotal(page);
+  let revealed = false;
+  for (let round = 1; round <= total; round += 1) {
+    const expected = await islandAnswer(page);
+    if (!expected) throw new Error('no current answer');
+    // The first picture/letter grid of the run is missed on purpose:
+    // wrong taps stay enabled, so three misses reveal the answer.
+    if (!revealed && (expected.kind === 'letter-pick' || expected.kind === 'listen-pick-picture')) {
+      // Let any leg already earned finish, so "she did not move" is exact.
+      await expect.poll(async () => (await player(page))?.walking, { timeout: 30_000 }).toBe(false);
+      const before = await player(page);
+      const wrong = expected.index === 0 ? 1 : 0;
+      for (let miss = 0; miss < 3; miss += 1) {
+        await tapOrClick(page.locator('.english-choice-grid .english-choice').nth(wrong), tap);
+      }
+      await expect(page.locator('.english-next')).toBeVisible();
+      await expect(
+        page.locator('.english-choice-grid .english-choice').nth(expected.index),
+      ).toHaveClass(/correct/);
+      const after = await player(page);
+      expect(after?.correct).toBe(before?.correct);
+      expect(after?.target).toBe(before?.target);
+      expect(after?.fraction).toBe(before?.fraction);
+      expect(after?.x).toBe(before?.x);
+      expect(after?.z).toBe(before?.z);
+      revealed = true;
+    } else {
+      await answerRight(page, tap);
+    }
+    if (round < total) await nextRound(page, tap, round + 1);
+  }
+  expect(revealed, 'stage 1 always deals a picture or letter grid').toBe(true);
+  // One leg was never earned, so she is short of the flag before the end...
+  const short = await player(page);
+  expect(short?.correct).toBe(total - 1);
+  expect(short?.target).toBeCloseTo((total - 1) / total, 6);
+  await tapOrClick(page.locator('.english-next'), tap);
+  await expect(page.locator('.island-done')).toBeVisible();
+  // ...and walks the rest of the way while the done card shows.
+  await expect.poll(async () => (await player(page))?.fraction, { timeout: 30_000 }).toBe(1);
+  const flag = await player(page);
+  expect(flag?.x).toBeCloseTo(-0.15, 2);
+  expect(flag?.z).toBeCloseTo(0.15, 2);
+  expect(flag?.walking).toBe(false);
 });
