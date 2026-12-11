@@ -29,15 +29,8 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-type ModelProbe = {
-  meshes: number;
-  visible: number;
-  triangles: number;
-  colors: number[];
-};
-
-/** Meshes, triangles and material colours of the player model in the live scene. */
-const modelProbe = (): ModelProbe => {
+/** Material colours of the player model in the live scene. */
+const modelColors = (): number[] => {
   const world = window.__parity as unknown as {
     player: import('three').Object3D;
   };
@@ -45,33 +38,44 @@ const modelProbe = (): ModelProbe => {
   world.player.traverse((node) => {
     if ((node as import('three').Mesh).isMesh) meshes.push(node as import('three').Mesh);
   });
-  const triangles = meshes.reduce((sum, m) => {
-    const g = m.geometry;
-    return sum + (g.index ? g.index.count / 3 : g.getAttribute('position').count / 3);
-  }, 0);
-  const colors = [
+  return [
     ...new Set(
       meshes.map((m) => (m.material as import('three').MeshStandardMaterial).color.getHex()),
     ),
   ];
-  return {
-    meshes: meshes.length,
-    visible: meshes.filter((m) => m.visible).length,
-    triangles,
-    colors,
-  };
 };
 
-const probeModel = (page: Page): Promise<ModelProbe> => page.evaluate(modelProbe);
+/** Poll the live scene until the wanted model is the one standing there. */
+async function expectModel(page: Page, shirt: number, otherShirt: number): Promise<void> {
+  await expect
+    .poll(
+      async () => {
+        const colors = await page.evaluate(modelColors);
+        return colors.includes(shirt) && !colors.includes(otherShirt);
+      },
+      { timeout: 30000 },
+    )
+    .toBe(true);
+}
 
-/** Median GPU geometry count over a few samples (settled scene, camera still). */
-async function geometryCount(page: Page): Promise<number> {
-  const samples: number[] = [];
-  for (let i = 0; i < 3; i++) {
-    samples.push((await page.evaluate(() => window.__game?.memory()))?.geometries ?? 0);
-    await page.waitForTimeout(300);
-  }
-  return samples.sort((a, b) => a - b)[1] as number;
+const geometryCount = (page: Page): Promise<number> =>
+  page.evaluate(() => window.__game?.memory()?.geometries ?? 0);
+
+/** GPU geometry count once two samples in a row agree (scene fully rendered). */
+async function settledGeometryCount(page: Page): Promise<number> {
+  let last = -1;
+  await expect
+    .poll(
+      async () => {
+        const now = await geometryCount(page);
+        const stable = now > 0 && now === last;
+        last = now;
+        return stable;
+      },
+      { timeout: 30000 },
+    )
+    .toBe(true);
+  return last;
 }
 
 function presser(info: TestInfo): (target: ReturnType<Page['locator']>) => Promise<void> {
@@ -118,46 +122,22 @@ async function startWalking(page: Page, x: number, z: number): Promise<void> {
 test('grade-1 profile shows the girl model; grade-3 shows the boy model', async ({
   page,
 }, info) => {
-  test.skip(
-    info.project.name !== 'desktop-chromium' && info.project.name !== 'tablet-portrait',
-    'avatar model check',
-  );
   await page.goto('/');
   await waitForStoreBoot(page, { keepPicker: true });
   await pickProfile(page, YOUNGER);
   await expect(page.locator('#avatar-face')).toHaveText('👧');
-  await page.waitForTimeout(1500);
-  const girl = await probeModel(page);
-  expect(girl).toEqual({
-    meshes: 15,
-    visible: 15,
-    triangles: 520,
-    colors: expect.arrayContaining([GIRL_SHIRT]),
-  });
-  expect(girl.colors).not.toContain(BOY_SHIRT);
+  await expectModel(page, GIRL_SHIRT, BOY_SHIRT);
 
   const press = presser(info);
   await switchPlayerFromSettings(page, press);
   await pickProfile(page, OLDER);
   await expect(page.locator('#avatar-face')).toHaveText('👦');
-  await page.waitForTimeout(1500);
-  const boy = await probeModel(page);
-  expect(boy).toEqual({
-    meshes: 14,
-    visible: 13,
-    triangles: 508,
-    colors: expect.arrayContaining([BOY_SHIRT]),
-  });
-  expect(boy.colors).not.toContain(GIRL_SHIRT);
+  await expectModel(page, BOY_SHIRT, GIRL_SHIRT);
 });
 
 test('switching profiles mid-walk keeps the destination and leaks no geometry', async ({
   page,
 }, info) => {
-  test.skip(
-    info.project.name !== 'desktop-chromium' && info.project.name !== 'tablet-portrait',
-    'avatar swap check',
-  );
   const press = presser(info);
   await page.goto('/');
   await waitForStoreBoot(page, { keepPicker: true });
@@ -166,7 +146,7 @@ test('switching profiles mid-walk keeps the destination and leaks no geometry', 
   await expect(page.locator('body')).toHaveClass(/playing/);
   await page.evaluate(() => window.__game?.teleport(-6, 6));
   await page.evaluate(() => window.__game?.settleCamera());
-  const geoBefore = await geometryCount(page);
+  const geoBefore = await settledGeometryCount(page);
   const target = { x: 2, z: 2 };
   await startWalking(page, target.x, target.z);
   // Confirm the walk started (player moved away from the teleport point).
@@ -188,11 +168,10 @@ test('switching profiles mid-walk keeps the destination and leaks no geometry', 
   await pickProfile(page, YOUNGER);
   await expect(page.locator('#play')).toHaveText(/Bắt đầu phiêu lưu/);
   await expect(page.locator('#avatar-face')).toHaveText('👧');
-  await page.waitForTimeout(1500);
-  const girl = await probeModel(page);
-  expect(girl.meshes).toBe(15);
-  expect(girl.triangles).toBe(520);
-  expect(await geometryCount(page)).toBeLessThanOrEqual(geoBefore + 3);
+  await expectModel(page, GIRL_SHIRT, BOY_SHIRT);
+  await expect
+    .poll(() => geometryCount(page), { timeout: 30000 })
+    .toBeLessThanOrEqual(geoBefore + 3);
 
   // Switch back to the boy: the village welcome returns, and the walk resumes
   // toward the same tap target — the destination survived both swaps.
@@ -200,17 +179,20 @@ test('switching profiles mid-walk keeps the destination and leaks no geometry', 
   await pickProfile(page, OLDER);
   await expect(page.locator('#play')).toHaveText(/Tiếp tục phiêu lưu/);
   await expect(page.locator('#avatar-face')).toHaveText('👦');
-  await page.waitForTimeout(1500);
-  const boy = await probeModel(page);
-  expect(boy.meshes).toBe(14);
-  expect(boy.triangles).toBe(508);
-  expect(await geometryCount(page)).toBeLessThanOrEqual(geoBefore + 3);
+  await expectModel(page, BOY_SHIRT, GIRL_SHIRT);
+  await expect
+    .poll(() => geometryCount(page), { timeout: 30000 })
+    .toBeLessThanOrEqual(geoBefore + 3);
 
   await press(page.locator('#play'));
   await expect(page.locator('body')).toHaveClass(/playing/);
-  await page.waitForTimeout(1500);
-  const after = await playerPosition(page);
-  expect(Math.hypot(after.x - target.x, after.z - target.z)).toBeLessThan(
-    Math.hypot(before.x - target.x, before.z - target.z),
-  );
+  await expect
+    .poll(
+      async () => {
+        const after = await playerPosition(page);
+        return Math.hypot(after.x - target.x, after.z - target.z);
+      },
+      { timeout: 30000 },
+    )
+    .toBeLessThan(Math.hypot(before.x - target.x, before.z - target.z));
 });

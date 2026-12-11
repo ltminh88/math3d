@@ -15,7 +15,8 @@ export function swapPlayerModel(
   parts: PlayerModelParts,
   avatar: Avatar,
 ): PlayerModelParts {
-  if (parts.avatar === avatar) return parts;
+  const wanted = avatar === 'girl' ? 'girl' : 'boy';
+  if (parts.avatar === wanted) return parts;
   for (const child of [...player.children]) {
     if (child.userData.cosmeticSlot) continue;
     child.removeFromParent();
@@ -23,5 +24,5 @@ export function swapPlayerModel(
       if ((node as Mesh).isMesh) (node as Mesh).geometry.dispose();
     });
   }
-  return avatar === 'girl' ? buildGirlModel(ctx, player) : buildPlayerModel(ctx, player);
+  return wanted === 'girl' ? buildGirlModel(ctx, player) : buildPlayerModel(ctx, player);
 }

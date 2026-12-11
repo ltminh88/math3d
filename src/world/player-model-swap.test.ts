@@ -118,6 +118,20 @@ describe('avatar swap', () => {
     expect(parts.avatar).toBe('boy');
   });
 
+  it('an unknown avatar value counts as the boy and rebuilds nothing, twice over', () => {
+    const ctx = fakeCtx();
+    const player = new Group();
+    const parts = buildBoy(ctx, player);
+    const before = [...player.children];
+    let disposed = 0;
+    for (const g of geometriesOf(player)) g.addEventListener('dispose', () => disposed++);
+    const stranger = 'stranger' as typeof parts.avatar;
+    expect(swapPlayerModel(ctx, player, parts, stranger)).toBe(parts);
+    expect(swapPlayerModel(ctx, player, parts, stranger)).toBe(parts);
+    expect(player.children).toEqual(before);
+    expect(disposed).toBe(0);
+  });
+
   it('swap keeps the player group position and rotation untouched', () => {
     const ctx = fakeCtx();
     const player = new Group();
