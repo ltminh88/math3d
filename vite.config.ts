@@ -76,5 +76,8 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts', 'tools/**/*.test.ts'],
+    // The sweeps over thousands of seeds take 1-2 s alone and 4-5 s when every worker is
+    // busy, so the 5 s default failed a different handful of them on each full local run.
+    testTimeout: 20_000,
   },
 });
