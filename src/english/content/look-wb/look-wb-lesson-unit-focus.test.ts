@@ -9,7 +9,7 @@ import { generateItem } from '../../engine/item-generators';
 import type { EnglishItem, EnglishItemKind, EnglishSkillId } from '../../english-types';
 import { lookWordByName } from '../look/look-units';
 import { bankWordsIn } from './look-wb-bank-words';
-import { COLOR_BY_TEXT_UNITS } from './look-wb-color-by-text';
+import { COLOR_BY_TEXT_UNITS } from './look-wb-kind-support';
 import { lookUnitWords } from './look-wb-known-words';
 import { LOOK_WB_STAGE_TABLE } from './look-wb-stage-table';
 import { TRUE_FALSE_OBJECT_WORDS } from './look-wb-true-false-objects';

@@ -3,7 +3,7 @@
 // that has taught every LOOK word the scene shows, distractors included; the object is the word
 // a lesson mostly drills (its own unit's thing). Lessons whose unit teaches no thing a child
 // would color (jobs, family, town places, activity phrases) keep their true/false round
-// instead, so COLOR_BY_TEXT_UNITS lists the lessons that run this kind. The three colors and
+// instead (COLOR_BY_TEXT_UNITS in look-wb-kind-support.ts). The three colors and
 // the three objects are all clearly unlike, so only the named pair is right.
 
 export interface ColorByTextScene {
@@ -13,9 +13,6 @@ export interface ColorByTextScene {
   readonly color: string;
   readonly colorDistractors: readonly [string, string];
 }
-
-/** LOOK units whose lesson runs color-by-text: units teaching a thing a child would color. */
-export const COLOR_BY_TEXT_UNITS: readonly number[] = [1, 2, 5, 6, 8, 9, 10, 11];
 
 export const colorByTextSentence = (scene: ColorByTextScene): string =>
   `The ${scene.object} is ${scene.color}.`;
