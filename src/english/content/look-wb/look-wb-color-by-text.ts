@@ -1,10 +1,13 @@
 // Color-by-text scenes for the LOOK workbook (self-written, American English): one short
 // sentence naming a pictured thing and a Starter color. `minStage` is the first workbook stage
 // that has taught every LOOK word the scene shows, distractors included; the object is the word
-// a lesson mostly drills (its own unit's thing). Lessons whose unit teaches no thing a child
-// would color (jobs, family, town places, activity phrases) keep their true/false round
-// instead (COLOR_BY_TEXT_UNITS in look-wb-kind-support.ts). The three colors and
+// a lesson mostly drills (its own unit's thing). In lessons whose unit teaches a thing a child
+// would color, color-by-text takes the sentence-match round (COLOR_BY_TEXT_UNITS in
+// look-wb-kind-support.ts); other lessons keep it. The three colors and
 // the three objects are all clearly unlike, so only the named pair is right.
+
+/** Color-by-text needs stage 2: the Starter teaches the colors but no thing to color. */
+export const COLOR_BY_TEXT_FIRST_STAGE = 2;
 
 export interface ColorByTextScene {
   readonly minStage: number;

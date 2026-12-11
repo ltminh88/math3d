@@ -4,8 +4,8 @@ import type { SkillTier } from '../../../learning/skill-tiers';
 import { generateItem } from '../../engine/item-generators';
 import { kindsForSkill } from '../../engine/item-planner';
 import type { EnglishScriptSlot } from '../../english-types';
+import { COLOR_BY_TEXT_FIRST_STAGE } from './look-wb-color-by-text';
 import {
-  COLOR_BY_TEXT_FIRST_STAGE,
   LOOK_WB_LAST_STAGE,
   NUMBER_PICTURES_STAGES,
   PICTURE_FILL_UNITS,
@@ -123,8 +123,8 @@ describe('LOOK workbook stage scripts', () => {
       'en-look-u1-words/listen-pick-picture',
       'en-look-u1-pattern/fill-pattern+picture',
       'en-lwb-spell/order-words',
-      'en-lwb-sentence-match/match-pairs',
       'en-lwb-color-by-text/color-by-text',
+      'en-lwb-true-false/true-false',
       'en-look-phonics-initial/letter-pick',
       'en-lwb-sentence-builder/sentence-builder',
     ]);
