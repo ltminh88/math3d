@@ -19,7 +19,8 @@ export type EnglishExpected =
   | { kind: 'word-search'; words: readonly { from: number; to: number }[] }
   | { kind: 'sentence-builder'; cards: readonly string[] }
   | { kind: 'place-sticker'; sticker: number; place: number }
-  | { kind: 'color-by-text'; color: number; object: number };
+  | { kind: 'color-by-text'; color: number; object: number }
+  | { kind: 'value-check'; index: number };
 
 export function expectedOf(item: EnglishItem): EnglishExpected {
   switch (item.kind) {
@@ -59,5 +60,7 @@ export function expectedOf(item: EnglishItem): EnglishExpected {
       return { kind: 'place-sticker', sticker: item.answerSticker, place: item.answerPlace };
     case 'color-by-text':
       return { kind: 'color-by-text', color: item.answerColor, object: item.answerObject };
+    case 'value-check':
+      return { kind: 'value-check', index: item.answer };
   }
 }

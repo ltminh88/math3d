@@ -13,6 +13,7 @@ import {
   pictureFillOk,
   placeStickerOk,
   sentenceBuilderOk,
+  valueCheckOk,
   wordSearchOk,
 } from './english-pack-shape-checks';
 import type { EnglishBookId, EnglishItem, EnglishPack } from './english-types';
@@ -158,6 +159,8 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
       return placeStickerOk(v);
     case 'color-by-text':
       return colorByTextOk(v);
+    case 'value-check':
+      return valueCheckOk(v);
     default:
       return false;
   }

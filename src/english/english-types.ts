@@ -8,6 +8,7 @@ import type {
   PlaceStickerItem,
   SentenceBuilderItem,
   TrueFalseItem,
+  ValueCheckItem,
   WordSearchItem,
 } from './english-workbook-item-types';
 
@@ -20,6 +21,7 @@ export type {
   SentenceBuilderItem,
   TrueFalseItem,
   TrueFalseLayout,
+  ValueCheckItem,
   WordSearchItem,
   WordSearchWord,
 } from './english-workbook-item-types';
@@ -65,13 +67,8 @@ export const ENGLISH_PATTERNS = [
 export type EnglishPattern = (typeof ENGLISH_PATTERNS)[number];
 
 /**
- * The 52 `en-*` skill ids: 7 letter blocks × (letters + sounds + words),
- * alphabet order, 19 topics, 7 sentence patterns — plus the 46 `en-look-*`
- * ids of the Look book (two-modes Phase 1 pins them here; Phase 4 fills
- * the content and registers the entries — they must not surface early;
- * 2B adds the Starter pattern skill + the 12 question-form pattern skills).
- * Expansion Phase 0 appends the four new-kind skills per book (3A/3B own
- * the content and the stage maps; the ids are contracts only, until then).
+ * The `en-*` skill ids: letter blocks, alphabet, topics and patterns, the Look book's
+ * `en-look-*` ids, and the workbook's own `en-lwb-*` ids (append-only).
  */
 export type EnglishSkillId =
   | `en-letters-${EnglishLetterBlock}`
@@ -104,7 +101,8 @@ export type EnglishSkillId =
   | 'en-lwb-word-search'
   | 'en-lwb-sentence-builder'
   | 'en-lwb-place-sticker'
-  | 'en-lwb-color-by-text';
+  | 'en-lwb-color-by-text'
+  | 'en-lwb-value-check';
 
 /** The English books: CEC (the island), Look 1 (two-modes) and the LOOK workbook. */
 export type EnglishBookId = 'cec' | 'look' | 'look-wb';
@@ -124,7 +122,8 @@ export type EnglishItemKind =
   | 'word-search'
   | 'sentence-builder'
   | 'place-sticker'
-  | 'color-by-text';
+  | 'color-by-text'
+  | 'value-check';
 
 /** `'own'`: our content in the repo. `'pack'`: the family-passphrase book pack. */
 export type EnglishItemSource = 'own' | 'pack';
@@ -222,7 +221,8 @@ export type EnglishItem =
   | WordSearchItem
   | SentenceBuilderItem
   | PlaceStickerItem
-  | ColorByTextItem;
+  | ColorByTextItem
+  | ValueCheckItem;
 
 /**
  * Trace the letter along its dots (3A owns the generator and the pad widget).

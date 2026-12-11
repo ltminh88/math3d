@@ -280,3 +280,33 @@ describe('resolvePackImages: color-by-text pictures', () => {
     expect(resolvePackImages(pack([plain]), bank)[0]).toBe(plain);
   });
 });
+
+describe('resolvePackImages: value-check pictures', () => {
+  it('swaps scene img: pictures, falling back to each bank picture', () => {
+    const item: EnglishItem = {
+      kind: 'value-check',
+      skillId: 'en-lwb-value-check',
+      source: 'pack',
+      prompt: 'Who is kind?',
+      value: 'kind',
+      hint: 'Look for someone sharing.',
+      options: [
+        { word: 'dog', picture: 'img:dog' },
+        { word: 'cat', picture: 'img:missing' },
+        { word: 'bird', picture: '🐦' },
+      ],
+      answer: 0,
+    };
+    const [out] = resolvePackImages(pack([item], { dog: DOG }), bank);
+    expect(out).toEqual({
+      ...item,
+      options: [
+        { word: 'dog', picture: DOG },
+        { word: 'cat', picture: '🐱' },
+        { word: 'bird', picture: '🐦' },
+      ],
+    });
+    const plain: EnglishItem = { ...item, options: [{ word: 'bird', picture: '🐦' }] };
+    expect(resolvePackImages(pack([plain]), bank)[0]).toBe(plain);
+  });
+});

@@ -641,6 +641,12 @@ const MIN_PLACE_STICKER_DISTINCT = 850;
  */
 const MIN_COLOR_BY_TEXT_FIRST_DISTINCT = 190;
 const MIN_COLOR_BY_TEXT_DISTINCT = 900;
+/**
+ * Value-check (signature: the prompt and the shown order): stage 2 has 3 scenes × 6 orders;
+ * stage 21 has 34 scenes. Bars keep a margin under the reachable distinct count.
+ */
+const MIN_VALUE_CHECK_FIRST_DISTINCT = 15;
+const MIN_VALUE_CHECK_DISTINCT = 170;
 const MIN_SENTENCE_BUILDER_FIRST_DISTINCT = 12;
 const MIN_SENTENCE_BUILDER_DISTINCT = 76;
 
@@ -759,6 +765,21 @@ describe('LOOK workbook repeat rows', () => {
         return `${item.sentence}|${item.colors.map((c) => c.word).join(',')}|${item.objects
           .map((o) => o.word)
           .join(',')}`;
+      }, POOL_OPTS);
+      expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(bar);
+    }
+  });
+
+  it('value-check clears its distinct-items bar, at its first stage and its last', () => {
+    for (const [stage, bar] of [
+      [2, MIN_VALUE_CHECK_FIRST_DISTINCT],
+      [21, MIN_VALUE_CHECK_DISTINCT],
+    ] as const) {
+      const unit = lookWbUnitForStage(stage);
+      const count = countSignatures((rng) => {
+        const item = generateItem('en-lwb-value-check', 'value-check', 1, unit, rng);
+        if (item.kind !== 'value-check') throw new Error(`unexpected kind ${item.kind}`);
+        return `${item.prompt}|${item.options.map((o) => o.word).join(',')}`;
       }, POOL_OPTS);
       expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(bar);
     }

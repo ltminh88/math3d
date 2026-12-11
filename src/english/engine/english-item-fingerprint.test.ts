@@ -98,6 +98,15 @@ const oneOfEach: Record<EnglishItemKind, EnglishItem> = {
     answerColor: 0,
     answerObject: 0,
   },
+  'value-check': {
+    ...base,
+    kind: 'value-check',
+    prompt: 'Who is kind?',
+    value: 'kind',
+    hint: 'Look for someone sharing.',
+    options: [cat, dog, bee],
+    answer: 0,
+  },
 };
 
 type Patch = Record<string, unknown>;

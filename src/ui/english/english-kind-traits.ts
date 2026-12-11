@@ -57,6 +57,9 @@ export const ENGLISH_KIND_TRAITS: Readonly<Record<EnglishItemKind, EnglishKindTr
     // coloring marks both taps without saying which half is wrong, so the hint stays and a
     // corrected second try pays; two wrong colorings show the answer.
     'color-by-text': { ...PLAIN, helpOnceOnRung1: true, revealAfterMisses: 2 },
+    // The speaker reads the prompt; a hint says what to look for, then lights the right
+    // scene. Two wrong picks show the answer.
+    'value-check': { ...PLAIN, helpOnceOnRung1: true, revealAfterMisses: 2 },
   });
 
 export function kindTraits(kind: EnglishItemKind): EnglishKindTraits {
@@ -81,7 +84,8 @@ export function placedTilesForTier(item: EnglishItem, placed: number): number {
     item.kind === 'sentence-builder' ||
     item.kind === 'word-search' ||
     item.kind === 'place-sticker' ||
-    item.kind === 'color-by-text';
+    item.kind === 'color-by-text' ||
+    item.kind === 'value-check';
   return counts ? placed : 0;
 }
 

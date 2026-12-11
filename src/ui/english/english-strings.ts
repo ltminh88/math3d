@@ -1,6 +1,5 @@
-// English Island strings (Phase 1B): namespace `english-island`. UI in Vietnamese,
-// the child is "bạn". English words the child learns are never in this table —
-// they travel as plain strings with `lang="en" translate="no"`, never through `t()`.
+// English Island strings: namespace `english-island`, UI in Vietnamese, the child is "bạn".
+// English words the child learns travel as plain strings, never through `t()`.
 import { defineStrings } from '../../i18n/i18n';
 
 export const tei = defineStrings('english-island', {
@@ -27,6 +26,8 @@ export const tei = defineStrings('english-island', {
     hintStickerShown: 'Hình dán đúng đã sáng lên. Bạn đặt hình đó vào chỗ sáng nhé.',
     hintObjectShown: 'Hình đúng đã sáng lên. Bạn tô màu cho hình đó nhé.',
     hintColorShown: 'Màu đúng đã sáng lên. Bạn tô màu đó cho hình sáng nhé.',
+    hintValueLook: 'Bạn đọc dòng gợi ý rồi tìm hình như vậy nhé.',
+    hintValueShown: 'Hình đúng đã sáng lên. Bạn chạm hình đó nhé.',
     next: 'Câu tiếp theo',
     wrongListen: 'Chưa đúng rồi. Bạn nhìn kĩ từng hình rồi thử lại nhé.',
     wrongLetter: 'Chữ này chưa đúng. Bạn nhìn kĩ từ rồi thử chữ khác nhé.',
@@ -79,6 +80,9 @@ export const tei = defineStrings('english-island', {
     cueColorByText: 'Nghe câu rồi chạm một màu và chạm hình của nó.',
     colorByTextSameBoard:
       'Cách tô này vừa kiểm tra rồi. Bạn đổi màu hoặc hình rồi kiểm tra lại nhé.',
+    wrongValueCheck: 'Chưa đúng rồi. Bạn nghe lại câu rồi nhìn kĩ từng hình nhé.',
+    cueValueCheck: 'Nghe câu rồi chạm hình đúng.',
+    valueCheckSameBoard: 'Hình này bạn vừa kiểm tra rồi. Bạn đổi hình khác rồi bấm Kiểm tra nhé.',
     pictureN: 'Hình {n}',
     traceDot: 'Nét {n}',
     check: 'Kiểm tra',
@@ -118,6 +122,8 @@ export const tei = defineStrings('english-island', {
     hintStickerShown: 'The right sticker is lit up. Put it in the lit-up place.',
     hintObjectShown: 'The right picture is lit up. Color that picture.',
     hintColorShown: 'The right color is lit up. Color the lit-up picture with it.',
+    hintValueLook: 'Read the hint line, then find a picture like that.',
+    hintValueShown: 'The right picture is lit up. Tap that picture.',
     next: 'Next question',
     wrongListen: 'Not quite. Look at each picture and try again.',
     wrongLetter: 'That letter is not right. Look at the word and try another letter.',
@@ -171,6 +177,9 @@ export const tei = defineStrings('english-island', {
     cueColorByText: 'Listen, then tap a color and tap its picture.',
     colorByTextSameBoard:
       'You just checked this coloring. Change the color or picture, then check again.',
+    wrongValueCheck: 'Not quite. Listen again and look at each picture.',
+    cueValueCheck: 'Listen, then tap the right picture.',
+    valueCheckSameBoard: 'You just checked this picture. Change it, then tap Check.',
     pictureN: 'Picture {n}',
     traceDot: 'Stroke {n}',
     check: 'Check',

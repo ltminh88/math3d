@@ -4,6 +4,7 @@
 import { keyWordForLetter } from '../../english/content/look/look-phonics';
 import { LOOK_WORD_BANK } from '../../english/content/look/look-units';
 import { verbSenseGloss } from '../../english/content/look/look-verb-senses';
+import { VALUE_WORDS } from '../../english/content/look-wb/look-wb-value-check';
 import { ENGLISH_WORD_BANK } from '../../english/content/word-bank';
 import type { EnglishItem } from '../../english/english-types';
 import { isSentenceMatch, isSpellItem } from './english-kind-traits';
@@ -48,6 +49,8 @@ function glossCandidates(item: EnglishItem): readonly string[] {
         ...item.colors.map((color) => color.word),
         ...item.objects.map((object) => object.word),
       ];
+    case 'value-check':
+      return [item.value, ...item.options.map((option) => option.word)];
   }
 }
 
@@ -89,6 +92,10 @@ export function glossesFor(item: EnglishItem): { word: string; vi: string }[] {
     if (!key) continue;
     const vi = verbSenseGloss(key, text) ?? byWord.get(key);
     if (vi && !out.some((g) => g.word === key)) out.push({ word: key, vi });
+  }
+  // The value word is taught by the round itself, so its gloss leads.
+  if (item.kind === 'value-check' && VALUE_WORDS[item.value]) {
+    out.unshift({ word: item.value, vi: VALUE_WORDS[item.value] as string });
   }
   return out;
 }
@@ -134,5 +141,7 @@ export function speakTextFor(item: EnglishItem): string {
       return item.instruction;
     case 'color-by-text':
       return item.sentence;
+    case 'value-check':
+      return item.prompt;
   }
 }

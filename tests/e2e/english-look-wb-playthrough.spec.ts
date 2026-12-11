@@ -85,6 +85,10 @@ async function answerRight(page: Page, press: Press): Promise<void> {
       await press(page.locator(`.english-cbt-object[data-object-index="${expected.object}"]`));
       await press(page.locator('.english-cbt-check'));
       return;
+    case 'value-check':
+      await press(page.locator(`.english-vc-option[data-option-index="${expected.index}"]`));
+      await press(page.locator('.english-vc-check'));
+      return;
     default:
       throw new Error(`no answer helper for ${expected.kind}`);
   }

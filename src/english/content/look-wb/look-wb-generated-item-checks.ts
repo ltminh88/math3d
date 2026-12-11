@@ -42,6 +42,8 @@ export function itemTexts(item: EnglishItem): string[] {
         ...item.colors.map((color) => color.word),
         ...item.objects.map((object) => object.word),
       ];
+    case 'value-check':
+      return [item.prompt, item.hint, ...item.options.map((option) => option.word)];
     default:
       return [];
   }
@@ -165,6 +167,16 @@ export function oneAnswerProblems(item: EnglishItem): string[] {
           item.answerObject >= 0 &&
           item.answerObject < item.objects.length,
         'answer object out of range',
+      );
+      break;
+    }
+    case 'value-check': {
+      need(item.options.length >= 3, 'fewer than 3 scenes');
+      need(distinct(item.options.map((option) => option.word)), 'two scenes say the same');
+      need(distinct(item.options.map((option) => option.picture)), 'two scenes look the same');
+      need(
+        Number.isInteger(item.answer) && item.answer >= 0 && item.answer < item.options.length,
+        'answer out of range',
       );
       break;
     }

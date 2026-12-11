@@ -15,6 +15,7 @@ import {
 } from './look-wb-kind-support';
 import { PLACE_STICKER_FIRST_STAGE } from './look-wb-place-sticker';
 import { LOOK_WB_UNITS, lookWbUnitForStage } from './look-wb-units';
+import { VALUE_CHECK_FIRST_STAGE } from './look-wb-value-check';
 
 const STAGES = Array.from({ length: LOOK_WB_LAST_STAGE }, (_, i) => i + 1);
 const REVIEW_STAGES = [4, 7, 10, 13, 16, 19];
@@ -47,6 +48,8 @@ function supportedAt(slot: EnglishScriptSlot, stage: number): boolean {
       return stage >= PLACE_STICKER_FIRST_STAGE;
     case 'en-lwb-color-by-text':
       return stage >= COLOR_BY_TEXT_FIRST_STAGE;
+    case 'en-lwb-value-check':
+      return stage >= VALUE_CHECK_FIRST_STAGE;
     default:
       return true;
   }
@@ -133,7 +136,7 @@ describe('LOOK workbook stage scripts', () => {
       'en-look-u12-words/listen-pick-picture',
       'en-lwb-place-sticker/place-sticker',
       'en-lwb-picture-order/number-pictures',
-      'en-lwb-sentence-match/match-pairs',
+      'en-lwb-value-check/value-check',
       'en-lwb-true-false/true-false',
       'en-lwb-spell/order-words',
       'en-lwb-sentence-builder/sentence-builder',

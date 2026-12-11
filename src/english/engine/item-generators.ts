@@ -35,6 +35,7 @@ import { sentenceMatchItem } from './items/sentence-match-item';
 import { spellLettersItem } from './items/spell-letters-item';
 import { traceLetterItem } from './items/trace-letter-item';
 import { trueFalseItem } from './items/true-false-item';
+import { valueCheckItem } from './items/value-check-item';
 import { wordSearchItem } from './items/word-search-item';
 
 export { CONFUSABLE_LETTER, poolFor };
@@ -92,5 +93,7 @@ export function generateItem(
       return placeStickerItem(skillId, unit, rng);
     case 'color-by-text':
       return colorByTextItem(skillId, unit, rng);
+    case 'value-check':
+      return valueCheckItem(skillId, unit, rng);
   }
 }

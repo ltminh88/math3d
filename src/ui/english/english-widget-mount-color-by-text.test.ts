@@ -41,7 +41,12 @@ describe('color-by-text widget text', () => {
     });
     for (const [kind, traits] of Object.entries(ENGLISH_KIND_TRAITS)) {
       expect(traits.revealAfterMisses, kind).toBe(
-        kind === 'number-pictures' || kind === 'place-sticker' || kind === 'color-by-text' ? 2 : 3,
+        kind === 'number-pictures' ||
+          kind === 'place-sticker' ||
+          kind === 'color-by-text' ||
+          kind === 'value-check'
+          ? 2
+          : 3,
       );
     }
   });

@@ -6918,5 +6918,90 @@
     "text": "The beach ball is red.",
     "kind": "sentence",
     "seed": false
+  },
+  {
+    "text": "Who is kind?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone sharing.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who is helpful?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone helping.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who is tidy?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone tidying up.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who is friendly?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone playing together.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone saying hello.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who is honest?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone telling the truth.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Who is brave?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone brave.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone being kind.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone friendly.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone honest.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Look for someone waiting.",
+    "kind": "sentence",
+    "seed": false
   }
 ]

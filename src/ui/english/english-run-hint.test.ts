@@ -61,6 +61,20 @@ const colorByText: EnglishItem = {
   answerColor: 0,
   answerObject: 0,
 };
+const valueCheck: EnglishItem = {
+  kind: 'value-check',
+  skillId: 'en-lwb-value-check',
+  source: 'own',
+  prompt: 'Who is kind?',
+  value: 'kind',
+  hint: 'Look for someone sharing.',
+  options: [
+    { word: 'ball', picture: 'data:image/svg+xml,a' },
+    { word: 'kite', picture: 'data:image/svg+xml,b' },
+    { word: 'doll', picture: 'data:image/svg+xml,c' },
+  ],
+  answer: 0,
+};
 const fill: EnglishItem = {
   kind: 'fill-pattern',
   skillId: 'en-look-u2-pattern',
@@ -131,6 +145,16 @@ describe('runHintStep', () => {
     expect(runHintStep(colorByText, 2, w)).toEqual({
       placed: true,
       message: 'hintColorShown',
+    });
+    expect(w.helpOnce).toHaveBeenCalledTimes(2);
+  });
+
+  it('value-check: rung 1 says what to look for, rung 2 lights the scene', () => {
+    const w = widget(true);
+    expect(runHintStep(valueCheck, 1, w)).toEqual({ placed: true, message: 'hintValueLook' });
+    expect(runHintStep(valueCheck, 2, w)).toEqual({
+      placed: true,
+      message: 'hintValueShown',
     });
     expect(w.helpOnce).toHaveBeenCalledTimes(2);
   });

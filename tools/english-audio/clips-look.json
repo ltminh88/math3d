@@ -5538,6 +5538,74 @@
     "the-beach-ball-is-red": {
       "text": "The beach ball is red.",
       "hash": "b826ea60fc71"
+    },
+    "who-is-kind": {
+      "text": "Who is kind?",
+      "hash": "054b58b2afbd"
+    },
+    "look-for-someone-sharing": {
+      "text": "Look for someone sharing.",
+      "hash": "e8cf4c385cfc"
+    },
+    "who-is-helpful": {
+      "text": "Who is helpful?",
+      "hash": "937935802ef7"
+    },
+    "look-for-someone-helping": {
+      "text": "Look for someone helping.",
+      "hash": "1f5d92918765"
+    },
+    "who-is-tidy": {
+      "text": "Who is tidy?",
+      "hash": "d54646bb5ee9"
+    },
+    "look-for-someone-tidying-up": {
+      "text": "Look for someone tidying up.",
+      "hash": "f6e026dc3fa2"
+    },
+    "who-is-friendly": {
+      "text": "Who is friendly?",
+      "hash": "1be7d225b721"
+    },
+    "look-for-someone-playing-together": {
+      "text": "Look for someone playing together.",
+      "hash": "90b7d192006f"
+    },
+    "look-for-someone-saying-hello": {
+      "text": "Look for someone saying hello.",
+      "hash": "f12656b5ce06"
+    },
+    "who-is-honest": {
+      "text": "Who is honest?",
+      "hash": "189738a87bbe"
+    },
+    "look-for-someone-telling-the-truth": {
+      "text": "Look for someone telling the truth.",
+      "hash": "d719a4d07db6"
+    },
+    "who-is-brave": {
+      "text": "Who is brave?",
+      "hash": "7d1c0bda06e6"
+    },
+    "look-for-someone-brave": {
+      "text": "Look for someone brave.",
+      "hash": "c14134fc33c3"
+    },
+    "look-for-someone-being-kind": {
+      "text": "Look for someone being kind.",
+      "hash": "e3641d3b6388"
+    },
+    "look-for-someone-friendly": {
+      "text": "Look for someone friendly.",
+      "hash": "30ab4f4b3bbd"
+    },
+    "look-for-someone-honest": {
+      "text": "Look for someone honest.",
+      "hash": "4abee09ce498"
+    },
+    "look-for-someone-waiting": {
+      "text": "Look for someone waiting.",
+      "hash": "6ac749570661"
     }
   }
 }

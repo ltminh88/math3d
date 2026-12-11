@@ -406,6 +406,20 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   "Let's ride a bike.": '/english-audio/look/let-s-ride-a-bike-4c92a324.mp3',
   "Let's sing a song.": '/english-audio/look/let-s-sing-a-song-d6324bb8.mp3',
   'Look at the firefighter.': '/english-audio/look/look-at-the-firefighter-bcef9b3e.mp3',
+  'Look for someone being kind.': '/english-audio/look/look-for-someone-being-kind-e3641d3b.mp3',
+  'Look for someone brave.': '/english-audio/look/look-for-someone-brave-c14134fc.mp3',
+  'Look for someone friendly.': '/english-audio/look/look-for-someone-friendly-30ab4f4b.mp3',
+  'Look for someone helping.': '/english-audio/look/look-for-someone-helping-1f5d9291.mp3',
+  'Look for someone honest.': '/english-audio/look/look-for-someone-honest-4abee09c.mp3',
+  'Look for someone playing together.':
+    '/english-audio/look/look-for-someone-playing-together-90b7d192.mp3',
+  'Look for someone saying hello.':
+    '/english-audio/look/look-for-someone-saying-hello-f12656b5.mp3',
+  'Look for someone sharing.': '/english-audio/look/look-for-someone-sharing-e8cf4c38.mp3',
+  'Look for someone telling the truth.':
+    '/english-audio/look/look-for-someone-telling-the-truth-d719a4d0.mp3',
+  'Look for someone tidying up.': '/english-audio/look/look-for-someone-tidying-up-f6e026dc.mp3',
+  'Look for someone waiting.': '/english-audio/look/look-for-someone-waiting-6ac74957.mp3',
   'Milk is white.': '/english-audio/look/milk-is-white-f3534773.mp3',
   'My bag is big and red.': '/english-audio/look/my-bag-is-big-and-red-d737f9f4.mp3',
   'My ball is red.': '/english-audio/look/my-ball-is-red-30c19107.mp3',
@@ -1089,10 +1103,14 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'Who is a cook?': '/english-audio/look/who-is-a-cook-218125bf.mp3',
   'Who is a doctor?': '/english-audio/look/who-is-a-doctor-6d8c7cdd.mp3',
   'Who is a teacher?': '/english-audio/look/who-is-a-teacher-8013ab1a.mp3',
+  'Who is brave?': '/english-audio/look/who-is-brave-7d1c0bda.mp3',
+  'Who is friendly?': '/english-audio/look/who-is-friendly-1be7d225.mp3',
   "Who is he? He's a driver": '/english-audio/look/who-is-he-he-s-a-driver-3b049829.mp3',
   "Who is he? He's a farmer": '/english-audio/look/who-is-he-he-s-a-farmer-dce7f916.mp3',
   "Who is he? He's a nurse": '/english-audio/look/who-is-he-he-s-a-nurse-3fe8c625.mp3',
   "Who is he? He's a teacher": '/english-audio/look/who-is-he-he-s-a-teacher-26e92e39.mp3',
+  'Who is helpful?': '/english-audio/look/who-is-helpful-93793580.mp3',
+  'Who is honest?': '/english-audio/look/who-is-honest-189738a8.mp3',
   'Who is in your family? I have a baby':
     '/english-audio/look/who-is-in-your-family-i-have-a-baby-3298bd26.mp3',
   'Who is in your family? I have a brother':
@@ -1111,11 +1129,13 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/who-is-in-your-family-i-have-a-sister-d2648046.mp3',
   'Who is in your family? I have an aunt':
     '/english-audio/look/who-is-in-your-family-i-have-an-aunt-d3a6b0de.mp3',
+  'Who is kind?': '/english-audio/look/who-is-kind-054b58b2.mp3',
   "Who is she? She's a cook": '/english-audio/look/who-is-she-she-s-a-cook-9857b4db.mp3',
   "Who is she? She's a doctor": '/english-audio/look/who-is-she-she-s-a-doctor-ca1e7594.mp3',
   "Who is she? She's a pilot": '/english-audio/look/who-is-she-she-s-a-pilot-77c354d5.mp3',
   "Who is she? She's a singer": '/english-audio/look/who-is-she-she-s-a-singer-332086cc.mp3',
   "Who is she? She's an artist": '/english-audio/look/who-is-she-she-s-an-artist-3c8fd6c4.mp3',
+  'Who is tidy?': '/english-audio/look/who-is-tidy-d54646bb.mp3',
   'Whose toy is this? This is my ball':
     '/english-audio/look/whose-toy-is-this-this-is-my-ball-6ec67046.mp3',
   'Whose toy is this? This is my balloon':

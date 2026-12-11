@@ -13,6 +13,7 @@ import {
 } from './look-wb-kind-support';
 import { PLACE_STICKER_FIRST_STAGE } from './look-wb-place-sticker';
 import { lookWbUnitForStage } from './look-wb-units';
+import { VALUE_CHECK_FIRST_STAGE } from './look-wb-value-check';
 
 const STAGES = Array.from({ length: LOOK_WB_LAST_STAGE }, (_, i) => i + 1);
 
@@ -70,6 +71,13 @@ describe('where each LOOK workbook variant can run', () => {
     expect(COLOR_BY_TEXT_FIRST_STAGE).toBe(2);
     expect(supportedStages('en-lwb-color-by-text', 'color-by-text')).toEqual(
       range(COLOR_BY_TEXT_FIRST_STAGE, LOOK_WB_LAST_STAGE),
+    );
+  });
+
+  it('value-check runs from its first stage to the last, never before', () => {
+    expect(VALUE_CHECK_FIRST_STAGE).toBe(2);
+    expect(supportedStages('en-lwb-value-check', 'value-check')).toEqual(
+      range(VALUE_CHECK_FIRST_STAGE, LOOK_WB_LAST_STAGE),
     );
   });
 

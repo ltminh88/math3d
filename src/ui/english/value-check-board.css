@@ -1,0 +1,119 @@
+/* Value-check board: the prompt, three drawn scenes and the 64 px "Kiểm tra" button. Every tap
+   target is at least 64 px; a wrong pick shows ✗, so color is never the only cue, and the
+   selected scene keeps a thick ring and a ✓. A revealed scene uses a neutral dashed blue, not
+   the green of a solved one; a hinted scene keeps a steady outline after its pulse. */
+.english-vc-prompt {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.english-vc-scene {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(64px, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.english-vc-scene .english-vc-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  min-height: 104px;
+  padding: 6px 4px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.english-vc-option .english-picture-img {
+  display: block;
+  width: 100%;
+  max-width: 144px;
+  height: auto;
+}
+
+.english-vc-option.selected {
+  border-color: var(--gold-deep);
+  background: #ffe9a8;
+  box-shadow: inset 0 0 0 3px var(--gold-deep);
+}
+
+.english-vc-option.selected::after {
+  content: "✓";
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  color: var(--gold-deep);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.english-vc-option.wrong {
+  border-color: #c05050;
+  background: #f6d9d9;
+}
+
+.english-vc-option.wrong::after {
+  content: "✗";
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  color: #9a3333;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.english-vc-option.correct {
+  border-color: #4c9a4c;
+  background: #dff0d2;
+}
+
+.english-vc-option.revealed {
+  border-color: #3b6ea8;
+  border-style: dashed;
+  background: #e3edf8;
+}
+
+.english-vc-option.hinted {
+  outline: 4px solid var(--gold-deep);
+  outline-offset: 2px;
+}
+
+.english-vc-hint {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+@keyframes english-vc-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+.english-vc-option.pulse {
+  animation: english-vc-pulse 0.45s ease-in-out 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .english-vc-option.pulse {
+    animation: none;
+  }
+}
+
+.english-widget .english-check.english-vc-check {
+  min-width: 160px;
+  min-height: 64px;
+  font-size: 22px;
+}

@@ -20,6 +20,10 @@ import {
   PLACE_STICKER_SCENES,
   placeStickerInstruction,
 } from '../../src/english/content/look-wb/look-wb-place-sticker';
+import {
+  VALUE_CHECK_SCENES,
+  valueCheckPrompt,
+} from '../../src/english/content/look-wb/look-wb-value-check';
 import { punctuateSentence } from '../../src/english/engine/items/listen-sentence-item';
 import { describedOrder } from '../../src/english/engine/items/number-pictures-item';
 import {
@@ -75,5 +79,6 @@ export function lookWorkbookSentenceTexts(): string[] {
     ...pictureFillTexts(),
     ...PLACE_STICKER_SCENES.map((scene) => placeStickerInstruction(scene)),
     ...COLOR_BY_TEXT_SCENES.map(colorByTextSentence),
+    ...VALUE_CHECK_SCENES.flatMap((scene) => [valueCheckPrompt(scene), scene.hint]),
   ];
 }

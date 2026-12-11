@@ -35,6 +35,7 @@ const WORKBOOK = [
   { stage: 12, slots: [{ skillId: 'en-lwb-sentence-match', kind: 'match-pairs' }] },
   { stage: 2, slots: [{ skillId: 'en-lwb-place-sticker', kind: 'place-sticker' }] },
   { stage: 2, slots: [{ skillId: 'en-lwb-color-by-text', kind: 'color-by-text' }] },
+  { stage: 5, slots: [{ skillId: 'en-lwb-value-check', kind: 'value-check' }] },
   {
     stage: 3,
     slots: [{ skillId: 'en-look-u2-pattern', kind: 'fill-pattern', pictureFill: true }],

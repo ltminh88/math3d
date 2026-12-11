@@ -51,6 +51,7 @@ export const LOOK_WB_OWN_SKILL_IDS: readonly EnglishSkillId[] = Object.freeze([
   'en-lwb-sentence-builder',
   'en-lwb-place-sticker',
   'en-lwb-color-by-text',
+  'en-lwb-value-check',
 ]);
 
 /** The workbook practises the LOOK skills plus its own. */

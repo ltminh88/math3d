@@ -18,6 +18,7 @@ const BOARD_KINDS = [
   'fill-pattern',
   'place-sticker',
   'color-by-text',
+  'value-check',
 ];
 
 const pictureOf = (word: string): string | undefined =>
@@ -79,6 +80,8 @@ function confusablePictures(item: EnglishItem): string[] {
         ...pairs(item.colors.map((c) => c.picture)),
         ...pairs(item.objects.map((o) => o.picture)),
       ];
+    case 'value-check':
+      return pairs(item.options.map((o) => o.picture));
     case 'true-false': {
       // A false sentence names a thing that is not on the card; its picture must not be either.
       const named = /^(?:It's a|There's a) (.+)\.$/.exec(item.sentence)?.[1];
@@ -114,7 +117,7 @@ const show = (item: EnglishItem): string =>
   JSON.stringify(item.kind === 'match-pairs' ? item.pairs.map((p) => p.word) : item);
 
 describe('LOOK workbook boards: no two pictures a child could mix up', () => {
-  it('over every stage × 200 seeds of match, listen, true-false, sentence match, picture fill, place-sticker and color-by-text', () => {
+  it('over every stage × 200 seeds of match, listen, true-false, sentence match, picture fill, place-sticker, color-by-text and value-check', () => {
     const leaks: string[] = [];
     for (const stage of STAGES) {
       for (const item of boardItems(stage)) {

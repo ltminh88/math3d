@@ -1,5 +1,6 @@
 // Item shapes of the LOOK workbook's larger kinds: find the words in a letter grid, build a
-// sentence from word cards, put a sticker in the commanded place, and color a thing by text.
+// sentence from word cards, put a sticker in the commanded place, color a thing by text, and
+// pick the picture that shows a value.
 import type {
   EnglishItemKind,
   EnglishItemSource,
@@ -108,6 +109,21 @@ export interface ColorByTextItem {
   readonly objects: readonly EnglishPictureChoice[];
   readonly answerColor: number;
   readonly answerObject: number;
+}
+
+/**
+ * Hear or read the value prompt ("Who is kind?"), tap the one drawn scene that shows that
+ * value, then tap Check. `options[answer]` shows it; each option's word is its focus word.
+ */
+export interface ValueCheckItem {
+  readonly kind: 'value-check';
+  readonly skillId: EnglishSkillId;
+  readonly source: EnglishItemSource;
+  readonly prompt: string;
+  readonly value: string;
+  readonly hint: string;
+  readonly options: readonly EnglishPictureChoice[];
+  readonly answer: number;
 }
 
 /** A true/false card: one picture ("It's a kite.") or a row ("There are three cows."). */

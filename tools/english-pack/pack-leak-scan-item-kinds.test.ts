@@ -194,3 +194,33 @@ describe('collectPackStrings: color-by-text items', () => {
     expect(strings.some((s) => s.includes('-key'))).toBe(false);
   });
 });
+
+describe('collectPackStrings: value-check items', () => {
+  it('collects the prompt and hint, never the picture keys', () => {
+    const strings = collectPackStrings({
+      'look-wb': {
+        version: 1,
+        book: 'look-wb',
+        stages: {
+          '5': {
+            items: [
+              {
+                kind: 'value-check',
+                skillId: 'en-lwb-value-check',
+                source: 'pack',
+                prompt: 'Who is quokka-kind?',
+                value: 'quokka-kind',
+                hint: 'Look for someone wombat-sharing.',
+                options: [{ word: 'quokka', picture: 'img:scene-key-quokka' }],
+                answer: 0,
+              },
+            ],
+          },
+        },
+      },
+    });
+    expect(strings).toContain('Who is quokka-kind?');
+    expect(strings).toContain('Look for someone wombat-sharing.');
+    expect(strings.some((s) => s.includes('-key'))).toBe(false);
+  });
+});

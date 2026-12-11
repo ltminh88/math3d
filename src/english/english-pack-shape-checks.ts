@@ -136,3 +136,11 @@ export function colorByTextOk(v: Record<string, unknown>): boolean {
   if (!pictureRowsOk(v.colors) || !pictureRowsOk(v.objects)) return false;
   return isIndexOf(v.answerColor, v.colors.length) && isIndexOf(v.answerObject, v.objects.length);
 }
+
+/** Value-check: a prompt, value and hint, 3–4 unlike scene options, the answer index. */
+export function valueCheckOk(v: Record<string, unknown>): boolean {
+  if (!isNonEmptyString(v.prompt) || !isNonEmptyString(v.value) || !isNonEmptyString(v.hint))
+    return false;
+  if (!pictureRowsOk(v.options)) return false;
+  return isIndexOf(v.answer, v.options.length);
+}

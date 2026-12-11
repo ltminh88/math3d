@@ -54,6 +54,8 @@ function promptAndAnswer(item: EnglishItem): string {
       return `${item.sentence}|${item.colors[item.answerColor]?.word ?? ''}|${
         item.objects[item.answerObject]?.word ?? ''
       }`;
+    case 'value-check':
+      return `${item.prompt}|${item.options[item.answer]?.word ?? ''}`;
   }
 }
 

@@ -82,6 +82,8 @@ export function resolvePackImages(
           ? item
           : { ...item, colors, objects };
       }
+      case 'value-check':
+        return hasRef(item.options) ? { ...item, options: resolveAll(item.options) } : item;
       case 'word-search':
         return item.words.some((w) => w.picture.startsWith(REF))
           ? {
