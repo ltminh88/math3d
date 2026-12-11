@@ -43,6 +43,24 @@ const placeSticker: EnglishItem = {
   answerSticker: 0,
   answerPlace: 0,
 };
+const colorByText: EnglishItem = {
+  kind: 'color-by-text',
+  skillId: 'en-lwb-color-by-text',
+  source: 'own',
+  sentence: 'The cat is orange.',
+  colors: [
+    { word: 'orange', picture: '🟠' },
+    { word: 'blue', picture: '🔵' },
+    { word: 'green', picture: '🟢' },
+  ],
+  objects: [
+    { word: 'cat', picture: '🐱' },
+    { word: 'dog', picture: '🐶' },
+    { word: 'rabbit', picture: '🐰' },
+  ],
+  answerColor: 0,
+  answerObject: 0,
+};
 const fill: EnglishItem = {
   kind: 'fill-pattern',
   skillId: 'en-look-u2-pattern',
@@ -103,6 +121,16 @@ describe('runHintStep', () => {
     expect(runHintStep(placeSticker, 2, w)).toEqual({
       placed: true,
       message: 'hintStickerShown',
+    });
+    expect(w.helpOnce).toHaveBeenCalledTimes(2);
+  });
+
+  it('color-by-text: rung 1 lights the thing, rung 2 lights the color', () => {
+    const w = widget(true);
+    expect(runHintStep(colorByText, 1, w)).toEqual({ placed: true, message: 'hintObjectShown' });
+    expect(runHintStep(colorByText, 2, w)).toEqual({
+      placed: true,
+      message: 'hintColorShown',
     });
     expect(w.helpOnce).toHaveBeenCalledTimes(2);
   });

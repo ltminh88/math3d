@@ -36,6 +36,12 @@ export function itemTexts(item: EnglishItem): string[] {
         ...item.stickers.map((sticker) => sticker.word),
         ...item.places.map((place) => place.phrase),
       ];
+    case 'color-by-text':
+      return [
+        item.sentence,
+        ...item.colors.map((color) => color.word),
+        ...item.objects.map((object) => object.word),
+      ];
     default:
       return [];
   }
@@ -135,6 +141,30 @@ export function oneAnswerProblems(item: EnglishItem): string[] {
           item.answerPlace >= 0 &&
           item.answerPlace < item.places.length,
         'answer place out of range',
+      );
+      break;
+    }
+    case 'color-by-text': {
+      const colorWords = item.colors.map((color) => color.word);
+      const objectWords = item.objects.map((object) => object.word);
+      need(item.colors.length >= 3, 'fewer than 3 colors');
+      need(distinct(colorWords), 'two colors say the same');
+      need(distinct(item.colors.map((color) => color.picture)), 'two colors look the same');
+      need(item.objects.length >= 3, 'fewer than 3 objects');
+      need(distinct(objectWords), 'two objects say the same');
+      need(distinct(item.objects.map((object) => object.picture)), 'two objects look the same');
+      need(!pairsLookAlike(objectWords), 'two objects look alike');
+      need(
+        Number.isInteger(item.answerColor) &&
+          item.answerColor >= 0 &&
+          item.answerColor < item.colors.length,
+        'answer color out of range',
+      );
+      need(
+        Number.isInteger(item.answerObject) &&
+          item.answerObject >= 0 &&
+          item.answerObject < item.objects.length,
+        'answer object out of range',
       );
       break;
     }
