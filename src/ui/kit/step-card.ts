@@ -1,23 +1,15 @@
 import './step-kit.css';
 import {
-  firstMisplacedTile,
   isStepAnswerCorrect,
   playableSteps,
   type StepAnswer,
-  wrongPairs,
 } from '../../reasoning/reasoning-step-answers';
 import { renderPrompt as renderReasoningPrompt } from '../../reasoning/reasoning-strings';
 import type { PromptRef, ReasoningItem, ReasoningStep } from '../../reasoning/reasoning-types';
 import { digitalText } from '../../time/time-ranges';
 import { announce } from './aria-announcer';
-import { createChoiceButtons } from './choice-buttons';
-import { createClockSetter } from './clock-setter';
-import { createMultiSelectButtons } from './multi-select-buttons';
-import { createNumberPad } from './number-pad';
-import { createTapMatchStep } from './tap-match-step';
-import { createTapOrderStep } from './tap-order-step';
+import { createStepWidget, type StepWidget } from './step-card-widget';
 import { tk } from './ui-kit-strings';
-import { createVerdictButtons } from './verdict-buttons';
 
 export interface StepAnswerEvent {
   stepIndex: number;
@@ -41,11 +33,6 @@ export interface StepCard {
   currentStep(): number;
   /** Shows the right answer of the current step and moves on (after too many misses). */
   reveal(): void;
-  destroy(): void;
-}
-
-interface Widget {
-  element: HTMLElement;
   destroy(): void;
 }
 
@@ -80,7 +67,7 @@ export function createStepCard(
   const renderPrompt = options.render ?? renderReasoningPrompt;
   const steps = playableSteps(item);
   let index = 0;
-  let widget: Widget | null = null;
+  let widget: StepWidget | null = null;
   const element = doc.createElement('section');
   element.className = 'kit-step-card';
   const story = doc.createElement('p');
@@ -118,80 +105,6 @@ export function createStepCard(
     else announce(tk('tryAgain'), doc);
   }
 
-  function widgetFor(step: ReasoningStep): Widget {
-    const choices = (s: ReasoningStep) =>
-      s.kind === 'choice' || s.kind === 'multi'
-        ? s.options.map((o) => ({ id: o.id, label: renderPrompt(o.label) }))
-        : [];
-    if (step.kind === 'number') {
-      const pad = createNumberPad(
-        {
-          activeInput: true,
-          // Fixed 6 (enough for 100 000, the game's number ceiling) — never
-          // derived from the answer's length: that would leak how many digits
-          // the answer has. (Hotfix P0 22/11: the default 3 cut "1000" to "100".)
-          maxDigits: 6,
-          signal: options.signal,
-          onSubmit: (value) => {
-            submit(value);
-            pad.clear();
-          },
-        },
-        doc,
-      );
-      return pad;
-    }
-    if (step.kind === 'choice') return createChoiceButtons(choices(step), (c) => submit(c.id), doc);
-    if (step.kind === 'verdict') return createVerdictButtons((v) => submit(v), doc);
-    if (step.kind === 'set-clock')
-      return createClockSetter(
-        { snapMinutes: step.snapMinutes, onDone: (setting) => submit(setting) },
-        doc,
-      );
-    if (step.kind === 'order') {
-      const order = createTapOrderStep(
-        step.tiles.map((t) => renderPrompt(t)),
-        (sequence) => {
-          const before = index;
-          submit(sequence);
-          if (index === before) {
-            const misplaced = firstMisplacedTile(step, sequence);
-            if (misplaced !== null) order.markWrong(misplaced);
-          }
-        },
-        doc,
-      );
-      return order;
-    }
-    if (step.kind === 'match') {
-      const match = createTapMatchStep(
-        step.left.map((t) => renderPrompt(t)),
-        step.right.map((o) => renderPrompt(o.label)),
-        (pairs) => {
-          const before = index;
-          submit(pairs);
-          if (index === before) match.markWrong(wrongPairs(step, pairs));
-        },
-        doc,
-      );
-      return match;
-    }
-    if (step.kind === 'multi') {
-      const multi = createMultiSelectButtons(
-        choices(step),
-        (ids) => {
-          const before = index;
-          submit(ids);
-          if (index === before) multi.reset();
-        },
-        doc,
-      );
-      return multi;
-    }
-    const _exhaustive: never = step;
-    throw new Error(`step-card: unknown step kind ${(_exhaustive as { kind: string }).kind}`);
-  }
-
   function showStep(): void {
     const step = steps[index] as ReasoningStep;
     const row = doc.createElement('li');
@@ -206,7 +119,11 @@ export function createStepCard(
       statement.textContent = renderPrompt(step.statement);
       row.appendChild(statement);
     }
-    widget = widgetFor(step);
+    widget = createStepWidget(
+      step,
+      { renderPrompt, signal: options.signal, currentStep: () => index, submit },
+      doc,
+    );
     row.appendChild(widget.element);
     list.appendChild(row);
   }
