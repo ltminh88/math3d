@@ -99,6 +99,15 @@ class FakeElement {
     if (el) this.queryMap.set(sel, el);
     else this.queryMap.delete(sel);
   }
+  private listeners = new Map<string, Array<() => void>>();
+  addEventListener(type: string, listener: () => void): void {
+    const list = this.listeners.get(type) ?? [];
+    list.push(listener);
+    this.listeners.set(type, list);
+  }
+  fireAnimationEnd(): void {
+    for (const listener of this.listeners.get('animationend') ?? []) listener();
+  }
 }
 
 /** Stand-in for document.fonts: a controllable ready promise and loadingdone. */
@@ -165,6 +174,10 @@ describe('world-label-layout', () => {
   let interact: FakeElement;
   let questCard: FakeElement;
   let openDaily: FakeElement;
+  let topbar: FakeElement | null;
+  let brand: FakeElement;
+  let areaLabel: FakeElement;
+  let topRight: FakeElement;
   let fonts: FakeFontFaceSet;
   let fakeWindow: FakeWindow;
 
@@ -194,12 +207,23 @@ describe('world-label-layout', () => {
     hud.setQuery('#touch-controls', touchControls);
     hud.setQuery('#minimap', minimap);
     hud.setQuery('#interact', interact);
+    // The top bar sits outside #hud, so it is null unless a test sets it up.
+    topbar = null;
+    brand = new FakeElement();
+    brand.setSize(44, 44, 14, 14);
+    areaLabel = new FakeElement();
+    areaLabel.id = 'area-label';
+    areaLabel.setSize(142, 40, 64, 15);
+    topRight = new FakeElement();
+    topRight.setSize(144, 44, 254, 14);
     fonts = new FakeFontFaceSet();
     fakeWindow = new FakeWindow();
     vi.stubGlobal('ResizeObserver', FakeResizeObserver);
     vi.stubGlobal('MutationObserver', FakeMutationObserver);
     vi.stubGlobal('document', {
       getElementById: (id: string) => (id === 'hud' ? (hud as unknown as HTMLElement) : null),
+      querySelector: (sel: string) =>
+        sel === '.topbar' && topbar ? (topbar as unknown as HTMLElement) : null,
       fonts: fonts as unknown as FontFaceSet,
     } as unknown as Document);
     vi.stubGlobal('window', fakeWindow as unknown as Window);
@@ -396,6 +420,84 @@ describe('world-label-layout', () => {
       expect(questCard.rectCalls).toBe(rectCallsBefore);
       expect(observer.observed.length).toBe(observedBefore);
       expect(observer.unobserved).toHaveLength(0);
+    });
+
+    it('collects the visible children of the top bar as blockers', async () => {
+      // The top bar sits outside #hud, so its children are collected through
+      // document.querySelector, not through #hud — a label must never hide
+      // behind the brand, the area card or the top-right buttons.
+      const bar = new FakeElement();
+      bar.children = [brand, areaLabel, topRight];
+      topbar = bar;
+      const mod = await freshModule();
+      mod.ensureHudWatchers();
+      expect(mod.getBlockerBoxes()).toEqual([
+        { x: 24, y: 182, w: 270, h: 270 },
+        { x: 24, y: 464, w: 270, h: 44 },
+        { x: 14, y: 14, w: 44, h: 44 },
+        { x: 64, y: 15, w: 142, h: 40 },
+        { x: 254, y: 14, w: 144, h: 44 },
+      ]);
+    });
+
+    it('ignores a hidden top-bar child', async () => {
+      const bar = new FakeElement();
+      areaLabel.hidden = true;
+      bar.children = [brand, areaLabel, topRight];
+      topbar = bar;
+      const mod = await freshModule();
+      mod.ensureHudWatchers();
+      expect(mod.getBlockerBoxes()).toEqual([
+        { x: 24, y: 182, w: 270, h: 270 },
+        { x: 24, y: 464, w: 270, h: 44 },
+        { x: 14, y: 14, w: 44, h: 44 },
+        { x: 254, y: 14, w: 144, h: 44 },
+      ]);
+    });
+
+    it('watches the top bar for changes like the other panels', async () => {
+      const bar = new FakeElement();
+      bar.children = [brand, areaLabel, topRight];
+      topbar = bar;
+      const mod = await freshModule();
+      mod.ensureHudWatchers();
+      const targets = firstMutationObserver().observed.map((o) => o.target);
+      expect(targets).toContain(bar as unknown as Node);
+      // Showing the area card when play starts fires a re-measure.
+      areaLabel.hidden = true;
+      firstMutationObserver().fire([]);
+      expect(mod.getBlockerBoxes()).not.toContainEqual({ x: 64, y: 15, w: 142, h: 40 });
+    });
+
+    it('re-measures the top bar when a child resizes', async () => {
+      const bar = new FakeElement();
+      bar.children = [brand, areaLabel, topRight];
+      topbar = bar;
+      const mod = await freshModule();
+      mod.ensureHudWatchers();
+      const observer = firstResizeObserver();
+      expect(observer.observed).toContain(areaLabel as unknown as Element);
+      areaLabel.setSize(186, 52, 324, 22);
+      observer.fire();
+      expect(mod.getBlockerBoxes()).toContainEqual({ x: 324, y: 22, w: 186, h: 52 });
+    });
+
+    it('re-measures blockers when an animation inside the top bar ends', async () => {
+      // The area card plays a scale animation when it appears; a box measured
+      // mid-animation is ~15% too small, and transforms fire neither
+      // ResizeObserver nor the hidden mutation, so without an animation-end
+      // re-measure the wrong box would stay until some other trigger.
+      const bar = new FakeElement();
+      bar.children = [brand, areaLabel, topRight];
+      topbar = bar;
+      const mod = await freshModule();
+      mod.ensureHudWatchers();
+      expect(mod.getBlockerBoxes()).toContainEqual({ x: 64, y: 15, w: 142, h: 40 });
+      // The animation ends and the card is full size again.
+      areaLabel.setSize(167, 47, 51, 12);
+      bar.fireAnimationEnd();
+      expect(mod.getBlockerBoxes()).toContainEqual({ x: 51, y: 12, w: 167, h: 47 });
+      expect(mod.getBlockerBoxes()).not.toContainEqual({ x: 64, y: 15, w: 142, h: 40 });
     });
   });
 });

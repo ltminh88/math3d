@@ -9,7 +9,9 @@ import {
   decideHiddenByOverlap,
   HIDE_MARGIN,
   intersects,
+  type LabelOverlapState,
   labelBox,
+  nextOverlapState,
   overlaps,
   SETTLE_FRAMES,
   SHOW_MARGIN,
@@ -187,5 +189,122 @@ describe('decideHiddenByOverlap', () => {
   it('keeps a hidden label hidden on a 1 px overlap even after 30 still frames', () => {
     // Settling never shows a label that still really overlaps a blocker.
     expect(decideHiddenByOverlap(overlap1px, [blocker], true, SETTLE_FRAMES)).toBe(true);
+  });
+
+  it('keeps a hidden label hidden 2 px clear even after 30 still frames', () => {
+    // 2 px clear is inside the settle margin: showing it would risk flicker if
+    // the box jitters ±1 px, so it stays hidden until it clears the margin.
+    const clear2px = { x: 88, y: 100, w: 10, h: 10 };
+    expect(decideHiddenByOverlap(clear2px, [blocker], true, SETTLE_FRAMES)).toBe(true);
+  });
+
+  it('shows a hidden label 3 px clear once its box has sat still for 30 frames', () => {
+    // Exactly at the settle margin the grown box only touches the blocker edge,
+    // which does not count as an overlap, so the settled label shows again.
+    const clear3px = { x: 87, y: 100, w: 10, h: 10 };
+    expect(decideHiddenByOverlap(clear3px, [blocker], true, SETTLE_FRAMES)).toBe(false);
+  });
+
+  it('does not flicker when a visible label jitters ±0.5 px around a blocker edge', () => {
+    // A label sitting on the edge jitters between 0.5 px clear and 0.5 px
+    // overlap every frame while its box stays "still" (≤1 px moves). It hides
+    // once on the first overlap and then stays hidden instead of showing and
+    // hiding again on every frame.
+    const clearHalf = { x: 89.5, y: 100, w: 10, h: 10 };
+    const overlapHalf = { x: 90.5, y: 100, w: 10, h: 10 };
+    let hidden = false;
+    let changes = 0;
+    for (let i = 0; i < 40; i++) {
+      const box = i % 2 === 0 ? clearHalf : overlapHalf;
+      const next = decideHiddenByOverlap(box, [blocker], hidden, SETTLE_FRAMES);
+      if (next !== hidden) changes += 1;
+      hidden = next;
+    }
+    expect(changes).toBeLessThanOrEqual(1);
+  });
+
+  it('does not flicker when a hidden label jitters ±0.5 px around a blocker edge', () => {
+    // A hidden label on the edge stays hidden through the whole jitter — it
+    // never shows, so its state never changes.
+    const clearHalf = { x: 89.5, y: 100, w: 10, h: 10 };
+    const overlapHalf = { x: 90.5, y: 100, w: 10, h: 10 };
+    let hidden = true;
+    let changes = 0;
+    for (let i = 0; i < 40; i++) {
+      const box = i % 2 === 0 ? clearHalf : overlapHalf;
+      const next = decideHiddenByOverlap(box, [blocker], hidden, SETTLE_FRAMES);
+      if (next !== hidden) changes += 1;
+      hidden = next;
+    }
+    expect(changes).toBe(0);
+  });
+});
+
+describe('nextOverlapState', () => {
+  const blocker = { x: 100, y: 100, w: 50, h: 50 };
+  const far = { x: 0, y: 0, w: 10, h: 10 };
+  const touching = { x: 90, y: 90, w: 20, h: 20 };
+  // 8 px clear of the blocker, inside the dead band.
+  const near = { x: 80, y: 100, w: 12, h: 10 };
+
+  it('starts unhidden with 0 still frames for a clear box', () => {
+    expect(nextOverlapState(undefined, far, [blocker])).toEqual({
+      hidden: false,
+      lastBox: far,
+      stillFrames: 0,
+    });
+  });
+
+  it('counts still frames while the box sits still', () => {
+    const first = nextOverlapState(undefined, far, [blocker]);
+    const second = nextOverlapState(first, { x: 1, y: 0, w: 10, h: 10 }, [blocker]);
+    expect(second.stillFrames).toBe(1);
+    expect(second.hidden).toBe(false);
+  });
+
+  it('resets the still count when the box moves more than 1 px', () => {
+    const first = nextOverlapState(undefined, far, [blocker]);
+    const moved = nextOverlapState(first, { x: 0, y: 0, w: 10, h: 10 }, [blocker]);
+    expect(moved.stillFrames).toBe(1);
+    const jumped = nextOverlapState(moved, { x: 5, y: 0, w: 10, h: 10 }, [blocker]);
+    expect(jumped.stillFrames).toBe(0);
+  });
+
+  it('resets the still count when the size changes', () => {
+    const first = nextOverlapState(undefined, far, [blocker]);
+    const resized = nextOverlapState(first, { x: 0, y: 0, w: 11, h: 10 }, [blocker]);
+    expect(resized.stillFrames).toBe(0);
+  });
+
+  it('hides a label that really overlaps and keeps counting still frames', () => {
+    const first = nextOverlapState(undefined, touching, [blocker]);
+    expect(first.hidden).toBe(true);
+    expect(first.stillFrames).toBe(0);
+    const second = nextOverlapState(first, touching, [blocker]);
+    expect(second.hidden).toBe(true);
+    expect(second.stillFrames).toBe(1);
+  });
+
+  it('shows a settled hidden label once it is clear by the settle margin', () => {
+    let state: LabelOverlapState | undefined;
+    state = nextOverlapState(state, touching, [blocker]);
+    expect(state.hidden).toBe(true);
+    state = nextOverlapState(state, near, [blocker]);
+    expect(state.hidden).toBe(true);
+    for (let i = 0; i < SETTLE_FRAMES; i++) {
+      state = nextOverlapState(state, near, [blocker]);
+    }
+    expect(state.hidden).toBe(false);
+    expect(state.stillFrames).toBe(SETTLE_FRAMES);
+  });
+
+  it('keeps an exempt label visible but still tracks its box', () => {
+    const first = nextOverlapState(undefined, touching, [blocker], true);
+    expect(first.hidden).toBe(false);
+    expect(first.stillFrames).toBe(0);
+    const second = nextOverlapState(first, touching, [blocker], true);
+    expect(second.hidden).toBe(false);
+    expect(second.stillFrames).toBe(1);
+    expect(second.lastBox).toEqual(touching);
   });
 });

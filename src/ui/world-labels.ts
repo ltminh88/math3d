@@ -16,10 +16,10 @@ import {
   ABOVE,
   BELOW,
   type Box,
-  boxStill,
-  decideHiddenByOverlap,
   type LabelOffset,
+  type LabelOverlapState,
   labelBox,
+  nextOverlapState,
 } from './world-label-box';
 import { ensureHudWatchers, getBlockerBoxes, labelSize } from './world-label-layout';
 
@@ -57,13 +57,7 @@ function signpostLabelElement(): HTMLElement {
   return signpostLabel;
 }
 
-/** Per-label overlap state from the previous frame: whether it was hidden by HUD
- * overlap, its last box, and how many frames that box has sat still. */
-interface LabelOverlapState {
-  hidden: boolean;
-  lastBox?: Box;
-  stillFrames: number;
-}
+/** Per-label overlap state from the previous frame, kept in the pure tracker. */
 const overlapState = new WeakMap<HTMLElement, LabelOverlapState>();
 
 interface LabelDecision {
@@ -90,18 +84,15 @@ function labelDecision(
 ): LabelDecision {
   const projected = getWorld().project(at);
   const opacity = Math.max(0, Math.min(1, 1 - (projected.distance - 70) / 70));
-  const prev = overlapState.get(label) ?? { hidden: false, stillFrames: 0 };
+  const prev = overlapState.get(label);
   // Off-screen or behind the camera, the projected coordinates are meaningless, so
   // the hysteresis state is left alone instead of being overwritten with a guess.
   let covered = false;
   if (projected.visible) {
     const box = labelBox({ x: projected.x, y: projected.y }, labelSize(label), offset);
-    const stillFrames =
-      prev.lastBox !== undefined && boxStill(prev.lastBox, box) ? prev.stillFrames + 1 : 0;
-    covered = exemptFromBlockers
-      ? false
-      : decideHiddenByOverlap(box, blockers, prev.hidden, stillFrames);
-    overlapState.set(label, { hidden: covered, lastBox: box, stillFrames });
+    const next = nextOverlapState(prev, box, blockers, exemptFromBlockers);
+    covered = next.hidden;
+    overlapState.set(label, next);
   }
   const lift = offset.liftPx === 0 ? '' : ` translateY(${offset.liftPx}px)`;
   return {

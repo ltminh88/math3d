@@ -6,16 +6,13 @@
 
 import { shouldOfferHint } from '../../learning/hint-ladder';
 import type { QuestionOutcome } from '../../learning/session-recorder';
-import { renderPromptFor } from '../../practice/family-prompt-registry';
-import { familyOfSkill } from '../../practice/item-for-skill';
-import { renderScene } from '../../ui/dialog-scenes/dialog-scene-registry';
-import { createStepCard, type StepAnswerEvent, type StepCard } from '../../ui/kit/step-card';
+import type { StepAnswerEvent, StepCard } from '../../ui/kit/step-card';
 import { createLevelRunTally } from '../shared/level-run-tally';
 import type { LevelContext } from '../shared/level-types';
-import { LAST_REASONING_RUNG, ReasoningRoundFlow } from '../shared/reasoning-round-flow';
+import { LAST_REASONING_RUNG, type ReasoningRoundFlow } from '../shared/reasoning-round-flow';
 import type { ReasoningRoundPlan } from '../shared/reasoning-round-slot';
-import { wrongAnswerFeedback } from '../shared/wrong-answer-feedback';
 import type { NumberfortPanel } from './numberfort-panel';
+import { numberfortWrongText, openNumberfortRound } from './numberfort-round-presentation';
 import type { NumberfortStrings } from './numberfort-strings';
 
 export interface NumberfortRoundHooks {
@@ -23,15 +20,6 @@ export interface NumberfortRoundHooks {
   onRoundDone(i: number): void;
   onLevelDone(earned: { xp: number; coins: number }, stars: number): void;
 }
-
-type NumberfortKey = Parameters<NumberfortStrings>[0];
-const STAGE_TEXT: Readonly<Record<number, readonly [NumberfortKey, NumberfortKey]>> = {
-  1: ['stageTenThousand', 'guideTenThousand'],
-  2: ['stageRoundingRoman', 'guideRoundingRoman'],
-  3: ['stageArithmetic10000', 'guideArithmetic10000'],
-  4: ['stageHundredThousand', 'guideHundredThousand'],
-  5: ['stageMix', 'guideMix'],
-};
 
 export class NumberfortRoundController {
   private idle = 0;
@@ -88,27 +76,20 @@ export class NumberfortRoundController {
   startRound(): void {
     const plan = this.plan;
     if (!plan) return;
-    const [title, guide] = STAGE_TEXT[this.ctx.stage] ??
-      STAGE_TEXT[1] ?? ['stageTenThousand', 'guideTenThousand'];
-    this.panel.showRound(this.index, this.total, this.cs(title), this.cs(guide));
-    this.flow = new ReasoningRoundFlow(plan, () => performance.now(), this.ctx.learning.lastRun);
-    this.card?.destroy();
-    const scene = plan.item.scene;
-    this.panel.sceneHost.replaceChildren();
-    if (scene) {
-      const svg = renderScene(scene);
-      if (svg) this.panel.sceneHost.append(svg);
-    }
-    const render = renderPromptFor(familyOfSkill(plan.skillId));
-    this.card = createStepCard(plan.item, {
+    const opened = openNumberfortRound({
+      ctx: this.ctx,
+      cs: this.cs,
+      panel: this.panel,
+      plan,
+      index: this.index,
+      total: this.total,
+      previousCard: this.card,
       onAnswer: (event) => this.answer(event),
-      onComplete: () => {},
-      render,
-      signal: this.ctx.disposer.signal,
     });
-    this.panel.cardHost.replaceChildren(this.card.element);
+    this.flow = opened.flow;
+    this.card = opened.card;
     this.idle = 0;
-    this.ctx.announce(`${this.cs(title)}. ${render(plan.item.story)}`);
+    this.ctx.announce(opened.announcement);
   }
 
   private answer(event: StepAnswerEvent): void {
@@ -121,18 +102,7 @@ export class NumberfortRoundController {
       // R42: a per-skill explanation when the mistake is recognised (R35);
       // otherwise the generic sentence. flow.answer already counted this
       // miss, so wrongAttempts is 1 on the first miss and 2 on the second.
-      const plan = this.plan;
-      const text =
-        (plan &&
-          wrongAnswerFeedback({
-            skillId: plan.skillId,
-            tier: plan.tier,
-            item: plan.item,
-            stepIndex: event.stepIndex,
-            answer: event.answer,
-            missNumber: flow.hint.wrongAttempts,
-          })) ??
-        this.cs('wrong');
+      const text = numberfortWrongText(this.cs, this.plan, event, flow.hint.wrongAttempts);
       this.panel.setFeedback(text, 'gentle');
       this.panel.offerHint(shouldOfferHint(flow.hint, 0));
       this.ctx.audio.hint();
