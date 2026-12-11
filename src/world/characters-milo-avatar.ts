@@ -2,12 +2,11 @@
 import type { Group, Mesh } from 'three';
 import type { Avatar } from '../save/save-types';
 import type { WorldBuildContext } from './world-build-context';
-import { addBox, addCylinder, addSphere, getCachedMaterial } from './world-primitives';
+import { addBox, addCylinder, addSphere } from './world-primitives';
 
-const SKIN = 0xffd5ae;
-const HAIR = 0x513c32;
+export const SKIN = 0xffd5ae;
+export const HAIR = 0x513c32;
 const BOY_SHIRT = 0xebae42;
-const GIRL_SHIRT = 0x9774b8;
 
 /** Model-local point [x, y, z] where an outfit piece is attached (phase 19 cosmetics). */
 export type AnchorPoint = readonly [x: number, y: number, z: number];
@@ -79,9 +78,12 @@ export const PLAYER_BODY: readonly BodyPrimitive[] = [
 export interface PlayerModelParts {
   shirt: Mesh;
   hair: Mesh;
+  /** Boy: the ponytail (hidden); girl: the long back hair with side locks (shown). */
   ponytail: Mesh;
   /** Left and right leg (each carries its shoe), swung by the walk cycle. */
   legs: Mesh[];
+  /** Which model these parts belong to (the swap is a no-op when it already matches). */
+  avatar: Avatar;
 }
 
 export function buildPlayerModel(ctx: WorldBuildContext, player: Group): PlayerModelParts {
@@ -102,7 +104,7 @@ export function buildPlayerModel(ctx: WorldBuildContext, player: Group): PlayerM
   addBox(ctx, player, 0.48, 0.94, 0, 0.2, 0.65, 0.23, SKIN);
   addBox(ctx, player, 0, 1, -0.36, 0.52, 0.65, 0.3, 0x599989);
   addBox(ctx, player, 0, 1, -0.54, 0.32, 0.25, 0.1, 0xf0cd76);
-  return { shirt, hair, ponytail, legs };
+  return { shirt, hair, ponytail, legs, avatar: 'boy' };
 }
 
 /** VLM in robe and pointed hat with a staff; the floating orb is tagged `userData.beacon`. */
@@ -119,10 +121,4 @@ export function buildMiloModel(ctx: WorldBuildContext, milo: Group): void {
   addSphere(ctx, milo, 0.7, 1.9, 0, 0.19, 0xffd26a);
   const beacon = addSphere(ctx, milo, 0, 3, 0, 0.19, 0xffcf5d);
   beacon.userData.beacon = true;
-}
-
-/** Girl: purple shirt + ponytail; anything else falls back to the boy look. */
-export function applyAvatar(ctx: WorldBuildContext, parts: PlayerModelParts, avatar: Avatar): void {
-  parts.shirt.material = getCachedMaterial(ctx, avatar === 'girl' ? GIRL_SHIRT : BOY_SHIRT);
-  parts.ponytail.visible = avatar === 'girl';
 }
