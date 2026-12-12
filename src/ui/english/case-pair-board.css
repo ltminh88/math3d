@@ -1,5 +1,5 @@
 /* Case-pair board: the prompt, one big letter, four small letters in a 2×2 grid and the
-   64 px "Kiểm tra" button. Every tap target is at least 64 px; a wrong pick shows ✗ and
+   "Kiểm tra" button (64 px, 56 px on a low frame). Every tap target is at least 64 px; a wrong pick shows ✗ and
    shakes gently, so color is never the only cue, and the selected letter keeps a thick ring
    and a ✓. A revealed letter uses a neutral dashed blue, not the green of a solved one. */
 .english-cp-prompt {
@@ -136,65 +136,4 @@
   min-width: 160px;
   min-height: 64px;
   font-size: 22px;
-}
-
-/* Inside the asking panel on a low frame the board goes compact, like the
-   other kinds: the panel a phone (or a tablet in landscape) gives it is far
-   shorter than the full screen, and every state (wrong check with its status
-   line, solved or revealed with the gloss) must fit without scrolling. Cells
-   stay at least 64 px. A tall frame (tablet in portrait) keeps the regular
-   size above: there is room, and shrinking there only makes it worse. */
-@media (max-height: 900px) {
-  .english-panel--asking .english-run:has(.english-cp-prompt) {
-    gap: 6px;
-    padding: 8px 12px;
-  }
-  .english-panel--asking .english-widget[data-kind="case-pair"] {
-    gap: 6px;
-  }
-  .english-panel--asking .english-widget[data-kind="case-pair"] .english-cue {
-    font-size: 15px;
-    line-height: 1.3;
-  }
-  .english-panel--asking .english-cp-prompt {
-    margin-bottom: 2px;
-    font-size: 20px;
-    line-height: 1.25;
-  }
-  .english-panel--asking .english-cp-big {
-    margin-bottom: 6px;
-    font-size: 56px;
-  }
-  .english-panel--asking .english-cp-scene {
-    margin-bottom: 8px;
-  }
-  .english-panel--asking .english-cp-scene .english-cp-option {
-    min-height: 64px;
-    padding: 4px;
-    font-size: 36px;
-  }
-  .english-panel--asking .english-widget .english-check.english-cp-check {
-    min-height: 56px;
-    font-size: 20px;
-  }
-  .english-panel--asking .english-cp-status {
-    font-size: 14px;
-    line-height: 1.3;
-  }
-  /* The gloss pairs sit in two columns so six lines take three rows. */
-  .english-panel--asking .english-widget[data-kind="case-pair"] .english-gloss:not([hidden]) {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 12px;
-    font-size: 14px;
-    line-height: 1.3;
-  }
-}
-
-/* One feedback area at every size: inside the asking panel the status line
-   (or the gloss) takes the locked check button's place, so feedback never
-   stacks or sits under a button. Outside the panel (full-screen practice)
-   there is room for both, so the locked button stays visible there. */
-.english-panel--asking .english-cp-check--away {
-  display: none;
 }

@@ -163,7 +163,7 @@ test('case-pair: right first time, fixed after a miss, after hints, then reveale
   await expect(option(page, wrong)).toHaveClass(/wrong/);
   await expect(check(page)).toBeDisabled();
   await expect(page.locator('.english-cp-status')).toHaveText(
-    'Chữ này bạn vừa kiểm tra rồi. Bạn đổi chữ khác rồi bấm Kiểm tra nhé.',
+    'Chữ này bạn vừa kiểm tra rồi. Bạn đổi chữ khác rồi kiểm tra lại nhé.',
   );
   await expectNoScroll(page, 'after a wrong check at 360x740');
   await expect(page.locator('.english-next')).toBeHidden();
