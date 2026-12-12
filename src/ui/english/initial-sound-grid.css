@@ -131,3 +131,131 @@
     font-size: 15px;
   }
 }
+
+/* Phone landscape: the panel docks right at full height but a 360 px
+   frame leaves the item area about 248 px, and the one-column board
+   (cue, listen, letter, two picture rows, check, gloss) is far taller,
+   so the second row and the check button sat below the frame. The
+   board goes two-column like the other landscape kinds: cue, listen,
+   letter and check stacked in a narrow left column, the grid on the
+   right, and the gloss as one wrapped line underneath.
+   Pictures are sized the same way at 48 px — before this the drawn
+   picture filled its cell (~150 px) while the emoji stayed 18 px. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 12px;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] > .english-widget__body {
+    display: contents;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] > .english-cue {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    text-align: left;
+    font-size: 14px;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] > .english-listen {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] .english-sound-letter {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 0;
+    font-size: 30px;
+    text-align: left;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] .english-check {
+    grid-column: 1;
+    grid-row: 4;
+    margin-inline: 0;
+  }
+  .english-panel--asking
+    .english-widget[data-kind="same-initial-sound"]
+    .english-initial-sound-grid {
+    grid-column: 2;
+    grid-row: 2 / span 3;
+    gap: 6px;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] > .english-gloss {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    font-size: 13px;
+    line-height: 1.3;
+    text-align: left;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] .english-gloss__line {
+    display: inline;
+  }
+  .english-panel--asking .english-choice-grid.english-initial-sound-grid .kit-button {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+  }
+  .english-panel--asking .english-initial-sound-grid .english-picture-emoji {
+    font-size: 48px;
+    line-height: 1;
+  }
+  .english-panel--asking .english-initial-sound-grid .english-picture-img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+}
+
+/* Short portrait browser frames (390x664, 360x700): the panel starts
+   below the guide, so the run is about 512 px and the answered board —
+   six gloss lines under an 80 px-cell grid — scrolls. Cue and listen
+   share a row, the letter and cells shrink to the 64 px floor, and the
+   gloss wraps as one line of joined pairs instead of six lines. Tall
+   portrait phones keep the board above. */
+@media (max-width: 760px) and (orientation: portrait) and (max-height: 760px) {
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 10px;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] > .english-cue {
+    grid-column: 1;
+    text-align: left;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] > .english-listen {
+    grid-column: 2;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] > .english-widget__body,
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] > .english-gloss {
+    grid-column: 1 / -1;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] .english-sound-letter {
+    margin: 0 0 4px;
+    font-size: 32px;
+  }
+  .english-panel--asking .english-choice-grid.english-initial-sound-grid .kit-button {
+    min-height: 64px;
+    padding: 4px;
+  }
+  .english-panel--asking .english-initial-sound-grid .english-picture-img {
+    width: 48px;
+    height: 48px;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] > .english-gloss {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] .english-gloss__line {
+    display: inline;
+  }
+  .english-panel--asking
+    .english-widget[data-kind="same-initial-sound"]
+    .english-gloss__line
+    + .english-gloss__line::before {
+    content: " · ";
+  }
+}

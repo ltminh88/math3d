@@ -117,16 +117,18 @@
     min-width: 0;
     overflow-wrap: anywhere;
   }
+  /* Choice cells keep the 64 px tap-target floor in landscape too;
+     picture choices show a 48 px picture inside that cell. */
   .english-panel--asking .english-choice-grid .kit-button,
   .english-panel--asking .english-pair-column .kit-button {
-    min-height: 48px;
+    min-height: 64px;
   }
   .english-panel--asking .english-choice-grid .english-picture-choice {
-    font-size: 40px;
+    font-size: 48px;
     line-height: 1;
   }
   .english-panel--asking .english-choice-grid .english-picture-choice img {
     width: auto;
-    height: 40px;
+    height: 48px;
   }
 }

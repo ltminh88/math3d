@@ -331,3 +331,184 @@ test('initial-sound board fits on desktop-chromium 1280x720', async ({ page }, t
   );
   expect(errors).toEqual([]);
 });
+
+// Short frames the portrait/desktop tests above cannot see: phone
+// landscape (the installed app's orientation), short portrait browser
+// viewports, and a tablet landscape browser viewport whose height drops
+// under the tall-frame board. Scroll heights alone miss the landscape
+// failure — the item area scrolls inside itself while the run reports
+// no overflow — so every visible part of the board is measured by box
+// against the run's visible box. The seeded run is played once in
+// portrait; at each initial-sound round the viewport is resized through
+// every short frame for the asking and answered measurements, so the
+// other kinds are not replayed per frame.
+const SHORT_FRAMES = [
+  { width: 844, height: 390 },
+  { width: 915, height: 412 },
+  { width: 740, height: 360 },
+  { width: 667, height: 375 },
+  { width: 390, height: 664 },
+  { width: 360, height: 700 },
+  { width: 1194, height: 760 },
+] as const;
+
+interface BoardBoxes {
+  board: 'image' | 'emoji' | null;
+  images: number;
+  runScroll: number;
+  runClient: number;
+  itemScroll: number;
+  itemClient: number;
+  choices: { width: number; height: number }[];
+  emojiPx: number[];
+  imagePx: { width: number; height: number }[];
+  outside: string[];
+}
+
+async function measureBoardBoxes(page: Page): Promise<BoardBoxes> {
+  return page.evaluate(async () => {
+    await document.fonts.ready;
+    const run = document.querySelector('.english-run');
+    if (!run) throw new Error('english run missing');
+    const item = run.querySelector('.english-run__item');
+    const grid = run.querySelector('.english-initial-sound-grid');
+    const images = grid?.querySelectorAll('img').length ?? 0;
+    const frame = run.getBoundingClientRect();
+    const outside: string[] = [];
+    const parts = run.querySelectorAll(
+      '.english-run__header, .english-cue, .english-sound-letter, .english-listen, ' +
+        '.english-initial-sound-grid button, .english-check, .english-gloss__line, ' +
+        '.english-feedback, .english-run__footer button',
+    );
+    for (const part of parts) {
+      const box = part.getBoundingClientRect();
+      if (box.width === 0 || box.height === 0) continue;
+      const name = `${part.tagName.toLowerCase()}.${[...part.classList].join('.')}`;
+      if (
+        box.top < frame.top - 1 ||
+        box.bottom > frame.bottom + 1 ||
+        box.left < frame.left - 1 ||
+        box.right > frame.right + 1
+      ) {
+        outside.push(
+          `${name} ${Math.round(box.left)},${Math.round(box.top)}-` +
+            `${Math.round(box.right)},${Math.round(box.bottom)} outside run ` +
+            `${Math.round(frame.left)},${Math.round(frame.top)}-` +
+            `${Math.round(frame.right)},${Math.round(frame.bottom)}`,
+        );
+      }
+    }
+    return {
+      board: grid ? (images > 0 ? ('image' as const) : ('emoji' as const)) : null,
+      images,
+      runScroll: run.scrollHeight,
+      runClient: run.clientHeight,
+      itemScroll: item?.scrollHeight ?? 0,
+      itemClient: item?.clientHeight ?? 0,
+      choices: [...(grid?.querySelectorAll('button') ?? [])].map((button) => {
+        const box = button.getBoundingClientRect();
+        return { width: box.width, height: box.height };
+      }),
+      emojiPx: [...(grid?.querySelectorAll('.english-picture-emoji') ?? [])].map((el) =>
+        Number.parseFloat(getComputedStyle(el).fontSize),
+      ),
+      imagePx: [...(grid?.querySelectorAll('img') ?? [])].map((img) => {
+        const box = img.getBoundingClientRect();
+        return { width: box.width, height: box.height };
+      }),
+      outside,
+    };
+  });
+}
+
+test('initial-sound board fits short frames by box', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile-pixel', 'short frames measured on mobile-pixel');
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await startPlaying(page);
+  expect(await page.evaluate(() => window.__game?.enterLevel('island'))).toBe('entered');
+  await expect(page.locator('.island-panel')).toBeVisible();
+  await page.evaluate(() => window.__game?.island.start(10, 38));
+  await page.evaluate(() => {
+    const layer = document.querySelector('.level-layer');
+    const el = document.getElementById('english-test-run');
+    if (!layer || !el) throw new Error('level layer or test run missing');
+    for (const panel of layer.querySelectorAll('.island-panel')) {
+      if (panel !== el) panel.remove();
+    }
+    el.className = 'island-panel glass english-panel--asking';
+    el.style.cssText = 'z-index: 10000';
+    layer.appendChild(el);
+  });
+  await expect(page.locator('.english-run')).toBeVisible();
+  await expect.poll(() => islandAnswer(page)).not.toBeNull();
+  const total = await islandTotal(page);
+  const home = page.viewportSize() ?? { width: 412, height: 839 };
+
+  const failures: string[] = [];
+  const lines: string[] = [];
+  const boards = { asking: new Set<string>(), answered: new Set<string>() };
+  const checkFrames = async (label: string, state: 'asking' | 'answered') => {
+    for (const frame of SHORT_FRAMES) {
+      await page.setViewportSize(frame);
+      const m = await measureBoardBoxes(page);
+      if (m.board) boards[state].add(m.board);
+      const where = `${frame.width}x${frame.height} ${label} ${m.board} board ${state}`;
+      lines.push(
+        `${where}: run ${m.runScroll}/${m.runClient}, item ${m.itemScroll}/${m.itemClient}, ` +
+          `cells ${m.choices.map((c) => `${Math.round(c.width)}x${Math.round(c.height)}`).join(' ')}, ` +
+          `emoji ${m.emojiPx.map((n) => Math.round(n)).join('/')}, ` +
+          `images ${m.imagePx.map((i) => `${Math.round(i.width)}x${Math.round(i.height)}`).join('/')}`,
+      );
+      if (m.runScroll > m.runClient) {
+        failures.push(`${where}: run scrolls ${m.runScroll}/${m.runClient}`);
+      }
+      if (m.itemScroll > m.itemClient + 1) {
+        failures.push(`${where}: item area scrolls ${m.itemScroll}/${m.itemClient}`);
+      }
+      for (const out of m.outside) failures.push(`${where}: ${out}`);
+      expect(m.choices.length, `${where}: pictures on the board`).toBe(6);
+      for (const cell of m.choices) {
+        if (cell.width < 64 || cell.height < 64) {
+          failures.push(
+            `${where}: picture cell ${Math.round(cell.width)}x${Math.round(cell.height)} under 64 px`,
+          );
+        }
+      }
+      for (const px of m.emojiPx) {
+        if (px < 48) failures.push(`${where}: emoji picture ${Math.round(px)} px under 48 px`);
+      }
+      for (const img of m.imagePx) {
+        if (img.width < 48 || img.height < 48) {
+          failures.push(
+            `${where}: drawn picture ${Math.round(img.width)}x${Math.round(img.height)} under 48 px`,
+          );
+        }
+      }
+    }
+    await page.setViewportSize(home);
+  };
+
+  let done = false;
+  for (let round = 1; round <= total && !done; round += 1) {
+    const kind = (await islandAnswer(page))?.kind ?? '';
+    expect(kind, `round ${round} kind`).not.toBe('');
+    if (kind === 'same-initial-sound') {
+      await checkFrames(`round ${round}`, 'asking');
+      await answerRight(page, true);
+      await checkFrames(`round ${round}`, 'answered');
+    } else {
+      await answerRight(page, true);
+    }
+    done =
+      boards.asking.has('emoji') &&
+      boards.asking.has('image') &&
+      boards.answered.has('emoji') &&
+      boards.answered.has('image');
+    if (!done && round < total) await nextRound(page, true, round + 1);
+  }
+  expect(done, 'stage 10 seed 38 dealt both initial-sound boards').toBe(true);
+  console.log(`short-frame initial-sound boxes:\n${lines.join('\n')}`);
+  expect(failures, 'board parts outside the frame, scrolling, or under size').toEqual([]);
+  expect(errors).toEqual([]);
+});
