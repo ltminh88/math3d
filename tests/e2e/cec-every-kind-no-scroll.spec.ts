@@ -145,6 +145,12 @@ test('CEC seeded runs: all eight kinds fit without inner scrolling', async ({ pa
           `clientHeight ${measured.client} (+${measured.scroll - measured.client} px)`,
       );
     }
+    if (kind === 'same-initial-sound' || kind === 'order-words') {
+      expect(
+        measured.checkCentre,
+        `${label} ${kind} ${state}: check button present`,
+      ).not.toBeNull();
+    }
     if (measured.checkCentre) {
       const off = Math.abs(measured.checkCentre.button - measured.checkCentre.body);
       if (off > 2) {
@@ -229,13 +235,13 @@ test('CEC seeded runs: all eight kinds fit without inner scrolling', async ({ pa
   expect(errors).toEqual([]);
 });
 
-// The initial-sound board on desktop 1280×720 (R50 item 1): the run is
+// The initial-sound board on desktop 1280×720: the run is
 // only 626 px tall, and the 88 px board answered at 706 px, so short
 // wide frames get the smaller board in initial-sound-grid.css. This test
 // plays only the stage-10 seeded run and measures the board itself —
 // both shapes, asking and answered — instead of re-running all eight
 // kinds on desktop; the other kinds are covered by the phone/tablet
-// test above and were not part of the R50 ask.
+// test above, so they are not re-measured here.
 test('initial-sound board fits on desktop-chromium 1280x720', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-chromium', 'desktop only');
   const errors: string[] = [];

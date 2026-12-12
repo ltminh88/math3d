@@ -39,7 +39,7 @@
    portrait), landscape phones and daily practice are outside this query
    and keep the layout they have. */
 @media (max-width: 760px) and (orientation: portrait) {
-  .english-panel--asking .english-initial-sound-grid .kit-button {
+  .english-panel--asking .english-choice-grid.english-initial-sound-grid .kit-button {
     min-height: 80px;
     display: flex;
     align-items: center;
@@ -57,26 +57,26 @@
   }
 }
 
-/* Tablet portrait, tablet landscape and desktop, asking panel only
-   (try-tablet branch, for the iPad question in M42): the grid is 3
-   columns at every size, and the drawn picture is 88 px. The emoji is
+/* Tablet portrait, tablet landscape and desktop, asking panel only:
+   the grid is 3 columns at every size, and the drawn picture is
+   88 px. The emoji is
    72 px, not 88: a drawn SVG carries its own inner margin — rag and
    square read about 55–60 px tall inside the 88 px box, ant and
    alligator about 70–75 px — while an emoji at 88 px fills the whole
    88 px, so equal boxes read unequal. At 72 px the emoji reads the
    same size as the drawn pictures on average (measured on the iPad
-   answered board, R50 item 2). 88 px is the top of the range the repo
-   already uses for answer pictures on iPad (R148:
-   `.english-picture-choice` is clamp(56px, 12vw, 88px), "big on iPad
-   (72–88 px)"), so this board reads at the size a child already sees
-   on the other picture kinds instead of inventing a new one. Cells are
-   at least 100 px tall (88 px picture + 6 px padding each side), over
-   the 96 px floor in R48. The min-height keeps short landscape phones
+   answered board). 88 px is the top of the range already used for
+   answer pictures on iPad (`.english-picture-choice` is
+   clamp(56px, 12vw, 88px)), so this board reads at the size a child
+   already sees on the other picture kinds instead of inventing a new
+   one. Cells are at least 100 px tall (88 px picture + 6 px padding
+   each side), over a 96 px floor for these cells. The min-height
+   keeps short landscape phones
    out: they are under 600 px tall and keep their own landscape layout
    (3 columns already, pictures unsized as before — pre-existing, out
    of scope). */
 @media (min-width: 761px) and (min-height: 600px) {
-  .english-panel--asking .english-initial-sound-grid .kit-button {
+  .english-panel--asking .english-choice-grid.english-initial-sound-grid .kit-button {
     min-height: 100px;
     display: flex;
     align-items: center;
@@ -107,7 +107,7 @@
   .english-panel--asking .english-initial-sound-grid {
     gap: 6px;
   }
-  .english-panel--asking .english-initial-sound-grid .kit-button {
+  .english-panel--asking .english-choice-grid.english-initial-sound-grid .kit-button {
     min-height: 64px;
     display: flex;
     align-items: center;

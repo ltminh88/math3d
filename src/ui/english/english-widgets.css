@@ -1,3 +1,5 @@
+@import "./english-check-button.css";
+
 /* English Island run + widgets (Phase 1B): glass panel on the level overlay,
    tap-only widgets. Every choice is a kit-button (56 px min target); states
    paint through the shared tokens (--ink, --paper, --gold, --radius). */
@@ -236,15 +238,6 @@
 
 .english-prompt--picture .english-picture-emoji {
   font-size: clamp(56px, 12vw, 80px);
-}
-
-/* The check button sits inside the widget body, a plain block, so
-   align-self never centred it — it hugged the left edge on every kind
-   that has one. Block with auto inline margins centres it in the body
-   without changing its height. */
-.english-check {
-  display: block;
-  margin-inline: auto;
 }
 
 .english-gloss {
