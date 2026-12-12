@@ -78,7 +78,7 @@ export const tei = defineStrings('english-island', {
     wrongColorByText: 'Chưa đúng rồi. Bạn nghe lại câu rồi thử tô lại nhé.',
     cueColorByText: 'Nghe câu rồi chạm một màu và chạm hình của nó.',
     colorByTextSameBoard:
-      'Cách tô này vừa kiểm tra rồi. Bạn đổi màu hoặc hình rồi bấm Kiểm tra nhé.',
+      'Cách tô này vừa kiểm tra rồi. Bạn đổi màu hoặc hình rồi kiểm tra lại nhé.',
     pictureN: 'Hình {n}',
     traceDot: 'Nét {n}',
     check: 'Kiểm tra',
@@ -170,7 +170,7 @@ export const tei = defineStrings('english-island', {
     wrongColorByText: 'Not quite. Listen to the sentence again and try coloring again.',
     cueColorByText: 'Listen, then tap a color and tap its picture.',
     colorByTextSameBoard:
-      'You just checked this coloring. Change the color or picture, then tap Check.',
+      'You just checked this coloring. Change the color or picture, then check again.',
     pictureN: 'Picture {n}',
     traceDot: 'Stroke {n}',
     check: 'Check',

@@ -1,8 +1,7 @@
 // Color-by-text board (LOOK workbook): the sentence, three swatches, three things. Tap a
 // swatch (it says its color), tap a thing — it shows the chosen color — then tap
 // "Kiểm tra", which opens only for a coloring that differs from the one last checked, so a
-// double tap cannot spend two tries; a short line says why while it still
-// matches. A wrong check marks both taps (✗) without saying which half is wrong, until either
+// double tap cannot spend two tries; a short line says why while it still matches. A wrong check marks both taps (✗) without saying which half is wrong, until either
 // tap changes. A hint replays the sentence and lights the right thing, then says and lights the
 // right color; a revealed board shows the right pair neutrally, unlike a solved one.
 import type { ColorByTextItem } from '../../english/english-types';
@@ -18,6 +17,7 @@ import {
   widgetRoot,
 } from './english-widget-layout';
 import './color-by-text-board.css';
+import './color-by-text-board-compact.css';
 import { COLOR_HEX, paintEl } from './color-by-text-paint';
 export function mountColorByTextBoard(
   item: ColorByTextItem,
