@@ -91,3 +91,14 @@
     pointer-events: none;
   }
 }
+
+/* The interact prompt ("Talk to VLM", "Enter gate", "Cross the bridge") is 44 px tall under
+   700 px wide. A child taps it while walking, so it takes taps over 48 px: the padding box is
+   40 px, -4 px top and bottom gives 48 px. The look is unchanged. */
+@media (pointer: coarse) {
+  .interact::after {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+  }
+}

@@ -15,6 +15,7 @@ import {
   DEFAULT_YAW,
   snapCameraRig,
 } from './camera-rig';
+import { crossBridgeWalk } from './cross-bridge-walk';
 import { tryJump } from './player-controller';
 import { swapPlayerModel } from './player-model-swap';
 import { WorldFrameLoop } from './world-frame-loop';
@@ -120,6 +121,11 @@ export class World extends WorldSceneState implements WorldPublicApi {
       this.destination = point;
       this.waypoints = undefined;
     }
+  }
+
+  /** The "Qua cầu" button: walks across the finished bridge to the far bank. */
+  crossBridge(): void {
+    crossBridgeWalk(this);
   }
 
   nearMilo(): boolean {

@@ -161,10 +161,11 @@ test('a label in the gap between joystick and buttons stays visible', async ({
   // timeout on a slow renderer.
   test.setTimeout(360_000);
   await play(page);
-  await page.evaluate(() => window.__game?.teleport(3.5, -2));
+  // Stand 9 units from the bridge mouth: nearer than 8 the "Qua cầu" button fills this gap.
+  await page.evaluate(() => window.__game?.teleport(-4, -6));
   // Turn the camera in small steps (one big drag does not land the same way);
-  // after four the island gate label sits in the touch-controls gap.
-  for (let i = 0; i < 4; i++) {
+  // after three the island gate label sits in the touch-controls gap.
+  for (let i = 0; i < 3; i++) {
     await dragYaw(page, 50);
     await page.evaluate(() => window.__game?.settleCamera());
     await page.waitForTimeout(500);
@@ -196,4 +197,31 @@ test('a label in the gap between joystick and buttons stays visible', async ({
     const h = Math.min(label.y + label.height, kid.y + kid.height) - Math.max(label.y, kid.y);
     expect(w <= 0 || h <= 0, `label overlaps ${kid.id}`).toBe(true);
   }
+});
+
+test('the island gate label hides under the cross-bridge button', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'tablet-portrait', 'touch-controls layout is portrait-only');
+  // Boots the game and then turns the camera, like the gap test above.
+  test.setTimeout(360_000);
+  await play(page);
+  // Beside the bridge mouth the button shows, in the gap where the label would land.
+  await page.evaluate(() => window.__game?.teleport(3.5, -2));
+  for (let i = 0; i < 4; i++) {
+    await dragYaw(page, 50);
+    await page.evaluate(() => window.__game?.settleCamera());
+    await page.waitForTimeout(500);
+  }
+  await expect(page.locator('#interact')).toBeVisible();
+  await expect(page.locator('#interact')).toContainText('Qua cầu');
+  // The labels are laid out on world frames; without these the check could read the
+  // layout of the drag before, where the joystick hides the label instead.
+  await page.evaluate(async () => {
+    for (let i = 0; i < 12; i++) await new Promise((done) => requestAnimationFrame(done));
+  });
+  const check = await labelCheck(page);
+  await page.screenshot({ path: testInfo.outputPath('world-labels-cross-bridge.png') });
+  expect(check.blockers.map((b) => b.id)).toContain('interact');
+  expect(check.overlaps, `labels overlapping HUD: ${JSON.stringify(check.overlaps)}`).toEqual([]);
+  expect(check.labels.map((l) => l.id)).not.toContain('gate-island-label');
+  expect(check.labels.map((l) => l.id)).toContain('milo-label');
 });
