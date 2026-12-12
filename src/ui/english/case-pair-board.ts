@@ -17,6 +17,7 @@ import {
   widgetRoot,
 } from './english-widget-layout';
 import './case-pair-board.css';
+import './case-pair-board-compact.css';
 
 export function mountCasePairBoard(
   item: CasePairItem,
