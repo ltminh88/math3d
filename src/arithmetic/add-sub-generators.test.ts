@@ -639,13 +639,23 @@ describe('arithmetic generators', () => {
   });
 });
 
-/** Big-number word-problem contexts (le, 22/11, review of #51; R137 narrows add/sub
- *  to school / home / market): a word problem with any number ≥ 1000 belongs to
- *  one of those places — never to one child's marbles, sweets or fish. Small
- *  numbers keep the personal nouns. */
+/** Big-number word-problem contexts: a word problem with any number ≥ 1000 belongs
+ *  to a place that can hold that many — a school, a library, a shop, a warehouse,
+ *  a farm, a factory — never to one child's marbles or flowers. Small numbers keep
+ *  the personal nouns. */
 const WP_SKILLS = ['add-sub-1000-wp', 'add-sub-10000-wp', 'add-sub-100000-wp'] as const;
-const BIG_MARKERS = ['Trường', 'Nhà', 'Chợ'];
-const PERSONAL_NOUNS = ['viên bi', 'cái kẹo', 'bông hoa', 'quả táo', 'con cá'];
+const BIG_MARKERS = [
+  'Trường',
+  'Thư viện',
+  'Nhà sách',
+  'Cửa hàng trái cây',
+  'Siêu thị',
+  'Kho',
+  'Vựa trái cây',
+  'Nông trại',
+  'Nhà máy',
+];
+const PERSONAL_NOUNS = ['viên bi', 'bông hoa'];
 
 /** The numbers in a rendered story (SGK grouping spaces stripped first). */
 function renderedNumbers(text: string): number[] {
