@@ -10,6 +10,7 @@ import {
   sanitizeGameMeta,
 } from './progress-repository';
 import { metaSessionCountKey } from './save-schema';
+import { inTransaction } from './store-transaction';
 
 // The store's public paths check a balance before they spend, so nothing reaches these last
 // guards in normal play. They are what stands between a bad caller or a damaged row and a
@@ -33,17 +34,9 @@ const delta = (over: Partial<SessionDelta>): SessionDelta => ({
 
 type Db = Awaited<ReturnType<typeof openDb>>;
 
-async function apply(db: Db, over: Partial<SessionDelta>): Promise<void> {
-  const tx = db.transaction(ALL_STORES, 'readwrite');
-  try {
-    await applyDelta(tx, delta(over), { now: 5000, sessionNo: 1 });
-    await tx.done;
-  } catch (error) {
-    tx.abort();
-    await tx.done.catch(() => undefined);
-    throw error;
-  }
-}
+/** The delta applied the way the store applies it: one transaction, aborted on a throw. */
+const apply = (db: Db, over: Partial<SessionDelta>): Promise<void> =>
+  inTransaction(db, (tx) => applyDelta(tx, delta(over), { now: 5000, sessionNo: 1 }));
 
 describe('the wallet never goes below zero', () => {
   it('refuses to spend more coins than the wallet holds, and keeps the wallet', async () => {
@@ -75,6 +68,23 @@ describe('the wallet never goes below zero', () => {
     await db.put('wallet', { profileId: PROFILE, coins: 9, eCoins: 3, xp: 0 });
     await apply(db, { eCoins: -3 });
     expect((await db.get('wallet', PROFILE))?.eCoins).toBe(0);
+    db.close();
+  });
+
+  it('a refused spend takes the progress of the same session back with it', async () => {
+    const db = await openDb();
+    await db.put('wallet', { profileId: PROFILE, coins: 5, eCoins: 0, xp: 0 });
+    await expect(
+      apply(db, {
+        coins: -6,
+        xp: 20,
+        facts: { 'mul:2x3': { a: 2, c: 1, ms: 9000, box: 2, seenAt: 5000 } },
+        levels: { bridge: { stars: 2, bestScore: 80 } },
+      }),
+    ).rejects.toThrow('Wallet cannot go negative');
+    expect(await db.getAll('factStats')).toEqual([]);
+    expect(await db.getAll('levelProgress')).toEqual([]);
+    expect(await db.get('wallet', PROFILE)).toMatchObject({ coins: 5, xp: 0 });
     db.close();
   });
 
