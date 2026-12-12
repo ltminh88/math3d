@@ -1,13 +1,15 @@
-// A lesson drills its own unit: true/false, the sentence board, the sentence builder and
-// place-sticker take at least half of what they show from the lesson's LOOK unit, and the rest
-// from earlier units (the last lesson's activity phrases name no placeable thing, so its
-// place-sticker round reviews earlier ones).
+// A lesson drills its own unit: true/false, the sentence board, the sentence builder,
+// place-sticker and color-by-text take at least half of what they show from the lesson's LOOK
+// unit, and the rest from earlier units (the last lesson's activity phrases name no placeable
+// thing, so its place-sticker round reviews earlier ones; color-by-text only runs in lessons
+// whose unit teaches a thing to color).
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../../learning/seeded-rng';
 import { generateItem } from '../../engine/item-generators';
 import type { EnglishItem, EnglishItemKind, EnglishSkillId } from '../../english-types';
 import { lookWordByName } from '../look/look-units';
 import { bankWordsIn } from './look-wb-bank-words';
+import { COLOR_BY_TEXT_UNITS } from './look-wb-kind-support';
 import { lookUnitWords } from './look-wb-known-words';
 import { LOOK_WB_STAGE_TABLE } from './look-wb-stage-table';
 import { TRUE_FALSE_OBJECT_WORDS } from './look-wb-true-false-objects';
@@ -51,6 +53,8 @@ function ownShare(stage: number, unit: number, skillId: EnglishSkillId, kind: En
       hits.push(usesOwn(item.cards.join(' '), own));
     } else if (item.kind === 'place-sticker') {
       hits.push(usesOwn(item.instruction, own));
+    } else if (item.kind === 'color-by-text') {
+      hits.push(usesOwn(item.sentence, own));
     }
   }
   return hits.filter(Boolean).length / hits.length;
@@ -61,10 +65,11 @@ const KINDS: readonly [EnglishSkillId, EnglishItemKind][] = [
   ['en-lwb-sentence-match', 'match-pairs'],
   ['en-lwb-sentence-builder', 'sentence-builder'],
   ['en-lwb-place-sticker', 'place-sticker'],
+  ['en-lwb-color-by-text', 'color-by-text'],
 ];
 
 describe('LOOK workbook lessons drill their own unit', () => {
-  it('takes at least half its true/false, sentence board, builder and place-sticker content from the lesson unit', () => {
+  it('takes at least half its true/false, sentence board, builder, place-sticker and color-by-text content from the lesson unit', () => {
     const report: string[] = [];
     for (const { stage, unit } of LESSONS) {
       for (const [skillId, kind] of KINDS) {
@@ -74,7 +79,8 @@ describe('LOOK workbook lessons drill their own unit', () => {
         // the activity-phrase unit has no placeable thing of its own either.
         const floor =
           (kind === 'true-false' && ownObjects(unit).length === 0) ||
-          (kind === 'place-sticker' && unit === 12)
+          (kind === 'place-sticker' && unit === 12) ||
+          (kind === 'color-by-text' && !COLOR_BY_TEXT_UNITS.includes(unit))
             ? 0
             : MIN_OWN_SHARE;
         expect(share, `U${unit} (stage ${stage}) ${kind}`).toBeGreaterThanOrEqual(floor);

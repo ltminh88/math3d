@@ -80,6 +80,11 @@ async function answerRight(page: Page, press: Press): Promise<void> {
       await press(page.locator(`.english-ps-place[data-place-index="${expected.place}"]`));
       await press(page.locator('.english-ps-check'));
       return;
+    case 'color-by-text':
+      await press(page.locator(`.english-cbt-swatch[data-color-index="${expected.color}"]`));
+      await press(page.locator(`.english-cbt-object[data-object-index="${expected.object}"]`));
+      await press(page.locator('.english-cbt-check'));
+      return;
     default:
       throw new Error(`no answer helper for ${expected.kind}`);
   }
@@ -113,7 +118,7 @@ test('workbook stage 2 (U1) plays its lesson script to the end', async ({ page }
     'listen-pick-picture',
     'fill-pattern',
     'order-words',
-    'match-pairs',
+    'color-by-text',
     'true-false',
     'letter-pick',
     'sentence-builder',
