@@ -2,8 +2,11 @@
 // scrolling inside it — on the phone in portrait and on the tablet in
 // portrait, while asking and after the right answer (the gloss lines and
 // the praise sentence are showing then, which is the tall state). A
-// second test at the bottom of this file covers the initial-sound board
-// alone on desktop-chromium 1280×720, whose run is only 626 px tall.
+// A desktop test covers the initial-sound board alone on
+// desktop-chromium 1280×720, whose run is only 626 px tall, and a
+// short-frame test at the bottom of this file measures that board by
+// box on phone landscape, short portrait browser viewports and a
+// tablet landscape browser viewport.
 //
 // The older no-scroll spec stops a stage as soon as its target kind has
 // been seen, so a kind that only turns up later in the run was never
@@ -352,10 +355,14 @@ const SHORT_FRAMES = [
   { width: 915, height: 412, scrolls: false },
   { width: 740, height: 360, scrolls: false },
   { width: 667, height: 375, scrolls: false },
+  { width: 700, height: 375, scrolls: false },
+  { width: 667, height: 331, scrolls: false },
   { width: 640, height: 360, scrolls: false },
   { width: 568, height: 320, scrolls: true },
   { width: 390, height: 664, scrolls: false },
   { width: 360, height: 700, scrolls: false },
+  { width: 360, height: 740, scrolls: false },
+  { width: 360, height: 780, scrolls: false },
   { width: 1194, height: 760, scrolls: false },
 ] as const;
 
@@ -513,14 +520,16 @@ test('initial-sound board fits short frames by box', async ({ page }, testInfo) 
   const failures: string[] = [];
   const lines: string[] = [];
   const boards = { asking: new Set<string>(), answered: new Set<string>() };
-  let letterSeen = false;
   const checkFrames = async (label: string, state: 'asking' | 'answered') => {
     for (const frame of SHORT_FRAMES) {
       await page.setViewportSize(frame);
       const m = await measureBoardBoxes(page);
       if (m.board) boards[state].add(m.board);
       const where = `${frame.width}x${frame.height} ${label} ${m.board} board ${state}`;
-      if (m.found.letter) letterSeen = true;
+      // The seeded boards show the letter; a hear-only board dealt by a
+      // seed change has no letter element and goes red here, so the
+      // coverage note is revisited instead of silently shrinking.
+      expect(m.found.letter, `${where}: letter found`).toBe(true);
       lines.push(
         `${where}: run ${m.runScroll}/${m.runClient} w${m.runScrollW}/${m.runClientW}, ` +
           `item ${m.itemScroll}/${m.itemClient} w${m.itemScrollW}/${m.itemClientW}, ` +
@@ -529,9 +538,7 @@ test('initial-sound board fits short frames by box', async ({ page }, testInfo) 
           `images ${m.imagePx.map((i) => `${Math.round(i.width)}x${Math.round(i.height)}`).join('/')}`,
       );
       // Every part must be found before it is measured: a missing part
-      // used to be skipped silently because its box is zero-sized. The
-      // letter is the one legitimate absence (the hear-only form hides
-      // it), so it is tracked across boards instead of asserted here.
+      // used to be skipped silently because its box is zero-sized.
       for (const part of ['cue', 'listen', 'check']) {
         expect(m.found[part], `${where}: ${part} found`).toBe(true);
       }
@@ -564,6 +571,9 @@ test('initial-sound board fits short frames by box', async ({ page }, testInfo) 
         }
         for (const out of m.outside) failures.push(`${where}: ${out}`);
       } else {
+        if (m.runScroll > m.runClient) {
+          failures.push(`${where}: run scrolls ${m.runScroll}/${m.runClient}`);
+        }
         // The scrolling frame still keeps every board part inside the
         // run sideways; the feedback line is squeezed out sideways by
         // the footer at this width on every kind, so it is not counted.
@@ -586,6 +596,24 @@ test('initial-sound board fits short frames by box', async ({ page }, testInfo) 
         if (img.width < 48 || img.height < 48) {
           failures.push(
             `${where}: drawn picture ${Math.round(img.width)}x${Math.round(img.height)} under 48 px`,
+          );
+        }
+      }
+      // Pictures read the same size: emoji and drawn pictures may differ
+      // by the deliberate compensation for a drawn picture's inner
+      // margin (at most 8 px on these frames), never by one filling its
+      // cell, and none grows past the short-frame size.
+      const picturePx = [...m.emojiPx, ...m.imagePx.map((i) => Math.max(i.width, i.height))];
+      if (picturePx.length > 0) {
+        const spread = Math.max(...picturePx) - Math.min(...picturePx);
+        if (spread > 8) {
+          failures.push(
+            `${where}: picture sizes ${picturePx.map((n) => Math.round(n)).join('/')} differ by ${Math.round(spread)} px`,
+          );
+        }
+        if (Math.max(...picturePx) > 56) {
+          failures.push(
+            `${where}: picture ${Math.round(Math.max(...picturePx))} px over the 56 px short-frame size`,
           );
         }
       }
@@ -612,10 +640,6 @@ test('initial-sound board fits short frames by box', async ({ page }, testInfo) 
     if (!done && round < total) await nextRound(page, true, round + 1);
   }
   expect(done, 'stage 10 seed 38 dealt both initial-sound boards').toBe(true);
-  // Both seeded boards show the letter, so the hear-only form (letter
-  // hidden) is not measured by this run; if the seed ever deals it,
-  // this goes red and the coverage note must be revisited.
-  expect(letterSeen, 'seeded boards show the letter (hear-only form not dealt)').toBe(true);
   console.log(`short-frame initial-sound boxes:\n${lines.join('\n')}`);
   expect(failures, 'board parts outside the frame, scrolling, or under size').toEqual([]);
   expect(errors).toEqual([]);
