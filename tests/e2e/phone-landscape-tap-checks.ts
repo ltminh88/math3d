@@ -127,8 +127,6 @@ export async function answerWorkbookRight(page: Page, root: Locator, press: Pres
     await press(root.locator(`.english-cbt-swatch[data-color-index="${expected.color}"]`));
     await press(root.locator(`.english-cbt-object[data-object-index="${expected.object}"]`));
     await press(root.locator('.english-cbt-check'));
-    await press(root.locator(`.english-vc-option[data-option-index="${expected.index}"]`));
-    await press(root.locator('.english-vc-check'));
   } else if (expected.kind === 'case-pair') {
     await press(root.locator(`.english-cp-option[data-option-index="${expected.index}"]`));
     await press(root.locator('.english-cp-check'));

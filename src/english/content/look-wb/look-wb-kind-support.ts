@@ -25,7 +25,6 @@ export const SENTENCE_BUILDER_FIRST_STAGE = 2;
 /** Units whose lesson runs color-by-text in the sentence-match round. */
 export const COLOR_BY_TEXT_UNITS: readonly number[] = [1, 2, 5, 6, 8, 9, 10, 11];
 
-
 /** Reviews whose first spelling round is case-pair. */
 export const CASE_PAIR_REVIEW_STAGES: readonly number[] = [4, 7, 10];
 

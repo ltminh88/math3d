@@ -111,19 +111,6 @@ export interface ColorByTextItem {
   readonly answerObject: number;
 }
 
-/**
- * Hear or read the value prompt ("Who is kind?"), tap the one drawn scene that shows that
- * value, then tap Check. `options[answer]` shows it; each option's word is its focus word.
- */
-  readonly skillId: EnglishSkillId;
-  readonly source: EnglishItemSource;
-  readonly prompt: string;
-  readonly value: string;
-  readonly hint: string;
-  readonly options: readonly EnglishPictureChoice[];
-  readonly answer: number;
-}
-
 /** See one uppercase letter, tap its lowercase among four, then tap Check. */
 export interface CasePairItem {
   readonly kind: 'case-pair';

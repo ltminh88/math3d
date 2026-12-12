@@ -137,13 +137,6 @@ export function colorByTextOk(v: Record<string, unknown>): boolean {
   return isIndexOf(v.answerColor, v.colors.length) && isIndexOf(v.answerObject, v.objects.length);
 }
 
-/** Value-check: a prompt, value and hint, 3–4 unlike scene options, the answer index. */
-  if (!isNonEmptyString(v.prompt) || !isNonEmptyString(v.value) || !isNonEmptyString(v.hint))
-    return false;
-  if (!pictureRowsOk(v.options)) return false;
-  return isIndexOf(v.answer, v.options.length);
-}
-
 /** Case-pair: a prompt, one lowercase target letter, its key word, 4 letter choices. */
 export function casePairOk(v: Record<string, unknown>): boolean {
   if (!isNonEmptyString(v.prompt) || !isNonEmptyString(v.keyWord)) return false;

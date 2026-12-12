@@ -48,7 +48,6 @@ function glossCandidates(item: EnglishItem): readonly string[] {
         ...item.colors.map((color) => color.word),
         ...item.objects.map((object) => object.word),
       ];
-      return [item.value, ...item.options.map((option) => option.word)];
     case 'case-pair':
       return [item.keyWord];
   }
@@ -92,9 +91,6 @@ export function glossesFor(item: EnglishItem): { word: string; vi: string }[] {
     if (!key) continue;
     const vi = verbSenseGloss(key, text) ?? byWord.get(key);
     if (vi && !out.some((g) => g.word === key)) out.push({ word: key, vi });
-  }
-  // The value word is taught by the round itself, so its gloss leads.
-    out.unshift({ word: item.value, vi: VALUE_WORDS[item.value] as string });
   }
   // The letter pair itself leads the gloss, then its key word.
   if (item.kind === 'case-pair') {
@@ -147,7 +143,6 @@ export function speakTextFor(item: EnglishItem): string {
       return item.instruction;
     case 'color-by-text':
       return item.sentence;
-      return item.prompt;
     case 'case-pair':
       return item.prompt;
   }

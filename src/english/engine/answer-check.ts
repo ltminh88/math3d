@@ -162,9 +162,6 @@ export function checkAnswer(item: EnglishItem, attempt: EnglishAttempt): Checked
         item.colors.length,
       );
     }
-      const correct = attempt.index === item.answer;
-      return { correct, wrongPickIndex: correct ? null : attempt.index };
-    }
     case 'case-pair': {
       if (attempt.kind !== 'case-pair') throw new Error('checkAnswer: kind mismatch');
       const correct = attempt.index === item.answer;
