@@ -106,7 +106,9 @@
   .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] {
     gap: 4px 10px;
   }
-  .english-panel--asking .english-run > .english-feedback {
+  .english-panel--asking
+    .english-run:has(.english-widget[data-kind="place-sticker"])
+    > .english-feedback {
     font-size: 13px;
     line-height: 1.25;
   }
