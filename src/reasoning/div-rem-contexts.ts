@@ -1,8 +1,7 @@
 // Story contexts for div-rem-floor (M1): the same division with remainder as packing
 // boxes, sharing into groups, or cutting a rope. Each context carries the nouns
-// that fit its frame — groups leave out live animals, rope needs no noun at all
+// that fit its frame — boxes and groups leave out live animals, rope needs no noun at all
 // (its story counts centimetres, not things).
-import { GENERIC_NOUNS } from './reasoning-distractors';
 import type { WpContext } from './word-problem-contexts';
 
 /** Nouns that fit a box, basket or group — never a live animal (R319 B6:
@@ -31,7 +30,7 @@ export const GROUP_NOUNS = [
 export const BOX_NOUNS = GROUP_NOUNS.filter((n) => n !== 'i:flower' && n !== 'i:book');
 
 export const WP_DIV_REM_FLOOR: readonly WpContext[] = [
-  { key: 'divRemFloor', nouns: GENERIC_NOUNS, lesson: 'T1 B25' },
+  { key: 'divRemFloor', nouns: BOX_NOUNS, lesson: 'T1 B25' },
   { key: 'divRemFloorGroups', nouns: GROUP_NOUNS, lesson: 'T1 B25' },
   { key: 'divRemFloorRope', nouns: ['i:rope'], lesson: 'T1 B25' },
 ];

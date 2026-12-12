@@ -5,28 +5,16 @@
 // Dynamically imported from practice-run.ts, so the widgets, the speaker and
 // their CSS stay out of the daily dialog's chunk until the first English item.
 import './english-widgets.css';
-import type { EnglishAttempt } from '../../english/engine/answer-check';
-import { checkAnswer } from '../../english/engine/answer-check';
-import { englishWrongFeedback } from '../../english/engine/english-wrong-feedback';
 import type { EnglishSkillId } from '../../english/english-types';
-import {
-  COINS_PER_CORRECT,
-  englishCoinsPopText,
-  questionReward,
-  traceTier,
-} from '../../learning/scoring';
 import type { Rng } from '../../learning/seeded-rng';
-import type { QuestionOutcome } from '../../learning/session-recorder';
 import { StepMissBudget } from '../../levels/shared/step-miss-budget';
 import { appSettings } from '../../store/app-settings';
-import { activeLearner } from '../active-learner';
-import { td } from '../daily-practice-strings';
 import { skillItemHtml } from '../daily-skill-item';
 import { gameState } from '../game-state';
 import { byId } from '../icons';
 import { announce } from '../kit/aria-announcer';
 import { drawDailyEnglishItem } from './english-daily-item-draw';
-import { englishDailyOutcome } from './english-daily-outcome';
+import { type EnglishDailyItemCallbacks, englishDailyHooks } from './english-daily-item-hooks';
 import {
   dailySpeaker,
   dailyWidgetSpeech,
@@ -36,18 +24,10 @@ import {
 import { kindTraits } from './english-kind-traits';
 import { setEnglishRunLive } from './english-run';
 import { tei } from './english-strings';
-import type { EnglishWidget, EnglishWidgetHooks } from './english-widget-layout';
+import type { EnglishWidget } from './english-widget-layout';
 import { mountWidget } from './english-widget-mount';
 
-export interface EnglishDailyItemCallbacks {
-  /** The item is finished (solved or revealed): record it and pay the per-answer coins. */
-  onAnswered(outcome: QuestionOutcome): void;
-  /** The child asked for the next item (or the results, on the last one). */
-  onNext(): void;
-  /** The child left mid-item (unfinished: nothing is recorded for it). */
-  onLeave(): void;
-}
-
+export type { EnglishDailyItemCallbacks } from './english-daily-item-hooks';
 /** Body HTML for the item: the shared daily chrome with the English badge. */
 export function englishItemHtml(index: number, total: number, alreadyCounted: boolean): string {
   return skillItemHtml(index, total, alreadyCounted, `🇬🇧 ${tei('dailyBadge')}`);
@@ -72,10 +52,6 @@ export function mountEnglishDailyItem(opts: {
   const { item, fingerprint } = drawDailyEnglishItem(skillId, box, rng, seen, previous, shown);
   const budget = new StepMissBudget();
   const startedAt = performance.now();
-  const wrongAnswers: number[] = [];
-  /** R289: failed trace drags never reach the budget — counted here for the tier. */
-  let traceMisses = 0;
-  let recorded = false;
   let widget: EnglishWidget | null = null;
 
   const root = byId('dialog-content');
@@ -99,95 +75,20 @@ export function mountEnglishDailyItem(opts: {
   if (signal.aborted) disposeDailySpeaker();
   else signal.addEventListener('abort', disposeDailySpeaker, { once: true });
 
-  // The finish chrome mirrors daily-skill-item.ts: record once (solved or
-  // revealed), pay the tiered E coins on a solve, then show Next.
-  const finish = (correct: boolean): void => {
-    if (recorded) return;
-    recorded = true;
-    const result = budget.result();
-    // R289/R290: the tier reads missCount — the shared traceTier (scoring.ts)
-    // is also used by the English island round (a demo-assisted trace pays
-    // nothing, like on the island).
-    const { missCount, firstTry } = traceTier({
-      budgetMisses: result.misses,
-      traceMisses,
-      isTrace: item.kind === 'trace-letter',
-      usedHint: result.usedHint,
-      firstTry: result.firstTry,
-    });
-    const outcome = englishDailyOutcome({
-      skillId,
-      kind: item.kind,
-      learner: activeLearner(),
-      ms: Math.round(performance.now() - startedAt),
-      correct,
-      firstTry,
-      usedHint: result.usedHint,
-      wrongAnswers,
-      missCount,
-      seenFingerprint: fingerprint,
-    });
-    cb.onAnswered(outcome);
-    say(tei(correct ? 'correct' : 'revealed'), correct ? 'success' : 'gentle');
-    hintButton.disabled = true;
-    clearLive();
-    if (correct) {
-      gameState.audio.correct();
-    } else gameState.audio.hint();
-    nextButton.hidden = false;
-    nextButton.textContent = isLast ? td('seeResult') : td('next');
-    if (correct) {
-      // R289: the pop shows the E coins actually paid — 2 on a second try,
-      // nothing at the zero tier. It must be appended AFTER the label above:
-      // setting textContent wipes every child, pop included.
-      const reward = questionReward(outcome, { xp: 0, coins: COINS_PER_CORRECT });
-      if (reward.coins > 0) {
-        const pop = document.createElement('b');
-        pop.className = 'reward-pop';
-        pop.textContent = englishCoinsPopText(reward.coins);
-        nextButton.append(pop);
-        pop.addEventListener('animationend', () => pop.remove());
-      }
-    }
-    nextButton.focus({ preventScroll: true });
-  };
-
-  const hooks: EnglishWidgetHooks = {
-    onAttempt: (attempt: EnglishAttempt) => {
-      if (attempt.kind === 'trace-letter') traceMisses += attempt.misses;
-      const checked = checkAnswer(item, attempt);
-      if (checked.correct) return { correct: true, reveal: false };
-      if (checked.wrongPickIndex !== null) wrongAnswers.push(checked.wrongPickIndex);
-      if (budget.miss()) {
-        widget?.revealAnswer();
-        widget?.showGloss();
-        hintButton.disabled = true;
-        finish(false);
-        return { correct: false, reveal: true };
-      }
-      say(tei(englishWrongFeedback(item)), 'gentle');
-      hintButton.disabled = false;
-      gameState.audio.hint();
-      return { correct: false, reveal: false };
-    },
-    onSolved: () => {
-      widget?.showGloss();
-      finish(true);
-    },
-    // R246 (3): the pad reports a demo-assisted finish — same as the island
-    // run: the round is recorded as hint-assisted, never first-try.
-    onHintUsed: () => {
-      budget.noteAssisted();
-      setEnglishRunLive({
-        round: 1,
-        total: 1,
-        done: false,
-        skillId,
-        item,
-        hintRung: Math.max(budget.hint.rung, 1),
-      });
-    },
-  };
+  const hooks = englishDailyHooks({
+    item,
+    skillId,
+    isLast,
+    fingerprint,
+    budget,
+    startedAt,
+    hintButton,
+    nextButton,
+    say,
+    clearLive,
+    widget: () => widget,
+    cb,
+  });
   // Tier 3 listen-only: hide the word once audio exists for it (as on the island).
   const hideWord =
     item.kind === 'listen-pick-picture' &&
