@@ -1,5 +1,6 @@
-/* Place-sticker board: the command, three sticker buttons, three place buttons and the 64 px
-   "Kiểm tra" button. Every tap target is at least 64 px; a wrong placing shows ✗ on both taps,
+/* Place-sticker board: the command, three sticker buttons, three place buttons and the
+   "Kiểm tra" button (64 px here, 56 px in the compact low-frame layout in
+   place-sticker-board-compact.css). Cells are at least 64 px; a wrong placing shows ✗ on both taps,
    so colour is never the only cue. A revealed pair uses a neutral dashed blue, not the green of
    a solved one; a hinted place or sticker keeps a steady outline after its pulse. */
 .english-ps-command {
@@ -166,77 +167,6 @@
   font-size: 15px;
   font-weight: 700;
   line-height: 1.35;
-}
-
-/* Inside the asking panel on a low frame the board goes compact, like the
-   other kinds: the panel a phone (or a tablet in landscape) gives it is far
-   shorter than the full screen, and every state (wrong check with its status
-   line, solved or revealed with the gloss) must fit without scrolling. Cells
-   stay at least 64 px. A tall frame (tablet in portrait) keeps the regular
-   size above: there is room, and shrinking there only makes it worse. */
-@media (max-height: 900px) {
-  .english-panel--asking .english-run:has(.english-ps-command) {
-    gap: 6px;
-    padding: 8px 12px;
-  }
-  .english-panel--asking .english-widget[data-kind="place-sticker"] {
-    gap: 6px;
-  }
-  .english-panel--asking .english-widget[data-kind="place-sticker"] .english-cue {
-    font-size: 15px;
-    line-height: 1.3;
-  }
-  .english-panel--asking .english-ps-command {
-    margin-bottom: 6px;
-    font-size: 20px;
-    line-height: 1.25;
-  }
-  .english-panel--asking .english-ps-tray,
-  .english-panel--asking .english-ps-scene {
-    margin-bottom: 8px;
-  }
-  .english-panel--asking .english-ps-tray .english-ps-sticker,
-  .english-panel--asking .english-ps-scene .english-ps-place {
-    min-height: 64px;
-    padding: 4px;
-    gap: 1px;
-  }
-  .english-panel--asking .english-ps-sticker .english-picture-emoji,
-  .english-panel--asking .english-ps-place .english-picture-emoji {
-    font-size: 32px;
-  }
-  .english-panel--asking .english-ps-sticker .english-picture-img,
-  .english-panel--asking .english-ps-place .english-picture-img {
-    width: 32px;
-  }
-  .english-panel--asking .english-ps-sticker .english-word,
-  .english-panel--asking .english-ps-place .english-word {
-    font-size: 15px;
-    line-height: 1.2;
-  }
-  .english-panel--asking .english-ps-placed {
-    min-height: 24px;
-    font-size: 22px;
-  }
-  .english-panel--asking .english-ps-placed .english-picture-img {
-    width: 22px;
-  }
-  .english-panel--asking .english-widget .english-check.english-ps-check {
-    min-height: 56px;
-    font-size: 20px;
-  }
-  .english-panel--asking .english-ps-status {
-    font-size: 14px;
-    line-height: 1.3;
-  }
-  /* The gloss pairs sit in two columns so six lines take three rows. */
-  .english-panel--asking .english-widget[data-kind="place-sticker"] .english-gloss:not([hidden]) {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 12px;
-    font-size: 14px;
-    line-height: 1.3;
-  }
 }
 
 /* One feedback area at every size: inside the asking panel the status line

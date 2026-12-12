@@ -1,10 +1,9 @@
-// Place-sticker board (LOOK workbook): the command, a tray of three stickers and a scene of
-// three places. Tap a sticker, tap a place — the sticker shows in that place — then tap
-// "Kiểm tra", which opens only for a placing that differs from the one last checked, so a double
-// tap cannot spend two tries; a short line says why while it still matches. A wrong check marks
-// both taps (✗) without saying which half is wrong, until either tap changes. A hint replays the
-// command and lights the right place, then the right sticker. A revealed board shows the right
-// pair in a neutral style, unlike a solved one.
+// Place-sticker board (LOOK workbook): the command, three stickers and three places. Tap a sticker,
+// tap a place — the sticker shows in that place — then tap "Kiểm tra", which opens only for a
+// placing that differs from the one last checked, so a double tap cannot spend two tries; a short
+// line says why while it still matches. A wrong check marks both taps (✗) without saying which half
+// is wrong, until either tap changes. A hint replays the command and lights the right place, then
+// the right sticker. A revealed board shows the right pair in a neutral style, unlike a solved one.
 import type { PlaceStickerItem } from '../../english/english-types';
 import { createUiButton } from '../kit/ui-button';
 import { pictureEl } from './english-picture';
@@ -18,6 +17,7 @@ import {
   widgetRoot,
 } from './english-widget-layout';
 import './place-sticker-board.css';
+import './place-sticker-board-compact.css';
 
 export function mountPlaceStickerBoard(
   item: PlaceStickerItem,
