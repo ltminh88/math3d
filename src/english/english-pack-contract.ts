@@ -10,6 +10,7 @@ import {
   matchPairsVariantOk,
   orderWordsVariantOk,
   pictureFillOk,
+  placeStickerOk,
   sentenceBuilderOk,
   wordSearchOk,
 } from './english-pack-shape-checks';
@@ -152,6 +153,8 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
       return wordSearchOk(v);
     case 'sentence-builder':
       return sentenceBuilderOk(v);
+    case 'place-sticker':
+      return placeStickerOk(v);
     default:
       return false;
   }

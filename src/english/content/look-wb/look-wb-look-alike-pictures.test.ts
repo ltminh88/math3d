@@ -11,7 +11,13 @@ import { lookWbUnitForStage } from './look-wb-units';
 
 const STAGES = Array.from({ length: LOOK_WB_LAST_STAGE }, (_, i) => i + 1);
 const SEEDS = 200;
-const BOARD_KINDS = ['match-pairs', 'listen-pick-picture', 'true-false', 'fill-pattern'];
+const BOARD_KINDS = [
+  'match-pairs',
+  'listen-pick-picture',
+  'true-false',
+  'fill-pattern',
+  'place-sticker',
+];
 
 const pictureOf = (word: string): string | undefined =>
   lookWordByName(word)?.picture ?? lookWordByName(word.replace(/s$/, ''))?.picture ?? undefined;
@@ -62,6 +68,11 @@ function confusablePictures(item: EnglishItem): string[] {
         p && item.picture && confusable(p, item.picture) ? [`${tag(item.picture)}~${tag(p)}`] : [],
       );
     }
+    case 'place-sticker':
+      return [
+        ...pairs(item.stickers.map((s) => s.picture)),
+        ...pairs(item.places.map((place) => place.picture)),
+      ];
     case 'true-false': {
       // A false sentence names a thing that is not on the card; its picture must not be either.
       const named = /^(?:It's a|There's a) (.+)\.$/.exec(item.sentence)?.[1];
@@ -97,7 +108,7 @@ const show = (item: EnglishItem): string =>
   JSON.stringify(item.kind === 'match-pairs' ? item.pairs.map((p) => p.word) : item);
 
 describe('LOOK workbook boards: no two pictures a child could mix up', () => {
-  it('over every stage × 200 seeds of match, listen, true-false, sentence match and picture fill', () => {
+  it('over every stage × 200 seeds of match, listen, true-false, sentence match, picture fill and place-sticker', () => {
     const leaks: string[] = [];
     for (const stage of STAGES) {
       for (const item of boardItems(stage)) {

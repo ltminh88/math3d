@@ -1,6 +1,6 @@
-// Item shapes of the LOOK workbook's two larger kinds: find the words in a letter grid, and build
-// a sentence from word cards.
-import type { EnglishItemSource, EnglishSkillId } from './english-types';
+// Item shapes of the LOOK workbook's larger kinds: find the words in a letter grid, build a
+// sentence from word cards, and put a sticker in the commanded place.
+import type { EnglishItemSource, EnglishPictureChoice, EnglishSkillId } from './english-types';
 
 /** One word hidden in the grid: it starts at (row, col) and reads left to right or top down. */
 export interface WordSearchWord {
@@ -36,4 +36,55 @@ export interface SentenceBuilderItem {
   readonly cards: readonly string[];
   readonly picture: string;
   readonly showPicture: boolean;
+}
+
+/** One spot in a place-sticker scene: its phrase ("under the desk"), the LOOK word it is by,
+ * and that word's picture. */
+export interface PlaceStickerSpot {
+  readonly phrase: string;
+  readonly anchor: string;
+  readonly picture: string;
+}
+
+/**
+ * Hear or read the command, tap a sticker in the tray, tap a place in the scene, then tap Check.
+ * Right only when both taps are the commanded ones: `stickers[answerSticker]` at
+ * `places[answerPlace]`.
+ */
+export interface PlaceStickerItem {
+  readonly kind: 'place-sticker';
+  readonly skillId: EnglishSkillId;
+  readonly source: EnglishItemSource;
+  readonly instruction: string;
+  readonly stickers: readonly EnglishPictureChoice[];
+  readonly places: readonly PlaceStickerSpot[];
+  readonly answerSticker: number;
+  readonly answerPlace: number;
+}
+
+/**
+ * Look at the 1–4 pictures, read (or hear) the sentence, tap ✓ or ✗.
+ * One picture: the sentence is about that picture. Several: they are one
+ * scene. `answer` is true when the sentence matches the pictures.
+ */
+export interface TrueFalseItem {
+  readonly kind: 'true-false';
+  readonly skillId: EnglishSkillId;
+  readonly source: EnglishItemSource;
+  readonly pictures: readonly string[];
+  readonly sentence: string;
+  readonly answer: boolean;
+}
+
+/**
+ * Read (or hear) the story lines, then tap the 3–4 shuffled pictures in story order to number
+ * them 1, 2, 3…. `order` lists picture indices in story order: `pictures[order[0]]` is number 1.
+ */
+export interface NumberPicturesItem {
+  readonly kind: 'number-pictures';
+  readonly skillId: EnglishSkillId;
+  readonly source: EnglishItemSource;
+  readonly lines: readonly string[];
+  readonly pictures: readonly string[];
+  readonly order: readonly number[];
 }

@@ -75,6 +75,11 @@ async function answerRight(page: Page, press: Press): Promise<void> {
       for (const card of expected.cards) await press(bankTile(page, card));
       await press(page.locator('.english-sb-check'));
       return;
+    case 'place-sticker':
+      await press(page.locator(`.english-ps-sticker[data-sticker-index="${expected.sticker}"]`));
+      await press(page.locator(`.english-ps-place[data-place-index="${expected.place}"]`));
+      await press(page.locator('.english-ps-check'));
+      return;
     default:
       throw new Error(`no answer helper for ${expected.kind}`);
   }

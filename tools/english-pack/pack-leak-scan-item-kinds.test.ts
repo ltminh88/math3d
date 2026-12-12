@@ -129,3 +129,39 @@ describe('collectPackStrings: word-search items', () => {
     expect(strings.some((s) => s.includes('grid-key'))).toBe(false);
   });
 });
+
+describe('collectPackStrings: place-sticker items', () => {
+  it('collects the command and place phrases, never the picture keys', () => {
+    const strings = collectPackStrings({
+      'look-wb': {
+        version: 1,
+        book: 'look-wb',
+        stages: {
+          '2': {
+            items: [
+              {
+                kind: 'place-sticker',
+                skillId: 'en-lwb-place-sticker',
+                source: 'pack',
+                instruction: 'Put the quokka under the wombat bench.',
+                stickers: [{ word: 'quokka', picture: 'img:sticker-key-quokka' }],
+                places: [
+                  {
+                    phrase: 'under the wombat bench',
+                    anchor: 'wombat bench',
+                    picture: 'img:place-key-bench',
+                  },
+                ],
+                answerSticker: 0,
+                answerPlace: 0,
+              },
+            ],
+          },
+        },
+      },
+    });
+    expect(strings).toContain('Put the quokka under the wombat bench.');
+    expect(strings).toContain('under the wombat bench');
+    expect(strings.some((s) => s.includes('-key'))).toBe(false);
+  });
+});

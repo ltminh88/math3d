@@ -465,6 +465,71 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/no-they-aren-t-are-these-your-skirts-5a76a635.mp3',
   'Our house is very big.': '/english-audio/look/our-house-is-very-big-2ffb4860.mp3',
   'Please open the door.': '/english-audio/look/please-open-the-door-5bdac2aa.mp3',
+  'Put the apple on the table.': '/english-audio/look/put-the-apple-on-the-table-63d5b474.mp3',
+  'Put the ball next to the farmer.':
+    '/english-audio/look/put-the-ball-next-to-the-farmer-c636211d.mp3',
+  'Put the ball next to the foot.':
+    '/english-audio/look/put-the-ball-next-to-the-foot-bb7486df.mp3',
+  'Put the ball next to the playground.':
+    '/english-audio/look/put-the-ball-next-to-the-playground-f4995651.mp3',
+  'Put the ball under the desk.': '/english-audio/look/put-the-ball-under-the-desk-13e1b455.mp3',
+  'Put the ball under the table.': '/english-audio/look/put-the-ball-under-the-table-1f1fcd5b.mp3',
+  'Put the banana in the bag.': '/english-audio/look/put-the-banana-in-the-bag-c9884151.mp3',
+  'Put the beach ball next to the boat.':
+    '/english-audio/look/put-the-beach-ball-next-to-the-boat-7d0fc3e8.mp3',
+  'Put the bike next to the school.':
+    '/english-audio/look/put-the-bike-next-to-the-school-82da53a9.mp3',
+  'Put the book in the bag.': '/english-audio/look/put-the-book-in-the-bag-df05ae0d.mp3',
+  'Put the book next to Mom.': '/english-audio/look/put-the-book-next-to-mom-f6d7797f.mp3',
+  'Put the book next to the door.':
+    '/english-audio/look/put-the-book-next-to-the-door-3b1b8b76.mp3',
+  'Put the book next to the library.':
+    '/english-audio/look/put-the-book-next-to-the-library-5f3bb8c1.mp3',
+  'Put the book next to the teacher.':
+    '/english-audio/look/put-the-book-next-to-the-teacher-fba34114.mp3',
+  'Put the book on the chair.': '/english-audio/look/put-the-book-on-the-chair-445f1197.mp3',
+  'Put the butterfly next to the window.':
+    '/english-audio/look/put-the-butterfly-next-to-the-window-cba93d29.mp3',
+  'Put the cake in the lunchbox.': '/english-audio/look/put-the-cake-in-the-lunchbox-7ea8117c.mp3',
+  'Put the cake on the table.': '/english-audio/look/put-the-cake-on-the-table-c178cd57.mp3',
+  'Put the cat under the table.': '/english-audio/look/put-the-cat-under-the-table-8507ff3c.mp3',
+  'Put the crab on the island.': '/english-audio/look/put-the-crab-on-the-island-ee77fee7.mp3',
+  'Put the crayon in the pencil case.':
+    '/english-audio/look/put-the-crayon-in-the-pencil-case-c64bd833.mp3',
+  'Put the crayon next to the hand.':
+    '/english-audio/look/put-the-crayon-next-to-the-hand-92f0fee5.mp3',
+  'Put the dinosaur next to the museum.':
+    '/english-audio/look/put-the-dinosaur-next-to-the-museum-fb8186f4.mp3',
+  'Put the dog next to the chair.':
+    '/english-audio/look/put-the-dog-next-to-the-chair-a0a7cde2.mp3',
+  'Put the duck in the bath.': '/english-audio/look/put-the-duck-in-the-bath-1adf7b15.mp3',
+  'Put the eraser under the desk.':
+    '/english-audio/look/put-the-eraser-under-the-desk-45f1de36.mp3',
+  'Put the eye on the desk.': '/english-audio/look/put-the-eye-on-the-desk-ed562a55.mp3',
+  'Put the hat on the chair.': '/english-audio/look/put-the-hat-on-the-chair-74e4162d.mp3',
+  'Put the kite next to the bag.': '/english-audio/look/put-the-kite-next-to-the-bag-b02d964f.mp3',
+  'Put the kite next to the bike.':
+    '/english-audio/look/put-the-kite-next-to-the-bike-4f3d7339.mp3',
+  'Put the lunchbox next to the bag.':
+    '/english-audio/look/put-the-lunchbox-next-to-the-bag-603310d4.mp3',
+  'Put the pen on the desk.': '/english-audio/look/put-the-pen-on-the-desk-c7e34e1b.mp3',
+  'Put the robot in the cabinet.': '/english-audio/look/put-the-robot-in-the-cabinet-61167054.mp3',
+  'Put the robot next to the bag.':
+    '/english-audio/look/put-the-robot-next-to-the-bag-62c8b3ad.mp3',
+  'Put the robot next to the doctor.':
+    '/english-audio/look/put-the-robot-next-to-the-doctor-f342511b.mp3',
+  'Put the ruler next to the notebook.':
+    '/english-audio/look/put-the-ruler-next-to-the-notebook-9487ba60.mp3',
+  'Put the shell in the bucket.': '/english-audio/look/put-the-shell-in-the-bucket-d382a5c3.mp3',
+  'Put the shoes under the bed.': '/english-audio/look/put-the-shoes-under-the-bed-824c2b43.mp3',
+  'Put the teddy bear next to the baby.':
+    '/english-audio/look/put-the-teddy-bear-next-to-the-baby-c34f2f81.mp3',
+  'Put the teddy bear on the bed.':
+    '/english-audio/look/put-the-teddy-bear-on-the-bed-8c1e3cea.mp3',
+  'Put the teddy bear on the desk.':
+    '/english-audio/look/put-the-teddy-bear-on-the-desk-2843d7b4.mp3',
+  'Put the umbrella next to the door.':
+    '/english-audio/look/put-the-umbrella-next-to-the-door-632c121a.mp3',
   'She has a big bag.': '/english-audio/look/she-has-a-big-bag-d41b4adb.mp3',
   'She is a doctor.': '/english-audio/look/she-is-a-doctor-b456af80.mp3',
   'She is my teacher.': '/english-audio/look/she-is-my-teacher-229aaef1.mp3',

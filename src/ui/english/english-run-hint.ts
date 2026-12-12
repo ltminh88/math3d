@@ -26,6 +26,7 @@ function helpedMessage(item: EnglishItem, rung: number): EnglishStringKey {
   if (item.kind === 'match-pairs') return again ? 'hintPairMatchedAgain' : 'hintPairMatched';
   if (item.kind === 'sentence-builder') return again ? 'hintCardPlacedAgain' : 'hintCardPlaced';
   if (item.kind === 'word-search') return 'hintFirstLetterShown';
+  if (item.kind === 'place-sticker') return again ? 'hintStickerShown' : 'hintPlaceShown';
   return 'hintNarrowed';
 }
 

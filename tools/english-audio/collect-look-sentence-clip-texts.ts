@@ -12,6 +12,10 @@ import { BUILDER_SENTENCES } from '../../src/english/content/look-wb/look-wb-bui
 import { PICTURE_FILL_UNITS } from '../../src/english/content/look-wb/look-wb-kind-support';
 import { MATCH_SENTENCES } from '../../src/english/content/look-wb/look-wb-match-sentences';
 import { PICTURE_STORIES } from '../../src/english/content/look-wb/look-wb-picture-stories';
+import {
+  PLACE_STICKER_SCENES,
+  placeStickerInstruction,
+} from '../../src/english/content/look-wb/look-wb-place-sticker';
 import { punctuateSentence } from '../../src/english/engine/items/listen-sentence-item';
 import { describedOrder } from '../../src/english/engine/items/number-pictures-item';
 import {
@@ -65,5 +69,6 @@ export function lookWorkbookSentenceTexts(): string[] {
       ...describedOrder(story.steps),
     ]),
     ...pictureFillTexts(),
+    ...PLACE_STICKER_SCENES.map((scene) => placeStickerInstruction(scene)),
   ];
 }

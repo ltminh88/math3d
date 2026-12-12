@@ -1,7 +1,9 @@
 // Answer check (Phase 1B, pure): one user action against one item.
 // A "wrong pick index" is returned for the recorder's `wrongAnswers` (the
 // Leitner box drops once per wrong attempt; `errs` keeps the index of the
-// wrong choice, or the first misplaced position for order-words and number-pictures).
+// wrong choice, or the first misplaced position for order-words and number-pictures;
+// place-sticker keeps the wrong sticker's tray index, else the wrong place's scene
+// index offset past the tray, so the two halves never share an index).
 import type { EnglishItem } from '../english-types';
 import { wordSearchEnds } from './word-search-grid';
 
@@ -18,7 +20,8 @@ export type EnglishAttempt =
   | { kind: 'true-false'; value: boolean }
   | { kind: 'number-pictures'; order: readonly number[] }
   | { kind: 'word-search'; from: number; to: number }
-  | { kind: 'sentence-builder'; cards: readonly string[] };
+  | { kind: 'sentence-builder'; cards: readonly string[] }
+  | { kind: 'place-sticker'; sticker: number; place: number };
 
 /** The ✓ button is choice 0, the ✗ button choice 1 (the recorder's wrong-pick index). */
 const trueFalseIndex = (value: boolean): number => (value ? 0 : 1);
@@ -124,6 +127,16 @@ export function checkAnswer(item: EnglishItem, attempt: EnglishAttempt): Checked
       const firstWrong = item.cards.findIndex((card, slot) => attempt.cards[slot] !== card);
       return { correct: firstWrong < 0, wrongPickIndex: firstWrong < 0 ? null : firstWrong };
     }
+    case 'place-sticker': {
+      if (attempt.kind !== 'place-sticker') throw new Error('checkAnswer: kind mismatch');
+      const stickerRight = attempt.sticker === item.answerSticker;
+      const placeRight = attempt.place === item.answerPlace;
+      if (stickerRight && placeRight) return { correct: true, wrongPickIndex: null };
+      return {
+        correct: false,
+        wrongPickIndex: stickerRight ? item.stickers.length + attempt.place : attempt.sticker,
+      };
+    }
   }
 }
 
@@ -141,7 +154,8 @@ export type EnglishExpected =
   | { kind: 'true-false'; value: boolean }
   | { kind: 'number-pictures'; order: readonly number[] }
   | { kind: 'word-search'; words: readonly { from: number; to: number }[] }
-  | { kind: 'sentence-builder'; cards: readonly string[] };
+  | { kind: 'sentence-builder'; cards: readonly string[] }
+  | { kind: 'place-sticker'; sticker: number; place: number };
 
 export function expectedOf(item: EnglishItem): EnglishExpected {
   switch (item.kind) {
@@ -177,5 +191,7 @@ export function expectedOf(item: EnglishItem): EnglishExpected {
       return { kind: 'word-search', words: wordSearchEnds(item) };
     case 'sentence-builder':
       return { kind: 'sentence-builder', cards: item.cards };
+    case 'place-sticker':
+      return { kind: 'place-sticker', sticker: item.answerSticker, place: item.answerPlace };
   }
 }

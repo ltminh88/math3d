@@ -30,6 +30,12 @@ export function itemTexts(item: EnglishItem): string[] {
       return item.words.map((w) => w.word);
     case 'sentence-builder':
       return [item.cards.join(' ')];
+    case 'place-sticker':
+      return [
+        item.instruction,
+        ...item.stickers.map((sticker) => sticker.word),
+        ...item.places.map((place) => place.phrase),
+      ];
     default:
       return [];
   }
@@ -106,6 +112,32 @@ export function oneAnswerProblems(item: EnglishItem): string[] {
     case 'sentence-builder':
       need(grammaticalOrders(item.cards).length === 1, 'more than one order');
       break;
+    case 'place-sticker': {
+      const stickerWords = item.stickers.map((sticker) => sticker.word);
+      const anchors = item.places.map((place) => place.anchor);
+      need(item.stickers.length >= 3, 'fewer than 3 stickers');
+      need(distinct(stickerWords), 'two stickers say the same');
+      need(distinct(item.stickers.map((sticker) => sticker.picture)), 'two stickers look the same');
+      need(!pairsLookAlike(stickerWords), 'two stickers look alike');
+      need(item.places.length >= 3, 'fewer than 3 places');
+      need(distinct(item.places.map((place) => place.phrase)), 'two places say the same');
+      need(distinct(anchors), 'two places are by the same word');
+      need(distinct(item.places.map((place) => place.picture)), 'two places look the same');
+      need(!pairsLookAlike(anchors), 'two places look alike');
+      need(
+        Number.isInteger(item.answerSticker) &&
+          item.answerSticker >= 0 &&
+          item.answerSticker < item.stickers.length,
+        'answer sticker out of range',
+      );
+      need(
+        Number.isInteger(item.answerPlace) &&
+          item.answerPlace >= 0 &&
+          item.answerPlace < item.places.length,
+        'answer place out of range',
+      );
+      break;
+    }
     default:
       problems.push(`kind ${item.kind} is not checked`);
   }

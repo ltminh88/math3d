@@ -1,8 +1,8 @@
 // The round script of every LOOK workbook stage, following the workbook's lesson rhythm (L1 Words
-// ×2, L2 Grammar, L3 Reading ×2, L4 Grammar, L5 Phonics, L6 Value). A kind a stage cannot run
-// (look-wb-kind-support.ts) is swapped for one it can. No script uses a plain fill or word order:
-// without a picture every option of a fill can be true, and a hint can place a short sentence's
-// tiles until only one is left, which would pay for help.
+// ×2, L2 Grammar, L3 Reading ×2, L4 Grammar, L5 Phonics, L6 Value). A kind a stage cannot
+// run (look-wb-kind-support.ts) is swapped for one it can. No script uses a plain fill or word
+// order: without a picture every option of a fill can be true, and a hint can place a short
+// sentence's tiles until only one is left, which would pay for help.
 import type { EnglishScriptSlot, EnglishSkillId } from '../../english-types';
 import { NUMBER_PICTURES_STAGES, PICTURE_FILL_UNITS } from './look-wb-kind-support';
 import { lookWordsSkill } from './look-wb-known-words';
@@ -27,6 +27,7 @@ const SENTENCE_MATCH = slot('en-lwb-sentence-match', 'match-pairs');
 const SPELL = slot('en-lwb-spell', 'order-words');
 const FIRST_LETTER = slot('en-look-phonics-initial', 'letter-pick');
 const BUILDER = slot('en-lwb-sentence-builder', 'sentence-builder');
+const PLACE_STICKER = slot('en-lwb-place-sticker', 'place-sticker');
 const WORD_SEARCH = slot('en-lwb-word-search', 'word-search');
 const READING = slot('en-look-read-answer', 'read-and-answer');
 
@@ -48,14 +49,14 @@ const STARTER_SCRIPT: readonly EnglishScriptSlot[] = [
 ];
 
 /**
- * A lesson: L2 is a picture fill where the unit's sentences can make one, else a true/false
- * check; L3 numbers a picture story from stage 6 (before that, a spelling: few things are taught
- * yet, so a second true/false check would repeat them); L5 picks the first letter of a unit word
- * in U1–U6, spells in U7–U12.
+ * A lesson: L2 is a picture fill where the unit's sentences can make one; where they cannot, the
+ * second true/false check gives its round to place-sticker (a new form only replaces a duplicated
+ * old one). L3 numbers a picture story from stage 6 (before that, a spelling); L5 picks the first
+ * letter of a unit word in U1–U6, spells in U7–U12.
  */
 function lessonScript(unit: number, stage: number): EnglishScriptSlot[] {
   const words = lookWordsSkill(unit);
-  const grammar = hasPictureFill(unit) ? pictureFill(unit) : TRUE_FALSE;
+  const grammar = hasPictureFill(unit) ? pictureFill(unit) : PLACE_STICKER;
   const reading = canNumberPictures(stage) ? NUMBER_PICTURES : SPELL;
   return [
     slot(words, 'match-pairs'),

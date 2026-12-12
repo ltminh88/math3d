@@ -27,6 +27,7 @@ import { matchPairsItem } from './items/match-pairs-item';
 import { numberPicturesItem } from './items/number-pictures-item';
 import { orderWordsItem } from './items/order-words-item';
 import { pictureFillItem } from './items/picture-fill-item';
+import { placeStickerItem } from './items/place-sticker-item';
 import { readAnswerItem } from './items/read-answer-item';
 import { sentenceBuilderItem } from './items/sentence-builder-item';
 import { sentenceMatchItem } from './items/sentence-match-item';
@@ -86,5 +87,7 @@ export function generateItem(
       return wordSearchItem(skillId, unit, rng);
     case 'sentence-builder':
       return sentenceBuilderItem(skillId, unit, rng);
+    case 'place-sticker':
+      return placeStickerItem(skillId, unit, rng);
   }
 }

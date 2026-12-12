@@ -12,6 +12,7 @@ import {
   SENTENCE_MATCH_FIRST_STAGE,
   WORD_SEARCH_GRID_SIZES,
 } from './look-wb-kind-support';
+import { PLACE_STICKER_FIRST_STAGE } from './look-wb-place-sticker';
 import { LOOK_WB_UNITS, lookWbUnitForStage } from './look-wb-units';
 
 const STAGES = Array.from({ length: LOOK_WB_LAST_STAGE }, (_, i) => i + 1);
@@ -41,6 +42,8 @@ function supportedAt(slot: EnglishScriptSlot, stage: number): boolean {
       return WORD_SEARCH_GRID_SIZES[stage] !== undefined;
     case 'en-lwb-sentence-builder':
       return stage >= SENTENCE_BUILDER_FIRST_STAGE;
+    case 'en-lwb-place-sticker':
+      return stage >= PLACE_STICKER_FIRST_STAGE;
     default:
       return true;
   }
@@ -125,7 +128,7 @@ describe('LOOK workbook stage scripts', () => {
     expect(kinds(18)).toEqual([
       'en-look-u12-words/match-pairs',
       'en-look-u12-words/listen-pick-picture',
-      'en-lwb-true-false/true-false',
+      'en-lwb-place-sticker/place-sticker',
       'en-lwb-picture-order/number-pictures',
       'en-lwb-sentence-match/match-pairs',
       'en-lwb-true-false/true-false',

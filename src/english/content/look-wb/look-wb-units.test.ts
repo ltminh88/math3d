@@ -52,6 +52,7 @@ describe('look-wb units', () => {
       'en-lwb-sentence-match',
       'en-lwb-word-search',
       'en-lwb-sentence-builder',
+      'en-lwb-place-sticker',
     ]);
     expect(wbIds).toHaveLength(ENGLISH_BOOKS.look.skillIds.length + own.length);
     const rng = mulberry32(3);
