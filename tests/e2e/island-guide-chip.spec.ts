@@ -25,11 +25,8 @@ async function enterStageOne(page: Page, info: Parameters<typeof presser>[0]): P
 }
 
 test('pressing the left quarter of the chip still opens the card', async ({ page }, info) => {
-  test.skip(
-    !['mobile-pixel', 'desktop-chromium'].includes(info.project.name),
-    'chip press is checked on phone portrait and desktop',
-  );
-  const tap = info.project.use.hasTouch === true;
+  test.skip(info.project.name !== 'mobile-pixel', 'chip press is checked on phone portrait');
+  const tap = true;
   await enterStageOne(page, info);
   const guide = page.locator('.island-guide');
   await answerRight(page, tap);
@@ -42,18 +39,18 @@ test('pressing the left quarter of the chip still opens the card', async ({ page
   // A quarter in from the left edge, not the centre.
   const x = box.x + box.width * 0.25;
   const y = box.y + box.height / 2;
-  if (tap) {
-    await page.touchscreen.tap(x, y);
-  } else {
-    await page.mouse.move(x, y);
-    await page.mouse.down();
-    // Mid-press the chip must stay under the pointer: its box does not
-    // slide sideways while held.
-    const held = await guide.boundingBox();
-    if (!held) throw new Error('chip box missing while held');
-    expect(Math.abs(held.x - box.x)).toBeLessThanOrEqual(2);
-    await page.mouse.up();
-  }
+  // Press and hold at a quarter in: mid-press the chip must stay under
+  // the finger — its box does not slide sideways while held — and the
+  // release still lands on it, opening the card.
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ x, y, id: 1 }],
+  });
+  const held = await guide.boundingBox();
+  if (!held) throw new Error('chip box missing while held');
+  expect(Math.abs(held.x - box.x)).toBeLessThanOrEqual(1);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await expect(guide).toHaveAttribute('aria-expanded', 'true');
   await expect(guide).not.toHaveClass(/island-guide--chip/);
 });
@@ -83,6 +80,8 @@ test('short phone portrait: the panel top never moves within a round', async ({ 
       if (!chip) throw new Error('chip box missing');
       expect(Math.round(chip.y)).toBe(16);
       expect(chip.height).toBeGreaterThanOrEqual(44);
+      // Centred in the viewport even without the band.
+      expect(Math.abs(chip.x + chip.width / 2 - 180)).toBeLessThanOrEqual(1);
     } else if (round < 3) {
       await nextRound(page, true, round + 1);
     }

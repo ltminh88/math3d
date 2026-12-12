@@ -146,13 +146,16 @@ export function createLevelPlayer(
       settle();
     },
     update(dt) {
-      // Standing still with legs and facing settled: nothing to place,
-      // so an idle child costs no per-frame allocation at all.
+      // Standing still with legs and facing settled: nothing to place.
+      let legsSettled = true;
+      for (const leg of parts.legs) {
+        if (Math.abs(leg.rotation.x) >= 0.001) legsSettled = false;
+      }
       const settled =
         fraction >= progress.target &&
         fraction === placedFraction &&
         Math.abs(wrapAngle(walk.idleFacing - group.rotation.y)) < 0.001 &&
-        parts.legs.every((leg) => Math.abs(leg.rotation.x) < 0.001);
+        legsSettled;
       if (settled) return;
       const walking = fraction < progress.target;
       if (walking) {

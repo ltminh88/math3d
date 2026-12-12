@@ -22,7 +22,7 @@
 }
 .island-guide {
   border: 0;
-  font: inherit;
+  font-family: inherit;
   text-align: left;
   cursor: pointer;
   min-height: 44px;
@@ -65,12 +65,12 @@
   .island-panel.english-panel--asking {
     width: min(720px, calc(100% - 32px));
   }
-  /* The open guide card centres in the strip left of the 720 px asking
-     panel, not in the whole viewport: centred whole, it sat over the
-     panel's top-left corner on tablet landscape. */
+  /* The open guide card hugs the left edge in the strip left of the
+     720 px asking panel: centred in that strip it started at x~230 on
+     tablet landscape and slid under the panel, cutting its words. */
   .island-guide {
     top: 76px;
-    left: calc((100% - 736px) / 2);
+    left: max(16px, env(safe-area-inset-left));
     right: auto;
     margin-inline: 0;
     width: min(420px, calc(100% - 780px));

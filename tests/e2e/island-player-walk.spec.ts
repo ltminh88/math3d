@@ -212,15 +212,16 @@ test('the speech card folds into a chip after the first question', async ({ page
     // HUD table — asserted here so the copy cannot drift from the CSS.
     const panelBox = await page.locator('.island-panel').boundingBox();
     expect([140, 252]).toContain(Math.round(panelBox?.y ?? 0));
-    expect(Math.round(chipBox?.x ?? 0)).toBe(165);
+    // Relations, not copied pixels: the chip is centred in the
+    // viewport (its width follows its label) and clear of the zoom
+    // group; both sit in the top bar row.
+    const vw = page.viewportSize()?.width ?? 0;
+    expect(Math.abs((chipBox?.x ?? 0) + (chipBox?.width ?? 0) / 2 - vw / 2)).toBeLessThanOrEqual(1);
     expect(Math.round(chipBox?.y ?? 0)).toBe(16);
-    expect(Math.round(chipBox?.width ?? 0)).toBe(82);
-    expect(Math.round(chipBox?.height ?? 0)).toBe(44);
     const zoomBox = await page.locator('.level-zoom').boundingBox();
-    expect(Math.round(zoomBox?.x ?? 0)).toBe(304);
     expect(Math.round(zoomBox?.y ?? 0)).toBe(16);
-    expect(Math.round(zoomBox?.width ?? 0)).toBe(96);
-    expect(Math.round(zoomBox?.height ?? 0)).toBe(44);
+    expect((chipBox?.x ?? 0) + (chipBox?.width ?? 0)).toBeLessThanOrEqual(zoomBox?.x ?? 0);
+    expect(zoomBox?.height).toBeGreaterThanOrEqual(44);
     const run = await page.evaluate(() => {
       const el = document.querySelector('.english-run');
       return el ? { scroll: el.scrollHeight, client: el.clientHeight } : null;

@@ -39,18 +39,27 @@ export function isSidePanel(
  * — the camera keeps framing into the band above that edge, below the
  * top bar (leave, zoom, guide chip own the first 64 px).
  */
+/** The one band threshold source: the CSS band rule and every JS check
+ * (camera framing, the panel overflow guard) ask this exact query, so a
+ * fractional viewport height can never put the panel in the band while
+ * the camera frames without it (or the reverse). */
+export function bandMediaQuery(bandMinHeight: number): string {
+  return `(max-width: 760px) and (min-height: ${bandMinHeight}px)`;
+}
+
 export function levelFraming(input: {
   readonly size: { width: number; height: number };
   readonly panelBox: FramingBox;
   readonly canvasBox: FramingBox;
   readonly panelShown: boolean;
   readonly bandTop?: number;
-  readonly bandMinHeight?: number;
+  /** Whether bandMediaQuery matches right now — asked of matchMedia by
+   * the caller, never derived from the rounded canvas height. */
+  readonly bandActive?: boolean;
 }): LevelFraming {
-  const { size, panelBox, canvasBox, panelShown, bandTop, bandMinHeight } = input;
+  const { size, panelBox, canvasBox, panelShown, bandTop, bandActive } = input;
   const wide = panelShown && isSidePanel(panelBox, canvasBox);
-  const band =
-    bandTop !== undefined && !wide && size.width <= 760 && size.height >= (bandMinHeight ?? 521);
+  const band = bandTop !== undefined && !wide && bandActive === true;
   return {
     ...size,
     coverRight: wide ? canvasBox.right - panelBox.left + 8 : 0,
