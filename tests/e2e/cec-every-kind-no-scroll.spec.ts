@@ -2,7 +2,7 @@
 // scrolling inside it — on the phone in portrait and on the tablet in
 // portrait, while asking and after the right answer (the gloss lines and
 // the praise sentence are showing then, which is the tall state). A
-// A desktop test covers the initial-sound board alone on
+// desktop test covers the initial-sound board alone on
 // desktop-chromium 1280×720, whose run is only 626 px tall, and a
 // short-frame test at the bottom of this file measures that board by
 // box on phone landscape, short portrait browser viewports and a
@@ -363,6 +363,10 @@ const SHORT_FRAMES = [
   { width: 360, height: 700, scrolls: false },
   { width: 360, height: 740, scrolls: false },
   { width: 360, height: 780, scrolls: false },
+  { width: 360, height: 816, scrolls: false },
+  { width: 360, height: 838, scrolls: false },
+  { width: 667, height: 344, scrolls: false },
+  { width: 667, height: 345, scrolls: false },
   { width: 1194, height: 760, scrolls: false },
 ] as const;
 
@@ -604,18 +608,17 @@ test('initial-sound board fits short frames by box', async ({ page }, testInfo) 
       // margin (at most 8 px on these frames), never by one filling its
       // cell, and none grows past the short-frame size.
       const picturePx = [...m.emojiPx, ...m.imagePx.map((i) => Math.max(i.width, i.height))];
-      if (picturePx.length > 0) {
-        const spread = Math.max(...picturePx) - Math.min(...picturePx);
-        if (spread > 8) {
-          failures.push(
-            `${where}: picture sizes ${picturePx.map((n) => Math.round(n)).join('/')} differ by ${Math.round(spread)} px`,
-          );
-        }
-        if (Math.max(...picturePx) > 56) {
-          failures.push(
-            `${where}: picture ${Math.round(Math.max(...picturePx))} px over the 56 px short-frame size`,
-          );
-        }
+      expect(picturePx.length, `${where}: pictures measured`).toBe(6);
+      const spread = Math.max(...picturePx) - Math.min(...picturePx);
+      if (spread > 8) {
+        failures.push(
+          `${where}: picture sizes ${picturePx.map((n) => Math.round(n)).join('/')} differ by ${Math.round(spread)} px`,
+        );
+      }
+      if (Math.max(...picturePx) > 56) {
+        failures.push(
+          `${where}: picture ${Math.round(Math.max(...picturePx))} px over the 56 px short-frame size`,
+        );
       }
     }
     await page.setViewportSize(home);

@@ -104,7 +104,7 @@
    cells over the floor, and the item area scrolls inside itself: two
    64 px picture rows plus cue, listen, letter, check and gloss cannot
    fit the roughly 186 px item height there. */
-@media (max-height: 520px) and (not (min-width: 640px)) {
+@media (max-height: 520px) and (max-width: 639.98px) {
   .english-panel--asking .english-widget[data-kind="same-initial-sound"] {
     display: flex;
     flex-direction: column;
@@ -121,9 +121,13 @@
    80 px-cell grid, about 686 px — scrolls at both. Cue and listen
    share a row, the letter and cells shrink to the 64 px floor, and the
    gloss wraps as one line of joined pairs instead of six lines. The
-   812 px ceiling covers the whole band where the tall board overflows;
-   taller portrait phones keep the board above. */
-@media (max-width: 760px) and (orientation: portrait) and (max-height: 812px) {
+   812 px ceiling covers the band where the tall board overflows at
+   wider portrait widths; narrow frames (400 px and under) need the
+   compact board up to 839 px tall, because the roughly 686 px
+   answered board still overflows their shorter run there. Taller
+   portrait phones keep the board above. */
+@media (max-width: 760px) and (orientation: portrait) and (max-height: 812px),
+  (max-width: 400px) and (orientation: portrait) and (max-height: 839px) {
   .english-panel--asking .english-widget[data-kind="same-initial-sound"] {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
