@@ -774,16 +774,6 @@ describe('LOOK workbook repeat rows', () => {
     }
   });
 
-    for (const [stage, bar] of [
-    ] as const) {
-      const unit = lookWbUnitForStage(stage);
-      const count = countSignatures((rng) => {
-        return `${item.prompt}|${item.options.map((o) => o.word).join(',')}`;
-      }, POOL_OPTS);
-      expect(count.distinct, `stage ${stage}`).toBeGreaterThanOrEqual(bar);
-    }
-  });
-
   it('case-pair clears its distinct-items bar, at its first stage and its last', () => {
     for (const [stage, bar] of [
       [4, MIN_CASE_PAIR_FIRST_DISTINCT],

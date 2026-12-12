@@ -1,0 +1,163 @@
+/* Phone landscape (667x375 to 915x412 — the installed layout): the panel is
+   wide but only ~370 px tall, so one column clips the prompt and the
+   gloss. Two columns instead: cue and listen on the left, the board on
+   the right with the gloss under it (where the check button was) and the
+   four letters in one row, so the prompt, every gloss line and the
+   feedback stay fully visible. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  .english-panel--asking .english-run .english-widget[data-kind="case-pair"] {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    align-content: center;
+    gap: 6px 12px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="case-pair"] .english-cue {
+    grid-column: 1;
+    text-align: left;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="case-pair"] .english-listen {
+    grid-column: 1;
+    justify-self: start;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="case-pair"]
+    > .english-widget__body {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    min-width: 0;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="case-pair"]
+    .english-gloss:not([hidden]) {
+    grid-column: 2;
+    min-width: 0;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .english-panel--asking .english-run .english-cp-prompt {
+    font-size: 18px;
+  }
+  .english-panel--asking .english-run .english-cp-big {
+    margin-bottom: 4px;
+    font-size: 44px;
+  }
+  .english-panel--asking .english-run .english-cp-scene {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: none;
+    margin-bottom: 4px;
+  }
+}
+
+.english-panel--asking .english-run .english-cp-scene .english-cp-option {
+  min-width: 0;
+}
+.english-panel--asking .english-run .english-widget .english-check.english-cp-check {
+  min-width: 0;
+  max-width: 100%;
+}
+.english-panel--asking .english-widget[data-kind="case-pair"] .english-gloss__line {
+  overflow-wrap: anywhere;
+}
+
+@keyframes english-cp-pulse-small {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+/* A gentler hint pulse inside the asking panel at every size:
+   scale(1.07) on an edge cell widens the item sideways while it pulses
+   (measured at phone and tablet sizes alike). */
+.english-panel--asking .english-cp-option.pulse {
+  animation-name: english-cp-pulse-small;
+}
+
+/* Narrow phone landscape (667x375, 740x360): the panel docks at
+   left:322px, so it is only ~333-406 px wide and four 64 px letters in a
+   row need the full width. One column instead: cue and listen share the
+   top row, prompt and big letter share the next, then the four letters,
+   the check button and the gloss. Cells stay 64 px tall. */
+@media (max-height: 520px) and (max-width: 760px) {
+  .english-panel--asking .english-run:has(.english-widget[data-kind="case-pair"]) {
+    gap: 4px;
+    padding: 6px 10px;
+  }
+  .english-panel--asking
+    .english-run:has(.english-widget[data-kind="case-pair"])
+    > .english-feedback {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="case-pair"] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="case-pair"] .english-cue {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="case-pair"] .english-listen {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    max-width: 100%;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="case-pair"]
+    > .english-widget__body {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 10px;
+  }
+  .english-panel--asking .english-run .english-cp-prompt {
+    grid-column: 1;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.25;
+    text-align: left;
+  }
+  .english-panel--asking .english-run .english-cp-big {
+    grid-column: 2;
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.1;
+  }
+  .english-panel--asking .english-run .english-cp-scene {
+    grid-column: 1 / -1;
+    gap: 6px;
+    margin: 0;
+  }
+  .english-panel--asking .english-run .english-widget .english-check.english-cp-check {
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-height: 44px;
+    font-size: 18px;
+  }
+  .english-panel--asking .english-run .english-cp-status {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="case-pair"]
+    .english-gloss:not([hidden]) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 12px;
+  }
+}

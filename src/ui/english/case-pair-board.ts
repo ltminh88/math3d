@@ -18,6 +18,7 @@ import {
 } from './english-widget-layout';
 import './case-pair-board.css';
 import './case-pair-board-compact.css';
+import './case-pair-board-landscape.css';
 
 export function mountCasePairBoard(
   item: CasePairItem,

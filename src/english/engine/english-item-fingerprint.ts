@@ -54,7 +54,6 @@ function promptAndAnswer(item: EnglishItem): string {
       return `${item.sentence}|${item.colors[item.answerColor]?.word ?? ''}|${
         item.objects[item.answerObject]?.word ?? ''
       }`;
-      return `${item.prompt}|${item.options[item.answer]?.word ?? ''}`;
     case 'case-pair':
       return `${item.prompt}|${item.choices.join('')}`;
   }

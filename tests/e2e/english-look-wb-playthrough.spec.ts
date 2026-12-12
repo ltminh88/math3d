@@ -85,9 +85,6 @@ async function answerRight(page: Page, press: Press): Promise<void> {
       await press(page.locator(`.english-cbt-object[data-object-index="${expected.object}"]`));
       await press(page.locator('.english-cbt-check'));
       return;
-      await press(page.locator(`.english-vc-option[data-option-index="${expected.index}"]`));
-      await press(page.locator('.english-vc-check'));
-      return;
     case 'case-pair':
       await press(page.locator(`.english-cp-option[data-option-index="${expected.index}"]`));
       await press(page.locator('.english-cp-check'));
