@@ -1,0 +1,26 @@
+{
+ "storageWrites": [
+  [
+   "set",
+   "math3d.settings",
+   "{\"lang\":\"vi\",\"sound\":true,\"volume\":0.8,\"readAloud\":true,\"reducedMotion\":false,\"qualityTier\":\"auto\",\"music\":false,\"questCollapsed\":true,\"playMode\":\"game\"}"
+  ],
+  [
+   "set",
+   "math3d.settings",
+   "{\"lang\":\"vi\",\"sound\":true,\"volume\":0.8,\"readAloud\":true,\"reducedMotion\":false,\"qualityTier\":\"auto\",\"music\":false,\"questCollapsed\":true,\"playMode\":\"game\"}"
+  ],
+  [
+   "set",
+   "math3d.lastArea",
+   "{\"<profile>\":\"village\"}"
+  ]
+ ],
+ "audio": [
+  [
+   "ctx",
+   "resume"
+  ]
+ ],
+ "pageErrors": []
+}
