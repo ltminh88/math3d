@@ -5,9 +5,13 @@
 // own asking classes (the level is entered first so its stylesheet is
 // loaded and its layer is the frame a child sees), because the full-screen
 // test frame is taller than the panel a phone actually gives the board.
-// Measured on the phone and the tablet in portrait and landscape, plus a
-// 360x740 step. The compact board is only for low frames: on the tall tablet
-// in portrait the regular cell size must come back.
+// Measured on the phone and the tablet in portrait and landscape, on the
+// desktop, plus 360x740, 844x390 and 915x412 steps (the phone turned
+// sideways is the installed layout). Scroll heights alone miss clipped or
+// covered text, so every visible line and button is also box-checked:
+// inside the run's visible box and clear of the header, the feedback line
+// and the footer. The compact board is only for low, narrow frames: on the
+// tablet in either orientation the regular cell size must come back.
 import { type Locator, type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { bootForWorkbook } from './look-wb-number-pictures-helpers';
@@ -19,6 +23,7 @@ test.describe.configure({ timeout: SLOW_TEST_MS });
 
 const STAGE = 5;
 const SLOT = { skillId: 'en-lwb-value-check', kind: 'value-check' } as const;
+
 const option = (page: Page, index: number): Locator =>
   page.locator(`.english-vc-option[data-option-index="${index}"]`);
 const check = (page: Page): Locator => page.locator('.english-vc-check');
@@ -35,6 +40,7 @@ interface Measured {
   panelScroll: number;
   panelClient: number;
   smallest: number;
+  problems: string[];
 }
 
 async function measure(page: Page): Promise<Measured> {
@@ -46,12 +52,73 @@ async function measure(page: Page): Promise<Measured> {
     const targets = [...run.querySelectorAll('.english-vc-option')].map(
       (el) => el.getBoundingClientRect().height,
     );
+    const problems: string[] = [];
+    const runBox = run.getBoundingClientRect();
+    const visible = (el: Element): boolean => {
+      const style = getComputedStyle(el);
+      const box = el.getBoundingClientRect();
+      return style.display !== 'none' && style.visibility !== 'hidden' && box.height > 0;
+    };
+    const fmt = (b: DOMRect) =>
+      `[${Math.round(b.left)},${Math.round(b.top)} ${Math.round(b.width)}x${Math.round(b.height)}]`;
+    // The fixed rows a line of text must never slide under.
+    const fixed: [string, Element][] = [];
+    for (const [name, selector] of [
+      ['header', '.english-run__header'],
+      ['feedback', '.english-feedback'],
+      ['footer', '.english-run__footer'],
+    ] as const) {
+      const el = run.querySelector(selector);
+      if (el && visible(el)) fixed.push([name, el]);
+    }
+    const checked: [string, Element][] = [];
+    const add = (name: string, selector: string) => {
+      run.querySelectorAll(selector).forEach((el, i) => {
+        if (visible(el)) checked.push([`${name}${i > 0 ? ` ${i + 1}` : ''}`, el]);
+      });
+    };
+    add('cue', '.english-cue');
+    add('prompt', '.english-vc-prompt');
+    add('hint line', '.english-vc-hint');
+    add('gloss line', '.english-gloss__line');
+    add('status', '.english-vc-status');
+    add('check button', '.english-vc-check');
+    add('listen button', '.english-listen');
+    for (const [name, el] of checked) {
+      const box = el.getBoundingClientRect();
+      if (
+        box.top < runBox.top - 1 ||
+        box.bottom > runBox.bottom + 1 ||
+        box.left < runBox.left - 1 ||
+        box.right > runBox.right + 1
+      ) {
+        problems.push(`${name} ${fmt(box)} outside run ${fmt(runBox)}`);
+      }
+      for (const [fixedName, fixedEl] of fixed) {
+        const other = fixedEl.getBoundingClientRect();
+        const overlapX = Math.min(box.right, other.right) - Math.max(box.left, other.left);
+        const overlapY = Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top);
+        if (overlapX > 1 && overlapY > 1) {
+          problems.push(`${name} ${fmt(box)} overlaps ${fixedName} ${fmt(other)}`);
+        }
+      }
+    }
+    // The gloss grid takes no " · " separators (those belong to the
+    // one-line gloss other kinds use in phone landscape).
+    run.querySelectorAll('.english-gloss__line').forEach((el, i) => {
+      if (!visible(el)) return;
+      const before = getComputedStyle(el, '::before').content;
+      if (before !== 'none' && before !== 'normal' && before !== '""') {
+        problems.push(`gloss line ${i + 1} has separator ${before}`);
+      }
+    });
     return {
       scroll: run.scrollHeight,
       client: run.clientHeight,
       panelScroll: panel.scrollHeight,
       panelClient: panel.clientHeight,
       smallest: Math.min(...targets),
+      problems,
     };
   });
 }
@@ -62,8 +129,9 @@ test('value-check: every state fits the asking panel without inner scrolling', a
   test.skip(
     info.project.name !== 'mobile-pixel' &&
       info.project.name !== 'tablet-portrait' &&
-      info.project.name !== 'tablet-landscape',
-    'phone and tablet only',
+      info.project.name !== 'tablet-landscape' &&
+      info.project.name !== 'desktop-chromium',
+    'phone, tablet and desktop only',
   );
   const press = presser(info);
   const errors: string[] = [];
@@ -75,7 +143,7 @@ test('value-check: every state fits the asking panel without inner scrolling', a
   await expect(page.locator('.look-panel')).toBeVisible();
   await page.evaluate(
     ([slots, seed, stage]) => window.__game?.island.startWorkbookScript(slots, seed, stage),
-    [[SLOT, SLOT, SLOT, SLOT, SLOT, SLOT], 9, STAGE] as const,
+    [[SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT], 9, STAGE] as const,
   );
   await page.evaluate(() => {
     const layer = document.querySelector('.level-layer');
@@ -93,7 +161,11 @@ test('value-check: every state fits the asking panel without inner scrolling', a
 
   const failures: string[] = [];
   const heights: string[] = [];
-  const checkState = async (label: string) => {
+  // Regular size is owed on the tablet in either orientation at its own
+  // viewport; the resized steps below are phone/desktop frames.
+  const regularOwed =
+    info.project.name === 'tablet-portrait' || info.project.name === 'tablet-landscape';
+  const checkState = async (label: string, ownViewport: boolean) => {
     const m = await measure(page);
     heights.push(
       `${label}: run ${m.scroll}/${m.client}, panel ${m.panelScroll}/${m.panelClient}, ` +
@@ -109,81 +181,75 @@ test('value-check: every state fits the asking panel without inner scrolling', a
     }
     if (m.smallest < 64)
       failures.push(`${label}: smallest cell ${Math.round(m.smallest)}px < 64px`);
-    // A tall frame keeps the regular board: scene cells are at least 88px.
-    if (
-      info.project.name === 'tablet-portrait' &&
-      !label.startsWith('360x740') &&
-      m.smallest < 88
-    ) {
+    if (regularOwed && ownViewport && m.smallest < 88) {
       failures.push(`${label}: smallest cell ${Math.round(m.smallest)}px < regular 88px`);
     }
+    for (const problem of m.problems) failures.push(`${label}: ${problem}`);
+  };
+
+  // Three rounds cover the five states; returns the next round number.
+  const runStates = async (label: string, round: number, ownViewport: boolean, last = false) => {
+    await checkState(`${label} asking`, ownViewport);
+    const first = await answer(page);
+    await press(option(page, (first + 1) % 3));
+    await press(check(page));
+    await expect(feedback(page)).toHaveText(
+      'Chưa đúng rồi. Bạn nghe lại câu rồi nhìn kĩ từng hình nhé.',
+    );
+    await expect(page.locator('.english-vc-status')).toBeVisible();
+    await checkState(`${label} after-wrong`, ownViewport);
+    await press(option(page, first));
+    await press(check(page));
+    await expect(feedback(page)).toHaveText('Đúng rồi! Giỏi lắm.');
+    await expect(page.locator('.english-gloss')).toBeVisible();
+    await checkState(`${label} solved`, ownViewport);
+    if (label === '844x390') {
+      await page.screenshot({ path: info.outputPath('value-check-phone-landscape-solved.png') });
+    }
+    await nextRound(page, press, round + 1);
+
+    await press(page.locator('.english-hint'));
+    await press(page.locator('.english-hint'));
+    await expect(page.locator('.english-vc-option.hinted')).toHaveCount(1);
+    await checkState(`${label} after-2-hints`, ownViewport);
+    const second = await answer(page);
+    await press(option(page, second));
+    await press(check(page));
+    await expect(feedback(page)).toHaveText('Đúng rồi! Giỏi lắm.');
+    await nextRound(page, press, round + 2);
+
+    const third = await answer(page);
+    await press(option(page, (third + 1) % 3));
+    await press(check(page));
+    await press(option(page, (third + 2) % 3));
+    await press(check(page));
+    await expect(feedback(page)).toHaveText('Hết 2 lần thử rồi, bạn xem đáp án đúng nhé.');
+    await expect(page.locator('.english-gloss')).toBeVisible();
+    await checkState(`${label} revealed`, ownViewport);
+    if (label === '844x390') {
+      await page.screenshot({
+        path: info.outputPath('value-check-phone-landscape-revealed.png'),
+      });
+    }
+    if (!last) await nextRound(page, press, round + 3);
+    return round + 3;
   };
 
   const size = `${page.viewportSize()?.width}x${page.viewportSize()?.height}`;
-  // Round 1: asking, wrong check (status line), solved (gloss).
-  await checkState(`${size} asking`);
-  const first = await answer(page);
-  await press(option(page, (first + 1) % 3));
-  await press(check(page));
-  await expect(feedback(page)).toHaveText(
-    'Chưa đúng rồi. Bạn nghe lại câu rồi nhìn kĩ từng hình nhé.',
-  );
-  await expect(page.locator('.english-vc-status')).toBeVisible();
-  await checkState(`${size} after-wrong`);
-  await press(option(page, first));
-  await press(check(page));
-  await expect(feedback(page)).toHaveText('Đúng rồi! Giỏi lắm.');
-  await expect(page.locator('.english-gloss')).toBeVisible();
-  await checkState(`${size} solved`);
-  await nextRound(page, press, 2);
+  let round = await runStates(size, 1, true);
+  // The narrow phone, then the phone turned sideways (the installed
+  // layout) at two common sizes.
+  const steps = [
+    [360, 740],
+    [844, 390],
+    [915, 412],
+  ] as const;
+  for (const [index, [width, height]] of steps.entries()) {
+    await page.setViewportSize({ width, height });
+    round = await runStates(`${width}x${height}`, round, false, index === steps.length - 1);
+  }
 
-  // Round 2: both hints, then solved.
-  await press(page.locator('.english-hint'));
-  await press(page.locator('.english-hint'));
-  await checkState(`${size} after-2-hints`);
-  const second = await answer(page);
-  await press(option(page, second));
-  await press(check(page));
-  await expect(feedback(page)).toHaveText('Đúng rồi! Giỏi lắm.');
-  await nextRound(page, press, 3);
-
-  // Round 3: two wrong picks reveal the answer (gloss showing).
-  const third = await answer(page);
-  await press(option(page, (third + 1) % 3));
-  await press(check(page));
-  await press(option(page, (third + 2) % 3));
-  await press(check(page));
-  await expect(feedback(page)).toHaveText('Hết 2 lần thử rồi, bạn xem đáp án đúng nhé.');
-  await expect(page.locator('.english-gloss')).toBeVisible();
-  await checkState(`${size} revealed`);
-  await nextRound(page, press, 4);
-
-  // The same states at 360x740, the narrow phone step.
-  await page.setViewportSize({ width: 360, height: 740 });
-  await checkState('360x740 asking');
-  const fourth = await answer(page);
-  await press(option(page, (fourth + 1) % 3));
-  await press(check(page));
-  await expect(page.locator('.english-vc-status')).toBeVisible();
-  await checkState('360x740 after-wrong');
-  await press(option(page, fourth));
-  await press(check(page));
-  await expect(feedback(page)).toHaveText('Đúng rồi! Giỏi lắm.');
-  await checkState('360x740 solved');
-  await nextRound(page, press, 5);
-
-  await press(page.locator('.english-hint'));
-  await press(page.locator('.english-hint'));
-  await checkState('360x740 after-2-hints');
-  const fifth = await answer(page);
-  await press(option(page, (fifth + 1) % 3));
-  await press(check(page));
-  await press(option(page, (fifth + 2) % 3));
-  await press(check(page));
-  await expect(feedback(page)).toHaveText('Hết 2 lần thử rồi, bạn xem đáp án đúng nhé.');
-  await checkState('360x740 revealed');
-
-  console.log('value-check no-scroll heights:\n' + heights.join('\n'));
-  expect(failures, 'states that scroll inside the panel or shrink a cell').toEqual([]);
+  console.log(`value-check no-scroll heights:\n${heights.join('\n')}`);
+  expect(failures, 'states that scroll, clip, cover text or shrink a cell').toEqual([]);
   expect(errors).toEqual([]);
 });

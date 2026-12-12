@@ -147,7 +147,7 @@ test('value-check: right first time, fixed after a miss, after hints, then revea
   await expect(option(page, wrong)).toHaveClass(/wrong/);
   await expect(check(page)).toBeDisabled();
   await expect(page.locator('.english-vc-status')).toHaveText(
-    'Hình này bạn vừa kiểm tra rồi. Bạn đổi hình khác rồi bấm Kiểm tra nhé.',
+    'Hình này bạn vừa kiểm tra rồi. Bạn đổi hình khác rồi kiểm tra lại nhé.',
   );
   await expect(page.locator('.english-next')).toBeHidden();
   await press(option(page, second));

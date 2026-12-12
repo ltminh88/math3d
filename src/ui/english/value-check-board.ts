@@ -16,6 +16,7 @@ import {
   widgetRoot,
 } from './english-widget-layout';
 import './value-check-board.css';
+import './value-check-board-compact.css';
 
 export function mountValueCheckBoard(
   item: ValueCheckItem,
