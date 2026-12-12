@@ -36,8 +36,10 @@
   .island-guide {
     font-size: 11px;
   }
-  /* The folded chip lives in the top bar, between leave and zoom; the
-     camera frames the islet below that row, so it never covers her. */
+  /* The folded chip lives in the top bar, between leave and zoom. Where
+     the band exists the camera frames the islet below that row, so the
+     chip never covers her; below the band height the panel covers the
+     islet anyway and the chip just stays in the top bar. */
   .island-guide.island-guide--chip {
     top: max(16px, env(safe-area-inset-top));
     font-size: 15px;

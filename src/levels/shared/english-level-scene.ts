@@ -9,7 +9,7 @@ import { Scene } from 'three';
 import { payUnder } from '../../learning/reward-policy';
 import type { EnglishRunResult } from '../../ui/english/english-run';
 import { startEnglishRun } from '../../ui/english/english-run';
-import { levelFraming } from './english-level-framing';
+import { bandMediaQuery, levelFraming } from './english-level-framing';
 import type { EnglishLevelKit, EnglishLevelStrings } from './english-level-kit';
 import { createLevelPlayer } from './level-player';
 import { LEVEL_COMPLETE_BONUS } from './level-run-result';
@@ -75,7 +75,9 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
           canvasBox: ctx.canvas.getBoundingClientRect(),
           panelShown: !panel.panel.hidden,
           bandTop: kit.bandTop,
-          bandMinHeight: kit.bandMinHeight,
+          bandActive:
+            kit.bandTop !== undefined &&
+            window.matchMedia(bandMediaQuery(kit.bandMinHeight ?? 521)).matches,
         }),
       );
     };
@@ -108,8 +110,9 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
     const showDone = (run: EnglishRunResult): void => {
       if (disposed) return;
       result = run;
-      // However the run went, the child walks the rest of the way to the goal
-      // while the done card shows (a run left early never reaches here).
+      // A completed run walks the rest of the way to the goal while the
+      // done card shows; an uncompleted one stays at the stop she earned
+      // (a run left early never reaches here).
       player?.finish(run.completed);
       stars = kit.starsForResult(run);
       // There is nothing left to zoom once the run is done — dispose the

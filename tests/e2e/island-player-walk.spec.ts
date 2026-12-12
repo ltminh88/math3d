@@ -212,15 +212,21 @@ test('the speech card folds into a chip after the first question', async ({ page
     // HUD table — asserted here so the copy cannot drift from the CSS.
     const panelBox = await page.locator('.island-panel').boundingBox();
     expect([140, 252]).toContain(Math.round(panelBox?.y ?? 0));
-    expect(Math.round(chipBox?.x ?? 0)).toBe(165);
-    expect(Math.round(chipBox?.y ?? 0)).toBe(16);
-    expect(Math.round(chipBox?.width ?? 0)).toBe(82);
-    expect(Math.round(chipBox?.height ?? 0)).toBe(44);
+    // The chip's width follows the rendered text, so no absolute x or
+    // width: its centre sits on the viewport centre (within a pixel of
+    // rounding), and it clears the zoom group.
+    const viewport = page.viewportSize();
+    if (!chipBox || !viewport) throw new Error('missing chip box or viewport');
+    expect(Math.abs(chipBox.x + chipBox.width / 2 - viewport.width / 2)).toBeLessThanOrEqual(1);
+    expect(Math.round(chipBox.y)).toBe(16);
+    expect(Math.round(chipBox.height)).toBe(44);
     const zoomBox = await page.locator('.level-zoom').boundingBox();
-    expect(Math.round(zoomBox?.x ?? 0)).toBe(304);
-    expect(Math.round(zoomBox?.y ?? 0)).toBe(16);
-    expect(Math.round(zoomBox?.width ?? 0)).toBe(96);
-    expect(Math.round(zoomBox?.height ?? 0)).toBe(44);
+    if (!zoomBox) throw new Error('missing zoom box');
+    expect(Math.round(zoomBox.x)).toBe(304);
+    expect(Math.round(zoomBox.y)).toBe(16);
+    expect(Math.round(zoomBox.width)).toBe(96);
+    expect(Math.round(zoomBox.height)).toBe(44);
+    expect(chipBox.x + chipBox.width).toBeLessThanOrEqual(zoomBox.x);
     const run = await page.evaluate(() => {
       const el = document.querySelector('.english-run');
       return el ? { scroll: el.scrollHeight, client: el.clientHeight } : null;

@@ -173,7 +173,7 @@ async function playStageToEnd(
   await expect(page.locator('.island-panel')).toContainText(panelTitle);
   // R207: the intro names the stage's true round count (10 here, as digits —
   // the game's counts read as digits, like the done card's "Đúng 10/10 câu").
-  await expect(page.locator('.island-guide p')).toContainText('Đủ 10 câu');
+  await expect(page.locator('.island-guide__text')).toContainText('Đủ 10 câu');
 
   for (;;) {
     const state = await islandState(page);

@@ -25,10 +25,9 @@ async function enterStageOne(page: Page, info: Parameters<typeof presser>[0]): P
 }
 
 test('pressing the left quarter of the chip still opens the card', async ({ page }, info) => {
-  test.skip(
-    !['mobile-pixel', 'desktop-chromium'].includes(info.project.name),
-    'chip press is checked on phone portrait and desktop',
-  );
+  // Phone portrait only: on desktop the chip sits at left: 16 with no
+  // centring to lose, so a press there cannot go red for this bug.
+  test.skip(info.project.name !== 'mobile-pixel', 'chip press is checked on phone portrait');
   const tap = info.project.use.hasTouch === true;
   await enterStageOne(page, info);
   const guide = page.locator('.island-guide');
@@ -42,18 +41,15 @@ test('pressing the left quarter of the chip still opens the card', async ({ page
   // A quarter in from the left edge, not the centre.
   const x = box.x + box.width * 0.25;
   const y = box.y + box.height / 2;
-  if (tap) {
-    await page.touchscreen.tap(x, y);
-  } else {
-    await page.mouse.move(x, y);
-    await page.mouse.down();
-    // Mid-press the chip must stay under the pointer: its box does not
-    // slide sideways while held.
-    const held = await guide.boundingBox();
-    if (!held) throw new Error('chip box missing while held');
-    expect(Math.abs(held.x - box.x)).toBeLessThanOrEqual(2);
-    await page.mouse.up();
-  }
+  // Press and hold at the quarter point: mid-press the chip must stay
+  // under the pointer, its box not sliding sideways while held, and the
+  // release on the same spot must still open the card.
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  const held = await guide.boundingBox();
+  if (!held) throw new Error('chip box missing while held');
+  expect(Math.abs(held.x - box.x)).toBeLessThanOrEqual(2);
+  await page.mouse.up();
   await expect(guide).toHaveAttribute('aria-expanded', 'true');
   await expect(guide).not.toHaveClass(/island-guide--chip/);
 });
@@ -82,6 +78,8 @@ test('short phone portrait: the panel top never moves within a round', async ({ 
       const chip = await guide.boundingBox();
       if (!chip) throw new Error('chip box missing');
       expect(Math.round(chip.y)).toBe(16);
+      // Centred in the top bar at this width too.
+      expect(Math.round(chip.x)).toBe(Math.round((360 - chip.width) / 2));
       expect(chip.height).toBeGreaterThanOrEqual(44);
     } else if (round < 3) {
       await nextRound(page, true, round + 1);

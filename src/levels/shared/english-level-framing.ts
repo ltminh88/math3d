@@ -11,6 +11,15 @@ export interface FramingBox {
   readonly bottom: number;
 }
 
+/** The one media query that decides whether the phone island band
+ * exists. The panel stylesheet carries the same query in CSS (it cannot
+ * import this), and every script reader — the overflow guard, the camera
+ * framing — asks matchMedia with this string, so they can never split
+ * at a fractional viewport height. */
+export function bandMediaQuery(bandMinHeight: number): string {
+  return `(max-width: 760px) and (min-height: ${bandMinHeight}px)`;
+}
+
 export interface LevelFraming {
   readonly width: number;
   readonly height: number;
@@ -45,12 +54,17 @@ export function levelFraming(input: {
   readonly canvasBox: FramingBox;
   readonly panelShown: boolean;
   readonly bandTop?: number;
-  readonly bandMinHeight?: number;
+  /** Whether the band media query matches right now, read by the caller
+   * from the same matchMedia the panel CSS answers to. The canvas size
+   * alone cannot decide it: clientHeight rounds, so at a viewport height
+   * in [838.5, 839) the canvas reads 839 while the CSS band is absent,
+   * and framing for a band that is not there puts the islet's lower half
+   * behind the panel. */
+  readonly bandActive?: boolean;
 }): LevelFraming {
-  const { size, panelBox, canvasBox, panelShown, bandTop, bandMinHeight } = input;
+  const { size, panelBox, canvasBox, panelShown, bandTop, bandActive } = input;
   const wide = panelShown && isSidePanel(panelBox, canvasBox);
-  const band =
-    bandTop !== undefined && !wide && size.width <= 760 && size.height >= (bandMinHeight ?? 521);
+  const band = bandTop !== undefined && bandActive === true && !wide;
   return {
     ...size,
     coverRight: wide ? canvasBox.right - panelBox.left + 8 : 0,

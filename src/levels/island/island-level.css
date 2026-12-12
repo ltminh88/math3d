@@ -22,7 +22,9 @@
 }
 .island-guide {
   border: 0;
-  font: inherit;
+  /* Family only: the font shorthand would also reset the size and
+     line-height set above back to the inherited ones. */
+  font-family: inherit;
   text-align: left;
   cursor: pointer;
   min-height: 44px;
@@ -67,12 +69,15 @@
   }
   /* The open guide card centres in the strip left of the 720 px asking
      panel, not in the whole viewport: centred whole, it sat over the
-     panel's top-left corner on tablet landscape. */
+     panel's top-left corner on tablet landscape. The strip is what
+     left: 0 / right: 736px leaves, and the auto margins centre the
+     card in it — a left offset of half the strip instead puts the
+     card's left edge at the strip's middle, under the panel. */
   .island-guide {
     top: 76px;
-    left: calc((100% - 736px) / 2);
-    right: auto;
-    margin-inline: 0;
+    left: 0;
+    right: 736px;
+    margin-inline: auto;
     width: min(420px, calc(100% - 780px));
   }
   /* The folded chip instead hugs the left edge under the leave button,
