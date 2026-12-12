@@ -190,7 +190,11 @@
   .island-panel.english-panel--asking {
     top: 252px;
   }
-  .island-panel--tall.english-panel--asking {
+  .island-panel--tall.english-panel--asking,
+  .island-panel.english-panel--asking:has(
+    .english-widget[data-kind="trace-letter"],
+    .english-widget[data-kind="same-initial-sound"]
+  ) {
     top: 140px;
   }
   .island-guide {
