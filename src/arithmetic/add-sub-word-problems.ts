@@ -123,17 +123,17 @@ function twoStep(rng: Rng, tier: SkillTier, maxSum: number, skillId: string) {
     if (tier === 3 && total < 1) continue;
     const final = isAdd ? first + c : first - c;
     // The owner follows the largest number: operands, intermediate or final.
-    const { ctx, name, nameMid, item } = ownerFor(
-      rng,
-      Math.max(a, b, c, first, final),
-    );
+    const { ctx, name, nameMid, item } = ownerFor(rng, Math.max(a, b, c, first, final));
     if (isAdd)
       return arithmeticItem(
         skillId,
         tier,
         ref(ctx?.addTwoStep ?? 'wpTwoStepAdd', { name, item, a, b, c }),
         [
-          numberStep(ref(ctx?.askAfterFirstAdd ?? 'askAfterFirstBuy', { name: nameMid, item }), first),
+          numberStep(
+            ref(ctx?.askAfterFirstAdd ?? 'askAfterFirstBuy', { name: nameMid, item }),
+            first,
+          ),
           numberStep(ref('askFinalTotal', { name: nameMid, item }), final),
         ],
         [first],

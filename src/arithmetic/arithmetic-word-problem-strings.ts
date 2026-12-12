@@ -107,19 +107,15 @@ export const arithmeticWordProblemStrings = {
       '{name} has {a} {item}. {name} harvests {b} more {item}, then harvests {c} more {item}.',
     wpTwoStepLeftHarvest:
       '{name} has {a} {item}. {name} harvests {b} more {item}, then gives {c} {item} to a friend.',
-    wpStartUnknownAddHarvest:
-      '{name} harvested {b} more {item} and now has {c} {item}.',
+    wpStartUnknownAddHarvest: '{name} harvested {b} more {item} and now has {c} {item}.',
     wpAddHaveProduce: '{name} has {a} {item}. {name} produces {b} more {item}.',
     wpTwoStepAddProduce:
       '{name} has {a} {item}. {name} produces {b} more {item}, then produces {c} more {item}.',
     wpTwoStepLeftProduce:
       '{name} has {a} {item}. {name} produces {b} more {item}, then ships out {c} {item}.',
-    wpStartUnknownAddProduce:
-      '{name} produced {b} more {item} and now has {c} {item}.',
-    wpStartUnknownSubLend:
-      '{name} lends out {b} {item} and now has {c} {item} left.',
-    wpStartUnknownSubOut:
-      '{name} ships out {b} {item} and now has {c} {item} left.',
+    wpStartUnknownAddProduce: '{name} produced {b} more {item} and now has {c} {item}.',
+    wpStartUnknownSubLend: '{name} lends out {b} {item} and now has {c} {item} left.',
+    wpStartUnknownSubOut: '{name} ships out {b} {item} and now has {c} {item} left.',
     // Phase 8 (anti-repeat): sell contexts (home / market) + the new one-step frames.
     wpSubGiveSell: '{name} has {a} {item}. {name} sells {b} {item}.',
     wpTwoStepLeftSell: '{name} has {a} {item}. {name} buys {b} more {item}, then sells {c} {item}.',

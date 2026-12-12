@@ -13,6 +13,7 @@ import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { PracticeItem } from '../practice/practice-scene';
 import { reasoningItemForSkill } from '../reasoning/reasoning-item-for-skill';
+import type { ReasoningStep } from '../reasoning/reasoning-types';
 import { arithmeticItemForSkill } from './arithmetic-item-for-skill';
 import { renderArithmeticPrompt } from './arithmetic-strings';
 
@@ -27,9 +28,7 @@ const VI_OWNER_WORDS =
   /Trường|Nhà|Chợ|Thư viện|thư viện|Nhà sách|nhà sách|Cửa hàng|cửa hàng|Siêu thị|siêu thị|Vựa|vựa|Nông trại|nông trại|Nhà máy|nhà máy|Lớp|lớp|Vườn|vườn|hàng xóm|\bKho\b|\bkho\b/;
 
 /** Owner ref → the largest-number range it may own, and the nouns that fit. */
-const OWNERS: Readonly<
-  Record<string, { min: number; max: number; items: readonly string[] }>
-> = {
+const OWNERS: Readonly<Record<string, { min: number; max: number; items: readonly string[] }>> = {
   'o:school': {
     min: 201,
     max: 5000,
@@ -312,7 +311,7 @@ const maxOf = (item: PracticeItem): number => {
     (v): v is number => typeof v === 'number',
   );
   const answers = item.steps
-    .filter((s): s is { kind: 'number'; answer: number } => s.kind === 'number')
+    .filter((s): s is ReasoningStep & { kind: 'number' } => s.kind === 'number')
     .map((s) => s.answer);
   return Math.max(0, ...params, ...answers, ...(item.work ?? []));
 };
@@ -372,7 +371,7 @@ describe('owner-range realism', () => {
           if (!want) continue;
           twoStep++;
           const step = item.steps[0];
-          if (!step || step.kind !== 'number')
+          if (step?.kind !== 'number')
             throw new Error(`${id} t${tier} #${seed}: first step is not a number step`);
           expect(step.prompt.key, `${id} t${tier} #${seed} (${item.story.key})`).toBe(want);
         }
@@ -389,9 +388,7 @@ describe('owner-range realism', () => {
             const item = arithmeticItemForSkill(id, mulberry32(seed), tier);
             const texts = [
               renderArithmeticPrompt(item.story),
-              ...item.steps.map((s) =>
-                'prompt' in s ? renderArithmeticPrompt(s.prompt) : '',
-              ),
+              ...item.steps.map((s) => ('prompt' in s ? renderArithmeticPrompt(s.prompt) : '')),
             ].join(' ');
             expect(texts, `${id} t${tier} #${seed}: ${texts}`).not.toMatch(VI_OWNER_WORDS);
           }
