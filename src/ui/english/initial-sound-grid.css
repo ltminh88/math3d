@@ -1,6 +1,7 @@
 /* Same initial sound (expansion Phase 3B): the target letter shows big in
    the show-letter form; the grid is 3 columns of pictures; the Check button
-   sits centred under the grid. */
+   sits centred under the grid (english-widgets.css centres every
+   .english-check in its widget body). */
 .english-sound-letter {
   margin: 0 0 12px;
   font-size: 44px;
@@ -11,4 +12,122 @@
 
 .english-initial-sound-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* The asking panel's compact choice grid (auto-fit, minmax(120px, 200px))
+   outranks the 3 columns above and counts its tracks by the 200 px
+   maximum, so a 362 px run got ONE 200 px column of six pictures; and
+   these buttons never took the picture-choice class, so an emoji stayed
+   at the button's 18 px text size while a drawn SVG picture, which
+   carries no width of its own, filled the whole cell (184 px). Six
+   stacked rows, taller again for every drawn picture, plus six gloss
+   lines after the answer scrolled well past the frame. The board below
+   is the 3 columns it was drawn as, at every size, with every picture
+   sized the same way. */
+
+/* Every size in the asking panel: the board is 3 columns, not the
+   compact auto-fit single column. This rule alone does not size the
+   pictures; the two queries below do, per size. */
+.english-panel--asking .english-choice-grid.english-initial-sound-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* Phone portrait, asking panel only: cells about 115x80 px on a 412 px
+   phone (over the grid's 64 px floor), emoji at 48 px and drawn pictures
+   at 56 px, and the gloss keeps its full 17 px lines. Tablets (834 px
+   portrait), landscape phones and daily practice are outside this query
+   and keep the layout they have. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .english-panel--asking .english-choice-grid.english-initial-sound-grid .kit-button {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+  }
+  .english-panel--asking .english-initial-sound-grid .english-picture-emoji {
+    font-size: 48px;
+    line-height: 1;
+  }
+  .english-panel--asking .english-initial-sound-grid .english-picture-img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+  }
+}
+
+/* Tablet portrait, tablet landscape and desktop, asking panel only:
+   the grid is 3 columns at every size, and the drawn picture is
+   88 px. The emoji is
+   72 px, not 88: a drawn SVG carries its own inner margin — rag and
+   square read about 55–60 px tall inside the 88 px box, ant and
+   alligator about 70–75 px — while an emoji at 88 px fills the whole
+   88 px, so equal boxes read unequal. At 72 px the emoji reads the
+   same size as the drawn pictures on average (measured on the iPad
+   answered board). 88 px is the top of the range already used for
+   answer pictures on iPad (`.english-picture-choice` is
+   clamp(56px, 12vw, 88px)), so this board reads at the size a child
+   already sees on the other picture kinds instead of inventing a new
+   one. Cells are at least 100 px tall (88 px picture + 6 px padding
+   each side), over a 96 px floor for these cells. The min-height
+   keeps short landscape phones
+   out: they are under 600 px tall and keep their own landscape layout
+   (3 columns already, pictures unsized as before — pre-existing, out
+   of scope). */
+@media (min-width: 761px) and (min-height: 600px) {
+  .english-panel--asking .english-choice-grid.english-initial-sound-grid .kit-button {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+  }
+  .english-panel--asking .english-initial-sound-grid .english-picture-emoji {
+    font-size: 72px;
+    line-height: 1;
+  }
+  .english-panel--asking .english-initial-sound-grid .english-picture-img {
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+  }
+}
+
+/* Short wide frames (desktop 1280×720: the run is 626 px tall). The
+   88 px board answers at 706 px, 80 px over, and pictures alone cannot
+   close the gap — the sweep measured on the real answered board was
+   72 px → 674, 64 px → 658, 56 px → 642. So this query also trims the
+   cell padding (6 → 4 px), the grid gap, and — scoped to this widget
+   only, via :has — the run gap/padding and the gloss (17 → 15 px):
+   642 − 10 (grid) − 6 (run gap) − 4 (run padding) − ~14 (gloss) ≈
+   608 px, verified by the desktop no-scroll test. Tall frames keep
+   the 88 px board above. */
+@media (min-width: 761px) and (min-height: 600px) and (max-height: 799px) {
+  .english-panel--asking .english-initial-sound-grid {
+    gap: 6px;
+  }
+  .english-panel--asking .english-choice-grid.english-initial-sound-grid .kit-button {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+  }
+  .english-panel--asking .english-initial-sound-grid .english-picture-emoji {
+    font-size: 48px;
+    line-height: 1;
+  }
+  .english-panel--asking .english-initial-sound-grid .english-picture-img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+  }
+  .english-panel--asking .english-run:has(.english-initial-sound-grid) {
+    gap: 6px;
+    padding: 10px;
+  }
+  .english-panel--asking .english-widget:has(.english-initial-sound-grid) .english-gloss {
+    font-size: 15px;
+  }
 }
