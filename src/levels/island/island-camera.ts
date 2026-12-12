@@ -14,7 +14,10 @@ const MIN_DISTANCE = 7;
  * small to recognise): the lagoon is cropped at the sides, the island and
  * the child read about 1.6x larger. */
 const HALF_WIDTH = 5.1;
-const HALF_HEIGHT = 2.7;
+/** Tall enough that the child's feet stay inside a phone's island band
+ * (the strip between the top bar and the question panel); on wider
+ * framings the width fit dominates and this never binds. */
+const HALF_HEIGHT = 3.4;
 const LOOK_Y = 1.2;
 
 export interface FreeArea {
@@ -22,6 +25,8 @@ export interface FreeArea {
   height: number;
   coverRight: number;
   coverBottom: number;
+  /** Top strip already taken (the top bar and the guide chip on a phone). */
+  coverTop?: number;
 }
 
 export class IslandCamera {
@@ -56,11 +61,11 @@ export class IslandCamera {
   }
 
   private apply(): void {
-    const { width, height, coverRight, coverBottom } = this.area;
+    const { width, height, coverRight, coverBottom, coverTop = 0 } = this.area;
     const w = Math.max(1, width);
     const h = Math.max(1, height);
     const freeW = Math.max(w * 0.35, w - coverRight);
-    const freeH = Math.max(h * 0.35, h - coverBottom);
+    const freeH = Math.max(80, h - coverBottom - coverTop);
     const camera = this.camera;
     camera.aspect = w / h;
     const tanHalf = Math.tan((FOV * Math.PI) / 360);
@@ -69,7 +74,7 @@ export class IslandCamera {
     const distance = Math.max(MIN_DISTANCE, fitWidth, fitHeight) * this.zoomFactorValue;
     camera.position.copy(this.at).addScaledVector(DIRECTION, distance);
     camera.lookAt(this.at);
-    camera.setViewOffset(w, h, (w - freeW) / 2, (h - freeH) / 2, w, h);
+    camera.setViewOffset(w, h, (w - freeW) / 2, (coverBottom - coverTop) / 2, w, h);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
   }

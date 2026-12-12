@@ -4,6 +4,7 @@ import type { PackStageGate } from '../../english/engine/pack-item-pick';
 import type {
   EnglishBookId,
   EnglishItem,
+  EnglishItemKind,
   EnglishSkillId,
   EnglishUnit,
 } from '../../english/english-types';
@@ -46,6 +47,8 @@ export interface EnglishRoundContext {
   readonly setLive: (next: EnglishRunLive) => void;
   /** This round was solved, the moment the praise shows (once per round). */
   readonly onSolved?: () => void;
+  /** This round's item is about to show (0-based round, item kind). */
+  readonly onRound?: (round: number, kind: EnglishItemKind) => void;
 }
 
 export type EnglishRoundResult =

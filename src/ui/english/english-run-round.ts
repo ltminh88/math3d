@@ -76,6 +76,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
       item,
       hintRung,
     });
+  ctx.onRound?.(ctx.round, item.kind);
   showRung(0);
   shell.feedback.textContent = '';
   shell.nextButton.hidden = true;

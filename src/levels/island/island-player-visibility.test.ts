@@ -5,7 +5,7 @@
 // of her head and to the centre of her torso must hit her first, at every
 // stop of an 8-round and a 10-round run and at the flag. Pure three.js:
 // the real diorama, the real player model, the real camera, no browser.
-import { Raycaster, Scene, Vector3 } from 'three';
+import { Box3, Raycaster, Scene, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { createLevelPlayer } from '../shared/level-player';
 import { stopFor } from '../shared/player-walk-path';
@@ -23,16 +23,16 @@ const TORSO_Y = GROUND_Y + 0.93;
  * above the panel, and a short phone landscape with the right dock. */
 const FRAMINGS = [
   { name: 'tablet-portrait', width: 834, height: 1194, coverRight: 424, coverBottom: 0 },
-  { name: 'mobile band', width: 412, height: 839, coverRight: 0, coverBottom: 499 },
+  { name: 'mobile band', width: 412, height: 839, coverRight: 0, coverBottom: 595, coverTop: 64 },
   { name: 'low landscape', width: 844, height: 390, coverRight: 530, coverBottom: 0 },
 ] as const;
 
-function islandWithChild() {
+function islandWithChild(wornItemIds: string[] = []) {
   const scene = new Scene();
   buildIslandDiorama(scene);
   const player = createLevelPlayer(
     scene,
-    { avatar: 'girl', wornItemIds: [] },
+    { avatar: 'girl', wornItemIds },
     { path: ISLAND_WALK_PATH, groundY: GROUND_Y, idleFacing: 0.12 },
     true, // reduced motion: each stop lands at once, facing the tablet
   );
@@ -83,6 +83,80 @@ describe('the child is never hidden on the island walk', () => {
         }
       }
       expect(hidden).toEqual([]);
+    });
+  }
+});
+
+/** Screen rects the HUD really occupies in each framing (island-level.css,
+ * level-host.css, level-zoom.css): the folded guide chip, the zoom group,
+ * and the expanded speech card. The card is only up by default for the
+ * first question (stops 0 and 1/rounds); after that it is the chip, and
+ * reopening it is the child's own overlay. The chip and the zoom group
+ * must clear her box — crown and wings on, the widest she gets — at every
+ * stop. */
+const HUD = {
+  'tablet-portrait': {
+    chip: { x: 16, y: 76, w: 92, h: 44 },
+    zoom: { x: 726, y: 16, w: 96, h: 44 },
+    card: { x: 16, y: 76, w: 370, h: 64 },
+  },
+  'mobile band': {
+    chip: { x: 160, y: 16, w: 92, h: 44 },
+    zoom: { x: 304, y: 16, w: 96, h: 44 },
+    card: { x: 16, y: 70, w: 380, h: 46 },
+  },
+  'low landscape': {
+    chip: { x: 16, y: 70, w: 92, h: 44 },
+    zoom: { x: 210, y: 16, w: 96, h: 44 },
+    card: { x: 16, y: 70, w: 290, h: 46 },
+  },
+} as const;
+
+describe('her box never meets the guide chip or the zoom buttons', () => {
+  for (const rounds of [8, 10]) {
+    it(`every stop of a ${rounds}-round run, in every framing`, () => {
+      const clashes: string[] = [];
+      for (let k = 0; k <= rounds; k += 1) {
+        const { scene, player, group } = islandWithChild([
+          'avatar-gold-crown',
+          'avatar-butterfly-wings',
+        ]);
+        if (k > 0) player.correct(k, rounds);
+        if (k === rounds) player.finish();
+        scene.updateMatrixWorld(true);
+        const box = new Box3().setFromObject(group);
+        for (const framing of FRAMINGS) {
+          const view = new IslandCamera();
+          view.setArea(framing);
+          let minX = Infinity;
+          let minY = Infinity;
+          let maxX = -Infinity;
+          let maxY = -Infinity;
+          for (const x of [box.min.x, box.max.x])
+            for (const y of [box.min.y, box.max.y])
+              for (const z of [box.min.z, box.max.z]) {
+                const v = new Vector3(x, y, z).project(view.camera);
+                minX = Math.min(minX, (v.x * 0.5 + 0.5) * framing.width);
+                maxX = Math.max(maxX, (v.x * 0.5 + 0.5) * framing.width);
+                minY = Math.min(minY, (-v.y * 0.5 + 0.5) * framing.height);
+                maxY = Math.max(maxY, (-v.y * 0.5 + 0.5) * framing.height);
+              }
+          const hud = HUD[framing.name];
+          const rects: [string, { x: number; y: number; w: number; h: number }][] = [
+            ['chip', hud.chip],
+            ['zoom', hud.zoom],
+          ];
+          if (k <= 1) rects.push(['card', hud.card]);
+          for (const [name, r] of rects) {
+            if (minX < r.x + r.w && maxX > r.x && minY < r.y + r.h && maxY > r.y) {
+              clashes.push(
+                `${k}/${rounds} ${framing.name} ${name}: box x${minX.toFixed(0)}-${maxX.toFixed(0)} y${minY.toFixed(0)}-${maxY.toFixed(0)}`,
+              );
+            }
+          }
+        }
+      }
+      expect(clashes).toEqual([]);
     });
   }
 });

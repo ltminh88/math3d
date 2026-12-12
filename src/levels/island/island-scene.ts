@@ -42,6 +42,7 @@ const islandModule = createEnglishLevelScene<IslandSceneStrings>({
   // The child walks the shore as the run is played, village size, turning
   // back to the tablet at every stop.
   playerWalk: { path: ISLAND_WALK_PATH, groundY: 0.16, idleFacing: 0.12 },
+  bandTop: 252,
   installTestHook: installIslandTestHook,
 });
 

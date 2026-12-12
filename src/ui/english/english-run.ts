@@ -16,7 +16,7 @@ import { traceStageSkills } from '../../english/content/trace-stage-skills';
 import { createItemPlanner, type PlannedRound } from '../../english/engine/item-planner';
 import { plannerForUnit } from '../../english/engine/scripted-planner';
 import type { EnglishBook } from '../../english/english-books';
-import type { EnglishSkillId, EnglishUnit } from '../../english/english-types';
+import type { EnglishItemKind, EnglishSkillId, EnglishUnit } from '../../english/english-types';
 import { NO_LAST_RUN } from '../../learning/last-run-items';
 import { type RewardPolicy, runBonusOf } from '../../learning/reward-policy';
 import type { LevelLearning } from '../../levels/shared/level-types';
@@ -51,6 +51,8 @@ export interface EnglishRunPort {
   /** A round was just answered correctly (k correct of n rounds), called the
    * moment the praise shows, before Next — the scene walks its child. */
   readonly onCorrect?: (k: number, n: number) => void;
+  /** A new round's item is about to show (0-based round, item kind). */
+  readonly onRound?: (round: number, kind: EnglishItemKind) => void;
 }
 
 export interface EnglishRunResult {
@@ -222,6 +224,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
         speaker,
         speech,
         aborted: () => aborted,
+        onRound: port.onRound,
         onSolved: () => {
           solvedCount += 1;
           port.onCorrect?.(solvedCount, rounds);

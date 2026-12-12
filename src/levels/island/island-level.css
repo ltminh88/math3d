@@ -16,7 +16,15 @@
   font-size: 15px;
   line-height: 1.45;
 }
-.island-guide p {
+.island-guide {
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+}
+.island-guide__text {
   margin: 0;
   color: var(--ink-soft);
   font-weight: 700;
@@ -158,13 +166,41 @@
 
 /* Phone portrait: an island band above the question panel, so the child
    sees herself walk the shore instead of the panel covering the islet
-   whole. The guide line shrinks into the band's top; the panel starts
-   below the islet. Short landscape keeps its side dock above. */
+   whole. The band is ~250 px: every kind but the tall ones (trace-letter,
+   same-initial-sound — measured content over the 575 px frame) fits under
+   it without scrolling; a tall round's panel covers the islet for that
+   round and the band returns with the next question. Short landscape
+   keeps its side dock above. */
 @media (max-width: 760px) and (min-height: 521px) {
   .island-panel.english-panel--asking {
-    top: 348px;
+    top: 252px;
+  }
+  .island-panel--tall.english-panel--asking {
+    top: 140px;
   }
   .island-guide {
     font-size: 11px;
   }
+  /* The folded chip lives in the top bar, between leave and zoom; the
+     camera frames the islet below that row, so it never covers her. */
+  .island-guide.island-guide--chip {
+    top: max(16px, env(safe-area-inset-top));
+    font-size: 15px;
+  }
+}
+
+/* The speech card folded into its chip after the first question: "✦ VLM"
+   only, a full 44 px target, tap to reopen for one round. No transition,
+   so reduced motion needs no special case. */
+.level-layer .island-guide.island-guide--chip {
+  width: auto;
+  align-items: center;
+  padding: 10px 16px;
+}
+.island-guide--chip .island-guide__text {
+  display: none;
+}
+.island-guide--chip .island-guide__name {
+  font-size: 15px;
+  white-space: nowrap;
 }

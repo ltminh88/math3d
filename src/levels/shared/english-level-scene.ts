@@ -65,6 +65,7 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
     });
     ctx.ui.dataset.zoomFactor = '1';
     const panel = kit.createPanel(ctx.ui, strings);
+    panel.layoutChanged = () => frame();
     panel.showStage(
       ctx.stage,
       kit.book.stageNames[ctx.stage - 1] ?? kit.book.stageNames[0] ?? '',
@@ -82,10 +83,17 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
       const canvas = ctx.canvas.getBoundingClientRect();
       const shown = !panel.panel.hidden;
       const wide = shown && isSidePanel(box, canvas);
+      const band = kit.bandTop !== undefined && !wide && size.width <= 760 && size.height > 520;
       view.setArea({
         ...size,
         coverRight: wide ? canvas.right - box.left + 8 : 0,
-        coverBottom: shown && !wide ? canvas.bottom - box.top + 8 : 0,
+        coverBottom: band
+          ? size.height - (kit.bandTop as number) + 8
+          : shown && !wide
+            ? canvas.bottom - box.top + 8
+            : 0,
+        // The top bar (leave, zoom, guide chip) owns the first 64 px.
+        coverTop: band ? 64 : 0,
       });
     };
 
@@ -150,6 +158,10 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
       learning: ctx.learning,
       signal: runAbort.signal,
       onCorrect: (k, n) => player?.correct(k, n),
+      onRound: (round, kind) => {
+        panel.onRound?.(round, kind);
+        frame();
+      },
     })
       .then(showDone)
       .catch((error: unknown) => {

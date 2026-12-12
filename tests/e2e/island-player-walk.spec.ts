@@ -187,3 +187,43 @@ test('a revealed round earns no leg, and she walks the rest at the end', async (
   expect(flag?.z).toBeCloseTo(0.15, 2);
   expect(flag?.walking).toBe(false);
 });
+
+test('the speech card folds into a chip after the first question', async ({ page }, info) => {
+  const press = presser(info);
+  const tap = info.project.use.hasTouch === true;
+  await enterStageOne(page, press);
+  const guide = page.locator('.island-guide');
+  // First question: the card is up, intro readable.
+  await expect(guide).toHaveAttribute('aria-expanded', 'true');
+  await expect(guide).not.toHaveClass(/island-guide--chip/);
+  const total = await islandTotal(page);
+  await answerRight(page, tap);
+  await nextRound(page, tap, 2);
+  // Second question: folded to the chip, a full touch target.
+  await expect(guide).toHaveClass(/island-guide--chip/);
+  await expect(guide).toHaveAttribute('aria-expanded', 'false');
+  const chipBox = await guide.boundingBox();
+  expect(chipBox?.height).toBeGreaterThanOrEqual(44);
+  expect(chipBox?.width).toBeGreaterThanOrEqual(44);
+  if (info.project.name === 'mobile-pixel') {
+    // The island band: the panel starts at 252 (or 140 for a tall kind),
+    // and the run never scrolls inside it.
+    const panelBox = await page.locator('.island-panel').boundingBox();
+    expect([140, 252]).toContain(Math.round(panelBox?.y ?? 0));
+    const run = await page.evaluate(() => {
+      const el = document.querySelector('.english-run');
+      return el ? { scroll: el.scrollHeight, client: el.clientHeight } : null;
+    });
+    expect(run && run.scroll).toBeLessThanOrEqual((run?.client ?? 0) + 1);
+  }
+  // Tap reopens it for this round; the next round folds it again.
+  await tapOrClick(guide, tap);
+  await expect(guide).toHaveAttribute('aria-expanded', 'true');
+  await expect(guide).not.toHaveClass(/island-guide--chip/);
+  if (total > 2) {
+    await answerRight(page, tap);
+    await nextRound(page, tap, 3);
+    await expect(guide).toHaveClass(/island-guide--chip/);
+    await expect(guide).toHaveAttribute('aria-expanded', 'false');
+  }
+});
