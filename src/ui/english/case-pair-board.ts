@@ -113,6 +113,7 @@ export function mountCasePairBoard(
     check.disabled = state !== 'open' || !canCheck;
     check.hidden = state !== 'open';
     status.hidden = state !== 'open' || canCheck || picked === null;
+    check.classList.toggle('english-cp-check--away', !status.hidden);
   }
   render();
 
