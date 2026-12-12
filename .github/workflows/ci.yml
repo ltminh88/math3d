@@ -119,7 +119,7 @@ jobs:
       fail-fast: false
       matrix:
         scenarios:
-          - welcome,avatar,menus,language-en
+          - welcome,avatar,menus,language-en,workbook
           - playthrough
           - walk-to-bridge,tap-to-milo,bridge-0,bridge-3,bridge-6
     env:
