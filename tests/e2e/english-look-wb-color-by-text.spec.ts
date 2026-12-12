@@ -162,7 +162,7 @@ test('color-by-text: right first time, fixed after a miss, after hints, then rev
   await expect(object(page, second.object)).toHaveClass(/wrong/);
   await expect(check(page)).toBeDisabled();
   await expect(page.locator('.english-cbt-status')).toHaveText(
-    'Cách tô này vừa kiểm tra rồi. Bạn đổi màu hoặc hình rồi bấm Kiểm tra nhé.',
+    'Cách tô này vừa kiểm tra rồi. Bạn đổi màu hoặc hình rồi kiểm tra lại nhé.',
   );
   await expect(page.locator('.english-next')).toBeHidden();
   await press(swatch(page, second.color));
