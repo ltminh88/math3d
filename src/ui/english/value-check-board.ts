@@ -112,6 +112,7 @@ export function mountValueCheckBoard(
     const canCheck = picked !== null && picked !== lastChecked;
     check.disabled = state !== 'open' || !canCheck;
     status.hidden = state !== 'open' || canCheck || picked === null;
+    check.classList.toggle('english-vc-check--away', state !== 'open' || !status.hidden);
   }
   render();
 
