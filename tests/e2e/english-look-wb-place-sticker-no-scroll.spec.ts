@@ -5,7 +5,9 @@
 // own asking classes (the level is entered first so its stylesheet is
 // loaded and its layer is the frame a child sees), because the full-screen
 // test frame is taller than the panel a phone actually gives the board.
-// Measured on the phone and the tablet in portrait, plus a 360x740 step.
+// Measured on the phone and the tablet in portrait and landscape, plus a
+// 360x740 step. The compact board is only for low frames: on the tall tablet
+// in portrait the regular cell size must come back.
 import { type Locator, type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { bootForWorkbook } from './look-wb-number-pictures-helpers';
@@ -69,8 +71,10 @@ test('place-sticker: every state fits the asking panel without inner scrolling',
   page,
 }, info) => {
   test.skip(
-    info.project.name !== 'mobile-pixel' && info.project.name !== 'tablet-portrait',
-    'phone and tablet portrait only',
+    info.project.name !== 'mobile-pixel' &&
+      info.project.name !== 'tablet-portrait' &&
+      info.project.name !== 'tablet-landscape',
+    'phone and tablet only',
   );
   const press = presser(info);
   const errors: string[] = [];
@@ -116,6 +120,14 @@ test('place-sticker: every state fits the asking panel without inner scrolling',
     }
     if (m.smallest < 64)
       failures.push(`${label}: smallest cell ${Math.round(m.smallest)}px < 64px`);
+    // A tall frame keeps the regular board: sticker cells are at least 88px.
+    if (
+      info.project.name === 'tablet-portrait' &&
+      !label.startsWith('360x740') &&
+      m.smallest < 88
+    ) {
+      failures.push(`${label}: smallest cell ${Math.round(m.smallest)}px < regular 88px`);
+    }
   };
 
   const size = `${page.viewportSize()?.width}x${page.viewportSize()?.height}`;
@@ -127,11 +139,17 @@ test('place-sticker: every state fits the asking panel without inner scrolling',
   await expect(feedback(page)).toHaveText('Chưa đúng rồi. Bạn nghe lại câu rồi thử đặt lại nhé.');
   await expect(page.locator('.english-ps-status')).toBeVisible();
   await checkState(`${size} after-wrong`);
+  if (info.project.name === 'tablet-portrait') {
+    await page.screenshot({ path: info.outputPath('place-sticker-ipad-wrong.png') });
+  }
   await press(sticker(page, first.sticker));
   await press(check(page));
   await expect(feedback(page)).toHaveText('Đúng rồi! Giỏi lắm.');
   await expect(page.locator('.english-gloss')).toBeVisible();
   await checkState(`${size} solved`);
+  if (info.project.name === 'tablet-portrait') {
+    await page.screenshot({ path: info.outputPath('place-sticker-ipad-solved.png') });
+  }
   await nextRound(page, press, 2);
 
   // Round 2: both hints, then solved.
