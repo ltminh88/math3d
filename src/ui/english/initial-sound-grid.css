@@ -36,8 +36,9 @@
 /* Phone portrait, asking panel only: cells about 115x80 px on a 412 px
    phone (over the grid's 64 px floor), emoji at 48 px and drawn pictures
    at 56 px, and the gloss keeps its full 17 px lines. Tablets (834 px
-   portrait), landscape phones and daily practice are outside this query
-   and keep the layout they have. */
+   portrait) and daily practice are outside this query; landscape phones
+   and short portrait browser frames are in
+   initial-sound-short-frames.css. */
 @media (max-width: 760px) and (orientation: portrait) {
   .english-panel--asking .english-choice-grid.english-initial-sound-grid .kit-button {
     min-height: 80px;
@@ -71,10 +72,8 @@
    already sees on the other picture kinds instead of inventing a new
    one. Cells are at least 100 px tall (88 px picture + 6 px padding
    each side), over a 96 px floor for these cells. The min-height
-   keeps short landscape phones
-   out: they are under 600 px tall and keep their own landscape layout
-   (3 columns already, pictures unsized as before — pre-existing, out
-   of scope). */
+   keeps short landscape phones out: they are under 600 px tall and get
+   the two-column board in initial-sound-short-frames.css. */
 @media (min-width: 761px) and (min-height: 600px) {
   .english-panel--asking .english-choice-grid.english-initial-sound-grid .kit-button {
     min-height: 100px;

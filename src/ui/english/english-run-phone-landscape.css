@@ -83,12 +83,13 @@
     justify-self: start;
   }
 
-  /* The tall kinds — a passage, a picture story, a six-picture board and long sentence
-     choices — do not fit beside a cue column: one column, scrolling in the item area. */
+  /* The tall kinds — a passage, a picture story and long sentence
+     choices — do not fit beside a cue column: one column, scrolling in the item area.
+     The six-picture initial-sound board has its own two-column layout in
+     initial-sound-short-frames.css. */
   .english-panel--asking
   .english-widget:is(
     [data-kind="read-and-answer"],
-    [data-kind="same-initial-sound"],
     [data-kind="number-pictures"],
     [data-kind="listen-choose-sentence"]
   ) {

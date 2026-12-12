@@ -127,7 +127,7 @@ function twoStep(rng: Rng, tier: SkillTier, maxSum: number, skillId: string) {
         tier,
         ref('wpTwoStepAdd', { name, item, a, b, c }),
         [
-          numberStep(ref('askAfterBuy', { name, item }), first),
+          numberStep(ref('askAfterFirstBuy', { name, item }), first),
           numberStep(ref('askFinalTotal', { name, item }), final),
         ],
         [first],
@@ -150,7 +150,7 @@ function twoStep(rng: Rng, tier: SkillTier, maxSum: number, skillId: string) {
     tier,
     ref('wpTwoStepAdd', { name, item, a: 100, b: 100, c: 100 }),
     [
-      numberStep(ref('askAfterBuy', { name, item }), 200),
+      numberStep(ref('askAfterFirstBuy', { name, item }), 200),
       numberStep(ref('askFinalTotal', { name, item }), 300),
     ],
     [200],

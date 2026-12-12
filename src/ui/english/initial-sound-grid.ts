@@ -18,6 +18,7 @@ import {
   widgetRoot,
 } from './english-widget-layout';
 import './initial-sound-grid.css';
+import './initial-sound-short-frames.css';
 
 export function mountInitialSoundGrid(
   item: SameInitialSoundItem,
