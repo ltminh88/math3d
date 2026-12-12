@@ -191,6 +191,12 @@ const ORACLE: Record<string, (i: PracticeItem) => void> = {
   wpStartUnknownAddProduce: (i) => expect(last(i)).toBe(p(i, 'c') - p(i, 'b')),
   wpStartUnknownSubLend: (i) => expect(last(i)).toBe(p(i, 'c') + p(i, 'b')),
   wpStartUnknownSubOut: (i) => expect(last(i)).toBe(p(i, 'c') + p(i, 'b')),
+  wpSubGiveUse: (i) => expect(last(i)).toBe(p(i, 'a') - p(i, 'b')),
+  wpTwoStepLeftUse: (i) => {
+    expect(values(i)).toEqual([p(i, 'a') + p(i, 'b'), p(i, 'a') + p(i, 'b') - p(i, 'c')]);
+    expect(i.work).toEqual([p(i, 'a') + p(i, 'b')]);
+  },
+  wpStartUnknownSubUse: (i) => expect(last(i)).toBe(p(i, 'c') + p(i, 'b')),
   mentalMissing: (i) => expect(last(i)).toBe(mentalMissingParts(s(i, 'expr')).missing),
   wpCompare: (i) => {
     expect(p(i, 'a')).toBeGreaterThan(p(i, 'b'));
@@ -349,6 +355,12 @@ function carriesOf(i: PracticeItem): number {
     return oracleAddCarries(p(i, 'c') - p(i, 'b'), p(i, 'b'));
   if (key === 'wpStartUnknownSubLend' || key === 'wpStartUnknownSubOut')
     return oracleSubBorrows(p(i, 'c') + p(i, 'b'), p(i, 'b'));
+  if (key === 'wpSubGiveUse') return oracleSubBorrows(p(i, 'a'), p(i, 'b'));
+  if (key === 'wpTwoStepLeftUse')
+    return (
+      oracleAddCarries(p(i, 'a'), p(i, 'b')) + oracleSubBorrows(p(i, 'a') + p(i, 'b'), p(i, 'c'))
+    );
+  if (key === 'wpStartUnknownSubUse') return oracleSubBorrows(p(i, 'c') + p(i, 'b'), p(i, 'b'));
   if (key === 'mentalMissing') return mentalMissingParts(s(i, 'expr')).carries;
   if (key === 'chainCalc') {
     const first = applyOp(p(i, 'a'), s(i, 'op1'), p(i, 'b'));

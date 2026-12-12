@@ -24,14 +24,14 @@ function digest(skillId: string): string {
 const PINS: Readonly<Record<string, string>> = {
   'add-sub-mental-round': '1318911c', // M7: second shape (pickForm draw)
   'add-sub-1000': '1230bdbe',
-  'add-sub-1000-wp': 'c4f913f4', // owner-range table: owner follows the largest number
+  'add-sub-1000-wp': 'c50bd6dc', // owner-range table: owner follows the largest number
   'add-sub-1000-chain': '0d783cfa', // M7: second shape (pickForm draw)
   'add-4digit': 'ff839944',
   'sub-4digit': '920b9ee1',
-  'add-sub-10000-wp': '59f28b63', // owner-range table: owner follows the largest number
+  'add-sub-10000-wp': '13ed64d9', // owner-range table: owner follows the largest number
   'add-5digit': '4c5c166d',
   'sub-5digit': 'fbd71b40',
-  'add-sub-100000-wp': '70799753', // owner-range table: owner follows the largest number
+  'add-sub-100000-wp': '71a76fd4', // owner-range table: owner follows the largest number
   'add-sub-find-error': '5610e557',
   'add-missing-digit': '64a72bc7', // M7: second shape (pickForm draw)
   'mul-2d-1d': 'a818c2f3',
@@ -63,7 +63,7 @@ const PINS: Readonly<Record<string, string>> = {
   'add-sub-true-false': '2f3eb1e9',
   'add-sub-compare-estimate': 'dd0b3a19',
   'add-sub-number-line': 'bef9135d', // M7: second shape (pickForm draw)
-  'add-sub-bar-model-wp': '5c508533', // owner-range table: name/noun drawn before branch, collective re-picks
+  'add-sub-bar-model-wp': '086a69e6', // owner-range table: name/noun drawn before branch, collective re-picks
   'add-sub-column': '76ffd1db',
   'add-sub-match': 'bef8c83b', // M7: second shape (pickForm draw)
   'add-sub-10000-bug-choice': '8b13129b',

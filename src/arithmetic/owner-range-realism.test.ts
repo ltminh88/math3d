@@ -1,294 +1,178 @@
-// Owner-range realism (PR B): the owner follows the largest number in the
-// story (M379 table, R492 edits). A named child holds at most 40 things;
-// 41–200 belongs to a class or a home garden (rice at home is 41–100 kg);
-// 201+ belongs to a school, library, bookshop or fruit shop; 1 000+ to a
-// warehouse, fruit depot, farm or factory; 5 001+ to a supermarket. Verbs
-// fit the owner (a library lends, a warehouse ships out, a factory
-// produces, a garden harvests), and the English story names the owner in
-// English — no Vietnamese owner name leaks through. 2000 seeds × 3 tiers.
+// The owner of a generated story follows its largest number: a named child
+// holds at most 40 things, a collective owns more, with the nouns and the
+// verbs that fit it. Every expectation here is written by hand, so a wrong
+// row in the owner table cannot agree with itself. 2000 seeds × 3 tiers.
 import { describe, expect, it } from 'vitest';
 import { fractionItemForSkill } from '../fractions/fraction-item-for-skill';
-import { setLanguage } from '../i18n/i18n';
+import { type Language, setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { PracticeItem } from '../practice/practice-scene';
 import { reasoningItemForSkill } from '../reasoning/reasoning-item-for-skill';
-import type { ReasoningStep } from '../reasoning/reasoning-types';
+import type { PromptRef, ReasoningStep } from '../reasoning/reasoning-types';
 import { arithmeticItemForSkill } from './arithmetic-item-for-skill';
 import { renderArithmeticPrompt } from './arithmetic-strings';
 
 const SEEDS = 2000;
 const TIERS: SkillTier[] = [1, 2, 3];
+const CHILD_MAX = 40;
 
-/** Vietnamese owner words: any of these in an English rendering is a leak
- *  (R504: "Chợ has 1 052 bananas"). Proper names (Hùng, Lan, …) keep their
- *  spelling in English, so the check names the collective owners, not every
- *  diacritic. */
+/** Vietnamese owner words: any of these in an English rendering is a leak.
+ *  Proper names (Hùng, Lan, …) keep their spelling in English, so the check
+ *  names the collective owners, not every diacritic. */
 const VI_OWNER_WORDS =
-  /Trường|Nhà|Chợ|Thư viện|thư viện|Nhà sách|nhà sách|Cửa hàng|cửa hàng|Siêu thị|siêu thị|Vựa|vựa|Nông trại|nông trại|Nhà máy|nhà máy|Lớp|lớp|Vườn|vườn|hàng xóm|\bKho\b|\bkho\b/;
+  /Trường|Nhà|nhà|Chợ|Thư viện|thư viện|Cửa hàng|cửa hàng|Siêu thị|siêu thị|Vựa|vựa|Nông trại|nông trại|Lớp|lớp|Vườn|vườn|hàng xóm|bác Ba|\bKho\b|\bkho\b/;
 
-/** Owner ref → the largest-number range it may own, and the nouns that fit. */
-const OWNERS: Readonly<Record<string, { min: number; max: number; items: readonly string[] }>> = {
-  'o:school': {
-    min: 201,
-    max: 5000,
-    items: ['i:book', 'i:notebook', 'i:pen', 'i:chair', 'i:chalkBox'],
-  },
-  'o:school_a': {
-    min: 201,
-    max: 5000,
-    items: ['i:book', 'i:notebook', 'i:pen', 'i:chair', 'i:chalkBox'],
-  },
-  'o:school_b': {
-    min: 201,
-    max: 5000,
-    items: ['i:book', 'i:notebook', 'i:pen', 'i:chair', 'i:chalkBox'],
-  },
-  'o:class_a': {
-    min: 41,
-    max: 200,
-    items: ['i:notebook', 'i:pencil', 'i:book', 'i:eraser'],
-  },
-  'o:class_b': {
-    min: 41,
-    max: 200,
-    items: ['i:notebook', 'i:pencil', 'i:book', 'i:eraser'],
-  },
-  'o:class_c': {
-    min: 41,
-    max: 200,
-    items: ['i:notebook', 'i:pencil', 'i:book', 'i:eraser'],
-  },
-  'o:home': { min: 41, max: 100, items: ['i:riceKg'] },
-  'o:home_a': { min: 41, max: 100, items: ['i:riceKg'] },
-  'o:home_b': { min: 41, max: 100, items: ['i:riceKg'] },
-  'o:garden': {
-    min: 41,
-    max: 200,
-    items: ['i:apple', 'i:orange', 'i:mango', 'i:banana'],
-  },
-  'o:garden_a': {
-    min: 41,
-    max: 200,
-    items: ['i:apple', 'i:orange', 'i:mango', 'i:banana'],
-  },
-  'o:garden_b': {
-    min: 41,
-    max: 200,
-    items: ['i:apple', 'i:orange', 'i:mango', 'i:banana'],
-  },
-  'o:library': {
-    min: 201,
-    max: 10000,
-    items: ['i:book', 'i:story', 'i:notebook'],
-  },
-  'o:library_a': {
-    min: 201,
-    max: 10000,
-    items: ['i:book', 'i:story', 'i:notebook'],
-  },
-  'o:library_b': {
-    min: 201,
-    max: 10000,
-    items: ['i:book', 'i:story', 'i:notebook'],
-  },
-  'o:bookshop': {
-    min: 201,
-    max: 10000,
-    items: ['i:book', 'i:notebook', 'i:pen', 'i:eraser'],
-  },
-  'o:bookshop_a': {
-    min: 201,
-    max: 10000,
-    items: ['i:book', 'i:notebook', 'i:pen', 'i:eraser'],
-  },
-  'o:bookshop_b': {
-    min: 201,
-    max: 10000,
-    items: ['i:book', 'i:notebook', 'i:pen', 'i:eraser'],
-  },
-  'o:fruit_shop': {
-    min: 201,
-    max: 5000,
-    items: ['i:banana', 'i:mango', 'i:orange', 'i:cake'],
-  },
-  'o:fruit_shop_a': {
-    min: 201,
-    max: 5000,
-    items: ['i:banana', 'i:mango', 'i:orange', 'i:cake'],
-  },
-  'o:fruit_shop_b': {
-    min: 201,
-    max: 5000,
-    items: ['i:banana', 'i:mango', 'i:orange', 'i:cake'],
-  },
-  'o:supermarket': {
-    min: 5001,
-    max: 50000,
-    items: ['i:milkBox', 'i:waterBottle', 'i:cake', 'i:candy'],
-  },
-  'o:supermarket_a': {
-    min: 5001,
-    max: 50000,
-    items: ['i:milkBox', 'i:waterBottle', 'i:cake', 'i:candy'],
-  },
-  'o:supermarket_b': {
-    min: 5001,
-    max: 50000,
-    items: ['i:milkBox', 'i:waterBottle', 'i:cake', 'i:candy'],
-  },
-  'o:warehouse': {
-    min: 1000,
-    max: 100000,
-    items: ['i:riceKg', 'i:sugarKg', 'i:noodleBox', 'i:milkBox'],
-  },
-  'o:warehouse_a': {
-    min: 1000,
-    max: 100000,
-    items: ['i:riceKg', 'i:sugarKg', 'i:noodleBox', 'i:milkBox'],
-  },
-  'o:warehouse_b': {
-    min: 1000,
-    max: 100000,
-    items: ['i:riceKg', 'i:sugarKg', 'i:noodleBox', 'i:milkBox'],
-  },
-  'o:fruit_depot': {
-    min: 1000,
-    max: 100000,
-    items: ['i:mango', 'i:orange', 'i:apple'],
-  },
-  'o:fruit_depot_a': {
-    min: 1000,
-    max: 100000,
-    items: ['i:mango', 'i:orange', 'i:apple'],
-  },
-  'o:fruit_depot_b': {
-    min: 1000,
-    max: 100000,
-    items: ['i:mango', 'i:orange', 'i:apple'],
-  },
-  'o:farm': {
-    min: 1000,
-    max: 100000,
-    items: ['i:mango', 'i:orange', 'i:apple', 'i:chicken', 'i:fish'],
-  },
-  'o:farm_a': {
-    min: 1000,
-    max: 100000,
-    items: ['i:mango', 'i:orange', 'i:apple', 'i:chicken', 'i:fish'],
-  },
-  'o:farm_b': {
-    min: 1000,
-    max: 100000,
-    items: ['i:mango', 'i:orange', 'i:apple', 'i:chicken', 'i:fish'],
-  },
-  'o:factory': {
-    min: 1000,
-    max: 100000,
-    items: ['i:milkBox', 'i:waterBottle', 'i:cake', 'i:notebook'],
-  },
-  'o:factory_a': {
-    min: 1000,
-    max: 100000,
-    items: ['i:milkBox', 'i:waterBottle', 'i:cake', 'i:notebook'],
-  },
-  'o:factory_b': {
-    min: 1000,
-    max: 100000,
-    items: ['i:milkBox', 'i:waterBottle', 'i:cake', 'i:notebook'],
-  },
-};
+const BUY = ['wpAddHave', 'wpTwoStepAdd', 'wpStartUnknownAdd', 'wpMissingAddend'] as const;
 
-/** Story keys each verb family may use (buy / harvest / produce / give). */
-const STORY_KEYS: Readonly<Record<string, readonly string[]>> = {
-  buy: [
-    'wpAddHave',
-    'wpSubGive',
-    'wpTwoStepAdd',
-    'wpTwoStepLeft',
-    'wpMissingAddend',
-    'wpStartUnknownAdd',
-    'wpStartUnknownSub',
-    'wpCompare',
-  ],
-  handout: [
-    'wpAddHave',
-    'wpSubGiveHandout',
-    'wpTwoStepAdd',
-    'wpTwoStepLeftHandout',
-    'wpMissingAddend',
-    'wpStartUnknownAdd',
-    'wpStartUnknownSubHandout',
-    'wpCompare',
-  ],
-  lend: [
-    'wpAddHave',
-    'wpSubGiveLend',
-    'wpTwoStepAdd',
-    'wpTwoStepLeftLend',
-    'wpMissingAddend',
-    'wpStartUnknownAdd',
-    'wpStartUnknownSubLend',
-    'wpCompare',
-  ],
-  sell: [
-    'wpAddHave',
-    'wpSubGiveSell',
-    'wpTwoStepAdd',
-    'wpTwoStepLeftSell',
-    'wpMissingAddend',
-    'wpStartUnknownAdd',
-    'wpStartUnknownSubSell',
-    'wpCompare',
-  ],
-  ship: [
-    'wpAddHave',
-    'wpSubGiveOut',
-    'wpTwoStepAdd',
-    'wpTwoStepLeftOut',
-    'wpMissingAddend',
-    'wpStartUnknownAdd',
-    'wpStartUnknownSubOut',
-    'wpCompare',
-  ],
+/** Story keys each verb family may tell (compare stories are checked apart). */
+const STORY_KEYS = {
+  handout: [...BUY, 'wpSubGiveHandout', 'wpTwoStepLeftHandout', 'wpStartUnknownSubHandout'],
+  lend: [...BUY, 'wpSubGiveLend', 'wpTwoStepLeftLend', 'wpStartUnknownSubLend'],
+  sell: [...BUY, 'wpSubGiveSell', 'wpTwoStepLeftSell', 'wpStartUnknownSubSell'],
+  ship: [...BUY, 'wpSubGiveOut', 'wpTwoStepLeftOut', 'wpStartUnknownSubOut'],
+  use: [...BUY, 'wpSubGiveUse', 'wpTwoStepLeftUse', 'wpStartUnknownSubUse'],
   harvest: [
     'wpAddHaveHarvest',
-    'wpSubGive',
     'wpTwoStepAddHarvest',
-    'wpTwoStepLeftHarvest',
-    'wpMissingAddend',
     'wpStartUnknownAddHarvest',
-    'wpStartUnknownSub',
-    'wpCompare',
+    'wpSubGiveSell',
+    'wpTwoStepLeftHarvest',
+    'wpStartUnknownSubSell',
   ],
   produce: [
     'wpAddHaveProduce',
-    'wpSubGiveOut',
     'wpTwoStepAddProduce',
-    'wpTwoStepLeftProduce',
-    'wpMissingAddend',
     'wpStartUnknownAddProduce',
+    'wpSubGiveOut',
+    'wpTwoStepLeftProduce',
     'wpStartUnknownSubOut',
-    'wpCompare',
   ],
+} as const satisfies Record<string, readonly string[]>;
+
+interface Expected {
+  readonly min: number;
+  readonly max: number;
+  readonly items: readonly string[];
+  readonly verbs: keyof typeof STORY_KEYS;
+  readonly buys: boolean;
+  readonly compares: boolean;
+  /** How a story names the owner at the start of its first sentence. */
+  readonly vi: string;
+  readonly en: string;
+}
+
+const CLASS_ITEMS = ['i:notebook', 'i:pencil', 'i:book', 'i:eraser'];
+const classRow = (vi: string, en: string): Expected => ({
+  min: 41,
+  max: 200,
+  items: CLASS_ITEMS,
+  verbs: 'handout',
+  buys: true,
+  compares: true,
+  vi,
+  en,
+});
+const row = (
+  min: number,
+  max: number,
+  items: readonly string[],
+  verbs: keyof typeof STORY_KEYS,
+  vi: string,
+  en: string,
+  flags: { buys?: boolean; compares?: boolean } = {},
+): Expected => ({ min, max, items, verbs, buys: true, compares: true, vi, en, ...flags });
+
+const OWNERS: Readonly<Record<string, Expected>> = {
+  'o:class_a': classRow('Lớp 3A', 'Class 3A'),
+  'o:class_b': classRow('Lớp 3B', 'Class 3B'),
+  'o:class_c': classRow('Lớp 3C', 'Class 3C'),
+  'o:home': row(41, 100, ['i:riceKg'], 'use', 'Nhà em', 'My family', { compares: false }),
+  'o:garden': row(
+    41,
+    200,
+    ['i:apple', 'i:orange', 'i:mango', 'i:banana'],
+    'harvest',
+    'Nhà bác Ba',
+    "Uncle Ba's family",
+    { buys: false, compares: false },
+  ),
+  'o:school': row(201, 5000, ['i:book', 'i:notebook', 'i:pen'], 'handout', 'Trường', 'The school'),
+  'o:library': row(201, 10000, ['i:book', 'i:story'], 'lend', 'Thư viện', 'The library'),
+  'o:bookshop': row(
+    201,
+    10000,
+    ['i:book', 'i:notebook', 'i:pen', 'i:eraser'],
+    'sell',
+    'Nhà sách',
+    'The bookshop',
+  ),
+  'o:fruit_shop': row(
+    201,
+    5000,
+    ['i:banana', 'i:mango', 'i:orange', 'i:apple'],
+    'sell',
+    'Cửa hàng trái cây',
+    'The fruit shop',
+  ),
+  'o:supermarket': row(
+    5001,
+    50000,
+    ['i:milkBox', 'i:waterBottle', 'i:cake', 'i:candy'],
+    'sell',
+    'Siêu thị',
+    'The supermarket',
+  ),
+  'o:warehouse': row(
+    1000,
+    100000,
+    ['i:riceKg', 'i:sugarKg', 'i:noodleBox', 'i:milkBox'],
+    'ship',
+    'Kho',
+    'The warehouse',
+  ),
+  'o:fruit_depot': row(
+    1000,
+    100000,
+    ['i:mango', 'i:orange', 'i:apple'],
+    'sell',
+    'Vựa trái cây',
+    'The fruit depot',
+  ),
+  'o:farm': row(
+    1000,
+    100000,
+    ['i:mango', 'i:orange', 'i:apple'],
+    'harvest',
+    'Nông trại',
+    'The farm',
+    { buys: false },
+  ),
+  'o:factory': row(
+    1000,
+    100000,
+    ['i:milkBox', 'i:waterBottle', 'i:cake', 'i:notebook'],
+    'produce',
+    'Nhà máy',
+    'The factory',
+    { buys: false },
+  ),
 };
 
-/** Owner ref → the verb family it speaks. */
-const VERB_FAMILY: Readonly<Record<string, keyof typeof STORY_KEYS>> = {
-  'o:school': 'handout',
-  'o:class_a': 'handout',
-  'o:class_b': 'handout',
-  'o:class_c': 'handout',
-  'o:home': 'buy',
-  'o:garden': 'harvest',
-  'o:library': 'lend',
-  'o:bookshop': 'sell',
-  'o:fruit_shop': 'sell',
-  'o:supermarket': 'sell',
-  'o:warehouse': 'ship',
-  'o:fruit_depot': 'sell',
-  'o:farm': 'sell',
-  'o:factory': 'produce',
+/** Compare story: the first owner → the owner it is compared against. */
+const COMPARE_PAIR: Readonly<Record<string, string>> = {
+  'o:class_a': 'o:class_b',
+  'o:class_b': 'o:class_c',
+  'o:class_c': 'o:class_a',
+  'o:school_a': 'o:school_b',
+  'o:library_a': 'o:library_b',
+  'o:bookshop_a': 'o:bookshop_b',
+  'o:fruit_shop_a': 'o:fruit_shop_b',
+  'o:supermarket_a': 'o:supermarket_b',
+  'o:warehouse_a': 'o:warehouse_b',
+  'o:fruit_depot_a': 'o:fruit_depot_b',
+  'o:farm_a': 'o:farm_b',
+  'o:factory_a': 'o:factory_b',
 };
 
 /** Two-step story key → the step-1 question key it must ask. */
@@ -299,11 +183,38 @@ const STEP_ONE_ASK: Readonly<Record<string, string>> = {
   wpTwoStepLeftLend: 'askAfterBuy',
   wpTwoStepLeftHandout: 'askAfterBuy',
   wpTwoStepLeftSell: 'askAfterBuy',
+  wpTwoStepLeftUse: 'askAfterBuy',
   wpTwoStepAddHarvest: 'askAfterFirstHarvest',
   wpTwoStepLeftHarvest: 'askAfterHarvest',
   wpTwoStepAddProduce: 'askAfterFirstProduce',
   wpTwoStepLeftProduce: 'askAfterProduce',
 };
+
+/** Sentence-start owner forms: each may only open a sentence. "Uncle Ba's
+ *  family" reads the same in both places, so English has no form for it. */
+const START_FORMS: Readonly<Record<Language, RegExp>> = {
+  vi: /(?<!\p{L})(?:Lớp 3[ABC]|Nhà em|Nhà bác Ba|Trường|Thư viện|Nhà sách|Cửa hàng trái cây|Siêu thị|Kho|Vựa trái cây|Nông trại|Nhà máy)(?!\p{L})/gu,
+  en: /\b(?:The (?:school|library|bookshop|fruit shop|supermarket|warehouse|fruit depot|farm|factory)|My family|Class 3[ABC]|(?:School|Library|Bookshop|Fruit shop|Supermarket|Warehouse|Fruit depot|Farm|Factory) [AB])\b/g,
+};
+
+/** Wording only a buyer may get: buying, or wanting to have more in all. */
+const BUY_WORDS: Readonly<Record<Language, RegExp>> = {
+  vi: /mua|muốn có|cần thêm/,
+  en: /\bbuy|\bbought|purchase|wants to have|\bneed\b/,
+};
+const BUY_ONLY_KEYS = [
+  ...BUY,
+  'wpTwoStepLeft',
+  'wpTwoStepLeftOut',
+  'wpTwoStepLeftLend',
+  'wpTwoStepLeftHandout',
+  'wpTwoStepLeftSell',
+  'wpTwoStepLeftUse',
+  'barModelPart',
+  'barModelTotal',
+];
+
+const TO_A_FRIEND: Readonly<Record<Language, RegExp>> = { vi: /cho bạn/, en: /to a friend/ };
 
 /** The largest number in an item: every story number plus every answer. */
 const maxOf = (item: PracticeItem): number => {
@@ -320,7 +231,44 @@ const maxOf = (item: PracticeItem): number => {
 const ownerOf = (name: string): string =>
   name.startsWith('o:class_') ? name : name.replace(/_[ab]$/, '');
 
+const nameOf = (item: PracticeItem): string => String(item.story.params?.name ?? '');
+
+/** Everything the child reads: the story, each question, each choice label. */
+const textsOf = (item: PracticeItem): string[] => [
+  renderArithmeticPrompt(item.story),
+  ...item.steps.flatMap((s) => [
+    renderArithmeticPrompt(s.prompt),
+    ...('options' in s ? s.options.map((o) => renderArithmeticPrompt(o.label)) : []),
+  ]),
+];
+
+/** Matches of `re` that do not open a sentence of `text`. */
+const midSentence = (text: string, re: RegExp): string[] =>
+  [...text.matchAll(re)]
+    .filter((m) => m.index > 0 && !/[.?!] $/.test(text.slice(0, m.index)))
+    .map((m) => m[0]);
+
 const WP_SKILLS = ['add-sub-1000-wp', 'add-sub-10000-wp', 'add-sub-100000-wp'] as const;
+const OWNER_SKILLS = [...WP_SKILLS, 'add-sub-bar-model-wp'] as const;
+
+/** Runs `check` on every item of the sweep, rendered in `lang`. */
+function sweep(
+  id: string,
+  lang: Language,
+  check: (item: PracticeItem, where: string, texts: string[]) => void,
+): void {
+  setLanguage(lang);
+  try {
+    for (const tier of TIERS)
+      for (let seed = 0; seed < SEEDS; seed++) {
+        const item = arithmeticItemForSkill(id, mulberry32(seed), tier);
+        const texts = textsOf(item);
+        check(item, `${id} t${tier} #${seed} ${lang}: ${texts.join(' | ')}`, texts);
+      }
+  } finally {
+    setLanguage('vi');
+  }
+}
 
 describe('owner-range realism', () => {
   for (const id of WP_SKILLS)
@@ -330,24 +278,32 @@ describe('owner-range realism', () => {
       for (const tier of TIERS) {
         for (let seed = 0; seed < SEEDS; seed++) {
           const item = arithmeticItemForSkill(id, mulberry32(seed), tier);
-          const name = String(item.story.params?.name ?? '');
+          const name = nameOf(item);
           const itemNoun = String(item.story.params?.item ?? '');
           const max = maxOf(item);
           const where = `${id} t${tier} #${seed} (${item.story.key} max ${max})`;
+          const name2 = item.story.params?.name2;
           if (!name.startsWith('o:')) {
             named++;
-            expect(max, `${where}: named child holds ${max}`).toBeLessThanOrEqual(40);
+            expect(max, `${where}: named child holds ${max}`).toBeLessThanOrEqual(CHILD_MAX);
+            if (name2 !== undefined)
+              expect(String(name2), `${where}: a child compared with ${name2}`).not.toMatch(/^o:/);
             continue;
           }
           collective++;
-          const owner = OWNERS[name];
+          const owner = OWNERS[ownerOf(name)];
           expect(owner, `${where}: unknown owner ${name}`).toBeDefined();
           if (!owner) continue;
           expect(max, `${where}: ${name} owns ${max}`).toBeGreaterThanOrEqual(owner.min);
           expect(max, `${where}: ${name} owns ${max}`).toBeLessThanOrEqual(owner.max);
           expect(owner.items, `${where}: ${name} holds ${itemNoun}`).toContain(itemNoun);
-          const family = VERB_FAMILY[ownerOf(name)] ?? 'buy';
-          expect(STORY_KEYS[family] ?? [], `${where}: ${name} says ${item.story.key}`).toContain(
+          if (item.story.key === 'wpCompare') {
+            expect(owner.compares, `${where}: ${name} in a compare story`).toBe(true);
+            expect(name2, `${where}: ${name} compared with ${name2}`).toBe(COMPARE_PAIR[name]);
+            continue;
+          }
+          expect(name, `${where}: a compare form outside a compare story`).toBe(ownerOf(name));
+          expect(STORY_KEYS[owner.verbs], `${where}: ${name} says ${item.story.key}`).toContain(
             item.story.key,
           );
         }
@@ -360,6 +316,71 @@ describe('owner-range realism', () => {
       if (id === 'add-sub-1000-wp') expect(named, `${id} named-child stories`).toBeGreaterThan(0);
       expect(collective, `${id} collective stories`).toBeGreaterThan(0);
     });
+
+  it('every owner of the table owns stories, and compare stories reach every comparing owner', () => {
+    const owning = new Set<string>();
+    const comparing = new Set<string>();
+    for (const id of OWNER_SKILLS)
+      for (const tier of TIERS)
+        for (let seed = 0; seed < SEEDS; seed++) {
+          const item = arithmeticItemForSkill(id, mulberry32(seed), tier);
+          const name = nameOf(item);
+          if (!name.startsWith('o:')) continue;
+          (item.story.key === 'wpCompare' ? comparing : owning).add(ownerOf(name));
+        }
+    const all = Object.keys(OWNERS);
+    expect([...owning].sort()).toEqual([...all].sort());
+    expect([...comparing].sort()).toEqual(all.filter((o) => OWNERS[o]?.compares).sort());
+  });
+
+  // The family's largest number is at most 100 kg, which the sweeps almost
+  // never draw, so its wording is pinned here word for word.
+  it('a family uses its rice up and the garden family sells its fruit, in these words', () => {
+    const home = { name: 'o:home', item: 'i:riceKg' };
+    const garden = { name: 'o:garden', item: 'i:mango' };
+    const wording: readonly (readonly [PromptRef, string, string])[] = [
+      [
+        { key: 'wpSubGiveUse', params: { ...home, a: 85, b: 30 } },
+        'Nhà em có 85 kg gạo. Nhà em đã dùng 30 kg gạo.',
+        'My family has 85 kg of rice. My family used 30 kg of rice.',
+      ],
+      [
+        { key: 'wpTwoStepLeftUse', params: { ...home, a: 40, b: 50, c: 25 } },
+        'Nhà em có 40 kg gạo. Nhà em mua thêm 50 kg gạo, rồi dùng 25 kg gạo.',
+        'My family has 40 kg of rice. My family buys 50 more kg of rice, then uses 25 kg of rice.',
+      ],
+      [
+        { key: 'wpStartUnknownSubUse', params: { ...home, b: 30, c: 55 } },
+        'Nhà em đã dùng 30 kg gạo, bây giờ còn 55 kg gạo.',
+        'My family used 30 kg of rice and now has 55 kg of rice left.',
+      ],
+      [
+        { key: 'askLeft', params: { name: 'o:home_mid', item: 'i:riceKg' } },
+        'Hỏi nhà em còn lại bao nhiêu kg gạo?',
+        'How many kg of rice does my family have left?',
+      ],
+      [
+        { key: 'wpTwoStepLeftHarvest', params: { ...garden, a: 60, b: 90, c: 45 } },
+        'Nhà bác Ba có 60 quả xoài. Nhà bác Ba thu hoạch thêm 90 quả xoài, rồi bán đi 45 quả xoài.',
+        "Uncle Ba's family has 60 mangoes. Uncle Ba's family harvests 90 more mangoes, then sells 45 mangoes.",
+      ],
+      [
+        { key: 'askFinalLeft', params: { name: 'o:garden_mid', item: 'i:mango' } },
+        'Cuối cùng nhà bác Ba còn lại bao nhiêu quả xoài?',
+        "In the end, how many mangoes does Uncle Ba's family have left?",
+      ],
+    ];
+    try {
+      for (const [prompt, vi, en] of wording) {
+        setLanguage('vi');
+        expect(renderArithmeticPrompt(prompt)).toBe(vi);
+        setLanguage('en');
+        expect(renderArithmeticPrompt(prompt)).toBe(en);
+      }
+    } finally {
+      setLanguage('vi');
+    }
+  });
 
   for (const id of WP_SKILLS)
     it(`${id}: the two-step first question names the first verb`, () => {
@@ -379,45 +400,70 @@ describe('owner-range realism', () => {
       }
     });
 
-  for (const id of [...WP_SKILLS, 'add-sub-bar-model-wp'] as const)
+  for (const id of OWNER_SKILLS)
     it(`${id}: the English story names the owner in English`, () => {
-      setLanguage('en');
-      try {
-        for (const tier of TIERS)
-          for (let seed = 0; seed < SEEDS; seed++) {
-            const item = arithmeticItemForSkill(id, mulberry32(seed), tier);
-            const texts = [
-              renderArithmeticPrompt(item.story),
-              ...item.steps.map((s) => ('prompt' in s ? renderArithmeticPrompt(s.prompt) : '')),
-            ].join(' ');
-            expect(texts, `${id} t${tier} #${seed}: ${texts}`).not.toMatch(VI_OWNER_WORDS);
-          }
-      } finally {
-        setLanguage('vi');
-      }
+      sweep(id, 'en', (_item, where, texts) => {
+        expect(texts.join(' '), where).not.toMatch(VI_OWNER_WORDS);
+      });
     });
+
+  for (const id of OWNER_SKILLS)
+    for (const lang of ['vi', 'en'] as const)
+      it(`${id} (${lang}): a story opens with its owner, whose sentence-start form never sits mid-sentence`, () => {
+        sweep(id, lang, (item, where, texts) => {
+          for (const text of texts) {
+            expect(midSentence(text, START_FORMS[lang]), where).toEqual([]);
+            for (const sentence of text.split(/(?<=[.?!]) /))
+              expect(sentence, `${where}: a sentence opens in lower case`).not.toMatch(/^\p{Ll}/u);
+          }
+          const owner = OWNERS[nameOf(item)];
+          if (owner) expect(texts[0]?.startsWith(`${owner[lang]} `), where).toBe(true);
+        });
+      });
+
+  for (const id of OWNER_SKILLS)
+    for (const lang of ['vi', 'en'] as const)
+      it(`${id} (${lang}): an owner that never buys gets no buying story`, () => {
+        let neverBuys = 0;
+        sweep(id, lang, (item, where, texts) => {
+          const owner = OWNERS[ownerOf(nameOf(item))];
+          if (!owner || owner.buys) return;
+          neverBuys++;
+          expect(BUY_ONLY_KEYS, where).not.toContain(item.story.key);
+          expect(texts.join(' '), where).not.toMatch(BUY_WORDS[lang]);
+        });
+        // A bar model always buys more, so it must meet no such owner at all.
+        if (id === 'add-sub-bar-model-wp') expect(neverBuys).toBe(0);
+        else expect(neverBuys, `${id} stories of owners that never buy`).toBeGreaterThan(0);
+      });
+
+  for (const id of OWNER_SKILLS)
+    for (const lang of ['vi', 'en'] as const)
+      it(`${id} (${lang}): a collective never gives to a friend`, () => {
+        sweep(id, lang, (item, where, texts) => {
+          if (nameOf(item).startsWith('o:'))
+            expect(texts.join(' '), where).not.toMatch(TO_A_FRIEND[lang]);
+        });
+      });
 
   it('add-sub-bar-model-wp: the owner follows the shared table and buys', () => {
     for (const tier of TIERS) {
       let collective = 0;
       for (let seed = 0; seed < SEEDS; seed++) {
         const item = arithmeticItemForSkill('add-sub-bar-model-wp', mulberry32(seed), tier);
-        const name = String(item.story.params?.name ?? '');
+        const name = nameOf(item);
         const itemNoun = String(item.story.params?.item ?? '');
         const max = maxOf(item);
         const where = `bar-model t${tier} #${seed} (${item.story.key} max ${max})`;
         if (!name.startsWith('o:')) {
-          expect(max, `${where}: named child holds ${max}`).toBeLessThanOrEqual(40);
+          expect(max, `${where}: named child holds ${max}`).toBeLessThanOrEqual(CHILD_MAX);
           continue;
         }
         collective++;
-        // A bar model always buys more, so the owner must be one that buys:
-        // no garden (harvests) and no factory (produces).
-        expect(name, `${where}: garden owns a bar model`).not.toMatch(/^o:garden/);
-        expect(name, `${where}: factory owns a bar model`).not.toMatch(/^o:factory/);
         const owner = OWNERS[name];
         expect(owner, `${where}: unknown owner ${name}`).toBeDefined();
         if (!owner) continue;
+        expect(owner.buys, `${where}: ${name} owns a bar model but never buys`).toBe(true);
         expect(max, `${where}: ${name} owns ${max}`).toBeGreaterThanOrEqual(owner.min);
         expect(max, `${where}: ${name} owns ${max}`).toBeLessThanOrEqual(owner.max);
         expect(owner.items, `${where}: ${name} holds ${itemNoun}`).toContain(itemNoun);
@@ -426,24 +472,33 @@ describe('owner-range realism', () => {
     }
   });
 
-  it('wp-*: each named child holds at most 40', () => {
-    for (const id of [
-      'wp-divide-then-add',
-      'wp-divide-then-sub',
-      'wp-more-less-then-total',
-      'wp-times-then-sub',
-    ] as const)
-      for (const tier of TIERS) {
-        let seen = 0;
+  /** What the second child of a two-child story holds, from the story params. */
+  const SECOND_CHILD: Readonly<Record<string, (a: number, p: Record<string, number>) => number>> = {
+    'wp-divide-then-add': (a, p) => a / Number(p.n),
+    'wp-divide-then-sub': (a, p) => a / Number(p.n),
+    'wp-times-then-sub': (a, p) => a * Number(p.n),
+    'wp-more-less-then-total': (a, p) => a + Number(p.d),
+  };
+
+  for (const id of Object.keys(SECOND_CHILD))
+    it(`${id}: both named children hold between 1 and 40`, () => {
+      for (const tier of TIERS)
         for (let seed = 0; seed < SEEDS; seed++) {
           const item = reasoningItemForSkill(id, mulberry32(seed), tier);
-          const a = Number(item.story.params?.a);
-          expect(a, `${id} t${tier} #${seed}: a is ${a}`).toBeLessThanOrEqual(40);
-          seen++;
+          const p = item.story.params as Record<string, number>;
+          const a = Number(p.a);
+          const fewer = id === 'wp-more-less-then-total' && item.story.key.startsWith('wpLess');
+          const other = fewer ? a - Number(p.d) : (SECOND_CHILD[id]?.(a, p) ?? Number.NaN);
+          const where = `${id} t${tier} #${seed} (${item.story.key}): ${a} and ${other}`;
+          for (const held of [a, other]) {
+            expect(Number.isInteger(held), where).toBe(true);
+            expect(held, where).toBeGreaterThanOrEqual(1);
+            expect(held, where).toBeLessThanOrEqual(CHILD_MAX);
+          }
+          for (const s of item.steps)
+            if (s.kind === 'number') expect(s.answer, where).toBeGreaterThan(0);
         }
-        expect(seen).toBe(SEEDS);
-      }
-  });
+    });
 
   it('fraction-wp: share and give name nothing alive', () => {
     for (const tier of TIERS) {

@@ -7,6 +7,7 @@ import { renderPrompt as renderReasoningPrompt } from '../reasoning/reasoning-st
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { addSubFormatStrings } from './add-sub-format-strings';
 import { addSubLargeFormatStrings } from './add-sub-large-format-strings';
+import { arithmeticOwnerStrings } from './arithmetic-owner-strings';
 import { arithmeticExtraStrings } from './arithmetic-strings-extra';
 import { arithmeticWordProblemStrings } from './arithmetic-word-problem-strings';
 import { tableExtraStrings } from './table-extra-strings';
@@ -66,6 +67,7 @@ const vi = {
   askFullBoxes: 'Hỏi xếp được đầy bao nhiêu hộp?',
   askLeftover: 'Hỏi còn dư bao nhiêu {item}?',
   ...arithmeticWordProblemStrings.vi,
+  ...arithmeticOwnerStrings.vi,
   // Boost Phase 1A formats (add-sub-format-strings.ts).
   ...addSubFormatStrings.vi,
   // Math plan Phase 2 large forms (add-sub-large-format-strings.ts).
@@ -130,6 +132,7 @@ const en = {
   askFullBoxes: 'How many boxes are filled completely?',
   askLeftover: 'How many {item} are left over?',
   ...arithmeticWordProblemStrings.en,
+  ...arithmeticOwnerStrings.en,
   // Boost Phase 1A formats (add-sub-format-strings.ts).
   ...addSubFormatStrings.en,
   // Math plan Phase 2 large forms (add-sub-large-format-strings.ts).

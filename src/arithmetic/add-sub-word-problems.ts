@@ -6,7 +6,7 @@ import type { SkillTier } from '../learning/skill-tiers';
 import { pickName, pickNames, pickNoun } from '../reasoning/reasoning-distractors';
 import type { ReasoningGenerator } from '../reasoning/reasoning-types';
 import { pickAddPair, pickSubPair } from './add-sub-generators';
-import { type OwnerContext, pickOwner } from './add-sub-story-contexts';
+import { type OwnerContext, type OwnerNeed, pickOwner } from './add-sub-story-contexts';
 import { arithmeticItem, numberStep, ref } from './arithmetic-distractors';
 import { RANGE_1000, RANGE_10000, RANGE_100000 } from './arithmetic-ranges';
 import { countAddCarries, countSubBorrows } from './carry-count';
@@ -25,8 +25,9 @@ function pickSubPairNoEqual(rng: Rng, maxSum: number, tier: SkillTier): [number,
 function ownerFor(
   rng: Rng,
   max: number,
+  need?: OwnerNeed,
 ): { ctx: OwnerContext | null; name: string; nameMid: string; item: string } {
-  const ctx = pickOwner(rng, max);
+  const ctx = pickOwner(rng, max, need);
   if (ctx === null) {
     const name = pickName(rng);
     return { ctx, name, nameMid: name, item: pickNoun(rng) };
@@ -53,7 +54,7 @@ function oneStep(rng: Rng, tier: SkillTier, maxSum: number, skillId: string) {
   if (frame === 'missingAddend') {
     const [a, b] = pickAddPair(rng, maxSum, tier);
     const c = a + b;
-    const { name, nameMid, item } = ownerFor(rng, Math.max(a, b, c));
+    const { name, nameMid, item } = ownerFor(rng, Math.max(a, b, c), 'buys');
     return arithmeticItem(skillId, tier, ref('wpMissingAddend', { name, item, a, c }), [
       numberStep(ref('askNeedMore', { name: nameMid, item }), b),
     ]);
@@ -85,7 +86,12 @@ function oneStep(rng: Rng, tier: SkillTier, maxSum: number, skillId: string) {
   const [a, b] =
     frame === 'add' ? pickAddPair(rng, maxSum, tier) : pickSubPairNoEqual(rng, maxSum, tier);
   const result = frame === 'add' ? a + b : a - b;
-  const { ctx, name, nameMid, item } = ownerFor(rng, Math.max(a, b, result));
+  const compares = frame === 'compare' || frame === 'compareLess';
+  const { ctx, name, nameMid, item } = ownerFor(
+    rng,
+    Math.max(a, b, result),
+    compares ? 'compares' : undefined,
+  );
   if (frame === 'add') {
     return arithmeticItem(skillId, tier, ref(ctx?.add ?? 'wpAddHave', { name, item, a, b }), [
       numberStep(ref('askTotal', { name: nameMid, item }), a + b),
@@ -98,11 +104,13 @@ function oneStep(rng: Rng, tier: SkillTier, maxSum: number, skillId: string) {
   }
   // Compare and compare-less share the story; only the ask differs — "how many
   // more does A have" vs "how many fewer does B have". The answer is the same
-  // difference (a > b by construction, so it is never negative).
+  // difference (a > b by construction, so it is never negative). Both names
+  // open a sentence in the story and sit mid-sentence in the ask.
   const [name1, name2] = ctx ? [ctx.nameA, ctx.nameB] : pickNames(rng);
+  const [mid1, mid2] = ctx ? [ctx.nameAMid, ctx.nameBMid] : [name1, name2];
   const ask = frame === 'compareLess' ? 'askFewer' : 'askMore';
   return arithmeticItem(skillId, tier, ref('wpCompare', { name: name1, name2, item, a, b }), [
-    numberStep(ref(ask, { name: name1, name2, item }), a - b),
+    numberStep(ref(ask, { name: mid1, name2: mid2, item }), a - b),
   ]);
 }
 

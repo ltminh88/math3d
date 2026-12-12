@@ -28,25 +28,25 @@ const barOptions = (
 };
 
 /** The owner for a bar model whose largest number is `max`. The name and the
- *  noun are drawn before the shape branch (the R108 fallback test scripts
- *  its RNG on that order), so they arrive as the fallback: a named child
- *  keeps them when the largest number is at most 40, and a collective
- *  re-picks both once the pair is known. */
+ *  noun are drawn before the shape branch (the fallback test scripts its RNG
+ *  on that order), so they arrive as the fallback: a named child keeps them
+ *  when the largest number is at most 40, and a collective re-picks both
+ *  once the pair is known. */
 function barOwner(
   rng: Rng,
   max: number,
   name: string,
   item: string,
 ): { name: string; nameMid: string; item: string } {
-  const ctx = pickOwner(rng, max, true);
+  const ctx = pickOwner(rng, max, 'buys');
   if (ctx === null) return { name, nameMid: name, item };
   return { name: ctx.name, nameMid: ctx.nameMid, item: pick(rng, ctx.items) };
 }
 
 export const barModelWp: ReasoningGenerator = (rng, tier) => {
   const ladder = ladderOfSkillTier(rng, tier);
-  // Name and noun first: the R108 fallback test scripts its RNG on the
-  // name, noun, branch order. They are provisional — the owner follows the
+  // Name and noun first: the fallback test scripts its RNG on the name,
+  // noun, branch order. They are provisional — the owner follows the
   // largest number in the pair, so a collective re-picks them below.
   const name = pickName(rng);
   const item = pickNoun(rng);
@@ -70,7 +70,7 @@ export const barModelWp: ReasoningGenerator = (rng, tier) => {
     return arithmeticItem(
       'add-sub-bar-model-wp',
       tier,
-      ref('barModelPart', { name: owner.name, item: owner.item, a, total }),
+      ref('barModelPart', { ...owner, a, total }),
       [
         barOptions(rng, [
           { label: ref('barPartHave', { name: owner.nameMid }), correct: false },

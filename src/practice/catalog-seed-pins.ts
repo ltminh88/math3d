@@ -20,7 +20,7 @@
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-times-then-add': '72021f12',
   'wp-divide-then-add': 'db3e23d6', // owner-range table: named child holds at most 40
-  'wp-more-less-then-total': '0bd915ed', // owner-range table: named child holds at most 40
+  'wp-more-less-then-total': 'f1635a84', // owner-range table: named child holds at most 40
   'wp-unit-then-times': '8fa82732',
   'wp-times-compare': '9cb7d5ec',
   'div-rem-floor': '90ffe97e',
@@ -60,7 +60,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'unknown-add-sub-wp': '0776e8f2',
   'unknown-mul-div-wp': 'd66312ef',
   'geo-midpoint-length': '5cfe02cf',
-  'wp-times-then-sub': '29940c69', // owner-range table: named child holds at most 40
+  'wp-times-then-sub': '7a64cd96', // owner-range table: named child holds at most 40
   'wp-divide-then-sub': '2a2cb2ea', // owner-range table: named child holds at most 40
   'meas-gram-calc': 'dd39febf',
   'meas-ml-calc': '881a1499',
