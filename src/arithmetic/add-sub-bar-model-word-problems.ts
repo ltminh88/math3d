@@ -27,21 +27,29 @@ const barOptions = (
   return { kind: 'choice', prompt: ref('askUnknownBar'), options };
 };
 
-/** The owner for a bar model whose largest number is `max`. The story names
- *  the owner at the start of a sentence; the bar label and the asks use the
- *  mid-sentence form ("Phần thư viện có", "Hỏi thư viện có…"). */
-function barOwner(rng: Rng, max: number): { name: string; nameMid: string; item: string } {
+/** The owner for a bar model whose largest number is `max`. The name and the
+ *  noun are drawn before the shape branch (the R108 fallback test scripts
+ *  its RNG on that order), so they arrive as the fallback: a named child
+ *  keeps them when the largest number is at most 40, and a collective
+ *  re-picks both once the pair is known. */
+function barOwner(
+  rng: Rng,
+  max: number,
+  name: string,
+  item: string,
+): { name: string; nameMid: string; item: string } {
   const ctx = pickOwner(rng, max, true);
-  if (ctx === null) {
-    const name = pickName(rng);
-    return { name, nameMid: name, item: pickNoun(rng) };
-  }
+  if (ctx === null) return { name, nameMid: name, item };
   return { name: ctx.name, nameMid: ctx.nameMid, item: pick(rng, ctx.items) };
 }
 
 export const barModelWp: ReasoningGenerator = (rng, tier) => {
   const ladder = ladderOfSkillTier(rng, tier);
-  // The pair comes first: the owner follows the largest number in it.
+  // Name and noun first: the R108 fallback test scripts its RNG on the
+  // name, noun, branch order. They are provisional — the owner follows the
+  // largest number in the pair, so a collective re-picks them below.
+  const name = pickName(rng);
+  const item = pickNoun(rng);
   if (rng() < 0.5) {
     // Unknown part: {name} has {a}, ends with {total} — find the part. The
     // unknown part must be positive: total === a would mean buying 0 (R103.3).
@@ -58,14 +66,14 @@ export const barModelWp: ReasoningGenerator = (rng, tier) => {
       total = a + 1;
     }
     const unknown = total - a;
-    const { name, nameMid, item } = barOwner(rng, total);
+    const owner = barOwner(rng, total, name, item);
     return arithmeticItem(
       'add-sub-bar-model-wp',
       tier,
-      ref('barModelPart', { name, item, a, total }),
+      ref('barModelPart', { name: owner.name, item: owner.item, a, total }),
       [
         barOptions(rng, [
-          { label: ref('barPartHave', { name: nameMid }), correct: false },
+          { label: ref('barPartHave', { name: owner.nameMid }), correct: false },
           { label: ref('barPartAdded'), correct: true },
           { label: ref('barBoth'), correct: false },
         ]),
@@ -92,16 +100,21 @@ export const barModelWp: ReasoningGenerator = (rng, tier) => {
     b = a + 1;
     if (a + b > 1000) b = a - 1;
   }
-  const { name, nameMid, item } = barOwner(rng, a + b);
-  return arithmeticItem('add-sub-bar-model-wp', tier, ref('barModelTotal', { name, item, a, b }), [
-    barOptions(rng, [
-      { label: ref('barPartHave', { name: nameMid }), correct: false },
-      { label: ref('barPartAdded'), correct: false },
-      { label: ref('barBoth'), correct: true },
-    ]),
-    expressionChoiceStep(rng, ref('askBarOpTotal'), '+', [
-      { value: '−', misconception: 'wrong-inverse' },
-    ]),
-    numberStep(ref('askTotal', { name: nameMid, item }), a + b),
-  ]);
+  const owner = barOwner(rng, a + b, name, item);
+  return arithmeticItem(
+    'add-sub-bar-model-wp',
+    tier,
+    ref('barModelTotal', { name: owner.name, item: owner.item, a, b }),
+    [
+      barOptions(rng, [
+        { label: ref('barPartHave', { name: owner.nameMid }), correct: false },
+        { label: ref('barPartAdded'), correct: false },
+        { label: ref('barBoth'), correct: true },
+      ]),
+      expressionChoiceStep(rng, ref('askBarOpTotal'), '+', [
+        { value: '−', misconception: 'wrong-inverse' },
+      ]),
+      numberStep(ref('askTotal', { name: owner.nameMid, item: owner.item }), a + b),
+    ],
+  );
 };

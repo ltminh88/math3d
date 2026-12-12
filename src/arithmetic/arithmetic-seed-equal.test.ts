@@ -63,7 +63,7 @@ const PINS: Readonly<Record<string, string>> = {
   'add-sub-true-false': '2f3eb1e9',
   'add-sub-compare-estimate': 'dd0b3a19',
   'add-sub-number-line': 'bef9135d', // M7: second shape (pickForm draw)
-  'add-sub-bar-model-wp': '45b88fb5', // owner-range table: shared table, buys only
+  'add-sub-bar-model-wp': '5c508533', // owner-range table: name/noun drawn before branch, collective re-picks
   'add-sub-column': '76ffd1db',
   'add-sub-match': 'bef8c83b', // M7: second shape (pickForm draw)
   'add-sub-10000-bug-choice': '8b13129b',
