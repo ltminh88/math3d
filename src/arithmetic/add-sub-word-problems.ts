@@ -6,7 +6,7 @@ import type { SkillTier } from '../learning/skill-tiers';
 import { pickName, pickNames, pickNoun } from '../reasoning/reasoning-distractors';
 import type { ReasoningGenerator } from '../reasoning/reasoning-types';
 import { pickAddPair, pickSubPair } from './add-sub-generators';
-import { BIG_CONTEXTS } from './add-sub-story-contexts';
+import { type OwnerContext, pickOwner } from './add-sub-story-contexts';
 import { arithmeticItem, numberStep, ref } from './arithmetic-distractors';
 import { RANGE_1000, RANGE_10000, RANGE_100000 } from './arithmetic-ranges';
 import { countAddCarries, countSubBorrows } from './carry-count';
@@ -16,6 +16,22 @@ function pickSubPairNoEqual(rng: Rng, maxSum: number, tier: SkillTier): [number,
   let [a, b] = pickSubPair(rng, maxSum, tier);
   for (let t = 0; t < 20 && a === b; t++) [a, b] = pickSubPair(rng, maxSum, tier);
   return [a, b];
+}
+
+/** The owner and item for a story whose largest number is `max`. A named
+ *  child (null owner) keeps a personal noun; a collective owns its own
+ *  nouns. The story names the owner at the start of a sentence; the asks use
+ *  the mid-sentence form ("Hỏi trường có…"). */
+function ownerFor(
+  rng: Rng,
+  max: number,
+): { ctx: OwnerContext | null; name: string; nameMid: string; item: string } {
+  const ctx = pickOwner(rng, max);
+  if (ctx === null) {
+    const name = pickName(rng);
+    return { ctx, name, nameMid: name, item: pickNoun(rng) };
+  }
+  return { ctx, name: ctx.name, nameMid: ctx.nameMid, item: pick(rng, ctx.items) };
 }
 
 /** One step: has a, buys b more / gives b away / has more than a friend, plus
@@ -32,68 +48,58 @@ function oneStep(rng: Rng, tier: SkillTier, maxSum: number, skillId: string) {
     'missingAddend',
     'startUnknown',
   ] as const);
-  // Numbers first: the context follows the numbers — any number ≥ 1000 (operands,
-  // result or the answer itself) takes a big-number context; small numbers keep
-  // the personal nouns.
+  // Numbers first: the owner follows the largest number — any number
+  // (operands, result or the answer itself) counts.
   if (frame === 'missingAddend') {
     const [a, b] = pickAddPair(rng, maxSum, tier);
     const c = a + b;
-    const big = a >= 1000 || b >= 1000 || c >= 1000;
-    const ctx = big ? pick(rng, BIG_CONTEXTS) : null;
-    const name = ctx?.name ?? pickName(rng);
-    const item = ctx?.item ?? pickNoun(rng);
+    const { name, nameMid, item } = ownerFor(rng, Math.max(a, b, c));
     return arithmeticItem(skillId, tier, ref('wpMissingAddend', { name, item, a, c }), [
-      numberStep(ref('askNeedMore', { name, item }), b),
+      numberStep(ref('askNeedMore', { name: nameMid, item }), b),
     ]);
   }
   if (frame === 'startUnknown') {
     if (rng() < 0.5) {
       const [a, b] = pickAddPair(rng, maxSum, tier);
       const c = a + b;
-      const big = a >= 1000 || b >= 1000 || c >= 1000;
-      const ctx = big ? pick(rng, BIG_CONTEXTS) : null;
-      const name = ctx?.name ?? pickName(rng);
-      const item = ctx?.item ?? pickNoun(rng);
-      return arithmeticItem(skillId, tier, ref('wpStartUnknownAdd', { name, item, b, c }), [
-        numberStep(ref('askStart', { name, item }), a),
-      ]);
+      const { ctx, name, nameMid, item } = ownerFor(rng, Math.max(a, b, c));
+      return arithmeticItem(
+        skillId,
+        tier,
+        ref(ctx?.addStart ?? 'wpStartUnknownAdd', { name, item, b, c }),
+        [numberStep(ref('askStart', { name: nameMid, item }), a)],
+      );
     }
     const [a, b] = pickSubPairNoEqual(rng, maxSum, tier);
     const c = a - b;
     // The answer (a = c + b) can reach ≥ 1000 while b and c stay small, so it
-    // counts for the context too — a big answer needs a big-number story.
-    const big = a >= 1000 || b >= 1000 || c >= 1000;
-    const ctx = big ? pick(rng, BIG_CONTEXTS) : null;
-    const name = ctx?.name ?? pickName(rng);
-    const item = ctx?.item ?? pickNoun(rng);
+    // counts for the owner too — a big answer needs a big-number story.
+    const { ctx, name, nameMid, item } = ownerFor(rng, Math.max(a, b, c));
     return arithmeticItem(
       skillId,
       tier,
       ref(ctx?.giveStart ?? 'wpStartUnknownSub', { name, item, b, c }),
-      [numberStep(ref('askStart', { name, item }), a)],
+      [numberStep(ref('askStart', { name: nameMid, item }), a)],
     );
   }
   const [a, b] =
     frame === 'add' ? pickAddPair(rng, maxSum, tier) : pickSubPairNoEqual(rng, maxSum, tier);
   const result = frame === 'add' ? a + b : a - b;
-  const big = a >= 1000 || b >= 1000 || result >= 1000;
-  const ctx = big ? pick(rng, BIG_CONTEXTS) : null;
-  const name = ctx?.name ?? pickName(rng);
-  const item = ctx?.item ?? pickNoun(rng);
+  const { ctx, name, nameMid, item } = ownerFor(rng, Math.max(a, b, result));
   if (frame === 'add') {
-    return arithmeticItem(skillId, tier, ref('wpAddHave', { name, item, a, b }), [
-      numberStep(ref('askTotal', { name, item }), a + b),
+    return arithmeticItem(skillId, tier, ref(ctx?.add ?? 'wpAddHave', { name, item, a, b }), [
+      numberStep(ref('askTotal', { name: nameMid, item }), a + b),
     ]);
   }
   if (frame === 'sub') {
     return arithmeticItem(skillId, tier, ref(ctx?.give ?? 'wpSubGive', { name, item, a, b }), [
-      numberStep(ref('askLeft', { name, item }), a - b),
+      numberStep(ref('askLeft', { name: nameMid, item }), a - b),
     ]);
   }
   // Compare and compare-less share the story; only the ask differs — "how many
   // more does A have" vs "how many fewer does B have". The answer is the same
   // difference (a > b by construction, so it is never negative).
-  const [name1, name2] = ctx ? [`${name} A`, `${name} B`] : pickNames(rng);
+  const [name1, name2] = ctx ? [ctx.nameA, ctx.nameB] : pickNames(rng);
   const ask = frame === 'compareLess' ? 'askFewer' : 'askMore';
   return arithmeticItem(skillId, tier, ref('wpCompare', { name: name1, name2, item, a, b }), [
     numberStep(ref(ask, { name: name1, name2, item }), a - b),
@@ -116,19 +122,19 @@ function twoStep(rng: Rng, tier: SkillTier, maxSum: number, skillId: string) {
     if (tier === 2 && total !== 0) continue;
     if (tier === 3 && total < 1) continue;
     const final = isAdd ? first + c : first - c;
-    // The context follows the numbers: any number ≥ 1000 takes a big-number context.
-    const big = a >= 1000 || b >= 1000 || c >= 1000 || first >= 1000 || final >= 1000;
-    const ctx = big ? pick(rng, BIG_CONTEXTS) : null;
-    const name = ctx?.name ?? pickName(rng);
-    const item = ctx?.item ?? pickNoun(rng);
+    // The owner follows the largest number: operands, intermediate or final.
+    const { ctx, name, nameMid, item } = ownerFor(
+      rng,
+      Math.max(a, b, c, first, final),
+    );
     if (isAdd)
       return arithmeticItem(
         skillId,
         tier,
-        ref('wpTwoStepAdd', { name, item, a, b, c }),
+        ref(ctx?.addTwoStep ?? 'wpTwoStepAdd', { name, item, a, b, c }),
         [
-          numberStep(ref('askAfterFirstBuy', { name, item }), first),
-          numberStep(ref('askFinalTotal', { name, item }), final),
+          numberStep(ref(ctx?.askAfterFirstAdd ?? 'askAfterFirstBuy', { name: nameMid, item }), first),
+          numberStep(ref('askFinalTotal', { name: nameMid, item }), final),
         ],
         [first],
       );
@@ -137,21 +143,22 @@ function twoStep(rng: Rng, tier: SkillTier, maxSum: number, skillId: string) {
       tier,
       ref(ctx?.giveTwoStep ?? 'wpTwoStepLeft', { name, item, a, b, c }),
       [
-        numberStep(ref('askAfterBuy', { name, item }), first),
-        numberStep(ref('askFinalLeft', { name, item }), final),
+        numberStep(ref(ctx?.askAfterAdd ?? 'askAfterBuy', { name: nameMid, item }), first),
+        numberStep(ref('askFinalLeft', { name: nameMid, item }), final),
       ],
       [first],
     );
   }
-  const name = pickName(rng);
-  const item = pickNoun(rng);
+  // Fallback: the largest number is 300, so a school, library, bookshop or
+  // fruit shop owns it — never a named child with 100 of everything.
+  const { ctx, name, nameMid, item } = ownerFor(rng, 300);
   return arithmeticItem(
     skillId,
     tier,
-    ref('wpTwoStepAdd', { name, item, a: 100, b: 100, c: 100 }),
+    ref(ctx?.addTwoStep ?? 'wpTwoStepAdd', { name, item, a: 100, b: 100, c: 100 }),
     [
-      numberStep(ref('askAfterFirstBuy', { name, item }), 200),
-      numberStep(ref('askFinalTotal', { name, item }), 300),
+      numberStep(ref(ctx?.askAfterFirstAdd ?? 'askAfterFirstBuy', { name: nameMid, item }), 200),
+      numberStep(ref('askFinalTotal', { name: nameMid, item }), 300),
     ],
     [200],
   );
