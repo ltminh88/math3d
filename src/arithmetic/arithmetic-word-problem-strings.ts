@@ -14,6 +14,25 @@ export const arithmeticWordProblemStrings = {
     wpTwoStepLeftLend: '{name} có {a} {item}. {name} mua thêm {b} {item}, rồi cho mượn {c} {item}.',
     wpTwoStepLeftHandout:
       '{name} có {a} {item}. {name} mua thêm {b} {item}, rồi phát cho học sinh {c} {item}.',
+    // What grows is harvested and what a factory ships is produced: none of
+    // these owners buys its own goods.
+    wpAddHaveHarvest: '{name} có {a} {item}. {name} thu hoạch thêm {b} {item}.',
+    wpTwoStepAddHarvest:
+      '{name} có {a} {item}. {name} thu hoạch thêm {b} {item}, rồi thu hoạch thêm {c} {item}.',
+    wpTwoStepLeftHarvest:
+      '{name} có {a} {item}. {name} thu hoạch thêm {b} {item}, rồi bán đi {c} {item}.',
+    wpStartUnknownAddHarvest: '{name} thu hoạch thêm {b} {item}, bây giờ có {c} {item}.',
+    wpAddHaveProduce: '{name} có {a} {item}. {name} sản xuất thêm {b} {item}.',
+    wpTwoStepAddProduce:
+      '{name} có {a} {item}. {name} sản xuất thêm {b} {item}, rồi sản xuất thêm {c} {item}.',
+    wpTwoStepLeftProduce:
+      '{name} có {a} {item}. {name} sản xuất thêm {b} {item}, rồi xuất đi {c} {item}.',
+    wpStartUnknownAddProduce: '{name} sản xuất thêm {b} {item}, bây giờ có {c} {item}.',
+    wpStartUnknownSubLend: '{name} cho mượn {b} {item}, bây giờ còn {c} {item}.',
+    wpStartUnknownSubOut: '{name} xuất đi {b} {item}, bây giờ còn {c} {item}.',
+    wpSubGiveUse: '{name} có {a} {item}. {name} đã dùng {b} {item}.',
+    wpTwoStepLeftUse: '{name} có {a} {item}. {name} mua thêm {b} {item}, rồi dùng {c} {item}.',
+    wpStartUnknownSubUse: '{name} đã dùng {b} {item}, bây giờ còn {c} {item}.',
     // Phase 8 (anti-repeat): sell contexts (home / market) + the new one-step frames.
     wpSubGiveSell: '{name} có {a} {item}. {name} bán đi {b} {item}.',
     wpTwoStepLeftSell: '{name} có {a} {item}. {name} mua thêm {b} {item}, rồi bán đi {c} {item}.',
@@ -45,6 +64,11 @@ export const arithmeticWordProblemStrings = {
     item_ml: 'ml',
     item_gram: 'g',
     item_riceKg: 'kg gạo',
+    item_story: 'quyển truyện',
+    item_milkBox: 'hộp sữa',
+    item_waterBottle: 'chai nước',
+    item_sugarKg: 'kg đường',
+    item_noodleBox: 'thùng mì',
     wpMulGroups: '{name} có {n} hộp, mỗi hộp có {per} {item}.',
     wpMulTimesRice: 'Kho A có {a} kg gạo. Kho B có gấp {b} lần số gạo của kho A.',
     wpMulTimesBooks:
@@ -78,6 +102,25 @@ export const arithmeticWordProblemStrings = {
       '{name} has {a} {item}. {name} buys {b} more {item}, then lends out {c} {item}.',
     wpTwoStepLeftHandout:
       '{name} has {a} {item}. {name} buys {b} more {item}, then gives {c} {item} to its students.',
+    // What grows is harvested and what a factory ships is produced: none of
+    // these owners buys its own goods.
+    wpAddHaveHarvest: '{name} has {a} {item}. {name} harvests {b} more {item}.',
+    wpTwoStepAddHarvest:
+      '{name} has {a} {item}. {name} harvests {b} more {item}, then harvests {c} more {item}.',
+    wpTwoStepLeftHarvest:
+      '{name} has {a} {item}. {name} harvests {b} more {item}, then sells {c} {item}.',
+    wpStartUnknownAddHarvest: '{name} harvested {b} more {item} and now has {c} {item}.',
+    wpAddHaveProduce: '{name} has {a} {item}. {name} produces {b} more {item}.',
+    wpTwoStepAddProduce:
+      '{name} has {a} {item}. {name} produces {b} more {item}, then produces {c} more {item}.',
+    wpTwoStepLeftProduce:
+      '{name} has {a} {item}. {name} produces {b} more {item}, then ships out {c} {item}.',
+    wpStartUnknownAddProduce: '{name} produced {b} more {item} and now has {c} {item}.',
+    wpStartUnknownSubLend: '{name} lends out {b} {item} and now has {c} {item} left.',
+    wpStartUnknownSubOut: '{name} ships out {b} {item} and now has {c} {item} left.',
+    wpSubGiveUse: '{name} has {a} {item}. {name} uses {b} {item}.',
+    wpTwoStepLeftUse: '{name} has {a} {item}. {name} buys {b} more {item}, then uses {c} {item}.',
+    wpStartUnknownSubUse: '{name} used {b} {item} and now has {c} {item} left.',
     // Phase 8 (anti-repeat): sell contexts (home / market) + the new one-step frames.
     wpSubGiveSell: '{name} has {a} {item}. {name} sells {b} {item}.',
     wpTwoStepLeftSell: '{name} has {a} {item}. {name} buys {b} more {item}, then sells {c} {item}.',
@@ -110,6 +153,11 @@ export const arithmeticWordProblemStrings = {
     item_ml: 'ml',
     item_gram: 'g',
     item_riceKg: 'kg of rice',
+    item_story: 'storybooks',
+    item_milkBox: 'boxes of milk',
+    item_waterBottle: 'bottles of water',
+    item_sugarKg: 'kg of sugar',
+    item_noodleBox: 'boxes of noodles',
     wpMulGroups: '{name} has {n} boxes with {per} {item} in each box.',
     wpMulTimesRice:
       'Warehouse A has {a} kg of rice. Warehouse B has {b} times as much rice as warehouse A.',

@@ -12,7 +12,7 @@ import {
   reasoningItem,
   ref,
 } from './reasoning-distractors';
-import { MAX_NUMBER, TIER_RANGES } from './reasoning-ranges';
+import { CHILD_MAX, MAX_NUMBER, TIER_RANGES } from './reasoning-ranges';
 import type { ReasoningGenerator, ReasoningStep } from './reasoning-types';
 import {
   WP_DIVIDE_THEN_ADD,
@@ -65,6 +65,7 @@ export const wpDivideThenAdd: ReasoningGenerator = (rng, tier) => {
   const maxQ = Math.min(
     Math.floor(TIER_RANGES[tier].maxBase / n),
     Math.floor(MAX_NUMBER / (n + 1)),
+    Math.floor(CHILD_MAX / n),
   );
   const q = randInt(rng, 2, Math.max(2, maxQ));
   const a = q * n;
@@ -89,7 +90,7 @@ export const wpDivideThenAdd: ReasoningGenerator = (rng, tier) => {
 /** A, then B "gấp n lần" A; B uses a (as many as A has). a·n − a. */
 export const wpTimesThenSub: ReasoningGenerator = (rng, tier) => {
   const n = pick(rng, TIER_RANGES[tier].factors);
-  const a = randInt(rng, 2, Math.min(TIER_RANGES[tier].maxBase, Math.floor(MAX_NUMBER / n)));
+  const a = randInt(rng, 2, Math.min(TIER_RANGES[tier].maxBase, Math.floor(CHILD_MAX / n)));
   const [who1, who2] = pickNames(rng);
   const ctx = pick(rng, WP_TIMES_THEN_SUB);
   const item = pick(rng, ctx.nouns);
@@ -114,6 +115,7 @@ export const wpDivideThenSub: ReasoningGenerator = (rng, tier) => {
   const maxQ = Math.min(
     Math.floor(TIER_RANGES[tier].maxBase / n),
     Math.floor(MAX_NUMBER / (n + 1)),
+    Math.floor(CHILD_MAX / n),
   );
   const q = randInt(rng, 2, Math.max(2, maxQ));
   const a = q * n;
@@ -139,20 +141,13 @@ export const wpDivideThenSub: ReasoningGenerator = (rng, tier) => {
 export const wpMoreLessThenTotal: ReasoningGenerator = (rng, tier) => {
   const ctx = pick(rng, WP_MORE_LESS_THEN_TOTAL);
   const more = ctx.more;
-  const maxA = Math.min(TIER_RANGES[tier].maxBase, 45);
-  const a = randInt(rng, 6, maxA);
-  const d = more ? randInt(rng, 1, Math.min(20, MAX_NUMBER - 2 * a)) : randInt(rng, 1, a - 1);
+  const a = randInt(rng, 6, Math.min(TIER_RANGES[tier].maxBase, CHILD_MAX - (more ? 1 : 0)));
+  const d = randInt(rng, 1, more ? Math.min(20, CHILD_MAX - a) : a - 1);
   const b = more ? a + d : a - d;
   const sign = more ? '+' : '−';
   const [who1, who2] = pickNames(rng);
   const item = pick(rng, ctx.nouns);
-  const story = ref(ctx.key, {
-    who1,
-    who2,
-    a,
-    d,
-    item,
-  });
+  const story = ref(ctx.key, { who1, who2, a, d, item });
   const steps = tiered(
     tier,
     numberStep(ref('askOther', { who: who2, item }), b),

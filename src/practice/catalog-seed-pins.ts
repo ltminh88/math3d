@@ -19,8 +19,8 @@
 // removed, so everything else in these items is as before.
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-times-then-add': '72021f12',
-  'wp-divide-then-add': '2696f460',
-  'wp-more-less-then-total': '7317ca23',
+  'wp-divide-then-add': 'db3e23d6', // owner-range table: named child holds at most 40
+  'wp-more-less-then-total': 'f1635a84', // owner-range table: named child holds at most 40
   'wp-unit-then-times': '8fa82732',
   'wp-times-compare': '9cb7d5ec',
   'div-rem-floor': '90ffe97e',
@@ -60,8 +60,8 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'unknown-add-sub-wp': '0776e8f2',
   'unknown-mul-div-wp': 'd66312ef',
   'geo-midpoint-length': '5cfe02cf',
-  'wp-times-then-sub': 'd43c8f27',
-  'wp-divide-then-sub': '4299e974',
+  'wp-times-then-sub': '7a64cd96', // owner-range table: named child holds at most 40
+  'wp-divide-then-sub': '2a2cb2ea', // owner-range table: named child holds at most 40
   'meas-gram-calc': 'dd39febf',
   'meas-ml-calc': '881a1499',
   'meas-temperature-compare': '0d566db5',
@@ -93,7 +93,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'fraction-pick-picture': 'a0593e58',
   'fraction-of-set-circle': '762f2f01',
   'fraction-of-set-number': '2ec91d47',
-  'fraction-wp': '865e7e2e',
+  'fraction-wp': '92c46e09', // owner-range table: share/give name nothing alive
   'clock-read-hour-half': 'ddaf8034',
   'clock-read-5min': 'db36d9a0',
   'clock-read-minute': 'ab62a170',

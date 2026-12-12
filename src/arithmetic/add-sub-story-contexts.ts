@@ -1,76 +1,80 @@
-// Big-number contexts for add/sub word problems (Phase 8): the places a
-// ≥ 1 000 story happens in. R137 (reviewer, #63): ONLY school/home/market
-// (trường/nhà/chợ) for add/sub — the old Kho (warehouse) and Thư viện
-// (library) contexts were dropped for this family; other families keep theirs.
-// Each context names the story keys for giving some away: `give` (one step),
-// `giveTwoStep` (buy more, then give away), `giveStart` (start unknown: gave
-// some away, now has some left). A school hands out to its students; a home
-// or a market sells. The items avoid the five personal nouns the context test
-// pins (bi, kẹo, hoa, táo, cá), so a big story never reads as a personal one.
-export interface BigNumberContext {
-  readonly name: string;
-  readonly item: string;
-  readonly give: string;
-  readonly giveTwoStep: string;
-  readonly giveStart: string;
+// Picks who owns an add/sub story from its numbers: a named child holds at
+// most 40 things, above that a collective from the owner table — one whose
+// range covers the largest number and that would really hold every amount
+// the story says it has (a library has hundreds of books, not twelve).
+import { pick, type Rng } from '../learning/seeded-rng';
+import { pickName, pickNoun } from '../reasoning/reasoning-distractors';
+import { OWNER_CONTEXTS, type OwnerContext } from './add-sub-owner-table';
+
+export type { OwnerContext } from './add-sub-owner-table';
+
+/** What the story frame asks of its owner: `buys` for a frame that only
+ *  makes sense for a buyer (buying more, wanting more in all), `compares`
+ *  for the frame that sets two owners of a kind side by side. */
+export type OwnerNeed = 'buys' | 'compares';
+
+/** The numbers of a story that decide its owner: the largest one, and the
+ *  smallest amount the story says the owner has (not what it moves). */
+export interface StorySpan {
+  readonly max: number;
+  readonly holding: number;
 }
 
-/** The eight big-number places: school × 2, home × 3, market × 3. */
-export const BIG_CONTEXTS: readonly BigNumberContext[] = [
-  {
-    name: 'Trường',
-    item: 'i:book',
-    give: 'wpSubGiveHandout',
-    giveTwoStep: 'wpTwoStepLeftHandout',
-    giveStart: 'wpStartUnknownSubHandout',
-  },
-  {
-    name: 'Trường',
-    item: 'i:notebook',
-    give: 'wpSubGiveHandout',
-    giveTwoStep: 'wpTwoStepLeftHandout',
-    giveStart: 'wpStartUnknownSubHandout',
-  },
-  {
-    name: 'Nhà',
-    item: 'i:riceKg',
-    give: 'wpSubGiveSell',
-    giveTwoStep: 'wpTwoStepLeftSell',
-    giveStart: 'wpStartUnknownSubSell',
-  },
-  {
-    name: 'Nhà',
-    item: 'i:orange',
-    give: 'wpSubGiveSell',
-    giveTwoStep: 'wpTwoStepLeftSell',
-    giveStart: 'wpStartUnknownSubSell',
-  },
-  {
-    name: 'Nhà',
-    item: 'i:mango',
-    give: 'wpSubGiveSell',
-    giveTwoStep: 'wpTwoStepLeftSell',
-    giveStart: 'wpStartUnknownSubSell',
-  },
-  {
-    name: 'Chợ',
-    item: 'i:cake',
-    give: 'wpSubGiveSell',
-    giveTwoStep: 'wpTwoStepLeftSell',
-    giveStart: 'wpStartUnknownSubSell',
-  },
-  {
-    name: 'Chợ',
-    item: 'i:banana',
-    give: 'wpSubGiveSell',
-    giveTwoStep: 'wpTwoStepLeftSell',
-    giveStart: 'wpStartUnknownSubSell',
-  },
-  {
-    name: 'Chợ',
-    item: 'i:chicken',
-    give: 'wpSubGiveSell',
-    giveTwoStep: 'wpTwoStepLeftSell',
-    giveStart: 'wpStartUnknownSubSell',
-  },
-];
+const REDRAWS = 200;
+
+const fitting = ({ max, holding }: StorySpan, need?: OwnerNeed): readonly OwnerContext[] =>
+  OWNER_CONTEXTS.filter((c) => holding >= c.min && max <= c.max && (need === undefined || c[need]));
+
+/** Whether a named child or some collective can own a story of this span. */
+export const hasOwner = (span: StorySpan, need?: OwnerNeed): boolean =>
+  span.max <= 40 || fitting(span, need).length > 0;
+
+/** Draws numbers until some owner can own their story. The redraws come from
+ *  the same rng, so a seed still gives one story. */
+export function drawOwned<T>(draw: () => T, span: (drawn: T) => StorySpan, need?: OwnerNeed): T {
+  let drawn = draw();
+  for (let t = 0; t < REDRAWS && !hasOwner(span(drawn), need); t++) drawn = draw();
+  return drawn;
+}
+
+/** The owner of a story, or null for a named child (at most 40 things — no
+ *  draw, so small stories keep the draws they had). */
+export function pickOwner(rng: Rng, span: StorySpan, need?: OwnerNeed): OwnerContext | null {
+  if (span.max <= 40) return null;
+  const owners = fitting(span, need);
+  // The redraws ran out: the largest number alone still names an owner, so
+  // the child gets a story rather than an error.
+  return pick(
+    rng,
+    owners.length > 0 ? owners : fitting({ max: span.max, holding: span.max }, need),
+  );
+}
+
+/** The owner and item for a story of this span. A named child (null owner)
+ *  keeps a personal noun; a collective owns its own nouns. The story names
+ *  the owner at the start of a sentence; the asks use the mid-sentence form
+ *  ("Hỏi trường có…"). */
+export function ownerFor(
+  rng: Rng,
+  span: StorySpan,
+  need?: OwnerNeed,
+): { ctx: OwnerContext | null; name: string; nameMid: string; item: string } {
+  const ctx = pickOwner(rng, span, need);
+  if (ctx === null) {
+    const name = pickName(rng);
+    return { ctx, name, nameMid: name, item: pickNoun(rng) };
+  }
+  return { ctx, name: ctx.name, nameMid: ctx.nameMid, item: pick(rng, ctx.items) };
+}
+
+/** A pair that some owner can own, with that owner. `span` names the largest
+ *  number of the story and the smallest amount the owner is said to have. */
+export function ownedPair(
+  rng: Rng,
+  pickPair: () => [number, number],
+  span: (a: number, b: number) => StorySpan,
+  need?: OwnerNeed,
+) {
+  const [a, b] = drawOwned(pickPair, (pair) => span(...pair), need);
+  return { a, b, ...ownerFor(rng, span(a, b), need) };
+}

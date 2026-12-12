@@ -6,6 +6,10 @@ import type { SkillTier } from '../learning/skill-tiers';
 
 export const MAX_NUMBER = 100;
 
+/** The most things one named child holds in a story: a child with 64 cakes or
+ *  100 oranges does not read as a real child, whatever the tier allows. */
+export const CHILD_MAX = 40;
+
 export interface TierRange {
   /** Factors / divisors drawn from the tables (B4-B12, B24-B27). */
   readonly factors: readonly number[];

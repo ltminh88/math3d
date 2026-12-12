@@ -167,6 +167,36 @@ const ORACLE: Record<string, (i: PracticeItem) => void> = {
   wpStartUnknownSub: (i) => expect(last(i)).toBe(p(i, 'c') + p(i, 'b')),
   wpStartUnknownSubHandout: (i) => expect(last(i)).toBe(p(i, 'c') + p(i, 'b')),
   wpStartUnknownSubSell: (i) => expect(last(i)).toBe(p(i, 'c') + p(i, 'b')),
+  // Owner-range table: harvest / produce variants — same maths as the buy
+  // frames, only the wording changes (a garden harvests, a factory produces).
+  wpAddHaveHarvest: (i) => expect(last(i)).toBe(p(i, 'a') + p(i, 'b')),
+  wpTwoStepAddHarvest: (i) => {
+    expect(values(i)).toEqual([p(i, 'a') + p(i, 'b'), p(i, 'a') + p(i, 'b') + p(i, 'c')]);
+    expect(i.work).toEqual([p(i, 'a') + p(i, 'b')]);
+  },
+  wpTwoStepLeftHarvest: (i) => {
+    expect(values(i)).toEqual([p(i, 'a') + p(i, 'b'), p(i, 'a') + p(i, 'b') - p(i, 'c')]);
+    expect(i.work).toEqual([p(i, 'a') + p(i, 'b')]);
+  },
+  wpStartUnknownAddHarvest: (i) => expect(last(i)).toBe(p(i, 'c') - p(i, 'b')),
+  wpAddHaveProduce: (i) => expect(last(i)).toBe(p(i, 'a') + p(i, 'b')),
+  wpTwoStepAddProduce: (i) => {
+    expect(values(i)).toEqual([p(i, 'a') + p(i, 'b'), p(i, 'a') + p(i, 'b') + p(i, 'c')]);
+    expect(i.work).toEqual([p(i, 'a') + p(i, 'b')]);
+  },
+  wpTwoStepLeftProduce: (i) => {
+    expect(values(i)).toEqual([p(i, 'a') + p(i, 'b'), p(i, 'a') + p(i, 'b') - p(i, 'c')]);
+    expect(i.work).toEqual([p(i, 'a') + p(i, 'b')]);
+  },
+  wpStartUnknownAddProduce: (i) => expect(last(i)).toBe(p(i, 'c') - p(i, 'b')),
+  wpStartUnknownSubLend: (i) => expect(last(i)).toBe(p(i, 'c') + p(i, 'b')),
+  wpStartUnknownSubOut: (i) => expect(last(i)).toBe(p(i, 'c') + p(i, 'b')),
+  wpSubGiveUse: (i) => expect(last(i)).toBe(p(i, 'a') - p(i, 'b')),
+  wpTwoStepLeftUse: (i) => {
+    expect(values(i)).toEqual([p(i, 'a') + p(i, 'b'), p(i, 'a') + p(i, 'b') - p(i, 'c')]);
+    expect(i.work).toEqual([p(i, 'a') + p(i, 'b')]);
+  },
+  wpStartUnknownSubUse: (i) => expect(last(i)).toBe(p(i, 'c') + p(i, 'b')),
   mentalMissing: (i) => expect(last(i)).toBe(mentalMissingParts(s(i, 'expr')).missing),
   wpCompare: (i) => {
     expect(p(i, 'a')).toBeGreaterThan(p(i, 'b'));
@@ -310,6 +340,27 @@ function carriesOf(i: PracticeItem): number {
     key === 'wpStartUnknownSubSell'
   )
     return oracleSubBorrows(p(i, 'c') + p(i, 'b'), p(i, 'b'));
+  // Owner-range table: harvest / produce variants, same carries as the buy frames.
+  if (key === 'wpAddHaveHarvest' || key === 'wpAddHaveProduce')
+    return oracleAddCarries(p(i, 'a'), p(i, 'b'));
+  if (key === 'wpTwoStepAddHarvest' || key === 'wpTwoStepAddProduce')
+    return (
+      oracleAddCarries(p(i, 'a'), p(i, 'b')) + oracleAddCarries(p(i, 'a') + p(i, 'b'), p(i, 'c'))
+    );
+  if (key === 'wpTwoStepLeftHarvest' || key === 'wpTwoStepLeftProduce')
+    return (
+      oracleAddCarries(p(i, 'a'), p(i, 'b')) + oracleSubBorrows(p(i, 'a') + p(i, 'b'), p(i, 'c'))
+    );
+  if (key === 'wpStartUnknownAddHarvest' || key === 'wpStartUnknownAddProduce')
+    return oracleAddCarries(p(i, 'c') - p(i, 'b'), p(i, 'b'));
+  if (key === 'wpStartUnknownSubLend' || key === 'wpStartUnknownSubOut')
+    return oracleSubBorrows(p(i, 'c') + p(i, 'b'), p(i, 'b'));
+  if (key === 'wpSubGiveUse') return oracleSubBorrows(p(i, 'a'), p(i, 'b'));
+  if (key === 'wpTwoStepLeftUse')
+    return (
+      oracleAddCarries(p(i, 'a'), p(i, 'b')) + oracleSubBorrows(p(i, 'a') + p(i, 'b'), p(i, 'c'))
+    );
+  if (key === 'wpStartUnknownSubUse') return oracleSubBorrows(p(i, 'c') + p(i, 'b'), p(i, 'b'));
   if (key === 'mentalMissing') return mentalMissingParts(s(i, 'expr')).carries;
   if (key === 'chainCalc') {
     const first = applyOp(p(i, 'a'), s(i, 'op1'), p(i, 'b'));
@@ -588,13 +639,23 @@ describe('arithmetic generators', () => {
   });
 });
 
-/** Big-number word-problem contexts (le, 22/11, review of #51; R137 narrows add/sub
- *  to school / home / market): a word problem with any number ≥ 1000 belongs to
- *  one of those places — never to one child's marbles, sweets or fish. Small
- *  numbers keep the personal nouns. */
+/** Big-number word-problem contexts: a word problem with any number ≥ 1000 belongs
+ *  to a place that can hold that many — a school, a library, a shop, a warehouse,
+ *  a farm, a factory — never to one child's marbles or flowers. Small numbers keep
+ *  the personal nouns. */
 const WP_SKILLS = ['add-sub-1000-wp', 'add-sub-10000-wp', 'add-sub-100000-wp'] as const;
-const BIG_MARKERS = ['Trường', 'Nhà', 'Chợ'];
-const PERSONAL_NOUNS = ['viên bi', 'cái kẹo', 'bông hoa', 'quả táo', 'con cá'];
+const BIG_MARKERS = [
+  'Trường',
+  'Thư viện',
+  'Nhà sách',
+  'Cửa hàng trái cây',
+  'Siêu thị',
+  'Kho',
+  'Vựa trái cây',
+  'Nông trại',
+  'Nhà máy',
+];
+const PERSONAL_NOUNS = ['viên bi', 'bông hoa'];
 
 /** The numbers in a rendered story (SGK grouping spaces stripped first). */
 function renderedNumbers(text: string): number[] {

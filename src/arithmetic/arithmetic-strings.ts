@@ -7,6 +7,7 @@ import { renderPrompt as renderReasoningPrompt } from '../reasoning/reasoning-st
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { addSubFormatStrings } from './add-sub-format-strings';
 import { addSubLargeFormatStrings } from './add-sub-large-format-strings';
+import { arithmeticOwnerStrings } from './arithmetic-owner-strings';
 import { arithmeticExtraStrings } from './arithmetic-strings-extra';
 import { arithmeticWordProblemStrings } from './arithmetic-word-problem-strings';
 import { tableExtraStrings } from './table-extra-strings';
@@ -41,6 +42,10 @@ const vi = {
   askFewer: 'Hỏi {name2} có ít hơn {name} bao nhiêu {item}?',
   askAfterBuy: 'Sau khi mua thêm, {name} có tất cả bao nhiêu {item}?',
   askAfterFirstBuy: 'Sau lần mua thứ nhất, {name} có tất cả bao nhiêu {item}?',
+  askAfterHarvest: 'Sau khi thu hoạch thêm, {name} có tất cả bao nhiêu {item}?',
+  askAfterFirstHarvest: 'Sau lần thu hoạch thứ nhất, {name} có tất cả bao nhiêu {item}?',
+  askAfterProduce: 'Sau khi sản xuất thêm, {name} có tất cả bao nhiêu {item}?',
+  askAfterFirstProduce: 'Sau lần sản xuất thứ nhất, {name} có tất cả bao nhiêu {item}?',
   askTotalBoughtRice: 'Kho mua về tất cả bao nhiêu kg gạo?',
   askTotalBoughtBooks: 'Thư viện mua về tất cả bao nhiêu quyển sách?',
   askTotalBoughtSchool: 'Trường mua về tất cả bao nhiêu quyển sách?',
@@ -62,6 +67,7 @@ const vi = {
   askFullBoxes: 'Hỏi xếp được đầy bao nhiêu hộp?',
   askLeftover: 'Hỏi còn dư bao nhiêu {item}?',
   ...arithmeticWordProblemStrings.vi,
+  ...arithmeticOwnerStrings.vi,
   // Boost Phase 1A formats (add-sub-format-strings.ts).
   ...addSubFormatStrings.vi,
   // Math plan Phase 2 large forms (add-sub-large-format-strings.ts).
@@ -101,6 +107,10 @@ const en = {
   askFewer: 'How many fewer {item} does {name2} have than {name}?',
   askAfterBuy: 'After buying more, how many {item} does {name} have in all?',
   askAfterFirstBuy: 'After the first purchase, how many {item} does {name} have in all?',
+  askAfterHarvest: 'After harvesting more, how many {item} does {name} have in all?',
+  askAfterFirstHarvest: 'After the first harvest, how many {item} does {name} have in all?',
+  askAfterProduce: 'After producing more, how many {item} does {name} have in all?',
+  askAfterFirstProduce: 'After the first production, how many {item} does {name} have in all?',
   askTotalBoughtRice: 'How many kg of rice did the warehouse buy in all?',
   askTotalBoughtBooks: 'How many books did the library buy in all?',
   askTotalBoughtSchool: 'How many books did the school buy in all?',
@@ -122,6 +132,7 @@ const en = {
   askFullBoxes: 'How many boxes are filled completely?',
   askLeftover: 'How many {item} are left over?',
   ...arithmeticWordProblemStrings.en,
+  ...arithmeticOwnerStrings.en,
   // Boost Phase 1A formats (add-sub-format-strings.ts).
   ...addSubFormatStrings.en,
   // Math plan Phase 2 large forms (add-sub-large-format-strings.ts).

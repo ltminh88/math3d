@@ -1,8 +1,10 @@
 // Bar-model word problems (boost, Phase 1A): three steps — choose the unknown bar,
 // choose + or −, then the number pad. Two shapes: unknown part (a + ? = total,
 // so the operation is −) and unknown total (a + b = ?, so the operation is +).
-// Numbers stay under 1 000, so the story uses personal items (le's rule).
-import { type Rng, shuffle } from '../learning/seeded-rng';
+// Numbers stay under 1 000, so the story uses the shared owner table: a named
+// child holds at most 40 things, above that a collective owns the bars — and a
+// bar model always buys more, so only owners that buy may own it.
+import { pick, type Rng, shuffle } from '../learning/seeded-rng';
 import { expressionChoiceStep, pickName, pickNoun } from '../reasoning/reasoning-distractors';
 import type {
   ChoiceOption,
@@ -11,6 +13,7 @@ import type {
   ReasoningStep,
 } from '../reasoning/reasoning-types';
 import { ladderOfSkillTier, pickLadderPair } from './add-sub-pair-pickers';
+import { drawOwned, pickOwner, type StorySpan } from './add-sub-story-contexts';
 import { arithmeticItem, numberStep, ref } from './arithmetic-distractors';
 
 const barOptions = (
@@ -24,33 +27,58 @@ const barOptions = (
   return { kind: 'choice', prompt: ref('askUnknownBar'), options };
 };
 
+/** The owner for a bar model of this span. The name and the noun are drawn
+ *  before the shape branch (the fallback test scripts its RNG on that order),
+ *  so they arrive as the fallback: a named child keeps them when the largest
+ *  number is at most 40, and a collective re-picks both once the pair is
+ *  known. */
+function barOwner(
+  rng: Rng,
+  span: StorySpan,
+  name: string,
+  item: string,
+): { name: string; nameMid: string; item: string } {
+  const ctx = pickOwner(rng, span, 'buys');
+  if (ctx === null) return { name, nameMid: name, item };
+  return { name: ctx.name, nameMid: ctx.nameMid, item: pick(rng, ctx.items) };
+}
+
 export const barModelWp: ReasoningGenerator = (rng, tier) => {
   const ladder = ladderOfSkillTier(rng, tier);
+  // Name and noun first: the fallback test scripts its RNG on the name,
+  // noun, branch order. They are provisional — the owner follows the
+  // largest number in the pair, so a collective re-picks them below.
   const name = pickName(rng);
   const item = pickNoun(rng);
   if (rng() < 0.5) {
     // Unknown part: {name} has {a}, ends with {total} — find the part. The
     // unknown part must be positive: total === a would mean buying 0 (R103.3).
-    let total = 0;
-    let a = 0;
-    for (let t = 0; t < 20; t++) {
-      [total, a] = pickLadderPair(rng, '−', ladder);
-      if (total > a) break;
-    }
-    if (total <= a) {
-      // Fallback (R108): the loop can exhaust with total === a, which would
-      // make the unknown part 0. Force a positive unknown, staying ≤ 1 000.
-      a = Math.min(a, 999);
-      total = a + 1;
-    }
+    const drawPart = (): StorySpan => {
+      let total = 0;
+      let a = 0;
+      for (let t = 0; t < 20; t++) {
+        [total, a] = pickLadderPair(rng, '−', ladder);
+        if (total > a) break;
+      }
+      if (total <= a) {
+        // Fallback: the loop can exhaust with total === a, which would
+        // make the unknown part 0. Force a positive unknown, staying ≤ 1 000.
+        a = Math.min(a, 999);
+        total = a + 1;
+      }
+      return { max: total, holding: a };
+    };
+    const span = drawOwned(drawPart, (drawn) => drawn, 'buys');
+    const { max: total, holding: a } = span;
     const unknown = total - a;
+    const owner = barOwner(rng, span, name, item);
     return arithmeticItem(
       'add-sub-bar-model-wp',
       tier,
-      ref('barModelPart', { name, item, a, total }),
+      ref('barModelPart', { ...owner, a, total }),
       [
         barOptions(rng, [
-          { label: ref('barPartHave', { name }), correct: false },
+          { label: ref('barPartHave', { name: owner.nameMid }), correct: false },
           { label: ref('barPartAdded'), correct: true },
           { label: ref('barBoth'), correct: false },
         ]),
@@ -64,28 +92,39 @@ export const barModelWp: ReasoningGenerator = (rng, tier) => {
   // Unknown total: {name} has {a}, buys {b} more — find the total. The two
   // parts must differ (R103.3): with a === b the two known bars would be
   // indistinguishable.
-  let a = 0;
-  let b = 0;
-  for (let t = 0; t < 20; t++) {
-    [a, b] = pickLadderPair(rng, '+', ladder);
-    if (a !== b) break;
-  }
-  if (a === b) {
-    // Fallback (R108): the loop can exhaust with a === b, which would make
-    // the two known bars indistinguishable. Force the parts apart, staying
-    // inside the 1 000 range.
-    b = a + 1;
-    if (a + b > 1000) b = a - 1;
-  }
-  return arithmeticItem('add-sub-bar-model-wp', tier, ref('barModelTotal', { name, item, a, b }), [
-    barOptions(rng, [
-      { label: ref('barPartHave', { name }), correct: false },
-      { label: ref('barPartAdded'), correct: false },
-      { label: ref('barBoth'), correct: true },
-    ]),
-    expressionChoiceStep(rng, ref('askBarOpTotal'), '+', [
-      { value: '−', misconception: 'wrong-inverse' },
-    ]),
-    numberStep(ref('askTotal', { name, item }), a + b),
-  ]);
+  const drawTotal = (): [number, number] => {
+    let a = 0;
+    let b = 0;
+    for (let t = 0; t < 20; t++) {
+      [a, b] = pickLadderPair(rng, '+', ladder);
+      if (a !== b) break;
+    }
+    if (a === b) {
+      // Fallback: the loop can exhaust with a === b, which would make
+      // the two known bars indistinguishable. Force the parts apart, staying
+      // inside the 1 000 range.
+      b = a + 1;
+      if (a + b > 1000) b = a - 1;
+    }
+    return [a, b];
+  };
+  const has = ([a, b]: [number, number]): StorySpan => ({ max: a + b, holding: a });
+  const [a, b] = drawOwned(drawTotal, has, 'buys');
+  const owner = barOwner(rng, has([a, b]), name, item);
+  return arithmeticItem(
+    'add-sub-bar-model-wp',
+    tier,
+    ref('barModelTotal', { name: owner.name, item: owner.item, a, b }),
+    [
+      barOptions(rng, [
+        { label: ref('barPartHave', { name: owner.nameMid }), correct: false },
+        { label: ref('barPartAdded'), correct: false },
+        { label: ref('barBoth'), correct: true },
+      ]),
+      expressionChoiceStep(rng, ref('askBarOpTotal'), '+', [
+        { value: '−', misconception: 'wrong-inverse' },
+      ]),
+      numberStep(ref('askTotal', { name: owner.nameMid, item: owner.item }), a + b),
+    ],
+  );
 };
