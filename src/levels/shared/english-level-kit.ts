@@ -84,10 +84,12 @@ export interface EnglishLevelKit<S extends EnglishLevelStrings = EnglishLevelStr
    * band above it. The camera frames into that band (below the top bar)
    * for the whole run, tall rounds included, so the islet never jumps.
    */
-  readonly bandTop?: number;
-  /** Shortest viewport height (px) the band exists at; below it the
-   * panel covers the scene for the whole run instead of jumping. */
-  readonly bandMinHeight?: number;
+  readonly band?: {
+    readonly top: number;
+    /** Shortest viewport height (px) the band exists at; below it the
+     * panel covers the scene for the whole run instead of jumping. */
+    readonly minHeight: number;
+  };
   /** Test-mode hook installer (receives the live state reader, returns dispose). */
   readonly installTestHook?: (read: () => EnglishLevelTestState) => () => void;
 }

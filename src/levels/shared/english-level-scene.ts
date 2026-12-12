@@ -74,10 +74,9 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
           panelBox: panel.panel.getBoundingClientRect(),
           canvasBox: ctx.canvas.getBoundingClientRect(),
           panelShown: !panel.panel.hidden,
-          bandTop: kit.bandTop,
+          bandTop: kit.band?.top,
           bandActive:
-            kit.bandTop !== undefined &&
-            window.matchMedia(bandMediaQuery(kit.bandMinHeight ?? 521)).matches,
+            kit.band !== undefined && window.matchMedia(bandMediaQuery(kit.band.minHeight)).matches,
         }),
       );
     };
