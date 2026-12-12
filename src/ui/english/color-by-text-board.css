@@ -1,3 +1,4 @@
+@import "./color-by-text-board-landscape.css";
 /* Color-by-text board: the sentence, three color swatches, three thing buttons and the "Kiểm tra" button (64 px, 56 px on a low
    frame). Every tap target is at least 64 px; a wrong coloring shows ✗ on both taps,
    so color is never the only cue. A revealed pair uses a neutral dashed blue, not the green of
