@@ -61,6 +61,14 @@ interface Measured {
 async function measure(page: Page): Promise<Measured> {
   return page.evaluate(async () => {
     await document.fonts.ready;
+    // A solved round pops and a hint pulses: a box read while one of those runs is scaled, so
+    // a 64 px cell can read a little under 64. Wait for every finite animation to end first.
+    await Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => Number.isFinite(Number(a.effect?.getComputedTiming().endTime)))
+        .map((a) => a.finished.catch(() => undefined)),
+    );
     const run = document.querySelector('.english-run');
     const panel = document.getElementById('english-test-run');
     const item = run?.querySelector('.english-run__item');
