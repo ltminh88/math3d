@@ -61,13 +61,20 @@
   .island-panel.english-panel--asking {
     width: min(720px, calc(100% - 32px));
   }
-  /* The guide centres in the strip left of the 720 px asking panel, not
-     in the whole viewport: centred whole, its card (and chip) sat over
-     the panel's top-left corner on tablet landscape. */
+  /* The open guide card centres in the strip left of the 720 px asking
+     panel, not in the whole viewport: centred whole, it sat over the
+     panel's top-left corner on tablet landscape. */
   .island-guide {
     top: 76px;
     left: calc((100% - 736px) / 2);
     width: min(420px, calc(100% - 780px));
+  }
+  /* The folded chip instead hugs the left edge under the leave button,
+     as on tablet portrait and phone landscape; only the open card
+     centres in the strip. */
+  .island-guide.island-guide--chip {
+    left: max(16px, env(safe-area-inset-left));
+    transform: none;
   }
 }
 .island-panel .question-intro {
@@ -204,6 +211,9 @@
   width: auto;
   align-items: center;
   padding: 10px 16px;
+  /* The base button transition would slide the chip in from the card's
+     centred transform; folding is instant. */
+  transition: none;
 }
 .island-guide--chip .island-guide__text {
   display: none;

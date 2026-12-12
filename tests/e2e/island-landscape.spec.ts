@@ -78,6 +78,13 @@ test('chip, panel, and done card stay clear in landscape', async ({ page }, info
       expect(chipBox.height).toBeGreaterThanOrEqual(44);
       expect(chipBox.width).toBeGreaterThanOrEqual(44);
       expect(overlaps(chipBox, askingBox)).toBe(false);
+      const leaveBox = await page.locator('.level-leave').boundingBox();
+      const zoomBox = await page.locator('.level-zoom').boundingBox();
+      if (!leaveBox || !zoomBox) throw new Error('missing leave/zoom box');
+      expect(Math.abs(chipBox.x - leaveBox.x)).toBeLessThanOrEqual(1);
+      expect(chipBox.y).toBeGreaterThanOrEqual(leaveBox.y + leaveBox.height);
+      expect(overlaps(chipBox, leaveBox)).toBe(false);
+      expect(overlaps(chipBox, zoomBox)).toBe(false);
       const run = await page.evaluate(() => {
         const el = document.querySelector('.english-run');
         return el ? { scroll: el.scrollHeight, client: el.clientHeight } : null;

@@ -117,8 +117,8 @@ const HUD = {
     panel: { x: 322, y: 8, w: 510, h: 374 },
   },
   'tablet-landscape': {
-    chip: { x: 183, y: 76, w: 92, h: 44 },
-    zoom: { x: 1082, y: 16, w: 96, h: 44 },
+    chip: { x: 16, y: 76, w: 92, h: 44 },
+    zoom: { x: 210, y: 16, w: 96, h: 44 },
     card: { x: 22, y: 76, w: 414, h: 64 },
     panel: { x: 458, y: 76, w: 720, h: 742 },
   },
