@@ -91,8 +91,6 @@
   .english-widget:is(
     [data-kind="read-and-answer"],
     [data-kind="number-pictures"],
-    [data-kind="place-sticker"],
-    [data-kind="color-by-text"],
     [data-kind="listen-choose-sentence"]
   ) {
     display: flex;
