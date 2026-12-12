@@ -1,5 +1,7 @@
 /* Phone portrait island band and the folded guide chip: split from
-   island-level.css, imported after it so these rules win ties. */
+   island-level.css, imported after it so these rules win ties. The
+   839px threshold below is ISLAND_BAND_MIN_HEIGHT in island-band.ts;
+   CSS cannot import it, so keep the two in step by hand. */
 /* Phone portrait, tall enough for the band: an island band above the
    question panel, so the child sees herself walk the shore instead of
    the panel covering the islet whole. The band is ~250 px, and it only

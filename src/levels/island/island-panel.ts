@@ -6,6 +6,7 @@
 import type { EnglishItemKind } from '../../english/english-types';
 import { tc } from '../../i18n/common-strings';
 import { bandMediaQuery } from '../shared/english-level-framing';
+import { ISLAND_BAND_MIN_HEIGHT } from './island-band';
 import type { IslandStrings } from './island-strings';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') {
@@ -95,7 +96,7 @@ export class IslandPanel {
   private guardOverflow(): void {
     if (this.panel.classList.contains('island-panel--tall')) return;
     if (!this.panel.classList.contains('english-panel--asking')) return;
-    if (!window.matchMedia(bandMediaQuery(839)).matches) return;
+    if (!window.matchMedia(bandMediaQuery(ISLAND_BAND_MIN_HEIGHT)).matches) return;
     const run = this.runRoot.querySelector('.english-run');
     if (run && run.scrollHeight > run.clientHeight + 1) {
       this.panel.classList.add('island-panel--tall');

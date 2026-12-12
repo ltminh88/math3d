@@ -124,7 +124,10 @@ interface HudRect {
   w: number;
   h: number;
 }
-const HUD: Record<string, { chip: HudRect; zoom: HudRect; card: HudRect; panel: HudRect }> = {
+type FramingName = (typeof FRAMINGS)[number]['name'];
+const HUD: Partial<
+  Record<FramingName, { chip: HudRect; zoom: HudRect; card: HudRect; panel: HudRect }>
+> = {
   'tablet-portrait': {
     chip: { x: 16, y: 76, w: 86, h: 44 },
     zoom: { x: 726, y: 16, w: 96, h: 44 },
