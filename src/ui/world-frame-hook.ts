@@ -9,7 +9,7 @@ import { closeDialog, openDialog } from './dialog';
 import { gameState, getWorld } from './game-state';
 import { refreshHud } from './hud';
 import { byId, icon } from './icons';
-import { renderInteractButton } from './interact-target';
+import { crossBridgeTarget, renderInteractButton } from './interact-target';
 import { drawMinimap } from './map-overlay';
 import { isCoarsePointer } from './pointer-kind';
 import { saveQuestComplete } from './progress-sync';
@@ -48,7 +48,8 @@ export function onWorldFrame(nearMilo: boolean, crossedBridge: boolean): void {
   const world = getWorld();
   gameState.nearMilo = nearMilo;
   if (++gameState.frameCount % 2 !== 0 || !world.active) return;
-  renderInteractButton(world.nearestInteractable(), world.paused);
+  const other = world.nearestInteractable();
+  renderInteractButton(other ?? crossBridgeTarget(world, other), world.paused);
   refreshLevelGates();
   projectWorldLabels();
   byId('milo-label').classList.toggle('near', nearMilo);

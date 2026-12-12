@@ -78,4 +78,27 @@
   #dialog .text-button {
     min-height: 44px;
   }
+  /* An English picture prompt is a picture, not a control, but its emoji
+     span is set far larger than the prompt's line, so the span's hit box
+     reaches up over the listen button above it: measured on a phone, the
+     spell and true-false rounds' listen button paints 79 x 44 px and
+     took taps over only 80 x 39, the bottom 5 px landing on the emoji
+     (the true-false picture row is the same shape). Neither takes taps
+     at all, so the button keeps its whole box and nothing looks
+     different. */
+  .english-prompt--picture,
+  .english-tf-pictures {
+    pointer-events: none;
+  }
+}
+
+/* The interact prompt ("Talk to VLM", "Enter gate", "Cross the bridge") is 44 px tall under
+   700 px wide. A child taps it while walking, so it takes taps over 48 px: the padding box is
+   40 px, -4 px top and bottom gives 48 px. The look is unchanged. */
+@media (pointer: coarse) {
+  .interact::after {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+  }
 }

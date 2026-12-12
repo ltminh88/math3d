@@ -1,0 +1,9 @@
+/* The check button sits inside the widget body, a plain block, so
+   align-self never centred it — it hugged the left edge on every kind
+   that has one. Block with auto inline margins centres it in the body
+   without changing its height. Kept apart from english-widgets.css,
+   which is already over the file-size limit and must not grow. */
+.english-check {
+  display: block;
+  margin-inline: auto;
+}

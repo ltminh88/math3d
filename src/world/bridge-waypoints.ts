@@ -5,8 +5,8 @@ import { Vector3 } from 'three';
 import { BRIDGE_SEGMENTS, RIVER } from '../config/world-constants';
 
 /** Bridge mouths: just outside the river band, on the bridge line (z = 0). */
-const BRIDGE_MOUTH_WEST = RIVER.riverMin - 1;
-const BRIDGE_MOUTH_EAST = RIVER.riverMax + 1;
+export const BRIDGE_MOUTH_WEST = RIVER.riverMin - 1;
+export const BRIDGE_MOUTH_EAST = RIVER.riverMax + 1;
 
 type Point = Pick<Vector3, 'x' | 'z'>;
 
