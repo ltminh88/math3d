@@ -6,12 +6,14 @@
 // loaded and its layer is the frame a child sees), because the full-screen
 // test frame is taller than the panel a phone actually gives the board.
 // Measured on the phone and the tablet in portrait and landscape, on the
-// desktop, plus 360x740, 844x390 and 915x412 steps (the phone turned
-// sideways is the installed layout). Scroll heights alone miss clipped or
-// covered text, so every visible line and button is also box-checked:
-// inside the run's visible box and clear of the header, the feedback line
-// and the footer. The compact board is only for low, narrow frames: on the
-// tablet in either orientation the regular cell size must come back.
+// desktop, plus 360x740, 667x375, 740x360, 844x390 and 915x412 steps (the
+// phone turned sideways is the installed layout, and the narrowest of
+// those frames squeezes the two-column board hardest). Scroll heights
+// alone miss clipped or covered text, so every visible line and button
+// is also box-checked: inside the run's visible box and clear of the
+// header, the feedback line and the footer; and nothing may scroll
+// sideways either. The compact board is only for low, narrow frames: on
+// the tablet in either orientation the regular cell size must come back.
 import { type Locator, type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { bootForWorkbook } from './look-wb-number-pictures-helpers';
@@ -19,7 +21,8 @@ import { currentAnswer, feedback, nextRound, runState } from './look-wb-variants
 import { type Press, presser } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN' });
-test.describe.configure({ timeout: SLOW_TEST_MS });
+// Eighteen rounds (six sizes, three rounds each) on a software renderer.
+test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
 
 const STAGE = 2;
 const SLOT = { skillId: 'en-lwb-place-sticker', kind: 'place-sticker' } as const;
@@ -49,6 +52,8 @@ interface Measured {
   client: number;
   panelScroll: number;
   panelClient: number;
+  sideways: number;
+  itemSideways: number;
   smallest: number;
   problems: string[];
 }
@@ -58,7 +63,8 @@ async function measure(page: Page): Promise<Measured> {
     await document.fonts.ready;
     const run = document.querySelector('.english-run');
     const panel = document.getElementById('english-test-run');
-    if (!run || !panel) throw new Error('run or panel missing');
+    const item = run?.querySelector('.english-run__item');
+    if (!run || !panel || !item) throw new Error('run, panel or item missing');
     const targets = [...run.querySelectorAll('.english-ps-sticker, .english-ps-place')].map(
       (el) => el.getBoundingClientRect().height,
     );
@@ -127,6 +133,8 @@ async function measure(page: Page): Promise<Measured> {
       client: run.clientHeight,
       panelScroll: panel.scrollHeight,
       panelClient: panel.clientHeight,
+      sideways: run.scrollWidth - run.clientWidth,
+      itemSideways: item.scrollWidth - item.clientWidth,
       smallest: Math.min(...targets),
       problems,
     };
@@ -153,7 +161,7 @@ test('place-sticker: every state fits the asking panel without inner scrolling',
   await expect(page.locator('.look-panel')).toBeVisible();
   await page.evaluate(
     ([slots, seed, stage]) => window.__game?.island.startWorkbookScript(slots, seed, stage),
-    [[SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT, SLOT], 9, STAGE] as const,
+    [Array.from({ length: 18 }, () => SLOT), 9, STAGE] as const,
   );
   await page.evaluate(() => {
     const layer = document.querySelector('.level-layer');
@@ -179,10 +187,15 @@ test('place-sticker: every state fits the asking panel without inner scrolling',
     const m = await measure(page);
     heights.push(
       `${label}: run ${m.scroll}/${m.client}, panel ${m.panelScroll}/${m.panelClient}, ` +
+        `sideways run ${m.sideways}, item ${m.itemSideways}, ` +
         `smallest cell ${Math.round(m.smallest)}px`,
     );
     if (m.scroll > m.client + 1) {
       failures.push(`${label}: run scrollHeight ${m.scroll} > clientHeight ${m.client}`);
+    }
+    if (m.sideways > 1) failures.push(`${label}: run scrolls sideways ${m.sideways}`);
+    if (m.itemSideways > 1) {
+      failures.push(`${label}: english-run__item scrolls sideways ${m.itemSideways}`);
     }
     if (m.panelScroll > m.panelClient + 1) {
       failures.push(
@@ -254,9 +267,11 @@ test('place-sticker: every state fits the asking panel without inner scrolling',
   const size = `${page.viewportSize()?.width}x${page.viewportSize()?.height}`;
   let round = await runStates(size, 1, true);
   // The narrow phone, then the phone turned sideways (the installed
-  // layout) at two common sizes.
+  // layout) from its narrowest common size up.
   const steps = [
     [360, 740],
+    [667, 375],
+    [740, 360],
     [844, 390],
     [915, 412],
   ] as const;

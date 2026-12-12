@@ -1,3 +1,4 @@
+@import "./place-sticker-board-landscape.css";
 /* Place-sticker board: the command, three sticker buttons, three place buttons and the
    "Kiểm tra" button (64 px here, 56 px in the compact low-frame layout in
    place-sticker-board-compact.css). Cells are at least 64 px; a wrong placing shows ✗ on both taps,

@@ -1,0 +1,157 @@
+/* Phone landscape (667x375 to 915x412 — the installed layout): the
+   panel is wide but only ~340-390 px tall, so one column clips the
+   command and the gloss. Two columns instead: cue and listen on the
+   left, the board on the right with the gloss under it (where the check
+   button was). The panel docks at left:322px, so at 667 wide it is only
+   ~333 px: both columns and the tray/scene grids must shrink with it
+   (minmax(0, …), no hard cell width, words wrap) or the board scrolls
+   sideways. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    align-content: center;
+    gap: 6px 12px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] .english-cue {
+    grid-column: 1;
+    text-align: left;
+  }
+  .english-panel--asking .english-widget[data-kind="place-sticker"] .english-listen {
+    grid-column: 1;
+    justify-self: start;
+    max-width: 100%;
+  }
+  .english-panel--asking .english-widget[data-kind="place-sticker"] > .english-widget__body {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    min-width: 0;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="place-sticker"]
+    .english-gloss:not([hidden]) {
+    grid-column: 2;
+    min-width: 0;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .english-panel--asking .english-widget[data-kind="place-sticker"] .english-gloss__line {
+    overflow-wrap: anywhere;
+  }
+  .english-panel--asking .english-run :is(.english-ps-tray, .english-ps-scene) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .english-panel--asking
+    .english-run
+    :is(.english-ps-tray .english-ps-sticker, .english-ps-scene .english-ps-place) {
+    min-width: 0;
+    padding: 4px 2px;
+  }
+  .english-panel--asking .english-run .english-widget .english-check.english-ps-check {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .english-panel--asking .english-run .english-ps-command {
+    margin-bottom: 4px;
+    font-size: 18px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-ps-sticker
+    :is(.english-picture-emoji, .english-picture-img) {
+    font-size: 28px;
+    width: 28px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-ps-place
+    :is(.english-picture-emoji, .english-picture-img) {
+    font-size: 22px;
+    width: 22px;
+  }
+  .english-panel--asking .english-run :is(.english-ps-sticker, .english-ps-place) .english-word {
+    font-size: 14px;
+    line-height: 1.15;
+  }
+  .english-panel--asking .english-run .english-ps-placed {
+    min-height: 14px;
+    font-size: 14px;
+  }
+  .english-panel--asking .english-run .english-ps-placed .english-picture-img {
+    width: 14px;
+  }
+}
+@keyframes english-ps-pulse-small {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+/* Narrow phone landscape (667x375, 740x360): the panel is only
+   ~333-406 px wide, so the board column is ~200 px and phrases wrap.
+   One more shrink step; cells stay 64 px tall. */
+@media (max-height: 520px) and (max-width: 760px) {
+  .english-panel--asking .english-run:has(.english-widget[data-kind="place-sticker"]) {
+    gap: 4px;
+    padding: 6px 10px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] {
+    gap: 4px 10px;
+  }
+  .english-panel--asking .english-run > .english-feedback {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] .english-cue {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .english-panel--asking .english-run .english-ps-command {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .english-panel--asking
+    .english-run
+    .english-ps-sticker
+    :is(.english-picture-emoji, .english-picture-img) {
+    font-size: 24px;
+    width: 24px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-ps-place
+    :is(.english-picture-emoji, .english-picture-img) {
+    font-size: 20px;
+    width: 20px;
+  }
+  .english-panel--asking .english-run :is(.english-ps-sticker, .english-ps-place) .english-word {
+    font-size: 12px;
+    line-height: 1.15;
+  }
+  .english-panel--asking .english-run .english-ps-placed {
+    min-height: 12px;
+    font-size: 12px;
+  }
+  .english-panel--asking .english-run .english-ps-placed .english-picture-img {
+    width: 12px;
+  }
+  .english-panel--asking .english-run .english-widget .english-check.english-ps-check {
+    min-height: 44px;
+    font-size: 18px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="place-sticker"]
+    .english-gloss:not([hidden]) {
+    grid-column: 1 / -1;
+    font-size: 12px;
+  }
+}
