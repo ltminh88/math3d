@@ -24,14 +24,14 @@ function digest(skillId: string): string {
 const PINS: Readonly<Record<string, string>> = {
   'add-sub-mental-round': '1318911c', // M7: second shape (pickForm draw)
   'add-sub-1000': '1230bdbe',
-  'add-sub-1000-wp': '76f204a9',
+  'add-sub-1000-wp': '85e01a23',
   'add-sub-1000-chain': '0d783cfa', // M7: second shape (pickForm draw)
   'add-4digit': 'ff839944',
   'sub-4digit': '920b9ee1',
-  'add-sub-10000-wp': '65d0ae4b',
+  'add-sub-10000-wp': '16a8d603',
   'add-5digit': '4c5c166d',
   'sub-5digit': 'fbd71b40',
-  'add-sub-100000-wp': '89e31cb0',
+  'add-sub-100000-wp': '7625f576',
   'add-sub-find-error': '5610e557',
   'add-missing-digit': '64a72bc7', // M7: second shape (pickForm draw)
   'mul-2d-1d': 'a818c2f3',
