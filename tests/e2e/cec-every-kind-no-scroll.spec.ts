@@ -75,6 +75,8 @@ interface Measured {
   board: 'image' | 'emoji' | null;
   images: number;
   choices: { width: number; height: number }[];
+  /** Check button centre vs its widget body centre, when the kind has one. */
+  checkCentre: { button: number; body: number } | null;
 }
 
 async function measureRun(page: Page): Promise<Measured> {
@@ -93,6 +95,14 @@ async function measureRun(page: Page): Promise<Measured> {
         const box = button.getBoundingClientRect();
         return { width: box.width, height: box.height };
       }),
+      checkCentre: (() => {
+        const button = run.querySelector('.english-check');
+        const body = button?.closest('.english-widget__body');
+        if (!button || !body) return null;
+        const b = button.getBoundingClientRect();
+        const w = body.getBoundingClientRect();
+        return { button: b.left + b.width / 2, body: w.left + w.width / 2 };
+      })(),
     };
   });
 }
@@ -134,6 +144,15 @@ test('CEC seeded runs: all eight kinds fit without inner scrolling', async ({ pa
         `${label} ${kind}${board} ${state}: scrollHeight ${measured.scroll} > ` +
           `clientHeight ${measured.client} (+${measured.scroll - measured.client} px)`,
       );
+    }
+    if (measured.checkCentre) {
+      const off = Math.abs(measured.checkCentre.button - measured.checkCentre.body);
+      if (off > 2) {
+        failures.push(
+          `${label} ${kind} ${state}: check button centre is ${Math.round(off)} px ` +
+            'off the widget body centre',
+        );
+      }
     }
     if (kind === 'same-initial-sound') {
       expect(measured.choices.length, `${label} ${state}: pictures on the board`).toBe(6);

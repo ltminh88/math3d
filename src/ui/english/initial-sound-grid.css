@@ -1,6 +1,7 @@
 /* Same initial sound (expansion Phase 3B): the target letter shows big in
    the show-letter form; the grid is 3 columns of pictures; the Check button
-   sits centred under the grid. */
+   sits centred under the grid (english-widgets.css centres every
+   .english-check in its widget body). */
 .english-sound-letter {
   margin: 0 0 12px;
   font-size: 44px;

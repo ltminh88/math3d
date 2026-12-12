@@ -238,8 +238,13 @@
   font-size: clamp(56px, 12vw, 80px);
 }
 
+/* The check button sits inside the widget body, a plain block, so
+   align-self never centred it — it hugged the left edge on every kind
+   that has one. Block with auto inline margins centres it in the body
+   without changing its height. */
 .english-check {
-  align-self: center;
+  display: block;
+  margin-inline: auto;
 }
 
 .english-gloss {
