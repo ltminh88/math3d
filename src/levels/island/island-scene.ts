@@ -4,6 +4,7 @@
 import { ENGLISH_BOOKS } from '../../english/english-books';
 import type { EnglishLevelStrings } from '../shared/english-level-scene';
 import { createEnglishLevelScene } from '../shared/english-level-scene';
+import { ISLAND_BAND_MIN_HEIGHT } from './island-band';
 import { IslandCamera } from './island-camera';
 import { showIslandCelebration } from './island-celebration';
 import { buildIslandDiorama } from './island-diorama-builder';
@@ -43,8 +44,7 @@ const islandModule = createEnglishLevelScene<IslandSceneStrings>({
   // The child walks the shore as the run is played, village size, turning
   // back to the tablet at every stop.
   playerWalk: { path: ISLAND_WALK_PATH, groundY: 0.16, idleFacing: 0.12 },
-  bandTop: 252,
-  bandMinHeight: 839,
+  band: { top: 252, minHeight: ISLAND_BAND_MIN_HEIGHT },
   installTestHook: installIslandTestHook,
 });
 

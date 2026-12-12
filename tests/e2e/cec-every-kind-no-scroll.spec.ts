@@ -356,6 +356,7 @@ const SHORT_FRAMES = [
   { width: 568, height: 320, scrolls: true },
   { width: 390, height: 664, scrolls: false },
   { width: 360, height: 700, scrolls: false },
+  { width: 360, height: 840, scrolls: false },
   { width: 1194, height: 760, scrolls: false },
 ] as const;
 
