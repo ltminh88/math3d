@@ -601,11 +601,8 @@ function renderedNumbers(text: string): number[] {
   return text.replace(/[  ]/g, '').match(/\d+/g)?.map(Number) ?? [];
 }
 
-/** The two-step story keys: has a, buys b, then buys c more / gives c away.
- *  Step 1 asks for the amount after the first purchase, so it must name that
- *  purchase — "after buying more" is ambiguous when the story buys twice. */
-const TWO_STEP_KEYS = [
-  'wpTwoStepAdd',
+/** Two-step stories with a single purchase: has a, buys b, then gives / sells / hands out c. */
+const ONE_PURCHASE_KEYS = [
   'wpTwoStepLeft',
   'wpTwoStepLeftOut',
   'wpTwoStepLeftLend',
@@ -652,20 +649,36 @@ describe('arithmetic add/sub word-problem contexts', () => {
         }
   });
 
-  it('a two-step word problem asks step 1 after the first purchase', () => {
-    setLanguage('vi');
+  // "The first purchase" implies a second one, so only the buy-twice story may say it; a
+  // story that buys once and then gives or sells keeps "after buying more".
+  it('step 1 names the first purchase only when the story buys twice', () => {
+    const seen = { twice: 0, once: 0 };
     for (const id of WP_SKILLS)
       for (const tier of [1, 2, 3] as SkillTier[])
         for (let seed = 0; seed < 200; seed++) {
           const item = arithmeticItemForSkill(id, mulberry32(seed), tier);
-          if (!(TWO_STEP_KEYS as readonly string[]).includes(item.story.key)) continue;
+          const twice = item.story.key === 'wpTwoStepAdd';
+          const once = (ONE_PURCHASE_KEYS as readonly string[]).includes(item.story.key);
+          if (!twice && !once) continue;
+          seen[twice ? 'twice' : 'once'] += 1;
           const step = stepAt(item, 0);
-          expect(step.prompt.key, `${id} t${tier} #${seed} step 1`).toBe('askAfterBuy');
-          const asked = renderArithmeticPrompt(step.prompt);
-          expect(
-            asked,
-            `${id} t${tier} #${seed}: step 1 "${asked}" does not name the first purchase`,
-          ).toMatch(/lần \S+ thứ nhất/);
+          const where = `${id} t${tier} #${seed} (${item.story.key})`;
+          expect(step.prompt.key, where).toBe(twice ? 'askAfterFirstBuy' : 'askAfterBuy');
+          setLanguage('vi');
+          const vi = renderArithmeticPrompt(step.prompt);
+          setLanguage('en');
+          const en = renderArithmeticPrompt(step.prompt);
+          if (twice) {
+            expect(vi, where).toMatch(/^Sau lần mua thứ nhất, /);
+            expect(en, where).toMatch(/^After the first purchase, /);
+          } else {
+            expect(vi, where).not.toMatch(/thứ nhất/);
+            expect(en, where).not.toMatch(/first purchase/i);
+            expect(vi, where).toMatch(/^Sau khi mua thêm, /);
+          }
         }
+    setLanguage('vi');
+    expect(seen.twice, 'buy-twice stories sampled').toBeGreaterThan(50);
+    expect(seen.once, 'one-purchase stories sampled').toBeGreaterThan(50);
   });
 });
