@@ -3,6 +3,7 @@
 import { BRIDGE_SEGMENTS } from '../../config/world-constants';
 import type { DeltaLevel } from '../../learning/learning-types';
 import { questCompleteDelta } from '../../quiz/quiz-answer-batch';
+import { cosmeticById } from '../../shop/cosmetic-catalog';
 import { newId } from '../../store/new-id';
 import { progressViewFromSnapshot } from '../../store/store-to-save-v1';
 import { gameState } from '../../ui/game-state';
@@ -23,7 +24,7 @@ export interface SeedProgress {
   completedLevels?: readonly string[];
   /** English coins to grant (Shop Phase 2: the reward shelf pays in E). */
   eCoins?: number;
-  /** Avatar outfit items worn, by spot (the level player shows them). */
+  /** Avatar outfit items owned and worn, by spot (the level player shows them). */
   wornAvatar?: Partial<Record<'head' | 'neck' | 'back', string>>;
 }
 
@@ -51,6 +52,25 @@ export async function seedProgress(seed: SeedProgress): Promise<void> {
     );
   }
   if (seed.wornAvatar) {
+    // Own them first, at catalogue price: equippedOf ignores worn items
+    // the profile does not own, exactly as it does for a real child.
+    const items = Object.values(seed.wornAvatar)
+      .map((id) => cosmeticById(id))
+      .filter((item) => item !== undefined);
+    const price = items.reduce((sum, item) => sum + item.price, 0);
+    if (price > 0) {
+      await store.commitSession({
+        batchId: newId(),
+        profileId: store.getSnapshot().profile.id,
+        clientTs: Date.now(),
+        v: 1,
+        facts: {},
+        levels: {},
+        xp: 0,
+        coins: price,
+      });
+      for (const item of items) await store.purchaseCosmetic(item.id, item.price);
+    }
     const equipped = store.getSnapshot().profile.settings.equipped;
     await store.setEquipped({ ...equipped, avatar: { ...equipped.avatar, ...seed.wornAvatar } });
   }

@@ -3,6 +3,7 @@
 // mounted for the whole run — the run's widgets live inside it, and the done card
 // replaces them when the run resolves — so the panel is always there to be seen.
 // Recovered classes: glass, question-intro.
+import type { EnglishItemKind } from '../../english/english-types';
 import { tc } from '../../i18n/common-strings';
 import type { IslandStrings } from './island-strings';
 
@@ -22,7 +23,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text 
  * she walks the leg behind it, seen again next round. The overflow guard
  * below still promotes any unexpected taller sample rather than scroll.
  */
-const TALL_KINDS = new Set(['trace-letter', 'same-initial-sound']);
+const TALL_KINDS: ReadonlySet<EnglishItemKind> = new Set(['trace-letter', 'same-initial-sound']);
 
 export class IslandPanel {
   readonly guide = el('button', 'island-guide glass');
@@ -75,7 +76,7 @@ export class IslandPanel {
    * child's head at the back stops) — reopening it lasts one round. A tall
    * kind's panel covers the islet for that round only.
    */
-  onRound(round: number, kind: string): void {
+  onRound(round: number, kind: EnglishItemKind): void {
     if (round > 0) this.setExpanded(false);
     this.panel.classList.toggle('island-panel--tall', TALL_KINDS.has(kind));
   }
@@ -84,13 +85,16 @@ export class IslandPanel {
     this.expanded = expanded;
     this.guide.classList.toggle('island-guide--chip', !expanded);
     this.guide.setAttribute('aria-expanded', String(expanded));
-    this.guide.setAttribute('aria-label', this.cs(expanded ? 'guideHide' : 'guideShow'));
+    // Open, the card's own words are its accessible name; folded, the
+    // chip would only read "VLM", so it names the action instead.
+    if (expanded) this.guide.removeAttribute('aria-label');
+    else this.guide.setAttribute('aria-label', this.cs('guideShow'));
   }
 
   private guardOverflow(): void {
     if (this.panel.classList.contains('island-panel--tall')) return;
     if (!this.panel.classList.contains('english-panel--asking')) return;
-    if (!window.matchMedia('(max-width: 760px) and (min-height: 521px)').matches) return;
+    if (!window.matchMedia('(max-width: 760px) and (min-height: 839px)').matches) return;
     const run = this.runRoot.querySelector('.english-run');
     if (run && run.scrollHeight > run.clientHeight + 1) {
       this.panel.classList.add('island-panel--tall');

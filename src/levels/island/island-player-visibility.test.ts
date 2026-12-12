@@ -50,7 +50,7 @@ describe('the child is never hidden on the island walk', () => {
       for (let k = 0; k <= rounds; k += 1) {
         const { scene, player, group } = islandWithChild();
         if (k > 0) player.correct(k, rounds);
-        if (k === rounds) player.finish();
+        if (k === rounds) player.finish(true);
         const stop = stopFor(ISLAND_WALK_PATH, k, rounds);
         scene.updateMatrixWorld(true);
         for (const framing of FRAMINGS) {
@@ -90,7 +90,9 @@ describe('the child is never hidden on the island walk', () => {
 });
 
 /** Screen rects the HUD really occupies in each framing (island-level.css,
- * level-host.css, level-zoom.css): the folded guide chip, the zoom group,
+ * level-host.css, level-zoom.css; the mobile band rects are asserted
+ * against the live DOM in island-player-walk.spec.ts so this copy cannot
+ * drift): the folded guide chip, the zoom group,
  * and the expanded speech card. The card is only up by default for the
  * first question (stops 0 and 1/rounds); after that it is the chip, and
  * reopening it is the child's own overlay. The chip and the zoom group
@@ -99,25 +101,25 @@ describe('the child is never hidden on the island walk', () => {
  * at the bridge stops once sat under the panel's top edge. */
 const HUD = {
   'tablet-portrait': {
-    chip: { x: 16, y: 76, w: 92, h: 44 },
+    chip: { x: 16, y: 76, w: 82, h: 44 },
     zoom: { x: 726, y: 16, w: 96, h: 44 },
     card: { x: 16, y: 76, w: 370, h: 64 },
     panel: { x: 418, y: 76, w: 400, h: 1102 },
   },
   'mobile band': {
-    chip: { x: 160, y: 16, w: 92, h: 44 },
+    chip: { x: 165, y: 16, w: 82, h: 44 },
     zoom: { x: 304, y: 16, w: 96, h: 44 },
     card: { x: 16, y: 70, w: 380, h: 46 },
     panel: { x: 12, y: 252, w: 388, h: 575 },
   },
   'low landscape': {
-    chip: { x: 16, y: 70, w: 92, h: 44 },
+    chip: { x: 16, y: 70, w: 82, h: 44 },
     zoom: { x: 210, y: 16, w: 96, h: 44 },
     card: { x: 16, y: 70, w: 290, h: 46 },
     panel: { x: 322, y: 8, w: 510, h: 374 },
   },
   'tablet-landscape': {
-    chip: { x: 16, y: 76, w: 92, h: 44 },
+    chip: { x: 16, y: 76, w: 82, h: 44 },
     zoom: { x: 210, y: 16, w: 96, h: 44 },
     card: { x: 22, y: 76, w: 414, h: 64 },
     panel: { x: 458, y: 76, w: 720, h: 742 },
@@ -134,7 +136,7 @@ describe('her box never meets the guide, the zoom buttons, or the panel', () => 
           'avatar-butterfly-wings',
         ]);
         if (k > 0) player.correct(k, rounds);
-        if (k === rounds) player.finish();
+        if (k === rounds) player.finish(true);
         scene.updateMatrixWorld(true);
         const box = new Box3().setFromObject(group);
         for (const framing of FRAMINGS) {

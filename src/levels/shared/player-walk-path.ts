@@ -27,11 +27,20 @@ export type WalkOutcome = 'correct' | 'wrong' | 'revealed';
 
 const clamp01 = (value: number): number => Math.max(0, Math.min(1, value));
 
-function segments(path: WalkPath): number[] {
-  return path.slice(1).map((point, i) => {
-    const from = path[i] as readonly [number, number];
-    return Math.hypot(point[0] - from[0], point[1] - from[1]);
-  });
+// Segment lengths are cached per path: the walk asks for a point every
+// frame while it moves, and the path never changes under it.
+const segmentCache = new WeakMap<WalkPath, readonly number[]>();
+
+function segments(path: WalkPath): readonly number[] {
+  let lengths = segmentCache.get(path);
+  if (!lengths) {
+    lengths = path.slice(1).map((point, i) => {
+      const from = path[i] as readonly [number, number];
+      return Math.hypot(point[0] - from[0], point[1] - from[1]);
+    });
+    segmentCache.set(path, lengths);
+  }
+  return lengths;
 }
 
 /** Total length of the polyline, in level units. */
@@ -83,7 +92,11 @@ export function advanceWalk(
   return { correct, target: rounds > 0 ? clamp01(correct / rounds) : 1 };
 }
 
-/** The run is over: walk the rest of the way to the goal, however it went. */
-export function finishWalk(progress: WalkProgress): WalkProgress {
-  return { ...progress, target: 1 };
+/**
+ * The run is over. A completed run walks the rest of the way to the goal,
+ * however few legs were earned; a run that did not complete (left early,
+ * or failed to start) earns no walk to the goal at all.
+ */
+export function finishWalk(progress: WalkProgress, completed: boolean): WalkProgress {
+  return completed ? { ...progress, target: 1 } : progress;
 }

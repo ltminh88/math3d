@@ -48,8 +48,8 @@ export interface LevelPlayerState {
 export interface LevelPlayer {
   /** The correct answer `k` of `n` just landed: walk one more leg. */
   correct(k: number, n: number): void;
-  /** The run is over: walk the rest of the way to the goal. */
-  finish(): void;
+  /** The run is over: a completed run walks the rest of the way. */
+  finish(completed: boolean): void;
   update(dt: number): void;
   state(): LevelPlayerState;
 }
@@ -81,13 +81,16 @@ export function createLevelPlayer(
   };
   const parts =
     profile.avatar === 'girl' ? buildGirlModel(ctx, group) : buildPlayerModel(ctx, group);
+  // The shop meshes share one material for the whole game; one clone for
+  // every worn item keeps the level disposer from disposing the shared
+  // one on exit.
+  let wornMaterial: Material | null = null;
   for (const id of profile.wornItemIds) {
     const item = cosmeticById(id);
     if (item?.slot !== 'avatar-outfit' || item.anchor === 'ground') continue;
     const mesh = partsMesh(`cosmetic:${item.id}`, item.buildParts());
-    // The shop meshes share one material for the whole game; a clone keeps
-    // the level disposer from disposing the shared one on exit.
-    mesh.material = (mesh.material as Material).clone();
+    wornMaterial ??= (mesh.material as Material).clone();
+    mesh.material = wornMaterial;
     mesh.position.set(...PLAYER_ANCHORS[item.anchor]);
     mesh.userData.cosmeticSlot = item.slot;
     group.add(mesh);
@@ -105,9 +108,14 @@ export function createLevelPlayer(
   let walkTime = 0;
   group.rotation.y = walk.idleFacing;
 
+  let placedFraction = -1;
+  let placedHeading = walk.idleFacing;
   const place = (): number => {
+    if (fraction === placedFraction) return placedHeading;
     const point = pointAtFraction(walk.path, fraction);
     group.position.set(point.x, walk.groundY, point.z);
+    placedFraction = fraction;
+    placedHeading = point.heading;
     return point.heading;
   };
   place();
@@ -128,13 +136,24 @@ export function createLevelPlayer(
       speed = speedFor(total / Math.max(1, n), 1.1, 3);
       settle();
     },
-    finish() {
-      progress = finishWalk(progress);
+    finish(completed) {
+      progress = finishWalk(progress, completed);
       const left = (progress.target - fraction) * total;
+      // The remainder is clamped to at most 2.5 s on purpose, even when
+      // no leg was earned: the done card is already up, and a slow lap
+      // behind it reads as the game hanging, not as walking.
       if (left > 0) speed = Math.max(speed, speedFor(left, 0.8, 2.5));
       settle();
     },
     update(dt) {
+      // Standing still with legs and facing settled: nothing to place,
+      // so an idle child costs no per-frame allocation at all.
+      const settled =
+        fraction >= progress.target &&
+        fraction === placedFraction &&
+        Math.abs(wrapAngle(walk.idleFacing - group.rotation.y)) < 0.001 &&
+        parts.legs.every((leg) => Math.abs(leg.rotation.x) < 0.001);
+      if (settled) return;
       const walking = fraction < progress.target;
       if (walking) {
         fraction = Math.min(progress.target, fraction + (speed * dt) / total);

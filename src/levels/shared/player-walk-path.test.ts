@@ -67,11 +67,18 @@ describe('player walk path', () => {
     expect(pointAtFraction(ISLAND_WALK_PATH, -1)).toMatchObject({ x: -2, z: 5.5 });
   });
 
-  it('the end of the run walks the rest of the way to the flag', () => {
+  it('a completed run walks the rest of the way to the flag', () => {
     let progress = initialWalkProgress();
     progress = advanceWalk(progress, 'correct', 8);
     progress = advanceWalk(progress, 'wrong', 8);
-    expect(finishWalk(progress)).toEqual({ correct: 1, target: 1 });
-    expect(finishWalk(initialWalkProgress()).target).toBe(1);
+    expect(finishWalk(progress, true)).toEqual({ correct: 1, target: 1 });
+    expect(finishWalk(initialWalkProgress(), true).target).toBe(1);
+  });
+
+  it('a run that did not complete earns no walk to the flag', () => {
+    let progress = initialWalkProgress();
+    progress = advanceWalk(progress, 'correct', 8);
+    expect(finishWalk(progress, false)).toEqual({ correct: 1, target: 1 / 8 });
+    expect(finishWalk(initialWalkProgress(), false)).toEqual({ correct: 0, target: 0 });
   });
 });

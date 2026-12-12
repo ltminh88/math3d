@@ -14,6 +14,7 @@ import { islandStrings } from './island-strings';
 import { installIslandTestHook } from './island-test-hook';
 import { ISLAND_WALK_PATH } from './island-walk-path';
 import './island-level.css';
+import './island-band.css';
 
 /** Island strings: the shared scene's lines plus the panel's own `cs`. */
 interface IslandSceneStrings extends EnglishLevelStrings {
@@ -43,6 +44,7 @@ const islandModule = createEnglishLevelScene<IslandSceneStrings>({
   // back to the tablet at every stop.
   playerWalk: { path: ISLAND_WALK_PATH, groundY: 0.16, idleFacing: 0.12 },
   bandTop: 252,
+  bandMinHeight: 839,
   installTestHook: installIslandTestHook,
 });
 

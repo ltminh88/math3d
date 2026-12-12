@@ -207,9 +207,20 @@ test('the speech card folds into a chip after the first question', async ({ page
   expect(chipBox?.width).toBeGreaterThanOrEqual(44);
   if (info.project.name === 'mobile-pixel') {
     // The island band: the panel starts at 252 (or 140 for a tall kind),
-    // and the run never scrolls inside it.
+    // and the run never scrolls inside it. The chip and zoom boxes are
+    // the live DOM rects the geometric visibility test copies into its
+    // HUD table — asserted here so the copy cannot drift from the CSS.
     const panelBox = await page.locator('.island-panel').boundingBox();
     expect([140, 252]).toContain(Math.round(panelBox?.y ?? 0));
+    expect(Math.round(chipBox?.x ?? 0)).toBe(165);
+    expect(Math.round(chipBox?.y ?? 0)).toBe(16);
+    expect(Math.round(chipBox?.width ?? 0)).toBe(82);
+    expect(Math.round(chipBox?.height ?? 0)).toBe(44);
+    const zoomBox = await page.locator('.level-zoom').boundingBox();
+    expect(Math.round(zoomBox?.x ?? 0)).toBe(304);
+    expect(Math.round(zoomBox?.y ?? 0)).toBe(16);
+    expect(Math.round(zoomBox?.width ?? 0)).toBe(96);
+    expect(Math.round(zoomBox?.height ?? 0)).toBe(44);
     const run = await page.evaluate(() => {
       const el = document.querySelector('.english-run');
       return el ? { scroll: el.scrollHeight, client: el.clientHeight } : null;

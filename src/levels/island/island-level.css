@@ -5,8 +5,12 @@
 .island-guide {
   position: absolute;
   top: max(16px, env(safe-area-inset-top));
-  left: 50%;
-  transform: translate(-50%);
+  /* Centred with margins, never a transform: the shared button press
+     rule sets its own transform, which would drop a translate(-50%)
+     centring mid-press and slide the card out from under the finger. */
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   width: min(560px, calc(100% - 440px));
   display: flex;
   align-items: flex-start;
@@ -67,6 +71,8 @@
   .island-guide {
     top: 76px;
     left: calc((100% - 736px) / 2);
+    right: auto;
+    margin-inline: 0;
     width: min(420px, calc(100% - 780px));
   }
   /* The folded chip instead hugs the left edge under the leave button,
@@ -74,7 +80,8 @@
      centres in the strip. */
   .island-guide.island-guide--chip {
     left: max(16px, env(safe-area-inset-left));
-    transform: none;
+    right: auto;
+    margin-inline: 0;
   }
 }
 .island-panel .question-intro {
@@ -159,7 +166,8 @@
 @media (max-height: 520px) and (max-width: 1000px) {
   .island-guide {
     left: max(16px, env(safe-area-inset-left));
-    transform: none;
+    right: auto;
+    margin-inline: 0;
     width: calc(306px - max(16px, env(safe-area-inset-left)));
     padding: 6px 10px;
   }
@@ -177,52 +185,4 @@
     left: 322px;
     max-height: none;
   }
-}
-
-/* Phone portrait: an island band above the question panel, so the child
-   sees herself walk the shore instead of the panel covering the islet
-   whole. The band is ~250 px: every kind but the tall ones (trace-letter,
-   same-initial-sound — measured content over the 575 px frame) fits under
-   it without scrolling; a tall round's panel covers the islet for that
-   round and the band returns with the next question. Short landscape
-   keeps its side dock above. */
-@media (max-width: 760px) and (min-height: 521px) {
-  .island-panel.english-panel--asking {
-    top: 252px;
-  }
-  .island-panel--tall.english-panel--asking,
-  .island-panel.english-panel--asking:has(
-    .english-widget[data-kind="trace-letter"],
-    .english-widget[data-kind="same-initial-sound"]
-  ) {
-    top: 140px;
-  }
-  .island-guide {
-    font-size: 11px;
-  }
-  /* The folded chip lives in the top bar, between leave and zoom; the
-     camera frames the islet below that row, so it never covers her. */
-  .island-guide.island-guide--chip {
-    top: max(16px, env(safe-area-inset-top));
-    font-size: 15px;
-  }
-}
-
-/* The speech card folded into its chip after the first question: "✦ VLM"
-   only, a full 44 px target, tap to reopen for one round. No transition,
-   so reduced motion needs no special case. */
-.level-layer .island-guide.island-guide--chip {
-  width: auto;
-  align-items: center;
-  padding: 10px 16px;
-  /* The base button transition would slide the chip in from the card's
-     centred transform; folding is instant. */
-  transition: none;
-}
-.island-guide--chip .island-guide__text {
-  display: none;
-}
-.island-guide--chip .island-guide__name {
-  font-size: 15px;
-  white-space: nowrap;
 }

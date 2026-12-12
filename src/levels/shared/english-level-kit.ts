@@ -6,6 +6,7 @@
 
 import type { Camera, Scene } from 'three';
 import type { EnglishBook } from '../../english/english-books';
+import type { EnglishItemKind } from '../../english/english-types';
 import type { EnglishRunResult } from '../../ui/english/english-run';
 import type { LevelPlayerState, LevelPlayerWalk } from './level-player';
 import type { LevelContext } from './level-types';
@@ -31,7 +32,7 @@ export interface EnglishLevelPanel {
   showStage(stage: number, name: string, total: number): void;
   say(text: string): void;
   /** A new round is showing (0-based round, item kind), when the panel cares. */
-  onRound?(round: number, kind: string): void;
+  onRound?(round: number, kind: EnglishItemKind): void;
   /** Set by the scene: the panel calls it when its own height changes. */
   layoutChanged?: (() => void) | null;
   destroy(): void;
@@ -84,6 +85,9 @@ export interface EnglishLevelKit<S extends EnglishLevelStrings = EnglishLevelStr
    * for the whole run, tall rounds included, so the islet never jumps.
    */
   readonly bandTop?: number;
+  /** Shortest viewport height (px) the band exists at; below it the
+   * panel covers the scene for the whole run instead of jumping. */
+  readonly bandMinHeight?: number;
   /** Test-mode hook installer (receives the live state reader, returns dispose). */
   readonly installTestHook?: (read: () => EnglishLevelTestState) => () => void;
 }
