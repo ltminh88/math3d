@@ -58,11 +58,38 @@ interface Measured {
   problems: string[];
 }
 
+/** Sideways overflow of the run and its item while the hint pulse is held at its widest. */
+async function sidewaysAtPulsePeak(page: Page): Promise<number> {
+  return page.evaluate(() => {
+    const run = document.querySelector('.english-run');
+    const item = run?.querySelector('.english-run__item');
+    const cell = run?.querySelector<HTMLElement>(
+      '.english-ps-sticker.pulse, .english-ps-place.pulse',
+    );
+    if (!run || !item || !cell) throw new Error('run, item or pulsing cell missing');
+    const running = () => cell.getAnimations().find((a) => a instanceof CSSAnimation);
+    if (!running()) {
+      // The pulse already ended on a slow run: start it again the way the board does.
+      cell.classList.remove('pulse');
+      void cell.offsetWidth;
+      cell.classList.add('pulse');
+    }
+    const pulse = running();
+    if (!pulse) throw new Error('the hinted cell has no pulse animation');
+    pulse.pause();
+    pulse.currentTime = Number(pulse.effect?.getComputedTiming().duration) / 2;
+    const spill = Math.max(run.scrollWidth - run.clientWidth, item.scrollWidth - item.clientWidth);
+    pulse.play();
+    return spill;
+  });
+}
+
 async function measure(page: Page): Promise<Measured> {
   return page.evaluate(async () => {
     await document.fonts.ready;
-    // A solved round pops and a hint pulses: a box read while one of those runs is scaled, so
-    // a 64 px cell can read a little under 64. Wait for every finite animation to end first.
+    // A tapped cell is still sliding back from its pressed offset (every button has a 0.15 s
+    // transform transition) and a hinted cell pulses: a box read meanwhile sits on fractional
+    // pixels, so a 64 px cell can read a hair under 64. Wait for finite animations to end first.
     await Promise.all(
       document
         .getAnimations()
@@ -248,6 +275,8 @@ test('place-sticker: every state fits the asking panel without inner scrolling',
     await expect(page.locator('.english-ps-place.hinted, .english-ps-sticker.hinted')).toHaveCount(
       2,
     );
+    const spill = await sidewaysAtPulsePeak(page);
+    if (spill > 1) failures.push(`${label} hint pulse: ${spill}px sideways at its widest`);
     await checkState(`${label} after-2-hints`, ownViewport);
     const second = await answer(page);
     await placePair(page, press, second);
