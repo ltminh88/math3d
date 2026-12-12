@@ -175,6 +175,46 @@ const COMPARE_PAIR: Readonly<Record<string, string>> = {
   'o:factory_a': 'o:factory_b',
 };
 
+const START = ['a'] as const;
+const NOW = ['c'] as const;
+
+/** Story key → the params that say how much the owner HAS: what it starts
+ *  with, both sides of a compare story, and the "now has / has left" amount
+ *  of a start-unknown story. Amounts that move (bought, sold, lent, used,
+ *  harvested) and totals reached later are not holdings. */
+const HOLDINGS: Readonly<Record<string, readonly string[]>> = {
+  wpAddHave: START,
+  wpAddHaveHarvest: START,
+  wpAddHaveProduce: START,
+  wpSubGiveHandout: START,
+  wpSubGiveLend: START,
+  wpSubGiveSell: START,
+  wpSubGiveOut: START,
+  wpSubGiveUse: START,
+  wpMissingAddend: START,
+  wpTwoStepAdd: START,
+  wpTwoStepAddHarvest: START,
+  wpTwoStepAddProduce: START,
+  wpTwoStepLeftHandout: START,
+  wpTwoStepLeftLend: START,
+  wpTwoStepLeftSell: START,
+  wpTwoStepLeftOut: START,
+  wpTwoStepLeftUse: START,
+  wpTwoStepLeftHarvest: START,
+  wpTwoStepLeftProduce: START,
+  wpStartUnknownAdd: NOW,
+  wpStartUnknownAddHarvest: NOW,
+  wpStartUnknownAddProduce: NOW,
+  wpStartUnknownSubHandout: NOW,
+  wpStartUnknownSubLend: NOW,
+  wpStartUnknownSubSell: NOW,
+  wpStartUnknownSubOut: NOW,
+  wpStartUnknownSubUse: NOW,
+  wpCompare: ['a', 'b'],
+  barModelPart: START,
+  barModelTotal: START,
+};
+
 /** Two-step story key → the step-1 question key it must ask. */
 const STEP_ONE_ASK: Readonly<Record<string, string>> = {
   wpTwoStepAdd: 'askAfterFirstBuy',
@@ -342,7 +382,7 @@ describe('owner-range realism', () => {
       [
         { key: 'wpSubGiveUse', params: { ...home, a: 85, b: 30 } },
         'Nhà em có 85 kg gạo. Nhà em đã dùng 30 kg gạo.',
-        'My family has 85 kg of rice. My family used 30 kg of rice.',
+        'My family has 85 kg of rice. My family uses 30 kg of rice.',
       ],
       [
         { key: 'wpTwoStepLeftUse', params: { ...home, a: 40, b: 50, c: 25 } },
@@ -438,6 +478,28 @@ describe('owner-range realism', () => {
       });
 
   for (const id of OWNER_SKILLS)
+    it(`${id}: what a collective is said to have is never below what such an owner holds`, () => {
+      for (const tier of TIERS) {
+        let collective = 0;
+        for (let seed = 0; seed < SEEDS; seed++) {
+          const item = arithmeticItemForSkill(id, mulberry32(seed), tier);
+          const name = nameOf(item);
+          const owner = OWNERS[ownerOf(name)];
+          if (!owner) continue;
+          collective++;
+          const where = `${id} t${tier} #${seed} (${item.story.key}) ${name}`;
+          const holdings = HOLDINGS[item.story.key];
+          expect(holdings, `${where}: no holdings listed for this story key`).toBeDefined();
+          for (const param of holdings ?? []) {
+            const held = Number(item.story.params?.[param]);
+            expect(held, `${where} has ${param} = ${held}`).toBeGreaterThanOrEqual(owner.min);
+          }
+        }
+        expect(collective, `${id} t${tier} collective stories`).toBeGreaterThan(0);
+      }
+    });
+
+  for (const id of OWNER_SKILLS)
     for (const lang of ['vi', 'en'] as const)
       it(`${id} (${lang}): a collective never gives to a friend`, () => {
         sweep(id, lang, (item, where, texts) => {
@@ -499,6 +561,25 @@ describe('owner-range realism', () => {
             if (s.kind === 'number') expect(s.answer, where).toBeGreaterThan(0);
         }
     });
+
+  // The class and the book are not a child's things; every other fraction
+  // story counts what one child has, is given or packs.
+  it('fraction-wp: the things of a named child number at most 40', () => {
+    for (const tier of TIERS) {
+      let childStories = 0;
+      for (let seed = 0; seed < SEEDS; seed++) {
+        const item = fractionItemForSkill('fraction-wp', mulberry32(seed), tier);
+        if (item.story.key === 'wpClass' || item.story.key === 'wpRead') continue;
+        childStories++;
+        expect(['wpShare', 'wpEat', 'wpGive', 'wpPack']).toContain(item.story.key);
+        const count = Number(item.story.params?.count);
+        const where = `fraction-wp t${tier} #${seed} (${item.story.key}): ${count}`;
+        expect(count, where).toBeGreaterThanOrEqual(1);
+        expect(count, where).toBeLessThanOrEqual(CHILD_MAX);
+      }
+      expect(childStories, `fraction-wp t${tier} child stories`).toBeGreaterThan(1000);
+    }
+  });
 
   it('fraction-wp: share and give name nothing alive', () => {
     for (const tier of TIERS) {

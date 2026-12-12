@@ -118,7 +118,7 @@ export const arithmeticWordProblemStrings = {
     wpStartUnknownAddProduce: '{name} produced {b} more {item} and now has {c} {item}.',
     wpStartUnknownSubLend: '{name} lends out {b} {item} and now has {c} {item} left.',
     wpStartUnknownSubOut: '{name} ships out {b} {item} and now has {c} {item} left.',
-    wpSubGiveUse: '{name} has {a} {item}. {name} used {b} {item}.',
+    wpSubGiveUse: '{name} has {a} {item}. {name} uses {b} {item}.',
     wpTwoStepLeftUse: '{name} has {a} {item}. {name} buys {b} more {item}, then uses {c} {item}.',
     wpStartUnknownSubUse: '{name} used {b} {item} and now has {c} {item} left.',
     // Phase 8 (anti-repeat): sell contexts (home / market) + the new one-step frames.

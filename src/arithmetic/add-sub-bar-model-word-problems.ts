@@ -13,7 +13,7 @@ import type {
   ReasoningStep,
 } from '../reasoning/reasoning-types';
 import { ladderOfSkillTier, pickLadderPair } from './add-sub-pair-pickers';
-import { pickOwner } from './add-sub-story-contexts';
+import { drawOwned, pickOwner, type StorySpan } from './add-sub-story-contexts';
 import { arithmeticItem, numberStep, ref } from './arithmetic-distractors';
 
 const barOptions = (
@@ -27,18 +27,18 @@ const barOptions = (
   return { kind: 'choice', prompt: ref('askUnknownBar'), options };
 };
 
-/** The owner for a bar model whose largest number is `max`. The name and the
- *  noun are drawn before the shape branch (the fallback test scripts its RNG
- *  on that order), so they arrive as the fallback: a named child keeps them
- *  when the largest number is at most 40, and a collective re-picks both
- *  once the pair is known. */
+/** The owner for a bar model of this span. The name and the noun are drawn
+ *  before the shape branch (the fallback test scripts its RNG on that order),
+ *  so they arrive as the fallback: a named child keeps them when the largest
+ *  number is at most 40, and a collective re-picks both once the pair is
+ *  known. */
 function barOwner(
   rng: Rng,
-  max: number,
+  span: StorySpan,
   name: string,
   item: string,
 ): { name: string; nameMid: string; item: string } {
-  const ctx = pickOwner(rng, max, 'buys');
+  const ctx = pickOwner(rng, span, 'buys');
   if (ctx === null) return { name, nameMid: name, item };
   return { name: ctx.name, nameMid: ctx.nameMid, item: pick(rng, ctx.items) };
 }
@@ -53,20 +53,25 @@ export const barModelWp: ReasoningGenerator = (rng, tier) => {
   if (rng() < 0.5) {
     // Unknown part: {name} has {a}, ends with {total} — find the part. The
     // unknown part must be positive: total === a would mean buying 0 (R103.3).
-    let total = 0;
-    let a = 0;
-    for (let t = 0; t < 20; t++) {
-      [total, a] = pickLadderPair(rng, '−', ladder);
-      if (total > a) break;
-    }
-    if (total <= a) {
-      // Fallback (R108): the loop can exhaust with total === a, which would
-      // make the unknown part 0. Force a positive unknown, staying ≤ 1 000.
-      a = Math.min(a, 999);
-      total = a + 1;
-    }
+    const drawPart = (): StorySpan => {
+      let total = 0;
+      let a = 0;
+      for (let t = 0; t < 20; t++) {
+        [total, a] = pickLadderPair(rng, '−', ladder);
+        if (total > a) break;
+      }
+      if (total <= a) {
+        // Fallback: the loop can exhaust with total === a, which would
+        // make the unknown part 0. Force a positive unknown, staying ≤ 1 000.
+        a = Math.min(a, 999);
+        total = a + 1;
+      }
+      return { max: total, holding: a };
+    };
+    const span = drawOwned(drawPart, (drawn) => drawn, 'buys');
+    const { max: total, holding: a } = span;
     const unknown = total - a;
-    const owner = barOwner(rng, total, name, item);
+    const owner = barOwner(rng, span, name, item);
     return arithmeticItem(
       'add-sub-bar-model-wp',
       tier,
@@ -87,20 +92,25 @@ export const barModelWp: ReasoningGenerator = (rng, tier) => {
   // Unknown total: {name} has {a}, buys {b} more — find the total. The two
   // parts must differ (R103.3): with a === b the two known bars would be
   // indistinguishable.
-  let a = 0;
-  let b = 0;
-  for (let t = 0; t < 20; t++) {
-    [a, b] = pickLadderPair(rng, '+', ladder);
-    if (a !== b) break;
-  }
-  if (a === b) {
-    // Fallback (R108): the loop can exhaust with a === b, which would make
-    // the two known bars indistinguishable. Force the parts apart, staying
-    // inside the 1 000 range.
-    b = a + 1;
-    if (a + b > 1000) b = a - 1;
-  }
-  const owner = barOwner(rng, a + b, name, item);
+  const drawTotal = (): [number, number] => {
+    let a = 0;
+    let b = 0;
+    for (let t = 0; t < 20; t++) {
+      [a, b] = pickLadderPair(rng, '+', ladder);
+      if (a !== b) break;
+    }
+    if (a === b) {
+      // Fallback: the loop can exhaust with a === b, which would make
+      // the two known bars indistinguishable. Force the parts apart, staying
+      // inside the 1 000 range.
+      b = a + 1;
+      if (a + b > 1000) b = a - 1;
+    }
+    return [a, b];
+  };
+  const has = ([a, b]: [number, number]): StorySpan => ({ max: a + b, holding: a });
+  const [a, b] = drawOwned(drawTotal, has, 'buys');
+  const owner = barOwner(rng, has([a, b]), name, item);
   return arithmeticItem(
     'add-sub-bar-model-wp',
     tier,

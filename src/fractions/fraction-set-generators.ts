@@ -4,6 +4,7 @@
 import { pick, type Rng } from '../learning/seeded-rng';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
 import { numberChoiceStep, numberStep, ref } from '../reasoning/reasoning-distractors';
+import { CHILD_MAX } from '../reasoning/reasoning-ranges';
 import type { ReasoningStep } from '../reasoning/reasoning-types';
 import { fractionItem, fractionSceneItem, setScene } from './fraction-distractors';
 import { DENOMINATORS, SET_MAX } from './fraction-ranges';
@@ -143,7 +144,9 @@ export const fractionWp: FractionGenerator = (rng, tier) => {
       : tier === 2
         ? pick(rng, [2, 3, 4, 5, 6])
         : pick(rng, DENOMINATORS);
-  const max = tier === 1 ? 24 : tier === 2 ? 36 : SET_MAX;
+  // Tier 3 only tells stories about one child's things, so it stops at what a
+  // child holds.
+  const max = tier === 1 ? 24 : tier === 2 ? 36 : CHILD_MAX;
   const drawnPart = setSize(rng, n, max) / n;
   // Tier 3 asks a second step ("how many are left?"), which only the stories
   // with a noun can phrase (share/eat/give/pack).

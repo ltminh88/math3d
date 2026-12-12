@@ -93,7 +93,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'fraction-pick-picture': 'a0593e58',
   'fraction-of-set-circle': '762f2f01',
   'fraction-of-set-number': '2ec91d47',
-  'fraction-wp': 'a67583c8', // owner-range table: share/give name nothing alive
+  'fraction-wp': '92c46e09', // owner-range table: share/give name nothing alive
   'clock-read-hour-half': 'ddaf8034',
   'clock-read-5min': 'db36d9a0',
   'clock-read-minute': 'ab62a170',
