@@ -1,8 +1,10 @@
 // Bar-model word problems (boost, Phase 1A): three steps — choose the unknown bar,
 // choose + or −, then the number pad. Two shapes: unknown part (a + ? = total,
 // so the operation is −) and unknown total (a + b = ?, so the operation is +).
-// Numbers stay under 1 000, so the story uses personal items (le's rule).
-import { type Rng, shuffle } from '../learning/seeded-rng';
+// Numbers stay under 1 000, so the story uses the shared owner table: a named
+// child holds at most 40 things, above that a collective owns the bars — and a
+// bar model always buys more, so only owners that buy may own it.
+import { pick, type Rng, shuffle } from '../learning/seeded-rng';
 import { expressionChoiceStep, pickName, pickNoun } from '../reasoning/reasoning-distractors';
 import type {
   ChoiceOption,
@@ -11,6 +13,7 @@ import type {
   ReasoningStep,
 } from '../reasoning/reasoning-types';
 import { ladderOfSkillTier, pickLadderPair } from './add-sub-pair-pickers';
+import { pickOwner } from './add-sub-story-contexts';
 import { arithmeticItem, numberStep, ref } from './arithmetic-distractors';
 
 const barOptions = (
@@ -24,10 +27,21 @@ const barOptions = (
   return { kind: 'choice', prompt: ref('askUnknownBar'), options };
 };
 
+/** The owner for a bar model whose largest number is `max`. The story names
+ *  the owner at the start of a sentence; the bar label and the asks use the
+ *  mid-sentence form ("Phần thư viện có", "Hỏi thư viện có…"). */
+function barOwner(rng: Rng, max: number): { name: string; nameMid: string; item: string } {
+  const ctx = pickOwner(rng, max, true);
+  if (ctx === null) {
+    const name = pickName(rng);
+    return { name, nameMid: name, item: pickNoun(rng) };
+  }
+  return { name: ctx.name, nameMid: ctx.nameMid, item: pick(rng, ctx.items) };
+}
+
 export const barModelWp: ReasoningGenerator = (rng, tier) => {
   const ladder = ladderOfSkillTier(rng, tier);
-  const name = pickName(rng);
-  const item = pickNoun(rng);
+  // The pair comes first: the owner follows the largest number in it.
   if (rng() < 0.5) {
     // Unknown part: {name} has {a}, ends with {total} — find the part. The
     // unknown part must be positive: total === a would mean buying 0 (R103.3).
@@ -44,13 +58,14 @@ export const barModelWp: ReasoningGenerator = (rng, tier) => {
       total = a + 1;
     }
     const unknown = total - a;
+    const { name, nameMid, item } = barOwner(rng, total);
     return arithmeticItem(
       'add-sub-bar-model-wp',
       tier,
       ref('barModelPart', { name, item, a, total }),
       [
         barOptions(rng, [
-          { label: ref('barPartHave', { name }), correct: false },
+          { label: ref('barPartHave', { name: nameMid }), correct: false },
           { label: ref('barPartAdded'), correct: true },
           { label: ref('barBoth'), correct: false },
         ]),
@@ -77,15 +92,16 @@ export const barModelWp: ReasoningGenerator = (rng, tier) => {
     b = a + 1;
     if (a + b > 1000) b = a - 1;
   }
+  const { name, nameMid, item } = barOwner(rng, a + b);
   return arithmeticItem('add-sub-bar-model-wp', tier, ref('barModelTotal', { name, item, a, b }), [
     barOptions(rng, [
-      { label: ref('barPartHave', { name }), correct: false },
+      { label: ref('barPartHave', { name: nameMid }), correct: false },
       { label: ref('barPartAdded'), correct: false },
       { label: ref('barBoth'), correct: true },
     ]),
     expressionChoiceStep(rng, ref('askBarOpTotal'), '+', [
       { value: '−', misconception: 'wrong-inverse' },
     ]),
-    numberStep(ref('askTotal', { name, item }), a + b),
+    numberStep(ref('askTotal', { name: nameMid, item }), a + b),
   ]);
 };
