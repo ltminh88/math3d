@@ -19,6 +19,10 @@ const HALF_WIDTH = 5.1;
  * framings the width fit dominates and this never binds. */
 const HALF_HEIGHT = 3.4;
 const LOOK_Y = 1.2;
+/** Extra clearance under the island band (coverTop set): without it the
+ * child's skirt hem at the bridge stop sits exactly on the question
+ * panel's top edge and the panel clips her feet. */
+const BAND_BOTTOM_MARGIN = 24;
 
 export interface FreeArea {
   width: number;
@@ -61,7 +65,8 @@ export class IslandCamera {
   }
 
   private apply(): void {
-    const { width, height, coverRight, coverBottom, coverTop = 0 } = this.area;
+    const { width, height, coverRight, coverTop = 0 } = this.area;
+    const coverBottom = this.area.coverBottom + (coverTop > 0 ? BAND_BOTTOM_MARGIN : 0);
     const w = Math.max(1, width);
     const h = Math.max(1, height);
     const freeW = Math.max(w * 0.35, w - coverRight);

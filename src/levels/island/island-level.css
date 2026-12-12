@@ -61,6 +61,14 @@
   .island-panel.english-panel--asking {
     width: min(720px, calc(100% - 32px));
   }
+  /* The guide centres in the strip left of the 720 px asking panel, not
+     in the whole viewport: centred whole, its card (and chip) sat over
+     the panel's top-left corner on tablet landscape. */
+  .island-guide {
+    top: 76px;
+    left: calc((100% - 736px) / 2);
+    width: min(420px, calc(100% - 780px));
+  }
 }
 .island-panel .question-intro {
   margin: 0 0 6px;

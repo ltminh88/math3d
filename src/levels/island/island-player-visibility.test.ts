@@ -20,11 +20,13 @@ const TORSO_Y = GROUND_Y + 0.93;
 
 /** The framings the level really sets (english-level-scene.ts `frame()`):
  * tablet portrait with the side panel, phone portrait with the island band
- * above the panel, and a short phone landscape with the right dock. */
+ * above the panel, a short phone landscape with the right dock, and tablet
+ * landscape with the wide asking panel. */
 const FRAMINGS = [
   { name: 'tablet-portrait', width: 834, height: 1194, coverRight: 424, coverBottom: 0 },
   { name: 'mobile band', width: 412, height: 839, coverRight: 0, coverBottom: 595, coverTop: 64 },
   { name: 'low landscape', width: 844, height: 390, coverRight: 530, coverBottom: 0 },
+  { name: 'tablet-landscape', width: 1194, height: 834, coverRight: 744, coverBottom: 0 },
 ] as const;
 
 function islandWithChild(wornItemIds: string[] = []) {
@@ -93,26 +95,36 @@ describe('the child is never hidden on the island walk', () => {
  * first question (stops 0 and 1/rounds); after that it is the chip, and
  * reopening it is the child's own overlay. The chip and the zoom group
  * must clear her box — crown and wings on, the widest she gets — at every
- * stop. */
+ * stop, and so must the question panel itself: on the phone her skirt hem
+ * at the bridge stops once sat under the panel's top edge. */
 const HUD = {
   'tablet-portrait': {
     chip: { x: 16, y: 76, w: 92, h: 44 },
     zoom: { x: 726, y: 16, w: 96, h: 44 },
     card: { x: 16, y: 76, w: 370, h: 64 },
+    panel: { x: 418, y: 76, w: 400, h: 1102 },
   },
   'mobile band': {
     chip: { x: 160, y: 16, w: 92, h: 44 },
     zoom: { x: 304, y: 16, w: 96, h: 44 },
     card: { x: 16, y: 70, w: 380, h: 46 },
+    panel: { x: 12, y: 252, w: 388, h: 575 },
   },
   'low landscape': {
     chip: { x: 16, y: 70, w: 92, h: 44 },
     zoom: { x: 210, y: 16, w: 96, h: 44 },
     card: { x: 16, y: 70, w: 290, h: 46 },
+    panel: { x: 322, y: 8, w: 510, h: 374 },
+  },
+  'tablet-landscape': {
+    chip: { x: 183, y: 76, w: 92, h: 44 },
+    zoom: { x: 1082, y: 16, w: 96, h: 44 },
+    card: { x: 22, y: 76, w: 414, h: 64 },
+    panel: { x: 458, y: 76, w: 720, h: 742 },
   },
 } as const;
 
-describe('her box never meets the guide chip or the zoom buttons', () => {
+describe('her box never meets the guide, the zoom buttons, or the panel', () => {
   for (const rounds of [8, 10]) {
     it(`every stop of a ${rounds}-round run, in every framing`, () => {
       const clashes: string[] = [];
@@ -145,6 +157,7 @@ describe('her box never meets the guide chip or the zoom buttons', () => {
           const rects: [string, { x: number; y: number; w: number; h: number }][] = [
             ['chip', hud.chip],
             ['zoom', hud.zoom],
+            ['panel', hud.panel],
           ];
           if (k <= 1) rects.push(['card', hud.card]);
           for (const [name, r] of rects) {
