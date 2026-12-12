@@ -6,13 +6,21 @@
 
 import type { Camera, Scene } from 'three';
 import type { EnglishBook } from '../../english/english-books';
+import type { EnglishItemKind } from '../../english/english-types';
 import type { EnglishRunResult } from '../../ui/english/english-run';
+import type { LevelPlayerState, LevelPlayerWalk } from './level-player';
 import type { LevelContext } from './level-types';
 
 /** The level's camera/view: the shared scene only drives it, never builds it. */
 export interface EnglishLevelView {
   readonly camera: Camera;
-  setArea(area: { width: number; height: number; coverRight: number; coverBottom: number }): void;
+  setArea(area: {
+    width: number;
+    height: number;
+    coverRight: number;
+    coverBottom: number;
+    coverTop?: number;
+  }): void;
   setZoomFactor(factor: number): void;
   update(): void;
 }
@@ -23,6 +31,10 @@ export interface EnglishLevelPanel {
   readonly runRoot: HTMLElement;
   showStage(stage: number, name: string, total: number): void;
   say(text: string): void;
+  /** A new round is showing (0-based round, item kind), when the panel cares. */
+  onRound?(round: number, kind: EnglishItemKind): void;
+  /** Set by the scene: the panel calls it when its own height changes. */
+  layoutChanged?: (() => void) | null;
   destroy(): void;
 }
 
@@ -43,6 +55,8 @@ export interface EnglishLevelTestState {
   readonly done: boolean;
   readonly result: EnglishRunResult | null;
   readonly stars: number;
+  /** The walking child, when the level stands one in its scene. */
+  readonly player: LevelPlayerState | null;
 }
 
 export interface EnglishLevelKit<S extends EnglishLevelStrings = EnglishLevelStrings> {
@@ -63,6 +77,17 @@ export interface EnglishLevelKit<S extends EnglishLevelStrings = EnglishLevelStr
     bonus: { xp: number; coins: number } | null,
     stageLine: string,
   ) => void;
+  /** The child walks this path as the run is played (absent: no child). */
+  readonly playerWalk?: LevelPlayerWalk;
+  /**
+   * Phone portrait: the asking panel's top edge in px, leaving an island
+   * band above it. The camera frames into that band (below the top bar)
+   * for the whole run, tall rounds included, so the islet never jumps.
+   */
+  readonly bandTop?: number;
+  /** Shortest viewport height (px) the band exists at; below it the
+   * panel covers the scene for the whole run instead of jumping. */
+  readonly bandMinHeight?: number;
   /** Test-mode hook installer (receives the live state reader, returns dispose). */
   readonly installTestHook?: (read: () => EnglishLevelTestState) => () => void;
 }

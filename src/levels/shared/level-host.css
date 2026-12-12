@@ -65,6 +65,8 @@
     ) {
     top: calc(max(16px, env(safe-area-inset-top)) + 60px);
     left: max(16px, env(safe-area-inset-left));
+    right: auto;
+    margin-inline: 0;
     transform: none;
     width: calc(100% - 464px);
   }

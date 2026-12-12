@@ -11,6 +11,7 @@ import { levelPlayKey } from '../../learning/replay-pay';
 import { runStartSeeds } from '../../learning/run-start-seed';
 import { planSession } from '../../learning/session-planner';
 import { createSessionRecorder, type SessionResult } from '../../learning/session-recorder';
+import { equippedOf } from '../../shop/shop-purchase-flow';
 import { newId } from '../../store/new-id';
 import { gameState } from '../../ui/game-state';
 import { refreshHud } from '../../ui/hud';
@@ -121,6 +122,17 @@ function openLevelRun(
       defineStrings,
       announce: (message) => announce(message),
       reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      player: {
+        avatar: store.getSnapshot().profile.avatarId === 'girl' ? 'girl' : 'boy',
+        // Through equippedOf, never the raw stored map: ownership and
+        // anchor are checked there, so the island shows exactly what
+        // the village shows.
+        wornItemIds: Object.values(
+          store.getSnapshot().profile.settings?.equipped
+            ? equippedOf(store.getSnapshot()).avatar
+            : {},
+        ).filter((id): id is string => typeof id === 'string'),
+      },
       firstCompletion: !((store.getSnapshot().levelProgress[definition.id]?.completedAt ?? 0) > 0),
     },
     close(result) {

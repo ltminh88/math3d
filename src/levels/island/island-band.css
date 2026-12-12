@@ -1,0 +1,66 @@
+/* Phone portrait island band and the folded guide chip: split from
+   island-level.css, imported after it so these rules win ties. */
+/* Phone portrait, tall enough for the band: an island band above the
+   question panel, so the child sees herself walk the shore instead of
+   the panel covering the islet whole. The band is ~250 px, and it only
+   exists where the measured content fits under it: at 390x844 and
+   412x839 every kind but the tall ones (trace-letter,
+   same-initial-sound) fits the ~575 px frame asking and answered,
+   while at 360x740 four of the six other kinds and at 375x667 all six
+   outgrow the 474/401 px frame — there the panel would jump up to
+   cover the islet mid-round, exactly as the gloss shows and she steps.
+   Below the measured height there is no band at all: the panel covers
+   the islet for the whole run (top: 140px above), stable, no jumping.
+   A tall round's panel covers the islet for that round and the band
+   returns with the next question. Short landscape keeps its side dock. */
+@media (max-width: 760px) and (min-height: 839px) {
+  .island-panel.english-panel--asking {
+    top: 252px;
+  }
+  .island-panel--tall.english-panel--asking {
+    top: 140px;
+  }
+  /* Separate rule, never one selector list with the class rule above:
+     a browser without :has() drops a whole list it cannot parse, which
+     would kill the class fallback too and leave a tall round scrolling
+     under the band. The seam frame (no panel class logic) relies on
+     this one; the real panel gets the tall class from its own code. */
+  .island-panel.english-panel--asking:has(
+    .english-widget[data-kind="trace-letter"],
+    .english-widget[data-kind="same-initial-sound"]
+  ) {
+    top: 140px;
+  }
+}
+@media (max-width: 760px) and (min-height: 521px) {
+  .island-guide {
+    font-size: 11px;
+  }
+  /* The folded chip lives in the top bar, between leave and zoom. Where
+     the band exists the camera frames the islet below that row, so the
+     chip never covers her; below the band height the panel covers the
+     islet anyway and the chip just stays in the top bar. */
+  .island-guide.island-guide--chip {
+    top: max(16px, env(safe-area-inset-top));
+    font-size: 15px;
+  }
+}
+
+/* The speech card folded into its chip after the first question: "✦ VLM"
+   only, a full 44 px target, tap to reopen for one round. No transition,
+   so reduced motion needs no special case. */
+.level-layer .island-guide.island-guide--chip {
+  width: fit-content;
+  align-items: center;
+  padding: 10px 16px;
+  /* The base button transition would slide the chip as its width
+     folds; folding is instant. */
+  transition: none;
+}
+.island-guide--chip .island-guide__text {
+  display: none;
+}
+.island-guide--chip .island-guide__name {
+  font-size: 15px;
+  white-space: nowrap;
+}

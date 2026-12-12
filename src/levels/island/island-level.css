@@ -5,8 +5,12 @@
 .island-guide {
   position: absolute;
   top: max(16px, env(safe-area-inset-top));
-  left: 50%;
-  transform: translate(-50%);
+  /* Centred with margins, never a transform: the shared button press
+     rule sets its own transform, which would drop a translate(-50%)
+     centring mid-press and slide the card out from under the finger. */
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   width: min(560px, calc(100% - 440px));
   display: flex;
   align-items: flex-start;
@@ -16,7 +20,17 @@
   font-size: 15px;
   line-height: 1.45;
 }
-.island-guide p {
+.island-guide {
+  border: 0;
+  /* Family only: the font shorthand would also reset the size and
+     line-height set above back to the inherited ones. */
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+}
+.island-guide__text {
   margin: 0;
   color: var(--ink-soft);
   font-weight: 700;
@@ -52,6 +66,27 @@
 @media (min-width: 1000px) {
   .island-panel.english-panel--asking {
     width: min(720px, calc(100% - 32px));
+  }
+  /* The open guide card centres in the strip left of the 720 px asking
+     panel, not in the whole viewport: centred whole, it sat over the
+     panel's top-left corner on tablet landscape. The strip is what
+     left: 0 / right: 736px leaves, and the auto margins centre the
+     card in it — a left offset of half the strip instead puts the
+     card's left edge at the strip's middle, under the panel. */
+  .island-guide {
+    top: 76px;
+    left: 0;
+    right: 736px;
+    margin-inline: auto;
+    width: min(420px, calc(100% - 780px));
+  }
+  /* The folded chip instead hugs the left edge under the leave button,
+     as on tablet portrait and phone landscape; only the open card
+     centres in the strip. */
+  .island-guide.island-guide--chip {
+    left: max(16px, env(safe-area-inset-left));
+    right: auto;
+    margin-inline: 0;
   }
 }
 .island-panel .question-intro {
@@ -136,7 +171,8 @@
 @media (max-height: 520px) and (max-width: 1000px) {
   .island-guide {
     left: max(16px, env(safe-area-inset-left));
-    transform: none;
+    right: auto;
+    margin-inline: 0;
     width: calc(306px - max(16px, env(safe-area-inset-left)));
     padding: 6px 10px;
   }

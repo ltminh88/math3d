@@ -9,7 +9,9 @@ import { Scene } from 'three';
 import { payUnder } from '../../learning/reward-policy';
 import type { EnglishRunResult } from '../../ui/english/english-run';
 import { startEnglishRun } from '../../ui/english/english-run';
+import { bandMediaQuery, levelFraming } from './english-level-framing';
 import type { EnglishLevelKit, EnglishLevelStrings } from './english-level-kit';
+import { createLevelPlayer } from './level-player';
 import { LEVEL_COMPLETE_BONUS } from './level-run-result';
 import type { LevelContext, LevelModule, LevelSession } from './level-types';
 import { attachLevelZoom } from './level-zoom';
@@ -25,18 +27,7 @@ export type {
 
 const TRACK_DRAW_CALLS = import.meta.env.MODE === 'test';
 
-/** R265 (4): whether the panel sits on the side — the 3D scene recedes to
- * its left — rather than docked at the bottom. The old width-ratio check
- * (panel < 60% of the canvas) broke when the asking panel grew to 720 px:
- * on iPad landscape 720 < 1194 × 0.6 = 716.4 is false, so the island was
- * squeezed into the strip above the panel. A panel that starts far enough
- * right leaves a usable 3D strip on its left, whatever its width. */
-export function isSidePanel(
-  box: { left: number; top: number },
-  canvas: { left: number; top: number },
-): boolean {
-  return box.left > canvas.left + 200 && box.top < canvas.top + 120;
-}
+export { isSidePanel } from './english-level-framing';
 
 export function createEnglishLevelScene<S extends EnglishLevelStrings>(
   kit: EnglishLevelKit<S>,
@@ -46,6 +37,10 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
     const scene = new Scene();
     scene.name = kit.sceneName;
     kit.buildDiorama(scene);
+    const player =
+      kit.playerWalk && ctx.player
+        ? createLevelPlayer(scene, ctx.player, kit.playerWalk, ctx.reducedMotion)
+        : null;
     const view = kit.createView();
     // Phase 25b: pinch + wheel + +/− buttons zoom the camera around the
     // auto-fit distance.
@@ -60,6 +55,7 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
     });
     ctx.ui.dataset.zoomFactor = '1';
     const panel = kit.createPanel(ctx.ui, strings);
+    panel.layoutChanged = () => frame();
     panel.showStage(
       ctx.stage,
       kit.book.stageNames[ctx.stage - 1] ?? kit.book.stageNames[0] ?? '',
@@ -71,17 +67,19 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
 
     const frame = (): void => {
       // The panel frames the run (and the done card, which replaces the
-      // widgets inside it): shift the view out from under the panel, right
-      // side when wide, bottom when narrow.
-      const box = panel.panel.getBoundingClientRect();
-      const canvas = ctx.canvas.getBoundingClientRect();
-      const shown = !panel.panel.hidden;
-      const wide = shown && isSidePanel(box, canvas);
-      view.setArea({
-        ...size,
-        coverRight: wide ? canvas.right - box.left + 8 : 0,
-        coverBottom: shown && !wide ? canvas.bottom - box.top + 8 : 0,
-      });
+      // widgets inside it): shift the view out from under the panel.
+      view.setArea(
+        levelFraming({
+          size,
+          panelBox: panel.panel.getBoundingClientRect(),
+          canvasBox: ctx.canvas.getBoundingClientRect(),
+          panelShown: !panel.panel.hidden,
+          bandTop: kit.bandTop,
+          bandActive:
+            kit.bandTop !== undefined &&
+            window.matchMedia(bandMediaQuery(kit.bandMinHeight ?? 521)).matches,
+        }),
+      );
     };
 
     // The run's result, for the test hook and the done card; the run may
@@ -98,6 +96,7 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
           done: result !== null,
           result,
           stars,
+          player: player?.state() ?? null,
         })),
       );
     }
@@ -111,6 +110,10 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
     const showDone = (run: EnglishRunResult): void => {
       if (disposed) return;
       result = run;
+      // A completed run walks the rest of the way to the goal while the
+      // done card shows; an uncompleted one stays at the stop she earned
+      // (a run left early never reaches here).
+      player?.finish(run.completed);
       stars = kit.starsForResult(run);
       // There is nothing left to zoom once the run is done — dispose the
       // zoom group now (its "Về cổng" button would sit under it).
@@ -140,6 +143,11 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
       ui: panel.runRoot,
       learning: ctx.learning,
       signal: runAbort.signal,
+      onCorrect: (k, n) => player?.correct(k, n),
+      onRound: (round, kind) => {
+        panel.onRound?.(round, kind);
+        frame();
+      },
     })
       .then(showDone)
       .catch((error: unknown) => {
@@ -157,8 +165,9 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
     return {
       scene,
       camera: view.camera,
-      update(_dt, _time) {
+      update(dt, _time) {
         view.update();
+        player?.update(dt);
         frames += 1;
         if (TRACK_DRAW_CALLS && frames > 2) {
           // The previous frame's level render (the host renders after update).
