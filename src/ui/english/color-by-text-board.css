@@ -157,3 +157,81 @@
   min-height: 64px;
   font-size: 22px;
 }
+
+/* Inside the asking panel the board goes compact, like the other kinds: the
+   panel a phone gives it is far shorter than the full screen, and every
+   state (wrong check with its status line, solved or revealed with the
+   gloss) must fit without scrolling. Cells stay at least 64 px. */
+.english-panel--asking .english-run:has(.english-cbt-sentence) {
+  gap: 6px;
+  padding: 8px 12px;
+}
+.english-panel--asking .english-widget[data-kind="color-by-text"] {
+  gap: 6px;
+}
+.english-panel--asking .english-widget[data-kind="color-by-text"] .english-cue {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.english-panel--asking .english-cbt-sentence {
+  margin-bottom: 6px;
+  font-size: 20px;
+  line-height: 1.25;
+}
+.english-panel--asking .english-cbt-palette,
+.english-panel--asking .english-cbt-scene {
+  margin-bottom: 8px;
+}
+.english-panel--asking .english-cbt-palette .english-cbt-swatch,
+.english-panel--asking .english-cbt-scene .english-cbt-object {
+  min-height: 64px;
+  padding: 4px;
+  gap: 1px;
+}
+.english-panel--asking .english-cbt-swatch .english-picture-emoji,
+.english-panel--asking .english-cbt-object .english-picture-emoji {
+  font-size: 32px;
+}
+.english-panel--asking .english-cbt-swatch .english-picture-img,
+.english-panel--asking .english-cbt-object .english-picture-img {
+  width: 32px;
+}
+.english-panel--asking .english-cbt-swatch .english-word,
+.english-panel--asking .english-cbt-object .english-word {
+  font-size: 15px;
+  line-height: 1.2;
+}
+.english-panel--asking .english-cbt-paint {
+  width: 32px;
+  height: 32px;
+}
+.english-panel--asking .english-cbt-painted {
+  width: 24px;
+  height: 24px;
+  font-size: 18px;
+}
+.english-panel--asking .english-cbt-painted .english-picture-img {
+  width: 18px;
+}
+.english-panel--asking .english-widget .english-check.english-cbt-check {
+  min-height: 56px;
+  font-size: 20px;
+}
+.english-panel--asking .english-cbt-status {
+  font-size: 14px;
+  line-height: 1.3;
+}
+/* The gloss pairs sit in two columns so six lines take three rows. */
+.english-panel--asking .english-widget[data-kind="color-by-text"] .english-gloss:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+/* Outside the asking panel (full-screen practice) there is room for both, so
+   the locked check button stays visible next to the status line. */
+.english-panel--asking .english-cbt-check--away {
+  display: none;
+}

@@ -167,6 +167,7 @@ export function mountColorByTextBoard(
     const canCheck = coloring !== null && coloring !== lastChecked;
     check.disabled = state !== 'open' || !canCheck;
     status.hidden = state !== 'open' || canCheck || coloring === null;
+    check.classList.toggle('english-cbt-check--away', state !== 'open' || !status.hidden);
   }
   render();
 
