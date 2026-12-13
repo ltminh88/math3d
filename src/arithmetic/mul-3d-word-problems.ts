@@ -1,6 +1,6 @@
-// 3-digit mul word problems: a warehouse buys rice in batches, a book warehouse or a
-// school buys books in lots, then ships or hands some out (two steps), or one warehouse,
-// library or school has b times as much as another (one step).
+// 3-digit mul word problems: a warehouse takes in rice in batches, a book warehouse takes
+// in books in lots or a school buys them, then ships or hands some out (two steps), or one
+// warehouse, library or school has b times as much as another (one step).
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { ReasoningGenerator } from '../reasoning/reasoning-types';
@@ -10,8 +10,8 @@ import { countMulCarries, countSubBorrows } from './carry-count';
 import { pickMulPair } from './mul-generators';
 
 /** A big-number two-step context: the story key, the step-1 key (which asks how much
- *  was bought in all — one purchase only, so never "Sau lần mua thứ nhất"), and the
- *  `i:` item for the generic final step. */
+ *  came in all — one delivery or purchase only, so never "Sau lần mua thứ nhất"), and
+ *  the `i:` item for the generic final step. */
 const RICE_THEN_SUB = {
   story: 'wpMulThenSubRice',
   askFirst: 'askTotalBoughtRice',
@@ -42,9 +42,9 @@ export const LARGE_THEN_SUB = [RICE_THEN_SUB, BOOKS_THEN_SUB] as const;
 export const LARGE_TIMES_4D = [RICE_TIMES, BOOKS_TIMES] as const;
 export const LARGE_TIMES_5D = [RICE_TIMES] as const;
 
-/** Two steps: a warehouse / book warehouse / school buys n batches or lots with the
- *  same count, then gives c out but never all of it, so something is left. Step 1 asks
- *  how much was bought in all (a single purchase). */
+/** Two steps: a warehouse or book warehouse takes in, or a school buys, n batches or
+ *  lots with the same count, then gives c out but never all of it, so something is left.
+ *  Step 1 asks how much came in all (a single delivery or purchase). */
 function mulThenSub(rng: Rng, tier: SkillTier, wantZero: boolean) {
   const ctx = pick(rng, BIG_THEN_SUB);
   for (let t = 0; t < 500; t++) {

@@ -1,13 +1,15 @@
 // The words of the arithmetic word problems: crayons are "cây bút sáp"; a rows story asks
 // how many things were lined up, with the story's own verb; and a class, being its own
 // pupils, gives its things to children in the highlands instead of handing them out "to
-// its pupils"; and in English a plate story puts the things on the plates. Every
-// expectation is written by hand. Seeds 0–1999 × tiers 1–3, Vietnamese and English.
+// its pupils"; in English a plate story puts the things on the plates; and a warehouse
+// takes its goods in ("nhập") while a school buys ("mua"). Every expectation is written
+// by hand. Seeds 0–1999 × tiers 1–3, Vietnamese and English.
 import { describe, expect, it } from 'vitest';
 import {
   inLanguage,
   nameOf,
   nounOf,
+  STORY_SKILLS,
   sweep,
   textsOf,
   whereOf,
@@ -22,6 +24,10 @@ const CHILD_NOUN_SKILLS = [
 ] as const;
 
 const GIVE_KEYS = ['wpSubGiveHandout', 'wpTwoStepLeftHandout', 'wpStartUnknownSubHandout'];
+
+const WAREHOUSE = /(?<!\p{L})[Kk]ho(?!\p{L})/u;
+const MUA = /(?<!\p{L})mua(?!\p{L})/u;
+const BUY = /\b(?:buy|buys|bought|buying)\b/;
 
 describe('arithmetic word problems: wording', () => {
   it('crayons are "cây bút sáp"', () => {
@@ -72,5 +78,52 @@ describe('arithmetic word problems: wording', () => {
       expect(en, `${whereOf(item)} | ${en}`).toMatch(/\. .+ puts them equally on \d+ plates\.$/);
     }
     expect(plates.length, 'plate stories').toBeGreaterThan(100);
+  });
+
+  it('a warehouse takes its goods in and never buys them', () => {
+    const warehouses = STORY_SKILLS.flatMap((id) =>
+      sweep(id).filter((item) => WAREHOUSE.test(textsOf(item).join(' | '))),
+    );
+    for (const item of warehouses) {
+      const vi = textsOf(item).join(' | ');
+      const en = inLanguage('en', () => textsOf(item).join(' | '));
+      expect(vi, whereOf(item)).not.toMatch(MUA);
+      expect(en, `${whereOf(item)} | ${en}`).not.toMatch(BUY);
+    }
+    expect(warehouses.length, 'warehouse stories').toBeGreaterThan(1000);
+    const takesIn = withKeys(
+      ['mul-3d-1d-wp', 'mul-div-large-wp'],
+      ['wpMulThenSubRice', 'wpMulThenSubBooks'],
+    );
+    for (const item of takesIn) {
+      const [story, first] = textsOf(item);
+      expect(story, whereOf(item)).toMatch(
+        /^Kho (?:sách )?nhập [\d\u202F ]+ (?:đợt gạo|lô sách), /,
+      );
+      expect(first, whereOf(item)).toMatch(/^Kho (?:sách )?nhập về tất cả bao nhiêu /);
+      const [storyEn, firstEn] = inLanguage('en', () => textsOf(item));
+      expect(storyEn, `${whereOf(item)} | ${storyEn}`).toMatch(
+        /^The (?:book )?warehouse takes in [\d\u202F ]+ (?:batches of rice|lots of books), /,
+      );
+      expect(firstEn, `${whereOf(item)} | ${firstEn}`).toMatch(
+        /^How many .+ did the (?:book )?warehouse take in\?$/,
+      );
+    }
+    expect(takesIn.length, 'warehouse two-step stories').toBeGreaterThan(1000);
+  });
+
+  it('a school still buys its books', () => {
+    const schools = withKeys(['mul-3d-1d-wp'], ['wpMulThenSubSchool']);
+    for (const item of schools) {
+      const [story, first] = textsOf(item);
+      expect(story, whereOf(item)).toMatch(/^Trường mua [\d\u202F ]+ lô sách, /);
+      expect(first, whereOf(item)).toMatch(/^Trường mua về tất cả bao nhiêu /);
+      const [storyEn, firstEn] = inLanguage('en', () => textsOf(item));
+      expect(storyEn, `${whereOf(item)} | ${storyEn}`).toMatch(
+        /^The school buys [\d\u202F ]+ lots /,
+      );
+      expect(firstEn, `${whereOf(item)} | ${firstEn}`).toMatch(/ did the school buy in all\?$/);
+    }
+    expect(schools.length, 'school two-step stories').toBeGreaterThan(500);
   });
 });

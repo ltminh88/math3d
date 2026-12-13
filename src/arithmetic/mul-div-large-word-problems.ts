@@ -23,9 +23,9 @@ function mulTimesLarge(rng: Rng, tier: SkillTier) {
   ]);
 }
 
-/** Two steps: a warehouse or a book warehouse buys n batches or lots with the same
+/** Two steps: a warehouse or a book warehouse takes in n batches or lots with the same
  *  count, then ships c out but never all of it, so something is left. Step 1 asks how
- *  much was bought in all (a single purchase). */
+ *  much was taken in all (a single delivery). */
 function mulThenSubLarge(rng: Rng, tier: SkillTier, wantZero: boolean) {
   const ctx = pick(rng, LARGE_THEN_SUB);
   const cap = tier === 1 ? RANGE_10000 : RANGE_100000;

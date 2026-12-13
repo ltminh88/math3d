@@ -78,10 +78,10 @@ export const arithmeticWordProblemStrings = {
       'Trường A có {a} học sinh. Trường B có gấp {b} lần số học sinh của trường A.',
     // Rice comes in batches ("đợt") and many books in lots ("lô"), not in sacks or crates.
     // The lots reach tens of thousands of books, more than a library holds, so a book
-    // warehouse buys them.
-    wpMulThenSubRice: 'Kho mua {n} đợt gạo, mỗi đợt {per} kg. Kho xuất đi {c} kg gạo.',
+    // warehouse takes them in. A warehouse takes goods in ("nhập"); a school buys them.
+    wpMulThenSubRice: 'Kho nhập {n} đợt gạo, mỗi đợt {per} kg. Kho xuất đi {c} kg gạo.',
     wpMulThenSubBooks:
-      'Kho sách mua {n} lô sách, mỗi lô có {per} quyển. Kho xuất đi {c} quyển sách.',
+      'Kho sách nhập {n} lô sách, mỗi lô có {per} quyển. Kho xuất đi {c} quyển sách.',
     wpMulThenSubSchool:
       'Trường mua {n} lô sách, mỗi lô có {per} quyển. Trường phát cho học sinh {c} quyển sách.',
     wpDivShare: '{name} có {a} {item}. {name} chia đều cho {b} bạn.',
@@ -170,9 +170,9 @@ export const arithmeticWordProblemStrings = {
     wpMulTimesStudents:
       'School A has {a} students. School B has {b} times as many students as school A.',
     wpMulThenSubRice:
-      'The warehouse buys {n} batches of rice, {per} kg in each batch. The warehouse ships out {c} kg of rice.',
+      'The warehouse takes in {n} batches of rice, {per} kg each. The warehouse ships out {c} kg of rice.',
     wpMulThenSubBooks:
-      'The book warehouse buys {n} lots of books, {per} books in each lot. The warehouse ships out {c} books.',
+      'The book warehouse takes in {n} lots of books, {per} books each. The warehouse ships out {c} books.',
     wpMulThenSubSchool:
       'The school buys {n} lots of books, {per} books in each lot. The school gives {c} books to its students.',
     wpDivShare: '{name} has {a} {item}. {name} shares them equally among {b} friends.',

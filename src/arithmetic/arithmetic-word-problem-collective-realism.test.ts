@@ -123,10 +123,10 @@ describe('arithmetic word problems: what a collective deals in', () => {
       ['wpMulTimesBooks', 'wpMulThenSubBooks'],
     ).filter((item) => Math.max(...numbersOf(item)) > 10000);
     for (const item of manyBooks) {
-      expect(story(item), whereOf(item)).toMatch(/^Kho sách mua .+\. Kho xuất đi /);
+      expect(story(item), whereOf(item)).toMatch(/^Kho sách nhập .+\. Kho xuất đi /);
       const en = inLanguage('en', () => story(item));
       expect(en, `${whereOf(item)} | ${en}`).toMatch(
-        /^The book warehouse buys .+\. The warehouse ships out /,
+        /^The book warehouse takes in .+\. The warehouse ships out /,
       );
     }
     expect(manyBooks.length, 'stories with more than 10 000 books').toBeGreaterThan(300);
