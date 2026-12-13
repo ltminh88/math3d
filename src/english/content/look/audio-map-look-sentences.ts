@@ -415,20 +415,6 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   "Let's ride a bike.": '/english-audio/look/let-s-ride-a-bike-4c92a324.mp3',
   "Let's sing a song.": '/english-audio/look/let-s-sing-a-song-d6324bb8.mp3',
   'Look at the firefighter.': '/english-audio/look/look-at-the-firefighter-bcef9b3e.mp3',
-  'Look for someone being kind.': '/english-audio/look/look-for-someone-being-kind-e3641d3b.mp3',
-  'Look for someone brave.': '/english-audio/look/look-for-someone-brave-c14134fc.mp3',
-  'Look for someone friendly.': '/english-audio/look/look-for-someone-friendly-30ab4f4b.mp3',
-  'Look for someone helping.': '/english-audio/look/look-for-someone-helping-1f5d9291.mp3',
-  'Look for someone honest.': '/english-audio/look/look-for-someone-honest-4abee09c.mp3',
-  'Look for someone playing together.':
-    '/english-audio/look/look-for-someone-playing-together-90b7d192.mp3',
-  'Look for someone saying hello.':
-    '/english-audio/look/look-for-someone-saying-hello-f12656b5.mp3',
-  'Look for someone sharing.': '/english-audio/look/look-for-someone-sharing-e8cf4c38.mp3',
-  'Look for someone telling the truth.':
-    '/english-audio/look/look-for-someone-telling-the-truth-d719a4d0.mp3',
-  'Look for someone tidying up.': '/english-audio/look/look-for-someone-tidying-up-f6e026dc.mp3',
-  'Look for someone waiting.': '/english-audio/look/look-for-someone-waiting-6ac74957.mp3',
   'M is for monkey.': '/english-audio/look/m-is-for-monkey-8bbc304e.mp3',
   'Milk is white.': '/english-audio/look/milk-is-white-f3534773.mp3',
   'My bag is big and red.': '/english-audio/look/my-bag-is-big-and-red-d737f9f4.mp3',
