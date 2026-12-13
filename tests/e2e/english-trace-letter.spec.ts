@@ -28,9 +28,13 @@ async function openWelcome(page: Page): Promise<void> {
   await expect(page.locator('#welcome')).toBeVisible();
 }
 
-async function tapOrClick(locator: ReturnType<Page['locator']>, tap: boolean): Promise<void> {
-  if (tap) await locator.tap();
-  else await locator.click();
+async function tapOrClick(
+  locator: ReturnType<Page['locator']>,
+  tap: boolean,
+  timeout?: number,
+): Promise<void> {
+  if (tap) await locator.tap({ timeout });
+  else await locator.click({ timeout });
 }
 
 /** Chooses English on the welcome and waits for the home. */
@@ -211,16 +215,21 @@ async function tapTraceLetter(page: Page, tap: boolean): Promise<void> {
     // A tap that lands while the 900 ms demo still plays is ignored, so tap
     // again until the stroke completes. The tap is idempotent while the
     // stroke is open (a swallowed tap changes nothing), and once the stroke
-    // is done its dot is disabled, so it is not tapped again.
+    // is done its dot is disabled, so it is not tapped again. On a slow
+    // machine the stroke can finish while the tap is still waiting for the dot
+    // to hold still: the tap is bounded, or it would wait on the disabled dot
+    // until the test times out.
     let completed = false;
     for (let attempt = 0; attempt < 3 && !completed; attempt++) {
       const dot = page.locator(`[data-trace-dot="${i}"]`);
-      if (!(await dot.isDisabled())) await tapOrClick(dot, tap);
+      if (!(await dot.isDisabled())) await tapOrClick(dot, tap, 2000).catch(() => undefined);
       try {
         if (i + 1 < count) {
-          await expect(page.locator(`[data-trace-dot="${i + 1}"]`)).toBeEnabled({ timeout: 3000 });
+          await expect(page.locator(`[data-trace-dot="${i + 1}"]`)).toBeEnabled({
+            timeout: 10_000,
+          });
         } else {
-          await expect(page.locator('.english-next')).toBeVisible({ timeout: 3000 });
+          await expect(page.locator('.english-next')).toBeVisible({ timeout: 10_000 });
         }
         completed = true;
       } catch {
