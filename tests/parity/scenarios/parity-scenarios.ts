@@ -174,7 +174,17 @@ export const PARITY_SCENARIOS: readonly ParityScenario[] = [
       await d.holdUntil(['d'], DIALOG_OPEN, 400);
       await d.capture('quest-complete');
       await d.click('#keep-playing');
-      await d.frames(30);
+      // Zoom out twice before the shot: at distance 74 the market gate label sits
+      // on the top-bar hide/show threshold (it flickers as the camera eases) and
+      // the tower gate label hangs off the right viewport edge, so Chrome
+      // rasterises the clipped layer differently run to run. At distance 90 the
+      // market label hides behind the area card and the tower labels sit fully
+      // on screen, so the shot is stable.
+      await d.click('#zoom-out');
+      await d.click('#zoom-out');
+      // Let the camera glide and the label hysteresis settle (distance, pitch and
+      // focus all ease; the labels need 30 still frames to stop moving).
+      await d.frames(150);
       await d.capture('after-quest');
     },
   },
