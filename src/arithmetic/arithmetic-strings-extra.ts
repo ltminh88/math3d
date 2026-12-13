@@ -6,8 +6,10 @@ export const arithmeticExtraStrings = {
   vi: {
     // R328 B2: "xếp các {item}" — the bare "xếp {item}" reads as one item.
     wpMulRows: '{name} xếp các {item} thành {n} hàng, mỗi hàng có {per} {item}.',
+    askRowsTotal: 'Hỏi {name} xếp được tất cả bao nhiêu {item}?',
     wpDivPlates: '{name} có {a} {item}. {name} chia đều vào {b} đĩa.',
     askEachPlate: 'Hỏi mỗi đĩa có bao nhiêu {item}?',
+    owner_mother: 'Mẹ',
     // R328 B1: the groups form packs into bags with a capacity — a round-up
     // into "groups" reads wrong (the last group holds only the remainder).
     // "Chia hết" also reads as "divisible by", so it is gone entirely.
@@ -94,8 +96,10 @@ export const arithmeticExtraStrings = {
   },
   en: {
     wpMulRows: '{name} lines up {item} in {n} rows, with {per} {item} in each row.',
-    wpDivPlates: '{name} has {a} {item}. {name} shares them equally among {b} plates.',
+    askRowsTotal: 'How many {item} does {name} line up in all?',
+    wpDivPlates: '{name} has {a} {item}. {name} puts them equally on {b} plates.',
     askEachPlate: 'How many {item} are on each plate?',
+    owner_mother: 'Mum',
     wpDivGroups: '{name} has {a} {item}. {name} packs them into bags, with {b} {item} in each bag.',
     askGroups: 'How many bags are needed at least to hold them all?',
     askFullGroups: 'How many bags are filled completely?',

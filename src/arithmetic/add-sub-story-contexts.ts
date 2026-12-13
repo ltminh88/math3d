@@ -5,8 +5,10 @@
 // deals in amounts its size (a library does not lend 2 books, two libraries
 // are not 2 books apart).
 import { pick, type Rng } from '../learning/seeded-rng';
-import { pickName, pickNoun } from '../reasoning/reasoning-distractors';
+import { nounsWithinCap } from '../reasoning/child-noun-caps';
+import { NO_ANIMAL_NOUNS, pickName } from '../reasoning/reasoning-distractors';
 import { OWNER_CONTEXTS, type OwnerContext } from './add-sub-owner-table';
+import { itemsWithin } from './word-problem-noun-pools';
 
 export type { OwnerContext } from './add-sub-owner-table';
 
@@ -65,6 +67,15 @@ export function pickOwner(rng: Rng, span: StorySpan, need?: OwnerNeed): OwnerCon
   );
 }
 
+/** A thing one named child may hold `max` of: no live animal, and no more cakes,
+ *  balls or big fruit than a child carries. */
+export const childNoun = (rng: Rng, max: number): string =>
+  pick(rng, nounsWithinCap(NO_ANIMAL_NOUNS, max));
+
+/** A thing `owner` keeps `max` of. */
+export const ownerNoun = (rng: Rng, owner: OwnerContext, max: number): string =>
+  pick(rng, itemsWithin(owner.items, max, owner.itemMax));
+
 /** The owner and item for a story of this span. A named child (null owner)
  *  keeps a personal noun; a collective owns its own nouns. The story names
  *  the owner at the start of a sentence; the asks use the mid-sentence form
@@ -77,9 +88,9 @@ export function ownerFor(
   const ctx = pickOwner(rng, span, need);
   if (ctx === null) {
     const name = pickName(rng);
-    return { ctx, name, nameMid: name, item: pickNoun(rng) };
+    return { ctx, name, nameMid: name, item: childNoun(rng, span.max) };
   }
-  return { ctx, name: ctx.name, nameMid: ctx.nameMid, item: pick(rng, ctx.items) };
+  return { ctx, name: ctx.name, nameMid: ctx.nameMid, item: ownerNoun(rng, ctx, span.max) };
 }
 
 /** A pair that some owner can own, with that owner. `span` names the largest

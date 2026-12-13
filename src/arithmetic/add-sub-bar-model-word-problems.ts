@@ -6,7 +6,12 @@
 // bar model always gets more, so only owners that buy or get goods in may own
 // it, each with its own verb ("mua thêm" / "nhập thêm").
 import { pick, type Rng, shuffle } from '../learning/seeded-rng';
-import { expressionChoiceStep, pickName, pickNoun } from '../reasoning/reasoning-distractors';
+import { childCap } from '../reasoning/child-noun-caps';
+import {
+  expressionChoiceStep,
+  NO_ANIMAL_NOUNS,
+  pickName,
+} from '../reasoning/reasoning-distractors';
 import type {
   ChoiceOption,
   PromptRef,
@@ -14,7 +19,14 @@ import type {
   ReasoningStep,
 } from '../reasoning/reasoning-types';
 import { ladderOfSkillTier, pickLadderPair } from './add-sub-pair-pickers';
-import { drawOwned, type OwnerContext, pickOwner, type StorySpan } from './add-sub-story-contexts';
+import {
+  childNoun,
+  drawOwned,
+  type OwnerContext,
+  ownerNoun,
+  pickOwner,
+  type StorySpan,
+} from './add-sub-story-contexts';
 import { arithmeticItem, numberStep, ref } from './arithmetic-distractors';
 
 const barOptions = (
@@ -31,8 +43,8 @@ const barOptions = (
 /** The owner for a bar model of this span. The name and the noun are drawn
  *  before the shape branch (the fallback test scripts its RNG on that order),
  *  so they arrive as the fallback: a named child keeps them when the largest
- *  number is at most 40, and a collective re-picks both once the pair is
- *  known. */
+ *  number is at most 40 and within what a child holds of that noun, and a
+ *  collective re-picks both once the pair is known. */
 function barOwner(
   rng: Rng,
   span: StorySpan,
@@ -40,8 +52,14 @@ function barOwner(
   item: string,
 ): { ctx: OwnerContext | null; owner: { name: string; nameMid: string; item: string } } {
   const ctx = pickOwner(rng, span, 'buys');
-  if (ctx === null) return { ctx, owner: { name, nameMid: name, item } };
-  return { ctx, owner: { name: ctx.name, nameMid: ctx.nameMid, item: pick(rng, ctx.items) } };
+  if (ctx === null) {
+    const held = childCap(item) >= span.max ? item : childNoun(rng, span.max);
+    return { ctx, owner: { name, nameMid: name, item: held } };
+  }
+  return {
+    ctx,
+    owner: { name: ctx.name, nameMid: ctx.nameMid, item: ownerNoun(rng, ctx, span.max) },
+  };
 }
 
 export const barModelWp: ReasoningGenerator = (rng, tier) => {
@@ -50,7 +68,7 @@ export const barModelWp: ReasoningGenerator = (rng, tier) => {
   // noun, branch order. They are provisional — the owner follows the
   // largest number in the pair, so a collective re-picks them below.
   const name = pickName(rng);
-  const item = pickNoun(rng);
+  const item = pick(rng, NO_ANIMAL_NOUNS);
   if (rng() < 0.5) {
     // Unknown part: {name} has {a}, ends with {total} — find the part. The
     // unknown part must be positive: total === a would mean buying 0 (R103.3).
