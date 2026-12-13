@@ -1,18 +1,14 @@
 // "boxes equal boxes hold total; how many in m such boxes?" (KNTT T1 B28): total : boxes × m.
 // Same tier shape as the other two-step word problems (word-problem-generators.ts).
+
+import { BOX_ITEM_MAX, itemsWithin } from '../arithmetic/word-problem-noun-pools';
 import { pick, randInt } from '../learning/seeded-rng';
 import { BIG_FRUIT, nounsWithinCap, poolCap } from './child-noun-caps';
-import {
-  expressionChoiceStep,
-  numberStep,
-  pickName,
-  reasoningItem,
-  ref,
-} from './reasoning-distractors';
+import { numberStep, pickName, reasoningItem, ref } from './reasoning-distractors';
 import { MAX_NUMBER, TIER_RANGES } from './reasoning-ranges';
 import type { ReasoningGenerator } from './reasoning-types';
 import { WP_UNIT_THEN_TIMES } from './word-problem-contexts';
-import { PICK_EXPR, tiered } from './word-problem-generators';
+import { pickExprStep, tiered } from './word-problem-generators';
 
 /** From this many big fruit to a box, a shop or a storeroom packs them in crates. */
 const CRATE_FROM = 30;
@@ -32,7 +28,15 @@ export const wpUnitThenTimes: ReasoningGenerator = (rng, tier) => {
   const low = ctx.minUnit ?? 2;
   const unit = randInt(rng, low, Math.max(low, top));
   const total = boxes * unit;
-  const item = pick(rng, ctx.who ? nounsWithinCap(ctx.nouns, total) : ctx.nouns);
+  // A box holds no more than its cap of a thing (no balls in a box, at most 20
+  // cakes, 29 big fruit); 30 or more big fruit go in a crate instead.
+  const boxNouns = itemsWithin(ctx.nouns, unit, BOX_ITEM_MAX);
+  const crateNouns =
+    unit >= CRATE_FROM && ctx.crateKey
+      ? BIG_FRUIT.filter((n) => ctx.nouns.includes(n) && !boxNouns.includes(n))
+      : [];
+  const pool = [...boxNouns, ...crateNouns];
+  const item = pick(rng, ctx.who ? nounsWithinCap(pool, total) : pool);
   const crateKey = unit >= CRATE_FROM && BIG_FRUIT.includes(item) ? ctx.crateKey : undefined;
   const story = ref(crateKey ?? ctx.key, {
     ...(ctx.who ? { who: pickName(rng) } : {}),
@@ -45,7 +49,7 @@ export const wpUnitThenTimes: ReasoningGenerator = (rng, tier) => {
     tier,
     numberStep(ref(crateKey ? 'askUnitCrate' : 'askUnit', { item }), unit),
     () =>
-      expressionChoiceStep(rng, PICK_EXPR, `${total} : ${boxes} × ${m}`, [
+      pickExprStep(rng, `${total} : ${boxes} × ${m}`, [
         { value: `${total} : ${boxes}`, misconception: 'one-step-only' },
         { value: `${total} + ${m}`, misconception: 'add-instead-of-times' },
         { value: `${total} × ${boxes} : ${m}`, misconception: 'wrong-inverse' },

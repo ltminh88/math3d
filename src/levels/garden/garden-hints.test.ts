@@ -80,6 +80,39 @@ describe('garden hint ladder', () => {
     });
   });
 
+  it('a friends-share story gets the share hint, not the eat hint', () => {
+    const pickExprIndex = (it: ReasoningItem): number =>
+      playableSteps(it).findIndex((s) => s.prompt.key === 'pickExpr');
+    let friends: ReasoningItem | undefined;
+    let classes: ReasoningItem | undefined;
+    let eat: ReasoningItem | undefined;
+    for (let seed = 0; seed < 200 && (!friends || !classes || !eat); seed++) {
+      const tier3 = buildGardenItem('expr-from-story', mulberry32(seed), 3);
+      if (tier3.story.key === 'exprStoryShareFriends') friends = tier3;
+      if (tier3.story.key === 'exprStoryShare') classes = tier3;
+      const tier2 = buildGardenItem('expr-from-story', mulberry32(seed), 2);
+      if (tier2.story.key === 'exprStoryEat' || tier2.story.key === 'exprStoryBox') eat = tier2;
+    }
+    expect(friends, 'a friends-share item in 200 seeds').toBeDefined();
+    expect(classes, 'a class-share item in 200 seeds').toBeDefined();
+    expect(eat, 'an eat item in 200 seeds').toBeDefined();
+    expect(
+      gardenHintSpec(3, friends as ReasoningItem, pickExprIndex(friends as ReasoningItem)),
+    ).toEqual({
+      key: 'hintStoryShareFriends',
+      vars: { n: friends?.story.params?.n ?? 0 },
+    });
+    expect(
+      gardenHintSpec(3, classes as ReasoningItem, pickExprIndex(classes as ReasoningItem)),
+    ).toEqual({
+      key: 'hintStoryShare',
+      vars: { n: classes?.story.params?.n ?? 0 },
+    });
+    expect(gardenHintSpec(3, eat as ReasoningItem, pickExprIndex(eat as ReasoningItem)).key).toBe(
+      'hintStoryEat',
+    );
+  });
+
   it('no rung ever states the answer of the step it helps with', () => {
     for (const id of GARDEN_SKILLS) {
       for (const tier of [1, 2, 3] as const) {

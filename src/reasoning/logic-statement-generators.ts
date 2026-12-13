@@ -8,6 +8,7 @@ import { BOX_NOUNS } from './div-rem-contexts';
 import { reasoningItem, ref } from './reasoning-distractors';
 import { MAX_NUMBER, REMAINDER_DIVISORS, TIER_RANGES } from './reasoning-ranges';
 import type { ChoiceOption, Misconception, PromptRef, ReasoningGenerator } from './reasoning-types';
+import { BASKET_MAX, BASKET_NOUNS } from './word-problem-compare-contexts';
 
 type Kind = 'rem' | 'times' | 'more' | 'eq';
 
@@ -57,13 +58,14 @@ function compareStatement(
     rng,
     TIER_RANGES[tier].factors.filter((f) => f > 2),
   );
-  const small = randInt(rng, 2, Math.floor(MAX_NUMBER / n));
+  // A worded statement puts the things in a basket (rổ): fruit only, at most 40.
+  const small = randInt(rng, 2, worded ? Math.floor(BASKET_MAX / n) : Math.floor(MAX_NUMBER / n));
   const big = small * n;
   if (kind === 'times') {
     const fix = { prompt: ref('fixTimes', { big, small }), answer: n };
     const shown = truth ? n : big - small;
     const label = worded
-      ? ref('stmtTimesWords', { big, small, n: shown, item: pick(rng, BOX_NOUNS) })
+      ? ref('stmtTimesWords', { big, small, n: shown, item: pick(rng, BASKET_NOUNS) })
       : ref('stmtTimes', { big, small, op: truth ? ':' : '−', n: shown });
     return truth
       ? { label, truth, fix }
@@ -72,7 +74,7 @@ function compareStatement(
   const fix = { prompt: ref('fixMore', { big, small }), answer: big - small };
   const shown = truth ? big - small : n;
   const label = worded
-    ? ref('stmtMoreWords', { big, small, d: shown, item: pick(rng, BOX_NOUNS) })
+    ? ref('stmtMoreWords', { big, small, d: shown, item: pick(rng, BASKET_NOUNS) })
     : ref('stmtMore', { big, small, op: truth ? '−' : ':', d: shown });
   return truth
     ? { label, truth, fix }

@@ -61,4 +61,21 @@ describe('reasoningHint', () => {
     expect(reasoningHint(item, 3, 0)).toContain(`${a} × ${n} = ?`);
     expect(reasoningHint(item, 3, 1)).toContain(`${first.answer} + ${a} = ?`);
   });
+
+  it('chairs and packing first steps show the multiplication, not the total', () => {
+    for (const key of ['askOtherChairs', 'askOtherPacked']) {
+      const item = {
+        skillId: 'wp-times-then-add',
+        tier: 1 as const,
+        story: { key: 'wp', params: { a: 6, n: 4 } },
+        steps: [
+          { kind: 'number' as const, prompt: { key }, answer: 24 },
+          { kind: 'number' as const, prompt: { key: 'askBoth' }, answer: 30 },
+        ],
+        work: [24, 30],
+      };
+      expect(reasoningHint(item, 3, 0)).toContain('Bước này: 6 × 4 = ?');
+      expect(reasoningHint(item, 3, 0)).not.toContain('rồi cộng thêm');
+    }
+  });
 });

@@ -46,11 +46,17 @@ export const exprFromStory: ReasoningGenerator = (rng, tier) => {
       ? ref('exprStoryShareFriends', { who1, who2, a, b, n, item })
       : ref('exprStoryShare', { a, b, n, item });
     const steps = [
-      expressionChoiceStep(rng, pickExpr, `(${a} + ${b}) : ${n}`, [
-        { value: `${a} + ${b} : ${n}`, misconception: 'ignore-brackets' },
-        { value: `(${a} + ${b}) × ${n}`, misconception: 'wrong-inverse' },
-        { value: `${a} + ${b} − ${n}`, misconception: 'minus-instead-of-divide' },
-      ]),
+      expressionChoiceStep(
+        rng,
+        pickExpr,
+        `(${a} + ${b}) : ${n}`,
+        [
+          { value: `${a} + ${b} : ${n}`, misconception: 'ignore-brackets' },
+          { value: `(${a} + ${b}) × ${n}`, misconception: 'wrong-inverse' },
+          { value: `${a} + ${b} − ${n}`, misconception: 'minus-instead-of-divide' },
+        ],
+        { dropEqualValue: true },
+      ),
       numberStep(ref(friends ? 'askEachFriend' : 'askEach', { item }), total / n),
     ];
     return reasoningItem('expr-from-story', tier, story, steps, [total, total / n]);
@@ -65,11 +71,17 @@ export const exprFromStory: ReasoningGenerator = (rng, tier) => {
     tier === 1
       ? [numberStep(ref('askPart', { text: `${n} × ${p}` }), n * p), left]
       : [
-          expressionChoiceStep(rng, pickExpr, `${n} × ${p} − ${e}`, [
-            { value: `${n} + ${p} − ${e}`, misconception: 'add-instead-of-times' },
-            { value: `${n} × ${p} + ${e}`, misconception: 'wrong-step' },
-            { value: `${n} × ${p}`, misconception: 'one-step-only' },
-          ]),
+          expressionChoiceStep(
+            rng,
+            pickExpr,
+            `${n} × ${p} − ${e}`,
+            [
+              { value: `${n} + ${p} − ${e}`, misconception: 'add-instead-of-times' },
+              { value: `${n} × ${p} + ${e}`, misconception: 'wrong-step' },
+              { value: `${n} × ${p}`, misconception: 'one-step-only' },
+            ],
+            { dropEqualValue: true },
+          ),
           left,
         ];
   return reasoningItem('expr-from-story', tier, story, steps, [n * p, n * p - e]);

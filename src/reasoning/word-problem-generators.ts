@@ -6,6 +6,7 @@ import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { nounsWithinCap, poolCap } from './child-noun-caps';
 import {
+  type Candidate,
   expressionChoiceStep,
   numberStep,
   pickNames,
@@ -24,6 +25,10 @@ import {
 } from './word-problem-contexts';
 
 export const PICK_EXPR = ref('pickExpr');
+
+/** The tier-3 "which calculation?" step: a trap worth the right value is dropped. */
+export const pickExprStep = (rng: Rng, correct: string, traps: readonly Candidate<string>[]) =>
+  expressionChoiceStep(rng, PICK_EXPR, correct, traps, { dropEqualValue: true });
 /** The last question of an add frame: what the two children have, set out or packed. */
 const askBoth = (ctx: WpContext, item: string) => ref(ctx.askLast ?? 'askBoth', { item });
 
@@ -78,9 +83,9 @@ export const wpTimesThenAdd: ReasoningGenerator = (rng, tier) => {
   const story = ref(ctx.key, { who1, who2, a, n, item });
   const steps = tiered(
     tier,
-    numberStep(ref('askOther', { who: who2, item }), a * n),
+    numberStep(ref(ctx.askFirst ?? 'askOther', { who: who2, item }), a * n),
     () =>
-      expressionChoiceStep(rng, PICK_EXPR, `${a} × ${n} + ${a}`, [
+      pickExprStep(rng, `${a} × ${n} + ${a}`, [
         { value: `${a} × ${n}`, misconception: 'one-step-only' },
         { value: `${a} + ${n} + ${a}`, misconception: 'add-instead-of-times' },
         { value: `${a} + ${n}`, misconception: 'add-instead-of-times' },
@@ -96,9 +101,9 @@ export const wpDivideThenAdd: ReasoningGenerator = (rng, tier) => {
   const story = ref(ctx.key, { who1, who2, a, n, item });
   const steps = tiered(
     tier,
-    numberStep(ref('askOther', { who: who2, item }), q),
+    numberStep(ref(ctx.askFirst ?? 'askOther', { who: who2, item }), q),
     () =>
-      expressionChoiceStep(rng, PICK_EXPR, `${a} : ${n} + ${a}`, [
+      pickExprStep(rng, `${a} : ${n} + ${a}`, [
         { value: `${a} : ${n}`, misconception: 'one-step-only' },
         { value: `${a} − ${n} + ${a}`, misconception: 'minus-instead-of-divide' },
         { value: `${a} × ${n} + ${a}`, misconception: 'wrong-inverse' },
@@ -114,9 +119,9 @@ export const wpTimesThenSub: ReasoningGenerator = (rng, tier) => {
   const story = ref(ctx.key, { who1, who2, a, n, item });
   const steps = tiered(
     tier,
-    numberStep(ref('askOther', { who: who2, item }), a * n),
+    numberStep(ref(ctx.askFirst ?? 'askOther', { who: who2, item }), a * n),
     () =>
-      expressionChoiceStep(rng, PICK_EXPR, `${a} × ${n} − ${a}`, [
+      pickExprStep(rng, `${a} × ${n} − ${a}`, [
         { value: `${a} × ${n}`, misconception: 'one-step-only' },
         { value: `${a} × ${n} + ${a}`, misconception: 'wrong-step' },
         { value: `${a} − ${n}`, misconception: 'wrong-step' },
@@ -132,9 +137,9 @@ export const wpDivideThenSub: ReasoningGenerator = (rng, tier) => {
   const story = ref(ctx.key, { who1, who2, a, n, item });
   const steps = tiered(
     tier,
-    numberStep(ref('askOther', { who: who2, item }), q),
+    numberStep(ref(ctx.askFirst ?? 'askOther', { who: who2, item }), q),
     () =>
-      expressionChoiceStep(rng, PICK_EXPR, `${a} − ${a} : ${n}`, [
+      pickExprStep(rng, `${a} − ${a} : ${n}`, [
         { value: `${a} : ${n}`, misconception: 'one-step-only' },
         { value: `${a} + ${a} : ${n}`, misconception: 'wrong-step' },
         { value: `${a} × ${n} − ${a}`, misconception: 'wrong-inverse' },
@@ -158,9 +163,9 @@ export const wpMoreLessThenTotal: ReasoningGenerator = (rng, tier) => {
   const story = ref(ctx.key, { who1, who2, a, d, item });
   const steps = tiered(
     tier,
-    numberStep(ref('askOther', { who: who2, item }), b),
+    numberStep(ref(ctx.askFirst ?? 'askOther', { who: who2, item }), b),
     () =>
-      expressionChoiceStep(rng, PICK_EXPR, `${a} + (${a} ${sign} ${d})`, [
+      pickExprStep(rng, `${a} + (${a} ${sign} ${d})`, [
         { value: `${a} ${sign} ${d}`, misconception: 'one-step-only' },
         { value: `${a} + (${a} ${more ? '−' : '+'} ${d})`, misconception: 'wrong-step' },
         { value: `${a} + ${d}`, misconception: 'one-step-only' },

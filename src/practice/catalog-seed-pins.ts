@@ -22,12 +22,15 @@
 // classes, shops, desks and baskets their own ranges, move 30+ big fruit and a 40+
 // count-down into crates, cut the rope in metres, let the family eat food only and give
 // the add frames their own last question.
+// Re-pinned for reasoning realism (containers and hints): pick-expression traps never equal the right
+// value, chairs/packing frames ask with their own verb first, basket statements hold
+// fruit only at most 40, boxes hold at most their cap and gift boxes at most 20.
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
-  'wp-times-then-add': 'ea558023',
-  'wp-divide-then-add': 'b50b6652', // owner-range table: named child holds at most 40
-  'wp-more-less-then-total': 'dacc2619', // owner-range table: named child holds at most 40
-  'wp-unit-then-times': '1a5184ec',
-  'wp-times-compare': 'e712b11d',
+  'wp-times-then-add': 'ddcdb92f',
+  'wp-divide-then-add': '6198fdd2', // owner-range table: named child holds at most 40
+  'wp-more-less-then-total': '417543fd', // owner-range table: named child holds at most 40
+  'wp-unit-then-times': 'c6a56ccf',
+  'wp-times-compare': 'd5dbc311',
   'div-rem-floor': '0b604752',
   'div-rem-ceil': 'ffa10b48',
   'unknown-add-sub': '5a415336',
@@ -37,10 +40,10 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'pattern-skip-count': 'b78809d8',
   'expr-order': '2017dfa3',
   'expr-brackets': '401adf3a',
-  'expr-from-story': 'd720df08',
-  'choose-all-correct': 'bd6289fc',
+  'expr-from-story': 'c37ff0ef',
+  'choose-all-correct': '694a4fdf',
   'tf-explain': 'aedc1089',
-  'wp-difference-compare': '3031c902',
+  'wp-difference-compare': '809d18cc',
   'geo-midpoint': '1bfa994b',
   'geo-circle-parts': 'dc5be7b8',
   'geo-radius-diameter': 'a1a7ebf2',
@@ -65,8 +68,8 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'unknown-add-sub-wp': 'a91457ad',
   'unknown-mul-div-wp': '9c1b557f',
   'geo-midpoint-length': '5cfe02cf',
-  'wp-times-then-sub': '27748030', // owner-range table: named child holds at most 40
-  'wp-divide-then-sub': '1a452fd7', // owner-range table: named child holds at most 40
+  'wp-times-then-sub': 'd8f6b49e', // owner-range table: named child holds at most 40
+  'wp-divide-then-sub': '7036a8be', // owner-range table: named child holds at most 40
   'meas-gram-calc': 'dd39febf',
   'meas-ml-calc': '881a1499',
   'meas-temperature-compare': '0d566db5',

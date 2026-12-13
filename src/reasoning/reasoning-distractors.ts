@@ -3,6 +3,7 @@
 // dropped; missing slots are filled with near misses (answer ± 1, ± 2, ± 10).
 import { pick, type Rng, shuffle } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
+import { evalExpr } from './expression-eval';
 import { withinCap } from './reasoning-ranges';
 import type {
   ChoiceOption,
@@ -77,15 +78,27 @@ export function numberChoiceStep(
   return { kind: 'choice', prompt, options: numberOptions(rng, answer, candidates) };
 }
 
-/** Expression options shown as text (`6 × 4 + 6`); the strings are language-neutral symbols. */
+/**
+ * Expression options shown as text (`6 × 4 + 6`); the strings are language-neutral symbols.
+ * With `dropEqualValue`, a trap whose value equals the right answer's value is dropped:
+ * two options must never both be right. The flag is opt-in: some steps need
+ * same-value options on purpose (groupings of one sum, expanded sums, parts of one
+ * expression), so the default keeps them. If the right string does not evaluate,
+ * nothing is dropped and only label duplicates are removed.
+ */
 export function expressionChoiceStep(
   rng: Rng,
   prompt: PromptRef,
   correct: string,
   candidates: readonly Candidate<string>[],
+  opts?: { dropEqualValue?: boolean },
 ): ReasoningStep {
   const label = (text: string): PromptRef => ({ key: 'expr', params: { text } });
-  return { kind: 'choice', prompt, options: optionsFrom(rng, correct, candidates, label) };
+  const answer = opts?.dropEqualValue ? evalExpr(correct) : Number.NaN;
+  const kept = opts?.dropEqualValue
+    ? candidates.filter((c) => Number.isNaN(answer) || evalExpr(c.value) !== answer)
+    : candidates;
+  return { kind: 'choice', prompt, options: optionsFrom(rng, correct, kept, label) };
 }
 
 export const ref = (key: string, params?: PromptRef['params']): PromptRef =>
