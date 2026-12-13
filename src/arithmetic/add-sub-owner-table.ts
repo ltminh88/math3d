@@ -1,13 +1,14 @@
 // The owner of an add/sub story follows the largest number in it. A named
 // child holds at most 40 things; above that a collective owns the story, each
-// with the nouns that fit it and the verbs it speaks — a class hands out, a
-// library lends, a shop gets its goods in and sells, a warehouse gets them in
-// and ships out, a factory produces, a farm harvests and sells; a class, a
-// school, a library and a family buy. A family only holds rice by the kg
-// (41–100 kg) and uses it up; fruit up to 200 is what a family with a garden
-// picks and sells. The owner
-// resolves per language ("o:library" → "Thư viện" / "The library"), so the
-// English story never prints a Vietnamese owner name.
+// with the nouns that fit it and the verbs it speaks — a class or a school
+// gives to children in the highlands, a library lends, a shop gets its goods
+// in and sells, a warehouse gets them in and ships out, a factory produces, a
+// farm harvests and sells; a class, a school, a library and a family buy. A
+// family only holds rice by the kg (41–100 kg) and uses it up; fruit up to 200
+// is what a family with a garden picks and sells. The owner resolves per
+// language ("o:library" → "Thư viện" / "The library"), so the English story
+// never prints a Vietnamese owner name.
+import { CLASS_ITEM_MAX } from './word-problem-noun-pools';
 
 export interface OwnerContext {
   /** 'o:' ref, sentence start ("Trường có…"). */
@@ -26,6 +27,9 @@ export interface OwnerContext {
   /** Largest-number range this owner may own, inclusive. */
   readonly min: number;
   readonly max: number;
+  /** The most of some noun the owner keeps, below `max` (a class keeps far fewer
+   *  pencils than books). */
+  readonly itemMax?: Readonly<Record<string, number>>;
   /** Story keys for giving some away: one step / two steps / start unknown. */
   readonly give: string;
   readonly giveTwoStep: string;
@@ -136,6 +140,7 @@ const shop = (name: string, items: readonly string[], min: number, max: number):
 
 const classOwner = (self: string, next: string): OwnerContext =>
   owner(`o:class_${self}`, CLASS_ITEMS, 41, 200, HANDOUT, {
+    itemMax: CLASS_ITEM_MAX,
     nameA: `o:class_${self}`,
     nameB: `o:class_${next}`,
     nameAMid: `o:class_${self}_mid`,
@@ -156,7 +161,8 @@ export const OWNER_CONTEXTS: readonly OwnerContext[] = [
   owner('o:library', ['i:book', 'i:story'], 201, 10000, LEND),
   shop('o:bookshop', ['i:book', 'i:notebook', 'i:pen', 'i:eraser'], 201, 10000),
   shop('o:fruit_shop', ['i:banana', 'i:mango', 'i:orange', 'i:apple'], 201, 5000),
-  shop('o:supermarket', ['i:milkBox', 'i:waterBottle', 'i:cake', 'i:candy'], 5001, 50000),
+  // A supermarket counts its goods by the box or the bottle, never by the loose cake.
+  shop('o:supermarket', ['i:milkBox', 'i:waterBottle'], 5001, 50000),
   owner('o:warehouse', ['i:riceKg', 'i:sugarKg', 'i:noodleBox', 'i:milkBox'], 1000, 100000, SHIP, {
     ...RESTOCK,
     giveTwoStep: 'wpTwoStepLeftRestockOut',

@@ -4,14 +4,17 @@
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
-import {
-  FOOD_NOUNS,
-  NO_ANIMAL_NOUNS,
-  pickName,
-  pickNoun,
-} from '../reasoning/reasoning-distractors';
+import { nounsWithinCap } from '../reasoning/child-noun-caps';
+import { FOOD_NOUNS, NO_ANIMAL_NOUNS, pickName } from '../reasoning/reasoning-distractors';
 import type { ReasoningGenerator } from '../reasoning/reasoning-types';
 import { arithmeticItem, numberStep, ref } from './arithmetic-distractors';
+import { ROW_BOX_NOUNS } from './word-problem-noun-pools';
+
+/** A story holds 21–40 things, the most a child carries of the small ones. */
+const MOST = 40;
+const PLATE_MAX = 10;
+const SHARE_NOUNS = nounsWithinCap(NO_ANIMAL_NOUNS, MOST);
+const PACK_NOUNS = nounsWithinCap(ROW_BOX_NOUNS, MOST);
 
 /** M2: a second situation — the same share, onto plates instead of among friends. */
 const DIV_SHARE_FORMS: readonly FormOption<'share' | 'plates'>[] = [
@@ -19,32 +22,24 @@ const DIV_SHARE_FORMS: readonly FormOption<'share' | 'plates'>[] = [
   { form: 'plates', minTier: 1 },
 ];
 
-/** One step: share a items equally among b friends. */
+/** One step: share a items equally among b friends, or lay them out on b plates. */
 function divShare(rng: Rng, tier: SkillTier) {
   const form = pickForm(rng, tier, DIV_SHARE_FORMS);
-  const name = pickName(rng);
-  // Plates hold food, not books (review B1) — the plates form draws food nouns only.
-  const item = form === 'plates' ? pick(rng, FOOD_NOUNS) : pickNoun(rng);
-  const story =
-    form === 'plates'
-      ? (a: number, b: number) => ref('wpDivPlates', { name, item, a, b })
-      : (a: number, b: number) => ref('wpDivShare', { name, item, a, b });
-  const ask = form === 'plates' ? ref('askEachPlate', { item }) : ref('askEach', { item });
+  const plates = form === 'plates';
+  // 21–40 cakes or fruit are more than a child carries, so Mum lays the food out.
+  const name = plates ? 'o:mother' : pickName(rng);
+  const item = pick(rng, plates ? FOOD_NOUNS : SHARE_NOUNS);
+  const story = (a: number, b: number) =>
+    ref(plates ? 'wpDivPlates' : 'wpDivShare', { name, item, a, b });
+  const ask = plates ? ref('askEachPlate', { item }) : ref('askEach', { item });
   for (let t = 0; t < 500; t++) {
     const b = randInt(rng, 2, 9);
-    // R325: the child owns the shared total — at most 40 things.
-    const q = randInt(rng, 2, Math.floor(40 / b));
+    const q = randInt(rng, 2, Math.min(plates ? PLATE_MAX : MOST, Math.floor(MOST / b)));
     const a = q * b;
     if (a < 21) continue;
     return arithmeticItem('div-2d-1d-wp', tier, story(a, b), [numberStep(ask, q)]);
   }
-  const name2 = pickName(rng);
-  return arithmeticItem(
-    'div-2d-1d-wp',
-    tier,
-    ref(form === 'plates' ? 'wpDivPlates' : 'wpDivShare', { name: name2, item, a: 36, b: 4 }),
-    [numberStep(ask, 9)],
-  );
+  return arithmeticItem('div-2d-1d-wp', tier, story(36, 4), [numberStep(ask, 9)]);
 }
 
 /** M2: a second situation — the same packing, into groups instead of boxes. */
@@ -60,18 +55,16 @@ const DIV_BOXES_FORMS: readonly FormOption<'boxes' | 'groups'>[] = [
 function divBoxes(rng: Rng, tier: SkillTier) {
   const form = pickForm(rng, tier, DIV_BOXES_FORMS);
   const name = pickName(rng);
-  // R328 B2: boxes and bags hold no animals.
-  const item = pick(rng, NO_ANIMAL_NOUNS);
+  const item = pick(rng, PACK_NOUNS);
   const storyKey = form === 'groups' ? 'wpDivGroups' : 'wpDivBoxes';
   const askOne = form === 'groups' ? ref('askGroups') : ref('askBoxes');
   const askFull = form === 'groups' ? ref('askFullGroups') : ref('askFullBoxes');
   for (let t = 0; t < 500; t++) {
     const b = randInt(rng, 2, 9);
-    // R325: the child owns the packed total — at most 40 things.
-    const q = randInt(rng, 2, Math.floor(40 / b));
+    const q = randInt(rng, 2, Math.floor(MOST / b));
     const r = randInt(rng, 1, b - 1);
     const a = q * b + r;
-    if (a < 21 || a > 40) continue;
+    if (a < 21 || a > MOST) continue;
     const boxes = q + 1;
     if (tier === 2)
       return arithmeticItem('div-2d-1d-wp', tier, ref(storyKey, { name, item, a, b }), [

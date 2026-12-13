@@ -7,35 +7,53 @@
 // (R328: the 3-digit mul forms live in mul-3d-word-problems.ts now.)
 import { pick } from '../learning/seeded-rng';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
-import { NO_ANIMAL_NOUNS, pickName, SCHOOL_NOUNS } from '../reasoning/reasoning-distractors';
+import { nounsWithinCap } from '../reasoning/child-noun-caps';
+import { pickName, SCHOOL_NOUNS } from '../reasoning/reasoning-distractors';
 import type { ReasoningGenerator } from '../reasoning/reasoning-types';
 import { arithmeticItem, numberStep, ref } from './arithmetic-distractors';
 import { RANGE_99 } from './arithmetic-ranges';
 import { divWp2d } from './div-2d-word-problems';
 import { mulWp3d } from './mul-3d-word-problems';
 import { pickMulPair } from './mul-generators';
+import {
+  BOX_ITEM_MAX,
+  CLASS_ITEM_MAX,
+  itemsWithin,
+  ROW_BOX_NOUNS,
+} from './word-problem-noun-pools';
 
-/** Re-exported for the phase-11 large word problems (mul-div-large-word-problems.ts). */
-export { BIG_THEN_SUB, BIG_TIMES } from './mul-3d-word-problems';
+/** What a class keeps that goes in a box or a row: its school things, books aside. */
+const CLASS_NOUNS = SCHOOL_NOUNS.filter((noun) => ROW_BOX_NOUNS.includes(noun));
 
-/** Collective owners for a word problem whose total is over 40 (R326/R328 B6):
- *  a class, a shop or a library owns the boxes, so the bigger pair fits — a
- *  named child never owns more than 40 things. T1 keeps no carry (ones < 10),
- *  T2 keeps one carry (ones 10–19); T3 keeps two carries (ones ≥ 20) like the
- *  bare mul-2d-1d T3. R331 NB1: the owner decides the items — a library holds
- *  books and notebooks, a class holds school supplies, a shop sells anything
- *  a child can own. The owner is an "o:" ref (resolved per language by the
- *  string table), with a mid-sentence form for the ask ("Hỏi thư viện có…"). */
-export const MUL_WP_OWNERS = {
-  library: { ref: 'o:library', refMid: 'o:library_mid', items: ['i:book', 'i:notebook'] },
-  shop: { ref: 'o:shop', refMid: 'o:shop_mid', items: NO_ANIMAL_NOUNS },
-  classA: { ref: 'o:class_a', refMid: 'o:class_a_mid', items: SCHOOL_NOUNS },
-  classB: { ref: 'o:class_b', refMid: 'o:class_b_mid', items: SCHOOL_NOUNS },
-  classC: { ref: 'o:class_c', refMid: 'o:class_c_mid', items: SCHOOL_NOUNS },
-} as const;
-export type MulWpOwnerKey = keyof typeof MUL_WP_OWNERS;
+export type MulWpOwnerKey = 'shop' | 'classA' | 'classB' | 'classC';
+
+interface MulWpOwner {
+  readonly ref: string;
+  readonly refMid: string;
+  readonly items: readonly string[];
+  readonly itemMax?: Readonly<Record<string, number>>;
+}
+
+const classOwner = (letter: string): MulWpOwner => ({
+  ref: `o:class_${letter}`,
+  refMid: `o:class_${letter}_mid`,
+  items: CLASS_NOUNS,
+  itemMax: CLASS_ITEM_MAX,
+});
+
+/** Collective owners for a word problem whose total is over 40, more than a child
+ *  holds: a class keeps school things, a shop sells anything a child may own. A
+ *  library holds only books, which go in no box or row, so it owns none of these
+ *  stories. The owner is an "o:" ref (resolved per language by the string table),
+ *  with a mid-sentence form for the ask ("Hỏi cửa hàng có…"). */
+export const MUL_WP_OWNERS: Readonly<Record<MulWpOwnerKey, MulWpOwner>> = {
+  shop: { ref: 'o:shop', refMid: 'o:shop_mid', items: ROW_BOX_NOUNS },
+  classA: classOwner('a'),
+  classB: classOwner('b'),
+  classC: classOwner('c'),
+};
 export const MUL_WP_OWNER_KEYS = Object.keys(MUL_WP_OWNERS) as MulWpOwnerKey[];
-/** The owner refs ("o:library", …) — a collective owns the item exactly when
+/** The owner refs ("o:shop", …) — a collective owns the item exactly when
  *  the total is over 40. */
 export const MUL_WP_COLLECTIVE_REFS = MUL_WP_OWNER_KEYS.map((k) => MUL_WP_OWNERS[k].ref);
 export const MUL_WP_OWNER_ITEMS: Record<string, readonly string[]> = Object.fromEntries(
@@ -48,29 +66,30 @@ const MUL_WP_FORMS: readonly FormOption<'groups' | 'rows'>[] = [
   { form: 'rows', minTier: 1 },
 ];
 
-/** One step: n boxes with the same count in each. R328 B6: the old pair range
- *  is kept (pickMulPair, ≤ 99) — the ≤ 40 cap had shrunk T1 from 40 pairs to
- *  8 and T2 from 36 to 5. The owner follows the total instead: at most 40
- *  things belong to a named child, more than 40 belong to a collective. */
+/** One step: n boxes or rows with the same count in each. The pair keeps the
+ *  full ≤ 99 range (T1 no carry in the ones, T2 one carry, T3 two): a cap of 40
+ *  would leave T1 8 pairs and T2 5. The owner follows the total instead — at
+ *  most 40 things belong to a named child, more to a class or a shop. */
 const mulWp2d: ReasoningGenerator = (rng, tier) => {
   const form = pickForm(rng, tier, MUL_WP_FORMS);
   const [per, n] = pickMulPair(rng, RANGE_99, tier);
   const total = per * n;
-  // R328 B6: a named child owns at most 40 things; a bigger total belongs
-  // to a class, a shop or a library. R328 B2: rows and boxes hold no animals.
-  // R331 NB1: the owner decides the items (no fruit in the library), and the
-  // ask uses the mid-sentence form ("Hỏi thư viện có…", "does the library…").
   const ownerKey = total <= 40 ? null : pick(rng, MUL_WP_OWNER_KEYS);
   const owner = ownerKey === null ? null : MUL_WP_OWNERS[ownerKey];
   const name = owner === null ? pickName(rng) : owner.ref;
   const nameMid = owner === null ? name : owner.refMid;
-  const item = pick(rng, owner === null ? NO_ANIMAL_NOUNS : owner.items);
+  const held =
+    owner === null
+      ? nounsWithinCap(ROW_BOX_NOUNS, total)
+      : itemsWithin(owner.items, total, owner.itemMax);
+  const item = pick(rng, form === 'groups' ? itemsWithin(held, per, BOX_ITEM_MAX) : held);
   const story =
     form === 'rows'
       ? ref('wpMulRows', { name, item, per, n })
       : ref('wpMulGroups', { name, item, per, n });
+  const ask = form === 'rows' ? 'askRowsTotal' : 'askTotal';
   return arithmeticItem('mul-2d-1d-wp', tier, story, [
-    numberStep(ref('askTotal', { name: nameMid, item }), total),
+    numberStep(ref(ask, { name: nameMid, item }), total),
   ]);
 };
 

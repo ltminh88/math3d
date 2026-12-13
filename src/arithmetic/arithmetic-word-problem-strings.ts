@@ -7,13 +7,14 @@ export const arithmeticWordProblemStrings = {
     wpSubGive: '{name} có {a} {item}. {name} cho bạn {b} {item}.',
     wpSubGiveOut: '{name} có {a} {item}. {name} xuất đi {b} {item}.',
     wpSubGiveLend: '{name} có {a} {item}. {name} cho mượn {b} {item}.',
-    wpSubGiveHandout: '{name} có {a} {item}. {name} phát cho học sinh {b} {item}.',
+    // A class is its own pupils, so it gives to children elsewhere, not "to its pupils".
+    wpSubGiveHandout: '{name} có {a} {item}. {name} tặng các bạn vùng cao {b} {item}.',
     wpTwoStepAdd: '{name} có {a} {item}. {name} mua thêm {b} {item}, rồi mua thêm {c} {item}.',
     wpTwoStepLeft: '{name} có {a} {item}. {name} mua thêm {b} {item}, rồi cho bạn {c} {item}.',
     wpTwoStepLeftOut: '{name} có {a} {item}. {name} mua thêm {b} {item}, rồi xuất đi {c} {item}.',
     wpTwoStepLeftLend: '{name} có {a} {item}. {name} mua thêm {b} {item}, rồi cho mượn {c} {item}.',
     wpTwoStepLeftHandout:
-      '{name} có {a} {item}. {name} mua thêm {b} {item}, rồi phát cho học sinh {c} {item}.',
+      '{name} có {a} {item}. {name} mua thêm {b} {item}, rồi tặng các bạn vùng cao {c} {item}.',
     // What grows is harvested and what a factory ships is produced: none of
     // these owners buys its own goods.
     wpAddHaveHarvest: '{name} có {a} {item}. {name} thu hoạch thêm {b} {item}.',
@@ -39,7 +40,7 @@ export const arithmeticWordProblemStrings = {
     wpMissingAddend: '{name} có {a} {item}. {name} muốn có tất cả {c} {item}.',
     wpStartUnknownAdd: '{name} mua thêm {b} {item}, bây giờ có {c} {item}.',
     wpStartUnknownSub: '{name} cho bạn {b} {item}, bây giờ còn {c} {item}.',
-    wpStartUnknownSubHandout: '{name} phát cho học sinh {b} {item}, bây giờ còn {c} {item}.',
+    wpStartUnknownSubHandout: '{name} tặng các bạn vùng cao {b} {item}, bây giờ còn {c} {item}.',
     wpStartUnknownSubSell: '{name} bán đi {b} {item}, bây giờ còn {c} {item}.',
     wpCompare: '{name} có {a} {item}. {name2} có {b} {item}.',
     item_marble: 'viên bi',
@@ -58,7 +59,7 @@ export const arithmeticWordProblemStrings = {
     item_mango: 'quả xoài',
     item_chicken: 'con gà',
     item_eraser: 'cục tẩy',
-    item_crayon: 'bút sáp',
+    item_crayon: 'cây bút sáp',
     item_minute: 'phút',
     item_meter: 'm',
     item_ml: 'ml',
@@ -75,11 +76,14 @@ export const arithmeticWordProblemStrings = {
       'Thư viện A có {a} quyển sách. Thư viện B có gấp {b} lần số sách của thư viện A.',
     wpMulTimesStudents:
       'Trường A có {a} học sinh. Trường B có gấp {b} lần số học sinh của trường A.',
-    wpMulThenSubRice: 'Kho mua {n} bao, mỗi bao có {per} kg gạo. Kho xuất đi {c} kg gạo.',
+    // Rice comes in batches ("đợt") and many books in lots ("lô"), not in sacks or crates.
+    // The lots reach tens of thousands of books, more than a library holds, so a book
+    // warehouse buys them.
+    wpMulThenSubRice: 'Kho mua {n} đợt gạo, mỗi đợt {per} kg. Kho xuất đi {c} kg gạo.',
     wpMulThenSubBooks:
-      'Thư viện mua {n} thùng, mỗi thùng có {per} quyển sách. Thư viện cho mượn {c} quyển sách.',
+      'Kho sách mua {n} lô sách, mỗi lô có {per} quyển. Kho xuất đi {c} quyển sách.',
     wpMulThenSubSchool:
-      'Trường mua {n} thùng, mỗi thùng có {per} quyển sách. Trường phát cho học sinh {c} quyển sách.',
+      'Trường mua {n} lô sách, mỗi lô có {per} quyển. Trường phát cho học sinh {c} quyển sách.',
     wpDivShare: '{name} có {a} {item}. {name} chia đều cho {b} bạn.',
     wpDivBoxes: '{name} có {a} {item}. Mỗi hộp đựng được {b} {item}.',
     wpReduceTimes: 'Giảm {a} {unit} đi {b} lần thì được bao nhiêu {unit}?',
@@ -92,7 +96,8 @@ export const arithmeticWordProblemStrings = {
     wpSubGive: '{name} has {a} {item}. {name} gives {b} {item} to a friend.',
     wpSubGiveOut: '{name} has {a} {item}. {name} ships out {b} {item}.',
     wpSubGiveLend: '{name} has {a} {item}. {name} lends out {b} {item}.',
-    wpSubGiveHandout: '{name} has {a} {item}. {name} gives {b} {item} to its students.',
+    wpSubGiveHandout:
+      '{name} has {a} {item}. {name} gives {b} {item} to children in the highlands.',
     wpTwoStepAdd: '{name} has {a} {item}. {name} buys {b} more {item}, then buys {c} more {item}.',
     wpTwoStepLeft:
       '{name} has {a} {item}. {name} buys {b} more {item}, then gives {c} {item} to a friend.',
@@ -101,7 +106,7 @@ export const arithmeticWordProblemStrings = {
     wpTwoStepLeftLend:
       '{name} has {a} {item}. {name} buys {b} more {item}, then lends out {c} {item}.',
     wpTwoStepLeftHandout:
-      '{name} has {a} {item}. {name} buys {b} more {item}, then gives {c} {item} to its students.',
+      '{name} has {a} {item}. {name} buys {b} more {item}, then gives {c} {item} to children in the highlands.',
     // What grows is harvested and what a factory ships is produced: none of
     // these owners buys its own goods.
     wpAddHaveHarvest: '{name} has {a} {item}. {name} harvests {b} more {item}.',
@@ -128,7 +133,7 @@ export const arithmeticWordProblemStrings = {
     wpStartUnknownAdd: '{name} bought {b} more {item} and now has {c} {item}.',
     wpStartUnknownSub: '{name} gave {b} {item} to a friend and now has {c} {item} left.',
     wpStartUnknownSubHandout:
-      '{name} handed out {b} {item} to students and now has {c} {item} left.',
+      '{name} gave {b} {item} to children in the highlands and now has {c} {item} left.',
     wpStartUnknownSubSell: '{name} sold {b} {item} and now has {c} {item} left.',
     wpCompare: '{name} has {a} {item}. {name2} has {b} {item}.',
     item_marble: 'marbles',
@@ -165,11 +170,11 @@ export const arithmeticWordProblemStrings = {
     wpMulTimesStudents:
       'School A has {a} students. School B has {b} times as many students as school A.',
     wpMulThenSubRice:
-      'The warehouse buys {n} sacks with {per} kg of rice in each. The warehouse ships out {c} kg of rice.',
+      'The warehouse buys {n} batches of rice, {per} kg in each batch. The warehouse ships out {c} kg of rice.',
     wpMulThenSubBooks:
-      'The library buys {n} crates with {per} books in each. The library lends out {c} books.',
+      'The book warehouse buys {n} lots of books, {per} books in each lot. The warehouse ships out {c} books.',
     wpMulThenSubSchool:
-      'The school buys {n} crates with {per} books in each. The school gives {c} books to its students.',
+      'The school buys {n} lots of books, {per} books in each lot. The school gives {c} books to its students.',
     wpDivShare: '{name} has {a} {item}. {name} shares them equally among {b} friends.',
     wpDivBoxes: '{name} has {a} {item}. Each box holds {b} {item}.',
     wpReduceTimes: 'Reduce {a} {unit} by {b} times. How many {unit} is that?',

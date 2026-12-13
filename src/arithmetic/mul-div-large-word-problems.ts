@@ -1,7 +1,7 @@
 // Word problems (phase 11): 4-5 digit mul/div, money change, compare results, chain
-// operators. Big-number contexts only (kho / thư viện / trường) — never one child's
-// marbles or sweets. Money amounts are prices in đồng, not counts. The chain T3
-// form (a + b × c) is the left-to-right trap: multiply first.
+// operators. Big-number contexts only (kho, kho sách, a library up to 10 000 books) —
+// never one child's marbles or sweets. Money amounts are prices in đồng, not counts. The chain T3 form
+// (a + b × c) is the left-to-right trap: multiply first.
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { optionsFrom, pickName } from '../reasoning/reasoning-distractors';
@@ -9,24 +9,25 @@ import type { ReasoningGenerator } from '../reasoning/reasoning-types';
 import { arithmeticItem, numberStep, ref } from './arithmetic-distractors';
 import { RANGE_10000, RANGE_100000 } from './arithmetic-ranges';
 import { countMulCarries, countSubBorrows } from './carry-count';
+import { LARGE_THEN_SUB, LARGE_TIMES_4D, LARGE_TIMES_5D } from './mul-3d-word-problems';
 import { mulChainOperators } from './mul-chain-operators-generator';
-import { BIG_THEN_SUB, BIG_TIMES } from './mul-div-word-problems';
 import { pickMulPair } from './mul-generators';
 
-/** One step: one warehouse / library / school has a, another has b times as many. */
+/** One step: one warehouse or library has a, another has b times as many. */
 function mulTimesLarge(rng: Rng, tier: SkillTier) {
   const cap = tier === 1 ? RANGE_10000 : RANGE_100000;
   const [a, b] = pickMulPair(rng, cap, tier);
-  const ctx = pick(rng, BIG_TIMES);
+  const ctx = pick(rng, tier === 1 ? LARGE_TIMES_4D : LARGE_TIMES_5D);
   return arithmeticItem('mul-div-large-wp', tier, ref(ctx.story, { a, b }), [
     numberStep(ref(ctx.ask), a * b),
   ]);
 }
 
-/** Two steps: a warehouse / library / school buys n boxes with the same count, then
- *  uses c up. Step 1 asks how much was bought in all (a single purchase). */
+/** Two steps: a warehouse or a book warehouse buys n batches or lots with the same
+ *  count, then ships c out but never all of it, so something is left. Step 1 asks how
+ *  much was bought in all (a single purchase). */
 function mulThenSubLarge(rng: Rng, tier: SkillTier, wantZero: boolean) {
-  const ctx = pick(rng, BIG_THEN_SUB);
+  const ctx = pick(rng, LARGE_THEN_SUB);
   const cap = tier === 1 ? RANGE_10000 : RANGE_100000;
   for (let t = 0; t < 500; t++) {
     const per = tier === 1 ? randInt(rng, 1001, 4999) : randInt(rng, 10001, 49999);
@@ -34,6 +35,7 @@ function mulThenSubLarge(rng: Rng, tier: SkillTier, wantZero: boolean) {
     const total = per * n;
     if (total >= cap) continue;
     const c = randInt(rng, 10, total);
+    if (c === total) continue;
     const carries = countMulCarries(per, n) + countSubBorrows(total, c);
     if (wantZero && carries !== 0) continue;
     if (!wantZero && carries < 1) continue;
@@ -64,13 +66,23 @@ function mulThenSubLarge(rng: Rng, tier: SkillTier, wantZero: boolean) {
   );
 }
 
+/** What one of each thing costs in a shop, in thousands of đồng. */
+const PRICE_THOUSANDS = {
+  'i:notebook': [5, 15],
+  'i:pen': [3, 15],
+  'i:cake': [5, 20],
+  'i:book': [10, 20],
+} as const;
+const PRICED_ITEMS = Object.keys(PRICE_THOUSANDS) as (keyof typeof PRICE_THOUSANDS)[];
+
 /** Two steps: buy n of the same school item, pay a round amount, get the change.
  *  Step 1 asks how much was spent in all; step 2 asks for the change. */
 function moneyChange(rng: Rng) {
   const name = pickName(rng);
-  const item = pick(rng, ['i:notebook', 'i:pen', 'i:cake', 'i:book'] as const);
+  const item = pick(rng, PRICED_ITEMS);
+  const [least, most] = PRICE_THOUSANDS[item];
   for (let t = 0; t < 500; t++) {
-    const per = randInt(rng, 2, 20) * 1000;
+    const per = randInt(rng, least, most) * 1000;
     const n = randInt(rng, 2, 9);
     const total = per * n;
     if (total >= RANGE_100000) continue;
@@ -86,9 +98,9 @@ function moneyChange(rng: Rng) {
   return arithmeticItem(
     'mul-div-large-wp',
     3,
-    ref('wpMoneyChange', { name, item: 'i:notebook', paid: 50000, n: 2, per: 3000 }),
-    [numberStep(ref('askSpent'), 6000), numberStep(ref('askChange'), 44000)],
-    [6000],
+    ref('wpMoneyChange', { name, item: 'i:notebook', paid: 50000, n: 2, per: 5000 }),
+    [numberStep(ref('askSpent'), 10000), numberStep(ref('askChange'), 40000)],
+    [10000],
   );
 }
 

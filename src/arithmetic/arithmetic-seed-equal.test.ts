@@ -24,23 +24,23 @@ function digest(skillId: string): string {
 const PINS: Readonly<Record<string, string>> = {
   'add-sub-mental-round': '1318911c', // M7: second shape (pickForm draw)
   'add-sub-1000': '1230bdbe',
-  'add-sub-1000-wp': '769683cb', // owner-range table: owner follows the largest number
+  'add-sub-1000-wp': 'e590f5f1', // owner-range table: owner follows the largest number
   'add-sub-1000-chain': '0d783cfa', // M7: second shape (pickForm draw)
   'add-4digit': 'ff839944',
   'sub-4digit': '920b9ee1',
-  'add-sub-10000-wp': '39a0d370', // owner-range table: owner follows the largest number
+  'add-sub-10000-wp': '74bfc6a6', // owner-range table: owner follows the largest number
   'add-5digit': '4c5c166d',
   'sub-5digit': 'fbd71b40',
-  'add-sub-100000-wp': 'c55284c9', // owner-range table: owner follows the largest number
+  'add-sub-100000-wp': '81a4a7bc', // owner-range table: owner follows the largest number
   'add-sub-find-error': '5610e557',
   'add-missing-digit': '64a72bc7', // M7: second shape (pickForm draw)
   'mul-2d-1d': 'a818c2f3',
   'mul-tens-mental': '42225283',
-  'mul-2d-1d-wp': 'be95ff5b', // R336: class drops 'i:pen' (not in ALL_NOUNS)
+  'mul-2d-1d-wp': '6d78c075', // R336: class drops 'i:pen' (not in ALL_NOUNS)
   'div-2d-1d': '317b7d06',
   'div-2d-1d-remainder': '911933a5',
   'div-tens-mental': 'f1322ec2',
-  'div-2d-1d-wp': 'd1848c17',
+  'div-2d-1d-wp': '89a4f375',
   'mul-3d-1d': 'a43569da',
   'mul-hundreds-mental': '6a66437f',
   'mul-3d-1d-wp': '763bc317',
@@ -57,13 +57,13 @@ const PINS: Readonly<Record<string, string>> = {
   'mul-5d-1d': 'c56d74ed',
   'div-5d-1d': '69d91561',
   'div-5d-1d-remainder': 'f6ff72e2',
-  'mul-div-large-wp': '178b6e04',
+  'mul-div-large-wp': 'b40f2541',
   'mul-chain-operators': 'e7a2f7d9', // M7: second shape (pickForm draw)
   'add-sub-bug-choice': 'e91ec232',
   'add-sub-true-false': '2f3eb1e9',
   'add-sub-compare-estimate': 'dd0b3a19',
   'add-sub-number-line': 'bef9135d', // M7: second shape (pickForm draw)
-  'add-sub-bar-model-wp': 'd3c86ffc', // owner-range table: name/noun drawn before branch, collective re-picks
+  'add-sub-bar-model-wp': 'b2a008f8', // owner-range table: name/noun drawn before branch, collective re-picks
   'add-sub-column': '76ffd1db',
   'add-sub-match': 'bef8c83b', // M7: second shape (pickForm draw)
   'add-sub-10000-bug-choice': '8b13129b',

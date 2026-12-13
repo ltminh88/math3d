@@ -1,6 +1,6 @@
-// 3-digit mul word problems (split from mul-div-word-problems.ts, R328 —
-// no behavior change): a warehouse / library / school buys boxes, then uses
-// some up (two steps), or has b times as much as another (one step).
+// 3-digit mul word problems: a warehouse buys rice in batches, a book warehouse or a
+// school buys books in lots, then ships or hands some out (two steps), or one warehouse,
+// library or school has b times as much as another (one step).
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { ReasoningGenerator } from '../reasoning/reasoning-types';
@@ -11,24 +11,40 @@ import { pickMulPair } from './mul-generators';
 
 /** A big-number two-step context: the story key, the step-1 key (which asks how much
  *  was bought in all — one purchase only, so never "Sau lần mua thứ nhất"), and the
- *  `i:` item for the generic final step. Exported for the phase-11 large word
- *  problems, which reuse the same contexts. */
-export const BIG_THEN_SUB = [
-  { story: 'wpMulThenSubRice', askFirst: 'askTotalBoughtRice', item: 'i:riceKg' },
-  { story: 'wpMulThenSubBooks', askFirst: 'askTotalBoughtBooks', item: 'i:book' },
-  { story: 'wpMulThenSubSchool', askFirst: 'askTotalBoughtSchool', item: 'i:book' },
-] as const;
+ *  `i:` item for the generic final step. */
+const RICE_THEN_SUB = {
+  story: 'wpMulThenSubRice',
+  askFirst: 'askTotalBoughtRice',
+  item: 'i:riceKg',
+} as const;
+const BOOKS_THEN_SUB = {
+  story: 'wpMulThenSubBooks',
+  askFirst: 'askTotalBoughtBooks',
+  item: 'i:book',
+} as const;
+const SCHOOL_THEN_SUB = {
+  story: 'wpMulThenSubSchool',
+  askFirst: 'askTotalBoughtSchool',
+  item: 'i:book',
+} as const;
+const BIG_THEN_SUB = [RICE_THEN_SUB, BOOKS_THEN_SUB, SCHOOL_THEN_SUB] as const;
 
-/** A big-number "gấp n lần" context: the story key and its step key. Exported for
- *  the phase-11 large word problems, which reuse the same contexts. */
-export const BIG_TIMES = [
-  { story: 'wpMulTimesRice', ask: 'askTotalRice' },
-  { story: 'wpMulTimesBooks', ask: 'askTotalBooks' },
-  { story: 'wpMulTimesStudents', ask: 'askTotalStudents' },
-] as const;
+/** A big-number "gấp n lần" context: the story key and its step key. */
+const RICE_TIMES = { story: 'wpMulTimesRice', ask: 'askTotalRice' } as const;
+const BOOKS_TIMES = { story: 'wpMulTimesBooks', ask: 'askTotalBooks' } as const;
+const STUDENTS_TIMES = { story: 'wpMulTimesStudents', ask: 'askTotalStudents' } as const;
+const BIG_TIMES = [RICE_TIMES, BOOKS_TIMES, STUDENTS_TIMES] as const;
 
-/** Two steps: a warehouse / library / school buys n boxes with the same count, then
- *  uses c up. Step 1 asks how much was bought in all (a single purchase). */
+/** The contexts of the 4–5 digit word problems: a school counts a few thousand at
+ *  most, so it sits out the numbers that reach tens of thousands, and a library holds
+ *  at most 10 000 books, so it sits out the 5-digit ones. */
+export const LARGE_THEN_SUB = [RICE_THEN_SUB, BOOKS_THEN_SUB] as const;
+export const LARGE_TIMES_4D = [RICE_TIMES, BOOKS_TIMES] as const;
+export const LARGE_TIMES_5D = [RICE_TIMES] as const;
+
+/** Two steps: a warehouse / book warehouse / school buys n batches or lots with the
+ *  same count, then gives c out but never all of it, so something is left. Step 1 asks
+ *  how much was bought in all (a single purchase). */
 function mulThenSub(rng: Rng, tier: SkillTier, wantZero: boolean) {
   const ctx = pick(rng, BIG_THEN_SUB);
   for (let t = 0; t < 500; t++) {
@@ -37,6 +53,7 @@ function mulThenSub(rng: Rng, tier: SkillTier, wantZero: boolean) {
     const total = per * n;
     if (total > RANGE_999) continue;
     const c = randInt(rng, 10, total);
+    if (c === total) continue;
     const carries = countMulCarries(per, n) + countSubBorrows(total, c);
     if (wantZero && carries !== 0) continue;
     if (!wantZero && carries < 1) continue;
