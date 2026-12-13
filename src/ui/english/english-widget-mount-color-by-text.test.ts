@@ -27,7 +27,7 @@ const item: ColorByTextItem = {
 };
 
 describe('color-by-text widget text', () => {
-  it('the run speaker reads the sentence; the sentence and choices gloss their LOOK words', () => {
+  it('the run speaker reads the sentence; the choices gloss their LOOK words', () => {
     expect(speakTextFor(item)).toBe('The cat is orange.');
     const words = glossesFor(item).map((g) => g.word);
     expect(words).toContain('cat');

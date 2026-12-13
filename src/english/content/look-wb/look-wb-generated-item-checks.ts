@@ -147,10 +147,10 @@ export function oneAnswerProblems(item: EnglishItem): string[] {
     case 'color-by-text': {
       const colorWords = item.colors.map((color) => color.word);
       const objectWords = item.objects.map((object) => object.word);
-      need(item.colors.length >= 3, 'fewer than 3 colors');
+      need(item.colors.length === 3, 'not exactly 3 colors');
       need(distinct(colorWords), 'two colors say the same');
       need(distinct(item.colors.map((color) => color.picture)), 'two colors look the same');
-      need(item.objects.length >= 3, 'fewer than 3 objects');
+      need(item.objects.length === 3, 'not exactly 3 objects');
       need(distinct(objectWords), 'two objects say the same');
       need(distinct(item.objects.map((object) => object.picture)), 'two objects look the same');
       need(!pairsLookAlike(objectWords), 'two objects look alike');
