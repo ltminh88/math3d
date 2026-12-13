@@ -63,6 +63,7 @@ export const COMPARE_CONTEXTS: readonly CompareContext[] = [
     lesson: 'T1 B39',
     askTimes: 'askTimesGiftBox',
     askMore: 'askMoreGiftBox',
+    max: 20,
   },
   {
     key: 'wpCompareDesks',

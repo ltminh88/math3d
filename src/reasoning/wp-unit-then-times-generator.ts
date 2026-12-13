@@ -1,6 +1,7 @@
 // "boxes equal boxes hold total; how many in m such boxes?" (KNTT T1 B28): total : boxes × m.
 // Same tier shape as the other two-step word problems (word-problem-generators.ts).
 import { pick, randInt } from '../learning/seeded-rng';
+import { BOX_ITEM_MAX, itemsWithin } from '../arithmetic/word-problem-noun-pools';
 import { BIG_FRUIT, nounsWithinCap, poolCap } from './child-noun-caps';
 import {
   expressionChoiceStep,
@@ -32,7 +33,15 @@ export const wpUnitThenTimes: ReasoningGenerator = (rng, tier) => {
   const low = ctx.minUnit ?? 2;
   const unit = randInt(rng, low, Math.max(low, top));
   const total = boxes * unit;
-  const item = pick(rng, ctx.who ? nounsWithinCap(ctx.nouns, total) : ctx.nouns);
+  // A box holds no more than its cap of a thing (no balls in a box, at most 20
+  // cakes, 29 big fruit); 30 or more big fruit go in a crate instead.
+  const boxNouns = itemsWithin(ctx.nouns, unit, BOX_ITEM_MAX);
+  const crateNouns =
+    unit >= CRATE_FROM && ctx.crateKey
+      ? BIG_FRUIT.filter((n) => ctx.nouns.includes(n) && !boxNouns.includes(n))
+      : [];
+  const pool = [...boxNouns, ...crateNouns];
+  const item = pick(rng, ctx.who ? nounsWithinCap(pool, total) : pool);
   const crateKey = unit >= CRATE_FROM && BIG_FRUIT.includes(item) ? ctx.crateKey : undefined;
   const story = ref(crateKey ?? ctx.key, {
     ...(ctx.who ? { who: pickName(rng) } : {}),
