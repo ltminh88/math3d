@@ -4,17 +4,11 @@
 import { BOX_ITEM_MAX, itemsWithin } from '../arithmetic/word-problem-noun-pools';
 import { pick, randInt } from '../learning/seeded-rng';
 import { BIG_FRUIT, nounsWithinCap, poolCap } from './child-noun-caps';
-import {
-  expressionChoiceStep,
-  numberStep,
-  pickName,
-  reasoningItem,
-  ref,
-} from './reasoning-distractors';
+import { numberStep, pickName, reasoningItem, ref } from './reasoning-distractors';
 import { MAX_NUMBER, TIER_RANGES } from './reasoning-ranges';
 import type { ReasoningGenerator } from './reasoning-types';
 import { WP_UNIT_THEN_TIMES } from './word-problem-contexts';
-import { PICK_EXPR, tiered } from './word-problem-generators';
+import { pickExprStep, tiered } from './word-problem-generators';
 
 /** From this many big fruit to a box, a shop or a storeroom packs them in crates. */
 const CRATE_FROM = 30;
@@ -55,17 +49,11 @@ export const wpUnitThenTimes: ReasoningGenerator = (rng, tier) => {
     tier,
     numberStep(ref(crateKey ? 'askUnitCrate' : 'askUnit', { item }), unit),
     () =>
-      expressionChoiceStep(
-        rng,
-        PICK_EXPR,
-        `${total} : ${boxes} × ${m}`,
-        [
-          { value: `${total} : ${boxes}`, misconception: 'one-step-only' },
-          { value: `${total} + ${m}`, misconception: 'add-instead-of-times' },
-          { value: `${total} × ${boxes} : ${m}`, misconception: 'wrong-inverse' },
-        ],
-        { dropEqualValue: true },
-      ),
+      pickExprStep(rng, `${total} : ${boxes} × ${m}`, [
+        { value: `${total} : ${boxes}`, misconception: 'one-step-only' },
+        { value: `${total} + ${m}`, misconception: 'add-instead-of-times' },
+        { value: `${total} × ${boxes} : ${m}`, misconception: 'wrong-inverse' },
+      ]),
     numberStep(ref(crateKey ? 'askTotalCrate' : 'askTotal', { m, item }), unit * m),
   );
   return reasoningItem('wp-unit-then-times', tier, story, steps, [unit, unit * m]);

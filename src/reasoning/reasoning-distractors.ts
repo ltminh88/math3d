@@ -94,11 +94,9 @@ export function expressionChoiceStep(
   opts?: { dropEqualValue?: boolean },
 ): ReasoningStep {
   const label = (text: string): PromptRef => ({ key: 'expr', params: { text } });
+  const answer = opts?.dropEqualValue ? evalExpr(correct) : Number.NaN;
   const kept = opts?.dropEqualValue
-    ? candidates.filter((c) => {
-        const answer = evalExpr(correct);
-        return Number.isNaN(answer) || evalExpr(c.value) !== answer;
-      })
+    ? candidates.filter((c) => Number.isNaN(answer) || evalExpr(c.value) !== answer)
     : candidates;
   return { kind: 'choice', prompt, options: optionsFrom(rng, correct, kept, label) };
 }

@@ -1,10 +1,9 @@
-// Round-2 realism for the reasoning word problems: every pick-expression choice
+// Realism for the reasoning word problems (containers and hints): every pick-expression choice
 // has exactly one right answer; the first question of a chairs/packing frame uses
 // the frame's verb; a basket statement holds fruit only, at most 40; a box holds
 // no more than its cap, a gift box at most 20. Every expectation is written by
 // hand. 2000 seeds × 3 tiers.
 import { describe, expect, it } from 'vitest';
-import { BOX_ITEM_MAX } from '../arithmetic/word-problem-noun-pools';
 import { mulberry32 } from '../learning/seeded-rng';
 import { evalExpr } from './expression-eval';
 import { inLanguage, SEEDS, sweep, TIERS, whereOf } from './realism-sweep-test-helpers';
@@ -24,6 +23,14 @@ const PICK_EXPR_SKILLS = [
 ] as const;
 
 const FRUIT = ['i:apple', 'i:orange', 'i:banana', 'i:mango'];
+/** What one box holds at most, written by hand: 20 cakes, 29 of a big fruit. */
+const BOX_CAP: Readonly<Record<string, number>> = {
+  'i:cake': 20,
+  'i:apple': 29,
+  'i:orange': 29,
+  'i:mango': 29,
+  'i:banana': 29,
+};
 /** A gift box holds at most 20 things (a small box, like a desk). */
 const GIFT_BOX_MAX = 20;
 /** Crate stories, where the box cap does not apply (the things go in a crate). */
@@ -120,7 +127,7 @@ describe('basket statements hold fruit only, at most 40', () => {
 });
 
 describe('boxes hold no more than their cap', () => {
-  it('wp-unit-then-times: a box holds at most BOX_ITEM_MAX of a thing, never a ball', () => {
+  it('wp-unit-then-times: a box holds at most its hand-written cap, never a ball', () => {
     let boxes = 0;
     for (const item of sweep('wp-unit-then-times')) {
       if (CRATE_KEYS.includes(item.story.key)) continue;
@@ -128,7 +135,7 @@ describe('boxes hold no more than their cap', () => {
       const noun = String(item.story.params?.item);
       const unit = Number(item.story.params?.total) / Number(item.story.params?.boxes);
       expect(noun, whereOf(item)).not.toBe('i:ball');
-      const cap = BOX_ITEM_MAX[noun];
+      const cap = BOX_CAP[noun];
       if (cap !== undefined) expect(unit, whereOf(item)).toBeLessThanOrEqual(cap);
     }
     expect(boxes, 'wp-unit-then-times box stories').toBeGreaterThan(1000);

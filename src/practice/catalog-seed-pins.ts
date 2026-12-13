@@ -22,7 +22,7 @@
 // classes, shops, desks and baskets their own ranges, move 30+ big fruit and a 40+
 // count-down into crates, cut the rope in metres, let the family eat food only and give
 // the add frames their own last question.
-// Re-pinned for reasoning round-2 realism: pick-expression traps never equal the right
+// Re-pinned for reasoning realism (containers and hints): pick-expression traps never equal the right
 // value, chairs/packing frames ask with their own verb first, basket statements hold
 // fruit only at most 40, boxes hold at most their cap and gift boxes at most 20.
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
