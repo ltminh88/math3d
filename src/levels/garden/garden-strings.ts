@@ -54,6 +54,8 @@ const define = (defineFn: typeof defineStrings) =>
       hintStoryRead: 'Đọc lại đề nhé. Lúc đầu có tất cả bao nhiêu? Sau đó chuyện gì xảy ra?',
       hintStoryEat:
         'Có {n} túi, mỗi túi {p}. Tìm xem có tất cả bao nhiêu trước, rồi bớt đi số đã ăn.',
+      hintStoryBox:
+        'Có {n} hộp, mỗi hộp {p}. Tìm xem có tất cả bao nhiêu trước, rồi bớt đi số đã ăn.',
       hintStoryShare: 'Gộp số của hai lớp lại trước (viết trong ngoặc), rồi chia đều cho {n} nhóm.',
       hintStoryShareFriends:
         'Gộp số của hai bạn lại trước (viết trong ngoặc), rồi chia đều cho {n} bạn.',
@@ -122,6 +124,7 @@ const define = (defineFn: typeof defineStrings) =>
       hintAfterPart: '{part} = {value} is done. What is left: {calc}',
       hintStoryRead: 'Read it again: how many in all, and then what happens to them?',
       hintStoryEat: '{n} bags of {p}: find how many in all first, then take away what was eaten.',
+      hintStoryBox: '{n} boxes of {p}: find how many in all first, then take away what was eaten.',
       hintStoryShare:
         'Put both classes together first (use brackets), then share among {n} groups.',
       hintStoryShareFriends:
