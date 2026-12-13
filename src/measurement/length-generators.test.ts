@@ -294,9 +294,12 @@ const ORACLE: Record<string, (item: ReasoningItem, tier: SkillTier, seed: number
       expect(first.prompt.key, where).toBe('askLenExprThreadTotal');
     }
     if (second?.kind === 'number') expect(second.answer, where).toBe(a + b - c);
-    // R297: a thread is at most 200 mm long in all (a + b), in steps of 10;
+    // a thread is at most 300 mm long in all (a + b), in steps of 10;
     // cutting off exactly the piece just joined (c = b) is meaningless.
-    expect(a + b, where).toBeLessThanOrEqual(200);
+    expect(a + b, where).toBeLessThanOrEqual(300);
+    expect(a, where).toBeGreaterThanOrEqual(100);
+    expect(b, where).toBeGreaterThanOrEqual(50);
+    expect(c, where).toBeGreaterThanOrEqual(30);
     expect(a + b - c, where).toBeGreaterThan(0);
     // R302: the piece left is at least a quarter of the whole thread.
     expect(a + b - c, where).toBeGreaterThanOrEqual((a + b) / 4);

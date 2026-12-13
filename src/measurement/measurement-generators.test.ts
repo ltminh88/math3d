@@ -729,7 +729,7 @@ describe('measurement generators', () => {
         'squareAreaTile',
         'squareAreaCard',
         'squareFromRect',
-        'squareFromRectTile',
+        'squareFromRectPaper',
         'squareFromPerim',
       ],
     };
@@ -794,9 +794,9 @@ describe('measurement generators', () => {
     // The egg share range is capped at 50 (reviewer: 40–60) so two eggs stay
     // ≤ 100, the skill's number cap.
     expect(PACKET_OBJECTS.map((o) => [o.item, o.lo, o.hi])).toEqual([
-      ['i:candyBag', 10, 90],
-      ['i:cookieBag', 10, 90],
-      ['i:seedBag', 10, 90],
+      ['i:candyBag', 30, 90],
+      ['i:cookieBag', 30, 90],
+      ['i:seedBag', 30, 90],
       ['i:noodleBag', 65, 85],
     ]);
     expect(SHARE_OBJECTS.map((o) => [o.item, o.lo, o.hi])).toEqual([
