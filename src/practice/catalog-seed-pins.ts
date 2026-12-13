@@ -60,7 +60,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'unknown-add-sub-wp': '0776e8f2',
   'unknown-mul-div-wp': 'd66312ef',
   'geo-midpoint-length': '5cfe02cf',
-  'wp-times-then-sub': '6b40e236', // owner-range table: named child holds at most 40
+  'wp-times-then-sub': '62780180', // owner-range table: named child holds at most 40
   'wp-divide-then-sub': '15bdccb6', // owner-range table: named child holds at most 40
   'meas-gram-calc': 'dd39febf',
   'meas-ml-calc': '881a1499',

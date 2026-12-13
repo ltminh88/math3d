@@ -104,7 +104,7 @@ export const wpTimesThenSub: ReasoningGenerator = (rng, tier) => {
         { value: `${a} × ${n} + ${a}`, misconception: 'wrong-step' },
         { value: `${a} − ${n}`, misconception: 'wrong-step' },
       ]),
-    numberStep(ref('askLeftOverWho', { who: who2, item }), a * n - a),
+    numberStep(ref(ctx.askLast ?? 'askLeftOverWho', { who: who2, item }), a * n - a),
   );
   return reasoningItem('wp-times-then-sub', tier, story, steps, [a * n, a * n - a]);
 };

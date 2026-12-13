@@ -39,7 +39,7 @@ const WORDS: Readonly<Record<Verb, Readonly<Record<Language, Readonly<Record<str
         any: /\bgets?\b|\bgot\b|\bstock\b|\bbrought in\b/,
         gets: /\bgets [\d  ]+ more\b|\bgot [\d  ]+ more\b/,
         afterOne: /^After new stock comes in, /,
-        afterFirst: /^After the first stock comes in, /,
+        afterFirst: /^After the first delivery, /,
         need: /^How many more .+ does .+ need to get\?$/,
         bar: /^The part brought in$/,
       },
@@ -204,7 +204,7 @@ describe('word-problem owner verbs', () => {
       [
         ask('askAfterFirstRestock', { name: 'o:bookshop_mid', item: 'i:pen' }),
         'Sau lần nhập thứ nhất, nhà sách có tất cả bao nhiêu cái bút?',
-        'After the first stock comes in, how many pens does the bookshop have in all?',
+        'After the first delivery, how many pens does the bookshop have in all?',
       ],
       [
         ask('wpMissingAddendNeed', { ...shop, a: 450, c: 600 }),

@@ -35,6 +35,7 @@ export const WORD_PROBLEM_CONTEXT_VI = {
     '{who1} xếp được {a} {item} vào hộp. Số {item} của {who2} bằng số {item} của {who1} giảm đi {n} lần. Số {item} {who1} đem tặng bạn bằng số {item} của {who2}.',
   // Two friends, not a family: the question names the child left with the things.
   askLeftOverWho: 'Hỏi {who} còn lại bao nhiêu {item}?',
+  askLeftOverChairs: 'Hỏi {who} còn bao nhiêu {item} chưa cất?',
   // Two more frames each way (picking, making).
   wpMoreThenTotalHarvest:
     '{who1} hái được {a} {item}. {who2} hái được nhiều hơn {who1} {d} {item}.',
@@ -117,8 +118,9 @@ export const WORD_PROBLEM_CONTEXT_EN: Record<keyof typeof WORD_PROBLEM_CONTEXT_V
   wpDivideThenSubMake:
     '{who1} makes {a} {item}. {who2} has {who1}’s number of {item} divided by {n}. {who1} brings as many {item} as {who2} has to the class party.',
   wpDivideThenSubPack:
-    '{who1} packs {a} {item} into a box. {who2} has {who1}’s number of {item} divided by {n}. {who1} gives friends as many {item} as {who2} has.',
+    '{who1} packs {a} {item} into a box. {who2} has {who1}’s number of {item} divided by {n}. {who1} gives away as many {item} as {who2} has.',
   askLeftOverWho: 'How many {item} does {who} have left?',
+  askLeftOverChairs: 'How many {item} has {who} not put away yet?',
   wpMoreThenTotalHarvest: '{who1} picks {a} {item}. {who2} picks {d} more {item} than {who1}.',
   wpLessThenTotalHarvest: '{who1} picks {a} {item}. {who2} picks {d} fewer {item} than {who1}.',
   wpMoreThenTotalMake: '{who1} makes {a} {item}. {who2} makes {d} more {item} than {who1}.',

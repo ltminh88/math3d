@@ -136,6 +136,14 @@ describe('two-child word-problem realism', () => {
       asked++;
       const name = String(item.story.params?.[who]);
       const [nounVi, nounEn] = NOUNS[String(item.story.params?.item)] ?? ['?', '?'];
+      // Chairs a child set out are not the child's own: ask how many are still out.
+      if (item.story.key.endsWith('Chairs')) {
+        expect(vi.at(-1), where).toBe(`Hỏi ${name} còn bao nhiêu ${nounVi} chưa cất?`);
+        expect(textsOf(item, 'en').at(-1), where).toBe(
+          `How many ${nounEn} has ${name} not put away yet?`,
+        );
+        return;
+      }
       expect(vi.at(-1), where).toBe(`Hỏi ${name} còn lại bao nhiêu ${nounVi}?`);
       expect(textsOf(item, 'en').at(-1), where).toBe(`How many ${nounEn} does ${name} have left?`);
     });

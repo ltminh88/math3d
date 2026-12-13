@@ -39,9 +39,9 @@ function oneStep(rng: Rng, tier: SkillTier, maxSum: number, skillId: string) {
   ] as const);
   const addPair = () => pickAddPair(rng, maxSum, tier);
   const subPair = () => pickSubPairNoEqual(rng, maxSum, tier);
-  // Numbers first: the owner follows the largest number — any number
-  // (operands, result or the answer itself) counts —, holds at least the
-  // amount the story says it has, and moves no less than its size deals in.
+  // Numbers first: the owner follows the largest number (operands, result or the
+  // answer itself), holds at least the amount the story says it has, and moves no
+  // less than its size deals in.
   const has = (a: number, b: number): StorySpan => ({ max: a + b, holding: a, moved: b });
   if (frame === 'missingAddend') {
     // A collective needs some number in all and is asked what it must buy or

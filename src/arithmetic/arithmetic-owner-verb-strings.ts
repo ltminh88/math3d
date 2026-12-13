@@ -34,8 +34,7 @@ export const arithmeticOwnerVerbStrings = {
       '{name} has {a} {item}. {name} gets {b} more {item}, then ships out {c} {item}.',
     wpStartUnknownAddRestock: '{name} got {b} more {item} and now has {c} {item}.',
     askAfterRestock: 'After new stock comes in, how many {item} does {name} have in all?',
-    askAfterFirstRestock:
-      'After the first stock comes in, how many {item} does {name} have in all?',
+    askAfterFirstRestock: 'After the first delivery, how many {item} does {name} have in all?',
     wpMissingAddendNeed: '{name} has {a} {item}. {name} needs {c} {item} in all.',
     askNeedBuy: 'How many more {item} does {name} need to buy?',
     askNeedRestock: 'How many more {item} does {name} need to get?',

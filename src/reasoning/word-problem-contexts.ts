@@ -23,6 +23,8 @@ export interface WpContext {
   readonly lesson: string;
   /** The frame names a single child (e.g. "Bạn Mai xếp …"), so the story carries a `who`. */
   readonly who?: true;
+  /** The last question when "còn lại" does not fit the frame (chairs set out are not owned). */
+  readonly askLast?: string;
 }
 
 export interface MoreLessContext extends WpContext {
@@ -62,7 +64,12 @@ export const WP_DIVIDE_THEN_ADD: readonly WpContext[] = [
 /** R8: the same a·n as wp-times-then-add, but B uses a (as many as A has): a·n − a. */
 export const WP_TIMES_THEN_SUB: readonly WpContext[] = [
   { key: 'wpTimesThenSub', nouns: USED_UP_NOUNS, lesson: 'T1 B24, B28' },
-  { key: 'wpTimesThenSubChairs', nouns: ['i:chair'], lesson: 'T1 B24' },
+  {
+    key: 'wpTimesThenSubChairs',
+    nouns: ['i:chair'],
+    lesson: 'T1 B24',
+    askLast: 'askLeftOverChairs',
+  },
   { key: 'wpTimesThenSubCakes', nouns: ['i:cake', 'i:candy'], lesson: 'T1 B24' },
   {
     key: 'wpTimesThenSubHarvest',
