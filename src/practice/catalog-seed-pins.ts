@@ -63,7 +63,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'meas-perimeter-square': '990f4673',
   'meas-area-count': 'af37b0d8',
   'meas-area-rect': '0e066df1',
-  'meas-area-square': 'fbfa9253',
+  'meas-area-square': '989d23e1',
   'meas-wp-fence': 'bc32903a',
   'unknown-add-sub-wp': '0776e8f2',
   'unknown-mul-div-wp': 'd66312ef',

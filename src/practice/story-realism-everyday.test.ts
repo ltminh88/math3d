@@ -159,13 +159,18 @@ describe('everyday realism of measurement, money, fraction, number and geometry 
     const seen = sweep('meas-area-square', renderMeasurementPrompt, (add, mark, story) => {
       mark(story.key);
       if (story.key === 'squareFromRectTile') add('rect tile framing still drawn');
-      if (story.key === 'squareFromRectPaper' && num(story, 'a') < 2)
-        add(`paper sheet short side ${num(story, 'a')} cm`);
+      if (story.key === 'squareFromRectPaper') {
+        if (num(story, 'a') === 1) mark('squareFromRectPaper1cm');
+        const side = Math.sqrt(2 * num(story, 'a') * num(story, 'b'));
+        if (!Number.isInteger(side))
+          add(`paper pair ${num(story, 'a')}x${num(story, 'b')} not square`);
+      }
       if (story.key === 'squareAreaTile' && num(story, 's') < 5)
         add(`square tile side ${num(story, 's')} cm`);
     });
     expect(seen.get('squareFromRectTile') ?? 0).toBe(0);
     expect(seen.get('squareFromRectPaper') ?? 0).toBeGreaterThan(0);
+    expect(seen.get('squareFromRectPaper1cm') ?? 0).toBeGreaterThan(0);
     expect(seen.get('squareAreaTile') ?? 0).toBeGreaterThan(0);
   });
 
