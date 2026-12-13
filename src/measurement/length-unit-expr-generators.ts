@@ -1,7 +1,8 @@
 // Length expressions with units (Math plan Phase 5): the `unit-expr` form of
 // `meas-len-add-sub` — two operations in one unit, two number steps. The mm
-// variant (a thread) adds then subtracts (multiples of 10, a ≥ 100 mm,
-// R297 — a thread hundreds of mm long is not a thread a child would hold);
+// variant (a thread) adds then subtracts (multiples of 10, a thread of
+// 100–200 mm, a joined piece of at least 50 mm, a cut piece of at least
+// 30 mm, the whole within 300 mm);
 // the cm variant joins two ropes then adds (each rope ≥ 10 cm, the joined
 // piece ≥ 10 cm, total ≤ 100, so the numbers stay child-sized). Both steps
 // are plain numbers — no choice options — so the form never offers a forced

@@ -50,7 +50,7 @@ export const measLenAddSubTier2 = (rng: Rng, tier: SkillTier, add: boolean): Len
     let ok = false;
     b = 0;
     while (!ok && guard < 100) {
-      const lo = Math.max(1, Math.ceil(aMm / 5 / perB));
+      const lo = Math.max(Math.ceil(50 / perB), Math.ceil(aMm / 5 / perB));
       const hi = Math.min(90, Math.floor((LENGTH_LADDER_MAX - aMm) / perB));
       b = randInt(rng, lo, Math.max(lo, hi));
       ok = lo <= hi && addFittingObjects(aMm, aMm + b * perB).length > 0;
@@ -68,12 +68,14 @@ export const measLenAddSubTier2 = (rng: Rng, tier: SkillTier, add: boolean): Len
     if (!ok) {
       a = bigUnit === 'cm' ? 10 : 2;
       aMm = a * MM_PER_UNIT[bigUnit];
-      b = Math.max(1, Math.ceil(aMm / 5 / perB));
+      b = Math.max(Math.ceil(50 / perB), Math.ceil(aMm / 5 / perB));
     }
   } else {
-    // R301: a subtraction leaves at least a quarter of the original.
+    // A subtraction leaves at least a quarter of the original, and the
+    // cut piece is at least 30 mm.
     const bMax = Math.floor((3 * aMm) / 4 / perB);
-    b = randInt(rng, 1, Math.max(1, Math.min(90, bMax)));
+    const cutLo = Math.ceil(30 / perB);
+    b = randInt(rng, cutLo, Math.max(cutLo, Math.min(90, bMax)));
   }
   const bMm = b * perB;
   const total = (add ? aMm + bMm : aMm - bMm) / MM_PER_UNIT[to];

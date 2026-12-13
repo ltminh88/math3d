@@ -32,6 +32,7 @@ function sweep(
     asks: PromptRef[],
     text: string,
     askTexts: string[],
+    item: ReturnType<typeof itemForSkill>,
   ) => void,
 ) {
   const wrong = new Set<string>();
@@ -47,6 +48,7 @@ function sweep(
         asks,
         render(item.story),
         asks.map(render),
+        item,
       );
     }
   expect([...wrong].sort()).toEqual([]);
@@ -66,6 +68,9 @@ describe('everyday realism of measurement, money, fraction, number and geometry 
         const aMm = num(story, 'a') * (MM[str(story, 'ua')] ?? 0);
         if (str(story, 'item') === 'i:thread' && aMm < 100) add(`thread ${aMm} mm`);
         if (str(story, 'ua') === 'cm' && num(story, 'a') < 10) add(`cm start ${num(story, 'a')}`);
+        const bMm = num(story, 'b') * (MM[str(story, 'ub')] ?? 0);
+        if (story.key === 'lenAddStory' && bMm < 50) add(`joined piece ${bMm} mm`);
+        if (story.key === 'lenSubStory' && bMm < 30) add(`cut piece ${bMm} mm`);
       }
       if (story.key === 'lenUnitExprMm') {
         if (num(story, 'a') < 100) add(`thread expr a=${num(story, 'a')}`);
@@ -123,7 +128,10 @@ describe('everyday realism of measurement, money, fraction, number and geometry 
         if (story.key === 'gramTotalLeft') {
           if (str(story, 'x') !== 'i:candyBag' || str(story, 'y') !== 'i:candyBag')
             add(`left story packets ${str(story, 'x')} / ${str(story, 'y')}`);
+          if (num(story, 'c') < 30) add(`plate sweets c=${num(story, 'c')} g`);
           if (!text.includes('g kẹo bày ra đĩa')) add(`left story: ${text}`);
+          if (!(askTexts[0] ?? '').includes('Cả hai gói kẹo'))
+            add(`left first ask: ${askTexts[0]}`);
           const ask = askTexts[askTexts.length - 1] ?? '';
           if (!ask.includes('gam kẹo')) add(`left ask: ${ask}`);
         }
@@ -138,6 +146,7 @@ describe('everyday realism of measurement, money, fraction, number and geometry 
       if (story.key === 'jugPour') {
         if (![5, 10, 15].includes(num(story, 'per'))) add(`spoon ${num(story, 'per')} ml`);
         if (!text.includes('si-rô')) add(`pour story: ${text}`);
+        if (!text.includes('Mẹ cho bé uống')) add(`syrup story: ${text}`);
         if (text.includes('cốc')) add(`pour story still pours cups: ${text}`);
       }
     });
@@ -149,12 +158,12 @@ describe('everyday realism of measurement, money, fraction, number and geometry 
   }, () => {
     const seen = sweep('meas-area-square', renderMeasurementPrompt, (add, mark, story) => {
       mark(story.key);
-      if (story.key === 'squareFromRectTile' && num(story, 'a') < 5)
-        add(`rect tile short side ${num(story, 'a')} cm`);
+      if (story.key === 'squareFromRectTile') add('rect tile framing still drawn');
       if (story.key === 'squareAreaTile' && num(story, 's') < 5)
         add(`square tile side ${num(story, 's')} cm`);
     });
-    expect(seen.get('squareFromRectTile') ?? 0).toBeGreaterThan(0);
+    expect(seen.get('squareFromRectTile') ?? 0).toBe(0);
+    expect(seen.get('squareFromRectPaper') ?? 0).toBeGreaterThan(0);
     expect(seen.get('squareAreaTile') ?? 0).toBeGreaterThan(0);
   });
 
@@ -204,16 +213,49 @@ describe('everyday realism of measurement, money, fraction, number and geometry 
       });
   });
 
-  it('meas-len-convert / mixed / order: a button or coin is never "dài …"', {
-    timeout: 20000,
+  it('every length form: a button or coin is never "dài …", a crayon is a cây bút sáp', {
+    timeout: 60000,
   }, () => {
-    for (const skill of ['meas-len-convert', 'meas-len-mixed', 'meas-len-order'])
-      sweep(skill, renderMeasurementPrompt, (add, _mark, story) => {
+    const skills = [
+      'meas-ruler-read',
+      'meas-mm-convert',
+      'meas-len-choose-unit',
+      'meas-len-compare',
+      'meas-len-ladder',
+      'meas-len-convert',
+      'meas-len-mixed',
+      'meas-len-order',
+      'meas-len-add-sub',
+    ];
+    for (const skill of skills)
+      sweep(skill, renderMeasurementPrompt, (add, _mark, story, _asks, text, askTexts) => {
         for (const key of ['item', 'x', 'y', 'z']) {
           const v = story.params?.[key];
           if (v === 'i:button' || v === 'i:coin') add(`${skill} ${story.key} names ${v}`);
         }
+        for (const t of [text, ...askTexts])
+          if (t.replaceAll('cây bút sáp', '').includes('bút sáp'))
+            add(`${skill} crayon wording: ${t}`);
       });
+  });
+
+  it('meas-gram: the tier-1 packet on the balance weighs at least 30 g', {
+    timeout: 20000,
+  }, () => {
+    let reads = 0;
+    sweep(
+      'meas-gram',
+      renderMeasurementPrompt,
+      (add, _mark, story, _asks, _text, _askTexts, item) => {
+        if (story.key !== 'balanceRead') return;
+        reads++;
+        const scene = item.scene as { kind: string; weights?: readonly number[] } | undefined;
+        const weights = scene?.kind === 'balance' ? (scene.weights ?? []) : [];
+        const grams = weights.reduce((sum, w) => sum + w, 0);
+        if (grams < 30) add(`tier-1 packet ${grams} g`);
+      },
+    );
+    expect(reads).toBeGreaterThan(50);
   });
 
   it('meas-len-choose-unit: the sentence starts with "Chiều dài của"', { timeout: 20000 }, () => {
@@ -240,6 +282,8 @@ describe('everyday realism of measurement, money, fraction, number and geometry 
         if (story.key === 'wpClass' && (num(story, 'count') < 24 || num(story, 'count') > 40))
           add(`class of ${num(story, 'count')}`);
         if (story.key === 'wpRead' && !text.startsWith('Câu chuyện có')) add(`read story: ${text}`);
+        if (story.key === 'wpPack' && str(story, 'item') === 'i:cake' && num(story, 'count') > 10)
+          add(`wpPack holds ${num(story, 'count')} cakes`);
         if (story.key === 'wpGive' || story.key === 'wpShare') {
           if (str(story, 'item') === 'i:cake') add(`${story.key} gives cakes`);
           if (BIG_FRUIT.has(str(story, 'item')) && num(story, 'count') > 20)
@@ -266,14 +310,13 @@ describe('everyday realism of measurement, money, fraction, number and geometry 
 
   it('num-expand-100000: An wrote it, so ask whether An wrote it right', { timeout: 20000 }, () => {
     let verdicts = 0;
-    sweep('num-expand-100000', renderNumbersPrompt, (add, _mark, story, asks, _text, askTexts) => {
+    sweep('num-expand-100000', renderNumbersPrompt, (add, _mark, _story, asks, _text, askTexts) => {
       asks.forEach((ask, i) => {
         if (ask.key === 'isAnTrue') {
           verdicts++;
           if (askTexts[i] !== 'Bạn An viết đúng hay sai?') add(`verdict ask: ${askTexts[i]}`);
         }
       });
-      void story;
     });
     expect(verdicts).toBeGreaterThan(20);
   });

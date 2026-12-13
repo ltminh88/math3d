@@ -79,16 +79,13 @@ export const measAreaSquare: GeoGenerator = (rng, tier) => {
     const [a, b] = pick(rng, DOUBLE_TO_SQUARE);
     const red = a * b;
     const side = Math.round(Math.sqrt(2 * red));
-    // The same pair as a card or a paper sheet; as a tile only when the
-    // short side is at least 5 cm — a 2 cm × 1 cm "tile" is a card.
-    const framing = pick(
-      rng,
-      a >= 5 ? (['card', 'paper', 'tile'] as const) : (['card', 'paper'] as const),
-    );
+    // The same pair as a card or a paper sheet — never a tile: the only
+    // pair a tile could name is 5 cm × 10 cm, and no real tile is that
+    // small.
+    const framing = pick(rng, ['card', 'paper'] as const);
     const askKeys = {
       card: ['askRedArea', 'askYellowArea', 'askYellowSide'],
       paper: ['askRedPaperArea', 'askYellowPaperArea', 'askYellowPaperSide'],
-      tile: ['askRedTileArea', 'askYellowTileArea', 'askYellowTileSide'],
     } as const;
     const steps = [
       numberStep(ref(askKeys[framing][0]), red),
@@ -102,7 +99,6 @@ export const measAreaSquare: GeoGenerator = (rng, tier) => {
     const storyKeys = {
       card: 'squareFromRect',
       paper: 'squareFromRectPaper',
-      tile: 'squareFromRectTile',
     } as const;
     const story = ref(storyKeys[framing], { a, b });
     return geoItem('meas-area-square', tier, story, steps, rectScene(b, a), 'cm', [

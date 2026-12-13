@@ -35,6 +35,7 @@ export const LEN_ADD_OBJECTS = [
   'i:cloth',
   'i:wire',
   'i:thread',
+  'i:yarn',
   'i:hose',
   'i:fence',
 ] as const;
@@ -51,6 +52,7 @@ const LEN_OBJECT_RANGES: Record<string, readonly [number, number]> = {
   'i:wire': [1000, 100000],
   'i:hose': [5000, 30000],
   'i:thread': [100, 200],
+  'i:yarn': [100, 3000],
 };
 
 /** R301: objects you can cut a piece off. A garden bed, a fence or a
@@ -61,6 +63,7 @@ export const LEN_CUTABLE_OBJECTS = [
   'i:cloth',
   'i:wire',
   'i:thread',
+  'i:yarn',
   'i:hose',
 ] as const;
 

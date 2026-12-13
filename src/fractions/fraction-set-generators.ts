@@ -181,6 +181,8 @@ export const fractionWp: FractionGenerator = (rng, tier) => {
   // share down (no extra draw) until the whole pile fits.
   if ((ctx === 'share' || ctx === 'give') && BIG_FRUIT.has(item))
     while (part * n > 20 && part > 2) part -= 1;
+  // Nobody packs a pile of more than 10 cakes into a box (no extra draw).
+  if (ctx === 'pack' && item === 'i:cake') while (part * n > 10 && part > 1) part -= 1;
   const total = part * n;
   const withNoun = ctx !== 'class' && ctx !== 'read';
   const storyRef = ref(story, withNoun ? { item, count: total, n } : { count: total, n });

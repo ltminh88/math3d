@@ -19,7 +19,12 @@
 // removed, so everything else in these items is as before.
 // Re-pinned for everyday realism: thread/packet/class amounts, tile and
 // cup/button/coin naming, syrup spoonfuls, each-price and named-receiver
-// wordings move the 19 skills named in the pull request; nothing else moves.
+// wordings move geo-solid-parts, meas-ruler-read, meas-mm-convert,
+// meas-gram, meas-ml, meas-area-square, meas-gram-calc,
+// meas-temperature-compare, meas-area-equal, fraction-of-set-number,
+// fraction-wp, money-wp, meas-len-ladder, meas-len-convert,
+// meas-len-compare, meas-len-order, meas-len-choose-unit, meas-len-mixed
+// and meas-len-add-sub; nothing else moves.
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-times-then-add': '7edfe69c',
   'wp-divide-then-add': 'db3e23d6', // owner-range table: named child holds at most 40
@@ -48,8 +53,8 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'geo-shape-count': 'e0ec6bf2',
   'geo-solid-identify': 'abbeb56f',
   'geo-solid-parts': 'e0389a83',
-  'meas-ruler-read': '9d70ae2a',
-  'meas-mm-convert': '386b43a2',
+  'meas-ruler-read': 'fdda3052',
+  'meas-mm-convert': '3d1ff3e1',
   'meas-gram': '335e6c68',
   'meas-ml': '24cd8ba3',
   'meas-temperature': 'c16f4de2',
@@ -58,14 +63,14 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'meas-perimeter-square': '990f4673',
   'meas-area-count': 'af37b0d8',
   'meas-area-rect': '0e066df1',
-  'meas-area-square': '6e63ca63',
+  'meas-area-square': '989d23e1',
   'meas-wp-fence': 'bc32903a',
   'unknown-add-sub-wp': '0776e8f2',
   'unknown-mul-div-wp': 'd66312ef',
   'geo-midpoint-length': '5cfe02cf',
   'wp-times-then-sub': '62780180', // owner-range table: named child holds at most 40
   'wp-divide-then-sub': '15bdccb6', // owner-range table: named child holds at most 40
-  'meas-gram-calc': 'c01bb493',
+  'meas-gram-calc': '4fbf7b0e',
   'meas-ml-calc': '881a1499',
   'meas-temperature-compare': 'cb2b33e3',
   'meas-area-equal': '6c2906d0',
@@ -127,9 +132,9 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'meas-len-convert-far': 'f75f8c9a',
   'meas-len-compare': '86f46f77',
   'meas-len-order': 'e84b7a4c',
-  'meas-len-choose-unit': 'ab292df1',
+  'meas-len-choose-unit': 'fff45042',
   'meas-len-mixed': '3b9b3c9f',
-  'meas-len-add-sub': 'd9f0e3c0',
+  'meas-len-add-sub': 'ada2cf11',
   'geo-polyline-length': '57d11491',
   'geo-collinear': '20c45f17',
 };

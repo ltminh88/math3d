@@ -102,8 +102,8 @@ export const measGramCalc: GeoGenerator = (rng, tier) => {
   if (form === 'unit-expr') return unitExprForm(rng, 'meas-gram-calc', tier);
   if (form === 'pick-weights') return pickWeightsForm(rng, 'meas-gram-calc', tier);
   if (form === 'estimate') return estimateForm(rng, 'meas-gram-calc', tier);
-  // R254: the two packets are real objects whose ranges contain their
-  // weights (a noodle bag is 65–85 g, a cookie bag 10–90 g).
+  // The two packets are real objects whose ranges contain their
+  // weights (a noodle bag is 65–85 g, a cookie bag 30–90 g).
   // A packet a child buys weighs at least 30 g; the pair stays within 100 g.
   const a = 5 * randInt(rng, 6, 14);
   const b = 5 * randInt(rng, 6, Math.floor((100 - a) / 5));
@@ -136,9 +136,10 @@ export const measGramCalc: GeoGenerator = (rng, tier) => {
   }
   // Tier 3: two bags of sweets, then some sweets are taken out for guests
   // -> how many grams of sweets are left.
-  const c = 5 * randInt(rng, 1, Math.floor((a + b - 5) / 5));
+  // A plate of sweets for guests is at least 30 g, never 5 g.
+  const c = 5 * randInt(rng, 6, Math.floor((a + b - 5) / 5));
   const steps = [
-    numberStep(ref('askGramTotal'), a + b),
+    numberStep(ref('askGramTotalSweets'), a + b),
     qtyChoiceStep(rng, ref('askGramLeft'), a + b - c, 'g', [
       { value: c, misconception: 'wrong-step' },
       { value: a + b, misconception: 'one-step-only' },

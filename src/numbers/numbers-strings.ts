@@ -99,7 +99,7 @@ const en = {
   maxMin: 'Among these numbers: {list}.',
   expandFill: '{n} as a sum: {x} + ? + {y}.',
   expandVerdict: 'An writes {n} as the sum {sum}.',
-  isAnTrue: 'Did An write it correctly?',
+  isAnTrue: 'An wrote it correctly.',
   makeMaxMin: 'Use the digits {digits} to make a number.',
   askWrite: 'Write that number.',
   askReading: 'Pick the right reading:',

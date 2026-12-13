@@ -13,9 +13,9 @@ export const LONG_NOUNS = [
   'i:crayon',
   'i:key',
   'i:stamp',
-  'i:button',
+  'i:matchstick',
   'i:paperclip',
-  'i:coin',
+  'i:toothpick',
 ] as const;
 // R258: the mass nouns are gone — meas-gram T1/T2 now draw real packets
 // from PACKET_OBJECTS (mass-everyday-objects.ts), each weight inside its

@@ -1,4 +1,4 @@
-// KNTT T1 B31 Gam (balance with weights), B32 Mi-li-lít (jug with marks, pouring into cups),
+// KNTT T1 B31 Gam (balance with weights), B32 Mi-li-lít (jug with marks, syrup by the spoonful),
 // B33 Nhiệt độ (read, compare places, how much colder). Every amount <= 100 (no kg / l).
 
 import type { GeoGenerator } from '../geometry/geo-scene-types';
