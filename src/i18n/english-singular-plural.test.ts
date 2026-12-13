@@ -1,0 +1,71 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { defineStrings, setLanguage } from './i18n';
+
+const probe = defineStrings('singular-plural-probe', {
+  vi: {
+    eats: 'ăn {n} quả cam',
+    rows: 'có {n} hàng',
+    coloured: 'có {n} viên bi đỏ',
+    more: 'nhiều hơn {n} cái bánh',
+    angles: 'có {n} góc vuông',
+    hours: '{n} giờ = … phút',
+    place: 'số có {n} đơn vị',
+    verb: '{n} hàng ở đó',
+    have: '{n} hộp có kẹo',
+    expression: '70 + {n} ghế',
+    unit: 'dài {n} cm',
+    already: 'có {n} quả cam',
+    many: 'có {n} viên kẹo',
+    labels: 'có {n} nhãn vở',
+  },
+  en: {
+    eats: 'eats {n} oranges',
+    rows: 'there are {n} rows',
+    coloured: 'has {n} red marbles',
+    more: 'makes {n} more cakes',
+    angles: 'has {n} right angles',
+    hours: '{n} hour(s) = … minutes',
+    place: 'the number has {n} ones',
+    verb: '{n} rows are there',
+    have: '{n} boxes have sweets',
+    expression: '70 + {n} seats',
+    unit: 'is {n} cm long',
+    already: 'has {n} orange',
+    many: 'has {n} equal sweet',
+    labels: 'has {n} notebook labels',
+  },
+});
+
+afterEach(() => setLanguage('vi'));
+
+describe('english singular and plural in rendered text', () => {
+  it('uses the singular with 1', () => {
+    setLanguage('en');
+    expect(probe('eats', { n: 1 })).toBe('eats 1 orange');
+    expect(probe('rows', { n: 1 })).toBe('there is 1 row');
+    expect(probe('coloured', { n: 1 })).toBe('has 1 red marble');
+    expect(probe('more', { n: 1 })).toBe('makes 1 more cake');
+    expect(probe('angles', { n: 1 })).toBe('has 1 right angle');
+    expect(probe('hours', { n: 1 })).toBe('1 hour = … minutes');
+    expect(probe('place', { n: 1 })).toBe('the number has 1 one');
+    expect(probe('verb', { n: 1 })).toBe('1 row is there');
+    expect(probe('have', { n: 1 })).toBe('1 box has sweets');
+  });
+
+  it('keeps the plural with other numbers and leaves units and expressions alone', () => {
+    setLanguage('en');
+    expect(probe('eats', { n: 2 })).toBe('eats 2 oranges');
+    expect(probe('rows', { n: 3 })).toBe('there are 3 rows');
+    expect(probe('hours', { n: 2 })).toBe('2 hours = … minutes');
+    expect(probe('expression', { n: 1 })).toBe('70 + 1 seats');
+    expect(probe('unit', { n: 1 })).toBe('is 1 cm long');
+    expect(probe('already', { n: 1 })).toBe('has 1 orange');
+    expect(probe('many', { n: 2 })).toBe('has 2 equal sweets');
+    expect(probe('many', { n: 1 })).toBe('has 1 equal sweet');
+    expect(probe('labels', { n: 12 })).toBe('has 12 notebook labels');
+  });
+
+  it('does not change Vietnamese', () => {
+    expect(probe('eats', { n: 1 })).toBe('ăn 1 quả cam');
+  });
+});
