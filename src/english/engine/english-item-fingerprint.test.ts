@@ -217,6 +217,7 @@ describe('englishItemFingerprint', () => {
     ['sentence-builder', { cards: ['I', 'see', 'a', 'dog'] }],
     ['place-sticker', { instruction: 'Put the dog on the chair.', answerSticker: 1 }],
     ['color-by-text', { sentence: 'The dog is orange.', answerObject: 1 }],
+    ['case-pair', { letter: 'b' }],
   ])('%s changes with the visible prompt or right answer: %o', (kind, patch) => {
     expect(fpWith(kind, patch)).not.toBe(fp(oneOfEach[kind]));
   });

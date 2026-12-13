@@ -642,8 +642,9 @@ const MIN_PLACE_STICKER_DISTINCT = 850;
 const MIN_COLOR_BY_TEXT_FIRST_DISTINCT = 190;
 const MIN_COLOR_BY_TEXT_DISTINCT = 900;
 /**
- * Case-pair (signature: the prompt and the letter): review 1 has 7 letters, review 3
- * has 15, each with many distractor sets and orders. Bars keep a margin under reachable.
+ * Case-pair (signature: the prompt and the shown choices in order): review 1 has 7
+ * letters, review 3 has 15, each with many distractor sets and orders. Bars keep a
+ * margin under the reachable distinct count.
  */
 const MIN_CASE_PAIR_FIRST_DISTINCT = 120;
 const MIN_CASE_PAIR_DISTINCT = 300;

@@ -109,6 +109,15 @@ export function mountCasePairBoard(
       button.classList.toggle('revealed', state === 'revealed' && index === item.answer);
       button.classList.toggle('hinted', hints >= 2 && index === item.answer);
       button.setAttribute('aria-pressed', String(picked === index));
+      // A revealed board picks nothing, so the right letter carries its answer
+      // in its name, the way a placed sticker or a painted thing does.
+      const revealed = state === 'revealed' && index === item.answer;
+      button.setAttribute(
+        'aria-label',
+        revealed
+          ? `${item.choices[index]}, ${tei('casePairCorrectAnswer')}`
+          : (item.choices[index] ?? ''),
+      );
       button.disabled = state !== 'open';
     }
     const canCheck = picked !== null && picked !== lastChecked;

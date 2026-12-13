@@ -162,6 +162,7 @@ test('case-pair: right first time, fixed after a miss, after hints, then reveale
   );
   await expect(option(page, wrong)).toHaveClass(/wrong/);
   await expect(option(page, second)).not.toHaveClass(/revealed|hinted/);
+  await expect(option(page, second)).not.toHaveAttribute('aria-label', /đáp án đúng/);
   await expect(check(page)).toBeDisabled();
   await expect(page.locator('.english-cp-status')).toHaveText(
     'Chữ này bạn vừa kiểm tra rồi. Bạn đổi chữ khác rồi kiểm tra lại nhé.',
@@ -207,6 +208,7 @@ test('case-pair: right first time, fixed after a miss, after hints, then reveale
   await expect(option(page, fourth)).toHaveClass(/revealed/);
   await expect(option(page, fourth)).not.toHaveClass(/selected/);
   await expect(option(page, fourth)).toHaveAttribute('aria-pressed', 'false');
+  await expect(option(page, fourth)).toHaveAttribute('aria-label', /, đáp án đúng$/);
   await expect(option(page, fourth)).toBeDisabled();
   await expect(check(page)).toBeHidden();
   await expect(page.locator('.english-next')).toBeVisible();

@@ -54,16 +54,16 @@ as not hosted in the lesson row and is named as review-hosted in the last column
 |---|---|---|---|---|
 | U1 | 2 | 17 | 11 | 6: read & draw, L3 read-and-match ×2 (review), trace, upper/lower (Review 1), value check |
 | U2 | 3 | 17 | 11 | 6: same (upper/lower in Review 1) |
-| U3 | 5 | 17 | 10 | 7: L2 circle, read & colour, L3 read-and-match ×1 (review), trace, upper/lower (Review 2), value check |
-| U4 | 6 | 17 | 10 | 7: same (upper/lower in Review 2) |
+| U3 | 5 | 17 | 11 | 6: L2 circle, read & colour, L3 read-and-match ×1 (review), trace, upper/lower (Review 2), value check |
+| U4 | 6 | 17 | 11 | 6: same (upper/lower in Review 2) |
 | U5 | 8 | 17 | 11 | 6: read & draw, L3 read-and-match ×2 (review), trace, upper/lower (Review 3), value check |
 | U6 | 9 | 17 | 11 | 6: same (upper/lower in Review 3) |
-| U7 | 11 | 15–16 | 9–10 | 6: L2 circle, read & colour, L3 read-and-match ×1 (review), upper/lower, value check |
+| U7 | 11 | 15–16 | 10–11 | 5: L2 circle, read & colour, L3 read-and-match ×1 (review), upper/lower, value check |
 | U8 | 12 | 15–16 | 10–11 | 5: L2 circle, L3 read-and-match ×2 (review), upper/lower, value check |
 | U9 | 14 | 15–16 | 10–11 | 5: same as U8 |
 | U10 | 15 | 15–16 | 10–11 | 5: same as U8 |
 | U11 | 17 | 15–16 | 10–11 | 5: same as U8 |
-| U12 | 18 | 15–16 | 9–10 | 6: L2 circle, read & colour, L3 read-and-match ×1 (review), upper/lower, value check |
+| U12 | 18 | 15–16 | 10–11 | 5: L2 circle, read & colour, L3 read-and-match ×1 (review), upper/lower, value check |
 
 ## Reviews (≈ one each per review, Reviews 1–6 on stages 4, 7, 10, 13, 16, 19)
 
