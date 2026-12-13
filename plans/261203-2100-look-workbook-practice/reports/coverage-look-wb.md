@@ -9,7 +9,7 @@ quoted here; the book was not opened for this table.
 Scripts: `src/english/content/look-wb/look-wb-stage-scripts.ts`. Stage map: 1 Starter · U1/U2
 on 2/3 · Review 1 on 4 · … · U11/U12 on 17/18 · Review 6 on 19 · Starters 1/2 on 20/21.
 
-## Conditional replacement (the four new forms)
+## Conditional replacement (the new forms)
 
 A new form only takes a round from an old form that appeared at least twice in that script, so
 every old form keeps at least one round, the script length is unchanged (8 lesson rounds, 10
@@ -20,13 +20,11 @@ review rounds), and each new form appears at most once per script. Enforced by
 |---|---|---|---|
 | `place-sticker` | lessons U3, U4, U7–U12 | 3, one of the two `true-false` rounds (U1, U2, U5, U6 keep picture fill there) | `true-false` round 6 |
 | `color-by-text` | lessons U1, U2, U5, U6, U8, U9, U10, U11 | 5, the sentence-match round | `match-pairs` round 1; sentence match still runs in reviews (round 5) |
-| `value-check` | lessons U3, U4, U7, U12 | 5, the sentence-match round | same as above |
 | `case-pair` | Reviews 1–3 (stages 4, 7, 10) | 2, the first spelling round | spelling round 7 |
 
-Every lesson's round 5 is now `color-by-text` or `value-check`, so sentence match no longer
-runs in lessons; it remains a review round. No lesson hosts more than two of the new forms
-(place-sticker plus one of color-by-text / value-check), and U1, U2, U5, U6 host only
-color-by-text.
+Round 5 is `color-by-text` in eight lessons; U3, U4, U7, U12 keep sentence match there, and
+sentence match also remains a review round. No lesson hosts more than two of the new forms
+(place-sticker plus color-by-text), and U1, U2, U5, U6 host only color-by-text.
 
 ## Per unit (lesson template, ≈ count per unit)
 
@@ -36,16 +34,16 @@ color-by-text.
 | Listen and number / pick the picture (L1) | 1 | `listen-pick-picture` on `en-look-uN-words` | 2 |
 | Read and draw (L1) | 1 | `place-sticker` in U3, U4, U7–U12; not hosted in U1, U2, U5, U6 (picture fill keeps round 3) | 3 |
 | Listen, read and circle the right word (L2, 2-way) | 1 | picture fill on `en-look-uN-pattern` (U1, U2, U5, U6); no circle round in the other lessons (`place-sticker` took the duplicated `true-false` round; the remaining `true-false` is the L4 check) | 3 |
-| Read and colour / read and draw (L2) | 1 | `color-by-text` in U1, U2, U5, U6, U8, U9, U10, U11; not hosted in U3, U4, U7, U12 (`value-check` has round 5 there) | 5 |
+| Read and colour / read and draw (L2) | 1 | `color-by-text` in U1, U2, U5, U6, U8, U9, U10, U11; not hosted in U3, U4, U7, U12 (sentence match keeps round 5 there) | 5 |
 | Number the picture / label a scene (L3) | 1 | `number-pictures` from stage 6; before it spelling (U1–U3) | 4 |
-| Read and circle, read again and match (L3) | 2 | not in lessons any more: round 5 went to `color-by-text` / `value-check`; sentence match still runs in every review | review 5 |
+| Read and circle, read again and match (L3) | 2 | sentence match in U3, U4, U7, U12 lessons (round 5 went to `color-by-text` in the other eight) and in every review | 5, review 5 |
 | Read and check yes/no about pictures (L4) | 1 | `true-false` | 6 |
 | Listen and check; listen, number, then check (L4) | 2 | partly: `true-false` and `listen-pick-picture` (the game voice reads our own text, R6) | 2, 6 |
 | Trace and write letters (L5, U1–U6) | 1 | not hosted: the workbook has no `trace-letter` round (D7); LOOK traces them | — |
 | Write the letter / listen and circle the first letter (L5, U1–U6) | 2 | `letter-pick` on `en-look-phonics-initial` (the unit's own clearly pictured words, topped up to 4 from the latest earlier units when it has fewer: U3 has 2, U4 has 1; praise only for grade3) | 7 |
 | Match upper ↔ lower case (L5) | 1 | `case-pair` in Reviews 1–3 only (stages 4, 7, 10, covering U1–U6); not in lessons or Reviews 4–6 | review 2 |
 | CVC words, fill the middle vowel (L5, U7–U12) | 1–2 | spelling (`en-lwb-spell`, CVC words from stage 11) | 7 |
-| Look and check who shows the value (L6) | 1 | `value-check` in U3, U4, U7, U12 (own self-drawn scenes; the value words are taught and glossed in the round, they are not LOOK bank words); not hosted in the other units | 5 |
+| Look and check who shows the value (L6) | 1 | not hosted yet: no value round in any unit | — |
 | Read and draw yourself / write about you (L6) | 1 | `sentence-builder` (card ordering, one per stage) | 8 |
 
 Counts sum the "≈ per unit" column above; "listen and check" counts as hosted (partly). An
@@ -56,16 +54,16 @@ as not hosted in the lesson row and is named as review-hosted in the last column
 |---|---|---|---|---|
 | U1 | 2 | 17 | 11 | 6: read & draw, L3 read-and-match ×2 (review), trace, upper/lower (Review 1), value check |
 | U2 | 3 | 17 | 11 | 6: same (upper/lower in Review 1) |
-| U3 | 5 | 17 | 11 | 6: L2 circle, read & colour, L3 read-and-match ×2 (review), trace, upper/lower (Review 2) |
-| U4 | 6 | 17 | 11 | 6: same (upper/lower in Review 2) |
+| U3 | 5 | 17 | 10 | 7: L2 circle, read & colour, L3 read-and-match ×1 (review), trace, upper/lower (Review 2), value check |
+| U4 | 6 | 17 | 10 | 7: same (upper/lower in Review 2) |
 | U5 | 8 | 17 | 11 | 6: read & draw, L3 read-and-match ×2 (review), trace, upper/lower (Review 3), value check |
 | U6 | 9 | 17 | 11 | 6: same (upper/lower in Review 3) |
-| U7 | 11 | 15–16 | 10–11 | 5: L2 circle, read & colour, L3 read-and-match ×2 (review), upper/lower |
+| U7 | 11 | 15–16 | 9–10 | 6: L2 circle, read & colour, L3 read-and-match ×1 (review), upper/lower, value check |
 | U8 | 12 | 15–16 | 10–11 | 5: L2 circle, L3 read-and-match ×2 (review), upper/lower, value check |
 | U9 | 14 | 15–16 | 10–11 | 5: same as U8 |
 | U10 | 15 | 15–16 | 10–11 | 5: same as U8 |
 | U11 | 17 | 15–16 | 10–11 | 5: same as U8 |
-| U12 | 18 | 15–16 | 10–11 | 5: L2 circle, read & colour, L3 read-and-match ×2 (review), upper/lower |
+| U12 | 18 | 15–16 | 9–10 | 6: L2 circle, read & colour, L3 read-and-match ×1 (review), upper/lower, value check |
 
 ## Reviews (≈ one each per review, Reviews 1–6 on stages 4, 7, 10, 13, 16, 19)
 
@@ -76,7 +74,7 @@ as not hosted in the lesson row and is named as review-hosted in the last column
 | Look and write (unscramble letters) | 1 | spelling | 7 in Reviews 1–3 (`case-pair` took round 2); 2, 7 in Reviews 4–6 |
 | Write the first letter under a picture | 1 | `letter-pick` | 3 |
 | Look and read, then check ✓/✗ | 1 | `true-false` | 4, 9 |
-| Read and match a question to a picture | 1 | sentence match (now review-only) | 5 |
+| Read and match a question to a picture | 1 | sentence match | 5 |
 | Short text with questions (Reading Extra, Game pages) | 1 | `read-and-answer` (own LOOK texts, written-question form, 3 choices) | 8 |
 | Circle the word (choice in a sentence) | 1 | picture fill (Reviews 1, 3); `number-pictures` on Reviews 2, 4, 6 and on Review 5 (U9/U10 make no picture fill) | 10 |
 | "I can…" self-check | 1 | not hosted: a self-rating, not a question with an answer | — |
@@ -100,16 +98,15 @@ as not hosted in the lesson row and is named as review-hosted in the last column
   stays `sentence-builder`.
 - **Read and colour / colour by text** (L2, L3, Starter, Game 1): `color-by-text` hosts it in
   eight lessons; U3, U4, U7, U12 lessons, the Starter and Game pages have no colouring round.
-- **Look and check who shows the value** (L6): `value-check` hosts it in U3, U4, U7, U12 with
-  self-drawn scenes; the other eight units have no value round.
+- **Look and check who shows the value** (L6): not hosted yet; no unit has a value round.
 - **Match upper ↔ lower case**: `case-pair` hosts it in Reviews 1–3 (U1–U6 phonics); lessons
   and Reviews 4–6 have no case round. **Trace and write** remains unhosted in the workbook by
   decision (D7); the LOOK book already traces both cases.
 - **L2 circle the right word**: picture fill hosts it in U1, U2, U5, U6; the other lessons
   spend round 3 on `place-sticker`, so their grammar pattern is practised through the sticker
   command and the L4 `true-false` check instead of a circle choice.
-- **L3 read again and match**: sentence match moved out of lessons entirely (round 5 went to
-  the new forms); it runs once per review.
+- **L3 read again and match**: sentence match keeps round 5 in U3, U4, U7, U12 lessons and
+  runs once per review; in the other eight lessons round 5 went to `color-by-text`.
 - **"I can…" self-check**, **Speaking**: no single right answer to check by tap.
 - **Picture crossword** (Game 2): high cost, deferred in Phase 0b.
 - **Picture-story ordering** (put the story pictures in order): deliberately not done; the
@@ -127,11 +124,11 @@ as not hosted in the lesson row and is named as review-hosted in the last column
   no plain fill or word order; at most one sentence builder per stage; Starters 1 plays three
   single-picture and two row true/false rounds.
 - `look-wb-look-alike-pictures.test.ts`: over 21 stages × 200 seeds, no board (match, listen,
-  true-false, sentence match, picture fill, place-sticker, color-by-text, value-check) shows two
+  true-false, sentence match, picture fill, place-sticker, color-by-text) shows two
   equal or visually similar pictures, and no word board shows a word whose picture names
   something else.
 - `look-wb-lesson-unit-focus.test.ts`: over 500 seeds, every lesson takes at least half its
-  true/false, sentence-board, builder, place-sticker, color-by-text and value-check content from
+  true/false, sentence-board, builder, place-sticker and color-by-text content from
   its own unit (with the documented floors for units that teach none of a kind), and earlier
   units fill the rest.
 - `look-wb-generated-items.test.ts`: every LOOK word in every generated item is taught by its

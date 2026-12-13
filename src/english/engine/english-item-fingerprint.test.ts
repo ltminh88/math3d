@@ -168,6 +168,7 @@ describe('englishItemFingerprint', () => {
         answerObject: 1,
       },
     ],
+    ['case-pair', { choices: ['g', 'e', 'b', 'a'], answer: 3 }],
   ])('%s: ignores choices, their order, the skill and the source', (kind, patch) => {
     expect(fpWith(kind, patch)).toBe(fp(oneOfEach[kind]));
   });

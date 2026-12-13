@@ -143,5 +143,6 @@ export function casePairOk(v: Record<string, unknown>): boolean {
   if (typeof v.letter !== 'string' || !/^[a-z]$/.test(v.letter)) return false;
   if (!Array.isArray(v.choices) || v.choices.length !== 4) return false;
   if (!v.choices.every((c) => typeof c === 'string' && /^[a-z]$/.test(c))) return false;
+  if (new Set(v.choices).size !== v.choices.length) return false;
   return isIndexOf(v.answer, v.choices.length) && v.choices[v.answer as number] === v.letter;
 }

@@ -129,7 +129,7 @@ test('case-pair: right first time, fixed after a miss, after hints, then reveale
   const coinsBefore = await bootForWorkbook(page, press, STAGE);
   await startSlots(page, [SLOT, SLOT, SLOT, SLOT], 9, STAGE);
   expect((await runState(page))?.skillId).toBe('en-lwb-case-pair');
-  await expect(page.locator('.english-cue')).toHaveText('Chạm chữ nhỏ giống chữ hoa.');
+  await expect(page.locator('.english-cue')).toHaveText('Chạm vào chữ thường ứng với chữ hoa này.');
   await expect(page.locator('.english-cp-option')).toHaveCount(4);
   const prompt = await page.locator('.english-cp-prompt').innerText();
   expect(prompt).toMatch(/^Which letter goes with [ABDEFGH]\?$/);
@@ -158,9 +158,10 @@ test('case-pair: right first time, fixed after a miss, after hints, then reveale
   await press(option(page, wrong));
   await press(check(page));
   await expect(feedback(page)).toHaveText(
-    'Chưa đúng rồi. Bạn nhìn kĩ chữ hoa rồi tìm chữ nhỏ giống vậy nhé.',
+    'Chưa đúng rồi. Bạn nhìn kĩ chữ hoa rồi tìm chữ thường ứng với nó nhé.',
   );
   await expect(option(page, wrong)).toHaveClass(/wrong/);
+  await expect(option(page, second)).not.toHaveClass(/revealed|hinted/);
   await expect(check(page)).toBeDisabled();
   await expect(page.locator('.english-cp-status')).toHaveText(
     'Chữ này bạn vừa kiểm tra rồi. Bạn đổi chữ khác rồi kiểm tra lại nhé.',
@@ -175,12 +176,15 @@ test('case-pair: right first time, fixed after a miss, after hints, then reveale
   await nextRound(page, press, 3);
 
   const third = await answer(page);
+  const thirdLetter = (await option(page, third).innerText()).trim().toLowerCase();
   const clipsBeforeHint = (await playedClips(page)).length;
   await press(page.locator('.english-hint'));
-  await expect(feedback(page)).toHaveText('Bạn nghe tên chữ rồi tìm chữ nhỏ giống vậy nhé.');
+  await expect(feedback(page)).toHaveText(
+    'Bạn nghe tên chữ rồi tìm chữ thường ứng với chữ hoa nhé.',
+  );
   await expect
     .poll(async () => (await playedClips(page)).slice(clipsBeforeHint))
-    .toEqual(expect.arrayContaining([expect.stringContaining('-is-for-')]));
+    .toEqual(expect.arrayContaining([expect.stringContaining(`${thirdLetter}-is-for-`)]));
   await press(page.locator('.english-hint'));
   await expect(feedback(page)).toHaveText('Chữ đúng đã sáng lên. Bạn chạm chữ đó nhé.');
   await expect(option(page, third)).toHaveClass(/hinted/);
@@ -195,12 +199,14 @@ test('case-pair: right first time, fixed after a miss, after hints, then reveale
   await press(option(page, wrongFourth));
   await press(check(page));
   await expect(feedback(page)).toHaveText(
-    'Chưa đúng rồi. Bạn nhìn kĩ chữ hoa rồi tìm chữ nhỏ giống vậy nhé.',
+    'Chưa đúng rồi. Bạn nhìn kĩ chữ hoa rồi tìm chữ thường ứng với nó nhé.',
   );
   await press(option(page, otherWrong));
   await press(check(page));
   await expect(feedback(page)).toHaveText('Hết 2 lần thử rồi, bạn xem đáp án đúng nhé.');
   await expect(option(page, fourth)).toHaveClass(/revealed/);
+  await expect(option(page, fourth)).not.toHaveClass(/selected/);
+  await expect(option(page, fourth)).toHaveAttribute('aria-pressed', 'false');
   await expect(option(page, fourth)).toBeDisabled();
   await expect(check(page)).toBeHidden();
   await expect(page.locator('.english-next')).toBeVisible();

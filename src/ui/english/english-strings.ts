@@ -2,6 +2,7 @@
 // the child is "bạn". English words the child learns are never in this table —
 // they travel as plain strings with `lang="en" translate="no"`, never through `t()`.
 import { defineStrings } from '../../i18n/i18n';
+import { CASE_PAIR_STRINGS_EN, CASE_PAIR_STRINGS_VI } from './english-strings-case-pair';
 
 export const tei = defineStrings('english-island', {
   vi: {
@@ -27,8 +28,6 @@ export const tei = defineStrings('english-island', {
     hintStickerShown: 'Hình dán đúng đã sáng lên. Bạn đặt hình đó vào chỗ sáng nhé.',
     hintObjectShown: 'Hình đúng đã sáng lên. Bạn tô màu cho hình đó nhé.',
     hintColorShown: 'Màu đúng đã sáng lên. Bạn tô màu đó cho hình sáng nhé.',
-    hintCasePairSound: 'Bạn nghe tên chữ rồi tìm chữ nhỏ giống vậy nhé.',
-    hintCasePairShown: 'Chữ đúng đã sáng lên. Bạn chạm chữ đó nhé.',
     next: 'Câu tiếp theo',
     wrongListen: 'Chưa đúng rồi. Bạn nhìn kĩ từng hình rồi thử lại nhé.',
     wrongLetter: 'Chữ này chưa đúng. Bạn nhìn kĩ từ rồi thử chữ khác nhé.',
@@ -84,9 +83,6 @@ export const tei = defineStrings('english-island', {
     colorByTextPalette: 'Màu',
     colorByTextScene: 'Hình',
     colorByTextPainted: 'đang tô {word}',
-    wrongCasePair: 'Chưa đúng rồi. Bạn nhìn kĩ chữ hoa rồi tìm chữ nhỏ giống vậy nhé.',
-    cueCasePair: 'Chạm chữ nhỏ giống chữ hoa.',
-    casePairSameBoard: 'Chữ này bạn vừa kiểm tra rồi. Bạn đổi chữ khác rồi kiểm tra lại nhé.',
     pictureN: 'Hình {n}',
     traceDot: 'Nét {n}',
     check: 'Kiểm tra',
@@ -102,6 +98,7 @@ export const tei = defineStrings('english-island', {
     unlockOffline: 'Không có mạng, bạn thử lại sau nhé.',
     unlockUnavailable: 'Chưa mở được gói bài tập, bạn thử lại sau nhé.',
     packLoaded: 'Đã mở gói bài tập.',
+    ...CASE_PAIR_STRINGS_VI,
   },
   en: {
     runTitle: 'English Island',
@@ -126,8 +123,6 @@ export const tei = defineStrings('english-island', {
     hintStickerShown: 'The right sticker is lit up. Put it in the lit-up place.',
     hintObjectShown: 'The right picture is lit up. Color that picture.',
     hintColorShown: 'The right color is lit up. Color the lit-up picture with it.',
-    hintCasePairSound: 'Listen to the letter name, then find the small letter like it.',
-    hintCasePairShown: 'The right letter is lit up. Tap that letter.',
     next: 'Next question',
     wrongListen: 'Not quite. Look at each picture and try again.',
     wrongLetter: 'That letter is not right. Look at the word and try another letter.',
@@ -184,9 +179,6 @@ export const tei = defineStrings('english-island', {
     colorByTextPalette: 'Colors',
     colorByTextScene: 'Pictures',
     colorByTextPainted: 'colored {word}',
-    wrongCasePair: 'Not quite. Look at the big letter and find the small letter like it.',
-    cueCasePair: 'Tap the small letter that goes with the big letter.',
-    casePairSameBoard: 'You just checked this letter. Change it, then check again.',
     pictureN: 'Picture {n}',
     traceDot: 'Stroke {n}',
     check: 'Check',
@@ -202,5 +194,6 @@ export const tei = defineStrings('english-island', {
     unlockOffline: 'No connection — try again later.',
     unlockUnavailable: 'The pack could not be opened — try again later.',
     packLoaded: 'The exercise pack is open.',
+    ...CASE_PAIR_STRINGS_EN,
   },
 });

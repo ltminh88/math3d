@@ -249,7 +249,7 @@ test('case-pair: every state fits the asking panel without inner scrolling', asy
     await press(option(page, (first + 1) % 4));
     await press(check(page));
     await expect(feedback(page)).toHaveText(
-      'Chưa đúng rồi. Bạn nhìn kĩ chữ hoa rồi tìm chữ nhỏ giống vậy nhé.',
+      'Chưa đúng rồi. Bạn nhìn kĩ chữ hoa rồi tìm chữ thường ứng với nó nhé.',
     );
     await expect(page.locator('.english-cp-status')).toBeVisible();
     await checkState(`${label} after-wrong`, ownViewport);

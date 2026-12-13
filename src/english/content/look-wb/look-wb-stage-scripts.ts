@@ -1,5 +1,7 @@
-// The round script of every LOOK workbook stage. No plain fill or word order: without a
-// picture every fill option can be true, and a hint can place tiles until one is left.
+// Round script of every LOOK stage, following the lesson rhythm (L1 Words ×2, L2 Grammar,
+// L3 Reading ×2, L4 Grammar, L5 Phonics, L6 Value); a kind a stage cannot run is swapped
+// for one it can. No plain fill or word order: without a picture every fill option can be
+// true, and a hint can place tiles until one is left, which would pay for help.
 import type { EnglishScriptSlot, EnglishSkillId } from '../../english-types';
 import {
   CASE_PAIR_REVIEW_STAGES,
@@ -53,9 +55,11 @@ const STARTER_SCRIPT: readonly EnglishScriptSlot[] = [
 ];
 
 /**
- * A lesson: L2 is a picture fill where the unit can make one, else place-sticker takes the
- * duplicated true/false round. L3 numbers a picture story from stage 6 (before that, a
- * spelling), then color-by-text takes the sentence-match round where it runs.
+ * A lesson: L2 picture fill where the unit's sentences can make one, else the second
+ * true/false round goes to place-sticker (a new form only replaces a duplicated old one).
+ * L3 numbers a story from stage 6 (before that, spelling), then color-by-text takes the
+ * sentence-match round where the unit teaches a thing to color. L5: first letter U1–U6,
+ * spelling U7–U12.
  */
 function lessonScript(unit: number, stage: number): EnglishScriptSlot[] {
   const words = lookWordsSkill(unit);
@@ -74,8 +78,9 @@ function lessonScript(unit: number, stage: number): EnglishScriptSlot[] {
 }
 
 /**
- * A review: two word searches, two spellings (reviews 1–3 give the first to case-pair), a
- * first letter, two true/false checks, a sentence board, a reading, and a last round.
+ * A review: two word searches, two spellings (reviews 1–3 give the first to case-pair),
+ * a first letter, two true/false checks, a sentence board, a reading; last round picture
+ * fill after reviews 1 and 3, else number-pictures.
  */
 function reviewScript([odd, even]: readonly number[], stage: number): EnglishScriptSlot[] {
   const fillUnit = [even, odd].find((unit) => unit !== undefined && hasPictureFill(unit));

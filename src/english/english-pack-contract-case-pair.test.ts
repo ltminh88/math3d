@@ -29,6 +29,7 @@ describe('isEnglishPack: case-pair', () => {
     rejects({ letter: 'ab' });
     rejects({ choices: ['a', 'b', 'e'] });
     rejects({ choices: ['a', 'b', 'e', 'G'] });
+    rejects({ choices: ['b', 'a', 'e', 'e'] });
   });
 
   it('rejects an answer that is not the target letter', () => {

@@ -6920,36 +6920,6 @@
     "seed": false
   },
   {
-    "text": "Who is kind?",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "Who is helpful?",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "Who is tidy?",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "Who is friendly?",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "Who is honest?",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "Who is brave?",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
     "text": "Which letter goes with A?",
     "kind": "sentence",
     "seed": false

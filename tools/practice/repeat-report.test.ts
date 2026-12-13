@@ -642,11 +642,7 @@ const MIN_PLACE_STICKER_DISTINCT = 850;
 const MIN_COLOR_BY_TEXT_FIRST_DISTINCT = 190;
 const MIN_COLOR_BY_TEXT_DISTINCT = 900;
 /**
- * Value-check (signature: the prompt and the shown order): stage 2 has 3 scenes × 6 orders;
- * stage 21 has 34 scenes. Bars keep a margin under the reachable distinct count.
- */
-/**
- * Case-pair (signature: the prompt and the shown order): review 1 has 7 letters, review 3
+ * Case-pair (signature: the prompt and the letter): review 1 has 7 letters, review 3
  * has 15, each with many distractor sets and orders. Bars keep a margin under reachable.
  */
 const MIN_CASE_PAIR_FIRST_DISTINCT = 120;

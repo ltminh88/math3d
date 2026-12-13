@@ -1,5 +1,6 @@
 /* Case-pair board: the prompt, one big letter, four small letters in a 2×2 grid and the
-   "Kiểm tra" button (64 px, 56 px on a low frame). Every tap target is at least 64 px; a wrong pick shows ✗ and
+   "Kiểm tra" button (64 px, 56 px on a low frame, 44 px on a narrow phone landscape).
+   The letter tiles stay at least 64 px and every tap target at least 44 px; a wrong pick shows ✗ and
    shakes gently, so color is never the only cue, and the selected letter keeps a thick ring
    and a ✓. A revealed letter uses a neutral dashed blue, not the green of a solved one. */
 .english-cp-prompt {

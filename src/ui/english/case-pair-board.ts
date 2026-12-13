@@ -123,7 +123,7 @@ export function mountCasePairBoard(
     element: root,
     revealAnswer() {
       state = 'revealed';
-      picked = item.answer;
+      picked = null;
       wrongPick = null;
       render();
       pulse(buttons[item.answer]);

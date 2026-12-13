@@ -8,7 +8,7 @@ import { lookWbStageScript } from './look-wb-stage-scripts';
 import { LOOK_WB_STAGE_TABLE } from './look-wb-stage-table';
 
 /** Forms added after the baseline; everything else is an old form. */
-const NEW_KINDS: readonly string[] = ['place-sticker', 'color-by-text', 'case-pair'];
+const NEW_KINDS: readonly string[] = ['place-sticker', 'color-by-text', 'value-check', 'case-pair'];
 
 /** Kind counts of a lesson on the baseline script (8 rounds). */
 function baselineKinds(unit: number, stage: number): Map<string, number> {
