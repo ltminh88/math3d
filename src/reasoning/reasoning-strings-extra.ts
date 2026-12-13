@@ -7,13 +7,13 @@
 export const REASONING_EXTRA_VI = {
   // div-rem-floor: two more contexts (groups, rope).
   divRemFloorGroups: 'Có {total} {item}. Chia thành các nhóm, mỗi nhóm {per} {item}.',
-  divRemFloorRope: 'Có một sợi dây dài {total} cm. Cắt thành các đoạn, mỗi đoạn dài {per} cm.',
+  divRemFloorRope: 'Có một sợi dây dài {total} m. Cắt thành các đoạn, mỗi đoạn dài {per} m.',
   askGroups: 'Chia được mấy nhóm?',
   askPieces: 'Cắt được nhiều nhất mấy đoạn?',
-  askLeftCm: 'Còn thừa mấy cm?',
-  askLeftCheckCm: 'Còn thừa mấy cm? Nhớ nhé: số dư phải bé hơn {per}.',
+  askLeftMetres: 'Còn thừa mấy mét?',
+  askLeftCheckMetres: 'Còn thừa mấy mét? Nhớ nhé: số dư phải bé hơn {per}.',
   qrGroups: '{q} nhóm, còn thừa {r}',
-  qrRope: '{q} đoạn, còn thừa {r} cm',
+  qrRope: '{q} đoạn, còn thừa {r} m',
   // Patterns in a story (chairs, sweets, bags of oranges).
   patternAddStory:
     'Bạn An xếp ghế thành các hàng. Mỗi hàng sau nhiều hơn hàng trước {d} chiếc ghế. Số ghế mỗi hàng là: {terms}',
@@ -23,6 +23,9 @@ export const REASONING_EXTRA_VI = {
     'Bạn An đếm tiếp số cam theo từng túi, mỗi túi có {d} quả cam. Số cam đếm được là: {terms}',
   patternSkipStoryDown:
     'Rổ có {start} quả cam. Mỗi ngày bạn An lấy ra {d} quả. Số cam lúc đầu và sau mỗi ngày là: {terms}',
+  // More than 40 oranges do not fit a basket.
+  patternSkipStoryDownCrate:
+    'Thùng có {start} quả cam. Mỗi ngày bạn An lấy ra {d} quả. Số cam lúc đầu và sau mỗi ngày là: {terms}',
   // expr-order: "a classmate worked this out — right or wrong?"
   exprCheck: 'Bạn {who} tính {text} được {claimed}.',
   askRightWrong: 'Đúng hay sai?',
@@ -58,13 +61,13 @@ export const REASONING_EXTRA_VI = {
   // states the first blank's amount {r} first and explains {r} right after it.
   // (x, y, r) is always the group, z the other operand, target the answer.
   chooseSignTwoStoryAddAdd:
-    'Bạn {who} có {x} {item} rồi mua thêm {y} {item}, được {r} {item}. Bạn {who} mua thêm {z} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
+    'Bạn {who} có {x} {item} rồi mua thêm {y} {item}, được {r} {item}. Sau đó bạn {who} lại mua thêm {z} {item} nữa. Tất cả có {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryAddSub:
     'Bạn {who} có {x} {item} rồi mua thêm {y} {item}, được {r} {item}. Bạn {who} cho đi {z} {item}. Còn lại {target} {item}. Phép tính: {text}.',
   chooseSignTwoStorySubAdd:
     'Bạn {who} có {x} {item} rồi cho đi {y} {item}, còn {r} {item}. Bạn {who} mua thêm {z} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
   chooseSignTwoStorySubSub:
-    'Bạn {who} có {x} {item} rồi cho đi {y} {item}, còn {r} {item}. Bạn {who} cho đi {z} {item}. Còn lại {target} {item}. Phép tính: {text}.',
+    'Bạn {who} có {x} {item} rồi cho đi {y} {item}, còn {r} {item}. Sau đó bạn {who} lại cho đi {z} {item} nữa. Còn lại {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryMulAdd:
     'Bạn {who} có {x} hộp, mỗi hộp {y} {item}, được {r} {item}. Bạn {who} mua thêm {z} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryMulSub:
@@ -101,13 +104,14 @@ export const REASONING_EXTRA_VI = {
 
 export const REASONING_EXTRA_EN: Record<keyof typeof REASONING_EXTRA_VI, string> = {
   divRemFloorGroups: 'There are {total} {item}, shared into groups of {per}.',
-  divRemFloorRope: 'There is a rope {total} cm long. Cut it into pieces {per} cm long.',
+  divRemFloorRope: 'There is a rope {total} m long. Cut it into pieces {per} m long.',
   askGroups: 'How many groups?',
   askPieces: 'How many pieces at most?',
-  askLeftCm: 'How many cm are left over?',
-  askLeftCheckCm: 'How many cm are left over? Remember: the remainder must be less than {per}.',
+  askLeftMetres: 'How many metres are left over?',
+  askLeftCheckMetres:
+    'How many metres are left over? Remember: the remainder must be less than {per}.',
   qrGroups: '{q} groups, {r} left over',
-  qrRope: '{q} pieces, {r} cm left over',
+  qrRope: '{q} pieces, {r} m left over',
   patternAddStory:
     'An arranges chairs in rows. Each row has {d} more chairs than the one before. The chairs in each row are: {terms}',
   patternSubStory:
@@ -116,6 +120,8 @@ export const REASONING_EXTRA_EN: Record<keyof typeof REASONING_EXTRA_VI, string>
     'An keeps counting the oranges bag by bag, with {d} in each bag. The oranges counted are: {terms}',
   patternSkipStoryDown:
     'The basket has {start} oranges. Each day An takes out {d} oranges. The oranges at the start and after each day are: {terms}',
+  patternSkipStoryDownCrate:
+    'The crate has {start} oranges. Each day An takes out {d} oranges. The oranges at the start and after each day are: {terms}',
   exprCheck: '{who} works out {text} and gets {claimed}.',
   askRightWrong: 'Right or wrong?',
   exprBracketsStoryMul:
@@ -143,13 +149,13 @@ export const REASONING_EXTRA_EN: Record<keyof typeof REASONING_EXTRA_VI, string>
   chooseSignStoryDiv:
     'There are {a} {item}. Packing {b} to a box gives {c} boxes. The calculation is: {text}.',
   chooseSignTwoStoryAddAdd:
-    '{who} has {x} {item}, then buys {y} more {item}. Now {who} has {r} {item}. {who} buys {z} more {item}. In all {who} has {target} {item}. The calculation is: {text}.',
+    '{who} has {x} {item}, then buys {y} more {item}. Now {who} has {r} {item}. Later, {who} buys another {z} {item}. In all {who} has {target} {item}. The calculation is: {text}.',
   chooseSignTwoStoryAddSub:
     '{who} has {x} {item}, then buys {y} more {item}. Now {who} has {r} {item}. {who} gives away {z} {item}. {who} has {target} {item} left. The calculation is: {text}.',
   chooseSignTwoStorySubAdd:
     '{who} has {x} {item}, then gives away {y} {item}. Now {who} has {r} {item} left. {who} buys {z} more {item}. In all {who} has {target} {item}. The calculation is: {text}.',
   chooseSignTwoStorySubSub:
-    '{who} has {x} {item}, then gives away {y} {item}. Now {who} has {r} {item} left. {who} gives away {z} {item}. {who} has {target} {item} left. The calculation is: {text}.',
+    '{who} has {x} {item}, then gives away {y} {item}. Now {who} has {r} {item} left. Later, {who} gives away another {z} {item}. {who} has {target} {item} left. The calculation is: {text}.',
   chooseSignTwoStoryMulAdd:
     '{who} has {x} boxes, with {y} {item} in each box, and {r} {item} in all. {who} buys {z} more {item}. In all {who} has {target} {item}. The calculation is: {text}.',
   chooseSignTwoStoryMulSub:

@@ -50,7 +50,7 @@ const NOUNS: Readonly<Record<string, readonly [vi: string, en: string]>> = {
   'i:mango': ['quả xoài', 'mangoes'],
   'i:chicken': ['con gà', 'chickens'],
   'i:eraser': ['cục tẩy', 'erasers'],
-  'i:crayon': ['bút sáp', 'crayons'],
+  'i:crayon': ['cây bút sáp', 'crayons'],
   'i:chair': ['cái ghế', 'chairs'],
   'i:colouredPaper': ['tờ giấy màu', 'sheets of coloured paper'],
 };

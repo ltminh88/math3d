@@ -1,18 +1,9 @@
 // Numeric expressions (KNTT T1 B38, B42): × and : before + and −, brackets first. Tier 1 asks the
 // part to do first, tier 2 offers the left-to-right / ignore-brackets trap as a choice, tier 3
 // adds a third operation. Every partial result stays within 0..100.
-import { pick, type Rng, randInt } from '../learning/seeded-rng';
+import { type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
-import {
-  expressionChoiceStep,
-  NO_ANIMAL_NOUNS,
-  numberChoiceStep,
-  numberStep,
-  pickNames,
-  pickNoun,
-  reasoningItem,
-  ref,
-} from './reasoning-distractors';
+import { numberChoiceStep, numberStep, reasoningItem, ref } from './reasoning-distractors';
 import { MAX_NUMBER } from './reasoning-ranges';
 import type { Misconception, ReasoningGenerator, ReasoningStep } from './reasoning-types';
 
@@ -40,7 +31,8 @@ function exprSteps(rng: Rng, tier: SkillTier, e: Expr, trapKind: Misconception):
   return [numberStep(ASK_VALUE, e.value)];
 }
 
-const product = (rng: Rng, max: number): [number, number] => {
+/** b × c with b in 2–9 and the product at most `max` (once `max` leaves room for c ≥ 2). */
+export const product = (rng: Rng, max: number): [number, number] => {
   const b = randInt(rng, 2, 9);
   return [b, randInt(rng, 2, Math.max(2, Math.min(9, Math.floor(max / b))))];
 };
@@ -144,50 +136,4 @@ export const exprBrackets: ReasoningGenerator = (rng, tier) => {
     e.part.value,
     e.value,
   ]);
-};
-
-/** A story told as one expression: n bags of p, e eaten (n × p − e); tier 3 shares (a + b) : n. */
-export const exprFromStory: ReasoningGenerator = (rng, tier) => {
-  const pickExpr = ref('pickExpr');
-  if (tier === 3) {
-    const n = pick(rng, [2, 3, 4, 5]);
-    const total = n * randInt(rng, 3, Math.floor(MAX_NUMBER / n));
-    const a = randInt(rng, 1, total - 1);
-    const b = total - a;
-    const item = pickNoun(rng);
-    // Phase 02: the same share between friends, not groups.
-    const friends = rng() < 0.5;
-    const [who1, who2] = pickNames(rng);
-    const story = friends
-      ? ref('exprStoryShareFriends', { who1, who2, a, b, n, item })
-      : ref('exprStoryShare', { a, b, n, item });
-    const steps = [
-      expressionChoiceStep(rng, pickExpr, `(${a} + ${b}) : ${n}`, [
-        { value: `${a} + ${b} : ${n}`, misconception: 'ignore-brackets' },
-        { value: `(${a} + ${b}) × ${n}`, misconception: 'wrong-inverse' },
-        { value: `${a} + ${b} − ${n}`, misconception: 'minus-instead-of-divide' },
-      ]),
-      numberStep(ref(friends ? 'askEachFriend' : 'askEach', { item }), total / n),
-    ];
-    return reasoningItem('expr-from-story', tier, story, steps, [total, total / n]);
-  }
-  const [n, p] = product(rng, 90);
-  const e = randInt(rng, 1, n * p - 1);
-  // R328 B2: the Eat story packs into bags and the Box story into boxes.
-  const item = pick(rng, NO_ANIMAL_NOUNS);
-  // Phase 02: the same n × p − e as boxes, not bags.
-  const story = ref(pick(rng, ['exprStoryEat', 'exprStoryBox'] as const), { n, p, e, item });
-  const left = numberStep(ref('askLeftOver', { item }), n * p - e);
-  const steps =
-    tier === 1
-      ? [numberStep(ref('askPart', { text: `${n} × ${p}` }), n * p), left]
-      : [
-          expressionChoiceStep(rng, pickExpr, `${n} × ${p} − ${e}`, [
-            { value: `${n} + ${p} − ${e}`, misconception: 'add-instead-of-times' },
-            { value: `${n} × ${p} + ${e}`, misconception: 'wrong-step' },
-            { value: `${n} × ${p}`, misconception: 'one-step-only' },
-          ]),
-          left,
-        ];
-  return reasoningItem('expr-from-story', tier, story, steps, [n * p, n * p - e]);
 };

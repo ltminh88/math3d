@@ -2,6 +2,7 @@
 // bare or a one-line story.
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
+import { nounsWithinCap } from './child-noun-caps';
 import { BOX_NOUNS } from './div-rem-contexts';
 import {
   allCombos,
@@ -56,6 +57,8 @@ export function twoBlanks(rng: Rng, tier: SkillTier, story: boolean) {
     // R323 nit: a two-blank Mul story opens with "{who} has {x} boxes" where
     // x is the first operand (up to 20); a child does not pack 20 boxes.
     if (story && tryOps[0] === '×' && (tryNums[0] as number) > 10) continue;
+    // "Cả nhóm có 2 bạn, kể cả bạn …" is the child and one friend, not a group.
+    if (story && tryOps[0] === '×' && tryOps[1] === '×' && (tryNums[2] as number) < 3) continue;
     // R322 N2: every sharing in a story gives at least 2 per friend/box.
     // A division result is the intermediate amount when the division is the
     // first blank or computes first, otherwise the answer.
@@ -88,6 +91,10 @@ export function twoBlanks(rng: Rng, tier: SkillTier, story: boolean) {
   const intermediate = parts[0] as number;
   const [n0, n1, n2] = nums as [number, number, number];
   const [x, y, r, z] = rightFirst ? [n1, n2, intermediate, n0] : [n0, n1, intermediate, n2];
+  // What the child holds: r, what it starts with (z when the second sign computes first, x
+  // unless x counts boxes) and the answer, except a MulMul answer, which is the whole group's.
+  const start = rightFirst ? z : isProduct(o1) ? 0 : x;
+  const held = Math.max(r, start, o1 === '×' && o2 === '×' ? 0 : target);
   return reasoningItem(
     ID,
     tier,
@@ -100,7 +107,7 @@ export function twoBlanks(rng: Rng, tier: SkillTier, story: boolean) {
       target,
       // R321: every two-blank story packs the noun into boxes at some point,
       // so the noun always comes from BOX_NOUNS (no flowers or books).
-      item: pick(rng, BOX_NOUNS),
+      item: pick(rng, nounsWithinCap(BOX_NOUNS, held)),
       text,
     }),
     [

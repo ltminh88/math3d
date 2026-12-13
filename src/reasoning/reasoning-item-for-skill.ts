@@ -4,18 +4,14 @@ import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { exprChooseSign } from './expr-choose-sign-generators';
 import { exprBracketsWithForms, exprOrderWithForms } from './expr-compare-convenient-generators';
-import { exprFromStory } from './expression-generators';
+import { exprFromStory } from './expr-from-story-generators';
 import { chooseAllCorrect, tfExplain } from './logic-statement-generators';
 import { patternAdd, patternSkipCount, patternSub } from './pattern-generators';
 import type { ReasoningGenerator, ReasoningItem } from './reasoning-types';
 import { divRemCeil, divRemFloor } from './remainder-generators';
 import { timesMoreVsTimes } from './times-more-vs-times-generators';
-import {
-  unknownAddSub,
-  unknownAddSubWp,
-  unknownMulDiv,
-  unknownMulDivWp,
-} from './unknown-and-pattern-generators';
+import { unknownAddSub, unknownMulDiv } from './unknown-and-pattern-generators';
+import { unknownAddSubWp, unknownMulDivWp } from './unknown-word-problem-generators';
 import { wpDifferenceCompare, wpTimesCompare } from './word-problem-compare-generators';
 import {
   wpDivideThenAdd,
@@ -23,8 +19,8 @@ import {
   wpMoreLessThenTotal,
   wpTimesThenAdd,
   wpTimesThenSub,
-  wpUnitThenTimes,
 } from './word-problem-generators';
+import { wpUnitThenTimes } from './wp-unit-then-times-generator';
 
 const GENERATORS: Readonly<Record<string, ReasoningGenerator>> = {
   'wp-times-then-add': wpTimesThenAdd,

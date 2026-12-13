@@ -40,11 +40,16 @@ interface FloorAsk {
 }
 
 /** Ask prompts per div-rem-floor context: the box wording stays, groups ask about
- * groups, rope asks about pieces and centimetres. */
+ * groups, rope asks about pieces and metres. */
 const FLOOR_ASK: Readonly<Record<string, FloorAsk>> = {
   divRemFloor: { q: 'askBoxes', left: 'askLeft', leftCheck: 'askLeftCheck', qr: 'qr' },
   divRemFloorGroups: { q: 'askGroups', left: 'askLeft', leftCheck: 'askLeftCheck', qr: 'qrGroups' },
-  divRemFloorRope: { q: 'askPieces', left: 'askLeftCm', leftCheck: 'askLeftCheckCm', qr: 'qrRope' },
+  divRemFloorRope: {
+    q: 'askPieces',
+    left: 'askLeftMetres',
+    leftCheck: 'askLeftCheckMetres',
+    qr: 'qrRope',
+  },
 };
 
 /** "Xếp được nhiều nhất mấy hộp, còn thừa mấy cái?": q and r. M1 draws the context
@@ -52,7 +57,7 @@ const FLOOR_ASK: Readonly<Record<string, FloorAsk>> = {
 export const divRemFloor: ReasoningGenerator = (rng, tier) => {
   const ctx = pick(rng, WP_DIV_REM_FLOOR);
   const item = pick(rng, ctx.nouns);
-  // R319: a rope shorter than 20 cm is not a rope a child would cut.
+  // At least 20 m of rope, so even 9 m pieces cut it into two or more.
   const rope = ctx.key === 'divRemFloorRope';
   const s = split(rng, tier, rope ? 20 : 0);
   const ask = FLOOR_ASK[ctx.key] as FloorAsk;
