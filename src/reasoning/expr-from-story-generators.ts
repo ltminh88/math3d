@@ -50,7 +50,7 @@ export const exprFromStory: ReasoningGenerator = (rng, tier) => {
         { value: `${a} + ${b} : ${n}`, misconception: 'ignore-brackets' },
         { value: `(${a} + ${b}) × ${n}`, misconception: 'wrong-inverse' },
         { value: `${a} + ${b} − ${n}`, misconception: 'minus-instead-of-divide' },
-      ]),
+      ], { dropEqualValue: true }),
       numberStep(ref(friends ? 'askEachFriend' : 'askEach', { item }), total / n),
     ];
     return reasoningItem('expr-from-story', tier, story, steps, [total, total / n]);
@@ -69,7 +69,7 @@ export const exprFromStory: ReasoningGenerator = (rng, tier) => {
             { value: `${n} + ${p} − ${e}`, misconception: 'add-instead-of-times' },
             { value: `${n} × ${p} + ${e}`, misconception: 'wrong-step' },
             { value: `${n} × ${p}`, misconception: 'one-step-only' },
-          ]),
+          ], { dropEqualValue: true }),
           left,
         ];
   return reasoningItem('expr-from-story', tier, story, steps, [n * p, n * p - e]);

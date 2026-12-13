@@ -84,7 +84,7 @@ export const wpTimesThenAdd: ReasoningGenerator = (rng, tier) => {
         { value: `${a} × ${n}`, misconception: 'one-step-only' },
         { value: `${a} + ${n} + ${a}`, misconception: 'add-instead-of-times' },
         { value: `${a} + ${n}`, misconception: 'add-instead-of-times' },
-      ]),
+      ], { dropEqualValue: true }),
     numberStep(askBoth(ctx, item), a * n + a),
   );
   return reasoningItem('wp-times-then-add', tier, story, steps, [a * n, a * n + a]);
@@ -102,7 +102,7 @@ export const wpDivideThenAdd: ReasoningGenerator = (rng, tier) => {
         { value: `${a} : ${n}`, misconception: 'one-step-only' },
         { value: `${a} − ${n} + ${a}`, misconception: 'minus-instead-of-divide' },
         { value: `${a} × ${n} + ${a}`, misconception: 'wrong-inverse' },
-      ]),
+      ], { dropEqualValue: true }),
     numberStep(askBoth(ctx, item), a + q),
   );
   return reasoningItem('wp-divide-then-add', tier, story, steps, [q, a + q]);
@@ -120,7 +120,7 @@ export const wpTimesThenSub: ReasoningGenerator = (rng, tier) => {
         { value: `${a} × ${n}`, misconception: 'one-step-only' },
         { value: `${a} × ${n} + ${a}`, misconception: 'wrong-step' },
         { value: `${a} − ${n}`, misconception: 'wrong-step' },
-      ]),
+      ], { dropEqualValue: true }),
     numberStep(ref(ctx.askLast ?? 'askLeftOverWho', { who: who2, item }), a * n - a),
   );
   return reasoningItem('wp-times-then-sub', tier, story, steps, [a * n, a * n - a]);
@@ -138,7 +138,7 @@ export const wpDivideThenSub: ReasoningGenerator = (rng, tier) => {
         { value: `${a} : ${n}`, misconception: 'one-step-only' },
         { value: `${a} + ${a} : ${n}`, misconception: 'wrong-step' },
         { value: `${a} × ${n} − ${a}`, misconception: 'wrong-inverse' },
-      ]),
+      ], { dropEqualValue: true }),
     numberStep(ref('askLeftOverWho', { who: who1, item }), a - q),
   );
   return reasoningItem('wp-divide-then-sub', tier, story, steps, [q, a - q]);
@@ -164,7 +164,7 @@ export const wpMoreLessThenTotal: ReasoningGenerator = (rng, tier) => {
         { value: `${a} ${sign} ${d}`, misconception: 'one-step-only' },
         { value: `${a} + (${a} ${more ? '−' : '+'} ${d})`, misconception: 'wrong-step' },
         { value: `${a} + ${d}`, misconception: 'one-step-only' },
-      ]),
+      ], { dropEqualValue: true }),
     numberStep(askBoth(ctx, item), a + b),
   );
   return reasoningItem('wp-more-less-then-total', tier, story, steps, [b, a + b]);
