@@ -105,8 +105,8 @@ export function twoBlanks(rng: Rng, tier: SkillTier, story: boolean) {
       r,
       z,
       target,
-      // R321: every two-blank story packs the noun into boxes at some point,
-      // so the noun always comes from BOX_NOUNS (no flowers or books).
+      // Every two-blank story packs the noun into boxes at some point,
+      // so the noun always comes from BOX_NOUNS (no flowers, books or balls).
       item: pick(rng, nounsWithinCap(BOX_NOUNS, held)),
       text,
     }),

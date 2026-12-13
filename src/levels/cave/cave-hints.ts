@@ -1,5 +1,5 @@
 // Cave hint ladder text (pure): 1 encourage, 2 line diagram for word problems or the rule of the
-// format plus the question restated, 3 the first step worked with a "?" result (choose-all names
+// format plus the question restated, 3 the step's calculation with a "?" result (choose-all names
 // one sentence that is not true). No rung shows the result the step asks for.
 import { renderGeometryPrompt } from '../../geometry/geometry-strings';
 import { renderMeasurementPrompt } from '../../measurement/measurement-strings';
@@ -76,18 +76,17 @@ const FIRST_STEP: Readonly<Record<string, Build>> = {
 const firstOf = (ref: PromptRef | undefined): string | null =>
   ref ? (FIRST_STEP[ref.key]?.(ref.params ?? ({} as PromptParams)) ?? null) : null;
 
-/** The chamber's first calculation ("a × n"), or null when it has none to show. */
-export function firstStepExpression(chamber: CaveChamber): string | null {
+/** The calculation of the step the child is on ("a × n"), or null when it has none to show. */
+export function firstStepExpression(chamber: CaveChamber, stepIndex = 0): string | null {
   const first = chamber.steps[0];
   if (chamber.format === 'tf-explain' && first?.kind === 'verdict') return firstOf(first.statement);
-  // Phase 02: the compare frames are shared by both compare skills, so the
-  // operation comes from the chamber's skill, not the story key.
-  const key = chamber.item.story.key;
-  if (key.startsWith('wpCompare')) {
+  // The compare frames are shared by both compare skills and tier 3 asks the
+  // other question first, so the operation follows the step's question key:
+  // "how many more" subtracts, "how many times" divides.
+  const ask = chamber.steps[stepIndex]?.prompt.key ?? '';
+  if (ask.startsWith('askMore') || ask.startsWith('askTimes')) {
     const p = chamber.item.story.params ?? {};
-    return chamber.skillId === 'wp-difference-compare'
-      ? `${p.big} − ${p.small}`
-      : `${p.big} : ${p.small}`;
+    return ask.startsWith('askMore') ? `${p.big} − ${p.small}` : `${p.big} : ${p.small}`;
   }
   return firstOf(chamber.item.story);
 }
@@ -132,6 +131,6 @@ export function caveHintText(
   // Radius from the diameter (KNTT B17: the diameter is two radii, never "half of").
   const story = chamber.item.story;
   if (story.key === 'circleD') return cs('hint3Radius', { d: story.params?.d ?? '', ask });
-  const expr = firstStepExpression(chamber);
+  const expr = firstStepExpression(chamber, stepIndex);
   return expr ? cs('hint3First', { expr, ask }) : cs('hint3Ask', { ask });
 }

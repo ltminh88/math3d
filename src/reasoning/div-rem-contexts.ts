@@ -4,9 +4,9 @@
 // (its story counts metres, not things).
 import type { WpContext } from './word-problem-contexts';
 
-/** Nouns that fit a box, basket or group — never a live animal (R319 B6:
- * pickNoun could put a chicken or a fish in a box). Shared by the choose-sign
- * stories and the worded logic statements. */
+/** Nouns that fit a box, basket or group — never a live animal (pickNoun could
+ * put a chicken or a fish in a box). Shared by the choose-sign stories and the
+ * worded logic statements. */
 export const GROUP_NOUNS = [
   'i:marble',
   'i:candy',
@@ -24,10 +24,13 @@ export const GROUP_NOUNS = [
   'i:flower',
 ] as const;
 
-/** The group nouns that also fit inside a box or a basket (R321: flowers and
- * books do not go in a box or a basket). Used wherever the story packs the
- * noun into a container — choose-sign box stories, the worded statements. */
-export const BOX_NOUNS = GROUP_NOUNS.filter((n) => n !== 'i:flower' && n !== 'i:book');
+/** The group nouns that also fit inside a box or a basket (flowers, books and
+ * balls do not go in a box or a basket — a ball's box cap is 0). Used wherever
+ * the story packs the noun into a container — choose-sign box stories, the
+ * worded statements. */
+export const BOX_NOUNS = GROUP_NOUNS.filter(
+  (n) => n !== 'i:flower' && n !== 'i:book' && n !== 'i:ball',
+);
 
 export const WP_DIV_REM_FLOOR: readonly WpContext[] = [
   { key: 'divRemFloor', nouns: BOX_NOUNS, lesson: 'T1 B25' },

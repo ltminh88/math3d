@@ -29,8 +29,8 @@ const SINGLE_STORY_KEY: Record<Sign, string> = {
 /** One-line story for a single blank; `text` rides along for the explainer. */
 function singleStoryRef(rng: Rng, op: Sign, a: number, b: number, c: number): PromptRef {
   const text = `${a} ? ${b} = ${c}`;
-  // R321: the ×/: stories pack the noun into a box, so they draw from
-  // BOX_NOUNS (no flowers or books in a box); +/− stories keep GROUP_NOUNS.
+  // The ×/: stories pack the noun into a box, so they draw from
+  // BOX_NOUNS (no flowers, books or balls in a box); +/− stories keep GROUP_NOUNS.
   // A +/− story is one child's: the noun is one a child holds the bigger number of.
   const item = pick(
     rng,

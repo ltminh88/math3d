@@ -148,8 +148,8 @@ export const chooseAllCorrect: ReasoningGenerator = (rng, tier) => {
 };
 
 export const tfExplain: ReasoningGenerator = (rng, tier) => {
-  // R312/R313: tf-explain already meets the M0 threshold, so it is NOT in M1's
-  // scope — no worded form here (choose-all-correct keeps its worded form).
+  // tf-explain already has enough question variety, so it gets no worded form
+  // here (choose-all-correct keeps its worded form).
   const truth = rng() < 0.5;
   const s = statement(rng, tier, pick(rng, KINDS[tier]), truth, false);
   const step = {
