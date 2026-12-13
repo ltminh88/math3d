@@ -179,9 +179,9 @@ describe('collectPackStrings: color-by-text items', () => {
                 kind: 'color-by-text',
                 skillId: 'en-lwb-color-by-text',
                 source: 'pack',
-                sentence: 'The chocolatecake is mauve.',
+                sentence: 'The refrigerator is mauve.',
                 colors: [{ word: 'mauve', picture: 'img:color-key-mauve' }],
-                objects: [{ word: 'chocolatecake', picture: 'img:object-key-chocolatecake' }],
+                objects: [{ word: 'refrigerator', picture: 'img:object-key-refrigerator' }],
                 answerColor: 0,
                 answerObject: 0,
               },
@@ -190,10 +190,10 @@ describe('collectPackStrings: color-by-text items', () => {
         },
       },
     });
-    expect(strings).toContain('The chocolatecake is mauve.');
+    expect(strings).toContain('The refrigerator is mauve.');
     // A single-token choice word is only scanned at 12+ characters, so the
     // object word above proves the choices themselves are collected.
-    expect(strings).toContain('chocolatecake');
+    expect(strings).toContain('refrigerator');
     expect(strings.some((s) => s.includes('-key'))).toBe(false);
   });
 });

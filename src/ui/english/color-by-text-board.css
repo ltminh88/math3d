@@ -1,6 +1,7 @@
 @import "./color-by-text-board-landscape.css";
 /* Color-by-text board: the sentence, three color swatches, three thing buttons and the "Kiểm tra" button. The swatches and
-   things are at least 64 px; "Kiểm tra" is 56 px, 44 px on a low frame. A wrong coloring shows ✗ on both taps,
+   things are at least 64 px; "Kiểm tra" is 64 px, 56 px on a low frame, 44 px on a narrow
+   phone turned sideways. A wrong coloring shows ✗ on both taps,
    so color is never the only cue. A revealed pair uses a neutral dashed blue, not the green of
    a solved one; a hinted thing or color keeps a steady outline after its pulse. */
 .english-cbt-sentence {

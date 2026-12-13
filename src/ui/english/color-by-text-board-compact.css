@@ -3,7 +3,8 @@
    full screen, so the board goes compact, like the other kinds, and every
    state (wrong check with its status line, solved or revealed with the
    gloss) fits without scrolling. Cells stay at least 64 px; the check
-   button is 56 px here (64 px at regular size). A tall frame (tablet in
+   button is 56 px here (64 px at regular size, 44 px on a narrow phone
+   turned sideways). A tall frame (tablet in
    portrait) and a wide, tall-enough one (tablet in landscape) keep the
    regular size: there is room, and shrinking there only makes it worse. */
 @media (max-height: 799px), (max-height: 900px) and (max-width: 999px) {
@@ -90,4 +91,81 @@
    there is room for both, so the locked button stays visible there. */
 .english-panel--asking .english-cbt-check--away {
   display: none;
+}
+
+/* Smallest landscape frames (568x320, 600x360): the docked panel is
+   only ~232-278 px wide, so the two columns leave cells under the
+   64 px floor and the board spills over the header and footer. One
+   column instead — cue and listen share a row, the board takes the
+   full width — and the item area scrolls inside itself, like the
+   other kinds there: two 64 px cell rows plus cue, sentence, check
+   and gloss cannot fit the item height, and the cells keep the 64 px
+   floor in both directions. */
+@media (max-height: 520px) and (max-width: 639.98px) {
+  .english-panel--asking .english-run .english-widget[data-kind="color-by-text"] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 8px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="color-by-text"] .english-cue {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="color-by-text"] .english-listen {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 2px 8px;
+    font-size: 13px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="color-by-text"]
+    > .english-widget__body {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="color-by-text"]
+    .english-gloss:not([hidden]) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  .english-panel--asking .english-run .english-cbt-sentence {
+    margin-bottom: 2px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .english-panel--asking .english-run .english-cbt-palette,
+  .english-panel--asking .english-run .english-cbt-scene {
+    gap: 4px;
+    margin-bottom: 2px;
+  }
+  .english-panel--asking
+    .english-run
+    :is(.english-cbt-palette .english-cbt-swatch, .english-cbt-scene .english-cbt-object) {
+    padding: 2px;
+  }
+  .english-panel--asking .english-run .english-cbt-swatch .english-picture-emoji,
+  .english-panel--asking .english-run .english-cbt-object .english-picture-emoji {
+    font-size: 16px;
+  }
+  .english-panel--asking .english-run .english-cbt-swatch .english-word,
+  .english-panel--asking .english-run .english-cbt-object .english-word {
+    font-size: 11px;
+    line-height: 1.1;
+  }
+}
+
+/* 640x360 after a wrong check: the status line wraps to three lines and
+   pushes the item 5 px past its box; a smaller status keeps it inside.
+   The same step covers the 568x320 frame inside it. */
+@media (max-height: 380px) and (max-width: 660px) {
+  .english-panel--asking .english-run .english-cbt-status {
+    font-size: 12px;
+    line-height: 1.2;
+  }
 }

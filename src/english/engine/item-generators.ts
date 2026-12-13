@@ -16,6 +16,7 @@ import type {
   TrueFalseLayout,
 } from '../english-types';
 import { kindsForSkill } from './item-planner';
+import { casePairItem } from './items/case-pair-item';
 import { colorByTextItem } from './items/color-by-text-item';
 import { fillPatternItem } from './items/fill-pattern-item';
 import { initialSoundItem } from './items/initial-sound-item';
@@ -92,5 +93,7 @@ export function generateItem(
       return placeStickerItem(skillId, unit, rng);
     case 'color-by-text':
       return colorByTextItem(skillId, unit, rng);
+    case 'case-pair':
+      return casePairItem(skillId, unit, rng);
   }
 }

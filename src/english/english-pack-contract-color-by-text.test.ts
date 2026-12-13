@@ -30,6 +30,11 @@ describe('isEnglishPack: color-by-text', () => {
     accepts({ answerColor: 2, answerObject: 1 });
   });
 
+  it('rejects a fourth color or a fourth object: the board holds three of each', () => {
+    rejects({ colors: [...ITEM.colors, { word: 'pink', picture: '🩷' }] });
+    rejects({ objects: [...ITEM.objects, { word: 'bird', picture: '🐦' }] });
+  });
+
   it('rejects a missing sentence or too few colors or objects', () => {
     rejects({ sentence: '' });
     rejects({ colors: ITEM.colors.slice(0, 2) });

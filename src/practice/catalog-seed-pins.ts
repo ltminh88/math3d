@@ -25,25 +25,33 @@
 // fraction-wp, money-wp, meas-len-ladder, meas-len-convert,
 // meas-len-compare, meas-len-order, meas-len-choose-unit, meas-len-mixed
 // and meas-len-add-sub; nothing else moves.
+// Re-pinned for word-problem realism: the reasoning stories name no live animal and draw
+// each noun within what one child holds of it (cakes and balls 10, big fruit 20), give
+// classes, shops, desks and baskets their own ranges, move 30+ big fruit and a 40+
+// count-down into crates, cut the rope in metres, let the family eat food only and give
+// the add frames their own last question.
+// Re-pinned for reasoning realism (containers and hints): pick-expression traps never equal the right
+// value, chairs/packing frames ask with their own verb first, basket statements hold
+// fruit only at most 40, boxes hold at most their cap and gift boxes at most 20.
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
-  'wp-times-then-add': '7edfe69c',
-  'wp-divide-then-add': 'db3e23d6', // owner-range table: named child holds at most 40
-  'wp-more-less-then-total': 'f1635a84', // owner-range table: named child holds at most 40
-  'wp-unit-then-times': '8fa82732',
-  'wp-times-compare': '9cb7d5ec',
-  'div-rem-floor': '90ffe97e',
+  'wp-times-then-add': 'ddcdb92f',
+  'wp-divide-then-add': '6198fdd2', // owner-range table: named child holds at most 40
+  'wp-more-less-then-total': '417543fd', // owner-range table: named child holds at most 40
+  'wp-unit-then-times': 'c6a56ccf',
+  'wp-times-compare': 'd5dbc311',
+  'div-rem-floor': '0b604752',
   'div-rem-ceil': 'ffa10b48',
   'unknown-add-sub': '5a415336',
   'unknown-mul-div': '962287cd',
   'pattern-add': 'c0442f69',
   'pattern-sub': '5ef10440',
-  'pattern-skip-count': '956d97f6',
+  'pattern-skip-count': 'b78809d8',
   'expr-order': '2017dfa3',
   'expr-brackets': '401adf3a',
-  'expr-from-story': 'c020c8a4',
-  'choose-all-correct': 'bd6289fc',
+  'expr-from-story': 'c37ff0ef',
+  'choose-all-correct': '50433e2f',
   'tf-explain': 'aedc1089',
-  'wp-difference-compare': 'cc822f73',
+  'wp-difference-compare': '809d18cc',
   'geo-midpoint': '1bfa994b',
   'geo-circle-parts': 'dc5be7b8',
   'geo-radius-diameter': 'a1a7ebf2',
@@ -65,11 +73,11 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'meas-area-rect': '0e066df1',
   'meas-area-square': '989d23e1',
   'meas-wp-fence': 'bc32903a',
-  'unknown-add-sub-wp': '0776e8f2',
-  'unknown-mul-div-wp': 'd66312ef',
+  'unknown-add-sub-wp': 'a91457ad',
+  'unknown-mul-div-wp': '9c1b557f',
   'geo-midpoint-length': '5cfe02cf',
-  'wp-times-then-sub': '62780180', // owner-range table: named child holds at most 40
-  'wp-divide-then-sub': '15bdccb6', // owner-range table: named child holds at most 40
+  'wp-times-then-sub': 'd8f6b49e', // owner-range table: named child holds at most 40
+  'wp-divide-then-sub': '7036a8be', // owner-range table: named child holds at most 40
   'meas-gram-calc': '4fbf7b0e',
   'meas-ml-calc': '881a1499',
   'meas-temperature-compare': 'cb2b33e3',

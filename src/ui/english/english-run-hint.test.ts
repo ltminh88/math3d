@@ -61,6 +61,16 @@ const colorByText: EnglishItem = {
   answerColor: 0,
   answerObject: 0,
 };
+const casePair: EnglishItem = {
+  kind: 'case-pair',
+  skillId: 'en-lwb-case-pair',
+  source: 'own',
+  prompt: 'Which letter goes with A?',
+  letter: 'a',
+  keyWord: 'apple',
+  choices: ['b', 'a', 'e', 'g'],
+  answer: 1,
+};
 const fill: EnglishItem = {
   kind: 'fill-pattern',
   skillId: 'en-look-u2-pattern',
@@ -132,6 +142,13 @@ describe('runHintStep', () => {
       placed: true,
       message: 'hintColorShown',
     });
+    expect(w.helpOnce).toHaveBeenCalledTimes(2);
+  });
+
+  it('case-pair: rung 1 says the key word, rung 2 lights the letter', () => {
+    const w = widget(true);
+    expect(runHintStep(casePair, 1, w)).toEqual({ placed: true, message: 'hintCasePairSound' });
+    expect(runHintStep(casePair, 2, w)).toEqual({ placed: true, message: 'hintCasePairShown' });
     expect(w.helpOnce).toHaveBeenCalledTimes(2);
   });
 

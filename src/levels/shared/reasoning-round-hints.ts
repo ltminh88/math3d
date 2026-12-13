@@ -49,8 +49,19 @@ function stepOperation(item: ReasoningItem, stepIndex: number): string | null {
   switch (item.skillId) {
     case 'wp-times-then-add': {
       const { a, n } = story;
-      if (step.prompt.key === 'askOther') return `${a} × ${n} = ?`;
+      if (
+        step.prompt.key === 'askOther' ||
+        step.prompt.key === 'askOtherChairs' ||
+        step.prompt.key === 'askOtherPacked'
+      )
+        return `${a} × ${n} = ?`;
       return done === null ? trr('opThenAdd', { a: a ?? '', n: n ?? '' }) : `${done} + ${a} = ?`;
+    }
+    case 'wp-times-compare': {
+      const { big, small } = story;
+      return step.prompt.key.startsWith('askMore')
+        ? `${big} − ${small} = ?`
+        : `${big} : ${small} = ?`;
     }
     case 'div-rem-floor': {
       const { total, per } = story;
@@ -82,6 +93,10 @@ export function reasoningHint(item: PracticeItem, rung: number, stepIndex: numbe
   if (!pair) return familyHint(item, rung === 2 ? 2 : 3, stepIndex);
   const [look, plan] = pair;
   if (rung === 2) return trr(look);
+  // Tier 3 asks "how many more" first: that step subtracts, so its plan must too.
+  const stepKey = playableSteps(item)[stepIndex]?.prompt.key ?? '';
+  const planKey =
+    item.skillId === 'wp-times-compare' && stepKey.startsWith('askMore') ? 'planMoreCompare' : plan;
   const op = stepOperation(item, stepIndex);
-  return op ? `${trr(plan)} ${trr('thisStep', { op })}` : trr(plan);
+  return op ? `${trr(planKey)} ${trr('thisStep', { op })}` : trr(planKey);
 }

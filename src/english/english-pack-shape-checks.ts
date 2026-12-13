@@ -124,15 +124,25 @@ export function placeStickerOk(v: Record<string, unknown>): boolean {
 
 const pictureRowsOk = (rows: unknown): rows is Record<string, unknown>[] =>
   Array.isArray(rows) &&
-  rows.length >= 3 &&
-  rows.length <= 4 &&
+  rows.length === 3 &&
   rows.every((r) => isRecord(r) && isNonEmptyString(r.word) && isNonEmptyString(r.picture)) &&
   distinctField(rows as Record<string, unknown>[], 'word') &&
   distinctField(rows as Record<string, unknown>[], 'picture');
 
-/** Color-by-text: a sentence, 3–4 unlike colors, 3–4 unlike objects, both answer indices. */
+/** Color-by-text: a sentence, exactly three unlike colors and three unlike objects (the
+ * board, its gloss lines and its rows are built for three of each), both answer indices. */
 export function colorByTextOk(v: Record<string, unknown>): boolean {
   if (!isNonEmptyString(v.sentence)) return false;
   if (!pictureRowsOk(v.colors) || !pictureRowsOk(v.objects)) return false;
   return isIndexOf(v.answerColor, v.colors.length) && isIndexOf(v.answerObject, v.objects.length);
+}
+
+/** Case-pair: a prompt, one lowercase target letter, its key word, 4 letter choices. */
+export function casePairOk(v: Record<string, unknown>): boolean {
+  if (!isNonEmptyString(v.prompt) || !isNonEmptyString(v.keyWord)) return false;
+  if (typeof v.letter !== 'string' || !/^[a-z]$/.test(v.letter)) return false;
+  if (!Array.isArray(v.choices) || v.choices.length !== 4) return false;
+  if (!v.choices.every((c) => typeof c === 'string' && /^[a-z]$/.test(c))) return false;
+  if (new Set(v.choices).size !== v.choices.length) return false;
+  return isIndexOf(v.answer, v.choices.length) && v.choices[v.answer as number] === v.letter;
 }

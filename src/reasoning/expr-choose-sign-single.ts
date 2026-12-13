@@ -2,6 +2,7 @@
 // one-line story.
 import { pick, type Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
+import { nounsWithinCap } from './child-noun-caps';
 import { BOX_NOUNS, GROUP_NOUNS } from './div-rem-contexts';
 import {
   allCombos,
@@ -30,7 +31,11 @@ function singleStoryRef(rng: Rng, op: Sign, a: number, b: number, c: number): Pr
   const text = `${a} ? ${b} = ${c}`;
   // R321: the ×/: stories pack the noun into a box, so they draw from
   // BOX_NOUNS (no flowers or books in a box); +/− stories keep GROUP_NOUNS.
-  const item = pick(rng, op === '×' || op === ':' ? BOX_NOUNS : GROUP_NOUNS);
+  // A +/− story is one child's: the noun is one a child holds the bigger number of.
+  const item = pick(
+    rng,
+    op === '×' || op === ':' ? BOX_NOUNS : nounsWithinCap(GROUP_NOUNS, Math.max(a, c)),
+  );
   const base = { a, b, c, item, text };
   if (op === '+' || op === '−') {
     const [who1, who2] = pickNames(rng);

@@ -21,7 +21,8 @@ export type EnglishWrongFeedbackKey =
   | 'wrongWordSearch'
   | 'wrongSentenceBuilder'
   | 'wrongPlaceSticker'
-  | 'wrongColorByText';
+  | 'wrongColorByText'
+  | 'wrongCasePair';
 
 export function englishWrongFeedback(item: EnglishItem): EnglishWrongFeedbackKey {
   switch (item.kind) {
@@ -55,5 +56,7 @@ export function englishWrongFeedback(item: EnglishItem): EnglishWrongFeedbackKey
       return 'wrongPlaceSticker';
     case 'color-by-text':
       return 'wrongColorByText';
+    case 'case-pair':
+      return 'wrongCasePair';
   }
 }

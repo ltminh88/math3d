@@ -27,7 +27,7 @@ const item: ColorByTextItem = {
 };
 
 describe('color-by-text widget text', () => {
-  it('the run speaker reads the sentence; the sentence and choices gloss their LOOK words', () => {
+  it('the run speaker reads the sentence; the choices gloss their LOOK words', () => {
     expect(speakTextFor(item)).toBe('The cat is orange.');
     const words = glossesFor(item).map((g) => g.word);
     expect(words).toContain('cat');
@@ -67,7 +67,12 @@ describe('color-by-text widget text', () => {
     });
     for (const [kind, traits] of Object.entries(ENGLISH_KIND_TRAITS)) {
       expect(traits.revealAfterMisses, kind).toBe(
-        kind === 'number-pictures' || kind === 'place-sticker' || kind === 'color-by-text' ? 2 : 3,
+        kind === 'number-pictures' ||
+          kind === 'place-sticker' ||
+          kind === 'color-by-text' ||
+          kind === 'case-pair'
+          ? 2
+          : 3,
       );
     }
   });

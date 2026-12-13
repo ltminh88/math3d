@@ -10,6 +10,11 @@ export const MAX_NUMBER = 100;
  *  100 oranges does not read as a real child, whatever the tier allows. */
 export const CHILD_MAX = 40;
 
+/** What one class holds of a thing: a class with 2 books is not a class, and 70 pencils
+ *  already give each of about 35 children two. */
+export const CLASS_MIN = 10;
+export const CLASS_MAX = 70;
+
 export interface TierRange {
   /** Factors / divisors drawn from the tables (B4-B12, B24-B27). */
   readonly factors: readonly number[];

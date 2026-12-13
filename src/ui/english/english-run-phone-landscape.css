@@ -92,6 +92,7 @@
     [data-kind="read-and-answer"],
     [data-kind="number-pictures"],
     [data-kind="place-sticker"],
+    [data-kind="case-pair"],
     [data-kind="listen-choose-sentence"]
   ) {
     display: flex;
@@ -130,5 +131,26 @@
   .english-panel--asking .english-choice-grid .english-picture-choice img {
     width: auto;
     height: 40px;
+  }
+}
+
+/* The narrowest phone landscapes (568x320, 600x360) leave the panel only ~230-280 px
+   wide. Once a round is answered the footer holds the hint and the next button
+   (~190 px), so feedback beside it got a column a few letters wide: one word per line,
+   with the hint button over the words. There the feedback takes its own full-width row
+   above the footer; while it is empty it takes no height, so asking keeps the room. */
+@media (max-height: 520px) and (max-width: 639.98px) {
+  .english-panel--asking .english-run {
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+  }
+  .english-panel--asking .english-run > .english-feedback,
+  .english-panel--asking .english-run > .english-run__footer {
+    grid-column: 1 / -1;
+  }
+  .english-panel--asking .english-run > .english-feedback:empty {
+    min-height: 0;
+  }
+  .english-panel--asking .english-run > .english-run__footer {
+    justify-content: flex-end;
   }
 }

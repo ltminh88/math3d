@@ -140,6 +140,31 @@ describe('explainWrongAnswer — group 2 two-step', () => {
     });
   });
 
+  test('chairs and packing first steps explain as first steps', () => {
+    const chairs = item(
+      'wp-times-then-sub',
+      1,
+      story(6, 4),
+      [
+        num('askOtherChairs', 24, { who: 'Nam', item: 'i:chair' }),
+        num('askLeftOverChairs', 18, { item: 'i:chair' }),
+      ],
+      [24, 18],
+    );
+    expect(explain(chairs, 0, 10)).toEqual({ key: 'wp2Step0AddInstead', params: { a: 6, n: 4 } });
+    const packed = item(
+      'wp-divide-then-sub',
+      1,
+      story(20, 4),
+      [
+        num('askOtherPacked', 5, { who: 'Nam', item: 'i:pencil' }),
+        num('askLeftOver', 15, { item: 'i:pencil' }),
+      ],
+      [5, 15],
+    );
+    expect(explain(packed, 0, 16)).toEqual({ key: 'wp2Step0SubInstead', params: { a: 20, n: 4 } });
+  });
+
   test('other two-step skills → null', () => {
     const it = item(
       'wp-times-then-add',

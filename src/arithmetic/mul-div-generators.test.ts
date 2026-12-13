@@ -576,7 +576,7 @@ describe('arithmetic mul/div word-problem contexts', () => {
         const item = arithmeticItemForSkill('mul-3d-1d-wp', mulberry32(seed), tier);
         if (item.steps.length !== 2) continue;
         const first = renderArithmeticPrompt(stepAt(item, 0).prompt);
-        expect(first, `step 1: ${first}`).toContain('mua về tất cả');
+        expect(first, `step 1: ${first}`).toMatch(/(mua|nhập) về tất cả/);
         expect(first, `step 1: ${first}`).not.toContain('Sau lần mua thứ nhất');
       }
   });

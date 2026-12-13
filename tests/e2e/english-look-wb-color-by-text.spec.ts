@@ -131,6 +131,8 @@ test('color-by-text: right first time, fixed after a miss, after hints, then rev
   );
   await expect(page.locator('.english-cbt-swatch')).toHaveCount(3);
   await expect(page.locator('.english-cbt-object')).toHaveCount(3);
+  await expect(page.locator('.english-cbt-palette')).toHaveAttribute('aria-label', 'Màu');
+  await expect(page.locator('.english-cbt-scene')).toHaveAttribute('aria-label', 'Hình');
   const command = await page.locator('.english-cbt-sentence').innerText();
   expect(command).toMatch(/^The .+ is .+\.$/);
   await expect(page.locator('.english-listen')).toBeVisible();

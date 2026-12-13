@@ -1,7 +1,7 @@
 // Story contexts for div-rem-floor (M1): the same division with remainder as packing
 // boxes, sharing into groups, or cutting a rope. Each context carries the nouns
 // that fit its frame — boxes and groups leave out live animals, rope needs no noun at all
-// (its story counts centimetres, not things).
+// (its story counts metres, not things).
 import type { WpContext } from './word-problem-contexts';
 
 /** Nouns that fit a box, basket or group — never a live animal (R319 B6:

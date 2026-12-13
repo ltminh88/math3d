@@ -98,6 +98,15 @@ const oneOfEach: Record<EnglishItemKind, EnglishItem> = {
     answerColor: 0,
     answerObject: 0,
   },
+  'case-pair': {
+    ...base,
+    kind: 'case-pair',
+    prompt: 'Which letter goes with A?',
+    letter: 'a',
+    keyWord: 'apple',
+    choices: ['a', 'b', 'e', 'g'],
+    answer: 0,
+  },
 };
 
 type Patch = Record<string, unknown>;
@@ -159,6 +168,7 @@ describe('englishItemFingerprint', () => {
         answerObject: 1,
       },
     ],
+    ['case-pair', { choices: ['g', 'e', 'b', 'a'], answer: 3 }],
   ])('%s: ignores choices, their order, the skill and the source', (kind, patch) => {
     expect(fpWith(kind, patch)).toBe(fp(oneOfEach[kind]));
   });
@@ -207,6 +217,7 @@ describe('englishItemFingerprint', () => {
     ['sentence-builder', { cards: ['I', 'see', 'a', 'dog'] }],
     ['place-sticker', { instruction: 'Put the dog on the chair.', answerSticker: 1 }],
     ['color-by-text', { sentence: 'The dog is orange.', answerObject: 1 }],
+    ['case-pair', { letter: 'b' }],
   ])('%s changes with the visible prompt or right answer: %o', (kind, patch) => {
     expect(fpWith(kind, patch)).not.toBe(fp(oneOfEach[kind]));
   });

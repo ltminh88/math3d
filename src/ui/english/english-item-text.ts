@@ -50,6 +50,8 @@ function glossCandidates(item: EnglishItem): readonly string[] {
         ...item.colors.map((color) => color.word),
         ...item.objects.map((object) => object.word),
       ];
+    case 'case-pair':
+      return [item.keyWord];
   }
 }
 
@@ -91,6 +93,13 @@ export function glossesFor(item: EnglishItem): { word: string; vi: string }[] {
     if (!key) continue;
     const vi = verbSenseGloss(key, text) ?? byWord.get(key);
     if (vi && !out.some((g) => g.word === key)) out.push({ word: key, vi });
+  }
+  // The letter pair itself leads the gloss, then its key word.
+  if (item.kind === 'case-pair') {
+    out.unshift({
+      word: `${item.letter.toUpperCase()} ${item.letter}`,
+      vi: `chữ ${item.letter.toUpperCase()}`,
+    });
   }
   return out;
 }
@@ -136,5 +145,7 @@ export function speakTextFor(item: EnglishItem): string {
       return item.instruction;
     case 'color-by-text':
       return item.sentence;
+    case 'case-pair':
+      return item.prompt;
   }
 }
