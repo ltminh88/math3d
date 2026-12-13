@@ -41,7 +41,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'expr-order': '2017dfa3',
   'expr-brackets': '401adf3a',
   'expr-from-story': 'c37ff0ef',
-  'choose-all-correct': '694a4fdf',
+  'choose-all-correct': '50433e2f',
   'tf-explain': 'aedc1089',
   'wp-difference-compare': '809d18cc',
   'geo-midpoint': '1bfa994b',
