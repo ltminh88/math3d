@@ -31,7 +31,7 @@ export const GRID_MAX = { w: 8, h: 6 } as const;
 export const SOLID_EDGE_MAX = 9;
 
 /** B21 tier 3: things on each vertex / edge / face, keeping parts × per <= 100. */
-export const DECOR_PER_MAX = { vertex: 9, edge: 8, face: 9 } as const;
+export const DECOR_PER_MAX = { vertex: 3, edge: 8, face: 9 } as const;
 
 /** Scene unit hint for 06/07: a grid unit is at least this many CSS px on phone and tablet. */
 export const MIN_UNIT_PX = 24;

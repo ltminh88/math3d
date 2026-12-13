@@ -16,9 +16,11 @@ import { MM_PER_UNIT } from './length-units';
 export const measLenAddSubTier1 = (rng: Rng, tier: SkillTier, add: boolean): LengthItem => {
   // Same unit, number step: the operation itself is the lesson.
   const unit = pick(rng, ['m', 'dm', 'cm'] as const);
-  const max = unit === 'm' ? 5 : 9;
+  // A centimetre story starts at 10 cm: no thread a child holds is 2 cm long.
+  const min = unit === 'cm' ? 10 : 2;
+  const max = unit === 'm' ? 5 : unit === 'cm' ? 20 : 9;
   const per = MM_PER_UNIT[unit];
-  let a = randInt(rng, 2, max);
+  let a = randInt(rng, min, max);
   // R301: a subtraction leaves at least a quarter of the original.
   // R302: the joined piece is at least a fifth of the original.
   let b = add
@@ -29,13 +31,13 @@ export const measLenAddSubTier1 = (rng: Rng, tier: SkillTier, add: boolean): Len
     // redraw while no add object fits both the start and the total.
     let guard = 0;
     while (addFittingObjects(a * per, (a + b) * per).length === 0 && guard < 100) {
-      a = randInt(rng, 2, max);
+      a = randInt(rng, min, max);
       b = randInt(rng, Math.max(1, Math.ceil(a / 5)), max);
       guard += 1;
     }
     if (addFittingObjects(a * per, (a + b) * per).length === 0) {
-      a = 2;
-      b = 1;
+      a = min;
+      b = unit === 'cm' ? 2 : 1;
     }
   }
   const answer = add ? a + b : a - b;

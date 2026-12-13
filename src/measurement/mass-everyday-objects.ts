@@ -4,7 +4,7 @@
 // A child who knows the real world must never be marked wrong.
 //
 // gramTotal (meas-gram-calc): two packets, each drawn from a packet whose
-// range contains its weight. The three [10, 90] packets guarantee a match
+// range contains its weight. The three [30, 90] packets guarantee a match
 // for every weight the generator draws (multiples of 5, sum ≤ 100).
 // balanceShare (meas-gram T3): two equal objects on one pan. The egg range
 // is capped at 50 (the reviewer approved 40–60) so the total stays ≤ 100,
@@ -19,9 +19,9 @@ export interface MassEverydayObject {
 
 /** Packets for the gram-total question (meas-gram-calc). */
 export const PACKET_OBJECTS: readonly MassEverydayObject[] = [
-  { item: 'i:candyBag', lo: 10, hi: 90 },
-  { item: 'i:cookieBag', lo: 10, hi: 90 },
-  { item: 'i:seedBag', lo: 10, hi: 90 },
+  { item: 'i:candyBag', lo: 30, hi: 90 },
+  { item: 'i:cookieBag', lo: 30, hi: 90 },
+  { item: 'i:seedBag', lo: 30, hi: 90 },
   { item: 'i:noodleBag', lo: 65, hi: 85 },
 ];
 

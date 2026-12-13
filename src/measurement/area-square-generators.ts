@@ -79,18 +79,32 @@ export const measAreaSquare: GeoGenerator = (rng, tier) => {
     const [a, b] = pick(rng, DOUBLE_TO_SQUARE);
     const red = a * b;
     const side = Math.round(Math.sqrt(2 * red));
-    // Phase 02: the same pair as a tile (7 pairs × 2 framings = 14 prompts).
-    const tile = rng() < 0.5;
+    // The same pair as a card or a paper sheet; as a tile only when the
+    // short side is at least 5 cm — a 2 cm × 1 cm "tile" is a card.
+    const framing = pick(
+      rng,
+      a >= 5 ? (['card', 'paper', 'tile'] as const) : (['card', 'paper'] as const),
+    );
+    const askKeys = {
+      card: ['askRedArea', 'askYellowArea', 'askYellowSide'],
+      paper: ['askRedPaperArea', 'askYellowPaperArea', 'askYellowPaperSide'],
+      tile: ['askRedTileArea', 'askYellowTileArea', 'askYellowTileSide'],
+    } as const;
     const steps = [
-      numberStep(ref(tile ? 'askRedTileArea' : 'askRedArea'), red),
-      numberStep(ref(tile ? 'askYellowTileArea' : 'askYellowArea'), 2 * red),
-      qtyChoiceStep(rng, ref(tile ? 'askYellowTileSide' : 'askYellowSide'), side, 'cm', [
+      numberStep(ref(askKeys[framing][0]), red),
+      numberStep(ref(askKeys[framing][1]), 2 * red),
+      qtyChoiceStep(rng, ref(askKeys[framing][2]), side, 'cm', [
         { value: red, misconception: 'one-step-only' },
         { value: (2 * red) / 4, misconception: 'area-not-perimeter' },
         { value: red / 2, misconception: 'wrong-step' },
       ]),
     ];
-    const story = ref(tile ? 'squareFromRectTile' : 'squareFromRect', { a, b });
+    const storyKeys = {
+      card: 'squareFromRect',
+      paper: 'squareFromRectPaper',
+      tile: 'squareFromRectTile',
+    } as const;
+    const story = ref(storyKeys[framing], { a, b });
     return geoItem('meas-area-square', tier, story, steps, rectScene(b, a), 'cm', [
       red,
       2 * red,
@@ -99,8 +113,14 @@ export const measAreaSquare: GeoGenerator = (rng, tier) => {
   }
   const s = randInt(rng, 2, AREA_SIDE_MAX);
   const area = s * s;
-  // Phase 02: three framings of the same square (3 × 9 sides = 27 prompts).
-  const storyKey = pick(rng, ['squareArea', 'squareAreaTile', 'squareAreaCard'] as const);
+  // Three framings of the same square; the tile framing needs a side of at
+  // least 5 cm, smaller squares are a shape or a card.
+  const storyKey = pick(
+    rng,
+    s >= 5
+      ? (['squareArea', 'squareAreaTile', 'squareAreaCard'] as const)
+      : (['squareArea', 'squareAreaCard'] as const),
+  );
   const steps =
     tier === 1
       ? [numberStep(ref('askAreaSquare'), area)]

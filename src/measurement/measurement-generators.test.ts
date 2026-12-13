@@ -529,6 +529,12 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
     expect(values(i)).toEqual([r, 2 * r, side]);
     expect(side * side).toBe(2 * r);
   },
+  squareFromRectPaper: (i) => {
+    const r = p(i, 'a') * p(i, 'b');
+    const side = values(i)[2] as number;
+    expect(values(i)).toEqual([r, 2 * r, side]);
+    expect(side * side).toBe(2 * r);
+  },
   // Phase 5 from-perimeter: the perimeter is given, the side then the area.
   squareFromPerim: (i) => {
     const s = p(i, 'p') / 4;

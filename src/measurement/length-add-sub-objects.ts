@@ -50,7 +50,7 @@ const LEN_OBJECT_RANGES: Record<string, readonly [number, number]> = {
   'i:fence': [5000, 50000],
   'i:wire': [1000, 100000],
   'i:hose': [5000, 30000],
-  'i:thread': [10, 200],
+  'i:thread': [100, 200],
 };
 
 /** R301: objects you can cut a piece off. A garden bed, a fence or a

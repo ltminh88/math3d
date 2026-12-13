@@ -158,6 +158,7 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
     case 'askAreaRectNum':
     case 'askRectArea':
     case 'askRedArea':
+    case 'askRedPaperArea':
       return ref('h3AreaRect', rect);
     case 'askCutArea':
       return ref('h3Square2', { s: s.kind === 'rect' ? (s.cut ?? 0) : 0 });
@@ -172,8 +173,10 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
         return ref('h3SquareFromPerim', { p: story.p as number });
       return ref('h3Square2', { s: rect.a });
     case 'askYellowArea':
+    case 'askYellowPaperArea':
       return ref('h3Double');
     case 'askYellowSide':
+    case 'askYellowPaperSide':
       return ref('h3SideFromArea');
     case 'pickUnit':
       return ref('h3Unit');

@@ -33,7 +33,12 @@ export const measLenAddSubTier2 = (rng: Rng, tier: SkillTier, add: boolean): Len
         ],
   ) as readonly [LengthUnit, LengthUnit];
   const to: LengthUnit = smallUnit;
-  let a = bigUnit === 'm' ? randInt(rng, 1, 5) : randInt(rng, 2, 9);
+  let a =
+    bigUnit === 'm'
+      ? randInt(rng, 1, 5)
+      : bigUnit === 'cm'
+        ? randInt(rng, 10, 20)
+        : randInt(rng, 2, 9);
   let aMm = a * MM_PER_UNIT[bigUnit];
   const perB = MM_PER_UNIT[smallUnit];
   let b: number;
@@ -50,13 +55,18 @@ export const measLenAddSubTier2 = (rng: Rng, tier: SkillTier, add: boolean): Len
       b = randInt(rng, lo, Math.max(lo, hi));
       ok = lo <= hi && addFittingObjects(aMm, aMm + b * perB).length > 0;
       if (!ok) {
-        a = bigUnit === 'm' ? randInt(rng, 1, 5) : randInt(rng, 2, 9);
+        a =
+          bigUnit === 'm'
+            ? randInt(rng, 1, 5)
+            : bigUnit === 'cm'
+              ? randInt(rng, 10, 20)
+              : randInt(rng, 2, 9);
         aMm = a * MM_PER_UNIT[bigUnit];
       }
       guard += 1;
     }
     if (!ok) {
-      a = 2;
+      a = bigUnit === 'cm' ? 10 : 2;
       aMm = a * MM_PER_UNIT[bigUnit];
       b = Math.max(1, Math.ceil(aMm / 5 / perB));
     }

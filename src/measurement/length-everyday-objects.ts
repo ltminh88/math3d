@@ -36,7 +36,7 @@ export const OBJECTS: readonly LenObjectRange[] = [
   { item: 'i:toothbrush', unit: 'cm', lo: 15, hi: 19 },
   { item: 'i:phone', unit: 'cm', lo: 14, hi: 17 },
   { item: 'i:scissors', unit: 'cm', lo: 12, hi: 20 },
-  { item: 'i:cup', unit: 'cm', lo: 8, hi: 12 },
+  { item: 'i:chalk', unit: 'cm', lo: 6, hi: 9 },
   { item: 'i:plate', unit: 'cm', lo: 20, hi: 25 },
   { item: 'i:shoe', unit: 'cm', lo: 18, hi: 28 },
   { item: 'i:sock', unit: 'cm', lo: 15, hi: 25 },

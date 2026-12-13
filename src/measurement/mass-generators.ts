@@ -36,7 +36,7 @@ export const measGram: GeoGenerator = (rng, tier) => {
     // R258: the item is a real packet whose range contains its weight (a
     // 3 g sugar bag, a 97 g sugar bag are not real) — draw the grams inside
     // the packet ranges, then the weights that make them.
-    const grams = randInt(rng, 10, 60);
+    const grams = randInt(rng, 30, 60);
     const item = pickPacket(rng, grams, PACKET_OBJECTS);
     const weights = weightsFor(grams);
     const s = scene({ kind: 'balance', item, count: 1, weights }, 32);
@@ -104,8 +104,9 @@ export const measGramCalc: GeoGenerator = (rng, tier) => {
   if (form === 'estimate') return estimateForm(rng, 'meas-gram-calc', tier);
   // R254: the two packets are real objects whose ranges contain their
   // weights (a noodle bag is 65–85 g, a cookie bag 10–90 g).
-  const a = 5 * randInt(rng, 2, 18);
-  const b = 5 * randInt(rng, 2, Math.floor((100 - a) / 5));
+  // A packet a child buys weighs at least 30 g; the pair stays within 100 g.
+  const a = 5 * randInt(rng, 6, 14);
+  const b = 5 * randInt(rng, 6, Math.floor((100 - a) / 5));
   const x = pickPacket(rng, a, PACKET_OBJECTS);
   const y = pickPacket(
     rng,
@@ -133,7 +134,8 @@ export const measGramCalc: GeoGenerator = (rng, tier) => {
     ];
     return geoItem('meas-gram-calc', tier, story, steps, totalScene, 'g');
   }
-  // Tier 3: add two packs, then use some grams -> what is left.
+  // Tier 3: two bags of sweets, then some sweets are taken out for guests
+  // -> how many grams of sweets are left.
   const c = 5 * randInt(rng, 1, Math.floor((a + b - 5) / 5));
   const steps = [
     numberStep(ref('askGramTotal'), a + b),
@@ -145,9 +147,9 @@ export const measGramCalc: GeoGenerator = (rng, tier) => {
   return geoItem(
     'meas-gram-calc',
     tier,
-    ref('gramTotalLeft', { x, y, a, b, c }),
+    ref('gramTotalLeft', { x: 'i:candyBag', y: 'i:candyBag', a, b, c }),
     steps,
-    totalScene,
+    balance('i:candyBag', 2, a + b),
     'g',
     [a + b, a + b - c],
   );

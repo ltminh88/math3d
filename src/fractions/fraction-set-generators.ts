@@ -29,8 +29,11 @@ const NOUNS = [
 const EDIBLE_NOUNS = NOUNS.filter((n) => n !== 'i:marble' && n !== 'i:fish' && n !== 'i:chicken');
 /** What can be put in a box: the pack story never names a live animal. */
 const PACKABLE_NOUNS = NOUNS.filter((n) => n !== 'i:fish' && n !== 'i:chicken');
-/** What can be shared or given away: a child shares and gives things, not live animals. */
-const SHARE_GIVE_NOUNS = NOUNS.filter((n) => n !== 'i:fish' && n !== 'i:chicken');
+/** What can be shared or given away: a child shares and gives things, not live
+ * animals, and never holds a pile of cakes to give away. */
+const SHARE_GIVE_NOUNS = NOUNS.filter((n) => n !== 'i:fish' && n !== 'i:chicken' && n !== 'i:cake');
+/** Big fruit one child holds at most 20 of. */
+const BIG_FRUIT = new Set(['i:apple', 'i:orange', 'i:banana', 'i:mango']);
 
 /** A set size N divisible by n, at least 2n (so one part is at least 2), at most `max`. */
 const setSize = (rng: Rng, n: number, max: number): number => {
@@ -100,7 +103,7 @@ export const fractionOfSetNumber: FractionGenerator = (rng, tier) => {
   if (pickForm(rng, tier, SET_NUMBER_FORMS) === 'share') return shareEqualItem(rng, tier, n, max);
   const total = setSize(rng, n, max);
   const part = total / n;
-  const item = pick(rng, NOUNS);
+  const item = pick(rng, PACKABLE_NOUNS);
   const story = ref('setNumberStory', { item, count: total, n });
   if (tier === 3) {
     // Second step: k parts altogether (k < n; for n = 2 the two parts are the whole set).
@@ -156,8 +159,13 @@ export const fractionWp: FractionGenerator = (rng, tier) => {
       : pick(rng, ['share', 'eat', 'class', 'read', 'give', 'pack'] as const);
   // One child eats two or three of something, not ten: a larger drawn share folds into 2–3
   // (no extra draw, so the other stories keep the amounts they had).
-  const part = ctx === 'eat' ? 2 + ((drawnPart - 2) % 2) : drawnPart;
-  const total = part * n;
+  let part = ctx === 'eat' ? 2 + ((drawnPart - 2) % 2) : drawnPart;
+  if (ctx === 'class') {
+    // A class has 24–40 children, whatever the tier's own cap drew.
+    const parts: number[] = [];
+    for (let k = Math.ceil(24 / n); k * n <= 40; k++) parts.push(k);
+    part = pick(rng, parts);
+  }
   const { story, ask } = WP_STORIES[ctx];
   const item = pick(
     rng,
@@ -169,6 +177,11 @@ export const fractionWp: FractionGenerator = (rng, tier) => {
           ? SHARE_GIVE_NOUNS
           : NOUNS,
   );
+  // One child holds at most 20 big fruit to share or give away: fold the
+  // share down (no extra draw) until the whole pile fits.
+  if ((ctx === 'share' || ctx === 'give') && BIG_FRUIT.has(item))
+    while (part * n > 20 && part > 2) part -= 1;
+  const total = part * n;
   const withNoun = ctx !== 'class' && ctx !== 'read';
   const storyRef = ref(story, withNoun ? { item, count: total, n } : { count: total, n });
   const askRef = ref(ask, withNoun ? { item } : undefined);

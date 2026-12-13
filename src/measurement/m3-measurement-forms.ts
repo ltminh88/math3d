@@ -110,7 +110,7 @@ const AREA_KEYS: Readonly<Record<string, string>> = {
 const AREA_PROMPTS: Readonly<Record<string, string>> = {
   askAreaMore: 'askPaperMore',
   askBigger: 'askPaperBigger',
-  askArea: 'askPaperAreaEqual',
+  askAreaEach: 'askPaperAreaEqual',
 };
 
 export const measAreaEqualForms: GeoGenerator = (rng, tier) => {
