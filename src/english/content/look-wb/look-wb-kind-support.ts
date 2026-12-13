@@ -4,17 +4,14 @@
 /** The last LOOK workbook stage. */
 export const LOOK_WB_LAST_STAGE = 21;
 
-/** Sentence match needs stage 2 (enough pictured words for a board). */
+/** Sentence match needs stage 2 (enough pictured words). */
 export const SENTENCE_MATCH_FIRST_STAGE = 2;
 
-/**
- * Units whose pattern skill can make a picture fill: the sentence is about the picture, so a
- * wrong word makes it false. Left out: U3 (jobs look alike), U4/U7/U10 (a wrong word can still
- * be true), U8 (another verb may be true), U9/U12 (no shared frame), U11 (it denies the picture).
- */
+/** Picture-fill units: the sentence is about the picture, so a wrong word makes it false.
+ * Left out: U3 (jobs alike), U4/U7/U10 (wrong word may stay true), U8, U9/U12, U11. */
 export const PICTURE_FILL_UNITS: readonly number[] = [1, 2, 5, 6];
 
-/** Word search runs on the six review stages; the last three (reviews 4–6) use a 7×7 grid. */
+/** Word search on the six reviews; reviews 4–6 use a 7×7 grid. */
 export const WORD_SEARCH_GRID_SIZES: Readonly<Record<number, 6 | 7>> = {
   4: 6,
   7: 6,
@@ -27,8 +24,11 @@ export const WORD_SEARCH_GRID_SIZES: Readonly<Record<number, 6 | 7>> = {
 /** Sentence building needs stage 2 (a pictured thing to build about). */
 export const SENTENCE_BUILDER_FIRST_STAGE = 2;
 
-/** Units whose lesson runs color-by-text (a thing to color); it takes the sentence-match round. */
+/** Color-by-text units (a thing to color); it takes the sentence-match round. */
 export const COLOR_BY_TEXT_UNITS: readonly number[] = [1, 2, 5, 6, 8, 9, 10, 11];
 
-/** Number-the-pictures runs from the first stage with a picture story to the last stage. */
+/** Reviews whose first spelling round is case-pair. */
+export const CASE_PAIR_REVIEW_STAGES: readonly number[] = [4, 7, 10];
+
+/** Number-the-pictures: first picture-story stage to the last. */
 export const NUMBER_PICTURES_STAGES = { first: 6, last: LOOK_WB_LAST_STAGE } as const;

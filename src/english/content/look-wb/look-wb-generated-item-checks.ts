@@ -42,6 +42,9 @@ export function itemTexts(item: EnglishItem): string[] {
         ...item.colors.map((color) => color.word),
         ...item.objects.map((object) => object.word),
       ];
+    case 'case-pair':
+      // The key word is the phonics teaching word for the letter, not a LOOK unit word.
+      return [item.prompt];
     default:
       return [];
   }
@@ -166,6 +169,12 @@ export function oneAnswerProblems(item: EnglishItem): string[] {
           item.answerObject < item.objects.length,
         'answer object out of range',
       );
+      break;
+    }
+    case 'case-pair': {
+      need(item.choices.length === 4, 'not 4 letters');
+      need(distinct(item.choices), 'two letters are the same');
+      need(item.choices[item.answer] === item.letter, 'answer is not the target letter');
       break;
     }
     default:
