@@ -32,9 +32,9 @@ const PLURALS = Object.keys(SINGULAR).join('|');
 // Words templates put between the count and the noun: "1 red marbles",
 // "1 more cakes", "1 right angles", "1 equal boxes", "1 toy cars".
 const BETWEEN = 'red|blue|yellow|green|more|fewer|right|equal|toy|notebook';
-// A count of 1 that is a count, not an addend: not "70 + 1 seats", not a
-// decimal or a fraction part.
-const ONE = String.raw`(?<![\d.,/+×−-])1`;
+// A count of 1 that is a count, not an addend or part of a larger number:
+// not "400 + 20 + 1 books", not "21", "0.1", "1:1" or "Q1".
+const ONE = String.raw`(?<![\d.,/:A-Za-z])(?<![+×−\-=] )1`;
 
 const ONE_NOUN = new RegExp(String.raw`${ONE} ((?:(?:${BETWEEN}) )?)(?:${PLURALS})\b`, 'gi');
 const ONE_VERB = new RegExp(
@@ -42,35 +42,21 @@ const ONE_VERB = new RegExp(
   'gi',
 );
 const VERB_FOR: Readonly<Record<string, string>> = { are: 'is', have: 'has', were: 'was' };
-// The reverse direction, for nouns a family writes in the singular
-// ("2 equal sweet"): a count other than 1 takes the plural. Place-value
-// words and "second" stay out; an attributive noun ("12 notebook labels")
-// is left alone by the lookahead for a following noun.
-const PLURAL: Readonly<Record<string, string>> = Object.fromEntries(
-  Object.entries(SINGULAR)
-    .filter(([, singular]) => !['one', 'ten', 'hundred', 'thousand', 'second'].includes(singular))
-    .map(([plural, singular]) => [singular, plural]),
-);
-const MANY_NOUN = new RegExp(
-  String.raw`(?<![\d.,/+×−-])(\d+) ((?:(?:${BETWEEN}) )?)(?:${Object.keys(PLURAL).join('|')})\b(?!\s+(?:${PLURALS}|${Object.keys(PLURAL).join('|')})\b)`,
-  'gi',
-);
+// No reverse rule (a count other than 1 forcing the plural): it rewrote
+// "the 0 mark of the ruler" and attributive nouns. A family that writes a
+// noun in the singular ("2 equal sweet") is fixed at its source instead.
 
 /** Fixes number agreement in one rendered English string. */
 export function applyEnglishSingularPlural(text: string): string {
   let out = text.replace(/\b(\d+) ([A-Za-z]+)\(s\)/g, (_m, n: string, word: string) =>
     n === '1' ? `1 ${word}` : `${n} ${word}s`,
   );
-  out = out.replace(/\b([Tt])here are 1\b/g, '$1here is 1');
-  out = out.replace(/\bare there 1\b/g, 'is there 1');
+  // "There are 1 000 / 1,000 / 1.5" is a larger number, not a count of one.
+  out = out.replace(/\b([Tt])here are 1(?![.,]?\d| \d{3}\b)/g, '$1here is 1');
+  out = out.replace(/\bare there 1(?![.,]?\d| \d{3}\b)/g, 'is there 1');
   out = out.replace(ONE_NOUN, (match, between: string) => {
     const plural = match.slice(2 + between.length).toLowerCase();
     return `1 ${between}${SINGULAR[plural] ?? plural}`;
-  });
-  out = out.replace(MANY_NOUN, (match, n: string, between: string) => {
-    if (n === '1') return match;
-    const singular = match.slice(n.length + 1 + between.length).toLowerCase();
-    return `${n} ${between}${PLURAL[singular] ?? singular}`;
   });
   out = out.replace(
     ONE_VERB,

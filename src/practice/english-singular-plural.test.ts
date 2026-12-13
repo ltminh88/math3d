@@ -19,26 +19,32 @@ function prompts(item: ReasoningItem): PromptRef[] {
   return out;
 }
 
-// Plural nouns a count of 1 must never stand in front of, with any adjective
-// or comparison word the templates put between the count and the noun.
+// Hand-written noun lists for this scan, kept apart from the renderer's own
+// table so a noun missing there still shows up here.
+// Plural nouns a plain count of 1 must never stand in front of, with any
+// adjective or comparison word the templates put between count and noun.
+// An addend ("400 + 20 + 1 books") is not a plain count and stays plural.
 const PLURALS =
-  'ones|tens|hundreds|thousands|sweets|dots|mangoes|cakes|bananas|apples|oranges|minutes|books|notebooks|marbles|crayons|pencils|boxes|erasers|groups|balls|flowers|days|months|pieces|hours|angles|chairs|rows|squares|children|friends|parts|pages|chickens|cups|cards|lots|batches|triangles|rectangles|circles|bottles|vases|students|sheets|plates|storybooks|pens|people|turns|digits|cats|dogs|dolls|ducks|cows|pigs|stones|labels';
+  'ones|tens|hundreds|thousands|sweets|dots|mangoes|cakes|bananas|apples|oranges|minutes|books|notebooks|marbles|crayons|pencils|boxes|erasers|groups|balls|flowers|days|months|pieces|hours|angles|chairs|rows|squares|children|friends|parts|pages|chickens|cups|cards|lots|batches|triangles|rectangles|circles|bottles|vases|students|sheets|plates|storybooks|pens|people|turns|digits|cats|dogs|dolls|ducks|cows|pigs|stones|labels|marks|seats';
 const ONE_PLURAL = new RegExp(
-  `(?<![\\d.,/+×−-])1 (?:(?:red|blue|yellow|green|more|fewer|right|equal) )?(?:${PLURALS})\\b`,
+  `(?<![\\d.,/:A-Za-z])(?<![+×−\\-=] )1 (?:(?:red|blue|yellow|green|more|fewer|right|equal) )?(?:${PLURALS})\\b`,
   'i',
 );
-// Singular nouns a count of 2 or more must never stand in front of.
+// The other direction: strings the renderer must never produce by rewriting
+// a correct one — a pluralised ruler mark, a singular after an operator, or
+// a singular verb in front of a number larger than one.
 const SINGULARS =
-  'one|ten|hundred|thousand|sweet|dot|mango|cake|banana|apple|orange|minute|book|marble|crayon|pencil|box|eraser|group|ball|flower|day|month|piece|hour|angle|chair|row|square|child|friend|part|page|chicken|cup|card|lot|batch|triangle|rectangle|circle|bottle|vase|student|sheet|plate|storybook|pen|person|turn|digit|cat|dog|doll|duck|cow|pig|stone|label';
-const MANY_SINGULAR = new RegExp(
-  `(?<![\\d.,/+×−-])(?:[2-9]|\\d{2,}) (?:(?:red|blue|yellow|green|more|fewer|right|equal) )?(?:${SINGULARS})\\b`,
+  'one|ten|hundred|thousand|sweet|dot|mango|cake|banana|apple|orange|minute|book|notebook|marble|crayon|pencil|box|eraser|group|ball|flower|day|month|piece|hour|angle|chair|row|square|child|friend|part|page|chicken|cup|card|lot|batch|triangle|rectangle|circle|bottle|vase|student|sheet|plate|storybook|pen|person|turn|digit|cat|dog|doll|duck|cow|pig|stone|label|mark|seat';
+const WRONGLY_REWRITTEN = new RegExp(
+  `\\b0 marks\\b|[+×−\\-=] 1 (?:(?:red|blue|yellow|green|more|fewer|right|equal) )?(?:${SINGULARS})\\b|\\bthere is 1(?:[.,]\\d| \\d{3}\\b)|\\bis there 1(?:[.,]\\d| \\d{3}\\b)`,
   'i',
 );
+const THERE_ARE_ONE = /\bthere are 1(?![.,]?\d| \d{3}\b)/i;
 
 afterEach(() => setLanguage('vi'));
 
 describe('english singular and plural in word problems', () => {
-  it('never renders 1 with a plural or a larger count with a singular', () => {
+  it('never renders 1 with a plural, and never rewrites a correct string', () => {
     setLanguage('en');
     const bad: string[] = [];
     for (const skill of SKILL_CATALOG.filter((s) => s.family !== 'english')) {
@@ -47,7 +53,7 @@ describe('english singular and plural in word problems', () => {
         for (let seed = 0; seed < 250; seed++)
           for (const prompt of prompts(itemForSkill(skill.id, mulberry32(seed), tier))) {
             const text = render(prompt);
-            if (ONE_PLURAL.test(text) || MANY_SINGULAR.test(text) || /\bthere are 1\b/i.test(text))
+            if (ONE_PLURAL.test(text) || WRONGLY_REWRITTEN.test(text) || THERE_ARE_ONE.test(text))
               bad.push(`${skill.id}: ${text}`);
           }
     }

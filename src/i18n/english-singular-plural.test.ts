@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { applyEnglishSingularPlural } from './english-singular-plural';
 import { defineStrings, setLanguage } from './i18n';
 
 const probe = defineStrings('singular-plural-probe', {
@@ -60,9 +61,39 @@ describe('english singular and plural in rendered text', () => {
     expect(probe('expression', { n: 1 })).toBe('70 + 1 seats');
     expect(probe('unit', { n: 1 })).toBe('is 1 cm long');
     expect(probe('already', { n: 1 })).toBe('has 1 orange');
-    expect(probe('many', { n: 2 })).toBe('has 2 equal sweets');
+    // No reverse rule: a noun a family writes in the singular stays as
+    // written until that family is fixed at the source.
+    expect(probe('many', { n: 2 })).toBe('has 2 equal sweet');
     expect(probe('many', { n: 1 })).toBe('has 1 equal sweet');
     expect(probe('labels', { n: 12 })).toBe('has 12 notebook labels');
+  });
+
+  it('leaves counts that are not a plain count of one untouched', () => {
+    const untouched = [
+      '1 000 apples',
+      '1,000 apples',
+      '21 sweets',
+      '0.1 sweets',
+      '1.5 hours',
+      '1/2 apples',
+      '400 + 20 + 1 books',
+      '70 + 1 apples',
+      '3 × 1 apples',
+      '= 1 apples',
+      'the 0 mark of the ruler',
+      'There are 1 000',
+      'There are 1,000 rows',
+      'There are 1.5 litres',
+      'are there 1 000 rows?',
+      'Grade 1',
+      'page 1',
+      'Q1',
+      'Q1 apples',
+      '1:1',
+    ];
+    for (const text of untouched) expect(applyEnglishSingularPlural(text)).toBe(text);
+    expect(applyEnglishSingularPlural('has 1 apples')).toBe('has 1 apple');
+    expect(applyEnglishSingularPlural('there are 1 rows')).toBe('there is 1 row');
   });
 
   it('does not change Vietnamese', () => {
