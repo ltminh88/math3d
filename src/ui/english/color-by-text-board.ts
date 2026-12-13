@@ -1,9 +1,6 @@
-// Color-by-text board (LOOK workbook): the sentence, three swatches, three things. Tap a
-// swatch (it says its color), tap a thing — it shows the chosen color — then tap
-// "Kiểm tra", which opens only for a coloring that differs from the one last checked, so a
-// double tap cannot spend two tries; a short line says why while it still matches. A wrong check marks both taps (✗) without saying which half is wrong, until either
-// tap changes. A hint replays the sentence and lights the right thing, then says and lights the
-// right color; a revealed board shows the right pair neutrally, unlike a solved one.
+// Color-by-text board (LOOK workbook): tap a swatch (it says its color), tap a thing — it
+// shows the chosen color — then tap "Kiểm tra", which opens only for a new coloring. A wrong
+// check marks both taps (✗); hints light the right thing, then the right color.
 import type { ColorByTextItem } from '../../english/english-types';
 import { createUiButton } from '../kit/ui-button';
 import { pictureEl } from './english-picture';
@@ -32,11 +29,12 @@ export function mountColorByTextBoard(
   const palette = doc.createElement('div');
   palette.className = 'english-cbt-palette';
   palette.setAttribute('role', 'group');
+  palette.setAttribute('aria-label', tei('colorByTextPalette'));
   const scene = doc.createElement('div');
   scene.className = 'english-cbt-scene';
   scene.setAttribute('role', 'group');
+  scene.setAttribute('aria-label', tei('colorByTextScene'));
   body.append(sentence, palette, scene);
-
   let color: number | null = null;
   let object: number | null = null;
   let lastChecked: string | null = null;
@@ -160,6 +158,9 @@ export function mountColorByTextBoard(
           : index === item.answerObject
             ? item.colors[item.answerColor]
             : undefined;
+      // The painted color is part of the thing's name, so it is read out, not hidden.
+      const paintedName = shown ? `, ${tei('colorByTextPainted', { word: shown.word })}` : '';
+      button.setAttribute('aria-label', `${item.objects[index]?.word ?? ''}${paintedName}`);
       painted.textContent = '';
       painted.style.background = shown ? (COLOR_HEX[shown.word] ?? '') : '';
       if (shown && !COLOR_HEX[shown.word]) painted.appendChild(pictureEl(shown.picture, doc));
@@ -170,7 +171,6 @@ export function mountColorByTextBoard(
     check.classList.toggle('english-cbt-check--away', state !== 'open' || !status.hidden);
   }
   render();
-
   return {
     element: root,
     revealAnswer() {

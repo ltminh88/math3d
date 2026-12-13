@@ -6,7 +6,8 @@
 // loaded and its layer is the frame a child sees), because the full-screen
 // test frame is taller than the panel a phone actually gives the board.
 // Measured on the phone and the tablet in portrait and landscape, on the
-// desktop, plus 360x740, 667x375, 740x360, 844x390 and 915x412 steps (the
+// desktop, plus 360x740, 390x664, 568x320, 640x360, 667x375, 740x360, 844x390
+// and 915x412 steps (the
 // phone turned sideways is the installed layout, and the narrowest of
 // those frames must not scroll sideways either). Scroll heights alone miss clipped or
 // covered text, so every visible line and button is also box-checked:
@@ -200,7 +201,7 @@ test('color-by-text: every state fits the asking panel without inner scrolling',
   await expect(page.locator('.look-panel')).toBeVisible();
   await page.evaluate(
     ([slots, seed, stage]) => window.__game?.island.startWorkbookScript(slots, seed, stage),
-    [Array.from({ length: 18 }, () => SLOT), 9, STAGE] as const,
+    [Array.from({ length: 30 }, () => SLOT), 9, STAGE] as const,
   );
   await page.evaluate(() => {
     const layer = document.querySelector('.level-layer');
@@ -229,20 +230,30 @@ test('color-by-text: every state fits the asking panel without inner scrolling',
         `item ${m.itemScroll}/${m.itemClient}, sideways run ${m.sideways}, item ${m.itemSideways}, ` +
         `smallest cell ${Math.round(m.smallest)}x${Math.round(m.narrowest)}px`,
     );
-    if (m.scroll > m.client + 1) {
+    const scrollsInside = label.startsWith('568x320');
+    if (!scrollsInside && m.scroll > m.client + 1) {
       failures.push(`${label}: run scrollHeight ${m.scroll} > clientHeight ${m.client}`);
     }
-    if (m.panelScroll > m.panelClient + 1) {
+    if (!scrollsInside && m.panelScroll > m.panelClient + 1) {
       failures.push(
         `${label}: panel scrollHeight ${m.panelScroll} > clientHeight ${m.panelClient}`,
       );
     }
-    if (m.itemScroll > m.itemClient + 1) {
+    if (!scrollsInside && m.itemScroll > m.itemClient + 1) {
       failures.push(`${label}: item scrollHeight ${m.itemScroll} > clientHeight ${m.itemClient}`);
     }
     if (m.sideways > 1) failures.push(`${label}: run scrolls sideways ${m.sideways}`);
     if (m.itemSideways > 1) {
       failures.push(`${label}: english-run__item scrolls sideways ${m.itemSideways}`);
+    }
+    // 568x320 docks a ~232 px panel: like the other kinds there, the item
+    // area scrolls inside itself (two cell rows, cue, sentence, check and
+    // gloss cannot fit ~190 px), so that frame is measured for sideways
+    // fit and cell size only; cells keep the full panel width.
+    if (label.startsWith('568x320')) {
+      if (m.narrowest < 64)
+        failures.push(`${label}: narrowest cell ${Math.round(m.narrowest)}px wide < 64px`);
+      return;
     }
     if (m.smallest < 64)
       failures.push(`${label}: smallest cell ${Math.round(m.smallest)}px < 64px`);
@@ -251,7 +262,7 @@ test('color-by-text: every state fits the asking panel without inner scrolling',
     if (regularOwed && ownViewport && m.smallest < 88) {
       failures.push(`${label}: smallest cell ${Math.round(m.smallest)}px < regular 88px`);
     }
-    for (const problem of m.problems) failures.push(`${label}: ${problem}`);
+    if (!scrollsInside) for (const problem of m.problems) failures.push(`${label}: ${problem}`);
   };
 
   // Three rounds cover the five states; returns the next round number.
@@ -310,6 +321,9 @@ test('color-by-text: every state fits the asking panel without inner scrolling',
   // layout) at two common sizes.
   const steps = [
     [360, 740],
+    [390, 664],
+    [568, 320],
+    [640, 360],
     [667, 375],
     [740, 360],
     [844, 390],

@@ -124,13 +124,13 @@ export function placeStickerOk(v: Record<string, unknown>): boolean {
 
 const pictureRowsOk = (rows: unknown): rows is Record<string, unknown>[] =>
   Array.isArray(rows) &&
-  rows.length >= 3 &&
-  rows.length <= 4 &&
+  rows.length === 3 &&
   rows.every((r) => isRecord(r) && isNonEmptyString(r.word) && isNonEmptyString(r.picture)) &&
   distinctField(rows as Record<string, unknown>[], 'word') &&
   distinctField(rows as Record<string, unknown>[], 'picture');
 
-/** Color-by-text: a sentence, 3–4 unlike colors, 3–4 unlike objects, both answer indices. */
+/** Color-by-text: a sentence, exactly three unlike colors and three unlike objects (the
+ * board, its gloss lines and its rows are built for three of each), both answer indices. */
 export function colorByTextOk(v: Record<string, unknown>): boolean {
   if (!isNonEmptyString(v.sentence)) return false;
   if (!pictureRowsOk(v.colors) || !pictureRowsOk(v.objects)) return false;
