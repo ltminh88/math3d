@@ -369,7 +369,9 @@ describe('add-sub-bar-model-wp', () => {
         const keys = barStep.options.map((o) => o.label.key);
         expect(new Set(keys).size).toBe(3);
         for (const o of barStep.options) {
-          expect(['barPartHave', 'barPartAdded', 'barBoth']).toContain(o.label.key);
+          expect(['barPartHave', 'barPartAdded', 'barPartRestocked', 'barBoth']).toContain(
+            o.label.key,
+          );
           for (const v of Object.values(o.label.params ?? {})) {
             expect(typeof v).not.toBe('number');
             expect(String(v)).not.toContain('?');
@@ -377,7 +379,7 @@ describe('add-sub-bar-model-wp', () => {
         }
         // No degenerate pair: the two parts differ, the unknown part is > 0.
         const p = params(item);
-        if (item.story.key === 'barModelPart') {
+        if (item.story.key.startsWith('barModelPart')) {
           expect((p.total as number) - (p.a as number)).toBeGreaterThan(0);
         } else {
           expect(p.a).not.toBe(p.b);
@@ -392,7 +394,7 @@ describe('add-sub-bar-model-wp', () => {
         const item = generate('add-sub-bar-model-wp', tier, seed);
         expect(item.steps.length).toBe(3);
         const p = params(item);
-        const isPart = item.story.key === 'barModelPart';
+        const isPart = item.story.key.startsWith('barModelPart');
         const barStep = choiceStep(item, 0);
         const opStep = choiceStep(item, 1);
         const numStep = item.steps[2];
@@ -404,7 +406,7 @@ describe('add-sub-bar-model-wp', () => {
         if (isPart) {
           const a = p.a as number;
           const total = p.total as number;
-          expect(rightBar.label.key).toBe('barPartAdded');
+          expect(['barPartAdded', 'barPartRestocked']).toContain(rightBar.label.key);
           expect((rightOp.label.params as Record<string, string>).text).toBe('−');
           expect((wrongOp.label.params as Record<string, string>).text).toBe('+');
           expect(wrongOp.misconception).toBe('wrong-inverse');

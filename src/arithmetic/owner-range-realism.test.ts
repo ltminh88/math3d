@@ -23,14 +23,20 @@ const CHILD_MAX = 40;
 const VI_OWNER_WORDS =
   /Trường|Nhà|nhà|Chợ|Thư viện|thư viện|Cửa hàng|cửa hàng|Siêu thị|siêu thị|Vựa|vựa|Nông trại|nông trại|Lớp|lớp|Vườn|vườn|hàng xóm|bác Ba|\bKho\b|\bkho\b/;
 
-const BUY = ['wpAddHave', 'wpTwoStepAdd', 'wpStartUnknownAdd', 'wpMissingAddend'] as const;
+const BUY = ['wpAddHave', 'wpTwoStepAdd', 'wpStartUnknownAdd', 'wpMissingAddendNeed'] as const;
+const RESTOCK = [
+  'wpAddHaveRestock',
+  'wpTwoStepAddRestock',
+  'wpStartUnknownAddRestock',
+  'wpMissingAddendNeed',
+] as const;
 
 /** Story keys each verb family may tell (compare stories are checked apart). */
 const STORY_KEYS = {
   handout: [...BUY, 'wpSubGiveHandout', 'wpTwoStepLeftHandout', 'wpStartUnknownSubHandout'],
   lend: [...BUY, 'wpSubGiveLend', 'wpTwoStepLeftLend', 'wpStartUnknownSubLend'],
-  sell: [...BUY, 'wpSubGiveSell', 'wpTwoStepLeftSell', 'wpStartUnknownSubSell'],
-  ship: [...BUY, 'wpSubGiveOut', 'wpTwoStepLeftOut', 'wpStartUnknownSubOut'],
+  sell: [...RESTOCK, 'wpSubGiveSell', 'wpTwoStepLeftRestockSell', 'wpStartUnknownSubSell'],
+  ship: [...RESTOCK, 'wpSubGiveOut', 'wpTwoStepLeftRestockOut', 'wpStartUnknownSubOut'],
   use: [...BUY, 'wpSubGiveUse', 'wpTwoStepLeftUse', 'wpStartUnknownSubUse'],
   harvest: [
     'wpAddHaveHarvest',
