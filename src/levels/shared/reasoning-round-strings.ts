@@ -21,6 +21,7 @@ export const trr = defineStrings('reasoningRound', {
     planTimesAdd:
       'Tìm số của bạn thứ hai trước, bằng phép nhân. Sau đó cộng thêm số của bạn thứ nhất.',
     planTimesCompare: 'Hỏi “gấp mấy lần” thì lấy số lớn chia cho số bé, không làm phép trừ.',
+    planMoreCompare: 'Hỏi “nhiều hơn bao nhiêu” thì lấy số lớn trừ đi số bé.',
     lookPattern: 'Mỗi số hơn số đứng trước bao nhiêu? Đó là bước đếm.',
     planPattern: 'Lấy số đứng trước cộng thêm bước đếm là ra số tiếp theo.',
     lookDiv: 'Lấy tất cả chia cho số ở mỗi phần. Số dư luôn bé hơn số chia.',
@@ -74,6 +75,7 @@ export const trr = defineStrings('reasoningRound', {
     planTimesAdd: 'Find the second amount first (multiply), then add the first amount.',
     planTimesCompare:
       '“How many times” means dividing the big number by the small one, not subtracting.',
+    planMoreCompare: '“How many more” means taking the small number from the big one.',
     lookPattern: 'See how much each number grows from the one before: that is the step.',
     planPattern: 'Add the step to the number before to get the next one.',
     lookDiv:

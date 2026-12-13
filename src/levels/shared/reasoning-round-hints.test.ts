@@ -78,4 +78,24 @@ describe('reasoningHint', () => {
       expect(reasoningHint(item, 3, 0)).not.toContain('rồi cộng thêm');
     }
   });
+
+  it('times-compare tier 3: the "how many more" step hints subtraction, the "how many times" step division', () => {
+    let checked = 0;
+    for (let seed = 0; seed < 200; seed++) {
+      const item = reasoningItemForSkill('wp-times-compare', mulberry32(seed), 3);
+      const steps = playableSteps(item);
+      expect(steps[0]?.prompt.key.startsWith('askMore')).toBe(true);
+      expect(steps[1]?.prompt.key.startsWith('askTimes')).toBe(true);
+      const { big, small } = item.story.params as { big: number; small: number };
+      const moreHint = reasoningHint(item, 3, 0);
+      expect(moreHint).toContain('Hỏi “nhiều hơn bao nhiêu” thì lấy số lớn trừ đi số bé.');
+      expect(moreHint).toContain(`Bước này: ${big} − ${small} = ?`);
+      expect(moreHint).not.toContain('không làm phép trừ');
+      const timesHint = reasoningHint(item, 3, 1);
+      expect(timesHint).toContain('không làm phép trừ');
+      expect(timesHint).toContain(`Bước này: ${big} : ${small} = ?`);
+      checked++;
+    }
+    expect(checked).toBe(200);
+  });
 });

@@ -151,4 +151,25 @@ describe('boxes hold no more than their cap', () => {
       }
     expect(gifts, 'gift-box compare stories').toBeGreaterThan(500);
   });
+
+  it('choose-all-correct remainder statements pack no ball into a box', () => {
+    let packed = 0;
+    for (const tier of TIERS)
+      for (let seed = 0; seed < SEEDS; seed++) {
+        const item = reasoningItemForSkill('choose-all-correct', mulberry32(seed), tier);
+        for (const step of item.steps) {
+          if (step.kind !== 'multi') continue;
+          for (const o of step.options) {
+            if (o.label.key !== 'stmtRemWords') continue;
+            packed++;
+            const noun = String(o.label.params?.item);
+            expect(noun, whereOf(item)).not.toBe('i:ball');
+            const cap = BOX_CAP[noun];
+            if (cap !== undefined)
+              expect(Number(o.label.params?.per), whereOf(item)).toBeLessThanOrEqual(cap);
+          }
+        }
+      }
+    expect(packed, 'worded remainder statements').toBeGreaterThan(3000);
+  });
 });

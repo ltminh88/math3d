@@ -1,6 +1,8 @@
 // True/false statements (KNTT T1 B25, B38, B39): a remainder, an expression value, "gấp mấy lần",
 // "hơn bao nhiêu". A false statement always carries the misconception that produced it.
 // choose-all-correct: tick every true statement of four; tf-explain: Đúng/Sai, then fix it.
+
+import { BOX_ITEM_MAX, itemsWithin } from '../arithmetic/word-problem-noun-pools';
 import { pick, type Rng, randInt, shuffle } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
@@ -40,9 +42,14 @@ function remStatement(rng: Rng, tier: SkillTier, truth: boolean, worded: boolean
   const fix = { prompt: ref('fixRem', { total, per }), answer: r };
   const shown = truth ? { q, r } : { q: q - 1, r: r + per };
   const label = worded
-    ? // R321: the worded statements pack the noun into a box or a basket, so
-      // they draw from BOX_NOUNS (no flowers or books in a box or a basket).
-      ref('stmtRemWords', { total, per, ...shown, item: pick(rng, BOX_NOUNS) })
+    ? // The worded statement packs the noun into a box, so it stays within the
+      // box cap for that noun (a ball never goes in a box).
+      ref('stmtRemWords', {
+        total,
+        per,
+        ...shown,
+        item: pick(rng, itemsWithin(BOX_NOUNS, per, BOX_ITEM_MAX)),
+      })
     : ref('stmtRem', { total, per, ...shown });
   return truth ? { label, truth, fix } : { label, truth, misconception: 'remainder-too-big', fix };
 }
