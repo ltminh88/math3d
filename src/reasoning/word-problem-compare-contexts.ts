@@ -1,7 +1,7 @@
 // Story contexts of the two compare skills (times as many / how many more): the same
 // big/small pair in a basket and three more settings. These frames name their own
 // container in the ask prompts too, so each context carries its ask keys.
-import { GENERIC_NOUNS } from './reasoning-distractors';
+import { NO_ANIMAL_NOUNS } from './reasoning-distractors';
 import type { WpContext } from './word-problem-contexts';
 
 export interface CompareContext extends WpContext {
@@ -72,7 +72,7 @@ export const COMPARE_CONTEXTS: readonly CompareContext[] = [
 
 const BASKETS: CompareContext = {
   key: '',
-  nouns: GENERIC_NOUNS,
+  nouns: NO_ANIMAL_NOUNS,
   lesson: 'T1 B39',
   askTimes: 'askTimes',
   askMore: 'askMore',

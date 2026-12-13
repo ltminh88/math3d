@@ -6,7 +6,7 @@
 // The step prompts are shared across a skill's contexts, except the compare frames,
 // which name their own container in the ask prompts too.
 import { BOX_NOUNS } from './div-rem-contexts';
-import { GENERIC_NOUNS } from './reasoning-distractors';
+import { NO_ANIMAL_NOUNS } from './reasoning-distractors';
 import { WP_DIFFERENCE_COMPARE, WP_TIMES_COMPARE } from './word-problem-compare-contexts';
 
 export {
@@ -25,6 +25,8 @@ export interface WpContext {
   readonly who?: true;
   /** The last question when "còn lại" does not fit the frame (chairs set out are not owned). */
   readonly askLast?: string;
+  /** A picking frame ("hái được"): a child picks more big fruit than it carries around. */
+  readonly harvest?: true;
 }
 
 export interface MoreLessContext extends WpContext {
@@ -36,24 +38,26 @@ export interface MoreLessContext extends WpContext {
 const USED_UP_NOUNS = ['i:notebook', 'i:pencil', 'i:crayon', 'i:colouredPaper'] as const;
 
 export const WP_TIMES_THEN_ADD: readonly WpContext[] = [
-  { key: 'wpTimesThenAdd', nouns: GENERIC_NOUNS, lesson: 'T1 B24, B28' },
+  { key: 'wpTimesThenAdd', nouns: NO_ANIMAL_NOUNS, lesson: 'T1 B24, B28' },
   { key: 'wpTimesThenAddChairs', nouns: ['i:chair'], lesson: 'T1 B24' },
-  { key: 'wpTimesThenAddCakes', nouns: ['i:cake', 'i:candy'], lesson: 'T1 B24' },
+  { key: 'wpTimesThenAddCakes', nouns: ['i:cake'], lesson: 'T1 B24' },
   {
     key: 'wpTimesThenAddHarvest',
     nouns: ['i:apple', 'i:orange', 'i:flower'],
     lesson: 'T1 B24',
+    harvest: true,
   },
 ];
 
 export const WP_DIVIDE_THEN_ADD: readonly WpContext[] = [
-  { key: 'wpDivideThenAdd', nouns: GENERIC_NOUNS, lesson: 'T1 B27, B28' },
+  { key: 'wpDivideThenAdd', nouns: NO_ANIMAL_NOUNS, lesson: 'T1 B27, B28' },
   {
     key: 'wpDivideThenAddHarvest',
     nouns: ['i:apple', 'i:orange', 'i:flower'],
     lesson: 'T1 B27',
+    harvest: true,
   },
-  { key: 'wpDivideThenAddMake', nouns: ['i:cake', 'i:candy'], lesson: 'T1 B27' },
+  { key: 'wpDivideThenAddMake', nouns: ['i:cake'], lesson: 'T1 B27' },
   {
     key: 'wpDivideThenAddPack',
     nouns: ['i:pencil', 'i:notebook', 'i:book'],
@@ -70,11 +74,12 @@ export const WP_TIMES_THEN_SUB: readonly WpContext[] = [
     lesson: 'T1 B24',
     askLast: 'askLeftOverChairs',
   },
-  { key: 'wpTimesThenSubCakes', nouns: ['i:cake', 'i:candy'], lesson: 'T1 B24' },
+  { key: 'wpTimesThenSubCakes', nouns: ['i:cake'], lesson: 'T1 B24' },
   {
     key: 'wpTimesThenSubHarvest',
     nouns: ['i:apple', 'i:orange', 'i:flower'],
     lesson: 'T1 B24',
+    harvest: true,
   },
 ];
 
@@ -85,8 +90,9 @@ export const WP_DIVIDE_THEN_SUB: readonly WpContext[] = [
     key: 'wpDivideThenSubHarvest',
     nouns: ['i:apple', 'i:orange', 'i:flower'],
     lesson: 'T1 B27',
+    harvest: true,
   },
-  { key: 'wpDivideThenSubMake', nouns: ['i:cake', 'i:candy'], lesson: 'T1 B27' },
+  { key: 'wpDivideThenSubMake', nouns: ['i:cake'], lesson: 'T1 B27' },
   {
     key: 'wpDivideThenSubPack',
     nouns: ['i:pencil', 'i:notebook', 'i:book'],
@@ -95,32 +101,24 @@ export const WP_DIVIDE_THEN_SUB: readonly WpContext[] = [
 ];
 
 export const WP_MORE_LESS_THEN_TOTAL: readonly MoreLessContext[] = [
-  { key: 'wpMoreThenTotal', nouns: GENERIC_NOUNS, lesson: 'T1 B28', more: true },
-  { key: 'wpLessThenTotal', nouns: GENERIC_NOUNS, lesson: 'T1 B28', more: false },
+  { key: 'wpMoreThenTotal', nouns: NO_ANIMAL_NOUNS, lesson: 'T1 B28', more: true },
+  { key: 'wpLessThenTotal', nouns: NO_ANIMAL_NOUNS, lesson: 'T1 B28', more: false },
   {
     key: 'wpMoreThenTotalHarvest',
     nouns: ['i:apple', 'i:orange', 'i:flower'],
     lesson: 'T1 B28',
     more: true,
+    harvest: true,
   },
   {
     key: 'wpLessThenTotalHarvest',
     nouns: ['i:apple', 'i:orange', 'i:flower'],
     lesson: 'T1 B28',
     more: false,
+    harvest: true,
   },
-  {
-    key: 'wpMoreThenTotalMake',
-    nouns: ['i:cake', 'i:candy'],
-    lesson: 'T1 B28',
-    more: true,
-  },
-  {
-    key: 'wpLessThenTotalMake',
-    nouns: ['i:cake', 'i:candy'],
-    lesson: 'T1 B28',
-    more: false,
-  },
+  { key: 'wpMoreThenTotalMake', nouns: ['i:cake'], lesson: 'T1 B28', more: true },
+  { key: 'wpLessThenTotalMake', nouns: ['i:cake'], lesson: 'T1 B28', more: false },
 ];
 
 /** Every story here packs the things into equal boxes, so each context names only things

@@ -17,12 +17,14 @@
 // fit a box; fraction-wp names only food in its eat story (one child eats two or three,
 // folded from the drawn share) and nothing alive in its pack story. No draw is added or
 // removed, so everything else in these items is as before.
+// Re-pinned for word-problem realism: the reasoning stories name no live animal and draw
+// each noun within what one child holds of it (cakes and balls 10, big fruit 20).
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
-  'wp-times-then-add': '7edfe69c',
-  'wp-divide-then-add': 'db3e23d6', // owner-range table: named child holds at most 40
-  'wp-more-less-then-total': 'f1635a84', // owner-range table: named child holds at most 40
-  'wp-unit-then-times': '8fa82732',
-  'wp-times-compare': '9cb7d5ec',
+  'wp-times-then-add': '56cb5665',
+  'wp-divide-then-add': 'bfddafee', // owner-range table: named child holds at most 40
+  'wp-more-less-then-total': 'dacc2619', // owner-range table: named child holds at most 40
+  'wp-unit-then-times': 'dda2e229',
+  'wp-times-compare': '307f46e5',
   'div-rem-floor': '90ffe97e',
   'div-rem-ceil': 'ffa10b48',
   'unknown-add-sub': '5a415336',
@@ -32,10 +34,10 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'pattern-skip-count': '956d97f6',
   'expr-order': '2017dfa3',
   'expr-brackets': '401adf3a',
-  'expr-from-story': 'c020c8a4',
+  'expr-from-story': 'f1a258ca',
   'choose-all-correct': 'bd6289fc',
   'tf-explain': 'aedc1089',
-  'wp-difference-compare': 'cc822f73',
+  'wp-difference-compare': '5b73b5b0',
   'geo-midpoint': '1bfa994b',
   'geo-circle-parts': 'dc5be7b8',
   'geo-radius-diameter': 'a1a7ebf2',
@@ -57,11 +59,11 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'meas-area-rect': '0e066df1',
   'meas-area-square': '9c031cad',
   'meas-wp-fence': 'bc32903a',
-  'unknown-add-sub-wp': '0776e8f2',
-  'unknown-mul-div-wp': 'd66312ef',
+  'unknown-add-sub-wp': '291221c5',
+  'unknown-mul-div-wp': 'e54b9371',
   'geo-midpoint-length': '5cfe02cf',
-  'wp-times-then-sub': '62780180', // owner-range table: named child holds at most 40
-  'wp-divide-then-sub': '15bdccb6', // owner-range table: named child holds at most 40
+  'wp-times-then-sub': '27748030', // owner-range table: named child holds at most 40
+  'wp-divide-then-sub': '626df94f', // owner-range table: named child holds at most 40
   'meas-gram-calc': 'dd39febf',
   'meas-ml-calc': '881a1499',
   'meas-temperature-compare': '0d566db5',
