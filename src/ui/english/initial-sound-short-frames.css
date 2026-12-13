@@ -104,7 +104,7 @@
    cells over the floor, and the item area scrolls inside itself: two
    64 px picture rows plus cue, listen, letter, check and gloss cannot
    fit the roughly 186 px item height there. */
-@media (max-height: 520px) and (max-width: 639px) {
+@media (max-height: 520px) and (max-width: 639.98px) {
   .english-panel--asking .english-widget[data-kind="same-initial-sound"] {
     display: flex;
     flex-direction: column;
@@ -115,13 +115,19 @@
   }
 }
 
-/* Short portrait browser frames (390x664, 360x700): the panel starts
-   below the guide, so the run is about 512 px and the answered board —
-   six gloss lines under an 80 px-cell grid — scrolls. Cue and listen
+/* Short portrait browser frames (390x664, 360x700, 360x780): the panel
+   starts below the guide, so the run is about 512 px at 664 px tall and
+   626 px at 780 px, and the answered board — six gloss lines under an
+   80 px-cell grid, about 686 px — scrolls at both. Cue and listen
    share a row, the letter and cells shrink to the 64 px floor, and the
-   gloss wraps as one line of joined pairs instead of six lines. Tall
+   gloss wraps as one line of joined pairs instead of six lines. The
+   812 px ceiling covers the band where the tall board overflows at
+   wider portrait widths; narrow frames (400 px and under) need the
+   compact board up to 839 px tall, because the roughly 686 px
+   answered board still overflows their shorter run there. Taller
    portrait phones keep the board above. */
-@media (max-width: 760px) and (orientation: portrait) and (max-height: 760px) {
+@media (max-width: 760px) and (orientation: portrait) and (max-height: 812px),
+  (max-width: 400px) and (orientation: portrait) and (max-height: 839px) {
   .english-panel--asking .english-widget[data-kind="same-initial-sound"] {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -163,5 +169,31 @@
     .english-gloss__line
     + .english-gloss__line::before {
     content: " · ";
+  }
+}
+
+/* Wider landscape frames shorter than about 345 px (667x331, an iPhone
+   SE in Safari): the item area is 197 px and the answered board needs
+   212 px, so the gloss line scrolls inside the item area. The picture
+   rows are already at the 64 px floor, so the cue, letter, gloss and
+   row gaps trim instead — about 17 px — and the board fits whole. */
+@media (max-height: 344px) and (min-width: 640px) and (max-width: 1000px) {
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] {
+    gap: 2px 12px;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] > .english-cue {
+    font-size: 13px;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] .english-sound-letter {
+    font-size: 26px;
+  }
+  .english-panel--asking
+    .english-widget[data-kind="same-initial-sound"]
+    .english-initial-sound-grid {
+    gap: 4px;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] > .english-gloss {
+    font-size: 12px;
+    line-height: 1.25;
   }
 }
