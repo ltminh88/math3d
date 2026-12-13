@@ -167,7 +167,7 @@ describe('collectPackStrings: place-sticker items', () => {
 });
 
 describe('collectPackStrings: color-by-text items', () => {
-  it('collects the sentence, never the picture keys', () => {
+  it('collects the sentence and a long choice word, never the picture keys', () => {
     const strings = collectPackStrings({
       'look-wb': {
         version: 1,
@@ -179,9 +179,9 @@ describe('collectPackStrings: color-by-text items', () => {
                 kind: 'color-by-text',
                 skillId: 'en-lwb-color-by-text',
                 source: 'pack',
-                sentence: 'The quokka is mauve.',
+                sentence: 'The chocolatecake is mauve.',
                 colors: [{ word: 'mauve', picture: 'img:color-key-mauve' }],
-                objects: [{ word: 'quokka', picture: 'img:object-key-quokka' }],
+                objects: [{ word: 'chocolatecake', picture: 'img:object-key-chocolatecake' }],
                 answerColor: 0,
                 answerObject: 0,
               },
@@ -190,7 +190,10 @@ describe('collectPackStrings: color-by-text items', () => {
         },
       },
     });
-    expect(strings).toContain('The quokka is mauve.');
+    expect(strings).toContain('The chocolatecake is mauve.');
+    // A single-token choice word is only scanned at 12+ characters, so the
+    // object word above proves the choices themselves are collected.
+    expect(strings).toContain('chocolatecake');
     expect(strings.some((s) => s.includes('-key'))).toBe(false);
   });
 });

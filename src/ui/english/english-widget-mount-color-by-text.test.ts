@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import {
+  COLOR_BY_TEXT_SCENES,
+  colorByTextSentence,
+} from '../../english/content/look-wb/look-wb-color-by-text';
 import type { ColorByTextItem } from '../../english/english-types';
 import { ENGLISH_KIND_TRAITS, kindTraits } from './english-kind-traits';
 import { glossesFor, speakTextFor } from './english-widget-mount';
@@ -30,6 +34,28 @@ describe('color-by-text widget text', () => {
     expect(words).toContain('orange');
     expect(words).toContain('dog');
     expect(words).toContain('blue');
+  });
+
+  it('every scene glosses at most six lines, so the compact board keeps its shape', () => {
+    for (const scene of COLOR_BY_TEXT_SCENES) {
+      const sceneItem: ColorByTextItem = {
+        kind: 'color-by-text',
+        skillId: 'en-lwb-color-by-text',
+        source: 'own',
+        sentence: colorByTextSentence(scene),
+        colors: [scene.color, ...scene.colorDistractors].map((word) => ({
+          word,
+          picture: '🎨',
+        })),
+        objects: [scene.object, ...scene.objectDistractors].map((word) => ({
+          word,
+          picture: '🖼️',
+        })),
+        answerColor: 0,
+        answerObject: 0,
+      };
+      expect(glossesFor(sceneItem).length, sceneItem.sentence).toBeLessThanOrEqual(6);
+    }
   });
 
   it('keeps its hint, reveals after two misses, and pays a corrected second try', () => {

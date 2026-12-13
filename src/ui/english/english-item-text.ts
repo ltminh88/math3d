@@ -43,8 +43,10 @@ function glossCandidates(item: EnglishItem): readonly string[] {
         ...item.places.map((place) => place.anchor),
       ];
     case 'color-by-text':
+      // The three colors and three things carry the sentence's meaning; splitting
+      // the sentence too would gloss a compound thing twice over (teddy + bear
+      // beside teddy bear) and overflow the compact board's six gloss lines.
       return [
-        ...item.sentence.split(' '),
         ...item.colors.map((color) => color.word),
         ...item.objects.map((object) => object.word),
       ];

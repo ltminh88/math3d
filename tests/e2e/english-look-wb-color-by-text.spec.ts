@@ -127,7 +127,7 @@ test('color-by-text: right first time, fixed after a miss, after hints, then rev
   await startSlots(page, [SLOT, SLOT, SLOT, SLOT], 9, STAGE);
   expect((await runState(page))?.skillId).toBe('en-lwb-color-by-text');
   await expect(page.locator('.english-cue')).toHaveText(
-    'Nghe câu rồi chạm một màu và chạm hình của nó.',
+    'Nghe câu, chọn màu rồi tô vào đúng hình mà câu nói.',
   );
   await expect(page.locator('.english-cbt-swatch')).toHaveCount(3);
   await expect(page.locator('.english-cbt-object')).toHaveCount(3);
