@@ -31,6 +31,8 @@ export function mountLevelRunUi(title: string, onLeave: () => void): LevelRunUi 
   shell.append(root);
   shell.classList.add('in-level');
   hud.hidden = true;
+  // A world toast (the village greeting points at VLM) would sit over the level's question.
+  byId('toast').hidden = true;
   canvas.setAttribute('aria-label', title);
   root.focus({ preventScroll: true });
   return {
