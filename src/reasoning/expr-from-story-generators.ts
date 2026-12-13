@@ -3,10 +3,10 @@
 // (a + b) : n.
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import { childCap } from './child-noun-caps';
-import { BOX_NOUNS } from './div-rem-contexts';
 import { product } from './expression-generators';
 import {
   expressionChoiceStep,
+  FOOD_NOUNS,
   NO_ANIMAL_NOUNS,
   numberStep,
   pickNames,
@@ -14,8 +14,11 @@ import {
   ref,
   SCHOOL_NOUNS,
 } from './reasoning-distractors';
-import { CLASS_MAX, CLASS_MIN, MAX_NUMBER } from './reasoning-ranges';
+import { CHILD_MAX, CLASS_MAX, CLASS_MIN, MAX_NUMBER } from './reasoning-ranges';
 import type { ReasoningGenerator } from './reasoning-types';
+
+/** A family buys what two children would eat, and never more than 40 things at once. */
+const familyCap = (item: string): number => Math.min(CHILD_MAX, 2 * childCap(item));
 
 /** Two shares pooled and split equally between n: two friends' own things (each within
  *  what one child holds) or two classes' school things (10–70 each). */
@@ -52,10 +55,10 @@ export const exprFromStory: ReasoningGenerator = (rng, tier) => {
     ];
     return reasoningItem('expr-from-story', tier, story, steps, [total, total / n]);
   }
-  const [n, p] = product(rng, 90);
+  // The family eats what Mum bought, so the bags and boxes hold food only.
+  const item = pick(rng, FOOD_NOUNS);
+  const [n, p] = product(rng, familyCap(item));
   const e = randInt(rng, 1, n * p - 1);
-  // The bags and boxes hold no live animal, flower or book.
-  const item = pick(rng, BOX_NOUNS);
   const story = ref(pick(rng, ['exprStoryEat', 'exprStoryBox'] as const), { n, p, e, item });
   const left = numberStep(ref('askLeftOver', { item }), n * p - e);
   const steps =

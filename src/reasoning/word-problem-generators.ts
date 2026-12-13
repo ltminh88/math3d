@@ -24,7 +24,8 @@ import {
 } from './word-problem-contexts';
 
 export const PICK_EXPR = ref('pickExpr');
-const askBoth = (item: string) => ref('askBoth', { item });
+/** The last question of an add frame: what the two children have, set out or packed. */
+const askBoth = (ctx: WpContext, item: string) => ref(ctx.askLast ?? 'askBoth', { item });
 
 /** A frame, then a factor small enough that a·n (or a = q·n) fits the frame's caps. */
 function frameAndFactor(rng: Rng, tier: SkillTier, contexts: readonly WpContext[]) {
@@ -84,7 +85,7 @@ export const wpTimesThenAdd: ReasoningGenerator = (rng, tier) => {
         { value: `${a} + ${n} + ${a}`, misconception: 'add-instead-of-times' },
         { value: `${a} + ${n}`, misconception: 'add-instead-of-times' },
       ]),
-    numberStep(askBoth(item), a * n + a),
+    numberStep(askBoth(ctx, item), a * n + a),
   );
   return reasoningItem('wp-times-then-add', tier, story, steps, [a * n, a * n + a]);
 };
@@ -102,7 +103,7 @@ export const wpDivideThenAdd: ReasoningGenerator = (rng, tier) => {
         { value: `${a} − ${n} + ${a}`, misconception: 'minus-instead-of-divide' },
         { value: `${a} × ${n} + ${a}`, misconception: 'wrong-inverse' },
       ]),
-    numberStep(askBoth(item), a + q),
+    numberStep(askBoth(ctx, item), a + q),
   );
   return reasoningItem('wp-divide-then-add', tier, story, steps, [q, a + q]);
 };
@@ -164,7 +165,7 @@ export const wpMoreLessThenTotal: ReasoningGenerator = (rng, tier) => {
         { value: `${a} + (${a} ${more ? '−' : '+'} ${d})`, misconception: 'wrong-step' },
         { value: `${a} + ${d}`, misconception: 'one-step-only' },
       ]),
-    numberStep(askBoth(item), a + b),
+    numberStep(askBoth(ctx, item), a + b),
   );
   return reasoningItem('wp-more-less-then-total', tier, story, steps, [b, a + b]);
 };

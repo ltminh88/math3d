@@ -57,6 +57,8 @@ export function twoBlanks(rng: Rng, tier: SkillTier, story: boolean) {
     // R323 nit: a two-blank Mul story opens with "{who} has {x} boxes" where
     // x is the first operand (up to 20); a child does not pack 20 boxes.
     if (story && tryOps[0] === '×' && (tryNums[0] as number) > 10) continue;
+    // "Cả nhóm có 2 bạn, kể cả bạn …" is the child and one friend, not a group.
+    if (story && tryOps[0] === '×' && tryOps[1] === '×' && (tryNums[2] as number) < 3) continue;
     // R322 N2: every sharing in a story gives at least 2 per friend/box.
     // A division result is the intermediate amount when the division is the
     // first blank or computes first, otherwise the answer.

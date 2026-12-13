@@ -12,9 +12,9 @@ export const WORD_PROBLEM_CONTEXT_VI = {
   wpDivideThenAddHarvest:
     '{who1} hái được {a} {item}. Số {item} của {who2} bằng số {item} của {who1} giảm đi {n} lần.',
   wpDivideThenAddMake:
-    '{who1} làm được {a} {item}. Số {item} của {who2} bằng số {item} của {who1} giảm đi {n} lần.',
+    '{who1} làm được {a} {item}. Số bánh của {who2} bằng số bánh của {who1} giảm đi {n} lần.',
   wpDivideThenAddPack:
-    '{who1} xếp được {a} {item} vào hộp. Số {item} của {who2} bằng số {item} của {who1} giảm đi {n} lần.',
+    '{who1} xếp được {a} {item} vào hộp. Số {item} {who2} xếp được bằng số {item} {who1} xếp được giảm đi {n} lần.',
   // R8: the same a·n − a (chairs, making, picking).
   wpTimesThenSub:
     '{who1} có {a} {item}. {who2} có nhiều gấp {n} lần {who1}. {who2} đã dùng {a} {item}.',
@@ -30,12 +30,14 @@ export const WORD_PROBLEM_CONTEXT_VI = {
   wpDivideThenSubHarvest:
     '{who1} hái được {a} {item}. Số {item} của {who2} bằng số {item} của {who1} giảm đi {n} lần. Số {item} {who1} đem biếu bà bằng số {item} của {who2}.',
   wpDivideThenSubMake:
-    '{who1} làm được {a} {item}. Số {item} của {who2} bằng số {item} của {who1} giảm đi {n} lần. Số {item} {who1} góp vào buổi liên hoan của lớp bằng số {item} của {who2}.',
+    '{who1} làm được {a} {item}. Số bánh của {who2} bằng số bánh của {who1} giảm đi {n} lần. Số bánh {who1} góp vào buổi liên hoan của lớp bằng số bánh của {who2}.',
   wpDivideThenSubPack:
-    '{who1} xếp được {a} {item} vào hộp. Số {item} của {who2} bằng số {item} của {who1} giảm đi {n} lần. Số {item} {who1} đem tặng bạn bằng số {item} của {who2}.',
+    '{who1} xếp được {a} {item} vào hộp. Số {item} {who2} xếp được bằng số {item} {who1} xếp được giảm đi {n} lần. Số {item} {who1} đem tặng bạn bằng số {item} {who2} xếp được.',
   // Two friends, not a family: the question names the child left with the things.
   askLeftOverWho: 'Hỏi {who} còn lại bao nhiêu {item}?',
   askLeftOverChairs: 'Hỏi {who} còn bao nhiêu {item} chưa cất?',
+  askBothChairs: 'Hỏi cả hai bạn kê được tất cả bao nhiêu {item}?',
+  askBothPacked: 'Hỏi cả hai bạn xếp được tất cả bao nhiêu {item}?',
   // Two more frames each way (picking, making).
   wpMoreThenTotalHarvest:
     '{who1} hái được {a} {item}. {who2} hái được nhiều hơn {who1} {d} {item}.',
@@ -92,7 +94,7 @@ export const WORD_PROBLEM_CONTEXT_VI = {
   item_mango: 'quả xoài',
   item_chicken: 'con gà',
   item_eraser: 'cục tẩy',
-  item_crayon: 'bút sáp',
+  item_crayon: 'cây bút sáp',
   item_colouredPaper: 'tờ giấy màu',
 };
 
@@ -107,7 +109,7 @@ export const WORD_PROBLEM_CONTEXT_EN: Record<keyof typeof WORD_PROBLEM_CONTEXT_V
   wpDivideThenAddMake:
     '{who1} makes {a} {item}. {who2} has {who1}’s number of {item} divided by {n}.',
   wpDivideThenAddPack:
-    '{who1} packs {a} {item} into a box. {who2} has {who1}’s number of {item} divided by {n}.',
+    '{who1} packs {a} {item} into a box. {who2} packs {who1}’s number of {item} divided by {n}.',
   wpTimesThenSub:
     '{who1} has {a} {item}. {who2} has {n} times as many {item} as {who1}. {who2} uses {a} {item}.',
   wpTimesThenSubChairs:
@@ -123,9 +125,11 @@ export const WORD_PROBLEM_CONTEXT_EN: Record<keyof typeof WORD_PROBLEM_CONTEXT_V
   wpDivideThenSubMake:
     '{who1} makes {a} {item}. {who2} has {who1}’s number of {item} divided by {n}. {who1} brings as many {item} as {who2} has to the class party.',
   wpDivideThenSubPack:
-    '{who1} packs {a} {item} into a box. {who2} has {who1}’s number of {item} divided by {n}. {who1} gives away as many {item} as {who2} has.',
+    '{who1} packs {a} {item} into a box. {who2} packs {who1}’s number of {item} divided by {n}. {who1} gives away as many {item} as {who2} packed.',
   askLeftOverWho: 'How many {item} does {who} have left?',
   askLeftOverChairs: 'How many {item} has {who} not put away yet?',
+  askBothChairs: 'How many {item} do they set out altogether?',
+  askBothPacked: 'How many {item} do they pack altogether?',
   wpMoreThenTotalHarvest: '{who1} picks {a} {item}. {who2} picks {d} more {item} than {who1}.',
   wpLessThenTotalHarvest: '{who1} picks {a} {item}. {who2} picks {d} fewer {item} than {who1}.',
   wpMoreThenTotalMake: '{who1} makes {a} {item}. {who2} makes {d} more {item} than {who1}.',

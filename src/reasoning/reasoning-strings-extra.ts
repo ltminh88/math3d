@@ -61,13 +61,13 @@ export const REASONING_EXTRA_VI = {
   // states the first blank's amount {r} first and explains {r} right after it.
   // (x, y, r) is always the group, z the other operand, target the answer.
   chooseSignTwoStoryAddAdd:
-    'Bạn {who} có {x} {item} rồi mua thêm {y} {item}, được {r} {item}. Bạn {who} mua thêm {z} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
+    'Bạn {who} có {x} {item} rồi mua thêm {y} {item}, được {r} {item}. Sau đó bạn {who} lại mua thêm {z} {item} nữa. Tất cả có {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryAddSub:
     'Bạn {who} có {x} {item} rồi mua thêm {y} {item}, được {r} {item}. Bạn {who} cho đi {z} {item}. Còn lại {target} {item}. Phép tính: {text}.',
   chooseSignTwoStorySubAdd:
     'Bạn {who} có {x} {item} rồi cho đi {y} {item}, còn {r} {item}. Bạn {who} mua thêm {z} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
   chooseSignTwoStorySubSub:
-    'Bạn {who} có {x} {item} rồi cho đi {y} {item}, còn {r} {item}. Bạn {who} cho đi {z} {item}. Còn lại {target} {item}. Phép tính: {text}.',
+    'Bạn {who} có {x} {item} rồi cho đi {y} {item}, còn {r} {item}. Sau đó bạn {who} lại cho đi {z} {item} nữa. Còn lại {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryMulAdd:
     'Bạn {who} có {x} hộp, mỗi hộp {y} {item}, được {r} {item}. Bạn {who} mua thêm {z} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryMulSub:
@@ -149,13 +149,13 @@ export const REASONING_EXTRA_EN: Record<keyof typeof REASONING_EXTRA_VI, string>
   chooseSignStoryDiv:
     'There are {a} {item}. Packing {b} to a box gives {c} boxes. The calculation is: {text}.',
   chooseSignTwoStoryAddAdd:
-    '{who} has {x} {item}, then buys {y} more {item}. Now {who} has {r} {item}. {who} buys {z} more {item}. In all {who} has {target} {item}. The calculation is: {text}.',
+    '{who} has {x} {item}, then buys {y} more {item}. Now {who} has {r} {item}. Later, {who} buys another {z} {item}. In all {who} has {target} {item}. The calculation is: {text}.',
   chooseSignTwoStoryAddSub:
     '{who} has {x} {item}, then buys {y} more {item}. Now {who} has {r} {item}. {who} gives away {z} {item}. {who} has {target} {item} left. The calculation is: {text}.',
   chooseSignTwoStorySubAdd:
     '{who} has {x} {item}, then gives away {y} {item}. Now {who} has {r} {item} left. {who} buys {z} more {item}. In all {who} has {target} {item}. The calculation is: {text}.',
   chooseSignTwoStorySubSub:
-    '{who} has {x} {item}, then gives away {y} {item}. Now {who} has {r} {item} left. {who} gives away {z} {item}. {who} has {target} {item} left. The calculation is: {text}.',
+    '{who} has {x} {item}, then gives away {y} {item}. Now {who} has {r} {item} left. Later, {who} gives away another {z} {item}. {who} has {target} {item} left. The calculation is: {text}.',
   chooseSignTwoStoryMulAdd:
     '{who} has {x} boxes, with {y} {item} in each box, and {r} {item} in all. {who} buys {z} more {item}. In all {who} has {target} {item}. The calculation is: {text}.',
   chooseSignTwoStoryMulSub:

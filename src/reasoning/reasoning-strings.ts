@@ -37,13 +37,14 @@ const vi = {
   unknownWpDivShare:
     '{who1} có một số {item}. {who1} chia đều cho {n} bạn, mỗi bạn được {q} {item}.',
   unknownWpMulSum:
-    'Có một số hộp như nhau, mỗi hộp có {n} {item}. Các hộp đựng tất cả {a} {item} của {who1} và {b} {item} của {who2}.',
+    '{who1} có {a} {item}, {who2} có {b} {item}. Hai bạn xếp chung vào các hộp như nhau, mỗi hộp {n} {item}.',
   patternNext: 'Các số xếp theo một quy luật. Tìm số còn thiếu nhé: {terms}',
   exprValue: 'Tính giá trị của biểu thức: {text}',
-  exprStoryEat: 'Mẹ mua {n} túi, mỗi túi có {p} {item}. Cả nhà đã dùng {e} {item}.',
+  exprStoryEat: 'Mẹ mua {n} túi, mỗi túi có {p} {item}. Cả nhà đã ăn {e} {item}.',
   // Phase 02: the same n × p − e as boxes, not bags.
-  exprStoryBox: 'Mẹ mua {n} hộp, mỗi hộp có {p} {item}. Cả nhà đã dùng {e} {item}.',
-  exprStoryShare: 'Lớp 3A có {a} {item}, lớp 3B có {b} {item}. Gộp lại rồi chia đều cho {n} tổ.',
+  exprStoryBox: 'Mẹ mua {n} hộp, mỗi hộp có {p} {item}. Cả nhà đã ăn {e} {item}.',
+  exprStoryShare:
+    'Lớp 3A có {a} {item}, lớp 3B có {b} {item}. Hai lớp gộp lại rồi chia đều cho {n} nhóm.',
   // Phase 02: the same (a + b) : n shared between friends, not groups.
   exprStoryShareFriends:
     'Bạn {who1} có {a} {item}, bạn {who2} có {b} {item}. Gộp lại rồi chia đều cho {n} bạn.',
@@ -68,7 +69,7 @@ const vi = {
   askTerm: 'Số thứ {pos} là số nào?',
   askValue: 'Biểu thức có giá trị bằng bao nhiêu?',
   askLeftOver: 'Cả nhà còn lại bao nhiêu {item}?',
-  askEach: 'Mỗi tổ được bao nhiêu {item}?',
+  askEach: 'Mỗi nhóm được bao nhiêu {item}?',
   pickAllTrue: 'Chạm vào mọi câu đúng, rồi bấm Xong.',
   isItTrue: 'Bạn Nam nói đúng hay sai?',
   fixRem: 'Vậy {total} : {per} thì dư mấy?',
@@ -123,13 +124,13 @@ const en: Record<keyof typeof vi, string> = {
   unknownWpDivShare:
     '{who1} has some {item}. {who1} shares them equally between {n} friends, and each friend gets {q} {item}.',
   unknownWpMulSum:
-    'There are some equal boxes, with {n} {item} in each. The boxes hold {a} {item} of {who1}’s and {b} {item} of {who2}’s in all.',
+    '{who1} has {a} {item} and {who2} has {b} {item}. They pack them together into equal boxes with {n} {item} in each box.',
   patternNext: 'The numbers follow a rule. Find the missing ones: {terms}',
   exprValue: 'Work out the expression: {text}',
-  exprStoryEat: 'Mum buys {n} bags with {p} {item} in each. The family uses {e} {item}.',
-  exprStoryBox: 'Mum buys {n} boxes with {p} {item} in each. The family uses {e} {item}.',
+  exprStoryEat: 'Mum buys {n} bags with {p} {item} in each. The family eats {e} {item}.',
+  exprStoryBox: 'Mum buys {n} boxes with {p} {item} in each. The family eats {e} {item}.',
   exprStoryShare:
-    'Class 3A has {a} {item} and class 3B has {b} {item}. They share them all equally between {n} groups.',
+    'Class 3A has {a} {item} and class 3B has {b} {item}. The two classes put them together and share them equally between {n} groups.',
   exprStoryShareFriends:
     '{who1} has {a} {item} and {who2} has {b} {item}. They share them all equally between {n} friends.',
   askEachFriend: 'How many {item} does each friend get?',

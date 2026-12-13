@@ -23,7 +23,8 @@ export interface WpContext {
   readonly lesson: string;
   /** The frame names a single child (e.g. "Bạn Mai xếp …"), so the story carries a `who`. */
   readonly who?: true;
-  /** The last question when "còn lại" does not fit the frame (chairs set out are not owned). */
+  /** The last question when the shared one does not fit the frame (chairs are set out, not
+   *  owned; packed things are counted as packed). */
   readonly askLast?: string;
   /** A picking frame ("hái được"): a child picks more big fruit than it carries around. */
   readonly harvest?: true;
@@ -46,7 +47,12 @@ const USED_UP_NOUNS = ['i:notebook', 'i:pencil', 'i:crayon', 'i:colouredPaper'] 
 
 export const WP_TIMES_THEN_ADD: readonly WpContext[] = [
   { key: 'wpTimesThenAdd', nouns: NO_ANIMAL_NOUNS, lesson: 'T1 B24, B28' },
-  { key: 'wpTimesThenAddChairs', nouns: ['i:chair'], lesson: 'T1 B24' },
+  {
+    key: 'wpTimesThenAddChairs',
+    nouns: ['i:chair'],
+    lesson: 'T1 B24',
+    askLast: 'askBothChairs',
+  },
   { key: 'wpTimesThenAddCakes', nouns: ['i:cake'], lesson: 'T1 B24' },
   {
     key: 'wpTimesThenAddHarvest',
@@ -65,7 +71,12 @@ export const WP_DIVIDE_THEN_ADD: readonly WpContext[] = [
     harvest: true,
   },
   { key: 'wpDivideThenAddMake', nouns: ['i:cake'], lesson: 'T1 B27' },
-  { key: 'wpDivideThenAddPack', nouns: ['i:pencil', 'i:notebook'], lesson: 'T1 B27' },
+  {
+    key: 'wpDivideThenAddPack',
+    nouns: ['i:pencil', 'i:notebook'],
+    lesson: 'T1 B27',
+    askLast: 'askBothPacked',
+  },
 ];
 
 /** R8: the same a·n as wp-times-then-add, but B uses a (as many as A has): a·n − a. */
