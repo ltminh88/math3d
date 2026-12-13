@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../../learning/seeded-rng';
 import { generateItem } from '../../engine/item-generators';
 import type { EnglishItemKind, EnglishSkillId } from '../../english-types';
+import { COLOR_BY_TEXT_FIRST_STAGE } from './look-wb-color-by-text';
 import {
   LOOK_WB_LAST_STAGE,
   NUMBER_PICTURES_STAGES,
@@ -62,6 +63,13 @@ describe('where each LOOK workbook variant can run', () => {
     expect(PLACE_STICKER_FIRST_STAGE).toBe(2);
     expect(supportedStages('en-lwb-place-sticker', 'place-sticker')).toEqual(
       range(PLACE_STICKER_FIRST_STAGE, LOOK_WB_LAST_STAGE),
+    );
+  });
+
+  it('color-by-text runs from its first stage to the last, never before', () => {
+    expect(COLOR_BY_TEXT_FIRST_STAGE).toBe(2);
+    expect(supportedStages('en-lwb-color-by-text', 'color-by-text')).toEqual(
+      range(COLOR_BY_TEXT_FIRST_STAGE, LOOK_WB_LAST_STAGE),
     );
   });
 

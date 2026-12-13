@@ -3,12 +3,16 @@
 // the bare pattern sentences a Look listen-choose-sentence item speaks
 // (punctuated, as the item shows them), and the LOOK workbook's own text —
 // true/false sentences (every object, colour and number they combine),
-// built sentences, match sentences, picture-story lines (both forms) and
-// picture-fill prompts. Keys are the exact spoken text, so a question keeps
+// built sentences, match sentences, picture-story lines (both forms),
+// picture-fill prompts and color-by-text sentences. Keys are the exact spoken text, so a question keeps
 // its "?" and the clip has a question's voice.
 import { LOOK_PATTERN_SENTENCES } from '../../src/english/content/look/look-patterns';
 import { LOOK_PATTERN_QUESTION_SENTENCES } from '../../src/english/content/look/look-patterns-questions';
 import { BUILDER_SENTENCES } from '../../src/english/content/look-wb/look-wb-builder-sentences';
+import {
+  COLOR_BY_TEXT_SCENES,
+  colorByTextSentence,
+} from '../../src/english/content/look-wb/look-wb-color-by-text';
 import { PICTURE_FILL_UNITS } from '../../src/english/content/look-wb/look-wb-kind-support';
 import { MATCH_SENTENCES } from '../../src/english/content/look-wb/look-wb-match-sentences';
 import { PICTURE_STORIES } from '../../src/english/content/look-wb/look-wb-picture-stories';
@@ -70,5 +74,6 @@ export function lookWorkbookSentenceTexts(): string[] {
     ]),
     ...pictureFillTexts(),
     ...PLACE_STICKER_SCENES.map((scene) => placeStickerInstruction(scene)),
+    ...COLOR_BY_TEXT_SCENES.map(colorByTextSentence),
   ];
 }

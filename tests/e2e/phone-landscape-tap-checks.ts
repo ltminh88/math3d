@@ -93,7 +93,7 @@ export async function expectTappable(page: Page, panel: string, where: string): 
 
 type Press = (target: Locator) => Promise<void>;
 
-/** Answers the current workbook item right (true-false, number-pictures, spell, sentence match, fill, place-sticker). */
+/** Answers the current workbook item right (true-false, number-pictures, spell, sentence match, fill, place-sticker, color-by-text). */
 export async function answerWorkbookRight(page: Page, root: Locator, press: Press): Promise<void> {
   const expected = await page.evaluate(() => window.__game?.island.currentAnswer() ?? null);
   if (!expected) throw new Error('no current answer');
@@ -123,6 +123,10 @@ export async function answerWorkbookRight(page: Page, root: Locator, press: Pres
     await press(root.locator(`.english-ps-sticker[data-sticker-index="${expected.sticker}"]`));
     await press(root.locator(`.english-ps-place[data-place-index="${expected.place}"]`));
     await press(root.locator('.english-ps-check'));
+  } else if (expected.kind === 'color-by-text') {
+    await press(root.locator(`.english-cbt-swatch[data-color-index="${expected.color}"]`));
+    await press(root.locator(`.english-cbt-object[data-object-index="${expected.object}"]`));
+    await press(root.locator('.english-cbt-check'));
   } else if (expected.kind === 'fill-pattern') {
     await press(root.locator(`.english-choice[data-choice-index="${expected.index}"]`));
   } else {

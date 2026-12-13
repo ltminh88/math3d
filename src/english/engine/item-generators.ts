@@ -16,6 +16,7 @@ import type {
   TrueFalseLayout,
 } from '../english-types';
 import { kindsForSkill } from './item-planner';
+import { colorByTextItem } from './items/color-by-text-item';
 import { fillPatternItem } from './items/fill-pattern-item';
 import { initialSoundItem } from './items/initial-sound-item';
 import { CONFUSABLE_LETTER, poolFor } from './items/item-shared';
@@ -89,5 +90,7 @@ export function generateItem(
       return sentenceBuilderItem(skillId, unit, rng);
     case 'place-sticker':
       return placeStickerItem(skillId, unit, rng);
+    case 'color-by-text':
+      return colorByTextItem(skillId, unit, rng);
   }
 }

@@ -4,6 +4,7 @@ import type { SkillTier } from '../../../learning/skill-tiers';
 import { generateItem } from '../../engine/item-generators';
 import { kindsForSkill } from '../../engine/item-planner';
 import type { EnglishScriptSlot } from '../../english-types';
+import { COLOR_BY_TEXT_FIRST_STAGE } from './look-wb-color-by-text';
 import {
   LOOK_WB_LAST_STAGE,
   NUMBER_PICTURES_STAGES,
@@ -44,6 +45,8 @@ function supportedAt(slot: EnglishScriptSlot, stage: number): boolean {
       return stage >= SENTENCE_BUILDER_FIRST_STAGE;
     case 'en-lwb-place-sticker':
       return stage >= PLACE_STICKER_FIRST_STAGE;
+    case 'en-lwb-color-by-text':
+      return stage >= COLOR_BY_TEXT_FIRST_STAGE;
     default:
       return true;
   }
@@ -120,7 +123,7 @@ describe('LOOK workbook stage scripts', () => {
       'en-look-u1-words/listen-pick-picture',
       'en-look-u1-pattern/fill-pattern+picture',
       'en-lwb-spell/order-words',
-      'en-lwb-sentence-match/match-pairs',
+      'en-lwb-color-by-text/color-by-text',
       'en-lwb-true-false/true-false',
       'en-look-phonics-initial/letter-pick',
       'en-lwb-sentence-builder/sentence-builder',

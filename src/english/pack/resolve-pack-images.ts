@@ -75,6 +75,13 @@ export function resolvePackImages(
           ? item
           : { ...item, stickers, places };
       }
+      case 'color-by-text': {
+        const colors = hasRef(item.colors) ? resolveAll(item.colors) : item.colors;
+        const objects = hasRef(item.objects) ? resolveAll(item.objects) : item.objects;
+        return colors === item.colors && objects === item.objects
+          ? item
+          : { ...item, colors, objects };
+      }
       case 'word-search':
         return item.words.some((w) => w.picture.startsWith(REF))
           ? {

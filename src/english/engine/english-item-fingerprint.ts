@@ -50,6 +50,10 @@ function promptAndAnswer(item: EnglishItem): string {
       return `${item.instruction}|${item.stickers[item.answerSticker]?.word ?? ''}|${
         item.places[item.answerPlace]?.phrase ?? ''
       }`;
+    case 'color-by-text':
+      return `${item.sentence}|${item.colors[item.answerColor]?.word ?? ''}|${
+        item.objects[item.answerObject]?.word ?? ''
+      }`;
   }
 }
 

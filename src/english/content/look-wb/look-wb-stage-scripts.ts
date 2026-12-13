@@ -4,7 +4,11 @@
 // order: without a picture every option of a fill can be true, and a hint can place a short
 // sentence's tiles until only one is left, which would pay for help.
 import type { EnglishScriptSlot, EnglishSkillId } from '../../english-types';
-import { NUMBER_PICTURES_STAGES, PICTURE_FILL_UNITS } from './look-wb-kind-support';
+import {
+  COLOR_BY_TEXT_UNITS,
+  NUMBER_PICTURES_STAGES,
+  PICTURE_FILL_UNITS,
+} from './look-wb-kind-support';
 import { lookWordsSkill } from './look-wb-known-words';
 import type { LookWbStageRow } from './look-wb-stage-table';
 
@@ -28,6 +32,7 @@ const SPELL = slot('en-lwb-spell', 'order-words');
 const FIRST_LETTER = slot('en-look-phonics-initial', 'letter-pick');
 const BUILDER = slot('en-lwb-sentence-builder', 'sentence-builder');
 const PLACE_STICKER = slot('en-lwb-place-sticker', 'place-sticker');
+const COLOR_BY_TEXT = slot('en-lwb-color-by-text', 'color-by-text');
 const WORD_SEARCH = slot('en-lwb-word-search', 'word-search');
 const READING = slot('en-look-read-answer', 'read-and-answer');
 
@@ -51,7 +56,8 @@ const STARTER_SCRIPT: readonly EnglishScriptSlot[] = [
 /**
  * A lesson: L2 is a picture fill where the unit's sentences can make one; where they cannot, the
  * second true/false check gives its round to place-sticker (a new form only replaces a duplicated
- * old one). L3 numbers a picture story from stage 6 (before that, a spelling); L5 picks the first
+ * old one). L3 numbers a picture story from stage 6 (before that, a spelling), then color-by-text
+ * takes the sentence-match round where the unit teaches a thing to color. L5 picks the first
  * letter of a unit word in U1–U6, spells in U7–U12.
  */
 function lessonScript(unit: number, stage: number): EnglishScriptSlot[] {
@@ -63,7 +69,7 @@ function lessonScript(unit: number, stage: number): EnglishScriptSlot[] {
     slot(words, 'listen-pick-picture'),
     grammar,
     reading,
-    SENTENCE_MATCH,
+    COLOR_BY_TEXT_UNITS.includes(unit) ? COLOR_BY_TEXT : SENTENCE_MATCH,
     TRUE_FALSE,
     unit <= 6 ? FIRST_LETTER : SPELL,
     BUILDER,
@@ -72,8 +78,7 @@ function lessonScript(unit: number, stage: number): EnglishScriptSlot[] {
 
 /**
  * A review: two word searches, two spellings, a first letter, two true/false checks, a sentence
- * board and a reading. The last round fills a sentence under a picture after reviews 1 and 3 and
- * numbers a picture story after the others (and after review 5, whose units have no picture fill).
+ * board, a reading; the last round is a picture fill after reviews 1 and 3, else number-pictures.
  */
 function reviewScript([odd, even]: readonly number[], stage: number): EnglishScriptSlot[] {
   const fillUnit = [even, odd].find((unit) => unit !== undefined && hasPictureFill(unit));
@@ -93,10 +98,7 @@ function reviewScript([odd, even]: readonly number[], stage: number): EnglishScr
   ];
 }
 
-/**
- * Starters 1: Reading & Writing parts 1–3 (true/false about three single pictures and two rows of
- * pictures, spelling).
- */
+/** Starters 1: Reading & Writing parts 1–3 (true/false, spelling). */
 const STARTERS_ONE: readonly EnglishScriptSlot[] = [
   TRUE_FALSE_SINGLE,
   TRUE_FALSE_SINGLE,

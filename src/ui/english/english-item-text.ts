@@ -42,6 +42,14 @@ function glossCandidates(item: EnglishItem): readonly string[] {
         ...item.stickers.map((sticker) => sticker.word),
         ...item.places.map((place) => place.anchor),
       ];
+    case 'color-by-text':
+      // The three colors and three things carry the sentence's meaning; splitting
+      // the sentence too would gloss a compound thing twice over (teddy + bear
+      // beside teddy bear) and overflow the compact board's six gloss lines.
+      return [
+        ...item.colors.map((color) => color.word),
+        ...item.objects.map((object) => object.word),
+      ];
   }
 }
 
@@ -126,5 +134,7 @@ export function speakTextFor(item: EnglishItem): string {
       return `${item.cards.join(' ')}.`;
     case 'place-sticker':
       return item.instruction;
+    case 'color-by-text':
+      return item.sentence;
   }
 }
