@@ -1,7 +1,9 @@
 // Picks who owns an add/sub story from its numbers: a named child holds at
 // most 40 things, above that a collective from the owner table — one whose
-// range covers the largest number and that would really hold every amount
-// the story says it has (a library has hundreds of books, not twelve).
+// range covers the largest number, that would really hold every amount the
+// story says it has (a library has hundreds of books, not twelve) and that
+// deals in amounts its size (a library does not lend 2 books, two libraries
+// are not 2 books apart).
 import { pick, type Rng } from '../learning/seeded-rng';
 import { pickName, pickNoun } from '../reasoning/reasoning-distractors';
 import { OWNER_CONTEXTS, type OwnerContext } from './add-sub-owner-table';
@@ -13,17 +15,30 @@ export type { OwnerContext } from './add-sub-owner-table';
  *  for the frame that sets two owners of a kind side by side. */
 export type OwnerNeed = 'buys' | 'compares';
 
-/** The numbers of a story that decide its owner: the largest one, and the
- *  smallest amount the story says the owner has (not what it moves). */
+/** The numbers of a story that decide its owner: the largest one, the
+ *  smallest amount the story says the owner has, and the smallest amount it
+ *  moves (buys, sells, lends, …), keeps at the end or differs by from a
+ *  second owner. */
 export interface StorySpan {
   readonly max: number;
   readonly holding: number;
+  readonly moved?: number;
 }
 
 const REDRAWS = 200;
 
-const fitting = ({ max, holding }: StorySpan, need?: OwnerNeed): readonly OwnerContext[] =>
-  OWNER_CONTEXTS.filter((c) => holding >= c.min && max <= c.max && (need === undefined || c[need]));
+/** The least a collective moves, keeps or differs by: a tenth of the least it
+ *  holds, never under 10. */
+const floorOf = (owner: OwnerContext): number => Math.max(10, Math.ceil(owner.min / 10));
+
+const fitting = (
+  { max, holding, moved = Number.POSITIVE_INFINITY }: StorySpan,
+  need?: OwnerNeed,
+): readonly OwnerContext[] =>
+  OWNER_CONTEXTS.filter(
+    (c) =>
+      holding >= c.min && max <= c.max && moved >= floorOf(c) && (need === undefined || c[need]),
+  );
 
 /** Whether a named child or some collective can own a story of this span. */
 export const hasOwner = (span: StorySpan, need?: OwnerNeed): boolean =>

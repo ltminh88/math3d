@@ -40,7 +40,7 @@ function tiered(
 /** A, then B "gấp n lần" A; how many together? a·n + a. */
 export const wpTimesThenAdd: ReasoningGenerator = (rng, tier) => {
   const n = pick(rng, TIER_RANGES[tier].factors);
-  const a = randInt(rng, 2, Math.min(TIER_RANGES[tier].maxBase, Math.floor(MAX_NUMBER / (n + 1))));
+  const a = randInt(rng, 2, Math.min(TIER_RANGES[tier].maxBase, Math.floor(CHILD_MAX / n)));
   const [who1, who2] = pickNames(rng);
   const ctx = pick(rng, WP_TIMES_THEN_ADD);
   const item = pick(rng, ctx.nouns);
@@ -104,7 +104,7 @@ export const wpTimesThenSub: ReasoningGenerator = (rng, tier) => {
         { value: `${a} × ${n} + ${a}`, misconception: 'wrong-step' },
         { value: `${a} − ${n}`, misconception: 'wrong-step' },
       ]),
-    numberStep(ref('askLeftOver', { item }), a * n - a),
+    numberStep(ref(ctx.askLast ?? 'askLeftOverWho', { who: who2, item }), a * n - a),
   );
   return reasoningItem('wp-times-then-sub', tier, story, steps, [a * n, a * n - a]);
 };
@@ -132,7 +132,7 @@ export const wpDivideThenSub: ReasoningGenerator = (rng, tier) => {
         { value: `${a} + ${a} : ${n}`, misconception: 'wrong-step' },
         { value: `${a} × ${n} − ${a}`, misconception: 'wrong-inverse' },
       ]),
-    numberStep(ref('askLeftOver', { item }), a - q),
+    numberStep(ref('askLeftOverWho', { who: who1, item }), a - q),
   );
   return reasoningItem('wp-divide-then-sub', tier, story, steps, [q, a - q]);
 };

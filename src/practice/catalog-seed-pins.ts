@@ -18,7 +18,7 @@
 // folded from the drawn share) and nothing alive in its pack story. No draw is added or
 // removed, so everything else in these items is as before.
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
-  'wp-times-then-add': '72021f12',
+  'wp-times-then-add': '7edfe69c',
   'wp-divide-then-add': 'db3e23d6', // owner-range table: named child holds at most 40
   'wp-more-less-then-total': 'f1635a84', // owner-range table: named child holds at most 40
   'wp-unit-then-times': '8fa82732',
@@ -60,8 +60,8 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'unknown-add-sub-wp': '0776e8f2',
   'unknown-mul-div-wp': 'd66312ef',
   'geo-midpoint-length': '5cfe02cf',
-  'wp-times-then-sub': '7a64cd96', // owner-range table: named child holds at most 40
-  'wp-divide-then-sub': '2a2cb2ea', // owner-range table: named child holds at most 40
+  'wp-times-then-sub': '62780180', // owner-range table: named child holds at most 40
+  'wp-divide-then-sub': '15bdccb6', // owner-range table: named child holds at most 40
   'meas-gram-calc': 'dd39febf',
   'meas-ml-calc': '881a1499',
   'meas-temperature-compare': '0d566db5',
