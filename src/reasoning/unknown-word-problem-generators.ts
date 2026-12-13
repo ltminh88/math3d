@@ -35,7 +35,7 @@ export const unknownAddSubWp: ReasoningGenerator = (rng, tier) => {
     const c = randInt(rng, 2, Math.floor(39 / b));
     const a = randInt(rng, 1, 40 - b * c);
     const [who1, who2] = pickNames(rng);
-    // The remainder is packed into boxes or bags.
+    // The remainder goes into boxes or bags, which flowers and books never do.
     const item = pick(rng, nounsWithinCap(BOX_NOUNS, a + b * c));
     const form = pickForm(rng, tier, UNKNOWN_ADD_SUB_WP_T3_FORMS);
     const story = ref(form === 'bags' ? 'unknownWpSubBags' : 'unknownWpSubPack', {

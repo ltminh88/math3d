@@ -99,7 +99,7 @@ describe('wording of the reasoning word problems', () => {
       const [who1, who2, n] = [str(item, 'who1'), str(item, 'who2'), num(item, 'n')];
       const [nounVi, nounEn] = nounsOf(item);
       expect(vi(item)[0]).toContain(
-        `Số ${nounVi} ${who2} xếp được bằng số ${nounVi} ${who1} xếp được giảm đi ${n} lần.`,
+        `Số ${nounVi} ${who2} xếp được bằng số ${nounVi} của ${who1} giảm đi ${n} lần.`,
       );
       expect(en(item)[0]).toContain(`${who2} packs ${who1}’s number of ${nounEn} divided by ${n}.`);
       if (item.story.key !== 'wpDivideThenAddPack') continue;
@@ -156,7 +156,7 @@ describe('wording of the reasoning word problems', () => {
       const [a, b, n] = [num(item, 'a'), num(item, 'b'), num(item, 'n')];
       const [nounVi, nounEn] = nounsOf(item);
       expect(vi(item)[0]).toBe(
-        `${who1} có ${a} ${nounVi}, ${who2} có ${b} ${nounVi}. Hai bạn xếp chung vào các hộp như nhau, mỗi hộp ${n} ${nounVi}.`,
+        `${who1} có ${a} ${nounVi}, ${who2} có ${b} ${nounVi}. Hai bạn gộp lại rồi xếp đều vào các hộp, mỗi hộp ${n} ${nounVi}.`,
       );
       expect(en(item)[0]).toBe(
         `${who1} has ${a} ${nounEn} and ${who2} has ${b} ${nounEn}. They pack them together into equal boxes with ${n} ${nounEn} in each box.`,

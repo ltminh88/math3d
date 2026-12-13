@@ -37,7 +37,7 @@ const vi = {
   unknownWpDivShare:
     '{who1} có một số {item}. {who1} chia đều cho {n} bạn, mỗi bạn được {q} {item}.',
   unknownWpMulSum:
-    '{who1} có {a} {item}, {who2} có {b} {item}. Hai bạn xếp chung vào các hộp như nhau, mỗi hộp {n} {item}.',
+    '{who1} có {a} {item}, {who2} có {b} {item}. Hai bạn gộp lại rồi xếp đều vào các hộp, mỗi hộp {n} {item}.',
   patternNext: 'Các số xếp theo một quy luật. Tìm số còn thiếu nhé: {terms}',
   exprValue: 'Tính giá trị của biểu thức: {text}',
   exprStoryEat: 'Mẹ mua {n} túi, mỗi túi có {p} {item}. Cả nhà đã ăn {e} {item}.',

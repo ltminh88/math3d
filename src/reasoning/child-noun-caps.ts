@@ -1,6 +1,6 @@
 // How many of one thing a named child (6–8 years old) holds, makes, receives or ends with in
-// a story. One cap for every noun let a child own 40 cakes or 40 balls; a child carries 40
-// marbles, but a bag of 40 mangoes weighs about 12 kg and 40 cakes feed a whole class.
+// a story. Each noun has its own cap because a child carries 40 marbles, but a bag of 40
+// mangoes weighs about 12 kg and 40 cakes feed a whole class.
 import { CHILD_MAX } from './reasoning-ranges';
 
 /** Big fruit: a child carries about 20, but picks up to 40 in the family garden. */

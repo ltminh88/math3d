@@ -14,7 +14,7 @@ export const WORD_PROBLEM_CONTEXT_VI = {
   wpDivideThenAddMake:
     '{who1} làm được {a} {item}. Số bánh của {who2} bằng số bánh của {who1} giảm đi {n} lần.',
   wpDivideThenAddPack:
-    '{who1} xếp được {a} {item} vào hộp. Số {item} {who2} xếp được bằng số {item} {who1} xếp được giảm đi {n} lần.',
+    '{who1} xếp được {a} {item} vào hộp. Số {item} {who2} xếp được bằng số {item} của {who1} giảm đi {n} lần.',
   // R8: the same a·n − a (chairs, making, picking).
   wpTimesThenSub:
     '{who1} có {a} {item}. {who2} có nhiều gấp {n} lần {who1}. {who2} đã dùng {a} {item}.',
@@ -32,7 +32,7 @@ export const WORD_PROBLEM_CONTEXT_VI = {
   wpDivideThenSubMake:
     '{who1} làm được {a} {item}. Số bánh của {who2} bằng số bánh của {who1} giảm đi {n} lần. Số bánh {who1} góp vào buổi liên hoan của lớp bằng số bánh của {who2}.',
   wpDivideThenSubPack:
-    '{who1} xếp được {a} {item} vào hộp. Số {item} {who2} xếp được bằng số {item} {who1} xếp được giảm đi {n} lần. Số {item} {who1} đem tặng bạn bằng số {item} {who2} xếp được.',
+    '{who1} xếp được {a} {item} vào hộp. Số {item} {who2} xếp được bằng số {item} của {who1} giảm đi {n} lần. Số {item} {who1} đem tặng bạn bằng số {item} {who2} xếp được.',
   // Two friends, not a family: the question names the child left with the things.
   askLeftOverWho: 'Hỏi {who} còn lại bao nhiêu {item}?',
   askLeftOverChairs: 'Hỏi {who} còn bao nhiêu {item} chưa cất?',
