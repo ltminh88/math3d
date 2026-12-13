@@ -8,6 +8,7 @@ import {
   waitDialogSettled,
   waitForStoreBoot,
 } from './legacy-live-save-fixtures';
+import { pinProfileUuid } from './pin-profile-uuid';
 
 test.use({ locale: 'en-US' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
@@ -69,10 +70,12 @@ test('daily practice: a table item hint reads in English', async ({ page }, info
 
 test('lesson review: a table item hint reads in English', async ({ page }, info) => {
   const touch = isTouch(info);
+  // Lesson 5 also deals two skill items, in an order seeded by the profile id: a pinned id
+  // makes the first item a table item every run.
+  await pinProfileUuid(page, '00000000-0000-4000-8000-000000000005');
   await bootInEnglish(page);
   await press(page, '#open-lesson', touch);
   await expect(page.locator('#dialog')).toHaveAttribute('open', '');
-  // Lesson 5 (the 3 times and division tables) plays table items only.
   await press(page, 'button.lesson-row[data-lesson="5"]', touch);
   await waitDialogSettled(page);
   await expect.poll(() => page.evaluate(() => window.__lesson?.state().kind ?? null)).toBe('quiz');
