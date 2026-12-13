@@ -159,6 +159,8 @@ describe('everyday realism of measurement, money, fraction, number and geometry 
     const seen = sweep('meas-area-square', renderMeasurementPrompt, (add, mark, story) => {
       mark(story.key);
       if (story.key === 'squareFromRectTile') add('rect tile framing still drawn');
+      if (story.key === 'squareFromRectPaper' && num(story, 'a') < 2)
+        add(`paper sheet short side ${num(story, 'a')} cm`);
       if (story.key === 'squareAreaTile' && num(story, 's') < 5)
         add(`square tile side ${num(story, 's')} cm`);
     });

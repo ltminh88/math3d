@@ -9,6 +9,7 @@ import type { ReasoningStep } from '../reasoning/reasoning-types';
 import { fractionItem, fractionSceneItem, setScene } from './fraction-distractors';
 import { DENOMINATORS, SET_MAX } from './fraction-ranges';
 import type { FractionGenerator } from './fraction-scene-types';
+import { capPilePart } from './fraction-set-pile-caps';
 import { shareEqualItem } from './fraction-share-generators';
 
 /** Nouns a set can be made of. Not every one fits every story: see the edible and the
@@ -32,9 +33,6 @@ const PACKABLE_NOUNS = NOUNS.filter((n) => n !== 'i:fish' && n !== 'i:chicken');
 /** What can be shared or given away: a child shares and gives things, not live
  * animals, and never holds a pile of cakes to give away. */
 const SHARE_GIVE_NOUNS = NOUNS.filter((n) => n !== 'i:fish' && n !== 'i:chicken' && n !== 'i:cake');
-/** Big fruit one child holds at most 20 of. */
-const BIG_FRUIT = new Set(['i:apple', 'i:orange', 'i:banana', 'i:mango']);
-
 /** A set size N divisible by n, at least 2n (so one part is at least 2), at most `max`. */
 const setSize = (rng: Rng, n: number, max: number): number => {
   const multiples: number[] = [];
@@ -177,12 +175,7 @@ export const fractionWp: FractionGenerator = (rng, tier) => {
           ? SHARE_GIVE_NOUNS
           : NOUNS,
   );
-  // One child holds at most 20 big fruit to share or give away: fold the
-  // share down (no extra draw) until the whole pile fits.
-  if ((ctx === 'share' || ctx === 'give') && BIG_FRUIT.has(item))
-    while (part * n > 20 && part > 2) part -= 1;
-  // Nobody packs a pile of more than 10 cakes into a box (no extra draw).
-  if (ctx === 'pack' && item === 'i:cake') while (part * n > 10 && part > 1) part -= 1;
+  part = capPilePart(ctx, item, part, n);
   const total = part * n;
   const withNoun = ctx !== 'class' && ctx !== 'read';
   const storyRef = ref(story, withNoun ? { item, count: total, n } : { count: total, n });

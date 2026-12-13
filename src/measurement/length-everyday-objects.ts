@@ -16,7 +16,7 @@ export interface LenObjectRange {
 
 /** Objects that fit on the 10 cm ruler: cm objects whose true length range
  * overlaps [loMm, hiMm] (millimetres). R295 (B1): the ruler never shows a
- * "21 mm pencil" or a "87 mm stamp" — the object and the drawn length must
+ * "21 mm pencil" or an "87 mm stamp" — the object and the drawn length must
  * both come from the object's own range. Exported for the ruler generators
  * and the sweep oracle. */
 export function rulerObjects(loMm: number, hiMm: number): readonly LenObjectRange[] {

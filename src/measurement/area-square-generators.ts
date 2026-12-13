@@ -81,8 +81,9 @@ export const measAreaSquare: GeoGenerator = (rng, tier) => {
     const side = Math.round(Math.sqrt(2 * red));
     // The same pair as a card or a paper sheet — never a tile: the only
     // pair a tile could name is 5 cm × 10 cm, and no real tile is that
-    // small.
-    const framing = pick(rng, ['card', 'paper'] as const);
+    // small. A paper sheet needs a short side of at least 2 cm: 2 cm × 1 cm
+    // is a strip of paper, not a sheet; those pairs stay cards.
+    const framing = pick(rng, a >= 2 ? (['card', 'paper'] as const) : (['card'] as const));
     const askKeys = {
       card: ['askRedArea', 'askYellowArea', 'askYellowSide'],
       paper: ['askRedPaperArea', 'askYellowPaperArea', 'askYellowPaperSide'],

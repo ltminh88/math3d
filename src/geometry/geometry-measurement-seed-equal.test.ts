@@ -57,7 +57,7 @@ const BEFORE_P11: Readonly<Record<string, string>> = {
   'meas-area-count': '4ed90a0c',
   'meas-area-equal': '77704abe',
   'meas-area-rect': '6511db39',
-  'meas-area-square': '989d23e1',
+  'meas-area-square': 'fbfa9253',
   'meas-wp-fence': '74445072',
 };
 
