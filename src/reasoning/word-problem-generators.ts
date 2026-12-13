@@ -78,7 +78,7 @@ export const wpTimesThenAdd: ReasoningGenerator = (rng, tier) => {
   const story = ref(ctx.key, { who1, who2, a, n, item });
   const steps = tiered(
     tier,
-    numberStep(ref('askOther', { who: who2, item }), a * n),
+    numberStep(ref(ctx.askFirst ?? 'askOther', { who: who2, item }), a * n),
     () =>
       expressionChoiceStep(rng, PICK_EXPR, `${a} × ${n} + ${a}`, [
         { value: `${a} × ${n}`, misconception: 'one-step-only' },
@@ -96,7 +96,7 @@ export const wpDivideThenAdd: ReasoningGenerator = (rng, tier) => {
   const story = ref(ctx.key, { who1, who2, a, n, item });
   const steps = tiered(
     tier,
-    numberStep(ref('askOther', { who: who2, item }), q),
+    numberStep(ref(ctx.askFirst ?? 'askOther', { who: who2, item }), q),
     () =>
       expressionChoiceStep(rng, PICK_EXPR, `${a} : ${n} + ${a}`, [
         { value: `${a} : ${n}`, misconception: 'one-step-only' },
@@ -114,7 +114,7 @@ export const wpTimesThenSub: ReasoningGenerator = (rng, tier) => {
   const story = ref(ctx.key, { who1, who2, a, n, item });
   const steps = tiered(
     tier,
-    numberStep(ref('askOther', { who: who2, item }), a * n),
+    numberStep(ref(ctx.askFirst ?? 'askOther', { who: who2, item }), a * n),
     () =>
       expressionChoiceStep(rng, PICK_EXPR, `${a} × ${n} − ${a}`, [
         { value: `${a} × ${n}`, misconception: 'one-step-only' },
@@ -132,7 +132,7 @@ export const wpDivideThenSub: ReasoningGenerator = (rng, tier) => {
   const story = ref(ctx.key, { who1, who2, a, n, item });
   const steps = tiered(
     tier,
-    numberStep(ref('askOther', { who: who2, item }), q),
+    numberStep(ref(ctx.askFirst ?? 'askOther', { who: who2, item }), q),
     () =>
       expressionChoiceStep(rng, PICK_EXPR, `${a} − ${a} : ${n}`, [
         { value: `${a} : ${n}`, misconception: 'one-step-only' },
@@ -158,7 +158,7 @@ export const wpMoreLessThenTotal: ReasoningGenerator = (rng, tier) => {
   const story = ref(ctx.key, { who1, who2, a, d, item });
   const steps = tiered(
     tier,
-    numberStep(ref('askOther', { who: who2, item }), b),
+    numberStep(ref(ctx.askFirst ?? 'askOther', { who: who2, item }), b),
     () =>
       expressionChoiceStep(rng, PICK_EXPR, `${a} + (${a} ${sign} ${d})`, [
         { value: `${a} ${sign} ${d}`, misconception: 'one-step-only' },

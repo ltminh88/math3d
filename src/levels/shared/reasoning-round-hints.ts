@@ -49,7 +49,12 @@ function stepOperation(item: ReasoningItem, stepIndex: number): string | null {
   switch (item.skillId) {
     case 'wp-times-then-add': {
       const { a, n } = story;
-      if (step.prompt.key === 'askOther') return `${a} × ${n} = ?`;
+      if (
+        step.prompt.key === 'askOther' ||
+        step.prompt.key === 'askOtherChairs' ||
+        step.prompt.key === 'askOtherPacked'
+      )
+        return `${a} × ${n} = ?`;
       return done === null ? trr('opThenAdd', { a: a ?? '', n: n ?? '' }) : `${done} + ${a} = ?`;
     }
     case 'div-rem-floor': {

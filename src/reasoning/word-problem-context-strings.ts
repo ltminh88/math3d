@@ -36,6 +36,8 @@ export const WORD_PROBLEM_CONTEXT_VI = {
   // Two friends, not a family: the question names the child left with the things.
   askLeftOverWho: 'Hỏi {who} còn lại bao nhiêu {item}?',
   askLeftOverChairs: 'Hỏi {who} còn bao nhiêu {item} chưa cất?',
+  askOtherChairs: 'Trước hết, {who} kê được bao nhiêu {item}?',
+  askOtherPacked: 'Trước hết, {who} xếp được bao nhiêu {item}?',
   askBothChairs: 'Hỏi cả hai bạn kê được tất cả bao nhiêu {item}?',
   askBothPacked: 'Hỏi cả hai bạn xếp được tất cả bao nhiêu {item}?',
   // Two more frames each way (picking, making).
@@ -128,6 +130,8 @@ export const WORD_PROBLEM_CONTEXT_EN: Record<keyof typeof WORD_PROBLEM_CONTEXT_V
     '{who1} packs {a} {item} into a box. {who2} packs {who1}’s number of {item} divided by {n}. {who1} gives away as many {item} as {who2} packed.',
   askLeftOverWho: 'How many {item} does {who} have left?',
   askLeftOverChairs: 'How many {item} has {who} not put away yet?',
+  askOtherChairs: 'First, how many {item} did {who} set out?',
+  askOtherPacked: 'First, how many {item} did {who} pack?',
   askBothChairs: 'How many {item} do they set out altogether?',
   askBothPacked: 'How many {item} do they pack altogether?',
   wpMoreThenTotalHarvest: '{who1} picks {a} {item}. {who2} picks {d} more {item} than {who1}.',

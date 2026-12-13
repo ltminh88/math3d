@@ -1,8 +1,9 @@
 // Nhóm 2 (R35) — bài toán hai bước: wp-times-then-sub / wp-divide-then-sub.
 // Story params carry {a, n}; work is [first-step result, final answer]. The step is
-// identified by its prompt key (askOther, an askLeftOver… key, or pickExpr) because
-// tier 2 has only the final step at index 0. For the tier-3 expression choice, the two
-// wrong options share the tag 'wrong-step', so the chosen expression text decides.
+// identified by its prompt key (askOther, askOtherChairs, askOtherPacked, an
+// askLeftOver… key, or pickExpr) because tier 2 has only the final step at index 0. For
+// the tier-3 expression choice, the two wrong options share the tag 'wrong-step', so the
+// chosen expression text decides.
 import {
   numParam,
   type WrongAnswerContext,
@@ -76,7 +77,8 @@ export function explainTwoStep(ctx: WrongAnswerContext): WrongAnswerExplanation 
   }
   const w = ctx.wrongNumber;
   if (w === undefined) return null;
-  if (promptKey === 'askOther') return explainFirstStep(a, n, times, w);
+  if (promptKey === 'askOther' || promptKey === 'askOtherChairs' || promptKey === 'askOtherPacked')
+    return explainFirstStep(a, n, times, w);
   if (promptKey.startsWith('askLeftOver')) return explainFinalStep(ctx, a, n, times, w);
   return FALLBACK;
 }

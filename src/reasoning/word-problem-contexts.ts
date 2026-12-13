@@ -26,6 +26,9 @@ export interface WpContext {
   /** The last question when the shared one does not fit the frame (chairs are set out, not
    *  owned; packed things are counted as packed). */
   readonly askLast?: string;
+  /** The first question when the shared "có bao nhiêu" does not fit the frame (chairs
+   *  are set out, packed things are counted as packed). */
+  readonly askFirst?: string;
   /** A picking frame ("hái được"): a child picks more big fruit than it carries around. */
   readonly harvest?: true;
 }
@@ -51,6 +54,7 @@ export const WP_TIMES_THEN_ADD: readonly WpContext[] = [
     key: 'wpTimesThenAddChairs',
     nouns: ['i:chair'],
     lesson: 'T1 B24',
+    askFirst: 'askOtherChairs',
     askLast: 'askBothChairs',
   },
   { key: 'wpTimesThenAddCakes', nouns: ['i:cake'], lesson: 'T1 B24' },
@@ -75,6 +79,7 @@ export const WP_DIVIDE_THEN_ADD: readonly WpContext[] = [
     key: 'wpDivideThenAddPack',
     nouns: ['i:pencil', 'i:notebook'],
     lesson: 'T1 B27',
+    askFirst: 'askOtherPacked',
     askLast: 'askBothPacked',
   },
 ];
@@ -86,6 +91,7 @@ export const WP_TIMES_THEN_SUB: readonly WpContext[] = [
     key: 'wpTimesThenSubChairs',
     nouns: ['i:chair'],
     lesson: 'T1 B24',
+    askFirst: 'askOtherChairs',
     askLast: 'askLeftOverChairs',
   },
   { key: 'wpTimesThenSubCakes', nouns: ['i:cake'], lesson: 'T1 B24' },
@@ -107,7 +113,7 @@ export const WP_DIVIDE_THEN_SUB: readonly WpContext[] = [
     harvest: true,
   },
   { key: 'wpDivideThenSubMake', nouns: ['i:cake'], lesson: 'T1 B27' },
-  { key: 'wpDivideThenSubPack', nouns: ['i:pencil', 'i:notebook'], lesson: 'T1 B27' },
+  { key: 'wpDivideThenSubPack', nouns: ['i:pencil', 'i:notebook'], lesson: 'T1 B27', askFirst: 'askOtherPacked' },
 ];
 
 export const WP_MORE_LESS_THEN_TOTAL: readonly MoreLessContext[] = [
