@@ -29,6 +29,10 @@ export interface MoreLessContext extends WpContext {
   readonly more: boolean;
 }
 
+/** What a child really uses up: the only things a story says a child has used
+ *  (an eraser lasts for months). */
+const USED_UP_NOUNS = ['i:notebook', 'i:pencil', 'i:crayon', 'i:colouredPaper'] as const;
+
 export const WP_TIMES_THEN_ADD: readonly WpContext[] = [
   { key: 'wpTimesThenAdd', nouns: GENERIC_NOUNS, lesson: 'T1 B24, B28' },
   { key: 'wpTimesThenAddChairs', nouns: ['i:chair'], lesson: 'T1 B24' },
@@ -57,7 +61,7 @@ export const WP_DIVIDE_THEN_ADD: readonly WpContext[] = [
 
 /** R8: the same a·n as wp-times-then-add, but B uses a (as many as A has): a·n − a. */
 export const WP_TIMES_THEN_SUB: readonly WpContext[] = [
-  { key: 'wpTimesThenSub', nouns: GENERIC_NOUNS, lesson: 'T1 B24, B28' },
+  { key: 'wpTimesThenSub', nouns: USED_UP_NOUNS, lesson: 'T1 B24, B28' },
   { key: 'wpTimesThenSubChairs', nouns: ['i:chair'], lesson: 'T1 B24' },
   { key: 'wpTimesThenSubCakes', nouns: ['i:cake', 'i:candy'], lesson: 'T1 B24' },
   {
@@ -69,7 +73,7 @@ export const WP_TIMES_THEN_SUB: readonly WpContext[] = [
 
 /** R8: the same a + a:n as wp-divide-then-add, but A uses as many as B has: a − a:n. */
 export const WP_DIVIDE_THEN_SUB: readonly WpContext[] = [
-  { key: 'wpDivideThenSub', nouns: GENERIC_NOUNS, lesson: 'T1 B27, B28' },
+  { key: 'wpDivideThenSub', nouns: USED_UP_NOUNS, lesson: 'T1 B27, B28' },
   {
     key: 'wpDivideThenSubHarvest',
     nouns: ['i:apple', 'i:orange', 'i:flower'],

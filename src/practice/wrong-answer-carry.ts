@@ -39,17 +39,17 @@ function explainWp(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
     const finalStep = playableSteps(ctx.item)[1];
     if (finalStep?.kind === 'number' && w === finalStep.answer)
       return { key: 'carryChainSkipped', params: { a, op1: '+', b } };
-    const isAdd = key === 'wpAddHave' || key.startsWith('wpTwoStep');
+    const isAdd = key.startsWith('wpAddHave') || key.startsWith('wpTwoStep');
     return explainCalcStep(a, b, isAdd, w, ctx.step.answer, isAdd ? '+' : '−');
   }
   // Step 1 of a two-step problem: the first result is work[0].
   const first = ctx.item.work[0];
   if (first === undefined || c === undefined) return FALLBACK;
   if (w === first) {
-    const op2 = key === 'wpTwoStepAdd' ? '+' : '−';
+    const op2 = key.startsWith('wpTwoStepAdd') ? '+' : '−';
     return { key: 'carryChainForgotSecond', params: { op2, c } };
   }
-  const isAdd = key === 'wpTwoStepAdd';
+  const isAdd = key.startsWith('wpTwoStepAdd');
   return explainCalcStep(first, c, isAdd, w, ctx.step.answer, isAdd ? '+' : '−');
 }
 

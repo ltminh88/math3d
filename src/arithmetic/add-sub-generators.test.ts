@@ -197,6 +197,23 @@ const ORACLE: Record<string, (i: PracticeItem) => void> = {
     expect(i.work).toEqual([p(i, 'a') + p(i, 'b')]);
   },
   wpStartUnknownSubUse: (i) => expect(last(i)).toBe(p(i, 'c') + p(i, 'b')),
+  // A shop or a store gets its goods in, and a collective needs some number
+  // in all: same maths as the buy frames, only the wording changes.
+  wpAddHaveRestock: (i) => expect(last(i)).toBe(p(i, 'a') + p(i, 'b')),
+  wpTwoStepAddRestock: (i) => {
+    expect(values(i)).toEqual([p(i, 'a') + p(i, 'b'), p(i, 'a') + p(i, 'b') + p(i, 'c')]);
+    expect(i.work).toEqual([p(i, 'a') + p(i, 'b')]);
+  },
+  wpTwoStepLeftRestockSell: (i) => {
+    expect(values(i)).toEqual([p(i, 'a') + p(i, 'b'), p(i, 'a') + p(i, 'b') - p(i, 'c')]);
+    expect(i.work).toEqual([p(i, 'a') + p(i, 'b')]);
+  },
+  wpTwoStepLeftRestockOut: (i) => {
+    expect(values(i)).toEqual([p(i, 'a') + p(i, 'b'), p(i, 'a') + p(i, 'b') - p(i, 'c')]);
+    expect(i.work).toEqual([p(i, 'a') + p(i, 'b')]);
+  },
+  wpStartUnknownAddRestock: (i) => expect(last(i)).toBe(p(i, 'c') - p(i, 'b')),
+  wpMissingAddendNeed: (i) => expect(last(i)).toBe(p(i, 'c') - p(i, 'a')),
   mentalMissing: (i) => expect(last(i)).toBe(mentalMissingParts(s(i, 'expr')).missing),
   wpCompare: (i) => {
     expect(p(i, 'a')).toBeGreaterThan(p(i, 'b'));
@@ -361,6 +378,18 @@ function carriesOf(i: PracticeItem): number {
       oracleAddCarries(p(i, 'a'), p(i, 'b')) + oracleSubBorrows(p(i, 'a') + p(i, 'b'), p(i, 'c'))
     );
   if (key === 'wpStartUnknownSubUse') return oracleSubBorrows(p(i, 'c') + p(i, 'b'), p(i, 'b'));
+  // Restock and need variants: the carries of the buy frames they reword.
+  if (key === 'wpAddHaveRestock') return oracleAddCarries(p(i, 'a'), p(i, 'b'));
+  if (key === 'wpTwoStepAddRestock')
+    return (
+      oracleAddCarries(p(i, 'a'), p(i, 'b')) + oracleAddCarries(p(i, 'a') + p(i, 'b'), p(i, 'c'))
+    );
+  if (key === 'wpTwoStepLeftRestockSell' || key === 'wpTwoStepLeftRestockOut')
+    return (
+      oracleAddCarries(p(i, 'a'), p(i, 'b')) + oracleSubBorrows(p(i, 'a') + p(i, 'b'), p(i, 'c'))
+    );
+  if (key === 'wpStartUnknownAddRestock') return oracleAddCarries(p(i, 'c') - p(i, 'b'), p(i, 'b'));
+  if (key === 'wpMissingAddendNeed') return oracleAddCarries(p(i, 'a'), p(i, 'c') - p(i, 'a'));
   if (key === 'mentalMissing') return mentalMissingParts(s(i, 'expr')).carries;
   if (key === 'chainCalc') {
     const first = applyOp(p(i, 'a'), s(i, 'op1'), p(i, 'b'));

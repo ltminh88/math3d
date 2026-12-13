@@ -3,7 +3,8 @@
 // so the operation is −) and unknown total (a + b = ?, so the operation is +).
 // Numbers stay under 1 000, so the story uses the shared owner table: a named
 // child holds at most 40 things, above that a collective owns the bars — and a
-// bar model always buys more, so only owners that buy may own it.
+// bar model always gets more, so only owners that buy or get goods in may own
+// it, each with its own verb ("mua thêm" / "nhập thêm").
 import { pick, type Rng, shuffle } from '../learning/seeded-rng';
 import { expressionChoiceStep, pickName, pickNoun } from '../reasoning/reasoning-distractors';
 import type {
@@ -13,7 +14,7 @@ import type {
   ReasoningStep,
 } from '../reasoning/reasoning-types';
 import { ladderOfSkillTier, pickLadderPair } from './add-sub-pair-pickers';
-import { drawOwned, pickOwner, type StorySpan } from './add-sub-story-contexts';
+import { drawOwned, type OwnerContext, pickOwner, type StorySpan } from './add-sub-story-contexts';
 import { arithmeticItem, numberStep, ref } from './arithmetic-distractors';
 
 const barOptions = (
@@ -37,10 +38,10 @@ function barOwner(
   span: StorySpan,
   name: string,
   item: string,
-): { name: string; nameMid: string; item: string } {
+): { ctx: OwnerContext | null; owner: { name: string; nameMid: string; item: string } } {
   const ctx = pickOwner(rng, span, 'buys');
-  if (ctx === null) return { name, nameMid: name, item };
-  return { name: ctx.name, nameMid: ctx.nameMid, item: pick(rng, ctx.items) };
+  if (ctx === null) return { ctx, owner: { name, nameMid: name, item } };
+  return { ctx, owner: { name: ctx.name, nameMid: ctx.nameMid, item: pick(rng, ctx.items) } };
 }
 
 export const barModelWp: ReasoningGenerator = (rng, tier) => {
@@ -62,24 +63,26 @@ export const barModelWp: ReasoningGenerator = (rng, tier) => {
       }
       if (total <= a) {
         // Fallback: the loop can exhaust with total === a, which would
-        // make the unknown part 0. Force a positive unknown, staying ≤ 1 000.
-        a = Math.min(a, 999);
-        total = a + 1;
+        // make the unknown part 0. A total of 100 or more belongs to a
+        // collective, which never gets fewer than 10 more, so force 10,
+        // staying ≤ 1 000.
+        a = Math.min(a, 990);
+        total = a + 10;
       }
-      return { max: total, holding: a };
+      return { max: total, holding: a, moved: total - a };
     };
     const span = drawOwned(drawPart, (drawn) => drawn, 'buys');
     const { max: total, holding: a } = span;
     const unknown = total - a;
-    const owner = barOwner(rng, span, name, item);
+    const { ctx, owner } = barOwner(rng, span, name, item);
     return arithmeticItem(
       'add-sub-bar-model-wp',
       tier,
-      ref('barModelPart', { ...owner, a, total }),
+      ref(ctx?.barPart ?? 'barModelPart', { ...owner, a, total }),
       [
         barOptions(rng, [
           { label: ref('barPartHave', { name: owner.nameMid }), correct: false },
-          { label: ref('barPartAdded'), correct: true },
+          { label: ref(ctx?.barAdded ?? 'barPartAdded'), correct: true },
           { label: ref('barBoth'), correct: false },
         ]),
         expressionChoiceStep(rng, ref('askBarOpPart'), '−', [
@@ -108,17 +111,17 @@ export const barModelWp: ReasoningGenerator = (rng, tier) => {
     }
     return [a, b];
   };
-  const has = ([a, b]: [number, number]): StorySpan => ({ max: a + b, holding: a });
+  const has = ([a, b]: [number, number]): StorySpan => ({ max: a + b, holding: a, moved: b });
   const [a, b] = drawOwned(drawTotal, has, 'buys');
-  const owner = barOwner(rng, has([a, b]), name, item);
+  const { ctx, owner } = barOwner(rng, has([a, b]), name, item);
   return arithmeticItem(
     'add-sub-bar-model-wp',
     tier,
-    ref('barModelTotal', { name: owner.name, item: owner.item, a, b }),
+    ref(ctx?.barTotal ?? 'barModelTotal', { name: owner.name, item: owner.item, a, b }),
     [
       barOptions(rng, [
         { label: ref('barPartHave', { name: owner.nameMid }), correct: false },
-        { label: ref('barPartAdded'), correct: false },
+        { label: ref(ctx?.barAdded ?? 'barPartAdded'), correct: false },
         { label: ref('barBoth'), correct: true },
       ]),
       expressionChoiceStep(rng, ref('askBarOpTotal'), '+', [

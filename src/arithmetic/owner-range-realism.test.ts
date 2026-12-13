@@ -213,6 +213,14 @@ const HOLDINGS: Readonly<Record<string, readonly string[]>> = {
   wpCompare: ['a', 'b'],
   barModelPart: START,
   barModelTotal: START,
+  wpAddHaveRestock: START,
+  wpTwoStepAddRestock: START,
+  wpTwoStepLeftRestockSell: START,
+  wpTwoStepLeftRestockOut: START,
+  wpStartUnknownAddRestock: NOW,
+  wpMissingAddendNeed: START,
+  barModelPartRestock: START,
+  barModelTotalRestock: START,
 };
 
 /** Two-step story key → the step-1 question key it must ask. */
@@ -228,6 +236,9 @@ const STEP_ONE_ASK: Readonly<Record<string, string>> = {
   wpTwoStepLeftHarvest: 'askAfterHarvest',
   wpTwoStepAddProduce: 'askAfterFirstProduce',
   wpTwoStepLeftProduce: 'askAfterProduce',
+  wpTwoStepAddRestock: 'askAfterFirstRestock',
+  wpTwoStepLeftRestockSell: 'askAfterRestock',
+  wpTwoStepLeftRestockOut: 'askAfterRestock',
 };
 
 /** Sentence-start owner forms: each may only open a sentence. "Uncle Ba's
