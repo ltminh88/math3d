@@ -4,6 +4,7 @@
 import { pick, randInt } from '../learning/seeded-rng';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
 import { nounsWithinCap } from './child-noun-caps';
+import { BOX_NOUNS } from './div-rem-contexts';
 import { NO_ANIMAL_NOUNS, pickName, pickNames, reasoningItem, ref } from './reasoning-distractors';
 import { MAX_NUMBER, TIER_RANGES } from './reasoning-ranges';
 import type { ReasoningGenerator } from './reasoning-types';
@@ -19,6 +20,9 @@ const UNKNOWN_MUL_DIV_WP_T3_FORMS: readonly FormOption<'sum' | 'teacher'>[] = [
   { form: 'teacher', minTier: 3 },
 ];
 
+/** What a teacher collects from two pupils to pack into boxes: their stationery. */
+const TEACHER_NOUNS = ['i:notebook', 'i:pencil', 'i:eraser', 'i:crayon'] as const;
+
 /** Word-problem form of the same 4 add/sub unknowns (B3): the story names who has what,
  * and the missing number is a count of things, not a bare equation. Tier 3 packs the
  * remaining count as `b` boxes of `c` each, like the bare `? − a = b × c`. */
@@ -31,8 +35,8 @@ export const unknownAddSubWp: ReasoningGenerator = (rng, tier) => {
     const c = randInt(rng, 2, Math.floor(39 / b));
     const a = randInt(rng, 1, 40 - b * c);
     const [who1, who2] = pickNames(rng);
-    // The child starts with all of it: the given amount and the packed remainder.
-    const item = pick(rng, nounsWithinCap(NO_ANIMAL_NOUNS, a + b * c));
+    // The remainder is packed into boxes or bags.
+    const item = pick(rng, nounsWithinCap(BOX_NOUNS, a + b * c));
     const form = pickForm(rng, tier, UNKNOWN_ADD_SUB_WP_T3_FORMS);
     const story = ref(form === 'bags' ? 'unknownWpSubBags' : 'unknownWpSubPack', {
       who1,
@@ -74,8 +78,9 @@ export const unknownMulDivWp: ReasoningGenerator = (rng, tier) => {
     const a = randInt(rng, 1, p - 1);
     const [who1, who2] = pickNames(rng);
     const form = pickForm(rng, tier, UNKNOWN_MUL_DIV_WP_T3_FORMS);
-    // Each child holds its own share before the two shares are packed together.
-    const item = pick(rng, nounsWithinCap(NO_ANIMAL_NOUNS, Math.max(a, p - a)));
+    // Both forms pack the two children's things into boxes.
+    const pool = form === 'teacher' ? TEACHER_NOUNS : nounsWithinCap(BOX_NOUNS, Math.max(a, p - a));
+    const item = pick(rng, pool);
     const story = ref(form === 'teacher' ? 'unknownWpMulTeacher' : 'unknownWpMulSum', {
       who1,
       who2,
@@ -89,8 +94,8 @@ export const unknownMulDivWp: ReasoningGenerator = (rng, tier) => {
   }
   const form = randInt(rng, 0, 3);
   const who1 = pickName(rng);
-  // The child holds the whole total in every form.
-  const item = pick(rng, nounsWithinCap(NO_ANIMAL_NOUNS, p));
+  // Three of the four forms pack the things into boxes; the last shares them out by hand.
+  const item = pick(rng, nounsWithinCap(form === 3 ? NO_ANIMAL_NOUNS : BOX_NOUNS, p));
   const [key, params, x, trap] = [
     ['unknownWpMulBoxes', { who1, n, p, item }, q, p - n],
     ['unknownWpMulEach', { who1, n, p, item }, q, p - n],

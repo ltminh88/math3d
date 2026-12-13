@@ -76,6 +76,10 @@ export const patternSub: ReasoningGenerator = (rng, tier) => {
   return pattern('pattern-sub', tier, terms);
 };
 
+/** A basket holds about 40 oranges; a count down from more starts from a crate. */
+const downKey = (start: number): string =>
+  start > 40 ? 'patternSkipStoryDownCrate' : 'patternSkipStoryDown';
+
 /** Counting along a multiplication table (B4-B12); tier 3 counts down. */
 export const patternSkipCount: ReasoningGenerator = (rng, tier) => {
   const story = pickForm(rng, tier, PATTERN_FORMS) === 'story';
@@ -90,7 +94,7 @@ export const patternSkipCount: ReasoningGenerator = (rng, tier) => {
       'pattern-skip-count',
       tier,
       terms,
-      down ? 'patternSkipStoryDown' : 'patternSkipStoryUp',
+      down ? downKey(terms[0] as number) : 'patternSkipStoryUp',
       down ? { d, start: terms[0] as number } : { d },
     );
   }

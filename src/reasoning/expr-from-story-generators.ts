@@ -3,6 +3,7 @@
 // (a + b) : n.
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import { childCap } from './child-noun-caps';
+import { BOX_NOUNS } from './div-rem-contexts';
 import { product } from './expression-generators';
 import {
   expressionChoiceStep,
@@ -13,16 +14,16 @@ import {
   ref,
   SCHOOL_NOUNS,
 } from './reasoning-distractors';
-import { MAX_NUMBER } from './reasoning-ranges';
+import { CLASS_MAX, CLASS_MIN, MAX_NUMBER } from './reasoning-ranges';
 import type { ReasoningGenerator } from './reasoning-types';
 
 /** Two shares pooled and split equally between n: two friends' own things (each within
- *  what one child holds) or two classes' school things. */
+ *  what one child holds) or two classes' school things (10–70 each). */
 function pooledShares(rng: Rng) {
   const n = pick(rng, [2, 3, 4, 5]);
   const friends = rng() < 0.5;
   const item = pick(rng, friends ? NO_ANIMAL_NOUNS : SCHOOL_NOUNS);
-  const [low, high] = friends ? [2, childCap(item)] : [2, MAX_NUMBER];
+  const [low, high] = friends ? [2, childCap(item)] : [CLASS_MIN, CLASS_MAX];
   const q = randInt(
     rng,
     Math.max(3, Math.ceil((2 * low) / n)),
@@ -53,8 +54,8 @@ export const exprFromStory: ReasoningGenerator = (rng, tier) => {
   }
   const [n, p] = product(rng, 90);
   const e = randInt(rng, 1, n * p - 1);
-  // The bags and boxes hold no live animal.
-  const item = pick(rng, NO_ANIMAL_NOUNS);
+  // The bags and boxes hold no live animal, flower or book.
+  const item = pick(rng, BOX_NOUNS);
   const story = ref(pick(rng, ['exprStoryEat', 'exprStoryBox'] as const), { n, p, e, item });
   const left = numberStep(ref('askLeftOver', { item }), n * p - e);
   const steps =

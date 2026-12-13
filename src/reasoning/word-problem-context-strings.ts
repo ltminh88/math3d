@@ -46,6 +46,11 @@ export const WORD_PROBLEM_CONTEXT_VI = {
   wpUnitThenTimesPack: 'Bạn {who} xếp {total} {item} đều vào {boxes} hộp như nhau.',
   wpUnitThenTimesShop: 'Cửa hàng có {boxes} hộp như nhau, đựng tất cả {total} {item}.',
   wpUnitThenTimesStore: 'Trong kho có {boxes} hộp như nhau, đựng tất cả {total} {item}.',
+  // 30 or more big fruit to a box: the shop and the storeroom keep them in crates.
+  wpUnitThenTimesShopCrates: 'Cửa hàng có {boxes} thùng như nhau, đựng tất cả {total} {item}.',
+  wpUnitThenTimesStoreCrates: 'Trong kho có {boxes} thùng như nhau, đựng tất cả {total} {item}.',
+  askUnitCrate: 'Trước hết, mỗi thùng có mấy {item}?',
+  askTotalCrate: 'Vậy {m} thùng như thế có bao nhiêu {item}?',
   // The same compare in three more settings (crates, classes, gardens);
   // both compare skills share these frames and their ask prompts.
   wpCompareCrates: 'Thùng to có {big} {item}. Thùng nhỏ có {small} {item}.',
@@ -129,6 +134,11 @@ export const WORD_PROBLEM_CONTEXT_EN: Record<keyof typeof WORD_PROBLEM_CONTEXT_V
   wpUnitThenTimesShop: 'A shop has {boxes} equal boxes holding {total} {item} in all.',
   wpUnitThenTimesStore:
     'In the store room there are {boxes} equal boxes holding {total} {item} in all.',
+  wpUnitThenTimesShopCrates: 'A shop has {boxes} equal crates holding {total} {item} in all.',
+  wpUnitThenTimesStoreCrates:
+    'In the store room there are {boxes} equal crates holding {total} {item} in all.',
+  askUnitCrate: 'First, how many {item} are in one crate?',
+  askTotalCrate: 'So how many {item} are in {m} such crates?',
   wpCompareCrates: 'The big crate has {big} {item}, the small one has {small} {item}.',
   wpCompareClasses: 'Class 3A has {big} {item}, class 3B has {small} {item}.',
   wpCompareGardens: 'Garden A has {big} {item}, garden B has {small} {item}.',

@@ -12,13 +12,29 @@ import {
   WP_TIMES_COMPARE,
 } from './word-problem-contexts';
 
-function comparePair(rng: Rng, tier: SkillTier): { big: number; small: number; n: number } {
-  const n = pick(rng, [...TIER_RANGES[tier].factors, ...(tier > 1 ? [10] : [])]);
-  const small = randInt(
+/** The most the bigger place of `ctx` holds at `tier`. */
+const topOf = (ctx: CompareContext, tier: SkillTier): number =>
+  Math.min(TIER_RANGES[tier].maxBase, ctx.max ?? MAX_NUMBER);
+
+/** A place whose floor leaves a single pair at this tier (10 and 20 at tier 1) is left out:
+ *  every story of it would read the same. */
+const fitsTier = (ctx: CompareContext, tier: SkillTier): boolean =>
+  2 * (ctx.min ?? 2) < topOf(ctx, tier);
+
+function comparePair(
+  rng: Rng,
+  tier: SkillTier,
+  ctx: CompareContext,
+): { big: number; small: number; n: number } {
+  const top = topOf(ctx, tier);
+  const low = (n: number): number =>
+    ctx.fullMin !== undefined && ctx.fullMin * n <= top ? ctx.fullMin : (ctx.min ?? 2);
+  const factors = [...TIER_RANGES[tier].factors, ...(tier > 1 ? [10] : [])];
+  const n = pick(
     rng,
-    2,
-    Math.max(2, Math.floor(Math.min(TIER_RANGES[tier].maxBase, MAX_NUMBER) / n)),
+    factors.filter((f) => low(f) * f <= top),
   );
+  const small = randInt(rng, low(n), Math.floor(top / n));
   return { big: small * n, small, n };
 }
 
@@ -29,8 +45,11 @@ function compare(
   contexts: readonly CompareContext[],
   finalAsk: 'times' | 'more',
 ): ReturnType<ReasoningGenerator> {
-  const { big, small, n } = comparePair(rng, tier);
-  const ctx = pick(rng, contexts);
+  const ctx = pick(
+    rng,
+    contexts.filter((c) => fitsTier(c, tier)),
+  );
+  const { big, small, n } = comparePair(rng, tier, ctx);
   const item = pick(rng, ctx.nouns);
   const story = ref(ctx.key, { big, small, item });
   const askTimes = ref(ctx.askTimes, { item });

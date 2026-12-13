@@ -29,6 +29,13 @@ export interface WpContext {
   readonly harvest?: true;
 }
 
+export interface UnitContext extends WpContext {
+  /** The fewest things in one box of the frame (a storeroom box of 2 sweets is not real). */
+  readonly minUnit?: number;
+  /** The same frame with crates, for 30 or more big fruit to a box. */
+  readonly crateKey?: string;
+}
+
 export interface MoreLessContext extends WpContext {
   readonly more: boolean;
 }
@@ -58,11 +65,7 @@ export const WP_DIVIDE_THEN_ADD: readonly WpContext[] = [
     harvest: true,
   },
   { key: 'wpDivideThenAddMake', nouns: ['i:cake'], lesson: 'T1 B27' },
-  {
-    key: 'wpDivideThenAddPack',
-    nouns: ['i:pencil', 'i:notebook', 'i:book'],
-    lesson: 'T1 B27',
-  },
+  { key: 'wpDivideThenAddPack', nouns: ['i:pencil', 'i:notebook'], lesson: 'T1 B27' },
 ];
 
 /** R8: the same a·n as wp-times-then-add, but B uses a (as many as A has): a·n − a. */
@@ -93,11 +96,7 @@ export const WP_DIVIDE_THEN_SUB: readonly WpContext[] = [
     harvest: true,
   },
   { key: 'wpDivideThenSubMake', nouns: ['i:cake'], lesson: 'T1 B27' },
-  {
-    key: 'wpDivideThenSubPack',
-    nouns: ['i:pencil', 'i:notebook', 'i:book'],
-    lesson: 'T1 B27',
-  },
+  { key: 'wpDivideThenSubPack', nouns: ['i:pencil', 'i:notebook'], lesson: 'T1 B27' },
 ];
 
 export const WP_MORE_LESS_THEN_TOTAL: readonly MoreLessContext[] = [
@@ -123,16 +122,28 @@ export const WP_MORE_LESS_THEN_TOTAL: readonly MoreLessContext[] = [
 
 /** Every story here packs the things into equal boxes, so each context names only things
  *  that fit a box (no live animals, flowers or loose books). */
-export const WP_UNIT_THEN_TIMES: readonly WpContext[] = [
+export const WP_UNIT_THEN_TIMES: readonly UnitContext[] = [
   { key: 'wpUnitThenTimes', nouns: BOX_NOUNS, lesson: 'T1 B28' },
   {
     key: 'wpUnitThenTimesPack',
-    nouns: ['i:pencil', 'i:notebook', 'i:book', 'i:cake'],
+    nouns: ['i:pencil', 'i:notebook', 'i:cake'],
     lesson: 'T1 B28',
     who: true,
   },
-  { key: 'wpUnitThenTimesShop', nouns: BOX_NOUNS, lesson: 'T1 B28' },
-  { key: 'wpUnitThenTimesStore', nouns: BOX_NOUNS, lesson: 'T1 B28' },
+  {
+    key: 'wpUnitThenTimesShop',
+    nouns: BOX_NOUNS,
+    lesson: 'T1 B28',
+    minUnit: 5,
+    crateKey: 'wpUnitThenTimesShopCrates',
+  },
+  {
+    key: 'wpUnitThenTimesStore',
+    nouns: BOX_NOUNS,
+    lesson: 'T1 B28',
+    minUnit: 10,
+    crateKey: 'wpUnitThenTimesStoreCrates',
+  },
 ];
 
 /** Story keys per word-problem skill, for the counter and the vi/en render test. */
