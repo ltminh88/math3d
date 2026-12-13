@@ -17,7 +17,10 @@ export interface CompareContext extends WpContext {
 }
 
 /** A household basket (rổ, giỏ) holds about 40 pieces of fruit; more fill a crate. */
-const BASKET_MAX = 40;
+export const BASKET_MAX = 40;
+
+/** What goes in a basket: fruit only. */
+export const BASKET_NOUNS: readonly string[] = ['i:apple', 'i:orange', 'i:banana', 'i:mango'];
 
 /** Shared by both compare skills: the same big/small pair in three more settings. */
 export const COMPARE_CONTEXTS: readonly CompareContext[] = [
@@ -91,7 +94,7 @@ export const COMPARE_CONTEXTS: readonly CompareContext[] = [
 /** A rổ (wpTimesCompare, wpDifferenceCompare) holds fruit only, and no more than 40. */
 const BASKETS: CompareContext = {
   key: '',
-  nouns: ['i:apple', 'i:orange', 'i:banana', 'i:mango'],
+  nouns: BASKET_NOUNS,
   lesson: 'T1 B39',
   askTimes: 'askTimes',
   askMore: 'askMore',
