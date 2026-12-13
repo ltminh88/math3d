@@ -37,8 +37,8 @@
    phone (over the grid's 64 px floor), emoji at 48 px and drawn pictures
    at 56 px, and the gloss keeps its full 17 px lines. Tablets (834 px
    portrait) and daily practice are outside this query; landscape phones
-   and short portrait browser frames are in
-   initial-sound-short-frames.css. */
+   are in initial-sound-short-frames.css and short portrait browser
+   frames in initial-sound-short-portrait.css. */
 @media (max-width: 760px) and (orientation: portrait) {
   .english-panel--asking .english-choice-grid.english-initial-sound-grid .kit-button {
     min-height: 80px;

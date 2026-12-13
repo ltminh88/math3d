@@ -19,6 +19,7 @@ import {
 } from './english-widget-layout';
 import './initial-sound-grid.css';
 import './initial-sound-short-frames.css';
+import './initial-sound-short-portrait.css';
 
 export function mountInitialSoundGrid(
   item: SameInitialSoundItem,
