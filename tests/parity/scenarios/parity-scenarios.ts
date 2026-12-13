@@ -174,7 +174,17 @@ export const PARITY_SCENARIOS: readonly ParityScenario[] = [
       await d.holdUntil(['d'], DIALOG_OPEN, 400);
       await d.capture('quest-complete');
       await d.click('#keep-playing');
-      await d.frames(30);
+      // Zoom in twice before the shot: at distance 74 the tower gate labels sit
+      // on the right viewport edge and Chrome rasterises their compositor layers
+      // differently run to run, and the market gate label sits on the top-bar
+      // hide/show threshold. At distance 58 the tower labels are off screen
+      // (hidden) and the market label is above the viewport, so the shot is
+      // stable; the nearby garden labels stay on screen.
+      await d.click('#zoom-in');
+      await d.click('#zoom-in');
+      // Let the camera glide and the label hysteresis settle (distance, pitch and
+      // focus all ease; the labels need 30 still frames to stop moving).
+      await d.frames(150);
       await d.capture('after-quest');
     },
   },
