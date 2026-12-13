@@ -96,18 +96,18 @@ describe('garden hint ladder', () => {
     expect(friends, 'a friends-share item in 200 seeds').toBeDefined();
     expect(classes, 'a class-share item in 200 seeds').toBeDefined();
     expect(eat, 'an eat item in 200 seeds').toBeDefined();
-    expect(gardenHintSpec(3, friends as ReasoningItem, pickExprIndex(friends as ReasoningItem))).toEqual(
-      {
-        key: 'hintStoryShareFriends',
-        vars: { n: friends?.story.params?.n ?? 0 },
-      },
-    );
-    expect(gardenHintSpec(3, classes as ReasoningItem, pickExprIndex(classes as ReasoningItem))).toEqual(
-      {
-        key: 'hintStoryShare',
-        vars: { n: classes?.story.params?.n ?? 0 },
-      },
-    );
+    expect(
+      gardenHintSpec(3, friends as ReasoningItem, pickExprIndex(friends as ReasoningItem)),
+    ).toEqual({
+      key: 'hintStoryShareFriends',
+      vars: { n: friends?.story.params?.n ?? 0 },
+    });
+    expect(
+      gardenHintSpec(3, classes as ReasoningItem, pickExprIndex(classes as ReasoningItem)),
+    ).toEqual({
+      key: 'hintStoryShare',
+      vars: { n: classes?.story.params?.n ?? 0 },
+    });
     expect(gardenHintSpec(3, eat as ReasoningItem, pickExprIndex(eat as ReasoningItem)).key).toBe(
       'hintStoryEat',
     );

@@ -113,7 +113,12 @@ export const WP_DIVIDE_THEN_SUB: readonly WpContext[] = [
     harvest: true,
   },
   { key: 'wpDivideThenSubMake', nouns: ['i:cake'], lesson: 'T1 B27' },
-  { key: 'wpDivideThenSubPack', nouns: ['i:pencil', 'i:notebook'], lesson: 'T1 B27', askFirst: 'askOtherPacked' },
+  {
+    key: 'wpDivideThenSubPack',
+    nouns: ['i:pencil', 'i:notebook'],
+    lesson: 'T1 B27',
+    askFirst: 'askOtherPacked',
+  },
 ];
 
 export const WP_MORE_LESS_THEN_TOTAL: readonly MoreLessContext[] = [

@@ -6,11 +6,10 @@
 import { describe, expect, it } from 'vitest';
 import { BOX_ITEM_MAX } from '../arithmetic/word-problem-noun-pools';
 import { mulberry32 } from '../learning/seeded-rng';
-import type { SkillTier } from '../learning/skill-tiers';
 import { evalExpr } from './expression-eval';
+import { inLanguage, SEEDS, sweep, TIERS, whereOf } from './realism-sweep-test-helpers';
 import { reasoningItemForSkill } from './reasoning-item-for-skill';
 import { renderPrompt } from './reasoning-strings';
-import { inLanguage, SEEDS, sweep, TIERS, whereOf } from './realism-sweep-test-helpers';
 import type { ReasoningItem } from './reasoning-types';
 
 /** Skills whose tier-3 step asks which expression solves the story. */
@@ -75,17 +74,19 @@ describe('the first question of a chairs/packing frame uses the frame’s verb',
           chairs++;
           expect(first.prompt.key, whereOf(item)).toBe('askOtherChairs');
           expect(story, whereOf(item)).toMatch(/kê được/);
-          expect(inLanguage('vi', () => renderPrompt(first.prompt)), whereOf(item)).toMatch(
-            /kê được/,
-          );
+          expect(
+            inLanguage('vi', () => renderPrompt(first.prompt)),
+            whereOf(item),
+          ).toMatch(/kê được/);
         }
         if (PACK.includes(item.story.key)) {
           pack++;
           expect(first.prompt.key, whereOf(item)).toBe('askOtherPacked');
           expect(story, whereOf(item)).toMatch(/xếp được/);
-          expect(inLanguage('vi', () => renderPrompt(first.prompt)), whereOf(item)).toMatch(
-            /xếp được/,
-          );
+          expect(
+            inLanguage('vi', () => renderPrompt(first.prompt)),
+            whereOf(item),
+          ).toMatch(/xếp được/);
         }
       }
     expect(chairs, 'tier-1 chairs frames').toBeGreaterThan(300);

@@ -1,7 +1,8 @@
 // "boxes equal boxes hold total; how many in m such boxes?" (KNTT T1 B28): total : boxes × m.
 // Same tier shape as the other two-step word problems (word-problem-generators.ts).
-import { pick, randInt } from '../learning/seeded-rng';
+
 import { BOX_ITEM_MAX, itemsWithin } from '../arithmetic/word-problem-noun-pools';
+import { pick, randInt } from '../learning/seeded-rng';
 import { BIG_FRUIT, nounsWithinCap, poolCap } from './child-noun-caps';
 import {
   expressionChoiceStep,
@@ -54,11 +55,17 @@ export const wpUnitThenTimes: ReasoningGenerator = (rng, tier) => {
     tier,
     numberStep(ref(crateKey ? 'askUnitCrate' : 'askUnit', { item }), unit),
     () =>
-      expressionChoiceStep(rng, PICK_EXPR, `${total} : ${boxes} × ${m}`, [
-        { value: `${total} : ${boxes}`, misconception: 'one-step-only' },
-        { value: `${total} + ${m}`, misconception: 'add-instead-of-times' },
-        { value: `${total} × ${boxes} : ${m}`, misconception: 'wrong-inverse' },
-      ], { dropEqualValue: true }),
+      expressionChoiceStep(
+        rng,
+        PICK_EXPR,
+        `${total} : ${boxes} × ${m}`,
+        [
+          { value: `${total} : ${boxes}`, misconception: 'one-step-only' },
+          { value: `${total} + ${m}`, misconception: 'add-instead-of-times' },
+          { value: `${total} × ${boxes} : ${m}`, misconception: 'wrong-inverse' },
+        ],
+        { dropEqualValue: true },
+      ),
     numberStep(ref(crateKey ? 'askTotalCrate' : 'askTotal', { m, item }), unit * m),
   );
   return reasoningItem('wp-unit-then-times', tier, story, steps, [unit, unit * m]);
