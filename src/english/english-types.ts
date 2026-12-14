@@ -6,8 +6,8 @@
 // strings, never through `t()`.
 
 export * from './english-core-types';
-export * from './english-item-types';
-export * from './english-unit-types';
+export type * from './english-item-types';
+export type * from './english-unit-types';
 export type {
   CasePairItem,
   ColorByTextItem,

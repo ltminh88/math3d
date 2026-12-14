@@ -8,8 +8,8 @@ import type { EnglishBook } from '../../english/english-books';
 import type { EnglishSkillId, EnglishUnit } from '../../english/english-types';
 
 /**
- * Stage-map skills for one stage (3A/3B, R238 (A)): the skills the 3A/3B
- * stage-skill maps schedule at this stage. The run merges them into the
+ * Stage-map skills for one stage: the skills the trace-letter and
+ * new-kind stage-skill maps schedule at this stage. The run merges them into the
  * planner pool — the maps have no other consumer in production code, so
  * filling a map alone would leave its kind unreachable at its own stage.
  */
@@ -34,10 +34,10 @@ export function earlierSkillIds(book: EnglishBook, stage: number): EnglishSkillI
 
 /**
  * The unit that owns `skillId` among the stages before `stage` — a review
- * round drills the skill from its own unit's words. A stage-map skill (3A
- * trace, 3B new kinds) owns no unit's `skillIds`, so the map is searched
- * too (R271: without it the review fell back to the current unit and the
- * initial-sound generator threw "no answer word" at the recog stages).
+ * round drills the skill from its own unit's words. A stage-map skill
+ * (trace-letter, the new kinds) owns no unit's `skillIds`, so the map is
+ * searched too — without it the review fell back to the current unit and
+ * the initial-sound generator threw "no answer word" at the recog stages.
  * Falls back to the current unit when no earlier unit owns the skill.
  */
 export function unitForSkill(
@@ -50,7 +50,7 @@ export function unitForSkill(
   // lists the skill, or a stage map that does. Then a review stage whose map
   // introduces the skill (Look 17 for initial-sound). Only if the skill
   // lives nowhere else (e.g. the VR1 numbers topic, which only the stage-8
-  // review catalog lists) fall back to a review unit's catalog. R271: CEC 14
+  // review catalog lists) fall back to a review unit's catalog. CEC 14
   // reviews initial-sound from stage 10 'A', Look 49 from stage 17 — not
   // from the whole-bank review unit, and never from the current recog unit.
   const home = (s: number): EnglishUnit => book.unitForStage(s);

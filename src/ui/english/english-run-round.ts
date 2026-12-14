@@ -132,7 +132,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
       showRung(Math.max(budget.hint.rung, 1));
     },
   };
-  // Tier 3 listen-only (3B): hide the word once audio exists for it.
+  // Tier 3 listen-only: hide the word once audio exists for it.
   const hideWord =
     item.kind === 'listen-pick-picture' &&
     item.listenOnly === true &&

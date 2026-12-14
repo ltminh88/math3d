@@ -11,7 +11,7 @@ Plan: `plans/261018-1917-recover-and-continue-math-game/` (phases 01-09).
 |---|---|
 | `recovered/original/` – prod `index.html`, `index-CO4MPNqj.js`, `index-D1ngBGok.css`, favicon | reference oracle, served locally by the parity tools |
 | `recovered/formatted/game-app-section.js` (≈2.5k lines app code) + `three-section.js` (vendored three r180) | `src/config`, `src/save`, `src/game`, `src/quiz`, `src/audio`, `src/i18n/legacy-*`, `src/world`, `src/map`, `src/ui`, `src/webmcp` |
-| `recovered/formatted/game-styles.css` | `src/styles/game/NN-*.css` (byte-identical split, `npm run recover:styles:check`) |
+| `recovered/formatted/game-styles.css` | `src/styles/game/NN-*.css` (split once from it; the split files have been edited directly since, so they no longer match it byte for byte) |
 
 `src/legacy/**` (the intermediate unminified chunks and shims) is gone since f3931c9; the app
 imports the typed modules directly. Since phase 12 progress lives in IndexedDB (`math3d`) and
@@ -27,7 +27,9 @@ once to migrate and are never written again (see "Progress storage and save code
 3. `apply-rename-map.ts` – reviewed rename maps applied with ts-morph's scope-safe rename
    (never text/regex renames). Then modules were moved to TS one group at a time (phases 03-08),
    each swap gated by the parity suite.
-4. `split-legacy-styles.ts` – CSS split with a sha256 concat check.
+4. The CSS split (sha256 concat check) that produced `src/styles/game/NN-*.css` from
+   `recovered/formatted/game-styles.css`; the splitter is gone now that the split files are
+   edited directly and no longer match the recovered stylesheet byte for byte.
 5. `golden/` – runs the ORIGINAL pure functions (save parse, quiz picker, hints, xp, i18n corpus,
    map hit test, …) and writes `tests/parity/golden/*.json`;
    `node tools/recovery/golden/generate-golden-traces.mjs --check` must stay byte-identical.
