@@ -243,10 +243,11 @@ describe('cave hints', () => {
     });
   });
 
-  it('the last step gets its own lead-in, not "do this first" (vi and en)', () => {
-    // On the last step of a two-step or compare problem the expression is the
-    // step's own calculation, so "Làm phép tính này trước" ("do this first")
-    // says the wrong thing; earlier steps keep it.
+  it('no word-problem step gets the "do this first" lead-in (vi and en)', () => {
+    // The lead-in names the expression's role on every step: the step's own
+    // calculation, or the problem's first calculation on the choose-the-
+    // expression step. "Làm phép tính này trước" ("do this first") is kept
+    // for judging a sentence and finishing a fence perimeter.
     const wpSkills = [
       'wp-times-then-add',
       'wp-divide-then-add',
@@ -258,6 +259,7 @@ describe('cave hints', () => {
     for (const lang of ['vi', 'en'] as const) {
       setLanguage(lang);
       const first = lang === 'vi' ? 'Làm phép tính này trước' : 'How to start';
+      const firstCalc = lang === 'vi' ? 'Phép tính đầu tiên' : 'The first calculation';
       const last = lang === 'vi' ? 'Phép tính của bước này' : 'This step’s calculation';
       for (const skill of wpSkills)
         for (const box of [1, 3, 5])
@@ -268,15 +270,12 @@ describe('cave hints', () => {
               mulberry32(seed),
             );
             if (!c) throw new Error(`${skill} s${seed}: no chamber`);
-            c.steps.forEach((_, stepIndex) => {
+            c.steps.forEach((step, stepIndex) => {
               const text = caveHintText(cs, 3, c, stepIndex);
               const where = `${lang} ${skill} box${box} s${seed} step ${stepIndex}`;
-              if (stepIndex === c.steps.length - 1) {
-                expect(text, where).toContain(last);
-                expect(text, where).not.toContain(first);
-              } else {
-                expect(text, where).toContain(first);
-              }
+              expect(text, where).not.toContain(first);
+              if (step.prompt.key === 'pickExpr') expect(text, where).toContain(firstCalc);
+              else expect(text, where).toContain(last);
             });
           }
     }

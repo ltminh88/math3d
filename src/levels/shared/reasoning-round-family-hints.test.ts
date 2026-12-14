@@ -15,7 +15,7 @@ import { trr } from './reasoning-round-strings';
 
 const TABLE: Readonly<Record<string, readonly [string, string]>> = {
   'wp-times-then-add': ['lookWp', 'planTimesAdd'],
-  'wp-times-compare': ['lookWp', 'planTimesCompare'],
+  'wp-times-compare': ['lookTimesCompare', 'planTimesCompare'],
   'pattern-skip-count': ['lookPattern', 'planPattern'],
   'div-rem-floor': ['lookDiv', 'planFloor'],
   'div-rem-ceil': ['lookDiv', 'planCeil'],
@@ -114,7 +114,7 @@ describe('reasoningHint outside the skill table', () => {
     expect(reasoningHint(item('expr-from-story'), 2, 0)).toBe(trr('lookExpr'));
   });
 
-  it('keeps the nine table entries as they were', () => {
+  it('keeps the nine table entries', () => {
     for (const [id, [look, plan]] of Object.entries(TABLE)) {
       const it = reasoningItemForSkill(id, mulberry32(5), 1);
       expect(reasoningHint(it, 1, 0)).toBe(trr('encourage'));
