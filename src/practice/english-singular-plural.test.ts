@@ -1,8 +1,10 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { applyEnglishSingularPlural } from '../i18n/english-singular-plural';
 import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
 import { SKILL_CATALOG } from '../learning/skill-catalog';
 import type { SkillTier } from '../learning/skill-tiers';
+import { tf } from '../levels/field/field-strings';
 import { renderMeasurementPrompt } from '../measurement/measurement-strings';
 import { renderNumbersPrompt } from '../numbers/numbers-strings';
 import type { PromptRef, ReasoningItem } from '../reasoning/reasoning-types';
@@ -43,6 +45,22 @@ const WRONGLY_REWRITTEN = new RegExp(
   'i',
 );
 const THERE_ARE_ONE = /\bthere are 1(?![.,]?\d| \d{3}\b)/i;
+// Nouns the first lists missed, kept on their own lines so those lists stay
+// untouched; boxes is here again because "such" is a between word the first
+// scan does not know ("1 such boxes").
+const MORE_PLURALS =
+  'cars|bags|crates|eggs|grapes|cookies|seeds|coins|stars|pairs|sides|weeks|years|seconds|boxes';
+const MORE_SINGULARS =
+  'car|bag|crate|egg|grape|cookie|seed|coin|star|pair|side|week|year|second|box';
+const BETWEEN_WORDS = 'red|blue|yellow|green|more|fewer|right|equal|such';
+const ONE_PLURAL_MORE = new RegExp(
+  `(?<![\\d.,/:A-Za-z])(?<![+×−\\-=] )1 (?:(?:${BETWEEN_WORDS}) )?(?:${MORE_PLURALS})\\b`,
+  'i',
+);
+const WRONGLY_REWRITTEN_MORE = new RegExp(
+  `[+×−\\-=] 1 (?:(?:${BETWEEN_WORDS}) )?(?:${MORE_SINGULARS})\\b`,
+  'i',
+);
 
 afterEach(() => setLanguage('vi'));
 
@@ -91,4 +109,66 @@ describe('english singular and plural in word problems', () => {
     }
     expect(bad.slice(0, 20)).toEqual([]);
   }, 60000);
+
+  // The scan below cannot prove these nouns are in the renderer's table:
+  // 250 seeds may never put a count of 1 in front of them. Call the renderer
+  // directly for each one, so dropping a noun from the table turns this red.
+  it('uses the singular for every remaining noun when called directly', () => {
+    const pairs: Array<[string, string]> = [
+      ['cars', 'car'],
+      ['bags', 'bag'],
+      ['crates', 'crate'],
+      ['eggs', 'egg'],
+      ['grapes', 'grape'],
+      ['cookies', 'cookie'],
+      ['seeds', 'seed'],
+      ['coins', 'coin'],
+      ['stars', 'star'],
+      ['pairs', 'pair'],
+      ['sides', 'side'],
+      ['weeks', 'week'],
+      ['years', 'year'],
+      ['seconds', 'second'],
+      ['boxes', 'box'],
+      ['windows', 'window'],
+      ['floors', 'floor'],
+      ['items', 'item'],
+      ['spoonfuls', 'spoonful'],
+      ['degrees', 'degree'],
+      ['millilitres', 'millilitre'],
+      ['tries', 'try'],
+    ];
+    for (const [plural, singular] of pairs) {
+      expect(applyEnglishSingularPlural(`has 1 ${plural}`)).toBe(`has 1 ${singular}`);
+      expect(applyEnglishSingularPlural(`has 2 ${plural}`)).toBe(`has 2 ${plural}`);
+    }
+  });
+
+  it('never renders 1 with the remaining plurals either', () => {
+    setLanguage('en');
+    const bad: string[] = [];
+    for (const skill of SKILL_CATALOG.filter((s) => s.family !== 'english')) {
+      const render = renderPromptFor(familyOfSkill(skill.id));
+      for (const tier of [1, 2, 3] as SkillTier[])
+        for (let seed = 0; seed < 250; seed++)
+          for (const prompt of prompts(itemForSkill(skill.id, mulberry32(seed), tier))) {
+            const text = render(prompt);
+            if (ONE_PLURAL_MORE.test(text) || WRONGLY_REWRITTEN_MORE.test(text))
+              bad.push(`${skill.id}: ${text}`);
+          }
+    }
+    expect(bad.slice(0, 20)).toEqual([]);
+  }, 60000);
+
+  it('uses the singular after a sentence colon in real strings', () => {
+    setLanguage('en');
+    expect(twa('moneyTotalFallback', { count: 1 })).toBe(
+      'Work out the total: 1 item times the price of each one.',
+    );
+    expect(twa('moneyTotalFallback', { count: 2 })).toBe(
+      'Work out the total: 2 items times the price of each one.',
+    );
+    expect(tf('rotated', { rows: 1, cols: 5 })).toBe('Plot turned: 1 row of 5');
+    expect(tf('rotated', { rows: 2, cols: 5 })).toBe('Plot turned: 2 rows of 5');
+  });
 });

@@ -4,7 +4,8 @@
 // shared string renderer, so no template or item noun needs its own variant.
 // Vietnamese text never passes through here.
 
-/** Plural -> singular for every countable noun the word problems use. */
+/** Plural -> singular for every countable noun the rendered text uses,
+ * word problems and interface counts alike. */
 const SINGULAR: Readonly<Record<string, string>> = Object.fromEntries(
   (
     'ones one, tens ten, hundreds hundred, thousands thousand, sweets sweet, ' +
@@ -22,7 +23,9 @@ const SINGULAR: Readonly<Record<string, string>> = Object.fromEntries(
     'stones stone, labels label, cars car, bags bag, crates crate, eggs egg, ' +
     'grapes grape, cookies cookie, seeds seed, coins coin, stars star, ' +
     'pills pill, answers answer, pairs pair, options option, marks mark, ' +
-    'sides side, segments segment, weeks week, years year, seconds second'
+    'sides side, segments segment, weeks week, years year, seconds second, ' +
+    'windows window, floors floor, items item, spoonfuls spoonful, ' +
+    'degrees degree, millilitres millilitre, tries try'
   )
     .split(', ')
     .map((pair) => pair.split(' ') as [string, string]),
@@ -30,11 +33,19 @@ const SINGULAR: Readonly<Record<string, string>> = Object.fromEntries(
 
 const PLURALS = Object.keys(SINGULAR).join('|');
 // Words templates put between the count and the noun: "1 red marbles",
-// "1 more cakes", "1 right angles", "1 equal boxes", "1 toy cars".
-const BETWEEN = 'red|blue|yellow|green|more|fewer|right|equal|toy|notebook';
+// "1 more cakes", "1 right angles", "1 equal boxes", "1 toy cars",
+// "1 such boxes", "+1 English coins".
+const BETWEEN = 'red|blue|yellow|green|more|fewer|right|equal|toy|notebook|such|english';
 // A count of 1 that is a count, not an addend or part of a larger number:
-// not "400 + 20 + 1 books", not "21", "0.1", "1:1" or "Q1".
-const ONE = String.raw`(?<![\d.,/:A-Za-z])(?<![+×−\-=] )1`;
+// not "400 + 20 + 1 books", not "21", "0.1", "1:1" or "Q1". Division
+// blocks too ("100 ÷ 1 millilitres", "100 : 1 millilitres"), but a sentence
+// colon does not ("Plot turned: 1 row of 5"): ÷ and : block only with a
+// digit in front of them.
+const ONE = String.raw`(?<![\d.,/:A-Za-z])(?<![+×−\-=] )(?<!\d ?[÷:] )1`;
+// The two wallets write "1 E coins" / "1 T coins". Only the capital letter
+// and only before "coins": a lowercase "1 t boxes" is tonnes, not a wallet,
+// so this branch runs without the case-insensitive flag the others use.
+const ONE_COIN = new RegExp(String.raw`${ONE} ([ET]) coins( are| have| were)?\b`, 'g');
 
 const ONE_NOUN = new RegExp(String.raw`${ONE} ((?:(?:${BETWEEN}) )?)(?:${PLURALS})\b`, 'gi');
 const ONE_VERB = new RegExp(
@@ -62,6 +73,11 @@ export function applyEnglishSingularPlural(text: string): string {
   out = out.replace(
     ONE_VERB,
     (_m, head: string, verb: string) => `${head}${VERB_FOR[verb.toLowerCase()] ?? verb}`,
+  );
+  out = out.replace(
+    ONE_COIN,
+    (_m, letter: string, verb?: string) =>
+      `1 ${letter} coin${verb ? ` ${VERB_FOR[verb.trim()] ?? verb.trim()}` : ''}`,
   );
   return out;
 }
