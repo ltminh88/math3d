@@ -143,7 +143,23 @@ test('color-by-text: right first time, fixed after a miss, after hints, then rev
   await expectSentenceClip(page, command, clipsBefore);
 
   const first = await answer(page);
+  // Before any tap a thing's accessible name is its plain word; painting it
+  // adds the chosen color, so a screen reader hears the coloring too.
+  const plainNames = await page
+    .locator('.english-cbt-object')
+    .evaluateAll((els) => els.map((el) => el.getAttribute('aria-label') ?? ''));
+  for (const name of plainNames) expect(name).not.toContain(',');
+  const colorWord = await swatch(page, first.color).getAttribute('aria-label');
   await colorPair(page, press, first);
+  await expect(object(page, first.object)).toHaveAttribute(
+    'aria-label',
+    `${plainNames[first.object]}, đang tô ${colorWord}`,
+  );
+  for (const [index, name] of plainNames.entries()) {
+    if (index !== first.object) {
+      await expect(object(page, index)).toHaveAttribute('aria-label', name);
+    }
+  }
   await expect(swatch(page, first.color)).toHaveAttribute('aria-pressed', 'true');
   await expect(object(page, first.object)).toHaveAttribute('aria-pressed', 'true');
   await press(check(page));
