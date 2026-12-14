@@ -1,4 +1,9 @@
 import { defineStrings } from '../i18n/i18n';
+import { translateLongText } from '../i18n/legacy-translator';
+import type { Question } from '../quiz/question-types';
+import { tableQuestionSolved } from '../quiz/table-question-forms';
+import { icon } from './icons';
+import { wordProblemCorrect } from './quiz-word-problem-strings';
 
 /** Bridge-quiz strings: vi is the source, written for kids aged 7-9.
  * The praise lives here, not in the legacy table — that table is frozen
@@ -13,3 +18,37 @@ export const tq = defineStrings('quiz', {
     hintsUsedUp: 'No more hints',
   },
 });
+
+/** The floating reward pop: only what was actually paid, never "+0". */
+export function showQuizRewardPop(
+  button: HTMLElement,
+  reward: { xp: number; coins: number },
+): void {
+  const pop = document.createElement('b');
+  pop.className = 'reward-pop';
+  pop.textContent = reward.coins > 0 ? `+${reward.xp} XP · +${reward.coins}` : `+${reward.xp} XP`;
+  if (reward.coins > 0) pop.insertAdjacentHTML('beforeend', icon('coin'));
+  button.append(pop);
+  pop.addEventListener('animationend', () => pop.remove());
+}
+
+/**
+ * The correct-answer feedback line. Praise follows how the child answered,
+ * never the coins: a coinless reward (the practice cell after its daily
+ * coin) keeps the correct line and shows no coin amount, never "+0".
+ */
+export function correctFeedbackText(
+  question: Question,
+  comboTail: string,
+  reward: { xp: number; coins: number },
+): string {
+  if (question.word) return wordProblemCorrect(question, comboTail, reward);
+  if (reward.xp === 0 && reward.coins === 0) {
+    const solved = translateLongText(`✓ Chính xác! ${tableQuestionSolved(question)}. `);
+    return `${solved}${tq('noRewardPraise')}${comboTail}`;
+  }
+  const coinTail = reward.coins > 0 ? ` · +${reward.coins} xu` : '';
+  return translateLongText(
+    `✓ Chính xác! ${tableQuestionSolved(question)}. +${reward.xp} XP${coinTail}${comboTail}`,
+  );
+}

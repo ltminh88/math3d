@@ -6,10 +6,19 @@
 // entry point all share one counter. No schema change, nothing in the save
 // code (playedToday is device-local already).
 import { dayNumber } from '../learning/daily-intervals';
-import { playedOn, PRACTICE_PLAY_KEY } from '../learning/replay-pay';
+import { PRACTICE_PLAY_KEY, playedOn } from '../learning/replay-pay';
 import type { GameStore } from '../store/game-store-api';
 
 export type PracticeCoinStore = Pick<GameStore, 'getSnapshot' | 'markPlayedToday'>;
+
+// Paid in this sitting, per profile and day. The stored mark lands
+// asynchronously, so without this latch a fast second answer (or a failed
+// write) would pay again before the snapshot catches up. The latch is set
+// before the write starts and never cleared on failure: the sitting stays
+// capped even if persisting fails, and only a reload could pay once more —
+// the same fail direction as the replay gate, chosen over making the child
+// wait for storage before any coin can show.
+const paidThisSitting = new Set<string>();
 
 /**
  * The reward a correct practice answer actually pays. A reward with no coins
@@ -24,11 +33,19 @@ export function practiceCoinReward(
 ): { xp: number; coins: number } {
   if (reward.coins <= 0) return reward;
   const day = dayNumber(now());
+  const snapshot = store?.getSnapshot();
+  const latchKey = `${snapshot?.profile.id ?? 'unconnected'}:${day}`;
+  if (paidThisSitting.has(latchKey) || playedOn(snapshot?.playedToday, day, PRACTICE_PLAY_KEY)) {
+    return { xp: reward.xp, coins: 0 };
+  }
+  for (const key of paidThisSitting) {
+    if (!key.endsWith(`:${day}`)) paidThisSitting.delete(key);
+  }
+  paidThisSitting.add(latchKey);
   if (store) {
     void store.markPlayedToday(PRACTICE_PLAY_KEY, day).catch((err: unknown) => {
       console.error('Saving the practice-coin mark failed', err);
     });
   }
-  void playedOn;
   return reward;
 }

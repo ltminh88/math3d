@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { CORRECT_ANSWER_REWARD } from '../quiz/quiz-rewards';
 import { openGameStore } from '../store/game-store';
 import { createMemoryGameDb } from '../store/memory-database';
-import { practiceCoinReward, type PracticeCoinStore } from './practice-coin-gate';
+import { type PracticeCoinStore, practiceCoinReward } from './practice-coin-gate';
 
 const noon = (dayOffset: number) => new Date(2026, 11, 6 + dayOffset, 12).getTime();
 const at = (ms: number) => () => ms;
@@ -21,6 +21,7 @@ describe('practice cell coins once a day', () => {
     const store = await openStore();
     expect(fourAnswers(store, at(noon(0)))).toEqual([5, 0, 0, 0]);
     expect(practiceCoinReward(store, firstTry, at(noon(0)))).toEqual({ xp: 10, coins: 0 });
+    await vi.waitFor(() => expect(store.getSnapshot().playedToday).toBeDefined());
     store.close();
   });
 
@@ -32,6 +33,7 @@ describe('practice cell coins once a day', () => {
     expect(practiceCoinReward(store, firstTry, at(noon(0))).coins).toBe(0);
     await vi.waitFor(() => expect(store.getSnapshot().playedToday).toBeDefined());
     expect(practiceCoinReward(store, firstTry, at(noon(0))).coins).toBe(0);
+    await vi.waitFor(() => expect(store.getSnapshot().playedToday).toBeDefined());
     store.close();
   });
 
@@ -39,6 +41,7 @@ describe('practice cell coins once a day', () => {
     const store = await openStore();
     expect(fourAnswers(store, at(noon(0)))).toEqual([5, 0, 0, 0]);
     expect(fourAnswers(store, at(noon(1)))).toEqual([5, 0, 0, 0]);
+    await vi.waitFor(() => expect(store.getSnapshot().playedToday).toBeDefined());
     store.close();
   });
 
@@ -49,6 +52,7 @@ describe('practice cell coins once a day', () => {
     if (!other) throw new Error('expected a second profile');
     await store.switchProfile(other.id);
     expect(fourAnswers(store, at(noon(0)))).toEqual([5, 0, 0, 0]);
+    await vi.waitFor(() => expect(store.getSnapshot().playedToday).toBeDefined());
     store.close();
   });
 
@@ -58,6 +62,7 @@ describe('practice cell coins once a day', () => {
     expect(practiceCoinReward(store, firstTry, at(noon(0))).coins).toBe(5);
     await vi.waitFor(() => expect(store.getSnapshot().playedToday).toBeDefined());
     expect(practiceCoinReward(store, firstTry, at(noon(0))).coins).toBe(0);
+    await vi.waitFor(() => expect(store.getSnapshot().playedToday).toBeDefined());
     store.close();
   });
 
@@ -65,6 +70,7 @@ describe('practice cell coins once a day', () => {
     const store = await openStore();
     expect(practiceCoinReward(store, secondTry, at(noon(0)))).toEqual({ xp: 5, coins: 2 });
     expect(practiceCoinReward(store, firstTry, at(noon(0))).coins).toBe(0);
+    await vi.waitFor(() => expect(store.getSnapshot().playedToday).toBeDefined());
     store.close();
   });
 
@@ -73,6 +79,7 @@ describe('practice cell coins once a day', () => {
     expect(practiceCoinReward(store, noCoins, at(noon(0)))).toEqual(noCoins);
     expect(practiceCoinReward(store, firstTry, at(noon(0))).coins).toBe(5);
     expect(practiceCoinReward(store, firstTry, at(noon(0))).coins).toBe(0);
+    await vi.waitFor(() => expect(store.getSnapshot().playedToday).toBeDefined());
     store.close();
   });
 
