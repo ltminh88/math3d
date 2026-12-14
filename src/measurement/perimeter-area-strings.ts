@@ -61,9 +61,6 @@ export const PERIMETER_AREA_VI = {
   askAreaSquareNum: 'Số đo diện tích hình vuông là bao nhiêu?',
   squareFromRect:
     'Thẻ đỏ hình chữ nhật dài {b} cm, rộng {a} cm. Thẻ vàng hình vuông có diện tích gấp đôi thẻ đỏ.',
-  // Phase 02: the same double-area pair as a tile, so tier 3 clears 12 (7 pairs × 2).
-  squareFromRectTile:
-    'Viên gạch hình chữ nhật dài {b} cm, rộng {a} cm. Viên gạch hình vuông có diện tích gấp đôi viên gạch hình chữ nhật.',
   askRedArea: 'Diện tích thẻ đỏ là bao nhiêu xăng-ti-mét vuông?',
   askYellowArea: 'Diện tích thẻ vàng là bao nhiêu xăng-ti-mét vuông?',
   askYellowSide: 'Cạnh thẻ vàng dài bao nhiêu xăng-ti-mét?',
@@ -72,9 +69,6 @@ export const PERIMETER_AREA_VI = {
   askRedPaperArea: 'Diện tích miếng giấy đỏ là bao nhiêu xăng-ti-mét vuông?',
   askYellowPaperArea: 'Diện tích miếng giấy vàng là bao nhiêu xăng-ti-mét vuông?',
   askYellowPaperSide: 'Cạnh miếng giấy vàng dài bao nhiêu xăng-ti-mét?',
-  askRedTileArea: 'Diện tích viên gạch hình chữ nhật là bao nhiêu xăng-ti-mét vuông?',
-  askYellowTileArea: 'Diện tích viên gạch hình vuông là bao nhiêu xăng-ti-mét vuông?',
-  askYellowTileSide: 'Cạnh viên gạch hình vuông dài bao nhiêu xăng-ti-mét?',
   ...AREA_CM2_VI,
 };
 
@@ -132,8 +126,6 @@ export const PERIMETER_AREA_EN: Record<keyof typeof PERIMETER_AREA_VI, string> =
   askAreaSquareNum: 'The area of the square is:',
   squareFromRect:
     'A red card is {b} cm long and {a} cm wide. A yellow square card has twice its area.',
-  squareFromRectTile:
-    'A rectangular tile is {b} cm long and {a} cm wide. A square tile has twice its area.',
   askRedArea: 'What is the area of the red card, in square centimetres?',
   askYellowArea: 'What is the area of the yellow card, in square centimetres?',
   askYellowSide: 'How many centimetres long is a side of the yellow card?',
@@ -142,8 +134,5 @@ export const PERIMETER_AREA_EN: Record<keyof typeof PERIMETER_AREA_VI, string> =
   askRedPaperArea: 'What is the area of the red paper, in square centimetres?',
   askYellowPaperArea: 'What is the area of the yellow paper, in square centimetres?',
   askYellowPaperSide: 'How many centimetres long is a side of the yellow paper?',
-  askRedTileArea: 'What is the area of the rectangular tile, in square centimetres?',
-  askYellowTileArea: 'What is the area of the square tile, in square centimetres?',
-  askYellowTileSide: 'How many centimetres long is a side of the square tile?',
   ...AREA_CM2_EN,
 };
