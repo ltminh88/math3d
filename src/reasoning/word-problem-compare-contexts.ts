@@ -26,7 +26,8 @@ export const BASKET_NOUNS: readonly string[] = ['i:apple', 'i:orange', 'i:banana
 export const COMPARE_CONTEXTS: readonly CompareContext[] = [
   {
     key: 'wpCompareCrates',
-    nouns: ['i:apple', 'i:orange', 'i:ball'],
+    // Fruit only, like the basket: a crate of 90 balls is not realistic.
+    nouns: ['i:apple', 'i:orange'],
     lesson: 'T1 B39',
     askTimes: 'askTimesCrate',
     askMore: 'askMoreCrate',

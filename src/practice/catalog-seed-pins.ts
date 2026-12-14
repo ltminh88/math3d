@@ -35,12 +35,14 @@
 // fruit only at most 40, boxes hold at most their cap and gift boxes at most 20.
 // Re-pinned for box nouns: a ball never goes in a box, so the packing stories draw
 // from a pool without balls (div-rem-floor, unknown-mul-div-wp).
+// Re-pinned for crate fruit: compare crates name fruit only, never a ball
+// (wp-times-compare, wp-difference-compare).
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-times-then-add': 'ddcdb92f',
   'wp-divide-then-add': '6198fdd2', // owner-range table: named child holds at most 40
   'wp-more-less-then-total': '417543fd', // owner-range table: named child holds at most 40
   'wp-unit-then-times': 'c6a56ccf',
-  'wp-times-compare': 'd5dbc311',
+  'wp-times-compare': 'dbf66d35',
   'div-rem-floor': '2b983491',
   'div-rem-ceil': 'ffa10b48',
   'unknown-add-sub': '5a415336',
@@ -53,7 +55,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'expr-from-story': 'c37ff0ef',
   'choose-all-correct': '50433e2f',
   'tf-explain': 'aedc1089',
-  'wp-difference-compare': '809d18cc',
+  'wp-difference-compare': 'bb3b7230',
   'geo-midpoint': '1bfa994b',
   'geo-circle-parts': 'dc5be7b8',
   'geo-radius-diameter': 'a1a7ebf2',

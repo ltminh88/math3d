@@ -7,6 +7,7 @@ import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { ReasoningItem } from '../../reasoning/reasoning-types';
 import { familyHint, usesExpressionHints } from './reasoning-family-hints';
 import { type ReasoningStringKey, trr } from './reasoning-round-strings';
+import { stepOperation } from './step-operation';
 
 type Key = ReasoningStringKey;
 
@@ -39,30 +40,17 @@ function afterPart(text: string, part: string, value: number): string {
 }
 
 /** The current number step's operation with "?" for its result, or null (choices, verdicts). */
-function stepOperation(item: ReasoningItem, stepIndex: number): string | null {
+function hintStepOperation(item: ReasoningItem, stepIndex: number): string | null {
   const steps = playableSteps(item);
   const step = steps[stepIndex];
   if (step?.kind !== 'number') return null;
+  // Two-step and compare word problems share their step operation with the cave.
+  const shared = stepOperation(item, stepIndex);
+  if (shared) return `${shared} = ?`;
   const story = item.story.params ?? {};
   const before = steps[stepIndex - 1];
   const done = before?.kind === 'number' ? before.answer : null;
   switch (item.skillId) {
-    case 'wp-times-then-add': {
-      const { a, n } = story;
-      if (
-        step.prompt.key === 'askOther' ||
-        step.prompt.key === 'askOtherChairs' ||
-        step.prompt.key === 'askOtherPacked'
-      )
-        return `${a} × ${n} = ?`;
-      return done === null ? trr('opThenAdd', { a: a ?? '', n: n ?? '' }) : `${done} + ${a} = ?`;
-    }
-    case 'wp-times-compare': {
-      const { big, small } = story;
-      return step.prompt.key.startsWith('askMore')
-        ? `${big} − ${small} = ?`
-        : `${big} : ${small} = ?`;
-    }
     case 'div-rem-floor': {
       const { total, per } = story;
       if (step.prompt.key === 'askBoxes')
@@ -97,6 +85,6 @@ export function reasoningHint(item: PracticeItem, rung: number, stepIndex: numbe
   const stepKey = playableSteps(item)[stepIndex]?.prompt.key ?? '';
   const planKey =
     item.skillId === 'wp-times-compare' && stepKey.startsWith('askMore') ? 'planMoreCompare' : plan;
-  const op = stepOperation(item, stepIndex);
+  const op = hintStepOperation(item, stepIndex);
   return op ? `${trr(planKey)} ${trr('thisStep', { op })}` : trr(planKey);
 }

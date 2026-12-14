@@ -160,4 +160,85 @@ describe('cave hints', () => {
         });
       }
   });
+
+  it('two-step rung 3 follows the step: the last step shows its own operation', () => {
+    // Tier 1: the last step works from the first answer. Tier 2/3: the last
+    // step shows the whole expression (tier 3 just chose it). Never the first
+    // calculation again on the last step.
+    const firstKeys = ['askOther', 'askOtherChairs', 'askOtherPacked', 'askUnit', 'askUnitCrate'];
+    const wantOf = (c: CaveChamber, stepIndex: number): string => {
+      const p = c.item.story.params as Record<string, number>;
+      const step = c.steps[stepIndex];
+      const before = c.steps[stepIndex - 1];
+      const done = before?.kind === 'number' ? before.answer : null;
+      const first = step?.prompt.key === 'pickExpr' || firstKeys.includes(step?.prompt.key ?? '');
+      switch (c.skillId) {
+        case 'wp-times-then-add':
+          return first
+            ? `${p.a} × ${p.n}`
+            : done !== null
+              ? `${done} + ${p.a}`
+              : `${p.a} × ${p.n} + ${p.a}`;
+        case 'wp-divide-then-add':
+          return first
+            ? `${p.a} : ${p.n}`
+            : done !== null
+              ? `${p.a} + ${done}`
+              : `${p.a} : ${p.n} + ${p.a}`;
+        case 'wp-more-less-then-total': {
+          const sign = c.item.story.key.startsWith('wpMore') ? '+' : '−';
+          return first
+            ? `${p.a} ${sign} ${p.d}`
+            : done !== null
+              ? `${p.a} + ${done}`
+              : `${p.a} + (${p.a} ${sign} ${p.d})`;
+        }
+        default:
+          return first
+            ? `${p.total} : ${p.boxes}`
+            : done !== null
+              ? `${done} × ${p.m}`
+              : `${p.total} : ${p.boxes} × ${p.m}`;
+      }
+    };
+    for (const skill of [
+      'wp-times-then-add',
+      'wp-divide-then-add',
+      'wp-more-less-then-total',
+      'wp-unit-then-times',
+    ])
+      for (const box of [1, 3, 5])
+        for (let seed = 0; seed < 200; seed++) {
+          const [c] = buildCaveChambers(
+            [skill],
+            { [`sk:${skill}`]: { box } } as never,
+            mulberry32(seed),
+          );
+          if (!c) throw new Error(`${skill} s${seed}: no chamber`);
+          c.steps.forEach((step, stepIndex) => {
+            const want = wantOf(c, stepIndex);
+            const where = `${skill} box${box} s${seed} step ${stepIndex} ${step.prompt.key}`;
+            expect(firstStepExpression(c, stepIndex), where).toBe(want);
+            expect(caveHintText(cs, 3, c, stepIndex), where).toContain(`${want} = ?`);
+          });
+        }
+  });
+
+  it('a compare step without numeric big/small shows no expression, never "undefined"', () => {
+    const [c] = buildCaveChambers(
+      ['wp-times-compare'],
+      { 'sk:wp-times-compare': { box: 5 } } as never,
+      mulberry32(1),
+    );
+    if (!c) throw new Error('no chamber');
+    const bare: CaveChamber = {
+      ...c,
+      item: { ...c.item, story: { key: c.item.story.key, params: {} } },
+    };
+    bare.steps.forEach((step, stepIndex) => {
+      expect(step.prompt.key).toMatch(/^ask(More|Times)/);
+      expect(firstStepExpression(bare, stepIndex)).toBeNull();
+      expect(caveHintText(cs, 3, bare, stepIndex)).not.toContain('undefined');
+    });
+  });
 });
