@@ -25,7 +25,7 @@ const SINGULAR: Readonly<Record<string, string>> = Object.fromEntries(
     'pills pill, answers answer, pairs pair, options option, marks mark, ' +
     'sides side, segments segment, weeks week, years year, seconds second, ' +
     'windows window, floors floor, items item, spoonfuls spoonful, ' +
-    'degrees degree, millilitres millilitre, tries try'
+    'degrees degree, millilitres millilitre, tries try, bars bar, seats seat'
   )
     .split(', ')
     .map((pair) => pair.split(' ') as [string, string]),
@@ -40,8 +40,9 @@ const BETWEEN = 'red|blue|yellow|green|more|fewer|right|equal|toy|notebook|such|
 // not "400 + 20 + 1 books", not "21", "0.1", "1:1" or "Q1". Division
 // blocks too ("100 ÷ 1 millilitres", "100 : 1 millilitres"), but a sentence
 // colon does not ("Plot turned: 1 row of 5"): ÷ and : block only with a
-// digit in front of them.
-const ONE = String.raw`(?<![\d.,/:A-Za-z])(?<![+×−\-=] )(?<!\d ?[÷:] )1`;
+// digit in front of them, and the colon only with a space in front of it
+// too, so a numbered label ("Step 2: 1 apple") is not read as division.
+const ONE = String.raw`(?<![\d.,/:A-Za-z])(?<![+×−\-=] )(?<!\d ?÷ )(?<!\d : )1`;
 // The two wallets write "1 E coins" / "1 T coins". Only the capital letter
 // and only before "coins": a lowercase "1 t boxes" is tonnes, not a wallet,
 // so this branch runs without the case-insensitive flag the others use.
