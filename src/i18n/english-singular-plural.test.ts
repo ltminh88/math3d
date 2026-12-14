@@ -95,4 +95,28 @@ describe('english singular and plural in rendered text', () => {
   it('does not change Vietnamese', () => {
     expect(probe('eats', { n: 1 })).toBe('ăn 1 quả cam');
   });
+
+  it('uses the singular after "such" and in interface counts', () => {
+    const fixed: Array<[string, string]> = [
+      ['There are 1 such boxes.', 'There is 1 such box.'],
+      ['how many marbles are in 1 such boxes?', 'how many marbles are in 1 such box?'],
+      ['1 such boxes are full', '1 such box is full'],
+      ['+1 English coins', '+1 English coin'],
+      ['+1 coins', '+1 coin'],
+      ['1 E coins', '1 E coin'],
+      ['1 T coins', '1 T coin'],
+      [
+        'The building has 1 floors with 1 windows each.',
+        'The building has 1 floor with 1 window each.',
+      ],
+      ['1 windows', '1 window'],
+      ['Work out the total of 1 items first.', 'Work out the total of 1 item first.'],
+      ['Mum gives the child 1 spoonfuls', 'Mum gives the child 1 spoonful'],
+      ['Each small mark is 1 degrees.', 'Each small mark is 1 degree.'],
+      ['1 millilitres', '1 millilitre'],
+    ];
+    for (const [text, want] of fixed) expect(applyEnglishSingularPlural(text)).toBe(want);
+    const untouched = ['+2 English coins', '3 E coins', '70 + 1 English coins', '2 such boxes'];
+    for (const text of untouched) expect(applyEnglishSingularPlural(text)).toBe(text);
+  });
 });

@@ -22,7 +22,9 @@ const SINGULAR: Readonly<Record<string, string>> = Object.fromEntries(
     'stones stone, labels label, cars car, bags bag, crates crate, eggs egg, ' +
     'grapes grape, cookies cookie, seeds seed, coins coin, stars star, ' +
     'pills pill, answers answer, pairs pair, options option, marks mark, ' +
-    'sides side, segments segment, weeks week, years year, seconds second'
+    'sides side, segments segment, weeks week, years year, seconds second, ' +
+    'windows window, floors floor, items item, spoonfuls spoonful, ' +
+    'degrees degree, millilitres millilitre'
   )
     .split(', ')
     .map((pair) => pair.split(' ') as [string, string]),
@@ -30,8 +32,9 @@ const SINGULAR: Readonly<Record<string, string>> = Object.fromEntries(
 
 const PLURALS = Object.keys(SINGULAR).join('|');
 // Words templates put between the count and the noun: "1 red marbles",
-// "1 more cakes", "1 right angles", "1 equal boxes", "1 toy cars".
-const BETWEEN = 'red|blue|yellow|green|more|fewer|right|equal|toy|notebook';
+// "1 more cakes", "1 right angles", "1 equal boxes", "1 toy cars",
+// "1 such boxes", "+1 English coins", "1 E coins" / "1 T coins" (wallets).
+const BETWEEN = 'red|blue|yellow|green|more|fewer|right|equal|toy|notebook|such|english|e|t';
 // A count of 1 that is a count, not an addend or part of a larger number:
 // not "400 + 20 + 1 books", not "21", "0.1", "1:1" or "Q1".
 const ONE = String.raw`(?<![\d.,/:A-Za-z])(?<![+×−\-=] )1`;

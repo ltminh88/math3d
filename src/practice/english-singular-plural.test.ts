@@ -43,6 +43,22 @@ const WRONGLY_REWRITTEN = new RegExp(
   'i',
 );
 const THERE_ARE_ONE = /\bthere are 1(?![.,]?\d| \d{3}\b)/i;
+// Nouns the first lists missed, kept on their own lines so those lists stay
+// untouched; boxes is here again because "such" is a between word the first
+// scan does not know ("1 such boxes").
+const MORE_PLURALS =
+  'cars|bags|crates|eggs|grapes|cookies|seeds|coins|stars|pairs|sides|weeks|years|seconds|boxes';
+const MORE_SINGULARS =
+  'car|bag|crate|egg|grape|cookie|seed|coin|star|pair|side|week|year|second|box';
+const BETWEEN_WORDS = 'red|blue|yellow|green|more|fewer|right|equal|such';
+const ONE_PLURAL_MORE = new RegExp(
+  `(?<![\\d.,/:A-Za-z])(?<![+×−\\-=] )1 (?:(?:${BETWEEN_WORDS}) )?(?:${MORE_PLURALS})\\b`,
+  'i',
+);
+const WRONGLY_REWRITTEN_MORE = new RegExp(
+  `[+×−\\-=] 1 (?:(?:${BETWEEN_WORDS}) )?(?:${MORE_SINGULARS})\\b`,
+  'i',
+);
 
 afterEach(() => setLanguage('vi'));
 
@@ -86,6 +102,22 @@ describe('english singular and plural in word problems', () => {
           for (const prompt of prompts(itemForSkill(skill.id, mulberry32(seed), tier))) {
             const text = render(prompt);
             if (ONE_PLURAL.test(text) || WRONGLY_REWRITTEN.test(text) || THERE_ARE_ONE.test(text))
+              bad.push(`${skill.id}: ${text}`);
+          }
+    }
+    expect(bad.slice(0, 20)).toEqual([]);
+  }, 60000);
+
+  it('never renders 1 with the remaining plurals either', () => {
+    setLanguage('en');
+    const bad: string[] = [];
+    for (const skill of SKILL_CATALOG.filter((s) => s.family !== 'english')) {
+      const render = renderPromptFor(familyOfSkill(skill.id));
+      for (const tier of [1, 2, 3] as SkillTier[])
+        for (let seed = 0; seed < 250; seed++)
+          for (const prompt of prompts(itemForSkill(skill.id, mulberry32(seed), tier))) {
+            const text = render(prompt);
+            if (ONE_PLURAL_MORE.test(text) || WRONGLY_REWRITTEN_MORE.test(text))
               bad.push(`${skill.id}: ${text}`);
           }
     }
