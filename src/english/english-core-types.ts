@@ -29,7 +29,7 @@ export const ENGLISH_TOPICS = [
 ] as const;
 export type EnglishTopic = (typeof ENGLISH_TOPICS)[number];
 
-/** The 7 sentence patterns (2A owns the sentences: ≥ 6 own 3–6-word sentences each). */
+/** The 7 sentence patterns; each owns ≥ 6 sentences of 3–6 words. */
 export const ENGLISH_PATTERNS = [
   'this-is',
   'i-like',
