@@ -1,15 +1,11 @@
-// Shared English level scene (two-modes Phase 1): the lifecycle every
-// English book level shares — diorama, the HUD panel framing the run, zoom,
-// the run itself, the done card, the test hook, abort-on-exit. The book
-// (stages, rounds, stage names) and the level-specific pieces (diorama,
-// camera, panel, celebration, strings, test hook) come in through the kit.
-// `levels/island/island-scene.ts` is a thin call into it; Phase 3's Look
-// level will be another.
+// Shared English level scene: the lifecycle every English book level
+// shares — diorama, panel, zoom, run, done card, test hook, abort-on-exit.
+// Book and level-specific pieces come in through the kit.
 import { Scene } from 'three';
 import { payUnder } from '../../learning/reward-policy';
 import type { EnglishRunResult } from '../../ui/english/english-run';
 import { startEnglishRun } from '../../ui/english/english-run';
-import { bandMediaQuery, levelFraming } from './english-level-framing';
+import { bandMediaQuery, englishSceneWantsRender, levelFraming } from './english-level-framing';
 import type { EnglishLevelKit, EnglishLevelStrings } from './english-level-kit';
 import { createLevelPlayer } from './level-player';
 import { LEVEL_COMPLETE_BONUS } from './level-run-result';
@@ -44,11 +40,13 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
     const view = kit.createView();
     // Phase 25b: pinch + wheel + +/− buttons zoom the camera around the
     // auto-fit distance.
+    let zoomedAt = -Infinity;
     const zoomHandle = attachLevelZoom(ctx.canvas, {
       container: ctx.ui,
       onFactor: (factor) => {
         view.setZoomFactor(factor);
         ctx.ui.dataset.zoomFactor = String(factor);
+        zoomedAt = performance.now();
       },
       zoomInLabel: strings.zoomIn,
       zoomOutLabel: strings.zoomOut,
@@ -175,6 +173,15 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
           Object.assign(ctx.ui.dataset, { drawCalls: calls, maxDrawCalls: maxCalls });
         }
       },
+      wantsRender: () =>
+        englishSceneWantsRender({
+          panelBox: panel.panel.getBoundingClientRect(),
+          canvasBox: ctx.canvas.getBoundingClientRect(),
+          panelHidden: panel.panel.hidden === true,
+          done: result !== null,
+          walking: player?.state().walking ?? false,
+          zoomedRecently: performance.now() - zoomedAt < 1000,
+        }),
       resize(width, height) {
         size = { width, height };
         frame();

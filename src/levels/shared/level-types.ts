@@ -133,6 +133,14 @@ export interface LevelSession {
   readonly camera: Camera;
   /** Seconds since the previous frame (clamped) and since the run started. */
   update(dt: number, time: number): void;
+  /**
+   * Whether drawing the scene this frame is worth it. Absent or true: the
+   * host renders every frame. False: the host still updates every frame
+   * but skips the draw (a question panel covers the scene), drawing one
+   * frame whenever a redraw is owed (resize, context restored, returning
+   * to the tab) and resuming as soon as this returns true again.
+   */
+  wantsRender?(): boolean;
   /** Canvas size changed (CSS pixels); the renderer is already resized. */
   resize?(width: number, height: number): void;
   /** Level-specific teardown; the host then disposes `scene` and the context's disposer. */

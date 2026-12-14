@@ -162,6 +162,18 @@ export function createLevelHostPorts(world: WorldPublicApi): LevelHostPorts {
       observer.observe(canvas.parentElement ?? canvas);
       return () => observer.disconnect();
     },
+    watchRedraw(onRedraw) {
+      const canvas = world.renderer.domElement;
+      const onVisible = () => {
+        if (document.visibilityState === 'visible') onRedraw();
+      };
+      document.addEventListener('visibilitychange', onVisible);
+      canvas.addEventListener('webglcontextrestored', onRedraw);
+      return () => {
+        document.removeEventListener('visibilitychange', onVisible);
+        canvas.removeEventListener('webglcontextrestored', onRedraw);
+      };
+    },
     openRun: (definition, disposer, exit) => openLevelRun(world, definition, disposer, exit),
   };
 }

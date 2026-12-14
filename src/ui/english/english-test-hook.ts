@@ -12,6 +12,7 @@ import { createSessionRecorder } from '../../learning/session-recorder';
 import { firstCompletionBonus, levelRunToCommit } from '../../levels/shared/level-run-result';
 import type { LevelLearning } from '../../levels/shared/level-types';
 import { newId } from '../../store/new-id';
+import { getWorld } from '../game-state';
 import { commitLevelRun, connectedStore } from '../progress-sync';
 import { getEnglishRunLive, startEnglishRun } from './english-run';
 
@@ -47,6 +48,12 @@ export function createIslandTestHook(): IslandTestHook {
     container.id = 'english-test-run';
     container.style.cssText = 'position:fixed;inset:0;z-index:10000';
     document.body.appendChild(container);
+    // The run covers the village whole; pause the world behind it, as the
+    // real level host suspends it, and restore the earlier pause state
+    // when the run ends (finish or abort both resolve the promise).
+    const world = getWorld();
+    const wasPaused = world.paused;
+    world.paused = true;
     controller = new AbortController();
     const sessionNo = store.nextSessionNo();
     const stats = () => store.getSnapshot().factStats;
@@ -75,6 +82,7 @@ export function createIslandTestHook(): IslandTestHook {
       learning,
       signal: controller.signal,
     }).then((result) => {
+      world.paused = wasPaused;
       // R64: the run draws no finish screen (the level shell owns it), so the
       // hook shows a minimal summary line itself for the spec to assert.
       const summary = document.createElement('p');

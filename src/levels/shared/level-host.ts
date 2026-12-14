@@ -32,6 +32,8 @@ export interface LevelHostPorts {
   cancelFrame(handle: number): void;
   /** Calls `onResize` with the canvas CSS size now and on every change; returns the stop. */
   watchResize(onResize: (width: number, height: number) => void): () => void;
+  /** Calls `onRedraw` when one fresh frame is owed (tab visible again, GL context restored). */
+  watchRedraw?(onRedraw: () => void): () => void;
   openRun(
     definition: LevelDefinition,
     disposer: SceneDisposer,
@@ -45,6 +47,8 @@ export type EnterOutcome = 'entered' | 'busy' | 'failed' | 'stale';
 interface ActiveRun {
   session: LevelSession | undefined;
   stopResize: () => void;
+  stopRedraw: () => void;
+  redraw: boolean;
   restoreRenderer: () => void;
   frame: number;
   ended: boolean;
@@ -77,6 +81,8 @@ export class LevelHost {
     const active: ActiveRun = {
       session: undefined,
       stopResize: () => {},
+      stopRedraw: () => {},
+      redraw: true,
       restoreRenderer: ports.saveRendererState(),
       frame: 0,
       ended: false,
@@ -114,7 +120,12 @@ export class LevelHost {
     active.stopResize = ports.watchResize((width, height) => {
       ports.renderer.setSize(width, height, false);
       session.resize?.(width, height);
+      active.redraw = true;
     });
+    active.stopRedraw =
+      ports.watchRedraw?.(() => {
+        active.redraw = true;
+      }) ?? (() => {});
     this.loop(active, session, exit);
     return 'entered';
   }
@@ -131,7 +142,11 @@ export class LevelHost {
         session.update(dt, (timeMs - first) / 1000);
         // The level may have exited inside update: its scene is disposed, never render it again.
         if (active.ended) return;
-        this.ports.renderer.render(session.scene, session.camera);
+        // Update always runs; only the draw is skipped while covered.
+        if (session.wantsRender?.() !== false || active.redraw) {
+          this.ports.renderer.render(session.scene, session.camera);
+          active.redraw = false;
+        }
       } catch (error) {
         console.error('Level frame failed; leaving the level', error);
         exit({ completed: false });
@@ -156,6 +171,7 @@ export class LevelHost {
     active.ended = true;
     this.ports.cancelFrame(active.frame);
     active.stopResize();
+    active.stopRedraw();
     try {
       active.session?.dispose?.();
     } catch (error) {
