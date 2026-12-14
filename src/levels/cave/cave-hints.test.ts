@@ -315,4 +315,94 @@ describe('cave hints', () => {
         }
     expect(checked).toBeGreaterThan(0);
   });
+
+  it('rung 3 lead-in follows the role: own step, first calculation, or do-first', () => {
+    const wpSkills = [
+      'wp-times-then-add',
+      'wp-divide-then-add',
+      'wp-more-less-then-total',
+      'wp-unit-then-times',
+      'wp-times-compare',
+      'wp-difference-compare',
+    ];
+    for (const skill of wpSkills)
+      for (const box of [1, 3, 5])
+        for (let seed = 0; seed < 100; seed++) {
+          const [c] = buildCaveChambers(
+            [skill],
+            { [`sk:${skill}`]: { box } } as never,
+            mulberry32(seed),
+          );
+          if (!c) throw new Error(`${skill} s${seed}: no chamber`);
+          c.steps.forEach((step, stepIndex) => {
+            const text = caveHintText(cs, 3, c, stepIndex);
+            const where = `${skill} box${box} s${seed} step ${stepIndex}: ${text}`;
+            expect(text, where).not.toContain('Làm phép tính này trước');
+            expect(text, where).toContain(
+              step.prompt.key === 'pickExpr' ? 'Phép tính đầu tiên:' : 'Phép tính của bước này:',
+            );
+          });
+        }
+    // True/false and the fence half-perimeter keep the do-first lead-in.
+    for (const skill of ['tf-explain', 'meas-wp-fence'])
+      for (const box of [1, 3, 5])
+        for (let seed = 0; seed < 100; seed++) {
+          const [c] = buildCaveChambers(
+            [skill],
+            { [`sk:${skill}`]: { box } } as never,
+            mulberry32(seed),
+          );
+          if (!c) throw new Error(`${skill} s${seed}: no chamber`);
+          if (!firstStepExpression(c, 0)) continue;
+          expect(caveHintText(cs, 3, c, 0), `${skill} box${box} s${seed}`).toContain(
+            'Làm phép tính này trước:',
+          );
+        }
+  });
+
+  it('remainder rung 3 names this step’s division with a remainder to find', () => {
+    let checked = 0;
+    for (const skill of ['div-rem-floor', 'div-rem-ceil'])
+      for (const box of [1, 3, 5])
+        for (let seed = 0; seed < 200; seed++) {
+          const [c] = buildCaveChambers(
+            [skill],
+            { [`sk:${skill}`]: { box } } as never,
+            mulberry32(seed),
+          );
+          if (!c || !firstStepExpression(c, 0)) continue;
+          const { total, per } = c.item.story.params as { total: number; per: number };
+          c.steps.forEach((_, stepIndex) => {
+            const text = caveHintText(cs, 3, c, stepIndex);
+            expect(text, `${skill} box${box} s${seed} step ${stepIndex}`).toContain(
+              `Phép tính của bước này: ${total} : ${per} = ? (dư ?)`,
+            );
+            checked++;
+          });
+        }
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  it('cut-corner area rung 3 shows each step’s own area, not the first one again', () => {
+    let checked = 0;
+    for (let seed = 0; seed < 200; seed++) {
+      const [c] = buildCaveChambers(
+        ['meas-area-rect'],
+        { 'sk:meas-area-rect': { box: 5 } } as never,
+        mulberry32(seed),
+      );
+      if (!c) throw new Error(`s${seed}: no chamber`);
+      const { a, b, c: cut } = c.item.story.params as { a: number; b: number; c: number };
+      const wants = [`${a} × ${b}`, `${cut} × ${cut}`, `${a * b} − ${cut * cut}`];
+      c.steps.forEach((step, stepIndex) => {
+        const text = caveHintText(cs, 3, c, stepIndex);
+        const where = `s${seed} step ${stepIndex}: ${text}`;
+        expect(text, where).toContain(`Phép tính của bước này: ${wants[stepIndex]} = ?`);
+        if (step.kind === 'number')
+          expect(evalExpr(wants[stepIndex] as string), where).toBe(step.answer);
+        checked++;
+      });
+    }
+    expect(checked).toBe(600);
+  });
 });

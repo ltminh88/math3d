@@ -235,4 +235,25 @@ describe('reasoningHint', () => {
         }
     expect(checked).toBeGreaterThan(0);
   });
+
+  it('times-compare rung 2 has its own bar wording; the two-friend look drops the basket', () => {
+    for (const tier of TIERS)
+      for (let seed = 0; seed < 50; seed++) {
+        const hint = reasoningHint(
+          reasoningItemForSkill('wp-times-compare', mulberry32(seed), tier),
+          2,
+          0,
+        );
+        expect(hint, `t${tier} s${seed}`).toBe(
+          'Vẽ sơ đồ đoạn thẳng nhé: mỗi số là một đoạn, số lớn thì đoạn dài. Số lớn gồm mấy đoạn bằng đoạn bé?',
+        );
+      }
+    for (const skill of ['wp-times-then-add', 'wp-divide-then-add']) {
+      const hint = reasoningHint(reasoningItemForSkill(skill, mulberry32(1), 1), 2, 0);
+      expect(hint, skill).toBe(
+        'Vẽ sơ đồ đoạn thẳng nhé. Mỗi bạn là một đoạn. Gấp mấy lần thì vẽ bấy nhiêu đoạn bằng nhau.',
+      );
+      expect(hint, skill).not.toContain('rổ');
+    }
+  });
 });
