@@ -81,7 +81,7 @@ describe('whether the english scene wants rendering', () => {
     canvasBox: { left: 0, top: 0, right: 412, bottom: 780 },
     panelHidden: false,
     done: false,
-    walking: false,
+    playerActive: false,
     zoomedRecently: false,
   };
 
@@ -89,8 +89,8 @@ describe('whether the english scene wants rendering', () => {
     expect(englishSceneWantsRender(covered)).toBe(false);
   });
 
-  it('walking, the done card, a fresh zoom or a hidden panel still render', () => {
-    expect(englishSceneWantsRender({ ...covered, walking: true })).toBe(true);
+  it('an active child, the done card, a fresh zoom or a hidden panel still render', () => {
+    expect(englishSceneWantsRender({ ...covered, playerActive: true })).toBe(true);
     expect(englishSceneWantsRender({ ...covered, done: true })).toBe(true);
     expect(englishSceneWantsRender({ ...covered, zoomedRecently: true })).toBe(true);
     expect(englishSceneWantsRender({ ...covered, panelHidden: true })).toBe(true);

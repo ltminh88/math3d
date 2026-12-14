@@ -6,10 +6,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const world = { paused: false };
 let resolveRun: (result: { correctCount: number; roundsPlayed: number }) => void = () => {};
+let rejectRun: (error: Error) => void = () => {};
 const startEnglishRun = vi.fn(
   () =>
-    new Promise<{ correctCount: number; roundsPlayed: number }>((resolve) => {
+    new Promise<{ correctCount: number; roundsPlayed: number }>((resolve, reject) => {
       resolveRun = resolve;
+      rejectRun = reject;
     }),
 );
 
@@ -84,6 +86,27 @@ describe('island test hook pauses the world behind the run', () => {
     await Promise.resolve();
     await Promise.resolve();
     expect(world.paused).toBe(true);
+  });
+
+  it('starting again without aborting still restores the original pause state', async () => {
+    const hook = createIslandTestHook();
+    hook.start(1, 7);
+    const finishFirst = resolveRun;
+    hook.start(1, 8);
+    expect(world.paused).toBe(true);
+    finishFirst({ correctCount: 0, roundsPlayed: 0 });
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(world.paused).toBe(true);
+    resolveRun({ correctCount: 1, roundsPlayed: 1 });
+    await vi.waitFor(() => expect(world.paused).toBe(false));
+  });
+
+  it('a rejected run restores the pause state from before the mount', async () => {
+    createIslandTestHook().startWorkbookScript([...slots], 7, 2);
+    expect(world.paused).toBe(true);
+    rejectRun(new Error('setup failed'));
+    await vi.waitFor(() => expect(world.paused).toBe(false));
   });
 
   it('aborting the run restores the pause state from before the mount', async () => {

@@ -1,7 +1,7 @@
 // Render-on-demand: a session that says it does not want rendering (its
 // question panel covers the scene) is updated every frame but not drawn,
-// until it wants rendering again or a redraw is owed (resize, the panel
-// opening or closing, returning to the tab).
+// until it wants rendering again or a redraw is owed (the run opening,
+// a resize, a restored WebGL context, returning to the tab).
 import { PerspectiveCamera, Scene } from 'three';
 import { describe, expect, it } from 'vitest';
 import { LevelHost, type LevelHostPorts } from './level-host';
@@ -12,6 +12,8 @@ function fakePorts() {
   let onResize: ((w: number, h: number) => void) | undefined;
   let onRedraw: (() => void) | undefined;
   const events: string[] = [];
+  let redrawStops = 0;
+  let exitRun: ((result: LevelResult) => void) | undefined;
   const ports: LevelHostPorts = {
     world: { suspend: () => {}, resume: () => {} },
     renderer: {
@@ -33,18 +35,25 @@ function fakePorts() {
     },
     watchRedraw: (callback) => {
       onRedraw = callback;
-      return () => {};
+      return () => {
+        redrawStops += 1;
+      };
     },
-    openRun: () => ({
-      context: {} as Omit<LevelContext, 'exit' | 'disposer' | 'definition'>,
-      close: (_result: LevelResult) => {},
-    }),
+    openRun: (_definition, _disposer, exit) => {
+      exitRun = exit;
+      return {
+        context: {} as Omit<LevelContext, 'exit' | 'disposer' | 'definition'>,
+        close: (_result: LevelResult) => {},
+      };
+    },
   };
   return {
     ports,
     renders: () => events.filter((e) => e === 'render').length,
     resize: (w: number, h: number) => onResize?.(w, h),
     redraw: () => onRedraw?.(),
+    redrawStops: () => redrawStops,
+    exit: (result: LevelResult) => exitRun?.(result),
     tick: (t: number) => {
       const callback = pending;
       pending = undefined;
@@ -140,6 +149,24 @@ describe('level host render-on-demand', () => {
     expect(f.renders()).toBe(2);
     f.tick(1032);
     expect(f.renders()).toBe(2);
+  });
+
+  it('leaving the level stops the redraw watch', async () => {
+    const f = fakePorts();
+    const host = new LevelHost(f.ports);
+    await host.enter(
+      definition({
+        start: () => ({
+          scene: new Scene(),
+          camera: new PerspectiveCamera(),
+          update: () => {},
+          wantsRender: () => false,
+        }),
+      }),
+    );
+    f.tick(1000);
+    f.exit({ completed: false });
+    expect(f.redrawStops()).toBe(1);
   });
 
   it('a session without the flag renders every frame, as before', async () => {

@@ -98,11 +98,10 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
       );
     }
 
-    // R73: abort the run when the level exits mid-run — without this the
-    // engine's promise dangles (its round waiter never resolves, the
-    // speaker is never disposed, the live state stays mid-run). The promise
-    // resolves `{completed: false}`; the `.then` below still returns early
-    // on `disposed`, so no done card shows.
+    // Abort the run when the level exits mid-run — without this the
+    // engine's promise dangles and the speaker is never disposed. The
+    // promise resolves `{completed: false}`; `.then` returns early on
+    // `disposed`, so no done card shows.
     const runAbort = new AbortController();
     const showDone = (run: EnglishRunResult): void => {
       if (disposed) return;
@@ -121,13 +120,13 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
           : null;
       const exit = () => ctx.exit({ completed: run.completed });
       const stageLine = strings.stageLine(ctx.stage, ctx.definition.stages, stars);
-      // R255: the run is over — the done card gets the old (small) panel back.
+      // The run is over — the done card gets the old (small) panel back.
       panel.panel.classList.remove('english-panel--asking');
       panel.runRoot.replaceChildren();
       kit.showCelebration(panel.runRoot, strings, run, stars, exit, bonus, stageLine);
       frame();
     };
-    // R255: while a question is showing, the panel grows to nearly the full
+    // While a question is showing, the panel grows to nearly the full
     // height (below the top bar) and wider on desktop/iPad landscape, so
     // every kind fits without scrolling inside the frame; the 3D scene
     // recedes behind it (frame() re-reads the live box on resize/done).
@@ -148,10 +147,8 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
     })
       .then(showDone)
       .catch((error: unknown) => {
-        // R157 backstop: `startEnglishRun` guards the rounds themselves, but
-        // a setup failure (planner, shell) would otherwise reject unhandled
-        // and hang the level — show the empty done card instead and keep the
-        // error in the log.
+        // Backstop: a setup failure would otherwise reject unhandled and
+        // hang the level — show the empty done card, keep the error logged.
         console.error('[english-level-scene] run failed', error);
         showDone({ completed: false, roundsPlayed: 0, correctCount: 0 });
       });
@@ -173,15 +170,18 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
           Object.assign(ctx.ui.dataset, { drawCalls: calls, maxDrawCalls: maxCalls });
         }
       },
-      wantsRender: () =>
-        englishSceneWantsRender({
+      wantsRender: () => {
+        const want = englishSceneWantsRender({
           panelBox: panel.panel.getBoundingClientRect(),
           canvasBox: ctx.canvas.getBoundingClientRect(),
           panelHidden: panel.panel.hidden === true,
           done: result !== null,
-          walking: player?.state().walking ?? false,
+          playerActive: player?.drawOwed() ?? false,
           zoomedRecently: performance.now() - zoomedAt < 1000,
-        }),
+        });
+        if (want) player?.markDrawn();
+        return want;
+      },
       resize(width, height) {
         size = { width, height };
         frame();

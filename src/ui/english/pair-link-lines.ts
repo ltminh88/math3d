@@ -1,4 +1,4 @@
-// Pair link lines (R145): the SVG overlay that draws the workbook-style
+// Pair link lines: the SVG overlay that draws the workbook-style
 // connector between a word cell and its picture cell in match-pairs. Lines
 // run from the word's right edge to the picture's left edge, so they live in
 // the gap between the two columns and never cover a button's face. The
@@ -30,7 +30,7 @@ export interface PairLinkLines {
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const DRAG_THRESHOLD_PX = 8;
-// R145: long enough for a child (and a slow tablet's next assertion) to see
+// Long enough for a child (and a slow tablet's next assertion) to see
 // the red flash before it disappears.
 const FLASH_MS = 1500;
 const SUPPRESS_CLICK_MS = 500;
@@ -113,6 +113,13 @@ export function mountPairLinks(
 
   const resizeObserver = new ResizeObserver(redraw);
   resizeObserver.observe(columns);
+  // A cell can change size without the columns box changing (the matched
+  // styling settling); the line must follow its cells, not only the box.
+  for (const button of wordButtons.values()) resizeObserver.observe(button);
+  for (const button of pictureButtons.values()) resizeObserver.observe(button);
+  // A viewport resize can move the cells without resizing anything (the
+  // panel recentres): redraw against the new positions too.
+  doc.defaultView?.addEventListener('resize', redraw);
 
   /** Shared pointerup/cancel cleanup; only a real drop reports to the matcher. */
   const endDrag = (event: PointerEvent, dropped: boolean): void => {
@@ -188,6 +195,7 @@ export function mountPairLinks(
       doc.removeEventListener('pointerup', onPointerUp);
       doc.removeEventListener('pointercancel', onPointerCancel);
       resizeObserver.disconnect();
+      doc.defaultView?.removeEventListener('resize', redraw);
       for (const timer of flashTimers) clearTimeout(timer);
       svg.remove();
     },

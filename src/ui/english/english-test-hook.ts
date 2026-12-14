@@ -40,6 +40,10 @@ export interface IslandTestHook {
 
 export function createIslandTestHook(): IslandTestHook {
   let controller: AbortController | null = null;
+  // The pause state from before the first of a run of mounts: starting again
+  // without aborting must restore that, not the paused state it inherited.
+  let pausedBefore: boolean | null = null;
+  let activeRun = 0;
   const run = (book: EnglishBook, stage: number, seed?: number): void => {
     const store = connectedStore();
     if (!store) throw new Error('island test hook: store not connected');
@@ -52,7 +56,9 @@ export function createIslandTestHook(): IslandTestHook {
     // real level host suspends it, and restore the earlier pause state
     // when the run ends (finish or abort both resolve the promise).
     const world = getWorld();
-    const wasPaused = world.paused;
+    controller?.abort();
+    const runId = ++activeRun;
+    pausedBefore ??= world.paused;
     world.paused = true;
     controller = new AbortController();
     const sessionNo = store.nextSessionNo();
@@ -81,17 +87,23 @@ export function createIslandTestHook(): IslandTestHook {
       ui: container,
       learning,
       signal: controller.signal,
-    }).then((result) => {
-      world.paused = wasPaused;
-      // R64: the run draws no finish screen (the level shell owns it), so the
-      // hook shows a minimal summary line itself for the spec to assert.
-      const summary = document.createElement('p');
-      summary.className = 'english-test-summary';
-      summary.textContent = `Bạn đúng ${result.correctCount}/${result.roundsPlayed} câu.`;
-      container.appendChild(summary);
-      const commit = levelRunToCommit(recorder, result);
-      if (commit) void commitLevelRun(commit, firstCompletionBonus(book.levelId, commit));
-    });
+    })
+      .then((result) => {
+        // The run draws no finish screen (the level shell owns it), so the
+        // hook shows a minimal summary line itself for the spec to assert.
+        const summary = document.createElement('p');
+        summary.className = 'english-test-summary';
+        summary.textContent = `Bạn đúng ${result.correctCount}/${result.roundsPlayed} câu.`;
+        container.appendChild(summary);
+        const commit = levelRunToCommit(recorder, result);
+        if (commit) void commitLevelRun(commit, firstCompletionBonus(book.levelId, commit));
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (runId !== activeRun) return;
+        world.paused = pausedBefore ?? false;
+        pausedBefore = null;
+      });
   };
   return {
     start(stage, seed) {
