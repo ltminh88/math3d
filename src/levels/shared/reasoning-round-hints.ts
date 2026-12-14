@@ -84,12 +84,12 @@ export function reasoningHint(item: PracticeItem, rung: number, stepIndex: numbe
   if (rung <= 1) return trr('encourage');
   if (!pair) return familyHint(item, rung === 2 ? 2 : 3, stepIndex);
   const [look, plan] = pair;
-  if (rung === 2) return trr(look);
-  // The compare skills ask the other question first at the top tier, so the
-  // plan follows the step's question: "how many more" subtracts, "how many
-  // times" divides.
   const stepKey = playableSteps(item)[stepIndex]?.prompt.key ?? '';
   const compare = item.skillId === 'wp-times-compare' || item.skillId === 'wp-difference-compare';
+  // The compare skills ask the other question first at the top tier, so the
+  // look and the plan follow the step's question: "how many more" gets the
+  // neutral bar look and subtracts, "how many times" divides.
+  if (rung === 2) return trr(compare && stepKey.startsWith('askMore') ? 'lookCompare' : look);
   const planKey = compare
     ? stepKey.startsWith('askMore')
       ? 'planMoreCompare'

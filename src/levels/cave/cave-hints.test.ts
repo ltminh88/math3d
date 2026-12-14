@@ -343,6 +343,7 @@ describe('cave hints', () => {
           });
         }
     // True/false and the fence half-perimeter keep the do-first lead-in.
+    let checked = 0;
     for (const skill of ['tf-explain', 'meas-wp-fence'])
       for (const box of [1, 3, 5])
         for (let seed = 0; seed < 100; seed++) {
@@ -356,7 +357,9 @@ describe('cave hints', () => {
           expect(caveHintText(cs, 3, c, 0), `${skill} box${box} s${seed}`).toContain(
             'Làm phép tính này trước:',
           );
+          checked++;
         }
+    expect(checked).toBeGreaterThan(0);
   });
 
   it('remainder rung 3 names this step’s division with a remainder to find', () => {
@@ -379,6 +382,26 @@ describe('cave hints', () => {
             checked++;
           });
         }
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  it('remainder rung 3 in English names the remainder to find', () => {
+    setLanguage('en');
+    let checked = 0;
+    for (const skill of ['div-rem-floor', 'div-rem-ceil'])
+      for (let seed = 0; seed < 50; seed++) {
+        const [c] = buildCaveChambers(
+          [skill],
+          { [`sk:${skill}`]: { box: 5 } } as never,
+          mulberry32(seed),
+        );
+        if (!c || !firstStepExpression(c, 0)) continue;
+        const { total, per } = c.item.story.params as { total: number; per: number };
+        expect(caveHintText(cs, 3, c, 0), `${skill} s${seed}`).toContain(
+          `This step’s calculation: ${total} : ${per} = ? (remainder ?)`,
+        );
+        checked++;
+      }
     expect(checked).toBeGreaterThan(0);
   });
 

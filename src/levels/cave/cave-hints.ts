@@ -75,15 +75,7 @@ const REMAINDER_KEYS: ReadonlySet<string> = new Set([
   'divRemCeilCamp',
   'divRemCeilCinema',
 ]);
-const BEFORE_KEYS: ReadonlySet<string> = new Set([
-  'fence',
-  'fenceGate',
-  'fenceWall',
-  'stmtRem',
-  'stmtTimes',
-  'stmtMore',
-  'stmtEq',
-]);
+const BEFORE_KEYS: ReadonlySet<string> = new Set(['fence', 'fenceGate', 'fenceWall']);
 /** Steps whose shown expression is the step's own calculation, by prompt key. */
 const OWN_ASKS: ReadonlySet<string> = new Set([
   'askPart',
