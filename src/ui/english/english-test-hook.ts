@@ -56,7 +56,6 @@ export function createIslandTestHook(): IslandTestHook {
     // real level host suspends it, and restore the earlier pause state
     // when the run ends (finish or abort both resolve the promise).
     const world = getWorld();
-    controller?.abort();
     const runId = ++activeRun;
     pausedBefore ??= world.paused;
     world.paused = true;
@@ -98,7 +97,6 @@ export function createIslandTestHook(): IslandTestHook {
         const commit = levelRunToCommit(recorder, result);
         if (commit) void commitLevelRun(commit, firstCompletionBonus(book.levelId, commit));
       })
-      .catch(() => {})
       .finally(() => {
         if (runId !== activeRun) return;
         world.paused = pausedBefore ?? false;

@@ -164,7 +164,7 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
         player?.update(dt);
         frames += 1;
         if (TRACK_DRAW_CALLS && frames > 2) {
-          // The previous frame's level render (the host renders after update).
+          // Draw calls of the last drawn frame (skipped frames keep the count).
           const calls = ctx.renderer.info.render.calls;
           maxCalls = Math.max(maxCalls, calls);
           Object.assign(ctx.ui.dataset, { drawCalls: calls, maxDrawCalls: maxCalls });

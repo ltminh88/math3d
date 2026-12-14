@@ -108,7 +108,9 @@ describe('english scene wantsRender wiring', () => {
       if (!session.wantsRender?.()) break;
       draws += 1;
     }
-    expect(draws).toBeGreaterThan(10);
+    // Walking alone ends near 75 frames; settling the legs and turning
+    // back to idle facing keeps drawing well past arrival (~142).
+    expect(draws).toBeGreaterThan(110);
     expect(session.wantsRender?.()).toBe(false);
     session.dispose();
   });

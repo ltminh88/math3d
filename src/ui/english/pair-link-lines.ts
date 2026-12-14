@@ -3,36 +3,27 @@
 // run from the word's right edge to the picture's left edge, so they live in
 // the gap between the two columns and never cover a button's face. The
 // overlay also owns the drag: pointerdown on a word cell starts it, a move
-// past the threshold turns it into a drag (a tap stays a tap — the button's
-// own click still selects), and pointerup drops on the picture under the
-// pointer, or nowhere. Positions come from getBoundingClientRect and are
-// redrawn on resize, so a line stays glued to its cells when the iPad
-// rotates. Tap stays the primary path (WCAG 2.5.7): every cell is a real
-// <button>, so tap and keyboard keep working.
+// past the threshold turns it into a drag, and pointerup drops on the
+// picture under the pointer, or nowhere. Positions come from
+// getBoundingClientRect and are redrawn when the cells move. Tap stays the
+// primary path (WCAG 2.5.7): every cell is a real <button>.
 export interface PairLinkHooks {
-  /** False once the round is solved/revealed — no new drag starts. */
   isActive(): boolean;
-  /** A drag just crossed the movement threshold (the matcher clears its selection). */
   onDragStart(word: string): void;
-  /** A drag ended: the picture key under the pointer, or null (released outside). */
+  /** Picture key under the pointer, or null when released outside. */
   onDrop(word: string, picture: string | null): void;
 }
 
 export interface PairLinkLines {
-  /** Draw the permanent line for a matched pair. */
   link(word: string, picture: string): void;
-  /** Flash a red line for a wrong pair, then remove it. */
   flash(word: string, picture: string): void;
-  /** True when the last pointerup on a word was a drag — the matcher swallows that click. */
   consumeSuppressClick(): boolean;
   destroy(): void;
 }
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const DRAG_THRESHOLD_PX = 8;
-// Long enough for a child (and a slow tablet's next assertion) to see
-// the red flash before it disappears.
-const FLASH_MS = 1500;
+const FLASH_MS = 1500; // long enough for a child to see the red flash
 const SUPPRESS_CLICK_MS = 500;
 
 type LineKind = 'link' | 'flash' | 'drag';
@@ -113,13 +104,13 @@ export function mountPairLinks(
 
   const resizeObserver = new ResizeObserver(redraw);
   resizeObserver.observe(columns);
-  // A cell can change size without the columns box changing (the matched
-  // styling settling); the line must follow its cells, not only the box.
-  for (const button of wordButtons.values()) resizeObserver.observe(button);
-  for (const button of pictureButtons.values()) resizeObserver.observe(button);
   // A viewport resize can move the cells without resizing anything (the
   // panel recentres): redraw against the new positions too.
   doc.defaultView?.addEventListener('resize', redraw);
+  // A pressed cell sits 2px lower (:active transform) and slides back when
+  // the match disables it; the line placed at drop follows once that
+  // transform transition ends. Cell size never changes, so no resize fires.
+  columns.addEventListener('transitionend', redraw);
 
   /** Shared pointerup/cancel cleanup; only a real drop reports to the matcher. */
   const endDrag = (event: PointerEvent, dropped: boolean): void => {
@@ -132,12 +123,17 @@ export function mountPairLinks(
     if (line) removeLine(line);
     wordButtons.get(word)?.classList.remove('selected');
     if (!moved || !dropped) return;
-    suppressClick = true;
-    setTimeout(() => {
-      suppressClick = false;
-    }, SUPPRESS_CLICK_MS);
     const target = doc.elementFromPoint(event.clientX, event.clientY);
     const picture = target?.closest('[data-pair-picture]') as HTMLElement | null;
+    // Swallow the synthesised click only when it lands on the picture or
+    // back on the word; released outside, swallowing eats the next tap.
+    const wordButton = wordButtons.get(word);
+    if (picture || (target && wordButton?.contains(target))) {
+      suppressClick = true;
+      setTimeout(() => {
+        suppressClick = false;
+      }, SUPPRESS_CLICK_MS);
+    }
     hooks.onDrop(word, picture?.dataset.pairPicture ?? null);
   };
   const onPointerMove = (event: PointerEvent): void => {
@@ -196,6 +192,7 @@ export function mountPairLinks(
       doc.removeEventListener('pointercancel', onPointerCancel);
       resizeObserver.disconnect();
       doc.defaultView?.removeEventListener('resize', redraw);
+      columns.removeEventListener('transitionend', redraw);
       for (const timer of flashTimers) clearTimeout(timer);
       svg.remove();
     },

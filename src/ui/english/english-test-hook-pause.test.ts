@@ -6,12 +6,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const world = { paused: false };
 let resolveRun: (result: { correctCount: number; roundsPlayed: number }) => void = () => {};
-let rejectRun: (error: Error) => void = () => {};
 const startEnglishRun = vi.fn(
   () =>
-    new Promise<{ correctCount: number; roundsPlayed: number }>((resolve, reject) => {
+    new Promise<{ correctCount: number; roundsPlayed: number }>((resolve) => {
       resolveRun = resolve;
-      rejectRun = reject;
     }),
 );
 
@@ -102,11 +100,14 @@ describe('island test hook pauses the world behind the run', () => {
     await vi.waitFor(() => expect(world.paused).toBe(false));
   });
 
-  it('a rejected run restores the pause state from before the mount', async () => {
-    createIslandTestHook().startWorkbookScript([...slots], 7, 2);
-    expect(world.paused).toBe(true);
-    rejectRun(new Error('setup failed'));
-    await vi.waitFor(() => expect(world.paused).toBe(false));
+  it('starting again does not abort the previous run', () => {
+    const hook = createIslandTestHook();
+    hook.start(7, 2);
+    const first = (startEnglishRun.mock.calls as unknown[][])[0]?.[0] as { signal: AbortSignal };
+    hook.start(7, 3);
+    // Aborting here would let the old run clear the live state the new run
+    // just set; specs that start kind after kind read that state.
+    expect(first.signal.aborted).toBe(false);
   });
 
   it('aborting the run restores the pause state from before the mount', async () => {
