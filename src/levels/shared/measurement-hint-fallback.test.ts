@@ -108,3 +108,66 @@ describe('measurement hint that states the step answer', () => {
     }
   });
 });
+
+describe('measurement choice hint that states the correct option', () => {
+  it('falls back to the rule when the partial step names the side (vi and en)', () => {
+    // A 16 cm wire bent into a square: the partial step "tính 16 : 4" names
+    // 4, which is the correct option, so rung 3 repeats the rung 2 rule.
+    const dialog = measurementItemForSkill('meas-perimeter-square', mulberry32(8), 3);
+    expect(reasoningHint(dialog, 3, 0)).toBe(reasoningHint(dialog, 2, 0));
+    expect(numbersIn(reasoningHint(dialog, 3, 0))).not.toContain(4);
+    const workshop = workshopItemForSkill('meas-perimeter-square', mulberry32(8), 3);
+    expect(shownInWorkshop(workshop, 3, 0)).toBe(shownInWorkshop(workshop, 2, 0));
+    setLanguage('en');
+    expect(reasoningHint(dialog, 3, 0)).toBe(reasoningHint(dialog, 2, 0));
+    expect(numbersIn(reasoningHint(dialog, 3, 0))).not.toContain(4);
+    expect(shownInWorkshop(workshop, 3, 0)).toBe(shownInWorkshop(workshop, 2, 0));
+  });
+
+  it('falls back in the workshop when the jug marks equal the water (vi and en)', () => {
+    // "50 ml, 10 vạch" and the water to pick is 10 ml: the partial step
+    // "Mỗi vạch là 50 : 10" names the correct option.
+    const item = workshopItemForSkill('meas-ml', mulberry32(9), 2);
+    expect(shownInWorkshop(item, 3, 1)).toBe(shownInWorkshop(item, 2, 1));
+    expect(numbersIn(shownInWorkshop(item, 3, 1))).not.toContain(10);
+    setLanguage('en');
+    expect(shownInWorkshop(item, 3, 1)).toBe(shownInWorkshop(item, 2, 1));
+    expect(numbersIn(shownInWorkshop(item, 3, 1))).not.toContain(10);
+  });
+
+  it('the shown choice hint never states the correct option number', () => {
+    for (const lang of ['vi', 'en'] as const) {
+      setLanguage(lang);
+      let fallbacks = 0;
+      let kept = 0;
+      for (const route of ['dialog', 'workshop'] as const)
+        for (const id of [...MEASUREMENT_SKILLS, ...LENGTH_SKILLS])
+          for (const tier of [1, 2, 3] as const)
+            for (let seed = 0; seed < 300; seed++) {
+              const item = LENGTH_SKILLS.includes(id)
+                ? lengthItemForSkill(id, mulberry32(seed), tier)
+                : route === 'dialog'
+                  ? measurementItemForSkill(id, mulberry32(seed), tier)
+                  : workshopItemForSkill(id, mulberry32(seed), tier);
+              playableSteps(item).forEach((step, i) => {
+                if (step.kind !== 'choice') return;
+                const correct = step.options.find((o) => o.correct)?.label.params?.n;
+                if (typeof correct !== 'number') return;
+                const partial = render(workshopHint(item, 3, i));
+                const shown =
+                  route === 'dialog' ? reasoningHint(item, 3, i) : shownInWorkshop(item, 3, i);
+                if (!numbersIn(partial).includes(correct)) {
+                  kept++;
+                  expect(shown).toBe(partial);
+                  return;
+                }
+                fallbacks++;
+                const where = `${lang} ${route} ${id} t${tier} s${seed} step ${i} ${step.prompt.key}: ${shown}`;
+                expect(numbersIn(shown), where).not.toContain(correct);
+              });
+            }
+      expect(fallbacks).toBeGreaterThan(0);
+      expect(kept).toBeGreaterThan(0);
+    }
+  });
+});
