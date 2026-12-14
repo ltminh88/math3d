@@ -134,4 +134,30 @@ describe('cave hints', () => {
     expect(en).toContain('two radii');
     expect(en).not.toMatch(/twice|half|nửa/);
   });
+
+  it('compare rung 3 shows the operation of the step the child is on, tier 3', () => {
+    // Tier 3 asks the other question first: times-compare starts with "how many
+    // more" (subtract), difference-compare with "how many times" (divide). The
+    // hint must follow the step, not the skill.
+    for (const skill of ['wp-times-compare', 'wp-difference-compare'])
+      for (let seed = 0; seed < 200; seed++) {
+        const [c] = buildCaveChambers(
+          [skill],
+          { [`sk:${skill}`]: { box: 5 } } as never,
+          mulberry32(seed),
+        );
+        if (!c) throw new Error(`${skill} s${seed}: no chamber`);
+        expect(c.steps, `${skill} s${seed}`).toHaveLength(2);
+        const { big, small } = c.item.story.params as { big: number; small: number };
+        c.steps.forEach((step, stepIndex) => {
+          const want = step.prompt.key.startsWith('askMore')
+            ? `${big} − ${small} = ?`
+            : `${big} : ${small} = ?`;
+          expect(
+            caveHintText(cs, 3, c, stepIndex),
+            `${skill} s${seed} step ${stepIndex} ${step.prompt.key}`,
+          ).toContain(want);
+        });
+      }
+  });
 });

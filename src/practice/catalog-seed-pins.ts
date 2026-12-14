@@ -5,8 +5,8 @@
 // and expr-brackets (convenient).
 // Re-pinned in M1 (question-variety plan): the 7 reasoning forms above gained a second
 // situation (div-rem-floor, pattern-add, pattern-sub, pattern-skip-count, expr-order,
-// expr-brackets, choose-all-correct). tf-explain is NOT in M1's scope (R312/R313: it
-// already meets the M0 threshold) and keeps its old pin. expr-choose-sign has no pin:
+// expr-brackets, choose-all-correct). tf-explain is NOT in M1's scope (it already
+// has enough question variety) and keeps its old pin. expr-choose-sign has no pin:
 // it is in NEW_IN_PHASE_9 in catalog-seed-equal.test.ts.
 // Re-pinned in M4 (question-variety plan): the meas-len-* forms except
 // meas-len-add-sub gained a measured-object situation (one pickForm draw).
@@ -33,13 +33,15 @@
 // Re-pinned for reasoning realism (containers and hints): pick-expression traps never equal the right
 // value, chairs/packing frames ask with their own verb first, basket statements hold
 // fruit only at most 40, boxes hold at most their cap and gift boxes at most 20.
+// Re-pinned for box nouns: a ball never goes in a box, so the packing stories draw
+// from a pool without balls (div-rem-floor, unknown-mul-div-wp).
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-times-then-add': 'ddcdb92f',
   'wp-divide-then-add': '6198fdd2', // owner-range table: named child holds at most 40
   'wp-more-less-then-total': '417543fd', // owner-range table: named child holds at most 40
   'wp-unit-then-times': 'c6a56ccf',
   'wp-times-compare': 'd5dbc311',
-  'div-rem-floor': '0b604752',
+  'div-rem-floor': '2b983491',
   'div-rem-ceil': 'ffa10b48',
   'unknown-add-sub': '5a415336',
   'unknown-mul-div': '962287cd',
@@ -74,7 +76,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'meas-area-square': '989d23e1',
   'meas-wp-fence': 'bc32903a',
   'unknown-add-sub-wp': 'a91457ad',
-  'unknown-mul-div-wp': '9c1b557f',
+  'unknown-mul-div-wp': '858f94d4',
   'geo-midpoint-length': '5cfe02cf',
   'wp-times-then-sub': 'd8f6b49e', // owner-range table: named child holds at most 40
   'wp-divide-then-sub': '7036a8be', // owner-range table: named child holds at most 40

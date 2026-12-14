@@ -20,8 +20,8 @@ import { pickName, reasoningItem, ref } from './reasoning-distractors';
 import type { Misconception } from './reasoning-types';
 
 /** Story key for two blanks: the name follows the BLANK order (left to right as
- * written), so the story can always tell the first blank's event first. R319:
- * the old group-first names made the story tell the second blank's event first
+ * written), so the story can always tell the first blank's event first: the
+ * old group-first names made the story tell the second blank's event first
  * in 21% of tier-3 stories, and the same key served two shapes with different
  * roles for x and z. (x, y, r) is still the first-computed group. */
 const OP_NAME: Record<Sign, 'Add' | 'Sub' | 'Mul' | 'Div'> = {
@@ -35,31 +35,30 @@ export function twoBlanks(rng: Rng, tier: SkillTier, story: boolean) {
   let nums = [4, 5, 3];
   let ops: Sign[] = ['+', '×'];
   let target = 19;
-  // R322: the two signs are drawn ONCE before the retry loop (same reason as
-  // N1 in singleBlank — a rejected draw must not redraw the signs, or the 16
+  // The two signs are drawn ONCE before the retry loop (same reason as in
+  // singleBlank — a rejected draw must not redraw the signs, or the 16
   // sign pairs drift and the rarest pair starves).
   const tryOps = [pick(rng, SIGNS), pick(rng, SIGNS)] as [Sign, Sign];
   for (let t = 0; t < 1000; t++) {
     const tryNums = [randInt(rng, 2, 20), randInt(rng, 2, 9), randInt(rng, 2, 9)];
     const { value, parts } = evaluate(tryNums, tryOps);
     if (!whole(value) || !parts.every(whole)) continue;
-    // R321 NB1: in a SubDiv story the child packs {n1} of their {n0} items
+    // In a SubDiv story the child packs {n1} of their {n0} items
     // into boxes and gives one box away, so the packed amount must not exceed
     // what they have — otherwise the story divides more than the child owns.
     if (tryOps[0] === '−' && tryOps[1] === ':' && (tryNums[1] as number) > (tryNums[0] as number))
       continue;
-    // R322 B3: a tier-3 child does not own more than ~40 of one thing, so a
-    // story keeps the intermediate amount and the answer at or below 40
-    // (the bare form keeps the full range). R322 (d): a story never ends
-    // with "còn lại 0".
+    // A tier-3 child does not own more than ~40 of one thing, so a story
+    // keeps the intermediate amount and the answer at or below 40 (the bare
+    // form keeps the full range). A story never ends with "còn lại 0".
     if (story && ((parts[0] as number) > 40 || value > 40)) continue;
     if (story && value < 1) continue;
-    // R323 nit: a two-blank Mul story opens with "{who} has {x} boxes" where
+    // A two-blank Mul story opens with "{who} has {x} boxes" where
     // x is the first operand (up to 20); a child does not pack 20 boxes.
     if (story && tryOps[0] === '×' && (tryNums[0] as number) > 10) continue;
     // "Cả nhóm có 2 bạn, kể cả bạn …" is the child and one friend, not a group.
     if (story && tryOps[0] === '×' && tryOps[1] === '×' && (tryNums[2] as number) < 3) continue;
-    // R322 N2: every sharing in a story gives at least 2 per friend/box.
+    // Every sharing in a story gives at least 2 per friend/box.
     // A division result is the intermediate amount when the division is the
     // first blank or computes first, otherwise the answer.
     const divResults: number[] = [];
@@ -105,8 +104,8 @@ export function twoBlanks(rng: Rng, tier: SkillTier, story: boolean) {
       r,
       z,
       target,
-      // R321: every two-blank story packs the noun into boxes at some point,
-      // so the noun always comes from BOX_NOUNS (no flowers or books).
+      // Every two-blank story packs the noun into boxes at some point,
+      // so the noun always comes from BOX_NOUNS (no flowers, books or balls).
       item: pick(rng, nounsWithinCap(BOX_NOUNS, held)),
       text,
     }),
