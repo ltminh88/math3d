@@ -16,26 +16,32 @@ import { MM_PER_UNIT } from './length-units';
 export const measLenAddSubTier1 = (rng: Rng, tier: SkillTier, add: boolean): LengthItem => {
   // Same unit, number step: the operation itself is the lesson.
   const unit = pick(rng, ['m', 'dm', 'cm'] as const);
-  const max = unit === 'm' ? 5 : 9;
+  // A centimetre story starts at 10 cm: no thread a child holds is 2 cm long.
+  const min = unit === 'cm' ? 10 : 2;
+  const max = unit === 'm' ? 5 : unit === 'cm' ? 20 : 9;
   const per = MM_PER_UNIT[unit];
-  let a = randInt(rng, 2, max);
+  let a = randInt(rng, min, max);
   // R301: a subtraction leaves at least a quarter of the original.
   // R302: the joined piece is at least a fifth of the original.
+  // A joined piece is at least 50 mm and a cut piece at least 30 mm —
+  // nobody joins or cuts a 1 cm scrap of thread.
+  const joinLo = Math.max(Math.ceil(50 / per), Math.ceil(a / 5));
+  const cutLo = Math.ceil(30 / per);
   let b = add
-    ? randInt(rng, Math.max(1, Math.ceil(a / 5)), max)
-    : randInt(rng, 1, Math.max(1, Math.floor((3 * a) / 4)));
+    ? randInt(rng, joinLo, max)
+    : randInt(rng, cutLo, Math.max(cutLo, Math.floor((3 * a) / 4)));
   if (add) {
     // R302: the joined length still fits the object's true range —
     // redraw while no add object fits both the start and the total.
     let guard = 0;
     while (addFittingObjects(a * per, (a + b) * per).length === 0 && guard < 100) {
-      a = randInt(rng, 2, max);
-      b = randInt(rng, Math.max(1, Math.ceil(a / 5)), max);
+      a = randInt(rng, min, max);
+      b = randInt(rng, Math.max(Math.ceil(50 / per), Math.ceil(a / 5)), max);
       guard += 1;
     }
     if (addFittingObjects(a * per, (a + b) * per).length === 0) {
-      a = 2;
-      b = 1;
+      a = min;
+      b = unit === 'cm' ? 5 : 1;
     }
   }
   const answer = add ? a + b : a - b;

@@ -3,6 +3,7 @@
 // the hint button and the Next button; the widget only reports taps and
 // paints its own states (correct / wrong / revealed / gloss).
 import type { EnglishItem } from '../../english/english-types';
+import { mountCasePairBoard } from './case-pair-board';
 import { mountColorByTextBoard } from './color-by-text-board';
 import { glossesFor, speakTextFor } from './english-item-text';
 import { kindTraits } from './english-kind-traits';
@@ -87,5 +88,7 @@ function mountKind(
       return mountPlaceStickerBoard(item, hooks, options);
     case 'color-by-text':
       return mountColorByTextBoard(item, hooks, options);
+    case 'case-pair':
+      return mountCasePairBoard(item, hooks, options);
   }
 }

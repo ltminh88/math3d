@@ -17,17 +17,28 @@
 // fit a box; fraction-wp names only food in its eat story (one child eats two or three,
 // folded from the drawn share) and nothing alive in its pack story. No draw is added or
 // removed, so everything else in these items is as before.
+// Re-pinned for everyday realism: thread/packet/class amounts, tile and
+// cup/button/coin naming, syrup spoonfuls, each-price and named-receiver
+// wordings move geo-solid-parts, meas-ruler-read, meas-mm-convert,
+// meas-gram, meas-ml, meas-area-square, meas-gram-calc,
+// meas-temperature-compare, meas-area-equal, fraction-of-set-number,
+// fraction-wp, money-wp, meas-len-ladder, meas-len-convert,
+// meas-len-compare, meas-len-order, meas-len-choose-unit, meas-len-mixed
+// and meas-len-add-sub; nothing else moves.
 // Re-pinned for word-problem realism: the reasoning stories name no live animal and draw
 // each noun within what one child holds of it (cakes and balls 10, big fruit 20), give
 // classes, shops, desks and baskets their own ranges, move 30+ big fruit and a 40+
 // count-down into crates, cut the rope in metres, let the family eat food only and give
 // the add frames their own last question.
+// Re-pinned for reasoning realism (containers and hints): pick-expression traps never equal the right
+// value, chairs/packing frames ask with their own verb first, basket statements hold
+// fruit only at most 40, boxes hold at most their cap and gift boxes at most 20.
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
-  'wp-times-then-add': 'ea558023',
-  'wp-divide-then-add': 'b50b6652', // owner-range table: named child holds at most 40
-  'wp-more-less-then-total': 'dacc2619', // owner-range table: named child holds at most 40
-  'wp-unit-then-times': '1a5184ec',
-  'wp-times-compare': 'e712b11d',
+  'wp-times-then-add': 'ddcdb92f',
+  'wp-divide-then-add': '6198fdd2', // owner-range table: named child holds at most 40
+  'wp-more-less-then-total': '417543fd', // owner-range table: named child holds at most 40
+  'wp-unit-then-times': 'c6a56ccf',
+  'wp-times-compare': 'd5dbc311',
   'div-rem-floor': '0b604752',
   'div-rem-ceil': 'ffa10b48',
   'unknown-add-sub': '5a415336',
@@ -37,10 +48,10 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'pattern-skip-count': 'b78809d8',
   'expr-order': '2017dfa3',
   'expr-brackets': '401adf3a',
-  'expr-from-story': 'd720df08',
-  'choose-all-correct': 'bd6289fc',
+  'expr-from-story': 'c37ff0ef',
+  'choose-all-correct': '50433e2f',
   'tf-explain': 'aedc1089',
-  'wp-difference-compare': '3031c902',
+  'wp-difference-compare': '809d18cc',
   'geo-midpoint': '1bfa994b',
   'geo-circle-parts': 'dc5be7b8',
   'geo-radius-diameter': 'a1a7ebf2',
@@ -49,28 +60,28 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'geo-shape-classify': '1483091c',
   'geo-shape-count': 'e0ec6bf2',
   'geo-solid-identify': 'abbeb56f',
-  'geo-solid-parts': '54cf96fc',
-  'meas-ruler-read': '862f1c8e',
-  'meas-mm-convert': 'a2b21d12',
-  'meas-gram': '37e2008b',
-  'meas-ml': 'ac2e1f61',
+  'geo-solid-parts': 'e0389a83',
+  'meas-ruler-read': 'fdda3052',
+  'meas-mm-convert': '3d1ff3e1',
+  'meas-gram': '335e6c68',
+  'meas-ml': '24cd8ba3',
   'meas-temperature': 'c16f4de2',
   'meas-perimeter-polygon': 'ed3c1269',
   'meas-perimeter-rect': '82a9528a',
   'meas-perimeter-square': '990f4673',
   'meas-area-count': 'af37b0d8',
   'meas-area-rect': '0e066df1',
-  'meas-area-square': '9c031cad',
+  'meas-area-square': '989d23e1',
   'meas-wp-fence': 'bc32903a',
   'unknown-add-sub-wp': 'a91457ad',
   'unknown-mul-div-wp': '9c1b557f',
   'geo-midpoint-length': '5cfe02cf',
-  'wp-times-then-sub': '27748030', // owner-range table: named child holds at most 40
-  'wp-divide-then-sub': '1a452fd7', // owner-range table: named child holds at most 40
-  'meas-gram-calc': 'dd39febf',
+  'wp-times-then-sub': 'd8f6b49e', // owner-range table: named child holds at most 40
+  'wp-divide-then-sub': '7036a8be', // owner-range table: named child holds at most 40
+  'meas-gram-calc': '4fbf7b0e',
   'meas-ml-calc': '881a1499',
-  'meas-temperature-compare': '0d566db5',
-  'meas-area-equal': 'ebd7fb08',
+  'meas-temperature-compare': 'cb2b33e3',
+  'meas-area-equal': '6c2906d0',
   'num-read-write-1000': 'f319fda4',
   'num-place-value-1000': '75a36604',
   'num-neighbors-1000': 'b503aad9',
@@ -97,8 +108,8 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'fraction-shaded': '9f5f164f',
   'fraction-pick-picture': 'a0593e58',
   'fraction-of-set-circle': '762f2f01',
-  'fraction-of-set-number': '2ec91d47',
-  'fraction-wp': '92c46e09', // owner-range table: share/give name nothing alive
+  'fraction-of-set-number': '4b00a4e0',
+  'fraction-wp': 'bae752b1', // owner-range table: share/give name nothing alive
   'clock-read-hour-half': 'ddaf8034',
   'clock-read-5min': 'db36d9a0',
   'clock-read-minute': 'ab62a170',
@@ -116,7 +127,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'money-exchange': '59204b1d',
   'money-change-back': '5d707a8e',
   'money-pick-notes': '9f88a31a',
-  'money-wp': '0b41a270',
+  'money-wp': '2968900a',
   'tally-count': '4389259d',
   'table-read': 'ae986990',
   'table-max-min': '67c1ab65',
@@ -124,14 +135,14 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'table-fill-missing': 'f1a4d9bb',
   'chance-bag': '3f4304c4',
   'chance-dice': '952af86f',
-  'meas-len-ladder': '866906d2',
-  'meas-len-convert': '8a4747c0',
+  'meas-len-ladder': '95c3e7f5',
+  'meas-len-convert': 'ad2b3ba8',
   'meas-len-convert-far': 'f75f8c9a',
-  'meas-len-compare': 'f1418efe',
-  'meas-len-order': 'c4cfe087',
-  'meas-len-choose-unit': '81e33e6b',
-  'meas-len-mixed': '64e2e2d9',
-  'meas-len-add-sub': '6df03b12',
+  'meas-len-compare': '86f46f77',
+  'meas-len-order': 'e84b7a4c',
+  'meas-len-choose-unit': 'fff45042',
+  'meas-len-mixed': '3b9b3c9f',
+  'meas-len-add-sub': 'ada2cf11',
   'geo-polyline-length': '57d11491',
   'geo-collinear': '20c45f17',
 };

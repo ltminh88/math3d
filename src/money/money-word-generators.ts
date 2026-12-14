@@ -101,7 +101,7 @@ export const moneyWp: MoneyGenerator = (rng, tier) => {
     ];
     const step =
       form === 'save'
-        ? moneyChoiceStep(rng, ref('askSaveTotal', { name }), total, candidates)
+        ? moneyChoiceStep(rng, ref('askSaveTotal', { name, count }), total, candidates)
         : moneyChoiceStep(rng, ref('askWpTotal', { name }), total, candidates);
     return moneyItem(
       'money-wp',

@@ -47,6 +47,8 @@ function supportedAt(slot: EnglishScriptSlot, stage: number): boolean {
       return stage >= PLACE_STICKER_FIRST_STAGE;
     case 'en-lwb-color-by-text':
       return stage >= COLOR_BY_TEXT_FIRST_STAGE;
+    case 'en-lwb-case-pair':
+      return [4, 7, 10].includes(stage);
     default:
       return true;
   }
@@ -140,11 +142,16 @@ describe('LOOK workbook stage scripts', () => {
     ]);
   });
 
-  it('a review stage has two word searches, two spellings and one first-letter round', () => {
+  it('a review stage has two word searches, spellings and one first-letter round', () => {
     for (const stage of REVIEW_STAGES) {
       const count = (kind: string) => scriptOf(stage).filter((s) => s.kind === kind).length;
       expect(count('word-search'), `stage ${stage}`).toBe(2);
-      expect(scriptOf(stage).filter((s) => s.skillId === 'en-lwb-spell')).toHaveLength(2);
+      // Reviews 1-3 give one of the two spelling rounds to case-pair.
+      const casePair = [4, 7, 10].includes(stage);
+      expect(scriptOf(stage).filter((s) => s.skillId === 'en-lwb-spell')).toHaveLength(
+        casePair ? 1 : 2,
+      );
+      expect(count('case-pair'), `stage ${stage}`).toBe(casePair ? 1 : 0);
       expect(count('letter-pick')).toBe(1);
       expect(count('true-false')).toBe(2);
       expect(count('read-and-answer')).toBe(1);

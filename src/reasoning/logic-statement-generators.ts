@@ -1,6 +1,8 @@
 // True/false statements (KNTT T1 B25, B38, B39): a remainder, an expression value, "gấp mấy lần",
 // "hơn bao nhiêu". A false statement always carries the misconception that produced it.
 // choose-all-correct: tick every true statement of four; tf-explain: Đúng/Sai, then fix it.
+
+import { BOX_ITEM_MAX, itemsWithin } from '../arithmetic/word-problem-noun-pools';
 import { pick, type Rng, randInt, shuffle } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { type FormOption, pickForm } from '../practice/item-form-picker';
@@ -8,6 +10,7 @@ import { BOX_NOUNS } from './div-rem-contexts';
 import { reasoningItem, ref } from './reasoning-distractors';
 import { MAX_NUMBER, REMAINDER_DIVISORS, TIER_RANGES } from './reasoning-ranges';
 import type { ChoiceOption, Misconception, PromptRef, ReasoningGenerator } from './reasoning-types';
+import { BASKET_MAX, BASKET_NOUNS } from './word-problem-compare-contexts';
 
 type Kind = 'rem' | 'times' | 'more' | 'eq';
 
@@ -39,9 +42,14 @@ function remStatement(rng: Rng, tier: SkillTier, truth: boolean, worded: boolean
   const fix = { prompt: ref('fixRem', { total, per }), answer: r };
   const shown = truth ? { q, r } : { q: q - 1, r: r + per };
   const label = worded
-    ? // R321: the worded statements pack the noun into a box or a basket, so
-      // they draw from BOX_NOUNS (no flowers or books in a box or a basket).
-      ref('stmtRemWords', { total, per, ...shown, item: pick(rng, BOX_NOUNS) })
+    ? // The worded statement packs the noun into a box, so it stays within the
+      // box cap for that noun (a ball never goes in a box).
+      ref('stmtRemWords', {
+        total,
+        per,
+        ...shown,
+        item: pick(rng, itemsWithin(BOX_NOUNS, per, BOX_ITEM_MAX)),
+      })
     : ref('stmtRem', { total, per, ...shown });
   return truth ? { label, truth, fix } : { label, truth, misconception: 'remainder-too-big', fix };
 }
@@ -57,13 +65,14 @@ function compareStatement(
     rng,
     TIER_RANGES[tier].factors.filter((f) => f > 2),
   );
-  const small = randInt(rng, 2, Math.floor(MAX_NUMBER / n));
+  // A worded statement puts the things in a basket (rổ): fruit only, at most 40.
+  const small = randInt(rng, 2, worded ? Math.floor(BASKET_MAX / n) : Math.floor(MAX_NUMBER / n));
   const big = small * n;
   if (kind === 'times') {
     const fix = { prompt: ref('fixTimes', { big, small }), answer: n };
     const shown = truth ? n : big - small;
     const label = worded
-      ? ref('stmtTimesWords', { big, small, n: shown, item: pick(rng, BOX_NOUNS) })
+      ? ref('stmtTimesWords', { big, small, n: shown, item: pick(rng, BASKET_NOUNS) })
       : ref('stmtTimes', { big, small, op: truth ? ':' : '−', n: shown });
     return truth
       ? { label, truth, fix }
@@ -72,7 +81,7 @@ function compareStatement(
   const fix = { prompt: ref('fixMore', { big, small }), answer: big - small };
   const shown = truth ? big - small : n;
   const label = worded
-    ? ref('stmtMoreWords', { big, small, d: shown, item: pick(rng, BOX_NOUNS) })
+    ? ref('stmtMoreWords', { big, small, d: shown, item: pick(rng, BASKET_NOUNS) })
     : ref('stmtMore', { big, small, op: truth ? '−' : ':', d: shown });
   return truth
     ? { label, truth, fix }

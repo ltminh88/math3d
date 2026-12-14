@@ -1,5 +1,6 @@
 // Item shapes of the LOOK workbook's larger kinds: find the words in a letter grid, build a
-// sentence from word cards, put a sticker in the commanded place, and color a thing by text.
+// sentence from word cards, put a sticker in the commanded place, color a thing by text, and
+// pair an uppercase letter with its lowercase.
 import type {
   EnglishItemKind,
   EnglishItemSource,
@@ -108,6 +109,19 @@ export interface ColorByTextItem {
   readonly objects: readonly EnglishPictureChoice[];
   readonly answerColor: number;
   readonly answerObject: number;
+}
+
+/** See one uppercase letter, tap its lowercase among four, then tap Check. */
+export interface CasePairItem {
+  readonly kind: 'case-pair';
+  readonly skillId: EnglishSkillId;
+  readonly source: EnglishItemSource;
+  readonly prompt: string;
+  /** The lowercase target letter; the board shows its uppercase. */
+  readonly letter: string;
+  readonly keyWord: string;
+  readonly choices: readonly string[];
+  readonly answer: number;
 }
 
 /** A true/false card: one picture ("It's a kite.") or a row ("There are three cows."). */

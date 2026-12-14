@@ -33,7 +33,7 @@ const vi = {
   item_mango: 'quả xoài',
   item_chicken: 'con gà',
   item_eraser: 'cục tẩy',
-  item_crayon: 'bút sáp',
+  item_crayon: 'cây bút sáp',
   recognizeStory: 'Nhìn tờ tiền.',
   askRecognize: 'Tờ tiền này là bao nhiêu đồng?',
   totalStory: 'Có các tờ tiền sau đây.',
@@ -50,7 +50,7 @@ const vi = {
   wpBuyStory: '{name} mua {count} {item}. Mỗi {item} giá {price} đồng.',
   askWpTotal: 'Hỏi {name} phải trả bao nhiêu đồng?',
   wpTwoStory:
-    '{name} mua {count1} {item1} giá {price1} đồng và {count2} {item2} giá {price2} đồng.',
+    '{name} mua {count1} {item1}, mỗi {item1} giá {price1} đồng, và {count2} {item2}, mỗi {item2} giá {price2} đồng.',
   wpLeftStory: '{name} có {have} đồng. {name} mua {count} {item}. Mỗi {item} giá {price} đồng.',
   askWpLeft: '{name} còn lại bao nhiêu đồng?',
   // M2 second situations (money-strings-extra.ts).

@@ -4,6 +4,13 @@
   display: none;
 }
 
+/* The "new version" prompt would cover the question and invite a reload that drops the
+   run. Hidden only by the shell class, so a prompt shown during a level is still waiting
+   when the child is back in the world. */
+.game-shell.in-level .sw-update-prompt {
+  display: none;
+}
+
 .level-layer {
   position: absolute;
   inset: 0;

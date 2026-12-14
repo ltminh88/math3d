@@ -82,12 +82,16 @@ function bagHint(rung: HintRung, item: ReasoningItem, stepKey: string, part: str
     }
     case 'pickExpr':
       if (rung === 2) return spec('hintStoryRead');
-      return item.story.key === 'exprStoryShare'
-        ? spec('hintStoryShare', { n: p.n ?? 0 })
+      if (item.story.key === 'exprStoryShareFriends')
+        return spec('hintStoryShareFriends', { n: p.n ?? 0 });
+      if (item.story.key === 'exprStoryShare') return spec('hintStoryShare', { n: p.n ?? 0 });
+      return item.story.key === 'exprStoryBox'
+        ? spec('hintStoryBox', { n: p.n ?? 0, p: p.p ?? 0 })
         : spec('hintStoryEat', { n: p.n ?? 0, p: p.p ?? 0 });
     case 'askLeftOver':
       return rung === 2 ? spec('hintLeftOverRule') : work(`${partValue} − ${p.e}`);
     case 'askEach':
+    case 'askEachFriend':
       return rung === 2 ? spec('hintEachRule') : work(`${partValue} : ${p.n}`);
     default:
       return spec('hint1');

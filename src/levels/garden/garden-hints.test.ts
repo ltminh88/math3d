@@ -80,6 +80,92 @@ describe('garden hint ladder', () => {
     });
   });
 
+  it('a friends-share story gets the share hint, not the eat hint', () => {
+    const pickExprIndex = (it: ReasoningItem): number =>
+      playableSteps(it).findIndex((s) => s.prompt.key === 'pickExpr');
+    let friends: ReasoningItem | undefined;
+    let classes: ReasoningItem | undefined;
+    let eat: ReasoningItem | undefined;
+    for (let seed = 0; seed < 200 && (!friends || !classes || !eat); seed++) {
+      const tier3 = buildGardenItem('expr-from-story', mulberry32(seed), 3);
+      if (tier3.story.key === 'exprStoryShareFriends') friends = tier3;
+      if (tier3.story.key === 'exprStoryShare') classes = tier3;
+      const tier2 = buildGardenItem('expr-from-story', mulberry32(seed), 2);
+      if (tier2.story.key === 'exprStoryEat' || tier2.story.key === 'exprStoryBox') eat = tier2;
+    }
+    expect(friends, 'a friends-share item in 200 seeds').toBeDefined();
+    expect(classes, 'a class-share item in 200 seeds').toBeDefined();
+    expect(eat, 'an eat item in 200 seeds').toBeDefined();
+    expect(
+      gardenHintSpec(3, friends as ReasoningItem, pickExprIndex(friends as ReasoningItem)),
+    ).toEqual({
+      key: 'hintStoryShareFriends',
+      vars: { n: friends?.story.params?.n ?? 0 },
+    });
+    expect(
+      gardenHintSpec(3, classes as ReasoningItem, pickExprIndex(classes as ReasoningItem)),
+    ).toEqual({
+      key: 'hintStoryShare',
+      vars: { n: classes?.story.params?.n ?? 0 },
+    });
+    expect(gardenHintSpec(3, eat as ReasoningItem, pickExprIndex(eat as ReasoningItem)).key).toBe(
+      'hintStoryEat',
+    );
+  });
+
+  it('sharing between friends: every rung above 1 helps with the sharing step', () => {
+    let friends: ReasoningItem | undefined;
+    let classes: ReasoningItem | undefined;
+    for (let seed = 0; seed < 200 && (!friends || !classes); seed++) {
+      const tier3 = buildGardenItem('expr-from-story', mulberry32(seed), 3);
+      if (tier3.story.key === 'exprStoryShareFriends') friends = tier3;
+      if (tier3.story.key === 'exprStoryShare') classes = tier3;
+    }
+    expect(friends, 'a friends-share item in 200 seeds').toBeDefined();
+    expect(classes, 'a class-share item in 200 seeds').toBeDefined();
+    for (const [shared, key] of [
+      [friends, 'askEachFriend'],
+      [classes, 'askEach'],
+    ] as const) {
+      const it3 = shared as ReasoningItem;
+      const index = playableSteps(it3).findIndex((s) => s.prompt.key === key);
+      expect(index, key).toBeGreaterThanOrEqual(0);
+      const total = it3.work[0] as number;
+      const n = it3.story.params?.n as number;
+      expect(gardenHintSpec(2, it3, index)).toEqual({ key: 'hintEachRule', vars: {} });
+      for (const rung of [3, 4] as const)
+        expect(gardenHintSpec(rung, it3, index)).toEqual({
+          key: 'hintWork',
+          vars: { calc: `${total} : ${n} = ?` },
+        });
+    }
+  });
+
+  it('a boxes story gets the boxes hint, a bags story keeps the bags hint', () => {
+    let box: ReasoningItem | undefined;
+    let bag: ReasoningItem | undefined;
+    for (let seed = 0; seed < 200 && (!box || !bag); seed++) {
+      const tier2 = buildGardenItem('expr-from-story', mulberry32(seed), 2);
+      if (tier2.story.key === 'exprStoryBox') box = tier2;
+      if (tier2.story.key === 'exprStoryEat') bag = tier2;
+    }
+    expect(box, 'a boxes item in 200 seeds').toBeDefined();
+    expect(bag, 'a bags item in 200 seeds').toBeDefined();
+    for (const [storyItem, key] of [
+      [box, 'hintStoryBox'],
+      [bag, 'hintStoryEat'],
+    ] as const) {
+      const it2 = storyItem as ReasoningItem;
+      const index = playableSteps(it2).findIndex((s) => s.prompt.key === 'pickExpr');
+      expect(index).toBeGreaterThanOrEqual(0);
+      expect(gardenHintSpec(3, it2, index)).toEqual({
+        key,
+        vars: { n: it2.story.params?.n ?? 0, p: it2.story.params?.p ?? 0 },
+      });
+      expect(gardenHintSpec(4, it2, index).key).toBe(key);
+    }
+  });
+
   it('no rung ever states the answer of the step it helps with', () => {
     for (const id of GARDEN_SKILLS) {
       for (const tier of [1, 2, 3] as const) {

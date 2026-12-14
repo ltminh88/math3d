@@ -61,4 +61,41 @@ describe('reasoningHint', () => {
     expect(reasoningHint(item, 3, 0)).toContain(`${a} × ${n} = ?`);
     expect(reasoningHint(item, 3, 1)).toContain(`${first.answer} + ${a} = ?`);
   });
+
+  it('chairs and packing first steps show the multiplication, not the total', () => {
+    for (const key of ['askOtherChairs', 'askOtherPacked']) {
+      const item = {
+        skillId: 'wp-times-then-add',
+        tier: 1 as const,
+        story: { key: 'wp', params: { a: 6, n: 4 } },
+        steps: [
+          { kind: 'number' as const, prompt: { key }, answer: 24 },
+          { kind: 'number' as const, prompt: { key: 'askBoth' }, answer: 30 },
+        ],
+        work: [24, 30],
+      };
+      expect(reasoningHint(item, 3, 0)).toContain('Bước này: 6 × 4 = ?');
+      expect(reasoningHint(item, 3, 0)).not.toContain('rồi cộng thêm');
+    }
+  });
+
+  it('times-compare tier 3: the "how many more" step hints subtraction, the "how many times" step division', () => {
+    let checked = 0;
+    for (let seed = 0; seed < 200; seed++) {
+      const item = reasoningItemForSkill('wp-times-compare', mulberry32(seed), 3);
+      const steps = playableSteps(item);
+      expect(steps[0]?.prompt.key.startsWith('askMore')).toBe(true);
+      expect(steps[1]?.prompt.key.startsWith('askTimes')).toBe(true);
+      const { big, small } = item.story.params as { big: number; small: number };
+      const moreHint = reasoningHint(item, 3, 0);
+      expect(moreHint).toContain('Hỏi “nhiều hơn bao nhiêu” thì lấy số lớn trừ đi số bé.');
+      expect(moreHint).toContain(`Bước này: ${big} − ${small} = ?`);
+      expect(moreHint).not.toContain('không làm phép trừ');
+      const timesHint = reasoningHint(item, 3, 1);
+      expect(timesHint).toContain('không làm phép trừ');
+      expect(timesHint).toContain(`Bước này: ${big} : ${small} = ?`);
+      checked++;
+    }
+    expect(checked).toBe(200);
+  });
 });

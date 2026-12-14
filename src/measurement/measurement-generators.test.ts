@@ -529,6 +529,12 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
     expect(values(i)).toEqual([r, 2 * r, side]);
     expect(side * side).toBe(2 * r);
   },
+  squareFromRectPaper: (i) => {
+    const r = p(i, 'a') * p(i, 'b');
+    const side = values(i)[2] as number;
+    expect(values(i)).toEqual([r, 2 * r, side]);
+    expect(side * side).toBe(2 * r);
+  },
   // Phase 5 from-perimeter: the perimeter is given, the side then the area.
   squareFromPerim: (i) => {
     const s = p(i, 'p') / 4;
@@ -723,7 +729,7 @@ describe('measurement generators', () => {
         'squareAreaTile',
         'squareAreaCard',
         'squareFromRect',
-        'squareFromRectTile',
+        'squareFromRectPaper',
         'squareFromPerim',
       ],
     };
@@ -788,9 +794,9 @@ describe('measurement generators', () => {
     // The egg share range is capped at 50 (reviewer: 40–60) so two eggs stay
     // ≤ 100, the skill's number cap.
     expect(PACKET_OBJECTS.map((o) => [o.item, o.lo, o.hi])).toEqual([
-      ['i:candyBag', 10, 90],
-      ['i:cookieBag', 10, 90],
-      ['i:seedBag', 10, 90],
+      ['i:candyBag', 30, 90],
+      ['i:cookieBag', 30, 90],
+      ['i:seedBag', 30, 90],
       ['i:noodleBag', 65, 85],
     ]);
     expect(SHARE_OBJECTS.map((o) => [o.item, o.lo, o.hi])).toEqual([

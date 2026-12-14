@@ -1,7 +1,8 @@
 // Length expressions with units (Math plan Phase 5): the `unit-expr` form of
 // `meas-len-add-sub` — two operations in one unit, two number steps. The mm
-// variant (a thread) adds then subtracts (multiples of 10, a + b ≤ 200 mm,
-// R297 — a thread hundreds of mm long is not a thread a child would hold);
+// variant (a thread) adds then subtracts (multiples of 10, a thread of
+// 100–200 mm, a joined piece of at least 50 mm, a cut piece of at least
+// 30 mm, the whole within 300 mm);
 // the cm variant joins two ropes then adds (each rope ≥ 10 cm, the joined
 // piece ≥ 10 cm, total ≤ 100, so the numbers stay child-sized). Both steps
 // are plain numbers — no choice options — so the form never offers a forced
@@ -14,13 +15,15 @@ import { type LengthItem, lengthItem, plainLadderScene } from './length-scene-ty
 export const lenUnitExprForm = (rng: Rng, tier: SkillTier): LengthItem => {
   const mm = rng() < 0.5;
   if (mm) {
-    const a = 10 * randInt(rng, 3, 12);
-    const b = 10 * randInt(rng, 1, Math.max(1, Math.floor((200 - a) / 10)));
-    // R302: the piece left is at least a quarter of the whole thread.
+    // A real thread: at least 100 mm to start, a joined piece of at least
+    // 50 mm and a cut piece of at least 30 mm, the whole within ~300 mm.
+    const a = 10 * randInt(rng, 10, 20);
+    const b = 10 * randInt(rng, 5, Math.max(5, Math.floor((300 - a) / 10)));
+    // The piece left is at least a quarter of the whole thread.
     const cMax = Math.min(Math.floor((a + b) / 10) - 1, Math.floor((3 * (a + b)) / 40));
-    let c = 10 * randInt(rng, 1, Math.max(1, cMax));
-    // R297: cutting off exactly the piece just joined is meaningless.
-    if (c === b) c = c > 10 ? c - 10 : 20;
+    let c = 10 * randInt(rng, 3, Math.max(3, cMax));
+    // Cutting off exactly the piece just joined is meaningless.
+    if (c === b) c = c > 30 ? c - 10 : c + 10;
     const story = ref('lenUnitExprMm', { a, b, c });
     const steps = [
       numberStep(ref('askLenExprThreadTotal'), a + b),
