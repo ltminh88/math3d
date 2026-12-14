@@ -9,6 +9,7 @@ import { tableQuestionFingerprint } from '../quiz/table-question-forms';
 import { type DailyQuizCallbacks, mountQuizItem, quizItemHtml } from './daily-quiz-item';
 import { openDialog } from './dialog';
 import type { PracticeRunState } from './practice-run-types';
+import { runItemNote } from './practice-run-types';
 
 /** Shows one table fact and wires its answers. `getRun` reads the live run. */
 export function renderQuizItemStep(
@@ -28,7 +29,7 @@ export function renderQuizItemStep(
     run.shown.push(fp);
     run.lastRun.record(fp);
   }
-  openDialog(title, quizItemHtml(question, run.alreadyCounted), run.kind);
+  openDialog(title, quizItemHtml(question, runItemNote(run)), run.kind);
   const missed = mountQuizItem(question, isLast, cb);
   run.current = { destroy: () => {}, missed };
 }

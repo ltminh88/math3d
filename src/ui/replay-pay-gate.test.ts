@@ -49,7 +49,7 @@ describe('replay half pay per run', () => {
     const key = levelPlayKey('field', 1);
     expect(await playRun(store, key, at(noon(0)), 2)).toBe(10);
     expect(await playRun(store, key, at(noon(0)), 2)).toBe(4);
-    expect(await playRun(store, key, at(noon(0) + 3_600_000), 1)).toBe(2);
+    expect(await playRun(store, key, at(noon(0) + 3_600_000), 1)).toBe(0);
     store.close();
   });
 

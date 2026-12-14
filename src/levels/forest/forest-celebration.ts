@@ -1,6 +1,8 @@
 // End of the run, drawn inside the level overlay (not a world dialog): the recovered completion
 // medal, VLM's thanks, the round rewards and "Về cổng", which ends the level as completed.
+
 import { tc } from '../../i18n/common-strings';
+import { trp } from '../../ui/replay-pay-strings';
 import type { ForestStrings } from './forest-strings';
 
 export function showForestCelebration(
@@ -24,7 +26,8 @@ export function showForestCelebration(
   (card.querySelector('.forest-done__line strong') as HTMLElement).textContent =
     `${tc('guideName')}:`;
   (card.querySelector('.forest-done__line span') as HTMLElement).textContent = ts('doneLine');
-  (card.querySelector('.completion-rewards') as HTMLElement).textContent = ts('doneScore', earned);
+  (card.querySelector('.completion-rewards') as HTMLElement).textContent =
+    earned.coins > 0 ? ts('doneScore', earned) : trp('doneXpOnly', earned);
   if (bonus) {
     const line = document.createElement('p');
     line.className = 'completion-rewards forest-bonus';

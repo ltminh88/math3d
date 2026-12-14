@@ -2,7 +2,9 @@
 // completion medal, the run's stars, VLM's words, the rewards and "Về cổng", which ends the
 // level as completed (the host adds the one-time completion bonus; the quest card then shows
 // its next quest).
+
 import { tc } from '../../i18n/common-strings';
+import { trp } from '../../ui/replay-pay-strings';
 import type { MarketStrings } from './market-strings';
 
 export function showMarketCelebration(
@@ -44,7 +46,8 @@ export function showMarketCelebration(
   } else {
     card.querySelector('.market-done__line')?.remove();
   }
-  (card.querySelector('.completion-rewards') as HTMLElement).textContent = cs('doneScore', earned);
+  (card.querySelector('.completion-rewards') as HTMLElement).textContent =
+    earned.coins > 0 ? cs('doneScore', earned) : trp('doneXpOnly', earned);
   if (bonus) {
     const line = document.createElement('p');
     line.className = 'completion-rewards market-bonus';

@@ -29,8 +29,8 @@ import { mountWidget } from './english-widget-mount';
 
 export type { EnglishDailyItemCallbacks } from './english-daily-item-hooks';
 /** Body HTML for the item: the shared daily chrome with the English badge. */
-export function englishItemHtml(index: number, total: number, alreadyCounted: boolean): string {
-  return skillItemHtml(index, total, alreadyCounted, `🇬🇧 ${tei('dailyBadge')}`);
+export function englishItemHtml(index: number, total: number, noteText: string | null): string {
+  return skillItemHtml(index, total, noteText, `🇬🇧 ${tei('dailyBadge')}`);
 }
 
 /** Mounts one English item in the open dialog; the caller owns the dialog itself. */

@@ -25,9 +25,20 @@ export interface DailyQuizCallbacks {
 }
 
 /** Body HTML for the item: an already-counted note, then the quiz dialog's rendering. */
-export function quizItemHtml(question: Question, alreadyCounted: boolean): string {
-  const note = alreadyCounted ? `<p class="daily-note">${td('alreadyDone')}</p>` : '';
+export function quizItemHtml(question: Question, noteText: string | null): string {
+  const note = noteText ? `<p class="daily-note">${noteText}</p>` : '';
   return `${note}${quizBodyHtml(question, { bridgeMode: false, bridge: 0, segments: BRIDGE_SEGMENTS })}`;
+}
+
+/** Which feedback line a correct answer gets: the coins line when the run
+ * pays, the next-time line only after two or more misses, else plain praise
+ * (a no-coins replay run still praises a first-try answer as first-try). */
+export function dailyQuizFeedbackKey(
+  coins: number,
+  wrongCount: number,
+): 'correctPaid' | 'correctNoCoins' | 'correctNoReward' {
+  if (coins > 0) return 'correctPaid';
+  return wrongCount >= 2 ? 'correctNoReward' : 'correctNoCoins';
 }
 
 /**
@@ -77,19 +88,22 @@ export function mountQuizItem(
         for (const b of document.querySelectorAll<HTMLButtonElement>('.answers .answer'))
           b.disabled = true;
         button.classList.add('correct');
-        // R285/R286: the feedback and the pop show the tiered reward actually
-        // paid — 2 coins on a second try, and no amount at the zero tier,
-        // only the gentle praise. The same questionReward the practice run
-        // pays from, so the pop and the wallet agree.
+        // The feedback and the pop show the tiered reward actually paid —
+        // 2 coins on a second try, and no amount at the zero tier. The line
+        // itself follows the misses, not the coins: a no-coins replay run
+        // still praises a first-try answer. The same questionReward the
+        // practice run pays from, so the pop and the wallet agree.
         const reward = questionReward(outcome(true), {
           xp: 0,
           coins: COINS_PER_CORRECT,
         });
-        const key = question.factKey.startsWith('div:') ? 'correctDiv' : 'correctMul';
+        const paidKey = question.factKey.startsWith('div:') ? 'correctDiv' : 'correctMul';
+        const feedbackKey = dailyQuizFeedbackKey(reward.coins, wrongAnswers.length);
         feedback(
-          reward.coins > 0
-            ? td(key, { solved: tableQuestionSolved(question), coins: reward.coins })
-            : td('correctNoReward', { solved: tableQuestionSolved(question) }),
+          td(feedbackKey === 'correctPaid' ? paidKey : feedbackKey, {
+            solved: tableQuestionSolved(question),
+            coins: reward.coins,
+          }),
           'success',
         );
         if (reward.coins > 0) {

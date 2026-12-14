@@ -122,7 +122,7 @@ function finishLessonRun(
   const coins = earned.coins;
   openDialog(
     tl('finishTitle', { n: lessonN }),
-    `<p class="dialog-copy">${tl('finishStars', { before: stars(starsBefore), after: stars(starsAfter) })}</p><p class="dialog-copy">${tl('finishCoins', { coins })}</p>${earned.replayHalf ? `<p class="dialog-copy">${trp('note')}</p>` : ''}<p class="dialog-copy">${tl('firstTryLine', { n: earned.firstTry, total: earned.total })}</p><div class="lesson-finish-buttons"><button type="button" class="secondary" id="lesson-replay">${tl('replay')}</button><button type="button" class="primary" id="lesson-back">${tl('backToPicker')}</button></div>`,
+    `<p class="dialog-copy">${tl('finishStars', { before: stars(starsBefore), after: stars(starsAfter) })}</p>${coins > 0 ? `<p class="dialog-copy">${tl('finishCoins', { coins })}</p>` : ''}${earned.replayTier === 'half' ? `<p class="dialog-copy">${trp('note')}</p>` : earned.replayTier === 'none' ? `<p class="dialog-copy">${trp('noCoinsNote')}</p>` : ''}<p class="dialog-copy">${tl('firstTryLine', { n: earned.firstTry, total: earned.total })}</p><div class="lesson-finish-buttons"><button type="button" class="secondary" id="lesson-replay">${tl('replay')}</button><button type="button" class="primary" id="lesson-back">${tl('backToPicker')}</button></div>`,
     'lesson',
   );
   byId('lesson-back').onclick = () => {

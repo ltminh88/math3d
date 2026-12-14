@@ -154,7 +154,7 @@ async function finishDailyRun(
       counted,
       earned.firstTry,
       earned.total,
-      earned.replayHalf,
+      earned.replayTier,
     ),
     'daily',
   );

@@ -19,7 +19,8 @@ export function showRoundResult(
 ): void {
   const { correct } = outcome;
   const reward = questionReward(outcome);
-  if (reward.xp > 0) hud.rewardPop(`+${reward.xp} XP · +${reward.coins} 🪙`);
+  if (reward.xp > 0)
+    hud.rewardPop(reward.coins > 0 ? `+${reward.xp} XP · +${reward.coins} 🪙` : `+${reward.xp} XP`);
   widget?.setDisabled(true);
   if (!correct) widget?.clear();
   widget?.mark(round.options.filter((o) => o.correct).map((o) => o.id));
