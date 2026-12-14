@@ -69,6 +69,13 @@ export function mountPairLinks(
     line.el.setAttribute('y2', String(y2));
   };
 
+  const diag = (): void => {
+    (globalThis as { __pairDiag?: unknown }).__pairDiag = {
+      suppressClick,
+      drag: drag ? { word: drag.word, moved: drag.moved } : null,
+      at: Math.round(performance.now()),
+    };
+  };
   const redraw = (): void => {
     for (const line of lines) place(line);
   };
@@ -103,6 +110,7 @@ export function mountPairLinks(
     wordButtons.get(word)?.classList.remove('selected');
     if (!moved || !dropped) return;
     suppressClick = true;
+    diag();
     setTimeout(() => {
       suppressClick = false;
     }, SUPPRESS_CLICK_MS);
@@ -133,6 +141,7 @@ export function mountPairLinks(
   for (const [word, button] of wordButtons) {
     button.addEventListener('pointerdown', (event: PointerEvent) => {
       suppressClick = false;
+      diag();
       if (!hooks.isActive() || button.disabled || drag) return;
       const { clientX, clientY, pointerId } = event;
       drag = { word, pointerId, startX: clientX, startY: clientY, moved: false, line: null };
