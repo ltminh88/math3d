@@ -5,7 +5,7 @@ import { tableQuestionSolved } from '../quiz/table-question-forms';
 import { icon } from './icons';
 import { wordProblemCorrect } from './quiz-word-problem-strings';
 
-/** Bridge-quiz strings: vi is the source, written for kids aged 7-9.
+/** Quiz feedback and reward pop. Strings: vi is the source, written for kids aged 7-9.
  * The praise lives here, not in the legacy table — that table is frozen
  * by the golden corpus (legacy-translator.golden.test.ts). */
 export const tq = defineStrings('quiz', {

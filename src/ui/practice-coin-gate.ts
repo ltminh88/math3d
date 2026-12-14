@@ -15,9 +15,9 @@ export type PracticeCoinStore = Pick<GameStore, 'getSnapshot' | 'markPlayedToday
 // asynchronously, so without this latch a fast second answer (or a failed
 // write) would pay again before the snapshot catches up. The latch is set
 // before the write starts and never cleared on failure: the sitting stays
-// capped even if persisting fails, and only a reload could pay once more —
-// the same fail direction as the replay gate, chosen over making the child
-// wait for storage before any coin can show.
+// capped even if persisting fails, and only a reload could pay once more.
+// (The replay gate has no latch, so a failing write there keeps paying in
+// full.) Chosen over making the child wait for storage before any coin shows.
 const paidThisSitting = new Set<string>();
 
 /**

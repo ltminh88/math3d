@@ -1,7 +1,8 @@
-// Quiz answer handling: tiered rewards (R285/R286: full / half / none by wrong
-// picks; the bridge segment still builds on any eventual correct answer),
-// combo, feedback, the hint ladder (0..3; a wrong answer also climbs one rung) and the floating
-// reward pop. Word problems (phase 04) earn the same tiered reward and plank, with their own text. Each finished question goes to the Leitner recorder (progress-sync.ts).
+// Quiz answer handling: tiered rewards by wrong picks (the bridge segment still builds on any
+// eventual correct answer), combo and the hint ladder (0..3; a wrong answer also climbs one
+// rung). The feedback line and the floating reward pop live in quiz-answer-feedback.ts. Word
+// problems earn the same tiered reward and plank, with their own text. Each finished question
+// goes to the Leitner recorder (progress-sync.ts).
 import { Vector3 } from 'three';
 import { BRIDGE_SEGMENTS } from '../config/world-constants';
 import { levelForXp } from '../game/xp-levels';
@@ -21,7 +22,7 @@ import { refreshHud } from './hud';
 import { byId, icon } from './icons';
 import { practiceCoinReward } from './practice-coin-gate';
 import { connectedStore, flushProgress, recordQuizQuestion } from './progress-sync';
-import { correctFeedbackText, showQuizRewardPop, tq } from './quiz-answer-strings';
+import { correctFeedbackText, showQuizRewardPop, tq } from './quiz-answer-feedback';
 import { wordProblemHint, wordProblemWrong } from './quiz-word-problem-strings';
 import { bump, showToast } from './toast-and-persist';
 
