@@ -197,56 +197,75 @@ test('R145: a wrong drag flashes red and counts one miss, then the round stays p
 });
 
 for (let diagRun = 0; diagRun < 12; diagRun += 1) {
-test(`DIAG releasing outside ${diagRun}`, async ({ page }, testInfo) => {
-  test.skip(
-    testInfo.project.name !== 'mobile-pixel' && testInfo.project.name !== 'tablet-landscape',
-    'diag projects only',
-  );
-  await page.addInitScript(() => {
-    const w = window as unknown as { __diag: string[] };
-    w.__diag = [];
-    for (const type of ['pointerdown', 'pointerup', 'pointercancel', 'click', 'touchstart', 'touchend']) {
-      document.addEventListener(type, (e) => {
-        const ev = e as PointerEvent;
-        const t = e.target as HTMLElement;
-        const at = document.elementFromPoint(ev.clientX ?? -1, ev.clientY ?? -1) as HTMLElement | null;
-        w.__diag.push(
-          `${Math.round(performance.now())} ${type} x=${Math.round(ev.clientX ?? -1)} y=${Math.round(ev.clientY ?? -1)} target=${t.className}|${t.textContent?.trim().slice(0, 20)} at=${at?.className}|${at?.textContent?.trim().slice(0, 20)} pair=${JSON.stringify((window as unknown as { __pairDiag?: unknown }).__pairDiag ?? null)}`,
+  test(`DIAG releasing outside ${diagRun}`, async ({ page }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== 'mobile-pixel' && testInfo.project.name !== 'tablet-landscape',
+      'diag projects only',
+    );
+    await page.addInitScript(() => {
+      const w = window as unknown as { __diag: string[] };
+      w.__diag = [];
+      for (const type of [
+        'pointerdown',
+        'pointerup',
+        'pointercancel',
+        'click',
+        'touchstart',
+        'touchend',
+      ]) {
+        document.addEventListener(
+          type,
+          (e) => {
+            const ev = e as PointerEvent;
+            const t = e.target as HTMLElement;
+            const at = document.elementFromPoint(
+              ev.clientX ?? -1,
+              ev.clientY ?? -1,
+            ) as HTMLElement | null;
+            w.__diag.push(
+              `${Math.round(performance.now())} ${type} x=${Math.round(ev.clientX ?? -1)} y=${Math.round(ev.clientY ?? -1)} target=${t.className}|${t.textContent?.trim().slice(0, 20)} at=${at?.className}|${at?.textContent?.trim().slice(0, 20)} pair=${JSON.stringify((window as unknown as { __pairDiag?: unknown }).__pairDiag ?? null)}`,
+            );
+          },
+          true,
         );
-      }, true);
-    }
+      }
+    });
+    page.on('console', (m) => {
+      if (m.text().startsWith('DIAG')) console.log(m.text());
+    });
+    await boot(page);
+    const touch = await isTouch(page);
+    await startIsland(page, 7, 2);
+    const expected = await findMatchPairs(page, touch);
+    const [first] = expected.pairs;
+    if (!first) throw new Error('match-pairs needs 1 pair');
+    const cue = await page.locator('.english-cue').boundingBox();
+    if (!cue) throw new Error('cue has no box');
+    await dragWordTo(
+      page,
+      first.word,
+      { x: cue.x + cue.width / 2, y: cue.y + cue.height / 2 },
+      touch,
+    );
+    await expect(page.locator('.english-pair-links line')).toHaveCount(0);
+    await expect(page.locator('.english-pair-column .wrong')).toHaveCount(0);
+    await expect(page.locator('.english-pair-column .selected')).toHaveCount(0);
+    const state = await islandState(page);
+    expect(state?.kind).toBe('match-pairs');
+    // Nothing was consumed: the tap path still solves the round.
+    await tapOrClick(wordButton(page, first.word), touch);
+    console.log('DIAG after word tap', await wordButton(page, first.word).getAttribute('class'));
+    await tapOrClick(pictureButton(page, first.word), touch);
+    console.log(
+      'DIAG after picture tap',
+      await wordButton(page, first.word).getAttribute('class'),
+      await pictureButton(page, first.word).getAttribute('class'),
+    );
+    const diag = await page.evaluate(() => (window as unknown as { __diag: string[] }).__diag);
+    console.log(`DIAG events\n${diag.join('\n')}`);
+    await testInfo.attach('diag-events', { body: diag.join('\n'), contentType: 'text/plain' });
+    await expect(wordButton(page, first.word)).toHaveClass(/matched/);
   });
-  page.on('console', (m) => { if (m.text().startsWith('DIAG')) console.log(m.text()); });
-  await boot(page);
-  const touch = await isTouch(page);
-  await startIsland(page, 7, 2);
-  const expected = await findMatchPairs(page, touch);
-  const [first] = expected.pairs;
-  if (!first) throw new Error('match-pairs needs 1 pair');
-  const cue = await page.locator('.english-cue').boundingBox();
-  if (!cue) throw new Error('cue has no box');
-  await dragWordTo(
-    page,
-    first.word,
-    { x: cue.x + cue.width / 2, y: cue.y + cue.height / 2 },
-    touch,
-  );
-  await expect(page.locator('.english-pair-links line')).toHaveCount(0);
-  await expect(page.locator('.english-pair-column .wrong')).toHaveCount(0);
-  await expect(page.locator('.english-pair-column .selected')).toHaveCount(0);
-  const state = await islandState(page);
-  expect(state?.kind).toBe('match-pairs');
-  // Nothing was consumed: the tap path still solves the round.
-  await tapOrClick(wordButton(page, first.word), touch);
-  console.log('DIAG after word tap', await wordButton(page, first.word).getAttribute('class'));
-  await tapOrClick(pictureButton(page, first.word), touch);
-  console.log('DIAG after picture tap', await wordButton(page, first.word).getAttribute('class'),
-    await pictureButton(page, first.word).getAttribute('class'));
-  const diag = await page.evaluate(() => (window as unknown as { __diag: string[] }).__diag);
-  console.log('DIAG events\n' + diag.join('\n'));
-  await testInfo.attach('diag-events', { body: diag.join('\n'), contentType: 'text/plain' });
-  await expect(wordButton(page, first.word)).toHaveClass(/matched/);
-});
 }
 
 test('R145: tap word then tap picture still works and draws the line', async ({ page }) => {
