@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../learning/seeded-rng';
 import type { SkillTier } from '../../learning/skill-tiers';
+import { evalExpr } from '../../reasoning/expression-eval';
 import { reasoningItemForSkill } from '../../reasoning/reasoning-item-for-skill';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import { renderPrompt } from '../../reasoning/reasoning-strings';
@@ -120,7 +121,7 @@ describe('reasoningHint', () => {
       'wp-divide-then-add':
         'Tìm số của bạn thứ hai trước, bằng phép chia. Sau đó cộng thêm số của bạn thứ nhất.',
       'wp-more-less-then-total': 'Tìm số của bạn thứ hai trước. Sau đó cộng số của cả hai bạn.',
-      'wp-unit-then-times': 'Chia đều để tìm một phần trước. Sau đó nhân với số phần cần tìm.',
+      'wp-unit-then-times': 'Chia đều để tìm một phần trước. Sau đó nhân với số phần mà bài hỏi.',
     };
     const firstKeys = ['askOther', 'askOtherChairs', 'askOtherPacked', 'askUnit', 'askUnitCrate'];
     const wantOf = (
@@ -185,7 +186,53 @@ describe('reasoningHint', () => {
       reasoningHint(reasoningItemForSkill('wp-divide-then-add', mulberry32(1), 1), 2, 0),
     ).toContain('sơ đồ đoạn thẳng');
     expect(reasoningHint(reasoningItemForSkill('wp-unit-then-times', mulberry32(1), 1), 2, 0)).toBe(
-      'Mỗi phần bằng nhau. Tìm một phần trước, rồi mới tính số phần cần tìm nhé.',
+      'Các phần bằng nhau. Tìm một phần trước, rồi mới tính số phần mà bài hỏi nhé.',
     );
+  });
+
+  it('more-less and difference-compare rung 2 uses the neutral bar wording, not "gấp mấy lần"', () => {
+    // These stories say "ít hơn/nhiều hơn" and ask "nhiều hơn bao nhiêu" —
+    // there is no "gấp" and often no friend, so the times wording misleads.
+    for (const skill of ['wp-more-less-then-total', 'wp-difference-compare'])
+      for (const tier of TIERS)
+        for (let seed = 0; seed < 50; seed++) {
+          const item = reasoningItemForSkill(skill, mulberry32(seed), tier);
+          const hint = reasoningHint(item, 2, 0);
+          const where = `${skill} t${tier} s${seed}: ${hint}`;
+          expect(hint, where).toBe(
+            'Vẽ sơ đồ đoạn thẳng nhé: mỗi số là một đoạn, số lớn thì đoạn dài.',
+          );
+          expect(hint, where).not.toContain('Gấp mấy lần');
+          expect(hint, where).not.toContain('Mỗi bạn');
+        }
+  });
+
+  it('the operation in the rung-3 hint works out to the step answer', () => {
+    // Independent check: read the operation out of the hint text and work it
+    // out, without mirroring how the code picks the operation.
+    const wpSkills = [
+      'wp-times-then-add',
+      'wp-divide-then-add',
+      'wp-more-less-then-total',
+      'wp-unit-then-times',
+      'wp-times-compare',
+      'wp-difference-compare',
+    ];
+    let checked = 0;
+    for (const skill of wpSkills)
+      for (const tier of TIERS)
+        for (let seed = 0; seed < 200; seed++) {
+          const item = reasoningItemForSkill(skill, mulberry32(seed), tier);
+          playableSteps(item).forEach((step, index) => {
+            if (step.kind !== 'number') return;
+            const hint = reasoningHint(item, 3, index);
+            const expr = /Bước này: (.+?) = \?/.exec(hint)?.[1];
+            const where = `${skill} t${tier} s${seed} step ${index}: ${hint}`;
+            expect(expr, where).toBeDefined();
+            expect(evalExpr(expr as string), where).toBe(step.answer);
+            checked++;
+          });
+        }
+    expect(checked).toBeGreaterThan(0);
   });
 });

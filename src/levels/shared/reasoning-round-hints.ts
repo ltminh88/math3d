@@ -14,10 +14,10 @@ type Key = ReasoningStringKey;
 const HINTS: Readonly<Record<string, readonly [look: Key, plan: Key]>> = {
   'wp-times-then-add': ['lookWp', 'planTimesAdd'],
   'wp-divide-then-add': ['lookWp', 'planDivideAdd'],
-  'wp-more-less-then-total': ['lookWp', 'planMoreLessTotal'],
+  'wp-more-less-then-total': ['lookCompare', 'planMoreLessTotal'],
   'wp-unit-then-times': ['lookUnit', 'planUnit'],
   'wp-times-compare': ['lookWp', 'planTimesCompare'],
-  'wp-difference-compare': ['lookWp', 'planMoreCompare'],
+  'wp-difference-compare': ['lookCompare', 'planMoreCompare'],
   'pattern-skip-count': ['lookPattern', 'planPattern'],
   'div-rem-floor': ['lookDiv', 'planFloor'],
   'div-rem-ceil': ['lookDiv', 'planCeil'],
