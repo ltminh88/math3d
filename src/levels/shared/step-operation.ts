@@ -3,8 +3,10 @@
 // question and the expression choice show the first calculation, the last
 // question shows its own operation — from the first answer when the child has
 // it, else the whole expression. Bare, with no "= ?": each ladder adds its own.
-// Null for any other skill or step, and for a compare story whose big/small
-// are not numbers (never print "undefined").
+// Null when the step has no operation to show: the compare branch follows the
+// question key (askMore*/askTimes*) whatever the skill, the rest covers only
+// the four two-step skills; a compare story whose big/small are not numbers
+// also gives null (never print "undefined").
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { ReasoningItem } from '../../reasoning/reasoning-types';
 

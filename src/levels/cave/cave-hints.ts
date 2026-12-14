@@ -66,10 +66,6 @@ export function firstStepExpression(chamber: CaveChamber, stepIndex = 0): string
   if (chamber.format === 'tf-explain' && first?.kind === 'verdict') return firstOf(first.statement);
   const op = stepOperation(chamber.item, stepIndex);
   if (op) return op;
-  // A compare step whose big/small are not numbers has no operation to show;
-  // never fall through to a table entry that would print "undefined".
-  const ask = chamber.steps[stepIndex]?.prompt.key ?? '';
-  if (ask.startsWith('askMore') || ask.startsWith('askTimes')) return null;
   return firstOf(chamber.item.story);
 }
 
