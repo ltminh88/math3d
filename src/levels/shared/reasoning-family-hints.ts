@@ -10,7 +10,8 @@ import { valleyHint } from '../valley/valley-hints';
 import { VALLEY_KIND } from '../valley/valley-round-plan';
 import { valleyStrings, valleyText } from '../valley/valley-strings';
 import { workshopHintStrings } from '../workshop/workshop-hint-strings';
-import { type WorkshopHintItem, workshopHint } from '../workshop/workshop-hints';
+import { workshopHintText } from '../workshop/workshop-hint-text';
+import type { WorkshopHintItem } from '../workshop/workshop-hints';
 import { type ReasoningStringKey, trr } from './reasoning-round-strings';
 
 /** Arithmetic skills whose item is a written chain of operations ("a × b + c"). */
@@ -48,6 +49,18 @@ function timeHint(skillId: string, rung: 2 | 3): string {
   return trr(look === 'lookClock' ? 'planClock' : 'planAny');
 }
 
+/**
+ * The workshop ladder, through the shared guard: a rung 3 partial step that
+ * states the step's own answer (a trivial given) falls back to the rung 2
+ * rule, here and in the workshop level alike.
+ */
+function measurementHint(item: PracticeItem, rung: 2 | 3, stepIndex: number): string {
+  const hs = workshopHintStrings(defineStrings);
+  return workshopHintText(item as WorkshopHintItem, rung, stepIndex, (ref) =>
+    hs(ref.key as never, ref.params),
+  );
+}
+
 /** Rung 2 (the rule) or rung 3 (a next step) for an item outside the reasoning table. */
 export function familyHint(item: PracticeItem, rung: 2 | 3, stepIndex: number): string {
   switch (skillEntry(item.skillId)?.family) {
@@ -55,8 +68,7 @@ export function familyHint(item: PracticeItem, rung: 2 | 3, stepIndex: number): 
       return geometryHint(item, rung);
     case 'measurement': {
       if (!item.scene) break;
-      const ref = workshopHint(item as WorkshopHintItem, rung, stepIndex);
-      return workshopHintStrings(defineStrings)(ref.key as never, ref.params);
+      return measurementHint(item, rung, stepIndex);
     }
     case 'time':
       return timeHint(item.skillId, rung);

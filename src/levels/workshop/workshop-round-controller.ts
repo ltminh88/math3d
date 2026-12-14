@@ -10,7 +10,8 @@ import type { LevelContext } from '../shared/level-types';
 import { wrongAnswerFeedback } from '../shared/wrong-answer-feedback';
 import { createWorkshopBoard, type WorkshopBoard } from './workshop-board';
 import type { WorkshopHintStrings } from './workshop-hint-strings';
-import { misconceptionNote, workshopHint } from './workshop-hints';
+import { workshopHintText } from './workshop-hint-text';
+import { misconceptionNote } from './workshop-hints';
 import type { WorkshopPanel } from './workshop-panel';
 import type { WorkshopRoundFlow } from './workshop-round-flow';
 import type { WorkshopRound } from './workshop-round-plan';
@@ -123,8 +124,9 @@ export class WorkshopRoundController {
     const round = this.flow.round;
     if (!round || this.flow.roundComplete) return;
     const rung = this.flow.takeHint();
-    const ref = workshopHint(round.item, rung, this.flow.stepIndex);
-    const text = this.hs(ref.key as never, ref.params);
+    const text = workshopHintText(round.item, rung, this.flow.stepIndex, (ref) =>
+      this.hs(ref.key as never, ref.params),
+    );
     this.panel.offerHint(false);
     this.panel.showHint(rung, text);
     // The last rung is shown: the button rests until the next step.

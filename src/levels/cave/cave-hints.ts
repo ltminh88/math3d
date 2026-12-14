@@ -1,8 +1,10 @@
 // Cave hint ladder text (pure): 1 encourage, 2 line diagram for word problems or the rule of the
 // format plus the question restated, 3 an expression with a "?" result and a lead-in naming its
 // role — the step's own calculation, the first calculation of the problem, or a calculation to
-// do before judging (true/false) or finishing the perimeter (fence). Two-step and compare word
-// problems follow the step through the shared stepOperation. No rung shows the step's result.
+// do before judging (true/false) or finishing the perimeter (fence). The true/false fix step
+// whose expression gives its answer ("how much more / how many times") is its own calculation.
+// Two-step and compare word problems follow the step through the shared stepOperation. No rung
+// shows the step's result.
 import { renderGeometryPrompt } from '../../geometry/geometry-strings';
 import { renderMeasurementPrompt } from '../../measurement/measurement-strings';
 import { renderPrompt } from '../../reasoning/reasoning-strings';
@@ -100,7 +102,13 @@ function hintExpression(chamber: CaveChamber, stepIndex: number): HintExpr | nul
   const first = chamber.steps[0];
   if (chamber.format === 'tf-explain' && first?.kind === 'verdict') {
     const expr = firstOf(first.statement);
-    return expr ? { expr, role: 'before' } : null;
+    if (!expr) return null;
+    // On the "how much more / how many times" fix step the shown
+    // expression works out exactly that step's answer, so it is the
+    // step's own calculation. Judging the sentence, and the remainder /
+    // expression-value fix steps, still do it before answering.
+    const ask = chamber.steps[stepIndex]?.prompt.key;
+    return { expr, role: ask === 'fixMore' || ask === 'fixTimes' ? 'own' : 'before' };
   }
   const op = stepOperation(chamber.item, stepIndex);
   if (op) {
