@@ -62,10 +62,10 @@ export function skillPlan(
 export function skillItemHtml(
   index: number,
   total: number,
-  alreadyCounted: boolean,
+  noteText: string | null,
   badge = `🧠 ${trr('badge')}`,
 ): string {
-  const note = alreadyCounted ? `<p class="daily-note">${td('alreadyDone')}</p>` : '';
+  const note = noteText ? `<p class="daily-note">${noteText}</p>` : '';
   return `${note}<div class="dialog-eyebrow">${td('itemOf', { n: index + 1, total }).toUpperCase()}</div><p class="daily-badge">${badge}</p><div class="daily-scene"></div><div class="daily-steps"></div><div class="daily-hint-area" hidden></div><p class="feedback" role="status"></p><div class="daily-footer"><button type="button" class="secondary daily-hint">💡 ${trr('hint')}</button><button type="button" class="text-button daily-leave">${td('leave')}</button></div><button type="button" class="primary wide daily-next" hidden></button>`;
 }
 

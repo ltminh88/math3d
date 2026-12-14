@@ -10,6 +10,7 @@ import { itemFingerprint } from '../practice/item-fingerprint';
 import { mountSkillItem, skillItemHtml, skillPlan } from './daily-skill-item';
 import { openDialog } from './dialog';
 import type { PracticeRunState } from './practice-run';
+import { runItemNote } from './practice-run-types';
 
 export interface SkillStepCallbacks {
   onAnswered(outcome: QuestionOutcome): void;
@@ -38,7 +39,7 @@ export function renderSkillItemStep(
   run.shown.push(fp);
   run.lastRun.record(fp);
   run.plan = plan;
-  openDialog(title, skillItemHtml(run.index, run.keys.length, run.alreadyCounted), run.kind);
+  openDialog(title, skillItemHtml(run.index, run.keys.length, runItemNote(run)), run.kind);
   const skill = mountSkillItem(plan, isLast, run.signal.signal, cb);
   run.current = { destroy: () => skill.destroy(), missed: () => null };
 }

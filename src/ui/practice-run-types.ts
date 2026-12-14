@@ -3,11 +3,13 @@
 // in, the test hook and what a finished run earned.
 import type { FactKey } from '../learning/fact-key';
 import type { LastRun } from '../learning/last-run-items';
+import type { ReplayPayTier } from '../learning/replay-pay';
 import type { Rng } from '../learning/seeded-rng';
 import type { QuestionOutcome } from '../learning/session-recorder';
 import type { ReasoningRoundPlan } from '../levels/shared/reasoning-round-slot';
 import type { QuizAnswerBatch } from '../quiz/quiz-answer-batch';
 import type { GameStore } from '../store/game-store-api';
+import { td } from './daily-practice-strings';
 import type { DialogKind } from './game-state';
 import type { ReplayPayGate } from './replay-pay-gate';
 
@@ -33,6 +35,8 @@ export interface PracticeRunState {
   readonly kind: DialogKind;
   readonly titleFor: (index: number, total: number) => string;
   readonly alreadyCounted: boolean;
+  /** The no-coins line shown above each item on a third same-day run, else null. */
+  readonly startNote: string | null;
   readonly onFinish: (earned: PracticeRunEarnings) => void;
   readonly testHook?: PracticeTestHook;
   /** Same-day replay half pay for this run's key (lesson N or the daily set). */
@@ -59,6 +63,8 @@ export interface PracticeRunEarnings {
   total: number;
   /** A same-day replay: the coins above are half pay (the finish screen says so). */
   replayHalf: boolean;
+  /** This run's replay pay tier (the finish screen notes half and no-coins runs). */
+  replayTier: ReplayPayTier;
 }
 
 export interface StartPracticeRunOptions {
@@ -77,4 +83,12 @@ export interface StartPracticeRunOptions {
   testHook?: PracticeTestHook;
   /** The scope's last run (`lastRunItems.begin`); absent: nothing avoided or kept. */
   lastRun?: LastRun;
+}
+
+/** The note line above a practice item: the no-coins line on a third same-day
+ * run, else the already-counted line on a daily replay, else none. */
+export function runItemNote(
+  run: Pick<PracticeRunState, 'startNote' | 'alreadyCounted'>,
+): string | null {
+  return run.startNote ?? (run.alreadyCounted ? td('alreadyDone') : null);
 }

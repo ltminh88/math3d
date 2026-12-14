@@ -130,7 +130,7 @@ function renderItem(): void {
   run.current?.destroy();
   openDialog(
     `${tq('title')} · ${tq('itemOf', { n: shown, total: QUICK_CHECK_MAX_ITEMS })}`,
-    skillItemHtml(shown - 1, QUICK_CHECK_MAX_ITEMS, false),
+    skillItemHtml(shown - 1, QUICK_CHECK_MAX_ITEMS, null),
     'daily',
   );
   const skill = mountSkillItem(plan, isLast, run.signal.signal, {

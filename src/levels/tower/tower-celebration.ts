@@ -1,7 +1,9 @@
 // The top of the tower, drawn inside the level overlay (not a world dialog): the recovered
 // completion medal, the run's stars, VLM's words, the floor rewards and "Về cổng", which ends
 // the level as completed (the host adds the one-time completion bonus).
+
 import { tc } from '../../i18n/common-strings';
+import { trp } from '../../ui/replay-pay-strings';
 import type { TowerStrings } from './tower-strings';
 
 export function showTowerCelebration(
@@ -37,7 +39,8 @@ export function showTowerCelebration(
   (card.querySelector('.tower-done__line strong') as HTMLElement).textContent =
     `${tc('guideName')}:`;
   (card.querySelector('.tower-done__line span') as HTMLElement).textContent = ts('doneLine');
-  (card.querySelector('.completion-rewards') as HTMLElement).textContent = ts('doneScore', earned);
+  (card.querySelector('.completion-rewards') as HTMLElement).textContent =
+    earned.coins > 0 ? ts('doneScore', earned) : trp('doneXpOnly', earned);
   if (bonus) {
     const line = document.createElement('p');
     line.className = 'completion-rewards tower-bonus';

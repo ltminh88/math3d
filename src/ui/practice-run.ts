@@ -25,6 +25,7 @@ import { renderSkillItemStep } from './practice-run-skill-step';
 import type { PracticeRunState, StartPracticeRunOptions } from './practice-run-types';
 import { commitDailyAnswers } from './progress-sync';
 import { openReplayPayGate } from './replay-pay-gate';
+import { trp } from './replay-pay-strings';
 
 export type { PracticeRunEarnings, PracticeRunState } from './practice-run-types';
 
@@ -59,6 +60,7 @@ export function isKeyRenderable(key: FactKey, box: number): boolean {
 
 export function startPracticeRun(opts: StartPracticeRunOptions): PracticeRunState {
   const snapshot = opts.store.getSnapshot();
+  const replay = openReplayPayGate(opts.store, opts.playKey);
   run = {
     keys: opts.keys,
     index: 0,
@@ -84,7 +86,8 @@ export function startPracticeRun(opts: StartPracticeRunOptions): PracticeRunStat
     alreadyCounted: opts.alreadyCounted ?? false,
     onFinish: opts.onFinish,
     testHook: opts.testHook,
-    replay: openReplayPayGate(opts.store, opts.playKey),
+    startNote: replay.tier === 'none' ? trp('noCoinsStart') : null,
+    replay,
     lastRun: opts.lastRun ?? NO_LAST_RUN,
   };
   byId<HTMLDialogElement>('dialog').addEventListener('close', onDialogClosed, { once: true });
@@ -170,6 +173,7 @@ async function finishRun(): Promise<void> {
     firstTry: run.firstTryCount,
     total: run.keys.length,
     replayHalf: run.replay.half,
+    replayTier: run.replay.tier ?? (run.replay.half ? 'half' : 'full'),
   });
 }
 

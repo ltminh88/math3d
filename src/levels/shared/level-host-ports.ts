@@ -7,7 +7,7 @@ import type { SceneDisposer } from '../../core/scene-disposer';
 import { defineStrings } from '../../i18n/i18n';
 import { FLUENCY_ORDER } from '../../learning/curriculum-tables';
 import { lastRunItems } from '../../learning/last-run-items';
-import { levelPlayKey } from '../../learning/replay-pay';
+import { levelPlayKey, type ReplayPayTier } from '../../learning/replay-pay';
 import { runStartSeeds } from '../../learning/run-start-seed';
 import { planSession } from '../../learning/session-planner';
 import { createSessionRecorder, type SessionResult } from '../../learning/session-recorder';
@@ -35,12 +35,17 @@ const byFluency = (tables: readonly number[]): number[] =>
   [...tables].sort((a, b) => FLUENCY_ORDER.indexOf(a) - FLUENCY_ORDER.indexOf(b));
 
 /** Commits the run in the background; a completed run thanks the child with its rewards. */
-function commitRun(run: SessionResult, levelId: string, replayHalf: boolean): void {
+function commitRun(run: SessionResult, levelId: string, replayTier: ReplayPayTier): void {
   void commitLevelRun(run, firstCompletionBonus(levelId, run)).then((committed) => {
     refreshHud();
     if (committed && levelId in committed.levels) {
-      const done = tl('levelDone', { xp: committed.xp, coins: committed.coins });
-      showToast(replayHalf ? `${done} ${trp('note')}` : done);
+      const done =
+        committed.coins > 0
+          ? tl('levelDone', { xp: committed.xp, coins: committed.coins })
+          : trp('levelDoneNoCoins', { xp: committed.xp });
+      const note =
+        replayTier === 'half' ? trp('note') : replayTier === 'none' ? trp('noCoinsNote') : '';
+      showToast(note ? `${done} ${note}` : done);
     }
   });
 }
@@ -75,6 +80,7 @@ function openLevelRun(
   });
   const ui = mountLevelRunUi(gateNameOf(definition.id), () => exit({ completed: false }));
   const replay = openReplayPayGate(store, levelPlayKey(definition.id, stage));
+  if (replay.tier === 'none') showToast(trp('noCoinsStart'));
   let closed = false;
   return {
     context: {
@@ -141,7 +147,7 @@ function openLevelRun(
       replay.end();
       ui.unmount();
       const run = levelRunToCommit(recorder, result);
-      if (run) commitRun(run, definition.id, replay.half);
+      if (run) commitRun(run, definition.id, replay.tier ?? (replay.half ? 'half' : 'full'));
       announce(tl('backAtGate'));
     },
   };

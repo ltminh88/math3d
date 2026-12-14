@@ -25,8 +25,8 @@ export interface DailyQuizCallbacks {
 }
 
 /** Body HTML for the item: an already-counted note, then the quiz dialog's rendering. */
-export function quizItemHtml(question: Question, alreadyCounted: boolean): string {
-  const note = alreadyCounted ? `<p class="daily-note">${td('alreadyDone')}</p>` : '';
+export function quizItemHtml(question: Question, noteText: string | null): string {
+  const note = noteText ? `<p class="daily-note">${noteText}</p>` : '';
   return `${note}${quizBodyHtml(question, { bridgeMode: false, bridge: 0, segments: BRIDGE_SEGMENTS })}`;
 }
 

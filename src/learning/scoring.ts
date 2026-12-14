@@ -1,5 +1,5 @@
 import { defineStrings } from '../i18n/i18n';
-import { replayCoins, runReplayHalf } from './replay-pay';
+import { replayCoins, runReplayTier } from './replay-pay';
 import { payUnder, type RewardPolicy } from './reward-policy';
 
 /** The coin unit is "xu" in Vietnamese, "coins" in English (like the level bonus lines). */
@@ -64,7 +64,9 @@ export function questionReward(
   const wrongCount =
     r.missCount ?? Math.max(r.wrongAnswers?.length ?? 0, r.wrongCount ?? 0, r.firstTry ? 0 : 1);
   const paid = payUnder(r.rewardPolicy, tieredReward(wrongCount, r.usedHint, full));
-  return runReplayHalf() ? { xp: paid.xp, coins: replayCoins(paid.coins) } : paid;
+  const tier = runReplayTier();
+  if (tier === 'none') return { xp: paid.xp, coins: 0 };
+  return tier === 'half' ? { xp: paid.xp, coins: replayCoins(paid.coins) } : paid;
 }
 
 export interface TraceTierInput {

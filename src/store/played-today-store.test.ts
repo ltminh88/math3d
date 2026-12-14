@@ -32,7 +32,7 @@ describe.each(backends)('played-today state on %s', (_label, open) => {
     await store.markPlayedToday(levelPlayKey('field', 1), DAY);
     expect(store.getSnapshot().playedToday).toEqual({
       day: DAY,
-      keys: [levelPlayKey('field', 1), lessonPlayKey(2)],
+      keys: [levelPlayKey('field', 1), lessonPlayKey(2), levelPlayKey('field', 1)],
     });
     await store.markPlayedToday(DAILY_PLAY_KEY, DAY + 1);
     expect(store.getSnapshot().playedToday).toEqual({ day: DAY + 1, keys: [DAILY_PLAY_KEY] });

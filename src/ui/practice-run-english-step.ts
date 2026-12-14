@@ -20,6 +20,7 @@ import { tl } from '../levels/shared/level-host-strings';
 import { openDialog } from './dialog';
 import { byId } from './icons';
 import type { PracticeRunState } from './practice-run';
+import { runItemNote } from './practice-run-types';
 import { showToast } from './toast-and-persist';
 
 export interface EnglishStepCallbacks {
@@ -94,7 +95,7 @@ export async function renderEnglishItemStep(
   const run = getRun();
   if (!run || run.keys[run.index] !== key) return;
   const { store } = run;
-  openDialog(title, mod.englishItemHtml(run.index, run.keys.length, run.alreadyCounted), run.kind);
+  openDialog(title, mod.englishItemHtml(run.index, run.keys.length, runItemNote(run)), run.kind);
   const stat = store.getSnapshot().factStats[key];
   const mounted = mod.mountEnglishDailyItem({
     skillId,

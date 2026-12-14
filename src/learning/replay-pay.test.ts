@@ -49,7 +49,7 @@ describe('played-today set', () => {
     expect(playedOn(played, DAY, stage1)).toBe(false);
   });
 
-  it('a new day starts an empty set and a repeat key is stored once', () => {
+  it('a new day starts an empty set and a repeat key counts another play', () => {
     const yesterday = withPlayed(undefined, DAY - 1, stage1);
     expect(withPlayed(yesterday, DAY, lessonPlayKey(1))).toEqual({
       day: DAY,
@@ -58,7 +58,7 @@ describe('played-today set', () => {
     const today = withPlayed(undefined, DAY, stage1);
     expect(withPlayed(today, DAY - 1, lessonPlayKey(1))).toEqual(today);
     const twice = withPlayed(withPlayed(undefined, DAY, stage1), DAY, stage1);
-    expect(twice).toEqual({ day: DAY, keys: [stage1] });
+    expect(twice).toEqual({ day: DAY, keys: [stage1, stage1] });
   });
 
   it('a stored value is kept only when well formed', () => {

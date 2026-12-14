@@ -1,7 +1,9 @@
 // All orders delivered, drawn inside the level overlay (not a world dialog): the recovered
 // completion medal, the run's stars, VLM's words, the rewards and "Về cổng", which ends the level
 // as completed (the host adds the one-time completion bonus).
+
 import { tc } from '../../i18n/common-strings';
+import { trp } from '../../ui/replay-pay-strings';
 import type { WorkshopStrings } from './workshop-strings';
 
 export function showWorkshopCelebration(
@@ -37,7 +39,8 @@ export function showWorkshopCelebration(
   (card.querySelector('.workshop-done__line strong') as HTMLElement).textContent =
     `${tc('guideName')}:`;
   (card.querySelector('.workshop-done__line span') as HTMLElement).textContent = ws('doneLine');
-  (card.querySelector('.completion-rewards') as HTMLElement).textContent = ws('doneScore', earned);
+  (card.querySelector('.completion-rewards') as HTMLElement).textContent =
+    earned.coins > 0 ? ws('doneScore', earned) : trp('doneXpOnly', earned);
   if (bonus) {
     const line = document.createElement('p');
     line.className = 'completion-rewards workshop-bonus';
