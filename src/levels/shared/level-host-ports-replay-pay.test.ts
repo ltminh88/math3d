@@ -69,6 +69,27 @@ describe('level host ports: replay pay wiring', () => {
     expect(gate.end).toHaveBeenCalledOnce();
   });
 
+  it('a no-coins run with the first-clear bonus toasts both without contradicting', async () => {
+    const { commitLevelRun } = await import('../../ui/progress-sync');
+    const { showToast } = await import('../../ui/toast-and-persist');
+    const { trp } = await import('../../ui/replay-pay-strings');
+    vi.mocked(commitLevelRun).mockResolvedValue({
+      xp: 60,
+      coins: 10,
+      levels: { cave: { stars: 3, bestScore: 10 } },
+    } as never);
+    (gate as { tier?: string }).tier = 'none';
+    const run = open('cave');
+    run.context.learning.record(answer);
+    run.close({ completed: true });
+    await vi.waitFor(() => expect(showToast).toHaveBeenCalled());
+    const toast = vi.mocked(showToast).mock.calls.at(-1)?.[0] ?? '';
+    expect(toast).toContain('+10');
+    expect(toast).toContain(trp('noCoinsNote'));
+    expect(trp('noCoinsNote')).toContain('các câu trả lời');
+    delete (gate as { tier?: string }).tier;
+  });
+
   it('ends the gate even when unmounting the overlay throws', () => {
     unmount.mockImplementation(() => {
       throw new Error('unmount failed');

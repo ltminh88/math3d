@@ -1,5 +1,6 @@
 // Same-day replay pay tiers: first run full, second half, third and later
 // praise only (no coins), for stage, lesson and daily keys alike.
+import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it } from 'vitest';
 import { dayNumber } from '../learning/daily-intervals';
 import {
@@ -174,5 +175,82 @@ describe('no-coins run surfaces', () => {
     );
     expect(runItemNote({ startNote: null, alreadyCounted: true })).toBe(td('alreadyDone'));
     expect(runItemNote({ startNote: null, alreadyCounted: false })).toBeNull();
+  });
+});
+
+describe('counting edges', () => {
+  it('withPlayed and sanitize cap a key at three plays', async () => {
+    const { playsOn, sanitizePlayedToday, withPlayed } = await import('../learning/replay-pay');
+    const day = dayNumber(noon(0));
+    let played = withPlayed(undefined, day, 'daily');
+    for (let i = 0; i < 5; i++) played = withPlayed(played, day, 'daily');
+    expect(played.keys).toEqual(['daily', 'daily', 'daily']);
+    expect(playsOn(played, day, 'daily')).toBe(3);
+    const stored = sanitizePlayedToday({
+      day,
+      keys: ['daily', 'daily', 'daily', 'daily', 'daily'],
+    });
+    expect(stored?.keys).toEqual(['daily', 'daily', 'daily']);
+  });
+
+  it('a second-try and a hinted answer pay no coins on a third run', async () => {
+    const store = await openStore();
+    const key = lessonPlayKey(7);
+    await playOnce(store, key, at(noon(0)));
+    await playOnce(store, key, at(noon(0)));
+    const gate = openReplayPayGate(store, key, at(noon(0)));
+    const secondTry = questionReward({ ...firstTry, firstTry: false, wrongAnswers: [9] });
+    const hinted = questionReward({ ...firstTry, firstTry: false, usedHint: true });
+    expect(secondTry.coins).toBe(0);
+    expect(hinted.coins).toBe(0);
+    await gate.played();
+    gate.end();
+    store.close();
+  });
+
+  it('three runs in a row count on IndexedDB', async () => {
+    const store = await openGameStore({ dbName: `third-run-${Date.now()}` });
+    const key = levelPlayKey('field', 1);
+    expect((await playOnce(store, key, at(noon(0)))).coins).toBe(5);
+    expect((await playOnce(store, key, at(noon(0)))).coins).toBe(2);
+    expect((await playOnce(store, key, at(noon(0)))).coins).toBe(0);
+    expect(store.getSnapshot().playedToday?.keys).toEqual([key, key, key]);
+    store.close();
+  });
+
+  it('the first-clear bonus still pays on a no-coins run', async () => {
+    const { firstCompletionBonus } = await import('../levels/shared/level-run-result');
+    const store = await openStore();
+    const key = levelPlayKey('cave', 1);
+    await playOnce(store, key, at(noon(0)));
+    await playOnce(store, key, at(noon(0)));
+    const gate = openReplayPayGate(store, key, at(noon(0)));
+    const recorder = createSessionRecorder({
+      profileId: 'p1',
+      levelId: 'cave',
+      sessionNo: 3,
+      getStat: () => undefined,
+      now: () => 1000,
+      newId: () => 'b3',
+    });
+    recorder.recordQuestion({ ...firstTry });
+    await gate.played();
+    gate.end();
+    const run = recorder.finish();
+    expect(run.delta.coins).toBe(0);
+    const bonus = firstCompletionBonus('cave', run)(store);
+    expect(bonus).toEqual({ xp: 50, coins: 10 });
+    store.close();
+  });
+
+  it('the daily finish card does not contradict a counted no-coins run', async () => {
+    const { finishScreenHtml } = await import('./daily-finish-screen');
+    const { trp } = await import('./replay-pay-strings');
+    // Third run, but the first one finished today: the +10 completion bonus
+    // is in the coins total while the answers paid nothing.
+    const html = finishScreenHtml(undefined, 10, 0, true, 5, 5, 'none');
+    expect(html).toContain('+10');
+    expect(html).toContain(trp('noCoinsNote'));
+    expect(trp('noCoinsNote')).toContain('các câu trả lời');
   });
 });

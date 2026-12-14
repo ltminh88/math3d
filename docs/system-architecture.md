@@ -101,7 +101,8 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
 - **Pay per answer** (`src/learning/scoring.ts`, `reward-policy.ts`, `replay-pay.ts`):
   first try full, one miss half, two or more nothing; then the child's policy (grade 3:
   CEC items half, letter-pick and tracing praise only); then the first run of a key each
-  day pays in full and later runs the same day pay half the coins.
+  day pays in full, the second run the same day pays half the coins, and the third and
+  later runs pay no coins (praise only, XP unchanged).
 - **Two coins**: math pays T coins, English levels and English daily items pay E coins;
   both sit in the child's `wallet` and on the HUD. Cosmetics cost T; the "Phần thưởng
   thật" shelf (`src/shop/real-rewards.ts`) costs E, one reward per week. A bought reward
