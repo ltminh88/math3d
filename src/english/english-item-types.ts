@@ -20,9 +20,8 @@ export interface ListenPickPictureItem {
   readonly word: string;
   readonly choices: readonly EnglishPictureChoice[];
   /**
-   * Tier 3: the child only listens (no word text shown). Speech for this
-   * kind is not wired yet, so the widget still shows the word — the flag is
-   * set, the UI is not.
+   * Tier 3: the child only listens. The run hides the word only when a clip
+   * exists for it; with no clip the word still shows.
    */
   readonly listenOnly?: boolean;
 }
@@ -140,8 +139,9 @@ export interface ReadAndAnswerItem {
 }
 
 /**
- * Tap every picture whose word starts with `sound`. `choices` is 6 pictures; `answers` is the 1–3 words among them
- * that start with the sound. `hearOnly` is the harder form (tier 2–3): the
+ * Tap every picture whose word starts with `sound`. `choices` is 6 pictures;
+ * `answers` is the 1–3 words among them that start with the sound. `hearOnly`
+ * is the harder form (tier 2–3): the
  * letter stays hidden and the child only hears it — the listenOnly
  * precedent (tier 3 listen-pick-picture). Absent means the letter shows.
  */

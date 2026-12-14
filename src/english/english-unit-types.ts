@@ -23,7 +23,7 @@ export interface EnglishUnit {
   readonly rounds?: number;
   /** What the stage is for (absent = a plain unit stage). */
   readonly kind?: 'unit' | 'review' | 'reading' | 'phonics';
-  /** Which letter block the stage belongs to. */
+  /** Which block of its book the stage belongs to. */
   readonly block?: string;
   /** Fixed rounds in order (length = rounds): the run plays these instead of planning. */
   readonly script?: readonly EnglishScriptSlot[];
