@@ -16,7 +16,7 @@ const HINTS: Readonly<Record<string, readonly [look: Key, plan: Key]>> = {
   'wp-divide-then-add': ['lookWp', 'planDivideAdd'],
   'wp-more-less-then-total': ['lookCompare', 'planMoreLessTotal'],
   'wp-unit-then-times': ['lookUnit', 'planUnit'],
-  'wp-times-compare': ['lookWp', 'planTimesCompare'],
+  'wp-times-compare': ['lookTimesCompare', 'planTimesCompare'],
   'wp-difference-compare': ['lookCompare', 'planMoreCompare'],
   'pattern-skip-count': ['lookPattern', 'planPattern'],
   'div-rem-floor': ['lookDiv', 'planFloor'],

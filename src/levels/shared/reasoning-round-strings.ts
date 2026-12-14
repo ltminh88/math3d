@@ -16,7 +16,9 @@ export const trr = defineStrings('reasoningRound', {
     thisStep: 'Bước này: {op}',
     opDivRem: '{total} : {per} = ? (dư ?)',
     lookWp:
-      'Vẽ sơ đồ đoạn thẳng nhé. Mỗi bạn (hay mỗi rổ) là một đoạn. Gấp mấy lần thì vẽ bấy nhiêu đoạn bằng nhau.',
+      'Vẽ sơ đồ đoạn thẳng nhé. Mỗi bạn là một đoạn. Gấp mấy lần thì vẽ bấy nhiêu đoạn bằng nhau.',
+    lookTimesCompare:
+      'Vẽ sơ đồ đoạn thẳng nhé: mỗi số là một đoạn, số lớn thì đoạn dài. Số lớn gồm mấy đoạn bằng đoạn bé?',
     lookCompare: 'Vẽ sơ đồ đoạn thẳng nhé: mỗi số là một đoạn, số lớn thì đoạn dài.',
     planTimesAdd:
       'Tìm số của bạn thứ hai trước, bằng phép nhân. Sau đó cộng thêm số của bạn thứ nhất.',
@@ -74,8 +76,9 @@ export const trr = defineStrings('reasoningRound', {
     encourage: 'Take your time and read it again: what do you know, what is asked?',
     thisStep: 'This step: {op}',
     opDivRem: '{total} : {per} = ? (remainder ?)',
-    lookWp:
-      'Draw a bar model: each person (or basket) is a bar; “n times as many” is n equal bars.',
+    lookWp: 'Draw a bar model: each person is a bar; “n times as many” is n equal bars.',
+    lookTimesCompare:
+      'Draw a bar model: each number is a bar, and the bigger number gets the longer bar. How many small bars make the big bar?',
     lookCompare:
       'Draw a bar model: each number is a bar, and the bigger number gets the longer bar.',
     planTimesAdd: 'Find the second amount first (multiply), then add the first amount.',

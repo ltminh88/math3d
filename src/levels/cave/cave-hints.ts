@@ -1,8 +1,8 @@
 // Cave hint ladder text (pure): 1 encourage, 2 line diagram for word problems or the rule of the
-// format plus the question restated, 3 the operation of the step the child is on with a "?"
-// result — two-step and compare word problems follow the step (shared with the reasoning
-// round) and the last step names its own calculation, the rest show their first calculation
-// (choose-all names one sentence that is not true). No rung shows the result the step asks for.
+// format plus the question restated, 3 an expression with a "?" result and a lead-in naming its
+// role — the step's own calculation, the first calculation of the problem, or a calculation to
+// do before judging (true/false) or finishing the perimeter (fence). Two-step and compare word
+// problems follow the step through the shared stepOperation. No rung shows the step's result.
 import { renderGeometryPrompt } from '../../geometry/geometry-strings';
 import { renderMeasurementPrompt } from '../../measurement/measurement-strings';
 import { renderPrompt } from '../../reasoning/reasoning-strings';
@@ -27,9 +27,10 @@ function firstPart(text: string): string | null {
 
 type Build = (p: Readonly<Record<string, number | string>>) => string | null;
 
-/** First calculation per story or statement key, from the numbers the child already reads.
+/** A calculation per story or statement key, from the numbers the child already reads.
  * The two-step and compare word problems are not here: their operation follows
- * the step (stepOperation, shared with the reasoning round). */
+ * the step (stepOperation, shared with the reasoning round). The cut-corner
+ * area is not here either: each of its steps has its own area (cutExpr). */
 const FIRST_STEP: Readonly<Record<string, Build>> = {
   divRemFloor: (p) => `${p.total} : ${p.per}`,
   divRemCeil: (p) => `${p.total} : ${p.per}`,
@@ -43,7 +44,6 @@ const FIRST_STEP: Readonly<Record<string, Build>> = {
   rectPerim: (p) => `${p.a} + ${p.b}`,
   rectPerimBack: (p) => `${p.p} : 2`,
   rectArea: (p) => `${p.a} × ${p.b}`,
-  rectCut: (p) => `${p.a} × ${p.b}`,
   fence: (p) => `${p.a} + ${p.b}`,
   fenceGate: (p) => `${p.a} + ${p.b}`,
   fenceWall: (p) => `${p.b} + ${p.b}`,
@@ -58,15 +58,76 @@ const FIRST_STEP: Readonly<Record<string, Build>> = {
 const firstOf = (ref: PromptRef | undefined): string | null =>
   ref ? (FIRST_STEP[ref.key]?.(ref.params ?? ({} as PromptParams)) ?? null) : null;
 
-/** The operation of the step the child is on ("a × n"), or null when it has
- * none to show. Two-step and compare word problems follow the step through
- * the shared stepOperation; the rest show their first calculation. */
-export function firstStepExpression(chamber: CaveChamber, stepIndex = 0): string | null {
+/** What the shown expression is for the step the child is on: its own
+ * calculation, the problem's first calculation, or a calculation to do
+ * before answering (judging a sentence, finishing a fence perimeter). */
+type Role = 'own' | 'first' | 'before';
+interface HintExpr {
+  readonly expr: string;
+  readonly role: Role;
+  /** Division with a remainder still to find: the lead-in names it. */
+  readonly rem?: boolean;
+}
+
+const REMAINDER_KEYS: ReadonlySet<string> = new Set([
+  'divRemFloor',
+  'divRemCeil',
+  'divRemCeilCamp',
+  'divRemCeilCinema',
+]);
+const BEFORE_KEYS: ReadonlySet<string> = new Set([
+  'fence',
+  'fenceGate',
+  'fenceWall',
+  'stmtRem',
+  'stmtTimes',
+  'stmtMore',
+  'stmtEq',
+]);
+/** Steps whose shown expression is the step's own calculation, by prompt key. */
+const OWN_ASKS: ReadonlySet<string> = new Set([
+  'askPart',
+  'askHalfPerim',
+  'askAreaRect',
+  'askAreaRectNum',
+  'askD',
+]);
+
+/** The cut-corner card/paper: each step's own area (the card, the cut square,
+ * what is left), from the story numbers and the answers already given. */
+function cutExpr(chamber: CaveChamber, stepIndex: number): HintExpr | null {
+  const { a, b, c } = chamber.item.story.params ?? {};
+  if (typeof a !== 'number' || typeof b !== 'number' || typeof c !== 'number') return null;
+  const expr =
+    stepIndex === 0 ? `${a} × ${b}` : stepIndex === 1 ? `${c} × ${c}` : `${a * b} − ${c * c}`;
+  return { expr, role: 'own' };
+}
+
+/** The expression rung 3 shows on this step, with its role, or null. */
+function hintExpression(chamber: CaveChamber, stepIndex: number): HintExpr | null {
   const first = chamber.steps[0];
-  if (chamber.format === 'tf-explain' && first?.kind === 'verdict') return firstOf(first.statement);
+  if (chamber.format === 'tf-explain' && first?.kind === 'verdict') {
+    const expr = firstOf(first.statement);
+    return expr ? { expr, role: 'before' } : null;
+  }
   const op = stepOperation(chamber.item, stepIndex);
-  if (op) return op;
-  return firstOf(chamber.item.story);
+  if (op) {
+    const pick = chamber.steps[stepIndex]?.prompt.key === 'pickExpr';
+    return { expr: op, role: pick ? 'first' : 'own' };
+  }
+  const key = chamber.item.story.key;
+  if (key === 'rectCut' || key === 'rectPaperCut') return cutExpr(chamber, stepIndex);
+  const expr = firstOf(chamber.item.story);
+  if (!expr) return null;
+  if (REMAINDER_KEYS.has(key)) return { expr, role: 'own', rem: true };
+  if (BEFORE_KEYS.has(key)) return { expr, role: 'before' };
+  const ask = chamber.steps[stepIndex]?.prompt.key ?? '';
+  return { expr, role: OWN_ASKS.has(ask) ? 'own' : 'first' };
+}
+
+/** The expression rung 3 shows on this step ("a × n"), or null when it has none. */
+export function firstStepExpression(chamber: CaveChamber, stepIndex = 0): string | null {
+  return hintExpression(chamber, stepIndex)?.expr ?? null;
 }
 
 function rungTwo(cs: CaveStrings, chamber: CaveChamber, ask: string): string {
@@ -109,11 +170,14 @@ export function caveHintText(
   // Radius from the diameter (KNTT B17: the diameter is two radii, never "half of").
   const story = chamber.item.story;
   if (story.key === 'circleD') return cs('hint3Radius', { d: story.params?.d ?? '', ask });
-  const expr = firstStepExpression(chamber, stepIndex);
-  if (!expr) return cs('hint3Ask', { ask });
-  // On the last step of a two-step or compare problem the expression is the
-  // step's own calculation, not a first step to do before answering.
-  const own =
-    stepIndex === chamber.steps.length - 1 && stepOperation(chamber.item, stepIndex) !== null;
-  return cs(own ? 'hint3Step' : 'hint3First', { expr, ask });
+  const shown = hintExpression(chamber, stepIndex);
+  if (!shown) return cs('hint3Ask', { ask });
+  const lead = shown.rem
+    ? 'hint3StepRem'
+    : shown.role === 'own'
+      ? 'hint3Step'
+      : shown.role === 'first'
+        ? 'hint3FirstCalc'
+        : 'hint3First';
+  return cs(lead, { expr: shown.expr, ask });
 }
