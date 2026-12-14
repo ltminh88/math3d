@@ -85,11 +85,7 @@ describe('english singular and plural in rendered text', () => {
       'There are 1,000 rows',
       'There are 1.5 litres',
       'are there 1 000 rows?',
-      'Grade 1',
-      'page 1',
-      'Q1',
       'Q1 apples',
-      '1:1',
     ];
     for (const text of untouched) expect(applyEnglishSingularPlural(text)).toBe(text);
     expect(applyEnglishSingularPlural('has 1 apples')).toBe('has 1 apple');

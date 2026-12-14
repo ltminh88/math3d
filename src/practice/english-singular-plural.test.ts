@@ -3,9 +3,12 @@ import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
 import { SKILL_CATALOG } from '../learning/skill-catalog';
 import type { SkillTier } from '../learning/skill-tiers';
+import { renderMeasurementPrompt } from '../measurement/measurement-strings';
+import { renderNumbersPrompt } from '../numbers/numbers-strings';
 import type { PromptRef, ReasoningItem } from '../reasoning/reasoning-types';
 import { renderPromptFor } from './family-prompt-registry';
 import { familyOfSkill, itemForSkill } from './item-for-skill';
+import { twa } from './wrong-answer-strings';
 
 function prompts(item: ReasoningItem): PromptRef[] {
   const out: PromptRef[] = [item.story];
@@ -44,6 +47,35 @@ const THERE_ARE_ONE = /\bthere are 1(?![.,]?\d| \d{3}\b)/i;
 afterEach(() => setLanguage('vi'));
 
 describe('english singular and plural in word problems', () => {
+  it('writes the balance, full-car and ten-thousands counts correctly at the source', () => {
+    setLanguage('en');
+    for (const [item, plural] of [
+      ['i:shareCandy', 'sweets'],
+      ['i:shareGrape', 'grapes'],
+      ['i:shareCookie', 'cookies'],
+      ['i:shareEgg', 'eggs'],
+    ] as const)
+      expect(renderMeasurementPrompt({ key: 'balanceShare', params: { count: 2, item } })).toBe(
+        `The balance is level: 2 ${plural} of equal weight on one side, weights on the other.`,
+      );
+    expect(twa('remCeilNeedRoundedDown', { q: 1, r: 1 })).toBe(
+      'You found 1 car completely full, and 1 child is still left, so one more car is needed.',
+    );
+    expect(twa('remCeilNeedRoundedDown', { q: 2, r: 3 })).toBe(
+      'You found 2 cars completely full, and 3 children are still left, so one more car is needed.',
+    );
+    expect(
+      renderNumbersPrompt({ key: 'matchParts5', params: { a: 1, b: 1, c: 1, d: 1, e: 1 } }),
+    ).toBe(
+      'The number has 1 in the ten thousands place, 1 in the thousands place, 1 in the hundreds place, 1 in the tens place and 1 in the ones place. Write it.',
+    );
+    expect(
+      renderNumbersPrompt({ key: 'matchParts5', params: { a: 2, b: 2, c: 2, d: 2, e: 2 } }),
+    ).toBe(
+      'The number has 2 in the ten thousands place, 2 in the thousands place, 2 in the hundreds place, 2 in the tens place and 2 in the ones place. Write it.',
+    );
+  });
+
   it('never renders 1 with a plural, and never rewrites a correct string', () => {
     setLanguage('en');
     const bad: string[] = [];

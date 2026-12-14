@@ -44,7 +44,8 @@ const ONE_VERB = new RegExp(
 const VERB_FOR: Readonly<Record<string, string>> = { are: 'is', have: 'has', were: 'was' };
 // No reverse rule (a count other than 1 forcing the plural): it rewrote
 // "the 0 mark of the ruler" and attributive nouns. A family that writes a
-// noun in the singular ("2 equal sweet") is fixed at its source instead.
+// noun in the singular (meas-gram once had "2 equal sweet") must fix it at
+// its source instead.
 
 /** Fixes number agreement in one rendered English string. */
 export function applyEnglishSingularPlural(text: string): string {

@@ -602,7 +602,7 @@ export const twa = defineStrings('wrongAnswer', {
     remCeilFullRemainder:
       'You put the leftover in the full-cars box. A full car carries {per} children.',
     remCeilNeedRoundedDown:
-      'You found {q} full cars, and {r} children are still left, so one more car is needed.',
+      'You found {q} car(s) completely full, and {r} children are still left, so one more car is needed.',
     remCeilNeedRemainder:
       'You put the leftover in the cars box. The cars are the trips you need to make.',
     remCeilFallback: 'Try again: if anything is left over, one more car is needed.',

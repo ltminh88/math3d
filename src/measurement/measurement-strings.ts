@@ -128,7 +128,8 @@ const en: Record<keyof typeof vi, string> = {
   askHeavier: 'Which one is heavier?',
   sameWeight: 'Same weight',
   askHowMuchHeavier: 'How many grams heavier is it?',
-  balanceShare: 'The balance is level: {count} equal {item} on one side, weights on the other.',
+  balanceShare:
+    'The balance is level: {count} {item}(s) of equal weight on one side, weights on the other.',
   askWeightsTotal: 'How many grams do the weights make in all?',
   askEachG: 'How many grams does each {item} weigh?',
   gramTotal: 'Weighed: the {x} is {a} g, the {y} is {b} g.',
