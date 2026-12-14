@@ -100,6 +100,7 @@ export const UNIT: Record<string, Unit | null> = {
   squareFromPerim: 'cm2',
   squareFromRect: 'cm',
   squareFromRectTile: 'cm',
+  squareFromRectPaper: 'cm',
   fence: 'm',
   fenceGate: 'm',
   fenceWall: 'm',

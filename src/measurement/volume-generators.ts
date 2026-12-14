@@ -1,4 +1,4 @@
-// KNTT T1 B31 Gam (balance with weights), B32 Mi-li-lít (jug with marks, pouring into cups),
+// KNTT T1 B31 Gam (balance with weights), B32 Mi-li-lít (jug with marks, syrup by the spoonful),
 // B33 Nhiệt độ (read, compare places, how much colder). Every amount <= 100 (no kg / l).
 
 import type { GeoGenerator } from '../geometry/geo-scene-types';
@@ -48,11 +48,12 @@ export const measMl: GeoGenerator = (rng, tier) => {
       level * per,
     ]);
   }
-  // Tier 3: pour equal cups out of the jug, then what is left.
+  // Tier 3: spoonfuls of syrup out of the bottle, then what is left. A
+  // spoon holds 5, 10 or 15 ml; a cup of water would be about 200 ml.
   const level = randInt(rng, 3, marks);
   const total = level * per;
   const cups = randInt(rng, 2, 4);
-  const cupMl = 5 * randInt(rng, 1, Math.floor((total - 5) / cups / 5));
+  const cupMl = 5 * randInt(rng, 1, Math.min(3, Math.floor((total - 5) / cups / 5)));
   const poured = cups * cupMl;
   const steps = [
     numberStep(ref('askPoured'), poured),

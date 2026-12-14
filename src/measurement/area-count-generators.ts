@@ -145,7 +145,7 @@ export const measAreaEqual: GeoGenerator = (rng, tier) => {
   ]);
   const steps: ReasoningStep[] = [
     { kind: 'choice', prompt: ref('askBigger'), options: biggerOptions(a, a) },
-    numberStep(ref('askArea'), a),
+    numberStep(ref('askAreaEach'), a),
   ];
   return geoItem('meas-area-equal', tier, ref('areaEqual'), steps, s, 'cm2', [a]);
 };

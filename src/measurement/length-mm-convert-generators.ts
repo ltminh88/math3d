@@ -13,9 +13,9 @@ import { RULER_MAX_CM } from './measurement-ranges';
 /** R297 (4a): the noun must fit the number — pick from LONG_NOUNS the cm
  * objects whose true range contains the length (in millimetres), excluding
  * `exclude` so the two nouns of one item are never the same. Callers pick
- * the more constrained noun first: at 10–19 mm only the button fits, so
+ * the more constrained noun first: at 20–29 mm only the stamp fits, so
  * that side is picked before the other (whose range always holds at least
- * two nouns). */
+ * two nouns). A button or a coin is never called "dài". */
 function pickFittingNoun(rng: Rng, mm: number, exclude?: string): string {
   const candidates = LONG_NOUNS.filter((item) => {
     const o = OBJECTS.find((e) => e.item === item);
@@ -26,19 +26,20 @@ function pickFittingNoun(rng: Rng, mm: number, exclude?: string): string {
 
 /** Tier 2: which is longer, a cm or b mm? b is a bigger number than a, so units decide. */
 function compareItem(rng: Rng) {
-  const a = randInt(rng, 2, 9);
+  // a starts at 3 cm: at 2 cm only the stamp fits, and the two nouns differ.
+  const a = randInt(rng, 3, 9);
   const equal = rng() < 0.25;
-  // R297 (4a): b is at least 10 mm — the smallest fitting noun (button/coin)
-  // is 10 mm long — so no "stamp 9 cm" or "button 92 mm" ever appears.
-  const lo = Math.max(10, a + 1);
+  // b is at least 20 mm — the smallest fitting noun (a stamp) is 20 mm
+  // long — so no "stamp 9 cm" or "stamp 12 mm" ever appears.
+  const lo = Math.max(20, a + 1);
   const b = equal
     ? 10 * a
     : pick(
         rng,
         Array.from({ length: 99 - lo }, (_, i) => lo + i).filter((n) => n !== 10 * a),
       );
-  // R297 (4a): y (the mm noun) is picked first — at 10–19 mm only the
-  // button fits, so it must be claimed before x excludes it.
+  // y (the mm noun) is picked first — at 20–29 mm only the stamp fits,
+  // so it must be claimed before x excludes it.
   const y = pickFittingNoun(rng, b);
   const x = pickFittingNoun(rng, 10 * a, y);
   const winner = 10 * a === b ? 'same' : 10 * a > b ? 'x' : 'y';
@@ -60,11 +61,11 @@ export const measMmConvert: GeoGenerator = (rng, tier) => {
   if (tier === 1) {
     // R112: four small nouns so each T1 question feels different (the 20
     // conversion pairs themselves are curriculum-bound — see plan.md T2).
-    // R129: the noun must fit the number — pick from OBJECTS the cm objects
-    // whose range contains n, so no "pencil 2 cm" (every n in 1–10 has at
-    // least one: 1 → button, 10 → leaf/crayon/cup/candle). The T1 number
-    // range itself is unchanged.
-    const n = randInt(rng, 1, RULER_MAX_CM);
+    // The noun must fit the number — pick from OBJECTS the cm objects
+    // whose range contains n, so no "pencil 2 cm" (every n in 2–10 has at
+    // least one: 2 → stamp, 10 → leaf/crayon/candle). No 1 cm object is
+    // called "dài", so the T1 number starts at 2.
+    const n = randInt(rng, 2, RULER_MAX_CM);
     const candidates = OBJECTS.filter((o) => o.unit === 'cm' && o.lo <= n && n <= o.hi);
     const item = pick(rng, candidates).item;
     const s = ruler(0, n * 10);
@@ -88,11 +89,11 @@ export const measMmConvert: GeoGenerator = (rng, tier) => {
     );
   }
   // Tier 3: convert first, then the difference in mm.
-  const a = randInt(rng, 2, 9);
-  // R297 (4a): b is at least 10 mm, and each noun fits its own length.
-  const b = randInt(rng, 10, 10 * a - 1);
-  // R297 (4a): y (the mm noun) is picked first — at 10–19 mm only the
-  // button fits, so it must be claimed before x excludes it.
+  const a = randInt(rng, 3, 9);
+  // b is at least 20 mm (a stamp), and each noun fits its own length.
+  const b = randInt(rng, 20, 10 * a - 1);
+  // y (the mm noun) is picked first — at 20–29 mm only the stamp fits,
+  // so it must be claimed before x excludes it.
   const y = pickFittingNoun(rng, b);
   const x = pickFittingNoun(rng, 10 * a, y);
   const diff = 10 * a - b;

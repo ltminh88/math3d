@@ -34,8 +34,6 @@ export const LENGTH_OBJECTS: readonly LengthObject[] = [
   o('i:sesame', 2, 3, ['mm'], false),
   o('i:ant', 2, 5, ['mm'], false),
   o('i:rice', 5, 7, ['mm'], false),
-  o('i:button', 10, 25, ['mm', 'cm'], true),
-  o('i:coin', 20, 30, ['mm', 'cm'], true),
   o('i:stamp', 20, 40, ['mm', 'cm'], true),
   o('i:paperclip', 25, 50, ['mm', 'cm'], true),
   o('i:eraser', 30, 60, ['mm', 'cm'], true),

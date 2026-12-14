@@ -5,7 +5,10 @@
 import type { GeoItem } from '../../geometry/geo-scene-types';
 import type { LengthItem } from '../../measurement/length-scene-types';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
-import type { Misconception, PromptRef } from '../../reasoning/reasoning-types';
+import type { PromptRef } from '../../reasoning/reasoning-types';
+import { paperPartial } from './workshop-hints-paper';
+
+export { misconceptionNote } from './workshop-hints-paper';
 
 /** A workshop item: a geometry item, or a length item with its ladder scene. */
 export type WorkshopHintItem = GeoItem | LengthItem;
@@ -53,7 +56,7 @@ const ref = (key: string, params?: PromptRef['params']): PromptRef =>
 function rule(item: WorkshopHintItem, promptKey: string): PromptRef {
   if (item.scene.kind === 'length-ladder') return ref('h2Ladder');
   if (PERIMETER.has(promptKey)) return ref('h2Perim');
-  if (/Area|CellCount|YellowSide/.test(promptKey))
+  if (/Area|CellCount|YellowSide|PaperSide/.test(promptKey))
     return ref(item.scene.kind === 'cells' ? 'h2AreaCount' : 'h2AreaRect');
   return ref(RULE[promptKey] ?? 'h2Look');
 }
@@ -178,6 +181,8 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
     case 'pickUnit':
       return ref('h3Unit');
   }
+  const paper = paperPartial(promptKey, rect);
+  if (paper) return paper;
   if (s.kind === 'cells') return ref('h3Rows');
   return ref('h3Look');
 }
@@ -187,17 +192,4 @@ export function workshopHint(item: WorkshopHintItem, rung: number, stepIndex: nu
   const step = playableSteps(item)[stepIndex];
   if (rung <= 1 || !step) return ref('h1');
   return rung === 2 ? rule(item, step.prompt.key) : partial(item, step.prompt.key);
-}
-
-const NOTES: Partial<Record<Misconception, string>> = {
-  'perimeter-not-area': 'mPerimNotArea',
-  'area-not-perimeter': 'mAreaNotPerim',
-  'read-end-not-length': 'mReadEnd',
-  'count-marks': 'mCountMarks',
-};
-
-/** A short note after a wrong choice that mixes up two ideas (chu vi / diện tích...), else null. */
-export function misconceptionNote(m: Misconception | undefined): PromptRef | null {
-  const key = m ? NOTES[m] : undefined;
-  return key ? ref(key) : null;
 }

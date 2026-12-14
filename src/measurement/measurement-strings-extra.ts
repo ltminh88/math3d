@@ -43,7 +43,7 @@ export const MEASUREMENT_EXTRA_VI = {
   askPaperBigger: 'Mảnh giấy nào có diện tích lớn hơn?',
   // The tier-3 count step names the paper sheet too (the legacy askArea says
   // "Diện tích của hình" — askArea itself stays shared with meas-area-count).
-  askPaperAreaEqual: 'Diện tích của mảnh giấy là bao nhiêu xăng-ti-mét vuông?',
+  askPaperAreaEqual: 'Diện tích mỗi mảnh giấy là bao nhiêu xăng-ti-mét vuông?',
   rectAreaPaper: 'Miếng giấy màu hình chữ nhật dài {a} cm, rộng {b} cm.',
   rectPaperCut:
     'Miếng giấy màu hình chữ nhật dài {a} cm, rộng {b} cm. Bạn {name} cắt đi một hình vuông cạnh {c} cm ở một góc.',
@@ -81,7 +81,7 @@ export const MEASUREMENT_EXTRA_EN: Record<keyof typeof MEASUREMENT_EXTRA_VI, str
   areaPaperEqual: 'Two sheets of squared paper, each square 1 cm².',
   askPaperMore: 'How many square centimetres bigger is paper sheet A than paper sheet B?',
   askPaperBigger: 'Which paper sheet has the bigger area?',
-  askPaperAreaEqual: 'What is the area of the paper sheet, in square centimetres?',
+  askPaperAreaEqual: 'What is the area of each paper sheet, in square centimetres?',
   rectAreaPaper: 'A coloured paper sheet is {a} cm long and {b} cm wide.',
   rectPaperCut:
     'A coloured paper sheet is {a} cm long and {b} cm wide. {name} cuts off a square of side {c} cm from a corner.',

@@ -138,7 +138,7 @@ export const measTemperatureCompare: GeoGenerator = (rng, tier) => {
     const s = scene({ kind: 'thermometers', minorStep: 1, readings }, 32);
     const steps: ReasoningStep[] = [
       { kind: 'choice', prompt: ref('askHottest'), options },
-      numberStep(ref('askTempDiff'), Math.max(...temps) - Math.min(...temps)),
+      numberStep(ref('askTempHotColdDiff'), Math.max(...temps) - Math.min(...temps)),
     ];
     return geoItem('meas-temperature-compare', tier, ref('tempHotDiff'), steps, s, 'degC');
   }
