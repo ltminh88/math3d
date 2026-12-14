@@ -2,7 +2,9 @@
    orientation, a short desktop window): the panel is far shorter than the
    full screen, so the board goes compact, like the other kinds, and every
    state (wrong check with its status line, solved or revealed with the
-   gloss) fits without scrolling. Cells stay at least 64 px; the check
+   gloss) fits without scrolling — except the smallest landscape frames
+   below, where only the item area scrolls inside itself. Cells stay at
+   least 64 px; the check
    button is 56 px here (64 px at regular size, 44 px on a narrow phone
    turned sideways). A tall frame (tablet in
    portrait) and a wide, tall-enough one (tablet in landscape) keep the
@@ -94,7 +96,7 @@
 }
 
 /* Smallest landscape frames (568x320, 600x360): the docked panel is
-   only ~232-278 px wide, so the two columns leave cells under the
+   only ~232–266 px wide, so the two columns leave cells under the
    64 px floor and the board spills over the header and footer. One
    column instead — cue and listen share a row, the board takes the
    full width — and the item area scrolls inside itself, like the

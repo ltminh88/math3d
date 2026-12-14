@@ -1,5 +1,6 @@
 // Color-by-text must fit the asking panel without scrolling inside it, in every
-// state: asking, after a wrong check (the same-pick status line is
+// state — except the smallest landscape frames, where only the item area
+// scrolls inside itself: asking, after a wrong check (the same-pick status line is
 // showing), after both hints, solved (gloss lines showing) and revealed.
 // The seeded run is moved into the real level layer with the look panel's
 // own asking classes (the level is entered first so its stylesheet is
@@ -60,6 +61,7 @@ interface Measured {
   narrowest: number;
   problems: string[];
   sidewaysProblems: string[];
+  overlapProblems: string[];
 }
 
 /** Sideways overflow of the run and its item while the hint pulse is held at its widest. */
@@ -161,6 +163,50 @@ async function measure(page: Page): Promise<Measured> {
         }
       }
     }
+    // Board parts must not cover each other either: listen against hint,
+    // check/status against the scene and palette, gloss against both rows,
+    // sentence against palette, palette against scene — and the item box
+    // itself clear of header, feedback and footer even where it scrolls.
+    const overlapProblems: string[] = [];
+    const part = (selector: string): Element | null => {
+      const el = run.querySelector(selector);
+      return el && visible(el) ? el : null;
+    };
+    const overlaps = (a: Element, b: Element): boolean => {
+      const x = a.getBoundingClientRect();
+      const y = b.getBoundingClientRect();
+      return (
+        Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1 &&
+        Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 1
+      );
+    };
+    const pairs: [string, string, string, string][] = [
+      ['listen button', '.english-listen', 'hint button', '.english-hint'],
+      ['check button', '.english-cbt-check', 'scene', '.english-cbt-scene'],
+      ['status', '.english-cbt-status', 'scene', '.english-cbt-scene'],
+      ['check button', '.english-cbt-check', 'palette', '.english-cbt-palette'],
+      ['status', '.english-cbt-status', 'palette', '.english-cbt-palette'],
+      ['gloss', '.english-gloss', 'palette', '.english-cbt-palette'],
+      ['gloss', '.english-gloss', 'scene', '.english-cbt-scene'],
+      ['sentence', '.english-cbt-sentence', 'palette', '.english-cbt-palette'],
+      ['palette', '.english-cbt-palette', 'scene', '.english-cbt-scene'],
+    ];
+    for (const [aName, aSel, bName, bSel] of pairs) {
+      const a = part(aSel);
+      const b = part(bSel);
+      if (a && b && overlaps(a, b)) {
+        overlapProblems.push(
+          `${aName} ${fmt(a.getBoundingClientRect())} overlaps ${bName} ${fmt(b.getBoundingClientRect())}`,
+        );
+      }
+    }
+    for (const [fixedName, fixedEl] of fixed) {
+      if (overlaps(item, fixedEl)) {
+        overlapProblems.push(
+          `item ${fmt(item.getBoundingClientRect())} overlaps ${fixedName} ${fmt(fixedEl.getBoundingClientRect())}`,
+        );
+      }
+    }
     // The gloss grid takes no " · " separators (those belong to the
     // one-line gloss other kinds use in phone landscape).
     run.querySelectorAll('.english-gloss__line').forEach((el, i) => {
@@ -184,6 +230,7 @@ async function measure(page: Page): Promise<Measured> {
       narrowest: Math.min(...widths),
       problems,
       sidewaysProblems,
+      overlapProblems,
     };
   });
 }
@@ -237,7 +284,7 @@ test('color-by-text: every state fits the asking panel without inner scrolling',
         `item ${m.itemScroll}/${m.itemClient}, sideways run ${m.sideways}, item ${m.itemSideways}, ` +
         `smallest cell ${Math.round(m.smallest)}x${Math.round(m.narrowest)}px`,
     );
-    // 568x320 and 600x360 dock a ~232-278 px panel: like the other kinds
+    // 568x320 and 600x360 dock a ~232–266 px panel: like the other kinds
     // there, only the item area may scroll inside itself (two 64 px cell
     // rows, cue, sentence, check and gloss cannot fit the item height).
     // The run and panel still must not scroll, nothing spills sideways,
@@ -267,6 +314,9 @@ test('color-by-text: every state fits the asking panel without inner scrolling',
       failures.push(`${label}: smallest cell ${Math.round(m.smallest)}px < regular 88px`);
     }
     for (const problem of itemScrolls ? m.sidewaysProblems : m.problems) {
+      failures.push(`${label}: ${problem}`);
+    }
+    for (const problem of m.overlapProblems) {
       failures.push(`${label}: ${problem}`);
     }
   };
