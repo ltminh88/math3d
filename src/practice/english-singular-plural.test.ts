@@ -4,6 +4,7 @@ import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
 import { SKILL_CATALOG } from '../learning/skill-catalog';
 import type { SkillTier } from '../learning/skill-tiers';
+import { tf } from '../levels/field/field-strings';
 import { renderMeasurementPrompt } from '../measurement/measurement-strings';
 import { renderNumbersPrompt } from '../numbers/numbers-strings';
 import type { PromptRef, ReasoningItem } from '../reasoning/reasoning-types';
@@ -158,4 +159,16 @@ describe('english singular and plural in word problems', () => {
     }
     expect(bad.slice(0, 20)).toEqual([]);
   }, 60000);
+
+  it('uses the singular after a sentence colon in real strings', () => {
+    setLanguage('en');
+    expect(twa('moneyTotalFallback', { count: 1 })).toBe(
+      'Work out the total: 1 item times the price of each one.',
+    );
+    expect(twa('moneyTotalFallback', { count: 2 })).toBe(
+      'Work out the total: 2 items times the price of each one.',
+    );
+    expect(tf('rotated', { rows: 1, cols: 5 })).toBe('Plot turned: 1 row of 5');
+    expect(tf('rotated', { rows: 2, cols: 5 })).toBe('Plot turned: 2 rows of 5');
+  });
 });

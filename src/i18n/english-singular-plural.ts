@@ -37,9 +37,11 @@ const PLURALS = Object.keys(SINGULAR).join('|');
 // "1 such boxes", "+1 English coins".
 const BETWEEN = 'red|blue|yellow|green|more|fewer|right|equal|toy|notebook|such|english';
 // A count of 1 that is a count, not an addend or part of a larger number:
-// not "400 + 20 + 1 books", not "100 ÷ 1 millilitres", not "21", "0.1",
-// "1:1" or "Q1".
-const ONE = String.raw`(?<![\d.,/:A-Za-z])(?<![+×−\-=÷:] )1`;
+// not "400 + 20 + 1 books", not "21", "0.1", "1:1" or "Q1". Division
+// blocks too ("100 ÷ 1 millilitres", "100 : 1 millilitres"), but a sentence
+// colon does not ("Plot turned: 1 row of 5"): ÷ and : block only with a
+// digit in front of them.
+const ONE = String.raw`(?<![\d.,/:A-Za-z])(?<![+×−\-=] )(?<!\d ?[÷:] )1`;
 // The two wallets write "1 E coins" / "1 T coins". Only the capital letter
 // and only before "coins": a lowercase "1 t boxes" is tonnes, not a wallet,
 // so this branch runs without the case-insensitive flag the others use.

@@ -126,4 +126,25 @@ describe('english singular and plural in rendered text', () => {
     const untouched = ['+2 English coins', '3 E coins', '70 + 1 English coins', '2 such boxes'];
     for (const text of untouched) expect(applyEnglishSingularPlural(text)).toBe(text);
   });
+
+  it('blocks ÷ and : only as division, not as sentence punctuation', () => {
+    const untouched = [
+      '100 ÷ 1 millilitres',
+      '100 : 1 millilitres',
+      '0 : 1 is like…',
+      'Each mark is 100 ÷ 1 millilitres.',
+      'Each mark is 100 : 1 millilitres.',
+    ];
+    for (const text of untouched) expect(applyEnglishSingularPlural(text)).toBe(text);
+    const fixed: Array<[string, string]> = [
+      ['Plot turned: 1 rows of 5', 'Plot turned: 1 row of 5'],
+      [
+        'Work out the total: 1 items times the price of each one.',
+        'Work out the total: 1 item times the price of each one.',
+      ],
+      ['Answer: 1 apples', 'Answer: 1 apple'],
+      ['Compare: 1 boxes ? 2 boxes', 'Compare: 1 box ? 2 boxes'],
+    ];
+    for (const [text, want] of fixed) expect(applyEnglishSingularPlural(text)).toBe(want);
+  });
 });
