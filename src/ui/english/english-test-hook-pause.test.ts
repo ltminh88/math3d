@@ -6,10 +6,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const world = { paused: false };
 let resolveRun: (result: { correctCount: number; roundsPlayed: number }) => void = () => {};
+let rejectRun: (error: Error) => void = () => {};
 const startEnglishRun = vi.fn(
   () =>
-    new Promise<{ correctCount: number; roundsPlayed: number }>((resolve) => {
+    new Promise<{ correctCount: number; roundsPlayed: number }>((resolve, reject) => {
       resolveRun = resolve;
+      rejectRun = reject;
     }),
 );
 
@@ -108,6 +110,16 @@ describe('island test hook pauses the world behind the run', () => {
     // Aborting here would let the old run clear the live state the new run
     // just set; specs that start kind after kind read that state.
     expect(first.signal.aborted).toBe(false);
+  });
+
+  it('a rejected run restores the pause state from before the mount', async () => {
+    createIslandTestHook().startWorkbookScript([...slots], 7, 2);
+    expect(world.paused).toBe(true);
+    // The error must surface (pageerror in the browser), not be swallowed.
+    const surfaced = new Promise<unknown>((resolve) => process.once('unhandledRejection', resolve));
+    rejectRun(new Error('setup failed'));
+    await expect(surfaced).resolves.toMatchObject({ message: 'setup failed' });
+    await vi.waitFor(() => expect(world.paused).toBe(false));
   });
 
   it('aborting the run restores the pause state from before the mount', async () => {

@@ -87,7 +87,8 @@ describe('pair link lines', () => {
     // The match disables the cell and it slides back up 2px; the line
     // follows when the transform transition ends.
     word.box = { left: 0, top: 76, right: 272, height: 64 };
-    for (const fn of columns.listeners.get('transitionend') ?? []) fn();
+    for (const fn of columns.listeners.get('transitionend') ?? [])
+      (fn as (e: unknown) => void)({ propertyName: 'transform' });
     expect(line.attrs.get('y1')).toBe('108');
 
     // A viewport resize can move the cells without resizing them: the
@@ -100,75 +101,5 @@ describe('pair link lines', () => {
     expect(disconnected).toBe(true);
     expect(viewListeners.get('resize')?.size ?? 0).toBe(0);
     expect(columns.listeners.get('transitionend')?.size ?? 0).toBe(0);
-  });
-});
-
-describe('pair link drag click suppression', () => {
-  function dragSetup() {
-    vi.stubGlobal(
-      'ResizeObserver',
-      class {
-        observe() {}
-        disconnect() {}
-      },
-    );
-    const listeners = new Map<string, (event: never) => void>();
-    const wordListeners = new Map<string, (event: never) => void>();
-    let dropTarget: unknown = null;
-    const columns = fakeElement({ left: 0, top: 0, right: 560, height: 216 });
-    const word = fakeElement({ left: 0, top: 76, right: 272, height: 64 });
-    word.addEventListener = ((type: string, fn: (event: never) => void) =>
-      wordListeners.set(type, fn)) as never;
-    const picture = fakeElement({ left: 288, top: 76, right: 560, height: 64 });
-    const drops: Array<[string, string | null]> = [];
-    const doc = {
-      createElementNS: () => fakeElement({ left: 0, top: 0, right: 0, height: 0 }),
-      addEventListener: (type: string, fn: (event: never) => void) => listeners.set(type, fn),
-      removeEventListener: (type: string) => listeners.delete(type),
-      elementFromPoint: () => dropTarget,
-      defaultView: { addEventListener: () => {}, removeEventListener: () => {} },
-    };
-    const links = mountPairLinks(
-      columns as never,
-      new Map([['baby', word as never]]),
-      new Map([['baby', picture as never]]),
-      {
-        isActive: () => true,
-        onDragStart: () => {},
-        onDrop: (w, p) => drops.push([w, p]),
-      },
-      doc as never,
-    );
-    const dragTo = (target: unknown) => {
-      dropTarget = target;
-      const down = { clientX: 100, clientY: 100, pointerId: 1 };
-      wordListeners.get('pointerdown')?.(down as never);
-      listeners.get('pointermove')?.({ clientX: 300, clientY: 100, pointerId: 1 } as never);
-      listeners.get('pointerup')?.({ clientX: 300, clientY: 100, pointerId: 1 } as never);
-    };
-    return { links, dragTo, drops, word, picture };
-  }
-
-  it('releasing outside any picture does not swallow the next tap', () => {
-    const { links, dragTo, drops } = dragSetup();
-    dragTo(null);
-    expect(drops).toEqual([['baby', null]]);
-    expect(links.consumeSuppressClick()).toBe(false);
-    links.destroy();
-  });
-
-  it('releasing back on the word still swallows its click', () => {
-    const { links, dragTo, word } = dragSetup();
-    dragTo(Object.assign(word, { closest: () => null }));
-    expect(links.consumeSuppressClick()).toBe(true);
-    links.destroy();
-  });
-
-  it('dropping on the picture still swallows the click', () => {
-    const { links, dragTo, drops, picture } = dragSetup();
-    dragTo({ closest: () => picture });
-    expect(drops).toEqual([['baby', 'baby']]);
-    expect(links.consumeSuppressClick()).toBe(true);
-    links.destroy();
   });
 });

@@ -7,44 +7,20 @@
 // picture under the pointer, or nowhere. Positions come from
 // getBoundingClientRect and are redrawn when the cells move. Tap stays the
 // primary path (WCAG 2.5.7): every cell is a real <button>.
-export interface PairLinkHooks {
-  isActive(): boolean;
-  onDragStart(word: string): void;
-  /** Picture key under the pointer, or null when released outside. */
-  onDrop(word: string, picture: string | null): void;
-}
+import type {
+  DragState,
+  DrawnLine,
+  LineKind,
+  PairLinkHooks,
+  PairLinkLines,
+} from './pair-link-types';
 
-export interface PairLinkLines {
-  link(word: string, picture: string): void;
-  flash(word: string, picture: string): void;
-  consumeSuppressClick(): boolean;
-  destroy(): void;
-}
+export type { PairLinkHooks, PairLinkLines } from './pair-link-types';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const DRAG_THRESHOLD_PX = 8;
 const FLASH_MS = 1500; // long enough for a child to see the red flash
 const SUPPRESS_CLICK_MS = 500;
-
-type LineKind = 'link' | 'flash' | 'drag';
-
-interface DrawnLine {
-  word: string;
-  picture: string | null;
-  kind: LineKind;
-  endX: number | null;
-  endY: number | null;
-  el: SVGLineElement;
-}
-
-interface DragState {
-  word: string;
-  pointerId: number;
-  startX: number;
-  startY: number;
-  moved: boolean;
-  line: DrawnLine | null;
-}
 
 export function mountPairLinks(
   columns: HTMLElement,
@@ -110,7 +86,10 @@ export function mountPairLinks(
   // A pressed cell sits 2px lower (:active transform) and slides back when
   // the match disables it; the line placed at drop follows once that
   // transform transition ends. Cell size never changes, so no resize fires.
-  columns.addEventListener('transitionend', redraw);
+  const onTransitionEnd = (event: TransitionEvent): void => {
+    if (event.propertyName === 'transform') redraw();
+  };
+  columns.addEventListener('transitionend', onTransitionEnd);
 
   /** Shared pointerup/cancel cleanup; only a real drop reports to the matcher. */
   const endDrag = (event: PointerEvent, dropped: boolean): void => {
@@ -123,17 +102,12 @@ export function mountPairLinks(
     if (line) removeLine(line);
     wordButtons.get(word)?.classList.remove('selected');
     if (!moved || !dropped) return;
+    suppressClick = true;
+    setTimeout(() => {
+      suppressClick = false;
+    }, SUPPRESS_CLICK_MS);
     const target = doc.elementFromPoint(event.clientX, event.clientY);
     const picture = target?.closest('[data-pair-picture]') as HTMLElement | null;
-    // Swallow the synthesised click only when it lands on the picture or
-    // back on the word; released outside, swallowing eats the next tap.
-    const wordButton = wordButtons.get(word);
-    if (picture || (target && wordButton?.contains(target))) {
-      suppressClick = true;
-      setTimeout(() => {
-        suppressClick = false;
-      }, SUPPRESS_CLICK_MS);
-    }
     hooks.onDrop(word, picture?.dataset.pairPicture ?? null);
   };
   const onPointerMove = (event: PointerEvent): void => {
@@ -192,7 +166,7 @@ export function mountPairLinks(
       doc.removeEventListener('pointercancel', onPointerCancel);
       resizeObserver.disconnect();
       doc.defaultView?.removeEventListener('resize', redraw);
-      columns.removeEventListener('transitionend', redraw);
+      columns.removeEventListener('transitionend', onTransitionEnd);
       for (const timer of flashTimers) clearTimeout(timer);
       svg.remove();
     },
