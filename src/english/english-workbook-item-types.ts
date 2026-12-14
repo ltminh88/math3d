@@ -6,7 +6,7 @@ import type {
   EnglishItemSource,
   EnglishPictureChoice,
   EnglishSkillId,
-} from './english-types';
+} from './english-core-types';
 
 /** One word hidden in the grid: it starts at (row, col) and reads left to right or top down. */
 export interface WordSearchWord {

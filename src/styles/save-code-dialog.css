@@ -1,5 +1,5 @@
-/* Save-code import/export dialog (phase 12). Scoped to its own classes: the recovered
-   stylesheet under game/ stays byte-identical to the original. */
+/* Save-code import/export dialog. Scoped to its own classes, so it never
+   touches the game stylesheets under game/. */
 .save-code-input {
   display: block;
   width: 100%;

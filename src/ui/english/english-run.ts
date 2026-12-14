@@ -1,13 +1,15 @@
-// English run (Phase 1B + 3B + 2A, split in two-modes Phase 1): the run
-// the island level shell (1A) calls. Rounds per stage, from the book: the
-// planner picks the weakest skill, the round builds the item (or a stored pack item
-// joins, its `img:` pictures resolved), a tap-only widget renders it, the miss budget
-// reveals after 3 misses, hints narrow the choices, every round records under `sk:en-*`.
-// 2A: each stage drills its own unit (a scripted unit plays its script).
-// R64: the run resolves after the last round; the shell owns the ending. 3B:
-// "🔊 Nghe" speaks the item, "Phụ huynh" unlocks the book pack, `signal`
-// aborts mid-run. Round: `english-run-round.ts`; shell: `english-run-widgets.ts`; speech: `english-run-speech.ts`.
-// R143: the widget CSS lives here (not only in the daily adapter) — else the
+// English run: the run the island level shell calls. Rounds per stage,
+// from the book: the planner picks the weakest skill, the round builds the
+// item (or a stored pack item joins, its `img:` pictures resolved), a
+// tap-only widget renders it, the miss budget reveals after 3 misses, hints
+// narrow the choices, every round records under `sk:en-*`. Each stage
+// drills its own unit (a scripted unit plays its script). The run resolves
+// after the last round; the shell owns the ending. "🔊 Nghe" speaks the
+// item, "Phụ huynh" unlocks the book pack, `signal` aborts mid-run.
+// Skill pools: `english-run-skills.ts`; port/result types:
+// `english-run-types.ts`; round: `english-run-round.ts`; shell:
+// `english-run-widgets.ts`; speech: `english-run-speech.ts`.
+// The widget CSS lives here (not only in the daily adapter) — else the
 // island run renders the bank/slots unstyled, sentence tiles one per row.
 import './english-widgets.css';
 import './english-run-phone-landscape.css';
@@ -32,7 +34,7 @@ export { earlierSkillIds, stageMapSkills, unitForSkill } from './english-run-ski
 export type { EnglishRunPort, EnglishRunResult } from './english-run-types';
 
 /**
- * R157: a book with no content yet (a placeholder) fails inside `generateItem`
+ * A book with no content yet (a placeholder) fails inside `generateItem`
  * — no word pool / sentence bank to draw from. That is not a bug: the run
  * simply has nothing to play, so the guard resolves the empty result and the
  * scene shows the empty done card, silently. Any other failure is a real
@@ -49,13 +51,13 @@ export { type EnglishRunLive, getEnglishRunLive, setEnglishRunLive } from './eng
 export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunResult> {
   const unit = port.book.unitForStage(port.stage);
   const learning = port.learning;
-  // 1A: rounds come from the book (8 for stages 1–8, 10 for appended stages);
+  // Rounds come from the book (8 for stages 1–8, 10 for appended stages);
   // from stage 9 (past the legacy gate) a non-review stage also reviews the
   // weakest earlier skills, 2 rounds of the run.
   const rounds = port.book.roundsFor(port.stage);
   const reviewApplies = port.stage > (port.legacyStages ?? 8) && unit.kind !== 'review';
   const planner = plannerForUnit(unit, () =>
-    // 3A, R238 (A): the unit's skills plus this stage's map skills.
+    // The unit's skills plus this stage's map skills (see stageMapSkills).
     createItemPlanner({
       skills: [...unit.skillIds, ...stageMapSkills(port.book, port.stage)],
       stats: learning.stats(),
@@ -65,9 +67,9 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
     }),
   );
   const doc = port.ui.ownerDocument ?? document;
-  // 3B: the speaker reads the game's sound setting; the pack loads in the
+  // The speaker reads the game's sound setting; the pack loads in the
   // background so the first item mounts at once. The speaker looks up clips
-  // in the run's book map (Phase 5: Look has its own map).
+  // in the run's book map (Look has its own map).
   const speaker = createBrowserEnglishSpeaker(() => !appSettings.get().sound, port.book.id);
   const usedPack = new Set<number>();
   const shown: number[] = [];
@@ -95,7 +97,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
   const policies: RewardPolicy[] = [];
   let last: PlannedRound | null = null;
   let aborted = false;
-  // R157: a round that throws (empty book, broken content) must not reject
+  // A round that throws (empty book, broken content) must not reject
   // the run — the child would see a hung screen. Resolve the empty result
   // instead; the scene shows the done card with the empty line.
   let failed = false;
@@ -171,7 +173,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
     item: null,
     hintRung: 0,
   });
-  // R64: no finish screen — resolve at once; clear the controls so nothing stale stays tappable.
+  // No finish screen — resolve at once; clear the controls so nothing stale stays tappable.
   shell.root.textContent = '';
   port.signal?.removeEventListener('abort', onAbort);
   speaker.dispose();

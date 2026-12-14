@@ -19,7 +19,8 @@ export interface EnglishRunPort {
   /** Leitner stats + recorder (answers land under `sk:en-*`). */
   readonly learning: LevelLearning;
   /**
-   * Abort mid-run (R57.1, 3B): the shell passes this from the level shell.
+   * Abort mid-run: the level shell passes this in so leaving the level
+   * stops the run instead of stranding its widget.
    * On abort the widget is removed, the run resolves `{completed: false}`,
    * and the in-progress round is not recorded.
    */

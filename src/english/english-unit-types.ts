@@ -11,7 +11,7 @@ export interface EnglishWord {
   readonly picture: string | null;
 }
 
-/** A stage's sample content (2A maps units to stages in `units.ts`). */
+/** A stage's sample content; `units.ts` maps units to stages. */
 export interface EnglishUnit {
   readonly id: string;
   readonly stage: number;
@@ -19,11 +19,11 @@ export interface EnglishUnit {
   readonly skillIds: readonly EnglishSkillId[];
   readonly words: readonly EnglishWord[];
   readonly items: readonly EnglishItem[];
-  /** Rounds in this stage's run (expansion Phase 0; absent = the book's 8). */
+  /** Rounds in this stage's run (absent = the book's 8). */
   readonly rounds?: number;
   /** What the stage is for (absent = a plain unit stage). */
   readonly kind?: 'unit' | 'review' | 'reading' | 'phonics';
-  /** Which block the stage belongs to (1A/2A own the grouping). */
+  /** Which block of its book the stage belongs to. */
   readonly block?: string;
   /** Fixed rounds in order (length = rounds): the run plays these instead of planning. */
   readonly script?: readonly EnglishScriptSlot[];
