@@ -119,8 +119,7 @@ describe('reasoningHint', () => {
     const plans: Readonly<Record<string, string>> = {
       'wp-divide-then-add':
         'Tìm số của bạn thứ hai trước, bằng phép chia. Sau đó cộng thêm số của bạn thứ nhất.',
-      'wp-more-less-then-total':
-        'Tìm số của bạn thứ hai trước. Sau đó cộng số của cả hai bạn.',
+      'wp-more-less-then-total': 'Tìm số của bạn thứ hai trước. Sau đó cộng số của cả hai bạn.',
       'wp-unit-then-times': 'Chia đều để tìm một phần trước. Sau đó nhân với số phần cần tìm.',
     };
     const firstKeys = ['askOther', 'askOtherChairs', 'askOtherPacked', 'askUnit', 'askUnitCrate'];
@@ -134,13 +133,25 @@ describe('reasoningHint', () => {
       const first = key === 'pickExpr' || firstKeys.includes(key);
       switch (skill) {
         case 'wp-divide-then-add':
-          return first ? `${p.a} : ${p.n}` : done !== null ? `${p.a} + ${done}` : `${p.a} : ${p.n} + ${p.a}`;
+          return first
+            ? `${p.a} : ${p.n}`
+            : done !== null
+              ? `${p.a} + ${done}`
+              : `${p.a} : ${p.n} + ${p.a}`;
         case 'wp-more-less-then-total': {
           const sign = storyKey.startsWith('wpMore') ? '+' : '−';
-          return first ? `${p.a} ${sign} ${p.d}` : done !== null ? `${p.a} + ${done}` : `${p.a} + (${p.a} ${sign} ${p.d})`;
+          return first
+            ? `${p.a} ${sign} ${p.d}`
+            : done !== null
+              ? `${p.a} + ${done}`
+              : `${p.a} + (${p.a} ${sign} ${p.d})`;
         }
         case 'wp-unit-then-times':
-          return first ? `${p.total} : ${p.boxes}` : done !== null ? `${done} × ${p.m}` : `${p.total} : ${p.boxes} × ${p.m}`;
+          return first
+            ? `${p.total} : ${p.boxes}`
+            : done !== null
+              ? `${done} × ${p.m}`
+              : `${p.total} : ${p.boxes} × ${p.m}`;
         default:
           return key.startsWith('askMore') ? `${p.big} − ${p.small}` : `${p.big} : ${p.small}`;
       }
@@ -170,9 +181,9 @@ describe('reasoningHint', () => {
           });
         }
     // Rung 2: the bar model for the two-friend problems, equal parts for unit-then-times.
-    expect(reasoningHint(reasoningItemForSkill('wp-divide-then-add', mulberry32(1), 1), 2, 0)).toContain(
-      'sơ đồ đoạn thẳng',
-    );
+    expect(
+      reasoningHint(reasoningItemForSkill('wp-divide-then-add', mulberry32(1), 1), 2, 0),
+    ).toContain('sơ đồ đoạn thẳng');
     expect(reasoningHint(reasoningItemForSkill('wp-unit-then-times', mulberry32(1), 1), 2, 0)).toBe(
       'Mỗi phần bằng nhau. Tìm một phần trước, rồi mới tính số phần cần tìm nhé.',
     );

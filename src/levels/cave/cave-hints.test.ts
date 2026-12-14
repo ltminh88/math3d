@@ -268,10 +268,10 @@ describe('cave hints', () => {
               mulberry32(seed),
             );
             if (!c) throw new Error(`${skill} s${seed}: no chamber`);
-            c.steps.forEach((step, stepIndex) => {
+            c.steps.forEach((_, stepIndex) => {
               const text = caveHintText(cs, 3, c, stepIndex);
               const where = `${lang} ${skill} box${box} s${seed} step ${stepIndex}`;
-              if (stepIndex === c.steps.length - 1 && step.kind === 'number') {
+              if (stepIndex === c.steps.length - 1) {
                 expect(text, where).toContain(last);
                 expect(text, where).not.toContain(first);
               } else {

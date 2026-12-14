@@ -19,6 +19,11 @@ export const trr = defineStrings('reasoningRound', {
       'Vẽ sơ đồ đoạn thẳng nhé. Mỗi bạn (hay mỗi rổ) là một đoạn. Gấp mấy lần thì vẽ bấy nhiêu đoạn bằng nhau.',
     planTimesAdd:
       'Tìm số của bạn thứ hai trước, bằng phép nhân. Sau đó cộng thêm số của bạn thứ nhất.',
+    planDivideAdd:
+      'Tìm số của bạn thứ hai trước, bằng phép chia. Sau đó cộng thêm số của bạn thứ nhất.',
+    planMoreLessTotal: 'Tìm số của bạn thứ hai trước. Sau đó cộng số của cả hai bạn.',
+    lookUnit: 'Mỗi phần bằng nhau. Tìm một phần trước, rồi mới tính số phần cần tìm nhé.',
+    planUnit: 'Chia đều để tìm một phần trước. Sau đó nhân với số phần cần tìm.',
     planTimesCompare: 'Hỏi “gấp mấy lần” thì lấy số lớn chia cho số bé, không làm phép trừ.',
     planMoreCompare: 'Hỏi “nhiều hơn bao nhiêu” thì lấy số lớn trừ đi số bé.',
     lookPattern: 'Mỗi số hơn số đứng trước bao nhiêu? Đó là bước đếm.',
@@ -71,6 +76,11 @@ export const trr = defineStrings('reasoningRound', {
     lookWp:
       'Draw a bar model: each person (or basket) is a bar; “n times as many” is n equal bars.',
     planTimesAdd: 'Find the second amount first (multiply), then add the first amount.',
+    planDivideAdd: 'Find the second amount first (divide), then add the first amount.',
+    planMoreLessTotal: 'Find the second amount first, then add the two amounts together.',
+    lookUnit: 'Each part is the same. Find one part first, then work out the parts asked for.',
+    planUnit:
+      'Share equally to find one part first, then multiply by the number of parts asked for.',
     planTimesCompare:
       '“How many times” means dividing the big number by the small one, not subtracting.',
     planMoreCompare: '“How many more” means taking the small number from the big one.',

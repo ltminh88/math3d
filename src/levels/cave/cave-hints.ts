@@ -1,8 +1,8 @@
 // Cave hint ladder text (pure): 1 encourage, 2 line diagram for word problems or the rule of the
 // format plus the question restated, 3 the operation of the step the child is on with a "?"
 // result — two-step and compare word problems follow the step (shared with the reasoning
-// round), the rest show their first calculation (choose-all names one sentence that is not
-// true). No rung shows the result the step asks for.
+// round) and the last step names its own calculation, the rest show their first calculation
+// (choose-all names one sentence that is not true). No rung shows the result the step asks for.
 import { renderGeometryPrompt } from '../../geometry/geometry-strings';
 import { renderMeasurementPrompt } from '../../measurement/measurement-strings';
 import { renderPrompt } from '../../reasoning/reasoning-strings';
@@ -110,5 +110,10 @@ export function caveHintText(
   const story = chamber.item.story;
   if (story.key === 'circleD') return cs('hint3Radius', { d: story.params?.d ?? '', ask });
   const expr = firstStepExpression(chamber, stepIndex);
-  return expr ? cs('hint3First', { expr, ask }) : cs('hint3Ask', { ask });
+  if (!expr) return cs('hint3Ask', { ask });
+  // On the last step of a two-step or compare problem the expression is the
+  // step's own calculation, not a first step to do before answering.
+  const own =
+    stepIndex === chamber.steps.length - 1 && stepOperation(chamber.item, stepIndex) !== null;
+  return cs(own ? 'hint3Step' : 'hint3First', { expr, ask });
 }

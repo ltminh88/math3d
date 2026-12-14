@@ -13,7 +13,11 @@ type Key = ReasoningStringKey;
 
 const HINTS: Readonly<Record<string, readonly [look: Key, plan: Key]>> = {
   'wp-times-then-add': ['lookWp', 'planTimesAdd'],
+  'wp-divide-then-add': ['lookWp', 'planDivideAdd'],
+  'wp-more-less-then-total': ['lookWp', 'planMoreLessTotal'],
+  'wp-unit-then-times': ['lookUnit', 'planUnit'],
   'wp-times-compare': ['lookWp', 'planTimesCompare'],
+  'wp-difference-compare': ['lookWp', 'planMoreCompare'],
   'pattern-skip-count': ['lookPattern', 'planPattern'],
   'div-rem-floor': ['lookDiv', 'planFloor'],
   'div-rem-ceil': ['lookDiv', 'planCeil'],
@@ -81,10 +85,16 @@ export function reasoningHint(item: PracticeItem, rung: number, stepIndex: numbe
   if (!pair) return familyHint(item, rung === 2 ? 2 : 3, stepIndex);
   const [look, plan] = pair;
   if (rung === 2) return trr(look);
-  // Tier 3 asks "how many more" first: that step subtracts, so its plan must too.
+  // The compare skills ask the other question first at the top tier, so the
+  // plan follows the step's question: "how many more" subtracts, "how many
+  // times" divides.
   const stepKey = playableSteps(item)[stepIndex]?.prompt.key ?? '';
-  const planKey =
-    item.skillId === 'wp-times-compare' && stepKey.startsWith('askMore') ? 'planMoreCompare' : plan;
+  const compare = item.skillId === 'wp-times-compare' || item.skillId === 'wp-difference-compare';
+  const planKey = compare
+    ? stepKey.startsWith('askMore')
+      ? 'planMoreCompare'
+      : 'planTimesCompare'
+    : plan;
   const op = hintStepOperation(item, stepIndex);
   return op ? `${trr(planKey)} ${trr('thisStep', { op })}` : trr(planKey);
 }
