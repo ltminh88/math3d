@@ -114,4 +114,67 @@ describe('reasoningHint', () => {
     }
     expect(checked).toBe(200);
   });
+
+  it('the other four word problems show "Bước này:" with their own plan at rung 3', () => {
+    const plans: Readonly<Record<string, string>> = {
+      'wp-divide-then-add':
+        'Tìm số của bạn thứ hai trước, bằng phép chia. Sau đó cộng thêm số của bạn thứ nhất.',
+      'wp-more-less-then-total':
+        'Tìm số của bạn thứ hai trước. Sau đó cộng số của cả hai bạn.',
+      'wp-unit-then-times': 'Chia đều để tìm một phần trước. Sau đó nhân với số phần cần tìm.',
+    };
+    const firstKeys = ['askOther', 'askOtherChairs', 'askOtherPacked', 'askUnit', 'askUnitCrate'];
+    const wantOf = (
+      skill: string,
+      p: Record<string, number>,
+      storyKey: string,
+      key: string,
+      done: number | null,
+    ): string => {
+      const first = key === 'pickExpr' || firstKeys.includes(key);
+      switch (skill) {
+        case 'wp-divide-then-add':
+          return first ? `${p.a} : ${p.n}` : done !== null ? `${p.a} + ${done}` : `${p.a} : ${p.n} + ${p.a}`;
+        case 'wp-more-less-then-total': {
+          const sign = storyKey.startsWith('wpMore') ? '+' : '−';
+          return first ? `${p.a} ${sign} ${p.d}` : done !== null ? `${p.a} + ${done}` : `${p.a} + (${p.a} ${sign} ${p.d})`;
+        }
+        case 'wp-unit-then-times':
+          return first ? `${p.total} : ${p.boxes}` : done !== null ? `${done} × ${p.m}` : `${p.total} : ${p.boxes} × ${p.m}`;
+        default:
+          return key.startsWith('askMore') ? `${p.big} − ${p.small}` : `${p.big} : ${p.small}`;
+      }
+    };
+    for (const skill of [...Object.keys(plans), 'wp-difference-compare'])
+      for (const tier of TIERS)
+        for (let seed = 0; seed < 200; seed++) {
+          const item = reasoningItemForSkill(skill, mulberry32(seed), tier);
+          const steps = playableSteps(item);
+          const p = item.story.params as Record<string, number>;
+          steps.forEach((step, index) => {
+            if (step.kind !== 'number') return;
+            const before = steps[index - 1];
+            const done = before?.kind === 'number' ? before.answer : null;
+            const want = wantOf(skill, p, item.story.key, step.prompt.key, done);
+            const hint = reasoningHint(item, 3, index);
+            const where = `${skill} t${tier} s${seed} step ${index} ${step.prompt.key}`;
+            expect(hint, where).toContain(`Bước này: ${want} = ?`);
+            if (skill === 'wp-difference-compare') {
+              const plan = step.prompt.key.startsWith('askMore')
+                ? 'Hỏi “nhiều hơn bao nhiêu” thì lấy số lớn trừ đi số bé.'
+                : 'không làm phép trừ';
+              expect(hint, where).toContain(plan);
+            } else {
+              expect(hint, where).toContain(plans[skill] as string);
+            }
+          });
+        }
+    // Rung 2: the bar model for the two-friend problems, equal parts for unit-then-times.
+    expect(reasoningHint(reasoningItemForSkill('wp-divide-then-add', mulberry32(1), 1), 2, 0)).toContain(
+      'sơ đồ đoạn thẳng',
+    );
+    expect(reasoningHint(reasoningItemForSkill('wp-unit-then-times', mulberry32(1), 1), 2, 0)).toBe(
+      'Mỗi phần bằng nhau. Tìm một phần trước, rồi mới tính số phần cần tìm nhé.',
+    );
+  });
 });

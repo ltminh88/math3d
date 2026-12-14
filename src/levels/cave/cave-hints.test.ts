@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { defineStrings, setLanguage } from '../../i18n/i18n';
 import { mulberry32 } from '../../learning/seeded-rng';
 import type { SkillTier } from '../../learning/skill-tiers';
+import { evalExpr } from '../../reasoning/expression-eval';
 import type { ReasoningStep } from '../../reasoning/reasoning-types';
 import { buildCaveChambers, CAVE_SKILLS, type CaveChamber } from './cave-chamber-formats';
 import { caveHintText, firstStepExpression, renderOf } from './cave-hints';
@@ -240,5 +241,78 @@ describe('cave hints', () => {
       expect(firstStepExpression(bare, stepIndex)).toBeNull();
       expect(caveHintText(cs, 3, bare, stepIndex)).not.toContain('undefined');
     });
+  });
+
+  it('the last step gets its own lead-in, not "do this first" (vi and en)', () => {
+    // On the last step of a two-step or compare problem the expression is the
+    // step's own calculation, so "Làm phép tính này trước" ("do this first")
+    // says the wrong thing; earlier steps keep it.
+    const wpSkills = [
+      'wp-times-then-add',
+      'wp-divide-then-add',
+      'wp-more-less-then-total',
+      'wp-unit-then-times',
+      'wp-times-compare',
+      'wp-difference-compare',
+    ];
+    for (const lang of ['vi', 'en'] as const) {
+      setLanguage(lang);
+      const first = lang === 'vi' ? 'Làm phép tính này trước' : 'How to start';
+      const last = lang === 'vi' ? 'Phép tính của bước này' : 'This step’s calculation';
+      for (const skill of wpSkills)
+        for (const box of [1, 3, 5])
+          for (let seed = 0; seed < 100; seed++) {
+            const [c] = buildCaveChambers(
+              [skill],
+              { [`sk:${skill}`]: { box } } as never,
+              mulberry32(seed),
+            );
+            if (!c) throw new Error(`${skill} s${seed}: no chamber`);
+            c.steps.forEach((step, stepIndex) => {
+              const text = caveHintText(cs, 3, c, stepIndex);
+              const where = `${lang} ${skill} box${box} s${seed} step ${stepIndex}`;
+              if (stepIndex === c.steps.length - 1 && step.kind === 'number') {
+                expect(text, where).toContain(last);
+                expect(text, where).not.toContain(first);
+              } else {
+                expect(text, where).toContain(first);
+              }
+            });
+          }
+    }
+  });
+
+  it('the expression in the rung-3 hint works out to the step answer', () => {
+    // Independent check: read the expression out of the hint text and work it
+    // out, without mirroring how the code picks the operation.
+    const wpSkills = [
+      'wp-times-then-add',
+      'wp-divide-then-add',
+      'wp-more-less-then-total',
+      'wp-unit-then-times',
+      'wp-times-compare',
+      'wp-difference-compare',
+    ];
+    let checked = 0;
+    for (const skill of wpSkills)
+      for (const box of [1, 3, 5])
+        for (let seed = 0; seed < 200; seed++) {
+          const [c] = buildCaveChambers(
+            [skill],
+            { [`sk:${skill}`]: { box } } as never,
+            mulberry32(seed),
+          );
+          if (!c) throw new Error(`${skill} s${seed}: no chamber`);
+          c.steps.forEach((step, stepIndex) => {
+            if (step.kind !== 'number') return;
+            const text = caveHintText(cs, 3, c, stepIndex);
+            const expr = /: (.+?) = \?/.exec(text)?.[1];
+            const where = `${skill} box${box} s${seed} step ${stepIndex}: ${text}`;
+            expect(expr, where).toBeDefined();
+            expect(evalExpr(expr as string), where).toBe(step.answer);
+            checked++;
+          });
+        }
+    expect(checked).toBeGreaterThan(0);
   });
 });
