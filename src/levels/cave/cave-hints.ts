@@ -69,6 +69,9 @@ interface HintExpr {
   readonly role: Role;
   /** Division with a remainder still to find: the lead-in names it. */
   readonly rem?: boolean;
+  /** The cut square of side 1: "1 × 1" states its answer, so rung 3
+   * shows the rung-2 rule for that step instead. */
+  readonly fallback?: boolean;
 }
 
 const REMAINDER_KEYS: ReadonlySet<string> = new Set([
@@ -94,7 +97,7 @@ function cutExpr(chamber: CaveChamber, stepIndex: number): HintExpr | null {
   if (typeof a !== 'number' || typeof b !== 'number' || typeof c !== 'number') return null;
   const expr =
     stepIndex === 0 ? `${a} × ${b}` : stepIndex === 1 ? `${c} × ${c}` : `${a * b} − ${c * c}`;
-  return { expr, role: 'own' };
+  return { expr, role: 'own', fallback: stepIndex === 1 && c === 1 };
 }
 
 /** The expression rung 3 shows on this step, with its role, or null. */
@@ -172,6 +175,7 @@ export function caveHintText(
   if (story.key === 'circleD') return cs('hint3Radius', { d: story.params?.d ?? '', ask });
   const shown = hintExpression(chamber, stepIndex);
   if (!shown) return cs('hint3Ask', { ask });
+  if (shown.fallback) return rungTwo(cs, chamber, ask);
   const lead = shown.rem
     ? 'hint3StepRem'
     : shown.role === 'own'

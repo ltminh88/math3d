@@ -419,7 +419,10 @@ describe('cave hints', () => {
       c.steps.forEach((step, stepIndex) => {
         const text = caveHintText(cs, 3, c, stepIndex);
         const where = `s${seed} step ${stepIndex}: ${text}`;
-        expect(text, where).toContain(`Phép tính của bước này: ${wants[stepIndex]} = ?`);
+        // A cut square of side 1 falls back to the rung-2 rule: its own
+        // calculation "1 × 1" would state the answer.
+        if (stepIndex === 1 && cut === 1) expect(text, where).not.toContain('1 × 1');
+        else expect(text, where).toContain(`Phép tính của bước này: ${wants[stepIndex]} = ?`);
         if (step.kind === 'number')
           expect(evalExpr(wants[stepIndex] as string), where).toBe(step.answer);
         checked++;
