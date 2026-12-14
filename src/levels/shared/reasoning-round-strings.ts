@@ -17,8 +17,14 @@ export const trr = defineStrings('reasoningRound', {
     opDivRem: '{total} : {per} = ? (dư ?)',
     lookWp:
       'Vẽ sơ đồ đoạn thẳng nhé. Mỗi bạn (hay mỗi rổ) là một đoạn. Gấp mấy lần thì vẽ bấy nhiêu đoạn bằng nhau.',
+    lookCompare: 'Vẽ sơ đồ đoạn thẳng nhé: mỗi số là một đoạn, số lớn thì đoạn dài.',
     planTimesAdd:
       'Tìm số của bạn thứ hai trước, bằng phép nhân. Sau đó cộng thêm số của bạn thứ nhất.',
+    planDivideAdd:
+      'Tìm số của bạn thứ hai trước, bằng phép chia. Sau đó cộng thêm số của bạn thứ nhất.',
+    planMoreLessTotal: 'Tìm số của bạn thứ hai trước. Sau đó cộng số của cả hai bạn.',
+    lookUnit: 'Các phần bằng nhau. Tìm một phần trước, rồi mới tính số phần mà bài hỏi nhé.',
+    planUnit: 'Chia đều để tìm một phần trước. Sau đó nhân với số phần mà bài hỏi.',
     planTimesCompare: 'Hỏi “gấp mấy lần” thì lấy số lớn chia cho số bé, không làm phép trừ.',
     planMoreCompare: 'Hỏi “nhiều hơn bao nhiêu” thì lấy số lớn trừ đi số bé.',
     lookPattern: 'Mỗi số hơn số đứng trước bao nhiêu? Đó là bước đếm.',
@@ -70,7 +76,14 @@ export const trr = defineStrings('reasoningRound', {
     opDivRem: '{total} : {per} = ? (remainder ?)',
     lookWp:
       'Draw a bar model: each person (or basket) is a bar; “n times as many” is n equal bars.',
+    lookCompare:
+      'Draw a bar model: each number is a bar, and the bigger number gets the longer bar.',
     planTimesAdd: 'Find the second amount first (multiply), then add the first amount.',
+    planDivideAdd: 'Find the second amount first (divide), then add the first amount.',
+    planMoreLessTotal: 'Find the second amount first, then add the two amounts together.',
+    lookUnit: 'Each part is the same. Find one part first, then work out the parts asked for.',
+    planUnit:
+      'Share equally to find one part first, then multiply by the number of parts asked for.',
     planTimesCompare:
       '“How many times” means dividing the big number by the small one, not subtracting.',
     planMoreCompare: '“How many more” means taking the small number from the big one.',
