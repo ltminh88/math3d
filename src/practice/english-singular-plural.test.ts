@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { applyEnglishSingularPlural } from '../i18n/english-singular-plural';
 import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
 import { SKILL_CATALOG } from '../learning/skill-catalog';
@@ -107,6 +108,40 @@ describe('english singular and plural in word problems', () => {
     }
     expect(bad.slice(0, 20)).toEqual([]);
   }, 60000);
+
+  // The scan below cannot prove these nouns are in the renderer's table:
+  // 250 seeds may never put a count of 1 in front of them. Call the renderer
+  // directly for each one, so dropping a noun from the table turns this red.
+  it('uses the singular for every remaining noun when called directly', () => {
+    const pairs: Array<[string, string]> = [
+      ['cars', 'car'],
+      ['bags', 'bag'],
+      ['crates', 'crate'],
+      ['eggs', 'egg'],
+      ['grapes', 'grape'],
+      ['cookies', 'cookie'],
+      ['seeds', 'seed'],
+      ['coins', 'coin'],
+      ['stars', 'star'],
+      ['pairs', 'pair'],
+      ['sides', 'side'],
+      ['weeks', 'week'],
+      ['years', 'year'],
+      ['seconds', 'second'],
+      ['boxes', 'box'],
+      ['windows', 'window'],
+      ['floors', 'floor'],
+      ['items', 'item'],
+      ['spoonfuls', 'spoonful'],
+      ['degrees', 'degree'],
+      ['millilitres', 'millilitre'],
+      ['tries', 'try'],
+    ];
+    for (const [plural, singular] of pairs) {
+      expect(applyEnglishSingularPlural(`has 1 ${plural}`)).toBe(`has 1 ${singular}`);
+      expect(applyEnglishSingularPlural(`has 2 ${plural}`)).toBe(`has 2 ${plural}`);
+    }
+  });
 
   it('never renders 1 with the remaining plurals either', () => {
     setLanguage('en');

@@ -80,6 +80,11 @@ describe('english singular and plural in rendered text', () => {
       '70 + 1 apples',
       '3 × 1 apples',
       '= 1 apples',
+      'Each mark is 100 ÷ 1 millilitres.',
+      'Each mark is 100 : 1 millilitres.',
+      '1 t boxes',
+      '1 e coins',
+      '1 t coins',
       'the 0 mark of the ruler',
       'There are 1 000',
       'There are 1,000 rows',
@@ -114,6 +119,8 @@ describe('english singular and plural in rendered text', () => {
       ['Mum gives the child 1 spoonfuls', 'Mum gives the child 1 spoonful'],
       ['Each small mark is 1 degrees.', 'Each small mark is 1 degree.'],
       ['1 millilitres', '1 millilitre'],
+      ['Wrong PIN. 1 tries left.', 'Wrong PIN. 1 try left.'],
+      ['1 E coins are yours', '1 E coin is yours'],
     ];
     for (const [text, want] of fixed) expect(applyEnglishSingularPlural(text)).toBe(want);
     const untouched = ['+2 English coins', '3 E coins', '70 + 1 English coins', '2 such boxes'];
