@@ -144,7 +144,20 @@ describe('english singular and plural in rendered text', () => {
       ],
       ['Answer: 1 apples', 'Answer: 1 apple'],
       ['Compare: 1 boxes ? 2 boxes', 'Compare: 1 box ? 2 boxes'],
+      // A numbered label puts its number right against the colon; only a
+      // colon with a space in front of it is division.
+      ['Step 2: 1 apples', 'Step 2: 1 apple'],
+      ['Question 3: 1 rows', 'Question 3: 1 row'],
+      ['Step 2: 1 rows are done', 'Step 2: 1 row is done'],
     ];
     for (const [text, want] of fixed) expect(applyEnglishSingularPlural(text)).toBe(want);
+  });
+
+  it('knows bars and seats, which no template reaches yet', () => {
+    expect(applyEnglishSingularPlural('1 bars')).toBe('1 bar');
+    expect(applyEnglishSingularPlural('2 bars')).toBe('2 bars');
+    expect(applyEnglishSingularPlural('1 seats')).toBe('1 seat');
+    expect(applyEnglishSingularPlural('2 seats')).toBe('2 seats');
+    expect(applyEnglishSingularPlural('70 + 1 seats')).toBe('70 + 1 seats');
   });
 });
