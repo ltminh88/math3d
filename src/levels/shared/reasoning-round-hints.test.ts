@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
+import { setLanguage } from '../../i18n/i18n';
 import { mulberry32 } from '../../learning/seeded-rng';
 import type { SkillTier } from '../../learning/skill-tiers';
 import { evalExpr } from '../../reasoning/expression-eval';
@@ -28,6 +29,7 @@ const shownText = (step: ReasoningStep) =>
   `${renderPrompt(step.prompt)} ${step.kind === 'verdict' ? renderPrompt(step.statement) : ''}`;
 
 describe('reasoningHint', () => {
+  afterEach(() => setLanguage('vi'));
   it('no rung 2+ gives the current step its answer: every number is already on screen', () => {
     const leaks: string[] = [];
     for (const skill of SKILLS)
@@ -234,5 +236,58 @@ describe('reasoningHint', () => {
           });
         }
     expect(checked).toBeGreaterThan(0);
+  });
+
+  it('times-compare rung 2 has its own bar wording; the two-friend look drops the basket', () => {
+    for (const tier of TIERS)
+      for (let seed = 0; seed < 50; seed++) {
+        const hint = reasoningHint(
+          reasoningItemForSkill('wp-times-compare', mulberry32(seed), tier),
+          2,
+          0,
+        );
+        // Tier 3 asks "how many more" first, so step 0 gets the neutral look.
+        expect(hint, `t${tier} s${seed}`).toBe(
+          tier === 3
+            ? 'Vẽ sơ đồ đoạn thẳng nhé: mỗi số là một đoạn, số lớn thì đoạn dài.'
+            : 'Vẽ sơ đồ đoạn thẳng nhé: mỗi số là một đoạn, số lớn thì đoạn dài. Đoạn dài gồm mấy đoạn bằng đoạn ngắn?',
+        );
+      }
+    for (const skill of ['wp-times-then-add', 'wp-divide-then-add']) {
+      const hint = reasoningHint(reasoningItemForSkill(skill, mulberry32(1), 1), 2, 0);
+      expect(hint, skill).toBe(
+        'Vẽ sơ đồ đoạn thẳng nhé. Mỗi bạn là một đoạn. Gấp mấy lần thì vẽ bấy nhiêu đoạn bằng nhau.',
+      );
+      expect(hint, skill).not.toContain('rổ');
+    }
+  });
+
+  it('times-compare tier 3 rung 2 follows the step: neutral look for "how many more"', () => {
+    // Tier 3 asks "how many more" first; the "how many small bars" look would
+    // point at the second step's answer, so step 0 gets the neutral look.
+    const want = {
+      vi: [
+        'Vẽ sơ đồ đoạn thẳng nhé: mỗi số là một đoạn, số lớn thì đoạn dài.',
+        'Vẽ sơ đồ đoạn thẳng nhé: mỗi số là một đoạn, số lớn thì đoạn dài. Đoạn dài gồm mấy đoạn bằng đoạn ngắn?',
+      ],
+      en: [
+        'Draw a bar model: each number is a bar, and the bigger number gets the longer bar.',
+        'Draw a bar model: each number is a bar, and the bigger number gets the longer bar. How many small bars make the big bar?',
+      ],
+    } as const;
+    for (const lang of ['vi', 'en'] as const) {
+      setLanguage(lang);
+      let checked = 0;
+      for (let seed = 0; seed < 200; seed++) {
+        const item = reasoningItemForSkill('wp-times-compare', mulberry32(seed), 3);
+        const steps = playableSteps(item);
+        expect(steps[0]?.prompt.key.startsWith('askMore')).toBe(true);
+        expect(steps[1]?.prompt.key.startsWith('askTimes')).toBe(true);
+        expect(reasoningHint(item, 2, 0), `${lang} s${seed} step 0`).toBe(want[lang][0]);
+        expect(reasoningHint(item, 2, 1), `${lang} s${seed} step 1`).toBe(want[lang][1]);
+        checked++;
+      }
+      expect(checked).toBe(200);
+    }
   });
 });
