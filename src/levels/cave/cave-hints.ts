@@ -1,6 +1,7 @@
 // Cave hint ladder text (pure): 1 encourage, 2 line diagram for word problems or the rule of the
-// format plus the question restated, 3 the step's calculation with a "?" result (choose-all names
-// one sentence that is not true). No rung shows the result the step asks for.
+// format plus the question restated, 3 the first calculation with a "?" result — a compare step
+// shows its own step's calculation instead (choose-all names one sentence that is not true). No
+// rung shows the result the step asks for.
 import { renderGeometryPrompt } from '../../geometry/geometry-strings';
 import { renderMeasurementPrompt } from '../../measurement/measurement-strings';
 import { renderPrompt } from '../../reasoning/reasoning-strings';
@@ -27,7 +28,7 @@ type Build = (p: Readonly<Record<string, number | string>>) => string | null;
 /** First calculation per story or statement key, from the numbers the child already reads. */
 const FIRST_STEP: Readonly<Record<string, Build>> = {
   wpTimesThenAdd: (p) => `${p.a} × ${p.n}`,
-  // Phase 02: the new frames do the same first calculation as their base frame.
+  // The newer frames do the same first calculation as their base frame.
   wpTimesThenAddChairs: (p) => `${p.a} × ${p.n}`,
   wpTimesThenAddCakes: (p) => `${p.a} × ${p.n}`,
   wpTimesThenAddHarvest: (p) => `${p.a} × ${p.n}`,
@@ -76,7 +77,8 @@ const FIRST_STEP: Readonly<Record<string, Build>> = {
 const firstOf = (ref: PromptRef | undefined): string | null =>
   ref ? (FIRST_STEP[ref.key]?.(ref.params ?? ({} as PromptParams)) ?? null) : null;
 
-/** The calculation of the step the child is on ("a × n"), or null when it has none to show. */
+/** The first calculation ("a × n"), or null when it has none to show; a compare
+ * step shows its own step's calculation instead. */
 export function firstStepExpression(chamber: CaveChamber, stepIndex = 0): string | null {
   const first = chamber.steps[0];
   if (chamber.format === 'tf-explain' && first?.kind === 'verdict') return firstOf(first.statement);
