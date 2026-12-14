@@ -20,8 +20,7 @@ describe('true/false fix step hint lead-in', () => {
       setLanguage(lang);
       const own = lang === 'vi' ? 'Phép tính của bước này:' : 'This step’s calculation:';
       const before = lang === 'vi' ? 'Làm phép tính này trước:' : 'How to start:';
-      let checkedOwn = 0;
-      let checkedBefore = 0;
+      const checked = { fixMore: 0, fixTimes: 0, fixRem: 0, fixEq: 0 };
       for (const box of [1, 3, 5])
         for (let seed = 0; seed < 200; seed++) {
           const [c] = buildCaveChambers(
@@ -36,15 +35,18 @@ describe('true/false fix step hint lead-in', () => {
             if (step.prompt.key === 'fixMore' || step.prompt.key === 'fixTimes') {
               expect(text, where).toContain(own);
               expect(text, where).not.toContain(before);
-              checkedOwn++;
+              checked[step.prompt.key as keyof typeof checked]++;
+            } else if (step.prompt.key === 'fixRem' || step.prompt.key === 'fixEq') {
+              expect(text, where).toContain(before);
+              expect(text, where).not.toContain(own);
+              checked[step.prompt.key as keyof typeof checked]++;
             } else if (text.includes(before) || text.includes(own)) {
               expect(text, where).toContain(before);
-              checkedBefore++;
             }
           });
         }
-      expect(checkedOwn).toBeGreaterThan(0);
-      expect(checkedBefore).toBeGreaterThan(0);
+      for (const key of ['fixMore', 'fixTimes', 'fixRem', 'fixEq'] as const)
+        expect(checked[key], `${lang} ${key}`).toBeGreaterThan(0);
     }
   });
 });

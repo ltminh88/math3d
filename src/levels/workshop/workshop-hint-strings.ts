@@ -27,7 +27,7 @@ const vi = {
   h3Look: 'Làm từng bước một: viết ra những số đã biết trước nhé.',
   h3RulerStart: 'Vật bắt đầu ở vạch {start} {u}. Đếm tiếp tới đầu kia nhé.',
   h3CmToMm: '{n} cm bằng {n} × 10 mm.',
-  h3MmToCm: '{m} mm có mấy lần 10 mm? Mỗi lần là 1 cm.',
+  h3MmToCm: '{m} mm là mấy chục mm? Mỗi chục là 1 cm.',
   h3ToMm: 'Đổi {a} cm ra mi-li-mét trước: {a} lần 10 mm.',
   h3DmToCm: '{a} dm là {a} × 10 cm.',
   h3DiffMm: 'Lấy số mi-li-mét vừa đổi trừ đi {b} mm.',

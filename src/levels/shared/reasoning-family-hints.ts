@@ -5,14 +5,13 @@
 import type { GeoItem } from '../../geometry/geo-scene-types';
 import { defineStrings } from '../../i18n/i18n';
 import { skillEntry } from '../../learning/skill-catalog';
-import { renderMeasurementPrompt } from '../../measurement/measurement-strings';
 import type { PracticeItem } from '../../practice/practice-scene';
-import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import { valleyHint } from '../valley/valley-hints';
 import { VALLEY_KIND } from '../valley/valley-round-plan';
 import { valleyStrings, valleyText } from '../valley/valley-strings';
 import { workshopHintStrings } from '../workshop/workshop-hint-strings';
-import { type WorkshopHintItem, workshopHint } from '../workshop/workshop-hints';
+import { workshopHintText } from '../workshop/workshop-hint-text';
+import type { WorkshopHintItem } from '../workshop/workshop-hints';
 import { type ReasoningStringKey, trr } from './reasoning-round-strings';
 
 /** Arithmetic skills whose item is a written chain of operations ("a × b + c"). */
@@ -50,35 +49,16 @@ function timeHint(skillId: string, rung: 2 | 3): string {
   return trr(look === 'lookClock' ? 'planClock' : 'planAny');
 }
 
-/** Standalone numbers in a line, thousands groups included ("7 726", "7,726"). */
-const numbersIn = (text: string): number[] =>
-  (text.match(/[0-9]{1,3}(?:[ \u00A0\u2009\u202F,][0-9]{3})+|[0-9]+/g) ?? []).map((token) =>
-    Number(token.replace(/[^0-9]/g, '')),
-  );
-
 /**
- * A measurement partial step can state the step's own answer when a given is
- * trivial ("Tính 1 × 1 nhé" for an area of 1, "Mỗi vạch nhỏ là 5 độ" for a
- * reading of 5): the child copies it instead of working. Those fall back to
- * the rung 2 rule. A number already stated in the question, or found as an
- * earlier step's answer, is on screen either way, so the hint stays.
+ * The workshop ladder, through the shared guard: a rung 3 partial step that
+ * states the step's own answer (a trivial given) falls back to the rung 2
+ * rule, here and in the workshop level alike.
  */
 function measurementHint(item: PracticeItem, rung: 2 | 3, stepIndex: number): string {
   const hs = workshopHintStrings(defineStrings);
-  const text = (r: 2 | 3) => {
-    const ref = workshopHint(item as WorkshopHintItem, r, stepIndex);
-    return hs(ref.key as never, ref.params);
-  };
-  if (rung === 2) return text(2);
-  const steps = playableSteps(item);
-  const step = steps[stepIndex];
-  if (step?.kind !== 'number' || !Number.isInteger(step.answer)) return text(3);
-  const onScreen = new Set([
-    ...numbersIn(renderMeasurementPrompt(step.prompt)),
-    ...steps.slice(0, stepIndex).flatMap((s) => (s.kind === 'number' ? [s.answer] : [])),
-  ]);
-  const partial = text(3);
-  return numbersIn(partial).includes(step.answer) && !onScreen.has(step.answer) ? text(2) : partial;
+  return workshopHintText(item as WorkshopHintItem, rung, stepIndex, (ref) =>
+    hs(ref.key as never, ref.params),
+  );
 }
 
 /** Rung 2 (the rule) or rung 3 (a next step) for an item outside the reasoning table. */
