@@ -19,6 +19,8 @@ export interface PlayedToday {
 }
 
 export const DAILY_PLAY_KEY = 'daily';
+/** The guide-book practice cell: coins for its first coin-paying correct answer of the day only. */
+export const PRACTICE_PLAY_KEY = 'practice';
 export const levelPlayKey = (levelId: string, stage: number): string => `level:${levelId}:${stage}`;
 export const lessonPlayKey = (lessonN: number): string => `lesson:${lessonN}`;
 
