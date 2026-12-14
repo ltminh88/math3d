@@ -69,6 +69,9 @@ interface HintExpr {
   readonly role: Role;
   /** Division with a remainder still to find: the lead-in names it. */
   readonly rem?: boolean;
+  /** The cut square of side 1: "1 × 1" states its answer, so rung 3
+   * shows the rung-2 rule for that step instead. */
+  readonly fallback?: boolean;
 }
 
 const REMAINDER_KEYS: ReadonlySet<string> = new Set([
@@ -94,7 +97,7 @@ function cutExpr(chamber: CaveChamber, stepIndex: number): HintExpr | null {
   if (typeof a !== 'number' || typeof b !== 'number' || typeof c !== 'number') return null;
   const expr =
     stepIndex === 0 ? `${a} × ${b}` : stepIndex === 1 ? `${c} × ${c}` : `${a * b} − ${c * c}`;
-  return { expr, role: 'own' };
+  return { expr, role: 'own', fallback: stepIndex === 1 && c === 1 };
 }
 
 /** The expression rung 3 shows on this step, with its role, or null. */
@@ -128,21 +131,6 @@ function hintExpression(chamber: CaveChamber, stepIndex: number): HintExpr | nul
 /** The expression rung 3 shows on this step ("a × n"), or null when it has none. */
 export function firstStepExpression(chamber: CaveChamber, stepIndex = 0): string | null {
   return hintExpression(chamber, stepIndex)?.expr ?? null;
-}
-
-/** A calculation with an identity operand ("1 × 1", "n × 1", "n : 1",
- * "n + 0", "n − 0") states its result in the operand left standing, so
- * rung 3 falls back to the rung-2 rule instead of showing it. In
- * practice only the cut-corner square of side 1 reaches this. */
-function statesItsResult(expr: string): boolean {
-  const m = /^(\d+) ([+−×:]) (\d+)$/.exec(expr);
-  if (!m) return false;
-  const x = Number(m[1]);
-  const y = Number(m[3]);
-  if (m[2] === '×') return x === 1 || y === 1;
-  if (m[2] === ':') return y === 1;
-  if (m[2] === '+') return x === 0 || y === 0;
-  return y === 0;
 }
 
 function rungTwo(cs: CaveStrings, chamber: CaveChamber, ask: string): string {
@@ -187,7 +175,7 @@ export function caveHintText(
   if (story.key === 'circleD') return cs('hint3Radius', { d: story.params?.d ?? '', ask });
   const shown = hintExpression(chamber, stepIndex);
   if (!shown) return cs('hint3Ask', { ask });
-  if (statesItsResult(shown.expr)) return rungTwo(cs, chamber, ask);
+  if (shown.fallback) return rungTwo(cs, chamber, ask);
   const lead = shown.rem
     ? 'hint3StepRem'
     : shown.role === 'own'

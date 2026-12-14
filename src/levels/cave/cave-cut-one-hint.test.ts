@@ -41,4 +41,26 @@ describe('cut-corner hint when the cut side is 1', () => {
       expect(kept, `${lang} kept`).toBeGreaterThan(0);
     }
   });
+
+  it('keeps a calculation with 1 on another step at rung 3 (vi and en)', () => {
+    // Only the cut square of side 1 falls back. Hand-built: the card
+    // step with a side of 1 still shows its own calculation.
+    for (const lang of ['vi', 'en'] as const) {
+      setLanguage(lang);
+      const [c] = buildCaveChambers(
+        ['meas-area-rect'],
+        { 'sk:meas-area-rect': { box: 5 } } as never,
+        mulberry32(0),
+      );
+      if (!c) throw new Error('no chamber');
+      const { b, c: cut } = c.item.story.params as { b: number; c: number };
+      const hand = {
+        ...c,
+        item: { ...c.item, story: { ...c.item.story, params: { a: 1, b, c: cut } } },
+      };
+      const text = caveHintText(cs, 3, hand, 0);
+      expect(text, `${lang}: ${text}`).toContain(`1 × ${b} = ?`);
+      expect(text, `${lang}: ${text}`).not.toBe(caveHintText(cs, 2, hand, 0));
+    }
+  });
 });
