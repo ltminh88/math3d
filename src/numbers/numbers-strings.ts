@@ -85,7 +85,7 @@ const en = {
   matchParts3: 'The number has {a} hundreds, {b} tens and {c} ones. Write it.',
   matchParts4: 'The number has {a} thousands, {b} hundreds, {c} tens and {d} ones. Write it.',
   matchParts5:
-    'The number has {a} ten thousands, {b} thousands, {c} hundreds, {d} tens and {e} ones. Write it.',
+    'The number has {a} in the ten thousands place, {b} in the thousands place, {c} in the hundreds place, {d} in the tens place and {e} in the ones place. Write it.',
   digitAtPlace: 'In {n}, what is the digit in the {place} place?',
   expandSum: 'Write {n} as a sum of place values.',
   neighbors: 'Find the number just before and just after {n}.',

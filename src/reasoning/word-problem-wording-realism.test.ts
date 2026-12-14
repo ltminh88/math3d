@@ -44,6 +44,15 @@ const str = (item: ReasoningItem, key: string): string => String(item.story.para
 const nounsOf = (item: ReasoningItem): readonly [string, string] =>
   NOUNS[nounOf(item)] ?? ['?', '?'];
 
+/** The English noun after a count: singular for 1 ("1 mango", "1 sheet of coloured paper"). */
+const enNoun = (count: number, noun: string): string =>
+  count === 1
+    ? noun
+        .replace(/^sheets /, 'sheet ')
+        .replace(/oes$/, 'o')
+        .replace(/s$/, '')
+    : noun;
+
 describe('wording of the reasoning word problems', () => {
   it('a family eats food, at most 40 things (20 cakes)', () => {
     const meals = withKeys(['expr-from-story'], ['exprStoryEat', 'exprStoryBox']);
@@ -58,7 +67,7 @@ describe('wording of the reasoning word problems', () => {
         `Mẹ mua ${n} ${bagVi}, mỗi ${bagVi} có ${p} ${nounVi}. Cả nhà đã ăn ${e} ${nounVi}.`,
       );
       expect(en(item)[0]).toBe(
-        `Mum buys ${n} ${bagEn} with ${p} ${nounEn} in each. The family eats ${e} ${nounEn}.`,
+        `Mum buys ${n} ${enNoun(n, bagEn)} with ${p} ${enNoun(p, nounEn)} in each. The family eats ${e} ${enNoun(e, nounEn)}.`,
       );
     }
   });
@@ -159,7 +168,7 @@ describe('wording of the reasoning word problems', () => {
         `${who1} có ${a} ${nounVi}, ${who2} có ${b} ${nounVi}. Hai bạn gộp lại rồi xếp đều vào các hộp, mỗi hộp ${n} ${nounVi}.`,
       );
       expect(en(item)[0]).toBe(
-        `${who1} has ${a} ${nounEn} and ${who2} has ${b} ${nounEn}. They pack them together into equal boxes with ${n} ${nounEn} in each box.`,
+        `${who1} has ${a} ${enNoun(a, nounEn)} and ${who2} has ${b} ${enNoun(b, nounEn)}. They pack them together into equal boxes with ${n} ${enNoun(n, nounEn)} in each box.`,
       );
     }
   });
