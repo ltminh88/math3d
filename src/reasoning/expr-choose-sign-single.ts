@@ -29,8 +29,8 @@ const SINGLE_STORY_KEY: Record<Sign, string> = {
 /** One-line story for a single blank; `text` rides along for the explainer. */
 function singleStoryRef(rng: Rng, op: Sign, a: number, b: number, c: number): PromptRef {
   const text = `${a} ? ${b} = ${c}`;
-  // R321: the ×/: stories pack the noun into a box, so they draw from
-  // BOX_NOUNS (no flowers or books in a box); +/− stories keep GROUP_NOUNS.
+  // The ×/: stories pack the noun into a box, so they draw from
+  // BOX_NOUNS (no flowers, books or balls in a box); +/− stories keep GROUP_NOUNS.
   // A +/− story is one child's: the noun is one a child holds the bigger number of.
   const item = pick(
     rng,
@@ -44,7 +44,7 @@ function singleStoryRef(rng: Rng, op: Sign, a: number, b: number, c: number): Pr
   return ref(SINGLE_STORY_KEY[op], base);
 }
 
-// R322 N1: the sign is drawn ONCE before the retry loop. Before, a rejected
+// The sign is drawn ONCE before the retry loop. Before, a rejected
 // +/− story redrew the sign too, so ×/: survived more often (74% at tier 2
 // instead of ~50%). Fallback triples are valid for their sign (exactly one
 // sign gives the answer).
@@ -61,16 +61,16 @@ export function singleBlank(rng: Rng, tier: SkillTier, story: boolean) {
     const [a, b] = operands(rng, tier, op);
     const c = apply(a, op, b);
     if (!whole(c) || (tier === 1 && c > 50)) continue;
-    // R321 NB3 + R322 B3: a named child does not own more than ~40 of one
-    // thing, so a single-blank +/− story keeps both the stash and the result
-    // at or below 40 at tiers 2–3 (the bare form keeps the full range).
-    // R322 (d): a story never ends with "còn lại 0".
+    // A named child does not own more than ~40 of one thing, so a
+    // single-blank +/− story keeps both the stash and the result at or below
+    // 40 at tiers 2–3 (the bare form keeps the full range). A story never
+    // ends with "còn lại 0".
     if (story && (op === '+' || op === '−') && (a > 40 || c > 40)) continue;
     if (story && c < 1) continue;
-    // R322 N2: a sharing that gives 1 per box ("6 viên bi vào 6 hộp, mỗi hộp
+    // A sharing that gives 1 per box ("6 viên bi vào 6 hộp, mỗi hộp
     // 1 viên") reads as degenerate — redraw until each box gets at least 2.
     if (story && op === ':' && c < 2) continue;
-    // R322 N7: a tier-2 ×/: story has no owner and can run to 50 boxes —
+    // A tier-2 ×/: story has no owner and can run to 50 boxes —
     // cap the box count at 20 for the story form.
     if (story && tier === 2 && op === '×' && a > 20) continue;
     if (story && tier === 2 && op === ':' && c > 20) continue;

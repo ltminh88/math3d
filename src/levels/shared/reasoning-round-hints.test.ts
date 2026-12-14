@@ -98,4 +98,20 @@ describe('reasoningHint', () => {
     }
     expect(checked).toBe(200);
   });
+
+  it('times-compare tier 2: the hint shows this step’s division with a "?" result', () => {
+    let checked = 0;
+    for (let seed = 0; seed < 200; seed++) {
+      const item = reasoningItemForSkill('wp-times-compare', mulberry32(seed), 2);
+      const steps = playableSteps(item);
+      expect(steps).toHaveLength(1);
+      expect(steps[0]?.prompt.key.startsWith('askTimes')).toBe(true);
+      const { big, small } = item.story.params as { big: number; small: number };
+      const hint = reasoningHint(item, 3, 0);
+      expect(hint).toContain('không làm phép trừ');
+      expect(hint).toContain(`Bước này: ${big} : ${small} = ?`);
+      checked++;
+    }
+    expect(checked).toBe(200);
+  });
 });

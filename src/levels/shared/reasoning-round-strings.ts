@@ -14,7 +14,6 @@ export const trr = defineStrings('reasoningRound', {
     reward: '+{xp} XP',
     encourage: 'Đọc lại đề thật chậm nhé. Bài cho biết gì? Bài hỏi gì?',
     thisStep: 'Bước này: {op}',
-    opThenAdd: '{a} × {n} = ? rồi cộng thêm {a}',
     opDivRem: '{total} : {per} = ? (dư ?)',
     lookWp:
       'Vẽ sơ đồ đoạn thẳng nhé. Mỗi bạn (hay mỗi rổ) là một đoạn. Gấp mấy lần thì vẽ bấy nhiêu đoạn bằng nhau.',
@@ -68,7 +67,6 @@ export const trr = defineStrings('reasoningRound', {
     reward: '+{xp} XP',
     encourage: 'Take your time and read it again: what do you know, what is asked?',
     thisStep: 'This step: {op}',
-    opThenAdd: '{a} × {n} = ?, then add {a}',
     opDivRem: '{total} : {per} = ? (remainder ?)',
     lookWp:
       'Draw a bar model: each person (or basket) is a bar; “n times as many” is n equal bars.',

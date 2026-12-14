@@ -152,6 +152,19 @@ describe('boxes hold no more than their cap', () => {
     expect(gifts, 'gift-box compare stories').toBeGreaterThan(500);
   });
 
+  it('compare crates hold fruit only, never a ball', () => {
+    // A crate of 90 balls is not realistic: balls do not go in a box, and the
+    // crate frame names fruit only, like the basket frame.
+    let crates = 0;
+    for (const skill of ['wp-times-compare', 'wp-difference-compare'] as const)
+      for (const item of sweep(skill)) {
+        if (item.story.key !== 'wpCompareCrates') continue;
+        crates++;
+        expect(FRUIT, whereOf(item)).toContain(String(item.story.params?.item));
+      }
+    expect(crates, 'crate compare stories').toBeGreaterThan(500);
+  });
+
   it('choose-all-correct remainder statements pack no ball into a box', () => {
     let packed = 0;
     for (const tier of TIERS)
@@ -171,5 +184,30 @@ describe('boxes hold no more than their cap', () => {
         }
       }
     expect(packed, 'worded remainder statements').toBeGreaterThan(3000);
+  });
+
+  it('packing stories never put a ball in a box', () => {
+    // A ball does not go in a box (its box cap is 0), so no story that packs
+    // things into boxes may name one. 2000 seeds × 3 tiers per skill.
+    const refsOf = (item: ReasoningItem) => {
+      const refs = [item.story];
+      for (const s of item.steps) {
+        refs.push(s.prompt);
+        if (s.kind === 'verdict') refs.push(s.statement);
+        if ('options' in s) for (const o of s.options) refs.push(o.label);
+      }
+      return refs;
+    };
+    for (const skill of ['div-rem-floor', 'unknown-mul-div-wp', 'expr-choose-sign'] as const) {
+      let packed = 0;
+      for (const item of sweep(skill))
+        for (const ref of refsOf(item)) {
+          const text = inLanguage('vi', () => renderPrompt(ref));
+          if (!text.includes('hộp')) continue;
+          packed++;
+          expect(ref.params?.item, `${whereOf(item)} ${ref.key}: ${text}`).not.toBe('i:ball');
+        }
+      expect(packed, `${skill} box-packing stories`).toBeGreaterThan(1000);
+    }
   });
 });
