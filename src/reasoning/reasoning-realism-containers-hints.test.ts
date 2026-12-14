@@ -152,6 +152,19 @@ describe('boxes hold no more than their cap', () => {
     expect(gifts, 'gift-box compare stories').toBeGreaterThan(500);
   });
 
+  it('compare crates hold fruit only, never a ball', () => {
+    // A crate of 90 balls is not realistic: balls do not go in a box, and the
+    // crate frame names fruit only, like the basket frame.
+    let crates = 0;
+    for (const skill of ['wp-times-compare', 'wp-difference-compare'] as const)
+      for (const item of sweep(skill)) {
+        if (item.story.key !== 'wpCompareCrates') continue;
+        crates++;
+        expect(FRUIT, whereOf(item)).toContain(String(item.story.params?.item));
+      }
+    expect(crates, 'crate compare stories').toBeGreaterThan(500);
+  });
+
   it('choose-all-correct remainder statements pack no ball into a box', () => {
     let packed = 0;
     for (const tier of TIERS)
