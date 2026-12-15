@@ -37,8 +37,9 @@ const STORY_HINTS: Readonly<Record<string, readonly [look: Key, plan: Key]>> = {
 
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** The expression with its first worked part replaced by that part's value ("49 × 2"). */
-function afterPart(text: string, part: string, value: number): string {
+/** The expression with its first worked part replaced by that part's value ("49 × 2").
+ * Shared with the cave, whose later-step rung 3 shows the same remaining calculation. */
+export function afterPart(text: string, part: string, value: number): string {
   if (text.includes(`(${part})`)) return text.replace(`(${part})`, String(value));
   return text.replace(new RegExp(`(^|[^\\d])${escapeRegExp(part)}(?!\\d)`), `$1${value}`);
 }

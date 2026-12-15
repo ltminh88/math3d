@@ -118,6 +118,25 @@ describe('reasoningHint', () => {
     expect(checked).toBe(200);
   });
 
+  it('times-compare tier 2 in English: the hint shows this step’s division', () => {
+    setLanguage('en');
+    let checked = 0;
+    for (let seed = 0; seed < 200; seed++) {
+      const item = reasoningItemForSkill('wp-times-compare', mulberry32(seed), 2);
+      const steps = playableSteps(item);
+      expect(steps).toHaveLength(1);
+      expect(steps[0]?.prompt.key.startsWith('askTimes')).toBe(true);
+      const { big, small } = item.story.params as { big: number; small: number };
+      const hint = reasoningHint(item, 3, 0);
+      expect(hint).toContain(
+        '“How many times” means dividing the big number by the small one, not subtracting.',
+      );
+      expect(hint).toContain(`This step: ${big} : ${small} = ?`);
+      checked++;
+    }
+    expect(checked).toBe(200);
+  });
+
   it('the other four word problems show "Bước này:" with their own plan at rung 3', () => {
     const plans: Readonly<Record<string, string>> = {
       'wp-divide-then-add':
