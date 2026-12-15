@@ -7,6 +7,8 @@
 // picture under the pointer, or nowhere. Positions come from
 // getBoundingClientRect and are redrawn when the cells move. Tap stays the
 // primary path (WCAG 2.5.7): every cell is a real <button>.
+
+import { isSlippedTap } from './pair-link-slip';
 import type {
   DragState,
   DrawnLine,
@@ -95,6 +97,10 @@ export function mountPairLinks(
   const endDrag = (event: PointerEvent, dropped: boolean): void => {
     if (!drag || event.pointerId !== drag.pointerId) return;
     const { word, moved, line } = drag;
+    const travelPx = Math.max(
+      drag.maxTravelPx,
+      Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY),
+    );
     drag = null;
     doc.removeEventListener('pointermove', onPointerMove);
     doc.removeEventListener('pointerup', onPointerUp);
@@ -102,18 +108,26 @@ export function mountPairLinks(
     if (line) removeLine(line);
     wordButtons.get(word)?.classList.remove('selected');
     if (!moved || !dropped) return;
+    // Still swallow the click after this release, so a slipped tap below
+    // is not toggled straight back off by it.
     suppressClick = true;
     setTimeout(() => {
       suppressClick = false;
     }, SUPPRESS_CLICK_MS);
+    const own = wordButtons.get(word)?.getBoundingClientRect();
+    if (isSlippedTap(travelPx, { x: event.clientX, y: event.clientY }, own)) {
+      hooks.onSlippedTap?.(word);
+      return;
+    }
     const target = doc.elementFromPoint(event.clientX, event.clientY);
     const picture = target?.closest('[data-pair-picture]') as HTMLElement | null;
     hooks.onDrop(word, picture?.dataset.pairPicture ?? null);
   };
   const onPointerMove = (event: PointerEvent): void => {
     if (!drag || event.pointerId !== drag.pointerId) return;
-    const moved =
-      Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) > DRAG_THRESHOLD_PX;
+    const travelPx = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY);
+    drag.maxTravelPx = Math.max(drag.maxTravelPx, travelPx);
+    const moved = travelPx > DRAG_THRESHOLD_PX;
     if (!drag.moved && !moved) return;
     if (!drag.moved) {
       drag.moved = true;
@@ -135,7 +149,15 @@ export function mountPairLinks(
       suppressClick = false;
       if (!hooks.isActive() || button.disabled || drag) return;
       const { clientX, clientY, pointerId } = event;
-      drag = { word, pointerId, startX: clientX, startY: clientY, moved: false, line: null };
+      drag = {
+        word,
+        pointerId,
+        startX: clientX,
+        startY: clientY,
+        moved: false,
+        maxTravelPx: 0,
+        line: null,
+      };
       doc.addEventListener('pointermove', onPointerMove);
       doc.addEventListener('pointerup', onPointerUp);
       doc.addEventListener('pointercancel', onPointerCancel);

@@ -148,10 +148,11 @@ export function mountTapPairMatcher(
         clearWrong();
       },
       onDrop: (word, picture) => {
-        if (picture === null) return;
-        if (wordButtons.get(word)?.disabled || pictureButtons.get(picture)?.disabled) return;
+        if (picture === null || wordButtons.get(word)?.disabled) return;
+        if (pictureButtons.get(picture)?.disabled) return;
         tryPair(word, picture);
       },
+      onSlippedTap: (word) => select('word', word),
     },
     doc,
   );

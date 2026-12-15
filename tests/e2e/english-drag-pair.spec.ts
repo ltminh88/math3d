@@ -147,6 +147,24 @@ async function dragWordToPicture(page: Page, word: string, touch: boolean): Prom
   await dragWordTo(page, word, { x: to.x + to.width / 2, y: to.y + to.height / 2 }, touch);
 }
 
+/** Slip from the word cell's centre by (dx, dy) and release, still on the cell. */
+async function slipWordBy(
+  page: Page,
+  word: string,
+  dx: number,
+  dy: number,
+  touch: boolean,
+): Promise<void> {
+  const from = await wordButton(page, word).boundingBox();
+  if (!from) throw new Error('word button has no box');
+  await dragWordTo(
+    page,
+    word,
+    { x: from.x + from.width / 2 + dx, y: from.y + from.height / 2 + dy },
+    touch,
+  );
+}
+
 const linkLines = (page: Page) => page.locator('.english-pair-links line:not(.drag):not(.flash)');
 const isTouch = (page: Page) =>
   page.evaluate(() => navigator.maxTouchPoints > 0) as Promise<boolean>;
@@ -269,4 +287,44 @@ test('R145: a matched line stays glued to its cells after a resize', async ({ pa
   expect(await lineGeometryMatches(page)).toBe(true);
   await page.setViewportSize({ width: 900, height: 700 });
   await expect.poll(() => lineGeometryMatches(page), { timeout: 5000 }).toBe(true);
+});
+
+test('a tap that slips on the word cell still selects it', async ({ page }) => {
+  await boot(page);
+  const touch = await isTouch(page);
+  await startIsland(page, 7, 2);
+  const expected = await findMatchPairs(page, touch);
+  const [first] = expected.pairs;
+  if (!first) throw new Error('match-pairs needs 1 pair');
+  // Count the clicks the browser itself sends after each slipped release:
+  // past a short travel it may send none, so selection must not rely on it.
+  await page.evaluate(() => {
+    const w = window as unknown as { __slipClicks: number };
+    w.__slipClicks = 0;
+    document.addEventListener('click', () => (w.__slipClicks += 1), true);
+  });
+  const browserClicks = () =>
+    page.evaluate(
+      () => (window as unknown as { __slipClicks: number }).__slipClicks,
+    ) as Promise<number>;
+  for (const [dx, dy] of [
+    [12, 0],
+    [20, 0],
+    [30, 0],
+    [14, 14],
+  ] as const) {
+    const clicksBefore = await browserClicks();
+    await slipWordBy(page, first.word, dx, dy, touch);
+    await expect(wordButton(page, first.word)).toHaveClass(/selected/);
+    console.log(
+      `slip ${dx},${dy}px touch=${touch} browserClicks=${(await browserClicks()) - clicksBefore}`,
+    );
+    // Deselect with a plain tap so the next slip starts from nothing.
+    await tapOrClick(wordButton(page, first.word), touch);
+    await expect(wordButton(page, first.word)).not.toHaveClass(/selected/);
+  }
+  // A real drag to the picture still connects after the slips.
+  await dragWordToPicture(page, first.word, touch);
+  await expect(wordButton(page, first.word)).toHaveClass(/matched/);
+  await expect(linkLines(page)).toHaveCount(1);
 });

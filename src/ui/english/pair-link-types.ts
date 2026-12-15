@@ -7,6 +7,8 @@ export interface PairLinkHooks {
   onDragStart(word: string): void;
   /** A drag ended: the picture key under the pointer, or null (released outside). */
   onDrop(word: string, picture: string | null): void;
+  /** A short slip released back on its own word cell — select it, as a tap would. */
+  onSlippedTap?(word: string): void;
 }
 
 export interface PairLinkLines {
@@ -36,5 +38,7 @@ export interface DragState {
   startX: number;
   startY: number;
   moved: boolean;
+  /** Farthest the pointer has travelled from the press point, in px. */
+  maxTravelPx: number;
   line: DrawnLine | null;
 }
