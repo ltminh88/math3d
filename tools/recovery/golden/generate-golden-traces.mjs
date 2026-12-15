@@ -1,7 +1,6 @@
 #!/usr/bin/env node
-// Runs the ORIGINAL pure functions (via original-pure-harness.cjs) and writes golden JSON traces
-// to tests/parity/golden/. Output is byte-identical across reruns (fixed seeds, fixed clock).
-// Usage: node tools/recovery/golden/generate-golden-traces.mjs [--check]
+// Runs the ORIGINAL pure functions (via original-pure-harness.cjs), writes golden JSON traces
+// to tests/parity/golden/ (byte-identical reruns). Usage: node <this file> [--check]
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
