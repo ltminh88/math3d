@@ -1,8 +1,13 @@
 // A child's finger often slips a little on the glass, and the browser only
 // counts a very short travel (about 15px) as a tap that earns a click. A
-// slip no farther than this, released back on its own word cell, is the tap
-// the child meant — select the cell instead of swallowing the gesture.
+// slip no farther than this, released back on its own word or picture cell,
+// is the tap the child meant — select the cell instead of swallowing it.
 export const SLIPPED_TAP_MAX_PX = 32;
+
+// Past this travel a press is a drag or a slip, not a plain tap: the word
+// column starts drawing its line, and the picture column stops expecting
+// the browser's own click to select the cell.
+export const DRAG_THRESHOLD_PX = 8;
 
 interface CellRect {
   left: number;
@@ -11,7 +16,7 @@ interface CellRect {
   bottom: number;
 }
 
-/** True when a drag travelled little and ended back on its own word cell. */
+/** True when a press travelled little and ended back on its own cell. */
 export function isSlippedTap(
   travelPx: number,
   point: { x: number; y: number },
@@ -27,9 +32,44 @@ export function isSlippedTap(
 }
 
 const SUPPRESS_CLICK_MS = 500;
-// Below this the browser still sends the click itself, so the slip listener
-// stays out of the way and the plain tap path selects the cell.
-const SLIP_MIN_PX = 8;
+
+/**
+ * One column's click-suppression flag. A drag or slipped tap arms it so the
+ * click that may still follow cannot toggle the selection back off; it
+ * expires on its own because a longer slip earns no click at all. A fresh
+ * press in the same column clears it — that press is a real tap.
+ */
+export interface SuppressClickFlag {
+  arm(): void;
+  clear(): void;
+  consume(): boolean;
+  destroy(): void;
+}
+
+export function createSuppressClickFlag(): SuppressClickFlag {
+  let value = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return {
+    arm() {
+      value = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        value = false;
+      }, SUPPRESS_CLICK_MS);
+    },
+    clear() {
+      value = false;
+    },
+    consume() {
+      const armed = value;
+      value = false;
+      return armed;
+    },
+    destroy() {
+      clearTimeout(timer);
+    },
+  };
+}
 
 export interface PictureSlipHooks {
   isActive(): boolean;
@@ -55,8 +95,7 @@ export function mountPictureSlipTap(
 ): PictureSlipTap {
   let press: { picture: string; pointerId: number; x: number; y: number; max: number } | null =
     null;
-  let suppressClick = false;
-  let suppressTimer: ReturnType<typeof setTimeout> | undefined;
+  const suppressClick = createSuppressClickFlag();
   const cleanups: (() => void)[] = [];
 
   const end = (event: PointerEvent, released: boolean): void => {
@@ -69,7 +108,7 @@ export function mountPictureSlipTap(
     if (!released) return;
     const travelPx = Math.max(max, Math.hypot(event.clientX - x, event.clientY - y));
     const button = pictureButtons.get(picture);
-    if (travelPx <= SLIP_MIN_PX || button?.disabled) return;
+    if (travelPx <= DRAG_THRESHOLD_PX || button?.disabled) return;
     if (
       !isSlippedTap(
         travelPx,
@@ -79,11 +118,7 @@ export function mountPictureSlipTap(
     )
       return;
     // Swallow the click that may still follow, so it cannot toggle back off.
-    suppressClick = true;
-    clearTimeout(suppressTimer);
-    suppressTimer = setTimeout(() => {
-      suppressClick = false;
-    }, SUPPRESS_CLICK_MS);
+    suppressClick.arm();
     hooks.onSlippedPictureTap?.(picture);
   };
   const onMove = (event: PointerEvent): void => {
@@ -94,9 +129,8 @@ export function mountPictureSlipTap(
   const onCancel = (event: PointerEvent): void => end(event, false);
 
   for (const [picture, button] of pictureButtons) {
-    button.dataset.pairPicture = picture;
     const onDown = (event: PointerEvent): void => {
-      suppressClick = false;
+      suppressClick.clear();
       if (!hooks.isActive() || button.disabled || press) return;
       press = {
         picture,
@@ -115,16 +149,14 @@ export function mountPictureSlipTap(
 
   return {
     consumeSuppressClick() {
-      const value = suppressClick;
-      suppressClick = false;
-      return value;
+      return suppressClick.consume();
     },
     destroy() {
       doc.removeEventListener('pointermove', onMove);
       doc.removeEventListener('pointerup', onUp);
       doc.removeEventListener('pointercancel', onCancel);
       for (const cleanup of cleanups) cleanup();
-      clearTimeout(suppressTimer);
+      suppressClick.destroy();
     },
   };
 }

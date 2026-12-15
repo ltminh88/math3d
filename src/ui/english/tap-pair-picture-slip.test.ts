@@ -4,6 +4,7 @@
 // the slip, exactly as a plain tap on the picture would.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { MatchPairsItem } from '../../english/english-types';
+import { mountPictureSlipTap } from './pair-link-slip';
 import { mountTapPairMatcher } from './tap-pair-matcher';
 
 type Box = { left: number; top: number; right: number; height: number };
@@ -55,8 +56,8 @@ class FakeEl {
     const { left, top, right, height } = this.box;
     return { left, top, right, height, width: right - left, bottom: top + height };
   }
-  closest() {
-    return null;
+  closest(selector: string) {
+    return selector.includes('pair-picture') && this.dataset.pairPicture ? this : null;
   }
   remove() {}
   walk(): FakeEl[] {
@@ -65,6 +66,7 @@ class FakeEl {
 }
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllGlobals();
 });
 
@@ -77,9 +79,15 @@ function setup() {
     },
   );
   const docListeners = new Map<string, Set<(e: never) => void>>();
+  const created: FakeEl[] = [];
+  const makeEl = () => {
+    const el = new FakeEl();
+    created.push(el);
+    return el;
+  };
   const doc = {
-    createElement: () => new FakeEl(),
-    createElementNS: () => new FakeEl(),
+    createElement: makeEl,
+    createElementNS: makeEl,
     addEventListener: (type: string, fn: (e: never) => void) => {
       if (!docListeners.has(type)) docListeners.set(type, new Set());
       docListeners.get(type)?.add(fn);
@@ -87,7 +95,15 @@ function setup() {
     removeEventListener: (type: string, fn: (e: never) => void) => {
       docListeners.get(type)?.delete(fn);
     },
-    elementFromPoint: () => null,
+    elementFromPoint: (x: number, y: number) =>
+      created.find(
+        (el) =>
+          el.dataset.pairPicture &&
+          x >= el.box.left &&
+          x <= el.box.right &&
+          y >= el.box.top &&
+          y <= el.box.top + el.box.height,
+      ) ?? null,
     defaultView: { addEventListener: () => {}, removeEventListener: () => {} },
   };
   const item: MatchPairsItem = {
@@ -148,8 +164,24 @@ function setup() {
     fireDoc('pointermove', { clientX: x + dx, clientY: y, pointerId: 1, pointerType: 'touch' });
     fireDoc('pointerup', { clientX: x + dx, clientY: y, pointerId: 1, pointerType: 'touch' });
   };
-  const tap = (el: FakeEl) => el.fire('click', {});
-  return { hooks, words, pictures, slipWord, slipPicture, tap };
+  // A real tap in event order: press, release on the same cell, then click.
+  const tap = (el: FakeEl) => {
+    const x = (el.box.left + el.box.right) / 2;
+    const y = el.box.top + el.box.height / 2;
+    el.fire('pointerdown', { clientX: x, clientY: y, pointerId: 1, pointerType: 'touch' });
+    fireDoc('pointerup', { clientX: x, clientY: y, pointerId: 1, pointerType: 'touch' });
+    el.fire('click', {});
+  };
+  // Drag a word cell to a point and release there (a real drag, no click).
+  const dragWord = (word: string, toX: number, toY: number) => {
+    const el = words.get(word) as FakeEl;
+    const x = 136;
+    const y = el.box.top + 32;
+    el.fire('pointerdown', { clientX: x, clientY: y, pointerId: 1, pointerType: 'touch' });
+    fireDoc('pointermove', { clientX: toX, clientY: toY, pointerId: 1, pointerType: 'touch' });
+    fireDoc('pointerup', { clientX: toX, clientY: toY, pointerId: 1, pointerType: 'touch' });
+  };
+  return { hooks, words, pictures, slipWord, slipPicture, tap, dragWord };
 }
 
 describe('slipped tap on a picture cell', () => {
@@ -160,9 +192,10 @@ describe('slipped tap on a picture cell', () => {
   });
 
   it('a click following the slip does not toggle the selection back off', () => {
-    const { pictures, slipPicture, tap } = setup();
+    const { pictures, slipPicture } = setup();
     slipPicture('baby', 20);
-    tap(pictures.get('baby') as FakeEl);
+    // The click of the same gesture: no new press comes before it.
+    pictures.get('baby')?.fire('click', {});
     expect(pictures.get('baby')?.classList.contains('selected')).toBe(true);
   });
 
@@ -201,5 +234,132 @@ describe('slipped tap on a picture cell', () => {
     // Press near the right edge (cell ends at 560) and slip out of the cell.
     slipPicture('baby', 20, 555);
     expect(pictures.get('baby')?.classList.contains('selected')).toBe(false);
+  });
+});
+
+// A slipped tap or a real drag sends no click, so its click-suppression flag
+// can still be armed when the child taps the other column a moment later.
+// That tap is a real one and must not be swallowed by the other column's flag.
+describe('a real tap in the other column right after a slip or drag', () => {
+  it('slip on the word, then tap its picture 150ms later: the pair matches', () => {
+    vi.useFakeTimers();
+    const { words, pictures, slipWord, tap } = setup();
+    slipWord('baby', 20);
+    expect(words.get('baby')?.classList.contains('selected')).toBe(true);
+    vi.advanceTimersByTime(150);
+    tap(pictures.get('baby') as FakeEl);
+    expect(words.get('baby')?.classList.contains('matched')).toBe(true);
+    expect(pictures.get('baby')?.classList.contains('matched')).toBe(true);
+  });
+
+  it('drag the word onto a wrong picture, then tap another picture 150ms later', () => {
+    vi.useFakeTimers();
+    const { words, pictures, dragWord, tap } = setup();
+    const cat = pictures.get('cat') as FakeEl;
+    dragWord('baby', 424, cat.box.top + 32);
+    expect(words.get('baby')?.classList.contains('wrong')).toBe(true);
+    vi.advanceTimersByTime(150);
+    tap(pictures.get('baby') as FakeEl);
+    expect(pictures.get('baby')?.classList.contains('selected')).toBe(true);
+  });
+
+  it('slip on the picture, then tap its word 150ms later: the pair matches', () => {
+    vi.useFakeTimers();
+    const { words, pictures, slipPicture, tap } = setup();
+    slipPicture('baby', 20);
+    expect(pictures.get('baby')?.classList.contains('selected')).toBe(true);
+    vi.advanceTimersByTime(150);
+    tap(words.get('baby') as FakeEl);
+    expect(words.get('baby')?.classList.contains('matched')).toBe(true);
+    expect(pictures.get('baby')?.classList.contains('matched')).toBe(true);
+  });
+});
+
+// The picture slip listener's guard branches, each pinned on its own: the
+// hint can lock a pair while a finger rests on its picture, a cancelled
+// pointer is not a release, a press that starts on a locked cell or after
+// the round ends never selects, and another finger's events are ignored.
+describe('picture slip guard branches', () => {
+  function setupSlip() {
+    const button = new FakeEl();
+    button.box = { left: 288, top: 0, right: 560, height: 64 };
+    const docListeners = new Map<string, Set<(e: never) => void>>();
+    const doc = {
+      addEventListener: (type: string, fn: (e: never) => void) => {
+        if (!docListeners.has(type)) docListeners.set(type, new Set());
+        docListeners.get(type)?.add(fn);
+      },
+      removeEventListener: (type: string, fn: (e: never) => void) => {
+        docListeners.get(type)?.delete(fn);
+      },
+    };
+    let active = true;
+    const hooks = {
+      isActive: () => active,
+      onSlippedPictureTap: vi.fn(),
+    };
+    mountPictureSlipTap(new Map([['baby', button as never]]), hooks, doc as never);
+    const fireDoc = (type: string, event: unknown) => {
+      for (const fn of docListeners.get(type) ?? []) fn(event as never);
+    };
+    const down = (pointerId = 1) =>
+      button.fire('pointerdown', { clientX: 424, clientY: 32, pointerId, pointerType: 'touch' });
+    const move = (dx: number, pointerId = 1) =>
+      fireDoc('pointermove', { clientX: 424 + dx, clientY: 32, pointerId, pointerType: 'touch' });
+    const up = (dx: number, pointerId = 1) =>
+      fireDoc('pointerup', { clientX: 424 + dx, clientY: 32, pointerId, pointerType: 'touch' });
+    const cancel = (dx: number, pointerId = 1) =>
+      fireDoc('pointercancel', { clientX: 424 + dx, clientY: 32, pointerId, pointerType: 'touch' });
+    return { button, hooks, down, move, up, cancel, setActive: (v: boolean) => (active = v) };
+  }
+
+  it('a picture locked while the finger rests on it is not selected on release', () => {
+    const { button, hooks, down, move, up } = setupSlip();
+    down();
+    move(20);
+    button.disabled = true;
+    up(20);
+    expect(hooks.onSlippedPictureTap).not.toHaveBeenCalled();
+  });
+
+  it('pointercancel is not a release, and a later pointerup selects nothing', () => {
+    const { hooks, down, move, up, cancel } = setupSlip();
+    down();
+    move(20);
+    cancel(20);
+    up(20);
+    expect(hooks.onSlippedPictureTap).not.toHaveBeenCalled();
+  });
+
+  it('a press starting after the round ends never selects, even if it reopens', () => {
+    const { hooks, down, move, up, setActive } = setupSlip();
+    setActive(false);
+    down();
+    move(20);
+    setActive(true);
+    up(20);
+    expect(hooks.onSlippedPictureTap).not.toHaveBeenCalled();
+  });
+
+  it('a press starting on a locked picture never selects, even if it unlocks', () => {
+    const { button, hooks, down, move, up } = setupSlip();
+    button.disabled = true;
+    down();
+    move(20);
+    button.disabled = false;
+    up(20);
+    expect(hooks.onSlippedPictureTap).not.toHaveBeenCalled();
+  });
+
+  it("another finger's move and release are ignored; the first finger still selects", () => {
+    const { hooks, down, move, up } = setupSlip();
+    down(1);
+    move(20, 2);
+    up(20, 2);
+    expect(hooks.onSlippedPictureTap).not.toHaveBeenCalled();
+    move(20, 1);
+    up(20, 1);
+    expect(hooks.onSlippedPictureTap).toHaveBeenCalledTimes(1);
+    expect(hooks.onSlippedPictureTap).toHaveBeenCalledWith('baby');
   });
 });

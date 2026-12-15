@@ -173,9 +173,9 @@
   stroke: #c05050;
 }
 
-/* Drag and slipped-tap cells: the browser must not steal the pointer to scroll. */
-.english-pair-word,
-.english-pair-picture {
+/* Drag/slip cells: no scroll steal; a matched (locked) cell scrolls. */
+.english-pair-word:not(:disabled),
+.english-pair-picture:not(:disabled) {
   touch-action: none;
 }
 
