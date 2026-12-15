@@ -2,63 +2,11 @@
 // (R35). Each key names one likely confusion; the sentence points at the mistake with
 // the question's own numbers and never states the answer. Lanes 2–3 add their keys here.
 import { defineStrings } from '../i18n/i18n';
+import { UNKNOWN_WRONG_ANSWER_EN, UNKNOWN_WRONG_ANSWER_VI } from './wrong-answer-unknown-strings';
 
 export const twa = defineStrings('wrongAnswer', {
   vi: {
-    // Nhóm 1 — tìm thành phần chưa biết (unknown-add-sub / unknown-mul-div + WP)
-    unknownWrongInverseAdd:
-      'Bạn cộng {s} với {a} rồi. Muốn tìm số ở dấu ?, mình làm phép trừ: lấy {s} trừ {a} nhé.',
-    unknownWrongInverseMul:
-      'Bạn lấy {p} trừ {n} rồi. Muốn tìm số ở dấu ?, mình làm phép chia: lấy {p} chia cho {n} nhé.',
-    unknownWrongInverseDivBoxes:
-      'Bạn lấy {p} trừ {q} rồi. Muốn tìm số ở dấu ?, mình làm phép chia: lấy {p} chia cho {q} nhé.',
-    unknownWrongInverseDivShareSub:
-      'Bạn lấy {q} trừ {n} rồi. Muốn tìm số ở dấu ?, mình làm phép nhân: lấy {n} nhân {q} nhé.',
-    unknownWrongInverseDivShareAdd:
-      'Bạn cộng {n} với {q} rồi. Muốn tìm số ở dấu ?, mình làm phép nhân: lấy {n} nhân {q} nhé.',
-    unknownGivenNumberAdd:
-      'Số {s} là tổng, bạn còn phải trừ {a} nữa. Mình thử lấy {s} trừ {a} xem bằng mấy nhé.',
-    unknownGivenMinuend:
-      'Số {s} là số bị trừ, bạn còn phải trừ {a} nữa. Mình thử lấy {s} trừ {a} xem bằng mấy nhé.',
-    unknownGivenNumberMul:
-      'Số {p} là tích, bạn còn phải chia cho {n} nữa. Mình thử lấy {p} chia cho {n} xem bằng mấy nhé.',
-    unknownGivenNumberDivBoxes:
-      'Số {q} là thương, bạn còn phải tìm số chia. Mình thử lấy {p} chia cho {q} xem bằng mấy nhé.',
-    unknownGivenNumberDivShare:
-      'Số {q} là thương, bạn còn phải nhân {n} với {q}. Mình thử lấy {n} nhân {q} xem bằng mấy nhé.',
-    unknownGivenDividend:
-      'Số {p} là số bị chia, bạn còn phải chia cho {q} nữa. Mình thử lấy {p} chia cho {q} xem bằng mấy nhé.',
-    unknownGivenAddend:
-      'Bạn điền số {a} rồi, nhưng {a} là số đã cho trong đề. Mình thử lấy {s} trừ {a} xem bằng mấy nhé.',
-    unknownGivenFactor:
-      'Bạn điền số {n} rồi, nhưng {n} là số đã cho trong đề. Mình thử lấy {p} chia cho {n} xem bằng mấy nhé.',
-    unknownGivenDivisorShare:
-      'Bạn điền số {n} rồi, nhưng {n} là số đã cho trong đề. Mình thử lấy {n} nhân {q} xem bằng mấy nhé.',
-    unknownSubFirstRightSide:
-      'Vế phải bằng {s} trừ {a}, bạn còn phải cộng {a} nữa. Mình thử cộng thêm {a} xem bằng mấy nhé.',
-    unknownSubFirstDoubleSub:
-      'Bạn trừ {a} thêm một lần nữa rồi. Vế phải bằng {s} trừ {a}, mình cộng thêm {a} nhé.',
-    unknownSubFirstGivenA:
-      'Số {a} là số trừ đi, bạn còn phải cộng thêm {a} vào {b}. Mình thử lấy {b} cộng {a} xem bằng mấy nhé.',
-    unknownPartAddInstead:
-      'Bạn cộng {b} với {c} rồi, nhưng chỗ này cần phép nhân. Mình thử lấy {b} nhân {c} xem bằng mấy nhé.',
-    unknownPartSubInstead:
-      'Bạn lấy {b} trừ {c} rồi, nhưng chỗ này cần phép nhân. Mình thử lấy {b} nhân {c} xem bằng mấy nhé.',
-    unknownPartUsedA:
-      'Bạn dùng số {a} rồi. Vế phải chỉ có {b} và {c}, mình thử lấy {b} nhân {c} nhé.',
-    unknownPartMulInstead:
-      'Bạn nhân {a} với {b} rồi, nhưng chỗ này cần phép cộng. Mình thử lấy {a} cộng {b} xem bằng mấy nhé.',
-    unknownPartSubInsteadAdd:
-      'Bạn lấy {a} trừ {b} rồi, nhưng chỗ này cần phép cộng. Mình thử lấy {a} cộng {b} xem bằng mấy nhé.',
-    unknownPartOneAddend:
-      'Bạn mới lấy số {a} thôi, vế phải còn cộng thêm {b} nữa. Mình cộng {a} với {b} xem bằng mấy nhé.',
-    unknownForgotStep:
-      'Bạn tính xong {b} nhân {c} rồi, còn phải cộng {a} nữa. Mình cộng thêm {a} rồi thử lại nhé.',
-    unknownForgotStepSub:
-      'Bạn trừ {a} rồi, nhưng phải cộng {a} mới đúng. Mình cộng thêm {a} rồi thử lại nhé.',
-    unknownForgotDivide:
-      'Bạn tính xong {a} cộng {b} rồi, còn phải chia cho {n} nữa. Mình chia {p} cho {n} rồi thử lại nhé.',
-    unknown1Fallback: 'Bạn thử thay số vừa tìm vào dấu ? xem hai bên có bằng nhau không nhé.',
+    ...UNKNOWN_WRONG_ANSWER_VI,
     // Nhóm 2 — bài toán hai bước (wp-times-then-sub / wp-divide-then-sub)
     wp2Step0AddInstead:
       'Bạn cộng {a} với {n} rồi, nhưng gấp {n} lần là phép nhân. Mình thử lấy {a} nhân {n} xem bằng mấy nhé.',
@@ -166,7 +114,7 @@ export const twa = defineStrings('wrongAnswer', {
       'Bạn kiểm tra lại phép tính với {paid} và {total} nhé, mình trừ từng bước một.',
     moneyTotalPaidNote: 'Bạn điền tờ {paid} đồng rồi. Mình tính tổng {count} món trước đã nhé.',
     moneyTotalChangeFirst: 'Bạn tính ra tiền thừa rồi. Mình tính tổng tiền trước đã nhé.',
-    moneyTotalFallback: 'Bạn tính tổng tiền nhé, {count} món nhân với giá mỗi món.',
+    moneyTotalFallback: 'Bạn tính tổng tiền nhé: lấy giá mỗi món nhân với {count}.',
     moneyTotalMissed: 'Bạn sót một tờ tiền rồi. Mình đếm lại từng tờ trên bàn nhé.',
     moneyTotalDouble: 'Bạn đếm trùng một tờ rồi. Mình chỉ tay đếm mỗi tờ một lần nhé.',
     moneyCountFallback: 'Bạn đếm lại từng tờ tiền trên bàn nhé.',
@@ -332,57 +280,7 @@ export const twa = defineStrings('wrongAnswer', {
       'Cách đó vẫn ra đúng, nhưng chưa nhanh. Tìm hai số nhân với nhau được số tròn chục rồi nhân chúng trước nhé.',
   },
   en: {
-    unknownWrongInverseAdd:
-      'You added {s} and {a}. To find the number at ?, subtract: try {s} minus {a}.',
-    unknownWrongInverseMul:
-      'You took {n} away from {p}. To find the number at ?, divide: try {p} divided by {n}.',
-    unknownWrongInverseDivBoxes:
-      'You took {q} away from {p}. To find the number at ?, divide: try {p} divided by {q}.',
-    unknownWrongInverseDivShareSub:
-      'You took {n} away from {q}. To find the number at ?, multiply: try {n} times {q}.',
-    unknownWrongInverseDivShareAdd:
-      'You added {n} and {q}. To find the number at ?, multiply: try {n} times {q}.',
-    unknownGivenNumberAdd:
-      '{s} is the total; you still need to take away {a}. Try {s} minus {a} and see what you get.',
-    unknownGivenMinuend:
-      '{s} is the number you start with; you still need to take away {a}. Try {s} minus {a} and see what you get.',
-    unknownGivenNumberMul:
-      '{p} is the product; you still need to divide it by {n}. Try {p} divided by {n} and see what you get.',
-    unknownGivenNumberDivBoxes:
-      '{q} is the quotient; you still need to find the divisor. Try {p} divided by {q} and see what you get.',
-    unknownGivenNumberDivShare:
-      '{q} is the quotient; you still need to multiply {n} by {q}. Try {n} times {q} and see what you get.',
-    unknownGivenDividend:
-      '{p} is the dividend; you still need to divide it by {q}. Try {p} divided by {q} and see what you get.',
-    unknownGivenAddend:
-      'You wrote {a}, but {a} is already in the question. Try {s} minus {a} and see what you get.',
-    unknownGivenFactor:
-      'You wrote {n}, but {n} is already in the question. Try {p} divided by {n} and see what you get.',
-    unknownGivenDivisorShare:
-      'You wrote {n}, but {n} is already in the question. Try {n} times {q} and see what you get.',
-    unknownSubFirstRightSide:
-      'The right side is {s} minus {a}; you still need to add {a}. Try adding {a} and see what you get.',
-    unknownSubFirstDoubleSub:
-      'You took away {a} one more time. The right side is {s} minus {a}, so add {a} back.',
-    unknownSubFirstGivenA:
-      'The number {a} is what gets taken away; you still need to add {a} to {b}. Try {b} plus {a} and see what you get.',
-    unknownPartAddInstead:
-      'You added {b} and {c}, but this part needs a multiplication. Try {b} times {c} and see what you get.',
-    unknownPartSubInstead:
-      'You took {c} away from {b}, but this part needs a multiplication. Try {b} times {c} and see what you get.',
-    unknownPartUsedA: 'You used {a}. The right side only has {b} and {c}; try {b} times {c}.',
-    unknownPartMulInstead:
-      'You multiplied {a} by {b}, but this part needs an addition. Try {a} plus {b} and see what you get.',
-    unknownPartSubInsteadAdd:
-      'You took {b} away from {a}, but this part needs an addition. Try {a} plus {b} and see what you get.',
-    unknownPartOneAddend:
-      'You only took {a}; the right side also adds {b}. Try {a} plus {b} and see what you get.',
-    unknownForgotStep:
-      'You worked out {b} times {c}; now add {a} as well. Add {a}, then try again.',
-    unknownForgotStepSub: 'You took away {a}, but you need to add {a}. Add {a}, then try again.',
-    unknownForgotDivide:
-      'You worked out {a} plus {b}; now divide by {n} as well. Divide {p} by {n}, then try again.',
-    unknown1Fallback: 'Try your number in place of ? and check whether both sides are equal.',
+    ...UNKNOWN_WRONG_ANSWER_EN,
     wp2Step0AddInstead:
       'You added {a} and {n}, but {n} times as many means multiply. Try {a} times {n} and see what you get.',
     wp2Step0ForgotTimes:
@@ -492,7 +390,7 @@ export const twa = defineStrings('wrongAnswer', {
     moneyTotalPaidNote:
       'You wrote the {paid} dong note. Work out the total of {count} items first.',
     moneyTotalChangeFirst: 'You already worked out the change. Work out the total first.',
-    moneyTotalFallback: 'Work out the total: {count} items times the price of each one.',
+    moneyTotalFallback: 'Work out the total: the price of each one times {count}.',
     moneyTotalMissed: 'You missed one banknote. Count each note on the table again.',
     moneyTotalDouble: 'You counted one note twice. Point at each note once as you count.',
     moneyCountFallback: 'Count each banknote on the table again.',

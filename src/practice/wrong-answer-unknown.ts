@@ -8,12 +8,15 @@ import { parseUnknown, type UnknownForm } from './wrong-answer-unknown-form';
 const FALLBACK: WrongAnswerExplanation = { key: 'unknown1Fallback' };
 
 /** Tier 3 step 0 (askPart): the right-side calculation itself. */
-function explainPart(form: UnknownForm, w: number): WrongAnswerExplanation {
+function explainPart(form: UnknownForm, w: number, wp: boolean): WrongAnswerExplanation {
   if (form.op === 'sub3') {
     const { a, b, c } = form;
-    if (w === b + c) return { key: 'unknownPartAddInstead', params: { b, c } };
-    if (w === b - c) return { key: 'unknownPartSubInstead', params: { b, c } };
-    if (w === a - b || w === a * b) return { key: 'unknownPartUsedA', params: { a, b, c } };
+    if (w === b + c)
+      return { key: wp ? 'unknownPartAddInsteadWp' : 'unknownPartAddInstead', params: { b, c } };
+    if (w === b - c)
+      return { key: wp ? 'unknownPartSubInsteadWp' : 'unknownPartSubInstead', params: { b, c } };
+    if (w === a - b || w === a * b)
+      return { key: wp ? 'unknownPartUsedAWp' : 'unknownPartUsedA', params: { a, b, c } };
     return FALLBACK;
   }
   if (form.op === 'mul3') {
@@ -27,7 +30,7 @@ function explainPart(form: UnknownForm, w: number): WrongAnswerExplanation {
   return FALLBACK;
 }
 
-function explainMain(form: UnknownForm, w: number): WrongAnswerExplanation {
+function explainMain(form: UnknownForm, w: number, wp: boolean): WrongAnswerExplanation {
   switch (form.op) {
     case 'add': {
       const { a, s } = form;
@@ -67,15 +70,32 @@ function explainMain(form: UnknownForm, w: number): WrongAnswerExplanation {
     }
     case 'divShare': {
       const { n, q } = form;
-      if (w === q - n) return { key: 'unknownWrongInverseDivShareSub', params: { n, q } };
-      if (w === n + q) return { key: 'unknownWrongInverseDivShareAdd', params: { n, q } };
-      if (w === q) return { key: 'unknownGivenNumberDivShare', params: { n, q } };
-      if (w === n) return { key: 'unknownGivenDivisorShare', params: { n, q } };
+      if (w === q - n)
+        return {
+          key: wp ? 'unknownWrongInverseDivShareSubWp' : 'unknownWrongInverseDivShareSub',
+          params: { n, q },
+        };
+      if (w === n + q)
+        return {
+          key: wp ? 'unknownWrongInverseDivShareAddWp' : 'unknownWrongInverseDivShareAdd',
+          params: { n, q },
+        };
+      if (w === q)
+        return {
+          key: wp ? 'unknownGivenNumberDivShareWp' : 'unknownGivenNumberDivShare',
+          params: { n, q },
+        };
+      if (w === n)
+        return {
+          key: wp ? 'unknownGivenDivisorShareWp' : 'unknownGivenDivisorShare',
+          params: { n, q },
+        };
       return FALLBACK;
     }
     case 'sub3': {
       const { a, b, c } = form;
-      if (w === b * c) return { key: 'unknownForgotStep', params: { b, c, a } };
+      if (w === b * c)
+        return { key: wp ? 'unknownForgotStepWp' : 'unknownForgotStep', params: { b, c, a } };
       if (w === b * c - a) return { key: 'unknownForgotStepSub', params: { a } };
       return FALLBACK;
     }
@@ -94,6 +114,7 @@ export function explainUnknown(ctx: WrongAnswerContext): WrongAnswerExplanation 
   if (!form) return FALLBACK;
   const w = ctx.wrongNumber;
   if (w === undefined) return null;
-  if (ctx.step.prompt.key === 'askPart') return explainPart(form, w);
-  return explainMain(form, w);
+  const wp = ctx.skillId.endsWith('-wp');
+  if (ctx.step.prompt.key === 'askPart') return explainPart(form, w, wp);
+  return explainMain(form, w, wp);
 }

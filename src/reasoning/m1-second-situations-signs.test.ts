@@ -98,8 +98,9 @@ describe('M1 second situations: signs', () => {
 
   it('expr-choose-sign: every number in a story is a number of the expression (R319 B2)', () => {
     // The rendered story may only mention the expression's own numbers (plus
-    // the intermediate r) — and a two-blank story must start with the first
-    // operand, so its stash is the expression's stash, not a swapped role.
+    // the intermediate r) — and a two-blank story must start with its stash:
+    // the box count x when the box group comes first (the calculation reads
+    // per-box ? boxes, so x is its second number), else the first operand.
     const singles = [1, 2].flatMap((tier) =>
       items('expr-choose-sign', tier as SkillTier, 300).filter((i) =>
         i.story.key.startsWith('chooseSignStory'),
@@ -121,7 +122,10 @@ describe('M1 second situations: signs', () => {
       const allowed = new Set([...exprNums, ...(Number.isNaN(r) ? [] : [r])]);
       expect(shown.length).toBeGreaterThan(0);
       for (const n of shown) expect(allowed.has(n), `${text} — ${n}`).toBe(true);
-      if (firstMustBeOperand) expect(shown[0]).toBe(exprNums[0]);
+      if (firstMustBeOperand)
+        expect(shown[0]).toBe(
+          item.story.key.startsWith('chooseSignTwoStoryMul') ? exprNums[1] : exprNums[0],
+        );
     };
     for (const item of singles.slice(0, 60)) check(item, false);
     for (const item of doubles.slice(0, 60)) check(item, true);

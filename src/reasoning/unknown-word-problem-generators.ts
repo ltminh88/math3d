@@ -25,7 +25,7 @@ const TEACHER_NOUNS = ['i:notebook', 'i:pencil', 'i:eraser', 'i:crayon'] as cons
 
 /** Word-problem form of the same 4 add/sub unknowns (B3): the story names who has what,
  * and the missing number is a count of things, not a bare equation. Tier 3 packs the
- * remaining count as `b` boxes of `c` each, like the bare `? − a = b × c`. */
+ * remaining count as `b` boxes of `c` each (the part reads `c × b`). */
 export const unknownAddSubWp: ReasoningGenerator = (rng, tier) => {
   const cap = Math.min(TIER_RANGES[tier].maxAddend + 10, MAX_NUMBER);
   if (tier === 3) {
@@ -46,7 +46,7 @@ export const unknownAddSubWp: ReasoningGenerator = (rng, tier) => {
       c,
       item,
     });
-    const steps = unknownSteps(rng, tier, b * c + a, 0, { text: `${b} × ${c}`, value: b * c });
+    const steps = unknownSteps(rng, tier, b * c + a, 0, { text: `${c} × ${b}`, value: b * c });
     return reasoningItem('unknown-add-sub-wp', tier, story, steps, [b * c, b * c + a]);
   }
   // The child's start and final totals are at most 40 things, s the larger of them.
