@@ -173,9 +173,9 @@
   stroke: #c05050;
 }
 
-/* R145: a drag starts on a word cell, so the browser must not steal the
-   pointer for scrolling there; the picture column scrolls normally. */
-.english-pair-word {
+/* Drag/slip cells: no scroll steal; a matched (locked) cell scrolls. */
+.english-pair-word:not(:disabled),
+.english-pair-picture:not(:disabled) {
   touch-action: none;
 }
 

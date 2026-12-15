@@ -3,11 +3,16 @@
 // a button's face. The overlay also owns the drag: pointerdown on a word cell starts
 // it, a move past the threshold turns it into a drag, and pointerup drops on the
 // picture under the pointer, or nowhere. A short slip released back on its own word
-// cell counts as the tap it was meant to be and selects the cell instead. Positions
+// or picture cell counts as the tap it was meant to be and selects it instead. Positions
 // come from getBoundingClientRect, redrawn when cells move. Tap stays the primary
 // path (WCAG 2.5.7): every cell is a real <button>.
 
-import { isSlippedTap } from './pair-link-slip';
+import {
+  createSuppressClickFlag,
+  DRAG_THRESHOLD_PX,
+  isSlippedTap,
+  mountPictureSlipTap,
+} from './pair-link-slip';
 import type {
   DragState,
   DrawnLine,
@@ -19,9 +24,7 @@ import type {
 export type { PairLinkHooks, PairLinkLines } from './pair-link-types';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const DRAG_THRESHOLD_PX = 8;
 const FLASH_MS = 1500; // long enough for a child to see the red flash
-const SUPPRESS_CLICK_MS = 500;
 
 export function mountPairLinks(
   columns: HTMLElement,
@@ -37,8 +40,7 @@ export function mountPairLinks(
 
   const lines: DrawnLine[] = [];
   const flashTimers: ReturnType<typeof setTimeout>[] = [];
-  let suppressClick = false;
-  let suppressTimer: ReturnType<typeof setTimeout> | undefined;
+  const wordSuppressClick = createSuppressClickFlag();
   let drag: DragState | null = null;
 
   const newLine = (word: string, picture: string | null, kind: LineKind): DrawnLine => {
@@ -108,11 +110,7 @@ export function mountPairLinks(
     if (!moved || !dropped) return;
     // Still swallow the click after this release, so a slipped tap below
     // is not toggled straight back off by it.
-    suppressClick = true;
-    clearTimeout(suppressTimer);
-    suppressTimer = setTimeout(() => {
-      suppressClick = false;
-    }, SUPPRESS_CLICK_MS);
+    wordSuppressClick.arm();
     const own = wordButtons.get(word)?.getBoundingClientRect();
     if (
       !wordButtons.get(word)?.disabled &&
@@ -148,7 +146,7 @@ export function mountPairLinks(
 
   for (const [word, button] of wordButtons) {
     button.addEventListener('pointerdown', (event: PointerEvent) => {
-      suppressClick = false;
+      wordSuppressClick.clear();
       if (!hooks.isActive() || button.disabled || drag) return;
       const { clientX, clientY, pointerId } = event;
       drag = {
@@ -165,9 +163,11 @@ export function mountPairLinks(
       doc.addEventListener('pointercancel', onPointerCancel);
     });
   }
+  // The drop lookup above finds the picture under the pointer by this mark.
   for (const [picture, button] of pictureButtons) {
     button.dataset.pairPicture = picture;
   }
+  const pictureSlip = mountPictureSlipTap(pictureButtons, hooks, doc);
 
   return {
     link(word, picture) {
@@ -179,10 +179,8 @@ export function mountPairLinks(
       place(line);
       flashTimers.push(setTimeout(() => removeLine(line), FLASH_MS));
     },
-    consumeSuppressClick() {
-      const value = suppressClick;
-      suppressClick = false;
-      return value;
+    consumeSuppressClick(side = 'word') {
+      return side === 'picture' ? pictureSlip.consumeSuppressClick() : wordSuppressClick.consume();
     },
     destroy() {
       doc.removeEventListener('pointermove', onPointerMove);
@@ -191,8 +189,9 @@ export function mountPairLinks(
       resizeObserver.disconnect();
       doc.defaultView?.removeEventListener('resize', redraw);
       columns.removeEventListener('transitionend', onTransitionEnd);
+      pictureSlip.destroy();
       for (const timer of flashTimers) clearTimeout(timer);
-      clearTimeout(suppressTimer);
+      wordSuppressClick.destroy();
       svg.remove();
     },
   };

@@ -1,5 +1,6 @@
 // Shared shapes for the pair link overlay: the matcher's hooks, the
 // overlay handle, and the line/drag state it keeps.
+export type PairSide = 'word' | 'picture';
 export interface PairLinkHooks {
   /** False once the round is solved/revealed — no new drag starts. */
   isActive(): boolean;
@@ -9,6 +10,8 @@ export interface PairLinkHooks {
   onDrop(word: string, picture: string | null): void;
   /** A short slip released back on its own word cell — select it, as a tap would. */
   onSlippedTap?(word: string): void;
+  /** A short slip released back on its own picture cell — select it, as a tap would. */
+  onSlippedPictureTap?(picture: string): void;
 }
 
 export interface PairLinkLines {
@@ -16,8 +19,12 @@ export interface PairLinkLines {
   link(word: string, picture: string): void;
   /** Flash a red line for a wrong pair, then remove it. */
   flash(word: string, picture: string): void;
-  /** True when the last pointerup on a word was a drag — the matcher swallows that click. */
-  consumeSuppressClick(): boolean;
+  /**
+   * True when the last gesture on that column already acted as a tap or a
+   * drop, so the matcher swallows the click that follows it. Each column
+   * has its own flag: a real tap in the other column is never swallowed.
+   */
+  consumeSuppressClick(side?: PairSide): boolean;
   destroy(): void;
 }
 

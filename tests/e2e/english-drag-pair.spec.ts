@@ -328,3 +328,180 @@ test('a slipped tap on the word still matches a picture already selected', async
   await expect(pictureButton(page, first.word)).toHaveClass(/matched/);
   await expect(linkLines(page)).toHaveCount(1);
 });
+
+/** Slip from the picture cell's centre by (dx, dy) and release, still on the cell. */
+async function slipPictureBy(
+  page: Page,
+  word: string,
+  dx: number,
+  dy: number,
+  touch: boolean,
+): Promise<void> {
+  const from = await pictureButton(page, word).boundingBox();
+  if (!from) throw new Error('picture button has no box');
+  const sx = from.x + from.width / 2;
+  const sy = from.y + from.height / 2;
+  if (touch) {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: sx, y: sy, id: 1 }],
+    });
+    const steps = 3;
+    for (let i = 1; i <= steps; i++) {
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [{ x: sx + (dx * i) / steps, y: sy + (dy * i) / steps, id: 1 }],
+      });
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await cdp.detach();
+  } else {
+    await page.mouse.move(sx, sy);
+    await page.mouse.down();
+    await page.mouse.move(sx + dx, sy + dy, { steps: 3 });
+    await page.mouse.up();
+  }
+}
+
+test('a tap that slips on the picture cell still selects it and can match', async ({ page }) => {
+  await boot(page);
+  const touch = await isTouch(page);
+  await startIsland(page, 7, 2);
+  const expected = await findMatchPairs(page, touch);
+  const [first] = expected.pairs;
+  if (!first) throw new Error('match-pairs needs 1 pair');
+  for (const [dx, dy] of [
+    [20, 0],
+    [30, 0],
+    [14, 14],
+  ] as const) {
+    await slipPictureBy(page, first.word, dx, dy, touch);
+    await expect(pictureButton(page, first.word)).toHaveClass(/selected/);
+    // Deselect with a plain tap so the next slip starts from nothing.
+    await tapOrClick(pictureButton(page, first.word), touch);
+    await expect(pictureButton(page, first.word)).not.toHaveClass(/selected/);
+  }
+  // A word already selected, then a slipped tap on its picture, matches.
+  await tapOrClick(wordButton(page, first.word), touch);
+  await expect(wordButton(page, first.word)).toHaveClass(/selected/);
+  await slipPictureBy(page, first.word, 20, 0, touch);
+  await expect(wordButton(page, first.word)).toHaveClass(/matched/);
+  await expect(pictureButton(page, first.word)).toHaveClass(/matched/);
+  await expect(linkLines(page)).toHaveCount(1);
+});
+
+test('a slipped tap on the word, then a tap on its picture, still matches', async ({ page }) => {
+  await boot(page);
+  const touch = await isTouch(page);
+  // A mouse slip still earns a click, which consumes the flag itself; the
+  // swallowed-tap failure only happens when no click follows the slip.
+  test.skip(!touch, 'touch only: a mouse slip still sends a click');
+  await startIsland(page, 7, 2);
+  const expected = await findMatchPairs(page, touch);
+  const [first] = expected.pairs;
+  if (!first) throw new Error('match-pairs needs 1 pair');
+  // One CDP session with the sends pipelined, no waits between gestures:
+  // awaiting each send can take longer than the suppression window on a
+  // slow machine, and the tap must land inside it, as a child's would.
+  // This real tap on the other column must not be swallowed by the word
+  // column's flag.
+  const wordBox = await wordButton(page, first.word).boundingBox();
+  const pictureBox = await pictureButton(page, first.word).boundingBox();
+  if (!wordBox || !pictureBox) throw new Error('pair cells have no box');
+  const wx = wordBox.x + wordBox.width / 2;
+  const wy = wordBox.y + wordBox.height / 2;
+  const px = pictureBox.x + pictureBox.width / 2;
+  const py = pictureBox.y + pictureBox.height / 2;
+  const cdp = await page.context().newCDPSession(page);
+  const sends: Promise<unknown>[] = [];
+  sends.push(
+    cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: wx, y: wy, id: 1 }],
+    }),
+  );
+  for (let i = 1; i <= 3; i++) {
+    sends.push(
+      cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [{ x: wx + (20 * i) / 3, y: wy, id: 1 }],
+      }),
+    );
+  }
+  sends.push(cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }));
+  sends.push(
+    cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: px, y: py, id: 1 }],
+    }),
+  );
+  sends.push(cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }));
+  await Promise.all(sends);
+  await cdp.detach();
+  await expect(wordButton(page, first.word)).toHaveClass(/matched/);
+  await expect(pictureButton(page, first.word)).toHaveClass(/matched/);
+  await expect(linkLines(page)).toHaveCount(1);
+});
+
+/** Swipe up from a point with real touch, as a child scrolling the board. */
+async function swipeUpFrom(page: Page, x: number, y: number): Promise<void> {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ x, y, id: 1 }],
+  });
+  const steps = 6;
+  for (let i = 1; i <= steps; i++) {
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x, y: y - (140 * i) / steps, id: 1 }],
+    });
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await cdp.detach();
+}
+
+test('a swipe starting on a matched cell scrolls the overflowing sentence board', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 640, height: 360 });
+  await boot(page);
+  const touch = await isTouch(page);
+  test.skip(!touch, 'scrolling by swipe is a touch check');
+  await page.evaluate(
+    ([slots, seed, stage]) => window.__game?.island.startWorkbookScript(slots, seed, stage),
+    [[{ skillId: 'en-lwb-sentence-match', kind: 'match-pairs' }], 2, 12] as const,
+  );
+  await expect(page.locator('.english-pair-columns--sentences')).toBeVisible();
+  const expected = await islandAnswer(page);
+  if (expected?.kind !== 'match-pairs') throw new Error('no sentence-match round');
+  for (const pair of expected.pairs) {
+    await tapOrClick(wordButton(page, pair.word), touch);
+    await tapOrClick(pictureButton(page, pair.word), touch);
+  }
+  await expect(page.locator('.english-next')).toBeVisible();
+  // The answered board is taller than this small screen, so it must scroll.
+  const overflow = await page.evaluate(() => {
+    const run = document.querySelector('.english-run');
+    if (!run) return 0;
+    run.scrollTop = 0;
+    return run.scrollHeight - run.clientHeight;
+  });
+  expect(overflow).toBeGreaterThan(0);
+  // Start the swipe on a matched (locked) cell that is on screen.
+  const start = await page.evaluate(() => {
+    for (const cell of document.querySelectorAll('.english-pair-word.matched')) {
+      const r = cell.getBoundingClientRect();
+      if (r.top >= 0 && r.bottom <= window.innerHeight) {
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      }
+    }
+    return null;
+  });
+  if (!start) throw new Error('no matched cell on screen to swipe from');
+  await swipeUpFrom(page, start.x, start.y);
+  await expect
+    .poll(() => page.evaluate(() => document.querySelector('.english-run')?.scrollTop ?? 0))
+    .toBeGreaterThan(0);
+});

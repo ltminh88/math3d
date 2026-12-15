@@ -1,18 +1,16 @@
 // Tap-pair matcher: tap a word, then its picture — or drag a line from the
 // word to its picture. Tap stays primary: every tile is a real <button>.
 import type { MatchPairsItem } from '../../english/english-types';
-import { shuffle } from '../../learning/seeded-rng';
-import { createUiButton } from '../kit/ui-button';
 import { isSentenceMatch } from './english-kind-traits';
 import { tei } from './english-strings';
 import {
   type EnglishWidget,
   type EnglishWidgetHooks,
   type EnglishWidgetOptions,
-  pictureChoiceButton,
   renderGloss,
   widgetRoot,
 } from './english-widget-layout';
+import { createPairCellColumns } from './pair-cell-columns';
 import { mountPairLinks, type PairLinkLines } from './pair-link-lines';
 
 export function mountTapPairMatcher(
@@ -24,16 +22,6 @@ export function mountTapPairMatcher(
   const sentences = isSentenceMatch(item);
   const cue = sentences ? tei('cueSentencePairs') : tei('cuePairs');
   const { root, body, gloss } = widgetRoot(item, cue, doc, options);
-  const columns = doc.createElement('div');
-  columns.className = `english-pair-columns${sentences ? ' english-pair-columns--sentences' : ''}`;
-  const wordsCol = doc.createElement('div');
-  wordsCol.className = 'english-pair-column';
-  wordsCol.setAttribute('role', 'group');
-  const picturesCol = doc.createElement('div');
-  picturesCol.className = 'english-pair-column';
-  picturesCol.setAttribute('role', 'group');
-  columns.append(wordsCol, picturesCol);
-  body.appendChild(columns);
 
   let done = false;
   let matched = 0;
@@ -43,20 +31,17 @@ export function mountTapPairMatcher(
   const wordButtons = new Map<string, HTMLButtonElement>();
   const pictureButtons = new Map<string, HTMLButtonElement>();
   let links: PairLinkLines | null = null;
-
+  const clearClass = (name: string) => {
+    for (const b of [...wordButtons.values(), ...pictureButtons.values()]) {
+      b.classList.remove(name);
+    }
+  };
   const clearSelection = () => {
     selected = null;
-    for (const b of [...wordButtons.values(), ...pictureButtons.values()]) {
-      b.classList.remove('selected');
-    }
+    clearClass('selected');
   };
-
   /** The wrong-pair marks stay until the next tap, so the child sees what missed. */
-  const clearWrong = () => {
-    for (const b of [...wordButtons.values(), ...pictureButtons.values()]) {
-      b.classList.remove('wrong');
-    }
-  };
+  const clearWrong = () => clearClass('wrong');
 
   const tryPair = (word: string, picture: string) => {
     const verdict = hooks.onAttempt({ kind: 'match-pairs', word, picture });
@@ -100,38 +85,20 @@ export function mountTapPairMatcher(
     (side === 'word' ? wordButtons : pictureButtons).get(key)?.classList.add('selected');
   };
 
-  for (const pair of shuffle(Math.random, item.pairs)) {
-    const button = createUiButton(
-      {
-        label: pair.word,
-        variant: 'secondary',
-        onClick: () => {
-          // A drag that ends back on its word must not also select it.
-          if (links?.consumeSuppressClick()) return;
-          select('word', pair.word);
-        },
-      },
-      doc,
-    );
-    button.classList.add('english-choice', 'english-pair-word');
-    button.lang = 'en';
-    button.translate = false;
-    wordsCol.appendChild(button);
-    wordButtons.set(pair.word, button);
-  }
-  for (const pair of shuffle(Math.random, item.pairs)) {
-    // Shared helper: a data-URI picture becomes a real <img>, never text.
-    const button = pictureChoiceButton(
-      pair.picture,
-      pair.word,
-      undefined,
-      () => select('picture', pair.picture),
-      doc,
-    );
-    button.classList.add('english-picture-choice', 'english-pair-picture');
-    picturesCol.appendChild(button);
-    pictureButtons.set(pair.picture, button);
-  }
+  const columns = createPairCellColumns(
+    item,
+    sentences,
+    doc,
+    wordButtons,
+    pictureButtons,
+    (side, key) => {
+      // A drag or slip that already acted must not be toggled by its click;
+      // each column only consumes its own suppression flag.
+      if (links?.consumeSuppressClick(side)) return;
+      select(side, key);
+    },
+  );
+  body.appendChild(columns);
 
   // Drag-to-connect; a drop on a matched picture is ignored (no double count).
   links = mountPairLinks(
@@ -155,6 +122,8 @@ export function mountTapPairMatcher(
         selected = beforeDrag;
         select('word', word);
       },
+      // No drag cleared the selection, so it is acted on as a plain tap would.
+      onSlippedPictureTap: (picture) => select('picture', picture),
     },
     doc,
   );
