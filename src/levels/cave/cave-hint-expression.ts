@@ -4,18 +4,13 @@
 // fence perimeter). On a later step the first calculation is already
 // done, so rung 3 shows that step's own calculation when the generator
 // knows it, and falls back to the rung-2 rule when it does not (asking
-// for the unit has no calculation). No rung shows the step's result.
+// for the unit has no calculation). The remainder fix step falls back
+// too: its question already states the whole division. No rung shows
+// the step's result.
 import type { PromptParams, PromptRef } from '../../reasoning/reasoning-types';
-import { afterPart } from '../shared/reasoning-round-hints';
 import { stepOperation } from '../shared/step-operation';
 import type { CaveChamber } from './cave-chamber-formats';
-
-/** The part of an expression done first: inside the brackets, else the first × or :. */
-function firstPart(text: string): string | null {
-  const bracket = /\(([^()]+)\)/.exec(text);
-  if (bracket) return bracket[1] as string;
-  return /\d+ [×:] \d+/.exec(text)?.[0] ?? null;
-}
+import { firstPart, LATER_STEP } from './cave-later-step-expression';
 
 type Build = (p: Readonly<Record<string, number | string>>) => string | null;
 
@@ -57,8 +52,9 @@ export interface HintExpr {
   /** Division with a remainder still to find: the lead-in names it. */
   readonly rem?: boolean;
   /** Rung 3 shows the rung-2 rule for this step instead: the cut square
-   * of side 1 ("1 × 1" states its answer), or a later step with no
-   * calculation of its own (asking for the unit). */
+   * of side 1 ("1 × 1" states its answer), a later step with no
+   * calculation of its own (asking for the unit), or the remainder fix
+   * step, whose question already states the whole division. */
   readonly fallback?: boolean;
 }
 
@@ -88,52 +84,6 @@ function cutExpr(chamber: CaveChamber, stepIndex: number): HintExpr | null {
   return { expr, role: 'own', fallback: stepIndex === 1 && c === 1 };
 }
 
-type Params = Readonly<Record<string, number | string>>;
-
-/** The later step's own calculation per story key, from the story numbers
- * and the answer already given (`done`, null when the first step chose
- * the expression instead of working it out). Null: the step has no
- * calculation of its own, so rung 3 falls back to the rung-2 rule. */
-const LATER_STEP: Readonly<
-  Record<string, { ask: string; build: (p: Params, done: number | null) => string | null }>
-> = {
-  // The whole expression with the part already worked out replaced by
-  // its value: "44 + 2 × 3" becomes "44 + 6", "(3 + 3) × 3" "6 × 3".
-  exprValue: {
-    ask: 'askValue',
-    build: (p, done) => {
-      if (done === null) return null;
-      const text = String(p.text);
-      const part = firstPart(text);
-      return part ? afterPart(text, part, done) : null;
-    },
-  },
-  exprStoryEat: {
-    ask: 'askLeftOver',
-    build: (p, done) => (done !== null ? `${done} − ${p.e}` : `${p.n} × ${p.p} − ${p.e}`),
-  },
-  exprStoryBox: {
-    ask: 'askLeftOver',
-    build: (p, done) => (done !== null ? `${done} − ${p.e}` : `${p.n} × ${p.p} − ${p.e}`),
-  },
-  exprStoryShare: { ask: 'askEach', build: (p) => `(${p.a} + ${p.b}) : ${p.n}` },
-  exprStoryShareFriends: { ask: 'askEachFriend', build: (p) => `(${p.a} + ${p.b}) : ${p.n}` },
-  // The amount taken × how many times, as everywhere else in the game:
-  // the diameter taken count times, the half-perimeter taken twice.
-  circleRow: {
-    ask: 'askRow',
-    build: (p, done) => (done !== null ? `${done} × ${p.count}` : null),
-  },
-  // Asking which unit the answer uses has no calculation of its own.
-  rectArea: { ask: 'pickUnit', build: () => null },
-  rectPerim: { ask: 'askPerimRect', build: (_p, done) => (done !== null ? `${done} × 2` : null) },
-  rectPerimBack: {
-    ask: 'askWidth',
-    build: (p, done) => (done !== null ? `${done} − ${p.a}` : null),
-  },
-  fenceGate: { ask: 'askFence', build: (p, done) => (done !== null ? `${done} − ${p.g}` : null) },
-};
-
 /** The expression rung 3 shows on this step, with its role, or null. */
 export function hintExpression(chamber: CaveChamber, stepIndex: number): HintExpr | null {
   const first = chamber.steps[0];
@@ -142,10 +92,15 @@ export function hintExpression(chamber: CaveChamber, stepIndex: number): HintExp
     if (!expr) return null;
     // On the "how much more / how many times" fix step the shown
     // expression works out exactly that step's answer, so it is the
-    // step's own calculation. Judging the sentence, and the remainder /
-    // expression-value fix steps, still do it before answering: no
-    // earlier step has worked it out.
+    // step's own calculation. Judging the sentence still does it before
+    // answering: no earlier step has worked it out. The expression-value
+    // fix step keeps do-first too: the shown part is which part of the
+    // expression to work out first, never the whole expression. Only
+    // the remainder fix question states the whole division, so a
+    // lead-in repeating it would say it twice in one hint: rung 3
+    // falls back to the rung-2 rule there.
     const ask = chamber.steps[stepIndex]?.prompt.key;
+    if (ask === 'fixRem') return { expr, role: 'before', fallback: true };
     return { expr, role: ask === 'fixMore' || ask === 'fixTimes' ? 'own' : 'before' };
   }
   const op = stepOperation(chamber.item, stepIndex);
@@ -155,22 +110,27 @@ export function hintExpression(chamber: CaveChamber, stepIndex: number): HintExp
   }
   const key = chamber.item.story.key;
   if (key === 'rectCut' || key === 'rectPaperCut') return cutExpr(chamber, stepIndex);
-  const expr = firstOf(chamber.item.story);
-  if (!expr) return null;
-  if (REMAINDER_KEYS.has(key)) return { expr, role: 'own', rem: true };
   const ask = chamber.steps[stepIndex]?.prompt.key ?? '';
   if (stepIndex > 0) {
     // The first calculation is already done: showing it again as the
     // thing to do invites answering with its result. Show this step's
     // own calculation, or fall back to the rung-2 rule.
     const later = LATER_STEP[key];
-    if (later && later.ask === ask) {
+    const expr = firstOf(chamber.item.story) ?? '';
+    if (later && (typeof later.ask === 'string' ? later.ask === ask : later.ask.includes(ask))) {
       const done = first?.kind === 'number' ? first.answer : null;
       const own = later.build(chamber.item.story.params ?? {}, done);
-      return own ? { expr: own, role: 'own' } : { expr, role: 'own', fallback: true };
+      if (own) return { expr: own, role: 'own' };
     }
-    return { expr, role: 'own', fallback: true };
+    // One exit for "nothing of its own to show": fallback when there
+    // is a first calculation to withhold (rung 3 shows the rung-2
+    // rule), null when the story has no calculation at all (rung 3
+    // restates the question, as on the first step).
+    return expr ? { expr, role: 'own', fallback: true } : null;
   }
+  const expr = firstOf(chamber.item.story);
+  if (!expr) return null;
+  if (REMAINDER_KEYS.has(key)) return { expr, role: 'own', rem: true };
   if (BEFORE_KEYS.has(key)) return { expr, role: 'before' };
   return { expr, role: OWN_ASKS.has(ask) ? 'own' : 'first' };
 }
