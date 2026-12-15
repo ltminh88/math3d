@@ -14,6 +14,7 @@ export interface TouchFrameGate {
 
 export function createTouchFrameGate(
   win: Window | undefined = typeof window === 'undefined' ? undefined : window,
+  now: () => number = () => performance.now(),
 ): TouchFrameGate {
   if (!win) return { needsFrame: () => false, dispose: () => {} };
   const down = new Set<number>();
@@ -26,7 +27,7 @@ export function createTouchFrameGate(
   const onUp = (event: PointerEvent): void => {
     if (!isTouchLike(event)) return;
     down.delete(event.pointerId);
-    if (down.size === 0) lastLiftMs = performance.now();
+    if (down.size === 0) lastLiftMs = now();
   };
   const options = { capture: true, passive: true } as const;
   win.addEventListener('pointerdown', onDown, options);

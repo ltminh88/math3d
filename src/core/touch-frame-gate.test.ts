@@ -21,35 +21,41 @@ function fakeWindow() {
 describe('touch frame gate', () => {
   it('needs frames while touching and for the grace after lifting', () => {
     const win = fakeWindow();
-    const gate = createTouchFrameGate(win as never);
-    expect(gate.needsFrame(1000)).toBe(false);
+    let clockMs = 1000;
+    const gate = createTouchFrameGate(win as never, () => clockMs);
+    expect(gate.needsFrame(clockMs)).toBe(false);
     win.fire('pointerdown', 1);
-    expect(gate.needsFrame(1000)).toBe(true);
+    expect(gate.needsFrame(clockMs)).toBe(true);
     win.fire('pointerup', 1);
-    // The grace runs from the lift; the gate reads its own clock via the
-    // event time the test injects through needsFrame's argument base.
-    expect(gate.needsFrame(performance.now() + TOUCH_FRAME_GRACE_MS - 1)).toBe(true);
-    expect(gate.needsFrame(performance.now() + TOUCH_FRAME_GRACE_MS + 50)).toBe(false);
+    // The grace runs from the lift at clockMs = 1000: one millisecond
+    // before it ends frames are still needed, at its end they are not.
+    expect(gate.needsFrame(1000 + TOUCH_FRAME_GRACE_MS - 1)).toBe(true);
+    expect(gate.needsFrame(1000 + TOUCH_FRAME_GRACE_MS)).toBe(false);
+    clockMs += TOUCH_FRAME_GRACE_MS;
+    expect(gate.needsFrame(clockMs)).toBe(false);
     gate.dispose();
   });
 
   it('counts multiple fingers and handles cancel', () => {
     const win = fakeWindow();
-    const gate = createTouchFrameGate(win as never);
+    let clockMs = 1000;
+    const gate = createTouchFrameGate(win as never, () => clockMs);
     win.fire('pointerdown', 1);
     win.fire('pointerdown', 2, 'pen');
     win.fire('pointerup', 1);
-    expect(gate.needsFrame(performance.now() + TOUCH_FRAME_GRACE_MS + 50)).toBe(true);
+    clockMs += TOUCH_FRAME_GRACE_MS + 50;
+    expect(gate.needsFrame(clockMs)).toBe(true);
     win.fire('pointercancel', 2, 'pen');
-    expect(gate.needsFrame(performance.now() + TOUCH_FRAME_GRACE_MS + 50)).toBe(false);
+    clockMs += TOUCH_FRAME_GRACE_MS;
+    expect(gate.needsFrame(clockMs)).toBe(false);
     gate.dispose();
   });
 
   it('ignores the mouse and removes its listeners on dispose', () => {
     const win = fakeWindow();
-    const gate = createTouchFrameGate(win as never);
+    const gate = createTouchFrameGate(win as never, () => 1000);
     win.fire('pointerdown', 1, 'mouse');
-    expect(gate.needsFrame(performance.now())).toBe(false);
+    expect(gate.needsFrame(1000)).toBe(false);
     gate.dispose();
     for (const set of win.listeners.values()) expect(set.size).toBe(0);
   });
