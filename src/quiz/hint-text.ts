@@ -1,7 +1,7 @@
-// Hint ladder text (Vietnamese verbatim): 1 = count groups, 2 = repeated addition.
-// a × b reads "a taken b times", so the ladder counts b groups of a and adds
-// a repeated b times — the order the textbook introduces multiplication in.
-// anything else (0, 3+) = full worked answer.
+// Hint ladder text (Vietnamese verbatim): 1 = count groups, 2 = repeated
+// addition (b = 1: the times-one rule), anything else (0, 3+) = full worked
+// answer. a × b reads "a taken b times", so the ladder counts b groups of a
+// and adds a repeated b times — the textbook's multiplication order.
 import type { Question } from './question-types';
 
 type HintQuestion = Pick<Question, 'a' | 'b' | 'answer' | 'form' | 'compareTo'> & {
@@ -39,6 +39,10 @@ export function hintText(question: HintQuestion, level: number): string {
     case 1:
       return `Có ${b} nhóm, mỗi nhóm ${a} viên đá. Hãy đếm từng nhóm nhé!`;
     case 2:
+      // One group has nothing to add: state the times-one rule instead
+      // (the ruleTimesOne wording of wrong-answer-strings.ts, verbatim).
+      if (b === 1)
+        return `${a} × 1 nghĩa là ${a} được lấy 1 lần. Lấy đúng 1 lần thì được bao nhiêu nhỉ?`;
       return `Cộng các nhóm lại: ${Array(b).fill(a).join(' + ')} = ?`;
     default:
       // The product comes from the factors, not `answer`: the asked value varies by form.

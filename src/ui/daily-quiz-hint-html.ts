@@ -3,6 +3,7 @@
 import { translateLongText } from '../i18n/legacy-translator';
 import { hintText } from '../quiz/hint-text';
 import type { Question } from '../quiz/question-types';
+import { stoneGroupsHtml } from './stone-groups-html';
 
 export function dailyQuizHintHtml(question: Question, level: number): string {
   return translateLongText(vietnameseHintHtml(question, level));
@@ -18,18 +19,12 @@ function vietnameseHintHtml(question: Question, level: number): string {
     const { a: dividend, b: divisor } = question;
     const quotient = dividend / divisor;
     if (level === 1)
-      return `<p>Chia ${dividend} viên đá đều cho ${divisor} bạn. Mỗi bạn được mấy viên? Đếm từng nhóm nhé!</p><div class="stone-groups" aria-label="${divisor} nhóm, mỗi nhóm có ${quotient} viên đá">${Array.from(
-        { length: divisor },
-        () => `<div class="stone-group">${'<i></i>'.repeat(quotient)}</div>`,
-      ).join('')}</div>`;
+      return `<p>Chia ${dividend} viên đá đều cho ${divisor} bạn. Mỗi bạn được mấy viên? Đếm từng nhóm nhé!</p>${stoneGroupsHtml(divisor, quotient)}`;
     if (level === 2) {
       const multiples = Array.from({ length: quotient }, (_, i) => (i + 1) * divisor).join(', ');
       return `<p>Đếm thêm ${divisor}: ${multiples}… Đếm xem có mấy lần ${divisor}?</p>`;
     }
     return `<p>${dividend} : ${divisor} = ${quotient}. Mình cùng thử lại nhé!</p>`;
   }
-  return `<p>${hintText(question, level)}</p><div class="stone-groups" aria-label="${question.b} nhóm, mỗi nhóm có ${question.a} viên đá">${Array.from(
-    { length: question.b },
-    () => `<div class="stone-group">${'<i></i>'.repeat(question.a)}</div>`,
-  ).join('')}</div>`;
+  return `<p>${hintText(question, level)}</p>${stoneGroupsHtml(question.b, question.a)}`;
 }

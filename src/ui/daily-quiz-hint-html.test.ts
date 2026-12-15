@@ -30,6 +30,14 @@ describe('daily / lesson hints in English', () => {
     expect(hint(mul, 1)).toContain('aria-label="4 groups of 3 stones"');
   });
 
+  it('translates the times-one rule at rung 2 when b is 1', async () => {
+    const hint = await loadHints('en');
+    const timesOne = { ...base, factKey: 'mul:7x1', a: 7, b: 1, answer: 7 } as Question;
+    expect(textOf(hint(timesOne, 2))).toBe(
+      '7 × 1 means 7 taken once. Taken just once, how much is it?',
+    );
+  });
+
   it('translates the which-fact and compare-sign hints', async () => {
     const hint = await loadHints('en');
     expect(hint(whichFact, 1)).toBe(

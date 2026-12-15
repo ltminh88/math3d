@@ -37,4 +37,10 @@ describe('multiplication hint order', () => {
     expect(hintText(q, 2)).toBe('Cộng các nhóm lại: 3 + 3 + 3 + 3 + 3 + 3 = ?');
     expect(hintText(q, 3)).toBe('6 nhóm, mỗi nhóm 3 viên đá: 3 × 6 = 18. Mình cùng thử lại nhé!');
   });
+
+  it('uses the times-one rule at rung 2 when b is 1', () => {
+    expect(hintText({ a: 7, b: 1, answer: 7 }, 2)).toBe(
+      '7 × 1 nghĩa là 7 được lấy 1 lần. Lấy đúng 1 lần thì được bao nhiêu nhỉ?',
+    );
+  });
 });

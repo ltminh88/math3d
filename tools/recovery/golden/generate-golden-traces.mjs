@@ -121,12 +121,14 @@ function hintLadder(m) {
     for (let b = 1; b <= 10; b++) {
       const q = m.ll(a, b, 'practice', rng);
       // Deliberate divergence: a × b is "a taken b times" (b groups of a, the
-      // textbook order); the original counted a groups of b. Only roles swap.
-      const hints = [
-        `Có ${b} nhóm, mỗi nhóm ${a} viên đá. Hãy đếm từng nhóm nhé!`,
-        `Cộng các nhóm lại: ${Array(b).fill(a).join(' + ')} = ?`,
-        `${b} nhóm, mỗi nhóm ${a} viên đá: ${a} × ${b} = ${a * b}. Mình cùng thử lại nhé!`,
-      ];
+      // textbook order); the original counted a groups of b. So the original
+      // tg() still runs, on the role-swapped question; only two hand fixes:
+      // rung 3's equation back to a × b, and rung 2 at b = 1 stating the
+      // times-one rule (one group has nothing to add).
+      const hints = [1, 2, 3].map((lvl) => m.tg({ ...q, a: b, b: a }, lvl));
+      hints[2] = hints[2].replace(`${b} × ${a} =`, `${a} × ${b} =`);
+      if (b === 1)
+        hints[1] = `${a} × 1 nghĩa là ${a} được lấy 1 lần. Lấy đúng 1 lần thì được bao nhiêu nhỉ?`;
       rows.push({ id: q.id, hints });
     }
   return rows;
