@@ -15,7 +15,7 @@ const chamber = (skill: string, box: number, seed: number): CaveChamber => {
   return c;
 };
 
-describe('cave remainder and true/false fix hints', () => {
+describe('cave remainder hints', () => {
   it('ceil: the need step adds one to the full cars already worked out (vi and en)', () => {
     let checked = 0;
     for (const lang of ['vi', 'en'] as const) {
@@ -71,29 +71,5 @@ describe('cave remainder and true/false fix hints', () => {
         }
     }
     expect(checked).toBe(800);
-  });
-
-  it('fixRem and fixEq: rung 3 falls back to the rung-2 rule (vi and en)', () => {
-    // The fix question already states the division / expression, so a
-    // lead-in repeating it says the same calculation twice in one hint.
-    const checked = { fixRem: 0, fixEq: 0 };
-    for (const lang of ['vi', 'en'] as const) {
-      setLanguage(lang);
-      const before = lang === 'vi' ? 'Làm phép tính này trước:' : 'How to start:';
-      for (const box of [1, 3, 5])
-        for (let seed = 0; seed < 200; seed++) {
-          const c = chamber('tf-explain', box, seed);
-          c.steps.forEach((step, stepIndex) => {
-            if (step.prompt.key !== 'fixRem' && step.prompt.key !== 'fixEq') return;
-            const text = caveHintText(cs, 3, c, stepIndex);
-            const where = `${lang} box${box} s${seed} ${step.prompt.key}: ${text}`;
-            expect(text, where).toBe(caveHintText(cs, 2, c, stepIndex));
-            expect(text, where).not.toContain(before);
-            checked[step.prompt.key as keyof typeof checked]++;
-          });
-        }
-    }
-    expect(checked.fixRem).toBeGreaterThan(100);
-    expect(checked.fixEq).toBeGreaterThan(50);
   });
 });

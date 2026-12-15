@@ -4,7 +4,9 @@
 // fence perimeter). On a later step the first calculation is already
 // done, so rung 3 shows that step's own calculation when the generator
 // knows it, and falls back to the rung-2 rule when it does not (asking
-// for the unit has no calculation). No rung shows the step's result.
+// for the unit has no calculation). The remainder fix step falls back
+// too: its question already states the whole division. No rung shows
+// the step's result.
 import type { PromptParams, PromptRef } from '../../reasoning/reasoning-types';
 import { stepOperation } from '../shared/step-operation';
 import type { CaveChamber } from './cave-chamber-formats';
@@ -50,8 +52,9 @@ export interface HintExpr {
   /** Division with a remainder still to find: the lead-in names it. */
   readonly rem?: boolean;
   /** Rung 3 shows the rung-2 rule for this step instead: the cut square
-   * of side 1 ("1 × 1" states its answer), or a later step with no
-   * calculation of its own (asking for the unit). */
+   * of side 1 ("1 × 1" states its answer), a later step with no
+   * calculation of its own (asking for the unit), or the remainder fix
+   * step, whose question already states the whole division. */
   readonly fallback?: boolean;
 }
 
@@ -90,12 +93,14 @@ export function hintExpression(chamber: CaveChamber, stepIndex: number): HintExp
     // On the "how much more / how many times" fix step the shown
     // expression works out exactly that step's answer, so it is the
     // step's own calculation. Judging the sentence still does it before
-    // answering: no earlier step has worked it out. On the remainder /
-    // expression-value fix steps the question already states that
-    // calculation, so a lead-in repeating it would say it twice in one
-    // hint: rung 3 falls back to the rung-2 rule there.
+    // answering: no earlier step has worked it out. The expression-value
+    // fix step keeps do-first too: the shown part is which part of the
+    // expression to work out first, never the whole expression. Only
+    // the remainder fix question states the whole division, so a
+    // lead-in repeating it would say it twice in one hint: rung 3
+    // falls back to the rung-2 rule there.
     const ask = chamber.steps[stepIndex]?.prompt.key;
-    if (ask === 'fixRem' || ask === 'fixEq') return { expr, role: 'before', fallback: true };
+    if (ask === 'fixRem') return { expr, role: 'before', fallback: true };
     return { expr, role: ask === 'fixMore' || ask === 'fixTimes' ? 'own' : 'before' };
   }
   const op = stepOperation(chamber.item, stepIndex);
@@ -115,8 +120,12 @@ export function hintExpression(chamber: CaveChamber, stepIndex: number): HintExp
     if (later && (typeof later.ask === 'string' ? later.ask === ask : later.ask.includes(ask))) {
       const done = first?.kind === 'number' ? first.answer : null;
       const own = later.build(chamber.item.story.params ?? {}, done);
-      return own ? { expr: own, role: 'own' } : { expr, role: 'own', fallback: true };
+      if (own) return { expr: own, role: 'own' };
     }
+    // One exit for "nothing of its own to show": fallback when there
+    // is a first calculation to withhold (rung 3 shows the rung-2
+    // rule), null when the story has no calculation at all (rung 3
+    // restates the question, as on the first step).
     return expr ? { expr, role: 'own', fallback: true } : null;
   }
   const expr = firstOf(chamber.item.story);

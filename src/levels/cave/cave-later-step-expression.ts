@@ -11,16 +11,20 @@ export function firstPart(text: string): string | null {
 }
 
 type Params = Readonly<Record<string, number | string>>;
+type Build = (p: Params, done: number | null) => string | null;
+
+// The remainder is always above zero, so needing one more car is the
+// full cars already worked out plus one; the leftover is what the
+// full boxes do not take (the amount in each box × how many boxes).
+const oneMore: Build = (_p, done) => (done !== null ? `${done} + 1` : null);
+const leftover: Build = (p, done) => (done !== null ? `${p.total} − ${p.per} × ${done}` : null);
 
 /** The later step's own calculation per story key, from the story numbers
  * and the answer already given (`done`, null when the first step chose
  * the expression instead of working it out). Null: the step has no
  * calculation of its own, so rung 3 falls back to the rung-2 rule. */
 export const LATER_STEP: Readonly<
-  Record<
-    string,
-    { ask: string | readonly string[]; build: (p: Params, done: number | null) => string | null }
-  >
+  Record<string, { ask: string | readonly string[]; build: Build }>
 > = {
   // The whole expression with the part already worked out replaced by
   // its value: "44 + 2 × 3" becomes "44 + 6", "(3 + 3) × 3" "6 × 3".
@@ -57,25 +61,10 @@ export const LATER_STEP: Readonly<
     build: (p, done) => (done !== null ? `${done} − ${p.a}` : null),
   },
   fenceGate: { ask: 'askFence', build: (p, done) => (done !== null ? `${done} − ${p.g}` : null) },
-  // The remainder is always above zero, so needing one more car is the
-  // full cars already worked out plus one; the leftover is what the
-  // full boxes do not take (the amount in each box × how many boxes).
-  divRemCeil: { ask: 'askNeed', build: (_p, done) => (done !== null ? `${done} + 1` : null) },
-  divRemCeilCamp: { ask: 'askNeed', build: (_p, done) => (done !== null ? `${done} + 1` : null) },
-  divRemCeilCinema: {
-    ask: 'askNeed',
-    build: (_p, done) => (done !== null ? `${done} + 1` : null),
-  },
-  divRemFloor: {
-    ask: ['askLeft', 'askLeftCheck'],
-    build: (p, done) => (done !== null ? `${p.total} − ${p.per} × ${done}` : null),
-  },
-  divRemFloorGroups: {
-    ask: ['askLeft', 'askLeftCheck'],
-    build: (p, done) => (done !== null ? `${p.total} − ${p.per} × ${done}` : null),
-  },
-  divRemFloorRope: {
-    ask: ['askLeftMetres', 'askLeftCheckMetres'],
-    build: (p, done) => (done !== null ? `${p.total} − ${p.per} × ${done}` : null),
-  },
+  divRemCeil: { ask: 'askNeed', build: oneMore },
+  divRemCeilCamp: { ask: 'askNeed', build: oneMore },
+  divRemCeilCinema: { ask: 'askNeed', build: oneMore },
+  divRemFloor: { ask: ['askLeft', 'askLeftCheck'], build: leftover },
+  divRemFloorGroups: { ask: ['askLeft', 'askLeftCheck'], build: leftover },
+  divRemFloorRope: { ask: ['askLeftMetres', 'askLeftCheckMetres'], build: leftover },
 };
