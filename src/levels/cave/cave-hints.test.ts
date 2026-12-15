@@ -374,13 +374,13 @@ describe('cave hints', () => {
           );
           if (!c || !firstStepExpression(c, 0)) continue;
           const { total, per } = c.item.story.params as { total: number; per: number };
-          c.steps.forEach((_, stepIndex) => {
-            const text = caveHintText(cs, 3, c, stepIndex);
-            expect(text, `${skill} box${box} s${seed} step ${stepIndex}`).toContain(
-              `Phép tính của bước này: ${total} : ${per} = ? (dư ?)`,
-            );
-            checked++;
-          });
+          // Only the first step does the division: a later step shows
+          // its own calculation (one more car, or the leftover).
+          const text = caveHintText(cs, 3, c, 0);
+          expect(text, `${skill} box${box} s${seed} step 0`).toContain(
+            `Phép tính của bước này: ${total} : ${per} = ? (dư ?)`,
+          );
+          checked++;
         }
     expect(checked).toBeGreaterThan(0);
   });

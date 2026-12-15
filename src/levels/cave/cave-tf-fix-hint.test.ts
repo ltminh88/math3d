@@ -14,8 +14,9 @@ describe('true/false fix step hint lead-in', () => {
     // The shown expression works out exactly that step's answer
     // ("63 − 21" for "how much more", "64 : 16" for "how many times"),
     // so the lead-in is the step's own calculation, not "do this first".
-    // Judging the sentence, and the remainder / expression-value fix
-    // steps (whose expression does not give the answer), keep do-first.
+    // Judging the sentence keeps do-first. The remainder /
+    // expression-value fix questions already state that calculation, so
+    // rung 3 there falls back to the rung-2 rule instead of repeating it.
     for (const lang of ['vi', 'en'] as const) {
       setLanguage(lang);
       const own = lang === 'vi' ? 'Phép tính của bước này:' : 'This step’s calculation:';
@@ -37,7 +38,8 @@ describe('true/false fix step hint lead-in', () => {
               expect(text, where).not.toContain(before);
               checked[step.prompt.key as keyof typeof checked]++;
             } else if (step.prompt.key === 'fixRem' || step.prompt.key === 'fixEq') {
-              expect(text, where).toContain(before);
+              expect(text, where).toBe(caveHintText(cs, 2, c, stepIndex));
+              expect(text, where).not.toContain(before);
               expect(text, where).not.toContain(own);
               checked[step.prompt.key as keyof typeof checked]++;
             } else if (text.includes(before) || text.includes(own)) {
