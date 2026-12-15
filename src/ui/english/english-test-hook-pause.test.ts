@@ -4,7 +4,7 @@
 // the run finishes or is aborted.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const world = { paused: false };
+const world = { paused: false, pausedForHook: false };
 let resolveRun: (result: { correctCount: number; roundsPlayed: number }) => void = () => {};
 let rejectRun: (error: Error) => void = () => {};
 const startEnglishRun = vi.fn(
@@ -41,6 +41,7 @@ const slots = [{ skillId: 'en-lwb-color-by-text', kind: 'color-by-text' }] as co
 
 beforeEach(() => {
   world.paused = false;
+  world.pausedForHook = false;
   startEnglishRun.mockClear();
   const element = () => ({
     id: '',
@@ -65,6 +66,7 @@ describe('island test hook pauses the world behind the run', () => {
   it('startWorkbookScript pauses the world while the run is up', () => {
     createIslandTestHook().startWorkbookScript([...slots], 7, 2);
     expect(world.paused).toBe(true);
+    expect(world.pausedForHook).toBe(true);
   });
 
   it('start pauses the world while the run is up', () => {

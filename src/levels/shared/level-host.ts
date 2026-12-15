@@ -2,11 +2,11 @@
 // scene, drive it from the host's own frame loop, and on exit dispose everything, close the run
 // (commit + UI unmount) and resume the world. One renderer, one WebGL context (iPad memory).
 // Browser wiring lives in level-host-ports.ts; this class only depends on the ports below.
-import type { Camera, Scene, Texture } from 'three';
+import type { Camera, Scene } from 'three';
 import { SceneDisposer } from '../../core/scene-disposer';
-import { isShared } from '../../core/shared-asset-cache';
 import { isStaleChunkError } from '../../core/stale-build-reload';
 import { getLevelExitTarget, runLevelExitTarget } from './level-exit-target';
+import { disposeSceneTextures } from './level-host-textures';
 import type { LevelContext, LevelDefinition, LevelResult, LevelSession } from './level-types';
 
 /** Largest simulated level step, same as the world's (a hitch never jumps the simulation). */
@@ -34,6 +34,8 @@ export interface LevelHostPorts {
   watchResize(onResize: (width: number, height: number) => void): () => void;
   /** Calls `onRedraw` when one fresh frame is owed (tab visible again, GL context restored). */
   watchRedraw?(onRedraw: () => void): () => void;
+  /** True while a finger is down or just lifted: the draw must not be skipped then. */
+  touchNeedsFrame?(nowMs: number): boolean;
   openRun(
     definition: LevelDefinition,
     disposer: SceneDisposer,
@@ -143,7 +145,11 @@ export class LevelHost {
         // The level may have exited inside update: its scene is disposed, never render it again.
         if (active.ended) return;
         // Update always runs; only the draw is skipped while covered.
-        if (session.wantsRender?.() !== false || active.redraw) {
+        if (
+          session.wantsRender?.() !== false ||
+          active.redraw ||
+          this.ports.touchNeedsFrame?.(timeMs)
+        ) {
           this.ports.renderer.render(session.scene, session.camera);
           active.redraw = false;
         }
@@ -187,13 +193,5 @@ export class LevelHost {
       this.busy = false;
       runLevelExitTarget();
     }
-  }
-}
-
-/** Background/environment textures are not reached by the disposer's mesh traversal. */
-function disposeSceneTextures(scene: Scene): void {
-  for (const value of [scene.background, scene.environment]) {
-    const texture = value as Texture | null;
-    if (texture?.isTexture && !isShared(texture)) texture.dispose();
   }
 }

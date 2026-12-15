@@ -2,6 +2,7 @@
 // placed: windmill, dropping bridge planks, drifting clouds, bobbing floaters, VLM's beacon,
 // sparks and river ripples (in this order).
 import type { Group, Mesh, Object3D, Scene, Timer, WebGLRenderer } from 'three';
+import { createTouchFrameGate, type TouchFrameGate } from '../core/touch-frame-gate';
 import { type Spark, updateSparks } from './burst-sparks';
 import { type CameraRigState, updateCameraRig } from './camera-rig';
 import { type PlayerControlState, stepPlayer } from './player-controller';
@@ -65,6 +66,7 @@ export type WorldFrameState = PlayerControlState &
     readonly renderer: WebGLRenderer;
     readonly timer: Timer;
     readonly paused: boolean;
+    readonly pausedForHook: boolean;
     time: number;
     onFrame: ((nearMilo: boolean, crossedBridge: boolean, fps: number) => void) | undefined;
     nearMilo(): boolean;
@@ -82,15 +84,32 @@ function rewardEffectsActive(state: Pick<WorldFrameState, 'sparks' | 'bridge'>):
   return state.bridge.children.some((segment) => segment.position.y > 0);
 }
 
+/** Whether this frame draws: always while unpaused; while paused only for a
+ * redraw owed, a reward effect, or — under the test hook's pause, never a
+ * dialog's — a finger down or just lifted. */
+export function shouldRenderWorldFrame(
+  state: Pick<WorldFrameState, 'paused' | 'pausedForHook' | 'sparks' | 'bridge'>,
+  redrawOwed: boolean,
+  touchNeedsFrame: boolean,
+): boolean {
+  if (!state.paused || redrawOwed || rewardEffectsActive(state)) return true;
+  return state.pausedForHook && touchNeedsFrame;
+}
+
 /** Owns the requestAnimationFrame id; the world starts it on build and resume, stops it on
  * suspend and dispose. */
 export class WorldFrameLoop {
   private frame = 0;
 
+  private readonly touchGate: TouchFrameGate;
+
   constructor(
     private readonly world: WorldFrameState,
     private readonly redraw: RedrawFlag,
-  ) {}
+    touchGate?: TouchFrameGate,
+  ) {
+    this.touchGate = touchGate ?? createTouchFrameGate();
+  }
 
   start(): void {
     // Clock started on its first getDelta (delta 0); reset() keeps that: first frame dt = 0.
@@ -125,7 +144,13 @@ export class WorldFrameLoop {
     // in, a spark burst) keeps rendering every frame until it finishes — the
     // child watches it behind the quiz dialog, and the shop never spawns these
     // effects, so shop:143 keeps its one-frame-while-paused behaviour.
-    if (!world.paused || this.redraw.take() || rewardEffectsActive(world)) {
+    if (
+      shouldRenderWorldFrame(
+        world,
+        this.redraw.take(),
+        this.touchGate.needsFrame(performance.now()),
+      )
+    ) {
       world.renderer.render(world.scene, world.camera);
     }
     const { x, z } = world.player.position;

@@ -4,6 +4,7 @@
 import { InteractionController } from '../../core/input/interaction-controller';
 import { PointerInput } from '../../core/input/pointer-input';
 import type { SceneDisposer } from '../../core/scene-disposer';
+import { createTouchFrameGate } from '../../core/touch-frame-gate';
 import { defineStrings } from '../../i18n/i18n';
 import { FLUENCY_ORDER } from '../../learning/curriculum-tables';
 import { lastRunItems } from '../../learning/last-run-items';
@@ -148,7 +149,9 @@ function openLevelRun(
 }
 
 export function createLevelHostPorts(world: WorldPublicApi): LevelHostPorts {
+  const touchGate = createTouchFrameGate();
   return {
+    touchNeedsFrame: (nowMs) => touchGate.needsFrame(nowMs),
     world,
     renderer: world.renderer,
     saveRendererState: () => saveRendererState(world.renderer),

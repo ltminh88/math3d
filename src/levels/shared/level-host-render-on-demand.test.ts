@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { LevelHost, type LevelHostPorts } from './level-host';
 import type { LevelContext, LevelDefinition, LevelModule, LevelResult } from './level-types';
 
-function fakePorts() {
+function fakePorts(touch = { needs: false }) {
   let pending: ((t: number) => void) | undefined;
   let onResize: ((w: number, h: number) => void) | undefined;
   let onRedraw: (() => void) | undefined;
@@ -39,6 +39,7 @@ function fakePorts() {
         redrawStops += 1;
       };
     },
+    touchNeedsFrame: () => touch.needs,
     openRun: (_definition, _disposer, exit) => {
       exitRun = exit;
       return {
@@ -184,5 +185,34 @@ describe('level host render-on-demand', () => {
     f.tick(1000);
     f.tick(1016);
     expect(f.renders()).toBe(2);
+  });
+});
+
+describe('level host touch frames', () => {
+  it('draws while covered when a finger is down, skips when settled', async () => {
+    const touch = { needs: false };
+    const f = fakePorts(touch);
+    const host = new LevelHost(f.ports);
+    await host.enter(
+      definition({
+        start: () => ({
+          scene: new Scene(),
+          camera: new PerspectiveCamera(),
+          update: () => {},
+          wantsRender: () => false,
+        }),
+      }),
+    );
+    f.tick(1000);
+    expect(f.renders()).toBe(1); // opening frame
+    f.tick(1016);
+    expect(f.renders()).toBe(1);
+    touch.needs = true;
+    f.tick(1032);
+    f.tick(1048);
+    expect(f.renders()).toBe(3);
+    touch.needs = false;
+    f.tick(1064);
+    expect(f.renders()).toBe(3);
   });
 });

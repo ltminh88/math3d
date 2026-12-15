@@ -59,6 +59,7 @@ export function createIslandTestHook(): IslandTestHook {
     const runId = ++activeRun;
     pausedBefore ??= world.paused;
     world.paused = true;
+    world.pausedForHook = true;
     controller = new AbortController();
     const sessionNo = store.nextSessionNo();
     const stats = () => store.getSnapshot().factStats;
@@ -100,6 +101,7 @@ export function createIslandTestHook(): IslandTestHook {
       .finally(() => {
         if (runId !== activeRun) return;
         world.paused = pausedBefore ?? false;
+        world.pausedForHook = false;
         pausedBefore = null;
       });
   };
