@@ -6,30 +6,96 @@
 
 /** Plural -> singular for every countable noun the rendered text uses,
  * word problems and interface counts alike. */
-const SINGULAR: Readonly<Record<string, string>> = Object.fromEntries(
-  (
-    'ones one, tens ten, hundreds hundred, thousands thousand, sweets sweet, ' +
-    'dots dot, mangoes mango, cakes cake, bananas banana, apples apple, ' +
-    'oranges orange, minutes minute, books book, notebooks notebook, ' +
-    'marbles marble, crayons crayon, pencils pencil, boxes box, erasers eraser, ' +
-    'groups group, balls ball, flowers flower, days day, months month, ' +
-    'pieces piece, hours hour, angles angle, chairs chair, rows row, ' +
-    'squares square, children child, friends friend, parts part, pages page, ' +
-    'chickens chicken, cups cup, cards card, lots lot, batches batch, ' +
-    'triangles triangle, rectangles rectangle, circles circle, bottles bottle, ' +
-    'vases vase, students student, sheets sheet, plates plate, ' +
-    'storybooks storybook, pens pen, people person, turns turn, digits digit, ' +
-    'cats cat, dogs dog, dolls doll, ducks duck, cows cow, pigs pig, ' +
-    'stones stone, labels label, cars car, bags bag, crates crate, eggs egg, ' +
-    'grapes grape, cookies cookie, seeds seed, coins coin, stars star, ' +
-    'pills pill, answers answer, pairs pair, options option, marks mark, ' +
-    'sides side, segments segment, weeks week, years year, seconds second, ' +
-    'windows window, floors floor, items item, spoonfuls spoonful, ' +
-    'degrees degree, millilitres millilitre, tries try, bars bar, seats seat'
-  )
-    .split(', ')
-    .map((pair) => pair.split(' ') as [string, string]),
-);
+const SINGULAR: Readonly<Record<string, string>> = {
+  ones: 'one',
+  tens: 'ten',
+  hundreds: 'hundred',
+  thousands: 'thousand',
+  sweets: 'sweet',
+  dots: 'dot',
+  mangoes: 'mango',
+  cakes: 'cake',
+  bananas: 'banana',
+  apples: 'apple',
+  oranges: 'orange',
+  minutes: 'minute',
+  books: 'book',
+  notebooks: 'notebook',
+  marbles: 'marble',
+  crayons: 'crayon',
+  pencils: 'pencil',
+  boxes: 'box',
+  erasers: 'eraser',
+  groups: 'group',
+  balls: 'ball',
+  flowers: 'flower',
+  days: 'day',
+  months: 'month',
+  pieces: 'piece',
+  hours: 'hour',
+  angles: 'angle',
+  chairs: 'chair',
+  rows: 'row',
+  squares: 'square',
+  children: 'child',
+  friends: 'friend',
+  parts: 'part',
+  pages: 'page',
+  chickens: 'chicken',
+  cups: 'cup',
+  cards: 'card',
+  lots: 'lot',
+  batches: 'batch',
+  triangles: 'triangle',
+  rectangles: 'rectangle',
+  circles: 'circle',
+  bottles: 'bottle',
+  vases: 'vase',
+  students: 'student',
+  sheets: 'sheet',
+  plates: 'plate',
+  storybooks: 'storybook',
+  pens: 'pen',
+  people: 'person',
+  turns: 'turn',
+  digits: 'digit',
+  cats: 'cat',
+  dogs: 'dog',
+  dolls: 'doll',
+  ducks: 'duck',
+  cows: 'cow',
+  pigs: 'pig',
+  stones: 'stone',
+  labels: 'label',
+  cars: 'car',
+  bags: 'bag',
+  crates: 'crate',
+  eggs: 'egg',
+  grapes: 'grape',
+  cookies: 'cookie',
+  seeds: 'seed',
+  coins: 'coin',
+  stars: 'star',
+  pills: 'pill',
+  answers: 'answer',
+  pairs: 'pair',
+  options: 'option',
+  marks: 'mark',
+  sides: 'side',
+  segments: 'segment',
+  weeks: 'week',
+  years: 'year',
+  seconds: 'second',
+  windows: 'window',
+  floors: 'floor',
+  items: 'item',
+  spoonfuls: 'spoonful',
+  degrees: 'degree',
+  millilitres: 'millilitre',
+  tries: 'try',
+  bars: 'bar',
+  seats: 'seat',
+};
 
 const PLURALS = Object.keys(SINGULAR).join('|');
 // Words templates put between the count and the noun: "1 red marbles",
