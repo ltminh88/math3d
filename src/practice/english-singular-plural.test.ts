@@ -163,10 +163,10 @@ describe('english singular and plural in word problems', () => {
   it('uses the singular after a sentence colon in real strings', () => {
     setLanguage('en');
     expect(twa('moneyTotalFallback', { count: 1 })).toBe(
-      'Work out the total: 1 item times the price of each one.',
+      'Work out the total: the price of each one times 1.',
     );
     expect(twa('moneyTotalFallback', { count: 2 })).toBe(
-      'Work out the total: 2 items times the price of each one.',
+      'Work out the total: the price of each one times 2.',
     );
     expect(tf('rotated', { rows: 1, cols: 5 })).toBe('Plot turned: 1 row of 5');
     expect(tf('rotated', { rows: 2, cols: 5 })).toBe('Plot turned: 2 rows of 5');

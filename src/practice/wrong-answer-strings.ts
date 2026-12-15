@@ -185,7 +185,7 @@ export const twa = defineStrings('wrongAnswer', {
       'Bạn kiểm tra lại phép tính với {paid} và {total} nhé, mình trừ từng bước một.',
     moneyTotalPaidNote: 'Bạn điền tờ {paid} đồng rồi. Mình tính tổng {count} món trước đã nhé.',
     moneyTotalChangeFirst: 'Bạn tính ra tiền thừa rồi. Mình tính tổng tiền trước đã nhé.',
-    moneyTotalFallback: 'Bạn tính tổng tiền nhé, {count} món nhân với giá mỗi món.',
+    moneyTotalFallback: 'Bạn tính tổng tiền nhé: lấy giá mỗi món nhân với {count}.',
     moneyTotalMissed: 'Bạn sót một tờ tiền rồi. Mình đếm lại từng tờ trên bàn nhé.',
     moneyTotalDouble: 'Bạn đếm trùng một tờ rồi. Mình chỉ tay đếm mỗi tờ một lần nhé.',
     moneyCountFallback: 'Bạn đếm lại từng tờ tiền trên bàn nhé.',
@@ -526,7 +526,7 @@ export const twa = defineStrings('wrongAnswer', {
     moneyTotalPaidNote:
       'You wrote the {paid} dong note. Work out the total of {count} items first.',
     moneyTotalChangeFirst: 'You already worked out the change. Work out the total first.',
-    moneyTotalFallback: 'Work out the total: {count} items times the price of each one.',
+    moneyTotalFallback: 'Work out the total: the price of each one times {count}.',
     moneyTotalMissed: 'You missed one banknote. Count each note on the table again.',
     moneyTotalDouble: 'You counted one note twice. Point at each note once as you count.',
     moneyCountFallback: 'Count each banknote on the table again.',
