@@ -18,9 +18,11 @@ export function renderOf(family: CaveFamily): Render {
   return family === 'measurement' ? renderMeasurementPrompt : renderPrompt;
 }
 
-/** The expression rung 3 shows on this step ("a × n"), or null when it has none. */
+/** The expression rung 3 shows on this step ("a × n"), or null when it has none:
+ * on a fallback step rung 3 shows the rung-2 rule, so no expression is shown. */
 export function firstStepExpression(chamber: CaveChamber, stepIndex = 0): string | null {
-  return hintExpression(chamber, stepIndex)?.expr ?? null;
+  const shown = hintExpression(chamber, stepIndex);
+  return shown && !shown.fallback ? shown.expr : null;
 }
 
 function rungTwo(cs: CaveStrings, chamber: CaveChamber, ask: string): string {

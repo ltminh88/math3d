@@ -6,6 +6,7 @@
 // knows it, and falls back to the rung-2 rule when it does not (asking
 // for the unit has no calculation). No rung shows the step's result.
 import type { PromptParams, PromptRef } from '../../reasoning/reasoning-types';
+import { afterPart } from '../shared/reasoning-round-hints';
 import { stepOperation } from '../shared/step-operation';
 import type { CaveChamber } from './cave-chamber-formats';
 
@@ -103,9 +104,8 @@ const LATER_STEP: Readonly<
     build: (p, done) => {
       if (done === null) return null;
       const text = String(p.text);
-      const bracket = /\(([^()]+)\)/.exec(text);
-      const part = bracket ? bracket[0] : (/\d+ [×:] \d+/.exec(text)?.[0] ?? null);
-      return part ? text.replace(part, String(done)) : null;
+      const part = firstPart(text);
+      return part ? afterPart(text, part, done) : null;
     },
   },
   exprStoryEat: {
@@ -118,13 +118,15 @@ const LATER_STEP: Readonly<
   },
   exprStoryShare: { ask: 'askEach', build: (p) => `(${p.a} + ${p.b}) : ${p.n}` },
   exprStoryShareFriends: { ask: 'askEachFriend', build: (p) => `(${p.a} + ${p.b}) : ${p.n}` },
+  // The amount taken × how many times, as everywhere else in the game:
+  // the diameter taken count times, the half-perimeter taken twice.
   circleRow: {
     ask: 'askRow',
-    build: (p, done) => (done !== null ? `${p.count} × ${done}` : null),
+    build: (p, done) => (done !== null ? `${done} × ${p.count}` : null),
   },
   // Asking which unit the answer uses has no calculation of its own.
   rectArea: { ask: 'pickUnit', build: () => null },
-  rectPerim: { ask: 'askPerimRect', build: (_p, done) => (done !== null ? `2 × ${done}` : null) },
+  rectPerim: { ask: 'askPerimRect', build: (_p, done) => (done !== null ? `${done} × 2` : null) },
   rectPerimBack: {
     ask: 'askWidth',
     build: (p, done) => (done !== null ? `${done} − ${p.a}` : null),
@@ -167,7 +169,6 @@ export function hintExpression(chamber: CaveChamber, stepIndex: number): HintExp
       const own = later.build(chamber.item.story.params ?? {}, done);
       return own ? { expr: own, role: 'own' } : { expr, role: 'own', fallback: true };
     }
-    if (OWN_ASKS.has(ask)) return { expr, role: 'own' };
     return { expr, role: 'own', fallback: true };
   }
   if (BEFORE_KEYS.has(key)) return { expr, role: 'before' };

@@ -3,7 +3,7 @@ import { defineStrings, setLanguage } from '../../i18n/i18n';
 import { mulberry32 } from '../../learning/seeded-rng';
 import { evalExpr } from '../../reasoning/expression-eval';
 import { buildCaveChambers, CAVE_SKILLS, type CaveChamber } from './cave-chamber-formats';
-import { caveHintText } from './cave-hints';
+import { caveHintText, renderOf } from './cave-hints';
 import { caveStrings } from './cave-strings';
 
 const cs = caveStrings(defineStrings);
@@ -15,11 +15,12 @@ const chamber = (skill: string, box: number, seed: number): CaveChamber => {
   return c;
 };
 
-/** The calculation of the step itself on the later step, from the story
- * numbers and the answer already given, for the forms whose rung 3 used
- * to repeat the first calculation. Null: no calculation of its own, so
- * rung 3 falls back to the rung-2 rule. */
-function wantLater(c: CaveChamber): string | null {
+/** The calculation of the later step itself, from the story numbers and
+ * the answer already given: rung 3 must show this, not the first
+ * calculation the child has already done, or the child is invited to
+ * answer with its result. Null: no calculation of its own, so rung 3
+ * falls back to the rung-2 rule. Undefined: not one of these forms. */
+function wantLater(c: CaveChamber): string | null | undefined {
   const p = c.item.story.params as Record<string, number>;
   const done = c.steps[0]?.kind === 'number' ? c.steps[0].answer : null;
   switch (c.item.story.key) {
@@ -36,17 +37,17 @@ function wantLater(c: CaveChamber): string | null {
     case 'exprStoryShareFriends':
       return `(${p.a} + ${p.b}) : ${p.n}`;
     case 'circleRow':
-      return `${p.count} × ${done}`;
+      return `${done} × ${p.count}`;
     case 'rectArea':
       return null;
     case 'rectPerim':
-      return `2 × ${done}`;
+      return `${done} × 2`;
     case 'rectPerimBack':
       return `${done} − ${p.a}`;
     case 'fenceGate':
       return `${done} − ${p.g}`;
     default:
-      return undefined as never;
+      return undefined;
   }
 }
 
@@ -87,25 +88,38 @@ describe('cave rung 3 on a later step', () => {
 
   it('shows the later step’s own calculation, or the rung-2 rule when it has none', () => {
     let checked = 0;
-    for (const [skill, boxes] of Object.entries(AFFECTED))
-      for (const box of boxes)
-        for (let seed = 0; seed < 200; seed++) {
-          const c = chamber(skill, box, seed);
-          if (c.steps.length < 2) continue;
-          const want = wantLater(c);
-          if (want === undefined) continue;
-          const stepIndex = c.steps.length - 1;
-          const text = caveHintText(cs, 3, c, stepIndex);
-          const where = `${skill} box${box} s${seed} ${c.item.story.key}: ${text}`;
-          if (want === null) {
-            expect(text, where).toBe(caveHintText(cs, 2, c, stepIndex));
-          } else {
-            expect(text, where).toContain(`Phép tính của bước này: ${want} = ?`);
-            const step = c.steps[stepIndex];
-            if (step?.kind === 'number') expect(evalExpr(want), where).toBe(step.answer);
+    for (const lang of ['vi', 'en'] as const) {
+      setLanguage(lang);
+      const lead = lang === 'vi' ? 'Phép tính của bước này:' : 'This step’s calculation:';
+      for (const [skill, boxes] of Object.entries(AFFECTED))
+        for (const box of boxes)
+          for (let seed = 0; seed < 200; seed++) {
+            const c = chamber(skill, box, seed);
+            if (c.steps.length < 2) continue;
+            const want = wantLater(c);
+            if (want === undefined) continue;
+            const stepIndex = c.steps.length - 1;
+            const text = caveHintText(cs, 3, c, stepIndex);
+            const where = `${lang} ${skill} box${box} s${seed} ${c.item.story.key}: ${text}`;
+            if (want === null) {
+              expect(text, where).toBe(caveHintText(cs, 2, c, stepIndex));
+            } else {
+              expect(text, where).toContain(`${lead} ${want} = ?`);
+              // The shown calculation must work out this step's answer,
+              // on choice steps too, not only match a copy of the formula.
+              const step = c.steps[stepIndex];
+              if (step?.kind === 'number') expect(evalExpr(want), where).toBe(step.answer);
+              if (step?.kind === 'choice') {
+                const right = step.options.find((o) => o.correct);
+                const label = right ? renderOf(c.family)(right.label) : '';
+                expect(evalExpr(want), where).toBe(Number(label.match(/\d+/)?.[0]));
+              }
+            }
+            checked++;
           }
-          checked++;
-        }
-    expect(checked).toBeGreaterThan(0);
+    }
+    // 10 skill/box pairs × 200 seeds × 2 languages, minus the chambers
+    // with a single step or another story form: the sweep must stay wide.
+    expect(checked).toBeGreaterThan(2500);
   });
 });
