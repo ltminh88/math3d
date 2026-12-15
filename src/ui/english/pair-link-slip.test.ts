@@ -92,15 +92,23 @@ function setup() {
   };
   // Press the centre of the word cell (136, 108), walk the given points,
   // then release at the last one.
-  const slip = (points: [number, number][], pointerType = 'touch', startY = 108) => {
-    word.fire('pointerdown', { clientX: 136, clientY: startY, pointerId: 1, pointerType });
+  const slip = (points: [number, number][], pointerType = 'touch', startY = 108, startX = 136) => {
+    word.fire('pointerdown', { clientX: startX, clientY: startY, pointerId: 1, pointerType });
     for (const [x, y] of points) {
       fireDoc('pointermove', { clientX: x, clientY: y, pointerId: 1, pointerType });
     }
     const [x, y] = points[points.length - 1] as [number, number];
     fireDoc('pointerup', { clientX: x, clientY: y, pointerId: 1, pointerType });
   };
-  return { hooks, links, slip, setUnderPoint: (el: unknown) => (underPoint = el), otherWord };
+  return {
+    hooks,
+    links,
+    slip,
+    setUnderPoint: (el: unknown) => (underPoint = el),
+    otherWord,
+    word,
+    fireDoc,
+  };
 }
 
 describe('pair link slipped tap', () => {
@@ -152,5 +160,36 @@ describe('pair link slipped tap', () => {
     slip([[156, 108]], 'mouse');
     expect(hooks.onSlippedTap).toHaveBeenCalledTimes(1);
     expect(hooks.onDrop).not.toHaveBeenCalled();
+  });
+
+  it('exactly 32px is still a slipped tap; 33px goes to onDrop', () => {
+    const at32 = setup();
+    at32.slip([[168, 108]]);
+    expect(at32.hooks.onSlippedTap).toHaveBeenCalledTimes(1);
+    expect(at32.hooks.onDrop).not.toHaveBeenCalled();
+    const at33 = setup();
+    at33.slip([[169, 108]]);
+    expect(at33.hooks.onSlippedTap).not.toHaveBeenCalled();
+    expect(at33.hooks.onDrop).toHaveBeenCalledWith('baby', null);
+  });
+
+  it('releasing exactly on the cell edge counts; 1px past it does not', () => {
+    const onEdge = setup();
+    onEdge.slip([[272, 108]], 'touch', 108, 252);
+    expect(onEdge.hooks.onSlippedTap).toHaveBeenCalledTimes(1);
+    const pastEdge = setup();
+    pastEdge.slip([[273, 108]], 'touch', 108, 253);
+    expect(pastEdge.hooks.onSlippedTap).not.toHaveBeenCalled();
+    expect(pastEdge.hooks.onDrop).toHaveBeenCalledWith('baby', null);
+  });
+
+  it('a word disabled mid-slip is not selected by the release', () => {
+    const { hooks, word, fireDoc } = setup();
+    word.fire('pointerdown', { clientX: 136, clientY: 108, pointerId: 1, pointerType: 'touch' });
+    fireDoc('pointermove', { clientX: 156, clientY: 108, pointerId: 1, pointerType: 'touch' });
+    word.disabled = true;
+    fireDoc('pointerup', { clientX: 156, clientY: 108, pointerId: 1, pointerType: 'touch' });
+    expect(hooks.onSlippedTap).not.toHaveBeenCalled();
+    expect(hooks.onDrop).toHaveBeenCalledWith('baby', null);
   });
 });

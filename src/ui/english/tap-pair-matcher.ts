@@ -1,6 +1,5 @@
-// Tap-pair matcher (Phase 1B, drag added in R145): tap a word, then its
-// picture — or drag a line from the word to its picture (tap stays the
-// primary path: every tile is a real <button>, so tap and keyboard work).
+// Tap-pair matcher: tap a word, then its picture — or drag a line from the
+// word to its picture. Tap stays primary: every tile is a real <button>.
 import type { MatchPairsItem } from '../../english/english-types';
 import { shuffle } from '../../learning/seeded-rng';
 import { createUiButton } from '../kit/ui-button';
@@ -39,9 +38,10 @@ export function mountTapPairMatcher(
   let done = false;
   let matched = 0;
   let selected: { side: 'word' | 'picture'; key: string } | null = null;
+  // Selection as it was when a drag started, so a slipped tap can restore it.
+  let beforeDrag: { side: 'word' | 'picture'; key: string } | null = null;
   const wordButtons = new Map<string, HTMLButtonElement>();
   const pictureButtons = new Map<string, HTMLButtonElement>();
-  // R145: the link overlay mounts after the buttons exist.
   let links: PairLinkLines | null = null;
 
   const clearSelection = () => {
@@ -97,8 +97,7 @@ export function mountTapPairMatcher(
     }
     clearSelection();
     selected = { side, key };
-    const button = side === 'word' ? wordButtons.get(key) : pictureButtons.get(key);
-    button?.classList.add('selected');
+    (side === 'word' ? wordButtons : pictureButtons).get(key)?.classList.add('selected');
   };
 
   for (const pair of shuffle(Math.random, item.pairs)) {
@@ -107,7 +106,7 @@ export function mountTapPairMatcher(
         label: pair.word,
         variant: 'secondary',
         onClick: () => {
-          // R145: a drag that ends back on its word must not also select it.
+          // A drag that ends back on its word must not also select it.
           if (links?.consumeSuppressClick()) return;
           select('word', pair.word);
         },
@@ -121,8 +120,7 @@ export function mountTapPairMatcher(
     wordButtons.set(pair.word, button);
   }
   for (const pair of shuffle(Math.random, item.pairs)) {
-    // R147: the picture renders through the shared helper — a data-URI
-    // picture becomes a real <img>, never button text.
+    // Shared helper: a data-URI picture becomes a real <img>, never text.
     const button = pictureChoiceButton(
       pair.picture,
       pair.word,
@@ -135,8 +133,7 @@ export function mountTapPairMatcher(
     pictureButtons.set(pair.picture, button);
   }
 
-  // R145: drag-to-connect. A drop on an already-matched picture is ignored —
-  // tryPair would otherwise count the same pair twice.
+  // Drag-to-connect; a drop on a matched picture is ignored (no double count).
   links = mountPairLinks(
     columns,
     wordButtons,
@@ -144,15 +141,20 @@ export function mountTapPairMatcher(
     {
       isActive: () => !done,
       onDragStart: () => {
+        beforeDrag = selected;
         clearSelection();
         clearWrong();
       },
       onDrop: (word, picture) => {
-        if (picture === null || wordButtons.get(word)?.disabled) return;
-        if (pictureButtons.get(picture)?.disabled) return;
+        if (picture === null) return;
+        if (wordButtons.get(word)?.disabled || pictureButtons.get(picture)?.disabled) return;
         tryPair(word, picture);
       },
-      onSlippedTap: (word) => select('word', word),
+      // A slipped tap acts on the selection from before the drag cleared it.
+      onSlippedTap: (word) => {
+        selected = beforeDrag;
+        select('word', word);
+      },
     },
     doc,
   );
@@ -189,9 +191,7 @@ export function mountTapPairMatcher(
       }
       return true;
     },
-    showGloss() {
-      renderGloss(gloss, options, doc);
-    },
+    showGloss: () => renderGloss(gloss, options, doc),
     destroy() {
       links?.destroy();
       root.remove();

@@ -296,29 +296,14 @@ test('a tap that slips on the word cell still selects it', async ({ page }) => {
   const expected = await findMatchPairs(page, touch);
   const [first] = expected.pairs;
   if (!first) throw new Error('match-pairs needs 1 pair');
-  // Count the clicks the browser itself sends after each slipped release:
-  // past a short travel it may send none, so selection must not rely on it.
-  await page.evaluate(() => {
-    const w = window as unknown as { __slipClicks: number };
-    w.__slipClicks = 0;
-    document.addEventListener('click', () => (w.__slipClicks += 1), true);
-  });
-  const browserClicks = () =>
-    page.evaluate(
-      () => (window as unknown as { __slipClicks: number }).__slipClicks,
-    ) as Promise<number>;
   for (const [dx, dy] of [
     [12, 0],
     [20, 0],
     [30, 0],
     [14, 14],
   ] as const) {
-    const clicksBefore = await browserClicks();
     await slipWordBy(page, first.word, dx, dy, touch);
     await expect(wordButton(page, first.word)).toHaveClass(/selected/);
-    console.log(
-      `slip ${dx},${dy}px touch=${touch} browserClicks=${(await browserClicks()) - clicksBefore}`,
-    );
     // Deselect with a plain tap so the next slip starts from nothing.
     await tapOrClick(wordButton(page, first.word), touch);
     await expect(wordButton(page, first.word)).not.toHaveClass(/selected/);
@@ -326,5 +311,20 @@ test('a tap that slips on the word cell still selects it', async ({ page }) => {
   // A real drag to the picture still connects after the slips.
   await dragWordToPicture(page, first.word, touch);
   await expect(wordButton(page, first.word)).toHaveClass(/matched/);
+  await expect(linkLines(page)).toHaveCount(1);
+});
+
+test('a slipped tap on the word still matches a picture already selected', async ({ page }) => {
+  await boot(page);
+  const touch = await isTouch(page);
+  await startIsland(page, 7, 2);
+  const expected = await findMatchPairs(page, touch);
+  const [first] = expected.pairs;
+  if (!first) throw new Error('match-pairs needs 1 pair');
+  await tapOrClick(pictureButton(page, first.word), touch);
+  await expect(pictureButton(page, first.word)).toHaveClass(/selected/);
+  await slipWordBy(page, first.word, 20, 0, touch);
+  await expect(wordButton(page, first.word)).toHaveClass(/matched/);
+  await expect(pictureButton(page, first.word)).toHaveClass(/matched/);
   await expect(linkLines(page)).toHaveCount(1);
 });
