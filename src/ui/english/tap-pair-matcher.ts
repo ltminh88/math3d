@@ -43,20 +43,17 @@ export function mountTapPairMatcher(
   const wordButtons = new Map<string, HTMLButtonElement>();
   const pictureButtons = new Map<string, HTMLButtonElement>();
   let links: PairLinkLines | null = null;
-
+  const clearClass = (name: string) => {
+    for (const b of [...wordButtons.values(), ...pictureButtons.values()]) {
+      b.classList.remove(name);
+    }
+  };
   const clearSelection = () => {
     selected = null;
-    for (const b of [...wordButtons.values(), ...pictureButtons.values()]) {
-      b.classList.remove('selected');
-    }
+    clearClass('selected');
   };
-
   /** The wrong-pair marks stay until the next tap, so the child sees what missed. */
-  const clearWrong = () => {
-    for (const b of [...wordButtons.values(), ...pictureButtons.values()]) {
-      b.classList.remove('wrong');
-    }
-  };
+  const clearWrong = () => clearClass('wrong');
 
   const tryPair = (word: string, picture: string) => {
     const verdict = hooks.onAttempt({ kind: 'match-pairs', word, picture });
@@ -120,12 +117,14 @@ export function mountTapPairMatcher(
     wordButtons.set(pair.word, button);
   }
   for (const pair of shuffle(Math.random, item.pairs)) {
-    // Shared helper: a data-URI picture becomes a real <img>, never text.
     const button = pictureChoiceButton(
       pair.picture,
       pair.word,
       undefined,
-      () => select('picture', pair.picture),
+      () => {
+        if (links?.consumeSuppressClick()) return;
+        select('picture', pair.picture);
+      },
       doc,
     );
     button.classList.add('english-picture-choice', 'english-pair-picture');
@@ -133,7 +132,6 @@ export function mountTapPairMatcher(
     pictureButtons.set(pair.picture, button);
   }
 
-  // Drag-to-connect; a drop on a matched picture is ignored (no double count).
   links = mountPairLinks(
     columns,
     wordButtons,
@@ -155,6 +153,8 @@ export function mountTapPairMatcher(
         selected = beforeDrag;
         select('word', word);
       },
+      // No drag cleared the selection, so it is acted on as a plain tap would.
+      onSlippedPictureTap: (picture) => select('picture', picture),
     },
     doc,
   );

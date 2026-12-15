@@ -328,3 +328,65 @@ test('a slipped tap on the word still matches a picture already selected', async
   await expect(pictureButton(page, first.word)).toHaveClass(/matched/);
   await expect(linkLines(page)).toHaveCount(1);
 });
+
+/** Slip from the picture cell's centre by (dx, dy) and release, still on the cell. */
+async function slipPictureBy(
+  page: Page,
+  word: string,
+  dx: number,
+  dy: number,
+  touch: boolean,
+): Promise<void> {
+  const from = await pictureButton(page, word).boundingBox();
+  if (!from) throw new Error('picture button has no box');
+  const sx = from.x + from.width / 2;
+  const sy = from.y + from.height / 2;
+  if (touch) {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: sx, y: sy, id: 1 }],
+    });
+    const steps = 3;
+    for (let i = 1; i <= steps; i++) {
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [{ x: sx + (dx * i) / steps, y: sy + (dy * i) / steps, id: 1 }],
+      });
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await cdp.detach();
+  } else {
+    await page.mouse.move(sx, sy);
+    await page.mouse.down();
+    await page.mouse.move(sx + dx, sy + dy, { steps: 3 });
+    await page.mouse.up();
+  }
+}
+
+test('a tap that slips on the picture cell still selects it and can match', async ({ page }) => {
+  await boot(page);
+  const touch = await isTouch(page);
+  await startIsland(page, 7, 2);
+  const expected = await findMatchPairs(page, touch);
+  const [first] = expected.pairs;
+  if (!first) throw new Error('match-pairs needs 1 pair');
+  for (const [dx, dy] of [
+    [20, 0],
+    [30, 0],
+    [14, 14],
+  ] as const) {
+    await slipPictureBy(page, first.word, dx, dy, touch);
+    await expect(pictureButton(page, first.word)).toHaveClass(/selected/);
+    // Deselect with a plain tap so the next slip starts from nothing.
+    await tapOrClick(pictureButton(page, first.word), touch);
+    await expect(pictureButton(page, first.word)).not.toHaveClass(/selected/);
+  }
+  // A word already selected, then a slipped tap on its picture, matches.
+  await tapOrClick(wordButton(page, first.word), touch);
+  await expect(wordButton(page, first.word)).toHaveClass(/selected/);
+  await slipPictureBy(page, first.word, 20, 0, touch);
+  await expect(wordButton(page, first.word)).toHaveClass(/matched/);
+  await expect(pictureButton(page, first.word)).toHaveClass(/matched/);
+  await expect(linkLines(page)).toHaveCount(1);
+});

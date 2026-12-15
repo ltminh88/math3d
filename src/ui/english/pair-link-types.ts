@@ -9,6 +9,8 @@ export interface PairLinkHooks {
   onDrop(word: string, picture: string | null): void;
   /** A short slip released back on its own word cell — select it, as a tap would. */
   onSlippedTap?(word: string): void;
+  /** A short slip released back on its own picture cell — select it, as a tap would. */
+  onSlippedPictureTap?(picture: string): void;
 }
 
 export interface PairLinkLines {

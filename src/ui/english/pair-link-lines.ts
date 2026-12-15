@@ -3,11 +3,11 @@
 // a button's face. The overlay also owns the drag: pointerdown on a word cell starts
 // it, a move past the threshold turns it into a drag, and pointerup drops on the
 // picture under the pointer, or nowhere. A short slip released back on its own word
-// cell counts as the tap it was meant to be and selects the cell instead. Positions
+// or picture cell counts as the tap it was meant to be and selects it instead. Positions
 // come from getBoundingClientRect, redrawn when cells move. Tap stays the primary
 // path (WCAG 2.5.7): every cell is a real <button>.
 
-import { isSlippedTap } from './pair-link-slip';
+import { isSlippedTap, mountPictureSlipTap } from './pair-link-slip';
 import type {
   DragState,
   DrawnLine,
@@ -165,9 +165,7 @@ export function mountPairLinks(
       doc.addEventListener('pointercancel', onPointerCancel);
     });
   }
-  for (const [picture, button] of pictureButtons) {
-    button.dataset.pairPicture = picture;
-  }
+  const pictureSlip = mountPictureSlipTap(pictureButtons, hooks, doc);
 
   return {
     link(word, picture) {
@@ -180,7 +178,7 @@ export function mountPairLinks(
       flashTimers.push(setTimeout(() => removeLine(line), FLASH_MS));
     },
     consumeSuppressClick() {
-      const value = suppressClick;
+      const value = suppressClick || pictureSlip.consumeSuppressClick();
       suppressClick = false;
       return value;
     },
@@ -191,6 +189,7 @@ export function mountPairLinks(
       resizeObserver.disconnect();
       doc.defaultView?.removeEventListener('resize', redraw);
       columns.removeEventListener('transitionend', onTransitionEnd);
+      pictureSlip.destroy();
       for (const timer of flashTimers) clearTimeout(timer);
       clearTimeout(suppressTimer);
       svg.remove();

@@ -25,3 +25,106 @@ export function isSlippedTap(
     point.y <= ownCell.bottom
   );
 }
+
+const SUPPRESS_CLICK_MS = 500;
+// Below this the browser still sends the click itself, so the slip listener
+// stays out of the way and the plain tap path selects the cell.
+const SLIP_MIN_PX = 8;
+
+export interface PictureSlipHooks {
+  isActive(): boolean;
+  onSlippedPictureTap?(picture: string): void;
+}
+
+export interface PictureSlipTap {
+  /** True when the last pointerup on a picture was a slipped tap — swallow its click. */
+  consumeSuppressClick(): boolean;
+  destroy(): void;
+}
+
+/**
+ * Picture cells are not drag starts, so this only watches for a short slip
+ * released back on the same cell and reports it as the tap it was meant to
+ * be. No line is drawn and the selection made before the slip is untouched,
+ * so the matcher acts on it exactly as a plain tap would.
+ */
+export function mountPictureSlipTap(
+  pictureButtons: ReadonlyMap<string, HTMLButtonElement>,
+  hooks: PictureSlipHooks,
+  doc: Document,
+): PictureSlipTap {
+  let press: { picture: string; pointerId: number; x: number; y: number; max: number } | null =
+    null;
+  let suppressClick = false;
+  let suppressTimer: ReturnType<typeof setTimeout> | undefined;
+  const cleanups: (() => void)[] = [];
+
+  const end = (event: PointerEvent, released: boolean): void => {
+    if (!press || event.pointerId !== press.pointerId) return;
+    const { picture, x, y, max } = press;
+    press = null;
+    doc.removeEventListener('pointermove', onMove);
+    doc.removeEventListener('pointerup', onUp);
+    doc.removeEventListener('pointercancel', onCancel);
+    if (!released) return;
+    const travelPx = Math.max(max, Math.hypot(event.clientX - x, event.clientY - y));
+    const button = pictureButtons.get(picture);
+    if (travelPx <= SLIP_MIN_PX || button?.disabled) return;
+    if (
+      !isSlippedTap(
+        travelPx,
+        { x: event.clientX, y: event.clientY },
+        button?.getBoundingClientRect(),
+      )
+    )
+      return;
+    // Swallow the click that may still follow, so it cannot toggle back off.
+    suppressClick = true;
+    clearTimeout(suppressTimer);
+    suppressTimer = setTimeout(() => {
+      suppressClick = false;
+    }, SUPPRESS_CLICK_MS);
+    hooks.onSlippedPictureTap?.(picture);
+  };
+  const onMove = (event: PointerEvent): void => {
+    if (!press || event.pointerId !== press.pointerId) return;
+    press.max = Math.max(press.max, Math.hypot(event.clientX - press.x, event.clientY - press.y));
+  };
+  const onUp = (event: PointerEvent): void => end(event, true);
+  const onCancel = (event: PointerEvent): void => end(event, false);
+
+  for (const [picture, button] of pictureButtons) {
+    button.dataset.pairPicture = picture;
+    const onDown = (event: PointerEvent): void => {
+      suppressClick = false;
+      if (!hooks.isActive() || button.disabled || press) return;
+      press = {
+        picture,
+        pointerId: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        max: 0,
+      };
+      doc.addEventListener('pointermove', onMove);
+      doc.addEventListener('pointerup', onUp);
+      doc.addEventListener('pointercancel', onCancel);
+    };
+    button.addEventListener('pointerdown', onDown);
+    cleanups.push(() => button.removeEventListener('pointerdown', onDown));
+  }
+
+  return {
+    consumeSuppressClick() {
+      const value = suppressClick;
+      suppressClick = false;
+      return value;
+    },
+    destroy() {
+      doc.removeEventListener('pointermove', onMove);
+      doc.removeEventListener('pointerup', onUp);
+      doc.removeEventListener('pointercancel', onCancel);
+      for (const cleanup of cleanups) cleanup();
+      clearTimeout(suppressTimer);
+    },
+  };
+}
