@@ -23,6 +23,7 @@ const tw = defineStrings('quizWord', {
     addSolved: '{a} × {n} + {a} = {answer}',
     cmpSolved: '{big} : {small} = {n}',
     correct: '✓ Chính xác! {solved}. +{xp} XP · +{coins} xu',
+    correctXpOnly: '✓ Chính xác! {solved}. +{xp} XP',
     correctNoReward: '✓ Chính xác! {solved}. Lần sau mình thử đúng ngay từ lần đầu nhé!',
     wrong: '↻ Chưa đúng rồi. Mình cùng đọc lại đề nhé!',
   },
@@ -42,6 +43,7 @@ const tw = defineStrings('quizWord', {
     addSolved: '{a} × {n} + {a} = {answer}',
     cmpSolved: '{big} : {small} = {n}',
     correct: '✓ Correct! {solved}. +{xp} XP · +{coins} coins',
+    correctXpOnly: '✓ Correct! {solved}. +{xp} XP',
     correctNoReward: "✓ Correct! {solved}. Next time, let's try to get it right the first time!",
     wrong: '↻ Not quite. Let’s read it again!',
   },
@@ -83,6 +85,10 @@ export function wordProblemCorrect(
   const solved = tw(isAdd(q) ? 'addSolved' : 'cmpSolved', params(q));
   if (reward.xp === 0 && reward.coins === 0)
     return `${tw('correctNoReward', { solved })}${comboTail}`;
+  // Praise follows how the child answered, never the coins: a coinless
+  // reward (the practice cell after its daily coin) keeps the correct line
+  // and simply shows no coin amount, never "+0".
+  if (reward.coins === 0) return `${tw('correctXpOnly', { solved, xp: reward.xp })}${comboTail}`;
   return `${tw('correct', { solved, xp: reward.xp, coins: reward.coins })}${comboTail}`;
 }
 

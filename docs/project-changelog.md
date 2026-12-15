@@ -1,5 +1,12 @@
 # Project changelog
 
+## 2026-12-15 — The practice cell pays coins once a day (owner decision Q120)
+
+- The guide-book "luyện thêm" cell used to pay 5 coins for every correct answer, endlessly.
+  Now only the first coin-paying correct answer of the day pays coins, per child; later
+  correct answers that day pay XP and praise only (no "+0" shown). A new day pays again.
+  The bridge quiz reward is unchanged.
+
 ## 2026-12-10 — The game opens where the child last stood (owner decision Q58)
 
 - After a reload or a language change the child no longer starts at the village: the game

@@ -37,7 +37,7 @@ test('30 practice questions: 3 unique options including the answer', async ({ pa
   expect(seen.size).toBeGreaterThan(3);
   await waitDialogSettled(page);
   await page.locator('#close-dialog').click();
-  await expect(page.locator('#coins')).toHaveText('150');
+  await expect(page.locator('#coins')).toHaveText('5');
 });
 
 // R285/R286: a bridge question answered wrong once, then right, pays the
