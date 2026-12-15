@@ -76,3 +76,45 @@ export function levelFraming(input: {
     coverTop: band ? 64 : 0,
   };
 }
+
+/**
+ * Whether the asking panel covers the scene whole, measured from the live
+ * boxes: a full-width dock that starts at the guide line (top 140 on a
+ * phone) and runs to the bottom. The strip above it still holds the islet
+ * and the child (the camera frames them there), and the panel itself is
+ * frosted glass, so the scene shows through and around it — this only says
+ * a settled scene behind it need not be redrawn; while the child moves or
+ * settles, englishSceneWantsRender still draws. The island band (panel top
+ * 252), every side panel (tablet, desktop, phone landscape) and the bottom
+ * done card leave more scene visible and return false. The margins are the
+ * panel's own 12 px phone insets, rounded up.
+ */
+export function panelCoversScene(panelBox: FramingBox, canvasBox: FramingBox): boolean {
+  return (
+    panelBox.left - canvasBox.left <= 16 &&
+    canvasBox.right - panelBox.right <= 16 &&
+    panelBox.top - canvasBox.top <= 160 &&
+    canvasBox.bottom - panelBox.bottom <= 16
+  );
+}
+
+/**
+ * Whether drawing the English scene is worth it this frame: always while
+ * the done card shows, the child is still moving or settling after a leg
+ * (or a reduced-motion teleport has not been drawn), a zoom was just asked
+ * for, or the panel is hidden; otherwise only while the panel leaves scene
+ * visible. A covered, settled scene skips the draw (the host still owes
+ * one frame on resize, context restore or returning to the tab, and
+ * drawing resumes the frame the panel uncovers the scene).
+ */
+export function englishSceneWantsRender(input: {
+  readonly panelBox: FramingBox;
+  readonly canvasBox: FramingBox;
+  readonly panelHidden: boolean;
+  readonly done: boolean;
+  readonly playerActive: boolean;
+  readonly zoomedRecently: boolean;
+}): boolean {
+  if (input.done || input.playerActive || input.zoomedRecently || input.panelHidden) return true;
+  return !panelCoversScene(input.panelBox, input.canvasBox);
+}

@@ -1,59 +1,26 @@
-// Pair link lines (R145): the SVG overlay that draws the workbook-style
+// Pair link lines: the SVG overlay that draws the workbook-style
 // connector between a word cell and its picture cell in match-pairs. Lines
 // run from the word's right edge to the picture's left edge, so they live in
 // the gap between the two columns and never cover a button's face. The
 // overlay also owns the drag: pointerdown on a word cell starts it, a move
-// past the threshold turns it into a drag (a tap stays a tap — the button's
-// own click still selects), and pointerup drops on the picture under the
-// pointer, or nowhere. Positions come from getBoundingClientRect and are
-// redrawn on resize, so a line stays glued to its cells when the iPad
-// rotates. Tap stays the primary path (WCAG 2.5.7): every cell is a real
-// <button>, so tap and keyboard keep working.
-export interface PairLinkHooks {
-  /** False once the round is solved/revealed — no new drag starts. */
-  isActive(): boolean;
-  /** A drag just crossed the movement threshold (the matcher clears its selection). */
-  onDragStart(word: string): void;
-  /** A drag ended: the picture key under the pointer, or null (released outside). */
-  onDrop(word: string, picture: string | null): void;
-}
+// past the threshold turns it into a drag, and pointerup drops on the
+// picture under the pointer, or nowhere. Positions come from
+// getBoundingClientRect and are redrawn when the cells move. Tap stays the
+// primary path (WCAG 2.5.7): every cell is a real <button>.
+import type {
+  DragState,
+  DrawnLine,
+  LineKind,
+  PairLinkHooks,
+  PairLinkLines,
+} from './pair-link-types';
 
-export interface PairLinkLines {
-  /** Draw the permanent line for a matched pair. */
-  link(word: string, picture: string): void;
-  /** Flash a red line for a wrong pair, then remove it. */
-  flash(word: string, picture: string): void;
-  /** True when the last pointerup on a word was a drag — the matcher swallows that click. */
-  consumeSuppressClick(): boolean;
-  destroy(): void;
-}
+export type { PairLinkHooks, PairLinkLines } from './pair-link-types';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const DRAG_THRESHOLD_PX = 8;
-// R145: long enough for a child (and a slow tablet's next assertion) to see
-// the red flash before it disappears.
-const FLASH_MS = 1500;
+const FLASH_MS = 1500; // long enough for a child to see the red flash
 const SUPPRESS_CLICK_MS = 500;
-
-type LineKind = 'link' | 'flash' | 'drag';
-
-interface DrawnLine {
-  word: string;
-  picture: string | null;
-  kind: LineKind;
-  endX: number | null;
-  endY: number | null;
-  el: SVGLineElement;
-}
-
-interface DragState {
-  word: string;
-  pointerId: number;
-  startX: number;
-  startY: number;
-  moved: boolean;
-  line: DrawnLine | null;
-}
 
 export function mountPairLinks(
   columns: HTMLElement,
@@ -113,6 +80,16 @@ export function mountPairLinks(
 
   const resizeObserver = new ResizeObserver(redraw);
   resizeObserver.observe(columns);
+  // A viewport resize can move the cells without resizing anything (the
+  // panel recentres): redraw against the new positions too.
+  doc.defaultView?.addEventListener('resize', redraw);
+  // A pressed cell sits 2px lower (:active transform) and slides back when
+  // the match disables it; the line placed at drop follows once that
+  // transform transition ends. Cell size never changes, so no resize fires.
+  const onTransitionEnd = (event: TransitionEvent): void => {
+    if (event.propertyName === 'transform') redraw();
+  };
+  columns.addEventListener('transitionend', onTransitionEnd);
 
   /** Shared pointerup/cancel cleanup; only a real drop reports to the matcher. */
   const endDrag = (event: PointerEvent, dropped: boolean): void => {
@@ -188,6 +165,8 @@ export function mountPairLinks(
       doc.removeEventListener('pointerup', onPointerUp);
       doc.removeEventListener('pointercancel', onPointerCancel);
       resizeObserver.disconnect();
+      doc.defaultView?.removeEventListener('resize', redraw);
+      columns.removeEventListener('transitionend', onTransitionEnd);
       for (const timer of flashTimers) clearTimeout(timer);
       svg.remove();
     },

@@ -1,10 +1,8 @@
 // The child standing in a level scene, walking its path as the run is
 // played: the profile's own model (girl or boy, village size) wearing the
-// items it has on, one leg of the path per correct answer, the rest of the
-// way when the run ends. The host already renders every frame, so the walk
-// is plain arithmetic in the scene's `update(dt)` — no loop of its own, no
-// shadow, no new light, and the scene disposer takes the meshes back on
-// exit. The level hands its path in, so another book reuses the walk as is.
+// items it has on, one leg per correct answer, the rest of the way when
+// the run ends. Plain arithmetic in the scene's `update(dt)` — no loop of
+// its own, no shadow, no new light; the disposer takes the meshes back.
 import { Group, type Material, type Mesh, type Scene } from 'three';
 import type { Avatar } from '../../save/save-types';
 import { cosmeticById } from '../../shop/cosmetic-catalog';
@@ -46,11 +44,13 @@ export interface LevelPlayerState {
 }
 
 export interface LevelPlayer {
-  /** The correct answer `k` of `n` just landed: walk one more leg. */
   correct(k: number, n: number): void;
-  /** The run is over: a completed run walks the rest of the way. */
   finish(completed: boolean): void;
   update(dt: number): void;
+  /** Cheap: still moving/settling, or a teleport not yet drawn. */
+  drawOwed(): boolean;
+  /** The host drew a frame: any teleport owed is now on screen. */
+  markDrawn(): void;
   state(): LevelPlayerState;
 }
 
@@ -81,9 +81,8 @@ export function createLevelPlayer(
   };
   const parts =
     profile.avatar === 'girl' ? buildGirlModel(ctx, group) : buildPlayerModel(ctx, group);
-  // The shop meshes share one material for the whole game; one clone for
-  // every worn item keeps the level disposer from disposing the shared
-  // one on exit.
+  // One cloned material for worn items: the disposer must not dispose the
+  // shop's shared material on exit.
   let wornMaterial: Material | null = null;
   for (const id of profile.wornItemIds) {
     const item = cosmeticById(id);
@@ -120,44 +119,41 @@ export function createLevelPlayer(
   };
   place();
 
+  // A reduced-motion teleport lands outside update(): its frame is owed.
+  let teleportOwed = false;
   const settle = (): void => {
     if (!reducedMotion) return;
+    if (fraction !== progress.target) teleportOwed = true;
     fraction = progress.target;
     place();
     group.rotation.y = walk.idleFacing;
     for (const leg of parts.legs) leg.rotation.x = 0;
   };
 
+  const isSettled = (): boolean => {
+    if (fraction < progress.target || fraction !== placedFraction) return false;
+    if (Math.abs(wrapAngle(walk.idleFacing - group.rotation.y)) >= 0.001) return false;
+    return parts.legs.every((leg) => Math.abs(leg.rotation.x) < 0.001);
+  };
+
   return {
     correct(k, n) {
       while (progress.correct < k) progress = advanceWalk(progress, 'correct', n);
-      // A new leg joins a walk still under way: the target simply moves on,
-      // so tapping Next early never blocks or teleports the child.
+      // A new leg joins a walk under way: the target simply moves on.
       speed = speedFor(total / Math.max(1, n), 1.1, 3);
       settle();
     },
     finish(completed) {
       progress = finishWalk(progress, completed);
       const left = (progress.target - fraction) * total;
-      // The remainder is clamped to at most 2.5 s on purpose, even when
-      // no leg was earned: the done card is already up, and a slow lap
-      // behind it reads as the game hanging, not as walking.
+      // Remainder clamped to 2.5 s: a slow lap behind the done card
+      // reads as the game hanging, not as walking.
       if (left > 0) speed = Math.max(speed, speedFor(left, 0.8, 2.5));
       settle();
     },
     update(dt) {
-      // Standing still with legs and facing settled: nothing to place,
-      // so an idle child costs no per-frame work beyond these checks.
-      let legsSettled = true;
-      for (const leg of parts.legs) {
-        if (Math.abs(leg.rotation.x) >= 0.001) legsSettled = false;
-      }
-      const settled =
-        fraction >= progress.target &&
-        fraction === placedFraction &&
-        Math.abs(wrapAngle(walk.idleFacing - group.rotation.y)) < 0.001 &&
-        legsSettled;
-      if (settled) return;
+      // Settled: nothing to place, no per-frame work beyond the checks.
+      if (isSettled()) return;
       const walking = fraction < progress.target;
       if (walking) {
         fraction = Math.min(progress.target, fraction + (speed * dt) / total);
@@ -172,6 +168,10 @@ export function createLevelPlayer(
       const heading = place();
       const wanted = fraction < progress.target ? heading : walk.idleFacing;
       group.rotation.y += wrapAngle(wanted - group.rotation.y) * Math.min(1, dt * 6);
+    },
+    drawOwed: () => teleportOwed || !isSettled(),
+    markDrawn() {
+      teleportOwed = false;
     },
     state() {
       let triangles = 0;

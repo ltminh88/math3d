@@ -4,6 +4,7 @@
 import { InteractionController } from '../../core/input/interaction-controller';
 import { PointerInput } from '../../core/input/pointer-input';
 import type { SceneDisposer } from '../../core/scene-disposer';
+import { createTouchFrameGate } from '../../core/touch-frame-gate';
 import { defineStrings } from '../../i18n/i18n';
 import { FLUENCY_ORDER } from '../../learning/curriculum-tables';
 import { lastRunItems } from '../../learning/last-run-items';
@@ -154,7 +155,9 @@ function openLevelRun(
 }
 
 export function createLevelHostPorts(world: WorldPublicApi): LevelHostPorts {
+  const touchGate = createTouchFrameGate();
   return {
+    touchNeedsFrame: (nowMs) => touchGate.needsFrame(nowMs),
     world,
     renderer: world.renderer,
     saveRendererState: () => saveRendererState(world.renderer),
@@ -167,6 +170,18 @@ export function createLevelHostPorts(world: WorldPublicApi): LevelHostPorts {
       const observer = new ResizeObserver(report);
       observer.observe(canvas.parentElement ?? canvas);
       return () => observer.disconnect();
+    },
+    watchRedraw(onRedraw) {
+      const canvas = world.renderer.domElement;
+      const onVisible = () => {
+        if (document.visibilityState === 'visible') onRedraw();
+      };
+      document.addEventListener('visibilitychange', onVisible);
+      canvas.addEventListener('webglcontextrestored', onRedraw);
+      return () => {
+        document.removeEventListener('visibilitychange', onVisible);
+        canvas.removeEventListener('webglcontextrestored', onRedraw);
+      };
     },
     openRun: (definition, disposer, exit) => openLevelRun(world, definition, disposer, exit),
   };

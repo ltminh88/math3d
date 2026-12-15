@@ -101,3 +101,10 @@ Parallel work is split by folder (see the plan's "Parallel groups"). Levels self
 
 ## Env and secrets
 - Every `.env*` file is git-ignored except `.env.example`. Only the Supabase publishable key goes in client env.
+## Không thôi vẽ trang trong lúc có thể có chạm
+
+Khi trang thôi vẽ lại (bỏ `renderer.render` ở vòng lặp world lúc paused, hoặc bỏ vẽ cảnh chặng khi bảng câu hỏi che kín), Chrome có thể nuốt cú chạm tiếp theo sau một cú kéo: chuỗi kéo bị bộ điều khiển cử chỉ coi là cuộn/fling chưa kết thúc, và `FilterTapSuppression` giữ lại cú chạm kế — trang nhận đủ pointer/touch nhưng không có `mousedown`/`click`, nên nút không phản ứng dù trẻ chạm đúng.
+
+Số đo (spec kéo nối, thả ra ngoài rồi chạm từ, Chromium giả lập điện thoại mobile-pixel — chưa đo trên máy thật, đếm lượt chạm từ không có click / 24): có tạm dừng world ở test hook 7/24; bỏ tạm dừng 0/24; giữ tạm dừng nhưng vẫn vẽ mỗi khung 0/24; đường chơi thật điện thoại dọc 412×780 khi cảnh bỏ vẽ 1/24, ép vẽ luôn 0/24. Trace input cho thấy lượt đỏ có `FilterTapSuppression` và không có `bestTapNode`/`handleGestureEvent`.
+
+Cách kiểm: lặp spec kéo-thả-rồi-chạm ít nhất 24 lượt trên mobile-pixel và đếm lượt không có click; một lượt xanh không đủ kết luận. Mọi tối ưu bỏ vẽ phải giữ trang vẽ trong lúc đang chạm/kéo và một khoảng ngắn sau đó, hoặc chứng minh 0/24 bằng vòng lặp trên.
