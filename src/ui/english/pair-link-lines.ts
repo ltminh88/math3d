@@ -1,12 +1,13 @@
-// Pair link lines: the SVG overlay that draws the workbook-style
-// connector between a word cell and its picture cell in match-pairs. Lines
-// run from the word's right edge to the picture's left edge, so they live in
-// the gap between the two columns and never cover a button's face. The
-// overlay also owns the drag: pointerdown on a word cell starts it, a move
-// past the threshold turns it into a drag, and pointerup drops on the
-// picture under the pointer, or nowhere. Positions come from
-// getBoundingClientRect and are redrawn when the cells move. Tap stays the
-// primary path (WCAG 2.5.7): every cell is a real <button>.
+// Pair link lines: the SVG overlay drawing the workbook-style connector between a
+// word cell and its picture cell, in the gap between the columns so it never covers
+// a button's face. The overlay also owns the drag: pointerdown on a word cell starts
+// it, a move past the threshold turns it into a drag, and pointerup drops on the
+// picture under the pointer, or nowhere. A short slip released back on its own word
+// cell counts as the tap it was meant to be and selects the cell instead. Positions
+// come from getBoundingClientRect, redrawn when cells move. Tap stays the primary
+// path (WCAG 2.5.7): every cell is a real <button>.
+
+import { isSlippedTap } from './pair-link-slip';
 import type {
   DragState,
   DrawnLine,
@@ -37,6 +38,7 @@ export function mountPairLinks(
   const lines: DrawnLine[] = [];
   const flashTimers: ReturnType<typeof setTimeout>[] = [];
   let suppressClick = false;
+  let suppressTimer: ReturnType<typeof setTimeout> | undefined;
   let drag: DragState | null = null;
 
   const newLine = (word: string, picture: string | null, kind: LineKind): DrawnLine => {
@@ -80,12 +82,10 @@ export function mountPairLinks(
 
   const resizeObserver = new ResizeObserver(redraw);
   resizeObserver.observe(columns);
-  // A viewport resize can move the cells without resizing anything (the
-  // panel recentres): redraw against the new positions too.
+  // A viewport resize can move cells without resizing anything: redraw too.
   doc.defaultView?.addEventListener('resize', redraw);
-  // A pressed cell sits 2px lower (:active transform) and slides back when
-  // the match disables it; the line placed at drop follows once that
-  // transform transition ends. Cell size never changes, so no resize fires.
+  // A pressed cell sits 2px lower (:active) and slides back when disabled; the
+  // line placed at drop follows once that transform transition ends.
   const onTransitionEnd = (event: TransitionEvent): void => {
     if (event.propertyName === 'transform') redraw();
   };
@@ -95,6 +95,10 @@ export function mountPairLinks(
   const endDrag = (event: PointerEvent, dropped: boolean): void => {
     if (!drag || event.pointerId !== drag.pointerId) return;
     const { word, moved, line } = drag;
+    const travelPx = Math.max(
+      drag.maxTravelPx,
+      Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY),
+    );
     drag = null;
     doc.removeEventListener('pointermove', onPointerMove);
     doc.removeEventListener('pointerup', onPointerUp);
@@ -102,18 +106,30 @@ export function mountPairLinks(
     if (line) removeLine(line);
     wordButtons.get(word)?.classList.remove('selected');
     if (!moved || !dropped) return;
+    // Still swallow the click after this release, so a slipped tap below
+    // is not toggled straight back off by it.
     suppressClick = true;
-    setTimeout(() => {
+    clearTimeout(suppressTimer);
+    suppressTimer = setTimeout(() => {
       suppressClick = false;
     }, SUPPRESS_CLICK_MS);
+    const own = wordButtons.get(word)?.getBoundingClientRect();
+    if (
+      !wordButtons.get(word)?.disabled &&
+      isSlippedTap(travelPx, { x: event.clientX, y: event.clientY }, own)
+    ) {
+      hooks.onSlippedTap?.(word);
+      return;
+    }
     const target = doc.elementFromPoint(event.clientX, event.clientY);
     const picture = target?.closest('[data-pair-picture]') as HTMLElement | null;
     hooks.onDrop(word, picture?.dataset.pairPicture ?? null);
   };
   const onPointerMove = (event: PointerEvent): void => {
     if (!drag || event.pointerId !== drag.pointerId) return;
-    const moved =
-      Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) > DRAG_THRESHOLD_PX;
+    const travelPx = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY);
+    drag.maxTravelPx = Math.max(drag.maxTravelPx, travelPx);
+    const moved = travelPx > DRAG_THRESHOLD_PX;
     if (!drag.moved && !moved) return;
     if (!drag.moved) {
       drag.moved = true;
@@ -135,7 +151,15 @@ export function mountPairLinks(
       suppressClick = false;
       if (!hooks.isActive() || button.disabled || drag) return;
       const { clientX, clientY, pointerId } = event;
-      drag = { word, pointerId, startX: clientX, startY: clientY, moved: false, line: null };
+      drag = {
+        word,
+        pointerId,
+        startX: clientX,
+        startY: clientY,
+        moved: false,
+        maxTravelPx: 0,
+        line: null,
+      };
       doc.addEventListener('pointermove', onPointerMove);
       doc.addEventListener('pointerup', onPointerUp);
       doc.addEventListener('pointercancel', onPointerCancel);
@@ -168,6 +192,7 @@ export function mountPairLinks(
       doc.defaultView?.removeEventListener('resize', redraw);
       columns.removeEventListener('transitionend', onTransitionEnd);
       for (const timer of flashTimers) clearTimeout(timer);
+      clearTimeout(suppressTimer);
       svg.remove();
     },
   };
