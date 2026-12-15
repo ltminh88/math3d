@@ -28,8 +28,8 @@ function vietnameseHintHtml(question: Question, level: number): string {
     }
     return `<p>${dividend} : ${divisor} = ${quotient}. Mình cùng thử lại nhé!</p>`;
   }
-  return `<p>${hintText(question, level)}</p><div class="stone-groups" aria-label="${question.a} nhóm, mỗi nhóm có ${question.b} viên đá">${Array.from(
-    { length: question.a },
-    () => `<div class="stone-group">${'<i></i>'.repeat(question.b)}</div>`,
+  return `<p>${hintText(question, level)}</p><div class="stone-groups" aria-label="${question.b} nhóm, mỗi nhóm có ${question.a} viên đá">${Array.from(
+    { length: question.b },
+    () => `<div class="stone-group">${'<i></i>'.repeat(question.a)}</div>`,
   ).join('')}</div>`;
 }

@@ -1,6 +1,6 @@
 // Texts of the table-question "groups" form (R188): a short grouped story with a
 // fixed everyday object (own contexts, never copied from the textbook), vi source
-// + en mirror. Mul: a groups of b; div: c things shared into b groups.
+// + en mirror. Mul: b groups of a (a taken b times); div: c things shared into b groups.
 import { defineStrings } from '../i18n/i18n';
 import type { Question } from '../quiz/question-types';
 import { tableTriple } from '../quiz/table-question-forms';

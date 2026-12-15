@@ -59,7 +59,8 @@ export function tableQuestionFingerprint(q: {
 }
 
 /**
- * Which factor is the table (`a` groups of `b`): the filtered table, else a random
+ * Which factor is the table (the first factor of `a × b`, read as a taken b
+ * times): the filtered table, else a random
  * valid one. Moved here from learning-quiz-adapter so the meter orients a fact
  * exactly the way the game does (lesson/daily runs use table 0).
  */

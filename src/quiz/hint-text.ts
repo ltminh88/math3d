@@ -1,4 +1,6 @@
-// Hint ladder text (Vietnamese verbatim): 1 = count groups, 2 = repeated addition,
+// Hint ladder text (Vietnamese verbatim): 1 = count groups, 2 = repeated addition.
+// a × b reads "a taken b times", so the ladder counts b groups of a and adds
+// a repeated b times — the order the textbook introduces multiplication in.
 // anything else (0, 3+) = full worked answer.
 import type { Question } from './question-types';
 
@@ -35,11 +37,11 @@ export function hintText(question: HintQuestion, level: number): string {
   }
   switch (level) {
     case 1:
-      return `Có ${a} nhóm, mỗi nhóm ${b} viên đá. Hãy đếm từng nhóm nhé!`;
+      return `Có ${b} nhóm, mỗi nhóm ${a} viên đá. Hãy đếm từng nhóm nhé!`;
     case 2:
-      return `Cộng các nhóm lại: ${Array(a).fill(b).join(' + ')} = ?`;
+      return `Cộng các nhóm lại: ${Array(b).fill(a).join(' + ')} = ?`;
     default:
       // The product comes from the factors, not `answer`: the asked value varies by form.
-      return `${a} nhóm, mỗi nhóm ${b} viên đá: ${a} × ${b} = ${a * b}. Mình cùng thử lại nhé!`;
+      return `${b} nhóm, mỗi nhóm ${a} viên đá: ${a} × ${b} = ${a * b}. Mình cùng thử lại nhé!`;
   }
 }

@@ -120,7 +120,14 @@ function hintLadder(m) {
   for (const a of m.Ha)
     for (let b = 1; b <= 10; b++) {
       const q = m.ll(a, b, 'practice', rng);
-      rows.push({ id: q.id, hints: [1, 2, 3].map((lvl) => m.tg(q, lvl)) });
+      // Deliberate divergence: a × b is "a taken b times" (b groups of a, the
+      // textbook order); the original counted a groups of b. Only roles swap.
+      const hints = [
+        `Có ${b} nhóm, mỗi nhóm ${a} viên đá. Hãy đếm từng nhóm nhé!`,
+        `Cộng các nhóm lại: ${Array(b).fill(a).join(' + ')} = ?`,
+        `${b} nhóm, mỗi nhóm ${a} viên đá: ${a} × ${b} = ${a * b}. Mình cùng thử lại nhé!`,
+      ];
+      rows.push({ id: q.id, hints });
     }
   return rows;
 }
