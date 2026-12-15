@@ -124,9 +124,7 @@ describe('M1 second situations: signs', () => {
       for (const n of shown) expect(allowed.has(n), `${text} — ${n}`).toBe(true);
       if (firstMustBeOperand)
         expect(shown[0]).toBe(
-          item.story.key.startsWith('chooseSignTwoStoryMul')
-            ? Number(item.story.params?.x)
-            : exprNums[0],
+          item.story.key.startsWith('chooseSignTwoStoryMul') ? exprNums[1] : exprNums[0],
         );
     };
     for (const item of singles.slice(0, 60)) check(item, false);

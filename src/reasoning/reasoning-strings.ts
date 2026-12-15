@@ -41,7 +41,7 @@ const vi = {
   patternNext: 'Các số xếp theo một quy luật. Tìm số còn thiếu nhé: {terms}',
   exprValue: 'Tính giá trị của biểu thức: {text}',
   exprStoryEat: 'Mẹ mua {n} túi, mỗi túi có {p} {item}. Cả nhà đã ăn {e} {item}.',
-  // Phase 02: the same n × p − e as boxes, not bags.
+  // The same p × n − e as bags, in boxes.
   exprStoryBox: 'Mẹ mua {n} hộp, mỗi hộp có {p} {item}. Cả nhà đã ăn {e} {item}.',
   exprStoryShare:
     'Lớp 3A có {a} {item}, lớp 3B có {b} {item}. Hai lớp gộp lại rồi chia đều cho {n} nhóm.',

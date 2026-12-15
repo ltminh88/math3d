@@ -1,3 +1,4 @@
+// Re-pinned for multiplication order: expr-from-story and unknown-add-sub-wp read amount × count; nothing else moves.
 // Seed digests of every catalog skill outside the arithmetic family (English excluded:
 // itemForSkill has no English branch). Measured on the Phase 8 branch before Math plan
 // Phase 9; a phase that adds a form to one of these skills re-pins it on purpose.
