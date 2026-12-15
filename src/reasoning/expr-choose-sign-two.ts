@@ -33,6 +33,7 @@ const OP_NAME: Record<Sign, 'Add' | 'Sub' | 'Mul' | 'Div'> = {
 
 export function twoBlanks(rng: Rng, tier: SkillTier, story: boolean) {
   let nums = [4, 5, 3];
+  let shown = story ? [4, 3, 5] : [4, 5, 3];
   let ops: Sign[] = ['+', '×'];
   let target = 19;
   // The two signs are drawn ONCE before the retry loop (same reason as in
@@ -65,17 +66,25 @@ export function twoBlanks(rng: Rng, tier: SkillTier, story: boolean) {
     if (tryOps[0] === ':') divResults.push(parts[0] as number);
     if (tryOps[1] === ':') divResults.push(isProduct(tryOps[0]) ? value : (parts[0] as number));
     if (story && divResults.some((d) => d < 2)) continue;
-    if (allCombos(2).filter((c) => near(evaluate(tryNums, c).value, value)).length !== 1) continue;
-    [nums, ops, target] = [tryNums, tryOps, value];
+    // A story's box group reads per-box ? boxes (amount taken × times), so
+    // the displayed numbers swap that pair; the bare form keeps its order.
+    // Uniqueness is checked on the numbers the child actually sees.
+    const tryShown = [...tryNums];
+    if (story && tryOps[0] === '×')
+      [tryShown[0], tryShown[1]] = [tryNums[1] as number, tryNums[0] as number];
+    else if (story && tryOps[1] === '×' && !isProduct(tryOps[0]))
+      [tryShown[1], tryShown[2]] = [tryNums[2] as number, tryNums[1] as number];
+    if (allCombos(2).filter((c) => near(evaluate(tryShown, c).value, value)).length !== 1) continue;
+    [nums, shown, ops, target] = [tryNums, tryShown, tryOps, value];
     break;
   }
   const ltrAt = (k: number, s: Sign): boolean =>
-    SIGNS.some((o) => near(leftToRight(nums, k === 0 ? [s, o] : [o, s]), target));
+    SIGNS.some((o) => near(leftToRight(shown, k === 0 ? [s, o] : [o, s]), target));
   const tag =
     (k: number) =>
     (s: Sign): Misconception =>
       ltrAt(k, s) ? 'left-to-right' : 'sign-mismatch';
-  const text = `${nums[0]} ? ${nums[1]} ? ${nums[2]} = ${target}`;
+  const text = `${shown[0]} ? ${shown[1]} ? ${shown[2]} = ${target}`;
   if (!story) {
     return reasoningItem(ID, tier, ref('chooseSignTwo', { text }), [
       signStep('askSignFirst', ops[0] as Sign, tag(0)),

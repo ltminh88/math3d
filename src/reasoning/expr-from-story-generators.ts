@@ -1,5 +1,5 @@
 // A story told as one expression (KNTT T1 B38, B42): Mum buys n bags of p and the family
-// eats e (n × p − e); tier 3 pools two friends' or two classes' things and shares them out,
+// eats e (p × n − e); tier 3 pools two friends' or two classes' things and shares them out,
 // (a + b) : n.
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import { childCap } from './child-noun-caps';
@@ -69,16 +69,16 @@ export const exprFromStory: ReasoningGenerator = (rng, tier) => {
   const left = numberStep(ref('askLeftOver', { item }), n * p - e);
   const steps =
     tier === 1
-      ? [numberStep(ref('askPart', { text: `${n} × ${p}` }), n * p), left]
+      ? [numberStep(ref('askPart', { text: `${p} × ${n}` }), n * p), left]
       : [
           expressionChoiceStep(
             rng,
             pickExpr,
-            `${n} × ${p} − ${e}`,
+            `${p} × ${n} − ${e}`,
             [
               { value: `${n} + ${p} − ${e}`, misconception: 'add-instead-of-times' },
-              { value: `${n} × ${p} + ${e}`, misconception: 'wrong-step' },
-              { value: `${n} × ${p}`, misconception: 'one-step-only' },
+              { value: `${p} × ${n} + ${e}`, misconception: 'wrong-step' },
+              { value: `${p} × ${n}`, misconception: 'one-step-only' },
             ],
             { dropEqualValue: true },
           ),

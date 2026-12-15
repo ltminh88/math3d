@@ -58,6 +58,25 @@ export const twa = defineStrings('wrongAnswer', {
       'Bạn trừ {a} rồi, nhưng phải cộng {a} mới đúng. Mình cộng thêm {a} rồi thử lại nhé.',
     unknownForgotDivide:
       'Bạn tính xong {a} cộng {b} rồi, còn phải chia cho {n} nữa. Mình chia {p} cho {n} rồi thử lại nhé.',
+    // Word-problem forms of the two above: the story packs b bags of c each
+    // (or shares between n friends, q each), so the multiplication reads
+    // amount taken × times. Same sentences, factors swapped.
+    unknownWrongInverseDivShareSubWp:
+      'Bạn lấy {q} trừ {n} rồi. Muốn tìm số ở dấu ?, mình làm phép nhân: lấy {q} nhân {n} nhé.',
+    unknownWrongInverseDivShareAddWp:
+      'Bạn cộng {n} với {q} rồi. Muốn tìm số ở dấu ?, mình làm phép nhân: lấy {q} nhân {n} nhé.',
+    unknownGivenNumberDivShareWp:
+      'Số {q} là thương, bạn còn phải nhân {q} với {n}. Mình thử lấy {q} nhân {n} xem bằng mấy nhé.',
+    unknownGivenDivisorShareWp:
+      'Bạn điền số {n} rồi, nhưng {n} là số đã cho trong đề. Mình thử lấy {q} nhân {n} xem bằng mấy nhé.',
+    unknownPartAddInsteadWp:
+      'Bạn cộng {b} với {c} rồi, nhưng chỗ này cần phép nhân. Mình thử lấy {c} nhân {b} xem bằng mấy nhé.',
+    unknownPartSubInsteadWp:
+      'Bạn lấy {b} trừ {c} rồi, nhưng chỗ này cần phép nhân. Mình thử lấy {c} nhân {b} xem bằng mấy nhé.',
+    unknownPartUsedAWp:
+      'Bạn dùng số {a} rồi. Vế phải chỉ có {b} và {c}, mình thử lấy {c} nhân {b} nhé.',
+    unknownForgotStepWp:
+      'Bạn tính xong {c} nhân {b} rồi, còn phải cộng {a} nữa. Mình cộng thêm {a} rồi thử lại nhé.',
     unknown1Fallback: 'Bạn thử thay số vừa tìm vào dấu ? xem hai bên có bằng nhau không nhé.',
     // Nhóm 2 — bài toán hai bước (wp-times-then-sub / wp-divide-then-sub)
     wp2Step0AddInstead:
@@ -382,6 +401,21 @@ export const twa = defineStrings('wrongAnswer', {
     unknownForgotStepSub: 'You took away {a}, but you need to add {a}. Add {a}, then try again.',
     unknownForgotDivide:
       'You worked out {a} plus {b}; now divide by {n} as well. Divide {p} by {n}, then try again.',
+    unknownWrongInverseDivShareSubWp:
+      'You took {n} away from {q}. To find the number at ?, multiply: try {q} times {n}.',
+    unknownWrongInverseDivShareAddWp:
+      'You added {n} and {q}. To find the number at ?, multiply: try {q} times {n}.',
+    unknownGivenNumberDivShareWp:
+      '{q} is the quotient; you still need to multiply {q} by {n}. Try {q} times {n} and see what you get.',
+    unknownGivenDivisorShareWp:
+      'You wrote {n}, but {n} is already in the question. Try {q} times {n} and see what you get.',
+    unknownPartAddInsteadWp:
+      'You added {b} and {c}, but this part needs a multiplication. Try {c} times {b} and see what you get.',
+    unknownPartSubInsteadWp:
+      'You took {c} away from {b}, but this part needs a multiplication. Try {c} times {b} and see what you get.',
+    unknownPartUsedAWp: 'You used {a}. The right side only has {b} and {c}; try {c} times {b}.',
+    unknownForgotStepWp:
+      'You worked out {c} times {b}; now add {a} as well. Add {a}, then try again.',
     unknown1Fallback: 'Try your number in place of ? and check whether both sides are equal.',
     wp2Step0AddInstead:
       'You added {a} and {n}, but {n} times as many means multiply. Try {a} times {n} and see what you get.',

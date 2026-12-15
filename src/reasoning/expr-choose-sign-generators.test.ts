@@ -74,7 +74,10 @@ describe('expr-choose-sign', () => {
           expect(v >= 0 && v <= 100, `${where}: ${v}`).toBe(true);
         if (tier === 1) {
           expect(nums[0], where).toBeLessThanOrEqual(20);
-          expect(nums[1], where).toBeLessThanOrEqual(5);
+          // A multiplication story reads per-box ? boxes, so the factor
+          // capped at 5 is the first displayed number there.
+          const capped = item.story.key === 'chooseSignStoryMul' ? nums[0] : nums[1];
+          expect(capped, where).toBeLessThanOrEqual(5);
           expect(target, where).toBeLessThanOrEqual(50);
         }
         const sols = solutions(nums, target);

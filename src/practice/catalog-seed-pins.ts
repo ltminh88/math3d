@@ -52,7 +52,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'pattern-skip-count': 'b78809d8',
   'expr-order': '2017dfa3',
   'expr-brackets': '401adf3a',
-  'expr-from-story': 'c37ff0ef',
+  'expr-from-story': '12e276cf',
   'choose-all-correct': '50433e2f',
   'tf-explain': 'aedc1089',
   'wp-difference-compare': 'bb3b7230',
@@ -77,7 +77,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'meas-area-rect': '0e066df1',
   'meas-area-square': '989d23e1',
   'meas-wp-fence': 'bc32903a',
-  'unknown-add-sub-wp': 'a91457ad',
+  'unknown-add-sub-wp': 'f0ce2a33',
   'unknown-mul-div-wp': '858f94d4',
   'geo-midpoint-length': '5cfe02cf',
   'wp-times-then-sub': 'd8f6b49e', // owner-range table: named child holds at most 40

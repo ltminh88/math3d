@@ -28,7 +28,9 @@ const SINGLE_STORY_KEY: Record<Sign, string> = {
 
 /** One-line story for a single blank; `text` rides along for the explainer. */
 function singleStoryRef(rng: Rng, op: Sign, a: number, b: number, c: number): PromptRef {
-  const text = `${a} ? ${b} = ${c}`;
+  // The story packs a boxes of b each, so the calculation reads b ? a:
+  // the amount taken before the number of times it is taken.
+  const text = op === '×' ? `${b} ? ${a} = ${c}` : `${a} ? ${b} = ${c}`;
   // The ×/: stories pack the noun into a box, so they draw from
   // BOX_NOUNS (no flowers, books or balls in a box); +/− stories keep GROUP_NOUNS.
   // A +/− story is one child's: the noun is one a child holds the bigger number of.
@@ -74,7 +76,9 @@ export function singleBlank(rng: Rng, tier: SkillTier, story: boolean) {
     // cap the box count at 20 for the story form.
     if (story && tier === 2 && op === '×' && a > 20) continue;
     if (story && tier === 2 && op === ':' && c > 20) continue;
-    if (allCombos(1).filter(([s]) => near(apply(a, s as Sign, b), c)).length !== 1) continue;
+    const shown: [number, number] = story && op === '×' ? [b, a] : [a, b];
+    if (allCombos(1).filter(([s]) => near(apply(shown[0], s as Sign, shown[1]), c)).length !== 1)
+      continue;
     const storyRef = story
       ? singleStoryRef(rng, op, a, b, c)
       : ref('chooseSign', { text: `${a} ? ${b} = ${c}` });
