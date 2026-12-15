@@ -8,7 +8,8 @@ import { hintText } from './hint-text';
 // golden traces (picker-seed-*.json, stats-update.json trace) no longer describe runtime code and
 // are kept only as the record of the original. The 30-entry reload cap of stats-update.json is
 // still asserted as legacy v1 compatibility in src/save/save-storage.golden.test.ts. The hint
-// ladder is unchanged and stays golden-exact.
+// ladder deliberately diverges from the original (a × b counts b groups of a, and rung 2 at
+// b = 1 states the times-one rule); its golden file is generated that way and stays exact.
 describe('quiz golden traces', () => {
   it('hintText reproduces the ladder for every fact', () => {
     const golden = loadGoldenTrace<unknown[]>('hint-ladder.json');

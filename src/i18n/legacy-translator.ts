@@ -45,6 +45,11 @@ const STONE_GROUP_RULES: ReadonlyArray<readonly [RegExp, (...m: string[]) => str
 // Hint sentence patterns, applied after the stone-group rules.
 const SENTENCE_RULES: ReadonlyArray<readonly [RegExp, string]> = [
   [/Cộng các nhóm lại: ([\d +]+) = \?/g, 'Add the groups: $1 = ?'],
+  // The times-one rule at rung 2 (ruleTimesOne's English wording, verbatim).
+  [
+    /(\d+) × 1 nghĩa là (\d+) được lấy 1 lần\. Lấy đúng 1 lần thì được bao nhiêu nhỉ\?/g,
+    '$1 × 1 means $2 taken once. Taken just once, how much is it?',
+  ],
   // The two new table-question forms: their hints are guidance only, so the
   // English rules translate the whole sentence (numbers included).
   [

@@ -26,8 +26,16 @@ const textOf = (html: string) => /<p>(.*?)<\/p>/.exec(html)?.[1];
 describe('daily / lesson hints in English', () => {
   it('translates the old multiplication hint the way the bridge quiz does', async () => {
     const hint = await loadHints('en');
-    expect(textOf(hint(mul, 2))).toBe('Add the groups: 4 + 4 + 4 = ?');
-    expect(hint(mul, 1)).toContain('aria-label="3 groups of 4 stones"');
+    expect(textOf(hint(mul, 2))).toBe('Add the groups: 3 + 3 + 3 + 3 = ?');
+    expect(hint(mul, 1)).toContain('aria-label="4 groups of 3 stones"');
+  });
+
+  it('translates the times-one rule at rung 2 when b is 1', async () => {
+    const hint = await loadHints('en');
+    const timesOne = { ...base, factKey: 'mul:7x1', a: 7, b: 1, answer: 7 } as Question;
+    expect(textOf(hint(timesOne, 2))).toBe(
+      '7 × 1 means 7 taken once. Taken just once, how much is it?',
+    );
   });
 
   it('translates the which-fact and compare-sign hints', async () => {
@@ -54,9 +62,9 @@ describe('daily / lesson hints in Vietnamese', () => {
     const groups = (n: number, per: number) =>
       `<div class="stone-groups" aria-label="${n} nhóm, mỗi nhóm có ${per} viên đá">${`<div class="stone-group">${'<i></i>'.repeat(per)}</div>`.repeat(n)}</div>`;
     expect(hint(mul, 1)).toBe(
-      `<p>Có 3 nhóm, mỗi nhóm 4 viên đá. Hãy đếm từng nhóm nhé!</p>${groups(3, 4)}`,
+      `<p>Có 4 nhóm, mỗi nhóm 3 viên đá. Hãy đếm từng nhóm nhé!</p>${groups(4, 3)}`,
     );
-    expect(hint(mul, 2)).toBe(`<p>Cộng các nhóm lại: 4 + 4 + 4 = ?</p>${groups(3, 4)}`);
+    expect(hint(mul, 2)).toBe(`<p>Cộng các nhóm lại: 3 + 3 + 3 + 3 = ?</p>${groups(4, 3)}`);
     expect(hint(whichFact, 2)).toBe(
       '<p>Tính cả ba phép rồi so với 12 nhé! Chỉ có một phép bằng 12 thôi.</p>',
     );

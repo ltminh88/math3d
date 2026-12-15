@@ -59,9 +59,9 @@ export function tableQuestionFingerprint(q: {
 }
 
 /**
- * Which factor is the table (`a` groups of `b`): the filtered table, else a random
- * valid one. Moved here from learning-quiz-adapter so the meter orients a fact
- * exactly the way the game does (lesson/daily runs use table 0).
+ * Which factor is the table (the first factor of `a × b`, a taken b times): the
+ * filtered table, else a random valid one. Moved here from learning-quiz-adapter
+ * so the meter orients a fact exactly as the game does (lesson/daily: table 0).
  */
 export function orientTableFact(key: FactKey, table: number, rng: Rng): [number, number] {
   const parsed = parseFactKey(key);

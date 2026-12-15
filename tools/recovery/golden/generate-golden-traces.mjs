@@ -1,7 +1,6 @@
 #!/usr/bin/env node
-// Runs the ORIGINAL pure functions (via original-pure-harness.cjs) and writes golden JSON traces
-// to tests/parity/golden/. Output is byte-identical across reruns (fixed seeds, fixed clock).
-// Usage: node tools/recovery/golden/generate-golden-traces.mjs [--check]
+// Runs the ORIGINAL pure functions (via original-pure-harness.cjs), writes golden JSON traces
+// to tests/parity/golden/ (byte-identical reruns). Usage: node <this file> [--check]
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -120,7 +119,16 @@ function hintLadder(m) {
   for (const a of m.Ha)
     for (let b = 1; b <= 10; b++) {
       const q = m.ll(a, b, 'practice', rng);
-      rows.push({ id: q.id, hints: [1, 2, 3].map((lvl) => m.tg(q, lvl)) });
+      // Deliberate divergence: a × b is "a taken b times" (b groups of a, the
+      // textbook order); the original counted a groups of b. So the original
+      // tg() still runs, on the role-swapped question; only two hand fixes:
+      // rung 3's equation back to a × b, and rung 2 at b = 1 stating the
+      // times-one rule (one group has nothing to add).
+      const hints = [1, 2, 3].map((lvl) => m.tg({ ...q, a: b, b: a }, lvl));
+      hints[2] = hints[2].replace(`${b} × ${a} =`, `${a} × ${b} =`);
+      if (b === 1)
+        hints[1] = `${a} × 1 nghĩa là ${a} được lấy 1 lần. Lấy đúng 1 lần thì được bao nhiêu nhỉ?`;
+      rows.push({ id: q.id, hints });
     }
   return rows;
 }

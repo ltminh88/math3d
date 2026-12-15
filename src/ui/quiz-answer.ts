@@ -24,6 +24,7 @@ import { practiceCoinReward } from './practice-coin-gate';
 import { connectedStore, flushProgress, recordQuizQuestion } from './progress-sync';
 import { correctFeedbackText, showQuizRewardPop, tq } from './quiz-answer-feedback';
 import { wordProblemHint, wordProblemWrong } from './quiz-word-problem-strings';
+import { stoneGroupsHtml } from './stone-groups-html';
 import { bump, showToast } from './toast-and-persist';
 
 /** Rungs on the hint ladder; once the last is up the hint button closes instead of repeating it. */
@@ -43,7 +44,7 @@ export function renderHint(): void {
     return;
   }
   area.innerHTML = translateLongText(
-    `<p>${hintText(question, gameState.hintLevel)}</p>${stoneGroupsHtml(question)}`,
+    `<p>${hintText(question, gameState.hintLevel)}</p>${hintStoneGroupsHtml(question)}`,
   );
 }
 
@@ -59,12 +60,9 @@ export function lockHintButton(): void {
  * straight at the answer (one of the which-fact choices; the compare-sign
  * result). Their hint text guides the computation instead.
  */
-function stoneGroupsHtml(question: NonNullable<typeof gameState.question>): string {
+function hintStoneGroupsHtml(question: NonNullable<typeof gameState.question>): string {
   if (question.form === 'which-fact' || question.form === 'compare-sign') return '';
-  return `<div class="stone-groups" aria-label="${question.a} nhóm, mỗi nhóm có ${question.b} viên đá">${Array.from(
-    { length: question.a },
-    () => `<div class="stone-group">${'<i></i>'.repeat(question.b)}</div>`,
-  ).join('')}</div>`;
+  return stoneGroupsHtml(question.b, question.a);
 }
 
 function nextButtonLabel(): string {
