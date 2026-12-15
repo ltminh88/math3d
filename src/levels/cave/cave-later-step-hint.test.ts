@@ -32,7 +32,7 @@ function wantLater(c: CaveChamber): string | null | undefined {
     }
     case 'exprStoryEat':
     case 'exprStoryBox':
-      return done !== null ? `${done} − ${p.e}` : `${p.n} × ${p.p} − ${p.e}`;
+      return done !== null ? `${done} − ${p.e}` : `${p.p} × ${p.n} − ${p.e}`;
     case 'exprStoryShare':
     case 'exprStoryShareFriends':
       return `(${p.a} + ${p.b}) : ${p.n}`;
@@ -62,6 +62,27 @@ const AFFECTED: Readonly<Record<string, readonly number[]>> = {
 };
 
 describe('cave rung 3 on a later step', () => {
+  it('expr-from-story first step reads per-bag × bags (vi and en)', () => {
+    let checked = 0;
+    for (const lang of ['vi', 'en'] as const) {
+      setLanguage(lang);
+      for (const box of [1, 3])
+        for (let seed = 0; seed < 200; seed++) {
+          const c = chamber('expr-from-story', box, seed);
+          if (!['exprStoryEat', 'exprStoryBox'].includes(c.item.story.key)) continue;
+          const p = c.item.story.params as Record<string, number>;
+          const text = caveHintText(cs, 3, c, 0);
+          const where = `${lang} box${box} s${seed} ${c.item.story.key}: ${text}`;
+          expect(text, where).toContain(`${p.p} × ${p.n}`);
+          if (p.n !== p.p) {
+            expect(text, where).not.toContain(`${p.n} × ${p.p}`);
+            checked++;
+          }
+        }
+    }
+    expect(checked).toBeGreaterThan(300);
+  });
+
   it('never presents the first calculation again after the first step (vi and en)', () => {
     for (const lang of ['vi', 'en'] as const) {
       setLanguage(lang);

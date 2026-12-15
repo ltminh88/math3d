@@ -39,11 +39,11 @@ export const LATER_STEP: Readonly<
   },
   exprStoryEat: {
     ask: 'askLeftOver',
-    build: (p, done) => (done !== null ? `${done} − ${p.e}` : `${p.n} × ${p.p} − ${p.e}`),
+    build: (p, done) => (done !== null ? `${done} − ${p.e}` : `${p.p} × ${p.n} − ${p.e}`),
   },
   exprStoryBox: {
     ask: 'askLeftOver',
-    build: (p, done) => (done !== null ? `${done} − ${p.e}` : `${p.n} × ${p.p} − ${p.e}`),
+    build: (p, done) => (done !== null ? `${done} − ${p.e}` : `${p.p} × ${p.n} − ${p.e}`),
   },
   exprStoryShare: { ask: 'askEach', build: (p) => `(${p.a} + ${p.b}) : ${p.n}` },
   exprStoryShareFriends: { ask: 'askEachFriend', build: (p) => `(${p.a} + ${p.b}) : ${p.n}` },
