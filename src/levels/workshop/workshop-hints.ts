@@ -19,7 +19,6 @@ const PERIMETER = new Set([
   'askHalfPerim',
   'askWidth',
   'askPerimRect',
-  'askSide',
   'askPerimSquare',
   'askFence',
   'askPerimM',
@@ -55,6 +54,7 @@ const ref = (key: string, params?: PromptRef['params']): PromptRef =>
 
 function rule(item: WorkshopHintItem, promptKey: string): PromptRef {
   if (item.scene.kind === 'length-ladder') return ref('h2Ladder');
+  if (promptKey === 'askSide') return ref('h2SquareSide');
   if (PERIMETER.has(promptKey)) return ref('h2Perim');
   if (/Area|CellCount|YellowSide|PaperSide/.test(promptKey))
     return ref(item.scene.kind === 'cells' ? 'h2AreaCount' : 'h2AreaRect');
