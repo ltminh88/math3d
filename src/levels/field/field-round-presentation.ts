@@ -32,14 +32,15 @@ export function createEquationLabel(
     show(suffix: string, solved = false): void {
       const at = view.worldOf('front');
       const { round, grid } = current();
-      // A missing-factor round shows its question ("3 × ? = 12") until it is solved; the
-      // round's own factors, not the grid's, so a turn never changes the question.
+      // A missing-factor round shows its question ("4 × ? = 12" for 3 rows of 4) until it
+      // is solved; the round's own factors, not the grid's, so a turn never changes it.
+      // Written plants-per-row × rows, the textbook order for "rows of plants".
       const text =
         round.type === 'missing' && !solved
           ? round.missingFactor === round.rows
-            ? `? × ${round.cols} = ${round.total}`
-            : `${round.rows} × ? = ${round.total}`
-          : `${grid.rows} × ${grid.cols}${suffix}`;
+            ? `${round.cols} × ? = ${round.total}`
+            : `? × ${round.rows} = ${round.total}`
+          : `${grid.cols} × ${grid.rows}${suffix}`;
       labels.set(at && shown ? [{ text, at, anchor: 'top' }] : []);
     },
   };

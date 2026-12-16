@@ -52,7 +52,7 @@ function equationOptions(rows: number, cols: number, rng: Rng): EquationOption[]
     { id: 'rc', label: `${rows} × ${cols}`, value: rows * cols, correct: true },
     { id: 'cr', label: `${cols} × ${rows}`, value: rows * cols, correct: true },
     { id: 'sum', label: `${rows} + ${cols}`, value: rows + cols, correct: false },
-    { id: 'more', label: `${rows} × ${cols + 1}`, value: rows * (cols + 1), correct: false },
+    { id: 'more', label: `${cols + 1} × ${rows}`, value: rows * (cols + 1), correct: false },
   ];
   return shuffle(rng, options);
 }

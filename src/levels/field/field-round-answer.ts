@@ -24,8 +24,8 @@ export function mountRoundAnswer(
   if (round.type === 'missing') {
     const equation =
       round.missingFactor === round.rows
-        ? `? × ${round.cols} = ${round.total}`
-        : `${round.rows} × ? = ${round.total}`;
+        ? `${round.cols} × ? = ${round.total}`
+        : `? × ${round.rows} = ${round.total}`;
     hud.setPrompt(tf('missingPrompt', { equation }), tipWithKeys('', 'toolsKeysTip'));
     return mountNumberPad(hud.body, on.missing);
   }
