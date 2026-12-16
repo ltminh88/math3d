@@ -1,7 +1,8 @@
 // R35 lane 3 — group 10 (division with remainder): both steps are main steps.
 // The hard rule is asserted: at the remainder step, a remainder ≥ the divisor is
 // always diagnosed first — even when the wrong number also equals the quotient.
-import { describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test } from 'vitest';
+import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { StepAnswer } from '../reasoning/reasoning-step-answers';
@@ -10,6 +11,8 @@ import { itemForSkill } from './item-for-skill';
 import type { PracticeItem } from './practice-scene';
 import { explainWrongAnswer } from './wrong-answer-explanation';
 import { twa } from './wrong-answer-strings';
+
+afterEach(() => setLanguage('vi'));
 
 const remItem = (
   skillId: string,
@@ -262,5 +265,15 @@ describe('explainWrongAnswer — group 10 remainder', () => {
         }
       }
     }
+  });
+
+  test('the swapped boxes/leftover hints read clearly in English', () => {
+    setLanguage('en');
+    expect(twa('remFloorBoxesRemainder', { per: 5 })).toBe(
+      'You wrote the leftover where the number of boxes goes. The number of boxes is how many times you can pack 5 — try again.',
+    );
+    expect(twa('remFloorLeftQuotient')).toBe(
+      'You wrote the number of boxes where the leftover goes. The leftover is what did not fit — try again.',
+    );
   });
 });

@@ -480,9 +480,9 @@ export const twa = defineStrings('wrongAnswer', {
     remFloorBoxesOneLess:
       'You stopped one box too early. Check whether there are still enough for one more box of {per}.',
     remFloorBoxesRemainder:
-      'You put the leftover number in the boxes box. The boxes are how many times you can pack {per}.',
+      'You wrote the leftover where the number of boxes goes. The number of boxes is how many times you can pack {per} — try again.',
     remFloorLeftQuotient:
-      'You put the number of boxes in the leftover box. The leftover is what did not fit — try again.',
+      'You wrote the number of boxes where the leftover goes. The leftover is what did not fit — try again.',
     remFloorLeftTooBig: 'A leftover of {w} still fills another box of {per}. Pack one more box.',
     remFloorPickTooBig:
       'You packed one box too few. The leftover still fills another box — try again.',
