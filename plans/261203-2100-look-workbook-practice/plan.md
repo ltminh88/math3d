@@ -1,7 +1,7 @@
 ---
 title: "Vở bài tập LOOK 1: luyện tập theo từng bài"
 description: "Sách riêng look-wb (21 chặng: Starter, 12 bài, 6 ôn, 2 Starters), mở theo bài LOOK đã qua, 4 dạng bài mới chạm được trên iPad, mã lưu M3D9, gói vở bài tập có mật khẩu"
-status: in-progress
+status: completed
 priority: P2
 effort: 14.5d
 branch: main
@@ -29,7 +29,7 @@ mỗi bài của vở: Words, Grammar, Reading, Grammar, Phonics, Value.
 | 3 | [Nội dung tự viết cho 21 chặng](phase-03-workbook-own-content.md) | B muse-min | ngân hàng câu ∥ 0; kịch bản sau 1 + 2 | 3d | done (#168, #191); hoãn: read-and-draw, colour-by-text, value check, cặp hoa/thường; bỏ 12 truyện xếp tranh (Q33) |
 | 4 | [Tìm chữ + ghép câu về mình](phase-04-word-search-sentence-builder.md) | reviewer | 2 | 2.5d | done (#167) |
 | 5 | [Gói vở bài tập](phase-05-workbook-pack.md) | reviewer | 1, 3; server gói | 3d | done (#206, #195; gói lên prod theo plan 261207-2100) |
-| 6 | [Âm thanh, parity, tài liệu](phase-06-audio-parity-docs.md) | reviewer (muse-88 nếu đã có hạn mức) | 3, 4, 5 | 1d | partial: clip #172, tài liệu xong; còn kiểm parity cho widget vở bài tập + thẻ ở trang chủ |
+| 6 | [Âm thanh, parity, tài liệu](phase-06-audio-parity-docs.md) | reviewer (muse-88 nếu đã có hạn mức) | 3, 4, 5 | 1d | done (#278: kịch bản parity `workbook`; thẻ trang chủ không tồn tại, ảnh từng widget bỏ có lý do ghi ở phase-06) |
 
 Thứ tự từng làn:
 - Lane A (7d): **1 → 2 → 4 → 6** (âm thanh).
