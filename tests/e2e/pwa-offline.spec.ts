@@ -14,6 +14,7 @@ import {
   SLOW_TEST_MS,
   waitForStoreBoot,
 } from './legacy-live-save-fixtures';
+import { passParentPin } from './save-code-pin-helper';
 import { readTableQuestionAnswer } from './table-question-parser';
 
 test.use({ locale: 'vi-VN' });
@@ -182,6 +183,7 @@ test('a save code imports while offline and survives a reload', async ({ page, c
   await page.locator('#import-save-code').click();
   await page.locator('#save-code-input').fill(liveCode);
   await page.locator('#save-code-confirm').click();
+  await passParentPin(page);
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
   await expectHud(page, QUEST_COMPLETE_HUD);
   await page.reload();

@@ -10,6 +10,7 @@ import {
   waitDialogSettled,
   waitForStoreBoot,
 } from './legacy-live-save-fixtures';
+import { passParentPin } from './save-code-pin-helper';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
@@ -203,6 +204,7 @@ test('an M3D5 code imports with the same items worn', async ({ page }) => {
   await page.locator('#import-save-code').click();
   await page.locator('#save-code-input').fill(code);
   await page.locator('#save-code-confirm').click();
+  await passParentPin(page);
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
   await page.locator('#play').click();
   await expect(page.locator('body')).toHaveClass(/playing/);

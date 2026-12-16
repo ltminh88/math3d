@@ -1,5 +1,7 @@
-// Save codes in the UI: "Nhập mã lưu" on the start screen (paste -> confirm overwrite when there
-// is progress -> import) and "Xuất mã lưu" in settings (code + copy button). Export writes M3D8
+// Save codes in the UI: "Nhập mã lưu" on the start screen (paste -> parent PIN -> confirm
+// overwrite when there is progress -> import) and "Xuất mã lưu" in settings (code + copy
+// button). Importing resets the per-day counters, so a parent must pass the PIN gate first;
+// cancelling it returns to the paste box with the code untouched. Export writes M3D8
 // (levels, cosmetics, skills, stage stars, daily fields and the exporting child); import also
 // takes old M3D1–M3D7 codes and always lands in the child playing now (a code exported by the
 // other child asks first). A bad code never touches the store; the error is shown in the dialog.
@@ -7,10 +9,8 @@ import '../styles/save-code-dialog.css';
 import { appSettings } from '../store/app-settings';
 import {
   type DecodedSaveCode,
-  decodeSaveCode,
   encodeSaveCodeCurrent,
   importOfDecodedSaveCode,
-  SaveCodeError,
 } from '../store/save-code-codec';
 import { learnerOf } from '../store/save-schema';
 import { closeDialog, openDialog } from './dialog';
@@ -19,7 +19,9 @@ import { byId, icon } from './icons';
 import { tp } from './profile-picker-strings';
 import { connectedStore, factCountsView, flushProgress, replaceAllProgress } from './progress-sync';
 import { renderProgress } from './render-progress';
-import { saveCodeErrorText, ts } from './save-code-strings';
+import { openSaveCodePin } from './save-code-pin-dialog';
+import { decodeSaveCodeAfterPin } from './save-code-pin-gate';
+import { ts } from './save-code-strings';
 import { openSettings } from './settings-dialog';
 import { showToast } from './toast-and-persist';
 
@@ -84,15 +86,19 @@ function confirmOverwrite(decoded: DecodedSaveCode, draft: string): void {
 
 function submitImport(): void {
   const draft = byId<HTMLTextAreaElement>('save-code-input').value;
-  let decoded: DecodedSaveCode;
-  try {
-    decoded = decodeSaveCode(draft);
-  } catch (err) {
-    showError(saveCodeErrorText(err instanceof SaveCodeError ? err.reason : 'payload'));
-    return;
-  }
-  if (hasProgress() || fromOtherChild(decoded)) confirmOverwrite(decoded, draft);
-  else void applyImport(decoded, draft);
+  openSaveCodePin({
+    onPassed: () => {
+      const result = decodeSaveCodeAfterPin(draft);
+      if (!result.ok) {
+        openSaveCodeImport(draft);
+        showError(result.error);
+        return;
+      }
+      if (hasProgress() || fromOtherChild(result.decoded)) confirmOverwrite(result.decoded, draft);
+      else void applyImport(result.decoded, draft);
+    },
+    onCancelled: () => openSaveCodeImport(draft),
+  });
 }
 
 /** Start screen: paste a code. */

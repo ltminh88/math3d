@@ -5,10 +5,12 @@ import { isPinFormat, isTrivialPin } from '../store/parent-pin';
 import type { ParentPinAccess } from '../store/parent-pin-settings';
 import type { RewardStatus } from '../store/reward-log';
 
-/** What a correct PIN unlocks: one delivery step of a gift, or a PIN change. */
+/** What a correct PIN unlocks: one delivery step of a gift, a PIN change, or a plain
+ * confirmation the caller carries on from (the save-code import gate). */
 export type PinIntent =
   | { kind: 'advance'; entryId: string; from: RewardStatus }
-  | { kind: 'change' };
+  | { kind: 'change' }
+  | { kind: 'confirm' };
 export type PinPurpose = 'set' | 'set-confirm' | 'verify' | 'change-old';
 export type PinNotice =
   | { kind: 'trivial' }
