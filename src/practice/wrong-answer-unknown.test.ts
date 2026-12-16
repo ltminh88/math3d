@@ -1,6 +1,7 @@
 // R35 lane 1 — group 1 (unknowns): each trap value from the generator maps to its
 // explanation; anything else falls back to the per-type sentence; right answers → null.
 import { describe, expect, test } from 'vitest';
+import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { StepAnswer } from '../reasoning/reasoning-step-answers';
@@ -300,6 +301,33 @@ describe('explainWrongAnswer — group 1 unknown', () => {
           });
         }
       }
+    }
+  });
+
+  test('dividend hints name the rule: quotient times divisor, no result', () => {
+    try {
+      setLanguage('vi');
+      expect(twa('unknownWrongInverseDivShareSub', { n: 4, q: 5 })).toBe(
+        'Bạn lấy 5 trừ 4 rồi. Muốn tìm số bị chia, mình lấy thương nhân với số chia: lấy 5 nhân 4 nhé.',
+      );
+      expect(twa('unknownWrongInverseDivShareAdd', { n: 6, q: 4 })).toBe(
+        'Bạn cộng 6 với 4 rồi. Muốn tìm số bị chia, mình lấy thương nhân với số chia: lấy 4 nhân 6 nhé.',
+      );
+      expect(twa('unknownGivenNumberDivShare', { n: 4, q: 5 })).toBe(
+        'Số 5 là thương, bạn còn phải tìm số bị chia. Mình lấy thương nhân với số chia: lấy 5 nhân 4 xem bằng mấy nhé.',
+      );
+      setLanguage('en');
+      expect(twa('unknownWrongInverseDivShareSub', { n: 4, q: 5 })).toBe(
+        'You took 4 away from 5. To find the dividend, multiply the quotient by the divisor: try 5 times 4.',
+      );
+      expect(twa('unknownWrongInverseDivShareAdd', { n: 6, q: 4 })).toBe(
+        'You added 6 and 4. To find the dividend, multiply the quotient by the divisor: try 4 times 6.',
+      );
+      expect(twa('unknownGivenNumberDivShare', { n: 4, q: 5 })).toBe(
+        '5 is the quotient; you still need to find the dividend. Multiply the quotient by the divisor: try 5 times 4 and see what you get.',
+      );
+    } finally {
+      setLanguage('vi');
     }
   });
 });
