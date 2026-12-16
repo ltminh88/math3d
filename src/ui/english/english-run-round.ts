@@ -102,7 +102,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
         widget?.showGloss();
         shell.say(tei(revealAfterMisses === 2 ? 'revealedAfterTwo' : 'revealed'));
         shell.hintButton.disabled = true;
-        shell.nextButton.hidden = false;
+        shell.showNext();
         return { correct: false, reveal: true };
       }
       shell.hintButton.disabled = false;
@@ -122,7 +122,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
       solved = true;
       widget?.showGloss();
       shell.hintButton.disabled = true;
-      shell.nextButton.hidden = false;
+      shell.showNext();
     },
     // R246 (3): the pad reports a demo-assisted finish — the round is
     // recorded as hint-assisted (no first try, no Leitner box up), and the

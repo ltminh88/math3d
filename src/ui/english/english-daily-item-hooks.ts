@@ -22,6 +22,7 @@ import { englishDailyOutcome } from './english-daily-outcome';
 import { setEnglishRunLive } from './english-run';
 import { tei } from './english-strings';
 import type { EnglishWidget, EnglishWidgetHooks } from './english-widget-layout';
+import { revealNextButton } from './next-button-reveal';
 
 export interface EnglishDailyItemCallbacks {
   /** The item is finished (solved or revealed): record it and pay the per-answer coins. */
@@ -102,7 +103,6 @@ export function englishDailyHooks(deps: {
     if (correct) {
       gameState.audio.correct();
     } else gameState.audio.hint();
-    nextButton.hidden = false;
     nextButton.textContent = isLast ? td('seeResult') : td('next');
     if (correct) {
       // R289: the pop shows the E coins actually paid — 2 on a second try,
@@ -117,6 +117,7 @@ export function englishDailyHooks(deps: {
         pop.addEventListener('animationend', () => pop.remove());
       }
     }
+    revealNextButton(nextButton, document);
     nextButton.focus({ preventScroll: true });
   };
 

@@ -5,6 +5,7 @@
 import { announce } from '../kit/aria-announcer';
 import { createUiButton } from '../kit/ui-button';
 import { tei } from './english-strings';
+import { revealNextButton } from './next-button-reveal';
 
 export interface EnglishRunShell {
   readonly root: HTMLDivElement;
@@ -15,6 +16,8 @@ export interface EnglishRunShell {
   readonly nextButton: HTMLButtonElement;
   /** Write the feedback line (and announce it). */
   readonly say: (text: string) => void;
+  /** Show Next, scrolling just enough if it is off screen. */
+  readonly showNext: () => void;
   /** Await the Next tap (or an abort resolving it). */
   readonly waitNext: () => Promise<void>;
   /** Resolve the current Next wait (the abort path). */
@@ -73,6 +76,7 @@ export function buildEnglishRunShell(
     feedback,
     hintButton,
     nextButton,
+    showNext: () => revealNextButton(nextButton, doc),
     say,
     waitNext: () =>
       new Promise<void>((resolve) => {
