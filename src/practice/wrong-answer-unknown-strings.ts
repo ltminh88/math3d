@@ -11,9 +11,9 @@ export const UNKNOWN_WRONG_ANSWER_VI = {
   unknownWrongInverseDivBoxes:
     'Bạn lấy {p} trừ {q} rồi. Muốn tìm số ở dấu ?, mình làm phép chia: lấy {p} chia cho {q} nhé.',
   unknownWrongInverseDivShareSub:
-    'Bạn lấy {q} trừ {n} rồi. Muốn tìm số ở dấu ?, mình làm phép nhân: lấy {n} nhân {q} nhé.',
+    'Bạn lấy {q} trừ {n} rồi. Muốn tìm số bị chia, mình lấy thương nhân với số chia: lấy {q} nhân {n} nhé.',
   unknownWrongInverseDivShareAdd:
-    'Bạn cộng {n} với {q} rồi. Muốn tìm số ở dấu ?, mình làm phép nhân: lấy {n} nhân {q} nhé.',
+    'Bạn cộng {n} với {q} rồi. Muốn tìm số bị chia, mình lấy thương nhân với số chia: lấy {q} nhân {n} nhé.',
   unknownGivenNumberAdd:
     'Số {s} là tổng, bạn còn phải trừ {a} nữa. Mình thử lấy {s} trừ {a} xem bằng mấy nhé.',
   unknownGivenMinuend:
@@ -23,7 +23,7 @@ export const UNKNOWN_WRONG_ANSWER_VI = {
   unknownGivenNumberDivBoxes:
     'Số {q} là thương, bạn còn phải tìm số chia. Mình thử lấy {p} chia cho {q} xem bằng mấy nhé.',
   unknownGivenNumberDivShare:
-    'Số {q} là thương, bạn còn phải nhân {n} với {q}. Mình thử lấy {n} nhân {q} xem bằng mấy nhé.',
+    'Số {q} là thương, bạn còn phải nhân {n} với {q}. Muốn tìm số bị chia, mình lấy thương nhân với số chia: lấy {q} nhân {n} xem bằng mấy nhé.',
   unknownGivenDividend:
     'Số {p} là số bị chia, bạn còn phải chia cho {q} nữa. Mình thử lấy {p} chia cho {q} xem bằng mấy nhé.',
   unknownGivenAddend:
@@ -89,9 +89,9 @@ export const UNKNOWN_WRONG_ANSWER_EN: Record<keyof typeof UNKNOWN_WRONG_ANSWER_V
   unknownWrongInverseDivBoxes:
     'You took {q} away from {p}. To find the number at ?, divide: try {p} divided by {q}.',
   unknownWrongInverseDivShareSub:
-    'You took {n} away from {q}. To find the number at ?, multiply: try {n} times {q}.',
+    'You took {n} away from {q}. To find the dividend, multiply the quotient by the divisor: try {q} times {n}.',
   unknownWrongInverseDivShareAdd:
-    'You added {n} and {q}. To find the number at ?, multiply: try {n} times {q}.',
+    'You added {n} and {q}. To find the dividend, multiply the quotient by the divisor: try {q} times {n}.',
   unknownGivenNumberAdd:
     '{s} is the total; you still need to take away {a}. Try {s} minus {a} and see what you get.',
   unknownGivenMinuend:
@@ -101,7 +101,7 @@ export const UNKNOWN_WRONG_ANSWER_EN: Record<keyof typeof UNKNOWN_WRONG_ANSWER_V
   unknownGivenNumberDivBoxes:
     '{q} is the quotient; you still need to find the divisor. Try {p} divided by {q} and see what you get.',
   unknownGivenNumberDivShare:
-    '{q} is the quotient; you still need to multiply {n} by {q}. Try {n} times {q} and see what you get.',
+    '{q} is the quotient; you still need to multiply {n} by {q}. To find the dividend, multiply the quotient by the divisor: try {q} times {n} and see what you get.',
   unknownGivenDividend:
     '{p} is the dividend; you still need to divide it by {q}. Try {p} divided by {q} and see what you get.',
   unknownGivenAddend:
