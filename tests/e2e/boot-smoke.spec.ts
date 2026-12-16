@@ -46,6 +46,8 @@ test('serves the manifest with the game name', async ({ request }) => {
 // Plain-http LAN addresses (http://192.168.x.x) are not a secure context, so the browser has no
 // `crypto.randomUUID`; the store must still open and save there.
 test('the store opens and saves without crypto.randomUUID (plain-http LAN)', async ({ page }) => {
+  // Software rendering on CI makes boot take about 29-31 s, close to the default budget.
+  test.setTimeout(90_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => {

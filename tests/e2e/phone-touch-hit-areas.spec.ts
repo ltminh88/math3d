@@ -44,6 +44,8 @@ test('top-bar buttons and the quest toggle have 44 px touch targets', async ({ p
 test('title text buttons and the dialog close button have 44 px touch targets', async ({
   page,
 }) => {
+  // Software rendering on CI makes boot take about 29-31 s, close to the default budget.
+  test.setTimeout(90_000);
   await page.goto('/');
   await waitForStoreBoot(page);
   test.skip(!(await page.evaluate(() => matchMedia('(pointer: coarse)').matches)), 'touch only');

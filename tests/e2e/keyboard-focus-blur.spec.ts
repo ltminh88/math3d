@@ -30,6 +30,8 @@ test('Tab cycling through the HUD never opens Settings', async ({ page }) => {
 });
 
 test('a genuine window blur (switching apps) still opens Settings', async ({ page }) => {
+  // Software rendering on CI makes boot take about 29-31 s, close to the default budget.
+  test.setTimeout(90_000);
   await startPlaying(page);
   await page.evaluate(() => window.dispatchEvent(new Event('blur')));
   await expect(page.locator('#dialog-title')).toHaveText('Một chút cài đặt');
