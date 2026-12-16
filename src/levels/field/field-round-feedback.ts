@@ -26,8 +26,8 @@ export function showRoundResult(
   widget?.mark(round.options.filter((o) => o.correct).map((o) => o.id));
   const square = round.rows === round.cols;
   const text = tf(correct ? (square ? 'correctSquare' : 'correct') : 'revealed', {
-    a: round.rows,
-    b: round.cols,
+    a: round.cols,
+    b: round.rows,
     total: round.total,
   });
   hud.setFeedback(text, correct ? 'success' : 'gentle');

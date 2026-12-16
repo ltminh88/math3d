@@ -46,7 +46,7 @@ export const tf = defineStrings('field', {
     hint4: 'Xoay ruộng: {cols} hàng, mỗi hàng {rows} cây — số cây vẫn y như cũ!',
     hint4Square:
       'Ruộng vuông: {rows} hàng, mỗi hàng cũng {rows} cây. Đếm thêm {rows} cho mỗi hàng nhé!',
-    rotateLine: 'Xoay ruộng thử xem: {cols} × {rows} cũng bằng {total} đấy!',
+    rotateLine: 'Xoay ruộng thử xem: {rows} × {cols} cũng bằng {total} đấy!',
     squareLine: 'Ruộng vuông: xoay kiểu gì cũng là {rows} hàng, mỗi hàng {rows} cây, {total} cây!',
     doneLine: 'Cánh đồng xanh tươi trở lại rồi! Cảm ơn bạn nhiều lắm!',
     doneTitle: 'Cánh đồng đã hồi sinh!',
@@ -100,7 +100,7 @@ export const tf = defineStrings('field', {
     hint3: 'Count on by {cols} for each row: {steps}…',
     hint4: 'Turn the plot: {cols} rows of {rows} — the same number of plants!',
     hint4Square: 'A square plot: {rows} rows of {rows}. Count on by {rows} for each row!',
-    rotateLine: 'Turn the plot: {cols} × {rows} is {total} too!',
+    rotateLine: 'Turn the plot: {rows} × {cols} is {total} too!',
     squareLine: 'A square plot: turned any way it is {rows} rows of {rows}, {total} plants!',
     doneLine: 'The field is green again! Thank you so much!',
     doneTitle: 'The field is back!',

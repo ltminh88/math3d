@@ -186,7 +186,7 @@ describe('field game rounds', () => {
     expect(game.status().phase).toBe('answer');
     widgets.submit?.(round.missingFactor as number);
     expect(game.status().phase).toBe('solved');
-    expect(hud.feedback).toContain('3 × 4 = 12');
+    expect(hud.feedback).toContain('4 × 3 = 12');
   });
 
   it('the celebration shows the one-time bonus only on the first clear (m-12)', () => {
