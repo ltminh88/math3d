@@ -9,6 +9,8 @@ import { expect, waitForStoreBoot } from './legacy-live-save-fixtures';
 test.use({ locale: 'en-US' });
 
 test('title, sound button and the forest name read in English', async ({ page }) => {
+  // Software rendering on CI makes boot take about 29-31 s, close to the default budget.
+  test.setTimeout(90_000);
   await page.addInitScript(() => {
     if (!localStorage.getItem('math3d.settings'))
       localStorage.setItem('math3d.settings', JSON.stringify({ lang: 'en' }));
