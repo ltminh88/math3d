@@ -20,8 +20,8 @@ function access(pin?: string): ParentPinAccess {
   return a;
 }
 
-function gate(pin?: string) {
-  const a = access(pin);
+function gate(pin?: string, shared?: ParentPinAccess) {
+  const a = shared ?? access(pin);
   const onPassed = vi.fn();
   const onCancelled = vi.fn();
   const g = createSaveCodePinGate(a, { onPassed, onCancelled });
@@ -71,6 +71,42 @@ describe('parent PIN gate before a save-code import', () => {
     expect(a.verify(PIN).result).toBe('ok');
   });
 
+  it('five wrong tries lock the gate, and the right PIN is refused while locked', () => {
+    const { g, onPassed, type } = gate(PIN);
+    for (let i = 0; i < 5; i++) type('1111');
+    expect(g.message).toContain('60 giây');
+    type(PIN);
+    expect(onPassed).not.toHaveBeenCalled();
+    expect(g.finished).toBe(false);
+  });
+
+  it('the lock survives cancelling and opening a new gate on the same PIN store', () => {
+    const first = gate(PIN);
+    for (let i = 0; i < 5; i++) first.type('1111');
+    first.g.cancel();
+    const second = gate(undefined, first.a);
+    expect(second.g.message).toContain('60 giây');
+    second.type(PIN);
+    expect(second.onPassed).not.toHaveBeenCalled();
+  });
+
+  it('forgotYes does nothing until forgot was pressed', () => {
+    const { a, g, type } = gate(PIN);
+    g.forgotYes();
+    expect(a.verify(PIN).result).toBe('ok');
+    expect(g.entry.purpose).toBe('verify');
+    type(PIN);
+    expect(g.finished).toBe(true);
+  });
+
+  it('pressing OK again after passing does not run onPassed twice', () => {
+    const { g, onPassed, type } = gate(PIN);
+    type(PIN);
+    g.submit();
+    g.submit();
+    expect(onPassed).toHaveBeenCalledTimes(1);
+  });
+
   it('a damaged code with the right PIN reports the old error and applies nothing', () => {
     const { onPassed, type } = gate(PIN);
     const apply = vi.fn();
@@ -80,6 +116,6 @@ describe('parent PIN gate before a save-code import', () => {
     if (decoded.ok) apply(decoded.decoded);
     expect(decoded.ok).toBe(false);
     if (!decoded.ok) expect(decoded.error).toContain('không phải mã lưu');
-    expect(apply).not.toHaveBeenCalled();
+    expect(apply.mock.calls).toHaveLength(0);
   });
 });

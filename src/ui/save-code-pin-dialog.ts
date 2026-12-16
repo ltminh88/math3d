@@ -16,6 +16,14 @@ const PIN_TITLE = '#shop-pin-title';
 
 export function openSaveCodePin(hooks: SaveCodePinHooks): void {
   const gate = createSaveCodePinGate(appParentPin(), hooks);
+  // Escape, the x button or a back gesture closes the dialog without going through Cancel:
+  // treat it as Cancel, so the pasted code is kept instead of lost.
+  const dialog = byId<HTMLDialogElement>('dialog');
+  const onClose = () => {
+    dialog.removeEventListener('close', onClose);
+    if (!gate.finished) gate.cancel();
+  };
+  dialog.addEventListener('close', onClose);
 
   const render = (focus = PIN_TITLE) => {
     const status = `<p class="shop-status" role="status" aria-live="polite">${gate.message}</p>`;
@@ -46,31 +54,43 @@ export function openSaveCodePin(hooks: SaveCodePinHooks): void {
   };
 
   const act = (action: string, digit?: string) => {
+    // Once the gate has passed or cancelled, the hook owns the dialog; a late keypad
+    // action must not redraw the dead keypad over it.
+    if (gate.finished) return;
     switch (action) {
       case 'digit':
         gate.press(digit ?? '');
-        return render(`[data-digit="${digit}"]`);
+        render(`[data-digit="${digit}"]`);
+        break;
       case 'pin-erase':
         gate.press('erase');
-        return render('.pin-erase');
+        render('.pin-erase');
+        break;
       case 'pin-ok':
         gate.submit();
-        // Passed: the hook has already swapped the dialog (overwrite ask or import done).
-        return gate.finished ? undefined : render();
+        // Passed: the hook has taken the dialog over (the overwrite ask, the paste box
+        // with the error, or the import still running).
+        if (!gate.finished) render();
+        break;
       case 'pin-cancel':
-        return gate.cancel();
+        gate.cancel();
+        break;
       case 'pin-forgot':
         gate.forgot();
-        return render();
+        render();
+        break;
       case 'pin-forgot-yes':
         gate.forgotYes();
-        return render();
+        render();
+        break;
       case 'pin-forgot-no':
         gate.forgotNo();
-        return render();
+        render();
+        break;
       default:
-        return undefined;
+        break;
     }
+    if (gate.finished) dialog.removeEventListener('close', onClose);
   };
 
   render();

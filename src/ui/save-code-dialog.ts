@@ -6,6 +6,7 @@
 // takes old M3D1–M3D7 codes and always lands in the child playing now (a code exported by the
 // other child asks first). A bad code never touches the store; the error is shown in the dialog.
 import '../styles/save-code-dialog.css';
+import { tgift } from '../shop/shop-gift-strings';
 import { appSettings } from '../store/app-settings';
 import {
   type DecodedSaveCode,
@@ -44,20 +45,20 @@ function hasProgress(): boolean {
   );
 }
 
-async function applyImport(decoded: DecodedSaveCode, draft: string): Promise<void> {
+async function applyImport(decoded: DecodedSaveCode, draft: string, pinSaved = ''): Promise<void> {
   // Through the store API (one transaction, new active profile), never localStorage.
   const { records, audio } = importOfDecodedSaveCode(decoded, Date.now());
   const options = 'owner' in decoded ? { codeOwner: decoded.owner.learner } : {};
   if (!(await replaceAllProgress(records, options))) {
     openSaveCodeImport(draft);
-    showError(ts('errorStore'));
+    showError(pinSaved ? `${pinSaved} ${ts('errorStore')}` : ts('errorStore'));
     return;
   }
   appSettings.update({ sound: audio.sound, music: audio.music });
   gameState.audio.enabled = audio.sound;
   renderProgress();
   closeDialog();
-  showToast(ts('imported'));
+  showToast(pinSaved ? `${pinSaved} ${ts('imported')}` : ts('imported'));
 }
 
 const activeNickname = (): string => connectedStore()?.getSnapshot().profile.nickname ?? '';
@@ -68,7 +69,7 @@ function fromOtherChild(decoded: DecodedSaveCode): boolean {
   return 'owner' in decoded && !!profile && decoded.owner.learner !== learnerOf(profile);
 }
 
-function confirmOverwrite(decoded: DecodedSaveCode, draft: string): void {
+function confirmOverwrite(decoded: DecodedSaveCode, draft: string, pinSaved = ''): void {
   openDialog(
     ts('overwriteTitle'),
     `<p class="dialog-copy">${ts('overwriteCopy')}</p><p id="import-who" class="dialog-copy"></p><button id="overwrite-yes" class="primary danger-bg wide">${ts('overwriteYes')}</button><button id="overwrite-no" class="text-button centered">${ts('overwriteNo')}</button>`,
@@ -80,6 +81,7 @@ function confirmOverwrite(decoded: DecodedSaveCode, draft: string): void {
     tp('importInto', { name: activeNickname() }),
     owner ? tp('importOwner', { owner }) : '',
   ].join(' ');
+  if (pinSaved) showToast(pinSaved);
   byId('overwrite-yes').onclick = () => void applyImport(decoded, draft);
   byId('overwrite-no').onclick = () => openSaveCodeImport(draft);
 }
@@ -87,15 +89,18 @@ function confirmOverwrite(decoded: DecodedSaveCode, draft: string): void {
 function submitImport(): void {
   const draft = byId<HTMLTextAreaElement>('save-code-input').value;
   openSaveCodePin({
-    onPassed: () => {
+    onPassed: (pinWasSet) => {
+      // A PIN set just now is announced like in the gift flow, whatever happens next.
+      const pinSaved = pinWasSet ? tgift('pinSaved') : '';
       const result = decodeSaveCodeAfterPin(draft);
       if (!result.ok) {
         openSaveCodeImport(draft);
-        showError(result.error);
+        showError(pinSaved ? `${pinSaved} ${result.error}` : result.error);
         return;
       }
-      if (hasProgress() || fromOtherChild(result.decoded)) confirmOverwrite(result.decoded, draft);
-      else void applyImport(result.decoded, draft);
+      if (hasProgress() || fromOtherChild(result.decoded)) {
+        confirmOverwrite(result.decoded, draft, pinSaved);
+      } else void applyImport(result.decoded, draft, pinSaved);
     },
     onCancelled: () => openSaveCodeImport(draft),
   });
