@@ -67,7 +67,12 @@ export function caveHintText(
   if (story.key === 'circleD') return cs('hint3Radius', { d: story.params?.d ?? '', ask });
   const shown = hintExpression(chamber, stepIndex);
   if (!shown) return cs('hint3Ask', { ask });
-  if (shown.fallback) return rungTwo(cs, chamber, ask);
+  if (shown.fallback) {
+    // The cut-off square's own calculation would state its area, and the
+    // rung-2 rule names the rectangle: rung 3 states the square rule.
+    if (step?.prompt.key === 'askCutArea') return cs('hint3SquareArea', { ask });
+    return rungTwo(cs, chamber, ask);
+  }
   const lead = shown.rem
     ? 'hint3StepRem'
     : shown.role === 'own'

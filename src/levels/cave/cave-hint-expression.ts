@@ -51,10 +51,11 @@ export interface HintExpr {
   readonly role: HintRole;
   /** Division with a remainder still to find: the lead-in names it. */
   readonly rem?: boolean;
-  /** Rung 3 shows the rung-2 rule for this step instead: the cut square
-   * of side 1 ("1 × 1" states its answer), a later step with no
-   * calculation of its own (asking for the unit), or the remainder fix
-   * step, whose question already states the whole division. */
+  /** Rung 3 shows a rule for this step instead of the expression: the
+   * square rule on the cut square of side 1 ("1 × 1" states its
+   * answer), the rung-2 rule on a later step with no calculation of its
+   * own (asking for the unit) or on the remainder fix step, whose
+   * question already states the whole division. */
   readonly fallback?: boolean;
 }
 

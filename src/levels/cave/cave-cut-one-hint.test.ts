@@ -10,10 +10,15 @@ const cs = caveStrings(defineStrings);
 afterEach(() => setLanguage('vi'));
 
 describe('cut-corner hint when the cut side is 1', () => {
-  it('falls back to the rung-2 rule instead of showing "1 × 1 = ?" (vi and en)', () => {
+  it('states the square area rule instead of showing "1 × 1 = ?" (vi and en)', () => {
     // The cut square's own calculation "1 × 1" states its answer (1)
-    // in the operands themselves, so rung 3 shows the rung-2 rule for
-    // that step. A wider cut keeps its own calculation on rung 3.
+    // in the operands themselves, so rung 3 states the square area
+    // rule, which differs from the rung-2 rectangle rule. A wider cut
+    // keeps its own calculation on rung 3.
+    const sentence = {
+      vi: 'Diện tích hình vuông bằng cạnh nhân cạnh.',
+      en: 'The area of a square is side times side.',
+    };
     for (const lang of ['vi', 'en'] as const) {
       setLanguage(lang);
       let fellBack = 0;
@@ -30,7 +35,8 @@ describe('cut-corner hint when the cut side is 1', () => {
         const where = `${lang} s${seed} cut ${cut}: ${text}`;
         if (cut === 1) {
           expect(text, where).not.toContain('1 × 1');
-          expect(text, where).toBe(caveHintText(cs, 2, c, 1));
+          expect(text, where).toContain(sentence[lang]);
+          expect(text, where).not.toBe(caveHintText(cs, 2, c, 1));
           fellBack++;
         } else {
           expect(text, where).toContain(`${cut} × ${cut} = ?`);

@@ -113,14 +113,16 @@ describe('measurement choice hint that states the correct option', () => {
   it('falls back to the rule when the partial step names the side (vi and en)', () => {
     // A 16 cm wire bent into a square: the partial step "tính 16 : 4" names
     // 4, which is the correct option, so rung 3 repeats the rung 2 rule.
+    // That rule itself names the divisor: the side is the perimeter
+    // divided by 4, the fact the child has to remember.
     const dialog = measurementItemForSkill('meas-perimeter-square', mulberry32(8), 3);
     expect(reasoningHint(dialog, 3, 0)).toBe(reasoningHint(dialog, 2, 0));
-    expect(numbersIn(reasoningHint(dialog, 3, 0))).not.toContain(4);
+    expect(reasoningHint(dialog, 3, 0)).toBe('Cạnh hình vuông bằng chu vi chia cho 4.');
     const workshop = workshopItemForSkill('meas-perimeter-square', mulberry32(8), 3);
     expect(shownInWorkshop(workshop, 3, 0)).toBe(shownInWorkshop(workshop, 2, 0));
     setLanguage('en');
     expect(reasoningHint(dialog, 3, 0)).toBe(reasoningHint(dialog, 2, 0));
-    expect(numbersIn(reasoningHint(dialog, 3, 0))).not.toContain(4);
+    expect(reasoningHint(dialog, 3, 0)).toBe('The side of a square is the perimeter divided by 4.');
     expect(shownInWorkshop(workshop, 3, 0)).toBe(shownInWorkshop(workshop, 2, 0));
   });
 
@@ -135,11 +137,16 @@ describe('measurement choice hint that states the correct option', () => {
     expect(numbersIn(shownInWorkshop(item, 3, 1))).not.toContain(10);
   });
 
-  it('the shown choice hint never states the correct option number', () => {
+  it('the shown choice hint never states the correct option number, bar the square-side rule', () => {
+    // The one accepted exception: askSide falls back to the rule itself
+    // ("Cạnh hình vuông bằng chu vi chia cho 4"), which names the divisor
+    // the child has to remember, so it names 4 when the side to pick is 4.
+    const exceptions = new Set(['askSide']);
     for (const lang of ['vi', 'en'] as const) {
       setLanguage(lang);
       let fallbacks = 0;
       let kept = 0;
+      let excepted = 0;
       for (const route of ['dialog', 'workshop'] as const)
         for (const id of [...MEASUREMENT_SKILLS, ...LENGTH_SKILLS])
           for (const tier of [1, 2, 3] as const)
@@ -162,12 +169,17 @@ describe('measurement choice hint that states the correct option', () => {
                   return;
                 }
                 fallbacks++;
+                if (exceptions.has(step.prompt.key)) {
+                  excepted++;
+                  return;
+                }
                 const where = `${lang} ${route} ${id} t${tier} s${seed} step ${i} ${step.prompt.key}: ${shown}`;
                 expect(numbersIn(shown), where).not.toContain(correct);
               });
             }
       expect(fallbacks).toBeGreaterThan(0);
       expect(kept).toBeGreaterThan(0);
+      expect(excepted).toBeGreaterThan(0);
     }
   });
 });
