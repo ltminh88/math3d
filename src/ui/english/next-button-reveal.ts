@@ -3,7 +3,7 @@
 // for it by scrolling. Reveal it, and only when it is not already fully
 // on screen scroll just enough to bring it into view. A child (or parent)
 // who asked the system for reduced motion gets an instant jump instead of
-// a smooth scroll. Layout, sizes and text are untouched.
+// a smooth scroll.
 export function revealNextButton(button: HTMLButtonElement, doc: Document): void {
   button.hidden = false;
   const view = doc.defaultView;
@@ -11,7 +11,7 @@ export function revealNextButton(button: HTMLButtonElement, doc: Document): void
   const rect = button.getBoundingClientRect();
   if (fullyVisible(rect, view, button)) return;
   const reduced = view.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  button.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+  button.scrollIntoView({ block: 'nearest', behavior: reduced ? 'instant' : 'smooth' });
 }
 
 /** Fully inside the viewport and inside every scrolling ancestor's box. */

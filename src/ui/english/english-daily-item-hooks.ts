@@ -103,7 +103,6 @@ export function englishDailyHooks(deps: {
     if (correct) {
       gameState.audio.correct();
     } else gameState.audio.hint();
-    revealNextButton(nextButton, document);
     nextButton.textContent = isLast ? td('seeResult') : td('next');
     if (correct) {
       // R289: the pop shows the E coins actually paid — 2 on a second try,
@@ -118,6 +117,7 @@ export function englishDailyHooks(deps: {
         pop.addEventListener('animationend', () => pop.remove());
       }
     }
+    revealNextButton(nextButton, document);
     nextButton.focus({ preventScroll: true });
   };
 

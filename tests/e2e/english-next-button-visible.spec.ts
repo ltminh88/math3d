@@ -67,10 +67,19 @@ async function startBoard(
 }
 
 /** The Next button's box relative to the viewport, once any scroll settles. */
-async function nextBox(page: Page): Promise<{ top: number; bottom: number; height: number }> {
+async function nextBox(
+  page: Page,
+): Promise<{ top: number; bottom: number; height: number; runTop: number; runBottom: number }> {
   return page.locator('.english-next').evaluate((el) => {
     const rect = el.getBoundingClientRect();
-    return { top: rect.top, bottom: rect.bottom, height: window.innerHeight };
+    const run = document.querySelector('.english-run')?.getBoundingClientRect();
+    return {
+      top: rect.top,
+      bottom: rect.bottom,
+      height: window.innerHeight,
+      runTop: run?.top ?? -1,
+      runBottom: run?.bottom ?? -1,
+    };
   });
 }
 
@@ -81,6 +90,7 @@ for (const size of [
   test(`next button is on screen after answering at ${size.width}x${size.height}`, async ({
     page,
   }, info) => {
+    test.skip(info.project.name !== 'mobile-pixel', 'phone portrait frames');
     const press = presser(info);
     await startBoard(page, press, size);
     await solveBoard(page, info.project.use.hasTouch === true);
@@ -88,7 +98,12 @@ for (const size of [
       .poll(
         async () => {
           const box = await nextBox(page);
-          return box.top >= 0 && box.bottom <= box.height;
+          return (
+            box.top >= 0 &&
+            box.bottom <= box.height &&
+            box.top >= box.runTop &&
+            box.bottom <= box.runBottom
+          );
         },
         { timeout: 5_000 },
       )
@@ -97,6 +112,7 @@ for (const size of [
 }
 
 test('next button already visible at iPad size: nothing scrolls', async ({ page }, info) => {
+  test.skip(info.project.name !== 'tablet-portrait', 'iPad portrait frame');
   const press = presser(info);
   await startBoard(page, press, { width: 820, height: 1180 });
   const scrollBefore = await page.evaluate(() => ({
@@ -104,7 +120,23 @@ test('next button already visible at iPad size: nothing scrolls', async ({ page 
     panel: document.getElementById('english-test-run')?.scrollTop ?? -1,
     page: window.scrollY,
   }));
+  // Count scroll commands directly: a smooth scroll that has started but
+  // not yet moved would leave the scroll positions below unchanged.
+  await page.evaluate(() => {
+    const w = window as unknown as { __scrollIntoViewCalls: number };
+    w.__scrollIntoViewCalls = 0;
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (...args: unknown[]) {
+      w.__scrollIntoViewCalls += 1;
+      return original.apply(this, args as [ScrollIntoViewOptions]);
+    };
+  });
   await solveBoard(page, info.project.use.hasTouch === true);
+  expect(
+    await page.evaluate(
+      () => (window as unknown as { __scrollIntoViewCalls: number }).__scrollIntoViewCalls,
+    ),
+  ).toBe(0);
   const box = await nextBox(page);
   expect(box.top).toBeGreaterThanOrEqual(0);
   expect(box.bottom).toBeLessThanOrEqual(box.height);

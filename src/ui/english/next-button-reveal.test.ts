@@ -50,7 +50,19 @@ describe('revealNextButton', () => {
   it('jumps without smooth scrolling under reduced motion', () => {
     const { button, scrolls } = fakeButton(BELOW_FOLD);
     revealNextButton(button, fakeDoc(true));
-    expect(scrolls).toEqual([{ block: 'nearest', behavior: 'auto' }]);
+    expect(scrolls).toEqual([{ block: 'nearest', behavior: 'instant' }]);
+  });
+
+  it('does not scroll when a scrolling ancestor fully contains the button', () => {
+    const panel = {
+      scrollHeight: 900,
+      clientHeight: 640,
+      parentElement: null,
+      getBoundingClientRect: () => ({ top: 0, bottom: 640, left: 0, right: 360 }),
+    };
+    const { button, scrolls } = fakeButton(ON_SCREEN, panel);
+    revealNextButton(button, fakeDoc(false));
+    expect(scrolls).toEqual([]);
   });
 
   it('scrolls when a scrolling ancestor clips the button inside the viewport', () => {
