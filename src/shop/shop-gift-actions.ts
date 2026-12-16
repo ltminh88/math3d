@@ -47,7 +47,8 @@ const PIN_TITLE = '#shop-pin-title';
 const HISTORY_TITLE = '#shop-gifts-title';
 const STATUSES: readonly string[] = ['pending', 'given', 'used'];
 
-function noticeText(notice: PinNotice | undefined): string {
+/** The line under the keypad for a PIN notice; shared with the save-code import gate. */
+export function pinNoticeText(notice: PinNotice | undefined): string {
   if (!notice) return '';
   if (notice.kind === 'trivial') return tgift('pinTrivial');
   if (notice.kind === 'mismatch') return tgift('pinMismatch');
@@ -56,7 +57,11 @@ function noticeText(notice: PinNotice | undefined): string {
   return tgift('pinLocked', { seconds: notice.retryInSec });
 }
 
-const showPin = (pin: PinEntry, focus = PIN_TITLE, message = noticeText(pin.notice)): GiftStep => ({
+const showPin = (
+  pin: PinEntry,
+  focus = PIN_TITLE,
+  message = pinNoticeText(pin.notice),
+): GiftStep => ({
   patch: { pin, forgotConfirm: false, message },
   focus,
 });
@@ -75,6 +80,8 @@ async function finish(
 ): Promise<GiftStep> {
   if (intent.kind === 'change')
     return { ...leavePin(view, tgift('pinSaved')), focus: HISTORY_TITLE };
+  // The shop never starts a plain confirmation; it belongs to the save-code import gate.
+  if (intent.kind === 'confirm') return leavePin(view, pinWasSet ? tgift('pinSaved') : '');
   const entry = ctx.store.getSnapshot().rewardLog?.find((e) => e.entryId === intent.entryId);
   const result = await ctx.store.advanceRewardEntry(intent.entryId, intent.from);
   const next = nextStatus(intent.from);

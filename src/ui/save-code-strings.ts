@@ -9,6 +9,7 @@ export const ts = defineStrings('saveCode', {
       'Dán mã lưu (bắt đầu bằng M3D1-) từ thiết bị hoặc trang trò chơi cũ để mang tiến trình sang đây.',
     codeLabel: 'Mã lưu',
     importConfirm: 'Nhập tiến trình',
+    pinContext: 'Chỉ phụ huynh mới nhập được mã lưu.',
     overwriteTitle: 'Ghi đè tiến độ hiện tại?',
     overwriteCopy:
       'Tiến trình đang có trên thiết bị này sẽ được thay bằng tiến trình trong mã lưu.',
@@ -43,6 +44,7 @@ export const ts = defineStrings('saveCode', {
       'Paste a save code (starting with M3D1-) from another device or the old game site to bring your progress here.',
     codeLabel: 'Save code',
     importConfirm: 'Import progress',
+    pinContext: 'Only a parent can import a save code.',
     overwriteTitle: 'Replace your current progress?',
     overwriteCopy: 'The progress on this device will be replaced by the progress in the save code.',
     overwriteYes: 'Replace with the save code',

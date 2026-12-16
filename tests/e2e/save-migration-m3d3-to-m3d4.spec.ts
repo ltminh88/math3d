@@ -11,6 +11,7 @@ import {
   waitDialogSettled,
   waitForStoreBoot,
 } from './legacy-live-save-fixtures';
+import { passParentPin } from './save-code-pin-helper';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
@@ -34,6 +35,7 @@ async function importCode(page: Page): Promise<void> {
   await page.locator('#import-save-code').click();
   await page.locator('#save-code-input').fill(SHIPPED_M3D3_ALL_DONE);
   await page.locator('#save-code-confirm').click();
+  await passParentPin(page);
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
 }
 

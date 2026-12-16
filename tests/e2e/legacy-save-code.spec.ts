@@ -12,6 +12,7 @@ import {
   waitDialogSettled,
   waitForStoreBoot,
 } from './legacy-live-save-fixtures';
+import { passParentPin } from './save-code-pin-helper';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
@@ -26,6 +27,7 @@ async function importCode(page: Page, code: string): Promise<void> {
   await page.locator('#import-save-code').click();
   await page.locator('#save-code-input').fill(code);
   await page.locator('#save-code-confirm').click();
+  await passParentPin(page);
 }
 
 test('a live save as a code imports on a fresh profile with identical progress', async ({
@@ -71,6 +73,7 @@ test('a damaged code shows a friendly error and leaves progress untouched', asyn
   // The dialog stays open with the error: paste again.
   await page.locator('#save-code-input').fill('X3D1-abc-00000000');
   await page.locator('#save-code-confirm').click();
+  await passParentPin(page);
   await expect(page.locator('#save-code-error')).toContainText('không phải mã lưu');
   await page.reload();
   await expect(page.locator('#coins')).toHaveText('0');

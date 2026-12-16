@@ -3,6 +3,7 @@
 // with its stars, and the store's stage seeder commits stage stars the same way.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
+import { passParentPin } from './save-code-pin-helper';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
@@ -24,6 +25,7 @@ test('importing a shipped M3D3 code keeps the cave complete on stage 1', async (
   await page.locator('#import-save-code').click();
   await page.locator('#save-code-input').fill(SHIPPED_M3D3_ALL_DONE);
   await page.locator('#save-code-confirm').click();
+  await passParentPin(page);
   await expect(page.locator('#dialog')).not.toHaveAttribute('open', '');
   await play(page);
 

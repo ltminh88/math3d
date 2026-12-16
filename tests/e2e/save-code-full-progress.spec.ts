@@ -8,6 +8,7 @@ import {
   waitDialogSettled,
   waitForStoreBoot,
 } from './legacy-live-save-fixtures';
+import { passParentPin } from './save-code-pin-helper';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
@@ -95,6 +96,7 @@ test('export after all levels and a purchase -> fresh context import restores ev
   await again.locator('#import-save-code').click();
   await again.locator('#save-code-input').fill(code);
   await again.locator('#save-code-confirm').click();
+  await passParentPin(again);
   await expect(again.locator('#dialog')).not.toHaveAttribute('open', '');
   await play(again);
   await expectFullProgress(again);

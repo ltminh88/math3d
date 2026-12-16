@@ -1,5 +1,13 @@
 # Project changelog
 
+## 2026-12-16 — Importing a save code asks for the parent PIN (owner decision)
+
+- "Nhập mã lưu" used to import as soon as the code was pasted. Now the parent must pass
+  the same device-wide PIN gate as real-reward delivery before anything is decoded or
+  applied: with no PIN on the device yet, the parent sets one twice and the import goes
+  on; a wrong PIN changes nothing; cancelling (or Escape / the x button) returns to the
+  paste box with the code still there. The save-code format and exporting are unchanged.
+
 ## 2026-12-15 — The practice cell pays coins once a day (owner decision Q120)
 
 - The guide-book "luyện thêm" cell used to pay 5 coins for every correct answer, endlessly.
