@@ -23,7 +23,7 @@ export const UNKNOWN_WRONG_ANSWER_VI = {
   unknownGivenNumberDivBoxes:
     'Số {q} là thương, bạn còn phải tìm số chia. Mình thử lấy {p} chia cho {q} xem bằng mấy nhé.',
   unknownGivenNumberDivShare:
-    'Số {q} là thương, bạn còn phải nhân {n} với {q}. Muốn tìm số bị chia, mình lấy thương nhân với số chia: lấy {q} nhân {n} xem bằng mấy nhé.',
+    'Số {q} là thương, bạn còn phải tìm số bị chia. Mình lấy thương nhân với số chia: lấy {q} nhân {n} xem bằng mấy nhé.',
   unknownGivenDividend:
     'Số {p} là số bị chia, bạn còn phải chia cho {q} nữa. Mình thử lấy {p} chia cho {q} xem bằng mấy nhé.',
   unknownGivenAddend:
@@ -101,7 +101,7 @@ export const UNKNOWN_WRONG_ANSWER_EN: Record<keyof typeof UNKNOWN_WRONG_ANSWER_V
   unknownGivenNumberDivBoxes:
     '{q} is the quotient; you still need to find the divisor. Try {p} divided by {q} and see what you get.',
   unknownGivenNumberDivShare:
-    '{q} is the quotient; you still need to multiply {n} by {q}. To find the dividend, multiply the quotient by the divisor: try {q} times {n} and see what you get.',
+    '{q} is the quotient; you still need to find the dividend. Multiply the quotient by the divisor: try {q} times {n} and see what you get.',
   unknownGivenDividend:
     '{p} is the dividend; you still need to divide it by {q}. Try {p} divided by {q} and see what you get.',
   unknownGivenAddend:
