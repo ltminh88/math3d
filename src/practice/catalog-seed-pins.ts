@@ -84,7 +84,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-times-then-sub': 'd8f6b49e', // owner-range table: named child holds at most 40
   'wp-divide-then-sub': '7036a8be', // owner-range table: named child holds at most 40
   'meas-gram-calc': '4fbf7b0e',
-  'meas-ml-calc': '881a1499',
+  'meas-ml-calc': 'f6a8f7fe',
   'meas-temperature-compare': 'cb2b33e3',
   'meas-area-equal': '6c2906d0',
   'num-read-write-1000': 'f319fda4',

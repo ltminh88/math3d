@@ -351,6 +351,23 @@ const ORACLE: Record<string, (i: GeoItem) => void> = {
     expect(band?.items).toContain(i.story.params?.item);
     expect(scene(i, 'balance').item).toBe(i.story.params?.item);
   },
+  mlPickJugs: (i) => {
+    const step = i.steps[0];
+    if (step?.kind !== 'multi') throw new Error('needs a multi step');
+    expect(step.options).toHaveLength(4);
+    const sizes = step.options.map((o) => Number(o.label.params?.n));
+    const correct = step.options.filter((o) => o.correct);
+    expect(correct).toHaveLength(2);
+    expect(correct.reduce((s, o) => s + Number(o.label.params?.n), 0)).toBe(p(i, 'x'));
+    for (const o of step.options) expect(o.label.key).toBe('q_ml');
+    // Exactly one pair on screen makes the amount.
+    let pairs = 0;
+    for (let a = 0; a < 4; a++)
+      for (let b = a + 1; b < 4; b++)
+        if ((sizes[a] as number) + (sizes[b] as number) === p(i, 'x')) pairs++;
+    expect(pairs).toBe(1);
+    expect(scene(i, 'jug').capacity).toBe(1000);
+  },
   estimateKg: (i) => checkEstimate(i, ESTIMATE_MASS),
   estimateG: (i) => checkEstimate(i, ESTIMATE_MASS),
   estimateL: (i) => checkEstimate(i, ESTIMATE_VOLUME),

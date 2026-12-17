@@ -38,6 +38,8 @@ export const massVolumeFormatStrings = {
     // Item-first (R254): the weighed object opens the sentence.
     gramPickWeights: '{item} nặng {x} g. Chọn hai quả cân để cân thăng bằng.',
     askPickWeights: 'Chọn hai quả cân.',
+    mlPickJugs: 'Mỗi ca đựng đầy nước. Chọn hai ca để rót được đúng {x} ml nước.',
+    askPickJugs: 'Chọn hai ca.',
     estimateKg: '{item} nặng khoảng bao nhiêu?',
     estimateG: '{item} nặng khoảng bao nhiêu?',
     estimateL: '{item} chứa được khoảng bao nhiêu nước?',
@@ -96,6 +98,8 @@ export const massVolumeFormatStrings = {
     askUnitExprSum: 'How many millilitres is it after adding {b} ml?',
     gramPickWeights: 'The {item} weighs {x} g. Choose two weights to balance the scale.',
     askPickWeights: 'Choose two weights.',
+    mlPickJugs: 'Every jug is full of water. Choose two jugs to pour exactly {x} ml of water.',
+    askPickJugs: 'Choose two jugs.',
     estimateKg: 'About how much does the {item} weigh?',
     estimateG: 'About how much does the {item} weigh?',
     estimateL: 'About how much water does the {item} hold?',
