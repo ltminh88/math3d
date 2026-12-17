@@ -134,9 +134,9 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'money-pick-notes': '9f88a31a',
   'money-wp': '2968900a',
   'tally-count': '4389259d',
-  'table-read': 'ae986990',
+  'table-read': '9c3ec08f', // savings money context (thousands of đồng)
   'table-max-min': '67c1ab65',
-  'table-sums': 'f4ee0204',
+  'table-sums': '590339d6', // savings money context (thousands of đồng)
   'table-fill-missing': 'f1a4d9bb',
   'chance-bag': '3f4304c4',
   'chance-dice': '952af86f',

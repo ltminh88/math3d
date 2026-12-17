@@ -9,6 +9,8 @@ export const HEADER_GROUPS = {
   books: ['l:group_1', 'l:group_2', 'l:group_3'],
   toys: ['i:ball', 'i:doll', 'i:car'],
   likes: ['i:swim', 'i:chess', 'i:draw'],
+  // Friends saving money: columns are children, cells are thousands of đồng.
+  savings: ['l:friend_an', 'l:friend_binh', 'l:friend_chi', 'l:friend_dung'],
 } as const;
 
 export type HeaderGroup = keyof typeof HEADER_GROUPS;
@@ -20,6 +22,7 @@ export const TABLE_STORY: Record<HeaderGroup, string> = {
   books: 'tableStoryBooks',
   toys: 'tableStoryToys',
   likes: 'tableStoryLikes',
+  savings: 'tableStorySavings',
 };
 
 /** The single topic group every header belongs to, or undefined when mixed. */
