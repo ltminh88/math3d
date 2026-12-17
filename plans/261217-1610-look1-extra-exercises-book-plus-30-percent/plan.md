@@ -7,7 +7,7 @@ effort: 13.5d
 branch: main
 tags: [english, look, look-ex, pack, save-code, content, audio]
 created: 2026-12-17
-updated: "2026-12-17T18:14:27+07:00"
+updated: "2026-12-17T18:40:19+07:00"
 ---
 
 # Sách LOOK 1 Extra Exercises
@@ -29,10 +29,10 @@ không tải âm thanh đó; bài nghe chỉ làm bằng câu tự viết và cl
 | 02 | [Bảng đối chiếu từng phần sách với LOOK + LOOK-WB](phase-02-section-coverage-table.md) — reviewer, máy local; cần: 1; 1d | done (292 bài, 1 558 câu; 57 phần chơi được; chờ anh chốt số chặng) |
 | 03 | [Chỗ cho level `look-ex` trong mã lưu (M3D10)](phase-03-save-code-look-ex-level-slot.md) — Muse PR (muse-min); cần: —; 1d | pending |
 | 04 | [Khung sách `look-ex`, mở chặng theo bài LOOK](phase-04-look-ex-book-shell-and-unlock.md) — Muse PR (muse-sun); cần: 3; 2.5d | pending |
-| 05 | [Gói sách Extra + soát nội dung độc lập](phase-05-look-ex-local-pack-and-review.md) — Muse, reviewer soát; phần cần file sách chờ Q147; cần: 2, 4; 3d | pending |
+| 05 | [Gói sách Extra + soát nội dung độc lập](phase-05-look-ex-local-pack-and-review.md) — reviewer, máy local (Q147 = a); cần: 2, 4; 3d | pending |
 | 06 | [Thêm 30% bài tự viết theo từng phần + clip](phase-06-own-items-plus-30-percent-and-clips.md) — Muse PR (3 Muse chia khối bài); cần: 4, 5; 4d | pending |
-| 07 | [Đo lại, tài liệu](phase-07-measure-and-docs.md) — Muse PR (muse-sun); đo gói: phần cần file sách chờ Q147; cần: 5, 6; 1d | pending |
-| 08 | [Bản thử preview, rồi bản chính khi anh viết "deploy đi"](phase-08-preview-then-prod-deploy.md) — Muse, reviewer soát; phần cần file sách chờ Q147; cần: 7; 0.5d | pending |
+| 07 | [Đo lại, tài liệu](phase-07-measure-and-docs.md) — Muse PR (muse-sun) + reviewer đếm gói (Q147 = a); cần: 5, 6; 1d | pending |
+| 08 | [Bản thử preview, rồi bản chính khi anh viết "deploy đi"](phase-08-preview-then-prod-deploy.md) — reviewer, máy local (Q147 = a), chỉ khi anh viết "deploy đi"; cần: 7; 0.5d | pending |
 
 ## Phương án đề xuất (chi tiết ở phase 2–6)
 - **Chỗ chơi:** ★ (A) sách mới `look-ex` 57 chặng (Q146 = a), mỗi chặng một phần sách, đi đúng thứ tự sách. (B) nhét vào chặng LOOK/LOOK-WB
@@ -41,8 +41,8 @@ không tải âm thanh đó; bài nghe chỉ làm bằng câu tự viết và cl
 - **Cách đếm +30%:** ★ (1) mỗi phần sách: số bài tự viết thêm = ceil(0,3 × số bài gói làm từ phần đó).
   (2) +30% số câu hỏi khác nhau mỗi chặng, đo bằng máy đo lặp có thêm chế độ tính cả gói.
 - **Ai làm:** phase 1–2 reviewer đã làm xong; phase 3–8 do 3 Muse làm, reviewer chỉ soát (anh chốt 17/12 18:12).
-  Phần cần file sách (dựng gói ở phase 5, đo gói ở phase 7, deploy kèm gói ở phase 8) chờ anh trả lời Q147,
-  vì Muse chưa bao giờ nhận chữ sách.
+  Riêng phần cần file sách (dựng gói ở phase 5, đếm gói ở phase 7, deploy kèm gói ở phase 8) do reviewer làm trên
+  máy (Q147 = a), vì Muse không bao giờ nhận chữ sách.
 
 ## Phụ thuộc chính
 - 1 → 2 → 5 → 6 → 7 → 8. Phase 3 → 4 chạy song song với 1–2.
@@ -62,3 +62,6 @@ không tải âm thanh đó; bài nghe chỉ làm bằng câu tự viết và cl
   và Bonus Reading Extra không thành chặng.
 - Chat 17/12 18:12: phase 3–8 do 3 Muse làm, reviewer chỉ soát; reviewer chỉ làm cùng khi anh bảo. Phần cần file
   sách ở phase 5, 7, 8 chờ Q147: (a) reviewer làm trên máy, (b) Muse làm và được đọc file sách, (c) bỏ gói sách.
+- Q147 = a (chat 17/12 18:37): reviewer làm phần cần file sách ở phase 5, 7, 8; mọi phần mã vẫn do Muse làm.
+- Chat 17/12 18:40: reviewer là người duy nhất xem sách; việc gì cần làm thêm thì giao Muse (chỉ đưa số, từ đơn,
+  tên mẫu câu, skill/kind; không đưa câu hay hình của sách).
