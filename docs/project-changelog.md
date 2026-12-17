@@ -1,5 +1,13 @@
 # Project changelog
 
+## 2026-12-17 — Choosing two jugs to pour an exact amount
+
+- The millilitre calculation skill now sometimes shows four full measuring jugs (500 / 250 /
+  200 / 100 / 50 ml) and asks the child to choose the two that pour exactly the amount named,
+  from 150 to 750 ml. It mirrors the existing balance-weights question, with one care of its
+  own: jug sizes can pair up two ways to the same amount, so the game keeps exactly one
+  working pair on screen.
+
 ## 2026-12-17 — Data tables can be about saving money
 
 - The table-reading and table-adding questions now also come as a savings table: how

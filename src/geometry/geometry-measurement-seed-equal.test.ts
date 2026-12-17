@@ -48,7 +48,7 @@ const BEFORE_P11: Readonly<Record<string, string>> = {
   'meas-gram': '335e6c68',
   'meas-gram-calc': '4fbf7b0e',
   'meas-ml': '24cd8ba3',
-  'meas-ml-calc': '881a1499',
+  'meas-ml-calc': 'f6a8f7fe',
   'meas-temperature': 'c16f4de2',
   'meas-temperature-compare': '8ab382e0',
   'meas-perimeter-polygon': 'fdea8c11',

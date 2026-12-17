@@ -9,7 +9,7 @@
 // core reading still dominates the first tier (3/5). At higher tiers the new
 // forms share the draw, so legacy is NOT ≥ 1/2 everywhere (R251): T2
 // meas-gram / meas-ml 3/6, `-calc` 3/7; T3 meas-gram / meas-ml 3/6,
-// meas-gram-calc 3/8, meas-ml-calc 3/7.
+// meas-gram-calc 3/8, meas-ml-calc 3/8 (pick-jugs joined pick-weights).
 
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
@@ -21,6 +21,7 @@ export type MassVolumeForm =
   | 'compare-mixed'
   | 'unit-expr'
   | 'pick-weights'
+  | 'pick-jugs'
   | 'estimate';
 
 /** Repeat a form entry N times (table weight, R235): pickForm draws uniformly
@@ -58,6 +59,7 @@ export const MASS_FORMS: Readonly<Record<string, readonly FormOption<MassVolumeF
     ...weighted('estimate', 1, 1),
     ...weighted('compare-mixed', 2, 1),
     ...weighted('unit-expr', 2, 1),
+    ...weighted('pick-jugs', 3, 1),
   ],
   'meas-temperature': [...weighted('legacy', 1, 3), ...weighted('estimate', 1, 1)],
 };

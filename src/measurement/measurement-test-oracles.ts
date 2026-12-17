@@ -38,6 +38,7 @@ export const UNIT: Record<string, Unit | null> = {
   gramUnitExpr: 'g',
   mlUnitExpr: 'ml',
   gramPickWeights: 'g',
+  mlPickJugs: 'ml',
   estimateKg: 'kg',
   estimateG: 'g',
   estimateL: 'l',

@@ -9,6 +9,7 @@ import { compareMixedForm, convertForm, unitExprForm } from './mass-volume-conve
 import { estimateForm } from './mass-volume-estimate-generators';
 import { pickMassVolumeForm } from './mass-volume-forms';
 import { JUG_SETS } from './measurement-ranges';
+import { pickJugsForm } from './volume-pick-jugs';
 
 const jug = (capacity: number, marks: number, level: number) =>
   scene({ kind: 'jug', capacity, marks, level }, 32);
@@ -75,6 +76,7 @@ export const measMlCalc: GeoGenerator = (rng, tier) => {
   if (form === 'convert') return convertForm(rng, 'meas-ml-calc', tier);
   if (form === 'compare-mixed') return compareMixedForm(rng, 'meas-ml-calc', tier);
   if (form === 'unit-expr') return unitExprForm(rng, 'meas-ml-calc', tier);
+  if (form === 'pick-jugs') return pickJugsForm(rng, 'meas-ml-calc', tier);
   if (form === 'estimate') return estimateForm(rng, 'meas-ml-calc', tier);
   // One 100 ml jug with 10 ml marks, so the scene level is always a whole mark.
   const jug100 = (total: number) => jug(100, 10, total / 10);
