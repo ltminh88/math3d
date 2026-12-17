@@ -58,7 +58,10 @@ export async function applyDelta(
       (_, i) => Math.max(prev.stageStars[i] ?? 0, nextStars[i] ?? 0),
     );
     const stars = Math.max(prev.stars, l.stars);
-    const stageStars = stars > 0 ? [stars, ...merged.slice(1)] : [];
+    // A later stage can be earned before stage 1, so its stars are kept even while
+    // `stars` is still 0; the list is empty only when every stage is zero.
+    const laterStages = merged.slice(1);
+    const stageStars = stars > 0 || laterStages.some((s) => s > 0) ? [stars, ...laterStages] : [];
     await levels.put({
       ...prev,
       stars,

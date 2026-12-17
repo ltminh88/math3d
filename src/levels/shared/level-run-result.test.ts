@@ -146,3 +146,48 @@ describe('isEnglishLevelId', () => {
     for (const id of ['field', 'bridge', 'cave']) expect(isEnglishLevelId(id), id).toBe(false);
   });
 });
+
+describe('first-completion bonus when a later stage is earned first', () => {
+  it('pays no bonus for stage 2, however often it is replayed, until stage 1 completes', () => {
+    const stageRun = (stage: number) => {
+      const r = createSessionRecorder({
+        profileId: 'p1',
+        levelId: 'look-wb',
+        sessionNo: 4,
+        getStat: () => undefined,
+        now: () => 1_700_000_000_000,
+        newId: () => `batch-${stage}`,
+        coinKind: 'E',
+        stage,
+      });
+      r.recordQuestion(answer());
+      const run = levelRunToCommit(r, { completed: true });
+      if (!run) throw new Error('expected a run');
+      return run;
+    };
+    const storeWith = (completedAt: number) =>
+      ({
+        getSnapshot: () => ({ levelProgress: { 'look-wb': { completedAt } } }),
+      }) as unknown as GameStore;
+    // Stage 2 first (stage 1 still locked): no completion time is set, so no bonus,
+    // and replaying stage 2 cannot pay it either.
+    expect(firstCompletionBonus('look-wb', stageRun(2))(storeWith(0))).toEqual({
+      xp: 0,
+      coins: 0,
+    });
+    expect(firstCompletionBonus('look-wb', stageRun(2))(storeWith(0))).toEqual({
+      xp: 0,
+      coins: 0,
+    });
+    // Stage 1 completing later pays the one-time bonus once, in E coins.
+    expect(firstCompletionBonus('look-wb', stageRun(1))(storeWith(0))).toEqual({
+      xp: 50,
+      coins: 0,
+      eCoins: 10,
+    });
+    expect(firstCompletionBonus('look-wb', stageRun(1))(storeWith(1_700_000_000_000))).toEqual({
+      xp: 0,
+      coins: 0,
+    });
+  });
+});

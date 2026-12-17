@@ -1,5 +1,12 @@
 # Project changelog
 
+## 2026-12-17 — Stage stars earned before stage 1 are kept
+
+- A workbook stage can open from the main book's progress before workbook stage 1 is
+  passed; stars earned there used to be erased on save while stage 1 had none. They are
+  now kept (and round-trip through a save code), merging with stage 1's stars when it is
+  passed later. Stars already erased by the old save cannot be restored.
+
 ## 2026-12-17 — Choosing two jugs to pour an exact amount
 
 - The millilitre calculation skill now sometimes shows four full measuring jugs (500 / 250 /
