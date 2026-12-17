@@ -46,13 +46,21 @@ function decodeOwner(raw: unknown): SaveCodeOwner | null {
   return { learner, nickname };
 }
 
-/** Compact payload -> import + owner, or null for anything malformed (owner is required). */
-export function compactV8ToImport(
+/** Compact payload -> import + owner for a level set, or null for anything malformed. */
+export function compactV8ToImportWithLevels(
   raw: unknown,
+  levelSet: ReadonlySet<string>,
 ): { data: SaveCodeImport; owner: SaveCodeOwner } | null {
   if (!isPlainObject(raw)) return null;
   const { p, ...fields } = raw;
   const owner = decodeOwner(p);
-  const data = owner && compactV7FieldsToImport(fields, LEVEL_SET);
+  const data = owner && compactV7FieldsToImport(fields, levelSet);
   return owner && data ? { data, owner } : null;
+}
+
+/** Compact payload -> import + owner, or null for anything malformed (owner is required). */
+export function compactV8ToImport(
+  raw: unknown,
+): { data: SaveCodeImport; owner: SaveCodeOwner } | null {
+  return compactV8ToImportWithLevels(raw, LEVEL_SET);
 }

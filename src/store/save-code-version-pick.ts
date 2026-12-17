@@ -13,11 +13,17 @@ import {
   exportableRewardLog,
   snapshotToCompactV9,
 } from './save-code-v9-payload';
+import {
+  compactHasLookExStars,
+  compactV10ToImport,
+  hasLookExStars,
+  snapshotToCompactV10,
+} from './save-code-v10-payload';
 
 /** A decoded code of a version that carries the whole snapshot (M3D2 and later). */
 export type ImportedSaveCode =
   | { version: 2 | 3 | 4 | 5 | 6 | 7; data: SaveCodeImport }
-  | { version: 8 | 9; data: SaveCodeImport; owner: SaveCodeOwner };
+  | { version: 8 | 9 | 10; data: SaveCodeImport; owner: SaveCodeOwner };
 
 const IMPORTERS: Record<string, (compact: unknown) => SaveCodeImport | null> = {
   '2': compactV2ToImport,
@@ -35,7 +41,14 @@ const IMPORTERS: Record<string, (compact: unknown) => SaveCodeImport | null> = {
 export function importCompactVersion(
   version: number,
   compact: unknown,
-): ImportedSaveCode | null | undefined {
+): ImportedSaveCode | null | undefined | 'version' {
+  if (version === 10) {
+    // Export only writes M3D10 for look-ex stars; without them this is not a
+    // shipped code, so it stays a version error rather than a partial import.
+    if (!compactHasLookExStars(compact)) return 'version';
+    const decoded = compactV10ToImport(compact);
+    return decoded ? { version, ...decoded } : null;
+  }
   if (version === 8 || version === 9) {
     const decoded = (version === 8 ? compactV8ToImport : compactV9ToImport)(compact);
     return decoded ? { version, ...decoded } : null;
@@ -46,12 +59,18 @@ export function importCompactVersion(
   return data ? { version: version as 2 | 3 | 4 | 5 | 6 | 7, data } : null;
 }
 
-/** What export writes: M3D9 when there is a reward log to carry (stored entries or an
- * old-style pending purchase), else the exact M3D8. */
+/**
+ * What export writes: M3D10 when look-ex has stars, else M3D9 when there is a
+ * reward log to carry (stored entries or an old-style pending purchase), else
+ * the exact M3D8.
+ */
 export function currentSaveCodePayload(
   snapshot: GameSnapshot,
   audio: SaveCodeAudio,
-): { version: 8 | 9; compact: unknown } {
+): { version: 8 | 9 | 10; compact: unknown } {
+  if (hasLookExStars(snapshot)) {
+    return { version: 10, compact: snapshotToCompactV10(snapshot, audio) };
+  }
   return exportableRewardLog(snapshot).length > 0
     ? { version: 9, compact: snapshotToCompactV9(snapshot, audio) }
     : { version: 8, compact: snapshotToCompactV8(snapshot, audio) };
