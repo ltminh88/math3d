@@ -144,3 +144,17 @@ describe('validateDelta with stage stars', () => {
     reopened.close();
   });
 });
+
+describe('validateDelta with look-ex stage stars', () => {
+  const lookEx = (count: number) => ({
+    ...delta({}),
+    levels: {
+      'look-ex': { stars: 1, bestScore: 0, stageStars: Array.from({ length: count }, () => 1) },
+    },
+  });
+
+  it('accepts 57 look-ex stages and rejects 65', () => {
+    expect(() => validateDelta(lookEx(57), 'p1')).not.toThrow();
+    expect(() => validateDelta(lookEx(65), 'p1')).toThrow(InvalidDeltaError);
+  });
+});

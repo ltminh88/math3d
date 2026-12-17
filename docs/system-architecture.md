@@ -107,7 +107,7 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   both sit in the child's `wallet` and on the HUD. Cosmetics cost T; the "Phần thưởng
   thật" shelf (`src/shop/real-rewards.ts`) costs E, one reward per week. A bought reward
   goes into the reward log (waiting → given → used up), each step behind the device-wide
-  parent PIN; the log travels in save code M3D9.
+  parent PIN; the log travels in save code M3D9 (and in M3D10, where `rl` is optional).
 
 ## The rest of the app
 
@@ -129,7 +129,7 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   its catalog family (`src/levels/shared/reasoning-family-hints.ts`).
 - **Store** (`src/store/`): progress has one source of truth, the game store
   (IndexedDB); settings have one source, `src/store/app-settings.ts`. Save codes
-  export the newest version (`M3D8`, or `M3D9` when the child has a reward log); shipped
+  export the newest version (`M3D8`, `M3D9` when the child has a reward log, `M3D10` when look-ex has stars); shipped
   versions never change format. Three small device-only stores sit beside it in
   `localStorage`, outside save codes, the outbox and Supabase: `math3d.runStarts`
   (`src/learning/run-start-seed.ts`, start count per scope, so a re-entered run deals a

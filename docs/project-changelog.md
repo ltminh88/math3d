@@ -1,5 +1,12 @@
 # Project changelog
 
+## 2026-12-17 — Save codes carry a slot for the Look Extra book
+
+- Export writes `M3D10` only when the child has stars in the new `look-ex` book, so its
+  progress is never silently dropped by an older app; without those stars the code is
+  byte-identical to the `M3D8`/`M3D9` code from before, and every older code still
+  imports exactly as shipped.
+
 ## 2026-12-17 — Choosing two jugs to pour an exact amount
 
 - The millilitre calculation skill now sometimes shows four full measuring jugs (500 / 250 /

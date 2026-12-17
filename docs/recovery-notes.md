@@ -170,6 +170,15 @@ the head tooling and requires them to be equal. PR label `parity-change` skips i
   nothing. A purchase from before the log (week record with `rewardId` + `at`) shows as a
   virtual `legacy-{week}` entry; a code carries it, and the import dedupes it by entry id
   against the one the device's week record would show.
+  **M3D10** (`save-code-v10-payload.ts`): M3D9's fields with its own level set
+  (`M3D10_LEVELS` = M3D8's levels plus `look-ex`), so the Look Extra book has a slot.
+  Export writes M3D10 only when the compact it built carries look-ex stars — in the
+  level tuple `l` or in the stage stars `t` — decided by the same check import
+  applies, so export never writes a code its own decoder refuses; without them it
+  still writes the exact M3D8/M3D9 code. `rl` is optional in M3D10 (present only
+  when there is a log to carry, decoded as in M3D9 when present). A claimed M3D10
+  with no look-ex stars is a `version` error, and an app from before M3D10 shows
+  the "newer version" error and touches nothing.
 - Reward log: meta `reward-log:<profileId>` (no IndexedDB version bump), newest first, at most
   52 entries (the cut drops `used` oldest first, then `given`; `pending` only past 52 undelivered;
   a purchase clamps its time to the decoder's range and refuses an id outside the grammar); written with the E debit in the purchase transaction, one status step per
