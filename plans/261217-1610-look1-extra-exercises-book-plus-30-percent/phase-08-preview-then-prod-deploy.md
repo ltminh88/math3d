@@ -9,7 +9,7 @@
 - Mô tả: dựng bản từ main, emit function gói với 4 gói, deploy preview cho anh chơi thử trên iPad/điện thoại;
   chỉ lên bản chính khi anh viết đúng "deploy đi".
 - Priority: P2 · Implementation status: pending · Review status: pending
-- Owner: reviewer, máy local (máy có `.english-pack/`). Effort: 0.5d
+- Owner: Muse, reviewer soát (anh chốt 17/12 18:12); deploy kèm gói (cần máy có `.english-pack/`) chờ Q147. Effort: 0.5d
 
 ## Key Insights
 - Máy không có `.english-pack/` → "packs: none" → endpoint trả 503. Chỉ deploy từ máy này.

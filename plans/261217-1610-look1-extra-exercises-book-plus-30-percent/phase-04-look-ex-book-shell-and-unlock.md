@@ -15,7 +15,7 @@
   đúng một phần của sách (anh chốt Q146 = a); mở chặng khi bài LOOK tương ứng đủ 2 sao; cổng vào cạnh cổng vở bài tập.
   Không có gói thì chặng vẫn chơi được bằng nội dung LOOK tự viết đang có.
 - Priority: P2 · Implementation status: pending · Review status: pending
-- Owner: Muse PR (đề xuất muse-min), có thể chia 2 PR: (a) sách + level + cổng, (b) mã sách trong công cụ gói.
+- Owner: Muse PR (muse-sun, chuyển từ muse-min 17/12), có thể chia 2 PR: (a) sách + level + cổng, (b) mã sách trong công cụ gói.
 - Effort: 2.5d
 
 ## Key Insights
