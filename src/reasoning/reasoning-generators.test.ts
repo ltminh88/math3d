@@ -133,9 +133,17 @@ const ORACLE: Record<string, (item: ReasoningItem) => void> = {
       );
       return;
     }
+    if (i.story.key === 'exprFilterStory') {
+      checkExprFilter(i);
+      return;
+    }
     expect(finalNumber(i)).toBe(evalExpr(String(i.story.params?.text)));
   },
   'expr-brackets': (i) => {
+    if (i.story.key === 'exprFilterStory') {
+      checkExprFilter(i);
+      return;
+    }
     // Math plan Phase 9: the convenient form (T2+) has no brackets in the story.
     if (i.story.key !== 'convenientCalc') expect(String(i.story.params?.text)).toContain('(');
     expect(finalNumber(i)).toBe(evalExpr(String(i.story.params?.text)));
@@ -167,6 +175,16 @@ const ORACLE: Record<string, (item: ReasoningItem) => void> = {
     if (step.fix) expect(step.fix.answer).toBe(want[step.statement.key]);
   },
 };
+
+function checkExprFilter(item: ReasoningItem): void {
+  const step = item.steps[0];
+  if (step?.kind !== 'multi') throw new Error('expr-filter needs a multi step');
+  const x = Number(step.prompt.params?.x);
+  for (const o of step.options) {
+    const v = evalExpr(String(o.label.params?.expr));
+    expect(o.correct).toBe(step.prompt.key === 'exprFilterGreater' ? v > x : v < x);
+  }
+}
 
 function checkUnknown(item: ReasoningItem): void {
   const [lhs, rhs] = String(item.story.params?.text).split('=') as [string, string];

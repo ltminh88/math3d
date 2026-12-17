@@ -50,7 +50,12 @@ describe('expr-order: compare-expr form', () => {
       for (let seed = 0; seed < SEEDS; seed++) {
         const item = draw('expr-order', seed, tier);
         // M1: the check form is a third form at every tier; only compare-expr items count here.
-        if (item.story.key === 'exprValue' || item.story.key === 'exprCheck') continue;
+        if (
+          item.story.key === 'exprValue' ||
+          item.story.key === 'exprCheck' ||
+          item.story.key === 'exprFilterStory'
+        )
+          continue;
         compares++;
         const where = `t${tier} #${seed}`;
         expect(item.story.key, where).toBe('compareExpr');
@@ -81,7 +86,7 @@ describe('expr-order: compare-expr form', () => {
         expect(compares).toBe(0);
         return;
       }
-      expect(compares).toBeGreaterThan(SEEDS / 4);
+      expect(compares).toBeGreaterThan(tier === 3 ? SEEDS / 8 : SEEDS / 4);
       expect([...answers].sort()).toEqual(['<', '=', '>']);
       expect(traps).toBeGreaterThan(compares / 4);
       expect(prints.size).toBeGreaterThanOrEqual(compares * 0.8);
@@ -101,7 +106,7 @@ describe('expr-order: compare-expr form', () => {
         pairs++;
         if (evalExpr(withBrackets) > evalExpr(plain)) bracketBigger++;
       }
-      expect(pairs, `t${tier}`).toBeGreaterThan(SEEDS / 8);
+      expect(pairs, `t${tier}`).toBeGreaterThan(tier === 3 ? SEEDS / 16 : SEEDS / 8);
       expect(bracketBigger / pairs, `t${tier}`).toBeGreaterThanOrEqual(0.35);
       expect(bracketBigger / pairs, `t${tier}`).toBeLessThanOrEqual(0.65);
     }
@@ -117,7 +122,11 @@ describe('expr-brackets: convenient form', () => {
       for (let seed = 0; seed < SEEDS; seed++) {
         const item = draw('expr-brackets', seed, tier);
         // M1: the story-pick form is a third form at every tier; only convenient items count.
-        if (item.story.key === 'exprValue' || item.story.key.startsWith('exprBracketsStory'))
+        if (
+          item.story.key === 'exprValue' ||
+          item.story.key === 'exprFilterStory' ||
+          item.story.key.startsWith('exprBracketsStory')
+        )
           continue;
         convenient++;
         const where = `t${tier} #${seed} ${item.story.params?.text}`;
@@ -148,7 +157,7 @@ describe('expr-brackets: convenient form', () => {
         expect(convenient).toBe(0);
         return;
       }
-      expect(convenient).toBeGreaterThan(SEEDS / 4);
+      expect(convenient).toBeGreaterThan(tier === 3 ? SEEDS / 8 : SEEDS / 4);
       expect(mul).toBeGreaterThan(convenient / 10);
       expect(prints.size).toBeGreaterThanOrEqual(300);
     });
@@ -166,7 +175,7 @@ describe('Phase 9 expression forms keep the legacy item', () => {
         let legacy = 0;
         for (let seed = 0; seed < 200; seed++)
           if (draw(id, seed, tier).story.key === 'exprValue') legacy++;
-        expect(legacy, `${id} t${tier}`).toBeGreaterThan(50);
+        expect(legacy, `${id} t${tier}`).toBeGreaterThan(tier === 3 ? 35 : 50);
       }
   });
 });

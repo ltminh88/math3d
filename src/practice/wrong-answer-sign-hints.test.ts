@@ -1,9 +1,9 @@
-// Two choose-sign misses that used to fall back to the generic sentence
-// now get their own nudge naming the item's two numbers — a
-// subtraction the first number cannot cover (a < b), and a division that
-// does not share out evenly. Everything else is unchanged: a workable wrong
-// sign still asks the child to try it, and out-of-scope misses (× or +
-// over 100, the two-blank form) keep the generic sentence.
+// Choose-sign misses that used to fall back to the generic sentence now
+// get their own nudge: a subtraction the first number cannot cover
+// (a < b), a division that does not share out evenly, a × or + result
+// over 100, and the two-blank form's workable, inexact, over-100 and
+// negative cases. A workable wrong sign still asks the child to try it,
+// and the remaining misses keep the generic sentence.
 import { afterEach, describe, expect, it } from 'vitest';
 import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
