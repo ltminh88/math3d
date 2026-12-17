@@ -12,7 +12,7 @@
   chặng), cắt hình cần thiết, dựng `.english-pack/pack-look-ex.json`, rồi một tác tử độc lập chỉ đọc soát lại.
   Chốt số N(phần) = số item gói làm từ mỗi phần — mốc để tính +30% ở phase 6.
 - Priority: P2 · Implementation status: pending · Review status: pending
-- Owner: Muse, reviewer soát (anh chốt 17/12 18:12); ai dựng gói từ file sách chờ Q147. Soát: một tác tử chỉ đọc, mới tinh, không thấy lý lẽ của người dựng.
+- Owner: reviewer, máy local (anh chốt Q147 = a, 17/12). Soát: một tác tử chỉ đọc, mới tinh, không thấy lý lẽ của người dựng.
 - Effort: 3d
 
 ## Key Insights
