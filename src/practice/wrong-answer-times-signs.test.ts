@@ -76,7 +76,7 @@ describe('Phase 9 explainers', () => {
     }
   });
 
-  it('choose-sign: a wrong sign the child can work out asks them to try it; else generic', () => {
+  it('choose-sign: a workable wrong sign asks to try it; sub/divide get nudges', () => {
     // M1: the story forms carry the same `text` param, so the widened guard
     // must explain them exactly like the bare form.
     const sampled = itemsWithStory(
@@ -102,8 +102,21 @@ describe('Phase 9 explainers', () => {
         const [x, y] = [a as number, b as number];
         const v = op === '+' ? x + y : op === '−' ? x - y : op === '×' ? x * y : x / y;
         const workable = Number.isInteger(v) && v >= 0 && v <= 100;
+        const mismatchExplanation: {
+          key: 'signMismatch';
+          params: Record<string, string | number>;
+        } = { key: 'signMismatch', params: { a: x, op, b: y, c: Number(c) } };
+        const nudgeExplanation: {
+          key: 'signSubInsufficient' | 'signDivInexact';
+          params: Record<string, string | number>;
+        } | null =
+          op === '−' && x < y
+            ? { key: 'signSubInsufficient', params: { a: x, b: y } }
+            : op === ':' && y !== 0 && x % y !== 0
+              ? { key: 'signDivInexact', params: { a: x, b: y } }
+              : null;
         expect(explain(item, 0, o.id), `${x} ${op} ${y}`).toEqual(
-          workable ? { key: 'signMismatch', params: { a: x, op, b: y, c: Number(c) } } : null,
+          workable ? mismatchExplanation : nudgeExplanation,
         );
       }
     }
