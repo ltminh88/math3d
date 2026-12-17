@@ -3,15 +3,8 @@
 // and kind, so a slot with an own fallback takes entries of the fallback's kind. The body
 // stages below write only with taught words and everyday glue, and no line copies a book
 // sentence: situations, objects and questions are the writer's own.
+import { builder } from './look-ex-own-entry-helpers';
 import type { LookExOwnEntry } from './look-ex-own-item-types';
-
-const builder = (stage: number, sentence: string, word: string): LookExOwnEntry => ({
-  stage,
-  skillId: 'en-lwb-sentence-builder',
-  kind: 'sentence-builder',
-  sentence,
-  word,
-});
 
 export const LOOK_EX_OWN_ITEMS_BLOCK_2: readonly LookExOwnEntry[] = [
   // Stage 21 (body words, first half).
