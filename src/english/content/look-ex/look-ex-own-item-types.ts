@@ -22,10 +22,14 @@ export interface SpellOwn extends OwnBase {
   readonly word: string;
 }
 
-/** Match three taught words to their pictures. */
+/**
+ * Match three taught words to their pictures. On a sentence-match slot each word carries
+ * its own sentence instead: the board shows the sentences, the pictures stay the words'.
+ */
 export interface MatchOwn extends OwnBase {
   readonly kind: 'match-pairs';
   readonly words: readonly [string, string, string];
+  readonly sentences?: readonly [string, string, string];
 }
 
 /** Build `sentence` from word cards; `word` is the picture that goes with it. */

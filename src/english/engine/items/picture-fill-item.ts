@@ -45,6 +45,19 @@ const holds = (place: string, word: string): boolean =>
 
 const frameOf = (sentence: LookPatternSentence): string => sentence.words.slice(0, -1).join(' ');
 
+/** A wrong option the answer's picture cannot be mistaken for. */
+export function pictureFillWrongWordOk(answer: string, word: string): boolean {
+  const picture = pictureOf(word);
+  return (
+    word !== answer &&
+    picture !== null &&
+    picture !== pictureOf(answer) &&
+    !lookAlike(bankWord(word), bankWord(answer)) &&
+    !holds(word, answer) &&
+    !holds(answer, word)
+  );
+}
+
 /** Same-frame blank words the picture cannot be mistaken for. */
 function wrongWordsFor(
   sentence: LookPatternSentence,
@@ -53,17 +66,7 @@ function wrongWordsFor(
   const answer = lookBlankWord(sentence);
   const frame = frameOf(sentence);
   const words = bank.filter((s) => frameOf(s) === frame).map(lookBlankWord);
-  return [...new Set(words)].filter((word) => {
-    const picture = pictureOf(word);
-    return (
-      word !== answer &&
-      picture !== null &&
-      picture !== pictureOf(answer) &&
-      !lookAlike(bankWord(word), bankWord(answer)) &&
-      !holds(word, answer) &&
-      !holds(answer, word)
-    );
-  });
+  return [...new Set(words)].filter((word) => pictureFillWrongWordOk(answer, word));
 }
 
 /** The sentences of a unit that can make a picture fill. */

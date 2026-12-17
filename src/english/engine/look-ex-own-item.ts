@@ -52,7 +52,14 @@ export function buildLookExOwnItem(entry: LookExOwnEntry, tier: SkillTier, rng: 
         picture: pictureOf(entry.word),
       };
     case 'match-pairs':
-      return { ...base, kind: entry.kind, pairs: entry.words.map(choice) };
+      return {
+        ...base,
+        kind: entry.kind,
+        pairs: entry.words.map((word, i) => ({
+          word: entry.sentences?.[i] ?? word,
+          picture: pictureOf(word),
+        })),
+      };
     case 'sentence-builder':
       return {
         ...base,
@@ -133,6 +140,7 @@ export function lookExOwnEntryTexts(entry: LookExOwnEntry): string[] {
     case 'order-words':
       return [entry.word];
     case 'match-pairs':
+      return entry.sentences ? [...entry.sentences] : [...entry.words];
     case 'word-search':
       return [...entry.words];
     case 'sentence-builder':
@@ -178,6 +186,28 @@ function entryFingerprint(entry: LookExOwnEntry, tier: SkillTier): number {
 }
 
 /**
+ * Whether one entry may fill one planned round of its stage's unit: the round's effective
+ * skill + kind (the slot's own fallback where it has one), and a picture-fill round only
+ * takes an entry written with its picture — unless the fallback plays another kind, which
+ * the picture gate does not apply to. The draw and the content tests share this one rule.
+ */
+export function fitsPlannedRound(
+  entry: LookExOwnEntry,
+  planned: Pick<PlannedRound, 'skillId' | 'kind' | 'pictureFill' | 'ownFallback'>,
+  unit: Pick<EnglishUnit, 'stage'>,
+): boolean {
+  const own = planned.ownFallback ?? planned;
+  return (
+    entry.stage === unit.stage &&
+    entry.skillId === own.skillId &&
+    entry.kind === own.kind &&
+    (planned.pictureFill !== true ||
+      own.kind !== 'fill-pattern' ||
+      (entry.kind === 'fill-pattern' && entry.pictureWord !== undefined))
+  );
+}
+
+/**
  * One own-written item for a planned extra-book round, or null when the unit is not the
  * extra book, no entry fits the round's effective skill + kind, or every fitting entry is
  * in `seen` (the generated pool then plays). Scoring stays with the slot: the caller
@@ -191,15 +221,7 @@ export function drawLookExOwnItem(
   seen: readonly number[],
 ): FreshEnglishItem | null {
   if (!isLookExUnit(unit)) return null;
-  const own = planned.ownFallback ?? planned;
-  const fitting = LOOK_EX_OWN_ITEMS.filter(
-    (entry) =>
-      entry.stage === unit.stage &&
-      entry.skillId === own.skillId &&
-      entry.kind === own.kind &&
-      // A picture-fill round needs an entry written with its picture.
-      (planned.pictureFill !== true || (entry.kind === 'fill-pattern' && entry.pictureWord)),
-  );
+  const fitting = LOOK_EX_OWN_ITEMS.filter((entry) => fitsPlannedRound(entry, planned, unit));
   const fresh = fitting.filter((entry) => !seen.includes(entryFingerprint(entry, tier)));
   if (fresh.length === 0) return null;
   const item = buildLookExOwnItem(pick(rng, fresh), tier, rng);

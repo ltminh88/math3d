@@ -31,6 +31,7 @@ export function validateLookExOwnEntry(entry: LookExOwnEntry): void {
       break;
     case 'match-pairs':
       if (!distinct(entry.words)) bad('a word repeats');
+      if (entry.sentences && !distinct(entry.sentences)) bad('a sentence repeats');
       break;
     case 'word-search': {
       if (!distinct(entry.words)) bad('a word repeats');
