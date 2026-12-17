@@ -16,7 +16,6 @@ import {
 import {
   compactHasLookExStars,
   compactV10ToImport,
-  hasLookExStars,
   snapshotToCompactV10,
 } from './save-code-v10-payload';
 
@@ -43,8 +42,9 @@ export function importCompactVersion(
   compact: unknown,
 ): ImportedSaveCode | null | undefined | 'version' {
   if (version === 10) {
-    // Export only writes M3D10 for look-ex stars; without them this is not a
-    // shipped code, so it stays a version error rather than a partial import.
+    // A claimed M3D10 with no look-ex stars stays a version error: that rule
+    // is what keeps the shipped "version 10 is rejected" tests green, since
+    // those hand-written codes carry no look-ex stars.
     if (!compactHasLookExStars(compact)) return 'version';
     const decoded = compactV10ToImport(compact);
     return decoded ? { version, ...decoded } : null;
@@ -68,9 +68,10 @@ export function currentSaveCodePayload(
   snapshot: GameSnapshot,
   audio: SaveCodeAudio,
 ): { version: 8 | 9 | 10; compact: unknown } {
-  if (hasLookExStars(snapshot)) {
-    return { version: 10, compact: snapshotToCompactV10(snapshot, audio) };
-  }
+  // Decide on the compact actually written, with the same check import
+  // applies, so export can never write a code its own decoder refuses.
+  const compact = snapshotToCompactV10(snapshot, audio);
+  if (compactHasLookExStars(compact)) return { version: 10, compact };
   return exportableRewardLog(snapshot).length > 0
     ? { version: 9, compact: snapshotToCompactV9(snapshot, audio) }
     : { version: 8, compact: snapshotToCompactV8(snapshot, audio) };

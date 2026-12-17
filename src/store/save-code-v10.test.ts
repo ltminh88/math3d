@@ -48,6 +48,16 @@ const withLookEx = (base: GameSnapshot = PRE_LOOK_EX_SNAPSHOT): GameSnapshot => 
   },
 });
 
+const withLookExStars = (stars: number, stageStars: number[]): GameSnapshot => {
+  const snapshot = withLookEx();
+  const entry = snapshot.levelProgress['look-ex'];
+  if (entry) {
+    entry.stars = stars;
+    entry.stageStars = stageStars;
+  }
+  return snapshot;
+};
+
 const reason = (fn: () => unknown): string => {
   try {
     fn();
@@ -60,7 +70,7 @@ const reason = (fn: () => unknown): string => {
 
 /** Reframe a code's payload at another version, or with fields patched in. */
 const reframe = (code: string, version: number, patch: Record<string, unknown> = {}): string => {
-  const payload = code.split('-')[1] as string;
+  const payload = code.slice(code.indexOf('-') + 1, -9);
   const compact = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/'))) as Record<
     string,
     unknown
@@ -101,6 +111,25 @@ describe('M3D10 save code', () => {
     const { records } = importOfDecodedSaveCode(decodeSaveCode(encoded), AT);
     expect(records.levels['look-ex']?.stageStars).toEqual(STAGE_STARS);
     expect(records.rewardLog).toBeUndefined();
+  });
+
+  it('look-ex stars on stage 1 only write M3D10 and round-trip', () => {
+    const encoded = encodeSaveCodeCurrent(withLookExStars(2, [2]), audio);
+    expect(encoded).toMatch(/^M3D10-/);
+    const { records } = importOfDecodedSaveCode(decodeSaveCode(encoded), AT);
+    expect(records.levels['look-ex']).toMatchObject({ stars: 2, stageStars: [2] });
+  });
+
+  it('look-ex stars beyond stage 1 with zero level stars write M3D10 and round-trip', () => {
+    const encoded = encodeSaveCodeCurrent(withLookExStars(0, [0, 2, 0, 3]), audio);
+    expect(encoded).toMatch(/^M3D10-/);
+    const { records } = importOfDecodedSaveCode(decodeSaveCode(encoded), AT);
+    expect(records.levels['look-ex']).toMatchObject({ stars: 0, stageStars: [0, 2, 0, 3] });
+  });
+
+  it('a drifted stage-1-only look-ex record never writes a code import refuses', () => {
+    const encoded = encodeSaveCodeCurrent(withLookExStars(0, [2]), audio);
+    expect(decodeSaveCode(encoded).version).toBe(9);
   });
 
   it('no look-ex stars writes the exact code from before the slot existed', () => {

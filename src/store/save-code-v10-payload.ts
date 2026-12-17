@@ -3,8 +3,8 @@
 // only when look-ex has stars; without them export still writes the exact
 // M3D8/M3D9 code, so an older app meets this version only when there is look-ex
 // progress it would otherwise silently drop. A claimed M3D10 with no look-ex
-// stars is not a code export ever writes and stays a version error, the same
-// way an M3D9 code must carry its log.
+// stars stays a version error: that rule is what keeps the shipped "version
+// 10 is rejected" tests green, since those hand-written codes carry none.
 import type { GameSnapshot } from './progress-repository';
 import {
   type Compact,
@@ -22,12 +22,6 @@ import { decodeRewardLog, exportableRewardLog, snapshotToCompactV9 } from './sav
 /** Every M3D8 level plus the Look Extra slot. */
 export const M3D10_LEVELS: readonly string[] = [...M3D8_LEVELS, 'look-ex'];
 const LEVEL_SET: ReadonlySet<string> = new Set(M3D10_LEVELS);
-
-/** Whether the snapshot has look-ex progress export must not drop. */
-export function hasLookExStars(snapshot: GameSnapshot): boolean {
-  const entry = snapshot.levelProgress['look-ex'];
-  return !!entry && (entry.stars > 0 || (entry.stageStars ?? []).some((s) => s > 0));
-}
 
 export function snapshotToCompactV10(snapshot: GameSnapshot, audio: SaveCodeAudio): Compact {
   const out =
