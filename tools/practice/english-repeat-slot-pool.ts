@@ -23,6 +23,8 @@ export function slotKey({ planned, tier, unit }: EnglishDrawInput): string {
     tier,
     planned.pictureFill === true,
     planned.trueFalseLayout ?? '',
+    planned.ownFallback?.skillId ?? '',
+    planned.ownFallback?.kind ?? '',
   ].join('|');
 }
 

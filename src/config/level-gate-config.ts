@@ -160,10 +160,11 @@ export const LEVEL_GATES: readonly LevelGate[] = [
     sign: 'Vở LOOK',
   },
   {
-    // West side of the islet, clear of both other gates' reaches.
+    // West side of the islet on the sand, clear of the lighthouse, the bush and both
+    // other gates' front points.
     levelId: 'look-ex',
     regionId: 'look',
-    position: [-16.5, -32],
+    position: [-14.5, -31.4],
     facing: 0,
     requires: 'bridge',
     sign: 'Extra LOOK',

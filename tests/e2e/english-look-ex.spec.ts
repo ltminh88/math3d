@@ -120,15 +120,30 @@ test('LOOK Unit 1 at 2★ opens extra stages 1–6, Unit 2 stages stay locked, s
   );
   await expect(page.locator('.english-widget')).toBeVisible();
   const kinds: string[] = [];
+  const skillIds: (string | null)[] = [];
   for (let round = 1; round <= 10; round++) {
     await expect.poll(async () => (await runState(page))?.round).toBe(round);
     kinds.push((await runState(page))?.kind ?? '');
+    skillIds.push((await runState(page))?.skillId ?? null);
     await answerRight(page, press);
     await expect(page.locator('.english-feedback')).toHaveText('Đúng rồi! Giỏi lắm.');
     await press(page.locator('.english-next'));
   }
-  for (const kind of kinds)
-    expect(['match-pairs', 'order-words', 'true-false', 'fill-pattern']).toContain(kind);
+  expect(kinds).toEqual([
+    'order-words',
+    'true-false',
+    'order-words',
+    'match-pairs',
+    'match-pairs',
+    'match-pairs',
+    'match-pairs',
+    'order-words',
+    'true-false',
+    'match-pairs',
+  ]);
+  // Round 10 is a picture-fill slot played from its own fallback board without a pack;
+  // the round still records under the slot skill, not the fallback board skill.
+  expect(skillIds[9]).toBe('en-look-starter-pattern');
   await expect.poll(async () => (await extraBook(page))?.done).toBe(true);
   const result = await extraBook(page);
   expect(result?.stage).toBe(1);
@@ -148,4 +163,29 @@ test('grade 1 cannot enter the extra book (blocked toast)', async ({ page }) => 
   expect(await page.evaluate(() => window.__game?.levelRunning())).toBe(false);
   await expect(page.locator('#toast')).toContainText('tiếng Anh');
   expect(errors).toEqual([]);
+});
+
+test('extra-book gate stands on free ground on the sand', async ({ page }, info) => {
+  const press = presser(info);
+  await startPlaying(page, press);
+  const overlaps = await page.evaluate(() => {
+    const obstacles = window.__parity?.obstacles ?? [];
+    // Gate centre from LEVEL_GATES; the islet sand disc is centred (-12, -32) radius 4.
+    const [gx, gz] = [-14.5, -31.4];
+    const GATE_HALF_WIDTH = 1.6;
+    const onSand = [
+      [gx, gz],
+      [gx - 1.3, gz],
+      [gx + 1.3, gz],
+      [gx, gz + 1.9],
+    ].every(([x, z]) => Math.hypot((x as number) + 12, (z as number) + 32) < 4);
+    const hit = obstacles.filter((o) => {
+      const d = Math.hypot(o.x - gx, o.z - gz);
+      const ownCircle = Math.abs(o.z - gz) < 1e-6 && d <= 1.31;
+      return !ownCircle && d < o.radius + GATE_HALF_WIDTH;
+    });
+    return { onSand, hit };
+  });
+  expect(overlaps.onSand).toBe(true);
+  expect(overlaps.hit).toEqual([]);
 });

@@ -37,6 +37,16 @@ describe('scripted planner', () => {
     expect(plannerForUnit(unit, () => fallback)).toBe(fallback);
   });
 
+  it('a slot own fallback rides along; a slot without one plans no such key', () => {
+    const fallback = { skillId: 'en-look-starter-greetings', kind: 'match-pairs' } as const;
+    const planner = createScriptedPlanner([
+      { skillId: 'en-lwb-sentence-match', kind: 'match-pairs', ownFallback: fallback },
+      { skillId: 'en-lwb-true-false', kind: 'true-false' },
+    ]);
+    expect(planner.next(null).ownFallback).toEqual(fallback);
+    expect(planner.next(null)).not.toHaveProperty('ownFallback');
+  });
+
   it('an empty script throws like an empty skill pool', () => {
     expect(() => createScriptedPlanner([])).toThrow(/empty script/);
   });

@@ -23,7 +23,8 @@
   stages 8, each round following the exercise kinds of its book section. A stage opens
   once the LOOK stage that closes its unit has 2 stars. Without a pack every round
   plays from the LOOK content the unit has taught; the pack book code lands separately.
-  Grade 3 only, and daily practice never takes it.
+  Grade 3 only, and daily practice never takes it. The gate stands on the sand on the
+  west side of the islet, and its rounds pay E coins like the other English books.
 
 ## 2026-12-17 — Data tables can be about saving money
 

@@ -55,7 +55,7 @@ export function freshPlannedItem(
 ): FreshEnglishItem {
   const own = planned.ownFallback ?? planned;
   const variant = {
-    pictureFill: planned.ownFallback ? false : planned.pictureFill === true,
+    pictureFill: planned.pictureFill === true,
     trueFalseLayout: planned.trueFalseLayout,
   };
   return freshEnglishItem(own.skillId, own.kind, tier, unit, rng, variant, seen);
