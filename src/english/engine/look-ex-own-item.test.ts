@@ -53,13 +53,93 @@ describe('extra-book own-written draw', () => {
   });
 
   it('other books never draw a written entry', () => {
-    const unit = ENGLISH_BOOKS.look.unitForStage(8);
+    // Stage 24 of the LOOK book plays the same phonics round the extra book writes for.
+    const unit = ENGLISH_BOOKS.look.unitForStage(24);
     const planned = {
       skillId: 'en-look-phonics-initial' as const,
       kind: 'letter-pick' as const,
       source: 'own' as const,
     };
     expect(drawLookExOwnItem(planned, 1, unit, mulberry32(7), [])).toBeNull();
+  });
+
+  it('with some entries seen, the one fresh entry is drawn at every seed', () => {
+    const unit = lookExUnitForStage(21);
+    const planned = {
+      skillId: 'en-look-phonics-initial' as const,
+      kind: 'letter-pick' as const,
+      source: 'own' as const,
+    };
+    const all = fingerprintsOf(21, 'letter-pick');
+    const fresh = all[all.length - 1] as number;
+    const seen = all.slice(0, -1);
+    for (let seed = 1; seed <= 20; seed++) {
+      const drawn = drawLookExOwnItem(planned, 1, unit, mulberry32(seed), seen);
+      expect(drawn?.fingerprint).toBe(fresh);
+    }
+  });
+
+  it('an unfair written payload fails loudly instead of playing', () => {
+    const rng = mulberry32(5);
+    expect(() =>
+      buildLookExOwnItem(
+        {
+          stage: 28,
+          skillId: 'en-look-u6-pattern',
+          kind: 'fill-pattern',
+          sentence: ['It', 'is', 'a', 'bed'],
+          blankIndex: 3,
+          options: ['bed', 'bag'],
+          pictureWord: 'bed',
+        },
+        1,
+        rng,
+      ),
+    ).toThrow(/3 distinct options/);
+    expect(() =>
+      buildLookExOwnItem(
+        {
+          stage: 30,
+          skillId: 'en-lwb-true-false',
+          kind: 'true-false',
+          sentence: 'It is a ball.',
+          answer: true,
+          pictureWords: [],
+        },
+        1,
+        rng,
+      ),
+    ).toThrow(/needs a picture/);
+    expect(() =>
+      buildLookExOwnItem(
+        {
+          stage: 24,
+          skillId: 'en-lwb-color-by-text',
+          kind: 'color-by-text',
+          object: 'eye',
+          objectDistractors: ['nose', 'mouth'],
+          color: 'brown',
+          colorDistractors: ['brown', 'green'],
+        },
+        1,
+        rng,
+      ),
+    ).toThrow(/a color repeats/);
+    expect(() =>
+      buildLookExOwnItem(
+        {
+          stage: 22,
+          skillId: 'en-look-read-answer',
+          kind: 'read-and-answer',
+          text: ['I have two eyes.'],
+          question: 'How many eyes do I have?',
+          choices: ['two', 'one'],
+          answer: 'two',
+        },
+        1,
+        rng,
+      ),
+    ).toThrow(/3 distinct choices/);
   });
 
   it('payloads for the remaining kinds build their existing item shapes', () => {
@@ -84,7 +164,7 @@ describe('extra-book own-written draw', () => {
         kind: 'fill-pattern',
         sentence: ['It', 'is', 'a', 'bed'],
         blankIndex: 3,
-        options: ['bed', 'bag'],
+        options: ['bed', 'bag', 'door'],
         pictureWord: 'bed',
       },
       1,

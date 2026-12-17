@@ -1,11 +1,14 @@
 // Shared checks for a block of own-written extra-book items: each stage holds at least its
 // target count, every entry is reachable from a real script slot of its stage, fingerprints
 // never repeat, and every written line uses only words the stage has taught plus everyday
-// glue words. Each block lane keeps its own target test on top of these.
+// glue words. Each block keeps its own target test on top of these.
 import { expect } from 'vitest';
 import { mulberry32 } from '../../../learning/seeded-rng';
 import { englishItemFingerprint } from '../../engine/english-item-fingerprint';
 import { buildLookExOwnItem, lookExOwnEntryTexts } from '../../engine/look-ex-own-item';
+import { isEnglishPack } from '../../english-pack-contract';
+import { lookWbFirstLetterPool } from '../look-wb/look-wb-clear-pictures';
+import { oneAnswerProblems } from '../look-wb/look-wb-generated-item-checks';
 import {
   EVERYDAY_WORDS_LATER_STAGES,
   EVERYDAY_WORDS_STAGES_2_3,
@@ -13,10 +16,11 @@ import {
 } from '../look-wb/look-wb-sentence-words';
 import { lookExKnownWordList } from './look-ex-known-words';
 import type { LookExOwnEntry } from './look-ex-own-item-types';
+import { contentStageOf } from './look-ex-stage-table';
 import { lookExUnitForStage } from './look-ex-units';
 
 /** Question glue a reading question may use beside taught and everyday words. */
-const QUESTION_WORDS = ['what', 'how', 'many', 'do', 'does', 'color', 'who', 'where', 'can'];
+const QUESTION_WORDS = ['what', 'how', 'many', 'do', 'where', 'color'];
 
 /** The lines an entry shows the child, for the taught-words check. */
 function entryLines(entry: LookExOwnEntry): string[] {
@@ -64,6 +68,9 @@ export function expectOwnItemTargets(
   entries: readonly LookExOwnEntry[],
   targets: Readonly<Record<number, number>>,
 ): void {
+  for (const entry of entries) {
+    expect(entry.stage in targets, `stage ${entry.stage} has a target`).toBe(true);
+  }
   for (const [stage, target] of Object.entries(targets)) {
     const count = entries.filter((e) => e.stage === Number(stage)).length;
     expect(count, `stage ${stage} own-written count`).toBeGreaterThanOrEqual(target);
@@ -94,16 +101,16 @@ export function expectOwnItemSentenceRules(entries: readonly LookExOwnEntry[]): 
     const item = buildLookExOwnItem(entry, 1, mulberry32(3));
     expect(item.kind).toBe(entry.kind);
     expect(item.skillId).toBe(entry.skillId);
-    if (entry.kind === 'read-and-answer') {
-      expect(entry.choices.filter((c) => c === entry.answer)).toHaveLength(1);
-      expect(entry.choices.length).toBeGreaterThanOrEqual(2);
-    }
-    if (entry.kind === 'fill-pattern') {
-      const blankWord = entry.sentence[entry.blankIndex];
-      expect(entry.options.filter((o) => o === blankWord)).toHaveLength(1);
-    }
-    if (entry.kind === 'match-pairs' || entry.kind === 'word-search') {
-      expect(new Set(entry.words).size).toBe(entry.words.length);
+    expect(oneAnswerProblems(item), `stage ${entry.stage} ${entry.kind} one answer`).toEqual([]);
+    expect(
+      isEnglishPack({ version: 1, book: 'look-ex', items: [item] }),
+      `stage ${entry.stage} ${entry.kind} pack contract`,
+    ).toBe(true);
+    if (entry.kind === 'letter-pick') {
+      const pool = lookWbFirstLetterPool({
+        stage: contentStageOf(lookExUnitForStage(entry.stage)),
+      }).map((w) => w.word);
+      expect(pool, `stage ${entry.stage} first-letter word`).toContain(entry.word);
     }
     for (const text of lookExOwnEntryTexts(entry)) expect(text.trim()).not.toBe('');
   }

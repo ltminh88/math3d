@@ -10,11 +10,14 @@ import { lookWordByName } from '../content/look/look-units';
 import type { LookExOwnEntry } from '../content/look-ex/look-ex-own-item-types';
 import { LOOK_EX_OWN_ITEMS } from '../content/look-ex/look-ex-own-items';
 import { isLookExUnit } from '../content/look-ex/look-ex-stage-table';
+import { colorByTextSentence } from '../content/look-wb/look-wb-color-by-text';
+import { WORD_SEARCH_PICTURE_NEEDS_WORD } from '../content/look-wb/look-wb-word-search-words';
 import type { EnglishItem, EnglishUnit } from '../english-types';
 import { englishItemFingerprint } from './english-item-fingerprint';
 import type { FreshEnglishItem } from './fresh-english-item';
 import type { PlannedRound } from './item-planner';
 import { blockLetters, letterChoices } from './items/item-shared';
+import { validateLookExOwnEntry } from './look-ex-own-item-validate';
 import { buildWordSearchGrid } from './word-search-grid';
 
 function pictureOf(word: string): string {
@@ -27,6 +30,7 @@ const choice = (word: string) => ({ word, picture: pictureOf(word) });
 
 /** The existing item shape one written payload plays as. */
 export function buildLookExOwnItem(entry: LookExOwnEntry, tier: SkillTier, rng: Rng): EnglishItem {
+  validateLookExOwnEntry(entry);
   const base = { skillId: entry.skillId, source: 'own' as const };
   switch (entry.kind) {
     case 'letter-pick': {
@@ -72,7 +76,13 @@ export function buildLookExOwnItem(entry: LookExOwnEntry, tier: SkillTier, rng: 
       return {
         ...base,
         kind: entry.kind,
-        sentence: `The ${entry.object} is ${entry.color}.`,
+        sentence: colorByTextSentence({
+          minStage: 0,
+          object: entry.object,
+          objectDistractors: entry.objectDistractors,
+          color: entry.color,
+          colorDistractors: entry.colorDistractors,
+        }),
         colors,
         objects,
         answerColor: colors.findIndex((c) => c.word === entry.color),
@@ -109,7 +119,8 @@ export function buildLookExOwnItem(entry: LookExOwnEntry, tier: SkillTier, rng: 
           if (!at) throw new Error(`look-ex own item: "${word}" was not placed`);
           return { word, picture: pictureOf(word), row: at.row, col: at.col, across: at.across };
         }),
-        showWords: rng() < 0.5,
+        showWords:
+          rng() < 0.5 || entry.words.some((w) => WORD_SEARCH_PICTURE_NEEDS_WORD.includes(w)),
       };
     }
   }
@@ -129,7 +140,15 @@ export function lookExOwnEntryTexts(entry: LookExOwnEntry): string[] {
     case 'read-and-answer':
       return [...entry.text, entry.question];
     case 'color-by-text':
-      return [`The ${entry.object} is ${entry.color}.`];
+      return [
+        colorByTextSentence({
+          minStage: 0,
+          object: entry.object,
+          objectDistractors: entry.objectDistractors,
+          color: entry.color,
+          colorDistractors: entry.colorDistractors,
+        }),
+      ];
     case 'true-false':
       return [entry.sentence];
     case 'fill-pattern': {
@@ -144,6 +163,18 @@ export function lookExOwnSpeakableTexts(): { stage: number; kind: string; text: 
   return LOOK_EX_OWN_ITEMS.flatMap((entry) =>
     lookExOwnEntryTexts(entry).map((text) => ({ stage: entry.stage, kind: entry.kind, text })),
   );
+}
+
+/** Fingerprints are built once per entry and tier, not rebuilt on every draw. */
+const fingerprintCache = new Map<string, number>();
+function entryFingerprint(entry: LookExOwnEntry, tier: SkillTier): number {
+  const key = `${tier}:${JSON.stringify(entry)}`;
+  let fingerprint = fingerprintCache.get(key);
+  if (fingerprint === undefined) {
+    fingerprint = englishItemFingerprint(buildLookExOwnItem(entry, tier, mulberry32(1)));
+    fingerprintCache.set(key, fingerprint);
+  }
+  return fingerprint;
 }
 
 /**
@@ -163,12 +194,13 @@ export function drawLookExOwnItem(
   const own = planned.ownFallback ?? planned;
   const fitting = LOOK_EX_OWN_ITEMS.filter(
     (entry) =>
-      entry.stage === unit.stage && entry.skillId === own.skillId && entry.kind === own.kind,
+      entry.stage === unit.stage &&
+      entry.skillId === own.skillId &&
+      entry.kind === own.kind &&
+      // A picture-fill round needs an entry written with its picture.
+      (planned.pictureFill !== true || (entry.kind === 'fill-pattern' && entry.pictureWord)),
   );
-  const fresh = fitting.filter(
-    (entry) =>
-      !seen.includes(englishItemFingerprint(buildLookExOwnItem(entry, tier, mulberry32(1)))),
-  );
+  const fresh = fitting.filter((entry) => !seen.includes(entryFingerprint(entry, tier)));
   if (fresh.length === 0) return null;
   const item = buildLookExOwnItem(pick(rng, fresh), tier, rng);
   return { item, fingerprint: englishItemFingerprint(item) };

@@ -20,7 +20,7 @@ import { buildWordSearchGrid } from '../word-search-grid';
 const reversed = (word: string): string => [...word].reverse().join('');
 
 /** Two words a grid can hide together. */
-function canShareGrid(a: EnglishWord, b: EnglishWord): boolean {
+export function canShareGrid(a: EnglishWord, b: EnglishWord): boolean {
   if (lookAlike(a.word, b.word) || a.picture === b.picture) return false;
   if (WORD_SEARCH_BUILDINGS.includes(a.word) && WORD_SEARCH_BUILDINGS.includes(b.word))
     return false;

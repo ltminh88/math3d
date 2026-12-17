@@ -5706,6 +5706,58 @@
     "the-mouth-is-red": {
       "text": "The mouth is red.",
       "hash": "6c4da8e8f953"
+    },
+    "i-see-a-small-nose": {
+      "text": "I see a small nose.",
+      "hash": "f8578fb28c32"
+    },
+    "we-wash-our-hands": {
+      "text": "We wash our hands.",
+      "hash": "ff314cbc3c05"
+    },
+    "my-hair-is-black": {
+      "text": "My hair is black.",
+      "hash": "a9b108b98aee"
+    },
+    "what-color-are-my-eyes": {
+      "text": "What color are my eyes?",
+      "hash": "76c00425dc05"
+    },
+    "i-have-one-mouth": {
+      "text": "I have one mouth.",
+      "hash": "9fadb343d043"
+    },
+    "i-have-two-ears": {
+      "text": "I have two ears.",
+      "hash": "63ebaa69225a"
+    },
+    "how-many-ears-do-i-have": {
+      "text": "How many ears do I have?",
+      "hash": "83da85fad64f"
+    },
+    "my-hair-is-long": {
+      "text": "My hair is long.",
+      "hash": "05e3b1a205fd"
+    },
+    "we-have-two-arms": {
+      "text": "We have two arms.",
+      "hash": "762395e5d440"
+    },
+    "i-see-my-face": {
+      "text": "I see my face.",
+      "hash": "c3068394e9c0"
+    },
+    "i-see-two-arms": {
+      "text": "I see two arms.",
+      "hash": "8e9854dcd6a2"
+    },
+    "we-see-our-faces": {
+      "text": "We see our faces.",
+      "hash": "f313910cfad6"
+    },
+    "the-ear-is-pink": {
+      "text": "The ear is pink.",
+      "hash": "555b08e61895"
     }
   }
 }

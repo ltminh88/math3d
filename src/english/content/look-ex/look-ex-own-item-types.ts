@@ -1,5 +1,5 @@
 // One own-written extra-book item: the stage it belongs to, the skill of the script slot it
-// fills (the slot's own-fallback skill where the slot has one, so scoring stays with the slot),
+// fills (the slot's own-fallback skill where the slot has one; scoring stays with the planned slot),
 // its kind, and the written payload the adapter in engine/look-ex-own-item.ts builds the
 // existing item shape from. No new kind: every payload names a kind the game already plays.
 
