@@ -1,5 +1,12 @@
 # Project changelog
 
+## 2026-12-17 — Data tables can be about saving money
+
+- The table-reading and table-adding questions now also come as a savings table: how
+  much money each friend saved in a week, in thousands of đồng, with amounts a
+  grade-3 child would really save. Reading one cell and adding a row, a column or
+  the whole table work exactly as before, unit stated in the table's title.
+
 ## 2026-12-16 — Importing a save code asks for the parent PIN (owner decision)
 
 - "Nhập mã lưu" used to import as soon as the code was pasted. Now the parent must pass

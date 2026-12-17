@@ -47,9 +47,17 @@ export const tallyCount: DataGenerator = (rng, tier) => {
   );
 };
 
+/** The money context of the read/sums tables: friends saving, in thousands of
+ *  đồng, beside the plain count tables. One form draw per item. */
+const TABLE_FORMS: readonly FormOption<'plain' | 'savings'>[] = [
+  { form: 'plain', minTier: 1 },
+  { form: 'savings', minTier: 1 },
+];
+
 /** Read one cell of a 1-row (T1/T2) or 2-row (T3) table, all of one topic. */
 export const tableRead: DataGenerator = (rng, tier) => {
-  const group = pickGroup(rng, tier === 2 ? 4 : 3);
+  const savings = pickForm(rng, tier, TABLE_FORMS) === 'savings';
+  const group = savings ? 'savings' : pickGroup(rng, tier === 2 ? 4 : 3);
   const headers =
     tier === 1
       ? pickHeaders(rng, group, 3)
@@ -57,10 +65,18 @@ export const tableRead: DataGenerator = (rng, tier) => {
         ? pickHeaders(rng, group, 4)
         : pickHeaders(rng, group, 3);
   const value = (min: number, max: number): number => randInt(rng, min, max);
+  // Savings cells are thousands of đồng a child saves in a week: a few
+  // thousand at T1, up to a few tens of thousands above that.
+  const drawCell = (): number =>
+    savings
+      ? tier === 1
+        ? value(2, 20)
+        : value(5, 50)
+      : tier === 1
+        ? value(5, 50)
+        : value(10, 99);
   const rows =
-    tier === 3
-      ? [headers.map(() => value(10, 99)), headers.map(() => value(10, 99))]
-      : [headers.map(() => (tier === 1 ? value(5, 50) : value(10, 99)))];
+    tier === 3 ? [headers.map(drawCell), headers.map(drawCell)] : [headers.map(drawCell)];
   const r = tier === 3 ? randInt(rng, 0, 1) : 0;
   const c = randInt(rng, 0, headers.length - 1);
   const cell = (rows[r] as readonly number[])[c] as number;
@@ -86,15 +102,25 @@ export const tableRead: DataGenerator = (rng, tier) => {
 
 /** Sums: one row (T1), one column (T2), the whole table (T3), all of one topic. */
 export const tableSums: DataGenerator = (rng, tier) => {
-  const group = pickGroup(rng, 3);
+  const savings = pickForm(rng, tier, TABLE_FORMS) === 'savings';
+  const group = savings ? 'savings' : pickGroup(rng, 3);
   const headers = pickHeaders(rng, group, 3);
   const value = (min: number, max: number): number => randInt(rng, min, max);
-  const rows =
-    tier === 1
-      ? [headers.map(() => value(5, 20)), headers.map(() => value(5, 20))]
-      : tier === 2
-        ? [headers.map(() => value(10, 50)), headers.map(() => value(10, 50))]
-        : [headers.map(() => value(10, 99)), headers.map(() => value(10, 99))];
+  // Savings totals stay in the tier's adding range, so the per-cell cap
+  // shrinks as more cells join the sum (row, then column, then whole table).
+  const drawCell = (): number =>
+    savings
+      ? tier === 1
+        ? value(2, 15)
+        : tier === 2
+          ? value(5, 40)
+          : value(5, 30)
+      : tier === 1
+        ? value(5, 20)
+        : tier === 2
+          ? value(10, 50)
+          : value(10, 99);
+  const rows = [headers.map(drawCell), headers.map(drawCell)];
   const rowsN = rows as readonly (readonly number[])[];
   const rowSum = (r: number): number => (rowsN[r] as readonly number[]).reduce((a, b) => a + b, 0);
   const colSum = (c: number): number => (rowsN[0]?.[c] as number) + (rowsN[1]?.[c] as number);

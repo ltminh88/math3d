@@ -64,7 +64,7 @@ Proposed follow-ups (not planned; from `reports/audit-math-sgk-coverage-after.md
 | B34 | combine jugs to reach a volume | `pick-jugs` form in `meas-ml-calc` (T3) |
 | B42 | filter ×/: and bracket expressions by a threshold | filter form for `expr-order` / `expr-brackets` (T3) |
 | B46 | digit cards | link `num-place-value-10000` to B46 (author decision) |
-| B80 | data table with money | money context for `table-read` / `table-sums` |
+| B80 | data table with money | done in #338: savings money context (thousands of đồng) for `table-read` / `table-sums` |
 
 ## Open tail (all plans)
 

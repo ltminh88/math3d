@@ -20,10 +20,12 @@ const CLASS_ROWS = ['l:row_boys', 'l:row_girls', 'l:row_all'] as const;
 /** M2: the same class table with class rows instead of boy/girl rows. */
 const CLASS_ROWS_CLASSES = ['l:row_class_a', 'l:row_class_b', 'l:row_grade'] as const;
 
-/** Pick a topic group with at least `minSize` headers, then `n` of its headers. */
+/** Pick a topic group with at least `minSize` headers, then `n` of its headers.
+ *  The savings group is never picked here: its cells carry a money unit, so only
+ *  the read/sums generators draw it, through their own form table. */
 export function pickGroup(rng: Rng, minSize: number): HeaderGroup {
   const groups = (Object.keys(HEADER_GROUPS) as HeaderGroup[]).filter(
-    (g) => HEADER_GROUPS[g].length >= minSize,
+    (g) => g !== 'savings' && HEADER_GROUPS[g].length >= minSize,
   );
   return pick(rng, groups);
 }

@@ -15,6 +15,11 @@ export const dataExtraStrings = {
     pencilEventMixed: 'Lấy ra 1 cây bút màu {colour1} và 1 cây bút màu {colour2}.',
     askMostBooks: 'Tổ nào đọc nhiều sách nhất?',
     askLeastBooks: 'Tổ nào đọc ít sách nhất?',
+    friend_an: 'An',
+    friend_binh: 'Bình',
+    friend_chi: 'Chi',
+    friend_dung: 'Dũng',
+    tableStorySavings: 'Bảng ghi số tiền các bạn tiết kiệm được trong tuần (đơn vị: nghìn đồng).',
   },
   en: {
     tallyStoryVehicles:
@@ -30,5 +35,11 @@ export const dataExtraStrings = {
     pencilEventMixed: 'Take out 1 {colour1} pencil and 1 {colour2} pencil.',
     askMostBooks: 'Which group read the most books?',
     askLeastBooks: 'Which group read the fewest books?',
+    friend_an: 'An',
+    friend_binh: 'Bình',
+    friend_chi: 'Chi',
+    friend_dung: 'Dũng',
+    tableStorySavings:
+      'The table shows how much money each friend saved in a week (unit: thousand đồng).',
   },
 };
