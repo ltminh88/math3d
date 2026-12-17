@@ -29,6 +29,10 @@ export const REASONING_EXTRA_VI = {
   // expr-order: "a classmate worked this out — right or wrong?"
   exprCheck: 'Bạn {who} tính {text} được {claimed}.',
   askRightWrong: 'Đúng hay sai?',
+  exprFilterStory: 'Bốn biểu thức: {expr1}; {expr2}; {expr3}; {expr4}.',
+  exprFilterGreater: 'Những biểu thức nào có giá trị lớn hơn {x}?',
+  exprFilterSmaller: 'Những biểu thức nào có giá trị bé hơn {x}?',
+  exprFilterExpr: '{expr}',
   // expr-brackets: pick the expression that fits a short story.
   exprBracketsStoryMul:
     'Mỗi hộp có {a} viên bi đỏ và {b} viên bi xanh. Có {c} hộp như thế. Tất cả có bao nhiêu viên bi?',
@@ -124,6 +128,10 @@ export const REASONING_EXTRA_EN: Record<keyof typeof REASONING_EXTRA_VI, string>
     'The crate has {start} oranges. Each day An takes out {d} oranges. The oranges at the start and after each day are: {terms}',
   exprCheck: '{who} works out {text} and gets {claimed}.',
   askRightWrong: 'Right or wrong?',
+  exprFilterStory: 'Four expressions: {expr1}; {expr2}; {expr3}; {expr4}.',
+  exprFilterGreater: 'Which expressions have a value greater than {x}?',
+  exprFilterSmaller: 'Which expressions have a value less than {x}?',
+  exprFilterExpr: '{expr}',
   exprBracketsStoryMul:
     'Each box has {a} red marbles and {b} blue marbles. There are {c} such boxes. How many marbles are there in all?',
   exprBracketsStoryDiv:

@@ -15,6 +15,13 @@
   grade-3 child would really save. Reading one cell and adding a row, a column or
   the whole table work exactly as before, unit stated in the table's title.
 
+## 2026-12-17 — Filtering expressions by a threshold
+
+- At the top tier, the two expression skills also ask which of four expressions have a
+  value greater (or less) than a round threshold, mixing × and : in one skill and
+  brackets in the other. Exactly two of the four pass, and the threshold never equals
+  a value, so "greater" and "less" are never in doubt.
+
 ## 2026-12-16 — Importing a save code asks for the parent PIN (owner decision)
 
 - "Nhập mã lưu" used to import as soon as the code was pasted. Now the parent must pass

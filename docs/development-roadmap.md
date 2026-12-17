@@ -43,7 +43,7 @@ Plan: `plans/261126-2130-english-two-modes-look-island/` — completed.
   (#147, #172), pack server (#151).
 - LOOK workbook (`plans/261203-2100-look-workbook-practice/`): 21 stages open (#158, #171, #190),
   item kinds #159, #160, #164, #167, content #168, #191, pack #206. Open: parity check of the
-  workbook widgets; deferred activity kinds (read-and-draw, colour-by-text, value check,
+  workbook widgets; deferred activity kinds (read-and-draw, value check,
   upper/lower pair) need an owner decision; picture-order stories dropped (Q33).
 - Book packs (`plans/261207-2100-english-book-pack-build/`, completed): code #206, #195, #209,
   #213; packs `cec`, `look` and `look-wb` built locally, reviewed (0 blocking) and live on prod.
@@ -62,7 +62,7 @@ Proposed follow-ups (not planned; from `reports/audit-math-sgk-coverage-after.md
 |---|---|---|
 | B7 | kg reading (clock and calendar linked in #171) | a kg reading form (author decision, M4) |
 | B34 | combine jugs to reach a volume | done: `pick-jugs` form in `meas-ml-calc` (T3), PR #337 |
-| B42 | filter ×/: and bracket expressions by a threshold | filter form for `expr-order` / `expr-brackets` (T3) |
+| B42 | filter ×/: and bracket expressions by a threshold | done (#340): filter form for `expr-order` / `expr-brackets` (T3) |
 | B46 | digit cards | link `num-place-value-10000` to B46 (author decision) |
 | B80 | data table with money | done in #338: savings money context (thousands of đồng) for `table-read` / `table-sums` |
 
@@ -70,12 +70,11 @@ Proposed follow-ups (not planned; from `reports/audit-math-sgk-coverage-after.md
 
 | Plan | Item | Waits for |
 |---|---|---|
-| 261018-1917 phase 18 | CSP/security headers; real-device perf (iPad 9th gen, Windows i5); kid playtest + Lighthouse PWA check; old domain Q1 | headers: any lane; the rest: author |
+| 261018-1917 phase 18 | real-device perf (iPad 9th gen, Windows i5); kid playtest + Lighthouse PWA check; old domain Q1 (CSP/security headers done, in `public/vercel.json`) | author |
 | 261018-1917 phases 16–17 | Supabase backend, parent accounts, sync | deferred by the author 2026-11-24 |
 | 261024-1515 phase 04 | QA m-6, m-7, m-8, p-1..p-4, p-9; author look/difficulty sign-off | m-7, m-8, p-9 and sign-off: author |
 | 261031-1933 phase 09 | Author review of chapter 2 | author |
 | 261113-1951 phase 14 | Timed playthrough and author review (templates blank) | author |
-| 261126-2145 phase 6B | Parent progress view ("Tiến bộ" tab) | in progress |
 | 261130-1615 S8 | Real-reward price review | 1–2 weeks of play data |
 | 261203-1430 phase 4 | Own girl model (today: recolour + ponytail) | owner: is the recolour enough? |
 
