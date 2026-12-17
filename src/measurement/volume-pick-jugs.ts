@@ -4,6 +4,8 @@
 // distinct (250 + 50 and 200 + 100 both make 300), so the two jugs shown
 // alongside the answer are picked to keep exactly one working pair on
 // screen — a child is never marked wrong for a pair that also works.
+// A spare jug holding exactly the amount is also left out: one jug
+// would already pour it, so asking for two would make no sense.
 import type { GeoItem } from '../geometry/geo-scene-types';
 import { geoItem, scene } from '../geometry/geometry-distractors';
 import { pick, type Rng, shuffle } from '../learning/seeded-rng';
@@ -33,6 +35,7 @@ export const pickJugsForm = (rng: Rng, skillId: string, tier: SkillTier): GeoIte
   for (let a = 0; a < rest.length; a++)
     for (let b = a + 1; b < rest.length; b++) {
       const pair = [rest[a] as number, rest[b] as number] as [number, number];
+      if (pair.includes(x)) continue;
       if (pairsMaking([j1, j2, ...pair], x) === 1) sparePairs.push(pair);
     }
   const options: ChoiceOption[] = shuffle(

@@ -37,6 +37,9 @@ describe('picking two jugs to pour an exact amount', () => {
       for (const o of step.options) expect(o.label.key).toBe('q_ml');
       for (const n of sizes) expect(JUG_SIZES).toContain(n);
       expect(new Set(sizes).size).toBe(4);
+      // No single jug already holds the amount: pouring it would take
+      // one jug, not the two the question asks for.
+      expect(sizes).not.toContain(x);
       const pairs: number[][] = [];
       for (let a = 0; a < 4; a++)
         for (let b = a + 1; b < 4; b++)
