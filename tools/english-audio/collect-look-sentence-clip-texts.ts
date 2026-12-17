@@ -36,6 +36,7 @@ import {
   TRUE_FALSE_NUMBERS,
   TRUE_FALSE_OBJECTS,
 } from '../../src/english/engine/items/true-false-item';
+import { lookExOwnSpeakableTexts } from '../../src/english/engine/look-ex-own-item';
 
 const UNITS = Array.from({ length: 12 }, (_, i) => i + 1);
 
@@ -81,5 +82,7 @@ export function lookWorkbookSentenceTexts(): string[] {
     ...PLACE_STICKER_SCENES.map((scene) => placeStickerInstruction(scene)),
     ...COLOR_BY_TEXT_SCENES.map(colorByTextSentence),
     ...casePairLetters(10).flatMap((letter) => [casePairPrompt(letter), casePairHint(letter)]),
+    // The extra book's own-written items speak through the same Look map.
+    ...lookExOwnSpeakableTexts().map((t) => t.text),
   ];
 }

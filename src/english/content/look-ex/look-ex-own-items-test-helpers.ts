@@ -1,0 +1,110 @@
+// Shared checks for a block of own-written extra-book items: each stage holds at least its
+// target count, every entry is reachable from a real script slot of its stage, fingerprints
+// never repeat, and every written line uses only words the stage has taught plus everyday
+// glue words. Each block lane keeps its own target test on top of these.
+import { expect } from 'vitest';
+import { mulberry32 } from '../../../learning/seeded-rng';
+import { englishItemFingerprint } from '../../engine/english-item-fingerprint';
+import { buildLookExOwnItem, lookExOwnEntryTexts } from '../../engine/look-ex-own-item';
+import {
+  EVERYDAY_WORDS_LATER_STAGES,
+  EVERYDAY_WORDS_STAGES_2_3,
+  wordsOf,
+} from '../look-wb/look-wb-sentence-words';
+import { lookExKnownWordList } from './look-ex-known-words';
+import type { LookExOwnEntry } from './look-ex-own-item-types';
+import { lookExUnitForStage } from './look-ex-units';
+
+/** Question glue a reading question may use beside taught and everyday words. */
+const QUESTION_WORDS = ['what', 'how', 'many', 'do', 'does', 'color', 'who', 'where', 'can'];
+
+/** The lines an entry shows the child, for the taught-words check. */
+function entryLines(entry: LookExOwnEntry): string[] {
+  switch (entry.kind) {
+    case 'letter-pick':
+    case 'order-words':
+      return [entry.word];
+    case 'match-pairs':
+    case 'word-search':
+      return [...entry.words];
+    case 'sentence-builder':
+      return [entry.sentence, entry.word];
+    case 'read-and-answer':
+      return [...entry.text, entry.question, ...entry.choices];
+    case 'color-by-text':
+      return [
+        `The ${entry.object} is ${entry.color}.`,
+        ...entry.objectDistractors,
+        ...entry.colorDistractors,
+      ];
+    case 'true-false':
+      return [entry.sentence, ...entry.pictureWords];
+    case 'fill-pattern':
+      return [entry.sentence.join(' '), ...entry.options, entry.question ?? ''];
+  }
+}
+
+/** Words of `line` the stage has neither taught nor allowed as glue. */
+function untaughtIn(entry: LookExOwnEntry, line: string): string[] {
+  const taught = new Set(lookExKnownWordList(entry.stage).flatMap((w) => wordsOf(w.word)));
+  const glue = new Set([
+    ...EVERYDAY_WORDS_STAGES_2_3,
+    ...EVERYDAY_WORDS_LATER_STAGES,
+    ...QUESTION_WORDS,
+  ]);
+  const known = (word: string): boolean =>
+    [word, word.replace(/s$/, ''), word.replace(/es$/, '')].some(
+      (form) => taught.has(form) || glue.has(form),
+    );
+  return wordsOf(line).filter((word) => !known(word));
+}
+
+/** Stage counts reach their targets, every entry is reachable, fingerprints are distinct. */
+export function expectOwnItemTargets(
+  entries: readonly LookExOwnEntry[],
+  targets: Readonly<Record<number, number>>,
+): void {
+  for (const [stage, target] of Object.entries(targets)) {
+    const count = entries.filter((e) => e.stage === Number(stage)).length;
+    expect(count, `stage ${stage} own-written count`).toBeGreaterThanOrEqual(target);
+  }
+  const fingerprints = new Set<number>();
+  for (const entry of entries) {
+    const unit = lookExUnitForStage(entry.stage);
+    const reachable = (unit.script ?? []).some((slot) => {
+      const own = slot.ownFallback ?? slot;
+      return own.skillId === entry.skillId && own.kind === entry.kind;
+    });
+    expect(reachable, `stage ${entry.stage} ${entry.skillId}/${entry.kind} reachable`).toBe(true);
+    const fingerprint = englishItemFingerprint(buildLookExOwnItem(entry, 1, mulberry32(1)));
+    expect(fingerprints.has(fingerprint), `stage ${entry.stage} ${entry.kind} fingerprint`).toBe(
+      false,
+    );
+    fingerprints.add(fingerprint);
+  }
+}
+
+/** Every written line uses taught or glue words, and every answer is the only right one. */
+export function expectOwnItemSentenceRules(entries: readonly LookExOwnEntry[]): void {
+  for (const entry of entries) {
+    for (const line of entryLines(entry)) {
+      expect(untaughtIn(entry, line), `stage ${entry.stage} "${line}"`).toEqual([]);
+    }
+    // Building the item proves every pictured word has a picture.
+    const item = buildLookExOwnItem(entry, 1, mulberry32(3));
+    expect(item.kind).toBe(entry.kind);
+    expect(item.skillId).toBe(entry.skillId);
+    if (entry.kind === 'read-and-answer') {
+      expect(entry.choices.filter((c) => c === entry.answer)).toHaveLength(1);
+      expect(entry.choices.length).toBeGreaterThanOrEqual(2);
+    }
+    if (entry.kind === 'fill-pattern') {
+      const blankWord = entry.sentence[entry.blankIndex];
+      expect(entry.options.filter((o) => o === blankWord)).toHaveLength(1);
+    }
+    if (entry.kind === 'match-pairs' || entry.kind === 'word-search') {
+      expect(new Set(entry.words).size).toBe(entry.words.length);
+    }
+    for (const text of lookExOwnEntryTexts(entry)) expect(text.trim()).not.toBe('');
+  }
+}

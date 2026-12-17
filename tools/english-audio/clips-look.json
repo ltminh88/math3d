@@ -5658,6 +5658,54 @@
     "y-is-for-yo-yo": {
       "text": "Y is for yo-yo.",
       "hash": "314b55f583ba"
+    },
+    "we-wash-our-faces": {
+      "text": "We wash our faces.",
+      "hash": "75d4b0f9d7bd"
+    },
+    "i-have-two-eyes": {
+      "text": "I have two eyes.",
+      "hash": "c07306502938"
+    },
+    "i-have-one-nose": {
+      "text": "I have one nose.",
+      "hash": "89afd8da9cc6"
+    },
+    "how-many-eyes-do-i-have": {
+      "text": "How many eyes do I have?",
+      "hash": "d3fdd617a7ac"
+    },
+    "my-hair-is-brown": {
+      "text": "My hair is brown.",
+      "hash": "1065fec59c2b"
+    },
+    "my-eyes-are-blue": {
+      "text": "My eyes are blue.",
+      "hash": "bd134e167edb"
+    },
+    "what-color-is-my-hair": {
+      "text": "What color is my hair?",
+      "hash": "d13ca88a7d42"
+    },
+    "i-see-my-hand": {
+      "text": "I see my hand.",
+      "hash": "5bcd30b8deb9"
+    },
+    "we-have-small-noses": {
+      "text": "We have small noses.",
+      "hash": "664f46e058d5"
+    },
+    "the-eye-is-brown": {
+      "text": "The eye is brown.",
+      "hash": "6c7434a48932"
+    },
+    "the-hair-is-black": {
+      "text": "The hair is black.",
+      "hash": "15bec468998a"
+    },
+    "the-mouth-is-red": {
+      "text": "The mouth is red.",
+      "hash": "6c4da8e8f953"
     }
   }
 }

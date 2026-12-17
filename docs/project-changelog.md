@@ -1,5 +1,12 @@
 # Project changelog
 
+## 2026-12-18 — Own-written questions join the Look Extra book
+
+- Extra-book rounds can now draw a question written for that stage and slot when no pack
+  item fills the round, scored under the slot's skill as before; stages 21–24 (the body
+  unit) carry the first 36, with recorded clips for their new sentences. The other books'
+  questions are unchanged.
+
 ## 2026-12-17 — Save codes carry a slot for the Look Extra book
 
 - Export writes `M3D10` only when the child has stars in the new `look-ex` book, so its

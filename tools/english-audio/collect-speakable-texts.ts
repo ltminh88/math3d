@@ -9,6 +9,7 @@
 
 import { generateItem, type ItemVariant } from '../../src/english/engine/item-generators';
 import { isEnglishSkillPlannable, kindsForSkill } from '../../src/english/engine/item-planner';
+import { lookExOwnSpeakableTexts } from '../../src/english/engine/look-ex-own-item';
 import { ENGLISH_BOOKS } from '../../src/english/english-books';
 import type { EnglishBookId, EnglishItem, EnglishItemKind } from '../../src/english/english-types';
 import { mulberry32 } from '../../src/learning/seeded-rng';
@@ -87,6 +88,18 @@ export function collectSpeakableTexts(seeds: number): SpeakableText[] {
           }
         }
       }
+    }
+  }
+  // The extra book's own-written items are written payloads, not generated, so the seed
+  // sweep above never meets them; list their spoken texts directly.
+  for (const own of lookExOwnSpeakableTexts()) {
+    const key = `look-ex\u0000${own.text}`;
+    if (!found.has(key)) {
+      found.set(key, {
+        book: 'look-ex',
+        text: own.text,
+        from: `look-ex stage ${own.stage} ${own.kind}`,
+      });
     }
   }
   return [...found.values()];

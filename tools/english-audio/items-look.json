@@ -7068,5 +7068,65 @@
     "text": "Y is for yo-yo.",
     "kind": "sentence",
     "seed": false
+  },
+  {
+    "text": "We wash our faces.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have two eyes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have one nose.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many eyes do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My hair is brown.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My eyes are blue.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is my hair?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see my hand.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We have small noses.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The eye is brown.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The hair is black.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The mouth is red.",
+    "kind": "sentence",
+    "seed": false
   }
 ]
