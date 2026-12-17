@@ -79,8 +79,8 @@ export type EnglishSkillId =
   | 'en-lwb-color-by-text'
   | 'en-lwb-case-pair';
 
-/** The English books: CEC (the island), Look 1 (two-modes) and the LOOK workbook. */
-export type EnglishBookId = 'cec' | 'look' | 'look-wb';
+/** The English books: CEC (the island), Look 1, the LOOK workbook and the extra book. */
+export type EnglishBookId = 'cec' | 'look' | 'look-wb' | 'look-ex';
 
 export type EnglishItemKind =
   | 'listen-pick-picture'

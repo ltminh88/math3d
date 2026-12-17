@@ -15,7 +15,7 @@ const statuses = (bridge: boolean, completed: string[]) =>
   );
 
 describe('level gates', () => {
-  it('chain thirteen stages: bridge → field → forest → city → tower → garden → valley → workshop → cave → market, numberfort, island, look, look-wb', () => {
+  it('chain fourteen stages: bridge → field → forest → city → tower → garden → valley → workshop → cave → market, numberfort, island, look, look-wb, look-ex', () => {
     expect(LEVEL_GATES.map((g) => [g.levelId, g.regionId, g.requires])).toEqual([
       ['field', 'meadow', 'bridge'],
       ['forest', 'forest', 'field'],
@@ -30,6 +30,7 @@ describe('level gates', () => {
       ['island', 'island', 'bridge'],
       ['look', 'look', 'bridge'],
       ['look-wb', 'look', 'bridge'],
+      ['look-ex', 'look', 'bridge'],
     ]);
   });
 

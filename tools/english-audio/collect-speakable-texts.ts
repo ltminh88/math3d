@@ -46,10 +46,10 @@ function slotsOf(book: EnglishBookId, stage: number): Slot[] {
   const unit = ENGLISH_BOOKS[book].unitForStage(stage);
   if (unit.script) {
     return unit.script.map((s) => ({
-      skillId: s.skillId,
-      kind: s.kind,
+      skillId: s.ownFallback?.skillId ?? s.skillId,
+      kind: s.ownFallback?.kind ?? s.kind,
       variant: {
-        pictureFill: s.pictureFill === true,
+        pictureFill: s.ownFallback ? false : s.pictureFill === true,
         ...(s.trueFalseLayout ? { trueFalseLayout: s.trueFalseLayout } : {}),
       },
     }));

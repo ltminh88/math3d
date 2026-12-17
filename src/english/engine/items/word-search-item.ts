@@ -5,6 +5,8 @@
 // speaker.
 import { type Rng, shuffle } from '../../../learning/seeded-rng';
 import { lookWordByName } from '../../content/look/look-units';
+import { contentStageOf, isLookExUnit } from '../../content/look-ex/look-ex-stage-table';
+import { LOOK_EX_WORD_SEARCH } from '../../content/look-ex/look-ex-word-search-words';
 import { WORD_SEARCH_GRID_SIZES } from '../../content/look-wb/look-wb-kind-support';
 import { lookAlike } from '../../content/look-wb/look-wb-look-alike-families';
 import {
@@ -27,10 +29,11 @@ function canShareGrid(a: EnglishWord, b: EnglishWord): boolean {
 }
 
 export function wordSearchItem(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): EnglishItem {
-  const size = WORD_SEARCH_GRID_SIZES[unit.stage];
+  const own = isLookExUnit(unit) ? LOOK_EX_WORD_SEARCH[unit.stage] : undefined;
+  const size = own?.size ?? WORD_SEARCH_GRID_SIZES[contentStageOf(unit)];
   if (!size) throw new Error(`word-search: workbook stage ${unit.stage} is not a review stage`);
   const count = size === 6 ? 4 : 5;
-  const pool = (WORD_SEARCH_WORDS[unit.stage] ?? []).map((name) => {
+  const pool = (own?.words ?? WORD_SEARCH_WORDS[contentStageOf(unit)] ?? []).map((name) => {
     const word = lookWordByName(name);
     if (!word?.picture) throw new Error(`word-search: no LOOK picture for "${name}"`);
     return word;

@@ -3,6 +3,7 @@
 // shuffled. A lesson mostly puts a sticker by its own unit's word.
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import { lookWordByName } from '../../content/look/look-units';
+import { contentStageOf } from '../../content/look-ex/look-ex-stage-table';
 import { lessonDrawPool } from '../../content/look-wb/look-wb-item-rules';
 import {
   PLACE_STICKER_SCENES,
@@ -23,7 +24,7 @@ export function placeStickerItem(
   unit: EnglishUnit,
   rng: Rng,
 ): EnglishItem {
-  const pool = PLACE_STICKER_SCENES.filter((scene) => scene.minStage <= unit.stage);
+  const pool = PLACE_STICKER_SCENES.filter((scene) => scene.minStage <= contentStageOf(unit));
   if (pool.length === 0) {
     throw new Error(`place-sticker: no place-sticker scene for workbook stage ${unit.stage}`);
   }

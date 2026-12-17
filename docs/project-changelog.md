@@ -15,6 +15,16 @@
   own: jug sizes can pair up two ways to the same amount, so the game keeps exactly one
   working pair on screen.
 
+## 2026-12-17 — A fourth English book: the LOOK extra book
+
+- A third gate stands on the Look islet, beside the workbook gate: the extra book
+  (`look-ex`), 57 stages in book order — the Starter, four sections per unit, reviews,
+  Reading Extra 1–3 and the Bonus. Lesson stages play 10 rounds, review and extra
+  stages 8, each round following the exercise kinds of its book section. A stage opens
+  once the LOOK stage that closes its unit has 2 stars. Without a pack every round
+  plays from the LOOK content the unit has taught; the pack book code lands separately.
+  Grade 3 only, and daily practice never takes it.
+
 ## 2026-12-17 — Data tables can be about saving money
 
 - The table-reading and table-adding questions now also come as a savings table: how

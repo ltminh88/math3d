@@ -4,6 +4,7 @@
 // lesson board shows two sentences about its own unit and one from an earlier unit.
 import { type Rng, shuffle } from '../../../learning/seeded-rng';
 import { lookWordByName } from '../../content/look/look-units';
+import { contentStageOf } from '../../content/look-ex/look-ex-stage-table';
 import { splitByLessonUnit } from '../../content/look-wb/look-wb-item-rules';
 import { lookAlike } from '../../content/look-wb/look-wb-look-alike-families';
 import { MATCH_SENTENCES, type MatchSentence } from '../../content/look-wb/look-wb-match-sentences';
@@ -16,7 +17,7 @@ const OWN_PER_LESSON_BOARD = 2;
 
 /** The sentences to try, in order: shuffled, a lesson's own two first. */
 function candidates(unit: EnglishUnit, rng: Rng): MatchSentence[] {
-  const pool = MATCH_SENTENCES.filter((e) => e.minStage <= unit.stage);
+  const pool = MATCH_SENTENCES.filter((e) => e.minStage <= contentStageOf(unit));
   const split = splitByLessonUnit(unit, pool, (e) => e.word);
   if (!split || split.own.length === 0 || split.earlier.length === 0) return shuffle(rng, pool);
   const own = shuffle(rng, split.own);

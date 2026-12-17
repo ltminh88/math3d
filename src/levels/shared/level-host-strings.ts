@@ -17,6 +17,7 @@ export const tl = defineStrings('levelHost', {
     gateIsland: 'Cổng Đảo Tiếng Anh',
     gateLook: 'Cổng Đảo Look',
     gateLookWb: 'Cổng Vở bài tập LOOK',
+    gateLookEx: 'Cổng Sách Extra LOOK',
     enter: 'Vào {gate}',
     lockReasonBridge: 'Đi qua cầu để mở',
     lockReasonField: 'Hoàn thành Cánh Đồng để mở',
@@ -69,6 +70,7 @@ export const tl = defineStrings('levelHost', {
     gateIsland: 'English Island Gate',
     gateLook: 'Look Island Gate',
     gateLookWb: 'LOOK Workbook Gate',
+    gateLookEx: 'LOOK Extra Book Gate',
     enter: 'Enter {gate}',
     lockReasonBridge: 'Cross the bridge to open',
     lockReasonField: 'Finish the Meadow to open',
@@ -123,6 +125,7 @@ const GATE_NAME_KEYS = {
   island: 'gateIsland',
   look: 'gateLook',
   'look-wb': 'gateLookWb',
+  'look-ex': 'gateLookEx',
 } as const satisfies Record<LevelGate['levelId'], Parameters<typeof tl>[0]>;
 
 /** The gate's display name ("Cổng Thành Phố Con Số"). */

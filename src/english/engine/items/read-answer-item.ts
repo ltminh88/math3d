@@ -20,7 +20,7 @@
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import { lookReadingTextsForUnit } from '../../content/look/look-reading-texts';
-import { isLookWbUnit, lookWbReadings } from '../../content/look-wb/look-wb-item-rules';
+import { isWorkbookLikeUnit, lookWbReadings } from '../../content/look-wb/look-wb-item-rules';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
 
 const UNIT_NO = /U(\d+)/;
@@ -150,7 +150,7 @@ export function readAnswerItem(
   unit: EnglishUnit,
   rng: Rng,
 ): EnglishItem {
-  if (isLookWbUnit(unit)) return workbookReadItem(skillId, unit, rng);
+  if (isWorkbookLikeUnit(unit)) return workbookReadItem(skillId, unit, rng);
   const match = UNIT_NO.exec(unit.title);
   const unitNo = match ? Number(match[1]) : 1 + Math.floor(rng() * 12);
   const texts = lookReadingTextsForUnit(unitNo);

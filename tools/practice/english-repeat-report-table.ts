@@ -156,7 +156,7 @@ export function buildEnglishRepeatReport(
   md: string;
   json: string;
 } {
-  const books = [ENGLISH_BOOKS.cec, ENGLISH_BOOKS.look, ENGLISH_BOOKS['look-wb']];
+  const books = Object.values(ENGLISH_BOOKS);
   const rows = books.flatMap((book) => stagesOf(book).map((s) => englishStageRow(book, s, draw)));
   const groups = groupRows(rows);
   const md = [

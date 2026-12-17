@@ -9,6 +9,7 @@ import {
   type LookReadingQuestion,
   type LookReadingText,
 } from '../look/look-reading-texts';
+import { contentStageOf, isLookExUnit } from '../look-ex/look-ex-stage-table';
 import { bankWordsIn } from './look-wb-bank-words';
 import { lookUnitWords } from './look-wb-known-words';
 import { lookAlike } from './look-wb-look-alike-families';
@@ -16,6 +17,10 @@ import { LOOK_WB_STAGE_TABLE } from './look-wb-stage-table';
 
 export const isLookWbUnit = (unit: Pick<EnglishUnit, 'id'>): boolean =>
   unit.id.startsWith('look-wb-unit-');
+
+/** A workbook or extra-book unit: both follow the stricter board and reading rules. */
+export const isWorkbookLikeUnit = (unit: Pick<EnglishUnit, 'id'>): boolean =>
+  isLookWbUnit(unit) || isLookExUnit(unit);
 
 const clash = (a: EnglishWord, b: EnglishWord): boolean =>
   lookAlike(a.word, b.word) || (a.picture ?? a.word) === (b.picture ?? b.word);
@@ -50,8 +55,8 @@ export function clearChoiceWords(
 
 /** The LOOK unit a workbook lesson stage teaches (undefined on any other stage). */
 export function lessonUnitOf(unit: Pick<EnglishUnit, 'id' | 'stage'>): number | undefined {
-  if (!isLookWbUnit(unit)) return undefined;
-  const row = LOOK_WB_STAGE_TABLE.find((r) => r.stage === unit.stage);
+  if (!isWorkbookLikeUnit(unit)) return undefined;
+  const row = LOOK_WB_STAGE_TABLE.find((r) => r.stage === contentStageOf(unit));
   return row?.kind === 'lesson' ? row.wordUnits[0] : undefined;
 }
 
@@ -98,11 +103,11 @@ export interface WorkbookReading {
  * it has the words for one; the Starters read any.
  */
 export function lookWbReadings(
-  unit: Pick<EnglishUnit, 'stage' | 'words'>,
+  unit: Pick<EnglishUnit, 'id' | 'stage' | 'words'>,
 ): readonly WorkbookReading[] {
   const cached = readingsByUnit.get(unit);
   if (cached) return cached;
-  const own = LOOK_WB_STAGE_TABLE.find((r) => r.stage === unit.stage)?.wordUnits ?? [];
+  const own = LOOK_WB_STAGE_TABLE.find((r) => r.stage === contentStageOf(unit))?.wordUnits ?? [];
   const ownReadings = taughtReadings(
     unit,
     LOOK_READING_TEXTS.filter((text) => own.includes(text.unit)),
@@ -112,7 +117,10 @@ export function lookWbReadings(
   return readings;
 }
 
-const readingsByUnit = new WeakMap<Pick<EnglishUnit, 'stage' | 'words'>, WorkbookReading[]>();
+const readingsByUnit = new WeakMap<
+  Pick<EnglishUnit, 'id' | 'stage' | 'words'>,
+  WorkbookReading[]
+>();
 
 function taughtReadings(
   unit: Pick<EnglishUnit, 'words'>,

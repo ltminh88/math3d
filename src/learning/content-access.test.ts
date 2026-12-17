@@ -6,7 +6,7 @@ describe('contentAccessFor', () => {
   it('grade3 sees math and every English book', () => {
     expect(contentAccessFor('grade3')).toEqual({
       math: true,
-      books: ['cec', 'look', 'look-wb'],
+      books: ['cec', 'look', 'look-wb', 'look-ex'],
     });
   });
 
@@ -42,5 +42,12 @@ describe('englishBookAllowed', () => {
     expect(englishBookAllowed('grade1', 'look')).toBe(false);
     expect(englishBookAllowed('grade3', 'look-wb')).toBe(true);
     expect(englishBookAllowed('grade1', 'look-wb')).toBe(false);
+  });
+
+  it('grade3 may open the extra book, grade1 may not', () => {
+    expect(englishBookAllowed('grade3', 'look-ex')).toBe(true);
+    expect(englishBookAllowed('grade1', 'look-ex')).toBe(false);
+    expect(levelAllowed('grade3', 'look-ex')).toBe(true);
+    expect(levelAllowed('grade1', 'look-ex')).toBe(false);
   });
 });
