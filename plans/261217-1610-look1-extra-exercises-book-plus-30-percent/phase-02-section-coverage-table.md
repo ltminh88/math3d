@@ -13,7 +13,7 @@
   Reading Extra) đếm: số bài, số câu hỏi, từ vựng có mặt trong game, mẫu câu có mặt trong game, dạng bài
   game đã có. Chỉ số đếm.
 - Priority: P2 (luật đối chiếu sách: chưa có bảng số thì chưa được gọi là xong)
-- Implementation status: pending · Review status: pending
+- Implementation status: done (17/12) · Review status: tự kiểm (đếm tay 3 trang khớp; báo cáo không chung cụm 3 từ nào với sách)
 - Owner: reviewer, máy local. Effort: 1d
 
 ## Key Insights
@@ -45,7 +45,7 @@ merged-page-map.md + English /LOOK-1-Extra-Exercises.pdf (xem từng trang, 150 
 
 ## Related code files
 - Không đổi code repo. Tạo trên máy: `.english-pack/work/look-ex-sections.json` (phần → trang → bài → dạng),
-  `.english-pack/work/scripts/count-look-ex-coverage.mjs`, `.english-pack/work/coverage-look-ex.md`.
+  `.english-pack/work/scripts/count-look-ex-coverage.py`, `.english-pack/work/coverage-look-ex.md`.
 - Tạo trong plan: `reports/reviewer-01-section-coverage-counts.md`.
 
 ## Implementation Steps
@@ -57,10 +57,10 @@ merged-page-map.md + English /LOOK-1-Extra-Exercises.pdf (xem từng trang, 150 
 4. Soát bảng tóm tắt: không câu, không cụm 3 từ liền nhau của sách, không tên bé.
 
 ## Todo list
-- [ ] Danh sách bài theo phần (local)
-- [ ] So từ/mẫu câu với LOOK + LOOK-WB
-- [ ] Script đếm, bảng local
-- [ ] Bảng số trong `reports/`, tự soát bản quyền
+- [x] Danh sách bài theo phần (local)
+- [x] So từ/mẫu câu với LOOK + LOOK-WB
+- [x] Script đếm, bảng local
+- [x] Bảng số trong `reports/`, tự soát bản quyền
 
 ## Success Criteria
 - Mọi phần đã quét có một dòng với đủ số; tổng số bài khớp tổng đếm tay trên 3 trang chọn ngẫu nhiên.
@@ -80,4 +80,13 @@ merged-page-map.md + English /LOOK-1-Extra-Exercises.pdf (xem từng trang, 150 
 - Báo cáo commit chỉ có số và từ đơn lẻ. Bảng có từ nằm trên máy.
 
 ## Next steps
-- Phase 5 lấy bài theo `look-ex-sections.json`. Phase 4 lấy số chặng/phần (đã đề xuất 20 chặng).
+- Phase 5 lấy bài theo `look-ex-sections.json`. Phase 4 lấy bảng 57 chặng (anh chốt Q146 = a).
+
+## Kết quả (17/12)
+- Năm trợ lý đọc song song từng trang (mỗi trợ lý một đoạn), ghi ra `.english-pack/work/scans-1217/sections/*.json`
+  (chỉ trên máy); script gộp thành `.english-pack/work/look-ex-sections.json` và bảng chi tiết
+  `.english-pack/work/coverage-look-ex.md`.
+- Bảng số: [reports/reviewer-01-section-coverage-counts.md](reports/reviewer-01-section-coverage-counts.md).
+  61 phần sách, 292 bài, 1 558 câu; 1 164 câu đưa trọn vào gói được + 173 câu đưa một phần; +30% = 427 câu
+  tự viết; 57 phần có bài chơi được.
+- Số chặng của `look-ex` hỏi lại anh vì số câu lớn hơn dự kiến (Telegram).

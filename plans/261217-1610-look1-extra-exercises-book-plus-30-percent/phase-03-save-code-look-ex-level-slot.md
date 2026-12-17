@@ -20,7 +20,7 @@ Anh đã chọn phương án (A) (Q144 = a).
   thẳng vào `M3D8_LEVELS` là máy cũ mất tiến độ `look-ex` mà không báo. Cần phiên bản mới M3D10.
 - Hiện export chỉ ghi M3D9 khi có nhật ký quà, còn lại ghi đúng M3D8 (để máy cũ vẫn nhập được). Giữ cùng
   ý: **chỉ ghi M3D10 khi `look-ex` có sao**; không có thì ghi như hôm nay (M3D8/M3D9).
-- 20 chặng `look-ex` < `MAX_STAGES = 64`.
+- 57 chặng `look-ex` (anh chốt Q146 = a) < `MAX_STAGES = 64`.
 - `save-code-codec.ts` đã 213 dòng: không được dài thêm → bảng importer/chọn phiên bản tách ra file riêng
   trong commit riêng, không đổi hành vi, trước khi thêm v10.
 
@@ -29,7 +29,7 @@ Anh đã chọn phương án (A) (Q144 = a).
 - M3D10 = mọi trường của M3D9 (kể cả `rl` khi có) + level set mới.
 - Máy cũ (regex phiên bản tới 9) gặp M3D10 → báo "phiên bản mới hơn", không nhập nửa vời.
 - Mã M3D9 có `look-ex` (do ai đó sửa tay) → bỏ level đó như hành vi lenient hiện tại; có test ghi lại.
-- Delta: `look-ex` 20 chặng nhận; 65 chặng từ chối.
+- Delta: `look-ex` 57 chặng nhận; 65 chặng từ chối.
 
 ## Architecture
 ```

@@ -51,7 +51,7 @@ look-ex-sections.json ─▶ look-ex-src.json (DSL, local) ─▶ crop (local) �
 5. Đếm N(phần) và ghi báo cáo số. Chọn (B): bước 1 ghi vào stage của `pack-look.json`/`pack-look-wb.json` theo bài.
 
 ## Todo list
-- [ ] look-ex-src.json theo 20 chặng
+- [ ] look-ex-src.json theo 57 chặng (mỗi chặng một phần sách)
 - [ ] Cắt hình, xem từng hình
 - [ ] Build + validation + overlap + leak scan
 - [ ] Soát độc lập, sửa
