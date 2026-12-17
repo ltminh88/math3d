@@ -107,14 +107,16 @@ describe('Phase 9 explainers', () => {
           params: Record<string, string | number>;
         } = { key: 'signMismatch', params: { a: x, op, b: y, c: Number(c) } };
         const nudgeExplanation: {
-          key: 'signSubInsufficient' | 'signDivInexact';
+          key: 'signSubInsufficient' | 'signDivInexact' | 'signTooBig';
           params: Record<string, string | number>;
         } | null =
           op === '−' && x < y
             ? { key: 'signSubInsufficient', params: { a: x, b: y } }
             : op === ':' && y !== 0 && x % y !== 0
               ? { key: 'signDivInexact', params: { a: x, b: y } }
-              : null;
+              : (op === '×' || op === '+') && v > 100
+                ? { key: 'signTooBig', params: { a: x, op, b: y, c: Number(c) } }
+                : null;
         expect(explain(item, 0, o.id), `${x} ${op} ${y}`).toEqual(
           workable ? mismatchExplanation : nudgeExplanation,
         );
@@ -123,8 +125,15 @@ describe('Phase 9 explainers', () => {
     for (const item of itemsWithStory('expr-choose-sign', 3, ['chooseSignTwo'], 50)) {
       const step = item.steps[0];
       if (step?.kind !== 'choice') throw new Error('choice');
-      for (const o of step.options.filter((x) => !x.correct))
-        expect(explain(item, 0, o.id)).toBeNull();
+      const [a, b] = String(item.story.params?.text).split(' ? ').map(Number);
+      for (const o of step.options.filter((x) => !x.correct)) {
+        const op = String(o.label.params?.text);
+        const want =
+          op === ':' && (a as number) % (b as number) !== 0
+            ? { key: 'signDivInexact', params: { a, b } }
+            : null;
+        expect(explain(item, 0, o.id)).toEqual(want);
+      }
     }
   });
 
