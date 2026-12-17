@@ -217,13 +217,18 @@ describe('choose-sign nudges for results the child cannot work out', () => {
     expect(en).toBe('Try 15 : 5 first, then see: is that number enough to take 9 away?');
   });
 
+  it('tier 3 second blank : where left-to-right hits the target: 12 ? 3 ? 3 = 3 keeps the generic sentence', () => {
+    const { got } = pick(itemWithTextTier(3, '12 ? 3 ? 3 = 3'), 1, ':');
+    expect(got).toBeNull();
+  });
+
   it('sweep: the new nudges cover the measured counts at tiers 2 and 3', () => {
     // Only the new keys are pinned; the generic remainder stays unpinned
     // so a later nudge for another reason does not redden this sweep.
     const expected: Record<number, Record<string, number>> = {
       2: { signTooBig: 10933 },
       3: {
-        signTwoMismatch: 40595,
+        signTwoMismatch: 40567,
         signDivInexact: 17876,
         signTwoDivInexact: 5476,
         signTwoTooBig: 2295,

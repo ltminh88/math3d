@@ -126,14 +126,12 @@ describe('Phase 9 explainers', () => {
       const step = item.steps[0];
       if (step?.kind !== 'choice') throw new Error('choice');
       const [a, b] = String(item.story.params?.text).split(' ? ').map(Number);
-      for (const o of step.options.filter((x) => !x.correct)) {
-        const op = String(o.label.params?.text);
-        const want =
-          op === ':' && (a as number) % (b as number) !== 0
-            ? { key: 'signDivInexact', params: { a, b } }
-            : null;
-        expect(explain(item, 0, o.id)).toEqual(want);
-      }
+      const want = (op: string) =>
+        op === ':' && (a as number) % (b as number) !== 0
+          ? { key: 'signDivInexact', params: { a, b } }
+          : null;
+      for (const o of step.options.filter((x) => !x.correct))
+        expect(explain(item, 0, o.id)).toEqual(want(String(o.label.params?.text)));
     }
   });
 

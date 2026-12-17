@@ -64,7 +64,13 @@ function explainSignTwo(
     return isProductSign(o1)
       ? { key: 'signTwoDivInexact', params: { a, o1, b, c } }
       : { key: 'signDivInexact', params: { a: b, b: c } };
-  if (workable(p) && workable(v)) return { key: 'signTwoMismatch', params: { a, o1, b, s, c, d } };
+  if (workable(p) && workable(v)) {
+    // When × or : must compute first, a left-to-right reading that lands
+    // on d would make the try-it sentence confirm that very error, so
+    // those picks keep the generic sentence.
+    if (rightFirst && applySign(applySign(a, o1, b), s, c) === d) return null;
+    return { key: 'signTwoMismatch', params: { a, o1, b, s, c, d } };
+  }
   if (v > 100) return { key: 'signTwoTooBig', params: { a, o1, b, s, c, d } };
   // Below zero the child is never asked to work the result out: × compares
   // the product with a, − asks whether the intermediate amount covers c.
