@@ -1,7 +1,6 @@
-// Math plan Phase 9 wrong-answer explanations (gấp / giảm swaps, choose the
-// sign, convenient computation) plus the Q137 sign-choice nudges, split out
-// of wrong-answer-strings.ts so that table stops growing. Spread into the
-// wrongAnswer namespace (twa) so the same renderer reads them.
+// Wrong-answer explanations for gấp / giảm swaps, choosing the sign, and
+// convenient computation. Spread into the wrongAnswer namespace (twa) so
+// the same renderer reads them.
 export const SIGN_WRONG_ANSWER_VI = {
   themNotGap: 'Bạn đang thêm {n}. Gấp {a} lên {n} lần là lấy {a} nhân với {n} nhé.',
   gapNotThem: 'Bạn đang gấp lên {n} lần. Thêm {n} đơn vị chỉ là cộng thêm {n} thôi nhé.',

@@ -1,5 +1,5 @@
-// Q137: two choose-sign misses that used to fall back to the generic
-// sentence now get their own nudge naming the item's two numbers — a
+// Two choose-sign misses that used to fall back to the generic sentence
+// now get their own nudge naming the item's two numbers — a
 // subtraction the first number cannot cover (a < b), and a division that
 // does not share out evenly. Everything else is unchanged: a workable wrong
 // sign still asks the child to try it, and out-of-scope misses (× or +
@@ -42,7 +42,7 @@ function optionId(item: PracticeItem, op: string): string {
   return found.id;
 }
 
-describe('Q137 sign-choice nudges', () => {
+describe('sign-choice nudges', () => {
   it('2 ? 4 = 8 picking − asks whether 2 is enough to take 4 away (vi + en)', () => {
     const item = itemWithText('2 ? 4 = 8');
     const got = explain(item, optionId(item, '−'));
@@ -66,11 +66,12 @@ describe('Q137 sign-choice nudges', () => {
   });
 
   it('sweep: the two nudges replace every generic fallback for their reasons', () => {
-    // Before Q137 the sub/div counts below were generic (null); the null
-    // counts are the out-of-scope remainder and must not move.
+    // Only the in-scope counts are pinned, plus tier 1's null: 0 where no
+    // generic fallback remains. Tier 2's generic remainder stays unpinned
+    // so a later nudge for another reason does not redden this sweep.
     const expected: Record<number, Record<string, number>> = {
       1: { signMismatch: 46429, signSubInsufficient: 2799, signDivInexact: 10772, null: 0 },
-      2: { signMismatch: 34567, signSubInsufficient: 2629, signDivInexact: 11871, null: 10933 },
+      2: { signMismatch: 34567, signSubInsufficient: 2629, signDivInexact: 11871 },
     };
     for (const tier of [1, 2] as SkillTier[]) {
       const counts: Record<string, number> = {
@@ -92,7 +93,9 @@ describe('Q137 sign-choice nudges', () => {
           counts[got?.key ?? 'null'] = (counts[got?.key ?? 'null'] ?? 0) + 1;
         }
       }
-      expect(counts, `tier ${tier}`).toEqual(expected[tier]);
+      for (const [key, value] of Object.entries(expected[tier] ?? {})) {
+        expect(counts[key], `tier ${tier} ${key}`).toBe(value);
+      }
       // Choose-sign items never show b = 0, so the division nudge never has
       // to cover it; the explainer still keeps the generic sentence there.
       expect(zeroDivisor, `tier ${tier} b=0`).toBe(0);

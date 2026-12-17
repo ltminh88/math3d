@@ -33,10 +33,8 @@ const signMismatch: BugExplainer = (ctx): WrongAnswerExplanation | null => {
   if (!m) return null;
   const [a, b, c] = [Number(m[1]), Number(m[2]), Number(m[3])];
   const op = String(ctx.option.label.params?.text);
-  // Q137: a subtraction the first number cannot cover, and a division that
-  // does not share out evenly, get their own nudge naming the two numbers
-  // instead of the generic sentence. Choose-sign items never show b = 0
-  // (swept 40,000 items), but keep the generic sentence there defensively.
+  // Choose-sign items never show b = 0, but keep the generic sentence
+  // there defensively.
   if (op === '−' && a < b) return { key: 'signSubInsufficient', params: { a, b } };
   if (op === ':' && b !== 0 && a % b !== 0) return { key: 'signDivInexact', params: { a, b } };
   const v = op === '+' ? a + b : op === '−' ? a - b : op === '×' ? a * b : a / b;
