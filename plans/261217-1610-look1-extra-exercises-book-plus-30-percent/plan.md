@@ -1,0 +1,60 @@
+---
+title: "Sách LOOK 1 Extra Exercises: gộp bản quét, làm bài theo sách, thêm 30%"
+description: "Gộp 8 file quét thành một PDF đúng thứ tự trang, đối chiếu từng phần sách với LOOK và LOOK-WB, đưa bài của sách vào game qua gói có mật khẩu, rồi thêm 30% bài tự viết theo từng phần"
+status: pending
+priority: P2
+effort: 13.5d
+branch: main
+tags: [english, look, look-ex, pack, save-code, content, audio]
+created: 2026-12-17
+updated: "2026-12-17T16:43:36+07:00"
+---
+
+# Sách LOOK 1 Extra Exercises
+
+8 file quét là **một cuốn**: "Look 1 – Extra Exercises" (sách luyện thêm của CEC EDU cho LOOK 1),
+không phải CEC Student Book 1. Vì vậy đối chiếu với nội dung LOOK đang có (gói `look`, gói `look-wb`,
+nội dung tự viết của LOOK). Anh xác nhận đủ 8 file là đủ sách; file thứ 8 ("Part 4 Write each word…",
+đang ở `~/Downloads`) lấp trang 40–59. Sau trang 167 có thể còn một trang bài nghe; bài nghe không làm
+được từ sách nên không ảnh hưởng.
+
+Luật chung: không chép câu, lời thoại, hình của sách vào repo; tên và nét chữ của bé không xuất hiện ở
+đâu cả. Bài nghe trong sách chỉ có mã QR dẫn tới âm thanh của nhà xuất bản, không có lời: không mở QR,
+không tải âm thanh đó; bài nghe chỉ làm bằng câu tự viết và clip giọng của game, hoặc bỏ.
+
+## Phases
+| Phase | Name | Status |
+|-------|------|--------|
+| 01 | [Gộp PDF, kiểm thứ tự trang](phase-01-merge-pdf-and-verify-page-order.md) — reviewer, máy local; cần: —; 0.5d | pending |
+| 02 | [Bảng đối chiếu từng phần sách với LOOK + LOOK-WB](phase-02-section-coverage-table.md) — reviewer, máy local; cần: 1; 1d | pending |
+| 03 | [Chỗ cho level `look-ex` trong mã lưu (M3D10)](phase-03-save-code-look-ex-level-slot.md) — Muse PR (muse-min); cần: —; 1d | pending |
+| 04 | [Khung sách `look-ex`, mở chặng theo bài LOOK](phase-04-look-ex-book-shell-and-unlock.md) — Muse PR (muse-min); cần: 3; 2.5d | pending |
+| 05 | [Gói sách Extra + soát nội dung độc lập](phase-05-look-ex-local-pack-and-review.md) — reviewer, máy local; cần: 2, 4; 3d | pending |
+| 06 | [Thêm 30% bài tự viết theo từng phần + clip](phase-06-own-items-plus-30-percent-and-clips.md) — Muse PR (3 Muse chia khối bài); cần: 4, 5; 4d | pending |
+| 07 | [Đo lại, tài liệu](phase-07-measure-and-docs.md) — Muse PR (muse-sun) + reviewer đo gói; cần: 5, 6; 1d | pending |
+| 08 | [Bản thử preview, rồi bản chính khi anh viết "deploy đi"](phase-08-preview-then-prod-deploy.md) — reviewer, máy local; cần: 7; 0.5d | pending |
+
+## Phương án đề xuất (chi tiết ở phase 2–6)
+- **Chỗ chơi:** ★ (A) sách mới `look-ex` 20 chặng, đi đúng thứ tự sách. (B) nhét vào chặng LOOK/LOOK-WB
+  cùng bài: ít code hơn nhưng mất thứ tự sách, mỗi lượt chơi không dài thêm. Phase 3–4 chỉ chạy khi
+  chọn (A); chọn (B) thì thay bằng bước "gán phần sách vào chặng LOOK/LOOK-WB" 0.5d trong phase 5.
+- **Cách đếm +30%:** ★ (1) mỗi phần sách: số bài tự viết thêm = ceil(0,3 × số bài gói làm từ phần đó).
+  (2) +30% số câu hỏi khác nhau mỗi chặng, đo bằng máy đo lặp có thêm chế độ tính cả gói.
+- **Ai làm phần sách trên máy (phase 1, 2, 5, 8):** ★ (i) reviewer, khi anh cho phép bằng tin nhắn: đã có công cụ
+  và gói cũ trên máy, ~5d. (ii) anh tự chạy theo lệnh soạn sẵn: reviewer vẫn chỉ soát, nhưng anh tốn ~1 ngày và
+  việc cắt/soát hình khó giao. (iii) một phiên riêng không phải vòng soát: tách bạch, nhưng thêm một phiên phải trông.
+  Muse không làm được: repo công khai, Muse không bao giờ nhận chữ sách.
+
+## Phụ thuộc chính
+- 1 → 2 → 5 → 6 → 7 → 8. Phase 3 → 4 chạy song song với 1–2.
+- Phase 5 cần mã sách `look-ex` trong công cụ gói (phase 4). Phase 6 cần số bài gói theo từng phần (phase 5).
+- Nếu anh quét thêm trang sau 167 thì chạy lại phase 1 → 2 → 5 → 6 cho phần đó.
+
+## Đã chốt (anh, 17/12)
+- Đủ 8 file là đủ sách; file thứ 8 lấp trang 40–59 (chat).
+- Q144 = a (chat): (A) sách riêng `look-ex`; đếm +30% kiểu (1) theo từng phần sách; reviewer làm riêng
+  phần việc dùng sách trên máy (phase 1, 2, 5, 8), phần mã giao Muse.
+- Mặc định đi kèm Q144: giữ bìa trong PDF gộp (chỉ trên máy, không cắt hình phần nhãn tên); `look-ex` chỉ
+  mở cho hồ sơ lớp 3 như LOOK và vở bài tập; dạng "chọn từ khác loại" chưa làm mới (đổi sang dạng gần nhất
+  hoặc bỏ, ghi số bài bỏ ở phase 2); chặng `look-ex` mở khi chặng LOOK cuối của bài đó có ≥ 2 sao.
+- Người làm: muse-min làm phase 3 rồi phase 4 (rảnh sớm nhất); phase 6 chia cho 3 Muse khi tới.
