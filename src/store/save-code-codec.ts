@@ -27,22 +27,21 @@ import { mapSaveV1ToProgress } from './legacy-save-import';
 import type { GameSnapshot } from './progress-repository';
 import { compactToSaveV1Json, saveV1ToCompact } from './save-code-compact-json';
 import {
-  compactV2ToImport,
   type SaveCodeAudio,
   type SaveCodeImport,
   snapshotToCompactV2,
 } from './save-code-v2-payload';
-import { compactV3ToImport, snapshotToCompactV3 } from './save-code-v3-payload';
-import { compactV4ToImport, snapshotToCompactV4 } from './save-code-v4-payload';
-import { compactV5ToImport, snapshotToCompactV5 } from './save-code-v5-payload';
-import { compactV6ToImport, snapshotToCompactV6 } from './save-code-v6-payload';
-import { compactV7ToImport, snapshotToCompactV7 } from './save-code-v7-payload';
-import { compactV8ToImport, type SaveCodeOwner, snapshotToCompactV8 } from './save-code-v8-payload';
+import { snapshotToCompactV3 } from './save-code-v3-payload';
+import { snapshotToCompactV4 } from './save-code-v4-payload';
+import { snapshotToCompactV5 } from './save-code-v5-payload';
+import { snapshotToCompactV6 } from './save-code-v6-payload';
+import { snapshotToCompactV7 } from './save-code-v7-payload';
+import { snapshotToCompactV8 } from './save-code-v8-payload';
 import {
-  compactV9ToImport,
-  exportableRewardLog,
-  snapshotToCompactV9,
-} from './save-code-v9-payload';
+  currentSaveCodePayload,
+  type ImportedSaveCode,
+  importCompactVersion,
+} from './save-code-version-pick';
 
 export type { SaveCodeOwner } from './save-code-v8-payload';
 
@@ -80,8 +79,7 @@ export type DecodedSaveCode =
       /** Leitner box per fact key carried by the code (absent for facts without one). */
       boxes: Record<string, number>;
     }
-  | { version: 2 | 3 | 4 | 5 | 6 | 7; data: SaveCodeImport }
-  | { version: 8 | 9; data: SaveCodeImport; owner: SaveCodeOwner };
+  | ImportedSaveCode;
 
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
   let c = n;
@@ -148,12 +146,11 @@ export const encodeSaveCodeV7 = (snapshot: GameSnapshot, audio: SaveCodeAudio): 
 export const encodeSaveCodeV8 = (snapshot: GameSnapshot, audio: SaveCodeAudio): string =>
   frame(8, snapshotToCompactV8(snapshot, audio));
 
-/** What export writes: M3D9 when there is a reward log to carry (stored entries or an
- * old-style pending purchase), else the exact M3D8. */
-export const encodeSaveCodeCurrent = (snapshot: GameSnapshot, audio: SaveCodeAudio): string =>
-  exportableRewardLog(snapshot).length > 0
-    ? frame(9, snapshotToCompactV9(snapshot, audio))
-    : encodeSaveCodeV8(snapshot, audio);
+/** What export writes today (the version pick lives in save-code-version-pick.ts). */
+export const encodeSaveCodeCurrent = (snapshot: GameSnapshot, audio: SaveCodeAudio): string => {
+  const { version, compact } = currentSaveCodePayload(snapshot, audio);
+  return frame(version, compact);
+};
 
 /** Store records + audio settings to import for a decoded code of either version. */
 export function importOfDecodedSaveCode(decoded: DecodedSaveCode, now: number): SaveCodeImport {
@@ -182,25 +179,9 @@ export function decodeSaveCode(input: string): DecodedSaveCode {
   } catch {
     throw new SaveCodeError('payload');
   }
-  if (version === '8' || version === '9') {
-    const decoded = (version === '8' ? compactV8ToImport : compactV9ToImport)(compact);
-    if (!decoded) throw new SaveCodeError('payload');
-    return { version: Number(version) as 8 | 9, ...decoded };
-  }
-  const importers: Record<string, (compact: unknown) => SaveCodeImport | null> = {
-    '2': compactV2ToImport,
-    '3': compactV3ToImport,
-    '4': compactV4ToImport,
-    '5': compactV5ToImport,
-    '6': compactV6ToImport,
-    '7': compactV7ToImport,
-  };
-  const importer = importers[version as string];
-  if (importer) {
-    const data = importer(compact);
-    if (!data) throw new SaveCodeError('payload');
-    return { version: Number(version) as 2 | 3 | 4 | 5 | 6 | 7, data };
-  }
+  const imported = importCompactVersion(Number(version), compact);
+  if (imported === null) throw new SaveCodeError('payload');
+  if (imported) return imported;
   const expanded = compactToSaveV1Json(compact);
   const save = expanded && decodeSaveV1(JSON.stringify(expanded.v1), { cap: false });
   if (!expanded || !save) throw new SaveCodeError('payload');
