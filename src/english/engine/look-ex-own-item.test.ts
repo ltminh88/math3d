@@ -5,7 +5,8 @@ import { lookExUnitForStage } from '../content/look-ex/look-ex-units';
 import { ENGLISH_BOOKS } from '../english-books';
 import { englishItemFingerprint } from './english-item-fingerprint';
 import { freshPlannedItem } from './fresh-english-item';
-import { buildLookExOwnItem, drawLookExOwnItem } from './look-ex-own-item';
+import { buildLookExOwnItem } from './look-ex-own-item';
+import { drawLookExOwnItem } from './look-ex-own-item-draw';
 
 const fingerprintsOf = (stage: number, kind: string): number[] =>
   LOOK_EX_OWN_ITEMS.filter((e) => e.stage === stage && e.kind === kind).map((e) =>

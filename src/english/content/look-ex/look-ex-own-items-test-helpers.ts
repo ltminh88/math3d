@@ -6,31 +6,21 @@
 import { expect } from 'vitest';
 import { mulberry32 } from '../../../learning/seeded-rng';
 import { englishItemFingerprint } from '../../engine/english-item-fingerprint';
-import { pictureFillWrongWordOk } from '../../engine/items/picture-fill-item';
-import {
-  buildLookExOwnItem,
-  drawLookExOwnItem,
-  fitsPlannedRound,
-  lookExOwnEntryTexts,
-} from '../../engine/look-ex-own-item';
+import { buildLookExOwnItem, lookExOwnEntryTexts } from '../../engine/look-ex-own-item';
+import { drawLookExOwnItem, fitsPlannedRound } from '../../engine/look-ex-own-item-draw';
 import { isEnglishPack } from '../../english-pack-contract';
-import { lookWordByName } from '../look/look-units';
-import { clearOnBoard, lookWbFirstLetterPool } from '../look-wb/look-wb-clear-pictures';
+import { lookWbFirstLetterPool } from '../look-wb/look-wb-clear-pictures';
 import { oneAnswerProblems } from '../look-wb/look-wb-generated-item-checks';
-import { WORD_SEARCH_GRID_SIZES } from '../look-wb/look-wb-kind-support';
 import {
   EVERYDAY_WORDS_LATER_STAGES,
   EVERYDAY_WORDS_STAGES_2_3,
   wordsOf,
 } from '../look-wb/look-wb-sentence-words';
-import { CVC_SPELL_FROM_STAGE, CVC_SPELL_WORDS, SPELL_WORDS } from '../look-wb/look-wb-spell-words';
-import { TRUE_FALSE_OBJECT_WORDS } from '../look-wb/look-wb-true-false-objects';
-import { WORD_SEARCH_WORDS } from '../look-wb/look-wb-word-search-words';
 import { lookExKnownWordList } from './look-ex-known-words';
 import type { LookExOwnEntry } from './look-ex-own-item-types';
+import { expectGeneratorRules } from './look-ex-own-items-generator-rules';
 import { contentStageOf } from './look-ex-stage-table';
 import { lookExUnitForStage } from './look-ex-units';
-import { LOOK_EX_WORD_SEARCH } from './look-ex-word-search-words';
 
 /** Question glue a reading question may use beside taught and everyday words. */
 const QUESTION_WORDS = ['what', 'how', 'many', 'do', 'where', 'color'];
@@ -125,102 +115,6 @@ export function expectOwnItemSentenceRules(entries: readonly LookExOwnEntry[]): 
     }
     for (const text of lookExOwnEntryTexts(entry)) expect(text.trim()).not.toBe('');
     expectGeneratorRules(entry);
-  }
-}
-
-const COLOR_WORDS = [
-  'red',
-  'blue',
-  'green',
-  'pink',
-  'black',
-  'white',
-  'brown',
-  'yellow',
-  'purple',
-  'orange',
-  'gray',
-];
-
-/** The word-choice rules of the generator that makes this entry's kind. */
-function expectGeneratorRules(entry: LookExOwnEntry): void {
-  const at = `stage ${entry.stage} ${entry.kind}`;
-  const contentStage = contentStageOf(lookExUnitForStage(entry.stage));
-  const clear = (word: string): boolean => {
-    const bank = lookWordByName(word);
-    return bank !== undefined && clearOnBoard(bank);
-  };
-  switch (entry.kind) {
-    case 'match-pairs': {
-      for (const word of entry.words)
-        expect(clear(word), `${at} "${word}" clear on board`).toBe(true);
-      const pictures = entry.words.map((w) => lookWordByName(w)?.picture);
-      expect(new Set(pictures).size, `${at} pictures differ`).toBe(pictures.length);
-      if (entry.skillId === 'en-lwb-sentence-match') {
-        expect(entry.sentences, `${at} sentence board carries sentences`).toBeDefined();
-        entry.sentences?.forEach((sentence, i) => {
-          const named = wordsOf(sentence);
-          expect(named.length, `${at} "${sentence}" at most 6 words`).toBeLessThanOrEqual(6);
-          const own = entry.words[i] as string;
-          expect(
-            named.some((w) => w === own || w === `${own}s` || w === `${own}es`),
-            `${at} "${sentence}" names ${own}`,
-          ).toBe(true);
-          for (const other of entry.words.filter((w) => w !== own)) {
-            expect(named, `${at} "${sentence}" does not name ${other}`).not.toContain(other);
-          }
-        });
-      } else {
-        expect(entry.sentences, `${at} word board carries no sentences`).toBeUndefined();
-      }
-      break;
-    }
-    case 'fill-pattern': {
-      if (entry.pictureWord !== undefined) {
-        const answer = entry.sentence[entry.blankIndex] as string;
-        expect(entry.pictureWord, `${at} picture is the blank's word`).toBe(answer);
-        expect(clear(answer), `${at} "${answer}" pictured clearly`).toBe(true);
-        for (const option of entry.options.filter((o) => o !== answer)) {
-          expect(
-            pictureFillWrongWordOk(answer, option),
-            `${at} wrong option "${option}" cannot stay true`,
-          ).toBe(true);
-        }
-      }
-      break;
-    }
-    case 'word-search': {
-      const own = LOOK_EX_WORD_SEARCH[entry.stage];
-      const pool = own?.words ?? WORD_SEARCH_WORDS[contentStage] ?? [];
-      const size = own?.size ?? WORD_SEARCH_GRID_SIZES[contentStage];
-      expect(size, `${at} grid size`).toBeDefined();
-      expect(entry.words, `${at} word count for the grid`).toHaveLength(size === 6 ? 4 : 5);
-      for (const word of entry.words) {
-        expect(pool, `${at} "${word}" in the stage's search list`).toContain(word);
-      }
-      break;
-    }
-    case 'sentence-builder': {
-      expect(clear(entry.word), `${at} "${entry.word}" pictured clearly`).toBe(true);
-      const named = wordsOf(entry.sentence);
-      for (const banned of ['can', 'is', 'in', 'on', 'at', ...COLOR_WORDS]) {
-        expect(named, `${at} "${entry.sentence}" has no "${banned}"`).not.toContain(banned);
-      }
-      break;
-    }
-    case 'true-false': {
-      for (const word of entry.pictureWords) {
-        expect(TRUE_FALSE_OBJECT_WORDS, `${at} "${word}" is a true/false object`).toContain(word);
-      }
-      break;
-    }
-    case 'order-words': {
-      const pool = contentStage >= CVC_SPELL_FROM_STAGE ? CVC_SPELL_WORDS : SPELL_WORDS;
-      expect(pool, `${at} "${entry.word}" in the spelling list`).toContain(entry.word);
-      break;
-    }
-    default:
-      break;
   }
 }
 

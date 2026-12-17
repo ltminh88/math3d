@@ -8,7 +8,7 @@ import type { EnglishItem, EnglishItemKind, EnglishSkillId, EnglishUnit } from '
 import { englishItemFingerprint } from './english-item-fingerprint';
 import { generateItem, type ItemVariant } from './item-generators';
 import type { PlannedRound } from './item-planner';
-import { drawLookExOwnItem } from './look-ex-own-item';
+import { drawLookExOwnItem } from './look-ex-own-item-draw';
 
 /**
  * Tries per round. English slots are small (4-6 questions for many skills), so
