@@ -62,7 +62,7 @@ Proposed follow-ups (not planned; from `reports/audit-math-sgk-coverage-after.md
 |---|---|---|
 | B7 | kg reading (clock and calendar linked in #171) | a kg reading form (author decision, M4) |
 | B34 | combine jugs to reach a volume | done: `pick-jugs` form in `meas-ml-calc` (T3), PR #337 |
-| B42 | filter ×/: and bracket expressions by a threshold | done: filter form for `expr-order` / `expr-brackets` (T3) |
+| B42 | filter ×/: and bracket expressions by a threshold | done (#340): filter form for `expr-order` / `expr-brackets` (T3) |
 | B46 | digit cards | link `num-place-value-10000` to B46 (author decision) |
 | B80 | data table with money | done in #338: savings money context (thousands of đồng) for `table-read` / `table-sums` |
 
