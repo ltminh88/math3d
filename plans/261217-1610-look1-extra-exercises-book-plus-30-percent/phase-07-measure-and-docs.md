@@ -17,7 +17,7 @@
 ## Key Insights
 - Máy đo hiện không tính gói, nên chỉ dùng để chắc "không lặp trong lượt" và "≤ 10% lặp so 5 lượt trước" trên `look-ex`.
 - `english-repeat-report-table.ts` 190 dòng: thêm `look-ex` phải không làm file quá 200 → tách bảng sách ra file riêng trước.
-- Thêm 20 chặng có thưởng → ghi một dòng vào roadmap: xem lại giá cửa hàng (như vở bài tập).
+- Thêm 57 chặng có thưởng → ghi một dòng vào roadmap: xem lại giá cửa hàng (như vở bài tập).
 
 ## Requirements
 - `reports/reviewer-04-plus-30-percent-by-section.md`: phần | N | mục tiêu | bài tự viết | đạt? — chỉ số.
@@ -38,7 +38,7 @@ ENGLISH_BOOKS (4 sách) ─▶ english-repeat-report ─▶ reports/english-repe
 
 ## Implementation Steps
 1. Commit tách bảng sách của máy đo (không đổi kết quả: chạy báo cáo, so JSON trước/sau).
-2. Test đỏ: báo cáo có dòng `look-ex` cho 20 chặng. Thêm `look-ex`, chạy `REPEAT_REPORT=1 npx vitest run tools/practice/english-repeat-report.test.ts`.
+2. Test đỏ: báo cáo có dòng `look-ex` cho 57 chặng. Thêm `look-ex`, chạy `REPEAT_REPORT=1 npx vitest run tools/practice/english-repeat-report.test.ts`.
 3. Reviewer: đếm local, ghi bảng +30% theo phần.
 4. Docs + roadmap + changelog.
 

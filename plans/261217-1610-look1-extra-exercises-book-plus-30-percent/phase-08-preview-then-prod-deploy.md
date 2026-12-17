@@ -18,7 +18,7 @@
 
 ## Requirements
 - Dòng log emit phải là "packs: cec, look, look-wb, look-ex"; overlap + leak scan sạch.
-- Preview: passphrase sai → 401; `look-ex` stage 21 → từ chối; chặng `look-ex` có item gói xuất hiện.
+- Preview: passphrase sai → 401; `look-ex` stage 58 → từ chối; chặng `look-ex` có item gói xuất hiện.
 - Bản chính chỉ sau câu "deploy đi" của anh (trên Telegram hoặc trong phiên).
 
 ## Architecture
@@ -33,7 +33,7 @@ main ─▶ npx vite build --outDir .preview/deploy --emptyOutDir ─▶ npm run
 
 ## Implementation Steps
 1. Kéo main mới nhất vào worktree sạch; build; `npm run pack:emit`; xem dòng "packs:".
-2. Deploy preview; `curl` kiểm 401 với passphrase sai và từ chối stage 21 (không in passphrase thật).
+2. Deploy preview; `curl` kiểm 401 với passphrase sai và từ chối stage 58 (không in passphrase thật).
 3. Gửi anh link preview + câu hỏi qua Telegram: chơi thử Unit 1 `look-ex` trên iPad (chạm), kiểm chặng khoá.
 4. Chờ "deploy đi" → deploy `--prod`, kiểm lại 401 và cổng `look-ex` trên bản chính.
 

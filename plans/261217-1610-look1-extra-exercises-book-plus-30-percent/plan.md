@@ -7,7 +7,7 @@ effort: 13.5d
 branch: main
 tags: [english, look, look-ex, pack, save-code, content, audio]
 created: 2026-12-17
-updated: "2026-12-17T16:43:36+07:00"
+updated: "2026-12-17T18:04:45+07:00"
 ---
 
 # Sách LOOK 1 Extra Exercises
@@ -25,8 +25,8 @@ không tải âm thanh đó; bài nghe chỉ làm bằng câu tự viết và cl
 ## Phases
 | Phase | Name | Status |
 |-------|------|--------|
-| 01 | [Gộp PDF, kiểm thứ tự trang](phase-01-merge-pdf-and-verify-page-order.md) — reviewer, máy local; cần: —; 0.5d | pending |
-| 02 | [Bảng đối chiếu từng phần sách với LOOK + LOOK-WB](phase-02-section-coverage-table.md) — reviewer, máy local; cần: 1; 1d | pending |
+| 01 | [Gộp PDF, kiểm thứ tự trang](phase-01-merge-pdf-and-verify-page-order.md) — reviewer, máy local; cần: —; 0.5d | done (176 trang: 9 trang đầu sách + trang in 1–167; bỏ 6 tờ chụp đôi/mờ) |
+| 02 | [Bảng đối chiếu từng phần sách với LOOK + LOOK-WB](phase-02-section-coverage-table.md) — reviewer, máy local; cần: 1; 1d | done (292 bài, 1 558 câu; 57 phần chơi được; chờ anh chốt số chặng) |
 | 03 | [Chỗ cho level `look-ex` trong mã lưu (M3D10)](phase-03-save-code-look-ex-level-slot.md) — Muse PR (muse-min); cần: —; 1d | pending |
 | 04 | [Khung sách `look-ex`, mở chặng theo bài LOOK](phase-04-look-ex-book-shell-and-unlock.md) — Muse PR (muse-min); cần: 3; 2.5d | pending |
 | 05 | [Gói sách Extra + soát nội dung độc lập](phase-05-look-ex-local-pack-and-review.md) — reviewer, máy local; cần: 2, 4; 3d | pending |
@@ -35,7 +35,7 @@ không tải âm thanh đó; bài nghe chỉ làm bằng câu tự viết và cl
 | 08 | [Bản thử preview, rồi bản chính khi anh viết "deploy đi"](phase-08-preview-then-prod-deploy.md) — reviewer, máy local; cần: 7; 0.5d | pending |
 
 ## Phương án đề xuất (chi tiết ở phase 2–6)
-- **Chỗ chơi:** ★ (A) sách mới `look-ex` 20 chặng, đi đúng thứ tự sách. (B) nhét vào chặng LOOK/LOOK-WB
+- **Chỗ chơi:** ★ (A) sách mới `look-ex` 57 chặng (Q146 = a), mỗi chặng một phần sách, đi đúng thứ tự sách. (B) nhét vào chặng LOOK/LOOK-WB
   cùng bài: ít code hơn nhưng mất thứ tự sách, mỗi lượt chơi không dài thêm. Phase 3–4 chỉ chạy khi
   chọn (A); chọn (B) thì thay bằng bước "gán phần sách vào chặng LOOK/LOOK-WB" 0.5d trong phase 5.
 - **Cách đếm +30%:** ★ (1) mỗi phần sách: số bài tự viết thêm = ceil(0,3 × số bài gói làm từ phần đó).
@@ -58,3 +58,5 @@ không tải âm thanh đó; bài nghe chỉ làm bằng câu tự viết và cl
   mở cho hồ sơ lớp 3 như LOOK và vở bài tập; dạng "chọn từ khác loại" chưa làm mới (đổi sang dạng gần nhất
   hoặc bỏ, ghi số bài bỏ ở phase 2); chặng `look-ex` mở khi chặng LOOK cuối của bài đó có ≥ 2 sao.
 - Người làm: muse-min làm phase 3 rồi phase 4 (rảnh sớm nhất); phase 6 chia cho 3 Muse khi tới.
+- Q146 = a (chat 17/12): 57 chặng, mỗi chặng đúng một phần sách (bảng chặng ở phase 4); 3 trang School Trip
+  và Bonus Reading Extra không thành chặng.

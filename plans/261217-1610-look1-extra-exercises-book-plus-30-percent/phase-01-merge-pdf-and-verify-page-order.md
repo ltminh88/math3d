@@ -10,7 +10,7 @@
   file gốc, không nén lại ảnh. Bỏ các trang chụp đôi, sửa chỗ trang 120/121, xem tận mắt các trang nghi vấn,
   kiểm số trang in tăng dần và không trùng, làm ảnh tổng quan cho anh xem.
 - Priority: P2 (mọi phase sau dựa vào thứ tự này)
-- Implementation status: pending · Review status: pending
+- Implementation status: done (17/12) · Review status: tự kiểm (khớp ảnh từng trang + soát số trang ở các chỗ nối)
 - Owner: reviewer, làm trên máy local (anh cho phép, Q144 = a). Không có PR.
 - Effort: 0.5d
 
@@ -73,12 +73,12 @@
    ở bước 3, chạy lại bước 4–6.
 
 ## Todo list
-- [ ] Kiểm git bỏ qua + băm file gốc
-- [ ] Xem tận mắt EDU-2 idx 14/16, EDU idx 17, CEC idx 9
-- [ ] Gộp bằng qpdf, lưu lệnh
-- [ ] Bảng trang gộp + kiểm tăng dần, không trùng
-- [ ] Ảnh tổng quan cho anh
-- [ ] Sao chép file thứ 8 vào `English /`, chọn dải trang, bỏ trang chụp đôi
+- [x] Kiểm git bỏ qua + băm file gốc
+- [x] Xem tận mắt EDU-2 idx 14/16, EDU idx 17, CEC idx 9
+- [x] Gộp bằng qpdf, lưu lệnh
+- [x] Bảng trang gộp + kiểm tăng dần, không trùng
+- [x] Ảnh tổng quan cho anh → thay bằng: anh mở PDF gộp trong Preview, xem thanh hình nhỏ
+- [x] Sao chép file thứ 8 vào `English /`, chọn dải trang, bỏ trang chụp đôi
 
 ## Success Criteria
 - `qpdf --check` sạch; số trang khớp với số đã tính ở bước 2.
@@ -110,3 +110,11 @@
 
 ## Next steps
 - Phase 2 dùng `merged-page-map.md`.
+
+## Kết quả (17/12)
+- `English /LOOK-1-Extra-Exercises.pdf`: 176 trang (9 trang đầu sách + trang in 1–167), gộp bằng qpdf, không nén lại.
+- Bỏ 6 tờ: file thứ 8 tờ 8, 9 (chụp đôi trang 46–47, giữ bản nét hơn), tờ 13 và 20 (chụp lại bị cong mờ của
+  trang 51, 57); `CEC EDU` tờ 17 (bản mờ của trang 77); `CEC EDU-2` tờ 14 (trang 121 chụp đôi).
+- Kiểm: 176/176 trang gộp khớp kích thước ảnh với tờ gốc đã chọn; số trang in đúng ở mọi chỗ nối; băm 8 file
+  gốc không đổi; file thứ 8 đã sao chép vào `English /` (bản trong Downloads giữ nguyên). Lệnh gộp và bản đồ
+  trang: `.english-pack/work/scans-1217/merge-command.txt`, `merged-page-map.md`.
