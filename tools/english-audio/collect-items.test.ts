@@ -57,9 +57,8 @@ describe('collectLookClipTexts', () => {
     // like?" ×6 — one clip each). Then the sentences items build at play
     // time: 180 bare listen sentences, and 608 distinct workbook sentences
     // (507 + 46 color-by-text + 30 case-pair prompts and hints:
-    // 15 letters × prompt + hint, + 12 extra-book own-written sentences for
-    // stages 21–24: 25 own-written sentences, of which 13 needed new
-    // clips after the first-letter review) of
+    // 15 letters × prompt + hint, + 25 extra-book own-written sentences
+    // for stages 21–24) of
     // which 28 are already listed (reading lines, picture-fill prompts).
     expect(sentences).toHaveLength(126 + 135 + 67 + 48 - 9 + 180 + 608 - 28);
     for (const text of [
