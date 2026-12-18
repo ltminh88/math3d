@@ -2,8 +2,7 @@
 
 ## 2026-12-19 — Four more own-written extra-book questions
 
-- Stages 9, 14, 19 and 20 each gain one own-written question with a recorded clip,
-  bringing each stage to at least 30% on top of its section's pack count.
+- Stages 9, 14, 19 and 20 each gain one more own-written question with a recorded clip.
 
 ## 2026-12-18 — Own-written questions join the Look Extra book
 
