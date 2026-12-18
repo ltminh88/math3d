@@ -10,6 +10,10 @@
 - Stages 39–57 (clothes, food, the beach, activities, the last reading extra and the
   bonus) carry 128 more own-written questions, each stage at least 30% on top of its
   section's pack count; with recorded clips for their new sentences.
+- Stages 11–20 (the first review, people and jobs, family and the first reading
+  extra) carry 61 more own-written questions with recorded clips; stage 16 carries
+  none, as none of its true/false objects is both in its book section and already
+  taught.
 
 ## 2026-12-17 — Save codes carry a slot for the Look Extra book
 
