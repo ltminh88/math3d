@@ -7375,12 +7375,12 @@
     "seed": false
   },
   {
-    "text": "This is a hat.",
+    "text": "These are hats.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "This is a shirt.",
+    "text": "These are shirts.",
     "kind": "sentence",
     "seed": false
   },
@@ -7390,47 +7390,32 @@
     "seed": false
   },
   {
-    "text": "I see three shirts.",
+    "text": "These are coats.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I see three hats.",
+    "text": "The dog can run.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I see four coats.",
+    "text": "The frog can sing.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "This is a cap.",
+    "text": "These are caps.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I see two caps.",
+    "text": "The cow can walk.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I see four shirts.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "This is a coat.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "I see two hats.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "I have three coats.",
+    "text": "The duck can talk.",
     "kind": "sentence",
     "seed": false
   },
@@ -7445,6 +7430,11 @@
     "seed": false
   },
   {
+    "text": "We wear our gloves.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I have a scarf.",
     "kind": "sentence",
     "seed": false
@@ -7455,17 +7445,17 @@
     "seed": false
   },
   {
-    "text": "This is a banana.",
+    "text": "These are bananas.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "This is a lemon.",
+    "text": "These are lemons.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I see a pizza.",
+    "text": "I want a pizza.",
     "kind": "sentence",
     "seed": false
   },
@@ -7665,7 +7655,7 @@
     "seed": false
   },
   {
-    "text": "I see two bananas.",
+    "text": "I want my shirt.",
     "kind": "sentence",
     "seed": false
   },
@@ -7701,6 +7691,11 @@
   },
   {
     "text": "I like my hat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are cakes.",
     "kind": "sentence",
     "seed": false
   },
@@ -7785,12 +7780,12 @@
     "seed": false
   },
   {
-    "text": "I see three shells.",
+    "text": "These are shells.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "This is a shell.",
+    "text": "I want a boat.",
     "kind": "sentence",
     "seed": false
   },
@@ -7800,7 +7795,7 @@
     "seed": false
   },
   {
-    "text": "I see three boats.",
+    "text": "These are turtles.",
     "kind": "sentence",
     "seed": false
   },
@@ -7815,12 +7810,7 @@
     "seed": false
   },
   {
-    "text": "I see two turtles.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "This is a boat.",
+    "text": "I have a boat.",
     "kind": "sentence",
     "seed": false
   },
@@ -7840,7 +7830,7 @@
     "seed": false
   },
   {
-    "text": "This is a crab.",
+    "text": "These are crabs.",
     "kind": "sentence",
     "seed": false
   },
@@ -7885,12 +7875,7 @@
     "seed": false
   },
   {
-    "text": "I see two cakes.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "I see three books.",
+    "text": "We want a book.",
     "kind": "sentence",
     "seed": false
   },
@@ -8075,22 +8060,17 @@
     "seed": false
   },
   {
-    "text": "I see three dogs.",
+    "text": "The dog can jump.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I have three dolls.",
+    "text": "These are trains.",
     "kind": "sentence",
     "seed": false
   },
   {
     "text": "My shirt is green.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "This is a train.",
     "kind": "sentence",
     "seed": false
   }

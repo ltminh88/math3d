@@ -25,7 +25,7 @@ export const EVERYDAY_WORDS_LATER_STAGES: readonly string[] = [
   ...['see', 'go', 'like', 'likes', 'love', 'say', 'help', 'wash', 'wave', 'hear', 'smell'],
   ...['sit', 'close', 'look', 'take', 'make', 'please', 'wait', 'can', 'feed', 'pet', 'put'],
   ...['wear', 'drink', 'want', 'find', 'catch', 'give', 'kind', 'sick', 'warm', 'slow'],
-  ...['wall', 'people', 'today', 'winter', 'day', 'dinner', 'party', 'home'],
+  ...['wall', 'people', 'today', 'winter', 'day', 'dinner', 'party', 'home', 'these'],
 ];
 
 const EARLY_EVERYDAY = new Set(EVERYDAY_WORDS_STAGES_2_3);

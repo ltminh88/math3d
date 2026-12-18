@@ -43,10 +43,10 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_FOOD: readonly LookExOwnEntry[] = [
   builder(43, 'I like apples.', 'apple'),
   builder(43, 'I eat a banana.', 'banana'),
   builder(43, 'I like juice.', 'juice'),
-  judge(43, 'This is a banana.', true, ['banana']),
-  judge(43, 'This is a lemon.', false, ['cake']),
-  judge(43, 'I see a pizza.', true, ['pizza']),
-  judge(43, 'I have a cake.', true, ['cake']),
+  judge(43, 'These are bananas.', true, ['banana', 'banana']),
+  judge(43, 'These are lemons.', false, ['cake', 'cake']),
+  builder(43, 'I want a pizza.', 'pizza'),
+  builder(43, 'I have a cake.', 'cake'),
   // Stage 44 (food, reading).
   read(
     44,
@@ -121,8 +121,8 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_FOOD: readonly LookExOwnEntry[] = [
     'one',
   ),
   // Stage 47 (clothes and food review).
-  judge(47, 'I see two bananas.', true, ['banana', 'banana']),
-  judge(47, 'This is a shirt.', false, ['hat']),
+  judge(47, 'These are shirts.', true, ['shirt', 'shirt']),
+  builder(47, 'I want my shirt.', 'shirt'),
   read(
     47,
     ['My shirt is blue.', 'My hat is red.'],
@@ -138,5 +138,5 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_FOOD: readonly LookExOwnEntry[] = [
     'two',
   ),
   builder(47, 'I like my hat.', 'hat'),
-  judge(47, 'This is a banana.', false, ['cake']),
+  judge(47, 'These are cakes.', false, ['banana', 'banana']),
 ];
