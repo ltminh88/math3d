@@ -7275,6 +7275,631 @@
     "seed": false
   },
   {
+    "text": "I wash in the bath.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a bed.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Please close the door.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We have a mirror.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We open the window.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The clock is small.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We need a table.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I love my house.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The bed is in the bedroom",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The bath is in the bathroom",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My bed is in the bedroom",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We close the cabinet.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see the mirror.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We carry the chair.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I use the table.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We close the door.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We like the clock.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The mirror is big.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The window is small.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The door is big.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The table is big.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The chair is small.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see the clock.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My bed is big.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The bath is small.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Our house is big.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The clock is in the bedroom.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The mirror is in the bathroom.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is in the bedroom?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The clock is in the kitchen.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The chair is in the bedroom.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The bathroom is small.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The shower is in the bathroom",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Our bath is in the bathroom",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My shower is in the bathroom",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We carry the table.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We see the door.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We close the window.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We need the chair.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The clock is big.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I close the door.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I love my school.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like the big bridge.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We like the playground.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We love the small market.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a small shop.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We see a big bank.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like the library.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We see a big museum.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are shops.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are banks.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are hospitals.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are stores.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are schools.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are museums.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are markets.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are bridges.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We play at the park.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We read at the library.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Where do we play?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The shop is small.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The market is big.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The bank is big.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The shop is small and new.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is new?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a big school.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We need the library.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see the playground.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I love the big school.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like the small shop.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like the small bank.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We see the library.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We have a big playground.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We like the big market.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a big hospital.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We see a small store.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like the museum.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We need a shop.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We love the cinema.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like the cinema.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like the hospital.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see our school.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are playgrounds.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like the shop.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are restaurants.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are cinemas.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I pet the cow.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We feed the duck.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We wash the horse.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see the frog.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The cow can walk.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The pig can fly.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We wash the pig.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The horse can run.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The bee can fly.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a butterfly.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The cat can climb.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My dog is big.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The black cat can climb.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The brown dog can run.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is the cat?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Two ducks swim.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many ducks swim?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We feed the frog.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I hug the rabbit.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We pet the cat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I wash the cow.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We hug the dog.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We feed the rabbit.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We pet the chicken.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I feed the goat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The rabbit can fly.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The dog can run.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The brown mouse is small.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The black horse is big.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is the mouse?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We find the bird.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We pet the goat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I hug the cat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Three sheep walk.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The goat can climb.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many sheep walk?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The brown frog can jump.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The butterfly can fly.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is the frog?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I have a hat.",
     "kind": "sentence",
     "seed": false
