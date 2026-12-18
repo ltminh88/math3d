@@ -54,7 +54,8 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   (CEC) and by unit (Look), topics, sentence patterns, phonics, SVG pictures. English
   words never go through `t()`; the Vietnamese gloss is revealed only after the item
   is answered.
-- **Levels** (`src/levels/island/`, `src/levels/look/`, `src/levels/look-wb/`): thin
+- **Levels** (`src/levels/island/`, `src/levels/look/`, `src/levels/look-wb/`,
+  `src/levels/look-ex/`): thin
   shells over one shared scene, `createEnglishLevelScene`
   (`src/levels/shared/english-level-scene.ts`). Every gate requires the bridge; the Look
   and workbook gates show "Sắp ra mắt" while their book has no words.
@@ -66,7 +67,7 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   `tools/english-audio/generate-clips.mjs --book cec|look`, and are excluded from the
   service-worker precache. `english-clip-urls.ts` resolves a text to its clip, or to the
   clips of its sentences / list words played back to back (`english-clip-player.ts`);
-  `tools/english-audio/speakable-texts-coverage.test.ts` generates items of all three books
+  `tools/english-audio/speakable-texts-coverage.test.ts` generates items of all four books
   and fails on any spoken text without clip files. Speech without a clip starts inside the
   tap (iOS WebKit); speech after a refused clip counts only once it starts (3.5 s), and a
   text whose clip a tap could not play is spoken inside the next tap. Speech a widget starts
@@ -81,7 +82,7 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   validates every response, and stores one pack per book (items plus every stage's
   images) in IndexedDB. The server function is emitted at deploy time from
   `tools/english-pack/` and the git-ignored `.english-pack/` files (never committed);
-  `cec`, `look` and `look-wb` packs are live. A run takes only pack items of its own or
+  `cec`, `look`, `look-wb` and `look-ex` packs are live. A run takes only pack items of its own or
   an earlier stage, nearest stage first (`pack-item-pick.ts`). The pack never joins daily practice.
 - **Daily practice**: at most 2 English items per run, only once the island is
   unlocked; Look items join only when the Look gate is open. Daily items are

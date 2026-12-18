@@ -6,6 +6,12 @@
   generator does not also draw, colours that match their pictures, and no repeats of
   sentences already in the game, with recorded clips for the new sentences.
 
+## 2026-12-19 — The repeat meter and the docs cover the extra book
+
+- The English repeat meter now reports all four books, the extra book with all 57
+  stages, and the standing docs describe the fourth book and its pack. No game
+  behaviour changes.
+
 ## 2026-12-19 — Extra-book sentence fixes
 
 - Nine own-written extra-book questions (stages 25, 29 and 54–57) now name only their
