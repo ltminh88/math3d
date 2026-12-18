@@ -66,7 +66,8 @@ look-ex-sections.json ─▶ look-ex-src.json (DSL, local) ─▶ crop (local) �
 - Will verify: `npx vitest run tools/english-pack` với gói thật trên máy; `npm run pack:check-overlap`; xem hình tận mắt.
 - Deliberately skipped: e2e với gói thật (để phase 8 chơi thử trên preview).
 - Lỗi có thể có: item sai kind/skill nên không bao giờ xuất hiện → validation + đếm item theo ô; đáp án sai → soát độc lập;
-  hình còn nét bút → xem tận mắt; câu tự viết trùng 3 từ với gói → `pack:check-overlap`.
+  hình còn nét bút → xem tận mắt; câu tự viết trùng nguyên câu với gói → `pack:check-overlap`;
+  bài đọc kể lại bài đọc của gói → reviewer soát.
 
 ## Risk Assessment
 - Chữ viết tay che đề (vừa × cao) → bỏ bài đó, không đoán.

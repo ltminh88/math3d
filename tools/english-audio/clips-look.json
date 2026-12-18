@@ -5658,6 +5658,170 @@
     "y-is-for-yo-yo": {
       "text": "Y is for yo-yo.",
       "hash": "314b55f583ba"
+    },
+    "i-have-two-eyes": {
+      "text": "I have two eyes.",
+      "hash": "c07306502938"
+    },
+    "i-have-one-nose": {
+      "text": "I have one nose.",
+      "hash": "89afd8da9cc6"
+    },
+    "how-many-eyes-do-i-have": {
+      "text": "How many eyes do I have?",
+      "hash": "d3fdd617a7ac"
+    },
+    "my-hair-is-brown": {
+      "text": "My hair is brown.",
+      "hash": "1065fec59c2b"
+    },
+    "what-color-is-my-hair": {
+      "text": "What color is my hair?",
+      "hash": "d13ca88a7d42"
+    },
+    "i-see-my-hand": {
+      "text": "I see my hand.",
+      "hash": "5bcd30b8deb9"
+    },
+    "the-eye-is-brown": {
+      "text": "The eye is brown.",
+      "hash": "6c7434a48932"
+    },
+    "the-hair-is-black": {
+      "text": "The hair is black.",
+      "hash": "15bec468998a"
+    },
+    "the-mouth-is-red": {
+      "text": "The mouth is red.",
+      "hash": "6c4da8e8f953"
+    },
+    "i-see-a-small-nose": {
+      "text": "I see a small nose.",
+      "hash": "f8578fb28c32"
+    },
+    "my-hair-is-black": {
+      "text": "My hair is black.",
+      "hash": "a9b108b98aee"
+    },
+    "what-color-are-my-eyes": {
+      "text": "What color are my eyes?",
+      "hash": "76c00425dc05"
+    },
+    "i-have-one-mouth": {
+      "text": "I have one mouth.",
+      "hash": "9fadb343d043"
+    },
+    "i-have-two-ears": {
+      "text": "I have two ears.",
+      "hash": "63ebaa69225a"
+    },
+    "how-many-ears-do-i-have": {
+      "text": "How many ears do I have?",
+      "hash": "83da85fad64f"
+    },
+    "my-hair-is-long": {
+      "text": "My hair is long.",
+      "hash": "05e3b1a205fd"
+    },
+    "we-have-two-arms": {
+      "text": "We have two arms.",
+      "hash": "762395e5d440"
+    },
+    "i-see-my-face": {
+      "text": "I see my face.",
+      "hash": "c3068394e9c0"
+    },
+    "i-see-two-arms": {
+      "text": "I see two arms.",
+      "hash": "8e9854dcd6a2"
+    },
+    "the-ear-is-pink": {
+      "text": "The ear is pink.",
+      "hash": "555b08e61895"
+    },
+    "i-see-a-big-hand": {
+      "text": "I see a big hand.",
+      "hash": "3bfe31e5f31d"
+    },
+    "we-wash-our-ears": {
+      "text": "We wash our ears.",
+      "hash": "df64f6a9072e"
+    },
+    "i-see-two-ears": {
+      "text": "I see two ears.",
+      "hash": "00f6705636b4"
+    },
+    "we-have-small-hands": {
+      "text": "We have small hands.",
+      "hash": "2d2644cb0228"
+    },
+    "we-see-a-small-mouth": {
+      "text": "We see a small mouth.",
+      "hash": "761ea1ff1cb8"
+    },
+    "i-see-my-mouth": {
+      "text": "I see my mouth.",
+      "hash": "b2201170e69b"
+    },
+    "i-close-my-mouth": {
+      "text": "I close my mouth.",
+      "hash": "05de5a957ae0"
+    },
+    "we-wash-our-arms": {
+      "text": "We wash our arms.",
+      "hash": "d685c7726092"
+    },
+    "i-have-two-thumbs": {
+      "text": "I have two thumbs.",
+      "hash": "6fdb83bd276d"
+    },
+    "the-nose-is-pink": {
+      "text": "The nose is pink.",
+      "hash": "3f2388e25a73"
+    },
+    "the-hair-is-yellow": {
+      "text": "The hair is yellow.",
+      "hash": "bfa27281b1bf"
+    },
+    "the-eye-is-green": {
+      "text": "The eye is green.",
+      "hash": "732265f8f1a6"
+    },
+    "i-use-my-hands": {
+      "text": "I use my hands.",
+      "hash": "161555a9038d"
+    },
+    "we-open-our-eyes": {
+      "text": "We open our eyes.",
+      "hash": "b855e2c6692e"
+    },
+    "we-see-small-ears": {
+      "text": "We see small ears.",
+      "hash": "964f50229916"
+    },
+    "i-like-my-face": {
+      "text": "I like my face.",
+      "hash": "8a5ed317db1d"
+    },
+    "i-use-my-eyes": {
+      "text": "I use my eyes.",
+      "hash": "a860c01a48b3"
+    },
+    "i-like-my-nose": {
+      "text": "I like my nose.",
+      "hash": "f88885458abb"
+    },
+    "i-have-a-big-nose": {
+      "text": "I have a big nose.",
+      "hash": "d2643eb9374c"
+    },
+    "my-eyes-are-small": {
+      "text": "My eyes are small.",
+      "hash": "a3ab01f41ccb"
+    },
+    "i-have-green-eyes": {
+      "text": "I have green eyes.",
+      "hash": "1651b75e679d"
     }
   }
 }

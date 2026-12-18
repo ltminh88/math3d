@@ -1,5 +1,6 @@
-// What each U8 pattern animal clearly can and clearly can't do, as a child
-// would judge it. A verb in neither list is unclear (a horse can swim, a bird
+// What each animal in the U8 patterns and the own-written extra-book items clearly
+// can and clearly can't do, as a child would judge it. A verb in neither list is
+// unclear (a horse can swim, a bird
 // can talk if it is a parrot) and is never offered as a wrong fill option.
 import type { LookPatternSentence } from './look-patterns';
 
@@ -17,6 +18,9 @@ export const LOOK_U8_ANIMAL_ABILITIES: Readonly<Record<string, AnimalAbilities>>
   bird: { can: ['fly', 'sing', 'walk'], cannot: ['climb'] },
   chicken: { can: ['run', 'walk'], cannot: ['fly', 'swim', 'climb', 'sing', 'talk'] },
   rabbit: { can: ['jump', 'run', 'walk'], cannot: ['fly', 'climb', 'sing', 'talk'] },
+  cow: { can: ['run', 'walk'], cannot: ['fly', 'climb', 'sing', 'talk'] },
+  frog: { can: ['jump', 'swim'], cannot: ['fly', 'sing', 'talk'] },
+  dog: { can: ['run', 'jump', 'swim', 'walk'], cannot: ['fly', 'climb', 'sing', 'talk'] },
 };
 
 /** The animal and polarity of a U8 sentence: "A duck can't climb" or "Can a duck swim? — No, it can't." */

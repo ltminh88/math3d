@@ -31,12 +31,23 @@
 ### Điểm chính
 - Bài nghe của sách không có lời → bài nghe tự viết là nguồn duy nhất cho phần nghe; câu ngắn, clip Kokoro.
 - Phần nào có N = 0 (chỉ có thể là trang bài nghe sau 167) thì chưa thêm gì.
-- Câu tự viết không được trùng 3 từ liền nhau với câu trong gói (`pack:check-overlap` chặn lúc deploy).
+- Câu tự viết không được trùng nguyên câu với sách; bài đọc tự viết không được kể lại bài đọc của sách;
+  dùng chung mẫu câu của chặng thì được (Q152 = a, 18/12). `pack:check-overlap` chặn câu trùng lúc deploy;
+  reviewer soát bài đọc trên máy.
 - Bài tự viết đặt trong `src/english/content/look-ex/` theo khối (`look-ex-own-items-block-1..3.ts`), mỗi file < 200 dòng.
 - Từ được dùng: `lookExKnownWords(stage)` (giống `lookWbKnownWords`): từ của bài đó và các bài trước.
 
 ## Requirements
 - Mỗi phần đã quét: số bài tự viết ≥ ceil(0,3 × N), đúng dạng bài của phần, không dạng mới.
+  Bài trùng câu máy sinh không tính vào số này, và không viết các dạng luôn trùng máy sinh
+  (chọn chữ cái đầu, đánh vần, bảng từ, tìm chữ) (Q153 = a, 18/12).
+- Mỗi PR chỉ sửa dòng tổng trong `collect-items.test.ts` và ghi chú cách cộng, tăng đúng bằng số câu mới
+  (Q154 = a, 18/12).
+- Bài đúng/sai tự viết chỉ khác câu máy sinh ở khung câu thì không tính vào số bài mới;
+  viết dạng máy sinh không ra (câu "can", câu chỉ chỗ, câu số nhiều "These are …"),
+  hoặc bù bằng bài xếp câu, bài đọc (Q155 = a, 18/12).
+- Bài tự viết có từ nằm ngoài phần sách của chặng đó thì không tính vào +30%;
+  viết lại bằng từ của phần, hoặc thay bằng bài xếp câu, bài đọc dùng từ của phần (Q157 = a, 18/12).
 - Mọi câu mới có clip; `speakable-texts-coverage.test.ts` và `audio-coverage.test.ts` xanh.
 - Chạm được trên điện thoại và máy tính bảng (không thêm widget mới thì không cần e2e mới).
 - Ghim/golden chỉ tạo lại cho skill bị đổi; sửa dòng test cũ trên main phải có anh duyệt (thêm test mới thì được).

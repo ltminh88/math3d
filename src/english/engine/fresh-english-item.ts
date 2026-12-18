@@ -8,6 +8,7 @@ import type { EnglishItem, EnglishItemKind, EnglishSkillId, EnglishUnit } from '
 import { englishItemFingerprint } from './english-item-fingerprint';
 import { generateItem, type ItemVariant } from './item-generators';
 import type { PlannedRound } from './item-planner';
+import { drawLookExOwnItem } from './look-ex-own-item-draw';
 
 /**
  * Tries per round. English slots are small (4-6 questions for many skills), so
@@ -53,6 +54,10 @@ export function freshPlannedItem(
   rng: Rng,
   seen: readonly number[],
 ): FreshEnglishItem {
+  // An extra-book round first draws an own-written item written for its stage and slot;
+  // the pack item, when one filled the round, already won before this is called.
+  const written = drawLookExOwnItem(planned, tier, unit, rng, seen);
+  if (written) return written;
   const own = planned.ownFallback ?? planned;
   const variant = {
     pictureFill: planned.pictureFill === true,
