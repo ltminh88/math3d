@@ -7375,7 +7375,7 @@
     "seed": false
   },
   {
-    "text": "These are puzzles.",
+    "text": "I wear my dress.",
     "kind": "sentence",
     "seed": false
   },
@@ -7390,7 +7390,7 @@
     "seed": false
   },
   {
-    "text": "These are guitars.",
+    "text": "These are my hats.",
     "kind": "sentence",
     "seed": false
   },
@@ -7400,12 +7400,12 @@
     "seed": false
   },
   {
-    "text": "The dog can swim.",
+    "text": "These are our coats.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "The frog can sing.",
+    "text": "I see these shirts.",
     "kind": "sentence",
     "seed": false
   },
@@ -7415,17 +7415,22 @@
     "seed": false
   },
   {
-    "text": "These are windows.",
+    "text": "We see these caps.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "The duck can talk.",
+    "text": "I have these hats.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "These are robots.",
+    "text": "These are my shirts.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We have these coats.",
     "kind": "sentence",
     "seed": false
   },
@@ -7635,7 +7640,7 @@
     "seed": false
   },
   {
-    "text": "I like chicken.",
+    "text": "I like fish.",
     "kind": "sentence",
     "seed": false
   },
@@ -7670,7 +7675,7 @@
     "seed": false
   },
   {
-    "text": "These are pencils.",
+    "text": "These are pizzas.",
     "kind": "sentence",
     "seed": false
   },
@@ -7815,7 +7820,7 @@
     "seed": false
   },
   {
-    "text": "These are rabbits.",
+    "text": "These are sharks.",
     "kind": "sentence",
     "seed": false
   },
@@ -7875,7 +7880,7 @@
     "seed": false
   },
   {
-    "text": "We like our ball.",
+    "text": "I see a bike.",
     "kind": "sentence",
     "seed": false
   },
@@ -7900,7 +7905,7 @@
     "seed": false
   },
   {
-    "text": "These are balloons.",
+    "text": "These are kites.",
     "kind": "sentence",
     "seed": false
   },
@@ -7960,12 +7965,12 @@
     "seed": false
   },
   {
-    "text": "I love my dad.",
+    "text": "We want a bike.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I have a cat.",
+    "text": "I have a kite.",
     "kind": "sentence",
     "seed": false
   },
@@ -8010,22 +8015,22 @@
     "seed": false
   },
   {
-    "text": "I see my dad.",
+    "text": "I see a game.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I want a doll.",
+    "text": "We see our kite.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I like my doll.",
+    "text": "I like my bike.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I see my ball.",
+    "text": "We have our game.",
     "kind": "sentence",
     "seed": false
   },
@@ -8060,7 +8065,7 @@
     "seed": false
   },
   {
-    "text": "We have our ball.",
+    "text": "I see my book.",
     "kind": "sentence",
     "seed": false
   },
@@ -8080,22 +8085,27 @@
     "seed": false
   },
   {
-    "text": "We like our cat.",
+    "text": "We open our game.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I see my dog.",
+    "text": "My kite is red.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "The dog can jump.",
+    "text": "What color is my kite?",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "These are drums.",
+    "text": "These are books.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are bikes.",
     "kind": "sentence",
     "seed": false
   },
@@ -8105,7 +8115,12 @@
     "seed": false
   },
   {
-    "text": "These are planes.",
+    "text": "My book is green.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My kite is yellow.",
     "kind": "sentence",
     "seed": false
   }

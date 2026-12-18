@@ -86,7 +86,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_FOOD: readonly LookExOwnEntry[] = [
     44,
     ['We have three cakes.', 'I have one apple.'],
     'How many cakes do we have?',
-    ['two', 'three', 'one'],
+    ['three', 'one', 'two'],
     'three',
   ),
   // Stage 45 (food, second half).
@@ -104,7 +104,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_FOOD: readonly LookExOwnEntry[] = [
   builder(45, 'I eat my egg.', 'egg'),
   // Stage 46 (food review).
   builder(46, 'We want soup.', 'soup'),
-  builder(46, 'I like chicken.', 'chicken'),
+  builder(46, 'I like fish.', 'fish'),
   builder(46, 'I like my egg.', 'egg'),
   read(
     46,
@@ -121,7 +121,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_FOOD: readonly LookExOwnEntry[] = [
     'one',
   ),
   // Stage 47 (clothes and food review).
-  judge(47, 'These are pencils.', true, ['pencil', 'pencil']),
+  judge(47, 'These are pizzas.', true, ['pizza', 'pizza']),
   builder(47, 'I want my shirt.', 'shirt'),
   read(
     47,
