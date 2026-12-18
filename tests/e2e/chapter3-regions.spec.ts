@@ -189,14 +189,21 @@ test('the new regions add no draw calls', async ({ page }) => {
   // market 177 + 6, geometries 312 + 3 (frame/sign/portal), textures 29 + 1 (its sign).
   // CI run 47474693874 then measured geometries 316: the same ±1 boot-upload variance noted
   // above, so the geometry bound is 316.
+  // The LOOK Extra book gate is built the same way, in view of the market spot only.
+  // Measured locally on desktop-chromium, 3 runs each: main (5cd733b5) calls 320 / 181 /
+  // 270–273, geometries 316, textures 30; this branch (ee01658b) calls 321–322 / 187 /
+  // 270–273, geometries 320, textures 31. CI measured market 189 twice. Hiding only the
+  // new book gate's group brings the market back to 182, so the +6 is the gate. The bounds
+  // are the highest measurement + 2 for CI drift (market 191, geometries 322), textures 31;
+  // one more gate (+6 draws, +4 geometries, +1 texture) still trips them.
   const spawn = await drawCallsAt(page, -6, 0.5);
   expect(spawn.calls).toBeLessThanOrEqual(334);
   const market = await drawCallsAt(page, -32, -30);
-  expect(market.calls).toBeLessThanOrEqual(183);
+  expect(market.calls).toBeLessThanOrEqual(191);
   const numberfort = await drawCallsAt(page, 61, -2);
   expect(numberfort.calls).toBeLessThanOrEqual(278);
   for (const spot of [spawn, market, numberfort]) {
-    expect(spot.geometries).toBeLessThanOrEqual(316);
-    expect(spot.textures).toBeLessThanOrEqual(30);
+    expect(spot.geometries).toBeLessThanOrEqual(322);
+    expect(spot.textures).toBeLessThanOrEqual(31);
   }
 });
