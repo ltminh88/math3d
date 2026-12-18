@@ -3548,7 +3548,7 @@
       "hash": "874128cc917d"
     },
     "i-kick-the-ball": {
-      "text": "I kick the ball.",
+      "text": "I kick the ball",
       "hash": "bd429d0a098b"
     },
     "i-hug-my-teddy-bear": {
@@ -4648,7 +4648,7 @@
       "hash": "ccccde8d32a3"
     },
     "i-hug-my-doll": {
-      "text": "I hug my doll.",
+      "text": "I hug my doll",
       "hash": "fe2d908e4a6b"
     },
     "we-ride-the-train": {
@@ -7318,6 +7318,246 @@
     "i-want-a-new-bike": {
       "text": "I want a new bike.",
       "hash": "bbc496484b3b"
+    },
+    "we-see-a-poster": {
+      "text": "We see a poster.",
+      "hash": "2235f80f2249"
+    },
+    "i-have-two-crayons": {
+      "text": "I have two crayons.",
+      "hash": "20031822e13d"
+    },
+    "i-open-my-notebook": {
+      "text": "I open my notebook.",
+      "hash": "83976e0af42e"
+    },
+    "i-need-a-pencil": {
+      "text": "I need a pencil.",
+      "hash": "19065ef4d465"
+    },
+    "i-need-a-ruler": {
+      "text": "I need a ruler.",
+      "hash": "c503be13d60b"
+    },
+    "i-carry-my-lunchbox": {
+      "text": "I carry my lunchbox.",
+      "hash": "cb873527ff72"
+    },
+    "i-see-a-big-desk": {
+      "text": "I see a big desk.",
+      "hash": "351071b01cec"
+    },
+    "i-have-a-red-bag": {
+      "text": "I have a red bag.",
+      "hash": "766be4b27d2f"
+    },
+    "i-have-a-blue-pen": {
+      "text": "I have a blue pen.",
+      "hash": "81e70ce91818"
+    },
+    "we-see-a-big-poster": {
+      "text": "We see a big poster.",
+      "hash": "228fab4bc13d"
+    },
+    "we-see-a-small-desk": {
+      "text": "We see a small desk.",
+      "hash": "a2fdcd242727"
+    },
+    "these-are-pencils": {
+      "text": "These are pencils.",
+      "hash": "bf466ca6aab1"
+    },
+    "i-have-a-red-pen": {
+      "text": "I have a red pen",
+      "hash": "73ca00cd630b"
+    },
+    "we-see-a-red-poster": {
+      "text": "We see a red poster",
+      "hash": "6913a3f46897"
+    },
+    "i-have-a-blue-book": {
+      "text": "I have a blue book",
+      "hash": "16d5619e4c1b"
+    },
+    "we-see-a-brown-desk": {
+      "text": "We see a brown desk",
+      "hash": "8df63fb53373"
+    },
+    "i-like-my-green-crayon": {
+      "text": "I like my green crayon",
+      "hash": "c9b38af80627"
+    },
+    "this-is-my-ruler": {
+      "text": "This is my ruler",
+      "hash": "21d66825f26e"
+    },
+    "i-need-a-new-notebook": {
+      "text": "I need a new notebook",
+      "hash": "22ccb5a9c859"
+    },
+    "i-carry-my-blue-bag": {
+      "text": "I carry my blue bag",
+      "hash": "a6e97a4645e1"
+    },
+    "the-pen-is-blue": {
+      "text": "The pen is blue.",
+      "hash": "8aa2b4a89c09"
+    },
+    "the-bag-is-red": {
+      "text": "The bag is red.",
+      "hash": "aa30832d1b00"
+    },
+    "the-book-is-yellow": {
+      "text": "The book is yellow.",
+      "hash": "bc1f84220aec"
+    },
+    "the-crayon-is-purple": {
+      "text": "The crayon is purple.",
+      "hash": "04310f5bf506"
+    },
+    "the-desk-is-white": {
+      "text": "The desk is white.",
+      "hash": "ac2242d471c6"
+    },
+    "the-ruler-is-green": {
+      "text": "The ruler is green.",
+      "hash": "ac7e399444e7"
+    },
+    "the-pencil-is-orange": {
+      "text": "The pencil is orange.",
+      "hash": "e5567a3abc9a"
+    },
+    "the-notebook-is-pink": {
+      "text": "The notebook is pink.",
+      "hash": "6faf9f6321c4"
+    },
+    "i-have-a-black-pen": {
+      "text": "I have a black pen",
+      "hash": "1d8e9db352ab"
+    },
+    "we-see-a-green-book": {
+      "text": "We see a green book",
+      "hash": "08469810a53d"
+    },
+    "i-like-my-yellow-bag": {
+      "text": "I like my yellow bag",
+      "hash": "7dd89c547fa0"
+    },
+    "this-is-my-blue-ruler": {
+      "text": "This is my blue ruler",
+      "hash": "06ab73f0a02d"
+    },
+    "i-need-a-pink-crayon": {
+      "text": "I need a pink crayon",
+      "hash": "1666b9852f9a"
+    },
+    "we-open-our-notebook": {
+      "text": "We open our notebook",
+      "hash": "a85ad0b643e1"
+    },
+    "i-use-my-sharpener": {
+      "text": "I use my sharpener",
+      "hash": "372e2aaa7bb2"
+    },
+    "i-see-a-white-poster": {
+      "text": "I see a white poster",
+      "hash": "b95d7dbc4ad9"
+    },
+    "this-is-a-desk": {
+      "text": "This is a desk",
+      "hash": "8ed0526b2a14"
+    },
+    "i-like-my-yo-yo": {
+      "text": "I like my yo-yo.",
+      "hash": "36a9e3145c49"
+    },
+    "we-see-a-big-robot": {
+      "text": "We see a big robot.",
+      "hash": "cfe6ef5ed0b0"
+    },
+    "i-have-two-marbles": {
+      "text": "I have two marbles.",
+      "hash": "22cb8de9fac0"
+    },
+    "i-see-my-ball": {
+      "text": "I see my ball.",
+      "hash": "6cb5bf4cd6ce"
+    },
+    "i-have-a-red-ball": {
+      "text": "I have a red ball",
+      "hash": "0a80c1b691cb"
+    },
+    "we-see-a-small-plane": {
+      "text": "We see a small plane",
+      "hash": "354d02f0e896"
+    },
+    "i-play-my-drum": {
+      "text": "I play my drum",
+      "hash": "91e4ae7b9a61"
+    },
+    "i-like-my-train": {
+      "text": "I like my train.",
+      "hash": "80fc0bd41c26"
+    },
+    "we-see-a-small-car": {
+      "text": "We see a small car.",
+      "hash": "dd0bc06a39c8"
+    },
+    "i-have-a-new-doll": {
+      "text": "I have a new doll.",
+      "hash": "984c1fcb9f19"
+    },
+    "i-like-my-doll": {
+      "text": "I like my doll.",
+      "hash": "a25b3414e8c8"
+    },
+    "i-see-a-big-plane": {
+      "text": "I see a big plane.",
+      "hash": "2fcbe30723e6"
+    },
+    "we-need-a-puzzle": {
+      "text": "We need a puzzle.",
+      "hash": "8113a35a0af9"
+    },
+    "i-have-a-green-kite": {
+      "text": "I have a green kite",
+      "hash": "7cbf6ba402cc"
+    },
+    "we-see-a-big-train": {
+      "text": "We see a big train",
+      "hash": "acc6ae11ff20"
+    },
+    "i-like-my-robot": {
+      "text": "I like my robot",
+      "hash": "21f6eb6c336c"
+    },
+    "i-need-my-kite": {
+      "text": "I need my kite.",
+      "hash": "03ac038143a4"
+    },
+    "i-hug-my-robot": {
+      "text": "I hug my robot.",
+      "hash": "e5aaadc2b51d"
+    },
+    "i-have-a-yellow-plane": {
+      "text": "I have a yellow plane",
+      "hash": "b9ca5b5e8a18"
+    },
+    "i-need-my-bat": {
+      "text": "I need my bat",
+      "hash": "7cd7a5fd6c75"
+    },
+    "i-like-my-plane": {
+      "text": "I like my plane.",
+      "hash": "55e5217ca6eb"
+    },
+    "we-see-two-balloons": {
+      "text": "We see two balloons.",
+      "hash": "3fb05ff10259"
+    },
+    "i-have-a-big-kite": {
+      "text": "I have a big kite.",
+      "hash": "0dfe8e16c983"
     }
   }
 }
