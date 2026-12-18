@@ -89,13 +89,13 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
   // Stage 52 (activities, first half).
   builder(52, 'I like my kite.', 'kite'),
   builder(52, 'We fly our kite.', 'kite'),
-  builder(52, 'I have a kite.', 'kite'),
+  builder(52, 'We make a kite.', 'kite'),
   builder(52, 'We fly a kite.', 'kite'),
   builder(52, 'I like my game.', 'game'),
   // Stage 53 (activities, reading).
   builder(53, 'We read our book.', 'book'),
   builder(53, 'We eat our cake.', 'cake'),
-  builder(53, 'I have a book.', 'book'),
+  builder(53, 'We eat a lemon.', 'lemon'),
   judge(53, 'I see two cakes.', true, ['cake', 'cake']),
   judge(53, 'I see three books.', true, ['book', 'book', 'book']),
   builder(53, 'I like my book.', 'book'),

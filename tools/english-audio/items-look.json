@@ -7465,7 +7465,7 @@
     "seed": false
   },
   {
-    "text": "This is a pizza.",
+    "text": "I see a pizza.",
     "kind": "sentence",
     "seed": false
   },
@@ -7840,7 +7840,7 @@
     "seed": false
   },
   {
-    "text": "I have a kite.",
+    "text": "We make a kite.",
     "kind": "sentence",
     "seed": false
   },
@@ -7865,7 +7865,7 @@
     "seed": false
   },
   {
-    "text": "I have a book.",
+    "text": "We eat a lemon.",
     "kind": "sentence",
     "seed": false
   },

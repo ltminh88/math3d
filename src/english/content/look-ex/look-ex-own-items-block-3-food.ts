@@ -45,7 +45,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_FOOD: readonly LookExOwnEntry[] = [
   builder(43, 'I like juice.', 'juice'),
   judge(43, 'This is a banana.', true, ['banana']),
   judge(43, 'This is a lemon.', false, ['cake']),
-  judge(43, 'This is a pizza.', true, ['pizza']),
+  judge(43, 'I see a pizza.', true, ['pizza']),
   judge(43, 'This is a cake.', true, ['cake']),
   // Stage 44 (food, reading).
   read(
