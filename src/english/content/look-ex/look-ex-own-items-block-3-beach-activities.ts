@@ -69,7 +69,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
     49,
     ['I see three crabs.', 'I see one turtle.'],
     'How many crabs do I see?',
-    ['three', 'one', 'two'],
+    ['two', 'three', 'one'],
     'three',
   ),
   judge(49, 'These are shells.', true, ['shell', 'shell', 'shell']),
@@ -111,7 +111,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
     54,
     ['I have three pencils.', 'I have one book.'],
     'How many pencils do I have?',
-    ['three', 'one', 'two'],
+    ['five', 'three', 'two'],
     'three',
   ),
   read(

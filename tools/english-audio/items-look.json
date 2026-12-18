@@ -7550,17 +7550,17 @@
     "seed": false
   },
   {
-    "text": "I have one cake.",
+    "text": "We have three cakes.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I have two apples.",
+    "text": "I have one apple.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "How many cakes do I have?",
+    "text": "How many cakes do we have?",
     "kind": "sentence",
     "seed": false
   },
@@ -7635,7 +7635,12 @@
     "seed": false
   },
   {
-    "text": "I have three eggs.",
+    "text": "We have four eggs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have three apples.",
     "kind": "sentence",
     "seed": false
   },
