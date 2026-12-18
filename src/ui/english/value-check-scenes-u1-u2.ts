@@ -71,13 +71,11 @@ export const SCENES_U1_U2: Readonly<Record<string, () => string>> = {
     pencil(96, 76, 40, '#c0392b'),
   'u1-b-3': () =>
     plain() +
-    kid(62, 136, { ...K[4], mouth: 'd', b: [30, -56], a: [-16, -40] }) +
-    pencil(104, 66, 58) +
-    path('M118 82 l8 -4 l-3 8 l9 0', '#a87c3f', 3) +
-    pencil(142, 96, 118) +
-    pencil(150, 136, 96, '#e4572e') +
-    path('M132 128 l7 6 l8 -3', '#a87c3f', 3) +
-    pencil(96, 142, 82, '#2a9d8f'),
+    kid(66, 136, { ...K[4], mouth: 'f', brows: true, a: [24, -54], b: [54, -48] }) +
+    pencil(102, 70, 62) +
+    pencil(136, 94, 118) +
+    path('M114 62 l6 10 l-12 2 l10 8 M126 58 l-4 12 l12 4', '#c0392b', 3.4) +
+    pencil(164, 138, 96, '#e4572e'),
   'u1-b-4': () =>
     room() +
     kid(56, 136, { ...K[5], mouth: 'o', b: [32, -78], a: [-14, -60] }) +
@@ -135,11 +133,22 @@ export const SCENES_U1_U2: Readonly<Record<string, () => string>> = {
     tear(162, 84),
   'u2-b-2': () =>
     room() +
-    kid(70, 136, { ...K[5], mouth: 'f', a: [-8, -30], b: [10, -28], lean: -4 }) +
-    teddy(38, 128, 0.85) +
-    car(30, 140, '#c0563b', 0.85) +
-    ball(52, 142, 10, '#2a9d8f') +
-    kid(158, 136, { ...K[2], mouth: 'd', a: [-24, -44], b: [24, -44] }),
+    kid(58, 136, {
+      ...K[5],
+      mouth: 'f',
+      brows: true,
+      flip: true,
+      a: [18, -34],
+      b: [-18, -40],
+      lean: -6,
+    }) +
+    teddy(78, 102, 0.95) +
+    car(52, 136, '#c0563b', 0.9) +
+    ball(92, 136, 12, '#2a9d8f') +
+    blocks(76, 144, 0.8) +
+    kid(162, 136, { ...K[2], mouth: 'd', a: [-34, -50], b: [18, -38] }) +
+    tear(150, 80) +
+    tear(172, 86),
   'u2-b-3': () =>
     room('#e8f0e2') +
     kid(150, 136, {

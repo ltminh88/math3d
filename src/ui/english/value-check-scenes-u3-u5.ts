@@ -73,9 +73,18 @@ export const SCENES_U3_U5: Readonly<Record<string, () => string>> = {
     ball(152, 56, 11, '#2a9d8f'),
   'u3-b-5': () =>
     room('#e8f0e2') +
-    kid(72, 136, { ...K[3], mouth: 'f', brows: true, a: [15, -38], b: [-15, -38], lean: -4 }) +
-    kid(154, 136, { ...K[4], mouth: 'd', a: [-34, -50] }) +
-    tear(144, 82),
+    kid(72, 136, {
+      ...K[3],
+      mouth: 'd',
+      brows: true,
+      flip: true,
+      a: [15, -38],
+      b: [-15, -38],
+      lean: -6,
+    }) +
+    kid(156, 136, { ...K[4], mouth: 'd', a: [-40, -58], b: [16, -38] }) +
+    tear(144, 82) +
+    tear(166, 88),
   'u3-b-6': () =>
     yard() +
     house(34, 110, '#f6e7cd', '#38618c', 1.05) +
@@ -153,9 +162,10 @@ export const SCENES_U3_U5: Readonly<Record<string, () => string>> = {
     circ(182, 142, 6, '#f2b705'),
   'u5-b-5': () =>
     room('#e3ddf0') +
-    kid(88, 138, { ...K[1], mouth: 'o', b: [8, -60], a: [-20, -32], s: 1.08, lean: -4 }) +
-    doze(112, 62) +
-    football(164, 132, 15),
+    sofa(88, 136, 128) +
+    kidSit(88, 116, { ...K[1], mouth: 'o', a: [-16, -28], b: [14, -24], s: 1.05, lean: 13 }) +
+    doze(112, 58) +
+    football(168, 134, 14),
   'u5-b-6': () =>
     room() +
     sofa(58, 134, 92) +

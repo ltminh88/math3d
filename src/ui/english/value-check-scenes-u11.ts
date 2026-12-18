@@ -7,7 +7,7 @@ import { bed, sofa, tablet } from './value-check-scene-props-home';
 import { basket, blanket, door, windowProp } from './value-check-scene-props-places';
 import { ball, football, heart, kite } from './value-check-scene-props-play';
 import { tree } from './value-check-scene-props-street';
-import { ell, line, path, rect, room, sun, yard } from './value-check-scene-shapes';
+import { ell, path, room, sun, yard } from './value-check-scene-shapes';
 
 const K = LOOKS;
 
@@ -88,21 +88,18 @@ export const SCENES_U11: Readonly<Record<string, () => string>> = {
     football(132, 140, 11),
   'u11-b-6': () =>
     room('#cbbfd8', '#9a86ad') +
-    rect(128, 0, 72, 150, '#a8dcf2') +
-    sun(178, 28, 16) +
-    rect(128, 108, 72, 42, '#7fc46a') +
-    rect(120, 38, 9, 108, '#7a4f27') +
-    path('M120 38 L92 48 L92 146 L120 146 z', '#a9713f', 1, '#a9713f') +
-    kid(172, 144, { ...K[4], s: 0.96, a: [-30, -54] }) +
-    football(146, 132, 12) +
-    line(128, 0, 128, 150, '#7a4f27', 5) +
-    kid(58, 142, {
+    door(164, 144) +
+    sofa(46, 138, 76, '#6d5a86') +
+    kid(96, 142, {
       ...K[0],
-      mouth: 'f',
+      mouth: 'd',
       brows: true,
-      a: [15, -38],
-      b: [-15, -38],
-      s: 1.1,
-      lean: -5,
-    }),
+      flip: true,
+      a: [18, -42],
+      b: [-18, -42],
+      s: 1.08,
+      lean: -4,
+    }) +
+    tablet(96, 98, 1.15, -4) +
+    football(140, 136, 11),
 };
