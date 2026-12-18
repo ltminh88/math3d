@@ -59,7 +59,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
     ['blue', 'pink', 'red'],
     'blue',
   ),
-  builder(48, 'I see a boat.', 'boat'),
+  builder(48, 'I have a shell.', 'shell'),
   // Stage 49 (the beach, reading).
   builder(49, 'I see a shell.', 'shell'),
   builder(49, 'We find a crab.', 'crab'),
@@ -95,7 +95,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
   // Stage 53 (activities, reading).
   builder(53, 'We open our book.', 'book'),
   builder(53, 'We eat our cake.', 'cake'),
-  builder(53, 'I like my cake.', 'cake'),
+  builder(53, 'I want a cake.', 'cake'),
   judge(53, 'I see two cakes.', true, ['cake', 'cake']),
   judge(53, 'I see three books.', true, ['book', 'book', 'book']),
   builder(53, 'I like my book.', 'book'),
@@ -176,7 +176,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
   builder(56, 'I see my dog.', 'dog'),
   // Stage 57 (bonus school trip).
   judge(57, 'I see three dogs.', true, ['dog', 'dog', 'dog']),
-  judge(57, 'This is a doll.', false, ['train']),
+  judge(57, 'I have three dolls.', false, ['train', 'train', 'train']),
   read(
     57,
     ['I have two books.', 'I have three pencils.'],

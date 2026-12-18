@@ -50,17 +50,17 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_FOOD: readonly LookExOwnEntry[] = [
   // Stage 44 (food, reading).
   read(
     44,
-    ['My banana is yellow.', 'I drink milk.'],
-    'What color is my banana?',
-    ['yellow', 'red', 'blue'],
-    'yellow',
+    ['I have two bananas.', 'I drink milk.'],
+    'How many bananas do I have?',
+    ['two', 'one', 'three'],
+    'two',
   ),
   read(
     44,
-    ['I have two juices.', 'I eat rice.'],
-    'How many juices do I have?',
-    ['two', 'one', 'three'],
-    'two',
+    ['I have three potatoes.', 'I eat rice.'],
+    'How many potatoes do I have?',
+    ['three', 'two', 'one'],
+    'three',
   ),
   read(
     44,
@@ -103,7 +103,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_FOOD: readonly LookExOwnEntry[] = [
   builder(45, 'We have our milk.', 'milk'),
   builder(45, 'I eat my egg.', 'egg'),
   // Stage 46 (food review).
-  builder(46, 'We eat our bread.', 'bread'),
+  builder(46, 'We want soup.', 'soup'),
   builder(46, 'I like chicken.', 'chicken'),
   builder(46, 'I like my egg.', 'egg'),
   read(

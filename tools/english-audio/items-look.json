@@ -7320,7 +7320,7 @@
     "seed": false
   },
   {
-    "text": "We like our coat.",
+    "text": "We like our socks.",
     "kind": "sentence",
     "seed": false
   },
@@ -7470,7 +7470,12 @@
     "seed": false
   },
   {
-    "text": "This is a cake.",
+    "text": "I have a cake.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have two bananas.",
     "kind": "sentence",
     "seed": false
   },
@@ -7480,7 +7485,12 @@
     "seed": false
   },
   {
-    "text": "What do I eat?",
+    "text": "How many bananas do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have three potatoes.",
     "kind": "sentence",
     "seed": false
   },
@@ -7490,17 +7500,7 @@
     "seed": false
   },
   {
-    "text": "I drink juice.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "What do I drink?",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "I have two bananas.",
+    "text": "How many potatoes do I have?",
     "kind": "sentence",
     "seed": false
   },
@@ -7540,7 +7540,7 @@
     "seed": false
   },
   {
-    "text": "We drink our juice.",
+    "text": "We make juice.",
     "kind": "sentence",
     "seed": false
   },
@@ -7580,7 +7580,7 @@
     "seed": false
   },
   {
-    "text": "We like our grapes.",
+    "text": "We eat our grapes.",
     "kind": "sentence",
     "seed": false
   },
@@ -7590,7 +7590,12 @@
     "seed": false
   },
   {
-    "text": "We eat our chicken.",
+    "text": "We eat our cheese.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I want grapes.",
     "kind": "sentence",
     "seed": false
   },
@@ -7605,7 +7610,7 @@
     "seed": false
   },
   {
-    "text": "I eat my apple.",
+    "text": "I have my apple.",
     "kind": "sentence",
     "seed": false
   },
@@ -7615,7 +7620,7 @@
     "seed": false
   },
   {
-    "text": "We drink our milk.",
+    "text": "We have our milk.",
     "kind": "sentence",
     "seed": false
   },
@@ -7625,7 +7630,7 @@
     "seed": false
   },
   {
-    "text": "We eat our rice.",
+    "text": "We want soup.",
     "kind": "sentence",
     "seed": false
   },
@@ -7685,6 +7690,16 @@
     "seed": false
   },
   {
+    "text": "I eat two bananas.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many bananas do I eat?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I like my hat.",
     "kind": "sentence",
     "seed": false
@@ -7730,7 +7745,7 @@
     "seed": false
   },
   {
-    "text": "I see a boat.",
+    "text": "I have a shell.",
     "kind": "sentence",
     "seed": false
   },
@@ -7740,7 +7755,7 @@
     "seed": false
   },
   {
-    "text": "We see our crab.",
+    "text": "We find a crab.",
     "kind": "sentence",
     "seed": false
   },
@@ -7835,7 +7850,7 @@
     "seed": false
   },
   {
-    "text": "We fly our kite.",
+    "text": "I see my kite.",
     "kind": "sentence",
     "seed": false
   },
@@ -7845,7 +7860,7 @@
     "seed": false
   },
   {
-    "text": "We fly a kite.",
+    "text": "We like our ball.",
     "kind": "sentence",
     "seed": false
   },
@@ -7855,7 +7870,7 @@
     "seed": false
   },
   {
-    "text": "We read our book.",
+    "text": "We open our book.",
     "kind": "sentence",
     "seed": false
   },
@@ -7865,7 +7880,7 @@
     "seed": false
   },
   {
-    "text": "We eat a lemon.",
+    "text": "I want a cake.",
     "kind": "sentence",
     "seed": false
   },
@@ -8000,17 +8015,17 @@
     "seed": false
   },
   {
+    "text": "My ball is blue.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I play at school.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I read in the classroom.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "Where do I play?",
+    "text": "What color is my ball?",
     "kind": "sentence",
     "seed": false
   },
@@ -8035,7 +8050,7 @@
     "seed": false
   },
   {
-    "text": "I see one cat.",
+    "text": "My cat is black.",
     "kind": "sentence",
     "seed": false
   },
@@ -8045,12 +8060,17 @@
     "seed": false
   },
   {
+    "text": "What color is my cat?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "We like our cat.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I like my cat.",
+    "text": "I see my dog.",
     "kind": "sentence",
     "seed": false
   },
@@ -8060,12 +8080,17 @@
     "seed": false
   },
   {
-    "text": "This is a train.",
+    "text": "I have three dolls.",
     "kind": "sentence",
     "seed": false
   },
   {
     "text": "My shirt is green.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is a train.",
     "kind": "sentence",
     "seed": false
   }
