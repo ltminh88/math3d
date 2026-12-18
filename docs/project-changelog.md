@@ -9,7 +9,7 @@
   recorded clips for their new sentences.
 - Stages 39–57 (clothes, food, the beach, activities, the last reading extra and the
   bonus) carry 128 more own-written questions, each stage at least 30% on top of its
-  section's pack count, with recorded clips for their 159 new sentences.
+  section's pack count; clips for their new sentences are still to be recorded.
 
 ## 2026-12-17 — Save codes carry a slot for the Look Extra book
 

@@ -62,7 +62,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
   builder(48, 'I see a boat.', 'boat'),
   // Stage 49 (the beach, reading).
   builder(49, 'I see a shell.', 'shell'),
-  builder(49, 'We see our crab.', 'crab'),
+  builder(49, 'We find a crab.', 'crab'),
   builder(49, 'I have a snorkel.', 'snorkel'),
   builder(49, 'I like my shell.', 'shell'),
   read(
@@ -88,14 +88,14 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
   judge(51, 'This is a crab.', true, ['crab']),
   // Stage 52 (activities, first half).
   builder(52, 'I like my kite.', 'kite'),
-  builder(52, 'We fly our kite.', 'kite'),
+  builder(52, 'I see my kite.', 'kite'),
   builder(52, 'We make a kite.', 'kite'),
-  builder(52, 'We fly a kite.', 'kite'),
+  builder(52, 'We like our ball.', 'ball'),
   builder(52, 'I like my game.', 'game'),
   // Stage 53 (activities, reading).
-  builder(53, 'We read our book.', 'book'),
+  builder(53, 'We open our book.', 'book'),
   builder(53, 'We eat our cake.', 'cake'),
-  builder(53, 'We eat a lemon.', 'lemon'),
+  builder(53, 'I like my cake.', 'cake'),
   judge(53, 'I see two cakes.', true, ['cake', 'cake']),
   judge(53, 'I see three books.', true, ['book', 'book', 'book']),
   builder(53, 'I like my book.', 'book'),
@@ -151,10 +151,10 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
   builder(55, 'I see my ball.', 'ball'),
   read(
     55,
-    ['I play at school.', 'I read in the classroom.'],
-    'Where do I play?',
-    ['school', 'classroom', 'park'],
-    'school',
+    ['My ball is blue.', 'I play at school.'],
+    'What color is my ball?',
+    ['blue', 'red', 'green'],
+    'blue',
   ),
   read(
     55,
@@ -167,16 +167,16 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
   // Stage 56 (reading extra).
   read(
     56,
-    ['I see one cat.', 'I see two dogs.'],
-    'How many dogs do I see?',
-    ['two', 'one', 'three'],
-    'two',
+    ['My cat is black.', 'I see two dogs.'],
+    'What color is my cat?',
+    ['black', 'white', 'red'],
+    'black',
   ),
   builder(56, 'We like our cat.', 'cat'),
   builder(56, 'I see my dog.', 'dog'),
   // Stage 57 (bonus school trip).
   judge(57, 'I see three dogs.', true, ['dog', 'dog', 'dog']),
-  judge(57, 'This is a train.', false, ['boat']),
+  judge(57, 'This is a doll.', false, ['train']),
   read(
     57,
     ['I have two books.', 'I have three pencils.'],

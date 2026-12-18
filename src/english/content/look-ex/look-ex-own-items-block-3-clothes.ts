@@ -49,7 +49,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_CLOTHES: readonly LookExOwnEntry[] = [
   builder(39, 'I wear my dress.', 'dress'),
   builder(39, 'I see my shirt.', 'shirt'),
   builder(39, 'I see my shoes.', 'shoes'),
-  builder(39, 'We like our coat.', 'coat'),
+  builder(39, 'We like our socks.', 'socks'),
   // Stage 40 (clothes, reading).
   read(
     40,
