@@ -19,7 +19,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_2: readonly LookExOwnEntry[] = [
   builder(21, 'I have two eyes.', 'eye'),
   builder(21, 'I use my eyes.', 'eye'),
   builder(21, 'I see a small nose.', 'nose'),
-  builder(21, 'We have a big nose.', 'nose'),
+  builder(21, 'I have a big nose.', 'nose'),
   builder(21, 'I use my hands.', 'hand'),
   builder(21, 'We open our eyes.', 'eye'),
   builder(21, 'I see a big hand.', 'hand'),

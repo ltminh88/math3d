@@ -5811,13 +5811,13 @@
       "text": "I use my eyes.",
       "hash": "a860c01a48b3"
     },
-    "we-have-a-big-nose": {
-      "text": "We have a big nose.",
-      "hash": "f5f6add107bd"
-    },
     "i-like-my-nose": {
       "text": "I like my nose.",
       "hash": "f88885458abb"
+    },
+    "i-have-a-big-nose": {
+      "text": "I have a big nose.",
+      "hash": "d2643eb9374c"
     }
   }
 }
