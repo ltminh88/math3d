@@ -12,7 +12,7 @@ Anh đã chọn phương án (A) (Q144 = a).
 - Ngày: 2026-12-17
 - Mô tả: thêm level `look-ex` vào mã lưu mà máy cũ không âm thầm mất tiến độ. M3D1–M3D9 vẫn nhập y như cũ.
 - Priority: P1 trong plan (vùng an toàn dữ liệu, làm trước khung sách)
-- Implementation status: pending · Review status: pending
+- Implementation status: done (PR #346) · Review status: done
 - Owner: Muse PR (muse-min); reviewer soát. Effort: 1d
 
 ## Key Insights
@@ -54,10 +54,10 @@ save-code-importers.ts (hoặc file đang giữ bảng): thêm 10 → compactV10
 4. Test delta cho `look-ex`. Chạy cả nhóm test mã lưu và lưu trữ (vùng an toàn).
 
 ## Todo list
-- [ ] Commit tách codec, không đổi hành vi
-- [ ] Test đỏ M3D10 + fixture M3D9 thật
-- [ ] Payload v10, bảng importer
-- [ ] Test delta; PR
+- [x] Commit tách codec, không đổi hành vi
+- [x] Test đỏ M3D10 + fixture M3D9 thật
+- [x] Payload v10, bảng importer
+- [x] Test delta; PR
 
 ## Success Criteria
 - Mọi fixture cũ nhập ra giống hệt (so snapshot sâu); không có sao `look-ex` thì chuỗi export không đổi.
