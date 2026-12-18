@@ -80,7 +80,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_CLOTHES: readonly LookExOwnEntry[] = [
   // Stage 41 (clothes, second half).
   judge(41, 'These are my hats.', true, ['hat', 'hat']),
   judge(41, 'These are coats.', false, ['hat', 'hat']),
-  judge(41, 'These are our coats.', false, ['hat', 'hat']),
+  judge(41, 'We have these caps.', false, ['shirt', 'shirt']),
   judge(41, 'I see these shirts.', true, ['shirt', 'shirt']),
   judge(41, 'These are caps.', true, ['cap', 'cap']),
   judge(41, 'We see these caps.', false, ['coat', 'coat', 'coat']),

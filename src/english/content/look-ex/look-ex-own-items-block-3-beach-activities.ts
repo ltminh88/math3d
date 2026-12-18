@@ -122,7 +122,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
     'one',
   ),
   builder(54, 'We want a bike.', 'bike'),
-  builder(54, 'I have a kite.', 'kite'),
+  builder(54, 'I want a kite.', 'kite'),
   read(
     54,
     ['I like my bag.', 'My bag is red.'],
@@ -172,7 +172,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
     ['black', 'white', 'red'],
     'black',
   ),
-  builder(56, 'We open our game.', 'game'),
+  builder(56, 'We play our game.', 'game'),
   read(
     56,
     ['My kite is red.', 'My book is blue.'],

@@ -86,7 +86,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_FOOD: readonly LookExOwnEntry[] = [
     44,
     ['We have three cakes.', 'I have one apple.'],
     'How many cakes do we have?',
-    ['three', 'one', 'two'],
+    ['one', 'three', 'two'],
     'three',
   ),
   // Stage 45 (food, second half).
