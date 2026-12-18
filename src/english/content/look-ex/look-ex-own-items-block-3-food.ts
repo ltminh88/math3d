@@ -121,7 +121,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_FOOD: readonly LookExOwnEntry[] = [
     'one',
   ),
   // Stage 47 (clothes and food review).
-  judge(47, 'These are shirts.', true, ['shirt', 'shirt']),
+  judge(47, 'These are pencils.', true, ['pencil', 'pencil']),
   builder(47, 'I want my shirt.', 'shirt'),
   read(
     47,

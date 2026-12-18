@@ -7375,7 +7375,7 @@
     "seed": false
   },
   {
-    "text": "These are hats.",
+    "text": "These are puzzles.",
     "kind": "sentence",
     "seed": false
   },
@@ -7390,12 +7390,17 @@
     "seed": false
   },
   {
+    "text": "These are guitars.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "These are coats.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "The dog can run.",
+    "text": "The dog can swim.",
     "kind": "sentence",
     "seed": false
   },
@@ -7410,12 +7415,17 @@
     "seed": false
   },
   {
-    "text": "The cow can walk.",
+    "text": "These are windows.",
     "kind": "sentence",
     "seed": false
   },
   {
     "text": "The duck can talk.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are robots.",
     "kind": "sentence",
     "seed": false
   },
@@ -7660,6 +7670,11 @@
     "seed": false
   },
   {
+    "text": "These are pencils.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I want my shirt.",
     "kind": "sentence",
     "seed": false
@@ -7800,7 +7815,7 @@
     "seed": false
   },
   {
-    "text": "These are turtles.",
+    "text": "These are rabbits.",
     "kind": "sentence",
     "seed": false
   },
@@ -7811,6 +7826,11 @@
   },
   {
     "text": "We see our boat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are turtles.",
     "kind": "sentence",
     "seed": false
   },
@@ -7876,6 +7896,11 @@
   },
   {
     "text": "I want a cake.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are balloons.",
     "kind": "sentence",
     "seed": false
   },
@@ -8070,12 +8095,17 @@
     "seed": false
   },
   {
-    "text": "These are trains.",
+    "text": "These are drums.",
     "kind": "sentence",
     "seed": false
   },
   {
     "text": "My shirt is green.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are planes.",
     "kind": "sentence",
     "seed": false
   }
