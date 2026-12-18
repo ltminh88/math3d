@@ -1,5 +1,11 @@
 # Project changelog
 
+## 2026-12-19 — The repeat meter and the docs cover the extra book
+
+- The English repeat meter now reports all four books, the extra book with all 57
+  stages, and the standing docs describe the fourth book, its pack and its save-code
+  slot. No game behaviour changes.
+
 ## 2026-12-18 — Own-written questions join the Look Extra book
 
 - Extra-book rounds can now draw a question written for that stage and slot when no pack
