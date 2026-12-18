@@ -2,6 +2,14 @@ import { describe, expect, it } from 'vitest';
 import type { LookExOwnEntry } from './look-ex-own-item-types';
 import { expectOwnItemSentenceRules } from './look-ex-own-items-test-helpers';
 
+const builder = (stage: number, sentence: string, word: string): LookExOwnEntry => ({
+  stage,
+  skillId: 'en-lwb-sentence-builder',
+  kind: 'sentence-builder',
+  sentence,
+  word,
+});
+
 describe('extra-book own-written generator rules', () => {
   it.each([
     {
@@ -115,6 +123,21 @@ describe('extra-book own-written generator rules', () => {
     expect(() => expectOwnItemSentenceRules(entries)).toThrow(/alike/);
   });
 
+  it('a builder sentence does not repeat a bank sentence in number or plural', () => {
+    const entry = builder(21, 'We wash two hands.', 'hand');
+    expect(() => expectOwnItemSentenceRules([entry])).toThrow(/generator bank/);
+  });
+
+  it('two new builder sentences do not differ only in number or plural', () => {
+    const entries = [builder(21, 'I like my ear.', 'ear'), builder(23, 'We like two ears.', 'ear')];
+    expect(() => expectOwnItemSentenceRules(entries)).toThrow(/alike/);
+  });
+
+  it('a new builder sentence is not alike a written sentence of another stage', () => {
+    const entry = builder(23, 'I wash my ear.', 'ear');
+    expect(() => expectOwnItemSentenceRules([entry])).toThrow(/alike/);
+  });
+
   it('one stage holds no two builder sentences with the same verb and picture', () => {
     const entries: LookExOwnEntry[] = [
       {
@@ -152,11 +175,13 @@ describe('extra-book own-written generator rules', () => {
       stage: 34,
       skillId: 'en-lwb-true-false',
       kind: 'true-false',
-      sentence: 'The cow can fly.',
+      sentence: 'The cat can fly.',
       answer: true,
-      pictureWords: ['cow'],
+      pictureWords: ['cat'],
     };
-    expect(() => expectOwnItemSentenceRules([entry])).toThrow(/ability/);
+    expect(() => expectOwnItemSentenceRules([entry])).toThrow(
+      /names an animal in the ability table/,
+    );
   });
 
   it('a can sentence keeps the animal ability table', () => {

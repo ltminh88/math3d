@@ -1,8 +1,10 @@
 // Diversity rules for own-written sentence-builder entries, shared by every block: a
 // written builder sentence must be a new question, not the generator bank's sentence in
 // other pronouns, not another written sentence in other pronouns, and one stage must not
-// ask the same verb about the same picture twice. Pronouns (I/We) and the small words
-// my/our/the/a/an count as the same word when two sentences are compared.
+// ask the same verb about the same picture twice. When two sentences are compared, the
+// pronouns I/We count as one word; my/our/the/a/an and the number words one to ten are
+// dropped, and a plural noun counts as its singular, so the same question in another
+// count is not a new question.
 import { expect } from 'vitest';
 import { BUILDER_SENTENCES } from '../look-wb/look-wb-builder-sentences';
 import { wordsOf } from '../look-wb/look-wb-sentence-words';
@@ -11,14 +13,38 @@ import { LOOK_EX_OWN_ITEMS } from './look-ex-own-items';
 
 type BuilderEntry = Extract<LookExOwnEntry, { kind: 'sentence-builder' }>;
 
-/** The sentence with I/We and my/our/the/a/an folded to one word each. */
+const DROPPED = new Set([
+  'my',
+  'our',
+  'the',
+  'a',
+  'an',
+  'one',
+  'two',
+  'three',
+  'four',
+  'five',
+  'six',
+  'seven',
+  'eight',
+  'nine',
+  'ten',
+]);
+
+/** A plural noun as its singular: hands → hand, noses → nose, boxes → box. */
+function singular(word: string): string {
+  if (word.length > 4 && word.endsWith('ies')) return `${word.slice(0, -3)}y`;
+  if (/(?:x|z|ch|sh)es$/.test(word)) return word.slice(0, -2);
+  if (word.length > 3 && word.endsWith('s') && !/(?:ss|is|us)$/.test(word))
+    return word.slice(0, -1);
+  return word;
+}
+
+/** The sentence folded for comparison, as the header describes. */
 export function foldedBuilderSentence(sentence: string): string {
   return wordsOf(sentence)
-    .map((word) => {
-      if (word === 'i' || word === 'we') return 'i';
-      if (['my', 'our', 'the', 'a', 'an'].includes(word)) return 'the';
-      return word;
-    })
+    .filter((word) => !DROPPED.has(word))
+    .map((word) => singular(word === 'i' || word === 'we' ? 'i' : word))
     .join(' ');
 }
 

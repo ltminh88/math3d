@@ -5659,10 +5659,6 @@
       "text": "Y is for yo-yo.",
       "hash": "314b55f583ba"
     },
-    "we-wash-our-faces": {
-      "text": "We wash our faces.",
-      "hash": "75d4b0f9d7bd"
-    },
     "i-have-two-eyes": {
       "text": "I have two eyes.",
       "hash": "c07306502938"
@@ -5690,10 +5686,6 @@
     "i-see-my-hand": {
       "text": "I see my hand.",
       "hash": "5bcd30b8deb9"
-    },
-    "we-have-small-noses": {
-      "text": "We have small noses.",
-      "hash": "664f46e058d5"
     },
     "the-eye-is-brown": {
       "text": "The eye is brown.",
@@ -5747,10 +5739,6 @@
       "text": "I see two arms.",
       "hash": "8e9854dcd6a2"
     },
-    "we-see-our-faces": {
-      "text": "We see our faces.",
-      "hash": "f313910cfad6"
-    },
     "the-ear-is-pink": {
       "text": "The ear is pink.",
       "hash": "555b08e61895"
@@ -5803,10 +5791,6 @@
       "text": "The eye is green.",
       "hash": "732265f8f1a6"
     },
-    "we-wash-two-hands": {
-      "text": "We wash two hands.",
-      "hash": "277ca310272c"
-    },
     "i-use-my-hands": {
       "text": "I use my hands.",
       "hash": "161555a9038d"
@@ -5818,6 +5802,22 @@
     "we-see-small-ears": {
       "text": "We see small ears.",
       "hash": "964f50229916"
+    },
+    "i-like-my-face": {
+      "text": "I like my face.",
+      "hash": "8a5ed317db1d"
+    },
+    "i-use-my-eyes": {
+      "text": "I use my eyes.",
+      "hash": "a860c01a48b3"
+    },
+    "we-have-a-big-nose": {
+      "text": "We have a big nose.",
+      "hash": "f5f6add107bd"
+    },
+    "i-like-my-nose": {
+      "text": "I like my nose.",
+      "hash": "f88885458abb"
     }
   }
 }

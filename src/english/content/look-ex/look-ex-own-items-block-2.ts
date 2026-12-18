@@ -15,11 +15,11 @@ const builder = (stage: number, sentence: string, word: string): LookExOwnEntry 
 
 export const LOOK_EX_OWN_ITEMS_BLOCK_2: readonly LookExOwnEntry[] = [
   // Stage 21 (body words, first half).
-  builder(21, 'We wash our faces.', 'face'),
+  builder(21, 'I like my face.', 'face'),
   builder(21, 'I have two eyes.', 'eye'),
-  builder(21, 'We see our faces.', 'face'),
+  builder(21, 'I use my eyes.', 'eye'),
   builder(21, 'I see a small nose.', 'nose'),
-  builder(21, 'We wash two hands.', 'hand'),
+  builder(21, 'We have a big nose.', 'nose'),
   builder(21, 'I use my hands.', 'hand'),
   builder(21, 'We open our eyes.', 'eye'),
   builder(21, 'I see a big hand.', 'hand'),
@@ -76,7 +76,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_2: readonly LookExOwnEntry[] = [
   },
   // Stage 23 (body words, second half).
   builder(23, 'I see my hand.', 'hand'),
-  builder(23, 'We have small noses.', 'nose'),
+  builder(23, 'I like my nose.', 'nose'),
   builder(23, 'We have two arms.', 'arm'),
   builder(23, 'I see my face.', 'face'),
   builder(23, 'I see two arms.', 'arm'),

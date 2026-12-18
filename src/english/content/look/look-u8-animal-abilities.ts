@@ -1,5 +1,6 @@
-// What each U8 pattern animal clearly can and clearly can't do, as a child
-// would judge it. A verb in neither list is unclear (a horse can swim, a bird
+// What each animal in the U8 patterns and the own-written extra-book items clearly
+// can and clearly can't do, as a child would judge it. A verb in neither list is
+// unclear (a horse can swim, a bird
 // can talk if it is a parrot) and is never offered as a wrong fill option.
 import type { LookPatternSentence } from './look-patterns';
 
