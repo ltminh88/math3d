@@ -88,5 +88,5 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_16_20: readonly LookExOwnEntry[] =
   builder(20, 'I like my computer.', 'computer'),
   builder(20, 'I love my bike.', 'bike'),
   builder(20, 'We see our friends.', 'friend'),
-  builder(20, 'We need a computer.', 'computer'),
+  builder(20, 'I use my computer.', 'computer'),
 ];

@@ -3,8 +3,7 @@ import { LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_1_10 } from './look-ex-own-items-block
 import { LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_11_20 } from './look-ex-own-items-block-1-stages-11-20';
 import { expectOwnItemTargets } from './look-ex-own-items-test-helpers';
 
-// Four sections hold one more pack item than their targets were set from, so
-// their own-written floors rise by one each: ceil(0.3 × the section count).
+// These four sections need ceil(0.3 × N) own-written items: N = 17, 22, 28 and 23.
 const TARGETS: Readonly<Record<number, number>> = { 9: 6, 14: 7, 19: 9, 20: 7 };
 
 describe('extra-book own-written items, topped-up stages', () => {
