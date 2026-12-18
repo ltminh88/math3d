@@ -8,6 +8,7 @@ import {
   COLOR_BY_TEXT_UNITS,
   NUMBER_PICTURES_STAGES,
   PICTURE_FILL_UNITS,
+  VALUE_CHECK_UNITS,
 } from './look-wb-kind-support';
 import { lookWordsSkill } from './look-wb-known-words';
 import type { LookWbStageRow } from './look-wb-stage-table';
@@ -42,6 +43,15 @@ const canNumberPictures = (stage: number): boolean =>
 
 const hasPictureFill = (unit: number): boolean => PICTURE_FILL_UNITS.includes(unit);
 
+/** A scheduled lesson's last round: the pack's sentence and clip with three drawn scenes.
+ * The game cannot write that sentence itself, so own play builds a sentence as before. */
+const valueCheck = (unit: number): EnglishScriptSlot => ({
+  skillId: 'en-lwb-value-check',
+  kind: 'value-check',
+  valueCheckUnit: unit,
+  ownFallback: { skillId: 'en-lwb-sentence-builder', kind: 'sentence-builder' },
+});
+
 /** The Starter: numbers, colors and greetings from the LOOK Starter words. */
 const STARTER_SCRIPT: readonly EnglishScriptSlot[] = [
   slot('en-look-starter-numbers', 'listen-pick-picture'),
@@ -59,7 +69,8 @@ const STARTER_SCRIPT: readonly EnglishScriptSlot[] = [
  * true/false round goes to place-sticker (a new form only replaces a duplicated old one).
  * L3 numbers a story from stage 6 (before that, spelling), then color-by-text takes the
  * sentence-match round where the unit teaches a thing to color. L5: first letter U1–U6,
- * spelling U7–U12.
+ * spelling U7–U12. The last round is the pack's value check in the nine scheduled units
+ * (the sentence builder stays its own fallback), the builder itself in the other three.
  */
 function lessonScript(unit: number, stage: number): EnglishScriptSlot[] {
   const words = lookWordsSkill(unit);
@@ -73,7 +84,7 @@ function lessonScript(unit: number, stage: number): EnglishScriptSlot[] {
     COLOR_BY_TEXT_UNITS.includes(unit) ? COLOR_BY_TEXT : SENTENCE_MATCH,
     TRUE_FALSE,
     unit <= 6 ? FIRST_LETTER : SPELL,
-    BUILDER,
+    VALUE_CHECK_UNITS.includes(unit) ? valueCheck(unit) : BUILDER,
   ];
 }
 

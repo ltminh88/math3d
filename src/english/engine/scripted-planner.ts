@@ -18,6 +18,7 @@ export function createScriptedPlanner(script: readonly EnglishScriptSlot[]): Ite
         ...(slot.pictureFill ? { pictureFill: true } : {}),
         ...(slot.trueFalseLayout ? { trueFalseLayout: slot.trueFalseLayout } : {}),
         ...(slot.ownFallback ? { ownFallback: slot.ownFallback } : {}),
+        ...(slot.valueCheckUnit ? { valueCheckUnit: slot.valueCheckUnit } : {}),
       };
     },
   };

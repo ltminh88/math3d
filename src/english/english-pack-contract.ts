@@ -4,17 +4,14 @@
 // against them now. No passphrase or secret lives here — only the env var name.
 import { ENGLISH_BOOKS } from './english-books';
 import {
-  casePairOk,
-  colorByTextOk,
   isNonEmptyString,
   isRecord,
   isStringArray,
   matchPairsVariantOk,
   orderWordsVariantOk,
   pictureFillOk,
-  placeStickerOk,
-  sentenceBuilderOk,
-  wordSearchOk,
+  SHAPE_ONLY_CHECKS,
+  valueCheckOk,
 } from './english-pack-shape-checks';
 import type { EnglishBookId, EnglishItem, EnglishPack } from './english-types';
 
@@ -54,7 +51,7 @@ function isPictureChoice(v: unknown): boolean {
   return isRecord(v) && isNonEmptyString(v.word) && isNonEmptyString(v.picture);
 }
 
-function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishItem {
+function isEnglishItem(v: unknown, skillIds: readonly string[], book: string): v is EnglishItem {
   if (!isRecord(v)) return false;
   if (typeof v.skillId !== 'string' || !skillIds.includes(v.skillId)) return false;
   if (v.source !== 'own' && v.source !== 'pack') return false;
@@ -152,15 +149,13 @@ function isEnglishItem(v: unknown, skillIds: readonly string[]): v is EnglishIte
       return v.order.some((picture, place) => picture !== place);
     }
     case 'word-search':
-      return wordSearchOk(v);
     case 'sentence-builder':
-      return sentenceBuilderOk(v);
     case 'place-sticker':
-      return placeStickerOk(v);
     case 'color-by-text':
-      return colorByTextOk(v);
     case 'case-pair':
-      return casePairOk(v);
+      return SHAPE_ONLY_CHECKS[v.kind](v);
+    case 'value-check':
+      return valueCheckOk(v, book);
     default:
       return false;
   }
@@ -180,7 +175,7 @@ export function isEnglishPack(value: unknown): value is EnglishPack {
   if (typeof raw !== 'string' || !Object.hasOwn(ENGLISH_BOOKS, raw)) return false;
   const book = raw as EnglishBookId;
   const skillIds: readonly string[] = ENGLISH_BOOKS[book].skillIds;
-  if (!Array.isArray(value.items) || !value.items.every((i) => isEnglishItem(i, skillIds)))
+  if (!Array.isArray(value.items) || !value.items.every((i) => isEnglishItem(i, skillIds, book)))
     return false;
   const stages = ENGLISH_BOOKS[book].stages;
   const inBook = (s: unknown) =>

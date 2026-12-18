@@ -5,6 +5,7 @@
 // place-sticker and color-by-text keep the wrong first tap's index, else the wrong
 // second tap's index offset past the first row, so the two halves never share an index).
 import type { EnglishItem } from '../english-types';
+import { valueCheckAnswer } from './items/value-check-item';
 import { wordSearchEnds } from './word-search-grid';
 
 export type EnglishAttempt =
@@ -23,7 +24,8 @@ export type EnglishAttempt =
   | { kind: 'sentence-builder'; cards: readonly string[] }
   | { kind: 'place-sticker'; sticker: number; place: number }
   | { kind: 'color-by-text'; color: number; object: number }
-  | { kind: 'case-pair'; index: number };
+  | { kind: 'case-pair'; index: number }
+  | { kind: 'value-check'; index: number };
 
 /** The ✓ button is choice 0, the ✗ button choice 1 (the recorder's wrong-pick index). */
 const trueFalseIndex = (value: boolean): number => (value ? 0 : 1);
@@ -165,6 +167,11 @@ export function checkAnswer(item: EnglishItem, attempt: EnglishAttempt): Checked
     case 'case-pair': {
       if (attempt.kind !== 'case-pair') throw new Error('checkAnswer: kind mismatch');
       const correct = attempt.index === item.answer;
+      return { correct, wrongPickIndex: correct ? null : attempt.index };
+    }
+    case 'value-check': {
+      if (attempt.kind !== 'value-check') throw new Error('checkAnswer: kind mismatch');
+      const correct = attempt.index === valueCheckAnswer(item);
       return { correct, wrongPickIndex: correct ? null : attempt.index };
     }
   }

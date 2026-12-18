@@ -124,6 +124,28 @@ export interface CasePairItem {
   readonly answer: number;
 }
 
+/**
+ * Read and hear one sentence, then tap the one of three drawn scenes that goes with it.
+ * The sentence, its gloss and its clip come only from the passphrase pack, one item per
+ * scheduled unit (`key` and `clipId` name that unit; `clip` is base64 audio data). The
+ * scenes are the game's own drawings and never travel in the pack: `scenes` (three neutral
+ * scene codes) and `answer` exist only once a play has drawn them, so an item without them
+ * is the pack item as it arrived and cannot be answered yet.
+ */
+export interface ValueCheckItem {
+  readonly kind: 'value-check';
+  readonly skillId: EnglishSkillId;
+  readonly source: EnglishItemSource;
+  readonly key: string;
+  readonly unit: number;
+  readonly sentence: string;
+  readonly gloss: string;
+  readonly clipId: string;
+  readonly clip: string;
+  readonly scenes?: readonly string[];
+  readonly answer?: number;
+}
+
 /** A true/false card: one picture ("It's a kite.") or a row ("There are three cows."). */
 export type TrueFalseLayout = 'single' | 'row';
 
@@ -142,4 +164,10 @@ export interface EnglishScriptSlot {
    * skill + kind instead, still recording under the slot's skill.
    */
   readonly ownFallback?: { readonly skillId: EnglishSkillId; readonly kind: EnglishItemKind };
+  /**
+   * A value-check round names its unit: the stage gate lets a pack item from an earlier
+   * stage fill a later round, and this kind has exactly one item per unit, so only that
+   * unit's item may take the slot.
+   */
+  readonly valueCheckUnit?: number;
 }

@@ -45,6 +45,9 @@ export function itemTexts(item: EnglishItem): string[] {
     case 'case-pair':
       // The key word is the phonics teaching word for the letter, not a LOOK unit word.
       return [item.prompt];
+    case 'value-check':
+      // Pack text, never generated: the known-words check must not read it.
+      return [];
     default:
       return [];
   }
@@ -175,6 +178,13 @@ export function oneAnswerProblems(item: EnglishItem): string[] {
       need(item.choices.length === 4, 'not 4 letters');
       need(distinct(item.choices), 'two letters are the same');
       need(item.choices[item.answer] === item.letter, 'answer is not the target letter');
+      break;
+    }
+    case 'value-check': {
+      const scenes = item.scenes ?? [];
+      need(scenes.length === 3, 'not 3 scenes');
+      need(distinct(scenes), 'two scenes are the same');
+      need(scenes[item.answer as number] !== undefined, 'answer is not one of the scenes');
       break;
     }
     default:

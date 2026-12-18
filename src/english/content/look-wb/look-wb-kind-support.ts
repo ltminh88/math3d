@@ -32,3 +32,11 @@ export const CASE_PAIR_REVIEW_STAGES: readonly number[] = [4, 7, 10];
 
 /** Number-the-pictures: first picture-story stage to the last. */
 export const NUMBER_PICTURES_STAGES = { first: 6, last: LOOK_WB_LAST_STAGE } as const;
+
+/**
+ * Units whose lesson ends with the pack's value-check round instead of the sentence builder
+ * (the owner's approved exception to the conditional-replacement rule: the builder held that
+ * round alone). The other lessons, the Starter, the reviews and the Starters stages keep
+ * their scripts, and a scheduled lesson without a pack item still builds a sentence.
+ */
+export const VALUE_CHECK_UNITS: readonly number[] = [1, 2, 3, 5, 6, 7, 9, 10, 11];

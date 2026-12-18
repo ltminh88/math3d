@@ -16,7 +16,18 @@ export const MIN_LEAK_LENGTH = 12;
 /** Minimum length for a pack string with a space (a phrase or sentence). */
 export const MIN_SPACED_LEAK_LENGTH = 8;
 export const PACK_FUNCTION_PATH = 'api/english-pack.mjs';
-const METADATA_KEYS = new Set(['kind', 'skillId', 'source', 'case', 'picture', 'pictures']);
+// `key` and `clipId` are a value-check item's identifiers, which the bundle builds the way
+// it builds picture keys; its sentence, gloss and clip data stay in the scan.
+const METADATA_KEYS = new Set([
+  'kind',
+  'skillId',
+  'source',
+  'case',
+  'picture',
+  'pictures',
+  'key',
+  'clipId',
+]);
 const WORD_ARRAY_KEYS = new Set(['words', 'sentence', 'text', 'lines']);
 
 /** Content strings of `value` (and joined string arrays); JSON forms of word arrays into `jsonOut`. */

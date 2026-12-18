@@ -8,6 +8,7 @@ import type { EnglishItem, EnglishItemKind, EnglishSkillId, EnglishUnit } from '
 import { englishItemFingerprint } from './english-item-fingerprint';
 import { generateItem, type ItemVariant } from './item-generators';
 import type { PlannedRound } from './item-planner';
+import { withValueCheckScenes } from './items/value-check-item';
 import { drawLookExOwnItem } from './look-ex-own-item-draw';
 
 /**
@@ -64,4 +65,13 @@ export function freshPlannedItem(
     trueFalseLayout: planned.trueFalseLayout,
   };
   return freshEnglishItem(own.skillId, own.kind, tier, unit, rng, variant, seen);
+}
+
+/**
+ * A pack item as this play shows it. Every kind arrives complete except value-check, whose
+ * scenes are the game's own drawings: the round draws three of them here, once per play, so
+ * a replay of the same lesson seldom shows the same three. The stored item stays untouched.
+ */
+export function playablePackItem(item: EnglishItem, rng: Rng): EnglishItem {
+  return item.kind === 'value-check' ? withValueCheckScenes(item, rng) : item;
 }

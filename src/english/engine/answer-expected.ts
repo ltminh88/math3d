@@ -1,6 +1,7 @@
 // What the current item expects, in the terms a spec taps (test hook). Split from
 // answer-check.ts so each kind adds its case here without growing the checker.
 import type { EnglishItem } from '../english-types';
+import { valueCheckAnswer } from './items/value-check-item';
 import { wordSearchEnds } from './word-search-grid';
 
 /** What the current item expects, in the terms a spec taps (test hook). */
@@ -20,7 +21,8 @@ export type EnglishExpected =
   | { kind: 'sentence-builder'; cards: readonly string[] }
   | { kind: 'place-sticker'; sticker: number; place: number }
   | { kind: 'color-by-text'; color: number; object: number }
-  | { kind: 'case-pair'; index: number };
+  | { kind: 'case-pair'; index: number }
+  | { kind: 'value-check'; index: number };
 
 export function expectedOf(item: EnglishItem): EnglishExpected {
   switch (item.kind) {
@@ -62,5 +64,7 @@ export function expectedOf(item: EnglishItem): EnglishExpected {
       return { kind: 'color-by-text', color: item.answerColor, object: item.answerObject };
     case 'case-pair':
       return { kind: 'case-pair', index: item.answer };
+    case 'value-check':
+      return { kind: 'value-check', index: valueCheckAnswer(item) };
   }
 }

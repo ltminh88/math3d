@@ -60,6 +60,10 @@ export const ENGLISH_KIND_TRAITS: Readonly<Record<EnglishItemKind, EnglishKindTr
     // The speaker reads the prompt; a hint says the letter's key word, then lights the
     // right small letter. Two wrong picks show the answer.
     'case-pair': { ...PLAIN, helpOnceOnRung1: true, revealAfterMisses: 2 },
+    // The run speaker stays off: the board's own button plays the pack clip, so the pack
+    // sentence never reaches the clip maps or Web Speech. A hint replays the clip, then
+    // lights the scene; two wrong scenes show the answer.
+    'value-check': { ...PLAIN, speakPrompt: false, helpOnceOnRung1: true, revealAfterMisses: 2 },
   });
 
 export function kindTraits(kind: EnglishItemKind): EnglishKindTraits {
@@ -85,7 +89,8 @@ export function placedTilesForTier(item: EnglishItem, placed: number): number {
     item.kind === 'word-search' ||
     item.kind === 'place-sticker' ||
     item.kind === 'color-by-text' ||
-    item.kind === 'case-pair';
+    item.kind === 'case-pair' ||
+    item.kind === 'value-check';
   return counts ? placed : 0;
 }
 

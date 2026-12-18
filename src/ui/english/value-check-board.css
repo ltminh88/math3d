@@ -1,0 +1,167 @@
+/* Value-check board: the sentence big, its gloss small under it, the clip button and three
+   drawn scenes in one row, then "Kiểm tra". Every scene is a big tap target (never under
+   64 px), a wrong pick shows ✗ and shakes gently so color is never the only cue, and the
+   selected scene keeps a thick ring and a ✓. A revealed scene uses a neutral dashed blue,
+   not the green of a solved one. */
+.english-widget[data-kind="value-check"] {
+  max-width: 680px;
+}
+
+.english-vc-sentence {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.english-vc-gloss {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0.82;
+}
+
+.english-vc-listen {
+  display: block;
+  min-height: 48px;
+  margin: 8px auto 0;
+}
+
+.english-vc-scenes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(64px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.english-vc-scene {
+  position: relative;
+  display: block;
+  min-width: 64px;
+  min-height: 64px;
+  padding: 4px;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.english-vc-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.english-vc-scene.selected {
+  border-color: var(--gold-deep);
+  background: #ffe9a8;
+  box-shadow: inset 0 0 0 3px var(--gold-deep);
+}
+
+.english-vc-scene.selected::after {
+  content: "✓";
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #fff6e0;
+  color: var(--gold-deep);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.english-vc-scene.wrong {
+  border-color: #c05050;
+  background: #f6d9d9;
+}
+
+.english-vc-scene.wrong::after {
+  content: "✗";
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #fff6e0;
+  color: #9a3333;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.english-vc-scene.correct {
+  border-color: #4c9a4c;
+  background: #dff0d2;
+}
+
+.english-vc-scene.revealed {
+  border-color: #3b6ea8;
+  border-style: dashed;
+  background: #e3edf8;
+}
+
+.english-vc-scene.hinted {
+  outline: 4px solid var(--gold-deep);
+  outline-offset: 2px;
+}
+
+.english-vc-status {
+  margin: 8px 0 0;
+  text-align: center;
+}
+
+@keyframes english-vc-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.english-vc-scene.pulse {
+  animation: english-vc-pulse 0.45s ease-in-out 3;
+}
+
+@keyframes english-vc-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.english-vc-scene.shake {
+  animation: english-vc-shake 0.3s ease-in-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .english-vc-scene.pulse {
+    animation: none;
+  }
+  .english-vc-scene.shake {
+    animation: none;
+  }
+}
+
+.english-widget .english-check.english-vc-check {
+  min-width: 160px;
+  min-height: 64px;
+  font-size: 22px;
+}
