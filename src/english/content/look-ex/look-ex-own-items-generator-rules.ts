@@ -151,7 +151,7 @@ export function expectGeneratorRules(entry: LookExOwnEntry): void {
           COLOR_WORDS.includes(word) ||
           NUMBER_WORDS.includes(word) ||
           TRUE_FALSE_GLUE.includes(word) ||
-          i === canAt + 1;
+          (canAt >= 0 && i === canAt + 1);
         expect(
           allowed,
           `${at} "${entry.sentence}" names only true/false objects, not "${word}"`,

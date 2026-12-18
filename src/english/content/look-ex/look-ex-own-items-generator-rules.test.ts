@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { LookExOwnEntry } from './look-ex-own-item-types';
+import { expectGeneratorRules } from './look-ex-own-items-generator-rules';
 import { expectOwnItemSentenceRules } from './look-ex-own-items-test-helpers';
 
 const builder = (stage: number, sentence: string, word: string): LookExOwnEntry => ({
@@ -57,6 +58,19 @@ describe('extra-book own-written generator rules', () => {
     };
     expect(() => expectOwnItemSentenceRules([entry])).toThrow(/"zoo"/);
   });
+
+  it('a true/false sentence checks its first word without a can claim', () => {
+    const entry: LookExOwnEntry = {
+      stage: 30,
+      skillId: 'en-lwb-true-false',
+      kind: 'true-false',
+      sentence: 'Parks are here.',
+      answer: false,
+      pictureWords: ['school'],
+    };
+    expect(() => expectGeneratorRules(entry)).toThrow(/names only true\/false objects/);
+  });
+
   it('a true true/false sentence names a pictured object', () => {
     const entry: LookExOwnEntry = {
       stage: 30,
