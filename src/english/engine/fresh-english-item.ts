@@ -53,9 +53,10 @@ export function freshPlannedItem(
   rng: Rng,
   seen: readonly number[],
 ): FreshEnglishItem {
+  const own = planned.ownFallback ?? planned;
   const variant = {
     pictureFill: planned.pictureFill === true,
     trueFalseLayout: planned.trueFalseLayout,
   };
-  return freshEnglishItem(planned.skillId, planned.kind, tier, unit, rng, variant, seen);
+  return freshEnglishItem(own.skillId, own.kind, tier, unit, rng, variant, seen);
 }

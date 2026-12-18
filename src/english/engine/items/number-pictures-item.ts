@@ -5,6 +5,7 @@
 // "Then …" for each later step.
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import { lookWordByName } from '../../content/look/look-units';
+import { contentStageOf } from '../../content/look-ex/look-ex-stage-table';
 import {
   PICTURE_STORIES,
   type PictureStoryStep,
@@ -46,9 +47,9 @@ export function numberPicturesItem(
   unit: EnglishUnit,
   rng: Rng,
 ): EnglishItem {
-  const maxSteps = unit.stage <= SHORT_STORY_LAST_STAGE ? 3 : 4;
+  const maxSteps = contentStageOf(unit) <= SHORT_STORY_LAST_STAGE ? 3 : 4;
   const stories = PICTURE_STORIES.filter(
-    (story) => story.minStage <= unit.stage && story.steps.length <= maxSteps,
+    (story) => story.minStage <= contentStageOf(unit) && story.steps.length <= maxSteps,
   );
   if (stories.length === 0) {
     throw new Error(`number-pictures: no picture story for workbook stage ${unit.stage}`);

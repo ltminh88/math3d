@@ -4,6 +4,7 @@
 // sentence about its own unit.
 import { pick, type Rng } from '../../../learning/seeded-rng';
 import { lookWordByName } from '../../content/look/look-units';
+import { contentStageOf } from '../../content/look-ex/look-ex-stage-table';
 import { BUILDER_SENTENCES } from '../../content/look-wb/look-wb-builder-sentences';
 import { lessonDrawPool } from '../../content/look-wb/look-wb-item-rules';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
@@ -13,7 +14,7 @@ export function sentenceBuilderItem(
   unit: EnglishUnit,
   rng: Rng,
 ): EnglishItem {
-  const pool = BUILDER_SENTENCES.filter((entry) => entry.minStage <= unit.stage);
+  const pool = BUILDER_SENTENCES.filter((entry) => entry.minStage <= contentStageOf(unit));
   if (pool.length === 0) {
     throw new Error(`sentence-builder: no sentence for workbook stage ${unit.stage}`);
   }

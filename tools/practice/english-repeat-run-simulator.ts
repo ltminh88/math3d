@@ -20,6 +20,7 @@ import { mulberry32, type Rng } from '../../src/learning/seeded-rng';
 import { type SkillTier, skillTierOf } from '../../src/learning/skill-tiers';
 import { ISLAND_LEGACY_STAGES } from '../../src/levels/island/island-stage-plan';
 import { LOOK_LEGACY_STAGES } from '../../src/levels/look/look-stage-plan';
+import { LOOK_EX_STAGES } from '../../src/levels/look-ex/look-ex-stage-plan';
 import { LOOK_WB_STAGES } from '../../src/levels/look-wb/look-wb-stage-plan';
 import { earlierSkillIds, stageMapSkills, unitForSkill } from '../../src/ui/english/english-run';
 import { advanceAttemptsCorrect, REPEAT_SEED, syntheticStats } from './repeat-metrics';
@@ -36,11 +37,13 @@ export interface EnglishDrawInput {
 export type EnglishDraw = (input: EnglishDrawInput) => EnglishItem;
 
 /** The game's draw before E2: one `generateItem` per round, `seen` ignored. */
-export const generateDraw: EnglishDraw = ({ planned, tier, unit, rng }) =>
-  generateItem(planned.skillId, planned.kind, tier, unit, rng, {
-    pictureFill: planned.pictureFill === true,
+export const generateDraw: EnglishDraw = ({ planned, tier, unit, rng }) => {
+  const own = planned.ownFallback ?? planned;
+  return generateItem(own.skillId, own.kind, tier, unit, rng, {
+    pictureFill: planned.ownFallback ? false : planned.pictureFill === true,
     trueFalseLayout: planned.trueFalseLayout,
   });
+};
 
 /** The game's draw since E2 (`english-run-round.ts`): re-rolls what `seen` holds. */
 export const freshDraw: EnglishDraw = ({ planned, tier, unit, rng, seen }) =>
@@ -51,6 +54,7 @@ const LEGACY_STAGES: Readonly<Record<EnglishBookId, number>> = {
   cec: ISLAND_LEGACY_STAGES,
   look: LOOK_LEGACY_STAGES,
   'look-wb': LOOK_WB_STAGES,
+  'look-ex': LOOK_EX_STAGES,
 };
 
 export function simulateEnglishStageRuns(

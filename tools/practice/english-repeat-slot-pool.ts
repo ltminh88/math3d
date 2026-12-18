@@ -23,6 +23,8 @@ export function slotKey({ planned, tier, unit }: EnglishDrawInput): string {
     tier,
     planned.pictureFill === true,
     planned.trueFalseLayout ?? '',
+    planned.ownFallback?.skillId ?? '',
+    planned.ownFallback?.kind ?? '',
   ].join('|');
 }
 
@@ -35,8 +37,9 @@ export function slotPool(input: EnglishDrawInput): ReadonlySet<number> {
   const rng = mulberry32(POOL_SEED);
   const fps = new Set<number>();
   for (let i = 0; i < POOL_SAMPLES; i++) {
-    const item = generateItem(planned.skillId, planned.kind, tier, unit, rng, {
-      pictureFill: planned.pictureFill === true,
+    const own = planned.ownFallback ?? planned;
+    const item = generateItem(own.skillId, own.kind, tier, unit, rng, {
+      pictureFill: planned.ownFallback ? false : planned.pictureFill === true,
       trueFalseLayout: planned.trueFalseLayout,
     });
     fps.add(englishItemFingerprint(item));

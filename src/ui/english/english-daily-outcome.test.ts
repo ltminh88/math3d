@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGLISH_BOOKS } from '../../english/english-books';
 import type { EnglishItemKind, EnglishSkillId } from '../../english/english-types';
 import { COINS_PER_CORRECT, questionReward } from '../../learning/scoring';
 import type { LearnerKind } from '../../store/save-schema';
@@ -31,6 +32,11 @@ describe('englishBookOfSkill', () => {
 
   it('a LOOK workbook skill belongs to look-wb, never to CEC', () => {
     expect(englishBookOfSkill('en-lwb-true-false')).toBe('look-wb');
+  });
+
+  it('daily practice never takes the extra book: its skills stay LOOK or workbook', () => {
+    for (const skillId of ENGLISH_BOOKS['look-ex'].skillIds)
+      expect(englishBookOfSkill(skillId), skillId).not.toBe('look-ex');
   });
 });
 

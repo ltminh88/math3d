@@ -73,7 +73,7 @@ export function currentGateStatus(gate: LevelGate): GateStatus {
  */
 function levelReady(levelId: string): boolean {
   if (levelDefinition(levelId) === undefined) return false;
-  if (levelId === 'look' || levelId === 'look-wb')
+  if (levelId === 'look' || levelId === 'look-wb' || levelId === 'look-ex')
     return englishBookHasWords(ENGLISH_BOOKS[levelId]);
   return true;
 }

@@ -31,7 +31,8 @@ export interface LevelGate {
     | 'numberfort'
     | 'island'
     | 'look'
-    | 'look-wb';
+    | 'look-wb'
+    | 'look-ex';
   readonly regionId: AnyRegionId;
   /** Gate centre on the ground plane as [x, z]. */
   readonly position: readonly [x: number, z: number];
@@ -157,5 +158,15 @@ export const LEVEL_GATES: readonly LevelGate[] = [
     facing: 0,
     requires: 'bridge',
     sign: 'Vở LOOK',
+  },
+  {
+    // West side of the islet on the sand, clear of the lighthouse, the bush and both
+    // other gates' front points.
+    levelId: 'look-ex',
+    regionId: 'look',
+    position: [-14.5, -31.4],
+    facing: 0,
+    requires: 'bridge',
+    sign: 'Extra LOOK',
   },
 ];

@@ -45,6 +45,8 @@ export interface PlannedRound {
   readonly pictureFill?: true;
   /** A workbook script slot fixed its true/false card's layout. */
   readonly trueFalseLayout?: TrueFalseLayout;
+  /** Own-content skill + kind played when no pack item fills this slot (see the script slot). */
+  readonly ownFallback?: { readonly skillId: EnglishSkillId; readonly kind: EnglishItemKind };
 }
 
 export interface ItemPlanner {

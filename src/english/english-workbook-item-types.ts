@@ -135,4 +135,11 @@ export interface EnglishScriptSlot {
   readonly pictureFill?: true;
   /** A true-false round fixes its card's layout (else either, by chance). */
   readonly trueFalseLayout?: TrueFalseLayout;
+  /**
+   * The own-content round played when no pack item fills this slot: the pack form of the
+   * slot cannot be generated safely from own content (a picture fill whose wrong words may
+   * stay true, a sentence board before its sentences are taught), so own play uses this
+   * skill + kind instead, still recording under the slot's skill.
+   */
+  readonly ownFallback?: { readonly skillId: EnglishSkillId; readonly kind: EnglishItemKind };
 }

@@ -4,11 +4,12 @@ import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import { phonicsInitialPool, phonicsShortVowelPool } from '../../content/look/look-phonics';
 import { LOOK_SKILL_WORDS } from '../../content/look/look-units';
+import { contentStageOf } from '../../content/look-ex/look-ex-stage-table';
 import {
   lookWbBoardWords,
   lookWbFirstLetterPool,
 } from '../../content/look-wb/look-wb-clear-pictures';
-import { isLookWbUnit } from '../../content/look-wb/look-wb-item-rules';
+import { isWorkbookLikeUnit } from '../../content/look-wb/look-wb-item-rules';
 import { ENGLISH_TOPIC_WORDS } from '../../content/topics';
 import type { EnglishSkillId, EnglishUnit, EnglishWord } from '../../english-types';
 
@@ -47,14 +48,16 @@ export function blockLetters(skillId: EnglishSkillId): string[] {
 export function poolFor(skillId: EnglishSkillId, unit: EnglishUnit): EnglishWord[] {
   if (skillId.startsWith('en-look-')) {
     if (skillId === 'en-look-phonics-initial') {
-      return isLookWbUnit(unit) ? lookWbFirstLetterPool(unit) : phonicsInitialPool(unit.stage);
+      return isWorkbookLikeUnit(unit)
+        ? lookWbFirstLetterPool({ stage: contentStageOf(unit) })
+        : phonicsInitialPool(unit.stage);
     }
     if (skillId === 'en-look-phonics-short-vowels') return phonicsShortVowelPool(unit.stage);
     const words = LOOK_SKILL_WORDS[skillId];
     if (!words) return [...unit.words];
     const names = new Set(words.map((w) => w.word));
     const own = unit.words.filter((w) => names.has(w.word));
-    return isLookWbUnit(unit) ? lookWbBoardWords(skillId, own) : own;
+    return isWorkbookLikeUnit(unit) ? lookWbBoardWords(skillId, own) : own;
   }
   if (skillId.startsWith('en-topic-')) {
     const topic = skillId.slice('en-topic-'.length);

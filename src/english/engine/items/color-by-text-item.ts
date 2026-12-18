@@ -3,6 +3,7 @@
 // shuffled. A lesson mostly colors a thing from its own unit.
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import { lookWordByName } from '../../content/look/look-units';
+import { contentStageOf } from '../../content/look-ex/look-ex-stage-table';
 import {
   COLOR_BY_TEXT_SCENES,
   colorByTextSentence,
@@ -17,7 +18,7 @@ function pictureOf(word: string): string {
 }
 
 export function colorByTextItem(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): EnglishItem {
-  const pool = COLOR_BY_TEXT_SCENES.filter((scene) => scene.minStage <= unit.stage);
+  const pool = COLOR_BY_TEXT_SCENES.filter((scene) => scene.minStage <= contentStageOf(unit));
   if (pool.length === 0) {
     throw new Error(`color-by-text: no color-by-text scene for workbook stage ${unit.stage}`);
   }

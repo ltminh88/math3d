@@ -16,7 +16,7 @@ const NO_BONUS = { xp: 0, coins: 0 } as const;
 
 /** The English book levels (S5): their per-answer coins and first-clear bonus pay in E. */
 export const isEnglishLevelId = (levelId: string): boolean =>
-  levelId === 'island' || levelId === 'look' || levelId === 'look-wb';
+  levelId === 'island' || levelId === 'look' || levelId === 'look-wb' || levelId === 'look-ex';
 
 /** The session to commit, or undefined when the run recorded nothing (left before answering). */
 export function levelRunToCommit(

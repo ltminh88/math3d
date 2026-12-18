@@ -115,7 +115,7 @@ const stageRows = (): OverlapRow[] =>
   );
 
 function englishRows(): OverlapRow[] {
-  const books = [ENGLISH_BOOKS.cec, ENGLISH_BOOKS.look, ENGLISH_BOOKS['look-wb']];
+  const books = Object.values(ENGLISH_BOOKS);
   return books.flatMap((book) =>
     stagesOf(book).map((stage) => {
       const r = englishStageRow(book, stage, freshDraw);

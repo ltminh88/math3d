@@ -5,11 +5,12 @@
 // its real units from `content/look/look-units.ts`.
 
 import { LOOK_UNITS, lookUnitForStage } from './content/look/look-units';
+import { LOOK_EX_UNITS, lookExUnitForStage } from './content/look-ex/look-ex-units';
 import { LOOK_WB_UNITS, lookWbUnitForStage } from './content/look-wb/look-wb-units';
 import { ENGLISH_UNITS, unitForStage } from './content/units';
 import { ENGLISH_SKILL_IDS } from './english-skill-entries';
 import type { EnglishBookId, EnglishSkillId, EnglishUnit } from './english-types';
-import { LOOK_SKILL_IDS, LOOK_WB_SKILL_IDS } from './look-skill-ids';
+import { LOOK_EX_SKILL_IDS, LOOK_SKILL_IDS, LOOK_WB_SKILL_IDS } from './look-skill-ids';
 
 /**
  * One English book: the id the pack contract and storage use, the level that
@@ -19,7 +20,7 @@ import { LOOK_SKILL_IDS, LOOK_WB_SKILL_IDS } from './look-skill-ids';
  */
 export interface EnglishBook {
   readonly id: EnglishBookId;
-  readonly levelId: 'island' | 'look' | 'look-wb';
+  readonly levelId: 'island' | 'look' | 'look-wb' | 'look-ex';
   readonly stages: number;
   readonly rounds: number;
   /** Rounds in one run of this stage (a unit may override the book's 8). */
@@ -42,6 +43,9 @@ const LOOK_STAGE_NAMES: readonly string[] = Object.freeze(LOOK_UNITS.map((u) => 
 
 /** LOOK workbook stage names ('Starter', 'U1', 'U2', 'Ôn tập 1', …, 'Starters 2'). */
 const LOOK_WB_STAGE_NAMES: readonly string[] = Object.freeze(LOOK_WB_UNITS.map((u) => u.title));
+
+/** Extra-book stage names ('Starter · 1&2', 'U1 · 1&2', …, 'Bonus School Trip'). */
+const LOOK_EX_STAGE_NAMES: readonly string[] = Object.freeze(LOOK_EX_UNITS.map((u) => u.title));
 
 /**
  * Whether a book has any playable words. A stage with no unit yet (the
@@ -98,6 +102,18 @@ export const ENGLISH_BOOKS: Readonly<Record<EnglishBookId, EnglishBook>> = Objec
     skillIds: LOOK_WB_SKILL_IDS,
     unitForStage: lookWbUnitForStage,
     packKey: 'look-wb',
+    spelling: 'en-US',
+  }),
+  'look-ex': Object.freeze({
+    id: 'look-ex',
+    levelId: 'look-ex',
+    stages: LOOK_EX_UNITS.length,
+    rounds: 10,
+    roundsFor: (stage: number) => lookExUnitForStage(stage).rounds ?? 10,
+    stageNames: LOOK_EX_STAGE_NAMES,
+    skillIds: LOOK_EX_SKILL_IDS,
+    unitForStage: lookExUnitForStage,
+    packKey: 'look-ex',
     spelling: 'en-US',
   }),
 });

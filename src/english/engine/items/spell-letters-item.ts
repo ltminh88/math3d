@@ -3,6 +3,7 @@
 // that leaves no other real word to spell from the tiles.
 import { pick, type Rng } from '../../../learning/seeded-rng';
 import { lookWordByName } from '../../content/look/look-units';
+import { contentStageOf } from '../../content/look-ex/look-ex-stage-table';
 import { lookWbKnownWords } from '../../content/look-wb/look-wb-known-words';
 import {
   CVC_SPELL_FROM_STAGE,
@@ -39,8 +40,8 @@ export function spellLettersItem(
   unit: EnglishUnit,
   rng: Rng,
 ): EnglishItem {
-  const known = lookWbKnownWords(unit.stage);
-  const list = unit.stage >= CVC_SPELL_FROM_STAGE ? CVC_SPELL_WORDS : SPELL_WORDS;
+  const known = lookWbKnownWords(contentStageOf(unit));
+  const list = contentStageOf(unit) >= CVC_SPELL_FROM_STAGE ? CVC_SPELL_WORDS : SPELL_WORDS;
   const pool = list.filter((word) => known.has(word));
   if (pool.length === 0) throw new Error(`spell: no taught word for workbook stage ${unit.stage}`);
   const word = pick(rng, pool);

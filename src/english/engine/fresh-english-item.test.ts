@@ -3,6 +3,7 @@ import { mulberry32 } from '../../learning/seeded-rng';
 import { ENGLISH_BOOKS } from '../english-books';
 import type { EnglishItemKind, EnglishSkillId, EnglishUnit } from '../english-types';
 import { englishItemFingerprint } from './english-item-fingerprint';
+import * as freshModule from './fresh-english-item';
 import { freshEnglishItem } from './fresh-english-item';
 import { generateItem } from './item-generators';
 
@@ -88,5 +89,22 @@ describe('freshEnglishItem', () => {
     const remembered = pool.slice(0, pool.length - 2);
     const run = drawRun(sixPool, seed, 2, remembered);
     expect(new Set(run)).toEqual(new Set(pool.slice(pool.length - 2)));
+  });
+});
+
+describe('freshPlannedItem own fallback', () => {
+  it('extra-book stage 1 round 7 plays the own greetings word board', () => {
+    const unit = ENGLISH_BOOKS['look-ex'].unitForStage(1);
+    const slot = unit.script?.[6];
+    expect(slot?.skillId).toBe('en-lwb-sentence-match');
+    const planned = {
+      skillId: slot?.skillId as EnglishSkillId,
+      kind: slot?.kind as EnglishItemKind,
+      source: 'own' as const,
+      ...(slot?.ownFallback ? { ownFallback: slot.ownFallback } : {}),
+    };
+    const { item } = freshModule.freshPlannedItem(planned, 1, unit, mulberry32(7), []);
+    expect(item.skillId).toBe('en-look-starter-greetings');
+    expect(item.kind).toBe('match-pairs');
   });
 });

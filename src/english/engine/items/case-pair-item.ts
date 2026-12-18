@@ -2,6 +2,7 @@
 // block and three unlike lowercase distractors from the same block, shuffled. Stages other
 // than reviews 1–3 have no letters and throw.
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
+import { contentStageOf } from '../../content/look-ex/look-ex-stage-table';
 import {
   casePairConfusable,
   casePairKeyWord,
@@ -11,7 +12,7 @@ import {
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
 
 export function casePairItem(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): EnglishItem {
-  const letters = casePairLetters(unit.stage);
+  const letters = casePairLetters(contentStageOf(unit));
   if (letters.length === 0) {
     throw new Error(`case-pair: no case-pair letters for workbook stage ${unit.stage}`);
   }

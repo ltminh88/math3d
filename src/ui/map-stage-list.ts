@@ -6,6 +6,7 @@
 // e2e still holds.
 import { ISLAND_BLOCK_STARTS } from '../levels/island/island-stage-plan';
 import { LOOK_BLOCK_STARTS } from '../levels/look/look-stage-plan';
+import { LOOK_EX_BLOCK_STARTS } from '../levels/look-ex/look-ex-stage-plan';
 import { LOOK_WB_BLOCK_STARTS } from '../levels/look-wb/look-wb-stage-plan';
 import { tl } from '../levels/shared/level-host-strings';
 import { type StageProgress, stageStatus } from '../levels/shared/level-stages';
@@ -24,6 +25,7 @@ function mapBlockStarts(levelId: string): readonly number[] {
   if (levelId === 'island') return ISLAND_BLOCK_STARTS;
   if (levelId === 'look') return LOOK_BLOCK_STARTS;
   if (levelId === 'look-wb') return LOOK_WB_BLOCK_STARTS;
+  if (levelId === 'look-ex') return LOOK_EX_BLOCK_STARTS;
   return [1];
 }
 

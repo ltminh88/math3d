@@ -11,7 +11,7 @@ export interface ContentAccess {
 }
 
 const ACCESS: Readonly<Record<LearnerKind, ContentAccess>> = {
-  grade3: { math: true, books: ['cec', 'look', 'look-wb'] },
+  grade3: { math: true, books: ['cec', 'look', 'look-wb', 'look-ex'] },
   grade1: { math: false, books: ['cec'] },
 };
 

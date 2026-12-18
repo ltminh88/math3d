@@ -59,3 +59,6 @@ export const LOOK_WB_SKILL_IDS: readonly EnglishSkillId[] = Object.freeze([
   ...LOOK_SKILL_IDS,
   ...LOOK_WB_OWN_SKILL_IDS,
 ]);
+
+/** The extra book practises the same skills as the workbook; it adds no skill id of its own. */
+export const LOOK_EX_SKILL_IDS: readonly EnglishSkillId[] = LOOK_WB_SKILL_IDS;

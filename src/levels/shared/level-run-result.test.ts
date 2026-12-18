@@ -145,4 +145,8 @@ describe('isEnglishLevelId', () => {
     for (const id of ['island', 'look', 'look-wb']) expect(isEnglishLevelId(id), id).toBe(true);
     for (const id of ['field', 'bridge', 'cave']) expect(isEnglishLevelId(id), id).toBe(false);
   });
+
+  it('pays E coins for the extra book level too', () => {
+    expect(isEnglishLevelId('look-ex')).toBe(true);
+  });
 });
