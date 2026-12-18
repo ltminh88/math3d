@@ -25,6 +25,9 @@
   plays from the LOOK content the unit has taught; the pack book code lands separately.
   Grade 3 only, and daily practice never takes it. The gate stands on the sand on the
   west side of the islet, and its rounds pay E coins like the other English books.
+- The pack tools know the extra book too: `look-ex` is a pack book (57 stages, stage 58
+  refused by the handler), with a dummy pack and the emitted function carrying its stage
+  count.
 
 ## 2026-12-17 — Data tables can be about saving money
 

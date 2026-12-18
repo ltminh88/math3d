@@ -4,7 +4,7 @@
 // erasable TypeScript syntax. It never logs and never echoes the request body.
 import { createHash, timingSafeEqual } from 'node:crypto';
 
-export type PackBookId = 'cec' | 'look' | 'look-wb';
+export type PackBookId = 'cec' | 'look' | 'look-wb' | 'look-ex';
 
 /** One stage of a local pack file: its items and its (optional) image part. */
 export interface PackStageSource {
@@ -23,7 +23,7 @@ export type PackSet = Partial<Record<PackBookId, LocalPackFile>>;
 
 export interface PackHandlerOptions {
   readonly packs: PackSet;
-  readonly bookStages: Readonly<Record<PackBookId, number>>;
+  readonly bookStages: Readonly<Partial<Record<PackBookId, number>>>;
   /** Reads the passphrase env var at request time. */
   readonly getPassphrase: () => string | undefined;
   readonly delay?: (ms: number) => Promise<void>;
@@ -36,7 +36,7 @@ export interface PackHttpResult {
   readonly body: string;
 }
 
-const BOOKS: readonly string[] = ['cec', 'look', 'look-wb'];
+const BOOKS: readonly string[] = ['cec', 'look', 'look-wb', 'look-ex'];
 const PARTS: readonly string[] = ['items', 'images'];
 const MAX_PASSPHRASE_LENGTH = 512;
 
@@ -106,7 +106,7 @@ export function createPackHandler(options: PackHandlerOptions) {
     if (typeof passphrase !== 'string' || passphrase.length > MAX_PASSPHRASE_LENGTH)
       return fail(400, 'bad-request');
     const bookId = book as PackBookId;
-    const maxStage = options.bookStages[bookId];
+    const maxStage = options.bookStages[bookId] ?? 0;
     if (part === 'images' && !isValidStage(stage, maxStage)) return fail(400, 'bad-request');
     if (stage !== undefined && !isValidStage(stage, maxStage)) return fail(400, 'bad-request');
 

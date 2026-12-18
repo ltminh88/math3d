@@ -5,7 +5,7 @@
 // step. `--dummy` writes placeholder packs for every book (own text only) to
 // a separate folder, so a dummy can never be emitted by the default deploy.
 // Usage:
-//   npx tsx tools/english-pack/build-pack.mjs --book cec|look|look-wb --src <json> [--out <file>]
+//   npx tsx tools/english-pack/build-pack.mjs --book cec|look|look-wb|look-ex --src <json> [--out <file>]
 //   npx tsx tools/english-pack/build-pack.mjs --dummy [--out-dir .english-pack-dummy]
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -44,7 +44,7 @@ if (values.dummy) {
 
 if (!isPackBook(values.book) || !values.src) {
   console.error(
-    'usage: build-pack.mjs --book cec|look|look-wb --src <json> [--out <file>] | --dummy',
+    'usage: build-pack.mjs --book cec|look|look-wb|look-ex --src <json> [--out <file>] | --dummy',
   );
   process.exit(2);
 }

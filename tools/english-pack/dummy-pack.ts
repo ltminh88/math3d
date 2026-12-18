@@ -30,6 +30,13 @@ const SKILLS = {
     listen: 'en-look-listen-sentence',
     read: 'en-look-read-answer',
   },
+  'look-ex': {
+    order: 'en-look-u1-pattern',
+    trace: 'en-look-trace',
+    initial: 'en-look-initial-sound-match',
+    listen: 'en-look-listen-sentence',
+    read: 'en-look-read-answer',
+  },
 } as const;
 
 function dummyStage(book: PackBookId, stage: number): PackStageSource {
@@ -71,7 +78,7 @@ function dummyStage(book: PackBookId, stage: number): PackStageSource {
       answer: 'teal',
     });
   }
-  if (book === 'look-wb') {
+  if (book === 'look-wb' || book === 'look-ex') {
     items.push({
       kind: 'sentence-builder',
       skillId: 'en-lwb-sentence-builder',
