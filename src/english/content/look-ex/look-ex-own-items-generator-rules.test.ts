@@ -84,6 +84,81 @@ describe('extra-book own-written generator rules', () => {
     expect(() => expectOwnItemSentenceRules([entry])).toThrow(/look-alike/);
   });
 
+  it('a builder sentence does not repeat a generator bank sentence', () => {
+    const entry: LookExOwnEntry = {
+      stage: 21,
+      skillId: 'en-lwb-sentence-builder',
+      kind: 'sentence-builder',
+      sentence: 'We wash our hands.',
+      word: 'hand',
+    };
+    expect(() => expectOwnItemSentenceRules([entry])).toThrow(/generator bank/);
+  });
+
+  it('two builder sentences do not differ only in pronoun or article', () => {
+    const entries: LookExOwnEntry[] = [
+      {
+        stage: 21,
+        skillId: 'en-lwb-sentence-builder',
+        kind: 'sentence-builder',
+        sentence: 'I see two ears.',
+        word: 'ear',
+      },
+      {
+        stage: 23,
+        skillId: 'en-lwb-sentence-builder',
+        kind: 'sentence-builder',
+        sentence: 'We see two ears.',
+        word: 'ear',
+      },
+    ];
+    expect(() => expectOwnItemSentenceRules(entries)).toThrow(/alike/);
+  });
+
+  it('one stage holds no two builder sentences with the same verb and picture', () => {
+    const entries: LookExOwnEntry[] = [
+      {
+        stage: 21,
+        skillId: 'en-lwb-sentence-builder',
+        kind: 'sentence-builder',
+        sentence: 'I see two hands.',
+        word: 'hand',
+      },
+      {
+        stage: 21,
+        skillId: 'en-lwb-sentence-builder',
+        kind: 'sentence-builder',
+        sentence: 'I see a big hand.',
+        word: 'hand',
+      },
+    ];
+    expect(() => expectOwnItemSentenceRules(entries)).toThrow(/same verb and picture/);
+  });
+
+  it('a false true/false sentence does not name the pictured object', () => {
+    const entry: LookExOwnEntry = {
+      stage: 30,
+      skillId: 'en-lwb-true-false',
+      kind: 'true-false',
+      sentence: 'I see a chair.',
+      answer: false,
+      pictureWords: ['chair'],
+    };
+    expect(() => expectOwnItemSentenceRules([entry])).toThrow(/name the pictured/);
+  });
+
+  it('a can sentence about an animal outside the ability table is checked', () => {
+    const entry: LookExOwnEntry = {
+      stage: 34,
+      skillId: 'en-lwb-true-false',
+      kind: 'true-false',
+      sentence: 'The cow can fly.',
+      answer: true,
+      pictureWords: ['cow'],
+    };
+    expect(() => expectOwnItemSentenceRules([entry])).toThrow(/ability/);
+  });
+
   it('a can sentence keeps the animal ability table', () => {
     const entry: LookExOwnEntry = {
       stage: 34,

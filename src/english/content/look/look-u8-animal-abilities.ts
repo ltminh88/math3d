@@ -17,6 +17,9 @@ export const LOOK_U8_ANIMAL_ABILITIES: Readonly<Record<string, AnimalAbilities>>
   bird: { can: ['fly', 'sing', 'walk'], cannot: ['climb'] },
   chicken: { can: ['run', 'walk'], cannot: ['fly', 'swim', 'climb', 'sing', 'talk'] },
   rabbit: { can: ['jump', 'run', 'walk'], cannot: ['fly', 'climb', 'sing', 'talk'] },
+  cow: { can: ['run', 'walk'], cannot: ['fly', 'climb', 'sing', 'talk'] },
+  frog: { can: ['jump', 'swim'], cannot: ['fly', 'sing', 'talk'] },
+  dog: { can: ['run', 'jump', 'swim', 'walk'], cannot: ['fly', 'climb', 'sing', 'talk'] },
 };
 
 /** The animal and polarity of a U8 sentence: "A duck can't climb" or "Can a duck swim? — No, it can't." */

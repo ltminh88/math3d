@@ -17,6 +17,7 @@ import {
 } from '../look-wb/look-wb-sentence-words';
 import { lookExKnownWordList } from './look-ex-known-words';
 import type { LookExOwnEntry } from './look-ex-own-item-types';
+import { expectBuilderDiversity } from './look-ex-own-items-diversity-rules';
 import { expectGeneratorRules } from './look-ex-own-items-generator-rules';
 import { lookExUnitForStage } from './look-ex-units';
 
@@ -108,6 +109,7 @@ export function expectOwnItemSentenceRules(entries: readonly LookExOwnEntry[]): 
     for (const text of lookExOwnEntryTexts(entry)) expect(text.trim()).not.toBe('');
     expectGeneratorRules(entry);
   }
+  expectBuilderDiversity(entries);
 }
 
 /**

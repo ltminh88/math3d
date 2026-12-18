@@ -12,6 +12,7 @@ import { lookAlike } from '../look-wb/look-wb-look-alike-families';
 import { wordsOf } from '../look-wb/look-wb-sentence-words';
 import { TRUE_FALSE_OBJECT_WORDS } from '../look-wb/look-wb-true-false-objects';
 import type { LookExOwnEntry } from './look-ex-own-item-types';
+import { expectBuilderNotInBank } from './look-ex-own-items-diversity-rules';
 
 const NUMBER_WORDS = ['one', 'two', 'three', 'four', 'five'];
 
@@ -96,6 +97,7 @@ export function expectGeneratorRules(entry: LookExOwnEntry): void {
       break;
     }
     case 'sentence-builder': {
+      expectBuilderNotInBank(entry);
       expect(clear(entry.word), `${at} "${entry.word}" pictured clearly`).toBe(true);
       const named = wordsOf(entry.sentence);
       for (const banned of ['can', 'is', 'in', 'on', 'at', ...COLOR_WORDS]) {
@@ -137,6 +139,20 @@ export function expectGeneratorRules(entry: LookExOwnEntry): void {
           `${at} "${entry.sentence}" names a pictured object`,
         ).toBe(true);
       } else {
+        // A false sentence that only names a thing must name one that is not pictured:
+        // "I see a chair." over the chair is true, whatever the answer says. A colour,
+        // count or "can" claim carries the falsity instead and may name the picture.
+        const carriesClaim =
+          canAt >= 0 ||
+          named.some((word) => COLOR_WORDS.includes(word) || NUMBER_WORDS.includes(word));
+        if (!carriesClaim) {
+          for (const word of namedObjects) {
+            expect(
+              entry.pictureWords.includes(word),
+              `${at} "${entry.sentence}" does not name the pictured "${word}"`,
+            ).toBe(false);
+          }
+        }
         for (const word of namedObjects.filter((w) => !entry.pictureWords.includes(w))) {
           for (const pictured of entry.pictureWords) {
             expect(
@@ -150,6 +166,10 @@ export function expectGeneratorRules(entry: LookExOwnEntry): void {
       if (modalAt >= 0) {
         const animal = namedObjects[0];
         const abilities = animal ? LOOK_U8_ANIMAL_ABILITIES[animal] : undefined;
+        expect(
+          abilities,
+          `${at} "${entry.sentence}" names an animal in the ability table`,
+        ).toBeDefined();
         if (animal && abilities) {
           const verb = named[modalAt + 1] as string;
           const claimPositive = named[modalAt] === 'can';
