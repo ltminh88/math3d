@@ -14,7 +14,7 @@ const EXPECTED_CSP: Record<string, string[]> = {
   'style-src-attr': ["'unsafe-inline'"],
   'img-src': ["'self'", 'data:'],
   'font-src': ["'self'"],
-  'media-src': ["'self'"],
+  'media-src': ["'self'", 'data:'],
   'connect-src': ["'self'"],
   'worker-src': ["'self'"],
   'manifest-src': ["'self'"],
@@ -49,6 +49,12 @@ describe('security headers in public/vercel.json', () => {
   it('sends a CSP with exactly the expected directives and sources', () => {
     const csp = parseCsp(headers['Content-Security-Policy'] ?? '');
     expect(Object.fromEntries(csp)).toEqual(EXPECTED_CSP);
+  });
+
+  it('lets pack audio play from data: URLs and nowhere outside', () => {
+    const media = parseCsp(headers['Content-Security-Policy'] ?? '').get('media-src') ?? [];
+    expect(media).toEqual(["'self'", 'data:']);
+    expect(media.join(' ')).not.toMatch(/https?:|\*|blob:/);
   });
 
   it('allows no inline or eval script and no remote origin anywhere in the CSP', () => {

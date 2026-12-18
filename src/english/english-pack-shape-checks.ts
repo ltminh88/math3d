@@ -164,10 +164,12 @@ export function valueCheckOk(v: Record<string, unknown>, book: string): boolean 
   if (typeof unit !== 'number' || !VALUE_CHECK_UNITS.includes(unit)) return false;
   if (v.key !== `look-wb.value.${unit}` || v.clipId !== `look-wb-value-u${unit}`) return false;
   if (!hasText(v.sentence) || !hasText(v.gloss)) return false;
-  return (
-    typeof v.clip === 'string' &&
-    /^data:audio\/(mpeg|mp3);base64,[A-Za-z0-9+/]+={0,2}$/.test(v.clip)
-  );
+  if (typeof v.clip !== 'string') return false;
+  const payload = /^data:audio\/(?:mpeg|mp3);base64,([A-Za-z0-9+/]+={0,2})$/.exec(v.clip)?.[1];
+  if (payload === undefined) return false;
+  // At most 100 KB of audio per clip, so nine clips cannot bloat the pack.
+  const padding = payload.endsWith('==') ? 2 : payload.endsWith('=') ? 1 : 0;
+  return (payload.length / 4) * 3 - padding <= 100 * 1024;
 }
 
 /** Kinds whose whole check is one shape function (value-check also needs the book). */

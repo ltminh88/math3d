@@ -68,4 +68,10 @@ describe('isEnglishPack: value-check', () => {
       expect(isEnglishPack(wb(ITEM, book)), book).toBe(false);
     }
   });
+  it('caps each clip at 100 KB of audio so the pack cannot bloat', () => {
+    const clipOf = (bytes: number) =>
+      `data:audio/mpeg;base64,${Buffer.alloc(bytes).toString('base64')}`;
+    accepts({ clip: clipOf(100 * 1024) });
+    rejects({ clip: clipOf(100 * 1024 + 1) });
+  });
 });
