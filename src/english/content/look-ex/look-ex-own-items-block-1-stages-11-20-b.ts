@@ -27,9 +27,9 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_16_20: readonly LookExOwnEntry[] =
   ),
   read(
     17,
-    ['I have one sister.', 'I have two brothers.'],
-    'How many brothers do I have?',
-    ['two', 'one', 'ten'],
+    ['I have two grandpas.', 'I have three cousins.'],
+    'How many grandpas do I have?',
+    ['two', 'three', 'ten'],
     'two',
   ),
   read(
@@ -41,7 +41,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_16_20: readonly LookExOwnEntry[] =
   ),
   read(
     17,
-    ['I have two uncles.', 'I have one dad.'],
+    ['I have two uncles.', 'We have one baby.'],
     'How many uncles do I have?',
     ['two', 'one', 'ten'],
     'two',
@@ -68,10 +68,10 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_16_20: readonly LookExOwnEntry[] =
   ),
   read(
     19,
-    ['I have one mom.', 'I have one dad.'],
-    'How many moms do I have?',
-    ['one', 'two', 'ten'],
-    'one',
+    ['I have two aunts.', 'I have four cousins.'],
+    'How many aunts do I have?',
+    ['two', 'four', 'ten'],
+    'two',
   ),
   read(
     19,
@@ -82,7 +82,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_16_20: readonly LookExOwnEntry[] =
   ),
   // Stage 20 (reading extra).
   builder(20, 'We see a car.', 'car'),
-  builder(20, 'I use my bike.', 'bike'),
+  builder(20, 'I want a new bike.', 'bike'),
   builder(20, 'We hug our friends.', 'friend'),
   builder(20, 'I like my computer.', 'computer'),
   builder(20, 'I love my bike.', 'bike'),

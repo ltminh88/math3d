@@ -7070,7 +7070,7 @@
     "seed": false
   },
   {
-    "text": "I have a kite",
+    "text": "I like my kite",
     "kind": "sentence",
     "seed": false
   },
@@ -7105,7 +7105,7 @@
     "seed": false
   },
   {
-    "text": "We like our board.",
+    "text": "I see the board.",
     "kind": "sentence",
     "seed": false
   },
@@ -7115,7 +7115,7 @@
     "seed": false
   },
   {
-    "text": "We hug our doctor.",
+    "text": "We need a doctor.",
     "kind": "sentence",
     "seed": false
   },
@@ -7125,7 +7125,7 @@
     "seed": false
   },
   {
-    "text": "We love our pilot.",
+    "text": "I like the artist.",
     "kind": "sentence",
     "seed": false
   },
@@ -7155,17 +7155,17 @@
     "seed": false
   },
   {
-    "text": "We love our museum.",
+    "text": "I see the museum.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "We help our nurse.",
+    "text": "We see the nurse.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "We help our doctor.",
+    "text": "We see the doctor.",
     "kind": "sentence",
     "seed": false
   },
@@ -7195,12 +7195,12 @@
     "seed": false
   },
   {
-    "text": "We hug our nurse.",
+    "text": "I like the nurse.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "We hug our students.",
+    "text": "I like the students.",
     "kind": "sentence",
     "seed": false
   },
@@ -7220,7 +7220,7 @@
     "seed": false
   },
   {
-    "text": "We help the firefighters.",
+    "text": "We see the firefighters.",
     "kind": "sentence",
     "seed": false
   },
@@ -7260,17 +7260,17 @@
     "seed": false
   },
   {
-    "text": "We have ten singers.",
+    "text": "I see ten singers.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I have eight singers.",
+    "text": "I see two drivers.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "How many singers do we have?",
+    "text": "How many singers do I see?",
     "kind": "sentence",
     "seed": false
   },
@@ -7310,17 +7310,17 @@
     "seed": false
   },
   {
-    "text": "I have one sister.",
+    "text": "I have two grandpas.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I have two brothers.",
+    "text": "I have three cousins.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "How many brothers do I have?",
+    "text": "How many grandpas do I have?",
     "kind": "sentence",
     "seed": false
   },
@@ -7345,7 +7345,7 @@
     "seed": false
   },
   {
-    "text": "I have one dad.",
+    "text": "We have one baby.",
     "kind": "sentence",
     "seed": false
   },
@@ -7420,12 +7420,17 @@
     "seed": false
   },
   {
-    "text": "I have one mom.",
+    "text": "I have two aunts.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "How many moms do I have?",
+    "text": "I have four cousins.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many aunts do I have?",
     "kind": "sentence",
     "seed": false
   },
@@ -7450,7 +7455,7 @@
     "seed": false
   },
   {
-    "text": "I use my bike.",
+    "text": "I want a new bike.",
     "kind": "sentence",
     "seed": false
   },
