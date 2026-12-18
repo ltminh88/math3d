@@ -7898,5 +7898,855 @@
     "text": "What color is the frog?",
     "kind": "sentence",
     "seed": false
+  },
+  {
+    "text": "I have a hat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I wear my boots.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We wear our shoes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my pants.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have my cap.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my skirt.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I want a dress.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see my shirt.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see my shoes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We like our socks.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My hat is blue.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is my shirt?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My dress is pink.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My shoes are black.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color are my shoes?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have two hats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have one coat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many hats do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I wear my coat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my shirt.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I wear my dress.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are shirts.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a coat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are my hats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are coats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We have these caps.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see these shirts.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are caps.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We see these caps.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have these hats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are my shirts.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We have these coats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I wear my scarf.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my gloves.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We wear our gloves.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a scarf.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I eat a banana.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are bananas.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are lemons.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I want a pizza.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a cake.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have two bananas.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I drink milk.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many bananas do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have three potatoes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I eat rice.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many potatoes do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have one lemon.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many lemons do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have one salad.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have two cakes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many salads do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We eat our pizza.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my salad.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We make juice.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I eat my bread.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We like our bread.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see my cake.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We have three cakes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have one apple.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many cakes do we have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I eat my rice.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We eat our grapes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a lemon.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We eat our cheese.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I want grapes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I want salad.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We like our cake.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have my apple.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my pizza.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We have our milk.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I eat my egg.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We want soup.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like fish.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my egg.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We have four eggs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have three apples.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many apples do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have one pizza.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many pizzas do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are pizzas.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I want my shirt.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My shirt is blue.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My hat is red.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is my hat?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I drink water.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I eat two apples.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many apples do I eat?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my hat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are cakes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a crab.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We like our boat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have two shells.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have one boat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many shells do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My boat is blue.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My shell is pink.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is my boat?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a shell.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a shell.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We find a crab.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a snorkel.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my shell.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see three crabs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see one turtle.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many crabs do I see?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are shells.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I want a boat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a turtle.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are sharks.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my turtle.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We see our boat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are turtles.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a boat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We like our flippers.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my bucket.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We have our flippers.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are crabs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my kite.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I want a game.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We make a kite.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a bike.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my game.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We open our book.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We eat our cake.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I want a cake.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are kites.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We want a book.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my book.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My book is blue.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My bag is green.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is my book?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have three pencils.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have one book.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many pencils do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see one dog.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see three cats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many dogs do I see?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We want a bike.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I want a kite.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my bag.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My bag is red.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is my bag?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have two books.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have one bag.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many books do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see two cats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many cats do I see?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a game.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We see our kite.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my bike.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We have our game.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My ball is blue.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I play at school.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is my ball?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have two dolls.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have one ball.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many dolls do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see my book.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My cat is black.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see two dogs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is my cat?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We play our game.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My kite is red.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is my kite?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are books.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "These are bikes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My shirt is green.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My book is green.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My kite is yellow.",
+    "kind": "sentence",
+    "seed": false
   }
 ]

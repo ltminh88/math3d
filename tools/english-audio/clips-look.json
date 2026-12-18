@@ -6322,6 +6322,686 @@
     "what-color-is-the-frog": {
       "text": "What color is the frog?",
       "hash": "76367218300f"
+    },
+    "i-have-a-hat": {
+      "text": "I have a hat.",
+      "hash": "e3cb374e8670"
+    },
+    "i-wear-my-boots": {
+      "text": "I wear my boots.",
+      "hash": "cf7bdc9fd33f"
+    },
+    "we-wear-our-shoes": {
+      "text": "We wear our shoes.",
+      "hash": "91eeeca359e2"
+    },
+    "i-like-my-pants": {
+      "text": "I like my pants.",
+      "hash": "a1a3e9284acf"
+    },
+    "i-have-my-cap": {
+      "text": "I have my cap.",
+      "hash": "22d28bfdae7a"
+    },
+    "i-like-my-skirt": {
+      "text": "I like my skirt.",
+      "hash": "ac9c99f4f055"
+    },
+    "i-want-a-dress": {
+      "text": "I want a dress.",
+      "hash": "bf81b90a5d40"
+    },
+    "i-see-my-shirt": {
+      "text": "I see my shirt.",
+      "hash": "c2cde43c8e10"
+    },
+    "i-see-my-shoes": {
+      "text": "I see my shoes.",
+      "hash": "32e67fd5b0ef"
+    },
+    "we-like-our-socks": {
+      "text": "We like our socks.",
+      "hash": "0bf28eeb9d1f"
+    },
+    "my-hat-is-blue": {
+      "text": "My hat is blue.",
+      "hash": "c6f1bc0b5772"
+    },
+    "what-color-is-my-shirt": {
+      "text": "What color is my shirt?",
+      "hash": "ba854e46a052"
+    },
+    "my-dress-is-pink": {
+      "text": "My dress is pink.",
+      "hash": "e3b7b600cc96"
+    },
+    "my-shoes-are-black": {
+      "text": "My shoes are black.",
+      "hash": "09eee62831ee"
+    },
+    "what-color-are-my-shoes": {
+      "text": "What color are my shoes?",
+      "hash": "455667ba7b12"
+    },
+    "i-have-two-hats": {
+      "text": "I have two hats.",
+      "hash": "7071f2009d63"
+    },
+    "i-have-one-coat": {
+      "text": "I have one coat.",
+      "hash": "61836b91ea3d"
+    },
+    "how-many-hats-do-i-have": {
+      "text": "How many hats do I have?",
+      "hash": "8b4bacc8e588"
+    },
+    "i-wear-my-coat": {
+      "text": "I wear my coat.",
+      "hash": "9ec16611b9d9"
+    },
+    "i-like-my-shirt": {
+      "text": "I like my shirt.",
+      "hash": "17e4217b6c55"
+    },
+    "i-wear-my-dress": {
+      "text": "I wear my dress.",
+      "hash": "d9b0541c0d66"
+    },
+    "these-are-shirts": {
+      "text": "These are shirts.",
+      "hash": "64562b518840"
+    },
+    "i-have-a-coat": {
+      "text": "I have a coat.",
+      "hash": "58c0139a8636"
+    },
+    "these-are-my-hats": {
+      "text": "These are my hats.",
+      "hash": "5fcb0feb2c2e"
+    },
+    "these-are-coats": {
+      "text": "These are coats.",
+      "hash": "a5ba022f744d"
+    },
+    "we-have-these-caps": {
+      "text": "We have these caps.",
+      "hash": "90e2809f8300"
+    },
+    "i-see-these-shirts": {
+      "text": "I see these shirts.",
+      "hash": "e4bdd42fae96"
+    },
+    "these-are-caps": {
+      "text": "These are caps.",
+      "hash": "a4013b17e33b"
+    },
+    "we-see-these-caps": {
+      "text": "We see these caps.",
+      "hash": "e32f94d174bb"
+    },
+    "i-have-these-hats": {
+      "text": "I have these hats.",
+      "hash": "9af1419083a4"
+    },
+    "these-are-my-shirts": {
+      "text": "These are my shirts.",
+      "hash": "3817eb6dffbc"
+    },
+    "we-have-these-coats": {
+      "text": "We have these coats.",
+      "hash": "23d4e5f935e3"
+    },
+    "i-wear-my-scarf": {
+      "text": "I wear my scarf.",
+      "hash": "7bd9bb7cd6d6"
+    },
+    "i-like-my-gloves": {
+      "text": "I like my gloves.",
+      "hash": "cb06aa20a236"
+    },
+    "we-wear-our-gloves": {
+      "text": "We wear our gloves.",
+      "hash": "4afe17de994e"
+    },
+    "i-have-a-scarf": {
+      "text": "I have a scarf.",
+      "hash": "406d2b3b8cb6"
+    },
+    "i-eat-a-banana": {
+      "text": "I eat a banana.",
+      "hash": "08815c545c9a"
+    },
+    "these-are-bananas": {
+      "text": "These are bananas.",
+      "hash": "e84766eadbba"
+    },
+    "these-are-lemons": {
+      "text": "These are lemons.",
+      "hash": "2d04f9223542"
+    },
+    "i-want-a-pizza": {
+      "text": "I want a pizza.",
+      "hash": "2e9ca9ab5e28"
+    },
+    "i-have-a-cake": {
+      "text": "I have a cake.",
+      "hash": "aea8bdf4b1f1"
+    },
+    "i-have-two-bananas": {
+      "text": "I have two bananas.",
+      "hash": "564383646c0e"
+    },
+    "i-drink-milk": {
+      "text": "I drink milk.",
+      "hash": "5b0eb046ed4d"
+    },
+    "how-many-bananas-do-i-have": {
+      "text": "How many bananas do I have?",
+      "hash": "c020befa5de7"
+    },
+    "i-have-three-potatoes": {
+      "text": "I have three potatoes.",
+      "hash": "d2837890b269"
+    },
+    "i-eat-rice": {
+      "text": "I eat rice.",
+      "hash": "c25093eac8d0"
+    },
+    "how-many-potatoes-do-i-have": {
+      "text": "How many potatoes do I have?",
+      "hash": "809f34512357"
+    },
+    "i-have-one-lemon": {
+      "text": "I have one lemon.",
+      "hash": "e0d58361a0e4"
+    },
+    "how-many-lemons-do-i-have": {
+      "text": "How many lemons do I have?",
+      "hash": "ecc91e93cffe"
+    },
+    "i-have-one-salad": {
+      "text": "I have one salad.",
+      "hash": "3af6ad69adad"
+    },
+    "i-have-two-cakes": {
+      "text": "I have two cakes.",
+      "hash": "e0ddf16d8adc"
+    },
+    "how-many-salads-do-i-have": {
+      "text": "How many salads do I have?",
+      "hash": "80141e3264ec"
+    },
+    "we-eat-our-pizza": {
+      "text": "We eat our pizza.",
+      "hash": "a24223c75b6e"
+    },
+    "i-like-my-salad": {
+      "text": "I like my salad.",
+      "hash": "8ab5547b9602"
+    },
+    "we-make-juice": {
+      "text": "We make juice.",
+      "hash": "861b7063161a"
+    },
+    "i-eat-my-bread": {
+      "text": "I eat my bread.",
+      "hash": "b60e71272d87"
+    },
+    "we-like-our-bread": {
+      "text": "We like our bread.",
+      "hash": "07e1383a4b5b"
+    },
+    "i-see-my-cake": {
+      "text": "I see my cake.",
+      "hash": "78a196581224"
+    },
+    "we-have-three-cakes": {
+      "text": "We have three cakes.",
+      "hash": "758b6ece2fde"
+    },
+    "i-have-one-apple": {
+      "text": "I have one apple.",
+      "hash": "e00f7d58ce48"
+    },
+    "how-many-cakes-do-we-have": {
+      "text": "How many cakes do we have?",
+      "hash": "17d10baba92e"
+    },
+    "i-eat-my-rice": {
+      "text": "I eat my rice.",
+      "hash": "99c8ccead6a1"
+    },
+    "we-eat-our-grapes": {
+      "text": "We eat our grapes.",
+      "hash": "93a89ba1b306"
+    },
+    "i-see-a-lemon": {
+      "text": "I see a lemon.",
+      "hash": "8b63cc59f22b"
+    },
+    "we-eat-our-cheese": {
+      "text": "We eat our cheese.",
+      "hash": "7cb87065db8a"
+    },
+    "i-want-grapes": {
+      "text": "I want grapes.",
+      "hash": "653774f64d57"
+    },
+    "i-want-salad": {
+      "text": "I want salad.",
+      "hash": "ab28940d98d9"
+    },
+    "we-like-our-cake": {
+      "text": "We like our cake.",
+      "hash": "abb753240af2"
+    },
+    "i-have-my-apple": {
+      "text": "I have my apple.",
+      "hash": "63a9e1f485e9"
+    },
+    "i-like-my-pizza": {
+      "text": "I like my pizza.",
+      "hash": "71d38b45ee87"
+    },
+    "we-have-our-milk": {
+      "text": "We have our milk.",
+      "hash": "ffd38be5da93"
+    },
+    "i-eat-my-egg": {
+      "text": "I eat my egg.",
+      "hash": "755515304746"
+    },
+    "we-want-soup": {
+      "text": "We want soup.",
+      "hash": "4cd8299abc5e"
+    },
+    "i-like-fish": {
+      "text": "I like fish.",
+      "hash": "a056dc7b2c82"
+    },
+    "i-like-my-egg": {
+      "text": "I like my egg.",
+      "hash": "f1d4ddbe9ff2"
+    },
+    "we-have-four-eggs": {
+      "text": "We have four eggs.",
+      "hash": "23def7804996"
+    },
+    "i-have-three-apples": {
+      "text": "I have three apples.",
+      "hash": "89c3272427b2"
+    },
+    "how-many-apples-do-i-have": {
+      "text": "How many apples do I have?",
+      "hash": "53126b4a3a1d"
+    },
+    "i-have-one-pizza": {
+      "text": "I have one pizza.",
+      "hash": "439bc0fc46d9"
+    },
+    "how-many-pizzas-do-i-have": {
+      "text": "How many pizzas do I have?",
+      "hash": "dfd188957150"
+    },
+    "these-are-pizzas": {
+      "text": "These are pizzas.",
+      "hash": "a6753f5d1371"
+    },
+    "i-want-my-shirt": {
+      "text": "I want my shirt.",
+      "hash": "51d8734859a0"
+    },
+    "my-shirt-is-blue": {
+      "text": "My shirt is blue.",
+      "hash": "c3bd61c565f3"
+    },
+    "my-hat-is-red": {
+      "text": "My hat is red.",
+      "hash": "19678baef4eb"
+    },
+    "what-color-is-my-hat": {
+      "text": "What color is my hat?",
+      "hash": "3a1d12a5e5b8"
+    },
+    "i-drink-water": {
+      "text": "I drink water.",
+      "hash": "bb86913d711d"
+    },
+    "i-eat-two-apples": {
+      "text": "I eat two apples.",
+      "hash": "28f2317455ad"
+    },
+    "how-many-apples-do-i-eat": {
+      "text": "How many apples do I eat?",
+      "hash": "1628533c0032"
+    },
+    "i-like-my-hat": {
+      "text": "I like my hat.",
+      "hash": "96eb03998d6c"
+    },
+    "these-are-cakes": {
+      "text": "These are cakes.",
+      "hash": "0873ce7d3405"
+    },
+    "i-have-a-crab": {
+      "text": "I have a crab.",
+      "hash": "ca037f9a6595"
+    },
+    "we-like-our-boat": {
+      "text": "We like our boat.",
+      "hash": "bf59a85a148d"
+    },
+    "i-have-two-shells": {
+      "text": "I have two shells.",
+      "hash": "c48109df97a5"
+    },
+    "i-have-one-boat": {
+      "text": "I have one boat.",
+      "hash": "5ba7874afbbb"
+    },
+    "how-many-shells-do-i-have": {
+      "text": "How many shells do I have?",
+      "hash": "25cd6d482414"
+    },
+    "my-boat-is-blue": {
+      "text": "My boat is blue.",
+      "hash": "dc1447064d41"
+    },
+    "my-shell-is-pink": {
+      "text": "My shell is pink.",
+      "hash": "775f6c5cb40f"
+    },
+    "what-color-is-my-boat": {
+      "text": "What color is my boat?",
+      "hash": "cac6dd87c229"
+    },
+    "i-have-a-shell": {
+      "text": "I have a shell.",
+      "hash": "62432c7f4063"
+    },
+    "i-see-a-shell": {
+      "text": "I see a shell.",
+      "hash": "6e373d3d53d1"
+    },
+    "we-find-a-crab": {
+      "text": "We find a crab.",
+      "hash": "e6bedb3e8735"
+    },
+    "i-have-a-snorkel": {
+      "text": "I have a snorkel.",
+      "hash": "e7288ba00d85"
+    },
+    "i-like-my-shell": {
+      "text": "I like my shell.",
+      "hash": "328edde17189"
+    },
+    "i-see-three-crabs": {
+      "text": "I see three crabs.",
+      "hash": "3a453601bd60"
+    },
+    "i-see-one-turtle": {
+      "text": "I see one turtle.",
+      "hash": "7016a7254c6b"
+    },
+    "how-many-crabs-do-i-see": {
+      "text": "How many crabs do I see?",
+      "hash": "e42693a96dc5"
+    },
+    "these-are-shells": {
+      "text": "These are shells.",
+      "hash": "8b04574adecd"
+    },
+    "i-want-a-boat": {
+      "text": "I want a boat.",
+      "hash": "5a06846acc62"
+    },
+    "i-see-a-turtle": {
+      "text": "I see a turtle.",
+      "hash": "9debed145ffd"
+    },
+    "these-are-sharks": {
+      "text": "These are sharks.",
+      "hash": "5163fe677c4a"
+    },
+    "i-like-my-turtle": {
+      "text": "I like my turtle.",
+      "hash": "a4b9b3a905dd"
+    },
+    "we-see-our-boat": {
+      "text": "We see our boat.",
+      "hash": "edc798bb20fd"
+    },
+    "these-are-turtles": {
+      "text": "These are turtles.",
+      "hash": "26a5e4d54988"
+    },
+    "i-have-a-boat": {
+      "text": "I have a boat.",
+      "hash": "5f5447f8befc"
+    },
+    "we-like-our-flippers": {
+      "text": "We like our flippers.",
+      "hash": "6e8f0da71701"
+    },
+    "i-like-my-bucket": {
+      "text": "I like my bucket.",
+      "hash": "849aeb0dae3d"
+    },
+    "we-have-our-flippers": {
+      "text": "We have our flippers.",
+      "hash": "dd22215275d6"
+    },
+    "these-are-crabs": {
+      "text": "These are crabs.",
+      "hash": "31c466f4a09a"
+    },
+    "i-like-my-kite": {
+      "text": "I like my kite.",
+      "hash": "757dd0bb2a5b"
+    },
+    "i-want-a-game": {
+      "text": "I want a game.",
+      "hash": "60a7ea60e457"
+    },
+    "we-make-a-kite": {
+      "text": "We make a kite.",
+      "hash": "3d751cd084e7"
+    },
+    "i-see-a-bike": {
+      "text": "I see a bike.",
+      "hash": "3d1476cd5c2d"
+    },
+    "i-like-my-game": {
+      "text": "I like my game.",
+      "hash": "df89a2664212"
+    },
+    "we-open-our-book": {
+      "text": "We open our book.",
+      "hash": "3aaa06fe5ccb"
+    },
+    "we-eat-our-cake": {
+      "text": "We eat our cake.",
+      "hash": "c694d5d59b6d"
+    },
+    "i-want-a-cake": {
+      "text": "I want a cake.",
+      "hash": "fa6dfdab49dd"
+    },
+    "these-are-kites": {
+      "text": "These are kites.",
+      "hash": "89f9aab6b169"
+    },
+    "we-want-a-book": {
+      "text": "We want a book.",
+      "hash": "f732154b2735"
+    },
+    "i-like-my-book": {
+      "text": "I like my book.",
+      "hash": "22a486f52342"
+    },
+    "my-book-is-blue": {
+      "text": "My book is blue.",
+      "hash": "183b2ad73d5b"
+    },
+    "my-bag-is-green": {
+      "text": "My bag is green.",
+      "hash": "f2d11a754a6f"
+    },
+    "what-color-is-my-book": {
+      "text": "What color is my book?",
+      "hash": "5078cfdf08cd"
+    },
+    "i-have-three-pencils": {
+      "text": "I have three pencils.",
+      "hash": "cadf4e41269d"
+    },
+    "i-have-one-book": {
+      "text": "I have one book.",
+      "hash": "d5c729d040fe"
+    },
+    "how-many-pencils-do-i-have": {
+      "text": "How many pencils do I have?",
+      "hash": "c09babee270e"
+    },
+    "i-see-one-dog": {
+      "text": "I see one dog.",
+      "hash": "4f3e08985400"
+    },
+    "i-see-three-cats": {
+      "text": "I see three cats.",
+      "hash": "4bc5fcdeb225"
+    },
+    "how-many-dogs-do-i-see": {
+      "text": "How many dogs do I see?",
+      "hash": "0a95852ca404"
+    },
+    "we-want-a-bike": {
+      "text": "We want a bike.",
+      "hash": "f0d51661c4ee"
+    },
+    "i-want-a-kite": {
+      "text": "I want a kite.",
+      "hash": "583222effe48"
+    },
+    "i-like-my-bag": {
+      "text": "I like my bag.",
+      "hash": "083564ee6c18"
+    },
+    "my-bag-is-red": {
+      "text": "My bag is red.",
+      "hash": "5ccb82ab5b6b"
+    },
+    "what-color-is-my-bag": {
+      "text": "What color is my bag?",
+      "hash": "4d46b1775aea"
+    },
+    "i-have-two-books": {
+      "text": "I have two books.",
+      "hash": "5a7e032c2aa3"
+    },
+    "i-have-one-bag": {
+      "text": "I have one bag.",
+      "hash": "2013c863ec48"
+    },
+    "how-many-books-do-i-have": {
+      "text": "How many books do I have?",
+      "hash": "c18475455d6a"
+    },
+    "i-see-two-cats": {
+      "text": "I see two cats.",
+      "hash": "f95727e8d71a"
+    },
+    "how-many-cats-do-i-see": {
+      "text": "How many cats do I see?",
+      "hash": "7b30737f0074"
+    },
+    "i-see-a-game": {
+      "text": "I see a game.",
+      "hash": "98c0061abed5"
+    },
+    "we-see-our-kite": {
+      "text": "We see our kite.",
+      "hash": "2e390b11f4ff"
+    },
+    "i-like-my-bike": {
+      "text": "I like my bike.",
+      "hash": "1c98a2429545"
+    },
+    "we-have-our-game": {
+      "text": "We have our game.",
+      "hash": "a96f970cf269"
+    },
+    "my-ball-is-blue": {
+      "text": "My ball is blue.",
+      "hash": "c7ce9e9fa94a"
+    },
+    "i-play-at-school": {
+      "text": "I play at school.",
+      "hash": "259ba2755ea6"
+    },
+    "what-color-is-my-ball": {
+      "text": "What color is my ball?",
+      "hash": "a1c9b69328cf"
+    },
+    "i-have-two-dolls": {
+      "text": "I have two dolls.",
+      "hash": "10ef5d0b4b04"
+    },
+    "i-have-one-ball": {
+      "text": "I have one ball.",
+      "hash": "81b7fd8d1a48"
+    },
+    "how-many-dolls-do-i-have": {
+      "text": "How many dolls do I have?",
+      "hash": "aae5c88ee81d"
+    },
+    "i-see-my-book": {
+      "text": "I see my book.",
+      "hash": "9df414d696db"
+    },
+    "my-cat-is-black": {
+      "text": "My cat is black.",
+      "hash": "4ee81b1f9d86"
+    },
+    "i-see-two-dogs": {
+      "text": "I see two dogs.",
+      "hash": "202c070e3fc7"
+    },
+    "what-color-is-my-cat": {
+      "text": "What color is my cat?",
+      "hash": "351ffeebd479"
+    },
+    "we-play-our-game": {
+      "text": "We play our game.",
+      "hash": "0ee972b811f5"
+    },
+    "my-kite-is-red": {
+      "text": "My kite is red.",
+      "hash": "8f714f274cc7"
+    },
+    "what-color-is-my-kite": {
+      "text": "What color is my kite?",
+      "hash": "e94884028dfb"
+    },
+    "these-are-books": {
+      "text": "These are books.",
+      "hash": "e74b8f4c23ca"
+    },
+    "these-are-bikes": {
+      "text": "These are bikes.",
+      "hash": "4b549a31d857"
+    },
+    "my-shirt-is-green": {
+      "text": "My shirt is green.",
+      "hash": "4eb4570a54f1"
+    },
+    "my-book-is-green": {
+      "text": "My book is green.",
+      "hash": "077fa750a09f"
+    },
+    "my-kite-is-yellow": {
+      "text": "My kite is yellow.",
+      "hash": "d802c3a74cfe"
     }
   }
 }

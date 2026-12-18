@@ -7,6 +7,9 @@
   unit) carry the first 36, with recorded clips for their new sentences. The other books'
   questions are unchanged. Stages 25–38 (home, town and animals) add 99 more, again with
   recorded clips for their new sentences.
+- Stages 39–57 (clothes, food, the beach, activities, the last reading extra and the
+  bonus) carry 128 more own-written questions, each stage at least 30% on top of its
+  section's pack count; with recorded clips for their new sentences.
 
 ## 2026-12-17 — Save codes carry a slot for the Look Extra book
 
