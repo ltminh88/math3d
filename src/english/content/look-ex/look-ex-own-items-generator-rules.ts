@@ -16,9 +16,38 @@ import { expectBuilderNotInBank } from './look-ex-own-items-diversity-rules';
 
 const NUMBER_WORDS = ['one', 'two', 'three', 'four', 'five'];
 
+/**
+ * Town places an own-written true/false sentence may also name: each has a clear picture
+ * and a plain -s plural. Left out: park and zoo (the picture shows something else) and
+ * library (its plural is not plain -s).
+ */
+const TRUE_FALSE_TOWN_WORDS = [
+  'school',
+  'hospital',
+  'shop',
+  'bank',
+  'store',
+  'cinema',
+  'restaurant',
+  'bridge',
+  'museum',
+  'market',
+  'playground',
+  'street',
+];
+
+const TRUE_FALSE_WORDS: readonly string[] = [...TRUE_FALSE_OBJECT_WORDS, ...TRUE_FALSE_TOWN_WORDS];
+
+/**
+ * Town pictures a child could mix up at a glance, beside the shared look-alike families:
+ * a bank and a museum both draw as a building with columns, so a false sentence may not
+ * name one over the other's picture.
+ */
+const TRUE_FALSE_LOOK_ALIKE_PAIRS: readonly (readonly [string, string])[] = [['bank', 'museum']];
+
 /** Sentence glue that names no thing, beside the objects, colours and counts. */
 const TRUE_FALSE_GLUE =
-  "i we my our a an the this that it it's is are there there's here see have has in on at with and can can't not no yes".split(
+  "i we my our a an the this that these it it's is are there there's here see have has in on at with and can can't not no yes".split(
     ' ',
   );
 
@@ -107,15 +136,13 @@ export function expectGeneratorRules(entry: LookExOwnEntry): void {
     }
     case 'true-false': {
       for (const word of entry.pictureWords) {
-        expect(TRUE_FALSE_OBJECT_WORDS, `${at} "${word}" is a true/false object`).toContain(word);
+        expect(TRUE_FALSE_WORDS, `${at} "${word}" is a true/false object`).toContain(word);
       }
-      // The sentence may only name a listed object (plural allowed): a place or another
+      // The sentence may only name a listed object or town place (plural allowed): another
       // thing ("This is a zoo." over the giraffe picture) reads as true to the child even
       // when the answer is false. Colours and counts are the generator's other templates,
       // and the action after "can" ("The cow can walk.") names no thing.
-      const objects = new Set(
-        TRUE_FALSE_OBJECT_WORDS.flatMap((word) => [word, `${word}s`, `${word}es`]),
-      );
+      const objects = new Set(TRUE_FALSE_WORDS.flatMap((word) => [word, `${word}s`, `${word}es`]));
       const named = wordsOf(entry.sentence);
       const canAt = named.findIndex((word) => word === 'can' || word === "can't");
       named.forEach((word, i) => {
@@ -130,7 +157,7 @@ export function expectGeneratorRules(entry: LookExOwnEntry): void {
           `${at} "${entry.sentence}" names only true/false objects, not "${word}"`,
         ).toBe(true);
       });
-      const namedObjects = TRUE_FALSE_OBJECT_WORDS.filter((word) =>
+      const namedObjects = TRUE_FALSE_WORDS.filter((word) =>
         named.some((w) => w === word || w === `${word}s` || w === `${word}es`),
       );
       if (entry.answer) {
@@ -155,8 +182,13 @@ export function expectGeneratorRules(entry: LookExOwnEntry): void {
         }
         for (const word of namedObjects.filter((w) => !entry.pictureWords.includes(w))) {
           for (const pictured of entry.pictureWords) {
+            const mixedUp =
+              lookAlike(word, pictured) ||
+              TRUE_FALSE_LOOK_ALIKE_PAIRS.some(
+                ([a, b]) => (a === word && b === pictured) || (a === pictured && b === word),
+              );
             expect(
-              lookAlike(word, pictured),
+              mixedUp,
               `${at} "${entry.sentence}" does not name look-alike "${word}" of "${pictured}"`,
             ).toBe(false);
           }

@@ -81,6 +81,42 @@ describe('extra-book own-written generator rules', () => {
     expect(() => expectOwnItemSentenceRules([entry])).toThrow(/look-alike/);
   });
 
+  it('a true/false sentence may point at pictured town places in the plural', () => {
+    const entry: LookExOwnEntry = {
+      stage: 30,
+      skillId: 'en-lwb-true-false',
+      kind: 'true-false',
+      sentence: 'These are schools.',
+      answer: true,
+      pictureWords: ['school', 'school'],
+    };
+    expect(() => expectOwnItemSentenceRules([entry])).not.toThrow();
+  });
+
+  it('a false true/false sentence does not name a museum over a bank picture', () => {
+    const entry: LookExOwnEntry = {
+      stage: 31,
+      skillId: 'en-lwb-true-false',
+      kind: 'true-false',
+      sentence: 'These are museums.',
+      answer: false,
+      pictureWords: ['bank', 'bank'],
+    };
+    expect(() => expectOwnItemSentenceRules([entry])).toThrow(/look-alike/);
+  });
+
+  it('a false true/false sentence does not name a bank over a museum picture', () => {
+    const entry: LookExOwnEntry = {
+      stage: 31,
+      skillId: 'en-lwb-true-false',
+      kind: 'true-false',
+      sentence: 'These are banks.',
+      answer: false,
+      pictureWords: ['museum', 'museum'],
+    };
+    expect(() => expectOwnItemSentenceRules([entry])).toThrow(/look-alike/);
+  });
+
   it('a sentence board holds no look-alike picture pair', () => {
     const entry: LookExOwnEntry = {
       stage: 33,

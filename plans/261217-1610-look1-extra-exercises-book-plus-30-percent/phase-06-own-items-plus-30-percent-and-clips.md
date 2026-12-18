@@ -43,6 +43,11 @@
   (chọn chữ cái đầu, đánh vần, bảng từ, tìm chữ) (Q153 = a, 18/12).
 - Mỗi PR chỉ sửa dòng tổng trong `collect-items.test.ts` và ghi chú cách cộng, tăng đúng bằng số câu mới
   (Q154 = a, 18/12).
+- Bài đúng/sai tự viết chỉ khác câu máy sinh ở khung câu thì không tính vào số bài mới;
+  viết dạng máy sinh không ra (câu "can", câu chỉ chỗ, câu số nhiều "These are …"),
+  hoặc bù bằng bài xếp câu, bài đọc (Q155 = a, 18/12).
+- Bài tự viết có từ nằm ngoài phần sách của chặng đó thì không tính vào +30%;
+  viết lại bằng từ của phần, hoặc thay bằng bài xếp câu, bài đọc dùng từ của phần (Q157 = a, 18/12).
 - Mọi câu mới có clip; `speakable-texts-coverage.test.ts` và `audio-coverage.test.ts` xanh.
 - Chạm được trên điện thoại và máy tính bảng (không thêm widget mới thì không cần e2e mới).
 - Ghim/golden chỉ tạo lại cho skill bị đổi; sửa dòng test cũ trên main phải có anh duyệt (thêm test mới thì được).

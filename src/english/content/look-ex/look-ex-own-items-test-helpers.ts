@@ -24,6 +24,9 @@ import { lookExUnitForStage } from './look-ex-units';
 /** Question glue a reading question may use beside taught and everyday words. */
 const QUESTION_WORDS = ['what', 'how', 'many', 'do', 'where', 'color'];
 
+/** Plural pointing glue a true/false sentence may use ("These are chairs."). */
+const PLURAL_POINTING_WORDS = ['these'];
+
 /** The lines an entry shows the child, for the taught-words check. */
 function entryLines(entry: LookExOwnEntry): string[] {
   switch (entry.kind) {
@@ -58,6 +61,7 @@ function untaughtIn(entry: LookExOwnEntry, line: string): string[] {
     ...EVERYDAY_WORDS_STAGES_2_3,
     ...EVERYDAY_WORDS_LATER_STAGES,
     ...QUESTION_WORDS,
+    ...PLURAL_POINTING_WORDS,
   ]);
   const known = (word: string): boolean =>
     [word, word.replace(/s$/, ''), word.replace(/es$/, '')].some(

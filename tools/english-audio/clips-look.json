@@ -5675,10 +5675,6 @@
       "text": "My hair is brown.",
       "hash": "1065fec59c2b"
     },
-    "my-eyes-are-blue": {
-      "text": "My eyes are blue.",
-      "hash": "bd134e167edb"
-    },
     "what-color-is-my-hair": {
       "text": "What color is my hair?",
       "hash": "d13ca88a7d42"
@@ -5818,6 +5814,14 @@
     "i-have-a-big-nose": {
       "text": "I have a big nose.",
       "hash": "d2643eb9374c"
+    },
+    "my-eyes-are-small": {
+      "text": "My eyes are small.",
+      "hash": "a3ab01f41ccb"
+    },
+    "i-have-green-eyes": {
+      "text": "I have green eyes.",
+      "hash": "1651b75e679d"
     }
   }
 }

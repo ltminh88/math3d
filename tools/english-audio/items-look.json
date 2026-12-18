@@ -7145,7 +7145,7 @@
     "seed": false
   },
   {
-    "text": "My eyes are blue.",
+    "text": "My eyes are small.",
     "kind": "sentence",
     "seed": false
   },
@@ -7181,6 +7181,11 @@
   },
   {
     "text": "My hair is long.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have green eyes.",
     "kind": "sentence",
     "seed": false
   },
