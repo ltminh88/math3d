@@ -14,7 +14,7 @@
 - Mô tả: sách thứ tư `look-ex` (level `look-ex`, gói `look-ex`), 57 chặng theo đúng thứ tự sách, mỗi chặng
   đúng một phần của sách (anh chốt Q146 = a); mở chặng khi bài LOOK tương ứng đủ 2 sao; cổng vào cạnh cổng vở bài tập.
   Không có gói thì chặng vẫn chơi được bằng nội dung LOOK tự viết đang có.
-- Priority: P2 · Implementation status: pending · Review status: pending
+- Priority: P2 · Implementation status: done (PR #344 sách + level + cổng, PR #345 công cụ gói) · Review status: done
 - Owner: Muse PR (muse-sun, chuyển từ muse-min 17/12), có thể chia 2 PR: (a) sách + level + cổng, (b) mã sách trong công cụ gói.
 - Effort: 2.5d
 
@@ -115,7 +115,8 @@ Có 6 bài đổi được nhưng chưa có dạng hợp; phase 5 quyết từng
 ## Requirements
 - `ENGLISH_BOOKS['look-ex']`, `EnglishBookId`, `PackBookId`, `BOOKS`, `PACK_BOOKS` có `look-ex`; handler
   chặn `stage > 57`.
-- Cổng `look-ex` trong thế giới 3D cạnh cổng `look-wb`, chỉ hiện khi có ít nhất một chặng mở.
+- Cổng `look-ex` trong thế giới 3D cạnh cổng `look-wb`. Q149 = a (anh, chat 17/12): bé lớp 3 thấy cổng ngay từ đầu, như cổng
+  vở bài tập; cổng ghi cần qua chặng nào của LOOK để mở, chặng chưa mở thì chưa vào được.
 - Chạm được trên điện thoại và máy tính bảng (4 project Playwright, chỉ dùng `tap()`, nút ≥ 44 px).
 - Nội dung sách nằm ở chunk tải sau, không vào chunk chính.
 
@@ -143,11 +144,11 @@ tools/english-pack/*: 'look-ex' ─▶ build-pack / check-overlap / emit / leak-
 5. Ảnh thay đổi → nhãn `parity-change`, chụp lại ở máy local.
 
 ## Todo list
-- [ ] Test đỏ bảng chặng, quyền, handler, daily
-- [ ] units + kịch bản vòng
-- [ ] Level + cổng + e2e chạm
-- [ ] Công cụ gói nhận `look-ex`
-- [ ] Parity
+- [x] Test đỏ bảng chặng, quyền, handler, daily
+- [x] units + kịch bản vòng
+- [x] Level + cổng + e2e chạm
+- [x] Công cụ gói nhận `look-ex`
+- [x] Parity
 
 ## Success Criteria
 - Chơi hết chặng 1 và chặng Unit 1 không cần gói; chặng Unit 2 khoá khi LOOK chưa đủ 2 sao.

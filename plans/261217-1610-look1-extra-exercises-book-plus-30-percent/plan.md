@@ -7,7 +7,7 @@ effort: 13.5d
 branch: main
 tags: [english, look, look-ex, pack, save-code, content, audio]
 created: 2026-12-17
-updated: "2026-12-17T18:40:19+07:00"
+updated: "2026-12-18T13:15:01+07:00"
 ---
 
 # Sách LOOK 1 Extra Exercises
@@ -27,10 +27,10 @@ không tải âm thanh đó; bài nghe chỉ làm bằng câu tự viết và cl
 |-------|------|--------|
 | 01 | [Gộp PDF, kiểm thứ tự trang](phase-01-merge-pdf-and-verify-page-order.md) — reviewer, máy local; cần: —; 0.5d | done (176 trang: 9 trang đầu sách + trang in 1–167; bỏ 6 tờ chụp đôi/mờ) |
 | 02 | [Bảng đối chiếu từng phần sách với LOOK + LOOK-WB](phase-02-section-coverage-table.md) — reviewer, máy local; cần: 1; 1d | done (292 bài, 1 558 câu; 57 phần chơi được; chờ anh chốt số chặng) |
-| 03 | [Chỗ cho level `look-ex` trong mã lưu (M3D10)](phase-03-save-code-look-ex-level-slot.md) — Muse PR (muse-min); cần: —; 1d | pending |
-| 04 | [Khung sách `look-ex`, mở chặng theo bài LOOK](phase-04-look-ex-book-shell-and-unlock.md) — Muse PR (muse-sun); cần: 3; 2.5d | pending |
-| 05 | [Gói sách Extra + soát nội dung độc lập](phase-05-look-ex-local-pack-and-review.md) — reviewer, máy local (Q147 = a); cần: 2, 4; 3d | pending |
-| 06 | [Thêm 30% bài tự viết theo từng phần + clip](phase-06-own-items-plus-30-percent-and-clips.md) — Muse PR (3 Muse chia khối bài); cần: 4, 5; 4d | pending |
+| 03 | [Chỗ cho level `look-ex` trong mã lưu (M3D10)](phase-03-save-code-look-ex-level-slot.md) — Muse PR (muse-min); cần: —; 1d | done (#346) |
+| 04 | [Khung sách `look-ex`, mở chặng theo bài LOOK](phase-04-look-ex-book-shell-and-unlock.md) — Muse PR (muse-sun); cần: 3; 2.5d | done (#344, #345) |
+| 05 | [Gói sách Extra + soát nội dung độc lập](phase-05-look-ex-local-pack-and-review.md) — reviewer, máy local (Q147 = a); cần: 2, 4; 3d | done (1 101 bài trong gói, soát độc lập xong) |
+| 06 | [Thêm 30% bài tự viết theo từng phần + clip](phase-06-own-items-plus-30-percent-and-clips.md) — Muse PR (3 Muse chia khối bài); cần: 4, 5; 4d | in-progress |
 | 07 | [Đo lại, tài liệu](phase-07-measure-and-docs.md) — Muse PR (muse-sun) + reviewer đếm gói (Q147 = a); cần: 5, 6; 1d | pending |
 | 08 | [Bản thử preview, rồi bản chính khi anh viết "deploy đi"](phase-08-preview-then-prod-deploy.md) — reviewer, máy local (Q147 = a), chỉ khi anh viết "deploy đi"; cần: 7; 0.5d | pending |
 
@@ -65,3 +65,5 @@ không tải âm thanh đó; bài nghe chỉ làm bằng câu tự viết và cl
 - Q147 = a (chat 17/12 18:37): reviewer làm phần cần file sách ở phase 5, 7, 8; mọi phần mã vẫn do Muse làm.
 - Chat 17/12 18:40: reviewer là người duy nhất xem sách; việc gì cần làm thêm thì giao Muse (chỉ đưa số, từ đơn,
   tên mẫu câu, skill/kind; không đưa câu hay hình của sách).
+- Q149 = a (chat 17/12): cổng `look-ex` hiện ngay từ đầu cho bé lớp 3, như cổng vở bài tập (phase 4).
+- Q156 = a (18/12): bỏ khỏi gói 129 bài trùng câu tự viết đã có; mục tiêu +30% giữ như đã giao (phase 5).

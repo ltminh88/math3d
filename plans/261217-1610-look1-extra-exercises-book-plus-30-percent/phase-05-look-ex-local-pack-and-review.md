@@ -11,7 +11,7 @@
 - Mô tả: lấy bài của sách theo `look-ex-sections.json` thành item gói (đúng skill + kind với ô kịch bản của
   chặng), cắt hình cần thiết, dựng `.english-pack/pack-look-ex.json`, rồi một tác tử độc lập chỉ đọc soát lại.
   Chốt số N(phần) = số item gói làm từ mỗi phần — mốc để tính +30% ở phase 6.
-- Priority: P2 · Implementation status: pending · Review status: pending
+- Priority: P2 · Implementation status: done (18/12) · Review status: done (soát độc lập 3 vòng)
 - Owner: reviewer, máy local (anh chốt Q147 = a, 17/12). Soát: một tác tử chỉ đọc, mới tinh, không thấy lý lẽ của người dựng.
 - Effort: 3d
 
@@ -51,11 +51,11 @@ look-ex-sections.json ─▶ look-ex-src.json (DSL, local) ─▶ crop (local) �
 5. Đếm N(phần) và ghi báo cáo số. Chọn (B): bước 1 ghi vào stage của `pack-look.json`/`pack-look-wb.json` theo bài.
 
 ## Todo list
-- [ ] look-ex-src.json theo 57 chặng (mỗi chặng một phần sách)
-- [ ] Cắt hình, xem từng hình
-- [ ] Build + validation + overlap + leak scan
-- [ ] Soát độc lập, sửa
-- [ ] Báo cáo số N(phần)
+- [x] look-ex-src.json theo 57 chặng (mỗi chặng một phần sách)
+- [x] Cắt hình, xem từng hình
+- [x] Build + validation + overlap + leak scan
+- [x] Soát độc lập, sửa
+- [x] Báo cáo số N(phần)
 
 ## Success Criteria
 - Validation, overlap, leak scan đều sạch; mỗi phần đã quét có ≥ 1 item hoặc ghi rõ lý do 0.
@@ -76,6 +76,15 @@ look-ex-sections.json ─▶ look-ex-src.json (DSL, local) ─▶ crop (local) �
 ## Security Considerations
 - Không `git add` gì trong `.english-pack/` (`git check-ignore` trước). Passphrase chỉ là biến môi trường trên Vercel, tác tử không đọc.
 - Báo cáo commit không có câu, hình, tên bé.
+
+## Kết quả (18/12)
+- Gói dựng từ sách 1 240 bài / 57 chặng; trong gói 1 101 bài, 404 hình, 2,74 MB (cả 4 gói 6,37 MB). Số theo chặng:
+  [reports/reviewer-02-look-ex-pack-counts.md](reports/reviewer-02-look-ex-pack-counts.md).
+- Q156 = a (anh, 18/12): bỏ khỏi gói 129 bài trùng câu tự viết đã có của LOOK; mục tiêu +30% ở phase 6 giữ như đã
+  giao (395 bài, tính trên N gốc 1 229). Thêm 10 bài có cụm chữ đã nằm sẵn trong mã game cũng bỏ, để leak scan sạch.
+- Soát độc lập 3 vòng, 0 lỗi chặn còn lại: [reports/reviewer-03-look-ex-independent-review.md](reports/reviewer-03-look-ex-independent-review.md).
+- Gói Extra để ngoài `.english-pack/` (ở `.english-pack/work/look-ex/`) tới phase 8; lọc lại bằng hai bộ chặn sau khi
+  gộp hết bài tự viết của phase 6, rồi mới deploy.
 
 ## Next steps
 - Phase 6 nhận N(phần).
