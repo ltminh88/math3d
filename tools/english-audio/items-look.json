@@ -7295,7 +7295,7 @@
     "seed": false
   },
   {
-    "text": "I wear my cap.",
+    "text": "I have my cap.",
     "kind": "sentence",
     "seed": false
   },
@@ -7305,7 +7305,7 @@
     "seed": false
   },
   {
-    "text": "I wear my dress.",
+    "text": "I want a dress.",
     "kind": "sentence",
     "seed": false
   },
@@ -7600,7 +7600,7 @@
     "seed": false
   },
   {
-    "text": "We eat our salad.",
+    "text": "I want salad.",
     "kind": "sentence",
     "seed": false
   },
@@ -7690,12 +7690,12 @@
     "seed": false
   },
   {
-    "text": "I eat two bananas.",
+    "text": "I eat two apples.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "How many bananas do I eat?",
+    "text": "How many apples do I eat?",
     "kind": "sentence",
     "seed": false
   },
@@ -7850,7 +7850,7 @@
     "seed": false
   },
   {
-    "text": "I see my kite.",
+    "text": "I want a game.",
     "kind": "sentence",
     "seed": false
   },
@@ -8000,7 +8000,7 @@
     "seed": false
   },
   {
-    "text": "I love my school.",
+    "text": "I want a doll.",
     "kind": "sentence",
     "seed": false
   },
@@ -8045,7 +8045,7 @@
     "seed": false
   },
   {
-    "text": "We see our school.",
+    "text": "We have our ball.",
     "kind": "sentence",
     "seed": false
   },

@@ -88,7 +88,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
   judge(51, 'This is a crab.', true, ['crab']),
   // Stage 52 (activities, first half).
   builder(52, 'I like my kite.', 'kite'),
-  builder(52, 'I see my kite.', 'kite'),
+  builder(52, 'I want a game.', 'game'),
   builder(52, 'We make a kite.', 'kite'),
   builder(52, 'We like our ball.', 'ball'),
   builder(52, 'I like my game.', 'game'),
@@ -146,7 +146,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
   ),
   builder(54, 'I see my dad.', 'dad'),
   // Stage 55 (activities review).
-  builder(55, 'I love my school.', 'school'),
+  builder(55, 'I want a doll.', 'doll'),
   builder(55, 'I like my doll.', 'doll'),
   builder(55, 'I see my ball.', 'ball'),
   read(
@@ -163,7 +163,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
     ['two', 'one', 'four'],
     'two',
   ),
-  builder(55, 'We see our school.', 'school'),
+  builder(55, 'We have our ball.', 'ball'),
   // Stage 56 (reading extra).
   read(
     56,
