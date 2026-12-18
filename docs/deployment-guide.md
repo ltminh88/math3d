@@ -137,7 +137,7 @@ Credits: `public/english-audio/AUDIO-CREDITS.md`.
 
 The pack client (`src/english/pack/`) POSTs to `/api/english-pack`; the contract
 (`src/english/english-pack-contract.ts`) pins the parts `items` | `images`, `book`
-`cec` | `look` (absent = `cec`), `stage` 1..`book.stages` and `Cache-Control: no-store`.
+`cec` | `look` | `look-wb` | `look-ex` (absent = `cec`), `stage` 1..`book.stages` and `Cache-Control: no-store`.
 The family passphrase lives only in the Vercel env var `ENGLISH_PACK_PASSPHRASE`
 (Production scope) — the author sets it; name it, never its value, in any doc,
 comment or log. Without the env var the function answers 503 and the game stays
@@ -164,7 +164,7 @@ The function is never committed. `tools/english-pack/emit-pack-function.mjs`
 writes it into the built deploy folder as `api/english-pack.mjs` (a zero-config
 Vercel Node function, default export `(req, res)`), inlining whatever local packs
 exist in the git-ignored `.english-pack/` (`pack-cec.json`, `pack-look.json`,
-`pack-look-wb.json`).
+`pack-look-wb.json`, `pack-look-ex.json`).
 No pack for a book → 503 for that book. The handler (`pack-handler.ts`): POST only
 (else 405); `book`/`part`/`stage` whitelisted (else 400); timing-safe passphrase
 compare, wrong → ~400 ms delay then 401; every response JSON + `no-store`; the
@@ -178,7 +178,7 @@ npm run pack:emit        # overlap check per book + emit api/english-pack.mjs + 
 npx vercel@65.9.0 deploy .preview/deploy --prod --yes --project mathgame
 ```
 
-`pack:emit` runs the overlap check for `cec`, `look` and `look-wb`, and fails
+`pack:emit` runs the overlap check for `cec`, `look`, `look-wb` and `look-ex`, and fails
 (exit 1) when an own string in `src/english/content/**` equals a pack sentence or
 contains one of 3+ words, when any deployed file other
 than `api/english-pack.mjs` carries a pack string (≥ 8 chars with a space, ≥ 12
@@ -204,10 +204,11 @@ Pack files (reviewer only, built locally from the books, never committed):
 npm run pack:build -- --book cec --src <extracted.json>   # → .english-pack/pack-cec.json
 npm run pack:build -- --book look --src <extracted.json>  # → .english-pack/pack-look.json
 npm run pack:build -- --book look-wb --src <extracted.json>  # → .english-pack/pack-look-wb.json
+npm run pack:build -- --book look-ex --src <extracted.json>  # → .english-pack/pack-look-ex.json
 npm run pack:build -- --dummy                             # → .english-pack-dummy/ (own placeholder text)
 ```
 
-The source JSON is `{ "version": 1, "book": "cec"|"look"|"look-wb", "stages": { "<n>":
+The source JSON is `{ "version": 1, "book": "cec"|"look"|"look-wb"|"look-ex", "stages": { "<n>":
 { "items": [EnglishItem…], "images": { "<picture key>": "<data URI>" } } } }`;
 `build-pack` checks every stage key is 1..`book.stages`, every stage passes
 `isEnglishPack`, every item has `source: "pack"`, and each served response
