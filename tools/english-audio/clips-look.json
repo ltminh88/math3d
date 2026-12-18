@@ -7558,6 +7558,22 @@
     "i-have-a-big-kite": {
       "text": "I have a big kite.",
       "hash": "0dfe8e16c983"
+    },
+    "i-carry-my-ball": {
+      "text": "I carry my ball.",
+      "hash": "ad87a39494c7"
+    },
+    "i-help-the-nurse": {
+      "text": "I help the nurse.",
+      "hash": "5c3c3af6e30b"
+    },
+    "i-hug-my-mom": {
+      "text": "I hug my mom.",
+      "hash": "c2581231c908"
+    },
+    "we-need-a-computer": {
+      "text": "We need a computer.",
+      "hash": "9787b1e348e7"
     }
   }
 }

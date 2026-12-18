@@ -29,6 +29,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_7_10: readonly LookExOwnEntry[] = 
   fill(9, U2_PATTERN, ['I', 'like', 'my', 'robot'], ['robot', 'doll', 'ball']),
   builder(9, 'I need my kite.', 'kite'),
   builder(9, 'I hug my robot.', 'robot'),
+  builder(9, 'I carry my ball.', 'ball'),
   // Stage 10 (toys, picture fills and building).
   fill(10, U2_PATTERN, ['I', 'kick', 'the', 'ball'], ['ball', 'doll', 'kite']),
   fill(10, U2_PATTERN, ['I', 'have', 'a', 'yellow', 'plane'], ['plane', 'train', 'car']),

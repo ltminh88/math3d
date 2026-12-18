@@ -57,6 +57,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_16_20: readonly LookExOwnEntry[] =
   builder(19, 'We love our baby.', 'baby'),
   builder(19, 'I hug my brother.', 'brother'),
   builder(19, 'I like our car.', 'car'),
+  builder(19, 'I hug my mom.', 'mom'),
   judge(19, 'We have these cars.', true, ['car', 'car']),
   judge(19, 'These are bikes.', false, ['car', 'car']),
   read(
@@ -87,4 +88,5 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_16_20: readonly LookExOwnEntry[] =
   builder(20, 'I like my computer.', 'computer'),
   builder(20, 'I love my bike.', 'bike'),
   builder(20, 'We see our friends.', 'friend'),
+  builder(20, 'We need a computer.', 'computer'),
 ];

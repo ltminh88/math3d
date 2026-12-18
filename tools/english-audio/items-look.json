@@ -7360,6 +7360,11 @@
     "seed": false
   },
   {
+    "text": "I carry my ball.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I kick the ball",
     "kind": "sentence",
     "seed": false
@@ -7531,6 +7536,11 @@
   },
   {
     "text": "We hug our teacher.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I help the nurse.",
     "kind": "sentence",
     "seed": false
   },
@@ -7720,6 +7730,11 @@
     "seed": false
   },
   {
+    "text": "I hug my mom.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "We have these cars.",
     "kind": "sentence",
     "seed": false
@@ -7801,6 +7816,11 @@
   },
   {
     "text": "We see our friends.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We need a computer.",
     "kind": "sentence",
     "seed": false
   },

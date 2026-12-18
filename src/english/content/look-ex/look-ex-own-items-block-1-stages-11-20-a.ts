@@ -38,6 +38,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_11_15: readonly LookExOwnEntry[] =
   builder(14, 'I like the nurse.', 'nurse'),
   builder(14, 'I like the students.', 'student'),
   builder(14, 'We hug our teacher.', 'teacher'),
+  builder(14, 'I help the nurse.', 'nurse'),
   // Stage 15 (people and jobs, reading).
   builder(15, 'We see two robots.', 'robot'),
   builder(15, 'I like the singer.', 'singer'),
