@@ -3,21 +3,8 @@
 // script slot by its effective skill and kind, so a slot with an own fallback takes
 // entries of the fallback's kind. No line copies a book sentence: situations, objects
 // and questions are the writer's own.
-import type { EnglishSkillId } from '../../english-types';
 import type { LookExOwnEntry } from './look-ex-own-item-types';
 
-const letter = (stage: number, word: string): LookExOwnEntry => ({
-  stage,
-  skillId: 'en-look-phonics-initial',
-  kind: 'letter-pick',
-  word,
-});
-const spell = (stage: number, word: string): LookExOwnEntry => ({
-  stage,
-  skillId: 'en-lwb-spell',
-  kind: 'order-words',
-  word,
-});
 const builder = (stage: number, sentence: string, word: string): LookExOwnEntry => ({
   stage,
   skillId: 'en-lwb-sentence-builder',
@@ -25,11 +12,6 @@ const builder = (stage: number, sentence: string, word: string): LookExOwnEntry 
   sentence,
   word,
 });
-const match = (
-  stage: number,
-  skillId: EnglishSkillId,
-  words: readonly [string, string, string],
-): LookExOwnEntry => ({ stage, skillId, kind: 'match-pairs', words });
 const judge = (
   stage: number,
   sentence: string,
@@ -61,7 +43,7 @@ const read = (
 
 export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry[] = [
   // Stage 48 (the beach, first half).
-  builder(48, 'I see a crab.', 'crab'),
+  builder(48, 'I have a crab.', 'crab'),
   builder(48, 'We like our boat.', 'boat'),
   read(
     48,
@@ -77,12 +59,12 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
     ['blue', 'pink', 'red'],
     'blue',
   ),
-  spell(48, 'sun'),
+  builder(48, 'I see a boat.', 'boat'),
   // Stage 49 (the beach, reading).
   builder(49, 'I see a shell.', 'shell'),
   builder(49, 'We see our crab.', 'crab'),
   builder(49, 'I have a snorkel.', 'snorkel'),
-  match(49, 'en-look-u11-words', ['crab', 'shell', 'boat']),
+  builder(49, 'I like my shell.', 'shell'),
   read(
     49,
     ['I see three crabs.', 'I see one turtle.'],
@@ -91,38 +73,56 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
     'three',
   ),
   judge(49, 'I see three shells.', true, ['shell', 'shell', 'shell']),
-  spell(49, 'leg'),
+  judge(49, 'This is a shell.', false, ['boat']),
   // Stage 50 (the beach, second half).
-  match(50, 'en-look-u11-words', ['crab', 'boat', 'sea']),
-  match(50, 'en-look-u11-words', ['shell', 'turtle', 'bucket']),
-  spell(50, 'ten'),
   builder(50, 'I see a turtle.', 'turtle'),
   judge(50, 'I see three boats.', false, ['boat', 'boat']),
-  match(50, 'en-look-u11-words', ['boat', 'shell', 'sea']),
+  builder(50, 'I like my turtle.', 'turtle'),
+  builder(50, 'We see our boat.', 'boat'),
+  judge(50, 'I see two turtles.', true, ['turtle', 'turtle']),
+  judge(50, 'This is a boat.', true, ['boat']),
   // Stage 51 (the beach review).
   builder(51, 'We like our flippers.', 'flippers'),
   builder(51, 'I like my bucket.', 'bucket'),
-  match(51, 'en-look-u11-words', ['flippers', 'snorkel', 'bucket']),
+  builder(51, 'We have our flippers.', 'flippers'),
   judge(51, 'This is a crab.', true, ['crab']),
   // Stage 52 (activities, first half).
-  match(52, 'en-look-u12-words', ['dance', 'sing', 'kite']),
-  match(52, 'en-look-u12-words', ['paint a picture', 'sing a song', 'fly a kite']),
   builder(52, 'I like my kite.', 'kite'),
   builder(52, 'We fly our kite.', 'kite'),
-  spell(52, 'six'),
+  builder(52, 'I have a kite.', 'kite'),
+  builder(52, 'We fly a kite.', 'kite'),
+  builder(52, 'I like my game.', 'game'),
   // Stage 53 (activities, reading).
-  spell(53, 'pen'),
-  builder(53, 'I read my book.', 'book'),
+  builder(53, 'We read our book.', 'book'),
   builder(53, 'We eat our cake.', 'cake'),
-  match(53, 'en-look-u12-words', ['dance', 'game', 'kite']),
+  builder(53, 'I have a book.', 'book'),
+  judge(53, 'I see two cakes.', true, ['cake', 'cake']),
   judge(53, 'I see three books.', true, ['book', 'book', 'book']),
   builder(53, 'I like my book.', 'book'),
   // Stage 54 (activities, second half).
-  letter(54, 'dance'),
-  letter(54, 'crab'),
-  letter(54, 'shell'),
-  letter(54, 'boat'),
-  spell(54, 'bed'),
+  read(
+    54,
+    ['My book is blue.', 'My bag is green.'],
+    'What color is my book?',
+    ['blue', 'green', 'red'],
+    'blue',
+  ),
+  read(
+    54,
+    ['I have three pencils.', 'I have one book.'],
+    'How many pencils do I have?',
+    ['three', 'one', 'two'],
+    'three',
+  ),
+  read(
+    54,
+    ['I see one dog.', 'I see three cats.'],
+    'How many dogs do I see?',
+    ['one', 'three', 'two'],
+    'one',
+  ),
+  builder(54, 'I love my dad.', 'dad'),
+  builder(54, 'I have a cat.', 'cat'),
   read(
     54,
     ['I like my bag.', 'My bag is red.'],
@@ -146,7 +146,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
   ),
   builder(54, 'I see my dad.', 'dad'),
   // Stage 55 (activities review).
-  builder(55, 'I like my school.', 'school'),
+  builder(55, 'I love my school.', 'school'),
   builder(55, 'I like my doll.', 'doll'),
   builder(55, 'I see my ball.', 'ball'),
   read(

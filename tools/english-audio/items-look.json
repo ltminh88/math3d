@@ -7275,6 +7275,26 @@
     "seed": false
   },
   {
+    "text": "I have a hat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I wear my boots.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We wear our shoes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my pants.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I wear my cap.",
     "kind": "sentence",
     "seed": false
@@ -7365,6 +7385,11 @@
     "seed": false
   },
   {
+    "text": "I have a coat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I see three shirts.",
     "kind": "sentence",
     "seed": false
@@ -7385,6 +7410,31 @@
     "seed": false
   },
   {
+    "text": "I see two caps.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see four shirts.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is a coat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see two hats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have three coats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I wear my scarf.",
     "kind": "sentence",
     "seed": false
@@ -7395,7 +7445,7 @@
     "seed": false
   },
   {
-    "text": "This is a coat.",
+    "text": "I have a scarf.",
     "kind": "sentence",
     "seed": false
   },
@@ -7416,6 +7466,21 @@
   },
   {
     "text": "This is a pizza.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is a cake.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I drink milk.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What do I eat?",
     "kind": "sentence",
     "seed": false
   },
@@ -7510,6 +7575,26 @@
     "seed": false
   },
   {
+    "text": "I eat my rice.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We like our grapes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a lemon.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We eat our chicken.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "We eat our salad.",
     "kind": "sentence",
     "seed": false
@@ -7550,12 +7635,27 @@
     "seed": false
   },
   {
+    "text": "I like my egg.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I have three eggs.",
     "kind": "sentence",
     "seed": false
   },
   {
     "text": "How many apples do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have one pizza.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many pizzas do I have?",
     "kind": "sentence",
     "seed": false
   },
@@ -7586,6 +7686,11 @@
   },
   {
     "text": "I like my hat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a crab.",
     "kind": "sentence",
     "seed": false
   },
@@ -7625,6 +7730,11 @@
     "seed": false
   },
   {
+    "text": "I see a boat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I see a shell.",
     "kind": "sentence",
     "seed": false
@@ -7636,6 +7746,11 @@
   },
   {
     "text": "I have a snorkel.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my shell.",
     "kind": "sentence",
     "seed": false
   },
@@ -7660,6 +7775,11 @@
     "seed": false
   },
   {
+    "text": "This is a shell.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I see a turtle.",
     "kind": "sentence",
     "seed": false
@@ -7670,12 +7790,37 @@
     "seed": false
   },
   {
+    "text": "I like my turtle.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We see our boat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see two turtles.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is a boat.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "We like our flippers.",
     "kind": "sentence",
     "seed": false
   },
   {
     "text": "I like my bucket.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We have our flippers.",
     "kind": "sentence",
     "seed": false
   },
@@ -7695,7 +7840,37 @@
     "seed": false
   },
   {
+    "text": "I have a kite.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We fly a kite.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like my game.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We read our book.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "We eat our cake.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a book.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see two cakes.",
     "kind": "sentence",
     "seed": false
   },
@@ -7706,6 +7881,61 @@
   },
   {
     "text": "I like my book.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My book is blue.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My bag is green.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is my book?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have three pencils.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have one book.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many pencils do I have?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see one dog.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see three cats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many dogs do I see?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I love my dad.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a cat.",
     "kind": "sentence",
     "seed": false
   },
@@ -7745,17 +7975,17 @@
     "seed": false
   },
   {
-    "text": "I see one dog.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
     "text": "How many cats do I see?",
     "kind": "sentence",
     "seed": false
   },
   {
     "text": "I see my dad.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I love my school.",
     "kind": "sentence",
     "seed": false
   },
@@ -7815,11 +8045,6 @@
     "seed": false
   },
   {
-    "text": "How many dogs do I see?",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
     "text": "We like our cat.",
     "kind": "sentence",
     "seed": false
@@ -7836,16 +8061,6 @@
   },
   {
     "text": "This is a train.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "I have three pencils.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "How many pencils do I have?",
     "kind": "sentence",
     "seed": false
   },
