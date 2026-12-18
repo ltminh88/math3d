@@ -5822,6 +5822,506 @@
     "i-have-green-eyes": {
       "text": "I have green eyes.",
       "hash": "1651b75e679d"
+    },
+    "i-wash-in-the-bath": {
+      "text": "I wash in the bath.",
+      "hash": "95d943759fc1"
+    },
+    "i-have-a-bed": {
+      "text": "I have a bed.",
+      "hash": "eff4f77631da"
+    },
+    "please-close-the-door": {
+      "text": "Please close the door.",
+      "hash": "1cfb9572e349"
+    },
+    "we-have-a-mirror": {
+      "text": "We have a mirror.",
+      "hash": "621e473b88a9"
+    },
+    "we-open-the-window": {
+      "text": "We open the window.",
+      "hash": "504b050d78a3"
+    },
+    "the-clock-is-small": {
+      "text": "The clock is small.",
+      "hash": "60726e7aba60"
+    },
+    "we-need-a-table": {
+      "text": "We need a table.",
+      "hash": "7b760eca1d8f"
+    },
+    "i-love-my-house": {
+      "text": "I love my house.",
+      "hash": "302ea96c3df2"
+    },
+    "the-bed-is-in-the-bedroom": {
+      "text": "The bed is in the bedroom",
+      "hash": "f6fc63402f7a"
+    },
+    "the-bath-is-in-the-bathroom": {
+      "text": "The bath is in the bathroom",
+      "hash": "2f58ea69d4d2"
+    },
+    "my-bed-is-in-the-bedroom": {
+      "text": "My bed is in the bedroom",
+      "hash": "961f3608b2e5"
+    },
+    "we-close-the-cabinet": {
+      "text": "We close the cabinet.",
+      "hash": "084138445170"
+    },
+    "i-see-the-mirror": {
+      "text": "I see the mirror.",
+      "hash": "8b39c5a6996b"
+    },
+    "we-carry-the-chair": {
+      "text": "We carry the chair.",
+      "hash": "02dbb0b184e6"
+    },
+    "i-use-the-table": {
+      "text": "I use the table.",
+      "hash": "2605d4fc6c7f"
+    },
+    "we-close-the-door": {
+      "text": "We close the door.",
+      "hash": "30f0288f787a"
+    },
+    "we-like-the-clock": {
+      "text": "We like the clock.",
+      "hash": "c6af2eec35b1"
+    },
+    "the-mirror-is-big": {
+      "text": "The mirror is big.",
+      "hash": "cffd2830d51a"
+    },
+    "the-window-is-small": {
+      "text": "The window is small.",
+      "hash": "2a000823be72"
+    },
+    "the-door-is-big": {
+      "text": "The door is big.",
+      "hash": "189cfbf8ca20"
+    },
+    "the-table-is-big": {
+      "text": "The table is big.",
+      "hash": "03d19eadd81e"
+    },
+    "the-chair-is-small": {
+      "text": "The chair is small.",
+      "hash": "2899f49e4e82"
+    },
+    "i-see-the-clock": {
+      "text": "I see the clock.",
+      "hash": "3deeb0568723"
+    },
+    "my-bed-is-big": {
+      "text": "My bed is big.",
+      "hash": "3d49113709a5"
+    },
+    "the-bath-is-small": {
+      "text": "The bath is small.",
+      "hash": "b0e846054c3c"
+    },
+    "our-house-is-big": {
+      "text": "Our house is big.",
+      "hash": "3955c72edc83"
+    },
+    "the-clock-is-in-the-bedroom": {
+      "text": "The clock is in the bedroom.",
+      "hash": "db0e827544c6"
+    },
+    "the-mirror-is-in-the-bathroom": {
+      "text": "The mirror is in the bathroom.",
+      "hash": "5af2953e3b1c"
+    },
+    "what-is-in-the-bedroom": {
+      "text": "What is in the bedroom?",
+      "hash": "d13ff3f7ac98"
+    },
+    "the-clock-is-in-the-kitchen": {
+      "text": "The clock is in the kitchen.",
+      "hash": "04da3ca80f38"
+    },
+    "the-chair-is-in-the-bedroom": {
+      "text": "The chair is in the bedroom.",
+      "hash": "81619c44e07a"
+    },
+    "the-bathroom-is-small": {
+      "text": "The bathroom is small.",
+      "hash": "5df5b7d964d1"
+    },
+    "the-shower-is-in-the-bathroom": {
+      "text": "The shower is in the bathroom",
+      "hash": "2dceb1ec1443"
+    },
+    "our-bath-is-in-the-bathroom": {
+      "text": "Our bath is in the bathroom",
+      "hash": "0850f605e0ab"
+    },
+    "my-shower-is-in-the-bathroom": {
+      "text": "My shower is in the bathroom",
+      "hash": "62dd0c3c1de2"
+    },
+    "we-carry-the-table": {
+      "text": "We carry the table.",
+      "hash": "460c9a8a3ea6"
+    },
+    "we-see-the-door": {
+      "text": "We see the door.",
+      "hash": "9f9a600dc15c"
+    },
+    "we-close-the-window": {
+      "text": "We close the window.",
+      "hash": "846e349790b2"
+    },
+    "we-need-the-chair": {
+      "text": "We need the chair.",
+      "hash": "1e1f10786d27"
+    },
+    "the-clock-is-big": {
+      "text": "The clock is big.",
+      "hash": "0281e9aa50c5"
+    },
+    "i-close-the-door": {
+      "text": "I close the door.",
+      "hash": "1f9f6dfc6a2c"
+    },
+    "i-love-my-school": {
+      "text": "I love my school.",
+      "hash": "4087fe6aa857"
+    },
+    "i-like-the-big-bridge": {
+      "text": "I like the big bridge.",
+      "hash": "593911d2b80b"
+    },
+    "we-like-the-playground": {
+      "text": "We like the playground.",
+      "hash": "b775bc2d5359"
+    },
+    "we-love-the-small-market": {
+      "text": "We love the small market.",
+      "hash": "3195dc55bb48"
+    },
+    "i-see-a-small-shop": {
+      "text": "I see a small shop.",
+      "hash": "ca97474e3a18"
+    },
+    "we-see-a-big-bank": {
+      "text": "We see a big bank.",
+      "hash": "ee280cc8ca7a"
+    },
+    "i-like-the-library": {
+      "text": "I like the library.",
+      "hash": "6490892d3d35"
+    },
+    "we-see-a-big-museum": {
+      "text": "We see a big museum.",
+      "hash": "ee201ba1de0f"
+    },
+    "these-are-shops": {
+      "text": "These are shops.",
+      "hash": "ea0475147b7b"
+    },
+    "these-are-banks": {
+      "text": "These are banks.",
+      "hash": "27a753d5cd49"
+    },
+    "these-are-hospitals": {
+      "text": "These are hospitals.",
+      "hash": "29bf4ec17334"
+    },
+    "these-are-stores": {
+      "text": "These are stores.",
+      "hash": "a2194e55351f"
+    },
+    "these-are-schools": {
+      "text": "These are schools.",
+      "hash": "038c3dbfbf37"
+    },
+    "these-are-museums": {
+      "text": "These are museums.",
+      "hash": "4f09835d5e2c"
+    },
+    "these-are-markets": {
+      "text": "These are markets.",
+      "hash": "2f355f2a342e"
+    },
+    "these-are-bridges": {
+      "text": "These are bridges.",
+      "hash": "eee565380b73"
+    },
+    "we-play-at-the-park": {
+      "text": "We play at the park.",
+      "hash": "89b15354ab24"
+    },
+    "we-read-at-the-library": {
+      "text": "We read at the library.",
+      "hash": "4af8518ecd9b"
+    },
+    "where-do-we-play": {
+      "text": "Where do we play?",
+      "hash": "f0adeb58d017"
+    },
+    "the-shop-is-small": {
+      "text": "The shop is small.",
+      "hash": "7186d4d89bdf"
+    },
+    "the-market-is-big": {
+      "text": "The market is big.",
+      "hash": "903fa3b51f63"
+    },
+    "the-bank-is-big": {
+      "text": "The bank is big.",
+      "hash": "1da710c7e698"
+    },
+    "the-shop-is-small-and-new": {
+      "text": "The shop is small and new.",
+      "hash": "404a3724ba5d"
+    },
+    "what-is-new": {
+      "text": "What is new?",
+      "hash": "58fcdeed93ca"
+    },
+    "i-see-a-big-school": {
+      "text": "I see a big school.",
+      "hash": "00a0c44bbb90"
+    },
+    "we-need-the-library": {
+      "text": "We need the library.",
+      "hash": "7a36281748c2"
+    },
+    "i-see-the-playground": {
+      "text": "I see the playground.",
+      "hash": "30806265bdd0"
+    },
+    "i-love-the-big-school": {
+      "text": "I love the big school.",
+      "hash": "5a716c877f17"
+    },
+    "i-like-the-small-shop": {
+      "text": "I like the small shop.",
+      "hash": "9b79677968c7"
+    },
+    "i-like-the-small-bank": {
+      "text": "I like the small bank.",
+      "hash": "af1a39655b65"
+    },
+    "we-see-the-library": {
+      "text": "We see the library.",
+      "hash": "5a7bd934f388"
+    },
+    "we-have-a-big-playground": {
+      "text": "We have a big playground.",
+      "hash": "5d93c866372a"
+    },
+    "we-like-the-big-market": {
+      "text": "We like the big market.",
+      "hash": "af1cffae8262"
+    },
+    "i-see-a-big-hospital": {
+      "text": "I see a big hospital.",
+      "hash": "cd77818e39ac"
+    },
+    "we-see-a-small-store": {
+      "text": "We see a small store.",
+      "hash": "afd09848a99e"
+    },
+    "i-like-the-museum": {
+      "text": "I like the museum.",
+      "hash": "9c53184f9f5e"
+    },
+    "we-need-a-shop": {
+      "text": "We need a shop.",
+      "hash": "67e7a670d41b"
+    },
+    "we-love-the-cinema": {
+      "text": "We love the cinema.",
+      "hash": "1716ff3d82ba"
+    },
+    "i-like-the-cinema": {
+      "text": "I like the cinema.",
+      "hash": "fe1337cb811c"
+    },
+    "i-like-the-hospital": {
+      "text": "I like the hospital.",
+      "hash": "789b658a4a1f"
+    },
+    "i-see-our-school": {
+      "text": "I see our school.",
+      "hash": "0912e0070089"
+    },
+    "these-are-playgrounds": {
+      "text": "These are playgrounds.",
+      "hash": "dc44ad7bd189"
+    },
+    "i-like-the-shop": {
+      "text": "I like the shop.",
+      "hash": "441409a8601a"
+    },
+    "these-are-restaurants": {
+      "text": "These are restaurants.",
+      "hash": "63ec1a97e53c"
+    },
+    "these-are-cinemas": {
+      "text": "These are cinemas.",
+      "hash": "34ae4742db3c"
+    },
+    "i-pet-the-cow": {
+      "text": "I pet the cow.",
+      "hash": "76a9ea219104"
+    },
+    "we-feed-the-duck": {
+      "text": "We feed the duck.",
+      "hash": "7af8ddab3b38"
+    },
+    "we-wash-the-horse": {
+      "text": "We wash the horse.",
+      "hash": "df6bdd052625"
+    },
+    "i-see-the-frog": {
+      "text": "I see the frog.",
+      "hash": "c48859d4f758"
+    },
+    "the-cow-can-walk": {
+      "text": "The cow can walk.",
+      "hash": "728aca3ff1fb"
+    },
+    "the-pig-can-fly": {
+      "text": "The pig can fly.",
+      "hash": "c86cef5c4335"
+    },
+    "we-wash-the-pig": {
+      "text": "We wash the pig.",
+      "hash": "a20d57d93269"
+    },
+    "the-horse-can-run": {
+      "text": "The horse can run.",
+      "hash": "054afb5eda05"
+    },
+    "the-bee-can-fly": {
+      "text": "The bee can fly.",
+      "hash": "2e8901e282c6"
+    },
+    "i-see-a-butterfly": {
+      "text": "I see a butterfly.",
+      "hash": "e7944a6d04df"
+    },
+    "the-cat-can-climb": {
+      "text": "The cat can climb.",
+      "hash": "cc47b7d3f791"
+    },
+    "my-dog-is-big": {
+      "text": "My dog is big.",
+      "hash": "99124f830d98"
+    },
+    "the-black-cat-can-climb": {
+      "text": "The black cat can climb.",
+      "hash": "6b8a556e204d"
+    },
+    "the-brown-dog-can-run": {
+      "text": "The brown dog can run.",
+      "hash": "c595dccf022f"
+    },
+    "what-color-is-the-cat": {
+      "text": "What color is the cat?",
+      "hash": "0ec45dd6f29b"
+    },
+    "two-ducks-swim": {
+      "text": "Two ducks swim.",
+      "hash": "01bd0f49e481"
+    },
+    "how-many-ducks-swim": {
+      "text": "How many ducks swim?",
+      "hash": "e5dad5a941a1"
+    },
+    "we-feed-the-frog": {
+      "text": "We feed the frog.",
+      "hash": "901475e631e5"
+    },
+    "i-hug-the-rabbit": {
+      "text": "I hug the rabbit.",
+      "hash": "81be2efa9107"
+    },
+    "we-pet-the-cat": {
+      "text": "We pet the cat.",
+      "hash": "16c9c1a79ea6"
+    },
+    "i-wash-the-cow": {
+      "text": "I wash the cow.",
+      "hash": "5914db87ea16"
+    },
+    "we-hug-the-dog": {
+      "text": "We hug the dog.",
+      "hash": "2f147b3a30d1"
+    },
+    "we-feed-the-rabbit": {
+      "text": "We feed the rabbit.",
+      "hash": "67c3952662bc"
+    },
+    "we-pet-the-chicken": {
+      "text": "We pet the chicken.",
+      "hash": "6ce0bc19ed8f"
+    },
+    "i-feed-the-goat": {
+      "text": "I feed the goat.",
+      "hash": "05adb674a287"
+    },
+    "the-rabbit-can-fly": {
+      "text": "The rabbit can fly.",
+      "hash": "04a5800eafba"
+    },
+    "the-dog-can-run": {
+      "text": "The dog can run.",
+      "hash": "825584487f8a"
+    },
+    "the-brown-mouse-is-small": {
+      "text": "The brown mouse is small.",
+      "hash": "1b05d0f55141"
+    },
+    "the-black-horse-is-big": {
+      "text": "The black horse is big.",
+      "hash": "691d6c0ec377"
+    },
+    "what-color-is-the-mouse": {
+      "text": "What color is the mouse?",
+      "hash": "5a6a061292f7"
+    },
+    "we-find-the-bird": {
+      "text": "We find the bird.",
+      "hash": "a5c6797a3544"
+    },
+    "we-pet-the-goat": {
+      "text": "We pet the goat.",
+      "hash": "28a9b70dbd32"
+    },
+    "i-hug-the-cat": {
+      "text": "I hug the cat.",
+      "hash": "53cc0058ff6a"
+    },
+    "three-sheep-walk": {
+      "text": "Three sheep walk.",
+      "hash": "2a907cc7edbc"
+    },
+    "the-goat-can-climb": {
+      "text": "The goat can climb.",
+      "hash": "9c57be29dc2c"
+    },
+    "how-many-sheep-walk": {
+      "text": "How many sheep walk?",
+      "hash": "4220b1a1424e"
+    },
+    "the-brown-frog-can-jump": {
+      "text": "The brown frog can jump.",
+      "hash": "2aefa67d304b"
+    },
+    "the-butterfly-can-fly": {
+      "text": "The butterfly can fly.",
+      "hash": "5cef673987bd"
+    },
+    "what-color-is-the-frog": {
+      "text": "What color is the frog?",
+      "hash": "76367218300f"
     }
   }
 }
