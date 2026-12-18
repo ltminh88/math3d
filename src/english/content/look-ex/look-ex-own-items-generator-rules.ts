@@ -1,21 +1,17 @@
 // The word-choice rules of the generator that makes an own-written entry's kind, checked
 // for every entry of a block: a written item must keep the same fairness rules as the
-// generated item it stands in for on that script slot.
+// generated item it stands in for on that script slot. Only sentence forms are written:
+// a word form (first letter, spelling, word search, a word board) always repeats an item
+// the generator draws from the same list, so it adds no new question.
 import { expect } from 'vitest';
 import { pictureFillWrongWordOk } from '../../engine/items/picture-fill-item';
 import { LOOK_U8_ANIMAL_ABILITIES } from '../look/look-u8-animal-abilities';
 import { lookWordByName } from '../look/look-units';
 import { clearOnBoard } from '../look-wb/look-wb-clear-pictures';
-import { WORD_SEARCH_GRID_SIZES } from '../look-wb/look-wb-kind-support';
 import { lookAlike } from '../look-wb/look-wb-look-alike-families';
 import { wordsOf } from '../look-wb/look-wb-sentence-words';
-import { CVC_SPELL_FROM_STAGE, CVC_SPELL_WORDS, SPELL_WORDS } from '../look-wb/look-wb-spell-words';
 import { TRUE_FALSE_OBJECT_WORDS } from '../look-wb/look-wb-true-false-objects';
-import { WORD_SEARCH_WORDS } from '../look-wb/look-wb-word-search-words';
 import type { LookExOwnEntry } from './look-ex-own-item-types';
-import { contentStageOf } from './look-ex-stage-table';
-import { lookExUnitForStage } from './look-ex-units';
-import { LOOK_EX_WORD_SEARCH } from './look-ex-word-search-words';
 
 const NUMBER_WORDS = ['one', 'two', 'three', 'four', 'five'];
 
@@ -42,7 +38,12 @@ const COLOR_WORDS = [
 /** The word-choice rules of the generator that makes this entry's kind. */
 export function expectGeneratorRules(entry: LookExOwnEntry): void {
   const at = `stage ${entry.stage} ${entry.kind}`;
-  const contentStage = contentStageOf(lookExUnitForStage(entry.stage));
+  const wordForm =
+    entry.kind === 'letter-pick' ||
+    entry.kind === 'order-words' ||
+    entry.kind === 'word-search' ||
+    (entry.kind === 'match-pairs' && entry.sentences === undefined);
+  expect(wordForm, `${at} is not a generator-drawn word form`).toBe(false);
   const clear = (word: string): boolean => {
     const bank = lookWordByName(word);
     return bank !== undefined && clearOnBoard(bank);
@@ -91,17 +92,6 @@ export function expectGeneratorRules(entry: LookExOwnEntry): void {
             `${at} wrong option "${option}" cannot stay true`,
           ).toBe(true);
         }
-      }
-      break;
-    }
-    case 'word-search': {
-      const own = LOOK_EX_WORD_SEARCH[entry.stage];
-      const pool = own?.words ?? WORD_SEARCH_WORDS[contentStage] ?? [];
-      const size = own?.size ?? WORD_SEARCH_GRID_SIZES[contentStage];
-      expect(size, `${at} grid size`).toBeDefined();
-      expect(entry.words, `${at} word count for the grid`).toHaveLength(size === 6 ? 4 : 5);
-      for (const word of entry.words) {
-        expect(pool, `${at} "${word}" in the stage's search list`).toContain(word);
       }
       break;
     }
@@ -170,11 +160,6 @@ export function expectGeneratorRules(entry: LookExOwnEntry): void {
           ).toBe(true);
         }
       }
-      break;
-    }
-    case 'order-words': {
-      const pool = contentStage >= CVC_SPELL_FROM_STAGE ? CVC_SPELL_WORDS : SPELL_WORDS;
-      expect(pool, `${at} "${entry.word}" in the spelling list`).toContain(entry.word);
       break;
     }
     default:

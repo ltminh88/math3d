@@ -5,24 +5,6 @@
 // sentence: situations, objects and questions are the writer's own.
 import type { LookExOwnEntry } from './look-ex-own-item-types';
 
-const letter = (stage: number, word: string): LookExOwnEntry => ({
-  stage,
-  skillId: 'en-look-phonics-initial',
-  kind: 'letter-pick',
-  word,
-});
-const spell = (stage: number, word: string): LookExOwnEntry => ({
-  stage,
-  skillId: 'en-lwb-spell',
-  kind: 'order-words',
-  word,
-});
-const match = (stage: number, words: readonly [string, string, string]): LookExOwnEntry => ({
-  stage,
-  skillId: 'en-look-u5-words',
-  kind: 'match-pairs',
-  words,
-});
 const builder = (stage: number, sentence: string, word: string): LookExOwnEntry => ({
   stage,
   skillId: 'en-lwb-sentence-builder',
@@ -33,19 +15,19 @@ const builder = (stage: number, sentence: string, word: string): LookExOwnEntry 
 
 export const LOOK_EX_OWN_ITEMS_BLOCK_2: readonly LookExOwnEntry[] = [
   // Stage 21 (body words, first half).
-  letter(21, 'tongue'),
-  letter(21, 'skeleton'),
-  spell(21, 'hand'),
-  spell(21, 'foot'),
-  spell(21, 'nose'),
-  spell(21, 'eye'),
-  spell(21, 'leg'),
-  match(21, ['hand', 'foot', 'eye']),
   builder(21, 'We wash our faces.', 'face'),
   builder(21, 'I have two eyes.', 'eye'),
   builder(21, 'We see our faces.', 'face'),
   builder(21, 'I see a small nose.', 'nose'),
-  builder(21, 'We wash our hands.', 'hand'),
+  builder(21, 'We wash two hands.', 'hand'),
+  builder(21, 'I use my hands.', 'hand'),
+  builder(21, 'We open our eyes.', 'eye'),
+  builder(21, 'I see a big hand.', 'hand'),
+  builder(21, 'We wash our ears.', 'ear'),
+  builder(21, 'I see two ears.', 'ear'),
+  builder(21, 'I open my mouth.', 'mouth'),
+  builder(21, 'We have small hands.', 'hand'),
+  builder(21, 'We see a small mouth.', 'mouth'),
   // Stage 22 (body words, reading). Each question asks only what its text states.
   {
     stage: 22,
@@ -93,21 +75,18 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_2: readonly LookExOwnEntry[] = [
     answer: 'blue',
   },
   // Stage 23 (body words, second half).
-  letter(23, 'mouth'),
-  letter(23, 'ear'),
-  letter(23, 'arm'),
-  spell(23, 'mouth'),
-  spell(23, 'tooth'),
-  match(23, ['nose', 'ear', 'mouth']),
   builder(23, 'I see my hand.', 'hand'),
   builder(23, 'We have small noses.', 'nose'),
   builder(23, 'We have two arms.', 'arm'),
   builder(23, 'I see my face.', 'face'),
   builder(23, 'I see two arms.', 'arm'),
+  builder(23, 'I see my mouth.', 'mouth'),
+  builder(23, 'We see small ears.', 'ear'),
+  builder(23, 'I close my mouth.', 'mouth'),
+  builder(23, 'We wash our arms.', 'arm'),
+  builder(23, 'I have two thumbs.', 'thumb'),
+  builder(23, 'I have two ears.', 'ear'),
   // Stage 24 (body review, coloring).
-  letter(24, 'tooth'),
-  letter(24, 'leg'),
-  letter(24, 'nose'),
   {
     stage: 24,
     skillId: 'en-lwb-color-by-text',
@@ -143,5 +122,32 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_2: readonly LookExOwnEntry[] = [
     objectDistractors: ['nose', 'ear'],
     color: 'red',
     colorDistractors: ['pink', 'purple'],
+  },
+  {
+    stage: 24,
+    skillId: 'en-lwb-color-by-text',
+    kind: 'color-by-text',
+    object: 'nose',
+    objectDistractors: ['eye', 'mouth'],
+    color: 'pink',
+    colorDistractors: ['red', 'orange'],
+  },
+  {
+    stage: 24,
+    skillId: 'en-lwb-color-by-text',
+    kind: 'color-by-text',
+    object: 'hair',
+    objectDistractors: ['ear', 'tooth'],
+    color: 'yellow',
+    colorDistractors: ['brown', 'black'],
+  },
+  {
+    stage: 24,
+    skillId: 'en-lwb-color-by-text',
+    kind: 'color-by-text',
+    object: 'eye',
+    objectDistractors: ['nose', 'mouth'],
+    color: 'green',
+    colorDistractors: ['brown', 'blue'],
   },
 ];

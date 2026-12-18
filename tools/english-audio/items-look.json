@@ -7090,7 +7090,42 @@
     "seed": false
   },
   {
-    "text": "We wash our hands.",
+    "text": "We wash two hands.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I use my hands.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We open our eyes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a big hand.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We wash our ears.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see two ears.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We have small hands.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We see a small mouth.",
     "kind": "sentence",
     "seed": false
   },
@@ -7175,6 +7210,31 @@
     "seed": false
   },
   {
+    "text": "I see my mouth.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We see small ears.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I close my mouth.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "We wash our arms.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have two thumbs.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "The ear is pink.",
     "kind": "sentence",
     "seed": false
@@ -7191,6 +7251,21 @@
   },
   {
     "text": "The mouth is red.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The nose is pink.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The hair is yellow.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The eye is green.",
     "kind": "sentence",
     "seed": false
   }

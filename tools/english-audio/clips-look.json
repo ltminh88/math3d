@@ -5711,10 +5711,6 @@
       "text": "I see a small nose.",
       "hash": "f8578fb28c32"
     },
-    "we-wash-our-hands": {
-      "text": "We wash our hands.",
-      "hash": "ff314cbc3c05"
-    },
     "my-hair-is-black": {
       "text": "My hair is black.",
       "hash": "a9b108b98aee"
@@ -5758,6 +5754,70 @@
     "the-ear-is-pink": {
       "text": "The ear is pink.",
       "hash": "555b08e61895"
+    },
+    "i-see-a-big-hand": {
+      "text": "I see a big hand.",
+      "hash": "3bfe31e5f31d"
+    },
+    "we-wash-our-ears": {
+      "text": "We wash our ears.",
+      "hash": "df64f6a9072e"
+    },
+    "i-see-two-ears": {
+      "text": "I see two ears.",
+      "hash": "00f6705636b4"
+    },
+    "we-have-small-hands": {
+      "text": "We have small hands.",
+      "hash": "2d2644cb0228"
+    },
+    "we-see-a-small-mouth": {
+      "text": "We see a small mouth.",
+      "hash": "761ea1ff1cb8"
+    },
+    "i-see-my-mouth": {
+      "text": "I see my mouth.",
+      "hash": "b2201170e69b"
+    },
+    "i-close-my-mouth": {
+      "text": "I close my mouth.",
+      "hash": "05de5a957ae0"
+    },
+    "we-wash-our-arms": {
+      "text": "We wash our arms.",
+      "hash": "d685c7726092"
+    },
+    "i-have-two-thumbs": {
+      "text": "I have two thumbs.",
+      "hash": "6fdb83bd276d"
+    },
+    "the-nose-is-pink": {
+      "text": "The nose is pink.",
+      "hash": "3f2388e25a73"
+    },
+    "the-hair-is-yellow": {
+      "text": "The hair is yellow.",
+      "hash": "bfa27281b1bf"
+    },
+    "the-eye-is-green": {
+      "text": "The eye is green.",
+      "hash": "732265f8f1a6"
+    },
+    "we-wash-two-hands": {
+      "text": "We wash two hands.",
+      "hash": "277ca310272c"
+    },
+    "i-use-my-hands": {
+      "text": "I use my hands.",
+      "hash": "161555a9038d"
+    },
+    "we-open-our-eyes": {
+      "text": "We open our eyes.",
+      "hash": "b855e2c6692e"
+    },
+    "we-see-small-ears": {
+      "text": "We see small ears.",
+      "hash": "964f50229916"
     }
   }
 }

@@ -3,6 +3,30 @@ import type { LookExOwnEntry } from './look-ex-own-item-types';
 import { expectOwnItemSentenceRules } from './look-ex-own-items-test-helpers';
 
 describe('extra-book own-written generator rules', () => {
+  it.each([
+    {
+      stage: 21,
+      skillId: 'en-look-phonics-initial',
+      kind: 'letter-pick',
+      word: 'tongue',
+    },
+    { stage: 21, skillId: 'en-lwb-spell', kind: 'order-words', word: 'hand' },
+    {
+      stage: 36,
+      skillId: 'en-lwb-word-search',
+      kind: 'word-search',
+      words: ['cow', 'pig', 'duck', 'horse', 'sheep'],
+    },
+    {
+      stage: 34,
+      skillId: 'en-look-u8-words',
+      kind: 'match-pairs',
+      words: ['cow', 'pig', 'duck'],
+    },
+  ] as const)('a $kind entry is a generator-drawn word form, not own-written', (entry) => {
+    expect(() => expectOwnItemSentenceRules([entry])).toThrow(/generator-drawn word form/);
+  });
+
   it('a sentence board sentence may not name another board word in the plural', () => {
     const entry: LookExOwnEntry = {
       stage: 34,

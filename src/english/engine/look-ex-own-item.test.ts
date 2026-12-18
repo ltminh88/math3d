@@ -14,16 +14,16 @@ const fingerprintsOf = (stage: number, kind: string): number[] =>
   );
 
 describe('extra-book own-written draw', () => {
-  it('a stage 21 letter round draws a written entry for that slot', () => {
+  it('a stage 21 builder round draws a written entry for that slot', () => {
     const unit = lookExUnitForStage(21);
     const planned = {
-      skillId: 'en-look-phonics-initial' as const,
-      kind: 'letter-pick' as const,
+      skillId: 'en-lwb-sentence-builder' as const,
+      kind: 'sentence-builder' as const,
       source: 'own' as const,
     };
     const { item, fingerprint } = freshPlannedItem(planned, 1, unit, mulberry32(7), []);
-    expect(item.kind).toBe('letter-pick');
-    expect(fingerprintsOf(21, 'letter-pick')).toContain(fingerprint);
+    expect(item.kind).toBe('sentence-builder');
+    expect(fingerprintsOf(21, 'sentence-builder')).toContain(fingerprint);
   });
 
   it('an own-fallback slot takes entries of the fallback skill and kind', () => {
@@ -32,11 +32,14 @@ describe('extra-book own-written draw', () => {
       skillId: 'en-lwb-sentence-match' as const,
       kind: 'match-pairs' as const,
       source: 'own' as const,
-      ownFallback: { skillId: 'en-look-u5-words' as const, kind: 'match-pairs' as const },
+      ownFallback: {
+        skillId: 'en-lwb-sentence-builder' as const,
+        kind: 'sentence-builder' as const,
+      },
     };
     const drawn = drawLookExOwnItem(planned, 1, unit, mulberry32(7), []);
-    expect(drawn?.item.skillId).toBe('en-look-u5-words');
-    expect(drawn?.item.kind).toBe('match-pairs');
+    expect(drawn?.item.skillId).toBe('en-lwb-sentence-builder');
+    expect(drawn?.item.kind).toBe('sentence-builder');
   });
 
   it('when every fitting entry is seen, the generated pool plays', () => {
@@ -54,11 +57,12 @@ describe('extra-book own-written draw', () => {
   });
 
   it('other books never draw a written entry', () => {
-    // Stage 24 of the LOOK book plays the same phonics round the extra book writes for.
+    // Stage 24 of the extra book writes coloring entries; the same coloring slot in the
+    // LOOK book must not draw them, so only the extra-book gate keeps this null.
     const unit = ENGLISH_BOOKS.look.unitForStage(24);
     const planned = {
-      skillId: 'en-look-phonics-initial' as const,
-      kind: 'letter-pick' as const,
+      skillId: 'en-lwb-color-by-text' as const,
+      kind: 'color-by-text' as const,
       source: 'own' as const,
     };
     expect(drawLookExOwnItem(planned, 1, unit, mulberry32(7), [])).toBeNull();
@@ -67,11 +71,11 @@ describe('extra-book own-written draw', () => {
   it('with some entries seen, the one fresh entry is drawn at every seed', () => {
     const unit = lookExUnitForStage(21);
     const planned = {
-      skillId: 'en-look-phonics-initial' as const,
-      kind: 'letter-pick' as const,
+      skillId: 'en-lwb-sentence-builder' as const,
+      kind: 'sentence-builder' as const,
       source: 'own' as const,
     };
-    const all = fingerprintsOf(21, 'letter-pick');
+    const all = fingerprintsOf(21, 'sentence-builder');
     const fresh = all[all.length - 1] as number;
     const seen = all.slice(0, -1);
     for (let seed = 1; seed <= 20; seed++) {

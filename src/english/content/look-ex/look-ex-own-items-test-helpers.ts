@@ -9,7 +9,6 @@ import { englishItemFingerprint } from '../../engine/english-item-fingerprint';
 import { buildLookExOwnItem, lookExOwnEntryTexts } from '../../engine/look-ex-own-item';
 import { drawLookExOwnItem, fitsPlannedRound } from '../../engine/look-ex-own-item-draw';
 import { isEnglishPack } from '../../english-pack-contract';
-import { lookWbFirstLetterPool } from '../look-wb/look-wb-clear-pictures';
 import { oneAnswerProblems } from '../look-wb/look-wb-generated-item-checks';
 import {
   EVERYDAY_WORDS_LATER_STAGES,
@@ -19,7 +18,6 @@ import {
 import { lookExKnownWordList } from './look-ex-known-words';
 import type { LookExOwnEntry } from './look-ex-own-item-types';
 import { expectGeneratorRules } from './look-ex-own-items-generator-rules';
-import { contentStageOf } from './look-ex-stage-table';
 import { lookExUnitForStage } from './look-ex-units';
 
 /** Question glue a reading question may use beside taught and everyday words. */
@@ -107,12 +105,6 @@ export function expectOwnItemSentenceRules(entries: readonly LookExOwnEntry[]): 
       isEnglishPack({ version: 1, book: 'look-ex', items: [item] }),
       `stage ${entry.stage} ${entry.kind} pack contract`,
     ).toBe(true);
-    if (entry.kind === 'letter-pick') {
-      const pool = lookWbFirstLetterPool({
-        stage: contentStageOf(lookExUnitForStage(entry.stage)),
-      }).map((w) => w.word);
-      expect(pool, `stage ${entry.stage} first-letter word`).toContain(entry.word);
-    }
     for (const text of lookExOwnEntryTexts(entry)) expect(text.trim()).not.toBe('');
     expectGeneratorRules(entry);
   }
