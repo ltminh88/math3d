@@ -7002,6 +7002,322 @@
     "my-kite-is-yellow": {
       "text": "My kite is yellow.",
       "hash": "d802c3a74cfe"
+    },
+    "i-have-a-kite": {
+      "text": "I have a kite",
+      "hash": "abf244c0c27e"
+    },
+    "we-see-a-train": {
+      "text": "We see a train",
+      "hash": "dc144ec0c752"
+    },
+    "we-have-a-plane": {
+      "text": "We have a plane",
+      "hash": "cf3fa43481f6"
+    },
+    "i-see-a-marble": {
+      "text": "I see a marble",
+      "hash": "0d4adaf4d1e1"
+    },
+    "i-use-my-crayon": {
+      "text": "I use my crayon",
+      "hash": "d51ca05bd6af"
+    },
+    "i-carry-my-pencil": {
+      "text": "I carry my pencil.",
+      "hash": "bf46f8f158ba"
+    },
+    "i-see-my-desk": {
+      "text": "I see my desk.",
+      "hash": "da59cf6a84db"
+    },
+    "we-like-our-board": {
+      "text": "We like our board.",
+      "hash": "97db104e0910"
+    },
+    "i-see-my-teacher": {
+      "text": "I see my teacher.",
+      "hash": "dc4752f50eb3"
+    },
+    "we-hug-our-doctor": {
+      "text": "We hug our doctor.",
+      "hash": "72380167c602"
+    },
+    "i-help-my-friend": {
+      "text": "I help my friend.",
+      "hash": "2bddbf3c9359"
+    },
+    "we-love-our-pilot": {
+      "text": "We love our pilot.",
+      "hash": "07ff8f0c029c"
+    },
+    "i-help-the-girl": {
+      "text": "I help the girl.",
+      "hash": "b8d82a468edf"
+    },
+    "we-help-the-boy": {
+      "text": "We help the boy.",
+      "hash": "fc3921e80347"
+    },
+    "i-love-my-friend": {
+      "text": "I love my friend.",
+      "hash": "ad155445b1d2"
+    },
+    "i-help-the-man": {
+      "text": "I help the man.",
+      "hash": "d1973dec64fd"
+    },
+    "we-love-the-dinosaur": {
+      "text": "We love the dinosaur.",
+      "hash": "c407e31a36f4"
+    },
+    "we-love-our-museum": {
+      "text": "We love our museum.",
+      "hash": "7d743dc4fc04"
+    },
+    "we-help-our-nurse": {
+      "text": "We help our nurse.",
+      "hash": "7bd8d185dac4"
+    },
+    "we-help-our-doctor": {
+      "text": "We help our doctor.",
+      "hash": "fee27cd75d63"
+    },
+    "i-help-the-student": {
+      "text": "I help the student.",
+      "hash": "9eff855a01a0"
+    },
+    "we-help-our-teacher": {
+      "text": "We help our teacher.",
+      "hash": "4f7a46ea4e87"
+    },
+    "i-see-two-students": {
+      "text": "I see two students.",
+      "hash": "385491e7d7a2"
+    },
+    "we-like-our-friends": {
+      "text": "We like our friends.",
+      "hash": "d26f5c49bee7"
+    },
+    "we-hug-our-nurse": {
+      "text": "We hug our nurse.",
+      "hash": "8a8d47d57fa6"
+    },
+    "we-hug-our-students": {
+      "text": "We hug our students.",
+      "hash": "2760ba6a41f9"
+    },
+    "we-hug-our-teacher": {
+      "text": "We hug our teacher.",
+      "hash": "2092c039562b"
+    },
+    "we-see-two-robots": {
+      "text": "We see two robots.",
+      "hash": "f7a235456f11"
+    },
+    "i-like-the-singer": {
+      "text": "I like the singer.",
+      "hash": "a0972d2006ec"
+    },
+    "we-help-the-firefighters": {
+      "text": "We help the firefighters.",
+      "hash": "287428425571"
+    },
+    "i-like-the-pilot": {
+      "text": "I like the pilot.",
+      "hash": "0a046ba9be3e"
+    },
+    "i-have-eight-robots": {
+      "text": "I have eight robots.",
+      "hash": "07239d8a99e6"
+    },
+    "we-have-ten-robots": {
+      "text": "We have ten robots.",
+      "hash": "538f238c66ee"
+    },
+    "how-many-robots-do-i-have": {
+      "text": "How many robots do I have?",
+      "hash": "4925230a90d1"
+    },
+    "i-see-two-pilots": {
+      "text": "I see two pilots.",
+      "hash": "287ad3230347"
+    },
+    "i-see-eight-nurses": {
+      "text": "I see eight nurses.",
+      "hash": "5a464f42da5a"
+    },
+    "how-many-pilots-do-i-see": {
+      "text": "How many pilots do I see?",
+      "hash": "72e4d2684ee1"
+    },
+    "we-have-ten-singers": {
+      "text": "We have ten singers.",
+      "hash": "257f467fc17a"
+    },
+    "i-have-eight-singers": {
+      "text": "I have eight singers.",
+      "hash": "a19e03cc4d1b"
+    },
+    "how-many-singers-do-we-have": {
+      "text": "How many singers do we have?",
+      "hash": "96ef9927801d"
+    },
+    "i-hug-my-dad": {
+      "text": "I hug my dad.",
+      "hash": "d12c594104a6"
+    },
+    "i-help-my-sister": {
+      "text": "I help my sister.",
+      "hash": "4a85627a5d90"
+    },
+    "i-see-my-cousin": {
+      "text": "I see my cousin.",
+      "hash": "b03a03b4daa4"
+    },
+    "i-love-my-mom": {
+      "text": "I love my mom.",
+      "hash": "433ac3c2340a"
+    },
+    "i-hug-my-uncle": {
+      "text": "I hug my uncle.",
+      "hash": "8698abd143b2"
+    },
+    "i-help-my-cousin": {
+      "text": "I help my cousin.",
+      "hash": "6d2db21e9509"
+    },
+    "i-hug-my-cousin": {
+      "text": "I hug my cousin.",
+      "hash": "78e80ff5eba0"
+    },
+    "i-have-one-sister": {
+      "text": "I have one sister.",
+      "hash": "c12e95927bcf"
+    },
+    "i-have-two-brothers": {
+      "text": "I have two brothers.",
+      "hash": "681ed0338709"
+    },
+    "how-many-brothers-do-i-have": {
+      "text": "How many brothers do I have?",
+      "hash": "fd70d81e2765"
+    },
+    "we-have-two-cousins": {
+      "text": "We have two cousins.",
+      "hash": "09a8b584f715"
+    },
+    "i-have-one-aunt": {
+      "text": "I have one aunt.",
+      "hash": "03d2de564ae0"
+    },
+    "how-many-cousins-do-we-have": {
+      "text": "How many cousins do we have?",
+      "hash": "099fdc35ea81"
+    },
+    "i-have-two-uncles": {
+      "text": "I have two uncles.",
+      "hash": "8315725e81ca"
+    },
+    "i-have-one-dad": {
+      "text": "I have one dad.",
+      "hash": "a9450e81ab13"
+    },
+    "how-many-uncles-do-i-have": {
+      "text": "How many uncles do I have?",
+      "hash": "6aba3ca2eeac"
+    },
+    "i-carry-my-book": {
+      "text": "I carry my book.",
+      "hash": "83ae17418065"
+    },
+    "i-carry-my-kite": {
+      "text": "I carry my kite.",
+      "hash": "88c9d46a0db2"
+    },
+    "i-use-my-pencil": {
+      "text": "I use my pencil.",
+      "hash": "397a2efcaa89"
+    },
+    "we-see-these-kites": {
+      "text": "We see these kites.",
+      "hash": "c3f3221b7dca"
+    },
+    "i-have-these-pencils": {
+      "text": "I have these pencils.",
+      "hash": "bcf78c792209"
+    },
+    "we-love-our-baby": {
+      "text": "We love our baby.",
+      "hash": "38ced31a27c4"
+    },
+    "i-hug-my-brother": {
+      "text": "I hug my brother.",
+      "hash": "b8487bacdda1"
+    },
+    "i-like-our-car": {
+      "text": "I like our car.",
+      "hash": "7bfd539a74c3"
+    },
+    "we-have-these-cars": {
+      "text": "We have these cars.",
+      "hash": "1c671b04eff1"
+    },
+    "i-have-two-bikes": {
+      "text": "I have two bikes.",
+      "hash": "99d2c3598334"
+    },
+    "i-have-one-car": {
+      "text": "I have one car.",
+      "hash": "da950dc14d05"
+    },
+    "how-many-bikes-do-i-have": {
+      "text": "How many bikes do I have?",
+      "hash": "14c2c11f58ef"
+    },
+    "i-have-one-mom": {
+      "text": "I have one mom.",
+      "hash": "cdc14bbbcff7"
+    },
+    "how-many-moms-do-i-have": {
+      "text": "How many moms do I have?",
+      "hash": "e263d58a83a3"
+    },
+    "i-have-one-brother": {
+      "text": "I have one brother.",
+      "hash": "0eb986e09259"
+    },
+    "i-have-two-sisters": {
+      "text": "I have two sisters.",
+      "hash": "1efa773ea805"
+    },
+    "how-many-sisters-do-i-have": {
+      "text": "How many sisters do I have?",
+      "hash": "3950fac74be6"
+    },
+    "we-see-a-car": {
+      "text": "We see a car.",
+      "hash": "87be294a188d"
+    },
+    "i-use-my-bike": {
+      "text": "I use my bike.",
+      "hash": "a7a8cb994c65"
+    },
+    "we-hug-our-friends": {
+      "text": "We hug our friends.",
+      "hash": "ef64ff7265c3"
+    },
+    "i-like-my-computer": {
+      "text": "I like my computer.",
+      "hash": "4194b17c45b8"
+    },
+    "i-love-my-bike": {
+      "text": "I love my bike.",
+      "hash": "46dba29fdc4b"
+    },
+    "we-see-our-friends": {
+      "text": "We see our friends.",
+      "hash": "084c5c7e45d3"
     }
   }
 }

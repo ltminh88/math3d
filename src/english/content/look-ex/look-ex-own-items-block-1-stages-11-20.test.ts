@@ -13,7 +13,9 @@ const TARGETS: Readonly<Record<number, number>> = {
   13: 6,
   14: 6,
   15: 7,
-  16: 5,
+  // Stage 16 holds no own-written item: none of its true/false objects is both
+  // in its book section and already taught, so no lawful sentence can be written.
+  16: 0,
   17: 6,
   18: 6,
   19: 8,
