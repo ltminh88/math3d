@@ -173,7 +173,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
     'two',
   ),
   builder(56, 'We like our cat.', 'cat'),
-  builder(56, 'I like my cat.', 'cat'),
+  builder(56, 'I see my dog.', 'dog'),
   // Stage 57 (bonus school trip).
   judge(57, 'I see three dogs.', true, ['dog', 'dog', 'dog']),
   judge(57, 'This is a train.', false, ['boat']),

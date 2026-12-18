@@ -46,7 +46,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_FOOD: readonly LookExOwnEntry[] = [
   judge(43, 'This is a banana.', true, ['banana']),
   judge(43, 'This is a lemon.', false, ['cake']),
   judge(43, 'I see a pizza.', true, ['pizza']),
-  judge(43, 'This is a cake.', true, ['cake']),
+  judge(43, 'I have a cake.', true, ['cake']),
   // Stage 44 (food, reading).
   read(
     44,
@@ -103,7 +103,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_FOOD: readonly LookExOwnEntry[] = [
   builder(45, 'We drink our milk.', 'milk'),
   builder(45, 'I eat my egg.', 'egg'),
   // Stage 46 (food review).
-  builder(46, 'We eat our rice.', 'rice'),
+  builder(46, 'We eat our bread.', 'bread'),
   builder(46, 'I like chicken.', 'chicken'),
   builder(46, 'I like my egg.', 'egg'),
   read(
