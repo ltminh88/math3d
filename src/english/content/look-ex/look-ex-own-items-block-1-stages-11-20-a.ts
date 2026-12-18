@@ -7,12 +7,12 @@ const U2_PATTERN = 'en-look-u2-pattern' as const;
 
 export const LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_11_15: readonly LookExOwnEntry[] = [
   // Stage 11 (review of the first two units).
-  fill(11, U2_PATTERN, ['I', 'like', 'my', 'kite'], ['kite', 'train', 'plane']),
-  fill(11, U2_PATTERN, ['We', 'see', 'a', 'train'], ['train', 'plane', 'kite']),
-  fill(11, U2_PATTERN, ['We', 'have', 'a', 'plane'], ['plane', 'kite', 'train']),
+  fill(11, U2_PATTERN, ['We', 'see', 'a', 'drum'], ['drum', 'train', 'plane']),
+  fill(11, U2_PATTERN, ['I', 'hear', 'the', 'train'], ['train', 'plane', 'kite']),
+  fill(11, U2_PATTERN, ['We', 'ride', 'the', 'plane'], ['plane', 'kite', 'train']),
   fill(11, U2_PATTERN, ['I', 'see', 'a', 'marble'], ['marble', 'plane', 'kite']),
   fill(11, U2_PATTERN, ['I', 'use', 'my', 'crayon'], ['crayon', 'train', 'plane']),
-  builder(11, 'I carry my pencil.', 'pencil'),
+  builder(11, 'I find my pencil.', 'pencil'),
   builder(11, 'I see my desk.', 'desk'),
   builder(11, 'I see the board.', 'board'),
   // Stage 12 (people and jobs, first half).
@@ -26,7 +26,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_11_15: readonly LookExOwnEntry[] =
   builder(12, 'I help the man.', 'man'),
   // Stage 13 (people and jobs, second half).
   builder(13, 'We love the dinosaur.', 'dinosaur'),
-  builder(13, 'I see the museum.', 'museum'),
+  builder(13, 'I see the farmer.', 'farmer'),
   builder(13, 'We see the nurse.', 'nurse'),
   builder(13, 'We see the doctor.', 'doctor'),
   builder(13, 'I help the student.', 'student'),
@@ -36,7 +36,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_11_15: readonly LookExOwnEntry[] =
   builder(14, 'I see two students.', 'student'),
   builder(14, 'We like our friends.', 'friend'),
   builder(14, 'I like the nurse.', 'nurse'),
-  builder(14, 'I like the students.', 'student'),
+  builder(14, 'I see the worker.', 'worker'),
   builder(14, 'We hug our teacher.', 'teacher'),
   builder(14, 'I help the nurse.', 'nurse'),
   // Stage 15 (people and jobs, reading).
@@ -46,7 +46,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_11_15: readonly LookExOwnEntry[] =
   builder(15, 'I like the pilot.', 'pilot'),
   read(
     15,
-    ['I have eight robots.', 'We have ten robots.'],
+    ['I have eight robots.', 'I see ten doctors.'],
     'How many robots do I have?',
     ['eight', 'ten', 'two'],
     'eight',

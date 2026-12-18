@@ -7400,17 +7400,17 @@
     "seed": false
   },
   {
-    "text": "I like my kite",
+    "text": "We see a drum",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "We see a train",
+    "text": "I hear the train",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "We have a plane",
+    "text": "We ride the plane",
     "kind": "sentence",
     "seed": false
   },
@@ -7425,7 +7425,7 @@
     "seed": false
   },
   {
-    "text": "I carry my pencil.",
+    "text": "I find my pencil.",
     "kind": "sentence",
     "seed": false
   },
@@ -7485,7 +7485,7 @@
     "seed": false
   },
   {
-    "text": "I see the museum.",
+    "text": "I see the farmer.",
     "kind": "sentence",
     "seed": false
   },
@@ -7530,7 +7530,7 @@
     "seed": false
   },
   {
-    "text": "I like the students.",
+    "text": "I see the worker.",
     "kind": "sentence",
     "seed": false
   },
@@ -7570,7 +7570,7 @@
     "seed": false
   },
   {
-    "text": "We have ten robots.",
+    "text": "I see ten doctors.",
     "kind": "sentence",
     "seed": false
   },
@@ -7640,6 +7640,16 @@
     "seed": false
   },
   {
+    "text": "I hug my grandma.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I love my dad.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I hug my cousin.",
     "kind": "sentence",
     "seed": false
@@ -7655,27 +7665,27 @@
     "seed": false
   },
   {
-    "text": "How many grandpas do I have?",
+    "text": "How many cousins do I have?",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "We have two cousins.",
+    "text": "I have two aunts.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I have one aunt.",
+    "text": "I help my grandma.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "How many cousins do we have?",
+    "text": "How many aunts do I have?",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I have two uncles.",
+    "text": "I have four uncles.",
     "kind": "sentence",
     "seed": false
   },
@@ -7696,6 +7706,11 @@
   },
   {
     "text": "I carry my kite.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see my mom.",
     "kind": "sentence",
     "seed": false
   },
@@ -7735,7 +7750,7 @@
     "seed": false
   },
   {
-    "text": "We have these cars.",
+    "text": "These are balloons.",
     "kind": "sentence",
     "seed": false
   },
@@ -7755,22 +7770,22 @@
     "seed": false
   },
   {
-    "text": "How many bikes do I have?",
+    "text": "How many cars do I have?",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I have two aunts.",
+    "text": "I have six balloons.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I have four cousins.",
+    "text": "I see two bikes.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "How many aunts do I have?",
+    "text": "How many balloons do I have?",
     "kind": "sentence",
     "seed": false
   },
@@ -7780,7 +7795,7 @@
     "seed": false
   },
   {
-    "text": "I have two sisters.",
+    "text": "I have five sisters.",
     "kind": "sentence",
     "seed": false
   },
@@ -7795,7 +7810,7 @@
     "seed": false
   },
   {
-    "text": "I want a new bike.",
+    "text": "I need my bike.",
     "kind": "sentence",
     "seed": false
   },
@@ -7820,7 +7835,7 @@
     "seed": false
   },
   {
-    "text": "I use my computer.",
+    "text": "We wash our car.",
     "kind": "sentence",
     "seed": false
   },
