@@ -1,16 +1,22 @@
 # Project changelog
 
-## 2026-12-19 — Extra-book stages 3–10 sentence fixes
-
-- Twenty-three own-written extra-book questions (stages 3–10) now use sentences the
-  generator does not also draw, colours that match their pictures, and no repeats of
-  sentences already in the game, with recorded clips for the new sentences.
-
 ## 2026-12-19 — The repeat meter and the docs cover the extra book
 
 - The English repeat meter now reports all four books, the extra book with all 57
   stages, and the standing docs describe the fourth book and its pack. No game
   behaviour changes.
+
+## 2026-12-19 — Guard against own-written sentences the generator already draws
+
+- A new test checks every own-written extra-book sentence against what its own
+  stage generates (200 seeds per slot and tier), so extra practice stays new.
+  Twin sentences are listed by a report tool instead of blocking the build.
+
+## 2026-12-19 — Extra-book stages 3–10 sentence fixes
+
+- Twenty-three own-written extra-book questions (stages 3–10) now use sentences the
+  generator does not also draw, colours that match their pictures, and no repeats of
+  sentences already in the game, with recorded clips for the new sentences.
 
 ## 2026-12-19 — Extra-book sentence fixes
 
