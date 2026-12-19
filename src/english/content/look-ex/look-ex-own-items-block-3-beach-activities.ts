@@ -59,7 +59,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
     ['blue', 'pink', 'red'],
     'blue',
   ),
-  builder(48, 'I have a shell.', 'shell'),
+  builder(48, 'I want a shell.', 'shell'),
   // Stage 49 (the beach, reading).
   builder(49, 'I see a shell.', 'shell'),
   builder(49, 'We find a crab.', 'crab'),
@@ -109,15 +109,15 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
   ),
   read(
     54,
-    ['I see three pens.', 'I have one book.'],
+    ['I see three pens.', 'I have one cake.'],
     'How many pens do I see?',
     ['five', 'three', 'two'],
     'three',
   ),
   read(
     54,
-    ['I see one dog.', 'I see three cats.'],
-    'How many dogs do I see?',
+    ['I see one pig.', 'I see three buses.'],
+    'How many pigs do I see?',
     ['one', 'three', 'two'],
     'one',
   ),

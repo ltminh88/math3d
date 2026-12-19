@@ -11,6 +11,13 @@
   taller than the row the panel leaves. iPad portrait keeps the regular
   sizes. A new no-scroll spec measures both boards at six frames.
 
+## 2026-12-19 — Extra-book same-stage sentence fixes
+
+- Twelve own-written extra-book questions that repeated another question in the same
+  stage (stages 22, 25, 28, 40, 44, 48 and 54) now ask something different, and two
+  stage 54 reading questions now name only their section's words, with recorded
+  clips for the new sentences.
+
 ## 2026-12-19 — The repeat meter and the docs cover the extra book
 
 - The English repeat meter now reports all four books, the extra book with all 57
