@@ -252,5 +252,6 @@ test('value-check: a hint after a wrong scene removes nothing and costs nothing'
   await press(page.locator('.english-next'));
   await expect(page.locator('.english-test-summary')).toHaveText('Bạn đúng 2/2 câu.');
   // Builder first try 5; the board pays the second-try 2, as if no hint was tapped.
-  expect(await coinsPaid(page)).toBe(coinsBefore + 7);
+  // The summary shows before the async commit lands the coins in the wallet, so poll.
+  await expect.poll(async () => coinsPaid(page)).toBe(coinsBefore + 7);
 });
