@@ -18,6 +18,7 @@ import {
   widgetRoot,
 } from './english-widget-layout';
 import './word-search-board.css';
+import './word-search-board-compact.css';
 import { wordSearchTap } from './word-search-tap';
 
 const WRONG_FLASH_MS = 700;

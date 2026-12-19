@@ -2,10 +2,8 @@
 // match, else generate; mount the widget, run the miss budget, record. Abort records nothing.
 import type { EnglishAttempt } from '../../english/engine/answer-check';
 import { checkAnswer } from '../../english/engine/answer-check';
-import { englishItemFingerprint } from '../../english/engine/english-item-fingerprint';
 import { englishWrongFeedback } from '../../english/engine/english-wrong-feedback';
 import { freshPlannedItem, playablePackItem } from '../../english/engine/fresh-english-item';
-import { valueCheckSceneFingerprint } from '../../english/engine/items/value-check-item';
 import { pickPackItem } from '../../english/engine/pack-item-pick';
 import type { EnglishItem } from '../../english/english-types';
 import { skillKey } from '../../learning/fact-key';
@@ -19,6 +17,7 @@ import { appSettings } from '../../store/app-settings';
 import { activeLearner } from '../active-learner';
 import { autoHelpAfterMisses, kindTraits, placedTilesForTier } from './english-kind-traits';
 import { runHintStep } from './english-run-hint';
+import { playableValueCheckOrFallback } from './english-run-round-item';
 import type { EnglishRoundContext, EnglishRoundResult } from './english-run-round-types';
 import { tei } from './english-strings';
 import type { EnglishWidget, EnglishWidgetHooks } from './english-widget-layout';
@@ -37,7 +36,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   // A stored pack item joins when skill + kind (and picture fill) match and it belongs to
   // this stage or an earlier one, preferring unseen; previous-run items come last.
   const seen = mergeAvoid(stat?.seen ?? [], ctx.lastRun.previous, ctx.shown);
-  const packIndex = pickPackItem(ctx.packRefItems, ctx.usedPack, planned, seen, ctx.packGate);
+  let packIndex = pickPackItem(ctx.packRefItems, ctx.usedPack, planned, seen, ctx.packGate);
   let item: EnglishItem;
   if (packIndex >= 0) {
     ctx.usedPack.add(packIndex);
@@ -45,14 +44,14 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   } else {
     item = freshPlannedItem(planned, tier, unit, learning.rng, seen).item;
   }
-  // A pack item is remembered by its `img:` refs (one item whether its pictures arrived
-  // or not); a value-check round by its answer scene (see valueCheckSceneFingerprint).
-  const seenFingerprint =
-    item.kind === 'value-check'
-      ? valueCheckSceneFingerprint(item, item.scenes?.[item.answer ?? -1] as string)
-      : englishItemFingerprint(
-          packIndex >= 0 ? (ctx.packRefItems[packIndex] as EnglishItem) : item,
-        );
+  const playable = await playableValueCheckOrFallback(
+    item,
+    packIndex >= 0 ? (ctx.packRefItems[packIndex] as EnglishItem) : null,
+    () => freshPlannedItem(planned, tier, unit, learning.rng, seen).item,
+  );
+  item = playable.item;
+  if (playable.usedFallback) packIndex = -1;
+  const seenFingerprint = playable.seenFingerprint;
   ctx.shown.push(seenFingerprint);
   // Recorded at show time: a run left early still counts as the previous run.
   ctx.lastRun.record(seenFingerprint);
@@ -78,7 +77,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   showRung(0);
   shell.feedback.textContent = '';
   shell.nextButton.hidden = true;
-  // R143: the hint is usable before the first miss — a button disabled
+  // The hint is usable before the first miss — a button disabled
   // until the first mistake is why "Gợi ý" looked dead when tapped.
   shell.hintButton.disabled = false;
   const { anyMissPaysNothing, revealAfterMisses } = kindTraits(item.kind);
