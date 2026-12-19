@@ -5859,10 +5859,6 @@
       "text": "The bath is in the bathroom",
       "hash": "2f58ea69d4d2"
     },
-    "my-bed-is-in-the-bedroom": {
-      "text": "My bed is in the bedroom",
-      "hash": "961f3608b2e5"
-    },
     "we-close-the-cabinet": {
       "text": "We close the cabinet.",
       "hash": "084138445170"
@@ -5954,10 +5950,6 @@
     "our-bath-is-in-the-bathroom": {
       "text": "Our bath is in the bathroom",
       "hash": "0850f605e0ab"
-    },
-    "my-shower-is-in-the-bathroom": {
-      "text": "My shower is in the bathroom",
-      "hash": "62dd0c3c1de2"
     },
     "we-carry-the-table": {
       "text": "We carry the table.",
@@ -6407,10 +6399,6 @@
       "text": "These are shirts.",
       "hash": "64562b518840"
     },
-    "i-have-a-coat": {
-      "text": "I have a coat.",
-      "hash": "58c0139a8636"
-    },
     "these-are-my-hats": {
       "text": "These are my hats.",
       "hash": "5fcb0feb2c2e"
@@ -6518,10 +6506,6 @@
     "i-have-one-salad": {
       "text": "I have one salad.",
       "hash": "3af6ad69adad"
-    },
-    "i-have-two-cakes": {
-      "text": "I have two cakes.",
-      "hash": "e0ddf16d8adc"
     },
     "how-many-salads-do-i-have": {
       "text": "How many salads do I have?",
@@ -6711,10 +6695,6 @@
       "text": "What color is my boat?",
       "hash": "cac6dd87c229"
     },
-    "i-have-a-shell": {
-      "text": "I have a shell.",
-      "hash": "62432c7f4063"
-    },
     "i-see-a-shell": {
       "text": "I see a shell.",
       "hash": "6e373d3d53d1"
@@ -6847,21 +6827,9 @@
       "text": "What color is my book?",
       "hash": "5078cfdf08cd"
     },
-    "i-have-one-book": {
-      "text": "I have one book.",
-      "hash": "d5c729d040fe"
-    },
     "i-see-one-dog": {
       "text": "I see one dog.",
       "hash": "4f3e08985400"
-    },
-    "i-see-three-cats": {
-      "text": "I see three cats.",
-      "hash": "4bc5fcdeb225"
-    },
-    "how-many-dogs-do-i-see": {
-      "text": "How many dogs do I see?",
-      "hash": "0a95852ca404"
     },
     "we-want-a-bike": {
       "text": "We want a bike.",
@@ -7642,6 +7610,58 @@
     "we-see-a-balloon": {
       "text": "We see a balloon.",
       "hash": "b24686381a24"
+    },
+    "what-is-long": {
+      "text": "What is long?",
+      "hash": "8466b07454c8"
+    },
+    "the-cabinet-is-in-the-bedroom": {
+      "text": "The cabinet is in the bedroom",
+      "hash": "e6984383a9a6"
+    },
+    "the-mirror-is-in-the-bedroom": {
+      "text": "The mirror is in the bedroom.",
+      "hash": "747c8a4b47fd"
+    },
+    "where-is-the-chair": {
+      "text": "Where is the chair?",
+      "hash": "7fd0d7a12d69"
+    },
+    "the-window-is-in-the-bedroom": {
+      "text": "The window is in the bedroom",
+      "hash": "869352743aad"
+    },
+    "i-like-my-coat": {
+      "text": "I like my coat.",
+      "hash": "b466421ef997"
+    },
+    "i-have-three-grapes": {
+      "text": "I have three grapes.",
+      "hash": "a23782f7c569"
+    },
+    "i-have-two-tomatoes": {
+      "text": "I have two tomatoes.",
+      "hash": "56b5a9fe4f0f"
+    },
+    "i-want-a-shell": {
+      "text": "I want a shell.",
+      "hash": "631be8c2a7ef"
+    },
+    "i-have-one-cake": {
+      "text": "I have one cake.",
+      "hash": "c836048614a2"
+    },
+    "i-see-one-pig": {
+      "text": "I see one pig.",
+      "hash": "e82b173739a1"
+    },
+    "i-see-three-buses": {
+      "text": "I see three buses.",
+      "hash": "8c99bddc4bee"
+    },
+    "how-many-pigs-do-i-see": {
+      "text": "How many pigs do I see?",
+      "hash": "d2375daf085e"
     }
   }
 }

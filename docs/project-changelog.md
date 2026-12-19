@@ -1,11 +1,22 @@
 # Project changelog
 
-## 2026-12-19 — Reading and picture-fill cards fit low phone frames
+## 2026-12-19 — Word-search and number-pictures fit low frames
 
-- Read-and-answer and picture fill now go compact on low, narrow frames (two
-  columns in phone landscape), so asking, wrong, solved and revealed states fit
-  the asking panel without inner scrolling. Choice cells and the prompt picture
-  stay at least 64 px; tablet sizes keep the regular layout.
+- On low frames the word-search board goes compact (44 px letter cells,
+  two-column gloss) and number-pictures puts its story lines beside a
+  two-by-two picture grid, so both fit the asking panel without inner
+  scrolling on phones in portrait, iPad landscape and, for
+  number-pictures, phone landscape. Word-search in phone landscape still
+  scrolls inside the item area: a 7x7 grid at the 44 px cell floor is
+  taller than the row the panel leaves. iPad portrait keeps the regular
+  sizes. A new no-scroll spec measures both boards at six frames.
+
+## 2026-12-19 — Extra-book same-stage sentence fixes
+
+- Twelve own-written extra-book questions that repeated another question in the same
+  stage (stages 22, 25, 28, 40, 44, 48 and 54) now ask something different, and two
+  stage 54 reading questions now name only their section's words, with recorded
+  clips for the new sentences.
 
 ## 2026-12-19 — The repeat meter and the docs cover the extra book
 

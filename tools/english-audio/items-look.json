@@ -7960,6 +7960,11 @@
     "seed": false
   },
   {
+    "text": "What is long?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I see my hand.",
     "kind": "sentence",
     "seed": false
@@ -8100,7 +8105,7 @@
     "seed": false
   },
   {
-    "text": "My bed is in the bedroom",
+    "text": "The cabinet is in the bedroom",
     "kind": "sentence",
     "seed": false
   },
@@ -8195,12 +8200,22 @@
     "seed": false
   },
   {
+    "text": "The mirror is in the bedroom.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "The clock is in the kitchen.",
     "kind": "sentence",
     "seed": false
   },
   {
     "text": "The chair is in the bedroom.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Where is the chair?",
     "kind": "sentence",
     "seed": false
   },
@@ -8220,7 +8235,7 @@
     "seed": false
   },
   {
-    "text": "My shower is in the bathroom",
+    "text": "The window is in the bedroom",
     "kind": "sentence",
     "seed": false
   },
@@ -8795,7 +8810,7 @@
     "seed": false
   },
   {
-    "text": "I have a coat.",
+    "text": "I like my coat.",
     "kind": "sentence",
     "seed": false
   },
@@ -8920,6 +8935,11 @@
     "seed": false
   },
   {
+    "text": "I have three grapes.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I have one lemon.",
     "kind": "sentence",
     "seed": false
@@ -8935,7 +8955,7 @@
     "seed": false
   },
   {
-    "text": "I have two cakes.",
+    "text": "I have two tomatoes.",
     "kind": "sentence",
     "seed": false
   },
@@ -9175,7 +9195,7 @@
     "seed": false
   },
   {
-    "text": "I have a shell.",
+    "text": "I want a shell.",
     "kind": "sentence",
     "seed": false
   },
@@ -9350,7 +9370,7 @@
     "seed": false
   },
   {
-    "text": "I have one book.",
+    "text": "I have one cake.",
     "kind": "sentence",
     "seed": false
   },
@@ -9360,17 +9380,17 @@
     "seed": false
   },
   {
-    "text": "I see one dog.",
+    "text": "I see one pig.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I see three cats.",
+    "text": "I see three buses.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "How many dogs do I see?",
+    "text": "How many pigs do I see?",
     "kind": "sentence",
     "seed": false
   },
@@ -9416,6 +9436,11 @@
   },
   {
     "text": "I see two cats.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see one dog.",
     "kind": "sentence",
     "seed": false
   },

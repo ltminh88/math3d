@@ -44,7 +44,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_2_STAGES_25_31: readonly LookExOwnEntry[] =
   fill(
     25,
     U6_PATTERN,
-    ['My', 'bed', 'is', 'in', 'the', 'bedroom'],
+    ['The', 'cabinet', 'is', 'in', 'the', 'bedroom'],
     ['bedroom', 'bathroom', 'kitchen'],
   ),
   // Stage 26 (things in rooms).
@@ -83,7 +83,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_2_STAGES_25_31: readonly LookExOwnEntry[] =
   ),
   read(
     28,
-    ['The mirror is in the bathroom.', 'The clock is in the kitchen.'],
+    ['The mirror is in the bedroom.', 'The clock is in the kitchen.'],
     'What is in the kitchen?',
     ['clock', 'mirror', 'bed'],
     'clock',
@@ -91,9 +91,9 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_2_STAGES_25_31: readonly LookExOwnEntry[] =
   read(
     28,
     ['The chair is in the bedroom.', 'The table is in the kitchen.'],
-    'What is in the bedroom?',
-    ['chair', 'table', 'shower'],
-    'chair',
+    'Where is the chair?',
+    ['bedroom', 'kitchen', 'bathroom'],
+    'bedroom',
   ),
   read(
     28,
@@ -117,8 +117,8 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_2_STAGES_25_31: readonly LookExOwnEntry[] =
   fill(
     28,
     U6_PATTERN,
-    ['My', 'shower', 'is', 'in', 'the', 'bathroom'],
-    ['bathroom', 'bedroom', 'living room'],
+    ['The', 'window', 'is', 'in', 'the', 'bedroom'],
+    ['bathroom', 'bedroom', 'kitchen'],
   ),
   // Stage 29 (body and home review).
   builder(29, 'We carry the table.', 'table'),
