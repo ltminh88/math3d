@@ -1,0 +1,143 @@
+/* Phone-landscape math panel grid areas: prompt/scene/hint in the left column, the
+   answer card and its buttons in the right. Docking lives in math-panel-landscape.css. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  .level-layer .forest-panel {
+    grid-template-areas: "prompt pad" "question pad" "hint actions" "feedback next";
+  }
+  .level-layer .city-panel {
+    grid-template-areas: "prompt choices" "equation choices" "hint actions" "feedback next";
+  }
+  .level-layer .tower-panel {
+    grid-template-areas: "prompt answers" "question pad" "hint hintbtn" "feedback next";
+  }
+  .level-layer :is(.garden-panel, .numberfort-panel, .market-panel) {
+    grid-template-areas: "title card" "scene card" "hint card" "feedback hintbtn" "next next";
+  }
+  .level-layer .valley-panel {
+    grid-template-areas: "title card" "story card" "hint card" "feedback tools" "next next";
+  }
+  .level-layer .workshop-panel {
+    grid-template-areas: "title card" "scene card" "hint card" "feedback actions";
+  }
+  .level-layer .cave-panel {
+    grid-template-areas: "title card" "hint card" "feedback hintbtn" "next next";
+  }
+  .level-layer
+    :is(
+      .forest-prompt,
+      .city-prompt,
+      .tower-prompt,
+      .valley-prompt,
+      .garden-kind,
+      .cave-format,
+      .market-stage,
+      .numberfort-stage,
+      .workshop-station
+    ) {
+    grid-area: title;
+  }
+  .level-layer :is(.forest-prompt, .city-prompt, .tower-prompt) {
+    grid-area: prompt;
+  }
+  .level-layer :is(.forest-question, .tower-question) {
+    grid-area: question;
+    font-size: 28px;
+  }
+  .level-layer .city-equation {
+    grid-area: equation;
+    font-size: 28px;
+  }
+  .level-layer .city-count {
+    grid-area: equation;
+  }
+  .level-layer :is(.garden-pots, .market-scene, .numberfort-scene, .workshop-board-host) {
+    grid-area: scene;
+    min-width: 0;
+  }
+  .level-layer .valley-story {
+    grid-area: story;
+  }
+  .level-layer
+    :is(
+      .garden-card,
+      .valley-card,
+      .workshop-card-host,
+      .cave-card,
+      .market-card,
+      .numberfort-card
+    ) {
+    grid-area: card;
+    min-width: 0;
+    margin-top: 0;
+  }
+  .level-layer .forest-panel .kit-pad {
+    grid-area: pad;
+  }
+  .level-layer .tower-panel .kit-pad {
+    grid-area: pad;
+  }
+  .level-layer :is(.city-choices, .city-pad-slot) {
+    grid-area: choices;
+    min-width: 0;
+  }
+  /* The empty pad slot would otherwise stretch over the choices and eat their taps. */
+  .level-layer .city-pad-slot:empty {
+    display: none;
+  }
+  .level-layer .tower-answers {
+    grid-area: answers;
+    min-width: 0;
+  }
+  .level-layer :is(.forest-actions, .city-actions, .workshop-actions) {
+    grid-area: actions;
+    margin-top: 8px;
+  }
+  .level-layer .valley-tools {
+    grid-area: tools;
+  }
+  .level-layer .hint-area {
+    grid-area: hint;
+    align-self: start;
+  }
+  .level-layer
+    :is(
+      .tower-hint-button,
+      .garden-hint-button,
+      .cave-hint-button,
+      .market-hint-button,
+      .numberfort-hint-button
+    ) {
+    grid-area: hintbtn;
+    align-self: start;
+    margin-top: 8px;
+  }
+  .level-layer .feedback {
+    grid-area: feedback;
+    align-self: start;
+  }
+  .level-layer
+    :is(
+      .forest-next,
+      .city-next,
+      .tower-next,
+      .garden-next,
+      .valley-next,
+      .cave-next,
+      .market-next,
+      .numberfort-next
+    ) {
+    grid-area: next;
+    margin-top: 8px;
+  }
+  /* Long word choices stack four high in one column; two columns halve that. */
+  .level-layer .kit-step-card .kit-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .level-layer :is(.market-scene, .numberfort-scene) svg {
+    max-height: 130px;
+  }
+  .level-layer .workshop-svg {
+    max-height: 120px;
+  }
+}

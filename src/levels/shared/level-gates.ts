@@ -32,6 +32,9 @@ import { clearRequestedStage, requestStage } from './level-stage-override';
 import { blockedEntryHint } from './stage-entry-block';
 import { visibleLevelGates } from './visible-level-gates';
 import './level-host.css';
+import './math-panel-compact.css';
+import './math-panel-landscape.css';
+import './math-panel-landscape-grid.css';
 
 /** Reach of a gate from its centre (the player stands ~1.9 in front of the portal). */
 export const GATE_REACH = 2.6;
