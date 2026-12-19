@@ -8050,7 +8050,7 @@
     "seed": false
   },
   {
-    "text": "I like my bed.",
+    "text": "I have a bed.",
     "kind": "sentence",
     "seed": false
   },
@@ -8076,6 +8076,11 @@
   },
   {
     "text": "We need a table.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "Put the chair in the kitchen.",
     "kind": "sentence",
     "seed": false
   },

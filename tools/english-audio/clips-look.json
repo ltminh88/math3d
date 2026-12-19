@@ -7559,9 +7559,9 @@
       "text": "We wash our car.",
       "hash": "a4919e8e7524"
     },
-    "i-like-my-bed": {
-      "text": "I like my bed.",
-      "hash": "fe8bc4dd7abd"
+    "i-have-a-bed": {
+      "text": "I have a bed.",
+      "hash": "eff4f77631da"
     },
     "i-see-my-bed": {
       "text": "I see my bed.",
@@ -7622,6 +7622,10 @@
     "what-color-are-my-jeans": {
       "text": "What color are my jeans?",
       "hash": "4526e9f72287"
+    },
+    "put-the-chair-in-the-kitchen": {
+      "text": "Put the chair in the kitchen.",
+      "hash": "f3c61d42aa9a"
     }
   }
 }

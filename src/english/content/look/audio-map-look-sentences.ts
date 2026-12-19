@@ -198,6 +198,7 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'I go to school.': '/english-audio/look/i-go-to-school-4ed4aab8.mp3',
   'I go to the park.': '/english-audio/look/i-go-to-the-park-a3421dd8.mp3',
   'I have a baby.': '/english-audio/look/i-have-a-baby-692e4d5d.mp3',
+  'I have a bed.': '/english-audio/look/i-have-a-bed-eff4f776.mp3',
   'I have a big balloon.': '/english-audio/look/i-have-a-big-balloon-51cf3c86.mp3',
   'I have a big bucket.': '/english-audio/look/i-have-a-big-bucket-9aa19bbf.mp3',
   'I have a big kite.': '/english-audio/look/i-have-a-big-kite-0dfe8e16.mp3',
@@ -322,7 +323,6 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'I like milk.': '/english-audio/look/i-like-milk-b27413e0.mp3',
   'I like my bag.': '/english-audio/look/i-like-my-bag-083564ee.mp3',
   'I like my ball.': '/english-audio/look/i-like-my-ball-3448c9ca.mp3',
-  'I like my bed.': '/english-audio/look/i-like-my-bed-fe8bc4dd.mp3',
   'I like my bedroom.': '/english-audio/look/i-like-my-bedroom-a3a037d9.mp3',
   'I like my bike.': '/english-audio/look/i-like-my-bike-1c98a242.mp3',
   'I like my book.': '/english-audio/look/i-like-my-book-22a486f5.mp3',
@@ -793,6 +793,7 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'Put the cake in the lunchbox.': '/english-audio/look/put-the-cake-in-the-lunchbox-7ea8117c.mp3',
   'Put the cake on the table.': '/english-audio/look/put-the-cake-on-the-table-c178cd57.mp3',
   'Put the cat under the table.': '/english-audio/look/put-the-cat-under-the-table-8507ff3c.mp3',
+  'Put the chair in the kitchen.': '/english-audio/look/put-the-chair-in-the-kitchen-f3c61d42.mp3',
   'Put the crab on the island.': '/english-audio/look/put-the-crab-on-the-island-ee77fee7.mp3',
   'Put the crayon in the pencil case.':
     '/english-audio/look/put-the-crayon-in-the-pencil-case-c64bd833.mp3',
