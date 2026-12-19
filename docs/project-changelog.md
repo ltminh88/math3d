@@ -1,5 +1,9 @@
 # Project changelog
 
+## 2026-12-19 — Four more own-written extra-book questions
+
+- Stages 9, 14, 19 and 20 each gain one more own-written question with a recorded clip.
+
 ## 2026-12-18 — Own-written questions join the Look Extra book
 
 - Extra-book rounds can now draw a question written for that stage and slot when no pack

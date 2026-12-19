@@ -7003,14 +7003,6 @@
       "text": "My kite is yellow.",
       "hash": "d802c3a74cfe"
     },
-    "we-see-a-train": {
-      "text": "We see a train",
-      "hash": "dc144ec0c752"
-    },
-    "we-have-a-plane": {
-      "text": "We have a plane",
-      "hash": "cf3fa43481f6"
-    },
     "i-see-a-marble": {
       "text": "I see a marble",
       "hash": "0d4adaf4d1e1"
@@ -7018,10 +7010,6 @@
     "i-use-my-crayon": {
       "text": "I use my crayon",
       "hash": "d51ca05bd6af"
-    },
-    "i-carry-my-pencil": {
-      "text": "I carry my pencil.",
-      "hash": "bf46f8f158ba"
     },
     "i-see-my-desk": {
       "text": "I see my desk.",
@@ -7091,10 +7079,6 @@
       "text": "I have eight robots.",
       "hash": "07239d8a99e6"
     },
-    "we-have-ten-robots": {
-      "text": "We have ten robots.",
-      "hash": "538f238c66ee"
-    },
     "how-many-robots-do-i-have": {
       "text": "How many robots do I have?",
       "hash": "4925230a90d1"
@@ -7139,22 +7123,6 @@
       "text": "I hug my cousin.",
       "hash": "78e80ff5eba0"
     },
-    "we-have-two-cousins": {
-      "text": "We have two cousins.",
-      "hash": "09a8b584f715"
-    },
-    "i-have-one-aunt": {
-      "text": "I have one aunt.",
-      "hash": "03d2de564ae0"
-    },
-    "how-many-cousins-do-we-have": {
-      "text": "How many cousins do we have?",
-      "hash": "099fdc35ea81"
-    },
-    "i-have-two-uncles": {
-      "text": "I have two uncles.",
-      "hash": "8315725e81ca"
-    },
     "how-many-uncles-do-i-have": {
       "text": "How many uncles do I have?",
       "hash": "6aba3ca2eeac"
@@ -7191,10 +7159,6 @@
       "text": "I like our car.",
       "hash": "7bfd539a74c3"
     },
-    "we-have-these-cars": {
-      "text": "We have these cars.",
-      "hash": "1c671b04eff1"
-    },
     "i-have-two-bikes": {
       "text": "I have two bikes.",
       "hash": "99d2c3598334"
@@ -7203,17 +7167,9 @@
       "text": "I have one car.",
       "hash": "da950dc14d05"
     },
-    "how-many-bikes-do-i-have": {
-      "text": "How many bikes do I have?",
-      "hash": "14c2c11f58ef"
-    },
     "i-have-one-brother": {
       "text": "I have one brother.",
       "hash": "0eb986e09259"
-    },
-    "i-have-two-sisters": {
-      "text": "I have two sisters.",
-      "hash": "1efa773ea805"
     },
     "how-many-sisters-do-i-have": {
       "text": "How many sisters do I have?",
@@ -7251,10 +7207,6 @@
       "text": "I like the artist.",
       "hash": "417c2ebae747"
     },
-    "i-see-the-museum": {
-      "text": "I see the museum.",
-      "hash": "9adb70389199"
-    },
     "we-see-the-nurse": {
       "text": "We see the nurse.",
       "hash": "20008e96126d"
@@ -7266,10 +7218,6 @@
     "i-like-the-nurse": {
       "text": "I like the nurse.",
       "hash": "d62cb0efae08"
-    },
-    "i-like-the-students": {
-      "text": "I like the students.",
-      "hash": "8b43aaed8d23"
     },
     "we-see-the-firefighters": {
       "text": "We see the firefighters.",
@@ -7295,10 +7243,6 @@
       "text": "I have three cousins.",
       "hash": "5311258b1686"
     },
-    "how-many-grandpas-do-i-have": {
-      "text": "How many grandpas do I have?",
-      "hash": "81c07d797675"
-    },
     "we-have-one-baby": {
       "text": "We have one baby.",
       "hash": "4df7a2e300a9"
@@ -7307,17 +7251,9 @@
       "text": "I have two aunts.",
       "hash": "9ff04c3fb507"
     },
-    "i-have-four-cousins": {
-      "text": "I have four cousins.",
-      "hash": "2a97c7153721"
-    },
     "how-many-aunts-do-i-have": {
       "text": "How many aunts do I have?",
       "hash": "125aebc25d99"
-    },
-    "i-want-a-new-bike": {
-      "text": "I want a new bike.",
-      "hash": "bbc496484b3b"
     },
     "we-see-a-poster": {
       "text": "We see a poster.",
@@ -7558,6 +7494,102 @@
     "i-have-a-big-kite": {
       "text": "I have a big kite.",
       "hash": "0dfe8e16c983"
+    },
+    "i-carry-my-ball": {
+      "text": "I carry my ball.",
+      "hash": "ad87a39494c7"
+    },
+    "i-help-the-nurse": {
+      "text": "I help the nurse.",
+      "hash": "5c3c3af6e30b"
+    },
+    "i-hug-my-mom": {
+      "text": "I hug my mom.",
+      "hash": "c2581231c908"
+    },
+    "we-see-a-drum": {
+      "text": "We see a drum",
+      "hash": "b6a8fce841cd"
+    },
+    "i-hear-the-train": {
+      "text": "I hear the train",
+      "hash": "fb1a649a5845"
+    },
+    "we-ride-the-plane": {
+      "text": "We ride the plane",
+      "hash": "ee587a712655"
+    },
+    "i-find-my-pencil": {
+      "text": "I find my pencil.",
+      "hash": "bb5c67723dd5"
+    },
+    "i-see-the-farmer": {
+      "text": "I see the farmer.",
+      "hash": "5c93349af14c"
+    },
+    "i-see-the-worker": {
+      "text": "I see the worker.",
+      "hash": "dfb99fa94357"
+    },
+    "i-see-ten-doctors": {
+      "text": "I see ten doctors.",
+      "hash": "301b947f29a6"
+    },
+    "i-hug-my-grandma": {
+      "text": "I hug my grandma.",
+      "hash": "3e6322edc34e"
+    },
+    "i-love-my-dad": {
+      "text": "I love my dad.",
+      "hash": "2d615e29b04a"
+    },
+    "how-many-cousins-do-i-have": {
+      "text": "How many cousins do I have?",
+      "hash": "4a494f67c84b"
+    },
+    "i-help-my-grandma": {
+      "text": "I help my grandma.",
+      "hash": "9368c5bba037"
+    },
+    "i-have-four-uncles": {
+      "text": "I have four uncles.",
+      "hash": "d12701d4c5a9"
+    },
+    "i-see-my-mom": {
+      "text": "I see my mom.",
+      "hash": "f387652859d0"
+    },
+    "these-are-balloons": {
+      "text": "These are balloons.",
+      "hash": "b6b35fd7a592"
+    },
+    "how-many-cars-do-i-have": {
+      "text": "How many cars do I have?",
+      "hash": "6e50e94a3ad9"
+    },
+    "i-have-six-balloons": {
+      "text": "I have six balloons.",
+      "hash": "17329d4c236d"
+    },
+    "i-see-two-bikes": {
+      "text": "I see two bikes.",
+      "hash": "2645739b7694"
+    },
+    "how-many-balloons-do-i-have": {
+      "text": "How many balloons do I have?",
+      "hash": "45ea9052a75b"
+    },
+    "i-have-five-sisters": {
+      "text": "I have five sisters.",
+      "hash": "00573bb7b637"
+    },
+    "i-need-my-bike": {
+      "text": "I need my bike.",
+      "hash": "7b9d7250249a"
+    },
+    "we-wash-our-car": {
+      "text": "We wash our car.",
+      "hash": "a4919e8e7524"
     }
   }
 }
