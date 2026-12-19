@@ -5,8 +5,11 @@
 // is moved into the real level layer with the look panel's own asking
 // classes. Scroll heights alone miss clipped or covered text, so the
 // visible lines and boards are also box-checked against the header,
-// feedback and footer. Touch floors stay: tiles 44 px, match cards
-// 64 px, true/false buttons 80 px; iPad portrait keeps regular sizes.
+// feedback and footer. Touch floors stay in both directions: tiles
+// 44x44 px, match cards 64 px, true/false buttons 80 px; iPad portrait
+// keeps regular sizes. Sentence-builder on a phone landscape keeps its
+// 44 px slots and cards by wrapping, and scrolls inside the item area
+// when the wrapped board is taller than the row, like word-search.
 import { type Locator, type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { bootForWorkbook } from './look-wb-number-pictures-helpers';
@@ -36,9 +39,14 @@ interface Measured {
   problems: string[];
 }
 
-async function measure(page: Page, cells: string, boxes: string[]): Promise<Measured> {
+async function measure(
+  page: Page,
+  cells: string,
+  boxes: string[],
+  widthCells: string = cells,
+): Promise<Measured> {
   return page.evaluate(
-    async ([cellSelector, boxSelectors]) => {
+    async ([cellSelector, boxSelectors, widthSelector]) => {
       await document.fonts.ready;
       await Promise.all(
         document
@@ -57,6 +65,9 @@ async function measure(page: Page, cells: string, boxes: string[]): Promise<Meas
       const item = run?.querySelector('.english-run__item');
       if (!run || !panel || !item) throw new Error('run, panel or item missing');
       const targets = [...run.querySelectorAll(cellSelector)].filter(
+        (el) => el.getBoundingClientRect().height > 0,
+      );
+      const widthTargets = [...run.querySelectorAll(widthSelector)].filter(
         (el) => el.getBoundingClientRect().height > 0,
       );
       const problems: string[] = [];
@@ -109,12 +120,12 @@ async function measure(page: Page, cells: string, boxes: string[]): Promise<Meas
         sideways: run.scrollWidth - run.clientWidth,
         itemSideways: item.scrollWidth - item.clientWidth,
         smallest: Math.min(...targets.map((el) => el.getBoundingClientRect().height)),
-        narrowest: Math.min(...targets.map((el) => el.getBoundingClientRect().width)),
+        narrowest: Math.min(...widthTargets.map((el) => el.getBoundingClientRect().width)),
         problems,
         boxes: checked.map(([name, el]) => `${name} ${fmt(el.getBoundingClientRect())}`).join(' '),
       };
     },
-    [cells, boxes] as const,
+    [cells, boxes, widthCells] as const,
   );
 }
 
@@ -128,24 +139,24 @@ class Checker {
     private boxes: string[],
     private floor: number,
     private regularFloor: number,
+    private widthCells?: string,
   ) {}
 
-  async check(label: string, assertFit = true): Promise<void> {
-    const m = await measure(this.page, this.cells, this.boxes);
+  async check(label: string, mode: 'fit' | 'item-scroll' = 'fit'): Promise<void> {
+    const m = await measure(this.page, this.cells, this.boxes, this.widthCells);
     const line =
       `${label}: run ${m.run[0]}/${m.run[1]}, panel ${m.panel[0]}/${m.panel[1]}, ` +
       `item ${m.item[0]}/${m.item[1]}, sideways run ${m.sideways}, item ${m.itemSideways}, ` +
       `smallest ${Math.round(m.smallest)}x${Math.round(m.narrowest)}px`;
     this.heights.push(line);
     console.log(line);
-    if (!assertFit) return;
     if (m.run[0] > m.run[1] + 1) {
       this.failures.push(`${label}: run scrollHeight ${m.run[0]} > clientHeight ${m.run[1]}`);
     }
     if (m.panel[0] > m.panel[1] + 1) {
       this.failures.push(`${label}: panel scrollHeight ${m.panel[0]} > clientHeight ${m.panel[1]}`);
     }
-    if (m.item[0] > m.item[1] + 1) {
+    if (mode === 'fit' && m.item[0] > m.item[1] + 1) {
       this.failures.push(`${label}: item scrollHeight ${m.item[0]} > clientHeight ${m.item[1]}`);
     }
     if (m.sideways > 1) this.failures.push(`${label}: run scrolls sideways ${m.sideways}`);
@@ -155,14 +166,72 @@ class Checker {
     if (m.smallest < this.floor) {
       this.failures.push(`${label}: smallest ${Math.round(m.smallest)}px < ${this.floor}px`);
     }
-    // Width is logged, not floored: sentence slots share the frame width
-    // on long sentences; the touch floor that matters is the height.
+    if (m.narrowest < this.floor) {
+      this.failures.push(`${label}: narrowest ${Math.round(m.narrowest)}px < ${this.floor}px`);
+    }
     if (label.startsWith('834x1194') && m.smallest < this.regularFloor) {
       this.failures.push(
         `${label}: smallest ${Math.round(m.smallest)}px < regular ${this.regularFloor}px`,
       );
     }
-    for (const problem of m.problems) this.failures.push(`${label}: ${problem}`);
+    if (mode === 'fit') {
+      for (const problem of m.problems) this.failures.push(`${label}: ${problem}`);
+    } else {
+      for (const problem of await this.itemScrollProblems()) {
+        this.failures.push(`${label}: ${problem}`);
+      }
+    }
+  }
+
+  /** Phone-landscape sentence-builder: only the item may scroll. The
+   * header, feedback, footer and their buttons stay whole on screen and
+   * clear of the item box, and scrolling the item to its end shows the
+   * last board row (bank, check or gloss) in full. */
+  private async itemScrollProblems(): Promise<string[]> {
+    return this.page.evaluate(() => {
+      const problems: string[] = [];
+      const fmt = (r: DOMRect) =>
+        `[${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}]`;
+      const item = document.querySelector('.english-run__item') as HTMLElement;
+      const itemBox = item.getBoundingClientRect();
+      const fixed = [
+        '.english-run__header',
+        '.english-feedback',
+        '.english-run__footer',
+        '.english-hint',
+        '.english-next',
+      ];
+      for (const selector of fixed) {
+        for (const el of document.querySelectorAll(selector)) {
+          const box = el.getBoundingClientRect();
+          if (box.width === 0 || box.height === 0) continue;
+          if (
+            box.left < -1 ||
+            box.top < -1 ||
+            box.right > window.innerWidth + 1 ||
+            box.bottom > window.innerHeight + 1
+          ) {
+            problems.push(`${selector} ${fmt(box)} outside the screen`);
+          }
+          const overlapX = Math.min(box.right, itemBox.right) - Math.max(box.left, itemBox.left);
+          const overlapY = Math.min(box.bottom, itemBox.bottom) - Math.max(box.top, itemBox.top);
+          if (overlapX > 1 && overlapY > 1) {
+            problems.push(`${selector} ${fmt(box)} covered by item ${fmt(itemBox)}`);
+          }
+        }
+      }
+      item.scrollTop = item.scrollHeight;
+      const tail = ['.english-gloss', '.english-bank', '.english-sb-check', '.english-sb-status']
+        .map((selector) => document.querySelector(selector))
+        .filter((el): el is Element => el !== null && el.getBoundingClientRect().height > 0)
+        .sort((a, b) => b.getBoundingClientRect().bottom - a.getBoundingClientRect().bottom)[0];
+      const tailBox = tail?.getBoundingClientRect();
+      if (!tailBox || tailBox.bottom > itemBox.bottom + 1 || tailBox.top < itemBox.top - 1) {
+        problems.push(`last board row ${tailBox ? fmt(tailBox) : 'missing'} not shown at item end`);
+      }
+      item.scrollTop = 0;
+      return problems;
+    });
   }
 }
 
@@ -330,12 +399,16 @@ test('sentence-builder: asking and solved fit the asking panel at every frame', 
     ],
     44,
     56,
+    '.english-tile, .english-sb-slots .english-slot',
   );
   let round = 1;
   for (const [width, height] of SIZES) {
     const label = `${width}x${height}`;
+    // Phone landscape: slots and cards keep 44 px by wrapping, and the
+    // wrapped board scrolls inside the item when it outgrows the row.
+    const mode = height <= 520 && width <= 1000 ? 'item-scroll' : 'fit';
     await page.setViewportSize({ width, height });
-    await checker.check(`${label} asking`);
+    await checker.check(`${label} asking`, mode);
     const expected = await currentAnswer(page);
     if (expected?.kind !== 'sentence-builder') throw new Error('no sentence-builder answer');
     const cards = [...expected.cards];
@@ -346,15 +419,15 @@ test('sentence-builder: asking and solved fit the asking panel at every frame', 
       await expect(feedback(page)).toHaveText(
         'Câu chưa đúng thứ tự. Bạn đọc lại rồi đổi chỗ các thẻ từ nhé.',
       );
-      await checker.check(`${label} after-wrong`);
+      await checker.check(`${label} after-wrong`, mode);
       const slots = page.locator('.english-sb-slots .english-tile');
       for (let i = (await slots.count()) - 1; i >= 0; i--) await tap(slots.nth(i));
     }
     for (const card of cards) await tap(bankTile(page, card));
-    await checker.check(`${label} built`);
+    await checker.check(`${label} built`, mode);
     await tap(page.locator('.english-sb-check'));
     await expect(feedback(page)).toHaveText('Đúng rồi! Giỏi lắm.');
-    await checker.check(`${label} solved`);
+    await checker.check(`${label} solved`, mode);
     if (label !== '1194x834') {
       round += 1;
       await nextRound(page, tap, round);

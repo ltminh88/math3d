@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-// The light-kinds compact sheet loads with four kinds, so a selector that does
+// The light-kinds compact sheets load with four kinds, so a selector that does
 // not name one of them restyles every other exercise kind sharing those classes.
+// Every rule also carries the asking-panel prefix: without it the compact
+// layout leaks into the daily-practice dialog, which has no asking panel.
 const SHEETS = ['light-kinds-compact.css', 'light-kinds-landscape.css'];
 const OWN_MARKS = [
   'data-kind="order-words"',
@@ -81,6 +83,16 @@ describe('light-kinds stylesheets', () => {
       for (const selector of selectorsOf(css))
         if (!OWN_MARKS.some((mark) => selector.includes(mark)))
           strays.push(`${sheet}: ${selector}`);
+    }
+    expect(strays).toEqual([]);
+  });
+
+  it('stay inside the asking panel', () => {
+    const strays: string[] = [];
+    for (const sheet of SHEETS) {
+      const css = readFileSync(new URL(`./${sheet}`, import.meta.url), 'utf8');
+      for (const selector of selectorsOf(css))
+        if (!selector.startsWith('.english-panel--asking')) strays.push(`${sheet}: ${selector}`);
     }
     expect(strays).toEqual([]);
   });

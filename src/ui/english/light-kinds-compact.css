@@ -1,32 +1,33 @@
 /* Short-frame fit for the light-overflow kinds: spelling, sentence-builder, sentence
    match and true/false. Only frames up to 900 px tall compact, so iPad portrait
    (834x1194) keeps the regular sizes. Tiles keep the 44 px floor, match cards 64 px
-   and true/false buttons 80 px; the gloss shrinks to two columns beside the board. */
+   and true/false buttons 80 px; the gloss shrinks to two columns beside the board.
+   Every rule is scoped to the asking panel, so daily practice keeps its layout. */
 
 @media (max-height: 900px) {
-  .english-widget[data-kind="order-words"] .english-cue,
-  .english-widget[data-kind="sentence-builder"] .english-cue,
-  .english-widget[data-kind="match-pairs"] .english-cue,
-  .english-widget[data-kind="true-false"] .english-cue {
+  .english-panel--asking .english-widget[data-kind="order-words"] .english-cue,
+  .english-panel--asking .english-widget[data-kind="sentence-builder"] .english-cue,
+  .english-panel--asking .english-widget[data-kind="match-pairs"] .english-cue,
+  .english-panel--asking .english-widget[data-kind="true-false"] .english-cue {
     font-size: 15px;
     line-height: 1.25;
     margin-bottom: 4px;
   }
 
-  .english-widget[data-kind="order-words"] .english-gloss,
-  .english-widget[data-kind="sentence-builder"] .english-gloss,
-  .english-widget[data-kind="match-pairs"] .english-gloss,
-  .english-widget[data-kind="true-false"] .english-gloss {
+  .english-panel--asking .english-widget[data-kind="order-words"] .english-gloss,
+  .english-panel--asking .english-widget[data-kind="sentence-builder"] .english-gloss,
+  .english-panel--asking .english-widget[data-kind="match-pairs"] .english-gloss,
+  .english-panel--asking .english-widget[data-kind="true-false"] .english-gloss {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 16px;
     margin-top: 4px;
   }
 
-  .english-widget[data-kind="order-words"] .english-gloss__line,
-  .english-widget[data-kind="sentence-builder"] .english-gloss__line,
-  .english-widget[data-kind="match-pairs"] .english-gloss__line,
-  .english-widget[data-kind="true-false"] .english-gloss__line {
+  .english-panel--asking .english-widget[data-kind="order-words"] .english-gloss__line,
+  .english-panel--asking .english-widget[data-kind="sentence-builder"] .english-gloss__line,
+  .english-panel--asking .english-widget[data-kind="match-pairs"] .english-gloss__line,
+  .english-panel--asking .english-widget[data-kind="true-false"] .english-gloss__line {
     font-size: 14px;
     line-height: 1.25;
     padding: 1px 0;
@@ -42,14 +43,12 @@
     width: 44px;
   }
 
-  .english-spell .english-slots .english-slot,
   .english-panel--asking .english-spell .english-slots .english-slot {
     flex-basis: 44px;
     min-width: 44px;
     min-height: 44px;
   }
 
-  .english-spell .english-bank .english-tile,
   .english-panel--asking .english-spell .english-bank .english-tile {
     min-width: 44px;
     min-height: 44px;
@@ -60,16 +59,30 @@
     min-height: 48px;
   }
 
-  /* Sentence-builder: 44 px cards, slots shrink to the frame instead of
-     pushing past it sideways on long sentences. */
-  .english-sb-slots {
+  /* Sentence-builder: slots and cards keep the 44 px floor in both
+     directions (45 px, so a sub-pixel offset cannot shave the measured
+     tap reach under it). A long sentence wraps to another row instead
+     of shrinking a slot, and on a phone landscape the wrapped board
+     scrolls inside the item area. */
+  .english-panel--asking .english-sb-slots {
     max-width: 100%;
+    flex-wrap: wrap;
     gap: 4px;
     padding-inline: 2px;
   }
 
-  .english-sb-slots .english-tile,
-  .english-widget[data-kind="sentence-builder"] .english-bank .english-tile {
+  .english-panel--asking .english-sb-slots .english-slot {
+    min-width: 45px;
+  }
+
+  .english-panel--asking .english-sb-slots .english-tile {
+    min-width: 45px;
+    min-height: 44px;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+  }
+
+  .english-panel--asking .english-widget[data-kind="sentence-builder"] .english-bank .english-tile {
     min-height: 44px;
     font-size: 17px;
     overflow-wrap: anywhere;
@@ -81,13 +94,12 @@
     min-height: 48px;
   }
 
-  .english-sb-status {
+  .english-panel--asking .english-sb-status {
     margin-top: 2px;
     font-size: 14px;
   }
 
   /* Sentence match: tighter sentence cards, still 64 px tall. */
-  .english-pair-columns--sentences .english-pair-column .english-pair-word,
   .english-panel--asking .english-pair-columns--sentences .english-pair-column .english-pair-word {
     padding: 5px 8px;
     font-size: 15px;
@@ -95,22 +107,22 @@
   }
 
   /* True/false: smaller pictures and sentence, buttons stay 80 px. */
-  .english-tf-pictures {
+  .english-panel--asking .english-tf-pictures {
     gap: 6px;
     margin-bottom: 4px;
   }
 
-  .english-tf-pictures .english-picture-emoji,
-  .english-tf-pictures[data-count="1"] .english-picture-emoji {
+  .english-panel--asking .english-tf-pictures .english-picture-emoji,
+  .english-panel--asking .english-tf-pictures[data-count="1"] .english-picture-emoji {
     font-size: 48px;
   }
 
-  .english-tf-pictures .english-picture-img,
-  .english-tf-pictures[data-count="1"] .english-picture-img {
+  .english-panel--asking .english-tf-pictures .english-picture-img,
+  .english-panel--asking .english-tf-pictures[data-count="1"] .english-picture-img {
     width: 48px;
   }
 
-  .english-tf-sentence {
+  .english-panel--asking .english-tf-sentence {
     margin-bottom: 6px;
     font-size: 19px;
     line-height: 1.25;
