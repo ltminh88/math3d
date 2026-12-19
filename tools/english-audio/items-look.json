@@ -7155,7 +7155,7 @@
     "seed": false
   },
   {
-    "text": "I open my book",
+    "text": "I close my book",
     "kind": "sentence",
     "seed": false
   },
@@ -7230,7 +7230,7 @@
     "seed": false
   },
   {
-    "text": "We see a book",
+    "text": "We take a book",
     "kind": "sentence",
     "seed": false
   },
@@ -7280,7 +7280,7 @@
     "seed": false
   },
   {
-    "text": "I have two marbles.",
+    "text": "I have a marble.",
     "kind": "sentence",
     "seed": false
   },
@@ -7390,7 +7390,7 @@
     "seed": false
   },
   {
-    "text": "We see two balloons.",
+    "text": "We see a balloon.",
     "kind": "sentence",
     "seed": false
   },

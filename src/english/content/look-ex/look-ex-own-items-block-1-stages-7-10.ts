@@ -11,7 +11,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_7_10: readonly LookExOwnEntry[] = 
   // Stage 7 (toys, first half).
   builder(7, 'I like my yo-yo.', 'yo-yo'),
   builder(7, 'We see a big robot.', 'robot'),
-  builder(7, 'I have two marbles.', 'marble'),
+  builder(7, 'I have a marble.', 'marble'),
   builder(7, 'I see my ball.', 'ball'),
   fill(7, U2_PATTERN, ['I', 'have', 'a', 'ball'], ['ball', 'kite', 'doll']),
   fill(7, U2_PATTERN, ['We', 'see', 'a', 'small', 'bike'], ['bike', 'train', 'car']),
@@ -36,6 +36,6 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_7_10: readonly LookExOwnEntry[] = 
   fill(10, U2_PATTERN, ['I', 'carry', 'my', 'doll'], ['doll', 'ball', 'game']),
   fill(10, U2_PATTERN, ['I', 'need', 'my', 'bat'], ['bat', 'ball', 'marble']),
   builder(10, 'I like my plane.', 'plane'),
-  builder(10, 'We see two balloons.', 'balloon'),
+  builder(10, 'We see a balloon.', 'balloon'),
   builder(10, 'I have a big kite.', 'kite'),
 ];

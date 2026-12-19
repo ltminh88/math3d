@@ -7319,10 +7319,6 @@
       "text": "We see a big robot.",
       "hash": "cfe6ef5ed0b0"
     },
-    "i-have-two-marbles": {
-      "text": "I have two marbles.",
-      "hash": "22cb8de9fac0"
-    },
     "i-see-my-ball": {
       "text": "I see my ball.",
       "hash": "6cb5bf4cd6ce"
@@ -7374,10 +7370,6 @@
     "i-like-my-plane": {
       "text": "I like my plane.",
       "hash": "55e5217ca6eb"
-    },
-    "we-see-two-balloons": {
-      "text": "We see two balloons.",
-      "hash": "3fb05ff10259"
     },
     "i-have-a-big-kite": {
       "text": "I have a big kite.",
@@ -7579,10 +7571,6 @@
       "text": "We like our poster",
       "hash": "cd0835029424"
     },
-    "i-open-my-book": {
-      "text": "I open my book",
-      "hash": "38520ad3db5b"
-    },
     "i-like-my-crayon": {
       "text": "I like my crayon",
       "hash": "d0a96a35701f"
@@ -7598,10 +7586,6 @@
     "we-need-a-pen": {
       "text": "We need a pen",
       "hash": "406b4fcd1990"
-    },
-    "we-see-a-book": {
-      "text": "We see a book",
-      "hash": "5e4acba953af"
     },
     "i-like-my-lunchbox": {
       "text": "I like my lunchbox",
@@ -7642,6 +7626,22 @@
     "i-carry-my-doll": {
       "text": "I carry my doll",
       "hash": "bbb7a4c026cc"
+    },
+    "i-close-my-book": {
+      "text": "I close my book",
+      "hash": "3abf3c9bebc0"
+    },
+    "we-take-a-book": {
+      "text": "We take a book",
+      "hash": "82ed77139f58"
+    },
+    "i-have-a-marble": {
+      "text": "I have a marble.",
+      "hash": "2377d14833df"
+    },
+    "we-see-a-balloon": {
+      "text": "We see a balloon.",
+      "hash": "b24686381a24"
     }
   }
 }

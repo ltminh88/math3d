@@ -37,7 +37,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_3_6: readonly LookExOwnEntry[] = [
   fill(4, U1_PATTERN, ['I', 'use', 'my', 'pen'], ['pen', 'ruler', 'eraser']),
   fill(4, U1_PATTERN, ['We', 'like', 'our', 'poster'], ['poster', 'board', 'desk']),
   // Stage 5 (school things, picture fills).
-  fill(5, U1_PATTERN, ['I', 'open', 'my', 'book'], ['book', 'bag', 'paper']),
+  fill(5, U1_PATTERN, ['I', 'close', 'my', 'book'], ['book', 'bag', 'paper']),
   fill(5, U1_PATTERN, ['We', 'see', 'a', 'brown', 'desk'], ['desk', 'board', 'poster']),
   fill(5, U1_PATTERN, ['I', 'like', 'my', 'crayon'], ['crayon', 'ruler', 'eraser']),
   fill(5, U1_PATTERN, ['I', 'see', 'my', 'ruler'], ['ruler', 'eraser', 'sharpener']),
@@ -117,7 +117,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_1_STAGES_3_6: readonly LookExOwnEntry[] = [
     colorDistractors: ['red', 'white'],
   },
   fill(6, U1_PATTERN, ['We', 'need', 'a', 'pen'], ['pen', 'ruler', 'eraser']),
-  fill(6, U1_PATTERN, ['We', 'see', 'a', 'book'], ['book', 'bag', 'paper']),
+  fill(6, U1_PATTERN, ['We', 'take', 'a', 'book'], ['book', 'bag', 'paper']),
   fill(6, U1_PATTERN, ['I', 'like', 'my', 'lunchbox'], ['lunchbox', 'bag', 'desk']),
   fill(6, U1_PATTERN, ['I', 'have', 'a', 'ruler'], ['ruler', 'eraser', 'pen']),
   fill(6, U1_PATTERN, ['I', 'want', 'a', 'crayon'], ['crayon', 'ruler', 'sharpener']),
