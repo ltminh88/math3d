@@ -29,7 +29,7 @@ function helpedMessage(item: EnglishItem, rung: number): EnglishStringKey {
   if (item.kind === 'place-sticker') return again ? 'hintStickerShown' : 'hintPlaceShown';
   if (item.kind === 'color-by-text') return again ? 'hintColorShown' : 'hintObjectShown';
   if (item.kind === 'case-pair') return again ? 'hintCasePairShown' : 'hintCasePairSound';
-  if (item.kind === 'value-check') return again ? 'hintValueCheckShown' : 'hintValueCheckListen';
+  if (item.kind === 'value-check') return again ? 'hintValueCheckShown' : 'hintNarrowed';
   return 'hintNarrowed';
 }
 

@@ -2,8 +2,9 @@
 // placeholder item (own made-up sentence and gloss, a tiny fake mp3 data URL) under the
 // stage-2 key. Round 1 runs before the unlock, so the slot's own sentence-builder fallback
 // plays; after "Phụ huynh" opens the fake pack, round 2 is the value-check board: the
-// placeholder sentence and its gloss show from the start, the listen button plays the
-// pack's data-URL clip (recorded, never Web Speech), a wrong scene is marked without
+// placeholder sentence shows with its gloss hidden until answered, the listen button plays
+// the pack's data-URL clip (recorded, never Web Speech), hint rung 1 removes one wrong
+// scene, a wrong scene is marked without
 // naming the right one, and the right scene solves it. Nothing here touches the dummy
 // pack, the synthetic fixture or the deploy chain.
 import { type Page, test } from '@playwright/test';
@@ -95,12 +96,7 @@ async function answerBuilder(page: Page, press: Press): Promise<void> {
   await expect(feedback(page)).toHaveText('Đúng rồi! Giỏi lắm.');
 }
 
-test('value-check: own fallback before unlock, pack board after, wrong scene then right', async ({
-  page,
-}, info) => {
-  const press = presser(info);
-  const errors: string[] = [];
-  page.on('pageerror', (e) => errors.push(String(e)));
+async function fakePackRoute(page: Page): Promise<{ requests: () => number }> {
   let requests = 0;
   await page.route('**/api/english-pack', async (route) => {
     const body = (route.request().postDataJSON() ?? {}) as { passphrase?: string; part?: string };
@@ -111,24 +107,35 @@ test('value-check: own fallback before unlock, pack board after, wrong scene the
       await route.fulfill({ status: 401, json: { ok: false, error: 'bad-passphrase' } });
     }
   });
+  return { requests: () => requests };
+}
+
+test('value-check: own fallback before unlock, pack board after, wrong scene then right', async ({
+  page,
+}, info) => {
+  const press = presser(info);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  const route = await fakePackRoute(page);
   await recordClipPlays(page);
   const coinsBefore = await bootForWorkbook(page, press, STAGE);
   await startSlots(page, [SLOT, SLOT], 7, STAGE);
-  expect(requests).toBe(0);
+  expect(route.requests()).toBe(0);
   // No pack yet: the slot plays its own sentence builder, never a value-check board.
   expect((await runState(page))?.kind).toBe('sentence-builder');
   await expect(page.locator('.english-vc-sentence')).toHaveCount(0);
 
   await unlockFakePack(page, press);
-  expect(requests).toBe(1);
+  expect(route.requests()).toBe(1);
   await answerBuilder(page, press);
   await nextRound(page, press, 2);
 
-  // The pack item wins its slot: sentence and gloss from the start, three drawn scenes.
+  // The pack item wins its slot: the sentence shows, its gloss stays hidden until the
+  // item is answered, and three drawn scenes stand under it.
   expect((await runState(page))?.kind).toBe('value-check');
   await expect(page.locator('.english-cue')).toHaveText('Chạm vào tranh đúng nhé!');
   await expect(page.locator('.english-vc-sentence')).toHaveText(SENTENCE);
-  await expect(page.locator('.english-vc-gloss')).toHaveText(GLOSS);
+  await expect(page.locator('.english-vc-gloss')).toBeHidden();
   const scenes = page.locator('.english-vc-scene');
   await expect(scenes).toHaveCount(3);
   await expect(page.locator('.english-vc-scene svg')).toHaveCount(3);
@@ -142,14 +149,23 @@ test('value-check: own fallback before unlock, pack board after, wrong scene the
 
   const expected = await currentAnswer(page);
   if (expected?.kind !== 'value-check') throw new Error('no value-check answer');
-  const wrong = (expected.index + 1) % 3;
-  await press(scenes.nth(wrong));
+  // Hint rung 1 helps on screen: one wrong scene is removed, the gloss stays hidden.
+  await press(page.locator('.english-hint'));
+  await expect(feedback(page)).toHaveText('Mình đã bỏ một đáp án sai, bạn thử lại nhé.');
+  await expect(page.locator('.english-vc-scene.eliminated')).toHaveCount(1);
+  await expect(scenes.nth(expected.index)).not.toHaveClass(/eliminated/);
+  await expect(page.locator('.english-vc-gloss')).toBeHidden();
+  const wrongScene = await page.evaluate((answer) => {
+    const buttons = [...document.querySelectorAll('.english-vc-scene')];
+    return buttons.findIndex((b, i) => i !== answer && !b.classList.contains('eliminated'));
+  }, expected.index);
+  await press(scenes.nth(wrongScene));
   await expect(check).toBeEnabled();
   await press(check);
   await expect(feedback(page)).toHaveText(
     'Chưa đúng rồi. Bạn nghe lại câu rồi nhìn kĩ ba bức tranh nhé.',
   );
-  await expect(scenes.nth(wrong)).toHaveClass(/wrong/);
+  await expect(scenes.nth(wrongScene)).toHaveClass(/wrong/);
   await expect(scenes.nth(expected.index)).not.toHaveClass(/correct|revealed|hinted/);
   // The same pick cannot be checked twice.
   await expect(check).toBeDisabled();
@@ -157,18 +173,51 @@ test('value-check: own fallback before unlock, pack board after, wrong scene the
     'Tranh này bạn vừa kiểm tra rồi. Bạn đổi tranh khác rồi kiểm tra lại nhé.',
   );
 
+  await expect(page.locator('.english-vc-gloss')).toBeHidden();
   await press(scenes.nth(expected.index));
   await press(check);
   await expect(feedback(page)).toHaveText('Đúng rồi! Giỏi lắm.');
   await expect(scenes.nth(expected.index)).toHaveClass(/correct/);
+  // Answered at last: the gloss shows.
+  await expect(page.locator('.english-vc-gloss')).toHaveText(GLOSS);
   await press(page.locator('.english-next'));
   await expect(page.locator('.english-test-summary')).toHaveText('Bạn đúng 2/2 câu.');
-  const stat = () =>
-    page.evaluate(() => window.__game?.snapshot()?.factStats['sk:en-lwb-value-check']);
-  // Both rounds record under the slot's skill: the fallback builder and the pack board.
-  await expect.poll(async () => (await stat())?.correct).toBe(2);
-  expect((await stat())?.errs).toHaveLength(1);
-  // Builder first try 5, value-check after one wrong scene 2.
-  expect(await coinsPaid(page)).toBe(coinsBefore + 5 + 2);
+  const stat = (skill: string) =>
+    page.evaluate((key) => window.__game?.snapshot()?.factStats[key], `sk:${skill}`);
+  // Each round records under the skill it played: the fallback builder, then the board.
+  await expect.poll(async () => (await stat('en-lwb-sentence-builder'))?.correct).toBe(1);
+  await expect.poll(async () => (await stat('en-lwb-value-check'))?.correct).toBe(1);
+  expect((await stat('en-lwb-value-check'))?.errs).toHaveLength(1);
+  // Builder first try 5; value-check with a hint and one wrong scene pays nothing.
+  expect(await coinsPaid(page)).toBe(coinsBefore + 5);
   expect(errors).toEqual([]);
+});
+
+test('value-check: a muted listen tap says the sound is off, never silence', async ({
+  page,
+}, info) => {
+  const press = presser(info);
+  await page.addInitScript(() => {
+    localStorage.setItem('math3d.settings', JSON.stringify({ sound: false }));
+  });
+  await fakePackRoute(page);
+  await bootForWorkbook(page, press, STAGE);
+  await startSlots(page, [SLOT, SLOT], 7, STAGE);
+  await unlockFakePack(page, press);
+  await answerBuilder(page, press);
+  await nextRound(page, press, 2);
+  expect((await runState(page))?.kind).toBe('value-check');
+  // A wrong scene first, so the feedback line no longer holds the muted prompt.
+  const expected = await currentAnswer(page);
+  if (expected?.kind !== 'value-check') throw new Error('no value-check answer');
+  const scenes = page.locator('.english-vc-scene');
+  await press(scenes.nth((expected.index + 1) % 3));
+  await press(page.locator('.english-vc-check'));
+  await expect(feedback(page)).toHaveText(
+    'Chưa đúng rồi. Bạn nghe lại câu rồi nhìn kĩ ba bức tranh nhé.',
+  );
+  await press(page.locator('.english-vc-listen'));
+  await expect(feedback(page)).toHaveText(
+    'Âm thanh đang tắt. Bạn nhờ phụ huynh bật âm thanh lên nhé.',
+  );
 });

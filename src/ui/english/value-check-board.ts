@@ -1,11 +1,13 @@
-// Value-check board (LOOK workbook): the pack's sentence big, its gloss small under it from
-// the start, and three drawn scenes. The listen button plays the clip the pack brought — the
-// sentence never reaches the clip maps or Web Speech, because the game has no public clip
-// for it and a synthesized voice would be a different reading. Tap one scene, then tap
-// "Kiểm tra", which opens only for a pick that differs from the one last checked, so a
-// double tap cannot spend two tries. A wrong check marks the pick (✗) without saying which
-// scene is right; a hint replays the clip, then lights the right scene. The locked Check
-// button hides after solve/reveal so the board never scrolls.
+// Value-check board (LOOK workbook): the pack's sentence big, three drawn scenes, its gloss
+// hidden until answered like every gloss, so the child chooses by the English. The listen
+// button plays the pack's clip — the sentence never reaches the clip maps or Web Speech (no
+// public clip; a synthesized voice would be a different reading); a muted or refused clip
+// says so through the run's notice, never silence. Tap a scene, then "Kiểm tra", which opens
+// only for a pick differing from the last checked, so a double tap cannot spend two tries. A
+// wrong check marks the pick (✗) without naming the right scene; hint rung 1 removes one
+// wrong scene (visible help, sound or not), rung 2 lights the right one. The locked Check
+// hides after solve/reveal so the board never scrolls. No drawn scenes throws, so the run
+// ends on its done card instead of mounting a board that can never be answered.
 import type { ValueCheckItem } from '../../english/english-types';
 import { appSettings } from '../../store/app-settings';
 import { createUiButton } from '../kit/ui-button';
@@ -30,14 +32,23 @@ export function mountValueCheckBoard(
   const doc = options.doc ?? document;
   const scenes = item.scenes ?? [];
   const answer = item.answer ?? -1;
-  // The run's own listen button stays off for this kind (see the traits table), so the
-  // root is built without speech and this board owns the one button that plays the clip.
+  if (scenes.length !== 3 || scenes[answer] === undefined) {
+    throw new Error('value-check: the item has no drawn scenes yet');
+  }
+  // The run's listen button stays off for this kind (traits table): this board owns the clip.
   const { root, body } = widgetRoot(item, tei('cueValueCheck'), doc);
   const player = createClipPlayer((url) => new Audio(url));
+  // A refused clip is reported — unless the child moved on, whose feedback it must not overwrite.
+  let noticeTurn = 0;
   const playClip = (): void => {
-    if (!appSettings.get().sound) return;
-    // A refused play (a tap the browser did not trust) leaves the sentence on screen.
-    player.play([item.clip]).catch(() => {});
+    if (!appSettings.get().sound) {
+      hooks.onAudioNotice?.('soundOff');
+      return;
+    }
+    const turn = noticeTurn;
+    player.play([item.clip]).catch(() => {
+      if (turn === noticeTurn) hooks.onAudioNotice?.('noAudio');
+    });
   };
 
   const sentence = doc.createElement('p');
@@ -51,6 +62,7 @@ export function mountValueCheckBoard(
   const gloss = doc.createElement('p');
   gloss.className = 'english-vc-gloss';
   gloss.textContent = item.gloss;
+  gloss.hidden = true;
   const row = doc.createElement('div');
   row.className = 'english-vc-scenes';
   row.setAttribute('role', 'group');
@@ -60,6 +72,7 @@ export function mountValueCheckBoard(
   let picked: number | null = null;
   let lastChecked: number | null = null;
   let wrongPick: number | null = null;
+  let removed: number | null = null;
   let hints = 0;
   let state: 'open' | 'solved' | 'revealed' = 'open';
   const pulse = (el: HTMLElement | undefined): void => {
@@ -77,6 +90,7 @@ export function mountValueCheckBoard(
         ariaLabel: tei('pictureN', { n: index + 1 }),
         onClick: () => {
           if (state !== 'open') return;
+          noticeTurn += 1;
           picked = picked === index ? null : index;
           render();
         },
@@ -96,6 +110,7 @@ export function mountValueCheckBoard(
       label: tei('check'),
       onClick: () => {
         if (state !== 'open' || picked === null || picked === lastChecked) return;
+        noticeTurn += 1;
         lastChecked = picked;
         const verdict = hooks.onAttempt({ kind: 'value-check', index: picked });
         if (verdict.correct) {
@@ -128,17 +143,19 @@ export function mountValueCheckBoard(
       button.classList.toggle('correct', state === 'solved' && index === answer);
       button.classList.toggle('revealed', state === 'revealed' && index === answer);
       button.classList.toggle('hinted', hints >= 2 && index === answer);
+      button.classList.toggle('eliminated', removed === index);
       button.setAttribute('aria-pressed', String(picked === index));
-      // A revealed board picks nothing, so the right scene carries its answer in its name,
-      // the way a placed sticker or a painted thing does.
+      // A revealed board picks nothing, so the right scene carries its answer in its name.
       const name = tei('pictureN', { n: index + 1 });
       button.setAttribute(
         'aria-label',
         state === 'revealed' && index === answer
           ? `${name}, ${tei('valueCheckCorrectAnswer')}`
-          : name,
+          : removed === index
+            ? `${name}, ${tei('valueCheckRemoved')}`
+            : name,
       );
-      button.disabled = state !== 'open';
+      button.disabled = state !== 'open' || removed === index;
     }
     const canCheck = picked !== null && picked !== lastChecked;
     check.disabled = state !== 'open' || !canCheck;
@@ -151,6 +168,7 @@ export function mountValueCheckBoard(
   return {
     element: root,
     revealAnswer() {
+      noticeTurn += 1;
       state = 'revealed';
       picked = null;
       wrongPick = null;
@@ -160,13 +178,19 @@ export function mountValueCheckBoard(
     helpOnce() {
       if (state !== 'open' || hints >= 2) return false;
       hints += 1;
-      playClip();
+      noticeTurn += 1;
+      if (hints === 1) {
+        // The checked wrong pick first: a miss plus this hint never leaves only the answer.
+        const wrong = scenes.map((_, i) => i).filter((i) => i !== answer);
+        removed = wrongPick !== null && wrong.includes(wrongPick) ? wrongPick : (wrong[0] ?? null);
+        if (picked === removed) picked = null;
+      }
       render();
       if (hints >= 2) pulse(buttons[answer]);
       return true;
     },
     showGloss() {
-      // The gloss has been under the sentence since the round opened.
+      gloss.hidden = false;
     },
     destroy() {
       player.stop();

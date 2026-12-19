@@ -28,7 +28,7 @@ describe('value-check widget text', () => {
     // clip maps, Web Speech or the speakable-texts coverage sweep.
     expect(speakTextFor(item)).toBe('');
     expect(kindTraits('value-check').speakPrompt).toBe(false);
-    // The gloss travels with the item and shows from the start, so no word-bank gloss.
+    // The gloss travels with the item and stays hidden until answered, so no word-bank gloss.
     expect(glossesFor(item)).toEqual([]);
   });
 
@@ -42,11 +42,11 @@ describe('value-check widget text', () => {
     expect(placedTilesForTier(item, 1)).toBe(1);
   });
 
-  it('hint rung 1 listens again, rung 2 lights the scene', () => {
+  it('hint rung 1 narrows the scenes, rung 2 lights the right one', () => {
     const widget = { helpOnce: vi.fn(() => true) };
     expect(runHintStep(item, 1, widget)).toEqual({
       placed: true,
-      message: 'hintValueCheckListen',
+      message: 'hintNarrowed',
     });
     expect(runHintStep(item, 2, widget)).toEqual({
       placed: true,

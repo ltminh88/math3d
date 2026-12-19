@@ -30,6 +30,31 @@ describe('collectPackStrings: value-check items', () => {
     expect(strings).not.toContain(ITEM.clipId);
   });
 
+  it('still collects key and clipId on any other kind, at any depth', () => {
+    const other = {
+      'look-wb': {
+        version: 1,
+        book: 'look-wb',
+        stages: {
+          '2': {
+            items: [
+              {
+                kind: 'true-false',
+                skillId: 'en-lwb-true-false',
+                source: 'pack',
+                sentence: 'Zib wug tib placeholder.',
+                nested: { key: 'a book sentence hiding in a key', clipId: 'another book sentence' },
+              },
+            ],
+          },
+        },
+      },
+    } as const;
+    const strings = collectPackStrings(other);
+    expect(strings).toContain('a book sentence hiding in a key');
+    expect(strings).toContain('another book sentence');
+  });
+
   it('puts the sentence in the overlap check, so own content may never repeat it', () => {
     const sentences = packSentences(PACK['look-wb']);
     expect(sentences).toContain('zib wug tib placeholder');

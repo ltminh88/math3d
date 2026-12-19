@@ -143,6 +143,7 @@ export function englishDailyHooks(deps: {
       widget()?.showGloss();
       finish(true);
     },
+    onAudioNotice: (notice) => say(tei(notice), 'gentle'),
     // R246 (3): the pad reports a demo-assisted finish — same as the island
     // run: the round is recorded as hint-assisted, never first-try.
     onHintUsed: () => {

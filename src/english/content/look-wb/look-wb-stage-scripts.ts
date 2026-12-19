@@ -1,5 +1,5 @@
 // Round script of every LOOK stage (lesson rhythm L1–L6); a kind a stage cannot run is
-// swapped for one it can. No plain fill or word order (see git history for why).
+// swapped for one it can. No plain fill or word order. Why: docs/code-standards.md.
 import type { EnglishScriptSlot, EnglishSkillId } from '../../english-types';
 import {
   CASE_PAIR_REVIEW_STAGES,

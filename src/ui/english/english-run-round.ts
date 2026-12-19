@@ -1,9 +1,7 @@
-// One English run round (split from english-run.ts, move-only): plan the
-// weakest skill, take a stored pack item when skill +
-// kind match, else generate from the unit; mount the tap-only widget, run
-// the miss budget (reveal after 3 misses or the kind's own limit), and
-// record it. An abort mid-round destroys the widget, records nothing,
-// and reports `aborted: true`.
+// One English run round: plan the weakest skill, take a stored pack item when skill +
+// kind match, else generate from the unit; mount the tap-only widget, run the miss
+// budget (reveal after 3 misses or the kind's own limit), and record it. An abort
+// mid-round destroys the widget, records nothing, and reports `aborted: true`.
 import type { EnglishAttempt } from '../../english/engine/answer-check';
 import { checkAnswer } from '../../english/engine/answer-check';
 import { englishItemFingerprint } from '../../english/engine/english-item-fingerprint';
@@ -124,6 +122,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
       shell.hintButton.disabled = true;
       shell.showNext();
     },
+    onAudioNotice: (notice) => shell.say(tei(notice)),
     // R246 (3): the pad reports a demo-assisted finish — the round is
     // recorded as hint-assisted (no first try, no Leitner box up), and the
     // live rung shows a hint was used so e2e can observe it.
@@ -175,7 +174,8 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   });
   const rewardPolicy = rewardPolicyFor(activeLearner(), item.kind, ctx.bookId);
   const outcome: QuestionOutcome = {
-    factKey: skillKey(planned.skillId),
+    // Under the skill that played: a slot's own fallback earns its own record.
+    factKey: skillKey(item.skillId),
     ms: Math.round(performance.now() - startedAt),
     correct: result.correct,
     // The budget never misses for trace, so firstTry must also require no

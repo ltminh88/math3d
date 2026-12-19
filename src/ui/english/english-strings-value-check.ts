@@ -1,7 +1,7 @@
 // Value-check board strings, spread into the english-island namespace
 // (english-strings.ts) so that file stays under the line limit.
 export const VALUE_CHECK_STRINGS_VI = {
-  hintValueCheckListen: 'Bạn nghe lại câu rồi nhìn kĩ ba bức tranh nhé.',
+  valueCheckRemoved: 'tranh đã bỏ',
   hintValueCheckShown: 'Tranh đúng đã sáng lên. Bạn chạm tranh đó nhé.',
   wrongValueCheck: 'Chưa đúng rồi. Bạn nghe lại câu rồi nhìn kĩ ba bức tranh nhé.',
   cueValueCheck: 'Chạm vào tranh đúng nhé!',
@@ -10,7 +10,7 @@ export const VALUE_CHECK_STRINGS_VI = {
 };
 
 export const VALUE_CHECK_STRINGS_EN: Record<keyof typeof VALUE_CHECK_STRINGS_VI, string> = {
-  hintValueCheckListen: 'Listen to the sentence again, then look at the three pictures.',
+  valueCheckRemoved: 'picture removed',
   hintValueCheckShown: 'The right picture is lit up. Tap that picture.',
   wrongValueCheck: 'Not quite. Listen to the sentence again and look at the three pictures.',
   cueValueCheck: 'Tap the right picture!',
