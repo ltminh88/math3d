@@ -10,6 +10,9 @@ import { LOOK_WB_STAGE_TABLE } from './look-wb-stage-table';
 /** Forms added after the baseline; everything else is an old form. */
 const NEW_KINDS: readonly string[] = ['place-sticker', 'color-by-text', 'value-check', 'case-pair'];
 
+/** The author's exception: value-check takes the sentence-builder round in these units. */
+const VALUE_CHECK_UNITS: readonly number[] = [1, 2, 3, 5, 6, 7, 9, 10, 11];
+
 /** Kind counts of a lesson on the baseline script (8 rounds). */
 function baselineKinds(unit: number, stage: number): Map<string, number> {
   const kinds = new Map<string, number>();
@@ -61,6 +64,7 @@ describe('new workbook forms replace only a duplicated old form', () => {
       const baseline = baselineKinds(unit, row.stage);
       const kinds = lookWbStageScript(row).map((slot) => slot.kind);
       for (const oldKind of baseline.keys()) {
+        if (oldKind === 'sentence-builder' && VALUE_CHECK_UNITS.includes(unit)) continue;
         expect(kinds, `stage ${row.stage} (U${unit}) keeps ${oldKind}`).toContain(oldKind);
       }
       for (const newKind of NEW_KINDS) {
@@ -79,6 +83,7 @@ describe('new workbook forms replace only a duplicated old form', () => {
       const kinds = lookWbStageScript(row).map((slot) => slot.kind);
       const taken = [...baseline.entries()]
         .filter(([kind, count]) => kinds.filter((k) => k === kind).length < count)
+        .filter(([kind]) => !(kind === 'sentence-builder' && VALUE_CHECK_UNITS.includes(unit)))
         .map(([kind]) => kind);
       for (const kind of taken) {
         expect(

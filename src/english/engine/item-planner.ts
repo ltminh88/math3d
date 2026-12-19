@@ -47,6 +47,8 @@ export interface PlannedRound {
   readonly trueFalseLayout?: TrueFalseLayout;
   /** Own-content skill + kind played when no pack item fills this slot (see the script slot). */
   readonly ownFallback?: { readonly skillId: EnglishSkillId; readonly kind: EnglishItemKind };
+  /** A value-check round's unit: only that unit's pack item may fill it (see the script slot). */
+  readonly valueCheckUnit?: number;
 }
 
 export interface ItemPlanner {

@@ -77,7 +77,8 @@ export type EnglishSkillId =
   | 'en-lwb-sentence-builder'
   | 'en-lwb-place-sticker'
   | 'en-lwb-color-by-text'
-  | 'en-lwb-case-pair';
+  | 'en-lwb-case-pair'
+  | 'en-lwb-value-check';
 
 /** The English books: CEC (the island), Look 1, the LOOK workbook and the extra book. */
 export type EnglishBookId = 'cec' | 'look' | 'look-wb' | 'look-ex';
@@ -98,7 +99,8 @@ export type EnglishItemKind =
   | 'sentence-builder'
   | 'place-sticker'
   | 'color-by-text'
-  | 'case-pair';
+  | 'case-pair'
+  | 'value-check';
 
 /** `'own'`: our content in the repo. `'pack'`: the family-passphrase book pack. */
 export type EnglishItemSource = 'own' | 'pack';

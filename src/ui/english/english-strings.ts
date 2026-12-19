@@ -2,7 +2,7 @@
 // the child is "bạn". English words the child learns are never in this table —
 // they travel as plain strings with `lang="en" translate="no"`, never through `t()`.
 import { defineStrings } from '../../i18n/i18n';
-import { CASE_PAIR_STRINGS_EN, CASE_PAIR_STRINGS_VI } from './english-strings-case-pair';
+import { BOARD_STRINGS_EN, BOARD_STRINGS_VI } from './english-strings-boards';
 
 export const tei = defineStrings('english-island', {
   vi: {
@@ -98,7 +98,7 @@ export const tei = defineStrings('english-island', {
     unlockOffline: 'Không có mạng, bạn thử lại sau nhé.',
     unlockUnavailable: 'Chưa mở được gói bài tập, bạn thử lại sau nhé.',
     packLoaded: 'Đã mở gói bài tập.',
-    ...CASE_PAIR_STRINGS_VI,
+    ...BOARD_STRINGS_VI,
   },
   en: {
     runTitle: 'English Island',
@@ -194,6 +194,6 @@ export const tei = defineStrings('english-island', {
     unlockOffline: 'No connection — try again later.',
     unlockUnavailable: 'The pack could not be opened — try again later.',
     packLoaded: 'The exercise pack is open.',
-    ...CASE_PAIR_STRINGS_EN,
+    ...BOARD_STRINGS_EN,
   },
 });

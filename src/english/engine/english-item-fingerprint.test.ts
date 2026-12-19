@@ -107,6 +107,17 @@ const oneOfEach: Record<EnglishItemKind, EnglishItem> = {
     choices: ['a', 'b', 'e', 'g'],
     answer: 0,
   },
+  'value-check': {
+    skillId: 'en-lwb-value-check',
+    source: 'pack',
+    kind: 'value-check',
+    key: 'look-wb.value.1',
+    unit: 1,
+    sentence: 'Zib wug tib placeholder.',
+    gloss: 'Nghĩa giữ chỗ cho bài kiểm tra',
+    clipId: 'look-wb-value-u1',
+    clip: 'data:audio/mpeg;base64,AAAA',
+  },
 };
 
 type Patch = Record<string, unknown>;

@@ -52,6 +52,9 @@ function glossCandidates(item: EnglishItem): readonly string[] {
       ];
     case 'case-pair':
       return [item.keyWord];
+    case 'value-check':
+      // The gloss travels with the pack item and shows from the start.
+      return [];
   }
 }
 
@@ -147,5 +150,9 @@ export function speakTextFor(item: EnglishItem): string {
       return item.sentence;
     case 'case-pair':
       return item.prompt;
+    case 'value-check':
+      // Nothing for the speaker: the board plays the pack clip itself, so the pack
+      // sentence never needs a public clip and never falls back to Web Speech.
+      return '';
   }
 }

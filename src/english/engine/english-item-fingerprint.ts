@@ -56,6 +56,10 @@ function promptAndAnswer(item: EnglishItem): string {
       }`;
     case 'case-pair':
       return `${item.prompt}|${item.letter}`;
+    case 'value-check':
+      // One item per unit; the scenes a play drew are its choices, never its identity,
+      // and the clip data never rides in a signature.
+      return `${item.unit}|${item.sentence}`;
   }
 }
 

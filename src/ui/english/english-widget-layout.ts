@@ -22,6 +22,9 @@ export interface EnglishWidgetHooks {
    * lacked.
    */
   onHintUsed?: () => void;
+  /** A widget-owned clip could not play: muted, or the browser refused it. The run says
+   * the same soundOff/noAudio note as its own speaker, never silence. */
+  onAudioNotice?: (notice: 'soundOff' | 'noAudio') => void;
 }
 
 export interface EnglishWidgetOptions {

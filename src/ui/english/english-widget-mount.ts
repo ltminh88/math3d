@@ -30,6 +30,7 @@ import { mountSentenceChoice } from './sentence-choice';
 import { mountTapPairMatcher } from './tap-pair-matcher';
 import { mountTraceLetterPad } from './trace-letter-pad';
 import { mountTrueFalseCard } from './true-false-card';
+import { mountValueCheckBoard } from './value-check-board';
 import { mountWordSearchBoard } from './word-search-board';
 import { mountWordTileOrder } from './word-tile-order';
 import './look-wb-variants.css';
@@ -90,5 +91,7 @@ function mountKind(
       return mountColorByTextBoard(item, hooks, options);
     case 'case-pair':
       return mountCasePairBoard(item, hooks, options);
+    case 'value-check':
+      return mountValueCheckBoard(item, hooks, options);
   }
 }

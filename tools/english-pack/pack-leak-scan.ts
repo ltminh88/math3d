@@ -17,6 +17,10 @@ export const MIN_LEAK_LENGTH = 12;
 export const MIN_SPACED_LEAK_LENGTH = 8;
 export const PACK_FUNCTION_PATH = 'api/english-pack.mjs';
 const METADATA_KEYS = new Set(['kind', 'skillId', 'source', 'case', 'picture', 'pictures']);
+// A value-check item's own `key` and `clipId` are identifiers the bundle builds the way it
+// builds picture keys, and the pack shape check pins their form; on any other kind (or
+// nested deeper) those fields are content and stay in the scan.
+const VALUE_CHECK_ID_KEYS = new Set(['key', 'clipId']);
 const WORD_ARRAY_KEYS = new Set(['words', 'sentence', 'text', 'lines']);
 
 /** Content strings of `value` (and joined string arrays); JSON forms of word arrays into `jsonOut`. */
@@ -25,6 +29,7 @@ export function collectLeaves(
   out: Set<string>,
   jsonOut?: Set<string>,
   key?: string,
+  itemRoot = false,
 ): void {
   if (typeof value === 'string') {
     out.add(value);
@@ -35,8 +40,11 @@ export function collectLeaves(
     }
     for (const v of value) collectLeaves(v, out, jsonOut);
   } else if (typeof value === 'object' && value !== null) {
+    const valueCheckIds = itemRoot && (value as { kind?: unknown }).kind === 'value-check';
     for (const [k, v] of Object.entries(value)) {
-      if (!METADATA_KEYS.has(k)) collectLeaves(v, out, jsonOut, k);
+      if (METADATA_KEYS.has(k)) continue;
+      if (valueCheckIds && VALUE_CHECK_ID_KEYS.has(k)) continue;
+      collectLeaves(v, out, jsonOut, k);
     }
   }
 }
@@ -50,7 +58,8 @@ export function collectPackStrings(packs: PackSet): string[] {
   const json = new Set<string>();
   for (const pack of Object.values(packs)) {
     for (const stage of Object.values(pack?.stages ?? {})) {
-      collectLeaves(stage.items.map(withoutCardLabels), out, json);
+      for (const item of stage.items)
+        collectLeaves(withoutCardLabels(item), out, json, undefined, true);
       for (const data of Object.values(stage.images ?? {})) out.add(data);
     }
   }

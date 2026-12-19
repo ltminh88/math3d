@@ -1,14 +1,12 @@
-// One English run round (split from english-run.ts, move-only): plan the
-// weakest skill, take a stored pack item when skill +
-// kind match, else generate from the unit; mount the tap-only widget, run
-// the miss budget (reveal after 3 misses or the kind's own limit), and
-// record it. An abort mid-round destroys the widget, records nothing,
-// and reports `aborted: true`.
+// One English run round: plan the weakest skill, take a stored pack item when skill +
+// kind match, else generate from the unit; mount the tap-only widget, run the miss
+// budget (reveal after 3 misses or the kind's own limit), and record it. An abort
+// mid-round destroys the widget, records nothing, and reports `aborted: true`.
 import type { EnglishAttempt } from '../../english/engine/answer-check';
 import { checkAnswer } from '../../english/engine/answer-check';
 import { englishItemFingerprint } from '../../english/engine/english-item-fingerprint';
 import { englishWrongFeedback } from '../../english/engine/english-wrong-feedback';
-import { freshPlannedItem } from '../../english/engine/fresh-english-item';
+import { freshPlannedItem, playablePackItem } from '../../english/engine/fresh-english-item';
 import { pickPackItem } from '../../english/engine/pack-item-pick';
 import type { EnglishItem } from '../../english/english-types';
 import { skillKey } from '../../learning/fact-key';
@@ -46,7 +44,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   let item: EnglishItem;
   if (packIndex >= 0) {
     ctx.usedPack.add(packIndex);
-    item = ctx.packItems[packIndex] as EnglishItem;
+    item = playablePackItem(ctx.packItems[packIndex] as EnglishItem, learning.rng);
   } else {
     item = freshPlannedItem(planned, tier, unit, learning.rng, seen).item;
   }
@@ -124,6 +122,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
       shell.hintButton.disabled = true;
       shell.showNext();
     },
+    onAudioNotice: (notice) => shell.say(tei(notice)),
     // R246 (3): the pad reports a demo-assisted finish — the round is
     // recorded as hint-assisted (no first try, no Leitner box up), and the
     // live rung shows a hint was used so e2e can observe it.

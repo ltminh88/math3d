@@ -9,6 +9,7 @@ import type {
   PlaceStickerItem,
   SentenceBuilderItem,
   TrueFalseItem,
+  ValueCheckItem,
   WordSearchItem,
 } from './english-workbook-item-types';
 
@@ -100,7 +101,8 @@ export type EnglishItem =
   | SentenceBuilderItem
   | PlaceStickerItem
   | ColorByTextItem
-  | CasePairItem;
+  | CasePairItem
+  | ValueCheckItem;
 
 /**
  * Trace the letter along its dots on the pad widget.

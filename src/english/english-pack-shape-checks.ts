@@ -1,5 +1,6 @@
 // Shape checks the pack validator shares, the extra rules of the LOOK workbook's variants of
 // existing kinds (spelling tiles, sentence boards, picture fills) and the word-search grid.
+import { VALUE_CHECK_UNITS } from './content/look-wb/look-wb-kind-support';
 import { strayWords } from './engine/word-search-grid';
 
 export const isRecord = (v: unknown): v is Record<string, unknown> =>
@@ -146,3 +147,36 @@ export function casePairOk(v: Record<string, unknown>): boolean {
   if (new Set(v.choices).size !== v.choices.length) return false;
   return isIndexOf(v.answer, v.choices.length) && v.choices[v.answer as number] === v.letter;
 }
+
+const hasText = (v: unknown): boolean => typeof v === 'string' && v.trim().length > 0;
+
+/**
+ * Value-check: the workbook's own pack form, one item per scheduled unit. The key and the
+ * clip id must name that unit, the clip must be base64 audio data (a pack can never make
+ * the game load an outside URL), and the item carries no scenes — the game draws those
+ * itself, once per play. The book gates it too, because the extra book shares the
+ * workbook's skill ids.
+ */
+export function valueCheckOk(v: Record<string, unknown>, book: string): boolean {
+  if (book !== 'look-wb' || v.skillId !== 'en-lwb-value-check' || v.source !== 'pack') return false;
+  if (v.scenes !== undefined || v.answer !== undefined) return false;
+  const unit = v.unit;
+  if (typeof unit !== 'number' || !VALUE_CHECK_UNITS.includes(unit)) return false;
+  if (v.key !== `look-wb.value.${unit}` || v.clipId !== `look-wb-value-u${unit}`) return false;
+  if (!hasText(v.sentence) || !hasText(v.gloss)) return false;
+  if (typeof v.clip !== 'string') return false;
+  const payload = /^data:audio\/(?:mpeg|mp3);base64,([A-Za-z0-9+/]+={0,2})$/.exec(v.clip)?.[1];
+  if (payload === undefined) return false;
+  // At most 100 KB of audio per clip, so nine clips cannot bloat the pack.
+  const padding = payload.endsWith('==') ? 2 : payload.endsWith('=') ? 1 : 0;
+  return (payload.length / 4) * 3 - padding <= 100 * 1024;
+}
+
+/** Kinds whose whole check is one shape function (value-check also needs the book). */
+export const SHAPE_ONLY_CHECKS = {
+  'word-search': wordSearchOk,
+  'sentence-builder': sentenceBuilderOk,
+  'place-sticker': placeStickerOk,
+  'color-by-text': colorByTextOk,
+  'case-pair': casePairOk,
+} as const;

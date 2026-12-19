@@ -30,8 +30,9 @@ project settings (or the reviewer's session) when checking headers with `curl`.
 folder (`dist/vercel.json`). It does four things:
 
 - Every path (`/(.*)`) — security headers: a Content-Security-Policy that allows
-  only same-origin scripts, styles, fonts, audio, fetches and workers (plus
-  `data:` images for the SVG word pictures and pack pictures, and inline style
+  only same-origin scripts, styles, fonts, fetches and workers, same-origin
+  audio plus `data:` audio for the pack's value-check clips (`media-src 'self'
+  data:`), `data:` images for the SVG word pictures and pack pictures, and inline style
   attributes for the map region tint); `X-Content-Type-Options: nosniff`,
   `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`,
   `Cross-Origin-Opener-Policy: same-origin`, and a `Permissions-Policy` that

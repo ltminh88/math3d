@@ -77,7 +77,8 @@ describe('number-pictures reward and reveal', () => {
         kind === 'number-pictures' ||
           kind === 'place-sticker' ||
           kind === 'color-by-text' ||
-          kind === 'case-pair'
+          kind === 'case-pair' ||
+          kind === 'value-check'
           ? 2
           : 3,
       );

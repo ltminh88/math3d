@@ -33,7 +33,8 @@ const isSentence = (normalized: string): boolean =>
 export function packSentences(pack: LocalPackFile): string[] {
   const leaves = new Set<string>();
   for (const stage of Object.values(pack.stages))
-    collectLeaves(stage.items.map(withoutCardLabels), leaves);
+    for (const item of stage.items)
+      collectLeaves(withoutCardLabels(item), leaves, undefined, undefined, true);
   return [...new Set([...leaves].map(normalizeSentence))].filter(isSentence);
 }
 

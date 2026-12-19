@@ -13,6 +13,7 @@ export interface PackSlot {
   readonly kind: EnglishItemKind;
   readonly pictureFill?: true;
   readonly trueFalseLayout?: TrueFalseLayout;
+  readonly valueCheckUnit?: number;
 }
 
 const layoutFits = (item: EnglishItem, layout: TrueFalseLayout | undefined): boolean =>
@@ -23,6 +24,9 @@ const layoutFits = (item: EnglishItem, layout: TrueFalseLayout | undefined): boo
 const matchesSlot = (item: EnglishItem, slot: PackSlot): boolean =>
   item.skillId === slot.skillId &&
   item.kind === slot.kind &&
+  // One value-check item per unit, and the stage gate allows earlier stages: without this
+  // an unseen earlier unit would take a later lesson's round.
+  (item.kind !== 'value-check' || item.unit === slot.valueCheckUnit) &&
   (item.kind === 'fill-pattern' && item.picture !== undefined) === (slot.pictureFill === true) &&
   layoutFits(item, slot.trueFalseLayout);
 

@@ -95,5 +95,8 @@ export function generateItem(
       return colorByTextItem(skillId, unit, rng);
     case 'case-pair':
       return casePairItem(skillId, unit, rng);
+    case 'value-check':
+      // The sentence lives only in the pack; a round without one plays its own fallback.
+      throw new Error('generateItem: value-check comes only from the pack');
   }
 }

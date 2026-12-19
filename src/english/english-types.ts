@@ -18,6 +18,7 @@ export type {
   SentenceBuilderItem,
   TrueFalseItem,
   TrueFalseLayout,
+  ValueCheckItem,
   WordSearchItem,
   WordSearchWord,
 } from './english-workbook-item-types';
