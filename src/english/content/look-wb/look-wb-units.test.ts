@@ -41,7 +41,7 @@ describe('look-wb units', () => {
     expect(englishBookHasWords(ENGLISH_BOOKS['look-wb'])).toBe(true);
   });
 
-  it('the book names the LOOK skills plus only the en-lwb ids that have a generator', () => {
+  it('the book names the LOOK skills plus the en-lwb ids; every one but value-check has a generator', () => {
     const wbIds = ENGLISH_BOOKS['look-wb'].skillIds;
     expect(wbIds.slice(0, ENGLISH_BOOKS.look.skillIds.length)).toEqual(ENGLISH_BOOKS.look.skillIds);
     const own = wbIds.filter((id) => id.startsWith('en-lwb-'));
@@ -55,10 +55,11 @@ describe('look-wb units', () => {
       'en-lwb-place-sticker',
       'en-lwb-color-by-text',
       'en-lwb-case-pair',
+      'en-lwb-value-check',
     ]);
     expect(wbIds).toHaveLength(ENGLISH_BOOKS.look.skillIds.length + own.length);
     const rng = mulberry32(3);
-    for (const id of own) {
+    for (const id of own.filter((id) => id !== 'en-lwb-value-check')) {
       for (const kind of kindsForSkill(id)) {
         const lastStage = LOOK_WB_UNITS[LOOK_WB_UNITS.length - 1] as EnglishUnit;
         const stage = kind === 'word-search' ? lookWbUnitForStage(19) : lastStage;

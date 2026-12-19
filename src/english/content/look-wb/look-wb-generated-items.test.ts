@@ -19,8 +19,9 @@ function stageItems(stage: number): EnglishItem[] {
   for (const slot of unit.script ?? []) {
     for (let seed = 0; seed < SEEDS; seed++) {
       const tier = ((seed % 3) + 1) as SkillTier;
+      const own = slot.ownFallback ?? slot;
       items.push(
-        generateItem(slot.skillId, slot.kind, tier, unit, mulberry32(seed * 31 + stage), {
+        generateItem(own.skillId, own.kind, tier, unit, mulberry32(seed * 31 + stage), {
           pictureFill: slot.pictureFill === true,
         }),
       );

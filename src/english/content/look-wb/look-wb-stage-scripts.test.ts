@@ -84,11 +84,12 @@ describe('LOOK workbook stage scripts', () => {
       for (const slot of scriptOf(stage)) {
         for (let seed = 0; seed < SEEDS; seed++) {
           const tier = ((seed % 3) + 1) as SkillTier;
-          const item = generateItem(slot.skillId, slot.kind, tier, unit, mulberry32(seed), {
+          const own = slot.ownFallback ?? slot;
+          const item = generateItem(own.skillId, own.kind, tier, unit, mulberry32(seed), {
             pictureFill: slot.pictureFill === true,
             trueFalseLayout: slot.trueFalseLayout,
           });
-          expect(item.kind, `stage ${stage} ${label(slot)}`).toBe(slot.kind);
+          expect(item.kind, `stage ${stage} ${label(slot)}`).toBe(own.kind);
         }
       }
     }
@@ -128,7 +129,7 @@ describe('LOOK workbook stage scripts', () => {
       'en-lwb-color-by-text/color-by-text',
       'en-lwb-true-false/true-false',
       'en-look-phonics-initial/letter-pick',
-      'en-lwb-sentence-builder/sentence-builder',
+      'en-lwb-value-check/value-check',
     ]);
     expect(kinds(18)).toEqual([
       'en-look-u12-words/match-pairs',
