@@ -1,7 +1,5 @@
-// Round script of every LOOK stage, following the lesson rhythm (L1 Words ×2, L2 Grammar,
-// L3 Reading ×2, L4 Grammar, L5 Phonics, L6 Value); a kind a stage cannot run is swapped
-// for one it can. No plain fill or word order: without a picture every fill option can be
-// true, and a hint can place tiles until one is left, which would pay for help.
+// Round script of every LOOK stage (lesson rhythm L1–L6); a kind a stage cannot run is
+// swapped for one it can. No plain fill or word order (see git history for why).
 import type { EnglishScriptSlot, EnglishSkillId } from '../../english-types';
 import {
   CASE_PAIR_REVIEW_STAGES,
@@ -43,13 +41,10 @@ const canNumberPictures = (stage: number): boolean =>
 
 const hasPictureFill = (unit: number): boolean => PICTURE_FILL_UNITS.includes(unit);
 
-/** A scheduled lesson's last round: the pack's sentence and clip with three drawn scenes.
- * The game cannot write that sentence itself, so own play builds a sentence as before. */
 const valueCheck = (unit: number): EnglishScriptSlot => ({
-  skillId: 'en-lwb-value-check',
-  kind: 'value-check',
+  ...slot('en-lwb-value-check', 'value-check'),
   valueCheckUnit: unit,
-  ownFallback: { skillId: 'en-lwb-sentence-builder', kind: 'sentence-builder' },
+  ownFallback: BUILDER,
 });
 
 /** The Starter: numbers, colors and greetings from the LOOK Starter words. */
@@ -65,12 +60,9 @@ const STARTER_SCRIPT: readonly EnglishScriptSlot[] = [
 ];
 
 /**
- * A lesson: L2 picture fill where the unit's sentences can make one, else the second
- * true/false round goes to place-sticker (a new form only replaces a duplicated old one).
- * L3 numbers a story from stage 6 (before that, spelling), then color-by-text takes the
- * sentence-match round where the unit teaches a thing to color. L5: first letter U1–U6,
- * spelling U7–U12. The last round is the pack's value check in the nine scheduled units
- * (the sentence builder stays its own fallback), the builder itself in the other three.
+ * A lesson: L2 picture fill where possible, else place-sticker; L3 numbers a story from
+ * stage 6, then color-by-text where the unit teaches a thing to color. L5: first letter
+ * U1–U6, spelling U7–U12. Last: value check in the scheduled units, else the builder.
  */
 function lessonScript(unit: number, stage: number): EnglishScriptSlot[] {
   const words = lookWordsSkill(unit);
@@ -89,9 +81,8 @@ function lessonScript(unit: number, stage: number): EnglishScriptSlot[] {
 }
 
 /**
- * A review: two word searches, two spellings (reviews 1–3 give the first to case-pair),
- * a first letter, two true/false checks, a sentence board, a reading; last round picture
- * fill after reviews 1 and 3, else number-pictures.
+ * A review: word searches, spellings (case-pair first in reviews 1–3), first letter,
+ * true/false, sentence board, reading; last picture fill or number-pictures.
  */
 function reviewScript([odd, even]: readonly number[], stage: number): EnglishScriptSlot[] {
   const fillUnit = [even, odd].find((unit) => unit !== undefined && hasPictureFill(unit));

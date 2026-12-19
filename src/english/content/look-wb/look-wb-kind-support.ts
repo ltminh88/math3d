@@ -7,8 +7,7 @@ export const LOOK_WB_LAST_STAGE = 21;
 /** Sentence match needs stage 2 (enough pictured words). */
 export const SENTENCE_MATCH_FIRST_STAGE = 2;
 
-/** Picture-fill units: the sentence is about the picture, so a wrong word makes it false.
- * Left out: U3 (jobs alike), U4/U7/U10 (wrong word may stay true), U8, U9/U12, U11. */
+/** Picture-fill units (wrong word stays false); others left out, see history. */
 export const PICTURE_FILL_UNITS: readonly number[] = [1, 2, 5, 6];
 
 /** Word search on the six reviews; reviews 4–6 use a 7×7 grid. */
@@ -33,10 +32,5 @@ export const CASE_PAIR_REVIEW_STAGES: readonly number[] = [4, 7, 10];
 /** Number-the-pictures: first picture-story stage to the last. */
 export const NUMBER_PICTURES_STAGES = { first: 6, last: LOOK_WB_LAST_STAGE } as const;
 
-/**
- * Units whose lesson ends with the pack's value-check round instead of the sentence builder
- * (the owner's approved exception to the conditional-replacement rule: the builder held that
- * round alone). The other lessons, the Starter, the reviews and the Starters stages keep
- * their scripts, and a scheduled lesson without a pack item still builds a sentence.
- */
+/** Units ending with the pack's value check, not the builder (approved exception). */
 export const VALUE_CHECK_UNITS: readonly number[] = [1, 2, 3, 5, 6, 7, 9, 10, 11];
