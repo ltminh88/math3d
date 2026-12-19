@@ -6,8 +6,9 @@
    children's main device) keeps the regular size. Phone landscape is
    the hard frame: a 7x7 grid at 44 px cells is 308 px tall, taller than
    the item row the panel leaves beside its header, feedback and footer,
-   so there the board still scrolls inside the item area (see the
-   no-scroll spec report) rather than shrinking a cell under 44 px. */
+   so there the board scrolls inside the item area by design, with the
+   header, feedback, footer and their buttons always on screen, rather
+   than shrinking a cell under 44 px. */
 @media (max-height: 900px) {
   .english-panel--asking .english-run:has(.english-widget[data-kind="word-search"]) {
     gap: 6px;
@@ -115,5 +116,22 @@
     .english-run:has(.english-widget[data-kind="word-search"] .english-gloss:not([hidden]))
     .english-hint {
     display: none;
+  }
+}
+
+@media (max-height: 520px) and (max-width: 1000px) {
+  /* The word list sits under the grid, so scrolling the item to its end
+     shows the last row of cells and the words together. */
+  .english-panel--asking .english-widget[data-kind="word-search"] .english-widget__body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .english-panel--asking .english-widget[data-kind="word-search"] .english-ws-frame {
+    order: 1;
+  }
+
+  .english-panel--asking .english-widget[data-kind="word-search"] .english-ws-words {
+    order: 2;
   }
 }

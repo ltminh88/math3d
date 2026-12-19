@@ -131,7 +131,7 @@ class Checker {
     private regularFloor: number,
   ) {}
 
-  async check(label: string, assertFit = true): Promise<void> {
+  async check(label: string, mode: 'fit' | 'item-scroll' = 'fit'): Promise<void> {
     const m = await measure(this.page, this.cells, this.boxes);
     const line =
       `${label}: run ${m.run[0]}/${m.run[1]}, panel ${m.panel[0]}/${m.panel[1]}, ` +
@@ -139,14 +139,13 @@ class Checker {
       `smallest ${Math.round(m.smallest)}x${Math.round(m.narrowest)}px`;
     this.heights.push(line);
     console.log(line);
-    if (!assertFit) return;
     if (m.run[0] > m.run[1] + 1) {
       this.failures.push(`${label}: run scrollHeight ${m.run[0]} > clientHeight ${m.run[1]}`);
     }
     if (m.panel[0] > m.panel[1] + 1) {
       this.failures.push(`${label}: panel scrollHeight ${m.panel[0]} > clientHeight ${m.panel[1]}`);
     }
-    if (m.item[0] > m.item[1] + 1) {
+    if (mode === 'fit' && m.item[0] > m.item[1] + 1) {
       this.failures.push(`${label}: item scrollHeight ${m.item[0]} > clientHeight ${m.item[1]}`);
     }
     if (m.sideways > 1) this.failures.push(`${label}: run scrolls sideways ${m.sideways}`);
@@ -164,7 +163,65 @@ class Checker {
         `${label}: smallest ${Math.round(m.smallest)}px < regular ${this.regularFloor}px`,
       );
     }
-    for (const problem of m.problems) this.failures.push(`${label}: ${problem}`);
+    if (mode === 'fit') {
+      for (const problem of m.problems) this.failures.push(`${label}: ${problem}`);
+    } else {
+      for (const problem of await this.itemScrollProblems()) {
+        this.failures.push(`${label}: ${problem}`);
+      }
+    }
+  }
+  /** Phone-landscape word-search: only the item may scroll. The header,
+   * feedback, footer and their buttons stay whole on screen and clear of
+   * the item box, and scrolling the item to its end shows the last cell
+   * and the word list in full. */
+  private async itemScrollProblems(): Promise<string[]> {
+    return this.page.evaluate(() => {
+      const problems: string[] = [];
+      const fmt = (r: DOMRect) =>
+        `[${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}]`;
+      const item = document.querySelector('.english-run__item') as HTMLElement;
+      const itemBox = item.getBoundingClientRect();
+      const fixed = [
+        '.english-run__header',
+        '.english-feedback',
+        '.english-run__footer',
+        '.english-check',
+        '.english-hint',
+        '.english-next',
+      ];
+      for (const selector of fixed) {
+        for (const el of document.querySelectorAll(selector)) {
+          const box = el.getBoundingClientRect();
+          if (box.width === 0 || box.height === 0) continue;
+          if (
+            box.left < -1 ||
+            box.top < -1 ||
+            box.right > window.innerWidth + 1 ||
+            box.bottom > window.innerHeight + 1
+          ) {
+            problems.push(`${selector} ${fmt(box)} outside the screen`);
+          }
+          const overlapX = Math.min(box.right, itemBox.right) - Math.max(box.left, itemBox.left);
+          const overlapY = Math.min(box.bottom, itemBox.bottom) - Math.max(box.top, itemBox.top);
+          if (overlapX > 1 && overlapY > 1) {
+            problems.push(`${selector} ${fmt(box)} covered by item ${fmt(itemBox)}`);
+          }
+        }
+      }
+      item.scrollTop = item.scrollHeight;
+      const cells = document.querySelectorAll('.english-ws-cell');
+      const last = cells[cells.length - 1]?.getBoundingClientRect();
+      if (!last || last.bottom > itemBox.bottom + 1 || last.top < itemBox.top - 1) {
+        problems.push(`last cell ${last ? fmt(last) : 'missing'} not shown at item end`);
+      }
+      const words = document.querySelector('.english-ws-words')?.getBoundingClientRect();
+      if (!words || words.bottom > itemBox.bottom + 1 || words.top < itemBox.top - 1) {
+        problems.push(`word list ${words ? fmt(words) : 'missing'} not shown at item end`);
+      }
+      item.scrollTop = 0;
+      return problems;
+    });
   }
 }
 
@@ -252,14 +309,15 @@ test('word-search: every state fits the asking panel without inner scrolling', a
   for (const [width, height] of SIZES) {
     const label = `${width}x${height}`;
     await page.setViewportSize({ width, height });
-    // Phone landscape is measure-only for now: a 7x7 grid at the 44 px
-    // cell floor is 308 px tall, taller than the item row the panel
-    // leaves (226 px at 740x360, 256 px at 844x390), so it cannot fit
-    // without shrinking a cell under the floor or covering the level's
-    // leave buttons with a wider panel. The numbers are logged for the
-    // reviewer decision; every other frame asserts the fit.
-    const assertFit = height > 520;
-    await checker.check(`${label} asking`, assertFit);
+    // Phone landscape scrolls inside the item by design: a 7x7 grid at
+    // the 44 px cell floor is 308 px tall, taller than the item row the
+    // panel leaves (226 px at 740x360, 256 px at 844x390), and cells
+    // stay 44 px. There the check is the item-scroll mode: run and
+    // panel never scroll, the header, feedback, footer and their
+    // buttons stay whole on screen, and the item's end shows the last
+    // cell and the word list. Every other frame asserts the full fit.
+    const mode = height > 520 ? 'fit' : 'item-scroll';
+    await checker.check(`${label} asking`, mode);
     const ends = await wordEnds(page);
     const { from } = ends[0] as { from: number; to: number };
     const row = Math.floor(from / WS_SIZE);
@@ -274,14 +332,14 @@ test('word-search: every state fits the asking panel without inner scrolling', a
     await expect(feedback(page)).toHaveText(
       'Các chữ này chưa phải một từ cần tìm. Bạn nhìn kĩ rồi tìm lại nhé.',
     );
-    await checker.check(`${label} after-wrong`, assertFit);
+    await checker.check(`${label} after-wrong`, mode);
     for (const word of ends) {
       await tap(cell(page, word.from));
       await tap(cell(page, word.to));
     }
     await expect(feedback(page)).toHaveText('Đúng rồi! Giỏi lắm.');
     await expect(page.locator('.english-gloss')).toBeVisible();
-    await checker.check(`${label} solved`, assertFit);
+    await checker.check(`${label} solved`, mode);
     if (label === '740x360' || label === '412x839') {
       await page.screenshot({ path: info.outputPath(`word-search-${label}-solved.png`) });
     }
