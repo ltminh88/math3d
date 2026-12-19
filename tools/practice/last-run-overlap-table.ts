@@ -11,7 +11,8 @@ import { FIELD_REASONING_SKILLS } from '../../src/levels/field/field-stage-plan'
 import { FOREST_REASONING_SKILLS } from '../../src/levels/forest/forest-stage-plan';
 import { GARDEN_ADD_SUB_SKILLS } from '../../src/levels/garden/garden-add-sub-slots';
 import { TOWER_REASONING_SKILLS } from '../../src/levels/tower/tower-stage-plan';
-import { ENGLISH_REPEAT_RUNS, englishStageRow, stagesOf } from './english-repeat-report-table';
+import { stagesOf } from './english-repeat-report-books';
+import { ENGLISH_REPEAT_RUNS, englishStageRow } from './english-repeat-report-table';
 import { freshDraw } from './english-repeat-run-simulator';
 import { forcedCells, forcedOverlapPerRun, lastRunShare } from './last-run-overlap';
 import { STAGE_LEVELS, simulateStageReplays } from './level-stage-replay-sim';
