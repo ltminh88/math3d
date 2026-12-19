@@ -1,10 +1,5 @@
-// Value-check board (LOOK workbook): pack sentence big, three drawn scenes, gloss hidden until
-// answered like every gloss, so child chooses by English. Listen plays pack clip — sentence
-// never reaches clip maps or Web Speech (no public clip; synthesized voice reads differently).
-// Tap scene, then "Kiểm tra", open only for pick differing from last checked, so double tap
-// cannot spend two tries. Wrong check marks pick (✗) without naming right scene. Locked Check
-// hides after solve/reveal so board never scrolls. No drawn scenes throws, ending run on its
-// done card instead of mounting a board that can never be answered.
+// Value-check board (LOOK workbook): pack sentence big, three drawn scenes, gloss hidden
+// until answered. Listen plays the pack clip only; wrong check marks the pick.
 import type { ValueCheckItem } from '../../english/english-types';
 import { appSettings } from '../../store/app-settings';
 import { createUiButton } from '../kit/ui-button';
@@ -17,7 +12,7 @@ import {
   englishWordEl,
   widgetRoot,
 } from './english-widget-layout';
-import { valueCheckSceneSvg } from './value-check-scene-art';
+import { ensureValueCheckArt, loadedValueCheckArt } from './value-check-art-loader';
 import './value-check-board.css';
 import './value-check-board-compact.css';
 
@@ -32,10 +27,8 @@ export function mountValueCheckBoard(
   if (scenes.length !== 3 || scenes[answer] === undefined) {
     throw new Error('value-check: the item has no drawn scenes yet');
   }
-  // The run's listen button stays off for this kind (traits table): this board owns the clip.
   const { root, body } = widgetRoot(item, tei('cueValueCheck'), doc);
   const player = createClipPlayer((url) => new Audio(url));
-  // A refused clip is reported — unless the child moved on, whose feedback it must not overwrite.
   let noticeTurn = 0;
   const playClip = (): void => {
     if (!appSettings.get().sound) {
@@ -72,6 +65,7 @@ export function mountValueCheckBoard(
   let removed: number | null = null;
   let hints = 0;
   let state: 'open' | 'solved' | 'revealed' = 'open';
+  let destroyed = false;
   const pulse = (el: HTMLElement | undefined): void => {
     if (!el) return;
     el.classList.remove('pulse');
@@ -96,8 +90,14 @@ export function mountValueCheckBoard(
     );
     button.classList.add('english-choice', 'english-vc-scene');
     button.dataset.sceneIndex = String(index);
-    // The game's own drawing, chosen by code; nothing from the pack reaches this markup.
-    button.innerHTML = valueCheckSceneSvg(code);
+    // The game's own drawing by code; the round awaits the art first, so this paints
+    // at once — without that wait the scenes fill in when the chunk arrives.
+    const art = loadedValueCheckArt();
+    if (art) button.innerHTML = art(code);
+    else
+      void ensureValueCheckArt().then((late) => {
+        if (late && !destroyed) button.innerHTML = late(code);
+      });
     row.appendChild(button);
     return button;
   });
@@ -142,7 +142,6 @@ export function mountValueCheckBoard(
       button.classList.toggle('hinted', hints >= 2 && index === answer);
       button.classList.toggle('eliminated', removed === index);
       button.setAttribute('aria-pressed', String(picked === index));
-      // A revealed board picks nothing, so the right scene carries its answer in its name.
       const name = tei('pictureN', { n: index + 1 });
       button.setAttribute(
         'aria-label',
@@ -177,10 +176,9 @@ export function mountValueCheckBoard(
       hints += 1;
       noticeTurn += 1;
       if (hints === 1) {
-        // A checked wrong scene is already known wrong, so rung 1 neither removes
-        // nor charges — but the count still advances, so rung 2 lights the right scene.
+        // A checked wrong scene is known wrong: rung 1 neither removes nor charges,
+        // but the count advances, so rung 2 lights the right scene.
         if (wrongPick !== null) return false;
-        // Random wrong scene: always the first would give away a middle answer.
         const wrong = scenes.map((_, i) => i).filter((i) => i !== answer);
         removed = wrong[Math.floor(Math.random() * wrong.length)] ?? null;
         if (picked === removed) picked = null;
@@ -193,6 +191,7 @@ export function mountValueCheckBoard(
       gloss.hidden = false;
     },
     destroy() {
+      destroyed = true;
       player.stop();
       root.remove();
     },

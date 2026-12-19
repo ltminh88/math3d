@@ -23,27 +23,31 @@ import type { EnglishRoundContext, EnglishRoundResult } from './english-run-roun
 import { tei } from './english-strings';
 import type { EnglishWidget, EnglishWidgetHooks } from './english-widget-layout';
 import { mountWidget } from './english-widget-mount';
+import { ensureValueCheckArt } from './value-check-art-loader';
 
 export async function playEnglishRound(ctx: EnglishRoundContext): Promise<EnglishRoundResult> {
   const { shell, learning } = ctx;
   const planned = ctx.planner.next(ctx.last);
   const stat = learning.stats()[`sk:${planned.skillId}`];
   const tier = skillTierOf(stat);
-  // 1A: a review round drills an earlier skill from that skill's own unit —
-  // the current unit has no words in the earlier skill's range, so
-  // generating from it would throw on an empty pool.
+  // A review round drills an earlier skill from that skill's own unit.
   const unit =
     planned.source === 'review' ? (ctx.reviewUnitFor?.(planned.skillId) ?? ctx.unit) : ctx.unit;
-  // A stored pack item joins when skill + kind (and picture fill) match and it belongs to
-  // this stage or an earlier one, preferring unseen; previous-run items come last.
+  // A stored pack item joins on skill + kind match, preferring unseen.
   const seen = mergeAvoid(stat?.seen ?? [], ctx.lastRun.previous, ctx.shown);
-  const packIndex = pickPackItem(ctx.packRefItems, ctx.usedPack, planned, seen, ctx.packGate);
+  let packIndex = pickPackItem(ctx.packRefItems, ctx.usedPack, planned, seen, ctx.packGate);
   let item: EnglishItem;
   if (packIndex >= 0) {
     ctx.usedPack.add(packIndex);
     item = playablePackItem(ctx.packItems[packIndex] as EnglishItem, learning.rng, seen);
   } else {
     item = freshPlannedItem(planned, tier, unit, learning.rng, seen).item;
+  }
+  // Drawings that fail to load (one retry inside) play the slot's own fallback item,
+  // exactly as when no pack item filled the round — never a board with blank scenes.
+  if (item.kind === 'value-check' && !(await ensureValueCheckArt())) {
+    item = freshPlannedItem(planned, tier, unit, learning.rng, seen).item;
+    packIndex = -1;
   }
   // A pack item is remembered by its `img:` refs (one item whether its pictures arrived
   // or not); a value-check round by its answer scene (see valueCheckSceneFingerprint).
@@ -54,7 +58,6 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
           packIndex >= 0 ? (ctx.packRefItems[packIndex] as EnglishItem) : item,
         );
   ctx.shown.push(seenFingerprint);
-  // Recorded at show time: a run left early still counts as the previous run.
   ctx.lastRun.record(seenFingerprint);
   const budget = new StepMissBudget();
   const startedAt = performance.now();
@@ -78,8 +81,6 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   showRung(0);
   shell.feedback.textContent = '';
   shell.nextButton.hidden = true;
-  // R143: the hint is usable before the first miss — a button disabled
-  // until the first mistake is why "Gợi ý" looked dead when tapped.
   shell.hintButton.disabled = false;
   const { anyMissPaysNothing, revealAfterMisses } = kindTraits(item.kind);
   const autoHelpAt = autoHelpAfterMisses(item);
