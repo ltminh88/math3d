@@ -2,10 +2,8 @@
 // match, else generate; mount the widget, run the miss budget, record. Abort records nothing.
 import type { EnglishAttempt } from '../../english/engine/answer-check';
 import { checkAnswer } from '../../english/engine/answer-check';
-import { englishItemFingerprint } from '../../english/engine/english-item-fingerprint';
 import { englishWrongFeedback } from '../../english/engine/english-wrong-feedback';
 import { freshPlannedItem, playablePackItem } from '../../english/engine/fresh-english-item';
-import { valueCheckSceneFingerprint } from '../../english/engine/items/value-check-item';
 import { pickPackItem } from '../../english/engine/pack-item-pick';
 import type { EnglishItem } from '../../english/english-types';
 import { skillKey } from '../../learning/fact-key';
@@ -19,21 +17,24 @@ import { appSettings } from '../../store/app-settings';
 import { activeLearner } from '../active-learner';
 import { autoHelpAfterMisses, kindTraits, placedTilesForTier } from './english-kind-traits';
 import { runHintStep } from './english-run-hint';
+import { playableValueCheckOrFallback } from './english-run-round-item';
 import type { EnglishRoundContext, EnglishRoundResult } from './english-run-round-types';
 import { tei } from './english-strings';
 import type { EnglishWidget, EnglishWidgetHooks } from './english-widget-layout';
 import { mountWidget } from './english-widget-mount';
-import { ensureValueCheckArt } from './value-check-art-loader';
 
 export async function playEnglishRound(ctx: EnglishRoundContext): Promise<EnglishRoundResult> {
   const { shell, learning } = ctx;
   const planned = ctx.planner.next(ctx.last);
   const stat = learning.stats()[`sk:${planned.skillId}`];
   const tier = skillTierOf(stat);
-  // A review round drills an earlier skill from that skill's own unit.
+  // 1A: a review round drills an earlier skill from that skill's own unit —
+  // the current unit has no words in the earlier skill's range, so
+  // generating from it would throw on an empty pool.
   const unit =
     planned.source === 'review' ? (ctx.reviewUnitFor?.(planned.skillId) ?? ctx.unit) : ctx.unit;
-  // A stored pack item joins on skill + kind match, preferring unseen.
+  // A stored pack item joins when skill + kind (and picture fill) match and it belongs to
+  // this stage or an earlier one, preferring unseen; previous-run items come last.
   const seen = mergeAvoid(stat?.seen ?? [], ctx.lastRun.previous, ctx.shown);
   let packIndex = pickPackItem(ctx.packRefItems, ctx.usedPack, planned, seen, ctx.packGate);
   let item: EnglishItem;
@@ -43,21 +44,16 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   } else {
     item = freshPlannedItem(planned, tier, unit, learning.rng, seen).item;
   }
-  // Drawings that fail to load (one retry inside) play the slot's own fallback item,
-  // exactly as when no pack item filled the round — never a board with blank scenes.
-  if (item.kind === 'value-check' && !(await ensureValueCheckArt())) {
-    item = freshPlannedItem(planned, tier, unit, learning.rng, seen).item;
-    packIndex = -1;
-  }
-  // A pack item is remembered by its `img:` refs (one item whether its pictures arrived
-  // or not); a value-check round by its answer scene (see valueCheckSceneFingerprint).
-  const seenFingerprint =
-    item.kind === 'value-check'
-      ? valueCheckSceneFingerprint(item, item.scenes?.[item.answer ?? -1] as string)
-      : englishItemFingerprint(
-          packIndex >= 0 ? (ctx.packRefItems[packIndex] as EnglishItem) : item,
-        );
+  const playable = await playableValueCheckOrFallback(
+    item,
+    packIndex >= 0 ? (ctx.packRefItems[packIndex] as EnglishItem) : null,
+    () => freshPlannedItem(planned, tier, unit, learning.rng, seen).item,
+  );
+  item = playable.item;
+  if (playable.usedFallback) packIndex = -1;
+  const seenFingerprint = playable.seenFingerprint;
   ctx.shown.push(seenFingerprint);
+  // Recorded at show time: a run left early still counts as the previous run.
   ctx.lastRun.record(seenFingerprint);
   const budget = new StepMissBudget();
   const startedAt = performance.now();
@@ -81,6 +77,8 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   showRung(0);
   shell.feedback.textContent = '';
   shell.nextButton.hidden = true;
+  // The hint is usable before the first miss — a button disabled
+  // until the first mistake is why "Gợi ý" looked dead when tapped.
   shell.hintButton.disabled = false;
   const { anyMissPaysNothing, revealAfterMisses } = kindTraits(item.kind);
   const autoHelpAt = autoHelpAfterMisses(item);
