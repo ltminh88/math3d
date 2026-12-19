@@ -4,7 +4,7 @@
    fits without scrolling. Letter cells stay at least 44 px and word
    buttons at least 44 px tall. A tall frame (iPad portrait, the
    children's main device) keeps the regular size. Phone landscape is
-   the hard frame: a 7x7 grid at 44 px cells is 308 px tall, taller than
+   the hard frame: a 7x7 grid at 45 px cells is 315 px tall, taller than
    the item row the panel leaves beside its header, feedback and footer,
    so there the board scrolls inside the item area by design, with the
    header, feedback, footer and their buttons always on screen, rather
@@ -103,10 +103,14 @@
     > .english-run__footer {
     grid-column: 2;
   }
+  /* 45 px, not exactly 44: at exactly 44 a sub-pixel offset shaves the
+     measured tap reach to 43 px on a phone, under the 44 px floor. */
   .english-panel--asking .english-ws-grid {
-    grid-template-columns: repeat(var(--ws-size), 44px);
+    grid-template-columns: repeat(var(--ws-size), 45px);
   }
   .english-panel--asking .english-ws-cell {
+    min-width: 45px;
+    min-height: 45px;
     font-size: 20px;
   }
 }

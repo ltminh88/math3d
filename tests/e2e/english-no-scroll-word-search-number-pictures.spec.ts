@@ -310,9 +310,9 @@ test('word-search: every state fits the asking panel without inner scrolling', a
     const label = `${width}x${height}`;
     await page.setViewportSize({ width, height });
     // Phone landscape scrolls inside the item by design: a 7x7 grid at
-    // the 44 px cell floor is 308 px tall, taller than the item row the
-    // panel leaves (226 px at 740x360, 256 px at 844x390), and cells
-    // stay 44 px. There the check is the item-scroll mode: run and
+    // the 45 px compact cell size is 315 px tall, taller than the item
+    // row the panel leaves (226 px at 740x360, 256 px at 844x390), and
+    // cells stay at least 44 px. There the check is the item-scroll mode: run and
     // panel never scroll, the header, feedback, footer and their
     // buttons stay whole on screen, and the item's end shows the last
     // cell and the word list. Every other frame asserts the full fit.
