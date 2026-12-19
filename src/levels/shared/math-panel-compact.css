@@ -151,3 +151,21 @@
     display: none;
   }
 }
+
+/* Field portrait: the sheet cap (56%) cuts the feedback off once the hint area and a
+   wrong-answer explanation both show at 360x740 (64 px). Let it grow up to the speech
+   card instead; landscape keeps the side column. */
+@media (max-height: 799px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .field-panel {
+    max-height: calc(100% - 196px);
+  }
+}
+
+/* Market at iPad-landscape height: hint plus wrong-answer feedback overflowed the panel
+   by 21 px, clipping the key-help row. Capping the clock picture (text and buttons keep
+   their regular sizes) brings it back inside; taller frames are untouched. */
+@media (max-height: 900px) and (min-width: 1000px) {
+  .level-layer .market-scene svg {
+    max-height: 300px;
+  }
+}

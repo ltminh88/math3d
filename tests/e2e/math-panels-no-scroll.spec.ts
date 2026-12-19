@@ -1,11 +1,13 @@
 // The math question panels must fit without scrolling inside the frame on a phone
 // (portrait and landscape) and keep their regular size on iPad. Each level's stage 1 is
 // entered through its gate, then measured while asking and with the hint showing at six
+// sizes; workshop, numberfort, market and field are also measured after a wrong answer
+// (the explanation is the tallest feedback), again at the six sizes.
 // sizes: panel overflow, panel/guide/progress inside the viewport and clear of each
 // other, every visible panel button a >= 44 px target, and the hint button reachable
 // (nothing painted over its centre). The field's hint is a tool button that some rounds
 // disable; it is clicked when enabled.
-import { type Page, test } from '@playwright/test';
+import { type Locator, type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
@@ -154,8 +156,179 @@ async function expectFits(
   }
 }
 
+const WRONG = new Set(['field', 'workshop', 'market', 'numberfort']);
+
+const blur = (page: Page) =>
+  page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+
+async function press(target: Locator, tap: boolean): Promise<void> {
+  await target.scrollIntoViewIfNeeded();
+  if (tap) await target.tap();
+  else await target.click();
+}
+
+/** Types a wrong number on the pad (taps) or the keyboard. */
+async function wrongNumber(page: Page, card: Locator, answer: number, tap: boolean) {
+  const value = String(answer + 1);
+  if (tap) {
+    const pad = card.locator('.kit-pad');
+    for (const digit of value)
+      await press(pad.getByRole('button', { name: digit, exact: true }), true);
+    await press(pad.getByRole('button', { name: 'Xong' }), true);
+  } else {
+    await blur(page);
+    await page.keyboard.type(value);
+    await page.keyboard.press('Enter');
+  }
+}
+
+type Expected =
+  | { kind: 'number'; answer: number }
+  | { kind: 'verdict'; answer: boolean }
+  | { kind: 'choice'; index: number }
+  | { kind: 'multi'; ids: string[]; all: string[] };
+
+/** A wrong answer on a reasoning card (market / numberfort). */
+async function wrongOnCard(page: Page, region: string, e: Expected, tap: boolean) {
+  const card = page.locator(`.${region}-card`);
+  if (e.kind === 'number') return wrongNumber(page, card, e.answer, tap);
+  if (e.kind === 'verdict') return press(card.locator(`[data-verdict="${!e.answer}"]`), tap);
+  if (e.kind === 'choice') {
+    return press(card.locator('.kit-choices button').nth(e.index === 0 ? 1 : 0), tap);
+  }
+  const ids = e.ids.length < e.all.length ? e.all : e.all.slice(0, 1);
+  for (const id of ids) await press(card.locator(`[data-choice="${id}"]`), tap);
+  return press(card.locator('.kit-multi__done'), tap);
+}
+
+async function wrongWorkshop(page: Page, tap: boolean) {
+  const s = await page.evaluate(() => window.__workshop?.state());
+  if (!s) throw new Error('workshop state missing');
+  if (s.station === 'fence') {
+    await press(page.locator('.ws-side[role="button"]').first(), tap);
+    for (let i = 0; i < 4 && !(await page.locator('.workshop-walk-next').isDisabled()); i++) {
+      await press(page.locator('.workshop-walk-next'), tap);
+    }
+  }
+  if (s.tiling) {
+    await press(page.locator('.ws-cell').last(), tap);
+    await press(page.locator('.ws-cell').first(), tap);
+    await press(page.locator('.workshop-place-row'), tap);
+  }
+  const step = s.steps[s.stepIndex] ?? s.steps[0];
+  if (!step) throw new Error('workshop step missing');
+  const row = page.locator('.workshop-panel .kit-step').last();
+  if (step.kind === 'number') return wrongNumber(page, row, step.answer, tap);
+  if (step.kind === 'choice')
+    return press(row.locator('.kit-choices button').nth(step.wrongIndex), tap);
+  if (step.kind === 'verdict') return press(row.locator(`[data-verdict="${!step.answer}"]`), tap);
+  if (step.kind === 'multi') {
+    const options = row.locator('.kit-multi__option');
+    const total = await options.count();
+    const picks = step.indexes.length < total ? total : 1;
+    for (let i = 0; i < picks; i++) await press(options.nth(i), tap);
+    return press(row.locator('.kit-multi__done'), tap);
+  }
+  if (step.kind === 'order') {
+    for (const tileIndex of [...step.answer].reverse()) {
+      const label = step.tiles[tileIndex] as string;
+      await press(
+        row.locator('.kit-order__bank').getByRole('button', { name: label, exact: true }),
+        tap,
+      );
+    }
+    return press(row.locator('.kit-order__done'), tap);
+  }
+  if (step.kind === 'match') {
+    const n = step.left.length;
+    for (let i = 0; i < n; i++) {
+      const right = step.right[((step.pairs[i] ?? 0) + 1) % n] as string;
+      await press(
+        row
+          .locator('.kit-match__column')
+          .first()
+          .getByRole('button', { name: step.left[i] as string, exact: true }),
+        tap,
+      );
+      await press(
+        row.locator('.kit-match__column').nth(1).getByRole('button', { name: right, exact: true }),
+        tap,
+      );
+    }
+    return press(row.locator('.kit-match__done'), tap);
+  }
+  throw new Error(`workshop ${step.kind} step is not driven wrong here`);
+}
+
+async function wrongField(page: Page, tap: boolean) {
+  let s = await page.evaluate(() => window.__field?.state());
+  if (!s) throw new Error('field state missing');
+  if (s.phase === 'planting') {
+    if (tap) {
+      for (let guard = 0; guard < 12; guard++) {
+        const rows = await page.evaluate(() => window.__field?.openRows() ?? []);
+        if (rows.length === 0) break;
+        const point = await page.evaluate((id) => window.__field?.point(id), rows[0] as string);
+        if (!point) throw new Error('no screen point for a field row');
+        await page.touchscreen.tap(point.x, point.y);
+      }
+    } else {
+      await blur(page);
+      await page.keyboard.press('ArrowRight');
+      for (let r = 0; r < s.rows; r++) {
+        for (let k = 0; k < s.cols; k++) {
+          await page.keyboard.press('Enter');
+          if (k < s.cols - 1) await page.keyboard.press(r % 2 === 0 ? 'ArrowRight' : 'ArrowLeft');
+        }
+        if (r < s.rows - 1) await page.keyboard.press('ArrowDown');
+      }
+    }
+    await page.waitForFunction(() => window.__field?.state().phase === 'answer');
+    s = await page.evaluate(() => window.__field?.state());
+    if (!s) throw new Error('field state missing');
+  }
+  if (s.type === 'equations') {
+    const ids = await page.evaluate(() =>
+      [...document.querySelectorAll('.field-answers [data-option]')].map(
+        (e) => (e as HTMLElement).dataset.option as string,
+      ),
+    );
+    const id = ids.find((x) => !s.correctOptions.includes(x)) ?? ids[0];
+    await press(page.locator(`.field-answers [data-option="${id}"]`), tap);
+    return press(page.getByRole('button', { name: 'Kiểm tra' }), tap);
+  }
+  const value = String(s.answer + 1);
+  if (tap) {
+    const pad = page.locator('.field-pad');
+    for (const digit of value)
+      await press(pad.getByRole('button', { name: digit, exact: true }), true);
+    return press(pad.getByRole('button', { name: 'Xong' }), true);
+  }
+  await blur(page);
+  await page.keyboard.type(value);
+  return page.keyboard.press('Enter');
+}
+
+/** Drives one wrong answer so the explanation feedback shows. */
+async function answerWrong(page: Page, region: string, tap: boolean) {
+  if (region === 'workshop') return wrongWorkshop(page, tap);
+  if (region === 'field') return wrongField(page, tap);
+  const e = await page.evaluate(
+    (r) =>
+      r === 'market' ? window.__market?.state().expected : window.__numberfort?.state().expected,
+    region,
+  );
+  if (
+    !e ||
+    (e.kind !== 'number' && e.kind !== 'verdict' && e.kind !== 'choice' && e.kind !== 'multi')
+  ) {
+    throw new Error(`${region} ${e?.kind ?? 'missing'} step is not driven wrong here`);
+  }
+  return wrongOnCard(page, region, e as Expected, tap);
+}
+
 for (const region of CHAIN) {
-  test(`${region} panel fits without inner scrolling, asking and with hint`, async ({
+  test(`${region} panel fits without inner scrolling, asking, hint and wrong`, async ({
     page,
   }, testInfo) => {
     const tap = !!testInfo.project.use.hasTouch;
@@ -184,6 +357,20 @@ for (const region of CHAIN) {
         await page.setViewportSize({ width, height });
         await page.waitForTimeout(150);
         await expectFits(page, region, 'hint', width, height);
+      }
+    }
+    if (WRONG.has(region)) {
+      await page.setViewportSize({ width: 412, height: 839 });
+      await page.waitForTimeout(150);
+      await answerWrong(page, region, tap);
+      const feedback = page.locator(`.${region}-panel .feedback`);
+      await expect(feedback).toHaveClass(/gentle/);
+      await expect(feedback).not.toHaveText('');
+      await page.waitForTimeout(250);
+      for (const [width, height] of SIZES) {
+        await page.setViewportSize({ width, height });
+        await page.waitForTimeout(150);
+        await expectFits(page, region, 'wrong', width, height);
       }
     }
     expect(errors).toEqual([]);

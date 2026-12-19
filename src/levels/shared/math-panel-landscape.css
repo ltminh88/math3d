@@ -8,6 +8,15 @@
     left: 12px;
     bottom: 100px;
   }
+  .level-layer .field-speech {
+    top: 64px;
+    left: 12px;
+    translate: none;
+    width: 168px;
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
   .level-layer
     :is(
       .forest-guide,
@@ -44,6 +53,7 @@
   }
   .level-layer
     :is(
+      .field-panel,
       .forest-panel,
       .city-panel,
       .tower-panel,
@@ -60,7 +70,7 @@
     bottom: max(12px, env(safe-area-inset-bottom));
     width: calc(100% - 204px);
     max-height: none;
-    padding: 8px 12px;
+    padding: 6px 12px;
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     column-gap: 14px;

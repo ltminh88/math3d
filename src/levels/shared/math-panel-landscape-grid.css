@@ -1,6 +1,9 @@
 /* Phone-landscape math panel grid areas: prompt/scene/hint in the left column, the
    answer card and its buttons in the right. Docking lives in math-panel-landscape.css. */
 @media (max-height: 520px) and (max-width: 1000px) {
+  .level-layer .field-panel {
+    grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" "tools body" "hint body" "feedback next";
+  }
   .level-layer .forest-panel {
     grid-template-areas: "prompt pad" "question pad" "hint actions" "feedback next";
   }
@@ -95,6 +98,36 @@
   .level-layer .valley-tools {
     grid-area: tools;
   }
+  .level-layer .field-eyebrow {
+    grid-area: eyebrow;
+  }
+  .level-layer .field-dots {
+    grid-area: dots;
+  }
+  .level-layer .field-prompt {
+    grid-area: prompt;
+    font-size: 20px;
+  }
+  .level-layer .field-tip {
+    grid-area: tip;
+  }
+  .level-layer .field-tools {
+    grid-area: tools;
+  }
+  .level-layer .field-body {
+    grid-area: body;
+    min-width: 0;
+  }
+  .level-layer .field-pad .kit-pad__display {
+    min-height: 40px;
+    font-size: 26px;
+  }
+  .level-layer .field-pad .kit-pad__key {
+    min-height: 44px;
+  }
+  .level-layer .field-answers .answer {
+    min-height: 56px;
+  }
   .level-layer .hint-area {
     grid-area: hint;
     align-self: start;
@@ -117,6 +150,7 @@
   }
   .level-layer
     :is(
+      .field-next,
       .forest-next,
       .city-next,
       .tower-next,
@@ -129,13 +163,29 @@
     grid-area: next;
     margin-top: 8px;
   }
-  /* Long word choices stack four high in one column; two columns halve that. */
-  .level-layer .kit-step-card .kit-choices {
+  /* Long word choices stack four high in one column; two columns halve that. The
+     choose-all options (long sentences in the cave) need the same treatment. */
+  .level-layer .kit-step-card .kit-choices,
+  .level-layer .kit-step-card .kit-multi {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .level-layer .kit-multi__done {
+    grid-column: 1 / -1;
+  }
   .level-layer :is(.market-scene, .numberfort-scene) svg {
     max-height: 130px;
+  }
+  /* Headroom for the tallest cards (word problem + pad, long choose-all) at 740x360. */
+  .level-layer .kit-step-card .kit-pad__display {
+    min-height: 40px;
+    line-height: 40px;
+  }
+  .level-layer .kit-step-card {
+    gap: 4px;
+  }
+  .level-layer .kit-step-card .kit-step-card__steps {
+    gap: 4px;
   }
   .level-layer .workshop-svg {
     max-height: 120px;
