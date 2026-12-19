@@ -7,16 +7,6 @@
   stage 54 reading questions now name only their section's words, with recorded
   clips for the new sentences.
 
-## 2026-12-19 — Spelling, sentence-builder, sentence match and true/false fit low frames
-
-- The four light-overflow kinds go compact on low frames (44 px tiles,
-  64 px match cards, two-column gloss; phone landscape one column with
-  the cue and listen rows given to the board), so asking and solved
-  states fit the asking panel without inner scrolling at six frames,
-  including the sentence-builder sideways overflow on long sentences.
-  iPad portrait keeps the regular sizes. A new no-scroll spec measures
-  all four kinds.
-
 ## 2026-12-19 — The repeat meter and the docs cover the extra book
 
 - The English repeat meter now reports all four books, the extra book with all 57
