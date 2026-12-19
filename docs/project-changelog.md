@@ -1,5 +1,12 @@
 # Project changelog
 
+## 2026-12-19 — Reading and picture-fill cards fit low phone frames
+
+- Read-and-answer and picture fill now go compact on low, narrow frames (two
+  columns in phone landscape), so asking, wrong, solved and revealed states fit
+  the asking panel without inner scrolling. Choice cells and the prompt picture
+  stay at least 64 px; tablet sizes keep the regular layout.
+
 ## 2026-12-19 — The repeat meter and the docs cover the extra book
 
 - The English repeat meter now reports all four books, the extra book with all 57
