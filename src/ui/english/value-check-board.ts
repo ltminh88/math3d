@@ -4,8 +4,9 @@
 // public clip; a synthesized voice would be a different reading); a muted or refused clip
 // says so through the run's notice, never silence. Tap a scene, then "Kiểm tra", which opens
 // only for a pick differing from the last checked, so a double tap cannot spend two tries. A
-// wrong check marks the pick (✗) without naming the right scene; hint rung 1 removes one
-// wrong scene (visible help, sound or not), rung 2 lights the right one. The locked Check
+// wrong check marks the pick (✗) without naming the right scene; hint rung 1 removes a
+// random wrong scene (visible help, sound or not) unless a wrong scene is already marked,
+// when it removes and charges nothing; rung 2 lights the right one. The locked Check
 // hides after solve/reveal so the board never scrolls. No drawn scenes throws, so the run
 // ends on its done card instead of mounting a board that can never be answered.
 import type { ValueCheckItem } from '../../english/english-types';
@@ -180,9 +181,14 @@ export function mountValueCheckBoard(
       hints += 1;
       noticeTurn += 1;
       if (hints === 1) {
-        // The checked wrong pick first: a miss plus this hint never leaves only the answer.
+        // A checked wrong scene is already known wrong: removing it would help
+        // nothing, so rung 1 neither removes nor charges — but the count above
+        // still advances, so rung 2 lights the right scene.
+        if (wrongPick !== null) return false;
+        // A random wrong scene: always the first would tell the child the answer
+        // whenever the middle scene faded.
         const wrong = scenes.map((_, i) => i).filter((i) => i !== answer);
-        removed = wrongPick !== null && wrong.includes(wrongPick) ? wrongPick : (wrong[0] ?? null);
+        removed = wrong[Math.floor(Math.random() * wrong.length)] ?? null;
         if (picked === removed) picked = null;
       }
       render();

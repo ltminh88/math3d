@@ -184,10 +184,11 @@ test('value-check: own fallback before unlock, pack board after, wrong scene the
   await expect(page.locator('.english-test-summary')).toHaveText('Bạn đúng 2/2 câu.');
   const stat = (skill: string) =>
     page.evaluate((key) => window.__game?.snapshot()?.factStats[key], `sk:${skill}`);
-  // Each round records under the skill it played: the fallback builder, then the board.
-  await expect.poll(async () => (await stat('en-lwb-sentence-builder'))?.correct).toBe(1);
-  await expect.poll(async () => (await stat('en-lwb-value-check'))?.correct).toBe(1);
+  // Both rounds record under the slot's planned skill, fallback included, so the
+  // tier and the seen history the next round reads stay the ones being written.
+  await expect.poll(async () => (await stat('en-lwb-value-check'))?.correct).toBe(2);
   expect((await stat('en-lwb-value-check'))?.errs).toHaveLength(1);
+  expect(await stat('en-lwb-sentence-builder')).toBeUndefined();
   // Builder first try 5; value-check with a hint and one wrong scene pays nothing.
   expect(await coinsPaid(page)).toBe(coinsBefore + 5);
   expect(errors).toEqual([]);
@@ -220,4 +221,36 @@ test('value-check: a muted listen tap says the sound is off, never silence', asy
   await expect(feedback(page)).toHaveText(
     'Âm thanh đang tắt. Bạn nhờ phụ huynh bật âm thanh lên nhé.',
   );
+});
+
+test('value-check: a hint after a wrong scene removes nothing and costs nothing', async ({
+  page,
+}, info) => {
+  const press = presser(info);
+  await fakePackRoute(page);
+  const coinsBefore = await bootForWorkbook(page, press, STAGE);
+  await startSlots(page, [SLOT, SLOT], 7, STAGE);
+  await unlockFakePack(page, press);
+  await answerBuilder(page, press);
+  await nextRound(page, press, 2);
+  expect((await runState(page))?.kind).toBe('value-check');
+  const expected = await currentAnswer(page);
+  if (expected?.kind !== 'value-check') throw new Error('no value-check answer');
+  const scenes = page.locator('.english-vc-scene');
+  const wrongScene = (expected.index + 1) % 3;
+  await press(scenes.nth(wrongScene));
+  await press(page.locator('.english-vc-check'));
+  await expect(scenes.nth(wrongScene)).toHaveClass(/wrong/);
+  // Rung 1 could only remove the scene already marked wrong, so it removes
+  // nothing, says the encouragement line, and is not charged as help.
+  await press(page.locator('.english-hint'));
+  await expect(feedback(page)).toHaveText('Bạn nhìn kĩ rồi thử lại nhé.');
+  await expect(page.locator('.english-vc-scene.eliminated')).toHaveCount(0);
+  await press(scenes.nth(expected.index));
+  await press(page.locator('.english-vc-check'));
+  await expect(feedback(page)).toHaveText('Đúng rồi! Giỏi lắm.');
+  await press(page.locator('.english-next'));
+  await expect(page.locator('.english-test-summary')).toHaveText('Bạn đúng 2/2 câu.');
+  // Builder first try 5; the board pays the second-try 2, as if no hint was tapped.
+  expect(await coinsPaid(page)).toBe(coinsBefore + 7);
 });

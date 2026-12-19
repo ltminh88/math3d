@@ -42,8 +42,13 @@ describe('collectPackStrings: value-check items', () => {
                 kind: 'true-false',
                 skillId: 'en-lwb-true-false',
                 source: 'pack',
+                key: 'a book sentence at the root of another kind',
                 sentence: 'Zib wug tib placeholder.',
                 nested: { key: 'a book sentence hiding in a key', clipId: 'another book sentence' },
+              },
+              {
+                ...ITEM,
+                nested: { key: 'a book sentence nested in a value-check item' },
               },
             ],
           },
@@ -51,8 +56,11 @@ describe('collectPackStrings: value-check items', () => {
       },
     } as const;
     const strings = collectPackStrings(other);
+    expect(strings).toContain('a book sentence at the root of another kind');
     expect(strings).toContain('a book sentence hiding in a key');
     expect(strings).toContain('another book sentence');
+    // Only the value-check item's own root key/clipId are skipped; a nested key is not.
+    expect(strings).toContain('a book sentence nested in a value-check item');
   });
 
   it('puts the sentence in the overlap check, so own content may never repeat it', () => {

@@ -174,8 +174,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   });
   const rewardPolicy = rewardPolicyFor(activeLearner(), item.kind, ctx.bookId);
   const outcome: QuestionOutcome = {
-    // Under the skill that played: a slot's own fallback earns its own record.
-    factKey: skillKey(item.skillId),
+    factKey: skillKey(planned.skillId),
     ms: Math.round(performance.now() - startedAt),
     correct: result.correct,
     // The budget never misses for trace, so firstTry must also require no
