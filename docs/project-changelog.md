@@ -1,5 +1,16 @@
 # Project changelog
 
+## 2026-12-19 — Word-search and number-pictures fit low frames
+
+- On low frames the word-search board goes compact (44 px letter cells,
+  two-column gloss) and number-pictures puts its story lines beside a
+  two-by-two picture grid, so both fit the asking panel without inner
+  scrolling on phones in portrait, iPad landscape and, for
+  number-pictures, phone landscape. Word-search in phone landscape still
+  scrolls inside the item area: a 7x7 grid at the 44 px cell floor is
+  taller than the row the panel leaves. iPad portrait keeps the regular
+  sizes. A new no-scroll spec measures both boards at six frames.
+
 ## 2026-12-19 — Extra-book same-stage sentence fixes
 
 - Twelve own-written extra-book questions that repeated another question in the same

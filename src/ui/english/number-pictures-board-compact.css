@@ -1,0 +1,242 @@
+/* Number-pictures board on a low frame (a phone in either orientation,
+   iPad landscape, a short desktop window): the story lines sit beside a
+   two-by-two picture grid instead of above a row of pictures, the gloss
+   pairs sit in two columns, and the feedback sits beside the footer, so
+   every state fits without scrolling. Pictures stay at least 64 px;
+   speakers stay 64 px in portrait and 44 px in phone landscape. A tall
+   frame (iPad portrait, the children's main device) keeps the regular
+   size. */
+@media (max-height: 900px) {
+  .english-panel--asking .english-run:has(.english-widget[data-kind="number-pictures"]) {
+    gap: 6px;
+    padding: 8px 12px;
+  }
+  .english-panel--asking
+    .english-run:has(.english-widget[data-kind="number-pictures"])
+    .english-run__title {
+    overflow: hidden;
+    font-size: 17px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="number-pictures"] {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .english-panel--asking .english-widget[data-kind="number-pictures"] .english-cue {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .english-panel--asking .english-np-line {
+    gap: 8px;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .english-panel--asking .english-widget[data-kind="number-pictures"] .english-gloss:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+    font-size: 14px;
+    line-height: 1.3;
+    text-align: left;
+  }
+  .english-panel--asking
+    .english-widget[data-kind="number-pictures"]
+    .english-gloss__line
+    + .english-gloss__line::before {
+    content: none;
+  }
+  .english-panel--asking .english-np-status {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+}
+
+/* Narrow or short frames: two columns inside the body (story lines
+   left, pictures and the check button right) and the feedback beside
+   the footer, so the item row keeps the height. */
+@media (max-width: 760px), (max-height: 520px) and (max-width: 1000px) {
+  .english-panel--asking .english-run:has(.english-widget[data-kind="number-pictures"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .english-panel--asking .english-run:has(.english-widget[data-kind="number-pictures"]) > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .english-panel--asking
+    .english-run:has(.english-widget[data-kind="number-pictures"])
+    > .english-run__item {
+    align-self: stretch;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    justify-content: safe center;
+  }
+  .english-panel--asking
+    .english-run:has(.english-widget[data-kind="number-pictures"])
+    > .english-feedback {
+    grid-column: 1;
+    text-align: left;
+  }
+  .english-panel--asking
+    .english-run:has(.english-widget[data-kind="number-pictures"])
+    > .english-run__footer {
+    grid-column: 2;
+  }
+  .english-panel--asking .english-widget[data-kind="number-pictures"] > .english-widget__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 140px;
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    gap: 6px 10px;
+  }
+  .english-panel--asking .english-np-lines {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    gap: 6px;
+    margin-bottom: 0;
+  }
+  .english-panel--asking .english-np-pictures,
+  .english-panel--asking .english-np-pictures[data-count="4"] {
+    grid-column: 2;
+    grid-template-columns: repeat(2, minmax(64px, 1fr));
+    gap: 6px;
+    margin-bottom: 0;
+  }
+  .english-panel--asking .english-np-pictures .english-np-picture,
+  .english-panel--asking .english-np-pictures[data-count="4"] .english-np-picture {
+    min-height: 72px;
+    font-size: 44px;
+  }
+  .english-panel--asking .english-np-badge {
+    min-width: 22px;
+    height: 22px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .english-panel--asking .english-widget .english-check.english-np-check {
+    grid-column: 2;
+    min-width: 0;
+    width: 100%;
+    font-size: 20px;
+  }
+  .english-panel--asking .english-np-status {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Phone landscape: the panel is only ~340 px tall, so the speakers go
+   to the 44 px button floor and the pictures to 68 px. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  .english-panel--asking .english-np-line .english-np-line-speaker {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    font-size: 20px;
+  }
+  .english-panel--asking .english-np-line {
+    font-size: 15px;
+  }
+  .english-panel--asking .english-np-pictures .english-np-picture,
+  .english-panel--asking .english-np-pictures[data-count="4"] .english-np-picture {
+    min-height: 68px;
+    font-size: 40px;
+  }
+  .english-panel--asking .english-widget .english-check.english-np-check {
+    min-height: 56px;
+  }
+}
+
+/* Phone landscape height budget: four story lines at the 44 px speaker
+   floor plus the picture grid already fill the item row, so the cue and
+   its listen button (the story lines keep their own speakers) and, once
+   the gloss shows, the check button give their height to the board. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  .english-panel--asking .english-widget[data-kind="number-pictures"] .english-cue,
+  .english-panel--asking .english-widget[data-kind="number-pictures"] .english-listen {
+    display: none;
+  }
+  .english-panel--asking .english-np-lines {
+    gap: 2px;
+  }
+  .english-panel--asking
+    .english-widget[data-kind="number-pictures"]:has(> .english-gloss:not([hidden]))
+    :is(.english-np-check, .english-np-status) {
+    display: none;
+  }
+  .english-panel--asking .english-widget[data-kind="number-pictures"] .english-gloss:not([hidden]) {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+}
+
+@media (max-height: 520px) and (max-width: 1000px) {
+  .english-panel--asking .english-np-lines {
+    gap: 0;
+  }
+  .english-panel--asking .english-np-pictures .english-np-picture,
+  .english-panel--asking .english-np-pictures[data-count="4"] .english-np-picture {
+    min-height: 64px;
+    font-size: 36px;
+  }
+  .english-panel--asking .english-np-status {
+    grid-column: 2;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  /* Once the gloss shows, the hint has nothing left to hint: its width
+     goes to the feedback line, which then stays on fewer lines. */
+  .english-panel--asking
+    .english-run:has(.english-widget[data-kind="number-pictures"] .english-gloss:not([hidden]))
+    .english-hint {
+    display: none;
+  }
+}
+
+@media (max-height: 520px) and (max-width: 1000px) {
+  .english-panel--asking .english-widget[data-kind="number-pictures"] {
+    gap: 4px;
+  }
+  .english-panel--asking .english-np-pictures .english-np-picture,
+  .english-panel--asking .english-np-pictures[data-count="4"] .english-np-picture {
+    padding: 2px;
+    font-size: 32px;
+  }
+  .english-panel--asking .english-np-badge {
+    min-width: 18px;
+    height: 18px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+  .english-panel--asking .english-np-status {
+    grid-column: 1;
+  }
+  .english-panel--asking .english-widget[data-kind="number-pictures"] .english-gloss:not([hidden]) {
+    font-size: 13px;
+    line-height: 1.15;
+  }
+}
+
+/* The narrowest phone landscape (740x360) leaves the item row 226 px:
+   four story lines plus the gloss, or plus the same-board status, do
+   not fit beside the feedback. There the gloss takes the story lines'
+   place once it shows, and the status line (the feedback already says
+   the board is wrong) gives its height to the board. */
+@media (max-height: 520px) and (max-width: 760px) {
+  .english-panel--asking .english-np-status {
+    display: none;
+  }
+  .english-panel--asking
+    .english-widget[data-kind="number-pictures"]:has(> .english-gloss:not([hidden]))
+    .english-np-lines {
+    display: none;
+  }
+}
