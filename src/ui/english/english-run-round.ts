@@ -7,6 +7,7 @@ import { checkAnswer } from '../../english/engine/answer-check';
 import { englishItemFingerprint } from '../../english/engine/english-item-fingerprint';
 import { englishWrongFeedback } from '../../english/engine/english-wrong-feedback';
 import { freshPlannedItem, playablePackItem } from '../../english/engine/fresh-english-item';
+import { valueCheckSceneFingerprint } from '../../english/engine/items/value-check-item';
 import { pickPackItem } from '../../english/engine/pack-item-pick';
 import type { EnglishItem } from '../../english/english-types';
 import { skillKey } from '../../learning/fact-key';
@@ -44,15 +45,20 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   let item: EnglishItem;
   if (packIndex >= 0) {
     ctx.usedPack.add(packIndex);
-    item = playablePackItem(ctx.packItems[packIndex] as EnglishItem, learning.rng);
+    item = playablePackItem(ctx.packItems[packIndex] as EnglishItem, learning.rng, seen);
   } else {
     item = freshPlannedItem(planned, tier, unit, learning.rng, seen).item;
   }
   // A pack item is remembered too, so a generated twin does not follow it; by its `img:` refs,
-  // so it stays one item whether its pictures had arrived or not.
-  const seenFingerprint = englishItemFingerprint(
-    packIndex >= 0 ? (ctx.packRefItems[packIndex] as EnglishItem) : item,
-  );
+  // so it stays one item whether its pictures had arrived or not. A value-check round
+  // remembers the answer scene it drew instead: the next play of the unit reads it back
+  // from `seen` and draws a different one (the item itself is one per unit either way).
+  const seenFingerprint =
+    item.kind === 'value-check'
+      ? valueCheckSceneFingerprint(item, item.scenes?.[item.answer ?? -1] as string)
+      : englishItemFingerprint(
+          packIndex >= 0 ? (ctx.packRefItems[packIndex] as EnglishItem) : item,
+        );
   ctx.shown.push(seenFingerprint);
   // Recorded at show time: a run left early still counts as the previous run.
   ctx.lastRun.record(seenFingerprint);
