@@ -1,6 +1,6 @@
-// The repeat meter covers the extra book too: one row per stage, all 57, and
-// no stage repeats inside a run where its slot pools allow a fresh question.
-// `LOOK_EX_REPORT=1` writes the four-book report into the extra-book plan.
+// The repeat meter's book table lists every registered book, the extra book
+// with all 57 stages; `LOOK_EX_REPORT=1` writes the four-book report into
+// the extra-book plan.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
