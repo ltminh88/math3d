@@ -82,7 +82,7 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   validates every response, and stores one pack per book (items plus every stage's
   images) in IndexedDB. The server function is emitted at deploy time from
   `tools/english-pack/` and the git-ignored `.english-pack/` files (never committed);
-  `cec`, `look`, `look-wb` and `look-ex` packs are live. A run takes only pack items of its own or
+  There is one pack per book (`cec`, `look`, `look-wb`, `look-ex`); a book with no deployed pack answers 503 and its runs use no pack items. A run takes only pack items of its own or
   an earlier stage, nearest stage first (`pack-item-pick.ts`). The pack never joins daily practice.
 - **Daily practice**: at most 2 English items per run, only once the island is
   unlocked; Look items join only when the Look gate is open. Daily items are
