@@ -74,11 +74,11 @@ bảng số phase 2+5 (từ đơn, khung câu, dạng, mục tiêu) ─▶ Muse 
 6. Tác tử soát độc lập: câu tự nhiên, đúng từ đã học, không giống câu sách (người soát cũng không mở sách).
 
 ## Todo list
-- [ ] Giao bảng số cho 3 Muse
-- [ ] Test đỏ mục tiêu theo phần
-- [ ] Câu + test luật
-- [ ] Clip + 2 test phủ clip
-- [ ] Số đo trước/sau; soát độc lập
+- [x] Giao bảng số cho 3 Muse
+- [x] Test đỏ mục tiêu theo phần
+- [x] Câu + test luật
+- [x] Clip + 2 test phủ clip
+- [x] Số đo trước/sau; soát độc lập
 
 ## Success Criteria
 - Test mục tiêu xanh cho mọi phần đã quét; tổng bài tự viết ≥ ceil(0,3 × tổng N).

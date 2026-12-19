@@ -45,7 +45,7 @@ ENGLISH_BOOKS (4 sách) ─▶ english-repeat-report ─▶ reports/english-repe
 ## Todo list
 - [ ] Tách bảng sách máy đo
 - [ ] Máy đo có `look-ex`, báo cáo mới
-- [ ] Bảng +30% theo phần
+- [x] Bảng +30% theo phần
 - [ ] Docs, roadmap, changelog
 
 ## Success Criteria

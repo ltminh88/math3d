@@ -7,7 +7,7 @@ effort: 13.5d
 branch: main
 tags: [english, look, look-ex, pack, save-code, content, audio]
 created: 2026-12-17
-updated: "2026-12-18T13:15:01+07:00"
+updated: "2026-12-19T18:07:05+07:00"
 ---
 
 # Sách LOOK 1 Extra Exercises
@@ -30,8 +30,8 @@ không tải âm thanh đó; bài nghe chỉ làm bằng câu tự viết và cl
 | 03 | [Chỗ cho level `look-ex` trong mã lưu (M3D10)](phase-03-save-code-look-ex-level-slot.md) — Muse PR (muse-min); cần: —; 1d | done (#346) |
 | 04 | [Khung sách `look-ex`, mở chặng theo bài LOOK](phase-04-look-ex-book-shell-and-unlock.md) — Muse PR (muse-sun); cần: 3; 2.5d | done (#344, #345) |
 | 05 | [Gói sách Extra + soát nội dung độc lập](phase-05-look-ex-local-pack-and-review.md) — reviewer, máy local (Q147 = a); cần: 2, 4; 3d | done (1 101 bài trong gói, soát độc lập xong) |
-| 06 | [Thêm 30% bài tự viết theo từng phần + clip](phase-06-own-items-plus-30-percent-and-clips.md) — Muse PR (3 Muse chia khối bài); cần: 4, 5; 4d | in-progress |
-| 07 | [Đo lại, tài liệu](phase-07-measure-and-docs.md) — Muse PR (muse-sun) + reviewer đếm gói (Q147 = a); cần: 5, 6; 1d | pending |
+| 06 | [Thêm 30% bài tự viết theo từng phần + clip](phase-06-own-items-plus-30-percent-and-clips.md) — Muse PR (3 Muse chia khối bài); cần: 4, 5; 4d | done (3 khối đã gộp, vòng sửa cuối #356 ngày 19/12; 390/395 bài được tính, xem [bảng theo phần](reports/reviewer-04-plus-30-percent-by-section.md)) |
+| 07 | [Đo lại, tài liệu](phase-07-measure-and-docs.md) — Muse PR (muse-sun) + reviewer đếm gói (Q147 = a); cần: 5, 6; 1d | in-progress (máy đo + docs: PR #359, muse-min nhận lại từ muse-sun; bảng +30% của reviewer xong) |
 | 08 | [Bản thử preview, rồi bản chính khi anh viết "deploy đi"](phase-08-preview-then-prod-deploy.md) — reviewer, máy local (Q147 = a), chỉ khi anh viết "deploy đi"; cần: 7; 0.5d | pending |
 
 ## Phương án đề xuất (chi tiết ở phase 2–6)
