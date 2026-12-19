@@ -5827,10 +5827,6 @@
       "text": "I wash in the bath.",
       "hash": "95d943759fc1"
     },
-    "i-have-a-bed": {
-      "text": "I have a bed.",
-      "hash": "eff4f77631da"
-    },
     "please-close-the-door": {
       "text": "Please close the door.",
       "hash": "1cfb9572e349"
@@ -6851,17 +6847,9 @@
       "text": "What color is my book?",
       "hash": "5078cfdf08cd"
     },
-    "i-have-three-pencils": {
-      "text": "I have three pencils.",
-      "hash": "cadf4e41269d"
-    },
     "i-have-one-book": {
       "text": "I have one book.",
       "hash": "d5c729d040fe"
-    },
-    "how-many-pencils-do-i-have": {
-      "text": "How many pencils do I have?",
-      "hash": "c09babee270e"
     },
     "i-see-one-dog": {
       "text": "I see one dog.",
@@ -6931,25 +6919,13 @@
       "text": "We have our game.",
       "hash": "a96f970cf269"
     },
-    "my-ball-is-blue": {
-      "text": "My ball is blue.",
-      "hash": "c7ce9e9fa94a"
-    },
     "i-play-at-school": {
       "text": "I play at school.",
       "hash": "259ba2755ea6"
     },
-    "what-color-is-my-ball": {
-      "text": "What color is my ball?",
-      "hash": "a1c9b69328cf"
-    },
     "i-have-two-dolls": {
       "text": "I have two dolls.",
       "hash": "10ef5d0b4b04"
-    },
-    "i-have-one-ball": {
-      "text": "I have one ball.",
-      "hash": "81b7fd8d1a48"
     },
     "how-many-dolls-do-i-have": {
       "text": "How many dolls do I have?",
@@ -6962,10 +6938,6 @@
     "my-cat-is-black": {
       "text": "My cat is black.",
       "hash": "4ee81b1f9d86"
-    },
-    "i-see-two-dogs": {
-      "text": "I see two dogs.",
-      "hash": "202c070e3fc7"
     },
     "what-color-is-my-cat": {
       "text": "What color is my cat?",
@@ -6990,10 +6962,6 @@
     "these-are-bikes": {
       "text": "These are bikes.",
       "hash": "4b549a31d857"
-    },
-    "my-shirt-is-green": {
-      "text": "My shirt is green.",
-      "hash": "4eb4570a54f1"
     },
     "my-book-is-green": {
       "text": "My book is green.",
@@ -7590,6 +7558,74 @@
     "we-wash-our-car": {
       "text": "We wash our car.",
       "hash": "a4919e8e7524"
+    },
+    "i-have-a-bed": {
+      "text": "I have a bed.",
+      "hash": "eff4f77631da"
+    },
+    "i-see-my-bed": {
+      "text": "I see my bed.",
+      "hash": "53059e888cc9"
+    },
+    "my-door-is-new": {
+      "text": "My door is new.",
+      "hash": "007dbe159741"
+    },
+    "i-like-the-mirror": {
+      "text": "I like the mirror.",
+      "hash": "0321505e3df0"
+    },
+    "i-see-three-pens": {
+      "text": "I see three pens.",
+      "hash": "f383080613df"
+    },
+    "how-many-pens-do-i-see": {
+      "text": "How many pens do I see?",
+      "hash": "b11a54f969c6"
+    },
+    "my-doll-is-blue": {
+      "text": "My doll is blue.",
+      "hash": "1bc3126ed873"
+    },
+    "what-color-is-my-doll": {
+      "text": "What color is my doll?",
+      "hash": "7b2fb70277e1"
+    },
+    "i-have-one-kite": {
+      "text": "I have one kite.",
+      "hash": "275dc6db7fd6"
+    },
+    "i-see-two-chickens": {
+      "text": "I see two chickens.",
+      "hash": "0286f4a0beed"
+    },
+    "i-see-three-guitars": {
+      "text": "I see three guitars.",
+      "hash": "c2d2bcbacdce"
+    },
+    "the-classroom-is-big": {
+      "text": "The classroom is big.",
+      "hash": "160e98b81852"
+    },
+    "how-many-guitars-do-i-see": {
+      "text": "How many guitars do I see?",
+      "hash": "f68c492eec5f"
+    },
+    "my-dress-is-yellow": {
+      "text": "My dress is yellow.",
+      "hash": "c45e0f485d44"
+    },
+    "my-jeans-are-blue": {
+      "text": "My jeans are blue.",
+      "hash": "e8b8f7e435bb"
+    },
+    "what-color-are-my-jeans": {
+      "text": "What color are my jeans?",
+      "hash": "4526e9f72287"
+    },
+    "put-the-chair-in-the-kitchen": {
+      "text": "Put the chair in the kitchen.",
+      "hash": "f3c61d42aa9a"
     }
   }
 }

@@ -27,7 +27,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_2_STAGES_25_31: readonly LookExOwnEntry[] =
     25,
     SENTENCE_MATCH,
     ['table', 'chair', 'house'],
-    ['We need a table.', 'I sit on the chair.', 'I love my house.'],
+    ['We need a table.', 'Put the chair in the kitchen.', 'I love my house.'],
   ),
   fill(
     25,
@@ -128,13 +128,13 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_2_STAGES_25_31: readonly LookExOwnEntry[] =
     29,
     SENTENCE_MATCH,
     ['bed', 'chair', 'door'],
-    ['I make my bed.', 'The chair is small.', 'Please open the door.'],
+    ['I see my bed.', 'The chair is small.', 'My door is new.'],
   ),
   match(
     29,
     SENTENCE_MATCH,
     ['mirror', 'window', 'table'],
-    ['I look in the mirror.', 'We close the window.', 'The table is big.'],
+    ['I like the mirror.', 'We close the window.', 'The table is big.'],
   ),
   builder(29, 'We need the chair.', 'chair'),
   match(

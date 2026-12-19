@@ -8080,6 +8080,11 @@
     "seed": false
   },
   {
+    "text": "Put the chair in the kitchen.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I love my house.",
     "kind": "sentence",
     "seed": false
@@ -8226,6 +8231,21 @@
   },
   {
     "text": "We see the door.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see my bed.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My door is new.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like the mirror.",
     "kind": "sentence",
     "seed": false
   },
@@ -9325,7 +9345,7 @@
     "seed": false
   },
   {
-    "text": "I have three pencils.",
+    "text": "I see three pens.",
     "kind": "sentence",
     "seed": false
   },
@@ -9335,7 +9355,7 @@
     "seed": false
   },
   {
-    "text": "How many pencils do I have?",
+    "text": "How many pens do I see?",
     "kind": "sentence",
     "seed": false
   },
@@ -9415,7 +9435,7 @@
     "seed": false
   },
   {
-    "text": "My ball is blue.",
+    "text": "My doll is blue.",
     "kind": "sentence",
     "seed": false
   },
@@ -9425,7 +9445,7 @@
     "seed": false
   },
   {
-    "text": "What color is my ball?",
+    "text": "What color is my doll?",
     "kind": "sentence",
     "seed": false
   },
@@ -9435,7 +9455,7 @@
     "seed": false
   },
   {
-    "text": "I have one ball.",
+    "text": "I have one kite.",
     "kind": "sentence",
     "seed": false
   },
@@ -9455,7 +9475,7 @@
     "seed": false
   },
   {
-    "text": "I see two dogs.",
+    "text": "I see two chickens.",
     "kind": "sentence",
     "seed": false
   },
@@ -9480,7 +9500,32 @@
     "seed": false
   },
   {
-    "text": "My shirt is green.",
+    "text": "I see three guitars.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The classroom is big.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many guitars do I see?",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My dress is yellow.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My jeans are blue.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color are my jeans?",
     "kind": "sentence",
     "seed": false
   },
