@@ -38,10 +38,10 @@ main ─▶ npx vite build --outDir .preview/deploy --emptyOutDir ─▶ npm run
 4. Chờ "deploy đi" → deploy `--prod`, kiểm lại 401 và cổng `look-ex` trên bản chính.
 
 ## Todo list
-- [ ] Build + emit 4 gói
-- [ ] Preview + kiểm 401/biên
-- [ ] Anh thử, chờ "deploy đi"
-- [ ] Prod + kiểm lại
+- [x] Build + emit 4 gói
+- [x] Preview + kiểm 401/biên
+- [x] Chờ "deploy đi" (Q166, 19/12 19:57; anh nhắn ngay, chưa báo kết quả thử preview)
+- [x] Prod + kiểm lại
 
 ## Success Criteria
 - Preview chạy, anh xác nhận chơi được bằng chạm; prod chỉ sau "deploy đi"; prod trả 401 khi sai passphrase.
