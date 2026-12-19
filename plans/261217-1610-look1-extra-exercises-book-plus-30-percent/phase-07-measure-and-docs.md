@@ -43,10 +43,10 @@ ENGLISH_BOOKS (4 sách) ─▶ english-repeat-report ─▶ reports/english-repe
 4. Docs + roadmap + changelog.
 
 ## Todo list
-- [ ] Tách bảng sách máy đo
-- [ ] Máy đo có `look-ex`, báo cáo mới
+- [x] Tách bảng sách máy đo
+- [x] Máy đo có `look-ex`, báo cáo mới
 - [x] Bảng +30% theo phần
-- [ ] Docs, roadmap, changelog
+- [x] Docs, roadmap, changelog
 
 ## Success Criteria
 - Mọi phần có bài từ sách đều "đạt".
