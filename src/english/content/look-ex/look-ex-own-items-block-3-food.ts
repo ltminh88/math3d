@@ -64,14 +64,14 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_FOOD: readonly LookExOwnEntry[] = [
   ),
   read(
     44,
-    ['I have two bananas.', 'I have one lemon.'],
+    ['I have three grapes.', 'I have one lemon.'],
     'How many lemons do I have?',
     ['one', 'two', 'three'],
     'one',
   ),
   read(
     44,
-    ['I have one salad.', 'I have two cakes.'],
+    ['I have one salad.', 'I have two tomatoes.'],
     'How many salads do I have?',
     ['one', 'two', 'three'],
     'one',
