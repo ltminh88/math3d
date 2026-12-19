@@ -1,12 +1,11 @@
-// One English run round: plan the weakest skill, take a stored pack item when skill +
-// kind match, else generate from the unit; mount the tap-only widget, run the miss
-// budget (reveal after 3 misses or the kind's own limit), and record it. An abort
-// mid-round destroys the widget, records nothing, and reports `aborted: true`.
+// One English run round: plan the weakest skill, take a stored pack item when skill + kind
+// match, else generate; mount the widget, run the miss budget, record. Abort records nothing.
 import type { EnglishAttempt } from '../../english/engine/answer-check';
 import { checkAnswer } from '../../english/engine/answer-check';
 import { englishItemFingerprint } from '../../english/engine/english-item-fingerprint';
 import { englishWrongFeedback } from '../../english/engine/english-wrong-feedback';
 import { freshPlannedItem, playablePackItem } from '../../english/engine/fresh-english-item';
+import { valueCheckSceneFingerprint } from '../../english/engine/items/value-check-item';
 import { pickPackItem } from '../../english/engine/pack-item-pick';
 import type { EnglishItem } from '../../english/english-types';
 import { skillKey } from '../../learning/fact-key';
@@ -35,24 +34,25 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   // generating from it would throw on an empty pool.
   const unit =
     planned.source === 'review' ? (ctx.reviewUnitFor?.(planned.skillId) ?? ctx.unit) : ctx.unit;
-  // A stored pack item joins when its skill + kind (and picture fill or not) match the
-  // round and it belongs to this stage or an earlier one, preferring one this child has
-  // not seen yet so surplus items rotate in. The previous run's items come last:
-  // they return only after older ones, and this run's never before them.
+  // A stored pack item joins when skill + kind (and picture fill) match and it belongs to
+  // this stage or an earlier one, preferring unseen; previous-run items come last.
   const seen = mergeAvoid(stat?.seen ?? [], ctx.lastRun.previous, ctx.shown);
   const packIndex = pickPackItem(ctx.packRefItems, ctx.usedPack, planned, seen, ctx.packGate);
   let item: EnglishItem;
   if (packIndex >= 0) {
     ctx.usedPack.add(packIndex);
-    item = playablePackItem(ctx.packItems[packIndex] as EnglishItem, learning.rng);
+    item = playablePackItem(ctx.packItems[packIndex] as EnglishItem, learning.rng, seen);
   } else {
     item = freshPlannedItem(planned, tier, unit, learning.rng, seen).item;
   }
-  // A pack item is remembered too, so a generated twin does not follow it; by its `img:` refs,
-  // so it stays one item whether its pictures had arrived or not.
-  const seenFingerprint = englishItemFingerprint(
-    packIndex >= 0 ? (ctx.packRefItems[packIndex] as EnglishItem) : item,
-  );
+  // A pack item is remembered by its `img:` refs (one item whether its pictures arrived
+  // or not); a value-check round by its answer scene (see valueCheckSceneFingerprint).
+  const seenFingerprint =
+    item.kind === 'value-check'
+      ? valueCheckSceneFingerprint(item, item.scenes?.[item.answer ?? -1] as string)
+      : englishItemFingerprint(
+          packIndex >= 0 ? (ctx.packRefItems[packIndex] as EnglishItem) : item,
+        );
   ctx.shown.push(seenFingerprint);
   // Recorded at show time: a run left early still counts as the previous run.
   ctx.lastRun.record(seenFingerprint);

@@ -68,13 +68,17 @@ export function englishItemSignature(item: EnglishItem): string {
   return `${item.kind}|${promptAndAnswer(item)}`;
 }
 
-/** FNV-1a 32-bit hash of the item's signature, as an unsigned number. */
-export function englishItemFingerprint(item: EnglishItem): number {
-  const sig = englishItemSignature(item);
+/** FNV-1a 32-bit hash of a signature string, as an unsigned number. */
+export function fingerprintOf(signature: string): number {
   let hash = 0x811c9dc5;
-  for (let i = 0; i < sig.length; i++) {
-    hash ^= sig.charCodeAt(i);
+  for (let i = 0; i < signature.length; i++) {
+    hash ^= signature.charCodeAt(i);
     hash = Math.imul(hash, 0x01000193);
   }
   return hash >>> 0;
+}
+
+/** The item's fingerprint: the hash of its signature. */
+export function englishItemFingerprint(item: EnglishItem): number {
+  return fingerprintOf(englishItemSignature(item));
 }

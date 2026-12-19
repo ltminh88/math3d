@@ -72,6 +72,10 @@ export function freshPlannedItem(
  * scenes are the game's own drawings: the round draws three of them here, once per play, so
  * a replay of the same lesson seldom shows the same three. The stored item stays untouched.
  */
-export function playablePackItem(item: EnglishItem, rng: Rng): EnglishItem {
-  return item.kind === 'value-check' ? withValueCheckScenes(item, rng) : item;
+export function playablePackItem(
+  item: EnglishItem,
+  rng: Rng,
+  seen: readonly number[] = [],
+): EnglishItem {
+  return item.kind === 'value-check' ? withValueCheckScenes(item, rng, seen) : item;
 }

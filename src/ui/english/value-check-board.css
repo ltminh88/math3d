@@ -37,6 +37,9 @@
   grid-template-columns: repeat(3, minmax(64px, 1fr));
   gap: 10px;
   margin: 12px 0;
+  /* Room for the hint pulse: a scene at the row's edge scales past the run's
+     box otherwise, and the panel gains a sideways scroll at its widest. */
+  padding-inline: 4px;
 }
 
 .english-vc-scene {
