@@ -109,15 +109,15 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
   ),
   read(
     54,
-    ['I see three pens.', 'I have one notebook.'],
+    ['I see three pens.', 'I have one cake.'],
     'How many pens do I see?',
     ['five', 'three', 'two'],
     'three',
   ),
   read(
     54,
-    ['I see one rabbit.', 'I see three birds.'],
-    'How many rabbits do I see?',
+    ['I see one pig.', 'I see three buses.'],
+    'How many pigs do I see?',
     ['one', 'three', 'two'],
     'one',
   ),

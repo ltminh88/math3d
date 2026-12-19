@@ -7647,21 +7647,21 @@
       "text": "I want a shell.",
       "hash": "631be8c2a7ef"
     },
-    "i-have-one-notebook": {
-      "text": "I have one notebook.",
-      "hash": "d433937bf47b"
+    "i-have-one-cake": {
+      "text": "I have one cake.",
+      "hash": "c836048614a2"
     },
-    "i-see-one-rabbit": {
-      "text": "I see one rabbit.",
-      "hash": "ee834079c926"
+    "i-see-one-pig": {
+      "text": "I see one pig.",
+      "hash": "e82b173739a1"
     },
-    "i-see-three-birds": {
-      "text": "I see three birds.",
-      "hash": "80aaf6cd220c"
+    "i-see-three-buses": {
+      "text": "I see three buses.",
+      "hash": "8c99bddc4bee"
     },
-    "how-many-rabbits-do-i-see": {
-      "text": "How many rabbits do I see?",
-      "hash": "75e6489aa3c2"
+    "how-many-pigs-do-i-see": {
+      "text": "How many pigs do I see?",
+      "hash": "d2375daf085e"
     }
   }
 }
