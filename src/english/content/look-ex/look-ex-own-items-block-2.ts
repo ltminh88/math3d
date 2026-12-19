@@ -63,9 +63,9 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_2: readonly LookExOwnEntry[] = [
     skillId: 'en-look-read-answer',
     kind: 'read-and-answer',
     text: ['My hair is long.', 'I have green eyes.'],
-    question: 'What color are my eyes?',
-    choices: ['green', 'brown', 'black'],
-    answer: 'green',
+    question: 'What is long?',
+    choices: ['hair', 'eye', 'nose'],
+    answer: 'hair',
   },
   // Stage 23 (body words, second half).
   builder(23, 'I see my hand.', 'hand'),

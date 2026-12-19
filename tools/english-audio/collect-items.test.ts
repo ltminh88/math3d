@@ -55,17 +55,17 @@ describe('collectLookClipTexts', () => {
     // new U7–U12) + 67 reading lines + 48 reading prompts, minus 9 prompts
     // that repeat verbatim across texts ("What is big?" ×5, "What do I
     // like?" ×6 — one clip each). Then the sentences items build at play
-    // time: 180 bare listen sentences, and 1079 distinct workbook sentences
+    // time: 180 bare listen sentences, and 1084 distinct workbook sentences
     // (507 + 46 color-by-text + 30 case-pair prompts and hints:
     // 15 letters × prompt + hint, + 41 extra-book own-written sentences
     // for stages 21–24, + 125 for stages 25–38, + 170 for stages 39–57,
     // + 80 for stages 11–20, + 62 for stages 1–10, + 4 for stages
     // 9, 14, 19 and 20, + 3 net from stage 11–20 sentence fixes,
     // + 9 net from block 2 and 3 sentence fixes, + 2 net from stage
-    // 3–10 sentence fixes) of
+    // 3–10 sentence fixes, + 5 net from same-stage sentence fixes) of
     // which 28 are already listed (reading lines,
     // picture-fill prompts).
-    expect(sentences).toHaveLength(126 + 135 + 67 + 48 - 9 + 180 + 1079 - 28);
+    expect(sentences).toHaveLength(126 + 135 + 67 + 48 - 9 + 180 + 1084 - 28);
     for (const text of [
       'Can you run?',
       'There are two rulers.',
