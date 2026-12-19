@@ -3,8 +3,8 @@
 // more often than it has questions), repeats against the previous 5 runs, and
 // whether the stage's pool is smaller than its rounds (distinct items over all
 // 10 runs). Only numbers and stage ids: no item text, no pack.
-import { LOOK_WB_READY_STAGES } from '../../src/english/content/look-wb/look-wb-stage-table';
-import { ENGLISH_BOOKS, type EnglishBook } from '../../src/english/english-books';
+import type { EnglishBook } from '../../src/english/english-books';
+import { ENGLISH_REPORT_BOOKS } from './english-repeat-report-books';
 import {
   type EnglishDraw,
   type EnglishDrawInput,
@@ -91,11 +91,6 @@ export function englishStageRow(
   };
 }
 
-export const stagesOf = (book: EnglishBook): number[] =>
-  book.id === 'look-wb'
-    ? [...LOOK_WB_READY_STAGES]
-    : Array.from({ length: book.stages }, (_, i) => i + 1);
-
 interface GroupRow {
   readonly group: string;
   readonly stages: number;
@@ -156,8 +151,9 @@ export function buildEnglishRepeatReport(
   md: string;
   json: string;
 } {
-  const books = Object.values(ENGLISH_BOOKS);
-  const rows = books.flatMap((book) => stagesOf(book).map((s) => englishStageRow(book, s, draw)));
+  const rows = ENGLISH_REPORT_BOOKS.flatMap(({ book, stages }) =>
+    stages.map((s) => englishStageRow(book, s, draw)),
+  );
   const groups = groupRows(rows);
   const md = [
     `# English repeat ${label.name} (question-bank E1/E2)`,

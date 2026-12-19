@@ -81,3 +81,6 @@ Proposed follow-ups (not planned; from `reports/audit-math-sgk-coverage-after.md
 ## Possible follow-ups (not planned)
 
 A Look card in the mode-1 English home. Needs an author decision first.
+
+Review shop prices: the extra book adds 57 reward-bearing stages, so coin income
+per child grows; check the shop price ladder against the new income.

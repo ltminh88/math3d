@@ -1,5 +1,11 @@
 # Project changelog
 
+## 2026-12-19 — The repeat meter and the docs cover the extra book
+
+- The English repeat meter now reports all four books, the extra book with all 57
+  stages, and the standing docs describe the fourth book and its pack. No game
+  behaviour changes.
+
 ## 2026-12-19 — Guard against own-written sentences the generator already draws
 
 - A new test checks every own-written extra-book sentence against what its own
