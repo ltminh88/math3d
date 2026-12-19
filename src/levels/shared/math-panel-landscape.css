@@ -76,4 +76,13 @@
     column-gap: 14px;
     align-content: start;
   }
+  /* City keeps the street beside the panel: the house number badges are projected into
+     the free area left of the panel, and the camera will not squeeze them into less
+     than about a third of the width, so a full-width dock covers the last badge. A
+     narrower panel with a wider answer column (the six-key pad needs 294 px) leaves
+     the badges clear at 740-844 px wide. */
+  .level-layer .city-panel {
+    width: min(500px, calc(100% - 280px));
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+  }
 }

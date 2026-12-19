@@ -190,4 +190,12 @@
   .level-layer .workshop-svg {
     max-height: 120px;
   }
+  /* A tall garden round overflowed by 5 px at 740x360; tighter title/pots margins
+     give the headroom back without touching text or target sizes. */
+  .level-layer .garden-kind {
+    margin-bottom: 2px;
+  }
+  .level-layer .garden-pots {
+    margin-bottom: 4px;
+  }
 }
