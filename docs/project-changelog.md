@@ -1,5 +1,11 @@
 # Project changelog
 
+## 2026-12-19 — Extra-book sentence fixes
+
+- Nine own-written extra-book questions (stages 25, 29 and 54–57) now name only their
+  section's words and use sentences the generator does not also draw, with recorded
+  clips for the new sentences.
+
 ## 2026-12-19 — Four more own-written extra-book questions
 
 - Stages 9, 14, 19 and 20 each gain one more own-written question with a recorded clip.

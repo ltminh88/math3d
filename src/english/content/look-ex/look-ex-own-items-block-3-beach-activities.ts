@@ -109,8 +109,8 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
   ),
   read(
     54,
-    ['I have three pencils.', 'I have one book.'],
-    'How many pencils do I have?',
+    ['I see three pens.', 'I have one book.'],
+    'How many pens do I see?',
     ['five', 'three', 'two'],
     'three',
   ),
@@ -151,14 +151,14 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
   builder(55, 'We have our game.', 'game'),
   read(
     55,
-    ['My ball is blue.', 'I play at school.'],
-    'What color is my ball?',
+    ['My doll is blue.', 'I play at school.'],
+    'What color is my doll?',
     ['blue', 'red', 'green'],
     'blue',
   ),
   read(
     55,
-    ['I have two dolls.', 'I have one ball.'],
+    ['I have two dolls.', 'I have one kite.'],
     'How many dolls do I have?',
     ['two', 'one', 'four'],
     'two',
@@ -167,7 +167,7 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
   // Stage 56 (reading extra).
   read(
     56,
-    ['My cat is black.', 'I see two dogs.'],
+    ['My cat is black.', 'I see two chickens.'],
     'What color is my cat?',
     ['black', 'white', 'red'],
     'black',
@@ -185,17 +185,17 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_3_BEACH_ACTIVITIES: readonly LookExOwnEntry
   judge(57, 'These are bikes.', false, ['kite', 'kite', 'kite']),
   read(
     57,
-    ['I have two books.', 'I have three pencils.'],
-    'How many pencils do I have?',
+    ['I see three guitars.', 'The classroom is big.'],
+    'How many guitars do I see?',
     ['three', 'two', 'one'],
     'three',
   ),
   read(
     57,
-    ['My hat is yellow.', 'My shirt is green.'],
-    'What color is my shirt?',
-    ['green', 'yellow', 'blue'],
-    'green',
+    ['My dress is yellow.', 'My jeans are blue.'],
+    'What color are my jeans?',
+    ['blue', 'yellow', 'green'],
+    'blue',
   ),
   read(
     57,
