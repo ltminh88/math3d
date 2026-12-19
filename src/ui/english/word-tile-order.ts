@@ -16,6 +16,8 @@ import {
   widgetRoot,
 } from './english-widget-layout';
 import { helpPlacement, revealPlacement } from './word-tile-placement';
+import './light-kinds-compact.css';
+import './light-kinds-landscape.css';
 
 function shuffledTiles(item: OrderWordsItem): string[] {
   const order = [...item.words, ...(item.extraTiles ?? [])];

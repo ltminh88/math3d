@@ -6,6 +6,8 @@ import { shuffle } from '../../learning/seeded-rng';
 import { createUiButton } from '../kit/ui-button';
 import { pictureChoiceButton } from './english-widget-layout';
 import type { PairSide } from './pair-link-types';
+import './light-kinds-compact.css';
+import './light-kinds-landscape.css';
 
 export function createPairCellColumns(
   item: MatchPairsItem,
