@@ -7070,7 +7070,7 @@
     "seed": false
   },
   {
-    "text": "I like my bag.",
+    "text": "I open my bag.",
     "kind": "sentence",
     "seed": false
   },
@@ -7080,17 +7080,17 @@
     "seed": false
   },
   {
-    "text": "I have two crayons.",
+    "text": "I have a sharpener.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I open my notebook.",
+    "text": "I close my notebook.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I need a pencil.",
+    "text": "I want a pencil.",
     "kind": "sentence",
     "seed": false
   },
@@ -7110,17 +7110,17 @@
     "seed": false
   },
   {
-    "text": "I have a red bag.",
+    "text": "I have a blue bag.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I have a blue pen.",
+    "text": "I have a red pen.",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "What color is my bag?",
+    "text": "What color is my pen?",
     "kind": "sentence",
     "seed": false
   },
@@ -7145,17 +7145,17 @@
     "seed": false
   },
   {
-    "text": "I have a red pen",
+    "text": "I use my pen",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "We see a red poster",
+    "text": "We like our poster",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I have a blue book",
+    "text": "I open my book",
     "kind": "sentence",
     "seed": false
   },
@@ -7165,12 +7165,12 @@
     "seed": false
   },
   {
-    "text": "I like my green crayon",
+    "text": "I like my crayon",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "This is my ruler",
+    "text": "I see my ruler",
     "kind": "sentence",
     "seed": false
   },
@@ -7180,7 +7180,7 @@
     "seed": false
   },
   {
-    "text": "I carry my blue bag",
+    "text": "I take my bag",
     "kind": "sentence",
     "seed": false
   },
@@ -7225,27 +7225,27 @@
     "seed": false
   },
   {
-    "text": "I have a black pen",
+    "text": "We need a pen",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "We see a green book",
+    "text": "We see a book",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I like my yellow bag",
+    "text": "I like my lunchbox",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "This is my blue ruler",
+    "text": "I have a ruler",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I need a pink crayon",
+    "text": "I want a crayon",
     "kind": "sentence",
     "seed": false
   },
@@ -7290,17 +7290,17 @@
     "seed": false
   },
   {
-    "text": "I have a red ball",
+    "text": "I have a ball",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "We see a small plane",
+    "text": "We see a small bike",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I play my drum",
+    "text": "I hear the drum",
     "kind": "sentence",
     "seed": false
   },
@@ -7335,7 +7335,7 @@
     "seed": false
   },
   {
-    "text": "I have a green kite",
+    "text": "We hear the guitar",
     "kind": "sentence",
     "seed": false
   },
@@ -7365,17 +7365,17 @@
     "seed": false
   },
   {
-    "text": "I kick the ball",
+    "text": "I catch the ball",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I have a yellow plane",
+    "text": "I have a plane",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I hug my doll",
+    "text": "I carry my doll",
     "kind": "sentence",
     "seed": false
   },
@@ -9385,7 +9385,17 @@
     "seed": false
   },
   {
+    "text": "I like my bag.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "My bag is red.",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What color is my bag?",
     "kind": "sentence",
     "seed": false
   },

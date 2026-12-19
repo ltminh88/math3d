@@ -1,5 +1,11 @@
 # Project changelog
 
+## 2026-12-19 — Extra-book stages 3–10 sentence fixes
+
+- Twenty-three own-written extra-book questions (stages 3–10) now use sentences the
+  generator does not also draw, colours that match their pictures, and no repeats of
+  sentences already in the game, with recorded clips for the new sentences.
+
 ## 2026-12-19 — Extra-book sentence fixes
 
 - Nine own-written extra-book questions (stages 25, 29 and 54–57) now name only their
