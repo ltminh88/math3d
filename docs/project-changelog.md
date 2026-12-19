@@ -1,5 +1,11 @@
 # Project changelog
 
+## 2026-12-19 — Guard against own-written sentences the generator already draws
+
+- A new test checks every own-written extra-book sentence against what its own
+  stage generates (200 seeds per slot and tier), so extra practice stays new.
+  Twin sentences are listed by a report tool instead of blocking the build.
+
 ## 2026-12-19 — Extra-book stages 3–10 sentence fixes
 
 - Twenty-three own-written extra-book questions (stages 3–10) now use sentences the
