@@ -190,3 +190,33 @@
     max-height: 300px;
   }
 }
+
+/* Short portrait phones (375x667, 390x664) sit below the frame the compact sheet
+   was tuned on: the workshop ruler ladder with a two-line story scrolled inside
+   the sheet in the hint and wrong states (the hint button under the sheet edge),
+   and the market clock choice item scrolled after a wrong answer. Only these two
+   panels change, only on low portrait frames: the sheet may grow a little higher
+   (the guide card still clears it), the pictures cap lower and the card margins
+   tighten. Text and button sizes keep their compact values; taller portrait
+   frames (360x740, 412x839) and iPad keep the regular caps. */
+@media (max-height: 699px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer :is(.workshop-panel, .market-panel) {
+    max-height: calc(100% - 140px);
+  }
+  .level-layer .workshop-board {
+    padding: 2px;
+  }
+  .level-layer .workshop-board .dialog-scene {
+    max-height: 56px;
+  }
+  .level-layer .workshop-card-host {
+    margin-top: 2px;
+  }
+  .level-layer :is(.workshop-panel, .market-panel) :is(.hint-area, .feedback) {
+    margin-top: 4px;
+    padding-block: 4px;
+  }
+  .level-layer .market-scene svg {
+    max-height: 140px;
+  }
+}
