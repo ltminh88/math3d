@@ -115,4 +115,32 @@
     gap: 6px;
     max-width: none;
   }
+  /* English items once answered, and scene items with the hint open, still ran
+     5-39 px past 375x667 and 390x664: the title takes the 20 px scene items use, the
+     gaps between the steps, hint, feedback and footer tighten, and the hint button
+     drops its tall padding (it stays above the 44 px floor). */
+  #dialog-content:has(> .daily-steps) > #dialog-title {
+    margin: 0 48px 2px 0;
+    font-size: 20px;
+    line-height: 1.2;
+  }
+  #dialog-content:has(> .daily-steps) > .daily-steps {
+    margin-bottom: 4px;
+  }
+  #dialog-content:has(> .daily-steps) > .daily-hint-area {
+    margin: 6px 0;
+    padding: 6px 10px;
+  }
+  #dialog-content:has(> .daily-steps) > .feedback {
+    margin: 4px 0;
+  }
+  #dialog-content:has(> .daily-steps) > .daily-footer {
+    margin: 6px 0;
+  }
+  #dialog-content:has(> .daily-steps) .daily-hint {
+    padding-block: 10px;
+  }
+  #dialog-content:has(> .daily-steps) > .daily-next {
+    margin: 6px 0 0;
+  }
 }
