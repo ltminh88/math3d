@@ -103,8 +103,8 @@
    shorter frames). The item-of eyebrow repeats the count the title carries and the badge
    only names the kind (it is still announced), so both give way here as on phone
    landscape, and the pad goes four keys wide as scene items already do upright (keys
-   narrower, still 48 px tall). Text sizes stay; taller phones and iPad keep the roomy
-   layout. */
+   narrower, still 48 px tall). Item text keeps its size; taller phones and iPad keep
+   the roomy layout. */
 @media (max-width: 700px) and (min-height: 521px) and (max-height: 799px) {
   #dialog-content:has(> .daily-steps) > .dialog-eyebrow,
   #dialog-content:has(> .daily-steps) > .daily-badge {
@@ -116,9 +116,10 @@
     max-width: none;
   }
   /* English items once answered, and scene items with the hint open, still ran
-     5-39 px past 375x667 and 390x664: the title takes the 20 px scene items use, the
-     gaps between the steps, hint, feedback and footer tighten, and the hint button
-     drops its tall padding (it stays above the 44 px floor). */
+     5-39 px past 375x667 and 390x664: on every frame this block covers, the title
+     takes the 20 px scene items use, the gaps between the steps, hint, feedback and
+     footer tighten, and the hint button drops its tall padding but keeps a 45 px
+     floor (its height otherwise depends on the emoji font: 42 px with Noto). */
   #dialog-content:has(> .daily-steps) > #dialog-title {
     margin: 0 48px 2px 0;
     font-size: 20px;
@@ -129,7 +130,6 @@
   }
   #dialog-content:has(> .daily-steps) > .daily-hint-area {
     margin: 6px 0;
-    padding: 6px 10px;
   }
   #dialog-content:has(> .daily-steps) > .feedback {
     margin: 4px 0;
@@ -138,6 +138,7 @@
     margin: 6px 0;
   }
   #dialog-content:has(> .daily-steps) .daily-hint {
+    min-height: 45px;
     padding-block: 10px;
   }
   #dialog-content:has(> .daily-steps) > .daily-next {
