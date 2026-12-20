@@ -1,8 +1,9 @@
-// A step item in the practice dialog must still fit a small phone held upright once a
-// wrong answer and the hint both show. On 360x740 the number-pad item of lesson 1 kept
-// the item-of eyebrow and the badge above the steps, and with the explanation and the
-// hint under them the dialog scrolled by 59 px. The profile id and the day are pinned so
-// lesson 1 deals that item third on every run; iPad portrait keeps its roomy layout.
+// A number-pad item in the practice dialog must still fit a short phone held upright
+// once a wrong answer and the hint both show. Lesson 1's number item kept the item-of
+// eyebrow, the badge and a three-key-wide pad, and with the explanation and the hint
+// open the dialog scrolled (59 px at 360x740, 109-112 px at 375x667 and 390x664). The
+// profile id and the day are pinned so lesson 1 deals that item third on every run. A
+// taller phone and iPad keep the roomy layout: eyebrow and badge stay shown there.
 import { type Locator, type Page, test } from '@playwright/test';
 import {
   expect,
@@ -18,6 +19,8 @@ test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
 const FRAMES = [
   { width: 412, height: 839 },
   { width: 360, height: 740 },
+  { width: 375, height: 667 },
+  { width: 390, height: 664 },
   { width: 844, height: 390 },
   { width: 740, height: 360 },
   { width: 1194, height: 834 },
@@ -67,7 +70,10 @@ async function measure(page: Page) {
       .map((el) => el.getBoundingClientRect())
       .filter((r) => r.height > 0 && (r.top < frame.top - 1 || r.bottom > frame.bottom + 1)).length;
     const steps = content.querySelector('.daily-steps') as HTMLElement | null;
-    const eyebrow = content.querySelector('.dialog-eyebrow');
+    const shown = (selector: string) => {
+      const el = content.querySelector(selector);
+      return el ? getComputedStyle(el).display !== 'none' : false;
+    };
     return {
       overflowY: content.scrollHeight - content.clientHeight,
       itemOverflowY:
@@ -76,7 +82,7 @@ async function measure(page: Page) {
           : 0,
       small,
       cut,
-      eyebrowShown: eyebrow ? getComputedStyle(eyebrow).display !== 'none' : false,
+      roomy: shown('.dialog-eyebrow') && shown('.daily-badge'),
     };
   });
 }
@@ -90,60 +96,54 @@ async function checkFrames(page: Page, state: string, failures: string[]): Promi
     if (m.itemOverflowY > 1) failures.push(`${at}: item area scrolls ${m.itemOverflowY} px`);
     if (m.small > 0) failures.push(`${at}: ${m.small} buttons under 44 px`);
     if (m.cut > 0) failures.push(`${at}: feedback, hint or next button cut off`);
-    if (frame.height === 1194 && !m.eyebrowShown) failures.push(`${at}: eyebrow hidden`);
+    if (frame.height >= 834 && !m.roomy) failures.push(`${at}: eyebrow or badge hidden`);
   }
   await page.setViewportSize(HOME);
 }
 
-test('a number item fits a small upright phone with the wrong answer and the hint open', async ({
-  browser,
+test('a number item fits short upright phones with the wrong answer and the hint open', async ({
+  page,
 }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile-pixel', 'frames are resized inside the test');
-  const context = await browser.newContext({ locale: 'vi-VN', hasTouch: true });
-  const page = await context.newPage();
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  try {
-    await page.addInitScript((startMs) => {
-      Date.now = () => startMs;
-    }, new Date(2026, 10, 21, 8, 0, 0).getTime());
-    await pinProfileUuid(page, '00000000-0000-4000-8000-000000000003');
-    await page.setViewportSize(HOME);
-    await page.goto('/');
-    await waitForStoreBoot(page, { timeout: 120_000 });
-    await page.waitForFunction(() => '__game' in window);
-    await page.locator('#play').tap();
-    await expect(page.locator('body')).toHaveClass(/playing/);
-    await page.evaluate(() => window.__game?.seedStageProgress('field', [1]));
-    await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
-    await page.locator('#open-lesson').tap();
-    await waitDialogSettled(page);
-    const lesson = page.locator('button.lesson-row[data-lesson="1"]');
-    await lesson.scrollIntoViewIfNeeded();
-    await lesson.tap();
-    await page.waitForFunction(() => '__lesson' in window);
-    await waitDialogSettled(page);
-    await solveItem(page);
-    await solveItem(page);
+  await page.addInitScript((startMs) => {
+    Date.now = () => startMs;
+  }, new Date(2026, 10, 21, 8, 0, 0).getTime());
+  await pinProfileUuid(page, '00000000-0000-4000-8000-000000000003');
+  await page.setViewportSize(HOME);
+  await page.goto('/');
+  await waitForStoreBoot(page, { timeout: 120_000 });
+  await page.waitForFunction(() => '__game' in window);
+  await page.locator('#play').tap();
+  await expect(page.locator('body')).toHaveClass(/playing/);
+  await page.evaluate(() => window.__game?.seedStageProgress('field', [1]));
+  await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
+  await page.locator('#open-lesson').tap();
+  await waitDialogSettled(page);
+  const lesson = page.locator('button.lesson-row[data-lesson="1"]');
+  await lesson.scrollIntoViewIfNeeded();
+  await lesson.tap();
+  await page.waitForFunction(() => '__lesson' in window);
+  await waitDialogSettled(page);
+  await solveItem(page);
+  await solveItem(page);
 
-    const state = await page.evaluate(() => window.__lesson?.state());
-    expect(state?.factKey, 'third lesson item is the number-pad item').toBe('sk:num-sequence-1000');
-    const steps = await page.evaluate(() => window.__lesson?.steps() as PlannedStep[] | null);
-    const first = steps?.[0];
-    if (first?.kind !== 'number') throw new Error('number step missing');
+  const state = await page.evaluate(() => window.__lesson?.state());
+  expect(state?.factKey, 'third lesson item is the number-pad item').toBe('sk:num-sequence-1000');
+  const steps = await page.evaluate(() => window.__lesson?.steps() as PlannedStep[] | null);
+  const first = steps?.[0];
+  if (first?.kind !== 'number') throw new Error('number step missing');
 
-    const failures: string[] = [];
-    await checkFrames(page, 'asking', failures);
-    const pad = page.locator('#dialog-content .daily-steps .kit-step').first().locator('.kit-pad');
-    await typeNumber(pad, first.answer + 1);
-    await expect(page.locator('#dialog-content .feedback')).toBeVisible();
-    await checkFrames(page, 'wrong', failures);
-    await page.locator('.daily-hint').tap();
-    await expect(page.locator('.daily-hint-area')).toBeVisible();
-    await checkFrames(page, 'wrong and hint', failures);
-    expect(failures, 'dialog states that scroll, shrink a button or cut a row off').toEqual([]);
-    expect(errors).toEqual([]);
-  } finally {
-    await context.close();
-  }
+  const failures: string[] = [];
+  await checkFrames(page, 'asking', failures);
+  const pad = page.locator('#dialog-content .daily-steps .kit-step').first().locator('.kit-pad');
+  await typeNumber(pad, first.answer + 1);
+  await expect(page.locator('#dialog-content .feedback')).toBeVisible();
+  await checkFrames(page, 'wrong', failures);
+  await page.locator('.daily-hint').tap();
+  await expect(page.locator('.daily-hint-area')).toBeVisible();
+  await checkFrames(page, 'wrong and hint', failures);
+  expect(failures, 'dialog states that scroll, shrink a button or cut a row off').toEqual([]);
+  expect(errors).toEqual([]);
 });
