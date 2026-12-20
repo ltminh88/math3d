@@ -13,6 +13,7 @@
 // island run renders the bank/slots unstyled, sentence tiles one per row.
 import './english-widgets.css';
 import './english-run-phone-landscape.css';
+import './read-answer-picture-fill-compact.css';
 import { createItemPlanner, type PlannedRound } from '../../english/engine/item-planner';
 import { plannerForUnit } from '../../english/engine/scripted-planner';
 import type { EnglishUnit } from '../../english/english-types';
