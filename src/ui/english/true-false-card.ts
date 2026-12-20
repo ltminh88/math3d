@@ -15,6 +15,8 @@ import {
   widgetRoot,
 } from './english-widget-layout';
 import './true-false-card.css';
+import './light-kinds-compact.css';
+import './light-kinds-landscape.css';
 
 const CHOICES = [
   { value: true, icon: '✓', label: () => tei('trueLabel') },
