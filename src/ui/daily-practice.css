@@ -79,6 +79,12 @@
   margin-left: auto;
 }
 
+/* The leave button keeps a 45 px floor in both practice boxes, on fine
+   pointers too: its text-button padding alone renders 43 px tall. */
+#dialog-content .daily-leave {
+  min-height: 45px;
+}
+
 #dialog-content > .daily-leave {
   display: block;
   margin: 12px auto 0;
