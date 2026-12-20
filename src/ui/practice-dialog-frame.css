@@ -96,3 +96,14 @@
     min-height: 44px;
   }
 }
+
+/* Small phones held upright (360x740): a step item with a wrong answer and the hint
+   both open scrolled the dialog by 59 px under the item-of eyebrow and the badge. The
+   title already carries the item count, so those two rows give way on these frames
+   only, as they do on phone landscape; taller phones and iPad keep them. */
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 799px) {
+  #dialog-content:has(> .daily-steps) > .dialog-eyebrow,
+  #dialog-content:has(> .daily-steps) > .daily-badge {
+    display: none;
+  }
+}
