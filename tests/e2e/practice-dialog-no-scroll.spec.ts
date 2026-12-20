@@ -15,6 +15,7 @@ import {
   waitForStoreBoot,
 } from './legacy-live-save-fixtures';
 import { solveSetClock } from './lesson-walkthrough-helpers';
+import { pinProfileUuid } from './pin-profile-uuid';
 import { readTableQuestionAnswer } from './table-question-parser';
 
 test.use({ locale: 'vi-VN' });
@@ -186,6 +187,12 @@ test('daily and lesson dialog items fit every frame without inner scrolling', as
   await page.addInitScript((startMs) => {
     Date.now = () => startMs;
   }, new Date(2026, 10, 21, 8, 0, 0).getTime());
+  // The daily seed mixes the profile id, and a fresh profile's id is a
+  // random UUID: the two word skills then draw the same kind half the
+  // time and the kind assert below fails at random. Pin the profile id
+  // so the draw is the same every run; this id draws both
+  // listen-pick-picture and match-pairs.
+  await pinProfileUuid(page, '00000000-0000-4000-8000-000000000006');
   await page.setViewportSize(HOME);
   await page.goto('/');
   await waitForStoreBoot(page, { timeout: 120_000 });
