@@ -30,6 +30,7 @@ import { buildEnglishRunShell } from './english-run-widgets';
 import { createBrowserEnglishSpeaker } from './english-speaker';
 import { tei } from './english-strings';
 import { openPackUnlockDialog } from './pack-unlock-dialog';
+import { preloadValueCheckArt } from './value-check-art-loader';
 
 export { earlierSkillIds, stageMapSkills, unitForSkill } from './english-run-skills';
 export type { EnglishRunPort, EnglishRunResult } from './english-run-types';
@@ -67,6 +68,8 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
       earlierSkills: reviewApplies ? earlierSkillIds(port.book, port.stage) : undefined,
     }),
   );
+  // Scene drawings load in the background only for a script that can play them.
+  if (unit.script?.some((slot) => slot.kind === 'value-check')) preloadValueCheckArt();
   const doc = port.ui.ownerDocument ?? document;
   // The speaker reads the game's sound setting; the pack loads in the
   // background so the first item mounts at once. The speaker looks up clips

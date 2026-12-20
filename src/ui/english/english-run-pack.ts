@@ -19,6 +19,7 @@ import { openPackStore, type PackStore } from '../../english/pack/pack-storage';
 import { resolvePackImages } from '../../english/pack/resolve-pack-images';
 import { createPackImageWalk } from './english-run-pack-image-walk';
 import type { PackUnlockDialogOptions } from './pack-unlock-dialog';
+import { preloadValueCheckArt } from './value-check-art-loader';
 
 export interface EnglishRunPack {
   /** Resolved pack items; indexes stay stable as pictures arrive. */
@@ -80,6 +81,7 @@ export function createEnglishRunPack(
     refItems = [...refItems, ...fresh];
     itemStages = [...itemStages, ...freshStages];
     addImages(pack.images);
+    if (pack.items.some((item) => item.kind === 'value-check')) preloadValueCheckArt();
     root.dataset.packLoaded = 'true';
   };
 

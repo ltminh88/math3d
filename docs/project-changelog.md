@@ -1,5 +1,13 @@
 # Project changelog
 
+## 2026-12-19 — Value-check drawings load only when a lesson can play them
+
+- The workbook value-check scene drawings moved behind a dynamic import: lessons
+  without that kind no longer download or parse them, while the service worker still
+  precaches the chunk for offline play. A lesson whose script holds a value-check slot
+  preloads the drawings, and if they fail to load the slot plays its own
+  sentence-builder fallback instead of a blank board.
+
 ## 2026-12-19 — Word-search and number-pictures fit low frames
 
 - On low frames the word-search board goes compact (44 px letter cells,

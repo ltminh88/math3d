@@ -17,7 +17,7 @@ import {
   englishWordEl,
   widgetRoot,
 } from './english-widget-layout';
-import { valueCheckSceneSvg } from './value-check-scene-art';
+import { paintValueCheckScene, pulseSceneButton } from './value-check-board-scene';
 import './value-check-board.css';
 import './value-check-board-compact.css';
 
@@ -72,13 +72,7 @@ export function mountValueCheckBoard(
   let removed: number | null = null;
   let hints = 0;
   let state: 'open' | 'solved' | 'revealed' = 'open';
-  const pulse = (el: HTMLElement | undefined): void => {
-    if (!el) return;
-    el.classList.remove('pulse');
-    void el.offsetWidth;
-    el.classList.add('pulse');
-  };
-
+  let destroyed = false;
   const buttons = scenes.map((code, index) => {
     const button = createUiButton(
       {
@@ -96,8 +90,7 @@ export function mountValueCheckBoard(
     );
     button.classList.add('english-choice', 'english-vc-scene');
     button.dataset.sceneIndex = String(index);
-    // The game's own drawing, chosen by code; nothing from the pack reaches this markup.
-    button.innerHTML = valueCheckSceneSvg(code);
+    paintValueCheckScene(button, code, () => destroyed);
     row.appendChild(button);
     return button;
   });
@@ -170,7 +163,7 @@ export function mountValueCheckBoard(
       picked = null;
       wrongPick = null;
       render();
-      pulse(buttons[answer]);
+      pulseSceneButton(buttons[answer]);
     },
     helpOnce() {
       if (state !== 'open' || hints >= 2) return false;
@@ -186,13 +179,14 @@ export function mountValueCheckBoard(
         if (picked === removed) picked = null;
       }
       render();
-      if (hints >= 2) pulse(buttons[answer]);
+      if (hints >= 2) pulseSceneButton(buttons[answer]);
       return true;
     },
     showGloss() {
       gloss.hidden = false;
     },
     destroy() {
+      destroyed = true;
       player.stop();
       root.remove();
     },
