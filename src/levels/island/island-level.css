@@ -98,34 +98,7 @@
 .island-run {
   min-height: 120px;
 }
-/* The finished walk around the islet: it replaces the run's widgets inside the panel
-   (the panel stays mounted for the whole run), so it lays out in flow, not absolute. */
-.island-done {
-  margin-top: 6px;
-  padding: 10px 6px 2px;
-  text-align: center;
-  animation: pop 0.5s;
-}
-.island-done h2 {
-  margin: 0 0 6px;
-  font-family: var(--font-display);
-  font-size: 26px;
-}
-.island-stars {
-  margin: 0;
-  color: var(--gold);
-  font-size: 30px;
-  letter-spacing: 6px;
-}
-.island-done__line {
-  color: var(--muted);
-  line-height: 1.6;
-}
-.island-done .primary {
-  width: 100%;
-  min-height: 48px;
-  margin-top: 14px;
-}
+/* The done card's own rules live in island-done.css. */
 /* Narrow screens (tower pattern): the guide goes below the top bar (top: 70px) so it
    never covers the leave button, the progress or the zoom group; the panel and the
    done card dock at the bottom instead of the right side. */

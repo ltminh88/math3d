@@ -15,6 +15,7 @@ import { islandStrings } from './island-strings';
 import { installIslandTestHook } from './island-test-hook';
 import { ISLAND_WALK_PATH } from './island-walk-path';
 import './island-level.css';
+import './island-done.css';
 import './island-band.css';
 
 /** Island strings: the shared scene's lines plus the panel's own `cs`. */
