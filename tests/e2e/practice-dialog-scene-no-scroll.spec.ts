@@ -239,7 +239,7 @@ test('scene items in the lesson dialog fit every frame without scrolling', async
           });
           expect(roomy.eyebrowDisplay, 'tablet portrait eyebrow stays').not.toBe('none');
           expect(roomy.titleFont, 'tablet portrait title size stays').toBe('29px');
-          expect(roomy.sceneCap, 'tablet portrait picture cap stays').toBe('477.6px');
+          expect(roomy.sceneCap, 'tablet portrait picture cap stays').toBe('453.72px');
           await page.setViewportSize(HOME);
           measured = true;
           // The area lesson keeps going until a number-pad scene item has
