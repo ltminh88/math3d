@@ -1,0 +1,180 @@
+/* Math items with a scene picture in the daily and lesson dialog: the
+   picture, the story and the answer controls used to stack into a column
+   taller than phone-portrait and tablet-landscape frames, so the dialog
+   scrolled and the feedback fell below the fold. On those frames the
+   chrome compresses (the eyebrow and badge repeat the title), the picture
+   caps lower, and the number pad goes four keys wide; tablet landscape
+   puts the picture beside the steps, as phone landscape already does.
+   Tablet portrait matches none of these queries and keeps the roomy
+   layout. Buttons stay at least 44 px, question text at least the 16 px
+   phone landscape uses. */
+
+/* Phone portrait: one compact column. */
+@media (max-width: 700px) and (min-height: 521px) {
+  #dialog-content:has(> .daily-scene:not(:empty)) > #dialog-title {
+    margin: 0 48px 2px 0;
+    font-size: 20px;
+    line-height: 1.2;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) > .dialog-eyebrow,
+  #dialog-content:has(> .daily-scene:not(:empty)) > .daily-badge {
+    display: none;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .daily-note {
+    margin: 0 0 4px;
+    font-size: 13px;
+  }
+  #dialog-content .daily-scene {
+    margin: 2px 0 6px;
+  }
+  #dialog-content .daily-scene svg.dialog-scene {
+    max-height: 24dvh;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .daily-steps {
+    margin-bottom: 4px;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .kit-step-card {
+    gap: 6px;
+    font-size: 16px;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .kit-step-card__story {
+    line-height: 1.35;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .kit-step-card__steps {
+    gap: 4px;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .kit-step__prompt,
+  #dialog-content:has(> .daily-scene:not(:empty)) .kit-step__statement {
+    margin-bottom: 4px;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .kit-step-card button {
+    min-height: 45px;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .kit-step-card .kit-pad {
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
+    gap: 6px;
+    max-width: none;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .kit-step-card .kit-pad__display {
+    min-height: 44px;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .kit-multi__option {
+    flex: 1 1 45%;
+    padding: 8px 12px;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .kit-clock-setter {
+    gap: 8px;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .kit-clock-setter__face {
+    width: min(150px, 100%);
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .daily-hint-area {
+    margin: 6px 0;
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .feedback {
+    margin: 4px 0;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .daily-footer {
+    margin: 6px 0;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .daily-next {
+    min-height: 44px;
+    margin: 6px 0 0;
+    padding: 10px 18px;
+  }
+}
+
+/* Phone landscape: the steps column widens so the six-key pad rows fit
+   inside it instead of scrolling sideways; the picture column narrows. */
+@media (max-height: 520px) {
+  #dialog-content:has(> .daily-scene:not(:empty)) {
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.75fr);
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .kit-step-card {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr);
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .kit-step-card__steps {
+    padding-left: 0;
+  }
+}
+
+/* Tablet landscape: the dialog widens and the picture sits beside the
+   steps, the hint, feedback and way onward pinned below both. */
+@media (min-width: 1000px) and (max-width: 1250px) and (min-height: 700px) and (max-height: 900px) {
+  #dialog:has(> #dialog-content > .daily-scene:not(:empty)) {
+    width: min(920px, calc(100vw - 32px));
+    max-height: calc(100dvh - 24px);
+    padding: 14px 20px;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+    gap: 4px 18px;
+    align-items: start;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) > #dialog-title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 0 48px 0 0;
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) > .dialog-eyebrow,
+  #dialog-content:has(> .daily-scene:not(:empty)) > .daily-badge {
+    display: none;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .daily-note {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+    font-size: 13px;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .daily-scene {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 0;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .daily-scene svg.dialog-scene {
+    max-height: 58dvh;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .daily-steps {
+    grid-column: 2;
+    grid-row: 3;
+    min-height: 0;
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .daily-hint-area {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .feedback {
+    grid-column: 1;
+    grid-row: 5;
+    margin: 0;
+    text-align: left;
+    align-self: center;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .daily-footer {
+    grid-column: 2;
+    grid-row: 5;
+    margin: 0;
+    justify-content: flex-end;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) .daily-next {
+    grid-column: 1 / -1;
+    grid-row: 6;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 18px;
+  }
+}
