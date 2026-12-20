@@ -142,7 +142,7 @@
 
 /* The done card had no rules of its own and sat static at the layer's top,
    overflowing short landscape; it now docks like the other levels' cards
-   (the compact phone layout lives in 15-done-card-compact.css). */
+   (the compact phone layout lives in shared/level-done-card-compact.css). */
 .market-done {
   position: absolute;
   top: 76px;

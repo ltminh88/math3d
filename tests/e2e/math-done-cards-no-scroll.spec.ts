@@ -7,6 +7,9 @@
 // first-clear bonus, back button) and the longest lines any level uses,
 // inside the real entered level so its own CSS applies. Resizing the
 // viewport re-lays the card out exactly as a fresh entry at that size would.
+// Caveat: the mounted DOM is a copy, so if a celebration function's real
+// markup changes this spec can stay green without noticing; the real card
+// is cross-checked in forest-level.spec.ts.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
 

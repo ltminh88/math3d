@@ -5,7 +5,7 @@
    phone size, and forest/market had no cap at all and overflowed short
    landscape. Compact medal, title, stars and lines here; iPad sizes keep
    the roomy card. Selectors carry .level-layer so they win over the
-   per-level sheets, which load after the game styles. */
+   per-level sheets regardless of load order. */
 .field-panel--done .field-eyebrow {
   font-size: 13px;
 }
