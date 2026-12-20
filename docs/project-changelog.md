@@ -1,5 +1,68 @@
 # Project changelog
 
+## 2026-12-21 — Island done card fits whole on every phone
+
+- The English island's done card now fits one screen with the back-to-gate button in
+  view on every phone. It sat 98–236 px below the fold on every phone size, including
+  412x839, so a child could only leave through the corner "back to the world" button.
+  The medal, title and stars compact on narrow screens and harder in phone landscape;
+  text stays at least 13 px and the button at least 44 px. iPads already fit and keep
+  their layout.
+
+## 2026-12-21 — Workshop and market panels fit the shortest upright phones
+
+- At 375x667 and 390x664 the workshop ruler station (length ladder) and the market
+  clock item no longer scroll inside their panel while asking, with the hint open or
+  after a wrong answer, and the hint button is no longer covered. The unit-ladder
+  picture keeps a 90 px cap so its unit labels stay readable (about 11 px).
+
+## 2026-12-21 — Five English kinds fit the shortest upright phones
+
+- At 375x667 and 390x664 trace-letter's hint button is back on screen, word-search no
+  longer scrolls inside the item while asking, and number-pictures, listen-pick-picture
+  and case-pair fit after a wrong try. The trace pad shrinks to about 240 px on these
+  frames, and word-search hides its instruction line once the hint gloss shows. Taller
+  phones and iPad are unchanged.
+
+## 2026-12-21 — Number items fit short upright phones with the hint open
+
+- On short phones held upright (360x740, iPhone SE, iPhone in Safari), a practice item
+  with a wrong answer and the hint open now fits the dialog without scrolling (it ran
+  59–112 px past the frame). The small "item n of 5" line and the badge give way there,
+  and the number pad goes four keys wide; the dialog title still shows the item count.
+
+## 2026-12-20 — Long word choices share a row in phone landscape
+
+- In the practice dialog on phone landscape, long word choices (reading a number in
+  words) sit two per row and wrap inside their button, so the item no longer scrolls
+  (9 px while asking, 40 px with the hint at 740x360). Buttons stay at least 44 px and
+  the text size is unchanged.
+
+## 2026-12-20 — Workshop ruler ladder fits upright phones
+
+- The workshop ruler station's length-ladder panel no longer scrolls inside on upright
+  phones (360x740) once the hint and the wrong-answer feedback show.
+
+## 2026-12-20 — Practice dialog scene picture on iPad portrait
+
+- In the practice dialog on iPad portrait, a maths scene picture caps a little lower
+  (38vh instead of 40vh), so the hint and the next button stay inside the frame.
+
+## 2026-12-20 — Maths scene items fit upright phones and iPad landscape
+
+- In the daily and lesson practice dialogs, maths items with a scene picture no longer
+  scroll on upright phones and iPad landscape: the picture sits beside the answers on
+  iPad landscape, the number pad is narrower on upright phones, and the sideways
+  overflow on phone landscape is gone. iPad portrait keeps its layout.
+
+## 2026-12-20 — Steadier test runs
+
+- The LOOK Extra own-items guard test skips slots that never show a sentence line, with
+  a one-item probe per slot, so coverage is unchanged and it drops from 18.6 s to 6.1 s
+  in the full suite, well below its 30 s timeout.
+- The practice-dialog no-scroll e2e spec pins the profile id, so the daily draw no
+  longer fails at random about half the time.
+
 ## 2026-12-20 — Raise practice dialog buttons to a 45 px floor
 
 - The leave button, the lesson rows in the lesson review box and the maths
