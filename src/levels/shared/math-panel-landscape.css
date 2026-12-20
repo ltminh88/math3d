@@ -1,0 +1,88 @@
+/* Math panels on phone landscape: panel docks full height on the right, guide and
+   round counter in the left column, panel in two columns (prompt/scene/hint left,
+   answer card right). Compact rules live in math-panel-compact.css. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  /* The zoom group would sit on the panel's top-left corner; it joins the left column. */
+  .level-layer .level-zoom {
+    top: auto;
+    left: 12px;
+    bottom: 100px;
+  }
+  .level-layer .field-speech {
+    top: 64px;
+    left: 12px;
+    translate: none;
+    width: 168px;
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .level-layer
+    :is(
+      .forest-guide,
+      .city-guide,
+      .tower-guide,
+      .garden-guide,
+      .valley-guide,
+      .workshop-guide,
+      .cave-guide,
+      .market-guide,
+      .numberfort-guide
+    ) {
+    width: 168px;
+    min-width: 0;
+  }
+  .level-layer
+    :is(
+      .forest-progress,
+      .city-progress,
+      .tower-progress,
+      .garden-progress,
+      .valley-progress,
+      .workshop-progress,
+      .cave-progress,
+      .market-progress,
+      .numberfort-progress
+    ) {
+    top: auto;
+    left: 12px;
+    right: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    max-width: 168px;
+    flex-wrap: wrap;
+  }
+  .level-layer
+    :is(
+      .field-panel,
+      .forest-panel,
+      .city-panel,
+      .tower-panel,
+      .garden-panel,
+      .valley-panel,
+      .workshop-panel,
+      .cave-panel,
+      .market-panel,
+      .numberfort-panel
+    ) {
+    top: max(12px, env(safe-area-inset-top));
+    left: auto;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: calc(100% - 204px);
+    max-height: none;
+    padding: 6px 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    column-gap: 14px;
+    align-content: start;
+  }
+  /* City keeps the street beside the panel: the house number badges are projected into
+     the free area left of the panel, and the camera will not squeeze them into less
+     than about a third of the width, so a full-width dock covers the last badge. A
+     narrower panel with a wider answer column (the six-key pad needs 294 px) leaves
+     the badges clear at 740-844 px wide. */
+  .level-layer .city-panel {
+    width: min(500px, calc(100% - 280px));
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+  }
+}

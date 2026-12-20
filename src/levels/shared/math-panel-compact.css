@@ -1,0 +1,174 @@
+/* Math question panels on low frames: the panels used to dock as a bottom sheet capped at
+   50-62% of the height, so on a phone (especially turned sideways, where the installed app
+   locks landscape) the question, the hint and the next button scrolled inside the sheet.
+   Compact frames (the same media query the English compact sheets use) let the sheet grow
+   up to the guide card; phone landscape re-docks it (math-panel-landscape.css). Touch
+   targets stay >= 44 px and text stays >= 13 px. iPad portrait and landscape match
+   neither query, so they keep the regular sizes. Loaded from level-gates, before the
+   per-level sheets; the .level-layer prefix keeps these rules ahead of them. */
+@media (max-height: 799px), (max-height: 900px) and (max-width: 999px) {
+  .level-layer
+    :is(
+      .forest-panel,
+      .city-panel,
+      .tower-panel,
+      .garden-panel,
+      .valley-panel,
+      .workshop-panel,
+      .cave-panel,
+      .market-panel,
+      .numberfort-panel
+    ) {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto;
+    max-height: calc(100% - 164px);
+    padding: 12px 14px;
+  }
+  .level-layer
+    :is(
+      .forest-guide,
+      .city-guide,
+      .tower-guide,
+      .garden-guide,
+      .valley-guide,
+      .workshop-guide,
+      .cave-guide,
+      .market-guide,
+      .numberfort-guide
+    ) {
+    top: 64px;
+    left: 12px;
+    right: auto;
+    transform: none;
+    width: calc(100% - 24px);
+    margin-inline: 0;
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .level-layer
+    :is(
+      .forest-progress,
+      .city-progress,
+      .tower-progress,
+      .garden-progress,
+      .valley-progress,
+      .workshop-progress,
+      .cave-progress,
+      .market-progress,
+      .numberfort-progress
+    ) {
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+    bottom: auto;
+    padding: 6px 10px;
+  }
+  .level-layer :is(.question-intro, .workshop-station) {
+    margin-bottom: 4px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .level-layer .kit-step-card {
+    gap: 6px;
+    font-size: 16px;
+    min-width: 0;
+  }
+  .level-layer :is(.kit-step-card__steps, .kit-step) {
+    min-width: 0;
+  }
+  .level-layer :is(.kit-step-card__story, .kit-step__prompt, .kit-step__statement) {
+    line-height: 1.35;
+  }
+  .level-layer .field-tool {
+    min-height: 44px;
+  }
+  .level-layer .kit-step-card button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .level-layer :is(.kit-verdict, .kit-multi, .kit-step-card .kit-choices) {
+    gap: 6px;
+  }
+  .level-layer .kit-multi__option {
+    padding: 6px 10px;
+  }
+  .level-layer :is(.kit-choices, .kit-verdict, .kit-multi) button {
+    padding: 6px 8px;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .level-layer :is(.kit-step__prompt, .kit-step__statement) {
+    margin-bottom: 4px;
+  }
+  .level-layer .kit-step-card .kit-step-card__steps {
+    gap: 6px;
+    /* The number indent would push the six-key pad past the card's right edge. */
+    padding-left: 0;
+    list-style-position: inside;
+  }
+  .level-layer .kit-step-card .kit-pad {
+    grid-template-columns: repeat(6, minmax(44px, 1fr));
+    gap: 6px;
+    max-width: none;
+  }
+  .level-layer .kit-pad__key {
+    min-height: 44px;
+  }
+  .level-layer .kit-step-card .kit-pad__display {
+    min-height: 44px;
+    line-height: 44px;
+  }
+  .level-layer .hint-area {
+    margin-top: 8px;
+    padding: 6px 10px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .level-layer .feedback {
+    margin-top: 8px;
+  }
+  .level-layer :is(.market-scene, .numberfort-scene) svg {
+    max-height: 190px;
+  }
+  .level-layer .workshop-svg {
+    max-height: 150px;
+  }
+  /* Key hints stay visible with a fine pointer (a short desktop window still has a
+     keyboard); each level sheet already hides them on coarse pointers, and phone
+     landscape hides them in math-panel-landscape-grid.css. Tighter margin only. */
+  .level-layer
+  :is(
+    .forest-keys,
+    .city-keys,
+    .tower-keys,
+    .garden-keys,
+    .valley-keys,
+    .workshop-keys,
+    .cave-keys,
+    .market-keys,
+    .numberfort-keys
+  ) {
+    margin-top: 4px;
+  }
+}
+
+/* Field portrait: the sheet cap (56%) cuts the feedback off once the hint area and a
+   wrong-answer explanation both show at 360x740 (64 px). Let it grow up to the speech
+   card instead; landscape keeps the side column. */
+@media (max-height: 799px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .field-panel {
+    max-height: calc(100% - 196px);
+  }
+}
+
+/* Market at iPad-landscape height: hint plus wrong-answer feedback overflowed the panel
+   by 21 px, clipping the key-help row. Capping the clock picture (text and buttons keep
+   their regular sizes) brings it back inside; taller frames are untouched. */
+@media (max-height: 900px) and (min-width: 1000px) {
+  .level-layer .market-scene svg {
+    max-height: 300px;
+  }
+}
