@@ -55,6 +55,27 @@ function generatedKeysForStage(stage: number): Set<string> {
     const slotKey = `${own.skillId}/${own.kind}/${slot.pictureFill ?? ''}/${slot.trueFalseLayout ?? ''}`;
     if (slotsSeen.has(slotKey)) continue;
     slotsSeen.add(slotKey);
+    // Slots whose items never show a sentence line contribute no keys, so
+    // sweeping their 600 seeds only burns time: letter-pick and word-search
+    // fall through generatedLines, and the spell skill's order-words tiles
+    // are single letters, which generatedLines also drops. One probe item
+    // keeps this honest if a generator ever starts showing a line.
+    if (
+      own.kind === 'letter-pick' ||
+      own.kind === 'word-search' ||
+      (own.kind === 'order-words' && own.skillId === 'en-lwb-spell')
+    ) {
+      let probe: EnglishItem | undefined;
+      try {
+        probe = generateItem(own.skillId, own.kind, 1, unit, mulberry32(7919 + 1), {
+          pictureFill: slot.pictureFill === true,
+          trueFalseLayout: slot.trueFalseLayout,
+        });
+      } catch {
+        probe = undefined; // generates nothing here, as in the sweep below
+      }
+      if (!probe || generatedLines(probe).length === 0) continue;
+    }
     for (const tier of TIERS) {
       for (let seed = 1; seed <= SEEDS; seed++) {
         let item: EnglishItem;
