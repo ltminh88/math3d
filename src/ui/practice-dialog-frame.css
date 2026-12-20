@@ -1,0 +1,98 @@
+/* Daily practice and lesson review on phone-landscape frames: the dialog
+   widens, the chrome compresses to one title line, and the item area owns
+   the middle row with the feedback and the way onward pinned below it.
+   If an item is still taller than that row it scrolls inside the item
+   area only, so no button is ever carried off the frame. The lesson
+   picker list still scrolls by design: it carries neither marker class
+   below. English widget sizes are in practice-dialog-english.css. */
+@media (max-height: 520px) {
+  #dialog:has(> #dialog-content > .daily-steps),
+  #dialog:has(> #dialog-content > .answers):has(> #dialog-content > .daily-leave) {
+    width: min(880px, calc(100vw - 16px));
+    max-height: calc(100dvh - 12px);
+    padding: 10px 16px;
+    border-radius: 20px;
+  }
+  #dialog-content:has(> .daily-steps),
+  #dialog-content:has(> .answers):has(> .daily-leave) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 4px 14px;
+    align-items: start;
+  }
+  #dialog-content:has(> .daily-steps) {
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+  }
+  #dialog-content:has(> .daily-steps) > #dialog-title,
+  #dialog-content:has(> .answers) > #dialog-title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 0 48px 0 0;
+    font-size: 19px;
+    line-height: 1.2;
+  }
+  /* The eyebrow and badge repeat the title's item count and kind. */
+  #dialog-content:has(> .daily-steps) > .dialog-eyebrow,
+  #dialog-content:has(> .daily-steps) > .daily-badge,
+  #dialog-content:has(> .answers):has(> .daily-leave) > .dialog-eyebrow {
+    display: none;
+  }
+  #dialog-content .daily-note {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+    font-size: 13px;
+  }
+  #dialog-content .daily-scene {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 0;
+  }
+  #dialog-content .daily-scene svg.dialog-scene {
+    max-height: 30dvh;
+  }
+  #dialog-content .daily-steps {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    min-height: 0;
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0;
+  }
+  #dialog-content:has(> .daily-scene:not(:empty)) > .daily-steps {
+    grid-column: 2;
+  }
+  #dialog-content .daily-hint-area {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+  #dialog-content .feedback {
+    grid-column: 1;
+    grid-row: 5;
+    margin: 0;
+    text-align: left;
+    align-self: center;
+  }
+  #dialog-content .daily-footer {
+    grid-column: 2;
+    grid-row: 5;
+    margin: 0;
+    justify-content: flex-end;
+  }
+  #dialog-content .daily-next {
+    grid-column: 1 / -1;
+    grid-row: 6;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 18px;
+  }
+  #dialog-content .daily-hint,
+  #dialog-content .daily-leave {
+    min-height: 44px;
+  }
+}

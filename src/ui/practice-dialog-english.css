@@ -1,0 +1,144 @@
+/* English items in the daily dialog: the widget keeps its roomy layout
+   only on tall frames (tablet portrait). Shorter frames use the compact
+   sizes the island asking panel already uses, and phone-landscape frames
+   go two-column. Buttons stay at least 44 px and text keeps the asking
+   panel's sizes. The dialog frame itself is in practice-dialog-frame.css. */
+
+/* The listen and check buttons are plain kit-buttons with no min-height:
+   28 px tall in the dialog, below the 44 px touch target, at every size. */
+#dialog-content .english-listen,
+#dialog-content .english-check {
+  min-height: 44px;
+}
+
+/* A picture glyph can paint a few px past its button's box, which would
+   make the item area report a scrollable overflow it does not have. */
+#dialog-content .english-picture-choice {
+  overflow: hidden;
+}
+#dialog-content .english-picture-emoji {
+  display: block;
+  line-height: 1;
+}
+
+@media (max-height: 900px) {
+  #dialog-content .english-widget {
+    gap: 10px;
+  }
+  #dialog-content .english-cue {
+    font-size: 16px;
+  }
+  #dialog-content .english-prompt {
+    font-size: 28px;
+  }
+  #dialog-content .english-question {
+    font-size: 22px;
+  }
+  #dialog-content .english-choice-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 200px));
+    justify-content: center;
+    gap: 8px;
+  }
+  #dialog-content .english-choice-grid .kit-button {
+    min-height: 52px;
+    font-size: 18px;
+  }
+  #dialog-content .english-choice-grid .english-picture-choice {
+    aspect-ratio: auto;
+    font-size: clamp(48px, 8vw, 64px);
+    line-height: 1;
+  }
+  #dialog-content .english-picture-choice img,
+  #dialog-content .english-prompt--picture img,
+  #dialog-content .english-prompt--picture .english-picture-emoji {
+    width: clamp(48px, 8vw, 64px);
+    font-size: clamp(48px, 8vw, 64px);
+  }
+  #dialog-content .english-pair-columns {
+    gap: 12px;
+  }
+  #dialog-content .english-pair-column {
+    gap: 8px;
+  }
+  #dialog-content .english-pair-column .kit-button {
+    min-height: 52px;
+    font-size: 18px;
+  }
+  #dialog-content .english-pair-column .english-picture-choice {
+    font-size: 40px;
+    line-height: 1;
+  }
+  #dialog-content .english-pair-column .english-picture-choice img {
+    width: auto;
+    height: 40px;
+  }
+  #dialog-content .english-gloss {
+    font-size: 15px;
+  }
+  #dialog-content .english-gloss__line {
+    display: inline;
+  }
+  #dialog-content .english-gloss__line + .english-gloss__line::before {
+    content: " · ";
+  }
+  #dialog-content .english-slots {
+    min-height: 52px;
+    padding: 6px;
+  }
+  #dialog-content .english-slot {
+    min-height: 48px;
+  }
+}
+
+/* Phone landscape: cue and listen on the left, the answers on the right,
+   the gloss on one line below, like the island asking panel. */
+@media (max-height: 520px) {
+  #dialog-content .english-widget {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: center;
+    gap: 6px 14px;
+    max-width: none;
+  }
+  #dialog-content .english-widget > * {
+    grid-column: 1;
+    min-width: 0;
+  }
+  #dialog-content .english-widget > .english-widget__body {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+  #dialog-content .english-widget > .english-gloss {
+    grid-column: 1 / -1;
+    font-size: 14px;
+  }
+  #dialog-content .english-cue {
+    text-align: left;
+  }
+  #dialog-content .english-listen {
+    justify-self: start;
+  }
+  #dialog-content .english-choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #dialog-content .english-choice-grid .kit-button,
+  #dialog-content .english-pair-column .kit-button {
+    min-height: 44px;
+  }
+  #dialog-content .english-choice-grid .english-picture-choice {
+    font-size: 40px;
+  }
+  #dialog-content .english-picture-choice img {
+    width: auto;
+    height: 40px;
+  }
+  #dialog-content .english-pair-column {
+    gap: 6px;
+  }
+  #dialog-content .english-pair-column .english-picture-choice {
+    font-size: 36px;
+  }
+  #dialog-content .english-pair-column .english-picture-choice img {
+    height: 36px;
+  }
+}
