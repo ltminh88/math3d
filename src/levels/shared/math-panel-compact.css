@@ -164,6 +164,24 @@
   }
 }
 
+/* Workshop portrait: the ruler station's length-ladder item with a two-line story
+   (story over the ladder picture, number pad, hint and wrong-answer feedback)
+   overflowed the sheet at 360x740. The ladder picture is a dialog-scene svg inside
+   the board, not a workshop-svg: cap it, tighten the board padding and the card
+   margin. Text and buttons keep their sizes; taller frames (iPad portrait
+   included) are untouched. */
+@media (max-height: 799px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .workshop-board {
+    padding: 4px;
+  }
+  .level-layer .workshop-board .dialog-scene {
+    max-height: 100px;
+  }
+  .level-layer .workshop-card-host {
+    margin-top: 6px;
+  }
+}
+
 /* Market at iPad-landscape height: hint plus wrong-answer feedback overflowed the panel
    by 21 px, clipping the key-help row. Capping the clock picture (text and buttons keep
    their regular sizes) brings it back inside; taller frames are untouched. */
