@@ -102,8 +102,9 @@
    answer and the hint open scrolled the dialog (59 px at 360x740, 109-112 px at the two
    shorter frames). The item-of eyebrow repeats the count the title carries and the badge
    only names the kind (it is still announced), so both give way here as on phone
-   landscape, and the pad goes four keys wide as scene items already do upright. Text
-   and every button keep their sizes; taller phones and iPad keep the roomy layout. */
+   landscape, and the pad goes four keys wide as scene items already do upright (keys
+   narrower, still 48 px tall). Text sizes stay; taller phones and iPad keep the roomy
+   layout. */
 @media (max-width: 700px) and (min-height: 521px) and (max-height: 799px) {
   #dialog-content:has(> .daily-steps) > .dialog-eyebrow,
   #dialog-content:has(> .daily-steps) > .daily-badge {
