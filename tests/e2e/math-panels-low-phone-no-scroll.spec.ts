@@ -39,7 +39,16 @@ async function enterGate(page: Page, region: string, tap: boolean): Promise<void
   await page.waitForTimeout(400);
 }
 
-type Measured = { y: number; x: number; hintCovered: boolean; small: string[]; cap: string };
+type Measured = {
+  y: number;
+  x: number;
+  hintCovered: boolean;
+  small: string[];
+  cap: string;
+  pictureHeight: number;
+  labelHeight: number;
+  guideClear: boolean;
+};
 
 function measure(page: Page, region: string, picture: string): Promise<Measured> {
   return page.evaluate(
@@ -55,12 +64,20 @@ function measure(page: Page, region: string, picture: string): Promise<Measured>
         })
         .map((btn) => btn.className);
       const svg = panel.querySelector(pic as string);
+      const guide = document.querySelector(`.${r}-guide`) as HTMLElement | null;
+      const labels = svg ? [...svg.querySelectorAll('text')] : [];
       return {
         y: panel.scrollHeight - panel.clientHeight,
         x: panel.scrollWidth - panel.clientWidth,
         hintCovered: !(at === hint || hint.contains(at)),
         small,
         cap: svg ? getComputedStyle(svg).maxHeight : 'none',
+        pictureHeight: svg ? svg.getBoundingClientRect().height : 0,
+        labelHeight: labels.length
+          ? Math.min(...labels.map((t) => t.getBoundingClientRect().height))
+          : 0,
+        guideClear:
+          !guide || panel.getBoundingClientRect().top >= guide.getBoundingClientRect().bottom,
       };
     },
     [region, picture],
@@ -83,6 +100,7 @@ async function expectFits(
   expect(m.x, `${label}: sideways ${m.x}px`).toBeLessThanOrEqual(1);
   expect(m.hintCovered, `${label}: hint button is covered`).toBe(false);
   expect(m.small, `${label}: buttons under 44px`).toEqual([]);
+  expect(m.guideClear, `${label}: panel covers the guide card`).toBe(true);
   return m;
 }
 
@@ -130,9 +148,22 @@ test('workshop ruler ladder fits short portrait phones with hint and wrong answe
   if (step?.kind !== 'number') throw new Error('ladder step is not a number');
   const pic = '.workshop-board--ruler svg';
 
-  for (const [w, h] of LOW) await expectFits(page, 'workshop', pic, 'asking', w, h);
+  // The ladder picture stays tall enough for its unit labels to read: cap and
+  // rendered height at least 90px, smallest rendered label about 11px.
+  const expectReadable = (m: Measured, state: string, w: number, h: number) => {
+    expect(m.cap, `workshop ${state} ${w}x${h}: ladder cap`).toBe('90px');
+    expect(m.pictureHeight, `workshop ${state} ${w}x${h}: ladder height`).toBeGreaterThanOrEqual(
+      90,
+    );
+    expect(m.labelHeight, `workshop ${state} ${w}x${h}: unit label height`).toBeGreaterThanOrEqual(
+      10.9,
+    );
+  };
+  for (const [w, h] of LOW)
+    expectReadable(await expectFits(page, 'workshop', pic, 'asking', w, h), 'asking', w, h);
   await pressHint(page, 'workshop', tap);
-  for (const [w, h] of LOW) await expectFits(page, 'workshop', pic, 'hint', w, h);
+  for (const [w, h] of LOW)
+    expectReadable(await expectFits(page, 'workshop', pic, 'hint', w, h), 'hint', w, h);
 
   const value = String(step.answer + 1);
   if (tap) {
@@ -153,7 +184,8 @@ test('workshop ruler ladder fits short portrait phones with hint and wrong answe
   const feedback = page.locator('.workshop-panel .feedback');
   await expect(feedback).toHaveClass(/gentle/);
   await page.waitForTimeout(250);
-  for (const [w, h] of LOW) await expectFits(page, 'workshop', pic, 'wrong', w, h);
+  for (const [w, h] of LOW)
+    expectReadable(await expectFits(page, 'workshop', pic, 'wrong', w, h), 'wrong', w, h);
 
   // The taller portrait frame keeps the regular ladder picture cap.
   const tall = await expectFits(page, 'workshop', pic, 'wrong', 360, 740);

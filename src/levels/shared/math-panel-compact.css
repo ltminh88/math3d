@@ -196,21 +196,36 @@
    the sheet in the hint and wrong states (the hint button under the sheet edge),
    and the market clock choice item scrolled after a wrong answer. Only these two
    panels change, only on low portrait frames: the sheet may grow a little higher
-   (the guide card still clears it), the pictures cap lower and the card margins
-   tighten. Text and button sizes keep their compact values; taller portrait
-   frames (360x740, 412x839) and iPad keep the regular caps. */
+   (the guide card still clears it) and the card margins tighten. The ladder
+   picture keeps a 90px cap so its unit labels stay readable (about 11px tall
+   rendered); the room comes from the station title, the sheet padding and the
+   gaps around the board, card and actions instead. The market clock caps at
+   140px. Buttons keep their compact sizes; taller portrait frames (360x740,
+   412x839) and iPad keep the regular caps. */
 @media (max-height: 699px) and (max-aspect-ratio: 21 / 20) {
   .level-layer :is(.workshop-panel, .market-panel) {
     max-height: calc(100% - 140px);
+  }
+  .level-layer .workshop-panel {
+    padding-block: 8px;
+  }
+  .level-layer .workshop-station {
+    margin-bottom: 2px;
+    font-size: 14px;
+    line-height: 1.25;
   }
   .level-layer .workshop-board {
     padding: 2px;
   }
   .level-layer .workshop-board .dialog-scene {
-    max-height: 56px;
+    display: block;
+    max-height: 90px;
   }
   .level-layer .workshop-card-host {
-    margin-top: 2px;
+    margin-top: 0;
+  }
+  .level-layer .workshop-actions {
+    margin-top: 4px;
   }
   .level-layer :is(.workshop-panel, .market-panel) :is(.hint-area, .feedback) {
     margin-top: 4px;
