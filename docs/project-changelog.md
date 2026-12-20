@@ -1,5 +1,38 @@
 # Project changelog
 
+## 2026-12-20 — Raise practice dialog buttons to a 45 px floor
+
+- The leave button, the lesson rows in the lesson review box and the maths
+  step answer buttons are now at least 45 px tall at every frame, so they
+  clear the 44 px touch floor.
+
+## 2026-12-20 — Math question panels fit low phone frames
+
+- Workshop, numberfort and the other levels no longer scroll inside their
+  panel on a phone turned sideways, the hint and next buttons stay in view,
+  and the market panel stays on screen on narrow phones. iPad portrait is
+  unchanged; on iPad landscape the market clock picture is capped at 300 px
+  so the panel fits. The city panel is narrower on phone landscape so it
+  does not cover the house number badges, and the key-help row hides only
+  on phone landscape — desktop keeps it.
+
+## 2026-12-20 — Fit daily and lesson dialog items on short frames
+
+- Daily practice and lesson review dialogs now fit phone portrait, phone
+  landscape and tablet landscape without scrolling inside the item frame; the
+  English listen button keeps a 44 px touch target at every size.
+
+## 2026-12-19 — Spelling, sentence-builder, sentence match and true/false fit low frames
+
+- The four light-overflow kinds go compact on low frames (45 px tiles and
+  blank slots, 64 px match cards, two-column gloss; phone landscape one
+  column with the cue and listen rows given to the board), so asking and
+  solved states fit the asking panel without inner scrolling at six
+  frames, including the sentence-builder sideways overflow on long
+  sentences. iPad portrait keeps the regular sizes. A new no-scroll spec
+  measures all four kinds. CEC order-words shares this CSS and still
+  scrolls inside its item by 80–110 px on phone landscape.
+
 ## 2026-12-19 — Value-check drawings load only when a lesson can play them
 
 - The workbook value-check scene drawings moved behind a dynamic import: lessons
