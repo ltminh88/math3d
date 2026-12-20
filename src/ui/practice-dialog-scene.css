@@ -187,3 +187,13 @@
     max-height: 38vh;
   }
 }
+
+/* Shorter tablets held upright (iPad 9.7 768x1024, iPad 10.2 810x1080): the 38vh
+   picture is still 389-410 px there and an area-counting item ran the dialog 18-94 px
+   past the frame. The picture caps at what the frame leaves after the steps; taller
+   tablets (834x1194 and up) keep 38vh. Placed after the 38vh rule, which it narrows. */
+@media (min-width: 701px) and (max-width: 999px) and (min-height: 901px) and (max-height: 1100px) {
+  #dialog-content:has(> .daily-scene:not(:empty)) .daily-scene svg.dialog-scene {
+    max-height: min(38vh, calc(100dvh - 740px));
+  }
+}

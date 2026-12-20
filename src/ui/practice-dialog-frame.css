@@ -116,3 +116,14 @@
     max-width: none;
   }
 }
+
+/* Shorter tablets held sideways (iPad mini 1133x744, iPad 9.7 1024x768): a number-pad
+   item with a wrong answer and the hint open scrolled the dialog by 22-46 px. As on
+   upright phones the eyebrow (the title carries the count) and the badge (announced)
+   give way; touch only, so desktop windows keep them, and taller tablets do too. */
+@media (min-width: 1000px) and (max-height: 800px) and (pointer: coarse) {
+  #dialog-content:has(> .daily-steps) > .dialog-eyebrow,
+  #dialog-content:has(> .daily-steps) > .daily-badge {
+    display: none;
+  }
+}
