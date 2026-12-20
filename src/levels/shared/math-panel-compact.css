@@ -136,19 +136,22 @@
   .level-layer .workshop-svg {
     max-height: 150px;
   }
+  /* Key hints stay visible with a fine pointer (a short desktop window still has a
+     keyboard); each level sheet already hides them on coarse pointers, and phone
+     landscape hides them in math-panel-landscape-grid.css. Tighter margin only. */
   .level-layer
-    :is(
-      .forest-keys,
-      .city-keys,
-      .tower-keys,
-      .garden-keys,
-      .valley-keys,
-      .workshop-keys,
-      .cave-keys,
-      .market-keys,
-      .numberfort-keys
-    ) {
-    display: none;
+  :is(
+    .forest-keys,
+    .city-keys,
+    .tower-keys,
+    .garden-keys,
+    .valley-keys,
+    .workshop-keys,
+    .cave-keys,
+    .market-keys,
+    .numberfort-keys
+  ) {
+    margin-top: 4px;
   }
 }
 

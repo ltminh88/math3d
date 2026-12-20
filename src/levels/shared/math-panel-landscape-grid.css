@@ -190,12 +190,38 @@
   .level-layer .workshop-svg {
     max-height: 120px;
   }
-  /* A tall garden round overflowed by 5 px at 740x360; tighter title/pots margins
-     give the headroom back without touching text or target sizes. */
+  /* Phone landscape has no room for the key-help row (and no keyboard on the phone
+     itself); taller frames keep it for fine pointers. */
+  .level-layer
+  :is(
+    .forest-keys,
+    .city-keys,
+    .tower-keys,
+    .garden-keys,
+    .valley-keys,
+    .workshop-keys,
+    .cave-keys,
+    .market-keys,
+    .numberfort-keys
+  ) {
+    display: none;
+  }
+  /* A tall garden round overflowed by 5 px at 740x360 even after tighter title/pots
+     margins; the left column (title, pots, hint, feedback) plus the next row must fit
+     360 px, so its vertical margins go to near zero. Text and targets unchanged. */
   .level-layer .garden-kind {
-    margin-bottom: 2px;
+    margin-bottom: 0;
   }
   .level-layer .garden-pots {
-    margin-bottom: 4px;
+    margin-bottom: 0;
+  }
+  .level-layer .garden-panel .hint-area {
+    margin-top: 4px;
+  }
+  .level-layer .garden-panel .feedback {
+    margin-top: 4px;
+  }
+  .level-layer .garden-next {
+    margin-top: 4px;
   }
 }
