@@ -1,0 +1,200 @@
+/* Read-and-answer and picture fill on a low, narrow frame (a phone in
+   either orientation, a short desktop window): the panel is far shorter
+   than the full screen, so both cards go compact, like the other kinds,
+   and every state (asking, after a wrong tap, solved or revealed with
+   the gloss) fits without scrolling. Choice cells and the prompt picture
+   stay at least 64 px, every other button at least 44 px, and no text
+   goes under 13 px. A tall frame (tablet in portrait) and a wide,
+   tall-enough one (tablet in landscape) keep the regular size: there is
+   room, and shrinking there only makes it worse. Loaded after the shared
+   widget sheets and the phone-landscape sheet. */
+@media (max-height: 799px), (max-height: 900px) and (max-width: 999px) {
+  .english-panel--asking
+    .english-run:has(
+      .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    ) {
+    gap: 6px;
+    padding: 8px 12px;
+  }
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"]) {
+    gap: 6px;
+  }
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    .english-cue {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  /* The line speaker sits in its own corner so a long line wraps beside
+     it instead of pushing it onto a row of its own. */
+  .english-panel--asking .english-read-line {
+    position: relative;
+    min-height: 44px;
+    margin-bottom: 4px;
+    padding-right: 52px;
+    font-size: 18px;
+    line-height: 1.3;
+  }
+  .english-panel--asking .english-read-line .english-line-speaker {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    .english-question {
+    font-size: 20px;
+    line-height: 1.25;
+  }
+  .english-panel--asking .english-widget[data-kind="fill-pattern"] .english-prompt {
+    font-size: 24px;
+    line-height: 1.25;
+  }
+  /* The prompt picture keeps its 64 px floor in both directions. */
+  .english-panel--asking .english-fill__picture {
+    min-height: 64px;
+  }
+  .english-panel--asking .english-fill__picture img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+  }
+  .english-panel--asking .english-fill__picture .english-picture-emoji {
+    font-size: 64px;
+    line-height: 1;
+  }
+  /* Three short choices share one row of 64 px cells instead of wrapping
+     to a second row the low panel has no room for. */
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    .english-choice-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    .english-choice-grid
+    .kit-button {
+    min-height: 64px;
+    padding: 6px 8px;
+    font-size: 18px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  /* The gloss pairs join into wrapped lines instead of one line each. */
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    > .english-gloss {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    .english-gloss__line {
+    display: inline;
+  }
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    .english-gloss__line
+    + .english-gloss__line::before {
+    content: " · ";
+  }
+}
+
+/* Phone landscape: the docked panel is only ~340 px tall, so the card
+   goes two columns — the text (or the picture and sentence) on the left,
+   the choices stacked on the right — instead of one tall column whose
+   choices slide under the feedback and footer. The gloss stays one
+   wrapped line under both columns. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px 8px;
+  }
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    .english-cue {
+    grid-column: 1;
+    text-align: left;
+  }
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    > .english-listen {
+    grid-column: 2;
+  }
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    > :is(.english-widget__body, .english-gloss) {
+    grid-column: 1 / -1;
+    /* The phone-landscape sheet pins the body to the first rows for the
+       two-column kinds; here the cue row comes first. */
+    grid-row: auto;
+  }
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    > .english-widget__body {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: 2px 12px;
+  }
+  /* Picture fill's choices are longer words than a reading's, so its
+     choice column takes the wider share. */
+  .english-panel--asking .english-widget[data-kind="fill-pattern"] > .english-widget__body {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    .english-widget__body
+    > * {
+    grid-column: 1;
+    min-width: 0;
+  }
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    .english-widget__body
+    > .english-choice-grid {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    /* Two 64 px cells over one wide cell: three stacked cells are taller
+       than the item row once the cue and gloss take their lines. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .english-panel--asking .english-read-line {
+    margin-bottom: 2px;
+    font-size: 17px;
+    line-height: 1.25;
+  }
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    .english-cue {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    > .english-gloss {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    .english-question {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  .english-panel--asking .english-widget[data-kind="fill-pattern"] .english-prompt {
+    font-size: 22px;
+  }
+  .english-panel--asking
+    .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    .english-choice-grid
+    .kit-button {
+    padding: 4px;
+    font-size: 16px;
+  }
+}

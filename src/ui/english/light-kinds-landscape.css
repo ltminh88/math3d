@@ -1,0 +1,175 @@
+/* Phone-landscape fit for the light-overflow kinds: one column, the cue
+   and listen button give their rows to the board, and a solved gloss
+   sits beside the board or instead of the emptied bank. Every rule is
+   scoped to the asking panel, so daily practice keeps its layout. */
+
+@media (max-height: 520px) {
+  /* The cue gives its line to the board; true/false keeps it until solved. */
+  .english-panel--asking .english-widget[data-kind="order-words"] .english-cue,
+  .english-panel--asking .english-widget[data-kind="sentence-builder"] .english-cue,
+  .english-panel--asking .english-widget[data-kind="match-pairs"] .english-cue,
+  .english-panel--asking
+    .english-widget[data-kind="true-false"]:has(.english-gloss:not([hidden]))
+    .english-cue {
+    display: none;
+  }
+
+  /* One column: the body takes the whole frame. */
+  .english-panel--asking .english-widget[data-kind="order-words"],
+  .english-panel--asking .english-widget[data-kind="sentence-builder"],
+  .english-panel--asking .english-widget[data-kind="match-pairs"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .english-panel--asking .english-widget[data-kind="order-words"] > .english-widget__body,
+  .english-panel--asking .english-widget[data-kind="sentence-builder"] > .english-widget__body,
+  .english-panel--asking .english-widget[data-kind="match-pairs"] > .english-widget__body {
+    grid-column: 1;
+  }
+
+  /* Spelling: picture beside the slots, bank and check rows. */
+  .english-panel--asking .english-widget[data-kind="order-words"] .english-widget__body {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    align-items: center;
+    gap: 2px 10px;
+  }
+
+  .english-panel--asking .english-widget[data-kind="order-words"] .english-spell__picture {
+    grid-row: 1 / span 3;
+  }
+
+  .english-panel--asking .english-widget[data-kind="order-words"] .english-slots {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .english-panel--asking .english-widget[data-kind="order-words"] .english-bank {
+    width: 100%;
+    gap: 4px;
+    justify-content: flex-start;
+  }
+
+  .english-panel--asking .english-spell .english-bank .english-tile {
+    flex: 0 0 44px;
+    padding-inline: 0;
+  }
+
+  /* Sentence-builder: slots on their own row, bank and check beside each other. */
+  .english-panel--asking .english-widget[data-kind="sentence-builder"] .english-widget__body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 12px;
+  }
+
+  .english-panel--asking .english-widget[data-kind="sentence-builder"] .english-sb-slots {
+    flex-basis: 100%;
+  }
+
+  /* Solved spelling and sentence-builder: the empty bank and check give
+     way to the gloss. */
+  .english-panel--asking
+    .english-widget[data-kind="order-words"]:has(.english-gloss:not([hidden]))
+    .english-bank,
+  .english-panel--asking
+    .english-widget[data-kind="order-words"]:has(.english-gloss:not([hidden]))
+    .english-check,
+  .english-panel--asking
+    .english-widget[data-kind="sentence-builder"]:has(.english-gloss:not([hidden]))
+    .english-bank,
+  .english-panel--asking
+    .english-widget[data-kind="sentence-builder"]:has(.english-gloss:not([hidden]))
+    .english-sb-check,
+  .english-panel--asking
+    .english-widget[data-kind="sentence-builder"]:has(.english-gloss:not([hidden]))
+    .english-sb-status {
+    display: none;
+  }
+
+  /* Sentence match: 64 px cards, no listen row, gloss beside the board. */
+  .english-panel--asking .english-widget[data-kind="match-pairs"] .english-listen {
+    display: none;
+  }
+
+  .english-panel--asking .english-widget[data-kind="match-pairs"] .english-pair-columns {
+    gap: 4px 10px;
+  }
+
+  .english-panel--asking .english-pair-columns--sentences .english-pair-column {
+    gap: 4px;
+  }
+
+  .english-panel--asking .english-pair-columns--sentences .english-pair-column .kit-button {
+    height: 64px;
+    padding: 2px 6px;
+  }
+
+  .english-panel--asking .english-pair-columns--sentences .english-pair-word {
+    font-size: 12px;
+    line-height: 1.15;
+  }
+
+  .english-panel--asking
+    .english-pair-columns--sentences
+    .english-pair-picture
+    .english-picture-emoji {
+    font-size: 40px;
+    line-height: 1;
+  }
+
+  .english-panel--asking .english-pair-columns--sentences .english-pair-picture img {
+    width: 48px;
+    height: auto;
+  }
+
+  .english-panel--asking .english-widget[data-kind="match-pairs"] .english-gloss__line {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .english-panel--asking
+    .english-widget[data-kind="match-pairs"]:has(.english-gloss:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) 150px;
+    column-gap: 12px;
+    align-items: start;
+  }
+
+  .english-panel--asking
+    .english-widget[data-kind="match-pairs"]:has(.english-gloss:not([hidden]))
+    > .english-widget__body {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .english-panel--asking
+    .english-widget[data-kind="match-pairs"]:has(.english-gloss:not([hidden]))
+    > .english-gloss {
+    grid-column: 2;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  /* True/false: smaller pictures; the buttons keep their 80 px floor. */
+  .english-panel--asking
+    .english-widget[data-kind="true-false"]
+    .english-tf-pictures
+    .english-picture-emoji,
+  .english-panel--asking
+    .english-widget[data-kind="true-false"]
+    .english-tf-pictures[data-count="1"]
+    .english-picture-emoji {
+    font-size: 40px;
+  }
+
+  .english-panel--asking .english-tf-buttons .english-tf-choice {
+    font-size: 20px;
+  }
+
+  .english-panel--asking .english-tf-icon {
+    font-size: 28px;
+  }
+}

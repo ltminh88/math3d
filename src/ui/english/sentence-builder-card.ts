@@ -17,6 +17,8 @@ import {
 } from './english-widget-layout';
 import { helpPlacement, revealPlacement } from './word-tile-placement';
 import './sentence-builder-card.css';
+import './light-kinds-compact.css';
+import './light-kinds-landscape.css';
 
 /** The cards in a random order that is never already the sentence. */
 function shuffledCards(cards: readonly string[]): string[] {

@@ -1,0 +1,122 @@
+/* Math items in the daily and lesson dialog on phone-landscape frames:
+   skill steps and the table quiz go two-column inside the frame that
+   practice-dialog-frame.css lays out. Buttons stay at least 44 px. */
+@media (max-height: 520px) {
+  /* Math skill steps: the story on the left, the steps on the right; the
+     number pad goes two rows of six keys, as in the cave and city panels. */
+  #dialog-content .kit-step-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 6px 14px;
+    font-size: 16px;
+  }
+  #dialog-content .kit-step-card__story {
+    grid-column: 1;
+    line-height: 1.35;
+  }
+  #dialog-content .kit-step-card__steps {
+    grid-column: 2;
+    gap: 4px;
+  }
+  #dialog-content .kit-step-card button {
+    min-height: 44px;
+  }
+  #dialog-content .kit-step__prompt,
+  #dialog-content .kit-step__statement {
+    margin-bottom: 4px;
+  }
+  #dialog-content .kit-multi__option {
+    flex: 1 1 45%;
+    padding: 8px 12px;
+  }
+  #dialog-content .kit-step-card .kit-pad {
+    grid-template-columns: repeat(6, minmax(44px, 1fr));
+    gap: 6px;
+    max-width: none;
+  }
+  #dialog-content .kit-step-card .kit-pad__display {
+    min-height: 44px;
+  }
+  #dialog-content .kit-clock-setter {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: none;
+  }
+  #dialog-content .kit-clock-setter__face {
+    width: min(150px, 100%);
+  }
+
+  /* Math table quiz: the question on the left, the three answers on the
+     right, the hint explanation under both, scrolling inside itself if
+     it is still too tall. */
+  #dialog-content:has(> .answers):has(> .daily-leave) {
+    grid-template-rows: auto auto auto auto auto minmax(0, 1fr) auto auto;
+  }
+  #dialog-content:has(> .answers):has(> .daily-leave) > .question-intro,
+  #dialog-content:has(> .answers):has(> .daily-leave) > .quiz-word-story {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 0;
+    text-align: left;
+  }
+  #dialog-content:has(> .answers):has(> .daily-leave) > .quiz-word-ask {
+    grid-column: 1;
+    grid-row: 4;
+    margin: 0;
+    text-align: left;
+  }
+  #dialog-content:has(> .answers):has(> .daily-leave) > .equation {
+    grid-column: 1;
+    grid-row: 4;
+    margin: 0;
+    font-size: 40px;
+    text-align: left;
+  }
+  #dialog-content:has(> .answers):has(> .daily-leave) > .answers {
+    grid-column: 2;
+    grid-row: 3 / span 3;
+    gap: 8px;
+    align-self: center;
+  }
+  #dialog-content .answers .answer {
+    min-height: 64px;
+    padding: 8px 5px;
+  }
+  #dialog-content:has(> .answers):has(> .daily-leave) > #feedback {
+    grid-column: 1;
+    grid-row: 5;
+  }
+  #dialog-content:has(> .answers):has(> .daily-leave) > #hint-area {
+    grid-column: 1 / -1;
+    grid-row: 6;
+    min-height: 0;
+    overflow-y: auto;
+    margin: 0;
+    padding: 6px 10px;
+  }
+  #dialog-content .hint-area > p {
+    margin-bottom: 4px;
+  }
+  #dialog-content:has(> .answers):has(> .daily-leave) > .quiz-footer {
+    grid-column: 1;
+    grid-row: 7;
+    margin: 0;
+  }
+  #dialog-content:has(> .answers):has(> .daily-leave) > .daily-leave {
+    grid-column: 2;
+    grid-row: 7;
+    justify-self: end;
+    margin: 0;
+  }
+  #dialog-content:has(> .answers):has(> .daily-leave) > #next-question {
+    grid-column: 1 / -1;
+    grid-row: 8;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 18px;
+  }
+  #dialog-content #hint {
+    min-height: 44px;
+  }
+}
