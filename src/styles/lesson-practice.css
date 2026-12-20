@@ -63,7 +63,7 @@
   padding: 4px 0 8px;
 }
 
-#dialog-content .lesson-row {
+.lesson-row {
   display: flex;
   align-items: center;
   gap: 10px;
