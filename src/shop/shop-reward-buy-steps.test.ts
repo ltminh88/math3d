@@ -81,7 +81,7 @@ describe('real-reward buy PIN gate', () => {
   it('cancel clears the set-PIN step', async () => {
     const { pin, store } = setup();
     const step = await rewardBuyStep(store, 'cancel', reward, pin);
-    expect(step?.patch.pinNeededFor).toBeUndefined();
+    expect(step?.patch).toHaveProperty('pinNeededFor', undefined);
     expect(step?.patch.confirming).toBeUndefined();
   });
 });
@@ -105,7 +105,7 @@ describe('setting the PIN from the buy step', () => {
   }
 
   it('the set-PIN button opens the keypad; setting twice returns to the reward card', async () => {
-    const { pin, store } = setup();
+    const { pin, store, purchaseReward } = setup();
     const ctx = { store, pin };
     let { view } = await act(ctx, base, 'pin-set-for-buy');
     expect(view.pin?.purpose).toBe('set');
@@ -118,6 +118,7 @@ describe('setting the PIN from the buy step', () => {
     expect(view.pin).toBeUndefined();
     expect(view.pinNeededFor).toBeUndefined();
     expect(view.message).toBe('Đã lưu mã PIN mới.');
+    expect(purchaseReward).not.toHaveBeenCalled();
     // And now the buy ask works normally.
     const step = await rewardBuyStep(store, 'ask', reward, pin);
     expect(step?.patch.confirming).toBe(reward.id);
@@ -132,5 +133,16 @@ describe('setting the PIN from the buy step', () => {
     expect(view.pin).toBeUndefined();
     expect(view.pinNeededFor).toBeUndefined();
     expect(focus).toContain(reward.id);
+  });
+
+  it('the set-PIN button with a PIN already set returns to the card, PIN untouched', async () => {
+    const { pin, store, purchaseReward } = setup();
+    pin.set('0582');
+    const { view, focus } = await act({ store, pin }, base, 'pin-set-for-buy');
+    expect(view.pin).toBeUndefined();
+    expect(view.pinNeededFor).toBeUndefined();
+    expect(focus).toBe(`[data-card="${reward.id}"] .shop-action`);
+    expect(pin.verify('0582').result).toBe('ok');
+    expect(purchaseReward).not.toHaveBeenCalled();
   });
 });
