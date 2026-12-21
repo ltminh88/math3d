@@ -32,7 +32,9 @@ async function buyGift(page: Page, press: Press): Promise<void> {
   await press(card.locator('[data-action="ask"]'));
   // No parent PIN yet: a parent sets one (twice) before the buy, then ask again.
   await press(card.locator('[data-action="pin-set-for-buy"]'));
+  await expect(title(page)).toHaveText('Đặt mã PIN phụ huynh mới (4 số)');
   await typePin(page, press, PIN);
+  await expect(title(page)).toHaveText('Nhập lại mã PIN mới');
   await typePin(page, press, PIN);
   await press(card.locator('[data-action="ask"]'));
   await press(card.locator('[data-action="buy"]'));
