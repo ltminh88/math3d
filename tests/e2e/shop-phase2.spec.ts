@@ -69,6 +69,13 @@ test('a real reward buys with E, shows the parent card, and the week is used up'
   await expect(page.locator('#shop-wallet')).toContainText('5000 xu E');
 
   await card(page, 'reward-gift-20k').locator('[data-action="ask"]').click();
+  // No parent PIN yet: a parent sets one (twice) before the buy, then ask again.
+  await card(page, 'reward-gift-20k').locator('[data-action="pin-set-for-buy"]').click();
+  for (let round = 0; round < 2; round++) {
+    for (const digit of '0582') await page.locator(`.pin-key[data-digit="${digit}"]`).click();
+    await page.locator('[data-action="pin-ok"]').click();
+  }
+  await card(page, 'reward-gift-20k').locator('[data-action="ask"]').click();
   await card(page, 'reward-gift-20k').locator('[data-action="buy"]').click();
   const parentCard = page.locator('.reward-parent-card');
   await expect(parentCard).toContainText('Cho bố mẹ xem nhé!');

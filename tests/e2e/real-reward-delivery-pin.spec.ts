@@ -30,6 +30,11 @@ async function openRewards(page: Page, press: Press, opener = '#open-shop'): Pro
 async function buyGift(page: Page, press: Press): Promise<void> {
   const card = page.locator(`[data-card="${GIFT}"]`);
   await press(card.locator('[data-action="ask"]'));
+  // No parent PIN yet: a parent sets one (twice) before the buy, then ask again.
+  await press(card.locator('[data-action="pin-set-for-buy"]'));
+  await typePin(page, press, PIN);
+  await typePin(page, press, PIN);
+  await press(card.locator('[data-action="ask"]'));
   await press(card.locator('[data-action="buy"]'));
   await expect(page.locator('.gifts-card .gift-row')).toHaveCount(1);
 }
@@ -65,11 +70,9 @@ test('a gift goes to Đã trao then Đã dùng xong behind the PIN, and stays af
   await expect(giftRow(page)).toHaveAttribute('data-status', 'pending');
   await expect(giftRow(page)).toContainText('Chờ trao');
 
-  // First step: no PIN yet, so the parent sets one (twice), then the step runs.
+  // First step: the PIN set before buying is entered to confirm the step.
   await press(giftRow(page).locator('[data-action="gift-advance"]'));
-  await expect(title(page)).toHaveText('Đặt mã PIN phụ huynh mới (4 số)');
-  await typePin(page, press, PIN);
-  await expect(title(page)).toHaveText('Nhập lại mã PIN mới');
+  await expect(title(page)).toHaveText('Nhập mã PIN phụ huynh');
   await typePin(page, press, PIN);
   await expect(status(page)).toContainText('Đã trao');
   await expect(giftRow(page)).toHaveAttribute('data-status', 'given');
@@ -126,7 +129,6 @@ test('five wrong PINs lock past a reload; forgot PIN resets it and both children
   await openRewards(page, press);
   await buyGift(page, press);
   await press(giftRow(page).locator('[data-action="gift-advance"]'));
-  await typePin(page, press, PIN);
   await typePin(page, press, PIN);
   await expect(giftRow(page)).toHaveAttribute('data-status', 'given');
 
