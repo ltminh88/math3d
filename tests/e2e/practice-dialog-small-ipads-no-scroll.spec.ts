@@ -364,9 +364,7 @@ test('practice dialog fits smaller iPad frames without inner scrolling', async (
       if (hasScene && steps.some((step) => step.kind === 'number')) {
         const label = `lesson scene ${state?.skillId}`;
         await checkFrames(page, `${label} asking`);
-        await page.locator('.daily-hint').tap();
-        await expect(page.locator('.daily-hint-area')).toBeVisible();
-        await checkFrames(page, `${label} hint`);
+        await checkWrongWithHint(page, label, steps);
         // The roomier frames keep the picture's tall caps: 38vh upright,
         // the sideways cap the tablet layout already had.
         await page.setViewportSize(ROOMY[0]);
