@@ -14,6 +14,7 @@ import {
   waitForStoreBoot,
 } from './legacy-live-save-fixtures';
 import { solveSetClock } from './lesson-walkthrough-helpers';
+import { pinProfileUuid } from './pin-profile-uuid';
 import { readTableQuestionAnswer } from './table-question-parser';
 
 test.use({ locale: 'vi-VN' });
@@ -175,6 +176,10 @@ test('scene items in the lesson dialog fit every frame without scrolling', async
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
 
+  await page.addInitScript((startMs) => {
+    Date.now = () => startMs;
+  }, new Date(2026, 10, 21, 8, 0, 0).getTime());
+  await pinProfileUuid(page, '00000000-0000-4000-8000-000000000808');
   await page.setViewportSize(HOME);
   await page.goto('/');
   await waitForStoreBoot(page, { timeout: 120_000 });
