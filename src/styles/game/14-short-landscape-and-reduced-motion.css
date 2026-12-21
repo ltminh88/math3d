@@ -7,14 +7,23 @@
     bottom: auto;
     transform: translateY(-50%);
     width: 380px;
-    padding: 18px 22px 14px;
+    padding: 12px 22px 10px;
   }
   .welcome h1 {
     font-size: 34px;
   }
   .welcome > p {
     font-size: 13px;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
+  }
+  /* At 740x360 the settled card ran 8 px past the top and the bottom of the frame,
+     the lower play button partly off screen: tighter card padding and shorter play
+     buttons (still 56 px tall) give the room back. */
+  .welcome .avatar-options {
+    margin-bottom: 8px;
+  }
+  .welcome .play-button {
+    padding-block: 12px;
   }
   .chapter,
   .choose-label,
