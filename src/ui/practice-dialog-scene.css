@@ -87,6 +87,15 @@
   }
 }
 
+/* Shorter upright phones (375x667, 390x664): 24dvh is still about 160 px there, and an
+   area-counting picture with its hint open scrolled the dialog by 37-39 px. The picture
+   caps lower on these frames only; 360x740 and taller keep 24dvh. */
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 699px) {
+  #dialog-content .daily-scene svg.dialog-scene {
+    max-height: 17dvh;
+  }
+}
+
 /* Phone landscape: the steps column widens so the six-key pad rows fit
    inside it instead of scrolling sideways; the picture column narrows. */
 @media (max-height: 520px) {
