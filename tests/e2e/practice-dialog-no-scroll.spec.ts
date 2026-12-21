@@ -24,6 +24,8 @@ test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
 const FRAMES = [
   { width: 412, height: 839 },
   { width: 360, height: 740 },
+  { width: 375, height: 667 },
+  { width: 390, height: 664 },
   { width: 844, height: 390 },
   { width: 740, height: 360 },
   { width: 1194, height: 834 },
