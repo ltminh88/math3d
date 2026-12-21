@@ -99,11 +99,14 @@ export function setQuestCollapsed(collapsed: boolean): void {
   appSettings.update({ questCollapsed: collapsed });
 }
 
-/** Wires the toggle and restores the collapsed state (always collapsed on narrow screens). */
+/** Screens where the HUD column has no room for the open quest card: narrow, or a phone on its side. */
+const FOLDED_QUEST_SCREENS = '(max-width: 700px), (max-height: 620px) and (orientation: landscape)';
+
+/** Wires the toggle and restores the collapsed state (always collapsed on small screens). */
 export function initQuestCard(): void {
   byId('quest-toggle').onclick = () =>
     setQuestCollapsed(!byId('quest-card').classList.contains('collapsed'));
-  if (appSettings.get().questCollapsed || matchMedia('(max-width: 700px)').matches) {
+  if (appSettings.get().questCollapsed || matchMedia(FOLDED_QUEST_SCREENS).matches) {
     setQuestCollapsed(true);
   }
 }
