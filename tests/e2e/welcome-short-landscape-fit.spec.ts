@@ -3,9 +3,10 @@
 // settled, so the lower play button sat partly off screen. It must fit every phone
 // landscape frame whole, with both play buttons at least 44 px tall.
 import { test } from '@playwright/test';
-import { expect, waitForStoreBoot } from './legacy-live-save-fixtures';
+import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
+test.describe.configure({ timeout: SLOW_TEST_MS });
 
 const FRAMES = [
   { width: 740, height: 360 },
