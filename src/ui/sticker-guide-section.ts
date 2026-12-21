@@ -25,8 +25,9 @@ export function wireStickerGuideSection(): void {
 
 /**
  * The quest card's "Sổ dán hình" button, in the card's bottom row so it stays visible when
- * the card is collapsed. Called at the end of the quest chain's render (both branches); the
- * guard keeps the repeated render from adding a second button.
+ * the card is collapsed, except on a phone held sideways, where the folded card keeps only its
+ * heading line. Called at the end of the quest chain's render (both branches); the guard keeps
+ * the repeated render from adding a second button.
  */
 export function wireStickerBookButton(): void {
   if (document.getElementById('sticker-book-button')) return;

@@ -39,6 +39,8 @@ for (const frame of FRAMES) {
     await startPlaying(page);
     await expect(page.locator('#quest-card')).toHaveClass(/collapsed/);
     await expect(page.locator('#quest-toggle')).toBeVisible();
+    await expect(page.locator('#quest-title')).toBeHidden();
+    await expect(page.locator('#sticker-book-button')).toBeHidden();
     const problems: string[] = [];
     for (const id of ['open-daily', 'open-lesson']) {
       const m = await reachable(page, id);
