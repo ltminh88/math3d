@@ -39,6 +39,12 @@
   .quest-card p {
     display: none;
   }
+  /* Folded, the card keeps only its heading line so both practice buttons fit below it;
+     the title, progress and sticker book button come back when the child opens it. */
+  .quest-card.collapsed h2,
+  .quest-card.collapsed .quest-bottom {
+    display: none;
+  }
   .minimap {
     width: 96px;
     height: 96px;
