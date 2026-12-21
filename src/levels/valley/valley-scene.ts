@@ -9,6 +9,7 @@ import '../shared/level-zoom.css';
 import { ValleyBoardViews } from './valley-board-views';
 import { ValleyCamera } from './valley-camera';
 import { showValleyCelebration } from './valley-celebration';
+import { coverFor } from './valley-cover';
 import { buildValleyDiorama } from './valley-diorama-builder';
 import { ValleyGardenStonesView } from './valley-garden-stones-view';
 import { listenValleyKeys } from './valley-input';
@@ -77,13 +78,11 @@ function start(ctx: LevelContext): LevelSession {
     const box = (done ?? panel.panel).getBoundingClientRect();
     const canvas = ctx.canvas.getBoundingClientRect();
     const shown = !!done || !panel.panel.hidden;
-    const wide = shown && box.width < canvas.width * 0.6 && box.top < canvas.top + 140;
     const guide = panel.guide.getBoundingClientRect();
     camera.setArea({
       ...size,
       coverTop: Math.max(0, guide.bottom - canvas.top + 4),
-      coverRight: wide ? canvas.right - box.left + 8 : 0,
-      coverBottom: shown && !wide ? canvas.bottom - box.top + 8 : 0,
+      ...coverFor(box, canvas, shown, !!done),
     });
   };
 
