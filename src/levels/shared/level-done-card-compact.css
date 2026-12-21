@@ -1,0 +1,120 @@
+/* Maths done cards on phones: the whole card, back button included, fits
+   one screen without scrolling (the island card got the same treatment in
+   its own sheet). The per-level sheets cap these cards at 56-62% height
+   with overflow auto, which hid the back button below a scroll on every
+   phone size, and forest/market had no cap at all and overflowed short
+   landscape. Compact medal, title, stars and lines here; iPad sizes keep
+   the roomy card. Selectors carry .level-layer so they win over the
+   per-level sheets regardless of load order. */
+.field-panel--done .field-eyebrow {
+  font-size: 13px;
+}
+@media (max-width: 760px), (max-height: 520px) and (max-width: 1000px) {
+  .level-layer
+    > :is(
+      .forest-done,
+      .city-done,
+      .tower-done,
+      .garden-done,
+      .valley-done,
+      .workshop-done,
+      .cave-done,
+      .market-done,
+      .numberfort-done
+    ) {
+    max-height: calc(100% - 24px);
+    padding: 14px 16px;
+    & .completion-medal {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 6px;
+      border-width: 5px;
+      font-size: 26px;
+    }
+    & h2 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      line-height: 1.15;
+    }
+    & [class$="-stars"] {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+    & [class$="-stage-line"] {
+      margin: 2px 0 0;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    & [class$="-done__line"] {
+      margin: 6px 0 0;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    & .completion-rewards {
+      margin: 6px 0 0;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+    & .primary {
+      min-height: 46px;
+      margin-top: 10px;
+      padding: 8px 16px;
+    }
+  }
+  .field-panel--done {
+    padding: 12px 14px;
+    & .field-stars {
+      margin: 4px 0;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+    & .field-prompt {
+      font-size: 20px;
+    }
+    & .field-tip {
+      margin-bottom: 6px;
+    }
+  }
+}
+/* Short landscape (phone sideways): tighter again so the card fits 360 px. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  .level-layer
+    > :is(
+      .forest-done,
+      .city-done,
+      .tower-done,
+      .garden-done,
+      .valley-done,
+      .workshop-done,
+      .cave-done,
+      .market-done,
+      .numberfort-done
+    ) {
+    padding: 10px 14px;
+    & .completion-medal {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 4px;
+      font-size: 20px;
+    }
+    & h2 {
+      font-size: 20px;
+    }
+    & [class$="-stars"] {
+      font-size: 18px;
+    }
+    & [class$="-done__line"] {
+      margin-top: 4px;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    & .completion-rewards {
+      margin-top: 4px;
+      font-size: 15px;
+    }
+    & .primary {
+      margin-top: 8px;
+    }
+  }
+}
