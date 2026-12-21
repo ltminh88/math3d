@@ -101,4 +101,10 @@
     position: absolute;
     inset: -4px 0;
   }
+  /* The toolbar's help button is a 44 px icon button, but on narrow upright phones the
+     toolbar squeezed it to 39-42 px wide while the labelled buttons beside it wrap to two
+     lines anyway. It keeps its width; the labelled buttons give up the few px. */
+  .toolbar #help {
+    flex-shrink: 0;
+  }
 }
