@@ -32,6 +32,7 @@ const GIFT_ACTIONS = new Set([
   'gift-history',
   'gift-back',
   'gift-advance',
+  'pin-set-for-buy',
   'pin-change',
   'digit',
   'pin-erase',
@@ -68,7 +69,7 @@ const showPin = (
 
 /** After the keypad: back to the history or the shelf it was opened from. */
 const leavePin = (view: ShopView, message: string): GiftStep => ({
-  patch: { pin: undefined, forgotConfirm: false, message },
+  patch: { pin: undefined, forgotConfirm: false, pinNeededFor: undefined, message },
   focus: view.mode === 'gifts' ? HISTORY_TITLE : undefined,
 });
 
@@ -82,6 +83,12 @@ async function finish(
     return { ...leavePin(view, tgift('pinSaved')), focus: HISTORY_TITLE };
   // The shop never starts a plain confirmation; it belongs to the save-code import gate.
   if (intent.kind === 'confirm') return leavePin(view, pinWasSet ? tgift('pinSaved') : '');
+  // The first PIN is set: back to the reward card, where the child buys as usual.
+  if (intent.kind === 'set-for-buy')
+    return {
+      ...leavePin(view, pinWasSet ? tgift('pinSaved') : ''),
+      focus: `[data-card="${intent.rewardId}"] .shop-action`,
+    };
   const entry = ctx.store.getSnapshot().rewardLog?.find((e) => e.entryId === intent.entryId);
   const result = await ctx.store.advanceRewardEntry(intent.entryId, intent.from);
   const next = nextStatus(intent.from);
@@ -113,6 +120,16 @@ export async function runGiftAction(
       };
       return showPin(startPinEntry(intent, ctx.pin));
     }
+    case 'pin-set-for-buy': {
+      if (!data.item) return { patch: {} };
+      // A PIN appeared meanwhile (another tab): just return to the card to buy as usual.
+      if (ctx.pin.hasPin())
+        return {
+          patch: { pinNeededFor: undefined, message: '' },
+          focus: `[data-card="${data.item}"] .shop-action`,
+        };
+      return showPin(startPinEntry({ kind: 'set-for-buy', rewardId: data.item }, ctx.pin));
+    }
     case 'pin-change':
       return showPin(startPinEntry({ kind: 'change' }, ctx.pin));
     case 'digit':
@@ -127,8 +144,12 @@ export async function runGiftAction(
       if ('entry' in step) return showPin(step.entry);
       return finish(ctx, view, step.done, step.pinWasSet);
     }
-    case 'pin-cancel':
-      return leavePin(view, '');
+    case 'pin-cancel': {
+      const step = leavePin(view, '');
+      return pin?.intent.kind === 'set-for-buy'
+        ? { ...step, focus: `[data-card="${pin.intent.rewardId}"] .shop-action` }
+        : step;
+    }
     case 'pin-forgot':
       return { patch: { forgotConfirm: true, message: '' }, focus: PIN_TITLE };
     case 'pin-forgot-no':

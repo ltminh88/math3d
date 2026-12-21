@@ -11,6 +11,7 @@ import {
 } from './cosmetic-catalog';
 import { REAL_REWARDS, type RealReward, realRewardById } from './real-rewards';
 import { weekStartDayNumber } from './reward-week';
+import { tgift } from './shop-gift-strings';
 import { giftScreenHtml, giftsCardHtml, type ParentPinSummary } from './shop-gifts-markup';
 import type { PinEntry } from './shop-pin-entry-flow';
 import { itemState, rewardWeekState } from './shop-purchase-flow';
@@ -23,6 +24,8 @@ export interface ShopView {
   readonly tab: ShopTab;
   /** Item whose buy confirmation is showing. */
   readonly confirming: string | undefined;
+  /** Real reward whose card asks a parent to set a PIN before buying. */
+  readonly pinNeededFor?: string;
   readonly message: string;
   /** Reward just bought this visit: the parent card shows until the tab changes.
    * After a reload the stored week record shows the card instead (R221.3). */
@@ -82,6 +85,9 @@ function rewardCardActions(
       price: reward.price,
     });
     return `<p class="shop-confirm">${question}</p><div class="shop-confirm-actions">${action('buy', reward, tshop('confirmYes'), 'primary')}${action('cancel', reward, tshop('confirmNo'), 'text-button')}</div>`;
+  }
+  if (view.pinNeededFor === reward.id) {
+    return `<p class="shop-confirm">${tgift('pinNeeded')}</p><p class="shop-confirm">${tgift('pinNeededLine')}</p><div class="shop-confirm-actions">${action('pin-set-for-buy', reward, tgift('setPin'), 'primary')}${action('cancel', reward, tshop('confirmNo'), 'text-button')}</div>`;
   }
   return action('ask', reward, `${tshop('buy')} · ${tshop('priceE', { price: reward.price })}`);
 }

@@ -10,7 +10,9 @@ import type { RewardStatus } from '../store/reward-log';
 export type PinIntent =
   | { kind: 'advance'; entryId: string; from: RewardStatus }
   | { kind: 'change' }
-  | { kind: 'confirm' };
+  | { kind: 'confirm' }
+  /** Setting the first PIN so a real reward can be bought; no buy runs by itself. */
+  | { kind: 'set-for-buy'; rewardId: string };
 export type PinPurpose = 'set' | 'set-confirm' | 'verify' | 'change-old';
 export type PinNotice =
   | { kind: 'trivial' }

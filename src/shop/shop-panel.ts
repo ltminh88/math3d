@@ -73,13 +73,19 @@ function onTabKey(store: PanelStore, event: KeyboardEvent): void {
   const step = event.key === 'ArrowRight' ? 1 : -1;
   const index = SHOP_TABS.indexOf(view.tab);
   const tab = SHOP_TABS.at((index + step) % SHOP_TABS.length) as ShopTab;
-  setView(store, { tab, confirming: undefined, message: '', boughtReward: undefined });
+  setView(store, {
+    tab,
+    confirming: undefined,
+    pinNeededFor: undefined,
+    message: '',
+    boughtReward: undefined,
+  });
 }
 
 async function run(store: PanelStore, action: string, id: string): Promise<void> {
   const reward = realRewardById(id);
   if (reward) {
-    const step = await rewardBuyStep(store, action, reward);
+    const step = await rewardBuyStep(store, action, reward, appParentPin());
     return step && setView(store, step.patch, step.focus);
   }
   const item = cosmeticById(id);
@@ -123,6 +129,7 @@ function onClick(store: PanelStore, event: MouseEvent): void {
     setView(store, {
       tab: button.dataset.tab as ShopTab,
       confirming: undefined,
+      pinNeededFor: undefined,
       message: '',
       boughtReward: undefined,
     });
@@ -161,7 +168,13 @@ export function openShop(): void {
     showToast(tshop('unavailable'));
     return;
   }
-  view = { tab: view.tab, confirming: undefined, message: '', boughtReward: undefined };
+  view = {
+    tab: view.tab,
+    confirming: undefined,
+    pinNeededFor: undefined,
+    message: '',
+    boughtReward: undefined,
+  };
   // Pending quiz coins reach the wallet first, so the panel shows what the HUD shows.
   void flushProgress().then(() => render(store));
 }
