@@ -156,13 +156,15 @@ test('workshop fence sides keep a 44px hit band on small frames', async ({ page 
   }
 
   // A tap 20 px off the top side's line (away from the garden) still walks that side.
+  // Aim at the side's centre: shifting towards a corner lands inside the neighbouring
+  // side's hit band too (the bands overlap at corners), and that side is drawn later.
   await page.setViewportSize({ width: 740, height: 360 });
   await page.waitForTimeout(300);
   await page.locator('.workshop-fence').scrollIntoViewIfNeeded();
   const sides = await measureSides(page);
   const top = sides.find((s) => s.horizontal) as SideMeasure;
-  if (tap) await page.touchscreen.tap(top.cx - 40, top.cy - 20);
-  else await page.mouse.click(top.cx - 40, top.cy - 20);
+  if (tap) await page.touchscreen.tap(top.cx, top.cy - 20);
+  else await page.mouse.click(top.cx, top.cy - 20);
   await page.waitForTimeout(300);
   const walked = await page.locator('.workshop-fence').getAttribute('data-walked');
   expect(
