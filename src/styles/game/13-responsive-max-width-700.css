@@ -6,7 +6,7 @@
     padding: 14px var(--gutter);
   }
   .brand {
-    font-size: 10px;
+    font-size: 13px;
     letter-spacing: 1.5px;
     gap: 8px;
   }
@@ -63,7 +63,7 @@
     animation: none;
   }
   .chapter {
-    font-size: 10px;
+    font-size: 13px;
     letter-spacing: 1.4px;
   }
   .welcome h1 {
@@ -112,10 +112,33 @@
     width: min(250px, calc(100vw - 2 * var(--gutter) - 112px));
     gap: 8px;
   }
+  /* Folded (the phone default), the column narrows so the wider readable
+     VLM label clears its right edge; opened, the quest step names need the
+     full width again. The progress line stays on the folded card — it is
+     the child's next step — so the column reclaims the 24 px from spacing
+     instead (tighter gaps here and in the player/quest cards below), which
+     keeps the practice buttons clear of the wider label. */
+  .hud-left:has(> .quest-card.collapsed) {
+    width: min(222px, calc(100vw - 2 * var(--gutter) - 112px));
+    gap: 3px;
+  }
+  .quest-chapter {
+    margin: 0 0 2px;
+  }
+  .quest-stage {
+    margin-top: 0;
+  }
+  .quest-bottom {
+    margin-top: 6px;
+    gap: 4px;
+  }
   .player-card {
-    padding: 7px 8px 7px 7px;
+    padding: 5px 8px 5px 7px;
     gap: 8px;
     border-radius: 14px;
+  }
+  .xp-track {
+    margin: 3px 0 2px;
   }
   .avatar-face {
     width: 38px;
@@ -128,13 +151,13 @@
     gap: 5px;
   }
   .player-info small {
-    font-size: 10px;
+    font-size: 13px;
   }
   /* Shop Phase 2 (S5): the wallet stacks its two coins at every width (base
      rule in 05-hud-player-card-and-quest.css); here only the small-screen
      padding and sizes shrink. The name truncates with "…" rather than wrapping. */
   .wallet {
-    padding: 5px 8px 5px 6px;
+    padding: 3px 8px 3px 6px;
   }
   .wallet strong {
     font-size: 16px;
@@ -144,10 +167,11 @@
     height: 18px;
   }
   .quest-card {
-    padding: 10px 12px;
+    padding: 4px 12px;
     border-radius: 14px;
   }
   .quest-card h2 {
+    margin: 2px 0;
     font-size: 15px;
   }
   .quest-head .eyebrow {
@@ -155,17 +179,17 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: 9px;
+    font-size: 13px;
   }
   .quest-card p {
     font-size: 12px;
   }
   .quest-steps > span {
     height: 24px;
-    font-size: 10px;
+    font-size: 13px;
   }
   .quest-bottom {
-    font-size: 10px;
+    font-size: 13px;
   }
   .quest-bottom .reward {
     display: none;
@@ -245,7 +269,7 @@
     font-size: 12px;
   }
   .world-label small {
-    font-size: 9px;
+    font-size: 13px;
   }
   .region-label small {
     display: none;

@@ -155,3 +155,30 @@
     bottom: 210px;
   }
 }
+/* Tablet held sideways: the readable quest text made the card taller and
+   pushed the practice buttons over the joystick, so a press on the stick
+   hit a button instead. Tighten the left column's spacing (type sizes stay)
+   until it ends above the stick. */
+@media (pointer: coarse) and (min-width: 701px) and (max-height: 900px) {
+  .hud-left {
+    top: 72px;
+    gap: 8px;
+  }
+  .quest-card {
+    padding: 10px 14px;
+  }
+  .quest-card h2 {
+    margin: 4px 0;
+    font-size: 17px;
+  }
+  .quest-card p {
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .quest-steps > span {
+    height: 26px;
+  }
+  .quest-bottom {
+    margin-top: 6px;
+  }
+}
