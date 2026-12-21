@@ -81,6 +81,7 @@ export function giftHistoryHtml(
 /** What the PIN unlocks, in one line above the keypad. */
 function pinContext(snapshot: GameSnapshot, view: ShopView): string {
   const intent = view.pin?.intent;
+  if (intent?.kind === 'set-for-buy') return tgift('pinNeededLine');
   if (intent?.kind !== 'advance') return tgift('pinForChange');
   const entry = snapshot.rewardLog?.find((e) => e.entryId === intent.entryId);
   const next = nextStatus(intent.from);

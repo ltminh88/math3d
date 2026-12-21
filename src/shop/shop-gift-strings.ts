@@ -38,6 +38,8 @@ export const tgift = defineStrings('shop-gift', {
     pinSaved: 'Đã lưu mã PIN mới.',
     changePin: 'Đổi mã PIN',
     setPin: 'Đặt mã PIN',
+    pinNeeded: 'Nhờ bố mẹ đặt mã PIN',
+    pinNeededLine: 'Quà thật cần mã PIN của bố mẹ trước khi đổi.',
     forgotPin: 'Quên mã PIN (giữ 3 giây)',
     forgotTitle: 'Quên mã PIN',
     forgotQuestion:
@@ -83,6 +85,8 @@ export const tgift = defineStrings('shop-gift', {
     pinSaved: 'The new PIN is saved.',
     changePin: 'Change PIN',
     setPin: 'Set PIN',
+    pinNeeded: 'Ask a parent to set a PIN',
+    pinNeededLine: 'Real gifts need a parent PIN before you trade for one.',
     forgotPin: 'Forgot PIN (hold 3 seconds)',
     forgotTitle: 'Forgot PIN',
     forgotQuestion:
