@@ -1,6 +1,6 @@
 // Real-reward delivery with the parent PIN, by touch on phones and tablets: a bought gift
 // goes Chờ trao -> Đã trao -> Đã dùng xong, each step behind the device PIN (set twice before
-// buying; the buy itself needs a PIN on the device first). A wrong PIN changes nothing; five lock the keypad for 60 s, also after a reload.
+// the first buy). A wrong PIN changes nothing; five lock the keypad for 60 s, also after a reload.
 // "Quên mã PIN" (hold 3 s) resets it and leaves a line in both children's gift history.
 // Named outside the shop-* pattern on purpose: it runs on all four projects, touch included.
 import { type Page, test } from '@playwright/test';
