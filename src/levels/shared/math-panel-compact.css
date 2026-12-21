@@ -136,6 +136,13 @@
   .level-layer .workshop-svg {
     max-height: 150px;
   }
+  /* The fence sides' invisible hit stroke is in picture units, so it shrinks with
+     the capped picture: 40 units render as 30 px at 375x667 and 24 px at 740x360,
+     under the 44 px touch floor. 74 units keep the band at least 44 px at the
+     smallest picture scale; the drawn line does not change. */
+  .level-layer .ws-side__hit {
+    stroke-width: 74;
+  }
   /* Key hints stay visible with a fine pointer (a short desktop window still has a
      keyboard); each level sheet already hides them on coarse pointers, and phone
      landscape hides them in math-panel-landscape-grid.css. Tighter margin only. */
