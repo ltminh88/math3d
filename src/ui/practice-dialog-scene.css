@@ -92,7 +92,7 @@
    caps lower on these frames only; 360x740 and taller keep 24dvh. */
 @media (max-width: 700px) and (min-height: 521px) and (max-height: 699px) {
   #dialog-content .daily-scene svg.dialog-scene {
-    max-height: 18dvh;
+    max-height: 17dvh;
   }
 }
 
