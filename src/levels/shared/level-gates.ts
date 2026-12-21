@@ -36,6 +36,7 @@ import './math-panel-compact.css';
 import './math-panel-landscape.css';
 import './math-panel-landscape-grid.css';
 import './level-done-card-compact.css';
+import './math-panel-ipad.css';
 
 /** Reach of a gate from its centre (the player stands ~1.9 in front of the portal). */
 export const GATE_REACH = 2.6;
