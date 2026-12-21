@@ -149,3 +149,43 @@
     margin: 0;
   }
 }
+
+/* The same frames once feedback joins the hint, or the item is answered
+   with the hint still open: the heaviest scene items (a nine-step column
+   subtraction, the tier-3 area items, a radius item) still ran 7-80 px
+   past the frame and cut the hint, leave or next button off. The picture
+   caps lower only while feedback shows, so asking keeps its size, and
+   the done steps, hint and footer gaps tighten; nothing is hidden and
+   buttons and text keep their floors. */
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 799px) {
+  #dialog-content:has(> .daily-steps):has(> .feedback:not(:empty)) .daily-scene svg.dialog-scene {
+    max-height: 15dvh;
+  }
+  #dialog-content:has(> .daily-steps):has(> .feedback:not(:empty)) .kit-step-card__steps {
+    gap: 2px;
+  }
+  #dialog-content:has(> .daily-steps):has(> .feedback:not(:empty)) .kit-step--done {
+    line-height: 1.25;
+  }
+  #dialog-content:has(> .daily-steps):has(> .feedback:not(:empty)) > .daily-hint-area {
+    padding-block: 2px;
+  }
+  #dialog-content:has(> .daily-steps):has(> .feedback:not(:empty)) > .feedback {
+    margin: 0;
+  }
+  #dialog-content:has(> .daily-steps):has(> .feedback:not(:empty)) > .daily-footer {
+    margin: 2px 0;
+  }
+  #dialog-content:has(> .daily-steps):has(> .feedback:not(:empty)) > .daily-next {
+    margin-top: 4px;
+  }
+}
+
+/* The two shorter frames cap the picture lower still once feedback shows:
+   17dvh is about 113 px there and the answered column item needs the room
+   for its nine done steps. */
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 699px) {
+  #dialog-content:has(> .daily-steps):has(> .feedback:not(:empty)) .daily-scene svg.dialog-scene {
+    max-height: 12dvh;
+  }
+}
