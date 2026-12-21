@@ -85,6 +85,61 @@
     width: min(500px, calc(100% - 280px));
     grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
   }
+  /* The field plot is the 3D canvas left of the panel, not a card inside it: a
+     full-width dock leaves no canvas for the soil cells, and the tall guide
+     column pushes the plot below the frame. Dock the panel at its regular
+     width, spread the guide over the free canvas so it stays short, and put
+     the zoom group beside the leave button, clear of both. */
+  .level-layer .field-panel {
+    width: min(320px, calc(100% - 380px));
+  }
+  .level-layer .field-speech {
+    width: calc(100% - 368px);
+  }
+  .level-layer .field-speech p {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .level-layer .field-tool {
+    min-height: 45px;
+    padding: 6px 4px;
+    font-size: 13px;
+    line-height: 1.2;
+    gap: 4px;
+  }
+  /* The narrower dock wraps the prompt, tip and tool labels taller: tighten the
+     left column's margins and line heights so asking and wrong states fit the
+     360 px frame without scrolling. Text stays >= 13 px, tools stay >= 45 px. */
+  .level-layer .field-panel .field-eyebrow {
+    margin-bottom: 2px;
+  }
+  .level-layer .field-panel .field-dots {
+    margin-bottom: 4px;
+  }
+  .level-layer .field-panel .field-prompt {
+    margin-bottom: 4px;
+    font-size: 18px;
+    line-height: 1.15;
+  }
+  .level-layer .field-panel .field-tip {
+    margin-bottom: 6px;
+    line-height: 1.35;
+  }
+  .level-layer .field-panel .field-tools {
+    margin-bottom: 0;
+  }
+  .level-layer .field-panel .feedback {
+    margin-top: 4px;
+    line-height: 1.35;
+  }
+  .level-layer .field-panel .field-pad {
+    gap: 6px;
+  }
+  .level-layer:has(.field-panel) .level-zoom {
+    top: max(12px, env(safe-area-inset-top));
+    left: 204px;
+    bottom: auto;
+  }
   /* Valley keeps the stone board beside the panel: the corners and points a child
      taps are projected on the canvas, so a full-width dock covers their centres and
      the round cannot be played. A narrower panel (the six-key pad still fits its
