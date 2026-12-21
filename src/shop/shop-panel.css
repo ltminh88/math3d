@@ -1,4 +1,7 @@
 /* Shop panel inside the recovered dialog (recovered tokens, button classes and radii). */
+.shop-panel .dialog-eyebrow {
+  font-size: 13px;
+}
 .shop-wallet {
   display: inline-flex;
   align-items: center;
