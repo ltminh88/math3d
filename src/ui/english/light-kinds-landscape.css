@@ -27,8 +27,22 @@
     grid-column: 1;
   }
 
-  /* Spelling: picture beside the slots, bank and check rows. */
+  /* Sentence order has no picture: one column, so the slots keep a
+     full-width row instead of stacking in the picture column and
+     pushing the check button out of the frame. */
   .english-panel--asking .english-widget[data-kind="order-words"] .english-widget__body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .english-panel--asking .english-widget[data-kind="order-words"] .english-check {
+    align-self: center;
+    min-height: 45px;
+  }
+
+  /* Spelling: picture beside the slots, bank and check rows. */
+  .english-panel--asking .english-widget.english-spell .english-widget__body {
     display: grid;
     grid-template-columns: 52px minmax(0, 1fr);
     align-items: center;
