@@ -182,3 +182,65 @@
     max-height: 96px;
   }
 }
+
+/* Forest and tower fact-family rounds on phone landscape: the tall left column
+   (three-line prompt, house chips, four family blanks) stretched the pad over its
+   grid rows and pushed the hint button below the 360 px frame; solving then scrolled
+   the pad past the top. The pad keeps its natural height, the family column
+   tightens, and the hint/feedback rows compact; keys and buttons stay >= 44 px,
+   text stays >= 13 px. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  .level-layer :is(.forest-panel, .tower-panel) {
+    padding-block: 4px;
+  }
+  .level-layer :is(.forest-panel, .tower-panel) .kit-pad {
+    align-self: start;
+  }
+  .level-layer :is(.forest-panel, .tower-panel) .kit-pad__key {
+    min-height: 44px;
+  }
+  .level-layer :is(.forest-prompt, .tower-prompt) {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .level-layer :is(.forest-question, .tower-question) {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  .level-layer :is(.forest-house, .tower-house) {
+    gap: 6px;
+    margin: 2px 0 4px;
+  }
+  .level-layer :is(.forest-house, .tower-house) b {
+    min-width: 34px;
+    padding: 2px 6px;
+    font-size: 16px;
+  }
+  .level-layer :is(.forest-family, .tower-family) {
+    gap: 2px 12px;
+    margin-bottom: 2px;
+    font-size: 20px;
+    line-height: 1.25;
+  }
+  .level-layer :is(.forest-panel, .tower-panel) .hint-area {
+    margin-top: 4px;
+    padding: 4px 8px;
+    line-height: 1.3;
+  }
+  .level-layer :is(.forest-actions, .tower-panel .tower-hint-button) {
+    margin-top: 4px;
+  }
+  .level-layer :is(.forest-hint-button, .tower-hint-button) {
+    min-height: 45px;
+  }
+  .level-layer :is(.forest-panel, .tower-panel) .feedback {
+    margin-top: 4px;
+  }
+  .level-layer :is(.forest-next, .tower-next) {
+    margin-top: 4px;
+  }
+  .level-layer .tower-answers .answer {
+    min-height: 56px;
+  }
+}
