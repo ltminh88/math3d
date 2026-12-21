@@ -78,6 +78,7 @@ for (const viewport of [
     test('world dialogs: the frame stays, only the content scrolls', async ({ page }) => {
       await startPlaying(page);
       await expectPageLocked(page, 'world');
+      await page.locator('#quest-toggle').tap();
       const openers: [string, string][] = [
         ['sticker book', '#sticker-book-button'],
         ['lesson picker', '#open-lesson'],
