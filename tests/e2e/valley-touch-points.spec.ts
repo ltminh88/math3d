@@ -134,13 +134,28 @@ async function resizeAndSettle(page: Page, size: { width: number; height: number
     .toBe(true);
 }
 
+/** True when the guide strip and the round counter boxes overlap. */
+const guideOverlapsProgress = (page: Page) =>
+  page.evaluate(() => {
+    const guide = document.querySelector('.valley-guide')?.getBoundingClientRect();
+    const progress = document.querySelector('.valley-progress')?.getBoundingClientRect();
+    if (!guide || !progress) return true;
+    return (
+      guide.left < progress.right &&
+      progress.left < guide.right &&
+      guide.top < progress.bottom &&
+      progress.top < guide.bottom
+    );
+  });
+
 async function tapCentre(page: Page, id: string): Promise<void> {
   const centre = (await targetCentres(page)).find((c) => c.id === id);
   if (!centre) throw new Error(`no target ${id}`);
   await page.touchscreen.tap(centre.x, centre.y);
 }
 
-test('the first round corners stay tappable on short phones', async ({ page }) => {
+test('the first round corners stay tappable on short phones', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile-pixel', 'short frames measured on mobile-pixel');
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.setViewportSize(SIZES[0]);
@@ -151,6 +166,9 @@ test('the first round corners stay tappable on short phones', async ({ page }) =
   for (const [i, size] of SIZES.entries()) {
     await resizeAndSettle(page, size);
     expect(await targetFaults(page), `${size.width}x${size.height}`).toEqual([]);
+    // The guide strip over the top must not cover the round counter.
+    if (size.width > size.height)
+      expect(await guideOverlapsProgress(page), `${size.width}x${size.height} guide`).toBe(false);
     // A tap on a corner centre lays the ê-ke there.
     const corner = s.corners[i % s.corners.length]?.id as string;
     await tapCentre(page, corner);
@@ -159,7 +177,8 @@ test('the first round corners stay tappable on short phones', async ({ page }) =
   expect(errors).toEqual([]);
 });
 
-test('the first round points stay tappable on short phones', async ({ page }) => {
+test('the first round points stay tappable on short phones', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile-pixel', 'short frames measured on mobile-pixel');
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.setViewportSize(SIZES[3]);
