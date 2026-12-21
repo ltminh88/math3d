@@ -4,8 +4,8 @@
  * `.quest-steps` rules were sized for the 6 numbered bridge cells; region names like "Thành Phố"
  * wrapped onto two lines there. Keep each name whole on one line at a readable size: the row
  * wraps onto a second line of cells instead of shrinking or cutting a name, and checked cells
- * give their width to the named ones. The recovered stylesheets stay byte-identical;
- * `.chain-row` and the chapter label exist only on chain cards.
+ * give their width to the named ones; `.chain-row` and the chapter label exist only on
+ * chain cards.
  */
 .quest-chapter {
   display: block;
