@@ -112,6 +112,27 @@
     width: min(250px, calc(100vw - 2 * var(--gutter) - 112px));
     gap: 8px;
   }
+  /* Folded (the phone default), the column narrows so the wider readable
+     VLM label clears its right edge; opened, the quest step names need the
+     full width again. */
+  .hud-left:has(> .quest-card.collapsed) {
+    width: min(222px, calc(100vw - 2 * var(--gutter) - 112px));
+    gap: 6px;
+  }
+  .quest-chapter {
+    margin: 0 0 2px;
+  }
+  .quest-stage {
+    margin-top: 0;
+  }
+  /* Folded on a phone the progress line goes, so the practice buttons below
+     stay clear of the wider readable VLM label; opening the card shows it. */
+  .quest-card.collapsed #quest-progress {
+    display: none;
+  }
+  .quest-bottom {
+    margin-top: 6px;
+  }
   .player-card {
     padding: 7px 8px 7px 7px;
     gap: 8px;
@@ -144,10 +165,11 @@
     height: 18px;
   }
   .quest-card {
-    padding: 10px 12px;
+    padding: 6px 12px;
     border-radius: 14px;
   }
   .quest-card h2 {
+    margin: 4px 0;
     font-size: 15px;
   }
   .quest-head .eyebrow {

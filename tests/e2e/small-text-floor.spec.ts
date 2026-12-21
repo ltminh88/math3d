@@ -86,6 +86,18 @@ async function frameProblems(page: Page, frame: (typeof FRAMES)[number]): Promis
           out.push(`labels ${labelA.id} / ${labelB.id} overlap ${Math.round(w)}x${Math.round(h)}`);
       }
     }
+    // On a tablet held sideways the taller quest card must not push the
+    // practice buttons down over the joystick: its centre has to stay the
+    // stick's, or the child presses a button instead of walking.
+    if (innerWidth >= 701 && innerHeight >= 621) {
+      const joy = document.querySelector('#joystick')?.getBoundingClientRect();
+      const column = document.querySelector('.hud-left')?.getBoundingClientRect();
+      if (joy && column && joy.height > 0 && column.bottom > joy.top + 1) {
+        out.push(
+          `HUD column bottom ${Math.round(column.bottom)} covers joystick top ${Math.round(joy.top)}`,
+        );
+      }
+    }
     return out;
   });
   return [...problems, ...layout.map((p) => `${at} ${p}`)];
