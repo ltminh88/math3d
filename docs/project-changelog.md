@@ -1,5 +1,52 @@
 # Project changelog
 
+## 2026-12-21 — A parent PIN before buying a real gift
+
+- Buying a real gift with E coins now needs a parent PIN on the device. With no PIN set,
+  the gift card shows "Nhờ bố mẹ đặt mã PIN" and a button that opens the PIN keypad (set
+  twice); the child then asks to buy again, and no coins are spent before that. With a PIN
+  set, buying works as before, with no PIN entry at purchase. A gift bought before a PIN
+  existed, or left pending after "Quên mã PIN", still asks for a new PIN, set twice, at its
+  first delivery step; a new test covers that path.
+
+## 2026-12-21 — Quest card folds to one line on phones held sideways
+
+- On phones held sideways the quest card now starts folded and shows only its heading
+  line, so "Luyện tập hôm nay" and "Ôn theo bài" are on screen; before, the HUD column ran
+  past the frame and both buttons were off screen. Tapping the card brings back the quest
+  title, progress and the sticker book button.
+
+## 2026-12-21 — Practice dialog fits the shortest upright phones
+
+- At 375x667 and 390x664, English items once answered and picture items with the hint
+  open no longer scroll the practice dialog (they ran 5–39 px past it). There the title
+  drops to 20 px, the gaps tighten, the hint button keeps a 45 px floor and the picture
+  caps at 17% of the screen height. The two practice dialog layout tests now measure both
+  frames.
+
+## 2026-12-21 — Practice dialog and maths panels fit smaller iPads
+
+- On iPad 9.7 and 10.2 held upright (768x1024, 810x1080) practice items use the compact
+  English layout and the picture caps to the room left, so nothing scrolls, including an
+  area-counting item answered wrong with the hint open. On iPads held sideways with a
+  short screen (1024x768, 1133x744) the small eyebrow and badge give way to the item.
+- The workshop and market panels no longer scroll on compact iPad landscape and iPad mini
+  upright, and the guide card and the tower progress no longer cover the panel.
+- iPad Pro 11 keeps its layout. A new test measures the practice dialog on the four
+  smaller iPads.
+
+## 2026-12-21 — Welcome card fits phones held sideways
+
+- At 740x360 the welcome card ran 8 px past the top and the bottom of the screen and the
+  second play button was partly off screen. It now fits every phone landscape frame, with
+  play buttons 56 px tall.
+
+## 2026-12-21 — Maths done cards fit whole on phones
+
+- The done cards of the maths levels (field, forest, city, tower, garden, valley,
+  workshop, cave, market, numberfort) fit one phone screen with the back button in view
+  and no scrolling. iPad keeps the roomy card.
+
 ## 2026-12-21 — Island done card fits whole on every phone
 
 - The English island's done card now fits one screen with the back-to-gate button in
