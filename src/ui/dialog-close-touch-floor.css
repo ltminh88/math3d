@@ -1,0 +1,11 @@
+/* The shared dialog's close button: a 44 px circle on roomy frames. On
+   short phone frames — upright phones up to 799 px tall and low landscape
+   phones — it grows to 45 px, so the one control a child must always find
+   keeps a comfortable touch floor where the frame is tightest. Taller
+   frames keep the 44 px circle. */
+@media (max-width: 700px) and (max-height: 799px), (max-height: 520px) and (orientation: landscape) {
+  .dialog-close {
+    width: 45px;
+    height: 45px;
+  }
+}
