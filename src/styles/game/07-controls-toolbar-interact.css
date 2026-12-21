@@ -16,6 +16,9 @@
   display: flex;
   gap: 3px;
 }
+.controls-hint kbd {
+  font-size: 13px;
+}
 .divider {
   width: 1px;
   height: 16px;
