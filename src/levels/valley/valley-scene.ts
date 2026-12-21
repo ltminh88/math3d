@@ -77,7 +77,9 @@ function start(ctx: LevelContext): LevelSession {
     const box = (done ?? panel.panel).getBoundingClientRect();
     const canvas = ctx.canvas.getBoundingClientRect();
     const shown = !!done || !panel.panel.hidden;
-    const wide = shown && box.width < canvas.width * 0.6 && box.top < canvas.top + 140;
+    // A panel docked on the right (wide frames, phone landscape) covers the right
+    // side however wide it is; a bottom sheet covers the bottom.
+    const wide = shown && box.left > canvas.left + canvas.width * 0.3 && box.top < canvas.top + 140;
     const guide = panel.guide.getBoundingClientRect();
     camera.setArea({
       ...size,
@@ -122,6 +124,9 @@ function start(ctx: LevelContext): LevelSession {
   controller.startRound();
   panel.say(vs('intro'));
   ctx.announce(vs('intro'));
+  // Frame with the guide and panel at their real sizes right away: until the first
+  // periodic re-fit the board would sit under the leave button on a short phone.
+  frame();
   let frames = 0;
   let maxCalls = 0;
 
