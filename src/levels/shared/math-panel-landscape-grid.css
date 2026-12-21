@@ -13,8 +13,14 @@
   .level-layer .tower-panel {
     grid-template-areas: "prompt answers" "question pad" "hint hintbtn" "feedback next";
   }
-  .level-layer :is(.garden-panel, .numberfort-panel, .market-panel) {
+  .level-layer .market-panel {
     grid-template-areas: "title card" "scene card" "hint card" "feedback hintbtn" "next next";
+  }
+  /* Garden and numberfort cards grow a done step per answered step; the feedback and
+     hint button sit in the left column so the card keeps the full dock height and the
+     pad's last row stays in the frame. */
+  .level-layer :is(.garden-panel, .numberfort-panel) {
+    grid-template-areas: "title card" "scene card" "hint card" "feedback card" "hintbtn card" "next next";
   }
   .level-layer .valley-panel {
     grid-template-areas: "title card" "story card" "hint card" "feedback tools" "next next";
@@ -23,7 +29,7 @@
     grid-template-areas: "title card" "scene card" "hint card" "feedback actions";
   }
   .level-layer .cave-panel {
-    grid-template-areas: "title card" "hint card" "feedback hintbtn" "next next";
+    grid-template-areas: "title card" "hint card" "feedback card" "hintbtn card" "next next";
   }
   .level-layer
     :is(
