@@ -6,7 +6,7 @@
     padding: 14px var(--gutter);
   }
   .brand {
-    font-size: 10px;
+    font-size: 13px;
     letter-spacing: 1.5px;
     gap: 8px;
   }
@@ -63,7 +63,7 @@
     animation: none;
   }
   .chapter {
-    font-size: 10px;
+    font-size: 13px;
     letter-spacing: 1.4px;
   }
   .welcome h1 {
@@ -128,7 +128,7 @@
     gap: 5px;
   }
   .player-info small {
-    font-size: 10px;
+    font-size: 13px;
   }
   /* Shop Phase 2 (S5): the wallet stacks its two coins at every width (base
      rule in 05-hud-player-card-and-quest.css); here only the small-screen
@@ -155,17 +155,17 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: 9px;
+    font-size: 13px;
   }
   .quest-card p {
     font-size: 12px;
   }
   .quest-steps > span {
     height: 24px;
-    font-size: 10px;
+    font-size: 13px;
   }
   .quest-bottom {
-    font-size: 10px;
+    font-size: 13px;
   }
   .quest-bottom .reward {
     display: none;
@@ -245,7 +245,7 @@
     font-size: 12px;
   }
   .world-label small {
-    font-size: 9px;
+    font-size: 13px;
   }
   .region-label small {
     display: none;

@@ -2,19 +2,21 @@
  * Quest chain step row: one chapter at a time (chapter 1: bridge, field, forest, city, tower;
  * chapter 2: garden, valley, workshop, cave), so at most 5 named cells. The recovered
  * `.quest-steps` rules were sized for the 6 numbered bridge cells; region names like "Thành Phố"
- * wrapped onto two lines there. Keep each name on one line: slightly smaller type, tighter
- * tracking, and checked cells give their width to the named ones. The recovered stylesheets stay
- * byte-identical; `.chain-row` and the chapter label exist only on chain cards.
+ * wrapped onto two lines there. Keep each name whole on one line at a readable size: the row
+ * wraps onto a second line of cells instead of shrinking or cutting a name, and checked cells
+ * give their width to the named ones. The recovered stylesheets stay byte-identical;
+ * `.chain-row` and the chapter label exist only on chain cards.
  */
 .quest-chapter {
   display: block;
   margin: -4px 0 6px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.02em;
   color: var(--muted-2);
 }
 .quest-steps.chain-row {
+  flex-wrap: wrap;
   gap: 4px;
 }
 .quest-steps.chain-row > span {
@@ -23,7 +25,7 @@
   padding: 0 3px;
   white-space: nowrap;
   overflow: hidden;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: -0.01em;
 }
 .quest-steps.chain-row > span.done {
@@ -33,23 +35,16 @@
 .quest-stage {
   display: block;
   margin: 2px 0 0;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--muted-2);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-/* 701-1100 px wide (tablet portrait): the HUD column is 270 px, too narrow for 11 px names. */
+/* Narrower HUD columns keep the same readable size; only the cell padding tightens. */
 @media (max-width: 1100px) {
   .quest-steps.chain-row > span {
-    font-size: 10px;
-    padding: 0 2px;
-  }
-}
-@media (max-width: 700px) {
-  .quest-steps.chain-row > span {
-    font-size: 9.5px;
     padding: 0 2px;
   }
 }

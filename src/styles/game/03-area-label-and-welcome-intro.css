@@ -23,7 +23,7 @@
 }
 .area-label small {
   display: block;
-  font-size: 9.5px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 1.2px;
   color: var(--muted-2);
@@ -54,7 +54,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 900;
   letter-spacing: 2.3px;
   color: var(--gold-deep);
