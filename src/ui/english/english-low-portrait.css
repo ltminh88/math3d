@@ -1,0 +1,102 @@
+/* Low portrait phones (375x667, 390x664 with browser chrome): shorter
+   than the 360x740 frame the compact boards were tuned for, so five
+   kinds overflowed there. Only portrait frames up to 699 px tall
+   compact further; 360x740, 412x839 and iPad keep their sizes. Cells
+   keep their floors (64 px, word-search letters 45 px), buttons 44 px.
+   Every rule is scoped to the asking panel and names its kind, so
+   daily practice and the other kinds keep their layout. */
+@media (max-height: 699px) and (orientation: portrait) {
+  /* Trace-letter: the pad cap (100dvh - 340px) never subtracted the
+     island panel's 140 px top offset on a low portrait frame, so the
+     hint button sat below the panel edge. Cap the pad by the height
+     the run actually leaves and drop the 280 px floor that held it
+     there; the start dots stay 44 px. */
+  .english-panel--asking .english-widget[data-kind="trace-letter"] .trace-pad {
+    width: min(100%, 460px, calc(100dvh - 426px));
+    min-width: 0;
+  }
+
+  /* Word-search: the 7x7 grid at 45 px cells plus cue and word chips
+     already scrolls inside the item while asking, and the gloss lines
+     after a hint push it further. Tighten the chrome, and once the
+     gloss shows it takes the cue's place. Cells stay 45 px. */
+  .english-panel--asking .english-run.english-run:has(.english-widget[data-kind="word-search"]) {
+    gap: 4px;
+    padding: 4px 12px;
+  }
+  .english-panel--asking .english-widget.english-widget[data-kind="word-search"] {
+    gap: 4px;
+  }
+  .english-panel--asking .english-widget[data-kind="word-search"] .english-cue {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .english-panel--asking
+    .english-widget[data-kind="word-search"]:has(.english-gloss:not([hidden]))
+    .english-cue {
+    display: none;
+  }
+  .english-panel--asking .english-widget[data-kind="word-search"] .english-ws-words {
+    gap: 4px;
+  }
+  /* The wrong-line feedback wraps to two lines at 375 px wide and the
+     footer row takes the height from the item; smaller feedback text
+     keeps it on fewer lines. */
+  .english-panel--asking
+    .english-run.english-run:has(.english-widget[data-kind="word-search"])
+    .english-feedback {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  /* Number-pictures: the status line only shows after a wrong order,
+     which is exactly when the item scrolls. Pictures go to their
+     64 px floor and the story lines tighten. */
+  .english-panel--asking .english-widget[data-kind="number-pictures"] .english-np-lines {
+    gap: 2px;
+  }
+  .english-panel--asking .english-widget[data-kind="number-pictures"] .english-np-line {
+    font-size: 15px;
+  }
+  .english-panel--asking
+    .english-widget[data-kind="number-pictures"]
+    .english-np-pictures
+    .english-np-picture {
+    box-sizing: border-box;
+    align-self: start;
+    height: 64px;
+    min-height: 64px;
+    padding: 2px;
+    font-size: 40px;
+    line-height: 1;
+  }
+  .english-panel--asking
+    .english-widget[data-kind="number-pictures"]
+    .english-check.english-np-check {
+    min-height: 56px;
+  }
+  .english-panel--asking .english-widget[data-kind="number-pictures"] .english-np-status {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  /* Listen-pick-picture: three 72 px picture cells run a few px over.
+     The glyph shrinks and the cell sits at its 64 px floor. */
+  .english-panel--asking
+    .english-widget[data-kind="listen-pick-picture"]
+    .english-choice-grid
+    .english-picture-choice {
+    min-height: 64px;
+    font-size: 56px;
+    line-height: 1;
+  }
+  .english-panel--asking .english-widget[data-kind="listen-pick-picture"] {
+    gap: 6px;
+  }
+
+  /* Case-pair: 2 px over at 390x664 while asking; the big letter
+     gives the height back, options stay 64 px. */
+  .english-panel--asking .english-widget[data-kind="case-pair"] .english-cp-big {
+    font-size: 52px;
+  }
+}

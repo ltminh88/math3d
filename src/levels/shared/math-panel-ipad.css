@@ -1,0 +1,84 @@
+/* Math question panels on iPad frames other than 834x1194 / 1194x834, which
+   keep the regular sizes: every query below excludes that frame. Loaded from
+   level-gates after the compact sheets; the .level-layer prefix keeps these
+   rules ahead of the per-level sheets. Text sizes and the 44 px touch floor
+   are unchanged. */
+
+/* Landscape-compact iPads (1024x768, 1133x744) dock the panel as a wide bottom
+   sheet. The workshop ladder picture is a dialog-scene svg with no cap there,
+   so it grew with the sheet width (381-424 px tall) and the sheet scrolled in
+   every state, the hint button under its edge; the market clock kept its
+   300 px iPad-landscape cap and scrolled after a wrong answer. Cap both
+   pictures on these frames: the ladder labels stay about 15 px tall rendered,
+   well over the readable floor. */
+@media (min-width: 1000px) and (max-width: 1189px) and (max-height: 799px) {
+  .level-layer .workshop-board .dialog-scene {
+    max-height: 120px;
+  }
+  .level-layer .market-scene svg {
+    max-height: 190px;
+  }
+}
+
+/* The 744x1133 mini in portrait: the workshop panel docks at the bottom capped
+   at 62% of the height and the uncapped ladder picture (269 px) pushed the
+   hint and wrong states past it. Cap the picture on narrow tall portrait
+   frames; its labels stay about 24 px tall rendered. The market panel keeps
+   its right-hand column at this width, but the guide card only moves into the
+   left column from 761 px, so at 744 px it sat centred over the panel: give
+   the market guide the same left column just below that width. */
+@media (orientation: portrait) and (max-width: 760px) and (min-height: 1000px) {
+  .level-layer .workshop-board .dialog-scene {
+    max-height: 200px;
+  }
+}
+@media (orientation: portrait) and (min-width: 700px) and (max-width: 760px) {
+  .level-layer .market-guide {
+    top: calc(max(16px, env(safe-area-inset-top)) + 60px);
+    left: max(16px, env(safe-area-inset-left));
+    right: auto;
+    margin-inline: 0;
+    transform: none;
+    width: calc(100% - 464px);
+  }
+}
+
+/* Taller landscape iPads (1080x810, 1180x820): the panel keeps its right-hand
+   column from 76 px down and the centred guide card, two lines tall from
+   16 px, reached 81.5 px, overlapping the panel top by 5.5 px. Lift the guide
+   cards on these frames so they clear the column. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1189px) and (
+    min-height: 800px
+  ) and (max-height: 899px) {
+  .level-layer
+    :is(
+      .forest-guide,
+      .city-guide,
+      .tower-guide,
+      .garden-guide,
+      .valley-guide,
+      .workshop-guide,
+      .cave-guide,
+      .market-guide,
+      .numberfort-guide
+    ) {
+    top: max(6px, env(safe-area-inset-top));
+  }
+}
+
+/* The tower progress card is 89 px tall (the floor stack) from 16 px, so it
+   overlapped the panel top (76 px) wherever the panel keeps its right-hand
+   column on the other iPad frames: portrait 768-820 px wide and the taller
+   landscape frames above. Start the tower panel below the card there; the
+   panel content is far shorter than the remaining height. */
+@media (orientation: portrait) and (min-width: 761px) and (max-width: 833px) and (
+    min-height: 1000px
+  ),
+  (orientation: landscape) and (min-width: 1000px) and (max-width: 1189px) and (
+    min-height: 800px
+  ) and (max-height: 899px) {
+  .level-layer .tower-panel {
+    top: 112px;
+    max-height: calc(100% - 128px);
+  }
+}

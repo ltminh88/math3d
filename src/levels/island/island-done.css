@@ -1,0 +1,113 @@
+/* The finished walk around the islet: it replaces the run's widgets inside the panel
+   (the panel stays mounted for the whole run), so it lays out in flow, not absolute.
+   On narrow or short screens the card compacts and the panel grows, so the whole
+   card — back button included — fits one screen with no inner scrolling: at the
+   full size the card is ~580 px tall and the button sat below the fold on every
+   phone size, leaving the child stuck on the done screen. */
+.island-done {
+  margin-top: 6px;
+  padding: 10px 6px 2px;
+  text-align: center;
+  animation: pop 0.5s;
+}
+.island-done h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 26px;
+}
+.island-stars {
+  margin: 0;
+  color: var(--gold);
+  font-size: 30px;
+  letter-spacing: 6px;
+}
+.island-done__line {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.island-done .primary {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 14px;
+}
+
+/* Narrow screens: the done panel may grow past the asking dock's 56% — it
+   only has to clear the guide card under the top bar — and the card's medal,
+   title and stars shrink so every line fits above the button. */
+@media (max-width: 760px), (max-height: 520px) and (max-width: 1000px) {
+  .island-panel:has(.island-done) {
+    max-height: calc(100% - 132px);
+  }
+  .island-done {
+    margin-top: 0;
+    padding: 4px 2px 0;
+  }
+  .island-done .completion-medal {
+    width: 54px;
+    height: 54px;
+    margin: 2px auto 6px;
+    border-width: 5px;
+    font-size: 28px;
+  }
+  .island-done h2 {
+    margin-bottom: 2px;
+    font-size: 22px;
+  }
+  .island-stars {
+    font-size: 24px;
+  }
+  .island-stage-line {
+    margin: 2px 0;
+  }
+  .island-done__line {
+    margin: 6px 0;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .island-done .completion-rewards {
+    margin: 4px 0;
+    font-size: 18px;
+  }
+  .island-done .primary {
+    margin-top: 10px;
+  }
+}
+
+/* Phone landscape: the panel already docks at full height on the right, so
+   the card compacts harder instead — smaller medal and type, tighter lines —
+   to fit the ~344 px frame whole. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  .island-panel:has(.island-done) {
+    max-height: calc(100% - 16px);
+    padding: 10px 14px;
+  }
+  .island-done .completion-medal {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 4px;
+    border-width: 4px;
+    font-size: 22px;
+  }
+  .island-done h2 {
+    font-size: 20px;
+  }
+  .island-stars {
+    font-size: 20px;
+  }
+  .island-stage-line {
+    margin: 0;
+    font-size: 13px;
+  }
+  .island-done__line {
+    margin: 4px 0;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .island-done .completion-rewards {
+    margin: 2px 0;
+    font-size: 16px;
+  }
+  .island-done .primary {
+    margin-top: 8px;
+  }
+}

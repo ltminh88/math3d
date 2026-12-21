@@ -139,3 +139,51 @@
   font-family: var(--font-display);
   font-weight: 800;
 }
+
+/* The done card had no rules of its own and sat static at the layer's top,
+   overflowing short landscape; it now docks like the other levels' cards
+   (the compact phone layout lives in shared/level-done-card-compact.css). */
+.market-done {
+  position: absolute;
+  top: 76px;
+  right: max(16px, env(safe-area-inset-right));
+  width: 360px;
+  max-height: calc(100% - 92px);
+  overflow: auto;
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  text-align: center;
+  animation: pop 0.5s;
+}
+.market-done h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 26px;
+}
+.market-stars {
+  margin: 0;
+  color: var(--gold);
+  font-size: 30px;
+  letter-spacing: 6px;
+}
+.market-done__line {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.market-done .primary {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 14px;
+}
+@media (max-width: 760px), (max-height: 520px) and (max-width: 1000px) {
+  .market-done {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto;
+    max-height: 60%;
+    padding: 16px 18px;
+  }
+}
