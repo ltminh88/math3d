@@ -114,10 +114,13 @@
   }
   /* Folded (the phone default), the column narrows so the wider readable
      VLM label clears its right edge; opened, the quest step names need the
-     full width again. */
+     full width again. The progress line stays on the folded card — it is
+     the child's next step — so the column reclaims the 24 px from spacing
+     instead (tighter gaps here and in the player/quest cards below), which
+     keeps the practice buttons clear of the wider label. */
   .hud-left:has(> .quest-card.collapsed) {
     width: min(222px, calc(100vw - 2 * var(--gutter) - 112px));
-    gap: 6px;
+    gap: 3px;
   }
   .quest-chapter {
     margin: 0 0 2px;
@@ -125,18 +128,17 @@
   .quest-stage {
     margin-top: 0;
   }
-  /* Folded on a phone the progress line goes, so the practice buttons below
-     stay clear of the wider readable VLM label; opening the card shows it. */
-  .quest-card.collapsed #quest-progress {
-    display: none;
-  }
   .quest-bottom {
     margin-top: 6px;
+    gap: 4px;
   }
   .player-card {
-    padding: 7px 8px 7px 7px;
+    padding: 5px 8px 5px 7px;
     gap: 8px;
     border-radius: 14px;
+  }
+  .xp-track {
+    margin: 3px 0 2px;
   }
   .avatar-face {
     width: 38px;
@@ -155,7 +157,7 @@
      rule in 05-hud-player-card-and-quest.css); here only the small-screen
      padding and sizes shrink. The name truncates with "…" rather than wrapping. */
   .wallet {
-    padding: 5px 8px 5px 6px;
+    padding: 3px 8px 3px 6px;
   }
   .wallet strong {
     font-size: 16px;
@@ -165,11 +167,11 @@
     height: 18px;
   }
   .quest-card {
-    padding: 6px 12px;
+    padding: 4px 12px;
     border-radius: 14px;
   }
   .quest-card h2 {
-    margin: 4px 0;
+    margin: 2px 0;
     font-size: 15px;
   }
   .quest-head .eyebrow {

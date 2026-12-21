@@ -187,6 +187,19 @@ test('welcome, HUD and shop small text reads at 13 px or more', async ({ page },
     if (m.covered) problems.push(`740x360 #${id} centre covered by ${m.hit}`);
     if (m.height < 44) problems.push(`740x360 #${id} is ${Math.round(m.height)}px tall`);
   }
+  // Phone portrait, still folded: the progress line (the child's next step)
+  // stays on the card, and the column ends where it did before the readable
+  // text, so the practice buttons stay clear of the wider VLM label.
+  await page.setViewportSize(FRAMES[0]);
+  await expect(card).toHaveClass(/collapsed/);
+  await expect(page.locator('#quest-progress')).toBeVisible();
+  const columnBottom = await page.evaluate(async () => {
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    return Math.round(document.querySelector('.hud-left')?.getBoundingClientRect().bottom ?? 0);
+  });
+  if (columnBottom > 375) {
+    problems.push(`412x839 folded HUD column bottom ${columnBottom} covers the VLM label`);
+  }
   await page.locator('#quest-toggle').click();
   await expect(card).not.toHaveClass(/collapsed/);
 
