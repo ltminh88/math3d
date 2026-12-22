@@ -1,0 +1,65 @@
+/* Phone-landscape math panels: the sizes that make a round fit a frame 360 px high. Which part
+   sits where is in math-panel-landscape-grid.css. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  /* Long word choices stack four high in one column; two columns halve that. The
+     choose-all options (long sentences in the cave) need the same treatment. */
+  .level-layer .kit-step-card .kit-choices,
+  .level-layer .kit-step-card .kit-multi {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .level-layer .kit-multi__done {
+    grid-column: 1 / -1;
+  }
+  .level-layer :is(.market-scene, .numberfort-scene) svg {
+    max-height: 130px;
+  }
+  /* Headroom for the tallest cards (word problem + pad, long choose-all) at 740x360. */
+  .level-layer .kit-step-card .kit-pad__display {
+    min-height: 40px;
+    line-height: 40px;
+  }
+  .level-layer .kit-step-card {
+    gap: 4px;
+  }
+  .level-layer .kit-step-card .kit-step-card__steps {
+    gap: 4px;
+  }
+  .level-layer .workshop-svg {
+    max-height: 120px;
+  }
+  /* Phone landscape has no room for the key-help row (and no keyboard on the phone
+     itself); taller frames keep it for fine pointers. */
+  .level-layer
+  :is(
+    .forest-keys,
+    .city-keys,
+    .tower-keys,
+    .garden-keys,
+    .valley-keys,
+    .workshop-keys,
+    .cave-keys,
+    .market-keys,
+    .numberfort-keys
+  ) {
+    display: none;
+  }
+  /* A tall garden round overflowed by 5 px at 740x360 even after tighter title/pots
+     margins; the left column (title, pots, hint, feedback) plus the next row must fit
+     360 px, so its vertical margins go to near zero. Text and targets unchanged. */
+  .level-layer .garden-kind {
+    margin-bottom: 0;
+  }
+  .level-layer .garden-pots {
+    margin-bottom: 0;
+  }
+  .level-layer .garden-panel .hint-area {
+    margin-top: 4px;
+  }
+  .level-layer .garden-panel .feedback {
+    margin-top: 4px;
+  }
+  .level-layer .garden-next {
+    margin-top: 4px;
+  }
+}
