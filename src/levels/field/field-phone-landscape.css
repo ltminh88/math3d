@@ -44,7 +44,7 @@
   /* Balanced, so that "Gợi ý" is not broken in two while its bulb has room above it. */
   .level-layer .field-tool {
     min-height: 45px;
-    padding: 6px 4px;
+    padding: 4px;
     font-size: 13px;
     line-height: 1.2;
     gap: 4px;
