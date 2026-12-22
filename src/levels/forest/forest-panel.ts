@@ -5,6 +5,7 @@ import { tc } from '../../i18n/common-strings';
 import { createNumberPad, type NumberPad } from '../../ui/kit/number-pad';
 import type { ForestRound } from './forest-round-flow';
 import type { RoundTexts } from './forest-round-texts';
+import { isCoarsePointer } from '../../ui/pointer-kind';
 import type { ForestStrings } from './forest-strings';
 
 export interface ForestPanelHandlers {
@@ -46,6 +47,7 @@ export class ForestPanel {
   private readonly guideText = el('p');
   private readonly dots = el('ol', 'forest-dots');
   private readonly roundText = el('span');
+  private readonly keys = el('p', 'forest-keys');
 
   constructor(
     root: HTMLElement,
@@ -82,7 +84,7 @@ export class ForestPanel {
       this.feedback,
       this.hintArea,
       this.next,
-      el('p', 'forest-keys', ts('keysHelp')),
+      this.keys,
     );
     root.append(this.guide, this.progress, this.panel);
   }
@@ -100,6 +102,10 @@ export class ForestPanel {
     this.say(texts.guide);
     this.setAnswered(false);
     this.setTools(round.kind !== 'family', texts.deal);
+    // Keyboard lines help only where there is a keyboard, and the family round
+    // has no fruit to pick: it keeps the typing line alone.
+    this.keys.hidden = isCoarsePointer();
+    this.keys.textContent = this.ts(round.kind === 'family' ? 'keysHelpFamily' : 'keysHelp');
     this.setFeedback('');
     this.offerHint(false);
     this.hintArea.hidden = true;
