@@ -34,7 +34,7 @@
     top: 76px;
     left: max(16px, env(safe-area-inset-left));
     translate: none;
-    width: min(560px, calc(100% - 408px));
+    width: min(520px, calc(100% - 408px));
   }
 }
 
