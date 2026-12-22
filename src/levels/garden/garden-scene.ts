@@ -114,7 +114,7 @@ function start(ctx: LevelContext): LevelSession {
   controller.current = c;
   listenGardenKeys(c, ctx.ui, ctx.disposer.signal);
   if (import.meta.env.MODE === 'test') {
-    ctx.disposer.onDispose(installGardenTestHook(flow, views, render));
+    ctx.disposer.onDispose(installGardenTestHook(flow, views, render, c));
   }
 
   c.startRound();
