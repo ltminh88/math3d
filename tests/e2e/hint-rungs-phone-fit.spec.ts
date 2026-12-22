@@ -163,7 +163,8 @@ async function measure(page: Page, region: string, label: string) {
               out.push(`badge-covered:${chip.textContent?.trim()}`);
           }
         for (const e of panel.querySelectorAll<HTMLElement>('[class*="story"],[class*="prompt"]')) {
-          if (!e.textContent?.trim()) continue;
+          if (!e.textContent?.trim() || e.hidden || getComputedStyle(e).display === 'none')
+            continue;
           const b = e.getBoundingClientRect();
           if (
             b.width === 0 ||
