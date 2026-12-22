@@ -33,6 +33,7 @@ import { blockedEntryHint } from './stage-entry-block';
 import { visibleLevelGates } from './visible-level-gates';
 import './level-host.css';
 import './math-panel-compact.css';
+import './math-panel-portrait-zoom.css';
 import './math-panel-landscape.css';
 import './math-panel-landscape-grid.css';
 import './level-done-card-compact.css';
