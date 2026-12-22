@@ -133,7 +133,6 @@
   }
   /* The column has room to spare for answers a child can hit without aiming. */
   #dialog-content:has(.daily-scene:not(:empty)) .kit-choices button {
-    min-width: 92px;
     min-height: 54px;
   }
   /* The steps start below the close button. */

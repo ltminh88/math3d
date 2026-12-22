@@ -42,9 +42,17 @@ export function createChoiceButtons(
       },
       doc,
     );
-    element.appendChild(button);
     return button;
   });
+  // Four answers stand four or two to a row, never three and one: a pair keeps together.
+  const rows = buttons.length === 4 ? [buttons.slice(0, 2), buttons.slice(2)] : [];
+  for (const row of rows) {
+    const pair = doc.createElement('div');
+    pair.className = 'kit-choices__pair';
+    pair.append(...row);
+    element.appendChild(pair);
+  }
+  if (rows.length === 0) element.append(...buttons);
   return {
     element,
     setDisabled: (disabled) => {
