@@ -35,42 +35,52 @@ export interface ShapeOutline {
 }
 
 const W = 300;
-const H = 200;
-const PAD = 52;
+/** A rectangle's longest sides; what is left of W beside it holds the side labels. */
+const RECT_MAX = { w: 196, h: 96 };
+const RECT_LEAST_H = 40;
+// Above and below a shape only its labels need room. The frame ends there: any empty band makes
+// the whole picture, numbers included, smaller wherever the height is short.
+const ROOM_ABOVE = 24;
+/** More than above: a gate pushes its side's label down (the practice dialog's fence). */
+const ROOM_BELOW = 30;
 
 /** Corners of a rectangle scene fitted into the board (very thin ones are thickened). */
 function rectCorners(width: number, height: number): Pt[] {
-  const scale = Math.min((W - 2 * PAD) / width, (H - 2 * PAD) / height);
+  const scale = Math.min(RECT_MAX.w / width, RECT_MAX.h / height);
   const w = width * scale;
-  const h = Math.max(height * scale, Math.min(40, H - 2 * PAD));
+  const h = Math.max(height * scale, RECT_LEAST_H);
   const x = (W - w) / 2;
-  const y = (H - h) / 2;
   return [
-    [x, y],
-    [x + w, y],
-    [x + w, y + h],
-    [x, y + h],
+    [x, ROOM_ABOVE],
+    [x + w, ROOM_ABOVE],
+    [x + w, ROOM_ABOVE + h],
+    [x, ROOM_ABOVE + h],
   ];
 }
 
+/** The top corner carries no label. */
 const TRIANGLE: Pt[] = [
-  [60, 160],
-  [250, 160],
-  [150, 40],
+  [60, 130],
+  [250, 130],
+  [150, 10],
 ];
 const QUAD: Pt[] = [
-  [56, 150],
-  [254, 162],
-  [232, 44],
-  [84, 40],
+  [56, 134],
+  [254, 146],
+  [232, 28],
+  [84, 24],
 ];
 
+const framed = (corners: readonly Pt[]): ShapeOutline => ({
+  corners,
+  width: W,
+  height: Math.max(...corners.map(([, y]) => y)) + ROOM_BELOW,
+});
+
 export function shapeOutline(scene: GeoScene): ShapeOutline {
-  if (scene.kind === 'rect')
-    return { corners: rectCorners(scene.width, scene.height), width: W, height: H };
-  if (scene.kind === 'side-polygon')
-    return { corners: scene.sides.length === 3 ? TRIANGLE : QUAD, width: W, height: H };
-  return { corners: [], width: W, height: H };
+  if (scene.kind === 'rect') return framed(rectCorners(scene.width, scene.height));
+  if (scene.kind === 'side-polygon') return framed(scene.sides.length === 3 ? TRIANGLE : QUAD);
+  return { corners: [], width: W, height: 200 };
 }
 
 /** Midpoint of side i pushed out along the side's own normal (where its label goes).
@@ -95,6 +105,12 @@ export function sideLabelPoint(outline: ShapeOutline, i: number): Pt {
   }
   const out = Math.abs(nx) * 21 + Math.abs(ny) * 10 + 2;
   return [mx + nx * out, my + ny * out];
+}
+
+/** Where the length of a fence side goes: a gate stands on the bottom side, its label below it. */
+export function fenceLabelPoint(scene: GeoScene, outline: ShapeOutline, i: number): Pt {
+  const [x, y] = sideLabelPoint(outline, i);
+  return [x, scene.kind === 'rect' && scene.gate && i === 2 ? y + 8 : y];
 }
 
 /** A text label centred on `p`. */

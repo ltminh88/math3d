@@ -51,6 +51,11 @@
       grid-column: span 3;
     }
 
+    /* Three questions, two of them answered above the third: each has to fit on two lines. */
+    &:has(.kit-step-card[data-steps="3"]) {
+      grid-template-columns: minmax(0, 1fr) 260px;
+    }
+
     & :is(.hint-area, .feedback) {
       margin-top: 4px;
     }

@@ -5,11 +5,11 @@ import type { GeoScene } from '../../geometry/geo-scene-types';
 import { createUiButton } from '../../ui/kit/ui-button';
 import { fenceSides, WorkshopFenceWalk } from './workshop-fence-walk';
 import {
+  fenceLabelPoint,
   label,
   outlinePolygon,
   type Pt,
   shapeOutline,
-  sideLabelPoint,
   svgEl,
   svgRoot,
 } from './workshop-shape-svg';
@@ -73,7 +73,7 @@ export function createFenceView(scene: GeoScene, ws: WorkshopStrings): FenceView
         go();
       });
     }
-    g.append(label(sideLabelPoint(outline, i), text));
+    g.append(label(fenceLabelPoint(scene, outline, i), text));
     sides.push(g);
     svg.append(g);
   });
