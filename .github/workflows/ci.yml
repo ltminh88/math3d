@@ -109,6 +109,29 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  # Safari's own engine, the one the children's iPads use, for the few specs named
+  # `*-in-safari`: some style rules that Chrome follows are missed there, and no other job can
+  # show it. Five minutes, started beside `build`, so a run does not take longer.
+  safari:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'push' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps webkit
+      - run: npm run test:e2e -- --project=ipad-safari
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-results-ipad-safari
+          path: test-results
+          retention-days: 7
+
   # Visual/behavior parity. Baselines are machine-specific (SwiftShader raster depends on the CPU
   # and the Chromium build), so CI never compares against the committed Mac baselines in
   # tests/parity/baselines/. Instead each shard renders the BASE commit and the HEAD commit on the

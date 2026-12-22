@@ -98,6 +98,7 @@ Parallel work is split by folder (see the plan's "Parallel groups"). Levels self
 ## Tests
 - Unit tests co-located as `*.test.ts` next to the code; run with `npm test`.
 - E2E tests in `tests/e2e/*.spec.ts`; assert state (DOM, store) rather than pixels. Four Playwright projects: `desktop-chromium`, `mobile-pixel`, `tablet-portrait`, `tablet-landscape` (iPad Pro 11 viewport, touch). Touch projects use `tap()` only; every step must be playable without a keyboard, targets ≥44 px, no key hints on `(pointer: coarse)`.
+- A fifth project, `ipad-safari`, runs the specs named `*-in-safari.spec.ts` in WebKit, the engine of the children's iPads. Safari does not look again at some rules Chrome follows (`:has(> .x:not(:empty))` when `.x` gains or loses its text), so a layout can fit in the other four projects and scroll on an iPad. `staleStyles()` in `tests/e2e/stale-styles.ts` finds every such rule on a screen; use it for a layout that changes with what stands on the page.
 - A test must protect real behavior or a credible regression; no tests for trivia.
 
 ## Env and secrets
