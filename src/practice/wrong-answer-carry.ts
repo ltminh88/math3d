@@ -3,6 +3,7 @@
 // wrong-answer-carry-core.ts; this file only routes each skill's steps to it.
 // A wrong Đúng/Sai on find-error is not diagnosable — the diagnosis moves to the
 // fix step after it. A wrong digit on add-missing-digit is not diagnosable either.
+import { columnsOf } from '../arithmetic/add-sub-column-steps';
 import { playableSteps } from '../reasoning/reasoning-step-answers';
 import { explainCalcStep } from './wrong-answer-carry-core';
 import {
@@ -12,6 +13,34 @@ import {
 } from './wrong-answer-explanation';
 
 const FALLBACK: WrongAnswerExplanation = { key: 'carryFallbackPlain' };
+
+const DIGIT_STEP_COLS: Record<string, number> = {
+  columnDigitOnes: 0,
+  columnDigitTens: 1,
+  columnDigitHundreds: 2,
+  columnDigitThousands: 3,
+  columnDigitTenThousands: 4,
+};
+
+/** A column digit step asks for one digit; typing the whole column sum
+ * ("8 + 3" → 11) is its own slip, named directly instead of the generic
+ * carry check. Addition only: the sentence tells the child to carry the
+ * ten, and a subtraction column has no sum to type. The typed number must
+ * be this column's actual sum — any other two-digit number keeps the
+ * ordinary diagnosis. */
+function explainColumnDigitWholeSum(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
+  if (ctx.step.kind !== 'number' || ctx.item.story.key !== 'columnCalc') return null;
+  const params = ctx.item.story.params;
+  if (params?.op !== '+') return null;
+  const col = DIGIT_STEP_COLS[ctx.step.prompt.key];
+  const a = numParam(params, 'a');
+  const b = numParam(params, 'b');
+  const w = ctx.wrongNumber;
+  if (col === undefined || a === undefined || b === undefined || w === undefined) return null;
+  if (w < 10 || w % 10 !== ctx.step.answer) return null;
+  if (columnsOf(a, b, '+')[col]?.sumValue !== w) return null;
+  return { key: 'digitStepWholeSum' };
+}
 
 function explainPlain(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
   if (ctx.step.kind !== 'number') return FALLBACK;
@@ -35,7 +64,9 @@ function explainPlain(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
           ? params?.op
           : undefined;
   if (op !== '+' && op !== '−') return FALLBACK;
-  return explainCalcStep(a, b, op === '+', w, ctx.step.answer, op);
+  return (
+    explainColumnDigitWholeSum(ctx) ?? explainCalcStep(a, b, op === '+', w, ctx.step.answer, op)
+  );
 }
 
 function explainWp(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
@@ -137,5 +168,8 @@ export function explainCarry(ctx: WrongAnswerContext): WrongAnswerExplanation | 
   if (ctx.skillId === 'add-sub-1000-chain') return explainChain(ctx);
   if (ctx.skillId === 'add-sub-find-error') return explainFindError(ctx);
   if (ctx.skillId === 'add-missing-digit') return explainMissingDigit(ctx);
+  // add-sub-column is all column digit steps; only the whole-sum slip is
+  // diagnosed — every other wrong answer keeps the generic sentence.
+  if (ctx.skillId === 'add-sub-column') return explainColumnDigitWholeSum(ctx);
   return null;
 }

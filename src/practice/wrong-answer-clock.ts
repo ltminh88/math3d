@@ -3,11 +3,12 @@
 // passed-hour trap ('kem-wrong-hour') gets its own explanation, and the shared traps
 // (five-min misread, near hour) explain the same way. Other read-item traps keep the
 // generic sentence (null) instead of a period/Roman fallback that does not fit.
-// One choice step (step 0). The scene holds the 12-hour face ({h, m}); the period
-// (morning/afternoon/evening) lives only in the story key, and the right 24-hour time
-// only in the correct option's label — so the matcher trusts the option's misconception
-// tag and reads its numbers from the scene. Morning has no am-pm trap: the [h, m]
-// candidate equals the answer and is filtered out by the generator.
+// One choice step (step 0). The scene holds the 12-hour face ({h, m}); whether it is
+// morning lives only in the story key (after noon the hour names the part of the day), and
+// the right 24-hour time only in the correct option's label — so the matcher trusts the
+// option's misconception tag and reads its numbers from the scene. Morning has no am-pm
+// trap: the [h, m] candidate equals the answer and is filtered out by the generator.
+import { partAfterNoon } from '../time/time-ranges';
 import type { ClockScene } from '../time/time-scene-types';
 import type { WrongAnswerContext, WrongAnswerExplanation } from './wrong-answer-explanation';
 
@@ -51,11 +52,12 @@ export function explainClock(ctx: WrongAnswerContext): WrongAnswerExplanation | 
   }
   if (tag === 'am-pm-12h') {
     const storyKey = ctx.item.story.key;
-    if (storyKey === 'sangChieuStoryEvening')
-      return { key: 'clockWrongPeriodEvening', params: { h: scene.h } };
-    if (storyKey === 'roman24Story' || storyKey === 'sangChieuStoryAfternoon')
-      return { key: 'clockWrongPeriodAfternoon', params: { h: scene.h } };
-    return fallback;
+    if (storyKey === 'sangChieuStoryMorning') return fallback;
+    const evening = partAfterNoon(scene.h) === 'evening';
+    return {
+      key: evening ? 'clockWrongPeriodEvening' : 'clockWrongPeriodAfternoon',
+      params: { h: scene.h },
+    };
   }
   if (tag === 'five-min-misread') {
     const mark = scene.m / 5;

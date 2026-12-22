@@ -1,0 +1,158 @@
+/* Math items whose answer labels are whole sentences (choose-all-correct
+   statements run to 118 chars, the widest label any math generator makes)
+   or a board of match tiles: on phone landscape the story took the left
+   column and the statements wrapped in the narrow right one, so the item
+   area scrolled 59-221 px and the done button sat below the frame. These
+   items read top to bottom at full width instead, the statements two by
+   two; text stays >= 13 px and buttons >= 44 px. The story and prompt
+   leave 52 px on the right for the pinned close button, whose frame the
+   full-width first line would otherwise run under. */
+@media (max-height: 520px) {
+  #dialog-content .kit-step-card:has(.kit-multi, .kit-match) {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 15px;
+  }
+  #dialog-content .kit-step-card:has(.kit-multi, .kit-match) .kit-step-card__story {
+    padding-right: 52px;
+    line-height: 1.3;
+  }
+  #dialog-content .kit-step-card:has(.kit-multi, .kit-match) .kit-step-card__steps {
+    gap: 2px;
+  }
+  #dialog-content .kit-multi,
+  #dialog-content .kit-match {
+    gap: 4px;
+  }
+  #dialog-content .kit-multi__option {
+    flex: 1 1 48%;
+    padding: 4px 8px;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  #dialog-content .kit-multi__done,
+  #dialog-content .kit-match__done {
+    min-height: 44px;
+  }
+  #dialog-content .kit-match__columns,
+  #dialog-content .kit-match__column {
+    gap: 4px;
+  }
+  #dialog-content .kit-match__left,
+  #dialog-content .kit-match__right {
+    padding: 4px 10px;
+  }
+  #dialog-content .kit-match {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+  #dialog-content .kit-match__done {
+    min-width: 88px;
+  }
+  #dialog-content .kit-match__left,
+  #dialog-content .kit-match__right {
+    min-height: 44px;
+  }
+  #dialog-content:has(.kit-multi, .kit-match) .daily-footer button {
+    min-height: 44px;
+    padding-block: 6px;
+  }
+  #dialog-content .kit-step-card:has(.kit-multi, .kit-match) .kit-step__prompt {
+    margin-bottom: 2px;
+    padding-right: 52px;
+  }
+  /* The practice table quiz's answers column sits under the pinned close
+     button; the bridge quiz has no daily-leave and no such overlap. */
+  #dialog-content:has(> .answers):has(> .daily-leave) > .answers {
+    margin-right: 52px;
+  }
+}
+
+/* Short upright phones: the same statement options scrolled the dialog
+   46-119 px, and a wrong match board 46 px at 360x640 once the feedback
+   joined it. The options keep their full width at a smaller but still
+   >= 13 px size, and the match board tightens to 44 px tiles. */
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 939px) {
+  #dialog-content .kit-step-card:has(.kit-multi, .kit-match) {
+    gap: 6px;
+    font-size: 15px;
+  }
+  #dialog-content .kit-step-card:has(.kit-multi, .kit-match) .kit-step-card__story {
+    line-height: 1.35;
+  }
+  #dialog-content .kit-step-card:has(.kit-multi, .kit-match) .kit-step__prompt {
+    margin-bottom: 2px;
+  }
+  #dialog-content .kit-multi,
+  #dialog-content .kit-match {
+    gap: 4px;
+  }
+  #dialog-content .kit-multi__option {
+    padding: 4px 9px;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  #dialog-content .kit-match__columns,
+  #dialog-content .kit-match__column {
+    gap: 4px;
+  }
+  #dialog-content .kit-match__left,
+  #dialog-content .kit-match__right {
+    min-height: 44px;
+    padding: 4px 9px;
+  }
+  #dialog-content .kit-match__done {
+    min-height: 44px;
+  }
+  #dialog-content:has(.kit-multi, .kit-match) .daily-footer button {
+    min-height: 44px;
+    padding-block: 6px;
+  }
+  #dialog-content:has(.kit-match):has(> .feedback:not(:empty)) > .feedback {
+    margin-top: 4px;
+  }
+}
+
+/* Wide short frames (iPad landscape, 1280x720): the statements share rows
+   two by two. The box still had some 250 px spare at 15 px, so the text
+   keeps 18 px here, wrong answer included; the match board tightens the
+   same way, as its wrong state scrolled 22 px at 1280x720. */
+@media (min-width: 701px) and (min-height: 521px) and (max-height: 900px) {
+  /* The dialog widens past its 560 px, as scene items already do on tablet
+     landscape: at 18 px the longest statements in a 560 px box scrolled
+     53 px at 1280x720, and a wrong real item 18 px. */
+  #dialog:has(> #dialog-content .kit-multi),
+  #dialog:has(> #dialog-content .kit-match) {
+    width: min(880px, calc(100vw - 32px));
+    max-height: calc(100dvh - 24px);
+    padding: 14px 20px;
+  }
+  #dialog-content .kit-step-card:has(.kit-multi, .kit-match) {
+    gap: 8px;
+    font-size: 18px;
+  }
+  #dialog-content .kit-multi,
+  #dialog-content .kit-match {
+    gap: 8px;
+  }
+  #dialog-content .kit-multi__option {
+    flex: 1 1 45%;
+    padding: 8px 12px;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+  #dialog-content .kit-match__columns,
+  #dialog-content .kit-match__column {
+    gap: 8px;
+  }
+  #dialog-content .kit-match__left,
+  #dialog-content .kit-match__right {
+    min-height: 44px;
+    padding: 6px 12px;
+  }
+  #dialog-content .kit-match__done {
+    min-height: 44px;
+  }
+}

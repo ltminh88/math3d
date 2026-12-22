@@ -177,6 +177,8 @@ const twaRaw = defineStrings('wrongAnswer', {
     carryWrongOpAdd: 'Đề hỏi cộng mà bạn trừ rồi. Mình tính lại {a} cộng {b} nhé.',
     carryWrongOpSub: 'Đề hỏi trừ mà bạn cộng rồi. Mình tính lại {a} trừ {b} nhé.',
     carryCheckAdd: 'Bạn kiểm tra lại hàng {col} xem đã nhớ 1 chưa nhé.',
+    digitStepWholeSum:
+      'Ô này chỉ viết một chữ số thôi. Bạn viết chữ số hàng đơn vị, còn 1 chục thì nhớ sang hàng bên trái nhé.',
     carryCheckSub: 'Bạn kiểm tra lại hàng {col} xem đã mượn 1 chưa nhé.',
     carryChainSkipped: 'Bạn tính ra kết quả sau rồi. Mình tính bước đầu {a} {op1} {b} trước nhé.',
     carryChainForgotSecond: 'Bạn điền kết quả bước đầu rồi. Còn phải tính tiếp {op2} {c} nữa nhé.',
@@ -456,6 +458,8 @@ const twaRaw = defineStrings('wrongAnswer', {
     carryWrongOpSub:
       'The question asks you to subtract, but you added. Work out {a} take away {b} again.',
     carryCheckAdd: 'Check the {col} column again — did you carry the 1?',
+    digitStepWholeSum:
+      'This box takes one digit only. Write the ones digit and carry the 1 ten to the next column.',
     carryCheckSub: 'Check the {col} column again — did you borrow 1?',
     carryChainSkipped: 'You worked out the later step. Do the first step, {a} {op1} {b}, first.',
     carryChainForgotSecond:

@@ -383,6 +383,8 @@ test('time-set-clock prompt stays in sight rotated to 740x360', async ({ page },
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await openItem(page, TALL, HOME);
+  // The clock step now fits this area: hold it at the height it had here.
+  await page.addStyleTag({ content: '#dialog-content .kit-step { min-height: 290px }' });
   const failures: string[] = [];
   const lines: string[] = [];
   const checkPrompt = async (label: string): Promise<void> => {

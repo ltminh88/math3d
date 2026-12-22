@@ -202,9 +202,10 @@
 
 .english-slot {
   /* R143: slots sit in a row and wrap only when truly out of space — never
-     one full-width row per word. */
+     one full-width row per word. They share the row evenly from 72 px up, but
+     a slot is never narrower than the word placed in it. */
   flex: 1 1 72px;
-  min-width: 72px;
+  min-width: min-content;
   display: flex;
   min-height: 56px;
 }

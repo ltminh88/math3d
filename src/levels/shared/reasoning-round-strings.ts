@@ -32,7 +32,7 @@ export const trr = defineStrings('reasoningRound', {
     lookPattern: 'Mỗi số hơn số đứng trước bao nhiêu? Đó là bước đếm.',
     planPattern: 'Lấy số đứng trước cộng thêm bước đếm là ra số tiếp theo.',
     lookDiv: 'Lấy tất cả chia cho số ở mỗi phần. Số dư luôn bé hơn số chia.',
-    planFloor: 'Thương là số hộp xếp đầy. Số dư là số còn thừa.',
+    planFloor: 'Thương là số phần chia được. Số dư là số còn thừa.',
     planCeil: 'Còn thừa dù chỉ một bạn thì cũng cần thêm một xe nữa đấy!',
     lookUnknown: 'Muốn tìm thừa số, lấy tích chia cho thừa số kia.',
     planUnknown: 'Thử lại nhé: thay số vừa tìm vào dấu ?, xem hai bên có bằng nhau không.',
@@ -52,6 +52,24 @@ export const trr = defineStrings('reasoningRound', {
     lookCalendar: 'Đếm lần lượt từng ngày, từng tháng. Đừng bỏ sót ngày nào nhé.',
     lookTimeUnit: 'Nhớ lại xem: một giờ có bao nhiêu phút, một ngày có bao nhiêu giờ? Rồi đổi nhé.',
     lookFindDividend: 'Muốn tìm số bị chia, ta lấy thương nhân với số chia.',
+    lookFindDivisor: 'Muốn tìm số chia, ta lấy số bị chia chia cho thương.',
+    lookOtherSide: 'Tính bên không có dấu ? trước. Có kết quả rồi mới tìm số còn thiếu.',
+    lookLeftToRight: 'Chỉ có phép cộng và phép trừ thì tính lần lượt từ trái sang phải.',
+    lookElapsedBack: 'Từ giờ kết thúc, đếm lùi dần cho đủ số phút trong bài nhé.',
+    lookKem: '“Kém” là chưa tới giờ đó: còn thiếu mấy phút nữa mới tới.',
+    planKemRead: 'Đọc giờ mà kim ngắn sắp tới, rồi đếm xem kim dài còn mấy phút nữa tới số 12.',
+    planKemSet: 'Đặt lùi lại một giờ. Rồi từ số 12, lùi kim dài cho đủ số phút kém.',
+    planSetClock: 'Đặt kim ngắn theo giờ trước. Rồi đặt kim dài: mỗi số là thêm năm phút.',
+    look24h: 'Mặt đồng hồ chỉ có 12 số. Xem đề nói buổi sáng, buổi chiều hay buổi tối nhé.',
+    plan24h: 'Đọc giờ trên đồng hồ. Nếu là buổi chiều, buổi tối thì cộng thêm 12.',
+    lookDigitalOrder: 'So số giờ trước, số bé hơn thì sớm hơn. Giờ bằng nhau thì so số phút.',
+    planDigitalOrder: 'Tìm giờ sớm nhất trước. Rồi tìm giờ sớm nhất trong các giờ còn lại.',
+    lookWeekYear: 'Nhớ lại xem: một tuần có mấy ngày, một năm có mấy tháng? Rồi đổi nhé.',
+    lookMonthLength: 'Đếm tháng trên nắm tay: chỗ lồi là tháng dài, chỗ lõm ngắn hơn một ngày.',
+    planMonthLength:
+      'Tháng Một ở chỗ lồi đầu, hết tay thì về lại chỗ đó. Riêng tháng Hai ngắn nhất.',
+    lookFebruary: 'Tháng Hai ngắn nhất trong năm. Năm nhuận thì tháng Hai có thêm một ngày.',
+    planLeapYear: 'Lấy hai chữ số cuối của năm chia cho 4. Chia hết thì đó là năm nhuận.',
     planFindDividend:
       'Đặt tính nhân, nhân lần lượt từ hàng đơn vị, có nhớ thì nhớ sang hàng bên trái. Rồi tìm số đó trong các đáp án.',
     lookQuotientDigits:
@@ -94,7 +112,7 @@ export const trr = defineStrings('reasoningRound', {
     planPattern: 'Add the step to the number before to get the next one.',
     lookDiv:
       'Share equally: divide the whole by the size of each part. The remainder is always smaller than the divisor.',
-    planFloor: 'The quotient is the number of full boxes. The remainder is what is left.',
+    planFloor: 'The quotient is the number of full parts. The remainder is what is left.',
     planCeil: 'Even one child left over needs one more car!',
     lookUnknown: 'The missing factor = the product divided by the other factor.',
     planUnknown: 'Check: put your number in place of ? and see if both sides match.',
@@ -116,6 +134,28 @@ export const trr = defineStrings('reasoningRound', {
     lookCalendar: 'Count the days and months one by one. Do not skip any.',
     lookTimeUnit: 'Remember: how many minutes in an hour, how many hours in a day? Then convert.',
     lookFindDividend: 'To find the dividend, multiply the quotient by the divisor.',
+    lookFindDivisor: 'To find the divisor, divide the dividend by the quotient.',
+    lookOtherSide: 'Work out the side without the ? first. Then find the missing number.',
+    lookLeftToRight: 'With only + and −, work from left to right.',
+    lookElapsedBack: 'Start at the end time and count back all the minutes in the problem.',
+    lookKem: 'That hour has not come yet: some minutes are still missing.',
+    planKemRead:
+      'Read the hour the short hand is about to reach. Then count the minutes left to 12.',
+    planKemSet: 'Set the hour before it. Then move the long hand back from 12 by those minutes.',
+    planSetClock:
+      'Set the short hand to the hour first. Then the long hand: five minutes for each number.',
+    look24h: 'The clock face stops at 12. Does the problem say morning, afternoon or evening?',
+    plan24h: 'Read the clock. If it is afternoon or evening, add 12 to the hour.',
+    lookDigitalOrder:
+      'Compare the hours first: the smaller is earlier. Same hour? Compare the minutes.',
+    planDigitalOrder: 'Find the earliest time first. Then the earliest of the times left.',
+    lookWeekYear: 'Remember: how many days in a week, how many months in a year? Then convert.',
+    lookMonthLength:
+      'Count the months on your fist: a bump is a long month, a dip is one day shorter.',
+    planMonthLength:
+      'January is the first bump; after the last bump, go back to it. February is the shortest.',
+    lookFebruary: 'February is the shortest month. In a leap year it has one more day.',
+    planLeapYear: 'Divide the last two digits of the year by 4. No remainder: a leap year.',
     planFindDividend:
       'Set out the multiplication and work from the ones, carrying to the left. Then find that number among the answers.',
     lookQuotientDigits:

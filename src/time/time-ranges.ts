@@ -40,5 +40,9 @@ export const clock12 = (totalMin: number): { h: number; m: number } => ({
   m: totalMin % 60,
 });
 
+/** What people call hour `h` (1-11 on the face) after noon: 1-6 giờ chiều, 7-11 giờ tối. */
+export const partAfterNoon = (h: number): 'afternoon' | 'evening' =>
+  h <= 6 ? 'afternoon' : 'evening';
+
 /** "8:15" (hour without a leading zero, minutes two digits). */
 export const digitalText = (h: number, m: number): string => `${h}:${String(m).padStart(2, '0')}`;

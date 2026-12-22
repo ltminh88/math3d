@@ -45,15 +45,6 @@
   #dialog-content .kit-step-card .kit-pad__display {
     min-height: 44px;
   }
-  #dialog-content .kit-clock-setter {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    max-width: none;
-  }
-  #dialog-content .kit-clock-setter__face {
-    width: min(150px, 100%);
-  }
 
   /* Math table quiz: the question on the left, the three answers on the
      right, the hint explanation under both, scrolling inside itself if
