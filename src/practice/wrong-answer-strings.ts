@@ -102,7 +102,7 @@ const twaRaw = defineStrings('wrongAnswer', {
       'Kim giờ đã qua số {wrong} và đang gần tới số {h} rồi. Khi đọc giờ kém, mình đọc số giờ sắp tới nhé.',
     clockFiveMin: 'Kim phút đang chỉ số {mark}: đếm 5, 10, 15… tới số {mark} nhé.',
     clockRomanSubtractive: 'Bạn nhìn lại chữ La Mã nhé, chữ I đứng trước hay sau chữ {big} đó?',
-    clockNearHour: 'Bạn nhìn lại kim giờ nhé, nó gần số nào nhất?',
+    clockNearHour: 'Bạn nhìn lại kim giờ nhé: nó chỉ đúng một số, hay nằm giữa hai số nào?',
     clockNearMinute: 'Bạn nhìn lại kim phút nhé, đếm từng vạch 5 phút.',
     clockNearMinuteOne: 'Bạn nhìn lại kim phút nhé, đếm thêm từng vạch nhỏ, mỗi vạch là 1 phút.',
     clockSangChieuFallback:
@@ -396,7 +396,7 @@ const twaRaw = defineStrings('wrongAnswer', {
       'The hour hand has passed {wrong} and is almost at {h}. When the time is "minutes to", read the hour that is coming.',
     clockFiveMin: 'The minute hand points at {mark}: count 5, 10, 15 … up to {mark}.',
     clockRomanSubtractive: 'Look at the Roman numeral again — is the I before or after the {big}?',
-    clockNearHour: 'Look at the hour hand again — which number is it closest to?',
+    clockNearHour: 'Look at the hour hand again: is it on a number, or between two? Which ones?',
     clockNearMinute: 'Look at the minute hand again and count the marks in fives.',
     clockNearMinuteOne:
       'Look at the minute hand again and count the small marks — each one is 1 minute.',
