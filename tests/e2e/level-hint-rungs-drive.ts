@@ -109,7 +109,12 @@ export async function enter(page: Page, region: string) {
 export const state = (page: Page, region: string) =>
   page.evaluate((r) => {
     const w = window as unknown as Record<string, { state?: () => unknown } | undefined>;
-    return w[`__${r}`]?.state?.() ?? null;
+    const hook = w[`__${r}`]?.state?.();
+    if (hook) return hook;
+    // Forest has no test hook; its panel dataset carries the round.
+    const panel = document.querySelector(`.${r}-panel`) as HTMLElement | null;
+    if (!panel || panel.hidden || !panel.getBoundingClientRect().height) return { done: true };
+    return { ...panel.dataset };
   }, region) as Promise<State>;
 export async function typeNum(page: Page, v: number) {
   await blur(page);
@@ -288,14 +293,14 @@ export async function driveRegion(page: Page, region: string, hooks: DriveHooks)
         a = Number(data.divisor),
         b = p / a;
       const answers = data.kind !== 'family' ? [b] : a === b ? [p, b] : [p, p, b, a];
-      if (data.kind !== 'family')
-        await hints(page, region, `${label}-${data.kind}-hintonly`, hooks);
+      await hints(page, region, `${label}-${data.kind}-hintonly`, hooks);
       await typeNum(page, (answers[0] as number) + 1);
-      if (data.kind !== 'family') {
-        await hooks.measure(page, region, `${label}-${data.kind}-wrong`);
-        await hints(page, region, `${label}-${data.kind}`, hooks);
+      await hooks.measure(page, region, `${label}-${data.kind}-wrong`);
+      await hints(page, region, `${label}-${data.kind}`, hooks);
+      for (const [i, v] of answers.entries()) {
+        await typeNum(page, v);
+        await hooks.measure(page, region, `${label}-${data.kind}-answered${i}`);
       }
-      for (const v of answers) await typeNum(page, v);
       await nextBtn(page, region, hooks);
       continue;
     }
@@ -454,7 +459,9 @@ export async function driveRegion(page: Page, region: string, hooks: DriveHooks)
       await giveStep(page, region, e, true);
       const before = JSON.stringify(s);
       s = await state(page, region);
-      if (JSON.stringify(s) === before) {
+      // A fact family asks the same numbers twice in a row, so an unchanged
+      // state there is progress, not a stuck driver; the guard bounds it.
+      if (JSON.stringify(s) === before && s.format !== 'family') {
         hooks.fail(`${region} ${label} driver stuck`);
         break;
       }
