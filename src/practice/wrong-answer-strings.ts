@@ -210,9 +210,9 @@ const twaRaw = defineStrings('wrongAnswer', {
     remFallback:
       'Bạn thử lại nhé: {a} chia {b} được mấy lần, còn thừa mấy? Nhớ số dư phải bé hơn {b}.',
     remFloorBoxesOneMore:
-      'Bạn xếp thêm một hộp nữa rồi. Mình thử xếp {per} cái một hộp xem được mấy hộp nhé.',
+      'Xếp lại từng hộp nhé: mỗi hộp {per} cái, đếm số hộp đầy.',
     remFloorBoxesOneLess:
-      'Bạn dừng sớm một hộp rồi. Mình xem còn đủ {per} cái để xếp thêm một hộp không nhé.',
+      'Xếp lại từng hộp nhé: mỗi hộp {per} cái, đếm số hộp đầy.',
     remFloorBoxesRemainder:
       'Bạn điền số thừa vào ô số hộp rồi. Số hộp là số lần xếp được {per} cái, bạn thử lại nhé.',
     remFloorLeftQuotient:
@@ -220,11 +220,11 @@ const twaRaw = defineStrings('wrongAnswer', {
     remFloorLeftTooBig:
       'Số thừa {w} còn đủ {per} thì vẫn xếp thêm được một hộp nữa. Mình xếp thêm một hộp nhé.',
     remFloorPickTooBig:
-      'Bạn xếp thiếu một hộp rồi. Số còn thừa vẫn đủ xếp thêm một hộp nữa, bạn thử lại nhé.',
+      'Kiểm tra lại nhé: số còn thừa phải bé hơn số ở mỗi hộp.',
     remFloorPickOneMore:
-      'Bạn xếp thêm một hộp nữa rồi. Mình thử xếp {per} cái một hộp xem được mấy hộp nhé.',
+      'Xếp lại từng hộp nhé: mỗi hộp {per} cái, đếm số hộp đầy.',
     remFloorPickRemainderWrong:
-      'Số hộp đúng rồi, nhưng số còn thừa chưa đúng. Bạn lấy {total} trừ đi số đã xếp nhé.',
+      'Bạn kiểm tra lại cả số hộp lẫn số còn thừa nhé.',
     remFloorPickSwapped:
       'Bạn điền ngược hai số rồi. Số hộp là số lần xếp được, số thừa là phần còn lại nhé.',
     remFloorLeftTooBigMany: 'Số còn thừa phải bé hơn số ở mỗi hộp. Xếp lại xem còn thừa mấy nhé.',
@@ -232,11 +232,11 @@ const twaRaw = defineStrings('wrongAnswer', {
     remFloorFallback: 'Bạn thử lại nhé: xếp {per} cái một hộp thì được mấy hộp, còn thừa mấy?',
     remFloorFallbackOther:
       'Bạn thử lại nhé: {total} chia {per} được mấy lần, còn thừa mấy? Nhớ số dư phải bé hơn {per}.',
-    remCeilFullOneMore: 'Bạn tính cả xe chưa đầy rồi. Mình tính xe đầy thôi nhé.',
+    remCeilFullOneMore: 'Xe chưa đầy không tính là xe đầy nhé. Đếm lại các xe chở đủ bạn.',
     remCeilFullRemainder:
       'Bạn điền số thừa vào ô xe đầy rồi. Xe đầy là xe chở đủ {per} bạn, bạn thử lại nhé.',
     remCeilNeedRoundedDown:
-      'Bạn tính được {q} xe đầy rồi, còn thừa {r} bạn nữa nên cần thêm một xe.',
+      'Còn bạn chưa có xe thì chưa đủ xe đâu. Đếm lại số xe cần nhé.',
     remCeilNeedRemainder:
       'Bạn điền số thừa vào ô số xe rồi. Số xe là số chuyến cần đi, bạn thử lại nhé.',
     remCeilFallback: 'Bạn thử lại nhé: còn thừa thì cần thêm một xe nữa đó.',
@@ -508,20 +508,20 @@ const twaRaw = defineStrings('wrongAnswer', {
     remFallback:
       'Try again: how many times does {b} go into {a}, and what is left? Remember the remainder must be less than {b}.',
     remFloorBoxesOneMore:
-      'You packed one more box. Try packing {per} in each box and see how many boxes you get.',
+      'Pack again box by box: {per} in each, and count the full boxes.',
     remFloorBoxesOneLess:
-      'You stopped one box too early. Check whether there are still enough for one more box of {per}.',
+      'Pack again box by box: {per} in each, and count the full boxes.',
     remFloorBoxesRemainder:
       'You wrote the leftover where the number of boxes goes. The number of boxes is how many times you can pack {per} — try again.',
     remFloorLeftQuotient:
       'You wrote the number of boxes where the leftover goes. The leftover is what did not fit — try again.',
     remFloorLeftTooBig: 'A leftover of {w} still fills another box of {per}. Pack one more box.',
     remFloorPickTooBig:
-      'You packed one box too few. The leftover still fills another box — try again.',
+      'Check again: the leftover must be smaller than the number in each box.',
     remFloorPickOneMore:
-      'You packed one more box. Try packing {per} in each box and see how many boxes you get.',
+      'Pack again box by box: {per} in each, and count the full boxes.',
     remFloorPickRemainderWrong:
-      'The boxes are right, but the leftover is not. Take the packed amount away from {total}.',
+      'Check both the boxes and the leftover again.',
     remFloorPickSwapped:
       'You swapped the two numbers. The boxes are how many times you packed; the leftover is what is left.',
     remFloorLeftTooBigMany:
@@ -532,11 +532,11 @@ const twaRaw = defineStrings('wrongAnswer', {
       'Try again: packing {per} in each box, how many boxes do you get, and what is left?',
     remFloorFallbackOther:
       'Try again: how many times does {per} go into {total}, and what is left over? Remember: the remainder must be less than {per}.',
-    remCeilFullOneMore: 'You counted the part-filled car too. Count only the full cars.',
+    remCeilFullOneMore: 'A part-filled car is not a full car. Count the full cars again.',
     remCeilFullRemainder:
       'You put the leftover in the full-cars box. A full car carries {per} children.',
     remCeilNeedRoundedDown:
-      'You found {q} car(s) completely full, and {r} children are still left, so one more car is needed.',
+      'If anyone is still waiting, there are not enough cars. Count again.',
     remCeilNeedRemainder:
       'You put the leftover in the cars box. The cars are the trips you need to make.',
     remCeilFallback: 'Try again: if anything is left over, one more car is needed.',

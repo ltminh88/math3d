@@ -6,6 +6,7 @@
 import type { HintRung } from '../../learning/hint-ladder';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { ReasoningItem } from '../../reasoning/reasoning-types';
+import { reasoningHint } from '../shared/reasoning-round-hints';
 import { gardenKindOf } from './garden-round-plan';
 import type { GardenStrings } from './garden-strings';
 
@@ -25,6 +26,7 @@ function patternHint(rung: HintRung, item: ReasoningItem, pos: number): HintSpec
   const sign = d >= 0 ? '+' : '−';
   if (rung === 2) return spec(d >= 0 ? 'hintRuleAdd' : 'hintRuleSub', { d: Math.abs(d) });
   if (rung === 3) return work(`${prev} ${sign} ${Math.abs(d)}`);
+  if (Math.abs(d) === 1) return spec(d > 0 ? 'hintCountOneAdd' : 'hintCountOneSub', { prev });
   if (Math.abs(d) > 5) return spec('hintCheck', { a, b, d: Math.abs(d) });
   const steps = Array.from({ length: Math.abs(d) - 1 }, (_, i) => prev + Math.sign(d) * (i + 1));
   return spec('hintCount', { sequence: [prev, ...steps, '?'].join(', ') });
@@ -52,7 +54,8 @@ function inverse(text: string, rhs: number): { key: HintSpec['key']; calc: strin
 
 function balanceHint(rung: HintRung, item: ReasoningItem, stepKey: string, part: string): HintSpec {
   const text = String(item.story.params?.text ?? '');
-  if (stepKey === 'askPart') return rung === 2 ? spec('hintPartFirst', { text: part }) : work(part);
+  if (stepKey === 'askPart')
+    return rung === 2 ? spec('hintPartFirst', { text: part }) : work(part);
   const right = text.split(' = ')[1] ?? '';
   const rhs = /^\d+$/.test(right) ? Number(right) : (item.work[0] ?? 0);
   const inv = inverse(text, rhs);
@@ -70,7 +73,7 @@ function bagHint(rung: HintRung, item: ReasoningItem, stepKey: string, part: str
     case 'gardenFirstOp':
       if (rung === 2) return rule;
       if (rung === 3) return spec(brackets ? 'hintFindBrackets' : 'hintFindMul');
-      return spec('hintThenLeftRight');
+      return spec(brackets ? 'hintFirstBrackets' : 'hintFirstMulDiv');
     case 'askPart':
       if (rung === 2) return item.story.key === 'exprValue' ? rule : spec('hintStoryRead');
       return work(part);
@@ -117,6 +120,18 @@ function partOf(item: ReasoningItem): string {
   return String(ask?.prompt.params?.text ?? '');
 }
 
+/** Hint text for any garden round; the borrowed add/sub skills take the arithmetic hints. */
+export function gardenHintText(
+  gs: GardenStrings,
+  rung: HintRung,
+  item: ReasoningItem,
+  stepIndex: number,
+): string {
+  if (rung > 1 && item.skillId.startsWith('add-sub-')) return reasoningHint(item, rung, stepIndex);
+  const hint = gardenHintSpec(rung, item, stepIndex);
+  return gs(hint.key, hint.vars);
+}
+
 /** Renders `rung` into the hint area and returns the text (for the announcement). */
 export function renderGardenHint(
   area: HTMLElement,
@@ -125,8 +140,7 @@ export function renderGardenHint(
   item: ReasoningItem,
   stepIndex: number,
 ): string {
-  const hint = gardenHintSpec(rung, item, stepIndex);
-  const text = gs(hint.key, hint.vars);
+  const text = gardenHintText(gs, rung, item, stepIndex);
   const p = document.createElement('p');
   p.textContent = text;
   area.replaceChildren(p);

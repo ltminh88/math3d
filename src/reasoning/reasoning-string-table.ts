@@ -150,7 +150,7 @@ const en: Record<keyof typeof vi, string> = {
   askLeft: 'How many {item} are left over?',
   askLeftCheck: 'How many {item} are left over? Remember: the remainder must be less than {per}.',
   pickBoxesLeft: 'Pick the right result:',
-  askFull: 'First, how many cars take {per} children each?',
+  askFull: 'First, how many cars are completely full with {per} children?',
   askNeed: 'How many cars are needed, at least, to take everyone?',
   askUnknown: 'The missing number is:',
   askPart: 'Work out first: {text} = ?',

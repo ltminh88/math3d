@@ -15,7 +15,7 @@ export const addSubFormatStrings = {
     askLanding: 'Sau các bước nhảy, bạn dừng ở số nào?',
     barModelPart: '{name} có {a} {item}. Sau khi mua thêm, {nameMid} có tất cả {total} {item}.',
     barModelTotal: '{name} có {a} {item}. {name} mua thêm {b} {item}.',
-    askUnknownBar: 'Thanh nào chưa biết?',
+    askUnknownBar: 'Số nào chưa biết?',
     // The bars are named by role, never by number: a number (or '?') on the
     // label would give the answer away (R103.3).
     barPartHave: 'Phần {name} có',
@@ -65,7 +65,7 @@ export const addSubFormatStrings = {
     askLanding: 'After the jumps, which number do you land on?',
     barModelPart: '{name} has {a} {item}. After buying more, {nameMid} has {total} {item} in all.',
     barModelTotal: '{name} has {a} {item}. {name} buys {b} more {item}.',
-    askUnknownBar: 'Which bar is unknown?',
+    askUnknownBar: 'Which number is unknown?',
     barPartHave: 'The part {name} has',
     barPartAdded: 'The part bought more',
     barBoth: 'The whole (both parts)',
