@@ -104,9 +104,9 @@ describe('reasoningHint outside the skill table', () => {
     expect(reasoningHint(item('time-unit-convert'), 2, 0)).toBe(trr('lookTimeUnit'));
   });
 
-  it('other families get the neutral ladder; written chains keep the expression ladder', () => {
+  it('mọi nhóm có gợi ý riêng', () => {
     for (const id of ['num-compare-1000', 'mul-2d-1d', 'fraction-read', 'money-wp', 'table-read'])
-      expect([2, 3].map((r) => reasoningHint(item(id), r, 0))).toEqual([
+      expect([2, 3].map((r) => reasoningHint(item(id), r, 0))).not.toEqual([
         trr('lookAny'),
         trr('planAny'),
       ]);

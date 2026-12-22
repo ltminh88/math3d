@@ -6,6 +6,7 @@ import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import { type ArithmeticRungs, arithmeticFormHint } from './arithmetic-form-hints';
 import { type MixedRungs, mixedFormHint } from './mixed-form-hints';
 import { type NumberRungs, numberFormHint } from './number-form-hints';
+import { readAndBuyFormHint } from './read-and-buy-form-hints';
 import type { ReasoningStringKey } from './reasoning-round-strings';
 
 type Rungs = ArithmeticRungs | MixedRungs | NumberRungs;
@@ -64,6 +65,7 @@ export function questionFormHint(item: PracticeItem, stepIndex: number): Rungs |
   return (
     arithmeticFormHint(item, stepIndex) ??
     mixedFormHint(item, stepIndex) ??
+    readAndBuyFormHint(item, stepIndex) ??
     numberFormHint(item, stepIndex)
   );
 }
