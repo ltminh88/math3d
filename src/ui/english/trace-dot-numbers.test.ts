@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dotNumbersToHide } from './trace-letter-pad-view';
+import { dotNumbersToHide } from './trace-dot-numbers';
 
 describe('dotNumbersToHide', () => {
   it('hides an upcoming dot that starts at the same point as the current one', () => {
