@@ -38,6 +38,23 @@ function interpolate(template: string, params?: Params): string {
   );
 }
 
+/** A `{name}` still in a shown text: its value was never passed, so a child would read the braces. */
+const UNFILLED = /\{\w+\}/;
+
+/**
+ * Test builds only. Keeps the key for the unit-test setup to check, and reports it as a page
+ * error, which the browser specs collect. Not thrown, so one bad line never breaks the screen.
+ */
+function reportUnfilled(fullKey: string, shown: string): void {
+  const scope = globalThis as {
+    __unfilledTexts?: Set<string>;
+    reportError?: (error: unknown) => void;
+  };
+  scope.__unfilledTexts ??= new Set();
+  scope.__unfilledTexts.add(fullKey);
+  scope.reportError?.(new Error(`[i18n] unfilled placeholder in ${fullKey}: ${shown}`));
+}
+
 function warnMissing(key: string): void {
   if (import.meta.env?.DEV) console.warn(`[i18n] missing key: ${key}`);
 }
@@ -63,6 +80,7 @@ export function t(fullKey: string, params?: Params): string {
     return fullKey;
   }
   const shown = interpolate(text, params);
+  if (import.meta.env?.MODE === 'test' && UNFILLED.test(shown)) reportUnfilled(fullKey, shown);
   return current === 'en' ? applyEnglishSingularPlural(applyEnglishTermOverrides(shown)) : shown;
 }
 
