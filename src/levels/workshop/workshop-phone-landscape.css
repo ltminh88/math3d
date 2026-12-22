@@ -15,7 +15,7 @@
     flex: 1 1 auto;
   }
   .level-layer .workshop-board {
-    padding: 4px 6px;
+    padding: 2px 6px;
   }
   .level-layer .workshop-board :is(.workshop-unit, .workshop-walk) {
     margin: 0;
