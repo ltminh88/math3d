@@ -1,9 +1,8 @@
 /* Math panels with a picture, on phones held sideways: the workshop always, the market and the
    number fort when the question draws one. In a narrow column, 96-130 px high at most, the numbers
-   and words of a picture were 5-8 px tall. Here the picture gets all the width the keys leave free
-   (four in a row) and all the height the words about it leave free; the question's words stand
-   under it, and the right column holds what the child answers. Nothing else shrinks for a hint:
-   the picture gives way down to its least height, and only then does the panel scroll. */
+   and words of a picture were 5-8 px tall. Here the left column holds the picture, as large as
+   the words under it allow, and the right one what the child answers with, then the hint: opening
+   a hint moves neither the picture nor the keys. */
 @media (max-height: 520px) and (max-width: 1000px) {
   .level-layer
     :is(
@@ -15,8 +14,29 @@
     grid-template-rows: auto minmax(min-content, 1fr) auto auto;
     grid-template-areas: "title steps" "scene steps" "story hint" "feedback hint";
 
-    /* Keys, tiles and long lists fill the right column: the hint has its room under the picture. */
-    &:has(.kit-pad, .kit-multi, .kit-order, .kit-match) {
+    /* Five keys in a row; the number typed takes three places of the first row. */
+    &:has(.kit-step--number, .kit-step-card:not([data-steps="1"])) {
+      grid-template-columns: minmax(0, 1fr) 236px;
+    }
+    & .kit-step-card .kit-pad {
+      grid-template-columns: repeat(5, minmax(44px, 1fr));
+      gap: 4px;
+    }
+    & .kit-step-card .kit-pad__display {
+      grid-column: span 3;
+    }
+
+    /* Answered questions stay above the next one, so the steps reach further down. Three
+       questions need longer lines: each has to fit on two. */
+    &:has(.kit-step-card:not([data-steps="1"])) {
+      grid-template-areas: "title steps" "scene steps" "story steps" "feedback hint";
+    }
+    &:has(.kit-step-card[data-steps="3"]) {
+      grid-template-columns: minmax(0, 1fr) 260px;
+    }
+
+    /* Tiles and long lists fill the right column: the hint has its room under the picture. */
+    &:has(.kit-multi, .kit-order, .kit-match) {
       grid-template-rows: auto minmax(min-content, 1fr) repeat(3, auto);
       grid-template-areas: "title steps" "scene steps" "story steps" "feedback steps" "hint steps";
     }
@@ -34,29 +54,9 @@
       grid-area: steps;
       align-self: start;
     }
-    & .kit-step-card .kit-pad {
-      grid-template-columns: repeat(4, minmax(44px, 1fr));
-    }
-
-    /* Several steps need longer lines: five keys in a row, three of whose places in the first row
-       hold the number typed. */
-    &:has(.kit-step-card:not([data-steps="1"])) {
-      grid-template-columns: minmax(0, 1fr) 236px;
-    }
-    & .kit-step-card:not([data-steps="1"]) .kit-pad {
-      grid-template-columns: repeat(5, minmax(44px, 1fr));
-      gap: 4px;
-    }
-    & .kit-step-card:not([data-steps="1"]) .kit-pad__display {
-      grid-column: span 3;
-    }
-
-    /* Three questions, two of them answered above the third: each has to fit on two lines. */
-    &:has(.kit-step-card[data-steps="3"]) {
-      grid-template-columns: minmax(0, 1fr) 260px;
-    }
 
     & :is(.hint-area, .feedback) {
+      align-self: start;
       margin-top: 4px;
     }
     & .hint-area {

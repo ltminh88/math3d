@@ -30,7 +30,7 @@ describe('the frame of a workshop shape', () => {
     const { corners, height } = shapeOutline(scene);
     const ys = corners.map(([, y]) => y);
     expect(Math.min(...ys)).toBeLessThanOrEqual(24);
-    expect(height - Math.max(...ys)).toBeLessThanOrEqual(30);
+    expect(height - Math.max(...ys)).toBeLessThanOrEqual(32);
   });
 
   it.each(SHAPES)('keeps every side label of %s inside', (_, scene) => {

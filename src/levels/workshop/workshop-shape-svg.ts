@@ -42,7 +42,7 @@ const RECT_LEAST_H = 40;
 // the whole picture, numbers included, smaller wherever the height is short.
 const ROOM_ABOVE = 24;
 /** More than above: a gate pushes its side's label down (the practice dialog's fence). */
-const ROOM_BELOW = 30;
+const ROOM_BELOW = 32;
 
 /** Corners of a rectangle scene fitted into the board (very thin ones are thickened). */
 function rectCorners(width: number, height: number): Pt[] {
@@ -103,7 +103,7 @@ export function sideLabelPoint(outline: ShapeOutline, i: number): Pt {
     nx = -nx;
     ny = -ny;
   }
-  const out = Math.abs(nx) * 21 + Math.abs(ny) * 10 + 2;
+  const out = Math.abs(nx) * 21 + Math.abs(ny) * 13 + 2;
   return [mx + nx * out, my + ny * out];
 }
 
