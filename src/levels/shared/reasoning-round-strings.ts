@@ -21,8 +21,7 @@ export const trr = defineStrings('reasoningRound', {
     lookTimesCompare:
       'Vẽ sơ đồ đoạn thẳng nhé: mỗi số là một đoạn, số lớn thì đoạn dài. Đoạn dài gồm mấy đoạn bằng đoạn ngắn?',
     lookCompare: 'Vẽ sơ đồ đoạn thẳng nhé: mỗi số là một đoạn, số lớn thì đoạn dài.',
-    planTimesAdd:
-      'Tìm số của bạn thứ hai trước, bằng phép nhân. Sau đó cộng thêm số của bạn thứ nhất.',
+    planTimesAdd: 'Tìm số của bạn thứ hai bằng phép nhân, rồi cộng số của bạn thứ nhất.',
     planDivideAdd:
       'Tìm số của bạn thứ hai trước, bằng phép chia. Sau đó cộng thêm số của bạn thứ nhất.',
     planMoreLessTotal: 'Tìm số của bạn thứ hai trước. Sau đó cộng số của cả hai bạn.',
@@ -73,17 +72,13 @@ export const trr = defineStrings('reasoningRound', {
       'Tháng Một ở chỗ lồi đầu, hết tay thì về lại chỗ đó. Riêng tháng Hai ngắn nhất.',
     lookFebruary: 'Tháng Hai ngắn nhất trong năm. Năm nhuận thì tháng Hai có thêm một ngày.',
     planLeapYear: 'Lấy hai chữ số cuối của năm chia cho 4. Chia hết thì đó là năm nhuận.',
-    planFindDividend:
-      'Đặt tính nhân, nhân lần lượt từ hàng đơn vị, có nhớ thì nhớ sang hàng bên trái. Rồi tìm số đó trong các đáp án.',
+    planFindDividend: 'Đặt tính, nhân từ hàng đơn vị, nhớ sang trái, rồi tìm số đó trong đáp án.',
     lookQuotientDigits:
-      'So sánh chữ số đầu tiên của số bị chia với số chia. Nếu bé hơn số chia thì phải lấy hai chữ số đầu để chia, nên thương ít hơn số bị chia một chữ số.',
-    planQuotientDigits:
-      'Chia lần lượt từ trái sang phải. Mỗi lần chia viết một chữ số vào thương, kể cả chữ số 0.',
+      'Chữ số đầu bé hơn số chia thì lấy hai chữ số, nên thương bớt đi một chữ số.',
+    planQuotientDigits: 'Chia từ trái sang phải, mỗi lần viết một chữ số vào thương, kể cả 0.',
     lookRemCheck: 'Số dư luôn bé hơn số chia. Kết quả nào có số dư không bé hơn số chia là sai.',
-    planRemCheck:
-      'Thử lại từng kết quả: lấy thương nhân với số chia, rồi cộng số dư, phải ra đúng số bị chia. Số dư còn phải bé hơn số chia nữa.',
-    lookReduceTimes:
-      '“Giảm đi một số lần” khác với “giảm đi một số đơn vị”. Nhớ lại xem mỗi kiểu làm phép tính gì nhé.',
+    planRemCheck: 'Thử lại: thương × số chia + số dư = số bị chia, và số dư bé hơn số chia.',
+    lookReduceTimes: '“Giảm đi mấy lần” khác “giảm đi mấy đơn vị”: mỗi kiểu một phép tính nhé.',
     planReduceTimes: '“Giảm đi mấy lần” thì ngược lại với “gấp lên mấy lần”.',
     ...TIME_HINT_STRINGS.vi,
   },
@@ -107,15 +102,13 @@ export const trr = defineStrings('reasoningRound', {
     planDivideAdd: 'Find the second amount first (divide), then add the first amount.',
     planMoreLessTotal: 'Find the second amount first, then add the two amounts together.',
     lookUnit: 'Each part is the same. Find one part first, then work out the parts asked for.',
-    planUnit:
-      'Share equally to find one part first, then multiply by the number of parts asked for.',
+    planUnit: 'Share equally for one part, then multiply by the parts asked for.',
     planTimesCompare:
       '“How many times” means dividing the big number by the small one, not subtracting.',
     planMoreCompare: '“How many more” means taking the small number from the big one.',
     lookPattern: 'See how much each number grows from the one before: that is the step.',
     planPattern: 'Add the step to the number before to get the next one.',
-    lookDiv:
-      'Share equally: divide the whole by the size of each part. The remainder is always smaller than the divisor.',
+    lookDiv: 'Divide by the part size; the remainder is always smaller than the divisor.',
     planFloor: 'The quotient is the number of full parts. The remainder is what is left.',
     planCeil: 'Even one child left over needs one more car!',
     lookUnknown: 'The missing factor = the product divided by the other factor.',
@@ -131,10 +124,8 @@ export const trr = defineStrings('reasoningRound', {
     lookPolyline: 'The length of a broken line is the sum of the lengths of its segments.',
     lookCollinear: 'Three points are in line when one straight line goes through all. Try a ruler.',
     planGeo: 'Point at each point and each side of the picture, then read the question again.',
-    lookClock:
-      'The short hand shows the hour, the long hand the minutes. Read the short hand first.',
-    planClock:
-      'Read the hour from the short hand, then count the minutes on the long hand: five for each number.',
+    lookClock: 'The short hand shows the hour, the long hand minutes. Read the hour first.',
+    planClock: 'Read the hour from the short hand; count minutes: five for each number.',
     lookElapsed: 'Start at the first time and count on, bit by bit, to the later time.',
     lookCalendar: 'The calendar has seven columns, one for each day of the week.',
     lookTimeUnit: 'Remember: how many minutes in an hour, how many hours in a day? Then convert.',
@@ -145,35 +136,27 @@ export const trr = defineStrings('reasoningRound', {
     lookLeftToRight: 'With only + and −, work from left to right.',
     lookElapsedBack: 'Start at the end time and count back all the minutes in the problem.',
     lookKem: 'That hour has not come yet: some minutes are still missing.',
-    planKemRead:
-      'Read the hour the short hand is about to reach. Then count the minutes left to 12.',
+    planKemRead: 'Read the hour the short hand nears, then count minutes left to 12.',
     planKemSet: 'Set the hour before it. Then move the long hand back from 12 by those minutes.',
-    planSetClock:
-      'Set the short hand to the hour first. Then the long hand: five minutes for each number.',
+    planSetClock: 'Set the short hand to the hour, then the long hand: five minutes a number.',
     look24h: 'The clock face stops at 12. Does the problem say morning, afternoon or evening?',
     plan24h: 'Read the clock. If it is afternoon or evening, add 12 to the hour.',
-    lookDigitalOrder:
-      'Compare the hours first: the smaller is earlier. Same hour? Compare the minutes.',
+    lookDigitalOrder: 'Compare hours first: smaller is earlier. Same hour? Compare minutes.',
     planDigitalOrder: 'Find the earliest time first. Then the earliest of the times left.',
     lookWeekYear: 'Remember: how many days in a week, how many months in a year? Then convert.',
-    lookMonthLength:
-      'Count the months on your fist: a bump is a long month, a dip is one day shorter.',
+    lookMonthLength: 'Count months on your fist: bumps are long months, dips one day shorter.',
     planMonthLength:
-      'January is the first bump; after the last bump, go back to it. February is the shortest.',
+      'January is the first bump; after the last, start again. February is shortest.',
     lookFebruary: 'February is the shortest month. In a leap year it has one more day.',
     planLeapYear: 'Divide the last two digits of the year by 4. No remainder: a leap year.',
-    planFindDividend:
-      'Set out the multiplication and work from the ones, carrying to the left. Then find that number among the answers.',
+    planFindDividend: 'Multiply from the ones, carrying left, then find it among the answers.',
     lookQuotientDigits:
-      'Compare the first digit of the dividend with the divisor. If it is smaller, divide the first two digits instead, so the quotient has one digit fewer than the dividend.',
+      'Is the first digit too small? Take two, so the quotient has one digit fewer.',
     planQuotientDigits:
       'Divide from left to right. Each step puts one digit in the quotient, even a 0.',
-    lookRemCheck:
-      'The remainder is always smaller than the divisor. A result whose remainder is not smaller is wrong.',
-    planRemCheck:
-      'Check each result: multiply the quotient by the divisor, add the remainder, and you must get the dividend. The remainder must also be smaller than the divisor.',
-    lookReduceTimes:
-      '“Make n times smaller” is not “take away n”. Remember which calculation each one needs.',
+    lookRemCheck: 'The remainder must be smaller than the divisor, or the result is wrong.',
+    planRemCheck: 'Check: quotient × divisor + remainder = dividend, and remainder < divisor.',
+    lookReduceTimes: '“n times smaller” is not “take away n”: each needs its own calculation.',
     planReduceTimes: '“n times smaller” is the opposite of “n times bigger”.',
     ...TIME_HINT_STRINGS.en,
   },
