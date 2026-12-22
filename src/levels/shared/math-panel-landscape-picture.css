@@ -27,7 +27,7 @@
     }
     & .kit-step-card__story {
       grid-area: story;
-      margin: 6px 0 0;
+      margin: 4px 0 0;
       line-height: 1.3;
     }
     & .kit-step-card__steps {
@@ -36,6 +36,26 @@
     }
     & .kit-step-card .kit-pad {
       grid-template-columns: repeat(4, minmax(44px, 1fr));
+    }
+
+    /* Several steps need longer lines: five keys in a row, three of whose places in the first row
+       hold the number typed. */
+    &:has(.kit-step-card:not([data-steps="1"])) {
+      grid-template-columns: minmax(0, 1fr) 236px;
+    }
+    & .kit-step-card:not([data-steps="1"]) .kit-pad {
+      grid-template-columns: repeat(5, minmax(44px, 1fr));
+      gap: 4px;
+    }
+    & .kit-step-card:not([data-steps="1"]) .kit-pad__display {
+      grid-column: span 3;
+    }
+
+    & :is(.hint-area, .feedback) {
+      margin-top: 4px;
+    }
+    & .hint-area {
+      padding-block: 6px;
     }
 
     /* The hint button takes no row of its own, and nothing pushes it away. */

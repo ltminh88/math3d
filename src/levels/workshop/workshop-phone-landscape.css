@@ -15,7 +15,10 @@
     flex: 1 1 auto;
   }
   .level-layer .workshop-board {
-    padding: 6px;
+    padding: 4px 6px;
+  }
+  .level-layer .workshop-board :is(.workshop-unit, .workshop-walk) {
+    margin: 0;
   }
   /* How far the walk is and the button that walks on share one line. */
   .level-layer .workshop-board > .workshop-fence {
@@ -37,7 +40,9 @@
   }
   /* So do what one tile is worth and the button that lays a row of them. A board of tiles cannot
      shrink, but its question has a single step: the words stand above the keys again. */
-  .level-layer .workshop-panel:has(.workshop-tiles) :is(.workshop-card-host, .kit-step-card) {
+  .level-layer
+    .workshop-panel:has(.workshop-board > .workshop-tiles)
+    :is(.workshop-card-host, .kit-step-card) {
     display: block;
     grid-area: steps;
   }

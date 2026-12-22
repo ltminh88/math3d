@@ -113,4 +113,8 @@
     grid-template-rows: repeat(3, auto) minmax(min-content, 1fr) repeat(3, auto);
     grid-template-areas: "title card" "scene card" "feedback card" ". card" "hintbtn card" "hint hint" "next next";
   }
+  .level-layer :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel) > .hint-area {
+    margin-top: 4px;
+    padding-block: 4px;
+  }
 }
