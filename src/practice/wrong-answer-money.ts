@@ -66,6 +66,8 @@ function explainChangeBack(ctx: WrongAnswerContext): WrongAnswerExplanation | nu
   const totalText = formatMoney(total);
   if (w === total) return { key: 'moneyChangeTotal', params: { total: totalText, paid: paidText } };
   if (w === paid) return { key: 'moneyChangeWholeNote', params: { paid: paidText } };
+  // When the total equals the change, naming the total states the answer.
+  if (total === change) return { key: 'moneyFallback' };
   if (w === paid + total)
     return { key: 'moneyChangeAdded', params: { paid: paidText, total: totalText } };
   // Off by exactly one banknote — or by one extra zero (10× the change).

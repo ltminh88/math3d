@@ -20,8 +20,22 @@ function explainPlain(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
   const b = numParam(params, 'b');
   const w = ctx.wrongNumber;
   if (a === undefined || b === undefined || w === undefined) return null;
-  const isAdd = ctx.item.story.key === 'addCalc';
-  return explainCalcStep(a, b, isAdd, w, ctx.step.answer, isAdd ? '+' : '−');
+  // The sign comes from the story form, never guessed from the skill: the
+  // plain forms name it in the key, column/mental forms carry it in
+  // params.op. Forms that must not restate the operands — a hidden digit,
+  // three numbers, a bracket expression — and any unknown form get the
+  // plain fallback, which names no numbers and no sign.
+  const key = ctx.item.story.key;
+  const op =
+    key === 'addCalc'
+      ? '+'
+      : key === 'subCalc'
+        ? '−'
+        : key === 'columnCalc' || key === 'mentalRoundCalc'
+          ? params?.op
+          : undefined;
+  if (op !== '+' && op !== '−') return FALLBACK;
+  return explainCalcStep(a, b, op === '+', w, ctx.step.answer, op);
 }
 
 function explainWp(ctx: WrongAnswerContext): WrongAnswerExplanation | null {

@@ -1,3 +1,6 @@
+// Re-pinned for the books table question: table-max-min asks which group read the
+// most/fewest whenever the books group is drawn, at any tier, not only in the T3
+// books form; nothing else moves.
 // Re-pinned for multiplication order: expr-from-story and unknown-add-sub-wp read amount × count; nothing else moves.
 // Seed digests of every catalog skill outside the arithmetic family (English excluded:
 // itemForSkill has no English branch). Measured on the Phase 8 branch before Math plan
@@ -135,7 +138,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'money-wp': '2968900a',
   'tally-count': '4389259d',
   'table-read': '9c3ec08f', // savings money context (thousands of đồng)
-  'table-max-min': '67c1ab65',
+  'table-max-min': '284c89cd',
   'table-sums': '590339d6', // savings money context (thousands of đồng)
   'table-fill-missing': 'f1a4d9bb',
   'chance-bag': '3f4304c4',

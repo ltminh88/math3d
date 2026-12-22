@@ -1,11 +1,12 @@
 // Per-skill explanations shown when a child answers wrong in the lesson/daily dialog
 // (R35). Each key names one likely confusion; the sentence points at the mistake with
 // the question's own numbers and never states the answer. Lanes 2–3 add their keys here.
-import { defineStrings } from '../i18n/i18n';
+import { defineStrings, type Params } from '../i18n/i18n';
+import { formatNumber } from '../numbers/numbers-format';
 import { SIGN_WRONG_ANSWER_EN, SIGN_WRONG_ANSWER_VI } from './wrong-answer-sign-strings';
 import { UNKNOWN_WRONG_ANSWER_EN, UNKNOWN_WRONG_ANSWER_VI } from './wrong-answer-unknown-strings';
 
-export const twa = defineStrings('wrongAnswer', {
+const twaRaw = defineStrings('wrongAnswer', {
   vi: {
     ...UNKNOWN_WRONG_ANSWER_VI,
     ...SIGN_WRONG_ANSWER_VI,
@@ -70,7 +71,8 @@ export const twa = defineStrings('wrongAnswer', {
     areaEqualReversed: 'Bạn đếm lại số ô hình A và hình B nhé, hình nào nhiều ô hơn?',
     areaForgotSub: 'Hình A có {a} ô, hình B có {b} ô. Bạn trừ đi số ô hình B nhé.',
     areaAddInstead: 'Hỏi hơn nhau bao nhiêu thì mình trừ đi, không cộng đâu nhé.',
-    areaWrongUnit: 'Diện tích đếm bằng ô vuông, nên đơn vị là xăng-ti-mét vuông nhé.',
+    areaWrongUnit:
+      'Diện tích đếm bằng ô vuông, không đo như độ dài. Đơn vị nào dùng cho diện tích nhỉ?',
     areaDiffIsB: 'Bạn điền số ô của hình B rồi. Hiệu là số ô hình A trừ hình B, bạn thử lại nhé.',
     areaFallback: 'Bạn đếm lại từng ô một nhé, chỉ tay vào từng ô đã đếm.',
     // Nhóm 5 — phân số chia đều (fraction-wp + fraction-of-set-*)
@@ -88,13 +90,13 @@ export const twa = defineStrings('wrongAnswer', {
     fracKFriendsWhole:
       'Bạn lấy cả {count} cái rồi. Bài hỏi {k} bạn thôi, mình nhân phần một bạn với {k} nhé.',
     fracKFriendsK: 'Số {k} chỉ là số bạn thôi. Bạn nhân phần một bạn với {k} xem bằng mấy nhé.',
-    fracFallback: 'Nhớ nhé, 1/{n} là một phần trong {n} phần bằng nhau của {count}.',
+    fracFallback: 'Bạn đọc lại đề nhé: chia đều thành mấy phần, và bài hỏi mấy phần?',
     // Nhóm 6 — đồng hồ số La Mã / sáng–chiều (roman-clock-hour / clock-sang-chieu-24h)
     clockWrongPeriodAfternoon: 'Đồng hồ chỉ {h} giờ, mà đang buổi chiều. Bạn cộng thêm 12 giờ nhé.',
     clockWrongPeriodEvening: 'Đồng hồ chỉ {h} giờ, mà đang buổi tối. Bạn cộng thêm 12 giờ nhé.',
     clockKemWrongHour:
       'Kim giờ đã qua số {wrong} và đang gần tới số {h} rồi. Khi đọc giờ kém, mình đọc số giờ sắp tới nhé.',
-    clockFiveMin: 'Kim phút đang ở vạch {mark}. Mỗi vạch là 5 phút nhé.',
+    clockFiveMin: 'Kim phút đang chỉ số {mark}. Từ số này đến số kế tiếp là 5 phút nhé.',
     clockRomanSubtractive: 'Bạn nhìn lại chữ La Mã nhé, chữ I đứng trước hay sau chữ {big} đó?',
     clockNearHour: 'Bạn nhìn lại kim giờ nhé, nó gần số nào nhất?',
     clockNearMinute: 'Bạn nhìn lại kim phút nhé, đếm từng vạch 5 phút.',
@@ -150,9 +152,9 @@ export const twa = defineStrings('wrongAnswer', {
     dataFillFallback: 'Bạn nhìn lại bảng nhé, ô trống ở hàng nào, cột nào?',
     dataMaxNear: 'Cột bạn chọn cũng nhiều, nhưng chưa phải nhiều nhất. Mình so lại các cột nhé.',
     dataMinNear: 'Cột bạn chọn cũng ít, nhưng chưa phải ít nhất. Mình so lại các cột nhé.',
-    dataMaxReversed: 'Bạn chọn ngược rồi. Đề hỏi nhiều nhất, mình tìm cột cao nhất nhé.',
-    dataMinReversed: 'Bạn chọn ngược rồi. Đề hỏi ít nhất, mình tìm cột thấp nhất nhé.',
-    dataMaxMinFallback: 'Bạn so lại các cột nhé, cột nào cao nhất, cột nào thấp nhất?',
+    dataMaxReversed: 'Bạn chọn ngược rồi. Đề hỏi nhiều nhất, mình tìm số lớn nhất trong bảng nhé.',
+    dataMinReversed: 'Bạn chọn ngược rồi. Đề hỏi ít nhất, mình tìm số bé nhất trong bảng nhé.',
+    dataMaxMinFallback: 'Bạn so lại các cột nhé, cột nào có số lớn nhất, cột nào có số bé nhất?',
     dataTallyCountedAll: 'Bạn đếm cả dấu X rồi. Đề chỉ hỏi dấu O thôi, bạn đếm lại nhé.',
     dataTallyCountedMiss: 'Bạn đếm dấu X rồi. Đề hỏi dấu O cơ, bạn đếm lại nhé.',
     dataTallyFallback: 'Bạn đếm lại từng dấu một nhé, O là trúng, X là trượt.',
@@ -163,12 +165,13 @@ export const twa = defineStrings('wrongAnswer', {
     dataChanceBagNotThere:
       'Màu đó không có trong túi đâu. Mình xem lại trong túi có những màu nào nhé.',
     dataChanceDiceCertain:
-      'Mặt {face} có thể ra, nhưng còn mặt khác nữa. Mình xem lại xúc xắc có những mặt nào nhé.',
-    dataChanceDiceIsThere: 'Mặt {face} chấm có thể ra đó. Mình xem lại các mặt của xúc xắc nhé.',
+      'Ngoài mặt {face} chấm, xúc xắc còn những mặt khác nữa. Mình xem lại xúc xắc có những mặt nào nhé.',
+    dataChanceDiceIsThere:
+      'Trên xúc xắc có mặt {face} chấm đó. Mình xem lại các mặt của xúc xắc nhé.',
     dataChanceDiceNotThere:
       'Mặt {face} chấm không có trên xúc xắc đâu. Xúc xắc chỉ có từ 1 đến 6 chấm thôi nhé.',
     dataChanceDiceAll:
-      'Gieo một lần thì ra mặt nào đó từ 1 đến 6 chấm, chắc chắn luôn. Mình xem lại các mặt của xúc xắc nhé.',
+      'Mình xem lại các mặt của xúc xắc nhé: có mặt nào ít hơn 1 chấm hay nhiều hơn 6 chấm không?',
     dataFallback: 'Bạn đọc lại tiêu đề bảng và tìm đúng hàng, đúng cột rồi tính lại nhé.',
     // Nhóm 9 — cộng/trừ có nhớ (add-sub-1000 + wp/chain, add/sub 4–5 chữ số, find-error, missing-digit)
     carryWrongOpAdd: 'Đề hỏi cộng mà bạn trừ rồi. Mình tính lại {a} cộng {b} nhé.',
@@ -190,7 +193,7 @@ export const twa = defineStrings('wrongAnswer', {
       'Bạn điền số dư vào ô thương rồi. Thương là số lần chia được, bạn thử lại nhé.',
     remQuotientZero: 'Thương có chữ số 0, bạn đừng bỏ mất. Mình chia lại từng hàng nhé.',
     remRemainderTooBig:
-      'Số dư {w} còn lớn hơn {b} thì vẫn chia tiếp được. Mình chia thêm một lần nữa nhé.',
+      'Số dư phải bé hơn {b}. Còn dư {w} thì vẫn chia tiếp được, bạn tính lại nhé.',
     remRemainderQuotient:
       'Bạn điền thương {q} vào ô số dư rồi. Số dư là phần còn thừa sau khi chia {a} cho {b}, bạn thử lại nhé.',
     remFallback:
@@ -224,11 +227,13 @@ export const twa = defineStrings('wrongAnswer', {
     remCeilNeedRemainder:
       'Bạn điền số thừa vào ô số xe rồi. Số xe là số chuyến cần đi, bạn thử lại nhé.',
     remCeilFallback: 'Bạn thử lại nhé: còn thừa thì cần thêm một xe nữa đó.',
+    remCeilFullFallback:
+      'Bạn thử lại nhé: mỗi xe chở {per} bạn thì {total} bạn ngồi đầy được mấy xe?',
     // Nhóm 11 — thang đo độ dài (meas-len-*, meas-mm-convert, meas-ruler-read)
     lenDirection:
       'Bạn đổi ngược chiều rồi. Nhớ thang đo: 1 m = 10 dm = 100 cm = 1 000 mm, đi xuống thì nhân, đi lên thì chia nhé.',
     lenFactor:
-      'Bạn mới nhân có một lần 10. Thang đo là 1 m = 10 dm = 100 cm = 1 000 mm, bạn đếm lại xem qua mấy bậc nhé.',
+      'Bạn đổi chưa đúng bậc rồi. Thang đo là 1 m = 10 dm = 100 cm = 1 000 mm, bạn đếm lại xem hai đơn vị cách nhau mấy bậc nhé.',
     lenDmSkipped:
       'Bạn nhảy qua mất một bậc rồi. Thang đo là 1 m = 10 dm = 100 cm = 1 000 mm, bạn đi từng bậc một nhé.',
     lenMixedConcat:
@@ -337,7 +342,8 @@ export const twa = defineStrings('wrongAnswer', {
     areaEqualReversed: 'Count the squares in shapes A and B again — which one has more?',
     areaForgotSub: 'Shape A has {a} squares and shape B has {b}. Take away shape B’s squares.',
     areaAddInstead: 'To find how many more, subtract — do not add.',
-    areaWrongUnit: 'Area is counted in squares, so the unit is square centimetres.',
+    areaWrongUnit:
+      'Area is counted in squares, not measured like a length. Which unit is used for area?',
     areaDiffIsB:
       'You wrote shape B’s squares. The difference is shape A take away shape B — try again.',
     areaFallback: 'Count the squares again one by one, pointing at each one you have counted.',
@@ -357,13 +363,15 @@ export const twa = defineStrings('wrongAnswer', {
       'You took all {count}. The question asks about {k} children only — multiply one share by {k}.',
     fracKFriendsK:
       '{k} is only how many children there are. Multiply one share by {k} and see what you get.',
-    fracFallback: 'Remember, 1/{n} is one of {n} equal parts of {count}.',
+    fracFallback:
+      'Read the question again: into how many equal parts is it shared, and how many parts does it ask about?',
     clockWrongPeriodAfternoon:
       'The clock shows {h} o’clock, and it is the afternoon. Add 12 hours.',
     clockWrongPeriodEvening: 'The clock shows {h} o’clock, and it is the evening. Add 12 hours.',
     clockKemWrongHour:
       'The hour hand has passed {wrong} and is almost at {h}. When the time is "minutes to", read the hour that is coming.',
-    clockFiveMin: 'The minute hand is on mark {mark}. Each mark is 5 minutes.',
+    clockFiveMin:
+      'The minute hand points at {mark}. From this number to the next one is 5 minutes.',
     clockRomanSubtractive: 'Look at the Roman numeral again — is the I before or after the {big}?',
     clockNearHour: 'Look at the hour hand again — which number is it closest to?',
     clockNearMinute: 'Look at the minute hand again and count the marks in fives.',
@@ -419,10 +427,11 @@ export const twa = defineStrings('wrongAnswer', {
     dataMaxNear: 'Your column is big, but not the biggest. Compare the columns again.',
     dataMinNear: 'Your column is small, but not the smallest. Compare the columns again.',
     dataMaxReversed:
-      'You picked the opposite one. The question asks for the most, so find the tallest column.',
+      'You picked the opposite one. The question asks for the most, so find the biggest number in the table.',
     dataMinReversed:
-      'You picked the opposite one. The question asks for the fewest, so find the shortest column.',
-    dataMaxMinFallback: 'Compare the columns again: which is the tallest, which is the shortest?',
+      'You picked the opposite one. The question asks for the fewest, so find the smallest number in the table.',
+    dataMaxMinFallback:
+      'Compare the columns again: which has the biggest number, which has the smallest?',
     dataTallyCountedAll: 'You counted the X marks too. Only count the O marks.',
     dataTallyCountedMiss: 'You counted the X marks. The question asks for the O marks.',
     dataTallyFallback: 'Count the marks again one by one: O is a hit, X is a miss.',
@@ -434,12 +443,12 @@ export const twa = defineStrings('wrongAnswer', {
     dataChanceBagNotThere:
       'That colour is not in the bag. Look again at which colours are in the bag.',
     dataChanceDiceCertain:
-      'Face {face} can come up, but so can other faces. Look again at the faces of the die.',
-    dataChanceDiceIsThere: 'Face {face} can come up. Look again at the faces of the die.',
+      'Besides face {face}, the die has other faces too. Look again at which faces the die has.',
+    dataChanceDiceIsThere: 'Face {face} is on the die. Look again at the faces of the die.',
     dataChanceDiceNotThere:
       'There is no {face} face on the die. The die only has faces from 1 to 6.',
     dataChanceDiceAll:
-      'One roll always lands on a face from 1 to 6, so it is certain. Look again at the faces of the die.',
+      'Look again at the faces of the die: is there a face with fewer than 1 dot or more than 6 dots?',
     dataFallback:
       'Read the table title again, find the right row and column, then work it out again.',
     carryWrongOpAdd:
@@ -463,7 +472,7 @@ export const twa = defineStrings('wrongAnswer', {
     remQuotientZero:
       'The quotient has a 0 in it — do not leave it out. Divide column by column again.',
     remRemainderTooBig:
-      'A remainder of {w} is still bigger than {b}, so you can share once more. Divide one more time.',
+      'The remainder must be smaller than {b}. With {w} still left over, you can share once more — work it out again.',
     remRemainderQuotient:
       'You put the quotient {q} in the remainder box. The remainder is what is left after sharing {a} by {b}.',
     remFallback:
@@ -497,11 +506,13 @@ export const twa = defineStrings('wrongAnswer', {
     remCeilNeedRemainder:
       'You put the leftover in the cars box. The cars are the trips you need to make.',
     remCeilFallback: 'Try again: if anything is left over, one more car is needed.',
+    remCeilFullFallback:
+      'Try again: if each car carries {per} children, how many cars will {total} children fill?',
     // Group 11 — the length ladder (meas-len-*, meas-mm-convert, meas-ruler-read)
     lenDirection:
       'You converted the wrong way round. Remember the ladder: 1 m = 10 dm = 100 cm = 1 000 mm — going down you multiply, going up you divide.',
     lenFactor:
-      'You only multiplied by 10 once. The ladder is 1 m = 10 dm = 100 cm = 1 000 mm — count how many steps you crossed.',
+      'That is not the right step on the ladder. The ladder is 1 m = 10 dm = 100 cm = 1 000 mm — count how many steps apart the two units are.',
     lenDmSkipped:
       'You skipped a step. The ladder is 1 m = 10 dm = 100 cm = 1 000 mm — go one step at a time.',
     lenMixedConcat:
@@ -547,4 +558,18 @@ export const twa = defineStrings('wrongAnswer', {
   },
 });
 
-export type WrongAnswerKey = Parameters<typeof twa>[0];
+export type WrongAnswerKey = Parameters<typeof twaRaw>[0];
+
+/** Feedback numbers are grouped like the question's (83 437), at display
+ * time only — params stay plain numbers so matchers and tests compare
+ * values, not text. */
+export function twa(key: WrongAnswerKey, params?: Params): string {
+  if (!params) return twaRaw(key);
+  const shown: Params = {};
+  for (const [name, value] of Object.entries(params))
+    shown[name] =
+      typeof value === 'number' && Number.isInteger(value) && Math.abs(value) >= 1000
+        ? formatNumber(value)
+        : value;
+  return twaRaw(key, shown);
+}
