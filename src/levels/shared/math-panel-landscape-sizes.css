@@ -70,10 +70,10 @@
   }
 
   /* A multi-step card keeps every done step above the pad, so two done steps pushed the pad's last
-     row past the 360 px frame. In garden, cave and numberfort the done steps are smaller, their
-     answer runs on after the question, and the pad's display is lower; keys stay 44 px, text
-     stays >= 13 px. */
-  .level-layer :is(.garden-panel, .cave-panel, .numberfort-panel) .kit-step--done {
+     row past the 360 px frame. The done steps are smaller and their answer runs on after the
+     question; in garden, cave and numberfort the pad's display is lower too. Keys stay 44 px,
+     text stays >= 13 px. */
+  .level-layer .kit-step--done {
     font-size: 14px;
     line-height: 1.3;
   }

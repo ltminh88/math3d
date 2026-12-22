@@ -37,6 +37,7 @@
   .level-layer .workshop-walk-next {
     width: auto;
     min-height: 44px;
+    padding-inline: 12px;
   }
   /* So do what one tile is worth and the button that lays a row of them. A board of tiles cannot
      shrink, but its question has a single step: the words stand above the keys again. */

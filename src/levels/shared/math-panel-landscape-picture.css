@@ -28,7 +28,7 @@
 
     /* Answered questions stay above the next one, so the steps reach further down. Three
        questions need longer lines: each has to fit on two. */
-    &:has(.kit-step-card:not([data-steps="1"])) {
+    &:has(.kit-step--done) {
       grid-template-areas: "title steps" "scene steps" "story steps" "feedback hint";
     }
     &:has(.kit-step-card[data-steps="3"]) {
@@ -60,7 +60,10 @@
       margin-top: 4px;
     }
     & .hint-area {
-      padding-block: 6px;
+      padding-block: 4px;
+    }
+    & .kit-step__prompt {
+      margin-bottom: 2px;
     }
 
     /* The hint button takes no row of its own, and nothing pushes it away. */
