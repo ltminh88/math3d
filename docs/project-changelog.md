@@ -1,5 +1,45 @@
 # Project changelog
 
+## 2026-12-22 — Maths levels are playable on phones held sideways
+
+- Cánh Đồng, round 1: the soil cells sat below the screen, so a child could not plant and
+  the round could not go on. The panel now docks at 320 px, every cell is on screen and
+  tappable, and the zoom buttons no longer cover the guide line.
+- Thung Lũng Hình Học, round 1: the panel covered the set-square corners and the circle
+  points, so taps did nothing. The panel is narrower, the guide line runs along the top,
+  and the camera frames the board in the part of the screen that stays free.
+- Khu Vườn, Hang Đố Vui, Lâu Đài Số, Rừng Nhân Chia and Tháp Toán Học: the whole number
+  pad and the hint button stay on screen; the panels scrolled 27–140 px at 740x360.
+- The bridge quiz (99 px of scrolling at 740x360) and the English island's word-order
+  sentence now show the question, answers, hint and check or build button at once.
+
+## 2026-12-22 — Heavy practice items fit upright phones once answered
+
+- In "Luyện tập hôm nay" and "Ôn theo bài", the longest picture items (nine-step
+  subtraction, five-step column sums, area, radius and polyline items) no longer scroll
+  or cut the next button off after a wrong try or a full answer. They ran up to 80 px past
+  short phones and 162 px past 412x839.
+- Done steps read on one line there, and the number pad of a picture item goes six keys
+  wide on short phones. While feedback shows, the picture is smaller; it keeps its size
+  while the child is still answering.
+- The picture layout test now pins its date and profile, so it measures the same four items
+  on every run instead of a random draw.
+
+## 2026-12-22 — Easier targets and whole headings on phones
+
+- Fence sides in Xưởng Đo Đạc have a touch band of at least 44 px (24–30 px before); the
+  drawing is unchanged. The dialog close button is 45 px on short phones, and the toolbar's
+  "?" button keeps 44 px on narrow ones.
+- The quest card's small heading wraps to two lines instead of losing its last words, and
+  the lesson list opens with its last visible row whole.
+
+## 2026-12-21 — Small text raised to 13 px
+
+- Text a child reads at 9–11.5 px on the welcome card, the HUD, the world labels and the
+  shop heading is now 13 px. Quest step names wrap onto a second row of cells instead of
+  shrinking, and the left HUD column is tighter so it stays clear of the joystick and the
+  VLM label.
+
 ## 2026-12-21 — A parent PIN before buying a real gift
 
 - Buying a real gift with E coins now needs a parent PIN on the device. With no PIN set,
