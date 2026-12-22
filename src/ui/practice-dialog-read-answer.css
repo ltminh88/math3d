@@ -1,0 +1,26 @@
+/* Read-and-answer in the dialog on landscape phones: the text lines,
+   question and choices fit, but once answered the gloss line under
+   the choices fell below the item area (26 px at 740x360) and the
+   child had to scroll to read it. Tighten the line spacing and the
+   question on short frames only; the per-line speaker carries an
+   emoji, so it keeps the 45 px floor. Taller frames keep the roomy
+   card. */
+@media (max-height: 520px) {
+  #dialog-content .english-widget[data-kind="read-and-answer"] {
+    gap: 4px 14px;
+  }
+  #dialog-content .english-widget[data-kind="read-and-answer"] .english-read-line {
+    margin-bottom: 0;
+  }
+  #dialog-content .english-widget[data-kind="read-and-answer"] .english-line-speaker {
+    width: 45px;
+    height: 45px;
+  }
+  #dialog-content .english-widget[data-kind="read-and-answer"] .english-question {
+    font-size: 20px;
+    line-height: 1.15;
+  }
+  #dialog-content .english-widget[data-kind="read-and-answer"] > .english-gloss {
+    line-height: 1.2;
+  }
+}
