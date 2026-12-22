@@ -72,23 +72,35 @@ function renderCircle(scene: Circle): SVGElement {
   svg.append(svgEl('circle', { cx, cy, r, class: 'ds-circle' }));
   // The centre letter sits in the widest gap between the segments that leave
   // the centre, so no radius or diameter runs through it.
-  const centreLabel = scene.points.find((p) => p.angleDeg === null)?.label;
-  const centreAngles = scene.segments.flatMap(([a, b]) => {
-    const other = a === centreLabel ? b : b === centreLabel ? a : null;
-    const p = other ? at.get(other) : undefined;
-    return p ? [Math.atan2(cy - p[1], p[0] - cx)] : [];
+  const segPts = scene.segments.flatMap(([a, b]) => {
+    const pa = at.get(a);
+    const pb = at.get(b);
+    return pa && pb ? [[pa, pb] as const] : [];
   });
+  const distToSeg = (
+    px: number,
+    py: number,
+    a: readonly [number, number],
+    b: readonly [number, number],
+  ) => {
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const t = Math.max(
+      0,
+      Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / (dx * dx + dy * dy || 1)),
+    );
+    return Math.hypot(px - (a[0] + t * dx), py - (a[1] + t * dy));
+  };
   let centreAt: readonly [number, number] = [cx - 16, cy - 16];
   let bestGap = -1;
   for (let k = 0; k < 16; k++) {
     const a = (k * Math.PI) / 8;
-    const gap = Math.min(
-      ...centreAngles.map((t) => Math.abs(Math.atan2(Math.sin(a - t), Math.cos(a - t)))),
-      Math.PI,
-    );
+    const px = cx + 22 * Math.cos(a);
+    const py = cy - 22 * Math.sin(a);
+    const gap = Math.min(...segPts.map(([p, q]) => distToSeg(px, py, p, q)), 99);
     if (gap > bestGap) {
       bestGap = gap;
-      centreAt = [cx + 22 * Math.cos(a), cy - 22 * Math.sin(a)];
+      centreAt = [px, py];
     }
   }
   for (const p of scene.points) {

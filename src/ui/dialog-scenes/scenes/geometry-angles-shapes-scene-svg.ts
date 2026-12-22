@@ -74,17 +74,19 @@ function renderShapes(scene: Shapes): SVGElement {
       Math.min(...ys),
       Math.max(...ys),
     ];
-    const scale = Math.min(
-      (cw - 40) / Math.max(maxX - minX, 1),
-      (ch - 56) / Math.max(maxY2 - minY, 1),
-    );
-    const w = (maxX - minX) * scale;
-    const h = (maxY2 - minY) * scale;
-    const ox = cx0 + (cw - w) / 2 - minX * scale;
-    const oy = cy0 + 8 + (ch - 24 - h) / 2 - minY * scale;
-    const points = flipped.map(([x, y]) => `${ox + x * scale},${oy + y * scale}`).join(' ');
+    // Fit the outline as rotated: a turned shape reaches past its unturned
+    // box and used to run over the letter under its cell.
+    const rot = (shape.rotationDeg * Math.PI) / 180;
+    const halfW =
+      (Math.abs(Math.cos(rot)) * (maxX - minX) + Math.abs(Math.sin(rot)) * (maxY2 - minY)) / 2;
+    const halfH =
+      (Math.abs(Math.sin(rot)) * (maxX - minX) + Math.abs(Math.cos(rot)) * (maxY2 - minY)) / 2;
+    const scale = Math.min((cw - 24) / Math.max(2 * halfW, 1), (ch - 52) / Math.max(2 * halfH, 1));
     const ccx = cx0 + cw / 2;
-    const ccy = cy0 + 8 + (ch - 24) / 2;
+    const ccy = cy0 + 4 + (ch - 28) / 2;
+    const ox = ccx - ((minX + maxX) / 2) * scale;
+    const oy = ccy - ((minY + maxY2) / 2) * scale;
+    const points = flipped.map(([x, y]) => `${ox + x * scale},${oy + y * scale}`).join(' ');
     const poly = svgEl('polygon', {
       points,
       class: 'ds-shape',

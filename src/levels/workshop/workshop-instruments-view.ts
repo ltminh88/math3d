@@ -85,21 +85,10 @@ export function createBalanceView(
     svg.append(svgEl('circle', { cx, cy: PAN_TOP - 14, r: 12, class: 'ws-goods' }));
   }
   // A long name ("2 × bag of sunflower seeds") centred under the pan runs
-  // off the left edge and through the stem, so it wraps onto two lines
-  // inside the left half instead.
+  // off the left edge, so it starts at the edge instead; the stem passes
+  // behind its halo.
   const caption = n > 1 ? `${n} × ${itemName}` : itemName;
-  const lines: string[] = [];
-  for (const word of caption.split(' ')) {
-    const last = lines[lines.length - 1];
-    if (last !== undefined && last.length + word.length + 1 <= 18)
-      lines[lines.length - 1] = `${last} ${word}`;
-    else lines.push(word);
-  }
-  lines.forEach((line, i) => {
-    svg.append(
-      label([70, lines.length === 1 ? 124 : 117 + i * 16], line, 'ws-label ws-label--small'),
-    );
-  });
+  svg.append(label([4, 124], caption, 'ws-label ws-label--small ws-label--halo', 'start'));
   const weights = scene.weights;
   appendWeights(svg, weights);
   // The "weights" caption belongs to the weights: an empty balance (a

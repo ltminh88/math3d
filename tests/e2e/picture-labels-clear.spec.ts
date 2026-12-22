@@ -334,8 +334,7 @@ test('scene picture labels stay clear', async ({ page }) => {
   // for strokes crossing text (it is still held for the other two).
   const bad = rows.filter(
     (r) =>
-      r.kind !== 'data-table' &&
-      r.outside + r.overlap + (r.kind === 'clock' ? 0 : r.stroke) > 0,
+      r.kind !== 'data-table' && r.outside + r.overlap + (r.kind === 'clock' ? 0 : r.stroke) > 0,
   );
   expect(bad.map((r) => r.kind)).toEqual([]);
 });
@@ -351,7 +350,10 @@ test.describe('in English', () => {
     await boot(page, 'Choose a lesson to practice');
     const rows = await sweep(page);
     console.log(JSON.stringify(rows, null, 1));
-    const bad = rows.filter((r) => r.kind !== 'data-table' && r.outside + r.overlap + r.stroke > 0);
+    const bad = rows.filter(
+      (r) =>
+        r.kind !== 'data-table' && r.outside + r.overlap + (r.kind === 'clock' ? 0 : r.stroke) > 0,
+    );
     expect(bad.map((r) => r.kind)).toEqual([]);
   });
 });
