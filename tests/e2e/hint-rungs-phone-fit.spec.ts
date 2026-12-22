@@ -77,7 +77,7 @@ async function press(t: Locator) {
 async function measure(page: Page, region: string, label: string) {
   for (const [w, h] of SIZES) {
     await page.setViewportSize({ width: w, height: h });
-    await page.waitForTimeout(90);
+    await page.waitForTimeout(250);
     const m = await page.evaluate(
       ({ r, w, h }) => {
         const panel = document.querySelector(`.${r}-panel`) as HTMLElement;
@@ -592,7 +592,7 @@ for (const region of CHAIN) {
         if (!e) break;
         const totalSteps = typeof s.steps === 'number' ? s.steps : null;
         const isLast = totalSteps !== null && s.stepIndex === totalSteps - 1;
-        const family = region === 'tower' && (s0.kind === 'family' || s.kind === 'family');
+        const family = region === 'tower' && (s0.format === 'family' || s.format === 'family');
         if ((first || isLast) && !family) {
           await giveStep(page, region, e, false);
           await measure(page, region, `${label}-s${s.stepIndex ?? 0}-wrong`);

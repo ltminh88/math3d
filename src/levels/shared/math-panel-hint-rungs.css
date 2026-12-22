@@ -96,6 +96,7 @@
       "title card" "story card" "tools card" "hint hint" "feedback feedback"
       "next next";
   }
+  .level-layer .valley-panel:has(.feedback:not(:empty)) .valley-story { display: none; }
   .level-layer :is(.valley-prompt, .valley-story) {
     font-size: 14px;
     line-height: 1.3;
