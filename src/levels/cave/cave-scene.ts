@@ -90,7 +90,7 @@ function start(ctx: LevelContext): LevelSession {
   controller.current = c;
   listenCaveKeys(c, ctx.ui, ctx.disposer.signal);
   if (import.meta.env.MODE === 'test') {
-    ctx.disposer.onDispose(installCaveTestHook(flow, crystals, walk));
+    ctx.disposer.onDispose(installCaveTestHook(flow, crystals, walk, c));
   }
 
   c.startRound();

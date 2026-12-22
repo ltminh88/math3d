@@ -3,10 +3,13 @@
 // set before entering fixes the rounds (skill + tier) so a spec can play chosen kinds. Installed
 // from the scene behind `import.meta.env.MODE === 'test'`, removed when the level exits.
 import { Vector3 } from 'three';
+import { GEOMETRY_SKILLS } from '../../geometry/geometry-item-for-skill';
 import { renderGeometryPrompt } from '../../geometry/geometry-strings';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
+import { installLevelSweepHook, sweepRng, sweepSteps } from '../shared/level-sweep-test-hook';
 import { BOARD } from './valley-layout-constants';
 import type { ValleyRoundController } from './valley-round-controller';
+import { buildValleyRounds, type ValleyRound } from './valley-round-flow';
 import type { ValleyRoundSpec } from './valley-round-plan';
 
 export type ValleyStepState =
@@ -132,7 +135,21 @@ export function installValleyTestHook(
     plan: () =>
       flow.rounds.map((r) => ({ skillId: r.item.skillId, tier: r.item.tier, kind: r.kind })),
   };
+  const removeSweep = installLevelSweepHook({
+    level: 'valley',
+    skills: GEOMETRY_SKILLS,
+    present(skillId, seed, tier) {
+      const round = buildValleyRounds([{ skillId, tier }], sweepRng(seed))[0] as ValleyRound;
+      (flow.rounds as ValleyRound[])[0] = round;
+      flow.index = -1;
+      flow.phase = 'complete';
+      flow.next();
+      controller.startRound();
+      return sweepSteps(round.item);
+    },
+  });
   return () => {
+    removeSweep();
     delete window.__valley;
   };
 }
