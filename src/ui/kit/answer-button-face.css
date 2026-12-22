@@ -1,0 +1,44 @@
+/* The look of the answer buttons and number keys that no level styles itself: rounded, coloured
+   and bold like the number pads of the maths levels. Without it they are the browser's own grey
+   buttons.
+   - No button may grow, because many panels are fitted to these sizes: the border is as wide as
+     the browser's (2px), the thick lower edge is painted inside the button, and the tighter
+     letters take back the width the bold ones add.
+   - The look itself weighs nothing (:where), so a level's own buttons and the chosen, right and
+     wrong colours of a widget always win. Only what the button reset sets too (font, colour)
+     takes one class. */
+:where(.kit-button, .kit-pad__key) {
+  border: 2px solid #e3e8d6;
+  border-radius: 14px;
+  background: linear-gradient(#e3e8d6, #e3e8d6) bottom / 100% 3px no-repeat #f2f3e6;
+}
+
+:where(.kit-button, .kit-pad__key):where(:disabled) {
+  border-color: #ecefe2;
+  background: #f8f8ef;
+}
+
+.kit-button {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.kit-pad__key {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* The one button that sends the answer or goes on. "Đúng" and "Sai" are two answers, so they
+   look alike. */
+.kit-button:where(:not([class*="kit-button--"], .kit-verdict *)),
+.kit-pad__key--ok {
+  border-color: #11392f;
+  background: linear-gradient(#11392f, #11392f) bottom / 100% 3px no-repeat var(--ink);
+  color: #fffbea;
+}
+
+.kit-button:where(:not([class*="kit-button--"], .kit-verdict *)):where(:disabled) {
+  border-color: #8ca79f;
+  background: #8ca79f;
+}

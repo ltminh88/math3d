@@ -5,10 +5,10 @@ import {
   renderPromptWith,
   type Translator,
 } from '../geometry/geometry-strings';
-import { defineStrings } from '../i18n/i18n';
+import { defineStrings, getLanguage } from '../i18n/i18n';
 import { renderPrompt as renderReasoningPrompt } from '../reasoning/reasoning-strings';
 import type { PromptRef } from '../reasoning/reasoning-types';
-import { formatDigitRuns, formatNumber } from './numbers-format';
+import { formatDigitRuns, formatNumber, groupWithBlank } from './numbers-format';
 import { numbersLargeFormatStrings } from './numbers-large-format-strings';
 import { numbersStringsExtra } from './numbers-strings-extra';
 
@@ -32,7 +32,7 @@ const vi = {
   expandFill: 'Số {n} viết thành tổng: {x} + ? + {y}.',
   expandVerdict: 'Bạn An viết số {n} thành tổng {sum}.',
   isAnTrue: 'Bạn An viết đúng hay sai?',
-  makeMaxMin: 'Dùng các chữ số {digits} để lập số.',
+  makeMaxMin: 'Dùng mỗi chữ số {digits} đúng một lần để lập số.',
   askWrite: 'Viết số đó.',
   askReading: 'Chọn cách đọc đúng:',
   askDigit: 'Chữ số đó là mấy?',
@@ -100,7 +100,7 @@ const en = {
   expandFill: '{n} as a sum: {x} + ? + {y}.',
   expandVerdict: 'An writes {n} as the sum {sum}.',
   isAnTrue: 'An wrote it correctly.',
-  makeMaxMin: 'Use the digits {digits} to make a number.',
+  makeMaxMin: 'Use each digit {digits} exactly once to make a number.',
   askWrite: 'Write that number.',
   askReading: 'Pick the right reading:',
   askDigit: 'What is that digit?',
@@ -159,7 +159,9 @@ function displayPrompt(prompt: PromptRef): PromptRef {
       typeof value === 'number'
         ? formatNumber(value)
         : typeof value === 'string'
-          ? formatDigitRuns(value)
+          ? value.includes('?')
+            ? groupWithBlank(getLanguage() === 'en' ? value.replaceAll('(ô ', '(box ') : value)
+            : formatDigitRuns(value)
           : value;
   return { ...prompt, params };
 }

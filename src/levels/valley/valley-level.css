@@ -98,6 +98,7 @@
   color: var(--ink);
   font-family: var(--font-display);
   font-weight: 800;
+  letter-spacing: normal;
 }
 .valley-card .kit-multi__option {
   flex: 1 1 calc(25% - 10px);

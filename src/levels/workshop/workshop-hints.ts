@@ -6,6 +6,8 @@ import type { GeoItem } from '../../geometry/geo-scene-types';
 import type { LengthItem } from '../../measurement/length-scene-types';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { PromptRef } from '../../reasoning/reasoning-types';
+import { workshopFormHint } from './workshop-form-hints';
+import { lengthHint } from './workshop-hints-length';
 import { paperPartial } from './workshop-hints-paper';
 
 export { misconceptionNote } from './workshop-hints-paper';
@@ -53,8 +55,9 @@ const ref = (key: string, params?: PromptRef['params']): PromptRef =>
   params ? { key, params } : { key };
 
 function rule(item: WorkshopHintItem, promptKey: string): PromptRef {
-  if (item.scene.kind === 'length-ladder') return ref('h2Ladder');
   if (promptKey === 'askSide') return ref('h2SquareSide');
+  // "1 dm = ? cm" asks for the fact itself, which the usual rule would tell.
+  if (promptKey === 'askDmToCm' && item.story.params?.a === 1) return ref('h2DmLadder');
   if (PERIMETER.has(promptKey)) return ref('h2Perim');
   if (/Area|CellCount|YellowSide|PaperSide/.test(promptKey))
     return ref(item.scene.kind === 'cells' ? 'h2AreaCount' : 'h2AreaRect');
@@ -76,16 +79,14 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
         : ref('h3RulerStart', { start: s.fromMm, u: 'mm' });
     case 'askLenChoose':
       // R295 (S5): the T3 choose-drawing object starts at a later mark, like
-      // askLenMm — name the start. T2 starts at 0, so it gets h3Look.
-      if (s.kind !== 'ruler' || s.fromMm <= 0) break;
+      // askLenMm — name the start. T2 starts at 0, so its end is the length.
+      if (s.kind !== 'ruler') break;
+      if (s.fromMm <= 0) return ref('h3RulerRead');
       return ref('h3RulerStart', { start: s.fromMm, u: 'mm' });
     case 'askDmToCm':
       // R295 (S1): the conversion itself, as a partial step.
       return ref('h3DmToCm', { a: story.a as number });
     case 'askNumber':
-      // Length items reuse the shared 'askNumber' prompt; the cm/mm partial
-      // below would name the wrong units for them (3B) — they get h3Look.
-      if (s.kind === 'length-ladder') break;
       return 'n' in story ? ref('h3CmToMm', { n: story.n as number }) : ref('h3MmToCm', story);
     case 'askLonger':
     case 'askToMm':
@@ -116,9 +117,6 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
       return ref('h3LeftMl', { total: story.total as number });
     case 'askTemp':
       return s.kind === 'thermometers' ? ref('h3Temp', { step: s.minorStep }) : ref('h3Look');
-    case 'askHottest':
-    case 'askColdest':
-      return ref('h3TempCompare');
     case 'askDrop':
       return ref('h3Minus', { big: story.noon as number, small: story.night as number });
     case 'askPerim':
@@ -146,7 +144,6 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
     case 'askPerimSquare':
       return ref('h3Square', { s: rect.a });
     case 'askSide':
-      return ref('h3SquareBack', { p: story.p as number });
     case 'askSideFromPerim':
       // R295 (S1): the from-perimeter side is "the perimeter : 4" — the same
       // back-derivation as askSide, not a "look at the picture" hint (the
@@ -191,5 +188,9 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
 export function workshopHint(item: WorkshopHintItem, rung: number, stepIndex: number): PromptRef {
   const step = playableSteps(item)[stepIndex];
   if (rung <= 1 || !step) return ref('h1');
-  return rung === 2 ? rule(item, step.prompt.key) : partial(item, step.prompt.key);
+  const question = step.prompt.key;
+  const own = workshopFormHint(item, rung, question);
+  if (own) return own;
+  if (item.scene.kind === 'length-ladder') return lengthHint(item, rung === 2 ? 2 : 3, step.prompt);
+  return rung === 2 ? rule(item, question) : partial(item, question);
 }

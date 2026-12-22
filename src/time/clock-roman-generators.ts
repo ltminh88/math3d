@@ -41,7 +41,7 @@ export const romanClockHour: TimeGenerator = (rng, tier) => {
       if (hh >= 13 && hh <= 23)
         candidates.push({ value: [hh, 0] as const, misconception: 'near-miss' as const });
     }
-    const step = digitalChoiceStep(rng, ref('askClock'), h + 12, 0, candidates, true, []);
+    const step = digitalChoiceStep(rng, ref('askClock24'), h + 12, 0, candidates, true, []);
     const story = ref('roman24Story', { part: `i:${partAfterNoon(h)}24` });
     return timeSceneItem('roman-clock-hour', tier, story, [step], sceneData);
   }

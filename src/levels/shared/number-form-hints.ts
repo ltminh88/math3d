@@ -21,11 +21,12 @@ function singleRoman(item: PracticeItem): boolean {
   return false;
 }
 
-/** The number skills this ladder covers; the pinned compare skill keeps the neutral ladder. */
+/** The number skills this ladder covers. */
 export const NUMBER_HINT_SKILLS: ReadonlySet<string> = new Set([
   'num-read-write-1000',
   'num-place-value-1000',
   'num-neighbors-1000',
+  'num-compare-1000',
   'num-order-1000',
   'num-sequence-1000',
   'num-read-write-10000',

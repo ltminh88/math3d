@@ -111,7 +111,7 @@ export const clockSangChieu24h: TimeGenerator = (rng, tier) => {
   if (tier >= 2) candidates.push(...fiveMinMisread(h24, m));
   const step = digitalChoiceStep(
     rng,
-    ref('askClock'),
+    ref('askClock24'),
     h24,
     m,
     candidates,

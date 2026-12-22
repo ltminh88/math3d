@@ -10,7 +10,7 @@ export type MixedRungs = readonly [look: MixedHintKey, plan: MixedHintKey];
 
 const pair = (look: MixedHintKey, plan: MixedHintKey): MixedRungs => [look, plan];
 
-/** The skills this ladder covers; the pinned read skills keep the neutral ladder. */
+/** The skills this ladder covers; reading and shopping have theirs in read-and-buy-form-hints. */
 export const MIXED_HINT_SKILLS: ReadonlySet<string> = new Set([
   'fraction-of-set-circle',
   'fraction-of-set-number',
@@ -142,12 +142,16 @@ export function mixedFormHint(item: PracticeItem, stepIndex: number): MixedRungs
         ? pair('lookGiamTimes', 'planWpOtherDivide')
         : pair('lookGapTimes', 'planWpOtherTimes');
     case 'askThemN':
+    case 'askThemAgainN':
       return THEM;
     case 'askBotN':
+    case 'askBotAgainN':
       return BOT;
     case 'askGapN':
+    case 'askGapAgainN':
       return GAP;
     case 'askGiamN':
+    case 'askGiamAgainN':
       return GIAM;
     case 'askChainFirst':
       return CHAINS[story]?.[0] ?? null;

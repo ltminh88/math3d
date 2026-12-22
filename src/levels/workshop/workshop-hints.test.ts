@@ -75,7 +75,7 @@ describe('workshop hint ladder', () => {
   it('length hints state the ladder rule on rung 2 (3B)', () => {
     // Rung 2 states the general ladder chain, as h2Mm states 1 cm = 10 mm
     // for the legacy ruler skills; rung 3 stays generic for length items.
-    for (const id of LENGTH_SKILLS) {
+    for (const id of LENGTH_SKILLS.filter((s) => !/choose-unit|add-sub/.test(s))) {
       const item = lengthItemForSkill(id, mulberry32(7), 1);
       expect(workshopHint(item, 1, 0).key).toBe('h1');
       expect(workshopHint(item, 2, 0).key).toBe('h2Ladder');

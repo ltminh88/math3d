@@ -37,7 +37,7 @@ export const REASONING_EXTRA_VI = {
   exprBracketsStoryMul:
     'Mỗi hộp có {a} viên bi đỏ và {b} viên bi xanh. Có {c} hộp như thế. Tất cả có bao nhiêu viên bi?',
   exprBracketsStoryDiv:
-    'Bạn An có {a} cái kẹo, bạn Bình có {b} cái kẹo. Chia đều cho {c} bạn. Mỗi bạn được bao nhiêu cái kẹo?',
+    'Bạn An có {a} cái kẹo, bạn Bình có {b} cái kẹo. Hai bạn gộp lại rồi chia đều cho {c} bạn. Mỗi bạn được bao nhiêu cái kẹo?',
   exprBracketsStorySub:
     'Bạn {who} có {a} cái kẹo. Bạn {who} cho em {b} cái, cho Bình {c} cái. Bạn {who} còn lại bao nhiêu cái kẹo?',
   exprBracketsStoryMulSub:
@@ -91,7 +91,7 @@ export const REASONING_EXTRA_VI = {
   chooseSignTwoStoryAddMul:
     'Bạn {who} có {z} {item}. Bạn {who} mua thêm {x} hộp, mỗi hộp {y} {item}, được {r} {item}. Tất cả có {target} {item}. Phép tính: {text}.',
   chooseSignTwoStorySubMul:
-    'Bạn {who} có {z} {item}. Bạn {who} xếp {r} {item} vào {x} hộp, mỗi hộp {y} {item}, rồi cho đi. Còn lại {target} {item}. Phép tính: {text}.',
+    'Bạn {who} có {z} {item}. Bạn {who} xếp {r} {item} vào {x} hộp, mỗi hộp {y} {item}, rồi cho đi cả {x} hộp. Còn lại {target} {item}. Phép tính: {text}.',
   chooseSignTwoStoryAddDiv:
     'Bạn {who} có {z} {item}. Cô giáo chia đều {x} {item} cho {y} bạn, bạn {who} được {r} {item}. Bây giờ bạn {who} có {target} {item}. Phép tính: {text}.',
   chooseSignTwoStorySubDiv:
@@ -135,7 +135,7 @@ export const REASONING_EXTRA_EN: Record<keyof typeof REASONING_EXTRA_VI, string>
   exprBracketsStoryMul:
     'Each box has {a} red marbles and {b} blue marbles. There are {c} such boxes. How many marbles are there in all?',
   exprBracketsStoryDiv:
-    'An has {a} sweets and Bình has {b} sweets. Share them equally between {c} friends. How many sweets does each friend get?',
+    'An has {a} sweets and Bình has {b} sweets. They put them together and share them equally between {c} friends. How many sweets does each friend get?',
   exprBracketsStorySub:
     '{who} has {a} sweets. {who} gives {b} to a little brother or sister and {c} to Bình. How many sweets does {who} have left?',
   exprBracketsStoryMulSub:
@@ -149,7 +149,7 @@ export const REASONING_EXTRA_EN: Record<keyof typeof REASONING_EXTRA_VI, string>
   stmtEqWords: 'An works out {text} and gets {value}.',
   chooseAllWords: 'Read the four sentences carefully.',
   chooseSignStoryAdd:
-    '{who1} has {a} {item}. {who2} gives {b} more {item}. Now {who1} has {c} {item}. The calculation is: {text}.',
+    '{who1} has {a} {item}. {who2} gives {who1} {b} more {item}. Now {who1} has {c} {item}. The calculation is: {text}.',
   chooseSignStorySub:
     '{who1} has {a} {item}. {who1} gives {who2} {b} {item}. Now {who1} has {c} {item} left. The calculation is: {text}.',
   chooseSignStoryMul:
@@ -183,7 +183,7 @@ export const REASONING_EXTRA_EN: Record<keyof typeof REASONING_EXTRA_VI, string>
   chooseSignTwoStoryAddMul:
     '{who} has {z} {item}. {who} buys {x} boxes, with {y} {item} in each box, and {r} {item} in all. In all {who} has {target} {item}. The calculation is: {text}.',
   chooseSignTwoStorySubMul:
-    '{who} has {z} {item}. {who} packs {r} {item} into {x} boxes, with {y} {item} in each box, then gives them away. {who} has {target} {item} left. The calculation is: {text}.',
+    '{who} has {z} {item}. {who} packs {r} {item} into {x} boxes, with {y} {item} in each box, then gives away all {x} boxes. {who} has {target} {item} left. The calculation is: {text}.',
   chooseSignTwoStoryAddDiv:
     '{who} has {z} {item}. The teacher shares {x} {item} equally between {y} friends, and {who} gets {r} {item}. Now {who} has {target} {item}. The calculation is: {text}.',
   chooseSignTwoStorySubDiv:

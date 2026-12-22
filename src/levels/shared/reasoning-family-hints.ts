@@ -1,7 +1,8 @@
 // Hint rungs 2-3 for a dialog skill that has no entry in the reasoning hint table (pure), picked
-// by the skill's catalog family: geometry reuses the valley definitions, measurement the workshop
-// ladder, time its own clock / calendar lines, and every other family a neutral line. The
-// expression ladder stays with the skills that really work out a written expression.
+// by the skill's catalog family: geometry has the valley definitions and a next step for each
+// question, measurement the workshop ladder, and every other family a neutral line (time picks its
+// lines in time-form-hints.ts). The expression ladder stays with the skills that really work out a
+// written expression.
 import type { GeoItem } from '../../geometry/geo-scene-types';
 import { defineStrings } from '../../i18n/i18n';
 import { skillEntry } from '../../learning/skill-catalog';
@@ -12,6 +13,8 @@ import { valleyStrings, valleyText } from '../valley/valley-strings';
 import { workshopHintStrings } from '../workshop/workshop-hint-strings';
 import { workshopHintText } from '../workshop/workshop-hint-text';
 import type { WorkshopHintItem } from '../workshop/workshop-hints';
+import { geometryFormHint } from './geometry-form-hints';
+import { trm } from './mixed-hint-strings';
 import { type ReasoningStringKey, trr } from './reasoning-round-strings';
 
 /** Arithmetic skills whose item is a written chain of operations ("a × b + c"). */
@@ -28,25 +31,13 @@ const GEOMETRY_LOOK: Readonly<Record<string, ReasoningStringKey>> = {
   'geo-collinear': 'lookCollinear',
 };
 
-const TIME_LOOK: Readonly<Record<string, ReasoningStringKey>> = {
-  'clock-elapsed-minutes': 'lookElapsed',
-  'months-days-count': 'lookCalendar',
-  'calendar-weekday': 'lookCalendar',
-  'calendar-days-between': 'lookCalendar',
-  'time-unit-convert': 'lookTimeUnit',
-};
-
-function geometryHint(item: PracticeItem, rung: 2 | 3): string {
+function geometryHint(item: PracticeItem, rung: 2 | 3, stepIndex: number): string {
+  const own = geometryFormHint(item, rung, stepIndex);
+  if (own) return trm(own);
   if (rung === 3) return trr('planGeo');
   if (item.skillId in VALLEY_KIND)
     return valleyText(valleyStrings(defineStrings), valleyHint(item as GeoItem, 2).key);
   return trr(GEOMETRY_LOOK[item.skillId] ?? 'lookAny');
-}
-
-function timeHint(skillId: string, rung: 2 | 3): string {
-  const look = TIME_LOOK[skillId] ?? 'lookClock';
-  if (rung === 2) return trr(look);
-  return trr(look === 'lookClock' ? 'planClock' : 'planAny');
 }
 
 /**
@@ -65,13 +56,11 @@ function measurementHint(item: PracticeItem, rung: 2 | 3, stepIndex: number): st
 export function familyHint(item: PracticeItem, rung: 2 | 3, stepIndex: number): string {
   switch (skillEntry(item.skillId)?.family) {
     case 'geometry':
-      return geometryHint(item, rung);
+      return geometryHint(item, rung, stepIndex);
     case 'measurement': {
       if (!item.scene) break;
       return measurementHint(item, rung, stepIndex);
     }
-    case 'time':
-      return timeHint(item.skillId, rung);
   }
   return trr(rung === 2 ? 'lookAny' : 'planAny');
 }
