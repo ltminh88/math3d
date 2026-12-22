@@ -4,6 +4,7 @@
 // (R258, R262), so a 100 °C boiling-water answer fits it while 1 °C ticks on a reading tube
 // stay ~4 px and readable.
 import type { GeoScene } from '../../geometry/geo-scene-types';
+import { formatNumber } from '../../numbers/numbers-format';
 import { label, svgEl, svgRoot } from './workshop-shape-svg';
 import type { WorkshopStrings } from './workshop-strings';
 
@@ -84,11 +85,14 @@ export function createBalanceView(
     const cx = 70 + (i - (n - 1) / 2) * Math.min(22, 80 / n);
     svg.append(svgEl('circle', { cx, cy: PAN_TOP - 14, r: 12, class: 'ws-goods' }));
   }
-  // A long name ("2 × bag of sunflower seeds") centred under the pan runs
-  // off the left edge, so it starts at the edge instead; the stem passes
-  // behind its halo.
+  // The caption stays centred under its pan; only a name too long for the
+  // left edge shifts right, just enough to fit. The halo is only for a
+  // caption long enough to reach the stem behind it.
   const caption = n > 1 ? `${n} × ${itemName}` : itemName;
-  svg.append(label([4, 124], caption, 'ws-label ws-label--small ws-label--halo', 'start'));
+  const half = caption.length * 4;
+  const cx = Math.max(70, half + 4);
+  const halo = cx + half > 150 ? ' ws-label--halo' : '';
+  svg.append(label([cx, 124], caption, `ws-label ws-label--small${halo}`));
   const weights = scene.weights;
   appendWeights(svg, weights);
   // The "weights" caption belongs to the weights: an empty balance (a
@@ -122,7 +126,14 @@ export function createJugView(scene: Of<'jug'>, ws: WorkshopStrings): HTMLElemen
   // A litre estimate draws the vessel without its capacity label (R254):
   // a "1000 ml" tag next to a 5–10 l bucket is the wrong instrument.
   if (!scene.hideCapacity)
-    svg.append(label([left - 8, top], `${scene.capacity} ml`, 'ws-label ws-label--small', 'end'));
+    svg.append(
+      label(
+        [left - 8, top],
+        `${formatNumber(scene.capacity)} ml`,
+        'ws-label ws-label--small',
+        'end',
+      ),
+    );
   svg.append(label([left - 14, bottom], '0', 'ws-label ws-label--small'));
   return wrap('workshop-jug', svg);
 }

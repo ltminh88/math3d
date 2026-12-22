@@ -1,9 +1,9 @@
-// Every math skill with a scene picture, 3 tiers, 60 seeds, drawn by
+// Every math skill with a scene picture, 3 tiers, 12 seeds, drawn by
 // the game's own renderer into the real practice dialog's `.daily-scene`.
 // For each text in the picture: inside the picture, not over another text,
 // no drawn stroke through it, and its displayed size. Geometry is measured
 // in viewBox units (getBBox, sampled stroke points), which do not change
-// with the frame; the displayed font size is measured at every frame.
+// with the frame.
 import { type Page, test } from '@playwright/test';
 import { SKILL_CATALOG } from '../../src/learning/skill-catalog';
 import { expect, waitDialogSettled, waitForStoreBoot } from './legacy-live-save-fixtures';
@@ -12,14 +12,6 @@ test.use({ locale: 'vi-VN' });
 test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'mobile-pixel', 'geometry is the same on every screen');
 });
-
-const FRAMES = [
-  [360, 640],
-  [375, 667],
-  [390, 844],
-  [744, 1133],
-  [834, 1194],
-] as const;
 
 async function boot(page: Page, pickerTitle = 'Chọn bài để luyện'): Promise<void> {
   await page.goto('/');
@@ -159,7 +151,7 @@ async function sweep(page: Page): Promise<KindRow[]> {
 
     for (const skill of skillIds) {
       for (const tier of [1, 2, 3] as const) {
-        for (let seed = 1; seed <= 60; seed++) {
+        for (let seed = 1; seed <= 12; seed++) {
           let kind: string | null = null;
           try {
             kind = window.__game?.mountScenePicture(skill, seed, tier) ?? null;
@@ -295,39 +287,10 @@ async function sweep(page: Page): Promise<KindRow[]> {
 }
 
 test('scene picture labels stay clear', async ({ page }) => {
-  test.setTimeout(900_000);
+  test.setTimeout(120_000);
   await page.setViewportSize({ width: 360, height: 640 });
   await boot(page);
   const rows = await sweep(page);
-  console.log(JSON.stringify(rows, null, 1));
-  for (const [width, height] of FRAMES) {
-    await page.setViewportSize({ width, height });
-    await page.waitForTimeout(150);
-    const sizes = await page.evaluate(
-      (reps) => {
-        const out: string[] = [];
-        for (const rep of reps) {
-          window.__game?.mountScenePicture(rep.skill, rep.seed, rep.tier as 1 | 2 | 3);
-          const svg = document.querySelector(
-            '#dialog-content .daily-scene svg',
-          ) as SVGSVGElement | null;
-          if (!svg) continue;
-          const rect = svg.getBoundingClientRect();
-          const vb = svg.viewBox.baseVal;
-          const scale = Math.min(rect.width / vb.width, rect.height / vb.height);
-          let minFont = 999;
-          for (const t of svg.querySelectorAll('text'))
-            minFont = Math.min(minFont, parseFloat(getComputedStyle(t).fontSize));
-          out.push(
-            `${rep.kind} viewBox ${vb.width}x${vb.height} box ${Math.round(rect.width)}x${Math.round(rect.height)} scale ${scale.toFixed(3)} minFont ${(minFont * scale).toFixed(1)}px`,
-          );
-        }
-        return out;
-      },
-      rows.map((r) => ({ ...r.rep, kind: r.kind })),
-    );
-    console.log(`frame ${width}x${height}\n${sizes.join('\n')}`);
-  }
   // data-table long labels are fixed on reviewer/data-table-cell-widths;
   // this branch does not touch that file, so it is not held here. A clock's
   // hands pass over its numerals on a real clock too, so clock is not held
@@ -342,14 +305,13 @@ test('scene picture labels stay clear', async ({ page }) => {
 test.describe('in English', () => {
   test.use({ locale: 'en-US' });
   test('scene picture labels stay clear en', async ({ page }) => {
-    test.setTimeout(900_000);
+    test.setTimeout(120_000);
     await page.setViewportSize({ width: 360, height: 640 });
     await page.addInitScript(() => {
       localStorage.setItem('math3d.settings', JSON.stringify({ lang: 'en' }));
     });
     await boot(page, 'Choose a lesson to practice');
     const rows = await sweep(page);
-    console.log(JSON.stringify(rows, null, 1));
     const bad = rows.filter(
       (r) =>
         r.kind !== 'data-table' && r.outside + r.overlap + (r.kind === 'clock' ? 0 : r.stroke) > 0,

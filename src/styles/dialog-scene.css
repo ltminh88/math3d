@@ -25,6 +25,10 @@
   fill: #5a4632;
 }
 
+.ds-label--small {
+  font-size: 12px;
+}
+
 /* A label that cannot move off a line sits on a paper halo instead, so the
    line stops at the letters rather than running through them. */
 .ds-label--halo,

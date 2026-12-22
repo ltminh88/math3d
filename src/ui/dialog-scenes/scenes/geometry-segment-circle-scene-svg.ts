@@ -124,9 +124,11 @@ function renderCircleRow(scene: CircleRow): SVGElement {
     const cx = 30 + step / 2 + i * step;
     svg.append(svgEl('circle', { cx, cy, r, class: 'ds-circle' }));
     if (i === 0) {
+      // The length sits inside the circle, just above the radius segment it
+      // names — above the circle it would read as the whole width.
       svg.append(
         svgEl('line', { x1: cx, y1: cy, x2: cx + r, y2: cy, class: 'ds-line' }),
-        dsLabel(cx + r / 2, cy - r - 12, `${scene.radius} cm`),
+        dsLabel(cx + 2, cy - 10, `${scene.radius} cm`, 'middle', 'ds-label--small'),
       );
     }
   }
