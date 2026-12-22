@@ -19,4 +19,17 @@
     margin: 0;
     white-space: nowrap;
   }
+
+  /* A hint with its picture is the tallest part. Under the sums it pushed the feedback
+     and Next up to 65 px past the frame, while the pad's column stood half empty: the
+     hint goes under the pad, the feedback and the hint button stay under the sums. The
+     sums start right below the prompt: 34 px is the pad's height past a three-line one. */
+  .level-layer .forest-panel[data-kind="family"] {
+    grid-template-areas: "prompt pad" "question pad" "question hint" "feedback hint" "actions next";
+    grid-template-rows: auto 34px;
+  }
+  .level-layer .tower-panel[data-format="family"] {
+    grid-template-areas: "prompt pad" "question pad" "question hint" "feedback hint" "hintbtn next";
+    grid-template-rows: auto 34px;
+  }
 }
