@@ -22,6 +22,7 @@ import { installValleyTestHook } from './valley-test-hook';
 import './valley-level.css';
 import './valley-board-targets.css';
 import './valley-responsive.css';
+import './valley-phone-landscape.css';
 
 const TEST_BUILD = import.meta.env.MODE === 'test';
 

@@ -106,12 +106,11 @@
     right: calc(12px + var(--notch-right));
   }
 
-  /* The narrower dock must not squeeze the six-key pad under 44 px a key
-     (296 px in all): the prompt column gives up its share of the strips to
-     the answer column, but only as far as the keys need it, so the question
-     and its hint do not wrap more than they have to. At no notch the shares
-     are the dock's own: 0.8fr / 1.2fr, 0.7 / 1.3 in the valley. The city and
-     the workshop have four keys in a row and keep the columns of their docks. */
+  /* The six-key pad needs 296 px, on notched phones and on the smallest ones (667 px wide), where
+     its last key stood outside the panel: the prompt column gives up its share to the answer column
+     as far as the keys need it, so the question and its hint do not wrap more than they have to.
+     The shares are 0.8fr / 1.2fr, 0.7 / 1.3 in the valley. The city and pictures have four keys in
+     a row and keep the columns of their own sheets. */
   .level-layer
   :is(
     .forest-panel,
@@ -124,14 +123,7 @@
   ) {
     --prompt-share: 0.4;
     grid-template-columns:
-      minmax(
-        0,
-        max(
-          (100% - 14px - var(--notch-left) - var(--notch-right)) *
-          var(--prompt-share),
-          min((100% - 14px) * var(--prompt-share), 100% - 14px - 296px)
-        )
-      )
+      minmax(0, min((100% - 14px) * var(--prompt-share), 100% - 14px - 296px))
       minmax(0, 1fr);
   }
   .level-layer .valley-panel {

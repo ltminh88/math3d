@@ -1,32 +1,9 @@
-/* Workshop on phones held sideways. The question is about a picture with lengths, grams or degrees
-   written on it, so the picture takes all the room the words and keys leave free: in a narrow
-   column capped at 120 px its numbers were 7-8 px tall. Nothing else shrinks for a hint; the
-   picture gives way down to its least height, and only then does the panel scroll. */
+/* The workshop's boards on phones held sideways: the picture in them takes all the room its words
+   and buttons leave free. Where the board, the question and the keys stand is in
+   math-panel-landscape-picture.css. */
 @media (max-height: 520px) and (max-width: 1000px) {
-  /* The card is as wide as four keys, the picture gets the rest, words about it go below it. */
-  .level-layer .workshop-panel {
-    grid-template-columns: minmax(0, 1fr) 200px;
-    grid-template-rows: auto minmax(min-content, 1fr) auto auto;
-    grid-template-areas: "title card" "scene card" "feedback card" "hint card";
-  }
-  .level-layer .workshop-panel .kit-step-card .kit-pad {
-    grid-template-columns: repeat(4, minmax(44px, 1fr));
-  }
-  /* The fence asks two steps: too tall for three rows of keys, and its picture is small. */
-  .level-layer .workshop-panel[data-station="fence"] {
-    grid-template-columns: minmax(0, 1fr) 296px;
-  }
-  .level-layer .workshop-panel[data-station="fence"] .kit-step-card .kit-pad {
-    grid-template-columns: repeat(6, minmax(44px, 1fr));
-  }
-
   .level-layer .workshop-actions {
     display: contents;
-  }
-  /* A solved card holds only its finished steps: the way on goes below them. */
-  .level-layer .workshop-next {
-    grid-area: card;
-    align-self: end;
   }
 
   .level-layer :is(.workshop-board-host, .workshop-board, .workshop-board > div) {
@@ -40,12 +17,30 @@
   .level-layer .workshop-board {
     padding: 6px;
   }
-  .level-layer .workshop-board svg {
-    flex: 1 1 90px;
-    min-height: 90px;
-    max-height: none;
+  /* How far the walk is and the button that walks on share one line. */
+  .level-layer .workshop-board > .workshop-fence {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(90px, 1fr) auto;
+    align-items: center;
+    column-gap: 10px;
   }
-  /* What one tile is worth and the button that lays a row of them share one line. */
+  /* No height of its own: the picture fills the row, the row does not grow for the picture. */
+  .level-layer .workshop-board > .workshop-fence > svg {
+    grid-column: 1 / -1;
+    height: 0;
+    min-height: 100%;
+  }
+  .level-layer .workshop-walk-next {
+    width: auto;
+    min-height: 44px;
+  }
+  /* So do what one tile is worth and the button that lays a row of them. A board of tiles cannot
+     shrink, but its question has a single step: the words stand above the keys again. */
+  .level-layer .workshop-panel:has(.workshop-tiles) :is(.workshop-card-host, .kit-step-card) {
+    display: block;
+    grid-area: steps;
+  }
   .level-layer .workshop-board > .workshop-tiles {
     flex-flow: row wrap;
     align-content: flex-start;

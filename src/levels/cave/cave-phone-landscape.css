@@ -1,0 +1,32 @@
+/* Cave on phones held sideways, "Chọn tất cả câu đúng": four sentences to read and a button. They
+   get the whole width, two and two, under one line that says what to do; the remark and the hint
+   stand below them, on one line each. The other riddles share the layout of
+   math-panel-landscape-grid.css. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  .level-layer .cave-panel[data-format="choose-all"] {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto auto 1fr auto;
+    grid-template-areas: "title story hintbtn" "steps steps steps" "feedback feedback feedback" "hint hint hint" ". . ." "next next next";
+  }
+  .level-layer .cave-panel[data-format="choose-all"] :is(.cave-card, .kit-step-card) {
+    display: contents;
+  }
+  .level-layer .cave-panel[data-format="choose-all"] :is(.cave-format, .kit-step-card__story) {
+    align-self: center;
+    margin: 0;
+  }
+  .level-layer .cave-panel[data-format="choose-all"] .kit-step-card__story {
+    grid-area: story;
+  }
+  .level-layer .cave-panel[data-format="choose-all"] .kit-step-card__steps {
+    grid-area: steps;
+  }
+  .level-layer .cave-panel[data-format="choose-all"] .cave-hint-button {
+    margin: 0;
+  }
+  .level-layer .cave-panel[data-format="choose-all"] .hint-area {
+    justify-self: stretch;
+    margin-top: 4px;
+    padding-block: 4px;
+  }
+}

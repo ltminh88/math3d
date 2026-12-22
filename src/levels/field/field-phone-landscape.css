@@ -1,0 +1,89 @@
+/* Field on phones held sideways. The plot the question is about is the 3D scene left of the panel,
+   so the panel stays narrow (its dock is in math-panel-landscape.css) and what stands in it stands
+   close together. Text stays at least 13 px, everything to tap at least 44 px. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  /* The question and what is said about it on the left, the answers on the right, the hint below
+     both: the left column is 112-130 px wide, a hint would take four to six lines there. The two
+     columns grow apart from each other: the answers and the remark both span the one row that
+     stretches (0.001fr), so it alone takes up the difference, and the last row (1fr) takes the
+     room left over. Without it the taller column stretched every row of the other one, and the
+     panel scrolled with room to spare. */
+  .level-layer .field-panel {
+    grid-template-rows: repeat(5, auto) minmax(min-content, 0.001fr) auto auto 1fr;
+    grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" "tools body" "feedback body" "feedback next" "hint hint" ". .";
+  }
+  /* Four sums are lower than a number pad: the hint has room right under them, beside the
+     buttons and the remark. Once solved, the way on takes the first of those two rows. */
+  .level-layer .field-panel:has(.field-equations) {
+    grid-template-rows: repeat(4, auto) minmax(min-content, 0.001fr) auto auto 1fr;
+    grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" ". body" "tools hint" "feedback hint" ". .";
+  }
+  .level-layer .field-panel:has(.field-equations):has(> .field-next:not([hidden])) {
+    grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" ". body" "tools next" "feedback hint" ". .";
+  }
+
+  .level-layer .field-eyebrow {
+    grid-area: eyebrow;
+    margin-bottom: 2px;
+  }
+  .level-layer .field-dots {
+    grid-area: dots;
+    margin-bottom: 4px;
+  }
+  .level-layer .field-prompt {
+    grid-area: prompt;
+    margin-bottom: 4px;
+    font-size: 18px;
+    line-height: 1.15;
+  }
+  .level-layer .field-tip {
+    grid-area: tip;
+    margin-bottom: 6px;
+    line-height: 1.35;
+  }
+  .level-layer .field-tools {
+    grid-area: tools;
+    margin-bottom: 0;
+  }
+  /* Balanced, so that "Gợi ý" is not broken in two while its bulb has room above it. */
+  .level-layer .field-tool {
+    min-height: 45px;
+    padding: 6px 4px;
+    font-size: 13px;
+    line-height: 1.2;
+    gap: 4px;
+    text-wrap: balance;
+  }
+  .level-layer .field-body {
+    grid-area: body;
+    min-width: 0;
+  }
+  .level-layer .field-panel .feedback {
+    margin-top: 4px;
+    line-height: 1.35;
+  }
+
+  .level-layer .field-pad {
+    gap: 6px;
+  }
+  .level-layer .field-pad .kit-pad__display {
+    min-height: 40px;
+    font-size: 26px;
+  }
+  .level-layer .field-pad .kit-pad__key {
+    min-height: 44px;
+  }
+  .level-layer .field-answers .answer {
+    min-height: 56px;
+    padding-block: 4px;
+  }
+  .level-layer .field-equations > .primary {
+    padding-block: 11px;
+  }
+
+  /* A solved round is done with its keys and its instruction: their room goes to the way on. */
+  .level-layer .field-panel:has(> .field-next:not([hidden])) :is(.kit-pad__key, .field-tip),
+  .level-layer .field-panel:has(> .field-next:not([hidden])) .field-equations > .primary {
+    display: none;
+  }
+}

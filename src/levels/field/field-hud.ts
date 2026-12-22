@@ -4,6 +4,7 @@
 import { tc } from '../../i18n/common-strings';
 import { tf } from './field-strings';
 import './field-level.css';
+import './field-phone-landscape.css';
 
 export type FeedbackTone = 'success' | 'gentle' | '';
 

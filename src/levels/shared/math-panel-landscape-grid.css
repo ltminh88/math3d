@@ -1,57 +1,21 @@
 /* Phone-landscape math panel grid areas: prompt/scene in the left column, the answer card and
    its buttons in the right. Docking lives in math-panel-landscape.css, sizes in
-   math-panel-landscape-sizes.css; the workshop has its own sheet, workshop-phone-landscape.css.
-
-   The left column is 110-200 px wide: a hint takes four to six lines there, while the room under
-   the number pad stays empty. So the field, city and market hints go below the answers.
-   In those panels the two columns also grow apart from each other: both the answers and the
-   remark span the one row that stretches (0.001fr), so it alone takes up the difference, and the
-   last row (1fr) takes the room left over. Without it the taller column stretched every row of the
-   other one, and the panel scrolled with room to spare. */
+   math-panel-landscape-sizes.css, questions with a picture in math-panel-landscape-picture.css.
+   City, field, valley and cave have a sheet of their own beside their level
+   (city-phone-landscape.css and so on). */
 @media (max-height: 520px) and (max-width: 1000px) {
-  .level-layer .field-panel {
-    grid-template-rows: repeat(5, auto) minmax(min-content, 0.001fr) auto auto 1fr;
-    grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" "tools body" "feedback body" "feedback next" "hint hint" ". .";
-  }
-  /* Four sums are lower than a number pad: the hint has room right under them, beside the
-     buttons and the remark. Once solved, the way on takes the first of those two rows. */
-  .level-layer .field-panel:has(.field-equations) {
-    grid-template-rows: repeat(4, auto) minmax(min-content, 0.001fr) auto auto 1fr;
-    grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" ". body" "tools hint" "feedback hint" ". .";
-  }
-  .level-layer .field-panel:has(.field-equations):has(> .field-next:not([hidden])) {
-    grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" ". body" "tools next" "feedback hint" ". .";
-  }
   .level-layer .forest-panel {
     grid-template-areas: "prompt pad" "question pad" "hint actions" "feedback next";
-  }
-  .level-layer .city-panel {
-    grid-template-rows: auto auto minmax(min-content, 0.001fr) auto auto auto 1fr;
-    grid-template-areas: "prompt choices" "equation choices" "feedback choices" "feedback actions" "feedback next" "feedback hint" ". .";
-  }
-  /* The number of lit floors stands beside the button that lights one. */
-  .level-layer .city-panel[data-kind="windows"] {
-    grid-template-rows: auto auto minmax(min-content, 0.001fr) auto auto 1fr;
-    grid-template-areas: "prompt choices" "equation choices" ". choices" "count actions" "feedback hint" ". .";
   }
   .level-layer .tower-panel {
     grid-template-areas: "prompt answers" "question pad" "hint hintbtn" "feedback next";
   }
-  .level-layer .market-panel {
-    grid-template-rows: auto auto minmax(min-content, 0.001fr) auto auto 1fr;
-    grid-template-areas: "title card" "scene card" "feedback card" "feedback next" "feedback hint" ". .";
-  }
-  /* Garden and numberfort cards grow a done step per answered step; the feedback and
-     hint button sit in the left column so the card keeps the full dock height and the
-     pad's last row stays in the frame. */
-  .level-layer :is(.garden-panel, .numberfort-panel) {
-    grid-template-areas: "title card" "scene card" "hint card" "feedback card" "hintbtn card" "next next";
-  }
-  .level-layer .valley-panel {
-    grid-template-areas: "title card" "story card" "hint card" "feedback tools" "next next";
-  }
-  .level-layer .cave-panel {
-    grid-template-areas: "title card" "hint card" "feedback card" "hintbtn card" "next next";
+  /* A question in words: what is said about it on the left, from the top, its card on the right.
+     The left parts are lower than the card, so the row under them stretches and the hint button
+     stays at the bottom. */
+  .level-layer :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel) {
+    grid-template-rows: repeat(4, auto) minmax(min-content, 1fr) auto auto;
+    grid-template-areas: "title card" "scene card" "feedback card" "hint card" ". card" "hintbtn card" "next next";
   }
   .level-layer
     :is(
@@ -74,20 +38,9 @@
     grid-area: question;
     font-size: 28px;
   }
-  .level-layer .city-equation {
-    grid-area: equation;
-    font-size: 26px;
-    white-space: nowrap;
-  }
-  .level-layer .city-count {
-    grid-area: count;
-  }
   .level-layer :is(.garden-pots, .market-scene, .numberfort-scene, .workshop-board-host) {
     grid-area: scene;
     min-width: 0;
-  }
-  .level-layer .valley-story {
-    grid-area: story;
   }
   .level-layer
     :is(
@@ -108,14 +61,6 @@
   .level-layer .tower-panel .kit-pad {
     grid-area: pad;
   }
-  .level-layer :is(.city-choices, .city-pad-slot) {
-    grid-area: choices;
-    min-width: 0;
-  }
-  /* The empty pad slot would otherwise stretch over the choices and eat their taps. */
-  .level-layer .city-pad-slot:empty {
-    display: none;
-  }
   .level-layer .tower-answers {
     grid-area: answers;
     min-width: 0;
@@ -124,59 +69,21 @@
     grid-area: actions;
     margin-top: 8px;
   }
-  .level-layer .valley-tools {
-    grid-area: tools;
-  }
-  .level-layer .field-eyebrow {
-    grid-area: eyebrow;
-  }
-  .level-layer .field-dots {
-    grid-area: dots;
-  }
-  .level-layer .field-prompt {
-    grid-area: prompt;
-    font-size: 20px;
-  }
-  .level-layer .field-tip {
-    grid-area: tip;
-  }
-  .level-layer .field-tools {
-    grid-area: tools;
-  }
-  .level-layer .field-body {
-    grid-area: body;
-    min-width: 0;
-  }
-  .level-layer .field-pad .kit-pad__display {
-    min-height: 40px;
-    font-size: 26px;
-  }
-  .level-layer .field-pad .kit-pad__key {
-    min-height: 44px;
-  }
-  .level-layer .field-answers .answer {
-    min-height: 56px;
-  }
   .level-layer .hint-area {
     grid-area: hint;
     align-self: start;
   }
   .level-layer
-    :is(.tower-hint-button, .garden-hint-button, .cave-hint-button, .numberfort-hint-button) {
+    :is(
+      .tower-hint-button,
+      .garden-hint-button,
+      .cave-hint-button,
+      .market-hint-button,
+      .numberfort-hint-button
+    ) {
     grid-area: hintbtn;
     align-self: start;
     margin-top: 8px;
-  }
-  /* Beside the name of the stall or the work bench it takes no row, and nothing pushes it away. */
-  .level-layer :is(.market-stage, .workshop-station) {
-    align-self: center;
-    margin: 0;
-    text-align: left;
-  }
-  .level-layer :is(.market-hint-button, .workshop-hint-button) {
-    grid-area: title;
-    justify-self: end;
-    margin: 0;
   }
   .level-layer .feedback {
     grid-area: feedback;
@@ -197,9 +104,13 @@
     grid-area: next;
     margin-top: 8px;
   }
-  /* The keys of a windows round are gone once it is solved: the way on takes their place. */
-  .level-layer .city-panel[data-kind="windows"] .city-next {
-    grid-area: choices;
-    align-self: end;
+}
+
+/* The smallest phones: the keys leave the left column 127 px, where a hint took seven lines. It
+   goes below both columns. */
+@media (max-height: 520px) and (max-width: 700px) {
+  .level-layer :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel) {
+    grid-template-rows: repeat(3, auto) minmax(min-content, 1fr) repeat(3, auto);
+    grid-template-areas: "title card" "scene card" "feedback card" ". card" "hintbtn card" "hint hint" "next next";
   }
 }
