@@ -1,10 +1,10 @@
-// The quiz hint draws one group of stones per factor. On low landscape
+// The quiz hint draws a x b as b groups of a stones. On low landscape
 // phones nine or ten groups wrapped to a second row, and the answered
-// bridge dialog scrolled 15-25 px (10 px at 667x375). One question in five
-// has that many groups, so a spec that takes whatever question is drawn
-// only sees it by luck. Here any question will do: its own groups are
-// copied up to the widest drawings the tables allow, so every run checks
-// the same cases.
+// bridge dialog scrolled 15-25 px at 740x360 and 10 px at 667x375. One
+// table fact in five has that many groups, so a spec that takes whatever
+// question is drawn only sees it by luck. Here any question will do: its
+// own groups are copied up to the widest drawings the tables allow, so
+// every run checks the same cases.
 import { type Page, test } from '@playwright/test';
 import {
   expect,
@@ -18,6 +18,7 @@ test.describe.configure({ timeout: SLOW_TEST_MS });
 
 const FRAMES = [
   { width: 740, height: 360 },
+  { width: 640, height: 360 },
   { width: 667, height: 375 },
   { width: 844, height: 390 },
   { width: 915, height: 412 },

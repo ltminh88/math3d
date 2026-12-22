@@ -76,15 +76,16 @@
     line-height: 1.35;
   }
   /* Ten groups, the most a table fact draws, share one row: a second row
-     made the answered dialog scroll 15-25 px. Five stones still fill a row. */
+     made the answered dialog scroll 15-25 px at 740x360. Five stones still
+     fill a row, and the row gap clears the 2 px shadow under each stone. */
   #dialog-content:has(.answers) .stone-groups {
     gap: 3px;
   }
   #dialog-content:has(.answers) .stone-group {
-    width: 46px;
+    width: 44px;
     min-height: 18px;
-    gap: 2px;
-    padding: 3px;
+    gap: 3px 2px;
+    padding: 3px 2px;
   }
   #dialog-content:has(.answers) .stone-group i {
     width: 6px;
