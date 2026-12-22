@@ -34,7 +34,7 @@ export const reasoningFormatStrings = {
     compareExpr: 'So sánh hai biểu thức: {left} ? {right}',
     askCompareExpr: 'Điền dấu <, = hay > thay cho dấu ?',
     convenientCalc: 'Tính bằng cách thuận tiện: {text}',
-    askConvenientWay: 'Cách nào cho số tròn chục trước, để tính nhanh?',
+    askConvenientWay: 'Cách nào ra số tròn chục trước, để tính nhanh?',
     missingDigitEq: 'Tìm chữ số thích hợp thay cho dấu ?: {equation}',
     missingDigitsEq: 'Tìm chữ số thích hợp thay cho mỗi dấu ?: {equation}',
     askDigitFirst: 'Chữ số ở dấu ? thứ nhất là mấy?',

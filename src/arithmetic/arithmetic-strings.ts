@@ -162,16 +162,18 @@ function displayPrompt(prompt: PromptRef): PromptRef {
             : formatDigitRuns(value)
           : value;
   // Number-line jumps read as directions, never as signed numbers a grade-3
-  // child has not met: "+50, +6" → "tới 50, rồi tới 6" / "forward 50, then forward 6".
+  // child has not met: "+50, +6" → "tiến 50 đơn vị, rồi tiến 6 đơn vị" /
+  // "forward 50, then forward 6" ("nhảy tới 60" would read as landing on 60).
   if (prompt.key === 'numberLineJumps' && typeof params.jumps === 'string') {
     const en = getLanguage() === 'en';
     params.jumps = params.jumps
       .split(', ')
       .map((jump, i) => {
         const back = jump.startsWith('-');
-        const word = en ? (back ? 'back' : 'forward') : back ? 'lùi' : 'tới';
+        const word = en ? (back ? 'back' : 'forward') : back ? 'lùi' : 'tiến';
         const then = i === 0 ? '' : en ? 'then ' : 'rồi ';
-        return `${then}${word} ${jump.replace(/^[+-]/, '')}`;
+        const unit = en ? '' : ' đơn vị';
+        return `${then}${word} ${jump.replace(/^[+-]/, '')}${unit}`;
       })
       .join(', ');
   }

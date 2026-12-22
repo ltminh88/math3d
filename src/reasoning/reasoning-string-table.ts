@@ -127,7 +127,7 @@ const en: Record<keyof typeof vi, string> = {
     '{who1} has some {item}. {who1} shares them equally between {n} friends, and each friend gets {q} {item}.',
   unknownWpMulSum:
     '{who1} has {a} {item} and {who2} has {b} {item}. They pack them together into equal boxes with {n} {item} in each box.',
-  patternNext: 'The numbers follow a rule. Find the missing number: {terms}',
+  patternNext: 'The numbers follow a rule. Find each missing number: {terms}',
   exprValue: 'Work out the expression: {text}',
   exprStoryEat: 'Mum buys {n} bags with {p} {item} in each. The family eats {e} {item}.',
   exprStoryBox: 'Mum buys {n} boxes with {p} {item} in each. The family eats {e} {item}.',
