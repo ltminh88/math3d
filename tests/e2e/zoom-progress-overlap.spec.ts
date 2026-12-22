@@ -2,6 +2,7 @@
 // portrait phone, and stay at least 44 px targets.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
+import { openChallengeRound } from './open-challenge-round';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
@@ -105,4 +106,39 @@ test('zoom buttons clear the progress badge on portrait phones', async ({ page }
     }
   }
   expect(violations, violations.join('\n')).toEqual([]);
+});
+
+test('while the closing challenge hides the badge, zoom and guide keep their usual places', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'mobile-pixel', 'the frames are set here; one project');
+  // The tower's badge is the tallest, so its zoom group would reach lowest without the badge.
+  await openChallengeRound(page, 'tower');
+  const seen: string[] = [];
+  const check = async (state: string) => {
+    for (const [width, height] of [[360, 640] as const, ...SIZES]) {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(300);
+      const m = await page.evaluate(() => {
+        const box = (s: string) =>
+          (document.querySelector(s) as HTMLElement).getBoundingClientRect().toJSON() as DOMRect;
+        return {
+          hidden: (document.querySelector('.tower-progress') as HTMLElement).hidden,
+          zoom: box('.level-zoom'),
+          panel: box('.reasoning-round'),
+          guide: box('.tower-guide'),
+        };
+      });
+      expect(m.hidden).toBe(true);
+      const at = `${state}, ${width}x${height}`;
+      const covered = Math.round(m.zoom.bottom - m.panel.top);
+      if (covered > 0) seen.push(`${at}: zoom covers ${covered}px of the panel`);
+      if (m.guide.width < width - 25) seen.push(`${at}: the guide is ${m.guide.width}px wide`);
+    }
+  };
+  await check('asking');
+  // The panel grows with the hint, up towards the zoom buttons.
+  for (let rung = 0; rung < 3; rung++) await page.locator('.reasoning-round__hint').click();
+  await check('with a hint');
+  expect(seen).toEqual([]);
 });
