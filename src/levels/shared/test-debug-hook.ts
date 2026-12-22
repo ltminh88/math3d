@@ -30,6 +30,7 @@ import type { EnterOutcome } from './level-host';
 import type { GateStatus } from './level-progression';
 import { type PlannedStep, plannedSteps } from './planned-steps';
 import { type OpenedPracticeItem, openPracticeItem } from './practice-item-test-hook';
+import { mountScenePicture } from './test-scene-picture-hook';
 import { type SeedProgress, seedProgress } from './test-seed-progress';
 import { visibleLevelGates } from './visible-level-gates';
 
@@ -47,6 +48,8 @@ export interface TestGameHook {
   mountStepCard(skillId: string, seed: number, tier: SkillTier): PlannedStep[];
   /** Opens the practice dialog on one seeded question, as a lesson shows it. */
   openPracticeItem(skillId: string, seed: number, tier: SkillTier): OpenedPracticeItem;
+  /** Draws a skill item's scene picture into the open dialog's `.daily-scene`; returns its kind. */
+  mountScenePicture(skillId: string, seed: number, tier: SkillTier): string | null;
   /** Commits `seed` to the store and re-renders the world/HUD from it. */
   seedProgress(seed: SeedProgress): Promise<void>;
   /** Places the player at (x, z), clearing any walk target. */
@@ -159,6 +162,7 @@ export function installTestDebugHook(): void {
     seedStageProgress,
     mountStepCard,
     openPracticeItem,
+    mountScenePicture,
     teleport,
     point(x, z) {
       const projected = getWorld().project(new Vector3(x, 0, z));

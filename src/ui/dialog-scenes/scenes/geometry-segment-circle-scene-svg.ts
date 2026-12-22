@@ -70,9 +70,42 @@ function renderCircle(scene: Circle): SVGElement {
     svg.append(svgEl('line', { x1: pa[0], y1: pa[1], x2: pb[0], y2: pb[1], class: 'ds-line' }));
   }
   svg.append(svgEl('circle', { cx, cy, r, class: 'ds-circle' }));
+  // The centre letter sits in the widest gap between the segments that leave
+  // the centre, so no radius or diameter runs through it.
+  const segPts = scene.segments.flatMap(([a, b]) => {
+    const pa = at.get(a);
+    const pb = at.get(b);
+    return pa && pb ? [[pa, pb] as const] : [];
+  });
+  const distToSeg = (
+    px: number,
+    py: number,
+    a: readonly [number, number],
+    b: readonly [number, number],
+  ) => {
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const t = Math.max(
+      0,
+      Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / (dx * dx + dy * dy || 1)),
+    );
+    return Math.hypot(px - (a[0] + t * dx), py - (a[1] + t * dy));
+  };
+  let centreAt: readonly [number, number] = [cx - 16, cy - 16];
+  let bestGap = -1;
+  for (let k = 0; k < 16; k++) {
+    const a = (k * Math.PI) / 8;
+    const px = cx + 22 * Math.cos(a);
+    const py = cy - 22 * Math.sin(a);
+    const gap = Math.min(...segPts.map(([p, q]) => distToSeg(px, py, p, q)), 99);
+    if (gap > bestGap) {
+      bestGap = gap;
+      centreAt = [px, py];
+    }
+  }
   for (const p of scene.points) {
     const [px, py] = at.get(p.label) as readonly [number, number];
-    const [lx, ly] = p.angleDeg === null ? [px - 16, py - 16] : polar(cx, cy, r + 18, p.angleDeg);
+    const [lx, ly] = p.angleDeg === null ? centreAt : polar(cx, cy, r + 18, p.angleDeg);
     svg.append(
       svgEl('circle', { cx: px, cy: py, r: 4, class: 'ds-point' }),
       dsLabel(lx, ly, p.label),
@@ -91,9 +124,11 @@ function renderCircleRow(scene: CircleRow): SVGElement {
     const cx = 30 + step / 2 + i * step;
     svg.append(svgEl('circle', { cx, cy, r, class: 'ds-circle' }));
     if (i === 0) {
+      // The length sits inside the circle, just above the radius segment it
+      // names — above the circle it would read as the whole width.
       svg.append(
         svgEl('line', { x1: cx, y1: cy, x2: cx + r, y2: cy, class: 'ds-line' }),
-        dsLabel(cx + r / 2, cy - 12, `${scene.radius} cm`),
+        dsLabel(cx + 2, cy - 10, `${scene.radius} cm`, 'middle', 'ds-label--small'),
       );
     }
   }

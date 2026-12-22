@@ -48,7 +48,10 @@ function renderFence(scene: SidePolygon | Rect): SVGElement {
       }),
     );
     const text = side.wall ? ws('wall') : sideText(scene, side.length, side.known);
-    g.append(label(sideLabelPoint(outline, i), text));
+    const [lx, ly] = sideLabelPoint(outline, i);
+    // The gate block sits on the bottom side; its length label drops below it.
+    const drop = scene.kind === 'rect' && scene.gate && i === 2 ? 8 : 0;
+    g.append(label([lx, ly + drop], text));
     svg.append(g);
   });
   if (scene.kind === 'rect') {
@@ -78,7 +81,7 @@ function renderFence(scene: SidePolygon | Rect): SVGElement {
         label(
           [x0 + (scene.width - s / 2) * cw, y0 + (s * ch) / 2],
           `${s} cm`,
-          'ws-label ws-label--small',
+          'ws-label ws-label--small ws-label--halo',
         ),
       );
     }

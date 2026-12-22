@@ -16,13 +16,23 @@ function drawBox(
   cy: number,
   dims: readonly number[],
   target: number,
+  cellW: number,
+  cellH: number,
 ): void {
   const [w, h, d] = dims as readonly [number, number, number];
-  const sc = target / Math.max(w, h, d);
+  // The box shrinks until its three labels fit inside the cell: the height
+  // label on the left, the depth label on the right, the width label below
+  // (clear of the next cell's letter). A label outside its cell reads as the
+  // neighbouring solid's measure.
+  const sc = Math.min(
+    target / Math.max(w, h, d),
+    (cellW - 88) / (w + d * 0.55),
+    (cellH - 58) / (h + d * 0.4),
+  );
   const [fw, fh, fd] = [w * sc, h * sc, d * sc];
   const [dx, dy] = [fd * 0.55, -fd * 0.4];
   const x = cx - (fw + dx) / 2;
-  const y = cy - (fh + dy) / 2 - dy / 2;
+  const y = cy - (fh - dy) / 2 - dy;
   const top = `${x},${y} ${x + fw},${y} ${x + fw + dx},${y + dy} ${x + dx},${y + dy}`;
   const side = `${x + fw},${y} ${x + fw + dx},${y + dy} ${x + fw + dx},${y + fh + dy} ${x + fw},${y + fh}`;
   svg.append(
@@ -31,7 +41,7 @@ function drawBox(
     svgEl('rect', { x, y, width: fw, height: fh, class: 'ds-solid-front' }),
     dsLabel(x + fw / 2, y + fh + 16, `${w} cm`),
     dsLabel(x - 8, y + fh / 2, `${h} cm`, 'end'),
-    dsLabel(x + fw + dx / 2 + 4, y + dy / 2 - 4, `${d} cm`, 'start'),
+    dsLabel(x + fw + dx + 6, y + dy / 2, `${d} cm`, 'start'),
   );
 }
 
@@ -81,14 +91,16 @@ function drawSolid(
   cy: number,
   solid: Solids['solids'][number],
   target: number,
+  cellW: number,
+  cellH: number,
 ): void {
   if (solid.solid === 'cylinder') drawCylinder(svg, cx, cy, solid.dims, target);
   else if (solid.solid === 'sphere') drawSphere(svg, cx, cy, target);
-  else drawBox(svg, cx, cy, solid.dims, target);
+  else drawBox(svg, cx, cy, solid.dims, target, cellW, cellH);
 }
 
 function renderSolids(scene: Solids): SVGElement {
-  const svg = sceneRoot(320, 280, 'Khối');
+  const svg = sceneRoot(320, 284, 'Khối');
   const single = scene.solids.length === 1;
   scene.solids.forEach((solid, i) => {
     const cell = single
@@ -96,7 +108,7 @@ function renderSolids(scene: Solids): SVGElement {
       : { x: (i % 2) * 160, y: Math.floor(i / 2) * 140, w: 160, h: 140 };
     const cx = cell.x + cell.w / 2;
     const cy = cell.y + cell.h / 2 + 6;
-    drawSolid(svg, cx, cy, solid, single ? 110 : 56);
+    drawSolid(svg, cx, cy, solid, single ? 110 : 56, cell.w, cell.h);
     svg.append(dsLabel(cx, cell.y + 16, solid.label));
   });
   return svg;

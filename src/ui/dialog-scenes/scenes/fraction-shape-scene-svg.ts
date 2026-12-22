@@ -73,7 +73,7 @@ function renderShape(body: FractionShapeBody, cx: number, cy: number, size: numb
   }
   const cols = body.cols ?? 1;
   const rows = Math.ceil(body.parts / cols);
-  const cell = Math.min(44, (2 * size) / cols);
+  const cell = Math.min(44, (2 * size) / cols, (2 * size) / rows);
   const x0 = cx - (cols * cell) / 2;
   const y0 = cy - (rows * cell) / 2;
   return Array.from({ length: body.parts }, (_, i) => {
