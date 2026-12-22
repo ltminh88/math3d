@@ -5,6 +5,14 @@
 // there, and still wraps inside itself when it is longer than the column.
 // The punctuation right after it rides inside the span, so a full stop
 // never drops to a line of its own. textContent is unchanged.
+//
+// A number is digits, "?" (a missing digit: "2??7", "4?0", a lone "?") and
+// the narrow no-break space that groups thousands ("4 345"), so a span
+// boundary never falls inside one. A comma between digits belongs to the
+// number too ("1,000" in the English length-ladder hint). An operator
+// always stands between spaces in a sum, so the colon of "dấu ?:" or
+// "nhân 10: 1 m" is never read as division; a digital time ("13:00") is
+// recognised on its own. An operand may carry its unit ("200 ml × 2").
 import './expression-spans.css';
 
 export interface TextPart {
@@ -12,14 +20,17 @@ export interface TextPart {
   expr: boolean;
 }
 
-const NUMBER = String.raw`\d(?:[\d ]*\d)?`;
-// A sum: numbers joined by operators, brackets allowed, an optional
-// "= answer" (or "= ?") tail, and "?" as the missing number.
-const OPERAND = String.raw`(?:\?|\(?${NUMBER}\)?)`;
-const SUM = String.raw`${OPERAND}(?:\s*[+\-−×:]\s*${OPERAND})+(?:\s*=\s*${OPERAND}(?:\s*[+\-−×:]\s*${OPERAND})*)?`;
+const NUMBER = String.raw`[\d?](?:[\d?]|[,\u202F](?=[\d?]))*`;
+const TIME = String.raw`(?<!\d)\d{1,2}:\d{2}(?!\d)`;
+const UNIT = String.raw`(?:dm²|cm²|m²|dm|cm|mm|km|kg|ml|°C|m|g|l|%)(?![\p{L}])`;
+// An operand: a number or a digital time, brackets allowed, an optional unit.
+const OPERAND = String.raw`\(?(?:${TIME}|${NUMBER})(?: ?${UNIT})?\)?`;
+// A sum: operands joined by spaced operators or "=", at least one join, so
+// "1 m = 10 dm = 100 cm" and "200 ml × 2 + 200 ml = ?" each stay whole.
+const SUM = String.raw`${OPERAND}(?: (?:[+\-−×:]) ${OPERAND}| ?= ?${OPERAND})+`;
 // A short number with its unit stays together too.
-const WITH_UNIT = String.raw`${NUMBER}\s*(?:cm²|m²|cm|mm|km|kg|ml|°C|m|g|l|%)(?![\p{L}])`;
-const EXPRESSION = new RegExp(`${SUM}|${WITH_UNIT}`, 'gu');
+const WITH_UNIT = `${NUMBER} ?${UNIT}`;
+const EXPRESSION = new RegExp(`${SUM}|${TIME}|${WITH_UNIT}`, 'gu');
 const TRAILING_PUNCT = /^[.,?!;:]/;
 
 /** The text as plain runs and expression runs, in order, nothing lost. */
@@ -40,6 +51,7 @@ export function splitExpressions(text: string): TextPart[] {
 
 /** Fill `host` with `text`, each expression wrapped in a `.kit-expr` span. */
 export function setExpressionText(host: HTMLElement, text: string, doc: Document = document): void {
+  host.replaceChildren?.();
   for (const part of splitExpressions(text)) {
     if (!part.expr) {
       host.append(part.text);

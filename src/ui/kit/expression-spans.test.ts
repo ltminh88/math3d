@@ -74,3 +74,48 @@ describe('setExpressionText', () => {
     ]);
   });
 });
+
+describe('splitExpressions with grouped and missing-digit numbers', () => {
+  const NNBSP = '\u202F';
+
+  it('keeps a grouped number and a missing-digit number whole inside a sum', () => {
+    expect(exprs(`4${NNBSP}345 + 2??7 = 6${NNBSP}942`)).toEqual([
+      `4${NNBSP}345 + 2??7 = 6${NNBSP}942`,
+    ]);
+    expect(exprs(`So sánh: 4 + 7${NNBSP}000 + 400 + 50`)).toEqual([`4 + 7${NNBSP}000 + 400 + 50`]);
+    expect(exprs('495 − 95 = 4?0')).toEqual(['495 − 95 = 4?0']);
+    expect(exprs('69? + 1 = 700')).toEqual(['69? + 1 = 700']);
+  });
+
+  it('does not read a colon without a space before it as division', () => {
+    expect(exprs('thay cho dấu ?: 419 × 2 = 8?8')).toEqual(['419 × 2 = 8?8']);
+    expect(exprs('nhân 10: 1 m = 10 dm')).toEqual(['1 m = 10 dm']);
+  });
+
+  it('keeps an operand with its unit inside the sum', () => {
+    expect(exprs('200 ml × 2 + 200 ml = ?')).toEqual(['200 ml × 2 + 200 ml = ?']);
+    expect(exprs(`1 m = 10 dm = 100 cm = 1${NNBSP}000 mm.`)).toEqual([
+      `1 m = 10 dm = 100 cm = 1${NNBSP}000 mm.`,
+    ]);
+    expect(exprs('Diện tích 24 dm² và cạnh 3 dm.')).toEqual(['24 dm²', '3 dm.']);
+  });
+
+  it('keeps a digital time whole without reading it as division', () => {
+    expect(exprs('Đồng hồ chỉ 13:00 và 7:45.')).toEqual(['13:00', '7:45.']);
+  });
+
+  it('clears the host first, so a second hint replaces the first', () => {
+    const children: Array<{ textContent: string } | string> = ['old hint'];
+    const host = {
+      append: (...nodes: Array<{ textContent: string } | string>) => children.push(...nodes),
+      replaceChildren: () => children.splice(0),
+    };
+    const doc = {
+      createElement: () => ({ className: '', textContent: '' }),
+    };
+    setExpressionText(host as never, 'Tính 31 + 5 nhé', doc as never);
+    expect(children.map((c) => (typeof c === 'string' ? c : c.textContent)).join('')).toBe(
+      'Tính 31 + 5 nhé',
+    );
+  });
+});

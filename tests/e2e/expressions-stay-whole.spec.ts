@@ -3,7 +3,10 @@
 // alone on the next line. Real items on the step card (the challenge round
 // and the practice dialog share it), at the column widths those places give
 // it, must keep every wrapped expression on one line unless the expression
-// itself is wider than the column.
+// itself is wider than the column. The large-number and missing-digit
+// skills guard the other cut: a grouped number ("4 345") or a missing-digit
+// number ("2??7") must never be split by a span boundary, and every number
+// on the card must sit whole on one line.
 import { test } from '@playwright/test';
 import { expect, waitForStoreBoot } from './legacy-live-save-fixtures';
 
@@ -27,6 +30,10 @@ const SKILLS = [
   'meas-len-compare',
   'add-sub-1000-chain',
   'unknown-mul-div',
+  'add-4digit',
+  'add-missing-digit',
+  'num-compare-10000',
+  'meas-ml-calc',
 ] as const;
 
 test('expressions stay whole on the step card', async ({ page }) => {
@@ -39,6 +46,7 @@ test('expressions stay whole on the step card', async ({ page }) => {
       ({ skills, column }) => {
         const broken: string[] = [];
         let spans = 0;
+        let numbers = 0;
         for (const skill of skills) {
           for (let seed = 1; seed <= 30; seed++) {
             try {
@@ -68,16 +76,38 @@ test('expressions stay whole on the step card', async ({ page }) => {
                   const width = rects.reduce((a, r) => a + r.width, 0);
                   if (tops.size > 1 && width < el.clientWidth - 2)
                     broken.push(`${skill} seed ${seed} "${span.textContent}"`);
+                  const before = span.previousSibling?.textContent?.at(-1) ?? '';
+                  const after = span.nextSibling?.textContent?.at(0) ?? '';
+                  if (/[\d?\u202F]/.test(before) || /[\d?\u202F]/.test(after))
+                    broken.push(`${skill} seed ${seed} cut number at "${span.textContent}"`);
+                }
+                const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+                for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                  const text = node.textContent ?? '';
+                  for (const m of text.matchAll(/[\d?](?:[\d?]|[,\u202F](?=[\d?]))*/g)) {
+                    numbers++;
+                    const range = document.createRange();
+                    range.setStart(node, m.index);
+                    range.setEnd(node, m.index + m[0].length);
+                    const tops = new Set(
+                      [...range.getClientRects()]
+                        .filter((r) => r.width > 0)
+                        .map((r) => Math.round(r.top)),
+                    );
+                    if (tops.size > 1)
+                      broken.push(`${skill} seed ${seed} number "${m[0]}" split over lines`);
+                  }
                 }
               }
             }
           }
         }
-        return { spans, broken };
+        return { spans, broken, numbers };
       },
       { skills: [...SKILLS], column: frame.column },
     );
     expect(result.spans, `${frame.width}x${frame.height} spans`).toBeGreaterThan(50);
+    expect(result.numbers, `${frame.width}x${frame.height} numbers`).toBeGreaterThan(100);
     expect(result.broken, `${frame.width}x${frame.height}`).toEqual([]);
   }
 });

@@ -24,6 +24,7 @@ import { td } from './daily-practice-strings';
 import { gameState } from './game-state';
 import { byId } from './icons';
 import { announce } from './kit/aria-announcer';
+import { setExpressionText } from './kit/expression-spans';
 import { createStepCard } from './kit/step-card';
 
 export interface DailySkillCallbacks {
@@ -171,7 +172,7 @@ export function mountSkillItem(
   const hint = () => {
     if (!flow.canHint) return;
     hintArea.hidden = false;
-    hintArea.textContent = flow.takeHint();
+    setExpressionText(hintArea, flow.takeHint());
     hintButton.classList.remove('offer');
     hintButton.disabled = !flow.canHint;
     gameState.audio.hint();
