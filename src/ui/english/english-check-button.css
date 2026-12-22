@@ -7,3 +7,9 @@
   display: block;
   margin-inline: auto;
 }
+
+/* It stands alone on its line, so its bold letters need less tightening than those of the
+   answers: this keeps it as wide as it was in the browser's own weight. */
+.kit-button.english-check {
+  letter-spacing: -0.01em;
+}
