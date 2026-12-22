@@ -54,6 +54,11 @@
 .ws-ticks--thin {
   stroke-width: 1;
 }
+.ws-closeup-outline {
+  fill: none;
+  stroke: #b3541e;
+  stroke-width: 2;
+}
 .ws-closeup {
   fill: #fdf3c9;
   stroke: #c9a64a;

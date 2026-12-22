@@ -50,6 +50,20 @@ describe('ruler close-up panels', () => {
     expect(panels(render(12, 76, 1))).toBe(0);
   });
 
+  it('draws the object end inside its panel, edge on its millimetre', () => {
+    const svg = render(12, 76, 2);
+    const objects = [
+      ...svg.matchAll(/<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)"[^>]*class="ws-object"/g),
+    ].map((m) => [Number(m[1]), Number(m[1]) + Number(m[2])]);
+    // Panel ticks start at x=41, 30 units per mm: the start panel is filled
+    // from 2 mm (41+60) to its right edge, the end panel from its left edge
+    // to 6 mm (41+180). The first rect is the object on the ruler itself.
+    expect(objects.slice(1)).toEqual([
+      [101, 341],
+      [41, 221],
+    ]);
+  });
+
   it('numbers the mm ticks 1-9 only when showMmLabels is set', () => {
     const plain = render(12, 76, 2);
     expect(plain).not.toContain('ws-label--mm');

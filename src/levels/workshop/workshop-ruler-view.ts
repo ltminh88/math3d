@@ -18,9 +18,9 @@ const TOP = 54;
 // millimetre stays over 10 px wide and neighbouring ticks stay apart.
 const ZOOM_MM = 30;
 const ZOOM_LEFT = 41;
-const ZOOM_TOP = 118;
-const ZOOM_HEIGHT = 56;
-const ZOOM_STEP = 66;
+const ZOOM_TOP = 128;
+const ZOOM_HEIGHT = 72;
+const ZOOM_STEP = 82;
 
 export function createRulerView(
   scene: Ruler,
@@ -75,6 +75,17 @@ export function createRulerView(
         class: 'ws-closeup-join',
       }),
     );
+    // The centimetre being magnified, outlined on the ruler itself.
+    svg.append(
+      svgEl('rect', {
+        x: x(cm * 10) - 3,
+        y: TOP - 3,
+        width: 10 * MM + 6,
+        height: 60,
+        rx: 4,
+        class: 'ws-closeup-outline',
+      }),
+    );
     svg.append(
       svgEl('rect', {
         x: zx(0) - 14,
@@ -85,17 +96,32 @@ export function createRulerView(
         class: 'ws-closeup',
       }),
     );
+    // The part of the object inside this centimetre, as a magnifier would
+    // show it: filled to the millimetre where the object starts or stops.
+    // The tick itself is not marked; the child still counts to it.
+    const from = end === scene.fromMm ? zx(end % 10) : zx(0);
+    const to = end === scene.fromMm ? zx(10) : zx(end % 10);
+    svg.append(
+      svgEl('rect', {
+        x: from,
+        y: top + 6,
+        width: to - from,
+        height: 18,
+        rx: 6,
+        class: 'ws-object',
+      }),
+    );
     let ticks = '';
     for (let mm = 0; mm <= 10; mm++) {
-      const len = mm % 10 === 0 ? 22 : mm === 5 ? 16 : 11;
-      ticks += `M${zx(mm)},${top}v${len}`;
+      const len = mm % 10 === 0 ? 20 : mm === 5 ? 15 : 10;
+      ticks += `M${zx(mm)},${top + 28}v${len}`;
     }
     svg.append(svgEl('path', { d: ticks, class: 'ws-ticks' }));
     if (scene.showMmLabels)
       for (let mm = 1; mm <= 9; mm++)
-        svg.append(label([zx(mm), top + 30], String(mm), 'ws-label ws-label--mm'));
-    svg.append(label([zx(0), top + 48], String(cm), 'ws-label ws-label--ruler'));
-    svg.append(label([zx(10), top + 48], String(cm + 1), 'ws-label ws-label--ruler'));
+        svg.append(label([zx(mm), top + 58], String(mm), 'ws-label ws-label--mm'));
+    svg.append(label([zx(0), top + 68], String(cm), 'ws-label ws-label--ruler'));
+    svg.append(label([zx(10), top + 68], String(cm + 1), 'ws-label ws-label--ruler'));
   });
   element.append(svg);
   return element;
