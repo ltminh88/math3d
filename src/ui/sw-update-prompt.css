@@ -32,7 +32,7 @@
   display: flex;
   gap: 12px;
 }
-/* The kit button has no stylesheet of its own, so the prompt styles its buttons here. */
+/* The prompt's own look for its two buttons. */
 .sw-update-prompt .kit-button {
   min-height: 56px;
   min-width: 120px;

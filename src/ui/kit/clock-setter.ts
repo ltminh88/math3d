@@ -103,7 +103,7 @@ export function createClockSetter(
   };
 
   const addStepButton = (label: string, kind: string, onClick: () => void): void => {
-    const button = createUiButton({ label, onClick }, doc);
+    const button = createUiButton({ label, variant: 'secondary', onClick }, doc);
     button.dataset.clock = kind;
     controls.appendChild(button);
   };
