@@ -80,6 +80,9 @@ async function faults(page: Page, frame: Frame, upright: boolean, english = fals
     ),
     ...worst(states, frame, 'the close button covers words by', (s) => over(s.underClose, 3)),
     ...worst(states, frame, 'the way onward covers "stop" by', (s) => s.nextOverStop),
+    ...worst(states, frame, 'an answer stands below its tick by', (s) =>
+      over(s.answerUnderTick, 8),
+    ),
     ...worst(states, frame, 'a label is too small by', (s) => readable(s) - s.smallestLabel),
   ];
 }

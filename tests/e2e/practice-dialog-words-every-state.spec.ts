@@ -52,10 +52,15 @@ for (const lang of ['vi', 'en'] as const)
         .filter((state) => state.dialog > ONE_LINE)
         .sort((a, b) => b.dialog - a.dialog);
       const covered = states.filter((state) => state.underClose > 3);
+      const apart = states.filter((state) => state.answerUnderTick > 8);
       for (const state of scrolling.slice(0, 2))
         found.push(`${at} ${state.name}: scrolls ${state.dialog} px (${scrolling.length} states)`);
       for (const state of covered.slice(0, 1))
         found.push(`${at} ${state.name}: the close button covers words (${covered.length} states)`);
+      for (const state of apart.slice(0, 1))
+        found.push(
+          `${at} ${state.name}: a tick stands without its answer (${apart.length} states)`,
+        );
     }
     expect(found).toEqual([]);
   });

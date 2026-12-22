@@ -92,8 +92,7 @@ export function createStepCard(
     row.classList.add('kit-step--done');
     const done = doc.createElement('span');
     done.className = 'kit-step__answer';
-    // A no-break space: at the end of a line the tick used to leave its answer behind.
-    setExpressionText(done, `✓\u00a0${answerText(step, renderPrompt)}`, doc);
+    setExpressionText(done, answerText(step, renderPrompt), doc, '✓\u00a0');
     row.appendChild(done);
     announce(tk('stepDone', { answer: answerText(step, renderPrompt) }), doc);
     index += 1;

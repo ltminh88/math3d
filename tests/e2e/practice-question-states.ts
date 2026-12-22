@@ -23,6 +23,8 @@ export interface QuestionState {
   underClose: number;
   /** Px by which the way onward covers the words "stop for now". */
   nextOverStop: number;
+  /** How far below its tick the answer of a finished step starts, px. */
+  answerUnderTick: number;
   /** Smallest number or word in the picture, px; 99 when it has none. */
   smallestLabel: number;
 }
@@ -74,6 +76,28 @@ export async function questionStates(
       return next.width > 0 && down > 0 ? Math.max(0, Math.round(across)) : 0;
     };
 
+    const answerUnderTick = (): number => {
+      let under = 0;
+      for (const answer of all('#dialog-content .kit-step__answer')) {
+        const texts = document.createTreeWalker(answer, NodeFilter.SHOW_TEXT);
+        // The first letter is the tick, the next one that is no space starts the answer.
+        const middles: number[] = [];
+        while (middles.length < 2 && texts.nextNode()) {
+          const text = texts.currentNode as Text;
+          for (let i = 0; i < text.length && middles.length < 2; i += 1) {
+            if (!text.data[i]?.trim()) continue;
+            const letter = document.createRange();
+            letter.setStart(text, i);
+            letter.setEnd(text, i + 1);
+            const { top, bottom } = letter.getBoundingClientRect();
+            middles.push((top + bottom) / 2);
+          }
+        }
+        under = Math.max(under, Math.round((middles[1] ?? 0) - (middles[0] ?? 0)));
+      }
+      return under;
+    };
+
     const measure = (name: string, asking: boolean): void => {
       const dialog = document.getElementById('dialog') as HTMLElement;
       const content = document.getElementById('dialog-content') as HTMLElement;
@@ -100,6 +124,7 @@ export async function questionStates(
         stepTooTall: step ? Math.max(0, Math.round(step.offsetHeight - room.clientHeight)) : 0,
         underClose: underClose(),
         nextOverStop: nextOverStop(),
+        answerUnderTick: answerUnderTick(),
         smallestLabel: Math.min(99, ...sizes),
       });
     };
