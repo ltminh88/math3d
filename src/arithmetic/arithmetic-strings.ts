@@ -1,7 +1,7 @@
 // Texts of arithmetic items for 7-9 year olds (vi source, KNTT terms; en mirror).
 // Keys not found here come from reasoning-strings.ts ('stmtEq').
 import { renderPromptWith, type Translator } from '../geometry/geometry-strings';
-import { defineStrings } from '../i18n/i18n';
+import { defineStrings, getLanguage } from '../i18n/i18n';
 import { formatDigitRuns, formatNumber, groupWithBlank } from '../numbers/numbers-format';
 import { renderPrompt as renderReasoningPrompt } from '../reasoning/reasoning-strings';
 import type { PromptRef } from '../reasoning/reasoning-types';
@@ -161,6 +161,20 @@ function displayPrompt(prompt: PromptRef): PromptRef {
             ? groupWithBlank(value)
             : formatDigitRuns(value)
           : value;
+  // Number-line jumps read as directions, never as signed numbers a grade-3
+  // child has not met: "+50, +6" → "tới 50, rồi tới 6" / "forward 50, then forward 6".
+  if (prompt.key === 'numberLineJumps' && typeof params.jumps === 'string') {
+    const en = getLanguage() === 'en';
+    params.jumps = params.jumps
+      .split(', ')
+      .map((jump, i) => {
+        const back = jump.startsWith('-');
+        const word = en ? (back ? 'back' : 'forward') : back ? 'lùi' : 'tới';
+        const then = i === 0 ? '' : en ? 'then ' : 'rồi ';
+        return `${then}${word} ${jump.replace(/^[+-]/, '')}`;
+      })
+      .join(', ');
+  }
   return { ...prompt, params };
 }
 

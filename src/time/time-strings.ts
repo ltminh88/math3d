@@ -87,9 +87,9 @@ const en = {
   askElapsed: 'How many minutes passed?',
   orderStory: 'Here are three times: {a}, {b}, {c}. Put them in order from earliest to latest.',
   askOrder: 'The correct order is:',
-  monthStory: 'Month {m}, {y}.',
+  monthStory: '{mName} {y}.',
   askMonthDays: 'How many days are in this month?',
-  calendarStory: 'Look at the calendar page for month {m}, {y}.',
+  calendarStory: 'Look at the calendar page for {mName} {y}.',
   askWeekday: 'What day of the week is the {dth}?',
   askBetween: 'How many days are there between the {d1th} and the {d2th}?',
   roman24Story: '{part}, the clock with Roman numerals shows the time in the picture.',
@@ -125,12 +125,29 @@ function ordinal(day: number): string {
 }
 
 /** Every day param (d, d1, d2) also comes as an English ordinal: {dth}, {d1th}, {d2th}. */
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
 function withOrdinals(prompt: PromptRef): PromptRef {
   const params = { ...prompt.params };
   for (const name of ['d', 'd1', 'd2']) {
     const day = params[name];
     if (typeof day === 'number') params[`${name}th`] = ordinal(day);
   }
+  // English says the month's name: {mName} rides beside the month number.
+  if (typeof params.m === 'number') params.mName = MONTHS[params.m - 1] ?? params.m;
   return { ...prompt, params };
 }
 

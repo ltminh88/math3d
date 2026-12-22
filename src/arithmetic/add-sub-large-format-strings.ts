@@ -30,7 +30,7 @@ export const addSubLargeFormatStrings = {
     pickExtreme4: 'Four calculations: {expr1}; {expr2}; {expr3}; {expr4}.',
     threeSumCalc: 'Work out: {a} {op} {b} {op} {c}.',
     missingDigitColumn:
-      'Work out the column sum, find the missing digit: {top} {op} {bottom} = {result}.',
+      'Work out the column calculation, find the missing digit: {top} {op} {bottom} = {result}.',
     askMissingDigitOnes: 'Which digit is missing in the ones place?',
     askMissingDigitTens: 'Which digit is missing in the tens place?',
     askMissingDigitHundreds: 'Which digit is missing in the hundreds place?',
