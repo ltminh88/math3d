@@ -55,6 +55,11 @@ const define = (defineFn: typeof defineStrings) =>
       def_square: 'Hình vuông có bốn góc vuông và bốn cạnh dài bằng nhau.',
       defCount: 'Đếm các hình nhỏ trước, rồi đếm tiếp các hình ghép từ hai, ba hình nhỏ.',
       defCube: 'Khối lập phương có tất cả các cạnh dài bằng nhau.',
+      defBox: 'Khối hộp chữ nhật có cạnh dài, cạnh ngắn, như viên gạch.',
+      defCylinder: 'Khối trụ có hai đáy là hai hình tròn bằng nhau, như lon sữa.',
+      defSphere: 'Khối cầu tròn đều mọi phía, như quả bóng.',
+      defVertex: 'Đỉnh là điểm mà hai cạnh của hình gặp nhau.',
+      defSide: 'Mỗi cạnh là đoạn thẳng nối hai đỉnh liền nhau của hình.',
       defParts:
         'Mặt là phần phẳng của khối, cạnh là chỗ hai mặt gặp nhau, đỉnh là chỗ các cạnh gặp nhau. Nhớ đếm cả phía sau nhé!',
       aidMidpoint: 'Nhìn hai phần của khúc gỗ được tô hai màu, đếm vạch từng xăng-ti-mét nhé.',
@@ -126,6 +131,11 @@ const define = (defineFn: typeof defineStrings) =>
       def_square: 'A square has four right angles and four equal sides.',
       defCount: 'Count the small shapes first, then the shapes made of two or three small ones.',
       defCube: 'A cube has all its edges the same length.',
+      defBox: 'A cuboid has longer and shorter edges, like a brick.',
+      defCylinder: 'A cylinder has two equal circles as its ends, like a can.',
+      defSphere: 'A sphere is perfectly round from every side, like a ball.',
+      defVertex: 'A vertex is a point where two sides of the shape meet.',
+      defSide: 'Each side joins two vertices that are next to each other.',
       defParts:
         'A face is a flat side, an edge is where two faces meet, a vertex is where edges meet. Count the back too!',
       aidMidpoint: 'Look at the two coloured parts of the log and count each centimetre mark.',

@@ -5,6 +5,7 @@
 import type { PracticeItem } from '../../practice/practice-scene';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { ReasoningItem } from '../../reasoning/reasoning-types';
+import { questionFormHint } from './question-form-hints';
 import { familyHint, usesExpressionHints } from './reasoning-family-hints';
 import { type ReasoningStringKey, trr } from './reasoning-round-strings';
 import { stepOperation } from './step-operation';
@@ -79,6 +80,7 @@ function hintStepOperation(item: ReasoningItem, stepIndex: number): string | nul
 export function reasoningHint(item: PracticeItem, rung: number, stepIndex: number): string {
   const story = item.story.key.startsWith('chainShop');
   const pair =
+    questionFormHint(item, stepIndex) ??
     HINTS[item.skillId] ??
     STORY_HINTS[item.story.key] ??
     (!story && usesExpressionHints(item.skillId) ? (['lookExpr', 'planExpr'] as const) : undefined);
