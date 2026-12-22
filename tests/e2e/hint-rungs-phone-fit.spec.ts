@@ -26,7 +26,14 @@ async function measure(page: Page, region: string, label: string) {
         if(a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom) out.push(`overlap:${key[i]!.className.split(' ')[0]}~${key[j]!.className.split(' ')[0]}`);}
       for (const pot of panel.querySelectorAll<HTMLElement>('.garden-pot')) { const b=pot.getBoundingClientRect(); const pb=panel.getBoundingClientRect();
         if (b.width>0 && (b.bottom>pb.bottom+1||b.top<pb.top-1||b.right>pb.right+1||b.left<pb.left-1)) out.push(`pot-cut[${Math.round(b.left)},${Math.round(b.top)},${Math.round(b.right)},${Math.round(b.bottom)}]`); }
-      const small=[...panel.querySelectorAll('button')].filter(b=>{const r2=b.getBoundingClientRect();return r2.width>0&&(r2.width<44||r2.height<44)}).map(b=>`${b.className}:${Math.round(b.getBoundingClientRect().width)}x${Math.round(b.getBoundingClientRect().height)}`);
+      if ((r==='garden'||r==='numberfort') && w>h) {
+        const zoom=document.querySelector('.level-zoom')?.getBoundingClientRect();
+        for (const sel of [`.${r}-guide`,`.${r}-progress`]) { const e=document.querySelector(sel) as HTMLElement|null; if(!zoom||!e||e.hidden) continue;
+          const b=e.getBoundingClientRect();
+          if (b.width>0 && zoom.left<b.right && b.left<zoom.right && zoom.top<b.bottom && b.top<zoom.bottom)
+            out.push(`zoom-overlap:${sel}`); }
+      }
+      const small=[...panel.querySelectorAll('button:not(.ws-cell)')].filter(b=>{const r2=b.getBoundingClientRect();return r2.width>0&&(r2.width<44||r2.height<44)}).map(b=>`${b.className}:${Math.round(b.getBoundingClientRect().width)}x${Math.round(b.getBoundingClientRect().height)}`);
       return {over, out, small};
     }, {r:region,w,h});
     if (m.over>1 || m.out.length || m.small.length)

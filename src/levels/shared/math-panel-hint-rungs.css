@@ -90,7 +90,7 @@
   /* City: the hint spans the dock; choices sit two across so the card is short
      enough to leave room for it. The pad column keeps 294 px for six keys. */
   .level-layer .city-panel {
-    width: min(520px, calc(100% - 240px));
+    width: min(560px, calc(100% - 200px));
     grid-template-columns: minmax(0, 0.6fr) minmax(294px, 1.4fr);
     grid-template-areas: "prompt choices" "equation actions" "hint hint" "feedback feedback" "next next";
   }
@@ -120,7 +120,7 @@
     grid-template-areas: "title card" "scene card" "feedback card" "hintbtn card" "hint hint" "next next";
   }
   .level-layer :is(.cave-panel, .market-panel) {
-    grid-template-areas: "title card" "scene card" "hint card" "feedback card" "hintbtn next";
+    grid-template-areas: "title card" "scene card" "feedback card" "hintbtn card" "hint hint" "next next";
   }
   .level-layer .forest-panel {
     grid-template-areas: "prompt pad" "question actions" "hint hint" "feedback feedback" "next next";
@@ -315,8 +315,8 @@
   (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
   /* The placed tile grid / walked fence is a picture to count from once the
      hint is open; scale it down instead of dropping the disabled button. */
-  .level-layer .workshop-panel:has(.hint-area:not([hidden])) .workshop-board-host { zoom: 0.78; }
-  .level-layer .workshop-panel:has(.workshop-next:not([hidden])) .workshop-board-host { zoom: 0.78; }
+  .level-layer .workshop-panel:has(.hint-area:not([hidden])) :is(.workshop-grid,.workshop-board svg) { zoom: 0.78; }
+  .level-layer .workshop-panel:has(.workshop-next:not([hidden])) :is(.workshop-grid,.workshop-board svg) { zoom: 0.78; }
 }
 @media (max-height: 520px) and (max-width: 1000px) {
   .level-layer .market-scene svg { max-height: 60px; }
@@ -325,9 +325,13 @@
 }
 
 @media (max-height: 520px) and (max-width: 1000px) {
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,
-      .workshop-panel,.cave-panel,.market-panel,.numberfort-panel) {
-    top: 52px;
-    max-height: calc(100% - 62px);
-  }
+  /* Garden and numberfort guides run taller in the left column; the zoom
+     group drops below the guide, still clear of the progress badge. */
+  .level-layer:has(:is(.garden-panel,.numberfort-panel)) .level-zoom { bottom: 68px; }
+}
+
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .field-panel:has(.hint-area:not([hidden])) .field-tools { display: none; }
+  .level-layer :is(.workshop-walk-next,.workshop-place-row) { min-height: 45px; }
 }
