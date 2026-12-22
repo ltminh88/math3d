@@ -30,6 +30,15 @@
     display: inline;
     margin-bottom: 4px;
   }
+  /* The first step's opening line runs beside the close button: a floated
+     spacer keeps its words clear of the button without narrowing the
+     lines below it. */
+  #dialog-content .kit-step-card__steps .kit-step:first-child::before {
+    content: "";
+    float: right;
+    width: 52px;
+    height: 2.2em;
+  }
   #dialog-content .kit-multi__option {
     flex: 1 1 45%;
     padding: 8px 12px;
