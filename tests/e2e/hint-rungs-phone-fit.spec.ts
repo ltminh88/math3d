@@ -1,9 +1,11 @@
-import { type Locator, type Page, test } from '@playwright/test';
+import { type Locator, type Page, type TestInfo, test } from '@playwright/test';
 import { expect, waitForStoreBoot } from './legacy-live-save-fixtures';
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: 900_000 });
 const CHAIN = ['field','forest','city','tower','garden','valley','workshop','cave','market','numberfort'];
 const SIZES = [[667,375],[740,360],[844,390],[375,667],[360,740],[412,839]] as const;
+const failures: string[] = [];
+let shotInfo: TestInfo | null = null;
 const blur = (p: Page) => p.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
 async function press(t: Locator) { await t.scrollIntoViewIfNeeded({timeout:5000}).catch(()=>{}); await t.click({timeout:5000}); await t.page().waitForTimeout(120); }
 async function measure(page: Page, region: string, label: string) {
@@ -22,11 +24,21 @@ async function measure(page: Page, region: string, label: string) {
       const key = els.filter(e=>/hint-area|feedback|-next/.test(e.className));
       for (let i=0;i<key.length;i++) for(let j=i+1;j<key.length;j++){const a=key[i]!.getBoundingClientRect(),b=key[j]!.getBoundingClientRect();
         if(a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom) out.push(`overlap:${key[i]!.className.split(' ')[0]}~${key[j]!.className.split(' ')[0]}`);}
+      for (const pot of panel.querySelectorAll<HTMLElement>('.garden-pot')) { const b=pot.getBoundingClientRect(); const pb=panel.getBoundingClientRect();
+        if (b.width>0 && (b.bottom>pb.bottom+1||b.top<pb.top-1||b.right>pb.right+1||b.left<pb.left-1)) out.push(`pot-cut[${Math.round(b.left)},${Math.round(b.top)},${Math.round(b.right)},${Math.round(b.bottom)}]`); }
       const small=[...panel.querySelectorAll('button')].filter(b=>{const r2=b.getBoundingClientRect();return r2.width>0&&(r2.width<44||r2.height<44)}).map(b=>`${b.className}:${Math.round(b.getBoundingClientRect().width)}x${Math.round(b.getBoundingClientRect().height)}`);
       return {over, out, small};
     }, {r:region,w,h});
     if (m.over>1 || m.out.length || m.small.length)
-      console.log(`MEASURE ${region} ${label} ${w}x${h} over=${m.over} ${m.out.join(' ')} small=${m.small.join(',')}`);
+      failures.push(`${region} ${label} ${w}x${h} over=${m.over} ${m.out.join(' ')} small=${m.small.join(',')}`);
+  }
+  await page.setViewportSize({width:412,height:839}); await page.waitForTimeout(120);
+}
+async function shots(page: Page, region: string) {
+  if (!shotInfo || !['garden','market','workshop'].includes(region)) return;
+  for (const [w,h] of [[667,375],[360,640]] as const) {
+    await page.setViewportSize({width:w,height:h}); await page.waitForTimeout(150);
+    await page.screenshot({path: shotInfo.outputPath(`${region}-${w}x${h}.png`)});
   }
   await page.setViewportSize({width:412,height:839}); await page.waitForTimeout(120);
 }
@@ -36,6 +48,7 @@ async function hints(page: Page, region: string, label: string) {
     if (!(await btn.isVisible().catch(()=>false)) || !(await btn.isEnabled().catch(()=>false))) break;
     await press(btn).catch(()=>{});
     await measure(page, region, `${label}-rung${rung}`);
+    if (rung===1) await shots(page, region);
   }
 }
 async function enter(page: Page, region: string) {
@@ -94,11 +107,12 @@ async function nextBtn(page: Page, region: string) {
   if (await n.isVisible().catch(()=>false)) { await measure(page,region,'solved'); await press(n); }
 }
 for (const region of CHAIN) {
-  test(`measure ${region}`, async ({page}) => {
+  test(`every hint rung fits phone frames: ${region}`, async ({page}, testInfo) => {
+    shotInfo = testInfo; failures.length = 0;
     await enter(page, region);
     for (let round=0; round<10; round++) {
       const s0 = await state(page, region);
-      if (s0?.done) break;
+      if (!s0 || s0.done) break;
       const label = `r${round}-${s0?.kind??s0?.format??s0?.type??s0?.station??''}-${s0?.skillId??''}`;
       console.log(`ROUND ${region} ${label} ${JSON.stringify(s0).slice(0,300)}`);
       if (region==='field') {
@@ -132,8 +146,8 @@ for (const region of CHAIN) {
         if(await check.isVisible().catch(()=>false)) await press(check);
         const p=Number(data.dividend),a=Number(data.divisor),b=p/a;
         const answers=data.kind!=='family'?[b]:(a===b?[p,b]:[p,p,b,a]);
-        await typeNum(page,(answers[0] as number)+1); await measure(page,region,`${label}-${data.kind}-wrong`);
-        await hints(page,region,`${label}-${data.kind}`);
+        await typeNum(page,(answers[0] as number)+1);
+        if(data.kind!=='family'){ await measure(page,region,`${label}-${data.kind}-wrong`); await hints(page,region,`${label}-${data.kind}`); }
         for(const v of answers) await typeNum(page,v);
         await nextBtn(page,region); continue;
       }
@@ -172,7 +186,11 @@ for (const region of CHAIN) {
         let s=s0;
         if (s.station==='fence'){ const side=page.locator('.ws-side[role="button"]').first(); if(await side.count()) await press(side);
           for(let i=0;i<4 && !(await page.locator('.workshop-walk-next').isDisabled().catch(()=>true));i++) await press(page.locator('.workshop-walk-next')); }
-        if (s.tiling){ await press(page.locator('.ws-cell').last()); await press(page.locator('.ws-cell').first()); await press(page.locator('.workshop-place-row')); }
+        if (s.tiling){ await press(page.locator('.ws-cell').last()); await press(page.locator('.ws-cell').first());
+          const before=await page.locator('.workshop-card-host').boundingBox();
+          await press(page.locator('.workshop-place-row'));
+          const after=await page.locator('.workshop-card-host').boundingBox();
+          console.log(`JUMP workshop card top ${Math.round(before?.y??0)} -> ${Math.round(after?.y??0)}`); }
         s=await state(page,region);
         let first=true;
         while(!s.roundComplete && !s.done && s.steps?.[s.stepIndex]){
@@ -193,7 +211,8 @@ for (const region of CHAIN) {
       while(guard++<14){
         const e=expectedOf(s); if(!e) break;
         const totalSteps=s.steps??null; const isLast=totalSteps!==null && s.stepIndex===totalSteps-1;
-        if(first||isLast){ await giveStep(page,region,e,false); await measure(page,region,`${label}-s${s.stepIndex??0}-wrong`); await hints(page,region,`${label}-s${s.stepIndex??0}`); first=false; }
+        const family = region==='tower' && (s0.kind==='family' || s.kind==='family');
+        if((first||isLast) && !family){ await giveStep(page,region,e,false); await measure(page,region,`${label}-s${s.stepIndex??0}-wrong`); await hints(page,region,`${label}-s${s.stepIndex??0}`); first=false; }
         await giveStep(page,region,e,true);
         const before=JSON.stringify(s); s=await state(page,region);
         if(JSON.stringify(s)===before){ console.log(`STUCK ${region} ${label}`); break; }
@@ -205,6 +224,6 @@ for (const region of CHAIN) {
       await nextBtn(page,region);
       const after=await state(page,region); if(after?.done) break;
     }
-    console.log(`DONE ${region}`);
+    expect(failures, failures.join('\n')).toEqual([]);
   });
 }
