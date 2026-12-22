@@ -1,5 +1,6 @@
 import type { defineStrings } from '../../i18n/i18n';
 import { WORKSHOP_FORM_HINT_STRINGS as FORM } from './workshop-form-hint-strings';
+import { WORKSHOP_STEP_WORDS as WORDS } from './workshop-step-in-words';
 
 /**
  * Workshop hints (vi source, short sentences for 7-9 year olds; en mirror). No text writes an
@@ -24,7 +25,7 @@ const vi = {
   h2SquareSide: 'Cạnh hình vuông bằng chu vi chia cho 4.',
   h2AreaCount: 'Diện tích là đếm ô vuông phủ kín hình. Mỗi ô là 1 cm².',
   h2AreaRect: 'Diện tích hình chữ nhật: chiều dài nhân chiều rộng. Hình vuông: cạnh nhân cạnh.',
-  h2Unit: 'Chu vi đo độ dài đường viền. Diện tích đo phần mặt được phủ kín bằng các ô vuông.',
+  h2Unit: 'Chu vi đo độ dài đường viền. Diện tích đo phần mặt phủ kín bằng ô vuông.',
   h2Ladder: 'Mỗi bước xuống thang nhân 10: 1 m = 10 dm = 100 cm = 1 000 mm. Lên thang thì chia 10.',
   h3Look: 'Làm từng bước một: viết ra những số đã biết trước nhé.',
   h3RulerStart: 'Vật bắt đầu ở vạch {start} {u}. Đếm tiếp tới đầu kia nhé.',
@@ -42,7 +43,6 @@ const vi = {
   h3Poured: 'Tính {per} × {cups} nhé.',
   h3LeftMl: 'Lấy {total} ml trừ đi số mi-li-lít bé đã uống.',
   h3Temp: 'Mỗi vạch nhỏ là {step} độ. Đếm tiếp từ vạch có số ở ngay dưới đỉnh cột đỏ.',
-  h3TempCompare: 'Xếp các cột đỏ từ thấp đến cao rồi chọn nhé.',
   h3Sum: 'Cộng các cạnh: {expr}.',
   h3Missing: 'Lấy {p} trừ đi tổng các cạnh đã biết: {expr}.',
   h3HalfBack: 'Chiều dài cộng chiều rộng là nửa chu vi: tính {p} : 2.',
@@ -77,8 +77,7 @@ const vi = {
 const en: Record<keyof typeof vi, string> = {
   h1: 'Look closely at the picture and try again. You can do it!',
   h2Look: 'Read the task again slowly and look at the picture.',
-  h2Ruler:
-    'Count from one end of the object to the other. Each number is 1 cm, each small mark 1 mm.',
+  h2Ruler: 'Count from end to end. Each number is 1 cm, each small mark 1 mm.',
   h2Mm: 'One centimetre is 10 millimetres.',
   h2DmToCm: 'One decimetre is 10 centimetres.',
   h2Compare: 'Change to the same unit before comparing. 1 cm is as long as 10 mm.',
@@ -112,8 +111,7 @@ const en: Record<keyof typeof vi, string> = {
   h3JugCount: 'Each mark is {capacity} ÷ {marks} millilitres. Count the marks of water.',
   h3Poured: 'Work out {per} × {cups}.',
   h3LeftMl: 'Take the millilitres the child drank away from {total} ml.',
-  h3Temp: 'Each small mark is {step} degrees. Count on from the numbered mark just below the top.',
-  h3TempCompare: 'Put the red columns in order from low to high, then choose.',
+  h3Temp: 'Each small mark is {step} degrees. Count on from the number below the top.',
   h3Sum: 'Add the sides: {expr}.',
   h3Missing: 'Take the known sides away from {p}: {expr}.',
   h3HalfBack: 'Length plus width is half the perimeter: work out {p} ÷ 2.',
@@ -143,7 +141,10 @@ const en: Record<keyof typeof vi, string> = {
 };
 
 const define = (defineFn: typeof defineStrings) =>
-  defineFn('workshopHints', { vi: { ...vi, ...FORM.vi }, en: { ...en, ...FORM.en } });
+  defineFn('workshopHints', {
+    vi: { ...vi, ...FORM.vi, ...WORDS.vi },
+    en: { ...en, ...FORM.en, ...WORDS.en },
+  });
 
 export type WorkshopHintStrings = ReturnType<typeof define>;
 

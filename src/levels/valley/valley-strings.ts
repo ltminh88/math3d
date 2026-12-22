@@ -45,8 +45,7 @@ const define = (defineFn: typeof defineStrings) =>
       hint1: 'Nhìn thật kỹ hình rồi thử lại nhé. Bạn làm được mà!',
       defMidpoint: 'M là trung điểm của đoạn thẳng AB khi M ở giữa A và B, và AM dài bằng MB.',
       defCircle: 'Bán kính nối tâm O với đường tròn. Đường kính đi qua tâm O, gồm hai bán kính.',
-      defRightAngle:
-        'Góc vuông vừa khít góc của ê-ke. Hình có xoay nghiêng thì góc vuông vẫn là góc vuông.',
+      defRightAngle: 'Góc vuông vừa khít góc của ê-ke, dù hình có xoay nghiêng.',
       def_triangle: 'Hình tam giác có ba cạnh và ba góc.',
       def_quad: 'Hình tứ giác có bốn cạnh và bốn góc.',
       def_rect:
@@ -120,8 +119,7 @@ const define = (defineFn: typeof defineStrings) =>
       defMidpoint:
         'M is the midpoint of segment AB when M is between A and B and AM is as long as MB.',
       defCircle: 'A radius joins O to the circle. A diameter goes through O and is two radii.',
-      defRightAngle:
-        'A right angle fits the corner of the set square. A turned shape still has its right angles.',
+      defRightAngle: 'A right angle fits the corner of the set square, even when it is turned.',
       def_triangle: 'A triangle has three sides and three angles.',
       def_quad: 'A quadrilateral has four sides and four angles.',
       def_rect:

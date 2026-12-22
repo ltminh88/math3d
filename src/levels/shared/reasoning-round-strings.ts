@@ -46,8 +46,7 @@ export const trr = defineStrings('reasoningRound', {
     lookAny: 'Xem kĩ lại từng chữ, từng số trong bài. Điều gì giúp bạn trả lời câu hỏi?',
     planAny: 'Thử làm từng bước một. Xong mỗi bước thì kiểm tra lại nhé.',
     lookPolyline: 'Độ dài đường gấp khúc bằng tổng độ dài các đoạn thẳng của nó.',
-    lookCollinear:
-      'Ba điểm thẳng hàng khi cả ba cùng nằm trên một đường thẳng. Thử đặt thước qua ba điểm xem.',
+    lookCollinear: 'Ba điểm thẳng hàng khi cùng nằm trên một đường thẳng. Thử đặt thước xem.',
     planGeo: 'Chỉ tay vào từng điểm, từng cạnh trên hình, rồi đọc lại câu hỏi nhé.',
     lookClock: 'Kim ngắn chỉ giờ, kim dài chỉ phút. Nhìn kim ngắn trước nhé.',
     planClock: 'Đọc giờ theo kim ngắn. Rồi đếm phút theo kim dài: mỗi số là thêm năm phút.',
@@ -130,8 +129,7 @@ export const trr = defineStrings('reasoningRound', {
     lookAny: 'Look again at every word and number. Which of them helps you answer?',
     planAny: 'Go one step at a time, and check each step when it is done.',
     lookPolyline: 'The length of a broken line is the sum of the lengths of its segments.',
-    lookCollinear:
-      'Three points are in a line when one straight line goes through all three. Try a ruler.',
+    lookCollinear: 'Three points are in line when one straight line goes through all. Try a ruler.',
     planGeo: 'Point at each point and each side of the picture, then read the question again.',
     lookClock:
       'The short hand shows the hour, the long hand the minutes. Read the short hand first.',
