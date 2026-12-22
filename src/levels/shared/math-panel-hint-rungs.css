@@ -61,18 +61,7 @@
       margin-top: 4px;
     }
   }
-  .level-layer
-    :is(
-      .forest-panel,
-      .tower-panel,
-      .garden-panel,
-      .workshop-panel,
-      .cave-panel,
-      .market-panel,
-      .numberfort-panel
-    ) {
-    grid-template-columns: minmax(0, 0.8fr) minmax(294px, 1.2fr);
-  }
+  /* Column shares live in level-notch-landscape.css (pad column >= 296px). */
   /* Card screens: hint spans the dock, feedback stays in the left column. */
   .level-layer
   :is(
