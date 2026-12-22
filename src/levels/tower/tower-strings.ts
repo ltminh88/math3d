@@ -78,7 +78,8 @@ const define = (defineFn: typeof defineStrings) =>
       title: 'Math Tower',
       mulSign: '×',
       divSign: '÷',
-      intro: 'The tower’s stones have fallen! Answer correctly to put them back and climb to the top!',
+      intro:
+        'The tower’s stones have fallen! Answer correctly to put them back and climb to the top!',
       floor: 'Floor {n}/{total}',
       reasoningLine: 'The last stone has an expression carved on it. Work it out carefully!',
       reasoningLineS4: 'The last stone tells a story. Read it carefully, then work it out!',
@@ -120,14 +121,10 @@ const define = (defineFn: typeof defineStrings) =>
       hint3Split: 'Split it: {a} × {b} = {a} × 5 + {a} × {rest} = {five} + {more}',
       hint3Count: 'Count by {step}: {sequence}',
       hint3CountTo: 'Count by {step} to {p}: {sequence}. How many steps?',
-      hint4MulUp:
-        'Know {b} × {k} = {anchor}. Add {n} × {b} to get {b} × {a} = ?',
-      hint4MulDown:
-        'Know {b} × {k} = {anchor}. Take away {n} × {b} to get {b} × {a} = ?',
-      hint4DivUp:
-        'Know {d} × {k} = {anchor}. Count on by {d} to {p}; add the steps to {k}.',
-      hint4DivDown:
-        'Know {d} × {k} = {anchor}. Count back by {d} to {p}; take the steps from {k}.',
+      hint4MulUp: 'Know {b} × {k} = {anchor}. Add {n} × {b} to get {b} × {a} = ?',
+      hint4MulDown: 'Know {b} × {k} = {anchor}. Take away {n} × {b} to get {b} × {a} = ?',
+      hint4DivUp: 'Know {d} × {k} = {anchor}. Count on by {d} to {p}; add the steps to {k}.',
+      hint4DivDown: 'Know {d} × {k} = {anchor}. Count back by {d} to {p}; take the steps from {k}.',
       doneTitle: 'You reached the top of the tower!',
       doneLine: 'The light on top of the tower is shining. You practised multiplying and dividing!',
       stageLine: 'Stage {n}/{m} · {stars} stars',

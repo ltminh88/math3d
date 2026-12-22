@@ -78,7 +78,7 @@ const vi = {
   h3SideFromAreaPaper: 'Tìm số nhân với chính nó thì bằng diện tích miếng giấy vàng.',
   h3Unit: 'Đơn vị diện tích là ô vuông dùng để đo.',
   mPerimNotArea: 'Đó là chu vi đấy! Diện tích là số ô vuông phủ kín hình.',
-  mAreaNotPerim: 'Đó là diện tích đấy! Câu này hỏi độ dài, không hỏi diện tích.',
+  mAreaNotPerim: 'Đó là diện tích đấy! Chu vi là độ dài quanh viền; câu này hỏi độ dài.',
   mReadEnd: 'Vật không bắt đầu ở vạch 0 đâu. Xem kĩ đầu bên trái nhé.',
   mCountMarks: 'Đó mới là số vạch, chưa phải số mi-li-lít đâu.',
 };
@@ -151,7 +151,8 @@ const en: Record<keyof typeof vi, string> = {
   h3SideFromAreaPaper: 'Find the number that times itself makes the area of the yellow paper.',
   h3Unit: 'Area units are named after the square used to measure.',
   mPerimNotArea: 'That is the perimeter! The area is the number of squares covering the shape.',
-  mAreaNotPerim: 'That is the area! This question asks for a length, not an area.',
+  mAreaNotPerim:
+    'That is the area! The perimeter is the length round the edge; this asks for a length.',
   mReadEnd: 'The object does not start at 0. Look at its left end.',
   mCountMarks: 'That is the number of marks, not the millilitres yet.',
 };

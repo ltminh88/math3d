@@ -21,7 +21,8 @@ const define = (defineFn: typeof defineStrings) =>
       familyPrompt: 'Ba số {a}, {b} và {p} liên quan với nhau. Điền số còn thiếu nhé!',
       guideShare: 'Bấm vào một quả rồi bấm vào bạn thú, hoặc kéo quả sang. Chia đều nhé!',
       guidePack: 'Mỗi giỏ đựng vừa {size} quả. Đầy giỏ này thì có giỏ mới.',
-      guideFamily: 'Phép nhân và phép chia là anh em đấy. Biết một phép tính là tìm được các phép còn lại!',
+      guideFamily:
+        'Phép nhân và phép chia là anh em đấy. Biết một phép tính là tìm được các phép còn lại!',
       dealShare: 'Chia mỗi bạn một quả',
       dealPack: 'Xếp đầy một giỏ',
       check: 'Kiểm tra',

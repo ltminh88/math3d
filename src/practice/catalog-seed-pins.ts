@@ -1,3 +1,5 @@
+// Re-pinned for the Roman clock question: roman-clock-hour tier 2 asks which Roman numeral
+// the short hand points to; the hours and options are the same.
 // Re-pinned for question wording: the six wp skills state their goal in the pickExpr
 // step, the 24-hour clock questions ask for the 24-hour time, the farm/toys tables
 // say two weeks, and meas-len-mixed wrong options are written forms with meaningful
@@ -136,7 +138,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'clock-sang-chieu-24h': '382b2c9a',
   'clock-elapsed-minutes': 'd7a32525',
   'times-order-digital': '39f989ab',
-  'roman-clock-hour': '4db9905f',
+  'roman-clock-hour': 'a3d622c7',
   'months-days-count': 'bbf969bd',
   'calendar-weekday': '6dbbc441',
   'calendar-days-between': 'c74d5870',

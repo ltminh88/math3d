@@ -37,8 +37,7 @@ const define = (defineFn: typeof defineStrings) =>
       hintCountOneAdd: 'Số sau hơn số trước 1. Đếm tiếp một số từ {prev} nhé.',
       hintCountOneSub: 'Số sau kém số trước 1. Đếm lùi một số từ {prev} nhé.',
       hintCount: 'Đếm từng bước: {sequence}',
-      hintCheck:
-        'Hai số đầu: {a} và {b} cách nhau {d}. Số nào cũng cách số trước {d}.',
+      hintCheck: 'Hai số đầu: {a} và {b} cách nhau {d}. Số nào cũng cách số trước {d}.',
       hintFindAddend: 'Muốn tìm số hạng, lấy tổng trừ đi số hạng kia.',
       hintFindMinuend: 'Muốn tìm số bị trừ, lấy hiệu cộng với số trừ.',
       hintFindSubtrahend: 'Muốn tìm số trừ, lấy số bị trừ trừ đi hiệu.',
@@ -111,8 +110,7 @@ const define = (defineFn: typeof defineStrings) =>
       hintCountOneAdd: 'Each number is 1 more than the last. Count on one from {prev}.',
       hintCountOneSub: 'Each number is 1 less than the last. Count back one from {prev}.',
       hintCount: 'Count step by step: {sequence}',
-      hintCheck:
-        'The first two numbers, {a} and {b}, are {d} apart. So is each next pair.',
+      hintCheck: 'The first two numbers, {a} and {b}, are {d} apart. So is each next pair.',
       hintFindAddend: 'To find a missing addend, take the other addend from the sum.',
       hintFindMinuend: 'To find the first number, add the difference and the number taken away.',
       hintFindSubtrahend:
@@ -135,8 +133,7 @@ const define = (defineFn: typeof defineStrings) =>
       hintStoryBox: '{n} boxes of {p}: find how many in all first, then take away what was eaten.',
       hintStoryShare:
         'Put both classes together first (use brackets), then share among {n} groups.',
-      hintStoryShareFriends:
-        'Put both together first (in brackets), then share equally among {n}.',
+      hintStoryShareFriends: 'Put both together first (in brackets), then share equally among {n}.',
       hintLeftOverRule: 'Left over = in all − eaten.',
       hintEachRule: 'Sharing equally means dividing.',
       doneTitle: 'The garden follows its rules again!',

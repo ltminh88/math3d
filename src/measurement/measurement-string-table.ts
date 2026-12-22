@@ -151,7 +151,8 @@ const en: Record<keyof typeof vi, string> = {
   tempColdest: 'Temperatures in three places:',
   askHottest: 'Which place is the hottest?',
   askColdest: 'Which place is the coldest?',
-  tempDrop: 'In one place, thermometer A shows {noon}°C at noon and B shows {night}°C in the evening.',
+  tempDrop:
+    'In one place, thermometer A shows {noon}°C at noon and B shows {night}°C in the evening.',
   askDrop: 'How many degrees colder is the evening than noon?',
   tempCompare: 'Temperatures in two places:',
   askTempDiff: 'How many degrees Celsius apart are the two places?',

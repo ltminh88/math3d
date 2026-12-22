@@ -64,8 +64,7 @@ const define = (defineFn: typeof defineStrings) =>
       wrong: 'Not yet, let us try again!',
       revealed: 'Let us look at the answer together. Keep going!',
       doneTitle: 'You built the number castle!',
-      doneLine:
-        'The wall has all six stones! You finished the castle’s first stage, well done!',
+      doneLine: 'The wall has all six stones! You finished the castle’s first stage, well done!',
       doneScore: '+{xp} XP · +{coins} coins',
       bonusLine: 'First clear bonus: +{xp} XP · +{coins} coins',
       stars: '{n}/3 stars',

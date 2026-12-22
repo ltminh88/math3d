@@ -57,7 +57,8 @@ const define = (defineFn: typeof defineStrings) =>
       zoomIn: 'Phóng to',
       zoomOut: 'Thu nhỏ',
       backToGate: 'Về cổng',
-      keysHelp: 'Mũi tên di chuyển lựa chọn. Phím số chọn thẻ hoặc nhập đáp án. Enter xác nhận, H xem gợi ý.',
+      keysHelp:
+        'Mũi tên di chuyển lựa chọn. Phím số chọn thẻ hoặc nhập đáp án. Enter xác nhận, H xem gợi ý.',
       reward: '+{xp} XP',
     },
     en: {
@@ -99,8 +100,7 @@ const define = (defineFn: typeof defineStrings) =>
       hintTen:
         'Use 10: {a} × 10 = {ten}. Take away {back} times {a} (that is {minus}) to get {a} × {b}.',
       hintReverse1: 'Which parcel makes exactly {p}? Work out each one!',
-      hintReverseCompare:
-        'Work out each parcel: over {p} is too much, under {p} is not enough.',
+      hintReverseCompare: 'Work out each parcel: over {p} is too much, under {p} is not enough.',
       hintReverseRuleOut: 'Parcel {label} is not for this house: {label} = {value}, not {p}.',
       hintReverseDivide: 'Think division: {p} ÷ {t} = ? The right parcel is {t} times that number.',
       doneTitle: 'The city lights are on!',

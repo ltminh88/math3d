@@ -3,6 +3,7 @@
 // role — the step's own calculation, the first calculation of the problem, or a calculation to
 // do before judging (true/false) or finishing the perimeter (fence). Which expression, and its
 // role on each step, is cave-hint-expression.ts. No rung shows the step's result.
+import type { GeoItem } from '../../geometry/geo-scene-types';
 import { renderGeometryPrompt } from '../../geometry/geometry-strings';
 import { renderMeasurementPrompt } from '../../measurement/measurement-strings';
 import { renderPrompt } from '../../reasoning/reasoning-strings';
@@ -60,6 +61,11 @@ function rungTwo(cs: CaveStrings, chamber: CaveChamber, ask: string, stepIndex: 
         { ask },
       );
     default: {
+      // A cut side of 1 keeps the rectangle rule here: rung 3 states the
+      // square rule, and the two rungs must not say the same thing.
+      const scene = (chamber.item as GeoItem).scene;
+      if (stepKey === 'askCutArea' && scene.kind === 'rect' && scene.cut === 1)
+        return cs('hint2Area', { ask });
       const byStep = STEP_HINTS[stepKey];
       if (byStep) return cs(byStep, { ask });
       const byStory = STORY_HINTS[chamber.item.story.key];

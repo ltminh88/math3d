@@ -121,7 +121,8 @@ const define = (defineFn: typeof defineStrings) =>
       hint2FenceWall: 'The side by the wall needs no fence or edging. The question is: {ask}',
       hint2Area: 'A rectangle’s area is length times width. The question is: {ask}',
       hint2AreaCut: 'The area of a square is side times side. The question is: {ask}',
-      hint2AreaLeft: 'What is left is the whole area take away the cut-off part. The question is: {ask}',
+      hint2AreaLeft:
+        'What is left is the whole area take away the cut-off part. The question is: {ask}',
       hint2AreaUnit: 'Area measures a surface, not a length. The question is: {ask}',
       hint2Circle: 'The diameter is as long as two radii: radius + radius. The question is: {ask}',
       hint2CircleD: 'The diameter is made of two radii, equal ones. The question is: {ask}',

@@ -3,9 +3,9 @@
 // Recovered classes: glass, question-intro, equation, secondary, primary, text-button, feedback.
 import { tc } from '../../i18n/common-strings';
 import { createNumberPad, type NumberPad } from '../../ui/kit/number-pad';
+import { isCoarsePointer } from '../../ui/pointer-kind';
 import type { ForestRound } from './forest-round-flow';
 import type { RoundTexts } from './forest-round-texts';
-import { isCoarsePointer } from '../../ui/pointer-kind';
 import type { ForestStrings } from './forest-strings';
 
 export interface ForestPanelHandlers {
