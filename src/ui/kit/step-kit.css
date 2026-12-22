@@ -260,13 +260,14 @@
   cursor: grabbing;
 }
 
+/* The hands are shares of the face, so they stay inside the rim when a small frame shrinks
+   it: 62 px and 84 px on the full 220 px face. clock-setter.ts reads the drawn lengths. */
 .kit-clock-setter__hand--hour {
-  /* Hand lengths: keep in sync with HOUR_HAND_LEN / MINUTE_HAND_LEN in clock-setter.ts. */
-  height: 62px;
+  height: 29%;
 }
 
 .kit-clock-setter__hand--minute {
-  height: 84px;
+  height: 39.25%;
 }
 
 .kit-clock-setter__hand-line {

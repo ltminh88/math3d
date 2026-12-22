@@ -1,0 +1,74 @@
+/* "Đặt đồng hồ" (set the clock) in the daily and lesson dialog. The step kit stacks the face,
+   the readout, the four hour and minute buttons and "Xong" in one column, which ran the
+   dialog past every phone frame and past tablets held sideways, "Xong" or the hint button cut
+   off. The face takes the height the rest leaves with the hint and the feedback open, up to
+   its full 220 px; the hands are shares of it (step-kit.css) and shrink with it. */
+
+/* Wide frames and phone landscape: the face on the left, what sets it on the right. */
+@media (min-width: 701px), (max-height: 520px) {
+  #dialog-content .kit-clock-setter {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 16px;
+    align-items: center;
+    max-width: none;
+  }
+  #dialog-content .kit-clock-setter__face {
+    grid-row: 1 / span 3;
+    width: 220px;
+  }
+  #dialog-content .kit-clock-setter__controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phone landscape has no height for two rows of buttons: they share one. The story keeps a
+   narrow column, clear of the step number that hangs left of the steps, and the hint button
+   drops its tall padding, as on short upright phones, to leave the face more room. */
+@media (max-height: 520px) {
+  #dialog-content:has(.kit-clock-setter) .daily-hint {
+    min-height: 45px;
+    padding-block: 10px;
+  }
+  #dialog-content .kit-step-card:has(.kit-clock-setter) {
+    grid-template-columns: minmax(0, 0.5fr) minmax(0, 2fr);
+    column-gap: 28px;
+  }
+  #dialog-content .kit-clock-setter__face {
+    width: min(220px, calc(100dvh - 200px));
+  }
+  #dialog-content .kit-clock-setter__controls {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #dialog-content .kit-clock-setter__controls button {
+    padding-inline: 4px;
+  }
+}
+
+/* Phones held upright: the buttons share one row, and the readout stands beside "Xong". */
+@media (max-width: 700px) and (min-height: 521px) {
+  #dialog-content .kit-clock-setter {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 10px;
+    align-items: center;
+    max-width: none;
+  }
+  #dialog-content .kit-clock-setter__face {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(220px, calc(100dvh - 484px));
+  }
+  #dialog-content .kit-clock-setter__controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: 6px;
+  }
+  #dialog-content .kit-clock-setter__controls button {
+    padding-inline: 4px;
+  }
+}
