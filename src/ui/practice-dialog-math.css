@@ -158,6 +158,9 @@
   #dialog-content:has(> .daily-steps):has(> .daily-scene:not(:empty))
     .kit-step--done
     .kit-step__prompt {
+    /* A flex row shows no step number, so the prompt keeps no room for one: that room
+       pushed every answer onto a second line. */
+    width: auto;
     margin: 0;
   }
 }
@@ -186,6 +189,7 @@
   #dialog-content:has(> .daily-steps):has(> .feedback:not(:empty))
     .kit-step--done
     .kit-step__prompt {
+    width: auto;
     margin: 0;
   }
   #dialog-content:has(> .daily-steps):has(> .feedback:not(:empty)) > .daily-hint-area {
