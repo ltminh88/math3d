@@ -3,7 +3,8 @@
    maths levels with a badge, at 375x667, 360x740 and 412x839). The zoom group stacks
    vertically under the badge and the guide card narrows to leave it a clear
    column; the tower badge is taller, so its zoom group starts lower and its
-   guide narrows further. Buttons keep their 44 px size. */
+   guide narrows further. Buttons keep their 44 px size. While a level hides its
+   badge, for the reasoning challenge, both keep their usual places. */
 @media (max-height: 900px) and (max-width: 999px) and (max-aspect-ratio: 21 / 20) {
   .level-layer:has(
       :is(
@@ -16,14 +17,14 @@
           .cave-progress,
           .market-progress,
           .numberfort-progress
-        )
+        ):not([hidden])
     )
     .level-zoom {
     top: 56px;
     right: 12px;
     flex-direction: column;
   }
-  .level-layer:has(.tower-progress) .level-zoom {
+  .level-layer:has(.tower-progress:not([hidden])) .level-zoom {
     top: 104px;
   }
   .level-layer
@@ -36,10 +37,10 @@
       .cave-guide,
       .market-guide,
       .numberfort-guide
-    ) {
+    ):has(+ :not([hidden])) {
     width: calc(100% - 76px);
   }
-  .level-layer .tower-guide {
+  .level-layer .tower-guide:has(+ :not([hidden])) {
     width: calc(100% - 144px);
   }
 }
