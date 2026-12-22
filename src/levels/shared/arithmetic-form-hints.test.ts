@@ -68,8 +68,7 @@ function find(id: string, story: string, ask: string): [PracticeItem, number] {
     for (let seed = 1; seed <= 200; seed++) {
       const item = itemForSkill(id, mulberry32(seed), tier);
       const index = playableSteps(item).findIndex((s) => s.prompt.key === ask);
-      if (item.story.key === story && index >= 0 && (ask !== 'askBoxes' || index > 0))
-        return [item, index];
+      if (item.story.key === story && index >= 0) return [item, index];
     }
   throw new Error(`${id} ${story} ${ask}: never came up`);
 }
@@ -78,8 +77,8 @@ describe('arithmetic form hints', () => {
   it('each kind of question gets its own pair of rungs', () => {
     const cases: [string, string, string, string, string][] = [
       // skill, story, prompt, rung 2 key, rung 3 key
-      ['add-4digit', 'columnCalc', 'columnDigitOnes', 'lookColumnAdd', 'planColumnAdd'],
-      ['sub-4digit', 'columnCalc', 'columnDigitOnes', 'lookColumnSub', 'planColumnSub'],
+      ['add-4digit', 'columnCalc', 'columnDigitOnes', 'lookColumnDigitAdd', 'planColumnDigitAdd'],
+      ['sub-4digit', 'columnCalc', 'columnDigitOnes', 'lookColumnDigitSub', 'planColumnDigitSub'],
       ['add-4digit', 'columnCalc', 'askCarry', 'lookCarry', 'planCarry'],
       ['sub-4digit', 'columnCalc', 'askBorrowOnes', 'lookBorrow', 'planBorrow'],
       ['add-4digit', 'mentalRoundCalc', 'askSum', 'lookMentalRound', 'planMentalRound'],
@@ -139,16 +138,26 @@ describe('arithmetic form hints', () => {
       ['mul-3d-1d-wp', 'wpMulTimesBooks', 'askTotalBooks', 'lookWpMulTimes', 'planWpMulTimes'],
       [
         'mul-3d-1d-wp',
+        'wpMulThenSubBooks',
+        'askTotalBoughtBooks',
+        'lookWpMulGroups',
+        'planWpMulGroups',
+      ],
+      [
+        'mul-3d-1d-wp',
         'wpMulThenSubRice',
         'askFinalLeftBig',
         'lookWpMulThenSub',
         'planWpMulThenSub',
       ],
+      ['mul-tens-mental', 'errorMul', 'askCorrect', 'lookMentalMul', 'planMentalMul'],
+      ['div-tens-mental', 'errorDiv', 'askCorrect', 'lookMentalDiv', 'planMentalDiv'],
       ['div-2d-1d-wp', 'wpDivShare', 'askEach', 'lookWpDivShare', 'planWpDivShare'],
       ['div-2d-1d-wp', 'wpDivGroups', 'askFullGroups', 'lookWpDivGroups', 'planWpDivGroups'],
       ['div-2d-1d-wp', 'wpDivGroups', 'askLeftover', 'lookWpLeftover', 'planWpLeftover'],
       ['div-2d-1d-wp', 'wpDivBoxes', 'askFullBoxes', 'lookWpDivGroups', 'planWpDivGroups'],
       ['div-2d-1d-wp', 'wpDivBoxes', 'askBoxes', 'lookWpBoxesNeeded', 'planWpBoxesNeeded'],
+      ['div-2d-1d-wp', 'wpDivGroups', 'askGroups', 'lookWpBoxesNeeded', 'planWpBoxesNeeded'],
       ['mul-div-large-wp', 'wpMoneyChange', 'askSpent', 'lookWpSpent', 'planWpSpent'],
       ['mul-div-large-wp', 'wpMoneyChange', 'askChange', 'lookWpChange', 'planWpChange'],
       [
@@ -158,7 +167,8 @@ describe('arithmetic form hints', () => {
         'lookCompareResults',
         'planCompareResults',
       ],
-      ['add-4digit', 'pickExtreme4', 'askMaxResult', 'lookPickExtreme', 'planPickExtreme'],
+      ['add-4digit', 'pickExtreme4', 'askMaxResult', 'lookPickExtreme', 'planPickBiggest'],
+      ['add-4digit', 'pickExtreme4', 'askMinResult', 'lookPickExtreme', 'planPickSmallest'],
       ['add-4digit', 'filterThresholdStory', 'filterGreater', 'lookFilter', 'planFilter'],
       [
         'add-sub-compare-estimate',
@@ -182,14 +192,8 @@ describe('arithmetic form hints', () => {
         'lookBarUnknown',
         'planBarUnknown',
       ],
-      [
-        'add-sub-bar-model-wp',
-        'barModelTotal',
-        'askBarOpTotal',
-        'lookBarOpTotal',
-        'planBarOpTotal',
-      ],
-      ['add-sub-bar-model-wp', 'barModelPart', 'askBarOpPart', 'lookBarOpPart', 'planBarOpPart'],
+      ['add-sub-bar-model-wp', 'barModelTotal', 'askBarOpTotal', 'lookBarOp', 'planBarOp'],
+      ['add-sub-bar-model-wp', 'barModelPart', 'askBarOpPart', 'lookBarOp', 'planBarOp'],
       ['add-sub-bar-model-wp', 'barModelPart', 'askUnknownPart', 'lookBarPart', 'planBarPart'],
       ['add-sub-match', 'matchAddSub', 'matchAddSubPrompt', 'lookMatch', 'planMatch'],
       ['add-sub-bug-choice', 'addCalc', 'askChooseResult', 'lookBugChoice', 'planBugChoice'],
@@ -202,13 +206,6 @@ describe('arithmetic form hints', () => {
       ],
       ['mul-div-zero-one', 'zeroOneOneBox', 'askOneBoxCakes', 'lookZeroOneDiv', 'planZeroOneDiv'],
       ['mul-div-zero-one', 'errorDiv', 'askCorrect', 'lookZeroOneDiv', 'planZeroOneDiv'],
-      [
-        'mul-div-zero-one',
-        'zeroOneMissing',
-        'askMissingNumber',
-        'lookZeroOneMissing',
-        'planZeroOneMissing',
-      ],
       [
         'table-facts-compare',
         'tableCompare',
@@ -269,19 +266,42 @@ describe('arithmetic form hints', () => {
     ]);
     expect(pairOf('mul-tens-mental', 'mentalCalc', 'askMissingNumber', '□ ×')).toEqual([
       'lookUnknown',
-      'planUnknown',
+      'planTryBox',
     ]);
     expect(pairOf('div-tens-mental', 'mentalCalc', 'askMissingNumber', '□ :')).toEqual([
       'lookFindDividend',
-      'planUnknown',
+      'planTryBox',
     ]);
     expect(pairOf('div-tens-mental', 'mentalCalc', 'askMissingDigit', ': □')).toEqual([
       'lookFindDivisor',
-      'planUnknown',
+      'planTryBox',
     ]);
   });
 
   it('no skill in the group falls back to the neutral line, and no hint states the answer', () => {
+    // A fixed law may name 0, 1 or 10 (the carry, the zero-one rules, the extra
+    // box): only these keys, and only when the answer is that fixed number.
+    const FIXED_NUMBER_KEYS = new Set([
+      'lookColumnAdd',
+      'lookColumnSub',
+      'planColumnSub',
+      'lookCarry',
+      'planCarry',
+      'lookBorrow',
+      'lookColumnDigitAdd',
+      'planColumnDigitAdd',
+      'lookColumnDigitSub',
+      'planMentalRound',
+      'planMentalMul',
+      'planMentalDiv',
+      'planDivColumn',
+      'planWpBoxesNeeded',
+      'lookZeroOneMul',
+      'planZeroOneMul',
+      'lookZeroOneDiv',
+      'planZeroOneDiv',
+      'planQuotientDigits',
+    ]);
     const neutral = [trr('lookAny'), trr('planAny')];
     const wrong: string[] = [];
     for (const id of SKILLS)
@@ -293,7 +313,17 @@ describe('arithmetic form hints', () => {
               const text = reasoningHint(item, rung, index);
               if (neutral.includes(text))
                 wrong.push(`${id} t${tier} s${seed} ${item.story.key} step ${index} rung ${rung}`);
-              if (step.kind === 'number' && new RegExp(`(?<!\\d)${step.answer}(?!\\d)`).test(text))
+              const key = arithmeticFormHint(item, index)?.[rung - 2];
+              const fixedLaw =
+                step.kind === 'number' &&
+                [0, 1, 10].includes(step.answer) &&
+                key !== undefined &&
+                FIXED_NUMBER_KEYS.has(key);
+              if (
+                step.kind === 'number' &&
+                !fixedLaw &&
+                new RegExp(`(?<!\\d)${step.answer}(?!\\d)`).test(text)
+              )
                 wrong.push(
                   `${id} t${tier} s${seed} step ${index} rung ${rung} says ${step.answer}: ${text}`,
                 );
@@ -301,6 +331,93 @@ describe('arithmetic form hints', () => {
           });
         }
     expect(wrong.slice(0, 8)).toEqual([]);
+  });
+
+  it('“cần ít nhất” always gets the extra-box pair, at every step', () => {
+    let seen = 0;
+    let firstStep = 0;
+    for (const tier of TIERS)
+      for (let seed = 1; seed <= 200; seed++) {
+        const item = itemForSkill('div-2d-1d-wp', mulberry32(seed), tier);
+        playableSteps(item).forEach((step, index) => {
+          if (step.prompt.key !== 'askBoxes' && step.prompt.key !== 'askGroups') return;
+          seen++;
+          if (index === 0) firstStep++;
+          expect(arithmeticFormHint(item, index), `${item.story.key} step ${index}`).toEqual([
+            'lookWpBoxesNeeded',
+            'planWpBoxesNeeded',
+          ]);
+        });
+      }
+    expect(seen).toBeGreaterThan(0);
+    expect(firstStep).toBeGreaterThan(0);
+  });
+
+  it('a three-number mental missing gets its own pair, not the two-number rule', () => {
+    let seen = 0;
+    for (const tier of TIERS)
+      for (let seed = 1; seed <= 200; seed++) {
+        const item = itemForSkill('add-sub-mental-round', mulberry32(seed), tier);
+        if (item.story.key !== 'mentalMissing') continue;
+        const expr = String(item.story.params?.expr ?? '');
+        if (expr.split(' ').length < 7) continue;
+        seen++;
+        expect(arithmeticFormHint(item, 0), expr).toEqual([
+          'lookMentalMissingThree',
+          'planMentalMissingThree',
+        ]);
+      }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  it('the bar sign choice names no operation in either rung', () => {
+    for (const [story, ask] of [
+      ['barModelTotal', 'askBarOpTotal'],
+      ['barModelPart', 'askBarOpPart'],
+    ] as const) {
+      const [item, index] = find('add-sub-bar-model-wp', story, ask);
+      expect(arithmeticFormHint(item, index)).toEqual(['lookBarOp', 'planBarOp']);
+      for (const rung of [2, 3])
+        expect(reasoningHint(item, rung, index)).not.toMatch(/cộng|trừ|nhân|chia/);
+    }
+  });
+
+  it('no sentence writes 0 or 1 as a word, and none has a double full stop', () => {
+    const bad: string[] = [];
+    for (const [key, text] of Object.entries(ARITHMETIC_HINT_STRINGS.vi))
+      for (const banned of ['số không', 'với không', 'với một', '..'])
+        if (text.includes(banned)) bad.push(`${key}: ${text}`);
+    expect(bad).toEqual([]);
+  });
+
+  it('the column digit step gets the pair for its operation', () => {
+    const [addItem, addIndex] = find('add-4digit', 'columnCalc', 'columnDigitHundreds');
+    expect(arithmeticFormHint(addItem, addIndex)).toEqual([
+      'lookColumnDigitAdd',
+      'planColumnDigitAdd',
+    ]);
+    const [subItem, subIndex] = find('sub-4digit', 'columnCalc', 'columnDigitHundreds');
+    expect(arithmeticFormHint(subItem, subIndex)).toEqual([
+      'lookColumnDigitSub',
+      'planColumnDigitSub',
+    ]);
+  });
+
+  it('zero-one missing picks the rule by the sign in the question', () => {
+    const pairFor = (sign: string) => {
+      for (const tier of TIERS)
+        for (let seed = 1; seed <= 200; seed++) {
+          const item = itemForSkill('mul-div-zero-one', mulberry32(seed), tier);
+          if (
+            item.story.key === 'zeroOneMissing' &&
+            String(item.story.params?.expr ?? '').includes(sign)
+          )
+            return arithmeticFormHint(item, 0);
+        }
+      throw new Error(`zeroOneMissing ${sign}: never came up`);
+    };
+    expect(pairFor('×')).toEqual(['lookZeroOneMul', 'planZeroOneMissing']);
+    expect(pairFor(':')).toEqual(['lookZeroOneDiv', 'planZeroOneMissing']);
   });
 
   it('every sentence fits a low landscape phone, in both languages', () => {

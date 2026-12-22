@@ -4,6 +4,7 @@
 import type { PracticeItem } from '../../practice/practice-scene';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { ArithmeticHintKey } from './arithmetic-hint-strings';
+import { wordProblemHint } from './arithmetic-wp-form-hints';
 import type { ReasoningStringKey } from './reasoning-round-strings';
 
 export type ArithmeticRungs = readonly [
@@ -69,45 +70,15 @@ const column = (op: unknown): ArithmeticRungs =>
 /** "? + 5 = 9", "9 − ? = 4", "□ × 5 = 55", "55 : □ = 11": the missing number's own rule. */
 function missingNumber(text: string): ArithmeticRungs {
   const [x = '', op = ''] = text.split(' ');
+  // The check rung names the blank the child sees: a □ box is not a dấu ?.
+  const check = text.includes('□') ? 'planTryBox' : 'planUnknown';
   if (op === '+') return pair('lookMissingAddend', 'planMissingAddend');
   if (op === '−')
     return x === '?' || x === '□'
-      ? pair('lookMissingMinuend', 'planMissingMinuend')
-      : pair('lookMissingSubtrahend', 'planMissingSubtrahend');
-  if (op === '×') return pair('lookUnknown', 'planUnknown');
-  return x === '?' || x === '□'
-    ? pair('lookFindDividend', 'planUnknown')
-    : pair('lookFindDivisor', 'planUnknown');
-}
-
-/** Word problems, by what the step asks. */
-function wordProblem(story: string, ask: string, stepIndex: number): ArithmeticRungs | null {
-  if (ask === 'askMore' || ask === 'askFewer') return pair('lookWpCompare', 'planWpCompare');
-  if (ask.startsWith('askNeed')) return pair('lookWpNeed', 'planWpNeed');
-  if (ask === 'askStart')
-    return story.includes('Sub')
-      ? pair('lookWpStartSub', 'planWpStartSub')
-      : pair('lookWpStartAdd', 'planWpStartAdd');
-  if (story.startsWith('wpTwoStep') || story.startsWith('chainShop'))
-    return stepIndex === 0
-      ? pair('lookWpTwoFirst', 'planWpTwoFirst')
-      : pair('lookWpTwoSecond', 'planWpTwoSecond');
-  if (story.startsWith('wpMulThenSub'))
-    return stepIndex === 0
-      ? pair('lookWpMulTimes', 'planWpMulTimes')
-      : pair('lookWpMulThenSub', 'planWpMulThenSub');
-  if (story.startsWith('wpMulTimes')) return pair('lookWpMulTimes', 'planWpMulTimes');
-  if (story.startsWith('wpMul')) return pair('lookWpMulGroups', 'planWpMulGroups');
-  if (story === 'wpDivShare' || story === 'wpDivPlates')
-    return pair('lookWpDivShare', 'planWpDivShare');
-  if (ask === 'askLeftover') return pair('lookWpLeftover', 'planWpLeftover');
-  if (ask === 'askBoxes' && stepIndex > 0) return pair('lookWpBoxesNeeded', 'planWpBoxesNeeded');
-  if (story.startsWith('wpDiv')) return pair('lookWpDivGroups', 'planWpDivGroups');
-  if (ask === 'askSpent') return pair('lookWpSpent', 'planWpSpent');
-  if (ask === 'askChange') return pair('lookWpChange', 'planWpChange');
-  if (story.startsWith('wpAdd')) return pair('lookWpAdd', 'planWpAdd');
-  if (story.startsWith('wpSub')) return pair('lookWpSub', 'planWpSub');
-  return null;
+      ? pair('lookMissingMinuend', text.includes('□') ? check : 'planMissingMinuend')
+      : pair('lookMissingSubtrahend', text.includes('□') ? check : 'planMissingSubtrahend');
+  if (op === '×') return pair('lookUnknown', check);
+  return x === '?' || x === '□' ? pair('lookFindDividend', check) : pair('lookFindDivisor', check);
 }
 
 export function arithmeticFormHint(item: PracticeItem, stepIndex: number): ArithmeticRungs | null {
@@ -116,6 +87,12 @@ export function arithmeticFormHint(item: PracticeItem, stepIndex: number): Arith
   const { key: story, params } = item.story;
   const op = params?.op;
   if (ask === 'askCarry') return pair('lookCarry', 'planCarry');
+  // “Viết chữ số nào?” is about this one column, carry or borrow included,
+  // not about setting the whole calculation out.
+  if (ask.startsWith('columnDigit'))
+    return op === '−'
+      ? pair('lookColumnDigitSub', 'planColumnDigitSub')
+      : pair('lookColumnDigitAdd', 'planColumnDigitAdd');
   if (ask.startsWith('askBorrow')) return pair('lookBorrow', 'planBorrow');
   if (story === 'columnCalc') return column(op);
   if (story === 'mentalRoundCalc') return pair('lookMentalRound', 'planMentalRound');
@@ -123,7 +100,14 @@ export function arithmeticFormHint(item: PracticeItem, stepIndex: number): Arith
     return ask === 'askCorrect'
       ? pair('lookMentalRound', 'planMentalRound')
       : pair('lookMentalCheck', 'planMentalCheck');
-  if (story === 'mentalMissing') return missingNumber(String(params?.expr ?? ''));
+  if (story === 'mentalMissing') {
+    const expr = String(params?.expr ?? '');
+    // Three numbers with ? last (“300 + 450 − ? = 250”): the two-number rule
+    // reads only the first sign and leads to the wrong missing number.
+    return expr.split(' ').length >= 7
+      ? pair('lookMentalMissingThree', 'planMentalMissingThree')
+      : missingNumber(expr);
+  }
   if (story === 'mentalCalc') {
     const expr = String(params?.expr ?? '');
     if (ask !== 'askResult') return missingNumber(expr);
@@ -137,6 +121,12 @@ export function arithmeticFormHint(item: PracticeItem, stepIndex: number): Arith
       return story === 'errorDiv'
         ? pair('lookZeroOneDiv', 'planZeroOneDiv')
         : pair('lookZeroOneMul', 'planZeroOneMul');
+    // The mental skills (10 × 9, 90 : 3) are worked in the head, not set out
+    // in columns; only the column skills get the column pair.
+    if (item.skillId.endsWith('-mental') && (story === 'errorMul' || story === 'errorDiv'))
+      return story === 'errorDiv'
+        ? pair('lookMentalDiv', 'planMentalDiv')
+        : pair('lookMentalMul', 'planMentalMul');
     if (story === 'errorMul') return pair('lookMulColumn', 'planMulColumn');
     if (story === 'errorDiv') return pair('lookDivColumn', 'planDivColumn');
     return column(story === 'errorSub' ? '−' : '+');
@@ -171,21 +161,27 @@ export function arithmeticFormHint(item: PracticeItem, stepIndex: number): Arith
   if (story.startsWith('bracketExpr')) return pair('lookBracket', 'planBracket');
   if (story === 'compareResults') return pair('lookCompareResults', 'planCompareResults');
   if (story === 'pickExtreme4' || story === 'wpCompareLarge')
-    return pair('lookPickExtreme', 'planPickExtreme');
+    return pair('lookPickExtreme', ask === 'askMinResult' ? 'planPickSmallest' : 'planPickBiggest');
   if (story === 'filterThresholdStory') return pair('lookFilter', 'planFilter');
   if (story === 'estimateCalc') return pair('lookEstimate', 'planEstimate');
   if (story === 'compareCalc') return pair('lookCompareCalc', 'planCompareCalc');
   if (story.startsWith('numberLine')) return pair('lookNumberLine', 'planNumberLine');
   if (story.startsWith('barModel')) {
     if (ask === 'askUnknownBar') return pair('lookBarUnknown', 'planBarUnknown');
-    if (ask === 'askBarOpTotal') return pair('lookBarOpTotal', 'planBarOpTotal');
-    if (ask === 'askBarOpPart') return pair('lookBarOpPart', 'planBarOpPart');
+    // The step asks which sign to pick, so neither rung may name the
+    // operation: one shared pair for the total and for a part.
+    if (ask === 'askBarOpTotal' || ask === 'askBarOpPart') return pair('lookBarOp', 'planBarOp');
     if (ask === 'askUnknownPart') return pair('lookBarPart', 'planBarPart');
     return pair('lookWpAdd', 'planWpAdd');
   }
   if (story.startsWith('match')) return pair('lookMatch', 'planMatch');
   if (story.startsWith('zeroOne')) {
-    if (story === 'zeroOneMissing') return pair('lookZeroOneMissing', 'planZeroOneMissing');
+    // The missing-number form mixes × and : (“□ : 7 = 0”), so the rule follows
+    // the sign in the question, not a fixed multiplication rule.
+    if (story === 'zeroOneMissing')
+      return String(params?.expr ?? '').includes(':')
+        ? pair('lookZeroOneDiv', 'planZeroOneMissing')
+        : pair('lookZeroOneMul', 'planZeroOneMissing');
     return op === ':'
       ? pair('lookZeroOneDiv', 'planZeroOneDiv')
       : pair('lookZeroOneMul', 'planZeroOneMul');
@@ -194,5 +190,5 @@ export function arithmeticFormHint(item: PracticeItem, stepIndex: number): Arith
   if (story === 'tableCompare') return pair('lookTableCompare', 'planTableCompare');
   if (story === 'factorPairStory') return pair('lookFactorPair', 'planFactorPair');
   if (story === 'gridReadStory') return pair('lookGridRead', 'planGridRead');
-  return wordProblem(story, ask, stepIndex);
+  return wordProblemHint(story, ask, stepIndex);
 }
