@@ -15,6 +15,11 @@ export interface SweepMeasure {
   hintInSight: boolean | null;
   nextInSight: boolean | null;
   sample: string;
+  /** Height of the tallest picture, and the smallest text drawn in one, in px on screen. */
+  pic: number;
+  picText: number;
+  /** Pairs of parts (words, picture, keys, hint, remark, way on) lying on top of each other. */
+  overlaps: number;
 }
 
 export interface SweepRecord extends SweepMeasure {
@@ -40,6 +45,9 @@ export function measurePanelInPage(level: string): SweepMeasure {
     hintInSight: null,
     nextInSight: null,
     sample: panel ? '' : 'no panel',
+    pic: 0,
+    picText: 0,
+    overlaps: 0,
   };
   if (!panel) return empty;
   const visible = (el: Element): DOMRect | null => {
@@ -109,6 +117,56 @@ export function measurePanelInPage(level: string): SweepMeasure {
       note('clip-text', el);
     }
   }
+  let pic = 0;
+  let picText = 0;
+  for (const svg of panel.querySelectorAll('svg')) {
+    const r = visible(svg);
+    if (!r || r.height < 30 || r.width < 60) continue;
+    pic = Math.max(pic, r.height);
+    for (const t of svg.querySelectorAll('text')) {
+      const m = (t as SVGTextElement).getScreenCTM();
+      if (!m || !(t.textContent ?? '').trim()) continue;
+      const size = Number.parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.a, m.b);
+      if (size > 0 && (picText === 0 || size < picText)) picText = size;
+    }
+  }
+  // The parts a child reads or taps, each by the box of what is drawn in it: a title may be
+  // laid out as wide as the panel with the hint button beside its words.
+  const drawn = (el: Element): DOMRect | null => {
+    if (!visible(el)) return null;
+    if (el.matches('svg, button')) return el.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const r = range.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 ? r : null;
+  };
+  const parts = [
+    ...panel.querySelectorAll(
+      '.kit-step-card__story, .kit-step, .hint-area, .feedback, button[class*="-next"], button[class*="hint-button"], .workshop-board > *, [class*="-scene"] > svg',
+    ),
+    ...[...panel.children].filter((el) =>
+      /-(station|stage|kind|format|prompt)\b/.test(el.className),
+    ),
+  ];
+  const boxes = parts.flatMap((el) => {
+    const r = drawn(el);
+    return r ? [{ el, r }] : [];
+  });
+  let overlaps = 0;
+  boxes.forEach((a, i) => {
+    for (const b of boxes.slice(i + 1)) {
+      if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
+      const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+      const h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+      if (w > 2 && h > 3) {
+        overlaps += 1;
+        note(
+          `over ${Math.round(w)}x${Math.round(h)} ${b.el.className.toString().slice(0, 24)}`,
+          a.el,
+        );
+      }
+    }
+  });
   const sight = (selector: string): boolean | null => {
     const el = document.querySelector(selector);
     if (!el) return null;
@@ -130,6 +188,9 @@ export function measurePanelInPage(level: string): SweepMeasure {
       sight('.field-tools .field-tool:last-child'),
     nextInSight: sight('.reasoning-round__next') ?? sight(`.${level}-next`),
     sample: samples.join(' '),
+    pic: Math.round(pic),
+    picText: Math.round(picText * 10) / 10,
+    overlaps,
   };
 }
 

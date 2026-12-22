@@ -63,9 +63,8 @@ const OUT = process.env.LEVEL_SWEEP_OUT ?? 'test-results/level-states-sweep';
 // LEVEL_SWEEP_LANGS=vi LEVEL_SWEEP_FRAMES=360x640,1280x720
 const only = (name: string): string[] | null =>
   process.env[name] ? (process.env[name] as string).split(',') : null;
-const FRAMES_USED = only('LEVEL_SWEEP_FRAMES')
-  ? FRAMES.filter(([w, h]) => only('LEVEL_SWEEP_FRAMES')?.includes(`${w}x${h}`))
-  : FRAMES;
+const FRAMES_USED =
+  only('LEVEL_SWEEP_FRAMES')?.map((f) => f.split('x').map(Number) as [number, number]) ?? FRAMES;
 const LEVELS_USED = only('LEVEL_SWEEP_LEVELS');
 const LANGS_USED = only('LEVEL_SWEEP_LANGS') ?? ['vi', 'en'];
 
