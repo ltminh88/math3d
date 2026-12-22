@@ -1,0 +1,7 @@
+/* One sum, one piece: it drops to the next line whole when it fits there,
+   and wraps inside itself (never overflowing) when it is longer than the
+   column. See expression-spans.ts. */
+.kit-expr {
+  display: inline-block;
+  max-width: 100%;
+}

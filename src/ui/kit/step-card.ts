@@ -8,6 +8,7 @@ import { renderPrompt as renderReasoningPrompt } from '../../reasoning/reasoning
 import type { PromptRef, ReasoningItem, ReasoningStep } from '../../reasoning/reasoning-types';
 import { digitalText } from '../../time/time-ranges';
 import { announce } from './aria-announcer';
+import { setExpressionText } from './expression-spans';
 import { createStepWidget, type StepWidget } from './step-card-widget';
 import { forgetStep, revealStep } from './step-scroll';
 import { tk } from './ui-kit-strings';
@@ -73,7 +74,7 @@ export function createStepCard(
   element.className = 'kit-step-card';
   const story = doc.createElement('p');
   story.className = 'kit-step-card__story';
-  story.textContent = renderPrompt(item.story);
+  setExpressionText(story, renderPrompt(item.story), doc);
   const list = doc.createElement('ol');
   list.className = 'kit-step-card__steps';
   list.setAttribute('aria-label', tk('steps'));
@@ -91,7 +92,7 @@ export function createStepCard(
     row.classList.add('kit-step--done');
     const done = doc.createElement('span');
     done.className = 'kit-step__answer';
-    done.textContent = `✓ ${answerText(step, renderPrompt)}`;
+    setExpressionText(done, `✓ ${answerText(step, renderPrompt)}`, doc);
     row.appendChild(done);
     announce(tk('stepDone', { answer: answerText(step, renderPrompt) }), doc);
     index += 1;
@@ -119,12 +120,12 @@ export function createStepCard(
     row.className = `kit-step kit-step--${step.kind}`;
     const prompt = doc.createElement('p');
     prompt.className = 'kit-step__prompt';
-    prompt.textContent = renderPrompt(step.prompt);
+    setExpressionText(prompt, renderPrompt(step.prompt), doc);
     row.appendChild(prompt);
     if (step.kind === 'verdict') {
       const statement = doc.createElement('p');
       statement.className = 'kit-step__statement';
-      statement.textContent = renderPrompt(step.statement);
+      setExpressionText(statement, renderPrompt(step.statement), doc);
       row.appendChild(statement);
     }
     widget = createStepWidget(

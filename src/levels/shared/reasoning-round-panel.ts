@@ -7,6 +7,7 @@ import type { SynthAudio } from '../../audio/synth-audio';
 import type { LastRun } from '../../learning/last-run-items';
 import type { QuestionOutcome } from '../../learning/session-recorder';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
+import { setExpressionText } from '../../ui/kit/expression-spans';
 import { createStepCard } from '../../ui/kit/step-card';
 import { ReasoningRoundFlow } from './reasoning-round-flow';
 import type { ReasoningRoundPlan } from './reasoning-round-slot';
@@ -132,7 +133,8 @@ export function mountReasoningRound(o: ReasoningRoundPanelOptions): ReasoningRou
   const hint = () => {
     if (!flow.canHint) return;
     hintArea.hidden = false;
-    hintArea.textContent = flow.takeHint();
+    hintArea.replaceChildren();
+    setExpressionText(hintArea, flow.takeHint());
     hintButton.classList.remove('offer');
     hintButton.disabled = !flow.canHint;
     o.audio.hint();
