@@ -21,7 +21,7 @@ export const trr = defineStrings('reasoningRound', {
     lookTimesCompare:
       'Vẽ sơ đồ đoạn thẳng nhé: mỗi số là một đoạn, số lớn thì đoạn dài. Đoạn dài gồm mấy đoạn bằng đoạn ngắn?',
     lookCompare: 'Vẽ sơ đồ đoạn thẳng nhé: mỗi số là một đoạn, số lớn thì đoạn dài.',
-    planTimesAdd: 'Tìm số bạn thứ hai bằng phép nhân, rồi cộng số bạn thứ nhất.',
+    planTimesAdd: 'Tìm số của bạn thứ hai bằng phép nhân, rồi cộng số của bạn thứ nhất.',
     planDivideAdd:
       'Tìm số của bạn thứ hai trước, bằng phép chia. Sau đó cộng thêm số của bạn thứ nhất.',
     planMoreLessTotal: 'Tìm số của bạn thứ hai trước. Sau đó cộng số của cả hai bạn.',
@@ -72,12 +72,12 @@ export const trr = defineStrings('reasoningRound', {
       'Tháng Một ở chỗ lồi đầu, hết tay thì về lại chỗ đó. Riêng tháng Hai ngắn nhất.',
     lookFebruary: 'Tháng Hai ngắn nhất trong năm. Năm nhuận thì tháng Hai có thêm một ngày.',
     planLeapYear: 'Lấy hai chữ số cuối của năm chia cho 4. Chia hết thì đó là năm nhuận.',
-    planFindDividend: 'Đặt tính nhân từ hàng đơn vị, nhớ sang trái, rồi tìm số đó trong đáp án.',
+    planFindDividend: 'Đặt tính, nhân từ hàng đơn vị, nhớ sang trái, rồi tìm số đó trong đáp án.',
     lookQuotientDigits:
-      'Chữ số đầu bé hơn số chia thì lấy hai chữ số đầu; thương ít hơn một chữ số.',
+      'Chữ số đầu bé hơn số chia thì lấy hai chữ số, nên thương bớt đi một chữ số.',
     planQuotientDigits: 'Chia từ trái sang phải, mỗi lần viết một chữ số vào thương, kể cả 0.',
     lookRemCheck: 'Số dư luôn bé hơn số chia. Kết quả nào có số dư không bé hơn số chia là sai.',
-    planRemCheck: 'Thử lại: thương × số chia + số dư = số bị chia, và dư bé hơn số chia.',
+    planRemCheck: 'Thử lại: thương × số chia + số dư = số bị chia, và số dư bé hơn số chia.',
     lookReduceTimes: '“Giảm đi mấy lần” khác “giảm đi mấy đơn vị”: mỗi kiểu một phép tính nhé.',
     planReduceTimes: '“Giảm đi mấy lần” thì ngược lại với “gấp lên mấy lần”.',
     ...TIME_HINT_STRINGS.vi,
@@ -151,11 +151,11 @@ export const trr = defineStrings('reasoningRound', {
     planLeapYear: 'Divide the last two digits of the year by 4. No remainder: a leap year.',
     planFindDividend: 'Multiply from the ones, carrying left, then find it among the answers.',
     lookQuotientDigits:
-      'If the first digit is smaller, divide two digits: one fewer quotient digit.',
+      'Is the first digit too small? Take two, so the quotient has one digit fewer.',
     planQuotientDigits:
       'Divide from left to right. Each step puts one digit in the quotient, even a 0.',
     lookRemCheck: 'The remainder must be smaller than the divisor, or the result is wrong.',
-    planRemCheck: 'Check: quotient × divisor + remainder = dividend, remainder < divisor.',
+    planRemCheck: 'Check: quotient × divisor + remainder = dividend, and remainder < divisor.',
     lookReduceTimes: '“n times smaller” is not “take away n”: each needs its own calculation.',
     planReduceTimes: '“n times smaller” is the opposite of “n times bigger”.',
     ...TIME_HINT_STRINGS.en,

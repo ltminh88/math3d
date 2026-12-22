@@ -26,17 +26,15 @@ afterEach(() => setLanguage('vi'));
 describe('hint length', () => {
   it('keeps rungs 2 and 3 under 80 characters for every skill', () => {
     const long = new Set<string>();
+    const maths = SKILL_CATALOG.filter(({ family }) => family !== 'english');
+    const swept = new Set<string>();
     for (const lang of ['vi', 'en'] as const) {
       setLanguage(lang);
-      for (const { id } of SKILL_CATALOG)
+      for (const { id } of maths) {
+        swept.add(id);
         for (const tier of [1, 2, 3] as SkillTier[])
           for (let seed = 1; seed <= 30; seed++) {
-            let item: ReturnType<typeof itemForSkill>;
-            try {
-              item = itemForSkill(id, mulberry32(seed * 7919 + tier), tier);
-            } catch {
-              continue;
-            }
+            const item = itemForSkill(id, mulberry32(seed * 7919 + tier), tier);
             playableSteps(item).forEach((_, step) => {
               for (const rung of [2, 3]) {
                 const base =
@@ -48,7 +46,9 @@ describe('hint length', () => {
               }
             });
           }
+      }
     }
+    expect(swept.size).toBe(maths.length);
     expect([...long].sort()).toEqual([]);
   }, 600_000);
 });
