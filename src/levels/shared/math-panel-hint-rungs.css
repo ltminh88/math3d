@@ -1,190 +1,10 @@
-/* Every hint rung open after a wrong answer, on phone frames: the hint text and
-   the wrong-answer feedback together pushed the panel past the frame on most
-   math screens (the left landscape column wraps both in about 110 px, and the
-   portrait sheet stacks scene, card, hint and feedback). The hint and feedback
-   read at 13 px, scenes cap lower, done steps read on one line, and on landscape
-   the hint spans the panel width under the question instead of wrapping in the
-   narrow column. Buttons and keys stay >= 44 px (45 with an emoji). */
+/* Phone landscape, every hint rung open after a wrong answer: hint text and
+   feedback together pushed most math panels past the frame (both wrapped in
+   the narrow left column). The hint spans the dock under the question, both
+   read at 13 px, scenes cap lower and done steps read on one line. Buttons
+   and keys stay >= 44 px (45 with an emoji), text >= 13 px. Portrait rules
+   live in math-panel-hint-rungs-portrait.css. */
 @media (max-height: 520px) and (max-width: 1000px) {
-  .level-layer
-    :is(
-      .forest-panel,
-      .tower-panel,
-      .garden-panel,
-      .workshop-panel,
-      .cave-panel,
-      .market-panel,
-      .numberfort-panel
-    ) {
-    grid-template-columns: minmax(0, 0.8fr) minmax(294px, 1.2fr);
-  }
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,.workshop-panel,.cave-panel,.market-panel,.numberfort-panel) :is(.hint-area,.feedback), .level-layer .field-panel :is(.hint-area,.feedback) {
-    margin-top: 4px;
-    padding: 4px 8px;
-    font-size: 13px;
-    line-height: 1.3;
-  }
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,.workshop-panel,.cave-panel,.market-panel,.numberfort-panel) .kit-pad {
-    align-self: start;
-    gap: 4px;
-  }
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,.workshop-panel,.cave-panel,.market-panel,.numberfort-panel) :is(.kit-step-card .kit-pad__display,.kit-pad__display) {
-    min-height: 36px;
-    line-height: 36px;
-  }
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,.workshop-panel,.cave-panel,.market-panel,.numberfort-panel) .kit-step--done {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 8px;
-    align-items: baseline;
-    font-size: 14px;
-    line-height: 1.3;
-  }
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,.workshop-panel,.cave-panel,.market-panel,.numberfort-panel) .kit-step--done .kit-step__prompt {
-    margin: 0;
-  }
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,.workshop-panel,.cave-panel,.market-panel,.numberfort-panel) :is(.kit-choices,.kit-multi,.kit-verdict) button {
-    min-height: 44px;
-    padding: 4px 8px;
-    font-size: 14px;
-    line-height: 1.3;
-  }
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,.workshop-panel,.cave-panel,.market-panel,.numberfort-panel) :is(.kit-step-card__story,.kit-step__prompt,.kit-step__statement) {
-    font-size: 15px;
-    line-height: 1.3;
-    margin-bottom: 2px;
-  }
-  .level-layer :is(.market-scene, .numberfort-scene) svg {
-    max-height: 96px;
-  }
-  .level-layer .workshop-board :is(svg, .dialog-scene) {
-    max-height: 90px;
-  }
-  .level-layer .workshop-walk {
-    margin: 2px 0;
-    font-size: 13px;
-  }
-  .level-layer :is(.workshop-walk-next, .workshop-place-row) {
-    min-height: 44px;
-  }
-  /* Field: hint and feedback span the dock under the pad; the pad keeps its
-     natural height instead of stretching over the grid rows. */
-  .level-layer .field-panel {
-    grid-template-columns: minmax(0, 1fr) 168px;
-    grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" "tools body" "hint hint" "feedback feedback" "next next";
-  }
-  /* Answering (hint or feedback showing) the soil is planted, so the dock may
-     widen over the plot edge; planting keeps the narrow dock. */
-  .level-layer .field-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) {
-    width: min(400px, calc(100% - 280px));
-  }
-  .level-layer .field-tool {
-    min-width: 44px;
-  }
-  .level-layer .field-body {
-    align-self: start;
-  }
-  .level-layer .field-answers .answer {
-    min-height: 48px;
-  }
-  /* City: the hint spans the dock; choices sit two across so the card is short
-     enough to leave room for it. The pad column keeps 294 px for six keys. */
-  .level-layer .city-panel {
-    width: min(560px, calc(100% - 200px));
-    grid-template-columns: minmax(0, 0.6fr) minmax(294px, 1.4fr);
-    grid-template-areas: "prompt choices" "equation actions" "hint hint" "feedback feedback" "next next";
-  }
-  .level-layer .city-choices {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-    align-self: start;
-  }
-  .level-layer .city-choices .answer {
-    min-height: 48px;
-  }
-  .level-layer :is(.city-prompt, .city-count) {
-    font-size: 14px;
-    line-height: 1.3;
-    margin: 0;
-  }
-  /* Valley and workshop: hint spans the dock under the card. */
-  .level-layer .valley-panel {
-    grid-template-areas: "title card" "story card" "tools card" "hint hint" "feedback feedback" "next next";
-  }
-  .level-layer .workshop-panel {
-    grid-template-areas: "title card" "scene card" "actions card" "hint hint" "feedback feedback";
-  }
-  /* Card screens: the next button shares the hint-button row when solved. */
-  .level-layer :is(.garden-panel, .numberfort-panel) {
-    grid-template-areas: "title card" "scene card" "feedback card" "hintbtn card" "hint hint" "next next";
-  }
-  .level-layer :is(.cave-panel, .market-panel) {
-    grid-template-areas: "title card" "scene card" "feedback card" "hintbtn card" "hint hint" "next next";
-  }
-  .level-layer .forest-panel {
-    grid-template-areas: "prompt pad" "question actions" "hint hint" "feedback feedback" "next next";
-  }
-  .level-layer .tower-panel {
-    grid-template-areas: "prompt answers" "question pad" "hintbtn pad" "hint hint" "feedback feedback" "next next";
-  }
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,.workshop-panel,.cave-panel,.market-panel,.numberfort-panel) .kit-pad__key {
-    min-width: 44px;
-  }
-  .level-layer .workshop-grid__title {
-    display: none;
-  }
-  .level-layer .workshop-grid {
-    gap: 2px;
-    margin: 2px 0;
-  }
-  .level-layer .workshop-board {
-    padding: 2px;
-  }
-  .level-layer .garden-pots { margin-bottom: 4px; }
-  .level-layer .garden-pot { min-height: 36px; font-size: 16px; }
-  .level-layer .garden-kind {
-    font-size: 14px;
-    line-height: 1.25;
-  }
-  .level-layer .field-panel:has(.hint-area:not([hidden])) .field-tip {
-    display: none;
-  }
-  .level-layer .field-tool {
-    padding: 2px 4px;
-    line-height: 1.15;
-  }
-  .level-layer .valley-panel {
-    top: 52px;
-  }
-  .level-layer .market-scene svg {
-    max-height: 80px;
-  }
-  .level-layer .workshop-station {
-    font-size: 14px;
-    line-height: 1.25;
-    margin-bottom: 2px;
-  }
-  .level-layer :is(.workshop-walk-next, .workshop-place-row) {
-    padding: 4px 8px;
-    font-size: 14px;
-  }
-  .level-layer
-    :is(
-      .garden-hint-button,
-      .cave-hint-button,
-      .market-hint-button,
-      .numberfort-hint-button,
-      .valley-hint-button,
-      .city-hint-button,
-      .workshop-hint-button
-    ) {
-    min-height: 45px;
-    margin-top: 4px;
-  }
-}
-
-@media (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
   .level-layer
     :is(
       .forest-panel,
@@ -197,141 +17,91 @@
       .market-panel,
       .numberfort-panel
     ) {
-    max-height: calc(100% - 120px);
-    padding-block: 8px;
+    & :is(.hint-area, .feedback) {
+      margin-top: 4px;
+      padding: 4px 8px;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+    & .kit-pad {
+      align-self: start;
+      gap: 4px;
+    }
+    & .kit-pad__display {
+      min-height: 36px;
+      line-height: 36px;
+    }
+    & .kit-pad__key {
+      min-width: 44px;
+    }
+    & .kit-step--done {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 8px;
+      align-items: baseline;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+    & .kit-step--done .kit-step__prompt {
+      margin: 0;
+    }
+    & :is(.kit-choices, .kit-multi, .kit-verdict) button {
+      min-height: 44px;
+      padding: 4px 8px;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+    & :is(.kit-step-card__story, .kit-step__prompt, .kit-step__statement) {
+      font-size: 15px;
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+    & [class*="-next"] {
+      min-height: 45px;
+      margin-top: 4px;
+    }
   }
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,.workshop-panel,.cave-panel,.market-panel,.numberfort-panel) :is(.hint-area,.feedback), .level-layer .field-panel :is(.hint-area,.feedback) {
-    margin-top: 4px;
-    padding: 4px 8px;
-    font-size: 13px;
-    line-height: 1.3;
+  .level-layer
+    :is(
+      .forest-panel,
+      .tower-panel,
+      .garden-panel,
+      .workshop-panel,
+      .cave-panel,
+      .market-panel,
+      .numberfort-panel
+    ) {
+    grid-template-columns: minmax(0, 0.8fr) minmax(294px, 1.2fr);
   }
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,.workshop-panel,.cave-panel,.market-panel,.numberfort-panel) .kit-pad {
-    gap: 4px;
+  /* Card screens: hint spans the dock, feedback stays in the left column. */
+  .level-layer :is(.garden-panel, .numberfort-panel, .cave-panel, .market-panel) {
+    grid-template-areas:
+      "title card" "scene card" "feedback card" "hintbtn card" "hint hint"
+      "next next";
   }
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,.workshop-panel,.cave-panel,.market-panel,.numberfort-panel) :is(.kit-step-card .kit-pad__display,.kit-pad__display) {
-    min-height: 36px;
-    line-height: 36px;
+  .level-layer .forest-panel {
+    grid-template-areas:
+      "prompt pad" "question actions" "hint hint" "feedback feedback"
+      "next next";
   }
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,.workshop-panel,.cave-panel,.market-panel,.numberfort-panel) .kit-step--done {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 8px;
-    align-items: baseline;
+  .level-layer .tower-panel {
+    grid-template-areas:
+      "prompt answers" "question pad" "hintbtn pad" "hint hint"
+      "feedback feedback" "next next";
+  }
+  /* Valley keeps its narrower dock and place (the tap targets are on the
+     canvas left of it); only the hint and feedback span the dock. */
+  .level-layer .valley-panel {
+    grid-template-areas:
+      "title card" "story card" "tools card" "hint hint" "feedback feedback"
+      "next next";
+  }
+  .level-layer :is(.valley-prompt, .valley-story) {
     font-size: 14px;
     line-height: 1.3;
-  }
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,.workshop-panel,.cave-panel,.market-panel,.numberfort-panel) .kit-step--done .kit-step__prompt {
     margin: 0;
   }
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,.workshop-panel,.cave-panel,.market-panel,.numberfort-panel) :is(.kit-choices,.kit-multi,.kit-verdict) button {
-    min-height: 44px;
-    padding: 4px 8px;
-    font-size: 14px;
-    line-height: 1.3;
+  .level-layer .workshop-panel {
+    grid-template-areas: "title card" "scene card" "actions card" "hint hint" "feedback feedback";
   }
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,.workshop-panel,.cave-panel,.market-panel,.numberfort-panel) .kit-multi {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-  }
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,.workshop-panel,.cave-panel,.market-panel,.numberfort-panel) .kit-multi__done {
-    grid-column: 1 / -1;
-  }
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,.workshop-panel,.cave-panel,.market-panel,.numberfort-panel) :is(.kit-step-card__story,.kit-step__prompt,.kit-step__statement) {
-    font-size: 15px;
-    line-height: 1.3;
-    margin-bottom: 2px;
-  }
-  .level-layer .workshop-board :is(svg, .dialog-scene) {
-    max-height: 90px;
-  }
-  .level-layer .workshop-walk {
-    margin: 2px 0;
-    font-size: 13px;
-  }
-  .level-layer :is(.workshop-walk-next, .workshop-place-row) {
-    min-height: 44px;
-  }
-  .level-layer .market-scene svg {
-    max-height: 110px;
-  }
-  .level-layer .numberfort-scene svg {
-    max-height: 96px;
-  }
-  .level-layer :is(.workshop-station, .question-intro) {
-    margin-bottom: 2px;
-    font-size: 15px;
-    line-height: 1.3;
-  }
-  /* Field: once a hint shows it replaces the tip line; answers keep 48 px. */
-  .level-layer .field-panel:has(.hint-area:not([hidden])) .field-tip {
-    display: none;
-  }
-  .level-layer .field-answers .answer {
-    min-height: 48px;
-  }
-  .level-layer .field-panel {
-    padding-block: 8px;
-  }
-}
-
-/* Solved: the hint has done its job; hiding it (and the field tools) leaves
-   room for the feedback and the next button in the same frame. */
-@media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
-  .level-layer :is(.field-panel, .forest-panel, .city-panel, .tower-panel, .garden-panel,
-      .valley-panel, .workshop-panel, .cave-panel, .market-panel, .numberfort-panel):has(
-      [class*='-next']:not([hidden])
-    )
-    .hint-area {
-    display: none;
-  }
-  .level-layer .field-panel:has(.field-next:not([hidden])) :is(.field-tools, .field-tip) {
-    display: none;
-  }
-  .level-layer .workshop-panel:has(.workshop-next:not([hidden]))
-    :is(.workshop-walk-next, .workshop-place-row):disabled {
-    display: none;
-  }
-  .level-layer .workshop-panel:has(.hint-area:not([hidden])) .workshop-walk {
-    display: none;
-  }
-  .level-layer :is(.forest-panel,.city-panel,.tower-panel,.garden-panel,.valley-panel,.workshop-panel,.cave-panel,.market-panel,.numberfort-panel) [class*='-next'], .level-layer .field-panel [class*='-next'] {
-    min-height: 45px;
-    margin-top: 4px;
-  }
-}
-
-@media (max-height: 520px) and (max-width: 1000px) {
-  .level-layer .city-equation { font-size: 22px; line-height: 1.2; margin: 0; }
-  .level-layer .valley-panel { width: min(520px, calc(100% - 220px)); }
-  .level-layer :is(.valley-prompt, .valley-story) { font-size: 14px; line-height: 1.3; margin: 0; }
-  .level-layer .field-prompt { font-size: 16px; line-height: 1.2; }
-  .level-layer .field-panel:has(.hint-area:not([hidden])) :is(.field-eyebrow, .field-dots) { display: none; }
-}
-
-@media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
-  /* The placed tile grid / walked fence is a picture to count from once the
-     hint is open; scale it down instead of dropping the disabled button. */
-  .level-layer .workshop-panel:has(.hint-area:not([hidden])) :is(.workshop-grid,.workshop-board svg) { zoom: 0.78; }
-  .level-layer .workshop-panel:has(.workshop-next:not([hidden])) :is(.workshop-grid,.workshop-board svg) { zoom: 0.78; }
-}
-@media (max-height: 520px) and (max-width: 1000px) {
-  .level-layer .market-scene svg { max-height: 60px; }
-  .level-layer .cave-panel :is(.kit-multi,.kit-choices) button { font-size: 13px; padding: 2px 6px; }
-  .level-layer :is(.cave-panel,.market-panel) .kit-step-card__story { font-size: 14px; }
-}
-
-@media (max-height: 520px) and (max-width: 1000px) {
-  /* Garden and numberfort guides run taller in the left column; the zoom
-     group drops below the guide, still clear of the progress badge. */
-  .level-layer:has(:is(.garden-panel,.numberfort-panel)) .level-zoom { bottom: 68px; }
-}
-
-@media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
-  .level-layer .field-panel:has(.hint-area:not([hidden])) .field-tools { display: none; }
-  .level-layer :is(.workshop-walk-next,.workshop-place-row) { min-height: 45px; }
 }

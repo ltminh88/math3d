@@ -1,0 +1,137 @@
+/* Phone portrait, every hint rung open after a wrong answer: scene, card,
+   hint and feedback stacked past the sheet. The sheet only tightens while a
+   hint and the wrong-answer feedback both show; asking keeps the original
+   sizes (the market clock and text included). Buttons and keys stay >= 44 px
+   (45 with an emoji), text >= 13 px, garden pots shrink whole, never clip. */
+@media (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    :is(
+      .forest-panel,
+      .city-panel,
+      .tower-panel,
+      .garden-panel,
+      .valley-panel,
+      .workshop-panel,
+      .cave-panel,
+      .market-panel,
+      .numberfort-panel
+    ):has(.hint-area:not([hidden])):has(.feedback:not(:empty)) {
+    max-height: calc(100% - 120px);
+    padding-block: 8px;
+    & :is(.hint-area, .feedback) {
+      margin-top: 4px;
+      padding: 4px 8px;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+    & .kit-pad {
+      gap: 4px;
+    }
+    & .kit-pad__display {
+      min-height: 36px;
+      line-height: 36px;
+    }
+    & .kit-step--done {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 8px;
+      align-items: baseline;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+    & .kit-step--done .kit-step__prompt {
+      margin: 0;
+    }
+    & :is(.kit-choices, .kit-multi, .kit-verdict) button {
+      min-height: 44px;
+      padding: 4px 8px;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+    & .kit-multi {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    & .kit-multi__done {
+      grid-column: 1 / -1;
+    }
+    & :is(.kit-step-card__story, .kit-step__prompt, .kit-step__statement) {
+      font-size: 15px;
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+    & .market-scene svg {
+      max-height: 110px;
+    }
+    & .numberfort-scene svg {
+      max-height: 96px;
+    }
+    & .garden-pots {
+      margin-bottom: 4px;
+    }
+    & .garden-pot {
+      min-height: 40px;
+      font-size: 18px;
+    }
+    & :is(.workshop-station, .question-intro) {
+      margin-bottom: 2px;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+    & .workshop-board :is(svg, .dialog-scene) {
+      max-height: 90px;
+    }
+    & .workshop-walk {
+      margin: 2px 0;
+      font-size: 13px;
+    }
+  }
+  /* Field: once a hint shows it replaces the tip and tools; answers keep 48. */
+  .level-layer .field-panel:has(.hint-area:not([hidden])) :is(.field-tip, .field-tools) {
+    display: none;
+  }
+  .level-layer .field-answers .answer {
+    min-height: 48px;
+  }
+}
+
+/* Solved: the hint has done its job; hiding it (and the field tools) leaves
+   room for the feedback and the next button in the same frame. The workshop
+   place/walk button only leaves once solved, so nothing jumps mid-round;
+   the placed grid / walked fence scales down while the hint is open. */
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    :is(
+      .field-panel,
+      .forest-panel,
+      .city-panel,
+      .tower-panel,
+      .garden-panel,
+      .valley-panel,
+      .workshop-panel,
+      .cave-panel,
+      .market-panel,
+      .numberfort-panel
+    ):has([class*="-next"]:not([hidden]))
+    .hint-area {
+    display: none;
+  }
+  .level-layer .field-panel:has(.field-next:not([hidden])) :is(.field-tools, .field-tip) {
+    display: none;
+  }
+  .level-layer
+    .workshop-panel:has(.workshop-next:not([hidden]))
+    :is(.workshop-walk-next, .workshop-place-row):disabled {
+    display: none;
+  }
+  .level-layer
+    .workshop-panel:has(.hint-area:not([hidden]), .workshop-next:not([hidden]))
+    :is(.workshop-grid, .workshop-board svg) {
+    zoom: 0.78;
+  }
+  .level-layer :is(.workshop-walk-next, .workshop-place-row) {
+    min-height: 45px;
+  }
+}

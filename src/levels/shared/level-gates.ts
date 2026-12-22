@@ -38,6 +38,8 @@ import './math-panel-portrait-zoom.css';
 import './math-panel-landscape.css';
 import './math-panel-landscape-grid.css';
 import './math-panel-hint-rungs.css';
+import './math-panel-hint-rungs-scenes.css';
+import './math-panel-hint-rungs-portrait.css';
 import './fact-family-landscape.css';
 import './level-done-card-compact.css';
 import './math-panel-ipad.css';
