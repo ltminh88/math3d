@@ -27,6 +27,17 @@ export const NUMBER_HINT_SKILLS: ReadonlySet<string> = new Set([
   'num-expand-100000',
   'num-compare-100000',
   'num-order-100000',
+  'round-tens',
+  'round-hundreds',
+  'round-thousands',
+  'round-ten-thousands',
+  'round-which-place',
+  'roman-to-number',
+  'number-to-roman',
+  'roman-sequence',
+  'pattern-add',
+  'pattern-sub',
+  'choose-all-correct',
 ]);
 
 const COMPARE_SUM_STORIES: ReadonlySet<string> = new Set([
@@ -49,6 +60,7 @@ export function numberFormHint(item: PracticeItem, stepIndex: number): NumberRun
         ? pair('lookReadLarge', 'planReadLarge')
         : pair('lookReadSmall', 'planReadSmall');
     case 'askWrite':
+      if (story === 'roundAsk') return pair('lookRound', 'planRound');
       if (story === 'expandReverse') return pair('lookExpandReverse', 'planExpandReverse');
       if (story.startsWith('matchParts')) return pair('lookPartsWrite', 'planPartsWrite');
       return large
@@ -112,6 +124,24 @@ export function numberFormHint(item: PracticeItem, stepIndex: number): NumberRun
       return pair('lookExpandVerdict', 'planExpandVerdict');
     case 'askSum':
       return pair('lookExpandAdd', 'planExpandAdd');
+    case 'askRound':
+      return story === 'romanToNumber'
+        ? pair('lookRoman', 'planRomanRead')
+        : pair('lookRound', 'planRound');
+    case 'askPlace':
+      return pair('lookRoundPlace', 'planRoundPlace');
+    case 'askRoman':
+      return story === 'romanSequence'
+        ? pair('lookRomanSequence', 'planRomanSeqRoman')
+        : pair('lookRoman', 'planRomanWrite');
+    case 'askMissingArabic':
+      return pair('lookRomanSequence', 'planRomanSeqArabic');
+    case 'askTerm':
+      return item.skillId === 'pattern-sub'
+        ? pair('lookPatternSub', 'planPatternSub')
+        : pair('lookPatternAdd', 'planPatternAdd');
+    case 'pickAllTrue':
+      return pair('lookChooseAll', 'planChooseAll');
     default:
       return null;
   }

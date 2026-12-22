@@ -229,6 +229,46 @@ describe('number question hints', () => {
     );
   });
 
+  it('rounding looks at the digit right of the place; the place hides before the zeros', () => {
+    expectPair(find('round-tens', 'askWrite', 'roundAsk'), 0, 'lookRound', 'planRound');
+    expectPair(find('round-hundreds', 'askRound', 'roundAsk'), 0, 'lookRound', 'planRound');
+    expectPair(find('round-ten-thousands', 'askWrite', 'roundAsk'), 0, 'lookRound', 'planRound');
+    expectPair(find('round-which-place', 'askPlace'), 0, 'lookRoundPlace', 'planRoundPlace');
+  });
+
+  it('Roman numerals: a smaller letter first takes away, after it adds', () => {
+    expectPair(
+      find('roman-to-number', 'askRound', 'romanToNumber'),
+      0,
+      'lookRoman',
+      'planRomanRead',
+    );
+    expectPair(
+      find('number-to-roman', 'askRoman', 'numberToRoman'),
+      0,
+      'lookRoman',
+      'planRomanWrite',
+    );
+    expectPair(
+      find('roman-sequence', 'askMissingArabic', 'romanSequence'),
+      0,
+      'lookRomanSequence',
+      'planRomanSeqArabic',
+    );
+    expectPair(
+      find('roman-sequence', 'askRoman', 'romanSequence'),
+      0,
+      'lookRomanSequence',
+      'planRomanSeqRoman',
+    );
+  });
+
+  it('a counting sequence adds or takes away its step; every true sentence is tapped', () => {
+    expectPair(find('pattern-add', 'askTerm'), 0, 'lookPatternAdd', 'planPatternAdd');
+    expectPair(find('pattern-sub', 'askTerm'), 0, 'lookPatternSub', 'planPatternSub');
+    expectPair(find('choose-all-correct', 'pickAllTrue'), 0, 'lookChooseAll', 'planChooseAll');
+  });
+
   it('no covered skill falls back to the neutral ladder, in either language', () => {
     for (const lang of ['vi', 'en'] as const) {
       setLanguage(lang);
