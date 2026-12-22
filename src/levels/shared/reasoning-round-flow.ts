@@ -36,6 +36,8 @@ export class ReasoningRoundFlow {
   /** The rung carries over from step to step (one ladder per round); misses do not. */
   private readonly budget = new StepMissBudget(true);
   private stepIndex = 0;
+  /** The live step has shown a hint of its own. */
+  private stepHinted = false;
   private readonly stepCount: number;
   private readonly wrongAnswers: number[] = [];
   /** Wrong attempts in order (number wrongs only, as before). */
@@ -62,8 +64,9 @@ export class ReasoningRoundFlow {
     return this.budget.hint;
   }
 
+  /** A hint is left for the live step: a higher rung, or its own sentence on the last one. */
   get canHint(): boolean {
-    return !this.done && this.hint.rung < LAST_REASONING_RUNG;
+    return !this.done && (this.hint.rung < LAST_REASONING_RUNG || !this.stepHinted);
   }
 
   answer({ stepIndex, correct, answer }: ReasoningAnswer): ReasoningVerdict {
@@ -106,6 +109,7 @@ export class ReasoningRoundFlow {
   /** The live step is answered or shown: the next step, or the round's outcome after the last. */
   private advance(verdict: 'step' | 'revealed'): ReasoningVerdict {
     this.stepIndex += 1;
+    this.stepHinted = false;
     if (this.stepIndex < this.stepCount) {
       this.budget.nextStep();
       return { verdict };
@@ -113,9 +117,10 @@ export class ReasoningRoundFlow {
     return { verdict: verdict === 'step' ? 'correct' : 'revealed', outcome: this.finish() };
   }
 
-  /** Next hint text (the same last one once the ladder is spent). */
+  /** Next hint text of the live step (the last rung's once the ladder is spent). */
   takeHint(): string {
     if (!this.done) this.budget.takeHint(LAST_REASONING_RUNG);
+    this.stepHinted = true;
     return reasoningHint(this.plan.item, Math.max(1, this.hint.rung), this.stepIndex);
   }
 
