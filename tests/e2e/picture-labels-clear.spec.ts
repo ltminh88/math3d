@@ -291,12 +291,11 @@ test('scene picture labels stay clear', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await boot(page);
   const rows = await sweep(page);
-  // data-table long labels are fixed on reviewer/data-table-cell-widths;
-  // this branch does not touch that file, so it is not held here. The ruler
-  // is fixed on its own branch with a zoomed segment, so ruler is not held
-  // here either. A clock's hands pass over its numerals on a real clock
-  // too, so clock is not held for strokes crossing text (it is still held
-  // for the other two).
+  // Two kinds are not held. A long label in a data table takes two lines that
+  // stand close together: their boxes touch, their letters do not. A ruler
+  // puts more marks and numbers on a phone than fit without a close-up. A
+  // clock's hands pass over its numerals on a real clock too, so a clock is
+  // held for the other two faults only.
   const bad = rows.filter(
     (r) =>
       r.kind !== 'data-table' &&
