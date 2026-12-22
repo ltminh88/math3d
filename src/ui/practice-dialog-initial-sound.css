@@ -1,0 +1,101 @@
+/* Same-initial-sound in the dialog: the generic compact board above is
+   auto-fit two columns of six pictures, and a drawn picture fills its
+   cell, so at tier 3 the dialog scrolled 105-195 px on upright phones
+   (the check button, feedback and hint/leave row below the frame) and
+   the item area 131 px at 740x360. This kind takes the asking panel's
+   board instead: cue and listen share a row, three picture columns
+   with every picture sized the same, and the gloss wraps as joined
+   pairs. Nothing is hidden; buttons keep the 64 px cell floor and
+   text stays at least 14 px. Tall frames (tablet portrait) keep the
+   roomy board. */
+@media (max-height: 900px) {
+  #dialog-content .english-widget[data-kind="same-initial-sound"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 10px;
+  }
+  #dialog-content .english-widget[data-kind="same-initial-sound"] > .english-cue {
+    grid-column: 1;
+    text-align: left;
+  }
+  #dialog-content .english-widget[data-kind="same-initial-sound"] > .english-listen {
+    grid-column: 2;
+  }
+  #dialog-content .english-widget[data-kind="same-initial-sound"] > .english-widget__body,
+  #dialog-content .english-widget[data-kind="same-initial-sound"] > .english-gloss {
+    grid-column: 1 / -1;
+  }
+  #dialog-content .english-widget[data-kind="same-initial-sound"] .english-sound-letter {
+    margin: 0 0 4px;
+    font-size: 32px;
+  }
+  #dialog-content .english-widget[data-kind="same-initial-sound"] .english-initial-sound-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #dialog-content
+    .english-widget[data-kind="same-initial-sound"]
+    .english-initial-sound-grid
+    .kit-button {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+  }
+  #dialog-content .english-widget[data-kind="same-initial-sound"] .english-picture-emoji {
+    font-size: 48px;
+    line-height: 1;
+  }
+  #dialog-content .english-widget[data-kind="same-initial-sound"] .english-picture-img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+  #dialog-content .english-widget[data-kind="same-initial-sound"] > .english-gloss {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  #dialog-content .english-widget[data-kind="same-initial-sound"] .english-gloss__line {
+    display: inline;
+  }
+  #dialog-content
+    .english-widget[data-kind="same-initial-sound"]
+    .english-gloss__line
+    + .english-gloss__line::before {
+    content: " · ";
+  }
+}
+
+/* Phone landscape keeps the two-column widget above (cue and listen on
+   the left, the board on the right); the board itself is the three
+   columns from the block above with shorter cells, so two rows fit
+   the item area beside the feedback and footer. */
+@media (max-height: 520px) {
+  #dialog-content .english-widget[data-kind="same-initial-sound"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 6px 14px;
+  }
+  #dialog-content .english-widget[data-kind="same-initial-sound"] > .english-cue,
+  #dialog-content .english-widget[data-kind="same-initial-sound"] > .english-listen {
+    grid-column: 1;
+  }
+  #dialog-content .english-widget[data-kind="same-initial-sound"] > .english-widget__body {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+  #dialog-content
+    .english-widget[data-kind="same-initial-sound"]
+    .english-initial-sound-grid
+    .kit-button {
+    min-height: 52px;
+  }
+  #dialog-content .english-widget[data-kind="same-initial-sound"] .english-picture-emoji {
+    font-size: 40px;
+  }
+  #dialog-content .english-widget[data-kind="same-initial-sound"] .english-picture-img {
+    width: 40px;
+    height: 40px;
+  }
+}
