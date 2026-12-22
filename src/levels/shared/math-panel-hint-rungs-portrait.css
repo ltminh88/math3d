@@ -152,3 +152,34 @@
     min-height: 45px;
   }
 }
+
+@media (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .tower-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) {
+    padding-block: 2px;
+    row-gap: 2px;
+    & .kit-pad__display {
+      min-height: 28px;
+      line-height: 28px;
+    }
+    & .tower-question {
+      font-size: 24px;
+      line-height: 1.2;
+    }
+    & .tower-prompt {
+      font-size: 14px;
+      line-height: 1.25;
+      margin: 0;
+    }
+  }
+}
+@media (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .workshop-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) {
+    & .workshop-board :is(svg, .dialog-scene) {
+      max-height: 56px;
+    }
+    & .kit-pad__display {
+      min-height: 28px;
+      line-height: 28px;
+    }
+  }
+}

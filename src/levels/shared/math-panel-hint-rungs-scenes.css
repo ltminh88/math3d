@@ -165,10 +165,32 @@
     }
   }
   .level-layer .valley-panel:has(.feedback:not(:empty)) svg {
-    max-height: 40px;
+    max-height: 32px;
   }
   .level-layer .field-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) .field-body svg {
-    max-height: 72px;
+    max-height: 56px;
+  }
+  .level-layer .valley-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) {
+    & .valley-story {
+      font-size: 13px;
+      line-height: 1.25;
+    }
+    & .kit-step__prompt {
+      font-size: 13px;
+    }
+    & .kit-pad__display {
+      min-height: 28px;
+      line-height: 28px;
+    }
+  }
+  .level-layer .field-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) {
+    & .field-prompt {
+      font-size: 14px;
+    }
+    & .feedback {
+      font-size: 13px;
+      line-height: 1.25;
+    }
   }
 }
 @media (max-height: 900px) and (max-aspect-ratio: 21 / 20) {

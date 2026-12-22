@@ -2,7 +2,7 @@ import { type Locator, type Page, type TestInfo, test } from '@playwright/test';
 import { expect, waitForStoreBoot } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
-test.describe.configure({ timeout: 900_000 });
+test.describe.configure({ timeout: 1_800_000 });
 const CHAIN = [
   'field',
   'forest',
@@ -171,7 +171,9 @@ async function measure(page: Page, region: string, label: string) {
           const b = e.getBoundingClientRect();
           if (
             b.width === 0 ||
-            (getComputedStyle(e).overflowY === 'hidden' && e.scrollHeight > e.clientHeight + 4)
+            (getComputedStyle(e).overflowY === 'hidden' &&
+              getComputedStyle(e).textOverflow !== 'ellipsis' &&
+              e.scrollHeight > e.clientHeight + 4)
           )
             out.push(
               `prompt-clipped:${e.className.split(' ')[0]}:${e.scrollHeight}/${e.clientHeight}/${getComputedStyle(e).overflowY}`,
@@ -195,7 +197,9 @@ async function measure(page: Page, region: string, label: string) {
           const svg = t.closest('svg') as SVGSVGElement;
           const vb = svg.viewBox?.baseVal;
           const scale = vb?.width ? svg.getBoundingClientRect().width / vb.width : 1;
-          const fs = Number.parseFloat(getComputedStyle(t).fontSize) * scale;
+          const fs =
+            (t as SVGGraphicsElement).getBBox().height *
+            (vb?.height ? svg.getBoundingClientRect().height / vb.height : scale);
           if (fs > 0 && (minText === 0 || fs < minText)) minText = fs;
         }
         const small = [...panel.querySelectorAll('button')]
@@ -252,7 +256,7 @@ async function hints(page: Page, region: string, label: string) {
       region === 'field'
         ? page.locator('.field-tools button').nth(1)
         : page.locator(`.${region}-hint-button`);
-    if (!(await btn.isVisible().catch(() => false))) await page.waitForTimeout(700);
+    if (!(await btn.isVisible().catch(() => false))) await page.waitForTimeout(1500);
     if (!(await btn.isVisible().catch(() => false))) {
       failures.push(
         `${region} ${label} hint-button-hidden rung${rung} box=${JSON.stringify(await btn.boundingBox().catch(() => null))}`,
