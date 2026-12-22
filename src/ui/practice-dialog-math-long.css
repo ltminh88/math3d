@@ -110,7 +110,7 @@
     min-height: 44px;
     padding-block: 6px;
   }
-  #dialog-content:has(.kit-match):has(> .feedback:not(:empty)) > .feedback {
+  #dialog-content:has(.kit-match):has(.feedback:not(:empty)) > .feedback {
     margin-top: 4px;
   }
 }

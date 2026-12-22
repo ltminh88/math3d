@@ -61,7 +61,7 @@
     overscroll-behavior: contain;
     margin: 0;
   }
-  #dialog-content:has(> .daily-scene:not(:empty)) > .daily-steps {
+  #dialog-content:has(.daily-scene:not(:empty)) > .daily-steps {
     grid-column: 2;
   }
   #dialog-content .daily-hint-area {
@@ -150,50 +150,49 @@
    60-72 px once a wrong answer joined it, picture already capped. The picture keeps its cap; the pad
    goes six keys wide (keys still 44x45 px), the step indent goes, and the gaps tighten. */
 @media (max-width: 700px) and (min-height: 521px) and (max-height: 799px) {
-  #dialog-content:has(> .daily-steps):has(> .daily-scene:not(:empty)) .daily-scene {
+  #dialog-content:has(> .daily-steps):has(.daily-scene:not(:empty)) .daily-scene {
     margin: 0 0 4px;
   }
-  #dialog-content:has(> .daily-steps):has(> .daily-scene:not(:empty)) .kit-step-card__story {
+  #dialog-content:has(> .daily-steps):has(.daily-scene:not(:empty)) .kit-step-card__story {
     line-height: 1.3;
   }
   /* No indent, so the step number rides inside the list: outside, it fell
      out of the scrolling area and only its full stop showed. The prompt
      runs inline after the number, as in the level panels. */
-  #dialog-content:has(> .daily-steps):has(> .daily-scene:not(:empty)) .kit-step-card__steps {
+  #dialog-content:has(> .daily-steps):has(.daily-scene:not(:empty)) .kit-step-card__steps {
     padding-left: 0;
     list-style-position: inside;
   }
   /* The prompt rides beside its step number as an inline block filling
      the rest of the column; the statement stands on its own line. */
-  #dialog-content:has(> .daily-steps):has(> .daily-scene:not(:empty)) .kit-step__prompt {
+  #dialog-content:has(> .daily-steps):has(.daily-scene:not(:empty)) .kit-step__prompt {
     display: inline-block;
     width: calc(100% - 1.6em);
     vertical-align: top;
     margin-bottom: 2px;
   }
-  #dialog-content:has(> .daily-steps):has(> .daily-scene:not(:empty)) .kit-step__statement {
+  #dialog-content:has(> .daily-steps):has(.daily-scene:not(:empty)) .kit-step__statement {
     display: block;
     margin-bottom: 2px;
   }
-  #dialog-content:has(> .daily-steps):has(> .daily-scene:not(:empty)) .kit-step-card .kit-pad {
+  #dialog-content:has(> .daily-steps):has(.daily-scene:not(:empty)) .kit-step-card .kit-pad {
     grid-template-columns: repeat(6, minmax(44px, 1fr));
     gap: 2px;
   }
-  #dialog-content:has(> .daily-steps):has(> .daily-scene:not(:empty)) .kit-pad button {
+  #dialog-content:has(> .daily-steps):has(.daily-scene:not(:empty)) .kit-pad button {
     min-width: 44px;
   }
-  #dialog-content:has(> .daily-steps):has(> .daily-scene:not(:empty)) .kit-pad__display {
+  #dialog-content:has(> .daily-steps):has(.daily-scene:not(:empty)) .kit-pad__display {
     min-height: 40px;
   }
-  #dialog-content:has(> .daily-steps):has(> .daily-scene:not(:empty))
-    > :is(.daily-steps, .feedback) {
+  #dialog-content:has(> .daily-steps):has(.daily-scene:not(:empty)) > :is(.daily-steps, .feedback) {
     margin: 2px 0;
   }
-  #dialog-content:has(> .daily-steps):has(> .daily-scene:not(:empty)) > .daily-hint-area {
+  #dialog-content:has(> .daily-steps):has(.daily-scene:not(:empty)) > .daily-hint-area {
     margin: 4px 0;
     padding: 4px 10px;
   }
-  #dialog-content:has(> .daily-steps):has(> .daily-scene:not(:empty)) > .daily-footer {
+  #dialog-content:has(> .daily-steps):has(.daily-scene:not(:empty)) > .daily-footer {
     margin: 4px 0;
   }
 }

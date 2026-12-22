@@ -1,3 +1,6 @@
+/* The dialog's sheets ask what it holds with `:has(.daily-scene:not(:empty))`, never with
+   `:has(> .daily-scene:not(:empty))`: Safari does not look at that one again when the picture
+   or the feedback arrives (safari-has-empty-child.test.ts). */
 @import "./practice-dialog-frame.css";
 @import "./practice-dialog-english.css";
 @import "./practice-dialog-initial-sound.css";
