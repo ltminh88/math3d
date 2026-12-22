@@ -3,6 +3,7 @@
 // button (H too), feedback and the level's "next" button. The level hides its own panel meanwhile,
 // records the outcome and adds it to its tally (`onRecorded`).
 import './reasoning-round.css';
+import './reasoning-round-compact.css';
 import type { SynthAudio } from '../../audio/synth-audio';
 import type { LastRun } from '../../learning/last-run-items';
 import type { QuestionOutcome } from '../../learning/session-recorder';
@@ -71,6 +72,8 @@ export function mountReasoningRound(o: ReasoningRoundPanelOptions): ReasoningRou
   const say = (text: string, tone: 'success' | 'gentle' | '') => {
     feedback.textContent = text;
     feedback.className = `feedback ${tone}`.trim();
+    // Under a long hint and two steps it can land below the panel's edge on a small phone.
+    feedback.scrollIntoView?.({ block: 'nearest' });
     o.announce(text);
   };
 
