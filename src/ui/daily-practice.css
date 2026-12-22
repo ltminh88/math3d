@@ -96,3 +96,19 @@
 #daily-back {
   margin-top: 12px;
 }
+
+/* Phone landscape: pad keys may shrink to the 44 px floor. At 667x375 the
+   six-key pad was 13 px wider than the steps column and scrolled sideways. */
+@media (max-height: 520px) {
+  #dialog-content .kit-step-card .kit-pad button {
+    min-width: 44px;
+  }
+}
+
+/* The narrower landscape phones also need the pad gaps tighter, or six
+   44 px keys and their gaps still pass the steps column by a few px. */
+@media (max-height: 520px) and (max-width: 700px) {
+  #dialog-content .kit-step-card .kit-pad {
+    gap: 4px;
+  }
+}

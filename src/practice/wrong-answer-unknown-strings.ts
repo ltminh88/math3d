@@ -5,11 +5,11 @@
 export const UNKNOWN_WRONG_ANSWER_VI = {
   // Nhóm 1 — tìm thành phần chưa biết (unknown-add-sub / unknown-mul-div + WP)
   unknownWrongInverseAdd:
-    'Bạn cộng {s} với {a} rồi. Muốn tìm số ở dấu ?, mình làm phép trừ: lấy {s} trừ {a} nhé.',
+    'Bạn cộng {s} với {a} rồi. Muốn tìm số chưa biết, mình làm phép trừ: lấy {s} trừ {a} nhé.',
   unknownWrongInverseMul:
-    'Bạn lấy {p} trừ {n} rồi. Muốn tìm số ở dấu ?, mình làm phép chia: lấy {p} chia cho {n} nhé.',
+    'Bạn lấy {p} trừ {n} rồi. Muốn tìm số chưa biết, mình làm phép chia: lấy {p} chia cho {n} nhé.',
   unknownWrongInverseDivBoxes:
-    'Bạn lấy {p} trừ {q} rồi. Muốn tìm số ở dấu ?, mình làm phép chia: lấy {p} chia cho {q} nhé.',
+    'Bạn lấy {p} trừ {q} rồi. Muốn tìm số chưa biết, mình làm phép chia: lấy {p} chia cho {q} nhé.',
   unknownWrongInverseDivShareSub:
     'Bạn lấy {q} trừ {n} rồi. Muốn tìm số bị chia, mình lấy thương nhân với số chia: lấy {q} nhân {n} nhé.',
   unknownWrongInverseDivShareAdd:
@@ -63,9 +63,9 @@ export const UNKNOWN_WRONG_ANSWER_VI = {
   // n friends, q each), so the multiplication reads amount taken × times.
   // Same sentences, factors swapped.
   unknownWrongInverseDivShareSubWp:
-    'Bạn lấy {q} trừ {n} rồi. Muốn tìm số ở dấu ?, mình làm phép nhân: lấy {q} nhân {n} nhé.',
+    'Bạn lấy {q} trừ {n} rồi. Muốn tìm số chưa biết, mình làm phép nhân: lấy {q} nhân {n} nhé.',
   unknownWrongInverseDivShareAddWp:
-    'Bạn cộng {n} với {q} rồi. Muốn tìm số ở dấu ?, mình làm phép nhân: lấy {q} nhân {n} nhé.',
+    'Bạn cộng {n} với {q} rồi. Muốn tìm số chưa biết, mình làm phép nhân: lấy {q} nhân {n} nhé.',
   unknownGivenNumberDivShareWp:
     'Số {q} là thương, bạn còn phải nhân {q} với {n}. Mình thử lấy {q} nhân {n} xem bằng mấy nhé.',
   unknownGivenDivisorShareWp:
@@ -78,16 +78,16 @@ export const UNKNOWN_WRONG_ANSWER_VI = {
     'Bước này chưa cần số {a}. Bước này chỉ có {b} và {c}, mình thử lấy {c} nhân {b} nhé.',
   unknownForgotStepWp:
     'Bạn tính xong {c} nhân {b} rồi, còn phải cộng {a} nữa. Mình cộng thêm {a} rồi thử lại nhé.',
-  unknown1Fallback: 'Bạn thử thay số vừa tìm vào dấu ? xem hai bên có bằng nhau không nhé.',
+  unknown1Fallback: 'Bạn thử đặt số vừa tìm vào đề xem có đúng không nhé.',
 };
 
 export const UNKNOWN_WRONG_ANSWER_EN: Record<keyof typeof UNKNOWN_WRONG_ANSWER_VI, string> = {
   unknownWrongInverseAdd:
-    'You added {s} and {a}. To find the number at ?, subtract: try {s} minus {a}.',
+    'You added {s} and {a}. To find the unknown number, subtract: try {s} minus {a}.',
   unknownWrongInverseMul:
-    'You took {n} away from {p}. To find the number at ?, divide: try {p} divided by {n}.',
+    'You took {n} away from {p}. To find the unknown number, divide: try {p} divided by {n}.',
   unknownWrongInverseDivBoxes:
-    'You took {q} away from {p}. To find the number at ?, divide: try {p} divided by {q}.',
+    'You took {q} away from {p}. To find the unknown number, divide: try {p} divided by {q}.',
   unknownWrongInverseDivShareSub:
     'You took {n} away from {q}. To find the dividend, multiply the quotient by the divisor: try {q} times {n}.',
   unknownWrongInverseDivShareAdd:
@@ -132,9 +132,9 @@ export const UNKNOWN_WRONG_ANSWER_EN: Record<keyof typeof UNKNOWN_WRONG_ANSWER_V
   unknownForgotDivide:
     'You worked out {a} plus {b}; now divide by {n} as well. Divide {p} by {n}, then try again.',
   unknownWrongInverseDivShareSubWp:
-    'You took {n} away from {q}. To find the number at ?, multiply: try {q} times {n}.',
+    'You took {n} away from {q}. To find the unknown number, multiply: try {q} times {n}.',
   unknownWrongInverseDivShareAddWp:
-    'You added {n} and {q}. To find the number at ?, multiply: try {q} times {n}.',
+    'You added {n} and {q}. To find the unknown number, multiply: try {q} times {n}.',
   unknownGivenNumberDivShareWp:
     '{q} is the quotient; you still need to multiply {q} by {n}. Try {q} times {n} and see what you get.',
   unknownGivenDivisorShareWp:
@@ -147,5 +147,5 @@ export const UNKNOWN_WRONG_ANSWER_EN: Record<keyof typeof UNKNOWN_WRONG_ANSWER_V
     'This step does not need {a} yet. This step only has {b} and {c}; try {c} times {b}.',
   unknownForgotStepWp:
     'You worked out {c} times {b}; now add {a} as well. Add {a}, then try again.',
-  unknown1Fallback: 'Try your number in place of ? and check whether both sides are equal.',
+  unknown1Fallback: 'Put your number into the question and check whether it fits.',
 };

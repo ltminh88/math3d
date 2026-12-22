@@ -1,3 +1,5 @@
+// Re-pinned for story questions: unknown-add-sub-wp and unknown-mul-div-wp end with the question
+// their story asks instead of askUnknown; numbers, names and steps are the same.
 // Re-pinned for the books table question: table-max-min asks which group read the
 // most/fewest whenever the books group is drawn, at any tier, not only in the T3
 // books form; nothing else moves.
@@ -81,8 +83,8 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'meas-area-rect': '0e066df1',
   'meas-area-square': '989d23e1',
   'meas-wp-fence': 'bc32903a',
-  'unknown-add-sub-wp': 'f0ce2a33',
-  'unknown-mul-div-wp': '858f94d4',
+  'unknown-add-sub-wp': '7574e0c7',
+  'unknown-mul-div-wp': '2ca4eeef',
   'geo-midpoint-length': '5cfe02cf',
   'wp-times-then-sub': 'd8f6b49e', // owner-range table: named child holds at most 40
   'wp-divide-then-sub': '7036a8be', // owner-range table: named child holds at most 40
