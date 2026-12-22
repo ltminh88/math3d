@@ -34,6 +34,7 @@ import { visibleLevelGates } from './visible-level-gates';
 import './level-host.css';
 import './math-panel-compact.css';
 import './math-panel-portrait-short.css';
+import './math-panel-portrait-zoom.css';
 import './math-panel-landscape.css';
 import './math-panel-landscape-grid.css';
 import './fact-family-landscape.css';

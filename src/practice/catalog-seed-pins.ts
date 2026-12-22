@@ -1,5 +1,7 @@
 // Re-pinned for story questions: unknown-add-sub-wp and unknown-mul-div-wp end with the question
 // their story asks instead of askUnknown; numbers, names and steps are the same.
+// Re-pinned for the ladder blank unit: meas-len-ladder items carry the blank
+// rung's unit in its own param so the chain shows "? m"; nothing else moves.
 // Re-pinned for the books table question: table-max-min asks which group read the
 // most/fewest whenever the books group is drawn, at any tier, not only in the T3
 // books form; nothing else moves.
@@ -145,7 +147,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'table-fill-missing': 'f1a4d9bb',
   'chance-bag': '3f4304c4',
   'chance-dice': '952af86f',
-  'meas-len-ladder': '95c3e7f5',
+  'meas-len-ladder': '9055ad97',
   'meas-len-convert': 'ad2b3ba8',
   'meas-len-convert-far': 'f75f8c9a',
   'meas-len-compare': '86f46f77',

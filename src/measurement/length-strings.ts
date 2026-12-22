@@ -158,3 +158,20 @@ export const LENGTH_EN: Record<keyof typeof LENGTH_VI, string> = {
   item_thread: 'thread',
   ...LENGTH_STORY_EN,
 };
+
+/**
+ * A ladder chain keeps its bare "?" rung in the `chain` param; the blank's
+ * unit rides in its own param and is joined on only when shown, so the
+ * child reads "50 dm = ? m" and knows which unit to answer in.
+ */
+export function withBlankUnit(prompt: { key: string; params?: Record<string, string | number> }): {
+  key: string;
+  params?: Record<string, string | number>;
+} {
+  const { chain, blankUnit } = prompt.params ?? {};
+  if (typeof chain !== 'string' || typeof blankUnit !== 'string') return prompt;
+  return {
+    ...prompt,
+    params: { ...prompt.params, chain: chain.replace(/(^| = )\?(?= = |$)/, `$1? ${blankUnit}`) },
+  };
+}
