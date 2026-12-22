@@ -172,3 +172,21 @@
     line-height: 32px;
   }
 }
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    :is(.city-panel, .tower-panel, .workshop-panel):has(.hint-area:not([hidden])):has(
+      .feedback:not(:empty)
+    ) {
+    --hr: 1;
+    padding-block: 2px;
+    row-gap: 2px;
+  }
+  .level-layer .workshop-panel:has(.feedback:not(:empty)) .workshop-tiles {
+    --hr: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: start;
+  }
+}
