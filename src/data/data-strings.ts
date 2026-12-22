@@ -110,7 +110,7 @@ const en: Record<keyof typeof vi, string> = {
   tableStoryLikes: 'The table shows how many children like each activity.',
   tableStoryJoin: 'The table shows how many children joined each activity.',
   askTableCell: 'What number is in the {header} column?',
-  askTableCellRow: 'In {row}, what number is in the {header} column?',
+  askTableCellRow: 'In the "{row}" row, what number is in the {header} column?',
   askMost: 'Which kind has the most?',
   askLeast: 'Which kind has the fewest?',
   askRowSum: 'Add up the numbers in the "{row}" row.',
