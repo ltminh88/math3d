@@ -13,6 +13,7 @@ import { skillItemHtml } from '../daily-skill-item';
 import { gameState } from '../game-state';
 import { byId } from '../icons';
 import { announce } from '../kit/aria-announcer';
+import { dailyHintStep } from './english-daily-hint';
 import { drawDailyEnglishItem } from './english-daily-item-draw';
 import { type EnglishDailyItemCallbacks, englishDailyHooks } from './english-daily-item-hooks';
 import {
@@ -21,7 +22,6 @@ import {
   disposeDailySpeaker,
   takeMutedPrompt,
 } from './english-daily-speaker';
-import { kindTraits } from './english-kind-traits';
 import { setEnglishRunLive } from './english-run';
 import { tei } from './english-strings';
 import type { EnglishWidget } from './english-widget-layout';
@@ -109,13 +109,10 @@ export function mountEnglishDailyItem(opts: {
     if (!widget || nextButton.hidden === false) return;
     const rung = budget.takeHint(2);
     setEnglishRunLive({ round: 1, total: 1, done: false, skillId, item, hintRung: rung });
-    if (rung === 1) {
-      // R143: the first hint must do something visible — the traits table drives which kinds help here.
-      if (kindTraits(item.kind).helpOnceOnRung1) widget.helpOnce();
-      say(tei('hintEncourage'));
-    } else if (rung === 2) {
-      widget.helpOnce();
-      say(tei('hintNarrowed'));
+    if (rung === 1 || rung === 2) {
+      // The island run's step picks the line for this kind, so the words
+      // always match what the widget just did.
+      say(tei(dailyHintStep(item, rung, widget).message));
     }
     hintButton.disabled = budget.hint.rung >= 2;
     gameState.audio.hint();
