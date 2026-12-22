@@ -17,6 +17,7 @@ import {
   swapped,
   timeSceneItem,
 } from './time-distractors';
+import { partAfterNoon } from './time-ranges';
 import type { TimeGenerator, TimeItem } from './time-scene-types';
 
 const HOURS_1_12 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
@@ -100,8 +101,10 @@ export const clockSangChieu24h: TimeGenerator = (rng, tier) => {
   // 12 is excluded: 12 sáng would be 00:xx and 12 chiều 12:xx, a different lesson.
   const h = pick(rng, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] as const);
   const m = tier === 1 ? 0 : tier === 2 ? pick(rng, FIVE_MIN) : Math.floor(rng() * 60);
-  const period = pick(rng, ['morning', 'afternoon', 'evening'] as const);
-  const h24 = period === 'morning' ? h : h + 12;
+  // One time in three is before noon; after noon the hour itself says which part of the day.
+  const morning = pick(rng, [true, false, false] as const);
+  const period = morning ? 'morning' : partAfterNoon(h);
+  const h24 = morning ? h : h + 12;
   const candidates: Candidate<readonly [number, number]>[] = [
     { value: [h, m] as const, misconception: 'am-pm-12h' as const },
   ];

@@ -19,7 +19,23 @@ const AID_KEY: Readonly<Record<ValleyKind, string>> = {
   solids: 'aidSolids',
 };
 
+/** Questions with a rule of their own, by the step's prompt: their skill asks several things. */
+const DEFINITION_BY_PROMPT: Readonly<Record<string, string>> = {
+  askVertexOf: 'defVertex',
+  askSideOf: 'defSide',
+  askSideCD: 'def_rect',
+  askSideDA: 'def_rect',
+  askSolidName: 'defCubeOrBox',
+  pickSolid_box: 'defBox',
+  pickSolid_cylinder: 'defCylinder',
+  pickAllSolid_cylinder: 'defCylinder',
+  pickSolid_sphere: 'defSphere',
+  pickAllSolid_sphere: 'defSphere',
+};
+
 function definitionKey(item: GeoItem): string {
+  const own = DEFINITION_BY_PROMPT[item.steps[0]?.prompt.key ?? ''];
+  if (own) return own;
   switch (item.skillId) {
     case 'geo-midpoint':
     case 'geo-midpoint-length':

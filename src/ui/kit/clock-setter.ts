@@ -5,12 +5,12 @@
 // the step's grid, the hour hand follows the minutes, and "Xong" submits the setting.
 // Dragging the minute hand past 12 does not carry the hour: the hour is set by its own
 // hand or the hour buttons, so what the child sets is always what the clock shows.
-// Which hand a drag grabs: the hands are different lengths (hour 62, minute 84 —
-// keep in sync with step-kit.css), and a drag grabs the hand whose TIP is nearer
-// the press point — grab near a tip and you get that hand, even when the two hands
-// point the same way and overlap. A press without a drag is a tap: it sets the
-// MINUTE hand to the tapped angle (the hour hand is set by dragging its tip or
-// by the hour buttons), so the tap always means "put the minute hand here".
+// Which hand a drag grabs: the hands are different lengths (shares of the face, set in
+// step-kit.css and read back as drawn, so they fit a face of any size), and a drag grabs
+// the hand whose TIP is nearer the press point — grab near a tip and you get that hand,
+// even when the two hands point the same way and overlap. A press without a drag is a
+// tap: it sets the MINUTE hand to the tapped angle (the hour hand is set by dragging its
+// tip or by the hour buttons), so the tap always means "put the minute hand here".
 import {
   angleToHour,
   angleToMinutes,
@@ -33,9 +33,6 @@ export interface ClockSetter {
 }
 
 const HOURS = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] as const;
-/** Hand lengths in px (the face is 220 wide): keep in sync with step-kit.css. */
-const HOUR_HAND_LEN = 62;
-const MINUTE_HAND_LEN = 84;
 
 export function createClockSetter(
   options: ClockSetterOptions,
@@ -131,8 +128,9 @@ export function createClockSetter(
       const a = (angleDeg * Math.PI) / 180;
       return { x: len * Math.sin(a), y: -len * Math.cos(a) };
     };
-    const hourTip = tip(hourHandAngle(h, m), HOUR_HAND_LEN);
-    const minuteTip = tip(minuteHandAngle(m), MINUTE_HAND_LEN);
+    // offsetHeight is the hand's own length: turning the hand does not change it.
+    const hourTip = tip(hourHandAngle(h, m), hourHand.offsetHeight);
+    const minuteTip = tip(minuteHandAngle(m), minuteHand.offsetHeight);
     const dist = (t: { x: number; y: number }) => (dx - t.x) ** 2 + (dy - t.y) ** 2;
     return dist(hourTip) <= dist(minuteTip) ? 'hour' : 'minute';
   };

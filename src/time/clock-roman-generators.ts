@@ -12,7 +12,7 @@ import {
   romanLabel,
   timeSceneItem,
 } from './time-distractors';
-import { romanFor } from './time-ranges';
+import { partAfterNoon, romanFor } from './time-ranges';
 import type { TimeGenerator } from './time-scene-types';
 
 const HOURS_1_12 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
@@ -42,7 +42,8 @@ export const romanClockHour: TimeGenerator = (rng, tier) => {
         candidates.push({ value: [hh, 0] as const, misconception: 'near-miss' as const });
     }
     const step = digitalChoiceStep(rng, ref('askClock'), h + 12, 0, candidates, true, []);
-    return timeSceneItem('roman-clock-hour', tier, ref('roman24Story'), [step], sceneData);
+    const story = ref('roman24Story', { part: `i:${partAfterNoon(h)}24` });
+    return timeSceneItem('roman-clock-hour', tier, story, [step], sceneData);
   }
   if (tier === 2) {
     const candidates: Candidate<string>[] = [];

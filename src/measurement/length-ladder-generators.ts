@@ -84,8 +84,13 @@ export const measLenLadder = (rng: Rng, tier: SkillTier, ladder: number): Length
       'meas-len-ladder',
       tier,
       item
-        ? ref('lenLadderStory', { who: pickName(rng), item, chain })
-        : ref('lenLadder', { chain }),
+        ? ref('lenLadderStory', {
+            who: pickName(rng),
+            item,
+            chain,
+            blankUnit: units[blankAt] as LengthUnit,
+          })
+        : ref('lenLadder', { chain, blankUnit: units[blankAt] as LengthUnit }),
       [numberStep(ref('askLadderBlank'), answer)],
       values,
     ),
