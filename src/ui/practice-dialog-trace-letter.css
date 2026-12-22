@@ -1,0 +1,18 @@
+/* Trace-letter in the dialog on landscape phones: the pad is square
+   and sized by its column, so at 740x360 it stood 436 px tall in a
+   227 px item area and the area scrolled 209 px (253 px once
+   answered, when the feedback line and Next button take their
+   share). A tracing swipe then scrolls instead of tracing. Cap the
+   pad by the frame height the answered state leaves — 180 px at
+   360 px tall — and drop the 280 px floor that held it there; the
+   start dots stay 44 px. The listen button carries an emoji, so it
+   keeps the 45 px floor. Taller frames keep the roomy pad. */
+@media (max-height: 520px) {
+  #dialog-content .english-widget[data-kind="trace-letter"] .trace-pad {
+    width: min(100%, 460px, calc(100dvh - 180px));
+    min-width: 0;
+  }
+  #dialog-content .english-widget[data-kind="trace-letter"] .english-listen {
+    min-height: 45px;
+  }
+}
