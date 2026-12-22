@@ -175,3 +175,20 @@
     overflow: visible;
   }
 }
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .workshop-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) {
+    padding-block: 2px;
+    row-gap: 2px;
+    & :is(.workshop-title, .workshop-actions) {
+      display: none;
+    }
+  }
+  .level-layer .field-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) {
+    padding-block: 2px;
+    row-gap: 2px;
+    & .field-tool:first-child {
+      display: none;
+    }
+  }
+}

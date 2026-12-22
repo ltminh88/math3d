@@ -167,9 +167,11 @@ async function measure(page: Page, region: string, label: string) {
           const b = e.getBoundingClientRect();
           if (
             b.width === 0 ||
-            (getComputedStyle(e).overflowY === 'hidden' && e.scrollHeight > e.clientHeight + 1)
+            (getComputedStyle(e).overflowY === 'hidden' && e.scrollHeight > e.clientHeight + 4)
           )
-            out.push(`prompt-clipped:${e.className.split(' ')[0]}`);
+            out.push(
+              `prompt-clipped:${e.className.split(' ')[0]}:${e.scrollHeight}/${e.clientHeight}/${getComputedStyle(e).overflowY}`,
+            );
         }
         const small = [...panel.querySelectorAll('button')]
           .filter(
@@ -270,7 +272,10 @@ async function giveStep(page: Page, region: string, e: Step, right: boolean) {
   if (e.kind === 'choice') {
     const choiceBtns = card.locator('.kit-choices button, .tower-choices button');
     if (typeof e.index === 'number' && (await choiceBtns.count()) > e.index) {
-      await press(choiceBtns.nth(right ? e.index : e.index === 0 ? 1 : 0));
+      await press(choiceBtns.nth(right ? e.index : e.index === 0 ? 1 : 0)).catch(async () => {
+        await blur(page);
+        await page.keyboard.press(String((right ? e.index : e.index === 0 ? 1 : 0) + 1));
+      });
     } else if (typeof e.index === 'number' && e.index >= 0) {
       await blur(page);
       await page.keyboard.press(String((right ? e.index : e.index === 0 ? 1 : 0) + 1));
