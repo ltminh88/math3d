@@ -24,10 +24,17 @@ export function dsLabel(
   y: number,
   text: string,
   anchor: 'middle' | 'start' | 'end' = 'middle',
+  extraClass = '',
 ): SVGTextElement {
   return svgEl(
     'text',
-    { x, y, class: 'ds-label', 'text-anchor': anchor, 'dominant-baseline': 'middle' },
+    {
+      x,
+      y,
+      class: extraClass ? `ds-label ${extraClass}` : 'ds-label',
+      'text-anchor': anchor,
+      'dominant-baseline': 'middle',
+    },
     text,
   );
 }

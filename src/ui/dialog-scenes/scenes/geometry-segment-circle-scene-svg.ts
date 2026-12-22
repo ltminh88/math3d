@@ -70,9 +70,30 @@ function renderCircle(scene: Circle): SVGElement {
     svg.append(svgEl('line', { x1: pa[0], y1: pa[1], x2: pb[0], y2: pb[1], class: 'ds-line' }));
   }
   svg.append(svgEl('circle', { cx, cy, r, class: 'ds-circle' }));
+  // The centre letter sits in the widest gap between the segments that leave
+  // the centre, so no radius or diameter runs through it.
+  const centreLabel = scene.points.find((p) => p.angleDeg === null)?.label;
+  const centreAngles = scene.segments.flatMap(([a, b]) => {
+    const other = a === centreLabel ? b : b === centreLabel ? a : null;
+    const p = other ? at.get(other) : undefined;
+    return p ? [Math.atan2(cy - p[1], p[0] - cx)] : [];
+  });
+  let centreAt: readonly [number, number] = [cx - 16, cy - 16];
+  let bestGap = -1;
+  for (let k = 0; k < 16; k++) {
+    const a = (k * Math.PI) / 8;
+    const gap = Math.min(
+      ...centreAngles.map((t) => Math.abs(Math.atan2(Math.sin(a - t), Math.cos(a - t)))),
+      Math.PI,
+    );
+    if (gap > bestGap) {
+      bestGap = gap;
+      centreAt = [cx + 22 * Math.cos(a), cy - 22 * Math.sin(a)];
+    }
+  }
   for (const p of scene.points) {
     const [px, py] = at.get(p.label) as readonly [number, number];
-    const [lx, ly] = p.angleDeg === null ? [px - 16, py - 16] : polar(cx, cy, r + 18, p.angleDeg);
+    const [lx, ly] = p.angleDeg === null ? centreAt : polar(cx, cy, r + 18, p.angleDeg);
     svg.append(
       svgEl('circle', { cx: px, cy: py, r: 4, class: 'ds-point' }),
       dsLabel(lx, ly, p.label),
@@ -93,7 +114,7 @@ function renderCircleRow(scene: CircleRow): SVGElement {
     if (i === 0) {
       svg.append(
         svgEl('line', { x1: cx, y1: cy, x2: cx + r, y2: cy, class: 'ds-line' }),
-        dsLabel(cx + r / 2, cy - 12, `${scene.radius} cm`),
+        dsLabel(cx + r / 2, cy - r - 12, `${scene.radius} cm`),
       );
     }
   }

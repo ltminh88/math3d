@@ -19,6 +19,6 @@ export function renderLabelledShape(fig: ShapeFigure): SVGElement {
     svg.append(svgEl('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: 'ds-line' }));
   for (const [x, y] of layout.dots)
     svg.append(svgEl('circle', { cx: x, cy: y, r: 4, class: 'ds-point' }));
-  for (const l of layout.labels) svg.append(dsLabel(l.x, l.y, l.text));
+  for (const l of layout.labels) svg.append(dsLabel(l.x, l.y, l.text, 'middle', 'ds-label--halo'));
   return svg;
 }
