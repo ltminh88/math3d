@@ -161,6 +161,13 @@
   width: 100%;
   margin-top: 14px;
 }
+/* A two-shape tiling question gets a wider panel so both shapes stand side
+   by side; the panel still starts below the top bar (zoom buttons, guide). */
+@media (min-width: 761px) {
+  .workshop-panel:has(.workshop-tiles--pair) {
+    width: min(660px, calc(100% - 32px));
+  }
+}
 @media (pointer: coarse) {
   .workshop-keys {
     display: none;
