@@ -4,10 +4,11 @@ import { skillEntry } from '../../learning/skill-catalog';
 import type { PracticeItem } from '../../practice/practice-scene';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import { type ArithmeticRungs, arithmeticFormHint } from './arithmetic-form-hints';
+import { type MixedRungs, mixedFormHint } from './mixed-form-hints';
 import { type NumberRungs, numberFormHint } from './number-form-hints';
 import type { ReasoningStringKey } from './reasoning-round-strings';
 
-type Rungs = ArithmeticRungs | NumberRungs;
+type Rungs = ArithmeticRungs | MixedRungs | NumberRungs;
 type ReasoningRungs = readonly [look: ReasoningStringKey, plan: ReasoningStringKey];
 type PromptParams = PracticeItem['story']['params'];
 
@@ -60,5 +61,9 @@ export function questionFormHint(item: PracticeItem, stepIndex: number): Rungs |
   // Only + and − in the sum: no brackets, and nothing to multiply first.
   if (item.skillId === 'add-sub-1000-chain' && story === 'chainCalc')
     return ['lookLeftToRight', 'planExpr'];
-  return arithmeticFormHint(item, stepIndex) ?? numberFormHint(item, stepIndex);
+  return (
+    arithmeticFormHint(item, stepIndex) ??
+    mixedFormHint(item, stepIndex) ??
+    numberFormHint(item, stepIndex)
+  );
 }
