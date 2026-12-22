@@ -142,12 +142,16 @@ export function mixedFormHint(item: PracticeItem, stepIndex: number): MixedRungs
         ? pair('lookGiamTimes', 'planWpOtherDivide')
         : pair('lookGapTimes', 'planWpOtherTimes');
     case 'askThemN':
+    case 'askThemAgainN':
       return THEM;
     case 'askBotN':
+    case 'askBotAgainN':
       return BOT;
     case 'askGapN':
+    case 'askGapAgainN':
       return GAP;
     case 'askGiamN':
+    case 'askGiamAgainN':
       return GIAM;
     case 'askChainFirst':
       return CHAINS[story]?.[0] ?? null;

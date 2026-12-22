@@ -72,7 +72,7 @@
     min-height: 56px;
   }
   .tower-panel .kit-pad {
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .tower-panel .kit-pad__key {
     min-height: 44px;

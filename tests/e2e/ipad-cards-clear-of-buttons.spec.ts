@@ -10,6 +10,9 @@ import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtu
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
+test.beforeEach(({ page: _page }, info) => {
+  test.skip(info.project.name !== 'tablet-landscape', 'the frames are set by the test itself');
+});
 
 const LEVELS = [
   'field',

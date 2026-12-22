@@ -15,6 +15,7 @@ const BY_PROMPT: Readonly<Record<string, ReasoningRungs>> = {
   askElapsed: ['lookElapsed', 'planElapsed'],
   askEndTime: ['lookElapsed', 'planEndTime'],
   askStartTime: ['lookElapsedBack', 'planStartTime'],
+  askClock24: HOURS_24,
   askClockKem: ['lookKem', 'planKemRead'],
   askSetClockKem: ['lookKem', 'planKemSet'],
   askSetClock: ['lookClock', 'planSetClock'],

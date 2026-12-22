@@ -89,6 +89,7 @@
   background: #e9eedc;
   color: var(--ink);
   font-weight: 900;
+  letter-spacing: normal;
 }
 .workshop-panel .kit-step-card .kit-pad__key--ok {
   background: var(--ink);

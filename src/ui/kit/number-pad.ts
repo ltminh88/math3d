@@ -1,3 +1,4 @@
+import './answer-button-face.css';
 import { isInteractiveNode } from '../../core/input/keyboard-target-guard';
 import { announce } from './aria-announcer';
 import { tk } from './ui-kit-strings';
