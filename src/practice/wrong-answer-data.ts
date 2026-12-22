@@ -9,7 +9,7 @@ import type { DataTableScene } from '../data/data-scene-types';
 import { renderDataPrompt } from '../data/data-strings';
 import type { PracticeItem } from './practice-scene';
 import { explainChance } from './wrong-answer-chance';
-import { type WrongAnswerContext, type WrongAnswerExplanation } from './wrong-answer-explanation';
+import type { WrongAnswerContext, WrongAnswerExplanation } from './wrong-answer-explanation';
 
 // dataFallback is the table-read sentence (find the row, read across); the
 // sums/fill/chance forms each return their own fallback below.
