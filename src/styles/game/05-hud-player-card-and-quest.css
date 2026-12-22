@@ -155,6 +155,14 @@
   letter-spacing: 1.1px;
   color: var(--gold-deep);
 }
+/* The heading line reads whole at 13 px: it may wrap onto a second line
+   inside the fold button instead of running under the arrow, and two lines
+   still fit the button's 44 px, so the card does not grow. */
+.quest-head .eyebrow {
+  min-width: 0;
+  text-align: left;
+  line-height: 1.25;
+}
 .eyebrow svg {
   width: 15px;
   height: 15px;
@@ -162,6 +170,7 @@
 .chevron {
   display: grid;
   place-items: center;
+  flex-shrink: 0;
   width: 26px;
   height: 26px;
   border-radius: 50%;
