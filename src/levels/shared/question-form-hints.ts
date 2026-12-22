@@ -3,16 +3,20 @@
 import { skillEntry } from '../../learning/skill-catalog';
 import type { PracticeItem } from '../../practice/practice-scene';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
+import { type ArithmeticRungs, arithmeticFormHint } from './arithmetic-form-hints';
+import { type MixedRungs, mixedFormHint } from './mixed-form-hints';
+import { type NumberRungs, numberFormHint } from './number-form-hints';
 import type { ReasoningStringKey } from './reasoning-round-strings';
 
-type Rungs = readonly [look: ReasoningStringKey, plan: ReasoningStringKey];
+type Rungs = ArithmeticRungs | MixedRungs | NumberRungs;
+type ReasoningRungs = readonly [look: ReasoningStringKey, plan: ReasoningStringKey];
 type PromptParams = PracticeItem['story']['params'];
 
-const DIGITAL_ORDER: Rungs = ['lookDigitalOrder', 'planDigitalOrder'];
-const HOURS_24: Rungs = ['look24h', 'plan24h'];
+const DIGITAL_ORDER: ReasoningRungs = ['lookDigitalOrder', 'planDigitalOrder'];
+const HOURS_24: ReasoningRungs = ['look24h', 'plan24h'];
 
 /** Time questions, by the prompt of the child's step. */
-const TIME_BY_PROMPT: Readonly<Record<string, Rungs>> = {
+const TIME_BY_PROMPT: Readonly<Record<string, ReasoningRungs>> = {
   askStartTime: ['lookElapsedBack', 'planAny'],
   askClockKem: ['lookKem', 'planKemRead'],
   askSetClockKem: ['lookKem', 'planKemSet'],
@@ -24,14 +28,14 @@ const TIME_BY_PROMPT: Readonly<Record<string, Rungs>> = {
 };
 
 /** The same "Đồng hồ chỉ mấy giờ?" wants a 24-hour time once the story names a part of the day. */
-const TIME_BY_STORY: Readonly<Record<string, Rungs>> = {
+const TIME_BY_STORY: Readonly<Record<string, ReasoningRungs>> = {
   sangChieuStoryMorning: HOURS_24,
   sangChieuStoryAfternoon: HOURS_24,
   sangChieuStoryEvening: HOURS_24,
   roman24Story: HOURS_24,
 };
 
-function timeRungs(ask: string, story: string, params: PromptParams): Rungs | null {
+function timeRungs(ask: string, story: string, params: PromptParams): ReasoningRungs | null {
   // Unit pairs week-day and year-month; hours and minutes keep the skill's own rule.
   if (/^conv.+_(wd|ym)$/.test(story)) return ['lookWeekYear', 'planAny'];
   // The knuckles do not give the length of February: its year does.
@@ -40,7 +44,7 @@ function timeRungs(ask: string, story: string, params: PromptParams): Rungs | nu
 }
 
 /** `? : n = q` misses the dividend, `p : ? = q` the divisor; a product misses a factor. */
-function missingNumberRungs(ask: string, text: string): Rungs | null {
+function missingNumberRungs(ask: string, text: string): ReasoningRungs | null {
   // "? × 5 = 21 + 35": the side without "?" is worked out first.
   if (ask === 'askPart') return ['lookOtherSide', 'planAny'];
   if (text.startsWith('? : ')) return ['lookFindDividend', 'planUnknown'];
@@ -57,5 +61,9 @@ export function questionFormHint(item: PracticeItem, stepIndex: number): Rungs |
   // Only + and − in the sum: no brackets, and nothing to multiply first.
   if (item.skillId === 'add-sub-1000-chain' && story === 'chainCalc')
     return ['lookLeftToRight', 'planExpr'];
-  return null;
+  return (
+    arithmeticFormHint(item, stepIndex) ??
+    mixedFormHint(item, stepIndex) ??
+    numberFormHint(item, stepIndex)
+  );
 }

@@ -156,3 +156,39 @@ test('on the small face a drag still grabs the hand under the finger', async ({ 
   await drag('hour', 7.5, 127.5);
   await expect(readout).toContainText('4:15');
 });
+
+// The clock was the tallest step of the dialog. Now that it fits, hold it taller than the item
+// area: a step that must scroll keeps its question in sight while the phone turns and the address
+// bar comes and goes. Every scroll is recorded, because two wrong ones can cancel out.
+test('a step taller than the item area never scrolls its question away', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile-pixel', 'the frames are set here; one project');
+  await openSetClock(page);
+  await page.addStyleTag({ content: '#dialog-content .kit-step { min-height: 290px }' });
+  await page.evaluate(() => {
+    const area = document.querySelector('#dialog-content .daily-steps') as HTMLElement;
+    const prompt = area.querySelector('.kit-step__prompt') as HTMLElement;
+    const lost: string[] = [];
+    Object.assign(window, { __lost: lost });
+    area.addEventListener('scroll', () => {
+      const above = area.getBoundingClientRect().top - prompt.getBoundingClientRect().top;
+      if (above > 1) lost.push(`${innerWidth}x${innerHeight}: ${Math.round(above)}px above`);
+    });
+  });
+  for (const [width, height] of [
+    [740, 360],
+    [740, 372],
+    [740, 360],
+    [667, 375],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    const over = await page.evaluate(async () => {
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      const area = document.querySelector('#dialog-content .daily-steps') as HTMLElement;
+      const step = area.querySelector('.kit-step') as HTMLElement;
+      return step.offsetHeight - area.clientHeight;
+    });
+    expect(over, `the step is much taller than its area at ${width}x${height}`).toBeGreaterThan(12);
+  }
+  const lost = await page.evaluate(() => (window as unknown as { __lost: string[] }).__lost);
+  expect(lost).toEqual([]);
+});

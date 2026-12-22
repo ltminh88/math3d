@@ -32,7 +32,7 @@ export const trr = defineStrings('reasoningRound', {
     lookPattern: 'Mỗi số hơn số đứng trước bao nhiêu? Đó là bước đếm.',
     planPattern: 'Lấy số đứng trước cộng thêm bước đếm là ra số tiếp theo.',
     lookDiv: 'Lấy tất cả chia cho số ở mỗi phần. Số dư luôn bé hơn số chia.',
-    planFloor: 'Thương là số hộp xếp đầy. Số dư là số còn thừa.',
+    planFloor: 'Thương là số phần chia được. Số dư là số còn thừa.',
     planCeil: 'Còn thừa dù chỉ một bạn thì cũng cần thêm một xe nữa đấy!',
     lookUnknown: 'Muốn tìm thừa số, lấy tích chia cho thừa số kia.',
     planUnknown: 'Thử lại nhé: thay số vừa tìm vào dấu ?, xem hai bên có bằng nhau không.',
@@ -112,7 +112,7 @@ export const trr = defineStrings('reasoningRound', {
     planPattern: 'Add the step to the number before to get the next one.',
     lookDiv:
       'Share equally: divide the whole by the size of each part. The remainder is always smaller than the divisor.',
-    planFloor: 'The quotient is the number of full boxes. The remainder is what is left.',
+    planFloor: 'The quotient is the number of full parts. The remainder is what is left.',
     planCeil: 'Even one child left over needs one more car!',
     lookUnknown: 'The missing factor = the product divided by the other factor.',
     planUnknown: 'Check: put your number in place of ? and see if both sides match.',

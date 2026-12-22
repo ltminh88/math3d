@@ -1,10 +1,14 @@
 /* The old levels' reasoning round panel (phase 04): the levels' glass panel look, beside the
-   scene on wide screens, a bottom sheet in portrait (phones, tablet portrait). Step kit targets
-   stay >= 48 px; the panel scrolls when the steps grow. */
+   scene on wide screens. Phones and tablets: reasoning-round-compact.css. The hint button stands
+   beside the first two lines, so it takes no row of its own from the story and the steps. Step
+   kit targets stay >= 48 px; the panel scrolls when the steps grow. */
 .reasoning-round {
   position: absolute;
   top: max(16px, env(safe-area-inset-top));
   right: max(16px, env(safe-area-inset-right));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
   width: min(420px, 44vw);
   max-height: calc(100% - 32px);
   overflow-y: auto;
@@ -13,8 +17,17 @@
   background: var(--glass-strong);
 }
 
-.reasoning-round__eyebrow {
+.reasoning-round > * {
+  grid-column: 1 / -1;
+}
+
+.reasoning-round > :is(.reasoning-round__eyebrow, .reasoning-round__badge) {
+  grid-column: 1;
+}
+
+.reasoning-round .reasoning-round__eyebrow {
   margin: 0 0 4px;
+  font-size: 13px;
 }
 
 .reasoning-round__badge {
@@ -28,17 +41,44 @@
   line-height: 1.3;
 }
 
-.reasoning-round__hint {
+.reasoning-round > .reasoning-round__hint {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
   min-height: 48px;
-  margin-bottom: 10px;
+  margin: 0;
+  padding-block: 6px;
 }
 
 .reasoning-round__hint.offer {
   outline: 3px solid var(--accent, #f5b942);
 }
 
+/* Solved: nothing left to hint at, and the reward pops up in that corner. */
+.reasoning-round--done > .reasoning-round__hint {
+  display: none;
+}
+
 .reasoning-round__hint-area {
   margin-bottom: 10px;
+}
+
+/* An answered step gives its room to the next one: smaller, its answer after the question. */
+.reasoning-round .kit-step--done {
+  font-size: 0.88em;
+}
+
+.reasoning-round .kit-step--done .kit-step__prompt {
+  display: inline;
+}
+
+.reasoning-round .kit-step--done .kit-step__answer {
+  display: inline-block;
+  margin: 0 0 0 8px;
+}
+
+/* The panel's own padding closes the box: the paragraph's margin below it is wasted height. */
+.reasoning-round .feedback {
+  margin-bottom: 0;
 }
 
 .reasoning-round .feedback:empty {
@@ -50,14 +90,7 @@
   margin-top: 10px;
 }
 
-@media (max-aspect-ratio: 21 / 20) {
-  .reasoning-round {
-    top: auto;
-    left: 12px;
-    right: 12px;
-    bottom: max(12px, env(safe-area-inset-bottom));
-    width: auto;
-    max-height: 62%;
-    padding: 12px 14px;
-  }
+/* The panel clips what rises above its top edge. */
+.reasoning-round .reward-pop {
+  top: 8px;
 }
