@@ -115,8 +115,8 @@
     grid-template-areas: "title card" "scene card" "feedback card" ". card" "hintbtn card" "hint hint" "next next";
   }
   .level-layer :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel) > .hint-area {
-    margin-top: 4px;
-    padding-block: 4px;
+    margin-top: 2px;
+    padding-block: 3px;
   }
   /* Sharing out in the forest: the other things to tap stand right under the keys, beside the sum
      and its hint. */

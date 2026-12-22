@@ -81,6 +81,7 @@
       align-self: center;
       margin: 0;
       padding-right: 80px;
+      line-height: 1.2;
       text-align: left;
     }
     & :is(.workshop-hint-button, .market-hint-button, .numberfort-hint-button) {
