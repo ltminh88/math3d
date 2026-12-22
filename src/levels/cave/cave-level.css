@@ -1,5 +1,16 @@
 /* Cave level HUD: recovered tokens (--ink, --paper, --gold, fonts), glass panels, and the cave's
    crystal blue for the chamber counter. The step card's widgets come from the kit (step-kit.css). */
+
+/* The scene is nearly black: half-clear cream turns grey over it and the green text fades.
+   The cards of this level are almost solid instead. */
+.level-layer:has(.cave-panel) {
+  --glass: rgb(255 252 240 / 94%);
+  --glass-strong: rgb(255 252 240 / 94%);
+}
+.level-layer:has(.cave-panel) .level-leave {
+  background: var(--glass);
+}
+
 .cave-guide {
   position: absolute;
   top: max(16px, env(safe-area-inset-top));
