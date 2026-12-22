@@ -23,6 +23,9 @@ const FRAMES = [
   { width: 360, height: 740 },
   { width: 740, height: 360 },
   { width: 412, height: 839 },
+  { width: 1194, height: 834 },
+  { width: 1280, height: 720 },
+  { width: 834, height: 1194 },
 ] as const;
 const HOME = FRAMES[4];
 
@@ -45,7 +48,29 @@ async function measure(page: Page) {
       .map((el) => el.getBoundingClientRect())
       .filter((r) => r.height > 0 && (r.top < frame.top - 1 || r.bottom > frame.bottom + 1)).length;
     const steps = content.querySelector('.daily-steps') as HTMLElement | null;
+    // The pinned close button floats over the content's top corner: no
+    // button inside may slide under it, or a tap meant for that button
+    // closes the dialog instead.
+    const close = (document.getElementById('close-dialog') as HTMLElement).getBoundingClientRect();
+    const underClose = [...content.querySelectorAll('button')]
+      .map((b) => b.getBoundingClientRect())
+      .filter(
+        (r) =>
+          r.width > 0 &&
+          r.height > 0 &&
+          r.left < close.right &&
+          r.right > close.left &&
+          r.top < close.bottom &&
+          r.bottom > close.top,
+      ).length;
+    // Drawn pictures and emoji share one size, so a child can tell every
+    // picture apart; short landscape frames keep the smaller board.
+    const pictureHeights = [
+      ...content.querySelectorAll('.english-picture-emoji, .english-picture-img'),
+    ].map((el) => el.getBoundingClientRect().height);
     return {
+      underClose,
+      smallestPicture: pictureHeights.length > 0 ? Math.min(...pictureHeights) : 0,
       overflowY: content.scrollHeight - content.clientHeight,
       itemOverflowY:
         steps && /auto|scroll/.test(getComputedStyle(steps).overflowY)
@@ -68,6 +93,11 @@ async function checkFrames(page: Page, state: string, failures: string[]): Promi
     if (m.small > 0) failures.push(`${at}: ${m.small} buttons under 44 px`);
     if (m.tinyText > 0) failures.push(`${at}: ${m.tinyText} texts under 13 px`);
     if (m.cut > 0) failures.push(`${at}: check, feedback or footer cut off`);
+    if (m.underClose > 0) failures.push(`${at}: ${m.underClose} buttons under the close button`);
+    const pictureFloor = frame.height > 520 ? 47 : 39;
+    if (m.smallestPicture < pictureFloor) {
+      failures.push(`${at}: smallest picture ${m.smallestPicture} px under ${pictureFloor} px`);
+    }
   }
   await page.setViewportSize(HOME);
 }
