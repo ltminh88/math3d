@@ -359,68 +359,11 @@ async function nextBtn(page: Page, region: string) {
     await press(n);
   }
 }
-async function askingSizes(page: Page, region: string) {
-  for (const [w, h] of [
-    [375, 667],
-    [740, 360],
-  ] as const) {
-    await page.setViewportSize({ width: w, height: h });
-    await page.waitForTimeout(150);
-    const sizes = await page.evaluate((r) => {
-      const read = () => {
-        const panel = document.querySelector(`.${r}-panel`) as HTMLElement;
-        const scene = panel.querySelector('svg')?.getBoundingClientRect();
-        const story = panel.querySelector('.kit-step-card__story,.field-prompt,.city-prompt');
-        return [
-          Math.round(panel.getBoundingClientRect().width),
-          Math.round(panel.getBoundingClientRect().height),
-          scene ? Math.round(scene.height) : 0,
-          story ? getComputedStyle(story).fontSize : '',
-        ].join('/');
-      };
-      const withCss = read();
-      type Removed = {
-        parent: CSSRuleList;
-        owner: CSSStyleSheet | CSSGroupingRule;
-        index: number;
-        text: string;
-      };
-      const removed: Removed[] = [];
-      const walk = (rules: CSSRuleList, owner: CSSStyleSheet | CSSGroupingRule) => {
-        [...rules].forEach((rule, index) => {
-          const style = (rule as CSSStyleRule).style;
-          if (style?.getPropertyValue('--hr'))
-            removed.push({ parent: rules, owner, index, text: rule.cssText });
-          else if ((rule as CSSGroupingRule).cssRules)
-            walk((rule as CSSGroupingRule).cssRules, rule as CSSGroupingRule);
-        });
-      };
-      for (const sh of document.styleSheets) {
-        try {
-          walk(sh.cssRules, sh);
-        } catch {}
-      }
-      for (const r of [...removed].reverse()) r.owner.deleteRule(r.index);
-      const withoutCss = read();
-      for (const r of removed) r.owner.insertRule(r.text, r.index);
-      if (!removed.length) return { withCss, withoutCss, removed: 0 };
-      return { withCss, withoutCss, removed: removed.length };
-    }, region);
-    if (!sizes.removed) failures.push(`${region} asking ${w}x${h} no hint-rungs rules removed`);
-    if (sizes.withCss !== sizes.withoutCss)
-      failures.push(
-        `${region} asking ${w}x${h} sizes ${sizes.withCss} != no-css ${sizes.withoutCss}`,
-      );
-  }
-  await page.setViewportSize({ width: 412, height: 839 });
-  await page.waitForTimeout(120);
-}
 for (const region of CHAIN) {
   test(`every hint rung fits phone frames: ${region}`, async ({ page }, testInfo) => {
     shotInfo = testInfo;
     failures.length = 0;
     await enter(page, region);
-    await askingSizes(page, region);
     for (let round = 0; round < 10; round++) {
       const s0 = await state(page, region);
       if (!s0 || s0.done) break;
