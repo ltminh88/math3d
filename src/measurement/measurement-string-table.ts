@@ -68,7 +68,7 @@ const vi = {
   askTempHotColdDiff: 'Nơi nóng nhất và nơi lạnh nhất chênh nhau bao nhiêu độ C?',
   tempHotDiff: 'Nhiệt độ buổi trưa ở ba nơi:',
   tempDropCompare:
-    'Nhiệt kế A và B đo ở {x}: buổi trưa {a}°C, buổi tối {b}°C. Nhiệt kế C và D đo ở {y}: buổi trưa {c}°C, buổi tối {d}°C.',
+    'Ở {x}: A buổi trưa {a}°C, B buổi tối {b}°C. Ở {y}: C buổi trưa {c}°C, D buổi tối {d}°C.',
   askBiggerDrop: 'Nơi nào lạnh đi nhiều hơn?',
   askDropDiff: 'Hai nơi giảm nhiệt độ chênh nhau bao nhiêu độ C?',
   sameDrop: 'Giảm bằng nhau',
@@ -158,7 +158,7 @@ const en: Record<keyof typeof vi, string> = {
   askTempHotColdDiff: 'How many degrees Celsius apart are the hottest and coldest places?',
   tempHotDiff: 'Midday temperatures in three places:',
   tempDropCompare:
-    'Thermometers A and B are in {x}: {a}°C at noon, {b}°C in the evening. Thermometers C and D are in {y}: {c}°C at noon, {d}°C in the evening.',
+    'In {x}, A shows {a}°C at noon and B {b}°C in the evening. In {y}, C shows {c}°C at noon and D {d}°C in the evening.',
   askBiggerDrop: 'Which place cooled down more?',
   askDropDiff: 'How many degrees Celsius apart are the two temperature drops?',
   sameDrop: 'Same drop',

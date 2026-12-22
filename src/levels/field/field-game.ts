@@ -34,6 +34,8 @@ export function createFieldGame({ ctx, view, hud, labels, diorama, planting }: F
   let grid = model.createGrid(1, 1);
   let focus: model.GridCell | null = null;
   let widget: AnswerWidget | undefined;
+  /** The sentence on show, so opening a hint can cut its spent offer of the hint button. */
+  let feedback = '';
   let startedAt = performance.now();
   /** Bumped when a round starts or the run ends: a plot turn begun before then is stale. */
   let serial = 0;
@@ -90,6 +92,7 @@ export function createFieldGame({ ctx, view, hud, labels, diorama, planting }: F
 
   function askAnswer(): void {
     phase = 'answer';
+    feedback = '';
     hud.setFeedback('', '');
     planting.disable();
     clearFocus();
@@ -108,7 +111,9 @@ export function createFieldGame({ ctx, view, hud, labels, diorama, planting }: F
     if (phase !== 'answer') return;
     state = result.state;
     if (result.verdict === 'wrong') {
-      hud.setFeedback(tf('wrong'), 'gentle');
+      // The offer of the hint button only stands while no hint is open.
+      feedback = tf(state.hint.rung > 0 ? 'wrongUnderHint' : 'wrong');
+      hud.setFeedback(feedback, 'gentle');
       widget?.mark(null);
       widget?.setDisabled(false);
       return;
@@ -156,6 +161,10 @@ export function createFieldGame({ ctx, view, hud, labels, diorama, planting }: F
   function hint(): void {
     if (phase !== 'answer') return;
     state = showRoundHint({ ctx, view, hud, labels, rotate }, state, grid);
+    if (feedback === tf('wrong')) {
+      feedback = tf('wrongUnderHint');
+      hud.setFeedback(feedback, 'gentle');
+    }
   }
 
   function plant(next: model.PlantingGrid): void {
