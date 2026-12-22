@@ -73,7 +73,25 @@ async function measure(page: Page) {
       ).length;
     const pad = content.querySelector('.trace-pad') as HTMLElement;
     const svg = content.querySelector('.trace-pad__svg') as HTMLElement;
+    // The start dots are 44 px touch targets: two of them overlapping
+    // would make the lower one untappable.
+    const dots = [...content.querySelectorAll('[data-trace-dot]')].map((d) =>
+      d.getBoundingClientRect(),
+    );
+    let dotOverlap = 0;
+    for (let i = 0; i < dots.length; i++) {
+      for (let j = i + 1; j < dots.length; j++) {
+        const a = dots[i];
+        const b = dots[j];
+        if (!a || !b) continue;
+        if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) {
+          dotOverlap++;
+        }
+      }
+    }
     return {
+      padWidth: pad.getBoundingClientRect().width,
+      dotOverlap,
       underClose,
       overflowY: content.scrollHeight - content.clientHeight,
       itemOverflowY:
@@ -100,6 +118,10 @@ async function checkFrames(page: Page, state: string, failures: string[]): Promi
     if (m.tinyText > 0) failures.push(`${at}: ${m.tinyText} texts under 13 px`);
     if (m.cut > 0) failures.push(`${at}: pad, feedback, footer or next cut off`);
     if (m.underClose > 0) failures.push(`${at}: ${m.underClose} buttons under the close button`);
+    // The pad keeps its 280 px floor on phones: the tracing tolerance
+    // is a fixed share of the pad, so a smaller pad is a harder trace.
+    if (m.padWidth < 280) failures.push(`${at}: trace pad ${Math.round(m.padWidth)} px < 280`);
+    if (m.dotOverlap > 0) failures.push(`${at}: ${m.dotOverlap} start dots overlap`);
     if (m.padTouchAction !== 'none' || m.svgTouchAction !== 'none') {
       failures.push(`${at}: tracing swipe can scroll (touch-action ${m.padTouchAction})`);
     }

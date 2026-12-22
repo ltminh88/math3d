@@ -1,18 +1,70 @@
-/* Trace-letter in the dialog on landscape phones: the pad is square
-   and sized by its column, so at 740x360 it stood 436 px tall in a
-   227 px item area and the area scrolled 209 px (253 px once
-   answered, when the feedback line and Next button take their
-   share). A tracing swipe then scrolls instead of tracing. Cap the
-   pad by the frame height the answered state leaves — 180 px at
-   360 px tall — and drop the 280 px floor that held it there; the
-   start dots stay 44 px. The listen button carries an emoji, so it
-   keeps the 45 px floor. Taller frames keep the roomy pad. */
+/* Trace-letter in the dialog on landscape phones: the pad keeps its
+   280 px floor — the tracing tolerance is a fixed share of the pad,
+   so shrinking it makes the trace harder than a fingertip allows.
+   Instead the dialog goes two-column for this kind only: title, cue,
+   listen, gloss, hint, feedback, footer and Next stack on the left
+   (display: contents lifts them out of the steps/widget wrappers into
+   the dialog grid), and the pad takes the right column at nearly the
+   full frame height — 316 px at 740x360, where the two start dots
+   also clear each other. The right margin keeps the pad out from
+   under the pinned close button. Taller frames keep the roomy pad. */
 @media (max-height: 520px) {
-  #dialog-content .english-widget[data-kind="trace-letter"] .trace-pad {
-    width: min(100%, 460px, calc(100dvh - 180px));
-    min-width: 0;
+  #dialog-content:has(> .daily-steps .english-widget[data-kind="trace-letter"]) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: repeat(9, auto);
   }
-  #dialog-content .english-widget[data-kind="trace-letter"] .english-listen {
+  #dialog-content:has(> .daily-steps .english-widget[data-kind="trace-letter"]) > .daily-steps,
+  #dialog-content .english-widget[data-kind="trace-letter"] {
+    display: contents;
+  }
+  #dialog-content:has(> .daily-steps .english-widget[data-kind="trace-letter"]) > #dialog-title {
+    grid-column: 1;
+    grid-row: 1;
+    margin-right: 0;
+  }
+  #dialog-content:has(> .daily-steps .english-widget[data-kind="trace-letter"]) .daily-note {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #dialog-content .english-widget[data-kind="trace-letter"] > .english-cue {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  #dialog-content .english-widget[data-kind="trace-letter"] > .english-listen {
+    grid-column: 1;
+    grid-row: 4;
+    justify-self: start;
     min-height: 45px;
+  }
+  #dialog-content .english-widget[data-kind="trace-letter"] > .english-widget__body {
+    grid-column: 2;
+    grid-row: 1 / span 9;
+    margin-right: 48px;
+  }
+  #dialog-content .english-widget[data-kind="trace-letter"] > .english-gloss {
+    grid-column: 1;
+    grid-row: 5;
+  }
+  #dialog-content:has(> .daily-steps .english-widget[data-kind="trace-letter"]) .daily-hint-area {
+    grid-column: 1;
+    grid-row: 6;
+  }
+  #dialog-content:has(> .daily-steps .english-widget[data-kind="trace-letter"]) .feedback {
+    grid-column: 1;
+    grid-row: 7;
+  }
+  #dialog-content:has(> .daily-steps .english-widget[data-kind="trace-letter"]) .daily-footer {
+    grid-column: 1;
+    grid-row: 8;
+    justify-content: flex-start;
+  }
+  #dialog-content:has(> .daily-steps .english-widget[data-kind="trace-letter"]) .daily-next {
+    grid-column: 1;
+    grid-row: 9;
+    width: auto;
+    justify-self: start;
+  }
+  #dialog-content .english-widget[data-kind="trace-letter"] .trace-pad {
+    width: min(460px, calc(100dvh - 44px));
   }
 }
