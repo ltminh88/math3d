@@ -74,6 +74,13 @@ export function mountReasoningRound(o: ReasoningRoundPanelOptions): ReasoningRou
     o.announce(text);
   };
 
+  /** A new step: the hint on show spoke of the last one, so it goes; the button is back. */
+  function clearHint(): void {
+    hintArea.hidden = true;
+    hintButton.classList.remove('offer');
+    hintButton.disabled = !flow.canHint;
+  }
+
   function finish(outcome: QuestionOutcome, solved: boolean): void {
     const steps = playableSteps(o.plan.item).length;
     while (card.currentStep() < steps) card.reveal();
@@ -96,6 +103,7 @@ export function mountReasoningRound(o: ReasoningRoundPanelOptions): ReasoningRou
     onAnswer: (event) => {
       const result = flow.answer(event);
       if (result.verdict === 'step') {
+        clearHint();
         say(trr('stepRight'), 'success');
         o.audio.tone(698, 0.12);
       } else if (result.verdict === 'wrong') {
@@ -119,8 +127,8 @@ export function mountReasoningRound(o: ReasoningRoundPanelOptions): ReasoningRou
       else if (result.verdict === 'revealed') {
         // Third miss on this step: its answer is shown, the next step gets three fresh tries.
         card.reveal();
+        clearHint();
         say(trr('revealed'), 'gentle');
-        hintButton.classList.remove('offer');
         o.audio.hint();
       }
     },
