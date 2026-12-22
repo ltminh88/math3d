@@ -47,6 +47,7 @@ function faults(state: SweepRecord, room: number): string[] {
   if (state.clipped || state.covered) found.push(`cut or covered (${state.sample})`);
   if (state.smallButtons) found.push(`button under 44 px (${state.sample})`);
   if (state.pic && state.pic < PICTURE_LEAST) found.push(`picture ${state.pic} px high`);
+  if (state.pic && state.brokenAnswers) found.push(`${state.brokenAnswers} answers broken in two`);
   return found;
 }
 

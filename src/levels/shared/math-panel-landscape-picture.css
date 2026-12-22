@@ -17,6 +17,18 @@
     grid-template-rows: minmax(45px, auto) auto minmax(min-content, 1fr) auto auto;
     grid-template-areas: "title steps" "scene steps" "scene hint" "story hint" "feedback hint";
 
+    /* Long answers ("1 giờ kém 15 phút", "600 + 60 + 5") stand one to a row, or they break in
+       two; so does the last of three. */
+    &:has(.kit-choices--long) {
+      grid-template-columns: minmax(0, 1fr) 236px;
+    }
+    & .kit-step-card .kit-choices--long {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .kit-choices button:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
     /* Five keys in a row; the number typed takes three places of the first row. */
     &:has(.kit-step--number, .kit-step-card:not([data-steps="1"])) {
       grid-template-columns: minmax(0, 1fr) 236px;

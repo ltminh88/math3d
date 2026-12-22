@@ -20,6 +20,8 @@ export interface SweepMeasure {
   picText: number;
   /** Pairs of parts (words, picture, keys, hint, remark, way on) lying on top of each other. */
   overlaps: number;
+  /** Answers to choose from that break in two lines. */
+  brokenAnswers: number;
 }
 
 export interface SweepRecord extends SweepMeasure {
@@ -48,6 +50,7 @@ export function measurePanelInPage(level: string): SweepMeasure {
     pic: 0,
     picText: 0,
     overlaps: 0,
+    brokenAnswers: 0,
   };
   if (!panel) return empty;
   const visible = (el: Element): DOMRect | null => {
@@ -168,6 +171,13 @@ export function measurePanelInPage(level: string): SweepMeasure {
       }
     }
   });
+  let brokenAnswers = 0;
+  for (const answer of panel.querySelectorAll('.kit-choices button')) {
+    const range = document.createRange();
+    range.selectNodeContents(answer);
+    const lines = [...range.getClientRects()].filter((r) => r.width > 1);
+    if (new Set(lines.map((r) => Math.round(r.top / 6))).size > 1) brokenAnswers += 1;
+  }
   const sight = (selector: string): boolean | null => {
     const el = document.querySelector(selector);
     if (!el) return null;
@@ -192,6 +202,7 @@ export function measurePanelInPage(level: string): SweepMeasure {
     pic: Math.round(pic),
     picText: Math.round(picText * 10) / 10,
     overlaps,
+    brokenAnswers,
   };
 }
 
