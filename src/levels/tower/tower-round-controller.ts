@@ -103,6 +103,7 @@ export class TowerRoundController {
       const confirming = fixing && step.answer === true;
       if (fixing)
         this.panel.prompt.textContent = this.ts(confirming ? 'promptConfirm' : 'promptFix');
+        this.panel.say(this.ts(confirming ? 'guideConfirm' : 'guideFix'));
       else this.card.setActive(this.flow.stepIndex);
       this.panel.showInput(next);
       this.panel.clearHint();

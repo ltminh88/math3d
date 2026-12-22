@@ -10,15 +10,15 @@ const define = (defineFn: typeof defineStrings) =>
       title: 'Thành Phố Con Số',
       intro: 'Bác đưa thư làm lẫn hết gói hàng rồi! Mình cùng giúp bác giao đúng nhà nhé.',
       round: 'Lượt {n}/{total}',
-      reasoningLine: 'Gói hàng cuối là một câu đố của bác bưu tá. Bạn thử sức nhé!',
-      reasoningTitle: 'Câu đố của bác bưu tá',
+      reasoningLine: 'Gói hàng cuối là một câu đố của bác đưa thư. Bạn thử sức nhé!',
+      reasoningTitle: 'Câu đố của bác đưa thư',
       deliverPrompt: 'Gói hàng {t} × {m} giao đến nhà số mấy?',
       windowsPrompt: 'Tòa nhà có {m} tầng, mỗi tầng {t} cửa sổ. Có tất cả bao nhiêu cửa sổ?',
       reversePrompt: 'Nhà số {p} đang chờ gói hàng. Gói nào là của nhà này?',
       deliverGuide:
         'Bấm gói hàng rồi bấm vào nhà, hoặc kéo gói sang. Chọn số nhà ở bảng cũng được.',
       windowsGuide: 'Mất điện rồi! Bấm vào từng tầng để bật đèn, rồi đếm cửa sổ nhé.',
-      reverseGuide: 'Tìm phép nhân có kết quả bằng số nhà nhé.',
+      reverseGuide: 'Bấm gói có phép nhân bằng số nhà nhé.',
       lightFloor: 'Bật đèn một tầng',
       litCount: '{floors}/{total} tầng sáng',
       house: 'Nhà số {n}',
@@ -46,7 +46,7 @@ const define = (defineFn: typeof defineStrings) =>
       hintReverse1: 'Gói nào nhân ra đúng {p}? Bạn tính thử từng gói nhé!',
       hintReverseCompare:
         'Tính từng gói rồi so với {p}: lớn hơn {p} là quá, nhỏ hơn {p} là chưa tới.',
-      hintReverseRuleOut: 'Thử gói {label} nhé: {label} = {value}, không phải {p}.',
+      hintReverseRuleOut: 'Gói {label} không phải của nhà này: {label} = {value}, không phải {p}.',
       hintReverseDivide: 'Nhớ phép chia nhé: {p} : {t} = ? Gói đúng là {t} nhân với số đó.',
       doneTitle: 'Thành phố sáng đèn rồi!',
       doneLine: 'Gói hàng nào cũng đến đúng nhà. Cảm ơn bạn đã giúp bác đưa thư!',
@@ -57,7 +57,7 @@ const define = (defineFn: typeof defineStrings) =>
       zoomIn: 'Phóng to',
       zoomOut: 'Thu nhỏ',
       backToGate: 'Về cổng',
-      keysHelp: 'Mũi tên chọn gói hàng hoặc tầng, Enter để đặt. Phím 1–4 chọn nhà, H xem gợi ý.',
+      keysHelp: 'Mũi tên di chuyển lựa chọn. Phím số chọn thẻ hoặc nhập đáp án. Enter xác nhận, H xem gợi ý.',
       reward: '+{xp} XP',
     },
     en: {
@@ -73,7 +73,7 @@ const define = (defineFn: typeof defineStrings) =>
       deliverGuide:
         'Tap the parcel, then a house, or drag it over. You can also pick a house number.',
       windowsGuide: 'The power is out! Tap each floor to light it, then count the windows.',
-      reverseGuide: 'Find the multiplication that equals the house number.',
+      reverseGuide: 'Tap the parcel whose multiplication equals the house number.',
       lightFloor: 'Light one floor',
       litCount: '{floors}/{total} floors lit',
       house: 'House {n}',
@@ -95,13 +95,13 @@ const define = (defineFn: typeof defineStrings) =>
       hintCount: 'Count by {t}, {m} times: {steps}',
       hintCommute: 'Swap the numbers: {t} × {m} = {m} × {t}. The {m} table is easier!',
       hintNearSquare: '{t} × {m} = {s} × {s} + {s}. And {s} × {s} = {square}.',
-      hintFive: 'Start from {a} × 5 = {five}. Add {n} more {a}s to get {a} × {b}.',
+      hintFive: 'Start from {a} × 5 = {five}. Add {n} × {a} to get {a} × {b}.',
       hintTen:
         'Use 10: {a} × 10 = {ten}. Take away {back} times {a} (that is {minus}) to get {a} × {b}.',
       hintReverse1: 'Which parcel makes exactly {p}? Work out each one!',
       hintReverseCompare:
-        'Work out each parcel and compare with {p}: bigger is too much, smaller is not enough.',
-      hintReverseRuleOut: 'Try parcel {label}: {label} = {value}, not {p}.',
+        'Work out each parcel: over {p} is too much, under {p} is not enough.',
+      hintReverseRuleOut: 'Parcel {label} is not for this house: {label} = {value}, not {p}.',
       hintReverseDivide: 'Think division: {p} ÷ {t} = ? The right parcel is {t} times that number.',
       doneTitle: 'The city lights are on!',
       doneLine: 'Every parcel reached the right house. Thank you for helping the postman!',
@@ -113,7 +113,7 @@ const define = (defineFn: typeof defineStrings) =>
       zoomOut: 'Zoom out',
       backToGate: 'Back to the gate',
       keysHelp:
-        'Arrow keys pick the parcel or a floor, Enter places it. Keys 1–4 pick a house, H for a hint.',
+        'Arrow keys move the choice. Number keys pick a card or enter an answer. Enter confirms; H shows a hint.',
       reward: '+{xp} XP',
     },
   });
