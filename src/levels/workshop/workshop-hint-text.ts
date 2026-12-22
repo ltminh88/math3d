@@ -2,6 +2,7 @@
 // one guard on rung 3. Both places that show measurement hints — the
 // workshop level and the reasoning round's dialog — go through here, so the
 // guard covers both.
+import { formatDigitRuns } from '../../numbers/numbers-format';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { PromptRef, ReasoningStep } from '../../reasoning/reasoning-types';
 import { type WorkshopHintItem, workshopHint } from './workshop-hints';
@@ -37,7 +38,7 @@ export function workshopHintText(
   stepIndex: number,
   render: (ref: PromptRef) => string,
 ): string {
-  const text = (r: number) => render(workshopHint(item, r, stepIndex));
+  const text = (r: number) => formatDigitRuns(render(workshopHint(item, r, stepIndex)));
   if (rung !== 3) return text(rung);
   const step = playableSteps(item)[stepIndex];
   const answer = stepAnswer(step);
@@ -45,5 +46,5 @@ export function workshopHintText(
   if (answer === undefined || !Number.isInteger(answer)) return partial;
   if (!numbersIn(partial).includes(answer)) return partial;
   const words = step && stepInWords(step.prompt.key);
-  return words ? render(words) : text(2);
+  return words ? formatDigitRuns(render(words)) : text(2);
 }

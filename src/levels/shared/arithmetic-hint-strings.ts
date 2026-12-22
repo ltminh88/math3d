@@ -7,8 +7,8 @@ export const ARITHMETIC_HINT_STRINGS = {
   vi: {
     lookColumnAdd: 'Đặt tính thẳng cột. Cộng từ hàng đơn vị, đủ 10 thì nhớ 1 sang trái.',
     planColumnAdd: 'Cộng từng cột từ phải sang trái. Nhớ cộng cả số nhớ vào cột sau nhé.',
-    lookColumnSub: 'Đặt tính thẳng cột. Trừ từ hàng đơn vị, không đủ thì mượn 1 ở hàng bên trái.',
-    planColumnSub: 'Trừ từng cột từ phải sang trái. Mượn rồi thì hàng bên trái bớt 1 nhé.',
+    lookColumnSub: 'Đặt tính thẳng cột. Trừ từ hàng đơn vị, không đủ thì vay 1 ở hàng bên trái.',
+    planColumnSub: 'Trừ từng cột từ phải sang trái. Vay rồi thì hàng bên trái bớt 1 nhé.',
     lookCarry: 'Cột này cộng lại có đủ 10 không? Đủ 10 thì nhớ 1 sang trái.',
     planCarry: 'Cộng hai chữ số ở cột này trước, rồi xem có đủ 10 để nhớ không nhé.',
     lookBorrow: 'Số đầu có đủ để trừ không? Không đủ thì phải vay 1 ở hàng bên trái.',
@@ -17,7 +17,8 @@ export const ARITHMETIC_HINT_STRINGS = {
     planColumnDigitAdd: 'Tổng từ 10 trở lên thì viết chữ số cuối của tổng, còn 1 nhớ sang trái.',
     lookColumnDigitSub:
       'Chỉ tính ở hàng này. Nếu có ba số, số 1 ở giữa là 1 đã cho hàng bên phải vay.',
-    planColumnDigitSub: 'Trừ lần lượt từ trái sang phải, rồi viết kết quả vào hàng này nhé.',
+    planColumnDigitSub: 'Lấy số trên trừ số dưới, rồi viết kết quả thẳng hàng này nhé.',
+    planColumnDigitSubLent: 'Trừ phần đã cho vay trước, rồi trừ tiếp số cuối nhé.',
     lookMentalRound: 'Số tròn chục, tròn trăm thì tính theo chục, theo trăm như số bé nhé.',
     planMentalRound: 'Che ở mỗi số cùng bấy nhiêu chữ số 0, tính xong viết lại đủ nhé.',
     lookMentalMul: 'Nhân với số tròn chục, tròn trăm: nhân phần đầu trước nhé.',
@@ -95,7 +96,7 @@ export const ARITHMETIC_HINT_STRINGS = {
     planBracket: 'Số trong ngoặc là số tròn nghìn: tính theo nghìn cho nhanh nhé.',
     lookThreeAdd: 'Cộng ba số: cộng hai số đầu trước, rồi cộng số còn lại nhé.',
     lookThreeSub: 'Trừ lần lượt: số đầu trừ số thứ hai, rồi trừ tiếp số thứ ba nhé.',
-    planThreeCalc: 'Đặt tính thẳng cột, tính từ hàng đơn vị, nhớ hoặc mượn cho đúng nhé.',
+    planThreeCalc: 'Đặt tính thẳng cột, tính từ hàng đơn vị, nhớ hoặc vay cho đúng nhé.',
   },
   en: {
     lookColumnAdd: 'Line the columns up. Add from the ones; 10 or more, carry 1 left.',
@@ -110,7 +111,9 @@ export const ARITHMETIC_HINT_STRINGS = {
       'Only this column. With three numbers, the last 1 is the carry from the right.',
     planColumnDigitAdd: 'If the total is 10 or more, write its last digit and carry 1 left.',
     lookColumnDigitSub: 'Only this column. With three numbers, the middle 1 was lent to the right.',
-    planColumnDigitSub: 'Subtract left to right, then write the result in this column.',
+    planColumnDigitSub:
+      'Take the bottom number from the top one, then write the result in this column.',
+    planColumnDigitSubLent: 'Take away what you lent first, then the last number.',
     lookMentalRound: 'Round tens and hundreds work like small numbers, in tens or hundreds.',
     planMentalRound: 'Cover the same number of 0s in each number, then write them back.',
     lookMentalMul: 'Times a round ten or hundred: multiply the front part first.',

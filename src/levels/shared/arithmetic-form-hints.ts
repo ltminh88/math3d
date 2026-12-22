@@ -90,10 +90,16 @@ export function arithmeticFormHint(item: PracticeItem, stepIndex: number): Arith
   if (ask === 'askCarry') return pair('lookCarry', 'planCarry');
   // “Viết chữ số nào?” is about this one column, carry or borrow included,
   // not about setting the whole calculation out.
-  if (ask.startsWith('columnDigit'))
-    return op === '−'
-      ? pair('lookColumnDigitSub', 'planColumnDigitSub')
-      : pair('lookColumnDigitAdd', 'planColumnDigitAdd');
+  if (ask.startsWith('columnDigit')) {
+    if (op !== '−') return pair('lookColumnDigitAdd', 'planColumnDigitAdd');
+    // "10 − 1 − 9": the middle 1 is what this column lent to the right, so
+    // the plan takes it away first; two numbers just subtract top minus bottom.
+    const text = String(playableSteps(item)[stepIndex]?.prompt.params?.text ?? '');
+    return pair(
+      'lookColumnDigitSub',
+      text.split('−').length > 2 ? 'planColumnDigitSubLent' : 'planColumnDigitSub',
+    );
+  }
   if (ask.startsWith('askBorrow')) return pair('lookBorrow', 'planBorrow');
   if (story === 'columnCalc') return column(op);
   if (story === 'mentalRoundCalc') return pair('lookMentalRound', 'planMentalRound');

@@ -19,7 +19,9 @@ function explainRemainderPick(ctx: WrongAnswerContext): WrongAnswerExplanation |
   if (!ctx.option || a === undefined || b === undefined) return null;
   const r = numParam(ctx.option.label.params, 'r');
   if (ctx.option.misconception === 'remainder-too-big' && r !== undefined)
-    return { key: 'remRemainderTooBig', params: { w: r, b } };
+    return r >= 3 * b
+      ? { key: 'remRemainderTooBigMany' }
+      : { key: 'remRemainderTooBig', params: { w: r, b } };
   if (ctx.option.misconception === 'dropped-zero') return { key: 'remQuotientZero' };
   return { key: 'remFallback', params: { a, b } };
 }
@@ -50,6 +52,8 @@ function explainRemainderDiv(ctx: WrongAnswerContext): WrongAnswerExplanation | 
   }
   if (ctx.stepIndex === 1) {
     // askRemainder: w >= b first (hard rule), then the quotient in the remainder box.
+    // At w >= 3b naming the numbers stops helping — keep dividing until smaller.
+    if (w >= 3 * b) return { key: 'remRemainderTooBigMany' };
     if (w >= b) return { key: 'remRemainderTooBig', params: { w, b } };
     if (w === q) return { key: 'remRemainderQuotient', params: { q, a, b } };
     return { key: 'remFallback', params: { a, b } };
@@ -74,7 +78,12 @@ function explainFloor(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
     const tag = ctx.option.misconception;
     const packed = ctx.item.work[0];
     const r = ctx.item.work[1];
-    if (tag === 'remainder-too-big') return { key: 'remFloorPickTooBig' };
+    if (tag === 'remainder-too-big') {
+      const labelR = numParam(ctx.option.label.params, 'r');
+      return labelR !== undefined && (labelR > total || labelR >= 2 * per)
+        ? { key: 'remFloorLeftTooBigMany' }
+        : { key: 'remFloorPickTooBig' };
+    }
     if (tag === 'wrong-step') return { key: 'remFloorPickRemainderWrong', params: { total } };
     if (tag === 'near-miss' && packed !== undefined && r !== undefined) {
       const q = packed / per;
@@ -102,6 +111,9 @@ function explainFloor(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
     return { key: 'remFloorFallback', params: { per } };
   }
   // askLeft / askLeftCheck: the remainder must be smaller than the divisor.
+  // A leftover past the total, or at least two boxes' worth, is not fixed by
+  // packing one more box — recount the leftover instead.
+  if (w > total || w >= 2 * per) return { key: 'remFloorLeftTooBigMany' };
   if (w >= per) return { key: 'remFloorLeftTooBig', params: { w, per } };
   if (w === q) return { key: 'remFloorLeftQuotient' };
   return { key: 'remFloorFallback', params: { per } };

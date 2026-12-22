@@ -2,40 +2,41 @@
 // problem, chain and find-error matchers. Nothing on the item says where the carry
 // sits — it is re-derived from the operands. A wrong answer that matches the full
 // digit-by-digit "forgot the carry" / "no borrow" pattern (wrongAddByForgotCarry /
-// wrongSubByNoBorrow) — or is off by a power of ten while the operation really
-// carries/borrows — gets a NON-assertive check-form (R38, Q2): the same number
-// could be a slip, and a check reminder is never wrong. No pattern match → the
-// per-type fallback. Never a claim about a specific column beyond the check-form.
+// wrongSubByNoBorrow) — or is off by a power of ten next to a real carry/borrow —
+// gets a NON-assertive check-form (R38, Q2): the same number could be a slip, and
+// a check reminder is never wrong. A slip in a column no regroup touches falls
+// back instead of naming a column. No pattern match → the per-type fallback.
 
 import { wrongAddByForgotCarry, wrongSubByNoBorrow } from '../arithmetic/arithmetic-distractors';
-import { countAddCarries, countSubBorrows } from '../arithmetic/carry-count';
 import { renderNumbersPrompt } from '../numbers/numbers-strings';
 import type { WrongAnswerExplanation } from './wrong-answer-explanation';
 
 const PLACES = ['ones', 'tens', 'hundreds', 'thousands', 'tenThousands'] as const;
 
-/** First column (0 = ones) where adding a and b generates a carry, or undefined. */
-function firstCarryCol(a: number, b: number): number | undefined {
+const digitAt = (n: number, col: number): number => Math.floor(Math.abs(n) / 10 ** col) % 10;
+
+/** Columns (0 = ones) where adding a and b generates a carry. */
+function carryCols(a: number, b: number): number[] {
+  const out: number[] = [];
   let carry = 0;
   for (let col = 0; col < 6; col++) {
-    const da = Math.floor(a / 10 ** col) % 10;
-    const db = Math.floor(b / 10 ** col) % 10;
-    if (da + db + carry >= 10) return col;
-    carry = da + db + carry >= 10 ? 1 : 0;
+    const sum = digitAt(a, col) + digitAt(b, col) + carry;
+    if (sum >= 10) out.push(col);
+    carry = sum >= 10 ? 1 : 0;
   }
-  return undefined;
+  return out;
 }
 
-/** First column (0 = ones) where subtracting b from a borrows, or undefined. */
-function firstBorrowCol(a: number, b: number): number | undefined {
+/** Columns (0 = ones) where subtracting b from a borrows. */
+function borrowCols(a: number, b: number): number[] {
+  const out: number[] = [];
   let borrow = 0;
   for (let col = 0; col < 6; col++) {
-    const da = Math.floor(a / 10 ** col) % 10;
-    const db = Math.floor(b / 10 ** col) % 10;
-    if (da - borrow < db) return col;
-    borrow = da - borrow < db ? 1 : 0;
+    const needs = digitAt(a, col) - borrow < digitAt(b, col);
+    if (needs) out.push(col);
+    borrow = needs ? 1 : 0;
   }
-  return undefined;
+  return out;
 }
 
 /** The place name rendered in the current language ("chục"), or undefined past ten thousands. */
@@ -45,24 +46,16 @@ function renderPlace(col: number): string | undefined {
   return renderNumbersPrompt({ key: `item_${place}` });
 }
 
-/** |w − answer| is a power of ten ≥ 10 (a one-digit slip at some column). */
-function isPowerOfTenDiff(w: number, answer: number): boolean {
+/** The column a power-of-ten slip sits in, or undefined when the difference is
+ * not a power of ten ≥ 10. */
+function powerOfTenCol(w: number, answer: number): number | undefined {
   const d = Math.abs(w - answer);
   let p = 10;
-  while (p <= d) {
-    if (p === d) return true;
+  for (let col = 1; p <= d; col++) {
+    if (p === d) return col;
     p *= 10;
   }
-  return false;
-}
-
-/** The column to re-check, rendered in the current language ("chục"): for add, the
- * carried 1 lands in the next column; for sub, the borrow happens in the column
- * itself. Undefined past ten thousands (no place key). */
-function checkPlace(a: number, b: number, isAdd: boolean): string | undefined {
-  const col = isAdd ? firstCarryCol(a, b) : firstBorrowCol(a, b);
-  if (col === undefined) return undefined;
-  return renderPlace(isAdd ? col + 1 : col);
+  return undefined;
 }
 
 /** Shared diagnosis for one add/sub step. R38 (Q2): a wrong answer that matches
@@ -70,7 +63,9 @@ function checkPlace(a: number, b: number, isAdd: boolean): string | undefined {
  * NON-assertive check-form, not a claim that the child forgot the carry — the same
  * number could be a slip, and a check reminder is never wrong. The pattern check
  * still comes first: "no borrow" can coincide with the wrong-operation value
- * (100 − 59 = 41, but subtracting without borrowing gives 159 = 100 + 59). */
+ * (100 − 59 = 41, but subtracting without borrowing gives 159 = 100 + 59).
+ * `askedCol` is set on a one-digit column step: a two-digit answer, or a check
+ * that would name another column, gets the one-digit sentence instead. */
 export function explainCalcStep(
   a: number,
   b: number,
@@ -78,35 +73,45 @@ export function explainCalcStep(
   w: number,
   answer: number,
   opSymbol: string,
+  askedCol?: number,
 ): WrongAnswerExplanation {
   const fallback: WrongAnswerExplanation = {
     key: 'carryFallback',
     params: { a, op: opSymbol, b },
   };
-  if (isAdd) {
-    if (w === wrongAddByForgotCarry(a, b)) {
-      const place = checkPlace(a, b, true);
-      if (place === undefined) return fallback;
-      return { key: 'carryCheckAdd', params: { col: place } };
-    }
-    if (w === a - b) return { key: 'carryWrongOpAdd', params: { a, b } };
-    if (isPowerOfTenDiff(w, answer) && countAddCarries(a, b) > 0) {
-      const place = checkPlace(a, b, true);
-      if (place === undefined) return fallback;
-      return { key: 'carryCheckAdd', params: { col: place } };
-    }
-    return fallback;
-  }
-  if (w === wrongSubByNoBorrow(a, b)) {
-    const place = checkPlace(a, b, false);
+  if (askedCol !== undefined && w >= 10) return { key: 'digitStepOneColumn' };
+  const check = (col: number): WrongAnswerExplanation => {
+    if (askedCol !== undefined && col !== askedCol) return { key: 'digitStepOneColumn' };
+    const place = renderPlace(col);
     if (place === undefined) return fallback;
-    return { key: 'carryCheckSub', params: { col: place } };
+    return { key: isAdd ? 'carryCheckAdd' : 'carryCheckSub', params: { col: place } };
+  };
+  const regroups = isAdd ? carryCols(a, b) : borrowCols(a, b);
+  const pattern = isAdd ? w === wrongAddByForgotCarry(a, b) : w === wrongSubByNoBorrow(a, b);
+  if (pattern) {
+    // The first regroup: a carried 1 lands in the next column; a borrow
+    // happens in its own column.
+    const first = regroups[0];
+    return first === undefined ? fallback : check(isAdd ? first + 1 : first);
   }
-  if (w === a + b) return { key: 'carryWrongOpSub', params: { a, b } };
-  if (isPowerOfTenDiff(w, answer) && countSubBorrows(a, b) > 0) {
-    const place = checkPlace(a, b, false);
-    if (place === undefined) return fallback;
-    return { key: 'carryCheckSub', params: { col: place } };
+  if (isAdd ? w === a - b : w === a + b)
+    return { key: isAdd ? 'carryWrongOpAdd' : 'carryWrongOpSub', params: { a, b } };
+  const slipCol = powerOfTenCol(w, answer);
+  if (slipCol !== undefined) {
+    // Only blame the regroup when one sits next to the slipped column: a slip
+    // in a column no carry/borrow reaches is not a carry/borrow slip.
+    if (isAdd) {
+      // A carry into the slipped column, or out of it (the carried 1 lands
+      // one column up) — either way that landing column is the one to check.
+      if (regroups.includes(slipCol - 1)) return check(slipCol);
+      if (regroups.includes(slipCol)) return check(slipCol + 1);
+    } else if (regroups.includes(slipCol)) {
+      return check(slipCol);
+    } else if (regroups.includes(slipCol - 1)) {
+      // Borrowed from the slipped column: too big there means the lending
+      // column was not reduced; too small points back at the borrow itself.
+      return check(w > answer ? slipCol : slipCol - 1);
+    }
   }
   return fallback;
 }

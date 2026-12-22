@@ -47,7 +47,9 @@ const twaRaw = defineStrings('wrongAnswer', {
       'Bạn chọn cộng thêm rồi, nhưng bài hỏi còn lại nên phải trừ. Mình chọn phép trừ nhé.',
     wp2PickMulInsteadDivide:
       'Bạn nhân {a} với {n} rồi, nhưng giảm {n} lần là phép chia. Mình chọn phép chia nhé.',
-    wp2Fallback: 'Bạn đọc lại đề chậm nhé, bài hỏi còn lại bao nhiêu sau hai bước.',
+    wp2FirstNumberDivide:
+      'Số đó là của bạn thứ nhất, bạn thứ hai giảm đi mấy lần cơ. Chia trước nhé.',
+    wp2Fallback: 'Đọc lại đề: sau cả hai bước còn lại bao nhiêu nhé.',
     // Nhóm 3 — trung điểm (geo-midpoint-length)
     mid1Whole:
       'Bạn điền cả đoạn AB dài {len} cm, còn phải trừ AM dài {am} cm nữa. Mình lấy {len} trừ {am} xem bằng mấy nhé.',
@@ -66,10 +68,10 @@ const twaRaw = defineStrings('wrongAnswer', {
     // Nhóm 4 — diện tích đếm ô (meas-area-count / meas-area-equal)
     areaMissOne: 'Bạn đếm sót một ô rồi. Đếm lại từng ô, chỉ tay vào từng ô nhé.',
     areaExtraOne: 'Bạn đếm thừa một ô rồi. Đếm lại từng ô, chỉ tay vào từng ô nhé.',
-    areaEqualThoughtBigger: 'Hai hình có số ô bằng nhau đó. Bạn đếm lại số ô mỗi hình nhé.',
-    areaEqualThoughtSame: 'Hai hình chưa bằng nhau đâu. Bạn đếm lại xem hình nào nhiều ô hơn nhé.',
-    areaEqualReversed: 'Bạn đếm lại số ô hình A và hình B nhé, hình nào nhiều ô hơn?',
-    areaForgotSub: 'Hình A có {a} ô, hình B có {b} ô. Bạn trừ đi số ô hình B nhé.',
+    areaEqualThoughtBigger: 'Bạn đếm lại số ô của mỗi hình, rồi so hai số với nhau nhé.',
+    areaEqualThoughtSame: 'Bạn đếm lại số ô của mỗi hình, rồi so hai số với nhau nhé.',
+    areaEqualReversed: 'Bạn đếm lại số ô của mỗi hình, rồi so hai số với nhau nhé.',
+    areaForgotSub: 'Đó mới là số ô của hình A thôi. Bạn đếm số ô hình B rồi trừ đi nhé.',
     areaAddInstead: 'Hỏi hơn nhau bao nhiêu thì mình trừ đi, không cộng đâu nhé.',
     areaWrongUnit:
       'Diện tích đếm bằng ô vuông, không đo như độ dài. Đơn vị nào dùng cho diện tích nhỉ?',
@@ -90,15 +92,16 @@ const twaRaw = defineStrings('wrongAnswer', {
     fracKFriendsWhole:
       'Bạn lấy cả {count} cái rồi. Bài hỏi {k} bạn thôi, mình nhân phần một bạn với {k} nhé.',
     fracKFriendsK: 'Số {k} chỉ là số bạn thôi. Bạn nhân phần một bạn với {k} xem bằng mấy nhé.',
-    fracFallback: 'Bạn đọc lại đề nhé: chia đều thành mấy phần, và bài hỏi mấy phần?',
+    fracLeftWhole: 'Đó là toàn bộ. Lấy toàn bộ trừ đi phần đã khoanh nhé.',
+    fracFallback: 'Lấy tổng chia lại cho số phần bằng nhau nhé.',
     // Nhóm 6 — đồng hồ số La Mã / sáng–chiều (roman-clock-hour / clock-sang-chieu-24h)
     clockWrongPeriodAfternoon: 'Đồng hồ chỉ {h} giờ, mà đang buổi chiều. Bạn cộng thêm 12 giờ nhé.',
     clockWrongPeriodEvening: 'Đồng hồ chỉ {h} giờ, mà đang buổi tối. Bạn cộng thêm 12 giờ nhé.',
     clockKemWrongHour:
       'Kim giờ đã qua số {wrong} và đang gần tới số {h} rồi. Khi đọc giờ kém, mình đọc số giờ sắp tới nhé.',
-    clockFiveMin: 'Kim phút đang chỉ số {mark}. Từ số này đến số kế tiếp là 5 phút nhé.',
+    clockFiveMin: 'Kim chỉ số đó: đếm 5, 10, 15… tới số đó nhé.',
     clockRomanSubtractive: 'Bạn nhìn lại chữ La Mã nhé, chữ I đứng trước hay sau chữ {big} đó?',
-    clockNearHour: 'Bạn nhìn lại kim giờ nhé, nó gần số nào nhất?',
+    clockNearHour: 'Bạn nhìn lại kim giờ nhé: nó vừa qua số nào, đang gần tới số nào?',
     clockNearMinute: 'Bạn nhìn lại kim phút nhé, đếm từng vạch 5 phút.',
     clockNearMinuteOne: 'Bạn nhìn lại kim phút nhé, đếm thêm từng vạch nhỏ, mỗi vạch là 1 phút.',
     clockSangChieuFallback:
@@ -120,7 +123,9 @@ const twaRaw = defineStrings('wrongAnswer', {
     moneyTotalChangeFirst: 'Bạn tính ra tiền thừa rồi. Mình tính tổng tiền trước đã nhé.',
     moneyTotalFallback: 'Bạn tính tổng tiền nhé: lấy giá mỗi món nhân với {count}.',
     moneyTotalMissed: 'Bạn sót một tờ tiền rồi. Mình đếm lại từng tờ trên bàn nhé.',
-    moneyTotalDouble: 'Bạn đếm trùng một tờ rồi. Mình chỉ tay đếm mỗi tờ một lần nhé.',
+    moneyTotalDouble: 'Cộng mệnh giá từng tờ, chỉ tay vào mỗi tờ đúng một lần nhé.',
+    moneyChangeZero: 'Tiền trả lại bằng tiền đưa trừ tiền mua; trừ lại từng cột nhé.',
+    moneyPlusOne: 'Cộng trừ lại theo từng nghìn đồng, đừng thêm 1 đồng nhé.',
     moneyCountFallback: 'Bạn đếm lại từng tờ tiền trên bàn nhé.',
     moneyPickTooFew: 'Bạn chọn chưa đủ {target} đồng. Mình cộng lại các tờ đã chọn nhé.',
     moneyPickTooMuch: 'Bạn chọn nhiều hơn {target} đồng rồi. Mình thử bỏ bớt một tờ nhé.',
@@ -172,14 +177,16 @@ const twaRaw = defineStrings('wrongAnswer', {
       'Mặt {face} chấm không có trên xúc xắc đâu. Xúc xắc chỉ có từ 1 đến 6 chấm thôi nhé.',
     dataChanceDiceAll:
       'Mình xem lại các mặt của xúc xắc nhé: có mặt nào ít hơn 1 chấm hay nhiều hơn 6 chấm không?',
-    dataFallback: 'Bạn đọc lại tiêu đề bảng và tìm đúng hàng, đúng cột rồi tính lại nhé.',
+    dataChanceBagCheck: 'Kiểm tra từng màu được hỏi và số viên cần lấy nhé.',
+    dataFallback: 'Tìm đúng hàng đề hỏi, rồi đọc sang cột đề hỏi nhé.',
     // Nhóm 9 — cộng/trừ có nhớ (add-sub-1000 + wp/chain, add/sub 4–5 chữ số, find-error, missing-digit)
     carryWrongOpAdd: 'Đề hỏi cộng mà bạn trừ rồi. Mình tính lại {a} cộng {b} nhé.',
     carryWrongOpSub: 'Đề hỏi trừ mà bạn cộng rồi. Mình tính lại {a} trừ {b} nhé.',
     carryCheckAdd: 'Bạn kiểm tra lại hàng {col} xem đã nhớ 1 chưa nhé.',
     digitStepWholeSum:
       'Ô này chỉ viết một chữ số thôi. Bạn viết chữ số hàng đơn vị, còn 1 chục thì nhớ sang hàng bên trái nhé.',
-    carryCheckSub: 'Bạn kiểm tra lại hàng {col} xem đã mượn 1 chưa nhé.',
+    carryCheckSub: 'Bạn kiểm tra lại hàng {col} xem đã vay 1 chưa nhé.',
+    digitStepOneColumn: 'Ô này chỉ viết một chữ số của hàng đang hỏi thôi, tính lại hàng này nhé.',
     carryChainSkipped: 'Bạn tính ra kết quả sau rồi. Mình tính bước đầu {a} {op1} {b} trước nhé.',
     carryChainForgotSecond: 'Bạn điền kết quả bước đầu rồi. Còn phải tính tiếp {op2} {c} nữa nhé.',
     carryFixRepeat:
@@ -218,6 +225,8 @@ const twaRaw = defineStrings('wrongAnswer', {
       'Số hộp đúng rồi, nhưng số còn thừa chưa đúng. Bạn lấy {total} trừ đi số đã xếp nhé.',
     remFloorPickSwapped:
       'Bạn điền ngược hai số rồi. Số hộp là số lần xếp được, số thừa là phần còn lại nhé.',
+    remFloorLeftTooBigMany: 'Số còn thừa phải bé hơn số ở mỗi hộp. Xếp lại xem còn thừa mấy nhé.',
+    remRemainderTooBigMany: 'Số dư phải bé hơn số chia. Chia tiếp đến khi bé hơn nhé.',
     remFloorFallback: 'Bạn thử lại nhé: xếp {per} cái một hộp thì được mấy hộp, còn thừa mấy?',
     remFloorFallbackOther:
       'Bạn thử lại nhé: {total} chia {per} được mấy lần, còn thừa mấy? Nhớ số dư phải bé hơn {per}.',
@@ -257,16 +266,22 @@ const twaRaw = defineStrings('wrongAnswer', {
     bugCarryNotAdded:
       'Bạn nhớ 1 rồi nhưng chưa cộng nó vào hàng tiếp theo. Mình cộng thêm số nhớ vào hàng đó nhé.',
     bugSmallerFromLarger:
-      'Bạn trừ số bé cho số lớn ở từng hàng. Khi số trên bé hơn số dưới thì mình mượn 1 ở hàng bên trái nhé.',
+      'Bạn trừ số bé cho số lớn ở từng hàng. Khi số trên bé hơn số dưới thì mình vay 1 ở hàng bên trái nhé.',
     bugBorrowNoDecrement:
-      'Bạn mượn 1 rồi nhưng quên bớt 1 ở số cho mượn. Mình bớt 1 ở hàng cho mượn rồi tính lại nhé.',
+      'Bạn vay 1 rồi nhưng quên bớt 1 ở số cho vay. Mình bớt 1 ở hàng cho vay rồi tính lại nhé.',
     bugZeroBorrowSkip:
-      'Bạn gặp số 0 thì viết luôn số ở dưới rồi không mượn nữa. Số 0 phải mượn 1 ở hàng bên trái thành 10, bớt 1 cho hàng bên phải thì còn 9, rồi tính lại nhé.',
-    bugZeroMinusNZero: 'Bạn thấy 0 trừ một số thì viết 0. Mình mượn 1 cho số 0 rồi tính lại nhé.',
+      'Bạn gặp số 0 thì viết luôn số ở dưới rồi không vay nữa. Số 0 phải vay 1 ở hàng bên trái thành 10, bớt 1 cho hàng bên phải thì còn 9, rồi tính lại nhé.',
+    bugZeroMinusNZero: 'Bạn thấy 0 trừ một số thì viết 0. Mình vay 1 cho số 0 rồi tính lại nhé.',
     bugMisalignedColumns:
       'Bạn đặt các chữ số chưa thẳng hàng. Mình viết số dưới sao cho hàng đơn vị thẳng hàng đơn vị nhé.',
     bugSecondRegroupDropped:
       'Bạn nhớ lần đầu rồi nhưng quên nhớ lần thứ hai. Mình tính từng hàng, có nhớ thì cộng vào hàng tiếp theo nhé.',
+    bugSecondRegroupDroppedSub:
+      'Bạn vay lần đầu rồi nhưng quên bớt 1 ở hàng cho vay. Tính lại từng hàng nhé.',
+    bugNumberLine: 'Nhảy tiến thì cộng thêm, nhảy lùi thì trừ đi. Đếm lại bước nhảy nhé.',
+    bugMatch: 'Tính lại phép tính này rồi tìm số bằng kết quả của nó nhé.',
+    bugCompareEstimate: 'Tính hai bên trước, rồi so hai kết quả với nhau nhé.',
+    bugEstimateHundred: 'Tính phép tính trước, rồi làm tròn đến trăm gần nhất nhé.',
     // Math plan Phase 8: table facts (mul-div-zero-one, table-facts-compare)
     ruleTimesZero: '{n} × 0 nghĩa là {n} được lấy 0 lần. Không lấy lần nào thì được bao nhiêu nhỉ?',
     ruleZeroTimes:
@@ -322,7 +337,9 @@ const twaRaw = defineStrings('wrongAnswer', {
       'You picked adding more, but the question asks what is left, so subtract. Pick the subtraction.',
     wp2PickMulInsteadDivide:
       'You multiplied {a} by {n}, but {n} times fewer means division. Pick the division.',
-    wp2Fallback: 'Read the question again slowly: how many are left after two steps?',
+    wp2FirstNumberDivide:
+      'That number is the first friend’s; the second friend has how many times fewer? Divide first.',
+    wp2Fallback: 'Read the question again: how many are left after both steps?',
     mid1Whole:
       'You wrote the whole AB, {len} cm; now take away AM, {am} cm. Try {len} minus {am} and see what you get.',
     mid1AmInstead:
@@ -341,12 +358,10 @@ const twaRaw = defineStrings('wrongAnswer', {
       'You missed one square. Count again one by one, pointing at each square as you count.',
     areaExtraOne:
       'You counted one square too many. Count again one by one, pointing at each square as you count.',
-    areaEqualThoughtBigger:
-      'The two shapes have the same number of squares. Count the squares in each shape again.',
-    areaEqualThoughtSame:
-      'The two shapes are not equal yet. Count again and see which shape has more squares.',
-    areaEqualReversed: 'Count the squares in shapes A and B again — which one has more?',
-    areaForgotSub: 'Shape A has {a} squares and shape B has {b}. Take away shape B’s squares.',
+    areaEqualThoughtBigger: 'Count the squares in each shape, then compare the counts.',
+    areaEqualThoughtSame: 'Count the squares in each shape, then compare the counts.',
+    areaEqualReversed: 'Count the squares in each shape, then compare the counts.',
+    areaForgotSub: 'That is only shape A’s squares. Count shape B’s squares and take them away.',
     areaAddInstead: 'To find how many more, subtract — do not add.',
     areaWrongUnit:
       'Area is counted in squares, not measured like a length. Which unit is used for area?',
@@ -369,17 +384,17 @@ const twaRaw = defineStrings('wrongAnswer', {
       'You took all {count}. The question asks about {k} children only — multiply one share by {k}.',
     fracKFriendsK:
       '{k} is only how many children there are. Multiply one share by {k} and see what you get.',
-    fracFallback:
-      'Read the question again: into how many equal parts is it shared, and how many parts does it ask about?',
+    fracLeftWhole: 'That is the whole amount. Take the circled part away from it.',
+    fracFallback: 'Divide the total by the number of equal parts again.',
     clockWrongPeriodAfternoon:
       'The clock shows {h} o’clock, and it is the afternoon. Add 12 hours.',
     clockWrongPeriodEvening: 'The clock shows {h} o’clock, and it is the evening. Add 12 hours.',
     clockKemWrongHour:
       'The hour hand has passed {wrong} and is almost at {h}. When the time is "minutes to", read the hour that is coming.',
-    clockFiveMin:
-      'The minute hand points at {mark}. From this number to the next one is 5 minutes.',
+    clockFiveMin: 'Count 5, 10, 15 … up to the number the hand points at.',
     clockRomanSubtractive: 'Look at the Roman numeral again — is the I before or after the {big}?',
-    clockNearHour: 'Look at the hour hand again — which number is it closest to?',
+    clockNearHour:
+      'Look at the hour hand again: which number has it just passed, and which is it nearing?',
     clockNearMinute: 'Look at the minute hand again and count the marks in fives.',
     clockNearMinuteOne:
       'Look at the minute hand again and count the small marks — each one is 1 minute.',
@@ -399,7 +414,9 @@ const twaRaw = defineStrings('wrongAnswer', {
     moneyTotalChangeFirst: 'You already worked out the change. Work out the total first.',
     moneyTotalFallback: 'Work out the total: the price of each one times {count}.',
     moneyTotalMissed: 'You missed one banknote. Count each note on the table again.',
-    moneyTotalDouble: 'You counted one note twice. Point at each note once as you count.',
+    moneyTotalDouble: 'Add each note’s value, pointing at each note exactly once.',
+    moneyChangeZero: 'Change is the money you gave take away the price; subtract column by column.',
+    moneyPlusOne: 'Add and subtract in thousands of dong; do not add 1 dong.',
     moneyCountFallback: 'Count each banknote on the table again.',
     moneyPickTooFew: 'Your notes add up to less than {target} dong. Add your chosen notes again.',
     moneyPickTooMuch: 'You picked more than {target} dong. Try leaving one note out.',
@@ -455,8 +472,9 @@ const twaRaw = defineStrings('wrongAnswer', {
       'There is no {face} face on the die. The die only has faces from 1 to 6.',
     dataChanceDiceAll:
       'Look again at the faces of the die: is there a face with fewer than 1 dot or more than 6 dots?',
+    dataChanceBagCheck: 'Check each colour asked about and how many to draw.',
     dataFallback:
-      'Read the table title again, find the right row and column, then work it out again.',
+      'Find the row the question asks about, then read across to the column it asks about.',
     carryWrongOpAdd:
       'The question asks you to add, but you subtracted. Work out {a} plus {b} again.',
     carryWrongOpSub:
@@ -465,6 +483,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     digitStepWholeSum:
       'This box takes one digit only. Write the ones digit and carry the 1 ten to the next column.',
     carryCheckSub: 'Check the {col} column again — did you borrow 1?',
+    digitStepOneColumn: 'This box takes one digit. Work out only this column again.',
     carryChainSkipped: 'You worked out the later step. Do the first step, {a} {op1} {b}, first.',
     carryChainForgotSecond:
       'You wrote the first step’s answer. You still need to work out {op2} {c}.',
@@ -502,6 +521,10 @@ const twaRaw = defineStrings('wrongAnswer', {
       'The boxes are right, but the leftover is not. Take the packed amount away from {total}.',
     remFloorPickSwapped:
       'You swapped the two numbers. The boxes are how many times you packed; the leftover is what is left.',
+    remFloorLeftTooBigMany:
+      'The leftover must be smaller than the number in each box. Pack again and see how many are left.',
+    remRemainderTooBigMany:
+      'The remainder must be smaller than the divisor. Keep dividing until it is smaller.',
     remFloorFallback:
       'Try again: packing {per} in each box, how many boxes do you get, and what is left?',
     remFloorFallbackOther:
@@ -553,6 +576,12 @@ const twaRaw = defineStrings('wrongAnswer', {
       'Your digits are not lined up. Write the lower number so the units line up under the units.',
     bugSecondRegroupDropped:
       'You remembered the first carry but forgot the second one. Work column by column and carry every regroup into the next column.',
+    bugSecondRegroupDroppedSub: 'You borrowed the first time but forgot the second borrow.',
+    bugNumberLine:
+      'Jumping forward means adding; jumping back means subtracting. Count the jumps again.',
+    bugMatch: 'Work out this calculation again, then find the number equal to its result.',
+    bugCompareEstimate: 'Work out both sides first, then compare the two results.',
+    bugEstimateHundred: 'Work out the calculation first, then round to the nearest hundred.',
     ruleTimesZero: '{n} × 0 means {n} taken 0 times. If you take it no times, how much do you get?',
     ruleZeroTimes: '0 × {n} means 0 taken {n} times: 0 + 0 + … What do you get adding only zeros?',
     ruleZeroDivided: '0 : {n} is like sharing 0 sweets among {n} friends. How many does each get?',

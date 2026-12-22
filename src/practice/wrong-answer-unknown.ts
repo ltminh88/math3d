@@ -64,7 +64,12 @@ function explainMain(form: UnknownForm, w: number, wp: boolean): WrongAnswerExpl
     case 'divBoxes': {
       const { p, q } = form;
       if (w === p - q) return { key: 'unknownWrongInverseDivBoxes', params: { p, q } };
-      if (w === q) return { key: 'unknownGivenNumberDivBoxes', params: { p, q } };
+      // Bare p : ? = q has q as the quotient; the word problem packs q in each
+      // box and asks for the boxes, so there q is the divisor, not the quotient.
+      if (w === q)
+        return wp
+          ? { key: 'unknownGivenPerBoxWp' }
+          : { key: 'unknownGivenNumberDivBoxes', params: { p, q } };
       if (w === p) return { key: 'unknownGivenDividend', params: { p, q } };
       return FALLBACK;
     }

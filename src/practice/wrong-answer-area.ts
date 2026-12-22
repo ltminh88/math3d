@@ -34,7 +34,8 @@ function explainEqualChoice(
 ): WrongAnswerExplanation {
   // The guard in the dispatcher already returned null for the right pick, so a
   // 'sameArea' pick here means the shapes really differ, and a letter pick with
-  // equal shapes means the child thought one was bigger.
+  // equal shapes means the child thought one was bigger. The sentences under
+  // these keys only ask for a recount — they never state which is right.
   if (chosenKey === 'sameArea') return { key: 'areaEqualThoughtSame' };
   if (chosenKey === 'letter') {
     if (a === b) return { key: 'areaEqualThoughtBigger' };

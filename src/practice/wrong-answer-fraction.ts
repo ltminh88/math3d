@@ -35,6 +35,9 @@ export function explainFraction(ctx: WrongAnswerContext): WrongAnswerExplanation
     const w = ctx.wrongNumber;
     if (w === undefined) return null;
     const p = ctx.item.work[0] ?? part;
+    // askLeft (circle) names the whole set; askWpLeft keeps the one-part
+    // sentence, which already says to take the part away from {count}.
+    if (w === count && key === 'askLeft') return { key: 'fracLeftWhole' };
     if (w === p || w === count) return { key: 'fracLeftOnePart', params: { count } };
     return FALLBACK;
   }
