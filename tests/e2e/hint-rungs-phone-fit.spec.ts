@@ -221,7 +221,9 @@ async function hints(page: Page, region: string, label: string) {
         ? page.locator('.field-tools button').nth(1)
         : page.locator(`.${region}-hint-button`);
     if (!(await btn.isVisible().catch(() => false))) {
-      failures.push(`${region} ${label} hint-button-hidden rung${rung}`);
+      failures.push(
+        `${region} ${label} hint-button-hidden rung${rung} box=${JSON.stringify(await btn.boundingBox().catch(() => null))}`,
+      );
       break;
     }
     if (!(await btn.isEnabled().catch(() => false))) break;

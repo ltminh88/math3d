@@ -209,3 +209,22 @@
     }
   }
 }
+@media (max-height: 520px) and (max-width: 1000px) {
+  .level-layer .tower-panel:has(.feedback:not(:empty)) .tower-prompt,
+  .level-layer .valley-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) svg {
+    display: none;
+  }
+  .level-layer .valley-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) {
+    & .kit-step__prompt {
+      font-size: 14px;
+    }
+  }
+  .level-layer .field-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) {
+    & .field-body svg {
+      max-height: 96px;
+    }
+    & .field-answers .answer {
+      min-height: 44px;
+    }
+  }
+}
