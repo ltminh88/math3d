@@ -16,55 +16,80 @@ const wrap = (className: string, svg: SVGSVGElement): HTMLElement => {
   return element;
 };
 
+const PAN_TOP = 84;
+const WEIGHT_HEIGHT = 26;
+const WEIGHT_GAP = 2;
+const WEIGHTS_IN_A_ROW = 3;
+
+/** The foot of a weight: room for "50g" or "5g" at the 16 px of .ws-label--weight. */
+const weightWidth = (grams: number): number => (grams < 10 ? 27 : 35);
+
+/**
+ * The weights on the right pan. The child adds the numbers on them, so none
+ * may cover another: the heaviest three stand on the pan and the rest on top.
+ */
+function appendWeights(svg: SVGSVGElement, weights: readonly number[]): void {
+  for (let from = 0; from < weights.length; from += WEIGHTS_IN_A_ROW) {
+    const row = weights.slice(from, from + WEIGHTS_IN_A_ROW);
+    const foot = PAN_TOP - 1 - (from / WEIGHTS_IN_A_ROW) * (WEIGHT_HEIGHT + 1);
+    const total = row.reduce((sum, g) => sum + weightWidth(g) + WEIGHT_GAP, -WEIGHT_GAP);
+    let left = 250 - total / 2;
+    for (const g of row) {
+      const w = weightWidth(g);
+      svg.append(
+        svgEl('path', {
+          d: `M${left},${foot}h${w}l-3,-${WEIGHT_HEIGHT}h-${w - 6}z`,
+          class: 'ws-weight',
+        }),
+        label([left + w / 2, foot - WEIGHT_HEIGHT / 2], `${g}g`, 'ws-label ws-label--weight'),
+      );
+      left += w + WEIGHT_GAP;
+    }
+  }
+}
+
 export function createBalanceView(
   scene: Of<'balance'>,
   itemName: string,
   ws: WorkshopStrings,
 ): HTMLElement {
-  const svg = svgRoot(320, 190, ws('board'));
+  // Both drawings fill their frame: the height is capped on phones, so empty
+  // space above the beam only makes the numbers on the weights smaller.
   if (scene.platform) {
+    const svg = svgRoot(320, 84, ws('board'));
     // A flat platform scale (R254): kg estimates weigh whole objects (a
     // watermelon, a chair) that no beam balance could carry — no beam, no
     // pans, no weights.
     const n = scene.count;
-    svg.append(svgEl('rect', { x: 40, y: 150, width: 240, height: 14, rx: 4, class: 'ws-metal' }));
+    svg.append(svgEl('rect', { x: 40, y: 46, width: 240, height: 14, rx: 4, class: 'ws-metal' }));
     for (let i = 0; i < n; i++) {
       const cx = 160 + (i - (n - 1) / 2) * Math.min(22, 80 / n);
-      svg.append(svgEl('circle', { cx, cy: 136, r: 14, class: 'ws-goods' }));
+      svg.append(svgEl('circle', { cx, cy: 32, r: 14, class: 'ws-goods' }));
     }
     svg.append(
-      label([160, 178], n > 1 ? `${n} × ${itemName}` : itemName, 'ws-label ws-label--small'),
+      label([160, 74], n > 1 ? `${n} × ${itemName}` : itemName, 'ws-label ws-label--small'),
     );
     return wrap('workshop-balance', svg);
   }
+  const svg = svgRoot(320, 140, ws('board'));
   svg.append(
-    svgEl('path', { d: 'M150,180h20l-6,-120h-8z', class: 'ws-metal' }),
-    svgEl('rect', { x: 30, y: 52, width: 260, height: 8, rx: 4, class: 'ws-metal' }),
-    svgEl('path', { d: 'M20,128h100l-12,20h-76z', class: 'ws-pan' }),
-    svgEl('path', { d: 'M200,128h100l-12,20h-76z', class: 'ws-pan' }),
-    svgEl('path', { d: 'M70,60v68M250,60v68', class: 'ws-string' }),
+    svgEl('path', { d: 'M150,136h20l-6,-120h-8z', class: 'ws-metal' }),
+    svgEl('rect', { x: 30, y: 8, width: 260, height: 8, rx: 4, class: 'ws-metal' }),
+    svgEl('path', { d: `M14,${PAN_TOP}h112l-12,20h-88z`, class: 'ws-pan' }),
+    svgEl('path', { d: `M194,${PAN_TOP}h112l-12,20h-88z`, class: 'ws-pan' }),
+    svgEl('path', { d: `M70,16V${PAN_TOP}M250,16V${PAN_TOP}`, class: 'ws-string' }),
   );
   const n = scene.count;
   for (let i = 0; i < n; i++) {
     const cx = 70 + (i - (n - 1) / 2) * Math.min(22, 80 / n);
-    svg.append(svgEl('circle', { cx, cy: 114, r: 12, class: 'ws-goods' }));
+    svg.append(svgEl('circle', { cx, cy: PAN_TOP - 14, r: 12, class: 'ws-goods' }));
   }
-  svg.append(label([70, 168], n > 1 ? `${n} × ${itemName}` : itemName, 'ws-label ws-label--small'));
+  svg.append(label([70, 124], n > 1 ? `${n} × ${itemName}` : itemName, 'ws-label ws-label--small'));
   const weights = scene.weights;
-  weights.forEach((g, i) => {
-    const w = 18 + Math.min(g, 50) * 0.32;
-    const cx = 250 + (i - (weights.length - 1) / 2) * Math.min(34, 92 / weights.length);
-    svg.append(
-      svgEl('path', {
-        d: `M${cx - w / 2},127h${w}l-4,-${w}h-${w - 8}z`,
-        class: 'ws-weight',
-      }),
-      label([cx, 127 - w / 2], `${g}g`, 'ws-label ws-label--weight'),
-    );
-  });
+  appendWeights(svg, weights);
   // The "weights" caption belongs to the weights: an empty balance (a
   // convert / estimate scene) has none to name (R254).
-  if (weights.length > 0) svg.append(label([250, 168], ws('weights'), 'ws-label ws-label--small'));
+  if (weights.length > 0) svg.append(label([250, 124], ws('weights'), 'ws-label ws-label--small'));
   return wrap('workshop-balance', svg);
 }
 
