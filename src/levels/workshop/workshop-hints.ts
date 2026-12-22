@@ -41,7 +41,7 @@ const RULE: Readonly<Record<string, string>> = {
   askHowMuchHeavier: 'h2HeavierBy',
   askEachG: 'h2Share',
   askPerMark: 'h2PerMark',
-  askWaterMl: 'h2JugRead',
+  askWaterMl: 'h2Ml',
   askPoured: 'h2PouredEach',
   askLeftMl: 'h2Poured',
   askTemp: 'h2Temp',
