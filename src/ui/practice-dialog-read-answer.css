@@ -1,21 +1,20 @@
 /* Read-and-answer in the dialog on landscape phones: the longest item
-   (three reading lines, three choices) stacked past the item area —
-   the third choice sat cut off below it, and once answered the gloss
-   line fell below too. The cue column narrows, the reading lines take
-   the left of the body and the question with its choices in one row
-   of three takes the right, so the whole item fits the short frame.
+   (three reading lines, three choices) stacked past the item area — the
+   third choice sat cut off below it, and once answered the gloss line
+   fell below too. The reading lines take the left at their own width;
+   the cue, the question and the choices share the rest, one per line row.
+   That puts only the cue, which ends early, beside the close button, and
+   leaves each choice room for its longest word ("basketball").
    The per-line speaker carries an emoji, so it keeps the 45 px floor.
    Taller frames keep the roomy card. */
 @media (max-height: 520px) {
   #dialog-content .english-widget[data-kind="read-and-answer"] {
-    grid-template-columns: minmax(0, 0.45fr) minmax(0, 2.55fr);
+    grid-template-columns: fit-content(60%) minmax(0, 1fr);
     gap: 2px 14px;
   }
-  #dialog-content .english-widget[data-kind="read-and-answer"] .english-widget__body {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: 2px 12px;
-    align-content: center;
+  /* The lines, the question and the choices join the widget's own grid. */
+  #dialog-content .english-widget[data-kind="read-and-answer"] > .english-widget__body {
+    display: contents;
   }
   #dialog-content .english-widget[data-kind="read-and-answer"] .english-read-line {
     grid-column: 1;
@@ -27,19 +26,26 @@
     width: 45px;
     height: 45px;
   }
-  #dialog-content .english-widget[data-kind="read-and-answer"] .english-question {
+  #dialog-content .english-widget[data-kind="read-and-answer"] > .english-cue {
     grid-column: 2;
     grid-row: 1;
-    align-self: end;
+    padding-right: 48px;
+  }
+  #dialog-content .english-widget[data-kind="read-and-answer"] .english-question {
+    grid-column: 2;
+    grid-row: 2;
     font-size: 20px;
     line-height: 1.15;
+    text-align: left;
   }
+  /* As many columns as choices, none narrower than its longest word. */
   #dialog-content .english-widget[data-kind="read-and-answer"] .english-choice-grid {
     grid-column: 2;
-    grid-row: 2 / span 2;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-row: 3;
+    grid-template-columns: none;
+    grid-auto-columns: minmax(min-content, 1fr);
+    grid-auto-flow: column;
     gap: 6px;
-    align-self: start;
   }
   #dialog-content .english-widget[data-kind="read-and-answer"] .english-choice-grid .kit-button {
     min-height: 44px;

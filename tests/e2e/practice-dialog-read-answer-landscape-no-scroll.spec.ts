@@ -4,11 +4,11 @@
 // scroll to read it. Only the one skill is seeded, so the day plans
 // exactly this item. Measured asking, after a wrong tap with both
 // hint rungs open, and answered, at the four landscape phone frames.
-// The item is the longest the bank makes (most reading lines, then most
-// choices, then most characters), computed from the bank below; the
-// profile id is searched, not pinned by hand, so the day deals exactly
-// that item — a shorter pinned item once hid a third choice cut off
-// below the item area.
+// Two items are computed from the bank below: the longest (most reading
+// lines, then most choices, then most characters), which once left a third
+// choice cut off below the item area, and the one with the widest answers,
+// whose words once spilled over their buttons. The profile ids are
+// searched, not pinned by hand, so the day deals exactly those items.
 import { type Page, test } from '@playwright/test';
 import { LOOK_READING_TEXTS } from '../../src/english/content/look/look-reading-texts';
 import { dayNumber } from '../../src/learning/daily-intervals';
@@ -35,32 +35,38 @@ const FRAMES = [
 const HOME = FRAMES[3];
 const DAY = new Date(2026, 11, 22, 8, 0, 0);
 
-/** The longest read-and-answer item the bank makes, by shape then size. */
-function longestItem(): { lines: readonly string[]; prompt: string; choices: number } {
-  let best: { lines: readonly string[]; prompt: string; choices: number; size: number } | null =
-    null;
-  for (const text of LOOK_READING_TEXTS) {
-    for (const question of text.questions) {
-      const size =
-        text.lines.join('').length + question.prompt.length + question.choices.join('').length;
-      const rank = (v: { lines: readonly string[]; choices: number; size: number }) =>
-        v.lines.length * 1_000_000 + v.choices * 10_000 + v.size;
-      const candidate = {
-        lines: text.lines,
-        prompt: question.prompt,
-        choices: question.choices.length,
-        size,
-      };
-      if (!best || rank(candidate) > rank(best)) best = candidate;
-    }
-  }
-  if (!best) throw new Error('empty reading bank');
-  return best;
+interface BankItem {
+  readonly lines: readonly string[];
+  readonly prompt: string;
+  readonly choices: readonly string[];
 }
 
-/** First profile id whose day deals exactly the longest item. */
-function profileForLongest(): string {
-  const longest = longestItem();
+const BANK: readonly BankItem[] = LOOK_READING_TEXTS.flatMap((text) =>
+  text.questions.map(({ prompt, choices }) => ({ lines: text.lines, prompt, choices })),
+);
+
+/** The bank's item with the highest rank, the first one on a tie. */
+function topItem(rank: (item: BankItem) => number): BankItem {
+  return BANK.reduce((best, item) => (rank(item) > rank(best) ? item : best));
+}
+
+/** Lines first, then choices, so both picks have the tallest shape. */
+const shapeRank = (item: BankItem) => item.lines.length * 1_000_000 + item.choices.length * 10_000;
+const answerSize = (item: BankItem) => item.choices.join('').length;
+
+const PICKS: readonly { readonly name: string; readonly item: BankItem }[] = [
+  {
+    name: 'longest',
+    item: topItem(
+      (item) =>
+        shapeRank(item) + item.lines.join('').length + item.prompt.length + answerSize(item),
+    ),
+  },
+  { name: 'widest-answered', item: topItem((item) => shapeRank(item) + answerSize(item)) },
+];
+
+/** First profile id whose day deals exactly this item. */
+function profileFor(want: BankItem): string {
   const today = dayNumber(DAY.getTime());
   for (let n = 1; n < 20_000; n++) {
     const uuid = `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
@@ -73,14 +79,14 @@ function profileForLongest(): string {
     );
     if (
       item.kind === 'read-and-answer' &&
-      item.text.join('\n') === longest.lines.join('\n') &&
-      item.question === longest.prompt &&
-      item.choices.length === longest.choices
+      item.text.join('\n') === want.lines.join('\n') &&
+      item.question === want.prompt &&
+      item.choices.length === want.choices.length
     ) {
       return uuid;
     }
   }
-  throw new Error('no profile deals the longest read-and-answer item');
+  throw new Error(`no profile deals the item "${want.prompt}"`);
 }
 
 async function checkFrames(page: Page, state: string, failures: string[]): Promise<void> {
@@ -151,6 +157,29 @@ async function checkFrames(page: Page, state: string, failures: string[]): Promi
             r.top < close.bottom &&
             r.bottom > close.top,
         ).length;
+      // The box of a text spans its whole column: measure the words themselves.
+      const inkOf = (el: Element) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return [...range.getClientRects()].filter((r) => r.width > 0);
+      };
+      const textUnderClose = [
+        ...content.querySelectorAll('.english-cue, .english-question, .english-read-line'),
+      ].filter((el) =>
+        inkOf(el).some(
+          (r) =>
+            r.left < close.right &&
+            r.right > close.left &&
+            r.top < close.bottom &&
+            r.bottom > close.top,
+        ),
+      ).length;
+      const spilled = [...content.querySelectorAll('.english-choice-grid button')]
+        .filter((b) => {
+          const box = b.getBoundingClientRect();
+          return inkOf(b).some((r) => r.left < box.left + 2 || r.right > box.right - 2);
+        })
+        .map((b) => b.textContent);
       return {
         overflowY: content.scrollHeight - content.clientHeight,
         itemOverflowY: steps.scrollHeight - steps.clientHeight,
@@ -160,6 +189,8 @@ async function checkFrames(page: Page, state: string, failures: string[]): Promi
         glossCut,
         choicesCut,
         underClose,
+        textUnderClose,
+        spilled,
       };
     });
     const at = `${state} ${frame.width}x${frame.height}`;
@@ -171,50 +202,58 @@ async function checkFrames(page: Page, state: string, failures: string[]): Promi
     if (m.glossCut > 0) failures.push(`${at}: gloss below the item area`);
     if (m.choicesCut > 0) failures.push(`${at}: ${m.choicesCut} choices outside the item area`);
     if (m.underClose > 0) failures.push(`${at}: ${m.underClose} buttons under the close button`);
+    if (m.textUnderClose > 0)
+      failures.push(`${at}: ${m.textUnderClose} texts under the close button`);
+    if (m.spilled.length > 0)
+      failures.push(`${at}: answers wider than their button: ${m.spilled.join(', ')}`);
   }
   await page.setViewportSize(HOME);
 }
 
-test('the read-and-answer item fits landscape phone frames in daily practice', async ({
-  page,
-}, testInfo) => {
-  test.skip(testInfo.project.name !== 'mobile-pixel', 'frames are resized inside the test');
-  const errors: string[] = [];
-  page.on('pageerror', (e) => errors.push(String(e)));
-  await page.addInitScript((startMs) => {
-    Date.now = () => startMs;
-  }, DAY.getTime());
-  await pinProfileUuid(page, profileForLongest());
-  await page.setViewportSize(HOME);
-  await page.goto('/');
-  await waitForStoreBoot(page, { timeout: 120_000 });
-  await page.waitForFunction(() => '__game' in window);
-  await page.locator('#play').tap();
-  await expect(page.locator('body')).toHaveClass(/playing/);
-  await page.evaluate(() => window.__game?.seedStageProgress('field', [1]));
-  await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
-  await page.evaluate(() => window.__game?.seedFactStats({ 'sk:en-look-read-answer': { box: 5 } }));
-  await page.locator('#open-daily').tap();
-  await expect(page.locator('#dialog')).toHaveAttribute('open', '');
-  await waitDialogSettled(page);
-  await expect(page.locator('.english-widget[data-kind="read-and-answer"]')).toBeVisible();
-  const expected = await page.evaluate(() => window.__game?.island.currentAnswer());
-  if (expected?.kind !== 'read-and-answer') throw new Error('expected the read item');
+for (const pick of PICKS) {
+  test(`the ${pick.name} read-and-answer item fits landscape phone frames in daily practice`, async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'mobile-pixel', 'frames are resized inside the test');
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.addInitScript((startMs) => {
+      Date.now = () => startMs;
+    }, DAY.getTime());
+    await pinProfileUuid(page, profileFor(pick.item));
+    await page.setViewportSize(HOME);
+    await page.goto('/');
+    await waitForStoreBoot(page, { timeout: 120_000 });
+    await page.waitForFunction(() => '__game' in window);
+    await page.locator('#play').tap();
+    await expect(page.locator('body')).toHaveClass(/playing/);
+    await page.evaluate(() => window.__game?.seedStageProgress('field', [1]));
+    await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
+    await page.evaluate(() =>
+      window.__game?.seedFactStats({ 'sk:en-look-read-answer': { box: 5 } }),
+    );
+    await page.locator('#open-daily').tap();
+    await expect(page.locator('#dialog')).toHaveAttribute('open', '');
+    await waitDialogSettled(page);
+    await expect(page.locator('.english-widget[data-kind="read-and-answer"]')).toBeVisible();
+    const expected = await page.evaluate(() => window.__game?.island.currentAnswer());
+    if (expected?.kind !== 'read-and-answer') throw new Error('expected the read item');
 
-  const failures: string[] = [];
-  await checkFrames(page, 'asking', failures);
+    const failures: string[] = [];
+    await checkFrames(page, 'asking', failures);
 
-  const wrong = expected.index === 0 ? 1 : 0;
-  await page.locator(`.english-choice-grid [data-choice-index="${wrong}"]`).tap();
-  await page.locator('.daily-hint').tap();
-  await page.locator('.daily-hint').tap();
-  await page.waitForTimeout(500);
-  await checkFrames(page, 'wrong+hint', failures);
+    const wrong = expected.index === 0 ? 1 : 0;
+    await page.locator(`.english-choice-grid [data-choice-index="${wrong}"]`).tap();
+    await page.locator('.daily-hint').tap();
+    await page.locator('.daily-hint').tap();
+    await page.waitForTimeout(500);
+    await checkFrames(page, 'wrong+hint', failures);
 
-  await page.locator(`.english-choice-grid [data-choice-index="${expected.index}"]`).tap();
-  await expect(page.locator('.daily-next')).toBeVisible();
-  await checkFrames(page, 'answered', failures);
+    await page.locator(`.english-choice-grid [data-choice-index="${expected.index}"]`).tap();
+    await expect(page.locator('.daily-next')).toBeVisible();
+    await checkFrames(page, 'answered', failures);
 
-  expect(errors).toEqual([]);
-  expect(failures).toEqual([]);
-});
+    expect(errors).toEqual([]);
+    expect(failures).toEqual([]);
+  });
+}
