@@ -103,7 +103,12 @@ function refreshBlockers(): void {
   observedBlockers = els;
   const boxes = els.map((el) => {
     const r = el.getBoundingClientRect();
-    return { x: r.x, y: r.y, w: r.width, h: r.height };
+    // A rect measured mid-animation is scaled down (the area card arrives at
+    // scale 0.85), so reserve the full layout size around the same centre;
+    // without a transform the offset size equals the rect and nothing changes.
+    const w = Math.max(r.width, el.offsetWidth);
+    const h = Math.max(r.height, el.offsetHeight);
+    return { x: r.x + (r.width - w) / 2, y: r.y + (r.height - h) / 2, w, h };
   });
   if (!boxesEqual(boxes, blockerBoxes)) blockerBoxes = boxes;
 }
