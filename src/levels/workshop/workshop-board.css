@@ -54,6 +54,16 @@
 .ws-ticks--thin {
   stroke-width: 1;
 }
+.ws-closeup {
+  fill: #fdf3c9;
+  stroke: #c9a64a;
+}
+.ws-closeup-join {
+  stroke: #c9a64a;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.55;
+}
 .ws-garden {
   fill: #d8ebcc;
 }
