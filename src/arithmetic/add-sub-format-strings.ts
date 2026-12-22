@@ -41,7 +41,7 @@ export const addSubFormatStrings = {
     // result is also the bug value of another pair in the set (the decoy).
     matchAddSub: 'Nối mỗi phép tính với kết quả của nó.',
     matchAddSubPrompt: 'Chạm một phép tính, rồi chạm kết quả của nó.',
-    askCarry: 'Có nhớ 1 không?',
+    askCarry: 'Ở hàng vừa tính, có nhớ 1 không?',
     askBorrowOnes: 'Hàng đơn vị: {text}. Có phải vay 1 không?',
     askBorrowTens: 'Hàng chục: {text}. Có phải vay 1 không?',
     askBorrowHundreds: 'Hàng trăm: {text}. Có phải vay 1 không?',
@@ -83,7 +83,7 @@ export const addSubFormatStrings = {
     // result is also the bug value of another pair in the set (the decoy).
     matchAddSub: 'Match each calculation with its result.',
     matchAddSubPrompt: 'Tap a calculation, then tap its result.',
-    askCarry: 'Do you carry 1?',
+    askCarry: 'In the column you just did, do you carry 1?',
     askBorrowOnes: 'Ones: {text}. Do you borrow 1?',
     askBorrowTens: 'Tens: {text}. Do you borrow 1?',
     askBorrowHundreds: 'Hundreds: {text}. Do you borrow 1?',

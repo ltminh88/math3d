@@ -64,7 +64,7 @@ const twaRaw = defineStrings('wrongAnswer', {
       'Bạn điền cả đoạn AB dài {len} cm, M là trung điểm nên AM chỉ bằng một nửa. Mình chia {len} thành hai phần bằng nhau nhé.',
     mid3Quarter:
       'Bạn chia AB thành bốn phần rồi, trung điểm chỉ chia AB thành hai phần bằng nhau. Mình chia {len} thành hai phần bằng nhau nhé.',
-    midFallback: 'Bạn nhìn hình nhé, điểm M nằm ở đâu trên đoạn AB.',
+    midFallback: 'Bạn nhìn lại đoạn AB và các số đã cho nhé.',
     // Nhóm 4 — diện tích đếm ô (meas-area-count / meas-area-equal)
     areaMissOne: 'Bạn đếm sót một ô rồi. Đếm lại từng ô, chỉ tay vào từng ô nhé.',
     areaExtraOne: 'Bạn đếm thừa một ô rồi. Đếm lại từng ô, chỉ tay vào từng ô nhé.',
@@ -117,7 +117,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     moneyChangeAdded:
       'Bạn cộng {paid} với {total} rồi. Tiền thừa là lấy {paid} trừ đi {total}, bạn thử lại nhé.',
     moneyChangeOneNote:
-      'Bạn lệch đúng một tờ tiền rồi. Mình đếm lại từng tờ {paid} trừ {total} nhé.',
+      'Bạn lệch đúng một tờ tiền rồi. Mình tính lại {paid} trừ {total} nhé.',
     moneyChangeFallback:
       'Bạn kiểm tra lại phép tính với {paid} và {total} nhé, mình trừ từng bước một.',
     moneyTotalPaidNote: 'Bạn điền tờ {paid} đồng rồi. Mình tính tổng {count} món trước đã nhé.',
@@ -160,7 +160,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     dataMinNear: 'Cột bạn chọn cũng ít, nhưng chưa phải ít nhất. Mình so lại các cột nhé.',
     dataMaxReversed: 'Bạn chọn ngược rồi. Đề hỏi nhiều nhất, mình tìm số lớn nhất trong bảng nhé.',
     dataMinReversed: 'Bạn chọn ngược rồi. Đề hỏi ít nhất, mình tìm số bé nhất trong bảng nhé.',
-    dataMaxMinFallback: 'Bạn so lại các cột nhé, cột nào có số lớn nhất, cột nào có số bé nhất?',
+    dataMaxMinFallback: 'Bạn so lại các số trong bảng nhé, rồi chọn cột đúng với câu hỏi.',
     dataTallyCountedAll: 'Bạn đếm cả dấu X rồi. Đề chỉ hỏi dấu O thôi, bạn đếm lại nhé.',
     dataTallyCountedMiss: 'Bạn đếm dấu X rồi. Đề hỏi dấu O cơ, bạn đếm lại nhé.',
     dataTallyFallback: 'Bạn đếm lại từng dấu một nhé, O là trúng, X là trượt.',
@@ -185,7 +185,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     carryWrongOpSub: 'Đề hỏi trừ mà bạn cộng rồi. Mình tính lại {a} trừ {b} nhé.',
     carryCheckAdd: 'Bạn kiểm tra lại hàng {col} xem đã nhớ 1 chưa nhé.',
     digitStepWholeSum:
-      'Ô này chỉ viết một chữ số thôi. Bạn viết chữ số hàng đơn vị, còn 1 chục thì nhớ sang hàng bên trái nhé.',
+      'Ô này chỉ viết một chữ số thôi. Bạn viết chữ số cuối của tổng cột này, còn 1 thì nhớ sang hàng bên trái nhé.',
     carryCheckSub: 'Bạn kiểm tra lại hàng {col} xem đã vay 1 chưa nhé.',
     carryCheckSubLent: 'Hàng {col} đã cho vay 1. Bạn kiểm tra xem đã bớt 1 chưa nhé.',
     digitStepOneColumn: 'Ô này chỉ viết một chữ số của hàng đang hỏi thôi, tính lại hàng này nhé.',
@@ -355,7 +355,7 @@ const twaRaw = defineStrings('wrongAnswer', {
       'You wrote the whole AB, {len} cm; M is the midpoint, so AM is only half of it. Split {len} into two equal parts.',
     mid3Quarter:
       'You split AB into four parts; the midpoint splits AB into two equal parts. Split {len} into two equal parts.',
-    midFallback: 'Look at the picture: where is M on segment AB?',
+    midFallback: 'Look at segment AB and the numbers given again.',
     areaMissOne:
       'You missed one square. Count again one by one, pointing at each square as you count.',
     areaExtraOne:
@@ -409,7 +409,7 @@ const twaRaw = defineStrings('wrongAnswer', {
       'You gave back the whole {paid} dong note. Only the extra part comes back.',
     moneyChangeAdded: 'You added {paid} and {total}. Change is {paid} take away {total}.',
     moneyChangeOneNote:
-      'You are off by exactly one banknote. Count again from {paid} take away {total}.',
+      'You are off by exactly one banknote. Work out {paid} take away {total} again.',
     moneyChangeFallback: 'Check your sum with {paid} and {total} again, one step at a time.',
     moneyTotalPaidNote:
       'You wrote the {paid} dong note. Work out the total of {count} items first.',
@@ -456,7 +456,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     dataMinReversed:
       'You picked the opposite one. The question asks for the fewest, so find the smallest number in the table.',
     dataMaxMinFallback:
-      'Compare the columns again: which has the biggest number, which has the smallest?',
+      'Compare the numbers in the table again, then pick the column the question asks for.',
     dataTallyCountedAll: 'You counted the X marks too. Only count the O marks.',
     dataTallyCountedMiss: 'You counted the X marks. The question asks for the O marks.',
     dataTallyFallback: 'Count the marks again one by one: O is a hit, X is a miss.',
@@ -473,7 +473,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     dataChanceDiceNotThere:
       'There is no {face} face on the die. The die only has faces from 1 to 6.',
     dataChanceDiceAll:
-      'Look again at the faces of the die: is there a face with fewer than 1 dot or more than 6 dots?',
+      'Look again at the faces of the die: is there a face with no dots, or with more than 6 dots?',
     dataChanceBagCheck: 'Check each colour asked about and how many to draw.',
     dataFallback:
       'Find the row the question asks about, then read across to the column it asks about.',
@@ -483,7 +483,7 @@ const twaRaw = defineStrings('wrongAnswer', {
       'The question asks you to subtract, but you added. Work out {a} take away {b} again.',
     carryCheckAdd: 'Check the {col} column again — did you carry the 1?',
     digitStepWholeSum:
-      'This box takes one digit only. Write the ones digit and carry the 1 ten to the next column.',
+      'This box takes one digit only. Write the last digit of this column’s total and carry the 1 to the next column.',
     carryCheckSub: 'Check the {col} column again — did you borrow 1?',
     carryCheckSubLent: 'The {col} column lent 1. Check that you took that 1 away.',
     digitStepOneColumn: 'This box takes one digit. Work out only this column again.',
@@ -578,7 +578,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     bugMisalignedColumns:
       'Your digits are not lined up. Write the lower number so the units line up under the units.',
     bugSecondRegroupDropped:
-      'You remembered the first carry but forgot the second one. Work column by column and carry every regroup into the next column.',
+      'You carried the first time but forgot the second carry. Work column by column and add each carry into the next column.',
     bugSecondRegroupDroppedSub:
       'You forgot to take 1 away after the second borrow. Do each column again.',
     bugNumberLine:

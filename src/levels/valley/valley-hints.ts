@@ -65,5 +65,6 @@ function definitionKey(item: GeoItem): string {
 export function valleyHint(item: GeoItem, rung: 1 | 2 | 3): ValleyHint {
   if (rung === 1) return { key: 'hint1', aid: false };
   if (rung === 2) return { key: definitionKey(item), aid: false };
+  if (item.skillId === 'geo-shape-count') return { key: 'aidCount', aid: true };
   return { key: AID_KEY[VALLEY_KIND[item.skillId] as ValleyKind], aid: true };
 }
