@@ -132,6 +132,13 @@
   #dialog:has(.lesson-topic) {
     padding-block: 20px;
   }
+  /* Keeping "1 000" whole wraps the continue button to two lines; trim its
+     padding and margin so the opening view still shows seven whole rows
+     at 375x667 (the button stays well over 44 px). */
+  .lesson-continue {
+    padding-block: 9px;
+    margin-bottom: 8px;
+  }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   #dialog:has(.lesson-topic) {
