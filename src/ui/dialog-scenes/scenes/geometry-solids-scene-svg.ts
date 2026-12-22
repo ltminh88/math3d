@@ -100,7 +100,7 @@ function drawSolid(
 }
 
 function renderSolids(scene: Solids): SVGElement {
-  const svg = sceneRoot(320, 280, 'Khối');
+  const svg = sceneRoot(320, 284, 'Khối');
   const single = scene.solids.length === 1;
   scene.solids.forEach((solid, i) => {
     const cell = single

@@ -147,7 +147,7 @@ export function createThermometersView(
   const tMax = scene.max ?? 50;
   const n = scene.readings.length;
   const width = Math.max(150, n * 100);
-  const svg = svgRoot(width, 260, ws('board'));
+  const svg = svgRoot(width, 265, ws('board'));
   const [top, bottom] = [20, 214];
   const y = (t: number) => bottom - (t / tMax) * (bottom - top);
   scene.readings.forEach((r, i) => {
@@ -176,7 +176,7 @@ export function createThermometersView(
     svg.append(svgEl('path', { d, class: 'ws-ticks ws-ticks--thin' }));
     for (let t = 0; t <= tMax; t += 10)
       svg.append(label([cx - 14, y(t)], String(t), 'ws-label ws-label--small', 'end'));
-    svg.append(label([cx, 252], r.label, 'ws-label'));
+    svg.append(label([cx, 255], r.label, 'ws-label'));
   });
   svg.append(label([width - 16, top], '°C', 'ws-label ws-label--small'));
   return wrap('workshop-thermometers', svg);
