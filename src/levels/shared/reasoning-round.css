@@ -61,3 +61,118 @@
     padding: 12px 14px;
   }
 }
+
+/* Sentence-length answer labels (choose-all-correct statements run to
+   118 chars) and tile boards in the round panel: at the panel's 420 px
+   (44vw on landscape phones) the statements stacked past the frame and
+   the panel scrolled hundreds of px, hiding the done button. These
+   rounds take the full width the frame allows, statements two by two,
+   and the portrait sheet may use the whole height; text stays >= 13 px
+   and buttons >= 44 px. */
+.reasoning-round:has(.kit-multi, .kit-match, .kit-order, .kit-choices) {
+  width: min(820px, calc(100vw - 32px));
+}
+.reasoning-round .kit-multi {
+  gap: 8px;
+}
+.reasoning-round .kit-multi__option {
+  flex: 1 1 45%;
+  padding: 8px 12px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+@media (max-height: 520px) {
+  .reasoning-round:has(.kit-multi, .kit-match, .kit-order, .kit-choices) {
+    padding: 10px 14px;
+  }
+  .reasoning-round:has(.kit-multi, .kit-match, .kit-order, .kit-choices)
+    :is(.reasoning-round__badge, .reasoning-round__eyebrow, .reasoning-round__title) {
+    display: none;
+  }
+  .reasoning-round:has(.kit-multi, .kit-match, .kit-order, .kit-choices) .reasoning-round__title {
+    margin: 0 0 4px;
+    font-size: 18px;
+  }
+  .reasoning-round:has(.kit-multi, .kit-match, .kit-order, .kit-choices) .reasoning-round__hint {
+    min-height: 44px;
+    margin-bottom: 6px;
+  }
+  .reasoning-round .kit-step-card:has(.kit-multi, .kit-match, .kit-order, .kit-choices) {
+    gap: 4px;
+    font-size: 15px;
+  }
+  .reasoning-round .kit-multi__option {
+    padding: 4px 8px;
+    font-size: 13px;
+    line-height: 1.22;
+  }
+  .reasoning-round .kit-multi__done,
+  .reasoning-round .kit-order__done,
+  .reasoning-round .kit-match__done {
+    min-height: 44px;
+  }
+  .reasoning-round .kit-match__columns,
+  .reasoning-round .kit-match__column,
+  .reasoning-round .kit-order__bank,
+  .reasoning-round .kit-order__slots,
+  .reasoning-round .kit-order,
+  .reasoning-round .kit-match {
+    gap: 4px;
+  }
+  .reasoning-round .kit-match__left,
+  .reasoning-round .kit-match__right,
+  .reasoning-round .kit-order__tile {
+    padding: 4px 10px;
+  }
+  .reasoning-round .kit-order__slot {
+    min-height: 44px;
+  }
+  .reasoning-round .kit-match,
+  .reasoning-round .kit-order {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+  .reasoning-round .kit-match__done,
+  .reasoning-round .kit-order__done {
+    min-width: 88px;
+  }
+  .reasoning-round .kit-match__left,
+  .reasoning-round .kit-match__right {
+    min-height: 44px;
+  }
+  .reasoning-round .kit-choices button {
+    flex: 1 1 45%;
+    padding: 6px 10px;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+}
+@media (max-aspect-ratio: 21 / 20) {
+  .reasoning-round:has(.kit-multi, .kit-match, .kit-order, .kit-choices) {
+    max-height: calc(100% - 24px);
+    padding: 10px 12px;
+  }
+  .reasoning-round:has(.kit-multi, .kit-match, .kit-order, .kit-choices)
+    :is(.reasoning-round__badge, .reasoning-round__eyebrow) {
+    display: none;
+  }
+  .reasoning-round:has(.kit-multi, .kit-match, .kit-order, .kit-choices) .reasoning-round__title {
+    margin: 0 0 4px;
+    font-size: 18px;
+  }
+  .reasoning-round:has(.kit-multi, .kit-match, .kit-order, .kit-choices) .reasoning-round__hint {
+    min-height: 44px;
+    margin-bottom: 6px;
+  }
+  .reasoning-round .kit-step-card:has(.kit-multi, .kit-match, .kit-order, .kit-choices) {
+    gap: 4px;
+    font-size: 15px;
+  }
+  .reasoning-round .kit-multi__option {
+    flex: 1 1 100%;
+    padding: 5px 9px;
+    font-size: 13.5px;
+    line-height: 1.25;
+  }
+}
