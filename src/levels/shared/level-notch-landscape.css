@@ -107,7 +107,7 @@
   }
 
   /* The narrower dock must not squeeze the six-key pad under 44 px a key
-     (294 px in all): the prompt column gives up its share of the strips to
+     (296 px in all): the prompt column gives up its share of the strips to
      the answer column, but only as far as the keys need it, so the question
      and its hint do not wrap more than they have to. At no notch the shares
      are the dock's own: 0.8fr / 1.2fr, 0.6 / 1.4 in the city, 0.7 / 1.3 in
@@ -131,7 +131,7 @@
         max(
           (100% - 14px - var(--notch-left) - var(--notch-right)) *
           var(--prompt-share),
-          min((100% - 14px) * var(--prompt-share), 100% - 14px - 294px)
+          min((100% - 14px) * var(--prompt-share), 100% - 14px - 296px)
         )
       )
       minmax(0, 1fr);

@@ -13,8 +13,9 @@
 /* Portrait iPads: the guide card already sits in a second row (top 70-76 px)
    and the progress badge owns the top-right corner, so the zoom group takes
    the free place beside the leave button, as in landscape, instead of
-   covering the badge. The regular 834 px frame keeps its layout. */
-@media (orientation: portrait) and (min-width: 701px) and (max-width: 833px) {
+   covering the badge. Lower windows stack the group under the badge instead
+   (math-panel-portrait-zoom.css). */
+@media (orientation: portrait) and (min-width: 701px) and (min-height: 901px) {
   .level-layer .level-zoom {
     left: 210px;
     right: auto;
@@ -66,10 +67,10 @@
   }
 }
 
-/* The tower floor badge is taller than the other badges, so on tall
-   landscape frames the panel starts below it, as it already does on the
-   narrower iPad frames. */
-@media (orientation: landscape) and (min-width: 900px) and (min-height: 800px) {
+/* The tower floor badge is taller than the other badges, so on tall frames
+   the panel starts below it, as it already does on the narrower iPads. */
+@media (orientation: landscape) and (min-width: 900px) and (min-height: 800px),
+  (orientation: portrait) and (min-width: 834px) and (min-height: 1000px) {
   .level-layer .tower-panel {
     top: 112px;
     max-height: calc(100% - 128px);

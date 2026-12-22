@@ -3,7 +3,7 @@
 // to cover each other: the centred guide card slid under the panel or over
 // the leave/zoom buttons, the zoom group sat on the progress badge in
 // portrait, and the tower floor badge clipped the guide card. Measured on all
-// ten levels at nine frames; every pair must stay clear, nothing may leave
+// ten levels at twelve frames; every pair must stay clear, nothing may leave
 // the screen, and the buttons keep their 44 px floor.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
@@ -27,9 +27,12 @@ const FRAMES: Array<[number, number]> = [
   [768, 1024],
   [810, 1080],
   [820, 1180],
+  [834, 1194],
+  [1024, 1366],
   [1024, 768],
   [1080, 810],
   [1180, 820],
+  [1194, 834],
   [1280, 720],
   [1366, 1024],
   [960, 600],
