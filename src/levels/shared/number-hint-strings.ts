@@ -51,8 +51,7 @@ export const numberHintTable = {
     planOrderAsc: 'Chọn số bé nhất trong các số chưa dùng cho vị trí này.',
     lookOrderDesc: 'Giảm dần là từ lớn đến bé. So các số còn lại với nhau.',
     planOrderDesc: 'Chọn số lớn nhất trong các số chưa dùng cho vị trí này.',
-    planOrderLast: 'So các số còn lại từ hàng cao nhất, chọn số lớn nhất nhé.',
-    planOrderLastDesc: 'So các số còn lại từ hàng cao nhất, chọn số bé nhất nhé.',
+    planOrderLast: 'Số còn lại chưa dùng chính là số cuối cùng.',
     planMaxNumber: 'Loại dần số bé hơn, số còn lại cuối cùng là số lớn nhất.',
     planMinNumber: 'Loại dần số lớn hơn, số còn lại cuối cùng là số bé nhất.',
     lookCardsLargest: 'Hàng cao nhất quyết định độ lớn: đặt chữ số lớn nhất lên đầu.',
@@ -88,7 +87,7 @@ export const numberHintTable = {
     lookPatternSub: 'Mỗi số kém số đứng trước bao nhiêu? Đó là bước đếm.',
     planPatternSub: 'Lấy số đứng trước trừ đi bước đếm là ra số tiếp theo.',
     lookChooseAll: 'Xét từng câu một: tự tính kết quả rồi mới so với số trong câu.',
-    planChooseAll: 'Câu nào tính ra khớp số trong câu thì chạm, còn lại bỏ nhé.',
+    planChooseAll: 'Chạm mọi câu đúng, bỏ câu sai. Kiểm đủ bốn câu rồi mới bấm Xong.',
   },
   en: {
     lookReadSmall: 'Read from left to right: hundreds, then tens, then ones.',
@@ -141,8 +140,7 @@ export const numberHintTable = {
     planOrderAsc: 'Pick the smallest of the numbers not used yet for this place.',
     lookOrderDesc: 'Going down means largest to smallest. Compare the numbers left.',
     planOrderDesc: 'Pick the largest of the numbers not used yet for this place.',
-    planOrderLast: 'Compare the numbers left from the highest place; pick the largest.',
-    planOrderLastDesc: 'Compare the numbers left from the highest place; pick the smallest.',
+    planOrderLast: 'The one number not used yet is the last number.',
     planMaxNumber: 'Cross out smaller numbers; the last one left is the largest.',
     planMinNumber: 'Cross out larger numbers; the last one left is the smallest.',
     lookCardsLargest: 'The highest place decides the size: put the largest digit first.',
@@ -178,7 +176,7 @@ export const numberHintTable = {
     lookPatternSub: 'How much does each number drop from the one before? That is the step.',
     planPatternSub: 'Take the step away from the number before to get the next one.',
     lookChooseAll: 'Check each sentence on its own: work it out, then compare with its number.',
-    planChooseAll: 'Tap a sentence only if it works out to the number in it.',
+    planChooseAll: 'Tap every true sentence, leave the false ones. Check all four, then Done.',
   },
 } as const;
 

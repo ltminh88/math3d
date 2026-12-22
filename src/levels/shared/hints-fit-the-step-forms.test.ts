@@ -51,15 +51,15 @@ describe('hints fit the step', () => {
 
   it('choose-all, ordering last and comparing a sum name the next move', () => {
     expect(hint('choose-all-correct', 3, askIs('pickAllTrue'))).toBe(
-      'Câu nào tính ra khớp số trong câu thì chạm, còn lại bỏ nhé.',
+      'Chạm mọi câu đúng, bỏ câu sai. Kiểm đủ bốn câu rồi mới bấm Xong.',
     );
     const lastOf = (story: string) => (item: PracticeItem, index: number) =>
       askIs('askLast')(item, index) && item.story.key === story;
     expect(hint('num-order-1000', 3, lastOf('orderAsc'))).toBe(
-      'So các số còn lại từ hàng cao nhất, chọn số lớn nhất nhé.',
+      'Số còn lại chưa dùng chính là số cuối cùng.',
     );
     expect(hint('num-order-1000', 3, lastOf('orderDesc'))).toBe(
-      'So các số còn lại từ hàng cao nhất, chọn số bé nhất nhé.',
+      'Số còn lại chưa dùng chính là số cuối cùng.',
     );
     const sum = (item: PracticeItem, index: number) =>
       askIs('askCompare')(item, index) && item.story.key.endsWith('Expr');
@@ -74,17 +74,17 @@ describe('hints fit the step', () => {
     );
     expect(hint('chance-dice', 2, () => true)).toContain('Có thể');
     expect(hint('chance-bag', 3, () => true)).toBe(
-      'Đếm trước trong túi có bao nhiêu viên mỗi màu nhé.',
+      'Trước hết, đếm xem trong túi mỗi màu có bao nhiêu nhé.',
     );
   });
 
   it('a unit change asks about the one relation it needs', () => {
     expect(hint('time-unit-convert', 2, () => true)).toContain(
-      'đơn vị lớn bằng bao nhiêu đơn vị nhỏ?',
+      'một giờ có mấy phút, một ngày có mấy giờ?',
     );
     setLanguage('en');
     expect(hint('time-unit-convert', 2, () => true)).toContain(
-      'how many of the small unit make one big unit?',
+      'how many minutes in an hour, how many hours in a day?',
     );
   });
 
@@ -131,10 +131,10 @@ describe('hints fit the step', () => {
   it('month lengths count knuckles; February gains a day in a leap year', () => {
     const month = (m: number) => (item: PracticeItem) => item.story.params?.m === m;
     expect(hint('months-days-count', 3, (item) => item.story.params?.m !== 2)).toBe(
-      'Đếm trên nắm tay: lồi là tháng dài, lõm là tháng ngắn nhé.',
+      'Tháng Một ở chỗ lồi đầu tiên. Đếm hết tay thì quay lại chỗ lồi đầu nhé.',
     );
     expect(hint('months-days-count', 3, month(2))).toBe(
-      'Năm nhuận thì tháng Hai có thêm một ngày nhé.',
+      'Lấy hai chữ số cuối của năm chia cho 4. Chia hết thì đó là năm nhuận.',
     );
   });
 

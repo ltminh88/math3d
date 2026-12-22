@@ -102,12 +102,21 @@ export function reasoningHint(item: PracticeItem, rung: number, stepIndex: numbe
   // The compare skills ask the other question first at the top tier, so the
   // look and the plan follow the step's question: "how many more" gets the
   // neutral bar look and subtracts, "how many times" divides.
-  if (rung === 2) return rungText(compare && stepKey.startsWith('askMore') ? 'lookCompare' : look);
+  if (rung === 2) {
+    // Only the box story packs into boxes; groups, rope and cars take the part wording.
+    if (look === 'lookDiv' && item.story.key !== 'divRemFloor') return rungText('lookDivPart');
+    return rungText(compare && stepKey.startsWith('askMore') ? 'lookCompare' : look);
+  }
   const planKey = compare
     ? stepKey.startsWith('askMore')
       ? 'planMoreCompare'
       : 'planTimesCompare'
     : plan;
+  // A bracketed expression works the brackets first, not multiplication first.
+  const bracketed =
+    planKey === 'planExpr' &&
+    (item.skillId === 'expr-brackets' || String(item.story.params?.text ?? '').includes('('));
   const op = hintStepOperation(item, stepIndex);
-  return op ? `${rungText(planKey)} ${trr('thisStep', { op })}` : rungText(planKey);
+  const planText = rungText(bracketed ? 'planExprBrackets' : planKey);
+  return op ? `${planText} ${trr('thisStep', { op })}` : planText;
 }

@@ -118,7 +118,17 @@ describe('digit steps name no other column', () => {
     const sub = item('add-sub-1000', { key: 'subCalc', params: { a: 951, b: 319 } }, [
       num('askDiff', 632),
     ]);
-    expect(explain(sub, 0, 642)).toEqual({ key: 'carryCheckSub', params: { col: 'chục' } });
+    // The tens column lent 1 to the ones and was not reduced: too big by 10.
+    expect(explain(sub, 0, 642)).toEqual({ key: 'carryCheckSubLent', params: { col: 'chục' } });
+    const lent = item('add-sub-1000', { key: 'subCalc', params: { a: 202, b: 63 } }, [
+      num('askDiff', 139),
+    ]);
+    expect(explain(lent, 0, 239)).toEqual({ key: 'carryCheckSubLent', params: { col: 'trăm' } });
+    // Too small in the borrowing column itself: that column had to borrow.
+    const borrow = item('add-sub-1000', { key: 'subCalc', params: { a: 908, b: 485 } }, [
+      num('askDiff', 423),
+    ]);
+    expect(explain(borrow, 0, 413)).toEqual({ key: 'carryCheckSub', params: { col: 'chục' } });
     // 5 435 + 1 644 carries out of the hundreds; a tens slip is not that carry.
     const add = item('add-4digit', { key: 'addCalc', params: { a: 5435, b: 1644 } }, [
       num('askSum', 7079),

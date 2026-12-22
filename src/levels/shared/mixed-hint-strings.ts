@@ -4,6 +4,7 @@
 import { defineStrings } from '../../i18n/i18n';
 import { EXPRESSION_HINT_STRINGS } from './expression-hint-strings';
 import { GEOMETRY_HINT_STRINGS } from './geometry-hint-strings';
+import { MIXED_TIMES_HINT_STRINGS } from './mixed-times-hint-strings';
 import { READ_AND_BUY_HINT_STRINGS } from './read-and-buy-hint-strings';
 
 export const mixedHintTable = {
@@ -35,7 +36,7 @@ export const mixedHintTable = {
     planMoneyPickNotes: 'Chọn tờ lớn nhất không vượt số tiền còn thiếu, cộng dần tới đủ.',
     lookMoneyPickFewest: 'Dùng ít tờ nhất thì ưu tiên các tờ tiền lớn trước.',
     lookChanceCases: 'Chắc chắn: luôn xảy ra. Có thể: lúc có lúc không. Không thể: không bao giờ.',
-    planChanceBag: 'Đếm trước trong túi có bao nhiêu viên mỗi màu nhé.',
+    planChanceBag: 'Trước hết, đếm xem trong túi mỗi màu có bao nhiêu nhé.',
     planChanceDice: 'Đếm các mặt khớp với điều đó: không mặt nào, một vài mặt hay tất cả?',
     lookTableMost: 'Nhiều nhất là số lớn nhất; so tất cả các số trong bảng nhé.',
     planTableMost: 'So các số trong bảng, rồi nhìn lên đầu cột có số lớn nhất.',
@@ -84,18 +85,7 @@ export const mixedHintTable = {
     planThemUnits: 'Lấy số đang có cộng với số đơn vị thêm nhé.',
     lookBotUnits: 'Bớt đi mấy đơn vị là trừ đi bấy nhiêu.',
     planBotUnits: 'Lấy số đang có trừ đi số đơn vị bớt nhé.',
-    lookWpOtherDivide: 'Số của bạn thứ hai là số của bạn thứ nhất giảm đi mấy lần?',
-    lookWpOtherTimes: 'Số của bạn thứ hai gấp mấy lần số của bạn thứ nhất?',
-    planWpOtherTimes: 'Lấy số của bạn thứ nhất nhân với số lần nhé.',
-    planWpOtherDivide: 'Lấy số của bạn thứ nhất chia cho số lần nhé.',
-    lookWpLeftDivide: 'Tìm số của bạn thứ hai trước, đó cũng là phần bớt đi.',
-    planWpLeftDivide: 'Lấy số lúc đầu trừ phần bớt đi nhé.',
-    lookWpLeftTimes: 'Tìm số của bạn thứ hai trước, rồi trừ phần bớt đi.',
-    planWpLeftTimes: 'Lấy số của bạn thứ hai trừ phần bớt đi nhé.',
-    lookWpPickDivideExpr: 'Phép tính đúng phải giảm đi mấy lần trước, rồi mới trừ.',
-    planWpPickDivideExpr: 'Đọc đề theo thứ tự: giảm đi mấy lần, rồi trừ phần đó.',
-    lookWpPickTimesExpr: 'Phép tính đúng phải gấp lên mấy lần trước, rồi mới trừ.',
-    planWpPickTimesExpr: 'Đọc đề theo thứ tự: gấp lên mấy lần, rồi trừ phần bớt đi.',
+    ...MIXED_TIMES_HINT_STRINGS.vi,
     ...READ_AND_BUY_HINT_STRINGS.vi,
     ...GEOMETRY_HINT_STRINGS.vi,
     ...EXPRESSION_HINT_STRINGS.vi,
@@ -177,18 +167,7 @@ export const mixedHintTable = {
     planThemUnits: 'Add the units to the number you have.',
     lookBotUnits: 'Fewer units means take that many away from the number.',
     planBotUnits: 'Take the units away from the number you have.',
-    lookWpOtherDivide: 'The second amount is the first amount divided by how many?',
-    lookWpOtherTimes: 'How many times as big as the first is the second amount?',
-    planWpOtherTimes: 'Multiply the first amount by the number of times.',
-    planWpOtherDivide: 'Divide the first amount by the number of times.',
-    lookWpLeftDivide: 'Find the second amount first; that is the part taken away.',
-    planWpLeftDivide: 'Start with the first amount and subtract the part taken away.',
-    lookWpLeftTimes: 'Find the second amount first, then take that part away.',
-    planWpLeftTimes: 'Start with the second amount and subtract the part taken away.',
-    lookWpPickDivideExpr: 'The right calculation divides first, then subtracts.',
-    planWpPickDivideExpr: 'Read the story in order: divide first, then subtract the part.',
-    lookWpPickTimesExpr: 'The right calculation multiplies first, then subtracts.',
-    planWpPickTimesExpr: 'Read the story in order: multiply first, then subtract the part.',
+    ...MIXED_TIMES_HINT_STRINGS.en,
     ...READ_AND_BUY_HINT_STRINGS.en,
     ...GEOMETRY_HINT_STRINGS.en,
     ...EXPRESSION_HINT_STRINGS.en,

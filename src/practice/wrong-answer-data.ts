@@ -8,11 +8,8 @@
 import type { DataTableScene } from '../data/data-scene-types';
 import { renderDataPrompt } from '../data/data-strings';
 import type { PracticeItem } from './practice-scene';
-import {
-  numParam,
-  type WrongAnswerContext,
-  type WrongAnswerExplanation,
-} from './wrong-answer-explanation';
+import { explainChance } from './wrong-answer-chance';
+import { type WrongAnswerContext, type WrongAnswerExplanation } from './wrong-answer-explanation';
 
 // dataFallback is the table-read sentence (find the row, read across); the
 // sums/fill/chance forms each return their own fallback below.
@@ -155,44 +152,6 @@ function explainTally(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
   // else (review B7), so it gets its own key.
   if (ctx.item.story.key === 'tallyStoryVehicles') return { key: 'dataTallyFallbackVehicles' };
   return { key: 'dataTallyFallback' };
-}
-
-function explainChance(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
-  if (!ctx.option) return null;
-  const tag = ctx.option.misconception;
-  const bag = ctx.skillId === 'chance-bag';
-  // The face is on the step prompt ("ra mặt {face} chấm"), not on the story.
-  const face = numParam(ctx.step.prompt.params, 'face');
-  // A wrong option's tag says what the child chose (before the dash) versus what is
-  // right (after it): "certain-when-possible" = chose "certain", correct is "possible".
-  const [chosen, right] = tag?.split('-when-') ?? [];
-  if (bag) {
-    // Drawing two of one colour: a one-draw sentence does not fit. A mixed
-    // draw keeps the colour sentences below.
-    const event = ctx.step.prompt.key;
-    if (event.endsWith('EventTwo')) return { key: 'dataChanceBagCheck' };
-  }
-  if (tag === undefined || chosen === undefined || right === undefined)
-    return bag ? { key: 'dataChanceBagCheck' } : { key: 'dataChanceDiceAll' };
-  if (bag) {
-    if (chosen === 'certain' && right === 'possible') return { key: 'dataChanceBagCertain' };
-    if (right === 'impossible') return { key: 'dataChanceBagNotThere' };
-    return { key: 'dataChanceBagIsThere' };
-  }
-  if (chosen === 'certain' && right === 'possible') {
-    if (face === undefined) return { key: 'dataChanceDiceAll' };
-    return { key: 'dataChanceDiceCertain', params: { face } };
-  }
-  if (right === 'certain') return { key: 'dataChanceDiceAll' };
-  if (right === 'possible') {
-    if (face === undefined) return { key: 'dataChanceDiceAll' };
-    return { key: 'dataChanceDiceIsThere', params: { face } };
-  }
-  if (right === 'impossible') {
-    if (face === undefined) return { key: 'dataChanceDiceAll' };
-    return { key: 'dataChanceDiceNotThere', params: { face } };
-  }
-  return { key: 'dataChanceDiceAll' };
 }
 
 export function explainData(ctx: WrongAnswerContext): WrongAnswerExplanation | null {

@@ -6,6 +6,8 @@ import type { WrongAnswerContext, WrongAnswerExplanation } from './wrong-answer-
 import { parseUnknown, type UnknownForm } from './wrong-answer-unknown-form';
 
 const FALLBACK: WrongAnswerExplanation = { key: 'unknown1Fallback' };
+/** The part step is a plain calculation, not the missing number yet. */
+const PART_FALLBACK: WrongAnswerExplanation = { key: 'unknownPartFallback' };
 
 /** Tier 3 step 0 (askPart): the right-side calculation itself. */
 function explainPart(form: UnknownForm, w: number, wp: boolean): WrongAnswerExplanation {
@@ -17,7 +19,7 @@ function explainPart(form: UnknownForm, w: number, wp: boolean): WrongAnswerExpl
       return { key: wp ? 'unknownPartSubInsteadWp' : 'unknownPartSubInstead', params: { b, c } };
     if (w === a - b || w === a * b)
       return { key: wp ? 'unknownPartUsedAWp' : 'unknownPartUsedA', params: { a, b, c } };
-    return FALLBACK;
+    return PART_FALLBACK;
   }
   if (form.op === 'mul3') {
     const { a, b } = form;
@@ -25,9 +27,9 @@ function explainPart(form: UnknownForm, w: number, wp: boolean): WrongAnswerExpl
     if (w === a - b) return { key: 'unknownPartSubInsteadAdd', params: { a, b } };
     if (w === a) return { key: 'unknownPartOneAddend', params: { a, b } };
     if (w === b) return { key: 'unknownPartOneAddend', params: { a: b, b: a } };
-    return FALLBACK;
+    return PART_FALLBACK;
   }
-  return FALLBACK;
+  return PART_FALLBACK;
 }
 
 function explainMain(form: UnknownForm, w: number, wp: boolean): WrongAnswerExplanation {

@@ -115,7 +115,7 @@ export function numberFormHint(item: PracticeItem, stepIndex: number): NumberRun
         : pair('lookOrderAsc', 'planOrderAsc');
     case 'askLast':
       return ORDER_DESC_STORIES.has(story)
-        ? pair('lookOrderDesc', 'planOrderLastDesc')
+        ? pair('lookOrderDesc', 'planOrderLast')
         : pair('lookOrderAsc', 'planOrderLast');
     case 'askMax':
       return pair('lookCompareExtreme', 'planMaxNumber');

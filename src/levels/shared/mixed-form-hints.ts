@@ -1,5 +1,7 @@
 // Hint rungs 2-3 for the fraction, money, data, unknown and times skills, picked by the
-// form of the question the child is on, not by the skill name alone. Keys are bare.
+// form of the question the child is on (the story and the step prompt), not by the skill
+// name alone: one skill asks several kinds of question. Keys are bare, in the mixed table;
+// the caller picks the table.
 import type { PracticeItem } from '../../practice/practice-scene';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { MixedHintKey } from './mixed-hint-strings';

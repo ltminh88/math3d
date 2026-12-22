@@ -94,14 +94,15 @@ const twaRaw = defineStrings('wrongAnswer', {
     fracKFriendsK: 'Số {k} chỉ là số bạn thôi. Bạn nhân phần một bạn với {k} xem bằng mấy nhé.',
     fracLeftWhole: 'Đó là toàn bộ. Lấy toàn bộ trừ đi phần đã khoanh nhé.',
     fracFallback: 'Lấy tổng chia lại cho số phần bằng nhau nhé.',
+    fracLeftFallback: 'Lấy tổng số trừ đi phần đã khoanh, tính lại cẩn thận nhé.',
     // Nhóm 6 — đồng hồ số La Mã / sáng–chiều (roman-clock-hour / clock-sang-chieu-24h)
     clockWrongPeriodAfternoon: 'Đồng hồ chỉ {h} giờ, mà đang buổi chiều. Bạn cộng thêm 12 giờ nhé.',
     clockWrongPeriodEvening: 'Đồng hồ chỉ {h} giờ, mà đang buổi tối. Bạn cộng thêm 12 giờ nhé.',
     clockKemWrongHour:
       'Kim giờ đã qua số {wrong} và đang gần tới số {h} rồi. Khi đọc giờ kém, mình đọc số giờ sắp tới nhé.',
-    clockFiveMin: 'Kim chỉ số đó: đếm 5, 10, 15… tới số đó nhé.',
+    clockFiveMin: 'Kim phút đang chỉ số {mark}: đếm 5, 10, 15… tới số {mark} nhé.',
     clockRomanSubtractive: 'Bạn nhìn lại chữ La Mã nhé, chữ I đứng trước hay sau chữ {big} đó?',
-    clockNearHour: 'Bạn nhìn lại kim giờ nhé: nó vừa qua số nào, đang gần tới số nào?',
+    clockNearHour: 'Bạn nhìn lại kim giờ nhé, nó gần số nào nhất?',
     clockNearMinute: 'Bạn nhìn lại kim phút nhé, đếm từng vạch 5 phút.',
     clockNearMinuteOne: 'Bạn nhìn lại kim phút nhé, đếm thêm từng vạch nhỏ, mỗi vạch là 1 phút.',
     clockSangChieuFallback:
@@ -123,9 +124,9 @@ const twaRaw = defineStrings('wrongAnswer', {
     moneyTotalChangeFirst: 'Bạn tính ra tiền thừa rồi. Mình tính tổng tiền trước đã nhé.',
     moneyTotalFallback: 'Bạn tính tổng tiền nhé: lấy giá mỗi món nhân với {count}.',
     moneyTotalMissed: 'Bạn sót một tờ tiền rồi. Mình đếm lại từng tờ trên bàn nhé.',
-    moneyTotalDouble: 'Cộng mệnh giá từng tờ, chỉ tay vào mỗi tờ đúng một lần nhé.',
+    moneyTotalDouble: 'Cộng số tiền ghi trên từng tờ, mỗi tờ chỉ đếm một lần thôi nhé.',
     moneyChangeZero: 'Tiền trả lại bằng tiền đưa trừ tiền mua; trừ lại từng cột nhé.',
-    moneyPlusOne: 'Cộng trừ lại theo từng nghìn đồng, đừng thêm 1 đồng nhé.',
+    moneyPlusOne: 'Giá ở đây đều tròn nghìn đồng, nên kết quả không lẻ 1 đồng đâu nhé.',
     moneyCountFallback: 'Bạn đếm lại từng tờ tiền trên bàn nhé.',
     moneyPickTooFew: 'Bạn chọn chưa đủ {target} đồng. Mình cộng lại các tờ đã chọn nhé.',
     moneyPickTooMuch: 'Bạn chọn nhiều hơn {target} đồng rồi. Mình thử bỏ bớt một tờ nhé.',
@@ -177,7 +178,7 @@ const twaRaw = defineStrings('wrongAnswer', {
       'Mặt {face} chấm không có trên xúc xắc đâu. Xúc xắc chỉ có từ 1 đến 6 chấm thôi nhé.',
     dataChanceDiceAll:
       'Mình xem lại các mặt của xúc xắc nhé: có mặt nào ít hơn 1 chấm hay nhiều hơn 6 chấm không?',
-    dataChanceBagCheck: 'Kiểm tra từng màu được hỏi và số viên cần lấy nhé.',
+    dataChanceBagCheck: 'Xem lại màu đề hỏi có bao nhiêu trong túi, và cần lấy ra mấy nhé.',
     dataFallback: 'Tìm đúng hàng đề hỏi, rồi đọc sang cột đề hỏi nhé.',
     // Nhóm 9 — cộng/trừ có nhớ (add-sub-1000 + wp/chain, add/sub 4–5 chữ số, find-error, missing-digit)
     carryWrongOpAdd: 'Đề hỏi cộng mà bạn trừ rồi. Mình tính lại {a} cộng {b} nhé.',
@@ -186,6 +187,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     digitStepWholeSum:
       'Ô này chỉ viết một chữ số thôi. Bạn viết chữ số hàng đơn vị, còn 1 chục thì nhớ sang hàng bên trái nhé.',
     carryCheckSub: 'Bạn kiểm tra lại hàng {col} xem đã vay 1 chưa nhé.',
+    carryCheckSubLent: 'Hàng {col} đã cho vay 1. Bạn kiểm tra xem đã bớt 1 chưa nhé.',
     digitStepOneColumn: 'Ô này chỉ viết một chữ số của hàng đang hỏi thôi, tính lại hàng này nhé.',
     carryChainSkipped: 'Bạn tính ra kết quả sau rồi. Mình tính bước đầu {a} {op1} {b} trước nhé.',
     carryChainForgotSecond: 'Bạn điền kết quả bước đầu rồi. Còn phải tính tiếp {op2} {c} nữa nhé.',
@@ -277,7 +279,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     bugSecondRegroupDropped:
       'Bạn nhớ lần đầu rồi nhưng quên nhớ lần thứ hai. Mình tính từng hàng, có nhớ thì cộng vào hàng tiếp theo nhé.',
     bugSecondRegroupDroppedSub:
-      'Bạn vay lần đầu rồi nhưng quên bớt 1 ở hàng cho vay. Tính lại từng hàng nhé.',
+      'Lần vay thứ hai bạn quên bớt 1 ở hàng cho vay. Tính lại từng hàng nhé.',
     bugNumberLine: 'Nhảy tiến thì cộng thêm, nhảy lùi thì trừ đi. Đếm lại bước nhảy nhé.',
     bugMatch: 'Tính lại phép tính này rồi tìm số bằng kết quả của nó nhé.',
     bugCompareEstimate: 'Tính hai bên trước, rồi so hai kết quả với nhau nhé.',
@@ -386,15 +388,15 @@ const twaRaw = defineStrings('wrongAnswer', {
       '{k} is only how many children there are. Multiply one share by {k} and see what you get.',
     fracLeftWhole: 'That is the whole amount. Take the circled part away from it.',
     fracFallback: 'Divide the total by the number of equal parts again.',
+    fracLeftFallback: 'Take the circled part away from the total. Work it out again carefully.',
     clockWrongPeriodAfternoon:
       'The clock shows {h} o’clock, and it is the afternoon. Add 12 hours.',
     clockWrongPeriodEvening: 'The clock shows {h} o’clock, and it is the evening. Add 12 hours.',
     clockKemWrongHour:
       'The hour hand has passed {wrong} and is almost at {h}. When the time is "minutes to", read the hour that is coming.',
-    clockFiveMin: 'Count 5, 10, 15 … up to the number the hand points at.',
+    clockFiveMin: 'The minute hand points at {mark}: count 5, 10, 15 … up to {mark}.',
     clockRomanSubtractive: 'Look at the Roman numeral again — is the I before or after the {big}?',
-    clockNearHour:
-      'Look at the hour hand again: which number has it just passed, and which is it nearing?',
+    clockNearHour: 'Look at the hour hand again — which number is it closest to?',
     clockNearMinute: 'Look at the minute hand again and count the marks in fives.',
     clockNearMinuteOne:
       'Look at the minute hand again and count the small marks — each one is 1 minute.',
@@ -414,9 +416,9 @@ const twaRaw = defineStrings('wrongAnswer', {
     moneyTotalChangeFirst: 'You already worked out the change. Work out the total first.',
     moneyTotalFallback: 'Work out the total: the price of each one times {count}.',
     moneyTotalMissed: 'You missed one banknote. Count each note on the table again.',
-    moneyTotalDouble: 'Add each note’s value, pointing at each note exactly once.',
+    moneyTotalDouble: 'Add the amount on each note, counting each note only once.',
     moneyChangeZero: 'Change is the money you gave take away the price; subtract column by column.',
-    moneyPlusOne: 'Add and subtract in thousands of dong; do not add 1 dong.',
+    moneyPlusOne: 'Prices here are whole thousands, so the answer has no odd 1 dong.',
     moneyCountFallback: 'Count each banknote on the table again.',
     moneyPickTooFew: 'Your notes add up to less than {target} dong. Add your chosen notes again.',
     moneyPickTooMuch: 'You picked more than {target} dong. Try leaving one note out.',
@@ -483,6 +485,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     digitStepWholeSum:
       'This box takes one digit only. Write the ones digit and carry the 1 ten to the next column.',
     carryCheckSub: 'Check the {col} column again — did you borrow 1?',
+    carryCheckSubLent: 'The {col} column lent 1. Check that you took that 1 away.',
     digitStepOneColumn: 'This box takes one digit. Work out only this column again.',
     carryChainSkipped: 'You worked out the later step. Do the first step, {a} {op1} {b}, first.',
     carryChainForgotSecond:
@@ -576,7 +579,8 @@ const twaRaw = defineStrings('wrongAnswer', {
       'Your digits are not lined up. Write the lower number so the units line up under the units.',
     bugSecondRegroupDropped:
       'You remembered the first carry but forgot the second one. Work column by column and carry every regroup into the next column.',
-    bugSecondRegroupDroppedSub: 'You borrowed the first time but forgot the second borrow.',
+    bugSecondRegroupDroppedSub:
+      'You forgot to take 1 away after the second borrow. Do each column again.',
     bugNumberLine:
       'Jumping forward means adding; jumping back means subtracting. Count the jumps again.',
     bugMatch: 'Work out this calculation again, then find the number equal to its result.',

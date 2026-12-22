@@ -80,11 +80,12 @@ export function explainCalcStep(
     params: { a, op: opSymbol, b },
   };
   if (askedCol !== undefined && w >= 10) return { key: 'digitStepOneColumn' };
-  const check = (col: number): WrongAnswerExplanation => {
+  const check = (col: number, lent = false): WrongAnswerExplanation => {
     if (askedCol !== undefined && col !== askedCol) return { key: 'digitStepOneColumn' };
     const place = renderPlace(col);
     if (place === undefined) return fallback;
-    return { key: isAdd ? 'carryCheckAdd' : 'carryCheckSub', params: { col: place } };
+    const key = isAdd ? 'carryCheckAdd' : lent ? 'carryCheckSubLent' : 'carryCheckSub';
+    return { key, params: { col: place } };
   };
   const regroups = isAdd ? carryCols(a, b) : borrowCols(a, b);
   const pattern = isAdd ? w === wrongAddByForgotCarry(a, b) : w === wrongSubByNoBorrow(a, b);
@@ -105,12 +106,16 @@ export function explainCalcStep(
       // one column up) — either way that landing column is the one to check.
       if (regroups.includes(slipCol - 1)) return check(slipCol);
       if (regroups.includes(slipCol)) return check(slipCol + 1);
+    } else if (w > answer && regroups.includes(slipCol - 1)) {
+      // The slipped column lent 1 to its right neighbour and was not reduced:
+      // too big by one unit of that column. This comes before the borrow in
+      // the slipped column itself, which may also be real.
+      return check(slipCol, true);
     } else if (regroups.includes(slipCol)) {
       return check(slipCol);
     } else if (regroups.includes(slipCol - 1)) {
-      // Borrowed from the slipped column: too big there means the lending
-      // column was not reduced; too small points back at the borrow itself.
-      return check(w > answer ? slipCol : slipCol - 1);
+      // Too small in the lending column points back at the borrow itself.
+      return check(slipCol - 1);
     }
   }
   return fallback;
