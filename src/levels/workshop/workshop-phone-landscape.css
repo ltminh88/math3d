@@ -29,7 +29,7 @@
     column-gap: 10px;
   }
   /* No height of its own: the picture fills the row, the row does not grow for the picture. */
-  .level-layer .workshop-board > .workshop-fence > svg {
+  .level-layer .workshop-panel .workshop-board > .workshop-fence > .workshop-svg {
     grid-column: 1 / -1;
     height: 0;
     min-height: 100%;
