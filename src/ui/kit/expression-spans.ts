@@ -12,7 +12,11 @@
 // number too ("1,000" in the English length-ladder hint). An operator
 // always stands between spaces in a sum, so the colon of "dấu ?:" or
 // "nhân 10: 1 m" is never read as division; a digital time ("13:00") is
-// recognised on its own. An operand may carry its unit ("200 ml × 2").
+// recognised on its own. An operand may carry its unit ("200 ml × 2"), and
+// may be an empty box or dots to fill in ("11 × □ = 55", "1 giờ = … phút");
+// a comparison blank or sign joins two sides the same way ("102 ☐ 944",
+// "761 ☐ 200 + 50 + 4"). Time words count as units only inside a sum, so a
+// clock reading in prose ("7 giờ 30 phút") stays plain text.
 import './expression-spans.css';
 
 export interface TextPart {
@@ -23,11 +27,14 @@ export interface TextPart {
 const NUMBER = String.raw`[\d?](?:[\d?]|[,\u202F](?=[\d?]))*`;
 const TIME = String.raw`(?<!\d)\d{1,2}:\d{2}(?!\d)`;
 const UNIT = String.raw`(?:dm²|cm²|m²|dm|cm|mm|km|kg|ml|°C|m|g|l|%)(?![\p{L}])`;
-// An operand: a number or a digital time, brackets allowed, an optional unit.
-const OPERAND = String.raw`\(?(?:${TIME}|${NUMBER})(?: ?${UNIT})?\)?`;
-// A sum: operands joined by spaced operators or "=", at least one join, so
-// "1 m = 10 dm = 100 cm" and "200 ml × 2 + 200 ml = ?" each stay whole.
-const SUM = String.raw`${OPERAND}(?: (?:[+\-−×:]) ${OPERAND}| ?= ?${OPERAND})+`;
+const TIME_UNIT = String.raw`(?:giờ|phút|giây)(?![\p{L}])`;
+// An operand: a number, a digital time or a blank to fill in, brackets
+// allowed, an optional unit.
+const OPERAND = String.raw`\(?(?:${TIME}|${NUMBER}|[☐□…])(?: ?(?:${UNIT}|${TIME_UNIT}))?\)?`;
+// A sum: operands joined by spaced operators, a comparison blank or sign, or
+// "=", at least one join, so "1 m = 10 dm = 100 cm" and
+// "200 ml × 2 + 200 ml = ?" each stay whole.
+const SUM = String.raw`${OPERAND}(?: (?:[+\-−×:☐<>]) ${OPERAND}| ?= ?${OPERAND})+`;
 // A short number with its unit stays together too.
 const WITH_UNIT = `${NUMBER} ?${UNIT}`;
 const EXPRESSION = new RegExp(`${SUM}|${TIME}|${WITH_UNIT}`, 'gu');
