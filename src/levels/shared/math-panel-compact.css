@@ -106,6 +106,12 @@
   .level-layer .kit-step__prompt {
     display: inline;
   }
+  /* So does the answer of a finished step: apart from the question, and in
+     one piece when it wraps ("✓ 36", never a tick alone at the line end). */
+  .level-layer .kit-step--done .kit-step__answer {
+    display: inline-block;
+    margin-left: 8px;
+  }
   .level-layer :is(.kit-step__prompt, .kit-step__statement) {
     margin-bottom: 4px;
   }
