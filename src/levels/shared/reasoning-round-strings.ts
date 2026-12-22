@@ -77,7 +77,7 @@ export const trr = defineStrings('reasoningRound', {
       'Chữ số đầu bé hơn số chia thì lấy hai chữ số, nên thương bớt đi một chữ số.',
     planQuotientDigits: 'Chia từ trái sang phải, mỗi lần viết một chữ số vào thương, kể cả 0.',
     lookRemCheck: 'Số dư luôn bé hơn số chia. Kết quả nào có số dư không bé hơn số chia là sai.',
-    planRemCheck: 'Thử lại: thương × số chia + số dư = số bị chia, và số dư bé hơn số chia.',
+    planRemCheck: 'Thương nhân số chia, cộng số dư phải ra số bị chia. Số dư bé hơn số chia.',
     lookReduceTimes: '“Giảm đi mấy lần” khác “giảm đi mấy đơn vị”: mỗi kiểu một phép tính nhé.',
     planReduceTimes: '“Giảm đi mấy lần” thì ngược lại với “gấp lên mấy lần”.',
     ...TIME_HINT_STRINGS.vi,

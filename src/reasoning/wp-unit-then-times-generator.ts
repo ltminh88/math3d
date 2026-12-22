@@ -49,11 +49,16 @@ export const wpUnitThenTimes: ReasoningGenerator = (rng, tier) => {
     tier,
     numberStep(ref(crateKey ? 'askUnitCrate' : 'askUnit', { item }), unit),
     () =>
-      pickExprStep(rng, `${total} : ${boxes} × ${m}`, [
-        { value: `${total} : ${boxes}`, misconception: 'one-step-only' },
-        { value: `${total} + ${m}`, misconception: 'add-instead-of-times' },
-        { value: `${total} × ${boxes} : ${m}`, misconception: 'wrong-inverse' },
-      ], ref(crateKey ? 'askTotalCrate' : 'askTotal', { m, item })),
+      pickExprStep(
+        rng,
+        `${total} : ${boxes} × ${m}`,
+        [
+          { value: `${total} : ${boxes}`, misconception: 'one-step-only' },
+          { value: `${total} + ${m}`, misconception: 'add-instead-of-times' },
+          { value: `${total} × ${boxes} : ${m}`, misconception: 'wrong-inverse' },
+        ],
+        ref(crateKey ? 'askTotalCrateGoal' : 'askTotalGoal', { m, item }),
+      ),
     numberStep(ref(crateKey ? 'askTotalCrate' : 'askTotal', { m, item }), unit * m),
   );
   return reasoningItem('wp-unit-then-times', tier, story, steps, [unit, unit * m]);

@@ -64,8 +64,8 @@ const temperatureCompareSamePlace = (rng: Rng, tier: SkillTier): GeoItem => {
     }
     const options = pickOptions(
       rng,
-      DAY_LABELS.map((_l, i) => ({
-        label: ref(['dayMon', 'dayTue', 'dayWed'][i] as string),
+      DAY_LABELS.map((l, i) => ({
+        label: ref('letter', { l }),
         correct: values[i] === Math.max(...values),
         misconception:
           values[i] === Math.min(...values) ? ('wrong-step' as const) : ('near-miss' as const),
@@ -99,8 +99,8 @@ const temperatureCompareSamePlace = (rng: Rng, tier: SkillTier): GeoItem => {
   while (a - b === c - d || Math.abs(a - c) > 6) [a, b, c, d] = dropPair();
   const [dx, dy] = [a - b, c - d];
   const options = pickOptions(rng, [
-    { label: ref('dayMon'), correct: dx > dy, misconception: 'wrong-step' },
-    { label: ref('dayTue'), correct: dy > dx, misconception: 'wrong-step' },
+    { label: ref('letter', { l: 'Thứ hai' }), correct: dx > dy, misconception: 'wrong-step' },
+    { label: ref('letter', { l: 'Thứ ba' }), correct: dy > dx, misconception: 'wrong-step' },
     { label: ref('sameDrop'), correct: false, misconception: 'near-miss' },
   ]);
   const readings = [

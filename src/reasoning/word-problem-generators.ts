@@ -5,16 +5,13 @@
 import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { nounsWithinCap, poolCap } from './child-noun-caps';
-import {
-  type Candidate,
-  expressionChoiceStep,
-  numberStep,
-  pickNames,
-  reasoningItem,
-  ref,
-} from './reasoning-distractors';
+import { numberStep, pickNames, reasoningItem, ref } from './reasoning-distractors';
 import { MAX_NUMBER, TIER_RANGES } from './reasoning-ranges';
-import type { ReasoningGenerator, ReasoningStep } from './reasoning-types';
+import type { ReasoningGenerator } from './reasoning-types';
+import { pickExprStep, tiered } from './word-problem-steps';
+
+export { PICK_EXPR, pickExprStep, tiered } from './word-problem-steps';
+
 import {
   WP_DIVIDE_THEN_ADD,
   WP_DIVIDE_THEN_SUB,
@@ -24,31 +21,6 @@ import {
   type WpContext,
 } from './word-problem-contexts';
 
-export const PICK_EXPR = ref('pickExpr');
-
-/**
- * The tier-3 "which calculation?" step: a trap worth the right value is dropped.
- * The final question rides along as goal params, so the prompt can state the
- * goal before asking for the calculation that reaches it.
- */
-export const pickExprStep = (
-  rng: Rng,
-  correct: string,
-  traps: readonly Candidate<string>[],
-  goal?: { readonly key: string; readonly params?: Record<string, string | number> },
-) =>
-  expressionChoiceStep(
-    rng,
-    goal
-      ? ref('pickExpr', {
-          goalKey: goal.key,
-          ...Object.fromEntries(Object.entries(goal.params ?? {}).map(([k, v]) => [`g_${k}`, v])),
-        })
-      : PICK_EXPR,
-    correct,
-    traps,
-    { dropEqualValue: true },
-  );
 /** The last question of an add frame: what the two children have, set out or packed. */
 const askBoth = (ctx: WpContext, item: string) => ref(ctx.askLast ?? 'askBoth', { item });
 
@@ -84,17 +56,6 @@ function divideDraw(rng: Rng, tier: SkillTier, contexts: readonly WpContext[]) {
   const [who1, who2] = pickNames(rng);
   const item = pick(rng, nounsWithinCap(ctx.nouns, q * n, ctx.harvest));
   return { ctx, n, a: q * n, q, who1, who2, item };
-}
-
-/** Shared tier shape: [step 1, result] / [result] / [expression choice, result]. */
-export function tiered(
-  tier: SkillTier,
-  first: ReasoningStep,
-  pickExpr: () => ReasoningStep,
-  result: ReasoningStep,
-): ReasoningStep[] {
-  if (tier === 1) return [first, result];
-  return tier === 2 ? [result] : [pickExpr(), result];
 }
 
 /** A, then B "gấp n lần" A; how many together? a·n + a. */

@@ -89,7 +89,7 @@ describe('missing-digit equations render every digit', () => {
       const eq = shown.match(
         /[\d?][\d?\u202F ]*\s*[+\-−×:]\s*[\d?][\d?\u202F ]*=\s*[\d?][\d?\u202F ]*/,
       );
-      if (!eq || eq[0].split('?').length !== 2) continue;
+      if (eq?.[0].split('?').length !== 2) continue;
       const digits = steps.map(answerOf).filter((a) => /^\d$/.test(a));
       if (digits.length === 0) continue;
       checked++;
@@ -112,7 +112,7 @@ describe('missing-digit equations render every digit', () => {
 });
 
 describe('mixed-unit length options', () => {
-  it('no wrong option equals the answer, and both parts are at least 1', () => {
+  it('no wrong option equals the answer, and every option is a written form', () => {
     setLanguage('vi');
     const mm: Record<string, number> = { mm: 1, cm: 10, dm: 100, m: 1000 };
     const bad: string[] = [];
@@ -139,11 +139,32 @@ describe('mixed-unit length options', () => {
         if (parsed.some((p) => p === null)) continue;
         checked++;
         const answer = parsed.find((p) => p?.correct);
+        const texts = parsed.map((p) => p?.text);
         for (const p of parsed) {
           if (!p) continue;
+          const [, bigUnit, , smallUnit] = p.text.split(' ') as string[];
+          const step = (mm[bigUnit as string] ?? 0) / (mm[smallUnit as string] ?? 1);
           if (p.big < 1 || p.small < 1) bad.push(`t${tier} s${seed}: zero part "${p.text}"`);
+          if (p.small >= step) bad.push(`t${tier} s${seed}: small part too big "${p.text}"`);
+          if ((bigUnit === 'dm' || bigUnit === 'cm') && p.big >= 10)
+            bad.push(`t${tier} s${seed}: big part too big "${p.text}"`);
           if (!p.correct && answer && p.value === answer.value)
             bad.push(`t${tier} s${seed}: wrong option equals answer "${p.text}"`);
+        }
+        // Meaningful wrong ideas: swapped parts at factor 10, tens at m/cm.
+        if (answer) {
+          const [, bigUnit, , smallUnit] = answer.text.split(' ') as string[];
+          const step = (mm[bigUnit as string] ?? 0) / (mm[smallUnit as string] ?? 1);
+          if (step === 10 && answer.big !== answer.small) {
+            const swapped = `${answer.small} ${bigUnit} ${answer.big} ${smallUnit}`;
+            if (!texts.includes(swapped))
+              bad.push(`t${tier} s${seed}: no swapped option for "${answer.text}"`);
+          }
+          if (bigUnit === 'm' && smallUnit === 'cm') {
+            const tens = `1 m ${answer.small * 10} cm`;
+            if (!texts.includes(tens))
+              bad.push(`t${tier} s${seed}: no tens option for "${answer.text}"`);
+          }
         }
       }
     }
@@ -215,6 +236,32 @@ describe('two-step word problems state the goal first', () => {
         if (!shown.startsWith(goal)) bad.push(`${id} s${seed}: "${shown}" goal "${goal}"`);
       }
       expect(checked).toBeGreaterThan(20);
+      expect(bad.slice(0, 5)).toEqual([]);
+    }
+    setLanguage('vi');
+  });
+});
+
+describe('the contrast second question starts again', () => {
+  it('first question plain, second says from the same number, both orders', () => {
+    for (const lang of ['vi', 'en'] as const) {
+      setLanguage(lang);
+      const bad: string[] = [];
+      const firstKeys = new Set<string>();
+      let checked = 0;
+      for (const { id, seed, item, render } of draws(['word-problem'], 120)) {
+        if (id !== 'times-more-vs-times' || item.story.key !== 'contrastStart') continue;
+        const steps = playableSteps(item);
+        if (steps.length !== 2) continue;
+        checked++;
+        firstKeys.add(steps[0]?.prompt.key ?? '');
+        const [first, second] = steps.map((step) => render(step.prompt));
+        const again = lang === 'vi' ? 'Cũng từ số' : 'Starting again from';
+        if (first?.includes(again)) bad.push(`s${seed}: first says again "${first}"`);
+        if (!second?.includes(again)) bad.push(`s${seed}: second plain "${second}"`);
+      }
+      expect(checked).toBeGreaterThan(50);
+      expect(firstKeys.size).toBeGreaterThan(2);
       expect(bad.slice(0, 5)).toEqual([]);
     }
     setLanguage('vi');

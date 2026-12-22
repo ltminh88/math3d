@@ -55,10 +55,7 @@ const swapDigits = (n: number) => (n % 10) * 10 + Math.floor(n / 10);
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const qty = (p: Pick) => qtyLabel(p.n, p.unit);
 const spoken = (p: Pick) =>
-  ref(p.unit === 'cm2' ? 'cm2Words' : 'cmWords', {
-    w: capital(numberToVietnameseWords(p.n)),
-    n: p.n,
-  });
+  ref(p.unit === 'cm2' ? 'cm2Words' : 'cmWords', { w: capital(numberToVietnameseWords(p.n)) });
 
 const readWriteCm2: GeoGenerator = (rng, tier) => {
   const n = randInt(rng, 12, 19);
@@ -70,7 +67,7 @@ const readWriteCm2: GeoGenerator = (rng, tier) => {
   );
   if (rng() < 0.5) {
     const step = unitNumberStep(rng, ref('askCm2Write'), n, slip, qty);
-    const story = ref('cm2Write', { w: numberToVietnameseWords(n), n });
+    const story = ref('cm2Write', { w: numberToVietnameseWords(n) });
     return geoItem('meas-area-count', tier, story, [step], s, 'cm2');
   }
   const step = unitNumberStep(rng, ref('askCm2Read', { n }), n, slip, spoken);

@@ -89,6 +89,8 @@ export function bugMixedValue(
 /**
  * `mm` written as a mixed pair (bigUnit, smallUnit), with the bug.
  * - unit-factor: the big part divided by 10 instead of the full jump.
+ * - mixed-swap-parts: the two parts swapped (35 mm -> 5 cm 3 mm, factor 10 only).
+ * - mixed-place-value: the small part read in tens (107 cm -> 1 m 70 cm).
  * - ignore-unit: no conversion at all (0 big, the whole number small).
  */
 export function bugMixedPair(
@@ -111,6 +113,12 @@ export function bugMixedPair(
       if (wrongBig === big && wrongSmall === small) return null;
       return { big: wrongBig, small: wrongSmall };
     }
+    case 'mixed-swap-parts':
+      if (bigMm / smallMm !== 10 || big === small || big < 1 || small < 1) return null;
+      return { big: small, small: big };
+    case 'mixed-place-value':
+      if (bigUnit !== 'm' || smallUnit !== 'cm' || big !== 1 || small < 1 || small > 9) return null;
+      return { big: 1, small: small * 10 };
     case 'ignore-unit':
       if (big === 0) return null;
       return { big: 0, small: mm / smallMm };
