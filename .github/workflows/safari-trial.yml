@@ -5,50 +5,32 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: safari-trial
+  group: safari-trial-all
   cancel-in-progress: true
 jobs:
-  safari:
+  # The specs written for tablets held sideways, in Safari's engine with Apple's fonts.
+  tablets:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
-        styles: [now, before]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+        shard: [1, 2, 3]
+    runs-on: macos-latest
+    timeout-minutes: 150
+    env:
+      SAFARI: '1'
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      # The styles as they were before the Safari fix: the specs must fail on them.
-      - if: matrix.styles == 'before'
-        run: git ls-tree -r --name-only 566817a4 -- src | grep '\.css$' | xargs git checkout 566817a4 --
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps webkit
-      - name: Does WebGL work here
-        run: |
-          cat > /tmp/gl.mjs <<'JS'
-          import { createRequire } from 'node:module';
-          const require = createRequire(process.cwd() + '/package.json');
-          const { webkit } = require('@playwright/test');
-          const b = await webkit.launch();
-          const p = await b.newPage();
-          console.log(b.version(), await p.evaluate(() => {
-            const gl = document.createElement('canvas').getContext('webgl2');
-            return gl ? `webgl2: ${gl.getParameter(gl.VERSION)}` : 'no webgl2';
-          }));
-          await b.close();
-          JS
-          node /tmp/gl.mjs
-      - run: npm run test:e2e -- --project=ipad-safari --workers=2
+      - run: npx playwright install webkit
+      - run: npm run test:e2e -- --project=tablet-landscape --shard=${{ matrix.shard }}/3 --retries=0 --workers=2
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
-          name: safari-${{ matrix.os }}-${{ matrix.styles }}
+          name: safari-tablets-${{ matrix.shard }}
           path: |
             test-results
             playwright-report/e2e-timing.json

@@ -4,7 +4,10 @@ import { defineConfig, devices } from '@playwright/test';
 // E2E_PORT lets parallel worktrees run e2e side by side without reusing each other's server.
 const port = Number(process.env.E2E_PORT ?? 4173);
 const baseURL = `http://localhost:${port}`;
-const webglArgs = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
+const safari = !!process.env.SAFARI;
+const webglArgs = safari
+  ? []
+  : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 
 /**
  * Logic-only specs (save/migration, leaks, lesson/daily/quest logic, shop, PWA):
@@ -26,7 +29,12 @@ type Device = (typeof devices)[string];
 /** Keep the iPad viewport/UA/touch but run it on Chromium (the only engine installed). */
 function tablet(device: Device) {
   const { defaultBrowserType: _webkit, ...rest } = device;
-  return { ...rest, browserName: 'chromium' as const, hasTouch: true, isMobile: true };
+  return {
+    ...rest,
+    browserName: safari ? ('webkit' as const) : ('chromium' as const),
+    hasTouch: true,
+    isMobile: true,
+  };
 }
 
 export default defineConfig({
