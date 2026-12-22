@@ -1,8 +1,8 @@
 /* Math panels with a picture, on phones held sideways: the workshop always, the market and the
    number fort when the question draws one. In a narrow column, 96-130 px high at most, the numbers
    and words of a picture were 5-8 px tall. Here the left column holds the picture, as large as
-   the words under it allow, and the right one what the child answers with, then the hint: opening
-   a hint moves neither the picture nor the keys. */
+   the words under it allow, and the right one what the child answers with, then the hint. The
+   keys never move; the picture shrinks only when the words leave it no other room. */
 @media (max-height: 520px) and (max-width: 1000px) {
   .level-layer
     :is(
@@ -11,8 +11,11 @@
       .numberfort-panel:has(.numberfort-scene > svg)
     ) {
     grid-template-columns: minmax(0, 1fr) 200px;
-    grid-template-rows: auto minmax(min-content, 1fr) auto auto;
-    grid-template-areas: "title steps" "scene steps" "story hint" "feedback hint";
+    /* The picture stands in two rows: the first is as high as the keys beside it need, the
+       second takes the rest. So the hint begins right under the keys, beside the picture. The
+       title's row has a fixed height, or tall keys would stretch it too. */
+    grid-template-rows: 45px auto minmax(min-content, 1fr) auto auto;
+    grid-template-areas: "title steps" "scene steps" "scene hint" "story hint" "feedback hint";
 
     /* Five keys in a row; the number typed takes three places of the first row. */
     &:has(.kit-step--number, .kit-step-card:not([data-steps="1"])) {
@@ -29,7 +32,7 @@
     /* Answered questions stay above the next one, so the steps reach further down. Three
        questions need longer lines: each has to fit on two. */
     &:has(.kit-step--done) {
-      grid-template-areas: "title steps" "scene steps" "story steps" "feedback hint";
+      grid-template-areas: "title steps" "scene steps" "scene steps" "story steps" "feedback hint";
     }
     &:has(.kit-step-card[data-steps="3"]) {
       grid-template-columns: minmax(0, 1fr) 260px;
@@ -37,8 +40,14 @@
 
     /* Tiles and long lists fill the right column: the hint has its room under the picture. */
     &:has(.kit-multi, .kit-order, .kit-match) {
-      grid-template-rows: auto minmax(min-content, 1fr) repeat(3, auto);
-      grid-template-areas: "title steps" "scene steps" "story steps" "feedback steps" "hint steps";
+      grid-template-rows: 45px auto minmax(min-content, 1fr) repeat(3, auto);
+      grid-template-areas: "title steps" "scene steps" "scene steps" "story steps" "feedback steps" "hint steps";
+    }
+
+    /* A solved round has only its finished steps: the way on stands in the bottom corner. */
+    &.answered {
+      grid-template-rows: 45px auto minmax(min-content, 1fr) auto auto;
+      grid-template-areas: "title steps" "scene steps" "scene hint" "story hint" "feedback next";
     }
 
     /* The story and the steps stand in the panel's own grid, each in its column. */
@@ -64,6 +73,7 @@
     }
     & .kit-step__prompt {
       margin-bottom: 2px;
+      line-height: 1.3;
     }
 
     /* The hint button takes no row of its own, and nothing pushes it away. */
@@ -78,9 +88,8 @@
       justify-self: end;
       margin: 0;
     }
-    /* A solved round has only its finished steps: the way on goes below them. */
     & :is(.workshop-next, .market-next, .numberfort-next) {
-      grid-area: steps;
+      grid-area: next;
       align-self: end;
     }
 
