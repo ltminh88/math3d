@@ -80,13 +80,9 @@
 
 /* Shorter upright phones (375x667, 390x664): 24dvh is still about 160 px there, and an
    area-counting picture with its hint open scrolled the dialog by 37-39 px. The picture
-   may shrink further on these frames only, 80 px once feedback shows, and the dialog
-   uses the whole height; 360x740 and taller keep 24dvh. */
+   may shrink further on these frames only, 80 px once feedback shows; 360x740 and taller
+   keep 24dvh. */
 @media (max-width: 700px) and (min-height: 521px) and (max-height: 699px) {
-  #dialog:has(> #dialog-content > .daily-scene:not(:empty)) {
-    max-height: calc(100dvh - 16px);
-    padding-block: 18px;
-  }
   #dialog-content:has(.daily-scene:not(:empty)) {
     --picture-least: 17dvh;
     gap: 4px;
@@ -98,7 +94,7 @@
 
 /* Done steps of a scene item read smaller on short upright phones: nine of them once ran
    37-40 px past 375x667 and 390x664. Text stays >= 13 px. */
-@media (max-width: 700px) and (min-height: 521px) and (max-height: 799px) {
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 819px) {
   #dialog-content:has(> .daily-steps):has(.daily-scene:not(:empty)) .kit-step--done {
     font-size: 14px;
     line-height: 1.3;

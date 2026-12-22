@@ -1,0 +1,75 @@
+/* Frames with little height, for every question of the practice dialog. The fullest state a
+   child can reach (a wrong answer with every hint open) has to fit as well, so the dialog
+   comes closer to the edge of the screen and the keys keep their size. Safari's own bars
+   take some 75 px off an iPad, so each limit counts the frame with them showing too. */
+
+/* Wider than tall: iPads held sideways and computer windows. A number-pad question scrolled
+   by up to 57 px on a 1080x810 iPad. */
+@media (min-width: 701px) and (min-height: 521px) and (max-height: 900px) {
+  #dialog:has(> #dialog-content > .daily-steps) {
+    max-height: calc(100dvh - 24px);
+    padding: 14px 20px;
+  }
+}
+
+/* Lower than an 11-inch iPad sideways, or than 1000 px upright, the eyebrow (the title
+   carries the count) and the badge (it is announced) give way, as on upright phones. */
+@media (min-width: 1000px) and (max-height: 833px),
+  (min-width: 701px) and (max-width: 999px) and (max-height: 1000px) {
+  #dialog-content:has(> .daily-steps) > .dialog-eyebrow,
+  #dialog-content:has(> .daily-steps) > .daily-badge {
+    display: none;
+  }
+}
+
+/* iPads held sideways under Safari's bars (1024x694 is the lowest), a 720 px high window. */
+@media (min-width: 701px) and (min-height: 521px) and (max-height: 760px) {
+  #dialog:has(> #dialog-content > .daily-steps) {
+    max-height: calc(100dvh - 16px);
+  }
+  #dialog-content:has(> .daily-steps) > :is(.daily-hint-area, .feedback, .daily-footer) {
+    margin-block: 6px;
+  }
+  #dialog-content:has(> .daily-steps) .daily-hint {
+    min-height: 45px;
+    padding-block: 10px;
+  }
+}
+
+/* Upright phones up to 375x812: the close button moves up, clear of the question's first
+   line. */
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 819px) {
+  #dialog:has(> #dialog-content > .daily-steps) > .dialog-close {
+    top: 6px;
+    right: 6px;
+  }
+}
+
+/* The shortest of them (360x640, 375x667, 390x664): a two-step story ran 23 px past the
+   frame, 42 px in English. */
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 699px) {
+  #dialog:has(> #dialog-content > .daily-steps) {
+    max-height: calc(100dvh - 16px);
+    padding-block: 18px;
+  }
+  #dialog:has(> #dialog-content > .daily-steps) > .dialog-close {
+    top: 4px;
+  }
+  #dialog-content:has(> .daily-steps) > #dialog-title {
+    margin-bottom: 6px;
+  }
+}
+
+/* On the lowest frames of both shapes the lines of a question stand closer together. */
+@media (min-width: 701px) and (min-height: 521px) and (max-height: 760px),
+  (max-width: 700px) and (min-height: 521px) and (max-height: 699px) {
+  #dialog-content .kit-step-card {
+    gap: 8px;
+  }
+  #dialog-content .kit-step-card__steps {
+    gap: 6px;
+  }
+  #dialog-content .kit-step-card .kit-pad__display {
+    min-height: 40px;
+  }
+}

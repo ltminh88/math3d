@@ -1,16 +1,18 @@
-// Plays every picture question in the real practice dialog and measures each state a child can
+// Plays every maths question in the real practice dialog and measures each state a child can
 // reach: a step asked, a wrong answer, its hints open, the finish. The clicks run inside the
-// page, so some 1300 states take a few seconds and a spec can look at all of them on many
+// page, so thousands of states take a few seconds and a spec can look at all of them on many
 // frames, instead of at one pinned question.
 import type { Page } from '@playwright/test';
 import { SKILL_CATALOG } from '../../src/learning/skill-catalog';
 
-export interface PictureState {
+export interface QuestionState {
   /** Skill, tier and state, e.g. "sub-5digit 1: step 7 wrong". */
   name: string;
   asking: boolean;
   /** How far the whole dialog scrolls, px. */
   dialog: number;
+  /** How much taller the dialog may still grow before it has to scroll, px. */
+  spare: number;
   /** How far the picture and the words scroll beside the steps, px. */
   question: number;
   /** How far the steps scroll beside the picture, px. */
@@ -21,21 +23,22 @@ export interface PictureState {
   underClose: number;
   /** Px by which the way onward covers the words "stop for now". */
   nextOverStop: number;
-  pictureWidth: number;
-  /** Smallest number or word in the picture, px. */
+  /** Smallest number or word in the picture, px; 99 when it has none. */
   smallestLabel: number;
 }
 
 const MATH_SKILLS = SKILL_CATALOG.filter((skill) => skill.family !== 'english').map((s) => s.id);
 
-export async function pictureStates(
+/** The states of the questions that show a picture, or of those that ask in words alone. */
+export async function questionStates(
   page: Page,
-  skills: readonly string[] = MATH_SKILLS,
-): Promise<PictureState[]> {
-  return page.evaluate(async (skillIds) => {
+  asks: 'with a picture' | 'in words',
+): Promise<QuestionState[]> {
+  const task = { skillIds: MATH_SKILLS, withPicture: asks === 'with a picture' };
+  return page.evaluate(async ({ skillIds, withPicture }) => {
     await document.fonts.ready;
     type Step = NonNullable<ReturnType<NonNullable<Window['__game']>['openPracticeItem']>>;
-    const found: PictureState[] = [];
+    const found: QuestionState[] = [];
     const all = (selector: string, root: ParentNode = document): HTMLElement[] => [
       ...root.querySelectorAll<HTMLElement>(selector),
     ];
@@ -72,11 +75,13 @@ export async function pictureStates(
     };
 
     const measure = (name: string, asking: boolean): void => {
+      const dialog = document.getElementById('dialog') as HTMLElement;
       const content = document.getElementById('dialog-content') as HTMLElement;
       const steps = part('.daily-steps');
       const scene = part('.daily-scene');
-      const picture = part('.daily-scene svg') as unknown as SVGSVGElement;
-      const labels = [...picture.querySelectorAll('text')].filter((t) => t.textContent?.trim());
+      if (withPicture !== (scene.querySelector('svg') !== null))
+        throw new Error(`${name}: picture ${withPicture ? 'missing' : 'not expected'}`);
+      const labels = [...scene.querySelectorAll('text')].filter((t) => t.textContent?.trim());
       const sizes = labels.map((label) => {
         const m = label.getScreenCTM();
         return (
@@ -89,12 +94,12 @@ export async function pictureStates(
         name,
         asking,
         dialog: overflow(content),
+        spare: Number.parseFloat(getComputedStyle(dialog).maxHeight) - dialog.offsetHeight,
         question: getComputedStyle(scene).display === 'contents' ? 0 : overflow(scene),
         steps: overflow(steps),
         stepTooTall: step ? Math.max(0, Math.round(step.offsetHeight - room.clientHeight)) : 0,
         underClose: underClose(),
         nextOverStop: nextOverStop(),
-        pictureWidth: Math.round(picture.getBoundingClientRect().width),
         smallestLabel: Math.min(99, ...sizes),
       });
     };
@@ -121,6 +126,23 @@ export async function pictureStates(
         for (const pick of right ? picks : picks.slice(0, 1)) pick.click();
         all('.kit-multi__done', row)[0]?.click();
         if (!right) picks[0]?.click();
+      } else if (step.kind === 'match') {
+        // A tap on a tile tied by the last try unties it.
+        for (const tied of all('.kit-match__left.paired', row)) tied.click();
+        const partners = all('.kit-match__right', row);
+        for (const [i, tile] of all('.kit-match__left', row).entries()) {
+          tile.click();
+          partners[step.pairs[right ? i : (i + 1) % step.pairs.length] as number]?.click();
+        }
+        all('.kit-match__done', row)[0]?.click();
+      } else if (step.kind === 'set-clock') {
+        // The hands start at twelve, which is never the time asked for.
+        const turn = (hand: string) => all(`[data-clock="${hand}-plus"]`, row)[0]?.click();
+        const shown = () => all('.kit-clock-setter__readout', row)[0]?.textContent ?? '';
+        const minutes = `:${String(step.m).padStart(2, '0')}`;
+        for (let i = 0; right && i < step.h % 12; i += 1) turn('hour');
+        for (let i = 0; right && i < 60 && !shown().includes(minutes); i += 1) turn('minute');
+        all('.kit-clock-setter__done', row)[0]?.click();
       } else {
         for (const tile of all('.kit-order__bank .kit-order__tile', row).reverse()) tile.click();
         all('.kit-order__done', row)[0]?.click();
@@ -130,7 +152,7 @@ export async function pictureStates(
     for (const id of skillIds)
       for (const tier of [1, 2, 3] as const) {
         const opened = window.__game?.openPracticeItem(id, 1, tier);
-        if (!opened?.picture) continue;
+        if (!opened || (opened.picture !== null) !== withPicture) continue;
         const rows = () => all('#dialog-content .kit-step');
         const done = (i: number) => rows()[i]?.classList.contains('kit-step--done') === true;
         const hint = part('.daily-hint') as HTMLButtonElement;
@@ -157,5 +179,5 @@ export async function pictureStates(
         measure(`${id} ${tier}: finished`, false);
       }
     return found;
-  }, skills);
+  }, task);
 }

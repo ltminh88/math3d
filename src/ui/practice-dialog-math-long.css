@@ -127,8 +127,6 @@
   #dialog:has(> #dialog-content .kit-multi),
   #dialog:has(> #dialog-content .kit-match) {
     width: min(880px, calc(100vw - 32px));
-    max-height: calc(100dvh - 24px);
-    padding: 14px 20px;
   }
   #dialog-content .kit-step-card:has(.kit-multi, .kit-match) {
     gap: 8px;

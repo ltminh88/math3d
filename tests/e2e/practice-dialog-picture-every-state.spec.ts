@@ -4,7 +4,7 @@
 // screens it stands beside the steps, and only the list of steps may scroll.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
-import { type PictureState, pictureStates } from './picture-question-states';
+import { type QuestionState, questionStates } from './practice-question-states';
 import { GRADE3_NAME, openAs } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN' });
@@ -47,10 +47,10 @@ async function openDialogOnce(page: Page): Promise<void> {
 
 /** The worst few, so a failure says where to look instead of printing hundreds of states. */
 function worst(
-  states: readonly PictureState[],
+  states: readonly QuestionState[],
   frame: Frame,
   what: string,
-  size: (state: PictureState) => number,
+  size: (state: QuestionState) => number,
 ): string[] {
   const at = `${frame.width}x${frame.height}`;
   const bad = states.filter((state) => size(state) > 0).sort((a, b) => size(b) - size(a));
@@ -67,10 +67,10 @@ const oneLine = (frame: Frame) => (frame.height < 380 ? 24 : 2);
 
 async function faults(page: Page, frame: Frame, upright: boolean, english = false) {
   await page.setViewportSize(frame);
-  const states = await pictureStates(page);
+  const states = await questionStates(page, 'with a picture');
   expect(states.length, 'states looked at').toBeGreaterThan(1000);
   // Under a hint and a wrong answer the picture may shrink to its least size for a while.
-  const readable = (state: PictureState) => (state.asking ? 7 : english ? 0 : 5.5);
+  const readable = (state: QuestionState) => (state.asking ? 7 : english ? 0 : 5.5);
   return [
     ...worst(states, frame, 'the dialog scrolls', (s) => over(s.dialog)),
     ...worst(states, frame, 'the question scrolls', (s) => over(s.question)),

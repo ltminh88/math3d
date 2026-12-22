@@ -2,6 +2,7 @@
    `:has(> .daily-scene:not(:empty))`: Safari does not look at that one again when the picture
    or the feedback arrives (safari-has-empty-child.test.ts). */
 @import "./practice-dialog-frame.css";
+@import "./practice-dialog-low-frames.css";
 @import "./practice-dialog-english.css";
 @import "./practice-dialog-initial-sound.css";
 @import "./practice-dialog-trace-letter.css";

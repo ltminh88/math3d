@@ -91,14 +91,14 @@
   }
 }
 
-/* Short phones held upright (360x740, 375x667, 390x664): a number-pad item with a wrong
+/* Short phones held upright (375x667 up to 375x812): a number-pad item with a wrong
    answer and the hint open scrolled the dialog (59 px at 360x740, 109-112 px at the two
    shorter frames). The item-of eyebrow repeats the count the title carries and the badge
    only names the kind (it is still announced), so both give way here as on phone
    landscape, and the pad goes four keys wide as scene items already do upright (keys
    narrower, still 48 px tall). Item text keeps its size; taller phones and iPad keep
    the roomy layout. */
-@media (max-width: 700px) and (min-height: 521px) and (max-height: 799px) {
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 819px) {
   #dialog-content:has(> .daily-steps) > .dialog-eyebrow,
   #dialog-content:has(> .daily-steps) > .daily-badge {
     display: none;
@@ -142,7 +142,7 @@
 /* Scene items on the same short upright frames: a polyline item with the hint open scrolled 12-24 px,
    60-72 px once a wrong answer joined it, its picture already small. The pad goes six keys wide
    (keys still 44x45 px), the step indent goes, and the gaps tighten. */
-@media (max-width: 700px) and (min-height: 521px) and (max-height: 799px) {
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 819px) {
   #dialog-content:has(> .daily-steps):has(.daily-scene:not(:empty)) .kit-step-card__story {
     line-height: 1.3;
   }
@@ -177,16 +177,5 @@
   }
   #dialog-content:has(> .daily-steps):has(.daily-scene:not(:empty)) > .daily-hint-area {
     padding: 4px 10px;
-  }
-}
-
-/* Shorter tablets held sideways (iPad mini 1133x744, iPad 9.7 1024x768): a number-pad
-   item with a wrong answer and the hint open scrolled the dialog by 22-46 px. As on
-   upright phones the eyebrow (the title carries the count) and the badge (announced)
-   give way; touch only, so desktop windows keep them, and taller tablets do too. */
-@media (min-width: 1000px) and (max-height: 800px) and (pointer: coarse) {
-  #dialog-content:has(> .daily-steps) > .dialog-eyebrow,
-  #dialog-content:has(> .daily-steps) > .daily-badge {
-    display: none;
   }
 }
