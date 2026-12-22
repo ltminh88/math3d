@@ -1,9 +1,19 @@
 // Test builds only (`vite build --mode test`): `window.__numberfort` lets e2e specs read the
 // running round (skill, what the current step expects) and the hint rung. Installed from the
 // scene behind `import.meta.env.MODE === 'test'`, removed when the level exits.
+
+import { skillKey } from '../../learning/fact-key';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { ReasoningStep } from '../../reasoning/reasoning-types';
+import {
+  installLevelSweepHook,
+  sweepRng,
+  sweepStats,
+  sweepSteps,
+} from '../shared/level-sweep-test-hook';
+import { levelSkillItem, type ReasoningRoundPlan } from '../shared/reasoning-round-slot';
 import type { NumberfortRoundController } from './numberfort-round-controller';
+import { NUMBERFORT_STAGE_SKILLS } from './numberfort-stage-plan';
 
 /** What the current step expects, in the terms a spec taps: a number, a button index, ids. */
 export type NumberfortExpected =
@@ -68,7 +78,26 @@ export function installNumberfortTestHook(controller: NumberfortRoundController)
     },
     skills: () => controller.plans.map((r) => r.skillId),
   };
+  const removeSweep = installLevelSweepHook({
+    level: 'numberfort',
+    skills: [...new Set(Object.values(NUMBERFORT_STAGE_SKILLS).flat())],
+    present(skillId, seed, tier) {
+      const item = levelSkillItem(
+        skillId,
+        sweepRng(seed),
+        tier,
+        sweepStats(skillId, tier),
+        new Set(),
+      );
+      const plan: ReasoningRoundPlan = { skillId, tier, factKey: skillKey(skillId), item };
+      (controller.plans as ReasoningRoundPlan[])[0] = plan;
+      (controller as unknown as { index: number }).index = 0;
+      controller.startRound();
+      return sweepSteps(item);
+    },
+  });
   return () => {
+    removeSweep();
     delete window.__numberfort;
   };
 }
