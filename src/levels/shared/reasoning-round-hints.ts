@@ -59,8 +59,8 @@ function hintStepOperation(item: ReasoningItem, stepIndex: number): string | nul
   switch (item.skillId) {
     case 'div-rem-floor': {
       const { total, per } = story;
-      if (step.prompt.key === 'askBoxes')
-        return trr('opDivRem', { total: total ?? '', per: per ?? '' });
+      // The first number asked for is the quotient, whether it counts boxes, groups or pieces.
+      if (stepIndex === 0) return trr('opDivRem', { total: total ?? '', per: per ?? '' });
       return done === null ? null : `${total} − ${per} × ${done} = ?`;
     }
     case 'expr-brackets':
