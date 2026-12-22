@@ -1,0 +1,188 @@
+// Question wording guards: the rendered text a child reads must agree with
+// the answer the machine checks (missing digits, mixed units, language).
+import { describe, expect, it } from 'vitest';
+import { setLanguage } from '../i18n/i18n';
+import { mulberry32 } from '../learning/seeded-rng';
+import { SKILL_CATALOG } from '../learning/skill-catalog';
+import type { SkillTier } from '../learning/skill-tiers';
+import { playableSteps } from '../reasoning/reasoning-step-answers';
+import type { ReasoningItem, ReasoningStep } from '../reasoning/reasoning-types';
+import { renderPromptFor } from './family-prompt-registry';
+import { itemForSkill } from './item-for-skill';
+
+const TIERS = [1, 2, 3] as SkillTier[];
+const NAMES = [
+  'Bình',
+  'Hùng',
+  'Tuấn',
+  'Đức',
+  'Ngọc',
+  'Hà',
+  'Quân',
+  'Hà Nội',
+  'Lào Cai',
+  'Huế',
+  'Đà Lạt',
+  'Cần Thơ',
+];
+
+function* draws(families?: readonly string[], seeds = 60) {
+  for (const { id, family } of SKILL_CATALOG) {
+    if (family === 'english') continue;
+    if (families && !families.includes(family)) continue;
+    const render = renderPromptFor(family);
+    for (const tier of TIERS)
+      for (let seed = 1; seed <= seeds; seed++) {
+        const item = itemForSkill(id, mulberry32(seed * 7919 + tier), tier) as ReasoningItem;
+        yield { id, family, tier, seed, item, render };
+      }
+  }
+}
+
+// Reading a number's Vietnamese name is the skill itself in these two keys.
+const VI_READING_KEYS = new Set(['wordsText', 'readWords']);
+
+function textsOf(item: ReasoningItem, render: (p: never) => string): string[] {
+  const out = VI_READING_KEYS.has(item.story.key) ? [] : [render(item.story as never)];
+  for (const step of playableSteps(item)) {
+    if (!VI_READING_KEYS.has(step.prompt.key)) out.push(render(step.prompt as never));
+    if (step.kind === 'choice')
+      for (const o of step.options)
+        if (!VI_READING_KEYS.has(o.label.key)) out.push(render(o.label as never));
+  }
+  return out;
+}
+
+function answerOf(step: ReasoningStep): string {
+  if (step.kind === 'choice') return step.options.find((o) => o.correct)?.id ?? '';
+  return String((step as { answer?: unknown }).answer ?? '');
+}
+
+describe('missing-digit equations render every digit', () => {
+  it('filling ? with the answer makes the shown equation true', () => {
+    setLanguage('vi');
+    const bad: string[] = [];
+    let checked = 0;
+    for (const { id, tier, seed, item, render } of draws(['arithmetic', 'number'], 120)) {
+      const steps = playableSteps(item);
+      const shown = [render(item.story), ...steps.map((s) => render(s.prompt))].join(' ');
+      // Every raw token holding a ? keeps all its places on screen (a lost
+      // leading 0 shrinks "?0993" to "?993").
+      const rawTokens = Object.values(item.story.params ?? {})
+        .filter((v): v is string => typeof v === 'string' && v.includes('?'))
+        .flatMap((v) => v.split(/[^\d?]+/).filter((t) => t.includes('?') && /\d/.test(t)));
+      if (rawTokens.length > 0) {
+        const shownTokens = shown
+          .replace(/\u202F/g, '')
+          .split(/[^\d?]+/)
+          .filter((t) => t.includes('?') && /\d/.test(t));
+        const shownLengths = shownTokens.map((t) => t.length).sort((a, b) => a - b);
+        const shrunk = rawTokens.some((t) => {
+          const i = shownLengths.findIndex((n) => n >= t.length);
+          if (i < 0) return true;
+          shownLengths.splice(i, 1);
+          return false;
+        });
+        if (shrunk)
+          bad.push(`${id} t${tier} s${seed}: places lost "${rawTokens.join(' ')}" -> "${shown}"`);
+      }
+      const eq = shown.match(
+        /[\d?][\d?\u202F ]*\s*[+\-−×:]\s*[\d?][\d?\u202F ]*=\s*[\d?][\d?\u202F ]*/,
+      );
+      if (!eq || eq[0].split('?').length !== 2) continue;
+      const digits = steps.map(answerOf).filter((a) => /^\d$/.test(a));
+      if (digits.length === 0) continue;
+      checked++;
+      let filled = eq[0];
+      for (const d of digits) filled = filled.replace('?', d);
+      if (filled.includes('?')) continue;
+      const m = filled.replace(/[\u202F ]/g, '').match(/^(\d+)([+\-−×:])(\d+)=(\d+)$/);
+      if (!m) {
+        bad.push(`${id} t${tier} s${seed}: unparsable "${eq[0]}" -> "${filled}"`);
+        continue;
+      }
+      const [, a, op, b, c] = m as unknown as [string, string, string, string, string];
+      const [x, y, z] = [Number(a), Number(b), Number(c)];
+      const value = op === '+' ? x + y : op === '×' ? x * y : op === ':' ? x / y : x - y;
+      if (value !== z) bad.push(`${id} t${tier} s${seed}: "${eq[0]}" -> "${filled}"`);
+    }
+    expect(checked).toBeGreaterThan(100);
+    expect(bad.slice(0, 10)).toEqual([]);
+  });
+});
+
+describe('mixed-unit length options', () => {
+  it('no wrong option equals the answer, and both parts are at least 1', () => {
+    setLanguage('vi');
+    const mm: Record<string, number> = { mm: 1, cm: 10, dm: 100, m: 1000 };
+    const bad: string[] = [];
+    let checked = 0;
+    for (const { tier, seed, item, render } of draws(['measurement'], 200)) {
+      if (item.skillId !== 'meas-len-mixed') continue;
+      for (const step of playableSteps(item)) {
+        if (step.kind !== 'choice') continue;
+        const parsed = step.options.map((o) => {
+          const text = render(o.label);
+          const m = text.match(/^(\d+) (mm|cm|dm|m) (\d+) (mm|cm|dm|m)$/);
+          return m
+            ? {
+                text,
+                big: Number(m[1]),
+                small: Number(m[3]),
+                value:
+                  Number(m[1]) * (mm[m[2] as string] ?? 0) +
+                  Number(m[3]) * (mm[m[4] as string] ?? 0),
+                correct: o.correct,
+              }
+            : null;
+        });
+        if (parsed.some((p) => p === null)) continue;
+        checked++;
+        const answer = parsed.find((p) => p?.correct);
+        for (const p of parsed) {
+          if (!p) continue;
+          if (p.big < 1 || p.small < 1) bad.push(`t${tier} s${seed}: zero part "${p.text}"`);
+          if (!p.correct && answer && p.value === answer.value)
+            bad.push(`t${tier} s${seed}: wrong option equals answer "${p.text}"`);
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(50);
+    expect(bad.slice(0, 10)).toEqual([]);
+  });
+});
+
+describe('english wording carries no vietnamese', () => {
+  it('no diacritics outside child names in any math skill', () => {
+    setLanguage('en');
+    const bad: string[] = [];
+    for (const { id, tier, seed, item, render } of draws(undefined, 40)) {
+      for (const text of textsOf(item, render as never)) {
+        let stripped = text;
+        for (const name of [...NAMES].sort((a, b) => b.length - a.length))
+          stripped = stripped.split(name).join('');
+        if (/[àáâãèéêìíòóôõùúýăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(stripped))
+          bad.push(`${id} t${tier} s${seed}: "${text}"`);
+      }
+    }
+    setLanguage('vi');
+    expect([...new Set(bad)].slice(0, 10)).toEqual([]);
+  });
+
+  it('times smaller names the starting number first', () => {
+    setLanguage('en');
+    const bad: string[] = [];
+    let checked = 0;
+    for (const { tier, seed, item, render } of draws(
+      ['word-problem', 'arithmetic', 'number'],
+      80,
+    )) {
+      const text = render(item.story);
+      if (/^Make \d+ \d+ times/.test(text)) bad.push(`t${tier} s${seed}: "${text}"`);
+      if (text.includes('times smaller') || text.includes('times as big')) checked++;
+    }
+    setLanguage('vi');
+    expect(checked).toBeGreaterThan(0);
+    expect(bad.slice(0, 5)).toEqual([]);
+  });
+});

@@ -14,6 +14,15 @@ export function formatNumber(n: number): string {
   return sign + groups.join(GROUP_SEP);
 }
 
+/** Group a missing-digit run SGK-style, counting '?' as a digit ("?0993" → "?0 993"). */
+export function groupWithBlank(text: string): string {
+  return text.replace(/[\d?]{4,}/g, (run) => {
+    const groups: string[] = [];
+    for (let i = run.length; i > 0; i -= 3) groups.unshift(run.slice(Math.max(0, i - 3), i));
+    return groups.join(GROUP_SEP);
+  });
+}
+
 /** Group every run of 4+ digits in a display string ("70000 + 7000" → "70 000 + 7 000"). */
 export function formatDigitRuns(text: string): string {
   return text.replace(/\d{4,}/g, (run) => formatNumber(Number(run)));

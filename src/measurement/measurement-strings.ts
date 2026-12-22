@@ -5,7 +5,8 @@ import {
   renderPromptWith,
   type Translator,
 } from '../geometry/geometry-strings';
-import { defineStrings } from '../i18n/i18n';
+import { defineStrings, getLanguage } from '../i18n/i18n';
+import { numberToEnglishWords } from '../numbers/number-words-en';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { LENGTH_EN, LENGTH_VI, withBlankUnit } from './length-strings';
 import { massVolumeFormatStrings } from './mass-volume-format-strings';
@@ -194,7 +195,21 @@ const en: Record<keyof typeof vi, string> = {
 
 const ms = defineStrings('measurement', { vi, en });
 /** Renders a measurement prompt; shared labels (units, numbers, letters) fall back to geometry. */
-export const renderMeasurementPrompt = (prompt: PromptRef): string =>
-  prompt.key in vi
-    ? renderPromptWith(ms as Translator, withBlankUnit(prompt))
-    : renderGeometryPrompt(prompt);
+export const renderMeasurementPrompt = (prompt: PromptRef): string => {
+  if (!(prompt.key in vi)) return renderGeometryPrompt(prompt);
+  let shown = withBlankUnit(prompt);
+  // The read-aloud area carries its number beside the Vietnamese words, so
+  // the English screen reads the number in English, not in Vietnamese.
+  const { w, n } = shown.params ?? {};
+  if (getLanguage() === 'en' && typeof w === 'string' && typeof n === 'number') {
+    const words = numberToEnglishWords(n);
+    shown = {
+      ...shown,
+      params: {
+        ...shown.params,
+        w: w[0] === w[0]?.toUpperCase() ? words[0]?.toUpperCase() + words.slice(1) : words,
+      },
+    };
+  }
+  return renderPromptWith(ms as Translator, shown);
+};

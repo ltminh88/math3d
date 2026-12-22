@@ -40,6 +40,6 @@ export const dataExtraStrings = {
     friend_chi: 'Chi',
     friend_dung: 'Dũng',
     tableStorySavings:
-      'The table shows how much money each friend saved in a week (unit: thousand đồng).',
+      'The table shows how much money each friend saved in a week (unit: thousand dong).',
   },
 };

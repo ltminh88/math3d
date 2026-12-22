@@ -5,10 +5,10 @@ import {
   renderPromptWith,
   type Translator,
 } from '../geometry/geometry-strings';
-import { defineStrings } from '../i18n/i18n';
+import { defineStrings, getLanguage } from '../i18n/i18n';
 import { renderPrompt as renderReasoningPrompt } from '../reasoning/reasoning-strings';
 import type { PromptRef } from '../reasoning/reasoning-types';
-import { formatDigitRuns, formatNumber } from './numbers-format';
+import { formatDigitRuns, formatNumber, groupWithBlank } from './numbers-format';
 import { numbersLargeFormatStrings } from './numbers-large-format-strings';
 import { numbersStringsExtra } from './numbers-strings-extra';
 
@@ -159,7 +159,9 @@ function displayPrompt(prompt: PromptRef): PromptRef {
       typeof value === 'number'
         ? formatNumber(value)
         : typeof value === 'string'
-          ? formatDigitRuns(value)
+          ? value.includes('?')
+            ? groupWithBlank(getLanguage() === 'en' ? value.replaceAll('(ô ', '(box ') : value)
+            : formatDigitRuns(value)
           : value;
   return { ...prompt, params };
 }

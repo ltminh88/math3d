@@ -37,9 +37,9 @@ export const reasoningFormatStrings = {
     askDigitSecond: 'Chữ số ở dấu ? thứ hai là mấy?',
   },
   en: {
-    gapBare: 'Make {a} {n} times as big.',
+    gapBare: 'Start from {a}. Make it {n} times as big.',
     gapStory: '{who1} has {a} {item}. {who2} has {n} times as many {item} as {who1}.',
-    giamBare: 'Make {a} {n} times smaller.',
+    giamBare: 'Start from {a}. Make it {n} times smaller.',
     giamStory: '{who1} has {a} {item}. {who2} has {who1}’s number of {item} divided by {n}.',
     askGetWhat: 'What do you get?',
     askWhoHas: 'How many {item} does {who} have?',
