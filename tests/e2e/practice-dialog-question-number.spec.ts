@@ -17,6 +17,13 @@ import { pinProfileUuid } from './pin-profile-uuid';
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
 
+test.beforeEach(({ page: _page }, info) => {
+  test.skip(
+    info.project.name !== 'mobile-pixel',
+    'one touch project sets every phone frame itself',
+  );
+});
+
 async function boot(page: Page): Promise<void> {
   await page.goto('/');
   await waitForStoreBoot(page, { timeout: 120_000 });
