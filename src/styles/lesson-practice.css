@@ -97,11 +97,6 @@
   overflow-wrap: break-word;
 }
 
-/* A grouped number in a name stays on one line (lesson-picker wraps it). */
-.lesson-grouped-number {
-  white-space: nowrap;
-}
-
 .lesson-row__stars {
   margin-left: auto;
   letter-spacing: 2px;

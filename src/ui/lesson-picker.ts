@@ -68,33 +68,6 @@ export function lessonPickerHtml(stats: Stats, renderable?: (key: FactKey) => bo
     .join('')}`;
 }
 
-/**
- * A grouped number in a lesson or topic name ("phạm vi 1 000", "số đến
- * 100 000") must not break at its space across two lines in a narrow row:
- * wrap each one in a no-wrap span. The visible text is unchanged.
- */
-function keepGroupedNumbersWhole(content: HTMLElement): void {
-  const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
-  const nodes: Text[] = [];
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node as Text);
-  for (const node of nodes) {
-    const text = node.textContent ?? '';
-    if (!/\d \d/.test(text)) continue;
-    const parts = text.split(/(\d{1,3}(?: \d{3})+)/g);
-    if (parts.length < 2) continue;
-    const frag = document.createDocumentFragment();
-    for (const part of parts) {
-      if (/^\d{1,3}(?: \d{3})+$/.test(part)) {
-        const span = document.createElement('span');
-        span.className = 'lesson-grouped-number';
-        span.textContent = part;
-        frag.append(span);
-      } else frag.append(part);
-    }
-    node.replaceWith(frag);
-  }
-}
-
 /** Opens the picker in the shared dialog; a picked lesson runs through `onPick`. */
 export function openLessonPicker(onPick: (lessonN: number) => void): void {
   const world = getWorld();
@@ -106,9 +79,14 @@ export function openLessonPicker(onPick: (lessonN: number) => void): void {
     showToast('Trình duyệt chưa cho phép lưu. Tiến trình chỉ được giữ trong lần chơi này.');
     return;
   }
-  openDialog(tl('pickerTitle'), lessonPickerHtml(store.getSnapshot().factStats), 'lesson');
+  // A grouped number in a lesson or topic name ("phạm vi 1 000") must not
+  // break at its space across two lines in a narrow row.
+  const html = lessonPickerHtml(store.getSnapshot().factStats).replace(
+    /(\d) (?=\d{3}(?!\d))/g,
+    '$1&nbsp;',
+  );
+  openDialog(tl('pickerTitle'), html, 'lesson');
   const content = byId('dialog-content');
-  keepGroupedNumbersWhole(content);
   const cont = content.querySelector<HTMLElement>('#lesson-continue');
   if (cont) cont.onclick = () => onPick(Number(cont.dataset.lesson));
   for (const row of content.querySelectorAll<HTMLButtonElement>(

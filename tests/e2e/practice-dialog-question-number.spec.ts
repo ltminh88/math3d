@@ -272,3 +272,139 @@ test.describe('in English', () => {
     expect(bad).toEqual([]);
   });
 });
+
+// Landscape follow-up: the statement of a true/false item must stand on its
+// own line (it ran inline after the prompt, gluing the words together), the
+// answer area must keep the full width of its column (the tall floated
+// spacer beside the close button pushed it 52px narrower), and the gap
+// under the prompt must survive. The dialog title's grouped number must
+// not break either.
+test('landscape: statement own line, answers full column width, prompt gap kept', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 740, height: 360 });
+  await boot(page);
+  await startLesson(page, 2);
+  const bad: string[] = [];
+  const skills = [
+    { skill: 'tf-explain', tier: 3 },
+    { skill: 'choose-all-correct', tier: 3 },
+    { skill: 'wp-times-then-add', tier: 3 },
+    { skill: 'meas-len-order', tier: 3 },
+  ] as const;
+  for (const { skill, tier } of skills) {
+    for (const [width, height] of [
+      [740, 360],
+      [667, 375],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      const m = await page.evaluate(
+        ({ skill, tier }) => {
+          // Mount the real step card, then move it into the dialog's steps
+          // column so the practice-dialog styles apply as in a lesson.
+          for (let seed = 1; seed <= 40; seed++) {
+            window.__game?.mountStepCard(skill, seed, tier as 1 | 2 | 3);
+            const card = document.querySelector('#test-step-card .kit-step-card');
+            if (!card) continue;
+            if (skill === 'tf-explain' && !card.querySelector('.kit-step__statement')) continue;
+            const daily = document.querySelector('#dialog-content .daily-steps');
+            if (!daily) return { error: 'no .daily-steps' };
+            daily.replaceChildren(card);
+            document.getElementById('test-step-card')?.remove();
+            break;
+          }
+          const content = document.getElementById('dialog-content') as HTMLElement;
+          const steps = content.querySelector('.kit-step-card__steps') as HTMLElement;
+          const step = content.querySelector('.kit-step') as HTMLElement;
+          const prompt = step.querySelector('.kit-step__prompt') as HTMLElement | null;
+          const statement = step.querySelector('.kit-step__statement') as HTMLElement | null;
+          const answer = step.querySelector(
+            '.kit-verdict, .kit-multi, .kit-choices, .kit-order, .kit-pad, .kit-match',
+          ) as HTMLElement | null;
+          const textRects = (el: HTMLElement | null) => {
+            if (!el) return [];
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return [...range.getClientRects()].filter((r) => r.width > 0);
+          };
+          const promptRects = textRects(prompt);
+          const statementRects = textRects(statement);
+          const close = (
+            document.getElementById('close-dialog') as HTMLElement
+          ).getBoundingClientRect();
+          let underClose = 0;
+          for (const r of [...promptRects, ...statementRects]) {
+            const w = Math.min(r.right, close.right) - Math.max(r.left, close.left);
+            const h = Math.min(r.bottom, close.bottom) - Math.max(r.top, close.top);
+            if (w > 0.5 && h > 0.5) underClose = Math.max(underClose, Math.round(w * h));
+          }
+          return {
+            seedText: (step.textContent ?? '').trim().slice(0, 60),
+            hasStatement: Boolean(statement),
+            // Statement shares a line with the prompt when their text
+            // rectangles overlap vertically.
+            statementSharesLine:
+              statementRects.length > 0 &&
+              promptRects.some((p) =>
+                statementRects.some((s) => s.top < p.bottom - 2 && s.bottom > p.top + 2),
+              ),
+            stepsWidth: Math.round(steps.getBoundingClientRect().width),
+            answerWidth: answer ? Math.round(answer.getBoundingClientRect().width) : -1,
+            answerClass: answer?.className ?? 'none',
+            gap:
+              answer && promptRects.length
+                ? Math.round(
+                    answer.getBoundingClientRect().top -
+                      Math.max(...promptRects.map((r) => r.bottom)),
+                  )
+                : -1,
+            underClose,
+            overflow: content.scrollHeight - content.clientHeight,
+          };
+        },
+        { skill, tier },
+      );
+      const tag = `${skill} ${width}x${height}`;
+      if ('error' in m) bad.push(`${tag}: ${m.error}`);
+      else {
+        if (skill === 'tf-explain' && !m.hasStatement) bad.push(`${tag}: no statement mounted`);
+        if (m.statementSharesLine) bad.push(`${tag}: statement shares the prompt line`);
+        if (m.answerWidth < m.stepsWidth - 2)
+          bad.push(
+            `${tag}: answers ${m.answerWidth}px in a ${m.stepsWidth}px column (${m.answerClass})`,
+          );
+        if (m.gap < 2) bad.push(`${tag}: prompt-to-answer gap ${m.gap}px`);
+        if (m.underClose > 0) bad.push(`${tag}: text under close button`);
+        console.log(
+          `${tag}: steps ${m.stepsWidth}px answers ${m.answerWidth}px gap ${m.gap}px overflow ${m.overflow}px`,
+        );
+      }
+    }
+  }
+  // The dialog title carries the lesson name: "1 000" must not break.
+  for (const [width, height] of [
+    [360, 640],
+    [375, 667],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(200);
+    const titleBreaks = await page.evaluate(() => {
+      const title = document.getElementById('dialog-title') as HTMLElement;
+      const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+      const out: string[] = [];
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node.textContent ?? '';
+        for (const match of text.matchAll(/\d[\d\u00a0 ]*\d/g)) {
+          const range = document.createRange();
+          range.setStart(node, match.index);
+          range.setEnd(node, match.index + match[0].length);
+          const tops = [...range.getClientRects()].map((r) => Math.round(r.top));
+          if (new Set(tops).size > 1) out.push(`title "${match[0]}" breaks`);
+        }
+      }
+      return out;
+    });
+    for (const line of titleBreaks) bad.push(`${width}x${height}: ${line}`);
+  }
+  expect(bad).toEqual([]);
+});

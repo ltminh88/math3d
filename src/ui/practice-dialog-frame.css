@@ -163,9 +163,16 @@
     padding-left: 0;
     list-style-position: inside;
   }
-  #dialog-content:has(> .daily-steps):has(> .daily-scene:not(:empty))
-    :is(.kit-step__prompt, .kit-step__statement) {
-    display: inline;
+  /* The prompt rides beside its step number as an inline block filling
+     the rest of the column; the statement stands on its own line. */
+  #dialog-content:has(> .daily-steps):has(> .daily-scene:not(:empty)) .kit-step__prompt {
+    display: inline-block;
+    width: calc(100% - 1.6em);
+    vertical-align: top;
+    margin-bottom: 2px;
+  }
+  #dialog-content:has(> .daily-steps):has(> .daily-scene:not(:empty)) .kit-step__statement {
+    display: block;
     margin-bottom: 2px;
   }
   #dialog-content:has(> .daily-steps):has(> .daily-scene:not(:empty)) .kit-step-card .kit-pad {

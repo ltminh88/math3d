@@ -97,7 +97,13 @@ export function startLessonRun(lessonN: number): void {
     seed,
     kind: 'lesson',
     playKey: lessonPlayKey(lessonN),
-    titleFor: (index, total) => tl('runTitle', { n: lessonN, title, i: index + 1, total }),
+    // The grouped number in the lesson name ("phạm vi 1 000") stays whole
+    // in the dialog title on narrow phones.
+    titleFor: (index, total) =>
+      tl('runTitle', { n: lessonN, title, i: index + 1, total }).replace(
+        /(\d) (?=\d{3}(?!\d))/g,
+        '$1&nbsp;',
+      ),
     lastRun: lastRunItems.begin(`${snapshot.profile.id}:lesson:${lessonN}`),
     onFinish: (earned) => finishLessonRun(store, lessonN, starsBefore, earned),
     testHook: {
