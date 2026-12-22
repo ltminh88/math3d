@@ -64,8 +64,11 @@ async function measure(page: Page) {
           r.bottom > close.top,
       ).length;
     const pad = content.querySelector('.trace-pad') as HTMLElement;
+    const listen = content.querySelector('.english-listen') as HTMLElement;
     return {
       padWidth: pad.getBoundingClientRect().width,
+      // Stacked, the pad starts under the listen button; side by side it starts above it.
+      stacked: pad.getBoundingClientRect().top > listen.getBoundingClientRect().top,
       underClose,
       overflowY: content.scrollHeight - content.clientHeight,
       itemOverflowY:
@@ -91,6 +94,7 @@ async function checkFrames(page: Page, state: string, failures: string[]): Promi
     if (m.cut > 0) failures.push(`${at}: pad, feedback, footer or next cut off`);
     if (m.underClose > 0) failures.push(`${at}: ${m.underClose} buttons under the close button`);
     if (m.padWidth < 420) failures.push(`${at}: trace pad ${Math.round(m.padWidth)} px < 420`);
+    if (m.stacked) failures.push(`${at}: the pad sits under the words, not beside them`);
   }
   await page.setViewportSize(HOME);
 }

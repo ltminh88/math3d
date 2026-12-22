@@ -89,8 +89,16 @@
   > :is(.dialog-eyebrow, .daily-badge) {
     display: none;
   }
-  /* The left column stacks nine rows; at 1133x744 answered it ran
-     91 px past the frame, so its margins and title tighten here. */
+  /* Only low phones make the dialog a grid; without this the two columns
+     above do nothing and the pad sits under the words. The gloss row
+     takes the spare height, so hint, stop and Next sit at the pad's foot. */
+  #dialog-content:has(> .daily-steps .english-widget[data-kind="trace-letter"]) {
+    display: grid;
+    grid-template-rows: repeat(4, auto) 1fr repeat(4, auto);
+    gap: 4px 24px;
+    align-items: start;
+  }
+  /* The left column stacks nine rows, so its margins and title are tight. */
   #dialog-content:has(> .daily-steps .english-widget[data-kind="trace-letter"]) > #dialog-title {
     margin: 0;
     font-size: 22px;
