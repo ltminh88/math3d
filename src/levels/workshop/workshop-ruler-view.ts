@@ -20,7 +20,7 @@ export function createRulerView(
   const element = document.createElement('div');
   element.className = 'workshop-ruler';
   const total = scene.maxCm * 10;
-  const width = LEFT * 2 + total * MM;
+  const width = LEFT * 2 + total * MM + 26;
   const svg = svgRoot(width, 112, ws('board'));
   const x = (mm: number) => LEFT + mm * MM;
   svg.append(
@@ -48,16 +48,16 @@ export function createRulerView(
   }
   svg.append(svgEl('path', { d, class: 'ws-ticks' }));
   if (scene.showMmLabels) {
-    // The mm offset inside its centimetre (1-9) under each mm tick, so the
-    // child can read the mm part of a length without counting ticks.
-    for (let mm = 1; mm <= total; mm++) {
-      if (mm % 10 === 0) continue;
-      svg.append(label([x(mm), TOP + 24], String(mm % 10), 'ws-label ws-label--mm'));
-    }
+    // Only the 5 mm tick of each centimetre is numbered: a number under
+    // every mm tick (3.2 units apart) merges into its neighbours. From the
+    // 5 the child counts at most four ticks to either end, so the length
+    // still reads straight off the ruler.
+    for (let mm = 5; mm <= total; mm += 10)
+      svg.append(label([x(mm), TOP + 24], '5', 'ws-label ws-label--mm'));
   }
   for (let cm = 0; cm <= scene.maxCm; cm++)
     svg.append(label([x(cm * 10), TOP + 34], String(cm), 'ws-label ws-label--ruler'));
-  svg.append(label([width - 22, TOP + 46], 'cm', 'ws-label ws-label--small'));
+  svg.append(label([width - 18, TOP + 34], 'cm', 'ws-label ws-label--small'));
   element.append(svg);
   return element;
 }

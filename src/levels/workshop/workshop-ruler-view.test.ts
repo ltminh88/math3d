@@ -68,8 +68,8 @@ describe('createRulerView showMmLabels', () => {
   it('numbers the mm ticks when set', () => {
     const svg = renderRuler(true);
     expect(svg).toContain('ws-label--mm');
-    // One label per non-cm millimetre: 9 per cm x 10 cm.
-    expect((svg.match(/ws-label--mm/g) ?? []).length).toBe(90);
+    // One label per centimetre, at its 5 mm tick.
+    expect((svg.match(/ws-label--mm/g) ?? []).length).toBe(10);
   });
 
   it('shows no mm labels by default', () => {
