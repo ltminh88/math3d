@@ -117,4 +117,9 @@
     margin-top: 4px;
     padding-block: 4px;
   }
+  /* Sharing out in the forest: the other things to tap stand right under the keys, beside the sum
+     and its hint. */
+  .level-layer .forest-panel {
+    grid-template-areas: "prompt pad" "question actions" "hint actions" "feedback next";
+  }
 }

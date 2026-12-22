@@ -13,13 +13,9 @@
     grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" "tools body" "feedback body" "feedback next" "hint hint" ". .";
   }
   /* Four sums are lower than a number pad: the hint has room right under them, beside the
-     buttons and the remark. Once solved, the way on takes the first of those two rows. */
-  .level-layer .field-panel:has(.field-equations) {
-    grid-template-rows: repeat(4, auto) minmax(min-content, 0.001fr) auto auto 1fr;
-    grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" ". body" "tools hint" "feedback hint" ". .";
-  }
-  .level-layer .field-panel:has(.field-equations):has(> .field-next:not([hidden])) {
-    grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" ". body" "tools next" "feedback hint" ". .";
+     remark. Once solved, the way on takes that room. */
+  .level-layer .field-panel:has(.field-equations):not(:has(> .field-next:not([hidden]))) {
+    grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" "tools body" ". body" "feedback hint" ". hint" ". .";
   }
 
   .level-layer .field-eyebrow {
@@ -64,10 +60,10 @@
   }
 
   .level-layer .field-pad {
-    gap: 6px;
+    gap: 5px;
   }
   .level-layer .field-pad .kit-pad__display {
-    min-height: 40px;
+    min-height: 38px;
     font-size: 26px;
   }
   .level-layer .field-pad .kit-pad__key {
@@ -78,6 +74,7 @@
     padding-block: 4px;
   }
   .level-layer .field-equations > .primary {
+    min-height: 45px;
     padding-block: 11px;
   }
 

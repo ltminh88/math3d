@@ -134,7 +134,8 @@ export function measurePanelInPage(level: string): SweepMeasure {
   // laid out as wide as the panel with the hint button beside its words.
   const drawn = (el: Element): DOMRect | null => {
     if (!visible(el)) return null;
-    if (el.matches('svg, button')) return el.getBoundingClientRect();
+    const bare = getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)';
+    if (el.matches('svg') || (el.matches('button') && !bare)) return el.getBoundingClientRect();
     const range = document.createRange();
     range.selectNodeContents(el);
     const r = range.getBoundingClientRect();

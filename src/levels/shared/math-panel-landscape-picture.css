@@ -13,8 +13,8 @@
     grid-template-columns: minmax(0, 1fr) 200px;
     /* The picture stands in two rows: the first is as high as the keys beside it need, the
        second takes the rest. So the hint begins right under the keys, beside the picture. The
-       title's row has a fixed height, or tall keys would stretch it too. */
-    grid-template-rows: 45px auto minmax(min-content, 1fr) auto auto;
+       title's row starts from a fixed height, or tall keys would stretch it too. */
+    grid-template-rows: minmax(45px, auto) auto minmax(min-content, 1fr) auto auto;
     grid-template-areas: "title steps" "scene steps" "scene hint" "story hint" "feedback hint";
 
     /* Five keys in a row; the number typed takes three places of the first row. */
@@ -40,13 +40,13 @@
 
     /* Tiles and long lists fill the right column: the hint has its room under the picture. */
     &:has(.kit-multi, .kit-order, .kit-match) {
-      grid-template-rows: 45px auto minmax(min-content, 1fr) repeat(3, auto);
+      grid-template-rows: minmax(45px, auto) auto minmax(min-content, 1fr) repeat(3, auto);
       grid-template-areas: "title steps" "scene steps" "scene steps" "story steps" "feedback steps" "hint steps";
     }
 
     /* A solved round has only its finished steps: the way on stands in the bottom corner. */
     &.answered {
-      grid-template-rows: 45px auto minmax(min-content, 1fr) auto auto;
+      grid-template-rows: minmax(45px, auto) auto minmax(min-content, 1fr) auto auto;
       grid-template-areas: "title steps" "scene steps" "scene hint" "story hint" "feedback next";
     }
 
