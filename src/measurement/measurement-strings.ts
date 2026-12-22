@@ -7,7 +7,7 @@ import {
 } from '../geometry/geometry-strings';
 import { defineStrings } from '../i18n/i18n';
 import type { PromptRef } from '../reasoning/reasoning-types';
-import { LENGTH_EN, LENGTH_VI } from './length-strings';
+import { LENGTH_EN, LENGTH_VI, withBlankUnit } from './length-strings';
 import { massVolumeFormatStrings } from './mass-volume-format-strings';
 import { MEASUREMENT_EXTRA_EN, MEASUREMENT_EXTRA_VI } from './measurement-strings-extra';
 import { PERIMETER_AREA_EN, PERIMETER_AREA_VI } from './perimeter-area-strings';
@@ -193,7 +193,8 @@ const en: Record<keyof typeof vi, string> = {
 };
 
 const ms = defineStrings('measurement', { vi, en });
-
-/** Renders a measurement prompt; shared labels (units, numbers, letters) fall back to geometry. */
+/** Renders a measurement prompt; shared labels fall back to geometry. */
 export const renderMeasurementPrompt = (prompt: PromptRef): string =>
-  prompt.key in vi ? renderPromptWith(ms as Translator, prompt) : renderGeometryPrompt(prompt);
+  prompt.key in vi
+    ? renderPromptWith(ms as Translator, withBlankUnit(prompt))
+    : renderGeometryPrompt(prompt);
