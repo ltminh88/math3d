@@ -14,16 +14,20 @@
     grid-column: 1;
     line-height: 1.35;
   }
+  /* No indent, so the step number rides inside the list: outside, it stuck
+     to the story text in the next column. The prompt runs inline after it. */
   #dialog-content .kit-step-card__steps {
     grid-column: 2;
     gap: 4px;
     padding-left: 0;
+    list-style-position: inside;
   }
   #dialog-content .kit-step-card button {
     min-height: 45px;
   }
   #dialog-content .kit-step__prompt,
   #dialog-content .kit-step__statement {
+    display: inline;
     margin-bottom: 4px;
   }
   #dialog-content .kit-multi__option {
