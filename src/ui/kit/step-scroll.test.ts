@@ -25,8 +25,8 @@ describe('stepScrollTop', () => {
     expect(stepScrollTop(view({ rowTop: 60, rowBottom: 200, scrollTop: 90 }))).toBe(50);
   });
 
-  it('aligns the top of a step taller than the area', () => {
-    expect(stepScrollTop(view({ rowTop: 180, rowBottom: 520 }))).toBe(120);
+  it('aligns the bottom of a step taller than the area, done key first', () => {
+    expect(stepScrollTop(view({ rowTop: 180, rowBottom: 520 }))).toBe(260);
   });
 
   it('clamps to the scrollable range', () => {

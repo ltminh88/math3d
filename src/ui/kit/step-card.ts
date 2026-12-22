@@ -9,7 +9,7 @@ import type { PromptRef, ReasoningItem, ReasoningStep } from '../../reasoning/re
 import { digitalText } from '../../time/time-ranges';
 import { announce } from './aria-announcer';
 import { createStepWidget, type StepWidget } from './step-card-widget';
-import { revealStep } from './step-scroll';
+import { forgetStep, revealStep } from './step-scroll';
 import { tk } from './ui-kit-strings';
 
 export interface StepAnswerEvent {
@@ -103,7 +103,14 @@ export function createStepCard(
     const correct = isStepAnswerCorrect(steps[index] as ReasoningStep, answer);
     options.onAnswer?.({ stepIndex: index, correct, answer });
     if (correct) finishStep();
-    else announce(tk('tryAgain'), doc);
+    else {
+      announce(tk('tryAgain'), doc);
+      // The feedback line that just appeared shrinks the steps area, so
+      // the current step may hang below its edge again (the hint opening
+      // later is caught by the area's resize watch in step-scroll).
+      const row = list.lastElementChild as HTMLElement | null;
+      if (row) revealStep(row);
+    }
   }
 
   function showStep(): void {
@@ -134,6 +141,15 @@ export function createStepCard(
   }
 
   showStep();
+  // Rotation resizes the steps area; reveal the current step then too.
+  // The first step is not attached yet when it is shown, so without this
+  // a card opened upright and turned sideways would never be watched.
+  const view = doc.defaultView;
+  const onResize = (): void => {
+    const row = list.lastElementChild as HTMLElement | null;
+    if (row) revealStep(row, true);
+  };
+  view?.addEventListener('resize', onResize);
   return {
     element,
     currentStep: () => index,
@@ -141,6 +157,9 @@ export function createStepCard(
       if (index < steps.length) finishStep();
     },
     destroy: () => {
+      view?.removeEventListener('resize', onResize);
+      const row = list.lastElementChild as HTMLElement | null;
+      if (row) forgetStep(row);
       widget?.destroy();
       element.remove();
     },

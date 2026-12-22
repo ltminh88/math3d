@@ -22,6 +22,7 @@ test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
 
 const LANDSCAPE = { width: 740, height: 360 };
+const FRAMES = [LANDSCAPE, { width: 667, height: 375 }, { width: 844, height: 390 }];
 const HOME = { width: 412, height: 839 };
 const DAY_MS = new Date(2026, 10, 21, 8, 0, 0).getTime();
 
@@ -31,6 +32,7 @@ interface Case {
   box: number;
   attempts: number;
   steps: number;
+  middle: number;
   uuid: string;
 }
 
@@ -41,6 +43,7 @@ const CASES: Case[] = [
     box: 3,
     attempts: 2,
     steps: 9,
+    middle: 2,
     uuid: '00000000-0000-4000-8000-000000009063',
   },
   {
@@ -49,6 +52,7 @@ const CASES: Case[] = [
     box: 5,
     attempts: 9,
     steps: 3,
+    middle: 1,
     uuid: '00000000-0000-4000-8000-000000009152',
   },
 ];
@@ -62,33 +66,55 @@ interface StepView {
   hiddenAbove: number;
   hiddenBelow: number;
   doneHiddenBelow: number;
+  doneVisible: number;
+  doneCenterHit: boolean;
   hostScrollTop: number;
   hostOverflow: number;
+  hostOverflowX: number;
   dialogScrollTop: number;
 }
 
-/** How much of step `index` (and its done button) sits outside the steps area. */
-async function stepView(page: Page, index: number): Promise<StepView> {
-  return page.evaluate((i) => {
-    const host = document.querySelector('#dialog-content .daily-steps') as HTMLElement;
-    const row = host.querySelectorAll('.kit-step')[i] as HTMLElement;
-    const hostBox = host.getBoundingClientRect();
-    const rowBox = row.getBoundingClientRect();
-    const done = [...row.querySelectorAll('button')].find(
-      (b) => (b.textContent ?? '').trim() === 'Xong',
-    );
-    const doneBox = done?.getBoundingClientRect();
-    return {
-      hiddenAbove: Math.max(0, Math.round(hostBox.top - rowBox.top)),
-      hiddenBelow: Math.max(0, Math.round(rowBox.bottom - hostBox.bottom)),
-      doneHiddenBelow: doneBox ? Math.max(0, Math.round(doneBox.bottom - hostBox.bottom)) : 0,
-      hostScrollTop: Math.round(host.scrollTop),
-      hostOverflow: host.scrollHeight - host.clientHeight,
-      dialogScrollTop: Math.round(
-        (document.getElementById('dialog-content') as HTMLElement).scrollTop,
-      ),
-    };
-  }, index);
+/** How much of step `index` (and its done key) sits outside the steps area. */
+async function stepView(page: Page, index: number, expectDone: boolean): Promise<StepView> {
+  return page.evaluate(
+    ({ i, expectDone: wantDone }) => {
+      const host = document.querySelector('#dialog-content .daily-steps') as HTMLElement;
+      const row = host.querySelectorAll('.kit-step')[i] as HTMLElement;
+      const hostBox = host.getBoundingClientRect();
+      const rowBox = row.getBoundingClientRect();
+      // The done key shows a tick; its accessible name is the aria-label.
+      const done = row.querySelector('.kit-pad__key--ok') as HTMLElement | null;
+      if (wantDone && !done) throw new Error(`step ${i + 1} is a number step with no done key`);
+      const doneBox = done?.getBoundingClientRect();
+      const centerHit = doneBox
+        ? document.elementFromPoint(
+            doneBox.left + doneBox.width / 2,
+            doneBox.top + doneBox.height / 2,
+          ) === done
+        : false;
+      return {
+        hiddenAbove: Math.max(0, Math.round(hostBox.top - rowBox.top)),
+        hiddenBelow: Math.max(0, Math.round(rowBox.bottom - hostBox.bottom)),
+        doneHiddenBelow: doneBox ? Math.max(0, Math.round(doneBox.bottom - hostBox.bottom)) : 0,
+        doneVisible: doneBox
+          ? Math.max(
+              0,
+              Math.round(
+                Math.min(doneBox.bottom, hostBox.bottom) - Math.max(doneBox.top, hostBox.top),
+              ),
+            )
+          : 0,
+        doneCenterHit: centerHit,
+        hostScrollTop: Math.round(host.scrollTop),
+        hostOverflow: host.scrollHeight - host.clientHeight,
+        hostOverflowX: host.scrollWidth - host.clientWidth,
+        dialogScrollTop: Math.round(
+          (document.getElementById('dialog-content') as HTMLElement).scrollTop,
+        ),
+      };
+    },
+    { i: index, expectDone },
+  );
 }
 
 async function typeNumber(pad: Locator, value: number): Promise<void> {
@@ -97,110 +123,181 @@ async function typeNumber(pad: Locator, value: number): Promise<void> {
   await pad.getByRole('button', { name: 'Xong' }).tap();
 }
 
+const stepAt = (page: Page, i: number) =>
+  page.locator('#dialog-content .daily-steps .kit-step').nth(i);
+
+/** Opens the pinned item in lesson review at the given landscape frame. */
+async function openItem(
+  page: Page,
+  item: Case,
+  frame: { width: number; height: number },
+): Promise<PlannedStep[]> {
+  await page.addInitScript((startMs) => {
+    Date.now = () => startMs;
+  }, DAY_MS);
+  await pinProfileUuid(page, item.uuid);
+  await page.setViewportSize(HOME);
+  await page.goto('/');
+  await waitForStoreBoot(page, { timeout: 120_000 });
+  await page.waitForFunction(() => '__game' in window);
+  await page.locator('#play').tap();
+  await expect(page.locator('body')).toHaveClass(/playing/);
+  await page.evaluate(() => window.__game?.seedStageProgress('field', [1]));
+  await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
+  const others = skillsOfLesson(item.lesson).filter((key) => key !== `sk:${item.skill}`);
+  await page.evaluate(
+    ({ skill, box, attempts, dayMs }) => {
+      Date.now = () => dayMs - 86_400_000;
+      return window.__game?.seedFactStats({ [`sk:${skill}`]: { box, attempts } });
+    },
+    { skill: item.skill, box: item.box, attempts: item.attempts, dayMs: DAY_MS },
+  );
+  await page.evaluate(
+    ({ keys, dayMs }) => {
+      Date.now = () => dayMs;
+      const stats: Record<string, { box: number }> = {};
+      for (const key of keys) stats[key] = { box: 5 };
+      return window.__game?.seedFactStats(stats);
+    },
+    { keys: others, dayMs: DAY_MS },
+  );
+  await page.locator('#open-lesson').tap();
+  await expect(page.locator('#dialog-content')).toContainText('Chọn bài để luyện');
+  await waitDialogSettled(page);
+  const row = page.locator(`button.lesson-row[data-lesson="${item.lesson}"]`);
+  await row.evaluate((el) => {
+    const topic = el.closest('details');
+    if (topic) topic.open = true;
+    el.scrollIntoView({ block: 'center' });
+  });
+  await row.tap();
+  await page.waitForFunction(() => '__lesson' in window);
+  await waitDialogSettled(page);
+
+  const state = await page.evaluate(() => window.__lesson?.state());
+  expect(state?.skillId, 'the pinned item is dealt first').toBe(item.skill);
+  const steps = (await page.evaluate(() => window.__lesson?.steps())) as PlannedStep[] | null;
+  if (!steps || steps.length !== item.steps)
+    throw new Error(`expected ${item.steps} steps, got ${steps?.length}`);
+  await expect(page.locator('.daily-scene svg')).toBeVisible();
+  await page.setViewportSize(frame);
+  await waitDialogSettled(page);
+  return steps;
+}
+
+async function answerStep(page: Page, index: number, step: PlannedStep): Promise<void> {
+  if (step.kind === 'number')
+    await typeNumber(stepAt(page, index).locator('.kit-pad'), step.answer);
+  else if (step.kind === 'choice')
+    await stepAt(page, index)
+      .locator('.kit-choices')
+      .getByRole('button', { name: step.label, exact: true })
+      .tap();
+  else await stepAt(page, index).locator(`[data-verdict="${step.answer}"]`).tap();
+  await waitDialogSettled(page);
+}
+
+/**
+ * Polls while a smooth scroll is still moving, then records how step
+ * `index` ended up: whole inside the steps area, done key centre
+ * tappable, no sideways scroll, dialog itself unmoved.
+ */
+async function checkStep(
+  page: Page,
+  steps: PlannedStep[],
+  index: number,
+  label: string,
+  failures: string[],
+  lines: string[],
+  // With the hint open the area can be shorter than the step itself, so
+  // only the done key must show whole there, not the prompt's top.
+  whole = true,
+): Promise<void> {
+  const expectDone = steps[index]?.kind === 'number';
+  let view = await stepView(page, index, expectDone);
+  await expect
+    .poll(
+      async () => {
+        view = await stepView(page, index, expectDone);
+        return (
+          (whole ? view.hiddenAbove + view.hiddenBelow : 0) +
+          view.doneHiddenBelow +
+          view.hostOverflowX +
+          (expectDone && !view.doneCenterHit ? 100 : 0)
+        );
+      },
+      { timeout: 3_000 },
+    )
+    .toBe(0)
+    .catch(() => {});
+  lines.push(
+    `${label} step ${index + 1}/${steps.length}: hidden ${view.hiddenAbove} above, ` +
+      `${view.hiddenBelow} below, done ${view.doneHiddenBelow} below ` +
+      `(${view.doneVisible} px showing, centre ${view.doneCenterHit ? 'hit' : 'missed'}); ` +
+      `host scrollTop ${view.hostScrollTop}, overflow ${view.hostOverflow} down / ` +
+      `${view.hostOverflowX} across, dialog scrollTop ${view.dialogScrollTop}`,
+  );
+  if ((whole && (view.hiddenAbove > 1 || view.hiddenBelow > 1)) || view.doneHiddenBelow > 1)
+    failures.push(
+      `${label} step ${index + 1} hidden ${view.hiddenAbove} above / ${view.hiddenBelow} below, ` +
+        `done key ${view.doneHiddenBelow} below the steps area`,
+    );
+  if (expectDone && !view.doneCenterHit)
+    failures.push(`${label} step ${index + 1}: done key centre is not tappable`);
+  if (view.hostOverflowX > 1)
+    failures.push(
+      `${label} step ${index + 1}: steps area scrolls sideways ${view.hostOverflowX} px`,
+    );
+  if (view.dialogScrollTop !== 0)
+    failures.push(`${label} step ${index + 1}: the dialog scrolled (${view.dialogScrollTop} px)`);
+}
+
 for (const item of CASES) {
   test(`${item.skill} current step scrolls into view at 740x360`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'mobile-pixel', 'frame is resized inside the test');
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(String(e)));
-    await page.addInitScript((startMs) => {
-      Date.now = () => startMs;
-    }, DAY_MS);
-    await pinProfileUuid(page, item.uuid);
-    await page.setViewportSize(HOME);
-    await page.goto('/');
-    await waitForStoreBoot(page, { timeout: 120_000 });
-    await page.waitForFunction(() => '__game' in window);
-    await page.locator('#play').tap();
-    await expect(page.locator('body')).toHaveClass(/playing/);
-    await page.evaluate(() => window.__game?.seedStageProgress('field', [1]));
-    await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
-    const others = skillsOfLesson(item.lesson).filter((key) => key !== `sk:${item.skill}`);
-    await page.evaluate(
-      ({ skill, box, attempts, dayMs }) => {
-        Date.now = () => dayMs - 86_400_000;
-        return window.__game?.seedFactStats({ [`sk:${skill}`]: { box, attempts } });
-      },
-      { skill: item.skill, box: item.box, attempts: item.attempts, dayMs: DAY_MS },
-    );
-    await page.evaluate(
-      ({ keys, dayMs }) => {
-        Date.now = () => dayMs;
-        const stats: Record<string, { box: number }> = {};
-        for (const key of keys) stats[key] = { box: 5 };
-        return window.__game?.seedFactStats(stats);
-      },
-      { keys: others, dayMs: DAY_MS },
-    );
-    await page.locator('#open-lesson').tap();
-    await expect(page.locator('#dialog-content')).toContainText('Chọn bài để luyện');
-    await waitDialogSettled(page);
-    const row = page.locator(`button.lesson-row[data-lesson="${item.lesson}"]`);
-    await row.evaluate((el) => {
-      const topic = el.closest('details');
-      if (topic) topic.open = true;
-      el.scrollIntoView({ block: 'center' });
-    });
-    await row.tap();
-    await page.waitForFunction(() => '__lesson' in window);
-    await waitDialogSettled(page);
-
-    const state = await page.evaluate(() => window.__lesson?.state());
-    expect(state?.skillId, 'the pinned item is dealt first').toBe(item.skill);
-    const steps = (await page.evaluate(() => window.__lesson?.steps())) as PlannedStep[] | null;
-    if (!steps || steps.length !== item.steps)
-      throw new Error(`expected ${item.steps} steps, got ${steps?.length}`);
-    await expect(page.locator('.daily-scene svg')).toBeVisible();
-    await page.setViewportSize(LANDSCAPE);
-    await waitDialogSettled(page);
-    const stepAt = (i: number) => page.locator('#dialog-content .daily-steps .kit-step').nth(i);
-
+    const steps = await openItem(page, item, LANDSCAPE);
     const failures: string[] = [];
     const lines: string[] = [];
-    // After a step is answered the next one must end up whole inside the
-    // steps area on its own; poll while a smooth scroll is still moving.
-    const checkStep = async (index: number) => {
-      let view = await stepView(page, index);
-      await expect
-        .poll(
-          async () => {
-            view = await stepView(page, index);
-            return view.hiddenAbove + view.hiddenBelow + view.doneHiddenBelow;
-          },
-          { timeout: 3_000 },
-        )
-        .toBe(0)
-        .catch(() => {});
-      lines.push(
-        `step ${index + 1}/${steps.length}: hidden ${view.hiddenAbove} above, ` +
-          `${view.hiddenBelow} below, done ${view.doneHiddenBelow} below; ` +
-          `host scrollTop ${view.hostScrollTop}, overflow ${view.hostOverflow}, ` +
-          `dialog scrollTop ${view.dialogScrollTop}`,
-      );
-      if (view.hiddenAbove > 1 || view.hiddenBelow > 1 || view.doneHiddenBelow > 1)
-        failures.push(
-          `step ${index + 1} hidden ${view.hiddenAbove} above / ${view.hiddenBelow} below, ` +
-            `done button ${view.doneHiddenBelow} below the steps area`,
-        );
-      if (view.dialogScrollTop !== 0)
-        failures.push(`step ${index + 1}: the dialog scrolled (${view.dialogScrollTop} px)`);
-    };
-
-    await checkStep(0);
+    await checkStep(page, steps, 0, '740x360', failures, lines);
     for (const [i, step] of steps.entries()) {
-      if (step.kind === 'number') await typeNumber(stepAt(i).locator('.kit-pad'), step.answer);
-      else if (step.kind === 'choice')
-        await stepAt(i)
-          .locator('.kit-choices')
-          .getByRole('button', { name: step.label, exact: true })
-          .tap();
-      else await stepAt(i).locator(`[data-verdict="${step.answer}"]`).tap();
-      await waitDialogSettled(page);
-      if (i + 1 < steps.length) await checkStep(i + 1);
+      await answerStep(page, i, step);
+      if (i + 1 < steps.length) await checkStep(page, steps, i + 1, '740x360', failures, lines);
     }
     await expect(page.locator('.daily-next')).toBeVisible();
-
     console.log(`${item.skill} step visibility at 740x360:\n${lines.join('\n')}`);
     expect(failures, 'current steps left outside the steps area').toEqual([]);
     expect(errors).toEqual([]);
   });
+
+  // A wrong answer and then the hint both shrink the steps area after the
+  // step was revealed flush with its lower edge; the done key must come
+  // back into sight on its own at every landscape phone frame.
+  for (const frame of FRAMES) {
+    const label = `${frame.width}x${frame.height}`;
+    test(`${item.skill} done key stays tappable wrong and hinted at ${label}`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name !== 'mobile-pixel', 'frame is resized inside the test');
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(String(e)));
+      const steps = await openItem(page, item, frame);
+      const failures: string[] = [];
+      const lines: string[] = [];
+      for (let i = 0; i < item.middle; i++) await answerStep(page, i, steps[i] as PlannedStep);
+      const middle = steps[item.middle] as PlannedStep;
+      if (middle.kind !== 'number') throw new Error('the middle step must take a number');
+      await typeNumber(stepAt(page, item.middle).locator('.kit-pad'), middle.answer + 1);
+      await waitDialogSettled(page);
+      await checkStep(page, steps, item.middle, `${label} wrong`, failures, lines, false);
+      await page.locator('.daily-hint').tap();
+      await waitDialogSettled(page);
+      await expect(page.locator('.daily-hint-area')).toBeVisible();
+      await checkStep(page, steps, item.middle, `${label} hint`, failures, lines, false);
+      console.log(`${item.skill} done key at ${label}:\n${lines.join('\n')}`);
+      expect(failures, 'done key left outside the steps area').toEqual([]);
+      expect(errors).toEqual([]);
+    });
+  }
 }
