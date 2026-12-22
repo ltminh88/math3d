@@ -39,3 +39,13 @@
   stroke: #5a4632;
   stroke-width: 2;
 }
+
+/* The digits of a column sum are the task itself, not a caption: at the label size they
+   came out 8 px high on a small phone. Two classes, so the sheets may load in any order. */
+.ds-label.ds-digit {
+  font-size: 28px;
+}
+
+.ds-label.ds-digit--mark {
+  font-size: 19px;
+}

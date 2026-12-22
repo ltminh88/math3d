@@ -1,0 +1,173 @@
+/* Math items with a scene picture on frames wider than they are tall: the question (picture and
+   words) on the left, the steps on the right, the hint, feedback and way onward under both.
+   Phones held sideways gave the picture a third column 173 px wide, where its numbers were
+   5 px high, and the words scrolled away with the steps they stood on. Computers and large
+   tablets stacked everything in one column that ran 700 px past a 1280x720 window. The
+   picture opens at --picture-most and gives way down to --picture-least; past that the
+   question scrolls on its own, as the steps do. */
+@media (max-height: 520px), (min-width: 860px) and (min-height: 521px) and (orientation: landscape) {
+  #dialog-content:has(.daily-scene:not(:empty)) {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+    align-items: start;
+  }
+  #dialog-content:has(.daily-scene:not(:empty)) > .daily-scene {
+    display: flex;
+    flex-direction: column;
+    grid-column: 1;
+    grid-row: 3;
+    gap: 6px;
+    max-height: 100%;
+    min-height: 0;
+    margin: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #dialog-content > .daily-scene > svg.dialog-scene {
+    flex: 0 1 auto;
+    min-height: var(--picture-least);
+    max-height: var(--picture-most);
+  }
+  #dialog-content > .daily-scene > .kit-step-card__story {
+    flex: none;
+  }
+  #dialog-content:has(.daily-scene:not(:empty)) > .daily-steps {
+    grid-column: 2;
+    grid-row: 3;
+    max-height: 100%;
+    min-height: 0;
+    margin: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Phones held sideways. The right column never gets narrower than its six-key pad. The close
+   button moves into the corner, level with the title, and the steps start below it: a line
+   at the top of the column ran underneath it. */
+@media (max-height: 520px) {
+  #dialog:has(> #dialog-content > .daily-steps) > .dialog-close {
+    top: 4px;
+    right: 4px;
+  }
+  #dialog-content:has(.daily-scene:not(:empty)) > .daily-steps {
+    max-height: calc(100% - 10px);
+    margin-top: 10px;
+  }
+  #dialog-content:has(.daily-scene:not(:empty)) > .daily-footer button {
+    min-height: 45px;
+    padding-block: 6px;
+  }
+  /* Once the question is over its hint is spent, and the way onward takes that place: a row
+     of its own took half the picture's height. "Stop for now" keeps the last 104 px. */
+  #dialog-content:has(.daily-scene:not(:empty)):has(> .daily-next:not([hidden])) .daily-hint {
+    display: none;
+  }
+  #dialog-content:has(.daily-scene:not(:empty)) > .daily-next {
+    grid-column: 2;
+    grid-row: 5;
+    width: calc(100% - 104px);
+    min-height: 45px;
+    padding-block: 6px;
+  }
+  #dialog-content:has(.daily-scene:not(:empty)) {
+    --picture-most: 62dvh;
+    --picture-least: min(24dvh, var(--picture-height-per-width, 1) * 40vw);
+    grid-template-columns: minmax(0, 1fr) minmax(294px, 1.05fr);
+  }
+  #dialog-content > .daily-scene > .kit-step-card__story {
+    font-size: 16px;
+  }
+  #dialog-content:has(.daily-scene:not(:empty)) .kit-step-card {
+    display: block;
+  }
+  /* Short answers stand three in a row (notes A to E, three lengths to put in order), and no
+     line needs to keep clear of the close button any more. */
+  #dialog-content:has(.daily-scene:not(:empty)) .kit-multi__option {
+    flex: 1 1 auto;
+    min-width: 30%;
+  }
+  #dialog-content:has(.daily-scene:not(:empty)) .kit-order__bank .kit-order__tile {
+    flex-basis: 80px;
+    padding-inline: 8px;
+  }
+  #dialog-content:has(.daily-scene:not(:empty)) .kit-step-card .kit-step__prompt {
+    padding-right: 0;
+  }
+  /* A column sum's done steps are all in the picture beside: one is enough here. */
+  #dialog-content:has(> .daily-scene[data-keeps-answers]) .kit-step--done:nth-last-child(n + 3) {
+    display: none;
+  }
+}
+
+/* Computers and tablets held sideways: the dialog widens. The eyebrow and the badge repeat
+   the title. */
+@media (min-width: 860px) and (min-height: 521px) and (orientation: landscape) {
+  #dialog:has(> #dialog-content > .daily-scene:not(:empty)) {
+    width: min(1080px, calc(100vw - 32px));
+    max-height: calc(100dvh - 24px);
+    padding: 14px 20px;
+  }
+  #dialog-content:has(.daily-scene:not(:empty)) {
+    --picture-most: 58dvh;
+    --picture-least: min(30dvh, var(--picture-height-per-width, 1) * 40vw);
+    grid-template-columns: minmax(0, 1.15fr) minmax(294px, 1fr);
+    gap: 4px 18px;
+  }
+  #dialog-content:has(.daily-scene:not(:empty)) > #dialog-title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 0 48px 0 0;
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  #dialog-content:has(.daily-scene:not(:empty)) > .dialog-eyebrow,
+  #dialog-content:has(.daily-scene:not(:empty)) > .daily-badge {
+    display: none;
+  }
+  #dialog-content:has(.daily-scene:not(:empty)) > .daily-note {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+    font-size: 13px;
+  }
+  /* The column has room to spare for answers a child can hit without aiming. */
+  #dialog-content:has(.daily-scene:not(:empty)) .kit-choices button {
+    min-width: 92px;
+    min-height: 54px;
+  }
+  /* The steps start below the close button. */
+  #dialog-content:has(.daily-scene:not(:empty)) > .daily-steps {
+    max-height: calc(100% - 14px);
+    margin-top: 14px;
+  }
+  #dialog-content:has(.daily-scene:not(:empty)) > .daily-hint-area {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin: 0;
+    padding: 6px 0;
+    font-size: 16px;
+  }
+  #dialog-content:has(.daily-scene:not(:empty)) > .feedback {
+    grid-column: 1;
+    grid-row: 5;
+    margin: 0;
+    font-size: 16px;
+    text-align: left;
+    align-self: center;
+  }
+  #dialog-content:has(.daily-scene:not(:empty)) > .daily-footer {
+    grid-column: 2;
+    grid-row: 5;
+    margin: 0;
+    justify-content: flex-end;
+  }
+  #dialog-content:has(.daily-scene:not(:empty)) > .daily-next {
+    grid-column: 1 / -1;
+    grid-row: 6;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 18px;
+  }
+}

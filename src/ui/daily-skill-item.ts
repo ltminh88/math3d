@@ -10,16 +10,19 @@ import { skillTierOf } from '../learning/skill-tiers';
 import { ReasoningRoundFlow } from '../levels/shared/reasoning-round-flow';
 import type { ReasoningRoundPlan } from '../levels/shared/reasoning-round-slot';
 import { trr } from '../levels/shared/reasoning-round-strings';
+import {
+  dropHintOffer,
+  plainWrongSentence,
+  wrongAnswerFeedback,
+} from '../levels/shared/wrong-answer-feedback';
 import { renderPromptFor } from '../practice/family-prompt-registry';
 import { familyOfSkill } from '../practice/item-for-skill';
 import { drawRunItem } from '../practice/run-item-draw';
-import { explainWrongAnswer } from '../practice/wrong-answer-explanation';
-import { twa } from '../practice/wrong-answer-strings';
-import { renderScene } from './dialog-scenes/dialog-scene-registry';
 import '../styles/dialog-scene.css';
 import '../styles/dialog-scene-market.css';
 import '../styles/dialog-scene-numbers.css';
 import { playableSteps } from '../reasoning/reasoning-step-answers';
+import { mountItemPicture } from './daily-item-picture';
 import { td } from './daily-practice-strings';
 import { gameState } from './game-state';
 import { byId } from './icons';
@@ -80,14 +83,8 @@ export function mountSkillItem(
   const flow = new ReasoningRoundFlow(plan, () => performance.now());
   const root = byId('dialog-content');
   const sceneHost = root.querySelector('.daily-scene') as HTMLElement;
-  // The picture goes above the steps; a scene kind without a renderer never reaches
-  // here (the daily filter plans only renderable skills), so a null is a no-op.
-  // The plan item is a PracticeItem: the scene is right there when it has one.
-  const scene = plan.item.scene;
-  if (scene) {
-    const svg = renderScene(scene);
-    if (svg) sceneHost.append(svg);
-  }
+  // The picture goes above the steps; the plan item carries its scene when it has one.
+  const picture = mountItemPicture(sceneHost, plan.item);
   const stepsHost = root.querySelector('.daily-steps') as HTMLElement;
   const hintArea = root.querySelector('.daily-hint-area') as HTMLElement;
   const feedbackEl = root.querySelector('.feedback') as HTMLElement;
@@ -110,6 +107,7 @@ export function mountSkillItem(
   const finish = (outcome: QuestionOutcome, solved: boolean): void => {
     const steps = playableSteps(plan.item).length;
     while (card.currentStep() < steps) card.reveal();
+    picture.after(steps);
     hintButton.disabled = true;
     cb.onAnswered(outcome);
     say(trr(solved ? 'correct' : 'revealed'), solved ? 'success' : 'gentle');
@@ -145,6 +143,7 @@ export function mountSkillItem(
     onAnswer: (event) => {
       const result = flow.answer(event);
       if (result.verdict === 'step') {
+        picture.after(event.stepIndex + 1);
         clearHint();
         say(trr('stepRight'), 'success');
         gameState.audio.tone(698, 0.12);
@@ -153,7 +152,7 @@ export function mountSkillItem(
         // generic sentence. flow.answer already counted this miss, so wrongAttempts
         // is 1 on the first miss and 2 on the second. The explanation never states
         // the answer (the second miss leads to it only once the reviewer answers Q1).
-        const explanation = explainWrongAnswer({
+        const explanation = wrongAnswerFeedback({
           skillId: plan.skillId,
           tier: plan.tier,
           item: plan.item,
@@ -161,12 +160,13 @@ export function mountSkillItem(
           answer: event.answer,
           missNumber: flow.hint.wrongAttempts,
         });
-        say(explanation ? twa(explanation.key, explanation.params) : trr('wrong'), 'gentle');
+        say(explanation ?? plainWrongSentence(hintArea), 'gentle');
         hintButton.classList.toggle('offer', flow.canHint);
         gameState.audio.hint();
       } else if (result.outcome) finish(result.outcome, result.outcome.correct);
       else if (result.verdict === 'revealed') {
         card.reveal();
+        picture.after(event.stepIndex + 1);
         clearHint();
         say(trr('revealed'), 'gentle');
         gameState.audio.hint();
@@ -176,11 +176,14 @@ export function mountSkillItem(
     signal,
   });
   stepsHost.append(card.element);
+  const story = card.element.querySelector<HTMLElement>('.kit-step-card__story');
+  if (story) picture.caption(story);
 
   const hint = () => {
     if (!flow.canHint) return;
     hintArea.hidden = false;
     setExpressionText(hintArea, flow.takeHint());
+    dropHintOffer(feedbackEl);
     hintButton.classList.remove('offer');
     hintButton.disabled = !flow.canHint;
     gameState.audio.hint();
@@ -189,8 +192,6 @@ export function mountSkillItem(
   hintButton.addEventListener('click', hint);
   nextButton.addEventListener('click', () => cb.onNext());
   leaveButton.addEventListener('click', () => cb.onLeave());
-  announce(
-    `${trr('badge')} ${card.element.querySelector('.kit-step-card__story')?.textContent ?? ''}`,
-  );
+  announce(`${trr('badge')} ${story?.textContent ?? ''}`);
   return { destroy: () => card.destroy() };
 }

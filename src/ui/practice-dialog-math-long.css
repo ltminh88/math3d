@@ -15,6 +15,7 @@
     font-size: 15px;
   }
   #dialog-content .kit-step-card:has(.kit-multi, .kit-match) .kit-step-card__story {
+    position: static;
     padding-right: 52px;
     line-height: 1.3;
   }

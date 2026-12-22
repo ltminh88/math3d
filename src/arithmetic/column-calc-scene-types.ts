@@ -1,10 +1,9 @@
 // Column-calc scene (boost, Phase 2A): the column layout for "đặt tính rồi tính".
-// Plain data only, never three.js objects, so tests run in node. The scene is
-// rendered once per item (daily-skill-item / the level round controllers), so
-// `filled` and `carries` start empty: a future host that re-renders between steps
-// may pass the digits and marks confirmed so far. The true carry marks are NEVER
-// pre-drawn — they would answer the "Có nhớ 1 không?" / "Có phải vay 1 không?"
-// steps. Digits are least-significant-first: index 0 is the units column.
+// Plain data only, never three.js objects, so tests run in node. `filled` and
+// `carries` start empty; the practice dialog redraws the scene between steps with the
+// digits and marks confirmed so far (column-scene-progress.ts). The true carry marks
+// are NEVER pre-drawn — they would answer the "Có nhớ 1 không?" / "Có phải vay 1
+// không?" steps. Digits are least-significant-first: index 0 is the units column.
 import type { PracticeScene } from '../practice/practice-scene';
 
 export interface ColumnCalcScene extends PracticeScene {
@@ -16,8 +15,8 @@ export interface ColumnCalcScene extends PracticeScene {
   readonly filled: readonly number[];
   /** Carry/borrow out of each column, least-significant-first (1 = regroups). */
   readonly carries: readonly number[];
-  /** The column the child starts on (0 = units). */
-  readonly focusCol: number;
+  /** The column in hand (0 = units), or null once the sum is finished. */
+  readonly focusCol: number | null;
   /** For find-error: the (wrong) result row to display, least-significant-first. */
   readonly buggy?: readonly number[];
   /**

@@ -1,0 +1,56 @@
+/* Math items with a scene picture, wherever the dialog is one column (upright phones and
+   tablets, narrow windows): the picture takes the room the rest leaves. A fixed share of
+   the screen was wrong both ways: a small phone squeezed a calendar's numbers to 5 px with
+   a third of the dialog to spare, and an iPad kept its tall picture while the number pad
+   of a five-digit sum hung 340 px below the edge. The picture now opens at --picture-most
+   and gives way as the steps, hint and feedback need room; the dialog scrolls only once
+   the picture is down to --picture-least. Imported before practice-dialog-scene.css,
+   which sets both sizes per frame. */
+#dialog-content {
+  --picture-most: 40vh;
+  --picture-least: 150px;
+}
+
+/* The words of the question stand right under their picture (daily-item-picture.ts), at the
+   size of the steps. */
+.daily-scene .kit-step-card__story {
+  font-size: clamp(16px, 2.4vw, 20px);
+}
+
+@media (min-height: 521px) and (max-width: 859px), (min-height: 521px) and (orientation: portrait) {
+  #dialog-content:has(.daily-scene:not(:empty)) {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  /* The gap replaces the margins, which would add up in a flex column. The second id
+     outranks the margins other sheets set for items without a picture. */
+  #dialog > #dialog-content:has(.daily-scene:not(:empty)) > * {
+    flex: none;
+    margin-block: 0;
+  }
+  /* The picture and the words are items of the column themselves, so only the picture gives
+     way. A flat one (beads, tally marks) is never padded up to the least height: its own
+     height at full width counts instead. 82 px are the dialog's edges and padding. */
+  #dialog-content:has(.daily-scene:not(:empty)) > .daily-scene {
+    display: contents;
+  }
+  #dialog-content > .daily-scene > svg.dialog-scene {
+    flex: 0 1 auto;
+    min-height: min(
+      var(--picture-least),
+      var(--picture-height-per-width, 1) *
+      min(490px, 100vw - 82px)
+    );
+    max-height: var(--picture-most);
+  }
+  #dialog-content > .daily-scene > .kit-step-card__story {
+    flex: none;
+  }
+}
+
+/* A column sum writes its answers into the picture (daily-item-picture.ts), so its list keeps
+   only the last two done steps: nine of them pushed the keys off a small phone. */
+#dialog-content:has(> .daily-scene[data-keeps-answers]) .kit-step--done:nth-last-child(n + 4) {
+  display: none;
+}

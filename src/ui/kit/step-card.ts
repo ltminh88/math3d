@@ -92,7 +92,8 @@ export function createStepCard(
     row.classList.add('kit-step--done');
     const done = doc.createElement('span');
     done.className = 'kit-step__answer';
-    setExpressionText(done, `✓ ${answerText(step, renderPrompt)}`, doc);
+    // A no-break space: at the end of a line the tick used to leave its answer behind.
+    setExpressionText(done, `✓\u00a0${answerText(step, renderPrompt)}`, doc);
     row.appendChild(done);
     announce(tk('stepDone', { answer: answerText(step, renderPrompt) }), doc);
     index += 1;
@@ -117,6 +118,9 @@ export function createStepCard(
   function showStep(): void {
     const step = steps[index] as ReasoningStep;
     const row = doc.createElement('li');
+    // Its own number: a sheet that lays done steps out as flex rows, or folds them,
+    // takes them out of the list's count, and the step in hand would read "1." again.
+    row.value = index + 1;
     row.className = `kit-step kit-step--${step.kind}`;
     const prompt = doc.createElement('p');
     prompt.className = 'kit-step__prompt';

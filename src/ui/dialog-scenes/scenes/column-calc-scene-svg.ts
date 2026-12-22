@@ -2,7 +2,8 @@
 // right-aligned by place, the op sign, the rule, the result row. The result row
 // shows '?' for columns not yet filled, the confirmed digits once the child
 // answers them, or the buggy row for find-error. The focus column is a gold
-// rect behind the whole column. Carry marks ('1' above the next column) draw
+// rect behind the whole column. Regroup marks above the next column ('1' for a
+// carry, '−1' for a borrow, as that column's question reads "8 − 1 − 5") draw
 // only for entries in `carries` — the scene never pre-draws them. No tappable
 // SVG elements: answers come from the number pad / verdict buttons, which are
 // >= 44px kit controls.
@@ -13,19 +14,28 @@ import type { DialogSceneRenderer } from '../dialog-scene-registry';
 import { dsLabel, sceneRoot } from '../dialog-scene-svg';
 
 const WIDTH = 420;
-const HEIGHT = 190;
+// The rows stand one line of digits apart: on a phone held sideways the picture's height
+// decides how large its digits come out.
+const HEIGHT = 160;
 const PITCH = 64;
-const CARRY_Y = 30;
-const TOP_Y = 66;
-const BOTTOM_Y = 110;
-const RULE_Y = 130;
-const RESULT_Y = 168;
+const CARRY_Y = 24;
+const TOP_Y = 56;
+const BOTTOM_Y = 94;
+const RULE_Y = 113;
+const RESULT_Y = 136;
 
 const digitAt = (value: number, col: number): number => Math.floor(value / 10 ** col) % 10;
 const digitCount = (value: number): number => String(value).length;
 
 function fromDigits(digits: readonly number[]): number {
   return digits.reduce((total, d, i) => total + d * 10 ** i, 0);
+}
+
+/** A digit of the sum, larger than a picture's labels: reading it is the task. */
+function sumDigit(x: number, y: number, text: string, size = 'ds-digit'): SVGTextElement {
+  const label = dsLabel(x, y, text);
+  label.classList.add(size);
+  return label;
 }
 
 function renderColumnCalc(scene: ColumnCalcScene): SVGElement {
@@ -60,21 +70,24 @@ function renderColumnCalc(scene: ColumnCalcScene): SVGElement {
   );
 
   // Focus column: a gold rect behind the whole column.
-  svg.append(
-    svgEl('rect', {
-      x: colCenter(scene.focusCol) - pitch / 2 + 4,
-      y: 14,
-      width: pitch - 8,
-      height: 168,
-      rx: 8,
-      class: 'ds-shape ds-highlight',
-    }),
-  );
+  if (scene.focusCol !== null) {
+    svg.append(
+      svgEl('rect', {
+        x: colCenter(scene.focusCol) - pitch / 2 + 4,
+        y: 7,
+        width: pitch - 8,
+        height: 148,
+        rx: 8,
+        class: 'ds-shape ds-highlight',
+      }),
+    );
+  }
 
-  // Carry marks: a small "1" above the NEXT column for each confirmed carry.
+  // Regroup marks above the NEXT column, one for each confirmed carry or borrow.
   for (let col = 0; col < scene.carries.length; col++) {
     if (scene.carries[col] !== 1 || col + 1 >= n) continue;
-    svg.append(dsLabel(colCenter(col + 1), CARRY_Y, '1'));
+    const mark = scene.op === '+' ? '1' : '−1';
+    svg.append(sumDigit(colCenter(col + 1), CARRY_Y, mark, 'ds-digit--mark'));
   }
 
   // Operands, left-to-right in DOM order (most significant first). A hidden
@@ -82,7 +95,7 @@ function renderColumnCalc(scene: ColumnCalcScene): SVGElement {
   for (let col = n - 1; col >= 0; col--) {
     if (col < digitCount(scene.top)) {
       svg.append(
-        dsLabel(
+        sumDigit(
           colCenter(col),
           TOP_Y,
           isHidden('top', col) ? '?' : String(digitAt(scene.top, col)),
@@ -91,7 +104,7 @@ function renderColumnCalc(scene: ColumnCalcScene): SVGElement {
     }
     if (col < digitCount(scene.bottom)) {
       svg.append(
-        dsLabel(
+        sumDigit(
           colCenter(col),
           BOTTOM_Y,
           isHidden('bottom', col) ? '?' : String(digitAt(scene.bottom, col)),
@@ -99,7 +112,7 @@ function renderColumnCalc(scene: ColumnCalcScene): SVGElement {
       );
     }
   }
-  svg.append(dsLabel(opX, BOTTOM_Y, scene.op));
+  svg.append(sumDigit(opX, BOTTOM_Y, scene.op));
 
   svg.append(
     svgEl('line', {
@@ -118,8 +131,14 @@ function renderColumnCalc(scene: ColumnCalcScene): SVGElement {
   // the plain column form keeps its '?' (that column is a real step whose
   // answer is 0). Without this, a 3-digit result under 4-digit operands
   // drew a phantom '?' in the leading column (R244 e2e: 3 '?' not 2).
+  // Once the sum is finished those zeros go: on paper it reads 634, not 0634.
+  const finished = scene.focusCol === null;
   for (let col = n - 1; col >= 0; col--) {
-    if (scene.buggy === undefined && scene.hidden !== undefined && col >= digitCount(result)) {
+    if (
+      scene.buggy === undefined &&
+      (scene.hidden !== undefined || finished) &&
+      col >= digitCount(result)
+    ) {
       continue;
     }
     const text =
@@ -132,7 +151,7 @@ function renderColumnCalc(scene: ColumnCalcScene): SVGElement {
           : scene.filled[col] !== undefined
             ? String(scene.filled[col])
             : '?';
-    if (text !== '') svg.append(dsLabel(colCenter(col), RESULT_Y, text));
+    if (text !== '') svg.append(sumDigit(colCenter(col), RESULT_Y, text));
   }
   return svg;
 }
