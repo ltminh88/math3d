@@ -6,7 +6,8 @@
 export const READ_AND_BUY_HINT_STRINGS = {
   vi: {
     lookFracReadSymbol: 'Đọc số trước dấu gạch, rồi đọc “phần”, rồi đọc số sau dấu gạch.',
-    planFracReadSymbol: 'Nhìn số sau dấu gạch. Câu đọc nào có số đó ở cuối thì chọn nhé.',
+    planFracReadSymbol:
+      'Số sau dấu gạch cho biết chia thành mấy phần. Câu nào nói đúng số phần đó?',
     lookFracWriteWords: '“Một phần mấy” là chia đều thành mấy phần, rồi lấy ra một phần.',
     planFracWriteWords: 'Số phần lấy ra đứng trước dấu gạch, số phần chia đều đứng sau nhé.',
     lookTableCell: 'Tên các cột nằm ở hàng trên cùng. Tìm đúng tên có trong câu hỏi nhé.',
@@ -34,7 +35,7 @@ export const READ_AND_BUY_HINT_STRINGS = {
     planMoneySaveDays: 'Multiply the money for one day by the number of days.',
     lookMoneyTwoKinds: 'There are two kinds of things. Work out the money for each kind first.',
     planMoneyTwoKinds: 'For each kind, multiply the price by how many. Then add the two amounts.',
-    lookMoneyLeft: 'The money left is the money at the start take away the money to pay.',
+    lookMoneyLeft: 'The money left is the starting money minus the money to pay.',
     planMoneyLeft: 'Take the amount from the step before away from the money at the start.',
   },
 } as const;

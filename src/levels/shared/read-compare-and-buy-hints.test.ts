@@ -81,7 +81,7 @@ describe('hints for reading, comparing and buying', () => {
     expect(render(symbol)(playableSteps(symbol)[0]?.prompt as never)).toMatch(/^1\/\d$/);
     expect(pairsOf('fraction-read', (ask) => ask === 'frac')).toEqual([
       'Đọc số trước dấu gạch, rồi đọc “phần”, rồi đọc số sau dấu gạch. | ' +
-        'Nhìn số sau dấu gạch. Câu đọc nào có số đó ở cuối thì chọn nhé.',
+        'Số sau dấu gạch cho biết chia thành mấy phần. Câu nào nói đúng số phần đó?',
     ]);
     expect(pairsOf('fraction-read', (ask) => ask.startsWith('word_'))).toEqual([
       '“Một phần mấy” là chia đều thành mấy phần, rồi lấy ra một phần. | ' +
