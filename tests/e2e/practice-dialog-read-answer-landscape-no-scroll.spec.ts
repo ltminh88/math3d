@@ -4,7 +4,17 @@
 // scroll to read it. Only the one skill is seeded, so the day plans
 // exactly this item. Measured asking, after a wrong tap with both
 // hint rungs open, and answered, at the four landscape phone frames.
+// The item is the longest the bank makes (most reading lines, then most
+// choices, then most characters), computed from the bank below; the
+// profile id is searched, not pinned by hand, so the day deals exactly
+// that item — a shorter pinned item once hid a third choice cut off
+// below the item area.
 import { type Page, test } from '@playwright/test';
+import { LOOK_READING_TEXTS } from '../../src/english/content/look/look-reading-texts';
+import { dayNumber } from '../../src/learning/daily-intervals';
+import { dailySeed } from '../../src/learning/daily-planner';
+import { mulberry32 } from '../../src/learning/seeded-rng';
+import { drawDailyEnglishItem } from '../../src/ui/english/english-daily-item-draw';
 import {
   expect,
   SLOW_TEST_MS,
@@ -23,6 +33,55 @@ const FRAMES = [
   { width: 915, height: 412 },
 ] as const;
 const HOME = FRAMES[3];
+const DAY = new Date(2026, 11, 22, 8, 0, 0);
+
+/** The longest read-and-answer item the bank makes, by shape then size. */
+function longestItem(): { lines: readonly string[]; prompt: string; choices: number } {
+  let best: { lines: readonly string[]; prompt: string; choices: number; size: number } | null =
+    null;
+  for (const text of LOOK_READING_TEXTS) {
+    for (const question of text.questions) {
+      const size =
+        text.lines.join('').length + question.prompt.length + question.choices.join('').length;
+      const rank = (v: { lines: readonly string[]; choices: number; size: number }) =>
+        v.lines.length * 1_000_000 + v.choices * 10_000 + v.size;
+      const candidate = {
+        lines: text.lines,
+        prompt: question.prompt,
+        choices: question.choices.length,
+        size,
+      };
+      if (!best || rank(candidate) > rank(best)) best = candidate;
+    }
+  }
+  if (!best) throw new Error('empty reading bank');
+  return best;
+}
+
+/** First profile id whose day deals exactly the longest item. */
+function profileForLongest(): string {
+  const longest = longestItem();
+  const today = dayNumber(DAY.getTime());
+  for (let n = 1; n < 20_000; n++) {
+    const uuid = `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+    const seed = dailySeed(today, uuid);
+    const { item } = drawDailyEnglishItem(
+      'en-look-read-answer',
+      5,
+      mulberry32(seed ^ 0x9e3779b9),
+      [],
+    );
+    if (
+      item.kind === 'read-and-answer' &&
+      item.text.join('\n') === longest.lines.join('\n') &&
+      item.question === longest.prompt &&
+      item.choices.length === longest.choices
+    ) {
+      return uuid;
+    }
+  }
+  throw new Error('no profile deals the longest read-and-answer item');
+}
 
 async function checkFrames(page: Page, state: string, failures: string[]): Promise<void> {
   for (const frame of FRAMES) {
@@ -63,6 +122,16 @@ async function checkFrames(page: Page, state: string, failures: string[]): Promi
               r.left < frame.left - 1 ||
               r.right > frame.right + 1),
         ).length;
+      const choicesCut = [...content.querySelectorAll('.english-choice-grid button')]
+        .map((el) => el.getBoundingClientRect())
+        .filter(
+          (r) =>
+            r.height > 0 &&
+            (r.top < stepsFrame.top - 1 ||
+              r.bottom > stepsFrame.bottom + 1 ||
+              r.left < stepsFrame.left - 1 ||
+              r.right > stepsFrame.right + 1),
+        ).length;
       const gloss = content.querySelector('.english-gloss') as HTMLElement;
       const glossRect = gloss.getBoundingClientRect();
       const glossCut =
@@ -89,6 +158,7 @@ async function checkFrames(page: Page, state: string, failures: string[]): Promi
         tinyText,
         cut,
         glossCut,
+        choicesCut,
         underClose,
       };
     });
@@ -99,6 +169,7 @@ async function checkFrames(page: Page, state: string, failures: string[]): Promi
     if (m.tinyText > 0) failures.push(`${at}: ${m.tinyText} texts under 13 px`);
     if (m.cut > 0) failures.push(`${at}: gloss, feedback, footer or next cut off`);
     if (m.glossCut > 0) failures.push(`${at}: gloss below the item area`);
+    if (m.choicesCut > 0) failures.push(`${at}: ${m.choicesCut} choices outside the item area`);
     if (m.underClose > 0) failures.push(`${at}: ${m.underClose} buttons under the close button`);
   }
   await page.setViewportSize(HOME);
@@ -112,8 +183,8 @@ test('the read-and-answer item fits landscape phone frames in daily practice', a
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.addInitScript((startMs) => {
     Date.now = () => startMs;
-  }, new Date(2026, 11, 22, 8, 0, 0).getTime());
-  await pinProfileUuid(page, '00000000-0000-4000-8000-000000000930');
+  }, DAY.getTime());
+  await pinProfileUuid(page, profileForLongest());
   await page.setViewportSize(HOME);
   await page.goto('/');
   await waitForStoreBoot(page, { timeout: 120_000 });
