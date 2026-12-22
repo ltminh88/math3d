@@ -1,4 +1,5 @@
 import type { defineStrings } from '../../i18n/i18n';
+import { WORKSHOP_FORM_HINT_STRINGS as FORM } from './workshop-form-hint-strings';
 
 /**
  * Workshop hints (vi source, short sentences for 7-9 year olds; en mirror). No text writes an
@@ -13,7 +14,7 @@ const vi = {
   h2Compare: 'Đổi về cùng một đơn vị rồi mới so sánh. 1 cm dài bằng 10 mm.',
   h2Gram: 'Cân thăng bằng thì hai bên nặng bằng nhau: cộng các quả cân lại.',
   h2Heavier: 'Vật nào nhiều gam hơn thì nặng hơn.',
-  h2Share: 'Các gói nặng bằng nhau: chia đều tổng số gam cho số gói.',
+  h2Share: 'Các vật nặng bằng nhau: chia đều tổng số gam cho số vật.',
   h2PerMark: 'Các vạch chia đều cả bình: chia số mi-li-lít của bình cho số vạch.',
   h2Ml: 'Xem nước lên tới vạch nào, rồi đếm xem có mấy vạch nước.',
   h2Poured: 'Mỗi thìa lấy như nhau. Si-rô còn lại là si-rô lúc đầu bớt đi phần đã lấy.',
@@ -83,7 +84,7 @@ const en: Record<keyof typeof vi, string> = {
   h2Compare: 'Change to the same unit before comparing. 1 cm is as long as 10 mm.',
   h2Gram: 'A level balance weighs the same on both sides: add up the weights.',
   h2Heavier: 'More grams means heavier.',
-  h2Share: 'The packets weigh the same: share the total grams equally.',
+  h2Share: 'They all weigh the same: share the total grams equally among them.',
   h2PerMark: 'The marks split the whole jug equally: divide its millilitres by the marks.',
   h2Ml: 'See which mark the water reaches, then count the marks of water.',
   h2Poured: 'Each spoonful is the same. What is left is the start minus what was taken out.',
@@ -141,7 +142,8 @@ const en: Record<keyof typeof vi, string> = {
   mCountMarks: 'That is the number of marks, not the millilitres yet.',
 };
 
-const define = (defineFn: typeof defineStrings) => defineFn('workshopHints', { vi, en });
+const define = (defineFn: typeof defineStrings) =>
+  defineFn('workshopHints', { vi: { ...vi, ...FORM.vi }, en: { ...en, ...FORM.en } });
 
 export type WorkshopHintStrings = ReturnType<typeof define>;
 

@@ -6,6 +6,7 @@ import type { GeoItem } from '../../geometry/geo-scene-types';
 import type { LengthItem } from '../../measurement/length-scene-types';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { PromptRef } from '../../reasoning/reasoning-types';
+import { workshopFormHint } from './workshop-form-hints';
 import { paperPartial } from './workshop-hints-paper';
 
 export { misconceptionNote } from './workshop-hints-paper';
@@ -76,8 +77,9 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
         : ref('h3RulerStart', { start: s.fromMm, u: 'mm' });
     case 'askLenChoose':
       // R295 (S5): the T3 choose-drawing object starts at a later mark, like
-      // askLenMm — name the start. T2 starts at 0, so it gets h3Look.
-      if (s.kind !== 'ruler' || s.fromMm <= 0) break;
+      // askLenMm — name the start. T2 starts at 0, so its end is the length.
+      if (s.kind !== 'ruler') break;
+      if (s.fromMm <= 0) return ref('h3RulerRead');
       return ref('h3RulerStart', { start: s.fromMm, u: 'mm' });
     case 'askDmToCm':
       // R295 (S1): the conversion itself, as a partial step.
@@ -146,7 +148,6 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
     case 'askPerimSquare':
       return ref('h3Square', { s: rect.a });
     case 'askSide':
-      return ref('h3SquareBack', { p: story.p as number });
     case 'askSideFromPerim':
       // R295 (S1): the from-perimeter side is "the perimeter : 4" — the same
       // back-derivation as askSide, not a "look at the picture" hint (the
@@ -191,5 +192,9 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
 export function workshopHint(item: WorkshopHintItem, rung: number, stepIndex: number): PromptRef {
   const step = playableSteps(item)[stepIndex];
   if (rung <= 1 || !step) return ref('h1');
-  return rung === 2 ? rule(item, step.prompt.key) : partial(item, step.prompt.key);
+  const question = step.prompt.key;
+  return (
+    workshopFormHint(item, rung, question) ??
+    (rung === 2 ? rule(item, question) : partial(item, question))
+  );
 }

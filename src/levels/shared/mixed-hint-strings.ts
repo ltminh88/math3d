@@ -2,6 +2,9 @@
 // mirror): rung 2 says the rule or where to look, rung 3 the next thing to do. No sentence
 // states the answer; every sentence fits the low landscape box (79 characters, tested).
 import { defineStrings } from '../../i18n/i18n';
+import { EXPRESSION_HINT_STRINGS } from './expression-hint-strings';
+import { GEOMETRY_HINT_STRINGS } from './geometry-hint-strings';
+import { READ_AND_BUY_HINT_STRINGS } from './read-and-buy-hint-strings';
 
 export const mixedHintTable = {
   vi: {
@@ -91,6 +94,9 @@ export const mixedHintTable = {
     planWpPickDivideExpr: 'Đọc đề theo thứ tự: giảm đi mấy lần, rồi trừ phần đó.',
     lookWpPickTimesExpr: 'Phép tính đúng phải gấp lên mấy lần trước, rồi mới trừ.',
     planWpPickTimesExpr: 'Đọc đề theo thứ tự: gấp lên mấy lần, rồi trừ phần bớt đi.',
+    ...READ_AND_BUY_HINT_STRINGS.vi,
+    ...GEOMETRY_HINT_STRINGS.vi,
+    ...EXPRESSION_HINT_STRINGS.vi,
   },
   en: {
     lookFracUnitPart: 'Split the whole into equal parts and take 1 part.',
@@ -179,6 +185,9 @@ export const mixedHintTable = {
     planWpPickDivideExpr: 'Read the story in order: divide first, then subtract the part.',
     lookWpPickTimesExpr: 'The right calculation multiplies first, then subtracts.',
     planWpPickTimesExpr: 'Read the story in order: multiply first, then subtract the part.',
+    ...READ_AND_BUY_HINT_STRINGS.en,
+    ...GEOMETRY_HINT_STRINGS.en,
+    ...EXPRESSION_HINT_STRINGS.en,
   },
 } as const;
 
