@@ -180,7 +180,7 @@
   .level-layer .workshop-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) {
     padding-block: 2px;
     row-gap: 2px;
-    & :is(.workshop-title, .workshop-actions) {
+    & .workshop-title {
       display: none;
     }
   }
@@ -190,5 +190,15 @@
     & .field-tool:first-child {
       display: none;
     }
+  }
+}
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    :is(.valley-panel, .field-panel, .workshop-panel):has(
+      .hint-area:not([hidden]),
+      .feedback:not(:empty)
+    ) {
+    grid-auto-rows: max-content;
   }
 }

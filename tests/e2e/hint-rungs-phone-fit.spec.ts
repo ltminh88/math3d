@@ -563,7 +563,9 @@ for (const region of CHAIN) {
                 kind: x.step,
                 answer: x.expected as number,
                 index:
-                  x.step === 'choice' ? (x.choices ?? []).indexOf(String(x.expected)) : undefined,
+                  x.step === 'choice'
+                    ? (x.choices ?? []).map(String).indexOf(String(x.expected))
+                    : undefined,
               }
             : null
           : region === 'garden'
@@ -573,7 +575,9 @@ for (const region of CHAIN) {
                   answer: x.expected as number,
                   label: String(x.expected),
                   index:
-                    x.step === 'choice' ? (x.choices ?? []).indexOf(String(x.expected)) : undefined,
+                    x.step === 'choice'
+                      ? (x.choices ?? []).map(String).indexOf(String(x.expected))
+                      : undefined,
                 }
               : null
             : ((x.expected as Step) ?? null);
