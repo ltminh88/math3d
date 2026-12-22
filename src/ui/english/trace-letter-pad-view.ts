@@ -6,6 +6,7 @@ import './trace-letter-pad.css';
 import type { TraceGlyph } from '../../english/content/trace-glyphs-lower';
 import { sampleTraceStroke, type TracePoint } from '../../english/engine/trace-stroke-geometry';
 import { tei } from './english-strings';
+import { trackDotNumbers } from './trace-dot-numbers';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -71,6 +72,12 @@ export function buildTracePadView(glyph: TraceGlyph, doc: Document): TracePadVie
     pad.append(dot);
     return dot;
   });
+
+  const showDotNumbers = trackDotNumbers(
+    pad,
+    dots,
+    glyph.strokes.map((stroke) => stroke.start),
+  );
 
   // R246 (4): the running demo animation, so destroy() can cancel it —
   // leaving mid-demo must not let the demo's continuation finish the
@@ -142,6 +149,7 @@ export function buildTracePadView(glyph: TraceGlyph, doc: Document): TracePadVie
         next.classList.add('trace-dot--current');
         newInk(stroke + 1);
       }
+      showDotNumbers(stroke + 1);
     },
     pulseDot(stroke) {
       const dot = dots[stroke];
@@ -151,6 +159,7 @@ export function buildTracePadView(glyph: TraceGlyph, doc: Document): TracePadVie
       dot.classList.add('trace-dot--pulse');
     },
     revealAll() {
+      showDotNumbers(glyph.strokes.length);
       for (let i = 0; i < glyph.strokes.length; i++) {
         if (!inks[i]) newInk(i);
         const ink = inks[i];
