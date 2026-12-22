@@ -24,7 +24,7 @@
   .level-layer .workshop-board > .workshop-fence {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: minmax(90px, 1fr) auto;
+    grid-template-rows: minmax(76px, 1fr) auto;
     align-items: center;
     column-gap: 10px;
   }
