@@ -1,0 +1,66 @@
+/* Workshop on phones held sideways. The question is about a picture with lengths, grams or degrees
+   written on it, so the picture takes all the room the words and keys leave free: in a narrow
+   column capped at 120 px its numbers were 7-8 px tall. Nothing else shrinks for a hint; the
+   picture gives way down to its least height, and only then does the panel scroll. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  /* The card is as wide as four keys, the picture gets the rest, words about it go below it. */
+  .level-layer .workshop-panel {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    grid-template-rows: auto minmax(min-content, 1fr) auto auto;
+    grid-template-areas: "title card" "scene card" "feedback card" "hint card";
+  }
+  .level-layer .workshop-panel .kit-step-card .kit-pad {
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
+  }
+  /* The fence asks two steps: too tall for three rows of keys, and its picture is small. */
+  .level-layer .workshop-panel[data-station="fence"] {
+    grid-template-columns: minmax(0, 1fr) 296px;
+  }
+  .level-layer .workshop-panel[data-station="fence"] .kit-step-card .kit-pad {
+    grid-template-columns: repeat(6, minmax(44px, 1fr));
+  }
+
+  .level-layer .workshop-actions {
+    display: contents;
+  }
+  /* A solved card holds only its finished steps: the way on goes below them. */
+  .level-layer .workshop-next {
+    grid-area: card;
+    align-self: end;
+  }
+
+  .level-layer :is(.workshop-board-host, .workshop-board, .workshop-board > div) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .level-layer :is(.workshop-board, .workshop-board > div) {
+    flex: 1 1 auto;
+  }
+  .level-layer .workshop-board {
+    padding: 6px;
+  }
+  .level-layer .workshop-board svg {
+    flex: 1 1 90px;
+    min-height: 90px;
+    max-height: none;
+  }
+  /* What one tile is worth and the button that lays a row of them share one line. */
+  .level-layer .workshop-board > .workshop-tiles {
+    flex-flow: row wrap;
+    align-content: flex-start;
+    justify-content: space-evenly;
+    align-items: center;
+  }
+  .level-layer .workshop-tiles :is(.workshop-grid, .workshop-grid__title) {
+    flex: 1 0 100%;
+  }
+  .level-layer .workshop-place-row {
+    width: auto;
+    min-height: 44px;
+  }
+  /* Helpers whose job is done, the walked fence and the tiled floor, leave their room. */
+  .level-layer :is(.workshop-walk-next, .workshop-place-row):disabled {
+    display: none;
+  }
+}

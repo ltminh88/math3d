@@ -20,6 +20,7 @@ import { workshopStrings } from './workshop-strings';
 import { installWorkshopTestHook } from './workshop-test-hook';
 import './workshop-level.css';
 import './workshop-board.css';
+import './workshop-phone-landscape.css';
 
 const TRACK_DRAW_CALLS = import.meta.env.MODE === 'test';
 

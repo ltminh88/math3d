@@ -1,20 +1,45 @@
-/* Phone-landscape math panel grid areas: prompt/scene/hint in the left column, the
-   answer card and its buttons in the right. Docking lives in math-panel-landscape.css. */
+/* Phone-landscape math panel grid areas: prompt/scene in the left column, the answer card and
+   its buttons in the right. Docking lives in math-panel-landscape.css, sizes in
+   math-panel-landscape-sizes.css; the workshop has its own sheet, workshop-phone-landscape.css.
+
+   The left column is 110-200 px wide: a hint takes four to six lines there, while the room under
+   the number pad stays empty. So the field, city and market hints go below the answers.
+   In those panels the two columns also grow apart from each other: both the answers and the
+   remark span the one row that stretches (0.001fr), so it alone takes up the difference, and the
+   last row (1fr) takes the room left over. Without it the taller column stretched every row of the
+   other one, and the panel scrolled with room to spare. */
 @media (max-height: 520px) and (max-width: 1000px) {
   .level-layer .field-panel {
-    grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" "tools body" "hint body" "feedback next";
+    grid-template-rows: repeat(5, auto) minmax(min-content, 0.001fr) auto auto 1fr;
+    grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" "tools body" "feedback body" "feedback next" "hint hint" ". .";
+  }
+  /* Four sums are lower than a number pad: the hint has room right under them, beside the
+     buttons and the remark. Once solved, the way on takes the first of those two rows. */
+  .level-layer .field-panel:has(.field-equations) {
+    grid-template-rows: repeat(4, auto) minmax(min-content, 0.001fr) auto auto 1fr;
+    grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" ". body" "tools hint" "feedback hint" ". .";
+  }
+  .level-layer .field-panel:has(.field-equations):has(> .field-next:not([hidden])) {
+    grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" ". body" "tools next" "feedback hint" ". .";
   }
   .level-layer .forest-panel {
     grid-template-areas: "prompt pad" "question pad" "hint actions" "feedback next";
   }
   .level-layer .city-panel {
-    grid-template-areas: "prompt choices" "equation choices" "hint actions" "feedback next";
+    grid-template-rows: auto auto minmax(min-content, 0.001fr) auto auto auto 1fr;
+    grid-template-areas: "prompt choices" "equation choices" "feedback choices" "feedback actions" "feedback next" "feedback hint" ". .";
+  }
+  /* The number of lit floors stands beside the button that lights one. */
+  .level-layer .city-panel[data-kind="windows"] {
+    grid-template-rows: auto auto minmax(min-content, 0.001fr) auto auto 1fr;
+    grid-template-areas: "prompt choices" "equation choices" ". choices" "count actions" "feedback hint" ". .";
   }
   .level-layer .tower-panel {
     grid-template-areas: "prompt answers" "question pad" "hint hintbtn" "feedback next";
   }
   .level-layer .market-panel {
-    grid-template-areas: "title card" "scene card" "hint card" "feedback hintbtn" "next next";
+    grid-template-rows: auto auto minmax(min-content, 0.001fr) auto auto 1fr;
+    grid-template-areas: "title card" "scene card" "feedback card" "feedback next" "feedback hint" ". .";
   }
   /* Garden and numberfort cards grow a done step per answered step; the feedback and
      hint button sit in the left column so the card keeps the full dock height and the
@@ -24,9 +49,6 @@
   }
   .level-layer .valley-panel {
     grid-template-areas: "title card" "story card" "hint card" "feedback tools" "next next";
-  }
-  .level-layer .workshop-panel {
-    grid-template-areas: "title card" "scene card" "hint card" "feedback actions";
   }
   .level-layer .cave-panel {
     grid-template-areas: "title card" "hint card" "feedback card" "hintbtn card" "next next";
@@ -54,10 +76,11 @@
   }
   .level-layer .city-equation {
     grid-area: equation;
-    font-size: 28px;
+    font-size: 26px;
+    white-space: nowrap;
   }
   .level-layer .city-count {
-    grid-area: equation;
+    grid-area: count;
   }
   .level-layer :is(.garden-pots, .market-scene, .numberfort-scene, .workshop-board-host) {
     grid-area: scene;
@@ -97,7 +120,7 @@
     grid-area: answers;
     min-width: 0;
   }
-  .level-layer :is(.forest-actions, .city-actions, .workshop-actions) {
+  .level-layer :is(.forest-actions, .city-actions) {
     grid-area: actions;
     margin-top: 8px;
   }
@@ -139,16 +162,21 @@
     align-self: start;
   }
   .level-layer
-    :is(
-      .tower-hint-button,
-      .garden-hint-button,
-      .cave-hint-button,
-      .market-hint-button,
-      .numberfort-hint-button
-    ) {
+    :is(.tower-hint-button, .garden-hint-button, .cave-hint-button, .numberfort-hint-button) {
     grid-area: hintbtn;
     align-self: start;
     margin-top: 8px;
+  }
+  /* Beside the name of the stall or the work bench it takes no row, and nothing pushes it away. */
+  .level-layer :is(.market-stage, .workshop-station) {
+    align-self: center;
+    margin: 0;
+    text-align: left;
+  }
+  .level-layer :is(.market-hint-button, .workshop-hint-button) {
+    grid-area: title;
+    justify-self: end;
+    margin: 0;
   }
   .level-layer .feedback {
     grid-area: feedback;
@@ -168,5 +196,10 @@
     ) {
     grid-area: next;
     margin-top: 8px;
+  }
+  /* The keys of a windows round are gone once it is solved: the way on takes their place. */
+  .level-layer .city-panel[data-kind="windows"] .city-next {
+    grid-area: choices;
+    align-self: end;
   }
 }

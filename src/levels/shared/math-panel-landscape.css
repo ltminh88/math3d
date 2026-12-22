@@ -79,11 +79,11 @@
   /* City keeps the street beside the panel: the house number badges are projected into
      the free area left of the panel, and the camera will not squeeze them into less
      than about a third of the width, so a full-width dock covers the last badge. A
-     narrower panel with a wider answer column (the six-key pad needs 294 px) leaves
-     the badges clear at 740-844 px wide. */
+     narrower panel leaves the badges clear at 740-844 px wide. Its pad has four keys in
+     a row, so the sum beside it can have a third of the panel and stay on one line. */
   .level-layer .city-panel {
     width: min(500px, calc(100% - 280px));
-    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
   }
   /* The field plot is the 3D canvas left of the panel, not a card inside it: a
      full-width dock leaves no canvas for the soil cells, and the tall guide

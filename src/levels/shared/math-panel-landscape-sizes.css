@@ -25,9 +25,6 @@
   .level-layer .kit-step-card .kit-step-card__steps {
     gap: 4px;
   }
-  .level-layer .workshop-svg {
-    max-height: 120px;
-  }
   /* Phone landscape has no room for the key-help row (and no keyboard on the phone
      itself); taller frames keep it for fine pointers. */
   .level-layer
@@ -61,5 +58,23 @@
   }
   .level-layer .garden-next {
     margin-top: 4px;
+  }
+
+  .level-layer .hint-area {
+    padding: 8px 12px;
+  }
+  .level-layer .hint-area > p {
+    margin-bottom: 4px;
+  }
+  .level-layer .hint-area > p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* A solved round is done with its keys, its instruction and its hint button: their room goes to
+     the way on. */
+  .level-layer .city-panel.answered :is(.city-pad-slot, .city-actions),
+  .level-layer .field-panel:has(> .field-next:not([hidden])) :is(.kit-pad__key, .field-tip),
+  .level-layer .field-panel:has(> .field-next:not([hidden])) .field-equations > .primary {
+    display: none;
   }
 }
