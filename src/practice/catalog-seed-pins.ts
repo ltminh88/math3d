@@ -2,6 +2,8 @@
 // their story asks instead of askUnknown; numbers, names and steps are the same.
 // Re-pinned for the ladder blank unit: meas-len-ladder items carry the blank
 // rung's unit in its own param so the chain shows "? m"; nothing else moves.
+// Re-pinned for the part of the day: clock-sang-chieu-24h and roman-clock-hour name it after the
+// hour (1-6 giờ chiều, 7-11 giờ tối); the hours, minutes and options are the same.
 // Re-pinned for the books table question: table-max-min asks which group read the
 // most/fewest whenever the books group is drawn, at any tier, not only in the T3
 // books form; nothing else moves.
@@ -125,10 +127,10 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'clock-read-hour-half': 'ddaf8034',
   'clock-read-5min': 'db36d9a0',
   'clock-read-minute': 'ab62a170',
-  'clock-sang-chieu-24h': 'a7c0cc0a',
+  'clock-sang-chieu-24h': '89ed0282',
   'clock-elapsed-minutes': 'd7a32525',
   'times-order-digital': '39f989ab',
-  'roman-clock-hour': 'ad621dcb',
+  'roman-clock-hour': '78e66463',
   'months-days-count': 'bbf969bd',
   'calendar-weekday': '6dbbc441',
   'calendar-days-between': 'c74d5870',
