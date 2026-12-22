@@ -29,6 +29,7 @@ import {
 } from './level-gates';
 import type { EnterOutcome } from './level-host';
 import type { GateStatus } from './level-progression';
+import { mountScenePicture } from './test-scene-picture-hook';
 import { type SeedProgress, seedProgress } from './test-seed-progress';
 import { visibleLevelGates } from './visible-level-gates';
 
@@ -52,6 +53,8 @@ export interface TestGameHook {
   seedStageProgress(levelId: string, stageStars: readonly number[]): Promise<void>;
   /** Shows a step card for a seeded item (any family, via the shared dispatcher) over the page; returns the right answers. */
   mountStepCard(skillId: string, seed: number, tier: SkillTier): PlannedStep[];
+  /** Draws a skill item's scene picture into the open dialog's `.daily-scene`; returns its kind. */
+  mountScenePicture(skillId: string, seed: number, tier: SkillTier): string | null;
   /** Commits `seed` to the store and re-renders the world/HUD from it. */
   seedProgress(seed: SeedProgress): Promise<void>;
   /** Places the player at (x, z), clearing any walk target. */
@@ -186,6 +189,7 @@ export function installTestDebugHook(): void {
     seedFactStats,
     seedStageProgress,
     mountStepCard,
+    mountScenePicture,
     teleport,
     point(x, z) {
       const projected = getWorld().project(new Vector3(x, 0, z));
