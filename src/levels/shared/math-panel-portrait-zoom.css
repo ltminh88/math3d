@@ -1,6 +1,6 @@
 /* Portrait phones: the progress badge and the +/− zoom group both sat at the
-   top right, so the zoom buttons covered the badge (measured on all eight
-   maths levels at 375x667, 360x740 and 412x839). The zoom group stacks
+   top right, so the zoom buttons covered the badge (measured on the nine
+   maths levels with a badge, at 375x667, 360x740 and 412x839). The zoom group stacks
    vertically under the badge and the guide card narrows to leave it a clear
    column; the tower badge is taller, so its zoom group starts lower and its
    guide narrows further. Buttons keep their 44 px size. */
@@ -11,6 +11,7 @@
           .city-progress,
           .tower-progress,
           .garden-progress,
+          .valley-progress,
           .workshop-progress,
           .cave-progress,
           .market-progress,
@@ -30,6 +31,7 @@
       .forest-guide,
       .city-guide,
       .garden-guide,
+      .valley-guide,
       .workshop-guide,
       .cave-guide,
       .market-guide,

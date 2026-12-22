@@ -20,6 +20,7 @@ const CHAIN = [
 ] as const;
 const REGIONS = [
   'workshop',
+  'valley',
   'cave',
   'market',
   'numberfort',
