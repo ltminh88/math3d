@@ -188,6 +188,7 @@ async function shots(page: Page, region: string) {
   for (const [w, h] of [
     [667, 375],
     [360, 640],
+    [740, 360],
   ] as const) {
     await page.setViewportSize({ width: w, height: h });
     await page.waitForTimeout(150);
