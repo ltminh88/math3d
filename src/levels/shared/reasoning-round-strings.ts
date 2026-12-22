@@ -51,7 +51,7 @@ export const trr = defineStrings('reasoningRound', {
     lookClock: 'Kim ngắn chỉ giờ, kim dài chỉ phút. Nhìn kim ngắn trước nhé.',
     planClock: 'Đọc giờ theo kim ngắn. Rồi đếm phút theo kim dài: mỗi số là thêm năm phút.',
     lookElapsed: 'Bắt đầu từ giờ lúc đầu, đếm thêm dần từng chút tới giờ lúc sau nhé.',
-    lookCalendar: 'Đếm lần lượt từng ngày, từng tháng. Đừng bỏ sót ngày nào nhé.',
+    lookCalendar: 'Tờ lịch có bảy cột, mỗi cột là một thứ trong tuần.',
     lookTimeUnit: 'Nhớ lại xem: một giờ có bao nhiêu phút, một ngày có bao nhiêu giờ? Rồi đổi nhé.',
     lookFindDividend: 'Muốn tìm số bị chia, ta lấy thương nhân với số chia.',
     lookFindDivisor: 'Muốn tìm số chia, ta lấy số bị chia chia cho thương.',
@@ -136,7 +136,7 @@ export const trr = defineStrings('reasoningRound', {
     planClock:
       'Read the hour from the short hand, then count the minutes on the long hand: five for each number.',
     lookElapsed: 'Start at the first time and count on, bit by bit, to the later time.',
-    lookCalendar: 'Count the days and months one by one. Do not skip any.',
+    lookCalendar: 'The calendar has seven columns, one for each day of the week.',
     lookTimeUnit: 'Remember: how many minutes in an hour, how many hours in a day? Then convert.',
     lookFindDividend: 'To find the dividend, multiply the quotient by the divisor.',
     lookFindDivisor: 'To find the divisor, divide the dividend by the quotient.',

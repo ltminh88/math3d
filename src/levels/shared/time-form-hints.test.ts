@@ -74,7 +74,7 @@ describe('the third hint of a time question', () => {
       'convToSmall_hm 1/askConvFill':
         'Kim dài quay hết một vòng là một giờ. Vòng đó có bao nhiêu vạch phút nhỉ?',
       'convToSmall_dh 1/askConvFill':
-        'Kim ngắn quay hết hai vòng là một ngày. Mỗi vòng đi qua mấy số nhỉ?',
+        'Một ngày kim ngắn quay hai vòng. Mỗi vòng mười hai giờ, hai vòng là mấy giờ?',
       'convToSmall_wd 1/askConvFill':
         'Kể tên từng ngày, từ thứ Hai đến Chủ nhật, rồi đếm xem có mấy ngày nhé.',
       'convToSmall_ym 1/askConvFill':
@@ -105,6 +105,33 @@ describe('the third hint of a time question', () => {
     });
   });
 
+  it('the second hint points at the part of the calendar that question needs', () => {
+    const seconds = (id: string): string[] => [
+      ...new Set(items(id).map((item) => reasoningHint(item, 2, 0))),
+    ];
+    expect(seconds('calendar-weekday')).toEqual([
+      'Tờ lịch có bảy cột, mỗi cột là một thứ trong tuần.',
+    ]);
+    expect(seconds('calendar-days-between')).toEqual([
+      'Tìm cả hai ngày trên tờ lịch trước nhé: chúng ở cùng một tháng.',
+    ]);
+    for (const item of items('calendar-days-between')) {
+      const { d1, d2 } = playableSteps(item)[0]?.prompt.params ?? {};
+      expect(Number(d2), 'both dates are on the one page shown').toBeGreaterThan(Number(d1));
+      expect(Number(d2)).toBeLessThanOrEqual(31);
+    }
+  });
+
+  it('going back to the start time takes minutes off, in either language', () => {
+    const third = (): string => reasoningHint(startTime, 3, 0);
+    const startTime = items('clock-elapsed-minutes').find(
+      (item) => playableSteps(item)[0]?.prompt.key === 'askStartTime',
+    ) as PracticeItem;
+    expect(third()).toMatch(/đi lùi.*bớt năm phút/);
+    setLanguage('en');
+    expect(third()).toMatch(/back.*five minutes less/);
+  });
+
   it('no time question keeps the neutral lines, in either language', () => {
     for (const lang of ['vi', 'en'] as const) {
       setLanguage(lang);
@@ -117,7 +144,13 @@ describe('the third hint of a time question', () => {
   });
 
   it('never tells how many small units one big unit has when that is the answer', () => {
-    const facts = { vi: /sáu mươi|hai mươi|bảy|mười hai/i, en: /sixty|twenty|seven|twelve/i };
+    // By the units being changed: a day may still be told as two rounds of twelve hours.
+    const facts: Record<string, RegExp> = {
+      hm: /sáu mươi|sixty/i,
+      dh: /hai mươi|twenty/i,
+      wd: /bảy|seven/i,
+      ym: /mười hai|twelve/i,
+    };
     let checked = 0;
     for (const lang of ['vi', 'en'] as const) {
       setLanguage(lang);
@@ -126,7 +159,8 @@ describe('the third hint of a time question', () => {
         // "49 ngày = … tuần" is 7 as well, so that form does not name the fact either.
         if (!/ 1\/|^convToBig_wd/.test(form)) continue;
         checked++;
-        expect(reasoningHint(item, 3, 0), `${lang} ${form}`).not.toMatch(facts[lang]);
+        const units = item.story.key.slice(-2);
+        expect(reasoningHint(item, 3, 0), `${lang} ${form}`).not.toMatch(facts[units] ?? /./);
       }
     }
     expect(checked).toBeGreaterThan(100);
