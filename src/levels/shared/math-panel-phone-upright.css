@@ -1,7 +1,7 @@
 /* Upright phones: flex panel, picture takes leftover room (like
    practice-dialog-picture-room.css); text/buttons keep their sizes. */
 @media (max-height: 1000px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
-  .level-layer section[class$="-panel"]:not(.island-panel, .look-panel, .english-panel) {
+  .level-layer section[class*="-panel "]:not(.island-panel, .look-panel, .english-panel) {
     display: flex;
     flex-direction: column;
     top: auto;
@@ -101,7 +101,7 @@
       min-height: 50px;
     }
   }
-  .level-layer [class$="-guide"]:not(.island-guide, .look-guide) {
+  .level-layer [class*="-guide "]:not(.island-guide, .look-guide) {
     top: 64px;
     left: 12px;
     transform: none;
