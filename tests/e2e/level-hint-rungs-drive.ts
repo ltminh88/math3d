@@ -74,6 +74,8 @@ export async function hints(page: Page, region: string, label: string, hooks: Dr
         ? page.locator('.field-tools button').nth(1)
         : page.locator(`.${region}-hint-button`);
     if (!(await btn.isVisible().catch(() => false))) await page.waitForTimeout(1500);
+    // A spent hint button may be hidden by the sheet; that is the last rung.
+    if (await btn.evaluate((b) => (b as HTMLButtonElement).disabled).catch(() => false)) break;
     if (!(await btn.isVisible().catch(() => false))) {
       hooks.fail(
         `${region} ${label} hint-button-hidden rung${rung} box=${JSON.stringify(await btn.boundingBox().catch(() => null))}`,

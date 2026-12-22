@@ -1,23 +1,16 @@
-/* Upright phones: the panel is a flex column and the picture takes the
-   room the rest leaves, like practice-dialog-picture-room.css. Text and
-   buttons keep their sizes; the picture gives way to a readable floor. */
+/* Upright phones: flex panel, picture takes leftover room (like
+   practice-dialog-picture-room.css); text/buttons keep their sizes. */
 @media (max-height: 1000px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
-  .level-layer
-    :is(
-      .field-panel,
-      .forest-panel,
-      .city-panel,
-      .tower-panel,
-      .garden-panel,
-      .valley-panel,
-      .workshop-panel,
-      .cave-panel,
-      .market-panel,
-      .numberfort-panel
-    ) {
+  .level-layer section[class$="-panel"]:not(.island-panel, .look-panel, .english-panel) {
     display: flex;
     flex-direction: column;
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto;
     max-height: calc(100% - 142px);
+    padding: 12px 14px;
     & > * {
       flex: none;
       min-height: 0;
@@ -31,11 +24,7 @@
         .workshop-card-host,
         .cave-card,
         .garden-card,
-        .market-card,
-        .numberfort-card,
         .valley-card,
-        .tower-question,
-        .forest-question,
         .workshop-board
       ) {
       flex: 0 1 auto;
@@ -55,12 +44,14 @@
         .workshop-board .dialog-scene,
         .cave-card svg,
         .garden-card svg,
-        .market-card svg,
-        .numberfort-card svg,
         .valley-card svg
       ) {
       flex: 0 1 auto;
       min-height: 96px;
+    }
+    & :is(.workshop-board, .kit-step-card) {
+      flex: 0 1 auto;
+      min-height: 0;
     }
     & :is(.market-scene, .numberfort-scene) svg {
       max-height: 190px;
@@ -103,15 +94,24 @@
     & .kit-multi__option {
       padding-block: 6px;
     }
+    & .field-eyebrow {
+      display: none;
+    }
     & .field-answers .answer {
-      min-height: 56px;
+      min-height: 50px;
     }
   }
-}
-@media (max-height: 1000px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) and (
-    pointer: coarse
-  ) {
-  .level-layer [class$="-keys"] {
-    display: none;
+  .level-layer [class$="-guide"]:not(.island-guide, .look-guide) {
+    top: 64px;
+    left: 12px;
+    transform: none;
+    width: calc(100% - 76px);
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  @media (pointer: coarse) {
+    .level-layer [class$="-keys"] {
+      display: none;
+    }
   }
 }
