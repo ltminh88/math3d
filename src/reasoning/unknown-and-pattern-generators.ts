@@ -4,7 +4,7 @@ import { pick, type Rng, randInt } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { numberChoiceStep, numberStep, reasoningItem, ref } from './reasoning-distractors';
 import { MAX_NUMBER, TIER_RANGES } from './reasoning-ranges';
-import type { ReasoningGenerator, ReasoningStep } from './reasoning-types';
+import type { PromptRef, ReasoningGenerator, ReasoningStep } from './reasoning-types';
 
 const ASK_X = ref('askUnknown');
 
@@ -12,17 +12,19 @@ const ASK_X = ref('askUnknown');
 const unknownStory = (rng: Rng, text: string) =>
   ref(pick(rng, ['unknownEq', 'unknownEqFind'] as const), { text });
 
+/** Steps to the unknown `x`; a story passes its own question as `ask`. */
 export function unknownSteps(
   rng: () => number,
   tier: SkillTier,
   x: number,
   trap: number,
   part?: { text: string; value: number },
+  ask: PromptRef = ASK_X,
 ): ReasoningStep[] {
   if (tier === 1)
-    return [numberChoiceStep(rng, ASK_X, x, [{ value: trap, misconception: 'wrong-inverse' }])];
-  if (tier === 2 || !part) return [numberStep(ASK_X, x)];
-  return [numberStep(ref('askPart', { text: part.text }), part.value), numberStep(ASK_X, x)];
+    return [numberChoiceStep(rng, ask, x, [{ value: trap, misconception: 'wrong-inverse' }])];
+  if (tier === 2 || !part) return [numberStep(ask, x)];
+  return [numberStep(ref('askPart', { text: part.text }), part.value), numberStep(ask, x)];
 }
 
 /** `? + a = s`, `a + ? = s`, `s − ? = b`, `? − a = b`; tier 3: `? − a = b × c`. */

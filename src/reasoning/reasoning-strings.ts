@@ -4,6 +4,7 @@ import { defineStrings } from '../i18n/i18n';
 import { reasoningFormatStrings } from './reasoning-format-strings';
 import { REASONING_EXTRA_EN, REASONING_EXTRA_VI } from './reasoning-strings-extra';
 import type { PromptRef } from './reasoning-types';
+import { STORY_QUESTION_EN, STORY_QUESTION_VI } from './unknown-story-question-strings';
 import { WORD_PROBLEM_CONTEXT_EN, WORD_PROBLEM_CONTEXT_VI } from './word-problem-context-strings';
 
 const vi = {
@@ -92,6 +93,7 @@ const vi = {
   ...WORD_PROBLEM_CONTEXT_VI,
   ...reasoningFormatStrings.vi,
   ...REASONING_EXTRA_VI,
+  ...STORY_QUESTION_VI,
 };
 
 const en: Record<keyof typeof vi, string> = {
@@ -177,6 +179,7 @@ const en: Record<keyof typeof vi, string> = {
   ...WORD_PROBLEM_CONTEXT_EN,
   ...reasoningFormatStrings.en,
   ...REASONING_EXTRA_EN,
+  ...STORY_QUESTION_EN,
 };
 
 const rs = defineStrings('reasoning', { vi, en });

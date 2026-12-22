@@ -9,6 +9,7 @@ import { NO_ANIMAL_NOUNS, pickName, pickNames, reasoningItem, ref } from './reas
 import { MAX_NUMBER, TIER_RANGES } from './reasoning-ranges';
 import type { ReasoningGenerator } from './reasoning-types';
 import { unknownSteps } from './unknown-and-pattern-generators';
+import type { STORY_QUESTION_VI } from './unknown-story-question-strings';
 
 /** Tier 3 picks between two frames for the same numbers (boxes/bags, sum/teacher). */
 const UNKNOWN_ADD_SUB_WP_T3_FORMS: readonly FormOption<'pack' | 'bags'>[] = [
@@ -19,6 +20,28 @@ const UNKNOWN_MUL_DIV_WP_T3_FORMS: readonly FormOption<'sum' | 'teacher'>[] = [
   { form: 'sum', minTier: 3 },
   { form: 'teacher', minTier: 3 },
 ];
+
+/** What each story hides, as the question that ends it. */
+const STORY_QUESTIONS: Readonly<Record<string, keyof typeof STORY_QUESTION_VI>> = {
+  unknownWpAddFirst: 'askHadAtFirst',
+  unknownWpAddSecond: 'askGivenMore',
+  unknownWpSubSecond: 'askGivenAway',
+  unknownWpSubFirst: 'askHadAtFirst',
+  unknownWpSubPack: 'askHadAtFirst',
+  unknownWpSubBags: 'askHadAtFirst',
+  unknownWpMulBoxes: 'askBoxesOwned',
+  unknownWpMulEach: 'askInEachBox',
+  unknownWpDivBoxes: 'askBoxesFilled',
+  unknownWpDivShare: 'askHadAtFirst',
+  unknownWpMulSum: 'askBoxesFilled',
+  unknownWpMulTeacher: 'askBoxesFilled',
+};
+
+/** The question of `story`, with the names and the things that story mentions. */
+function storyQuestion(story: string, params: Readonly<Record<string, number | string>>) {
+  const named = Object.entries(params).filter(([name]) => /^(who1|who2|item)$/.test(name));
+  return ref(STORY_QUESTIONS[story] as string, Object.fromEntries(named));
+}
 
 /** What a teacher collects from two pupils to pack into boxes: their stationery. */
 const TEACHER_NOUNS = ['i:notebook', 'i:pencil', 'i:eraser', 'i:crayon'] as const;
@@ -38,16 +61,11 @@ export const unknownAddSubWp: ReasoningGenerator = (rng, tier) => {
     // The remainder goes into boxes or bags, which flowers and books never do.
     const item = pick(rng, nounsWithinCap(BOX_NOUNS, a + b * c));
     const form = pickForm(rng, tier, UNKNOWN_ADD_SUB_WP_T3_FORMS);
-    const story = ref(form === 'bags' ? 'unknownWpSubBags' : 'unknownWpSubPack', {
-      who1,
-      who2,
-      a,
-      b,
-      c,
-      item,
-    });
-    const steps = unknownSteps(rng, tier, b * c + a, 0, { text: `${c} × ${b}`, value: b * c });
-    return reasoningItem('unknown-add-sub-wp', tier, story, steps, [b * c, b * c + a]);
+    const key = form === 'bags' ? 'unknownWpSubBags' : 'unknownWpSubPack';
+    const params = { who1, who2, a, b, c, item };
+    const part = { text: `${c} × ${b}`, value: b * c };
+    const steps = unknownSteps(rng, tier, b * c + a, 0, part, storyQuestion(key, params));
+    return reasoningItem('unknown-add-sub-wp', tier, ref(key, params), steps, [b * c, b * c + a]);
   }
   // The child's start and final totals are at most 40 things, s the larger of them.
   const s = randInt(rng, 10, Math.min(cap, 40));
@@ -61,7 +79,7 @@ export const unknownAddSubWp: ReasoningGenerator = (rng, tier) => {
     ['unknownWpSubSecond', { who1, who2, a, s, item }, s - a, s + a],
     ['unknownWpSubFirst', { who1, who2, a, b: s - a, item }, s, s - 2 * a],
   ][form] as [string, Record<string, number | string>, number, number];
-  const steps = unknownSteps(rng, tier, x, trap);
+  const steps = unknownSteps(rng, tier, x, trap, undefined, storyQuestion(key, params));
   return reasoningItem('unknown-add-sub-wp', tier, ref(key, params), steps, [x]);
 };
 
@@ -81,16 +99,11 @@ export const unknownMulDivWp: ReasoningGenerator = (rng, tier) => {
     // Both forms pack the two children's things into boxes.
     const pool = form === 'teacher' ? TEACHER_NOUNS : nounsWithinCap(BOX_NOUNS, Math.max(a, p - a));
     const item = pick(rng, pool);
-    const story = ref(form === 'teacher' ? 'unknownWpMulTeacher' : 'unknownWpMulSum', {
-      who1,
-      who2,
-      a,
-      b: p - a,
-      n,
-      item,
-    });
-    const steps = unknownSteps(rng, tier, q, 0, { text: `${a} + ${p - a}`, value: p });
-    return reasoningItem('unknown-mul-div-wp', tier, story, steps, [p, q]);
+    const key = form === 'teacher' ? 'unknownWpMulTeacher' : 'unknownWpMulSum';
+    const params = { who1, who2, a, b: p - a, n, item };
+    const part = { text: `${a} + ${p - a}`, value: p };
+    const steps = unknownSteps(rng, tier, q, 0, part, storyQuestion(key, params));
+    return reasoningItem('unknown-mul-div-wp', tier, ref(key, params), steps, [p, q]);
   }
   const form = randInt(rng, 0, 3);
   const who1 = pickName(rng);
@@ -102,6 +115,6 @@ export const unknownMulDivWp: ReasoningGenerator = (rng, tier) => {
     ['unknownWpDivBoxes', { who1, p, q, item }, n, p - q],
     ['unknownWpDivShare', { who1, n, q, item }, p, q - n > 0 ? q - n : n + q],
   ][form] as [string, Record<string, number | string>, number, number];
-  const steps = unknownSteps(rng, tier, x, trap);
+  const steps = unknownSteps(rng, tier, x, trap, undefined, storyQuestion(key, params));
   return reasoningItem('unknown-mul-div-wp', tier, ref(key, params), steps, [x]);
 };
