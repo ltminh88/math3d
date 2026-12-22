@@ -14,7 +14,9 @@ import type { PromptRef } from '../../reasoning/reasoning-types';
 import { reasoningHint } from '../shared/reasoning-round-hints';
 import { WORKSHOP_FORM_HINT_STRINGS } from './workshop-form-hint-strings';
 import { workshopHintStrings } from './workshop-hint-strings';
+import { workshopHintText } from './workshop-hint-text';
 import { workshopHint } from './workshop-hints';
+import { WORKSHOP_STEP_WORDS } from './workshop-step-in-words';
 
 const hs = workshopHintStrings(defineStrings);
 const render = (ref: PromptRef) => hs(ref.key as never, ref.params);
@@ -48,6 +50,8 @@ const ask = (form: string): Asked => {
   if (!found) throw new Error(`no question of the form ${form}`);
   return found;
 };
+/** What the child reads: a partial step that names the answer is replaced on the way. */
+const shown = ({ item, step }: Asked, rung: 2 | 3) => workshopHintText(item, rung, step, render);
 const hintOf = (form: string, rung: 2 | 3) => {
   const { item, step } = ask(form);
   return render(workshopHint(item, rung, step));
@@ -106,6 +110,44 @@ describe('a measuring hint is about the question on screen', () => {
     }
   });
 
+  it('the third hint says more than the second, whatever the numbers are', () => {
+    const repeated = new Set<string>();
+    for (const asked of ASKED)
+      if (shown(asked, 3) === shown(asked, 2)) repeated.add(asked.form.split('/')[1] ?? '');
+    // These four fall back to their rule by an earlier decision.
+    expect([...repeated].sort()).toEqual(['askCutArea', 'askSide', 'askTemp', 'askWaterMl']);
+  });
+
+  it('"1 dm = ? cm" is remembered or worked out, never told', () => {
+    const one = ASKED.filter(
+      ({ item, step }) =>
+        playableSteps(item)[step]?.prompt.key === 'askDmToCm' && item.story.params?.a === 1,
+    );
+    expect(one.length).toBeGreaterThan(0);
+    for (const lang of LANGS) {
+      setLanguage(lang);
+      for (const asked of one)
+        for (const rung of [2, 3] as const)
+          expect(shown(asked, rung)).not.toMatch(/10|bằng mười|is ten|are ten/i);
+    }
+  });
+
+  it('a card with one side known takes that side from half the perimeter', () => {
+    const form = 'perimCardMissing/askMissing';
+    const { item } = ask(form);
+    expect(hintOf(form, 3)).toContain(`${item.story.params?.p} chia đôi`);
+    expect(hintOf(form, 3)).toContain('nửa chu vi');
+  });
+
+  it('the hottest and the coldest place are looked for at different ends', () => {
+    const hottest = ASKED.filter(({ form }) => /askHottest/.test(form)).map((a) => shown(a, 3));
+    const coldest = ASKED.filter(({ form }) => /askColdest/.test(form)).map((a) => shown(a, 3));
+    expect(new Set(hottest).size).toBe(1);
+    expect(new Set(coldest).size).toBe(1);
+    expect(hottest[0]).toContain('cao nhất');
+    expect(coldest[0]).toContain('thấp nhất');
+  });
+
   it('"1 kg = ? g" is remembered or worked out, never told', () => {
     for (const form of ['convertKgToG/askConvert', 'convertLToMl/askConvert'])
       for (const lang of LANGS) {
@@ -142,14 +184,21 @@ describe('a measuring hint is about the question on screen', () => {
   });
 
   it('every sentence is short enough for a phone and used by some question', () => {
-    const shown = new Set(
-      ASKED.flatMap(({ item, step }) => [2, 3].map((r) => workshopHint(item, r, step).key)),
-    );
+    const used = new Set<string>();
+    for (const { item, step } of ASKED)
+      for (const rung of [2, 3])
+        workshopHintText(item, rung, step, (ref) => {
+          used.add(ref.key);
+          return render(ref);
+        });
     for (const lang of LANGS)
-      for (const [key, text] of Object.entries(WORKSHOP_FORM_HINT_STRINGS[lang])) {
+      for (const [key, text] of Object.entries({
+        ...WORKSHOP_FORM_HINT_STRINGS[lang],
+        ...WORKSHOP_STEP_WORDS[lang],
+      })) {
         expect(text.length, `${lang} ${key}: ${text}`).toBeLessThan(80);
         expect(text, `${lang} ${key}`).toMatch(/[.?!]$/);
-        expect(shown.has(key), `${key} is never shown`).toBe(true);
+        expect(used.has(key), `${key} is never shown`).toBe(true);
       }
   });
 });

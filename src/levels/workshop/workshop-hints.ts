@@ -56,6 +56,8 @@ const ref = (key: string, params?: PromptRef['params']): PromptRef =>
 function rule(item: WorkshopHintItem, promptKey: string): PromptRef {
   if (item.scene.kind === 'length-ladder') return ref('h2Ladder');
   if (promptKey === 'askSide') return ref('h2SquareSide');
+  // "1 dm = ? cm" asks for the fact itself, which the usual rule would tell.
+  if (promptKey === 'askDmToCm' && item.story.params?.a === 1) return ref('h2DmLadder');
   if (PERIMETER.has(promptKey)) return ref('h2Perim');
   if (/Area|CellCount|YellowSide|PaperSide/.test(promptKey))
     return ref(item.scene.kind === 'cells' ? 'h2AreaCount' : 'h2AreaRect');
@@ -118,9 +120,6 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
       return ref('h3LeftMl', { total: story.total as number });
     case 'askTemp':
       return s.kind === 'thermometers' ? ref('h3Temp', { step: s.minorStep }) : ref('h3Look');
-    case 'askHottest':
-    case 'askColdest':
-      return ref('h3TempCompare');
     case 'askDrop':
       return ref('h3Minus', { big: story.noon as number, small: story.night as number });
     case 'askPerim':
