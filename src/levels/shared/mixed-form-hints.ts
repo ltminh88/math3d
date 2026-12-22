@@ -84,8 +84,9 @@ export function mixedFormHint(item: PracticeItem, stepIndex: number): MixedRungs
     case 'askWpLeft':
       return pair('lookFracLeftOver', 'planFracLeftOver');
     case 'askKParts':
-    case 'askKFriends':
       return pair('lookFracKParts', 'planFracKParts');
+    case 'askKFriends':
+      return pair('lookFracKParts', 'planFracKFriends');
     case 'askShaded':
       return pair('lookFracShaded', 'planFracShaded');
     case 'askRecognize':
@@ -135,8 +136,11 @@ export function mixedFormHint(item: PracticeItem, stepIndex: number): MixedRungs
     case 'askBoxesFilled':
       return pair('lookWpBoxesFilled', 'planWpDivideByEach');
     case 'askGetWhat':
-    case 'askWhoHas':
       return story.startsWith('giam') ? GIAM : GAP;
+    case 'askWhoHas':
+      return story.startsWith('giam')
+        ? pair('lookGiamTimes', 'planWpOtherDivide')
+        : pair('lookGapTimes', 'planWpOtherTimes');
     case 'askThemN':
       return THEM;
     case 'askBotN':
@@ -153,8 +157,8 @@ export function mixedFormHint(item: PracticeItem, stepIndex: number): MixedRungs
     case 'askOtherPacked':
     case 'askOtherChairs':
       return divide
-        ? pair('lookWpOtherDivide', 'planGiamTimes')
-        : pair('lookWpOtherTimes', 'planGapTimes');
+        ? pair('lookWpOtherDivide', 'planWpOtherDivide')
+        : pair('lookWpOtherTimes', 'planWpOtherTimes');
     case 'askLeftOverWho':
     case 'askLeftOverChairs':
       return divide
@@ -169,7 +173,7 @@ export function mixedFormHint(item: PracticeItem, stepIndex: number): MixedRungs
   }
   if (ask.startsWith('word_')) return pair('lookFracPickPicture', 'planFracPickPicture');
   if (ask.startsWith('bagEvent')) return pair('lookChanceCases', 'planChanceBag');
-  if (ask.startsWith('pencilEvent')) return pair('lookChanceCases', 'planChancePencils');
+  if (ask.startsWith('pencilEvent')) return pair('lookChanceCases', 'planChanceBag');
   if (ask.startsWith('diceEvent')) return pair('lookChanceCases', 'planChanceDice');
   return null;
 }

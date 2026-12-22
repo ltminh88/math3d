@@ -62,6 +62,8 @@ const FIXED_RULE_NUMBERS: Readonly<Record<string, readonly number[]>> = {
   planFracKParts: [1],
   lookFracPickPicture: [1],
   lookMoneyExchange: [1],
+  planFracShaded: [1],
+  planFracKFriends: [1],
 };
 
 afterEach(() => setLanguage('vi'));
@@ -109,7 +111,7 @@ describe('fraction, money, data, unknown and times hints', () => {
       find('fraction-of-set-number', 'askKFriends', undefined, 1),
       1,
       'lookFracKParts',
-      'planFracKParts',
+      'planFracKFriends',
     );
   });
 
@@ -182,7 +184,7 @@ describe('fraction, money, data, unknown and times hints', () => {
 
   it('chance hints say how certain, possible and impossible differ', () => {
     expectPair(find('chance-bag', 'bagEventOne'), 0, 'lookChanceCases', 'planChanceBag');
-    expectPair(find('chance-bag', 'pencilEventMixed'), 0, 'lookChanceCases', 'planChancePencils');
+    expectPair(find('chance-bag', 'pencilEventMixed'), 0, 'lookChanceCases', 'planChanceBag');
     expectPair(find('chance-dice', 'diceEventFace'), 0, 'lookChanceCases', 'planChanceDice');
     expectPair(find('chance-dice', 'diceEventAll'), 0, 'lookChanceCases', 'planChanceDice');
   });
@@ -271,6 +273,18 @@ describe('fraction, money, data, unknown and times hints', () => {
       'lookGiamTimes',
       'planGiamTimes',
     );
+    expectPair(
+      find('times-more-vs-times', 'askWhoHas', 'gapStory'),
+      0,
+      'lookGapTimes',
+      'planWpOtherTimes',
+    );
+    expectPair(
+      find('times-more-vs-times', 'askWhoHas', 'giamStory'),
+      0,
+      'lookGiamTimes',
+      'planWpOtherDivide',
+    );
     expectPair(find('times-more-vs-times', 'askThemN'), 0, 'lookThemUnits', 'planThemUnits');
     expectPair(find('times-more-vs-times', 'askGapN'), 0, 'lookGapTimes', 'planGapTimes');
     expectPair(find('times-more-vs-times', 'askBotN'), 0, 'lookBotUnits', 'planBotUnits');
@@ -302,14 +316,14 @@ describe('fraction, money, data, unknown and times hints', () => {
   });
 
   it('two-step word problems find the other amount before what is left', () => {
-    expectPair(find('wp-divide-then-sub', 'askOther'), 0, 'lookWpOtherDivide', 'planGiamTimes');
+    expectPair(find('wp-divide-then-sub', 'askOther'), 0, 'lookWpOtherDivide', 'planWpOtherDivide');
     expectPair(
       find('wp-divide-then-sub', 'askLeftOverWho', undefined, 1),
       1,
       'lookWpLeftDivide',
       'planWpLeftDivide',
     );
-    expectPair(find('wp-times-then-sub', 'askOther'), 0, 'lookWpOtherTimes', 'planGapTimes');
+    expectPair(find('wp-times-then-sub', 'askOther'), 0, 'lookWpOtherTimes', 'planWpOtherTimes');
     expectPair(
       find('wp-times-then-sub', 'askLeftOverWho', undefined, 1),
       1,
