@@ -174,12 +174,12 @@
     margin: 2px 0;
     font-size: 15px;
   }
+  /* No nowrap/ellipsis here: at 13 px the heading line is wider than the
+     narrow card, so it wraps to two lines and every word stays readable. */
   .quest-head .eyebrow {
     min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     font-size: 13px;
+    letter-spacing: 0.6px;
   }
   .quest-card p {
     font-size: 12px;
