@@ -44,6 +44,7 @@ const define = (defineFn: typeof defineStrings) =>
       nextLast: 'Dựng xong vườn đá',
       hint1: 'Nhìn thật kỹ hình rồi thử lại nhé. Bạn làm được mà!',
       defMidpoint: 'M là trung điểm của đoạn thẳng AB khi M ở giữa A và B, và AM dài bằng MB.',
+      defBetween: 'M nằm giữa A và B, nên đoạn AM và đoạn MB ghép lại vừa bằng đoạn AB.',
       defCircle: 'Bán kính nối tâm O với đường tròn. Đường kính đi qua tâm O, gồm hai bán kính.',
       defRightAngle: 'Góc vuông vừa khít góc của ê-ke, dù hình có xoay nghiêng.',
       def_triangle: 'Hình tam giác có ba cạnh và ba góc.',
@@ -59,7 +60,7 @@ const define = (defineFn: typeof defineStrings) =>
       defVertex: 'Đỉnh là điểm mà hai cạnh của hình gặp nhau.',
       defSide: 'Mỗi cạnh là đoạn thẳng nối hai đỉnh liền nhau của hình.',
       defParts: 'Mặt là phần phẳng. Cạnh là chỗ hai mặt gặp nhau. Đỉnh là chỗ các cạnh gặp nhau.',
-      aidMidpoint: 'Nhìn hai phần của khúc gỗ được tô hai màu, đếm vạch từng xăng-ti-mét nhé.',
+      aidMidpoint: 'Nhìn hai phần tô hai màu, đếm từng khoảng xăng-ti-mét giữa hai vạch nhé.',
       aidCircle: 'Nhìn đường nét đứt: nó đi qua tâm O, gồm hai bán kính.',
       aidRightAngle: 'Ê-ke mẫu nằm ở góc bảng. Đặt ê-ke vào từng góc: góc vuông khít cả hai cạnh.',
       aidShapes: 'Các đỉnh đã được đánh dấu. Đếm số cạnh, số góc của từng hình nhé.',
@@ -117,6 +118,7 @@ const define = (defineFn: typeof defineStrings) =>
       hint1: 'Look at the picture carefully and try again. You can do it!',
       defMidpoint:
         'M is the midpoint of segment AB when M is between A and B and AM is as long as MB.',
+      defBetween: 'M is between A and B, so AM and MB together are exactly as long as AB.',
       defCircle: 'A radius joins O to the circle. A diameter goes through O and is two radii.',
       defRightAngle: 'A right angle fits the corner of the set square, even when it is turned.',
       def_triangle: 'A triangle has three sides and three angles.',
@@ -132,7 +134,7 @@ const define = (defineFn: typeof defineStrings) =>
       defVertex: 'A vertex is a point where two sides of the shape meet.',
       defSide: 'Each side joins two vertices that are next to each other.',
       defParts: 'Faces are flat. Two faces meet at an edge, and edges meet at a vertex.',
-      aidMidpoint: 'Look at the two coloured parts of the log and count each centimetre mark.',
+      aidMidpoint: 'Look at the two coloured parts and count each centimetre gap between marks.',
       aidCircle: 'Look at the dashed line: it goes through O and is two radii.',
       aidRightAngle:
         'A spare set square sits in the corner of the board. A right angle fits both of its edges.',

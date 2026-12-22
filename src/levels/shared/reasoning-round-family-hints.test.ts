@@ -69,7 +69,7 @@ describe('reasoningHint outside the skill table', () => {
   it('geometry gets the valley definition, or its own rule for the dialog-only skills', () => {
     expect(reasoningHint(item('geo-radius-diameter'), 2, 0)).toBe(valleyText(vs, 'defCircle'));
     expect(reasoningHint(item('geo-right-angle'), 2, 0)).toBe(valleyText(vs, 'defRightAngle'));
-    expect(reasoningHint(item('geo-midpoint-length'), 2, 0)).toBe(valleyText(vs, 'defMidpoint'));
+    expect(reasoningHint(item('geo-midpoint-length'), 2, 0)).toBe(valleyText(vs, 'defBetween'));
     expect(reasoningHint(item('geo-solid-parts'), 2, 0)).toBe(valleyText(vs, 'defParts'));
     expect(reasoningHint(item('geo-polyline-length'), 2, 0)).toBe(trr('lookPolyline'));
     expect(reasoningHint(item('geo-collinear'), 2, 0)).toBe(trr('lookCollinear'));

@@ -138,7 +138,7 @@ describe('valley round controller — wrong-answer explanations (R42)', () => {
   });
 
   it('keeps notThere for a wrong board tap (Q2)', () => {
-    const { controller, panel, round, flow } = runValley('geo-midpoint-length');
+    const { controller, panel, round, flow } = runValley('geo-midpoint');
     expect(flow.phase).toBe('action');
     const wrong = round.layout.targets.find((t) => !t.right);
     if (!wrong) throw new Error('action round without a wrong target');

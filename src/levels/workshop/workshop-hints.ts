@@ -7,6 +7,7 @@ import type { LengthItem } from '../../measurement/length-scene-types';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { PromptRef } from '../../reasoning/reasoning-types';
 import { workshopFormHint } from './workshop-form-hints';
+import { lengthHint } from './workshop-hints-length';
 import { paperPartial } from './workshop-hints-paper';
 
 export { misconceptionNote } from './workshop-hints-paper';
@@ -54,7 +55,6 @@ const ref = (key: string, params?: PromptRef['params']): PromptRef =>
   params ? { key, params } : { key };
 
 function rule(item: WorkshopHintItem, promptKey: string): PromptRef {
-  if (item.scene.kind === 'length-ladder') return ref('h2Ladder');
   if (promptKey === 'askSide') return ref('h2SquareSide');
   // "1 dm = ? cm" asks for the fact itself, which the usual rule would tell.
   if (promptKey === 'askDmToCm' && item.story.params?.a === 1) return ref('h2DmLadder');
@@ -87,9 +87,6 @@ function partial(item: WorkshopHintItem, promptKey: string): PromptRef {
       // R295 (S1): the conversion itself, as a partial step.
       return ref('h3DmToCm', { a: story.a as number });
     case 'askNumber':
-      // Length items reuse the shared 'askNumber' prompt; the cm/mm partial
-      // below would name the wrong units for them (3B) — they get h3Look.
-      if (s.kind === 'length-ladder') break;
       return 'n' in story ? ref('h3CmToMm', { n: story.n as number }) : ref('h3MmToCm', story);
     case 'askLonger':
     case 'askToMm':
@@ -192,8 +189,8 @@ export function workshopHint(item: WorkshopHintItem, rung: number, stepIndex: nu
   const step = playableSteps(item)[stepIndex];
   if (rung <= 1 || !step) return ref('h1');
   const question = step.prompt.key;
-  return (
-    workshopFormHint(item, rung, question) ??
-    (rung === 2 ? rule(item, question) : partial(item, question))
-  );
+  const own = workshopFormHint(item, rung, question);
+  if (own) return own;
+  if (item.scene.kind === 'length-ladder') return lengthHint(item, rung === 2 ? 2 : 3, step.prompt);
+  return rung === 2 ? rule(item, question) : partial(item, question);
 }

@@ -8,7 +8,7 @@ export type ReasoningRungs = readonly [look: ReasoningStringKey, plan: Reasoning
 const DIGITAL_ORDER: ReasoningRungs = ['lookDigitalOrder', 'planDigitalOrder'];
 const HOURS_24: ReasoningRungs = ['look24h', 'plan24h'];
 const WEEKDAY: ReasoningRungs = ['lookCalendar', 'planFindWeekday'];
-const DAYS_BETWEEN: ReasoningRungs = ['lookCalendar', 'planCountDays'];
+const DAYS_BETWEEN: ReasoningRungs = ['lookTwoDates', 'planCountDays'];
 
 /** By the prompt of the child's step. */
 const BY_PROMPT: Readonly<Record<string, ReasoningRungs>> = {

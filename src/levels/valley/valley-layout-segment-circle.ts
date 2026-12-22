@@ -22,8 +22,9 @@ const POND_RADIUS = 2.6;
 const logX = (at: number, length: number) => -LOG_HALF + (2 * LOG_HALF * at) / length;
 
 /**
- * `find`: tiers 1-2 ask for the midpoint, so M stays hidden until the child finds it. Tier 3
- * shows where M was put and asks if it is the midpoint: no stone tap first (it would settle it).
+ * `find`: the round asks for the midpoint, so M stays hidden until the child finds it. Otherwise
+ * M shows from the start and no stone is tapped: the round asks if M is the midpoint (a tap would
+ * settle it) or how long a part is, with M anywhere on the log.
  */
 export function layoutSegment(scene: SegmentScene, find: boolean): FigureLayout {
   const { length } = scene;

@@ -8,10 +8,15 @@ import { ref } from '../reasoning/reasoning-distractors';
 import { dataChoiceStep, dataSceneItem, tableScene, tallyScene } from './data-distractors';
 import { TALLY_MAX_MARKS, TALLY_MIN_MARKS } from './data-ranges';
 import type { DataGenerator } from './data-scene-types';
-import { TABLE_STORY } from './data-topics';
+import { type HeaderGroup, TABLE_STORY } from './data-topics';
 import { pickGroup, pickHeaders, tableFillMissing, tableMaxMin } from './table-fill-max-generators';
 
 const WEEKS = ['l:week_last', 'l:week_this'] as const;
+
+/** The likes group with week rows is about joining over two weeks, not liking: its story says
+ *  "tham gia", not "thích". */
+const twoWeekStory = (group: HeaderGroup): string =>
+  group === 'likes' ? 'tableStoryJoin' : TABLE_STORY[group];
 
 /** Tally: a strip of O (hit) / X (miss) marks — count the O's. */
 /** M2: a second situation — vehicles passing the school gate, not ball throws. */
@@ -93,7 +98,7 @@ export const tableRead: DataGenerator = (rng, tier) => {
   return dataSceneItem(
     'table-read',
     tier,
-    ref(TABLE_STORY[group]),
+    ref(tier === 3 ? twoWeekStory(group) : TABLE_STORY[group]),
     [step],
     tableScene(headers, rows, tier === 3 ? [...WEEKS] : undefined),
     [cell],
@@ -154,12 +159,14 @@ export const tableSums: DataGenerator = (rng, tier) => {
     ];
   }
   const step = dataChoiceStep(rng, prompt, answer, candidates);
-  // Review #41 note (for the next PR): the likes group with week rows is about
-  // joining over two weeks, not liking — its story says "tham gia", not "thích".
-  const story = group === 'likes' ? ref('tableStoryJoin') : ref(TABLE_STORY[group]);
-  return dataSceneItem('table-sums', tier, story, [step], tableScene(headers, rows, [...WEEKS]), [
-    answer,
-  ]);
+  return dataSceneItem(
+    'table-sums',
+    tier,
+    ref(twoWeekStory(group)),
+    [step],
+    tableScene(headers, rows, [...WEEKS]),
+    [answer],
+  );
 };
 
 export const tableGenerators: Readonly<Record<string, DataGenerator>> = Object.freeze({

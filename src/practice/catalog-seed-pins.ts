@@ -1,3 +1,5 @@
+// Re-pinned for the two-week table: table-read tells its activities table with week rows as
+// children joining, as table-sums does; the numbers, the questions and the options are the same.
 // Re-pinned for story questions: unknown-add-sub-wp and unknown-mul-div-wp end with the question
 // their story asks instead of askUnknown; numbers, names and steps are the same.
 // Re-pinned for the ladder blank unit: meas-len-ladder items carry the blank
@@ -143,7 +145,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'money-pick-notes': '9f88a31a',
   'money-wp': '2968900a',
   'tally-count': '4389259d',
-  'table-read': '9c3ec08f', // savings money context (thousands of đồng)
+  'table-read': '2ca6e5df', // savings money context (thousands of đồng)
   'table-max-min': '284c89cd',
   'table-sums': '590339d6', // savings money context (thousands of đồng)
   'table-fill-missing': 'f1a4d9bb',

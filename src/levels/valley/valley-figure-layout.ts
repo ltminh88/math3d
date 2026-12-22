@@ -43,8 +43,9 @@ export function layoutFigure(item: GeoItem): FigureLayout {
   const scene = item.scene;
   switch (scene.kind) {
     case 'segment':
-      // Tiers 1-2 ask for M (it is the midpoint); tier 3 shows where M was put and asks if it is.
-      return layoutSegment(scene, item.tier !== 3);
+      // Only "find the midpoint" (geo-midpoint, tiers 1-2) asks for M. Its tier 3 shows where M was
+      // put and asks if it is the midpoint; geo-midpoint-length says where M is, often off-centre.
+      return layoutSegment(scene, item.skillId === 'geo-midpoint' && item.tier !== 3);
     case 'circle':
       return layoutCircle(scene);
     case 'circle-row':
