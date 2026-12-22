@@ -25,6 +25,7 @@ const DEFINITION_BY_PROMPT: Readonly<Record<string, string>> = {
   askSideOf: 'defSide',
   askSideCD: 'def_rect',
   askSideDA: 'def_rect',
+  askSolidName: 'defCubeOrBox',
   pickSolid_box: 'defBox',
   pickSolid_cylinder: 'defCylinder',
   pickAllSolid_cylinder: 'defCylinder',

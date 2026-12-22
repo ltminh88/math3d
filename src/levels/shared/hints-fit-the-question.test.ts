@@ -141,8 +141,8 @@ describe('hints fit the question', () => {
     const rules: Record<string, string> = {
       pickSolid_cube: 'defCube',
       pickAllCubes: 'defCube',
-      // Cube or box: equal edges on every side tell the two apart.
-      askSolidName: 'defCube',
+      // The solid may be either one, so the hint has to tell a box from a cube.
+      askSolidName: 'defCubeOrBox',
       pickSolid_box: 'defBox',
       pickSolid_cylinder: 'defCylinder',
       pickAllSolid_cylinder: 'defCylinder',
