@@ -22,8 +22,8 @@ const explain =
 export const LENGTH_BUG_EXPLAINERS: ReadonlyMap<Misconception, BugExplainer> = new Map([
   ['unit-direction', explain('lenDirection')],
   ['unit-factor', explain('lenFactor')],
-  ['mixed-swap-parts', explain('lenFactor')],
-  ['mixed-place-value', explain('lenFactor')],
+  ['mixed-swap-parts', explain('lenMixedSwapParts')],
+  ['mixed-place-value', explain('lenMixedPlaceValue')],
   ['dm-skipped', explain('lenDmSkipped')],
   ['mixed-concat', explain('lenMixedConcat')],
   ['mixed-drop-big', explain('lenMixedDropBig')],

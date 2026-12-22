@@ -36,7 +36,7 @@ export interface ShapeOutline {
 
 const W = 300;
 const H = 200;
-const PAD = 46;
+const PAD = 52;
 
 /** Corners of a rectangle scene fitted into the board (very thin ones are thickened). */
 function rectCorners(width: number, height: number): Pt[] {
@@ -73,8 +73,10 @@ export function shapeOutline(scene: GeoScene): ShapeOutline {
   return { corners: [], width: W, height: H };
 }
 
-/** Midpoint of side i pushed `out` px away from the shape's centre (where its label goes). */
-export function sideLabelPoint(outline: ShapeOutline, i: number, out = 18): Pt {
+/** Midpoint of side i pushed out along the side's own normal (where its label goes).
+ * The push covers the label's half-width across a vertical side and its half-height
+ * across a horizontal one, so the side never runs through the text. */
+export function sideLabelPoint(outline: ShapeOutline, i: number): Pt {
   const c = outline.corners;
   const a = c[i] as Pt;
   const b = c[(i + 1) % c.length] as Pt;
@@ -82,15 +84,29 @@ export function sideLabelPoint(outline: ShapeOutline, i: number, out = 18): Pt {
   const cy = c.reduce((s, p) => s + p[1], 0) / c.length;
   const mx = (a[0] + b[0]) / 2;
   const my = (a[1] + b[1]) / 2;
-  const len = Math.hypot(mx - cx, my - cy) || 1;
-  return [mx + ((mx - cx) / len) * out, my + ((my - cy) / len) * out];
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const len = Math.hypot(dx, dy) || 1;
+  let nx = -dy / len;
+  let ny = dx / len;
+  if ((mx - cx) * nx + (my - cy) * ny < 0) {
+    nx = -nx;
+    ny = -ny;
+  }
+  const out = Math.abs(nx) * 21 + Math.abs(ny) * 10 + 2;
+  return [mx + nx * out, my + ny * out];
 }
 
 /** A text label centred on `p`. */
-export function label(p: Pt, text: string, className = 'ws-label'): SVGTextElement {
+export function label(
+  p: Pt,
+  text: string,
+  className = 'ws-label',
+  anchor: 'middle' | 'start' | 'end' = 'middle',
+): SVGTextElement {
   return svgEl(
     'text',
-    { x: p[0], y: p[1], class: className, 'text-anchor': 'middle', 'dominant-baseline': 'middle' },
+    { x: p[0], y: p[1], class: className, 'text-anchor': anchor, 'dominant-baseline': 'middle' },
     text,
   );
 }

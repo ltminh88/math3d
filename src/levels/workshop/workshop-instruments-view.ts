@@ -4,6 +4,7 @@
 // (R258, R262), so a 100 °C boiling-water answer fits it while 1 °C ticks on a reading tube
 // stay ~4 px and readable.
 import type { GeoScene } from '../../geometry/geo-scene-types';
+import { formatNumber } from '../../numbers/numbers-format';
 import { label, svgEl, svgRoot } from './workshop-shape-svg';
 import type { WorkshopStrings } from './workshop-strings';
 
@@ -84,7 +85,14 @@ export function createBalanceView(
     const cx = 70 + (i - (n - 1) / 2) * Math.min(22, 80 / n);
     svg.append(svgEl('circle', { cx, cy: PAN_TOP - 14, r: 12, class: 'ws-goods' }));
   }
-  svg.append(label([70, 124], n > 1 ? `${n} × ${itemName}` : itemName, 'ws-label ws-label--small'));
+  // The caption stays centred under its pan; only a name too long for the
+  // left edge shifts right, just enough to fit. The halo is only for a
+  // caption long enough to reach the stem behind it.
+  const caption = n > 1 ? `${n} × ${itemName}` : itemName;
+  const half = caption.length * 4;
+  const cx = Math.max(70, half + 4);
+  const halo = cx + half > 150 ? ' ws-label--halo' : '';
+  svg.append(label([cx, 124], caption, `ws-label ws-label--small${halo}`));
   const weights = scene.weights;
   appendWeights(svg, weights);
   // The "weights" caption belongs to the weights: an empty balance (a
@@ -95,7 +103,7 @@ export function createBalanceView(
 
 export function createJugView(scene: Of<'jug'>, ws: WorkshopStrings): HTMLElement {
   const svg = svgRoot(220, 230, ws('board'));
-  const [top, bottom, left, right] = [30, 210, 60, 160];
+  const [top, bottom, left, right] = [30, 210, 76, 176];
   const step = (bottom - top) / scene.marks;
   const water = bottom - scene.level * step;
   svg.append(
@@ -118,7 +126,14 @@ export function createJugView(scene: Of<'jug'>, ws: WorkshopStrings): HTMLElemen
   // A litre estimate draws the vessel without its capacity label (R254):
   // a "1000 ml" tag next to a 5–10 l bucket is the wrong instrument.
   if (!scene.hideCapacity)
-    svg.append(label([left - 26, top], `${scene.capacity} ml`, 'ws-label ws-label--small'));
+    svg.append(
+      label(
+        [left - 8, top],
+        `${formatNumber(scene.capacity)} ml`,
+        'ws-label ws-label--small',
+        'end',
+      ),
+    );
   svg.append(label([left - 14, bottom], '0', 'ws-label ws-label--small'));
   return wrap('workshop-jug', svg);
 }
@@ -132,7 +147,7 @@ export function createThermometersView(
   const tMax = scene.max ?? 50;
   const n = scene.readings.length;
   const width = Math.max(150, n * 100);
-  const svg = svgRoot(width, 260, ws('board'));
+  const svg = svgRoot(width, 265, ws('board'));
   const [top, bottom] = [20, 214];
   const y = (t: number) => bottom - (t / tMax) * (bottom - top);
   scene.readings.forEach((r, i) => {
@@ -160,8 +175,8 @@ export function createThermometersView(
       d += `M${cx + 10},${y(t)}h${t % 10 === 0 ? 12 : 6}`;
     svg.append(svgEl('path', { d, class: 'ws-ticks ws-ticks--thin' }));
     for (let t = 0; t <= tMax; t += 10)
-      svg.append(label([cx - 22, y(t)], String(t), 'ws-label ws-label--small'));
-    svg.append(label([cx, 252], r.label, 'ws-label'));
+      svg.append(label([cx - 14, y(t)], String(t), 'ws-label ws-label--small', 'end'));
+    svg.append(label([cx, 255], r.label, 'ws-label'));
   });
   svg.append(label([width - 16, top], '°C', 'ws-label ws-label--small'));
   return wrap('workshop-thermometers', svg);

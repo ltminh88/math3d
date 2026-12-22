@@ -35,8 +35,13 @@ export function explainFraction(ctx: WrongAnswerContext): WrongAnswerExplanation
     const w = ctx.wrongNumber;
     if (w === undefined) return null;
     const p = ctx.item.work[0] ?? part;
+    // askLeft (circle) names the whole set; askWpLeft keeps the one-part
+    // sentence, which already says to take the part away from {count}.
+    if (w === count && key === 'askLeft') return { key: 'fracLeftWhole' };
     if (w === p || w === count) return { key: 'fracLeftOnePart', params: { count } };
-    return FALLBACK;
+    // The not-circled question subtracts the circled part; dividing again
+    // would give one part, not what is left.
+    return key === 'askLeft' ? { key: 'fracLeftFallback' } : FALLBACK;
   }
   // Step 0: one part of the set. The choice traps carry their own tags; a number
   // step is recognised by the same formulas (w = count took the whole set,

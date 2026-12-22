@@ -64,6 +64,7 @@ function explainChangeBack(ctx: WrongAnswerContext): WrongAnswerExplanation | nu
   const paid = total + change;
   const paidText = formatMoney(paid);
   const totalText = formatMoney(total);
+  if (w === 0) return { key: 'moneyChangeZero' };
   if (w === total) return { key: 'moneyChangeTotal', params: { total: totalText, paid: paidText } };
   if (w === paid) return { key: 'moneyChangeWholeNote', params: { paid: paidText } };
   // When the total equals the change, naming the total states the answer.
@@ -157,6 +158,14 @@ function explainMoneyWp(ctx: WrongAnswerContext): WrongAnswerExplanation | null 
 }
 
 export function explainMoney(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
+  // One dong over the answer: money here moves in whole thousands.
+  const right =
+    ctx.step.kind === 'number'
+      ? ctx.step.answer
+      : ctx.step.kind === 'choice'
+        ? numParam(ctx.step.options.find((o) => o.correct)?.label.params, 'n')
+        : undefined;
+  if (right !== undefined && ctx.wrongNumber === right + 1) return { key: 'moneyPlusOne' };
   if (ctx.skillId === 'money-change-back') return explainChangeBack(ctx);
   if (ctx.skillId === 'money-total-notes') return explainTotalNotes(ctx);
   if (ctx.skillId === 'money-pick-notes') return explainPickNotes(ctx);

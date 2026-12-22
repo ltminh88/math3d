@@ -106,7 +106,7 @@ const en: Record<keyof typeof vi, string> = {
   wpDifferenceCompare: 'The big basket has {big} {item}, the small one has {small} {item}.',
   divRemFloor: 'There are {total} {item}, packed {per} to a box.',
   divRemCeil: '{total} children go on a trip. Each car takes {per} children.',
-  unknownEq: 'Which number is the ?: {text}',
+  unknownEq: 'What number does ? stand for? {text}',
   unknownEqFind: 'Find the missing number: {text}',
   unknownWpAddFirst:
     '{who1} has some {item}. {who2} gives {who1} {a} more {item}. Now {who1} has {s} {item} in all.',
@@ -119,15 +119,15 @@ const en: Record<keyof typeof vi, string> = {
   unknownWpSubPack:
     '{who1} has some {item}. {who1} gives {who2} {a} {item}. Now {who1} has {b} boxes left, with {c} {item} in each.',
   unknownWpMulBoxes:
-    '{who1} has some equal boxes, with {n} {item} in each. There are {p} {item} in all.',
-  unknownWpMulEach: '{who1} has {n} equal boxes holding {p} {item} in all.',
+    '{who1} has some boxes with {n} {item} in each box. There are {p} {item} in all.',
+  unknownWpMulEach: '{who1} has {n} boxes with {p} {item} in all, the same number in each box.',
   unknownWpDivBoxes:
     '{who1} has {p} {item}. {who1} packs them equally into some boxes, with {q} {item} in each.',
   unknownWpDivShare:
     '{who1} has some {item}. {who1} shares them equally between {n} friends, and each friend gets {q} {item}.',
   unknownWpMulSum:
     '{who1} has {a} {item} and {who2} has {b} {item}. They pack them together into equal boxes with {n} {item} in each box.',
-  patternNext: 'The numbers follow a rule. Find the missing ones: {terms}',
+  patternNext: 'The numbers follow a rule. Find each missing number: {terms}',
   exprValue: 'Work out the expression: {text}',
   exprStoryEat: 'Mum buys {n} bags with {p} {item} in each. The family eats {e} {item}.',
   exprStoryBox: 'Mum buys {n} boxes with {p} {item} in each. The family eats {e} {item}.',
@@ -162,7 +162,7 @@ const en: Record<keyof typeof vi, string> = {
   isItTrue: 'Is Nam right or wrong?',
   fixRem: 'The right remainder of {total} : {per} is:',
   fixEq: 'The right value of {text} is:',
-  fixTimes: 'How many times {small} is {big}?',
+  fixTimes: '{big} is how many times {small}?',
   fixMore: 'How much more is {big} than {small}?',
   num: '{n}',
   expr: '{text}',

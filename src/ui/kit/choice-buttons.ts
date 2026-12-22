@@ -13,6 +13,9 @@ export interface ChoiceButtons {
   destroy(): void;
 }
 
+/** Letters a label may have and still stand three or four to a row on a phone. */
+const SHORT_LABEL = 9;
+
 /** 2-4 large answer buttons. More or fewer is a programming error, so it throws. */
 export function createChoiceButtons(
   choices: readonly Choice[],
@@ -23,7 +26,8 @@ export function createChoiceButtons(
     throw new RangeError(`createChoiceButtons needs 2-4 choices, got ${choices.length}`);
   }
   const element = doc.createElement('div');
-  element.className = 'kit-choices';
+  const long = choices.every((choice) => choice.label.length > SHORT_LABEL);
+  element.className = long ? 'kit-choices kit-choices--long' : 'kit-choices';
   element.setAttribute('role', 'group');
   element.setAttribute('aria-label', tk('choices'));
   const buttons = choices.map((choice) => {

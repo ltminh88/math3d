@@ -32,7 +32,10 @@
   font-size: 1.1em;
 }
 
+/* In one piece: an answer with no room beside its question starts the next line whole. */
 .kit-step--done .kit-step__answer {
+  display: inline-block;
+  max-width: 100%;
   font-weight: 700;
 }
 

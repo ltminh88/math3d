@@ -5,7 +5,7 @@ import { AREA_CM2_EN, AREA_CM2_VI } from './area-cm2-strings';
 export const PERIMETER_AREA_VI = {
   perimSum: 'Quan sát độ dài các cạnh của hình.',
   askPerim: 'Chu vi của hình là bao nhiêu xăng-ti-mét?',
-  perimMissing: 'Hình có chu vi {p} cm. Một cạnh chưa biết dài bao nhiêu.',
+  perimMissing: 'Hình có chu vi {p} cm. Có một cạnh chưa biết độ dài.',
   askMissing: 'Cạnh chưa biết dài bao nhiêu xăng-ti-mét?',
   rectPerim: 'Hình chữ nhật có chiều dài {a} cm, chiều rộng {b} cm.',
   // Phase 5 mixed-units: the long side is given in dm, the short side in cm.
@@ -75,7 +75,7 @@ export const PERIMETER_AREA_VI = {
 export const PERIMETER_AREA_EN: Record<keyof typeof PERIMETER_AREA_VI, string> = {
   perimSum: 'Look at the side lengths of the shape.',
   askPerim: 'What is the perimeter of the shape, in centimetres?',
-  perimMissing: 'The shape has a perimeter of {p} cm. One side length is unknown.',
+  perimMissing: 'The shape has a perimeter of {p} cm. One side has an unknown length.',
   askMissing: 'How many centimetres long is the unknown side?',
   rectPerim: 'A rectangle is {a} cm long and {b} cm wide.',
   rectPerimMixed:

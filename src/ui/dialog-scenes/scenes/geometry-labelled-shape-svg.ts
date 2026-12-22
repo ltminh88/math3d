@@ -19,6 +19,26 @@ export function renderLabelledShape(fig: ShapeFigure): SVGElement {
     svg.append(svgEl('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: 'ds-line' }));
   for (const [x, y] of layout.dots)
     svg.append(svgEl('circle', { cx: x, cy: y, r: 4, class: 'ds-point' }));
-  for (const l of layout.labels) svg.append(dsLabel(l.x, l.y, l.text));
+  // The halo is only for a letter a line actually passes behind (a vertex
+  // letter by its edges, a marked point on a chord); a letter standing
+  // inside the filled shape needs none.
+  type P = readonly [number, number];
+  const distTo = (x: number, y: number, a: P, b: P): number => {
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const t = Math.max(
+      0,
+      Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1)),
+    );
+    return Math.hypot(x - (a[0] + t * dx), y - (a[1] + t * dy));
+  };
+  const edges: readonly (readonly [P, P])[] = layout.polygon.map((a, i) => [
+    a,
+    layout.polygon[(i + 1) % layout.polygon.length] as P,
+  ]);
+  for (const l of layout.labels) {
+    const crossed = [...edges, ...layout.chords].some(([a, b]) => distTo(l.x, l.y, a, b) < 11);
+    svg.append(dsLabel(l.x, l.y, l.text, 'middle', crossed ? 'ds-label--halo' : ''));
+  }
   return svg;
 }

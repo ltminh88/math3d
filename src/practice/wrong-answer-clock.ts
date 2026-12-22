@@ -21,14 +21,21 @@ const minuteOf = (params: Record<string, string | number> | undefined): number =
 
 /** Hour hand only when the picked hour is wrong; a minutes-only miss points at the minute
  * hand (5-minute marks, or the small 1-minute marks). */
-function nearMissHint(ctx: WrongAnswerContext): WrongAnswerExplanation {
+function nearMissHint(ctx: WrongAnswerContext, scene: ClockScene): WrongAnswerExplanation {
   const picked = ctx.option?.label;
   const right =
     ctx.step.kind === 'choice' ? ctx.step.options.find((o) => o.correct)?.label : undefined;
   const timed = (key?: string) => key === 'digital' || key === 'kem';
   if (!picked || !right || !timed(picked.key) || picked.key !== right.key)
     return { key: 'clockNearHour' };
-  if (Number(picked.params?.h) !== Number(right.params?.h)) return { key: 'clockNearHour' };
+  if (Number(picked.params?.h) !== Number(right.params?.h)) {
+    // A "kém" reading names the coming hour, not the number just passed —
+    // but only when the picked hour IS that passed number; any other wrong
+    // hour keeps the hour-hand sentence.
+    if (picked.key === 'kem' && Number(picked.params?.h) === scene.h)
+      return { key: 'clockKemWrongHour', params: { h: (scene.h % 12) + 1, wrong: scene.h } };
+    return { key: 'clockNearHour' };
+  }
   const diff = Math.abs(minuteOf(picked.params) - minuteOf(right.params));
   return { key: diff % 5 === 0 ? 'clockNearMinute' : 'clockNearMinuteOne' };
 }
@@ -61,6 +68,8 @@ export function explainClock(ctx: WrongAnswerContext): WrongAnswerExplanation | 
   }
   if (tag === 'five-min-misread') {
     const mark = scene.m / 5;
+    // The sentence counts in fives up to the mark; it never turns the mark
+    // itself into minutes.
     if (Number.isInteger(mark) && mark > 0) return { key: 'clockFiveMin', params: { mark } };
     return fallback;
   }
@@ -70,6 +79,6 @@ export function explainClock(ctx: WrongAnswerContext): WrongAnswerExplanation | 
     if (big) return { key: 'clockRomanSubtractive', params: { big } };
     return fallback;
   }
-  if (tag === 'near-miss') return nearMissHint(ctx);
+  if (tag === 'near-miss') return nearMissHint(ctx, scene);
   return fallback;
 }

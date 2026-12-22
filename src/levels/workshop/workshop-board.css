@@ -19,6 +19,12 @@
 .ws-label--small {
   font-size: 11px;
 }
+.ws-label--halo {
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
 .ws-label--mm {
   font-size: 10px;
 }

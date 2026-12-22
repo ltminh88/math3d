@@ -44,6 +44,9 @@ function explainFinalStep(
   if (w === q) return { key: 'wp2ForgotStep2Divide', params: { a } };
   if (w === a + q) return { key: 'wp2AddInsteadSubDivide', params: { a } };
   if (w === a * n - a) return { key: 'wp2MulInsteadDivide', params: { a, n } };
+  // Writing the first friend's number back is not evidence of multiplying —
+  // unless n is 2, where it is also a * n - a and the line above has it.
+  if (w === a) return { key: 'wp2FirstNumberDivide' };
   return FALLBACK;
 }
 

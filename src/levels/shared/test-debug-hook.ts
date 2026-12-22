@@ -9,7 +9,6 @@ import { mulberry32 } from '../../learning/seeded-rng';
 import type { SkillTier } from '../../learning/skill-tiers';
 import { renderPromptFor } from '../../practice/family-prompt-registry';
 import { familyOfSkill, itemForSkill } from '../../practice/item-for-skill';
-import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import { newId } from '../../store/new-id';
 import type { GameSnapshot } from '../../store/progress-repository';
 import { progressViewFromSnapshot } from '../../store/store-to-save-v1';
@@ -29,21 +28,16 @@ import {
 } from './level-gates';
 import type { EnterOutcome } from './level-host';
 import type { GateStatus } from './level-progression';
+import { type PlannedStep, plannedSteps } from './planned-steps';
+import { type OpenedPracticeItem, openPracticeItem } from './practice-item-test-hook';
+import { mountScenePicture } from './test-scene-picture-hook';
 import { type SeedProgress, seedProgress } from './test-seed-progress';
 import { visibleLevelGates } from './visible-level-gates';
 
 /** Per key: the Leitner box to reach (and optionally the counters). */
 export type SeedFactStats = Record<FactKey, { box: number; attempts?: number; correct?: number }>;
 
-/** What a step card expects, per playable step, so a spec can answer it by taps. */
-export type PlannedStep =
-  | { kind: 'number'; answer: number }
-  | { kind: 'choice'; label: string }
-  | { kind: 'multi'; ids: string[] }
-  | { kind: 'verdict'; answer: boolean }
-  | { kind: 'set-clock'; h: number; m: number }
-  | { kind: 'order'; tiles: string[]; answer: number[] }
-  | { kind: 'match'; left: string[]; right: string[]; pairs: number[] };
+export type { PlannedStep };
 
 export interface TestGameHook {
   /** Commits stats for × / : facts and `sk:` skills (e.g. box 3+ to reach higher tiers). */
@@ -52,6 +46,10 @@ export interface TestGameHook {
   seedStageProgress(levelId: string, stageStars: readonly number[]): Promise<void>;
   /** Shows a step card for a seeded item (any family, via the shared dispatcher) over the page; returns the right answers. */
   mountStepCard(skillId: string, seed: number, tier: SkillTier): PlannedStep[];
+  /** Opens the practice dialog on one seeded question, as a lesson shows it. */
+  openPracticeItem(skillId: string, seed: number, tier: SkillTier): OpenedPracticeItem;
+  /** Draws a skill item's scene picture into the open dialog's `.daily-scene`; returns its kind. */
+  mountScenePicture(skillId: string, seed: number, tier: SkillTier): string | null;
   /** Commits `seed` to the store and re-renders the world/HUD from it. */
   seedProgress(seed: SeedProgress): Promise<void>;
   /** Places the player at (x, z), clearing any walk target. */
@@ -148,30 +146,7 @@ function mountStepCard(skillId: string, seed: number, tier: SkillTier): PlannedS
   });
   host.appendChild(card.element);
   document.body.appendChild(host);
-  return playableSteps(item).map((step): PlannedStep => {
-    if (step.kind === 'number') return { kind: 'number', answer: step.answer };
-    if (step.kind === 'verdict') return { kind: 'verdict', answer: step.answer };
-    if (step.kind === 'set-clock') return { kind: 'set-clock', h: step.h, m: step.m };
-    if (step.kind === 'order')
-      return {
-        kind: 'order',
-        tiles: step.tiles.map((t) => render(t)),
-        answer: [...step.answer],
-      };
-    if (step.kind === 'match')
-      return {
-        kind: 'match',
-        left: step.left.map((t) => render(t)),
-        right: step.right.map((o) => render(o.label)),
-        pairs: [...step.pairs],
-      };
-    const right = step.options.filter((o) => o.correct);
-    if (step.kind === 'multi') return { kind: 'multi', ids: right.map((o) => o.id) };
-    return {
-      kind: 'choice',
-      label: right.map((o) => render(o.label)).join(', '),
-    };
-  });
+  return plannedSteps(item, render);
 }
 
 function teleport(x: number, z: number): void {
@@ -186,6 +161,8 @@ export function installTestDebugHook(): void {
     seedFactStats,
     seedStageProgress,
     mountStepCard,
+    openPracticeItem,
+    mountScenePicture,
     teleport,
     point(x, z) {
       const projected = getWorld().project(new Vector3(x, 0, z));

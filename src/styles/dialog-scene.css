@@ -25,6 +25,20 @@
   fill: #5a4632;
 }
 
+.ds-label--small {
+  font-size: 12px;
+}
+
+/* A label that cannot move off a line sits on a paper halo instead, so the
+   line stops at the letters rather than running through them. */
+.ds-label--halo,
+.daily-scene .ws-label--halo {
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
 .ds-shape {
   fill: #d8ebcc;
   stroke: #5a4632;

@@ -1,4 +1,8 @@
+/* The dialog's sheets ask what it holds with `:has(.daily-scene:not(:empty))`, never with
+   `:has(> .daily-scene:not(:empty))`: Safari does not look at that one again when the picture
+   or the feedback arrives (safari-has-empty-child.test.ts). */
 @import "./practice-dialog-frame.css";
+@import "./practice-dialog-low-frames.css";
 @import "./practice-dialog-english.css";
 @import "./practice-dialog-initial-sound.css";
 @import "./practice-dialog-trace-letter.css";
@@ -6,7 +10,9 @@
 @import "./practice-dialog-math.css";
 @import "./practice-dialog-math-long.css";
 @import "./practice-dialog-set-clock.css";
+@import "./practice-dialog-picture-room.css";
 @import "./practice-dialog-scene.css";
+@import "./practice-dialog-picture-beside.css";
 
 /* Daily practice (phase 11): the HUD button in the top bar next to the quest card, and the
    dialog panel's own pieces (the quiz dialog and the step kit bring their own styles). */

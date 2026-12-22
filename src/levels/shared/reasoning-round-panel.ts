@@ -14,7 +14,7 @@ import { ReasoningRoundFlow } from './reasoning-round-flow';
 import type { ReasoningRoundPlan } from './reasoning-round-slot';
 import { trr } from './reasoning-round-strings';
 import { installReasoningTestHook } from './reasoning-round-test-hook';
-import { wrongAnswerFeedback } from './wrong-answer-feedback';
+import { dropHintOffer, plainWrongSentence, wrongAnswerFeedback } from './wrong-answer-feedback';
 
 export interface ReasoningRoundPanelOptions {
   ui: HTMLElement;
@@ -122,7 +122,7 @@ export function mountReasoningRound(o: ReasoningRoundPanelOptions): ReasoningRou
             stepIndex: event.stepIndex,
             answer: event.answer,
             missNumber: flow.hint.wrongAttempts,
-          }) ?? trr('wrong'),
+          }) ?? plainWrongSentence(hintArea),
           'gentle',
         );
         hintButton.classList.toggle('offer', flow.canHint);
@@ -145,6 +145,7 @@ export function mountReasoningRound(o: ReasoningRoundPanelOptions): ReasoningRou
     if (!flow.canHint) return;
     hintArea.hidden = false;
     setExpressionText(hintArea, flow.takeHint());
+    dropHintOffer(feedback);
     hintButton.classList.remove('offer');
     hintButton.disabled = !flow.canHint;
     o.audio.hint();

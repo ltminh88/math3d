@@ -84,15 +84,15 @@ export const TIME_EXTRA_EN = {
   orderDayStory: 'Today Lan {x} at {a}, {y} at {b} and {z} at {c}.',
   askOrderDay: 'Put the times in the order Lan does these things, from first to last:',
   weekdayBirthdayStory:
-    "Mai's birthday is on day {d} of month {m}, {y}. Look at the calendar page for that month.",
+    "Mai's birthday is on {d} {mName} {y}. Look at the calendar page for that month.",
   askWeekdayBirthday: "What day of the week is Mai's birthday?",
   weekdayTripStory:
-    'Class 3A goes on a school trip on day {d} of month {m}, {y}. Look at the calendar page for that month.',
+    'Class 3A goes on a school trip on {d} {mName} {y}. Look at the calendar page for that month.',
   askWeekdayTrip: 'What day of the week is the class trip?',
   betweenBirthdayStory:
-    "Today is day {d1} of month {m}, {y}. Nam's birthday is on day {d2} of the same month. Look at the calendar page.",
+    "Today is {d1} {mName} {y}. Nam's birthday is on {d2} {mName}. Look at the calendar page.",
   askBetweenBirthday: "How many more days until Nam's birthday?",
   betweenSproutStory:
-    'On day {d1} of month {m}, {y}, our class plants bean seeds in a pot. On day {d2} of the same month, the beans sprout.',
+    'On {d1} {mName} {y}, our class plants bean seeds in a pot. On {d2} {mName}, the beans sprout.',
   askBetweenSprout: 'How many days after planting do the beans sprout?',
 };

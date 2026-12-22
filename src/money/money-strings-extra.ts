@@ -16,7 +16,7 @@ export const moneyExtraStrings = {
   en: {
     changeStoryCanteen:
       '{name} buys {count} {item} at the school canteen. Each one costs {price} dong. {name} pays with a {paid} dong note.',
-    pickStoryBuy: '{name} buys one thing that costs {target} dong.',
+    pickStoryBuy: '{name} buys something that costs {target} dong.',
     wpSaveStory: 'Every day {name} puts {price} dong into a piggy bank.',
     askSaveTotal: 'After {count} days, how much has {name} saved?',
     wpGiftStory:
