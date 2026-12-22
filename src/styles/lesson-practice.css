@@ -122,6 +122,23 @@
   flex: 1;
 }
 
+/* Short phone frames: the picker's opening view clipped its last row by a
+   few px at the dialog's bottom edge (375x667 and 740x360 both measured
+   ~2.5 px), so the child could not tell whether that row was whole or
+   tappable. Trimming the dialog's vertical padding by 6 px a side gives
+   the scrolling list 12 px more height and the row fits whole; the taller
+   comparison frames keep their padding. Only the picker dialog matches. */
+@media (max-width: 700px) and (max-height: 699px) {
+  #dialog:has(.lesson-topic) {
+    padding-block: 20px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #dialog:has(.lesson-topic) {
+    padding-block: 28px;
+  }
+}
+
 /* Touch screens: the lesson button keeps its "Ôn theo bài" label (review #43: the
    icon alone collides with the "Sổ cửu chương" book icon) but shrinks to fit its
    content instead of stretching the column: full-width it reaches y 331-375 in the
