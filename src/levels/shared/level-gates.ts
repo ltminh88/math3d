@@ -40,6 +40,7 @@ import './math-panel-landscape-grid.css';
 import './math-panel-hint-rungs.css';
 import './math-panel-hint-rungs-scenes.css';
 import './math-panel-hint-rungs-portrait.css';
+import './math-panel-hint-rungs-workshop.css';
 import './fact-family-landscape.css';
 import './level-done-card-compact.css';
 import './math-panel-ipad.css';

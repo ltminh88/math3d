@@ -5,7 +5,7 @@
    and keys stay >= 44 px (45 with an emoji), text >= 13 px. Portrait rules
    live in math-panel-hint-rungs-portrait.css. */
 @media (max-height: 520px) and (max-width: 1000px) {
-  .level-layer
+  .level-layer:has(.hint-area:not([hidden])):has(.feedback:not(:empty))
     :is(
       .forest-panel,
       .city-panel,
@@ -18,23 +18,28 @@
       .numberfort-panel
     ) {
     & :is(.hint-area, .feedback) {
+      --hr: 1;
       margin-top: 4px;
       padding: 4px 8px;
       font-size: 13px;
       line-height: 1.3;
     }
     & .kit-pad {
+      --hr: 1;
       align-self: start;
       gap: 4px;
     }
     & .kit-pad__display {
+      --hr: 1;
       min-height: 36px;
       line-height: 36px;
     }
     & .kit-pad__key {
+      --hr: 1;
       min-width: 44px;
     }
     & .kit-step--done {
+      --hr: 1;
       display: flex;
       flex-wrap: wrap;
       gap: 0 8px;
@@ -43,20 +48,24 @@
       line-height: 1.3;
     }
     & .kit-step--done .kit-step__prompt {
+      --hr: 1;
       margin: 0;
     }
     & :is(.kit-choices, .kit-multi, .kit-verdict) button {
+      --hr: 1;
       min-height: 44px;
       padding: 4px 8px;
       font-size: 14px;
       line-height: 1.3;
     }
     & :is(.kit-step-card__story, .kit-step__prompt, .kit-step__statement) {
+      --hr: 1;
       font-size: 15px;
       line-height: 1.3;
       margin-bottom: 2px;
     }
     & [class*="-next"] {
+      --hr: 1;
       min-height: 45px;
       margin-top: 4px;
     }
@@ -71,40 +80,51 @@
       .market-panel,
       .numberfort-panel
     ) {
+    --hr: 1;
     grid-template-columns: minmax(0, 0.8fr) minmax(294px, 1.2fr);
   }
   /* Card screens: hint spans the dock, feedback stays in the left column. */
-  .level-layer :is(.garden-panel, .numberfort-panel, .cave-panel, .market-panel) {
+  .level-layer
+  :is(
+    .garden-panel,
+    .numberfort-panel,
+    .cave-panel,
+    .market-panel:has(.hint-area:not([hidden])):has(.feedback:not(:empty))
+  ) {
+    --hr: 1;
     grid-template-areas:
       "title card" "scene card" "feedback card" "hintbtn card" "hint hint"
       "next next";
   }
-  .level-layer .forest-panel {
+  .level-layer .forest-panel:has(.hint-area:not([hidden])):has(.feedback:not(:empty)) {
+    --hr: 1;
     grid-template-areas:
       "prompt pad" "question actions" "hint hint" "feedback feedback"
       "next next";
   }
-  .level-layer .tower-panel {
+  .level-layer .tower-panel:has(.hint-area:not([hidden])):has(.feedback:not(:empty)) {
+    --hr: 1;
     grid-template-areas:
       "prompt answers" "question pad" "hintbtn pad" "hint hint"
       "feedback feedback" "next next";
   }
   /* Valley keeps its narrower dock and place (the tap targets are on the
      canvas left of it); only the hint and feedback span the dock. */
-  .level-layer .valley-panel {
+  .level-layer .valley-panel:has(.hint-area:not([hidden])):has(.feedback:not(:empty)) {
+    --hr: 1;
     grid-template-areas:
       "title card" "story card" "tools card" "hint hint" "feedback feedback"
       "next next";
   }
-  .level-layer .valley-panel:has(.feedback:not(:empty)) .valley-story {
-    display: none;
-  }
-  .level-layer :is(.valley-prompt, .valley-story) {
+  .level-layer:has(.hint-area:not([hidden])):has(.feedback:not(:empty))
+    :is(.valley-prompt, .valley-story) {
+    --hr: 1;
     font-size: 14px;
     line-height: 1.3;
     margin: 0;
   }
-  .level-layer .workshop-panel {
+  .level-layer .workshop-panel:has(.hint-area:not([hidden])):has(.feedback:not(:empty)) {
+    --hr: 1;
     grid-template-areas: "title card" "scene card" "actions card" "hint hint" "feedback feedback";
   }
 }

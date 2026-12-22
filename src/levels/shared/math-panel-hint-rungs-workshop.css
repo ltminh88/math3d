@@ -1,0 +1,174 @@
+/* Phone landscape hint rungs: workshop and longest states. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  /* Workshop: the placed tile grid / walked fence is a picture to count from
+     once the hint is open, so it scales down; the disabled place/walk button
+     stays put (hiding it shifts the card) until the round is solved. */
+  .level-layer:has(.hint-area:not([hidden])):has(.feedback:not(:empty))
+    .workshop-board
+    :is(svg, .dialog-scene) {
+    --hr: 1;
+    max-height: 90px;
+  }
+  .level-layer:has(.hint-area:not([hidden])):has(.feedback:not(:empty)) .workshop-grid__title {
+    --hr: 1;
+    display: none;
+  }
+  .level-layer:has(.hint-area:not([hidden])):has(.feedback:not(:empty)) .workshop-grid {
+    --hr: 1;
+    gap: 2px;
+    margin: 2px 0;
+  }
+  .level-layer:has(.hint-area:not([hidden])):has(.feedback:not(:empty)) .workshop-board {
+    --hr: 1;
+    padding: 2px;
+  }
+  .level-layer:has(.hint-area:not([hidden])):has(.feedback:not(:empty)) .workshop-walk {
+    --hr: 1;
+    margin: 2px 0;
+    font-size: 13px;
+  }
+  .level-layer .workshop-panel:has(.hint-area:not([hidden])) .workshop-walk {
+    --hr: 1;
+    display: none;
+  }
+  .level-layer:has(.hint-area:not([hidden])):has(.feedback:not(:empty)) .workshop-station {
+    --hr: 1;
+    font-size: 14px;
+    line-height: 1.25;
+    margin-bottom: 2px;
+  }
+  .level-layer:has(.hint-area:not([hidden])):has(.feedback:not(:empty))
+    :is(.workshop-walk-next, .workshop-place-row) {
+    --hr: 1;
+    min-height: 45px;
+    padding: 4px 8px;
+    font-size: 14px;
+  }
+  .level-layer:has(.hint-area:not([hidden])):has(.feedback:not(:empty))
+    :is(
+      .garden-hint-button,
+      .cave-hint-button,
+      .market-hint-button,
+      .numberfort-hint-button,
+      .valley-hint-button,
+      .city-hint-button,
+      .workshop-hint-button
+    ) {
+    --hr: 1;
+    min-height: 45px;
+    margin-top: 4px;
+  }
+  /* Garden and numberfort guides run taller in the left column; the zoom
+     group drops below the guide, still clear of the progress badge. */
+  .level-layer:has(:is(.garden-panel, .numberfort-panel)) .level-zoom {
+    --hr: 1;
+    bottom: 68px;
+  }
+}
+@media (max-height: 520px) and (max-width: 1000px) {
+  /* Longest states: titles and prompts already read give their rows back. */
+  .level-layer
+    :is(.city-panel, .valley-panel, .tower-panel):has(.feedback:not(:empty))
+    :is(.city-count, .valley-tools) {
+    --hr: 1;
+    margin: 0;
+  }
+  .level-layer .city-panel:has(.feedback:not(:empty)) .city-choices .answer {
+    --hr: 1;
+    min-height: 44px;
+  }
+  .level-layer .city-panel:has(.feedback:not(:empty)) .city-equation {
+    --hr: 1;
+    font-size: 16px;
+  }
+  .level-layer .field-panel:has(.field-next:not([hidden])) .field-prompt {
+    --hr: 1;
+    display: none;
+  }
+  .level-layer .field-panel:has(.feedback:not(:empty)) .field-answers .answer {
+    --hr: 1;
+    min-height: 44px;
+  }
+  .level-layer .tower-panel:has(.feedback:not(:empty)) {
+    --hr: 1;
+    padding-block: 4px;
+    row-gap: 2px;
+  }
+  .level-layer .workshop-panel:has(.feedback:not(:empty)) .workshop-station {
+    --hr: 1;
+    display: none;
+  }
+}
+@media (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .workshop-panel:has(.feedback:not(:empty)) .workshop-station {
+    --hr: 1;
+    display: none;
+  }
+}
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .workshop-panel:has(.feedback:not(:empty)) {
+    --hr: 1;
+    padding-block: 6px;
+    row-gap: 2px;
+  }
+}
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .field-panel:has(.feedback:not(:empty)) .field-prompt {
+    --hr: 1;
+    max-height: none;
+    overflow: visible;
+    font-size: 15px;
+    line-height: 1.25;
+    margin: 2px 0;
+  }
+  .level-layer .field-panel:has(.hint-area:not([hidden])):has(.feedback:not(:empty)) {
+    --hr: 1;
+    padding-block: 6px;
+    row-gap: 2px;
+  }
+  .level-layer .workshop-panel:has(.feedback:not(:empty)) .workshop-board :is(svg, .dialog-scene) {
+    --hr: 1;
+    max-height: 64px;
+  }
+  .level-layer .workshop-panel:has(.feedback:not(:empty)) .kit-step-card__story {
+    --hr: 1;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+}
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .tower-panel:has(.feedback:not(:empty)) .kit-pad {
+    --hr: 1;
+    grid-template-columns: repeat(3, 44px);
+  }
+  .level-layer .city-panel:has(.hint-area:not([hidden])):has(.feedback:not(:empty)) .city-count {
+    --hr: 1;
+    display: none;
+  }
+  .level-layer .field-panel:has(.feedback:not(:empty)) .field-prompt {
+    --hr: 1;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .level-layer .field-panel:has(.feedback:not(:empty)) .field-tools {
+    --hr: 1;
+    margin: 0;
+  }
+  .level-layer .workshop-panel:has(.feedback:not(:empty)) .workshop-unit {
+    --hr: 1;
+    display: none;
+  }
+  .level-layer .workshop-panel:has(.feedback:not(:empty)) .workshop-grid {
+    --hr: 1;
+    gap: 0;
+    margin: 0;
+  }
+  .level-layer .workshop-panel:has(.feedback:not(:empty)) .kit-pad__display {
+    --hr: 1;
+    min-height: 32px;
+    line-height: 32px;
+  }
+}

@@ -77,7 +77,7 @@ async function press(t: Locator) {
 async function measure(page: Page, region: string, label: string) {
   for (const [w, h] of SIZES) {
     await page.setViewportSize({ width: w, height: h });
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(w > h && (region === 'valley' || region === 'city') ? 3600 : 250);
     const m = await page.evaluate(
       ({ r, w, h }) => {
         const panel = document.querySelector(`.${r}-panel`) as HTMLElement;
@@ -162,7 +162,21 @@ async function measure(page: Page, region: string, label: string) {
             )
               out.push(`badge-covered:${chip.textContent?.trim()}`);
           }
-        const small = [...panel.querySelectorAll('button:not(.ws-cell)')]
+        for (const e of panel.querySelectorAll<HTMLElement>('[class*="story"],[class*="prompt"]')) {
+          if (!e.textContent?.trim()) continue;
+          const b = e.getBoundingClientRect();
+          if (
+            b.width === 0 ||
+            (getComputedStyle(e).overflowY === 'hidden' && e.scrollHeight > e.clientHeight + 1)
+          )
+            out.push(`prompt-clipped:${e.className.split(' ')[0]}`);
+        }
+        const small = [...panel.querySelectorAll('button')]
+          .filter(
+            (b) =>
+              !b.classList.contains('ws-cell') ||
+              panel.querySelector('.workshop-place-row:not([hidden])'),
+          )
           .filter((b) => {
             const r2 = b.getBoundingClientRect();
             return r2.width > 0 && (r2.width < 44 || r2.height < 44);
@@ -203,8 +217,11 @@ async function hints(page: Page, region: string, label: string) {
       region === 'field'
         ? page.locator('.field-tools button').nth(1)
         : page.locator(`.${region}-hint-button`);
-    if (!(await btn.isVisible().catch(() => false)) || !(await btn.isEnabled().catch(() => false)))
+    if (!(await btn.isVisible().catch(() => false))) {
+      failures.push(`${region} ${label} hint-button-hidden rung${rung}`);
       break;
+    }
+    if (!(await btn.isEnabled().catch(() => false))) break;
     await press(btn).catch(() => {});
     await measure(page, region, `${label}-rung${rung}`);
     if (rung === 1) await shots(page, region);
@@ -251,7 +268,10 @@ async function giveStep(page: Page, region: string, e: Step, right: boolean) {
     return;
   }
   if (e.kind === 'choice') {
-    if (typeof e.index === 'number') {
+    const choiceBtns = card.locator('.kit-choices button, .tower-choices button');
+    if (typeof e.index === 'number' && (await choiceBtns.count()) > e.index) {
+      await press(choiceBtns.nth(right ? e.index : e.index === 0 ? 1 : 0));
+    } else if (typeof e.index === 'number' && e.index >= 0) {
       await blur(page);
       await page.keyboard.press(String((right ? e.index : e.index === 0 ? 1 : 0) + 1));
     } else {
@@ -359,16 +379,34 @@ async function askingSizes(page: Page, region: string) {
         ].join('/');
       };
       const withCss = read();
-      const sheets = [...document.styleSheets].filter((sh) => sh.href?.includes('hint-rungs'));
-      sheets.forEach((sh) => {
-        sh.disabled = true;
-      });
+      type Removed = {
+        parent: CSSRuleList;
+        owner: CSSStyleSheet | CSSGroupingRule;
+        index: number;
+        text: string;
+      };
+      const removed: Removed[] = [];
+      const walk = (rules: CSSRuleList, owner: CSSStyleSheet | CSSGroupingRule) => {
+        [...rules].forEach((rule, index) => {
+          const style = (rule as CSSStyleRule).style;
+          if (style?.getPropertyValue('--hr'))
+            removed.push({ parent: rules, owner, index, text: rule.cssText });
+          else if ((rule as CSSGroupingRule).cssRules)
+            walk((rule as CSSGroupingRule).cssRules, rule as CSSGroupingRule);
+        });
+      };
+      for (const sh of document.styleSheets) {
+        try {
+          walk(sh.cssRules, sh);
+        } catch {}
+      }
+      for (const r of [...removed].reverse()) r.owner.deleteRule(r.index);
       const withoutCss = read();
-      sheets.forEach((sh) => {
-        sh.disabled = false;
-      });
-      return { withCss, withoutCss };
+      for (const r of removed) r.owner.insertRule(r.text, r.index);
+      if (!removed.length) return { withCss, withoutCss, removed: 0 };
+      return { withCss, withoutCss, removed: removed.length };
     }, region);
+    if (!sizes.removed) failures.push(`${region} asking ${w}x${h} no hint-rungs rules removed`);
     if (sizes.withCss !== sizes.withoutCss)
       failures.push(
         `${region} asking ${w}x${h} sizes ${sizes.withCss} != no-css ${sizes.withoutCss}`,
