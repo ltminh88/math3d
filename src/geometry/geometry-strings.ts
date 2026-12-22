@@ -63,11 +63,15 @@ const vi = {
   askEdges: 'Khối này có mấy cạnh?',
   askVertices: 'Khối này có mấy đỉnh?',
   decor: 'Bác Hà có một khối lập phương. Bác gắn {per} bông hoa ở mỗi {part}.',
+  decorEdge:
+    'Bác Hà có một khối lập phương. Bác gắn {per} bông hoa ở mỗi cạnh, không bông nào ở đỉnh.',
+  decorFace:
+    'Bác Hà có một khối lập phương. Bác dán {per} bông hoa trên mỗi mặt, không bông nào ở mép.',
   askDecorTotal: 'Bác Hà đã gắn tất cả bao nhiêu bông hoa?',
   item_face: 'mặt',
   item_edge: 'cạnh',
   item_vertex: 'đỉnh',
-  pickUnit: 'Đáp số tính bằng đơn vị nào?',
+  pickUnit: 'Diện tích của hình tính bằng đơn vị nào?',
   num: '{n}',
   letter: '{l}',
   seg: '{a}{b}',
@@ -151,11 +155,13 @@ const en: Record<keyof typeof vi, string> = {
   askEdges: 'How many edges does it have?',
   askVertices: 'How many vertices does it have?',
   decor: 'Mrs Hà puts {per} flowers on each {part} of a cube.',
+  decorEdge: 'Mrs Hà puts {per} flowers on each edge of a cube, none of them at a vertex.',
+  decorFace: 'Mrs Hà sticks {per} flowers on each face of a cube, none of them at an edge.',
   askDecorTotal: 'How many flowers does she put on in all?',
   item_face: 'face',
   item_edge: 'edge',
   item_vertex: 'vertex',
-  pickUnit: 'Pick the right unit for the answer:',
+  pickUnit: 'Which unit is the area of the shape measured in?',
   ...POINT_PATH_EN,
   ...SOLID_SHAPE_EN,
   ...GEOMETRY_EXTRA_EN,
@@ -180,5 +186,12 @@ export function renderPromptWith(tr: Translator, prompt: PromptRef): string {
   return tr(prompt.key, params);
 }
 
-export const renderGeometryPrompt = (prompt: PromptRef): string =>
-  renderPromptWith(gs as Translator, prompt);
+export const renderGeometryPrompt = (prompt: PromptRef): string => {
+  // Flowers on edges must not sit at a vertex, flowers on faces not at an
+  // edge: the story key stays 'decor' and the part picks the wording.
+  if (prompt.key === 'decor' && prompt.params?.part === 'i:edge')
+    return renderPromptWith(gs as Translator, { ...prompt, key: 'decorEdge' });
+  if (prompt.key === 'decor' && prompt.params?.part === 'i:face')
+    return renderPromptWith(gs as Translator, { ...prompt, key: 'decorFace' });
+  return renderPromptWith(gs as Translator, prompt);
+};

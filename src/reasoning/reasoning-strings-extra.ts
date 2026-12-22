@@ -107,7 +107,7 @@ export const REASONING_EXTRA_VI = {
 };
 
 export const REASONING_EXTRA_EN: Record<keyof typeof REASONING_EXTRA_VI, string> = {
-  divRemFloorGroups: 'There are {total} {item}, shared into groups of {per}.',
+  divRemFloorGroups: 'There are {total} {item}, divided into groups of {per}.',
   divRemFloorRope: 'There is a rope {total} m long. Cut it into pieces {per} m long.',
   askGroups: 'How many groups?',
   askPieces: 'How many pieces at most?',

@@ -20,7 +20,7 @@ export const addSubFormatStrings = {
     // label would give the answer away (R103.3).
     barPartHave: 'Phần {name} có',
     barPartAdded: 'Phần mua thêm',
-    barBoth: 'Cả hai',
+    barBoth: 'Tất cả (cả hai phần)',
     askBarOpPart: 'Muốn tìm phần chưa biết, làm phép nào?',
     askBarOpTotal: 'Muốn tìm tất cả, làm phép nào?',
     askUnknownPart: 'Phần chưa biết là bao nhiêu?',
@@ -68,7 +68,7 @@ export const addSubFormatStrings = {
     askUnknownBar: 'Which bar is unknown?',
     barPartHave: 'The part {name} has',
     barPartAdded: 'The part bought more',
-    barBoth: 'Both parts',
+    barBoth: 'The whole (both parts)',
     askBarOpPart: 'Which operation finds the unknown part?',
     askBarOpTotal: 'Which operation finds the total?',
     askUnknownPart: 'How many are in the unknown part?',

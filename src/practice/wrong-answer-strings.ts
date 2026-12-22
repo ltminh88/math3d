@@ -238,6 +238,10 @@ const twaRaw = defineStrings('wrongAnswer', {
       'Bạn đổi chưa đúng bậc rồi. Thang đo là 1 m = 10 dm = 100 cm = 1 000 mm, bạn đếm lại xem hai đơn vị cách nhau mấy bậc nhé.',
     lenDmSkipped:
       'Bạn nhảy qua mất một bậc rồi. Thang đo là 1 m = 10 dm = 100 cm = 1 000 mm, bạn đi từng bậc một nhé.',
+    lenMixedSwapParts:
+      'Bạn viết ngược hai phần rồi. Cứ 10 đơn vị nhỏ thì được 1 đơn vị lớn, bạn đếm xem có mấy chục trước nhé.',
+    lenMixedPlaceValue:
+      'Phần lớn đúng rồi. Bạn đọc lại phần còn lẻ: chữ số cuối là số đơn vị, không phải số chục nhé.',
     lenMixedConcat:
       'Bạn ghép hai số lại thành một số rồi. Đổi từng phần ra đơn vị nhỏ rồi cộng lại nhé.',
     lenMixedDropBig:
@@ -519,6 +523,10 @@ const twaRaw = defineStrings('wrongAnswer', {
       'That is not the right step on the ladder. The ladder is 1 m = 10 dm = 100 cm = 1 000 mm — count how many steps apart the two units are.',
     lenDmSkipped:
       'You skipped a step. The ladder is 1 m = 10 dm = 100 cm = 1 000 mm — go one step at a time.',
+    lenMixedSwapParts:
+      'You swapped the two parts. 10 small units make 1 big unit: count the tens first.',
+    lenMixedPlaceValue:
+      'The big part is right. Read the rest again: the last digit is ones, not tens.',
     lenMixedConcat:
       'You joined the two numbers into one. Convert each part to the small unit, then add them.',
     lenMixedDropBig:

@@ -177,7 +177,7 @@ export const arithmeticWordProblemStrings = {
       'The school buys {n} lots of books, {per} books in each lot. The school gives {c} of those books to its students.',
     wpDivShare: '{name} has {a} {item}. {name} shares them equally among {b} friends.',
     wpDivBoxes: '{name} has {a} {item}. Each box holds {b} {item}.',
-    wpReduceTimes: 'Reduce {a} {unit} by {b} times. How many {unit} is that?',
+    wpReduceTimes: 'Make {a} {unit} {b} times smaller. How many {unit} is that?',
     wpMoneyChange:
       '{name} buys {n} {item}. Each one costs {per} dong. {name} hands the seller {paid} dong.',
     wpCompareLarge: 'Three calculations: {expr1}; {expr2}; {expr3}.',

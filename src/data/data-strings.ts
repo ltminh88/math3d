@@ -114,7 +114,7 @@ const en: Record<keyof typeof vi, string> = {
   askMost: 'Which kind has the most?',
   askLeast: 'Which kind has the fewest?',
   askRowSum: 'Add up the numbers in the "{row}" row.',
-  askColSum: 'How much is the whole {header} column?',
+  askColSum: 'What is the total of the {header} column?',
   askTableSum: 'How much is the whole table?',
   askFill: 'What number goes in the empty cell?',
   bagStory:
