@@ -148,3 +148,13 @@
     padding-inline: 2px;
   }
 }
+
+/* The smallest phones: "Minute −" on one line needs 63 px between the key's edges. */
+@media (max-height: 520px) and (max-width: 700px) {
+  .level-layer .market-panel:has(.kit-clock-setter) {
+    --prompt-share: 0.22;
+  }
+  .level-layer .kit-clock-setter {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
