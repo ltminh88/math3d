@@ -21,7 +21,6 @@
         .numberfort-scene,
         .garden-pots,
         .workshop-board-host,
-        .workshop-card-host,
         .cave-card,
         .garden-card,
         .valley-card,
@@ -63,6 +62,9 @@
     & .workshop-board .dialog-scene {
       max-height: 100px;
       min-height: 88px;
+    }
+    & .workshop-board-host {
+      min-height: 168px;
     }
     & .garden-pots {
       min-height: 44px;
