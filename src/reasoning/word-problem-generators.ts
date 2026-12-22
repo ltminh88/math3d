@@ -26,9 +26,29 @@ import {
 
 export const PICK_EXPR = ref('pickExpr');
 
-/** The tier-3 "which calculation?" step: a trap worth the right value is dropped. */
-export const pickExprStep = (rng: Rng, correct: string, traps: readonly Candidate<string>[]) =>
-  expressionChoiceStep(rng, PICK_EXPR, correct, traps, { dropEqualValue: true });
+/**
+ * The tier-3 "which calculation?" step: a trap worth the right value is dropped.
+ * The final question rides along as goal params, so the prompt can state the
+ * goal before asking for the calculation that reaches it.
+ */
+export const pickExprStep = (
+  rng: Rng,
+  correct: string,
+  traps: readonly Candidate<string>[],
+  goal?: { readonly key: string; readonly params?: Record<string, string | number> },
+) =>
+  expressionChoiceStep(
+    rng,
+    goal
+      ? ref('pickExpr', {
+          goalKey: goal.key,
+          ...Object.fromEntries(Object.entries(goal.params ?? {}).map(([k, v]) => [`g_${k}`, v])),
+        })
+      : PICK_EXPR,
+    correct,
+    traps,
+    { dropEqualValue: true },
+  );
 /** The last question of an add frame: what the two children have, set out or packed. */
 const askBoth = (ctx: WpContext, item: string) => ref(ctx.askLast ?? 'askBoth', { item });
 
@@ -85,11 +105,16 @@ export const wpTimesThenAdd: ReasoningGenerator = (rng, tier) => {
     tier,
     numberStep(ref(ctx.askFirst ?? 'askOther', { who: who2, item }), a * n),
     () =>
-      pickExprStep(rng, `${a} × ${n} + ${a}`, [
-        { value: `${a} × ${n}`, misconception: 'one-step-only' },
-        { value: `${a} + ${n} + ${a}`, misconception: 'add-instead-of-times' },
-        { value: `${a} + ${n}`, misconception: 'add-instead-of-times' },
-      ]),
+      pickExprStep(
+        rng,
+        `${a} × ${n} + ${a}`,
+        [
+          { value: `${a} × ${n}`, misconception: 'one-step-only' },
+          { value: `${a} + ${n} + ${a}`, misconception: 'add-instead-of-times' },
+          { value: `${a} + ${n}`, misconception: 'add-instead-of-times' },
+        ],
+        askBoth(ctx, item),
+      ),
     numberStep(askBoth(ctx, item), a * n + a),
   );
   return reasoningItem('wp-times-then-add', tier, story, steps, [a * n, a * n + a]);
@@ -103,11 +128,16 @@ export const wpDivideThenAdd: ReasoningGenerator = (rng, tier) => {
     tier,
     numberStep(ref(ctx.askFirst ?? 'askOther', { who: who2, item }), q),
     () =>
-      pickExprStep(rng, `${a} : ${n} + ${a}`, [
-        { value: `${a} : ${n}`, misconception: 'one-step-only' },
-        { value: `${a} − ${n} + ${a}`, misconception: 'minus-instead-of-divide' },
-        { value: `${a} × ${n} + ${a}`, misconception: 'wrong-inverse' },
-      ]),
+      pickExprStep(
+        rng,
+        `${a} : ${n} + ${a}`,
+        [
+          { value: `${a} : ${n}`, misconception: 'one-step-only' },
+          { value: `${a} − ${n} + ${a}`, misconception: 'minus-instead-of-divide' },
+          { value: `${a} × ${n} + ${a}`, misconception: 'wrong-inverse' },
+        ],
+        askBoth(ctx, item),
+      ),
     numberStep(askBoth(ctx, item), a + q),
   );
   return reasoningItem('wp-divide-then-add', tier, story, steps, [q, a + q]);
@@ -121,11 +151,16 @@ export const wpTimesThenSub: ReasoningGenerator = (rng, tier) => {
     tier,
     numberStep(ref(ctx.askFirst ?? 'askOther', { who: who2, item }), a * n),
     () =>
-      pickExprStep(rng, `${a} × ${n} − ${a}`, [
-        { value: `${a} × ${n}`, misconception: 'one-step-only' },
-        { value: `${a} × ${n} + ${a}`, misconception: 'wrong-step' },
-        { value: `${a} − ${n}`, misconception: 'wrong-step' },
-      ]),
+      pickExprStep(
+        rng,
+        `${a} × ${n} − ${a}`,
+        [
+          { value: `${a} × ${n}`, misconception: 'one-step-only' },
+          { value: `${a} × ${n} + ${a}`, misconception: 'wrong-step' },
+          { value: `${a} − ${n}`, misconception: 'wrong-step' },
+        ],
+        ref(ctx.askLast ?? 'askLeftOverWho', { who: who2, item }),
+      ),
     numberStep(ref(ctx.askLast ?? 'askLeftOverWho', { who: who2, item }), a * n - a),
   );
   return reasoningItem('wp-times-then-sub', tier, story, steps, [a * n, a * n - a]);
@@ -139,11 +174,16 @@ export const wpDivideThenSub: ReasoningGenerator = (rng, tier) => {
     tier,
     numberStep(ref(ctx.askFirst ?? 'askOther', { who: who2, item }), q),
     () =>
-      pickExprStep(rng, `${a} − ${a} : ${n}`, [
-        { value: `${a} : ${n}`, misconception: 'one-step-only' },
-        { value: `${a} + ${a} : ${n}`, misconception: 'wrong-step' },
-        { value: `${a} × ${n} − ${a}`, misconception: 'wrong-inverse' },
-      ]),
+      pickExprStep(
+        rng,
+        `${a} − ${a} : ${n}`,
+        [
+          { value: `${a} : ${n}`, misconception: 'one-step-only' },
+          { value: `${a} + ${a} : ${n}`, misconception: 'wrong-step' },
+          { value: `${a} × ${n} − ${a}`, misconception: 'wrong-inverse' },
+        ],
+        ref('askLeftOverWho', { who: who1, item }),
+      ),
     numberStep(ref('askLeftOverWho', { who: who1, item }), a - q),
   );
   return reasoningItem('wp-divide-then-sub', tier, story, steps, [q, a - q]);
@@ -165,11 +205,16 @@ export const wpMoreLessThenTotal: ReasoningGenerator = (rng, tier) => {
     tier,
     numberStep(ref(ctx.askFirst ?? 'askOther', { who: who2, item }), b),
     () =>
-      pickExprStep(rng, `${a} + (${a} ${sign} ${d})`, [
-        { value: `${a} ${sign} ${d}`, misconception: 'one-step-only' },
-        { value: `${a} + (${a} ${more ? '−' : '+'} ${d})`, misconception: 'wrong-step' },
-        { value: `${a} + ${d}`, misconception: 'one-step-only' },
-      ]),
+      pickExprStep(
+        rng,
+        `${a} + (${a} ${sign} ${d})`,
+        [
+          { value: `${a} ${sign} ${d}`, misconception: 'one-step-only' },
+          { value: `${a} + (${a} ${more ? '−' : '+'} ${d})`, misconception: 'wrong-step' },
+          { value: `${a} + ${d}`, misconception: 'one-step-only' },
+        ],
+        askBoth(ctx, item),
+      ),
     numberStep(askBoth(ctx, item), a + b),
   );
   return reasoningItem('wp-more-less-then-total', tier, story, steps, [b, a + b]);

@@ -1,6 +1,6 @@
 // Texts of reasoning items for 7-9 year olds (vi source, en mirror). Generators only name keys.
 // Word-problem context strings live in word-problem-context-strings.ts and are spread in.
-import { defineStrings } from '../i18n/i18n';
+import { defineStrings, getLanguage } from '../i18n/i18n';
 import { reasoningFormatStrings } from './reasoning-format-strings';
 import { REASONING_EXTRA_EN, REASONING_EXTRA_VI } from './reasoning-strings-extra';
 import type { PromptRef } from './reasoning-types';
@@ -143,8 +143,8 @@ const en: Record<keyof typeof vi, string> = {
   pickExpr: 'Which calculation solves it?',
   askUnit: 'First, how many {item} are in one box?',
   askTotal: 'So how many {item} are in {m} such boxes?',
-  askTimes: 'How many times as many {item} does the big basket have?',
-  askMore: 'How many more {item} does the big basket have?',
+  askTimes: 'How many times as many {item} does the big basket have as the small one?',
+  askMore: 'How many more {item} does the big basket have than the small one?',
   askBoxes: 'How many full boxes at most?',
   askLeft: 'How many {item} are left over?',
   askLeftCheck: 'How many {item} are left over? Remember: the remainder must be less than {per}.',
@@ -194,5 +194,17 @@ export function renderPrompt(prompt: PromptRef): string {
       typeof value === 'string' && value.startsWith('i:')
         ? rs(`item_${value.slice(2)}` as Key)
         : value;
-  return rs(prompt.key as Key, params);
+  const shown = rs(prompt.key as Key, params);
+  // pickExpr with a goal: state the final question first ("Hỏi …? Bài này
+  // giải bằng phép tính nào?"), so the calculation has a stated destination.
+  const goalKey = prompt.params?.goalKey;
+  if (prompt.key !== 'pickExpr' || typeof goalKey !== 'string') return shown;
+  const goalParams: Record<string, string | number> = {};
+  for (const [name, value] of Object.entries(prompt.params ?? {}))
+    if (name.startsWith('g_')) goalParams[name.slice(2)] = value;
+  const goal = renderPrompt({ key: goalKey, params: goalParams })
+    .replace(/^Vậy /, 'Hỏi ')
+    .replace(/^So /, '');
+  const capital = getLanguage() === 'en' ? goal[0]?.toUpperCase() + goal.slice(1) : goal;
+  return `${capital} ${shown}`;
 }

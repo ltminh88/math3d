@@ -100,7 +100,7 @@ export const arithmeticExtraStrings = {
     wpDivPlates: '{name} has {a} {item}. {name} puts them equally on {b} plates.',
     askEachPlate: 'How many {item} are on each plate?',
     owner_mother: 'Mum',
-    wpDivGroups: '{name} has {a} {item}. {name} packs them into bags, with {b} {item} in each bag.',
+    wpDivGroups: '{name} has {a} {item}. {name} packs them into bags. Each bag holds up to {b} {item}.',
     askGroups: 'How many bags are needed at least to hold them all?',
     askFullGroups: 'How many bags are filled completely?',
     owner_library: 'The library',

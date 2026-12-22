@@ -53,7 +53,7 @@ function contrastStep(rng: Rng, asked: ContrastOp, a: number, n: number): Reason
   const label = (v: number) => ref('num', { n: v });
   return {
     kind: 'choice',
-    prompt: ref(ASK[asked], { n }),
+    prompt: ref(ASK[asked], { a, n }),
     options: optionsFrom(rng, values[asked], candidates, label),
   };
 }

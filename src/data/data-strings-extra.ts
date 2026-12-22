@@ -20,6 +20,8 @@ export const dataExtraStrings = {
     friend_chi: 'Chi',
     friend_dung: 'Dũng',
     tableStorySavings: 'Bảng ghi số tiền các bạn tiết kiệm được trong tuần (đơn vị: nghìn đồng).',
+    tableStoryFarmWeeks: 'Bảng ghi số con vật trang trại bán được trong hai tuần.',
+    tableStoryToysWeeks: 'Bảng ghi số đồ chơi cửa hàng bán được trong hai tuần.',
   },
   en: {
     tallyStoryVehicles:
@@ -41,5 +43,7 @@ export const dataExtraStrings = {
     friend_dung: 'Dũng',
     tableStorySavings:
       'The table shows how much money each friend saved in a week (unit: thousand dong).',
+    tableStoryFarmWeeks: 'The table shows how many animals the farm sold in two weeks.',
+    tableStoryToysWeeks: 'The table shows how many toys the shop sold in two weeks.',
   },
 };

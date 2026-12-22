@@ -186,3 +186,37 @@ describe('english wording carries no vietnamese', () => {
     expect(bad.slice(0, 5)).toEqual([]);
   });
 });
+
+describe('two-step word problems state the goal first', () => {
+  it('pickExpr repeats the final question before asking for the calculation', () => {
+    const skills = [
+      'wp-times-then-add',
+      'wp-divide-then-add',
+      'wp-more-less-then-total',
+      'wp-unit-then-times',
+      'wp-times-then-sub',
+      'wp-divide-then-sub',
+    ];
+    for (const lang of ['vi', 'en'] as const) {
+      setLanguage(lang);
+      const bad: string[] = [];
+      let checked = 0;
+      for (const { id, seed, item, render } of draws(['word-problem'], 40)) {
+        if (!skills.includes(id)) continue;
+        const steps = playableSteps(item);
+        const pick = steps.find((s) => s.prompt.key === 'pickExpr');
+        if (!pick) continue;
+        checked++;
+        const rawGoal = render(steps[steps.length - 1]?.prompt as never)
+          .replace(/^Vậy /, 'Hỏi ')
+          .replace(/^So /, '');
+        const goal = rawGoal[0]?.toUpperCase() + rawGoal.slice(1);
+        const shown = render(pick.prompt as never);
+        if (!shown.startsWith(goal)) bad.push(`${id} s${seed}: "${shown}" goal "${goal}"`);
+      }
+      expect(checked).toBeGreaterThan(20);
+      expect(bad.slice(0, 5)).toEqual([]);
+    }
+    setLanguage('vi');
+  });
+});

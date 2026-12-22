@@ -15,8 +15,13 @@ const WEEKS = ['l:week_last', 'l:week_this'] as const;
 
 /** The likes group with week rows is about joining over two weeks, not liking: its story says
  *  "tham gia", not "thích". */
-const twoWeekStory = (group: HeaderGroup): string =>
-  group === 'likes' ? 'tableStoryJoin' : TABLE_STORY[group];
+const TWO_WEEK_STORY: Partial<Record<HeaderGroup, string>> = {
+  likes: 'tableStoryJoin',
+  farm: 'tableStoryFarmWeeks',
+  toys: 'tableStoryToysWeeks',
+};
+
+const twoWeekStory = (group: HeaderGroup): string => TWO_WEEK_STORY[group] ?? TABLE_STORY[group];
 
 /** Tally: a strip of O (hit) / X (miss) marks — count the O's. */
 /** M2: a second situation — vehicles passing the school gate, not ball throws. */

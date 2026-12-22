@@ -79,11 +79,11 @@ export const arithmeticWordProblemStrings = {
     // Rice comes in batches ("đợt") and many books in lots ("lô"), not in sacks or crates.
     // The lots reach tens of thousands of books, more than a library holds, so a book
     // warehouse takes them in. A warehouse takes goods in ("nhập"); a school buys them.
-    wpMulThenSubRice: 'Kho nhập {n} đợt gạo, mỗi đợt {per} kg. Kho xuất đi {c} kg gạo.',
+    wpMulThenSubRice: 'Kho nhập {n} đợt gạo, mỗi đợt {per} kg. Kho xuất đi {c} kg gạo trong số đó.',
     wpMulThenSubBooks:
-      'Kho sách nhập {n} lô sách, mỗi lô có {per} quyển. Kho xuất đi {c} quyển sách.',
+      'Kho sách nhập {n} lô sách, mỗi lô có {per} quyển. Kho xuất đi {c} quyển trong số đó.',
     wpMulThenSubSchool:
-      'Trường mua {n} lô sách, mỗi lô có {per} quyển. Trường phát cho học sinh {c} quyển sách.',
+      'Trường mua {n} lô sách, mỗi lô có {per} quyển. Trường phát cho học sinh {c} quyển trong số đó.',
     wpDivShare: '{name} có {a} {item}. {name} chia đều cho {b} bạn.',
     wpDivBoxes: '{name} có {a} {item}. Mỗi hộp đựng được {b} {item}.',
     wpReduceTimes: 'Giảm {a} {unit} đi {b} lần thì được bao nhiêu {unit}?',
@@ -170,11 +170,11 @@ export const arithmeticWordProblemStrings = {
     wpMulTimesStudents:
       'School A has {a} students. School B has {b} times as many students as school A.',
     wpMulThenSubRice:
-      'The warehouse takes in {n} batches of rice, {per} kg each. The warehouse ships out {c} kg of rice.',
+      'The warehouse takes in {n} batches of rice, {per} kg each. The warehouse ships out {c} kg of that rice.',
     wpMulThenSubBooks:
-      'The book warehouse takes in {n} lots of books, {per} books each. The warehouse ships out {c} books.',
+      'The book warehouse takes in {n} lots of books, {per} books each. The warehouse ships out {c} of those books.',
     wpMulThenSubSchool:
-      'The school buys {n} lots of books, {per} books in each lot. The school gives {c} books to its students.',
+      'The school buys {n} lots of books, {per} books in each lot. The school gives {c} of those books to its students.',
     wpDivShare: '{name} has {a} {item}. {name} shares them equally among {b} friends.',
     wpDivBoxes: '{name} has {a} {item}. Each box holds {b} {item}.',
     wpReduceTimes: 'Reduce {a} {unit} by {b} times. How many {unit} is that?',
