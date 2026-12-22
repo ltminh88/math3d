@@ -223,7 +223,7 @@ describe('the third hint of a geometry question', () => {
 
 describe('the hints of a written calculation', () => {
   const rule = 'Có ngoặc thì tính trong ngoặc trước. Nhân, chia trước; cộng, trừ sau.';
-  const work = 'Tính phần làm trước rồi viết kết quả vào. Sau đó tính tiếp từ trái sang phải.';
+  const work = 'Tính phần làm trước, viết kết quả vào, rồi tính tiếp.';
 
   it('the second hint fits what is asked; working a value out keeps the order rule', () => {
     expect(hintsByForm(EXPRESSIONS, 2)).toEqual(

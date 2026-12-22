@@ -48,8 +48,7 @@ const define = (defineFn: typeof defineStrings) =>
       defRightAngle: 'Góc vuông vừa khít góc của ê-ke, dù hình có xoay nghiêng.',
       def_triangle: 'Hình tam giác có ba cạnh và ba góc.',
       def_quad: 'Hình tứ giác có bốn cạnh và bốn góc.',
-      def_rect:
-        'Hình chữ nhật có bốn góc vuông, hai cạnh dài bằng nhau và hai cạnh ngắn bằng nhau.',
+      def_rect: 'Hình chữ nhật có 4 góc vuông, hai cạnh dài bằng nhau, hai cạnh ngắn bằng nhau.',
       def_square: 'Hình vuông có bốn góc vuông và bốn cạnh dài bằng nhau.',
       defCount: 'Đếm các hình nhỏ trước, rồi đếm tiếp các hình ghép từ hai, ba hình nhỏ.',
       defCube: 'Khối lập phương có tất cả các cạnh dài bằng nhau.',
@@ -122,8 +121,7 @@ const define = (defineFn: typeof defineStrings) =>
       defRightAngle: 'A right angle fits the corner of the set square, even when it is turned.',
       def_triangle: 'A triangle has three sides and three angles.',
       def_quad: 'A quadrilateral has four sides and four angles.',
-      def_rect:
-        'A rectangle has four right angles, two equal long sides and two equal short sides.',
+      def_rect: 'A rectangle has 4 right angles, two equal long sides and two equal short sides.',
       def_square: 'A square has four right angles and four equal sides.',
       defCount: 'Count the small shapes first, then the shapes made of two or three small ones.',
       defCube: 'A cube has all its edges the same length.',
