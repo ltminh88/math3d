@@ -271,6 +271,7 @@ async function measurePool(page: Page, selector: string, pool: string[]): Promis
 }
 
 test('english answer text stays inside its button at phone sizes', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile-pixel', 'six phone sizes set here; one project');
   const press = presser(testInfo);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
