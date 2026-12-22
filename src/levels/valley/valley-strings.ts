@@ -115,8 +115,7 @@ const define = (defineFn: typeof defineStrings) =>
       next: 'Next stone',
       nextLast: 'Finish the garden',
       hint1: 'Look at the picture carefully and try again. You can do it!',
-      defMidpoint:
-        'M is the midpoint of segment AB when M is between A and B and AM is as long as MB.',
+      defMidpoint: 'M is the midpoint of AB when M is between A and B and AM = MB.',
       defCircle: 'A radius joins O to the circle. A diameter goes through O and is two radii.',
       defRightAngle: 'A right angle fits the corner of the set square, even when it is turned.',
       def_triangle: 'A triangle has three sides and three angles.',
