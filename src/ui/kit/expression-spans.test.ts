@@ -119,3 +119,23 @@ describe('splitExpressions with grouped and missing-digit numbers', () => {
     );
   });
 });
+
+describe('splitExpressions with comparison and blank boxes', () => {
+  it('keeps a comparison blank between its two sides', () => {
+    expect(exprs('Điền dấu thích hợp: 102 ☐ 944')).toEqual(['102 ☐ 944']);
+    expect(exprs('So sánh: 761 ☐ 200 + 50 + 4')).toEqual(['761 ☐ 200 + 50 + 4']);
+    expect(exprs('1 kg ☐ 750 g')).toEqual(['1 kg ☐ 750 g']);
+    expect(exprs('Đúng hay sai: 102 < 944 và 3 × 4 > 10.')).toEqual(['102 < 944', '3 × 4 > 10.']);
+  });
+
+  it('keeps an empty box or dots as an operand', () => {
+    expect(exprs('11 × □ = 55')).toEqual(['11 × □ = 55']);
+    expect(exprs('1 giờ = … phút')).toEqual(['1 giờ = … phút']);
+    expect(exprs('Điền số: □ + 24 = 60 nhé')).toEqual(['□ + 24 = 60']);
+  });
+
+  it('leaves a lone box and prose dots alone', () => {
+    expect(exprs('Điền vào ô ☐ cho đúng nhé.')).toEqual([]);
+    expect(exprs('Đồng hồ chỉ 7 giờ 30 phút.')).toEqual([]);
+  });
+});

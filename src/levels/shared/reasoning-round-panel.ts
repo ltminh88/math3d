@@ -144,7 +144,6 @@ export function mountReasoningRound(o: ReasoningRoundPanelOptions): ReasoningRou
   const hint = () => {
     if (!flow.canHint) return;
     hintArea.hidden = false;
-    hintArea.replaceChildren();
     setExpressionText(hintArea, flow.takeHint());
     hintButton.classList.remove('offer');
     hintButton.disabled = !flow.canHint;
