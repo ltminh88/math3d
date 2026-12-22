@@ -18,10 +18,12 @@ const CHAIN = [
 const SIZES = [
   [667, 375],
   [740, 360],
-  [360, 740],
   [844, 390],
+  [844, 340],
   [375, 667],
   [360, 740],
+  [360, 640],
+  [390, 664],
   [412, 839],
 ] as const;
 const failures: string[] = [];
@@ -80,7 +82,7 @@ async function measure(page: Page, region: string, label: string) {
     await page.setViewportSize({ width: w, height: h });
     await page.waitForTimeout(w > h && (region === 'valley' || region === 'city') ? 3600 : 250);
     const m = await page.evaluate(
-      ({ r, w, h }) => {
+      ({ r, w, h, label }) => {
         const panel = document.querySelector(`.${r}-panel`) as HTMLElement;
         const over = panel.scrollHeight - panel.clientHeight;
         const out: string[] = [];
@@ -175,6 +177,27 @@ async function measure(page: Page, region: string, label: string) {
               `prompt-clipped:${e.className.split(' ')[0]}:${e.scrollHeight}/${e.clientHeight}/${getComputedStyle(e).overflowY}`,
             );
         }
+        if (!label.includes('solved')) {
+          const must = panel.querySelectorAll<HTMLElement>(
+            '[class*="story"],[class*="prompt"],[class*="question"],svg,[class*="hint-button"]',
+          );
+          for (const e of must) {
+            if (e.hidden || !e.textContent?.trim()) continue;
+            const b = e.getBoundingClientRect();
+            if (getComputedStyle(e).display === 'none' || b.width === 0 || b.height === 0)
+              out.push(`hidden:${String(e.className).split(' ')[0]}`);
+            else if (b.bottom > h + 1 || b.top < -1)
+              out.push(`cut:${String(e.className).split(' ')[0]}`);
+          }
+        }
+        let minText = 0;
+        for (const t of panel.querySelectorAll('svg text')) {
+          const svg = t.closest('svg') as SVGSVGElement;
+          const vb = svg.viewBox?.baseVal;
+          const scale = vb?.width ? svg.getBoundingClientRect().width / vb.width : 1;
+          const fs = Number.parseFloat(getComputedStyle(t).fontSize) * scale;
+          if (fs > 0 && (minText === 0 || fs < minText)) minText = fs;
+        }
         const small = [...panel.querySelectorAll('button')]
           .filter(
             (b) =>
@@ -189,10 +212,11 @@ async function measure(page: Page, region: string, label: string) {
             (b) =>
               `${b.className}:${Math.round(b.getBoundingClientRect().width)}x${Math.round(b.getBoundingClientRect().height)}`,
           );
-        return { over, out, small };
+        return { over, out, small, minText };
       },
-      { r: region, w, h },
+      { r: region, w, h, label },
     );
+    if (m.minText) console.log(`mintext ${region} ${label} ${w}x${h} ${m.minText.toFixed(1)}`);
     if (m.over > 1 || m.out.length || m.small.length)
       failures.push(
         `${region} ${label} ${w}x${h} over=${m.over} ${m.out.join(' ')} small=${m.small.join(',')}`,
@@ -201,18 +225,23 @@ async function measure(page: Page, region: string, label: string) {
   await page.setViewportSize({ width: 412, height: 839 });
   await page.waitForTimeout(120);
 }
-async function shots(page: Page, region: string) {
-  if (!shotInfo || !['garden', 'market', 'workshop', 'valley', 'city', 'field'].includes(region))
-    return;
-  for (const [w, h] of [
-    [667, 375],
-    [360, 640],
-    [740, 360],
-    [360, 740],
-  ] as const) {
+const shotDone = new Set<string>();
+async function shots(page: Page, region: string, tag = 'hint') {
+  if (!shotInfo || !['valley', 'city', 'tower', 'workshop', 'field'].includes(region)) return;
+  const key = `${region}-${tag}`;
+  if (shotDone.has(key)) return;
+  shotDone.add(key);
+  const sizes =
+    region === 'field'
+      ? ([[360, 740]] as const)
+      : ([
+          [740, 360],
+          [667, 375],
+        ] as const);
+  for (const [w, h] of sizes) {
     await page.setViewportSize({ width: w, height: h });
-    await page.waitForTimeout(150);
-    await page.screenshot({ path: shotInfo.outputPath(`${region}-${w}x${h}.png`) });
+    await page.waitForTimeout(w > h && (region === 'valley' || region === 'city') ? 3600 : 200);
+    await page.screenshot({ path: shotInfo.outputPath(`${region}-${tag}-${w}x${h}.png`) });
   }
   await page.setViewportSize({ width: 412, height: 839 });
   await page.waitForTimeout(120);
@@ -233,7 +262,9 @@ async function hints(page: Page, region: string, label: string) {
     if (!(await btn.isEnabled().catch(() => false))) break;
     await press(btn).catch(() => {});
     await measure(page, region, `${label}-rung${rung}`);
-    if (rung === 1) await shots(page, region);
+    if (rung === 1)
+      await shots(page, region, label.includes('hintonly') ? 'hintonly' : 'wrong-hint1');
+    if (rung === 4) await shots(page, region, 'allhints');
   }
 }
 async function enter(page: Page, region: string) {
@@ -279,9 +310,10 @@ async function giveStep(page: Page, region: string, e: Step, right: boolean) {
   if (e.kind === 'choice') {
     const choiceBtns = card.locator('.kit-choices button, .tower-choices button');
     if (typeof e.index === 'number' && (await choiceBtns.count()) > e.index) {
-      await press(choiceBtns.nth(right ? e.index : e.index === 0 ? 1 : 0)).catch(async () => {
+      const idx = right ? e.index : e.index === 0 ? 1 : 0;
+      await press(choiceBtns.nth(idx)).catch(async () => {
         await blur(page);
-        await page.keyboard.press(String((right ? e.index : e.index === 0 ? 1 : 0) + 1));
+        await page.keyboard.press(String(idx + 1));
       });
     } else if (typeof e.index === 'number' && e.index >= 0) {
       await blur(page);
@@ -376,6 +408,7 @@ for (const region of CHAIN) {
     shotInfo = testInfo;
     failures.length = 0;
     await enter(page, region);
+    await shots(page, region, 'asking');
     for (let round = 0; round < 10; round++) {
       const s0 = await state(page, region);
       if (!s0 || s0.done) break;
@@ -593,8 +626,7 @@ for (const region of CHAIN) {
         if (!e) break;
         const totalSteps = typeof s.steps === 'number' ? s.steps : null;
         const isLast = totalSteps !== null && s.stepIndex === totalSteps - 1;
-        const family = region === 'tower' && (s0.format === 'family' || s.format === 'family');
-        if ((first || isLast) && !family) {
+        if (first || isLast) {
           await hints(page, region, `${label}-s${s.stepIndex ?? 0}-hintonly`);
           await giveStep(page, region, e, false);
           await measure(page, region, `${label}-s${s.stepIndex ?? 0}-wrong`);

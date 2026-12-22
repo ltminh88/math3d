@@ -12,9 +12,6 @@ const SHEETS = [
 ];
 const GATES = ['.hint-area:not([hidden])', '.feedback:not(:empty)', '-next'];
 const EXCEPTIONS: Record<string, string> = {
-  // The pad column split is the one asking layout change allowed.
-  '.level-layer :is( .forest-panel, .tower-panel, .garden-panel, .workshop-panel, .cave-panel, .market-panel, .numberfort-panel )':
-    'pad column split while asking',
   // Zoom buttons must clear the guide before any hint opens.
   '.level-layer:has(:is(.garden-panel, .numberfort-panel)) .level-zoom':
     'zoom clear of guide while asking',
@@ -73,6 +70,31 @@ function selectorsOf(css: string): string[] {
   return found;
 }
 
+/** Gated outside any :is()/:where(), or every member inside them gated. */
+function isGated(selector: string): boolean {
+  let rest = '';
+  const members: string[] = [];
+  for (let i = 0; i < selector.length; i++) {
+    const m = selector.slice(i).match(/^:(?:is|where)\(/);
+    if (!m) {
+      rest += selector[i];
+      continue;
+    }
+    let depth = 1;
+    let j = i + m[0].length;
+    const start = j;
+    while (depth && j < selector.length) {
+      if (selector[j] === '(') depth += 1;
+      if (selector[j] === ')') depth -= 1;
+      j += 1;
+    }
+    members.push(...splitSelectorList(selector.slice(start, j - 1)));
+    i = j - 1;
+  }
+  if (GATES.some((gate) => rest.includes(gate))) return true;
+  return members.length > 0 && members.every((member) => isGated(member));
+}
+
 describe('hint-rungs stylesheets', () => {
   it('reads real rules from each sheet', () => {
     for (const sheet of SHEETS) {
@@ -85,13 +107,17 @@ describe('hint-rungs stylesheets', () => {
     ]);
   });
 
+  it('a gate on one :is() member does not gate the others', () => {
+    expect(isGated(':is(.a, .b:has(.hint-area:not([hidden])))')).toBe(false);
+    expect(isGated(':is(.a, .b):has(.hint-area:not([hidden]))')).toBe(true);
+  });
+
   it('only shrink once a hint, feedback or next button shows', () => {
     const strays: string[] = [];
     for (const sheet of SHEETS) {
       const css = readFileSync(new URL(`./${sheet}`, import.meta.url), 'utf8');
       for (const selector of selectorsOf(css))
-        if (!GATES.some((gate) => selector.includes(gate)) && !(selector in EXCEPTIONS))
-          strays.push(`${sheet}: ${selector}`);
+        if (!isGated(selector) && !(selector in EXCEPTIONS)) strays.push(`${sheet}: ${selector}`);
     }
     expect(strays).toEqual([]);
   });

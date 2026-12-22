@@ -9,7 +9,9 @@
     max-height: 90px;
   }
   .level-layer:has(.hint-area:not([hidden]), .feedback:not(:empty)) .workshop-grid__title {
-    display: none;
+    font-size: 13px;
+    line-height: 1.2;
+    margin: 0;
   }
   .level-layer:has(.hint-area:not([hidden]), .feedback:not(:empty)) .workshop-grid {
     gap: 2px;
@@ -23,7 +25,8 @@
     font-size: 13px;
   }
   .level-layer .workshop-panel:has(.hint-area:not([hidden])) .workshop-walk {
-    display: none;
+    font-size: 13px;
+    line-height: 1.2;
   }
   .level-layer:has(.hint-area:not([hidden]), .feedback:not(:empty)) .workshop-station {
     font-size: 14px;
@@ -67,7 +70,9 @@
     font-size: 16px;
   }
   .level-layer .field-panel:has(.field-next:not([hidden])) .field-prompt {
-    display: none;
+    font-size: 14px;
+    line-height: 1.2;
+    margin: 0;
   }
   .level-layer .field-panel:has(.feedback:not(:empty)) .field-answers .answer {
     min-height: 44px;
@@ -77,12 +82,28 @@
     row-gap: 2px;
   }
   .level-layer .workshop-panel:has(.feedback:not(:empty)) .workshop-station {
-    display: none;
+    font-size: 13px;
+    line-height: 1.2;
+    margin: 0;
   }
-}
-@media (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
-  .level-layer .workshop-panel:has(.feedback:not(:empty)) .workshop-station {
-    display: none;
+  .level-layer
+    :is(.market-panel, .cave-panel, .garden-panel, .numberfort-panel):has(
+      .hint-area:not([hidden]),
+      .feedback:not(:empty)
+    ) {
+    padding-block: 2px;
+    row-gap: 2px;
+    & :is(.market-scene, .numberfort-scene) svg {
+      max-height: 48px;
+    }
+    & .kit-pad__display {
+      min-height: 32px;
+      line-height: 32px;
+    }
+  }
+  .level-layer .field-panel:has(.feedback:not(:empty)) .field-prompt {
+    align-self: start;
+    height: auto;
   }
 }
 @media (max-height: 520px) and (max-width: 1000px),
@@ -113,7 +134,9 @@
     grid-template-columns: repeat(3, 44px);
   }
   .level-layer .city-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) .city-count {
-    display: none;
+    font-size: 13px;
+    line-height: 1.2;
+    margin: 0;
   }
   .level-layer .field-panel:has(.feedback:not(:empty)) .field-tools {
     margin: 0;
@@ -139,30 +162,6 @@
     gap: 4px;
     align-items: start;
   }
-}
-@media (max-height: 520px) and (max-width: 1000px) {
-  .level-layer
-    :is(.market-panel, .cave-panel, .garden-panel, .numberfort-panel):has(
-      .hint-area:not([hidden]),
-      .feedback:not(:empty)
-    ) {
-    padding-block: 2px;
-    row-gap: 2px;
-    & :is(.market-scene, .numberfort-scene) svg {
-      max-height: 48px;
-    }
-    & .kit-pad__display {
-      min-height: 32px;
-      line-height: 32px;
-    }
-  }
-  .level-layer .field-panel:has(.feedback:not(:empty)) .field-prompt {
-    align-self: start;
-    height: auto;
-  }
-}
-@media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
   .level-layer
     :is(.valley-panel, .field-panel):has(.hint-area:not([hidden]), .feedback:not(:empty))
     :is(.valley-story, .field-prompt) {

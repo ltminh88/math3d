@@ -1,5 +1,25 @@
 /* Phone landscape hint rungs, per-screen parts: city, field, scenes and
    workshop. Common rules live in math-panel-hint-rungs.css. */
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .workshop-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) {
+    padding-block: 2px;
+    row-gap: 2px;
+    & .workshop-title {
+      font-size: 13px;
+      line-height: 1.2;
+      margin: 0;
+    }
+  }
+  .level-layer .field-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) {
+    padding-block: 2px;
+    row-gap: 2px;
+    & .field-tool:first-child {
+      min-width: 44px;
+      padding-inline: 2px;
+    }
+  }
+}
 @media (max-height: 520px) and (max-width: 1000px) {
   /* City keeps its dock width and columns (the house badges sit left of it);
      choices sit two across so the card leaves room for the spanned hint. */
@@ -51,8 +71,15 @@
   }
   .level-layer:has(.hint-area:not([hidden]), .feedback:not(:empty))
     .field-panel:has(.hint-area:not([hidden]))
-    :is(.field-tip, .field-eyebrow, .field-dots) {
+    :is(.field-tip, .field-dots) {
     display: none;
+  }
+  .level-layer:has(.hint-area:not([hidden]), .feedback:not(:empty))
+    .field-panel:has(.hint-area:not([hidden]))
+    .field-eyebrow {
+    font-size: 13px;
+    line-height: 1.2;
+    margin: 0;
   }
   .level-layer:has(.hint-area:not([hidden]), .feedback:not(:empty)) .field-prompt {
     font-size: 16px;
@@ -99,25 +126,6 @@
     .kit-step-card__story {
     font-size: 14px;
   }
-}
-@media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
-  .level-layer .workshop-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) {
-    padding-block: 2px;
-    row-gap: 2px;
-    & .workshop-title {
-      display: none;
-    }
-  }
-  .level-layer .field-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) {
-    padding-block: 2px;
-    row-gap: 2px;
-    & .field-tool:first-child {
-      display: none;
-    }
-  }
-}
-@media (max-height: 520px) and (max-width: 1000px) {
   .level-layer
     :is(.tower-panel, .valley-panel, .field-panel):has(
       .hint-area:not([hidden]),
@@ -133,10 +141,12 @@
       line-height: 30px;
     }
   }
-}
-@media (max-height: 520px) and (max-width: 1000px) {
   .level-layer .tower-panel:has(.feedback:not(:empty)) .tower-prompt {
-    display: none;
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .level-layer .valley-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) svg {
     max-height: 56px;
@@ -154,8 +164,6 @@
       min-height: 44px;
     }
   }
-}
-@media (max-height: 520px) and (max-width: 1000px) {
   .level-layer .valley-panel:has(.feedback:not(:empty)) svg {
     max-height: 40px;
   }
