@@ -67,6 +67,13 @@ export default defineConfig({
       testIgnore: VIEWPORT_INDEPENDENT,
       use: { ...tablet(devices['iPad Pro 11 landscape']), launchOptions: { args: webglArgs } },
     },
+    // Safari's own engine, for the few specs about what Chrome cannot show (the children play
+    // on iPads). It needs `npx playwright install webkit`.
+    {
+      name: 'ipad-safari',
+      testMatch: /-in-safari\.spec\.ts$/,
+      use: { ...devices['iPad Pro 11 landscape'], launchOptions: { args: [] } },
+    },
   ],
   webServer: {
     command: `npm run build:test && npm run preview -- --port ${port} --strictPort`,
