@@ -1,5 +1,6 @@
 // Renders a measurement prompt; shared labels (units, numbers, letters) fall
-// back to geometry. Two labels carry Vietnamese text as data (the weekday on a
+// back to geometry. Numbers from 1000 up are grouped the textbook way
+// ("1 000 g") at this one place, story, question and options alike. Two labels carry Vietnamese text as data (the weekday on a
 // temperature option, the read-aloud area in words), so the English screen
 // translates those values here instead of showing them as drawn.
 import {
@@ -10,6 +11,7 @@ import {
 import { getLanguage } from '../i18n/i18n';
 import { numberToEnglishWords } from '../numbers/number-words-en';
 import { numberToVietnameseWords } from '../numbers/number-words-vi';
+import { formatDigitRuns } from '../numbers/numbers-format';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { withBlankUnit } from './length-strings';
 import { MEASUREMENT_KEYS, measurementStrings } from './measurement-string-table';
@@ -30,7 +32,7 @@ export const renderMeasurementPrompt = (prompt: PromptRef): string => {
     const day = DAY_EN[String(prompt.params?.l)];
     if (day) return day;
   }
-  if (!(prompt.key in MEASUREMENT_KEYS)) return renderGeometryPrompt(prompt);
+  if (!(prompt.key in MEASUREMENT_KEYS)) return formatDigitRuns(renderGeometryPrompt(prompt));
   let shown = withBlankUnit(prompt);
   const w = shown.params?.w;
   if (getLanguage() === 'en' && typeof w === 'string') {
@@ -46,5 +48,5 @@ export const renderMeasurementPrompt = (prompt: PromptRef): string => {
       };
     }
   }
-  return renderPromptWith(measurementStrings as Translator, shown);
+  return formatDigitRuns(renderPromptWith(measurementStrings as Translator, shown));
 };
