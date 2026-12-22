@@ -98,6 +98,8 @@ export type Misconception =
   | 'unit-factor'
   | 'dm-skipped'
   | 'mixed-concat'
+  | 'mixed-swap-parts'
+  | 'mixed-place-value'
   | 'mixed-drop-big'
   // Table facts (Math plan Phase 8: src/arithmetic table-* generators)
   | 'zero-rule'

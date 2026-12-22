@@ -45,7 +45,13 @@ export function pickContrastPair(rng: Rng, factors: readonly number[]): [number,
   return [12, 3];
 }
 
-function contrastStep(rng: Rng, asked: ContrastOp, a: number, n: number): ReasoningStep {
+function contrastStep(
+  rng: Rng,
+  asked: ContrastOp,
+  a: number,
+  n: number,
+  again: boolean,
+): ReasoningStep {
   const values = contrastValues(a, n);
   const candidates: Candidate<number>[] = (Object.keys(values) as ContrastOp[])
     .filter((op) => op !== asked)
@@ -53,7 +59,7 @@ function contrastStep(rng: Rng, asked: ContrastOp, a: number, n: number): Reason
   const label = (v: number) => ref('num', { n: v });
   return {
     kind: 'choice',
-    prompt: ref(ASK[asked], { n }),
+    prompt: ref(ASK[asked], again ? { a, n, again: 1 } : { a, n }),
     options: optionsFrom(rng, values[asked], candidates, label),
   };
 }
@@ -66,5 +72,5 @@ export function contrastSteps(
   n: number,
 ): ReasoningStep[] {
   const order = rng() < 0.5 ? pair : ([pair[1], pair[0]] as const);
-  return order.map((op) => contrastStep(rng, op, a, n));
+  return order.map((op, i) => contrastStep(rng, op, a, n, i === 1));
 }

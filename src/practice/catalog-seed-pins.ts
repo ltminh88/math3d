@@ -1,3 +1,7 @@
+// Re-pinned for question wording: the six wp skills state their goal in the pickExpr
+// step, the 24-hour clock questions ask for the 24-hour time, the farm/toys tables
+// say two weeks, and meas-len-mixed wrong options are written forms with meaningful
+// wrong ideas first; the numbers and answers are the same.
 // Re-pinned for the two-week table: table-read tells its activities table with week rows as
 // children joining, as table-sums does; the numbers, the questions and the options are the same.
 // Re-pinned for story questions: unknown-add-sub-wp and unknown-mul-div-wp end with the question
@@ -50,10 +54,10 @@
 // Re-pinned for crate fruit: compare crates name fruit only, never a ball
 // (wp-times-compare, wp-difference-compare).
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
-  'wp-times-then-add': 'ddcdb92f',
-  'wp-divide-then-add': '6198fdd2', // owner-range table: named child holds at most 40
-  'wp-more-less-then-total': '417543fd', // owner-range table: named child holds at most 40
-  'wp-unit-then-times': 'c6a56ccf',
+  'wp-times-then-add': 'e7e3cc41',
+  'wp-divide-then-add': 'b0205115', // owner-range table: named child holds at most 40
+  'wp-more-less-then-total': '6751f339', // owner-range table: named child holds at most 40
+  'wp-unit-then-times': 'ec584cc1',
   'wp-times-compare': 'dbf66d35',
   'div-rem-floor': '2b983491',
   'div-rem-ceil': 'ffa10b48',
@@ -92,8 +96,8 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'unknown-add-sub-wp': '7574e0c7',
   'unknown-mul-div-wp': '2ca4eeef',
   'geo-midpoint-length': '5cfe02cf',
-  'wp-times-then-sub': 'd8f6b49e', // owner-range table: named child holds at most 40
-  'wp-divide-then-sub': '7036a8be', // owner-range table: named child holds at most 40
+  'wp-times-then-sub': '231df917', // owner-range table: named child holds at most 40
+  'wp-divide-then-sub': '21f0580b', // owner-range table: named child holds at most 40
   'meas-gram-calc': '4fbf7b0e',
   'meas-ml-calc': 'f6a8f7fe',
   'meas-temperature-compare': 'cb2b33e3',
@@ -129,10 +133,10 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'clock-read-hour-half': 'ddaf8034',
   'clock-read-5min': 'db36d9a0',
   'clock-read-minute': 'ab62a170',
-  'clock-sang-chieu-24h': '89ed0282',
+  'clock-sang-chieu-24h': '382b2c9a',
   'clock-elapsed-minutes': 'd7a32525',
   'times-order-digital': '39f989ab',
-  'roman-clock-hour': '78e66463',
+  'roman-clock-hour': '4db9905f',
   'months-days-count': 'bbf969bd',
   'calendar-weekday': '6dbbc441',
   'calendar-days-between': 'c74d5870',
@@ -145,9 +149,9 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'money-pick-notes': '9f88a31a',
   'money-wp': '2968900a',
   'tally-count': '4389259d',
-  'table-read': '2ca6e5df', // savings money context (thousands of đồng)
+  'table-read': '441ae0e0', // savings money context (thousands of đồng)
   'table-max-min': '284c89cd',
-  'table-sums': '590339d6', // savings money context (thousands of đồng)
+  'table-sums': 'ec73e26d', // savings money context (thousands of đồng)
   'table-fill-missing': 'f1a4d9bb',
   'chance-bag': '3f4304c4',
   'chance-dice': '952af86f',
@@ -157,7 +161,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'meas-len-compare': '86f46f77',
   'meas-len-order': 'e84b7a4c',
   'meas-len-choose-unit': 'fff45042',
-  'meas-len-mixed': '3b9b3c9f',
+  'meas-len-mixed': 'b701dfd3',
   'meas-len-add-sub': 'ada2cf11',
   'geo-polyline-length': '57d11491',
   'geo-collinear': '20c45f17',
