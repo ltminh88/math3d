@@ -102,11 +102,14 @@ test('portrait phone and desktop keep the regular field panel layout', async ({ 
   expect(Math.round(839 - portrait.y - portrait.height)).toBe(12);
 
   await enterField(page, 1280, 720);
+  await page.locator('.field-speech').evaluate(async (el) => {
+    await Promise.all(el.getAnimations().map((pop) => pop.finished));
+  });
   const desktop = await page.locator('.field-panel').boundingBox();
   const speech = await page.locator('.field-speech').boundingBox();
   if (!desktop || !speech) throw new Error('panel or speech box missing');
   expect(Math.round(desktop.width)).toBe(360);
   expect(Math.round(1280 - desktop.x - desktop.width)).toBe(16);
   expect(Math.round(desktop.y)).toBe(16);
-  expect(Math.round(speech.width)).toBe(504);
+  expect(Math.round(speech.width)).toBe(520);
 });

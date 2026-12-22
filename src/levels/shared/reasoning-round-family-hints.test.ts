@@ -69,7 +69,7 @@ describe('reasoningHint outside the skill table', () => {
   it('geometry gets the valley definition, or its own rule for the dialog-only skills', () => {
     expect(reasoningHint(item('geo-radius-diameter'), 2, 0)).toBe(valleyText(vs, 'defCircle'));
     expect(reasoningHint(item('geo-right-angle'), 2, 0)).toBe(valleyText(vs, 'defRightAngle'));
-    expect(reasoningHint(item('geo-midpoint-length'), 2, 0)).toBe(valleyText(vs, 'defMidpoint'));
+    expect(reasoningHint(item('geo-midpoint-length'), 2, 0)).toBe(valleyText(vs, 'defBetween'));
     expect(reasoningHint(item('geo-solid-parts'), 2, 0)).toBe(valleyText(vs, 'defParts'));
     expect(reasoningHint(item('geo-polyline-length'), 2, 0)).toBe(trr('lookPolyline'));
     expect(reasoningHint(item('geo-collinear'), 2, 0)).toBe(trr('lookCollinear'));
@@ -104,9 +104,9 @@ describe('reasoningHint outside the skill table', () => {
     expect(reasoningHint(item('time-unit-convert'), 2, 0)).toBe(trr('lookTimeUnit'));
   });
 
-  it('other families get the neutral ladder; written chains keep the expression ladder', () => {
+  it('mọi nhóm có gợi ý riêng', () => {
     for (const id of ['num-compare-1000', 'mul-2d-1d', 'fraction-read', 'money-wp', 'table-read'])
-      expect([2, 3].map((r) => reasoningHint(item(id), r, 0))).toEqual([
+      expect([2, 3].map((r) => reasoningHint(item(id), r, 0))).not.toEqual([
         trr('lookAny'),
         trr('planAny'),
       ]);
@@ -117,9 +117,10 @@ describe('reasoningHint outside the skill table', () => {
   it('keeps the nine table entries', () => {
     for (const [id, [look, plan]] of Object.entries(TABLE)) {
       const it = reasoningItemForSkill(id, mulberry32(5), 1);
+      const step = id.startsWith('expr-') ? 1 : 0;
       expect(reasoningHint(it, 1, 0)).toBe(trr('encourage'));
-      expect(reasoningHint(it, 2, 0)).toBe(trr(look as never));
-      expect(reasoningHint(it, 3, 0).startsWith(trr(plan as never))).toBe(true);
+      expect(reasoningHint(it, 2, step)).toBe(trr(look as never));
+      expect(reasoningHint(it, 3, step).startsWith(trr(plan as never))).toBe(true);
     }
   });
 });

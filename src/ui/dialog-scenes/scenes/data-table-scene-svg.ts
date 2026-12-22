@@ -20,9 +20,28 @@ export function headerText(hRef: string): string {
 
 const COL_W = 84;
 const ROW_H = 40;
-const LABEL_W = 80;
+const LABEL_W = 84;
+/** The longest label that fits one line of a cell; "Tuần trước" and "Whole class" do not. */
+const LINE_CHARS = 9;
+const LINE_H = 16;
 
 const isNumberRef = (hRef: string): boolean => hRef.startsWith('n:');
+
+/** The label, cut in two where its longer line is shortest when it does not fit the cell. */
+function labelLines(text: string): readonly string[] {
+  if (text.length <= LINE_CHARS) return [text];
+  const cuts = [...text.matchAll(/ /g)].map(({ index }) => index);
+  const longerLine = (cut: number): number => Math.max(cut, text.length - cut - 1);
+  const best = cuts.reduce((a, b) => (longerLine(b) < longerLine(a) ? b : a), text.length);
+  return [text.slice(0, best), text.slice(best + 1)].filter((line) => line !== '');
+}
+
+/** A header or row label centred on (x, y), on one or two lines. */
+function cellLabel(x: number, y: number, text: string): SVGElement[] {
+  const lines = labelLines(text);
+  const top = y - ((lines.length - 1) * LINE_H) / 2;
+  return lines.map((line, i) => dsLabel(x, top + i * LINE_H, line));
+}
 
 function renderTable(scene: DataTableScene): SVGElement {
   const cols = scene.headers.length;
@@ -44,7 +63,7 @@ function renderTable(scene: DataTableScene): SVGElement {
     const x = labelW + c * COL_W;
     svg.append(
       svgEl('rect', { x, y: 0, width: COL_W - 2, height: ROW_H - 2, class: 'ds-table-head' }),
-      dsLabel(x + COL_W / 2, ROW_H / 2, headerText(h)),
+      ...cellLabel(x + COL_W / 2, ROW_H / 2, headerText(h)),
     );
   });
   scene.rows.forEach((row, r) => {
@@ -53,7 +72,7 @@ function renderTable(scene: DataTableScene): SVGElement {
       const label = (scene.rowLabels as readonly string[])[r] as string;
       svg.append(
         svgEl('rect', { x: 0, y, width: LABEL_W - 2, height: ROW_H - 2, class: 'ds-table-head' }),
-        dsLabel(LABEL_W / 2, y + ROW_H / 2, headerText(label)),
+        ...cellLabel(LABEL_W / 2, y + ROW_H / 2, headerText(label)),
       );
     }
     row.forEach((cell, c) => {

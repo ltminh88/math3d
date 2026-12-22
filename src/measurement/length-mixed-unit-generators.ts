@@ -101,15 +101,32 @@ export const measLenMixed = (rng: Rng, tier: SkillTier, ladder: number): LengthI
     : ref('lenMixedFromSingle', fromNums);
   const correctPair = { big: m.big, small: m.small };
   const wrongPairs: { pair: { big: number; small: number }; bug: Misconception }[] = [];
-  const factor = bugMixedPair('unit-factor', mixedMm(m), m.bigUnit, m.smallUnit);
-  if (factor) wrongPairs.push({ pair: factor, bug: 'unit-factor' });
-  const ignored = bugMixedPair('ignore-unit', mixedMm(m), m.bigUnit, m.smallUnit);
-  if (ignored) wrongPairs.push({ pair: ignored, bug: 'ignore-unit' });
-  if (wrongPairs.length < 2) {
-    // Near miss: one step off in the small part (or the big part when it is 1).
-    const near = m.small > 1 ? { ...m, small: m.small - 1 } : { ...m, big: m.big + 1 };
-    wrongPairs.push({ pair: { big: near.big, small: near.small }, bug: 'near-miss' });
-  }
+  // Only forms a child writes: both parts at least 1, the small part under the
+  // factor ("6 dm 10 cm" is not one) and a dm/cm big part under 10
+  // ("10 dm 5 cm" is not one). A "0 m 109 cm" option would equal the answer.
+  const step = MM_PER_UNIT[m.bigUnit] / MM_PER_UNIT[m.smallUnit];
+  const writable = (pair: { big: number; small: number }): boolean =>
+    pair.big >= 1 &&
+    pair.small >= 1 &&
+    pair.small < step &&
+    (m.bigUnit === 'm' || pair.big < 10) &&
+    mixedToMm(pair.big, m.bigUnit, pair.small, m.smallUnit) !== mixedMm(m);
+  const addPair = (pair: { big: number; small: number } | null, bug: Misconception) => {
+    if (!pair || wrongPairs.length >= 3 || !writable(pair)) return;
+    if (wrongPairs.some((w) => w.pair.big === pair.big && w.pair.small === pair.small)) return;
+    wrongPairs.push({ pair, bug });
+  };
+  // Meaningful wrong ideas first, so the child cannot pick by the digits alone
+  // ("35" -> "3 cm 5 mm"): swapped parts, the small part in tens, one factor step.
+  for (const bug of ['mixed-swap-parts', 'mixed-place-value', 'unit-factor'] as const)
+    addPair(bugMixedPair(bug, mixedMm(m), m.bigUnit, m.smallUnit), bug);
+  const nearPairs = [
+    { big: m.big + 1, small: m.small },
+    { big: m.big, small: m.small + 1 },
+    { big: m.big, small: m.small - 1 },
+    { big: m.big - 1, small: m.small },
+  ];
+  for (const pair of nearPairs) addPair(pair, 'near-miss');
   const seen = new Set<string>([formatMixed(m.big, m.bigUnit, m.small, m.smallUnit)]);
   const candidates: Candidate<{ big: number; small: number }>[] = [];
   for (const w of wrongPairs) {

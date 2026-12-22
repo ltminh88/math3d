@@ -1,5 +1,69 @@
 # Project changelog
 
+## 2026-12-23 — Coloured answer buttons, complete questions, readable cards
+
+- Answer buttons and number keys in daily practice, lessons and challenges look like the
+  coloured pads of the maths levels instead of the browser's grey buttons. Their size is
+  unchanged.
+- A sum with a missing digit keeps every zero: "?0 993" was shown as "?993" and could not be
+  solved. Sums and big numbers are never broken over two lines.
+- The hardest two-step word problems say what to find before asking which calculation fits.
+  Writing 109 cm as metres and centimetres no longer offers "0 m 109 cm" as a wrong answer.
+  24-hour clock, two-week table and temperature questions say exactly what is asked, and
+  English questions contain no Vietnamese words.
+- In the practice dialog a question's number stands beside its question, answers keep the
+  full width, and the first line stays clear of the close button.
+- The cards in Hang Đố Vui are readable over the dark scene (at least 4.5 : 1), long row names
+  stay inside their table cell, and the numbers on the balance weights no longer overlap.
+
+## 2026-12-23 — Hints for measuring, geometry and time
+
+- Measuring, geometry, expression, written-calculation, clock and calendar questions no longer
+  share a neutral second and third hint. Each form of question has its own rule and next step,
+  in Vietnamese and English, on two short lines.
+- Thung Lũng Hình Học: when M is not the middle of AB, the round no longer calls it the middle.
+  M is on the board from the start and the hint uses the two-part rule.
+- English calendar questions say 2nd and 21st.
+
+## 2026-12-23 — Levels stay clear of a notch and of iPad buttons
+
+- On a phone with a notch held sideways, the guide, the zoom buttons, the progress card and the
+  question panel of every maths level stay clear of the notch.
+- On iPads held upright the guide cards no longer lie under buttons, and the zoom buttons no
+  longer cover the progress dots.
+- The square-counting question no longer scrolls on a 10.2-inch iPad.
+
+## 2026-12-22 — Hints and explanations that fit the question on screen
+
+- Hints: 92 maths skills had one hint for every kind of question. Number, calculation,
+  fraction, money, chance, table, time and unknown-number questions now get the rule of the
+  question on screen, in Vietnamese and English. The forest no longer asks to count fruit that
+  is not in the picture.
+- A hint leaves with the step it belongs to, and the next step gets its own.
+- Wrong answers: the explanation uses the sign of the question, never shows a hidden digit or
+  the answer, and fifteen sentences were rewritten in Vietnamese and English. Typing the whole
+  sum where one digit is asked now says to write only the last digit and carry.
+- Word problems about an unknown number end with the question the story asks ("Lúc đầu Trang có
+  bao nhiêu cái kẹo?"), and the books table asks about groups at every level.
+- Clock questions name the right part of the day: 1 to 6 giờ chiều, 7 to 11 giờ tối.
+
+## 2026-12-22 — More exercises fit phones and iPads without scrolling
+
+- The challenge that closes a level fits phones and tablets, and stays clear of a notch. On a
+  phone held sideways it scrolled up to 338 px and its lower keys lay under the panel's edge.
+- Setting a clock on phones and tablets held sideways: the hands no longer stick out of the
+  face, and the buttons stay on screen.
+- Letter tracing on phones and iPads held sideways; where two dots start at one point, only the
+  dot to press shows its number.
+- "Same first sound" pictures, English read-and-answer questions, the ten hint groups of the
+  bridge quiz, and the hints and sums of a fact family in the tower and the forest.
+- Long answers stay inside their buttons in daily practice and lessons. In English sentence
+  order a long word such as "sunglasses" widens its own slot instead of covering the next one.
+- Cánh Đồng and Xưởng Đo Đạc on short phones held upright. The zoom buttons no longer cover the
+  progress badge there, in any of the nine levels that have one.
+- On a phone held sideways the steps area moves to the step being worked on.
+- World labels no longer peek out from behind the area card while it arrives.
+
 ## 2026-12-22 — Maths levels are playable on phones held sideways
 
 - Cánh Đồng, round 1: the soil cells sat below the screen, so a child could not plant and

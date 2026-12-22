@@ -2,7 +2,7 @@
 // Keys not found here come from reasoning-strings.ts ('stmtEq').
 import { renderPromptWith, type Translator } from '../geometry/geometry-strings';
 import { defineStrings } from '../i18n/i18n';
-import { formatDigitRuns, formatNumber } from '../numbers/numbers-format';
+import { formatDigitRuns, formatNumber, groupWithBlank } from '../numbers/numbers-format';
 import { renderPrompt as renderReasoningPrompt } from '../reasoning/reasoning-strings';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { addSubFormatStrings } from './add-sub-format-strings';
@@ -91,8 +91,8 @@ const en = {
   mulCalc: 'Work out: {a} × {b}.',
   divCalc: 'Work out: {a} : {b}.',
   divRemainderCalc: 'Work out: {a} : {b}.',
-  askSpent: 'How many đồng did the shopping cost in all?',
-  askChange: 'How many đồng does the seller give back?',
+  askSpent: 'How many dong did the shopping cost in all?',
+  askChange: 'How many dong does the seller give back?',
   askMaxResult: 'Which result is the biggest?',
   askMinResult: 'Which result is the smallest?',
   errorMul: '{name} worked out: {a} × {b} = {shown}.',
@@ -149,15 +149,6 @@ const ns = defineStrings('arithmetic', { vi, en });
 
 type Key = Parameters<typeof ns>[0];
 
-/** Groups a missing-digit equation SGK-style, counting '?' as a digit (45 6?8). */
-function groupWithBlank(text: string): string {
-  return text.replace(/[\d?]{4,}/g, (run) => {
-    const groups: string[] = [];
-    for (let i = run.length; i > 0; i -= 3) groups.unshift(run.slice(Math.max(0, i - 3), i));
-    return groups.join(' ');
-  });
-}
-
 /** Display copy of a prompt: numbers ≥ 1000 render SGK-grouped, data stays plain digits. */
 function displayPrompt(prompt: PromptRef): PromptRef {
   const params: Record<string, string | number> = {};
@@ -166,7 +157,7 @@ function displayPrompt(prompt: PromptRef): PromptRef {
       typeof value === 'number'
         ? formatNumber(value)
         : typeof value === 'string'
-          ? name === 'equation'
+          ? value.includes('?')
             ? groupWithBlank(value)
             : formatDigitRuns(value)
           : value;

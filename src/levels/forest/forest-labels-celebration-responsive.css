@@ -77,7 +77,7 @@
     font-size: 32px;
   }
   .forest-panel .kit-pad {
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .forest-panel .kit-pad__key {
     min-height: 44px;

@@ -14,7 +14,7 @@ export type ArithmeticRungs = readonly [
 
 const pair = (look: ArithmeticRungs[0], plan: ArithmeticRungs[1]): ArithmeticRungs => [look, plan];
 
-/** Skills of the group; the one pinned to the neutral line by an older test stays out. */
+/** Skills of the group. */
 const SKILLS: ReadonlySet<string> = new Set([
   'add-sub-mental-round',
   'add-sub-1000',
@@ -28,6 +28,7 @@ const SKILLS: ReadonlySet<string> = new Set([
   'add-sub-100000-wp',
   'add-sub-find-error',
   'add-missing-digit',
+  'mul-2d-1d',
   'mul-tens-mental',
   'mul-2d-1d-wp',
   'div-2d-1d',
@@ -110,6 +111,9 @@ export function arithmeticFormHint(item: PracticeItem, stepIndex: number): Arith
   }
   if (story === 'mentalCalc') {
     const expr = String(params?.expr ?? '');
+    // "22 × □ = 88": 88 : 22 is not taught yet, so the one digit is found by trying.
+    if (item.skillId === 'mul-2d-1d' && ask === 'askMissingDigit')
+      return pair('lookUnknownDigit', 'planUnknownDigit');
     if (ask !== 'askResult') return missingNumber(expr);
     if (expr.includes('×')) return pair('lookMentalMul', 'planMentalMul');
     if (expr.includes(':')) return pair('lookMentalDiv', 'planMentalDiv');

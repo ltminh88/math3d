@@ -38,8 +38,10 @@ function definitionKey(item: GeoItem): string {
   if (own) return own;
   switch (item.skillId) {
     case 'geo-midpoint':
-    case 'geo-midpoint-length':
       return 'defMidpoint';
+    case 'geo-midpoint-length':
+      // Below tier 3 M is anywhere between A and B, so the midpoint rule would mislead.
+      return item.tier === 3 ? 'defMidpoint' : 'defBetween';
     case 'geo-circle-parts':
     case 'geo-radius-diameter':
       return 'defCircle';

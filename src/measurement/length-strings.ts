@@ -34,8 +34,8 @@ export const LENGTH_VI = {
   // R295 (B2): folding a rope halves it; the story joins two ropes instead.
   // R297: the joined piece is named ("một đoạn dây {b} cm", at least 10 cm).
   lenUnitExprCm: 'Nối hai sợi dây, mỗi sợi dài {a} cm, rồi nối thêm một đoạn dây {b} cm.',
-  // R297: the mm question names the thread ("Sợi chỉ dài tất cả…").
-  askLenExprThreadTotal: 'Sợi chỉ dài tất cả bao nhiêu mi-li-mét?',
+  // The thread is cut afterwards, so this question names the moment it asks about.
+  askLenExprThreadTotal: 'Sau khi nối thêm, sợi chỉ dài bao nhiêu mi-li-mét?',
   askLenExprLeft: 'Còn lại bao nhiêu {uw}?',
   askLenExprTwo: 'Hai sợi dây dài tất cả bao nhiêu cm?',
   // R302: "nối thêm một đoạn dài" (same wording as the add stories).
@@ -111,7 +111,7 @@ export const LENGTH_EN: Record<keyof typeof LENGTH_VI, string> = {
   lenAskLeft: 'How many {to} are left?',
   lenUnitExprMm: 'A thread is {a} mm long. Join {b} mm more, then cut off {c} mm.',
   lenUnitExprCm: 'Join two ropes, each {a} cm long, then join a {b} cm piece of rope.',
-  askLenExprThreadTotal: 'How long is the thread in all, in millimetres?',
+  askLenExprThreadTotal: 'After joining, how long is the thread, in millimetres?',
   askLenExprLeft: 'How many {u} are left?',
   askLenExprTwo: 'How long are the two ropes in all, in cm?',
   askLenExprSum: 'Joining {b} cm more, how long is it in all, in cm?',

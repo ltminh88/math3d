@@ -79,7 +79,13 @@ export function openLessonPicker(onPick: (lessonN: number) => void): void {
     showToast('Trình duyệt chưa cho phép lưu. Tiến trình chỉ được giữ trong lần chơi này.');
     return;
   }
-  openDialog(tl('pickerTitle'), lessonPickerHtml(store.getSnapshot().factStats), 'lesson');
+  // A grouped number in a lesson or topic name ("phạm vi 1 000") must not
+  // break at its space across two lines in a narrow row.
+  const html = lessonPickerHtml(store.getSnapshot().factStats).replace(
+    /(\d) (?=\d{3}(?!\d))/g,
+    '$1&nbsp;',
+  );
+  openDialog(tl('pickerTitle'), html, 'lesson');
   const content = byId('dialog-content');
   const cont = content.querySelector<HTMLElement>('#lesson-continue');
   if (cont) cont.onclick = () => onPick(Number(cont.dataset.lesson));

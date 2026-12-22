@@ -30,6 +30,7 @@ const vi = {
   seq: '{a}, {b}, {c}',
   clockStory: 'Nhìn đồng hồ.',
   askClock: 'Đồng hồ chỉ mấy giờ?',
+  askClock24: 'Viết theo 24 giờ, đồng hồ chỉ mấy giờ?',
   sangChieuStoryMorning: 'Buổi sáng, đồng hồ chỉ như hình bên.',
   sangChieuStoryAfternoon: 'Buổi chiều, đồng hồ chỉ như hình bên.',
   sangChieuStoryEvening: 'Buổi tối, đồng hồ chỉ như hình bên.',
@@ -78,6 +79,7 @@ const en = {
   seq: '{a}, {b}, {c}',
   clockStory: 'Look at the clock.',
   askClock: 'What time is it?',
+  askClock24: 'On the 24-hour clock, what time is it?',
   sangChieuStoryMorning: 'In the morning, the clock shows the time in the picture.',
   sangChieuStoryAfternoon: 'In the afternoon, the clock shows the time in the picture.',
   sangChieuStoryEvening: 'In the evening, the clock shows the time in the picture.',
@@ -88,8 +90,8 @@ const en = {
   monthStory: 'Month {m}, {y}.',
   askMonthDays: 'How many days are in this month?',
   calendarStory: 'Look at the calendar page for month {m}, {y}.',
-  askWeekday: 'What day of the week is the {d}th?',
-  askBetween: 'How many days are there between the {d1}th and the {d2}th?',
+  askWeekday: 'What day of the week is the {dth}?',
+  askBetween: 'How many days are there between the {d1th} and the {d2th}?',
   roman24Story: '{part}, the clock with Roman numerals shows the time in the picture.',
   item_afternoon24: 'In the afternoon',
   item_evening24: 'In the evening',
@@ -116,5 +118,21 @@ export function renderPromptWith(tr: Translator, prompt: PromptRef): string {
   return tr(prompt.key, params);
 }
 
+/** 1st, 2nd, 3rd, 4th, 11th, 21st: a day of the month as English says it. */
+function ordinal(day: number): string {
+  const ending = ['th', 'st', 'nd', 'rd'][day % 10] ?? 'th';
+  return `${day}${day > 10 && day < 14 ? 'th' : ending}`;
+}
+
+/** Every day param (d, d1, d2) also comes as an English ordinal: {dth}, {d1th}, {d2th}. */
+function withOrdinals(prompt: PromptRef): PromptRef {
+  const params = { ...prompt.params };
+  for (const name of ['d', 'd1', 'd2']) {
+    const day = params[name];
+    if (typeof day === 'number') params[`${name}th`] = ordinal(day);
+  }
+  return { ...prompt, params };
+}
+
 export const renderTimePrompt = (prompt: PromptRef): string =>
-  renderPromptWith(ts as Translator, prompt);
+  renderPromptWith(ts as Translator, withOrdinals(prompt));
