@@ -136,8 +136,9 @@ export function createStepCard(
     list.appendChild(row);
     // The new step can land below the steps area's edge on short landscape
     // frames; bring it into sight inside that area (a no-op when it
-    // already shows, and for the first step, not attached yet).
-    revealStep(row);
+    // already shows, and for the first step, not attached yet). Fresh, so
+    // a step much taller than the area aligns its prompt, not its bottom.
+    revealStep(row, false, true);
   }
 
   showStep();

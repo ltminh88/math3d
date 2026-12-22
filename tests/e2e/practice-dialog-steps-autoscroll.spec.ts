@@ -34,6 +34,8 @@ interface Case {
   steps: number;
   middle: number;
   uuid: string;
+  /** False for items with no scene picture above the steps. */
+  scene?: boolean;
 }
 
 const CASES: Case[] = [
@@ -179,7 +181,7 @@ async function openItem(
   const steps = (await page.evaluate(() => window.__lesson?.steps())) as PlannedStep[] | null;
   if (!steps || steps.length !== item.steps)
     throw new Error(`expected ${item.steps} steps, got ${steps?.length}`);
-  await expect(page.locator('.daily-scene svg')).toBeVisible();
+  if (item.scene !== false) await expect(page.locator('.daily-scene svg')).toBeVisible();
   await page.setViewportSize(frame);
   await waitDialogSettled(page);
   return steps;
@@ -295,9 +297,136 @@ for (const item of CASES) {
       await waitDialogSettled(page);
       await expect(page.locator('.daily-hint-area')).toBeVisible();
       await checkStep(page, steps, item.middle, `${label} hint`, failures, lines, false);
+      if (item.skill === 'meas-area-square') {
+        // Wrong again with the hint open: revealing must not bounce the
+        // step back up and clip the done key it just brought into sight,
+        // not even for the length of a smooth scroll. Sample the steps
+        // area's scrollTop through the whole answer to catch the bounce.
+        const before = (await stepView(page, item.middle, true)).hostScrollTop;
+        await page.evaluate(() => {
+          const host = document.querySelector('#dialog-content .daily-steps') as HTMLElement;
+          const samples: number[] = [];
+          (window as unknown as { __scrollSamples: number[] }).__scrollSamples = samples;
+          const timer = setInterval(() => samples.push(host.scrollTop), 16);
+          setTimeout(() => clearInterval(timer), 4_000);
+        });
+        await typeNumber(stepAt(page, item.middle).locator('.kit-pad'), middle.answer + 1);
+        await waitDialogSettled(page);
+        await checkStep(page, steps, item.middle, `${label} wrong again`, failures, lines, false);
+        const samples = await page.evaluate(
+          () => (window as unknown as { __scrollSamples: number[] }).__scrollSamples,
+        );
+        const drift = Math.max(...samples.map((top) => Math.abs(top - before)));
+        lines.push(
+          `${label} wrong again: scrollTop sampled ${samples.length} times, ` +
+            `drifted ${Math.round(drift)} px from ${before}`,
+        );
+        if (drift > 1)
+          failures.push(
+            `${label} wrong again: steps area bounced ${Math.round(drift)} px ` +
+              `from scrollTop ${before}`,
+          );
+      }
       console.log(`${item.skill} done key at ${label}:\n${lines.join('\n')}`);
       expect(failures, 'done key left outside the steps area').toEqual([]);
       expect(errors).toEqual([]);
     });
   }
 }
+
+// A step much taller than the landscape steps area (setting a clock:
+// about 290 px of step in about 227 px of area at 740x360) must keep its
+// prompt in sight. Bottom-aligning it on rotation or on the address-bar
+// resize scrolls the prompt clean out of the area while the child reads.
+const TALL: Case = {
+  skill: 'time-set-clock',
+  lesson: 66,
+  box: 3,
+  attempts: 2,
+  steps: 1,
+  middle: 0,
+  uuid: '00000000-0000-4000-8000-000000009066',
+  scene: false,
+};
+
+interface PromptView {
+  promptHiddenAbove: number;
+  promptHiddenBelow: number;
+  rowHeight: number;
+  hostHeight: number;
+  hostScrollTop: number;
+  dialogScrollTop: number;
+}
+
+async function promptView(page: Page): Promise<PromptView> {
+  return page.evaluate(() => {
+    const host = document.querySelector('#dialog-content .daily-steps') as HTMLElement;
+    const row = host.querySelector('.kit-step') as HTMLElement;
+    const prompt = row.querySelector('.kit-step__prompt') as HTMLElement;
+    const hostBox = host.getBoundingClientRect();
+    const promptBox = prompt.getBoundingClientRect();
+    return {
+      promptHiddenAbove: Math.max(0, Math.round(hostBox.top - promptBox.top)),
+      promptHiddenBelow: Math.max(0, Math.round(promptBox.bottom - hostBox.bottom)),
+      rowHeight: Math.round(row.getBoundingClientRect().height),
+      hostHeight: Math.round(hostBox.height),
+      hostScrollTop: Math.round(host.scrollTop),
+      dialogScrollTop: Math.round(
+        (document.getElementById('dialog-content') as HTMLElement).scrollTop,
+      ),
+    };
+  });
+}
+
+test('time-set-clock prompt stays in sight rotated to 740x360', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile-pixel', 'frame is resized inside the test');
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await openItem(page, TALL, HOME);
+  const failures: string[] = [];
+  const lines: string[] = [];
+  const checkPrompt = async (label: string): Promise<void> => {
+    let view = await promptView(page);
+    await expect
+      .poll(
+        async () => {
+          view = await promptView(page);
+          return view.promptHiddenAbove + view.promptHiddenBelow;
+        },
+        { timeout: 3_000 },
+      )
+      .toBe(0)
+      .catch(() => {});
+    lines.push(
+      `${label}: prompt hidden ${view.promptHiddenAbove} above, ${view.promptHiddenBelow} below; ` +
+        `step ${view.rowHeight} px in ${view.hostHeight} px area, host scrollTop ` +
+        `${view.hostScrollTop}, dialog scrollTop ${view.dialogScrollTop}`,
+    );
+    if (view.promptHiddenAbove > 1 || view.promptHiddenBelow > 1)
+      failures.push(
+        `${label}: prompt hidden ${view.promptHiddenAbove} above / ${view.promptHiddenBelow} below`,
+      );
+    if (view.dialogScrollTop !== 0)
+      failures.push(`${label}: the dialog scrolled (${view.dialogScrollTop} px)`);
+  };
+  await checkPrompt('412x839 upright');
+  await page.setViewportSize(LANDSCAPE);
+  await waitDialogSettled(page);
+  const rotated = await promptView(page);
+  if (rotated.rowHeight - rotated.hostHeight <= 12)
+    throw new Error(
+      `pinned step is not much taller than the area: ${rotated.rowHeight} vs ${rotated.hostHeight}`,
+    );
+  await checkPrompt('740x360 rotated');
+  // The address bar collapsing fires another resize with a taller frame;
+  // the prompt the child is reading must not scroll away then either.
+  await page.setViewportSize({ width: 740, height: 372 });
+  await waitDialogSettled(page);
+  await checkPrompt('740x372 address bar collapsed');
+  await page.setViewportSize(LANDSCAPE);
+  await waitDialogSettled(page);
+  await checkPrompt('740x360 address bar back');
+  console.log(`time-set-clock prompt visibility:\n${lines.join('\n')}`);
+  expect(failures, 'prompt left outside the steps area').toEqual([]);
+  expect(errors).toEqual([]);
+});
