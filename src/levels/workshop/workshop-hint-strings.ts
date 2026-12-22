@@ -27,6 +27,8 @@ const vi = {
   h2AreaRect: 'Diện tích hình chữ nhật: chiều dài nhân chiều rộng. Hình vuông: cạnh nhân cạnh.',
   h2Unit: 'Chu vi đo độ dài đường viền. Diện tích đo phần mặt phủ kín bằng ô vuông.',
   h2Ladder: 'Mỗi bước xuống thang nhân 10: 1 m = 10 dm = 100 cm = 1 000 mm. Lên thang thì chia 10.',
+  h2PickUnit: 'Thử ghép số {n} với từng đơn vị rồi tưởng tượng: dài cỡ nào mới giống vật thật?',
+  h2SameUnit: 'Các số đo cùng một đơn vị rồi, nên cứ cộng hoặc trừ như với số thường.',
   h3Look: 'Làm từng bước một: viết ra những số đã biết trước nhé.',
   h3RulerStart: 'Vật bắt đầu ở vạch {start} {u}. Đếm tiếp tới đầu kia nhé.',
   h3CmToMm: '{n} cm bằng {n} × 10 mm.',
@@ -96,6 +98,8 @@ const en: Record<keyof typeof vi, string> = {
   h2Unit: 'Perimeter measures the edge. Area measures the surface covered by squares.',
   h2Ladder:
     'Each step down the ladder multiplies by 10: 1 m = 10 dm = 100 cm = 1,000 mm. Up the ladder, divide by 10.',
+  h2PickUnit: 'Try {n} with each unit and picture it: which length looks like the real thing?',
+  h2SameUnit: 'The lengths are already in one unit: add or subtract them like plain numbers.',
   h3Look: 'Go one step at a time: write down the numbers you know first.',
   h3RulerStart: 'The object starts at the {start} {u} mark. Count on to the other end.',
   h3CmToMm: '{n} cm is {n} times 10 mm.',

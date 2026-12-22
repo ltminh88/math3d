@@ -7,6 +7,7 @@ import type { LengthItem } from '../../measurement/length-scene-types';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { PromptRef } from '../../reasoning/reasoning-types';
 import { workshopFormHint } from './workshop-form-hints';
+import { lengthRule } from './workshop-hints-length';
 import { paperPartial } from './workshop-hints-paper';
 
 export { misconceptionNote } from './workshop-hints-paper';
@@ -54,7 +55,7 @@ const ref = (key: string, params?: PromptRef['params']): PromptRef =>
   params ? { key, params } : { key };
 
 function rule(item: WorkshopHintItem, promptKey: string): PromptRef {
-  if (item.scene.kind === 'length-ladder') return ref('h2Ladder');
+  if (item.scene.kind === 'length-ladder') return lengthRule(item, promptKey);
   if (promptKey === 'askSide') return ref('h2SquareSide');
   // "1 dm = ? cm" asks for the fact itself, which the usual rule would tell.
   if (promptKey === 'askDmToCm' && item.story.params?.a === 1) return ref('h2DmLadder');
