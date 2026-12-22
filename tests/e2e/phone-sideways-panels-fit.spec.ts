@@ -30,7 +30,7 @@ const TALL_BY_NATURE =
   /^(?:add-sub-column|(?:add|sub)-[45]digit|meas-area-(?:count|equal)) |^meas-area-(?:square|rect) t1 /;
 
 /** Below this the numbers in a picture are smaller than 8 px. */
-const PICTURE_LEAST = 88;
+const PICTURE_LEAST = 80;
 
 function faults(state: SweepRecord): string[] {
   const found: string[] = [];

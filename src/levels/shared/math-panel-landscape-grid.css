@@ -88,6 +88,7 @@
   .level-layer .feedback {
     grid-area: feedback;
     align-self: start;
+    margin-bottom: 0;
   }
   .level-layer
     :is(
