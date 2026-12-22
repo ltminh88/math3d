@@ -27,6 +27,9 @@ export interface BoardState {
   readonly aid: boolean;
 }
 
+/** Width of the hint's coloured band under each part of the log. */
+const AID_BAND = 0.7;
+
 const indexOf = (group: string) => Number(group.split(':')[1] ?? 0);
 
 /** The direction (degrees) farthest from every labelled point on the pond, for the guide line. */
@@ -83,8 +86,10 @@ export class ValleyFigureView {
   ): void {
     if (d.kind === 'log') {
       if (state.aid) {
-        addStroke(ctx, root, d.a, d.split, C.halfA, 0.7, 0.04);
-        addStroke(ctx, root, d.split, d.b, C.halfB, 0.7, 0.04);
+        // A stroke runs half its width past both ends: stop short of M so the bands meet there.
+        const [x, z] = d.split;
+        addStroke(ctx, root, d.a, [x - AID_BAND / 2, z], C.halfA, AID_BAND, 0.04);
+        addStroke(ctx, root, [x + AID_BAND / 2, z], d.b, C.halfB, AID_BAND, 0.04);
       }
       addStroke(ctx, root, d.a, d.b, C.log, 0.42, 0.22);
       for (const t of d.ticks) {
