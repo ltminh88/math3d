@@ -5,12 +5,22 @@
 import type { PracticeItem } from '../../practice/practice-scene';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { ReasoningItem } from '../../reasoning/reasoning-types';
+import { isArithmeticHintKey, tah } from './arithmetic-hint-strings';
+import { isMixedHintKey, trm } from './mixed-hint-strings';
+import { isNumberHintKey, trn } from './number-hint-strings';
 import { questionFormHint } from './question-form-hints';
 import { familyHint, usesExpressionHints } from './reasoning-family-hints';
 import { type ReasoningStringKey, trr } from './reasoning-round-strings';
 import { stepOperation } from './step-operation';
 
 type Key = ReasoningStringKey;
+
+/** A rung key lives in exactly one table: arithmetic, mixed, number or reasoning. */
+const rungText = (key: string): string => {
+  if (isArithmeticHintKey(key)) return tah(key);
+  if (isMixedHintKey(key)) return trm(key);
+  return isNumberHintKey(key) ? trn(key) : trr(key as Key);
+};
 
 const HINTS: Readonly<Record<string, readonly [look: Key, plan: Key]>> = {
   'wp-times-then-add': ['lookWp', 'planTimesAdd'],
@@ -59,8 +69,8 @@ function hintStepOperation(item: ReasoningItem, stepIndex: number): string | nul
   switch (item.skillId) {
     case 'div-rem-floor': {
       const { total, per } = story;
-      if (step.prompt.key === 'askBoxes')
-        return trr('opDivRem', { total: total ?? '', per: per ?? '' });
+      // The first number asked for is the quotient, whether it counts boxes, groups or pieces.
+      if (stepIndex === 0) return trr('opDivRem', { total: total ?? '', per: per ?? '' });
       return done === null ? null : `${total} − ${per} × ${done} = ?`;
     }
     case 'expr-brackets':
@@ -92,12 +102,12 @@ export function reasoningHint(item: PracticeItem, rung: number, stepIndex: numbe
   // The compare skills ask the other question first at the top tier, so the
   // look and the plan follow the step's question: "how many more" gets the
   // neutral bar look and subtracts, "how many times" divides.
-  if (rung === 2) return trr(compare && stepKey.startsWith('askMore') ? 'lookCompare' : look);
+  if (rung === 2) return rungText(compare && stepKey.startsWith('askMore') ? 'lookCompare' : look);
   const planKey = compare
     ? stepKey.startsWith('askMore')
       ? 'planMoreCompare'
       : 'planTimesCompare'
     : plan;
   const op = hintStepOperation(item, stepIndex);
-  return op ? `${trr(planKey)} ${trr('thisStep', { op })}` : trr(planKey);
+  return op ? `${rungText(planKey)} ${trr('thisStep', { op })}` : rungText(planKey);
 }

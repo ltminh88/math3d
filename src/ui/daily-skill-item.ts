@@ -99,6 +99,13 @@ export function mountSkillItem(
     announce(text);
   };
 
+  /** A new step: the hint on show spoke of the last one, so it goes; the button is back. */
+  const clearHint = (): void => {
+    hintArea.hidden = true;
+    hintButton.classList.remove('offer');
+    hintButton.disabled = !flow.canHint;
+  };
+
   const finish = (outcome: QuestionOutcome, solved: boolean): void => {
     const steps = playableSteps(plan.item).length;
     while (card.currentStep() < steps) card.reveal();
@@ -137,6 +144,7 @@ export function mountSkillItem(
     onAnswer: (event) => {
       const result = flow.answer(event);
       if (result.verdict === 'step') {
+        clearHint();
         say(trr('stepRight'), 'success');
         gameState.audio.tone(698, 0.12);
       } else if (result.verdict === 'wrong') {
@@ -158,8 +166,8 @@ export function mountSkillItem(
       } else if (result.outcome) finish(result.outcome, result.outcome.correct);
       else if (result.verdict === 'revealed') {
         card.reveal();
+        clearHint();
         say(trr('revealed'), 'gentle');
-        hintButton.classList.remove('offer');
         gameState.audio.hint();
       }
     },

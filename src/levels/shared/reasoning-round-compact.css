@@ -1,0 +1,172 @@
+/* The reasoning round panel on phones and tablets, and the guide card beside it. The .level-layer
+   prefix keeps these rules ahead of the shared math panel sheets. */
+
+/* Wide frames: the guide cards are centred on the screen and ran on under the panel. Here they
+   take the second row, under the leave and zoom buttons, and end before the panel. Wider windows
+   have room for both. */
+@media (min-aspect-ratio: 21 / 20) and (min-height: 521px) and (max-width: 1460px) {
+  .level-layer:has(.reasoning-round) :is(.field-speech, .forest-guide, .city-guide, .tower-guide) {
+    top: calc(max(12px, env(safe-area-inset-top)) + 54px);
+    left: max(16px, env(safe-area-inset-left));
+    width: calc(100% - min(420px, 44vw) - 44px);
+    max-width: 520px;
+    transform: none;
+    translate: none;
+  }
+}
+
+/* Upright: a bottom sheet. */
+@media (max-aspect-ratio: 21 / 20) {
+  .level-layer .reasoning-round {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto;
+    max-height: 72%;
+    padding: 12px 14px;
+  }
+}
+
+/* Upright phones: up to the guide card, with the room between the parts trimmed. */
+@media (max-width: 760px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .reasoning-round {
+    max-height: calc(100% - 140px);
+    padding-block: 10px;
+  }
+  .level-layer .reasoning-round .reasoning-round__title {
+    margin: 2px 0 6px;
+  }
+  .level-layer .reasoning-round .reasoning-round__hint-area {
+    margin: 0 0 8px;
+  }
+  .level-layer .reasoning-round .kit-pad__display {
+    min-height: 40px;
+    line-height: 40px;
+  }
+  /* The field sets its guide larger than the other levels; the sheet would run over it. */
+  .level-layer:has(.reasoning-round) .field-speech {
+    padding: 8px 12px;
+  }
+  .level-layer:has(.reasoning-round) .field-speech p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}
+
+/* Short upright phones: a hint of three lines and an explanation of three more leave no room. */
+@media (max-width: 760px) and (max-height: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .reasoning-round .kit-step-card {
+    font-size: 15px;
+  }
+  .level-layer .reasoning-round .kit-pad__display {
+    min-height: 34px;
+    line-height: 34px;
+  }
+  /* Short answers share a row; a long one still takes a whole row. */
+  .level-layer .reasoning-round .kit-multi__option {
+    flex: 1 1 auto;
+  }
+  .level-layer .reasoning-round .feedback {
+    margin-top: 6px;
+    line-height: 1.35;
+  }
+}
+
+/* Phones held sideways: docked like the levels' own panels (math-panel-landscape.css). Title,
+   story, hint, feedback and the next button on the left, the steps on the right. A notch pushes
+   the leave button in, so the panel starts from the same edge. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  .level-layer .reasoning-round {
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: calc(max(16px, env(safe-area-inset-left)) + 176px);
+    grid-template-columns: minmax(0, 1fr) auto 48%;
+    grid-template-rows: repeat(6, auto) 1fr;
+    grid-template-areas:
+      "eyebrow hintbtn steps"
+      "badge hintbtn steps"
+      "title title steps"
+      "story story steps"
+      "hint hint steps"
+      "feedback feedback steps"
+      "next next steps";
+    column-gap: 14px;
+    width: auto;
+    max-height: none;
+    padding: 8px 14px;
+  }
+  .level-layer .reasoning-round :is(.reasoning-round__body, .kit-step-card) {
+    display: contents;
+    font-size: 15px;
+  }
+  .level-layer .reasoning-round .reasoning-round__eyebrow {
+    grid-area: eyebrow;
+    margin: 0;
+  }
+  .level-layer .reasoning-round .reasoning-round__badge {
+    grid-area: badge;
+    font-size: 15px;
+  }
+  .level-layer .reasoning-round .reasoning-round__title {
+    grid-area: title;
+    margin: 0 0 4px;
+    font-size: 17px;
+  }
+  .level-layer .reasoning-round .reasoning-round__hint {
+    grid-area: hintbtn;
+    min-height: 45px;
+    padding: 4px 10px;
+  }
+  .level-layer .reasoning-round .kit-step-card__story {
+    grid-area: story;
+  }
+  .level-layer .reasoning-round .kit-step-card__steps {
+    grid-area: steps;
+  }
+  .level-layer .reasoning-round .reasoning-round__hint-area {
+    grid-area: hint;
+    margin: 6px 0 0;
+  }
+  /* The next button takes the hint's place, or it ends up under the edge. */
+  .level-layer .reasoning-round--done .reasoning-round__hint-area {
+    display: none;
+  }
+  .level-layer .reasoning-round .feedback {
+    grid-area: feedback;
+    margin-top: 6px;
+    line-height: 1.35;
+  }
+  .level-layer .reasoning-round .reasoning-round__next {
+    grid-area: next;
+    align-self: start;
+    min-height: 45px;
+    margin-top: 6px;
+    padding-block: 8px;
+  }
+  /* The steps column is narrower than six keys; long labels keep a row each. */
+  .level-layer .reasoning-round .kit-step-card .kit-pad {
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
+  }
+  .level-layer .reasoning-round .kit-step-card :is(.kit-choices, .kit-multi) {
+    display: flex;
+  }
+  .level-layer .reasoning-round .kit-step-card .kit-choices button {
+    flex: 1 1 auto;
+  }
+  /* The English label is 8 px too wide for the column beside the panel. */
+  .level-layer:has(.reasoning-round) .level-leave {
+    gap: 7px;
+    padding-inline: 10px;
+  }
+  /* The field's guide and zoom buttons are placed around its own, narrower panel. */
+  .level-layer:has(.reasoning-round) .field-speech {
+    width: 168px;
+  }
+  .level-layer:has(.field-panel):has(.reasoning-round) .level-zoom {
+    top: auto;
+    left: 12px;
+    bottom: 100px;
+  }
+}

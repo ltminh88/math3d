@@ -3,6 +3,7 @@
 // button (H too), feedback and the level's "next" button. The level hides its own panel meanwhile,
 // records the outcome and adds it to its tally (`onRecorded`).
 import './reasoning-round.css';
+import './reasoning-round-compact.css';
 import type { SynthAudio } from '../../audio/synth-audio';
 import type { LastRun } from '../../learning/last-run-items';
 import type { QuestionOutcome } from '../../learning/session-recorder';
@@ -71,8 +72,17 @@ export function mountReasoningRound(o: ReasoningRoundPanelOptions): ReasoningRou
   const say = (text: string, tone: 'success' | 'gentle' | '') => {
     feedback.textContent = text;
     feedback.className = `feedback ${tone}`.trim();
+    // Under a long hint and two steps it can land below the panel's edge on a small phone.
+    feedback.scrollIntoView?.({ block: 'nearest' });
     o.announce(text);
   };
+
+  /** A new step: the hint on show spoke of the last one, so it goes; the button is back. */
+  function clearHint(): void {
+    hintArea.hidden = true;
+    hintButton.classList.remove('offer');
+    hintButton.disabled = !flow.canHint;
+  }
 
   function finish(outcome: QuestionOutcome, solved: boolean): void {
     const steps = playableSteps(o.plan.item).length;
@@ -96,6 +106,7 @@ export function mountReasoningRound(o: ReasoningRoundPanelOptions): ReasoningRou
     onAnswer: (event) => {
       const result = flow.answer(event);
       if (result.verdict === 'step') {
+        clearHint();
         say(trr('stepRight'), 'success');
         o.audio.tone(698, 0.12);
       } else if (result.verdict === 'wrong') {
@@ -119,8 +130,8 @@ export function mountReasoningRound(o: ReasoningRoundPanelOptions): ReasoningRou
       else if (result.verdict === 'revealed') {
         // Third miss on this step: its answer is shown, the next step gets three fresh tries.
         card.reveal();
+        clearHint();
         say(trr('revealed'), 'gentle');
-        hintButton.classList.remove('offer');
         o.audio.hint();
       }
     },
