@@ -18,6 +18,7 @@ const CHAIN = [
 const SIZES = [
   [667, 375],
   [740, 360],
+  [360, 740],
   [844, 390],
   [375, 667],
   [360, 740],
@@ -201,11 +202,13 @@ async function measure(page: Page, region: string, label: string) {
   await page.waitForTimeout(120);
 }
 async function shots(page: Page, region: string) {
-  if (!shotInfo || !['garden', 'market', 'workshop', 'valley', 'city'].includes(region)) return;
+  if (!shotInfo || !['garden', 'market', 'workshop', 'valley', 'city', 'field'].includes(region))
+    return;
   for (const [w, h] of [
     [667, 375],
     [360, 640],
     [740, 360],
+    [360, 740],
   ] as const) {
     await page.setViewportSize({ width: w, height: h });
     await page.waitForTimeout(150);
@@ -220,6 +223,7 @@ async function hints(page: Page, region: string, label: string) {
       region === 'field'
         ? page.locator('.field-tools button').nth(1)
         : page.locator(`.${region}-hint-button`);
+    if (!(await btn.isVisible().catch(() => false))) await page.waitForTimeout(700);
     if (!(await btn.isVisible().catch(() => false))) {
       failures.push(
         `${region} ${label} hint-button-hidden rung${rung} box=${JSON.stringify(await btn.boundingBox().catch(() => null))}`,

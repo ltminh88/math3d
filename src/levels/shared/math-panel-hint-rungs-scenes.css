@@ -155,3 +155,17 @@
     }
   }
 }
+@media (max-height: 520px) and (max-width: 1000px) {
+  .level-layer .valley-panel:has(.feedback:not(:empty)) svg {
+    max-height: 40px;
+  }
+  .level-layer .field-panel:has(.hint-area:not([hidden]), .feedback:not(:empty)) .field-body svg {
+    max-height: 72px;
+  }
+}
+@media (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .tower-panel:has(.feedback:not(:empty)) {
+    padding-block: 2px;
+    row-gap: 2px;
+  }
+}
