@@ -56,12 +56,22 @@ export function splitExpressions(text: string): TextPart[] {
   return parts;
 }
 
-/** Fill `host` with `text`, each expression wrapped in a `.kit-expr` span. */
-export function setExpressionText(host: HTMLElement, text: string, doc: Document = document): void {
+/**
+ * Fill `host` with `text`, each expression wrapped in a `.kit-expr` span. A `lead` (the tick
+ * of a finished step) shares one piece of text with the first part, which gets no span: a
+ * line may always break before a span, so the tick used to stay behind on the line above.
+ */
+export function setExpressionText(
+  host: HTMLElement,
+  text: string,
+  doc: Document = document,
+  lead = '',
+): void {
   host.replaceChildren?.();
-  for (const part of splitExpressions(text)) {
-    if (!part.expr) {
-      host.append(part.text);
+  for (const [i, part] of splitExpressions(text).entries()) {
+    const before = i === 0 ? lead : '';
+    if (!part.expr || before) {
+      host.append(before + part.text);
       continue;
     }
     const span = doc.createElement('span');
