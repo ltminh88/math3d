@@ -78,7 +78,9 @@ export const UNKNOWN_WRONG_ANSWER_VI = {
     'Bước này chưa cần số {a}. Bước này chỉ có {b} và {c}, mình thử lấy {c} nhân {b} nhé.',
   unknownForgotStepWp:
     'Bạn tính xong {c} nhân {b} rồi, còn phải cộng {a} nữa. Mình cộng thêm {a} rồi thử lại nhé.',
+  unknownGivenPerBoxWp: 'Số ở mỗi hộp là số chia; số hộp mới là thương nhé.',
   unknown1Fallback: 'Bạn thử đặt số vừa tìm vào đề xem có đúng không nhé.',
+  unknownPartFallback: 'Bạn tính lại phép tính này từng bước nhé.',
 };
 
 export const UNKNOWN_WRONG_ANSWER_EN: Record<keyof typeof UNKNOWN_WRONG_ANSWER_VI, string> = {
@@ -147,5 +149,7 @@ export const UNKNOWN_WRONG_ANSWER_EN: Record<keyof typeof UNKNOWN_WRONG_ANSWER_V
     'This step does not need {a} yet. This step only has {b} and {c}; try {c} times {b}.',
   unknownForgotStepWp:
     'You worked out {c} times {b}; now add {a} as well. Add {a}, then try again.',
+  unknownGivenPerBoxWp: 'The number in each box is the divisor; boxes are the quotient.',
   unknown1Fallback: 'Put your number into the question and check whether it fits.',
+  unknownPartFallback: 'Work out this calculation again, step by step.',
 };

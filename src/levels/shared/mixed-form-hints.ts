@@ -6,9 +6,10 @@ import type { PracticeItem } from '../../practice/practice-scene';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { MixedHintKey } from './mixed-hint-strings';
 
-export type MixedRungs = readonly [look: MixedHintKey, plan: MixedHintKey];
+/** A rung key lives in the mixed table, except the shared lookExpr. */
+export type MixedRungs = readonly [look: MixedHintKey | 'lookExpr', plan: MixedHintKey];
 
-const pair = (look: MixedHintKey, plan: MixedHintKey): MixedRungs => [look, plan];
+const pair = (look: MixedRungs[0], plan: MixedRungs[1]): MixedRungs => [look, plan];
 
 /** The skills this ladder covers; reading and shopping have theirs in read-and-buy-form-hints. */
 export const MIXED_HINT_SKILLS: ReadonlySet<string> = new Set([
@@ -65,8 +66,12 @@ function hadAtFirstRungs(story: string): MixedRungs {
 }
 
 export function mixedFormHint(item: PracticeItem, stepIndex: number): MixedRungs | null {
+  const step = playableSteps(item)[stepIndex];
+  const ask = step?.prompt.key ?? '';
+  // The chain verdict compares with the answer given, not with a friend's.
+  if (item.skillId === 'mul-chain-operators')
+    return ask === 'isNameTrue' ? pair('lookExpr', 'planCheckChain') : null;
   if (!MIXED_HINT_SKILLS.has(item.skillId)) return null;
-  const ask = playableSteps(item)[stepIndex]?.prompt.key ?? '';
   const story = item.story.key;
   const divide = item.skillId === 'wp-divide-then-sub';
   switch (ask) {
@@ -119,8 +124,12 @@ export function mixedFormHint(item: PracticeItem, stepIndex: number): MixedRungs
       return pair('lookTableFillCell', 'planTableFillCell');
     case 'askTally':
       return pair('lookTallyMarks', 'planTallyMarks');
-    case 'askPart':
+    case 'askPart': {
+      // The part written in the question is a sum ("6 + 10"): add ones, then tens.
+      const text = String(step?.prompt.params?.text ?? '');
+      if (text.includes('+')) return pair('lookEqPartFirst', 'planEqPartAdd');
       return pair('lookEqPartFirst', 'planEqPartFirst');
+    }
     case 'askUnknown':
       return equationRungs(String(item.story.params?.text ?? ''));
     case 'askGivenMore':

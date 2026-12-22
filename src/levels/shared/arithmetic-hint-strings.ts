@@ -1,14 +1,15 @@
 // Hint sentences for the arithmetic skills (vi source, en mirror): rung 2 says the rule of the
 // question on screen, rung 3 the next thing to do. Each sentence fits a low landscape phone.
 import { defineStrings } from '../../i18n/i18n';
+import { ARITHMETIC_EXTRA_HINT_STRINGS } from './arithmetic-extra-hint-strings';
 import { ARITHMETIC_WP_HINT_STRINGS } from './arithmetic-wp-hint-strings';
 
 export const ARITHMETIC_HINT_STRINGS = {
   vi: {
     lookColumnAdd: 'Đặt tính thẳng cột. Cộng từ hàng đơn vị, đủ 10 thì nhớ 1 sang trái.',
     planColumnAdd: 'Cộng từng cột từ phải sang trái. Nhớ cộng cả số nhớ vào cột sau nhé.',
-    lookColumnSub: 'Đặt tính thẳng cột. Trừ từ hàng đơn vị, không đủ thì mượn 1 ở hàng bên trái.',
-    planColumnSub: 'Trừ từng cột từ phải sang trái. Mượn rồi thì hàng bên trái bớt 1 nhé.',
+    lookColumnSub: 'Đặt tính thẳng cột. Trừ từ hàng đơn vị, không đủ thì vay 1 ở hàng bên trái.',
+    planColumnSub: 'Trừ từng cột từ phải sang trái. Vay rồi thì hàng bên trái bớt 1 nhé.',
     lookCarry: 'Cột này cộng lại có đủ 10 không? Đủ 10 thì nhớ 1 sang trái.',
     planCarry: 'Cộng hai chữ số ở cột này trước, rồi xem có đủ 10 để nhớ không nhé.',
     lookBorrow: 'Số đầu có đủ để trừ không? Không đủ thì phải vay 1 ở hàng bên trái.',
@@ -17,7 +18,8 @@ export const ARITHMETIC_HINT_STRINGS = {
     planColumnDigitAdd: 'Tổng từ 10 trở lên thì viết chữ số cuối của tổng, còn 1 nhớ sang trái.',
     lookColumnDigitSub:
       'Chỉ tính ở hàng này. Nếu có ba số, số 1 ở giữa là 1 đã cho hàng bên phải vay.',
-    planColumnDigitSub: 'Trừ lần lượt từ trái sang phải, rồi viết kết quả vào hàng này nhé.',
+    planColumnDigitSub: 'Lấy số trên trừ số dưới, rồi viết kết quả thẳng hàng này nhé.',
+    planColumnDigitSubLent: 'Trừ phần đã cho vay trước, rồi trừ tiếp số cuối nhé.',
     lookMentalRound: 'Số tròn chục, tròn trăm thì tính theo chục, theo trăm như số bé nhé.',
     planMentalRound: 'Che ở mỗi số cùng bấy nhiêu chữ số 0, tính xong viết lại đủ nhé.',
     lookMentalMul: 'Nhân với số tròn chục, tròn trăm: nhân phần đầu trước nhé.',
@@ -53,6 +55,7 @@ export const ARITHMETIC_HINT_STRINGS = {
       'Điền số vừa tìm vào dấu ?, tính lại từ trái sang phải xem có đúng không.',
     planTryBox: 'Thử lại nhé: điền số vừa tìm vào ô trống, xem hai bên có bằng nhau không.',
     ...ARITHMETIC_WP_HINT_STRINGS.vi,
+    ...ARITHMETIC_EXTRA_HINT_STRINGS.vi,
     lookCompareResults: 'Tính cả hai phép tính, rồi so hai kết quả với nhau nhé.',
     planCompareResults: 'Tính từng bên, viết kết quả ra, rồi mới điền dấu so sánh nhé.',
     lookPickExtreme: 'Tính thử từng phép tính, hoặc ước lượng để loại bớt nhé.',
@@ -85,17 +88,6 @@ export const ARITHMETIC_HINT_STRINGS = {
     planTableCompare: 'Nhớ bảng nhân, viết hai tích ra, rồi điền dấu so sánh nhé.',
     lookTableTeam: 'Tính số của mỗi tổ bằng phép nhân, rồi so hai tổ nhé.',
     planTableTeam: 'Nhân số nhóm với số ở mỗi nhóm cho cả hai tổ nhé.',
-    lookFactorPair: 'Tính từng phép nhân, rồi so tích với số trong đề nhé.',
-    planFactorPair: 'Phép nào nhân xong đúng bằng số trong đề thì chọn phép đó nhé.',
-    lookGridRead: 'Đọc hàng và cột của ô: hàng cho một số, cột cho số kia nhé.',
-    planGridRead: 'Nhân số ở đầu hàng với số ở đầu cột để ra số trong ô nhé.',
-    lookReduceWp: '“Giảm đi mấy lần” là phép chia: lấy số đã cho chia cho số lần.',
-    planReduceWp: 'Đặt tính chia, chia từ hàng cao nhất nhé.',
-    lookBracket: 'Có ngoặc thì tính trong ngoặc trước, rồi mới tính bên ngoài nhé.',
-    planBracket: 'Số trong ngoặc là số tròn nghìn: tính theo nghìn cho nhanh nhé.',
-    lookThreeAdd: 'Cộng ba số: cộng hai số đầu trước, rồi cộng số còn lại nhé.',
-    lookThreeSub: 'Trừ lần lượt: số đầu trừ số thứ hai, rồi trừ tiếp số thứ ba nhé.',
-    planThreeCalc: 'Đặt tính thẳng cột, tính từ hàng đơn vị, nhớ hoặc mượn cho đúng nhé.',
   },
   en: {
     lookColumnAdd: 'Line the columns up. Add from the ones; 10 or more, carry 1 left.',
@@ -110,7 +102,9 @@ export const ARITHMETIC_HINT_STRINGS = {
       'Only this column. With three numbers, the last 1 is the carry from the right.',
     planColumnDigitAdd: 'If the total is 10 or more, write its last digit and carry 1 left.',
     lookColumnDigitSub: 'Only this column. With three numbers, the middle 1 was lent to the right.',
-    planColumnDigitSub: 'Subtract left to right, then write the result in this column.',
+    planColumnDigitSub:
+      'Take the bottom number from the top one, then write the result in this column.',
+    planColumnDigitSubLent: 'Take away what you lent first, then the last number.',
     lookMentalRound: 'Round tens and hundreds work like small numbers, in tens or hundreds.',
     planMentalRound: 'Cover the same number of 0s in each number, then write them back.',
     lookMentalMul: 'Times a round ten or hundred: multiply the front part first.',
@@ -145,6 +139,7 @@ export const ARITHMETIC_HINT_STRINGS = {
     planMentalMissingThree: 'Put your number in for ?, then work left to right to check it.',
     planTryBox: 'Check it: put your number in the empty box. Are both sides equal?',
     ...ARITHMETIC_WP_HINT_STRINGS.en,
+    ...ARITHMETIC_EXTRA_HINT_STRINGS.en,
     lookCompareResults: 'Work out both sums, then compare the two answers.',
     planCompareResults: 'Do each side, write the answers, then fill in the sign.',
     lookPickExtreme: 'Work out each sum, or estimate to cross some out first.',
@@ -177,17 +172,6 @@ export const ARITHMETIC_HINT_STRINGS = {
     planTableCompare: 'Remember the tables, write both products, then the sign.',
     lookTableTeam: 'Find each team’s amount by multiplying, then compare teams.',
     planTableTeam: 'Multiply groups by the amount in each group, for both teams.',
-    lookFactorPair: 'Work out each multiplication, then compare the product with the story.',
-    planFactorPair: 'Pick the multiplication whose product is exactly the story number.',
-    lookGridRead: 'Read the row and column of the cell: each gives one number.',
-    planGridRead: 'Multiply the row number by the column number for the cell.',
-    lookReduceWp: '“Times smaller” means divide: the amount divided by the times.',
-    planReduceWp: 'Set out the division and divide from the highest place.',
-    lookBracket: 'Brackets first, then work out the part outside them.',
-    planBracket: 'The bracket numbers are round thousands: count in thousands.',
-    lookThreeAdd: 'Adding three numbers: add the first two, then the last one.',
-    lookThreeSub: 'Subtract in turn: first take away second, then take away third.',
-    planThreeCalc: 'Line the columns up, ones first, carrying or borrowing right.',
   },
 } as const;
 

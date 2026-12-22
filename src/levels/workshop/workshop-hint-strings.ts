@@ -9,7 +9,7 @@ import { WORKSHOP_STEP_WORDS as WORDS } from './workshop-step-in-words';
 const vi = {
   h1: 'Nhìn kĩ hình vẽ rồi thử lại nhé. Bạn làm được mà!',
   h2Look: 'Đọc lại đề thật chậm và nhìn kĩ hình vẽ nhé.',
-  h2Ruler: 'Đếm từ đầu này tới đầu kia của vật. Mỗi số là 1 cm, mỗi vạch nhỏ là 1 mm.',
+  h2Ruler: 'Đếm từ đầu này tới đầu kia. Vạch lớn là 1 cm, vạch nhỏ là 1 mm.',
   h2Mm: '1 xăng-ti-mét bằng 10 mi-li-mét.',
   h2DmToCm: '1 đề-xi-mét bằng 10 xăng-ti-mét.',
   h2Compare: 'Đổi về cùng một đơn vị rồi mới so sánh. 1 cm dài bằng 10 mm.',
@@ -83,7 +83,7 @@ const vi = {
 const en: Record<keyof typeof vi, string> = {
   h1: 'Look closely at the picture and try again. You can do it!',
   h2Look: 'Read the task again slowly and look at the picture.',
-  h2Ruler: 'Count from end to end. Each number is 1 cm, each small mark 1 mm.',
+  h2Ruler: 'Count from end to end. Each big mark is 1 cm; each small mark is 1 mm.',
   h2Mm: 'One centimetre is 10 millimetres.',
   h2DmToCm: 'One decimetre is 10 centimetres.',
   h2Compare: 'Change to the same unit before comparing. 1 cm is as long as 10 mm.',

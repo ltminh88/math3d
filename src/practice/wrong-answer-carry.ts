@@ -65,7 +65,8 @@ function explainPlain(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
           : undefined;
   if (op !== '+' && op !== '−') return FALLBACK;
   return (
-    explainColumnDigitWholeSum(ctx) ?? explainCalcStep(a, b, op === '+', w, ctx.step.answer, op)
+    explainColumnDigitWholeSum(ctx) ??
+    explainCalcStep(a, b, op === '+', w, ctx.step.answer, op, DIGIT_STEP_COLS[ctx.step.prompt.key])
   );
 }
 
@@ -168,8 +169,15 @@ export function explainCarry(ctx: WrongAnswerContext): WrongAnswerExplanation | 
   if (ctx.skillId === 'add-sub-1000-chain') return explainChain(ctx);
   if (ctx.skillId === 'add-sub-find-error') return explainFindError(ctx);
   if (ctx.skillId === 'add-missing-digit') return explainMissingDigit(ctx);
-  // add-sub-column is all column digit steps; only the whole-sum slip is
-  // diagnosed — every other wrong answer keeps the generic sentence.
-  if (ctx.skillId === 'add-sub-column') return explainColumnDigitWholeSum(ctx);
+  // add-sub-column is all column digit steps: the whole-sum slip, and any
+  // other two-digit answer in a one-digit box, are diagnosed — a wrong single
+  // digit keeps the generic sentence.
+  if (ctx.skillId === 'add-sub-column')
+    return (
+      explainColumnDigitWholeSum(ctx) ??
+      (ctx.wrongNumber !== undefined && ctx.wrongNumber >= 10
+        ? { key: 'digitStepOneColumn' as const }
+        : null)
+    );
   return null;
 }
