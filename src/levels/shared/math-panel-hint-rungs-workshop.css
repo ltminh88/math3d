@@ -165,3 +165,13 @@
     height: auto;
   }
 }
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    :is(.valley-panel, .field-panel):has(.hint-area:not([hidden]), .feedback:not(:empty))
+    :is(.valley-story, .field-prompt) {
+    align-self: start;
+    height: auto;
+    overflow: visible;
+  }
+}

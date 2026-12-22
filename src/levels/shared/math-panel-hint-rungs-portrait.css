@@ -15,7 +15,7 @@
       .cave-panel,
       .market-panel,
       .numberfort-panel
-    ):has(.feedback:not(:empty)) {
+    ):has(.hint-area:not([hidden]), .feedback:not(:empty)) {
     max-height: calc(100% - 120px);
     padding-block: 8px;
     & :is(.hint-area, .feedback) {
