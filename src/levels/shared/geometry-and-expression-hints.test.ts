@@ -231,6 +231,10 @@ describe('the hints of a written calculation', () => {
         'Hai số nào cộng lại được số tròn chục thì tính trước cho nhanh. | Hai số nào nhân lại được số tròn chục thì tính trước cho nhanh.':
           ['convenientCalc/askConvenientWay'],
         'Việc nào phải làm trước? Nếu đó là cộng hay trừ thì nằm trong ngoặc.': [
+          'exprBracketsStoryMul/pickExpr',
+          'exprBracketsStoryDiv/pickExpr',
+          'exprBracketsStorySub/pickExpr',
+          'exprBracketsStoryMulSub/pickExpr',
           'exprStoryShare/pickExpr',
           'exprStoryShareFriends/pickExpr',
         ],
@@ -262,10 +266,6 @@ describe('the hints of a written calculation', () => {
         ],
         [rule]: [
           'convenientCalc/askValue',
-          'exprBracketsStoryMul/pickExpr',
-          'exprBracketsStoryDiv/pickExpr',
-          'exprBracketsStorySub/pickExpr',
-          'exprBracketsStoryMulSub/pickExpr',
           'exprBracketsStoryMul/askValue',
           'exprBracketsStoryDiv/askValue',
           'exprBracketsStorySub/askValue',
@@ -289,6 +289,18 @@ describe('the hints of a written calculation', () => {
       byForm({
         'Thử cộng từng cặp số: cặp nào ra số tròn chục thì nằm trong ngoặc nhé. | Thử nhân từng cặp số: cặp nào ra số tròn chục thì nằm trong ngoặc nhé.':
           ['convenientCalc/askConvenientWay'],
+        'Tính số bi trong một hộp trước, rồi nhân với số hộp. Tìm phép tính như thế.': [
+          'exprBracketsStoryMul/pickExpr',
+        ],
+        'Gộp số kẹo của hai bạn trước, rồi mới chia đều. Tìm phép tính như thế.': [
+          'exprBracketsStoryDiv/pickExpr',
+        ],
+        'Tính số kẹo đã cho hai người trước, rồi lấy số kẹo lúc đầu trừ đi số đó.': [
+          'exprBracketsStorySub/pickExpr',
+        ],
+        'Tính số bi một hộp, nhân với số hộp, rồi bớt số đã cho. Tìm phép tính đó.': [
+          'exprBracketsStoryMulSub/pickExpr',
+        ],
         'Tính tất cả số mua về trước, rồi bớt số đã ăn. Tìm phép tính như thế.': [
           'exprStoryBox/pickExpr',
           'exprStoryEat/pickExpr',
@@ -322,17 +334,15 @@ describe('the hints of a written calculation', () => {
           'chooseSignTwoStory*/askSignSecond',
         ],
         'Tính từng bên ra một số trước, rồi so sánh hai số đó nhé.': ['compareExpr/askCompareExpr'],
+        'Tự tính lại theo đúng thứ tự, rồi so với kết quả của bạn ấy nhé.': [
+          'exprCheck/askRightWrong',
+        ],
         'Tính từng biểu thức, ghi kết quả ra giấy, rồi so từng số với số đề cho.': [
           'exprFilterStory/exprFilterGreater',
           'exprFilterStory/exprFilterSmaller',
         ],
         [work]: [
           'convenientCalc/askValue',
-          'exprBracketsStoryMul/pickExpr',
-          'exprBracketsStoryDiv/pickExpr',
-          'exprBracketsStorySub/pickExpr',
-          'exprBracketsStoryMulSub/pickExpr',
-          'exprCheck/askRightWrong',
           'exprBracketsStoryMul/askValue',
           'exprBracketsStoryDiv/askValue',
           'exprBracketsStorySub/askValue',

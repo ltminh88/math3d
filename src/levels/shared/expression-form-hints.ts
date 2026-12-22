@@ -18,6 +18,10 @@ const FILTER: ExpressionRungs = ['lookExpr', 'planFilterEach'];
 
 /** Which expression fits the story: every story has its own order of doing things. */
 const PICK_BY_STORY: Readonly<Record<string, ExpressionRungs>> = {
+  exprBracketsStoryMul: ['lookWhatFirst', 'planPickOneBox'],
+  exprBracketsStoryDiv: ['lookWhatFirst', 'planPickSweetsShared'],
+  exprBracketsStorySub: ['lookWhatFirst', 'planPickSweetsGiven'],
+  exprBracketsStoryMulSub: ['lookWhatFirst', 'planPickBoxesGiven'],
   exprStoryBox: PICK_BOUGHT_EATEN,
   exprStoryEat: PICK_BOUGHT_EATEN,
   exprStoryShare: PICK_JOIN_SHARE,
@@ -29,6 +33,7 @@ const BY_QUESTION: Readonly<Record<string, ExpressionRungs>> = {
   askEach: JOIN_AND_SHARE,
   askEachFriend: JOIN_AND_SHARE,
   askCompareExpr: ['lookExpr', 'planCompareSides'],
+  askRightWrong: ['lookExpr', 'planCheckYourself'],
   exprFilterGreater: FILTER,
   exprFilterSmaller: FILTER,
 };
