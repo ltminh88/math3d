@@ -9,6 +9,27 @@ import { tei } from './english-strings';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
+/** Upcoming start dots whose number would sit on the current dot's
+ * number: starts are pad percentages, so the 44 px dot diameter is
+ * measured against the pad width on screen. Their numbers hide until
+ * their turn (P starts both strokes at one point). */
+export function dotNumbersToHide(
+  starts: readonly (readonly [number, number])[],
+  current: number,
+  padWidthPx: number,
+): Set<number> {
+  const hidden = new Set<number>();
+  const at = starts[current];
+  if (!at) return hidden;
+  starts.forEach((start, i) => {
+    if (i <= current) return;
+    const dx = ((start[0] - at[0]) / 100) * padWidthPx;
+    const dy = ((start[1] - at[1]) / 100) * padWidthPx;
+    if (Math.hypot(dx, dy) < 44) hidden.add(i);
+  });
+  return hidden;
+}
+
 export interface TracePadView {
   readonly pad: HTMLDivElement;
   readonly svg: SVGSVGElement;
@@ -71,6 +92,22 @@ export function buildTracePadView(glyph: TraceGlyph, doc: Document): TracePadVie
     pad.append(dot);
     return dot;
   });
+
+  let currentDot = 0;
+  const refreshDotNumbers = (): void => {
+    const hidden = dotNumbersToHide(
+      glyph.strokes.map((stroke) => stroke.start),
+      currentDot,
+      pad.clientWidth,
+    );
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('trace-dot--number-hidden', hidden.has(i));
+    });
+  };
+  refreshDotNumbers();
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(refreshDotNumbers).observe(pad);
+  }
 
   // R246 (4): the running demo animation, so destroy() can cancel it —
   // leaving mid-demo must not let the demo's continuation finish the
@@ -142,6 +179,8 @@ export function buildTracePadView(glyph: TraceGlyph, doc: Document): TracePadVie
         next.classList.add('trace-dot--current');
         newInk(stroke + 1);
       }
+      currentDot = stroke + 1;
+      refreshDotNumbers();
     },
     pulseDot(stroke) {
       const dot = dots[stroke];
@@ -151,6 +190,8 @@ export function buildTracePadView(glyph: TraceGlyph, doc: Document): TracePadVie
       dot.classList.add('trace-dot--pulse');
     },
     revealAll() {
+      currentDot = glyph.strokes.length;
+      refreshDotNumbers();
       for (let i = 0; i < glyph.strokes.length; i++) {
         if (!inks[i]) newInk(i);
         const ink = inks[i];
