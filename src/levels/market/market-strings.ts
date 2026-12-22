@@ -19,7 +19,7 @@ const define = (defineFn: typeof defineStrings) =>
       guideClock: 'Đọc giờ và tính thời gian nhé.',
       guideCalendar: 'Xem lịch và đếm ngày nhé.',
       guideMoney: 'Tính tiền mua hàng và tiền thừa nhé.',
-      guideData: 'Đọc bảng, đếm dấu và xem điều gì có thể xảy ra nhé.',
+      guideData: 'Đọc bảng, đếm dấu O và xem điều gì có thể xảy ra nhé.',
       guideMix: 'Mỗi món một dạng bài, làm chậm mà chắc nhé.',
       hint: 'Gợi ý',
       next: 'Món tiếp theo',

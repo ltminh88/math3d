@@ -84,7 +84,8 @@ export const tableMaxMin: DataGenerator = (rng, tier) => {
         : group === 'books'
           ? 'askLeastBooks'
           : 'askLeast';
-    return labelChoiceStep(rng, ref(askKey), headerRef(headers[col] as string), others);
+    const ask = group === 'books' ? ref(askKey) : ref(askKey, { kind: `l:${which}_${group}` });
+    return labelChoiceStep(rng, ask, headerRef(headers[col] as string), others);
   });
   return dataSceneItem(
     'table-max-min',

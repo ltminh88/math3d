@@ -68,7 +68,7 @@ const vi = {
   askTempHotColdDiff: 'Nơi nóng nhất và nơi lạnh nhất chênh nhau bao nhiêu độ C?',
   tempHotDiff: 'Nhiệt độ buổi trưa ở ba nơi:',
   tempDropCompare:
-    'Ở {x}: A buổi trưa {a}°C, B buổi tối {b}°C. Ở {y}: C buổi trưa {c}°C, D buổi tối {d}°C.',
+    'Ở {x}: buổi trưa {a}°C (nhiệt kế A), buổi tối {b}°C (B). Ở {y}: buổi trưa {c}°C (C), buổi tối {d}°C (D).',
   askBiggerDrop: 'Nơi nào lạnh đi nhiều hơn?',
   askDropDiff: 'Hai nơi giảm nhiệt độ chênh nhau bao nhiêu độ C?',
   sameDrop: 'Giảm bằng nhau',

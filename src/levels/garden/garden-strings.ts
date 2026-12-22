@@ -58,7 +58,7 @@ const define = (defineFn: typeof defineStrings) =>
       hintStoryEat:
         'Có {n} túi, mỗi túi {p}. Tìm xem có tất cả bao nhiêu trước, rồi bớt đi số đã ăn.',
       hintStoryBox:
-        'Có {n} hộp, mỗi hộp {p}. Tìm xem có tất cả bao nhiêu trước, rồi bớt đi số đã cho.',
+        'Có {n} hộp, mỗi hộp {p}. Tìm xem có tất cả bao nhiêu trước, rồi bớt đi số đã ăn.',
       hintStoryShare: 'Gộp số của hai lớp lại trước (viết trong ngoặc), rồi chia đều cho {n} nhóm.',
       hintStoryShareFriends:
         'Gộp số của hai bạn lại trước (viết trong ngoặc), rồi chia đều cho {n} bạn.',

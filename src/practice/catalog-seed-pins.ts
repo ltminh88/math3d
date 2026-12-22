@@ -1,3 +1,5 @@
+// Re-pinned for the table question: table-max-min names the kind (fruit, animal, toy,
+// activity) in askMost/askLeast; the tables, numbers and options are the same.
 // Re-pinned for the Roman clock question: roman-clock-hour tier 2 asks which Roman numeral
 // the short hand points to; the hours and options are the same.
 // Re-pinned for question wording: the six wp skills state their goal in the pickExpr
@@ -152,7 +154,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'money-wp': '2968900a',
   'tally-count': '4389259d',
   'table-read': '441ae0e0', // savings money context (thousands of đồng)
-  'table-max-min': '284c89cd',
+  'table-max-min': '0f990de6',
   'table-sums': 'ec73e26d', // savings money context (thousands of đồng)
   'table-fill-missing': 'f1a4d9bb',
   'chance-bag': '3f4304c4',

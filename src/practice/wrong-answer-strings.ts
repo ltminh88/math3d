@@ -218,7 +218,8 @@ const twaRaw = defineStrings('wrongAnswer', {
       'Số thừa {w} còn đủ {per} thì vẫn xếp thêm được một hộp nữa. Mình xếp thêm một hộp nhé.',
     remFloorPickTooBig: 'Kiểm tra lại nhé: số còn thừa phải bé hơn số ở mỗi hộp.',
     remFloorPickOneMore: 'Xếp lại từng hộp nhé: mỗi hộp {per} cái, đếm số hộp đầy.',
-    remFloorPickRemainderWrong: 'Bạn kiểm tra lại cả số hộp lẫn số còn thừa nhé.',
+    remFloorPickRemainderWrong:
+      'Số hộp đúng rồi, nhưng số còn thừa chưa đúng. Bạn lấy {total} trừ đi số đã xếp nhé.',
     remFloorPickSwapped:
       'Bạn điền ngược hai số rồi. Số hộp là số lần xếp được, số thừa là phần còn lại nhé.',
     remFloorLeftTooBigMany: 'Số còn thừa phải bé hơn số ở mỗi hộp. Xếp lại xem còn thừa mấy nhé.',
@@ -510,7 +511,8 @@ const twaRaw = defineStrings('wrongAnswer', {
     remFloorLeftTooBig: 'A leftover of {w} still fills another box of {per}. Pack one more box.',
     remFloorPickTooBig: 'Check again: the leftover must be smaller than the number in each box.',
     remFloorPickOneMore: 'Pack again box by box: {per} in each, and count the full boxes.',
-    remFloorPickRemainderWrong: 'Check both the boxes and the leftover again.',
+    remFloorPickRemainderWrong:
+      'The boxes are right, but the leftover is not. Take the packed amount away from {total}.',
     remFloorPickSwapped:
       'You swapped the two numbers. The boxes are how many times you packed; the leftover is what is left.',
     remFloorLeftTooBigMany:

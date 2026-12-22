@@ -27,7 +27,7 @@ export const trr = defineStrings('reasoningRound', {
       'Tìm số của bạn thứ hai trước, bằng phép chia. Sau đó cộng thêm số của bạn thứ nhất.',
     planMoreLessTotal: 'Tìm số của bạn thứ hai, rồi cộng số của cả hai bạn.',
     lookUnit: 'Các phần bằng nhau. Tìm một phần trước, rồi mới tính số phần mà bài hỏi nhé.',
-    planUnit: 'Chia đều tìm một phần, rồi nhân với số phần bài hỏi.',
+    planUnit: 'Chia đều để tìm một phần, rồi nhân với số phần bài hỏi.',
     planTimesCompare: 'Hỏi “gấp mấy lần” thì lấy số lớn chia cho số bé, không làm phép trừ.',
     planMoreCompare: 'Hỏi “nhiều hơn bao nhiêu” thì lấy số lớn trừ đi số bé.',
     lookPattern: 'Dãy đang tăng hay giảm? Mỗi bước hơn kém bao nhiêu?',

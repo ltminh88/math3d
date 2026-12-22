@@ -18,7 +18,7 @@ const define = (defineFn: typeof defineStrings) =>
       reasoningTitle: 'Câu đố chia quả của bác Gấu',
       sharePrompt: 'Có {total} quả. Chia đều cho {groups} bạn thì mỗi bạn được mấy quả?',
       packPrompt: 'Bác Gấu xếp {total} quả vào giỏ, mỗi giỏ {size} quả. Xếp được mấy giỏ?',
-      familyPrompt: 'Ba số {a}, {b} và {p} liên quan với nhau. Điền số còn thiếu nhé!',
+      familyPrompt: 'Từ ba số {a}, {b}, {p} viết được các phép tính này. Điền số còn thiếu nhé!',
       guideShare: 'Bấm vào một quả rồi bấm vào bạn thú, hoặc kéo quả sang. Chia đều nhé!',
       guidePack: 'Mỗi giỏ đựng vừa {size} quả. Đầy giỏ này thì có giỏ mới.',
       guideFamily:

@@ -25,7 +25,7 @@ export const MEASUREMENT_EXTRA_VI = {
   tempSameDay: 'Nhiệt độ ở {place} trong một ngày:',
   tempSameDays: 'Nhiệt độ buổi trưa ở {place} trong ba ngày:',
   tempDropSamePlace:
-    'Thứ hai ở {place}: A buổi trưa {a}°C, B buổi tối {b}°C. Thứ ba: C buổi trưa {c}°C, D buổi tối {d}°C.',
+    'Ở {place}, thứ Hai: buổi trưa {a}°C (nhiệt kế A), buổi tối {b}°C (B). Thứ Ba: buổi trưa {c}°C (C), buổi tối {d}°C (D).',
   // One place, two times / three days: the questions name the times and the
   // days, not "nơi" (the legacy askTempDiff/askHottest/askBiggerDrop/askDropDiff).
   askTempDiffDay: 'Buổi sáng và buổi tối chênh nhau bao nhiêu độ C?',
