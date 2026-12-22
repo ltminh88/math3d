@@ -2,6 +2,7 @@
 // per skill (built in reasoning-round-hints.ts) — 1 encourage, 2 the picture ("sơ đồ đoạn
 // thẳng"), 3 the strategy plus the current step's operation with "?".
 import { defineStrings } from '../../i18n/i18n';
+import { TIME_HINT_STRINGS } from './time-hint-strings';
 
 export const trr = defineStrings('reasoningRound', {
   vi: {
@@ -56,6 +57,7 @@ export const trr = defineStrings('reasoningRound', {
     lookFindDividend: 'Muốn tìm số bị chia, ta lấy thương nhân với số chia.',
     lookFindDivisor: 'Muốn tìm số chia, ta lấy số bị chia chia cho thương.',
     lookOtherSide: 'Tính bên không có dấu ? trước. Có kết quả rồi mới tìm số còn thiếu.',
+    planAddOtherSide: 'Cộng hàng đơn vị trước, có hàng chục thì cộng tiếp hàng chục nhé.',
     lookLeftToRight: 'Chỉ có phép cộng và phép trừ thì tính lần lượt từ trái sang phải.',
     lookElapsedBack: 'Từ giờ kết thúc, đếm lùi dần cho đủ số phút trong bài nhé.',
     lookKem: '“Kém” là chưa tới giờ đó: còn thiếu mấy phút nữa mới tới.',
@@ -84,6 +86,7 @@ export const trr = defineStrings('reasoningRound', {
     lookReduceTimes:
       '“Giảm đi một số lần” khác với “giảm đi một số đơn vị”. Nhớ lại xem mỗi kiểu làm phép tính gì nhé.',
     planReduceTimes: '“Giảm đi mấy lần” thì ngược lại với “gấp lên mấy lần”.',
+    ...TIME_HINT_STRINGS.vi,
   },
   en: {
     badge: 'Thinking challenge',
@@ -140,6 +143,7 @@ export const trr = defineStrings('reasoningRound', {
     lookFindDividend: 'To find the dividend, multiply the quotient by the divisor.',
     lookFindDivisor: 'To find the divisor, divide the dividend by the quotient.',
     lookOtherSide: 'Work out the side without the ? first. Then find the missing number.',
+    planAddOtherSide: 'Add the ones first. If there are tens, add the tens next.',
     lookLeftToRight: 'With only + and −, work from left to right.',
     lookElapsedBack: 'Start at the end time and count back all the minutes in the problem.',
     lookKem: 'That hour has not come yet: some minutes are still missing.',
@@ -173,6 +177,7 @@ export const trr = defineStrings('reasoningRound', {
     lookReduceTimes:
       '“Make n times smaller” is not “take away n”. Remember which calculation each one needs.',
     planReduceTimes: '“n times smaller” is the opposite of “n times bigger”.',
+    ...TIME_HINT_STRINGS.en,
   },
 });
 
