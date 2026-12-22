@@ -2,6 +2,7 @@
 // plus the operation of the step the child is on, with "?" where its result goes. A hint never
 // states the current step's answer; it only reuses numbers already on screen (the story, the
 // prompts and the answers of the steps already done).
+import { t } from '../../i18n/i18n';
 import type { PracticeItem } from '../../practice/practice-scene';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { ReasoningItem } from '../../reasoning/reasoning-types';
@@ -11,6 +12,9 @@ import { type ReasoningStringKey, trr } from './reasoning-round-strings';
 import { stepOperation } from './step-operation';
 
 type Key = ReasoningStringKey;
+
+/** Bare keys belong to the reasoning table; a dotted key names its own table. */
+const hintText = (key: string): string => (key.includes('.') ? t(key) : trr(key as Key));
 
 const HINTS: Readonly<Record<string, readonly [look: Key, plan: Key]>> = {
   'wp-times-then-add': ['lookWp', 'planTimesAdd'],
@@ -92,12 +96,12 @@ export function reasoningHint(item: PracticeItem, rung: number, stepIndex: numbe
   // The compare skills ask the other question first at the top tier, so the
   // look and the plan follow the step's question: "how many more" gets the
   // neutral bar look and subtracts, "how many times" divides.
-  if (rung === 2) return trr(compare && stepKey.startsWith('askMore') ? 'lookCompare' : look);
+  if (rung === 2) return hintText(compare && stepKey.startsWith('askMore') ? 'lookCompare' : look);
   const planKey = compare
     ? stepKey.startsWith('askMore')
       ? 'planMoreCompare'
       : 'planTimesCompare'
     : plan;
   const op = hintStepOperation(item, stepIndex);
-  return op ? `${trr(planKey)} ${trr('thisStep', { op })}` : trr(planKey);
+  return op ? `${hintText(planKey)} ${trr('thisStep', { op })}` : hintText(planKey);
 }
