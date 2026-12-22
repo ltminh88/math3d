@@ -169,7 +169,8 @@ export function explainWrongAnswer(input: WrongAnswerInput): WrongAnswerExplanat
     input.skillId === 'add-5digit' ||
     input.skillId === 'sub-5digit' ||
     input.skillId === 'add-sub-find-error' ||
-    input.skillId === 'add-missing-digit'
+    input.skillId === 'add-missing-digit' ||
+    input.skillId === 'add-sub-column'
   )
     return explainCarry(ctx);
   if (
