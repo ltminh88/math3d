@@ -6,6 +6,7 @@ import type { PracticeItem } from '../../practice/practice-scene';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { ReasoningItem } from '../../reasoning/reasoning-types';
 import { isArithmeticHintKey, tah } from './arithmetic-hint-strings';
+import { isNumberHintKey, trn } from './number-hint-strings';
 import { questionFormHint } from './question-form-hints';
 import { familyHint, usesExpressionHints } from './reasoning-family-hints';
 import { type ReasoningStringKey, trr } from './reasoning-round-strings';
@@ -13,8 +14,11 @@ import { stepOperation } from './step-operation';
 
 type Key = ReasoningStringKey;
 
-/** A rung key lives in the reasoning table or the arithmetic one. */
-const rungText = (key: string): string => (isArithmeticHintKey(key) ? tah(key) : trr(key as Key));
+/** A rung key lives in exactly one table: the arithmetic one, the number one or the reasoning one. */
+const rungText = (key: string): string => {
+  if (isArithmeticHintKey(key)) return tah(key);
+  return isNumberHintKey(key) ? trn(key) : trr(key as Key);
+};
 
 const HINTS: Readonly<Record<string, readonly [look: Key, plan: Key]>> = {
   'wp-times-then-add': ['lookWp', 'planTimesAdd'],
