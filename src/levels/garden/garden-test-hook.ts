@@ -1,10 +1,25 @@
 // Test builds only (`vite build --mode test`): `window.__garden` lets e2e specs read the running
 // round (kind, skill, tier, what the current step expects) and the 3D replies. Installed from the
 // scene behind `import.meta.env.MODE === 'test'`, removed when the level exits.
+import { skillKey } from '../../learning/fact-key';
+import {
+  installLevelSweepHook,
+  sweepRng,
+  sweepStats,
+  sweepSteps,
+} from '../shared/level-sweep-test-hook';
+import { levelSkillItem } from '../shared/reasoning-round-slot';
+import { GARDEN_ADD_SUB_SKILLS } from './garden-add-sub-slots';
 import type { PromptRenderer } from './garden-prompt-render';
-import type { GardenViews } from './garden-round-controller';
+import type { GardenRoundController, GardenViews } from './garden-round-controller';
 import type { GardenRoundFlow } from './garden-round-flow';
-import type { GardenKind } from './garden-round-plan';
+import {
+  buildGardenItem,
+  GARDEN_SKILLS,
+  type GardenKind,
+  type GardenRound,
+  gardenKindOf,
+} from './garden-round-plan';
 
 export interface GardenTestState {
   round: number;
@@ -42,6 +57,7 @@ export function installGardenTestHook(
   flow: GardenRoundFlow,
   views: GardenViews,
   render: PromptRenderer,
+  controller?: GardenRoundController,
 ): () => void {
   window.__garden = {
     state: () => {
@@ -76,7 +92,35 @@ export function installGardenTestHook(
     kinds: () => flow.rounds.map((r) => r.kind),
     factKeys: () => flow.rounds.map((r) => r.factKey),
   };
+  // The states sweep: present any garden skill (the eight, plus the add/sub slot
+  // pool) as round 0 through the controller.
+  const removeSweep = controller
+    ? installLevelSweepHook({
+        level: 'garden',
+        skills: [...GARDEN_SKILLS, ...GARDEN_ADD_SUB_SKILLS],
+        present(skillId, seed, tier) {
+          const rng = sweepRng(seed);
+          const addSub = GARDEN_ADD_SUB_SKILLS.includes(skillId);
+          const item = addSub
+            ? levelSkillItem(skillId, rng, tier, sweepStats(skillId, tier), new Set())
+            : buildGardenItem(skillId, rng, tier);
+          const round: GardenRound = {
+            kind: addSub ? 'addsub' : gardenKindOf(skillId),
+            skillId,
+            factKey: skillKey(skillId),
+            item,
+          };
+          (flow.rounds as GardenRound[])[0] = round;
+          flow.index = -1;
+          flow.roundComplete = true;
+          flow.next();
+          controller.startRound();
+          return sweepSteps(item);
+        },
+      })
+    : () => {};
   return () => {
+    removeSweep();
     delete window.__garden;
   };
 }
