@@ -85,7 +85,7 @@ async function measure(page: Page, region: string, label: string) {
         const out: string[] = [];
         const els = [
           ...panel.querySelectorAll<HTMLElement>(
-            '.hint-area,.feedback,.kit-pad,.kit-choices,.kit-multi,.kit-order,.kit-match,[class*="-next"],.kit-step-card',
+            '.hint-area,.feedback,[class*="hint-button"],.kit-pad,.kit-choices,.kit-multi,.kit-order,.kit-match,[class*="-next"],.kit-step-card',
           ),
         ].filter(
           (e) =>
@@ -426,6 +426,7 @@ for (const region of CHAIN) {
           a = Number(data.divisor),
           b = p / a;
         const answers = data.kind !== 'family' ? [b] : a === b ? [p, b] : [p, p, b, a];
+        if (data.kind !== 'family') await hints(page, region, `${label}-${data.kind}-hintonly`);
         await typeNum(page, (answers[0] as number) + 1);
         if (data.kind !== 'family') {
           await measure(page, region, `${label}-${data.kind}-wrong`);
@@ -437,6 +438,7 @@ for (const region of CHAIN) {
       }
       if (region === 'city') {
         const s = s0;
+        await hints(page, region, `${label}-hintonly`);
         if (s.kind === 'windows') {
           await typeNum(page, s.product + 1);
         } else {
@@ -488,6 +490,7 @@ for (const region of CHAIN) {
         let first = true;
         while (s.phase === 'steps' && s.step && typeof s.step !== 'string') {
           if (first) {
+            await hints(page, region, `${label}-hintonly`);
             await giveStep(page, region, s.step, false);
             await measure(page, region, `${label}-wrong`);
             await hints(page, region, label);
@@ -532,6 +535,7 @@ for (const region of CHAIN) {
           const step = (s.steps as Step[])[s.stepIndex ?? 0] as Step;
           const isLast = s.stepIndex === (s.steps as Step[]).length - 1;
           if (first || isLast) {
+            await hints(page, region, `${label}-s${s.stepIndex}-hintonly`);
             await giveStep(page, region, step, false);
             await measure(page, region, `${label}-s${s.stepIndex}-wrong`);
             await hints(page, region, `${label}-s${s.stepIndex}`);
@@ -575,6 +579,7 @@ for (const region of CHAIN) {
         const isLast = totalSteps !== null && s.stepIndex === totalSteps - 1;
         const family = region === 'tower' && (s0.format === 'family' || s.format === 'family');
         if ((first || isLast) && !family) {
+          await hints(page, region, `${label}-s${s.stepIndex ?? 0}-hintonly`);
           await giveStep(page, region, e, false);
           await measure(page, region, `${label}-s${s.stepIndex ?? 0}-wrong`);
           await hints(page, region, `${label}-s${s.stepIndex ?? 0}`);

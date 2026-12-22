@@ -144,3 +144,24 @@
     align-items: start;
   }
 }
+@media (max-height: 520px) and (max-width: 1000px) {
+  .level-layer
+    :is(.market-panel, .cave-panel, .garden-panel, .numberfort-panel):has(
+      .hint-area:not([hidden]),
+      .feedback:not(:empty)
+    ) {
+    padding-block: 2px;
+    row-gap: 2px;
+    & :is(.market-scene, .numberfort-scene) svg {
+      max-height: 48px;
+    }
+    & .kit-pad__display {
+      min-height: 32px;
+      line-height: 32px;
+    }
+  }
+  .level-layer .field-panel:has(.feedback:not(:empty)) .field-prompt {
+    align-self: start;
+    height: auto;
+  }
+}
