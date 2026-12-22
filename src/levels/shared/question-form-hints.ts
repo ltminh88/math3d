@@ -3,11 +3,10 @@
 import { skillEntry } from '../../learning/skill-catalog';
 import type { PracticeItem } from '../../practice/practice-scene';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
-import { numberFormHint } from './number-form-hints';
+import { type NumberRungs, numberFormHint } from './number-form-hints';
 import type { ReasoningStringKey } from './reasoning-round-strings';
 
-/** Bare keys belong to the reasoning table; a dotted key names its own table. */
-type Rungs = readonly [look: string, plan: string];
+type Rungs = NumberRungs;
 type ReasoningRungs = readonly [look: ReasoningStringKey, plan: ReasoningStringKey];
 type PromptParams = PracticeItem['story']['params'];
 
