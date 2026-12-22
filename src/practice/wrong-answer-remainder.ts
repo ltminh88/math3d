@@ -132,7 +132,8 @@ function explainCeil(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
     // T1 step 0: how many full cars.
     if (w === q + 1) return { key: 'remCeilFullOneMore' };
     if (w === r) return { key: 'remCeilFullRemainder', params: { per } };
-    return { key: 'remCeilFallback' };
+    // Full cars only: the one-more-car fallback would lead to the wrong count.
+    return { key: 'remCeilFullFallback', params: { per, total } };
   }
   // askNeed (T1 step 1 / T2): how many cars in total.
   if (w === q) return { key: 'remCeilNeedRoundedDown', params: { q, r } };

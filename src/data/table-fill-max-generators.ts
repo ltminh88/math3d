@@ -74,13 +74,14 @@ export const tableMaxMin: DataGenerator = (rng, tier) => {
     const others = headers
       .filter((_, i) => i !== col)
       .map((h) => ({ value: headerRef(h), misconception: 'wrong-category' as const }));
-    // The books form asks about groups, not kinds (review B4).
+    // The books table asks about groups, not kinds (review B4) — whichever
+    // tier drew it, so the question follows the group, not the form.
     const askKey =
       which === 'most'
-        ? form === 'books'
+        ? group === 'books'
           ? 'askMostBooks'
           : 'askMost'
-        : form === 'books'
+        : group === 'books'
           ? 'askLeastBooks'
           : 'askLeast';
     return labelChoiceStep(rng, ref(askKey), headerRef(headers[col] as string), others);

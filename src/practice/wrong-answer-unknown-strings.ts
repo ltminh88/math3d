@@ -33,9 +33,9 @@ export const UNKNOWN_WRONG_ANSWER_VI = {
   unknownGivenDivisorShare:
     'Bạn điền số {n} rồi, nhưng {n} là số đã cho trong đề. Mình thử lấy {n} nhân {q} xem bằng mấy nhé.',
   unknownSubFirstRightSide:
-    'Vế phải bằng {s} trừ {a}, bạn còn phải cộng {a} nữa. Mình thử cộng thêm {a} xem bằng mấy nhé.',
+    'Đó là số còn lại sau khi đã trừ {a}. Muốn tìm số lúc đầu, mình thử cộng thêm {a} xem bằng mấy nhé.',
   unknownSubFirstDoubleSub:
-    'Bạn trừ {a} thêm một lần nữa rồi. Vế phải bằng {s} trừ {a}, mình cộng thêm {a} nhé.',
+    'Bạn trừ {a} thêm một lần nữa rồi. Muốn tìm số lúc đầu thì phải cộng thêm {a}, bạn thử lại nhé.',
   unknownSubFirstGivenA:
     'Số {a} là số trừ đi, bạn còn phải cộng thêm {a} vào {b}. Mình thử lấy {b} cộng {a} xem bằng mấy nhé.',
   unknownPartAddInstead:
@@ -49,7 +49,7 @@ export const UNKNOWN_WRONG_ANSWER_VI = {
   unknownPartSubInsteadAdd:
     'Bạn lấy {a} trừ {b} rồi, nhưng chỗ này cần phép cộng. Mình thử lấy {a} cộng {b} xem bằng mấy nhé.',
   unknownPartOneAddend:
-    'Bạn mới lấy số {a} thôi, vế phải còn cộng thêm {b} nữa. Mình cộng {a} với {b} xem bằng mấy nhé.',
+    'Bạn mới lấy số {a} thôi, còn phải cộng thêm {b} nữa. Mình cộng {a} với {b} xem bằng mấy nhé.',
   unknownForgotStep:
     'Bạn tính xong {b} nhân {c} rồi, còn phải cộng {a} nữa. Mình cộng thêm {a} rồi thử lại nhé.',
   unknownForgotStepSub:
@@ -75,7 +75,7 @@ export const UNKNOWN_WRONG_ANSWER_VI = {
   unknownPartSubInsteadWp:
     'Bạn lấy {b} trừ {c} rồi, nhưng chỗ này cần phép nhân. Mình thử lấy {c} nhân {b} xem bằng mấy nhé.',
   unknownPartUsedAWp:
-    'Bạn dùng số {a} rồi. Vế phải chỉ có {b} và {c}, mình thử lấy {c} nhân {b} nhé.',
+    'Bước này chưa cần số {a}. Bước này chỉ có {b} và {c}, mình thử lấy {c} nhân {b} nhé.',
   unknownForgotStepWp:
     'Bạn tính xong {c} nhân {b} rồi, còn phải cộng {a} nữa. Mình cộng thêm {a} rồi thử lại nhé.',
   unknown1Fallback: 'Bạn thử thay số vừa tìm vào dấu ? xem hai bên có bằng nhau không nhé.',
@@ -111,9 +111,9 @@ export const UNKNOWN_WRONG_ANSWER_EN: Record<keyof typeof UNKNOWN_WRONG_ANSWER_V
   unknownGivenDivisorShare:
     'You wrote {n}, but {n} is already in the question. Try {n} times {q} and see what you get.',
   unknownSubFirstRightSide:
-    'The right side is {s} minus {a}; you still need to add {a}. Try adding {a} and see what you get.',
+    'That is what is left after taking away {a}. To find the starting number, try adding {a} back and see what you get.',
   unknownSubFirstDoubleSub:
-    'You took away {a} one more time. The right side is {s} minus {a}, so add {a} back.',
+    'You took away {a} one more time. To find the starting number you need to add {a} back — try again.',
   unknownSubFirstGivenA:
     'The number {a} is what gets taken away; you still need to add {a} to {b}. Try {b} plus {a} and see what you get.',
   unknownPartAddInstead:
@@ -126,7 +126,7 @@ export const UNKNOWN_WRONG_ANSWER_EN: Record<keyof typeof UNKNOWN_WRONG_ANSWER_V
   unknownPartSubInsteadAdd:
     'You took {b} away from {a}, but this part needs an addition. Try {a} plus {b} and see what you get.',
   unknownPartOneAddend:
-    'You only took {a}; the right side also adds {b}. Try {a} plus {b} and see what you get.',
+    'You only took {a}; you still need to add {b} as well. Try {a} plus {b} and see what you get.',
   unknownForgotStep: 'You worked out {b} times {c}; now add {a} as well. Add {a}, then try again.',
   unknownForgotStepSub: 'You took away {a}, but you need to add {a}. Add {a}, then try again.',
   unknownForgotDivide:
@@ -143,7 +143,8 @@ export const UNKNOWN_WRONG_ANSWER_EN: Record<keyof typeof UNKNOWN_WRONG_ANSWER_V
     'You added {b} and {c}, but this part needs a multiplication. Try {c} times {b} and see what you get.',
   unknownPartSubInsteadWp:
     'You took {c} away from {b}, but this part needs a multiplication. Try {c} times {b} and see what you get.',
-  unknownPartUsedAWp: 'You used {a}. The right side only has {b} and {c}; try {c} times {b}.',
+  unknownPartUsedAWp:
+    'This step does not need {a} yet. This step only has {b} and {c}; try {c} times {b}.',
   unknownForgotStepWp:
     'You worked out {c} times {b}; now add {a} as well. Add {a}, then try again.',
   unknown1Fallback: 'Try your number in place of ? and check whether both sides are equal.',
