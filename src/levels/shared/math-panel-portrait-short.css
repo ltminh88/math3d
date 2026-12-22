@@ -1,0 +1,23 @@
+/* Short portrait phones: the solved field sheet scrolled 20-23 px at 375x667
+   and 390x664, clipping its top while the next-bed button sat at the bottom
+   edge. The speech card ends about 49 px above the sheet there, so let the
+   sheet grow into that gap and tighten its vertical padding; a fine pointer
+   also shows the key-help row inside the sheet. Taller portrait frames keep
+   the compact cap. */
+@media (max-height: 699px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .field-panel {
+    max-height: calc(100% - 156px);
+    padding-block: 8px;
+  }
+  .level-layer :is(.field-tip, .field-tools) {
+    margin-bottom: 6px;
+  }
+}
+
+/* The workshop hint label carries an emoji, so it keeps the taller touch
+   floor on every compact portrait frame. */
+@media (max-height: 799px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .workshop-hint-button {
+    min-height: 45px;
+  }
+}
