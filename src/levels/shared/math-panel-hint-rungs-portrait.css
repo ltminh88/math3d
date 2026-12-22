@@ -1,6 +1,6 @@
 /* Phone portrait, every hint rung open after a wrong answer: scene, card,
-   hint and feedback stacked past the sheet. The sheet only tightens while a
-   hint and the wrong-answer feedback both show; asking keeps the original
+   hint and feedback stacked past the sheet. The sheet only tightens once
+   the wrong-answer feedback shows (with or without a hint); asking keeps the original
    sizes (the market clock and text included). Buttons and keys stay >= 44 px
    (45 with an emoji), text >= 13 px, garden pots shrink whole, never clip. */
 @media (max-height: 900px) and (max-aspect-ratio: 21 / 20) {
@@ -15,7 +15,7 @@
       .cave-panel,
       .market-panel,
       .numberfort-panel
-    ):has(.hint-area:not([hidden])):has(.feedback:not(:empty)) {
+    ):has(.feedback:not(:empty)) {
     max-height: calc(100% - 120px);
     padding-block: 8px;
     & :is(.hint-area, .feedback) {
@@ -127,7 +127,7 @@
     display: none;
   }
   .level-layer
-    .workshop-panel:has(.hint-area:not([hidden]), .workshop-next:not([hidden]))
+    .workshop-panel:has(.feedback:not(:empty), .workshop-next:not([hidden]))
     :is(.workshop-grid, .workshop-board svg) {
     zoom: 0.78;
   }
