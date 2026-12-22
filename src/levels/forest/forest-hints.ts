@@ -8,8 +8,8 @@ import type { ForestStrings } from './forest-strings';
 export const skipCount = (round: ForestRound): string =>
   Array.from({ length: round.quotient }, (_, i) => round.divisor * (i + 1)).join(', ');
 
-function hintText(ts: ForestStrings, rung: HintRung, round: ForestRound): string {
-  if (rung <= 1) return ts('hint1');
+export function hintText(ts: ForestStrings, rung: HintRung, round: ForestRound): string {
+  if (rung <= 1) return ts(round.kind === 'family' ? 'hint1Family' : 'hint1');
   if (rung === 2) {
     if (round.kind === 'share') return ts('hint2');
     if (round.kind === 'pack') return ts('hint2Pack', { size: round.divisor });

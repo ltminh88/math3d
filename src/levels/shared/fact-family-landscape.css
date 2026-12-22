@@ -1,0 +1,22 @@
+/* A fact family on a narrow phone held sideways. Side by side, two sums had about 93 px each:
+   every sum with a ten broke in two ("70 : 10 =" / "7") and the solved panel scrolled. Here the
+   three numbers stand on the left and the four sums on the right, one line each. */
+@media (max-height: 520px) and (max-width: 843px) {
+  .level-layer :is(.forest-question[data-kind="family"], .tower-question[data-format="family"]) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+  .level-layer :is(.forest-house, .tower-house) {
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+  }
+  .level-layer :is(.forest-family, .tower-family) {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 0;
+    white-space: nowrap;
+  }
+}
