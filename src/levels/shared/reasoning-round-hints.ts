@@ -6,6 +6,7 @@ import type { PracticeItem } from '../../practice/practice-scene';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { ReasoningItem } from '../../reasoning/reasoning-types';
 import { isArithmeticHintKey, tah } from './arithmetic-hint-strings';
+import { isMixedHintKey, trm } from './mixed-hint-strings';
 import { isNumberHintKey, trn } from './number-hint-strings';
 import { questionFormHint } from './question-form-hints';
 import { familyHint, usesExpressionHints } from './reasoning-family-hints';
@@ -14,9 +15,10 @@ import { stepOperation } from './step-operation';
 
 type Key = ReasoningStringKey;
 
-/** A rung key lives in exactly one table: the arithmetic one, the number one or the reasoning one. */
+/** A rung key lives in exactly one table: arithmetic, mixed, number or reasoning. */
 const rungText = (key: string): string => {
   if (isArithmeticHintKey(key)) return tah(key);
+  if (isMixedHintKey(key)) return trm(key);
   return isNumberHintKey(key) ? trn(key) : trr(key as Key);
 };
 
