@@ -44,8 +44,7 @@ const define = (defineFn: typeof defineStrings) =>
       nextLast: 'Dựng xong vườn đá',
       hint1: 'Nhìn thật kỹ hình rồi thử lại nhé. Bạn làm được mà!',
       defMidpoint: 'M là trung điểm của đoạn thẳng AB khi M ở giữa A và B, và AM dài bằng MB.',
-      defCircle:
-        'Bán kính nối tâm O với một điểm trên đường tròn. Đường kính đi qua tâm O, nối hai điểm trên đường tròn, gồm hai bán kính.',
+      defCircle: 'Bán kính nối tâm O với đường tròn. Đường kính đi qua tâm O, gồm hai bán kính.',
       defRightAngle:
         'Góc vuông vừa khít góc của ê-ke. Hình có xoay nghiêng thì góc vuông vẫn là góc vuông.',
       def_triangle: 'Hình tam giác có ba cạnh và ba góc.',
@@ -61,8 +60,7 @@ const define = (defineFn: typeof defineStrings) =>
       defSphere: 'Khối cầu tròn đều mọi phía, như quả bóng.',
       defVertex: 'Đỉnh là điểm mà hai cạnh của hình gặp nhau.',
       defSide: 'Mỗi cạnh là đoạn thẳng nối hai đỉnh liền nhau của hình.',
-      defParts:
-        'Mặt là phần phẳng của khối, cạnh là chỗ hai mặt gặp nhau, đỉnh là chỗ các cạnh gặp nhau. Nhớ đếm cả phía sau nhé!',
+      defParts: 'Mặt là phần phẳng. Cạnh là chỗ hai mặt gặp nhau. Đỉnh là chỗ các cạnh gặp nhau.',
       aidMidpoint: 'Nhìn hai phần của khúc gỗ được tô hai màu, đếm vạch từng xăng-ti-mét nhé.',
       aidCircle: 'Nhìn đường nét đứt: nó đi qua tâm O, gồm hai bán kính.',
       aidRightAngle: 'Ê-ke mẫu nằm ở góc bảng. Đặt ê-ke vào từng góc: góc vuông khít cả hai cạnh.',
@@ -121,8 +119,7 @@ const define = (defineFn: typeof defineStrings) =>
       hint1: 'Look at the picture carefully and try again. You can do it!',
       defMidpoint:
         'M is the midpoint of segment AB when M is between A and B and AM is as long as MB.',
-      defCircle:
-        'A radius joins the centre O to a point on the circle. A diameter goes through O and joins two points on the circle: it is two radii.',
+      defCircle: 'A radius joins O to the circle. A diameter goes through O and is two radii.',
       defRightAngle:
         'A right angle fits the corner of the set square. A turned shape still has its right angles.',
       def_triangle: 'A triangle has three sides and three angles.',
@@ -138,8 +135,7 @@ const define = (defineFn: typeof defineStrings) =>
       defSphere: 'A sphere is perfectly round from every side, like a ball.',
       defVertex: 'A vertex is a point where two sides of the shape meet.',
       defSide: 'Each side joins two vertices that are next to each other.',
-      defParts:
-        'A face is a flat side, an edge is where two faces meet, a vertex is where edges meet. Count the back too!',
+      defParts: 'Faces are flat. Two faces meet at an edge, and edges meet at a vertex.',
       aidMidpoint: 'Look at the two coloured parts of the log and count each centimetre mark.',
       aidCircle: 'Look at the dashed line: it goes through O and is two radii.',
       aidRightAngle:
