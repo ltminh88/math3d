@@ -40,7 +40,15 @@ function labelLines(text: string): readonly string[] {
 function cellLabel(x: number, y: number, text: string): SVGElement[] {
   const lines = labelLines(text);
   const top = y - ((lines.length - 1) * LINE_H) / 2;
-  return lines.map((line, i) => dsLabel(x, top + i * LINE_H, line));
+  return lines.map((line, i) =>
+    dsLabel(
+      x,
+      top + i * LINE_H,
+      line,
+      'middle',
+      lines.length > 1 ? (i === 0 ? 'ds-table-line--top' : 'ds-table-line--bottom') : '',
+    ),
+  );
 }
 
 function renderTable(scene: DataTableScene): SVGElement {

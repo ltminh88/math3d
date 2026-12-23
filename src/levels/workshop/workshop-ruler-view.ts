@@ -68,7 +68,7 @@ export function createRulerView(
   }
   svg.append(svgEl('path', { d, class: 'ws-ticks' }));
   for (let cm = 0; cm <= scene.maxCm; cm++)
-    svg.append(label([x(cm * 10), TOP + 34], String(cm), 'ws-label ws-label--ruler'));
+    svg.append(label([x(cm * 10), TOP + 34], String(cm), 'ws-label ws-label--ruler ws-ruler-cm'));
   svg.append(label([width - 18, TOP + 34], 'cm', 'ws-label ws-label--small ws-ruler-unit'));
   ends.forEach((end, index) => {
     const cm = Math.floor(end / 10);

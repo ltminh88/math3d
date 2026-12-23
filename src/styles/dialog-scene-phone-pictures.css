@@ -9,28 +9,32 @@
     font-size: 22px;
   }
   .level-layer svg.dialog-scene--clock .ds-clock-number {
-    font-size: 16px;
+    font-size: 11px;
   }
   .level-layer svg.dialog-scene--clock .ds-clock-roman {
-    font-size: 14px;
+    font-size: 9px;
   }
   .level-layer svg.dialog-scene--month-calendar .ds-label {
-    font-size: 18px;
+    font-size: 17px;
   }
   .level-layer svg.dialog-scene--data-table .ds-label {
-    font-size: 16px;
+    font-size: 12px;
   }
   .level-layer svg.dialog-scene--notes .ds-note-value {
-    font-size: 25px;
+    font-size: 26px;
+    transform: translateY(-8px);
   }
   .level-layer svg.dialog-scene--notes .ds-note-unit {
-    font-size: 20px;
+    font-size: 22px;
+    transform: translateY(8px);
   }
   .level-layer svg.dialog-scene--notes .ds-note-letter {
     font-size: 20px;
+    transform: translate(8px, -4px);
   }
   .level-layer svg.dialog-scene--notes .ds-note-badge {
     r: 17px;
+    transform: translate(8px, -4px);
   }
   .level-layer svg.dialog-scene--place-value .ds-place-head {
     font-size: 20px;
@@ -45,18 +49,30 @@
   .level-layer svg.dialog-scene--number-line .ds-jump-label {
     transform: translateY(-10px);
   }
-  .level-layer svg.dialog-scene--length-ladder .ds-ladder-unit {
-    font-size: 22px;
+  .level-layer svg .ds-ladder-unit {
+    font-size: 24px;
   }
-  .level-layer svg.dialog-scene--length-ladder .ds-ladder-arrow {
+  .level-layer svg .ds-ladder-arrow {
     font-size: 20px;
-    transform: translate(12px, -14px);
+    transform: translate(28px, -24px);
   }
   .level-layer svg.dialog-scene--column-calc .ds-label.ds-digit {
     font-size: 28px;
   }
   .level-layer svg.dialog-scene--dice .ds-label {
     font-size: 20px;
+  }
+  .level-layer svg.dialog-scene--month-calendar .ds-cal-title {
+    transform: translateY(-8px);
+  }
+  .level-layer svg.dialog-scene--month-calendar .ds-cal-weekday {
+    transform: translateY(-2px);
+  }
+  .level-layer svg.dialog-scene--data-table .ds-table-line--top {
+    transform: translateY(-2px);
+  }
+  .level-layer svg.dialog-scene--data-table .ds-table-line--bottom {
+    transform: translateY(2px);
   }
 }
 
@@ -76,10 +92,10 @@
     min-height: 185px;
   }
   .level-layer svg.dialog-scene--clock .ds-clock-number {
-    font-size: 15px;
+    font-size: 11px;
   }
   .level-layer svg.dialog-scene--clock .ds-clock-roman {
-    font-size: 13px;
+    font-size: 9px;
   }
   .level-layer .market-scene:has(svg.dialog-scene--month-calendar) {
     flex: none;
@@ -91,7 +107,7 @@
     flex: none;
   }
   .level-layer svg.dialog-scene--month-calendar .ds-label {
-    font-size: 19px;
+    font-size: 17px;
   }
   .level-layer .market-scene:has(svg.dialog-scene--data-table) {
     flex: none;
@@ -103,19 +119,23 @@
     flex: none;
   }
   .level-layer svg.dialog-scene--data-table .ds-label {
-    font-size: 17px;
+    font-size: 12px;
   }
   .level-layer svg.dialog-scene--notes .ds-note-value {
-    font-size: 23px;
+    font-size: 24px;
+    transform: translateY(-5px);
   }
   .level-layer svg.dialog-scene--notes .ds-note-unit {
-    font-size: 19px;
+    font-size: 20px;
+    transform: translateY(5px);
   }
   .level-layer svg.dialog-scene--notes .ds-note-letter {
-    font-size: 19px;
+    font-size: 20px;
+    transform: translate(6px, 0);
   }
   .level-layer svg.dialog-scene--notes .ds-note-badge {
-    r: 16px;
+    r: 15px;
+    transform: translate(6px, 0);
   }
   .level-layer svg.dialog-scene--place-value .ds-place-head {
     font-size: 19px;
@@ -130,17 +150,29 @@
   .level-layer svg.dialog-scene--number-line .ds-jump-label {
     transform: translateY(-10px);
   }
-  .level-layer svg.dialog-scene--length-ladder .ds-ladder-unit {
+  .level-layer svg .ds-ladder-unit {
     font-size: 21px;
   }
-  .level-layer svg.dialog-scene--length-ladder .ds-ladder-arrow {
-    font-size: 19px;
-    transform: translate(12px, -14px);
+  .level-layer svg .ds-ladder-arrow {
+    font-size: 20px;
+    transform: translate(20px, -16px);
   }
   .level-layer svg.dialog-scene--column-calc .ds-label.ds-digit {
     font-size: 26px;
   }
   .level-layer svg.dialog-scene--dice .ds-label {
     font-size: 18px;
+  }
+  .level-layer svg.dialog-scene--month-calendar .ds-cal-title {
+    transform: translateY(-8px);
+  }
+  .level-layer svg.dialog-scene--month-calendar .ds-cal-weekday {
+    transform: translateY(-2px);
+  }
+  .level-layer svg.dialog-scene--data-table .ds-table-line--top {
+    transform: translateY(-2px);
+  }
+  .level-layer svg.dialog-scene--data-table .ds-table-line--bottom {
+    transform: translateY(2px);
   }
 }
