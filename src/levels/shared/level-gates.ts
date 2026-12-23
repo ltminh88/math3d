@@ -35,13 +35,19 @@ import './level-host.css';
 import './math-panel-compact.css';
 import './math-panel-portrait-short.css';
 import './math-panel-portrait-zoom.css';
+import './math-panel-phone-upright.css';
 import './math-panel-landscape.css';
 import './math-panel-landscape-grid.css';
+import './math-panel-landscape-picture.css';
+import './math-panel-landscape-sizes.css';
 import './fact-family-landscape.css';
+import './single-sum-landscape-small.css';
 import './level-done-card-compact.css';
 import './math-panel-ipad.css';
 import './level-notch-landscape.css';
 import './ipad-cards-clear-of-buttons.css';
+import './level-cards-phone.css';
+import './math-panel-landscape-low.css';
 
 /** Reach of a gate from its centre (the player stands ~1.9 in front of the portal). */
 export const GATE_REACH = 2.6;

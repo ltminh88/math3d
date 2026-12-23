@@ -1,0 +1,190 @@
+/* Phones held sideways while Safari shows its bars (325-343 px are left of 375-393), and the
+   smallest phones without them. The panel stands closer to both edges and the parts of a question
+   give up their spare room; words, keys and pictures keep their sizes. */
+@media (max-height: 345px) and (max-width: 1000px), (max-height: 360px) and (max-width: 700px) {
+  .level-layer
+    :is(
+      .field-panel,
+      .forest-panel,
+      .city-panel,
+      .tower-panel,
+      .garden-panel,
+      .valley-panel,
+      .workshop-panel,
+      .cave-panel,
+      .market-panel,
+      .numberfort-panel
+    ) {
+    top: 6px;
+    bottom: max(6px, env(safe-area-inset-bottom));
+  }
+
+  /* Whole sentences to choose from: their lines stand close to the edges of the button, and an
+     open hint takes the place of the title, which the line above the sentences repeats. */
+  .level-layer .cave-panel .kit-multi .kit-multi__option {
+    padding-block: 4px;
+    line-height: 1.2;
+  }
+  .level-layer
+    .cave-panel[data-format="choose-all"]:not(.answered):has(> .hint-area:not([hidden])) {
+    grid-template-areas: "hint hint hintbtn" "feedback feedback feedback" "steps steps steps" ". . ." "next next next";
+    & :is(.cave-format, .kit-step-card__story) {
+      display: none;
+    }
+    & .feedback {
+      grid-area: feedback;
+    }
+    & .hint-area {
+      margin-top: 0;
+    }
+  }
+
+  /* Beside a picture the hint button reaches 6 px over the free ends above and below its line.
+     Four long answers, or a second question under the first, fill the right column: the hint
+     runs below both. The workshop's boards are as high as its questions, and leave it the end of
+     that column. */
+  .level-layer
+  :is(
+    .workshop-panel,
+    .market-panel:has(.market-scene > svg),
+    .numberfort-panel:has(.numberfort-scene > svg),
+    .garden-panel:has(.garden-scene > svg)
+  ) {
+    --hint-button-margin: -6px;
+
+    &:has(.kit-step:not(.kit-step--done) .kit-choices--long):has(> .hint-area:not([hidden])):not(
+        .answered
+      ),
+    &:not(.workshop-panel):has(.kit-step--done):has(> .hint-area:not([hidden])):not(.answered) {
+      grid-template-rows: auto auto minmax(min-content, 1fr) auto auto auto;
+      grid-template-areas: "title steps" "scene steps" "scene steps" "story steps" "feedback steps" "hint hint";
+    }
+  }
+
+  /* The market's words and keys as close together as those of the garden, cave and number fort. */
+  .level-layer .market-panel {
+    & .kit-step-card__story {
+      font-size: 16px;
+      line-height: 1.3;
+    }
+    & .kit-step__prompt {
+      margin-bottom: 2px;
+      line-height: 1.3;
+    }
+    & .kit-step-card .kit-pad {
+      gap: 4px;
+    }
+    & .kit-step-card .kit-pad__display {
+      min-height: 34px;
+      line-height: 34px;
+    }
+  }
+
+  /* The tools of a board share a row no higher than a key. */
+  .level-layer .workshop-tiles__tools {
+    column-gap: 4px;
+  }
+  .level-layer .workshop-board .workshop-unit {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .level-layer .workshop-panel :is(.workshop-walk-next, .workshop-place-row) {
+    min-height: 44px;
+    padding: 2px 6px;
+  }
+
+  /* The valley's guide runs over the top of the board and the panel. */
+  .level-layer .valley-guide {
+    top: 4px;
+    padding-block: 2px;
+  }
+  .level-layer .valley-panel {
+    top: 52px;
+    & .kit-step-card {
+      gap: 3px;
+    }
+    & .valley-hint-button {
+      min-height: 44px;
+      line-height: 1;
+    }
+    & .kit-step-card__story {
+      margin-bottom: 0;
+      line-height: 1.3;
+    }
+    & .kit-step__prompt {
+      margin-bottom: 0;
+      line-height: 1.3;
+    }
+    & .kit-step-card .kit-pad {
+      gap: 4px;
+    }
+    & .kit-step-card .kit-pad__display {
+      min-height: 34px;
+      line-height: 34px;
+    }
+  }
+}
+
+@media (max-height: 345px) and (min-width: 701px) and (max-width: 1000px) {
+  /* A question in words: its story stands beside the questions about it, and the hint, a line or
+     two long at full width, below both. */
+  .level-layer :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel) {
+    grid-template-rows: repeat(4, auto) minmax(min-content, 1fr) repeat(3, auto);
+    grid-template-areas: "title steps" "scene steps" "story steps" "feedback steps" ". steps" "hintbtn steps" "hint hint" "next next";
+
+    & :is(.garden-card, .cave-card, .market-card, .numberfort-card, .kit-step-card) {
+      display: contents;
+    }
+    & .kit-step-card__story {
+      grid-area: story;
+      margin: 0;
+    }
+    & .kit-step-card__steps {
+      grid-area: steps;
+      align-self: start;
+    }
+  }
+  /* The first question leaves room under its keys: the hint button stands there. */
+  .level-layer
+  :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel):where(
+    :has(.kit-step--number):not(:has(.kit-step--done))
+  ) {
+    grid-template-rows: repeat(3, auto) minmax(min-content, 1fr) repeat(3, auto);
+    grid-template-areas: "title steps" "scene steps" "story steps" "feedback steps" "feedback hintbtn" "hint hint" "next next";
+  }
+  /* Answers to choose from, or none left to give, leave more: the remark stands under them, and
+     the hint button under the story. */
+  .level-layer
+  :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel):where(
+    .answered,
+    :has(.kit-verdict, .kit-choices):is(
+      :not(:has(.kit-step--done)),
+      :has([data-steps="1"], [data-steps="2"])
+    )
+  ) {
+    grid-template-rows: repeat(2, auto) minmax(min-content, 1fr) repeat(4, auto);
+    grid-template-areas: "title steps" "scene steps" "story steps" "story feedback" "hintbtn feedback" "hint hint" "next next";
+  }
+
+  /* Beside the valley's wider boards the hint and turn buttons stand under the words, not under
+     the keys. */
+  .level-layer .valley-panel:not(:has(> .valley-story:not([hidden]))) {
+    grid-template-columns: minmax(0, 1fr) 288px;
+    grid-template-rows: repeat(3, auto) minmax(0, 1fr) auto auto;
+    grid-template-areas: "title card" "hint card" "feedback card" ". card" "tools card" "next next";
+    & :is(.valley-tools, .valley-turns) {
+      gap: 4px;
+    }
+    & .valley-hint-button {
+      white-space: nowrap;
+    }
+    /* Under answers to choose from there is room for the remark. */
+    &:has(.kit-verdict, .kit-choices) {
+      grid-template-rows: repeat(2, auto) minmax(min-content, 1fr) auto auto;
+      grid-template-areas: "title card" "hint card" "tools card" "tools feedback" "next next";
+      & > .valley-tools {
+        align-self: end;
+      }
+    }
+  }
+}

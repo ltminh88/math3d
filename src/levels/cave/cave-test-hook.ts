@@ -1,9 +1,21 @@
 // Test builds only (`vite build --mode test`): `window.__cave` lets e2e specs read the running
 // chamber (format, skill, what the current step expects) and the crystals/camera. Installed from
 // the scene behind `import.meta.env.MODE === 'test'`, removed when the level exits.
+import {
+  installLevelSweepHook,
+  sweepRng,
+  sweepStats,
+  sweepSteps,
+} from '../shared/level-sweep-test-hook';
 import type { CaveChamberCamera } from './cave-chamber-camera';
-import type { CaveFormat } from './cave-chamber-formats';
+import {
+  buildCaveChambers,
+  CAVE_SKILLS,
+  type CaveChamber,
+  type CaveFormat,
+} from './cave-chamber-formats';
 import type { CaveCrystalView } from './cave-crystal-view';
+import type { CaveRoundController } from './cave-round-controller';
 import type { CaveRoundFlow } from './cave-round-flow';
 
 /** What the current step expects, in the terms a spec taps: a number, a button index, ids. */
@@ -60,6 +72,7 @@ export function installCaveTestHook(
   flow: CaveRoundFlow,
   crystals: CaveCrystalView,
   walk: CaveChamberCamera,
+  controller?: CaveRoundController,
 ): () => void {
   window.__cave = {
     state: () => ({
@@ -77,7 +90,27 @@ export function installCaveTestHook(
     formats: () => flow.chambers.map((c) => c.format),
     skills: () => flow.chambers.map((c) => c.skillId),
   };
+  const removeSweep = controller
+    ? installLevelSweepHook({
+        level: 'cave',
+        skills: CAVE_SKILLS,
+        present(skillId, seed, tier) {
+          const chamber = buildCaveChambers(
+            [skillId],
+            sweepStats(skillId, tier),
+            sweepRng(seed),
+          )[0] as CaveChamber;
+          (flow.chambers as CaveChamber[])[0] = chamber;
+          flow.index = -1;
+          flow.roundComplete = true;
+          flow.next();
+          controller.startRound();
+          return sweepSteps(chamber.item);
+        },
+      })
+    : () => {};
   return () => {
+    removeSweep();
     delete window.__cave;
   };
 }

@@ -68,7 +68,8 @@ export function startPracticeRun(opts: StartPracticeRunOptions): PracticeRunStat
     replay,
     lastRun: opts.lastRun ?? NO_LAST_RUN,
   };
-  onDialogClosed(run.signal.signal, closeRun);
+  // An English item comes to the screen only once its code has been fetched.
+  onDialogClosed(run.signal.signal, closeRun, () => !!run?.current);
   if (import.meta.env.MODE === 'test') opts.testHook?.install(() => run);
   renderItem();
   return run;

@@ -1,0 +1,65 @@
+/* Forest on phones held sideways. The child shares the fruit out in the clearing and counts what
+   everyone got, so in these rounds the panel is only as high as its words and keys, and the
+   clearing shows above it (forest-framing.ts moves the view there). A fact family needs no
+   clearing: its panel keeps the full height. The dock itself is in math-panel-landscape.css. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  .level-layer .forest-panel:is([data-kind="share"], [data-kind="pack"]) {
+    top: auto;
+    max-height: calc(100% - max(12px, env(safe-area-inset-bottom)) - 6px);
+    /* The sum stands beside the buttons. The hint and the remark take the whole width under both:
+       beside the buttons they needed three lines each, and nothing of the clearing was left. */
+    grid-template-rows: repeat(4, auto);
+    grid-template-areas: "prompt pad" "question actions" "hint hint" "feedback feedback";
+
+    /* One row of buttons: the longest label takes two lines instead of pushing the hint down. */
+    & .forest-actions {
+      flex-wrap: nowrap;
+      gap: 6px;
+      margin-bottom: 0;
+    }
+    & .forest-actions .secondary {
+      padding: 2px 10px;
+      line-height: 1.2;
+    }
+    & .forest-deal {
+      min-width: 0;
+    }
+    & :is(.forest-check, .forest-hint-button) {
+      flex: none;
+      white-space: nowrap;
+    }
+  }
+  .level-layer .forest-panel:is([data-kind="share"], [data-kind="pack"]).answered {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: "prompt feedback" "question next";
+  }
+}
+
+/* The smallest phones: smaller gaps and a smaller sum, so the six keys keep their size. */
+@media (max-height: 520px) and (max-width: 700px) {
+  .level-layer .forest-panel:is([data-kind="share"], [data-kind="pack"]):not(.answered) {
+    column-gap: 8px;
+    grid-template-columns: minmax(0, 1fr) 284px;
+    & > .kit-pad {
+      gap: 4px;
+    }
+  }
+  .level-layer .forest-panel:is([data-kind="share"], [data-kind="pack"]) {
+    & .forest-equation {
+      font-size: 28px;
+    }
+    & .forest-blank {
+      min-width: 1.3em;
+      padding-inline: 2px;
+    }
+  }
+}
+@media (max-height: 520px) and (max-width: 660px) {
+  .level-layer .forest-panel:is([data-kind="share"], [data-kind="pack"]) {
+    padding-inline: 8px;
+    & .forest-equation {
+      font-size: 24px;
+    }
+  }
+}

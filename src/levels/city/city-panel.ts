@@ -93,7 +93,8 @@ export class CityPanel {
     this.prompt.textContent = prompt;
     this.say(guide);
     const { table: t, other: m, product: p } = round;
-    this.equation.textContent = round.kind === 'reverse' ? `? = ${p}` : `${t} × ${m} = ?`;
+    const sum = (answer: string) => `${t} × ${m} = ${answer || '?'}`;
+    this.equation.textContent = round.kind === 'reverse' ? `? = ${p}` : sum('');
     const windows = round.kind === 'windows';
     this.light.hidden = !windows;
     this.light.disabled = false;
@@ -101,7 +102,15 @@ export class CityPanel {
     this.choices.set(windows ? [] : this.cards(round));
     this.pad?.destroy();
     this.pad = windows
-      ? createNumberPad({ maxDigits: 2, activeInput: true, onSubmit: this.handlers.onSubmit })
+      ? createNumberPad({
+          maxDigits: 2,
+          activeInput: true,
+          onSubmit: this.handlers.onSubmit,
+          // The pad's own display is hidden here: what the child types stands in the sum.
+          onChange: (digits) => {
+            if (this.next.hidden) this.equation.textContent = sum(digits);
+          },
+        })
       : undefined;
     this.padSlot.replaceChildren(...(this.pad ? [this.pad.element] : []));
     this.setAnswered(false);

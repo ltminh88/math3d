@@ -43,7 +43,7 @@ export function createAreaFormulaView(scene: GeoScene, ws: WorkshopStrings): HTM
         label(
           [x0 + (scene.width - s / 2) * cw, y0 + (s * ch) / 2],
           `${s} cm`,
-          'ws-label ws-label--small',
+          'ws-label ws-label--small ws-label--halo',
         ),
       );
     }

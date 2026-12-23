@@ -1,5 +1,5 @@
 // Where things stand in the forest clearing (ground plane x/z, camera looks towards -z): the
-// fruit pile in front, friends in an arc behind it, or two rows of baskets when packing.
+// fruit pile in front, friends in a row behind it, or one or two rows of baskets when packing.
 import type { GroundPoint } from '../../core/input/interaction-types';
 import type { Spot } from './sharing-model';
 
@@ -11,13 +11,19 @@ export interface Point3 {
 
 export const PILE_CENTER: GroundPoint = { x: 0, z: 2.7 };
 /** Bear stands beside the baskets when packing. */
-export const PACK_BEAR: GroundPoint = { x: -4.9, z: -0.9 };
+const PACK_BEAR: GroundPoint = { x: -4.9, z: -0.9 };
 export const FRUIT_Y = 0.32;
 const FRIEND_SPACING = 2.3;
 const FRIEND_Z = -1.1;
 const BASKETS_PER_ROW = 5;
 const BASKET_SPACING = 1.55;
 const BASKET_ROWS_Z = [-1.7, 0.2] as const;
+
+/** A long row: half of Bear, from Bear's middle to the first basket, and half of the last basket
+ *  with the count above it, which is wider. */
+const BEAR_RADIUS = 0.9;
+const BEAR_TO_ROW = 1.8;
+const ROW_END = 0.8;
 
 /** Centre of group `index` (friend or basket) out of `groups`. */
 export function groupCenter(kind: 'share' | 'pack', index: number, groups: number): GroundPoint {
@@ -27,6 +33,34 @@ export function groupCenter(kind: 'share' | 'pack', index: number, groups: numbe
   const row = Math.floor(index / BASKETS_PER_ROW);
   const col = index % BASKETS_PER_ROW;
   return { x: (col - 2) * BASKET_SPACING + 0.6, z: BASKET_ROWS_Z[row] ?? 0 };
+}
+
+export interface TableLayout {
+  /** Where every friend or basket has its fruit. */
+  readonly centers: readonly GroundPoint[];
+  readonly bear: GroundPoint;
+  /** Half-width of the scene the camera must show. */
+  readonly halfWidth: number;
+}
+
+/** `oneRow`: in a low or narrow clearing the counts of a second row of baskets would cover the first
+ *  row, and hanging down they would cover the fruit pile. So all baskets stand in one row, Bear and
+ *  row in the middle. */
+export function tableLayout(kind: 'share' | 'pack', groups: number, oneRow = false): TableLayout {
+  const indices = Array.from({ length: groups }, (_, i) => i);
+  if (kind === 'pack' && oneRow && groups > BASKETS_PER_ROW) {
+    const row = (groups - 1) * BASKET_SPACING;
+    const halfWidth = (BEAR_RADIUS + BEAR_TO_ROW + row + ROW_END) / 2;
+    const bear = { x: BEAR_RADIUS - halfWidth, z: PACK_BEAR.z };
+    const first = bear.x + BEAR_TO_ROW;
+    const z = BASKET_ROWS_Z[0];
+    return { centers: indices.map((i) => ({ x: first + i * BASKET_SPACING, z })), bear, halfWidth };
+  }
+  return {
+    centers: indices.map((i) => groupCenter(kind, i, groups)),
+    bear: PACK_BEAR,
+    halfWidth: kind === 'pack' ? 5.8 : Math.max(3.2, ((groups - 1) / 2) * FRIEND_SPACING + 1.2),
+  };
 }
 
 /** Friend stands behind its fruit spot. */
@@ -66,14 +100,12 @@ function pileSlot(slot: number): Point3 {
 export function fruitPositions(
   kind: 'share' | 'pack',
   spots: readonly Spot[],
-  groups: number,
+  centers: readonly GroundPoint[],
 ): Point3[] {
   const used = new Map<Spot, number>();
   return spots.map((spot) => {
     const slot = used.get(spot) ?? 0;
     used.set(spot, slot + 1);
-    return spot === 'pile'
-      ? pileSlot(slot)
-      : groupSlot(kind, groupCenter(kind, spot, groups), slot);
+    return spot === 'pile' ? pileSlot(slot) : groupSlot(kind, centers[spot] ?? PILE_CENTER, slot);
   });
 }
