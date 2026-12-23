@@ -94,6 +94,11 @@
         "feedback next";
       column-gap: 16px;
       align-content: start;
+      top: auto;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      width: auto;
       max-height: 330px;
     }
     .garden-panel:has(> .garden-scene[data-keeps-answers]) > .garden-kind,

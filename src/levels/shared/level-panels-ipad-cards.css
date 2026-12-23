@@ -64,23 +64,38 @@
 @media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
   /* Tiling portrait: the board takes the full width so its two shapes stand
      side by side at 44 px a cell, and the question sits under it. */
-  .level-layer .workshop-panel:has(.workshop-tiles) {
+  .level-layer:has(.workshop-tiles) .workshop-panel:has(.workshop-tiles) {
     top: 124px;
     left: 12px;
     right: 12px;
     width: auto;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 482px) minmax(0, 1fr);
     grid-template-areas:
-      "station"
-      "board"
-      "card"
-      "feedback"
-      "hint"
-      "actions"
-      "keys";
+      "board card"
+      "board feedback"
+      "board hint"
+      "board actions"
+      "board keys";
     max-height: calc(100% - 136px);
   }
   .workshop-panel:has(.workshop-tiles) > .workshop-board-host {
+    margin-inline: auto;
+  }
+  .workshop-panel:has(.workshop-tiles) > .workshop-station {
+    display: none;
+  }
+  .workshop-panel:has(.workshop-tiles) .kit-pad {
+    grid-template-columns: repeat(3, minmax(44px, 1fr));
+  }
+}
+
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 640px
+  ) and (max-height: 829px) {
+  /* Setting a clock: the face gives height back on short iPad frames. */
+  .market-panel .kit-clock-setter__face {
+    max-height: calc(100dvh - 470px);
+    width: auto;
     margin-inline: auto;
   }
 }
