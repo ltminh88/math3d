@@ -18,14 +18,13 @@ const SLIP_PX = 20;
 
 type Point = { x: number; y: number };
 
-/** Finger down on `at`, a slip of SLIP_PX to the right or down, finger up. */
-async function slippedTap(page: Page, at: Point, way: 'right' | 'down'): Promise<void> {
+/** Finger down on `from`, in a few steps to `to`, finger up. */
+async function drag(page: Page, from: Point, to: Point): Promise<void> {
   const cdp = await page.context().newCDPSession(page);
   const steps = 4;
   for (let i = 0; i <= steps; i++) {
-    const slip = (SLIP_PX * i) / steps;
-    const x = at.x + (way === 'right' ? slip : 0);
-    const y = at.y + (way === 'down' ? slip : 0);
+    const x = from.x + ((to.x - from.x) * i) / steps;
+    const y = from.y + ((to.y - from.y) * i) / steps;
     await cdp.send('Input.dispatchTouchEvent', {
       type: i === 0 ? 'touchStart' : 'touchMove',
       touchPoints: [{ x, y, id: 1 }],
@@ -34,6 +33,13 @@ async function slippedTap(page: Page, at: Point, way: 'right' | 'down'): Promise
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await cdp.detach();
 }
+
+/** Finger down on `at`, a slip of SLIP_PX to the right or down, finger up. */
+const slippedTap = (page: Page, at: Point, way: 'right' | 'down'): Promise<void> =>
+  drag(page, at, {
+    x: at.x + (way === 'right' ? SLIP_PX : 0),
+    y: at.y + (way === 'down' ? SLIP_PX : 0),
+  });
 
 /** Plays the first stage of `level`, by a child who has just completed the levels before it. */
 async function enterLevel(page: Page, level: string, completedLevels: string[]): Promise<void> {
@@ -92,4 +98,56 @@ test('in the field a slipped tap on a stake still plants its whole row', async (
   // To the right lie the cells of the row: the slip must not end up planting only one of them.
   await slippedTap(page, stake, 'right');
   await expect.poll(openRows).not.toContain('row:0');
+});
+
+/** The first round of the forest: its fruit to share out, and what a finger can do with it. */
+async function firstForestRound(page: Page) {
+  await enterLevel(page, 'forest', ['field']);
+  const panel = page.locator('.forest-panel');
+  await expect(panel).toHaveAttribute('data-kind', 'share');
+  const at = async (id: string): Promise<Point> => {
+    const point = await page.evaluate((target) => window.__forest?.point(target), id);
+    if (!point) throw new Error(`no screen point for ${id}`);
+    return point;
+  };
+  return {
+    panel,
+    at,
+    fruit: Number(await panel.getAttribute('data-dividend')),
+    friends: Number(await panel.getAttribute('data-divisor')),
+    tap: async (id: string) => {
+      const { x, y } = await at(id);
+      await page.touchscreen.tap(x, y);
+    },
+    counts: () => page.locator('.forest-chip').allTextContents(),
+  };
+}
+
+test('in the forest a tap on a friend moves no fruit that was moved by hand before', async ({
+  page,
+}) => {
+  const { panel, at, fruit, friends, tap, counts } = await firstForestRound(page);
+  const top = `fruit:${fruit - 1}`;
+  // The finger slips on a fruit, then really drags it to the first friend.
+  await slippedTap(page, await at(top), 'down');
+  await drag(page, await at(top), await at('group:0'));
+  await expect(panel).toHaveAttribute('data-pile', String(fruit - 1));
+  const dealt = await counts();
+  await tap('group:1');
+  await tap(`group:${friends - 1}`);
+  expect(await counts()).toEqual(dealt);
+});
+
+test('in the forest a fruit chosen in one round is not moved in the next', async ({ page }) => {
+  const { panel, fruit, friends, tap, counts } = await firstForestRound(page);
+  // A fruit is chosen, but the child knows the answer already.
+  await tap('fruit:0');
+  for (const digit of String(fruit / friends))
+    await panel.locator('.kit-pad__key').getByText(digit, { exact: true }).tap();
+  await panel.locator('.kit-pad__key--ok').tap();
+  await page.locator('.forest-next').tap();
+  await expect(panel).toHaveAttribute('data-round', '1');
+  const untouched = await counts();
+  await tap('group:0');
+  expect(await counts()).toEqual(untouched);
 });

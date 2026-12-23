@@ -38,7 +38,13 @@ export class InteractionController {
       getPlaneY: () => this.planeY,
       getSnapRadius: () => this.snapRadius,
       canDrag: (id) => this.pickables.some((p) => p.id === id),
-      emit,
+      emit: (event) => {
+        // The scene no longer shows what was chosen once the hand moved an item, so no later tap
+        // or Enter may use it. After a slip a tap follows, which asks what was chosen.
+        const moved = event.type === 'drop' && (event.zoneId !== null || !event.slipped);
+        if (moved || event.type === 'cancel') this.tapSelect.forget();
+        emit(event);
+      },
       onTap: ({ itemId, touched }) => {
         if (itemId !== null) {
           this.tapSelect.tapItem(itemId, 'tap');
@@ -87,6 +93,11 @@ export class InteractionController {
   /** For a scene whose items or zones are seen elsewhere than on their ground. */
   setPictureFinder(pictureAt: PictureFinder): void {
     this.pictureAt = pictureAt;
+  }
+
+  /** Nothing is chosen any more: a new round lays out other items under the same ids. */
+  forgetChoice(): void {
+    this.tapSelect.forget();
   }
 
   setPlaneY(y: number): void {
