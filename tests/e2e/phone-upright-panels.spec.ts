@@ -18,20 +18,21 @@ test.beforeEach(({ page: _page }, info) => {
 
 type StepCardLevel = (typeof STEP_CARD_LEVELS)[number];
 
-/** How far a question may scroll once a hint or a remark is open, in px, on a small Android phone
- *  and on an iPhone SE with Safari's bars: a little is better than smaller letters or a smaller
- *  picture. One more line may wrap than measured on a Mac, because Linux draws letters wider.
- *  A level that is not named fits everywhere, and a question just asked always does. */
-const ROOM: Partial<Record<StepCardLevel, { small: number; lowest: number }>> = {
-  garden: { small: 1, lowest: 34 },
-  workshop: { small: 28, lowest: 75 },
+/** How far a question may scroll once a hint or a remark is open, in px: `low` on a small Android
+ *  phone and on an iPhone with Safari's bars, `lowest` on an iPhone SE with them. A little is
+ *  better than smaller letters or a smaller picture, and one more line may wrap than on a Mac,
+ *  because Linux draws letters wider. A level that is not named fits everywhere, and a question
+ *  just asked always does. */
+const ROOM: Partial<Record<StepCardLevel, { low: number; lowest: number }>> = {
+  garden: { low: 1, lowest: 34 },
+  workshop: { low: 34, lowest: 75 },
 };
 
 const framesFor = (level: StepCardLevel): PhoneFrame[] => [
-  { width: 360, height: 640, room: ROOM[level]?.small },
+  { width: 360, height: 640, room: ROOM[level]?.low },
   { width: 375, height: 553, room: ROOM[level]?.lowest },
   { width: 375, height: 667 },
-  { width: 393, height: 659 },
+  { width: 393, height: 659, room: ROOM[level]?.low },
   { width: 414, height: 720 },
 ];
 

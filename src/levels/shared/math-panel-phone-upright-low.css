@@ -100,6 +100,12 @@
       margin: 0;
       line-height: 1.2;
     }
+    /* A ruler gives way together with its board, never over the words below. */
+    & .workshop-ruler {
+      display: flex;
+      flex-flow: column;
+      min-height: 0;
+    }
     /* With a hint or feedback open the picture floor drops to 42px; the
        host floors still cover the unit/walk line under it. */
     &:has(.hint-area:not([hidden]), .feedback.success, .feedback.gentle) {
