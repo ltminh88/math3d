@@ -13,9 +13,20 @@
     grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" "tools body" "feedback body" "feedback next" "hint hint" ". .";
   }
   /* Four sums are lower than a number pad: the hint has room right under them, beside the
-     remark. Once solved, the way on takes that room. */
+     remark. */
   .level-layer .field-panel:has(.field-equations):not(:has(> .field-next:not([hidden]))) {
     grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" "tools body" ". body" "feedback hint" ". hint" ". .";
+  }
+  /* Once solved, the way on stands right under the answer and the hint under that, however long
+     the question and the remark beside them are: below those the smallest phones cut it off. */
+  .level-layer .field-panel:has(> .field-next:not([hidden])):has(.field-pad) {
+    grid-template-areas: "eyebrow body" "dots body" "prompt next" "tip next" "tools hint" "feedback hint" "feedback hint" ". hint" ". .";
+  }
+  .level-layer .field-panel:has(> .field-next:not([hidden])):has(.field-equations) {
+    grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip next" "tools next" "feedback hint" "feedback hint" ". hint" ". .";
+  }
+  .level-layer .field-next {
+    align-self: start;
   }
 
   .level-layer .field-eyebrow {
@@ -88,5 +99,18 @@
   .level-layer .field-panel:has(> .field-next:not([hidden])) :is(.kit-pad__key, .field-tip),
   .level-layer .field-panel:has(> .field-next:not([hidden])) .field-equations > .primary {
     display: none;
+  }
+}
+
+/* The narrowest of them: the four sums stay whole side by side, "10 × 3" is the longest. */
+@media (max-height: 520px) and (max-width: 660px) {
+  .level-layer .field-answers {
+    gap: 8px;
+  }
+  .level-layer .field-answers .answer {
+    padding-inline: 2px;
+  }
+  .level-layer .field-answers .answer > span {
+    font-size: 20px;
   }
 }
