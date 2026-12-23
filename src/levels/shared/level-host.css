@@ -12,6 +12,11 @@
 }
 
 .level-layer {
+  /* For the scenes, which keep what they show out of these strips (room-between-cards.ts). */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
   position: absolute;
   inset: 0;
   z-index: 6;
