@@ -18,8 +18,8 @@
     left: 12px;
     right: 12px;
     bottom: max(12px, env(safe-area-inset-bottom));
-    max-height: calc(100% - 164px);
-    padding-block: 8px;
+    max-height: calc(100% - 144px);
+    padding-block: 6px;
     & > * {
       flex: none;
     }
@@ -29,24 +29,25 @@
         .numberfort-scene,
         .workshop-board,
         .workshop-fence,
-        .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene)
+        .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene),
+        :is(.workshop-area, .workshop-thermometers)
       ) {
       flex: 0 1 auto;
       display: flex;
       flex-flow: column;
+      min-height: 72px;
+    }
+    & :is(.market-scene, .numberfort-scene):not(:has(svg)) {
       min-height: 0;
-    }
-    & :is(.market-scene, .numberfort-scene):has(> svg) {
-      min-height: 130px;
-    }
-    & .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene) {
-      min-height: 124px;
-    }
-    & .workshop-board-host:has(.workshop-fence) {
-      min-height: 152px;
     }
     & .workshop-board {
       padding: 0;
+    }
+    & .workshop-board-host:has(.workshop-area, .workshop-thermometers) {
+      min-height: 97px;
+    }
+    & .workshop-board-host:has(.workshop-fence) {
+      min-height: 135px;
     }
     & :is(.workshop-board, .workshop-fence) {
       min-height: 0;
@@ -54,7 +55,7 @@
     & .workshop-fence {
       display: grid;
       grid-template-columns: 1fr auto;
-      grid-template-rows: minmax(min-content, 1fr) auto;
+      grid-template-rows: minmax(72px, 1fr) auto;
       align-items: center;
       & .workshop-svg {
         grid-column: 1 / -1;
@@ -80,11 +81,10 @@
         .kit-step-card__story svg
       ) {
       flex: 0 1 auto;
-      min-height: 100px;
+      min-height: 72px;
       max-height: 150px;
     }
     & .workshop-board .dialog-scene {
-      min-height: 112px;
       max-height: 112px;
     }
     &
@@ -110,23 +110,54 @@
     & :is(.kit-step-card, .kit-step-card__steps) {
       gap: 4px;
     }
-    & :is(.kit-pad, .kit-multi--short) {
+    & :is(.kit-pad, .kit-multi--short, .kit-choices, .kit-verdict, .kit-multi) {
       gap: 4px;
+    }
+    & :is(.kit-choices, .kit-verdict, .kit-multi) button {
+      padding-block: 4px;
     }
     & .kit-multi--short .kit-multi__option {
       padding: 6px 10px;
     }
     & .kit-pad__display {
-      min-height: 36px;
-      line-height: 36px;
+      min-height: 30px;
+      line-height: 30px;
     }
     & :is(.kit-step__prompt, .kit-step-card__story) {
       margin-bottom: 2px;
       line-height: 1.3;
     }
+    & .workshop-card-host .kit-pad {
+      grid-template-columns: repeat(5, minmax(44px, 1fr));
+      max-width: none;
+    }
+    & .workshop-card-host .kit-pad__display {
+      grid-column: span 3;
+    }
+    & :is(.workshop-unit, .workshop-walk) {
+      margin-block: 2px;
+    }
+    & .workshop-walk-next {
+      min-height: 44px;
+    }
+    & .kit-step--done {
+      font-size: 14px;
+      line-height: 1.3;
+    }
+    & .kit-step--done .kit-step__prompt {
+      display: none;
+    }
+    & .kit-clock-setter {
+      gap: 8px;
+    }
+    & .kit-clock-setter__face {
+      width: min(170px, 100%);
+    }
     & :is(.hint-area, .feedback) {
       margin-block: 0;
       padding-block: 2px;
+      font-size: 13px;
+      line-height: 1.3;
     }
   }
   .level-layer
@@ -144,9 +175,12 @@
     ) {
     inset: 52px auto auto 12px;
     transform: none;
-    width: calc(100% - 76px);
+    width: calc(100% - 116px);
   }
-  @media (max-height: 700px) {
+  .level-layer:has(> .level-zoom) .level-zoom {
+    flex-direction: row;
+  }
+  @media (max-height: 760px) {
     .level-layer :is(.workshop-station, .market-stage, .garden-kind, .cave-format) {
       display: none;
     }
