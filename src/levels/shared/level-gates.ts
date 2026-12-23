@@ -41,6 +41,7 @@ import './math-panel-landscape-grid.css';
 import './math-panel-landscape-picture.css';
 import './math-panel-landscape-sizes.css';
 import './fact-family-landscape.css';
+import './single-sum-landscape-small.css';
 import './level-done-card-compact.css';
 import './math-panel-ipad.css';
 import './level-notch-landscape.css';

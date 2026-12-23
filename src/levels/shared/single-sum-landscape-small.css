@@ -1,0 +1,29 @@
+/* One sum in the forest and the tower on the smallest phones held sideways. Six keys to a row leave
+   127 px beside them: "8 : 2 =" and its "?" stood on two lines, or the "?" under the keys. Here the
+   sum stands above the keys, and the remark beside the buttons instead of under them. */
+@media (max-height: 520px) and (max-width: 700px) {
+  .level-layer .forest-panel[data-kind]:not([data-kind="family"]) {
+    /* A story of five lines goes on beside the keys: only the sum decides the first row. */
+    grid-template-areas:
+      "prompt question" "prompt pad" "hint pad" "hint actions" "feedback actions"
+      "feedback next";
+    grid-template-rows: minmax(48px, auto) auto auto auto minmax(min-content, 1fr) auto;
+  }
+  .level-layer .tower-panel[data-format]:not([data-format="family"]) {
+    grid-template-areas: "prompt question" "hint pad" "hint hintbtn" "feedback hintbtn" "feedback next";
+    grid-template-rows: auto auto auto minmax(min-content, 1fr) auto;
+  }
+  /* The answer cards or the keys: never both. */
+  .level-layer .tower-panel[data-format]:not([data-format="family"]) .tower-answers {
+    grid-area: pad;
+  }
+  /* Nothing is left to deal, check or hint at once the round is solved. */
+  .level-layer
+    .forest-panel[data-kind]:not([data-kind="family"]):has(> .forest-next:not([hidden]))
+    > .forest-actions,
+  .level-layer
+    .tower-panel[data-format]:not([data-format="family"]):has(> .tower-next:not([hidden]))
+    > .tower-hint-button {
+    display: none;
+  }
+}
