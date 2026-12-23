@@ -40,9 +40,9 @@ const vi = {
     '{who1} có {a} {item}, {who2} có {b} {item}. Hai bạn gộp lại rồi xếp đều vào các hộp, mỗi hộp {n} {item}.',
   patternNext: 'Các số xếp theo một quy luật. Tìm số còn thiếu nhé: {terms}',
   exprValue: 'Tính giá trị của biểu thức: {text}',
-  exprStoryEat: 'Mẹ mua {n} túi, mỗi túi có {p} {item}. Cả nhà đã ăn {e} {item}.',
+  exprStoryEat: 'Mẹ mua {n} túi, mỗi túi có {p} {item}. Trong một tuần, cả nhà đã ăn {e} {item}.',
   // The same p × n − e as bags, in boxes.
-  exprStoryBox: 'Mẹ mua {n} hộp, mỗi hộp có {p} {item}. Cả nhà đã ăn {e} {item}.',
+  exprStoryBox: 'Mẹ mua {n} hộp, mỗi hộp có {p} {item}. Trong một tuần, cả nhà đã ăn {e} {item}.',
   exprStoryShare:
     'Lớp 3A có {a} {item}, lớp 3B có {b} {item}. Hai lớp gộp lại rồi chia đều cho {n} nhóm.',
   // Phase 02: the same (a + b) : n shared between friends, not groups.
@@ -129,8 +129,10 @@ const en: Record<keyof typeof vi, string> = {
     '{who1} has {a} {item} and {who2} has {b} {item}. They pack them together into equal boxes with {n} {item} in each box.',
   patternNext: 'The numbers follow a rule. Find each missing number: {terms}',
   exprValue: 'Work out the expression: {text}',
-  exprStoryEat: 'Mum buys {n} bags with {p} {item} in each. The family eats {e} {item}.',
-  exprStoryBox: 'Mum buys {n} boxes with {p} {item} in each. The family eats {e} {item}.',
+  exprStoryEat:
+    'Mum buys {n} bags with {p} {item} in each. In one week, the family eats {e} {item}.',
+  exprStoryBox:
+    'Mum buys {n} boxes with {p} {item} in each. In one week, the family eats {e} {item}.',
   exprStoryShare:
     'Class 3A has {a} {item} and class 3B has {b} {item}. The two classes put them together and share them equally between {n} groups.',
   exprStoryShareFriends:

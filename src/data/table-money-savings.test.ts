@@ -23,7 +23,7 @@ describe('savings money tables', () => {
         let savings = 0;
         for (let seed = 0; seed < 1000; seed++) {
           const item = dataItemForSkill(skillId, mulberry32(seed), tier);
-          if (item.story.key !== 'tableStorySavings') continue;
+          if (!item.story.key.startsWith('tableStorySavings')) continue;
           savings++;
           const table = tableOf(item);
           for (const h of table.headers) expect(FRIENDS).toContain(h);

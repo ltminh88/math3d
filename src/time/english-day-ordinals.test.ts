@@ -17,7 +17,7 @@ describe('the day of the month in an English calendar question', () => {
         .map((day) => `What day of the week is the ${day}?`),
     );
     expect(renderTimePrompt({ key: 'askBetween', params: { d1: 2, d2: 23 } })).toBe(
-      'How many days are there between the 2nd and the 23rd?',
+      'How many days is it from the 2nd to the 23rd?',
     );
   });
 

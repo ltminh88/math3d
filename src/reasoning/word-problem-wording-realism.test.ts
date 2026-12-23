@@ -64,10 +64,10 @@ describe('wording of the reasoning word problems', () => {
       expect(FOOD, whereOf(item)).toContain(nounOf(item));
       expect(n * p, whereOf(item)).toBeLessThanOrEqual(nounOf(item) === 'i:cake' ? 20 : 40);
       expect(vi(item)[0]).toBe(
-        `Mẹ mua ${n} ${bagVi}, mỗi ${bagVi} có ${p} ${nounVi}. Cả nhà đã ăn ${e} ${nounVi}.`,
+        `Mẹ mua ${n} ${bagVi}, mỗi ${bagVi} có ${p} ${nounVi}. Trong một tuần, cả nhà đã ăn ${e} ${nounVi}.`,
       );
       expect(en(item)[0]).toBe(
-        `Mum buys ${n} ${enNoun(n, bagEn)} with ${p} ${enNoun(p, nounEn)} in each. The family eats ${e} ${enNoun(e, nounEn)}.`,
+        `Mum buys ${n} ${enNoun(n, bagEn)} with ${p} ${enNoun(p, nounEn)} in each. In one week, the family eats ${e} ${enNoun(e, nounEn)}.`,
       );
     }
   });
