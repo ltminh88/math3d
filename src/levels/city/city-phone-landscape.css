@@ -1,0 +1,52 @@
+/* City on phones held sideways: the question and what is said about it on the left, the answers on
+   the right. The dock is in math-panel-landscape.css. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  /* The left column is 120-160 px wide: a hint would take four to six lines there, so it goes
+     under the answers. The two columns grow apart from each other: the answers and the remark both
+     span the one row that stretches (0.001fr), so it alone takes up the difference, and the last
+     row (1fr) takes the room left over. */
+  .level-layer .city-panel {
+    grid-template-rows: auto auto minmax(min-content, 0.001fr) auto auto auto 1fr;
+    grid-template-areas: "prompt choices" "equation choices" "feedback choices" "feedback actions" "feedback next" "feedback hint" ". .";
+  }
+  /* The number of lit floors stands beside the button that lights one. */
+  .level-layer .city-panel[data-kind="windows"] {
+    grid-template-rows: auto auto minmax(min-content, 0.001fr) auto auto 1fr;
+    grid-template-areas: "prompt choices" "equation choices" ". choices" "count actions" "feedback hint" ". .";
+  }
+
+  /* The number the child types stands in the sum, so the sum stays on one line. */
+  .level-layer .city-equation {
+    grid-area: equation;
+    font-size: 26px;
+    white-space: nowrap;
+  }
+  .level-layer .city-count {
+    grid-area: count;
+  }
+  .level-layer :is(.city-choices, .city-pad-slot) {
+    grid-area: choices;
+    min-width: 0;
+  }
+  /* The empty pad slot would otherwise stretch over the choices and eat their taps. */
+  .level-layer .city-pad-slot:empty {
+    display: none;
+  }
+
+  /* A solved round is done with its keys, its light and its hint button: their room goes to the
+     way on. */
+  .level-layer .city-panel.answered :is(.city-pad-slot, .city-actions) {
+    display: none;
+  }
+  .level-layer .city-panel[data-kind="windows"] .city-next {
+    grid-area: choices;
+    align-self: end;
+  }
+}
+
+/* The smallest phones: the left column is 121 px wide. */
+@media (max-height: 520px) and (max-width: 700px) {
+  .level-layer .city-equation {
+    font-size: 22px;
+  }
+}
