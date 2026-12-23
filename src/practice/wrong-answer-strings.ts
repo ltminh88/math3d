@@ -95,6 +95,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     fracLeftWhole: 'Đó là toàn bộ. Lấy toàn bộ trừ đi phần đã khoanh nhé.',
     fracFallback: 'Lấy tổng chia lại cho số phần bằng nhau nhé.',
     fracLeftFallback: 'Lấy tổng số trừ đi phần đã khoanh, tính lại cẩn thận nhé.',
+    fracWpLeftFallback: 'Lấy tổng số trừ đi phần vừa tính ở bước trước, làm lại cẩn thận nhé.',
     // Nhóm 6 — đồng hồ số La Mã / sáng–chiều (roman-clock-hour / clock-sang-chieu-24h)
     clockWrongPeriodAfternoon: 'Đồng hồ chỉ {h} giờ, mà đang buổi chiều. Bạn cộng thêm 12 giờ nhé.',
     clockWrongPeriodEvening: 'Đồng hồ chỉ {h} giờ, mà đang buổi tối. Bạn cộng thêm 12 giờ nhé.',
@@ -184,7 +185,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     carryWrongOpSub: 'Đề hỏi trừ mà bạn cộng rồi. Mình tính lại {a} trừ {b} nhé.',
     carryCheckAdd: 'Bạn kiểm tra lại hàng {col} xem đã nhớ 1 chưa nhé.',
     digitStepWholeSum:
-      'Ô này chỉ viết một chữ số thôi. Bạn viết chữ số hàng đơn vị, còn 1 chục thì nhớ sang hàng bên trái nhé.',
+      'Ô này chỉ viết một chữ số. Bạn viết chữ số cuối của tổng vừa tính, rồi nhớ 1 sang hàng bên trái nhé.',
     carryCheckSub: 'Bạn kiểm tra lại hàng {col} xem đã vay 1 chưa nhé.',
     carryCheckSubLent: 'Hàng {col} đã cho vay 1. Bạn kiểm tra xem đã bớt 1 chưa nhé.',
     digitStepOneColumn: 'Ô này chỉ viết một chữ số của hàng đang hỏi thôi, tính lại hàng này nhé.',
@@ -231,7 +232,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     remCeilFullRemainder:
       'Bạn điền số thừa vào ô xe đầy rồi. Xe đầy là xe chở đủ {per} bạn, bạn thử lại nhé.',
     remCeilNeedRoundedDown:
-      'Bạn tính được {q} xe đầy rồi, còn thừa {r} bạn nữa nên cần thêm một xe.',
+      'Đó mới là số xe chở đủ bạn. Bạn nào còn thừa cũng cần có chỗ ngồi nhé.',
     remCeilNeedRemainder:
       'Bạn điền số thừa vào ô số xe rồi. Số xe là số chuyến cần đi, bạn thử lại nhé.',
     remCeilFallback: 'Bạn thử lại nhé: còn thừa thì cần thêm một xe nữa đó.',
@@ -384,6 +385,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     fracLeftWhole: 'That is the whole amount. Take the circled part away from it.',
     fracFallback: 'Divide the total by the number of equal parts again.',
     fracLeftFallback: 'Take the circled part away from the total. Work it out again carefully.',
+    fracWpLeftFallback: 'Take the part you just worked out away from the total. Try it again.',
     clockWrongPeriodAfternoon:
       'The clock shows {h} o’clock, and it is the afternoon. Add 12 hours.',
     clockWrongPeriodEvening: 'The clock shows {h} o’clock, and it is the evening. Add 12 hours.',
@@ -478,7 +480,7 @@ const twaRaw = defineStrings('wrongAnswer', {
       'The question asks you to subtract, but you added. Work out {a} take away {b} again.',
     carryCheckAdd: 'Check the {col} column again — did you carry the 1?',
     digitStepWholeSum:
-      'This box takes one digit only. Write the ones digit and carry the 1 ten to the next column.',
+      'This box takes one digit. Write the last digit of the sum you found and carry the 1 to the next column.',
     carryCheckSub: 'Check the {col} column again — did you borrow 1?',
     carryCheckSubLent: 'The {col} column lent 1. Check that you took that 1 away.',
     digitStepOneColumn: 'This box takes one digit. Work out only this column again.',
@@ -526,8 +528,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     remCeilFullOneMore: 'A part-filled car is not a full car. Count the full cars again.',
     remCeilFullRemainder:
       'You put the leftover in the full-cars box. A full car carries {per} children.',
-    remCeilNeedRoundedDown:
-      'You found {q} car(s) completely full, and {r} children are still left, so one more car is needed.',
+    remCeilNeedRoundedDown: 'That counts only the full cars. Anyone left over needs a seat too.',
     remCeilNeedRemainder:
       'You put the leftover in the cars box. The cars are the trips you need to make.',
     remCeilFallback: 'Try again: if anything is left over, one more car is needed.',

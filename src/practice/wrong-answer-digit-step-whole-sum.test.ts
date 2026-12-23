@@ -136,11 +136,11 @@ describe('column digit step, whole sum typed', () => {
   test('the sentence names the one-digit box and the carried ten, vi and en', () => {
     setLanguage('vi');
     expect(twa('digitStepWholeSum')).toBe(
-      'Ô này chỉ viết một chữ số thôi. Bạn viết chữ số hàng đơn vị, còn 1 chục thì nhớ sang hàng bên trái nhé.',
+      'Ô này chỉ viết một chữ số. Bạn viết chữ số cuối của tổng vừa tính, rồi nhớ 1 sang hàng bên trái nhé.',
     );
     setLanguage('en');
     expect(twa('digitStepWholeSum')).toBe(
-      'This box takes one digit only. Write the ones digit and carry the 1 ten to the next column.',
+      'This box takes one digit. Write the last digit of the sum you found and carry the 1 to the next column.',
     );
   });
 });

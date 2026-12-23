@@ -18,7 +18,7 @@ const TABLE: Readonly<Record<string, readonly [string, string]>> = {
   'wp-times-compare': ['lookTimesCompare', 'planTimesCompare'],
   'pattern-skip-count': ['lookPattern', 'planPattern'],
   'div-rem-floor': ['lookDiv', 'planFloor'],
-  'div-rem-ceil': ['lookDiv', 'planCeil'],
+  'div-rem-ceil': ['lookDiv', 'planFullCars'],
   'unknown-mul-div': ['lookUnknown', 'planUnknown'],
   'expr-brackets': ['lookExpr', 'planExpr'],
   'expr-order': ['lookExpr', 'planExpr'],
