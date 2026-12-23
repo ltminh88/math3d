@@ -25,7 +25,9 @@ Recovered from the production bundle of the original game (ex "Math AI Game 3D",
 | `npm run db:start` / `db:reset` / `db:test` / `db:types` | Local Supabase helpers |
 | `npm run icons` | Regenerate PWA icons from `public/icons/icon.svg` |
 
-First e2e/parity run needs `npx playwright install chromium`.
+First e2e/parity run needs `npx playwright install chromium`; the `ipad-safari` project needs
+`webkit` too (Safari's engine). CI runs that project in an older Safari, see `safari` in
+`.github/workflows/ci.yml`.
 Set `E2E_PORT` to run the e2e preview server on another port (default 4173), e.g. `E2E_PORT=4178 npx playwright test`.
 
 ## Environment
