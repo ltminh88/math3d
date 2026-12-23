@@ -165,26 +165,6 @@
       line-height: 1.3;
     }
   }
-  .level-layer
-    :is(
-      .field-guide,
-      .forest-guide,
-      .city-guide,
-      .tower-guide,
-      .garden-guide,
-      .valley-guide,
-      .workshop-guide,
-      .cave-guide,
-      .market-guide,
-      .numberfort-guide
-    ) {
-    inset: 52px auto auto 12px;
-    transform: none;
-    width: calc(100% - 116px);
-  }
-  .level-layer:has(> .level-zoom) .level-zoom.level-zoom {
-    flex-direction: row;
-  }
   @media (max-height: 760px) {
     .level-layer :is(.workshop-station, .market-stage, .garden-kind, .cave-format) {
       display: none;
