@@ -1,47 +1,47 @@
-/* Picture labels on a phone: the picture itself is drawn small (a third to
+/* Picture labels in a level panel on a phone: the picture itself is drawn small (a third to
    two thirds of its viewBox), so label sizes in SVG units that read fine on
    a tablet come out at 5-8 px on screen. The labels grow in SVG units on
    phone frames only, the way .ds-digit already does for a column sum, so
    the smallest picture text stays at least 11 px held sideways and 12 px
    held upright. The picture keeps its height; only the letters grow. */
 @media (max-height: 430px) {
-  svg .ds-label,
-  svg .ws-label {
+  .level-layer svg .ds-label,
+  .level-layer svg .ws-label {
     font-size: 34px;
   }
-  svg .ds-label--small,
-  svg .ws-label--small,
-  svg .ws-label--ruler {
+  .level-layer svg .ds-label--small,
+  .level-layer svg .ws-label--small,
+  .level-layer svg .ws-label--ruler {
     font-size: 32px;
   }
-  svg .ws-label--mm {
+  .level-layer svg .ws-label--mm {
     font-size: 26px;
   }
-  svg .ws-label--weight {
+  .level-layer svg .ws-label--weight {
     font-size: 37px;
   }
-  svg .ds-label.ds-digit {
+  .level-layer svg .ds-label.ds-digit {
     font-size: 40px;
   }
-  svg .ds-label.ds-digit--mark {
+  .level-layer svg .ds-label.ds-digit--mark {
     font-size: 28px;
   }
 }
 
 @media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
-  svg .ds-label,
-  svg .ws-label {
+  .level-layer svg .ds-label,
+  .level-layer svg .ws-label {
     font-size: 26px;
   }
-  svg .ds-label--small,
-  svg .ws-label--small,
-  svg .ws-label--ruler {
+  .level-layer svg .ds-label--small,
+  .level-layer svg .ws-label--small,
+  .level-layer svg .ws-label--ruler {
     font-size: 25px;
   }
-  svg .ws-label--mm {
+  .level-layer svg .ws-label--mm {
     font-size: 20px;
   }
-  svg .ws-label--weight {
+  .level-layer svg .ws-label--weight {
     font-size: 28px;
   }
 }
@@ -50,65 +50,65 @@
    already read at the floor. A clock's numerals, a calendar grid and a
    data table take a small step; a column sum keeps its digit size. */
 @media (max-height: 430px) {
-  svg.dialog-scene--clock .ds-label {
+  .level-layer svg.dialog-scene--clock .ds-label {
     font-size: 16.5px;
   }
-  svg.dialog-scene--month-calendar .ds-label {
+  .level-layer svg.dialog-scene--month-calendar .ds-label {
     font-size: 18px;
   }
-  svg.dialog-scene--data-table .ds-label {
+  .level-layer svg.dialog-scene--data-table .ds-label {
     font-size: 17px;
   }
-  svg.dialog-scene--column-calc .ds-label.ds-digit {
+  .level-layer svg.dialog-scene--column-calc .ds-label.ds-digit {
     font-size: 28px;
   }
-  svg.dialog-scene--notes .ds-note-value {
+  .level-layer svg.dialog-scene--notes .ds-note-value {
     font-size: 34px;
   }
-  svg.dialog-scene--notes .ds-label {
+  .level-layer svg.dialog-scene--notes .ds-label {
     font-size: 20px;
   }
   /* The unit word under each note goes: the story already says đồng, and
      at this size it would sit on the value above it. */
-  svg.dialog-scene--notes .ds-note-unit {
+  .level-layer svg.dialog-scene--notes .ds-note-unit {
     display: none;
   }
-  svg.dialog-scene--notes .ds-note-badge + text {
+  .level-layer svg.dialog-scene--notes .ds-note-badge + text {
     font-size: 22px;
   }
-  svg.dialog-scene--clock .ds-clock-roman {
+  .level-layer svg.dialog-scene--clock .ds-clock-roman {
     font-size: 15px;
   }
   /* Every other thermometer number goes; the ticks stay to count by. */
-  svg .ws-label--minor {
+  .level-layer svg .ws-label--minor {
     display: none;
   }
-  svg .ds-ladder-arrow {
+  .level-layer svg .ds-ladder-arrow {
     transform: translate(-34px, -18px);
   }
-  svg .ws-gate-label {
+  .level-layer svg .ws-gate-label {
     font-size: 26px;
   }
-  svg .ws-place-label {
+  .level-layer svg .ws-place-label {
     font-size: 28px;
     letter-spacing: -1.5px;
   }
 }
 
 @media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
-  svg.dialog-scene--clock .ds-label {
+  .level-layer svg.dialog-scene--clock .ds-label {
     font-size: 16.5px;
   }
-  svg.dialog-scene--month-calendar .ds-label {
+  .level-layer svg.dialog-scene--month-calendar .ds-label {
     font-size: 22px;
   }
-  svg.dialog-scene--data-table .ds-label {
+  .level-layer svg.dialog-scene--data-table .ds-label {
     font-size: 17px;
   }
-  svg.dialog-scene--notes .ds-label {
+  .level-layer svg.dialog-scene--notes .ds-label {
     font-size: 18px;
   }
-  svg .ds-ladder-arrow {
+  .level-layer svg .ds-ladder-arrow {
     transform: translate(-26px, -14px);
   }
 }
