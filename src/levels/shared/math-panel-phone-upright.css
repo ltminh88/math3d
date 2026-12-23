@@ -18,7 +18,7 @@
     left: 12px;
     right: 12px;
     bottom: max(12px, env(safe-area-inset-bottom));
-    max-height: calc(100% - 144px);
+    max-height: calc(100% - 132px);
     padding-block: 6px;
     & > * {
       flex: none;
@@ -37,7 +37,7 @@
       flex-flow: column;
       min-height: 72px;
     }
-    & :is(.market-scene, .numberfort-scene):not(:has(svg)) {
+    & :is(.market-scene.market-scene, .numberfort-scene.numberfort-scene):not(:has(svg)) {
       min-height: 0;
     }
     & .workshop-board {
@@ -139,6 +139,11 @@
     }
     & .workshop-walk-next {
       min-height: 44px;
+      padding-inline: 8px;
+    }
+    & .workshop-walk {
+      font-size: 13px;
+      line-height: 1.25;
     }
     & .kit-step--done {
       font-size: 14px;
@@ -177,7 +182,7 @@
     transform: none;
     width: calc(100% - 116px);
   }
-  .level-layer:has(> .level-zoom) .level-zoom {
+  .level-layer:has(> .level-zoom) .level-zoom.level-zoom {
     flex-direction: row;
   }
   @media (max-height: 760px) {
