@@ -1,0 +1,78 @@
+/* Valley on phones held sideways: what stands where in its narrow panel. Its dock, beside the board
+   the child taps on, is in math-panel-landscape.css. Text and targets keep their sizes, the rows
+   give up their spare margins. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  /* What is said about the question on the left, the card and the turn buttons on the right. The
+     card and the remark both span the one row that stretches (0.001fr), so neither column pushes
+     the other one down. */
+  .level-layer .valley-panel {
+    grid-template-rows: auto auto minmax(min-content, 0.001fr) auto 1fr auto;
+    grid-template-areas: "title card" "hint card" "feedback card" "feedback tools" ". ." "next next";
+  }
+  /* While the child still taps on the board there is no card: the words take the whole width. */
+  .level-layer .valley-panel:has(> .valley-story:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "title" "story" "hint" "feedback" "tools" "next";
+  }
+  .level-layer .valley-panel:has(> .valley-story:not([hidden])) > .valley-card {
+    display: none;
+  }
+
+  .level-layer .valley-panel .valley-prompt {
+    margin-bottom: 2px;
+  }
+  .level-layer .valley-panel .valley-story {
+    grid-area: story;
+    margin-bottom: 0;
+  }
+  .level-layer .valley-tools {
+    grid-area: tools;
+  }
+  /* A solved round needs neither a hint nor another look from the side. */
+  .level-layer .valley-panel.answered > :is(.valley-tools, .hint-area) {
+    display: none;
+  }
+  .level-layer .valley-panel .hint-area {
+    margin-top: 0;
+    padding-block: 2px;
+  }
+  .level-layer .valley-panel .valley-card .kit-pad__key {
+    min-height: 44px;
+  }
+  .level-layer .valley-panel .valley-turn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .level-layer .valley-panel .feedback {
+    margin-top: 2px;
+  }
+  .level-layer .valley-panel .valley-next {
+    margin-top: 4px;
+  }
+}
+
+/* The smallest phones: beside the board the panel is 415 px wide, six keys in a row left the other
+   column 79 px. With four in a row it has room for the question's words too. */
+@media (max-height: 520px) and (max-width: 700px) {
+  .level-layer .valley-panel {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    grid-template-rows: repeat(3, auto) minmax(min-content, 0.001fr) auto 1fr auto;
+    grid-template-areas: "title card" "story card" "hint card" "feedback card" "feedback tools" ". ." "next next";
+  }
+  .level-layer .valley-panel :is(.valley-card, .kit-step-card) {
+    display: contents;
+  }
+  .level-layer .valley-panel .kit-step-card__story {
+    grid-area: story;
+    margin: 0 0 4px;
+  }
+  .level-layer .valley-panel .kit-step-card__steps {
+    grid-area: card;
+    align-self: start;
+  }
+  .level-layer .valley-panel .kit-step-card .kit-pad {
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
+    gap: 4px;
+  }
+}

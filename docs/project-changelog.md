@@ -1,5 +1,85 @@
 # Project changelog
 
+## 2026-12-23 — The walking world on phones held sideways
+
+- The joystick is free. The practice buttons and the quest card lay on it, so a finger that wanted
+  to walk opened a lesson. This matters most in the installed app, which always runs sideways on
+  Android phones. The player card now stands beside the crown, the practice buttons share a row,
+  and the open quest card uses the width of the screen instead of its height, with the practice
+  buttons beside it.
+- On the world map the title no longer covers the market on small phones.
+- Buttons, cards, title and map list stay beside a notch.
+
+## 2026-12-23 — Lesson 7 reads kilograms off a scale
+
+- New question in lesson 7, and in lessons 8 and 44, which ask again what lesson 7 asks: a cat, a
+  watermelon or a suitcase stands on a scale and the child reads the needle. At first every number
+  is printed. Later the needle stands between two printed numbers, or a second weight has to be
+  taken away from the reading. This closes the follow-up of 2026-12-05.
+- Lessons and daily practice ask it, the workshop does not. It does not count for a lesson's stars,
+  so a child who has finished lesson 7, 8 or 44 keeps the stars.
+- Machine-doable coverage of the maths book is 488 of 490 uses. Building numbers from digit cards
+  in lesson 46 and one small ordering question in lesson 1 stay open.
+
+## 2026-12-23 — Maths levels fit phones held sideways, Forest and City stay in sight
+
+- On a phone held sideways the questions of the garden, cave, market, number fort, valley and
+  workshop no longer scroll in Vietnamese on screens of 667 × 375 and more; the workshop used to
+  scroll by up to 500 px. On the lowest screens, while Safari shows its bars, a few questions with
+  a hint and a remark open still scroll by up to 24 px.
+- The workshop's tile boards are a picture that fits the phone, with squares of about 15 px on the
+  smallest phone held sideways and 20 px or more upright. iPads keep squares of 44 px.
+- Held upright, the questions of all ten levels fit phones of 375 × 667 and more in Vietnamese. On
+  an iPhone SE with Safari's bars (375 × 553) they never did: the workshop's picture lost its
+  button and the forest scrolled by up to 81 px. Now a question that was just asked fits there too,
+  and only the workshop still scrolls, by up to two lines while a hint is open.
+- On low phones held upright the field's plot stays in sight above the number pad and above the four
+  sums to choose from, turned or not, with every hint open and in the smaller view. On an iPhone SE
+  with Safari's bars the pad lay over the whole plot, so there was nothing left to count. After the
+  answer the sums and the button that turns the plot stay, because VLM asks to turn it. The forest's
+  friends are drawn up to twice as large there.
+- In the field VLM asks what the panel asks. Once the plot was planted the line on top still told how
+  to plant, and over "4 × ? = 12" it asked how many plants there are, so a child who answered that
+  was told it was wrong. The first round tells the story and asks its question in one breath.
+- The numbers a hint writes beside the field's rows stand before the plants and no longer lie on each
+  other. On phones held sideways a sum of the field no longer breaks over two lines.
+- Turned round by half a turn, a phone has its notch on the other side, and the forest and the city
+  move over at once.
+- Column sums keep their picture on phones, and the number typed in the city is always seen.
+- A number such as 10 000 no longer breaks over two lines in the garden and the number fort.
+- In the forest the friends, the counts, the baskets and the fruit pile stand in the part of the
+  screen the cards leave free, on phones, on iPads and in low laptop windows. Held sideways the
+  panel used to cover all of it, and on iPads with Safari's bars the line on top hid the friends.
+  On low or narrow screens six to ten baskets stand in one row, and the counts are as large as the
+  distance to the next one allows, so no count covers another.
+- In the city the house numbers, the parcels with their sums and the building whose windows are
+  counted stand in the part of the screen the cards leave free, too. On a small iPad the line on
+  top hid every house number, and on phones the parts of a floor and the totals lay on each other.
+  Now no label covers another, and all of them follow the street when a child zooms.
+- A house takes its parcel wherever it is tapped, on the door, the roof or the number. Only the
+  ground before the door used to count. A parcel that slipped no longer answers by itself.
+- On the smallest streets a door is nearer than a finger may slip. A parcel dragged at least 22 px to
+  a door there counts all the same; a shorter way chooses the parcel, and a tap on the house sends it.
+- A parcel held over a house waits at its door with a ring around it. It used to vanish behind the
+  house.
+- On a phone with a notch no house, window or friend stands under the notch.
+- A tap that slips up to 32 px on the glass still counts in the field, the forest and the city.
+  From 10 px on it used to do nothing, or to put a parcel back without choosing it.
+- A fruit or a parcel moved by hand is no longer the chosen one. After a tap on it and a real drag
+  the next tap moved a fruit nobody had chosen, or gave an answer in the city, and Enter went to
+  the forest instead of the number pad.
+- The tower, the city and the forest fit iPads held sideways while Safari shows its bars; they
+  scrolled by up to 74 px. On small iPads held upright the tower's panel no longer covers its
+  floor card.
+- Sums in the forest and the tower stay on one line on the smallest phones, and the cards around
+  a question no longer lie on each other. On phones over 900 px high the progress card hung in the
+  middle of the screen, on the panel of a long question.
+- Stars earned in a later stage before stage 1 are kept. The LOOK workbook and the extra book
+  open their stages in the main book's order, and such stars used to be lost. The last card of
+  such a run no longer promises the bonus that only the finished level pays.
+- A lesson that waits for its first English question is no longer ended by the dialog closed
+  just before it.
+
 ## 2026-12-23 — Even answers, lessons that close cleanly, hints that help
 
 - Answers in the practice dialog stand in even rows as wide as the dialog. Three used to break

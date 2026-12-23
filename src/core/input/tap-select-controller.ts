@@ -51,6 +51,15 @@ export class TapSelectController {
     if (source === 'keyboard') this.emitFocus();
   }
 
+  /** Ends the choice and the walk of the arrow keys, because their item is not where it was. */
+  forget(): void {
+    const { selected, focusIndex } = this;
+    this.selected = null;
+    this.focusIndex = -1;
+    if (selected !== null) this.emit({ type: 'tap-select', itemId: null, source: 'tap' });
+    if (focusIndex >= 0) this.emitFocus();
+  }
+
   /** Returns true when the key was consumed (caller should preventDefault). */
   handleKey(key: string): boolean {
     const count = this.focusables().length;

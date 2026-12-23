@@ -1,0 +1,169 @@
+/* Upright phones, pictures: the picture takes the room left over. Every other
+   part of the sheet keeps its size (math-panel-phone-upright.css); only the
+   picture hosts shrink, through to the svg inside them, so text and buttons
+   never pay for a long hint. */
+@media (max-height: 1000px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    :is(
+      .field-panel,
+      .forest-panel,
+      .city-panel,
+      .tower-panel,
+      .garden-panel,
+      .valley-panel,
+      .workshop-panel,
+      .cave-panel,
+      .market-panel,
+      .numberfort-panel
+    ) {
+    /* Picture hosts may shrink to the floor; naming the workshop area and
+       thermometers matters, because a squeezed host with a fixed picture
+       inside is what used to spill over the story. */
+    &
+      :is(
+        .market-scene,
+        .numberfort-scene,
+        .garden-scene,
+        .workshop-board,
+        .workshop-fence,
+        .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene),
+        :is(.workshop-area, .workshop-thermometers)
+      ) {
+      flex: 0 1 auto;
+      display: flex;
+      flex-flow: column;
+      min-height: 72px;
+    }
+    /* An empty scene (no picture this round) takes no room at all. */
+    &
+      :is(
+        .market-scene.market-scene,
+        .numberfort-scene.numberfort-scene,
+        .garden-scene.garden-scene
+      ):not(:has(svg)) {
+      min-height: 0;
+    }
+    /* The board frame adds no padding of its own around the picture. */
+    & .workshop-board {
+      padding: 0;
+    }
+    /* Host floors cover the picture plus the line under it: the unit line for
+       area/thermometers, the walk row for the fence. */
+    & .workshop-board-host:has(.workshop-area, .workshop-thermometers) {
+      min-height: 97px;
+    }
+    & .workshop-board-host:has(.workshop-fence) {
+      min-height: 126px;
+    }
+    & .workshop-board {
+      min-height: 0;
+    }
+    /* The fence picture spans the width; "walked so far" and its Next button
+       share the row under it instead of stacking. Named twice: the :has() in
+       the list of picture hosts above makes that rule stronger. */
+    & .workshop-fence.workshop-fence {
+      display: grid;
+      min-height: 0;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: minmax(72px, 1fr) auto;
+      align-items: center;
+      & .workshop-svg {
+        grid-column: 1 / -1;
+        align-self: stretch;
+      }
+      & :is(.workshop-walk, .workshop-walk-next) {
+        grid-row: 2;
+      }
+      & .workshop-walk {
+        grid-column: 1;
+        margin: 0;
+      }
+      & .workshop-walk-next {
+        grid-column: 2;
+        width: auto;
+      }
+    }
+    /* The svg itself shrinks to the floor. Only some pictures cap at the
+       usual size: the market clock and the length ladder keep the caps the
+       compact sheet set (190/140px and 100/90px by frame height), so those
+       two are not in the 150px list. */
+    &
+      :is(
+        .market-scene svg,
+        .numberfort-scene svg,
+        .garden-scene svg,
+        .workshop-svg,
+        .workshop-board .dialog-scene,
+        .kit-step-card__story svg
+      ) {
+      flex: 0 1 auto;
+      min-height: 72px;
+    }
+    & :is(.numberfort-scene svg, .workshop-svg, .kit-step-card__story svg) {
+      max-height: 150px;
+    }
+    /* On taller portrait frames the ladder may stand a little higher than
+       the compact cap; below 800px that cap (100/90px) stands. */
+    @media (min-height: 800px) {
+      & .workshop-board .dialog-scene {
+        max-height: 112px;
+      }
+    }
+    /* The workshop pad stands five keys to a row, display spanning three,
+       the same shape the sideways sheet uses. */
+    & .workshop-card-host .kit-pad {
+      grid-template-columns: repeat(5, minmax(44px, 1fr));
+      max-width: none;
+    }
+    & .workshop-card-host .kit-pad__display {
+      grid-column: span 3;
+    }
+    /* Unit and walk lines: tight margins, walk text at the 13px floor. */
+    & :is(.workshop-unit, .workshop-walk) {
+      margin-block: 2px;
+    }
+    & .workshop-walk-next {
+      min-height: 44px;
+      padding-inline: 8px;
+    }
+    & .workshop-walk {
+      font-size: 13px;
+      line-height: 1.25;
+    }
+    /* The clock setter face fits the sheet with its steppers beside it. */
+    & .kit-clock-setter {
+      gap: 8px;
+    }
+    & .kit-clock-setter__face {
+      width: min(170px, 100%);
+    }
+  }
+  /* Low frames: the last few pixels come from margins and the clock face,
+     never from text or picture labels. */
+  @media (max-height: 700px) {
+    .level-layer :is(.workshop-panel, .market-panel) {
+      & :is(.workshop-unit, .workshop-walk) {
+        margin-block: 0;
+      }
+      & .kit-clock-setter__face {
+        width: min(158px, 100%);
+      }
+      & .kit-pad__display {
+        min-height: 26px;
+        line-height: 26px;
+      }
+    }
+  }
+  /* Up to an iPhone in Safari the workshop pad stands like the other levels' pads, six keys to a
+     row under the typed number: one row of keys less, so a second step fits under the first. */
+  @media (max-height: 670px) {
+    .level-layer .workshop-panel .workshop-card-host {
+      & .kit-pad {
+        grid-template-columns: repeat(6, minmax(44px, 1fr));
+      }
+      & .kit-pad__display {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}

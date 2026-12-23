@@ -1,0 +1,37 @@
+/* The field on low phones held upright. The question is about the plot, so every plant stays in
+   sight above the panel: with each hint and remark, after the answer, and once the plot is
+   turned. */
+@media (max-height: 700px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .field-panel {
+    & .field-prompt {
+      font-size: 20px;
+    }
+    /* The guide asks for the two sums in the same words, so the title goes, and the four sums
+       share a row. */
+    &:has(.field-equations) > .field-prompt {
+      display: none;
+    }
+    & .field-answers {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      & .answer {
+        padding: 2px;
+      }
+    }
+    & :is(.field-equations > .primary, .field-next) {
+      margin-top: 4px;
+      padding-block: 11px;
+    }
+  }
+  /* Over the four sums the tip only repeats the question and the Check button. While planting it
+     is the one place that tells of the stake and the basket. */
+  .level-layer .field-panel:has(.field-equations) .field-tip {
+    display: none;
+  }
+  /* Answered: the pad and "Check" are spent. The sums stay, because their colours tell which two
+     were right, and so does the button that turns the plot: the guide asks for it. */
+  .level-layer
+    .field-panel:not(.field-panel--done):has(> .field-next:not([hidden]))
+    :is(.field-pad, .field-equations > .primary) {
+    display: none;
+  }
+}

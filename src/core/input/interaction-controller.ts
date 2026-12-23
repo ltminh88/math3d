@@ -1,12 +1,14 @@
 import type { Camera } from 'three';
-import { DragController } from './drag-controller';
-import { type DropZone, findSnapZone, MIN_SNAP_RADIUS } from './drop-zone';
+import { DragController, type PictureFinder } from './drag-controller';
+import { type DropZone, findTouchedZone, MIN_SNAP_RADIUS } from './drop-zone';
 import type { InteractionEvent } from './interaction-types';
 import { shouldIgnoreSceneKey } from './keyboard-target-guard';
 import type { PointerInput } from './pointer-input';
 import { type Pickable, RaycastPicker } from './raycast-picker';
 import { TapSelectController } from './tap-select-controller';
 import { TypedEmitter } from './typed-emitter';
+
+const NO_PICTURES: PictureFinder = () => null;
 
 /**
  * Facade a scene talks to: register pickables + drop zones, listen to uniform events.
@@ -21,6 +23,7 @@ export class InteractionController {
   private pickables: readonly Pickable[] = [];
   private planeY = 0;
   private snapRadius = MIN_SNAP_RADIUS;
+  private pictureAt = NO_PICTURES;
   private readonly unsubscribePointer: () => void;
   private readonly abortKeys = new AbortController();
 
@@ -30,19 +33,26 @@ export class InteractionController {
     this.drag = new DragController({
       camera,
       picker: this.picker,
+      pictureAt: (info, dragging) => this.pictureAt(info, dragging),
       getZones: () => this.zones,
       getPlaneY: () => this.planeY,
       getSnapRadius: () => this.snapRadius,
       canDrag: (id) => this.pickables.some((p) => p.id === id),
-      emit,
-      onTap: ({ itemId, ground }) => {
+      emit: (event) => {
+        // The scene no longer shows what was chosen once the hand moved an item, so no later tap
+        // or Enter may use it. After a slip a tap follows, which asks what was chosen.
+        const moved = event.type === 'drop' && (event.zoneId !== null || !event.slipped);
+        if (moved || event.type === 'cancel') this.tapSelect.forget();
+        emit(event);
+      },
+      onTap: ({ itemId, touched }) => {
         if (itemId !== null) {
           this.tapSelect.tapItem(itemId, 'tap');
           return;
         }
         const selected = this.tapSelect.getSelected();
-        if (selected === null || ground === null) return;
-        const zone = findSnapZone(this.zones, ground, selected, this.snapRadius);
+        if (selected === null || (touched.picture === null && touched.ground === null)) return;
+        const zone = findTouchedZone(this.zones, touched, selected, this.snapRadius);
         this.tapSelect.tapZone(zone?.id ?? null, 'tap');
       },
     });
@@ -80,6 +90,16 @@ export class InteractionController {
     );
   }
 
+  /** For a scene whose items or zones are seen elsewhere than on their ground. */
+  setPictureFinder(pictureAt: PictureFinder): void {
+    this.pictureAt = pictureAt;
+  }
+
+  /** Nothing is chosen any more: a new round lays out other items under the same ids. */
+  forgetChoice(): void {
+    this.tapSelect.forget();
+  }
+
   setPlaneY(y: number): void {
     this.planeY = y;
   }
@@ -105,6 +125,7 @@ export class InteractionController {
     this.drag.reset();
     this.planeY = 0;
     this.snapRadius = MIN_SNAP_RADIUS;
+    this.pictureAt = NO_PICTURES;
   }
 
   dispose(): void {

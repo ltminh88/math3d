@@ -1,0 +1,164 @@
+/* Phone-landscape math panels: the sizes that make a round fit a frame 360 px high. Which part
+   sits where is in math-panel-landscape-grid.css. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  /* Long word choices stack four high in one column; two columns halve that. The
+     choose-all options (long sentences in the cave) need the same treatment. */
+  .level-layer .kit-step-card .kit-choices,
+  .level-layer .kit-step-card .kit-multi {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .level-layer .kit-multi__done {
+    grid-column: 1 / -1;
+  }
+  .level-layer :is(.market-scene, .numberfort-scene) svg {
+    max-height: 130px;
+  }
+  .level-layer .hint-area {
+    padding: 8px 12px;
+  }
+  .level-layer .hint-area > p {
+    margin-bottom: 4px;
+  }
+  .level-layer .hint-area > p:last-child {
+    margin-bottom: 0;
+  }
+  /* Headroom for the tallest cards (word problem + pad, long choose-all) at 740x360. */
+  .level-layer .kit-step-card .kit-pad__display {
+    min-height: 40px;
+    line-height: 40px;
+  }
+  /* Its own line height gives "⌫" a taller line than a digit, and with it the whole row. */
+  .level-layer .kit-step-card .kit-pad__key {
+    line-height: 1.2;
+  }
+  .level-layer .kit-step-card {
+    gap: 4px;
+  }
+  .level-layer .kit-step-card .kit-step-card__steps {
+    gap: 4px;
+  }
+  /* Phone landscape has no room for the key-help row (and no keyboard on the phone
+     itself); taller frames keep it for fine pointers. */
+  .level-layer
+  :is(
+    .forest-keys,
+    .city-keys,
+    .tower-keys,
+    .garden-keys,
+    .valley-keys,
+    .workshop-keys,
+    .cave-keys,
+    .market-keys,
+    .numberfort-keys
+  ) {
+    display: none;
+  }
+  /* A tall garden round overflowed by 5 px at 740x360 even after tighter title/pots
+     margins; the left column (title, pots, hint, feedback) plus the next row must fit
+     360 px, so its vertical margins go to near zero. Text and targets unchanged. */
+  .level-layer .garden-kind {
+    margin-bottom: 0;
+  }
+  .level-layer .garden-pots {
+    margin-bottom: 0;
+  }
+  .level-layer .garden-panel .hint-area {
+    margin-top: 4px;
+  }
+  .level-layer .garden-panel .feedback {
+    margin-top: 4px;
+  }
+  .level-layer .garden-next {
+    margin-top: 4px;
+  }
+
+  /* A multi-step card keeps every done step above the pad, so two done steps pushed the pad's last
+     row past the 360 px frame. The done steps are smaller and their answer runs on after the
+     question; in garden, cave and numberfort the pad's display is lower too. Keys stay 44 px,
+     text stays >= 13 px. */
+  .level-layer .kit-step--done {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .level-layer :is(.garden-panel, .cave-panel, .numberfort-panel) .kit-step-card__story {
+    margin-bottom: 0;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .level-layer :is(.garden-panel, .cave-panel, .numberfort-panel) .kit-step__prompt {
+    margin-bottom: 2px;
+    line-height: 1.3;
+  }
+  .level-layer :is(.garden-panel, .cave-panel, .numberfort-panel) .kit-step-card .kit-pad {
+    gap: 4px;
+  }
+  .level-layer :is(.garden-panel, .cave-panel, .numberfort-panel) .kit-step-card .kit-pad__display {
+    min-height: 34px;
+    line-height: 34px;
+  }
+  .level-layer :is(.garden-panel, .cave-panel, .numberfort-panel) .feedback {
+    margin-top: 4px;
+  }
+  .level-layer :is(.garden-hint-button, .cave-hint-button, .numberfort-hint-button) {
+    margin-top: 4px;
+    min-height: 45px;
+  }
+
+  /* A solved round is done with its hint button: its room goes to the way on. */
+  .level-layer
+    .answered
+    :is(.garden-hint-button, .cave-hint-button, .market-hint-button, .numberfort-hint-button) {
+    display: none;
+  }
+
+  /* The praise for the last step makes room when the child asks for help with the next one. */
+  .level-layer
+    :is(
+      .garden-panel,
+      .valley-panel,
+      .workshop-panel,
+      .cave-panel,
+      .market-panel,
+      .numberfort-panel
+    ):not(.answered):has(> .hint-area:not([hidden]))
+    > .feedback.success {
+    display: none;
+  }
+
+  /* Setting a clock: the face on the left, what sets it on the right. In one column the buttons
+     lay 100 px below the frame. The face is dragged with a finger, so its card is wide. */
+  .level-layer .market-panel:has(.kit-clock-setter) {
+    --prompt-share: 0.25;
+  }
+  .level-layer .kit-clock-setter {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 6px 12px;
+    align-items: center;
+    max-width: none;
+  }
+  .level-layer .kit-clock-setter__face {
+    grid-row: 1 / span 3;
+    justify-self: center;
+    width: min(200px, 100%);
+  }
+  .level-layer .kit-clock-setter__controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .level-layer .kit-clock-setter__controls button {
+    padding-inline: 2px;
+  }
+}
+
+/* The smallest phones: "Minute −" on one line needs 63 px between the key's edges. */
+@media (max-height: 520px) and (max-width: 700px) {
+  .level-layer .market-panel:has(.kit-clock-setter) {
+    --prompt-share: 0.22;
+  }
+  .level-layer .kit-clock-setter {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}

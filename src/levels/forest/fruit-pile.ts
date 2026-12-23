@@ -15,7 +15,7 @@ import {
 } from 'three';
 import type { GroundPoint } from '../../core/input/interaction-types';
 import type { Pickable } from '../../core/input/raycast-picker';
-import { groupCenter, type Point3 } from './forest-layout';
+import type { Point3 } from './forest-layout';
 import { CONCRETE_MAX_FRUIT } from './forest-round-flow';
 
 const FRUIT_COLOR = new Color(0xf3a444);
@@ -105,15 +105,14 @@ export class ForestProps {
     this.ring.scale.setScalar(size);
   }
 
-  /** Visible baskets when packing (0 otherwise). */
-  setBaskets(visible: number, groups: number): void {
-    this.baskets.count = Math.min(visible, MAX_BASKETS);
+  /** The baskets to be seen when packing (none otherwise). */
+  setBaskets(centers: readonly GroundPoint[]): void {
+    this.baskets.count = Math.min(centers.length, MAX_BASKETS);
     this.baskets.visible = this.baskets.count > 0;
-    for (let i = 0; i < this.baskets.count; i++) {
-      const c = groupCenter('pack', i, groups);
-      matrix.makeTranslation(c.x, 0.17, c.z);
+    centers.slice(0, MAX_BASKETS).forEach(({ x, z }, i) => {
+      matrix.makeTranslation(x, 0.17, z);
       this.baskets.setMatrixAt(i, matrix);
-    }
+    });
     this.baskets.instanceMatrix.needsUpdate = true;
   }
 

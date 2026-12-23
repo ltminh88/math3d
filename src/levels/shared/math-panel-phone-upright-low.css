@@ -1,0 +1,197 @@
+/* Very low upright frames (375x553, Safari bars showing): the six step-card
+   panels compact further. Only this height band changes, so taller phones
+   keep today's sizes, and pictures shrink only once a hint or feedback is
+   open — asking states that already fit keep their picture. */
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    :is(
+      .garden-panel,
+      .cave-panel,
+      .market-panel,
+      .numberfort-panel,
+      .valley-panel,
+      .workshop-panel
+    ) {
+    padding-block: 2px;
+    max-height: calc(100% - 96px);
+    /* An empty garden scene takes no room. */
+    & .garden-scene.garden-scene:not(:has(svg)) {
+      min-height: 0;
+    }
+    /* Garden title and pots keep one tight row each. */
+    & .garden-kind {
+      margin-bottom: 0;
+      font-size: 16px;
+    }
+    & .garden-pots {
+      margin-bottom: 0;
+    }
+    /* Step card rows close up; the story and the question stay 16px
+       even here — a little scroll under a hint beats small text. */
+    & :is(.kit-step-card, .kit-step-card__steps) {
+      gap: 2px;
+    }
+    & .kit-step-card__story {
+      margin-bottom: 0;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+    & .kit-step__prompt {
+      margin-bottom: 0;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+    /* A finished step is one 14px line here. */
+    & .kit-step--done {
+      font-size: 14px;
+      line-height: 1.25;
+    }
+    /* Pad and answer widgets: 2px gaps, buttons keep the 44px floor. */
+    & :is(.kit-pad, .kit-choices, .kit-verdict, .kit-multi) {
+      gap: 2px;
+    }
+    /* The typed number stays in sight, one short line. */
+    & .kit-pad__display {
+      display: block;
+      min-height: 24px;
+      line-height: 24px;
+    }
+    & :is(.kit-choices, .kit-verdict, .kit-multi) button {
+      padding-block: 2px;
+    }
+    /* Short choose-all options stand two to a row; sentence options keep a
+       full row each, so none wraps past two lines at a cramped width. */
+    & .kit-multi__option {
+      flex: 1 1 42%;
+      padding: 2px 8px;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+    & .kit-multi:not(.kit-multi--short) .kit-multi__option {
+      flex-basis: 100%;
+    }
+    & .kit-multi__done {
+      flex: 1 1 20%;
+    }
+    /* Hint and feedback lose their padding, not their text size. */
+    & :is(.hint-area, .feedback) {
+      padding-block: 0;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+    /* The clock setter stands face-left, controls right, as sideways. */
+    & .kit-clock-setter {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 4px 10px;
+      align-items: center;
+      max-width: none;
+    }
+    & .kit-clock-setter__face {
+      grid-row: 1 / span 3;
+      justify-self: center;
+      width: min(134px, 100%);
+    }
+    & .kit-clock-setter__controls {
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+    & .kit-clock-setter__readout {
+      margin: 0;
+      line-height: 1.2;
+    }
+    /* A ruler gives way together with its board, never over the words below. */
+    & .workshop-ruler {
+      display: flex;
+      flex-flow: column;
+      min-height: 0;
+    }
+    /* With a hint or feedback open the picture floor drops to 42px; the
+       host floors still cover the unit/walk line under it. */
+    &:has(.hint-area:not([hidden]), .feedback.success, .feedback.gentle) {
+      &
+        :is(
+          :is(.market-scene, .numberfort-scene, .garden-scene):has(svg),
+          .workshop-board,
+          .workshop-fence,
+          .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene),
+          :is(.workshop-area, .workshop-thermometers)
+        ) {
+        min-height: 42px;
+      }
+      & .workshop-board-host:has(.workshop-area, .workshop-thermometers) {
+        min-height: 97px;
+      }
+      & .workshop-board-host:has(.workshop-fence) {
+        min-height: 126px;
+      }
+      &
+        :is(
+          .market-scene svg,
+          .numberfort-scene svg,
+          .garden-scene svg,
+          .kit-step-card__story svg
+        ) {
+        min-height: 42px;
+        max-height: 110px;
+      }
+      /* Workshop pictures keep the 72px floor, so the numbers in them stay
+         as large as on the main sheet. */
+      & :is(.workshop-ruler, .workshop-svg, .workshop-board .dialog-scene) {
+        min-height: 72px;
+        max-height: 110px;
+      }
+      & .workshop-board .dialog-scene {
+        max-height: 88px;
+      }
+      /* A ruler is read digit by digit: the sheet scrolls a little rather than shrink it more. */
+      & :is(.workshop-board-host:has(.workshop-ruler), .workshop-board--ruler) {
+        flex: none;
+      }
+    }
+  }
+}
+
+/* Reasoning rounds on the same very low frames: the eyebrow and badge go,
+   title and story step down a size, and the pad display closes up. */
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .reasoning-round {
+    padding-block: 4px;
+    & :is(.reasoning-round__eyebrow, .reasoning-round__badge) {
+      display: none;
+    }
+    & .reasoning-round__title {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+    & .kit-step-card__story {
+      font-size: 16px;
+      line-height: 1.3;
+    }
+    & .kit-pad__display {
+      display: block;
+      min-height: 24px;
+      line-height: 24px;
+    }
+    & .reasoning-round__hint-area {
+      margin: 0;
+    }
+    & .feedback {
+      margin-top: 2px;
+    }
+  }
+}
+
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  /* Cave and workshop sheets may grow to just under the guide card. */
+  .level-layer :is(.cave-panel.cave-panel, .workshop-panel.workshop-panel) {
+    max-height: calc(100% - 84px);
+  }
+}
+
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer :is(.cave-panel, .workshop-panel) :is(.feedback, .hint-area) {
+    margin-block: 0;
+  }
+}

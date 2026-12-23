@@ -5,19 +5,16 @@ import type { DropZone } from '../../core/input/drop-zone';
 import type { GroundPoint } from '../../core/input/interaction-types';
 import { type AnimalKind, createAnimalFriend } from './animal-friend-factory';
 import type { CountLabel } from './forest-count-labels';
-import {
-  animalPosition,
-  fruitPositions,
-  groupCenter,
-  PACK_BEAR,
-  PILE_CENTER,
-} from './forest-layout';
+import { animalPosition, fruitPositions, PILE_CENTER, tableLayout } from './forest-layout';
 import { stageAnimalOrder } from './forest-stage-plan';
 import { ANIMAL_NAME_KEYS, type ForestStrings } from './forest-strings';
 import { ForestProps, fruitIndexOf } from './fruit-pile';
 import { canMove, countsOf, type SharingState, type Spot, visibleGroups } from './sharing-model';
 
 export type TableKind = 'share' | 'pack';
+
+/** Narrow screens, and all on which the panel stands below the clearing. */
+const LOW_OR_NARROW = '(max-width: 700px), (max-height: 799px)';
 
 export const zoneSpot = (zoneId: string): Spot =>
   zoneId === 'pile' ? 'pile' : Number(zoneId.slice('group:'.length));
@@ -26,6 +23,7 @@ export class ForestTableView {
   readonly props: ForestProps;
   private readonly animals = new Map<AnimalKind, Mesh>();
   private kind: TableKind = 'share';
+  private layout = tableLayout('share', 1);
   private hop = 0;
 
   constructor(
@@ -45,43 +43,39 @@ export class ForestTableView {
     }
   }
 
-  /** Friends taking part: the first `groups` friends when sharing, Bear alone when packing. */
-  private placeAnimals(kind: TableKind, groups: number): void {
+  /** Friends taking part: one for each group when sharing, Bear alone when packing. */
+  private placeAnimals(kind: TableKind): void {
     for (const mesh of this.animals.values()) mesh.visible = false;
-    if (kind === 'pack') {
-      const bear = this.animals.get('bear');
-      if (bear) Object.assign(bear, { visible: true }).position.set(PACK_BEAR.x, 0, PACK_BEAR.z);
-      return;
-    }
-    stageAnimalOrder(this.stage)
-      .slice(0, groups)
-      .forEach((name, i) => {
-        const mesh = this.animals.get(name);
-        if (!mesh) return;
-        const at = animalPosition(groupCenter('share', i, groups));
-        mesh.visible = true;
-        mesh.position.set(at.x, 0, at.z);
-      });
+    const { bear, centers } = this.layout;
+    const friends = kind === 'pack' ? (['bear'] as const) : stageAnimalOrder(this.stage);
+    const places = kind === 'pack' ? [bear] : centers.map(animalPosition);
+    places.forEach(({ x, z }, i) => {
+      const mesh = this.animals.get(friends[i] ?? 'bear');
+      if (mesh) Object.assign(mesh, { visible: true }).position.set(x, 0, z);
+    });
   }
 
   /** Half-width of the scene the camera must show for this table. */
-  extent(kind: TableKind, groups: number): number {
-    return kind === 'pack' ? 5.8 : Math.max(3.2, ((groups - 1) / 2) * 2.3 + 1.2);
+  get halfWidth(): number {
+    return this.layout.halfWidth;
   }
 
   /** Lays out a round's table; `snap` places fruit at once (new round). */
   show(kind: TableKind, state: SharingState, snap: boolean, withFruit = true): void {
     this.kind = kind;
-    this.placeAnimals(kind, kind === 'share' ? state.groups : 1);
-    this.props.setFruit(withFruit ? fruitPositions(kind, state.spots, state.groups) : [], snap);
-    this.props.setBaskets(kind === 'pack' ? visibleGroups(state) : 0, state.groups);
+    if (snap) this.layout = tableLayout(kind, state.groups, matchMedia(LOW_OR_NARROW).matches);
+    const { centers } = this.layout;
+    this.placeAnimals(kind);
+    this.props.setFruit(withFruit ? fruitPositions(kind, state.spots, centers) : [], snap);
+    this.props.setBaskets(kind === 'pack' ? centers.slice(0, visibleGroups(state)) : []);
   }
 
   zones(state: SharingState): DropZone[] {
     const accepts = (spot: Spot) => (itemId: string) => canMove(state, fruitIndexOf(itemId), spot);
-    const groups: DropZone[] = Array.from({ length: visibleGroups(state) }, (_, i) => ({
+    const seen = this.layout.centers.slice(0, visibleGroups(state));
+    const groups: DropZone[] = seen.map((center, i) => ({
       id: `group:${i}`,
-      center: groupCenter(this.kind, i, state.groups),
+      center,
       shape: { kind: 'circle', radius: this.kind === 'share' ? 0.95 : 0.6 },
       accepts: accepts(i),
     }));
@@ -96,15 +90,15 @@ export class ForestTableView {
     ];
   }
 
-  zoneCenter(zoneId: string, state: SharingState): GroundPoint {
+  zoneCenter(zoneId: string): GroundPoint {
     const spot = zoneSpot(zoneId);
-    return spot === 'pile' ? PILE_CENTER : groupCenter(this.kind, spot, state.groups);
+    return (spot === 'pile' ? undefined : this.layout.centers[spot]) ?? PILE_CENTER;
   }
 
   labels(state: SharingState): CountLabel[] {
     const counts = countsOf(state);
-    return counts.slice(0, visibleGroups(state)).map((count, i) => {
-      const center = groupCenter(this.kind, i, state.groups);
+    return this.layout.centers.slice(0, visibleGroups(state)).map((center, i) => {
+      const count = counts[i] ?? 0;
       const name = stageAnimalOrder(this.stage)[i] ?? 'bear';
       const ariaLabel =
         this.kind === 'share'

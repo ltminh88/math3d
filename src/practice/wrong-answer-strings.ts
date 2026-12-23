@@ -3,12 +3,17 @@
 // the question's own numbers and never states the answer. Lanes 2–3 add their keys here.
 import { defineStrings, type Params } from '../i18n/i18n';
 import { formatNumber } from '../numbers/numbers-format';
+import {
+  KILOGRAM_WRONG_ANSWER_EN,
+  KILOGRAM_WRONG_ANSWER_VI,
+} from './wrong-answer-kilogram-strings';
 import { SIGN_WRONG_ANSWER_EN, SIGN_WRONG_ANSWER_VI } from './wrong-answer-sign-strings';
 import { UNKNOWN_WRONG_ANSWER_EN, UNKNOWN_WRONG_ANSWER_VI } from './wrong-answer-unknown-strings';
 
 const twaRaw = defineStrings('wrongAnswer', {
   vi: {
     ...UNKNOWN_WRONG_ANSWER_VI,
+    ...KILOGRAM_WRONG_ANSWER_VI,
     ...SIGN_WRONG_ANSWER_VI,
     // Nhóm 2 — bài toán hai bước (wp-times-then-sub / wp-divide-then-sub)
     wp2Step0AddInstead:
@@ -242,7 +247,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     lenDirection:
       'Bạn đổi ngược chiều rồi. Nhớ thang đo: 1 m = 10 dm = 100 cm = 1 000 mm, đi xuống thì nhân, đi lên thì chia nhé.',
     lenFactor:
-      'Bạn đổi chưa đúng bậc rồi. Thang đo là 1 m = 10 dm = 100 cm = 1 000 mm, bạn đếm lại xem hai đơn vị cách nhau mấy bậc nhé.',
+      'Bạn đổi chưa đúng bậc rồi. Thang đo là 1 m = 10 dm = 100 cm = 1 000 mm, bạn đếm lại xem hai đơn vị cách nhau mấy bậc nhé.',
     lenDmSkipped:
       'Bạn nhảy qua mất một bậc rồi. Thang đo là 1 m = 10 dm = 100 cm = 1 000 mm, bạn đi từng bậc một nhé.',
     lenMixedSwapParts:
@@ -297,6 +302,7 @@ const twaRaw = defineStrings('wrongAnswer', {
   },
   en: {
     ...UNKNOWN_WRONG_ANSWER_EN,
+    ...KILOGRAM_WRONG_ANSWER_EN,
     ...SIGN_WRONG_ANSWER_EN,
     wp2Step0AddInstead:
       'You added {a} and {n}, but {n} times as many means multiply. Try {a} times {n} and see what you get.',
@@ -538,7 +544,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     lenDirection:
       'You converted the wrong way round. Remember the ladder: 1 m = 10 dm = 100 cm = 1 000 mm — going down you multiply, going up you divide.',
     lenFactor:
-      'That is not the right step on the ladder. The ladder is 1 m = 10 dm = 100 cm = 1 000 mm — count how many steps apart the two units are.',
+      'That is not the right step on the ladder. The ladder is 1 m = 10 dm = 100 cm = 1 000 mm — count how many steps apart the two units are.',
     lenDmSkipped:
       'You skipped a step. The ladder is 1 m = 10 dm = 100 cm = 1 000 mm — go one step at a time.',
     lenMixedSwapParts:

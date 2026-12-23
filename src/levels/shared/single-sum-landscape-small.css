@@ -1,0 +1,20 @@
+/* One sum in the tower on the smallest phones held sideways. Six keys to a row leave 127 px beside
+   them: "8 : 2 =" and its "?" stood on two lines, or the "?" under the keys. Here the sum stands
+   above the keys, and the remark beside the buttons instead of under them. The forest's sums are
+   in forest-phone-landscape.css. */
+@media (max-height: 520px) and (max-width: 700px) {
+  .level-layer .tower-panel[data-format]:not([data-format="family"]) {
+    grid-template-areas: "prompt question" "hint pad" "hint hintbtn" "feedback hintbtn" "feedback next";
+    grid-template-rows: auto auto auto minmax(min-content, 1fr) auto;
+  }
+  /* The answer cards or the keys: never both. */
+  .level-layer .tower-panel[data-format]:not([data-format="family"]) .tower-answers {
+    grid-area: pad;
+  }
+  /* Nothing is left to hint at once the round is solved. */
+  .level-layer
+    .tower-panel[data-format]:not([data-format="family"]):has(> .tower-next:not([hidden]))
+    > .tower-hint-button {
+    display: none;
+  }
+}

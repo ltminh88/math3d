@@ -4,11 +4,12 @@
 
 import { renderPromptFor } from '../../practice/family-prompt-registry';
 import { familyOfSkill } from '../../practice/item-for-skill';
-import { renderScene } from '../../ui/dialog-scenes/dialog-scene-registry';
+import type { ItemPicture } from '../../ui/daily-item-picture';
 import { createStepCard, type StepAnswerEvent, type StepCard } from '../../ui/kit/step-card';
 import type { LevelContext } from '../shared/level-types';
 import { ReasoningRoundFlow } from '../shared/reasoning-round-flow';
 import type { ReasoningRoundPlan } from '../shared/reasoning-round-slot';
+import { showRoundPicture } from '../shared/round-picture';
 import { wrongAnswerFeedback } from '../shared/wrong-answer-feedback';
 import type { NumberfortPanel } from './numberfort-panel';
 import type { NumberfortStrings } from './numberfort-strings';
@@ -25,6 +26,8 @@ const STAGE_TEXT: Readonly<Record<number, readonly [NumberfortKey, NumberfortKey
 export interface OpenedNumberfortRound {
   flow: ReasoningRoundFlow;
   card: StepCard;
+  /** The scene picture, redrawn as a column sum is answered. */
+  picture: ItemPicture | undefined;
   /** Spoken by the controller once the new flow and card are in place. */
   announcement: string;
 }
@@ -46,12 +49,7 @@ export function openNumberfortRound(args: {
   panel.showRound(args.index, args.total, cs(title), cs(guide));
   const flow = new ReasoningRoundFlow(plan, () => performance.now(), ctx.learning.lastRun);
   args.previousCard?.destroy();
-  const scene = plan.item.scene;
-  panel.sceneHost.replaceChildren();
-  if (scene) {
-    const svg = renderScene(scene);
-    if (svg) panel.sceneHost.append(svg);
-  }
+  const picture = showRoundPicture(panel.sceneHost, plan.item);
   const render = renderPromptFor(familyOfSkill(plan.skillId));
   const card = createStepCard(plan.item, {
     onAnswer: args.onAnswer,
@@ -60,7 +58,7 @@ export function openNumberfortRound(args: {
     signal: ctx.disposer.signal,
   });
   panel.cardHost.replaceChildren(card.element);
-  return { flow, card, announcement: `${cs(title)}. ${render(plan.item.story)}` };
+  return { flow, card, picture, announcement: `${cs(title)}. ${render(plan.item.story)}` };
 }
 
 /** The sentence shown for a miss: a per-skill explanation, or the generic one. */

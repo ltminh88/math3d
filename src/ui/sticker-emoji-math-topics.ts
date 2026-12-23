@@ -39,6 +39,7 @@ export const MATH_TOPIC_STICKER_EMOJI: Readonly<Record<string, string>> = {
   'geo-collinear': '📌',
   'meas-ruler-read': '📏',
   'meas-mm-convert': '🔎',
+  'meas-kg-read': '🍉',
   'meas-gram': '⚖️',
   'meas-gram-calc': '🏋️',
   'meas-ml': '🥛',

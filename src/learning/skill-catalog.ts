@@ -85,6 +85,8 @@ const LEGACY_CATALOG: readonly SkillEntry[] = Object.freeze([
   entry('meas-ml-calc', 'measurement', [t1(32)]),
   entry('meas-temperature-compare', 'measurement', [t1(33)]),
   entry('meas-area-equal', 'measurement', [t2(51)]),
+  // Grade 2 weighs in whole kilograms; B31 only comes later and in grams.
+  entry('meas-kg-read', 'measurement', [t1(7)]),
 ]);
 
 // Math plan Phase 9: one-step gấp / giảm (B24, B27; B29 through its mix) and choose the sign (B42, B78).

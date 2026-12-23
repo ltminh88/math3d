@@ -10,6 +10,7 @@ import type { FieldHud } from './field-hud';
 import type { ProjectedLabels } from './field-projected-labels';
 import { showRoundResult } from './field-round-feedback';
 import * as flow from './field-round-flow';
+import { roundQuestion } from './field-round-question';
 import { tf, tipWithKeys } from './field-strings';
 import type { PlantingGrid } from './planting-grid';
 import type { GridView } from './planting-grid-view';
@@ -37,9 +38,7 @@ export function createEquationLabel(
       // Written plants-per-row × rows, the textbook order for "rows of plants".
       const text =
         round.type === 'missing' && !solved
-          ? round.missingFactor === round.rows
-            ? `${round.cols} × ? = ${round.total}`
-            : `? × ${round.rows} = ${round.total}`
+          ? flow.missingEquation(round)
           : `${grid.cols} × ${grid.rows}${suffix}`;
       labels.set(at && shown ? [{ text, at, anchor: 'top' }] : []);
     },
@@ -58,15 +57,20 @@ export function presentBuildRound(hud: FieldHud, round: flow.FieldRound, index: 
   hud.setTools({ rotate: false, hint: false });
 }
 
-/** Opening speech for a round that goes straight to its answer widget. */
+/**
+ * Opening speech for a round that goes straight to its answer widget: the guide asks what the
+ * panel asks, after the story in the round that opens a run. On a low phone the panel leaves the
+ * question of the four sums to the guide.
+ */
 export function presentQuestionRound(hud: FieldHud, round: flow.FieldRound, index: number): void {
-  const prompt = round.type === 'equations' ? 'equationsPrompt' : 'recallPrompt';
-  hud.speak(tf(index === 0 ? 'intro' : prompt));
+  const question = roundQuestion(round);
+  hud.speak(index === 0 ? tf('intro', { question }) : question);
 }
 
 /**
  * Takes the next hint rung and shows it: sound, hint text and plot effects, the
  * plot turn when the rung asks for one, and the hint tool off at the last rung.
+ * The guide leaves its story then and only asks: the hint takes room from the plot.
  * Returns the round state with the rung taken.
  */
 export function showRoundHint(
@@ -87,6 +91,7 @@ export function showRoundHint(
       ? missingHintPlan(next.hint.rung, next.round)
       : hintPlan(next.hint.rung, grid, view);
   ctx.audio.hint();
+  hud.speak(roundQuestion(next.round));
   applyHintPlan(plan, { hud, view, labels, announce: ctx.announce });
   if (plan.rotate) void parts.rotate();
   hud.setTools({ rotate: true, hint: next.hint.rung < 4 });

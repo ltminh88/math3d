@@ -11,9 +11,11 @@ import { buildingFrame, CityCamera, STREET_FRAME } from './city-camera';
 import { showCityCelebration } from './city-celebration';
 import { startCityReasoningRound } from './city-compare-round';
 import { buildCityDiorama } from './city-diorama-builder';
+import { frameCity } from './city-framing';
 import { wireCityInput } from './city-input';
 import { CityLabels } from './city-labels';
 import { CityPanel } from './city-panel';
+import { cityPictureFinder } from './city-picture-finder';
 import { CityRoundController } from './city-round-controller';
 import { CityRoundFlow } from './city-round-flow';
 import { planCityRun } from './city-stage-plan';
@@ -22,6 +24,8 @@ import { cityStrings } from './city-strings';
 import { installCityTestHook } from './city-test-hook';
 import './city-hud-and-panel.css';
 import './city-labels-celebration-responsive.css';
+import './city-panel-along-the-bottom.css';
+import './city-phone-landscape.css';
 
 const TRACK_DRAW_CALLS = import.meta.env.MODE === 'test';
 /** Building shown fully lit behind the celebration card. */
@@ -43,12 +47,14 @@ function start(ctx: LevelContext): LevelSession {
   // Created before the number pad: both listen on document, and the 3D keyboard layer must see
   // Enter first (it leaves Enter to the pad unless a parcel, house or floor has 3D focus).
   const interaction = ctx.input.createInteraction(view.camera);
+  interaction.setPictureFinder(cityPictureFinder(labels.root, houses, view.camera));
   // Phase 25b: pinch + wheel + +/− buttons zoom the camera around the auto-fit distance.
   // A pinch that starts mid-drag cancels the drag, so it can never drop a parcel by accident.
   const zoomHandle = attachLevelZoom(ctx.canvas, {
     container: ctx.ui,
     onFactor: (factor) => {
       view.setZoomFactor(factor);
+      labels.place(view.camera);
       ctx.ui.dataset.zoomFactor = String(factor);
     },
     onPinchStart: () => interaction.cancelDrag(),
@@ -68,36 +74,16 @@ function start(ctx: LevelContext): LevelSession {
     onNext: run((c) => c.next()),
     onSubmit: (value) => controller.current?.answer(value),
   });
-  let size = { width: 1, height: 1 };
-  let doneCard: HTMLElement | undefined;
-
-  const frame = (): void => {
-    const canvas = ctx.canvas.getBoundingClientRect();
-    // What covers the canvas: VLM's line on top, and the panel (or the celebration card) on the
-    // right when it stands there (wide, short landscape) or along the bottom (portrait).
-    const cover = doneCard ?? (panel.panel.hidden ? undefined : panel.panel);
-    const box = cover?.getBoundingClientRect();
-    // By its centre: the card pops in scaled about its centre, and a centred card is at the bottom.
-    const right = !!box && box.left + box.width / 2 > canvas.left + canvas.width * 0.6;
-    const guide = panel.guide.getBoundingClientRect();
-    view.setArea({
-      ...size,
-      coverTop: guide.height > 0 ? Math.max(0, guide.bottom - canvas.top + 6) : 0,
-      coverRight: box && right ? canvas.right - box.left + 8 : 0,
-      coverBottom: box && !right ? canvas.bottom - box.top + 8 : 0,
-    });
-    labels.place(view.camera);
-  };
+  const framing = frameCity(ctx, panel, view, labels);
 
   const c = new CityRoundController(ctx, ts, flow, panel, street, building, houses, {
     onChanged(newRound) {
       refresh();
-      if (newRound) {
-        zoom.reset();
-        const windows = c.round?.kind === 'windows';
-        view.setFrame(windows ? buildingFrame(building.width, building.height) : STREET_FRAME);
-      }
-      frame();
+      if (newRound) zoom.reset();
+      const chips = { totals: c.floorSteps.length > 0, bands: c.bandTexts !== null };
+      const windows = c.round?.kind === 'windows';
+      view.setFrame(windows ? buildingFrame(building.width, building.height, chips) : STREET_FRAME);
+      framing.frame();
     },
     onLevelDone(earned, stars) {
       interaction.setPickables([]);
@@ -110,7 +96,7 @@ function start(ctx: LevelContext): LevelSession {
         startCityReasoningRound(ctx, ts, panel, c, { ...cityRun, reasoning }, () =>
           this.onLevelDone(c.tally.earned(), c.tally.stars()),
         );
-        frame();
+        framing.frame();
         return;
       }
       panel.hide();
@@ -125,9 +111,7 @@ function start(ctx: LevelContext): LevelSession {
       const bonus = ctx.firstCompletion ? LEVEL_COMPLETE_BONUS : null;
       const exit = () => ctx.exit({ completed: true });
       const stageLine = ts('stageLine', { n: ctx.stage, m: ctx.definition.stages, stars });
-      doneCard = showCityCelebration(ctx.ui, ts, earned, stars, exit, bonus, stageLine);
-      doneCard.addEventListener('animationend', frame, { once: true });
-      frame();
+      framing.setCard(showCityCelebration(ctx.ui, ts, earned, stars, exit, bonus, stageLine));
     },
   });
   controller.current = c;
@@ -166,11 +150,7 @@ function start(ctx: LevelContext): LevelSession {
         Object.assign(ctx.ui.dataset, { drawCalls: calls, maxDrawCalls: maxCalls });
       }
     },
-    resize(width, height) {
-      size = { width, height };
-      labels.setSize(width, height);
-      frame();
-    },
+    resize: (width, height) => framing.resize(width, height),
     dispose() {
       zoomHandle.dispose();
       sun.shadow.dispose();

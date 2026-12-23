@@ -1,0 +1,171 @@
+/* Upright phones, low frames: the fact panels (field, city,
+   tower) and finished steps. Split from math-panel-phone-upright.css so each
+   sheet stays under 200 lines with its explanations. */
+@media (max-height: 1000px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  /* Low upright frames (Safari bars showing, small phones): these fact
+     panels reserve more room above the sheet so it clears the guide card and
+     the zoom group, and their contents compact to fit that cap. */
+  @media (max-height: 700px) {
+    .level-layer :is(.field-panel, .city-panel, .tower-panel) {
+      max-height: calc(100% - 176px);
+      padding-block: 2px;
+      /* The number pad stands six keys to a row instead of three, saving two
+         whole rows; keys keep the 44px floor. */
+      & .kit-pad {
+        grid-template-columns: repeat(6, minmax(44px, 1fr));
+        gap: 4px;
+      }
+      & .kit-pad__key {
+        min-height: 44px;
+      }
+      /* Big display equations shrink a little; still far above the text floor. */
+      & :is(.city-equation, .tower-equation, .tower-claim, .field-prompt) {
+        margin-block: 2px 4px;
+        font-size: 26px;
+        line-height: 1.15;
+      }
+      /* Fact-family cards: two columns of smaller sums. */
+      & .tower-family {
+        gap: 2px 12px;
+        margin-bottom: 4px;
+        font-size: 18px;
+        line-height: 1.2;
+      }
+      /* The guide speaks of the three numbers in the house, so they stay,
+         in one low row; the city count line keeps one tight row. */
+      & .tower-house {
+        margin: 0 0 4px;
+        & b {
+          padding-block: 0;
+          line-height: 1.4;
+        }
+      }
+      & .city-count {
+        margin-bottom: 4px;
+        padding-block: 2px;
+      }
+      /* Action rows (deal/check/hint, light/hint, rotate/hint) at the floor. */
+      & :is(.city-actions, .field-tools) {
+        gap: 4px;
+        margin-bottom: 4px;
+      }
+      & :is(.city-actions, .field-tools) button {
+        min-height: 44px;
+        padding-block: 4px;
+      }
+      /* Answer cards: tall enough to tap, no taller. */
+      & :is(.city-choices, .field-answers) {
+        gap: 4px;
+        margin-bottom: 4px;
+      }
+      & :is(.city-choices .answer, .field-answers .answer, .tower-answers .answer) {
+        min-height: 44px;
+      }
+      & .tower-answers {
+        margin-bottom: 4px;
+      }
+      /* Prompt lines: tight margins, sizes unchanged. */
+      & :is(.question-intro, .field-tip) {
+        margin-bottom: 2px;
+        line-height: 1.3;
+      }
+      /* Next buttons sit right under the feedback. */
+      & :is(.city-next, .tower-next, .field-next) {
+        margin-top: 4px;
+      }
+    }
+    /* Answered rounds: the pad, cards and tools are spent and locked, so the
+       sheet shows the question, feedback, hint and Next only. */
+    .level-layer
+      :is(.city-panel.answered, .tower-panel.answered)
+      :is(
+        .kit-pad,
+        .city-choices,
+        .city-pad-slot,
+        .tower-answers,
+        .city-actions,
+        .tower-hint-button
+      ) {
+      display: none;
+    }
+    /* The step just finished keeps its question even here; only older steps
+       and the workshop's big pictures drop it. */
+    .level-layer
+      :is(.workshop-panel:has(.workshop-tiles, .workshop-area, .workshop-fence))
+      .kit-step--done
+      .kit-step__prompt,
+    .level-layer .kit-step--done:nth-last-child(n + 3) .kit-step__prompt {
+      display: none;
+    }
+  }
+}
+
+@media (max-height: 700px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  /* Reasoning rounds on the same low frames: same cap below the cards, and
+     the step card gaps close up so hint plus feedback still fit. */
+  .level-layer .reasoning-round {
+    max-height: calc(100% - 140px);
+  }
+  .level-layer .reasoning-round :is(.kit-step-card, .kit-step-card__steps) {
+    gap: 2px;
+  }
+}
+
+/* Narrow low phones (360x640): workshop and market compact like the very
+   low sheet — story and question 16px, the typed number still showing
+   on one 24px line — so the tile, fence and clock questions fit without
+   shrinking their pictures. Wider or taller frames keep today's sizes. */
+@media (max-height: 700px) and (max-width: 380px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer :is(.workshop-panel, .market-panel) {
+    padding-block: 2px;
+    & :is(.kit-step-card, .kit-step-card__steps) {
+      gap: 2px;
+    }
+    & .kit-step-card__story {
+      margin-bottom: 0;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+    & .kit-step__prompt {
+      margin-bottom: 0;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+    & :is(.kit-step--done, .kit-step--done .kit-step__prompt) {
+      font-size: 14px;
+      line-height: 1.25;
+    }
+    & .kit-pad__display {
+      display: block;
+      min-height: 24px;
+      line-height: 24px;
+    }
+    & :is(.kit-pad, .kit-choices, .kit-verdict, .kit-multi) {
+      gap: 2px;
+    }
+  }
+}
+
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  /* Workshop's last pixels at this height are panel padding and the card's
+     top margin, not text or picture. */
+  .level-layer .workshop-panel.workshop-panel {
+    padding-block: 0;
+    & .workshop-card-host {
+      margin-top: 0;
+    }
+  }
+}
+
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  /* An empty scene takes no room, hint open or not. */
+  .level-layer
+    :is(.garden-panel, .market-panel, .numberfort-panel)
+    :is(.garden-scene, .market-scene, .numberfort-scene):not(:has(svg)) {
+    min-height: 0;
+  }
+  /* Cave's story steps down only to 15px. */
+  .level-layer .cave-panel .kit-step-card__story {
+    font-size: 15px;
+  }
+}

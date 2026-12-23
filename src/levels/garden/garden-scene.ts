@@ -25,6 +25,8 @@ import { GardenSeedBagView } from './garden-seed-bag-view';
 import { gardenStrings } from './garden-strings';
 import { installGardenTestHook } from './garden-test-hook';
 import './garden-level.css';
+import '../shared/level-column-sums.css';
+import '../shared/level-column-sums-small.css';
 import './garden-celebration-and-responsive.css';
 
 const TRACK_DRAW_CALLS = import.meta.env.MODE === 'test';
@@ -114,7 +116,7 @@ function start(ctx: LevelContext): LevelSession {
   controller.current = c;
   listenGardenKeys(c, ctx.ui, ctx.disposer.signal);
   if (import.meta.env.MODE === 'test') {
-    ctx.disposer.onDispose(installGardenTestHook(flow, views, render));
+    ctx.disposer.onDispose(installGardenTestHook(flow, views, render, c));
   }
 
   c.startRound();

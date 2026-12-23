@@ -127,13 +127,14 @@ describe('planLessonRun', () => {
     // all nine skills plus one re-roll per run.
     const b7 = planLessonRun(7, {}, mulberry32(4));
     expect(b7).toHaveLength(10);
-    expect(new Set(b7).size).toBe(9);
+    expect(new Set(b7).size).toBe(10);
     for (const key of b7)
       expect([
         'sk:geo-shape-classify',
         'sk:geo-shape-count',
         'sk:geo-solid-identify',
         'sk:meas-ruler-read',
+        'sk:meas-kg-read',
         'sk:clock-read-hour-half',
         'sk:clock-sang-chieu-24h',
         'sk:calendar-weekday',

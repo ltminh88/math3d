@@ -20,6 +20,7 @@ import { caveStrings } from './cave-strings';
 import { installCaveTestHook } from './cave-test-hook';
 import './cave-level.css';
 import './cave-celebration-and-responsive.css';
+import './cave-phone-landscape.css';
 
 const TRACK_DRAW_CALLS = import.meta.env.MODE === 'test';
 
@@ -89,7 +90,7 @@ function start(ctx: LevelContext): LevelSession {
   controller.current = c;
   listenCaveKeys(c, ctx.ui, ctx.disposer.signal);
   if (import.meta.env.MODE === 'test') {
-    ctx.disposer.onDispose(installCaveTestHook(flow, crystals, walk));
+    ctx.disposer.onDispose(installCaveTestHook(flow, crystals, walk, c));
   }
 
   c.startRound();

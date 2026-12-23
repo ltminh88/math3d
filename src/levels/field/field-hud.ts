@@ -2,8 +2,10 @@
 // speech line, the round panel (.glass, .dialog-eyebrow, .feedback success|gentle, .hint-area,
 // .primary / .secondary buttons, .reward-pop) and the celebration card.
 import { tc } from '../../i18n/common-strings';
+import { setExpressionText } from '../../ui/kit/expression-spans';
 import { tf } from './field-strings';
 import './field-level.css';
+import './field-phone-landscape.css';
 
 export type FeedbackTone = 'success' | 'gentle' | '';
 
@@ -94,7 +96,8 @@ export function createFieldHud(
     panel,
     body,
     speak(text) {
-      line.textContent = text;
+      // Said again only when it is something new: a screen reader reads every change aloud.
+      if (line.textContent !== text) setExpressionText(line, text);
     },
     resetRound(index, total) {
       hintArea.hidden = true;
@@ -110,12 +113,12 @@ export function createFieldHud(
       );
     },
     setPrompt(title, text) {
-      prompt.textContent = title;
+      setExpressionText(prompt, title);
       tip.textContent = text;
       tip.hidden = text === '';
     },
     setFeedback(text, tone) {
-      feedback.textContent = text;
+      setExpressionText(feedback, text);
       feedback.className = `feedback ${tone}`.trim();
     },
     setHint(text) {

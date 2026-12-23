@@ -19,6 +19,12 @@ export const FOCUS_REVIEW_MIN_SCORE = 0.4;
 /** A review is offered at most once per this many runs. */
 export const FOCUS_REVIEW_EVERY_N_RUNS = 3;
 
+/**
+ * Asked in their lessons but not counted for the stars: these questions joined a lesson that
+ * children had already finished, and counting them would take away stars they had earned.
+ */
+const NOT_COUNTED_FOR_STARS: ReadonlySet<FactKey> = new Set<FactKey>(['sk:meas-kg-read']);
+
 type Stats = Readonly<Record<FactKey, FactStat | undefined>>;
 
 export interface LessonProgressOpts {
@@ -30,7 +36,7 @@ export interface LessonProgressOpts {
 export function lessonStars(lessonN: number, stats: Stats): number {
   const lesson = lessonByNumber(lessonN);
   if (!lesson) throw new Error(`lessonStars: unknown lesson ${lessonN}`);
-  const keys = skillsOfLesson(lessonN);
+  const keys = skillsOfLesson(lessonN).filter((k) => !NOT_COUNTED_FOR_STARS.has(k));
   if (keys.length === 0) return 0;
   const boxOf = (k: FactKey): number => stats[k]?.box ?? 1;
   if (lesson.kind === 'tables') {

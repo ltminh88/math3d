@@ -131,6 +131,7 @@ export class CityRoundController {
     this.ctx.learning.record(result.outcome);
     const reward = this.tally.add(result.outcome);
     const equation = `${round.table} × ${round.other} = ${round.product}`;
+    this.panel.equation.textContent = equation;
     const correct = result.verdict === 'correct';
     const text = this.ts(correct ? 'correct' : 'revealed', { equation });
     this.panel.setFeedback(text, correct ? 'success' : 'gentle');
@@ -166,9 +167,9 @@ export class CityRoundController {
     const text = renderCityHint(this.panel.hintArea, this.ts, hint);
     if (round.kind === 'windows') {
       this.building.setBands(hint.bands);
-      this.bandTexts = hint.bands
-        ? [`■ ${this.ts('bandFirst')}`, `● ${this.ts('bandRest', { n: hint.bands.rest })}`]
-        : null;
+      const n = hint.bands?.rest;
+      const rest = this.ts(n === 1 ? 'bandRestOne' : 'bandRest', { n: n ?? 0 });
+      this.bandTexts = hint.bands ? [`■ ${this.ts('bandFirst')}`, `● ${rest}`] : null;
       if (hint.steps.length > 0) this.floorSteps = hint.steps;
     }
     this.panel.offerHint(false);

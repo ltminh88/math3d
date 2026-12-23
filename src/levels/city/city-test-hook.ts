@@ -3,7 +3,7 @@
 // Installed from the scene behind `import.meta.env.MODE === 'test'`, removed when the level exits.
 import { type Camera, Vector3 } from 'three';
 import type { CityBuildingView } from './city-building-view';
-import { FACADE_Z, floorY, houseZoneCenter } from './city-layout';
+import { FACADE_Z, floorY, houseZoneCenter, windowX } from './city-layout';
 import type { CityRoundController } from './city-round-controller';
 import type { CityStreetView } from './city-street-view';
 
@@ -21,7 +21,8 @@ export interface CityTestHook {
     roundComplete: boolean;
     done: boolean;
   };
-  /** Client (CSS px) point of `parcel:i`, `house:i` (in front of the door) or `floor:f`. */
+  /** Client (CSS px) point of `parcel:i`, `house:i` (in front of the door), `floor:f` or
+   *  `window:f:column`. */
   point(id: string): { x: number; y: number } | null;
 }
 
@@ -39,13 +40,19 @@ export function installCityTestHook(
   canvas: HTMLCanvasElement,
 ): () => void {
   const worldOf = (id: string): Vector3 | null => {
-    const [kind, raw] = id.split(':');
+    const [kind, raw, column] = id.split(':');
     const n = Number(raw);
     if (kind === 'house') {
       const c = houseZoneCenter(n);
       return new Vector3(c.x, 0, c.z);
     }
     if (kind === 'floor') return new Vector3(0, floorY(n), FACADE_Z + 0.2);
+    if (kind === 'window')
+      return new Vector3(
+        windowX(Number(column), controller.flow.round?.table ?? 1),
+        floorY(n),
+        FACADE_Z + 0.03,
+      );
     const at = kind === 'parcel' ? street.parcelAt(n) : null;
     return at ? new Vector3(at.x, 0.3, at.z) : null;
   };

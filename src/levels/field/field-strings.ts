@@ -5,7 +5,7 @@ import { isCoarsePointer } from '../../ui/pointer-kind';
 export const tf = defineStrings('field', {
   vi: {
     title: 'Cánh Đồng Phép Tính',
-    intro: 'Cơn bão đêm qua quật đổ cả cánh đồng rồi! Mình cùng trồng lại từng luống nhé.',
+    intro: 'Cơn bão đêm qua quật đổ cả cánh đồng rồi! {question}',
     introBuild:
       'Cơn bão đêm qua quật đổ cả cánh đồng rồi! Chạm vào từng ô đất để trồng lại {rows} hàng, mỗi hàng {cols} cây nhé — trồng xong bảng số mới hiện ra.',
     round: 'Luống {n}/{total}',
@@ -61,7 +61,7 @@ export const tf = defineStrings('field', {
   },
   en: {
     title: 'Math Meadow',
-    intro: 'Last night’s storm flattened the whole field! Let’s replant it patch by patch.',
+    intro: 'Last night’s storm flattened the whole field! {question}',
     introBuild:
       'Last night’s storm flattened the whole field! Tap each patch of soil to replant {rows} rows of {cols} — the number pad appears once the plot is full.',
     round: 'Patch {n}/{total}',

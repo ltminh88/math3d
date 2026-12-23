@@ -1,0 +1,91 @@
+/* Tiling questions on iPad and desktop frames: board and step card side by
+   side. Phone frames are laid out elsewhere. */
+
+/* A tiling question lays its board and its step card side by side, so the
+   two shapes and the answer pad share the height instead of stacking. The
+   panel still starts below the top bar (zoom buttons, guide); portrait
+   iPads keep the right-hand column and the guide's left column clear. */
+@media (min-width: 700px) and (min-height: 521px) and (max-height: 799px),
+  (min-width: 700px) and (min-height: 800px) {
+  .level-layer .workshop-panel:has(.workshop-tiles) {
+    display: grid;
+    grid-template-columns: minmax(0, 50%) minmax(260px, 1fr);
+    grid-template-areas:
+      "station station"
+      "board card"
+      "board feedback"
+      "board hint"
+      "board actions"
+      "board keys";
+    column-gap: 18px;
+    align-content: start;
+  }
+  .workshop-panel:has(.workshop-tiles) .workshop-station {
+    grid-area: station;
+  }
+  .workshop-panel:has(.workshop-tiles) .workshop-board-host {
+    grid-area: board;
+    min-width: 0;
+  }
+  .workshop-panel:has(.workshop-tiles) .workshop-card-host {
+    grid-area: card;
+    margin-top: 0;
+  }
+  .workshop-panel:has(.workshop-tiles) .feedback {
+    grid-area: feedback;
+  }
+  .workshop-panel:has(.workshop-tiles) .workshop-hint {
+    grid-area: hint;
+  }
+  .workshop-panel:has(.workshop-tiles) .workshop-actions {
+    grid-area: actions;
+  }
+  .workshop-panel:has(.workshop-tiles) .workshop-keys {
+    grid-area: keys;
+  }
+}
+@media (min-width: 1000px) and (min-height: 800px) {
+  .level-layer .workshop-panel:has(.workshop-tiles) {
+    width: min(944px, calc(100% - 32px));
+  }
+}
+
+/* Portrait iPads: a six-wide board needs 279 px and the answer pad six
+   44 px keys in a row, so the tiling panel takes nearly the whole width
+   and the guide card goes above it at full width instead of being squeezed
+   into the column left beside the panel, where its words spilled out.
+   The panel starts below the guide; the zoom buttons keep the top bar. */
+@media (orientation: portrait) and (min-width: 761px) and (max-width: 1100px) {
+  .level-layer .workshop-panel:has(.workshop-tiles) {
+    top: 152px;
+    width: min(680px, calc(100% - 32px));
+    column-gap: 14px;
+  }
+  .level-layer:has(.workshop-tiles) .workshop-guide {
+    width: calc(100% - 32px);
+  }
+}
+.workshop-panel:has(.workshop-tiles) > * {
+  min-width: 0;
+}
+
+@media (min-width: 1000px) and (min-height: 521px) {
+  .level-layer .workshop-panel:has(.workshop-tiles) {
+    grid-template-columns: minmax(0, 576px) minmax(260px, 1fr);
+  }
+}
+@media (orientation: portrait) and (min-width: 761px) and (max-width: 1100px) {
+  .level-layer .workshop-panel:has(.workshop-tiles) {
+    grid-template-columns: 288px minmax(304px, 1fr);
+  }
+}
+
+@media (min-width: 700px) and (max-width: 760px) and (min-height: 1000px) {
+  .level-layer .workshop-panel:has(.workshop-tiles) {
+    max-height: calc(100% - 164px);
+  }
+  .level-layer:has(.workshop-tiles) .workshop-progress {
+    top: max(16px, env(safe-area-inset-top));
+    bottom: auto;
+  }
+}

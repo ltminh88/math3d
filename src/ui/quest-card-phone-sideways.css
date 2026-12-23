@@ -1,0 +1,62 @@
+/* The open quest card on a phone held sideways: it uses the width instead of the height and ends
+   above the stick. The two practice buttons, which it would cover, move beside it, one over the
+   other, and the card leaves them the room up to the small map. The lengths it is measured with
+   come from world-hud-phone-sideways.css. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  #hud .hud-left {
+    --open-card: min(360px, 100vw - var(--edge-left) - var(--edge-right) - 280px);
+  }
+  #hud .quest-card:not(.collapsed) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: var(--open-card);
+    max-height: calc(100dvh - 62px - 6px - var(--stick) - var(--under-stick));
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 3px;
+  }
+  /* Beside the card they can stand on the guide's name, which no part of the screen hides: a solid
+     ground keeps the two texts apart. */
+  #hud .quest-card:not(.collapsed) ~ :is(#open-daily, #open-lesson) {
+    grid-column: 1;
+    margin-left: calc(var(--open-card) + 8px);
+    background: var(--paper);
+  }
+  #hud .quest-card:not(.collapsed) :is(.quest-body, .quest-bottom) {
+    display: contents;
+  }
+  #hud .quest-card:not(.collapsed) :is(h2, .quest-steps) {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  #hud .quest-card:not(.collapsed) h2 {
+    font-size: 15px;
+  }
+  #hud .quest-card:not(.collapsed) .quest-steps > span {
+    height: 22px;
+  }
+  #hud .quest-card:not(.collapsed) :is(.quest-chapter, .quest-stage) {
+    margin: 0;
+  }
+  #hud #sticker-book-button {
+    grid-area: 1 / 2;
+  }
+  #hud #quest-progress {
+    grid-area: 3 / 1;
+  }
+  /* The chapter's name takes the progress line's place. */
+  #hud .quest-body:has(.quest-chapter) + .quest-bottom #quest-progress {
+    grid-area: 3 / 2;
+    justify-self: end;
+  }
+  #hud .quest-card:not(.collapsed) .reward {
+    display: flex;
+    grid-column: 2;
+    justify-self: end;
+  }
+}

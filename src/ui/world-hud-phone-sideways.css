@@ -1,0 +1,156 @@
+/* The walking world on a phone held sideways, where the installed app always runs. The left column
+   (player card, quest card, two practice buttons) was higher than the room over the joystick and
+   lay on it: a finger that wanted to walk opened a lesson. Here the player card stands beside the
+   crown, the practice buttons share a row, and the stick moves down into its corner, which the
+   toolbar on the right leaves free. Every part stays beside a notch. The open quest card has a
+   sheet of its own (quest-card-phone-sideways.css). */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .playing .game-shell {
+    --edge-left: max(14px, env(safe-area-inset-left));
+    --edge-right: max(14px, env(safe-area-inset-right));
+    --stick: 94px;
+    --under-stick: max(14px, env(safe-area-inset-bottom));
+  }
+
+  /* Top row: crown, player card, name of the place, three round buttons. */
+  .playing .topbar {
+    padding: 10px var(--edge-right) 0 var(--edge-left);
+  }
+  .playing .brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+  .playing .top-right {
+    gap: 6px;
+  }
+  .playing .area-label {
+    top: 14px;
+    left: calc(var(--edge-left) + 278px);
+    max-width: calc(100vw - var(--edge-left) - var(--edge-right) - 432px);
+    transform: none;
+    padding: 4px 12px 4px 4px;
+    gap: 6px;
+  }
+  .playing .area-label.arrive {
+    animation: none;
+  }
+  .playing .area-label > span:last-child {
+    min-width: 0;
+  }
+  .playing .area-label strong {
+    font-size: 13.5px;
+  }
+  .playing .area-label small {
+    display: none;
+  }
+  .playing .area-icon {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+  }
+
+  #hud .hud-left {
+    top: 62px;
+    left: var(--edge-left);
+    display: grid;
+    grid-template-columns: max-content max-content;
+    gap: 8px;
+    width: max-content;
+  }
+  #hud .player-card {
+    position: absolute;
+    top: -55px;
+    left: 52px;
+    width: 218px;
+    height: 50px;
+    padding: 0 6px 0 5px;
+    gap: 7px;
+    border-radius: 14px;
+  }
+  #hud .avatar-face {
+    width: 36px;
+    height: 38px;
+    font-size: 23px;
+    border-radius: 11px;
+  }
+  #hud .player-info strong {
+    font-size: 13px;
+    gap: 5px;
+  }
+  /* The points stand on their bar: one line less. */
+  #hud .player-info {
+    display: grid;
+    gap: 2px;
+  }
+  #hud .xp-track,
+  #hud #xp-text {
+    grid-area: 2 / 1;
+  }
+  #hud .xp-track {
+    height: 17px;
+    margin: 0;
+  }
+  #hud #xp-text {
+    z-index: 1;
+    line-height: 17px;
+    text-align: center;
+    color: var(--ink);
+  }
+  #hud .wallet {
+    gap: 0;
+    padding: 3px 8px 3px 6px;
+  }
+  #hud .wallet strong {
+    font-size: 16px;
+  }
+  #hud .wallet svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  #hud .quest-card {
+    grid-column: 1 / -1;
+    padding: 2px 12px;
+    border-radius: 14px;
+  }
+  #hud :is(#open-daily, #open-lesson) {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  #hud .quest-head {
+    gap: 8px;
+  }
+  #hud .minimap {
+    right: var(--edge-right);
+  }
+  #hud .bottom-bar {
+    left: var(--edge-left);
+    right: var(--edge-right);
+  }
+  #hud .interact {
+    bottom: 74px;
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  #hud .touch-controls {
+    left: var(--edge-left);
+    right: var(--edge-right);
+    bottom: 76px;
+  }
+  /* The jump button stays over the toolbar, the stick goes down beside it. */
+  #hud #joystick {
+    width: var(--stick);
+    height: var(--stick);
+    margin-bottom: calc(var(--under-stick) - 76px);
+  }
+  #hud #joystick-knob {
+    inset: 0;
+    margin: auto;
+  }
+}

@@ -91,6 +91,18 @@
   }
 }
 
+/* On every screen lower than this the panel lies along the bottom: two rows of keys leave the tower
+   in sight, and a solved floor needs neither its keys nor its hint button. Phones held sideways
+   stand the keys beside the question instead. */
+@media (min-height: 521px) and (max-height: 799px) {
+  .tower-panel .kit-pad {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .tower-panel.answered :is(.kit-pad, .tower-hint-button) {
+    display: none;
+  }
+}
+
 /* Touch screens (coarse pointer) have no keyboard: no key help row or key badges (phase 04). */
 @media (pointer: coarse) {
   .tower-keys,
