@@ -33,14 +33,16 @@
   an iPhone SE with Safari's bars (375 × 553) they never did: the workshop's picture lost its
   button and the forest scrolled by up to 81 px. Now a question that was just asked fits there too,
   and only the workshop still scrolls, by up to two lines while a hint is open.
-- On low phones held upright the field's plot stays in sight above the four sums to choose from,
-  which share a row there. On an iPhone SE with Safari's bars it lay under the panel as soon as a
-  hint was open. After the answer the sums and the button that turns the plot stay, because VLM asks
-  to turn it. The forest's friends are drawn up to twice as large there.
-- In the field VLM asks what the panel asks. Over "4 × ? = 12" the line on top asked how many plants
-  there are, so a child who answered that was told it was wrong. A run that opens with the four sums
-  hears the question together with the story. The numbers a hint writes beside the rows no longer lie
-  on each other where the rows are close.
+- On low phones held upright the field's plot stays in sight above the number pad and above the four
+  sums to choose from, turned or not, with every hint open and in the smaller view. On an iPhone SE
+  with Safari's bars the pad lay over the whole plot, so there was nothing left to count. After the
+  answer the sums and the button that turns the plot stay, because VLM asks to turn it. The forest's
+  friends are drawn up to twice as large there.
+- In the field VLM asks what the panel asks. Once the plot was planted the line on top still told how
+  to plant, and over "4 × ? = 12" it asked how many plants there are, so a child who answered that
+  was told it was wrong. The first round tells the story and asks its question in one breath.
+- The numbers a hint writes beside the field's rows stand before the plants and no longer lie on each
+  other. On phones held sideways a sum of the field no longer breaks over two lines.
 - Turned round by half a turn, a phone has its notch on the other side, and the forest and the city
   move over at once.
 - Column sums keep their picture on phones, and the number typed in the city is always seen.
