@@ -34,15 +34,15 @@ export interface ShapeOutline {
   readonly height: number;
 }
 
-const W = 300;
+const W = 360;
 /** A rectangle's longest sides; what is left of W beside it holds the side labels. */
-const RECT_MAX = { w: 196, h: 96 };
+const RECT_MAX = { w: 208, h: 96 };
 const RECT_LEAST_H = 40;
 // Above and below a shape only its labels need room. The frame ends there: any empty band makes
 // the whole picture, numbers included, smaller wherever the height is short.
-const ROOM_ABOVE = 27;
+const ROOM_ABOVE = 40;
 /** More than above: a gate pushes its side's label down (the practice dialog's fence). */
-const ROOM_BELOW = 32;
+const ROOM_BELOW = 46;
 
 /** Corners of a rectangle scene fitted into the board (very thin ones are thickened). */
 function rectCorners(width: number, height: number): Pt[] {
@@ -60,15 +60,15 @@ function rectCorners(width: number, height: number): Pt[] {
 
 /** The top corner carries no label. */
 const TRIANGLE: Pt[] = [
-  [60, 130],
-  [250, 130],
-  [150, 10],
+  [100, 130],
+  [290, 130],
+  [190, 34],
 ];
 const QUAD: Pt[] = [
-  [56, 137],
-  [254, 149],
-  [232, 31],
-  [84, 27],
+  [96, 137],
+  [294, 149],
+  [272, 55],
+  [124, 51],
 ];
 
 const framed = (corners: readonly Pt[]): ShapeOutline => ({
@@ -103,7 +103,7 @@ export function sideLabelPoint(outline: ShapeOutline, i: number): Pt {
     nx = -nx;
     ny = -ny;
   }
-  const out = Math.abs(nx) * 21 + Math.abs(ny) * 13 + 2;
+  const out = Math.abs(nx) * 34 + Math.abs(ny) * 18 + 4;
   return [mx + nx * out, my + ny * out];
 }
 

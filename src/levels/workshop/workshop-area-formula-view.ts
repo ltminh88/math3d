@@ -41,9 +41,10 @@ export function createAreaFormulaView(scene: GeoScene, ws: WorkshopStrings): HTM
           class: 'ws-cut',
         }),
         label(
-          [x0 + (scene.width - s / 2) * cw, y0 + (s * ch) / 2],
+          [Math.min(352, x0 + (scene.width - s) * cw + 64), 18],
           `${s} cm`,
-          'ws-label ws-label--small ws-label--halo',
+          'ws-label ws-label--cut',
+          'end',
         ),
       );
     }
