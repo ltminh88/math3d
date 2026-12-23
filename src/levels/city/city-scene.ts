@@ -14,6 +14,7 @@ import { buildCityDiorama } from './city-diorama-builder';
 import { wireCityInput } from './city-input';
 import { CityLabels } from './city-labels';
 import { CityPanel } from './city-panel';
+import { cityPictureFinder } from './city-picture-finder';
 import { CityRoundController } from './city-round-controller';
 import { CityRoundFlow } from './city-round-flow';
 import { planCityRun } from './city-stage-plan';
@@ -43,6 +44,7 @@ function start(ctx: LevelContext): LevelSession {
   // Created before the number pad: both listen on document, and the 3D keyboard layer must see
   // Enter first (it leaves Enter to the pad unless a parcel, house or floor has 3D focus).
   const interaction = ctx.input.createInteraction(view.camera);
+  interaction.setPictureFinder(cityPictureFinder(labels.root, houses, view.camera));
   // Phase 25b: pinch + wheel + +/− buttons zoom the camera around the auto-fit distance.
   // A pinch that starts mid-drag cancels the drag, so it can never drop a parcel by accident.
   const zoomHandle = attachLevelZoom(ctx.canvas, {
