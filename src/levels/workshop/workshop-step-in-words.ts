@@ -38,7 +38,7 @@ const en: Record<keyof typeof vi, string> = {
 
 export const WORKSHOP_STEP_WORDS = { vi, en };
 
-const BY_QUESTION: Readonly<Record<string, keyof typeof vi>> = {
+const BY_QUESTION: Readonly<Record<string, keyof typeof vi | 'h2Ml'>> = {
   askCmPart: 'wordsRuler',
   askLenCm: 'wordsRuler',
   askLenMm: 'wordsRuler',
@@ -51,6 +51,9 @@ const BY_QUESTION: Readonly<Record<string, keyof typeof vi>> = {
   askGramLeft: 'wordsSweetsLeft',
   askUnitExprLeft: 'wordsGramExprLeft',
   askMlDiff: 'wordsMlGap',
+  // Reading the jug: count the marks of water, without the division that
+  // names the answer when one mark happens to be that many millilitres.
+  askWaterMl: 'h2Ml',
   askMissing: 'wordsMissingSide',
   askSideFromPerim: 'wordsSideFromPerim',
   askAreaSquare: 'wordsAreaFromPerim',

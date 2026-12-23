@@ -184,7 +184,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     carryWrongOpSub: 'Đề hỏi trừ mà bạn cộng rồi. Mình tính lại {a} trừ {b} nhé.',
     carryCheckAdd: 'Bạn kiểm tra lại hàng {col} xem đã nhớ 1 chưa nhé.',
     digitStepWholeSum:
-      'Ô này chỉ viết một chữ số thôi. Bạn viết chữ số hàng đơn vị, còn 1 chục thì nhớ sang hàng bên trái nhé.',
+      'Ô này chỉ viết một chữ số: chữ số cuối của tổng cột, còn 1 nhớ sang trái nhé.',
     carryCheckSub: 'Bạn kiểm tra lại hàng {col} xem đã vay 1 chưa nhé.',
     carryCheckSubLent: 'Hàng {col} đã cho vay 1. Bạn kiểm tra xem đã bớt 1 chưa nhé.',
     digitStepOneColumn: 'Ô này chỉ viết một chữ số của hàng đang hỏi thôi, tính lại hàng này nhé.',
@@ -230,8 +230,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     remCeilFullOneMore: 'Xe chưa đầy không tính là xe đầy nhé. Đếm lại các xe chở đủ bạn.',
     remCeilFullRemainder:
       'Bạn điền số thừa vào ô xe đầy rồi. Xe đầy là xe chở đủ {per} bạn, bạn thử lại nhé.',
-    remCeilNeedRoundedDown:
-      'Bạn tính được {q} xe đầy rồi, còn thừa {r} bạn nữa nên cần thêm một xe.',
+    remCeilNeedRoundedDown: 'Còn bạn chưa có xe thì chưa đủ xe đâu. Đếm lại số xe cần nhé.',
     remCeilNeedRemainder:
       'Bạn điền số thừa vào ô số xe rồi. Số xe là số chuyến cần đi, bạn thử lại nhé.',
     remCeilFallback: 'Bạn thử lại nhé: còn thừa thì cần thêm một xe nữa đó.',
@@ -477,8 +476,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     carryWrongOpSub:
       'The question asks you to subtract, but you added. Work out {a} take away {b} again.',
     carryCheckAdd: 'Check the {col} column again — did you carry the 1?',
-    digitStepWholeSum:
-      'This box takes one digit only. Write the ones digit and carry the 1 ten to the next column.',
+    digitStepWholeSum: 'One digit only here: the last digit of the column total; carry 1 left.',
     carryCheckSub: 'Check the {col} column again — did you borrow 1?',
     carryCheckSubLent: 'The {col} column lent 1. Check that you took that 1 away.',
     digitStepOneColumn: 'This box takes one digit. Work out only this column again.',
@@ -526,8 +524,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     remCeilFullOneMore: 'A part-filled car is not a full car. Count the full cars again.',
     remCeilFullRemainder:
       'You put the leftover in the full-cars box. A full car carries {per} children.',
-    remCeilNeedRoundedDown:
-      'You found {q} car(s) completely full, and {r} children are still left, so one more car is needed.',
+    remCeilNeedRoundedDown: 'If anyone is still waiting, there are not enough cars. Count again.',
     remCeilNeedRemainder:
       'You put the leftover in the cars box. The cars are the trips you need to make.',
     remCeilFallback: 'Try again: if anything is left over, one more car is needed.',

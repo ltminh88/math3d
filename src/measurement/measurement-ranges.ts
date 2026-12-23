@@ -47,7 +47,7 @@ export const JUG_SETS: Readonly<Record<SkillTier, readonly JugSet[]>> = {
  * "Sa Pa 10 °C with 1 °C noise" pass as realistic. Every temperature is
  * still a multiple of 5 where a single reading is asked. */
 export const PLACE_TEMP: Readonly<Record<string, readonly [number, number]>> = {
-  'Hà Nội': [10, 40],
+  'Hà Nội': [10, 32],
   'Lào Cai': [10, 38],
   'Sa Pa': [5, 25],
   Huế: [15, 38],

@@ -107,11 +107,16 @@ export function reasoningHint(item: PracticeItem, rung: number, stepIndex: numbe
     if (look === 'lookDiv' && item.story.key !== 'divRemFloor') return rungText('lookDivPart');
     return rungText(compare && stepKey.startsWith('askMore') ? 'lookCompare' : look);
   }
-  const planKey = compare
-    ? stepKey.startsWith('askMore')
-      ? 'planMoreCompare'
-      : 'planTimesCompare'
-    : plan;
+  // The full-cars step is not the need step: saying a leftover needs another
+  // car there answers the next question and muddles this one.
+  const planKey =
+    item.skillId === 'div-rem-ceil' && stepKey === 'askFull'
+      ? 'planFull'
+      : compare
+        ? stepKey.startsWith('askMore')
+          ? 'planMoreCompare'
+          : 'planTimesCompare'
+        : plan;
   // A bracketed expression works the brackets first, not multiplication first.
   const bracketed =
     planKey === 'planExpr' &&
