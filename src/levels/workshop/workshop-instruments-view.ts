@@ -95,7 +95,7 @@ export function createBalanceView(
   const half = caption.length * 7;
   const cx = Math.min(190, Math.max(90, half + 4));
   const halo = '';
-  svg.append(label([cx, 124], caption, `ws-label ws-label--small${halo}`));
+  svg.append(label([cx, 116], caption, `ws-label ws-label--small${halo}`));
   const weights = scene.weights;
   appendWeights(svg, weights);
   // The "weights" caption belongs to the weights: an empty balance (a
