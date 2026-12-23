@@ -110,8 +110,14 @@ describe('the clearing in the room between the cards', () => {
       const { x, z } = groupCenter('pack', i, 5);
       return onScreen(view, area, x, 1, z).x;
     }) as [number, number];
-    // A count of two digits is 19 px wide there.
-    expect(second - first).toBeGreaterThan(19);
+    // The smallest count of one digit is 18 px wide.
+    expect(second - first).toBeGreaterThan(18);
+  });
+
+  it('is flattest in the lowest room, where every pixel of height counts', () => {
+    const area = AREAS['the lowest phone, hint and remark open'] as FreeArea;
+    const { y, z } = viewOf(area, 2).camera.position;
+    expect((Math.atan2(y, z + 0.5) * 180) / Math.PI).toBeLessThan(20);
   });
 
   it('makes a friend at least 24 px high on the lowest phone', () => {

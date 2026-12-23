@@ -19,6 +19,7 @@ export interface PlantingHandlers {
 }
 
 const BASKET = 'basket';
+const isStake = (id: string): boolean => id.startsWith('row:');
 
 function parseTarget(id: string | null): { row: number; col?: number } | null {
   const cell = /^cell:(\d+):(\d+)$/.exec(id ?? '');
@@ -53,13 +54,14 @@ export function createPlantingInput(
         if (event.itemId !== BASKET) plant(event.itemId);
         break;
       case 'pick':
-        if (event.itemId !== BASKET && !event.itemId.startsWith('row:')) plant(event.itemId);
+        if (event.itemId !== BASKET && !isStake(event.itemId)) plant(event.itemId);
         break;
       case 'drag-move':
         plant(event.zoneId);
         break;
       case 'drop':
-        plant(event.zoneId);
+        // Cells are so near the stakes that a slip reaches one, but the child tapped for the row.
+        plant(event.slipped && isStake(event.itemId) ? event.itemId : event.zoneId);
         break;
       default:
         break;

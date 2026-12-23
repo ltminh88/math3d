@@ -13,8 +13,8 @@ import { canMove, countsOf, type SharingState, type Spot, visibleGroups } from '
 
 export type TableKind = 'share' | 'pack';
 
-/** The screens for which forest-labels-celebration-responsive.css draws small counts. */
-const PHONE = '(max-width: 700px), (max-height: 520px) and (max-width: 1000px)';
+/** Narrow screens, and all on which the panel stands below the clearing. */
+const LOW_OR_NARROW = '(max-width: 700px), (max-height: 799px)';
 
 export const zoneSpot = (zoneId: string): Spot =>
   zoneId === 'pile' ? 'pile' : Number(zoneId.slice('group:'.length));
@@ -63,7 +63,7 @@ export class ForestTableView {
   /** Lays out a round's table; `snap` places fruit at once (new round). */
   show(kind: TableKind, state: SharingState, snap: boolean, withFruit = true): void {
     this.kind = kind;
-    if (snap) this.layout = tableLayout(kind, state.groups, matchMedia(PHONE).matches);
+    if (snap) this.layout = tableLayout(kind, state.groups, matchMedia(LOW_OR_NARROW).matches);
     const { centers } = this.layout;
     this.placeAnimals(kind);
     this.props.setFruit(withFruit ? fruitPositions(kind, state.spots, centers) : [], snap);

@@ -1,5 +1,5 @@
 // Where things stand in the forest clearing (ground plane x/z, camera looks towards -z): the
-// fruit pile in front, friends in an arc behind it, or two rows of baskets when packing.
+// fruit pile in front, friends in a row behind it, or one or two rows of baskets when packing.
 import type { GroundPoint } from '../../core/input/interaction-types';
 import type { Spot } from './sharing-model';
 
@@ -43,11 +43,12 @@ export interface TableLayout {
   readonly halfWidth: number;
 }
 
-/** `phone`: the counts of a second row of baskets would cover the first row, and hanging down they
- *  would cover the fruit pile. So all baskets stand in one row, Bear and row in the middle. */
-export function tableLayout(kind: 'share' | 'pack', groups: number, phone = false): TableLayout {
+/** `oneRow`: in a low or narrow clearing the counts of a second row of baskets would cover the first
+ *  row, and hanging down they would cover the fruit pile. So all baskets stand in one row, Bear and
+ *  row in the middle. */
+export function tableLayout(kind: 'share' | 'pack', groups: number, oneRow = false): TableLayout {
   const indices = Array.from({ length: groups }, (_, i) => i);
-  if (kind === 'pack' && phone && groups > BASKETS_PER_ROW) {
+  if (kind === 'pack' && oneRow && groups > BASKETS_PER_ROW) {
     const row = (groups - 1) * BASKET_SPACING;
     const halfWidth = (BEAR_RADIUS + BEAR_TO_ROW + row + ROW_END) / 2;
     const bear = { x: BEAR_RADIUS - halfWidth, z: PACK_BEAR.z };

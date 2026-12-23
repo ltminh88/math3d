@@ -1,0 +1,104 @@
+// Picture-label faults measured in the page: a label cut by the picture's
+// edge, two labels closer than 3 px, or a label lying on a drawn stroke.
+// Serialized into the page by the picture-text spec, so it stays
+// self-contained. The clock hands crossing numerals and the workshop's
+// transparent side hit areas are not faults.
+export interface PictureLabelFaults {
+  picLabelOverlaps: number;
+  picLabelClipped: number;
+  picLabelNear: number;
+  picLabelOnStroke: number;
+  picLabelSample: string;
+}
+
+export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
+  const panel = document.querySelector(`.${level}-panel`) as HTMLElement | null;
+  const out: PictureLabelFaults = {
+    picLabelOverlaps: 0,
+    picLabelClipped: 0,
+    picLabelNear: 0,
+    picLabelOnStroke: 0,
+    picLabelSample: '',
+  };
+  if (!panel) return out;
+  const samples: string[] = [];
+  const note = (kind: string, text: string) => {
+    if (samples.length < 4) samples.push(`${kind}:${text.slice(0, 28)}`);
+  };
+  for (const svg of panel.querySelectorAll('svg')) {
+    if (!svg.checkVisibility()) continue;
+    const frame = svg.getBoundingClientRect();
+    if (frame.height < 30 || frame.width < 60) continue;
+    const labels = [...svg.querySelectorAll('text')].flatMap((t) => {
+      const text = (t.textContent ?? '').trim();
+      const style = getComputedStyle(t);
+      if (!text || style.display === 'none' || style.visibility === 'hidden') return [];
+      const r = t.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 ? [{ text, r }] : [];
+    });
+    for (const { text, r } of labels) {
+      if (
+        r.left < frame.left - 1 ||
+        r.right > frame.right + 1 ||
+        r.top < frame.top - 1 ||
+        r.bottom > frame.bottom + 1
+      ) {
+        out.picLabelClipped += 1;
+        note('clip', text);
+      }
+    }
+    labels.forEach((a, i) => {
+      for (const b of labels.slice(i + 1)) {
+        const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+        const h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+        if (w > 2 && h > 3) {
+          out.picLabelOverlaps += 1;
+          note('over', `${a.text}|${b.text}`);
+          continue;
+        }
+        const dx = Math.max(0, Math.max(a.r.left - b.r.right, b.r.left - a.r.right));
+        const dy = Math.max(0, Math.max(a.r.top - b.r.bottom, b.r.top - a.r.bottom));
+        if (Math.hypot(dx, dy) < 3) {
+          out.picLabelNear += 1;
+          note('near', `${a.text}|${b.text}`);
+        }
+      }
+    });
+    // Points along every drawn stroke, in screen px.
+    const points: { x: number; y: number }[] = [];
+    const shapes = svg.querySelectorAll('path, line, polyline, polygon, rect, circle, ellipse');
+    for (const shape of shapes) {
+      const cls = shape.getAttribute('class') ?? '';
+      if (/ws-side__hit|hand/.test(cls)) continue;
+      const style = getComputedStyle(shape);
+      if (style.stroke === 'none' || Number.parseFloat(style.strokeWidth) === 0) continue;
+      if (style.display === 'none' || style.visibility === 'hidden') continue;
+      const geo = shape as SVGGeometryElement;
+      const m = geo.getScreenCTM();
+      if (!m || typeof geo.getTotalLength !== 'function') continue;
+      let length = 0;
+      try {
+        length = geo.getTotalLength();
+      } catch {
+        continue;
+      }
+      if (!length) continue;
+      const steps = Math.min(400, Math.max(2, Math.ceil(length / 3)));
+      for (let i = 0; i <= steps; i++) {
+        const p = geo.getPointAtLength((length * i) / steps);
+        points.push({ x: m.a * p.x + m.c * p.y + m.e, y: m.b * p.x + m.d * p.y + m.f });
+      }
+    }
+    for (const { text, r } of labels) {
+      const on = points.some(
+        (p) => p.x >= r.left + 1 && p.x <= r.right - 1 && p.y >= r.top + 1 && p.y <= r.bottom - 1,
+      );
+      if (on) {
+        out.picLabelOnStroke += 1;
+        note('stroke', text);
+      }
+    }
+  }
+  out.picLabelSample = samples.join(' ');
+  return out;
+}

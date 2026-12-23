@@ -1,6 +1,7 @@
 // Where the cards of a level (leave button, guide, zoom group, progress, panel) leave room for the
 // scene behind them. They stand in other places on every screen, so the room is measured: of all
 // rectangles between their edges that no card reaches into, the one that shows the subject largest.
+import type { LevelContext } from './level-types';
 
 export interface Edges {
   readonly left: number;
@@ -19,10 +20,22 @@ export interface Room {
   readonly scale: number;
 }
 
-/** What has to stay visible, across and up the screen (world units). */
+/** CSS px on each side of something. */
+export interface Margins {
+  readonly left: number;
+  readonly top: number;
+  readonly right: number;
+  readonly bottom: number;
+}
+
+const NO_MARGINS: Margins = { left: 0, top: 0, right: 0, bottom: 0 };
+
+/** What has to stay visible, across and up the screen (world units), and the room its labels take
+ *  around it: they are as large on every screen. */
 export interface Subject {
   readonly width: number;
   readonly height: number;
+  readonly labels?: Margins;
 }
 
 const reachesInto = (card: Edges, room: Edges): boolean =>
@@ -35,12 +48,13 @@ const reachesInto = (card: Edges, room: Edges): boolean =>
 const SAME_SIZE = 1.001;
 
 export function roomBetweenCards(canvas: Edges, cards: readonly Edges[], subject: Subject): Room {
+  const { labels = NO_MARGINS } = subject;
   let best = canvas;
   let bestScale = 0;
   let bestArea = 0;
   const consider = (room: Edges): void => {
-    const width = room.right - room.left;
-    const height = room.bottom - room.top;
+    const width = room.right - room.left - labels.left - labels.right;
+    const height = room.bottom - room.top - labels.top - labels.bottom;
     if (width <= 0 || height <= 0) return;
     const scale = Math.min(width / subject.width, height / subject.height);
     const area = width * height;
@@ -63,4 +77,16 @@ export function roomBetweenCards(canvas: Edges, cards: readonly Edges[], subject
     coverBottom: canvas.bottom - best.bottom,
     scale: bestScale,
   };
+}
+
+/** The room beside `cards` and the two every level has: leave button and zoom group. */
+export function roomInLevel(
+  { canvas, ui }: Pick<LevelContext, 'canvas' | 'ui'>,
+  cards: readonly HTMLElement[],
+  subject: Subject,
+): Room {
+  const boxes = [...cards, ...ui.querySelectorAll<HTMLElement>('.level-leave, .level-zoom')]
+    .map((card) => card.getBoundingClientRect())
+    .filter((box) => box.height > 0);
+  return roomBetweenCards(canvas.getBoundingClientRect(), boxes, subject);
 }

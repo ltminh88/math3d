@@ -1,6 +1,6 @@
-// The forest's clearing on phones: the friends with their counts, the baskets and the fruit pile
-// stand in the part of the screen that the cards leave free, held upright and sideways, so the
-// child sees the fruit being shared out and can share it by hand.
+// The forest's clearing on every low or narrow screen: the friends with their counts, the baskets
+// and the fruit pile stand in the part of the screen that the cards leave free, so the child sees
+// the fruit being shared out and can share it by hand.
 import { type Page, test } from '@playwright/test';
 import { startPlaying } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
@@ -8,7 +8,7 @@ import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
 test.beforeEach(({ page: _page }, info) => {
-  test.skip(info.project.name !== 'mobile-pixel', 'the frames are set by the test itself');
+  test.skip(!(info.project.name in FRAMES), 'the frames are set by the test itself');
 });
 
 interface Frame {
@@ -17,16 +17,28 @@ interface Frame {
   /** Strips a notched screen reserves on the left and right (CSS px). */
   notch?: number;
 }
-const FRAMES: Frame[] = [
-  { width: 360, height: 640 },
-  { width: 375, height: 667 },
-  { width: 390, height: 844 },
-  { width: 667, height: 375 },
-  { width: 844, height: 390, notch: 47 },
-  // The next two are held sideways while Safari shows its bars.
-  { width: 667, height: 331 },
-  { width: 812, height: 325, notch: 50 },
-];
+const FRAMES: Record<string, Frame[]> = {
+  'mobile-pixel': [
+    { width: 360, height: 640 },
+    { width: 375, height: 667 },
+    { width: 390, height: 844 },
+    { width: 667, height: 375 },
+    { width: 844, height: 390, notch: 47 },
+    // Two phones and two iPads held sideways while Safari shows its bars.
+    { width: 667, height: 331 },
+    { width: 812, height: 325, notch: 50 },
+    { width: 1024, height: 694 },
+    { width: 1133, height: 670 },
+  ],
+  // Windows on small laptops: with a mouse the panel also has its line about the keyboard.
+  'desktop-chromium': [
+    { width: 1280, height: 720 },
+    { width: 1366, height: 650 },
+  ],
+};
+const frames = (): Frame[] => FRAMES[test.info().project.name] ?? [];
+const phonesOnly = (): void =>
+  test.skip(test.info().project.name !== 'mobile-pixel', 'about phones, by touch');
 
 /** `facts` are the only divisions the child knows, so every round asks one of them. */
 async function openForest(
@@ -104,15 +116,15 @@ async function answer(page: Page): Promise<void> {
   });
   const pad = page.locator('.forest-panel .kit-pad');
   for (const digit of String(quotient))
-    await pad.getByRole('button', { name: digit, exact: true }).tap();
-  await pad.getByRole('button', { name: 'Xong' }).tap();
+    await pad.getByRole('button', { name: digit, exact: true }).click();
+  await pad.getByRole('button', { name: 'Xong' }).click();
   await expect(page.locator('.forest-next')).toBeVisible();
 }
 
 test('friends, counts, baskets and pile stand clear of the cards', async ({ page }) => {
   const hold = await openForest(page);
   const inSight = async (state: string) => {
-    for (const frame of FRAMES) {
+    for (const frame of frames()) {
       await hold(frame);
       await expect
         .poll(() => hiddenParts(page), `${state}, ${frame.width}x${frame.height}`)
@@ -123,17 +135,17 @@ test('friends, counts, baskets and pile stand clear of the cards', async ({ page
     await expect(page.locator(`.forest-panel[data-kind="${kind}"]`)).toBeVisible();
     await inSight(`${kind}, asking`);
     // The second hint deals the fruit out in the clearing.
-    await page.locator('.forest-hint-button').tap();
-    await page.locator('.forest-hint-button').tap();
+    await page.locator('.forest-hint-button').click();
+    await page.locator('.forest-hint-button').click();
     await inSight(`${kind}, hint`);
     // Marked counts are wider: they carry a sign beside the number.
     await expect(page.locator('.forest-panel')).toHaveAttribute('data-pile', '0');
-    await page.locator('.forest-check').tap();
+    await page.locator('.forest-check').click();
     await expect(page.locator('.forest-chip[data-mark]').first()).toBeVisible();
     await inSight(`${kind}, checked`);
     await answer(page);
     await inSight(`${kind}, solved`);
-    await page.locator('.forest-next').tap();
+    await page.locator('.forest-next').click();
   }
 });
 
@@ -143,29 +155,39 @@ const countsOnThings = (page: Page): Promise<string[]> =>
     const boxes = [...document.querySelectorAll('.forest-chip')].map((chip) =>
       chip.getBoundingClientRect(),
     );
-    const pile = document.querySelector<HTMLElement>('.forest-panel')?.dataset.pile;
+    const pile = Number(document.querySelector<HTMLElement>('.forest-panel')?.dataset.pile);
     const things = boxes.map((_, i) => ({ name: `basket ${i + 1}`, id: `group:${i}` }));
-    for (let i = 0; i < Number(pile); i++) things.push({ name: 'the pile', id: 'pile' });
+    if (pile > 0) things.push({ name: 'the pile', id: 'pile' });
+    const [first, second] = [0, 1].map((i) => window.__forest?.point(`group:${i}`)?.x ?? 0);
+    // Baskets stand 1.55 apart; one is 0.9 wide and, seen from the side, 0.7 high.
+    const apart = Math.abs((second ?? 0) - (first ?? 0));
+    const [w, h] = [apart * 0.29, apart * 0.22];
     return things.flatMap(({ name, id }) => {
       const at = window.__forest?.point(id);
       return boxes.flatMap((box, i) =>
-        at && box.left < at.x && at.x < box.right && box.top < at.y && at.y < box.bottom
+        at &&
+        box.left < at.x + w &&
+        at.x - w < box.right &&
+        box.top < at.y + h &&
+        at.y - h < box.bottom
           ? [`count ${i + 1} on ${name}`]
           : [],
       );
     });
   });
 
-test('the counts of eight to ten baskets cover neither each other nor the baskets', async ({
+test('the counts of a long row of baskets cover neither each other nor the baskets', async ({
   page,
 }) => {
   const hold = await openForest(page, ['div:20/2', 'div:18/2', 'div:16/2']);
   await answer(page);
-  await page.locator('.forest-next').tap();
+  // Where the baskets go is settled as the round starts.
+  await hold(frames().at(-1) as Frame);
+  await page.locator('.forest-next').click();
   const panel = page.locator('.forest-panel[data-kind="pack"]');
   await expect(panel).toBeVisible();
   const inSight = async (state: string) => {
-    for (const frame of FRAMES) {
+    for (const frame of frames()) {
       await hold(frame);
       await expect
         .poll(
@@ -177,33 +199,37 @@ test('the counts of eight to ten baskets cover neither each other nor the basket
   };
   const fill = page.locator('.forest-deal');
   const left = async () => Number(await panel.getAttribute('data-pile'));
-  while ((await left()) > 2) await fill.tap();
+  while ((await left()) > 2) await fill.click();
+  // The facts above fill eight, nine or ten baskets.
+  expect(await page.locator('.forest-chip').count()).toBeGreaterThanOrEqual(8);
   await inSight('the last basket is there');
-  await fill.tap();
-  await page.locator('.forest-check').tap();
+  await fill.click();
+  await page.locator('.forest-check').click();
   await expect(page.locator('.forest-chip[data-mark]').first()).toBeVisible();
   await inSight('checked');
-  await page.locator('.forest-hint-button').tap();
+  await page.locator('.forest-hint-button').click();
   await inSight('checked, hint');
 });
 
 test('the clearing moves out of the way of a panel that grows with a hint', async ({ page }) => {
+  phonesOnly();
   const hold = await openForest(page);
   // The lowest screens leave the least room; the two rounds share fruit out and pack baskets.
-  for (const frame of FRAMES.filter(({ height }) => height < 340)) {
+  for (const frame of frames().filter(({ height }) => height < 340)) {
     await hold(frame);
     for (let hint = 1; hint <= 3; hint++) {
-      await page.locator('.forest-hint-button').tap();
+      await page.locator('.forest-hint-button').click();
       await expect
         .poll(() => hiddenParts(page), `hint ${hint}, ${frame.width}x${frame.height}`)
         .toEqual([]);
     }
     await answer(page);
-    await page.locator('.forest-next').tap();
+    await page.locator('.forest-next').click();
   }
 });
 
 test('a fruit goes to a friend by hand on a phone held sideways', async ({ page }) => {
+  phonesOnly();
   const hold = await openForest(page);
   const panel = page.locator('.forest-panel');
   const tapAt = async (id: string) => {
@@ -226,6 +252,7 @@ test('a fruit goes to a friend by hand on a phone held sideways', async ({ page 
 });
 
 test('the counts stay above the friends when the child zooms', async ({ page }) => {
+  phonesOnly();
   const hold = await openForest(page);
   await hold({ width: 390, height: 844 });
   await expect.poll(() => hiddenParts(page)).toEqual([]);

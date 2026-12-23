@@ -1,6 +1,6 @@
 # Project changelog
 
-## 2026-12-23 — Maths levels fit phones held sideways, the Forest stays in sight
+## 2026-12-23 — Maths levels fit phones held sideways, Forest and City stay in sight
 
 - On a phone held sideways the questions of the garden, cave, market, number fort, valley and
   workshop no longer scroll in Vietnamese on screens of 667 × 375 and more; the workshop used to
@@ -10,12 +10,30 @@
   smallest phone held sideways and 20 px or more upright. iPads keep squares of 44 px.
 - Column sums keep their picture on phones, and the number typed in the city is always seen.
 - In the forest the friends, the counts, the baskets and the fruit pile stand in the part of the
-  screen the cards leave free. Held sideways the panel used to cover all of it. On phones six to
-  ten baskets stand in one row, so no count covers another.
+  screen the cards leave free, on phones, on iPads and in low laptop windows. Held sideways the
+  panel used to cover all of it, and on iPads with Safari's bars the line on top hid the friends.
+  On low or narrow screens six to ten baskets stand in one row, and the counts are as large as the
+  distance to the next one allows, so no count covers another.
+- In the city the house numbers, the parcels with their sums and the building whose windows are
+  counted stand in the part of the screen the cards leave free, too. On a small iPad the line on
+  top hid every house number, and on phones the parts of a floor and the totals lay on each other.
+  Now no label covers another, and all of them follow the street when a child zooms.
+- A house takes its parcel wherever it is tapped, on the door, the roof or the number. Only the
+  ground before the door used to count. A parcel that slipped no longer answers by itself.
+- A tap that slips up to 32 px on the glass still counts in the field, the forest and the city.
+  From 10 px on it used to do nothing, or to put a parcel back without choosing it.
+- A fruit or a parcel moved by hand is no longer the chosen one. After a tap on it and a real drag
+  the next tap moved a fruit nobody had chosen, or gave an answer in the city, and Enter went to
+  the forest instead of the number pad.
+- The tower, the city and the forest fit iPads held sideways while Safari shows its bars; they
+  scrolled by up to 74 px. On small iPads held upright the tower's panel no longer covers its
+  floor card.
 - Sums in the forest and the tower stay on one line on the smallest phones, and the cards around
-  a question no longer lie on each other.
+  a question no longer lie on each other. On phones over 900 px high the progress card hung in the
+  middle of the screen, on the panel of a long question.
 - Stars earned in a later stage before stage 1 are kept. The LOOK workbook and the extra book
-  open their stages in the main book's order, and such stars used to be lost.
+  open their stages in the main book's order, and such stars used to be lost. The last card of
+  such a run no longer promises the bonus that only the finished level pays.
 - A lesson that waits for its first English question is no longer ended by the dialog closed
   just before it.
 

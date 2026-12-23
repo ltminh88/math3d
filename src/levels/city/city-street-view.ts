@@ -13,7 +13,7 @@ import {
 import type { DropZone } from '../../core/input/drop-zone';
 import type { GroundPoint } from '../../core/input/interaction-types';
 import type { Pickable } from '../../core/input/raycast-picker';
-import type { CityLabel } from './city-labels';
+import type { CityLabel } from './city-chip-places';
 import {
   HOUSE_X,
   HOUSE_ZONE_RADIUS,
@@ -78,13 +78,10 @@ export class CityStreetView {
     this.round = round;
     this.delivered.clear();
     this.rejected.clear();
-    const slots = parcelSlots(round.parcels.length);
     this.parcels.forEach((parcel, i) => {
-      const x = slots[i];
-      parcel.visible = x !== undefined;
-      if (x === undefined) return;
-      this.targets[i]?.set(x, PARCEL_Y, PARCEL_Z);
-      parcel.position.set(x, PARCEL_Y, PARCEL_Z);
+      parcel.visible = i < round.parcels.length;
+      this.returnHome(i);
+      parcel.position.copy(this.targets[i] as Vector3);
       parcel.rotation.set(0, 0, 0);
       this.proxies[i]?.position.copy(parcel.position);
     });
@@ -125,6 +122,7 @@ export class CityStreetView {
       center: houseZoneCenter(house),
       shape: { kind: 'circle', radius: HOUSE_ZONE_RADIUS },
       accepts: () => true,
+      ignoresSlips: true,
     }));
   }
 
@@ -132,15 +130,17 @@ export class CityStreetView {
   labels(): CityLabel[] {
     const round = this.round;
     if (!round) return [];
-    const houses = roundHouses(round).map((house, i) => ({
-      x: HOUSE_X[house] ?? 0,
-      y: 3.9,
-      z: -0.6,
-      text: String(round.houses[i] ?? ''),
-      kind: 'house',
-      id: houseZoneId(house),
-    }));
-    const parcels = round.parcels.map((parcel, i) => {
+    const houses = roundHouses(round).map(
+      (house, i): CityLabel => ({
+        x: HOUSE_X[house] ?? 0,
+        y: 3.9,
+        z: -0.6,
+        text: String(round.houses[i] ?? ''),
+        kind: 'house',
+        id: houseZoneId(house),
+      }),
+    );
+    const parcels = round.parcels.map((parcel, i): CityLabel => {
       const { x, y, z } = this.targets[i] ?? new Vector3();
       return { x, y: y + 0.6, z, text: parcel.label, kind: 'parcel', id: parcelId(i) };
     });

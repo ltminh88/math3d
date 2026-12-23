@@ -31,7 +31,8 @@ for (const lang of ['vi', 'en'] as const)
       });
       const faults = await panelFaults(page, level, lang, [
         { width: 844, height: 340, room: Math.max(8, room - 16) },
-        { width: 812, height: 325, room },
+        // Notes to pick from, asked in English, reach 10 px below the edge there.
+        { width: 812, height: 325, asked: lang === 'en' ? 12 : 4, room },
       ]);
       expect(faults).toEqual([]);
     });

@@ -58,7 +58,7 @@ function measureSumInPage(level: string): SweepMeasure {
     sample: faults.join(', '),
     pic: sums,
     picText: 0,
-    picLabelOverlaps: 0,
+    flatPictures: 0,
     overlaps: 0,
     brokenAnswers: 0,
   };

@@ -1,5 +1,6 @@
 // Small count chips floating over each friend or basket (projected from 3D). After "check" they
-// carry a shape as well as a colour (▲ too many, ▼ too few, ✓ right), never colour alone.
+// carry a shape as well as a colour (▲ too many, ▼ too few, ✓ right), never colour alone. They
+// are as large as the distance to the neighbour allows, so none covers another's count.
 import { type Camera, Vector3 } from 'three';
 import type { GroundPoint } from '../../core/input/interaction-types';
 import type { ShareMark } from './sharing-model';
@@ -13,6 +14,20 @@ export interface CountLabel {
 
 const MARK_SYMBOL: Record<ShareMark, string> = { ok: '✓', tooMany: '▲', tooFew: '▼' };
 const projected = new Vector3();
+
+/** The sizes in forest-labels-celebration-responsive.css, each with the distance between two
+ *  neighbours it needs (CSS px): its widest count, "✓ 10" or "10", and a little air. */
+const SIZES = [
+  ['wide', 60],
+  ['stacked', 42],
+  ['small', 30],
+] as const;
+
+export type CountSize = (typeof SIZES)[number][0] | 'least';
+
+/** How large the counts may be when the nearest two stand `apart` CSS px from each other. */
+export const countSize = (apart: number): CountSize =>
+  SIZES.find(([, needs]) => apart >= needs)?.[0] ?? 'least';
 
 export class ForestCountLabels {
   readonly root = document.createElement('div');
@@ -34,7 +49,6 @@ export class ForestCountLabels {
   /** Replaces the chips; `marks` (from a check) adds the shape markers. */
   set(labels: readonly CountLabel[], marks: readonly ShareMark[] = []): void {
     this.labels = labels;
-    this.root.classList.toggle('crowded', labels.length > 5);
     this.root.replaceChildren(
       ...labels.map((label, i) => {
         const chip = document.createElement('span');
@@ -56,6 +70,8 @@ export class ForestCountLabels {
   place(camera: Camera): void {
     this.camera = camera;
     camera.updateMatrixWorld();
+    let apart = Number.POSITIVE_INFINITY;
+    let last = Number.NEGATIVE_INFINITY;
     this.labels.forEach((label, i) => {
       const chip = this.root.children[i] as HTMLElement | undefined;
       if (!chip) return;
@@ -63,6 +79,9 @@ export class ForestCountLabels {
       const x = ((projected.x + 1) / 2) * this.width;
       const y = ((1 - projected.y) / 2) * this.height;
       chip.style.transform = `translate(-50%, -100%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      apart = Math.min(apart, Math.abs(x - last));
+      last = x;
     });
+    this.root.dataset.size = countSize(apart);
   }
 }

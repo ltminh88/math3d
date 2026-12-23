@@ -19,8 +19,8 @@ export interface SweepMeasure {
   /** Height of the tallest picture, and the smallest text drawn in one, in px on screen. */
   pic: number;
   picText: number;
-  /** Pairs of labels inside one picture lying on top of each other. */
-  picLabelOverlaps: number;
+  /** Pictures squeezed so flat that nothing can be read from them. */
+  flatPictures: number;
   /** Pairs lying on top of each other: parts of the panel (words, picture, keys, hint, remark,
    *  way on), and the cards on the screen (leave, zoom, guide, progress, the panel itself). */
   overlaps: number;
@@ -53,7 +53,7 @@ export function measurePanelInPage(level: string): SweepMeasure {
     sample: panel ? '' : 'no panel',
     pic: 0,
     picText: 0,
-    picLabelOverlaps: 0,
+    flatPictures: 0,
     overlaps: 0,
     brokenAnswers: 0,
   };
@@ -127,27 +127,23 @@ export function measurePanelInPage(level: string): SweepMeasure {
   }
   let pic = 0;
   let picText = 0;
-  let picLabelOverlaps = 0;
+  let flatPictures = 0;
   for (const svg of panel.querySelectorAll('svg')) {
-    const r = visible(svg);
-    if (!r || r.height < 30 || r.width < 60) continue;
+    // A picture squeezed to nothing has no box, yet its place in the question is empty.
+    if (!svg.checkVisibility()) continue;
+    const r = svg.getBoundingClientRect();
+    if (r.height < 30 || r.width < 60) {
+      flatPictures += 1;
+      note(`flat ${Math.round(r.width)}x${Math.round(r.height)}`, svg);
+      continue;
+    }
     pic = Math.max(pic, r.height);
-    const labels: DOMRect[] = [];
     for (const t of svg.querySelectorAll('text')) {
       const m = (t as SVGTextElement).getScreenCTM();
       if (!m || !(t.textContent ?? '').trim()) continue;
-      if (getComputedStyle(t).display === 'none') continue;
       const size = Number.parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.a, m.b);
       if (size > 0 && (picText === 0 || size < picText)) picText = size;
-      labels.push(t.getBoundingClientRect());
     }
-    labels.forEach((a, i) => {
-      for (const b of labels.slice(i + 1)) {
-        const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-        const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-        if (w > 2 && h > 3) picLabelOverlaps += 1;
-      }
-    });
   }
   // The parts a child reads or taps, each by the box of what is drawn in it: a title may be
   // laid out as wide as the panel with the hint button beside its words.
@@ -158,7 +154,12 @@ export function measurePanelInPage(level: string): SweepMeasure {
     const range = document.createRange();
     range.selectNodeContents(el);
     const r = range.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 ? r : null;
+    if (r.width === 0 || r.height === 0) return null;
+    if (el.childElementCount > 0) return r;
+    // Words are measured as tall as their font reaches at most, which is more than their line.
+    const line = Number.parseFloat(getComputedStyle(el).lineHeight);
+    const above = Math.max(0, ((range.getClientRects()[0]?.height ?? 0) - line) / 2) || 0;
+    return new DOMRect(r.x, r.y + above, r.width, r.height - 2 * above);
   };
   const parts = [
     ...panel.querySelectorAll(
@@ -234,7 +235,7 @@ export function measurePanelInPage(level: string): SweepMeasure {
     sample: samples.join(' '),
     pic: Math.round(pic),
     picText: Math.round(picText * 10) / 10,
-    picLabelOverlaps,
+    flatPictures,
     overlaps,
     brokenAnswers,
   };

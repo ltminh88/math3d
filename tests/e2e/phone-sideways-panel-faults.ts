@@ -26,13 +26,17 @@ const LONG_IN_ENGLISH = /^choose-all-correct /;
 /** Below this the numbers in a picture are smaller than 8 px. */
 const PICTURE_LEAST = 72;
 
-function faultsOf(state: SweepRecord, room: number): string[] {
+function faultsOf(state: SweepRecord, { asked = 1, room = 1 }: PhoneFrame): string[] {
+  if (state.state.startsWith('present-error')) return ['the question could not be shown'];
   const found: string[] = [];
-  if (state.scrollY > room || state.scrollX > 1)
+  const spare = state.state.startsWith('asking') ? asked : room;
+  if (state.scrollY > spare || state.scrollX > 1)
     found.push(`${state.scrollY}/${state.scrollX} px out of sight`);
   if (state.overlaps) found.push(`parts on top of each other (${state.sample})`);
   if (state.clipped || state.covered) found.push(`cut or covered (${state.sample})`);
   if (state.smallButtons) found.push(`button under 44 px (${state.sample})`);
+  if (state.smallText) found.push(`text under 13 px (${state.sample})`);
+  if (state.flatPictures) found.push(`picture squeezed flat (${state.sample})`);
   if (state.pic && state.pic < PICTURE_LEAST) found.push(`picture ${state.pic} px high`);
   if (state.pic && state.brokenAnswers)
     found.push(`${state.brokenAnswers} long answers broken in two`);
@@ -56,7 +60,9 @@ export async function openLevel(page: Page, level: string, lang: string): Promis
 export interface PhoneFrame {
   width: number;
   height: number;
-  /** How far a question may scroll, in px: 1 unless its fullest state is known to need more. */
+  /** How far a question may scroll before anything is said about it, in px: 1 when left out. */
+  asked?: number;
+  /** The same once a hint or a remark is open, which may need a line more. */
   room?: number;
 }
 
@@ -79,7 +85,8 @@ export async function panelFaults(
   frames: readonly PhoneFrame[],
 ): Promise<string[]> {
   const wrong: string[] = [];
-  for (const { width, height, room } of frames) {
+  for (const frame of frames) {
+    const { width, height } = frame;
     await page.setViewportSize({ width, height });
     const states = await page.evaluate(sweepSkillLevelInPage, {
       level,
@@ -90,7 +97,7 @@ export async function panelFaults(
     const held = states.filter(({ label }) => !(lang === 'en' && LONG_IN_ENGLISH.test(label)));
     expect(held.length, 'states looked at').toBeGreaterThan(100);
     for (const state of held)
-      for (const fault of faultsOf(state, room ?? 1))
+      for (const fault of faultsOf(state, frame))
         wrong.push(`${width}x${height} ${state.label} ${state.state}: ${fault}`);
   }
   return wrong;
