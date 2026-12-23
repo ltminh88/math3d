@@ -19,13 +19,16 @@
       flex: 0 1 auto;
       display: flex;
       flex-flow: column;
+      min-height: 0;
+    }
+    & :is(.market-scene, .numberfort-scene):has(> svg) {
       min-height: 130px;
     }
     & .workshop-board-host {
       min-height: 112px;
     }
     & .workshop-board-host:has(.workshop-fence) {
-      min-height: 145px;
+      min-height: 160px;
     }
     & :is(.workshop-board, .workshop-fence) {
       min-height: 0;
@@ -37,6 +40,17 @@
       align-items: center;
       & .workshop-svg {
         grid-column: 1 / -1;
+      }
+      & :is(.workshop-walk, .workshop-walk-next) {
+        grid-row: 2;
+      }
+      & .workshop-walk {
+        grid-column: 1;
+        margin: 0;
+      }
+      & .workshop-walk-next {
+        grid-column: 2;
+        width: auto;
       }
     }
     /* biome-ignore format: picture svgs */
@@ -65,11 +79,12 @@
     & :is(.kit-step-card, .kit-step-card__steps) {
       gap: 4px;
     }
-    & .workshop-actions {
-      margin-top: 2px;
-    }
-    & .kit-pad {
+    & :is(.kit-pad, .kit-multi--short) {
       gap: 4px;
+    }
+    & .kit-multi--short .kit-multi__option {
+      flex: 1 1 40%;
+      padding: 6px 10px;
     }
     & .kit-pad__display {
       min-height: 36px;
@@ -82,9 +97,6 @@
     & :is(.hint-area, .feedback) {
       margin-block: 0;
       padding-block: 2px;
-      & button {
-        min-height: 44px;
-      }
     }
   }
   /* biome-ignore format: explicit guide list */

@@ -24,7 +24,9 @@ export function createMultiSelectButtons(
   let selected: string[] = [];
   let disabled = false;
   const element = doc.createElement('div');
-  element.className = 'kit-multi';
+  element.className = choices.every((c) => c.label.length <= 16)
+    ? 'kit-multi kit-multi--short'
+    : 'kit-multi';
   element.setAttribute('role', 'group');
   element.setAttribute('aria-label', tk('pickMany'));
   const done = createUiButton({ label: tk('ok'), onClick: () => onDone([...selected]) }, doc);
