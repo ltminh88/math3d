@@ -152,13 +152,13 @@
   /* While a hint or feedback stands under the picture, the picture gives height back
      instead of pushing them out of sight. */
   .garden-panel:has(.garden-hint:not([hidden])) > .garden-scene svg,
-  .garden-panel:has(> .feedback:not(:empty)) > .garden-scene svg,
+  .garden-panel:has(.feedback:not(:empty)) > .garden-scene svg,
   .numberfort-panel:has(.numberfort-hint:not([hidden])) > .numberfort-scene svg,
-  .numberfort-panel:has(> .feedback:not(:empty)) > .numberfort-scene svg,
+  .numberfort-panel:has(.feedback:not(:empty)) > .numberfort-scene svg,
   .market-panel:has(.market-hint:not([hidden])) > .market-scene svg,
-  .market-panel:has(> .feedback:not(:empty)) > .market-scene svg,
+  .market-panel:has(.feedback:not(:empty)) > .market-scene svg,
   .workshop-panel:has(.workshop-hint:not([hidden])) > .workshop-board-host svg,
-  .workshop-panel:has(> .feedback:not(:empty)) > .workshop-board-host svg {
+  .workshop-panel:has(.feedback:not(:empty)) > .workshop-board-host svg {
     max-height: calc(100dvh - 430px);
     width: auto;
     max-width: 100%;
