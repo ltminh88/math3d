@@ -14,8 +14,8 @@
       flex: none;
     }
     /* biome-ignore format: picture hosts */
-    & :is(.market-scene, .numberfort-scene, .workshop-board,
-      .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene), .workshop-fence) {
+    & :is(.market-scene, .numberfort-scene, .workshop-board, .workshop-fence,
+      .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene)) {
       flex: 0 1 auto;
       display: flex;
       flex-flow: column;
@@ -24,7 +24,7 @@
     & :is(.market-scene, .numberfort-scene):has(> svg) {
       min-height: 130px;
     }
-    & .workshop-board-host {
+    & .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene) {
       min-height: 124px;
     }
     & .workshop-board-host:has(.workshop-fence) {
