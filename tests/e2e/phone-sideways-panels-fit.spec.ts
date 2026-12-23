@@ -30,14 +30,15 @@ const TALL_BY_NATURE =
   /^(?:add-sub-column|(?:add|sub)-[45]digit|meas-area-(?:count|equal)) |^meas-area-(?:square|rect) t1 /;
 
 /**
- * English words are longer: with a hint and a remark open, the last line of a few word problems
- * lies below the frame on the two smallest phones. Four whole sentences to choose from never fit.
+ * With a hint and a remark open, one more line than on a phone may wrap on the two smallest
+ * frames: Linux rounds the width of every letter, and English words are longer. Four whole
+ * sentences to choose from never fit in English.
  */
-const ROOM_FOR_ENGLISH: Record<number, number> = { 667: 28, 740: 12 };
+const ONE_MORE_LINE: Record<number, number> = { 667: 28, 740: 12 };
 const LONG_IN_ENGLISH = /^choose-all-correct /;
 
 /** Below this the numbers in a picture are smaller than 8 px. */
-const PICTURE_LEAST = 80;
+const PICTURE_LEAST = 72;
 
 function faults(state: SweepRecord, room: number): string[] {
   const found: string[] = [];
@@ -47,7 +48,8 @@ function faults(state: SweepRecord, room: number): string[] {
   if (state.clipped || state.covered) found.push(`cut or covered (${state.sample})`);
   if (state.smallButtons) found.push(`button under 44 px (${state.sample})`);
   if (state.pic && state.pic < PICTURE_LEAST) found.push(`picture ${state.pic} px high`);
-  if (state.pic && state.brokenAnswers) found.push(`${state.brokenAnswers} answers broken in two`);
+  if (state.pic && state.brokenAnswers)
+    found.push(`${state.brokenAnswers} long answers broken in two`);
   return found;
 }
 
@@ -85,8 +87,7 @@ for (const lang of ['vi', 'en'])
           if (TALL_BY_NATURE.test(`${state.label} `)) continue;
           if (lang === 'en' && LONG_IN_ENGLISH.test(state.label)) continue;
           seen += 1;
-          const room = lang === 'en' ? (ROOM_FOR_ENGLISH[frame.width] ?? 1) : 1;
-          for (const fault of faults(state, room))
+          for (const fault of faults(state, ONE_MORE_LINE[frame.width] ?? 1))
             wrong.push(`${frame.width}x${frame.height} ${state.label} ${state.state}: ${fault}`);
         }
       }

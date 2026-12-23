@@ -28,6 +28,10 @@
     min-height: 40px;
     line-height: 40px;
   }
+  /* Its own line height gives "⌫" a taller line than a digit, and with it the whole row. */
+  .level-layer .kit-step-card .kit-pad__key {
+    line-height: 1.2;
+  }
   .level-layer .kit-step-card {
     gap: 4px;
   }

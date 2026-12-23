@@ -20,7 +20,7 @@ export interface SweepMeasure {
   picText: number;
   /** Pairs of parts (words, picture, keys, hint, remark, way on) lying on top of each other. */
   overlaps: number;
-  /** Answers to choose from that break in two lines. */
+  /** Long answers (a time in words, a sum) that break in two lines. */
   brokenAnswers: number;
 }
 
@@ -172,7 +172,7 @@ export function measurePanelInPage(level: string): SweepMeasure {
     }
   });
   let brokenAnswers = 0;
-  for (const answer of panel.querySelectorAll('.kit-choices button')) {
+  for (const answer of panel.querySelectorAll('.kit-choices--long button')) {
     const range = document.createRange();
     range.selectNodeContents(answer);
     const lines = [...range.getClientRects()].filter((r) => r.width > 1);
