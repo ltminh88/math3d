@@ -5,15 +5,19 @@
    the picture only gives height back while a hint or feedback is on show. Column sums
    with their live picture, the tile board and the pick-the-notes question keep their
    own layouts. Phone frames are untouched. */
-@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1300px) and (
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
     min-height: 640px
-  ) and (max-height: 900px),
+  ) and (max-height: 799px),
   (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
-  .level-layer .garden-panel:not(:has(> .garden-scene[data-keeps-answers])),
-  .level-layer .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])),
+  .level-layer
+    .garden-panel:not(:has(> .garden-scene[data-keeps-answers])):has(.garden-scene:not(:empty)),
+  .level-layer
+    .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])):has(
+      .numberfort-scene:not(:empty)
+    ),
   .level-layer .cave-panel,
-  .level-layer .market-panel:not(:has(.kit-multi)),
-  .level-layer .workshop-panel:not(:has(.workshop-tiles)),
+  .level-layer .market-panel:not(:has(.kit-multi)):has(.market-scene:not(:empty)),
+  .level-layer .workshop-panel:not(:has(.workshop-tiles)):has(.workshop-board-host:not(:empty)),
   .level-layer .forest-panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -152,13 +156,9 @@
   /* While a hint or feedback stands under the picture, the picture gives height back
      instead of pushing them out of sight. */
   .garden-panel:has(.garden-hint:not([hidden])) > .garden-scene svg,
-  .garden-panel:has(.feedback:not(:empty)) > .garden-scene svg,
+  .garden-panel:has(.feedback.success, .feedback.gentle) > .garden-scene svg,
   .numberfort-panel:has(.numberfort-hint:not([hidden])) > .numberfort-scene svg,
-  .numberfort-panel:has(.feedback:not(:empty)) > .numberfort-scene svg,
-  .market-panel:has(.market-hint:not([hidden])) > .market-scene svg,
-  .market-panel:has(.feedback:not(:empty)) > .market-scene svg,
-  .workshop-panel:has(.workshop-hint:not([hidden])) > .workshop-board-host svg,
-  .workshop-panel:has(.feedback:not(:empty)) > .workshop-board-host svg {
+  .numberfort-panel:has(.feedback.success, .feedback.gentle) > .numberfort-scene svg {
     max-height: calc(100dvh - 430px);
     width: auto;
     max-width: 100%;
@@ -167,33 +167,5 @@
   }
   .field-tool {
     min-height: 45px;
-  }
-}
-@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1300px) and (
-    min-height: 640px
-  ) and (max-height: 900px) {
-  .level-layer .garden-panel:not(:has(> .garden-scene[data-keeps-answers])),
-  .level-layer .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])),
-  .level-layer .cave-panel,
-  .level-layer .market-panel:not(:has(.kit-multi)),
-  .level-layer .workshop-panel:not(:has(.workshop-tiles)),
-  .level-layer .forest-panel {
-    top: 76px;
-    bottom: auto;
-    left: auto;
-    right: max(16px, env(safe-area-inset-right));
-    width: min(780px, calc(100% - 300px));
-    max-height: calc(100% - 92px);
-  }
-  .level-layer
-    :is(
-      .garden-guide,
-      .numberfort-guide,
-      .cave-guide,
-      .market-guide,
-      .workshop-guide,
-      .forest-guide
-    ) {
-    width: max(220px, calc(100% - 828px));
   }
 }
