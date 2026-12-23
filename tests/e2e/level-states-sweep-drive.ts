@@ -19,6 +19,8 @@ export interface SweepMeasure {
   /** Height of the tallest picture, and the smallest text drawn in one, in px on screen. */
   pic: number;
   picText: number;
+  /** Pictures squeezed so flat that nothing can be read from them. */
+  flatPictures: number;
   /** Pairs lying on top of each other: parts of the panel (words, picture, keys, hint, remark,
    *  way on), and the cards on the screen (leave, zoom, guide, progress, the panel itself). */
   overlaps: number;
@@ -51,6 +53,7 @@ export function measurePanelInPage(level: string): SweepMeasure {
     sample: panel ? '' : 'no panel',
     pic: 0,
     picText: 0,
+    flatPictures: 0,
     overlaps: 0,
     brokenAnswers: 0,
   };
@@ -124,9 +127,16 @@ export function measurePanelInPage(level: string): SweepMeasure {
   }
   let pic = 0;
   let picText = 0;
+  let flatPictures = 0;
   for (const svg of panel.querySelectorAll('svg')) {
-    const r = visible(svg);
-    if (!r || r.height < 30 || r.width < 60) continue;
+    // A picture squeezed to nothing has no box, yet its place in the question is empty.
+    if (!svg.checkVisibility()) continue;
+    const r = svg.getBoundingClientRect();
+    if (r.height < 30 || r.width < 60) {
+      flatPictures += 1;
+      note(`flat ${Math.round(r.width)}x${Math.round(r.height)}`, svg);
+      continue;
+    }
     pic = Math.max(pic, r.height);
     for (const t of svg.querySelectorAll('text')) {
       const m = (t as SVGTextElement).getScreenCTM();
@@ -220,6 +230,7 @@ export function measurePanelInPage(level: string): SweepMeasure {
     sample: samples.join(' '),
     pic: Math.round(pic),
     picText: Math.round(picText * 10) / 10,
+    flatPictures,
     overlaps,
     brokenAnswers,
   };
