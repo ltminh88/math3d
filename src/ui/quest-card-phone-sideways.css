@@ -20,9 +20,12 @@
     column-gap: 10px;
     row-gap: 3px;
   }
+  /* Beside the card they can stand on the guide's name, which no part of the screen hides: a solid
+     ground keeps the two texts apart. */
   #hud .quest-card:not(.collapsed) ~ :is(#open-daily, #open-lesson) {
     grid-column: 1;
     margin-left: calc(var(--open-card) + 8px);
+    background: var(--paper);
   }
   #hud .quest-card:not(.collapsed) :is(.quest-body, .quest-bottom) {
     display: contents;
