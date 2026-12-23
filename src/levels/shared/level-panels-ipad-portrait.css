@@ -43,11 +43,17 @@
   .workshop-panel:not(:has(.workshop-tiles)) > .workshop-station {
     display: none;
   }
-  .workshop-panel .kit-step--done .kit-step__prompt {
+  .workshop-panel .kit-step--done .kit-step__prompt,
+  .garden-panel .kit-step--done .kit-step__prompt,
+  .numberfort-panel .kit-step--done .kit-step__prompt,
+  .market-panel .kit-step--done .kit-step__prompt {
     display: inline;
     margin: 0;
   }
-  .workshop-panel .kit-step--done .kit-step__answer {
+  .workshop-panel .kit-step--done .kit-step__answer,
+  .garden-panel .kit-step--done .kit-step__answer,
+  .numberfort-panel .kit-step--done .kit-step__answer,
+  .market-panel .kit-step--done .kit-step__answer {
     margin-left: 0.35em;
     white-space: nowrap;
   }

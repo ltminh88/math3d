@@ -152,12 +152,14 @@
   .garden-panel:has(.feedback.success, .feedback.gentle) > .garden-scene svg,
   .numberfort-panel:has(.numberfort-hint:not([hidden])) > .numberfort-scene svg,
   .numberfort-panel:has(.feedback.success, .feedback.gentle) > .numberfort-scene svg {
-    max-height: calc(100dvh - 430px);
+    max-height: calc(100dvh - 445px);
     width: auto;
     max-width: 100%;
     margin-inline: auto;
     display: block;
   }
+  .market-panel:has(.market-hint:not([hidden])) > .market-scene svg,
+  .market-panel:has(.feedback.success, .feedback.gentle) > .market-scene svg,
   .field-tool {
     min-height: 45px;
   }
