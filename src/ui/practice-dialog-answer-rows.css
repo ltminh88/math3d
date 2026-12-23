@@ -1,39 +1,46 @@
 /* The answers a child chooses from stand in even rows: all of a row as wide as each other, and
    four of them four or two to a row. Sized to their text, single digits were 40 px wide with
    half the row empty, and four sums stood three and one, the last like an afterthought.
-   Both pairs share a row when their longest words fit; if not, each pair has its own. */
+   Both pairs share a row when their longest words fit; if not, each pair has its own. A pair
+   never breaks: an answer longer than half a row wraps inside its button, or its pair would
+   stand one under the other above a pair side by side. */
 #dialog-content .kit-choices__pair {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(min-content, 1fr));
   gap: inherit;
 }
 
-#dialog-content .kit-step-card .kit-choices button,
+#dialog-content .kit-step-card .kit-choices > button,
 #dialog-content .kit-step-card .kit-choices__pair {
   flex: 1 1 0;
   min-width: fit-content;
 }
 
-/* Four long answers (a number read in words) stand two to a row and wrap inside their button.
-   Only an upright phone that shows no picture has the height for one to a row, which reads
-   better; under a picture, four rows left a clock 77 px high just when its hint said to look
-   at it. */
+/* Four long answers (a number read in words) stand two to a row. */
 @media (max-height: 520px), (min-width: 701px) {
   #dialog-content .kit-step-card .kit-choices--long .kit-choices__pair {
     flex-basis: 100%;
   }
   #dialog-content .kit-step-card .kit-choices--long .kit-choices__pair button {
-    min-width: 0;
     padding: 8px 10px;
   }
 }
 
+/* An upright phone has no room for a long answer in half a row. Without a picture it has the
+   height for one to a row, which reads better; under a picture, four rows left a clock 77 px high
+   just when its hint said to look at it. */
 @media (max-width: 700px) and (min-height: 521px) {
+  #dialog-content .kit-choices--sentences .kit-choices__pair {
+    flex-basis: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
   #dialog-content:has(.daily-scene > .dialog-scene) .kit-choices--long .kit-choices__pair {
     flex-basis: 100%;
   }
+  #dialog-content:has(.daily-scene > .dialog-scene) .kit-choices--sentences .kit-choices__pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   #dialog-content:has(.daily-scene > .dialog-scene) .kit-choices--long .kit-choices__pair button {
-    min-width: 0;
     padding: 8px 6px;
   }
 }

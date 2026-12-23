@@ -30,11 +30,12 @@ const doc = {
   createTextNode: () => make('#text'),
 } as unknown as Document;
 
-const childrenOf = (count: number): Made[] => {
-  const choices = Array.from({ length: count }, (_, i) => ({ id: `${i}`, label: `${i}` }));
-  const set = createChoiceButtons(choices, () => {}, doc).element as unknown as Made;
-  return set.children;
+const setOf = (...labels: string[]): Made => {
+  const choices = labels.map((label, i) => ({ id: `${i}`, label }));
+  return createChoiceButtons(choices, () => {}, doc).element as unknown as Made;
 };
+const childrenOf = (count: number): Made[] =>
+  setOf(...Array.from({ length: count }, (_, i) => `${i}`)).children;
 
 describe('answer choices in rows', () => {
   it('keeps four answers in two pairs', () => {
@@ -47,5 +48,12 @@ describe('answer choices in rows', () => {
   it('leaves two or three answers side by side', () => {
     for (const count of [2, 3])
       expect(childrenOf(count).map((child) => child.tag)).toEqual(Array(count).fill('button'));
+  });
+
+  it('says when one of four answers is a sentence, too long for half a row on a phone', () => {
+    expect(setOf('1/4', '2/4', '3/4', 'chưa tô phần nào').className).not.toContain('sentences');
+    expect(setOf('1/4', '2/4', '3/4', 'Các phần không bằng nhau').className).toContain(
+      'kit-choices--sentences',
+    );
   });
 });

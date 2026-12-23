@@ -16,6 +16,7 @@ test.beforeEach(({ page: _page }, info) => {
 const FRAMES = [
   { width: 360, height: 640 },
   { width: 390, height: 844 },
+  { width: 412, height: 839 },
   { width: 667, height: 375 },
   { width: 740, height: 360 },
   { width: 768, height: 1024 },
@@ -24,6 +25,8 @@ const FRAMES = [
   { width: 1194, height: 834 },
   { width: 1280, height: 720 },
 ];
+/** The first draw of every question, and one in which an answer is a whole sentence. */
+const SEEDS = [1, 7];
 const MATH_SKILLS = SKILL_CATALOG.filter((skill) => skill.family !== 'english').map((s) => s.id);
 
 interface AnswerRows {
@@ -37,28 +40,32 @@ interface AnswerRows {
 
 /** The answers of every question that opens with a choice. */
 async function answerRows(page: Page): Promise<AnswerRows[]> {
-  return page.evaluate((skillIds) => {
-    const found: AnswerRows[] = [];
-    for (const id of skillIds)
-      for (const tier of [1, 2, 3] as const) {
-        window.__game?.openPracticeItem(id, 1, tier);
-        const asked = document.querySelector('#dialog-content .kit-step:not(.kit-step--done)');
-        const boxes = [...(asked?.querySelectorAll('.kit-choices button') ?? [])].map((button) =>
-          button.getBoundingClientRect(),
-        );
-        if (boxes.length === 0) continue;
-        const tops = [...new Set(boxes.map((box) => Math.round(box.top)))];
-        const rows = tops.map((top) => boxes.filter((box) => Math.round(box.top) === top));
-        const end = asked?.querySelector('.kit-choices')?.getBoundingClientRect().right ?? 0;
-        found.push({
-          name: `${id} ${tier}`,
-          rows: rows.map((row) => row.length),
-          narrowest: Math.round(Math.min(...boxes.map((box) => box.width))),
-          empty: Math.round(Math.max(...rows.map((row) => end - (row.at(-1)?.right ?? 0)))),
-        });
-      }
-    return found;
-  }, MATH_SKILLS);
+  return page.evaluate(
+    ({ skillIds, seeds }) => {
+      const found: AnswerRows[] = [];
+      for (const id of skillIds)
+        for (const tier of [1, 2, 3] as const)
+          for (const seed of seeds) {
+            window.__game?.openPracticeItem(id, seed, tier);
+            const asked = document.querySelector('#dialog-content .kit-step:not(.kit-step--done)');
+            const boxes = [...(asked?.querySelectorAll('.kit-choices button') ?? [])].map(
+              (button) => button.getBoundingClientRect(),
+            );
+            if (boxes.length === 0) continue;
+            const tops = [...new Set(boxes.map((box) => Math.round(box.top)))];
+            const rows = tops.map((top) => boxes.filter((box) => Math.round(box.top) === top));
+            const end = asked?.querySelector('.kit-choices')?.getBoundingClientRect().right ?? 0;
+            found.push({
+              name: `${id} ${tier}/${seed}`,
+              rows: rows.map((row) => row.length),
+              narrowest: Math.round(Math.min(...boxes.map((box) => box.width))),
+              empty: Math.round(Math.max(...rows.map((row) => end - (row.at(-1)?.right ?? 0)))),
+            });
+          }
+      return found;
+    },
+    { skillIds: MATH_SKILLS, seeds: SEEDS },
+  );
 }
 
 for (const lang of ['vi', 'en'] as const)
