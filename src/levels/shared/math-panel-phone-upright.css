@@ -57,14 +57,14 @@
     }
     & .workshop-svg {
       max-height: 150px;
-      min-height: 104px;
+      min-height: 84px;
     }
     & .workshop-board .dialog-scene {
       max-height: 100px;
       min-height: 88px;
     }
     & .workshop-board-host {
-      min-height: 144px;
+      min-height: 128px;
     }
     & .garden-pots {
       min-height: 44px;
