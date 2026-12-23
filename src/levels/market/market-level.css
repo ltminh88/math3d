@@ -245,3 +245,6 @@
     margin-top: 4px;
   }
 }
+.market-panel:has(.kit-multi--short) > * {
+  min-width: 0;
+}

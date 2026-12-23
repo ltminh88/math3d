@@ -250,3 +250,6 @@
     width: calc(100% - 624px);
   }
 }
+.workshop-panel:has(.workshop-tiles) > * {
+  min-width: 0;
+}
