@@ -98,12 +98,12 @@
   }
 }
 
-/* The smallest phones: with the button's words on one line, what a tile is worth took three. The
-   keys of a single question give way too, four to a row: two shapes side by side need the width.
-   They reach further down then, beside the story, and the hint stands below them. */
+/* The smallest phones: with the button's words on one line, what a tile is worth took three. Two
+   shapes side by side need the width of a key as well: four stand in a row, reach further down,
+   beside the story, and have the hint below them. */
 @media (max-height: 520px) and (max-width: 700px) {
   .level-layer
-    .workshop-panel:not(.answered):has(.workshop-tiles):has(
+    .workshop-panel:not(.answered):has(.workshop-tiles--pair):has(
       .kit-step-card[data-steps="1"] .kit-step--number
     ) {
     grid-template-columns: minmax(0, 1fr) 200px;
