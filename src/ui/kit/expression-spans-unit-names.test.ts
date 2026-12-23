@@ -29,6 +29,12 @@ describe('a word with hyphens', () => {
 });
 
 describe('a sentence with a sum', () => {
+  it('holds a division together in English as well, where its sign is ÷', () => {
+    expect(whole('Each side is 52 ÷ 4. Then work out side × side.')).toEqual(['52 ÷ 4.']);
+    expect(whole('Think division: 48 ÷ 6 = ?')).toEqual(['48 ÷ 6 = ?']);
+    expect(whole('Down the ladder ×10. Up it, ÷10.')).toEqual([]);
+  });
+
   it('fills its line with the text before it puts the pieces there', () => {
     const steps: string[] = [];
     const host = {

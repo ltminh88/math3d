@@ -37,7 +37,7 @@ const OPERAND = String.raw`\(?(?:${TIME}|${NUMBER}|[☐□…])(?: ?(?:${UNIT}|$
 // A sum: operands joined by spaced operators, a comparison blank or sign, or
 // "=", at least one join, so "1 m = 10 dm = 100 cm" and
 // "200 ml × 2 + 200 ml = ?" each stay whole.
-const SUM = String.raw`${OPERAND}(?: (?:[+\-−×:☐<>]) ${OPERAND}| ?= ?${OPERAND})+`;
+const SUM = String.raw`${OPERAND}(?: (?:[+\-−×÷:☐<>]) ${OPERAND}| ?= ?${OPERAND})+`;
 // A short number with its unit stays together too.
 const WITH_UNIT = `${NUMBER} ?${UNIT}`;
 const HYPHENATED = String.raw`(?:${NUMBER} )?\p{L}+(?:-\p{L}+)+`;
