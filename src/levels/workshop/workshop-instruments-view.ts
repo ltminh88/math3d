@@ -192,7 +192,9 @@ export function createThermometersView(
           `--col:${i};--cols:${n}`,
         ),
       );
-    svg.append(label([cx, 255], r.label, 'ws-label ws-place-label', 'middle', `--col:${i};--cols:${n}`));
+    svg.append(
+      label([cx, 255], r.label, 'ws-label ws-place-label', 'middle', `--col:${i};--cols:${n}`),
+    );
   });
   svg.append(label([width - 16, top], '°C', 'ws-label ws-label--small ws-unit-label'));
   return wrap('workshop-thermometers', svg);
