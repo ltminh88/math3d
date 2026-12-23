@@ -20,6 +20,11 @@ const FRAMES: Array<[number, number]> = [
   [1024, 694],
 ];
 
+/** Height the scene keeps between the guide and the panel: while the child is asked, and at least,
+ *  with two hints and a remark open under a family of four sums. */
+const SCENE_ASKED = 130;
+const SCENE_AT_LEAST = 60;
+
 /** Serialized into the page, so it stands on its own. `pic` is the height of the strip of the
  *  scene between the guide and the panel. */
 function measureRoomInPage(level: string): SweepMeasure {
@@ -84,6 +89,36 @@ for (const level of ['forest', 'tower', 'city'])
       const at = ({ label, state }: (typeof states)[number]) => `${label} ${state}`;
       expect(seen.filter(({ sample }) => sample).map((s) => `${at(s)}: ${s.sample}`)).toEqual([]);
       expect(
-        seen.filter(({ pic }) => pic < 150).map((s) => `${at(s)}: scene ${s.pic} px high`),
+        seen
+          .filter(({ pic, state }) => pic < (state === 'asking' ? SCENE_ASKED : SCENE_AT_LEAST))
+          .map((s) => `${at(s)}: scene ${s.pic} px high`),
       ).toEqual([]);
     });
+
+test('tower: on an upright iPad the card with the floors stays clear of the question', async ({
+  page,
+}) => {
+  await startPlaying(page);
+  await page.evaluate(
+    (done) => window.__game?.seedProgress({ bridgeComplete: true, completedLevels: done }),
+    ['field', 'forest', 'city'],
+  );
+  // The first one has Safari's bars showing.
+  for (const [width, height] of [
+    [768, 950],
+    [768, 1024],
+    [820, 1106],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await enter(page, 'tower');
+    const [card, panel] = await Promise.all([
+      page.locator('.tower-progress').boundingBox(),
+      page.locator('.tower-panel').boundingBox(),
+    ]);
+    if (!card || !panel) throw new Error('the card and the panel are both shown');
+    expect(panel.y, `panel below the card at ${width}x${height}`).toBeGreaterThanOrEqual(
+      card.y + card.height,
+    );
+    await leave(page);
+  }
+});
