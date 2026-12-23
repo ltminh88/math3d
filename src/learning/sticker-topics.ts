@@ -85,6 +85,7 @@ export const TOPIC_SKILLS: Readonly<Record<Exclude<StickerTopic, 'tables'>, read
   measurement: [
     'meas-ruler-read',
     'meas-mm-convert',
+    'meas-kg-read',
     'meas-gram',
     'meas-gram-calc',
     'meas-ml',
