@@ -162,6 +162,18 @@
   }
 }
 
+/* On every screen lower than this the panel lies along the bottom: two rows of keys leave the street
+   in sight, and a solved round needs neither its keys nor its light and hint buttons. Phones held
+   sideways have rules of their own (city-phone-landscape.css). */
+@media (min-height: 521px) and (max-height: 799px) {
+  .city-panel .kit-pad {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .city-panel.answered :is(.city-pad-slot, .city-actions) {
+    display: none;
+  }
+}
+
 /* Touch screens (coarse pointer) have no keyboard: no key help row or key badges (phase 04). */
 @media (pointer: coarse) {
   .city-keys,
