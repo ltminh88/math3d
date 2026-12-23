@@ -119,6 +119,17 @@
     margin-top: 2px;
     padding-block: 3px;
   }
+  /* Six keys to a row would leave a row of flower pots 20 px for each number: five to a row, the
+     number typed in the place of three. */
+  .level-layer .garden-panel:has(> .garden-pots:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) 244px;
+    & .kit-step-card .kit-pad {
+      grid-template-columns: repeat(5, minmax(44px, 1fr));
+    }
+    & .kit-step-card .kit-pad__display {
+      grid-column: span 3;
+    }
+  }
   /* Sharing out in the forest: the other things to tap stand right under the keys, beside the sum
      and its hint. */
   .level-layer .forest-panel {
