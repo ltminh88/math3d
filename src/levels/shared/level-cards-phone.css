@@ -34,6 +34,38 @@
   }
 }
 
+/* Held sideways with Safari's bars showing, a phone leaves 325-331 px: the zoom group stands
+   right above the progress card, which the strip under a notched screen lifts to 80 px. The
+   tower's card is taller and its guide shorter, so there the zoom group stays where it was. */
+@media (max-height: 345px) and (max-width: 1000px) {
+  .level-layer:has(
+      .forest-progress,
+      .city-progress,
+      .garden-progress,
+      .workshop-progress,
+      .cave-progress,
+      .market-progress,
+      .numberfort-progress
+    )
+    .level-zoom {
+    bottom: 86px;
+  }
+  .level-layer
+    :is(
+      .forest-guide,
+      .city-guide,
+      .tower-guide,
+      .garden-guide,
+      .workshop-guide,
+      .cave-guide,
+      .market-guide,
+      .numberfort-guide
+    ) {
+    padding-block: 5px;
+    line-height: 1.3;
+  }
+}
+
 /* Upright: leave button and progress card in the first row, guide and zoom group in the second,
    the panel under them. Guide and panel stand in one column, so a long guide makes the panel
    scroll in what is left instead of lying under it. The rows start below a notch. */
