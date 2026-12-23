@@ -10,6 +10,7 @@ import type { FieldHud } from './field-hud';
 import type { ProjectedLabels } from './field-projected-labels';
 import { showRoundResult } from './field-round-feedback';
 import * as flow from './field-round-flow';
+import { roundQuestion } from './field-round-question';
 import { tf, tipWithKeys } from './field-strings';
 import type { PlantingGrid } from './planting-grid';
 import type { GridView } from './planting-grid-view';
@@ -58,20 +59,18 @@ export function presentBuildRound(hud: FieldHud, round: flow.FieldRound, index: 
 
 /**
  * Opening speech for a round that goes straight to its answer widget: the guide asks what the
- * panel asks. A run opens with the story instead, except over the four sums: on a low phone the
- * panel leaves their question to the guide, so it follows the story in the same breath.
+ * panel asks, after the story in the round that opens a run. On a low phone the panel leaves the
+ * question of the four sums to the guide.
  */
 export function presentQuestionRound(hud: FieldHud, round: flow.FieldRound, index: number): void {
-  const sums = round.type === 'equations';
-  if (index === 0) hud.speak(tf(sums ? 'introEquations' : 'intro'));
-  else if (round.type === 'missing')
-    hud.speak(tf('missingPrompt', { equation: flow.missingEquation(round) }));
-  else hud.speak(tf(sums ? 'equationsPrompt' : 'recallPrompt'));
+  const question = roundQuestion(round);
+  hud.speak(index === 0 ? tf('intro', { question }) : question);
 }
 
 /**
  * Takes the next hint rung and shows it: sound, hint text and plot effects, the
  * plot turn when the rung asks for one, and the hint tool off at the last rung.
+ * The guide leaves its story then and only asks: the hint takes room from the plot.
  * Returns the round state with the rung taken.
  */
 export function showRoundHint(
@@ -92,6 +91,7 @@ export function showRoundHint(
       ? missingHintPlan(next.hint.rung, next.round)
       : hintPlan(next.hint.rung, grid, view);
   ctx.audio.hint();
+  hud.speak(roundQuestion(next.round));
   applyHintPlan(plan, { hud, view, labels, announce: ctx.announce });
   if (plan.rotate) void parts.rotate();
   hud.setTools({ rotate: true, hint: next.hint.rung < 4 });
