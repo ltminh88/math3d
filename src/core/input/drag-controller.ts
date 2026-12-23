@@ -2,13 +2,15 @@ import type { Camera } from 'three';
 import { type DropZone, findTouchedZone } from './drop-zone';
 import type { InteractionEvent, Touched } from './interaction-types';
 import type { PointerEventInfo } from './pointer-input';
-import { projectToGround, type RaycastPicker } from './raycast-picker';
+import { projectToGlass, projectToGround, type RaycastPicker } from './raycast-picker';
 
 /**
  * A child's finger often slips on the glass before it lifts: up to this far (CSS px) it still
  * meant a tap. The match-pairs game allows the same.
  */
 const SLIPPED_TAP_MAX_PX = 32;
+/** On a small screen a zone may be nearer than that. This share of the way to it is no slip. */
+const ARRIVED = 0.9;
 
 /**
  * Names the item or zone drawn under the pointer, null for neither. `dragging`: an item is in the
@@ -31,18 +33,24 @@ export interface DragConfig {
   slopPx?: number;
 }
 
-/** Where on the glass (CSS px) the finger went down, and on what. */
+/** Where on the glass (CSS px, NDC) the finger went down, and on what. */
 interface Press {
   x: number;
   y: number;
+  ndc: PointerEventInfo['ndc'];
   touched: Touched;
+}
+
+interface Drag extends Press {
+  itemId: string;
+  /** The finger has never been farther from its press than a slipped tap goes. */
+  slipping: boolean;
 }
 
 type State =
   | { kind: 'idle' }
   | ({ kind: 'pressed'; itemId: string | null } & Press)
-  /** `slipping`: the finger has never been farther from its press than a slipped tap goes. */
-  | ({ kind: 'dragging'; itemId: string; slipping: boolean } & Press);
+  | ({ kind: 'dragging' } & Drag);
 
 /** Press -> (tap | drag). Pointer capture lives in PointerInput; pointercancel aborts the drag. */
 export class DragController {
@@ -75,11 +83,24 @@ export class DragController {
     };
   }
 
-  /** The zone that gets the item if the finger lets go of it on `touched`. */
-  private zoneFor(itemId: string, slipping: boolean, touched: Touched): DropZone | null {
+  /** The zone that gets the item if the finger lets go of it at `info`, on `touched`. */
+  private zoneFor(drag: Drag, info: PointerEventInfo, touched: Touched): DropZone | null {
     const { getZones, getSnapRadius } = this.config;
-    const zone = findTouchedZone(getZones(), touched, itemId, getSnapRadius());
-    return slipping && zone?.ignoresSlips ? null : zone;
+    const zone = findTouchedZone(getZones(), touched, drag.itemId, getSnapRadius());
+    const slipped = drag.slipping && zone?.ignoresSlips && !this.arrived(zone, drag, info);
+    return slipped ? null : zone;
+  }
+
+  /** Whether the finger has come as far as `zone` on the way there from its press. */
+  private arrived(zone: DropZone, press: Press, { ndc }: PointerEventInfo): boolean {
+    const { camera, getPlaneY } = this.config;
+    const center = projectToGlass(zone.center, camera, getPlaneY());
+    // NDC run from -1 to 1 both across and up a screen that is wider or higher.
+    const { elements } = camera.projectionMatrix;
+    const aspect = (elements[5] ?? 1) / (elements[0] ?? 1);
+    const way = { x: (center.x - press.ndc.x) * aspect, y: center.y - press.ndc.y };
+    const gone = { x: (ndc.x - press.ndc.x) * aspect, y: ndc.y - press.ndc.y };
+    return way.x * gone.x + way.y * gone.y >= ARRIVED * (way.x ** 2 + way.y ** 2);
   }
 
   private onDown(info: PointerEventInfo): void {
@@ -88,7 +109,8 @@ export class DragController {
     // What hangs in front of the items is touched before them.
     const hits = [touched.picture, picker.pick(info.ndc, camera)];
     const itemId = hits.find((id) => id !== null && canDrag(id)) ?? null;
-    this.state = { kind: 'pressed', itemId, x: info.clientX, y: info.clientY, touched };
+    const { clientX: x, clientY: y, ndc } = info;
+    this.state = { kind: 'pressed', itemId, x, y, ndc, touched };
   }
 
   private onMove(info: PointerEventInfo): void {
@@ -102,22 +124,19 @@ export class DragController {
       if (!slipping) this.state = { kind: 'idle' };
       return;
     }
-    if (state.kind === 'pressed') {
-      if (travel < (this.config.slopPx ?? 10)) return;
-      this.state = { ...state, kind: 'dragging', itemId, slipping };
-      this.config.emit({ type: 'pick', itemId, source: 'drag' });
-    } else {
-      state.slipping = slipping;
-    }
-    this.emitMove(itemId, slipping, info);
+    if (state.kind === 'pressed' && travel < (this.config.slopPx ?? 10)) return;
+    const drag: State = { ...state, kind: 'dragging', itemId, slipping };
+    this.state = drag;
+    if (state.kind === 'pressed') this.config.emit({ type: 'pick', itemId, source: 'drag' });
+    this.emitMove(drag, info);
   }
 
-  private emitMove(itemId: string, slipping: boolean, info: PointerEventInfo): void {
+  private emitMove(drag: Drag, info: PointerEventInfo): void {
     const touched = this.touched(info, true);
     const position = touched.ground;
     if (!position) return;
-    const zoneId = this.zoneFor(itemId, slipping, touched)?.id ?? null;
-    this.config.emit({ type: 'drag-move', itemId, position, zoneId });
+    const zoneId = this.zoneFor(drag, info, touched)?.id ?? null;
+    this.config.emit({ type: 'drag-move', itemId: drag.itemId, position, zoneId });
   }
 
   private onUp(info: PointerEventInfo): void {
@@ -127,7 +146,7 @@ export class DragController {
       this.config.onTap(state);
     } else if (state.kind === 'dragging') {
       const touched = this.touched(info, true);
-      const zone = this.zoneFor(state.itemId, state.slipping, touched);
+      const zone = this.zoneFor(state, info, touched);
       this.config.emit({
         type: 'drop',
         itemId: state.itemId,

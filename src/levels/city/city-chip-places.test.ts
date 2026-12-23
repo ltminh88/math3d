@@ -139,6 +139,10 @@ const ROOMS: Record<string, FreeArea> = {
     ...{ width: 667, height: 331 },
     ...{ coverTop: 136, coverLeft: 0, coverRight: 399, coverBottom: 0 },
   },
+  '926x378 beside the progress card': {
+    ...{ width: 926, height: 378 },
+    ...{ coverTop: 150, coverLeft: 188, coverRight: 518, coverBottom: 0 },
+  },
   '1024x768': {
     ...{ width: 1024, height: 768 },
     ...{ coverTop: 98, coverLeft: 0, coverRight: 0, coverBottom: 330 },
@@ -187,17 +191,21 @@ describe('every building and every row of parcels, in the smallest rooms', () =>
           building.setBands({ first: 5, rest: windows - 5 });
           const totals = Array.from({ length: floors }, (_, f) => String(windows * (f + 1)));
           const [width, height] = [buildingWidth(windows), buildingHeight(floors)];
+          const rest = windows - 5;
+          const parts = [
+            ['■ 5 cửa sổ', `● ${rest} cửa sổ`],
+            ['■ 5 windows', `● ${rest} window${rest > 1 ? 's' : ''}`],
+          ] as const;
           for (const [steps, bands] of [
-            [totals, null],
-            [[], ['■ 5 cửa sổ', `● ${windows - 5} cửa sổ`]],
-            [totals, ['■ 5 cửa sổ', `● ${windows - 5} cửa sổ`]],
-          ] as const) {
+            [totals, null] as const,
+            ...parts.flatMap((both) => [[[], both] as const, [totals, both] as const]),
+          ]) {
             view.setFrame(
               buildingFrame(width, height, { totals: steps.length > 0, bands: bands !== null }),
             );
             view.setArea(area);
             const placed = place(view, building.labels(steps, bands));
-            const where = `${windows} x ${floors}, ${steps.length} totals, ${bands ? 2 : 0} parts`;
+            const where = `${windows} x ${floors}, ${steps.length} totals, ${bands ?? 'no parts'}`;
             expect(pairsOnEachOther(placed), where).toEqual([]);
             expect(placed.filter(outside), where).toEqual([]);
           }

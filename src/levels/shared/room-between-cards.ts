@@ -47,9 +47,21 @@ const reachesInto = (card: Edges, room: Edges): boolean =>
 /** Rooms whose subject differs by less than this are equally good: then the wider one wins. */
 const SAME_SIZE = 1.001;
 
-export function roomBetweenCards(canvas: Edges, cards: readonly Edges[], subject: Subject): Room {
+/** `reserved`: strips along the edges of the canvas where a notch or the home bar lies over it. */
+export function roomBetweenCards(
+  canvas: Edges,
+  cards: readonly Edges[],
+  subject: Subject,
+  reserved: Margins = NO_MARGINS,
+): Room {
   const { labels = NO_MARGINS } = subject;
-  let best = canvas;
+  const open: Edges = {
+    left: canvas.left + reserved.left,
+    top: canvas.top + reserved.top,
+    right: canvas.right - reserved.right,
+    bottom: canvas.bottom - reserved.bottom,
+  };
+  let best = open;
   let bestScale = 0;
   let bestArea = 0;
   const consider = (room: Edges): void => {
@@ -65,10 +77,10 @@ export function roomBetweenCards(canvas: Edges, cards: readonly Edges[], subject
     bestScale = scale;
     bestArea = area;
   };
-  for (const left of [canvas.left, ...cards.map((c) => c.right)])
-    for (const top of [canvas.top, ...cards.map((c) => c.bottom)])
-      for (const right of [canvas.right, ...cards.map((c) => c.left)])
-        for (const bottom of [canvas.bottom, ...cards.map((c) => c.top)])
+  for (const left of [open.left, ...cards.map((c) => c.right)])
+    for (const top of [open.top, ...cards.map((c) => c.bottom)])
+      for (const right of [open.right, ...cards.map((c) => c.left)])
+        for (const bottom of [open.bottom, ...cards.map((c) => c.top)])
           consider({ left, top, right, bottom });
   return {
     coverLeft: best.left - canvas.left,
@@ -76,6 +88,19 @@ export function roomBetweenCards(canvas: Edges, cards: readonly Edges[], subject
     coverRight: canvas.right - best.right,
     coverBottom: canvas.bottom - best.bottom,
     scale: bestScale,
+  };
+}
+
+/** The strips the screen reserves, as level-host.css passes them on. */
+function reservedIn(ui: HTMLElement): Margins {
+  const style = getComputedStyle(ui);
+  const strip = (side: keyof Margins): number =>
+    Number.parseFloat(style.getPropertyValue(`--safe-${side}`)) || 0;
+  return {
+    left: strip('left'),
+    top: strip('top'),
+    right: strip('right'),
+    bottom: strip('bottom'),
   };
 }
 
@@ -88,5 +113,5 @@ export function roomInLevel(
   const boxes = [...cards, ...ui.querySelectorAll<HTMLElement>('.level-leave, .level-zoom')]
     .map((card) => card.getBoundingClientRect())
     .filter((box) => box.height > 0);
-  return roomBetweenCards(canvas.getBoundingClientRect(), boxes, subject);
+  return roomBetweenCards(canvas.getBoundingClientRect(), boxes, subject, reservedIn(ui));
 }

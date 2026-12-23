@@ -13,6 +13,11 @@
     width: max(244px, calc(100% - 536px - var(--notch-left) - var(--notch-right)));
   }
 
+  /* "Round 3/5" and its dots stay on one line. */
+  .level-layer .city-progress {
+    max-width: 244px;
+  }
+
   /* The left column is 120-160 px wide: a hint would take four to six lines there, so it goes
      under the answers. The two columns grow apart from each other: the answers and the remark both
      span the one row that stretches (0.001fr), so it alone takes up the difference, and the last

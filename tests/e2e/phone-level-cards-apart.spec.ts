@@ -15,9 +15,11 @@ test.beforeEach(({ page: _page }, info) => {
 });
 
 const LEVELS = ['field', 'forest', 'city', 'tower', ...STEP_CARD_LEVELS];
-/** The last two are a small and a wide phone held sideways with Safari's bars showing; large phones
- *  are over 900 px high when the game is opened from the home screen. */
+/** The first is an upright phone that shows two apps, the last two are a small and a wide phone held
+ *  sideways with Safari's bars showing; large phones are over 900 px high when the game is opened
+ *  from the home screen. */
 const FRAMES = [
+  { width: 320, height: 454 },
   { width: 360, height: 640 },
   { width: 375, height: 553 },
   { width: 390, height: 844 },

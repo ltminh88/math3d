@@ -54,3 +54,13 @@ export function projectToGround(
   const hit = raycaster.ray.intersectPlane(plane, hitPoint);
   return hit ? { x: hit.x, z: hit.z } : null;
 }
+
+/** Where a point of the plane y = planeY is seen (NDC). */
+export function projectToGlass(
+  { x, z }: GroundPoint,
+  camera: Camera,
+  planeY = 0,
+): { x: number; y: number } {
+  const seen = hitPoint.set(x, planeY, z).project(camera);
+  return { x: seen.x, y: seen.y };
+}
