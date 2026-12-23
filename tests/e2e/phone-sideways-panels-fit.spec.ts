@@ -25,3 +25,20 @@ for (const lang of ['vi', 'en'])
       await openLevel(page, level, lang);
       expect(await panelFaults(page, level, lang, FRAMES)).toEqual([]);
     });
+
+test('garden: the numbers of a pattern stay on their flower pots on the smallest phone', async ({
+  page,
+}) => {
+  await openLevel(page, 'garden', 'vi');
+  await page.setViewportSize({ width: 667, height: 375 });
+  await page.evaluate(() => window.__levelSweep?.present('pattern-add', 1, 2));
+  const spare = await page.locator('.garden-pot').evaluateAll((pots) =>
+    pots.map((pot) => {
+      const number = document.createRange();
+      number.selectNodeContents(pot);
+      return pot.getBoundingClientRect().width - number.getBoundingClientRect().width;
+    }),
+  );
+  expect(spare).toHaveLength(5);
+  expect(Math.min(...spare)).toBeGreaterThan(4);
+});

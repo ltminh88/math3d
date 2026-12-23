@@ -13,9 +13,6 @@ import {
 
 export const STEP_CARD_LEVELS = ['garden', 'cave', 'market', 'numberfort', 'valley', 'workshop'];
 
-/** Column sums are as tall as their numbers make them: other specs hold them. */
-const TALL_BY_NATURE = /^(?:add-sub-column|(?:add|sub)-[45]digit) /;
-
 /**
  * With a hint and a remark open, one more line than on a phone may wrap on the two smallest
  * frames: Linux rounds the width of every letter, and English words are longer. Four whole
@@ -70,10 +67,7 @@ export async function panelFaults(
       seeds: [1],
       measureSource: measurePanelInPage.toString(),
     });
-    const held = states.filter(
-      ({ label }) =>
-        !TALL_BY_NATURE.test(`${label} `) && !(lang === 'en' && LONG_IN_ENGLISH.test(label)),
-    );
+    const held = states.filter(({ label }) => !(lang === 'en' && LONG_IN_ENGLISH.test(label)));
     expect(held.length, 'states looked at').toBeGreaterThan(100);
     for (const state of held)
       for (const fault of faultsOf(state, ONE_MORE_LINE[frame.width] ?? 1))
