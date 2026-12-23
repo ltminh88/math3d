@@ -34,7 +34,7 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
       const style = getComputedStyle(t);
       if (!text || style.display === 'none' || style.visibility === 'hidden') return [];
       const r = t.getBoundingClientRect();
-      return r.width > 0 && r.height > 0 ? [{ text, r }] : [];
+      return r.width > 0 && r.height > 0 ? [{ text, r, digit: t.classList.contains('ds-digit') }] : [];
     });
     for (const { text, r } of labels) {
       if (
@@ -58,7 +58,8 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
         }
         const dx = Math.max(0, Math.max(a.r.left - b.r.right, b.r.left - a.r.right));
         const dy = Math.max(0, Math.max(a.r.top - b.r.bottom, b.r.top - a.r.bottom));
-        if (Math.hypot(dx, dy) < 3) {
+        // Column-sum digits stand in a tight grid by design.
+        if (!(a.digit && b.digit) && Math.hypot(dx, dy) < 3) {
           out.picLabelNear += 1;
           note('near', `${a.text}|${b.text}`);
         }
