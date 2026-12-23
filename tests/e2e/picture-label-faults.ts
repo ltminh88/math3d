@@ -77,7 +77,7 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
         if (x1 > x0) r = new DOMRect(x0, y0, x1 - x0, y1 - y0);
       }
       return r.width > 0 && r.height > 0
-        ? [{ text, r, digit: t.classList.contains('ds-digit') }]
+        ? [{ text, r, digit: t.classList.contains('ds-digit') || t.classList.contains('ds-digit--mark') }]
         : [];
     });
     for (const { text, r } of labels) {

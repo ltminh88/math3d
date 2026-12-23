@@ -103,8 +103,8 @@
     font-size: 17px;
   }
   .level-layer svg .ws-label--cut {
-    font-size: 10px;
-    transform: translate(-4px, 14px);
+    font-size: 9px;
+    transform: translate(-8px, -18px);
   }
   .level-layer .workshop-ruler svg .ws-label {
     font-size: 18px;
