@@ -64,7 +64,7 @@ const twaRaw = defineStrings('wrongAnswer', {
       'Bạn điền cả đoạn AB dài {len} cm, M là trung điểm nên AM chỉ bằng một nửa. Mình chia {len} thành hai phần bằng nhau nhé.',
     mid3Quarter:
       'Bạn chia AB thành bốn phần rồi, trung điểm chỉ chia AB thành hai phần bằng nhau. Mình chia {len} thành hai phần bằng nhau nhé.',
-    midFallback: 'Bạn nhìn lại đoạn AB và các số đã cho nhé.',
+    midFallback: 'Bạn xem lại điểm M nằm ở đâu trên đoạn AB và các số đã cho nhé.',
     // Nhóm 4 — diện tích đếm ô (meas-area-count / meas-area-equal)
     areaMissOne: 'Bạn đếm sót một ô rồi. Đếm lại từng ô, chỉ tay vào từng ô nhé.',
     areaExtraOne: 'Bạn đếm thừa một ô rồi. Đếm lại từng ô, chỉ tay vào từng ô nhé.',
@@ -351,7 +351,7 @@ const twaRaw = defineStrings('wrongAnswer', {
       'You wrote the whole AB, {len} cm; M is the midpoint, so AM is only half of it. Split {len} into two equal parts.',
     mid3Quarter:
       'You split AB into four parts; the midpoint splits AB into two equal parts. Split {len} into two equal parts.',
-    midFallback: 'Look at segment AB and the numbers given again.',
+    midFallback: 'Look again at where M is on segment AB, and at the numbers given.',
     areaMissOne:
       'You missed one square. Count again one by one, pointing at each square as you count.',
     areaExtraOne:

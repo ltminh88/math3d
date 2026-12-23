@@ -7,7 +7,7 @@ export const tf = defineStrings('field', {
     title: 'Cánh Đồng Phép Tính',
     intro: 'Cơn bão đêm qua quật đổ cả cánh đồng rồi! Mình cùng trồng lại từng luống nhé.',
     introBuild:
-      'Cơn bão đêm qua quật đổ cả cánh đồng rồi! Chạm vào từng ô đất để trồng lại {rows} hàng, mỗi hàng {cols} cây nhé — trồng xong bàn phím số mới hiện ra.',
+      'Cơn bão đêm qua quật đổ cả cánh đồng rồi! Chạm vào từng ô đất để trồng lại {rows} hàng, mỗi hàng {cols} cây nhé — trồng xong bảng số mới hiện ra.',
     round: 'Luống {n}/{total}',
     buildPrompt: 'Trồng {rows} hàng, mỗi hàng {cols} cây',
     buildTip: 'Chạm vào từng ô đất, chạm cọc gỗ để trồng cả hàng, hoặc kéo giỏ cây qua các ô.',
