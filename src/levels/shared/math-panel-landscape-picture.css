@@ -54,10 +54,6 @@
     &:has(.kit-step-card[data-steps="3"]) {
       grid-template-columns: minmax(0, 1fr) 260px;
     }
-    /* Four thermometers need the picture column more than the steps do. */
-    &.workshop-panel:has(.workshop-thermometers) {
-      grid-template-columns: minmax(0, 1fr) 236px;
-    }
 
     /* A column sum is drawn anew with each digit the child writes, so its picture holds the
        answers: the answered questions leave the list and the hint keeps its place. */
@@ -157,9 +153,6 @@
     ) {
     &:has(.kit-step-card[data-steps="3"]) {
       grid-template-columns: minmax(0, 1fr) 236px;
-    }
-    &.workshop-panel:has(.workshop-thermometers) {
-      grid-template-columns: minmax(0, 1fr) 200px;
     }
     /* The title has 80 px beside the hint button: three lines of it are as high as the button. */
     & :is(.workshop-station, .market-stage, .numberfort-stage, .garden-kind) {
