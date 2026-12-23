@@ -67,6 +67,18 @@
       & .tower-answers {
         margin-bottom: 4px;
       }
+      /* The plot the four sums are about has to stay in sight above them: the
+         title goes, since the guide asks the same, and nothing is padded. */
+      &:has(.field-equations) > .field-prompt {
+        display: none;
+      }
+      & .field-answers .answer {
+        padding-block: 2px;
+      }
+      & .field-equations > .primary {
+        margin-top: 4px;
+        padding-block: 11px;
+      }
       /* Prompt lines: tight margins, sizes unchanged. */
       & :is(.question-intro, .field-tip) {
         margin-bottom: 2px;
