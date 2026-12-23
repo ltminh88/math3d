@@ -1,0 +1,47 @@
+/* Forest on very low upright phones (375x553): the fact-family round carries
+   a prompt, four equations, tools and the pad, so it compacts like the tower
+   round on the same frame. The number house only repeats the three numbers
+   in the equations (aria-hidden), so it gives its row back here. */
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .forest-panel {
+    max-height: calc(100% - 96px);
+    padding-block: 2px;
+    & .question-intro {
+      margin-bottom: 2px;
+      line-height: 1.3;
+    }
+    & .forest-equation {
+      margin-block: 2px 4px;
+      font-size: 26px;
+      line-height: 1.15;
+    }
+    & .forest-house {
+      display: none;
+    }
+    & .forest-family {
+      gap: 2px 12px;
+      margin-bottom: 4px;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+    & .forest-actions {
+      gap: 4px;
+      margin-bottom: 4px;
+      & button {
+        min-height: 44px;
+        padding-block: 4px;
+      }
+    }
+    & .kit-pad {
+      gap: 4px;
+    }
+    & .forest-next {
+      margin-top: 4px;
+    }
+  }
+  /* Answered: the pad and tools are spent; the equations, feedback, hint
+     and Next are what the child still reads. */
+  .level-layer .forest-panel.answered > :is(.kit-pad, .forest-actions) {
+    display: none;
+  }
+}
