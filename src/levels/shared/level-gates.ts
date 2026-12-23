@@ -42,6 +42,8 @@ import './level-done-card-compact.css';
 import './math-panel-ipad.css';
 import './level-notch-landscape.css';
 import './ipad-cards-clear-of-buttons.css';
+import './level-panels-ipad.css';
+import './level-panels-ipad-portrait.css';
 
 /** Reach of a gate from its centre (the player stands ~1.9 in front of the portal). */
 export const GATE_REACH = 2.6;

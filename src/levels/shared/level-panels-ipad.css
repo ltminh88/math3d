@@ -1,0 +1,199 @@
+/* iPad frames: the question panel stands in two columns — picture, hint and feedback
+   on the left, the step card on the right — instead of one 400 px column that scrolled
+   up to 301 px (place value at 744x1133, choose-all at 1194x834). The picture column
+   keeps the width the single column gave it, so numbers in the picture do not shrink;
+   the picture only gives height back while a hint or feedback is on show. Column sums
+   with their live picture, the tile board and the pick-the-notes question keep their
+   own layouts. Phone frames are untouched. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1300px) and (
+    min-height: 640px
+  ) and (max-height: 900px),
+  (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  .level-layer .garden-panel:not(:has(> .garden-scene[data-keeps-answers])),
+  .level-layer .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])),
+  .level-layer .cave-panel,
+  .level-layer .market-panel:not(:has(.kit-multi)),
+  .level-layer .workshop-panel:not(:has(.workshop-tiles)),
+  .level-layer .forest-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 16px;
+    align-content: start;
+    overflow-y: auto;
+  }
+  .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-kind,
+  .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])) > .numberfort-stage,
+  .market-panel:not(:has(.kit-multi)) > .market-stage,
+  .workshop-panel:not(:has(.workshop-tiles)) > .workshop-station,
+  .cave-panel > .cave-format {
+    grid-area: title;
+  }
+  .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-scene,
+  .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])) > .numberfort-scene,
+  .market-panel:not(:has(.kit-multi)) > .market-scene,
+  .workshop-panel:not(:has(.workshop-tiles)) > .workshop-board-host {
+    grid-area: scene;
+    min-height: 0;
+  }
+  .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-card,
+  .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])) > .numberfort-card,
+  .market-panel:not(:has(.kit-multi)) > .market-card,
+  .workshop-panel:not(:has(.workshop-tiles)) > .workshop-card-host {
+    grid-area: card;
+  }
+  .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-pots {
+    grid-area: pots;
+  }
+  .garden-panel:not(:has(> .garden-scene[data-keeps-answers])),
+  .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])),
+  .market-panel:not(:has(.kit-multi)),
+  .workshop-panel:not(:has(.workshop-tiles)) {
+    grid-template-areas:
+      "title card"
+      "scene card"
+      "pots card"
+      "hint card"
+      "feedback card"
+      "hintbtn card"
+      "next next";
+  }
+  .cave-panel {
+    grid-template-areas:
+      "title title"
+      "card card"
+      "feedback hintbtn"
+      "hint hint"
+      "next next";
+  }
+  .cave-panel > .cave-card {
+    grid-area: card;
+  }
+  .forest-panel {
+    grid-template-areas:
+      "prompt prompt"
+      "question pad"
+      "actions pad"
+      "feedback pad"
+      "hint pad"
+      "next next";
+  }
+  .forest-panel > .forest-prompt {
+    grid-area: prompt;
+  }
+  .forest-panel > .forest-question {
+    grid-area: question;
+  }
+  .forest-panel > .forest-actions {
+    grid-area: actions;
+  }
+  .forest-panel > .kit-pad {
+    grid-area: pad;
+  }
+  .garden-panel > .garden-hint,
+  .numberfort-panel > .numberfort-hint,
+  .cave-panel > .cave-hint,
+  .market-panel > .market-hint,
+  .workshop-panel > .workshop-hint,
+  .forest-panel > .forest-hint {
+    grid-area: hint;
+  }
+  .garden-panel > .feedback,
+  .numberfort-panel > .feedback,
+  .cave-panel > .feedback,
+  .market-panel > .feedback,
+  .workshop-panel > .feedback,
+  .forest-panel > .feedback {
+    grid-area: feedback;
+  }
+  .garden-panel > .garden-hint-button,
+  .numberfort-panel > .numberfort-hint-button,
+  .cave-panel > .cave-hint-button,
+  .market-panel > .market-hint-button {
+    grid-area: hintbtn;
+  }
+  .garden-panel > .garden-next,
+  .numberfort-panel > .numberfort-next,
+  .cave-panel > .cave-next,
+  .market-panel > .market-next,
+  .workshop-panel > .workshop-actions,
+  .forest-panel > .forest-next {
+    grid-area: next;
+  }
+  .garden-keys,
+  .numberfort-keys,
+  .cave-keys,
+  .market-keys,
+  .workshop-keys,
+  .forest-keys {
+    display: none;
+  }
+  /* Answers side by side: a long answer keeps its line, six options take three rows. */
+  .garden-panel .kit-choices,
+  .numberfort-panel .kit-choices,
+  .cave-panel .kit-choices,
+  .market-panel .kit-choices,
+  .workshop-panel .kit-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .cave-panel .kit-choices:has(> :nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .garden-panel .kit-pad,
+  .numberfort-panel .kit-pad,
+  .cave-panel .kit-pad,
+  .market-panel .kit-pad,
+  .workshop-panel .kit-pad,
+  .forest-panel .kit-pad {
+    grid-template-columns: repeat(6, minmax(44px, 1fr));
+    max-width: none;
+  }
+  /* While a hint or feedback stands under the picture, the picture gives height back
+     instead of pushing them out of sight. */
+  .garden-panel:has(.garden-hint:not([hidden])) > .garden-scene svg,
+  .garden-panel:has(> .feedback:not(:empty)) > .garden-scene svg,
+  .numberfort-panel:has(.numberfort-hint:not([hidden])) > .numberfort-scene svg,
+  .numberfort-panel:has(> .feedback:not(:empty)) > .numberfort-scene svg,
+  .market-panel:has(.market-hint:not([hidden])) > .market-scene svg,
+  .market-panel:has(> .feedback:not(:empty)) > .market-scene svg,
+  .workshop-panel:has(.workshop-hint:not([hidden])) > .workshop-board-host svg,
+  .workshop-panel:has(> .feedback:not(:empty)) > .workshop-board-host svg {
+    max-height: calc(100dvh - 430px);
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+    display: block;
+  }
+  .field-tool {
+    min-height: 45px;
+  }
+}
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1300px) and (
+    min-height: 640px
+  ) and (max-height: 900px) {
+  .level-layer .garden-panel:not(:has(> .garden-scene[data-keeps-answers])),
+  .level-layer .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])),
+  .level-layer .cave-panel,
+  .level-layer .market-panel:not(:has(.kit-multi)),
+  .level-layer .workshop-panel:not(:has(.workshop-tiles)),
+  .level-layer .forest-panel {
+    top: 76px;
+    bottom: auto;
+    left: auto;
+    right: max(16px, env(safe-area-inset-right));
+    width: min(780px, calc(100% - 300px));
+    max-height: calc(100% - 92px);
+  }
+  .level-layer
+    :is(
+      .garden-guide,
+      .numberfort-guide,
+      .cave-guide,
+      .market-guide,
+      .workshop-guide,
+      .forest-guide
+    ) {
+    width: max(220px, calc(100% - 828px));
+  }
+}
