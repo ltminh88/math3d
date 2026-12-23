@@ -87,10 +87,8 @@
       flex: 1 1 40%;
       padding: 6px 10px;
     }
-    & .kit-pad__display {
-      min-height: 36px;
-      line-height: 36px;
-    }
+    /* biome-ignore format: pad display */
+    & .kit-pad__display { min-height: 36px; line-height: 36px; }
     & :is(.kit-step__prompt, .kit-step-card__story) {
       margin-bottom: 2px;
       line-height: 1.3;
