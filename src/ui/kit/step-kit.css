@@ -322,3 +322,7 @@
   text-align: center;
   padding: 10px 6px;
 }
+.kit-multi--short .kit-multi__done {
+  flex: 1 1 56px;
+  min-width: 56px;
+}
