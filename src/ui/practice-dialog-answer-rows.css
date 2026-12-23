@@ -1,0 +1,39 @@
+/* The answers a child chooses from stand in even rows: all of a row as wide as each other, and
+   four of them four or two to a row. Sized to their text, single digits were 40 px wide with
+   half the row empty, and four sums stood three and one, the last like an afterthought.
+   Both pairs share a row when their longest words fit; if not, each pair has its own. */
+#dialog-content .kit-choices__pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: inherit;
+}
+
+#dialog-content .kit-step-card .kit-choices button,
+#dialog-content .kit-step-card .kit-choices__pair {
+  flex: 1 1 0;
+  min-width: fit-content;
+}
+
+/* Four long answers (a number read in words) stand two to a row and wrap inside their button.
+   Only an upright phone that shows no picture has the height for one to a row, which reads
+   better; under a picture, four rows left a clock 77 px high just when its hint said to look
+   at it. */
+@media (max-height: 520px), (min-width: 701px) {
+  #dialog-content .kit-step-card .kit-choices--long .kit-choices__pair {
+    flex-basis: 100%;
+  }
+  #dialog-content .kit-step-card .kit-choices--long .kit-choices__pair button {
+    min-width: 0;
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 700px) and (min-height: 521px) {
+  #dialog-content:has(.daily-scene:not(:empty)) .kit-choices--long .kit-choices__pair {
+    flex-basis: 100%;
+  }
+  #dialog-content:has(.daily-scene:not(:empty)) .kit-choices--long .kit-choices__pair button {
+    min-width: 0;
+    padding: 8px 6px;
+  }
+}

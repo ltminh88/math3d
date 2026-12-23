@@ -56,12 +56,6 @@
     flex: 1 1 45%;
     padding: 8px 12px;
   }
-  /* Long answers stand two to a row and wrap inside their button: one to a row, four of them
-     left a clock 77 px high just when its hint said to look at it. */
-  #dialog-content:has(.daily-scene:not(:empty)) .kit-choices--long button {
-    flex: 1 1 calc(50% - 5px);
-    padding: 8px 6px;
-  }
   #dialog-content:has(.daily-scene:not(:empty)) .kit-clock-setter {
     gap: 8px;
   }
