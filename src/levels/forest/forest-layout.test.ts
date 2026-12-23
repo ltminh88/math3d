@@ -17,9 +17,9 @@ describe('the packing table', () => {
       expect(new Set(centers.map(({ z }) => z)).size).toBe(1);
       const xs = [bear, ...centers].map(({ x }) => x);
       for (const [i, x] of xs.slice(1).entries()) expect(x - (xs[i] ?? 0)).toBeGreaterThan(1.5);
-      // Bear is 1.8 wide, a basket 0.92.
+      // Bear is 1.8 wide; the count above the last basket is wider than the basket.
       expect((xs[0] ?? 0) - 0.9).toBeCloseTo(-halfWidth, 5);
-      expect((xs.at(-1) ?? 0) + 0.46).toBeCloseTo(halfWidth, 5);
+      expect((xs.at(-1) ?? 0) + 0.8).toBeCloseTo(halfWidth, 5);
     });
 
   it('is the same on every screen for five baskets or fewer, and for friends', () => {

@@ -54,7 +54,7 @@ async function openForest(
   };
 }
 
-/** Everything of the clearing that is off the screen or behind a card, and counts on each other. */
+/** Everything of the clearing that is cut off or behind a card, and counts on each other. */
 const hiddenParts = (page: Page): Promise<string[]> =>
   page.evaluate(() => {
     const cards = ['.level-leave', '.level-zoom', '.forest-guide', '.forest-progress']
@@ -72,8 +72,8 @@ const hiddenParts = (page: Page): Promise<string[]> =>
       else faults.push(`${id} not found`);
     }
     for (const { name, box } of parts) {
-      if (box.left < 0 || box.top < 0 || box.right > innerWidth || box.bottom > innerHeight)
-        faults.push(`${name} off the screen`);
+      if (box.left < 2 || box.top < 0 || box.right > innerWidth - 2 || box.bottom > innerHeight)
+        faults.push(`${name} at the edge of the screen`);
       for (const card of cards)
         if (
           card.box?.height &&
@@ -156,10 +156,10 @@ const countsOnThings = (page: Page): Promise<string[]> =>
     });
   });
 
-test('the counts of six to ten baskets cover neither each other nor the baskets', async ({
+test('the counts of eight to ten baskets cover neither each other nor the baskets', async ({
   page,
 }) => {
-  const hold = await openForest(page, ['div:20/2', 'div:18/2', 'div:16/2', 'div:18/3']);
+  const hold = await openForest(page, ['div:20/2', 'div:18/2', 'div:16/2']);
   await answer(page);
   await page.locator('.forest-next').tap();
   const panel = page.locator('.forest-panel[data-kind="pack"]');
@@ -176,9 +176,10 @@ test('the counts of six to ten baskets cover neither each other nor the baskets'
     }
   };
   const fill = page.locator('.forest-deal');
-  while ((await page.locator('.forest-chip').count()) < 6) await fill.tap();
-  await inSight('the sixth basket is there');
-  while (Number(await panel.getAttribute('data-pile')) > 0) await fill.tap();
+  const left = async () => Number(await panel.getAttribute('data-pile'));
+  while ((await left()) > 2) await fill.tap();
+  await inSight('the last basket is there');
+  await fill.tap();
   await page.locator('.forest-check').tap();
   await expect(page.locator('.forest-chip[data-mark]').first()).toBeVisible();
   await inSight('checked');

@@ -19,10 +19,11 @@ const BASKETS_PER_ROW = 5;
 const BASKET_SPACING = 1.55;
 const BASKET_ROWS_Z = [-1.7, 0.2] as const;
 
-/** Half as wide as Bear and as a basket, and from Bear's middle to the first of a long row. */
+/** A long row: half of Bear, from Bear's middle to the first basket, and half of the last basket
+ *  with the count above it, which is wider. */
 const BEAR_RADIUS = 0.9;
-const BASKET_RADIUS = 0.46;
 const BEAR_TO_ROW = 1.8;
+const ROW_END = 0.8;
 
 /** Centre of group `index` (friend or basket) out of `groups`. */
 export function groupCenter(kind: 'share' | 'pack', index: number, groups: number): GroundPoint {
@@ -48,7 +49,7 @@ export function tableLayout(kind: 'share' | 'pack', groups: number, phone = fals
   const indices = Array.from({ length: groups }, (_, i) => i);
   if (kind === 'pack' && phone && groups > BASKETS_PER_ROW) {
     const row = (groups - 1) * BASKET_SPACING;
-    const halfWidth = (BEAR_RADIUS + BEAR_TO_ROW + row + BASKET_RADIUS) / 2;
+    const halfWidth = (BEAR_RADIUS + BEAR_TO_ROW + row + ROW_END) / 2;
     const bear = { x: BEAR_RADIUS - halfWidth, z: PACK_BEAR.z };
     const first = bear.x + BEAR_TO_ROW;
     const z = BASKET_ROWS_Z[0];
