@@ -161,11 +161,50 @@
   width: 100%;
   margin-top: 14px;
 }
-/* A two-shape tiling question gets a wider panel so both shapes stand side
-   by side; the panel still starts below the top bar (zoom buttons, guide). */
-@media (min-width: 761px) {
-  .workshop-panel:has(.workshop-tiles--pair) {
-    width: min(660px, calc(100% - 32px));
+/* A tiling question lays its board and its step card side by side, so the
+   two shapes and the answer pad share the height instead of stacking. The
+   panel still starts below the top bar (zoom buttons, guide); portrait
+   iPads keep the right-hand column and the guide's left column clear. */
+@media (min-width: 700px) and (min-height: 521px) {
+  .level-layer .workshop-panel:has(.workshop-tiles) {
+    display: grid;
+    grid-template-columns: auto minmax(260px, 1fr);
+    grid-template-areas:
+      'station station'
+      'board card'
+      'board feedback'
+      'board hint'
+      'board actions'
+      'board keys';
+    column-gap: 18px;
+    align-content: start;
+  }
+  .workshop-panel:has(.workshop-tiles) .workshop-station {
+    grid-area: station;
+  }
+  .workshop-panel:has(.workshop-tiles) .workshop-board-host {
+    grid-area: board;
+  }
+  .workshop-panel:has(.workshop-tiles) .workshop-card-host {
+    grid-area: card;
+    margin-top: 0;
+  }
+  .workshop-panel:has(.workshop-tiles) .feedback {
+    grid-area: feedback;
+  }
+  .workshop-panel:has(.workshop-tiles) .workshop-hint {
+    grid-area: hint;
+  }
+  .workshop-panel:has(.workshop-tiles) .workshop-actions {
+    grid-area: actions;
+  }
+  .workshop-panel:has(.workshop-tiles) .workshop-keys {
+    grid-area: keys;
+  }
+}
+@media (min-width: 1000px) and (min-height: 800px) {
+  .level-layer .workshop-panel:has(.workshop-tiles) {
+    width: min(720px, calc(100% - 32px));
   }
 }
 @media (pointer: coarse) {
