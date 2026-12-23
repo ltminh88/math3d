@@ -1,6 +1,7 @@
 // Hint rungs in the recovered hint area: 1 encourage, 2 model (dealing one each in 3D, groups of
 // stones in the card), 3 skip counting, 4 inverse multiplication (`? x 3 = 12`).
 import type { HintRung } from '../../learning/hint-ladder';
+import { setExpressionText } from '../../ui/kit/expression-spans';
 import type { ForestRound } from './forest-round-flow';
 import type { ForestStrings } from './forest-strings';
 
@@ -45,7 +46,7 @@ export function renderHint(
 ): string {
   const text = hintText(ts, rung, round);
   const p = document.createElement('p');
-  p.textContent = text;
+  setExpressionText(p, text);
   const model = rung >= 2 && round.kind === 'family' ? [stoneGroups(round)] : [];
   area.replaceChildren(p, ...model);
   area.hidden = false;

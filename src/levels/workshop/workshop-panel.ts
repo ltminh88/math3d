@@ -3,6 +3,7 @@
 // hidden on touch screens). Recovered classes: glass, primary, text-button, feedback, hint-area,
 // reward-pop.
 import { tc } from '../../i18n/common-strings';
+import { setExpressionText } from '../../ui/kit/expression-spans';
 import type { WorkshopStation } from './workshop-stations';
 import type { WorkshopStrings } from './workshop-strings';
 
@@ -95,7 +96,7 @@ export class WorkshopPanel {
   }
 
   setFeedback(text: string, tone: 'success' | 'gentle' | '' = ''): void {
-    this.feedback.textContent = text;
+    setExpressionText(this.feedback, text);
     this.feedback.className = `feedback ${tone}`.trim();
   }
 
@@ -106,7 +107,7 @@ export class WorkshopPanel {
   showHint(rung: number, text: string): void {
     this.hintArea.hidden = false;
     this.hintArea.dataset.rung = String(rung);
-    this.hintArea.textContent = text;
+    setExpressionText(this.hintArea, text);
   }
 
   clearHint(): void {

@@ -12,6 +12,7 @@ import { td } from './daily-practice-strings';
 import { dailyQuizHintHtml } from './daily-quiz-hint-html';
 import { gameState } from './game-state';
 import { byId } from './icons';
+import { setExpressionText } from './kit/expression-spans';
 import { lockHintButton } from './quiz-answer';
 import { quizBodyHtml } from './quiz-dialog-templates';
 
@@ -75,7 +76,7 @@ export function mountQuizItem(
   };
   const feedback = (text: string, tone: 'success' | 'gentle') => {
     const el = byId('feedback');
-    el.textContent = text;
+    setExpressionText(el, text);
     el.className = `feedback ${tone}`;
   };
 

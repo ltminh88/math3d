@@ -20,6 +20,7 @@ import { tableQuestionFingerprint } from '../quiz/table-question-forms';
 import { gameState, getWorld } from './game-state';
 import { refreshHud } from './hud';
 import { byId, icon } from './icons';
+import { setExpressionText } from './kit/expression-spans';
 import { practiceCoinReward } from './practice-coin-gate';
 import { connectedStore, flushProgress, recordQuizQuestion } from './progress-sync';
 import { correctFeedbackText, showQuizRewardPop, tq } from './quiz-answer-feedback';
@@ -39,7 +40,7 @@ export function renderHint(): void {
   if (hintExhausted(question, gameState.hintLevel, HINT_RUNGS)) lockHintButton();
   if (question.word) {
     const p = document.createElement('p');
-    p.textContent = wordProblemHint(question, gameState.hintLevel);
+    setExpressionText(p, wordProblemHint(question, gameState.hintLevel));
     area.replaceChildren(p);
     return;
   }
@@ -94,7 +95,7 @@ function onCorrect(
   if (reward.xp > 0 || reward.coins > 0) showQuizRewardPop(button, reward);
   byId('feedback').className = 'feedback success';
   const comboTail = progress.combo >= COMBO_SHOWN_FROM ? ` · Combo ${progress.combo}!` : '';
-  byId('feedback').textContent = correctFeedbackText(question, comboTail, reward);
+  setExpressionText(byId('feedback'), correctFeedbackText(question, comboTail, reward));
   byId('next-question').hidden = false;
   byId('next-question').innerHTML = translateLongText(`${nextButtonLabel()} ${icon('arrow')}`);
   byId('hint').hidden = true;
