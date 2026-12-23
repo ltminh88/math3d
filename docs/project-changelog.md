@@ -33,10 +33,14 @@
   an iPhone SE with Safari's bars (375 × 553) they never did: the workshop's picture lost its
   button and the forest scrolled by up to 81 px. Now a question that was just asked fits there too,
   and only the workshop still scrolls, by up to two lines while a hint is open.
-- On low phones held upright the field's plot stays in sight above the four sums to choose from. On
-  an iPhone SE with Safari's bars it lay under the panel as soon as a hint was open. After the
-  answer the sums and the button that turns the plot stay, because VLM asks to turn it. The
-  forest's friends are drawn up to twice as large there.
+- On low phones held upright the field's plot stays in sight above the four sums to choose from,
+  which share a row there. On an iPhone SE with Safari's bars it lay under the panel as soon as a
+  hint was open. After the answer the sums and the button that turns the plot stay, because VLM asks
+  to turn it. The forest's friends are drawn up to twice as large there.
+- In the field VLM asks what the panel asks. Over "4 × ? = 12" the line on top asked how many plants
+  there are, so a child who answered that was told it was wrong. A run that opens with the four sums
+  hears the question together with the story. The numbers a hint writes beside the rows no longer lie
+  on each other where the rows are close.
 - Turned round by half a turn, a phone has its notch on the other side, and the forest and the city
   move over at once.
 - Column sums keep their picture on phones, and the number typed in the city is always seen.
@@ -52,8 +56,8 @@
   Now no label covers another, and all of them follow the street when a child zooms.
 - A house takes its parcel wherever it is tapped, on the door, the roof or the number. Only the
   ground before the door used to count. A parcel that slipped no longer answers by itself.
-- On the smallest streets a door is nearer than a finger may slip. A parcel dragged to a door there
-  counts all the same.
+- On the smallest streets a door is nearer than a finger may slip. A parcel dragged at least 22 px to
+  a door there counts all the same; a shorter way chooses the parcel, and a tap on the house sends it.
 - A parcel held over a house waits at its door with a ring around it. It used to vanish behind the
   house.
 - On a phone with a notch no house, window or friend stands under the notch.

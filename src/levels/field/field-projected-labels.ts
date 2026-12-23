@@ -28,10 +28,22 @@ export function createProjectedLabels(parent: HTMLElement): ProjectedLabels {
   const place = (camera: Camera, width: number, height: number): void => {
     last = { camera, width, height };
     camera.updateMatrixWorld();
-    for (const { label, node } of current) {
+    const spots = current.map(({ label, node }) => {
       const p = label.at.clone().project(camera);
-      node.style.transform = `translate(${((p.x + 1) / 2) * width}px, ${((1 - p.y) / 2) * height}px) translate(-50%, ${label.anchor === 'top' ? '0' : '-50%'})`;
       node.hidden = p.z > 1;
+      return { x: ((p.x + 1) / 2) * width, y: ((1 - p.y) / 2) * height };
+    });
+    const sizes = current.map(({ node }) => ({ wide: node.offsetWidth, high: node.offsetHeight }));
+    const widest = Math.max(0, ...sizes.map(({ wide }) => wide));
+    for (const [i, { label, node }] of current.entries()) {
+      const [spot, size, above] = [spots[i], sizes[i], spots[i - 1]];
+      if (!spot || !size) continue;
+      // Rows drawn closer together than their numbers are high: every other number steps aside,
+      // as far as the screen goes.
+      const crowded = i % 2 === 1 && above !== undefined && spot.y - above.y < size.high;
+      const room = Math.max(0, spot.x - size.wide / 2);
+      const x = spot.x - (crowded ? Math.min(widest + 2, room) : 0);
+      node.style.transform = `translate(${x}px, ${spot.y}px) translate(-50%, ${label.anchor === 'top' ? '0' : '-50%'})`;
     }
   };
 

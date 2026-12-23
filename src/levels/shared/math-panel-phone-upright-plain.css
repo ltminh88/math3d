@@ -2,7 +2,7 @@
    tower) and finished steps. Split from math-panel-phone-upright.css so each
    sheet stays under 200 lines with its explanations. */
 @media (max-height: 1000px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
-  /* Low upright frames (Safari bars showing, small phones): the four fact
+  /* Low upright frames (Safari bars showing, small phones): these fact
      panels reserve more room above the sheet so it clears the guide card and
      the zoom group, and their contents compact to fit that cap. */
   @media (max-height: 700px) {
@@ -23,9 +23,6 @@
         margin-block: 2px 4px;
         font-size: 26px;
         line-height: 1.15;
-      }
-      & .field-prompt {
-        font-size: 20px;
       }
       /* Fact-family cards: two columns of smaller sums. */
       & .tower-family {
@@ -67,18 +64,6 @@
       & .tower-answers {
         margin-bottom: 4px;
       }
-      /* The plot the four sums are about has to stay in sight above them: the
-         title goes, since the guide asks the same, and nothing is padded. */
-      &:has(.field-equations) > .field-prompt {
-        display: none;
-      }
-      & .field-answers .answer {
-        padding-block: 2px;
-      }
-      & :is(.field-equations > .primary, .field-next) {
-        margin-top: 4px;
-        padding-block: 11px;
-      }
       /* Prompt lines: tight margins, sizes unchanged. */
       & :is(.question-intro, .field-tip) {
         margin-bottom: 2px;
@@ -101,18 +86,6 @@
         .city-actions,
         .tower-hint-button
       ) {
-      display: none;
-    }
-    /* In the field the sums stay, because their colours tell which two were
-       right, and so does the button that turns the plot: the guide asks for it. */
-    .level-layer
-      .field-panel:not(.field-panel--done):has(> .field-next:not([hidden]))
-      :is(.field-pad, .field-equations > .primary) {
-      display: none;
-    }
-    /* Over the four sums the tip only repeats the title and the Check button.
-       While planting it is the one place that tells of the stake and the basket. */
-    .level-layer .field-panel:has(.field-equations) .field-tip {
       display: none;
     }
     /* The step just finished keeps its question even here; only older steps

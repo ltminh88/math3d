@@ -1,6 +1,7 @@
 // The field asks which two sums fit the plot, and after the answer the guide asks the child to turn
-// it: on a low phone held upright every plant has to stay in sight above the panel for that, with
-// every hint and remark open, and the button that turns the plot has to stay as well.
+// it: on a low phone held upright every plant has to stay in sight above the panel for that, turned
+// or not, with every hint and remark open, and the button that turns the plot has to stay as well.
+// The panel gives up the question there, so the guide has to ask it, in the first round too.
 import { type Page, test } from '@playwright/test';
 import { startPlaying } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
@@ -24,13 +25,8 @@ const state = (page: Page) => page.evaluate(() => window.__field?.state());
 const phaseIs = (page: Page, phase: string) =>
   expect.poll(async () => (await state(page))?.phase).toBe(phase);
 
-/** Plants the first plot and answers it, which opens the round with the four sums. */
-async function openSums(page: Page): Promise<void> {
-  await startPlaying(page);
-  await page.evaluate(() => {
-    window.__game?.seedProgress({ bridgeComplete: true, completedLevels: [] });
-    window.__game?.enterLevel('field' as never);
-  });
+/** Plants the first plot and answers it, which opens a round with the four sums. */
+async function plantAndAnswer(page: Page): Promise<void> {
   await phaseIs(page, 'planting');
   await expect(async () => {
     const [row] = await page.evaluate(() => window.__field?.openRows() ?? []);
@@ -42,6 +38,17 @@ async function openSums(page: Page): Promise<void> {
     await page.locator('.field-pad').getByRole('button', { name: digit, exact: true }).tap();
   await page.locator('.field-pad .kit-pad__key--ok').tap();
   await page.locator('.field-next').tap();
+}
+
+/** The second round of the first stage asks for two sums, and so does the first of the second. */
+async function openSums(page: Page, stage: number): Promise<void> {
+  await startPlaying(page);
+  await page.evaluate(async (again) => {
+    window.__game?.seedProgress({ bridgeComplete: true, completedLevels: again ? ['field'] : [] });
+    if (again) await window.__game?.seedStageProgress('field', [2]);
+    window.__game?.enterLevel('field' as never);
+  }, stage > 1);
+  if (stage === 1) await plantAndAnswer(page);
   await expect(page.locator('.field-equations')).toBeVisible();
   expect((await state(page))?.type).toBe('equations');
 }
@@ -72,46 +79,95 @@ const plotIn = (page: Page) =>
     return { hidden: plants.length - seen.length, all: plants.length };
   });
 
-test('every plant is in sight while the sums are asked, hinted at, missed and solved', async ({
-  page,
-}) => {
-  await openSums(page);
-  const found: string[] = [];
-  const look = async (when: string): Promise<void> => {
+/** Numbers beside the rows that lie on each other. */
+const numbersOnEachOther = (page: Page) =>
+  page.evaluate(() => {
+    const numbers = [...document.querySelectorAll('.field-label--skip')].map((node) => ({
+      text: node.textContent,
+      box: node.getBoundingClientRect(),
+    }));
+    return numbers.flatMap((a, i) =>
+      numbers.slice(i + 1).flatMap((b) => {
+        const wide = Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left);
+        const high = Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top);
+        return wide > 1 && high > 1 ? [`${a.text} and ${b.text}`] : [];
+      }),
+    );
+  });
+
+/** Turns the plot by a quarter and waits until it lies still. */
+async function turnPlot(page: Page): Promise<void> {
+  const rows = (await state(page))?.rows;
+  await page.locator('.field-tools button').first().tap();
+  await expect.poll(async () => (await state(page))?.rows).not.toBe(rows);
+  const corner = () =>
+    page.evaluate(() => JSON.stringify(window.__field?.point(window.__field.cellId(0, 0))));
+  let last = '';
+  await expect
+    .poll(async () => {
+      const before = last;
+      last = await corner();
+      return last === before;
+    })
+    .toBe(true);
+}
+
+for (const [stage, name] of [
+  [1, 'the second round of a run'],
+  [2, 'the first round of a run'],
+] as const)
+  test(`${name}: every plant is in sight while the sums are asked, hinted at, missed and solved`, async ({
+    page,
+  }) => {
+    await openSums(page, stage);
+    const found: string[] = [];
+    const look = async (when: string): Promise<void> => {
+      for (const frame of FRAMES) {
+        await page.setViewportSize(frame);
+        // The canvas takes its new size in one frame, the plot its new place in the next.
+        await page.evaluate(
+          () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+        );
+        const { hidden, all } = await plotIn(page);
+        expect(all).toBeGreaterThan(3);
+        const at = `${frame.width}x${frame.height} ${when}`;
+        if (hidden > 0) found.push(`${at}: ${hidden} of ${all} plants are hidden`);
+        for (const pair of await numbersOnEachOther(page)) found.push(`${at}: ${pair} overlap`);
+      }
+    };
+    await look('asked');
     for (const frame of FRAMES) {
       await page.setViewportSize(frame);
-      // The canvas takes its new size in one frame, the plot its new place in the next.
-      await page.evaluate(
-        () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
-      );
-      const { hidden, all } = await plotIn(page);
-      expect(all).toBeGreaterThan(3);
-      if (hidden > 0)
-        found.push(`${frame.width}x${frame.height} ${when}: ${hidden} of ${all} plants are hidden`);
+      const question = page
+        .locator('.field-speech, .field-prompt')
+        .filter({ hasText: 'Chọn 2 phép tính đúng với ruộng này', visible: true });
+      await expect(question.first()).toBeInViewport({ ratio: 1 });
     }
-  };
-  await look('asked');
-  const [turn, hint] = [0, 1].map((n) => page.locator('.field-tools button').nth(n));
-  for (const rung of [1, 2, 3]) {
-    await hint?.tap();
-    await look(`hint ${rung}`);
-  }
-  const right = (await state(page))?.correctOptions ?? [];
-  const sums = page.locator('.field-answers .answer');
-  const wrong = (await sums.evaluateAll((all) => all.map((sum) => sum.dataset.option ?? ''))).find(
-    (id) => !right.includes(id),
-  );
-  for (const miss of [1, 2, 3]) {
-    for (const id of [wrong, right[0]])
-      await page.locator(`.field-answers .answer[data-option="${id}"]`).tap();
-    await page.locator('.field-equations > .primary').tap();
-    await look(`miss ${miss}`);
-  }
-  await phaseIs(page, 'solved');
-  for (const frame of FRAMES) {
-    await page.setViewportSize(frame);
-    await expect(turn as NonNullable<typeof turn>).toBeInViewport({ ratio: 1 });
-    for (const sum of await sums.all()) await expect(sum).toBeInViewport({ ratio: 1 });
-  }
-  expect(found).toEqual([]);
-});
+    const [turn, hint] = [0, 1].map((n) => page.locator('.field-tools button').nth(n));
+    for (const rung of [1, 2, 3]) {
+      await hint?.tap();
+      await look(`hint ${rung}`);
+    }
+    const right = (await state(page))?.correctOptions ?? [];
+    const sums = page.locator('.field-answers .answer');
+    const wrong = (
+      await sums.evaluateAll((all) => all.map((sum) => sum.dataset.option ?? ''))
+    ).find((id) => !right.includes(id));
+    for (const miss of [1, 2, 3]) {
+      for (const id of [wrong, right[0]])
+        await page.locator(`.field-answers .answer[data-option="${id}"]`).tap();
+      await page.locator('.field-equations > .primary').tap();
+      await look(`miss ${miss}`);
+      if (miss !== 1) continue;
+      await turnPlot(page);
+      await look('miss 1, turned');
+      await turnPlot(page);
+    }
+    await phaseIs(page, 'solved');
+    for (const frame of FRAMES) {
+      await page.setViewportSize(frame);
+      await expect(turn as NonNullable<typeof turn>).toBeInViewport({ ratio: 1 });
+      for (const sum of await sums.all()) await expect(sum).toBeInViewport({ ratio: 1 });
+    }
+    expect(found).toEqual([]);
+  });

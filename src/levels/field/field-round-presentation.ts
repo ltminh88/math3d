@@ -37,9 +37,7 @@ export function createEquationLabel(
       // Written plants-per-row × rows, the textbook order for "rows of plants".
       const text =
         round.type === 'missing' && !solved
-          ? round.missingFactor === round.rows
-            ? `${round.cols} × ? = ${round.total}`
-            : `? × ${round.rows} = ${round.total}`
+          ? flow.missingEquation(round)
           : `${grid.cols} × ${grid.rows}${suffix}`;
       labels.set(at && shown ? [{ text, at, anchor: 'top' }] : []);
     },
@@ -58,10 +56,17 @@ export function presentBuildRound(hud: FieldHud, round: flow.FieldRound, index: 
   hud.setTools({ rotate: false, hint: false });
 }
 
-/** Opening speech for a round that goes straight to its answer widget. */
+/**
+ * Opening speech for a round that goes straight to its answer widget: the guide asks what the
+ * panel asks. A run opens with the story instead, except over the four sums: on a low phone the
+ * panel leaves their question to the guide, so it follows the story in the same breath.
+ */
 export function presentQuestionRound(hud: FieldHud, round: flow.FieldRound, index: number): void {
-  const prompt = round.type === 'equations' ? 'equationsPrompt' : 'recallPrompt';
-  hud.speak(tf(index === 0 ? 'intro' : prompt));
+  const sums = round.type === 'equations';
+  if (index === 0) hud.speak(tf(sums ? 'introEquations' : 'intro'));
+  else if (round.type === 'missing')
+    hud.speak(tf('missingPrompt', { equation: flow.missingEquation(round) }));
+  else hud.speak(tf(sums ? 'equationsPrompt' : 'recallPrompt'));
 }
 
 /**
