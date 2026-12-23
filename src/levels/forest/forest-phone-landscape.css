@@ -6,9 +6,10 @@
   .level-layer .forest-panel:is([data-kind="share"], [data-kind="pack"]) {
     top: auto;
     max-height: calc(100% - max(12px, env(safe-area-inset-bottom)) - 6px);
-    /* What is said about an answer stands beside the buttons, under the sum. */
-    grid-template-rows: auto auto auto minmax(min-content, 1fr);
-    grid-template-areas: "prompt pad" "question pad" "hint actions" "feedback actions";
+    /* The sum stands beside the buttons. The hint and the remark take the whole width under both:
+       beside the buttons they needed three lines each, and nothing of the clearing was left. */
+    grid-template-rows: repeat(4, auto);
+    grid-template-areas: "prompt pad" "question actions" "hint hint" "feedback feedback";
 
     /* One row of buttons: the longest label takes two lines instead of pushing the hint down. */
     & .forest-actions {
@@ -43,13 +44,11 @@
   }
 }
 
-/* The smallest phones: the sum stands beside the buttons, the hint and the remark below both. */
+/* The smallest phones: smaller gaps and a smaller sum, so the six keys keep their size. */
 @media (max-height: 520px) and (max-width: 700px) {
   .level-layer .forest-panel:is([data-kind="share"], [data-kind="pack"]):not(.answered) {
     column-gap: 8px;
     grid-template-columns: minmax(0, 1fr) 284px;
-    grid-template-rows: repeat(4, auto);
-    grid-template-areas: "prompt pad" "question actions" "hint hint" "feedback feedback";
     & > .kit-pad {
       gap: 4px;
     }
