@@ -41,8 +41,8 @@
     transform: translate(8px, 8px);
   }
   .level-layer svg .ws-ruler-unit {
-    font-size: 12px;
-    transform: translate(-4px, -14px);
+    font-size: 11px;
+    transform: translate(-2px, -46px);
   }
   .level-layer .workshop-ruler svg .ws-ruler-item {
     font-size: 15px;
@@ -103,8 +103,8 @@
     font-size: 17px;
   }
   .level-layer svg .ws-label--cut {
-    font-size: 14px;
-    transform: translateY(20px);
+    font-size: 11px;
+    transform: translate(-8px, 14px);
   }
   .level-layer .workshop-ruler svg .ws-label {
     font-size: 18px;
@@ -124,8 +124,8 @@
     transform: translate(8px, 8px);
   }
   .level-layer svg .ws-ruler-unit {
-    font-size: 12px;
-    transform: translate(-4px, -14px);
+    font-size: 11px;
+    transform: translate(-2px, -46px);
   }
   .level-layer .workshop-ruler svg .ws-ruler-item {
     font-size: 12px;
