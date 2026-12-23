@@ -121,7 +121,7 @@
 }
 
 /* Narrow low phones (360x640): workshop and market compact like the very
-   low sheet — story 16px, question 15px, the typed number still showing
+   low sheet — story and question 16px, the typed number still showing
    on one 24px line — so the tile, fence and clock questions fit without
    shrinking their pictures. Wider or taller frames keep today's sizes. */
 @media (max-height: 700px) and (max-width: 380px) and (max-aspect-ratio: 21 / 20) {
@@ -137,7 +137,7 @@
     }
     & .kit-step__prompt {
       margin-bottom: 0;
-      font-size: 15px;
+      font-size: 16px;
       line-height: 1.3;
     }
     & .kit-step--done {

@@ -71,7 +71,7 @@ test('a finished step keeps its question on a tall phone', async ({ page }) => {
         };
       }
     ).__levelSweep;
-    const steps = hook?.present('meas-area-rect', 1, 2) ?? [];
+    const steps = hook?.present('meas-ruler-read', 1, 2) ?? [];
     const row = document.querySelector('.workshop-panel .kit-step:last-child');
     if (steps[0]?.kind === 'choice') {
       row?.querySelectorAll<HTMLElement>('.kit-choices button')[steps[0].index ?? 0]?.click();
