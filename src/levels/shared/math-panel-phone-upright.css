@@ -73,12 +73,10 @@
       .field-eyebrow) {
       display: none;
     }
-    & button {
-      min-height: 44px;
-    }
-    & :is(.workshop-card-host, .market-card, .garden-card, .cave-card, .valley-card) {
-      margin-top: 2px;
-    }
+    /* biome-ignore format: touch floor */
+    & button { min-height: 44px; }
+    /* biome-ignore format: card hosts */
+    & :is(.workshop-card-host, .market-card, .garden-card, .cave-card, .valley-card) { margin-top: 2px; }
     & :is(.kit-step-card, .kit-step-card__steps) {
       gap: 4px;
     }
