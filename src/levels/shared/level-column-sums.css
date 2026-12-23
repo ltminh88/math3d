@@ -90,8 +90,7 @@
       grid-template-areas:
         "kind card"
         "scene card"
-        "hintbtn card"
-        "hint card"
+        "hintbtn hint"
         "feedback next";
       column-gap: 16px;
       align-content: start;

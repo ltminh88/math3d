@@ -20,7 +20,7 @@
     min-height: 640px
   ) and (max-height: 799px) {
   .workshop-panel:has(.workshop-tiles) > .workshop-board-host svg {
-    max-height: calc(100dvh - 430px);
+    max-height: calc(100dvh - 560px);
     width: auto;
     max-width: 100%;
     margin-inline: auto;
@@ -68,7 +68,43 @@
   .garden-panel:has(.feedback.success, .feedback.gentle) > .garden-scene svg,
   .numberfort-panel:has(.numberfort-hint:not([hidden])) > .numberfort-scene svg,
   .numberfort-panel:has(.feedback.success, .feedback.gentle) > .numberfort-scene svg {
-    max-height: calc(100dvh - 430px);
+    max-height: calc(100dvh - 560px);
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+    display: block;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 800px
+  ) and (max-height: 820px) {
+  /* The guide card stops before the old right-hand column. */
+  .level-layer
+  :is(
+    .garden-guide,
+    .numberfort-guide,
+    .cave-guide,
+    .market-guide,
+    .workshop-guide,
+    .valley-guide
+  ) {
+    width: max(220px, calc(100% - 828px));
+  }
+  /* Four answers stand two and two in the narrow column. */
+  .garden-panel .kit-choices,
+  .numberfort-panel .kit-choices,
+  .cave-panel .kit-choices,
+  .market-panel .kit-choices,
+  .workshop-panel .kit-choices,
+  .valley-panel .kit-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .workshop-panel:not(:has(.workshop-tiles)) > .workshop-board-host svg,
+  .market-panel > .market-scene svg {
+    max-height: calc(100dvh - 560px);
     width: auto;
     max-width: 100%;
     margin-inline: auto;
