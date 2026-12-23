@@ -28,3 +28,33 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* A narrower one keeps the sheet, and its title stands in the free strip beside the map: in one
+   line it lay on the market. */
+@media (max-height: 480px) and (max-width: 719px) and (orientation: landscape) {
+  #world-map .map-head {
+    top: 12px;
+    max-width: 190px;
+    padding: 8px 12px;
+  }
+  #world-map .map-head h2 {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  #world-map .map-panel {
+    left: max(var(--gutter), env(safe-area-inset-left));
+  }
+}
+
+/* Title, list and close button stay beside a notch. */
+@media (max-height: 480px) and (orientation: landscape) {
+  #world-map .map-head {
+    left: max(var(--gutter), env(safe-area-inset-left));
+  }
+  #world-map :is(.map-close, .map-panel) {
+    right: max(var(--gutter), env(safe-area-inset-right));
+  }
+  #world-map .map-panel {
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+}
