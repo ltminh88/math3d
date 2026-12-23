@@ -4,6 +4,12 @@ export interface GroundPoint {
   z: number;
 }
 
+/** What a finger is on: the item or zone drawn there (null for neither) and the ground behind it. */
+export interface Touched {
+  picture: string | null;
+  ground: GroundPoint | null;
+}
+
 export type InteractionSource = 'drag' | 'tap' | 'keyboard';
 
 /** Events every scene receives, identical for mouse, touch, pen and keyboard. */

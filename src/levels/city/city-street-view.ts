@@ -125,6 +125,7 @@ export class CityStreetView {
       center: houseZoneCenter(house),
       shape: { kind: 'circle', radius: HOUSE_ZONE_RADIUS },
       accepts: () => true,
+      ignoresSlips: true,
     }));
   }
 

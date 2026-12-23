@@ -1,4 +1,4 @@
-import type { GroundPoint } from './interaction-types';
+import type { GroundPoint, Touched } from './interaction-types';
 
 /** Snap radius must stay generous for small fingers (world units). */
 export const MIN_SNAP_RADIUS = 0.8;
@@ -12,6 +12,8 @@ export interface DropZone {
   center: GroundPoint;
   shape: ZoneShape;
   accepts(itemId: string): boolean;
+  /** A drop here answers at once, so an item that only slipped here was tapped, not dropped. */
+  ignoresSlips?: boolean;
 }
 
 /** Distance from a point to the zone's area; 0 when the point is inside. */
@@ -52,4 +54,18 @@ export function findSnapZone(
     }
   }
   return best;
+}
+
+/**
+ * The accepting zone a finger means. The ground behind a picture has nothing to do with it (behind
+ * a roof it is far away), so the ground only counts where nothing is drawn.
+ */
+export function findTouchedZone(
+  zones: readonly DropZone[],
+  { picture, ground }: Touched,
+  itemId: string,
+  snapRadius?: number,
+): DropZone | null {
+  if (picture !== null) return zones.find((z) => z.id === picture && z.accepts(itemId)) ?? null;
+  return ground && findSnapZone(zones, ground, itemId, snapRadius);
 }
