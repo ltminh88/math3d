@@ -9,6 +9,7 @@
     right: 12px;
     bottom: max(12px, env(safe-area-inset-bottom));
     max-height: calc(100% - 164px);
+    padding-block: 8px;
     & > * {
       flex: none;
     }
