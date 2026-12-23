@@ -61,6 +61,7 @@ function measureSumInPage(level: string): SweepMeasure {
     flatPictures: 0,
     overlaps: 0,
     brokenAnswers: 0,
+    escapedPictureParts: 0,
   };
 }
 

@@ -75,6 +75,9 @@ const bad = (r: SweepRecord): boolean =>
   r.smallButtons > 0 ||
   r.clipped > 0 ||
   r.covered > 0 ||
+  r.flatPictures > 0 ||
+  r.brokenAnswers > 0 ||
+  r.escapedPictureParts > 0 ||
   r.hintInSight === false ||
   r.nextInSight === false ||
   r.state.startsWith('present-error');
@@ -88,7 +91,7 @@ for (const lang of ['vi', 'en'])
         failures.push(
           `${where} ${r.label} ${r.state}: scroll ${r.scrollY}/${r.scrollX} ` +
             `smallButtons ${r.smallButtons} clipped ${r.clipped} covered ${r.covered} ` +
-            `hint ${r.hintInSight} next ${r.nextInSight} ${r.sample}`,
+            `hint ${r.hintInSight} next ${r.nextInSight} flat ${r.flatPictures} broken ${r.brokenAnswers} escaped ${r.escapedPictureParts} ${r.sample}`,
         );
     };
     await boot(page, lang);

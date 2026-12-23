@@ -26,6 +26,8 @@ export interface SweepMeasure {
   overlaps: number;
   /** Long answers (a time in words, a sum) that break in two lines. */
   brokenAnswers: number;
+  /** Parts of a picture drawn outside the picture's own box. */
+  escapedPictureParts: number;
 }
 
 export interface SweepRecord extends SweepMeasure {
@@ -56,6 +58,7 @@ export function measurePanelInPage(level: string): SweepMeasure {
     flatPictures: 0,
     overlaps: 0,
     brokenAnswers: 0,
+    escapedPictureParts: 0,
   };
   if (!panel) return empty;
   const visible = (el: Element): DOMRect | null => {
@@ -205,6 +208,26 @@ export function measurePanelInPage(level: string): SweepMeasure {
   };
   countCrossings(boxes);
   countCrossings(cards);
+  let escapedPictureParts = 0;
+  for (const svg of panel.querySelectorAll('svg')) {
+    if (!svg.checkVisibility()) continue;
+    const box = svg.getBoundingClientRect();
+    if (box.width === 0 || box.height === 0) continue;
+    for (const part of svg.querySelectorAll('text, path, rect, circle, line, polygon, image')) {
+      if (part.closest('defs, clipPath') || !part.checkVisibility()) continue;
+      const r = part.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) continue;
+      if (
+        r.left < box.left - 2 ||
+        r.right > box.right + 2 ||
+        r.top < box.top - 2 ||
+        r.bottom > box.bottom + 2
+      ) {
+        escapedPictureParts += 1;
+        note('escaped', part);
+      }
+    }
+  }
   let brokenAnswers = 0;
   for (const answer of panel.querySelectorAll('.kit-choices--long button')) {
     const range = document.createRange();
@@ -238,6 +261,7 @@ export function measurePanelInPage(level: string): SweepMeasure {
     flatPictures,
     overlaps,
     brokenAnswers,
+    escapedPictureParts,
   };
 }
 

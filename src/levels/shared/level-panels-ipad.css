@@ -22,6 +22,9 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 16px;
+    /* Empty rows (no pots, no hint yet, no feedback) must not hold the panel
+       open: the inherited row gap left 100-200 px of blank panel. */
+    row-gap: 6px;
     align-content: start;
     overflow-y: auto;
   }
@@ -115,6 +118,22 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+  }
+  /* A long answer keeps its line: the answers stack, each with the whole
+     column width, instead of breaking in two or spilling sideways. */
+  .garden-panel .kit-choices--long,
+  .numberfort-panel .kit-choices--long,
+  .cave-panel .kit-choices--long,
+  .market-panel .kit-choices--long,
+  .workshop-panel .kit-choices--long {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .garden-panel .kit-choices--long button,
+  .numberfort-panel .kit-choices--long button,
+  .cave-panel .kit-choices--long button,
+  .market-panel .kit-choices--long button,
+  .workshop-panel .kit-choices--long button {
+    white-space: nowrap;
   }
   .cave-panel .kit-choices:has(> :nth-child(5)) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
