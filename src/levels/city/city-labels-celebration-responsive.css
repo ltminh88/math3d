@@ -1,4 +1,4 @@
-/* Forest level: count chips, celebration card and the narrow-screen layout. */
+/* City level: the chips over the street, the celebration card and the narrow-screen layout. */
 .level-layer > .city-labels {
   position: absolute;
   inset: 0;
@@ -37,6 +37,19 @@
 }
 .city-chip--band-b {
   background: #9ad9f0;
+}
+/* On phones a floor is 10-20 px high, and the two parts of one stand next to each other under a
+   building that is narrower than they are. */
+@media (max-height: 520px), (max-width: 700px) {
+  .city-chip:not(.city-chip--house) {
+    padding-inline: 7px;
+    font-size: 14px;
+  }
+  .city-chip--floor.city-chip--floor {
+    padding: 0 6px;
+    font-size: 13px;
+    line-height: 1.25;
+  }
 }
 .city-done {
   position: absolute;
@@ -88,9 +101,6 @@
   .city-equation {
     margin: 2px 0 6px;
     font-size: 32px;
-  }
-  .city-panel .kit-pad {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .city-panel .kit-pad__key {
     min-height: 44px;
@@ -159,18 +169,6 @@
     max-height: calc(100% - 20px);
     overflow: auto;
     padding: 12px 16px;
-  }
-}
-
-/* On every screen lower than this the panel lies along the bottom: two rows of keys leave the street
-   in sight, and a solved round needs neither its keys nor its light and hint buttons. Phones held
-   sideways have rules of their own (city-phone-landscape.css). */
-@media (min-height: 521px) and (max-height: 799px) {
-  .city-panel .kit-pad {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .city-panel.answered :is(.city-pad-slot, .city-actions) {
-    display: none;
   }
 }
 

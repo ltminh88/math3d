@@ -1,20 +1,36 @@
-// Camera over the street. VLM's line covers the top and the answer panel part of the canvas
-// (right side on wide or short screens, bottom on narrow ones), so the view is shifted into the free area and pulled back
-// until the round's subject (the street, or the building) fits there. Phase 25b: the zoom factor
-// scales that auto-fit distance (0.6×–1.6×); the free-area shift is untouched by zooming.
+// Camera over the street. The cards cover part of the canvas, so the view is shifted into the room
+// they leave and pulled back until the round's subject (the street, or the building) fits there
+// together with its chips, which are as large on every screen. The zoom factor scales that auto-fit
+// distance (0.6×–1.6×); the shift is untouched by zooming.
 import { PerspectiveCamera, Vector3 } from 'three';
 import { clampZoomFactor } from '../shared/level-zoom';
+import type { Margins, Subject } from '../shared/room-between-cards';
+import {
+  BUILDING_DEPTH,
+  BUILDING_Z,
+  FACADE_Z,
+  HOUSE_SCALE,
+  HOUSE_X,
+  HOUSE_Z,
+  PARCEL_Z,
+} from './city-layout';
 
 const FOV = 40;
+const TAN_HALF = Math.tan((FOV * Math.PI) / 360);
 const DIRECTION = new Vector3(0, 0.5, 1).normalize();
 const MIN_DISTANCE = 12;
+/** The subject is never fitted into less than this, however little the cards leave (CSS px). */
+const LEAST_ROOM = 40;
+/** About how far the camera stands on a phone: how large the subject is when a room is chosen. */
+const USUAL_DISTANCE = 30;
 
 export interface CityFrame {
-  /** Point looked at (centre of the subject). */
-  target: Vector3;
-  /** Half-width and half-height (world units) that must stay visible. */
-  halfWidth: number;
-  halfHeight: number;
+  /** Point looked at. */
+  readonly target: Vector3;
+  /** The outermost points of what must stay visible, right half only: both halves are alike. */
+  readonly corners: readonly Vector3[];
+  /** Room for the chips around it, CSS px. */
+  readonly labels: Margins;
 }
 
 export interface FreeArea {
@@ -23,20 +39,70 @@ export interface FreeArea {
   coverTop: number;
   coverRight: number;
   coverBottom: number;
+  coverLeft?: number;
 }
 
-/** The four houses with their numbers, the parcels and the road. */
+/** Half the roof of a street house, which is wider than its walls (world units). */
+const ROOF = 2.2 * HOUSE_SCALE;
+
+/** The four houses under their numbers, the parcels and the figures on the road. */
 export const STREET_FRAME: CityFrame = {
   target: new Vector3(0, 1.3, 1.6),
-  halfWidth: 9.4,
-  halfHeight: 3.4,
+  corners: [
+    new Vector3(Math.max(...HOUSE_X) + ROOF, 2.5 * HOUSE_SCALE, HOUSE_Z + ROOF),
+    new Vector3(0, 3.9, HOUSE_Z + 1),
+    new Vector3(0, 0, PARCEL_Z + 0.8),
+  ],
+  // A number is 37 px high.
+  labels: { left: 4, top: 40, right: 4, bottom: 4 },
 };
 
-export function buildingFrame(width: number, height: number): CityFrame {
+/** Which chips the hints have hung on the building. */
+export interface BuildingChips {
+  /** The windows counted so far, right of every floor. */
+  readonly totals: boolean;
+  /** The two parts of a floor, under it. */
+  readonly bands: boolean;
+}
+
+export function buildingFrame(
+  width: number,
+  height: number,
+  { totals, bands }: BuildingChips = { totals: false, bands: false },
+): CityFrame {
+  const roof = width / 2 + 0.15;
+  // Two columns of totals, or "4 cửa sổ" under the last window of a floor, which is narrower.
+  const right = totals ? 72 : bands ? 60 : 8;
   return {
     target: new Vector3(0, height / 2 + 0.6, 0),
-    halfWidth: Math.max(5.5, width / 2 + 2),
-    halfHeight: height / 2 + 2.2,
+    corners: [
+      new Vector3(roof, height, FACADE_Z + 0.15),
+      new Vector3(roof, height, BUILDING_Z - BUILDING_DEPTH / 2 - 0.15),
+      new Vector3(roof, 0, FACADE_Z + 0.6),
+    ],
+    labels: { left: 8, top: 6, right, bottom: bands ? 34 : 6 },
+  };
+}
+
+interface Extent {
+  /** Half the width, and how far the subject reaches over and under the point looked at. */
+  readonly half: number;
+  readonly over: number;
+  readonly under: number;
+}
+
+/** How large `frame` looks from `distance`, in world units at the point looked at. */
+function extentOf({ target, corners }: CityFrame, distance: number): Extent {
+  const seen = corners.map((corner) => {
+    const [y, z] = [corner.y - target.y, corner.z - target.z];
+    const nearer = y * DIRECTION.y + z * DIRECTION.z;
+    const larger = distance / (distance - nearer);
+    return { x: corner.x * larger, y: (y * DIRECTION.z - z * DIRECTION.y) * larger };
+  });
+  return {
+    half: Math.max(...seen.map(({ x }) => x)),
+    over: Math.max(...seen.map(({ y }) => y)),
+    under: Math.max(...seen.map(({ y }) => -y)),
   };
 }
 
@@ -49,6 +115,12 @@ export class CityCamera {
   /** Current zoom factor (1 = the auto-fit distance). */
   get zoomFactor(): number {
     return this.zoomFactorValue;
+  }
+
+  /** What has to fit into the free area. */
+  get subject(): Subject {
+    const { half, over, under } = extentOf(this.frame, USUAL_DISTANCE);
+    return { width: 2 * half, height: over + under, labels: this.frame.labels };
   }
 
   /** Scales the auto-fit distance, clamped to 0.6×–1.6×. */
@@ -73,22 +145,31 @@ export class CityCamera {
   }
 
   private apply(): void {
-    const { width, height, coverTop, coverRight, coverBottom } = this.area;
+    const { width, height, coverTop, coverRight, coverBottom, coverLeft = 0 } = this.area;
+    const { target, labels } = this.frame;
     const w = Math.max(1, width);
     const h = Math.max(1, height);
-    const freeW = Math.max(w * 0.35, w - coverRight);
-    const freeH = Math.max(h * 0.2, h - coverBottom - coverTop);
+    const left = coverLeft + labels.left;
+    const top = coverTop + labels.top;
+    const freeW = Math.max(LEAST_ROOM, w - left - coverRight - labels.right);
+    const freeH = Math.max(LEAST_ROOM, h - top - coverBottom - labels.bottom);
+    let distance = USUAL_DISTANCE;
+    let extent = extentOf(this.frame, distance);
+    // Nearer things look larger, so what has to fit depends on the distance itself.
+    for (let i = 0; i < 5; i++) {
+      const perUnit = Math.min(freeW / (2 * extent.half), freeH / (extent.over + extent.under));
+      distance = Math.max(MIN_DISTANCE, h / (2 * TAN_HALF * perUnit));
+      extent = extentOf(this.frame, distance);
+    }
     const camera = this.camera;
     camera.aspect = w / h;
-    const tanHalf = Math.tan((FOV * Math.PI) / 360);
-    const fitWidth = this.frame.halfWidth / (tanHalf * camera.aspect * (freeW / w));
-    const fitHeight = this.frame.halfHeight / (tanHalf * (freeH / h));
-    const distance = Math.max(MIN_DISTANCE, fitWidth, fitHeight) * this.zoomFactorValue;
-    camera.position.copy(this.frame.target).addScaledVector(DIRECTION, distance);
-    camera.lookAt(this.frame.target);
-    // Centre of the view = centre of the uncovered part of the canvas (below VLM's line).
-    const top = Math.min(coverTop, h - freeH);
-    camera.setViewOffset(w, h, (w - freeW) / 2, h / 2 - (top + freeH / 2), w, h);
+    camera.position.copy(target).addScaledVector(DIRECTION, distance * this.zoomFactorValue);
+    camera.lookAt(target);
+    // The middle of what has to be seen = the middle of the free area.
+    const perUnit = h / (2 * TAN_HALF * distance);
+    const targetX = left + freeW / 2;
+    const targetY = top + freeH / 2 + ((extent.over - extent.under) / 2) * perUnit;
+    camera.setViewOffset(w, h, w / 2 - targetX, h / 2 - targetY, w, h);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
   }

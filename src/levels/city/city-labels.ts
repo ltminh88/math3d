@@ -2,23 +2,15 @@
 // floor totals (hint 3) and the 5 + rest bands (hint 2). DOM text stays crisp and costs no draw
 // calls; screen readers get the same text through the panel, so the chips are aria-hidden.
 import { type Camera, Vector3 } from 'three';
-
-export interface CityLabel {
-  readonly x: number;
-  readonly y: number;
-  readonly z: number;
-  readonly text: string;
-  /** Extra class (`city-chip--house`, `--parcel`, `--floor`, `--band-a`, `--band-b`). */
-  readonly kind: string;
-  /** Data attribute for the e2e specs (house index, parcel index, floor). */
-  readonly id?: string;
-}
+import { type CityLabel, placeChips, type Size } from './city-chip-places';
 
 const projected = new Vector3();
 
 export class CityLabels {
   readonly root = document.createElement('div');
   private labels: readonly CityLabel[] = [];
+  /** Measured once: a chip keeps its size until its text or the screen changes. */
+  private sizes: readonly Size[] | undefined;
   private width = 1;
   private height = 1;
   private camera: Camera | undefined;
@@ -32,10 +24,12 @@ export class CityLabels {
   setSize(width: number, height: number): void {
     this.width = Math.max(1, width);
     this.height = Math.max(1, height);
+    this.sizes = undefined;
   }
 
   set(labels: readonly CityLabel[]): void {
     this.labels = labels;
+    this.sizes = undefined;
     this.root.replaceChildren(
       ...labels.map((label) => {
         const chip = document.createElement('span');
@@ -52,13 +46,18 @@ export class CityLabels {
   place(camera: Camera): void {
     this.camera = camera;
     camera.updateMatrixWorld();
-    this.labels.forEach((label, i) => {
-      const chip = this.root.children[i] as HTMLElement | undefined;
-      if (!chip) return;
-      projected.set(label.x, label.y, label.z).project(camera);
-      const x = ((projected.x + 1) / 2) * this.width;
-      const y = ((1 - projected.y) / 2) * this.height;
-      chip.style.transform = `translate(-50%, -100%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    const chips = [...this.root.children] as HTMLElement[];
+    this.sizes ??= chips.map((chip) => ({ width: chip.offsetWidth, height: chip.offsetHeight }));
+    const spots = placeChips(this.labels, this.sizes, ({ x, y, z }) => {
+      projected.set(x, y, z).project(camera);
+      return {
+        x: ((projected.x + 1) / 2) * this.width,
+        y: ((1 - projected.y) / 2) * this.height,
+      };
+    });
+    spots.forEach(({ x, y }, i) => {
+      const chip = chips[i];
+      if (chip) chip.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     });
   }
 

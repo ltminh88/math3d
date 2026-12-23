@@ -2,7 +2,7 @@
 // out in the scene, so it has to stay in sight on every screen: the cards are measured instead of
 // guessed, for a new round, a turned screen, and a panel that grows with a hint or a remark.
 import type { LevelContext } from '../shared/level-types';
-import { type Room, roomBetweenCards } from '../shared/room-between-cards';
+import { type Room, roomInLevel } from '../shared/room-between-cards';
 import type { ForestCamera } from './forest-camera';
 import type { ForestCountLabels } from './forest-count-labels';
 import type { ForestPanel } from './forest-panel';
@@ -28,11 +28,7 @@ export function frameForest(
 
   const room = (): Room => {
     if (panel.panel.hidden) return WHOLE_CANVAS;
-    const cards = [panel.panel, panel.guide, panel.progress].concat(
-      ...ctx.ui.querySelectorAll<HTMLElement>('.level-leave, .level-zoom'),
-    );
-    const shown = cards.map((card) => card.getBoundingClientRect()).filter((box) => box.height > 0);
-    const left = roomBetweenCards(ctx.canvas.getBoundingClientRect(), shown, view.subject);
+    const left = roomInLevel(ctx, [panel.panel, panel.guide, panel.progress], view.subject);
     return left.scale < BACKDROP_SCALE ? WHOLE_CANVAS : left;
   };
   const take = ({ coverLeft, coverTop, coverRight, coverBottom }: Room): void => {

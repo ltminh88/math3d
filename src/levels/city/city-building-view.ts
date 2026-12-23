@@ -12,7 +12,7 @@ import {
   MeshStandardMaterial,
 } from 'three';
 import type { Pickable } from '../../core/input/raycast-picker';
-import type { CityLabel } from './city-labels';
+import type { CityLabel } from './city-chip-places';
 import {
   BUILDING_DEPTH,
   BUILDING_Z,
@@ -158,29 +158,28 @@ export class CityBuildingView {
 
   /** Band chips (hint 2) under the building, totals per floor (hint 3) on its right. */
   labels(steps: readonly string[], bandTexts: readonly [string, string] | null): CityLabel[] {
-    const right = this.width / 2 + 0.7;
-    const floors = steps.map((text, f) => ({
-      x: right,
-      y: floorY(f) + 0.3,
-      z: FACADE_Z,
-      text,
-      kind: 'floor',
-      id: floorId(f),
-    }));
+    const right = this.width / 2 + 0.3;
+    const floors = steps.map(
+      (text, f): CityLabel => ({
+        x: right,
+        y: floorY(f),
+        z: FACADE_Z,
+        text,
+        kind: 'floor',
+        id: floorId(f),
+        side: 'right',
+      }),
+    );
     if (!bandTexts || !this.bands) return floors;
     const edge = windowX(this.bands.first, this.perFloor) - 0.4;
     const half = this.width / 2;
-    const band = (x: number, text: string, kind: string) => ({
-      x,
-      y: 0.15,
-      z: FACADE_Z + 0.6,
-      text,
-      kind,
-    });
+    // Each stands under its own windows; where the building is small, the two meet at the edge.
+    const at = { y: 0, z: FACADE_Z + 0.5, side: 'under' } as const;
+    const [first, rest] = bandTexts;
     return [
       ...floors,
-      band((edge - half) / 2, bandTexts[0], 'band-a'),
-      band((edge + half) / 2, bandTexts[1], 'band-b'),
+      { ...at, x: (edge - half) / 2, text: first, kind: 'band-a', endsAt: edge },
+      { ...at, x: (edge + half) / 2, text: rest, kind: 'band-b', startsAt: edge },
     ];
   }
 
