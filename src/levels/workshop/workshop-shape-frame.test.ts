@@ -21,15 +21,15 @@ const SHAPES: [string, GeoScene][] = [
   ['a quadrilateral', polygon(4)],
 ];
 
-/** Half the height of a side's label (15 px bold), and how far a gate pushes its label down. */
-const HALF_TEXT = 9;
+/** How far a side's label reaches from its middle, and how far a gate pushes its label down. */
+const LABEL = { above: 11, below: 9 };
 const GATE_DROP = 8;
 
 describe('the frame of a workshop shape', () => {
   it.each(SHAPES)('leaves no empty band above or below %s', (_, scene) => {
     const { corners, height } = shapeOutline(scene);
     const ys = corners.map(([, y]) => y);
-    expect(Math.min(...ys)).toBeLessThanOrEqual(24);
+    expect(Math.min(...ys)).toBeLessThanOrEqual(27);
     expect(height - Math.max(...ys)).toBeLessThanOrEqual(32);
   });
 
@@ -37,8 +37,8 @@ describe('the frame of a workshop shape', () => {
     const outline = shapeOutline(scene);
     outline.corners.forEach((_corner, side) => {
       const [x, y] = sideLabelPoint(outline, side);
-      expect(y - HALF_TEXT).toBeGreaterThanOrEqual(0);
-      expect(y + HALF_TEXT + GATE_DROP).toBeLessThanOrEqual(outline.height);
+      expect(y - LABEL.above).toBeGreaterThanOrEqual(0);
+      expect(y + LABEL.below + GATE_DROP).toBeLessThanOrEqual(outline.height);
       expect(x).toBeGreaterThan(24);
       expect(x).toBeLessThan(outline.width - 24);
     });

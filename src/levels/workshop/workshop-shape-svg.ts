@@ -40,7 +40,7 @@ const RECT_MAX = { w: 196, h: 96 };
 const RECT_LEAST_H = 40;
 // Above and below a shape only its labels need room. The frame ends there: any empty band makes
 // the whole picture, numbers included, smaller wherever the height is short.
-const ROOM_ABOVE = 24;
+const ROOM_ABOVE = 27;
 /** More than above: a gate pushes its side's label down (the practice dialog's fence). */
 const ROOM_BELOW = 32;
 
@@ -65,10 +65,10 @@ const TRIANGLE: Pt[] = [
   [150, 10],
 ];
 const QUAD: Pt[] = [
-  [56, 134],
-  [254, 146],
-  [232, 28],
-  [84, 24],
+  [56, 137],
+  [254, 149],
+  [232, 31],
+  [84, 27],
 ];
 
 const framed = (corners: readonly Pt[]): ShapeOutline => ({
