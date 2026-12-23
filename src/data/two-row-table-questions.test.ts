@@ -36,4 +36,27 @@ describe('reading a table with two weeks', () => {
     expect([...stories(3)]).toEqual(['tableStoryJoin']);
     expect([...stories(1)]).toEqual(['tableStoryLikes']);
   });
+
+  it('the savings of two weeks are told as two weeks, one row of them as one week', () => {
+    const told = new Map<number, Set<string>>();
+    for (const skillId of ['table-read', 'table-sums'] as const)
+      for (const tier of [1, 2, 3] as SkillTier[])
+        for (let seed = 1; seed <= 200; seed++) {
+          const item = dataItemForSkill(skillId, mulberry32(seed), tier);
+          const table = tableOf(item);
+          if (groupOfHeaders(table.headers) !== 'savings') continue;
+          const rows = table.rows.length;
+          told.set(rows, (told.get(rows) ?? new Set()).add(renderDataPrompt(item.story)));
+        }
+    expect([...(told.get(1) ?? [])]).toEqual([
+      'Bảng ghi số tiền các bạn tiết kiệm được trong tuần (đơn vị: nghìn đồng).',
+    ]);
+    expect([...(told.get(2) ?? [])]).toEqual([
+      'Bảng ghi số tiền các bạn tiết kiệm được trong hai tuần (đơn vị: nghìn đồng).',
+    ]);
+    setLanguage('en');
+    expect(renderDataPrompt({ key: 'tableStorySavingsWeeks' })).toBe(
+      'The table shows how much money each friend saved in two weeks (unit: thousand dong).',
+    );
+  });
 });

@@ -10,17 +10,6 @@ import { itemForSkill } from '../../practice/item-for-skill';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import { reasoningHint } from './reasoning-round-hints';
 
-// Sentences an older test pins word for word; they stay until that test is
-// changed by whoever owns it, so this sweep names them instead of failing.
-const PINNED = new Set([
-  'Vẽ sơ đồ đoạn thẳng nhé. Mỗi bạn là một đoạn. Gấp mấy lần thì vẽ bấy nhiêu đoạn bằng nhau.',
-  'Vẽ sơ đồ đoạn thẳng nhé: mỗi số là một đoạn, số lớn thì đoạn dài. Đoạn dài gồm mấy đoạn bằng đoạn ngắn?',
-  'Draw a bar model: each number is a bar, and the bigger number gets the longer bar.',
-  'Draw a bar model: each number is a bar, and the bigger number gets the longer bar. How many small bars make the big bar?',
-  'Tìm số của bạn thứ hai trước, bằng phép chia. Sau đó cộng thêm số của bạn thứ nhất.',
-  '“How many times” means dividing the big number by the small one, not subtracting.',
-]);
-
 afterEach(() => setLanguage('vi'));
 
 describe('hint length', () => {
@@ -41,7 +30,7 @@ describe('hint length', () => {
                   reasoningHint(item, rung, step)
                     .split(/\s*(Bước này:|This step:)/)[0]
                     ?.trim() ?? '';
-                if (base.length >= 80 && !PINNED.has(base))
+                if (base.length >= 80)
                   long.add(`${lang} ${id} rung ${rung} (${base.length}): ${base}`);
               }
             });

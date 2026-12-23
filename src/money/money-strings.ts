@@ -79,7 +79,7 @@ const en = {
   item_eraser: 'erasers',
   item_crayon: 'crayons',
   recognizeStory: 'Look at the banknote.',
-  askRecognize: 'How many dong is this banknote?',
+  askRecognize: 'How much is this banknote worth?',
   totalStory: 'Here are some banknotes.',
   askTotal: 'How many dong is that altogether?',
   exchangeStory: 'Exchange 1 {big} dong note for {small} dong notes.',

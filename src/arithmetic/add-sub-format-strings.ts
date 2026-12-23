@@ -15,7 +15,7 @@ export const addSubFormatStrings = {
     askLanding: 'Sau các bước nhảy, bạn dừng ở số nào?',
     barModelPart: '{name} có {a} {item}. Sau khi mua thêm, {nameMid} có tất cả {total} {item}.',
     barModelTotal: '{name} có {a} {item}. {name} mua thêm {b} {item}.',
-    askUnknownBar: 'Thanh nào chưa biết?',
+    askUnknownBar: 'Số nào chưa biết?',
     // The bars are named by role, never by number: a number (or '?') on the
     // label would give the answer away (R103.3).
     barPartHave: 'Phần {name} có',
@@ -41,7 +41,7 @@ export const addSubFormatStrings = {
     // result is also the bug value of another pair in the set (the decoy).
     matchAddSub: 'Nối mỗi phép tính với kết quả của nó.',
     matchAddSubPrompt: 'Chạm một phép tính, rồi chạm kết quả của nó.',
-    askCarry: 'Có nhớ 1 không?',
+    askCarry: 'Ở hàng vừa tính, có nhớ 1 không?',
     askBorrowOnes: 'Hàng đơn vị: {text}. Có phải vay 1 không?',
     askBorrowTens: 'Hàng chục: {text}. Có phải vay 1 không?',
     askBorrowHundreds: 'Hàng trăm: {text}. Có phải vay 1 không?',
@@ -65,7 +65,7 @@ export const addSubFormatStrings = {
     askLanding: 'After the jumps, which number do you land on?',
     barModelPart: '{name} has {a} {item}. After buying more, {nameMid} has {total} {item} in all.',
     barModelTotal: '{name} has {a} {item}. {name} buys {b} more {item}.',
-    askUnknownBar: 'Which bar is unknown?',
+    askUnknownBar: 'Which number is unknown?',
     barPartHave: 'The part {name} has',
     barPartAdded: 'The part bought more',
     barBoth: 'The whole (both parts)',
@@ -83,7 +83,7 @@ export const addSubFormatStrings = {
     // result is also the bug value of another pair in the set (the decoy).
     matchAddSub: 'Match each calculation with its result.',
     matchAddSubPrompt: 'Tap a calculation, then tap its result.',
-    askCarry: 'Do you carry 1?',
+    askCarry: 'In the column you just did, do you carry 1?',
     askBorrowOnes: 'Ones: {text}. Do you borrow 1?',
     askBorrowTens: 'Tens: {text}. Do you borrow 1?',
     askBorrowHundreds: 'Hundreds: {text}. Do you borrow 1?',

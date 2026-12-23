@@ -3,6 +3,7 @@
 // role — the step's own calculation, the first calculation of the problem, or a calculation to
 // do before judging (true/false) or finishing the perimeter (fence). Which expression, and its
 // role on each step, is cave-hint-expression.ts. No rung shows the step's result.
+import type { GeoItem } from '../../geometry/geo-scene-types';
 import { renderGeometryPrompt } from '../../geometry/geometry-strings';
 import { renderMeasurementPrompt } from '../../measurement/measurement-strings';
 import { renderPrompt } from '../../reasoning/reasoning-strings';
@@ -25,8 +26,26 @@ export function firstStepExpression(chamber: CaveChamber, stepIndex = 0): string
   return shown && !shown.fallback ? shown.expr : null;
 }
 
-function rungTwo(cs: CaveStrings, chamber: CaveChamber, ask: string): string {
+const FIX_STEPS: ReadonlySet<string> = new Set(['fixRem', 'fixMore', 'fixTimes', 'fixEq']);
+const STORY_HINTS: Readonly<Record<string, Parameters<CaveStrings>[0]>> = {
+  fenceGate: 'hint2FenceGate',
+  fenceBedGate: 'hint2FencePath',
+  fenceWall: 'hint2FenceWall',
+  fenceBedWall: 'hint2FenceWall',
+  circleD: 'hint2CircleD',
+  circleInSquareS: 'hint2CircleSquare',
+  circleInSquareR: 'hint2CircleSquareR',
+  circleRow: 'hint2CircleRow',
+};
+const STEP_HINTS: Readonly<Record<string, Parameters<CaveStrings>[0]>> = {
+  askCutArea: 'hint2AreaCut',
+  askLeftArea: 'hint2AreaLeft',
+  pickUnit: 'hint2AreaUnit',
+};
+
+function rungTwo(cs: CaveStrings, chamber: CaveChamber, ask: string, stepIndex: number): string {
   const id = chamber.skillId;
+  const stepKey = chamber.steps[stepIndex]?.prompt.key ?? '';
   switch (chamber.format) {
     case 'word':
       return cs('hint2Word', { ask });
@@ -35,14 +54,27 @@ function rungTwo(cs: CaveStrings, chamber: CaveChamber, ask: string): string {
     case 'choose-all':
       return cs('hint2ChooseAll');
     case 'tf-explain':
-      return cs('hint2Tf', { ask });
+      return cs(FIX_STEPS.has(stepKey) ? 'hint2TfFix' : 'hint2Tf', { ask });
     case 'expression':
-      return cs('hint2Expression', { ask });
-    default:
+      return cs(
+        chamber.item.story.key.startsWith('exprStory') ? 'hint2ExpressionStory' : 'hint2Expression',
+        { ask },
+      );
+    default: {
+      // A cut side of 1 keeps the rectangle rule here: rung 3 states the
+      // square rule, and the two rungs must not say the same thing.
+      const scene = (chamber.item as GeoItem).scene;
+      if (stepKey === 'askCutArea' && scene.kind === 'rect' && scene.cut === 1)
+        return cs('hint2Area', { ask });
+      const byStep = STEP_HINTS[stepKey];
+      if (byStep) return cs(byStep, { ask });
+      const byStory = STORY_HINTS[chamber.item.story.key];
+      if (byStory) return cs(byStory, { ask });
       if (id === 'meas-wp-fence') return cs('hint2Fence', { ask });
       if (id === 'meas-area-rect') return cs('hint2Area', { ask });
       if (id === 'geo-radius-diameter') return cs('hint2Circle', { ask });
       return cs('hint2Perimeter', { ask });
+    }
   }
 }
 
@@ -57,7 +89,7 @@ export function caveHintText(
   const render = renderOf(chamber.family);
   const step = chamber.steps[stepIndex];
   const ask = step ? render(step.prompt) : '';
-  if (rung === 2) return rungTwo(cs, chamber, ask);
+  if (rung === 2) return rungTwo(cs, chamber, ask, stepIndex);
   if (step?.kind === 'multi') {
     const wrong = step.options.find((o) => !o.correct);
     return wrong ? cs('hint3Wrong', { label: render(wrong.label) }) : cs('hint3Each');
@@ -71,7 +103,7 @@ export function caveHintText(
     // The cut-off square's own calculation would state its area, and the
     // rung-2 rule names the rectangle: rung 3 states the square rule.
     if (step?.prompt.key === 'askCutArea') return cs('hint3SquareArea', { ask });
-    return rungTwo(cs, chamber, ask);
+    return rungTwo(cs, chamber, ask, stepIndex);
   }
   const lead = shown.rem
     ? 'hint3StepRem'
