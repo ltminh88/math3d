@@ -82,10 +82,16 @@
       ) {
       flex: 0 1 auto;
       min-height: 72px;
+    }
+    /* The market's pictures and, below 800px, the length ladder keep the caps of the
+       compact sheet: the clock and the ladder's unit labels are read from them. */
+    & :is(.numberfort-scene svg, .workshop-svg, .kit-step-card__story svg) {
       max-height: 150px;
     }
-    & .workshop-board .dialog-scene {
-      max-height: 112px;
+    @media (min-height: 800px) {
+      & .workshop-board .dialog-scene {
+        max-height: 112px;
+      }
     }
     &
       :is(
