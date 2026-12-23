@@ -13,9 +13,8 @@ import {
 
 export const STEP_CARD_LEVELS = ['garden', 'cave', 'market', 'numberfort', 'valley', 'workshop'];
 
-/** Column sums and boards of tiles are as tall as their numbers make them: other specs hold them. */
-const TALL_BY_NATURE =
-  /^(?:add-sub-column|(?:add|sub)-[45]digit|meas-area-(?:count|equal)) |^meas-area-(?:square|rect) t1 /;
+/** Column sums are as tall as their numbers make them: other specs hold them. */
+const TALL_BY_NATURE = /^(?:add-sub-column|(?:add|sub)-[45]digit) /;
 
 /**
  * With a hint and a remark open, one more line than on a phone may wrap on the two smallest
