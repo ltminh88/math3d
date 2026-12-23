@@ -1,11 +1,12 @@
 // How a field round is shown and spoken: the equation pinned under the plot, the
 // prompt and speech a round starts with, and the hint rungs applied to the plot.
 // The game keeps the round state and decides when each of these runs.
+import type { HintRung } from '../../learning/hint-ladder';
 import type { QuestionOutcome } from '../../learning/session-recorder';
 import type { LevelContext } from '../shared/level-types';
 import type { AnswerWidget } from './field-answer-widgets';
 import type { FieldDiorama } from './field-diorama-builder';
-import { applyHintPlan, hintPlan, missingHintPlan } from './field-hints';
+import { applyHintPlan, type HintPlan, hintPlan, missingHintPlan } from './field-hints';
 import type { FieldHud } from './field-hud';
 import type { ProjectedLabels } from './field-projected-labels';
 import { showRoundResult } from './field-round-feedback';
@@ -67,6 +68,17 @@ export function presentQuestionRound(hud: FieldHud, round: flow.FieldRound, inde
   hud.speak(index === 0 ? tf('intro', { question }) : question);
 }
 
+/** What a hint rung says and shows over the plot as it lies now: a turn swaps its two numbers. */
+function planFor(
+  rung: HintRung,
+  round: flow.FieldRound,
+  { grid, view }: { grid: PlantingGrid; view: GridView },
+): HintPlan {
+  return round.type === 'missing'
+    ? missingHintPlan(rung, { ...round, rows: grid.rows, cols: grid.cols })
+    : hintPlan(rung, grid, view);
+}
+
 /**
  * Takes the next hint rung and shows it: sound, hint text and plot effects, the
  * plot turn when the rung asks for one, and the hint tool off at the last rung.
@@ -86,16 +98,40 @@ export function showRoundHint(
 ): flow.RoundState {
   const { ctx, view, hud, labels } = parts;
   const next = flow.askHint(state);
-  const plan =
-    next.round.type === 'missing'
-      ? missingHintPlan(next.hint.rung, next.round)
-      : hintPlan(next.hint.rung, grid, view);
+  const plan = planFor(next.hint.rung, next.round, { grid, view });
   ctx.audio.hint();
   hud.speak(roundQuestion(next.round));
   applyHintPlan(plan, { hud, view, labels, announce: ctx.announce });
   if (plan.rotate) void parts.rotate();
   hud.setTools({ rotate: true, hint: next.hint.rung < 4 });
   return next;
+}
+
+/**
+ * A plot that has turned: its label, an open hint and the line for a screen reader tell the rows
+ * and the plants in a row as they lie now. The last hint calls for the turn itself and holds either
+ * way round. A solved plot keeps its sum, an open question gets its numbers beside the rows back.
+ */
+export function presentTurnedPlot(
+  parts: {
+    ctx: LevelContext;
+    view: GridView;
+    hud: FieldHud;
+    labels: ProjectedLabels;
+    equation: ReturnType<typeof createEquationLabel>;
+  },
+  { round, hint: { rung } }: flow.RoundState,
+  grid: PlantingGrid,
+  solved: boolean,
+): void {
+  const { ctx, view, hud, labels, equation } = parts;
+  equation.show(solved ? ` = ${round.total}` : ' = ?', solved);
+  if (rung === 2 || rung === 3) {
+    const { text, skipLabels } = planFor(rung, round, { grid, view });
+    hud.setHint(text);
+    if (!solved && skipLabels.length > 0) labels.set(skipLabels);
+  }
+  ctx.announce(tf('rotated', { rows: grid.rows, cols: grid.cols }));
 }
 
 /**

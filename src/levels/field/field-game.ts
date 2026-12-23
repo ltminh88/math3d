@@ -12,6 +12,7 @@ import {
   presentBuildRound,
   presentQuestionRound,
   presentSolvedRound,
+  presentTurnedPlot,
   showRoundHint,
 } from './field-round-presentation';
 import { createRunTally } from './field-run-tally';
@@ -147,15 +148,14 @@ export function createFieldGame({ ctx, view, hud, labels, diorama, planting }: F
   }
 
   async function rotate(): Promise<void> {
-    if (view.animating || phase === 'planting' || phase === 'done') return;
+    if (view.animating || (phase !== 'answer' && phase !== 'solved')) return;
     const turnOf = serial;
     labels.hide(true);
     await view.rotate();
     if (turnOf !== serial) return; // a new round started or the run ended while the plot turned
     showGrid(model.rotateGrid(grid));
     labels.hide(false);
-    equation.show(phase === 'solved' ? ` = ${state.round.total}` : ' = ?', phase === 'solved');
-    ctx.announce(tf('rotated', { rows: grid.rows, cols: grid.cols }));
+    presentTurnedPlot({ ctx, view, hud, labels, equation }, state, grid, phase === 'solved');
   }
 
   function hint(): void {
