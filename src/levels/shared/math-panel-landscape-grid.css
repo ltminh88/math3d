@@ -115,6 +115,23 @@
     grid-template-rows: repeat(3, auto) minmax(min-content, 1fr) repeat(3, auto);
     grid-template-areas: "title card" "scene card" "feedback card" ". card" "hintbtn card" "hint hint" "next next";
   }
+  /* A remark took up to ten lines of that column. Under answers to choose from, or none left to
+     give, it has the room and the width of the other one. The hint button spans the row that
+     stretches, so with no remark it takes no row of its own. */
+  .level-layer
+  :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel):where(
+    .answered,
+    :has(.kit-verdict, .kit-choices):is(
+      :not(:has(.kit-step--done)),
+      :has([data-steps="1"], [data-steps="2"])
+    )
+  ) {
+    grid-template-rows: repeat(2, auto) minmax(min-content, 1fr) repeat(3, auto);
+    grid-template-areas: "title card" "scene card" "hintbtn card" "hintbtn feedback" "hint hint" "next next";
+    & > :is(.garden-hint-button, .cave-hint-button, .market-hint-button, .numberfort-hint-button) {
+      align-self: end;
+    }
+  }
   .level-layer :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel) > .hint-area {
     margin-top: 2px;
     padding-block: 3px;
@@ -134,5 +151,20 @@
      and its hint. */
   .level-layer .forest-panel {
     grid-template-areas: "prompt pad" "question actions" "hint actions" "feedback next";
+  }
+}
+
+/* With still less height the keys under a question reach the bottom. An open hint stands beside
+   them, above its button, and what is said about a wrong answer runs below both columns. */
+@media (max-height: 360px) and (max-width: 700px) {
+  .level-layer
+    :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel):where(
+      :has(.kit-pad):has(> .hint-area:not([hidden])):not(:has(> .garden-pots:not([hidden])))
+    ) {
+    grid-template-rows: repeat(3, auto) minmax(min-content, 1fr) auto auto;
+    grid-template-areas: "title card" "scene card" "hint card" "hintbtn card" "feedback feedback" "next next";
+    & > :is(.garden-hint-button, .cave-hint-button, .market-hint-button, .numberfort-hint-button) {
+      align-self: end;
+    }
   }
 }

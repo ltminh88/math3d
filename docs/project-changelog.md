@@ -1,5 +1,28 @@
 # Project changelog
 
+## 2026-12-23 — Maths levels fit phones held sideways, the Forest stays in sight
+
+- On a phone held sideways the questions of the garden, cave, market, number fort, valley and
+  workshop no longer scroll in Vietnamese on screens of 667 × 375 and more; the workshop used to
+  scroll by up to 500 px. On the lowest screens, while Safari shows its bars, a few questions with
+  a hint and a remark open still scroll by up to 24 px.
+- The workshop's tile boards are a picture that fits the phone, with squares of about 15 px on the
+  smallest phone held sideways and 20 px or more upright. iPads keep squares of 44 px.
+- Column sums keep their picture on phones, and the number typed in the city is always seen.
+- In the forest the friends, the counts, the baskets and the fruit pile stand in the part of the
+  screen the cards leave free, on phones, on iPads and in low laptop windows. Held sideways the
+  panel used to cover all of it, and on iPads with Safari's bars the line on top hid the friends.
+  On low or narrow screens six to ten baskets stand in one row, and the counts are as large as the
+  distance to the next one allows, so no count covers another.
+- A tap that slips up to 32 px on the glass still counts in the field, the forest and the city.
+  From 10 px on it used to do nothing, or to put a parcel back without choosing it.
+- Sums in the forest and the tower stay on one line on the smallest phones, and the cards around
+  a question no longer lie on each other.
+- Stars earned in a later stage before stage 1 are kept. The LOOK workbook and the extra book
+  open their stages in the main book's order, and such stars used to be lost.
+- A lesson that waits for its first English question is no longer ended by the dialog closed
+  just before it.
+
 ## 2026-12-23 — Even answers, lessons that close cleanly, hints that help
 
 - Answers in the practice dialog stand in even rows as wide as the dialog. Three used to break

@@ -41,14 +41,15 @@ import './math-panel-landscape-grid.css';
 import './math-panel-landscape-picture.css';
 import './math-panel-landscape-sizes.css';
 import './fact-family-landscape.css';
+import './single-sum-landscape-small.css';
 import './level-done-card-compact.css';
 import './math-panel-ipad.css';
 import './level-notch-landscape.css';
 import './ipad-cards-clear-of-buttons.css';
 import './level-cards-phone.css';
+import './math-panel-landscape-low.css';
 import './level-panels-ipad.css';
 import './level-panels-ipad-portrait.css';
-import './level-panels-ipad-tower.css';
 import './level-panels-ipad-cards.css';
 
 /** Reach of a gate from its centre (the player stands ~1.9 in front of the portal). */

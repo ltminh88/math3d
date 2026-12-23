@@ -16,6 +16,8 @@ export type InteractionEvent =
       zoneId: string | null;
       position: GroundPoint | null;
       source: InteractionSource;
+      /** Drag only: the finger never went farther than a slipped tap does. */
+      slipped?: boolean;
     }
   | { type: 'cancel'; itemId: string }
   /** Selection changed through tap or keyboard (itemId null = deselected). */

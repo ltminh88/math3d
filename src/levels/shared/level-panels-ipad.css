@@ -17,8 +17,7 @@
     ),
   .level-layer .cave-panel,
   .level-layer .market-panel:not(:has(.kit-multi)):has(.market-scene:not(:empty)),
-  .level-layer .workshop-panel:not(:has(.workshop-tiles)):has(.workshop-board-host:not(:empty)),
-  .level-layer .forest-panel {
+  .level-layer .workshop-panel:not(:has(.workshop-tiles)):has(.workshop-board-host:not(:empty)) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 16px;
@@ -72,41 +71,18 @@
   .cave-panel > .cave-card {
     grid-area: card;
   }
-  .forest-panel {
-    grid-template-areas:
-      "prompt prompt"
-      "question pad"
-      "actions pad"
-      "feedback pad"
-      "hint pad"
-      "next next";
-  }
-  .forest-panel > .forest-prompt {
-    grid-area: prompt;
-  }
-  .forest-panel > .forest-question {
-    grid-area: question;
-  }
-  .forest-panel > .forest-actions {
-    grid-area: actions;
-  }
-  .forest-panel > .kit-pad {
-    grid-area: pad;
-  }
   .garden-panel > .garden-hint,
   .numberfort-panel > .numberfort-hint,
   .cave-panel > .cave-hint,
   .market-panel > .market-hint,
-  .workshop-panel > .workshop-hint,
-  .forest-panel > .forest-hint {
+  .workshop-panel > .workshop-hint {
     grid-area: hint;
   }
   .garden-panel > .feedback,
   .numberfort-panel > .feedback,
   .cave-panel > .feedback,
   .market-panel > .feedback,
-  .workshop-panel > .feedback,
-  .forest-panel > .feedback {
+  .workshop-panel > .feedback {
     grid-area: feedback;
   }
   .garden-panel > .garden-hint-button,
@@ -119,16 +95,14 @@
   .numberfort-panel > .numberfort-next,
   .cave-panel > .cave-next,
   .market-panel > .market-next,
-  .workshop-panel > .workshop-actions,
-  .forest-panel > .forest-next {
+  .workshop-panel > .workshop-actions {
     grid-area: next;
   }
   .garden-keys,
   .numberfort-keys,
   .cave-keys,
   .market-keys,
-  .workshop-keys,
-  .forest-keys {
+  .workshop-keys {
     display: none;
   }
   /* Answers side by side: a long answer keeps its line, six options take three rows. */
@@ -148,8 +122,7 @@
   .numberfort-panel .kit-pad,
   .cave-panel .kit-pad,
   .market-panel .kit-pad,
-  .workshop-panel .kit-pad,
-  .forest-panel .kit-pad {
+  .workshop-panel .kit-pad {
     grid-template-columns: repeat(6, minmax(44px, 1fr));
     max-width: none;
   }

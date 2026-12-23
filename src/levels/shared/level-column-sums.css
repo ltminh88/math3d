@@ -80,7 +80,9 @@
   /* Landscape iPad and desktop: the sum stands on the left at most 190 px
      tall, the steps and pad on the right, and the whole panel stays under
      330 px so it covers neither the garden nor the guide card. */
-  @media (orientation: landscape) and (min-width: 1000px) {
+  @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+      max-height: 799px
+    ) {
     .level-layer .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]),
     .level-layer .garden-panel:has(> .garden-scene[data-keeps-answers]) {
       display: grid;

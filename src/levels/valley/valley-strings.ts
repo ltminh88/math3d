@@ -84,7 +84,7 @@ const define = (defineFn: typeof defineStrings) =>
     en: {
       title: 'Geometry Valley',
       intro:
-        'The wind blew the shape stones away! Let’s find midpoints, measure circles, try the set square and stack blocks to rebuild the stone garden!',
+        'The wind blew the shape stones away! Find midpoints, measure circles, use the set square and stack blocks to bring them back!',
       round: 'Stone {n}/{total}',
       actMidpoint: 'Tap the stone right in the middle of log AB!',
       actCentre: 'Tap the centre O of the circle!',
