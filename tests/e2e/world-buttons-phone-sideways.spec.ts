@@ -158,7 +158,10 @@ for (const lang of ['vi', 'en'] as const)
         ALL_DONE,
       );
       await page.evaluate(() => window.__game?.teleportToGate('city'));
-      await expect(page.locator('#interact')).toBeVisible();
+      const entry = page.locator('#interact');
+      await expect(entry).toBeVisible();
+      // It rises into its place first, from a little lower: over the toolbar.
+      await expect.poll(() => entry.evaluate((el) => el.getAnimations().length)).toBe(0);
       found.push(...(await look(page, side, 'all done')));
       expect(found, at).toEqual([]);
     });
