@@ -97,3 +97,12 @@
     display: none;
   }
 }
+
+/* The smallest phones: with the button's words on one line, what a tile is worth took three. */
+@media (max-height: 520px) and (max-width: 700px) {
+  .level-layer .workshop-tiles__tools .workshop-place-row {
+    max-width: 84px;
+    padding: 2px 6px;
+    line-height: 1.2;
+  }
+}
