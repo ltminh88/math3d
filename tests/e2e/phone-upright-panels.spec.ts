@@ -24,9 +24,10 @@ type Lang = 'vi' | 'en';
  *  better than smaller letters or a smaller picture, and one more line may wrap than on a Mac,
  *  because Linux draws letters wider. A level that is not named fits everywhere, and a question
  *  just asked always does. */
+const WORKSHOP = { low: 24, lowest: 55 };
 const ROOM: Record<Lang, Partial<Record<StepCardLevel, { low: number; lowest: number }>>> = {
-  vi: { workshop: { low: 24, lowest: 55 } },
-  en: { workshop: { low: 24, lowest: 67 }, cave: { low: 24, lowest: 1 } },
+  vi: { workshop: WORKSHOP },
+  en: { workshop: WORKSHOP, cave: { low: 24, lowest: 1 } },
 };
 
 const framesFor = (level: StepCardLevel, lang: Lang): PhoneFrame[] => {

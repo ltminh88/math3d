@@ -5,7 +5,8 @@
 - The joystick is free. The practice buttons and the quest card lay on it, so a finger that wanted
   to walk opened a lesson. This matters most in the installed app, which always runs sideways on
   Android phones. The player card now stands beside the crown, the practice buttons share a row,
-  and the open quest card uses the width of the screen instead of its height.
+  and the open quest card uses the width of the screen instead of its height, with the practice
+  buttons beside it.
 - On the world map the title no longer covers the market on small phones.
 - Buttons, cards, title and map list stay beside a notch.
 
@@ -31,7 +32,13 @@
 - Held upright, the questions of all ten levels fit phones of 375 × 667 and more in Vietnamese. On
   an iPhone SE with Safari's bars (375 × 553) they never did: the workshop's picture lost its
   button and the forest scrolled by up to 81 px. Now a question that was just asked fits there too,
-  and a few with a hint and a remark open scroll by up to three lines.
+  and only the workshop still scrolls, by up to two lines while a hint is open.
+- On low phones held upright the field's plot stays in sight above the four sums to choose from. On
+  an iPhone SE with Safari's bars it lay under the panel as soon as a hint was open. After the
+  answer the sums and the button that turns the plot stay, because VLM asks to turn it. The
+  forest's friends are drawn up to twice as large there.
+- Turned round by half a turn, a phone has its notch on the other side, and the forest and the city
+  move over at once.
 - Column sums keep their picture on phones, and the number typed in the city is always seen.
 - A number such as 10 000 no longer breaks over two lines in the garden and the number fort.
 - In the forest the friends, the counts, the baskets and the fruit pile stand in the part of the

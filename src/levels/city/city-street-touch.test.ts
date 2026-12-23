@@ -18,7 +18,7 @@ import { cityPictureFinder } from './city-picture-finder';
 import { planCityRounds, REVERSE_BOX } from './city-round-flow';
 import { CityStreetView, houseZoneId, parcelId } from './city-street-view';
 
-/** What VLM's line and the panel leave free, as measured in the running game. */
+/** Rooms like those VLM's line and the panel leave free in the running game. */
 const SCREENS: [string, FreeArea][] = [
   ['an upright phone', { width: 360, height: 640, coverTop: 143, coverRight: 0, coverBottom: 344 }],
   [
