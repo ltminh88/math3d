@@ -9,3 +9,71 @@
     height: 45px;
   }
 }
+
+/* Non-question screens on iPad Safari frames: labels under 13 px grow to
+   13 px, 43 px controls to a 45 px box, and the sticker book and settings
+   give a little height back on short landscape frames so they do not
+   scroll by a line or two. */
+.dialog-eyebrow {
+  font-size: 13px;
+}
+.map-region small,
+.map-region em {
+  font-size: 13px;
+}
+.dialog-close {
+  width: 45px;
+  height: 45px;
+}
+.english-home-menu,
+.sticker-tabs button,
+.sticker-nav button,
+#dialog .text-button.centered {
+  min-height: 45px;
+}
+.switch {
+  position: relative;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  inset: -9px 0;
+}
+.sticker-tabs button,
+.sticker-nav button {
+  min-width: 45px;
+}
+@media (max-height: 760px) {
+  .settings-row {
+    padding-block: 8px;
+  }
+  #dialog .secondary.wide {
+    margin-block: 4px;
+    padding-block: 10px;
+  }
+  .book-note {
+    margin-block: 8px;
+  }
+  .sticker-tabs {
+    margin: 8px 0 6px;
+  }
+  .sticker-count {
+    margin: 2px 0 6px;
+    font-size: 19px;
+  }
+  .sticker {
+    min-height: 60px;
+    padding: 5px 4px;
+  }
+  .sticker-emoji {
+    font-size: 21px;
+  }
+  .sticker-detail {
+    min-height: 40px;
+    margin: 8px 0 2px;
+  }
+  .progress-summary {
+    margin-top: 12px;
+    padding: 12px 9px;
+  }
+}
