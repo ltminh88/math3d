@@ -53,7 +53,10 @@ export function wireCityInput(
         building.setFocus(null);
       }
     } else if (event.type === 'drag-move') {
-      street.dragTo(parcelIndexOf(event.itemId), event.position);
+      // The ground a finger on a house points at lies far behind it: the parcel waits at the door.
+      const door = event.zoneId === null ? null : houseZoneCenter(houseIndexOf(event.zoneId));
+      street.focus(door);
+      street.dragTo(parcelIndexOf(event.itemId), door ?? event.position);
     } else if (event.type === 'drop' || event.type === 'cancel') {
       street.focus(null);
       street.setSelected(null);

@@ -71,8 +71,10 @@ export function buildingFrame(
   { totals, bands }: BuildingChips = { totals: false, bands: false },
 ): CityFrame {
   const roof = width / 2 + 0.15;
-  // Two columns of totals, or "4 cửa sổ" under the last window of a floor, which is narrower.
+  // Two columns of totals, or "4 cửa sổ" under the last window of a floor, which is narrower; at
+  // the other side "5 windows" under the first five.
   const right = totals ? 72 : bands ? 60 : 8;
+  const left = bands ? 26 : 8;
   return {
     target: new Vector3(0, height / 2 + 0.6, 0),
     corners: [
@@ -80,7 +82,7 @@ export function buildingFrame(
       new Vector3(roof, height, BUILDING_Z - BUILDING_DEPTH / 2 - 0.15),
       new Vector3(roof, 0, FACADE_Z + 0.6),
     ],
-    labels: { left: 8, top: 6, right, bottom: bands ? 34 : 6 },
+    labels: { left, top: 6, right, bottom: bands ? 34 : 6 },
   };
 }
 
