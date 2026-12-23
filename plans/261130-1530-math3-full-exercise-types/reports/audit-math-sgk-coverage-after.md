@@ -32,6 +32,12 @@
 Cập nhật 2026-12-05: tác giả duyệt gắn đồng hồ/lịch lớp 2 vào B7 (đề xuất 1–4). Ba dạng đọc giờ,
 giờ sáng/chiều, xem lịch đã phủ; "đọc cân kg" vẫn hở vì chưa có form, nên B7 vẫn là **P**.
 
+Cập nhật 2026-12-23: thêm bốn dạng nữa đã phủ: ghép ca/bình (B34, #337), lọc biểu thức theo ngưỡng
+(B42, #340), bảng số liệu có tiền (B80, #338) và đọc cân kg (B7, skill `meas-kg-read`). Còn hở hai
+dạng: lập số từ thẻ ở B46 (tác giả không chọn làm) và suy luận xếp thứ tự ở B1 (nhỏ). Tổng thành
+**488 / 490 = 99,6 %** dạng làm được trên máy, **488 / 501 = 97,4 %** mọi dạng-lượt, bài Đ / P / K / n/a
+là 79 / 1 / 0 / 1. Các bảng bên dưới giữ nguyên trạng thái ngày 2026-12-05.
+
 Mục tiêu M6 (≥ 95 %) đạt theo cả hai cách đếm. Bảng gốc ước "70–75 %" bằng tay, cao hơn cách đếm
 ở đây vì nó gộp cả cảm giác lặp khung; con số 82,7 % là cùng cách đếm với cột "sau", để so cùng loại.
 

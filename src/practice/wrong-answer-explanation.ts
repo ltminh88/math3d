@@ -17,6 +17,7 @@ import { explainCarry } from './wrong-answer-carry';
 import { explainClock } from './wrong-answer-clock';
 import { explainData } from './wrong-answer-data';
 import { explainFraction } from './wrong-answer-fraction';
+import { explainKilogram } from './wrong-answer-kilogram';
 import { LENGTH_BUG_EXPLAINERS } from './wrong-answer-length';
 import { explainMidpoint } from './wrong-answer-midpoint';
 import { explainMoney } from './wrong-answer-money';
@@ -128,6 +129,7 @@ export function explainWrongAnswer(input: WrongAnswerInput): WrongAnswerExplanat
   if (input.skillId === 'geo-midpoint-length') return explainMidpoint(ctx);
   if (input.skillId === 'meas-area-count' || input.skillId === 'meas-area-equal')
     return explainArea(ctx);
+  if (input.skillId === 'meas-kg-read') return explainKilogram(ctx);
   if (
     input.skillId === 'fraction-wp' ||
     input.skillId === 'fraction-of-set-number' ||

@@ -116,12 +116,13 @@ describe('skillsOfLesson', () => {
     // here under boost 1B and moved to B30 in Math plan Phase 5 (M4): B7 has
     // no length-conversion exercises, and B35/B79 reach B30 through `mixOf`.
     // The grade-2 clock and calendar reading (owner-approved after the P12 audit) also link here
-    // from B66; reading a kg scale has no form yet.
+    // from B66; reading a kilogram scale (meas-kg-read) links to B7 only.
     expect(skillsOfLesson(7)).toEqual([
       'sk:geo-shape-classify',
       'sk:geo-shape-count',
       'sk:geo-solid-identify',
       'sk:meas-ruler-read',
+      'sk:meas-kg-read',
       'sk:clock-read-hour-half',
       'sk:clock-sang-chieu-24h',
       'sk:calendar-weekday',

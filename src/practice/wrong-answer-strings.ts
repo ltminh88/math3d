@@ -3,12 +3,17 @@
 // the question's own numbers and never states the answer. Lanes 2–3 add their keys here.
 import { defineStrings, type Params } from '../i18n/i18n';
 import { formatNumber } from '../numbers/numbers-format';
+import {
+  KILOGRAM_WRONG_ANSWER_EN,
+  KILOGRAM_WRONG_ANSWER_VI,
+} from './wrong-answer-kilogram-strings';
 import { SIGN_WRONG_ANSWER_EN, SIGN_WRONG_ANSWER_VI } from './wrong-answer-sign-strings';
 import { UNKNOWN_WRONG_ANSWER_EN, UNKNOWN_WRONG_ANSWER_VI } from './wrong-answer-unknown-strings';
 
 const twaRaw = defineStrings('wrongAnswer', {
   vi: {
     ...UNKNOWN_WRONG_ANSWER_VI,
+    ...KILOGRAM_WRONG_ANSWER_VI,
     ...SIGN_WRONG_ANSWER_VI,
     // Nhóm 2 — bài toán hai bước (wp-times-then-sub / wp-divide-then-sub)
     wp2Step0AddInstead:
@@ -297,6 +302,7 @@ const twaRaw = defineStrings('wrongAnswer', {
   },
   en: {
     ...UNKNOWN_WRONG_ANSWER_EN,
+    ...KILOGRAM_WRONG_ANSWER_EN,
     ...SIGN_WRONG_ANSWER_EN,
     wp2Step0AddInstead:
       'You added {a} and {n}, but {n} times as many means multiply. Try {a} times {n} and see what you get.',
