@@ -71,7 +71,7 @@ export function createBalanceView(
       svg.append(svgEl('circle', { cx, cy: 32, r: 14, class: 'ws-goods' }));
     }
     svg.append(
-      label([190, 74], n > 1 ? `${n} × ${itemName}` : itemName, 'ws-label ws-label--small'),
+      label([190, 71], n > 1 ? `${n} × ${itemName}` : itemName, 'ws-label ws-label--small'),
     );
     return wrap('workshop-balance', svg);
   }
