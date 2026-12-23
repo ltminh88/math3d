@@ -2,7 +2,7 @@
 // every maths question, picture and words, both languages, every state.
 import { test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
-import { questionStates } from './practice-question-states';
+import { questionStatesWithExtras } from './practice-question-extras';
 import { GRADE3_NAME, openAs } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN' });
@@ -30,7 +30,7 @@ for (const lang of ['vi', 'en'] as const)
     for (const frame of FRAMES) {
       await page.setViewportSize(frame);
       for (const asks of ['with a picture', 'in words'] as const) {
-        const states = await questionStates(page, asks);
+        const states = await questionStatesWithExtras(page, asks);
         expect(states.length, 'states looked at').toBeGreaterThan(1000);
         const at = `${lang} ${frame.width}x${frame.height} ${asks}`;
         const checks: [string, (s: (typeof states)[number]) => number][] = [
@@ -49,6 +49,5 @@ for (const lang of ['vi', 'en'] as const)
         }
       }
     }
-    console.log(found.join('\n') || 'tall phones clean');
     expect(found).toEqual([]);
   });
