@@ -16,6 +16,8 @@ import { planNumberfortRun } from './numberfort-stage-plan';
 import { numberfortStrings } from './numberfort-strings';
 import { installNumberfortTestHook } from './numberfort-test-hook';
 import './numberfort-level.css';
+import '../shared/level-column-sums.css';
+import '../shared/level-column-sums-small.css';
 
 const TRACK_DRAW_CALLS = import.meta.env.MODE === 'test';
 

@@ -68,6 +68,7 @@ const FRAMES_USED = only('LEVEL_SWEEP_FRAMES')
   : FRAMES;
 const LEVELS_USED = only('LEVEL_SWEEP_LEVELS');
 const LANGS_USED = only('LEVEL_SWEEP_LANGS') ?? ['vi', 'en'];
+const SKILLS_USED = only('LEVEL_SWEEP_SKILLS');
 
 interface Row extends SweepRecord {
   level: string;
@@ -135,6 +136,7 @@ test('level states sweep: measure every form in every state', async ({ page }) =
           tiers: [1, 2, 3],
           seeds: [1, 2, 3],
           measureSource,
+          skills: SKILLS_USED,
         });
         for (const r of records) rows.push({ ...r, level, lang, frame: `${width}x${height}` });
         console.log(`${lang} ${level} ${width}x${height}: ${records.length} states`);

@@ -148,6 +148,7 @@ export function sweepSkillLevelInPage(args: {
   tiers: number[];
   seeds: number[];
   measureSource: string;
+  skills?: string[] | null;
 }): SweepRecord[] {
   const measure = new Function(`return (${args.measureSource})`)() as (
     level: string,
@@ -209,7 +210,7 @@ export function sweepSkillLevelInPage(args: {
       click(row.querySelector('.kit-match__done'));
     }
   };
-  for (const skillId of hook.skills)
+  for (const skillId of hook.skills.filter((s) => !args.skills || args.skills.includes(s)))
     for (const tier of args.tiers)
       for (const seed of args.seeds) {
         const label = `${skillId} t${tier} s${seed}`;
