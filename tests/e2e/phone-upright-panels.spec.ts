@@ -55,7 +55,7 @@ test('a finished step keeps its question on a tall phone', async ({ page }) => {
     const steps = hook?.present('meas-area-rect', 1, 2) ?? [];
     const row = document.querySelector('.workshop-panel .kit-step:last-child');
     for (const digit of String(steps[0]?.answer))
-      [...(row?.querySelectorAll('.kit-pad__key') ?? [])]
+      [...(row?.querySelectorAll<HTMLElement>('.kit-pad__key') ?? [])]
         .find((b) => b.textContent === digit)
         ?.click();
     (row?.querySelector('.kit-pad__key--ok') as HTMLElement | null)?.click();

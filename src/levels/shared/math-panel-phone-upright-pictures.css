@@ -94,9 +94,23 @@
       min-height: 72px;
       max-height: 150px;
     }
-    /* Dialog scenes (ladder, ruler) cap lower: their labels stay readable. */
-    & .workshop-board .dialog-scene {
-      max-height: 112px;
+    /* The length ladder keeps the caps the compact sheet set before this
+       sheet existed: 100px on taller portrait frames, 90px on low ones
+       (375x667, 390x664), so its unit labels stay about 11px tall. The
+       market clock likewise keeps its regular 190px cap at 360x740. */
+    @media (min-height: 700px) and (max-height: 799px) {
+      & .workshop-board .dialog-scene {
+        max-height: 100px;
+      }
+      & .market-scene.market-scene svg {
+        max-height: 190px;
+      }
+    }
+    @media (max-height: 699px) {
+      & .workshop-board .dialog-scene {
+        min-height: 90px;
+        max-height: 90px;
+      }
     }
     /* The workshop pad stands five keys to a row, display spanning three,
        the same shape the sideways sheet uses. */
