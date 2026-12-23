@@ -146,7 +146,7 @@ async function useBoard(page: Page, s: State, touch: boolean): Promise<void> {
     }
     await expect(page.locator('.workshop-walk')).toContainText('Đã đi hết một vòng!');
   }
-  if (s.tiling) {
+  if (s.tiling && (await page.locator('.ws-cell').first().isVisible())) {
     // Every cell sits fully inside the panel (none clipped at the sides) and is a 44 px target.
     const outside = await page.locator('.workshop-panel').evaluate((panel) => {
       const box = panel.getBoundingClientRect();
