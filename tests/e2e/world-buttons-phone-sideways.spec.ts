@@ -2,7 +2,8 @@
 // practice buttons) used to lie on the joystick there, so a child who wanted to walk opened a
 // lesson instead: 9 to 12 of 96 points on the stick reached it. Every part of the walking world's
 // screen must keep its own place, inside the screen and beside a notch, with the quest card folded
-// or open, at a gate (its entry button shown), in both languages.
+// or open, at a gate (its entry button shown), in both languages. The two practice buttons stay
+// within reach while the quest card is open.
 import { type Page, test } from '@playwright/test';
 import { startPlaying } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
@@ -129,6 +130,8 @@ async function look(page: Page, side: number, state: string): Promise<string[]> 
   for (const fault of await faults(page, side)) found.push(`${state}, folded: ${fault}`);
   await page.locator('#quest-toggle').tap();
   await expect(card).not.toHaveClass(/collapsed/);
+  for (const button of ['#open-daily', '#open-lesson'])
+    if (!(await page.locator(button).isVisible())) found.push(`${state}, open: ${button} is gone`);
   for (const fault of [...(await faults(page, side)), ...(await cutWords(page))])
     found.push(`${state}, open: ${fault}`);
   return found;

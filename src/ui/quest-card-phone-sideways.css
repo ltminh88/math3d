@@ -1,13 +1,17 @@
-/* The open quest card on a phone held sideways: it uses the width instead of the height, lies over
-   the two practice buttons and ends above the stick. The lengths it is measured with come from
-   world-hud-phone-sideways.css. */
+/* The open quest card on a phone held sideways: it uses the width instead of the height and ends
+   above the stick. The two practice buttons, which it would cover, move beside it, one over the
+   other, and the card leaves them the room up to the small map. The lengths it is measured with
+   come from world-hud-phone-sideways.css. */
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  #hud .hud-left {
+    --open-card: min(360px, 100vw - var(--edge-left) - var(--edge-right) - 280px);
+  }
   #hud .quest-card:not(.collapsed) {
     position: absolute;
     top: 0;
     left: 0;
     z-index: 1;
-    width: 360px;
+    width: var(--open-card);
     max-height: calc(100dvh - 62px - 6px - var(--stick) - var(--under-stick));
     overflow-y: auto;
     display: grid;
@@ -16,8 +20,9 @@
     column-gap: 10px;
     row-gap: 3px;
   }
-  #hud .hud-left:has(> .quest-card:not(.collapsed)) > :is(#open-daily, #open-lesson) {
-    visibility: hidden;
+  #hud .quest-card:not(.collapsed) ~ :is(#open-daily, #open-lesson) {
+    grid-column: 1;
+    margin-left: calc(var(--open-card) + 8px);
   }
   #hud .quest-card:not(.collapsed) :is(.quest-body, .quest-bottom) {
     display: contents;
