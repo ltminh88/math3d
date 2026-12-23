@@ -1,13 +1,17 @@
-/* Non-question screens on iPad frames: labels under 13 px grow to 13 px,
-   43 px controls to a 45 px box, and the sticker book and settings give a
-   little height back on short landscape frames so they do not scroll by a
-   line or two. Phone frames keep their own sheets. */
+/* The screens around the questions on iPads: labels under 13 px grow to
+   13 px, 43 px controls to a 45 px box, and the sticker book and the settings
+   give a little height back on short landscape frames so they do not scroll by
+   a line or two. Phones keep their own sheets. The dialog is named where the
+   sheet of its content is loaded later than this one. */
 @media (min-width: 701px) and (min-height: 600px) {
   .dialog-eyebrow {
     font-size: 13px;
   }
   .map-region small,
-  .map-region em {
+  .map-region em,
+  #dialog .sticker-name,
+  #dialog .progress-summary > span,
+  .profile-picker .profile-last {
     font-size: 13px;
   }
   .dialog-close {
@@ -15,13 +19,13 @@
     height: 45px;
   }
   .english-home-menu,
-  .sticker-tabs button,
-  .sticker-nav button,
+  #dialog .sticker-tabs button,
+  #dialog .sticker-nav button,
   #dialog .text-button.centered {
     min-height: 45px;
   }
-  .sticker-tabs button,
-  .sticker-nav button {
+  #dialog .sticker-tabs button,
+  #dialog .sticker-nav button {
     min-width: 45px;
   }
 }
@@ -37,26 +41,55 @@
   .book-note {
     margin-block: 8px;
   }
-  .sticker-tabs {
+  #dialog .sticker-tabs {
+    gap: 4px;
     margin: 8px 0 6px;
   }
-  .sticker-count {
-    margin: 2px 0 6px;
+  #dialog .sticker-count {
+    margin: 2px 0 4px;
     font-size: 19px;
   }
-  .sticker {
+  #dialog .sticker {
     min-height: 60px;
     padding: 5px 4px;
   }
-  .sticker-emoji {
+  #dialog .sticker-emoji {
     font-size: 21px;
   }
-  .sticker-detail {
+  #dialog .sticker-detail {
     min-height: 40px;
-    margin: 8px 0 2px;
+    margin: 6px 0 2px;
+  }
+  #dialog .sticker-nav {
+    margin-top: 6px;
   }
   .progress-summary {
     margin-top: 12px;
     padding: 12px 9px;
+  }
+}
+/* Three region cards a row leave a word's width beside "Bạn ở đây" on an upright
+   iPad, so the badge takes a line of its own, below the text. */
+@media (min-width: 701px) and (max-width: 900px) and (min-height: 600px) {
+  .map-region {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .map-region > span:not(.map-region-icon) {
+    flex: 1 1 110px;
+  }
+  .map-region em {
+    margin-left: 52px;
+  }
+}
+/* A page of the sticker book holds up to 52 pictures. It takes the width of an
+   iPad: 560 px made a child scroll through ten rows beside an empty screen.
+   The page without pictures keeps that width, so the tabs stay in place. */
+@media (min-width: 701px) and (min-height: 600px) {
+  #dialog:has(.sticker-tabs) {
+    width: min(960px, calc(100vw - 48px));
+  }
+  #dialog .sticker-grid {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   }
 }

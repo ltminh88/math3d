@@ -3,9 +3,6 @@
    the short multi widget, so the done multi step keeps the same grid:
    without it the panel falls back to one column and the notes picture
    stretches across the whole frame, pushing the way on out of sight. */
-
-/* A pick-notes question lays the notes picture and the step card side by
-   side; the letter answers already share one row. */
 @media (min-width: 700px) and (min-height: 521px) and (max-height: 799px),
   (min-width: 1000px) and (min-height: 800px),
   (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
