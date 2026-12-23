@@ -29,6 +29,10 @@
   .level-layer .valley-tools {
     grid-area: tools;
   }
+  /* A solved round needs neither a hint nor another look from the side. */
+  .level-layer .valley-panel.answered > :is(.valley-tools, .hint-area) {
+    display: none;
+  }
   .level-layer .valley-panel .hint-area {
     margin-top: 0;
     padding-block: 2px;

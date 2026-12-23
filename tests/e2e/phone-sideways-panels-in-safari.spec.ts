@@ -9,9 +9,13 @@ test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
 test.skip(({ browserName }) => browserName !== 'webkit', "Safari's engine only");
 
+/** The page fills the smallest and the usual iPhone, and Safari shows its bars on both. In the
+ *  fullest states, a hint and a remark open, a line or two may stand below the edge. */
 const FRAMES = [
-  { width: 667, height: 375 },
+  { width: 667, height: 375, room: 28 },
   { width: 844, height: 390 },
+  { width: 667, height: 331, room: 28 },
+  { width: 844, height: 340, room: 12 },
 ];
 
 for (const level of STEP_CARD_LEVELS)
