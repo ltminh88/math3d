@@ -107,7 +107,7 @@ describe('cityHint', () => {
     }
   });
 
-  it('reverse rung 3 rules out a parcel the child has not tried yet', () => {
+  it('reverse rung 3 never leaves only the right parcel', () => {
     const [round] = planCityRounds({
       facts: ['mul:7x8'],
       boxOf: () => REVERSE_BOX,
@@ -118,7 +118,7 @@ describe('cityHint', () => {
     const wrong = round.parcels.filter((p) => !p.correct);
     const tried = wrong[0]?.value as number;
     const hint = cityHint(3, round, [tried]);
-    expect(hint.params).toMatchObject({ label: wrong[1]?.label, value: wrong[1]?.value });
+    expect(hint.params).toMatchObject({ label: wrong[0]?.label, value: wrong[0]?.value });
   });
 
   it('only rung 2 carries colour bands', () => {

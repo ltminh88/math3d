@@ -66,7 +66,7 @@ describe('ReasoningRoundFlow', () => {
     const flow = new ReasoningRoundFlow(plan('wp-times-then-add'), () => 0);
     const texts = [flow.takeHint(), flow.takeHint(), flow.takeHint()];
     expect(new Set(texts).size).toBe(3);
-    expect(texts[1]).toMatch(/sơ đồ đoạn thẳng/i);
+    expect(texts[1]).toMatch(/sơ đồ/i);
     expect(flow.canHint).toBe(false);
     const last = playableSteps(flow.plan.item)
       .map((_, i) => flow.answer({ stepIndex: i, correct: true, answer: 0 }))

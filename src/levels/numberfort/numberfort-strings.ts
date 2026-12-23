@@ -30,7 +30,7 @@ const define = (defineFn: typeof defineStrings) =>
       wrong: 'Chưa đúng, mình thử lại nhé!',
       revealed: 'Mình cùng xem lời giải nhé. Cố lên, mình đi tiếp nào!',
       doneTitle: 'Bạn đã xây xong lâu đài số!',
-      doneLine: 'Tường thành đã đủ sáu viên đá! Bạn đã đi hết chặng hai chương 3, giỏi quá!',
+      doneLine: 'Tường thành đã đủ sáu viên đá! Bạn đã xong chặng đầu của lâu đài, giỏi quá!',
       doneScore: '+{xp} XP · +{coins} xu',
       bonusLine: 'Thưởng lần đầu hoàn thành: +{xp} XP · +{coins} xu',
       stars: '{n}/3 sao',
@@ -64,8 +64,7 @@ const define = (defineFn: typeof defineStrings) =>
       wrong: 'Not yet, let us try again!',
       revealed: 'Let us look at the answer together. Keep going!',
       doneTitle: 'You built the number castle!',
-      doneLine:
-        'The wall has all six stones! You finished the second stage of chapter 3, well done!',
+      doneLine: 'The wall has all six stones! You finished the castle’s first stage, well done!',
       doneScore: '+{xp} XP · +{coins} coins',
       bonusLine: 'First clear bonus: +{xp} XP · +{coins} coins',
       stars: '{n}/3 stars',

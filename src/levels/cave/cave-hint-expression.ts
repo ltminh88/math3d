@@ -20,6 +20,8 @@ type Build = (p: Readonly<Record<string, number | string>>) => string | null;
  * area is not here either: each of its steps has its own area (cutExpr). */
 const FIRST_STEP: Readonly<Record<string, Build>> = {
   divRemFloor: (p) => `${p.total} : ${p.per}`,
+  divRemFloorGroups: (p) => `${p.total} : ${p.per}`,
+  divRemFloorRope: (p) => `${p.total} : ${p.per}`,
   divRemCeil: (p) => `${p.total} : ${p.per}`,
   divRemCeilCamp: (p) => `${p.total} : ${p.per}`,
   divRemCeilCinema: (p) => `${p.total} : ${p.per}`,
@@ -61,6 +63,8 @@ export interface HintExpr {
 
 const REMAINDER_KEYS: ReadonlySet<string> = new Set([
   'divRemFloor',
+  'divRemFloorGroups',
+  'divRemFloorRope',
   'divRemCeil',
   'divRemCeilCamp',
   'divRemCeilCinema',

@@ -64,13 +64,6 @@
     flex: 1 1 45%;
     padding: 8px 12px;
   }
-  /* Long word choices (reading a number in words) share a row two by two
-     and wrap inside their button, instead of sizing to their text and
-     stacking one per row past the frame. */
-  #dialog-content .kit-step-card .kit-choices button {
-    flex: 1 1 45%;
-    padding: 8px 10px;
-  }
   #dialog-content .kit-step-card .kit-pad {
     grid-template-columns: repeat(6, minmax(44px, 1fr));
     gap: 6px;

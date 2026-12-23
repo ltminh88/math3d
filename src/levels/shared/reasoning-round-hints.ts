@@ -73,6 +73,9 @@ function hintStepOperation(item: ReasoningItem, stepIndex: number): string | nul
       if (stepIndex === 0) return trr('opDivRem', { total: total ?? '', per: per ?? '' });
       return done === null ? null : `${total} − ${per} × ${done} = ?`;
     }
+    case 'div-rem-ceil':
+      if (step.prompt.key !== 'askFull') return null;
+      return trr('opDivRem', { total: story.total ?? '', per: story.per ?? '' });
     case 'expr-brackets':
     case 'expr-order': {
       if (step.prompt.key === 'askPart') return `${step.prompt.params?.text} = ?`;
@@ -111,7 +114,10 @@ export function reasoningHint(item: PracticeItem, rung: number, stepIndex: numbe
     ? stepKey.startsWith('askMore')
       ? 'planMoreCompare'
       : 'planTimesCompare'
-    : plan;
+    : // "One more car" is the next question: here it would be counted among the full ones.
+      stepKey === 'askFull'
+      ? 'planFullCars'
+      : plan;
   // A bracketed expression works the brackets first, not multiplication first.
   const bracketed =
     planKey === 'planExpr' &&

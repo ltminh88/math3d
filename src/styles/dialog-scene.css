@@ -143,6 +143,21 @@
   stroke-width: 1;
 }
 
+.daily-scene .ws-closeup-outline {
+  fill: none;
+  stroke: #b3541e;
+  stroke-width: 2;
+}
+.daily-scene .ws-closeup {
+  fill: #fdf3c9;
+  stroke: #c9a64a;
+}
+.daily-scene .ws-closeup-join {
+  stroke: #c9a64a;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.55;
+}
 .daily-scene .ws-garden {
   fill: #d8ebcc;
 }
