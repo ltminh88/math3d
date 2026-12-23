@@ -231,3 +231,6 @@
 @media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
   .level-layer .workshop-balance svg { height: auto !important; max-height: none !important; }
 }
+@media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
+  .level-layer .workshop-balance svg .ws-label--small { font-size: 18px; letter-spacing: -2px; }
+}
