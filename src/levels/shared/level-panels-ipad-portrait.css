@@ -1,0 +1,99 @@
+/* iPad portrait docking, and the tall workshop board giving height back. */
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  .level-layer .garden-panel:not(:has(> .garden-scene[data-keeps-answers])),
+  .level-layer .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])),
+  .level-layer .cave-panel,
+  .level-layer .market-panel:not(:has(.kit-multi)),
+  .level-layer .workshop-panel:not(:has(.workshop-tiles)) {
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: calc(100% - 176px);
+  }
+  .level-layer:has(.garden-panel) .garden-progress,
+  .level-layer:has(.workshop-panel) .workshop-progress,
+  .level-layer:has(.numberfort-panel) .numberfort-progress {
+    top: max(12px, env(safe-area-inset-top));
+    bottom: auto;
+  }
+}
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  .garden-panel:has(.garden-hint:not([hidden])) > .garden-scene svg,
+  .garden-panel:has(.feedback.success, .feedback.gentle) > .garden-scene svg,
+  .numberfort-panel:has(.numberfort-hint:not([hidden])) > .numberfort-scene svg,
+  .numberfort-panel:has(.feedback.success, .feedback.gentle) > .numberfort-scene svg {
+    max-height: calc(100dvh - 740px);
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+    display: block;
+  }
+}
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 640px
+  ) and (max-height: 829px),
+  (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  /* The workshop card carries the steps and the pad, so it takes the wider share;
+     the station name repeats the guide card and gives its line up. */
+  .level-layer .workshop-panel:not(:has(.workshop-tiles)) {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+  .workshop-panel:not(:has(.workshop-tiles)) > .workshop-station {
+    display: none;
+  }
+  .workshop-panel .kit-step--done .kit-step__prompt,
+  .garden-panel .kit-step--done .kit-step__prompt,
+  .numberfort-panel .kit-step--done .kit-step__prompt,
+  .market-panel .kit-step--done .kit-step__prompt {
+    display: inline;
+    margin: 0;
+  }
+  .workshop-panel .kit-step--done .kit-step__answer,
+  .garden-panel .kit-step--done .kit-step__answer,
+  .numberfort-panel .kit-step--done .kit-step__answer,
+  .market-panel .kit-step--done .kit-step__answer {
+    margin-left: 0.35em;
+    white-space: nowrap;
+  }
+}
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 640px
+  ) and (max-height: 799px),
+  (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  /* The field pad takes six keys to a row and the panel a wider share. */
+  .level-layer .field-panel {
+    width: min(440px, 56vw);
+  }
+  .field-pad {
+    grid-template-columns: repeat(6, minmax(44px, 1fr));
+  }
+  .field-eyebrow {
+    font-size: 13px;
+  }
+  .field-answers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  /* While feedback stands in the field panel, its tip and dots give their lines up. */
+  .field-panel:has(.feedback.success, .feedback.gentle) .field-tip,
+  .field-panel:has(.feedback.success, .feedback.gentle) .field-dots {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 640px
+  ) and (max-height: 829px) {
+  .level-layer
+    .workshop-panel:not(:has(.workshop-tiles)):has(> .workshop-board-host > .workshop-board) {
+    width: min(880px, calc(100% - 260px));
+  }
+}
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  .level-layer .field-panel {
+    width: min(520px, 68vw);
+  }
+  .field-panel:has(.feedback.success, .feedback.gentle) .field-eyebrow {
+    display: none;
+  }
+}

@@ -1,0 +1,101 @@
+/* Full-height iPad landscape (1194x834 without Safari bars) keeps the regular
+   400 px right-hand column. Inside that column the pad takes six keys to a
+   row, answers stand in pairs, the keyboard line gives its place up, and a
+   picture gives height back while a hint or feedback is on show, so the
+   heaviest questions fit without scrolling. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 830px
+  ) {
+  .garden-keys,
+  .numberfort-keys,
+  .cave-keys,
+  .market-keys,
+  .workshop-keys {
+    display: none;
+  }
+  .garden-panel .kit-pad,
+  .numberfort-panel .kit-pad,
+  .cave-panel .kit-pad,
+  .market-panel .kit-pad,
+  .workshop-panel .kit-pad {
+    grid-template-columns: repeat(6, minmax(44px, 1fr));
+    max-width: none;
+  }
+  .garden-panel .kit-choices,
+  .numberfort-panel .kit-choices,
+  .cave-panel .kit-choices,
+  .market-panel .kit-choices,
+  .workshop-panel .kit-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .garden-panel .kit-choices--long,
+  .numberfort-panel .kit-choices--long,
+  .cave-panel .kit-choices--long,
+  .market-panel .kit-choices--long,
+  .workshop-panel .kit-choices--long {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .garden-panel .kit-choices--long button,
+  .numberfort-panel .kit-choices--long button,
+  .cave-panel .kit-choices--long button,
+  .market-panel .kit-choices--long button,
+  .workshop-panel .kit-choices--long button {
+    white-space: nowrap;
+  }
+  .cave-panel .kit-choices:has(> :nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* Four long choose-all sentences fit the column when their lines and
+     padding stand closer. */
+  .level-layer .cave-panel .kit-multi {
+    gap: 8px;
+  }
+  .level-layer .cave-panel .kit-multi .kit-multi__option {
+    padding-block: 5px;
+    line-height: 1.2;
+  }
+  .workshop-panel .kit-step--done .kit-step__prompt,
+  .garden-panel .kit-step--done .kit-step__prompt,
+  .numberfort-panel .kit-step--done .kit-step__prompt,
+  .market-panel .kit-step--done .kit-step__prompt,
+  .cave-panel .kit-step--done .kit-step__prompt {
+    display: inline;
+    margin: 0;
+  }
+  .workshop-panel .kit-step--done .kit-step__answer,
+  .garden-panel .kit-step--done .kit-step__answer,
+  .numberfort-panel .kit-step--done .kit-step__answer,
+  .market-panel .kit-step--done .kit-step__answer {
+    margin-left: 0.35em;
+    white-space: nowrap;
+  }
+  .garden-panel:has(.garden-hint:not([hidden])) > .garden-scene svg,
+  .garden-panel:has(.feedback.success, .feedback.gentle) > .garden-scene svg,
+  .numberfort-panel:has(.numberfort-hint:not([hidden])) > .numberfort-scene svg,
+  .numberfort-panel:has(.feedback.success, .feedback.gentle) > .numberfort-scene svg,
+  .market-panel:has(.market-hint:not([hidden])) > .market-scene svg,
+  .market-panel:has(.feedback.success, .feedback.gentle) > .market-scene svg {
+    max-height: 170px;
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+    display: block;
+  }
+  .workshop-panel:has(.workshop-hint:not([hidden])) > .workshop-board-host svg,
+  .workshop-panel:has(.feedback.success, .feedback.gentle) > .workshop-board-host svg {
+    max-height: 80px;
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+    display: block;
+  }
+  .cave-panel:has(.cave-hint:not([hidden])) .kit-multi__option,
+  .cave-panel:has(.feedback.success, .feedback.gentle) .kit-multi__option {
+    font-size: 18px;
+  }
+  .field-tool {
+    min-height: 45px;
+  }
+}
