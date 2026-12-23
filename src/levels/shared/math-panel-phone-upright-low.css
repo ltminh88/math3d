@@ -45,8 +45,7 @@
       gap: 2px;
     }
     & .kit-pad__display {
-      min-height: 24px;
-      line-height: 24px;
+      display: none;
     }
     & :is(.kit-choices, .kit-verdict, .kit-multi) button {
       padding-block: 2px;
@@ -56,10 +55,10 @@
       flex: 1 1 42%;
       padding: 2px 8px;
       font-size: 14px;
-      line-height: 1.2;
+      line-height: 1.1;
     }
     & .kit-multi__done {
-      flex: 1 1 42%;
+      flex: 1 1 20%;
     }
     /* Hint and feedback lose their padding, not their text size. */
     & :is(.hint-area, .feedback) {
@@ -86,7 +85,7 @@
       margin: 0;
       line-height: 1.2;
     }
-    /* With a hint or feedback open the picture floor drops to 48px; the
+    /* With a hint or feedback open the picture floor drops to 42px; the
        host floors still cover the unit/walk line under it. */
     &:has(.hint-area:not([hidden]), .feedback.success, .feedback.gentle) {
       &
@@ -99,7 +98,7 @@
           .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene),
           :is(.workshop-area, .workshop-thermometers)
         ) {
-        min-height: 48px;
+        min-height: 42px;
       }
       & .workshop-board-host:has(.workshop-area, .workshop-thermometers) {
         min-height: 73px;
@@ -120,7 +119,7 @@
           .workshop-board .dialog-scene,
           .kit-step-card__story svg
         ) {
-        min-height: 48px;
+        min-height: 42px;
         max-height: 110px;
       }
       & .workshop-board .dialog-scene {
@@ -148,8 +147,7 @@
       line-height: 1.25;
     }
     & .kit-pad__display {
-      min-height: 24px;
-      line-height: 24px;
+      display: none;
     }
     & .reasoning-round__hint-area {
       margin: 0;
@@ -180,5 +178,18 @@
     & .workshop-card-host .kit-pad {
       grid-template-columns: repeat(4, minmax(44px, 1fr));
     }
+  }
+}
+
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  /* Cave and workshop sheets may grow to just under the guide card. */
+  .level-layer :is(.cave-panel.cave-panel, .workshop-panel.workshop-panel) {
+    max-height: calc(100% - 84px);
+  }
+}
+
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer :is(.cave-panel, .workshop-panel) :is(.feedback, .hint-area) {
+    margin-block: 0;
   }
 }

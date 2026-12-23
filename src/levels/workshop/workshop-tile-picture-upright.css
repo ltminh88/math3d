@@ -57,12 +57,16 @@
 /* Very low upright phones: the tile picture floor drops with the other
    pictures, so a hint and feedback still fit under it. */
 @media (max-width: 700px) and (min-height: 521px) and (max-height: 600px) {
-  .level-layer .workshop-panel .workshop-board > .workshop-tiles:not(.workshop-tiles--wide) {
-    --square: min(36px, (100cqw - 40px) / var(--columns));
-    grid-template-columns: 1fr;
+  .level-layer .workshop-panel .workshop-board > .workshop-tiles {
+    --square: min(18px, (100cqw - 40px) / var(--columns));
+    grid-template-columns: var(--shapes, 1fr);
     grid-template-rows: auto minmax(0, calc(var(--rows) * var(--square))) auto;
-    min-height: max(88px, calc(var(--rows) * 16px + 32px));
+    min-height: calc(var(--rows) * 18px + 78px);
     padding-block: 2px;
+    & .workshop-tile-picture {
+      position: static;
+      max-height: calc(var(--rows) * 18px);
+    }
     & > .workshop-tiles__tools {
       position: static;
       grid-area: auto;

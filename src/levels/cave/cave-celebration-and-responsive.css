@@ -83,3 +83,17 @@
     display: none;
   }
 }
+
+/* Very low upright phones: the cave sheet may grow to just under the guide
+   card instead of stopping at 62% of the frame. */
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .cave-panel {
+    max-height: calc(100% - 84px);
+  }
+}
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  /* The format title repeats the guide card on this frame. */
+  .level-layer .cave-panel .cave-format {
+    display: none;
+  }
+}
