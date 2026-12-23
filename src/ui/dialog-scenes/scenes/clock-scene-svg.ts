@@ -51,8 +51,8 @@ function renderFace(cx: number, cy: number, h: number, m: number, roman: boolean
   }
   const hourAngle = ((h % 12) + m / 60) * 30;
   parts.push(
-    hand(cx, cy, hourAngle, 46, 'ds-clock-hour'),
-    hand(cx, cy, m * 6, 66, 'ds-clock-minute'),
+    hand(cx, cy, hourAngle, 46, 'ds-clock-hour ds-clock-hand'),
+    hand(cx, cy, m * 6, 66, 'ds-clock-minute ds-clock-hand'),
     svgEl('circle', { cx, cy, r: 5, class: 'ds-point' }),
   );
   return parts;

@@ -19,11 +19,11 @@ export function headerText(hRef: string): string {
 }
 
 const COL_W = 84;
-const ROW_H = 40;
+const ROW_H = 56;
 const LABEL_W = 84;
 /** The longest label that fits one line of a cell; "Tuần trước" and "Whole class" do not. */
 const LINE_CHARS = 9;
-const LINE_H = 16;
+const LINE_H = 30;
 
 const isNumberRef = (hRef: string): boolean => hRef.startsWith('n:');
 
@@ -40,7 +40,9 @@ function labelLines(text: string): readonly string[] {
 function cellLabel(x: number, y: number, text: string): SVGElement[] {
   const lines = labelLines(text);
   const top = y - ((lines.length - 1) * LINE_H) / 2;
-  return lines.map((line, i) => dsLabel(x, top + i * LINE_H, line));
+  return lines.map((line, i) =>
+    dsLabel(x, top + i * LINE_H, line, 'middle', lines.length > 1 ? (i === 0 ? 'ds-table-line--top' : 'ds-table-line--bottom') : ''),
+  );
 }
 
 function renderTable(scene: DataTableScene): SVGElement {

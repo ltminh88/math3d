@@ -87,7 +87,7 @@ function renderColumnCalc(scene: ColumnCalcScene): SVGElement {
   for (let col = 0; col < scene.carries.length; col++) {
     if (scene.carries[col] !== 1 || col + 1 >= n) continue;
     const mark = scene.op === '+' ? '1' : '−1';
-    svg.append(sumDigit(colCenter(col + 1), CARRY_Y, mark, 'ds-digit--mark'));
+    svg.append(sumDigit(colCenter(col + 1), CARRY_Y, mark, 'ds-digit ds-digit--mark'));
   }
 
   // Operands, left-to-right in DOM order (most significant first). A hidden
