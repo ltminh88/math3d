@@ -19,6 +19,11 @@ const LOW_PITCH = (28 * Math.PI) / 180;
 /** The view tilts from one to the other between these heights of the free area (CSS px). */
 const LOW_ROOM = 160;
 const HIGH_ROOM = 260;
+/** Under a panel with a hint and a remark on the lowest phones only the flattest view still shows
+ *  friends and pile together. It is reached between these heights. */
+const FLAT_PITCH = (16 * Math.PI) / 180;
+const FLAT_ROOM = 45;
+const FLATTER_ROOM = 90;
 
 /** What has to stay in sight, from top to bottom: height and depth of the friends' heads and of
  *  the front of the pile's mat (world units; both reach from side to side of the middle). */
@@ -31,7 +36,7 @@ const CHIP_PX = 38;
 /** The part of the room's height that stays empty below the pile's mat. */
 const AIR_BELOW = 0.03;
 /** The clearing is never fitted into less than this, however little the cards leave (CSS px). */
-const LEAST_HEIGHT = 60;
+const LEAST_HEIGHT = 40;
 
 export interface FreeArea {
   /** Canvas CSS size. */
@@ -44,10 +49,14 @@ export interface FreeArea {
   coverTop?: number;
 }
 
-const pitchFor = (roomHeight: number): number => {
-  const high = Math.min(1, Math.max(0, (roomHeight - LOW_ROOM) / (HIGH_ROOM - LOW_ROOM)));
-  return LOW_PITCH + (PITCH - LOW_PITCH) * high;
-};
+/** How far `value` is on its way from one end to the other (0 to 1). */
+const onTheWay = (value: number, from: number, to: number): number =>
+  Math.min(1, Math.max(0, (value - from) / (to - from)));
+
+const pitchFor = (roomHeight: number): number =>
+  FLAT_PITCH +
+  (LOW_PITCH - FLAT_PITCH) * onTheWay(roomHeight, FLAT_ROOM, FLATTER_ROOM) +
+  (PITCH - LOW_PITCH) * onTheWay(roomHeight, LOW_ROOM, HIGH_ROOM);
 
 /** How far above the target a point appears, in world units at the target's distance. */
 const above = (point: { y: number; z: number }, pitch: number, distance: number): number => {

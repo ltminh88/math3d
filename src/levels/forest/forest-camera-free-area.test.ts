@@ -35,6 +35,14 @@ const AREAS: Record<string, FreeArea> = {
     coverRight: 0,
     coverBottom: 195,
   },
+  'the lowest phone, hint and remark open': {
+    width: 667,
+    height: 331,
+    coverLeft: 180,
+    coverTop: 0,
+    coverRight: 0,
+    coverBottom: 245,
+  },
   'tablet, panel below': {
     width: 1024,
     height: 768,
@@ -93,6 +101,17 @@ describe('the clearing in the room between the cards', () => {
     };
     expect(height(viewOf(AREAS['desktop, panel beside'] as FreeArea, 2))).toBeCloseTo(47.8, 0);
     expect(height(viewOf(AREAS['phone sideways'] as FreeArea, 2))).toBeLessThan(35);
+  });
+
+  it('keeps the counts of neighbouring baskets apart in the lowest room', () => {
+    const area = AREAS['the lowest phone, hint and remark open'] as FreeArea;
+    const view = viewOf(area, 2);
+    const [first, second] = [0, 1].map((i) => {
+      const { x, z } = groupCenter('pack', i, 5);
+      return onScreen(view, area, x, 1, z).x;
+    }) as [number, number];
+    // A count of two digits is 19 px wide there.
+    expect(second - first).toBeGreaterThan(19);
   });
 
   it('makes a friend at least 24 px high on the lowest phone', () => {

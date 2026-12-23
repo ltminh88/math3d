@@ -15,6 +15,7 @@
   font-family: var(--font-display);
   font-size: 18px;
   font-weight: 800;
+  text-align: center;
   white-space: nowrap;
 }
 .forest-chip.ok {
@@ -29,14 +30,28 @@
 /* On a phone the friends stand as close together as a marked count is wide: the sign goes above
    the number there, so no count covers its neighbour's. */
 @media (max-width: 700px), (max-height: 520px) and (max-width: 1000px) {
-  .level-layer .forest-chip[data-mark] {
+  .forest-chip[data-mark] {
     width: min-content;
     padding: 2px 5px;
     border-radius: 12px;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1;
-    text-align: center;
     white-space: normal;
+  }
+}
+/* The baskets are drawn smaller sideways, and smallest while Safari shows its bars. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  .forest-labels > .forest-chip {
+    min-width: 22px;
+    padding: 1px 4px;
+    font-size: 16px;
+  }
+}
+@media (max-height: 340px) and (max-width: 1000px) {
+  .forest-labels > .forest-chip {
+    min-width: 18px;
+    padding: 1px 2px;
+    font-size: 14px;
   }
 }
 .forest-done {
