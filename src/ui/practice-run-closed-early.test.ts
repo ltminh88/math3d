@@ -12,8 +12,11 @@ interface QuizCallbacks {
 
 let callbacks: QuizCallbacks | undefined;
 let answersSaved = (): void => {};
-const onClose: (() => void)[] = [];
-const closeDialog = vi.fn();
+/** The page's one dialog. The browser shuts it at once and tells the listeners a moment later. */
+const dialog = Object.assign(new EventTarget(), { open: false });
+const closeDialog = vi.fn(() => {
+  dialog.open = false;
+});
 const commitDailyAnswers = vi.fn(
   () =>
     new Promise<boolean>((resolve) => {
@@ -32,12 +35,13 @@ vi.mock('./daily-quiz-item', () => ({
   },
 }));
 vi.mock('../quiz/daily-question', () => ({ buildDailyQuestion: () => ({}) }));
-vi.mock('./dialog', () => ({ openDialog: vi.fn(), closeDialog: () => closeDialog() }));
-vi.mock('./icons', () => ({
-  byId: () => ({
-    addEventListener: (_type: string, listener: () => void) => onClose.push(listener),
-  }),
+vi.mock('./dialog', () => ({
+  openDialog: () => {
+    dialog.open = true;
+  },
+  closeDialog: () => closeDialog(),
 }));
+vi.mock('./icons', () => ({ byId: () => dialog }));
 vi.mock('./hud', () => ({ refreshHud: vi.fn() }));
 vi.mock('./game-state', () => ({ gameState: { progress: { coins: 0, eCoins: 0 } } }));
 vi.mock('./progress-sync', () => ({ commitDailyAnswers: () => commitDailyAnswers() }));
@@ -68,9 +72,10 @@ const start = (keys: string[], onFinish = vi.fn()) =>
     onFinish,
   });
 
-/** The browser closes the dialog itself and tells each listener once. */
+const tellOfClosing = () => dialog.dispatchEvent(new Event('close'));
 const pressX = (): void => {
-  for (const listener of onClose.splice(0)) listener();
+  dialog.open = false;
+  tellOfClosing();
 };
 
 const finishSaving = async (): Promise<void> => {
@@ -80,7 +85,7 @@ const finishSaving = async (): Promise<void> => {
 
 beforeEach(() => {
   destroyPracticeRun();
-  onClose.length = 0;
+  dialog.open = false;
   callbacks = undefined;
   vi.clearAllMocks();
 });
@@ -122,6 +127,18 @@ describe('practice run closed while its answers are being saved', () => {
     expect(closeDialog).not.toHaveBeenCalled();
     await finishSaving();
     expect(closeDialog).toHaveBeenCalledOnce();
+    expect(currentPracticeRun()).toBeNull();
+  });
+
+  it('leaves a run alone that started before the browser told of the closing', async () => {
+    start(['mul:2x3', 'mul:2x4']);
+    callbacks?.onAnswered(answer);
+    callbacks?.onLeave();
+    await finishSaving();
+    const next = start(['mul:2x5']);
+    tellOfClosing();
+    expect(currentPracticeRun()).toBe(next);
+    pressX();
     expect(currentPracticeRun()).toBeNull();
   });
 
