@@ -46,13 +46,19 @@ function renderFace(cx: number, cy: number, h: number, m: number, roman: boolean
     const x = cx + (R - 28) * Math.sin(a);
     const y = cy - (R - 28) * Math.cos(a);
     parts.push(
-      dsLabel(x, y, roman ? romanFor(hour) : String(hour), 'middle', roman ? 'ds-clock-roman' : ''),
+      dsLabel(
+        x,
+        y,
+        roman ? romanFor(hour) : String(hour),
+        'middle',
+        roman ? 'ds-clock-roman' : 'ds-clock-number',
+      ),
     );
   }
   const hourAngle = ((h % 12) + m / 60) * 30;
   parts.push(
-    hand(cx, cy, hourAngle, 46, 'ds-clock-hour ds-clock-hand'),
-    hand(cx, cy, m * 6, 66, 'ds-clock-minute ds-clock-hand'),
+    hand(cx, cy, hourAngle, 46, 'ds-clock-hour'),
+    hand(cx, cy, m * 6, 66, 'ds-clock-minute'),
     svgEl('circle', { cx, cy, r: 5, class: 'ds-point' }),
   );
   return parts;

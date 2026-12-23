@@ -45,7 +45,7 @@ function renderColumn(col: PlaceColumn, x: number, colWidth: number): SVGElement
     );
   }
   if (col.blocks > 9) parts.push(dsLabel(cx, BASELINE - 9 * PITCH - 12, `×${col.blocks}`));
-  parts.push(dsLabel(cx, 196, String(col.blocks), 'middle', 'ds-place-digit'));
+  parts.push(dsLabel(cx, 196, String(col.blocks), 'middle', 'ds-place-count'));
   return parts;
 }
 

@@ -29,8 +29,8 @@ describe('the frame of a workshop shape', () => {
   it.each(SHAPES)('leaves no empty band above or below %s', (_, scene) => {
     const { corners, height } = shapeOutline(scene);
     const ys = corners.map(([, y]) => y);
-    expect(Math.min(...ys)).toBeLessThanOrEqual(51);
-    expect(height - Math.max(...ys)).toBeLessThanOrEqual(46);
+    expect(Math.min(...ys)).toBeLessThanOrEqual(27);
+    expect(height - Math.max(...ys)).toBeLessThanOrEqual(32);
   });
 
   it.each(SHAPES)('keeps every side label of %s inside', (_, scene) => {
@@ -48,7 +48,7 @@ describe('the frame of a workshop shape', () => {
     const { corners } = shapeOutline(rect(14, 2));
     const xs = corners.map(([x]) => x);
     const ys = corners.map(([, y]) => y);
-    expect(Math.max(...xs) - Math.min(...xs)).toBe(208);
+    expect(Math.max(...xs) - Math.min(...xs)).toBe(196);
     expect(Math.max(...ys) - Math.min(...ys)).toBe(40);
   });
 });

@@ -11,16 +11,16 @@ import type { WorkshopStrings } from './workshop-strings';
 
 type Ruler = Extract<GeoScene, { kind: 'ruler' }>;
 
-const MM = 2.7;
+const MM = 3.2;
 const LEFT = 18;
 const TOP = 54;
 // Close-up geometry: 30 units per mm, so even scaled into a 360 px frame a
 // millimetre stays over 10 px wide and neighbouring ticks stay apart.
-const ZOOM_MM = 27;
-const ZOOM_LEFT = 29;
-const ZOOM_TOP = 118;
-const ZOOM_HEIGHT = 76;
-const ZOOM_STEP = 84;
+const ZOOM_MM = 30;
+const ZOOM_LEFT = 41;
+const ZOOM_TOP = 128;
+const ZOOM_HEIGHT = 78;
+const ZOOM_STEP = 88;
 
 export function createRulerView(
   scene: Ruler,
@@ -39,15 +39,21 @@ export function createRulerView(
   svg.append(
     svgEl('rect', {
       x: x(scene.fromMm),
-      y: 11,
+      y: 14,
       width: (scene.toMm - scene.fromMm) * MM,
-      height: 36,
+      height: 30,
       rx: 8,
       class: 'ws-object',
     }),
   );
-  if ((scene.toMm - scene.fromMm) * MM > itemName.length * 13 + 16)
-    svg.append(label([x((scene.fromMm + scene.toMm) / 2), 29], itemName, 'ws-label ws-label--on'));
+  if ((scene.toMm - scene.fromMm) * MM > itemName.length * 7)
+    svg.append(
+      label(
+        [x((scene.fromMm + scene.toMm) / 2), 30],
+        itemName,
+        'ws-label ws-label--on ws-ruler-item',
+      ),
+    );
   svg.append(
     svgEl('rect', { x: 4, y: TOP, width: width - 8, height: 54, rx: 6, class: 'ws-ruler' }),
   );
@@ -57,13 +63,13 @@ export function createRulerView(
   for (let mm = 0; mm <= total; mm++) {
     const cm = mm % 10 === 0;
     if (!cm && tier === 1) continue;
-    const len = cm ? 14 : mm % 5 === 0 ? 10 : 7;
+    const len = cm ? 20 : mm % 5 === 0 ? 14 : 9;
     d += `M${x(mm)},${TOP}v${len}`;
   }
   svg.append(svgEl('path', { d, class: 'ws-ticks' }));
   for (let cm = 0; cm <= scene.maxCm; cm++)
-    svg.append(label([x(cm * 10), TOP + 40], String(cm), 'ws-label ws-label--ruler'));
-  svg.append(label([width - 20, TOP - 16], 'cm', 'ws-label ws-label--small'));
+    svg.append(label([x(cm * 10), TOP + 34], String(cm), 'ws-label ws-label--ruler'));
+  svg.append(label([width - 18, TOP + 34], 'cm', 'ws-label ws-label--small ws-ruler-unit'));
   ends.forEach((end, index) => {
     const cm = Math.floor(end / 10);
     const top = ZOOM_TOP + index * ZOOM_STEP;
@@ -81,7 +87,7 @@ export function createRulerView(
         x: x(cm * 10) - 3,
         y: TOP - 3,
         width: 10 * MM + 6,
-        height: 20,
+        height: 60,
         rx: 4,
         class: 'ws-closeup-outline',
       }),
@@ -104,24 +110,24 @@ export function createRulerView(
     svg.append(
       svgEl('rect', {
         x: from,
-        y: top + 3,
+        y: top + 6,
         width: to - from,
-        height: 15,
+        height: 18,
         rx: 6,
         class: 'ws-object',
       }),
     );
     let ticks = '';
     for (let mm = 0; mm <= 10; mm++) {
-      const len = mm % 10 === 0 ? 8 : mm === 5 ? 6 : 5;
-      ticks += `M${zx(mm)},${top + 20}v${len}`;
+      const len = mm % 10 === 0 ? 20 : mm === 5 ? 15 : 10;
+      ticks += `M${zx(mm)},${top + 28}v${len}`;
     }
     svg.append(svgEl('path', { d: ticks, class: 'ws-ticks' }));
     if (scene.showMmLabels)
       for (let mm = 1; mm <= 9; mm++)
-        svg.append(label([zx(mm), top + 44], String(mm), 'ws-label ws-label--mm'));
-    svg.append(label([zx(0), top + 56], String(cm), 'ws-label ws-label--ruler'));
-    svg.append(label([zx(10), top + 56], String(cm + 1), 'ws-label ws-label--ruler'));
+        svg.append(label([zx(mm), top + 58], String(mm), 'ws-label ws-label--mm'));
+    svg.append(label([zx(0), top + 68], String(cm), 'ws-label ws-label--ruler'));
+    svg.append(label([zx(10), top + 68], String(cm + 1), 'ws-label ws-label--ruler'));
   });
   element.append(svg);
   return element;

@@ -75,7 +75,13 @@ function renderNumberLine(scene: NumberLineScene): SVGElement {
       }),
     );
     svg.append(
-      dsLabel(midX, Math.max(16, LINE_Y - h / 2 - 18), jump.by >= 0 ? `+${jump.by}` : `${jump.by}`),
+      dsLabel(
+        midX,
+        LINE_Y - h / 2 - 15,
+        jump.by >= 0 ? `+${jump.by}` : `${jump.by}`,
+        'middle',
+        'ds-jump-label',
+      ),
     );
   }
   let missingSeen = 0;
@@ -88,7 +94,7 @@ function renderNumberLine(scene: NumberLineScene): SVGElement {
       svg.append(dsLabel(x, 34, letter));
       svg.append(dsLabel(x, 102, '?'));
     } else {
-      svg.append(dsLabel(x, 102, formatNumber(mark)));
+      svg.append(dsLabel(x, 102, formatNumber(mark), 'middle', 'ds-mark-label'));
     }
   });
   return svg;

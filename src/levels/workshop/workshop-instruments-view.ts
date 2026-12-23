@@ -20,11 +20,11 @@ const wrap = (className: string, svg: SVGSVGElement): HTMLElement => {
 
 const PAN_TOP = 84;
 const WEIGHT_HEIGHT = 26;
-const WEIGHT_GAP = 6;
+const WEIGHT_GAP = 2;
 const WEIGHTS_IN_A_ROW = 3;
 
 /** The foot of a weight: room for "50g" or "5g" at the 16 px of .ws-label--weight. */
-const weightWidth = (grams: number): number => (grams < 10 ? 44 : 56);
+const weightWidth = (grams: number): number => (grams < 10 ? 27 : 35);
 
 /**
  * The weights on the right pan. The child adds the numbers on them, so none
@@ -35,7 +35,7 @@ function appendWeights(svg: SVGSVGElement, weights: readonly number[]): void {
     const row = weights.slice(from, from + WEIGHTS_IN_A_ROW);
     const foot = PAN_TOP - 1 - (from / WEIGHTS_IN_A_ROW) * (WEIGHT_HEIGHT + 1);
     const total = row.reduce((sum, g) => sum + weightWidth(g) + WEIGHT_GAP, -WEIGHT_GAP);
-    let left = 290 - total / 2;
+    let left = 250 - total / 2;
     for (const g of row) {
       const w = weightWidth(g);
       svg.append(
@@ -60,53 +60,58 @@ export function createBalanceView(
   // Both drawings fill their frame: the height is capped on phones, so empty
   // space above the beam only makes the numbers on the weights smaller.
   if (scene.platform) {
-    const svg = svgRoot(380, 84, ws('board'));
+    const svg = svgRoot(320, 84, ws('board'));
     // A flat platform scale (R254): kg estimates weigh whole objects (a
     // watermelon, a chair) that no beam balance could carry — no beam, no
     // pans, no weights.
     const n = scene.count;
-    svg.append(svgEl('rect', { x: 70, y: 46, width: 240, height: 14, rx: 4, class: 'ws-metal' }));
+    svg.append(svgEl('rect', { x: 40, y: 46, width: 240, height: 14, rx: 4, class: 'ws-metal' }));
     for (let i = 0; i < n; i++) {
-      const cx = 190 + (i - (n - 1) / 2) * Math.min(22, 80 / n);
+      const cx = 160 + (i - (n - 1) / 2) * Math.min(22, 80 / n);
       svg.append(svgEl('circle', { cx, cy: 32, r: 14, class: 'ws-goods' }));
     }
     svg.append(
-      label([190, 71], n > 1 ? `${n} × ${itemName}` : itemName, 'ws-label ws-label--small'),
+      label(
+        [160, 74],
+        n > 1 ? `${n} × ${itemName}` : itemName,
+        'ws-label ws-label--small ws-balance-caption',
+      ),
     );
     return wrap('workshop-balance', svg);
   }
-  const svg = svgRoot(380, 140, ws('board'));
+  const svg = svgRoot(320, 140, ws('board'));
   svg.append(
-    svgEl('path', { d: 'M180,136h20l-6,-120h-8z', class: 'ws-metal' }),
-    svgEl('rect', { x: 30, y: 8, width: 320, height: 8, rx: 4, class: 'ws-metal' }),
-    svgEl('path', { d: `M0,${PAN_TOP}h180l-16,20h-148z`, class: 'ws-pan' }),
-    svgEl('path', { d: `M200,${PAN_TOP}h180l-16,20h-148z`, class: 'ws-pan' }),
-    svgEl('path', { d: `M90,16V${PAN_TOP}M290,16V${PAN_TOP}`, class: 'ws-string' }),
+    svgEl('path', { d: 'M150,136h20l-6,-120h-8z', class: 'ws-metal' }),
+    svgEl('rect', { x: 30, y: 8, width: 260, height: 8, rx: 4, class: 'ws-metal' }),
+    svgEl('path', { d: `M14,${PAN_TOP}h112l-12,20h-88z`, class: 'ws-pan' }),
+    svgEl('path', { d: `M194,${PAN_TOP}h112l-12,20h-88z`, class: 'ws-pan' }),
+    svgEl('path', { d: `M70,16V${PAN_TOP}M250,16V${PAN_TOP}`, class: 'ws-string' }),
   );
   const n = scene.count;
   for (let i = 0; i < n; i++) {
-    const cx = 90 + (i - (n - 1) / 2) * Math.min(22, 80 / n);
+    const cx = 70 + (i - (n - 1) / 2) * Math.min(22, 80 / n);
     svg.append(svgEl('circle', { cx, cy: PAN_TOP - 14, r: 12, class: 'ws-goods' }));
   }
   // The caption stays centred under its pan; only a name too long for the
   // left edge shifts right, just enough to fit. The halo is only for a
   // caption long enough to reach the stem behind it.
   const caption = n > 1 ? `${n} × ${itemName}` : itemName;
-  const half = caption.length * 7;
-  const cx = Math.min(190, Math.max(90, half + 4));
-  const halo = '';
-  svg.append(label([cx, 116], caption, `ws-label ws-label--small${halo}`));
+  const half = caption.length * 4;
+  const cx = Math.max(70, half + 4);
+  const halo = cx + half > 150 ? ' ws-label--halo' : '';
+  svg.append(label([cx, 124], caption, `ws-label ws-label--small ws-balance-caption${halo}`));
   const weights = scene.weights;
   appendWeights(svg, weights);
   // The "weights" caption belongs to the weights: an empty balance (a
   // convert / estimate scene) has none to name (R254).
-  if (weights.length > 0) svg.append(label([300, 124], ws('weights'), 'ws-label ws-label--small'));
+  if (weights.length > 0)
+    svg.append(label([250, 124], ws('weights'), 'ws-label ws-label--small ws-weights-caption'));
   return wrap('workshop-balance', svg);
 }
 
 export function createJugView(scene: Of<'jug'>, ws: WorkshopStrings): HTMLElement {
-  const svg = svgRoot(280, 220, ws('board'));
-  const [top, bottom, left, right] = [36, 200, 110, 210];
+  const svg = svgRoot(220, 230, ws('board'));
+  const [top, bottom, left, right] = [30, 210, 76, 176];
   const step = (bottom - top) / scene.marks;
   const water = bottom - scene.level * step;
   svg.append(
@@ -130,9 +135,14 @@ export function createJugView(scene: Of<'jug'>, ws: WorkshopStrings): HTMLElemen
   // a "1000 ml" tag next to a 5–10 l bucket is the wrong instrument.
   if (!scene.hideCapacity)
     svg.append(
-      label([104, top], `${formatNumber(scene.capacity)} ml`, 'ws-label ws-label--small', 'end'),
+      label(
+        [left - 8, top],
+        `${formatNumber(scene.capacity)} ml`,
+        'ws-label ws-label--small ws-jug-capacity',
+        'end',
+      ),
     );
-  svg.append(label([96, bottom], '0', 'ws-label ws-label--small'));
+  svg.append(label([left - 14, bottom], '0', 'ws-label ws-label--small ws-jug-zero'));
   return wrap('workshop-jug', svg);
 }
 
@@ -145,8 +155,8 @@ export function createThermometersView(
   const tMax = scene.max ?? 50;
   const n = scene.readings.length;
   const width = Math.max(150, n * 100);
-  const svg = svgRoot(width, 306, ws('board'));
-  const [top, bottom] = [52, 222];
+  const svg = svgRoot(width, 265, ws('board'));
+  const [top, bottom] = [20, 214];
   const y = (t: number) => bottom - (t / tMax) * (bottom - top);
   scene.readings.forEach((r, i) => {
     const cx = width / (2 * n) + (i * width) / n;
@@ -175,15 +185,15 @@ export function createThermometersView(
     for (let t = 0; t <= tMax; t += 10)
       svg.append(
         label(
-          [cx - 10, y(t)],
+          [cx - 14, y(t)],
           String(t),
-          `ws-label ws-label--small${(t % 20 === 0 && t !== 40) || t === tMax ? '' : ' ws-label--minor'}`,
+          'ws-label ws-label--small ws-temp-number',
           'end',
+          `--col:${i};--cols:${n}`,
         ),
       );
-    svg.append(label([cx, 278], r.label, 'ws-label ws-place-label'));
+    svg.append(label([cx, 255], r.label, 'ws-label ws-place-label', 'middle', `--col:${i};--cols:${n}`));
   });
-  const cxLast = width / (2 * n) + ((n - 1) * width) / n;
-  svg.append(label([cxLast + 24, 26], '°C', 'ws-label ws-unit-label'));
+  svg.append(label([width - 16, top], '°C', 'ws-label ws-label--small ws-unit-label'));
   return wrap('workshop-thermometers', svg);
 }

@@ -8,9 +8,9 @@ import type { DialogSceneRenderer } from '../dialog-scene-registry';
 import { dsLabel, sceneRoot } from '../dialog-scene-svg';
 
 const WIDTH = 420;
-const HEIGHT = 214;
+const HEIGHT = 168;
 const STEP_W = 92;
-const STEP_H = 48;
+const STEP_H = 34;
 const X0 = 14;
 const Y0 = 12;
 const UNITS: readonly LengthUnit[] = ['m', 'dm', 'cm', 'mm'];
@@ -33,7 +33,7 @@ function renderLengthLadder(scene: LengthScene): SVGElement {
         class: highlighted.has(unit) ? 'ds-shape ds-highlight' : 'ds-shape',
       }),
     );
-    svg.append(dsLabel(x + STEP_W / 2, y + STEP_H / 2 + 1, unit));
+    svg.append(dsLabel(x + STEP_W / 2, y + STEP_H / 2 + 1, unit, 'middle', 'ds-ladder-unit'));
     if (!last) {
       const ax = x + STEP_W - 8;
       const ay = y + STEP_H;
@@ -53,7 +53,7 @@ function renderLengthLadder(scene: LengthScene): SVGElement {
           class: 'ds-point',
         }),
       );
-      svg.append(dsLabel(ax + 24, ay - 30, scene.arrows ?? '×10', 'start', 'ds-ladder-arrow'));
+      svg.append(dsLabel(ax + 24, ay - 10, scene.arrows ?? '×10', 'start', 'ds-ladder-arrow'));
     }
   });
   return svg;

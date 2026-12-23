@@ -121,7 +121,8 @@ for (const level of STEP_CARD_LEVELS)
             state.picLabelOverlaps +
             state.picLabelClipped +
             state.picLabelNear +
-            state.picLabelOnStroke;
+            state.picLabelOnStroke +
+            state.picLabelCharOverlaps;
           const seen = bySkill.get(skill);
           if (!seen) {
             bySkill.set(skill, {

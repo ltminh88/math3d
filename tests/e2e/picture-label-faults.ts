@@ -8,6 +8,7 @@ export interface PictureLabelFaults {
   picLabelClipped: number;
   picLabelNear: number;
   picLabelOnStroke: number;
+  picLabelCharOverlaps: number;
   picLabelSample: string;
 }
 
@@ -18,6 +19,7 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
     picLabelClipped: 0,
     picLabelNear: 0,
     picLabelOnStroke: 0,
+    picLabelCharOverlaps: 0,
     picLabelSample: '',
   };
   if (!panel) return out;
@@ -27,8 +29,13 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
   };
   for (const svg of panel.querySelectorAll('svg')) {
     if (!svg.checkVisibility()) continue;
-    const frame = svg.getBoundingClientRect();
-    if (frame.height < 30 || frame.width < 60) continue;
+    // Labels may spill past the svg edge into the board's empty room
+    // (overflow visible on phones); cut means cut by the board itself.
+    const host =
+      svg.closest('[class*="board"], [class*="scene"], .kit-step-card__story') ?? svg.parentElement;
+    const frame = (host ?? svg).getBoundingClientRect();
+    const svgFrame = svg.getBoundingClientRect();
+    if (svgFrame.height < 30 || svgFrame.width < 60) continue;
     const labels = [...svg.querySelectorAll('text')].flatMap((t) => {
       const text = (t.textContent ?? '').trim();
       const style = getComputedStyle(t);
@@ -43,8 +50,16 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
           x1 = -Infinity,
           y1 = -Infinity;
         const chars = (t as SVGTextContentElement).getNumberOfChars();
+        let prevRight = -Infinity;
         for (let i = 0; i < chars; i++) {
           const e = (t as SVGTextContentElement).getExtentOfChar(i);
+          const charLeft = m.a * e.x + m.e;
+          const charRight = m.a * (e.x + e.width) + m.e;
+          if (prevRight - charLeft > 1) {
+            out.picLabelCharOverlaps += 1;
+            note('chars', text);
+          }
+          prevRight = Math.max(prevRight, charRight);
           for (const [x, y] of [
             [e.x, e.y],
             [e.x + e.width, e.y],

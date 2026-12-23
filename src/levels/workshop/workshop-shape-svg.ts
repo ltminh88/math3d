@@ -34,15 +34,15 @@ export interface ShapeOutline {
   readonly height: number;
 }
 
-const W = 360;
+const W = 300;
 /** A rectangle's longest sides; what is left of W beside it holds the side labels. */
-const RECT_MAX = { w: 208, h: 96 };
+const RECT_MAX = { w: 196, h: 96 };
 const RECT_LEAST_H = 40;
 // Above and below a shape only its labels need room. The frame ends there: any empty band makes
 // the whole picture, numbers included, smaller wherever the height is short.
-const ROOM_ABOVE = 40;
+const ROOM_ABOVE = 27;
 /** More than above: a gate pushes its side's label down (the practice dialog's fence). */
-const ROOM_BELOW = 46;
+const ROOM_BELOW = 32;
 
 /** Corners of a rectangle scene fitted into the board (very thin ones are thickened). */
 function rectCorners(width: number, height: number): Pt[] {
@@ -60,15 +60,15 @@ function rectCorners(width: number, height: number): Pt[] {
 
 /** The top corner carries no label. */
 const TRIANGLE: Pt[] = [
-  [100, 130],
-  [290, 130],
-  [190, 34],
+  [60, 130],
+  [250, 130],
+  [150, 10],
 ];
 const QUAD: Pt[] = [
-  [96, 137],
-  [294, 149],
-  [272, 55],
-  [124, 51],
+  [56, 137],
+  [254, 149],
+  [232, 31],
+  [84, 27],
 ];
 
 const framed = (corners: readonly Pt[]): ShapeOutline => ({
@@ -86,7 +86,7 @@ export function shapeOutline(scene: GeoScene): ShapeOutline {
 /** Midpoint of side i pushed out along the side's own normal (where its label goes).
  * The push covers the label's half-width across a vertical side and its half-height
  * across a horizontal one, so the side never runs through the text. */
-export function sideLabelPoint(outline: ShapeOutline, i: number): Pt {
+export function sideLabelNormal(outline: ShapeOutline, i: number): Pt {
   const c = outline.corners;
   const a = c[i] as Pt;
   const b = c[(i + 1) % c.length] as Pt;
@@ -103,8 +103,28 @@ export function sideLabelPoint(outline: ShapeOutline, i: number): Pt {
     nx = -nx;
     ny = -ny;
   }
-  const out = Math.abs(nx) * 34 + Math.abs(ny) * 18 + 4;
-  return [mx + nx * out, my + ny * out];
+  return [nx, ny];
+}
+
+export function sideLabelPoint(outline: ShapeOutline, i: number): Pt {
+  const c = outline.corners;
+  const a = c[i] as Pt;
+  const b = c[(i + 1) % c.length] as Pt;
+  const [nx, ny] = sideLabelNormal(outline, i);
+  const out = Math.abs(nx) * 21 + Math.abs(ny) * 13 + 2;
+  return [(a[0] + b[0]) / 2 + nx * out, (a[1] + b[1]) / 2 + ny * out];
+}
+
+/** A side label carrying its outward normal, so a phone sheet can push it
+ * further from the side by transform without moving any coordinate. */
+export function sideLabel(
+  outline: ShapeOutline,
+  i: number,
+  text: string,
+  point: Pt = sideLabelPoint(outline, i),
+): SVGTextElement {
+  const [nx, ny] = sideLabelNormal(outline, i);
+  return label(point, text, 'ws-label ws-side-label', 'middle', `--nx:${nx};--ny:${ny}`);
 }
 
 /** Where the length of a fence side goes: a gate stands on the bottom side, its label below it. */
@@ -119,10 +139,18 @@ export function label(
   text: string,
   className = 'ws-label',
   anchor: 'middle' | 'start' | 'end' = 'middle',
+  style?: string,
 ): SVGTextElement {
   return svgEl(
     'text',
-    { x: p[0], y: p[1], class: className, 'text-anchor': anchor, 'dominant-baseline': 'middle' },
+    {
+      x: p[0],
+      y: p[1],
+      class: className,
+      'text-anchor': anchor,
+      'dominant-baseline': 'middle',
+      ...(style ? { style } : {}),
+    },
     text,
   );
 }
