@@ -56,9 +56,6 @@ export class GardenRoundController {
     if (!round) return;
     const guide = this.gs(GUIDE_KEYS[round.kind]);
     this.panel.showRound(this.flow.index, this.flow.rounds.length, round.kind, guide);
-    if (round.skillId === 'add-sub-column' && this.panel.panel)
-      this.panel.panel.dataset.columnSum = '';
-    else if (this.panel.panel) delete this.panel.panel.dataset.columnSum;
     this.showKind(round.kind);
     this.card?.destroy();
     this.card = createStepCard(round.item, {

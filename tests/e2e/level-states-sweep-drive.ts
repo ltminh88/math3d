@@ -14,6 +14,8 @@ export interface SweepMeasure {
   covered: number;
   hintInSight: boolean | null;
   nextInSight: boolean | null;
+  panelHeight: number;
+  leaveCovered: boolean;
   sample: string;
 }
 
@@ -39,6 +41,8 @@ export function measurePanelInPage(level: string): SweepMeasure {
     covered: 0,
     hintInSight: null,
     nextInSight: null,
+    panelHeight: 0,
+    leaveCovered: false,
     sample: panel ? '' : 'no panel',
   };
   if (!panel) return empty;
@@ -129,6 +133,15 @@ export function measurePanelInPage(level: string): SweepMeasure {
       sight(`.${level}-hint-button`) ??
       sight('.field-tools .field-tool:last-child'),
     nextInSight: sight('.reasoning-round__next') ?? sight(`.${level}-next`),
+    panelHeight: Math.round(p.height),
+    leaveCovered: (() => {
+      const leave = document.querySelector('.level-leave') as HTMLElement | null;
+      if (!leave) return false;
+      const r = leave.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) return false;
+      const at = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return !(at && (at === leave || leave.contains(at)));
+    })(),
     sample: samples.join(' '),
   };
 }

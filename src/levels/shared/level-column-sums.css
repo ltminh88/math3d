@@ -1,111 +1,95 @@
 /* Column sums in a level panel (Pháo Đài Số, Khu Vườn): the picture is redrawn as the
    child answers (daily-item-picture.ts), so it holds every answer and the step list may
    fold. Without this a five-digit sum scrolled 796 px at 744x1133 and the picture — the
-   thing being read — left the screen. The picture gives way first: it is capped by the
-   frame's height, the steps and keys never shrink below a readable, tappable size. */
+   thing being read — left the screen. Every rule keys off the picture that keeps the
+   answers: a column question with no picture (mental maths) keeps the level's own
+   layout, its story and its done steps. Phone landscape (max-height 520 px) is the
+   shared landscape sheet's, so these rules stand aside there. */
+@media (min-height: 521px), (min-width: 1001px) {
+  /* Only the step just done and the step in hand stay listed; their numbers are their
+     own (step-card.ts sets each row's value), so the count never restarts. */
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers])
+  .kit-step--done:nth-last-child(n + 3),
+  .garden-panel:has(> .garden-scene[data-keeps-answers]) .kit-step--done:nth-last-child(n + 3) {
+    display: none;
+  }
 
-/* Only the step just done and the step in hand stay listed; their numbers are their own
-   (step-card.ts sets each row's value), so the count never restarts. */
-.numberfort-panel[data-column-sum] .kit-step--done:nth-last-child(n + 3),
-.garden-panel[data-column-sum] .kit-step--done:nth-last-child(n + 3) {
-  display: none;
-}
+  /* The tick stands beside its answer, on the question's line where it fits: pushed to a
+     line of its own it cost every done step about 24 px at iPad frames. */
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) .kit-step--done .kit-step__prompt,
+  .garden-panel:has(> .garden-scene[data-keeps-answers]) .kit-step--done .kit-step__prompt {
+    display: inline;
+    margin: 0;
+  }
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) .kit-step--done .kit-step__answer,
+  .garden-panel:has(> .garden-scene[data-keeps-answers]) .kit-step--done .kit-step__answer {
+    margin-left: 0.35em;
+    white-space: nowrap;
+  }
 
-/* The tick stands beside its answer, on the question's line where it fits: pushed to a
-   line of its own it cost every done step about 24 px at iPad frames. */
-.numberfort-panel[data-column-sum] .kit-step--done .kit-step__prompt,
-.garden-panel[data-column-sum] .kit-step--done .kit-step__prompt {
-  display: inline;
-  margin: 0;
-}
-.numberfort-panel[data-column-sum] .kit-step--done .kit-step__answer,
-.garden-panel[data-column-sum] .kit-step--done .kit-step__answer {
-  margin-left: 0.35em;
-  white-space: nowrap;
-}
+  /* The panel hugs its content under a cap, as on main, and the picture is the one
+     part that gives way when the cap is reached (practice-dialog-picture-room.css):
+     story, steps, pad, hint and feedback keep their size, the sum shrinks instead of
+     scrolling out of sight or covering the leave button and guide card. */
+  .level-layer .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]),
+  .level-layer .garden-panel:has(> .garden-scene[data-keeps-answers]) {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100% - 92px);
+  }
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) > *,
+  .garden-panel:has(> .garden-scene[data-keeps-answers]) > * {
+    flex: none;
+  }
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) > .numberfort-scene,
+  .garden-panel:has(> .garden-scene[data-keeps-answers]) > .garden-scene {
+    display: flex;
+    flex: 0 1 auto;
+    min-height: 84px;
+  }
+  .numberfort-scene[data-keeps-answers] svg,
+  .garden-scene[data-keeps-answers] svg {
+    display: block;
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    margin-inline: auto;
+  }
+  /* A bottom sheet may grow past the share main gave it — the picture alone cannot
+     shrink enough on a small phone — but it stops below the guide card, and the
+     progress badge takes the top row (where the zoom sheet already expects it)
+     instead of sitting over the sheet. */
+  @media (max-width: 760px) {
+    .level-layer .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]),
+    .level-layer .garden-panel:has(> .garden-scene[data-keeps-answers]) {
+      max-height: calc(100% - 136px);
+    }
+    .level-layer:has(.numberfort-panel > .numberfort-scene[data-keeps-answers])
+      .numberfort-progress,
+    .level-layer:has(.garden-panel > .garden-scene[data-keeps-answers]) .garden-progress {
+      top: max(12px, env(safe-area-inset-top));
+      bottom: auto;
+    }
+  }
+  @media (orientation: portrait) and (min-width: 761px) and (max-width: 1100px) {
+    .level-layer .garden-panel:has(> .garden-scene[data-keeps-answers]) {
+      max-height: calc(58% + 18px);
+    }
+  }
 
-/* The picture stays in sight while a step is asked: capped by height, centred, as wide
-   as that height allows. In a side panel it already fits under the cap, so it keeps the
-   size it had; in a wide bottom sheet it stops growing with the sheet's width. */
-.numberfort-scene[data-keeps-answers] svg,
-.garden-scene[data-keeps-answers] svg {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 30dvh;
-  margin-inline: auto;
-}
-
-/* A wide bottom sheet (iPad portrait, a phone sideways) has room for the pad in two
-   rows of six; four rows of three pushed the hint off the sheet. */
-@media (min-width: 700px) and (max-width: 1000px) {
-  .numberfort-panel[data-column-sum] .kit-step-card .kit-pad,
-  .garden-panel[data-column-sum] .kit-step-card .kit-pad {
+  /* Six keys to a row wherever a column sum stands: at 360 px the sheet is 304 px wide
+     inside, exactly six 44 px keys and their gaps, and two rows saved is what keeps the
+     hint on the sheet. The keyboard line goes too; the pad says it all. */
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) .kit-step-card .kit-pad,
+  .garden-panel:has(> .garden-scene[data-keeps-answers]) .kit-step-card .kit-pad {
     grid-template-columns: repeat(6, minmax(44px, 1fr));
     max-width: none;
   }
-}
-
-/* The panel is a column of definite height and the picture is the one part that gives
-   way: story, steps, pad, hint and feedback keep their size, the sum shrinks (never
-   below a readable band) instead of scrolling out of sight. */
-.numberfort-panel[data-column-sum],
-.garden-panel[data-column-sum] {
-  display: flex;
-  flex-direction: column;
-  height: calc(100% - 92px);
-  max-height: none;
-  overflow: hidden;
-}
-.numberfort-panel[data-column-sum] > *,
-.garden-panel[data-column-sum] > * {
-  flex: none;
-}
-.numberfort-panel[data-column-sum] > .numberfort-scene,
-.garden-panel[data-column-sum] > .garden-scene {
-  flex: 0 1 auto;
-  min-height: 84px;
-}
-.numberfort-scene[data-keeps-answers] svg,
-.garden-scene[data-keeps-answers] svg {
-  width: 100%;
-  height: 100%;
-  max-height: none;
-}
-@media (max-width: 760px), (max-height: 520px) and (max-width: 1000px) {
-  .numberfort-panel[data-column-sum] {
-    height: calc(100% - 24px);
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) .numberfort-keys,
+  .garden-panel:has(> .garden-scene[data-keeps-answers]) .garden-keys {
+    display: none;
+  }
+  .garden-panel:has(> .garden-scene[data-keeps-answers]) .garden-pots {
+    display: none;
   }
 }
-@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
-  .garden-panel[data-column-sum] {
-    height: calc(100% - 24px);
-  }
-}
-
-/* Six keys to a row wherever a column sum stands: at 360 px the sheet is 304 px wide
-   inside, exactly six 44 px keys and their gaps, and two rows saved is what keeps the
-   hint on the sheet. The keyboard line goes too; the pad says it all. */
-.numberfort-panel[data-column-sum] .kit-step-card .kit-pad,
-.garden-panel[data-column-sum] .kit-step-card .kit-pad {
-  grid-template-columns: repeat(6, minmax(44px, 1fr));
-  max-width: none;
-}
-.numberfort-panel[data-column-sum] .numberfort-keys,
-.garden-panel[data-column-sum] .garden-keys {
-  display: none;
-}
-
-.garden-panel[data-column-sum] .garden-pots {
-  display: none;
-}
-
-/* A phone sideways is 360 px tall: one column cannot hold picture, steps and hint, so
-   the sum stands beside the steps instead of above them. */
-
-/* Small upright phones: tighter gaps and a shorter picture band, never smaller text. */
-
-/* While feedback or a hint is on show on a small phone, the step just done gives its
-   line to them; its answer is in the picture above. */
-

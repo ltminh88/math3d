@@ -1,137 +1,52 @@
-/* Column sums on small frames: a phone sideways stands the sum beside the steps,
-   a small upright phone tightens gaps. Split from level-column-sums.css. */
-@media (max-height: 520px) {
-  .numberfort-panel[data-column-sum],
-  .garden-panel[data-column-sum] {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-    grid-template-rows: repeat(6, auto);
-    column-gap: 14px;
-    align-content: start;
-  }
-  .numberfort-panel[data-column-sum] > .numberfort-scene,
-  .garden-panel[data-column-sum] > .garden-scene {
-    grid-row: 1 / 7;
-    height: 100%;
-    min-height: 0;
-  }
-  .numberfort-panel[data-column-sum] > :not(.numberfort-scene),
-  .garden-panel[data-column-sum] > :not(.garden-scene) {
-    grid-column: 2;
-    min-width: 0;
-  }
-  .numberfort-panel[data-column-sum] .kit-step-card .kit-pad,
-  .garden-panel[data-column-sum] .kit-step-card .kit-pad {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .numberfort-panel[data-column-sum] > :nth-child(1),
-  .garden-panel[data-column-sum] > :nth-child(1) {
-    grid-row: 1;
-  }
-  .numberfort-panel[data-column-sum] > :nth-child(3),
-  .garden-panel[data-column-sum] > :nth-child(4) {
-    grid-row: 2;
-  }
-  .numberfort-panel[data-column-sum] > :nth-child(4),
-  .garden-panel[data-column-sum] > :nth-child(5) {
-    grid-row: 3;
-  }
-  .numberfort-panel[data-column-sum] > :nth-child(5),
-  .garden-panel[data-column-sum] > :nth-child(6) {
-    grid-row: 4;
-  }
-  .numberfort-panel[data-column-sum] > :nth-child(6),
-  .garden-panel[data-column-sum] > :nth-child(7) {
-    grid-row: 5;
-  }
-  .numberfort-panel[data-column-sum] > :nth-child(7),
-  .garden-panel[data-column-sum] > :nth-child(8) {
-    grid-row: 6;
-  }
-  .numberfort-panel[data-column-sum] .question-intro,
-  .garden-panel[data-column-sum] .garden-kind {
-    display: none;
-  }
-  .numberfort-panel[data-column-sum] .kit-step-card,
-  .garden-panel[data-column-sum] .kit-step-card {
-    gap: 6px;
-    font-size: 15px;
-  }
-  .numberfort-panel[data-column-sum] .feedback,
-  .garden-panel[data-column-sum] .feedback,
-  .numberfort-panel[data-column-sum] .numberfort-hint,
-  .garden-panel[data-column-sum] .garden-hint {
-    font-size: 14px;
-    line-height: 1.3;
-    margin: 0;
-  }
-  .numberfort-panel[data-column-sum],
-  .garden-panel[data-column-sum] {
-    grid-template-rows: auto auto minmax(0, 1fr) auto minmax(0, 1fr) auto;
-  }
-  .numberfort-panel[data-column-sum] .feedback,
-  .garden-panel[data-column-sum] .feedback,
-  .numberfort-panel[data-column-sum] .numberfort-hint,
-  .garden-panel[data-column-sum] .garden-hint {
-    min-height: 0;
-    overflow-y: auto;
-  }
-  .numberfort-panel[data-column-sum]:has(.feedback:not(:empty)) .kit-step--done,
-  .garden-panel[data-column-sum]:has(.feedback:not(:empty)) .kit-step--done,
-  .numberfort-panel[data-column-sum]:has(.numberfort-hint:not([hidden])) .kit-step--done,
-  .garden-panel[data-column-sum]:has(.garden-hint:not([hidden])) .kit-step--done {
-    display: none;
-  }
-  .numberfort-panel[data-column-sum]:has(.numberfort-hint:not([hidden])) .kit-step-card__story,
-  .garden-panel[data-column-sum]:has(.garden-hint:not([hidden])) .kit-step-card__story,
-  .numberfort-panel[data-column-sum]:has(.feedback:not(:empty)) .kit-step-card__story,
-  .garden-panel[data-column-sum]:has(.feedback:not(:empty)) .kit-step-card__story {
-    display: none;
-  }
-  .numberfort-panel[data-column-sum],
-  .garden-panel[data-column-sum] {
-    padding-block: 8px;
-  }
-  .numberfort-panel[data-column-sum],
-  .garden-panel[data-column-sum] {
-    height: calc(100% - 12px);
-  }
-  .numberfort-panel[data-column-sum],
-  .garden-panel[data-column-sum] {
-    padding-block: 4px;
-  }
-}
-
+/* Column sums on a small upright phone: tighter gaps and a shorter picture band,
+   never smaller text. Phone landscape belongs to the shared landscape sheet.
+   Only a picture that keeps the answers may fold a done step away. */
 @media (max-width: 430px) and (min-height: 521px) {
-  .numberfort-panel[data-column-sum] > .numberfort-scene,
-  .garden-panel[data-column-sum] > .garden-scene {
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) > .numberfort-scene,
+  .garden-panel:has(> .garden-scene[data-keeps-answers]) > .garden-scene {
     min-height: 60px;
   }
-  .numberfort-panel[data-column-sum] .kit-step-card,
-  .garden-panel[data-column-sum] .kit-step-card {
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) .kit-step-card,
+  .garden-panel:has(> .garden-scene[data-keeps-answers]) .kit-step-card {
     gap: 8px;
   }
-  .numberfort-panel[data-column-sum] .question-intro,
-  .garden-panel[data-column-sum] .garden-kind {
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) .question-intro,
+  .garden-panel:has(> .garden-scene[data-keeps-answers]) .garden-kind {
     display: none;
   }
-  .numberfort-panel[data-column-sum] .feedback,
-  .garden-panel[data-column-sum] .feedback,
-  .numberfort-panel[data-column-sum] .numberfort-hint,
-  .garden-panel[data-column-sum] .garden-hint {
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) .feedback,
+  .garden-panel:has(> .garden-scene[data-keeps-answers]) .feedback,
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) .numberfort-hint,
+  .garden-panel:has(> .garden-scene[data-keeps-answers]) .garden-hint {
     font-size: 15px;
     line-height: 1.35;
   }
-  .numberfort-panel[data-column-sum]:has(.feedback:not(:empty)) .kit-step--done,
-  .garden-panel[data-column-sum]:has(.feedback:not(:empty)) .kit-step--done,
-  .numberfort-panel[data-column-sum]:has(.numberfort-hint:not([hidden])) .kit-step--done,
-  .garden-panel[data-column-sum]:has(.garden-hint:not([hidden])) .kit-step--done {
+  /* While feedback or a hint is on show, the step just done gives its line to them;
+     its answer is in the picture above. */
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]):has(.feedback:not(:empty))
+  .kit-step--done,
+  .garden-panel:has(> .garden-scene[data-keeps-answers]):has(.feedback:not(:empty)) .kit-step--done,
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]):has(.numberfort-hint:not([hidden]))
+    .kit-step--done,
+  .garden-panel:has(> .garden-scene[data-keeps-answers]):has(.garden-hint:not([hidden]))
+    .kit-step--done {
     display: none;
   }
-  .numberfort-panel[data-column-sum] .feedback,
-  .garden-panel[data-column-sum] .feedback {
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) .feedback,
+  .garden-panel:has(> .garden-scene[data-keeps-answers]) .feedback {
     flex: 0 1 auto;
     min-height: 0;
     overflow-y: auto;
+  }
+  /* The story line gives its room up the same way: the sum itself is in the picture. */
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]):has(.feedback:not(:empty))
+  .kit-step-card__story,
+  .garden-panel:has(> .garden-scene[data-keeps-answers]):has(.feedback:not(:empty))
+    .kit-step-card__story,
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]):has(.numberfort-hint:not([hidden]))
+    .kit-step-card__story,
+  .garden-panel:has(> .garden-scene[data-keeps-answers]):has(.garden-hint:not([hidden]))
+    .kit-step-card__story {
+    display: none;
   }
 }

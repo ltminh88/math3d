@@ -46,11 +46,6 @@ export function openNumberfortRound(args: {
   const [title, guide] = STAGE_TEXT[ctx.stage] ??
     STAGE_TEXT[1] ?? ['stageTenThousand', 'guideTenThousand'];
   panel.showRound(args.index, args.total, cs(title), cs(guide));
-  if (panel.panel) {
-    if (['add-4digit', 'sub-4digit', 'add-5digit', 'sub-5digit'].includes(plan.skillId))
-      panel.panel.dataset.columnSum = '';
-    else delete panel.panel.dataset.columnSum;
-  }
   const flow = new ReasoningRoundFlow(plan, () => performance.now(), ctx.learning.lastRun);
   args.previousCard?.destroy();
   panel.sceneHost.replaceChildren();

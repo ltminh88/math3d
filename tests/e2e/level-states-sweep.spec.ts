@@ -43,6 +43,16 @@ const FRAMES: Array<[number, number]> = [
   [1133, 744],
   [1194, 834],
   [1280, 720],
+  [393, 852],
+  [744, 1058],
+  [768, 950],
+  [820, 1106],
+  [834, 1120],
+  [1024, 694],
+  [1080, 735],
+  [1133, 670],
+  [1180, 746],
+  [1194, 760],
 ];
 const SKILL_LEVELS = ['garden', 'cave', 'market', 'numberfort', 'valley', 'workshop'];
 const PLAIN_LEVELS = ['city', 'field', 'tower', 'forest'];
