@@ -11,12 +11,12 @@
     display: grid;
     grid-template-columns: minmax(0, 50%) minmax(260px, 1fr);
     grid-template-areas:
-      'station station'
-      'board card'
-      'board feedback'
-      'board hint'
-      'board actions'
-      'board keys';
+      "station station"
+      "board card"
+      "board feedback"
+      "board hint"
+      "board actions"
+      "board keys";
     column-gap: 18px;
     align-content: start;
   }

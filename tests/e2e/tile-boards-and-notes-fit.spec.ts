@@ -94,7 +94,9 @@ test('tile boards and pick-notes fit iPad and 1280x720 without scrolling', async
                 [skill, seed, tier, level],
               );
               if (scroll.y > 1 || scroll.x > 1)
-                bad.push(`${lang} ${skill} t${tier} s${seed} ${width}x${height}: ${scroll.y}/${scroll.x}`);
+                bad.push(
+                  `${lang} ${skill} t${tier} s${seed} ${width}x${height}: ${scroll.y}/${scroll.x}`,
+                );
             }
       }
       await page.locator('.level-leave').click();
