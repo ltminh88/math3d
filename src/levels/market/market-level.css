@@ -191,18 +191,18 @@
 /* A pick-notes question lays the notes picture and the step card side by
    side; the letter answers already share one row. Portrait iPads keep the
    right-hand column and the guide's left column clear. */
-@media (min-width: 700px) and (min-height: 521px) {
+@media (min-width: 700px) and (min-height: 521px) and (max-height: 799px),
+  (min-width: 1000px) and (min-height: 800px) {
   .level-layer .market-panel:has(.kit-multi--short) {
     display: grid;
-    grid-template-columns: minmax(240px, 320px) minmax(260px, 1fr);
+    grid-template-columns: minmax(240px, 320px) 1fr 1fr;
     grid-template-areas:
-      'stage stage'
-      'scene card'
-      'scene feedback'
-      'scene hintbutton'
-      'scene hint'
-      'scene next'
-      'scene keys';
+      'stage stage stage'
+      'scene card card'
+      'scene feedback feedback'
+      'scene hintbutton next'
+      'scene hint hint'
+      'scene keys keys';
     column-gap: 18px;
     align-content: start;
   }
