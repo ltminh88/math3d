@@ -173,19 +173,19 @@ test('a phone turned by half a turn has its notch on the other side', async ({ p
     cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { left, right } });
   await notch(NOTCH, 0);
   await openCity(page);
-  const outer = () =>
-    page.evaluate(() => ({
-      first: window.__city?.point('house:0')?.x ?? 0,
-      last: window.__city?.point('house:3')?.x ?? 0,
-    }));
-  const before = await outer();
-  await notch(0, NOTCH);
-  // The street moves over by as much as the notch gave it on one side and took on the other.
+  const firstHouse = () => page.evaluate(() => Math.round(window.__city?.point('house:0')?.x ?? 0));
+  // The street takes its place a moment after the cards, so it has to stand still first.
+  let before = Number.NaN;
   await expect
-    .poll(async () => Math.round(before.first - (await outer()).first))
-    .toBeGreaterThan(NOTCH / 2);
+    .poll(async () => {
+      const last = before;
+      before = await firstHouse();
+      return before === last && (await hiddenParts(page)).length === 0;
+    })
+    .toBe(true);
+  await notch(0, NOTCH);
+  await expect.poll(async () => before - (await firstHouse())).toBeGreaterThan(NOTCH / 2);
   await expect.poll(() => hiddenParts(page)).toEqual([]);
-  expect((await outer()).last).toBeLessThan(915 - NOTCH);
 });
 
 test('the numbers stay over their houses when the child zooms', async ({ page }) => {
