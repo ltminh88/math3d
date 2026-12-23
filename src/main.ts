@@ -2,6 +2,7 @@
 import './styles/fonts.css';
 import './styles/game/game-styles-index.css';
 import './ui/dialog-close-touch-floor.css';
+import './styles/phone-dialogs.css';
 import { bootstrapGame } from './ui/bootstrap-game';
 import { registerServiceWorker } from './ui/sw-update-prompt';
 import { registerProgressTool } from './webmcp/progress-tool';
