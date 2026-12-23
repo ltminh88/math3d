@@ -256,11 +256,11 @@
 
 @media (min-width: 1000px) and (min-height: 521px) {
   .level-layer .workshop-panel:has(.workshop-tiles) {
-    grid-template-columns: minmax(0, 600px) minmax(260px, 1fr);
+    grid-template-columns: minmax(0, 576px) minmax(260px, 1fr);
   }
 }
 @media (orientation: portrait) and (min-width: 761px) and (max-width: 1100px) {
   .level-layer .workshop-panel:has(.workshop-tiles) {
-    grid-template-columns: 248px minmax(260px, 1fr);
+    grid-template-columns: 232px minmax(260px, 1fr);
   }
 }
