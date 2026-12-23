@@ -157,7 +157,7 @@
   }
   /* Key hints stay visible with a fine pointer (a short desktop window still has a
      keyboard); each level sheet already hides them on coarse pointers, and phone
-     landscape hides them in math-panel-landscape-grid.css. Tighter margin only. */
+     landscape hides them in math-panel-landscape-sizes.css. Tighter margin only. */
   .level-layer
   :is(
     .forest-keys,

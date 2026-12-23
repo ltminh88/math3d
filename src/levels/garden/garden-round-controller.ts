@@ -3,10 +3,11 @@
 // round's 3D reply (a flower grows, the balance levels, a sprout pushes out of its bag). Rules
 // live in garden-round-flow.ts, garden-round-plan.ts and garden-hints.ts.
 import type { PracticeItem } from '../../practice/practice-scene';
-import { type ItemPicture, mountItemPicture } from '../../ui/daily-item-picture';
+import type { ItemPicture } from '../../ui/daily-item-picture';
 import { createStepCard, type StepAnswerEvent, type StepCard } from '../../ui/kit/step-card';
 import { createLevelRunTally } from '../shared/level-run-tally';
 import type { LevelContext } from '../shared/level-types';
+import { showRoundPicture } from '../shared/round-picture';
 import { wrongAnswerFeedback } from '../shared/wrong-answer-feedback';
 import type { GardenBalanceView } from './garden-balance-view';
 import { renderGardenHint } from './garden-hints';
@@ -64,10 +65,7 @@ export class GardenRoundController {
       render: this.render,
       signal: this.ctx.disposer.signal,
     });
-    this.panel.sceneHost?.replaceChildren();
-    if (this.panel.sceneHost) delete this.panel.sceneHost.dataset.keepsAnswers;
-    if (this.panel.sceneHost)
-      this.picture = mountItemPicture(this.panel.sceneHost, round.item as PracticeItem);
+    this.picture = showRoundPicture(this.panel.sceneHost, round.item as PracticeItem);
     this.panel.mountCard(this.card.element);
     this.refreshPots();
     this.idle = 0;

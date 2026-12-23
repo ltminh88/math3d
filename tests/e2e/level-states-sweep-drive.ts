@@ -14,9 +14,14 @@ export interface SweepMeasure {
   covered: number;
   hintInSight: boolean | null;
   nextInSight: boolean | null;
-  panelHeight: number;
-  leaveCovered: boolean;
   sample: string;
+  /** Height of the tallest picture, and the smallest text drawn in one, in px on screen. */
+  pic: number;
+  picText: number;
+  /** Pairs of parts (words, picture, keys, hint, remark, way on) lying on top of each other. */
+  overlaps: number;
+  /** Long answers (a time in words, a sum) that break in two lines. */
+  brokenAnswers: number;
 }
 
 export interface SweepRecord extends SweepMeasure {
@@ -41,9 +46,11 @@ export function measurePanelInPage(level: string): SweepMeasure {
     covered: 0,
     hintInSight: null,
     nextInSight: null,
-    panelHeight: 0,
-    leaveCovered: false,
     sample: panel ? '' : 'no panel',
+    pic: 0,
+    picText: 0,
+    overlaps: 0,
+    brokenAnswers: 0,
   };
   if (!panel) return empty;
   const visible = (el: Element): DOMRect | null => {
@@ -113,6 +120,64 @@ export function measurePanelInPage(level: string): SweepMeasure {
       note('clip-text', el);
     }
   }
+  let pic = 0;
+  let picText = 0;
+  for (const svg of panel.querySelectorAll('svg')) {
+    const r = visible(svg);
+    if (!r || r.height < 30 || r.width < 60) continue;
+    pic = Math.max(pic, r.height);
+    for (const t of svg.querySelectorAll('text')) {
+      const m = (t as SVGTextElement).getScreenCTM();
+      if (!m || !(t.textContent ?? '').trim()) continue;
+      const size = Number.parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.a, m.b);
+      if (size > 0 && (picText === 0 || size < picText)) picText = size;
+    }
+  }
+  // The parts a child reads or taps, each by the box of what is drawn in it: a title may be
+  // laid out as wide as the panel with the hint button beside its words.
+  const drawn = (el: Element): DOMRect | null => {
+    if (!visible(el)) return null;
+    const bare = getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)';
+    if (el.matches('svg') || (el.matches('button') && !bare)) return el.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const r = range.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 ? r : null;
+  };
+  const parts = [
+    ...panel.querySelectorAll(
+      '.kit-step-card__story, .kit-step, .hint-area, .feedback, button[class*="-next"], button[class*="hint-button"], .workshop-board > *, [class*="-scene"] > svg',
+    ),
+    ...[...panel.children].filter((el) =>
+      /-(station|stage|kind|format|prompt)\b/.test(el.className),
+    ),
+  ];
+  const boxes = parts.flatMap((el) => {
+    const r = drawn(el);
+    return r ? [{ el, r }] : [];
+  });
+  let overlaps = 0;
+  boxes.forEach((a, i) => {
+    for (const b of boxes.slice(i + 1)) {
+      if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
+      const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+      const h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+      if (w > 2 && h > 3) {
+        overlaps += 1;
+        note(
+          `over ${Math.round(w)}x${Math.round(h)} ${b.el.className.toString().slice(0, 24)}`,
+          a.el,
+        );
+      }
+    }
+  });
+  let brokenAnswers = 0;
+  for (const answer of panel.querySelectorAll('.kit-choices--long button')) {
+    const range = document.createRange();
+    range.selectNodeContents(answer);
+    const lines = [...range.getClientRects()].filter((r) => r.width > 1);
+    if (new Set(lines.map((r) => Math.round(r.top / 6))).size > 1) brokenAnswers += 1;
+  }
   const sight = (selector: string): boolean | null => {
     const el = document.querySelector(selector);
     if (!el) return null;
@@ -133,16 +198,11 @@ export function measurePanelInPage(level: string): SweepMeasure {
       sight(`.${level}-hint-button`) ??
       sight('.field-tools .field-tool:last-child'),
     nextInSight: sight('.reasoning-round__next') ?? sight(`.${level}-next`),
-    panelHeight: Math.round(p.height),
-    leaveCovered: (() => {
-      const leave = document.querySelector('.level-leave') as HTMLElement | null;
-      if (!leave) return false;
-      const r = leave.getBoundingClientRect();
-      if (r.width <= 0 || r.height <= 0) return false;
-      const at = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-      return !(at && (at === leave || leave.contains(at)));
-    })(),
     sample: samples.join(' '),
+    pic: Math.round(pic),
+    picText: Math.round(picText * 10) / 10,
+    overlaps,
+    brokenAnswers,
   };
 }
 
@@ -161,6 +221,7 @@ export function sweepSkillLevelInPage(args: {
   tiers: number[];
   seeds: number[];
   measureSource: string;
+  /** Only these skills; all of the level's when left out. */
   skills?: string[] | null;
 }): SweepRecord[] {
   const measure = new Function(`return (${args.measureSource})`)() as (

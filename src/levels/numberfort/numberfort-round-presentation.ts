@@ -4,11 +4,12 @@
 
 import { renderPromptFor } from '../../practice/family-prompt-registry';
 import { familyOfSkill } from '../../practice/item-for-skill';
-import { type ItemPicture, mountItemPicture } from '../../ui/daily-item-picture';
+import type { ItemPicture } from '../../ui/daily-item-picture';
 import { createStepCard, type StepAnswerEvent, type StepCard } from '../../ui/kit/step-card';
 import type { LevelContext } from '../shared/level-types';
 import { ReasoningRoundFlow } from '../shared/reasoning-round-flow';
 import type { ReasoningRoundPlan } from '../shared/reasoning-round-slot';
+import { showRoundPicture } from '../shared/round-picture';
 import { wrongAnswerFeedback } from '../shared/wrong-answer-feedback';
 import type { NumberfortPanel } from './numberfort-panel';
 import type { NumberfortStrings } from './numberfort-strings';
@@ -26,7 +27,7 @@ export interface OpenedNumberfortRound {
   flow: ReasoningRoundFlow;
   card: StepCard;
   /** The scene picture, redrawn as a column sum is answered. */
-  picture: ItemPicture;
+  picture: ItemPicture | undefined;
   /** Spoken by the controller once the new flow and card are in place. */
   announcement: string;
 }
@@ -48,9 +49,7 @@ export function openNumberfortRound(args: {
   panel.showRound(args.index, args.total, cs(title), cs(guide));
   const flow = new ReasoningRoundFlow(plan, () => performance.now(), ctx.learning.lastRun);
   args.previousCard?.destroy();
-  panel.sceneHost.replaceChildren();
-  delete panel.sceneHost.dataset.keepsAnswers;
-  const picture = mountItemPicture(panel.sceneHost, plan.item);
+  const picture = showRoundPicture(panel.sceneHost, plan.item);
   const render = renderPromptFor(familyOfSkill(plan.skillId));
   const card = createStepCard(plan.item, {
     onAnswer: args.onAnswer,

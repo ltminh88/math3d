@@ -123,14 +123,18 @@ test('phone landscape keeps the shared landscape panel layout', async ({ page })
   await page.setViewportSize({ width: 740, height: 360 });
   await enter(page, 'numberfort');
   await present(page, 'add-5digit', 1);
-  // The shared landscape sheet is a two-column grid from math-panel-landscape
-  // with named areas; the column-sum sheet must not replace it.
+  // The shared landscape sheets stand the picture beside the questions; the column-sum sheet
+  // stacks them, so it must stay out of the way here.
   const layout = await page.evaluate(() => {
-    const panel = document.querySelector('.numberfort-panel') as HTMLElement;
-    const style = getComputedStyle(panel);
-    return { display: style.display, areas: style.gridTemplateAreas };
+    const at = (part: string) =>
+      (document.querySelector(`.numberfort-panel ${part}`) as Element).getBoundingClientRect();
+    return {
+      display: getComputedStyle(document.querySelector('.numberfort-panel') as Element).display,
+      pictureEnds: at('.numberfort-scene > svg').right,
+      questionStarts: at('.kit-step__prompt').left,
+    };
   });
   expect(layout.display).toBe('grid');
-  expect(layout.areas).toContain('scene card');
+  expect(layout.pictureEnds).toBeLessThan(layout.questionStarts);
   await leave(page);
 });

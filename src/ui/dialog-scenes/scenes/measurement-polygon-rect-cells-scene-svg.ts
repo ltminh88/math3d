@@ -6,11 +6,11 @@ import type { Point, SceneBody } from '../../../geometry/geo-scene-types';
 import { MIN_UNIT_PX } from '../../../geometry/geometry-ranges';
 import { fenceSides } from '../../../levels/workshop/workshop-fence-walk';
 import {
+  fenceLabelPoint,
   label,
   outlinePolygon,
   type Pt,
   shapeOutline,
-  sideLabelPoint,
   svgEl,
 } from '../../../levels/workshop/workshop-shape-svg';
 import type { DialogSceneRenderer } from '../dialog-scene-registry';
@@ -48,10 +48,7 @@ function renderFence(scene: SidePolygon | Rect): SVGElement {
       }),
     );
     const text = side.wall ? ws('wall') : sideText(scene, side.length, side.known);
-    const [lx, ly] = sideLabelPoint(outline, i);
-    // The gate block sits on the bottom side; its length label drops below it.
-    const drop = scene.kind === 'rect' && scene.gate && i === 2 ? 8 : 0;
-    g.append(label([lx, ly + drop], text));
+    g.append(label(fenceLabelPoint(geo, outline, i), text));
     svg.append(g);
   });
   if (scene.kind === 'rect') {

@@ -1,0 +1,54 @@
+/* The workshop's boards on phones held sideways: the picture in them takes all the room its words
+   and buttons leave free. Where the board, the question and the keys stand is in
+   math-panel-landscape-picture.css. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  .level-layer .workshop-actions {
+    display: contents;
+  }
+
+  .level-layer :is(.workshop-board-host, .workshop-board, .workshop-board > div) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .level-layer :is(.workshop-board, .workshop-board > div) {
+    flex: 1 1 auto;
+  }
+  .level-layer .workshop-board {
+    padding: 2px 6px;
+  }
+  .level-layer .workshop-board :is(.workshop-unit, .workshop-walk) {
+    margin: 0;
+  }
+  /* How far the walk is and the button that walks on share one line. */
+  .level-layer .workshop-board > .workshop-fence {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(76px, 1fr) auto;
+    align-items: center;
+    column-gap: 10px;
+  }
+  /* The picture fills the first row, and the row does not grow for the picture. Lifted out of the
+     flow because Safari takes a height of 100% from the whole fence, not from the row. */
+  .level-layer .workshop-panel .workshop-board > .workshop-fence > .workshop-svg {
+    position: absolute;
+    inset: 0;
+    grid-area: 1 / 1 / 2 / -1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+  .level-layer .workshop-fence > :is(.workshop-walk, .workshop-walk-next) {
+    grid-row: 2;
+  }
+  .level-layer .workshop-walk-next {
+    width: auto;
+    min-height: 44px;
+    padding-inline: 12px;
+  }
+  /* Helpers whose job is done, the walked fence and the tiled floor, leave their room. */
+  .level-layer :is(.workshop-walk-next, .workshop-place-row):disabled {
+    display: none;
+  }
+}
