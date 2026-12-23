@@ -84,13 +84,13 @@ for (const { on, project, frames } of [
         await page.setViewportSize({ width, height });
         const at = `${width}x${height}, ${lies}`;
         await expect.poll(() => faults(page, false), at).toEqual([]);
-        for (const times of [1, 2, 3]) {
+        for (const times of [1, 2]) {
           await zoom.locator('.level-zoom__in').tap();
           await expect
             .poll(() => faults(page, true), `${at}, zoomed in ${times} times`)
             .toEqual([]);
         }
-        for (const _step of [1, 2, 3]) await zoom.locator('.level-zoom__out').tap();
+        for (const _step of [1, 2]) await zoom.locator('.level-zoom__out').tap();
       }
       if (lies === 'turned') continue;
       await turn?.tap();

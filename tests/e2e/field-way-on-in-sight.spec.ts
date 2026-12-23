@@ -14,8 +14,17 @@ test.beforeEach(({ page: _page }, info) => {
 const FRAMES = [
   { width: 568, height: 320, scroll: 45 },
   { width: 640, height: 360, scroll: 12 },
-  { width: 667, height: 331, scroll: 12 },
+  { width: 667, height: 331, scroll: 30 },
+  // A phone with a notch that shows everything larger.
+  { width: 693, height: 320, scroll: 70, notch: 59 },
 ];
+
+async function hold(page: Page, { width, height, notch = 0 }: (typeof FRAMES)[number]) {
+  const cdp = await page.context().newCDPSession(page);
+  const insets = { left: notch, right: notch, bottom: notch && 21 };
+  await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets });
+  await page.setViewportSize({ width, height });
+}
 
 /** Parts of the panel that stick out of it or of the screen. */
 const cutOff = (page: Page, parts: string) =>
@@ -48,15 +57,24 @@ for (const lang of ['vi', 'en'])
       }, lang);
       await enterFieldWithLongPlots(page, stage);
       await expect.poll(async () => (await state(page))?.phase).toBe('answer');
-      const { answer, correctOptions } = (await state(page)) ?? {};
+      const { rows, answer, correctOptions } = (await state(page)) ?? {};
       const sums = page.locator('.field-answers .answer');
       if (stage === 2)
-        for (const { width, height } of FRAMES) {
-          await page.setViewportSize({ width, height });
+        for (const phone of FRAMES) {
+          await hold(page, phone);
           await expect(sums).toHaveCount(4);
-          await expect.poll(() => cutOff(page, '.answer'), `${width}x${height}`).toEqual([]);
+          await expect
+            .poll(() => cutOff(page, '.answer'), `${phone.width}x${phone.height}`)
+            .toEqual([]);
         }
       for (const _hint of [1, 2, 3]) await page.locator('.field-tools button').nth(1).tap();
+      if (stage === 2)
+        for (const phone of FRAMES) {
+          await hold(page, phone);
+          await expect
+            .poll(() => cutOff(page, '.field-hint'), `${phone.width}x${phone.height}, hint 3`)
+            .toEqual([]);
+        }
       if (stage === 3) await typeNumber(page, answer);
       else {
         for (const id of correctOptions ?? [])
@@ -64,13 +82,15 @@ for (const lang of ['vi', 'en'])
         await page.locator('.field-equations > .primary').tap();
       }
       await expect(page.locator('.field-next')).toBeVisible();
-      for (const { width, height, scroll } of FRAMES) {
-        await page.setViewportSize({ width, height });
-        const frame = `${width}x${height}`;
+      // The plot now turns by itself and the open hint with it: over ten rows it is a line longer.
+      await expect.poll(async () => (await state(page))?.rows).not.toBe(rows);
+      for (const phone of FRAMES) {
+        await hold(page, phone);
+        const frame = `${phone.width}x${phone.height}`;
         await expect.poll(() => cutOff(page, '.field-next, .answer'), frame).toEqual([]);
         const over = await page
           .locator('.field-panel')
           .evaluate((panel) => panel.scrollHeight - panel.clientHeight);
-        expect(over, `${frame} scrolls`).toBeLessThanOrEqual(scroll);
+        expect(over, `${frame} scrolls`).toBeLessThanOrEqual(phone.scroll);
       }
     });

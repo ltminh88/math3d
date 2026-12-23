@@ -8,8 +8,9 @@
 - The numbers beside the rows stay on the screen when a child zooms in. On iPads held sideways one
   tap on + cut them off and two took them away.
 - On phones held sideways the button to the next plot stands right under the answer, and the hint
-  under it. On the smallest ones, 568 × 320 and 640 × 360, it lay below the edge of the panel after
-  a solved round. The four sums to choose from and the sum in a question are whole there now.
+  under it. On the smallest, 568 × 320, it lay below the edge of the panel after a solved round. On
+  phones up to 700 px wide, those with a notch included, the four sums to choose from, the sum in a
+  question and the hint beside them are whole now.
 - The key R no longer turns the plot behind the puzzle that ends a run.
 
 ## 2026-12-23 — The walking world on phones held sideways
