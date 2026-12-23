@@ -13,7 +13,7 @@ describe('savings money tables', () => {
   it('story names the unit and friend headers render as names', () => {
     expect(renderDataPrompt({ key: 'tableStorySavings' })).toContain('nghìn đồng');
     expect(renderDataPrompt({ key: 'askTableCell', params: { header: 'l:friend_an' } })).toBe(
-      'Cột An có số nào?',
+      'Cột “An” có số nào?',
     );
   });
 

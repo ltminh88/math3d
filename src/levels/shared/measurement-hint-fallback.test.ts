@@ -130,10 +130,10 @@ describe('measurement choice hint that states the correct option', () => {
     // "50 ml, 10 vạch" and the water to pick is 10 ml: the partial step
     // "Mỗi vạch là 50 : 10" names the correct option.
     const item = workshopItemForSkill('meas-ml', mulberry32(9), 2);
-    expect(shownInWorkshop(item, 3, 1)).toBe(shownInWorkshop(item, 2, 1));
+    expect(shownInWorkshop(item, 3, 1)).not.toBe(shownInWorkshop(item, 2, 1));
     expect(numbersIn(shownInWorkshop(item, 3, 1))).not.toContain(10);
     setLanguage('en');
-    expect(shownInWorkshop(item, 3, 1)).toBe(shownInWorkshop(item, 2, 1));
+    expect(shownInWorkshop(item, 3, 1)).not.toBe(shownInWorkshop(item, 2, 1));
     expect(numbersIn(shownInWorkshop(item, 3, 1))).not.toContain(10);
   });
 

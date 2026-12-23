@@ -262,9 +262,9 @@ describe('repeat meter guard', () => {
     );
   });
 
-  it('meas-temperature tier 1 has 35 distinct prompts (R254 per-place ranges)', () => {
-    // R254: 31 per-place readings (7 + 6 + 5 + 5 + 4 + 4) + 4 estimate situations.
-    expect(countSkill('meas-temperature', 1, POOL_OPTS).distinct).toBe(35);
+  it('meas-temperature tier 1 has 33 distinct prompts (R254 per-place ranges)', () => {
+    // R254: 29 per-place readings (5 + 6 + 5 + 5 + 4 + 4) + 4 estimate situations.
+    expect(countSkill('meas-temperature', 1, POOL_OPTS).distinct).toBe(33);
   });
 
   it('math P7: large-number forms add shapes, pools stay wide', () => {

@@ -37,7 +37,7 @@ describe('forest hint ladder', () => {
     const later = ([2, 3, 4] as HintRung[]).map((rung) => hintText(ts, rung, round('family')));
     expect(later).toEqual([
       'Xem nè: 30 quả chia thành 3 nhóm, mỗi nhóm 10 quả.',
-      'Đếm thêm 3: 3, 6, 9, 12, 15, 18, 21, 24, 27, 30',
+      'Đếm thêm 3: 3, 6, 9, 12, …',
       'Nhớ phép nhân nhé: ? × 3 = 30',
     ]);
   });

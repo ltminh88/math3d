@@ -133,7 +133,7 @@ describe('garden hint ladder', () => {
       const total = it3.work[0] as number;
       const n = it3.story.params?.n as number;
       expect(gardenHintSpec(2, it3, index)).toEqual({ key: 'hintEachRule', vars: {} });
-      for (const rung of [3, 4] as const)
+      for (const rung of [3] as const)
         expect(gardenHintSpec(rung, it3, index)).toEqual({
           key: 'hintWork',
           vars: { calc: `${total} : ${n} = ?` },
@@ -162,7 +162,7 @@ describe('garden hint ladder', () => {
         key,
         vars: { n: it2.story.params?.n ?? 0, p: it2.story.params?.p ?? 0 },
       });
-      expect(gardenHintSpec(4, it2, index).key).toBe(key);
+      expect(gardenHintSpec(4, it2, index).key).toBe('hintPickThenFirst');
     }
   });
 

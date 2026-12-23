@@ -20,10 +20,11 @@ describe('reading a table with two weeks', () => {
   it('asks in whole sentences in both languages', () => {
     const asked = (): string[] =>
       items(3).map((item) => renderDataPrompt(item.steps[0]?.prompt ?? { key: '' }));
-    for (const text of asked()) expect(text).toMatch(/^Tuần (này|trước), cột .+ có số nào\?$/);
+    for (const text of asked())
+      expect(text).toMatch(/^Hàng “Tuần (này|trước)”, cột “.+” có số nào\?$/);
     setLanguage('en');
     for (const text of asked())
-      expect(text).toMatch(/^In the "(This|Last) week" row, what number is in the .+ column\?$/);
+      expect(text).toMatch(/^In the “(This|Last) week” row, what number is in the “.+” column\?$/);
   });
 
   it('the activities of two weeks are joined; one row of them is what children like', () => {

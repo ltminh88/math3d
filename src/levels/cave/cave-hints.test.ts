@@ -63,7 +63,7 @@ describe('cave hints', () => {
     }
   });
 
-  it('works the first step with a "?" result, and choose-all names one wrong sentence', () => {
+  it('works the first step with a "?" result, and choose-all names no sentence', () => {
     const [wp] = buildCaveChambers(['wp-times-then-add'], {}, mulberry32(2));
     const { a, n } = (wp?.item.story.params ?? {}) as { a: number; n: number };
     expect(firstStepExpression(wp as CaveChamber)).toBe(`${a} × ${n}`);
@@ -76,7 +76,7 @@ describe('cave hints', () => {
         .filter((o) => !o.correct)
         .map((o) => renderOf('reasoning')(o.label));
       const text = caveHintText(cs, 3, all, 0);
-      if (wrong.length > 0) expect(wrong.some((w) => text.includes(w))).toBe(true);
+      if (wrong.length > 0) expect(wrong.some((w) => text.includes(w))).toBe(false);
     }
   });
 
@@ -108,11 +108,11 @@ describe('cave hints', () => {
     }
   });
 
-  it('rung 2 draws the line diagram for word problems and restates the question', () => {
+  it('rung 2 draws the line diagram for word problems and does not restate the question', () => {
     const [wp] = buildCaveChambers(['wp-unit-then-times'], {}, mulberry32(5));
     const text = caveHintText(cs, 2, wp as CaveChamber, 0);
     expect(text).toContain('sơ đồ đoạn thẳng');
-    expect(text).toContain(
+    expect(text).not.toContain(
       renderOf('reasoning')((wp as CaveChamber).steps[0]?.prompt ?? { key: '' }),
     );
   });

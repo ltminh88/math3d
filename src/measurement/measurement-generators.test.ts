@@ -828,7 +828,7 @@ describe('measurement generators', () => {
       [70, ['i:egg', 'i:lemon', 'i:weighCandyBag']],
     ]);
     expect(PLACE_TEMP).toEqual({
-      'Hà Nội': [10, 40],
+      'Hà Nội': [10, 32],
       'Lào Cai': [10, 38],
       'Sa Pa': [5, 25],
       Huế: [15, 38],

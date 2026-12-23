@@ -114,8 +114,8 @@ describe('a measuring hint is about the question on screen', () => {
     const repeated = new Set<string>();
     for (const asked of ASKED)
       if (shown(asked, 3) === shown(asked, 2)) repeated.add(asked.form.split('/')[1] ?? '');
-    // These four fall back to their rule by an earlier decision.
-    expect([...repeated].sort()).toEqual(['askCutArea', 'askSide', 'askTemp', 'askWaterMl']);
+    // These three fall back to their rule by an earlier decision.
+    expect([...repeated].sort()).toEqual(['askCutArea', 'askSide', 'askTemp']);
   });
 
   it('"1 dm = ? cm" is remembered or worked out, never told', () => {

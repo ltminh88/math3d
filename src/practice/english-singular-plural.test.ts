@@ -77,10 +77,10 @@ describe('english singular and plural in word problems', () => {
         `The balance is level: 2 ${plural} of equal weight on one side, weights on the other.`,
       );
     expect(twa('remCeilNeedRoundedDown', { q: 1, r: 1 })).toBe(
-      'You found 1 car completely full, and 1 child is still left, so one more car is needed.',
+      'If anyone is still waiting, there are not enough cars. Count again.',
     );
     expect(twa('remCeilNeedRoundedDown', { q: 2, r: 3 })).toBe(
-      'You found 2 cars completely full, and 3 children are still left, so one more car is needed.',
+      'If anyone is still waiting, there are not enough cars. Count again.',
     );
     expect(
       renderNumbersPrompt({ key: 'matchParts5', params: { a: 1, b: 1, c: 1, d: 1, e: 1 } }),

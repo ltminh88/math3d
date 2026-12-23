@@ -1,3 +1,5 @@
+// Re-pinned for the Ha Noi morning range: meas-temperature and
+// meas-temperature-compare draw Ha Noi within 10-32 degrees; nothing else moves.
 // Re-pinned for the savings of two weeks: table-read and table-sums say "two weeks" when the savings
 // table has a row for each week; the tables, numbers, questions and options are the same.
 // Re-pinned for the table question: table-max-min names the kind (fruit, animal, toy,
@@ -91,7 +93,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'meas-mm-convert': '3d1ff3e1',
   'meas-gram': '335e6c68',
   'meas-ml': '24cd8ba3',
-  'meas-temperature': 'c16f4de2',
+  'meas-temperature': '3962f440',
   'meas-perimeter-polygon': 'ed3c1269',
   'meas-perimeter-rect': '82a9528a',
   'meas-perimeter-square': '990f4673',
@@ -106,7 +108,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-divide-then-sub': '21f0580b', // owner-range table: named child holds at most 40
   'meas-gram-calc': '4fbf7b0e',
   'meas-ml-calc': 'f6a8f7fe',
-  'meas-temperature-compare': 'cb2b33e3',
+  'meas-temperature-compare': 'f6e12848',
   'meas-area-equal': '6c2906d0',
   'num-read-write-1000': 'f319fda4',
   'num-place-value-1000': '75a36604',
