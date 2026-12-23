@@ -1,10 +1,7 @@
 /* iPad portrait docking, and the tall workshop board giving height back. */
 @media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
   .level-layer .garden-panel:not(:has(> .garden-scene[data-keeps-answers])),
-  .level-layer
-    .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])):has(
-      .numberfort-scene:not(:empty)
-    ),
+  .level-layer .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])),
   .level-layer .cave-panel,
   .level-layer .market-panel:not(:has(.kit-multi)),
   .level-layer .workshop-panel:not(:has(.workshop-tiles)) {
@@ -36,7 +33,7 @@
 }
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
     min-height: 640px
-  ) and (max-height: 799px),
+  ) and (max-height: 829px),
   (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
   /* The workshop card carries the steps and the pad, so it takes the wider share;
      the station name repeats the guide card and gives its line up. */
@@ -80,8 +77,9 @@
 }
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
     min-height: 640px
-  ) and (max-height: 799px) {
-  .level-layer .workshop-panel:not(:has(.workshop-tiles)):has(.workshop-board-host:not(:empty)) {
+  ) and (max-height: 829px) {
+  .level-layer
+    .workshop-panel:not(:has(.workshop-tiles)):has(> .workshop-board-host > .workshop-board) {
     width: min(880px, calc(100% - 260px));
   }
 }

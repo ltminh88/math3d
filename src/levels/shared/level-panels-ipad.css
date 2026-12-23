@@ -7,17 +7,18 @@
    own layouts. Phone frames are untouched. */
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
     min-height: 640px
-  ) and (max-height: 799px),
+  ) and (max-height: 829px),
   (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
   .level-layer
-    .garden-panel:not(:has(> .garden-scene[data-keeps-answers])):has(.garden-scene:not(:empty)),
+    .garden-panel:not(:has(> .garden-scene[data-keeps-answers])):has(> .garden-scene > svg),
   .level-layer
     .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])):has(
-      .numberfort-scene:not(:empty)
+      > .numberfort-scene > svg
     ),
   .level-layer .cave-panel,
-  .level-layer .market-panel:not(:has(.kit-multi)):has(.market-scene:not(:empty)),
-  .level-layer .workshop-panel:not(:has(.workshop-tiles)):has(.workshop-board-host:not(:empty)) {
+  .level-layer .market-panel:not(:has(.kit-multi)):has(> .market-scene > svg),
+  .level-layer
+    .workshop-panel:not(:has(.workshop-tiles)):has(> .workshop-board-host > .workshop-board) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 16px;
