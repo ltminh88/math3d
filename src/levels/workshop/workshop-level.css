@@ -169,7 +169,7 @@
   (min-width: 700px) and (min-height: 800px) {
   .level-layer .workshop-panel:has(.workshop-tiles) {
     display: grid;
-    grid-template-columns: minmax(0, auto) minmax(240px, 1fr);
+    grid-template-columns: minmax(0, 50%) minmax(260px, 1fr);
     grid-template-areas:
       'station station'
       'board card'
@@ -244,12 +244,18 @@
    guide narrows to stay clear of it; the zoom buttons keep the top bar. */
 @media (orientation: portrait) and (min-width: 761px) and (max-width: 1100px) {
   .level-layer .workshop-panel:has(.workshop-tiles) {
-    width: min(560px, calc(100% - 32px));
+    width: min(600px, calc(100% - 32px));
   }
   .level-layer:has(.workshop-tiles) .workshop-guide {
-    width: calc(100% - 624px);
+    width: calc(100% - 664px);
   }
 }
 .workshop-panel:has(.workshop-tiles) > * {
   min-width: 0;
+}
+
+@media (min-width: 1000px) and (min-height: 521px) {
+  .level-layer .workshop-panel:has(.workshop-tiles) {
+    grid-template-columns: minmax(0, 600px) minmax(260px, 1fr);
+  }
 }
