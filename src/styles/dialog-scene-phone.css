@@ -33,16 +33,16 @@
     transform: translateY(8px);
   }
   .level-layer .workshop-ruler svg .ws-ruler-cm--edge-left {
-    font-size: 15px;
-    transform: translate(-12px, 8px);
+    font-size: 14px;
+    transform: translate(-8px, 8px);
   }
   .level-layer .workshop-ruler svg .ws-ruler-cm--edge-right {
-    font-size: 15px;
-    transform: translate(12px, 8px);
+    font-size: 14px;
+    transform: translate(8px, 8px);
   }
   .level-layer svg .ws-ruler-unit {
-    font-size: 13px;
-    transform: translate(6px, 8px);
+    font-size: 12px;
+    transform: translate(0, 8px);
   }
   .level-layer svg .ws-ruler-item {
     font-size: 15px;
@@ -77,8 +77,8 @@
     font-size: 21px;
   }
   .level-layer svg .ws-jug-capacity {
-    font-size: 13px;
-    transform: translateX(4px);
+    font-size: 11px;
+    transform: translateX(8px);
   }
   .level-layer svg .ws-jug-zero {
     transform: translateX(-6px);
@@ -104,6 +104,7 @@
   }
   .level-layer svg .ws-label--cut {
     font-size: 14px;
+    transform: translateY(12px);
   }
   .level-layer .workshop-ruler svg .ws-label {
     font-size: 18px;
@@ -115,19 +116,19 @@
     transform: translateY(8px);
   }
   .level-layer .workshop-ruler svg .ws-ruler-cm--edge-left {
-    font-size: 15px;
-    transform: translate(-12px, 8px);
+    font-size: 14px;
+    transform: translate(-8px, 8px);
   }
   .level-layer .workshop-ruler svg .ws-ruler-cm--edge-right {
-    font-size: 15px;
-    transform: translate(12px, 8px);
+    font-size: 14px;
+    transform: translate(8px, 8px);
   }
   .level-layer svg .ws-ruler-unit {
-    font-size: 13px;
-    transform: translate(6px, 8px);
+    font-size: 12px;
+    transform: translate(0, 8px);
   }
   .level-layer svg .ws-ruler-item {
-    font-size: 14px;
+    font-size: 12px;
   }
   .level-layer .workshop-thermometers svg .ws-temp-number {
     font-size: 20px;
@@ -145,7 +146,7 @@
     font-size: 20px;
   }
   .level-layer svg .ws-balance-caption {
-    font-size: 11px;
+    font-size: 9px;
     transform: translateX(52px);
   }
   .level-layer svg .ws-weights-caption {
