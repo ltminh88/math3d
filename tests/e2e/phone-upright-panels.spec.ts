@@ -25,7 +25,7 @@ type StepCardLevel = (typeof STEP_CARD_LEVELS)[number];
  *  just asked always does. */
 const ROOM: Partial<Record<StepCardLevel, { low: number; lowest: number }>> = {
   garden: { low: 1, lowest: 34 },
-  workshop: { low: 34, lowest: 75 },
+  workshop: { low: 24, lowest: 55 },
 };
 
 const framesFor = (level: StepCardLevel): PhoneFrame[] => [
