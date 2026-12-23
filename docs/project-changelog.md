@@ -22,11 +22,15 @@
   ground before the door used to count. A parcel that slipped no longer answers by itself.
 - A tap that slips up to 32 px on the glass still counts in the field, the forest and the city.
   From 10 px on it used to do nothing, or to put a parcel back without choosing it.
+- A fruit or a parcel moved by hand is no longer the chosen one. After a tap on it and a real drag
+  the next tap moved a fruit nobody had chosen, or gave an answer in the city, and Enter went to
+  the forest instead of the number pad.
 - The tower, the city and the forest fit iPads held sideways while Safari shows its bars; they
   scrolled by up to 74 px. On small iPads held upright the tower's panel no longer covers its
   floor card.
 - Sums in the forest and the tower stay on one line on the smallest phones, and the cards around
-  a question no longer lie on each other.
+  a question no longer lie on each other. On phones over 900 px high the progress card hung in the
+  middle of the screen, on the panel of a long question.
 - Stars earned in a later stage before stage 1 are kept. The LOOK workbook and the extra book
   open their stages in the main book's order, and such stars used to be lost. The last card of
   such a run no longer promises the bonus that only the finished level pays.
