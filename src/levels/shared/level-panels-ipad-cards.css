@@ -69,7 +69,7 @@
     left: 12px;
     right: 12px;
     width: auto;
-    grid-template-columns: minmax(0, 482px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 546px) minmax(0, 1fr);
     grid-template-areas:
       "board card"
       "board feedback"
@@ -85,7 +85,7 @@
     display: none;
   }
   .workshop-panel:has(.workshop-tiles) .kit-pad {
-    grid-template-columns: repeat(3, minmax(44px, 1fr));
+    grid-template-columns: repeat(2, minmax(44px, 1fr));
   }
 }
 
