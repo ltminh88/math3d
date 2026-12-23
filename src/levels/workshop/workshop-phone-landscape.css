@@ -47,78 +47,8 @@
     min-height: 44px;
     padding-inline: 12px;
   }
-  /* Too low for squares a finger can hit one by one: the board is a picture. Both shapes of a
-     question stand side by side in one scale, however little room the words leave. */
-  .level-layer .workshop-board > .workshop-tiles {
-    position: relative;
-    display: grid;
-    grid-template-columns: var(--shapes);
-    grid-template-rows: auto minmax(76px, 1fr) auto;
-    gap: 0 12px;
-  }
-  .level-layer .workshop-tiles .workshop-grid {
-    display: none;
-  }
-  .level-layer .workshop-tiles__shape {
-    display: contents;
-  }
-  .level-layer .workshop-tiles .workshop-grid__title {
-    grid-row: 1;
-    margin: 0;
-    line-height: 1.3;
-    white-space: nowrap;
-  }
-  .level-layer .workshop-panel .workshop-board > .workshop-tiles .workshop-tile-picture {
-    display: block;
-    position: absolute;
-    inset: 0;
-    grid-area: 2 / 1 / 3 / 2;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    max-height: calc(var(--rows) * 48px);
-    margin: auto;
-  }
-  .level-layer .workshop-panel .workshop-board .workshop-tiles__shape + .workshop-tiles__shape > * {
-    grid-column: 2 / 3;
-  }
-  .level-layer .workshop-tiles__tools {
-    grid-row: 3;
-    grid-column: 1 / -1;
-    flex-wrap: nowrap;
-    margin: 0;
-  }
-  .level-layer .workshop-tiles__tools .workshop-place-row {
-    flex: none;
-    padding-inline: 10px;
-  }
   /* Helpers whose job is done, the walked fence and the tiled floor, leave their room. */
   .level-layer :is(.workshop-walk-next, .workshop-place-row):disabled {
     display: none;
-  }
-}
-
-/* The smallest phones: with the button's words on one line, what a tile is worth took three. Two
-   shapes side by side need the width of a key as well: four stand in a row, reach further down,
-   beside the story, and have the hint below them. */
-@media (max-height: 520px) and (max-width: 700px) {
-  .level-layer
-    .workshop-panel:not(.answered):has(.workshop-tiles--pair):has(
-      .kit-step-card[data-steps="1"] .kit-step--number
-    ) {
-    grid-template-columns: minmax(0, 1fr) 200px;
-    grid-template-areas: "title steps" "scene steps" "scene steps" "story steps" "feedback hint";
-
-    & .kit-step-card .kit-pad {
-      grid-template-columns: repeat(4, minmax(44px, 1fr));
-    }
-  }
-  .level-layer .workshop-tiles__tools {
-    column-gap: 4px;
-  }
-  .level-layer .workshop-tiles__tools .workshop-place-row {
-    max-width: 80px;
-    padding: 2px 6px;
-    line-height: 1.2;
   }
 }

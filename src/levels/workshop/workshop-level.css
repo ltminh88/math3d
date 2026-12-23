@@ -161,54 +161,6 @@
   width: 100%;
   margin-top: 14px;
 }
-/* A tiling question lays its board and its step card side by side, so the
-   two shapes and the answer pad share the height instead of stacking. The
-   panel still starts below the top bar (zoom buttons, guide); portrait
-   iPads keep the right-hand column and the guide's left column clear. */
-@media (min-width: 700px) and (min-height: 521px) and (max-height: 799px),
-  (min-width: 700px) and (min-height: 800px) {
-  .level-layer .workshop-panel:has(.workshop-tiles) {
-    display: grid;
-    grid-template-columns: minmax(0, 50%) minmax(260px, 1fr);
-    grid-template-areas:
-      "station station"
-      "board card"
-      "board feedback"
-      "board hint"
-      "board actions"
-      "board keys";
-    column-gap: 18px;
-    align-content: start;
-  }
-  .workshop-panel:has(.workshop-tiles) .workshop-station {
-    grid-area: station;
-  }
-  .workshop-panel:has(.workshop-tiles) .workshop-board-host {
-    grid-area: board;
-    min-width: 0;
-  }
-  .workshop-panel:has(.workshop-tiles) .workshop-card-host {
-    grid-area: card;
-    margin-top: 0;
-  }
-  .workshop-panel:has(.workshop-tiles) .feedback {
-    grid-area: feedback;
-  }
-  .workshop-panel:has(.workshop-tiles) .workshop-hint {
-    grid-area: hint;
-  }
-  .workshop-panel:has(.workshop-tiles) .workshop-actions {
-    grid-area: actions;
-  }
-  .workshop-panel:has(.workshop-tiles) .workshop-keys {
-    grid-area: keys;
-  }
-}
-@media (min-width: 1000px) and (min-height: 800px) {
-  .level-layer .workshop-panel:has(.workshop-tiles) {
-    width: min(920px, calc(100% - 32px));
-  }
-}
 @media (pointer: coarse) {
   .workshop-keys {
     display: none;
@@ -237,25 +189,5 @@
   }
   .workshop-keys {
     display: none;
-  }
-}
-
-/* Portrait iPads: the tiling panel widens into the guide's column and the
-   guide narrows to stay clear of it; the zoom buttons keep the top bar. */
-@media (orientation: portrait) and (min-width: 761px) and (max-width: 1100px) {
-  .level-layer .workshop-panel:has(.workshop-tiles) {
-    width: min(600px, calc(100% - 32px));
-  }
-  .level-layer:has(.workshop-tiles) .workshop-guide {
-    width: calc(100% - 664px);
-  }
-}
-.workshop-panel:has(.workshop-tiles) > * {
-  min-width: 0;
-}
-
-@media (min-width: 1000px) and (min-height: 521px) {
-  .level-layer .workshop-panel:has(.workshop-tiles) {
-    grid-template-columns: minmax(0, 600px) minmax(260px, 1fr);
   }
 }
