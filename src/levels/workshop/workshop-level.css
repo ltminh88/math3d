@@ -168,7 +168,7 @@
 @media (min-width: 700px) and (min-height: 521px) {
   .level-layer .workshop-panel:has(.workshop-tiles) {
     display: grid;
-    grid-template-columns: auto minmax(260px, 1fr);
+    grid-template-columns: auto minmax(240px, 1fr);
     grid-template-areas:
       'station station'
       'board card'
@@ -204,7 +204,7 @@
 }
 @media (min-width: 1000px) and (min-height: 800px) {
   .level-layer .workshop-panel:has(.workshop-tiles) {
-    width: min(720px, calc(100% - 32px));
+    width: min(800px, calc(100% - 32px));
   }
 }
 @media (pointer: coarse) {
