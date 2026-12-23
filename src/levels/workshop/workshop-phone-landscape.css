@@ -99,10 +99,12 @@
 }
 
 /* The smallest phones: with the button's words on one line, what a tile is worth took three. The
-   keys of a single question give way too, four to a row: two shapes side by side need the width. */
+   keys of a single question give way too, four to a row: two shapes side by side need the width.
+   They reach further down then, beside the story, and the hint stands below them. */
 @media (max-height: 520px) and (max-width: 700px) {
   .level-layer .workshop-panel:has(.workshop-tiles):has(.kit-step-card[data-steps="1"] .kit-step--number) {
     grid-template-columns: minmax(0, 1fr) 200px;
+    grid-template-areas: "title steps" "scene steps" "scene steps" "story steps" "feedback hint";
 
     & .kit-step-card .kit-pad {
       grid-template-columns: repeat(4, minmax(44px, 1fr));
