@@ -14,6 +14,7 @@
 import './english-widgets.css';
 import './english-run-phone-landscape.css';
 import './english-low-portrait.css';
+import './english-safari-frames.css';
 import './read-answer-picture-fill-compact.css';
 import { createItemPlanner, type PlannedRound } from '../../english/engine/item-planner';
 import { plannerForUnit } from '../../english/engine/scripted-planner';

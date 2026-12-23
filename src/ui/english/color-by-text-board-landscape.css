@@ -140,7 +140,7 @@
   }
   .english-panel--asking .english-run .english-cbt-swatch .english-word,
   .english-panel--asking .english-run .english-cbt-object .english-word {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.15;
   }
   .english-panel--asking .english-run .english-cbt-paint {
@@ -161,6 +161,6 @@
     .english-widget[data-kind="color-by-text"]
     .english-gloss:not([hidden]) {
     grid-column: 1 / -1;
-    font-size: 12px;
+    font-size: 13px;
   }
 }
