@@ -1,5 +1,4 @@
-/* Upright phones: flex panel, picture takes leftover room (like
-   practice-dialog-picture-room.css); text/buttons keep their sizes. */
+/* Upright phones: flex panel, picture takes leftover room. */
 @media (max-height: 1000px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
   .level-layer section[class*="-panel "]:not(.island-panel, .look-panel, .english-panel) {
     display: flex;
@@ -9,7 +8,7 @@
     right: 12px;
     bottom: max(12px, env(safe-area-inset-bottom));
     width: auto;
-    max-height: calc(100% - 142px);
+    max-height: calc(100% - 134px);
     padding: 12px 14px;
     & > * {
       flex: none;
@@ -57,20 +56,17 @@
     }
     & .workshop-svg {
       max-height: 150px;
-      min-height: 128px;
+      min-height: 104px;
     }
     & .workshop-board .dialog-scene {
       max-height: 100px;
       min-height: 88px;
     }
     & .workshop-board-host {
-      min-height: 168px;
+      min-height: 144px;
     }
     & .garden-pots {
       min-height: 44px;
-    }
-    & .garden-pot {
-      min-height: 0;
     }
     & :is(.workshop-walk-next, .workshop-place-row, [class*="hint-button"]):disabled {
       display: none;
@@ -82,7 +78,9 @@
         .market-rounds,
         .numberfort-rounds,
         .tower-floors,
-        .valley-stones
+        .valley-stones,
+        .field-eyebrow,
+        .workshop-station
       ) {
       display: none;
     }
@@ -93,14 +91,14 @@
     & button {
       min-height: 44px;
     }
-    & .kit-multi__option {
-      padding-block: 6px;
-    }
-    & .field-eyebrow {
-      display: none;
-    }
     & .field-answers .answer {
       min-height: 50px;
+    }
+    & :is(.field-tip, .field-tools) {
+      margin-bottom: 4px;
+    }
+    & .field-answers {
+      gap: 6px;
     }
   }
   .level-layer [class*="-guide "]:not(.island-guide, .look-guide) {

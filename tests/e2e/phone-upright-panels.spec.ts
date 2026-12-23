@@ -3,7 +3,7 @@ import { type Page, test } from '@playwright/test';
 import { expect } from './legacy-live-save-fixtures';
 import { CHAIN, driveRegion } from './level-hint-rungs-drive';
 
-test.use({ locale: 'vi-VN' });
+test.use({ locale: 'vi-VN', hasTouch: true });
 test.describe.configure({ timeout: 1_800_000 });
 const SIZES = [
   [360, 640],
