@@ -1,26 +1,60 @@
-// Camera over the clearing. The answer panel covers part of the canvas (right side on wide
-// screens, bottom on narrow ones), so the view is shifted into the free area and pulled back
-// until the round's friends/baskets fit there. Phase 25a: the zoom factor scales that
-// auto-fit distance (0.6×–1.6×); the free-area shift is untouched by zooming.
+// Camera over the clearing. The cards cover part of the canvas (the panel its right side or its
+// bottom, the guide its top or its left side), so the view is shifted into the free area and
+// pulled back until the round's friends/baskets fit there. Phase 25a: the zoom factor scales
+// that auto-fit distance (0.6×–1.6×); the free-area shift is untouched by zooming.
 import { PerspectiveCamera, Vector3 } from 'three';
 import { clampZoomFactor } from '../shared/level-zoom';
+import type { Subject } from '../shared/room-between-cards';
 
 const FOV = 42;
+const TAN_HALF = Math.tan((FOV * Math.PI) / 360);
 export const FOREST_TARGET = new Vector3(0, 0, -0.5);
 const TARGET = FOREST_TARGET;
-const DIRECTION = new Vector3(0, 0.74, 0.67).normalize();
 const MIN_DISTANCE = 15;
-/** Depth (half, world units) that must stay visible: from the trees behind to the pile in front. */
-const HALF_DEPTH = 3.6;
+
+/** From high above every fruit in front of a friend can be counted. */
+const PITCH = Math.atan2(0.74, 0.67);
+/** In a low room a flatter view shows the friends more than half as large again. */
+const LOW_PITCH = (28 * Math.PI) / 180;
+/** The view tilts from one to the other between these heights of the free area (CSS px). */
+const LOW_ROOM = 160;
+const HIGH_ROOM = 260;
+
+/** What has to stay in sight, from top to bottom: height and depth of the friends' heads and of
+ *  the front of the pile's mat (world units; both reach from side to side of the middle). */
+const HEADS = { y: 2, z: -1.85 };
+const MAT_FRONT = { y: 0.1, z: 3.85 };
+/** Between them on the screen, seen from the flatter side. */
+const SPAN = 4.7;
+/** The count chips float above the heads (CSS px, with a little air over them). */
+const CHIP_PX = 38;
+/** The part of the room's height that stays empty below the pile's mat. */
+const AIR_BELOW = 0.03;
+/** The clearing is never fitted into less than this, however little the cards leave (CSS px). */
+const LEAST_HEIGHT = 60;
 
 export interface FreeArea {
   /** Canvas CSS size. */
   width: number;
   height: number;
-  /** Panel size covering the right side (wide) or the bottom (narrow), CSS px. */
+  /** What the cards cover on each side, CSS px. */
   coverRight: number;
   coverBottom: number;
+  coverLeft?: number;
+  coverTop?: number;
 }
+
+const pitchFor = (roomHeight: number): number => {
+  const high = Math.min(1, Math.max(0, (roomHeight - LOW_ROOM) / (HIGH_ROOM - LOW_ROOM)));
+  return LOW_PITCH + (PITCH - LOW_PITCH) * high;
+};
+
+/** How far above the target a point appears, in world units at the target's distance. */
+const above = (point: { y: number; z: number }, pitch: number, distance: number): number => {
+  const z = point.z - TARGET.z;
+  const nearer = point.y * Math.sin(pitch) + z * Math.cos(pitch);
+  return ((point.y * Math.cos(pitch) - z * Math.sin(pitch)) * distance) / (distance - nearer);
+};
 
 export class ForestCamera {
   readonly camera = new PerspectiveCamera(FOV, 1, 0.5, 120);
@@ -44,6 +78,11 @@ export class ForestCamera {
     this.setZoomFactor(1);
   }
 
+  /** What has to fit into the free area. */
+  get subject(): Subject {
+    return { width: 2 * this.halfWidth, height: SPAN };
+  }
+
   /** Half-width (world units) the current round needs on screen. */
   setExtent(halfWidth: number): void {
     this.halfWidth = halfWidth;
@@ -56,21 +95,38 @@ export class ForestCamera {
   }
 
   private apply(): void {
-    const { width, height, coverRight, coverBottom } = this.area;
+    const { width, height, coverRight, coverBottom, coverLeft = 0, coverTop = 0 } = this.area;
     const w = Math.max(1, width);
     const h = Math.max(1, height);
-    const freeW = Math.max(w * 0.35, w - coverRight);
-    const freeH = Math.max(h * 0.35, h - coverBottom);
+    const freeW = Math.max(w * 0.35, w - coverRight - coverLeft);
+    const room = h - coverBottom - coverTop - CHIP_PX;
+    const freeH = Math.max(LEAST_HEIGHT, room * (1 - AIR_BELOW));
+    const pitch = pitchFor(freeH);
+    const fitWidth = (this.halfWidth * h) / (TAN_HALF * freeW);
+    let distance = Math.max(MIN_DISTANCE, fitWidth);
+    // Nearer things look larger, so the height that has to fit depends on the distance itself.
+    for (let i = 0; i < 4; i++) {
+      const span = above(HEADS, pitch, distance) - above(MAT_FRONT, pitch, distance);
+      distance = Math.max(MIN_DISTANCE, fitWidth, (span * h) / (2 * TAN_HALF * freeH));
+    }
+    const pxPerUnit = h / (2 * TAN_HALF * distance);
+    const middle = (above(HEADS, pitch, distance) + above(MAT_FRONT, pitch, distance)) / 2;
+
     const camera = this.camera;
     camera.aspect = w / h;
-    const tanHalf = Math.tan((FOV * Math.PI) / 360);
-    const fitWidth = this.halfWidth / (tanHalf * camera.aspect * (freeW / w));
-    const fitDepth = HALF_DEPTH / (tanHalf * (freeH / h));
-    const distance = Math.max(MIN_DISTANCE, fitWidth, fitDepth) * this.zoomFactorValue;
-    camera.position.copy(TARGET).addScaledVector(DIRECTION, distance);
+    const from = distance * this.zoomFactorValue;
+    camera.position.set(
+      TARGET.x,
+      TARGET.y + Math.sin(pitch) * from,
+      TARGET.z + Math.cos(pitch) * from,
+    );
     camera.lookAt(TARGET);
-    // Shift the picture into the free area: centre of the view = centre of the uncovered part.
-    camera.setViewOffset(w, h, (w - freeW) / 2, (h - freeH) / 2, w, h);
+    // Shift the picture: the middle of what has to be seen = the middle of the uncovered part.
+    const left = Math.min(coverLeft, w - freeW);
+    const top = Math.min(coverTop + CHIP_PX, h - freeH);
+    const targetX = left + freeW / 2;
+    const targetY = top + freeH / 2 + middle * pxPerUnit;
+    camera.setViewOffset(w, h, w / 2 - targetX, h / 2 - targetY, w, h);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
   }
