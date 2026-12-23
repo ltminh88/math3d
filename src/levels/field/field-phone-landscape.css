@@ -13,9 +13,20 @@
     grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" "tools body" "feedback body" "feedback next" "hint hint" ". .";
   }
   /* Four sums are lower than a number pad: the hint has room right under them, beside the
-     remark. Once solved, the way on takes that room. */
+     remark. */
   .level-layer .field-panel:has(.field-equations):not(:has(> .field-next:not([hidden]))) {
     grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" "tools body" ". body" "feedback hint" ". hint" ". .";
+  }
+  /* Once solved, the way on stands right under the answer and the hint under that, however long
+     the question and the remark beside them are: below those the smallest phones cut it off. */
+  .level-layer .field-panel:has(> .field-next:not([hidden])):has(.field-pad) {
+    grid-template-areas: "eyebrow body" "dots body" "prompt next" "tip next" "tools hint" "feedback hint" "feedback hint" ". hint" ". .";
+  }
+  .level-layer .field-panel:has(> .field-next:not([hidden])):has(.field-equations) {
+    grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip next" "tools next" "feedback hint" "feedback hint" ". hint" ". .";
+  }
+  .level-layer .field-next {
+    align-self: start;
   }
 
   .level-layer .field-eyebrow {
@@ -88,5 +99,30 @@
   .level-layer .field-panel:has(> .field-next:not([hidden])) :is(.kit-pad__key, .field-tip),
   .level-layer .field-panel:has(> .field-next:not([hidden])) .field-equations > .primary {
     display: none;
+  }
+}
+
+/* The narrowest of them, a notch included. Under 252 px the sum in the question breaks in two and
+   the four answers are cut off at the edge of the panel; "10 × 3" is the longest of those. */
+@media (max-height: 520px) and (min-width: 568px) and (max-width: 700px) {
+  .level-layer .field-panel {
+    min-width: 252px;
+  }
+  /* The question is taller than the four sums here: an open hint starts beside the tools already,
+     or its last lines are below the edge. */
+  .level-layer
+  .field-panel:has(.field-equations):has(> .field-hint:not([hidden])):not(
+    :has(> .field-next:not([hidden]))
+  ) {
+    grid-template-areas: "eyebrow body" "dots body" "prompt body" "tip body" "tools hint" "feedback hint" "feedback hint" ". hint" ". .";
+  }
+  .level-layer .field-answers {
+    gap: 8px;
+  }
+  .level-layer .field-answers .answer {
+    padding-inline: 2px;
+  }
+  .level-layer .field-answers .answer > span {
+    font-size: 20px;
   }
 }
