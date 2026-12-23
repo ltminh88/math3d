@@ -46,7 +46,7 @@ function renderNotes(scene: MoneyScene): SVGElement {
         'text',
         {
           x: x + CARD_W / 2,
-          y: y + 32,
+          y: y + 28,
           class: 'ds-note-value',
           'text-anchor': 'middle',
           'dominant-baseline': 'middle',
@@ -59,11 +59,11 @@ function renderNotes(scene: MoneyScene): SVGElement {
       svg.append(
         svgEl('circle', {
           cx: x + CARD_W - 18,
-          cy: y + CARD_H - 18,
+          cy: y + CARD_H - 16,
           r: 12,
           class: 'ds-note-badge',
         }),
-        dsLabel(x + CARD_W - 18, y + CARD_H - 18, note.label),
+        dsLabel(x + CARD_W - 18, y + CARD_H - 16, note.label),
       );
     }
   });
