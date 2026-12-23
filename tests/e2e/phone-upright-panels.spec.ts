@@ -1,9 +1,14 @@
 // Phones held upright: every question of the six levels that ask through a step card fits its
 // panel in every state a child meets it in, with nothing on top of anything else and a picture
-// large enough to read. Tile boards and column sums belong to other lanes and are left out.
+// large enough to read, tile boards and column sums among them.
 import { test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
-import { openLevel, panelFaults, STEP_CARD_LEVELS } from './phone-sideways-panel-faults';
+import {
+  openLevel,
+  type PhoneFrame,
+  panelFaults,
+  STEP_CARD_LEVELS,
+} from './phone-sideways-panel-faults';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
@@ -11,50 +16,37 @@ test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'mobile-pixel', 'one touch project is enough');
 });
 
-const FRAMES = [
-  { width: 360, height: 640 },
-  { width: 375, height: 553 },
+type StepCardLevel = (typeof STEP_CARD_LEVELS)[number];
+
+/** How far a question may scroll once a hint or a remark is open, in px, on a small Android phone
+ *  and on an iPhone SE with Safari's bars: a little is better than smaller letters or a smaller
+ *  picture. One more line may wrap than measured on a Mac, because Linux draws letters wider.
+ *  A level that is not named fits everywhere, and a question just asked always does. */
+const ROOM: Partial<Record<StepCardLevel, { small: number; lowest: number }>> = {
+  garden: { small: 1, lowest: 34 },
+  workshop: { small: 28, lowest: 75 },
+};
+
+const framesFor = (level: StepCardLevel): PhoneFrame[] => [
+  { width: 360, height: 640, room: ROOM[level]?.small },
+  { width: 375, height: 553, room: ROOM[level]?.lowest },
   { width: 375, height: 667 },
   { width: 393, height: 659 },
   { width: 414, height: 720 },
 ];
 
-const OTHER_LANES = / (add-sub-column|add-[45]digit|sub-[45]digit) t/;
-
-/** Scroll room on the two smallest frames, per level: the measured worst
- *  plus 4 px, so any level slipping back turns red at once. A hint plus
- *  feedback may scroll this far rather than shrink text or pictures;
- *  asking states still fit whole. */
-const SCROLL_ROOM: Record<string, number> = {
-  garden: 10,
-  cave: 4,
-  market: 4,
-  numberfort: 4,
-  valley: 4,
-  workshop: 64,
+/** On the lowest screen a picture may give way to a hint, down to this height. */
+const LOWEST_PICTURE = 42;
+const lowPicture = (fault: string): boolean => {
+  const height = /^375x553 .* picture (\d+) px high$/.exec(fault)?.[1];
+  return height !== undefined && Number(height) >= LOWEST_PICTURE;
 };
-
-/** The fence round on the smallest phone: with two hints open it scrolls by up to a line, one line
- *  more on Linux, rather than getting a smaller picture. */
-const FENCE_ON_SMALLEST =
-  /^360x640 meas-perimeter-rect \S+ \S+ hint2-\S+: (1?[0-9]|2[0-4])\/0 px out of sight$/;
 
 for (const level of STEP_CARD_LEVELS)
   test(`${level}: no question leaves the panel on a phone held upright`, async ({ page }) => {
     await openLevel(page, level, 'vi');
-    const faults = await panelFaults(page, level, 'vi', FRAMES);
-    expect(
-      faults.filter((fault) => {
-        if (OTHER_LANES.test(fault) || FENCE_ON_SMALLEST.test(fault)) return false;
-        const scroll = /^(360x640|375x553) .* (\S+): (\d+)\/0 px out of sight$/.exec(fault);
-        if (/^375x553 .* picture \d+ px high$/.test(fault)) return false;
-        return !(
-          scroll &&
-          scroll[2] !== 'asking-step1' &&
-          Number(scroll[3]) <= (SCROLL_ROOM[level] ?? 4)
-        );
-      }),
-    ).toEqual([]);
+    const faults = await panelFaults(page, level, 'vi', framesFor(level));
+    expect(faults.filter((fault) => !lowPicture(fault))).toEqual([]);
   });
 
 test('a finished step keeps its question on a tall phone', async ({ page }) => {

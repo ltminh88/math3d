@@ -140,6 +140,10 @@
       & .workshop-board .dialog-scene {
         max-height: 88px;
       }
+      /* A ruler is read digit by digit: the sheet scrolls a little rather than shrink it more. */
+      & :is(.workshop-board-host:has(.workshop-ruler), .workshop-board--ruler) {
+        flex: none;
+      }
     }
   }
 }
