@@ -3,7 +3,7 @@
    spill into the board's empty room (overflow visible), pushed clear of the
    drawing by transform. No letter-spacing: squeezed letters overlap. */
 @media (max-height: 430px) {
-  .level-layer svg {
+  :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel, .workshop-panel) svg {
     overflow: visible;
   }
   .level-layer svg .ws-label {
@@ -86,7 +86,7 @@
 }
 
 @media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
-  .level-layer svg {
+  :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel, .workshop-panel) svg {
     overflow: visible;
   }
   .level-layer svg .ws-label {

@@ -2,10 +2,12 @@
    sideways, one held upright, final values only. Content is never dropped:
    the table keeps its lines, the note keeps its unit word. */
 @media (max-height: 430px) {
-  .level-layer svg .ds-label {
+  :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel, .workshop-panel) svg .ds-label {
     font-size: 24px;
   }
-  .level-layer svg .ds-label--small {
+  :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel, .workshop-panel)
+    svg
+    .ds-label--small {
     font-size: 22px;
   }
   .level-layer svg.dialog-scene--clock .ds-clock-number {
@@ -80,10 +82,12 @@
 }
 
 @media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
-  .level-layer svg .ds-label {
+  :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel, .workshop-panel) svg .ds-label {
     font-size: 22px;
   }
-  .level-layer svg .ds-label--small {
+  :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel, .workshop-panel)
+    svg
+    .ds-label--small {
     font-size: 20px;
   }
   .level-layer .market-scene:has(svg.dialog-scene--clock) {
