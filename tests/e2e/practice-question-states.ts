@@ -27,6 +27,10 @@ export interface QuestionState {
   answerUnderTick: number;
   /** Smallest number or word in the picture, px; 99 when it has none. */
   smallestLabel: number;
+  smallButtons: number;
+  smallText: number;
+  overlaps: number;
+  sample: string;
 }
 
 const MATH_SKILLS = SKILL_CATALOG.filter((skill) => skill.family !== 'english').map((s) => s.id);
@@ -112,6 +116,60 @@ export async function questionStates(
           Number.parseFloat(getComputedStyle(label).fontSize) * Math.hypot(m?.a ?? 0, m?.b ?? 0)
         );
       });
+      const visible = (el: Element) => {
+        const r = el.getBoundingClientRect();
+        const style = getComputedStyle(el);
+        return r.width > 0 &&
+          r.height > 0 &&
+          style.display !== 'none' &&
+          style.visibility !== 'hidden'
+          ? r
+          : null;
+      };
+      let smallButtons = 0;
+      let smallText = 0;
+      const samples: string[] = [];
+      for (const button of all('#dialog button')) {
+        const r = visible(button);
+        if (r && (r.width < 43.5 || r.height < 43.5)) {
+          smallButtons += 1;
+          if (samples.length < 3)
+            samples.push(`btn ${button.className} ${Math.round(r.width)}x${Math.round(r.height)}`);
+        }
+      }
+      for (const el of all('#dialog-content *')) {
+        if (el.closest('svg')) continue;
+        const own = [...el.childNodes].some(
+          (n) => n.nodeType === 3 && (n.textContent ?? '').trim().length > 0,
+        );
+        if (!own || !visible(el)) continue;
+        const size = Number.parseFloat(getComputedStyle(el).fontSize);
+        if (size > 0 && size < 12.5) {
+          smallText += 1;
+          if (samples.length < 3) samples.push(`text ${el.className} ${size}px`);
+        }
+      }
+      const parts = all(
+        '#dialog-content :is(.kit-step-card__story, .daily-scene svg, .daily-steps, .hint-area, .feedback, .daily-footer), #dialog > .dialog-close',
+      ).flatMap((el) => {
+        const r = visible(el);
+        return r ? [{ el, r }] : [];
+      });
+      let overlaps = 0;
+      parts.forEach((a, i) => {
+        for (const b of parts.slice(i + 1)) {
+          if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
+          const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+          const h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+          if (w > 2 && h > 3) {
+            overlaps += 1;
+            if (samples.length < 3)
+              samples.push(
+                `over ${a.el.className}|${b.el.className} ${Math.round(w)}x${Math.round(h)}`,
+              );
+          }
+        }
+      });
       const room = getComputedStyle(steps).overflowY === 'auto' ? steps : content;
       const step = all('.kit-step:not(.kit-step--done)', steps)[0];
       found.push({
@@ -126,6 +184,10 @@ export async function questionStates(
         nextOverStop: nextOverStop(),
         answerUnderTick: answerUnderTick(),
         smallestLabel: Math.min(99, ...sizes),
+        smallButtons,
+        smallText,
+        overlaps,
+        sample: samples.join(' '),
       });
     };
 
