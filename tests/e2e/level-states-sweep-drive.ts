@@ -26,6 +26,8 @@ export interface SweepMeasure {
   overlaps: number;
   /** Long answers (a time in words, a sum) that break in two lines. */
   brokenAnswers: number;
+  /** Buttons or words lying outside the picture frame that holds them. */
+  escapedPictureParts: number;
 }
 
 export interface SweepRecord extends SweepMeasure {
@@ -56,6 +58,7 @@ export function measurePanelInPage(level: string): SweepMeasure {
     flatPictures: 0,
     overlaps: 0,
     brokenAnswers: 0,
+    escapedPictureParts: 0,
   };
   if (!panel) return empty;
   const visible = (el: Element): DOMRect | null => {
@@ -212,6 +215,33 @@ export function measurePanelInPage(level: string): SweepMeasure {
     const lines = [...range.getClientRects()].filter((r) => r.width > 1);
     if (new Set(lines.map((r) => Math.round(r.top / 6))).size > 1) brokenAnswers += 1;
   }
+  // The picture frame itself can fit while a button or a line inside it spills
+  // over its edge onto the story; measure the contents against their frame.
+  let escapedPictureParts = 0;
+  const pictureFrames = [
+    ...panel.querySelectorAll(
+      '.workshop-tiles, .workshop-board > *, .garden-scene, .market-scene, .numberfort-scene, .valley-scene, .dialog-scene',
+    ),
+  ].filter(
+    (frame, _i, all) => !all.some((other) => other !== frame && other.contains(frame)),
+  );
+  for (const frame of pictureFrames) {
+    const f = visible(frame);
+    if (!f) continue;
+    for (const el of frame.querySelectorAll('button, *')) {
+      if (el.closest('svg')) continue;
+      const ownText = [...el.childNodes].some(
+        (n) => n.nodeType === 3 && (n.textContent ?? '').trim().length > 0,
+      );
+      if (el.tagName !== 'BUTTON' && !ownText) continue;
+      const r = visible(el);
+      if (!r) continue;
+      if (r.left < f.left - 1 || r.right > f.right + 1 || r.top < f.top - 1 || r.bottom > f.bottom + 1) {
+        escapedPictureParts += 1;
+        note(`escape ${Math.round(r.top - f.top)}/${Math.round(r.bottom - f.bottom)}`, el);
+      }
+    }
+  }
   const sight = (selector: string): boolean | null => {
     const el = document.querySelector(selector);
     if (!el) return null;
@@ -238,6 +268,7 @@ export function measurePanelInPage(level: string): SweepMeasure {
     flatPictures,
     overlaps,
     brokenAnswers,
+    escapedPictureParts,
   };
 }
 

@@ -81,6 +81,7 @@ const isError = (r: Row): boolean =>
   r.smallButtons > 0 ||
   r.clipped > 0 ||
   r.covered > 0 ||
+  r.escapedPictureParts > 0 ||
   r.hintInSight === false ||
   r.nextInSight === false ||
   r.state.startsWith('present-error');
