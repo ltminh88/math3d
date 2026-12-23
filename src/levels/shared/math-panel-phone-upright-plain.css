@@ -1,0 +1,117 @@
+/* Upright phones, low frames: the four fact panels (field, forest, city,
+   tower) and finished steps. Split from math-panel-phone-upright.css so each
+   sheet stays under 200 lines with its explanations. */
+@media (max-height: 1000px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  /* Low upright frames (Safari bars showing, small phones): the four fact
+     panels reserve more room above the sheet so it clears the guide card and
+     the zoom group, and their contents compact to fit that cap. */
+  @media (max-height: 700px) {
+    .level-layer :is(.field-panel, .forest-panel, .city-panel, .tower-panel) {
+      max-height: calc(100% - 176px);
+      padding-block: 2px;
+      /* The number pad stands six keys to a row instead of three, saving two
+         whole rows; keys keep the 44px floor. */
+      & .kit-pad {
+        grid-template-columns: repeat(6, minmax(44px, 1fr));
+        gap: 4px;
+      }
+      & .kit-pad__key {
+        min-height: 44px;
+      }
+      /* Big display equations shrink a little; still far above the text floor. */
+      & :is(.forest-equation, .city-equation, .tower-equation, .tower-claim, .field-prompt) {
+        margin-block: 2px 4px;
+        font-size: 26px;
+        line-height: 1.15;
+      }
+      & .field-prompt {
+        font-size: 20px;
+      }
+      /* Fact-family cards: two columns of smaller sums. */
+      & :is(.forest-family, .tower-family) {
+        gap: 2px 12px;
+        margin-bottom: 4px;
+        font-size: 18px;
+        line-height: 1.2;
+      }
+      /* House chips repeat the family numbers (aria-hidden decoration), so
+         low frames drop them; the city count line keeps one tight row. */
+      & :is(.forest-house, .tower-house) {
+        display: none;
+      }
+      & .city-count {
+        margin-bottom: 4px;
+        padding-block: 2px;
+      }
+      /* Action rows (deal/check/hint, light/hint, rotate/hint) at the floor. */
+      & :is(.forest-actions, .city-actions, .field-tools) {
+        gap: 4px;
+        margin-bottom: 4px;
+      }
+      & :is(.forest-actions, .city-actions, .field-tools) button {
+        min-height: 44px;
+        padding-block: 4px;
+      }
+      /* Answer cards: tall enough to tap, no taller. */
+      & :is(.city-choices, .field-answers) {
+        gap: 4px;
+        margin-bottom: 4px;
+      }
+      & :is(.city-choices .answer, .field-answers .answer, .tower-answers .answer) {
+        min-height: 44px;
+      }
+      & .tower-answers {
+        margin-bottom: 4px;
+      }
+      /* Prompt lines: tight margins, sizes unchanged. */
+      & :is(.question-intro, .field-tip) {
+        margin-bottom: 2px;
+        line-height: 1.3;
+      }
+      /* Next buttons sit right under the feedback. */
+      & :is(.forest-next, .city-next, .tower-next, .field-next) {
+        margin-top: 4px;
+      }
+    }
+    /* Answered rounds: the pad, cards and tools are spent and locked, so the
+       sheet shows the question, feedback, hint and Next only. */
+    .level-layer
+      :is(.forest-panel.answered, .city-panel.answered, .tower-panel.answered)
+      :is(
+        .kit-pad,
+        .city-choices,
+        .city-pad-slot,
+        .tower-answers,
+        .forest-actions,
+        .city-actions,
+        .tower-hint-button
+      ) {
+      display: none;
+    }
+    .level-layer
+      .field-panel:not(.field-panel--done):has(> .field-next:not([hidden]))
+      :is(.field-body, .field-tools, .field-tip) {
+      display: none;
+    }
+    /* The field tip repeats the speech card on low frames; dropping it
+       clears the speech card above the sheet. The done card keeps its score. */
+    .level-layer .field-panel:not(.field-panel--done) .field-tip {
+      display: none;
+    }
+    /* Only on these low frames does a finished step drop its question. */
+    .level-layer .kit-step--done .kit-step__prompt {
+      display: none;
+    }
+  }
+}
+
+@media (max-height: 700px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  /* Reasoning rounds on the same low frames: same cap below the cards, and
+     the step card gaps close up so hint plus feedback still fit. */
+  .level-layer .reasoning-round {
+    max-height: calc(100% - 176px);
+  }
+  .level-layer .reasoning-round :is(.kit-step-card, .kit-step-card__steps) {
+    gap: 2px;
+  }
+}
