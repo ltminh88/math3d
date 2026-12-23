@@ -25,7 +25,7 @@ export const MEASUREMENT_EXTRA_VI = {
   tempSameDay: 'Nhiệt độ ở {place} trong một ngày:',
   tempSameDays: 'Nhiệt độ buổi trưa ở {place} trong ba ngày:',
   tempDropSamePlace:
-    'Nhiệt kế A và B đo ở {place} vào ngày thứ Hai: buổi trưa {a}°C, buổi tối {b}°C. Nhiệt kế C và D đo ở {place} vào ngày thứ Ba: buổi trưa {c}°C, buổi tối {d}°C.',
+    'Ở {place}, thứ Hai: buổi trưa {a}°C (nhiệt kế A), buổi tối {b}°C (B). Thứ Ba: buổi trưa {c}°C (C), buổi tối {d}°C (D).',
   // One place, two times / three days: the questions name the times and the
   // days, not "nơi" (the legacy askTempDiff/askHottest/askBiggerDrop/askDropDiff).
   askTempDiffDay: 'Buổi sáng và buổi tối chênh nhau bao nhiêu độ C?',
@@ -69,7 +69,7 @@ export const MEASUREMENT_EXTRA_EN: Record<keyof typeof MEASUREMENT_EXTRA_VI, str
   tempSameDay: 'Temperatures in {place} in one day:',
   tempSameDays: 'Midday temperatures in {place} over three days:',
   tempDropSamePlace:
-    'Thermometers A and B are in {place} on Monday: {a}°C at noon, {b}°C in the evening. Thermometers C and D are in {place} on Tuesday: {c}°C at noon, {d}°C in the evening.',
+    'On Monday in {place}, A shows {a}°C at noon and B {b}°C in the evening. On Tuesday, C shows {c}°C at noon and D {d}°C in the evening.',
   askTempDiffDay: 'How many degrees Celsius apart are the morning and the evening?',
   askHottestDay: 'Which day is the hottest?',
   askTempDiffDays: 'How many degrees Celsius apart are the hottest day and the coldest day?',

@@ -37,6 +37,6 @@ describe('money strings', () => {
     expect(renderMoneyPrompt({ key: 'vnd', params: { s: formatMoney(10000) } })).toBe(
       `10${GROUP_SEP}000 dong`,
     );
-    expect(renderMoneyPrompt({ key: 'askRecognize' })).toBe('How many dong is this banknote?');
+    expect(renderMoneyPrompt({ key: 'askRecognize' })).toBe('How much is this banknote worth?');
   });
 });

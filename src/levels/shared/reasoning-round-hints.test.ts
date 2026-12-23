@@ -128,9 +128,7 @@ describe('reasoningHint', () => {
       expect(steps[0]?.prompt.key.startsWith('askTimes')).toBe(true);
       const { big, small } = item.story.params as { big: number; small: number };
       const hint = reasoningHint(item, 3, 0);
-      expect(hint).toContain(
-        '“How many times” means dividing the big number by the small one, not subtracting.',
-      );
+      expect(hint).toContain('“How many times” means divide the big number by the small one.');
       expect(hint).toContain(`This step: ${big} : ${small} = ?`);
       checked++;
     }
@@ -139,8 +137,7 @@ describe('reasoningHint', () => {
 
   it('the other four word problems show "Bước này:" with their own plan at rung 3', () => {
     const plans: Readonly<Record<string, string>> = {
-      'wp-divide-then-add':
-        'Tìm số của bạn thứ hai trước, bằng phép chia. Sau đó cộng thêm số của bạn thứ nhất.',
+      'wp-divide-then-add': 'Chia để tìm số của bạn thứ hai, rồi cộng thêm số của bạn thứ nhất.',
       'wp-more-less-then-total': 'Tìm số của bạn thứ hai trước. Sau đó cộng số của cả hai bạn.',
       'wp-unit-then-times': 'Chia đều để tìm một phần trước. Sau đó nhân với số phần mà bài hỏi.',
     };
@@ -205,7 +202,7 @@ describe('reasoningHint', () => {
     // Rung 2: the bar model for the two-friend problems, equal parts for unit-then-times.
     expect(
       reasoningHint(reasoningItemForSkill('wp-divide-then-add', mulberry32(1), 1), 2, 0),
-    ).toContain('sơ đồ đoạn thẳng');
+    ).toContain('sơ đồ');
     expect(reasoningHint(reasoningItemForSkill('wp-unit-then-times', mulberry32(1), 1), 2, 0)).toBe(
       'Các phần bằng nhau. Tìm một phần trước, rồi mới tính số phần mà bài hỏi nhé.',
     );
@@ -269,13 +266,13 @@ describe('reasoningHint', () => {
         expect(hint, `t${tier} s${seed}`).toBe(
           tier === 3
             ? 'Vẽ sơ đồ đoạn thẳng nhé: mỗi số là một đoạn, số lớn thì đoạn dài.'
-            : 'Vẽ sơ đồ đoạn thẳng nhé: mỗi số là một đoạn, số lớn thì đoạn dài. Đoạn dài gồm mấy đoạn bằng đoạn ngắn?',
+            : 'Vẽ hai đoạn cho hai số. Đoạn dài gồm mấy đoạn bằng đoạn ngắn?',
         );
       }
     for (const skill of ['wp-times-then-add', 'wp-divide-then-add']) {
       const hint = reasoningHint(reasoningItemForSkill(skill, mulberry32(1), 1), 2, 0);
       expect(hint, skill).toBe(
-        'Vẽ sơ đồ đoạn thẳng nhé. Mỗi bạn là một đoạn. Gấp mấy lần thì vẽ bấy nhiêu đoạn bằng nhau.',
+        'Vẽ sơ đồ: mỗi bạn một đoạn; gấp mấy lần thì vẽ bấy nhiêu đoạn bằng nhau.',
       );
       expect(hint, skill).not.toContain('rổ');
     }
@@ -287,11 +284,11 @@ describe('reasoningHint', () => {
     const want = {
       vi: [
         'Vẽ sơ đồ đoạn thẳng nhé: mỗi số là một đoạn, số lớn thì đoạn dài.',
-        'Vẽ sơ đồ đoạn thẳng nhé: mỗi số là một đoạn, số lớn thì đoạn dài. Đoạn dài gồm mấy đoạn bằng đoạn ngắn?',
+        'Vẽ hai đoạn cho hai số. Đoạn dài gồm mấy đoạn bằng đoạn ngắn?',
       ],
       en: [
-        'Draw a bar model: each number is a bar, and the bigger number gets the longer bar.',
-        'Draw a bar model: each number is a bar, and the bigger number gets the longer bar. How many small bars make the big bar?',
+        'Draw a bar model: the bigger number gets the longer bar.',
+        'Draw a bar model: how many small bars make the big bar?',
       ],
     } as const;
     for (const lang of ['vi', 'en'] as const) {

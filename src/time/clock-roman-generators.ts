@@ -62,7 +62,7 @@ export const romanClockHour: TimeGenerator = (rng, tier) => {
     }
     const step = labelChoiceStep(
       rng,
-      ref('askClock'),
+      ref('askClockRoman'),
       romanLabel(romanFor(h)),
       candidates.map((c) => ({ value: romanLabel(c.value), misconception: c.misconception })),
     );

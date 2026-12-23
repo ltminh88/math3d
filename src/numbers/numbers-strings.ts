@@ -19,7 +19,7 @@ const vi = {
   matchParts4: 'Số gồm {a} nghìn {b} trăm {c} chục {d} đơn vị. Viết số đó.',
   matchParts5: 'Số gồm {a} chục nghìn {b} nghìn {c} trăm {d} chục {e} đơn vị. Viết số đó.',
   digitAtPlace: 'Số {n} có chữ số hàng {place} là mấy?',
-  expandSum: 'Viết số {n} thành tổng các hàng.',
+  expandSum: 'Viết số {n} thành tổng giá trị các hàng.',
   neighbors: 'Tìm số liền trước và số liền sau của {n}.',
   neighborsTrio: 'Dãy ba số liên tiếp: {a}, {b}, ?',
   sequence: 'Dãy số: {a}, {b}, ?, {d}.',

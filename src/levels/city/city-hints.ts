@@ -1,8 +1,9 @@
 // Hint rungs of the city (pure): 1 encourage, 2 split the 6-9 factor into 5 + rest (colour bands
 // on the building), 3 skip count (floor by floor in a windows round), 4 a known fact: the swapped
 // table when it is one of 2-5 or 10, else a near square (7 × 8 = 7 × 7 + 7), counting back from
-// ten for a 9 (or 8), or on from a ×5 fact. Reverse delivery has its own rungs that never name the right parcel: compare with the
-// house number, rule out a parcel not tried yet, then the inverse division with a "?".
+// ten for a 9 (or 8), or on from a ×5 fact. Reverse delivery has its own rungs that never name the
+// right parcel: compare with the house number, rule out a wrong parcel while another wrong one is
+// left (then the one already tried), then the inverse division with a "?".
 import type { HintRung } from '../../learning/hint-ladder';
 import type { CityRoundKind, ParcelOption } from './city-round-flow';
 
@@ -74,8 +75,11 @@ function reverseHint(rung: HintRung, fact: Fact, tried: readonly number[]): City
   const base = { rung, bands: null, steps: [] };
   if (rung <= 1) return { ...base, key: 'hintReverse1', params: { p } };
   if (rung === 2) return { ...base, key: 'hintReverseCompare', params: { p } };
-  const open = (fact.parcels ?? []).filter((x) => !x.correct && !tried.includes(x.value));
-  const ruleOut = open.find((x) => x.label.includes('×')) ?? open[0];
+  const wrong = (fact.parcels ?? []).filter((x) => !x.correct);
+  const open = wrong.filter((x) => !tried.includes(x.value));
+  // Ruling out the last wrong parcel would leave only the right one.
+  const safe = open.length > 1 ? open : wrong.filter((x) => tried.includes(x.value));
+  const ruleOut = safe.find((x) => x.label.includes('×')) ?? safe[0];
   if (rung === 3 && ruleOut) {
     const params = { label: ruleOut.label, value: ruleOut.value, p };
     return { ...base, key: 'hintReverseRuleOut', params };

@@ -105,7 +105,7 @@ export class ForestTableView {
     const counts = countsOf(state);
     return counts.slice(0, visibleGroups(state)).map((count, i) => {
       const center = groupCenter(this.kind, i, state.groups);
-      const name = ANIMAL_NAME_KEYS[i] ?? 'bear';
+      const name = stageAnimalOrder(this.stage)[i] ?? 'bear';
       const ariaLabel =
         this.kind === 'share'
           ? this.ts('animalCount', { name: this.ts(name), count })
