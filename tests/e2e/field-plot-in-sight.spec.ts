@@ -1,9 +1,10 @@
-// The field asks which two sums fit the plot, and after the answer the guide asks the child to turn
+// The child counts the rows and the plants of a plot, and after the answer the guide asks to turn
 // it: on a low phone held upright every plant has to stay in sight above the panel for that, turned
 // or not, with every hint and remark open, and the button that turns the plot has to stay as well.
-// The panel gives up the question there, so the guide has to ask it, in the first round too.
+// Over the four sums the panel gives up its question there, so the guide has to ask it, in the
+// first round of a run too.
 import { type Page, test } from '@playwright/test';
-import { startPlaying } from './island-run-play-helpers';
+import { enterFieldWithLongPlots, fieldState as state, typeNumber } from './field-long-plots';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
@@ -21,12 +22,20 @@ const FRAMES = [
   { width: 375, height: 667 },
 ];
 
-const state = (page: Page) => page.evaluate(() => window.__field?.state());
+/** Small phones held sideways, the first with Safari's bars showing. */
+const SIDEWAYS = [
+  { width: 667, height: 331 },
+  { width: 667, height: 375 },
+  { width: 740, height: 360 },
+];
+
 const phaseIs = (page: Page, phase: string) =>
   expect.poll(async () => (await state(page))?.phase).toBe(phase);
+const guide = (page: Page) => page.locator('.field-speech');
+const tool = (page: Page, name: 'turn' | 'hint') =>
+  page.locator('.field-tools button').nth(name === 'turn' ? 0 : 1);
 
-/** Plants the first plot and answers it, which opens a round with the four sums. */
-async function plantAndAnswer(page: Page): Promise<void> {
+async function plant(page: Page): Promise<void> {
   await phaseIs(page, 'planting');
   await expect(async () => {
     const [row] = await page.evaluate(() => window.__field?.openRows() ?? []);
@@ -34,23 +43,6 @@ async function plantAndAnswer(page: Page): Promise<void> {
     if (at) await page.touchscreen.tap(at.x, at.y);
     expect((await state(page))?.phase).toBe('answer');
   }).toPass({ timeout: 60_000, intervals: [250] });
-  for (const digit of String((await state(page))?.answer))
-    await page.locator('.field-pad').getByRole('button', { name: digit, exact: true }).tap();
-  await page.locator('.field-pad .kit-pad__key--ok').tap();
-  await page.locator('.field-next').tap();
-}
-
-/** The second round of the first stage asks for two sums, and so does the first of the second. */
-async function openSums(page: Page, stage: number): Promise<void> {
-  await startPlaying(page);
-  await page.evaluate(async (again) => {
-    window.__game?.seedProgress({ bridgeComplete: true, completedLevels: again ? ['field'] : [] });
-    if (again) await window.__game?.seedStageProgress('field', [2]);
-    window.__game?.enterLevel('field' as never);
-  }, stage > 1);
-  if (stage === 1) await plantAndAnswer(page);
-  await expect(page.locator('.field-equations')).toBeVisible();
-  expect((await state(page))?.type).toBe('equations');
 }
 
 /** How many plants there are, and how many are cut off or lie behind a card. */
@@ -95,10 +87,48 @@ const numbersOnEachOther = (page: Page) =>
     );
   });
 
+/** Numbers that stand more than a row away from the row they count. */
+const numbersOffTheirRow = (page: Page) =>
+  page.evaluate(() => {
+    const field = window.__field;
+    const rowAt = (row: number) => field?.point(field.cellId(row, 0))?.y ?? Number.NaN;
+    return [...document.querySelectorAll('.field-label--skip')].flatMap((node, row) => {
+      const { top, bottom } = node.getBoundingClientRect();
+      const near = Math.abs((top + bottom) / 2 - rowAt(row)) < rowAt(1) - rowAt(0);
+      return near ? [] : [`${node.textContent} of row ${row + 1}`];
+    });
+  });
+
+/** Looks at the plot on every phone and collects what is wrong there. */
+function watch(page: Page, frames = FRAMES) {
+  const found: string[] = [];
+  const look = async (when: string): Promise<void> => {
+    for (const frame of frames) {
+      await page.setViewportSize(frame);
+      // The canvas takes its new size in one frame, the plot its new place in the next.
+      await page.evaluate(
+        () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+      );
+      const { hidden, all } = await plotIn(page);
+      expect(all, 'one of the longest plots').toBeGreaterThanOrEqual(24);
+      const at = `${frame.width}x${frame.height} ${when}`;
+      if (hidden > 0) found.push(`${at}: ${hidden} of ${all} plants are hidden`);
+      for (const pair of await numbersOnEachOther(page)) found.push(`${at}: ${pair} overlap`);
+    }
+  };
+  return { found, look };
+}
+
+/** The hint that counts on from row to row has written a number beside every row. */
+async function everyRowHasItsNumber(page: Page): Promise<void> {
+  const rows = (await state(page))?.rows;
+  await expect(page.locator('.field-label--skip')).toHaveCount(rows ?? Number.NaN);
+}
+
 /** Turns the plot by a quarter and waits until it lies still. */
 async function turnPlot(page: Page): Promise<void> {
   const rows = (await state(page))?.rows;
-  await page.locator('.field-tools button').first().tap();
+  await tool(page, 'turn').tap();
   await expect.poll(async () => (await state(page))?.rows).not.toBe(rows);
   const corner = () =>
     page.evaluate(() => JSON.stringify(window.__field?.point(window.__field.cellId(0, 0))));
@@ -112,29 +142,74 @@ async function turnPlot(page: Page): Promise<void> {
     .toBe(true);
 }
 
-for (const [stage, name] of [
-  [1, 'the second round of a run'],
-  [2, 'the first round of a run'],
-] as const)
-  test(`${name}: every plant is in sight while the sums are asked, hinted at, missed and solved`, async ({
+for (const { name, stage, question } of [
+  { name: 'planted', stage: 1, question: 'Ruộng có tất cả bao nhiêu cây?' },
+  { name: 'missing a number', stage: 3, question: 'Điền số còn thiếu' },
+])
+  test(`a plot ${name} in the first round: every plant is in sight over the number pad`, async ({
     page,
   }) => {
-    await openSums(page, stage);
-    const found: string[] = [];
-    const look = async (when: string): Promise<void> => {
-      for (const frame of FRAMES) {
-        await page.setViewportSize(frame);
-        // The canvas takes its new size in one frame, the plot its new place in the next.
-        await page.evaluate(
-          () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
-        );
-        const { hidden, all } = await plotIn(page);
-        expect(all).toBeGreaterThan(3);
-        const at = `${frame.width}x${frame.height} ${when}`;
-        if (hidden > 0) found.push(`${at}: ${hidden} of ${all} plants are hidden`);
-        for (const pair of await numbersOnEachOther(page)) found.push(`${at}: ${pair} overlap`);
-      }
-    };
+    await enterFieldWithLongPlots(page, stage);
+    if (stage === 1) await plant(page);
+    await expect(page.locator('.field-pad')).toBeVisible();
+    await expect(guide(page)).toContainText(question);
+    const { found, look } = watch(page);
+    await look('asked');
+    await tool(page, 'hint').tap();
+    await look('hint 1');
+    // No plot has a hundred plants, and none of these a hundred rows.
+    await typeNumber(page, 99);
+    await expect(page.locator('.field-panel .feedback')).toContainText('Chưa đúng');
+    await look('hint 1, missed');
+    await turnPlot(page);
+    await look('hint 1, missed, turned');
+    for (const rung of [2, 3]) {
+      await tool(page, 'hint').tap();
+      await look(`hint ${rung}, missed, turned`);
+    }
+    // A child who looks for a missing number is told what to count, not the numbers themselves.
+    if (stage === 1) await everyRowHasItsNumber(page);
+    expect(found).toEqual([]);
+  });
+
+test('a phone held sideways: every plant is in sight and the numbers beside the rows lie apart', async ({
+  page,
+}) => {
+  await enterFieldWithLongPlots(page, 1);
+  await plant(page);
+  // Turned, so that the plot has eight to ten rows.
+  await turnPlot(page);
+  const { found, look } = watch(page, SIDEWAYS);
+  await look('asked, turned');
+  for (const rung of [1, 2, 3]) {
+    await tool(page, 'hint').tap();
+    await look(`hint ${rung}, turned`);
+  }
+  await everyRowHasItsNumber(page);
+  for (const button of ['out', 'out', 'in', 'in', 'in']) {
+    await page.locator(`.level-zoom__${button}`).tap();
+    await expect.poll(() => numbersOffTheirRow(page), `zoomed ${button}`).toEqual([]);
+    expect(await numbersOnEachOther(page), `zoomed ${button}`).toEqual([]);
+  }
+  expect(found).toEqual([]);
+});
+
+for (const { name, stage } of [
+  { name: 'second', stage: 1 },
+  { name: 'first', stage: 2 },
+])
+  test(`the four sums in the ${name} round: every plant is in sight until they are solved`, async ({
+    page,
+  }) => {
+    await enterFieldWithLongPlots(page, stage);
+    if (stage === 1) {
+      await plant(page);
+      await typeNumber(page, (await state(page))?.answer);
+      await page.locator('.field-next').tap();
+    }
+    await expect(page.locator('.field-equations')).toBeVisible();
+    expect((await state(page))?.type).toBe('equations');
+    const { found, look } = watch(page);
     await look('asked');
     for (const frame of FRAMES) {
       await page.setViewportSize(frame);
@@ -143,11 +218,11 @@ for (const [stage, name] of [
         .filter({ hasText: 'Chọn 2 phép tính đúng với ruộng này', visible: true });
       await expect(question.first()).toBeInViewport({ ratio: 1 });
     }
-    const [turn, hint] = [0, 1].map((n) => page.locator('.field-tools button').nth(n));
     for (const rung of [1, 2, 3]) {
-      await hint?.tap();
+      await tool(page, 'hint').tap();
       await look(`hint ${rung}`);
     }
+    await everyRowHasItsNumber(page);
     const right = (await state(page))?.correctOptions ?? [];
     const sums = page.locator('.field-answers .answer');
     const wrong = (
@@ -166,7 +241,7 @@ for (const [stage, name] of [
     await phaseIs(page, 'solved');
     for (const frame of FRAMES) {
       await page.setViewportSize(frame);
-      await expect(turn as NonNullable<typeof turn>).toBeInViewport({ ratio: 1 });
+      await expect(tool(page, 'turn')).toBeInViewport({ ratio: 1 });
       for (const sum of await sums.all()) await expect(sum).toBeInViewport({ ratio: 1 });
     }
     expect(found).toEqual([]);

@@ -25,6 +25,8 @@ const STEEP_ELEVATION = (70 * Math.PI) / 180;
 const EDGE_PX = 12;
 /** Room under the plot's front edge for the equation label hanging below it (CSS px). */
 const LABEL_PX = 56;
+/** Where the fog begins and where it is all there is, seen from a camera that stands near. */
+const FOG = { near: 40, far: 90 };
 
 /** Canvas size and the CSS px the HUD covers on each side (measured from the DOM). */
 export interface FieldViewport {
@@ -60,7 +62,8 @@ export const plotBox = (x: number, z: number): Box3 =>
 export function createFieldStage(lowPower: boolean): FieldStage {
   const scene = new Scene();
   scene.background = new Color(SKY_HORIZON_COLOR);
-  scene.fog = new Fog(SKY_HORIZON_COLOR, 40, 90);
+  const fog = new Fog(SKY_HORIZON_COLOR, FOG.near, FOG.far);
+  scene.fog = fog;
   scene.add(
     new HemisphereLight(
       WORLD_LIGHTING.hemisphereSky,
@@ -86,7 +89,7 @@ export function createFieldStage(lowPower: boolean): FieldStage {
   });
   sun.shadow.camera.updateProjectionMatrix();
   scene.add(sun, sun.target);
-  const camera = new PerspectiveCamera(FOV, 1, 0.5, 120);
+  const camera = new PerspectiveCamera(FOV, 1, 0.5, 260);
   const corner = new Vector3();
   let zoomFactorValue = 1;
   /** Last fit, so setZoomFactor can re-frame without a new plot or phase. */
@@ -122,14 +125,18 @@ export function createFieldStage(lowPower: boolean): FieldStage {
       const { width, height } = view;
       if (width <= 0 || height <= 0) return;
       lastFit = { view, box, plot };
+      const panelTop = height - view.bottom - EDGE_PX;
+      const share = (part: number) => view.top + height * part;
       const free = {
         left: EDGE_PX,
         right: Math.max(width - view.right - EDGE_PX, width * 0.4),
         top: view.top + EDGE_PX,
-        bottom: Math.max(
-          height - view.bottom - EDGE_PX - (plot ? LABEL_PX : 0),
-          view.top + height * 0.25,
-        ),
+        // A quarter of the height, whatever the panel leaves. A plot takes the room of its label
+        // for that, but stays above the panel: the child counts its rows. Only where the cards
+        // leave next to nothing it goes on below, so that there is a plot at all.
+        bottom: plot
+          ? Math.max(panelTop - LABEL_PX, Math.min(share(0.25), Math.max(panelTop, share(0.12))))
+          : Math.max(panelTop, share(0.25)),
       };
       camera.aspect = width / height;
       const phone = width <= height * 1.05 || height < 500;
@@ -162,28 +169,13 @@ export function createFieldStage(lowPower: boolean): FieldStage {
         if (fits(mid)) far = mid;
         else near = mid;
       }
-      place(target, far * zoomFactorValue);
+      const away = far * zoomFactorValue;
+      place(target, away);
+      // On a small phone the camera goes far away to get the whole plot between the cards. The
+      // fog hides where the meadow ends, so it steps back too: the plot never lies in it.
+      fog.near = Math.max(FOG.near, away + 10);
+      fog.far = Math.max(FOG.far, away + 60);
     },
     dispose: () => sun.shadow.dispose(),
-  };
-}
-
-/** What the HUD covers of the canvas: speech line on top, panel below (portrait) or right. */
-export function measureFieldViewport(
-  canvas: HTMLElement,
-  hud: { speech: HTMLElement; panel: HTMLElement },
-  width: number,
-  height: number,
-): FieldViewport {
-  const area = canvas.getBoundingClientRect();
-  const speech = hud.speech.getBoundingClientRect();
-  const panel = hud.panel.getBoundingClientRect();
-  const below = panel.width > area.width * 0.6;
-  return {
-    width,
-    height,
-    top: Math.max(0, speech.bottom - area.top),
-    bottom: below ? Math.max(0, area.bottom - panel.top) : 0,
-    right: below ? 0 : Math.max(0, area.right - panel.left),
   };
 }
