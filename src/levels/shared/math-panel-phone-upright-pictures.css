@@ -154,4 +154,16 @@
       }
     }
   }
+  /* Up to an iPhone in Safari the workshop pad stands like the other levels' pads, six keys to a
+     row under the typed number: one row of keys less, so a second step fits under the first. */
+  @media (max-height: 670px) {
+    .level-layer .workshop-panel .workshop-card-host {
+      & .kit-pad {
+        grid-template-columns: repeat(6, minmax(44px, 1fr));
+      }
+      & .kit-pad__display {
+        grid-column: 1 / -1;
+      }
+    }
+  }
 }
