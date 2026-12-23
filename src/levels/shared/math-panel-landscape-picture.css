@@ -8,7 +8,8 @@
     :is(
       .workshop-panel,
       .market-panel:has(.market-scene > svg),
-      .numberfort-panel:has(.numberfort-scene > svg)
+      .numberfort-panel:has(.numberfort-scene > svg),
+      .garden-panel:has(.garden-scene > svg)
     ) {
     grid-template-columns: minmax(0, 1fr) 200px;
     /* The picture stands in two rows: the first is as high as the keys beside it need, the
@@ -54,6 +55,15 @@
       grid-template-columns: minmax(0, 1fr) 260px;
     }
 
+    /* A column sum is drawn anew with each digit the child writes, so its picture holds the
+       answers: the answered questions leave the list and the hint keeps its place. */
+    & [data-keeps-answers] ~ * .kit-step--done {
+      display: none;
+    }
+    &:has([data-keeps-answers]) {
+      grid-template-areas: "title steps" "scene steps" "scene hint" "story hint" "feedback hint";
+    }
+
     /* Tiles and long lists fill the right column: the hint has its room under the picture. */
     &:has(.kit-multi, .kit-order, .kit-match) {
       grid-template-rows: minmax(45px, auto) auto minmax(min-content, 1fr) repeat(3, auto);
@@ -67,7 +77,7 @@
     }
 
     /* The story and the steps stand in the panel's own grid, each in its column. */
-    & :is(.workshop-card-host, .market-card, .numberfort-card, .kit-step-card) {
+    & :is(.workshop-card-host, .market-card, .numberfort-card, .garden-card, .kit-step-card) {
       display: contents;
     }
     & .kit-step-card__story {
@@ -96,28 +106,34 @@
     }
 
     /* The hint button takes no row of its own, and nothing pushes it away. */
-    & :is(.workshop-station, .market-stage, .numberfort-stage) {
+    & :is(.workshop-station, .market-stage, .numberfort-stage, .garden-kind) {
       align-self: center;
       margin: 0;
       padding-right: 80px;
       line-height: 1.2;
       text-align: left;
     }
-    & :is(.workshop-hint-button, .market-hint-button, .numberfort-hint-button) {
+    &
+      :is(
+        .workshop-hint-button,
+        .market-hint-button,
+        .numberfort-hint-button,
+        .garden-hint-button
+      ) {
       grid-area: title;
       justify-self: end;
       margin: 0;
     }
-    & :is(.workshop-next, .market-next, .numberfort-next) {
+    & :is(.workshop-next, .market-next, .numberfort-next, .garden-next) {
       grid-area: next;
       align-self: end;
     }
 
-    & :is(.market-scene, .numberfort-scene) {
+    & :is(.market-scene, .numberfort-scene, .garden-scene) {
       display: flex;
       flex-direction: column;
     }
-    & :is(.workshop-board, .market-scene, .numberfort-scene) svg {
+    & :is(.workshop-board, .market-scene, .numberfort-scene, .garden-scene) svg {
       flex: 1 1 90px;
       min-height: 90px;
       max-height: none;
@@ -132,7 +148,8 @@
     :is(
       .workshop-panel,
       .market-panel:has(.market-scene > svg),
-      .numberfort-panel:has(.numberfort-scene > svg)
+      .numberfort-panel:has(.numberfort-scene > svg),
+      .garden-panel:has(.garden-scene > svg)
     ):has(.kit-step-card[data-steps="3"]) {
     grid-template-columns: minmax(0, 1fr) 236px;
   }

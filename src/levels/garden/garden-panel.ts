@@ -30,6 +30,8 @@ export class GardenPanel {
   readonly panel = el('section', 'garden-panel glass');
   readonly title = el('p', 'question-intro garden-kind');
   readonly pots = el('ol', 'garden-pots');
+  /** Where the round's scene picture (a column sum) stands. */
+  readonly sceneHost = el('div', 'garden-scene');
   readonly cardHost = el('div', 'garden-card');
   readonly feedback = el('p', 'feedback');
   readonly hintArea = el('div', 'hint-area garden-hint');
@@ -61,6 +63,7 @@ export class GardenPanel {
     this.panel.append(
       this.title,
       this.pots,
+      this.sceneHost,
       this.cardHost,
       this.feedback,
       this.hint,

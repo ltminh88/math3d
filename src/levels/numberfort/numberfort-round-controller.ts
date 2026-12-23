@@ -6,6 +6,7 @@
 
 import { shouldOfferHint } from '../../learning/hint-ladder';
 import type { QuestionOutcome } from '../../learning/session-recorder';
+import type { ItemPicture } from '../../ui/daily-item-picture';
 import type { StepAnswerEvent, StepCard } from '../../ui/kit/step-card';
 import { createLevelRunTally } from '../shared/level-run-tally';
 import type { LevelContext } from '../shared/level-types';
@@ -24,6 +25,7 @@ export interface NumberfortRoundHooks {
 export class NumberfortRoundController {
   private idle = 0;
   private card: StepCard | null = null;
+  private picture: ItemPicture | null = null;
   private flow: ReasoningRoundFlow | null = null;
   private index = 0;
   private readonly tally = createLevelRunTally();
@@ -88,6 +90,7 @@ export class NumberfortRoundController {
     });
     this.flow = opened.flow;
     this.card = opened.card;
+    this.picture = opened.picture;
     this.idle = 0;
     this.ctx.announce(opened.announcement);
   }
@@ -110,6 +113,7 @@ export class NumberfortRoundController {
       return;
     }
     const revealed = result.verdict === 'revealed';
+    this.picture?.after(event.stepIndex + 1);
     if (revealed) {
       // Third miss on this step: after the card has handled this try, show this step's answer.
       const card = this.card;

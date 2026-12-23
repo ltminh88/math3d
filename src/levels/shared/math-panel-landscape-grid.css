@@ -38,7 +38,8 @@
     grid-area: question;
     font-size: 28px;
   }
-  .level-layer :is(.garden-pots, .market-scene, .numberfort-scene, .workshop-board-host) {
+  .level-layer
+    :is(.garden-pots, .garden-scene, .market-scene, .numberfort-scene, .workshop-board-host) {
     grid-area: scene;
     min-width: 0;
   }
