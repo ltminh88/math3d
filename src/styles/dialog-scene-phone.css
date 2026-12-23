@@ -220,7 +220,7 @@
   .level-layer svg.dialog-scene--dice .ds-label { font-size: 16px; }
 }
 @media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
-  .level-layer .workshop-board svg.dialog-scene--length-ladder .ds-label { font-size: 28px !important; }
+  .level-layer svg.dialog-scene--length-ladder .ds-label { font-size: 28px !important; }
   .level-layer .workshop-balance svg .ws-label { letter-spacing: -3px; }
 }
 @media (max-width: 700px) and (max-height: 600px) and (min-height: 431px) {
