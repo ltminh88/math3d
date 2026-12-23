@@ -201,6 +201,22 @@ describe('a hint over a plot that is turned', () => {
     expect(shown.hint).toBe(tf('hint3', { cols: 3, steps: '3, 6, 9, 12, 15, 18, 21' }));
   });
 
+  it('follows the plot after the answer had to be shown, too', async () => {
+    const { game, shown, hints } = play(PLANTED);
+    hints(2);
+    for (const wrong of [1, 2, 3]) answer.number?.(wrong);
+    expect(game.status().phase).toBe('solved');
+    await game.rotate();
+    expect(shown.hint).toBe(tf('hint2', { rows: 8, cols: 3 }));
+  });
+
+  it('keeps its numbers beside the rows of a square', async () => {
+    const { game, shown, hints } = play(PLANTED, { facts: ['mul:3x3'] });
+    hints(4);
+    await game.rotate();
+    expect(shown.beside).toEqual(['3', '6', '?']);
+  });
+
   it('is not opened by the turn', async () => {
     const { game, shown } = play(PLANTED);
     await game.rotate();

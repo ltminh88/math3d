@@ -120,16 +120,20 @@ export function presentTurnedPlot(
     labels: ProjectedLabels;
     equation: ReturnType<typeof createEquationLabel>;
   },
-  { round, hint: { rung } }: flow.RoundState,
+  { round, hint: { hintsTaken: opened } }: flow.RoundState,
   grid: PlantingGrid,
   solved: boolean,
 ): void {
   const { ctx, view, hud, labels, equation } = parts;
-  equation.show(solved ? ` = ${round.total}` : ' = ?', solved);
-  if (rung === 2 || rung === 3) {
-    const { text, skipLabels } = planFor(rung, round, { grid, view });
-    hud.setHint(text);
-    if (!solved && skipLabels.length > 0) labels.set(skipLabels);
+  // A square looks the same: its numbers and its hint stay.
+  if (grid.rows !== grid.cols) {
+    equation.show(solved ? ` = ${round.total}` : ' = ?', solved);
+    // Not the rung: a reveal takes that past the last hint and leaves the open one on show.
+    if (opened === 2 || opened === 3) {
+      const { text, skipLabels } = planFor(opened, round, { grid, view });
+      hud.setHint(text);
+      if (!solved && skipLabels.length > 0) labels.set(skipLabels);
+    }
   }
   ctx.announce(tf('rotated', { rows: grid.rows, cols: grid.cols }));
 }
