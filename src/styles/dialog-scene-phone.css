@@ -42,9 +42,9 @@
   }
   .level-layer svg .ws-ruler-unit {
     font-size: 12px;
-    transform: translate(0, 8px);
+    transform: translate(-4px, -14px);
   }
-  .level-layer svg .ws-ruler-item {
+  .level-layer .workshop-ruler svg .ws-ruler-item {
     font-size: 15px;
   }
   .level-layer .workshop-thermometers svg .ws-temp-number {
@@ -62,11 +62,11 @@
   .level-layer .workshop-balance svg .ws-label {
     font-size: 21px;
   }
-  .level-layer svg .ws-balance-caption {
-    font-size: 17px;
-    transform: translateX(32px);
+  .level-layer .workshop-balance svg .ws-balance-caption {
+    font-size: 15px;
+    transform: translateX(20px);
   }
-  .level-layer svg .ws-weights-caption {
+  .level-layer .workshop-balance svg .ws-weights-caption {
     font-size: 19px;
     transform: translateX(8px);
   }
@@ -76,11 +76,11 @@
   .level-layer .workshop-jug svg .ws-label {
     font-size: 21px;
   }
-  .level-layer svg .ws-jug-capacity {
-    font-size: 11px;
+  .level-layer .workshop-jug svg .ws-jug-capacity {
+    font-size: 10px;
     transform: translateX(8px);
   }
-  .level-layer svg .ws-jug-zero {
+  .level-layer .workshop-jug svg .ws-jug-zero {
     transform: translateX(-6px);
   }
 }
@@ -104,7 +104,7 @@
   }
   .level-layer svg .ws-label--cut {
     font-size: 14px;
-    transform: translateY(12px);
+    transform: translateY(20px);
   }
   .level-layer .workshop-ruler svg .ws-label {
     font-size: 18px;
@@ -125,9 +125,9 @@
   }
   .level-layer svg .ws-ruler-unit {
     font-size: 12px;
-    transform: translate(0, 8px);
+    transform: translate(-4px, -14px);
   }
-  .level-layer svg .ws-ruler-item {
+  .level-layer .workshop-ruler svg .ws-ruler-item {
     font-size: 12px;
   }
   .level-layer .workshop-thermometers svg .ws-temp-number {
@@ -145,11 +145,11 @@
   .level-layer .workshop-balance svg .ws-label {
     font-size: 20px;
   }
-  .level-layer svg .ws-balance-caption {
-    font-size: 9px;
-    transform: translateX(52px);
+  .level-layer .workshop-balance svg .ws-balance-caption {
+    font-size: 14px;
+    transform: translateX(20px);
   }
-  .level-layer svg .ws-weights-caption {
+  .level-layer .workshop-balance svg .ws-weights-caption {
     font-size: 18px;
     transform: translateX(8px);
   }
@@ -159,11 +159,11 @@
   .level-layer .workshop-jug svg .ws-label {
     font-size: 20px;
   }
-  .level-layer svg .ws-jug-capacity {
+  .level-layer .workshop-jug svg .ws-jug-capacity {
     font-size: 18px;
     transform: translateX(2px);
   }
-  .level-layer svg .ws-jug-zero {
+  .level-layer .workshop-jug svg .ws-jug-zero {
     transform: translateX(-6px);
   }
 }
