@@ -206,7 +206,7 @@
 }
 @media (min-width: 1000px) and (min-height: 800px) {
   .level-layer .workshop-panel:has(.workshop-tiles) {
-    width: min(920px, calc(100% - 32px));
+    width: min(944px, calc(100% - 32px));
   }
 }
 @media (pointer: coarse) {
@@ -262,5 +262,15 @@
 @media (orientation: portrait) and (min-width: 761px) and (max-width: 1100px) {
   .level-layer .workshop-panel:has(.workshop-tiles) {
     grid-template-columns: 232px minmax(260px, 1fr);
+  }
+}
+
+@media (min-width: 700px) and (max-width: 760px) and (min-height: 1000px) {
+  .level-layer .workshop-panel:has(.workshop-tiles) {
+    max-height: calc(100% - 164px);
+  }
+  .level-layer:has(.workshop-tiles) .workshop-progress {
+    top: max(16px, env(safe-area-inset-top));
+    bottom: auto;
   }
 }
