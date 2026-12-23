@@ -172,7 +172,7 @@ export function createFieldStage(lowPower: boolean): FieldStage {
       const away = far * zoomFactorValue;
       place(target, away);
       // On a small phone the camera goes far away to get the whole plot between the cards. The
-      // fog hides where the meadow ends, so it steps back too: the plot never lies in it.
+      // fog steps back with it, or the plot would lie in it.
       fog.near = Math.max(FOG.near, away + 10);
       fog.far = Math.max(FOG.far, away + 60);
     },
