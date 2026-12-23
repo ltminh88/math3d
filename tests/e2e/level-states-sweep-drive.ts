@@ -1,6 +1,7 @@
 // In-page driver for the level-states sweep: measures one question panel in one
 // state, and walks a skill level's every skill x tier x seed through its states
-// (asking each step, hints 1-3, wrong with a hint open, done) synchronously in
+// (asking each step, hints 1-3, wrong with a hint open, done; a second wrong
+// too when asked) synchronously in
 // one evaluate, through the level's own controller via `window.__levelSweep`.
 // Both functions are serialized into the page, so they must stay self-contained.
 
@@ -223,6 +224,8 @@ export function sweepSkillLevelInPage(args: {
   measureSource: string;
   /** Only these skills; all of the level's when left out. */
   skills?: string[] | null;
+  /** Also answer wrong a second time, with the hints still open. */
+  wrongTwice?: boolean;
 }): SweepRecord[] {
   const measure = new Function(`return (${args.measureSource})`)() as (
     level: string,
@@ -327,6 +330,10 @@ export function sweepSkillLevelInPage(args: {
           }
           answer(step, false);
           record(`wrong-step${i + 1}`);
+          if (args.wrongTwice) {
+            answer(step, false);
+            record(`wrong-again-step${i + 1}`);
+          }
           answer(step, true);
         });
         record('done');

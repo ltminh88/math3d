@@ -1,12 +1,15 @@
 /* Pick-notes questions on iPad and desktop frames: notes picture and step
-   card side by side; the letter answers share one row. */
+   card side by side; the letter answers share one row. The done step drops
+   the short multi widget, so the done multi step keeps the same grid:
+   without it the panel falls back to one column and the notes picture
+   stretches across the whole frame, pushing the way on out of sight. */
 
 /* A pick-notes question lays the notes picture and the step card side by
    side; the letter answers already share one row. Portrait iPads keep the
    right-hand column and the guide's left column clear. */
 @media (min-width: 700px) and (min-height: 521px) and (max-height: 799px),
   (min-width: 1000px) and (min-height: 800px) {
-  .level-layer .market-panel:has(.kit-multi--short) {
+  .level-layer .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) {
     display: grid;
     grid-template-columns: minmax(240px, 320px) 1fr 1fr;
     grid-template-areas:
@@ -18,43 +21,47 @@
     column-gap: 18px;
     align-content: start;
   }
-  .market-panel:has(.kit-multi--short) .market-stage {
+  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) .market-stage {
     grid-area: stage;
   }
-  .market-panel:has(.kit-multi--short) .market-scene {
+  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) .market-scene {
     grid-area: scene;
   }
-  .market-panel:has(.kit-multi--short) .market-card {
+  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) .market-card {
     grid-area: card;
   }
-  .market-panel:has(.kit-multi--short) .feedback {
+  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) .feedback {
     grid-area: feedback;
   }
-  .market-panel:has(.kit-multi--short) .market-hint-button {
+  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) .market-hint-button {
     grid-area: hintbutton;
     justify-self: start;
   }
-  .market-panel:has(.kit-multi--short) .market-hint {
+  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) .market-hint {
     grid-area: hint;
   }
-  .market-panel:has(.kit-multi--short) .market-next {
+  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) .market-next {
     grid-area: next;
   }
-  .market-panel:has(.kit-multi--short) .market-keys {
+  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) .market-keys {
     grid-area: keys;
+  }
+  .market-panel:has(.kit-step--multi.kit-step--done) > * {
+    min-width: 0;
   }
 }
 @media (min-width: 1000px) and (min-height: 800px) {
-  .level-layer .market-panel:has(.kit-multi--short) {
+  .level-layer .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) {
     width: min(640px, calc(100% - 32px));
   }
 }
 
 @media (min-width: 700px) and (min-height: 521px) and (max-height: 799px) {
-  .level-layer .market-panel:has(.kit-multi--short) {
+  .level-layer .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) {
     max-height: calc(100% - 118px);
   }
-  .market-panel:has(.kit-multi--short) :is(.feedback, .market-hint, .market-next, .market-keys) {
+  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done)
+    :is(.feedback, .market-hint, .market-next, .market-keys) {
     margin-top: 4px;
   }
 }
