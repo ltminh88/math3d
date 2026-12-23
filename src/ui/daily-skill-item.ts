@@ -22,6 +22,7 @@ import '../styles/dialog-scene.css';
 import '../styles/dialog-scene-market.css';
 import '../styles/dialog-scene-numbers.css';
 import '../styles/dialog-scene-phone.css';
+import '../styles/dialog-scene-phone-pictures.css';
 import '../styles/dialog-scene-scale.css';
 import { playableSteps } from '../reasoning/reasoning-step-answers';
 import { mountItemPicture } from './daily-item-picture';

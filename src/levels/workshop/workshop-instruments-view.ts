@@ -79,8 +79,8 @@ export function createBalanceView(
   svg.append(
     svgEl('path', { d: 'M180,136h20l-6,-120h-8z', class: 'ws-metal' }),
     svgEl('rect', { x: 30, y: 8, width: 320, height: 8, rx: 4, class: 'ws-metal' }),
-    svgEl('path', { d: `M24,${PAN_TOP}h132l-12,20h-108z`, class: 'ws-pan' }),
-    svgEl('path', { d: `M224,${PAN_TOP}h132l-12,20h-108z`, class: 'ws-pan' }),
+    svgEl('path', { d: `M0,${PAN_TOP}h180l-16,20h-148z`, class: 'ws-pan' }),
+    svgEl('path', { d: `M200,${PAN_TOP}h180l-16,20h-148z`, class: 'ws-pan' }),
     svgEl('path', { d: `M90,16V${PAN_TOP}M290,16V${PAN_TOP}`, class: 'ws-string' }),
   );
   const n = scene.count;
@@ -130,12 +130,7 @@ export function createJugView(scene: Of<'jug'>, ws: WorkshopStrings): HTMLElemen
   // a "1000 ml" tag next to a 5–10 l bucket is the wrong instrument.
   if (!scene.hideCapacity)
     svg.append(
-      label(
-        [104, top],
-        `${formatNumber(scene.capacity)} ml`,
-        'ws-label ws-label--small',
-        'end',
-      ),
+      label([104, top], `${formatNumber(scene.capacity)} ml`, 'ws-label ws-label--small', 'end'),
     );
   svg.append(label([96, bottom], '0', 'ws-label ws-label--small'));
   return wrap('workshop-jug', svg);

@@ -53,6 +53,7 @@ import './ipad-cards-clear-of-buttons.css';
 import './level-cards-phone.css';
 import './math-panel-landscape-low.css';
 import '../../styles/dialog-scene-phone.css';
+import '../../styles/dialog-scene-phone-pictures.css';
 
 /** Reach of a gate from its centre (the player stands ~1.9 in front of the portal). */
 export const GATE_REACH = 2.6;

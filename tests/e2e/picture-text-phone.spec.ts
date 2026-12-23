@@ -8,8 +8,8 @@
 import { test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { measurePanelInPage, sweepSkillLevelInPage } from './level-states-sweep-drive';
-import { measurePictureLabelsInPage } from './picture-label-faults';
 import { openLevel, STEP_CARD_LEVELS } from './phone-sideways-panel-faults';
+import { measurePictureLabelsInPage } from './picture-label-faults';
 
 test.describe.configure({ timeout: SLOW_TEST_MS });
 test.beforeEach(({ page: _page }, info) => {
@@ -113,8 +113,8 @@ for (const level of STEP_CARD_LEVELS)
           state: string;
         };
         const bySkill = new Map<string, Seen>();
-        for (const state of states as (typeof states)[number] &
-          ReturnType<typeof measurePictureLabelsInPage>[]) {
+        for (const state of states as ((typeof states)[number] &
+          ReturnType<typeof measurePictureLabelsInPage>)[]) {
           if (!state.picText) continue;
           const skill = state.label.split(' t')[0] ?? state.label;
           const faults =

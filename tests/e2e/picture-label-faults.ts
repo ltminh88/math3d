@@ -38,20 +38,32 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
       if (m) {
         // Glyph boxes, not the font's full ascent: a tick under the empty
         // space above a digit does not cross the digit.
-        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        let x0 = Infinity,
+          y0 = Infinity,
+          x1 = -Infinity,
+          y1 = -Infinity;
         const chars = (t as SVGTextContentElement).getNumberOfChars();
         for (let i = 0; i < chars; i++) {
           const e = (t as SVGTextContentElement).getExtentOfChar(i);
-          for (const [x, y] of [[e.x, e.y], [e.x + e.width, e.y], [e.x, e.y + e.height], [e.x + e.width, e.y + e.height]]) {
+          for (const [x, y] of [
+            [e.x, e.y],
+            [e.x + e.width, e.y],
+            [e.x, e.y + e.height],
+            [e.x + e.width, e.y + e.height],
+          ] as const) {
             const px = m.a * x + m.c * y + m.e;
             const py = m.b * x + m.d * y + m.f;
-            x0 = Math.min(x0, px); y0 = Math.min(y0, py);
-            x1 = Math.max(x1, px); y1 = Math.max(y1, py);
+            x0 = Math.min(x0, px);
+            y0 = Math.min(y0, py);
+            x1 = Math.max(x1, px);
+            y1 = Math.max(y1, py);
           }
         }
         if (x1 > x0) r = new DOMRect(x0, y0, x1 - x0, y1 - y0);
       }
-      return r.width > 0 && r.height > 0 ? [{ text, r, digit: t.classList.contains('ds-digit') }] : [];
+      return r.width > 0 && r.height > 0
+        ? [{ text, r, digit: t.classList.contains('ds-digit') }]
+        : [];
     });
     for (const { text, r } of labels) {
       if (
@@ -127,15 +139,24 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
         // A label wholly inside a drawn shape (a note, a column, the
         // object on a ruler) sits on its fill, not on its outline.
         const inside =
-          r.left >= box.left - 1 && r.right <= box.right + 1 &&
-          r.top >= box.top - 1 && r.bottom <= box.bottom + 1;
-        return !inside && points.some(
-          (p) => p.x >= r.left + 1 && p.x <= r.right - 1 && p.y >= r.top + 1 && p.y <= r.bottom - 1,
+          r.left >= box.left - 1 &&
+          r.right <= box.right + 1 &&
+          r.top >= box.top - 1 &&
+          r.bottom <= box.bottom + 1;
+        return (
+          !inside &&
+          points.some(
+            (p) =>
+              p.x >= r.left + 1 && p.x <= r.right - 1 && p.y >= r.top + 1 && p.y <= r.bottom - 1,
+          )
         );
       });
       if (hitStroke) {
         out.picLabelOnStroke += 1;
-        note(`stroke/${hitStroke.cls}@${Math.round(r.left)},${Math.round(r.top)}-${Math.round(r.right)},${Math.round(r.bottom)}`, text);
+        note(
+          `stroke/${hitStroke.cls}@${Math.round(r.left)},${Math.round(r.top)}-${Math.round(r.right)},${Math.round(r.bottom)}`,
+          text,
+        );
       }
     }
   }

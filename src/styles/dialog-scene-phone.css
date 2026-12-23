@@ -120,117 +120,48 @@
   }
 }
 @media (max-height: 430px) {
-  .level-layer .workshop-ruler svg .ws-label { font-size: 23px; }
-}
-@media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
-  .level-layer .workshop-ruler svg .ws-label { font-size: 23px; }
-}
-@media (max-height: 430px) {
-  .level-layer .workshop-thermometers svg .ws-label { font-size: 31px; }
-  .level-layer .workshop-thermometers svg .ws-place-label { letter-spacing: -4px; }
-  .level-layer .workshop-thermometers svg .ws-label--minor { display: none; }
-}
-@media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
-  .level-layer .workshop-thermometers svg .ws-label { font-size: 28px; }
-  .level-layer .workshop-thermometers svg .ws-place-label { letter-spacing: -2px; }
-  .level-layer .workshop-thermometers svg .ws-label--minor { display: none; }
-}
-
-@media (max-height: 430px) {
-  .level-layer svg.dialog-scene--notes .ds-note-badge { r: 18px; }
-}
-@media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
-  .level-layer svg.dialog-scene--notes .ds-note-badge { r: 14px; }
-  .level-layer svg.dialog-scene--notes .ds-note-unit { transform: translateY(0); }
-}
-
-@media (max-height: 430px) {
-  .level-layer svg.dialog-scene--place-value .ds-label { font-size: 25px; }
-  .level-layer svg.dialog-scene--place-value .ds-place-head {
-    letter-spacing: -3.5px;
-    transform: translateY(-6px);
+  .level-layer .workshop-ruler svg .ws-label {
+    font-size: 23px;
   }
 }
 @media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
-  .level-layer svg.dialog-scene--place-value .ds-label { font-size: 17px; }
+  .level-layer .workshop-ruler svg .ws-label {
+    font-size: 23px;
+  }
 }
 @media (max-height: 430px) {
-  .level-layer .workshop-balance svg .ws-label { font-size: 25px; }
-  .level-layer .workshop-jug svg .ws-label { font-size: 22px; }
+  .level-layer .workshop-thermometers svg .ws-label {
+    font-size: 31px;
+  }
+  .level-layer .workshop-thermometers svg .ws-place-label {
+    letter-spacing: -4px;
+  }
+  .level-layer .workshop-thermometers svg .ws-label--minor {
+    display: none;
+  }
 }
 @media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
-  .level-layer .workshop-balance svg .ws-label { font-size: 18px; }
-  .level-layer .workshop-jug svg .ws-label { font-size: 21px; }
+  .level-layer .workshop-thermometers svg .ws-label {
+    font-size: 28px;
+  }
+  .level-layer .workshop-thermometers svg .ws-place-label {
+    letter-spacing: -2px;
+  }
+  .level-layer .workshop-thermometers svg .ws-label--minor {
+    display: none;
+  }
 }
 
 @media (max-height: 430px) {
-  .level-layer :is(.workshop-fence, .workshop-area) svg .ws-label { font-size: 23px; }
-  .level-layer .workshop-board svg.dialog-scene--length-ladder .ds-label { font-size: 27px; }
+  .level-layer svg.dialog-scene--notes .ds-note-badge {
+    r: 18px;
+  }
 }
 @media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
-  .level-layer :is(.workshop-fence, .workshop-area) svg .ws-label { font-size: 23px; }
-  .level-layer .workshop-board svg.dialog-scene--length-ladder .ds-label { font-size: 24px; }
-}
-@media (max-height: 430px) {
-  .level-layer svg.dialog-scene--clock .ds-label { font-size: 15px; letter-spacing: -2.5px; }
-  .level-layer svg.dialog-scene--month-calendar .ds-label { font-size: 18px; }
-  .level-layer svg.dialog-scene--data-table .ds-label { font-size: 17px; letter-spacing: -1px; }
-  .level-layer svg.dialog-scene--dice .ds-label { font-size: 20px; }
-}
-@media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
-  .level-layer .market-scene svg.dialog-scene--clock { max-height: 185px; min-height: 185px; }
-  .level-layer svg.dialog-scene--clock .ds-label { font-size: 13px; letter-spacing: -2px; }
-  .level-layer .market-scene svg.dialog-scene--month-calendar { height: 205px; max-height: 205px; flex: none; }
-  .level-layer svg.dialog-scene--month-calendar .ds-label { font-size: 19px; }
-  .level-layer svg.dialog-scene--data-table .ds-label { font-size: 19px; letter-spacing: -2px; }
-  .level-layer svg.dialog-scene--dice .ds-label { font-size: 15px; }
-  .level-layer .workshop-board svg.dialog-scene--length-ladder .ds-label { font-size: 25px; }
-}
-
-@media (max-height: 700px) {
-  .level-layer svg.dialog-scene--data-table .ds-table-line--top { transform: translateY(0); }
-  .level-layer svg.dialog-scene--data-table .ds-table-line--bottom { transform: translateY(0); }
-}
-
-@media (max-height: 700px) {
-  .level-layer svg.dialog-scene--data-table :is(.ds-table-head, .ds-table-cell) { stroke: none; }
-}
-@media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
-  .level-layer .market-scene:has(svg.dialog-scene--month-calendar) { flex: none; min-height: 205px; }
-  .level-layer .market-scene:has(svg.dialog-scene--clock) { flex: none; min-height: 185px; }
-}
-
-@media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
-  .level-layer .market-scene:has(svg.dialog-scene--data-table) { flex: none; min-height: 175px; }
-  .level-layer .market-scene svg.dialog-scene--data-table { height: 175px; max-height: 175px; flex: none; }
-}
-@media (max-width: 700px) and (max-height: 600px) and (min-height: 431px) {
-  .level-layer svg.dialog-scene--clock .ds-label { font-size: 13px; }
-  .level-layer svg.dialog-scene--month-calendar .ds-label { font-size: 19px; }
-  .level-layer svg.dialog-scene--place-value .ds-label { font-size: 17px; }
-  .level-layer svg.dialog-scene--notes .ds-label { font-size: 17px; }
-  .level-layer svg.dialog-scene--notes .ds-note-unit { transform: translateY(9px); }
-  .level-layer svg.dialog-scene--data-table .ds-label { font-size: 19px; }
-  .level-layer svg.dialog-scene--number-line .ds-label { font-size: 18px; }
-  .level-layer svg.dialog-scene--dice .ds-label { font-size: 16px; }
-}
-
-@media (max-width: 700px) and (max-height: 650px) and (min-height: 601px) {
-  .level-layer svg.dialog-scene--number-line .ds-label { font-size: 17px; }
-  .level-layer svg.dialog-scene--dice .ds-label { font-size: 16px; }
-}
-@media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
-  .level-layer svg.dialog-scene--length-ladder .ds-label { font-size: 28px !important; }
-  .level-layer .workshop-balance svg .ws-label { letter-spacing: -5px; }
-}
-@media (max-width: 700px) and (max-height: 600px) and (min-height: 431px) {
-  .level-layer .workshop-ruler svg .ws-label { letter-spacing: -6px; }
-  .level-layer .workshop-thermometers svg .ws-place-label { letter-spacing: -5px; }
-}
-
-@media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
-  .level-layer .workshop-balance svg { height: auto !important; max-height: none !important; }
-}
-@media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
-  .level-layer .workshop-balance svg .ws-label--small { font-size: 18px; letter-spacing: -2px; }
+  .level-layer svg.dialog-scene--notes .ds-note-badge {
+    r: 14px;
+  }
+  .level-layer svg.dialog-scene--notes .ds-note-unit {
+    transform: translateY(0);
+  }
 }

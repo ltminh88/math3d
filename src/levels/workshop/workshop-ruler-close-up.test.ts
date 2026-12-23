@@ -55,12 +55,12 @@ describe('ruler close-up panels', () => {
     const objects = [
       ...svg.matchAll(/<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)"[^>]*class="ws-object"/g),
     ].map((m) => [Number(m[1]), Number(m[1]) + Number(m[2])]);
-    // Panel ticks start at x=41, 30 units per mm: the start panel is filled
-    // from 2 mm (41+60) to its right edge, the end panel from its left edge
-    // to 6 mm (41+180). The first rect is the object on the ruler itself.
+    // Panel ticks start at x=29, 27 units per mm: the start panel is filled
+    // from 2 mm (29+54) to its right edge, the end panel from its left edge
+    // to 6 mm (29+162). The first rect is the object on the ruler itself.
     expect(objects.slice(1)).toEqual([
-      [101, 341],
-      [41, 221],
+      [83, 299],
+      [29, 191],
     ]);
   });
 
