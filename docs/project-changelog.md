@@ -1,5 +1,16 @@
 # Project changelog
 
+## 2026-12-23 — Lesson 7 reads kilograms off a scale
+
+- New question in lesson 7, and in lessons 8 and 44, which ask again what lesson 7 asks: a cat, a
+  watermelon or a suitcase stands on a scale and the child reads the needle. At first every number
+  is printed. Later the needle stands between two printed numbers, or a second weight has to be
+  taken away from the reading. This closes the follow-up of 2026-12-05.
+- Lessons and daily practice ask it, the workshop does not. It does not count for a lesson's stars,
+  so a child who has finished lesson 7, 8 or 44 keeps the stars.
+- Machine-doable coverage of the maths book is 488 of 490 uses. Building numbers from digit cards
+  in lesson 46 and one small ordering question in lesson 1 stay open.
+
 ## 2026-12-23 — Even answers, lessons that close cleanly, hints that help
 
 - Answers in the practice dialog stand in even rows as wide as the dialog. Three used to break
