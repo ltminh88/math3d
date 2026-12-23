@@ -34,7 +34,8 @@ function faultsOf(state: SweepRecord, { asked = 1, room = 1 }: PhoneFrame): stri
     found.push(`${state.scrollY}/${state.scrollX} px out of sight`);
   if (state.overlaps) found.push(`parts on top of each other (${state.sample})`);
   if (state.clipped || state.covered) found.push(`cut or covered (${state.sample})`);
-  if (state.escapedPictureParts) found.push(`picture contents outside their frame (${state.sample})`);
+  if (state.escapedPictureParts)
+    found.push(`picture contents outside their frame (${state.sample})`);
   if (state.smallButtons) found.push(`button under 44 px (${state.sample})`);
   if (state.smallText) found.push(`text under 13 px (${state.sample})`);
   if (state.flatPictures) found.push(`picture squeezed flat (${state.sample})`);

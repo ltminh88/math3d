@@ -222,9 +222,7 @@ export function measurePanelInPage(level: string): SweepMeasure {
     ...panel.querySelectorAll(
       '.workshop-tiles, .workshop-board > *, .garden-scene, .market-scene, .numberfort-scene, .valley-scene, .dialog-scene',
     ),
-  ].filter(
-    (frame, _i, all) => !all.some((other) => other !== frame && other.contains(frame)),
-  );
+  ].filter((frame, _i, all) => !all.some((other) => other !== frame && other.contains(frame)));
   for (const frame of pictureFrames) {
     const f = visible(frame);
     if (!f) continue;
@@ -236,7 +234,12 @@ export function measurePanelInPage(level: string): SweepMeasure {
       if (el.tagName !== 'BUTTON' && !ownText) continue;
       const r = visible(el);
       if (!r) continue;
-      if (r.left < f.left - 1 || r.right > f.right + 1 || r.top < f.top - 1 || r.bottom > f.bottom + 1) {
+      if (
+        r.left < f.left - 1 ||
+        r.right > f.right + 1 ||
+        r.top < f.top - 1 ||
+        r.bottom > f.bottom + 1
+      ) {
         escapedPictureParts += 1;
         note(`escape ${Math.round(r.top - f.top)}/${Math.round(r.bottom - f.bottom)}`, el);
       }
