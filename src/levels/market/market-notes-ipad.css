@@ -1,7 +1,6 @@
 /* Pick-notes questions on iPad and desktop frames: notes picture and step
    card side by side; the letter answers share one row. */
 
-
 /* A pick-notes question lays the notes picture and the step card side by
    side; the letter answers already share one row. Portrait iPads keep the
    right-hand column and the guide's left column clear. */
@@ -11,11 +10,11 @@
     display: grid;
     grid-template-columns: minmax(240px, 320px) 1fr 1fr;
     grid-template-areas:
-      'stage stage stage'
-      'keys card card'
-      'scene feedback feedback'
-      'scene hintbutton next'
-      'scene hint hint';
+      "stage stage stage"
+      "keys card card"
+      "scene feedback feedback"
+      "scene hintbutton next"
+      "scene hint hint";
     column-gap: 18px;
     align-content: start;
   }
