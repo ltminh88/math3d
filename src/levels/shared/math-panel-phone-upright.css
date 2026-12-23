@@ -30,7 +30,7 @@
     & .workshop-board-host:has(.workshop-fence) {
       min-height: 152px;
     }
-    & .workshop-board:has(.workshop-fence) {
+    & .workshop-board {
       padding: 0;
     }
     & :is(.workshop-board, .workshop-fence) {
