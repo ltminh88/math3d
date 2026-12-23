@@ -19,7 +19,8 @@ export interface SweepMeasure {
   /** Height of the tallest picture, and the smallest text drawn in one, in px on screen. */
   pic: number;
   picText: number;
-  /** Pairs of parts (words, picture, keys, hint, remark, way on) lying on top of each other. */
+  /** Pairs lying on top of each other: parts of the panel (words, picture, keys, hint, remark,
+   *  way on), and the cards on the screen (leave, zoom, guide, progress, the panel itself). */
   overlaps: number;
   /** Long answers (a time in words, a sum) that break in two lines. */
   brokenAnswers: number;
@@ -157,21 +158,38 @@ export function measurePanelInPage(level: string): SweepMeasure {
     const r = drawn(el);
     return r ? [{ el, r }] : [];
   });
-  let overlaps = 0;
-  boxes.forEach((a, i) => {
-    for (const b of boxes.slice(i + 1)) {
-      if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
-      const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
-      const h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
-      if (w > 2 && h > 3) {
-        overlaps += 1;
-        note(
-          `over ${Math.round(w)}x${Math.round(h)} ${b.el.className.toString().slice(0, 24)}`,
-          a.el,
-        );
-      }
-    }
+  // The cards around the panel: a word under another card cannot be read, a button under one
+  // loses its taps.
+  const cards = [
+    '.level-leave',
+    '.level-zoom',
+    `:is(.${level}-guide, .${level}-speech)`,
+    `.${level}-progress`,
+  ].flatMap((selector) => {
+    const el = document.querySelector(`.level-layer ${selector}`);
+    const r = el && visible(el);
+    return el && r ? [{ el, r }] : [];
   });
+  cards.push({ el: panel, r: p });
+  let overlaps = 0;
+  const countCrossings = (list: { el: Element; r: DOMRect }[]) => {
+    list.forEach((a, i) => {
+      for (const b of list.slice(i + 1)) {
+        if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
+        const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+        const h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+        if (w > 2 && h > 3) {
+          overlaps += 1;
+          note(
+            `over ${Math.round(w)}x${Math.round(h)} ${b.el.className.toString().slice(0, 24)}`,
+            a.el,
+          );
+        }
+      }
+    });
+  };
+  countCrossings(boxes);
+  countCrossings(cards);
   let brokenAnswers = 0;
   for (const answer of panel.querySelectorAll('.kit-choices--long button')) {
     const range = document.createRange();
