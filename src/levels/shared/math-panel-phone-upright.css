@@ -25,7 +25,7 @@
       min-height: 130px;
     }
     & .workshop-board-host {
-      min-height: 112px;
+      min-height: 124px;
     }
     & .workshop-board-host:has(.workshop-fence) {
       min-height: 152px;
