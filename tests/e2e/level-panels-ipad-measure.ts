@@ -1,24 +1,6 @@
-// Extra measurement for the iPad panel spec: the Safari-bar frames the
-// level-states sweep does not carry, and a stricter escaped-picture count
-// (parts of a drawing outside the drawing's own box). Only
-// level-panels-ipad.spec.ts uses this helper.
+// The iPad panel spec's own measure: a stricter count of escaped picture parts (parts of a
+// drawing outside the drawing's own box). Only level-panels-ipad.spec.ts uses this helper.
 import { measurePanelInPage, type SweepMeasure } from './level-states-sweep-drive';
-
-export const LEVEL_PANEL_EXTRA_FRAMES: Array<[number, number]> = [
-  [1180, 820],
-  [1080, 810],
-  [820, 1180],
-  [393, 852],
-  [744, 1058],
-  [768, 950],
-  [820, 1106],
-  [834, 1120],
-  [1024, 694],
-  [1080, 735],
-  [1133, 670],
-  [1180, 746],
-  [1194, 760],
-];
 
 /**
  * The sweep measure with escapedPictureParts counted against each picture's

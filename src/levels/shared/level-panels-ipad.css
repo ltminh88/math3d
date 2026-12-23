@@ -16,7 +16,7 @@
       > .numberfort-scene > svg
     ),
   .level-layer .cave-panel,
-  .level-layer .market-panel:not(:has(.kit-multi)):has(> .market-scene > svg),
+  .level-layer .market-panel:not(:has(.kit-step--multi)):has(> .market-scene > svg),
   .level-layer
     .workshop-panel:not(:has(.workshop-tiles)):has(> .workshop-board-host > .workshop-board) {
     display: grid;
@@ -30,21 +30,21 @@
   }
   .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-kind,
   .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])) > .numberfort-stage,
-  .market-panel:not(:has(.kit-multi)) > .market-stage,
+  .market-panel:not(:has(.kit-step--multi)) > .market-stage,
   .workshop-panel:not(:has(.workshop-tiles)) > .workshop-station,
   .cave-panel > .cave-format {
     grid-area: title;
   }
   .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-scene,
   .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])) > .numberfort-scene,
-  .market-panel:not(:has(.kit-multi)) > .market-scene,
+  .market-panel:not(:has(.kit-step--multi)) > .market-scene,
   .workshop-panel:not(:has(.workshop-tiles)) > .workshop-board-host {
     grid-area: scene;
     min-height: 0;
   }
   .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-card,
   .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])) > .numberfort-card,
-  .market-panel:not(:has(.kit-multi)) > .market-card,
+  .market-panel:not(:has(.kit-step--multi)) > .market-card,
   .workshop-panel:not(:has(.workshop-tiles)) > .workshop-card-host {
     grid-area: card;
   }
@@ -53,7 +53,7 @@
   }
   .garden-panel:not(:has(> .garden-scene[data-keeps-answers])),
   .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])),
-  .market-panel:not(:has(.kit-multi)),
+  .market-panel:not(:has(.kit-step--multi)),
   .workshop-panel:not(:has(.workshop-tiles)) {
     grid-template-areas:
       "title card"
@@ -137,6 +137,12 @@
   }
   .cave-panel .kit-choices:has(> :nth-child(5)) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* The odd one of three has a row to itself, so its words need not break. */
+  :is(.garden-panel, .numberfort-panel, .cave-panel, .market-panel, .workshop-panel)
+    .kit-choices
+    > :nth-child(3):last-child {
+    grid-column: 1 / -1;
   }
   .garden-panel .kit-pad,
   .numberfort-panel .kit-pad,

@@ -3,7 +3,7 @@
   .level-layer .garden-panel:not(:has(> .garden-scene[data-keeps-answers])),
   .level-layer .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])),
   .level-layer .cave-panel,
-  .level-layer .market-panel:not(:has(.kit-multi)),
+  .level-layer .market-panel,
   .level-layer .workshop-panel:not(:has(.workshop-tiles)) {
     top: auto;
     bottom: max(12px, env(safe-area-inset-bottom));
