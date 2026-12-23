@@ -102,8 +102,12 @@
   }
 }
 
-/* The narrowest of them: the four sums stay whole side by side, "10 × 3" is the longest. */
-@media (max-height: 520px) and (max-width: 660px) {
+/* The narrowest of them. Under 252 px the sum in the question breaks in two and the four answers
+   are cut off at the edge of the panel; "10 × 3" is the longest of those. */
+@media (max-height: 520px) and (min-width: 568px) and (max-width: 660px) {
+  .level-layer .field-panel {
+    min-width: 252px;
+  }
   .level-layer .field-answers {
     gap: 8px;
   }

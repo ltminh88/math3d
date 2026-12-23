@@ -90,11 +90,10 @@
      full-width dock leaves no canvas for the soil cells, and the tall guide
      column pushes the plot below the frame. Dock the panel at its regular
      width, spread the guide over the free canvas so it stays short, and put
-     the zoom group beside the leave button, clear of both. Under 252 px the sum
-     in its question breaks in two and the four answers are cut off at its edge.
-     What stands where in the panel is in field-phone-landscape.css. */
+     the zoom group beside the leave button, clear of both. What stands where in
+     the panel is in field-phone-landscape.css. */
   .level-layer .field-panel {
-    width: clamp(252px, calc(100% - 380px), 320px);
+    width: min(320px, calc(100% - 380px));
   }
   .level-layer .field-speech {
     width: calc(100% - 368px);
