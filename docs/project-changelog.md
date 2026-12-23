@@ -1,5 +1,25 @@
 # Project changelog
 
+## 2026-12-23 — Even answers, lessons that close cleanly, hints that help
+
+- Answers in the practice dialog stand in even rows as wide as the dialog. Three used to break
+  into 2 + 1 and four into 3 + 1, each as wide as its own words.
+- A lesson closed with its X no longer closes the next dialog the child opens, and its progress
+  is saved once.
+- The practice dialog keeps the right layout in Safari 18 to 26.4 too. A new CI job opens it in
+  WebKit 26.0 on every pull request.
+- The millimetre ruler numbers its centimetres and shows both ends of the object enlarged,
+  instead of 90 tiny numbers.
+- Clearer questions: "How many days is it from the 2nd to the 23rd?", savings "in two weeks",
+  "How much is this banknote worth?". Hints about line diagrams take two lines instead of four.
+- Hints of the cave no longer repeat the question (they were up to 173 letters long), and every
+  question there has a third hint of its own.
+- Counting full cars no longer gets the hint for the cars needed. The note after a wrong digit in
+  a column sum fits every column, not only the ones. When one false sentence or one wrong parcel
+  is left, the third hint no longer points at it, which left only the right answer.
+- Trips go in cars of four seats or more and twelve cars at most ("100 children, 3 to a car"
+  needed 34), and no evening is above 34 °C.
+
 ## 2026-12-23 — Daily practice and lessons fit iPads and iPhones in Safari
 
 - In Safari the practice dialog kept the layout of an earlier moment, so from the second

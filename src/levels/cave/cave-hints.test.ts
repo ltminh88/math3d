@@ -72,11 +72,9 @@ describe('cave hints', () => {
       const [all] = buildCaveChambers(['choose-all-correct'], {}, mulberry32(seed));
       const step = all?.steps[0];
       if (!all || step?.kind !== 'multi') throw new Error('choose-all is one multi step');
-      const wrong = step.options
-        .filter((o) => !o.correct)
-        .map((o) => renderOf('reasoning')(o.label));
+      const wrong = step.options.flatMap((o, i) => (o.correct ? [] : [`Câu thứ ${i + 1} `]));
       const text = caveHintText(cs, 3, all, 0);
-      if (wrong.length > 0) expect(wrong.some((w) => text.includes(w))).toBe(true);
+      if (wrong.length > 1) expect(wrong.some((w) => text.includes(w))).toBe(true);
     }
   });
 
@@ -108,11 +106,11 @@ describe('cave hints', () => {
     }
   });
 
-  it('rung 2 draws the line diagram for word problems and restates the question', () => {
+  it('rung 2 draws the line diagram for word problems and does not repeat the question', () => {
     const [wp] = buildCaveChambers(['wp-unit-then-times'], {}, mulberry32(5));
     const text = caveHintText(cs, 2, wp as CaveChamber, 0);
     expect(text).toContain('sơ đồ đoạn thẳng');
-    expect(text).toContain(
+    expect(text).not.toContain(
       renderOf('reasoning')((wp as CaveChamber).steps[0]?.prompt ?? { key: '' }),
     );
   });

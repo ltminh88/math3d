@@ -49,7 +49,8 @@ export class CaveRoundController {
   startRound(): void {
     const chamber = this.flow.chamber;
     if (!chamber) return;
-    const [title, guide] = FORMAT_TEXT[chamber.format];
+    const [title, formatGuide] = FORMAT_TEXT[chamber.format];
+    const guide = chamber.skillId === 'div-rem-ceil' ? 'guideRemainderCeil' : formatGuide;
     const total = this.flow.chambers.length;
     this.panel.showChamber(this.flow.index, total, chamber.format, this.cs(title), this.cs(guide));
     this.card?.destroy();

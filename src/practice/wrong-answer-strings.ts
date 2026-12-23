@@ -64,7 +64,7 @@ const twaRaw = defineStrings('wrongAnswer', {
       'Bạn điền cả đoạn AB dài {len} cm, M là trung điểm nên AM chỉ bằng một nửa. Mình chia {len} thành hai phần bằng nhau nhé.',
     mid3Quarter:
       'Bạn chia AB thành bốn phần rồi, trung điểm chỉ chia AB thành hai phần bằng nhau. Mình chia {len} thành hai phần bằng nhau nhé.',
-    midFallback: 'Bạn nhìn hình nhé, điểm M nằm ở đâu trên đoạn AB.',
+    midFallback: 'Bạn xem lại điểm M nằm ở đâu trên đoạn AB và các số đã cho nhé.',
     // Nhóm 4 — diện tích đếm ô (meas-area-count / meas-area-equal)
     areaMissOne: 'Bạn đếm sót một ô rồi. Đếm lại từng ô, chỉ tay vào từng ô nhé.',
     areaExtraOne: 'Bạn đếm thừa một ô rồi. Đếm lại từng ô, chỉ tay vào từng ô nhé.',
@@ -95,6 +95,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     fracLeftWhole: 'Đó là toàn bộ. Lấy toàn bộ trừ đi phần đã khoanh nhé.',
     fracFallback: 'Lấy tổng chia lại cho số phần bằng nhau nhé.',
     fracLeftFallback: 'Lấy tổng số trừ đi phần đã khoanh, tính lại cẩn thận nhé.',
+    fracWpLeftFallback: 'Lấy tổng số trừ đi phần vừa tính ở bước trước, làm lại cẩn thận nhé.',
     // Nhóm 6 — đồng hồ số La Mã / sáng–chiều (roman-clock-hour / clock-sang-chieu-24h)
     clockWrongPeriodAfternoon: 'Đồng hồ chỉ {h} giờ, mà đang buổi chiều. Bạn cộng thêm 12 giờ nhé.',
     clockWrongPeriodEvening: 'Đồng hồ chỉ {h} giờ, mà đang buổi tối. Bạn cộng thêm 12 giờ nhé.',
@@ -116,8 +117,7 @@ const twaRaw = defineStrings('wrongAnswer', {
       'Bạn đưa lại cả tờ {paid} đồng rồi. Mình chỉ trả phần thừa thôi, bạn thử lại nhé.',
     moneyChangeAdded:
       'Bạn cộng {paid} với {total} rồi. Tiền thừa là lấy {paid} trừ đi {total}, bạn thử lại nhé.',
-    moneyChangeOneNote:
-      'Bạn lệch đúng một tờ tiền rồi. Mình đếm lại từng tờ {paid} trừ {total} nhé.',
+    moneyChangeOneNote: 'Bạn lệch đúng một tờ tiền rồi. Mình tính lại {paid} trừ {total} nhé.',
     moneyChangeFallback:
       'Bạn kiểm tra lại phép tính với {paid} và {total} nhé, mình trừ từng bước một.',
     moneyTotalPaidNote: 'Bạn điền tờ {paid} đồng rồi. Mình tính tổng {count} món trước đã nhé.',
@@ -160,7 +160,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     dataMinNear: 'Cột bạn chọn cũng ít, nhưng chưa phải ít nhất. Mình so lại các cột nhé.',
     dataMaxReversed: 'Bạn chọn ngược rồi. Đề hỏi nhiều nhất, mình tìm số lớn nhất trong bảng nhé.',
     dataMinReversed: 'Bạn chọn ngược rồi. Đề hỏi ít nhất, mình tìm số bé nhất trong bảng nhé.',
-    dataMaxMinFallback: 'Bạn so lại các cột nhé, cột nào có số lớn nhất, cột nào có số bé nhất?',
+    dataMaxMinFallback: 'Bạn so lại các số trong bảng nhé, rồi chọn cột đúng với câu hỏi.',
     dataTallyCountedAll: 'Bạn đếm cả dấu X rồi. Đề chỉ hỏi dấu O thôi, bạn đếm lại nhé.',
     dataTallyCountedMiss: 'Bạn đếm dấu X rồi. Đề hỏi dấu O cơ, bạn đếm lại nhé.',
     dataTallyFallback: 'Bạn đếm lại từng dấu một nhé, O là trúng, X là trượt.',
@@ -185,7 +185,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     carryWrongOpSub: 'Đề hỏi trừ mà bạn cộng rồi. Mình tính lại {a} trừ {b} nhé.',
     carryCheckAdd: 'Bạn kiểm tra lại hàng {col} xem đã nhớ 1 chưa nhé.',
     digitStepWholeSum:
-      'Ô này chỉ viết một chữ số thôi. Bạn viết chữ số hàng đơn vị, còn 1 chục thì nhớ sang hàng bên trái nhé.',
+      'Ô này chỉ viết một chữ số. Bạn viết chữ số cuối của tổng vừa tính, rồi nhớ 1 sang hàng bên trái nhé.',
     carryCheckSub: 'Bạn kiểm tra lại hàng {col} xem đã vay 1 chưa nhé.',
     carryCheckSubLent: 'Hàng {col} đã cho vay 1. Bạn kiểm tra xem đã bớt 1 chưa nhé.',
     digitStepOneColumn: 'Ô này chỉ viết một chữ số của hàng đang hỏi thôi, tính lại hàng này nhé.',
@@ -209,20 +209,16 @@ const twaRaw = defineStrings('wrongAnswer', {
       'Bạn điền thương {q} vào ô số dư rồi. Số dư là phần còn thừa sau khi chia {a} cho {b}, bạn thử lại nhé.',
     remFallback:
       'Bạn thử lại nhé: {a} chia {b} được mấy lần, còn thừa mấy? Nhớ số dư phải bé hơn {b}.',
-    remFloorBoxesOneMore:
-      'Bạn xếp thêm một hộp nữa rồi. Mình thử xếp {per} cái một hộp xem được mấy hộp nhé.',
-    remFloorBoxesOneLess:
-      'Bạn dừng sớm một hộp rồi. Mình xem còn đủ {per} cái để xếp thêm một hộp không nhé.',
+    remFloorBoxesOneMore: 'Xếp lại từng hộp nhé: mỗi hộp {per} cái, đếm số hộp đầy.',
+    remFloorBoxesOneLess: 'Xếp lại từng hộp nhé: mỗi hộp {per} cái, đếm số hộp đầy.',
     remFloorBoxesRemainder:
       'Bạn điền số thừa vào ô số hộp rồi. Số hộp là số lần xếp được {per} cái, bạn thử lại nhé.',
     remFloorLeftQuotient:
       'Bạn điền số hộp vào ô còn thừa rồi. Số còn thừa là phần chưa xếp hết, bạn thử lại nhé.',
     remFloorLeftTooBig:
       'Số thừa {w} còn đủ {per} thì vẫn xếp thêm được một hộp nữa. Mình xếp thêm một hộp nhé.',
-    remFloorPickTooBig:
-      'Bạn xếp thiếu một hộp rồi. Số còn thừa vẫn đủ xếp thêm một hộp nữa, bạn thử lại nhé.',
-    remFloorPickOneMore:
-      'Bạn xếp thêm một hộp nữa rồi. Mình thử xếp {per} cái một hộp xem được mấy hộp nhé.',
+    remFloorPickTooBig: 'Kiểm tra lại nhé: số còn thừa phải bé hơn số ở mỗi hộp.',
+    remFloorPickOneMore: 'Xếp lại từng hộp nhé: mỗi hộp {per} cái, đếm số hộp đầy.',
     remFloorPickRemainderWrong:
       'Số hộp đúng rồi, nhưng số còn thừa chưa đúng. Bạn lấy {total} trừ đi số đã xếp nhé.',
     remFloorPickSwapped:
@@ -232,11 +228,11 @@ const twaRaw = defineStrings('wrongAnswer', {
     remFloorFallback: 'Bạn thử lại nhé: xếp {per} cái một hộp thì được mấy hộp, còn thừa mấy?',
     remFloorFallbackOther:
       'Bạn thử lại nhé: {total} chia {per} được mấy lần, còn thừa mấy? Nhớ số dư phải bé hơn {per}.',
-    remCeilFullOneMore: 'Bạn tính cả xe chưa đầy rồi. Mình tính xe đầy thôi nhé.',
+    remCeilFullOneMore: 'Xe chưa đầy không tính là xe đầy nhé. Đếm lại các xe chở đủ bạn.',
     remCeilFullRemainder:
       'Bạn điền số thừa vào ô xe đầy rồi. Xe đầy là xe chở đủ {per} bạn, bạn thử lại nhé.',
     remCeilNeedRoundedDown:
-      'Bạn tính được {q} xe đầy rồi, còn thừa {r} bạn nữa nên cần thêm một xe.',
+      'Đó mới là số xe chở đủ bạn. Bạn nào còn thừa cũng cần có chỗ ngồi nhé.',
     remCeilNeedRemainder:
       'Bạn điền số thừa vào ô số xe rồi. Số xe là số chuyến cần đi, bạn thử lại nhé.',
     remCeilFallback: 'Bạn thử lại nhé: còn thừa thì cần thêm một xe nữa đó.',
@@ -355,7 +351,7 @@ const twaRaw = defineStrings('wrongAnswer', {
       'You wrote the whole AB, {len} cm; M is the midpoint, so AM is only half of it. Split {len} into two equal parts.',
     mid3Quarter:
       'You split AB into four parts; the midpoint splits AB into two equal parts. Split {len} into two equal parts.',
-    midFallback: 'Look at the picture: where is M on segment AB?',
+    midFallback: 'Look again at where M is on segment AB, and at the numbers given.',
     areaMissOne:
       'You missed one square. Count again one by one, pointing at each square as you count.',
     areaExtraOne:
@@ -389,6 +385,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     fracLeftWhole: 'That is the whole amount. Take the circled part away from it.',
     fracFallback: 'Divide the total by the number of equal parts again.',
     fracLeftFallback: 'Take the circled part away from the total. Work it out again carefully.',
+    fracWpLeftFallback: 'Take the part you just worked out away from the total. Try it again.',
     clockWrongPeriodAfternoon:
       'The clock shows {h} o’clock, and it is the afternoon. Add 12 hours.',
     clockWrongPeriodEvening: 'The clock shows {h} o’clock, and it is the evening. Add 12 hours.',
@@ -409,7 +406,7 @@ const twaRaw = defineStrings('wrongAnswer', {
       'You gave back the whole {paid} dong note. Only the extra part comes back.',
     moneyChangeAdded: 'You added {paid} and {total}. Change is {paid} take away {total}.',
     moneyChangeOneNote:
-      'You are off by exactly one banknote. Count again from {paid} take away {total}.',
+      'You are off by exactly one banknote. Work out {paid} take away {total} again.',
     moneyChangeFallback: 'Check your sum with {paid} and {total} again, one step at a time.',
     moneyTotalPaidNote:
       'You wrote the {paid} dong note. Work out the total of {count} items first.',
@@ -456,7 +453,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     dataMinReversed:
       'You picked the opposite one. The question asks for the fewest, so find the smallest number in the table.',
     dataMaxMinFallback:
-      'Compare the columns again: which has the biggest number, which has the smallest?',
+      'Compare the numbers in the table again, then pick the column the question asks for.',
     dataTallyCountedAll: 'You counted the X marks too. Only count the O marks.',
     dataTallyCountedMiss: 'You counted the X marks. The question asks for the O marks.',
     dataTallyFallback: 'Count the marks again one by one: O is a hit, X is a miss.',
@@ -473,7 +470,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     dataChanceDiceNotThere:
       'There is no {face} face on the die. The die only has faces from 1 to 6.',
     dataChanceDiceAll:
-      'Look again at the faces of the die: is there a face with fewer than 1 dot or more than 6 dots?',
+      'Look again at the faces of the die: is there a face with no dots, or with more than 6 dots?',
     dataChanceBagCheck: 'Check each colour asked about and how many to draw.',
     dataFallback:
       'Find the row the question asks about, then read across to the column it asks about.',
@@ -483,7 +480,7 @@ const twaRaw = defineStrings('wrongAnswer', {
       'The question asks you to subtract, but you added. Work out {a} take away {b} again.',
     carryCheckAdd: 'Check the {col} column again — did you carry the 1?',
     digitStepWholeSum:
-      'This box takes one digit only. Write the ones digit and carry the 1 ten to the next column.',
+      'This box takes one digit. Write the last digit of the sum you found and carry the 1 to the next column.',
     carryCheckSub: 'Check the {col} column again — did you borrow 1?',
     carryCheckSubLent: 'The {col} column lent 1. Check that you took that 1 away.',
     digitStepOneColumn: 'This box takes one digit. Work out only this column again.',
@@ -507,19 +504,15 @@ const twaRaw = defineStrings('wrongAnswer', {
       'You put the quotient {q} in the remainder box. The remainder is what is left after sharing {a} by {b}.',
     remFallback:
       'Try again: how many times does {b} go into {a}, and what is left? Remember the remainder must be less than {b}.',
-    remFloorBoxesOneMore:
-      'You packed one more box. Try packing {per} in each box and see how many boxes you get.',
-    remFloorBoxesOneLess:
-      'You stopped one box too early. Check whether there are still enough for one more box of {per}.',
+    remFloorBoxesOneMore: 'Pack again box by box: {per} in each, and count the full boxes.',
+    remFloorBoxesOneLess: 'Pack again box by box: {per} in each, and count the full boxes.',
     remFloorBoxesRemainder:
       'You wrote the leftover where the number of boxes goes. The number of boxes is how many times you can pack {per} — try again.',
     remFloorLeftQuotient:
       'You wrote the number of boxes where the leftover goes. The leftover is what did not fit — try again.',
     remFloorLeftTooBig: 'A leftover of {w} still fills another box of {per}. Pack one more box.',
-    remFloorPickTooBig:
-      'You packed one box too few. The leftover still fills another box — try again.',
-    remFloorPickOneMore:
-      'You packed one more box. Try packing {per} in each box and see how many boxes you get.',
+    remFloorPickTooBig: 'Check again: the leftover must be smaller than the number in each box.',
+    remFloorPickOneMore: 'Pack again box by box: {per} in each, and count the full boxes.',
     remFloorPickRemainderWrong:
       'The boxes are right, but the leftover is not. Take the packed amount away from {total}.',
     remFloorPickSwapped:
@@ -532,11 +525,10 @@ const twaRaw = defineStrings('wrongAnswer', {
       'Try again: packing {per} in each box, how many boxes do you get, and what is left?',
     remFloorFallbackOther:
       'Try again: how many times does {per} go into {total}, and what is left over? Remember: the remainder must be less than {per}.',
-    remCeilFullOneMore: 'You counted the part-filled car too. Count only the full cars.',
+    remCeilFullOneMore: 'A part-filled car is not a full car. Count the full cars again.',
     remCeilFullRemainder:
       'You put the leftover in the full-cars box. A full car carries {per} children.',
-    remCeilNeedRoundedDown:
-      'You found {q} car(s) completely full, and {r} children are still left, so one more car is needed.',
+    remCeilNeedRoundedDown: 'That counts only the full cars. Anyone left over needs a seat too.',
     remCeilNeedRemainder:
       'You put the leftover in the cars box. The cars are the trips you need to make.',
     remCeilFallback: 'Try again: if anything is left over, one more car is needed.',
@@ -578,7 +570,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     bugMisalignedColumns:
       'Your digits are not lined up. Write the lower number so the units line up under the units.',
     bugSecondRegroupDropped:
-      'You remembered the first carry but forgot the second one. Work column by column and carry every regroup into the next column.',
+      'You carried the first time but forgot the second carry. Work column by column and add each carry into the next column.',
     bugSecondRegroupDroppedSub:
       'You forgot to take 1 away after the second borrow. Do each column again.',
     bugNumberLine:

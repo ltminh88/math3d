@@ -114,7 +114,7 @@ export class ForestRoundController {
     this.labels.set(this.table.labels(this.sharing), result.marks);
     const pack = this.round?.kind === 'pack';
     const text = !result.complete
-      ? this.ts('pileLeft', { n: result.pile })
+      ? this.ts(pack ? 'pileLeftPack' : 'pileLeft', { n: result.pile })
       : result.equal
         ? this.ts(pack ? 'equalPack' : 'equalShare')
         : this.ts('unequal');

@@ -25,7 +25,7 @@ import { newId } from '../store/new-id';
 import { quickCheckPatch, quickCheckStateOf } from '../store/quick-check-per-profile';
 import { mountSkillItem, skillItemHtml } from './daily-skill-item';
 import { closeDialog, openDialog } from './dialog';
-import { byId } from './icons';
+import { onDialogClosed } from './on-dialog-closed';
 import { commitDailyAnswers, connectedStore } from './progress-sync';
 import { showQuickCheckFinish } from './quick-check-finish';
 import { tq } from './quick-check-strings';
@@ -81,15 +81,15 @@ export function openQuickCheck(): void {
     current: null,
     signal: new AbortController(),
   };
-  byId<HTMLDialogElement>('dialog').addEventListener('close', onDialogClosed, { once: true });
+  onDialogClosed(run.signal.signal, closeRun);
   if (import.meta.env.MODE === 'test') installQuickCheckTestHook(() => run);
   renderItem();
 }
 
-const onDialogClosed = (): void => {
-  if (!run) return;
-  if (run.committed) destroyQuickCheckRun();
-  else void leaveRun();
+// The dialog was closed with its X: what the child opens next is left alone.
+const closeRun = (): void => {
+  void saveAnswered();
+  destroyQuickCheckRun();
 };
 
 const onAnswered = (outcome: QuestionOutcome): void => {
@@ -159,7 +159,7 @@ async function finishRun(): Promise<void> {
   showQuickCheckFinish(store);
 }
 
-async function leaveRun(): Promise<void> {
+async function saveAnswered(): Promise<void> {
   if (!run || run.committed) return;
   run.committed = true;
   const { batch, walk, store } = run;
@@ -171,6 +171,13 @@ async function leaveRun(): Promise<void> {
       pending: walk.unchecked().map((p) => p.id),
     }),
   );
+}
+
+async function leaveRun(): Promise<void> {
+  const left = run;
+  if (!left || left.committed) return;
+  await saveAnswered();
+  if (run !== left) return; // its X was pressed while the answers were being saved
   destroyQuickCheckRun();
   closeDialog();
 }

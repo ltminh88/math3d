@@ -109,6 +109,32 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  # Safari's own engine, the one the children's iPads use, for the few specs named
+  # `*-in-safari`: it lays some things out in another way than Chrome, and no other job can show
+  # it. Version 26.0 on purpose: from 26.5 on the faults the specs look for are gone, but an iPad
+  # keeps them until it is updated. Playwright 1.55.1 brings 26.0, and has no WebKit for an Ubuntu
+  # newer than 24.04. Five minutes, started beside `build`.
+  safari:
+    runs-on: ubuntu-24.04
+    if: ${{ github.event_name != 'push' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save --no-audit --no-fund @playwright/test@1.55.1
+      - run: npx playwright install --with-deps webkit
+      - run: npm run test:e2e -- --project=ipad-safari
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-results-ipad-safari
+          path: test-results
+          retention-days: 7
+
   # Visual/behavior parity. Baselines are machine-specific (SwiftShader raster depends on the CPU
   # and the Chromium build), so CI never compares against the committed Mac baselines in
   # tests/parity/baselines/. Instead each shard renders the BASE commit and the HEAD commit on the

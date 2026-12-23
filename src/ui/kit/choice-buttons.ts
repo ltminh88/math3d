@@ -15,6 +15,8 @@ export interface ChoiceButtons {
 
 /** Letters a label may have and still stand three or four to a row on a phone. */
 const SHORT_LABEL = 9;
+/** Letters a label may have and still stand two to a row on an upright phone, on two lines. */
+const HALF_ROW_LABEL = 16;
 
 /** 2-4 large answer buttons. More or fewer is a programming error, so it throws. */
 export function createChoiceButtons(
@@ -42,9 +44,21 @@ export function createChoiceButtons(
       },
       doc,
     );
-    element.appendChild(button);
     return button;
   });
+  if (buttons.length === 4) {
+    // Four answers stand four or two to a row, never three and one: a pair keeps together.
+    for (const row of [buttons.slice(0, 2), buttons.slice(2)]) {
+      const pair = doc.createElement('div');
+      pair.className = 'kit-choices__pair';
+      pair.append(...row);
+      element.appendChild(pair);
+    }
+    if (choices.some((choice) => choice.label.length > HALF_ROW_LABEL))
+      element.className += ' kit-choices--sentences';
+  } else {
+    element.append(...buttons);
+  }
   return {
     element,
     setDisabled: (disabled) => {
