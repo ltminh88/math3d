@@ -47,14 +47,13 @@ export function createProjectedLabels(parent: HTMLElement): ProjectedLabels {
     const highest = Math.max(0, ...sizes.map(({ high }) => high));
     const closest = Math.min(...spots.slice(1).map(({ y }, i) => y - (spots[i]?.y ?? 0)));
     // Rows drawn closer together than their numbers are high: the numbers take turns in as many
-    // columns as that needs, as far as the screen goes.
+    // columns as that needs. None leaves the screen: zoomed in, the rows start outside it.
     const columns = Math.max(1, Math.ceil(highest / closest));
     for (const [i, { label, node }] of current.entries()) {
       const [spot, size] = [spots[i], sizes[i]];
       if (!spot || !size) continue;
       const middle = spot.x - (label.anchor === 'right' ? size.wide / 2 : 0);
-      const room = Math.max(0, middle - size.wide / 2);
-      const x = middle - Math.min((i % columns) * (widest + 2), room);
+      const x = Math.max(size.wide / 2, middle - (i % columns) * (widest + 2));
       const top = spot.y - (label.anchor === 'top' ? 0 : size.high / 2);
       if (top + size.high * DIGITS_END > floor) node.hidden = true;
       node.style.transform = `translate(${x}px, ${spot.y}px) translate(-50%, ${label.anchor === 'top' ? '0' : '-50%'})`;
