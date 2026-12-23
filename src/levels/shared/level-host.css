@@ -23,6 +23,17 @@
   pointer-events: none;
 }
 
+/* As wide as the strip on the left and as high as the one on top: it changes its size when they
+   do, which nothing else on the page is sure to (level-host-ports.ts watches it). */
+.notch-sides {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: env(safe-area-inset-left, 0px);
+  height: env(safe-area-inset-top, 0px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .level-layer:focus {
   /* Focused programmatically on mount (focus target, not a control). */
   outline: none;

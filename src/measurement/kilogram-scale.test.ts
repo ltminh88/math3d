@@ -125,6 +125,33 @@ describe('kilograms on a dial scale', () => {
     expect(twoStep).toBeGreaterThan(SEEDS);
   });
 
+  it('asks about the thing in the picture, then about the one the story leaves open', () => {
+    const stories = new Set<string>();
+    eachItem((item, where) => {
+      const { thing, dial } = balanceOf(item);
+      const { key, params: told = {} } = item.story;
+      const [first, second] = item.steps.map((step) => step.prompt.params ?? {});
+      stories.add(key);
+      if (key === 'kgBasket') {
+        expect(nameOf(thing), where).toBe(`giỏ ${nameOf(String(told.fruit))}`);
+        expect([first?.fruit, second?.fruit], where).toEqual([told.fruit, told.fruit]);
+      } else if (key === 'kgHoldPet') {
+        const pet = nameOf(String(told.item)).replace('con ', '');
+        expect(nameOf(thing), where).toBe(`bạn nhỏ và ${pet}`);
+        expect(first, where).toEqual({ name: told.name, item: told.item });
+        expect(second, where).toEqual({ item: told.item });
+      } else {
+        expect(first, where).toEqual({ item: thing });
+        if (key !== 'kgCompare') return;
+        // "How much heavier" only makes sense for the heavier one, which stands on the scale.
+        expect([told.x, second], where).toEqual([thing, { x: thing, y: told.y }]);
+        expect(told.y, where).not.toBe(thing);
+        expect(dial.kg, where).toBeGreaterThan(toldKg(item));
+      }
+    });
+    expect(stories.size).toBe(7);
+  });
+
   it('starts with a fully numbered dial, then the needle stands between two printed numbers', () => {
     eachItem((item, where, tier) => {
       const { dial } = balanceOf(item);

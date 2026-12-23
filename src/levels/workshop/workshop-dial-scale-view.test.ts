@@ -227,6 +227,26 @@ describe('the dial scale', () => {
     expect([...shapes.values()]).not.toContain(describeDrawing(ball));
   });
 
+  it('tells the reading nowhere but on the dial', () => {
+    let told = 0;
+    for (const lang of ['vi', 'en'] as const) {
+      setLanguage(lang);
+      for (const tier of [1, 2, 3] as SkillTier[])
+        for (let seed = 0; seed < 40; seed++) {
+          const { scene } = itemForSkill('meas-kg-read', mulberry32(seed), tier) as GeoItem;
+          for (const el of inside(renderScene(scene) as unknown as FakeElement)) {
+            const words = [
+              ...['aria-label', 'aria-description', 'title'].map((name) => el.attrs.get(name)),
+              ...(el.tag === 'title' || el.tag === 'desc' ? [el.textContent] : []),
+            ].filter((text) => text !== undefined);
+            told += words.length;
+            for (const text of words) expect(text, `${lang} tier ${tier}`).not.toMatch(/\d/);
+          }
+        }
+    }
+    expect(told).toBeGreaterThan(0);
+  });
+
   it('leaves the plain platform scale of the estimate questions without a dial', () => {
     const board = createBalanceView(
       { kind: 'balance', item: 'i:x', count: 1, weights: [], platform: true, minUnitPx: 32 },

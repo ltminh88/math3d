@@ -97,11 +97,21 @@ describe('wrong answers about a dial scale', () => {
       const { stepIndex, kg, max } = question;
       if (stepIndex !== 0) continue;
       for (const value of [kg - 1, kg + 1]) {
-        if (max !== 10 && value % 5 === 0) continue;
+        if ((max !== 10 && value % 5 === 0) || value > max) continue;
         const out = explain(question, value);
         if (out) expect(out.key).toBe(max === 10 ? 'kgNumberBeside' : 'kgOneTickOff');
       }
     }
+  });
+
+  it('a number past the end of the dial has no tick there: read it again', () => {
+    let full = 0;
+    for (const question of asked()) {
+      if (question.stepIndex !== 0 || question.kg !== question.max) continue;
+      full++;
+      expect(explain(question, question.max + 1)?.key).toBe('kgReadAgain');
+    }
+    expect(full).toBeGreaterThan(0);
   });
 
   it('giving the reading back as the last answer: something still has to be taken away', () => {

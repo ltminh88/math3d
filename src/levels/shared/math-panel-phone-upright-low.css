@@ -111,9 +111,7 @@
     &:has(.hint-area:not([hidden]), .feedback.success, .feedback.gentle) {
       &
         :is(
-          .market-scene,
-          .numberfort-scene,
-          .garden-scene,
+          :is(.market-scene, .numberfort-scene, .garden-scene):has(svg),
           .workshop-board,
           .workshop-fence,
           .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene),

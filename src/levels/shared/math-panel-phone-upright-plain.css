@@ -34,10 +34,14 @@
         font-size: 18px;
         line-height: 1.2;
       }
-      /* House chips repeat the family numbers (aria-hidden decoration), so
-         low frames drop them; the city count line keeps one tight row. */
+      /* The guide speaks of the three numbers in the house, so they stay,
+         in one low row; the city count line keeps one tight row. */
       & .tower-house {
-        display: none;
+        margin: 0 0 4px;
+        & b {
+          padding-block: 0;
+          line-height: 1.4;
+        }
       }
       & .city-count {
         margin-bottom: 4px;
@@ -87,14 +91,16 @@
       ) {
       display: none;
     }
+    /* In the field the sums stay, because their colours tell which two were
+       right, and so does the button that turns the plot: the guide asks for it. */
     .level-layer
       .field-panel:not(.field-panel--done):has(> .field-next:not([hidden]))
-      :is(.field-body, .field-tools, .field-tip) {
+      :is(.field-pad, .field-equations > .primary) {
       display: none;
     }
-    /* The field tip repeats the speech card on low frames; dropping it
-       clears the speech card above the sheet. The done card keeps its score. */
-    .level-layer .field-panel:not(.field-panel--done) .field-tip {
+    /* Over the four sums the tip only repeats the title and the Check button.
+       While planting it is the one place that tells of the stake and the basket. */
+    .level-layer .field-panel:has(.field-equations) .field-tip {
       display: none;
     }
     /* The step just finished keeps its question even here; only older steps

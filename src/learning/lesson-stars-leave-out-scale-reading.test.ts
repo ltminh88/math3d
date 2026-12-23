@@ -47,8 +47,12 @@ describe('the stars of a lesson that asks to read a kilogram scale', () => {
 
   it('the scale alone earns no star, and every other question still counts', () => {
     expect(lessonStars(7, { [SCALE]: stat(5) })).toBe(0);
-    const one = skillsOfLesson(7).find((key) => key !== SCALE) as FactKey;
-    expect(lessonStars(7, { ...finishedBefore(7, 5), [SCALE]: stat(5), [one]: stat(2) })).toBe(1);
+    const others = skillsOfLesson(7).filter((key) => key !== SCALE);
+    expect(others.length).toBeGreaterThan(5);
+    for (const one of others) {
+      const stats = { ...finishedBefore(7, 5), [SCALE]: stat(5), [one]: stat(2) };
+      expect(lessonStars(7, stats), one).toBe(1);
+    }
   });
 
   it('a finished lesson 7 is neither offered next nor missing from its topic', () => {

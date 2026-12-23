@@ -67,6 +67,8 @@ async function openCity(page: Page): Promise<(frame: Frame) => Promise<void>> {
 
 /** Strips a notched screen reserves under the scene for its home bar (CSS px). */
 const HOME_BAR = 21;
+/** The cutout of an Android phone, which is reported on one side only (CSS px). */
+const NOTCH = 48;
 
 /** Everything of the scene that is cut off, under the notch or behind a card, and labels on each
  *  other. */
@@ -162,6 +164,29 @@ for (const [index, kind] of ['deliver', 'windows', 'reverse'].entries())
     await look('solved');
     expect(found).toEqual([]);
   });
+
+test('a phone turned by half a turn has its notch on the other side', async ({ page }) => {
+  test.skip(test.info().project.name !== 'mobile-pixel', 'phones only');
+  await page.setViewportSize({ width: 915, height: 412 });
+  const cdp = await page.context().newCDPSession(page);
+  const notch = (left: number, right: number) =>
+    cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { left, right } });
+  await notch(NOTCH, 0);
+  await openCity(page);
+  const outer = () =>
+    page.evaluate(() => ({
+      first: window.__city?.point('house:0')?.x ?? 0,
+      last: window.__city?.point('house:3')?.x ?? 0,
+    }));
+  const before = await outer();
+  await notch(0, NOTCH);
+  // The street moves over by as much as the notch gave it on one side and took on the other.
+  await expect
+    .poll(async () => Math.round(before.first - (await outer()).first))
+    .toBeGreaterThan(NOTCH / 2);
+  await expect.poll(() => hiddenParts(page)).toEqual([]);
+  expect((await outer()).last).toBeLessThan(915 - NOTCH);
+});
 
 test('the numbers stay over their houses when the child zooms', async ({ page }) => {
   await openCity(page);
