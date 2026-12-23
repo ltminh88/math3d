@@ -5,7 +5,7 @@
 - `phase-m0-variety-floor-test.md` (danh sách nợ) · `research/researcher-02-math-thin-skills.md` mục 2, 4, 5
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 1,5 ngày · Phụ thuộc: M3 · Không bị chặn
+- Ưu tiên: P2 · Trạng thái: completed · Công: 1,5 ngày · Phụ thuộc: M3 · Không bị chặn
 - Tám dạng đo độ dài (bài 30): đọc thước, bậc thang đơn vị, đổi đơn vị, so sánh, sắp xếp, chọn đơn vị, số đo hai đơn vị.
 - Nằm trước vạch cắt (dạng có câu chuyện hoặc bối cảnh).
 

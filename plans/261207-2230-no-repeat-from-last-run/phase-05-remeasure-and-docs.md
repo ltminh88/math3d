@@ -5,7 +5,7 @@
 - `docs/code-standards.md` (mục "Item variety (anti-repeat)", dòng 70-84), `docs/system-architecture.md`, `docs/project-changelog.md`
 
 ## Overview
-- Priority: P2 · Status: pending · Effort: 1 ngày
+- Priority: P2 · Status: completed · Effort: 1 ngày
 - Chạy lại máy đo trên main sau 02–04, so với số nền, ghi tài liệu. Không đổi mã game.
 
 ## Key Insights

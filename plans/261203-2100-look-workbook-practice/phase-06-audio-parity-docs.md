@@ -11,7 +11,7 @@
   - Chụp lại parity.
   - Cập nhật tài liệu: sách thứ ba, M3D9, luật mở chặng, các kind mới, thưởng hoàn thành.
 - Priority: P2
-- Implementation status: partial (clip #172, tài liệu; parity vở xong qua kịch bản `workbook`) · Review status: pending
+- Implementation status: done (clip #172; parity #278, kịch bản `workbook`; tài liệu) · Review status: done
 - Owner: lane A muse-88 (clip) + reviewer (parity, tài liệu) · Effort: 1d
 
 ## Key Insights
@@ -41,9 +41,9 @@
 3. Cập nhật tài liệu.
 
 ## Todo list
-- [ ] Clip + test
+- [x] Clip + test
 - [x] Parity (kịch bản `workbook`; hai mục bỏ ghi ở Requirements)
-- [ ] Docs
+- [x] Docs
 
 ## Success Criteria
 - Không câu tự viết nào phải đọc bằng giọng máy. Tài liệu khớp với code.

@@ -5,7 +5,7 @@
 - `src/english/content/patterns.ts` · `cec-review-sentences.ts` · `cec-1b-content.test.ts` · `content-schema.test.ts:63-90`
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 1 ngày · Phụ thuộc: E2
+- Ưu tiên: P2 · Trạng thái: completed · Công: 1 ngày · Phụ thuộc: E2
 - Sách của Linh My (lớp 1). Luật không lặp đã có từ E2; phase này thêm câu: câu mẫu 7 mẫu × 6 → 9 (+21), câu ôn 3 khuôn × 4 → 6 (+6). Khoảng 30 clip (mẫu "what-is" đọc cả câu hỏi lẫn câu trả lời).
 
 ## Key Insights

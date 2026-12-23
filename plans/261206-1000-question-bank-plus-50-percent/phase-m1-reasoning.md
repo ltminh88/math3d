@@ -5,7 +5,7 @@
 - `phase-m0-variety-floor-test.md` (danh sách nợ) · `research/researcher-02-math-thin-skills.md` mục 2, 4, 5
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 1,5 ngày · Phụ thuộc: M0 · Không bị chặn
+- Ưu tiên: P2 · Trạng thái: completed · Công: 1,5 ngày · Phụ thuộc: M0 · Không bị chặn
 - Chín dạng trong `src/reasoning/` đang chỉ có một kiểu bài: dãy số, biểu thức, đúng/sai, chia có dư.
 - Nằm trước vạch cắt (dạng có câu chuyện hoặc bối cảnh).
 

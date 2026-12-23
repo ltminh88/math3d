@@ -11,7 +11,7 @@
 - Mô tả: (a) reviewer đếm local N(phần) và bài tự viết theo phần, ghi bảng số "trước/sau" theo từng phần sách
   (luật đối chiếu sách); (b) Muse cập nhật máy đo lặp để có sách `look-ex` và chạy cho cả 4 sách;
   (c) tài liệu: sách thứ tư, M3D10, gói `look-ex`, cách đếm +30%.
-- Priority: P2 · Implementation status: pending · Review status: pending
+- Priority: P2 · Implementation status: done (#359, #360) · Review status: done
 - Owner: Muse PR (đề xuất muse-sun) cho máy đo + docs; reviewer làm bảng đếm gói local (Q147 = a). Effort: 1d
 
 ## Key Insights

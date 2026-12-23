@@ -7,7 +7,7 @@
 - `tools/practice/repeat-metrics.ts` (`countShapes`), `pool-counting.ts` (`countSkill`)
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 0,5 ngày · Không bị chặn · Làm đầu tiên của luồng toán
+- Ưu tiên: P2 · Trạng thái: completed · Công: 0,5 ngày · Không bị chặn · Làm đầu tiên của luồng toán
 - Viết bài kiểm máy cho đích số 3, kèm danh sách miễn có lý do và danh sách "còn nợ". Mỗi PR M1–M8 rút dạng của mình khỏi danh sách nợ. Không đổi câu hỏi nào.
 
 ## Key Insights

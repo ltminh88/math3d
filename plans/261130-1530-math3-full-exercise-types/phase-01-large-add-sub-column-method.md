@@ -12,7 +12,7 @@
   column) for 4- and 5-digit add/sub, as a new form of `add-4digit`, `sub-4digit`, `add-5digit`,
   `sub-5digit`. Adds the shared `pickForm` helper every later phase uses.
 - Priority: P1 (child weak at add/sub)
-- Implementation status: pending
+- Implementation status: done (column method from #135)
 - Review status: not reviewed
 - Owner: muse-min · Effort: 1.5d · Stackable on: — (first)
 

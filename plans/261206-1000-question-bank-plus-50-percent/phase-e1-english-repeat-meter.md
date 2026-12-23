@@ -5,7 +5,7 @@
 - Máy đo toán: `tools/practice/repeat-metrics.ts` (`recordRuns`, `REPEAT_SEED`, `REPEAT_WINDOW = 5`)
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 1 ngày · Không bị chặn
+- Ưu tiên: P2 · Trạng thái: completed · Công: 1 ngày · Không bị chặn
 - Viết máy đo chạy đúng như một lượt chơi thật (bộ xếp vòng + cách rút câu), cho từng chặng của CEC, LOOK và 3 chặng look-wb đang mở. Ghi số "trước" để E2, E8 so sánh. Game không đổi gì.
 
 ## Key Insights

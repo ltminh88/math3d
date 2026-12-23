@@ -13,7 +13,7 @@
   `meas-temperature`: convert kg↔g and l↔ml, compare mixed units, two-operation expressions with
   units, choose the reasonable measure (mass, volume, temperature). Lifts the content rule (M7).
 - Priority: P1 (measurement, author priority 2)
-- Implementation status: pending
+- Implementation status: done (#140)
 - Review status: not reviewed
 - Owner: muse-min · Effort: 1.5d · Stackable on: 3 (disjoint folder)
 

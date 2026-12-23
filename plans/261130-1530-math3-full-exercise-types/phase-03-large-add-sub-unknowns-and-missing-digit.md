@@ -12,7 +12,7 @@
   10 000 and 100 000; missing digit shown in the column layout; "which results are greater than X"
   (multi-select filter); bracketed two-op expression with large numbers (B65).
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#138)
 - Review status: not reviewed
 - Owner: muse-min · Effort: 1.25d · Stackable on: 2
 

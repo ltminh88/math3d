@@ -5,7 +5,7 @@
 - `docs/code-standards.md:46-55` · `research/researcher-01-english-draw-and-content.md` mục 7
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 0,5 ngày · Phụ thuộc: E3, và E4–E7 nếu đã xong
+- Ưu tiên: P2 · Trạng thái: completed · Công: 0,5 ngày · Phụ thuộc: E3, và E4–E7 nếu đã xong
 - Đo lại bằng máy đo E1, so với số "trước", sửa mục English trong tài liệu (đang sai nhiều chỗ), ghi nhật ký thay đổi.
 
 ## Key Insights

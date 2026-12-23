@@ -6,7 +6,7 @@
   `world.ts` (`setAvatar`), `src/shop/equipped-cosmetics.ts` (gắn đồ theo `CharacterAnchor`)
 
 ## Overview
-- Priority: P2 · Status: partial (mới đổi màu + tóc đuôi ngựa; mô hình riêng còn mở) · Owner: muse-min (sau Toán P6) · Effort: 1.25d
+- Priority: P2 · Status: done (#246; parity #257) · Owner: muse-min (sau Toán P6) · Effort: 1.25d
 - Mô hình bé gái riêng (low-poly như bé trai): tóc dài/buộc, váy, dáng nhỏ hơn một chút, khuôn mặt
   riêng; hồ sơ Linh My mặc định bé gái, Minh Vũ bé trai.
 
@@ -25,9 +25,9 @@
 3. e2e: chọn Linh My → nhân vật bé gái; parity chụp lại.
 
 ## Todo
-- [ ] Mô hình + anchor
-- [ ] Đồ shop gắn được
-- [ ] e2e + parity
+- [x] Mô hình + anchor
+- [x] Đồ shop gắn được
+- [x] e2e + parity
 
 ## Success criteria
 - Anh VLM xem trên iPad thấy rõ là bé gái, đồ shop đeo đúng chỗ.

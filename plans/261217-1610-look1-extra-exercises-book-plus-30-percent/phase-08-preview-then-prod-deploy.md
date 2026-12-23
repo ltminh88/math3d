@@ -8,7 +8,7 @@
 - Ngày: 2026-12-17
 - Mô tả: dựng bản từ main, emit function gói với 4 gói, deploy preview cho anh chơi thử trên iPad/điện thoại;
   chỉ lên bản chính khi anh viết đúng "deploy đi".
-- Priority: P2 · Implementation status: pending · Review status: pending
+- Priority: P2 · Implementation status: done (preview và bản chính 19/12) · Review status: done
 - Owner: reviewer, máy local có `.english-pack/` (anh chốt Q147 = a, 17/12); chỉ deploy khi anh viết "deploy đi". Effort: 0.5d
 
 ## Key Insights

@@ -7,7 +7,7 @@
 - Báo cáo nền phase 01; Đích 2 của `plans/261206-.../reports/math-remeasure-final.md` (B4–B12 gặp lại 38–62%)
 
 ## Overview
-- Priority: P2 · Status: pending · Effort: 2,5 ngày
+- Priority: P2 · Status: completed (#218) · Effort: 2,5 ngày
 - Anh muốn có cách hỏi mới cho phép trong bảng. Thêm 2 cách hỏi, đổi cách trộn theo hộp, và (nếu anh đồng ý câu d) gắn `table-facts-compare` vào mọi bài một bảng. Áp cho B4–B12 và các bài trộn B8, B15, B41 (dùng lại pool bảng).
 
 ## Key Insights
