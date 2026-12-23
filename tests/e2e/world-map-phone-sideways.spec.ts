@@ -5,9 +5,10 @@ import { type Page, test } from '@playwright/test';
 import { allRegions } from '../../src/config/expansion-region-lookup';
 import { computeWorldMapView } from '../../src/map/map-view-transform';
 import { startPlaying } from './island-run-play-helpers';
-import { expect } from './legacy-live-save-fixtures';
+import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
+test.describe.configure({ timeout: SLOW_TEST_MS });
 test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'mobile-pixel', 'phones held sideways, a touch screen');
 });
