@@ -5,7 +5,7 @@
 - `phase-m0-variety-floor-test.md` (danh sách nợ) · `research/researcher-02-math-thin-skills.md` mục 2, 4, 5
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 1 ngày · Phụ thuộc: M4 · Không bị chặn
+- Ưu tiên: P2 · Trạng thái: completed · Công: 1 ngày · Phụ thuộc: M4 · Không bị chặn
 - Bốn dạng thời gian và hai dạng phân số. Xong phase này là hết 41 dạng có bối cảnh.
 - **Vạch cắt nằm sau phase này**: anh có thể dừng luồng toán ở đây và chạy M9 để đo lại (Q36).
 

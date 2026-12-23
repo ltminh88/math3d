@@ -43,12 +43,14 @@ sentence match also remains a review round. No lesson hosts more than two of the
 | Write the letter / listen and circle the first letter (L5, U1–U6) | 2 | `letter-pick` on `en-look-phonics-initial` (the unit's own clearly pictured words, topped up to 4 from the latest earlier units when it has fewer: U3 has 2, U4 has 1; praise only for grade3) | 7 |
 | Match upper ↔ lower case (L5) | 1 | `case-pair` in Reviews 1–3 only (stages 4, 7, 10, covering U1–U6); not in lessons or Reviews 4–6 | review 2 |
 | CVC words, fill the middle vowel (L5, U7–U12) | 1–2 | spelling (`en-lwb-spell`, CVC words from stage 11) | 7 |
-| Look and check who shows the value (L6) | 1 | not hosted yet: no value round in any unit | — |
+| Look and check who shows the value (L6) | 1 | `value-check` from the password pack in U1–U3, U5–U7, U9–U11 (#355); without the pack, and in U4, U8 and U12, the sentence builder keeps the round | 8 |
 | Read and draw yourself / write about you (L6) | 1 | `sentence-builder` (card ordering, one per stage) | 8 |
 
 Counts sum the "≈ per unit" column above; "listen and check" counts as hosted (partly). An
 activity hosted only in the review after the unit (L3 sentence match, upper/lower case) counts
-as not hosted in the lesson row and is named as review-hosted in the last column.
+as not hosted in the lesson row and is named as review-hosted in the last column. The unit rows
+were counted before the value check arrived (#355). In its nine units it takes the sentence
+builder's round 8 once the pack is open, so the number of hosted activities stays the same.
 
 | Unit | Stage | Template activities (≈) | Hosted in the lesson script | Not hosted in the lesson |
 |---|---|---|---|---|
@@ -98,7 +100,8 @@ as not hosted in the lesson row and is named as review-hosted in the last column
   stays `sentence-builder`.
 - **Read and colour / colour by text** (L2, L3, Starter, Game 1): `color-by-text` hosts it in
   eight lessons; U3, U4, U7, U12 lessons, the Starter and Game pages have no colouring round.
-- **Look and check who shows the value** (L6): not hosted yet; no unit has a value round.
+- **Look and check who shows the value** (L6): `value-check` hosts it in U1–U3, U5–U7 and U9–U11
+  with the password pack open (#355); U4, U8 and U12 have no value round.
 - **Match upper ↔ lower case**: `case-pair` hosts it in Reviews 1–3 (U1–U6 phonics); lessons
   and Reviews 4–6 have no case round. **Trace and write** remains unhosted in the workbook by
   decision (D7); the LOOK book already traces both cases.

@@ -5,7 +5,7 @@
 - `phase-m0-variety-floor-test.md` (danh sách nợ) · `research/researcher-02-math-thin-skills.md` mục 2, 4, 5
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 1,5 ngày · Phụ thuộc: M7 · Không bị chặn
+- Ưu tiên: P2 · Trạng thái: completed · Công: 1,5 ngày · Phụ thuộc: M7 · Không bị chặn
 - Mười dạng đặt tính nhân chia: nhân số có 3, 4, 5 chữ số với số có một chữ số; chia hết và chia có dư từ 2 đến 5 chữ số. Thêm `div-reduce-times` (giảm đi một số lần), có trong danh sách `VARIETY_TODO.M8`.
 - Nằm **sau vạch cắt** (dạng tính trần): chỉ làm nếu anh chọn làm hết 70 dạng (Q36).
 

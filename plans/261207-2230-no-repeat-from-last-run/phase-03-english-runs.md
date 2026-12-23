@@ -8,7 +8,7 @@
 - `src/learning/last-run-items.ts` (phase 02)
 
 ## Overview
-- Priority: P2 · Status: pending · Effort: 1 ngày
+- Priority: P2 · Status: completed (#219) · Effort: 1 ngày
 - Lượt tiếng Anh (CEC, LOOK, look-wb, cả câu trong gói) nối câu lượt trước của cùng chặng vào `seen`.
 
 ## Key Insights

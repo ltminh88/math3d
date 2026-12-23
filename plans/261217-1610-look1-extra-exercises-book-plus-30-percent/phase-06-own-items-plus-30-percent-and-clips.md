@@ -9,7 +9,7 @@
 - Ngày: 2026-12-17
 - Mô tả: với mỗi phần sách, viết thêm ceil(0,3 × N(phần)) bài **tự viết**, cùng dạng bài, dùng từ và mẫu câu
   của phần đó; mỗi câu mới có clip giọng của game.
-- Priority: P2 · Implementation status: pending · Review status: pending
+- Priority: P2 · Implementation status: done (vòng sửa cuối #356) · Review status: done
 - Owner: Muse PR, chia 3 làn theo khối, mỗi làn sở hữu file riêng: Starter–Unit 4 + School Trip 1 + Reading Extra 1;
   Unit 5–8 + School Trip 2 + Reading Extra 2; Unit 9–12 + School Trip 3 + Reading Extra 3 + Bonus.
   Muse không mở sách, không nhận chữ sách; chỉ nhận bảng số (từ đơn, mẫu câu dạng khung, dạng bài, số cần viết).

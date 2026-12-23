@@ -5,7 +5,7 @@
 - `src/english/engine/items/read-answer-item.ts:147-160` · `src/english/content/look-wb/look-wb-item-rules.ts:101-105`
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 1,5 ngày · Phụ thuộc: E2 (nên sau E4)
+- Ưu tiên: P2 · Trạng thái: completed · Công: 1,5 ngày · Phụ thuộc: E2 (nên sau E4)
 - Mỗi bài sách hiện có 1 bài đọc với 2 câu hỏi. Thêm bài đọc thứ hai cho mỗi bài: 12 → 24 bài đọc, 24 → 48 câu hỏi, khoảng 30 dòng đọc mới cần clip.
 
 ## Key Insights

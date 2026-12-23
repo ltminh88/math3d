@@ -11,7 +11,7 @@ Hai PR: **02a** bộ nhớ + Luyện tập hôm nay + Ôn theo bài; **02b** mà
 - `src/levels/shared/level-host-ports.ts:87`, `src/levels/shared/reasoning-round-slot.ts:82`, `src/levels/shared/level-types.ts:60`
 
 ## Overview
-- Priority: P2 · Status: pending · Effort: 2,5 ngày (02a 1,5 + 02b 1)
+- Priority: P2 · Status: completed (#214, #216, #221, #222) · Effort: 2,5 ngày (02a 1,5 + 02b 1)
 - Ghi dấu vân tay mỗi câu **lúc câu hiện ra** vào một danh sách theo phạm vi (chặng / bài / hôm nay, theo từng bé). Lượt sau đọc danh sách đó và nối vào `seen` để bộ rút tránh chúng.
 
 ## Key Insights

@@ -5,7 +5,7 @@
 - `src/english/content/look-wb/look-wb-stage-scripts.ts` · `look-wb-stage-table.ts:21` (`LOOK_WB_READY_STAGES = [1, 2, 3]`)
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 1 ngày · Phụ thuộc: E2 (nên sau E4)
+- Ưu tiên: P2 · Trạng thái: completed · Công: 1 ngày · Phụ thuộc: E2 (nên sau E4)
 - Thêm câu cho đúng 3 chặng đang mở. Thực tế chỉ chặng 2 (U1) và 3 (U2) dùng câu của vở; chặng 1 (Starter) chỉ dùng từ.
 
 ## Key Insights

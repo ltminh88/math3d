@@ -5,7 +5,7 @@
 - `research/researcher-01-english-draw-and-content.md` mục 4, 5
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 3 ngày (2 PR × 1,5 ngày) · Phụ thuộc: E2
+- Ưu tiên: P2 · Trạng thái: completed · Công: 3 ngày (2 PR × 1,5 ngày) · Phụ thuộc: E2
 - Đây là chỗ bé thấy lặp rõ nhất: 13 chặng "Câu hỏi" có 12 câu cho 8 vòng. Thêm 3 câu cho mỗi kho: kho câu trả lời 72 → 108, kho câu hỏi 78 → 117 (tổng +75 câu, +75 clip, khoảng 0,5 MB).
 - **PR a**: Starter và U1–U6 (+39 câu). **PR b**: U7–U12 (+36 câu).
 

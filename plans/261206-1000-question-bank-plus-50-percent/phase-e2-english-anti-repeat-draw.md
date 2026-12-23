@@ -6,7 +6,7 @@
 - Mẫu bên toán: `src/practice/fresh-item-draw.ts`, `src/learning/recent-items.ts`, `src/learning/session-recorder.ts:44-48,149-150`
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 2 ngày · Phụ thuộc: E1 · Không bị chặn
+- Ưu tiên: P2 · Trạng thái: completed · Công: 2 ngày · Phụ thuộc: E1 · Không bị chặn
 - Cho tiếng Anh cùng luật như toán: trong một lượt không ra lại câu đã hỏi, và tránh 24 câu gần nhất của kỹ năng đó. Áp dụng cho CEC, LOOK và các chặng look-wb chạy theo kịch bản.
 - **Vùng an toàn**: ghi thêm vào `FactStat.seen` (dữ liệu học đã lưu trên máy).
 

@@ -5,7 +5,7 @@
 - `phase-m0-variety-floor-test.md` (danh sách nợ) · `research/researcher-02-math-thin-skills.md` mục 2, 4, 5
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 1,5 ngày · Phụ thuộc: M2 · Không bị chặn
+- Ưu tiên: P2 · Trạng thái: completed · Công: 1,5 ngày · Phụ thuộc: M2 · Không bị chặn
 - Năm dạng hình học và năm dạng đo lường có hình: nhận biết hình tròn, góc vuông, đếm hình, ba điểm thẳng hàng, chu vi, hàng rào, nhiệt độ, diện tích.
 - Nằm trước vạch cắt (dạng có câu chuyện hoặc bối cảnh).
 

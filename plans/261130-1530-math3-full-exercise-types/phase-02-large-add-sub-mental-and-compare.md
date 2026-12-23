@@ -11,7 +11,7 @@
   mental round thousands / hundreds / ten-thousands, compare two results (< > =), pick the
   largest/smallest result, sum of three large numbers (incl. round-number grouping).
 - Priority: P1
-- Implementation status: pending
+- Implementation status: done (#137)
 - Review status: not reviewed
 - Owner: muse-min · Effort: 1.25d · Stackable on: 1 (append-only rows in the form table)
 

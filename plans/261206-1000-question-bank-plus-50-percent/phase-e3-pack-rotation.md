@@ -5,7 +5,7 @@
 - `research/researcher-01-english-draw-and-content.md` mục 2
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 0,5 ngày · Phụ thuộc: E2 · Không bị chặn
+- Ưu tiên: P2 · Trạng thái: completed · Công: 0,5 ngày · Phụ thuộc: E2 · Không bị chặn
 - Hiện nay câu trong gói được lấy theo thứ tự, lượt nào cũng bắt đầu lại từ câu đầu, nên câu dư không bao giờ hiện ra. Sửa để lượt sau ưu tiên câu bé chưa gặp.
 
 ## Key Insights

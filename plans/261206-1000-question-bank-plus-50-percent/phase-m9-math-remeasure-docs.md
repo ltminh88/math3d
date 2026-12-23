@@ -6,7 +6,7 @@
 - `plans/261127-1620-question-variety-anti-repeat/reports/repeat-after.md` (số đo lần trước)
 
 ## Overview
-- Ưu tiên: P2 · Trạng thái: pending · Công: 0,5 ngày · Phụ thuộc: M5 (nếu dừng ở vạch cắt) hoặc M8
+- Ưu tiên: P2 · Trạng thái: completed · Công: 0,5 ngày · Phụ thuộc: M5 (nếu dừng ở vạch cắt) hoặc M8
 - Đo lại độ lặp và độ đa dạng của toán, so với trước, kiểm ảnh chuẩn, cập nhật tài liệu. Chạy được ở bất kỳ điểm dừng nào của luồng toán.
 
 ## Key Insights

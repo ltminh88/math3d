@@ -7,7 +7,7 @@
 - Kế hoạch trước: `plans/261206-1000-question-bank-plus-50-percent/reports/math-remeasure-final.md` (Đích 2)
 
 ## Overview
-- Priority: P2 · Status: pending · Effort: 1 ngày
+- Priority: P2 · Status: completed (#212) · Effort: 1 ngày
 - Thêm một con số mới vào máy đo: **trùng với lượt trước** (cửa sổ 1 lượt). Không đổi hành vi game. Ghi số nền trên main hiện tại.
 
 ## Key Insights

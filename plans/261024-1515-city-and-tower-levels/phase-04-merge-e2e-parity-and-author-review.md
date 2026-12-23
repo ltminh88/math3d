@@ -4,7 +4,7 @@
 - [plan.md](plan.md), [02](phase-02-city-level.md), [03](phase-03-tower-level.md)
 
 ## Overview
-- Priority: P1. Status: partial (merged: tags `full-map`, `full-map-reviewed`, `qa-fixes`; open: QA m-6, m-7, m-8, p-1..p-4, p-9 and the author look/difficulty sign-off). Depends on 02 and 03.
+- Priority: P1. Status: partial (merged: tags `full-map`, `full-map-reviewed`, `qa-fixes`; open: QA p-9 and the author look/difficulty sign-off). Depends on 02 and 03.
 - Integrate both levels, prove the whole chain bridge → tower, refresh parity once, and get the author's sign-off on the look.
 
 ## Requirements
@@ -81,3 +81,5 @@ Later decisions on the open items:
   `src/ui/last-area-restore.ts`); device-only and per child, not in the save code.
 - m-8 (leaving a level midway keeps the coins and XP of the answers already given): the author
   decided on 2026-12-09 to keep this behaviour. No code change.
+- m-6 (stuck at the river) and p-1 to p-4 are fixed; p-9 (stars feel strict) is still open and
+  goes with the author's sign-off.
