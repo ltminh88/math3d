@@ -117,9 +117,9 @@
 }
 
 /* Narrow low phones (360x640): workshop and market compact like the very
-   low sheet — story and question at the 13px floor, no pad display — so the
-   tile, fence and clock questions fit without shrinking their pictures.
-   Wider or taller frames keep today's sizes. */
+   low sheet — story 16px, question 15px, the typed number still showing
+   on one 24px line — so the tile, fence and clock questions fit without
+   shrinking their pictures. Wider or taller frames keep today's sizes. */
 @media (max-height: 700px) and (max-width: 380px) and (max-aspect-ratio: 21 / 20) {
   .level-layer :is(.workshop-panel, .market-panel) {
     padding-block: 2px;

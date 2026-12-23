@@ -80,7 +80,10 @@
         width: auto;
       }
     }
-    /* The svg itself shrinks between the floor and the usual picture size. */
+    /* The svg itself shrinks to the floor. Only some pictures cap at the
+       usual size: the market clock and the length ladder keep the caps the
+       compact sheet set (190/140px and 100/90px by frame height), so those
+       two are not in the 150px list. */
     &
       :is(
         .market-scene svg,
@@ -92,24 +95,15 @@
       ) {
       flex: 0 1 auto;
       min-height: 72px;
+    }
+    & :is(.numberfort-scene svg, .workshop-svg, .kit-step-card__story svg) {
       max-height: 150px;
     }
-    /* The length ladder keeps the caps the compact sheet set before this
-       sheet existed: 100px on taller portrait frames, 90px on low ones
-       (375x667, 390x664), so its unit labels stay about 11px tall. The
-       market clock likewise keeps its regular 190px cap at 360x740. */
-    @media (min-height: 700px) and (max-height: 799px) {
+    /* On taller portrait frames the ladder may stand a little higher than
+       the compact cap; below 800px that cap (100/90px) stands. */
+    @media (min-height: 800px) {
       & .workshop-board .dialog-scene {
-        max-height: 100px;
-      }
-      & .market-scene.market-scene svg {
-        max-height: 190px;
-      }
-    }
-    @media (max-height: 699px) {
-      & .workshop-board .dialog-scene {
-        min-height: 90px;
-        max-height: 90px;
+        max-height: 112px;
       }
     }
     /* The workshop pad stands five keys to a row, display spanning three,
