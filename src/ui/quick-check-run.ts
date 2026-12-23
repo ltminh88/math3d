@@ -86,10 +86,10 @@ export function openQuickCheck(): void {
   renderItem();
 }
 
+// The dialog was closed with its X. Another one may be open by now: the check leaves it alone.
 const onDialogClosed = (): void => {
-  if (!run) return;
-  if (run.committed) destroyQuickCheckRun();
-  else void leaveRun();
+  void saveAnswered();
+  destroyQuickCheckRun();
 };
 
 const onAnswered = (outcome: QuestionOutcome): void => {
@@ -159,7 +159,7 @@ async function finishRun(): Promise<void> {
   showQuickCheckFinish(store);
 }
 
-async function leaveRun(): Promise<void> {
+async function saveAnswered(): Promise<void> {
   if (!run || run.committed) return;
   run.committed = true;
   const { batch, walk, store } = run;
@@ -171,6 +171,13 @@ async function leaveRun(): Promise<void> {
       pending: walk.unchecked().map((p) => p.id),
     }),
   );
+}
+
+async function leaveRun(): Promise<void> {
+  const left = run;
+  if (!left || left.committed) return;
+  await saveAnswered();
+  if (run !== left) return; // its X was pressed while the answers were being saved
   destroyQuickCheckRun();
   closeDialog();
 }
