@@ -101,15 +101,18 @@
 /* The smallest phones: with the button's words on one line, what a tile is worth took three. The
    keys of a single question give way too, four to a row: two shapes side by side need the width. */
 @media (max-height: 520px) and (max-width: 700px) {
-  .level-layer .workshop-panel:has(.workshop-tiles):has([data-steps="1"] .kit-step--number) {
+  .level-layer .workshop-panel:has(.workshop-tiles):has(.kit-step-card[data-steps="1"] .kit-step--number) {
     grid-template-columns: minmax(0, 1fr) 200px;
 
     & .kit-step-card .kit-pad {
       grid-template-columns: repeat(4, minmax(44px, 1fr));
     }
   }
+  .level-layer .workshop-tiles__tools {
+    column-gap: 4px;
+  }
   .level-layer .workshop-tiles__tools .workshop-place-row {
-    max-width: 84px;
+    max-width: 80px;
     padding: 2px 6px;
     line-height: 1.2;
   }
