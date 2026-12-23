@@ -5,7 +5,8 @@
 - The joystick is free. The practice buttons and the quest card lay on it, so a finger that wanted
   to walk opened a lesson. This matters most in the installed app, which always runs sideways on
   Android phones. The player card now stands beside the crown, the practice buttons share a row,
-  and the open quest card uses the width of the screen instead of its height.
+  and the open quest card uses the width of the screen instead of its height, with the practice
+  buttons beside it.
 - On the world map the title no longer covers the market on small phones.
 - Buttons, cards, title and map list stay beside a notch.
 
@@ -31,7 +32,19 @@
 - Held upright, the questions of all ten levels fit phones of 375 × 667 and more in Vietnamese. On
   an iPhone SE with Safari's bars (375 × 553) they never did: the workshop's picture lost its
   button and the forest scrolled by up to 81 px. Now a question that was just asked fits there too,
-  and a few with a hint and a remark open scroll by up to three lines.
+  and only the workshop still scrolls, by up to two lines while a hint is open.
+- On low phones held upright the field's plot stays in sight above the number pad and above the four
+  sums to choose from, turned or not, with every hint open and in the smaller view. On an iPhone SE
+  with Safari's bars the pad lay over the whole plot, so there was nothing left to count. After the
+  answer the sums and the button that turns the plot stay, because VLM asks to turn it. The forest's
+  friends are drawn up to twice as large there.
+- In the field VLM asks what the panel asks. Once the plot was planted the line on top still told how
+  to plant, and over "4 × ? = 12" it asked how many plants there are, so a child who answered that
+  was told it was wrong. The first round tells the story and asks its question in one breath.
+- The numbers a hint writes beside the field's rows stand before the plants and no longer lie on each
+  other. On phones held sideways a sum of the field no longer breaks over two lines.
+- Turned round by half a turn, a phone has its notch on the other side, and the forest and the city
+  move over at once.
 - Column sums keep their picture on phones, and the number typed in the city is always seen.
 - A number such as 10 000 no longer breaks over two lines in the garden and the number fort.
 - In the forest the friends, the counts, the baskets and the fruit pile stand in the part of the
@@ -45,8 +58,8 @@
   Now no label covers another, and all of them follow the street when a child zooms.
 - A house takes its parcel wherever it is tapped, on the door, the roof or the number. Only the
   ground before the door used to count. A parcel that slipped no longer answers by itself.
-- On the smallest streets a door is nearer than a finger may slip. A parcel dragged to a door there
-  counts all the same.
+- On the smallest streets a door is nearer than a finger may slip. A parcel dragged at least 22 px to
+  a door there counts all the same; a shorter way chooses the parcel, and a tap on the house sends it.
 - A parcel held over a house waits at its door with a ring around it. It used to vanish behind the
   house.
 - On a phone with a notch no house, window or friend stands under the notch.

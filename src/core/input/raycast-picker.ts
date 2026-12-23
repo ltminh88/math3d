@@ -23,6 +23,14 @@ export class RaycastPicker {
     this.pickables = [];
   }
 
+  /** The spot of the ground a pickable stands on, null when it is not registered. */
+  placeOf(id: string): GroundPoint | null {
+    const pickable = this.pickables.find((p) => p.id === id);
+    if (!pickable) return null;
+    const { x, z } = pickable.object.getWorldPosition(new Vector3());
+    return { x, z };
+  }
+
   /** Nearest pickable id under the NDC point, or null. */
   pick(ndc: { x: number; y: number }, camera: Camera): string | null {
     if (this.pickables.length === 0) return null;

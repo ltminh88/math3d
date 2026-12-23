@@ -39,6 +39,12 @@ export interface FieldRound {
   readonly options: readonly EquationOption[];
 }
 
+/** The question of a missing-factor round, plants per row first: "4 × ? = 12" for 3 rows of 4. */
+export const missingEquation = (round: FieldRound): string =>
+  round.missingFactor === round.rows
+    ? `${round.cols} × ? = ${round.total}`
+    : `? × ${round.rows} = ${round.total}`;
+
 export interface PlanRoundsInput {
   facts: readonly FactKey[];
   boxOf: (key: FactKey) => number;

@@ -40,6 +40,7 @@ import './math-panel-phone-upright-pictures.css';
 import './math-panel-phone-upright-plain.css';
 import './math-panel-phone-upright-low.css';
 import './math-panel-phone-upright-forest.css';
+import './math-panel-phone-upright-field.css';
 import './math-panel-landscape.css';
 import './math-panel-landscape-grid.css';
 import './math-panel-landscape-picture.css';

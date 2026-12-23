@@ -15,7 +15,8 @@ const READ_ONLY: Readonly<Record<string, WrongAnswerKey>> = {
 function misread(answer: number, dial: KilogramDial, told: unknown): WrongAnswerKey {
   const beside = printedBeside(dial);
   if (beside.includes(answer)) return 'kgPrintedNumber';
-  if (Math.abs(answer - dial.kg) === 1)
+  // Past the end of the dial there is no tick to have mistaken.
+  if (Math.abs(answer - dial.kg) === 1 && answer <= dial.max)
     return beside.length > 0 ? 'kgOneTickOff' : 'kgNumberBeside';
   return answer === told ? 'kgToldNotRead' : 'kgReadAgain';
 }

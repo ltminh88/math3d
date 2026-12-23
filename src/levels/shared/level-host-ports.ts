@@ -172,7 +172,15 @@ export function createLevelHostPorts(world: WorldPublicApi): LevelHostPorts {
       report();
       const observer = new ResizeObserver(report);
       observer.observe(canvas.parentElement ?? canvas);
-      return () => observer.disconnect();
+      // A phone turned by half a turn keeps its size, but the notch is on the other side then.
+      const sides = document.createElement('i');
+      sides.className = 'notch-sides';
+      document.body.append(sides);
+      observer.observe(sides);
+      return () => {
+        observer.disconnect();
+        sides.remove();
+      };
     },
     watchRedraw(onRedraw) {
       const canvas = world.renderer.domElement;

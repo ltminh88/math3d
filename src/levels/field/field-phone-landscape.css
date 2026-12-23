@@ -78,6 +78,12 @@
     padding-block: 11px;
   }
 
+  /* The rows lie close together here too, so the numbers beside them are as small as upright. */
+  .level-layer .field-label--skip {
+    padding: 0 8px;
+    font-size: 14px;
+  }
+
   /* A solved round is done with its keys and its instruction: their room goes to the way on. */
   .level-layer .field-panel:has(> .field-next:not([hidden])) :is(.kit-pad__key, .field-tip),
   .level-layer .field-panel:has(> .field-next:not([hidden])) .field-equations > .primary {

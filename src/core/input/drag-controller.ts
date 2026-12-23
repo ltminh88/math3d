@@ -1,6 +1,6 @@
 import type { Camera } from 'three';
 import { type DropZone, findTouchedZone } from './drop-zone';
-import type { InteractionEvent, Touched } from './interaction-types';
+import type { GroundPoint, InteractionEvent, Touched } from './interaction-types';
 import type { PointerEventInfo } from './pointer-input';
 import { projectToGlass, projectToGround, type RaycastPicker } from './raycast-picker';
 
@@ -11,6 +11,8 @@ import { projectToGlass, projectToGround, type RaycastPicker } from './raycast-p
 const SLIPPED_TAP_MAX_PX = 32;
 /** On a small screen a zone may be nearer than that. This share of the way to it is no slip. */
 const ARRIVED = 0.9;
+/** However near the zone is, a shorter way (CSS px) is always a slip. */
+const SHORTEST_DRAG_PX = 22;
 
 /**
  * Names the item or zone drawn under the pointer, null for neither. `dragging`: an item is in the
@@ -43,13 +45,15 @@ interface Press {
 
 interface Drag extends Press {
   itemId: string;
+  /** Where the item stood when the finger went down; null when it is not in the scene. */
+  home: GroundPoint | null;
   /** The finger has never been farther from its press than a slipped tap goes. */
   slipping: boolean;
 }
 
 type State =
   | { kind: 'idle' }
-  | ({ kind: 'pressed'; itemId: string | null } & Press)
+  | ({ kind: 'pressed'; itemId: string | null; home: GroundPoint | null } & Press)
   | ({ kind: 'dragging' } & Drag);
 
 /** Press -> (tap | drag). Pointer capture lives in PointerInput; pointercancel aborts the drag. */
@@ -91,15 +95,20 @@ export class DragController {
     return slipped ? null : zone;
   }
 
-  /** Whether the finger has come as far as `zone` on the way there from its press. */
-  private arrived(zone: DropZone, press: Press, { ndc }: PointerEventInfo): boolean {
+  /**
+   * Whether the finger has gone as far as the way from the item to `zone`. The way from the press
+   * would be no measure: a board of the item may hang right beside the zone.
+   */
+  private arrived(zone: DropZone, drag: Drag, info: PointerEventInfo): boolean {
+    if (Math.hypot(info.clientX - drag.x, info.clientY - drag.y) < SHORTEST_DRAG_PX) return false;
     const { camera, getPlaneY } = this.config;
     const center = projectToGlass(zone.center, camera, getPlaneY());
+    const from = drag.home ? projectToGlass(drag.home, camera, getPlaneY()) : drag.ndc;
     // NDC run from -1 to 1 both across and up a screen that is wider or higher.
     const { elements } = camera.projectionMatrix;
     const aspect = (elements[5] ?? 1) / (elements[0] ?? 1);
-    const way = { x: (center.x - press.ndc.x) * aspect, y: center.y - press.ndc.y };
-    const gone = { x: (ndc.x - press.ndc.x) * aspect, y: ndc.y - press.ndc.y };
+    const way = { x: (center.x - from.x) * aspect, y: center.y - from.y };
+    const gone = { x: (info.ndc.x - drag.ndc.x) * aspect, y: info.ndc.y - drag.ndc.y };
     return way.x * gone.x + way.y * gone.y >= ARRIVED * (way.x ** 2 + way.y ** 2);
   }
 
@@ -109,8 +118,9 @@ export class DragController {
     // What hangs in front of the items is touched before them.
     const hits = [touched.picture, picker.pick(info.ndc, camera)];
     const itemId = hits.find((id) => id !== null && canDrag(id)) ?? null;
+    const home = itemId === null ? null : picker.placeOf(itemId);
     const { clientX: x, clientY: y, ndc } = info;
-    this.state = { kind: 'pressed', itemId, x, y, ndc, touched };
+    this.state = { kind: 'pressed', itemId, home, x, y, ndc, touched };
   }
 
   private onMove(info: PointerEventInfo): void {

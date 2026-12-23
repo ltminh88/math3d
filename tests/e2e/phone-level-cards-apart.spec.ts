@@ -15,11 +15,9 @@ test.beforeEach(({ page: _page }, info) => {
 });
 
 const LEVELS = ['field', 'forest', 'city', 'tower', ...STEP_CARD_LEVELS];
-/** The first is an upright phone that shows two apps, the last two are a small and a wide phone held
- *  sideways with Safari's bars showing; large phones are over 900 px high when the game is opened
- *  from the home screen. */
+/** The last two are a small and a wide phone held sideways with Safari's bars showing; large phones
+ *  are over 900 px high when the game is opened from the home screen. */
 const FRAMES = [
-  { width: 320, height: 454 },
   { width: 360, height: 640 },
   { width: 375, height: 553 },
   { width: 390, height: 844 },
@@ -30,6 +28,9 @@ const FRAMES = [
   { width: 667, height: 331 },
   { width: 812, height: 325 },
 ];
+
+/** A small phone that shows two apps. That is too little for a panel, but the way out stays free. */
+const TWO_APPS = { width: 320, height: 454 };
 
 /** The cards an edge of the screen cuts off. */
 const cutOffCards = (page: Page, level: string): Promise<string[]> =>
@@ -54,6 +55,16 @@ const progressHangsLow = (page: Page, level: string): Promise<boolean> =>
     const leave = document.querySelector('.level-leave');
     if (!progress || !leave || innerWidth > innerHeight) return false;
     return progress.getBoundingClientRect().top >= leave.getBoundingClientRect().bottom;
+  }, level);
+
+const progressOnLeave = (page: Page, level: string): Promise<boolean> =>
+  page.evaluate((l) => {
+    const progress = document.querySelector(`.level-layer > .${l}-progress`);
+    const leave = document.querySelector('.level-leave');
+    if (!progress || !leave) return false;
+    const card = progress.getBoundingClientRect();
+    const button = leave.getBoundingClientRect();
+    return card.left < button.right && card.top < button.bottom && card.bottom > button.top;
   }, level);
 
 for (const lang of ['vi', 'en'])
@@ -82,6 +93,8 @@ for (const lang of ['vi', 'en'])
           wrong.push(`${where}: ${name} leaves the screen`);
         if (await progressHangsLow(page, level)) wrong.push(`${where}: progress card hangs low`);
       }
+      await page.setViewportSize(TWO_APPS);
+      if (await progressOnLeave(page, level)) wrong.push(`${level}: progress card on the way out`);
       await page.locator('.level-leave').click();
       await expect.poll(() => page.evaluate(() => window.__game?.levelRunning())).toBe(false);
     }

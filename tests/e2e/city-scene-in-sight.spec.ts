@@ -19,6 +19,7 @@ interface Frame {
 }
 const FRAMES: Record<string, Frame[]> = {
   'mobile-pixel': [
+    { width: 375, height: 553 },
     { width: 360, height: 640 },
     { width: 375, height: 667 },
     { width: 390, height: 844 },
@@ -67,6 +68,8 @@ async function openCity(page: Page): Promise<(frame: Frame) => Promise<void>> {
 
 /** Strips a notched screen reserves under the scene for its home bar (CSS px). */
 const HOME_BAR = 21;
+/** The cutout of an Android phone, which is reported on one side only (CSS px). */
+const NOTCH = 48;
 
 /** Everything of the scene that is cut off, under the notch or behind a card, and labels on each
  *  other. */
@@ -162,6 +165,29 @@ for (const [index, kind] of ['deliver', 'windows', 'reverse'].entries())
     await look('solved');
     expect(found).toEqual([]);
   });
+
+test('a phone turned by half a turn has its notch on the other side', async ({ page }) => {
+  test.skip(test.info().project.name !== 'mobile-pixel', 'phones only');
+  await page.setViewportSize({ width: 915, height: 412 });
+  const cdp = await page.context().newCDPSession(page);
+  const notch = (left: number, right: number) =>
+    cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { left, right } });
+  await notch(NOTCH, 0);
+  await openCity(page);
+  const firstHouse = () => page.evaluate(() => Math.round(window.__city?.point('house:0')?.x ?? 0));
+  // The street takes its place a moment after the cards, so it has to stand still first.
+  let before = Number.NaN;
+  await expect
+    .poll(async () => {
+      const last = before;
+      before = await firstHouse();
+      return before === last && (await hiddenParts(page)).length === 0;
+    })
+    .toBe(true);
+  await notch(0, NOTCH);
+  await expect.poll(async () => before - (await firstHouse())).toBeGreaterThan(NOTCH / 2);
+  await expect.poll(() => hiddenParts(page)).toEqual([]);
+});
 
 test('the numbers stay over their houses when the child zooms', async ({ page }) => {
   await openCity(page);

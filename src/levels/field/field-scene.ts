@@ -12,9 +12,10 @@ import { createFieldHud } from './field-hud';
 import { createMaterialCache } from './field-materials';
 import { createPlantingInput } from './field-planting-input';
 import { createProjectedLabels } from './field-projected-labels';
-import { createFieldStage, measureFieldViewport, plotBox } from './field-stage';
+import { createFieldStage, plotBox } from './field-stage';
 import { tf } from './field-strings';
 import { installFieldTestHook } from './field-test-hook';
+import { measureFieldViewport } from './field-viewport';
 import { isPlanted, moveFocus } from './planting-grid';
 import { CELL, createGridView } from './planting-grid-view';
 
@@ -70,12 +71,17 @@ export function start(ctx: LevelContext): LevelSession {
   const view = createGridView(material, ctx.reducedMotion);
   stage.scene.add(diorama.group, view.group);
   const interaction = ctx.input.createInteraction(stage.camera);
+  /** The canvas, where the panel under the plot begins on it, and the framed half-sizes. */
+  const { clientWidth: width, clientHeight: height } = ctx.canvas;
+  const size = { width, height, floor: height, x: 0, z: 0 };
+  const placeLabels = () => labels.place(stage.camera, size.width, size.height, size.floor);
   // Phase 25b: pinch + wheel + +/− buttons zoom the camera around the fitted distance.
   // A pinch that starts mid-drag cancels the drag, so it can never plant by accident.
   const zoomHandle = attachLevelZoom(ctx.canvas, {
     container: ctx.ui,
     onFactor: (factor) => {
       stage.setZoomFactor(factor);
+      placeLabels();
       ctx.ui.dataset.zoomFactor = String(factor);
     },
     onPinchStart: () => interaction.cancelDrag(),
@@ -96,14 +102,14 @@ export function start(ctx: LevelContext): LevelSession {
   });
   const fieldGame = createFieldGame({ ctx, view, hud, labels, diorama, planting });
   game = fieldGame;
-  const size = { width: ctx.canvas.clientWidth, height: ctx.canvas.clientHeight, x: 0, z: 0 };
   const frame = (width: number, height: number) => {
     size.width = width;
     size.height = height;
     const viewport = measureFieldViewport(ctx.canvas, hud, width, height);
+    size.floor = height - viewport.bottom;
     if (size.x < 0) stage.fit(viewport, CELEBRATION_BOX, false);
     else stage.fit(viewport, plotBox(size.x, size.z), true);
-    labels.place(stage.camera, width, height);
+    placeLabels();
   };
   // The HUD grows and shrinks (pad, hints, speech length): frame the plot in what it leaves free.
   const hudResize = new ResizeObserver(() => frame(size.width, size.height));
@@ -136,7 +142,7 @@ export function start(ctx: LevelContext): LevelSession {
       }
       view.update(dt);
       diorama.update(dt);
-      if (wasAnimating && !view.animating) labels.place(stage.camera, size.width, size.height);
+      if (wasAnimating && !view.animating) placeLabels();
       wasAnimating = view.animating;
       frames += 1;
       if (TRACK_DRAW_CALLS && frames > 2) {
