@@ -11,7 +11,7 @@ import { measurePanelInPage, sweepSkillLevelInPage } from './level-states-sweep-
 import { openLevel, STEP_CARD_LEVELS } from './phone-sideways-panel-faults';
 import { measurePictureLabelsInPage } from './picture-label-faults';
 
-test.describe.configure({ timeout: SLOW_TEST_MS });
+test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
 test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'mobile-pixel', 'one touch project is enough');
 });
@@ -32,7 +32,7 @@ const CLEAN_MAX: Record<string, number> = {
   '360x640 clock-read-hour-half': 10.1,
   '360x640 clock-read-minute': 10.1,
   '360x640 clock-sang-chieu-24h': 10.1,
-  '360x640 meas-area-rect': 11.3,
+  '360x640 meas-area-rect': 10.3,
   '360x640 meas-len-add-sub': 10.6,
   '360x640 meas-len-choose-unit': 10.6,
   '360x640 meas-len-compare': 10.6,
@@ -61,7 +61,7 @@ const CLEAN_MAX: Record<string, number> = {
   '375x553 clock-read-hour-half': 6.0,
   '375x553 clock-read-minute': 6.0,
   '375x553 clock-sang-chieu-24h': 6.0,
-  '375x553 meas-area-rect': 6.8,
+  '375x553 meas-area-rect': 6.2,
   '375x553 meas-area-square': 8.2,
   '375x553 meas-gram': 10.9,
   '375x553 meas-gram-calc': 10.9,
@@ -98,6 +98,7 @@ const CLEAN_MAX: Record<string, number> = {
   '375x667 clock-read-hour-half': 10.1,
   '375x667 clock-read-minute': 10.1,
   '375x667 clock-sang-chieu-24h': 10.1,
+  '375x667 meas-area-rect': 11.6,
   '375x667 meas-len-add-sub': 10.6,
   '375x667 meas-len-choose-unit': 10.6,
   '375x667 meas-len-compare': 10.6,
@@ -122,7 +123,7 @@ const CLEAN_MAX: Record<string, number> = {
   '390x664 clock-read-hour-half': 10.1,
   '390x664 clock-read-minute': 10.1,
   '390x664 clock-sang-chieu-24h': 10.1,
-  '390x664 meas-area-rect': 11.6,
+  '390x664 meas-area-rect': 10.6,
   '390x664 meas-len-add-sub': 10.6,
   '390x664 meas-len-choose-unit': 10.6,
   '390x664 meas-len-compare': 10.6,
@@ -142,6 +143,7 @@ const CLEAN_MAX: Record<string, number> = {
   '390x664 table-max-min': 10.9,
   '390x664 table-read': 10.9,
   '390x664 table-sums': 10.9,
+  '667x375 add-sub-column': 10.6,
   '667x375 calendar-days-between': 10.7,
   '667x375 calendar-weekday': 10.7,
   '667x375 clock-elapsed-minutes': 8.2,

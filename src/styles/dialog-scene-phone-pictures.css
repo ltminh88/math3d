@@ -59,6 +59,10 @@
   .level-layer svg.dialog-scene--column-calc .ds-label.ds-digit {
     font-size: 28px;
   }
+  .level-layer svg.dialog-scene--column-calc .ds-label.ds-digit--mark {
+    font-size: 18px;
+    transform: translateY(-6px);
+  }
   .level-layer svg.dialog-scene--dice .ds-label {
     font-size: 20px;
   }
@@ -159,6 +163,10 @@
   }
   .level-layer svg.dialog-scene--column-calc .ds-label.ds-digit {
     font-size: 26px;
+  }
+  .level-layer svg.dialog-scene--column-calc .ds-label.ds-digit--mark {
+    font-size: 17px;
+    transform: translateY(-6px);
   }
   .level-layer svg.dialog-scene--dice .ds-label {
     font-size: 18px;
