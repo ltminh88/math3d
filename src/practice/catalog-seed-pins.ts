@@ -110,6 +110,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'meas-ml-calc': 'f6a8f7fe',
   'meas-temperature-compare': '9bfb921e',
   'meas-area-equal': '6c2906d0',
+  'meas-kg-read': '1e3376e5', // new skill: whole kilograms on a dial scale
   'num-read-write-1000': 'f319fda4',
   'num-place-value-1000': '75a36604',
   'num-neighbors-1000': 'b503aad9',

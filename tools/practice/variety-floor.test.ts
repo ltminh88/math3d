@@ -63,7 +63,7 @@ describe('math variety floor: 2 situations and 60 distinct questions per skill Ã
   }, 120000);
 
   it('measures every math skill at every tier', () => {
-    expect(cells.length).toBe(161 * TIERS.length);
+    expect(cells.length).toBe(162 * TIERS.length);
   });
 
   it('every skill Ã— tier outside both lists meets the floor', () => {

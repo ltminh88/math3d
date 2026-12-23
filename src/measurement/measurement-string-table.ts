@@ -1,6 +1,7 @@
 // Texts of measurement items for 7-9 year olds (vi source, KNTT terms; en mirror). Keys not found
 // here (numbers with units, unit names, letters) come from geometry-strings.ts.
 import { defineStrings } from '../i18n/i18n';
+import { KILOGRAM_SCALE_EN, KILOGRAM_SCALE_VI } from './kilogram-scale-strings';
 import { LENGTH_EN, LENGTH_VI } from './length-strings';
 import { massVolumeFormatStrings } from './mass-volume-format-strings';
 import { MEASUREMENT_EXTRA_EN, MEASUREMENT_EXTRA_VI } from './measurement-strings-extra';
@@ -97,6 +98,7 @@ const vi = {
   // Math plan Phase 4 mass/volume forms (mass-volume-format-strings.ts).
   ...massVolumeFormatStrings.vi,
   ...MEASUREMENT_EXTRA_VI,
+  ...KILOGRAM_SCALE_VI,
 };
 
 const en: Record<keyof typeof vi, string> = {
@@ -185,6 +187,7 @@ const en: Record<keyof typeof vi, string> = {
   // Math plan Phase 4 mass/volume forms (mass-volume-format-strings.ts).
   ...massVolumeFormatStrings.en,
   ...MEASUREMENT_EXTRA_EN,
+  ...KILOGRAM_SCALE_EN,
 };
 
 export const measurementStrings = defineStrings('measurement', { vi, en });

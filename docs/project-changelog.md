@@ -1,5 +1,25 @@
 # Project changelog
 
+## 2026-12-23 — The walking world on phones held sideways
+
+- The joystick is free. The practice buttons and the quest card lay on it, so a finger that wanted
+  to walk opened a lesson. This matters most in the installed app, which always runs sideways on
+  Android phones. The player card now stands beside the crown, the practice buttons share a row,
+  and the open quest card uses the width of the screen instead of its height.
+- On the world map the title no longer covers the market on small phones.
+- Buttons, cards, title and map list stay beside a notch.
+
+## 2026-12-23 — Lesson 7 reads kilograms off a scale
+
+- New question in lesson 7, and in lessons 8 and 44, which ask again what lesson 7 asks: a cat, a
+  watermelon or a suitcase stands on a scale and the child reads the needle. At first every number
+  is printed. Later the needle stands between two printed numbers, or a second weight has to be
+  taken away from the reading. This closes the follow-up of 2026-12-05.
+- Lessons and daily practice ask it, the workshop does not. It does not count for a lesson's stars,
+  so a child who has finished lesson 7, 8 or 44 keeps the stars.
+- Machine-doable coverage of the maths book is 488 of 490 uses. Building numbers from digit cards
+  in lesson 46 and one small ordering question in lesson 1 stay open.
+
 ## 2026-12-23 — Maths levels fit phones held sideways, Forest and City stay in sight
 
 - On a phone held sideways the questions of the garden, cave, market, number fort, valley and
@@ -8,7 +28,12 @@
   a hint and a remark open still scroll by up to 24 px.
 - The workshop's tile boards are a picture that fits the phone, with squares of about 15 px on the
   smallest phone held sideways and 20 px or more upright. iPads keep squares of 44 px.
+- Held upright, the questions of all ten levels fit phones of 375 × 667 and more in Vietnamese. On
+  an iPhone SE with Safari's bars (375 × 553) they never did: the workshop's picture lost its
+  button and the forest scrolled by up to 81 px. Now a question that was just asked fits there too,
+  and a few with a hint and a remark open scroll by up to three lines.
 - Column sums keep their picture on phones, and the number typed in the city is always seen.
+- A number such as 10 000 no longer breaks over two lines in the garden and the number fort.
 - In the forest the friends, the counts, the baskets and the fruit pile stand in the part of the
   screen the cards leave free, on phones, on iPads and in low laptop windows. Held sideways the
   panel used to cover all of it, and on iPads with Safari's bars the line on top hid the friends.
@@ -20,6 +45,11 @@
   Now no label covers another, and all of them follow the street when a child zooms.
 - A house takes its parcel wherever it is tapped, on the door, the roof or the number. Only the
   ground before the door used to count. A parcel that slipped no longer answers by itself.
+- On the smallest streets a door is nearer than a finger may slip. A parcel dragged to a door there
+  counts all the same.
+- A parcel held over a house waits at its door with a ring around it. It used to vanish behind the
+  house.
+- On a phone with a notch no house, window or friend stands under the notch.
 - A tap that slips up to 32 px on the glass still counts in the field, the forest and the city.
   From 10 px on it used to do nothing, or to put a parcel back without choosing it.
 - A fruit or a parcel moved by hand is no longer the chosen one. After a tap on it and a real drag

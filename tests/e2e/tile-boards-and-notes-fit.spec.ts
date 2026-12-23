@@ -46,6 +46,7 @@ function scrollMeasure(level: string): SweepMeasure {
     flatPictures: 0,
     overlaps: 0,
     brokenAnswers: 0,
+    escapedPictureParts: 0,
   };
 }
 

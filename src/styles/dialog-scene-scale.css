@@ -1,0 +1,36 @@
+/* The dial scale of the kilogram questions (workshop-dial-scale-view.ts). The pan and the metal
+   come from dialog-scene.css; the things on the pan bring their own colours. */
+
+.daily-scene .ws-dial-face {
+  fill: #fffdf8;
+  stroke: #8f97a3;
+  stroke-width: 3;
+}
+
+.daily-scene .ws-dial-tick {
+  stroke: #5a4632;
+  stroke-width: 1.8;
+}
+
+.daily-scene .ws-dial-tick--numbered {
+  stroke-width: 3;
+}
+
+/* The numbers are what the child reads, not captions, so they are larger than the names of the
+   other pictures. */
+.daily-scene .ws-dial-number,
+.daily-scene .ws-dial-unit {
+  font-size: 17px;
+}
+
+/* The outline gives the point some width; without it the needle fades out before its tick. */
+.daily-scene .ws-dial-needle {
+  fill: #d93a1c;
+  stroke: #d93a1c;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.daily-scene .ws-dial-hub {
+  fill: #5a4632;
+}

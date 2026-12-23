@@ -39,6 +39,8 @@ export type Misconception =
   | 'perimeter-not-area'
   | 'area-not-perimeter'
   | 'wrong-unit'
+  | 'printed-number'
+  | 'added-not-subtracted'
   // Fractions (src/fractions)
   | 'unequal-parts'
   | 'wrong-denominator'

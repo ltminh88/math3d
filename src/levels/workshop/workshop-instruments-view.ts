@@ -5,6 +5,7 @@
 // stay ~4 px and readable.
 import type { GeoScene } from '../../geometry/geo-scene-types';
 import { formatNumber } from '../../numbers/numbers-format';
+import { dialScaleSvg } from './workshop-dial-scale-view';
 import { label, svgEl, svgRoot } from './workshop-shape-svg';
 import type { WorkshopStrings } from './workshop-strings';
 
@@ -54,6 +55,8 @@ export function createBalanceView(
   itemName: string,
   ws: WorkshopStrings,
 ): HTMLElement {
+  if (scene.dial)
+    return wrap('workshop-balance', dialScaleSvg(scene.dial, scene.item, itemName, ws('board')));
   // Both drawings fill their frame: the height is capped on phones, so empty
   // space above the beam only makes the numbers on the weights smaller.
   if (scene.platform) {
