@@ -47,18 +47,21 @@
       min-height: 97px;
     }
     & .workshop-board-host:has(.workshop-fence) {
-      min-height: 135px;
+      min-height: 126px;
     }
-    & :is(.workshop-board, .workshop-fence) {
+    & .workshop-board {
       min-height: 0;
     }
-    & .workshop-fence {
+    /* Named twice: the :has() in the list of pictures above makes that rule stronger. */
+    & .workshop-fence.workshop-fence {
       display: grid;
+      min-height: 0;
       grid-template-columns: 1fr auto;
       grid-template-rows: minmax(72px, 1fr) auto;
       align-items: center;
       & .workshop-svg {
         grid-column: 1 / -1;
+        align-self: stretch;
       }
       & :is(.workshop-walk, .workshop-walk-next) {
         grid-row: 2;
