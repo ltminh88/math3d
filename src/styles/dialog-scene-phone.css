@@ -131,3 +131,13 @@
 @media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
   .level-layer .workshop-ruler svg .ws-label { font-size: 23px; }
 }
+@media (max-height: 430px) {
+  .level-layer .workshop-thermometers svg .ws-label { font-size: 31px; }
+  .level-layer .workshop-thermometers svg .ws-place-label { letter-spacing: -4px; }
+  .level-layer .workshop-thermometers svg .ws-label--minor { display: none; }
+}
+@media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
+  .level-layer .workshop-thermometers svg .ws-label { font-size: 28px; }
+  .level-layer .workshop-thermometers svg .ws-place-label { letter-spacing: -2px; }
+  .level-layer .workshop-thermometers svg .ws-label--minor { display: none; }
+}
