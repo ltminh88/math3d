@@ -110,8 +110,10 @@ jobs:
           retention-days: 14
 
   # Safari's own engine, the one the children's iPads use, for the few specs named
-  # `*-in-safari`: some style rules that Chrome follows are missed there, and no other job can
-  # show it. Five minutes, started beside `build`, so a run does not take longer.
+  # `*-in-safari`: it lays some things out in another way than Chrome, and no other job can show
+  # it. Version 26.0 on purpose: newer ones no longer have the faults the specs look for, but an
+  # iPad keeps them until it is updated. Playwright 1.55.1 brings 26.0. Five minutes, started
+  # beside `build`, so a run does not take longer.
   safari:
     runs-on: ubuntu-latest
     if: ${{ github.event_name != 'push' }}
@@ -123,6 +125,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm install --no-save --no-audit --no-fund @playwright/test@1.55.1
       - run: npx playwright install --with-deps webkit
       - run: npm run test:e2e -- --project=ipad-safari
       - uses: actions/upload-artifact@v4

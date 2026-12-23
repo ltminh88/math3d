@@ -1,6 +1,6 @@
-// The practice dialog in Safari's engine, the one the children's iPads use. Chrome follows some
-// style rules that Safari does not, so a dialog can fit in every other spec and still scroll on
-// an iPad: it once kept the layout of the first question for the whole lesson.
+// The practice dialog in Safari's engine, the one the children's iPads use. Safari 26 does not
+// look again at some style rules that Chrome follows, so a dialog can fit in every other spec and
+// still scroll on an iPad: it once kept the layout of the first question for the whole lesson.
 import { type Page, test } from '@playwright/test';
 import type { PlannedStep } from '../../src/levels/shared/planned-steps';
 import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
