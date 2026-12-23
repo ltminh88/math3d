@@ -6,16 +6,25 @@ export interface PinnedLabel {
   readonly text: string;
   readonly at: Vector3;
   readonly className?: string;
-  /** `top`: the label hangs below its point (the equation under the plot, never over cells). */
-  readonly anchor?: 'center' | 'top';
+  /**
+   * `top`: the label hangs below its point (the equation under the plot, never over cells);
+   * `right`: it ends at its point (the number of a row, before its stake and its plants).
+   */
+  readonly anchor?: 'center' | 'top' | 'right';
 }
 
 export interface ProjectedLabels {
   set(labels: readonly PinnedLabel[]): void;
-  /** Re-projects every label (call after resize, layout or camera changes). */
-  place(camera: Camera, width: number, height: number): void;
+  /**
+   * Re-projects every label (call after resize, layout or camera changes). `floor` is where the
+   * panel under the plot begins: a label whose digits it reaches is left out.
+   */
+  place(camera: Camera, width: number, height: number, floor?: number): void;
   hide(hidden: boolean): void;
 }
+
+/** Down to which part of a label its digits reach; below them there is only its padding. */
+const DIGITS_END = 0.7;
 
 export function createProjectedLabels(parent: HTMLElement): ProjectedLabels {
   const layer = document.createElement('div');
@@ -23,10 +32,10 @@ export function createProjectedLabels(parent: HTMLElement): ProjectedLabels {
   layer.setAttribute('aria-hidden', 'true');
   parent.prepend(layer);
   let current: { label: PinnedLabel; node: HTMLElement }[] = [];
-  let last: { camera: Camera; width: number; height: number } | null = null;
+  let last: { camera: Camera; width: number; height: number; floor: number } | null = null;
 
-  const place = (camera: Camera, width: number, height: number): void => {
-    last = { camera, width, height };
+  const place = (camera: Camera, width: number, height: number, floor = height): void => {
+    last = { camera, width, height, floor };
     camera.updateMatrixWorld();
     const spots = current.map(({ label, node }) => {
       const p = label.at.clone().project(camera);
@@ -35,14 +44,19 @@ export function createProjectedLabels(parent: HTMLElement): ProjectedLabels {
     });
     const sizes = current.map(({ node }) => ({ wide: node.offsetWidth, high: node.offsetHeight }));
     const widest = Math.max(0, ...sizes.map(({ wide }) => wide));
+    const highest = Math.max(0, ...sizes.map(({ high }) => high));
+    const closest = Math.min(...spots.slice(1).map(({ y }, i) => y - (spots[i]?.y ?? 0)));
+    // Rows drawn closer together than their numbers are high: the numbers take turns in as many
+    // columns as that needs, as far as the screen goes.
+    const columns = Math.max(1, Math.ceil(highest / closest));
     for (const [i, { label, node }] of current.entries()) {
-      const [spot, size, above] = [spots[i], sizes[i], spots[i - 1]];
+      const [spot, size] = [spots[i], sizes[i]];
       if (!spot || !size) continue;
-      // Rows drawn closer together than their numbers are high: every other number steps aside,
-      // as far as the screen goes.
-      const crowded = i % 2 === 1 && above !== undefined && spot.y - above.y < size.high;
-      const room = Math.max(0, spot.x - size.wide / 2);
-      const x = spot.x - (crowded ? Math.min(widest + 2, room) : 0);
+      const middle = spot.x - (label.anchor === 'right' ? size.wide / 2 : 0);
+      const room = Math.max(0, middle - size.wide / 2);
+      const x = middle - Math.min((i % columns) * (widest + 2), room);
+      const top = spot.y - (label.anchor === 'top' ? 0 : size.high / 2);
+      if (top + size.high * DIGITS_END > floor) node.hidden = true;
       node.style.transform = `translate(${x}px, ${spot.y}px) translate(-50%, ${label.anchor === 'top' ? '0' : '-50%'})`;
     }
   };
@@ -57,7 +71,7 @@ export function createProjectedLabels(parent: HTMLElement): ProjectedLabels {
         layer.append(node);
         return { label, node };
       });
-      if (last) place(last.camera, last.width, last.height);
+      if (last) place(last.camera, last.width, last.height, last.floor);
     },
     place,
     hide(hidden) {
