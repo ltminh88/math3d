@@ -191,3 +191,35 @@
   border: 2px solid #9c5a3c;
   background: #e8a25b;
 }
+/* Two shapes stand side by side when they fit (the panel widens for a pair on
+   iPad and desktop); the unit line and "place a row" share one row under the
+   grids, in one wrapper the landscape layout can move as a cluster. */
+.workshop-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px 18px;
+}
+.workshop-tiles__shape {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.workshop-tiles__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 12px;
+  width: 100%;
+  margin-top: 4px;
+}
+.workshop-tiles__tools .workshop-unit {
+  margin: 0;
+}
+.workshop-tiles__tools .workshop-place-row {
+  width: auto;
+  min-height: 44px;
+  padding: 6px 16px;
+}

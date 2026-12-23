@@ -1,5 +1,24 @@
 # Project changelog
 
+## 2026-12-23 — Daily practice and lessons fit iPads and iPhones in Safari
+
+- In Safari the practice dialog kept the layout of an earlier moment, so from the second
+  question on it scrolled, up to 263 px on an iPad. Its compact layouts now follow what is on
+  screen.
+- A question's picture takes all the room the dialog has left, in every state, instead of a
+  fixed share of the screen. Nothing offers a hint that is already open.
+- Questions asked in words fit iPads held sideways and low phones without scrolling, also
+  after a wrong answer with every hint open.
+- The tick of a finished step always stands beside its answer, and steps keep their numbers.
+- Names of points, lengths of edges and thermometer names no longer lie on a line or outside
+  the picture.
+- Every lesson name is shown whole on phones: 6 of 81 were cut in Vietnamese, 30 in English.
+- Questions about area, perimeter, solids, months and number-line jumps say exactly what is
+  asked; a swapped "3 dm 40 cm" gets its own explanation.
+- Hints and wrong-answer notes speak about the step being asked: no carry is blamed in a
+  column without one, no other column is named than the one asked, the third hint adds
+  something to the second, and the note about the hour hand is true at every minute.
+
 ## 2026-12-23 — Coloured answer buttons, complete questions, readable cards
 
 - Answer buttons and number keys in daily practice, lessons and challenges look like the
