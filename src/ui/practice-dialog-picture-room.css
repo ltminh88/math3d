@@ -4,12 +4,8 @@
    a third of the dialog to spare, and an iPad kept its tall picture while the number pad
    of a five-digit sum hung 340 px below the edge. The picture now opens at --picture-most
    and gives way as the steps, hint and feedback need room; the dialog scrolls only once
-   the picture is down to --picture-least. Imported before practice-dialog-scene.css,
-   which sets both sizes per frame. */
-#dialog-content {
-  --picture-most: 40vh;
-  --picture-least: 150px;
-}
+   the picture is down to --picture-least. practice-dialog-scene.css sets both per frame;
+   the sizes written here hold where it does not. */
 
 /* The words of the question stand right under their picture (daily-item-picture.ts), at the
    size of the steps. */
@@ -38,11 +34,11 @@
   #dialog-content > .daily-scene > svg.dialog-scene {
     flex: 0 1 auto;
     min-height: min(
-      var(--picture-least),
+      var(--picture-least, 150px),
       var(--picture-height-per-width, 1) *
       min(490px, 100vw - 82px)
     );
-    max-height: var(--picture-most);
+    max-height: var(--picture-most, 40vh);
   }
   #dialog-content > .daily-scene > .kit-step-card__story {
     flex: none;
