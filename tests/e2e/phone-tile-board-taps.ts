@@ -6,9 +6,15 @@ import { openLevel } from './phone-sideways-panel-faults';
 
 const TWO_SHAPES = 'meas-area-equal';
 
+/** The smallest tile: 13 px on the lowest phone held sideways, 20 px on every phone held upright. */
+const leastTile = (page: Page): number => {
+  const { width, height } = page.viewportSize() ?? { width: 0, height: 0 };
+  return width > height ? 13 : 20;
+};
+
 /** Width of one tile in each shape, and how much of the board lies outside the panel. */
 function look(page: Page) {
-  return page.locator('.workshop-panel').evaluate((panel) => {
+  return page.locator('.workshop-panel').evaluate((panel, least) => {
     const frame = panel.getBoundingClientRect();
     const pictures = [...panel.querySelectorAll('.workshop-tile-picture')];
     const tiles = pictures.map((p) => [...p.querySelectorAll('.ws-tile')]);
@@ -22,9 +28,9 @@ function look(page: Page) {
           b.top < frame.top ||
           b.bottom > frame.bottom,
       ).length,
-      small: boxes.filter((b) => b.width < 13).length,
+      small: boxes.filter((b) => b.width < least).length,
     };
-  });
+  }, leastTile(page));
 }
 
 export async function layTilesOnAPhone(page: Page): Promise<void> {
@@ -48,8 +54,10 @@ export async function layTilesOnAPhone(page: Page): Promise<void> {
   await tile.tap();
   await expect(laid).toHaveCount(0);
 
-  // The button lays a row of the first shape.
-  await page.locator('.workshop-place-row').tap();
+  // The button, large enough for a finger, lays a row of the first shape.
+  const row = page.locator('.workshop-place-row');
+  expect((await row.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  await row.tap();
   await expect(laid).not.toHaveCount(0);
   expect(await laid.count()).toBe(await placed());
 }

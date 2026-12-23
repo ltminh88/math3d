@@ -14,6 +14,8 @@ test.beforeEach(({ page: _page }, info) => {
 for (const frame of [
   { width: 667, height: 375 },
   { width: 740, height: 360 },
+  { width: 360, height: 640 },
+  { width: 390, height: 844 },
 ])
   test(`two shapes to tile at ${frame.width}x${frame.height}: whole, in one scale, tile by tile`, async ({
     page,

@@ -1,0 +1,178 @@
+@media (max-height: 1000px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    :is(
+      .field-panel,
+      .forest-panel,
+      .city-panel,
+      .tower-panel,
+      .garden-panel,
+      .valley-panel,
+      .workshop-panel,
+      .cave-panel,
+      .market-panel,
+      .numberfort-panel
+    ) {
+    display: flex;
+    flex-flow: column;
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    max-height: calc(100% - 132px);
+    padding-block: 6px;
+    & > * {
+      flex: none;
+    }
+    &
+      :is(
+        .market-scene,
+        .numberfort-scene,
+        .workshop-board,
+        .workshop-fence,
+        .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene),
+        :is(.workshop-area, .workshop-thermometers)
+      ) {
+      flex: 0 1 auto;
+      display: flex;
+      flex-flow: column;
+      min-height: 72px;
+    }
+    & :is(.market-scene.market-scene, .numberfort-scene.numberfort-scene):not(:has(svg)) {
+      min-height: 0;
+    }
+    & .workshop-board {
+      padding: 0;
+    }
+    & .workshop-board-host:has(.workshop-area, .workshop-thermometers) {
+      min-height: 97px;
+    }
+    & .workshop-board-host:has(.workshop-fence) {
+      min-height: 135px;
+    }
+    & :is(.workshop-board, .workshop-fence) {
+      min-height: 0;
+    }
+    & .workshop-fence {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: minmax(72px, 1fr) auto;
+      align-items: center;
+      & .workshop-svg {
+        grid-column: 1 / -1;
+      }
+      & :is(.workshop-walk, .workshop-walk-next) {
+        grid-row: 2;
+      }
+      & .workshop-walk {
+        grid-column: 1;
+        margin: 0;
+      }
+      & .workshop-walk-next {
+        grid-column: 2;
+        width: auto;
+      }
+    }
+    &
+      :is(
+        .market-scene svg,
+        .numberfort-scene svg,
+        .workshop-svg,
+        .workshop-board .dialog-scene,
+        .kit-step-card__story svg
+      ) {
+      flex: 0 1 auto;
+      min-height: 72px;
+      max-height: 150px;
+    }
+    & .workshop-board .dialog-scene {
+      max-height: 112px;
+    }
+    &
+      :is(
+        .workshop-place-row:disabled,
+        [class*="hint-button"]:disabled,
+        [class$="-dots"],
+        .cave-crystals,
+        .market-rounds,
+        .numberfort-rounds,
+        .tower-floors,
+        .valley-stones,
+        .field-eyebrow
+      ) {
+      display: none;
+    }
+    & button {
+      min-height: 44px;
+    }
+    & :is(.workshop-card-host, .market-card, .garden-card, .cave-card, .valley-card) {
+      margin-top: 2px;
+    }
+    & :is(.kit-step-card, .kit-step-card__steps) {
+      gap: 4px;
+    }
+    & :is(.kit-pad, .kit-multi--short, .kit-choices, .kit-verdict, .kit-multi) {
+      gap: 4px;
+    }
+    & :is(.kit-choices, .kit-verdict, .kit-multi) button {
+      padding-block: 4px;
+    }
+    & .kit-multi--short .kit-multi__option {
+      padding: 6px 10px;
+    }
+    & .kit-pad__display {
+      min-height: 30px;
+      line-height: 30px;
+    }
+    & :is(.kit-step__prompt, .kit-step-card__story) {
+      margin-bottom: 2px;
+      line-height: 1.3;
+    }
+    & .workshop-card-host .kit-pad {
+      grid-template-columns: repeat(5, minmax(44px, 1fr));
+      max-width: none;
+    }
+    & .workshop-card-host .kit-pad__display {
+      grid-column: span 3;
+    }
+    & :is(.workshop-unit, .workshop-walk) {
+      margin-block: 2px;
+    }
+    & .workshop-walk-next {
+      min-height: 44px;
+      padding-inline: 8px;
+    }
+    & .workshop-walk {
+      font-size: 13px;
+      line-height: 1.25;
+    }
+    & .kit-step--done {
+      font-size: 14px;
+      line-height: 1.3;
+    }
+    & .kit-step--done .kit-step__prompt {
+      display: none;
+    }
+    & .kit-clock-setter {
+      gap: 8px;
+    }
+    & .kit-clock-setter__face {
+      width: min(170px, 100%);
+    }
+    & :is(.hint-area, .feedback) {
+      margin-block: 0;
+      padding-block: 2px;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+  }
+  @media (max-height: 760px) {
+    .level-layer :is(.workshop-station, .market-stage, .garden-kind, .cave-format) {
+      display: none;
+    }
+  }
+  @media (pointer: coarse) {
+    .level-layer [class$="-keys"] {
+      display: none;
+    }
+  }
+}
