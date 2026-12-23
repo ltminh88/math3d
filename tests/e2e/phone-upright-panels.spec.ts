@@ -36,7 +36,8 @@ const SCROLL_ROOM: Record<string, number> = {
 
 /** The fence round on the smallest phone: with two hints open it scrolls by up to a line, one line
  *  more on Linux, rather than getting a smaller picture. */
-const FENCE_ON_SMALLEST = /^360x640 meas-perimeter-rect .* (1?[0-9]|2[0-4])\/0 px out of sight$/;
+const FENCE_ON_SMALLEST =
+  /^360x640 meas-perimeter-rect \S+ \S+ hint2-\S+: (1?[0-9]|2[0-4])\/0 px out of sight$/;
 
 for (const level of STEP_CARD_LEVELS)
   test(`${level}: no question leaves the panel on a phone held upright`, async ({ page }) => {

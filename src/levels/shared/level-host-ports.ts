@@ -140,7 +140,10 @@ function openLevelRun(
             : {},
         ).filter((id): id is string => typeof id === 'string'),
       },
-      firstCompletion: !((store.getSnapshot().levelProgress[definition.id]?.completedAt ?? 0) > 0),
+      // Only stage 1 completes a level; a workbook's later stage can come first and pays no bonus.
+      firstCompletion: !(
+        stage > 1 || (store.getSnapshot().levelProgress[definition.id]?.completedAt ?? 0) > 0
+      ),
     },
     close(result) {
       if (closed) return;

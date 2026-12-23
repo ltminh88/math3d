@@ -85,7 +85,10 @@ function start(ctx: LevelContext): LevelSession {
     labels,
     {
       onTableChanged(snap) {
-        if (snap) zoom.reset();
+        if (snap) {
+          zoom.reset();
+          interaction.forgetChoice();
+        }
         const active = c.interactive;
         interaction.setPickables(active ? table.props.pickables() : []);
         interaction.setZones(active ? table.zones(c.sharing) : []);

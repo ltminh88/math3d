@@ -1,6 +1,18 @@
 /* City on phones held sideways: the question and what is said about it on the left, the answers on
    the right. The dock is in math-panel-landscape.css. */
 @media (max-height: 520px) and (max-width: 1000px) {
+  /* The street has the room left of the panel, 268 px on the narrowest phones. The zoom buttons
+     stood in front of the houses there and hid windows the child has to count, so they stand beside
+     the leave button, and the guide runs over the whole width under both. */
+  .level-layer:has(.city-panel:not([hidden])) .level-zoom {
+    top: max(12px, env(safe-area-inset-top));
+    left: calc(164px + var(--notch-left));
+    bottom: auto;
+  }
+  .level-layer:has(.city-panel:not([hidden])) .city-guide {
+    width: max(244px, calc(100% - 536px - var(--notch-left) - var(--notch-right)));
+  }
+
   /* The left column is 120-160 px wide: a hint would take four to six lines there, so it goes
      under the answers. The two columns grow apart from each other: the answers and the remark both
      span the one row that stretches (0.001fr), so it alone takes up the difference, and the last
@@ -23,6 +35,8 @@
   }
   .level-layer .city-count {
     grid-area: count;
+    align-self: center;
+    text-align: center;
   }
   .level-layer :is(.city-choices, .city-pad-slot) {
     grid-area: choices;

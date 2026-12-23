@@ -118,9 +118,10 @@ export interface LevelContext {
   readonly reducedMotion: boolean;
   readonly player?: LevelPlayerProfile;
   /**
-   * Read-only: the store had no completion of this level when the run opened, so a run that ends
-   * completed with a star earns the one-time bonus (`LEVEL_COMPLETE_BONUS`) for the celebration
-   * to show. The host still decides the bonus against the store at commit time.
+   * Read-only: this run plays stage 1 and the store had no completion of this level when it
+   * opened, so a run that ends completed with a star earns the one-time bonus
+   * (`LEVEL_COMPLETE_BONUS`) for the celebration to show. The host still decides the bonus
+   * against the store at commit time.
    */
   readonly firstCompletion: boolean;
   /** Ends the run: stops the loop, disposes the scene, commits the result, resumes the world. */
