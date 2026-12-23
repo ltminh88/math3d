@@ -25,7 +25,7 @@ import { newId } from '../store/new-id';
 import { quickCheckPatch, quickCheckStateOf } from '../store/quick-check-per-profile';
 import { mountSkillItem, skillItemHtml } from './daily-skill-item';
 import { closeDialog, openDialog } from './dialog';
-import { byId } from './icons';
+import { onDialogClosed } from './on-dialog-closed';
 import { commitDailyAnswers, connectedStore } from './progress-sync';
 import { showQuickCheckFinish } from './quick-check-finish';
 import { tq } from './quick-check-strings';
@@ -81,13 +81,13 @@ export function openQuickCheck(): void {
     current: null,
     signal: new AbortController(),
   };
-  byId<HTMLDialogElement>('dialog').addEventListener('close', onDialogClosed, { once: true });
+  onDialogClosed(run.signal.signal, closeRun);
   if (import.meta.env.MODE === 'test') installQuickCheckTestHook(() => run);
   renderItem();
 }
 
-// The dialog was closed with its X. Another one may be open by now: the check leaves it alone.
-const onDialogClosed = (): void => {
+// The dialog was closed with its X: what the child opens next is left alone.
+const closeRun = (): void => {
   void saveAnswered();
   destroyQuickCheckRun();
 };

@@ -17,7 +17,7 @@ import { newId } from '../store/new-id';
 import { closeDialog } from './dialog';
 import { gameState } from './game-state';
 import { refreshHud } from './hud';
-import { byId } from './icons';
+import { onDialogClosed } from './on-dialog-closed';
 import { renderEnglishItemStep } from './practice-run-english-step';
 import { renderQuizItemStep } from './practice-run-quiz-step';
 import { renderSkillItemStep } from './practice-run-skill-step';
@@ -68,14 +68,14 @@ export function startPracticeRun(opts: StartPracticeRunOptions): PracticeRunStat
     replay,
     lastRun: opts.lastRun ?? NO_LAST_RUN,
   };
-  byId<HTMLDialogElement>('dialog').addEventListener('close', onDialogClosed, { once: true });
+  onDialogClosed(run.signal.signal, closeRun);
   if (import.meta.env.MODE === 'test') opts.testHook?.install(() => run);
   renderItem();
   return run;
 }
 
-// The dialog was closed with its X. Another one may be open by now: this run leaves it alone.
-const onDialogClosed = (): void => {
+// The dialog was closed with its X: what the child opens next is left alone.
+const closeRun = (): void => {
   void saveAnswered();
   destroyPracticeRun();
 };

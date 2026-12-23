@@ -10,8 +10,11 @@ interface ItemCallbacks {
 
 let callbacks: ItemCallbacks | undefined;
 let answersSaved = (): void => {};
-const onClose: (() => void)[] = [];
-const closeDialog = vi.fn();
+/** The page's one dialog. The browser shuts it at once and tells the listeners a moment later. */
+const dialog = Object.assign(new EventTarget(), { open: false });
+const closeDialog = vi.fn(() => {
+  dialog.open = false;
+});
 const update = vi.fn();
 const profile = { id: 'p1' };
 
@@ -22,12 +25,13 @@ vi.mock('./daily-skill-item', () => ({
     return { destroy: () => {} };
   },
 }));
-vi.mock('./dialog', () => ({ openDialog: vi.fn(), closeDialog: () => closeDialog() }));
-vi.mock('./icons', () => ({
-  byId: () => ({
-    addEventListener: (_type: string, listener: () => void) => onClose.push(listener),
-  }),
+vi.mock('./dialog', () => ({
+  openDialog: () => {
+    dialog.open = true;
+  },
+  closeDialog: () => closeDialog(),
 }));
+vi.mock('./icons', () => ({ byId: () => dialog }));
 vi.mock('./progress-sync', () => ({
   connectedStore: () => ({
     getSnapshot: () => ({ profile, factStats: {} }),
@@ -64,9 +68,10 @@ const answer: QuestionOutcome = {
   wrongAnswers: [],
 };
 
-/** The browser closes the dialog itself and tells each listener once. */
+const tellOfClosing = () => dialog.dispatchEvent(new Event('close'));
 const pressX = (): void => {
-  for (const listener of onClose.splice(0)) listener();
+  dialog.open = false;
+  tellOfClosing();
 };
 
 const finishSaving = async (): Promise<void> => {
@@ -76,7 +81,7 @@ const finishSaving = async (): Promise<void> => {
 
 beforeEach(() => {
   destroyQuickCheckRun();
-  onClose.length = 0;
+  dialog.open = false;
   callbacks = undefined;
   vi.clearAllMocks();
 });
@@ -110,6 +115,20 @@ describe('quick check closed while its answers are being saved', () => {
     expect(closeDialog).not.toHaveBeenCalled();
     await finishSaving();
     expect(closeDialog).toHaveBeenCalledOnce();
+    expect(currentQuickCheckRun()).toBeNull();
+  });
+
+  it('leaves a check alone that started before the browser told of the closing', async () => {
+    openQuickCheck();
+    callbacks?.onAnswered(answer);
+    callbacks?.onLeave();
+    await finishSaving();
+    openQuickCheck();
+    const next = currentQuickCheckRun();
+    tellOfClosing();
+    expect(next).not.toBeNull();
+    expect(currentQuickCheckRun()).toBe(next);
+    pressX();
     expect(currentQuickCheckRun()).toBeNull();
   });
 });
