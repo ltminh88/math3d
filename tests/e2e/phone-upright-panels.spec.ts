@@ -17,24 +17,28 @@ test.beforeEach(({ page: _page }, info) => {
 });
 
 type StepCardLevel = (typeof STEP_CARD_LEVELS)[number];
+type Lang = 'vi' | 'en';
 
 /** How far a question may scroll once a hint or a remark is open, in px: `low` on a small Android
  *  phone and on an iPhone with Safari's bars, `lowest` on an iPhone SE with them. A little is
  *  better than smaller letters or a smaller picture, and one more line may wrap than on a Mac,
  *  because Linux draws letters wider. A level that is not named fits everywhere, and a question
  *  just asked always does. */
-const ROOM: Partial<Record<StepCardLevel, { low: number; lowest: number }>> = {
-  garden: { low: 1, lowest: 34 },
-  workshop: { low: 24, lowest: 55 },
+const ROOM: Record<Lang, Partial<Record<StepCardLevel, { low: number; lowest: number }>>> = {
+  vi: { workshop: { low: 24, lowest: 55 } },
+  en: { workshop: { low: 24, lowest: 67 }, cave: { low: 24, lowest: 1 } },
 };
 
-const framesFor = (level: StepCardLevel): PhoneFrame[] => [
-  { width: 360, height: 640, room: ROOM[level]?.low },
-  { width: 375, height: 553, room: ROOM[level]?.lowest },
-  { width: 375, height: 667 },
-  { width: 393, height: 659, room: ROOM[level]?.low },
-  { width: 414, height: 720 },
-];
+const framesFor = (level: StepCardLevel, lang: Lang): PhoneFrame[] => {
+  const { low, lowest } = ROOM[lang][level] ?? {};
+  return [
+    { width: 360, height: 640, room: low },
+    { width: 375, height: 553, room: lowest },
+    { width: 375, height: 667 },
+    { width: 393, height: 659, room: low },
+    { width: 414, height: 720 },
+  ];
+};
 
 /** On the lowest screen a picture may give way to a hint, down to this height. */
 const LOWEST_PICTURE = 42;
@@ -43,12 +47,15 @@ const lowPicture = (fault: string): boolean => {
   return height !== undefined && Number(height) >= LOWEST_PICTURE;
 };
 
-for (const level of STEP_CARD_LEVELS)
-  test(`${level}: no question leaves the panel on a phone held upright`, async ({ page }) => {
-    await openLevel(page, level, 'vi');
-    const faults = await panelFaults(page, level, 'vi', framesFor(level));
-    expect(faults.filter((fault) => !lowPicture(fault))).toEqual([]);
-  });
+for (const lang of ['vi', 'en'] as const)
+  for (const level of STEP_CARD_LEVELS)
+    test(`${level}: no question leaves the panel on a phone held upright (${lang})`, async ({
+      page,
+    }) => {
+      await openLevel(page, level, lang);
+      const faults = await panelFaults(page, level, lang, framesFor(level, lang));
+      expect(faults.filter((fault) => !lowPicture(fault))).toEqual([]);
+    });
 
 test('a finished step keeps its question on a tall phone', async ({ page }) => {
   await openLevel(page, 'workshop', 'vi');

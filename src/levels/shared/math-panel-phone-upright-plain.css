@@ -158,7 +158,7 @@
       font-size: 16px;
       line-height: 1.3;
     }
-    & .kit-step--done {
+    & :is(.kit-step--done, .kit-step--done .kit-step__prompt) {
       font-size: 14px;
       line-height: 1.25;
     }
