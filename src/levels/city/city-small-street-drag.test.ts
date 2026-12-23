@@ -1,5 +1,6 @@
 // On the smallest screens, and zoomed out, the doors are nearer to the parcel than a finger may
-// slip. A child who drags the parcel to a door there means that door all the same.
+// slip. A child who drags the parcel to a door there means that door all the same. The sum of the
+// parcel hangs right beside a door, though, and a tap that slips on it must not answer.
 import { Scene, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { InteractionController } from '../../core/input/interaction-controller';
@@ -12,11 +13,18 @@ import {
 import { TypedEmitter } from '../../core/input/typed-emitter';
 import { mulberry32 } from '../../learning/seeded-rng';
 import { CityCamera, type FreeArea, STREET_FRAME } from './city-camera';
+import { placeChips } from './city-chip-places';
 import { buildCityDiorama } from './city-diorama-builder';
 import { HOUSE_X, houseZoneCenter, REVERSE_HOUSE } from './city-layout';
 import { cityPictureFinder } from './city-picture-finder';
 import { planCityRounds, REVERSE_BOX } from './city-round-flow';
-import { CityStreetView, houseZoneId, parcelId } from './city-street-view';
+import {
+  CityStreetView,
+  houseIndexOf,
+  houseZoneId,
+  parcelId,
+  parcelIndexOf,
+} from './city-street-view';
 
 /** What the cards leave with a hint and a remark open, and how far the child has zoomed out. */
 const STREETS: [string, FreeArea, number][] = [
@@ -37,6 +45,10 @@ const STREETS: [string, FreeArea, number][] = [
   ],
 ];
 const SLIP = 32;
+/** Far enough to move the parcel, too short to be a drag to a door (CSS px). */
+const SHORT_SLIPS = [11, 16, 21];
+/** The chips with the house numbers and the sums on a phone. */
+const CHIP = { house: { width: 44, height: 36 }, parcel: { width: 42, height: 26 } };
 type At = { x: number; y: number };
 const { root, houses } = buildCityDiorama(new Scene());
 root.updateMatrixWorld(true);
@@ -73,10 +85,31 @@ function play(screen: FreeArea, zoom: number, round = ONE_PARCEL) {
   );
   interaction.setPickables(street.pickables());
   interaction.setZones(street.zones());
-  const noBoards = { children: [] } as unknown as HTMLElement;
-  interaction.setPictureFinder(cityPictureFinder(noBoards, houses, view.camera));
+  const labels = street.labels();
+  const sizes = labels.map(({ kind }) => CHIP[kind as keyof typeof CHIP]);
+  const spots = placeChips(labels, sizes, ({ x, y, z }) => onGlass(x, y, z));
+  const chips = labels.map(({ id }, i) => {
+    const [{ x, y }, { width, height }] = [spots[i] as At, sizes[i] as (typeof CHIP)['house']];
+    const box = { left: x, right: x + width, top: y, bottom: y + height };
+    return { dataset: { id }, getBoundingClientRect: () => box };
+  });
+  const boards = { children: chips } as unknown as HTMLElement;
+  interaction.setPictureFinder(cityPictureFinder(boards, houses, view.camera));
   const events: InteractionEvent[] = [];
-  interaction.events.on((event) => events.push(event));
+  interaction.events.on((event) => {
+    events.push(event);
+    // The parcel is where the finger is, as in the game.
+    if (event.type === 'drag-move') {
+      const door = event.zoneId === null ? null : houseZoneCenter(houseIndexOf(event.zoneId));
+      street.dragTo(parcelIndexOf(event.itemId), door ?? event.position);
+      street.update(1);
+      street.group.updateMatrixWorld(true);
+    } else if (event.type === 'drop') {
+      street.returnHome(parcelIndexOf(event.itemId));
+      street.update(1);
+      street.group.updateMatrixWorld(true);
+    }
+  });
   const send = (phase: PointerEventInfo['phase'], { x, y }: At) => {
     const ndc = clientToNdc(x, y, { left: 0, top: 0, ...screen });
     pointer.emit({ phase, pointerId: 1, pointerType: 'touch', clientX: x, clientY: y, ndc });
@@ -104,7 +137,16 @@ function play(screen: FreeArea, zoom: number, round = ONE_PARCEL) {
     const { x, z } = houseZoneCenter(house);
     return onGlass(x, 0, z);
   };
-  return { drag, parcelAt, doorOf, onGlass };
+  /** Points all over the sum of parcel `i`. */
+  const sumOf = (i: number): At[] => {
+    const box = chips.find(({ dataset }) => dataset.id === parcelId(i))?.getBoundingClientRect();
+    if (!box) throw new Error(`no sum ${i}`);
+    const points: At[] = [];
+    for (let x = box.left + 1; x < box.right; x += 5)
+      for (let y = box.top + 1; y < box.bottom; y += 6) points.push({ x, y });
+    return points;
+  };
+  return { drag, parcelAt, doorOf, onGlass, sumOf };
 }
 
 const between = (a: At, b: At, share: number): At => ({
@@ -135,6 +177,23 @@ describe.each(STREETS)('a small street on %s', (_name, screen, zoom) => {
         houseZoneId(REVERSE_HOUSE),
       );
     }
+  });
+
+  it('a tap that slips on the sum of a parcel answers nothing', () => {
+    const answered = new Set<string>();
+    for (const round of [ONE_PARCEL, THREE_PARCELS]) {
+      const { drag, sumOf } = play(screen, zoom, round);
+      for (const i of round.parcels.keys())
+        for (const { x, y } of sumOf(i))
+          for (const far of SHORT_SLIPS)
+            for (let turn = 0; turn < 24; turn++) {
+              const angle = (turn / 24) * 2 * Math.PI;
+              const to = { x: x + far * Math.cos(angle), y: y + far * Math.sin(angle) };
+              const { on } = drag({ x, y }, to);
+              if (on !== null) answered.add(`${round.kind} ${parcelId(i)}: ${far} px`);
+            }
+    }
+    expect([...answered]).toEqual([]);
   });
 
   it('a finger that slips part of the way, or another way, answers nothing', () => {
