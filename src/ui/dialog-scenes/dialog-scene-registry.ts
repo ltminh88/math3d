@@ -65,6 +65,11 @@ export function registeredSceneKinds(): readonly DialogSceneKind[] {
 /** The scene drawn as SVG, or null when no renderer covers its kind (never a blank picture). */
 export function renderScene(scene: PracticeScene): SVGElement | null {
   const renderer = renderers.get(scene.kind as DialogSceneKind);
+  if (!renderer) return null;
   // A registered kind means the runtime scene is that kind's full scene object.
-  return renderer ? renderer.render(scene as DialogScene) : null;
+  const picture = renderer.render(scene as DialogScene);
+  // The kind rides on the picture so phone sheets can size each drawing's
+  // labels for how densely they stand (a clock face against a ruler).
+  picture.classList.add(`dialog-scene--${scene.kind}`);
+  return picture;
 }

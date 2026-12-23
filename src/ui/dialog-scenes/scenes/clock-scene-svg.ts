@@ -45,7 +45,9 @@ function renderFace(cx: number, cy: number, h: number, m: number, roman: boolean
     const a = (hour * 30 * Math.PI) / 180;
     const x = cx + (R - 28) * Math.sin(a);
     const y = cy - (R - 28) * Math.cos(a);
-    parts.push(dsLabel(x, y, roman ? romanFor(hour) : String(hour)));
+    parts.push(
+      dsLabel(x, y, roman ? romanFor(hour) : String(hour), 'middle', roman ? 'ds-clock-roman' : ''),
+    );
   }
   const hourAngle = ((h % 12) + m / 60) * 30;
   parts.push(

@@ -53,7 +53,7 @@ function renderLengthLadder(scene: LengthScene): SVGElement {
           class: 'ds-point',
         }),
       );
-      svg.append(dsLabel(ax + 24, ay - 10, scene.arrows ?? '×10', 'start'));
+      svg.append(dsLabel(ax + 24, ay - 10, scene.arrows ?? '×10', 'start', 'ds-ladder-arrow'));
     }
   });
   return svg;

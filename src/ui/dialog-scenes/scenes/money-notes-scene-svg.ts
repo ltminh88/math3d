@@ -54,11 +54,16 @@ function renderNotes(scene: MoneyScene): SVGElement {
         formatMoney(note.value),
       ),
     );
-    svg.append(dsLabel(x + CARD_W / 2, y + 60, 'đồng'));
+    svg.append(dsLabel(x + CARD_W / 2, y + 60, 'đồng', 'middle', 'ds-note-unit'));
     if (note.label !== undefined) {
       svg.append(
-        svgEl('circle', { cx: x + CARD_W - 18, cy: y + 18, r: 12, class: 'ds-note-badge' }),
-        dsLabel(x + CARD_W - 18, y + 18, note.label),
+        svgEl('circle', {
+          cx: x + CARD_W - 18,
+          cy: y + CARD_H - 18,
+          r: 12,
+          class: 'ds-note-badge',
+        }),
+        dsLabel(x + CARD_W - 18, y + CARD_H - 18, note.label),
       );
     }
   });

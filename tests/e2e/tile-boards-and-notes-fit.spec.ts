@@ -43,6 +43,7 @@ function scrollMeasure(level: string): SweepMeasure {
     sample: panel ? '' : 'no panel',
     pic: 0,
     picText: 0,
+    picLabelOverlaps: 0,
     overlaps: 0,
     brokenAnswers: 0,
   };
