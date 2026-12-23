@@ -60,7 +60,8 @@
   .level-layer .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) {
     max-height: calc(100% - 118px);
   }
-  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) :is(.feedback, .market-hint, .market-next, .market-keys) {
+  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done)
+    :is(.feedback, .market-hint, .market-next, .market-keys) {
     margin-top: 4px;
   }
 }

@@ -7,7 +7,7 @@
 import { type Page, test } from '@playwright/test';
 import { startPlaying } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
-import { sweepSkillLevelInPage, type SweepMeasure } from './level-states-sweep-drive';
+import { type SweepMeasure, sweepSkillLevelInPage } from './level-states-sweep-drive';
 
 /**
  * Scroll only, panel and anything inside it that can scroll: that is all this
@@ -41,6 +41,10 @@ function scrollMeasure(level: string): SweepMeasure {
     hintInSight: null,
     nextInSight: null,
     sample: panel ? '' : 'no panel',
+    pic: 0,
+    picText: 0,
+    overlaps: 0,
+    brokenAnswers: 0,
   };
 }
 
@@ -53,6 +57,7 @@ const FRAMES = [
   { width: 744, height: 1133 },
   { width: 768, height: 1024 },
   { width: 810, height: 1080 },
+  { width: 820, height: 1180 },
   { width: 834, height: 1194 },
   { width: 1024, height: 768 },
   { width: 1133, height: 744 },
@@ -60,6 +65,7 @@ const FRAMES = [
   { width: 1280, height: 720 },
   { width: 744, height: 1058 },
   { width: 768, height: 950 },
+  { width: 810, height: 1006 },
   { width: 820, height: 1106 },
   { width: 834, height: 1120 },
   { width: 1024, height: 694 },
