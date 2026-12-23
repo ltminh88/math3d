@@ -14,11 +14,14 @@ class Node {
   readonly dataset: Record<string, string> = {};
   readonly attributes = new Map<string, string>();
   readonly properties = new Map<string, string>();
-  readonly style = { setProperty: (name: string, value: string) => this.properties.set(name, value) };
+  readonly style = {
+    setProperty: (name: string, value: string) => this.properties.set(name, value),
+  };
   private readonly classes = new Set<string>();
   private readonly onClick: ((event: { target: unknown }) => void)[] = [];
   readonly classList = {
-    toggle: (name: string, on: boolean) => (on ? this.classes.add(name) : this.classes.delete(name)),
+    toggle: (name: string, on: boolean) =>
+      on ? this.classes.add(name) : this.classes.delete(name),
   };
   get names(): string[] {
     return [...this.classes, ...(this.attributes.get('class') ?? this.className).split(' ')];

@@ -62,9 +62,6 @@
   .level-layer .workshop-tiles__shape {
     display: contents;
   }
-  .level-layer .workshop-tiles__shape + .workshop-tiles__shape > * {
-    grid-column: 2;
-  }
   .level-layer .workshop-tiles .workshop-grid__title {
     grid-row: 1;
     margin: 0;
@@ -75,12 +72,15 @@
     display: block;
     position: absolute;
     inset: 0;
-    grid-row: 2;
+    grid-area: 2 / 1 / 3 / 2;
     width: 100%;
     height: 100%;
     min-height: 0;
     max-height: calc(var(--rows) * 48px);
     margin: auto;
+  }
+  .level-layer .workshop-panel .workshop-board .workshop-tiles__shape + .workshop-tiles__shape > * {
+    grid-column: 2 / 3;
   }
   .level-layer .workshop-tiles__tools {
     grid-row: 3;
@@ -89,7 +89,8 @@
     margin: 0;
   }
   .level-layer .workshop-tiles__tools .workshop-place-row {
-    padding-inline: 12px;
+    flex: none;
+    padding-inline: 10px;
   }
   /* Helpers whose job is done, the walked fence and the tiled floor, leave their room. */
   .level-layer :is(.workshop-walk-next, .workshop-place-row):disabled {
