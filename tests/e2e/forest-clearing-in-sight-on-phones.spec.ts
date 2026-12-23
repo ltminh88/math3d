@@ -28,12 +28,18 @@ const FRAMES: Frame[] = [
   { width: 812, height: 325, notch: 50 },
 ];
 
-async function openForest(page: Page): Promise<(frame: Frame) => Promise<void>> {
+/** `facts` are the only divisions the child knows, so every round asks one of them. */
+async function openForest(
+  page: Page,
+  facts: string[] = [],
+): Promise<(frame: Frame) => Promise<void>> {
   await startPlaying(page);
-  await page.evaluate(() => {
+  await page.evaluate(async (keys) => {
     window.__game?.seedProgress({ bridgeComplete: true, completedLevels: ['field'] });
+    const known = keys.map((key) => [key, { box: 1, attempts: 1, correct: 1 }]);
+    if (known.length > 0) await window.__game?.seedFactStats(Object.fromEntries(known));
     window.__game?.enterLevel('forest' as never);
-  });
+  }, facts);
   await expect(page.locator('.forest-panel')).toBeVisible();
   const cdp = await page.context().newCDPSession(page);
   return async ({ width, height, notch = 0 }) => {
@@ -129,6 +135,55 @@ test('friends, counts, baskets and pile stand clear of the cards', async ({ page
     await inSight(`${kind}, solved`);
     await page.locator('.forest-next').tap();
   }
+});
+
+/** Counts that lie on a basket or on the fruit pile. */
+const countsOnThings = (page: Page): Promise<string[]> =>
+  page.evaluate(() => {
+    const boxes = [...document.querySelectorAll('.forest-chip')].map((chip) =>
+      chip.getBoundingClientRect(),
+    );
+    const pile = document.querySelector<HTMLElement>('.forest-panel')?.dataset.pile;
+    const things = boxes.map((_, i) => ({ name: `basket ${i + 1}`, id: `group:${i}` }));
+    for (let i = 0; i < Number(pile); i++) things.push({ name: 'the pile', id: 'pile' });
+    return things.flatMap(({ name, id }) => {
+      const at = window.__forest?.point(id);
+      return boxes.flatMap((box, i) =>
+        at && box.left < at.x && at.x < box.right && box.top < at.y && at.y < box.bottom
+          ? [`count ${i + 1} on ${name}`]
+          : [],
+      );
+    });
+  });
+
+test('the counts of six to ten baskets cover neither each other nor the baskets', async ({
+  page,
+}) => {
+  const hold = await openForest(page, ['div:20/2', 'div:18/2', 'div:16/2', 'div:18/3']);
+  await answer(page);
+  await page.locator('.forest-next').tap();
+  const panel = page.locator('.forest-panel[data-kind="pack"]');
+  await expect(panel).toBeVisible();
+  const inSight = async (state: string) => {
+    for (const frame of FRAMES) {
+      await hold(frame);
+      await expect
+        .poll(
+          async () => [...(await hiddenParts(page)), ...(await countsOnThings(page))],
+          `${state}, ${frame.width}x${frame.height}`,
+        )
+        .toEqual([]);
+    }
+  };
+  const fill = page.locator('.forest-deal');
+  while ((await page.locator('.forest-chip').count()) < 6) await fill.tap();
+  await inSight('the sixth basket is there');
+  while (Number(await panel.getAttribute('data-pile')) > 0) await fill.tap();
+  await page.locator('.forest-check').tap();
+  await expect(page.locator('.forest-chip[data-mark]').first()).toBeVisible();
+  await inSight('checked');
+  await page.locator('.forest-hint-button').tap();
+  await inSight('checked, hint');
 });
 
 test('the clearing moves out of the way of a panel that grows with a hint', async ({ page }) => {

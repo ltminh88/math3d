@@ -38,6 +38,12 @@
     line-height: 1;
     white-space: normal;
   }
+  /* More than five baskets stand in one long row. */
+  .forest-labels:where(.crowded) > .forest-chip {
+    min-width: 22px;
+    padding: 1px 4px;
+    font-size: 16px;
+  }
 }
 /* The baskets are drawn smaller sideways, and smallest while Safari shows its bars. */
 @media (max-height: 520px) and (max-width: 1000px) {

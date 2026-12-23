@@ -90,9 +90,8 @@ function start(ctx: LevelContext): LevelSession {
         interaction.setPickables(active ? table.props.pickables() : []);
         interaction.setZones(active ? table.zones(c.sharing) : []);
         labels.set(c.round?.kind === 'family' ? [] : table.labels(c.sharing));
-        const kind = c.round?.kind === 'pack' ? 'pack' : 'share';
         if (snap) {
-          view.setExtent(table.extent(kind, c.sharing.groups));
+          view.setExtent(table.halfWidth);
           framing.frame();
         }
       },
@@ -146,7 +145,7 @@ function start(ctx: LevelContext): LevelSession {
 
   interaction.events.on((event) => moveFruitByHand(event, table, c));
   if (TEST_BUILD) {
-    const hook = installForestTestHook(table, () => c.sharing, view.camera, ctx.canvas);
+    const hook = installForestTestHook(table, view.camera, ctx.canvas);
     ctx.disposer.onDispose(hook);
   }
 

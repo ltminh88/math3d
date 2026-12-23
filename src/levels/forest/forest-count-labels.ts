@@ -34,6 +34,7 @@ export class ForestCountLabels {
   /** Replaces the chips; `marks` (from a check) adds the shape markers. */
   set(labels: readonly CountLabel[], marks: readonly ShareMark[] = []): void {
     this.labels = labels;
+    this.root.classList.toggle('crowded', labels.length > 5);
     this.root.replaceChildren(
       ...labels.map((label, i) => {
         const chip = document.createElement('span');

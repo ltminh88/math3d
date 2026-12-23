@@ -18,7 +18,7 @@ export function moveFruitByHand(
       const p = props.position(fruitIndexOf(event.id));
       props.focus(p ? { x: p.x, z: p.z } : null, 0.6);
     } else if (event.kind === 'zone' && event.id) {
-      props.focus(table.zoneCenter(event.id, round.sharing), event.id === 'pile' ? 2.4 : 2);
+      props.focus(table.zoneCenter(event.id), event.id === 'pile' ? 2.4 : 2);
     } else props.focus(null);
   } else if (event.type === 'drag-move') {
     props.dragTo(fruitIndexOf(event.itemId), event.position);
