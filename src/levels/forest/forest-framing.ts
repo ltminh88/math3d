@@ -7,10 +7,8 @@ import type { ForestCamera } from './forest-camera';
 import type { ForestCountLabels } from './forest-count-labels';
 import type { ForestPanel } from './forest-panel';
 
-/** CSS px per world unit: smaller than this a fruit is a dot. A panel that leaves less room while
- *  it grows covers a part of the clearing instead of shrinking it. */
-const LEAST_SCALE = 23;
-/** A fact family's panel covers a phone held sideways: the clearing is only its backdrop then. */
+/** CSS px per world unit. A fact family's panel covers a phone held sideways and leaves less than
+ *  this: the clearing is only its backdrop then. */
 const BACKDROP_SCALE = 12;
 const WHOLE_CANVAS: Room = { coverLeft: 0, coverTop: 0, coverRight: 0, coverBottom: 0, scale: 0 };
 
@@ -42,10 +40,7 @@ export function frameForest(
     labels.place(view.camera);
   };
 
-  const grown = new ResizeObserver(() => {
-    const left = room();
-    if (left.scale >= LEAST_SCALE) take(left);
-  });
+  const grown = new ResizeObserver(() => take(room()));
   grown.observe(panel.panel);
   grown.observe(panel.guide);
   ctx.disposer.onDispose(() => grown.disconnect());

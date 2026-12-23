@@ -26,6 +26,19 @@
   background: #f9e5d6;
   color: #a27350;
 }
+/* On a phone the friends stand as close together as a marked count is wide: the sign goes above
+   the number there, so no count covers its neighbour's. */
+@media (max-width: 700px), (max-height: 520px) and (max-width: 1000px) {
+  .level-layer .forest-chip[data-mark] {
+    width: min-content;
+    padding: 2px 5px;
+    border-radius: 12px;
+    font-size: 15px;
+    line-height: 1;
+    text-align: center;
+    white-space: normal;
+  }
+}
 .forest-done {
   position: absolute;
   left: 50%;

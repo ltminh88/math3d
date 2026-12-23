@@ -48,7 +48,7 @@ async function openForest(page: Page): Promise<(frame: Frame) => Promise<void>> 
   };
 }
 
-/** Everything of the clearing that is off the screen or behind a card. */
+/** Everything of the clearing that is off the screen or behind a card, and counts on each other. */
 const hiddenParts = (page: Page): Promise<string[]> =>
   page.evaluate(() => {
     const cards = ['.level-leave', '.level-zoom', '.forest-guide', '.forest-progress']
@@ -78,6 +78,16 @@ const hiddenParts = (page: Page): Promise<string[]> =>
         )
           faults.push(`${name} behind ${card.name}`);
     }
+    const counts = parts.slice(0, chips.length);
+    for (const [i, { name, box }] of counts.entries())
+      for (const other of counts.slice(i + 1))
+        if (
+          box.left < other.box.right &&
+          other.box.left < box.right &&
+          box.top < other.box.bottom &&
+          other.box.top < box.bottom
+        )
+          faults.push(`${name} on ${other.name}`);
     return faults;
   });
 
@@ -110,8 +120,29 @@ test('friends, counts, baskets and pile stand clear of the cards', async ({ page
     await page.locator('.forest-hint-button').tap();
     await page.locator('.forest-hint-button').tap();
     await inSight(`${kind}, hint`);
+    // Marked counts are wider: they carry a sign beside the number.
+    await expect(page.locator('.forest-panel')).toHaveAttribute('data-pile', '0');
+    await page.locator('.forest-check').tap();
+    await expect(page.locator('.forest-chip[data-mark]').first()).toBeVisible();
+    await inSight(`${kind}, checked`);
     await answer(page);
     await inSight(`${kind}, solved`);
+    await page.locator('.forest-next').tap();
+  }
+});
+
+test('the clearing moves out of the way of a panel that grows with a hint', async ({ page }) => {
+  const hold = await openForest(page);
+  // The lowest screens leave the least room; the two rounds share fruit out and pack baskets.
+  for (const frame of FRAMES.filter(({ height }) => height < 340)) {
+    await hold(frame);
+    for (let hint = 1; hint <= 3; hint++) {
+      await page.locator('.forest-hint-button').tap();
+      await expect
+        .poll(() => hiddenParts(page), `hint ${hint}, ${frame.width}x${frame.height}`)
+        .toEqual([]);
+    }
+    await answer(page);
     await page.locator('.forest-next').tap();
   }
 });
