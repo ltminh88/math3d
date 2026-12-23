@@ -166,11 +166,10 @@
    panel still starts below the top bar (zoom buttons, guide); portrait
    iPads keep the right-hand column and the guide's left column clear. */
 @media (min-width: 700px) and (min-height: 521px) and (max-height: 799px),
-  (min-width: 700px) and (max-width: 760px) and (min-height: 1000px),
-  (min-width: 1000px) and (min-height: 800px) {
+  (min-width: 700px) and (min-height: 800px) {
   .level-layer .workshop-panel:has(.workshop-tiles) {
     display: grid;
-    grid-template-columns: auto minmax(240px, 1fr);
+    grid-template-columns: minmax(0, auto) minmax(240px, 1fr);
     grid-template-areas:
       'station station'
       'board card'
@@ -186,6 +185,7 @@
   }
   .workshop-panel:has(.workshop-tiles) .workshop-board-host {
     grid-area: board;
+    min-width: 0;
   }
   .workshop-panel:has(.workshop-tiles) .workshop-card-host {
     grid-area: card;
@@ -206,7 +206,7 @@
 }
 @media (min-width: 1000px) and (min-height: 800px) {
   .level-layer .workshop-panel:has(.workshop-tiles) {
-    width: min(800px, calc(100% - 32px));
+    width: min(920px, calc(100% - 32px));
   }
 }
 @media (pointer: coarse) {
@@ -237,5 +237,16 @@
   }
   .workshop-keys {
     display: none;
+  }
+}
+
+/* Portrait iPads: the tiling panel widens into the guide's column and the
+   guide narrows to stay clear of it; the zoom buttons keep the top bar. */
+@media (orientation: portrait) and (min-width: 761px) and (max-width: 1100px) {
+  .level-layer .workshop-panel:has(.workshop-tiles) {
+    width: min(560px, calc(100% - 32px));
+  }
+  .level-layer:has(.workshop-tiles) .workshop-guide {
+    width: calc(100% - 624px);
   }
 }

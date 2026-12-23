@@ -77,7 +77,7 @@ export function createTileGridView(
         b.type = 'button';
         b.className = 'ws-cell';
         Object.assign(b.dataset, { x: String(x), y: String(y) });
-        b.setAttribute('aria-label', ws('cell', { r: y + 1, c: x + 1 }));
+        b.setAttribute('aria-label', ws('cell', { r: y - y0 + 1, c: x - x0 + 1 }));
         b.addEventListener('click', () => {
           grid.toggle(x, y);
           render();

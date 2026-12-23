@@ -315,14 +315,14 @@
 }
 
 /* Letter answers (A-E) share one row; each stays a full touch target. */
-.kit-multi--short .kit-multi__option {
+.kit-multi.kit-multi--short .kit-multi__option {
   flex: 1 1 56px;
   min-width: 56px;
   min-height: 48px;
   text-align: center;
   padding: 10px 6px;
 }
-.kit-multi--short .kit-multi__done {
+.kit-multi.kit-multi--short .kit-multi__done {
   flex: 1 1 56px;
   min-width: 56px;
 }
