@@ -25,7 +25,7 @@ export interface NumberfortRoundHooks {
 export class NumberfortRoundController {
   private idle = 0;
   private card: StepCard | null = null;
-  private picture: ItemPicture | null = null;
+  private picture: ItemPicture | undefined;
   private flow: ReasoningRoundFlow | null = null;
   private index = 0;
   private readonly tally = createLevelRunTally();
