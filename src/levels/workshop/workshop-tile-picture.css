@@ -1,5 +1,6 @@
 /* The tiling board drawn as a picture (workshop-tile-picture.ts), in the colours of the board of
-   buttons. It takes that board's place on phones held sideways. */
+   buttons. It takes that board's place on phones: squares a finger can hit one by one leave no
+   room for the question there. */
 .workshop-tile-picture {
   display: none;
   cursor: pointer;
@@ -21,9 +22,9 @@
   stroke: none;
 }
 
-@media (max-height: 520px) and (max-width: 1000px) {
-  /* Too low for squares a finger can hit one by one: the board is a picture. Both shapes of a
-     question stand side by side in one scale, however little room the words leave. */
+@media (max-height: 520px) and (max-width: 1000px), (max-width: 700px) and (min-height: 521px) {
+  /* Both shapes of a question stand side by side in one scale, however little room the words
+     leave. */
   .level-layer .workshop-board > .workshop-tiles {
     position: relative;
     display: grid;

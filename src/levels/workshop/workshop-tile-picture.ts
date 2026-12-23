@@ -1,7 +1,7 @@
-// The tiling board as a picture, for a phone held sideways: a screen that low has no room for
-// squares a finger can hit one by one (44 px), so the board shrinks to what the question leaves. A
-// tap still lays or lifts the tile it falls on, and "Đặt một hàng" fills a row. The board of
-// buttons and this picture are both built; workshop-phone-landscape.css says which one shows.
+// The tiling board as a picture, for phones: next to the question they have no room for squares a
+// finger can hit one by one (44 px), so the board shrinks to what the question leaves. A tap still
+// lays or lifts the tile it falls on, and "Đặt một hàng" fills a row. The board of buttons and this
+// picture are both built; workshop-tile-picture.css says which one shows.
 import type { Point } from '../../geometry/geo-scene-types';
 import { svgEl } from './workshop-shape-svg';
 import type { WorkshopTileGrid } from './workshop-tile-grid';

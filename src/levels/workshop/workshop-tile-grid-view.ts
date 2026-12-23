@@ -7,6 +7,9 @@ import type { WorkshopStrings } from './workshop-strings';
 import { WorkshopTileGrid } from './workshop-tile-grid';
 import { createTilePicture, type TilePicture } from './workshop-tile-picture';
 
+/** More columns than this need the whole width of a phone held upright. */
+const WIDE_BOARD = 9;
+
 export interface TileGridView {
   readonly element: HTMLElement;
   readonly grids: readonly WorkshopTileGrid[];
@@ -48,6 +51,9 @@ export function createTileGridView(
   // Pictures side by side in columns as wide as their shapes: one square is as large in both.
   element.style.setProperty('--shapes', frames.map(({ w }) => `minmax(0, ${w}fr)`).join(' '));
   element.style.setProperty('--rows', String(rows));
+  const columns = frames.reduce((n, { w }) => n + w, 0);
+  element.style.setProperty('--columns', String(columns));
+  element.classList.toggle('workshop-tiles--wide', columns > WIDE_BOARD);
 
   const render = (): void => {
     grids.forEach((grid, g) => {
