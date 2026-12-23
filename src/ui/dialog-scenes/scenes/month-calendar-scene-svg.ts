@@ -14,7 +14,7 @@ function renderCalendar(scene: MonthCalendarScene): SVGElement {
   const cellH = 38;
   const rows = Math.ceil((scene.firstWeekday + days) / cols);
   const width = cols * cellW + 8;
-  const height = 44 + 30 + rows * cellH + 8;
+  const height = 44 + 42 + rows * cellH + 8;
   const svg = sceneRoot(width, height, `Lịch tháng ${scene.month}`);
   svg.append(
     dsLabel(
@@ -25,14 +25,14 @@ function renderCalendar(scene: MonthCalendarScene): SVGElement {
   );
   for (let w = 0; w < cols; w++) {
     const x = 4 + w * cellW + cellW / 2;
-    svg.append(dsLabel(x, 58, renderTimePrompt({ key: `wds_${w}` })));
+    svg.append(dsLabel(x, 70, renderTimePrompt({ key: `wds_${w}` })));
   }
   for (let d = 1; d <= days; d++) {
     const slot = scene.firstWeekday + d - 1;
     const col = slot % cols;
     const row = Math.floor(slot / cols);
     const x = 4 + col * cellW;
-    const y = 74 + row * cellH;
+    const y = 86 + row * cellH;
     svg.append(
       svgEl('rect', { x, y, width: cellW - 3, height: cellH - 3, class: 'ds-cal-cell' }),
       dsLabel(x + cellW / 2, y + cellH / 2, String(d)),

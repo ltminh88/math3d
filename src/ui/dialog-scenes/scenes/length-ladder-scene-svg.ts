@@ -8,9 +8,9 @@ import type { DialogSceneRenderer } from '../dialog-scene-registry';
 import { dsLabel, sceneRoot } from '../dialog-scene-svg';
 
 const WIDTH = 420;
-const HEIGHT = 198;
+const HEIGHT = 214;
 const STEP_W = 92;
-const STEP_H = 44;
+const STEP_H = 48;
 const X0 = 14;
 const Y0 = 12;
 const UNITS: readonly LengthUnit[] = ['m', 'dm', 'cm', 'mm'];
@@ -53,7 +53,7 @@ function renderLengthLadder(scene: LengthScene): SVGElement {
           class: 'ds-point',
         }),
       );
-      svg.append(dsLabel(ax + 24, ay - 22, scene.arrows ?? '×10', 'start', 'ds-ladder-arrow'));
+      svg.append(dsLabel(ax + 24, ay - 30, scene.arrows ?? '×10', 'start', 'ds-ladder-arrow'));
     }
   });
   return svg;

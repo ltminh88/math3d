@@ -19,11 +19,11 @@ export function headerText(hRef: string): string {
 }
 
 const COL_W = 84;
-const ROW_H = 56;
+const ROW_H = 64;
 const LABEL_W = 84;
 /** The longest label that fits one line of a cell; "Tuần trước" and "Whole class" do not. */
 const LINE_CHARS = 9;
-const LINE_H = 30;
+const LINE_H = 34;
 
 const isNumberRef = (hRef: string): boolean => hRef.startsWith('n:');
 

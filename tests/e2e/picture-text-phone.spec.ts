@@ -19,11 +19,51 @@ test.beforeEach(({ page: _page }, info) => {
 const FRAMES = [
   { width: 667, height: 375, least: 11 },
   { width: 375, height: 667, least: 12 },
+  { width: 375, height: 553, least: 12 },
+  { width: 360, height: 640, least: 12 },
+  { width: 390, height: 664, least: 12 },
 ] as const;
 
 // A picture that cannot reach the floor and stay clean keeps the largest
 // clean size instead, named here with that size.
-const CLEAN_MAX: Record<string, number> = {};
+const CLEAN_MAX: Record<string, number> = {
+  '375x553 clock-read-hour-half': 7.2,
+  '375x553 clock-read-5min': 7.2,
+  '375x553 clock-read-minute': 7.2,
+  '375x553 clock-sang-chieu-24h': 7.2,
+  '375x553 clock-elapsed-minutes': 7.2,
+  '375x553 roman-clock-hour': 7.2,
+  '375x553 calendar-weekday': 7.7,
+  '375x553 calendar-days-between': 7.7,
+  '375x553 money-total-notes': 10.4,
+  '375x553 money-pick-notes': 8.2,
+  '375x553 table-fill-missing': 9.3,
+  '375x553 num-place-value-1000': 8.9,
+  '375x553 num-place-value-10000': 5.5,
+  '375x553 num-sequence-1000': 10.8,
+  '375x553 meas-len-ladder': 10.7,
+  '375x553 meas-len-convert': 10.7,
+  '375x553 meas-len-convert-far': 10.7,
+  '375x553 meas-len-compare': 10.7,
+  '375x553 meas-len-order': 10.7,
+  '375x553 meas-len-choose-unit': 10.7,
+  '375x553 meas-len-mixed': 10.7,
+  '375x553 meas-len-add-sub': 10.7,
+  '375x553 meas-ml': 10.5,
+  '375x553 meas-ml-calc': 10.5,
+  '375x553 meas-temperature': 10.1,
+  '375x553 meas-temperature-compare': 8.7,
+  '375x553 meas-perimeter-polygon': 8.5,
+  '375x553 meas-perimeter-rect': 9.1,
+  '375x553 meas-perimeter-square': 10.2,
+  '375x553 meas-area-rect': 10.7,
+  '375x553 meas-area-square': 9.6,
+  '375x553 meas-wp-fence': 10.1,
+  '360x640 meas-temperature-compare': 11.1,
+  '360x640 meas-perimeter-rect': 10.1,
+  '360x640 num-place-value-10000': 8.6,
+  '390x664 meas-temperature-compare': 11.9,
+};
 
 for (const level of STEP_CARD_LEVELS)
   test(`${level}: picture labels stay readable and clear on a phone`, async ({ page }) => {
