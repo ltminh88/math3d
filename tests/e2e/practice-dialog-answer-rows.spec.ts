@@ -1,6 +1,7 @@
 // The answers of a question stand in even rows in the practice dialog: four of them four or two
-// to a row, never three and one, so none looks like an afterthought, and every row fills the
-// width there is, so each answer is wide enough to hit without aiming.
+// to a row (whole sentences one to a row on an upright phone), never three and one or two over two
+// single ones, so none looks like an afterthought. Every row fills the width there is, so each
+// answer is wide enough to hit without aiming.
 import { type Page, test } from '@playwright/test';
 import { SKILL_CATALOG } from '../../src/learning/skill-catalog';
 import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';

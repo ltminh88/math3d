@@ -23,7 +23,7 @@ const VIEWPORT_INDEPENDENT = [
 ];
 
 type Device = (typeof devices)[string];
-/** Keep the iPad viewport/UA/touch but run it on Chromium (the only engine installed). */
+/** Keep the iPad viewport/UA/touch but run it on Chromium, as nearly every spec does. */
 function tablet(device: Device) {
   const { defaultBrowserType: _webkit, ...rest } = device;
   return { ...rest, browserName: 'chromium' as const, hasTouch: true, isMobile: true };

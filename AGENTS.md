@@ -15,7 +15,8 @@ Hard rules:
 - Never commit secrets or `.env*` files (only `.env.example` is tracked).
 - Do not change `REGIONS`, `ROADS`, `WALKABLE_BOUNDS`, the golden traces or the parity baselines.
 - Before a pull request: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`,
-  `node tools/recovery/golden/generate-golden-traces.mjs --check`, `npx playwright test`.
+  `node tools/recovery/golden/generate-golden-traces.mjs --check`, `npx playwright test`
+  (once: `npx playwright install chromium webkit`).
 
 Reporting progress (the author must never have to ask):
 - After every push to a pull request, wait for CI in the same session:

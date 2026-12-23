@@ -111,11 +111,11 @@ jobs:
 
   # Safari's own engine, the one the children's iPads use, for the few specs named
   # `*-in-safari`: it lays some things out in another way than Chrome, and no other job can show
-  # it. Version 26.0 on purpose: newer ones no longer have the faults the specs look for, but an
-  # iPad keeps them until it is updated. Playwright 1.55.1 brings 26.0. Five minutes, started
-  # beside `build`, so a run does not take longer.
+  # it. Version 26.0 on purpose: from 26.5 on the faults the specs look for are gone, but an iPad
+  # keeps them until it is updated. Playwright 1.55.1 brings 26.0, and has no WebKit for an Ubuntu
+  # newer than 24.04. Five minutes, started beside `build`.
   safari:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: ${{ github.event_name != 'push' }}
     timeout-minutes: 30
     steps:

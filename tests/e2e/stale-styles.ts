@@ -1,7 +1,8 @@
 // Finds style rules a browser missed. Safari's engine does not look at some rules again when
 // the element they ask about changes, so a screen keeps the layout of an earlier moment. Making
-// the browser work the page out from scratch and comparing the two shows every such rule,
-// whatever it is about, without knowing how the screen should look.
+// the browser work the page out from scratch and comparing the two shows such a rule, whatever
+// it asks about, without knowing how the screen should look. Looked at: what places and sizes
+// the parts of a panel.
 import type { Page } from '@playwright/test';
 
 /** Elements under `selector` whose style is not what the page says now, one line each. */
