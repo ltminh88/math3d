@@ -1,5 +1,17 @@
 # Project changelog
 
+## 2026-12-24 — The field's hints follow the plot
+
+- A plot that is turned while a hint is open takes the hint with it. "There are 3 rows of 8" stood
+  over eight rows of three, the numbers beside the rows went away with the turn, and over a missing
+  number the hints counted the rows the plot had before.
+- The numbers beside the rows stay on the screen when a child zooms in. On iPads held sideways one
+  tap on + cut them off and two took them away.
+- On phones held sideways the button to the next plot stands right under the answer, and the hint
+  under it. On the smallest ones, 568 × 320 and 640 × 360, it lay below the edge of the panel after
+  a solved round. The four sums to choose from and the sum in a question are whole there now.
+- The key R no longer turns the plot behind the puzzle that ends a run.
+
 ## 2026-12-23 — The walking world on phones held sideways
 
 - The joystick is free. The practice buttons and the quest card lay on it, so a finger that wanted
