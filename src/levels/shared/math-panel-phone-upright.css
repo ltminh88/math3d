@@ -13,14 +13,9 @@
     & > * {
       flex: none;
     }
-    &
-      :is(
-        .market-scene,
-        .numberfort-scene,
-        .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene),
-        .workshop-board,
-        .workshop-fence
-      ) {
+    /* biome-ignore format: picture hosts */
+    & :is(.market-scene, .numberfort-scene, .workshop-board,
+      .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene), .workshop-fence) {
       flex: 0 1 auto;
       display: flex;
       flex-flow: column;
@@ -44,14 +39,9 @@
         grid-column: 1 / -1;
       }
     }
-    &
-      :is(
-        .market-scene svg,
-        .numberfort-scene svg,
-        .workshop-svg,
-        .workshop-board .dialog-scene,
-        .kit-step-card__story svg
-      ) {
+    /* biome-ignore format: picture svgs */
+    & :is(.market-scene svg, .numberfort-scene svg, .workshop-svg,
+      .workshop-board .dialog-scene, .kit-step-card__story svg) {
       flex: 0 1 auto;
       min-height: 100px;
       max-height: 150px;
@@ -60,18 +50,10 @@
       min-height: 112px;
       max-height: 112px;
     }
-    &
-      :is(
-        .workshop-place-row:disabled,
-        [class*="hint-button"]:disabled,
-        [class$="-dots"],
-        .cave-crystals,
-        .market-rounds,
-        .numberfort-rounds,
-        .tower-floors,
-        .valley-stones,
-        .field-eyebrow
-      ) {
+    /* biome-ignore format: spent and duplicate parts */
+    & :is(.workshop-place-row:disabled, [class*="hint-button"]:disabled, [class$="-dots"],
+      .cave-crystals, .market-rounds, .numberfort-rounds, .tower-floors, .valley-stones,
+      .field-eyebrow) {
       display: none;
     }
     & button {
@@ -85,6 +67,17 @@
     }
     & .workshop-actions {
       margin-top: 2px;
+    }
+    & .kit-pad {
+      gap: 4px;
+    }
+    & .kit-pad__display {
+      min-height: 36px;
+      line-height: 36px;
+    }
+    & :is(.kit-step__prompt, .kit-step-card__story) {
+      margin-bottom: 2px;
+      line-height: 1.3;
     }
     & :is(.hint-area, .feedback) {
       margin-block: 0;
