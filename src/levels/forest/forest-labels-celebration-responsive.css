@@ -114,6 +114,12 @@
   .forest-panel .kit-pad {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
+  /* Solved: keys and tools are done with, and the shared-out fruit gets their room. */
+  .level-layer
+    .forest-panel:is([data-kind="share"], [data-kind="pack"]).answered
+    > :is(.kit-pad, .forest-actions, .hint-area) {
+    display: none;
+  }
 }
 
 /* Touch screens (coarse pointer) have no keyboard: no key help row or key badges (phase 04). */

@@ -29,14 +29,10 @@
       white-space: nowrap;
     }
   }
-  /* Solved: its keys and tools are done with, and the shared-out fruit gets their room. */
   .level-layer .forest-panel:is([data-kind="share"], [data-kind="pack"]).answered {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto auto;
     grid-template-areas: "prompt feedback" "question next";
-    & > :is(.kit-pad, .forest-actions, .hint-area) {
-      display: none;
-    }
   }
 }
 
