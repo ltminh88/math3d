@@ -23,7 +23,7 @@ const VIEWPORT_INDEPENDENT = [
 ];
 
 type Device = (typeof devices)[string];
-/** Keep the iPad viewport/UA/touch but run it on Chromium (the only engine installed). */
+/** Keep the iPad viewport/UA/touch but run it on Chromium, as nearly every spec does. */
 function tablet(device: Device) {
   const { defaultBrowserType: _webkit, ...rest } = device;
   return { ...rest, browserName: 'chromium' as const, hasTouch: true, isMobile: true };
@@ -66,6 +66,13 @@ export default defineConfig({
       name: 'tablet-landscape',
       testIgnore: VIEWPORT_INDEPENDENT,
       use: { ...tablet(devices['iPad Pro 11 landscape']), launchOptions: { args: webglArgs } },
+    },
+    // Safari's own engine, for the few specs about what Chrome cannot show: the children play
+    // on iPads. It needs `npx playwright install webkit`, and none of Chrome's WebGL switches.
+    {
+      name: 'ipad-safari',
+      testMatch: /-in-safari\.spec\.ts$/,
+      use: { ...devices['iPad Pro 11 landscape'], launchOptions: { args: [] } },
     },
   ],
   webServer: {

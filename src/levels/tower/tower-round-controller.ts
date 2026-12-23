@@ -101,9 +101,10 @@ export class TowerRoundController {
       // After the verdict: fix a false claim, or confirm a true one with its result hidden.
       const fixing = step.kind === 'verdict';
       const confirming = fixing && step.answer === true;
-      if (fixing)
+      if (fixing) {
         this.panel.prompt.textContent = this.ts(confirming ? 'promptConfirm' : 'promptFix');
-      else this.card.setActive(this.flow.stepIndex);
+        this.panel.say(this.ts(confirming ? 'guideConfirm' : 'guideFix'));
+      } else this.card.setActive(this.flow.stepIndex);
       this.panel.showInput(next);
       this.panel.clearHint();
       this.panel.hint.disabled = false;

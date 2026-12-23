@@ -1,7 +1,6 @@
 // Forest level scene (own chunk): builds the clearing, the friends, fruit and HUD, wires the
 // shared input facade (drag + tap-select + keyboard) and the number pad to the round controller.
 import { Scene } from 'three';
-import type { InteractionEvent } from '../../core/input/interaction-types';
 import { LEVEL_COMPLETE_BONUS } from '../shared/level-run-result';
 import type { LevelContext, LevelModule, LevelSession } from '../shared/level-types';
 import { attachLevelZoom } from '../shared/level-zoom';
@@ -12,6 +11,7 @@ import { ForestCamera } from './forest-camera';
 import { showForestCelebration } from './forest-celebration';
 import { ForestCountLabels } from './forest-count-labels';
 import { buildForestDiorama } from './forest-diorama-builder';
+import { frameForest } from './forest-framing';
 import { FRUIT_Y } from './forest-layout';
 import { ForestPanel } from './forest-panel';
 import { startForestReasoningRound } from './forest-remainder-round';
@@ -20,12 +20,14 @@ import { ForestRoundFlow } from './forest-round-flow';
 import { createRunTally } from './forest-run-tally';
 import { planForestRun } from './forest-stage-plan';
 import { forestStrings } from './forest-strings';
+import { moveFruitByHand } from './forest-table-input';
 import { ForestTableView } from './forest-table-view';
-import { fruitIndexOf } from './fruit-pile';
+import { installForestTestHook } from './forest-test-hook';
 import './forest-hud-and-answer-panel.css';
 import './forest-labels-celebration-responsive.css';
+import './forest-phone-landscape.css';
 
-const TRACK_DRAW_CALLS = import.meta.env.MODE === 'test';
+const TEST_BUILD = import.meta.env.MODE === 'test';
 
 function start(ctx: LevelContext): LevelSession {
   const ts = forestStrings(ctx.defineStrings);
@@ -52,6 +54,7 @@ function start(ctx: LevelContext): LevelSession {
     container: ctx.ui,
     onFactor: (factor) => {
       view.setZoomFactor(factor);
+      labels.place(view.camera);
       ctx.ui.dataset.zoomFactor = String(factor);
     },
     onPinchStart: () => interaction.cancelDrag(),
@@ -69,21 +72,8 @@ function start(ctx: LevelContext): LevelSession {
     onDigits: (digits) => card.showDigits(digits),
   });
   const card = new FactFamilyCard(panel.question, ts);
-  let size = { width: 1, height: 1 };
   let reasoned = false;
-
-  const frame = (): void => {
-    const box = panel.panel.getBoundingClientRect();
-    const canvas = ctx.canvas.getBoundingClientRect();
-    const wide =
-      !panel.panel.hidden && box.width < canvas.width * 0.6 && box.top < canvas.top + 120;
-    view.setArea({
-      ...size,
-      coverRight: wide ? canvas.right - box.left + 8 : 0,
-      coverBottom: !panel.panel.hidden && !wide ? canvas.bottom - box.top + 8 : 0,
-    });
-    labels.place(view.camera);
-  };
+  const framing = frameForest(ctx, panel, view, labels);
 
   const c = new ForestRoundController(
     ctx,
@@ -100,9 +90,10 @@ function start(ctx: LevelContext): LevelSession {
         interaction.setPickables(active ? table.props.pickables() : []);
         interaction.setZones(active ? table.zones(c.sharing) : []);
         labels.set(c.round?.kind === 'family' ? [] : table.labels(c.sharing));
-        const kind = c.round?.kind === 'pack' ? 'pack' : 'share';
-        if (snap) view.setExtent(table.extent(kind, c.sharing.groups));
-        labels.place(view.camera);
+        if (snap) {
+          view.setExtent(table.halfWidth);
+          framing.frame();
+        }
       },
       onLevelDone(earned) {
         interaction.setPickables([]);
@@ -123,7 +114,7 @@ function start(ctx: LevelContext): LevelSession {
             tally,
             ctx.stage,
           );
-          frame();
+          framing.frame();
           return;
         }
         panel.hide();
@@ -145,33 +136,18 @@ function start(ctx: LevelContext): LevelSession {
           bonus,
           stageLine,
         );
-        frame();
+        framing.frame();
       },
     },
     tally,
   );
   controller.current = c;
 
-  const onInput = (event: InteractionEvent): void => {
-    const props = table.props;
-    if (event.type === 'tap-select') {
-      props.setSelected(event.itemId === null ? null : fruitIndexOf(event.itemId));
-    } else if (event.type === 'focus') {
-      if (event.kind === 'item' && event.id) {
-        const p = props.position(fruitIndexOf(event.id));
-        props.focus(p ? { x: p.x, z: p.z } : null, 0.6);
-      } else if (event.kind === 'zone' && event.id) {
-        props.focus(table.zoneCenter(event.id, c.sharing), event.id === 'pile' ? 2.4 : 2);
-      } else props.focus(null);
-    } else if (event.type === 'drag-move') {
-      props.dragTo(fruitIndexOf(event.itemId), event.position);
-    } else if (event.type === 'drop' || event.type === 'cancel') {
-      props.focus(null);
-      props.setSelected(null);
-      c.move(fruitIndexOf(event.itemId), event.type === 'drop' ? event.zoneId : null);
-    }
-  };
-  interaction.events.on(onInput);
+  interaction.events.on((event) => moveFruitByHand(event, table, c));
+  if (TEST_BUILD) {
+    const hook = installForestTestHook(table, view.camera, ctx.canvas);
+    ctx.disposer.onDispose(hook);
+  }
 
   c.startRound();
   panel.say(ts('intro'));
@@ -186,18 +162,14 @@ function start(ctx: LevelContext): LevelSession {
       c.update(dt);
       table.update(dt, time);
       frames += 1;
-      if (TRACK_DRAW_CALLS && frames > 2) {
+      if (TEST_BUILD && frames > 2) {
         // The previous frame's level render (the host renders after update).
         const calls = ctx.renderer.info.render.calls;
         maxCalls = Math.max(maxCalls, calls);
         Object.assign(ctx.ui.dataset, { drawCalls: calls, maxDrawCalls: maxCalls });
       }
     },
-    resize(width, height) {
-      size = { width, height };
-      labels.setSize(width, height);
-      frame();
-    },
+    resize: framing.resize,
     dispose() {
       zoomHandle.dispose();
       sun.shadow.dispose();

@@ -1,5 +1,48 @@
 # Project changelog
 
+## 2026-12-23 — Maths levels fit phones held sideways, the Forest stays in sight
+
+- On a phone held sideways the questions of the garden, cave, market, number fort, valley and
+  workshop no longer scroll in Vietnamese on screens of 667 × 375 and more; the workshop used to
+  scroll by up to 500 px. On the lowest screens, while Safari shows its bars, a few questions with
+  a hint and a remark open still scroll by up to 24 px.
+- The workshop's tile boards are a picture that fits the phone, with squares of about 15 px on the
+  smallest phone held sideways and 20 px or more upright. iPads keep squares of 44 px.
+- Column sums keep their picture on phones, and the number typed in the city is always seen.
+- In the forest the friends, the counts, the baskets and the fruit pile stand in the part of the
+  screen the cards leave free, on phones, on iPads and in low laptop windows. Held sideways the
+  panel used to cover all of it, and on iPads with Safari's bars the line on top hid the friends.
+  On low or narrow screens six to ten baskets stand in one row, and the counts are as large as the
+  distance to the next one allows, so no count covers another.
+- A tap that slips up to 32 px on the glass still counts in the field, the forest and the city.
+  From 10 px on it used to do nothing, or to put a parcel back without choosing it.
+- Sums in the forest and the tower stay on one line on the smallest phones, and the cards around
+  a question no longer lie on each other.
+- Stars earned in a later stage before stage 1 are kept. The LOOK workbook and the extra book
+  open their stages in the main book's order, and such stars used to be lost.
+- A lesson that waits for its first English question is no longer ended by the dialog closed
+  just before it.
+
+## 2026-12-23 — Even answers, lessons that close cleanly, hints that help
+
+- Answers in the practice dialog stand in even rows as wide as the dialog. Three used to break
+  into 2 + 1 and four into 3 + 1, each as wide as its own words.
+- A lesson closed with its X no longer closes the next dialog the child opens, and its progress
+  is saved once.
+- The practice dialog keeps the right layout in Safari 18 to 26.4 too. A new CI job opens it in
+  WebKit 26.0 on every pull request.
+- The millimetre ruler numbers its centimetres and shows both ends of the object enlarged,
+  instead of 90 tiny numbers.
+- Clearer questions: "How many days is it from the 2nd to the 23rd?", savings "in two weeks",
+  "How much is this banknote worth?". Hints about line diagrams take two lines instead of four.
+- Hints of the cave no longer repeat the question (they were up to 173 letters long), and every
+  question there has a third hint of its own.
+- Counting full cars no longer gets the hint for the cars needed. The note after a wrong digit in
+  a column sum fits every column, not only the ones. When one false sentence or one wrong parcel
+  is left, the third hint no longer points at it, which left only the right answer.
+- Trips go in cars of four seats or more and twelve cars at most ("100 children, 3 to a car"
+  needed 34), and no evening is above 34 °C.
+
 ## 2026-12-23 — Daily practice and lessons fit iPads and iPhones in Safari
 
 - In Safari the practice dialog kept the layout of an earlier moment, so from the second

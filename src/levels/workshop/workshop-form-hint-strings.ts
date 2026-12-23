@@ -5,7 +5,7 @@
  */
 const vi = {
   h2AreaCompare: 'Hình nào có nhiều ô vuông hơn thì diện tích lớn hơn.',
-  h3AreaCompare: 'Đếm ô của hình A, ghi số ra giấy. Đếm tiếp hình B rồi so hai số nhé.',
+  h3AreaCompare: 'Đếm ô của hình A rồi nhớ lấy số đó. Đếm tiếp hình B và so hai số nhé.',
   h2PaperCompare: 'Mảnh giấy nào có nhiều ô vuông hơn thì diện tích lớn hơn.',
   h3PaperCompare: 'Đếm ô của mảnh A rồi nhớ lấy số đó. Đếm tiếp mảnh B và so hai số nhé.',
   h2PaperMore: 'Đếm ô vuông của từng mảnh giấy, rồi xem mảnh A hơn mảnh B mấy ô.',
@@ -61,7 +61,7 @@ const vi = {
   h3MlExprDouble: 'Gấp đôi là lấy hai lần: tính {a} × 2.',
   h3MlExprSum: 'Lấy số vừa tính cộng thêm {b} ml.',
   h2SideFromPerim: 'Bốn cạnh hình vuông dài bằng nhau, cộng cả bốn cạnh thì được chu vi.',
-  h3RulerRead: 'Tìm số cuối cùng mà vật đi qua, rồi đếm thêm các vạch nhỏ sau số đó.',
+  h3RulerRead: 'Đếm số xăng-ti-mét tròn, đổi ra mi-li-mét, rồi đếm vạch nhỏ còn lại.',
   h3RulerMm: 'Sau các xăng-ti-mét tròn, đếm những vạch nhỏ còn lại tới đầu kia.',
   h2FenceWall: 'Cạnh sát tường không cần rào. Chỉ cộng những cạnh được rào.',
   h2FenceGate: 'Cổng thì không rào: lấy chu vi bớt đi phần cổng.',
@@ -85,7 +85,7 @@ const vi = {
 
 const en: Record<keyof typeof vi, string> = {
   h2AreaCompare: 'The shape with more squares has the bigger area.',
-  h3AreaCompare: 'Count shape A and write the number down. Count shape B, then compare.',
+  h3AreaCompare: 'Count shape A and remember the number. Count shape B, then compare.',
   h2PaperCompare: 'The paper sheet with more squares has the bigger area.',
   h3PaperCompare: 'Count the squares of sheet A, then of sheet B, and compare the numbers.',
   h2PaperMore: 'Count the squares of each sheet, then see how many more A has.',
@@ -141,7 +141,7 @@ const en: Record<keyof typeof vi, string> = {
   h3MlExprDouble: 'Double means take it twice: work out {a} × 2.',
   h3MlExprSum: 'Add {b} ml to the number you just found.',
   h2SideFromPerim: 'The four sides of a square are equal and add up to the perimeter.',
-  h3RulerRead: 'Find the last number the object passes, then count the small marks after it.',
+  h3RulerRead: 'Count whole centimetres, turn them into millimetres, then add small marks.',
   h3RulerMm: 'After the whole centimetres, count the small marks left to the other end.',
   h2FenceWall: 'The side along the wall needs no fence. Add only the fenced sides.',
   h2FenceGate: 'The gate has no fence: take the gate away from the perimeter.',

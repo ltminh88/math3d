@@ -20,17 +20,30 @@ interface Split {
   r: number;
 }
 
-function split(rng: Rng, tier: SkillTier, minTotal = 0): Split {
-  const per = pick(rng, REMAINDER_DIVISORS[tier]);
+interface SplitLimits {
+  readonly minTotal?: number;
+  readonly minPer?: number;
+  readonly maxParts?: number;
+}
+
+function split(rng: Rng, tier: SkillTier, limits: SplitLimits = {}): Split {
+  const { minTotal = 0, minPer = 2, maxParts = MAX_NUMBER } = limits;
+  const per = pick(
+    rng,
+    REMAINDER_DIVISORS[tier].filter((n) => n >= minPer),
+  );
   const maxTotal = tier === 1 ? 30 : MAX_NUMBER;
   const r = randInt(rng, 1, per - 1);
   const q = randInt(
     rng,
     Math.max(tier === 3 ? 3 : 1, Math.ceil((minTotal - r) / per)),
-    Math.max(tier === 3 ? 3 : 1, Math.floor((maxTotal - r) / per)),
+    Math.max(tier === 3 ? 3 : 1, Math.min(maxParts, Math.floor((maxTotal - r) / per))),
   );
   return { total: q * per + r, per, q, r };
 }
+
+/** A class trip by car: no car seats two or three, and nobody orders 34 of them. */
+const TRIP_BY_CAR: SplitLimits = { minPer: 4, maxParts: 11 };
 
 interface FloorAsk {
   readonly q: string;
@@ -59,7 +72,7 @@ export const divRemFloor: ReasoningGenerator = (rng, tier) => {
   const item = pick(rng, ctx.nouns);
   // At least 20 m of rope, so even 9 m pieces cut it into two or more.
   const rope = ctx.key === 'divRemFloorRope';
-  const s = split(rng, tier, rope ? 20 : 0);
+  const s = split(rng, tier, { minTotal: rope ? 20 : 0 });
   const ask = FLOOR_ASK[ctx.key] as FloorAsk;
   const story = ref(
     ctx.key,
@@ -94,7 +107,7 @@ export const divRemFloor: ReasoningGenerator = (rng, tier) => {
 
 /** "Cần ít nhất mấy xe?": the remainder needs one more (the trap is rounding down). */
 export const divRemCeil: ReasoningGenerator = (rng, tier) => {
-  const s = split(rng, tier);
+  const s = split(rng, tier, TRIP_BY_CAR);
   // Phase 02: three trips for the same ceil (trip, camping, cinema).
   const storyKey = pick(rng, ['divRemCeil', 'divRemCeilCamp', 'divRemCeilCinema'] as const);
   const story = ref(storyKey, { total: s.total, per: s.per });

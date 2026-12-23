@@ -26,6 +26,7 @@
 - Hints: encourage → formula in words ("đi một vòng quanh viền", "đếm ô phủ kín") → partial (sides added so far / one row) → 3 misses reveal.
 - Look: workshop palette from 03, instanced tiles/ticks; ≤60 draw calls. Test hook `window.__workshop`.
 - Touch: every action by tap or on-screen button; keys optional (digits, Enter, arrows, Space for "đặt một hàng", H); targets ≥44 px (grid cells sized ≥44 px at phone width; grid ≤20 cells for tiling); no key hints on coarse pointers.
+  - Changed 2026-12-23 (owner): on phones the whole board shrinks until it fits beside or above the question, so its squares are about 15–40 px there; iPads keep ≥44 px. "Đặt một hàng" stays a full-size button for a finger that covers more than one square.
 
 ## Architecture
 ```

@@ -91,7 +91,7 @@ describe('explainWrongAnswer — group 5 fraction of a set', () => {
     );
     expect(explain(it, 1, 4)).toEqual({ key: 'fracLeftOnePart', params: { count: 12 } });
     expect(explain(it, 1, 12)).toEqual({ key: 'fracLeftOnePart', params: { count: 12 } });
-    expect(explain(it, 1, 7)).toEqual({ key: 'fracFallback' });
+    expect(explain(it, 1, 7)).toEqual({ key: 'fracWpLeftFallback' });
     expect(explain(it, 1, 8)).toBeNull();
   });
 

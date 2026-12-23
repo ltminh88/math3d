@@ -34,13 +34,17 @@ const SCROLL_ROOM: Record<string, number> = {
   workshop: 64,
 };
 
+/** The fence round on the smallest phone: with two hints open it scrolls by up to a line, one line
+ *  more on Linux, rather than getting a smaller picture. */
+const FENCE_ON_SMALLEST = /^360x640 meas-perimeter-rect .* (1?[0-9]|2[0-4])\/0 px out of sight$/;
+
 for (const level of STEP_CARD_LEVELS)
   test(`${level}: no question leaves the panel on a phone held upright`, async ({ page }) => {
     await openLevel(page, level, 'vi');
     const faults = await panelFaults(page, level, 'vi', FRAMES);
     expect(
       faults.filter((fault) => {
-        if (OTHER_LANES.test(fault)) return false;
+        if (OTHER_LANES.test(fault) || FENCE_ON_SMALLEST.test(fault)) return false;
         const scroll = /^(360x640|375x553) .* (\S+): (\d+)\/0 px out of sight$/.exec(fault);
         if (/^375x553 .* picture \d+ px high$/.test(fault)) return false;
         return !(

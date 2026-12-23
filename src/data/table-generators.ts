@@ -19,6 +19,7 @@ const TWO_WEEK_STORY: Partial<Record<HeaderGroup, string>> = {
   likes: 'tableStoryJoin',
   farm: 'tableStoryFarmWeeks',
   toys: 'tableStoryToysWeeks',
+  savings: 'tableStorySavingsWeeks',
 };
 
 const twoWeekStory = (group: HeaderGroup): string => TWO_WEEK_STORY[group] ?? TABLE_STORY[group];

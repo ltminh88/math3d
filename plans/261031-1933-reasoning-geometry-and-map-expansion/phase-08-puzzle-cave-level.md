@@ -18,6 +18,7 @@
 - Skill pool: reasoning (`wp-*`, `div-rem-*`, `choose-all-correct`, `tf-explain`, `expr-*`) + `meas-wp-fence`, `meas-perimeter-rect`, `meas-area-rect`, `geo-radius-diameter`.
 - Chamber formats rotated (no two in a row): word problem two steps (pad, pad); remainder "cần mấy xe" (pad, distractor = round-down); choose-all-correct (multi-select statements, ≥1 correct, ≤4 options); đúng/sai + giải thích (verdict + reason choice or fix); expression (choice of first op + pad).
 - Hints: encourage → sơ đồ đoạn thẳng description / restate the question → first step worked with "?" result → 3 misses reveal.
+  - Changed by the owner on 2026-12-23 (Q196): hints no longer restate the question; it stands on the card beside them, and with it a hint took up to five lines of a phone.
 - Look: low-poly cave (dark palette from 03 builder), instanced crystals dim → lit, torch light from emissive materials only (no extra shadow maps); camera moves chamber to chamber (instant with reduced motion); ≤60 draw calls. Test hook `window.__cave`.
 - Celebration: "Bạn đã giải hết câu đố trong hang!"; quest card reaches the chapter 2 closing card.
 - Touch: every step by tap (cards, pad, Đúng/Sai, Xong, hint, next); keys optional (digits, Enter, 1–4, Space toggles in multi-select, H); targets ≥44 px; no key hints on coarse pointers.
