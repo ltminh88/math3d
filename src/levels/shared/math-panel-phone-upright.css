@@ -1,38 +1,46 @@
-/* Upright phones: flex panel, picture takes leftover room. */
 @media (max-height: 1000px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
-  .level-layer section[class*="-panel "]:not(.island-panel, .look-panel, .english-panel) {
+  /* biome-ignore format: explicit panel list */
+  .level-layer :is(.field-panel, .forest-panel, .city-panel, .tower-panel, .garden-panel,
+    .valley-panel, .workshop-panel, .cave-panel, .market-panel, .numberfort-panel) {
     display: flex;
-    flex-direction: column;
+    flex-flow: column;
     top: auto;
     left: 12px;
     right: 12px;
     bottom: max(12px, env(safe-area-inset-bottom));
-    width: auto;
-    max-height: calc(100% - 138px);
-    padding: 12px 14px;
+    max-height: calc(100% - 164px);
     & > * {
       flex: none;
-      min-height: 0;
     }
     &
       :is(
         .market-scene,
         .numberfort-scene,
-        .garden-pots,
-        .workshop-board-host,
-        .cave-card,
-        .garden-card,
-        .valley-card,
+        .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene),
         .workshop-board,
         .workshop-fence
       ) {
       flex: 0 1 auto;
       display: flex;
-      flex-direction: column;
+      flex-flow: column;
+      min-height: 130px;
+    }
+    & .workshop-board-host {
+      min-height: 112px;
+    }
+    & .workshop-board-host:has(.workshop-fence) {
+      min-height: 145px;
+    }
+    & :is(.workshop-board, .workshop-fence) {
       min-height: 0;
-      & > * {
-        flex: none;
-        min-height: 0;
+    }
+    & .workshop-fence {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: minmax(min-content, 1fr) auto;
+      align-items: center;
+      & .workshop-svg {
+        grid-column: 1 / -1;
       }
     }
     &
@@ -41,75 +49,61 @@
         .numberfort-scene svg,
         .workshop-svg,
         .workshop-board .dialog-scene,
-        .cave-card svg,
-        .garden-card svg,
-        .valley-card svg
+        .kit-step-card__story svg
       ) {
       flex: 0 1 auto;
-      min-height: 96px;
-    }
-    & :is(.workshop-board, .kit-step-card) {
-      flex: 0 1 auto;
-      min-height: 0;
-    }
-    & :is(.market-scene, .numberfort-scene) svg {
-      max-height: 190px;
-    }
-    & .workshop-svg {
+      min-height: 100px;
       max-height: 150px;
-      min-height: 84px;
     }
     & .workshop-board .dialog-scene {
-      max-height: 100px;
-      min-height: 88px;
-    }
-    & .workshop-board-host {
-      min-height: 128px;
-    }
-    & .garden-pots {
-      min-height: 44px;
-    }
-    & :is(.workshop-walk-next, .workshop-place-row, [class*="hint-button"]):disabled {
-      display: none;
+      min-height: 112px;
+      max-height: 112px;
     }
     &
       :is(
+        .workshop-place-row:disabled,
+        [class*="hint-button"]:disabled,
         [class$="-dots"],
         .cave-crystals,
         .market-rounds,
         .numberfort-rounds,
         .tower-floors,
         .valley-stones,
-        .field-eyebrow,
-        .workshop-station
+        .field-eyebrow
       ) {
       display: none;
-    }
-    & :is(.hint-area, .feedback) {
-      margin-top: 4px;
-      padding-block: 4px;
     }
     & button {
       min-height: 44px;
     }
-    & .field-answers .answer {
-      min-height: 50px;
+    & :is(.workshop-card-host, .market-card, .garden-card, .cave-card, .valley-card) {
+      margin-top: 2px;
     }
-    & :is(.field-tip, .field-tools) {
-      margin-bottom: 4px;
+    & :is(.kit-step-card, .kit-step-card__steps) {
+      gap: 4px;
     }
-    & .field-answers {
-      gap: 6px;
+    & .workshop-actions {
+      margin-top: 2px;
+    }
+    & :is(.hint-area, .feedback) {
+      margin-block: 0;
+      padding-block: 2px;
+      & button {
+        min-height: 44px;
+      }
     }
   }
-  .level-layer [class*="-guide "]:not(.island-guide, .look-guide) {
-    top: 52px;
-    left: 12px;
+  /* biome-ignore format: explicit guide list */
+  .level-layer :is(.field-guide, .forest-guide, .city-guide, .tower-guide, .garden-guide,
+    .valley-guide, .workshop-guide, .cave-guide, .market-guide, .numberfort-guide) {
+    inset: 52px auto auto 12px;
     transform: none;
     width: calc(100% - 76px);
-    padding: 8px 12px;
-    font-size: 13px;
-    line-height: 1.25;
+  }
+  @media (max-height: 700px) {
+    .level-layer :is(.workshop-station, .market-stage, .garden-kind, .cave-format) {
+      display: none;
+    }
   }
   @media (pointer: coarse) {
     .level-layer [class$="-keys"] {

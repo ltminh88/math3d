@@ -478,3 +478,107 @@ export async function driveRegion(page: Page, region: string, hooks: DriveHooks)
     if (after?.done) break;
   }
 }
+
+export type PanelMeasure = {
+  scroll: number;
+  overlaps: number;
+  zoomOverlap: boolean;
+  sample: string;
+  pic: number;
+  minPic: number;
+  minOut: number;
+  small: number;
+};
+
+/** Parts a child reads or taps lying on each other, panel scroll, zoom cover. */
+export const measurePanel = (page: Page, region: string): Promise<PanelMeasure> =>
+  page.evaluate((r) => {
+    const panel = document.querySelector(`.${r}-panel`) as HTMLElement;
+    const visible = (el: Element) => {
+      const b = el.getBoundingClientRect();
+      const st = getComputedStyle(el);
+      return b.width > 0 && b.height > 0 && st.display !== 'none' && st.visibility !== 'hidden'
+        ? b
+        : null;
+    };
+    const drawn = (el: Element) => {
+      if (!visible(el)) return null;
+      const bare = getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)';
+      if (el.matches('svg') || (el.matches('button') && !bare)) return el.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const b = range.getBoundingClientRect();
+      return b.width > 0 && b.height > 0 ? b : null;
+    };
+    const parts = [
+      ...panel.querySelectorAll(
+        '.kit-step-card__story, .kit-step, .hint-area, .feedback, button[class*="-next"],' +
+          ' button[class*="hint-button"], .workshop-board > *, [class*="-scene"] > svg,' +
+          ' .garden-pots, .workshop-walk',
+      ),
+      ...[...panel.children].filter((el) =>
+        /-(station|stage|kind|format|prompt)\b/.test(el.className),
+      ),
+    ];
+    const boxes = parts.flatMap((el) => {
+      const b = drawn(el);
+      return b ? [{ el, b }] : [];
+    });
+    let overlaps = 0;
+    const samples: string[] = [];
+    boxes.forEach((a, i) => {
+      for (const b of boxes.slice(i + 1)) {
+        if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
+        const w = Math.min(a.b.right, b.b.right) - Math.max(a.b.left, b.b.left);
+        const h = Math.min(a.b.bottom, b.b.bottom) - Math.max(a.b.top, b.b.top);
+        if (w > 2 && h > 3) {
+          overlaps += 1;
+          if (samples.length < 3)
+            samples.push(
+              `${(a.el.getAttribute('class') ?? '').slice(0, 24)}x${(b.el.getAttribute('class') ?? '').slice(0, 24)} ${Math.round(w)}x${Math.round(h)}`,
+            );
+        }
+      }
+    });
+    const pb = panel.getBoundingClientRect();
+    const zoom = document.querySelector('.level-zoom');
+    const zb = zoom ? visible(zoom) : null;
+    const zoomOverlap =
+      !!zb && zb.left < pb.right && zb.right > pb.left && zb.top < pb.bottom && zb.bottom > pb.top;
+    let pic = 0;
+    let minPic = 0;
+    for (const svg of panel.querySelectorAll('svg')) {
+      const b = visible(svg);
+      if (!b || b.height < 30 || b.width < 60) continue;
+      pic = Math.max(pic, b.height);
+      for (const t of svg.querySelectorAll('text')) {
+        const m = (t as SVGTextElement).getScreenCTM();
+        if (!m || !(t.textContent ?? '').trim()) continue;
+        const size = Number.parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.a, m.b);
+        if (size > 0 && (minPic === 0 || size < minPic)) minPic = size;
+      }
+    }
+    let minOut = 0;
+    for (const el of panel.querySelectorAll('*')) {
+      const own = [...el.childNodes].some(
+        (n) => n.nodeType === 3 && (n.textContent ?? '').trim().length > 0,
+      );
+      if (!own || el.closest('svg') || el.tagName === 'KBD' || !visible(el)) continue;
+      const size = Number.parseFloat(getComputedStyle(el).fontSize);
+      if (size > 0 && (minOut === 0 || size < minOut)) minOut = size;
+    }
+    const small = [...panel.querySelectorAll('button')].filter((btn) => {
+      const b = visible(btn);
+      return !!b && (b.width < 43.5 || b.height < 43.5);
+    }).length;
+    return {
+      scroll: Math.max(0, panel.scrollHeight - panel.clientHeight),
+      overlaps,
+      zoomOverlap,
+      sample: samples.join(' '),
+      pic: Math.round(pic),
+      minPic: Math.round(minPic * 10) / 10,
+      minOut,
+      small,
+    };
+  }, region);
