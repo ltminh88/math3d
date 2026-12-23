@@ -1,0 +1,64 @@
+/* Pick-notes questions on iPad and desktop frames: notes picture and step
+   card side by side; the letter answers share one row. */
+
+
+/* A pick-notes question lays the notes picture and the step card side by
+   side; the letter answers already share one row. Portrait iPads keep the
+   right-hand column and the guide's left column clear. */
+@media (min-width: 700px) and (min-height: 521px) and (max-height: 799px),
+  (min-width: 1000px) and (min-height: 800px) {
+  .level-layer .market-panel:has(.kit-multi--short) {
+    display: grid;
+    grid-template-columns: minmax(240px, 320px) 1fr 1fr;
+    grid-template-areas:
+      'stage stage stage'
+      'keys card card'
+      'scene feedback feedback'
+      'scene hintbutton next'
+      'scene hint hint';
+    column-gap: 18px;
+    align-content: start;
+  }
+  .market-panel:has(.kit-multi--short) .market-stage {
+    grid-area: stage;
+  }
+  .market-panel:has(.kit-multi--short) .market-scene {
+    grid-area: scene;
+  }
+  .market-panel:has(.kit-multi--short) .market-card {
+    grid-area: card;
+  }
+  .market-panel:has(.kit-multi--short) .feedback {
+    grid-area: feedback;
+  }
+  .market-panel:has(.kit-multi--short) .market-hint-button {
+    grid-area: hintbutton;
+    justify-self: start;
+  }
+  .market-panel:has(.kit-multi--short) .market-hint {
+    grid-area: hint;
+  }
+  .market-panel:has(.kit-multi--short) .market-next {
+    grid-area: next;
+  }
+  .market-panel:has(.kit-multi--short) .market-keys {
+    grid-area: keys;
+  }
+}
+@media (min-width: 1000px) and (min-height: 800px) {
+  .level-layer .market-panel:has(.kit-multi--short) {
+    width: min(640px, calc(100% - 32px));
+  }
+}
+
+@media (min-width: 700px) and (min-height: 521px) and (max-height: 799px) {
+  .level-layer .market-panel:has(.kit-multi--short) {
+    max-height: calc(100% - 118px);
+  }
+  .market-panel:has(.kit-multi--short) :is(.feedback, .market-hint, .market-next, .market-keys) {
+    margin-top: 4px;
+  }
+}
+.market-panel:has(.kit-multi--short) > * {
+  min-width: 0;
+}

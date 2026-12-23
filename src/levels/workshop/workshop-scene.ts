@@ -20,6 +20,8 @@ import { workshopStrings } from './workshop-strings';
 import { installWorkshopTestHook } from './workshop-test-hook';
 import './workshop-level.css';
 import './workshop-board.css';
+import './workshop-tiles.css';
+import './workshop-tiles-ipad.css';
 
 const TRACK_DRAW_CALLS = import.meta.env.MODE === 'test';
 
