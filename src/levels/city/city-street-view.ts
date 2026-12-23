@@ -78,13 +78,10 @@ export class CityStreetView {
     this.round = round;
     this.delivered.clear();
     this.rejected.clear();
-    const slots = parcelSlots(round.parcels.length);
     this.parcels.forEach((parcel, i) => {
-      const x = slots[i];
-      parcel.visible = x !== undefined;
-      if (x === undefined) return;
-      this.targets[i]?.set(x, PARCEL_Y, PARCEL_Z);
-      parcel.position.set(x, PARCEL_Y, PARCEL_Z);
+      parcel.visible = i < round.parcels.length;
+      this.returnHome(i);
+      parcel.position.copy(this.targets[i] as Vector3);
       parcel.rotation.set(0, 0, 0);
       this.proxies[i]?.position.copy(parcel.position);
     });

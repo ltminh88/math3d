@@ -1,6 +1,6 @@
 // What a finger does in the street, on the screens the level is played on: the real houses, camera,
 // parcels and input code; only the glass is made up.
-import { type Mesh, Scene, Vector3 } from 'three';
+import { type Mesh, Raycaster, Scene, Vector2, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { InteractionController } from '../../core/input/interaction-controller';
 import type { InteractionEvent } from '../../core/input/interaction-types';
@@ -13,7 +13,7 @@ import { TypedEmitter } from '../../core/input/typed-emitter';
 import { mulberry32 } from '../../learning/seeded-rng';
 import { CityCamera, type FreeArea, STREET_FRAME } from './city-camera';
 import { buildCityDiorama } from './city-diorama-builder';
-import { HOUSE_X, HOUSE_Z, REVERSE_HOUSE } from './city-layout';
+import { HOUSE_X, HOUSE_Z, PARCEL_SIZE, PARCEL_Z, REVERSE_HOUSE } from './city-layout';
 import { cityPictureFinder } from './city-picture-finder';
 import { planCityRounds, REVERSE_BOX } from './city-round-flow';
 import { CityStreetView, houseZoneId, parcelId } from './city-street-view';
@@ -39,7 +39,8 @@ const PARTS = {
 } as const;
 type At = { x: number; y: number };
 const NO_BOARDS = { children: [] } as unknown as HTMLElement;
-const { houses } = buildCityDiorama(new Scene());
+const { root, houses } = buildCityDiorama(new Scene());
+root.updateMatrixWorld(true);
 
 /** The middle of every triangle of `mesh`. */
 function surfaceOf(mesh: Mesh): Vector3[] {
@@ -169,6 +170,25 @@ describe.each(SCREENS)('in the street on %s', (_name, screen) => {
       }
   });
 
+  it('no parcel lies behind the postman or VLM', () => {
+    for (const round of [ONE_PARCEL, THREE_PARCELS])
+      for (const i of round.parcels.keys()) {
+        const { view, infoAt, parcelAt, onGlass } = play(screen, round);
+        const middle = parcelAt(i);
+        const end = PARCEL_SIZE / 2;
+        const ends = [-end, end].map(
+          (x) => onGlass(x, 0.32, PARCEL_Z).x - onGlass(0, 0.32, PARCEL_Z).x,
+        );
+        for (const dx of [0, ...ends]) {
+          const { x, y } = infoAt({ x: middle.x + dx, y: middle.y }).ndc;
+          const ray = new Raycaster();
+          ray.setFromCamera(new Vector2(x, y), view.camera);
+          // Without the parcel the eye meets the road behind it.
+          expect(ray.intersectObject(root)[0]?.point.z, parcelId(i)).toBeLessThan(PARCEL_Z);
+        }
+      }
+  });
+
   it('a tap between the houses or on the road puts the parcel down', () => {
     const { press, parcelAt, onGlass } = play(screen);
     for (const at of [onGlass(0, 1.5, HOUSE_Z), onGlass(0, 0, 6), onGlass(4.8, 2, HOUSE_Z)]) {
@@ -194,11 +214,11 @@ describe.each(SCREENS)('in the street on %s', (_name, screen) => {
           }
   });
 
-  it('each of three parcels reaches the house: its wall and its roof are a real drag away', () => {
+  it('each of three parcels reaches the house: its door, wall and roof are a real drag away', () => {
     const { press, parcelAt, onGlass } = play(screen, THREE_PARCELS);
     const x = HOUSE_X[REVERSE_HOUSE] ?? 0;
     for (const i of THREE_PARCELS.parcels.keys())
-      for (const at of [onGlass(x, 1.27, -0.32), onGlass(x, 2.9, -0.8)])
+      for (const at of [onGlass(x, 0, 0.9), onGlass(x, 1.27, -0.32), onGlass(x, 2.9, -0.8)])
         expect(press(parcelAt(i), at)).toEqual([
           `drop ${parcelId(i)} on ${houseZoneId(REVERSE_HOUSE)}`,
         ]);
