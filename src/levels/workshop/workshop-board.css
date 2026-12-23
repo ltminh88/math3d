@@ -222,6 +222,8 @@
   min-height: 44px;
   padding: 6px 16px;
 }
-.workshop-tiles--pair {
-  flex-wrap: nowrap;
+@media (min-width: 700px) and (min-height: 521px) {
+  .workshop-tiles--pair {
+    flex-wrap: nowrap;
+  }
 }
