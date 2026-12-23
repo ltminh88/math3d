@@ -75,7 +75,7 @@
       & .field-answers .answer {
         padding-block: 2px;
       }
-      & .field-equations > .primary {
+      & :is(.field-equations > .primary, .field-next) {
         margin-top: 4px;
         padding-block: 11px;
       }

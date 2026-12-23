@@ -19,6 +19,7 @@ interface Frame {
 }
 const FRAMES: Record<string, Frame[]> = {
   'mobile-pixel': [
+    { width: 375, height: 553 },
     { width: 360, height: 640 },
     { width: 375, height: 667 },
     { width: 390, height: 844 },
