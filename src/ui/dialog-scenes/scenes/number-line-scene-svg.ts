@@ -74,7 +74,9 @@ function renderNumberLine(scene: NumberLineScene): SVGElement {
         class: 'ds-point',
       }),
     );
-    svg.append(dsLabel(midX, LINE_Y - h / 2 - 15, jump.by >= 0 ? `+${jump.by}` : `${jump.by}`));
+    svg.append(
+      dsLabel(midX, Math.max(16, LINE_Y - h / 2 - 18), jump.by >= 0 ? `+${jump.by}` : `${jump.by}`),
+    );
   }
   let missingSeen = 0;
   scene.marks.forEach((mark, i) => {
