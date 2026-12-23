@@ -29,10 +29,10 @@
 }
 
 @media (max-width: 700px) and (min-height: 521px) {
-  #dialog-content:has(.daily-scene:not(:empty)) .kit-choices--long .kit-choices__pair {
+  #dialog-content:has(.daily-scene > .dialog-scene) .kit-choices--long .kit-choices__pair {
     flex-basis: 100%;
   }
-  #dialog-content:has(.daily-scene:not(:empty)) .kit-choices--long .kit-choices__pair button {
+  #dialog-content:has(.daily-scene > .dialog-scene) .kit-choices--long .kit-choices__pair button {
     min-width: 0;
     padding: 8px 6px;
   }
