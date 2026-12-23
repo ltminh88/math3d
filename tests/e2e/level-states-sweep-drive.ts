@@ -19,6 +19,8 @@ export interface SweepMeasure {
   /** Height of the tallest picture, and the smallest text drawn in one, in px on screen. */
   pic: number;
   picText: number;
+  /** Pairs of labels inside one picture lying on top of each other. */
+  picLabelOverlaps: number;
   /** Pairs lying on top of each other: parts of the panel (words, picture, keys, hint, remark,
    *  way on), and the cards on the screen (leave, zoom, guide, progress, the panel itself). */
   overlaps: number;
@@ -51,6 +53,7 @@ export function measurePanelInPage(level: string): SweepMeasure {
     sample: panel ? '' : 'no panel',
     pic: 0,
     picText: 0,
+    picLabelOverlaps: 0,
     overlaps: 0,
     brokenAnswers: 0,
   };
@@ -124,16 +127,27 @@ export function measurePanelInPage(level: string): SweepMeasure {
   }
   let pic = 0;
   let picText = 0;
+  let picLabelOverlaps = 0;
   for (const svg of panel.querySelectorAll('svg')) {
     const r = visible(svg);
     if (!r || r.height < 30 || r.width < 60) continue;
     pic = Math.max(pic, r.height);
+    const labels: DOMRect[] = [];
     for (const t of svg.querySelectorAll('text')) {
       const m = (t as SVGTextElement).getScreenCTM();
       if (!m || !(t.textContent ?? '').trim()) continue;
+      if (getComputedStyle(t).display === 'none') continue;
       const size = Number.parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.a, m.b);
       if (size > 0 && (picText === 0 || size < picText)) picText = size;
+      labels.push(t.getBoundingClientRect());
     }
+    labels.forEach((a, i) => {
+      for (const b of labels.slice(i + 1)) {
+        const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (w > 2 && h > 3) picLabelOverlaps += 1;
+      }
+    });
   }
   // The parts a child reads or taps, each by the box of what is drawn in it: a title may be
   // laid out as wide as the panel with the hint button beside its words.
@@ -220,6 +234,7 @@ export function measurePanelInPage(level: string): SweepMeasure {
     sample: samples.join(' '),
     pic: Math.round(pic),
     picText: Math.round(picText * 10) / 10,
+    picLabelOverlaps,
     overlaps,
     brokenAnswers,
   };
