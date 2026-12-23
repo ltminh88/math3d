@@ -154,7 +154,12 @@ export function measurePanelInPage(level: string): SweepMeasure {
     const range = document.createRange();
     range.selectNodeContents(el);
     const r = range.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 ? r : null;
+    if (r.width === 0 || r.height === 0) return null;
+    if (el.childElementCount > 0) return r;
+    // Words are measured as tall as their font reaches at most, which is more than their line.
+    const line = Number.parseFloat(getComputedStyle(el).lineHeight);
+    const above = Math.max(0, ((range.getClientRects()[0]?.height ?? 0) - line) / 2) || 0;
+    return new DOMRect(r.x, r.y + above, r.width, r.height - 2 * above);
   };
   const parts = [
     ...panel.querySelectorAll(

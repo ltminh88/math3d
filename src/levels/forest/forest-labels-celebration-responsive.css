@@ -27,38 +27,25 @@
   background: #f9e5d6;
   color: #a27350;
 }
-/* On a phone the friends stand as close together as a marked count is wide: the sign goes above
-   the number there, so no count covers its neighbour's. */
-@media (max-width: 700px), (max-height: 520px) and (max-width: 1000px) {
-  .forest-chip[data-mark] {
-    width: min-content;
-    padding: 2px 5px;
-    border-radius: 12px;
-    font-size: 16px;
-    line-height: 1;
-    white-space: normal;
-  }
-  /* More than five baskets stand in one long row. */
-  .forest-labels:where(.crowded) > .forest-chip {
-    min-width: 22px;
-    padding: 1px 4px;
-    font-size: 16px;
-  }
+/* Friends and baskets that stand closer together than a count is wide: forest-count-labels.ts
+   measures it. First the sign of a marked count goes above its number, then all get smaller. */
+.forest-labels:where(:not([data-size="wide"])) > .forest-chip[data-mark] {
+  width: min-content;
+  padding: 2px 5px;
+  border-radius: 12px;
+  font-size: 16px;
+  line-height: 1;
+  white-space: normal;
 }
-/* The baskets are drawn smaller sideways, and smallest while Safari shows its bars. */
-@media (max-height: 520px) and (max-width: 1000px) {
-  .forest-labels > .forest-chip {
-    min-width: 22px;
-    padding: 1px 4px;
-    font-size: 16px;
-  }
+.forest-labels[data-size="small"] > .forest-chip {
+  min-width: 22px;
+  padding: 1px 4px;
+  font-size: 16px;
 }
-@media (max-height: 340px) and (max-width: 1000px) {
-  .forest-labels > .forest-chip {
-    min-width: 18px;
-    padding: 1px 2px;
-    font-size: 14px;
-  }
+.forest-labels[data-size="least"] > .forest-chip {
+  min-width: 18px;
+  padding: 1px 2px;
+  font-size: 14px;
 }
 .forest-done {
   position: absolute;
@@ -118,6 +105,14 @@
   }
   .forest-keys {
     display: none;
+  }
+}
+
+/* On every screen lower than this the panel stands below the clearing: with two rows of keys the
+   friends keep room enough to be counted, also under a hint and a remark. */
+@media (max-height: 799px) {
+  .forest-panel .kit-pad {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 

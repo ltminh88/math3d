@@ -110,6 +110,10 @@
     & button {
       min-height: 44px;
     }
+    /* The lamp in this label is as tall as each system draws it: math-panel-portrait-short.css. */
+    & .workshop-hint-button {
+      min-height: 45px;
+    }
     & :is(.workshop-card-host, .market-card, .garden-card, .cave-card, .valley-card) {
       margin-top: 2px;
     }

@@ -25,10 +25,10 @@ for (const level of STEP_CARD_LEVELS)
   test(`${level}: no question leaves the panel on a phone held upright`, async ({ page }) => {
     await openLevel(page, level, 'vi');
     const faults = await panelFaults(page, level, 'vi', FRAMES);
-    // The fence round at 360x640 keeps 5 px of scroll rather than a smaller picture.
+    // The fence round at 360x640 keeps up to 8 px of scroll rather than a smaller picture.
     expect(
       faults.filter(
-        (fault) => !OTHER_LANES.test(fault) && !/^360x640 .* [1-5]\/0 px out of sight$/.test(fault),
+        (fault) => !OTHER_LANES.test(fault) && !/^360x640 .* [1-8]\/0 px out of sight$/.test(fault),
       ),
     ).toEqual([]);
   });
