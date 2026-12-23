@@ -159,7 +159,10 @@
       font-size: 14px;
       line-height: 1.3;
     }
-    & .kit-step--done .kit-step__prompt {
+    /* The step just finished still shows what was asked; the ones before it only the answer. The
+       tiles and the fence need the height of its question too. */
+    &:has(.workshop-tiles, .workshop-area, .workshop-fence) .kit-step--done .kit-step__prompt,
+    & .kit-step--done:nth-last-child(n + 3) .kit-step__prompt {
       display: none;
     }
     & .kit-clock-setter {
