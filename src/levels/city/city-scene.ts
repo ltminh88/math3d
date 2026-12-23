@@ -22,6 +22,7 @@ import { cityStrings } from './city-strings';
 import { installCityTestHook } from './city-test-hook';
 import './city-hud-and-panel.css';
 import './city-labels-celebration-responsive.css';
+import './city-phone-landscape.css';
 
 const TRACK_DRAW_CALLS = import.meta.env.MODE === 'test';
 /** Building shown fully lit behind the celebration card. */

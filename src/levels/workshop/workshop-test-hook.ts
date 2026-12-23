@@ -4,8 +4,15 @@
 // when the level exits.
 import { renderMeasurementPrompt } from '../../measurement/measurement-strings';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
+import {
+  installLevelSweepHook,
+  sweepRng,
+  sweepStats,
+  sweepSteps,
+} from '../shared/level-sweep-test-hook';
 import type { WorkshopRoundController } from './workshop-round-controller';
-import { rectOf } from './workshop-round-plan';
+import { planWorkshopRounds, rectOf, type WorkshopRound } from './workshop-round-plan';
+import { STATION_OF } from './workshop-stations';
 
 /** What a step expects; choices by their index in the card (keys 1-4) and label. */
 export type WorkshopPlannedStep =
@@ -99,7 +106,24 @@ export function installWorkshopTestHook(c: WorkshopRoundController): () => void 
         rect: rectOf(r.item),
       })),
   };
+  const removeSweep = installLevelSweepHook({
+    level: 'workshop',
+    skills: Object.keys(STATION_OF),
+    present(skillId, seed, tier) {
+      const round = planWorkshopRounds(
+        [skillId],
+        sweepStats(skillId, tier),
+        sweepRng(seed),
+      )[0] as WorkshopRound;
+      (flow.rounds as WorkshopRound[])[0] = round;
+      flow.index = -1;
+      flow.next();
+      c.startRound();
+      return sweepSteps(round.item);
+    },
+  });
   return () => {
+    removeSweep();
     delete window.__workshop;
   };
 }

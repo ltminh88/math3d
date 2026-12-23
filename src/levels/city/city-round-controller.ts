@@ -131,6 +131,7 @@ export class CityRoundController {
     this.ctx.learning.record(result.outcome);
     const reward = this.tally.add(result.outcome);
     const equation = `${round.table} × ${round.other} = ${round.product}`;
+    this.panel.equation.textContent = equation;
     const correct = result.verdict === 'correct';
     const text = this.ts(correct ? 'correct' : 'revealed', { equation });
     this.panel.setFeedback(text, correct ? 'success' : 'gentle');

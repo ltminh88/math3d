@@ -79,17 +79,19 @@
   /* City keeps the street beside the panel: the house number badges are projected into
      the free area left of the panel, and the camera will not squeeze them into less
      than about a third of the width, so a full-width dock covers the last badge. A
-     narrower panel with a wider answer column (the six-key pad needs 294 px) leaves
-     the badges clear at 740-844 px wide. */
+     narrower panel leaves the badges clear at 740-844 px wide. Its pad has four keys in
+     a row, so the sum beside it can have a third of the panel and stay on one line.
+     What stands where in it is in city-phone-landscape.css. */
   .level-layer .city-panel {
     width: min(500px, calc(100% - 280px));
-    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
   }
   /* The field plot is the 3D canvas left of the panel, not a card inside it: a
      full-width dock leaves no canvas for the soil cells, and the tall guide
      column pushes the plot below the frame. Dock the panel at its regular
      width, spread the guide over the free canvas so it stays short, and put
-     the zoom group beside the leave button, clear of both. */
+     the zoom group beside the leave button, clear of both. What stands where in
+     the panel is in field-phone-landscape.css. */
   .level-layer .field-panel {
     width: min(320px, calc(100% - 380px));
   }
@@ -99,41 +101,6 @@
   .level-layer .field-speech p {
     font-size: 13px;
     line-height: 1.35;
-  }
-  .level-layer .field-tool {
-    min-height: 45px;
-    padding: 6px 4px;
-    font-size: 13px;
-    line-height: 1.2;
-    gap: 4px;
-  }
-  /* The narrower dock wraps the prompt, tip and tool labels taller: tighten the
-     left column's margins and line heights so asking and wrong states fit the
-     360 px frame without scrolling. Text stays >= 13 px, tools stay >= 45 px. */
-  .level-layer .field-panel .field-eyebrow {
-    margin-bottom: 2px;
-  }
-  .level-layer .field-panel .field-dots {
-    margin-bottom: 4px;
-  }
-  .level-layer .field-panel .field-prompt {
-    margin-bottom: 4px;
-    font-size: 18px;
-    line-height: 1.15;
-  }
-  .level-layer .field-panel .field-tip {
-    margin-bottom: 6px;
-    line-height: 1.35;
-  }
-  .level-layer .field-panel .field-tools {
-    margin-bottom: 0;
-  }
-  .level-layer .field-panel .feedback {
-    margin-top: 4px;
-    line-height: 1.35;
-  }
-  .level-layer .field-panel .field-pad {
-    gap: 6px;
   }
   .level-layer:has(.field-panel) .level-zoom {
     top: max(12px, env(safe-area-inset-top));
@@ -145,7 +112,8 @@
      the round cannot be played. A narrower panel (the six-key pad still fits its
      column) leaves the board a free strip on the left, the guide runs as a strip
      over the top instead of a tall left column over the board, and the zoom group
-     sits under the leave button, clear of the board's lower targets. */
+     sits under the leave button, clear of the board's lower targets. What stands where
+     in the panel is in valley-phone-landscape.css. */
   .level-layer .valley-guide {
     top: max(12px, env(safe-area-inset-top));
     left: 162px;
@@ -158,83 +126,9 @@
     padding-block: 4px;
     grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
   }
-  /* The narrower, shorter dock keeps the hint state inside the frame: the rows
-     give up their spare margins, text and targets keep their sizes. The tallest
-     drawn card (pad plus hint) still scrolled the dock by 14 px at 740x360 on
-     the fine-pointer projects, where the same frame is measured, so the guide
-     strip, the dock padding, the pad keys and the turn buttons also give up
-     their spare pixels; every target stays at least 44 px. */
-  .level-layer .valley-panel .valley-prompt {
-    margin-bottom: 2px;
-  }
-  .level-layer .valley-panel .valley-story {
-    margin-bottom: 0;
-  }
-  .level-layer .valley-panel .hint-area {
-    margin-top: 0;
-    padding-block: 2px;
-  }
-  .level-layer .valley-panel .valley-card .kit-pad__key {
-    min-height: 44px;
-  }
-  .level-layer .valley-panel .valley-turn {
-    min-width: 44px;
-    min-height: 44px;
-  }
-  .level-layer .valley-panel .feedback {
-    margin-top: 2px;
-  }
-  .level-layer .valley-panel .valley-next {
-    margin-top: 4px;
-  }
   .level-layer:has(.valley-panel) .level-zoom {
     top: 68px;
     bottom: auto;
-  }
-}
-
-/* Garden, cave and numberfort on phone landscape: a multi-step card keeps every done
-   step above the pad, so two done steps pushed the pad's last row past the 360 px
-   frame. Done steps read on one line (prompt then answer), the story and pad display
-   tighten, and the numberfort scene caps lower; keys stay 44 px, text stays >= 13 px. */
-@media (max-height: 520px) and (max-width: 1000px) {
-  .level-layer :is(.garden-panel, .cave-panel, .numberfort-panel) .kit-step--done {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 8px;
-    align-items: baseline;
-    font-size: 14px;
-    line-height: 1.3;
-  }
-  .level-layer :is(.garden-panel, .cave-panel, .numberfort-panel) .kit-step-card__story {
-    font-size: 16px;
-    line-height: 1.3;
-  }
-  .level-layer :is(.garden-panel, .cave-panel, .numberfort-panel) .kit-step__prompt {
-    margin-bottom: 2px;
-  }
-  .level-layer
-    :is(.garden-panel, .cave-panel, .numberfort-panel)
-    .kit-step--done
-    .kit-step__prompt {
-    margin: 0;
-  }
-  .level-layer :is(.garden-panel, .cave-panel, .numberfort-panel) .kit-step-card .kit-pad {
-    gap: 4px;
-  }
-  .level-layer :is(.garden-panel, .cave-panel, .numberfort-panel) .kit-step-card .kit-pad__display {
-    min-height: 34px;
-    line-height: 34px;
-  }
-  .level-layer :is(.garden-panel, .cave-panel, .numberfort-panel) .feedback {
-    margin-top: 4px;
-  }
-  .level-layer :is(.garden-hint-button, .cave-hint-button, .numberfort-hint-button) {
-    margin-top: 4px;
-    min-height: 45px;
-  }
-  .level-layer .numberfort-panel .numberfort-scene svg {
-    max-height: 96px;
   }
 }
 

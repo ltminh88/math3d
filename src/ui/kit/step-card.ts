@@ -72,6 +72,8 @@ export function createStepCard(
   let widget: StepWidget | null = null;
   const element = doc.createElement('section');
   element.className = 'kit-step-card';
+  // How long the card will get, known before its first answer: sheets give long ones wider lines.
+  element.setAttribute('data-steps', String(steps.length));
   const story = doc.createElement('p');
   story.className = 'kit-step-card__story';
   setExpressionText(story, renderPrompt(item.story), doc);
