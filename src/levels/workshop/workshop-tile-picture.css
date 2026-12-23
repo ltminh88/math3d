@@ -1,0 +1,22 @@
+/* The tiling board drawn as a picture (workshop-tile-picture.ts), in the colours of the board of
+   buttons. It shows only where a sheet for a low screen says so. */
+.workshop-tile-picture {
+  display: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ws-tile {
+  fill: #fffaf0;
+  stroke: #c9a77c;
+  stroke-width: 2;
+  stroke-dasharray: 7 4;
+}
+.ws-tile.tiled {
+  fill: #e8a25b;
+  stroke: #9c5a3c;
+  stroke-dasharray: none;
+}
+.ws-tile__reach {
+  fill: transparent;
+  stroke: none;
+}

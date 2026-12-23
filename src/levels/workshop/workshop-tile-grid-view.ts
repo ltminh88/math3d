@@ -5,6 +5,7 @@
 import type { GeoScene, Point } from '../../geometry/geo-scene-types';
 import type { WorkshopStrings } from './workshop-strings';
 import { WorkshopTileGrid } from './workshop-tile-grid';
+import { createTilePicture, type TilePicture } from './workshop-tile-picture';
 
 export interface TileGridView {
   readonly element: HTMLElement;
@@ -41,6 +42,12 @@ export function createTileGridView(
   element.className = targets.length > 1 ? 'workshop-tiles workshop-tiles--pair' : 'workshop-tiles';
   const grids = targets.map((cells) => new WorkshopTileGrid(cells));
   const buttons: HTMLButtonElement[][] = [];
+  const pictures: TilePicture[] = [];
+  const frames = targets.map(tileFrame);
+  const rows = Math.max(...frames.map(({ h }) => h));
+  // Pictures side by side in columns as wide as their shapes: one square is as large in both.
+  element.style.setProperty('--shapes', frames.map(({ w }) => `minmax(0, ${w}fr)`).join(' '));
+  element.style.setProperty('--rows', String(rows));
 
   const render = (): void => {
     grids.forEach((grid, g) => {
@@ -49,6 +56,7 @@ export function createTileGridView(
         b.classList.toggle('tiled', on);
         b.setAttribute('aria-pressed', String(on));
       }
+      pictures[g]?.show(grid);
     });
     rowButton.disabled = grids.every((g) => g.full);
     element.dataset.placed = String(grids.reduce((n, g) => n + g.placed, 0));
@@ -56,7 +64,12 @@ export function createTileGridView(
   };
 
   grids.forEach((grid, g) => {
-    const { x0, y0, w, h } = tileFrame(grid.cells);
+    const frame = frames[g] as TileFrame;
+    const { x0, y0, w, h } = frame;
+    const toggle = (x: number, y: number): void => {
+      grid.toggle(x, y);
+      render();
+    };
     const box = document.createElement('div');
     box.className = 'workshop-grid';
     box.style.setProperty('--cols', String(w));
@@ -78,10 +91,7 @@ export function createTileGridView(
         b.className = 'ws-cell';
         Object.assign(b.dataset, { x: String(x), y: String(y) });
         b.setAttribute('aria-label', ws('cell', { r: y - y0 + 1, c: x - x0 + 1 }));
-        b.addEventListener('click', () => {
-          grid.toggle(x, y);
-          render();
-        });
+        b.addEventListener('click', () => toggle(x, y));
         own.push(b);
         box.append(b);
       }
@@ -94,7 +104,9 @@ export function createTileGridView(
       title.textContent = name;
       shape.append(title);
     }
-    shape.append(box);
+    const picture = createTilePicture(grid.cells, frame, rows, name, toggle);
+    pictures.push(picture);
+    shape.append(box, picture.element);
     element.append(shape);
   });
 
