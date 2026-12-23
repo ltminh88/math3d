@@ -68,11 +68,12 @@
 
 /* The tower progress card is 89 px tall (the floor stack) from 16 px, so it
    overlapped the panel top (76 px) wherever the panel keeps its right-hand
-   column on the other iPad frames: portrait 768-820 px wide and the taller
-   landscape frames above. Start the tower panel below the card there; the
-   panel content is far shorter than the remaining height. */
+   column on the other iPad frames: portrait 768-820 px wide, also while
+   Safari's bars take their share of the height, and the taller landscape
+   frames above. Start the tower panel below the card there; the panel
+   content is far shorter than the remaining height. */
 @media (orientation: portrait) and (min-width: 761px) and (max-width: 833px) and (
-    min-height: 1000px
+    min-height: 901px
   ),
   (orientation: landscape) and (min-width: 1000px) and (max-width: 1189px) and (
     min-height: 800px

@@ -140,7 +140,10 @@ function openLevelRun(
             : {},
         ).filter((id): id is string => typeof id === 'string'),
       },
-      firstCompletion: !((store.getSnapshot().levelProgress[definition.id]?.completedAt ?? 0) > 0),
+      // Only stage 1 completes a level; a workbook's later stage can come first and pays no bonus.
+      firstCompletion: !(
+        stage > 1 || (store.getSnapshot().levelProgress[definition.id]?.completedAt ?? 0) > 0
+      ),
     },
     close(result) {
       if (closed) return;
@@ -169,7 +172,15 @@ export function createLevelHostPorts(world: WorldPublicApi): LevelHostPorts {
       report();
       const observer = new ResizeObserver(report);
       observer.observe(canvas.parentElement ?? canvas);
-      return () => observer.disconnect();
+      // A phone turned by half a turn keeps its size, but the notch is on the other side then.
+      const sides = document.createElement('i');
+      sides.className = 'notch-sides';
+      document.body.append(sides);
+      observer.observe(sides);
+      return () => {
+        observer.disconnect();
+        sides.remove();
+      };
     },
     watchRedraw(onRedraw) {
       const canvas = world.renderer.domElement;

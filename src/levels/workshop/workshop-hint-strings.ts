@@ -1,4 +1,5 @@
 import type { defineStrings } from '../../i18n/i18n';
+import { DIAL_HINT_STRINGS as DIAL } from './workshop-dial-hints';
 import { WORKSHOP_FORM_HINT_STRINGS as FORM } from './workshop-form-hint-strings';
 import { WORKSHOP_STEP_WORDS as WORDS } from './workshop-step-in-words';
 
@@ -157,8 +158,8 @@ const en: Record<keyof typeof vi, string> = {
 
 const define = (defineFn: typeof defineStrings) =>
   defineFn('workshopHints', {
-    vi: { ...vi, ...FORM.vi, ...WORDS.vi },
-    en: { ...en, ...FORM.en, ...WORDS.en },
+    vi: { ...vi, ...FORM.vi, ...WORDS.vi, ...DIAL.vi },
+    en: { ...en, ...FORM.en, ...WORDS.en, ...DIAL.en },
   });
 
 export type WorkshopHintStrings = ReturnType<typeof define>;

@@ -5,6 +5,7 @@ import type { SkillTier } from '../learning/skill-tiers';
 import { measAreaCountForms } from './area-cm2-generators';
 import { measAreaCount, measAreaEqual } from './area-count-generators';
 import { measAreaRect, measAreaSquare } from './area-square-generators';
+import { measKgRead } from './kilogram-scale-generators';
 import { measMmConvert, measRulerRead } from './length-and-unit-generators';
 import { measMmConvertForms, measRulerReadForms } from './length-ruler-mm-story-forms';
 import { measAreaEqualForms, measAreaRectForms, measWpFenceForms } from './m3-measurement-forms';
@@ -39,10 +40,21 @@ const GENERATORS: Readonly<Record<string, GeoGenerator>> = {
   'meas-wp-fence': measWpFence,
 };
 
-/** The measurement skills (catalog order) that have a generator. */
+/** Skills only the lesson and daily dialog ask: the workshop has no station for them. */
+const DIALOG_ONLY: Readonly<Record<string, GeoGenerator>> = {
+  'meas-kg-read': measKgRead,
+};
+
+/** The measurement skills (catalog order) that have a generator and a place in the workshop. */
 export const MEASUREMENT_SKILLS: readonly string[] = Object.keys(GENERATORS);
 
-export const isMeasurementSkill = (id: string): boolean => id in GENERATORS;
+/** Every measurement skill the lesson and daily dialog ask. */
+export const DIALOG_MEASUREMENT_SKILLS: readonly string[] = [
+  ...MEASUREMENT_SKILLS,
+  ...Object.keys(DIALOG_ONLY),
+];
+
+export const isMeasurementSkill = (id: string): boolean => id in GENERATORS || id in DIALOG_ONLY;
 
 /** Math plan Phase 11: cm² forms only the dialog draws (the workshop tiles a floor instead). */
 const DIALOG_FORMS: Readonly<Record<string, GeoGenerator>> = {
@@ -63,7 +75,7 @@ const DIALOG_FORMS: Readonly<Record<string, GeoGenerator>> = {
 /** The item the lesson / daily dialog shows. Pure and deterministic for a seeded `rng`;
  * throws for skills without a measurement generator. */
 export function measurementItemForSkill(id: string, rng: Rng, tier: SkillTier): GeoItem {
-  const generate = DIALOG_FORMS[id] ?? GENERATORS[id];
+  const generate = DIALOG_ONLY[id] ?? DIALOG_FORMS[id] ?? GENERATORS[id];
   if (!generate) throw new Error(`measurement: no generator for skill "${id}"`);
   return generate(rng, tier);
 }

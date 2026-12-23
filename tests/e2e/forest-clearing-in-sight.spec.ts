@@ -19,6 +19,7 @@ interface Frame {
 }
 const FRAMES: Record<string, Frame[]> = {
   'mobile-pixel': [
+    { width: 375, height: 553 },
     { width: 360, height: 640 },
     { width: 375, height: 667 },
     { width: 390, height: 844 },
@@ -27,6 +28,7 @@ const FRAMES: Record<string, Frame[]> = {
     // Two phones and two iPads held sideways while Safari shows its bars.
     { width: 667, height: 331 },
     { width: 812, height: 325, notch: 50 },
+    { width: 852, height: 343, notch: 59 },
     { width: 1024, height: 694 },
     { width: 1133, height: 670 },
   ],
@@ -56,7 +58,7 @@ async function openForest(
   const cdp = await page.context().newCDPSession(page);
   return async ({ width, height, notch = 0 }) => {
     await cdp.send('Emulation.setSafeAreaInsetsOverride', {
-      insets: { left: notch, right: notch, bottom: notch ? 21 : 0 },
+      insets: { left: notch, right: notch, bottom: notch ? HOME_BAR : 0 },
     });
     await page.setViewportSize({ width, height });
     // The canvas takes its new size in one frame, the clearing its new place in the next.
@@ -66,48 +68,56 @@ async function openForest(
   };
 }
 
-/** Everything of the clearing that is cut off or behind a card, and counts on each other. */
-const hiddenParts = (page: Page): Promise<string[]> =>
-  page.evaluate(() => {
-    const cards = ['.level-leave', '.level-zoom', '.forest-guide', '.forest-progress']
-      .concat('.forest-panel')
-      .map((name) => ({ name, box: document.querySelector(name)?.getBoundingClientRect() }));
-    const chips = [...document.querySelectorAll('.forest-chip')];
-    const parts = chips.map((chip, i) => ({
-      name: `count ${i + 1}`,
-      box: chip.getBoundingClientRect(),
-    }));
-    const faults: string[] = chips.length ? [] : ['no counts'];
-    for (const id of ['pile', ...chips.map((_, i) => `group:${i}`)]) {
-      const at = window.__forest?.point(id);
-      if (at) parts.push({ name: id, box: new DOMRect(at.x - 5, at.y - 5, 10, 10) });
-      else faults.push(`${id} not found`);
-    }
-    for (const { name, box } of parts) {
-      if (box.left < 2 || box.top < 0 || box.right > innerWidth - 2 || box.bottom > innerHeight)
-        faults.push(`${name} at the edge of the screen`);
-      for (const card of cards)
-        if (
-          card.box?.height &&
-          box.left < card.box.right &&
-          card.box.left < box.right &&
-          box.top < card.box.bottom &&
-          card.box.top < box.bottom
-        )
-          faults.push(`${name} behind ${card.name}`);
-    }
-    const counts = parts.slice(0, chips.length);
-    for (const [i, { name, box }] of counts.entries())
-      for (const other of counts.slice(i + 1))
-        if (
-          box.left < other.box.right &&
-          other.box.left < box.right &&
-          box.top < other.box.bottom &&
-          other.box.top < box.bottom
-        )
-          faults.push(`${name} on ${other.name}`);
-    return faults;
-  });
+/** Strips a notched screen reserves under the scene for its home bar (CSS px). */
+const HOME_BAR = 21;
+
+/** Everything of the clearing that is cut off, under the notch or behind a card, and counts on
+ *  each other. */
+const hiddenParts = (page: Page, side = 0): Promise<string[]> =>
+  page.evaluate(
+    ({ side, home }) => {
+      const cards = ['.level-leave', '.level-zoom', '.forest-guide', '.forest-progress']
+        .concat('.forest-panel')
+        .map((name) => ({ name, box: document.querySelector(name)?.getBoundingClientRect() }));
+      const chips = [...document.querySelectorAll('.forest-chip')];
+      const parts = chips.map((chip, i) => ({
+        name: `count ${i + 1}`,
+        box: chip.getBoundingClientRect(),
+      }));
+      const faults: string[] = chips.length ? [] : ['no counts'];
+      for (const id of ['pile', ...chips.map((_, i) => `group:${i}`)]) {
+        const at = window.__forest?.point(id);
+        if (at) parts.push({ name: id, box: new DOMRect(at.x - 5, at.y - 5, 10, 10) });
+        else faults.push(`${id} not found`);
+      }
+      for (const { name, box } of parts) {
+        const [left, right] = [Math.max(2, side), innerWidth - Math.max(2, side)];
+        if (box.left < left || box.top < 0 || box.right > right || box.bottom > innerHeight - home)
+          faults.push(`${name} at the edge of the screen or under the notch`);
+        for (const card of cards)
+          if (
+            card.box?.height &&
+            box.left < card.box.right &&
+            card.box.left < box.right &&
+            box.top < card.box.bottom &&
+            card.box.top < box.bottom
+          )
+            faults.push(`${name} behind ${card.name}`);
+      }
+      const counts = parts.slice(0, chips.length);
+      for (const [i, { name, box }] of counts.entries())
+        for (const other of counts.slice(i + 1))
+          if (
+            box.left < other.box.right &&
+            other.box.left < box.right &&
+            box.top < other.box.bottom &&
+            other.box.top < box.bottom
+          )
+            faults.push(`${name} on ${other.name}`);
+      return faults;
+    },
+    { side, home: side ? HOME_BAR : 0 },
+  );
 
 async function answer(page: Page): Promise<void> {
   const quotient = await page.locator('.forest-panel').evaluate((el) => {
@@ -127,7 +137,7 @@ test('friends, counts, baskets and pile stand clear of the cards', async ({ page
     for (const frame of frames()) {
       await hold(frame);
       await expect
-        .poll(() => hiddenParts(page), `${state}, ${frame.width}x${frame.height}`)
+        .poll(() => hiddenParts(page, frame.notch), `${state}, ${frame.width}x${frame.height}`)
         .toEqual([]);
     }
   };
@@ -191,7 +201,7 @@ test('the counts of a long row of baskets cover neither each other nor the baske
       await hold(frame);
       await expect
         .poll(
-          async () => [...(await hiddenParts(page)), ...(await countsOnThings(page))],
+          async () => [...(await hiddenParts(page, frame.notch)), ...(await countsOnThings(page))],
           `${state}, ${frame.width}x${frame.height}`,
         )
         .toEqual([]);
@@ -220,7 +230,7 @@ test('the clearing moves out of the way of a panel that grows with a hint', asyn
     for (let hint = 1; hint <= 3; hint++) {
       await page.locator('.forest-hint-button').click();
       await expect
-        .poll(() => hiddenParts(page), `hint ${hint}, ${frame.width}x${frame.height}`)
+        .poll(() => hiddenParts(page, frame.notch), `hint ${hint}, ${frame.width}x${frame.height}`)
         .toEqual([]);
     }
     await answer(page);
@@ -242,7 +252,7 @@ test('a fruit goes to a friend by hand on a phone held sideways', async ({ page 
     { width: 812, height: 325, notch: 50 },
   ].entries()) {
     await hold(frame);
-    await expect.poll(() => hiddenParts(page)).toEqual([]);
+    await expect.poll(() => hiddenParts(page, frame.notch)).toEqual([]);
     const pile = Number(await panel.getAttribute('data-pile'));
     await tapAt(`fruit:${i}`);
     await tapAt(`group:${i}`);

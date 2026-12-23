@@ -41,7 +41,14 @@ export function hintPlan(rung: HintRung, grid: PlantingGrid, view: GridView): Hi
     const skipLabels = steps.flatMap((text, r) => {
       const at = view.worldOf(rowId(r));
       return at
-        ? [{ text, at: at.setY(1.1).setX(at.x - 0.75), className: 'field-label--skip' }]
+        ? [
+            {
+              text,
+              at: at.setY(1.1).setX(at.x - 0.25),
+              className: 'field-label--skip',
+              anchor: 'right' as const,
+            },
+          ]
         : [];
     });
     const shown = steps.slice(0, -1).join(', ');

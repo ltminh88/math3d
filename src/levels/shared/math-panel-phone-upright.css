@@ -1,17 +1,21 @@
+/* Upright phones: the question panel is a bottom sheet under the guide card.
+   The picture rules live in math-panel-phone-upright-pictures.css. */
 @media (max-height: 1000px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  /* The sheet itself: anchored to the bottom, capped below the cards above it,
+     parts keep their size unless a picture rule lets them shrink. */
   .level-layer
-    :is(
-      .field-panel,
-      .forest-panel,
-      .city-panel,
-      .tower-panel,
-      .garden-panel,
-      .valley-panel,
-      .workshop-panel,
-      .cave-panel,
-      .market-panel,
-      .numberfort-panel
-    ) {
+  :is(
+    .field-panel,
+    .forest-panel,
+    .city-panel,
+    .tower-panel,
+    .garden-panel,
+    .valley-panel,
+    .workshop-panel,
+    .cave-panel,
+    .market-panel,
+    .numberfort-panel
+  ) {
     display: flex;
     flex-flow: column;
     top: auto;
@@ -23,76 +27,9 @@
     & > * {
       flex: none;
     }
-    &
-      :is(
-        .market-scene,
-        .numberfort-scene,
-        .workshop-board,
-        .workshop-fence,
-        .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene),
-        :is(.workshop-area, .workshop-thermometers)
-      ) {
-      flex: 0 1 auto;
-      display: flex;
-      flex-flow: column;
-      min-height: 72px;
-    }
-    & :is(.market-scene.market-scene, .numberfort-scene.numberfort-scene):not(:has(svg)) {
-      min-height: 0;
-    }
-    & .workshop-board {
-      padding: 0;
-    }
-    & .workshop-board-host:has(.workshop-area, .workshop-thermometers) {
-      min-height: 97px;
-    }
-    & .workshop-board-host:has(.workshop-fence) {
-      min-height: 135px;
-    }
-    & :is(.workshop-board, .workshop-fence) {
-      min-height: 0;
-    }
-    & .workshop-fence {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      grid-template-rows: minmax(72px, 1fr) auto;
-      align-items: center;
-      & .workshop-svg {
-        grid-column: 1 / -1;
-      }
-      & :is(.workshop-walk, .workshop-walk-next) {
-        grid-row: 2;
-      }
-      & .workshop-walk {
-        grid-column: 1;
-        margin: 0;
-      }
-      & .workshop-walk-next {
-        grid-column: 2;
-        width: auto;
-      }
-    }
-    &
-      :is(
-        .market-scene svg,
-        .numberfort-scene svg,
-        .workshop-svg,
-        .workshop-board .dialog-scene,
-        .kit-step-card__story svg
-      ) {
-      flex: 0 1 auto;
-      min-height: 72px;
-    }
-    /* The market's pictures and, below 800px, the length ladder keep the caps of the
-       compact sheet: the clock and the ladder's unit labels are read from them. */
-    & :is(.numberfort-scene svg, .workshop-svg, .kit-step-card__story svg) {
-      max-height: 150px;
-    }
-    @media (min-height: 800px) {
-      & .workshop-board .dialog-scene {
-        max-height: 112px;
-      }
-    }
+    /* Spent controls and progress marks give their room back: a disabled hint
+       or place-row button, dots, rounds, floors, stones and crystals say
+       nothing the child still needs. */
     &
       :is(
         .workshop-place-row:disabled,
@@ -107,6 +44,7 @@
       ) {
       display: none;
     }
+    /* Touch floor for every button in the sheet. */
     & button {
       min-height: 44px;
     }
@@ -120,6 +58,7 @@
     & :is(.kit-step-card, .kit-step-card__steps) {
       gap: 4px;
     }
+    /* Answer widgets: tight gaps, options keep the 44px floor from above. */
     & :is(.kit-pad, .kit-multi--short, .kit-choices, .kit-verdict, .kit-multi) {
       gap: 4px;
     }
@@ -129,32 +68,18 @@
     & .kit-multi--short .kit-multi__option {
       padding: 6px 10px;
     }
+    /* The typed number needs one line, not a tall display box. */
     & .kit-pad__display {
       min-height: 30px;
       line-height: 30px;
     }
+    /* Story and step question: readable size, no wasted margin under them. */
     & :is(.kit-step__prompt, .kit-step-card__story) {
       margin-bottom: 2px;
       line-height: 1.3;
     }
-    & .workshop-card-host .kit-pad {
-      grid-template-columns: repeat(5, minmax(44px, 1fr));
-      max-width: none;
-    }
-    & .workshop-card-host .kit-pad__display {
-      grid-column: span 3;
-    }
-    & :is(.workshop-unit, .workshop-walk) {
-      margin-block: 2px;
-    }
-    & .workshop-walk-next {
-      min-height: 44px;
-      padding-inline: 8px;
-    }
-    & .workshop-walk {
-      font-size: 13px;
-      line-height: 1.25;
-    }
+    /* A finished step reads as one quiet line; its question stays visible
+       here and is only dropped on low frames (below). */
     & .kit-step--done {
       font-size: 14px;
       line-height: 1.3;
@@ -178,11 +103,13 @@
       line-height: 1.3;
     }
   }
+  /* Stage names are decoration when the frame is short; taller phones keep them. */
   @media (max-height: 760px) {
     .level-layer :is(.workshop-station, .market-stage, .garden-kind, .cave-format) {
       display: none;
     }
   }
+  /* Keyboard tips mean nothing on a touch screen. */
   @media (pointer: coarse) {
     .level-layer [class$="-keys"] {
       display: none;

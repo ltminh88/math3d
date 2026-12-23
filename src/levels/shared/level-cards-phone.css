@@ -81,6 +81,26 @@
   .level-layer .cave-crystals {
     gap: 3px;
   }
+  /* As in the compact sheet, which ends at 900 px: some phones are higher. A split screen is lower,
+     there the sheet for phones held sideways puts the card at the left. */
+  .level-layer
+  :is(
+    .forest-progress,
+    .city-progress,
+    .tower-progress,
+    .garden-progress,
+    .valley-progress,
+    .workshop-progress,
+    .cave-progress,
+    .market-progress,
+    .numberfort-progress
+  ) {
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+    bottom: auto;
+    left: auto;
+    padding: 6px 10px;
+  }
   .level-layer:has(:is([class*="-progress"]):not([hidden])) .level-zoom {
     top: var(--second-row);
     flex-direction: row;
@@ -102,6 +122,7 @@
     ):has(+ :not([hidden])) {
     position: relative;
     inset: auto;
+    transform: none;
     flex: none;
     width: calc(100% - 128px);
     min-height: 44px;

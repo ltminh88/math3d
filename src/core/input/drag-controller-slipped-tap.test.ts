@@ -39,9 +39,11 @@ function setup() {
   parcel.updateMatrixWorld(true);
 
   const pointer = new TypedEmitter<PointerEventInfo>();
+  const keys = new EventTarget();
   const interaction = new InteractionController(
     { events: pointer } as unknown as PointerInput,
     camera,
+    keys,
   );
   interaction.setPickables([{ id: 'parcel', object: parcel }]);
   interaction.setZones([house('house:a', HOUSE_A), house('house:b', HOUSE_B)]);
@@ -78,7 +80,13 @@ function setup() {
     expect(told()).toEqual(['select parcel']);
     events.length = 0;
   };
-  return { interaction, send, press, told, chooseParcel };
+  /** Whether the scene keeps the key for itself, so that the number pad gets no Enter. */
+  const sceneTakes = (key: string): boolean => {
+    const event = Object.assign(new Event('keydown', { cancelable: true }), { key });
+    keys.dispatchEvent(event);
+    return event.defaultPrevented;
+  };
+  return { interaction, send, press, told, chooseParcel, sceneTakes };
 }
 
 const moved = (from: { x: number; y: number }, dx: number, dy = 0) => ({
@@ -189,4 +197,63 @@ describe('a real drag of a parcel', () => {
     send('cancel', PARCEL.x + 20, PARCEL.y);
     expect(told()).toEqual(['pick', 'cancel', 'pick', 'cancel']);
   });
+});
+
+describe('a parcel that is moved by hand', () => {
+  const slipped = moved(PARCEL, 0, 20);
+  const farAway = moved(PARCEL, 90);
+
+  it.each([
+    ['a slipped tap', slipped],
+    ['a clean tap', PARCEL],
+  ])('is no longer chosen by %s before', (_, end) => {
+    for (const goal of [HOUSE_A, farAway]) {
+      const { press, told, sceneTakes } = setup();
+      press(PARCEL, end);
+      expect(told().at(-1)).toBe('select parcel');
+      press(PARCEL, moved(PARCEL, 0, -40), goal);
+      const before = told().length;
+      // Nothing is lifted any more, so neither a tap on a house nor Enter may give anything.
+      expect(sceneTakes('Enter')).toBe(false);
+      press(HOUSE_B);
+      expect(told().slice(before)).toEqual([]);
+    }
+  });
+
+  it('is chosen by the next tap on it, not put down', () => {
+    const { press, told } = setup();
+    press(PARCEL, slipped);
+    press(PARCEL, moved(PARCEL, 0, -40), farAway);
+    press(PARCEL);
+    press(HOUSE_A);
+    expect(told().slice(-3)).toEqual(['select parcel', ...DELIVERED_TO_A]);
+  });
+
+  it('is no longer chosen when a pinch took over', () => {
+    const { interaction, send, press, told } = setup();
+    press(PARCEL, slipped);
+    send('down', PARCEL.x, PARCEL.y);
+    send('move', PARCEL.x + 20, PARCEL.y);
+    interaction.cancelDrag();
+    const before = told().length;
+    press(HOUSE_B);
+    expect(told().slice(before)).toEqual([]);
+  });
+
+  it('leaves Enter to the number pad after the arrow keys had walked to it', () => {
+    const { press, sceneTakes } = setup();
+    expect(sceneTakes('ArrowRight')).toBe(true);
+    press(PARCEL, moved(PARCEL, 0, -40), HOUSE_A);
+    expect(sceneTakes('Enter')).toBe(false);
+  });
+});
+
+it('a new round begins with nothing chosen', () => {
+  const { interaction, press, told, chooseParcel } = setup();
+  chooseParcel();
+  interaction.forgetChoice();
+  expect(told()[0]).toBe('select null');
+  const before = told().length;
+  press(HOUSE_A);
+  expect(told()).toHaveLength(before);
 });

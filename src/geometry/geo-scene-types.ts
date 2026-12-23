@@ -63,13 +63,15 @@ export type SceneBody =
   /** Balance: `count` × item on the left, gram weights on the right, level.
    * `platform` (R254) is a flat platform scale for kg estimates: the object
    * sits on a base, no beam, pans or weights — a beam balance cannot weigh
-   * a 5 kg watermelon. */
+   * a 5 kg watermelon. `dial` gives that platform a face from 0 to `max` kg
+   * whose needle stands at `kg`, for a child to read. */
   | {
       readonly kind: 'balance';
       readonly item: string;
       readonly count: number;
       readonly weights: readonly number[];
       readonly platform?: boolean;
+      readonly dial?: { readonly kg: number; readonly max: number };
     }
   /** Jug of `capacity` ml split in `marks` equal marks; water up to `level` marks.
    * `hideCapacity` (R254) draws the vessel without its capacity label, for

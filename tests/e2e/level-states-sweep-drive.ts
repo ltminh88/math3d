@@ -26,7 +26,7 @@ export interface SweepMeasure {
   overlaps: number;
   /** Long answers (a time in words, a sum) that break in two lines. */
   brokenAnswers: number;
-  /** Parts of a picture drawn outside the picture's own box. */
+  /** Buttons or words lying outside the picture frame that holds them. */
   escapedPictureParts: number;
 }
 
@@ -208,32 +208,42 @@ export function measurePanelInPage(level: string): SweepMeasure {
   };
   countCrossings(boxes);
   countCrossings(cards);
-  let escapedPictureParts = 0;
-  for (const svg of panel.querySelectorAll('svg')) {
-    if (!svg.checkVisibility()) continue;
-    const box = svg.getBoundingClientRect();
-    if (box.width === 0 || box.height === 0) continue;
-    for (const part of svg.querySelectorAll('text, path, rect, circle, line, polygon, image')) {
-      if (part.closest('defs, clipPath') || !part.checkVisibility()) continue;
-      const r = part.getBoundingClientRect();
-      if (r.width === 0 && r.height === 0) continue;
-      if (
-        r.left < box.left - 2 ||
-        r.right > box.right + 2 ||
-        r.top < box.top - 2 ||
-        r.bottom > box.bottom + 2
-      ) {
-        escapedPictureParts += 1;
-        note('escaped', part);
-      }
-    }
-  }
   let brokenAnswers = 0;
   for (const answer of panel.querySelectorAll('.kit-choices--long button')) {
     const range = document.createRange();
     range.selectNodeContents(answer);
     const lines = [...range.getClientRects()].filter((r) => r.width > 1);
     if (new Set(lines.map((r) => Math.round(r.top / 6))).size > 1) brokenAnswers += 1;
+  }
+  // The picture frame itself can fit while a button or a line inside it spills
+  // over its edge onto the story; measure the contents against their frame.
+  let escapedPictureParts = 0;
+  const pictureFrames = [
+    ...panel.querySelectorAll(
+      '.workshop-tiles, .workshop-board > *, .garden-scene, .market-scene, .numberfort-scene, .valley-scene, .dialog-scene',
+    ),
+  ].filter((frame, _i, all) => !all.some((other) => other !== frame && other.contains(frame)));
+  for (const frame of pictureFrames) {
+    const f = visible(frame);
+    if (!f) continue;
+    for (const el of frame.querySelectorAll('button, *')) {
+      if (el.closest('svg')) continue;
+      const ownText = [...el.childNodes].some(
+        (n) => n.nodeType === 3 && (n.textContent ?? '').trim().length > 0,
+      );
+      if (el.tagName !== 'BUTTON' && !ownText) continue;
+      const r = visible(el);
+      if (!r) continue;
+      if (
+        r.left < f.left - 1 ||
+        r.right > f.right + 1 ||
+        r.top < f.top - 1 ||
+        r.bottom > f.bottom + 1
+      ) {
+        escapedPictureParts += 1;
+        note(`escape ${Math.round(r.top - f.top)}/${Math.round(r.bottom - f.bottom)}`, el);
+      }
+    }
   }
   const sight = (selector: string): boolean | null => {
     const el = document.querySelector(selector);

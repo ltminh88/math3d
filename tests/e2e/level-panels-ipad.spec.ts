@@ -7,17 +7,15 @@
 // another lane and are left out.
 import { type Page, test } from '@playwright/test';
 import { expect, waitForStoreBoot } from './legacy-live-save-fixtures';
-import {
-  measurePanelInPage,
-  type SweepRecord,
-  sweepSkillLevelInPage,
-} from './level-states-sweep-drive';
+import { LEVEL_PANEL_EXTRA_FRAMES, measureIpadPanelInPage } from './level-panels-ipad-measure';
+import { type SweepRecord, sweepSkillLevelInPage } from './level-states-sweep-drive';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: 180_000 });
 
 const FRAMES: Array<[number, number]> = [
   [1194, 834],
+  LEVEL_PANEL_EXTRA_FRAMES[0] as [number, number],
   [744, 1133],
 ];
 const HEAVY: Record<string, string[]> = {
@@ -85,7 +83,7 @@ const bad = (r: SweepRecord): boolean =>
 for (const lang of ['vi', 'en'])
   test(`level panels fit iPad frames without scrolling (${lang})`, async ({ page }) => {
     const failures: string[] = [];
-    const measureSource = measurePanelInPage.toString();
+    const measureSource = measureIpadPanelInPage.toString();
     const collect = (where: string, records: SweepRecord[]) => {
       for (const r of records.filter(bad))
         failures.push(
@@ -115,9 +113,58 @@ for (const lang of ['vi', 'en'])
     for (const [width, height] of FRAMES) {
       await page.setViewportSize({ width, height });
       await page.waitForTimeout(120);
-      const m = await page.evaluate(measurePanelInPage, 'field');
+      const m = await page.evaluate(measureIpadPanelInPage, 'field');
       collect(`${lang} field ${width}x${height}`, [{ ...m, label: 'field', state: 'asking' }]);
     }
     await leave(page);
     expect(failures.slice(0, 40), `${failures.length} states do not fit`).toEqual([]);
   });
+
+test('cave choose-all panels stay under 734px without scrolling on full iPad frames', async ({
+  page,
+}) => {
+  await boot(page, 'vi');
+  await enter(page, 'cave');
+  const failures: string[] = [];
+  for (const [width, height] of [
+    [1194, 834],
+    [1180, 820],
+  ] as Array<[number, number]>) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(120);
+    const rows = await page.evaluate(() => {
+      const hook = (
+        window as unknown as {
+          __levelSweep?: { present(skill: string, seed: number, tier: number): unknown };
+        }
+      ).__levelSweep;
+      if (!hook) throw new Error('no __levelSweep hook');
+      const panel = document.querySelector('.cave-panel') as HTMLElement;
+      const out: Array<{ tier: number; seed: number; height: number; scroll: number }> = [];
+      for (const tier of [1, 2, 3])
+        for (let seed = 1; seed <= 20; seed++) {
+          hook.present('choose-all-correct', seed, tier);
+          let scroll = panel.scrollHeight - panel.clientHeight;
+          for (const el of panel.querySelectorAll('*')) {
+            const node = el as HTMLElement;
+            if (/auto|scroll/.test(getComputedStyle(node).overflowY))
+              scroll = Math.max(scroll, node.scrollHeight - node.clientHeight);
+          }
+          out.push({
+            tier,
+            seed,
+            height: Math.round(panel.getBoundingClientRect().height * 10) / 10,
+            scroll: Math.round(scroll),
+          });
+        }
+      return out;
+    });
+    for (const row of rows)
+      if (row.height >= 734 || row.scroll > 1)
+        failures.push(
+          `${width}x${height} tier ${row.tier} seed ${row.seed}: height ${row.height} scroll ${row.scroll}`,
+        );
+  }
+  await leave(page);
+  expect(failures.slice(0, 40), `${failures.length} cave questions do not fit`).toEqual([]);
+});

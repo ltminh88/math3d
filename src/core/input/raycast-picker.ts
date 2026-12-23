@@ -23,6 +23,14 @@ export class RaycastPicker {
     this.pickables = [];
   }
 
+  /** The spot of the ground a pickable stands on, null when it is not registered. */
+  placeOf(id: string): GroundPoint | null {
+    const pickable = this.pickables.find((p) => p.id === id);
+    if (!pickable) return null;
+    const { x, z } = pickable.object.getWorldPosition(new Vector3());
+    return { x, z };
+  }
+
   /** Nearest pickable id under the NDC point, or null. */
   pick(ndc: { x: number; y: number }, camera: Camera): string | null {
     if (this.pickables.length === 0) return null;
@@ -53,4 +61,14 @@ export function projectToGround(
   const plane = new Plane(new Vector3(0, 1, 0), -planeY);
   const hit = raycaster.ray.intersectPlane(plane, hitPoint);
   return hit ? { x: hit.x, z: hit.z } : null;
+}
+
+/** Where a point of the plane y = planeY is seen (NDC). */
+export function projectToGlass(
+  { x, z }: GroundPoint,
+  camera: Camera,
+  planeY = 0,
+): { x: number; y: number } {
+  const seen = hitPoint.set(x, planeY, z).project(camera);
+  return { x: seen.x, y: seen.y };
 }

@@ -3,6 +3,7 @@
 // story decides what has to be done. Rung 2 is the rule for this very question, rung 3 its next
 // partial step. Sentences live in workshop-form-hint-strings.ts and workshop-hint-strings.ts.
 import type { PromptRef } from '../../reasoning/reasoning-types';
+import { DIAL_HINTS_BY_QUESTION, DIAL_HINTS_BY_STORY } from './workshop-dial-hints';
 import type { WorkshopHintItem } from './workshop-hints';
 
 /** The sentences for rung 2 and rung 3; null leaves that rung to the shared rules. */
@@ -50,6 +51,7 @@ const BY_QUESTION: Readonly<Record<string, Pair>> = {
   askBiggerDropDay: BIGGER_DROP,
   askDropDiff: DROPS_APART,
   askDropDiffDays: DROPS_APART,
+  ...DIAL_HINTS_BY_QUESTION,
 };
 
 const KG_SIGN: Pair = ['h2KgSign', 'h3KgSign'];
@@ -82,6 +84,7 @@ const BY_STORY: Readonly<Record<string, Pair>> = {
   // told with the story's own numbers.
   'rectFrameBack/askHalfPerim': [null, 'h3HalfBack'],
   'rectFrameMixed/askPerimRect': [null, 'h3RectMixed'],
+  ...DIAL_HINTS_BY_STORY,
 };
 
 /** What a rung 3 sentence may name: the story's numbers, or what the ruler or jug shows. */

@@ -18,9 +18,10 @@ export const houseZoneCenter = (index: number): GroundPoint => ({
 export const PARCEL_Z = 3.4;
 export const PARCEL_Y = 0.32;
 export const PARCEL_SIZE = 0.64;
-/** Parcel x positions: one parcel in the middle, or three side by side. */
+/** Parcel x positions: from the middle to the right, away from the house of a reverse delivery. A
+ *  parcel right before its door would be there after a slip of the finger. */
 export const parcelSlots = (count: number): number[] =>
-  count === 1 ? [0] : Array.from({ length: count }, (_, i) => (i - (count - 1) / 2) * 1.9);
+  Array.from({ length: count }, (_, i) => i * 1.9);
 
 /** Tall building of the windows rounds (centre of its footprint and its front face). */
 export const BUILDING_Z = -2;
@@ -40,4 +41,4 @@ export const windowX = (column: number, perFloor: number): number =>
 
 /** Postman and VLM on the road either side of the parcels (figures face the camera). */
 export const POSTMAN_AT: GroundPoint = { x: -3.2, z: 3.7 };
-export const GUIDE_AT: GroundPoint = { x: 3.4, z: 3.8 };
+export const GUIDE_AT: GroundPoint = { x: 5.6, z: 3.8 };

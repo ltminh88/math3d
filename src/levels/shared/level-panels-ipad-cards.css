@@ -117,3 +117,17 @@
     padding-block: 8px;
   }
 }
+
+/* Full-height iPad landscape keeps the regular 400 px cave column; four long
+   choose-all sentences fit it when their lines and padding stand closer. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 830px
+  ) {
+  .level-layer .cave-panel .kit-multi {
+    gap: 8px;
+  }
+  .level-layer .cave-panel .kit-multi .kit-multi__option {
+    padding-block: 6px;
+    line-height: 1.25;
+  }
+}
