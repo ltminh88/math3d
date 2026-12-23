@@ -11,7 +11,7 @@
     left: 12px;
     right: 12px;
     width: auto;
-    max-height: calc(100% - 190px);
+    max-height: calc(100% - 176px);
   }
   .level-layer:has(.garden-panel:not(:has(> .garden-scene[data-keeps-answers]))) .garden-progress,
   .level-layer:has(.numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])))
@@ -28,7 +28,7 @@
   .numberfort-panel:has(> .feedback:not(:empty)) > .numberfort-scene svg,
   .market-panel:has(.market-hint:not([hidden])) > .market-scene svg,
   .market-panel:has(> .feedback:not(:empty)) > .market-scene svg {
-    max-height: calc(100dvh - 640px);
+    max-height: calc(100dvh - 740px);
     width: auto;
     max-width: 100%;
     margin-inline: auto;
@@ -166,7 +166,7 @@
     left: 12px;
     right: 12px;
     width: auto;
-    max-height: calc(100% - 190px);
+    max-height: calc(100% - 176px);
   }
 }
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1300px) and (

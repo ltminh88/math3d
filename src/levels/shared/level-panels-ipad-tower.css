@@ -73,7 +73,7 @@
     left: 12px;
     right: 12px;
     width: auto;
-    max-height: calc(100% - 190px);
+    max-height: calc(100% - 176px);
   }
 }
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1300px) and (
@@ -87,5 +87,23 @@
 @media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
   .level-layer .field-panel {
     width: min(520px, 68vw);
+  }
+}
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1300px) and (
+    min-height: 640px
+  ) and (max-height: 900px),
+  (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  /* While feedback stands in the field panel, its tip and dots give their lines up. */
+  .field-panel:has(.feedback:not(:empty)) .field-tip,
+  .field-panel:has(.feedback:not(:empty)) .field-dots {
+    display: none;
+  }
+}
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  .level-layer .workshop-panel:not(:has(.workshop-tiles)) {
+    max-height: calc(100% - 160px);
+  }
+  .field-panel:has(.feedback:not(:empty)) .field-eyebrow {
+    display: none;
   }
 }
