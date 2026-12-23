@@ -651,7 +651,7 @@ describe('measurement generators', () => {
     // they are not GeoItems, so the shared <=100 sweep cannot cover them.
     expect([...MEASUREMENT_SKILLS].sort()).toEqual(
       skillsOfFamily('measurement')
-        .filter((id) => !id.startsWith('meas-len-'))
+        .filter((id) => !id.startsWith('meas-len-') && id !== 'meas-kg-read')
         .sort(),
     );
   });

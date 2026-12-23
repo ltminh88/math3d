@@ -462,7 +462,7 @@ test('run B7: one 10-item run covers all 9 skills and earns the star, coins in s
   const snap = await page.evaluate(() => window.__game?.snapshot());
   for (const key of skillsOfLesson(7))
     expect(snap?.factStats[key]?.attempts ?? 0, key).toBeGreaterThanOrEqual(1);
-  expect(new Set(played).size, 'the run plays all 9 skills').toBe(9);
+  expect(new Set(played).size, 'the run plays all 10 skills').toBe(10);
   // Back to the picker: B7 now shows 1 star.
   const back = page.locator('#lesson-back');
   if (touch) await back.tap();
