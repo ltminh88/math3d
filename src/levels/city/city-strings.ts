@@ -47,6 +47,7 @@ const define = (defineFn: typeof defineStrings) =>
       hintReverseCompare:
         'Tính từng gói rồi so với {p}: lớn hơn {p} là quá, nhỏ hơn {p} là chưa tới.',
       hintReverseRuleOut: 'Gói {label} không phải của nhà này: {label} = {value}, không phải {p}.',
+      hintReverseTried: 'Gói đã thử chưa đúng; tính gói khác xem có ra {p} không nhé.',
       hintReverseDivide: 'Nhớ phép chia nhé: {p} : {t} = ? Gói đúng là {t} nhân với số đó.',
       doneTitle: 'Thành phố sáng đèn rồi!',
       doneLine: 'Gói hàng nào cũng đến đúng nhà. Cảm ơn bạn đã giúp bác đưa thư!',
@@ -102,6 +103,7 @@ const define = (defineFn: typeof defineStrings) =>
       hintReverse1: 'Which parcel makes exactly {p}? Work out each one!',
       hintReverseCompare: 'Work out each parcel: over {p} is too much, under {p} is not enough.',
       hintReverseRuleOut: 'Parcel {label} is not for this house: {label} = {value}, not {p}.',
+      hintReverseTried: 'That parcel was not right; work out another one for {p}.',
       hintReverseDivide: 'Think division: {p} ÷ {t} = ? The right parcel is {t} times that number.',
       doneTitle: 'The city lights are on!',
       doneLine: 'Every parcel reached the right house. Thank you for helping the postman!',

@@ -54,7 +54,10 @@ function inverse(text: string, rhs: number): { key: HintSpec['key']; calc: strin
 
 function balanceHint(rung: HintRung, item: ReasoningItem, stepKey: string, part: string): HintSpec {
   const text = String(item.story.params?.text ?? '');
-  if (stepKey === 'askPart') return rung === 2 ? spec('hintPartFirst', { text: part }) : work(part);
+  if (stepKey === 'askPart') {
+    if (rung === 2) return spec('hintPartFirst', { text: part });
+    return rung === 3 ? work(part) : spec('hintPartThenUnknown');
+  }
   const right = text.split(' = ')[1] ?? '';
   const rhs = /^\d+$/.test(right) ? Number(right) : (item.work[0] ?? 0);
   const inv = inverse(text, rhs);
@@ -75,7 +78,7 @@ function bagHint(rung: HintRung, item: ReasoningItem, stepKey: string, part: str
       return spec(brackets ? 'hintFirstBrackets' : 'hintFirstMulDiv');
     case 'askPart':
       if (rung === 2) return item.story.key === 'exprValue' ? rule : spec('hintStoryRead');
-      return work(part);
+      return rung === 3 ? work(part) : spec('hintPartThenRest');
     case 'askValue': {
       if (rung === 2) return rule;
       if (rung === 4) return spec('hintThenLeftRight');
@@ -84,6 +87,7 @@ function bagHint(rung: HintRung, item: ReasoningItem, stepKey: string, part: str
     }
     case 'pickExpr':
       if (rung === 2) return spec('hintStoryRead');
+      if (rung === 4) return spec('hintPickThenFirst');
       if (item.story.key === 'exprStoryShareFriends')
         return spec('hintStoryShareFriends', { n: p.n ?? 0 });
       if (item.story.key === 'exprStoryShare') return spec('hintStoryShare', { n: p.n ?? 0 });
@@ -91,10 +95,12 @@ function bagHint(rung: HintRung, item: ReasoningItem, stepKey: string, part: str
         ? spec('hintStoryBox', { n: p.n ?? 0, p: p.p ?? 0 })
         : spec('hintStoryEat', { n: p.n ?? 0, p: p.p ?? 0 });
     case 'askLeftOver':
-      return rung === 2 ? spec('hintLeftOverRule') : work(`${partValue} − ${p.e}`);
+      if (rung === 2) return spec('hintLeftOverRule');
+      return rung === 3 ? work(`${partValue} − ${p.e}`) : spec('hintLeftOverNext');
     case 'askEach':
     case 'askEachFriend':
-      return rung === 2 ? spec('hintEachRule') : work(`${partValue} : ${p.n}`);
+      if (rung === 2) return spec('hintEachRule');
+      return rung === 3 ? work(`${partValue} : ${p.n}`) : spec('hintEachNext');
     default:
       return spec('hint1');
   }

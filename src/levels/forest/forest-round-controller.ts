@@ -128,7 +128,7 @@ export class ForestRoundController {
     const round = this.round;
     if (!round || this.flow.roundComplete) return;
     const rung = this.flow.takeHint();
-    const text = renderHint(this.panel.hintArea, this.ts, rung, round);
+    const text = renderHint(this.panel.hintArea, this.ts, rung, round, this.flow.blank);
     this.panel.offerHint(false);
     this.ctx.audio.hint();
     this.ctx.announce(text);

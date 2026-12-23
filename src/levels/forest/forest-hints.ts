@@ -4,11 +4,22 @@ import type { HintRung } from '../../learning/hint-ladder';
 import type { ForestRound } from './forest-round-flow';
 import type { ForestStrings } from './forest-strings';
 
-/** Counting by the divisor up to the dividend: "3, 6, 9, 12". */
-export const skipCount = (round: ForestRound): string =>
-  Array.from({ length: round.quotient }, (_, i) => round.divisor * (i + 1)).join(', ');
+/** Counting by the divisor, stopping before the dividend: "3, 6, 9, 12, …".
+ * Running to the dividend would hand over the quotient as the count of terms. */
+export const skipCount = (round: ForestRound): string => {
+  const terms = Math.max(1, Math.min(4, round.quotient - 1));
+  const shown = Array.from({ length: terms }, (_, i) => round.divisor * (i + 1));
+  return `${shown.join(', ')}, …`;
+};
 
-export function hintText(ts: ForestStrings, rung: HintRung, round: ForestRound): string {
+/** `blank` is the fact-family blank being filled (product, product, quotient,
+ * divisor); the story rounds have the one quotient blank. */
+export function hintText(
+  ts: ForestStrings,
+  rung: HintRung,
+  round: ForestRound,
+  blank?: number,
+): string {
   if (rung <= 1)
     return ts(
       round.kind === 'family' ? 'hint1Family' : round.kind === 'pack' ? 'hint1Pack' : 'hint1',
@@ -19,7 +30,13 @@ export function hintText(ts: ForestStrings, rung: HintRung, round: ForestRound):
     return ts('hint2Family', { p: round.dividend, a: round.divisor, b: round.quotient });
   }
   if (rung === 3) return ts('hint3', { step: round.divisor, sequence: skipCount(round) });
-  return ts('hint4', { mul: ts('mulSign'), divisor: round.divisor, dividend: round.dividend });
+  const mul = ts('mulSign');
+  if (round.kind === 'family' && blank !== undefined && blank < 2) {
+    const [a, b] = blank === 0 ? [round.divisor, round.quotient] : [round.quotient, round.divisor];
+    return ts('hint4Product', { mul, a, b });
+  }
+  const known = round.kind === 'family' && blank === 3 ? round.quotient : round.divisor;
+  return ts('hint4', { mul, divisor: known, dividend: round.dividend });
 }
 
 /** Stone groups (recovered `.stone-groups`): `divisor` groups of `quotient` stones. */
@@ -42,8 +59,9 @@ export function renderHint(
   ts: ForestStrings,
   rung: HintRung,
   round: ForestRound,
+  blank?: number,
 ): string {
-  const text = hintText(ts, rung, round);
+  const text = hintText(ts, rung, round, blank);
   const p = document.createElement('p');
   p.textContent = text;
   const model = rung >= 2 && round.kind === 'family' ? [stoneGroups(round)] : [];

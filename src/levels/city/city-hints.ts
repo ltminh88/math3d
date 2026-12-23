@@ -21,6 +21,7 @@ export type CityHintKey =
   | 'hintReverse1'
   | 'hintReverseCompare'
   | 'hintReverseRuleOut'
+  | 'hintReverseTried'
   | 'hintReverseDivide';
 
 export interface CityHint {
@@ -76,6 +77,9 @@ function reverseHint(rung: HintRung, fact: Fact, tried: readonly number[]): City
   if (rung === 2) return { ...base, key: 'hintReverseCompare', params: { p } };
   const open = (fact.parcels ?? []).filter((x) => !x.correct && !tried.includes(x.value));
   const ruleOut = open.find((x) => x.label.includes('×')) ?? open[0];
+  // Ruling out a second parcel after a wrong try would leave only the right
+  // one, so that move is only for a child who has not tried any parcel yet.
+  if (rung === 3 && tried.length > 0) return { ...base, key: 'hintReverseTried', params: { p } };
   if (rung === 3 && ruleOut) {
     const params = { label: ruleOut.label, value: ruleOut.value, p };
     return { ...base, key: 'hintReverseRuleOut', params };
