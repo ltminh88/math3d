@@ -25,12 +25,14 @@ const HALF: readonly FormOption<StoryForm>[] = [
 ];
 
 const DAY_LABELS = ['Thứ hai', 'Thứ ba', 'Thứ tư'] as const;
+/** The warmest evening, even where the middle of the day reaches 40 °C. */
+const EVENING_MAX = 34;
 
 const temperatureCompareSamePlace = (rng: Rng, tier: SkillTier): GeoItem => {
   const place = pick(rng, PLACES);
   const [lo, hi] = PLACE_TEMP[place] ?? [5, 40];
   if (tier === 1) {
-    const morning = randInt(rng, lo, hi - 8);
+    const morning = randInt(rng, lo, Math.min(hi, EVENING_MAX) - 8);
     const evening = morning + randInt(rng, 3, 8);
     const s = scene(
       {

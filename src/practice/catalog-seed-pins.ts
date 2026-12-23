@@ -59,6 +59,8 @@
 // from a pool without balls (div-rem-floor, unknown-mul-div-wp).
 // Re-pinned for crate fruit: compare crates name fruit only, never a ball
 // (wp-times-compare, wp-difference-compare).
+// Re-pinned for real trips and evenings: cars seat four or more and twelve are enough
+// (div-rem-ceil); no evening is above 34 °C (meas-temperature-compare).
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-times-then-add': 'e7e3cc41',
   'wp-divide-then-add': 'b0205115', // owner-range table: named child holds at most 40
@@ -66,7 +68,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-unit-then-times': 'ec584cc1',
   'wp-times-compare': 'dbf66d35',
   'div-rem-floor': '2b983491',
-  'div-rem-ceil': 'ffa10b48',
+  'div-rem-ceil': '2c7dea3b',
   'unknown-add-sub': '5a415336',
   'unknown-mul-div': '962287cd',
   'pattern-add': 'c0442f69',
@@ -106,7 +108,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-divide-then-sub': '21f0580b', // owner-range table: named child holds at most 40
   'meas-gram-calc': '4fbf7b0e',
   'meas-ml-calc': 'f6a8f7fe',
-  'meas-temperature-compare': 'cb2b33e3',
+  'meas-temperature-compare': '9bfb921e',
   'meas-area-equal': '6c2906d0',
   'num-read-write-1000': 'f319fda4',
   'num-place-value-1000': '75a36604',
