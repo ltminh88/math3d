@@ -29,7 +29,7 @@
   .settings-row {
     padding-block: 8px;
   }
-  #dialog .secondary.wide {
+  #dialog .secondary.wide:not(#open-sticker-book-guide) {
     min-height: 45px;
     margin-block: 4px;
     padding-block: 10px;
