@@ -19,8 +19,8 @@ const TOP = 54;
 const ZOOM_MM = 30;
 const ZOOM_LEFT = 41;
 const ZOOM_TOP = 128;
-const ZOOM_HEIGHT = 72;
-const ZOOM_STEP = 82;
+const ZOOM_HEIGHT = 78;
+const ZOOM_STEP = 88;
 
 export function createRulerView(
   scene: Ruler,
