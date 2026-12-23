@@ -33,7 +33,24 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
       const text = (t.textContent ?? '').trim();
       const style = getComputedStyle(t);
       if (!text || style.display === 'none' || style.visibility === 'hidden') return [];
-      const r = t.getBoundingClientRect();
+      const m = (t as SVGTextElement).getScreenCTM();
+      let r = t.getBoundingClientRect();
+      if (m) {
+        // Glyph boxes, not the font's full ascent: a tick under the empty
+        // space above a digit does not cross the digit.
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        const chars = (t as SVGTextContentElement).getNumberOfChars();
+        for (let i = 0; i < chars; i++) {
+          const e = (t as SVGTextContentElement).getExtentOfChar(i);
+          for (const [x, y] of [[e.x, e.y], [e.x + e.width, e.y], [e.x, e.y + e.height], [e.x + e.width, e.y + e.height]]) {
+            const px = m.a * x + m.c * y + m.e;
+            const py = m.b * x + m.d * y + m.f;
+            x0 = Math.min(x0, px); y0 = Math.min(y0, py);
+            x1 = Math.max(x1, px); y1 = Math.max(y1, py);
+          }
+        }
+        if (x1 > x0) r = new DOMRect(x0, y0, x1 - x0, y1 - y0);
+      }
       return r.width > 0 && r.height > 0 ? [{ text, r, digit: t.classList.contains('ds-digit') }] : [];
     });
     for (const { text, r } of labels) {
@@ -66,7 +83,7 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
       }
     });
     // Points along every drawn stroke, in screen px.
-    const points: { x: number; y: number }[] = [];
+    const strokes: { box: DOMRect; points: { x: number; y: number }[]; cls: string }[] = [];
     const shapes = svg.querySelectorAll('path, line, polyline, polygon, rect, circle, ellipse');
     for (const shape of shapes) {
       const cls = shape.getAttribute('class') ?? '';
@@ -77,26 +94,48 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
       const geo = shape as SVGGeometryElement;
       const m = geo.getScreenCTM();
       if (!m || typeof geo.getTotalLength !== 'function') continue;
-      let length = 0;
-      try {
-        length = geo.getTotalLength();
-      } catch {
-        continue;
+      // A path of many subpaths (ticks): sample each subpath alone, or
+      // getPointAtLength travels the invisible jumps between them.
+      const parts =
+        shape.tagName === 'path'
+          ? (shape.getAttribute('d') ?? '').split(/(?=M)/).filter(Boolean)
+          : [null];
+      const points: { x: number; y: number }[] = [];
+      for (const part of parts) {
+        let el = geo;
+        if (part) {
+          el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          el.setAttribute('d', part);
+        }
+        let length = 0;
+        try {
+          length = el.getTotalLength();
+        } catch {
+          continue;
+        }
+        if (!length) continue;
+        const steps = Math.min(400, Math.max(2, Math.ceil(length / 3)));
+        for (let i = 0; i <= steps; i++) {
+          const p = el.getPointAtLength((length * i) / steps);
+          points.push({ x: m.a * p.x + m.c * p.y + m.e, y: m.b * p.x + m.d * p.y + m.f });
+        }
       }
-      if (!length) continue;
-      const steps = Math.min(400, Math.max(2, Math.ceil(length / 3)));
-      for (let i = 0; i <= steps; i++) {
-        const p = geo.getPointAtLength((length * i) / steps);
-        points.push({ x: m.a * p.x + m.c * p.y + m.e, y: m.b * p.x + m.d * p.y + m.f });
-      }
+      strokes.push({ box: shape.getBoundingClientRect(), points, cls });
     }
     for (const { text, r } of labels) {
-      const on = points.some(
-        (p) => p.x >= r.left + 1 && p.x <= r.right - 1 && p.y >= r.top + 1 && p.y <= r.bottom - 1,
-      );
-      if (on) {
+      const hitStroke = strokes.find(({ box, points }) => {
+        // A label wholly inside a drawn shape (a note, a column, the
+        // object on a ruler) sits on its fill, not on its outline.
+        const inside =
+          r.left >= box.left - 1 && r.right <= box.right + 1 &&
+          r.top >= box.top - 1 && r.bottom <= box.bottom + 1;
+        return !inside && points.some(
+          (p) => p.x >= r.left + 1 && p.x <= r.right - 1 && p.y >= r.top + 1 && p.y <= r.bottom - 1,
+        );
+      });
+      if (hitStroke) {
         out.picLabelOnStroke += 1;
-        note('stroke', text);
+        note(`stroke/${hitStroke.cls}@${Math.round(r.left)},${Math.round(r.top)}-${Math.round(r.right)},${Math.round(r.bottom)}`, text);
       }
     }
   }
