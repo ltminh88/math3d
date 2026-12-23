@@ -93,7 +93,7 @@ export function createBalanceView(
   // caption long enough to reach the stem behind it.
   const caption = n > 1 ? `${n} × ${itemName}` : itemName;
   const half = caption.length * 7;
-  const cx = Math.max(90, half + 4);
+  const cx = Math.min(190, Math.max(90, half + 4));
   const halo = '';
   svg.append(label([cx, 124], caption, `ws-label ws-label--small${halo}`));
   const weights = scene.weights;
