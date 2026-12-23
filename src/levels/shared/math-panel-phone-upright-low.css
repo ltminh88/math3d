@@ -1,0 +1,184 @@
+/* Very low upright frames (375x553, Safari bars showing): the six step-card
+   panels compact further. Only this height band changes, so taller phones
+   keep today's sizes, and pictures shrink only once a hint or feedback is
+   open — asking states that already fit keep their picture. */
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    :is(
+      .garden-panel,
+      .cave-panel,
+      .market-panel,
+      .numberfort-panel,
+      .valley-panel,
+      .workshop-panel
+    ) {
+    padding-block: 2px;
+    max-height: calc(100% - 96px);
+    /* An empty garden scene takes no room. */
+    & .garden-scene.garden-scene:not(:has(svg)) {
+      min-height: 0;
+    }
+    /* Garden title and pots keep one tight row each. */
+    & .garden-kind {
+      margin-bottom: 0;
+      font-size: 16px;
+    }
+    & .garden-pots {
+      margin-bottom: 0;
+    }
+    /* Step card rows close up; story and question keep their text size. */
+    & :is(.kit-step-card, .kit-step-card__steps) {
+      gap: 2px;
+    }
+    & :is(.kit-step-card__story, .kit-step__prompt) {
+      margin-bottom: 0;
+      font-size: 13px;
+      line-height: 1.25;
+    }
+    /* A finished step is one 13px line here. */
+    & .kit-step--done {
+      font-size: 13px;
+      line-height: 1.2;
+    }
+    /* Pad and answer widgets: 2px gaps, buttons keep the 44px floor. */
+    & :is(.kit-pad, .kit-choices, .kit-verdict, .kit-multi) {
+      gap: 2px;
+    }
+    & .kit-pad__display {
+      min-height: 24px;
+      line-height: 24px;
+    }
+    & :is(.kit-choices, .kit-verdict, .kit-multi) button {
+      padding-block: 2px;
+    }
+    /* Choose-all options stand two to a row instead of stacking. */
+    & .kit-multi__option {
+      flex: 1 1 42%;
+      padding: 2px 8px;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+    & .kit-multi__done {
+      flex: 1 1 42%;
+    }
+    /* Hint and feedback lose their padding, not their text size. */
+    & :is(.hint-area, .feedback) {
+      padding-block: 0;
+    }
+    /* The clock setter stands face-left, controls right, as sideways. */
+    & .kit-clock-setter {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 4px 10px;
+      align-items: center;
+      max-width: none;
+    }
+    & .kit-clock-setter__face {
+      grid-row: 1 / span 3;
+      justify-self: center;
+      width: min(134px, 100%);
+    }
+    & .kit-clock-setter__controls {
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+    & .kit-clock-setter__readout {
+      margin: 0;
+      line-height: 1.2;
+    }
+    /* With a hint or feedback open the picture floor drops to 48px; the
+       host floors still cover the unit/walk line under it. */
+    &:has(.hint-area:not([hidden]), .feedback.success, .feedback.gentle) {
+      &
+        :is(
+          .market-scene,
+          .numberfort-scene,
+          .garden-scene,
+          .workshop-board,
+          .workshop-fence,
+          .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene),
+          :is(.workshop-area, .workshop-thermometers)
+        ) {
+        min-height: 48px;
+      }
+      & .workshop-board-host:has(.workshop-area, .workshop-thermometers) {
+        min-height: 73px;
+      }
+      & .workshop-board-host:has(.workshop-fence) {
+        min-height: 111px;
+      }
+      & .workshop-fence {
+        grid-template-rows: minmax(48px, 1fr) auto;
+      }
+      &
+        :is(
+          .market-scene svg,
+          .numberfort-scene svg,
+          .garden-scene svg,
+          .workshop-ruler,
+          .workshop-svg,
+          .workshop-board .dialog-scene,
+          .kit-step-card__story svg
+        ) {
+        min-height: 48px;
+        max-height: 110px;
+      }
+      & .workshop-board .dialog-scene {
+        max-height: 88px;
+      }
+    }
+  }
+}
+
+/* Reasoning rounds on the same very low frames: the eyebrow and badge go,
+   title and story step down a size, and the pad display closes up. */
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .reasoning-round {
+    padding-block: 4px;
+    & :is(.reasoning-round__eyebrow, .reasoning-round__badge) {
+      display: none;
+    }
+    & .reasoning-round__title {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+    & .kit-step-card__story {
+      font-size: 13px;
+      line-height: 1.25;
+    }
+    & .kit-pad__display {
+      min-height: 24px;
+      line-height: 24px;
+    }
+    & .reasoning-round__hint-area {
+      margin: 0;
+    }
+    & .feedback {
+      margin-top: 2px;
+    }
+  }
+  /* Workshop: board left, card right, pad four keys to a row in the
+     narrower column, so picture, steps, hint and feedback all fit. */
+  .level-layer .workshop-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    column-gap: 8px;
+    align-items: start;
+    & .workshop-board-host {
+      grid-column: 1;
+      grid-row: 1 / span 5;
+      min-width: 0;
+    }
+    & :is(.workshop-card-host, .feedback, .hint-area, .workshop-actions, .workshop-keys) {
+      grid-column: 2;
+      min-width: 0;
+    }
+    & .workshop-station {
+      grid-column: 1 / -1;
+    }
+    & .workshop-card-host .kit-pad {
+      grid-template-columns: repeat(4, minmax(44px, 1fr));
+    }
+  }
+}

@@ -109,7 +109,7 @@
   /* Reasoning rounds on the same low frames: same cap below the cards, and
      the step card gaps close up so hint plus feedback still fit. */
   .level-layer .reasoning-round {
-    max-height: calc(100% - 176px);
+    max-height: calc(100% - 140px);
   }
   .level-layer .reasoning-round :is(.kit-step-card, .kit-step-card__steps) {
     gap: 2px;

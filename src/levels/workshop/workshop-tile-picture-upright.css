@@ -53,3 +53,39 @@
     }
   }
 }
+
+/* Very low upright phones: the tile picture floor drops with the other
+   pictures, so a hint and feedback still fit under it. */
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 600px) {
+  .level-layer .workshop-panel .workshop-board > .workshop-tiles:not(.workshop-tiles--wide) {
+    --square: min(36px, (100cqw - 40px) / var(--columns));
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, calc(var(--rows) * var(--square))) auto;
+    min-height: max(88px, calc(var(--rows) * 16px + 32px));
+    padding-block: 2px;
+    & > .workshop-tiles__tools {
+      position: static;
+      grid-area: auto;
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+}
+
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  /* Tile questions keep the board full width; the card below it compacts
+     instead, with the pad six keys to a row. */
+  .level-layer .workshop-panel:has(.workshop-tiles) {
+    grid-template-columns: minmax(0, 1fr);
+    & .workshop-board-host {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    & :is(.workshop-card-host, .feedback, .hint-area, .workshop-actions, .workshop-keys) {
+      grid-column: 1;
+    }
+    & .workshop-card-host .kit-pad {
+      grid-template-columns: repeat(6, minmax(44px, 1fr));
+    }
+  }
+}

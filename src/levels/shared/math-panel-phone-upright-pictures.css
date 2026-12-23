@@ -23,6 +23,7 @@
       :is(
         .market-scene,
         .numberfort-scene,
+        .garden-scene,
         .workshop-board,
         .workshop-fence,
         .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene),
@@ -34,7 +35,12 @@
       min-height: 72px;
     }
     /* An empty scene (no picture this round) takes no room at all. */
-    & :is(.market-scene.market-scene, .numberfort-scene.numberfort-scene):not(:has(svg)) {
+    &
+      :is(
+        .market-scene.market-scene,
+        .numberfort-scene.numberfort-scene,
+        .garden-scene.garden-scene
+      ):not(:has(svg)) {
       min-height: 0;
     }
     /* The board frame adds no padding of its own around the picture. */
@@ -79,6 +85,7 @@
       :is(
         .market-scene svg,
         .numberfort-scene svg,
+        .garden-scene svg,
         .workshop-svg,
         .workshop-board .dialog-scene,
         .kit-step-card__story svg

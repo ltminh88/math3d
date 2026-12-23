@@ -38,6 +38,7 @@ import './math-panel-portrait-zoom.css';
 import './math-panel-phone-upright.css';
 import './math-panel-phone-upright-pictures.css';
 import './math-panel-phone-upright-plain.css';
+import './math-panel-phone-upright-low.css';
 import './math-panel-landscape.css';
 import './math-panel-landscape-grid.css';
 import './math-panel-landscape-picture.css';
