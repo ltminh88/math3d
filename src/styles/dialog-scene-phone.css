@@ -149,3 +149,14 @@
   .level-layer svg.dialog-scene--notes .ds-note-badge { r: 14px; }
   .level-layer svg.dialog-scene--notes .ds-note-unit { transform: translateY(5px); }
 }
+
+@media (max-height: 430px) {
+  .level-layer svg.dialog-scene--place-value .ds-label { font-size: 25px; }
+  .level-layer svg.dialog-scene--place-value .ds-place-head {
+    letter-spacing: -3.5px;
+    transform: translateY(-6px);
+  }
+}
+@media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
+  .level-layer svg.dialog-scene--place-value .ds-label { font-size: 17px; }
+}
