@@ -33,3 +33,15 @@
     grid-template-rows: auto 34px;
   }
 }
+
+/* The smallest phones: beside six keys to a row a sum with a ten ran out of its card. Five keys
+   leave it its line; the pad's third row makes the row under the prompt higher. */
+@media (max-height: 520px) and (max-width: 700px) {
+  .level-layer :is(.forest-panel[data-kind="family"], .tower-panel[data-format="family"]) {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: auto 86px;
+  }
+  .level-layer :is(.forest-panel[data-kind="family"], .tower-panel[data-format="family"]) .kit-pad {
+    grid-template-columns: repeat(5, minmax(44px, 1fr));
+  }
+}
