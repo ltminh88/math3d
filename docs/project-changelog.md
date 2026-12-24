@@ -8,6 +8,11 @@
   practice dialog. Every other button answers at once, so a number typed without a pause is kept
   whole.
 
+## 2026-12-24 — A screen reader says each hint once
+
+- In the cave, the market, the number fort and the workshop a hint was read out twice: by the box it
+  stands in and by the game's own announcement. Only the announcement is left.
+
 ## 2026-12-24 — The Valley's question stands beside the board on low iPads and laptops
 
 - On an iPad held sideways in Safari, and on a laptop, the question lay across the bottom and left
