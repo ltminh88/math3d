@@ -52,13 +52,13 @@ export function cecUnit(
 /**
  * Words kept out of a letter stage although they start with its letter:
  * their first sound is not that letter's sound (chair/cheese/circle for C,
- * ship/shoe for S, three for T, write for W, one for O), so a same-sound
+ * ship/shirt/shoe for S, three for T, write for W, one for O), so a same-sound
  * round would teach the wrong sound. They stay in the early stages and the
  * reviews, where no single letter is the target.
  */
 const NOT_THIS_SOUND: Readonly<Record<string, readonly string[]>> = {
   c: ['chair', 'cheese', 'circle'],
-  s: ['ship', 'shoe'],
+  s: ['ship', 'shirt', 'shoe'],
   t: ['three'],
   w: ['write'],
   o: ['one'],

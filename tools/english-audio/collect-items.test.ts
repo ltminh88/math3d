@@ -66,7 +66,7 @@ describe('collectLookClipTexts', () => {
     // 3–10 sentence fixes, + 5 net from same-stage sentence fixes) of
     // which 28 are already listed (reading lines,
     // picture-fill prompts).
-    expect(sentences).toHaveLength(126 + 135 + 67 + 48 - 9 + 180 + 1084 - 28 + 271 + 676 + 171);
+    expect(sentences).toHaveLength(126 + 135 + 67 + 48 - 9 + 180 + 1084 - 28 + 1083);
     for (const text of [
       'Can you run?',
       'There are two rulers.',

@@ -677,7 +677,7 @@ describe('generateItem for the three 3B kinds', () => {
       ['Who is a nurse?', 'mom', 'Is mom a nurse?', 'Is dad a nurse?'],
       ['What is small?', 'face', 'Is the face small?', 'Is the nose small?'],
       ['What color is the hair?', 'black', 'Is the hair black?', 'Is the hair brown?'],
-      ['What is big?', 'head', 'Is the head big?', 'Is the hand big?'],
+      ['What is big?', 'foot', 'Is the foot big?', 'Is the hand big?'],
       ['How many ears do I have?', 'two', 'Do I have two ears?', 'Do I have four ears?'],
       ['Where is the TV?', 'bedroom', 'Is the TV in the bedroom?', 'Is the TV in the kitchen?'],
       [
@@ -725,7 +725,12 @@ describe('generateItem for the three 3B kinds', () => {
       ['What is small?', 'turtle', 'Is the turtle small?', 'Is the whale small?'],
       ['What do I play?', 'basketball', 'Do I play basketball?', 'Do I play soccer?'],
       ['What color is the ball?', 'orange', 'Is the ball orange?', 'Is the ball blue?'],
-      ['Who has a blue bike?', 'dad', 'Does dad have a blue bike?', 'Does mom have a blue bike?'],
+      [
+        'Who has a blue bike?',
+        'grandpa',
+        'Does grandpa have a blue bike?',
+        'Does dad have a blue bike?',
+      ],
       ['What color is the bike?', 'blue', 'Is the bike blue?', 'Is the bike red?'],
     ];
     const all = LOOK_READING_TEXTS.flatMap((t) => t.questions);

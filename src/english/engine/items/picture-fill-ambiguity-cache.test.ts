@@ -75,7 +75,7 @@ describe('reviewed Look sentences', () => {
       "Can a cow fly|No, it can't.",
       "Can a fish walk|No, it can't.",
       "Can a duck talk|No, it can't.",
-      "Can a sheep climb|No, it can't.",
+      "Can a sheep sing|No, it can't.",
     ])
       expect(texts).toContain(text);
   });

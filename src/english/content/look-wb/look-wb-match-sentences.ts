@@ -78,7 +78,7 @@ export const MATCH_SENTENCES: readonly MatchSentence[] = [
   s(11, 'cinema', 'We go to the cinema.'),
   s(11, 'bridge', 'The bridge is very long.'),
   s(11, 'street', 'The street is very long.'),
-  s(11, 'park', 'The park is very big.'),
+  s(11, 'library', 'The library is very big.'),
   s(12, 'duck', 'The duck can swim.'),
   s(12, 'horse', 'The horse can run fast.'),
   s(12, 'frog', 'The frog can jump.'),

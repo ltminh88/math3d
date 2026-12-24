@@ -72,7 +72,7 @@ export const CEC_MORE_LETTER_SENTENCES: Readonly<Record<string, readonly (readon
     ['The', 'pirate', 'likes', 'pizza'],
   ],
   q: [
-    ['The', 'queen', 'likes', 'quiet'],
+    ['The', 'queen', 'likes', 'questions'],
     ['I', 'like', 'quails'],
   ],
   r: [

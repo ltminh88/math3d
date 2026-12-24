@@ -5,9 +5,9 @@ import type { LookExOwnEntry } from './look-ex-own-item-types';
 export const LOOK_EX_OWN_ITEMS_THIN_STAGE17_READ: readonly LookExOwnEntry[] = [
   read(
     17,
-    ['I see two sisters.', 'I see three brothers.'],
-    'How many sisters do I see?',
-    ['two', 'three', 'five'],
+    ['I have two sisters.', 'I have four brothers.'],
+    'How many sisters do I have?',
+    ['two', 'four', 'five'],
     'two',
   ),
   read(
@@ -19,17 +19,17 @@ export const LOOK_EX_OWN_ITEMS_THIN_STAGE17_READ: readonly LookExOwnEntry[] = [
   ),
   read(
     17,
-    ['I see five aunts.', 'I see two uncles.'],
-    'How many uncles do I see?',
-    ['two', 'five', 'ten'],
-    'two',
+    ['I have five aunts.', 'I have three uncles.'],
+    'How many aunts do I have?',
+    ['five', 'three', 'ten'],
+    'five',
   ),
   read(
     17,
-    ['We see three grandmas.', 'We see one grandpa.'],
-    'How many grandmas do we see?',
-    ['three', 'one', 'six'],
-    'three',
+    ['We have two grandmas.', 'We have one grandpa.'],
+    'How many grandmas do we have?',
+    ['two', 'one', 'six'],
+    'two',
   ),
   read(
     17,
@@ -40,8 +40,8 @@ export const LOOK_EX_OWN_ITEMS_THIN_STAGE17_READ: readonly LookExOwnEntry[] = [
   ),
   read(
     17,
-    ['I see seven cousins.', 'I see four aunts.'],
-    'How many aunts do I see?',
+    ['We have seven cousins.', 'We have four aunts.'],
+    'How many aunts do we have?',
     ['four', 'seven', 'two'],
     'four',
   ),
@@ -110,10 +110,10 @@ export const LOOK_EX_OWN_ITEMS_THIN_STAGE17_READ: readonly LookExOwnEntry[] = [
   ),
   read(
     17,
-    ['My grandma is kind.', 'My grandpa is happy.'],
-    'How is my grandma?',
-    ['kind', 'happy', 'sad'],
-    'kind',
+    ['My grandma is happy.', 'My grandpa is sad.'],
+    'How is my grandpa?',
+    ['sad', 'happy', 'tired'],
+    'sad',
   ),
   read(
     17,
@@ -152,9 +152,9 @@ export const LOOK_EX_OWN_ITEMS_THIN_STAGE17_READ: readonly LookExOwnEntry[] = [
   ),
   read(
     17,
-    ['My parents like my book.', 'I like my notebook.'],
-    'What do I like?',
-    ['notebook', 'bag', 'desk'],
+    ['My book is at home.', 'I need my notebook.'],
+    'What do I need?',
+    ['notebook', 'book', 'desk'],
     'notebook',
   ),
   read(
@@ -166,9 +166,9 @@ export const LOOK_EX_OWN_ITEMS_THIN_STAGE17_READ: readonly LookExOwnEntry[] = [
   ),
   read(
     17,
-    ['I have a happy family.', 'I have a kind mom.'],
-    'How is my family?',
-    ['happy', 'kind', 'sad'],
+    ['My aunt is happy.', 'My cousin is tired.'],
+    'How is my aunt?',
+    ['happy', 'tired', 'sad'],
     'happy',
   ),
   read(

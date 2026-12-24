@@ -34,6 +34,6 @@ describe('plain fill-pattern items (golden)', () => {
       }
     }
     expect(items).toHaveLength(fillSkills.length * 60);
-    expect(digest(JSON.stringify(items))).toBe('d509308d');
+    expect(digest(JSON.stringify(items))).toBe('15e55306');
   });
 });
