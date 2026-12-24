@@ -12,9 +12,9 @@
 :is(.level-layer, #dialog-content) svg .ws-label--small {
   font-size: max(14px, min(var(--readable, 0px), 24px));
 }
-/* Side lengths sit in the room beside a shape; past 21 they meet the side. */
+/* Side lengths sit in the room beside a shape; past 20 they meet the side. */
 :is(.level-layer, #dialog-content) svg .ws-side-label {
-  font-size: max(15px, min(var(--readable, 0px), 21px));
+  font-size: max(15px, min(var(--readable, 0px), 20px));
   transform: translate(calc(var(--nx) * var(--grow) * 0.6), calc(var(--ny) * var(--grow) * 0.6));
 }
 :is(.level-layer, #dialog-content) svg .ws-gate-label {
