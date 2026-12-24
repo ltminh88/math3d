@@ -25,6 +25,7 @@ export function slotKey({ planned, tier, unit }: EnglishDrawInput): string {
     planned.trueFalseLayout ?? '',
     planned.ownFallback?.skillId ?? '',
     planned.ownFallback?.kind ?? '',
+    planned.extraKind ?? '',
   ].join('|');
 }
 
@@ -41,6 +42,7 @@ export function slotPool(input: EnglishDrawInput): ReadonlySet<number> {
     const item = generateItem(own.skillId, own.kind, tier, unit, rng, {
       pictureFill: planned.ownFallback ? false : planned.pictureFill === true,
       trueFalseLayout: planned.trueFalseLayout,
+      extraKind: planned.extraKind,
     });
     fps.add(englishItemFingerprint(item));
   }

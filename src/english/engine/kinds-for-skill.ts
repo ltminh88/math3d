@@ -1,5 +1,9 @@
 // Which item kinds a skill can generate. Rules match by prefix, so
 // exact ids (the LOOK workbook's `en-lwb-*` first) stand before the prefix rules.
+import { WORKBOOK_ONLY_SKILL_PREFIX } from '../../learning/workbook-only-keys';
+import { EXTRA_KIND_ITEM_KIND, type ExtraKind } from '../content/extra-kinds-by-stage';
+import { mappedNewKindSkills } from '../content/new-kind-stage-skills';
+import { mappedTraceSkills } from '../content/trace-stage-skills';
 import type { EnglishItemKind, EnglishSkillId } from '../english-types';
 import { LOOK_WB_OWN_SKILL_IDS } from '../look-skill-ids';
 
@@ -52,4 +56,49 @@ export function kindsForSkill(skillId: EnglishSkillId): readonly EnglishItemKind
     return ['listen-pick-picture', 'match-pairs'];
   }
   return ['order-words', 'fill-pattern'];
+}
+
+/** One plannable kind of a skill: its own kinds plus any lent extra kinds. */
+export interface KindChoice {
+  readonly kind: EnglishItemKind;
+  readonly extraKind?: ExtraKind;
+}
+
+/** The skill's own kinds first, then its lent kinds. */
+export function kindChoicesFor(
+  skillId: EnglishSkillId,
+  extra: readonly ExtraKind[],
+): readonly KindChoice[] {
+  const own = kindsForSkill(skillId).map((kind) => ({ kind }));
+  // Own kinds weigh triple against lent ones: the lent pools are small, and
+  // at equal weight they displaced more distinct questions than they added
+  // (measured on LOOK "Từ mới" stages, 200 runs each).
+  return [
+    ...own,
+    ...(extra.length > 0 ? [...own, ...own] : []),
+    ...extra.map((extraKind) => ({ kind: EXTRA_KIND_ITEM_KIND[extraKind], extraKind })),
+  ];
+}
+
+/** The four expansion kinds (3A/3B): only plannable once a stage map schedules them. */
+const NEW_KINDS: readonly EnglishItemKind[] = [
+  'trace-letter',
+  'listen-choose-sentence',
+  'read-and-answer',
+  'same-initial-sound',
+];
+
+/**
+ * True when a run can yield a round for this skill (R204): a skill whose
+ * kinds are all new kinds is plannable only once a stage map schedules it
+ * (3A/3B fill the maps). Until then no run can play it, so the sticker book
+ * hides it and daily practice never picks it. A review-only skill such as
+ * `en-alphabet-order` IS plannable — its kind is playable, only its stage is
+ * the review — so "has a stage" alone would hide a skill the child can earn.
+ * A LOOK workbook skill (`en-lwb-*`) plays only from a workbook stage script.
+ */
+export function isEnglishSkillPlannable(skillId: EnglishSkillId): boolean {
+  if (skillId.startsWith(WORKBOOK_ONLY_SKILL_PREFIX)) return false;
+  if (!kindsForSkill(skillId).every((k) => NEW_KINDS.includes(k))) return true;
+  return mappedTraceSkills().has(skillId) || mappedNewKindSkills().has(skillId);
 }
