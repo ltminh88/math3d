@@ -22,12 +22,12 @@ const GROUPS: Record<string, Array<[number, number]>> = {
   'landscape a': [
     [1024, 694],
     [1133, 670],
-    [1194, 760],
   ],
   'landscape b': [
     [1080, 735],
     [1180, 746],
   ],
+  'landscape c': [[1194, 760]],
   'landscape tab bar': [
     [1133, 637],
     [1024, 661],

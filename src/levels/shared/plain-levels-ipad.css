@@ -27,8 +27,7 @@
       "question pad"
       "actions pad"
       "hint pad"
-      "feedback feedback"
-      "next next";
+      "feedback next";
   }
   .level-layer .tower-panel {
     grid-template-areas:
@@ -36,8 +35,7 @@
       "question answers"
       "hintbtn pad"
       "hint pad"
-      "feedback feedback"
-      "next next";
+      "feedback next";
   }
   .level-layer .city-panel {
     grid-template-areas:
@@ -45,8 +43,7 @@
       "equation choices"
       "count pad"
       "hint actions"
-      "feedback feedback"
-      "next next";
+      "feedback next";
   }
   .level-layer :is(.forest-prompt, .tower-prompt, .city-prompt) {
     grid-area: prompt;
@@ -113,5 +110,43 @@
   }
   .level-layer :is(.forest-keys, .tower-keys, .city-keys) {
     display: none;
+  }
+  /* The windows round's own bottom-sheet rules put every child across both
+     columns; the areas above need the stronger selector to stand. */
+  .level-layer .city-panel[data-kind] > .city-prompt {
+    grid-area: prompt;
+  }
+  .level-layer .city-panel[data-kind] > .city-equation {
+    grid-area: equation;
+  }
+  .level-layer .city-panel[data-kind] > .city-count {
+    grid-area: count;
+  }
+  .level-layer .city-panel[data-kind] > .city-choices {
+    grid-area: choices;
+  }
+  .level-layer .city-panel[data-kind] > .city-pad-slot {
+    grid-area: pad;
+  }
+  .level-layer .city-panel[data-kind] > .city-actions {
+    grid-area: actions;
+  }
+  .level-layer .city-panel[data-kind] > .city-hint {
+    grid-area: hint;
+  }
+  .level-layer .city-panel[data-kind] > .feedback {
+    grid-area: feedback;
+    min-width: 0;
+  }
+  .level-layer .city-panel[data-kind] > .city-next {
+    grid-area: next;
+  }
+  .level-layer .forest-family {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+  .level-layer .forest-actions .secondary {
+    min-height: 44px;
+    padding: 8px 10px;
   }
 }
