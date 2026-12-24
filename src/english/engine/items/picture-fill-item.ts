@@ -34,8 +34,8 @@ const clearlyPictured = (word: string): boolean => {
   return entry !== undefined && clearOnBoard(entry);
 };
 
-/** Places that hold other blank words: "It's in the house." is also true of a kitchen, and a
- * house picture also shows its kitchen. */
+/** Things whose picture shows other blank words too: a house picture also shows its
+ * kitchen, a face its eyes. */
 const CONTAINS: Readonly<Record<string, readonly string[]>> = {
   house: ['kitchen', 'bedroom', 'bathroom', 'living room', 'room', 'bath', 'shower', 'cabinet'],
   face: ['eye', 'mouth'],

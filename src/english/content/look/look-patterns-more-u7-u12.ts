@@ -65,7 +65,7 @@ export const LOOK_PATTERN_SENTENCES_MORE_U7_U12: Readonly<
     { words: ["Let's", 'watch', 'TV'], question: 'What can we do?' },
     { words: ["Let's", 'sing', 'and', 'dance'], question: 'What can we do?' },
     { words: ["Let's", 'draw', 'a', 'picture'], question: 'What can we do?' },
-    { words: ["Let's", 'play', 'games'], question: 'What can we do?' },
+    { words: ["Let's", 'run', 'and', 'jump'], question: 'What can we do?' },
     { words: ["Let's", 'make', 'a', 'cake'], question: 'What can we do?' },
     { words: ["Let's", 'paint', 'a', 'picture'], question: 'What can we do?' },
     { words: ["Let's", 'write', 'a', 'story'], question: 'What can we do?' },
