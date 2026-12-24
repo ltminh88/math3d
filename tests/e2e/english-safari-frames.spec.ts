@@ -182,6 +182,10 @@ interface Measured {
   outside: string[];
   clipped: string[];
   fixedOutside: string[];
+  cueSeen: boolean;
+  listenSeen: boolean | null;
+  listenH: number;
+  correctSeen: boolean | null;
 }
 
 async function measure(page: Page): Promise<Measured> {
@@ -272,6 +276,16 @@ async function measure(page: Page): Promise<Measured> {
       minBtn: Math.round(minBtn),
       minBtnWhat,
       minPic: minPic === 999 ? -1 : Math.round(minPic),
+      cueSeen: [...run.querySelectorAll('.english-cue')].some((el) => vis(el)),
+      listenSeen: run.querySelector('.english-listen')
+        ? vis(run.querySelector('.english-listen') as Element)
+        : null,
+      listenH: Math.round(
+        run.querySelector('.english-listen')?.getBoundingClientRect().height ?? 0,
+      ),
+      correctSeen: run.querySelector('.correct')
+        ? [...run.querySelectorAll('.correct')].some((el) => vis(el))
+        : null,
       outside: outside.slice(0, 3),
       clipped: clipped.slice(0, 3),
       fixedOutside,
@@ -351,6 +365,13 @@ for (const lang of ['vi', 'en'] as const) {
             if (!itemOk) for (const o of m.outside) failures.push(`${at}: outside ${o}`);
             for (const o of m.fixedOutside) failures.push(`${at}: fixed outside ${o}`);
             for (const c of m.clipped) failures.push(`${at}: clipped ${c}`);
+            if (state !== 'solved' && !m.cueSeen) failures.push(`${at}: cue hidden`);
+            if (state !== 'solved' && m.listenSeen === false)
+              failures.push(`${at}: listen button hidden`);
+            if (state !== 'solved' && m.listenSeen && m.listenH < 44)
+              failures.push(`${at}: listen button ${m.listenH}px`);
+            if (state === 'solved' && m.correctSeen === false)
+              failures.push(`${at}: correct answer hidden`);
           }
         };
 

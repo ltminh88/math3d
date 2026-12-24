@@ -1,0 +1,325 @@
+/* Low sideways frames (667x331, 812x325, 844x340 with the Safari
+   bar): cue and listen button keep the left column, spare height comes
+   out of chrome and boards. Cue, listen, question, picture and answers
+   stay in sight asking, with hints and after a wrong try; solved may
+   drop cue, listen and check, keeping the correct answer and gloss.
+   Each property is declared once per frame range. */
+@media (max-height: 345px) and (orientation: landscape) {
+  .english-panel--asking .english-widget {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    align-items: start;
+    gap: 4px 10px;
+  }
+  .english-panel--asking .english-widget__body {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .english-panel--asking .english-gloss {
+    grid-column: 2;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind] .english-cue {
+    display: block;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind] .english-listen {
+    display: inline-flex;
+    min-height: 44px;
+  }
+  .english-panel--asking .english-widget[data-kind="read-and-answer"] .english-choice {
+    overflow-wrap: normal;
+    word-break: keep-all;
+  }
+  .english-panel--asking .english-run:has(.english-next:not([hidden])) .english-cue,
+  .english-panel--asking .english-run:has(.english-next:not([hidden])) .english-listen,
+  .english-panel--asking .english-run:has(.english-next:not([hidden])) .english-check {
+    display: none;
+  }
+}
+
+@media (max-height: 345px) and (orientation: landscape) {
+  .english-panel--asking .english-widget {
+    gap: 4px 8px;
+  }
+  .english-panel--asking .english-cue {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .english-panel--asking .english-prompt {
+    font-size: 20px;
+  }
+  .english-panel--asking .english-question {
+    font-size: 18px;
+  }
+  .english-panel--asking .english-feedback {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .english-panel--asking .english-gloss {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .english-panel--asking .english-choice-grid .kit-button,
+  .english-panel--asking .english-pair-column .kit-button {
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .english-panel--asking .english-choice-grid .english-picture-choice {
+    font-size: 36px;
+  }
+  .english-panel--asking .english-choice-grid .english-picture-choice img {
+    height: 36px;
+  }
+  .english-panel--asking .english-slots,
+  .english-panel--asking .english-sb-slots {
+    min-height: 44px;
+    padding: 4px;
+  }
+  .english-panel--asking .english-slot {
+    min-height: 44px;
+  }
+  .english-panel--asking .english-bank {
+    gap: 4px;
+  }
+  .english-panel--asking .english-bank .english-tile {
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .english-panel--asking .english-run .english-check {
+    min-height: 44px;
+  }
+  .english-panel--asking .english-widget[data-kind="case-pair"] .english-cp-big {
+    font-size: 36px;
+  }
+  .english-panel--asking .english-widget[data-kind="case-pair"] .english-cp-option {
+    min-height: 44px;
+  }
+  .english-panel--asking .english-widget[data-kind="number-pictures"] .english-np-line {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] .english-choice {
+    min-height: 48px;
+  }
+  .english-panel--asking .english-widget[data-kind="value-check"] .english-vc-scene {
+    min-height: 64px;
+  }
+  .english-panel--asking .english-pair-column .english-picture-choice {
+    font-size: 32px;
+    line-height: 1;
+  }
+  .english-panel--asking .english-pair-column .english-picture-choice img {
+    height: 32px;
+  }
+  .english-panel--asking .english-prompt--picture img,
+  .english-panel--asking .english-prompt--picture .english-picture-emoji {
+    width: 52px;
+    font-size: 52px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="place-sticker"]
+    .english-ps-sticker,
+  .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] .english-ps-place,
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="color-by-text"]
+    .english-cbt-swatch,
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="color-by-text"]
+    .english-cbt-object {
+    min-height: 44px;
+    padding: 1px;
+  }
+  .english-panel--asking
+    .english-run
+    :is(.english-ps-tray .english-ps-sticker, .english-ps-scene .english-ps-place) {
+    min-height: 54px;
+    padding: 1px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-ps-place
+    :is(.english-picture-emoji, .english-picture-img),
+  .english-panel--asking
+    .english-run
+    .english-ps-sticker
+    :is(.english-picture-emoji, .english-picture-img) {
+    font-size: 24px;
+    width: 24px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="fill-pattern"]
+    .english-prompt--picture
+    img {
+    width: 40px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="value-check"] .english-vc-scene {
+    height: 48px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="value-check"]
+    .english-vc-sentence {
+    font-size: 16px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="value-check"] .english-choice {
+    min-height: 44px;
+  }
+  .english-panel--asking .english-run .english-np-pictures .english-np-picture {
+    min-height: 56px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="place-sticker"]
+    :is(.english-ps-place, .english-ps-sticker)
+    :is(.english-picture-emoji, .english-picture-img) {
+    font-size: 24px;
+    width: 24px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="color-by-text"]
+    :is(.english-cbt-swatches, .english-cbt-objects) {
+    gap: 4px;
+    margin-bottom: 0;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="fill-pattern"] {
+    gap: 2px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="fill-pattern"] .english-question {
+    font-size: 15px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="color-by-text"] {
+    gap: 2px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="place-sticker"]
+    :is(.english-ps-tray .english-ps-sticker, .english-ps-scene .english-ps-place) {
+    min-height: 44px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="fill-pattern"] .english-gloss {
+    font-size: 13px;
+    line-height: 1.15;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="place-sticker"]
+    .english-ps-command,
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="color-by-text"]
+    .english-cbt-command {
+    font-size: 14px;
+    margin-bottom: 0;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="color-by-text"]
+    .english-cbt-sentence {
+    font-size: 14px;
+    margin-bottom: 0;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="color-by-text"]
+    :is(.english-cbt-palette, .english-cbt-scene) {
+    gap: 2px;
+    margin-bottom: 0;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="color-by-text"]
+    :is(.english-cbt-swatch, .english-cbt-object) {
+    min-height: 44px;
+    padding: 1px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="color-by-text"]
+    :is(.english-picture-emoji, .english-picture-img) {
+    font-size: 24px;
+    width: 24px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="place-sticker"]
+    :is(.english-ps-tray, .english-ps-scene) {
+    gap: 2px;
+    margin-bottom: 0;
+  }
+  .english-panel--asking .english-run {
+    padding: 4px 8px;
+    gap: 2px;
+  }
+  .english-panel--asking .english-run .english-widget.english-spell .english-prompt--picture img,
+  .english-panel--asking
+    .english-run
+    .english-widget.english-spell
+    .english-prompt--picture
+    .english-picture-emoji {
+    width: 32px;
+    font-size: 32px;
+  }
+  .english-panel--asking .english-run .english-widget.english-spell .english-slots {
+    padding: 2px;
+  }
+  .english-panel--asking .english-run .english-widget.english-spell {
+    gap: 1px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="color-by-text"]
+    .english-cbt-status,
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="place-sticker"]
+    .english-ps-status {
+    display: block;
+    font-size: 13px;
+    line-height: 1.1;
+    margin: 0;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-widget:is([data-kind="color-by-text"], [data-kind="place-sticker"])
+    .english-gloss {
+    line-height: 1;
+    margin: 0;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget:is([data-kind="color-by-text"], [data-kind="place-sticker"]) {
+    gap: 2px 12px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget:is([data-kind="color-by-text"], [data-kind="place-sticker"]):has(
+      .english-gloss:not([hidden])
+    )
+    :is(.english-cbt-swatch, .english-cbt-object, .english-ps-sticker, .english-ps-place) {
+    min-height: 64px;
+  }
+}
+@media (max-width: 639px) and (max-height: 345px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-widget:is([data-kind="color-by-text"], [data-kind="place-sticker"])
+    :is(.english-cbt-swatch, .english-cbt-object, .english-ps-sticker, .english-ps-place) {
+    min-height: 64px;
+  }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="place-sticker"]
+    :is(.english-ps-place, .english-ps-sticker)
+    :is(.english-picture-emoji, .english-picture-img) {
+    font-size: 24px;
+    width: 24px;
+  }
+}
