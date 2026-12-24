@@ -7,7 +7,7 @@ effort: "2 PR mã + 4-5 PR nội dung"
 branch: main
 tags: [english, content, anti-repeat, cec, look, look-wb, look-ex]
 created: 2026-12-24
-updated: "2026-12-24T17:25:00+07:00"
+updated: "2026-12-24T18:15:00+07:00"
 ---
 
 # Luyện tập tiếng Anh: gấp đôi số câu khác nhau
@@ -32,10 +32,10 @@ Từng chặng: [bảng đo](reports/measure-per-stage-2026-12-24.md); đo lại
 ## Phases
 | Phase | Name | Status |
 |---|---|---|
-| 01 | [Luật chọn câu, nhớ 72 câu, máy đo có gói](phase-01-choosing-rule-and-longer-memory.md): reviewer | in-progress |
+| 01 | [Luật chọn câu, nhớ 72 câu, máy đo có gói](phase-01-choosing-rule-and-longer-memory.md): reviewer | done (24/12) |
 | 02 | [Ba dạng bài có sẵn cho CEC và LOOK](phase-02-existing-kinds-for-cec-and-look.md): reviewer; cần: 1 | pending |
-| 03 | [CEC: thêm từ và câu](phase-03-cec-words-and-sentences.md): muse-min; cần: 1 | pending |
-| 04 | [LOOK: gấp đôi câu mẫu và bài đọc](phase-04-look-sentences-and-texts.md): muse-88; cần: 1 | pending |
+| 03 | [CEC: thêm từ và câu](phase-03-cec-words-and-sentences.md): muse-min; cần: 1 | in-progress |
+| 04 | [LOOK: gấp đôi câu mẫu và bài đọc](phase-04-look-sentences-and-texts.md): muse-88; cần: 1 | in-progress |
 | 05 | [Extra 6 chặng, Vở bài tập 4 chặng còn mỏng](phase-05-extra-thin-stages.md): Muse xong trước; cần: 1 | pending |
 | 06 | [Đo lại, tài liệu, bản thử, bản chính](phase-06-measure-docs-and-release.md): reviewer; cần: 2–5 | pending |
 
