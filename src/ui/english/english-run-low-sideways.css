@@ -577,14 +577,14 @@
 }
 @media (max-height: 380px) and (orientation: landscape) {
   .english-panel--asking .english-run .english-feedback {
-    min-height: 20px;
+    min-height: 0;
   }
   .english-panel--asking
     .english-run
     .english-run__item
     .english-widget[data-kind="number-pictures"]
     .english-np-status {
-    min-height: 32px;
+    min-height: 0;
   }
   .english-panel--asking
     .english-run
@@ -593,6 +593,70 @@
     .english-choice {
     min-height: 44px;
     font-size: 14px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="color-by-text"]
+    .english-choice {
+    min-height: 44px;
+  }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="fill-pattern"]
+    .english-fill__picture {
+    min-height: 48px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="fill-pattern"]
+    .english-fill__picture
+    img {
+    width: 48px;
+    height: 48px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="fill-pattern"]
+    .english-prompt {
+    font-size: 20px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="number-pictures"]
+    .english-np-pictures {
+    gap: 4px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="sentence-match"]
+    .english-pair-column {
+    gap: 2px;
+  }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking .english-run {
+    gap: 2px;
+    padding: 4px 8px;
+  }
+  .english-panel--asking .english-run .english-run__item .english-widget {
+    gap: 2px 8px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="sentence-match"]
+    .english-pair-word {
+    font-size: 13px;
+    line-height: 1.2;
+    padding: 2px;
   }
   .english-panel--asking
     .english-run

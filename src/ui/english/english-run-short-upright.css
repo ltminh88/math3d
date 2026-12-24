@@ -287,7 +287,7 @@
 }
 @media (max-height: 699px) and (orientation: portrait) {
   .english-panel--asking .english-run .english-feedback {
-    min-height: 20px;
+    min-height: 0;
   }
   .english-panel--asking
     .english-run
@@ -301,6 +301,15 @@
     .english-run__item
     .english-widget[data-kind="number-pictures"]
     .english-np-status {
-    min-height: 32px;
+    min-height: 0;
+  }
+}
+@media (max-height: 699px) and (orientation: portrait) {
+  .english-panel--asking .english-run {
+    gap: 2px;
+    padding: 4px 8px;
+  }
+  .english-panel--asking .english-run .english-run__item .english-widget {
+    gap: 2px 8px;
   }
 }
