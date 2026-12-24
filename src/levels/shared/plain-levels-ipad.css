@@ -1,0 +1,117 @@
+/* Forest, tower and city on iPads with Safari's bars showing (landscape
+   1024x694 to 1194x760, and the 744x1058 mini upright): the compact sheet
+   docked these panels full width at the bottom in one column, so with a
+   hint open the forest panel took 71% of the frame height and the tower
+   69%, covering the fruit groups, the tower floors and the parcels the
+   question asks about. Two columns inside the same bottom sheet — prompt,
+   sum and hint on the left, answers and number pad on the right — bring
+   every state under 58% of the frame. Full-height iPads (1194x834,
+   834x1194) and the portrait right-hand column keep their layout; text
+   sizes and the 44 px touch floor are unchanged. Loaded from level-gates
+   after the iPad sheets; the .level-layer prefix keeps these rules ahead
+   of the per-level sheets. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 600px
+  ) and (max-height: 799px),
+  (orientation: portrait) and (min-width: 701px) and (max-width: 760px) and (min-height: 900px) {
+  .level-layer :is(.forest-panel, .tower-panel, .city-panel) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 6px;
+    align-content: start;
+  }
+  .level-layer .forest-panel {
+    grid-template-areas:
+      "prompt pad"
+      "question pad"
+      "actions pad"
+      "hint pad"
+      "feedback feedback"
+      "next next";
+  }
+  .level-layer .tower-panel {
+    grid-template-areas:
+      "prompt answers"
+      "question answers"
+      "hintbtn pad"
+      "hint pad"
+      "feedback feedback"
+      "next next";
+  }
+  .level-layer .city-panel {
+    grid-template-areas:
+      "prompt choices"
+      "equation choices"
+      "count pad"
+      "hint actions"
+      "feedback feedback"
+      "next next";
+  }
+  .level-layer :is(.forest-prompt, .tower-prompt, .city-prompt) {
+    grid-area: prompt;
+  }
+  .level-layer .forest-question {
+    grid-area: question;
+  }
+  .level-layer .tower-question {
+    grid-area: question;
+  }
+  .level-layer .city-equation {
+    grid-area: equation;
+  }
+  .level-layer .city-count {
+    grid-area: count;
+  }
+  .level-layer .forest-actions {
+    grid-area: actions;
+    margin-bottom: 0;
+  }
+  .level-layer .tower-answers {
+    grid-area: answers;
+  }
+  .level-layer .city-choices {
+    grid-area: choices;
+  }
+  .level-layer :is(.forest-panel, .tower-panel) > .kit-pad {
+    grid-area: pad;
+  }
+  .level-layer .city-pad-slot {
+    grid-area: pad;
+  }
+  .level-layer .city-actions {
+    grid-area: actions;
+  }
+  .level-layer .tower-hint-button {
+    grid-area: hintbtn;
+    justify-self: start;
+  }
+  .level-layer :is(.forest-hint, .tower-hint, .city-hint) {
+    grid-area: hint;
+    margin-top: 0;
+  }
+  .level-layer :is(.forest-panel, .tower-panel, .city-panel) > .feedback {
+    grid-area: feedback;
+    margin-top: 0;
+  }
+  .level-layer :is(.forest-next, .tower-next, .city-next) {
+    grid-area: next;
+    margin-top: 0;
+  }
+  /* The pad takes two rows of six keys in its column instead of four rows
+     of three, which is where most of the height went. */
+  .level-layer :is(.forest-panel, .tower-panel, .city-panel) .kit-pad {
+    grid-template-columns: repeat(6, minmax(44px, 1fr));
+    gap: 6px;
+  }
+  .level-layer :is(.forest-panel, .tower-panel, .city-panel) .kit-pad__key {
+    min-height: 44px;
+  }
+  .level-layer :is(.forest-equation, .tower-equation, .city-equation) {
+    font-size: 34px;
+    margin: 2px 0 6px;
+  }
+  .level-layer :is(.forest-keys, .tower-keys, .city-keys) {
+    display: none;
+  }
+}
