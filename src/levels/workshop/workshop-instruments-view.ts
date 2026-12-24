@@ -182,19 +182,12 @@ export function createThermometersView(
     for (let t = 0; t <= tMax; t += scene.minorStep)
       d += `M${cx + 10},${y(t)}h${t % 10 === 0 ? 12 : 6}`;
     svg.append(svgEl('path', { d, class: 'ws-ticks ws-ticks--thin' }));
+    const column = `--col:${i};--cols:${n}`;
     for (let t = 0; t <= tMax; t += 10)
       svg.append(
-        label(
-          [cx - 14, y(t)],
-          String(t),
-          'ws-label ws-label--small ws-temp-number',
-          'end',
-          `--col:${i};--cols:${n}`,
-        ),
+        label([cx - 14, y(t)], String(t), 'ws-label ws-label--small ws-temp-number', 'end', column),
       );
-    svg.append(
-      label([cx, 255], r.label, 'ws-label ws-place-label', 'middle', `--col:${i};--cols:${n}`),
-    );
+    svg.append(label([cx, 255], r.label, 'ws-label ws-place-label', 'middle', column));
   });
   svg.append(label([width - 16, top], '°C', 'ws-label ws-label--small ws-unit-label'));
   return wrap('workshop-thermometers', svg);
