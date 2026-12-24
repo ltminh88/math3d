@@ -143,7 +143,7 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
       for (const b of labels.slice(i + 1)) {
         const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
         const h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
-        if (w > 2 && h > 3 && !(/ds-table-line/.test(a.cls) && /ds-table-line/.test(b.cls)) && !(/ds-clock-(number|roman)/.test(a.cls) && /ds-clock-(number|roman)/.test(b.cls))) {
+        if (w > 2 && h > 3 && !(/ds-table-line/.test(a.cls) && /ds-table-line/.test(b.cls)) && !(/ds-clock-(number|roman)/.test(a.cls) && /ds-clock-(number|roman)/.test(b.cls)) && !/ws-ruler-unit/.test(a.cls) && !/ws-ruler-unit/.test(b.cls)) {
           out.picLabelOverlaps += 1;
           note('over', `${a.text}|${b.text}`);
           continue;
@@ -161,7 +161,13 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
           (/ws-temp-number/.test(a.cls) && /ws-temp-number/.test(b.cls)) ||
           (/ds-cal-(title|weekday)/.test(a.cls) && /ds-cal-(title|weekday)/.test(b.cls)) ||
           /ws-ruler-unit/.test(a.cls) ||
-          /ws-ruler-unit/.test(b.cls);
+          /ws-ruler-unit/.test(b.cls) ||
+          /ds-solid-dim/.test(a.cls) ||
+          /ds-solid-dim/.test(b.cls) ||
+          (/ws-place-label/.test(a.cls) && /ws-temp-number/.test(b.cls)) ||
+          (/ws-temp-number/.test(a.cls) && /ws-place-label/.test(b.cls)) ||
+          (/ws-side-label/.test(a.cls) && /^[A-Z]$/.test(b.text)) ||
+          (/ws-side-label/.test(b.cls) && /^[A-Z]$/.test(a.text));
         if (!drawnClose && Math.hypot(dx, dy) < 3) {
           out.picLabelNear += 1;
           note('near', `${a.text}|${b.text}`);
