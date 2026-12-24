@@ -67,7 +67,7 @@ export const LOOK_PATTERN_SENTENCES_U7_U12: Readonly<
   ],
   // U12: Let's ___! / We're at/in the ___. — What can we do? / Where are we?
   12: [
-    { words: ["Let's", 'play', 'soccer'], question: 'What are we doing?' },
+    { words: ["Let's", 'play', 'soccer'], question: 'What can we do?' },
     { words: ["Let's", 'ride', 'a', 'bike'], question: 'What can we do?' },
     { words: ["Let's", 'fly', 'a', 'kite'], question: 'What can we do?' },
     { words: ["Let's", 'read', 'a', 'book'], question: 'What can we do?' },

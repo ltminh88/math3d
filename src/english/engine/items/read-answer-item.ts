@@ -29,6 +29,11 @@ const UNIT_NO = /U(\d+)/;
 const SPORTS = ['soccer', 'basketball', 'games'];
 const NO_THE = new Set([...SPORTS, 'fish', 'bread', 'eggs', 'apples', 'milk', 'juice', 'rice']);
 
+/** Family words that stand as names in a question, so they take a capital ("Does Mom have…"). */
+const FAMILY_NAMES = new Set(['mom', 'dad', 'grandma', 'grandpa']);
+const asSubject = (word: string): string =>
+  FAMILY_NAMES.has(word) ? word.charAt(0).toUpperCase() + word.slice(1) : word;
+
 /** A plural word in this bank ends in 's' (hands, apples, eggs). */
 const isPlural = (word: string): boolean => word.endsWith('s');
 
@@ -48,12 +53,12 @@ export function yesNoQuestion(prompt: string, word: string): string {
   }
   match = /^Who is a (.+)\?$/.exec(prompt);
   if (match) {
-    return `Is ${word} a ${match[1]}?`;
+    return `Is ${asSubject(word)} a ${match[1]}?`;
   }
   match = /^Who has a (.+)\?$/.exec(prompt);
   if (match) {
-    // 'baby' takes 'the' ("Does the baby have…"); mom/dad read as names.
-    return `Does ${word === 'baby' ? 'the baby' : word} have a ${match[1]}?`;
+    // 'baby' takes 'the' ("Does the baby have…"); Mom and Dad are names.
+    return `Does ${word === 'baby' ? 'the baby' : asSubject(word)} have a ${match[1]}?`;
   }
   match = /^How many (.+) do I have\?$/.exec(prompt);
   if (match) {

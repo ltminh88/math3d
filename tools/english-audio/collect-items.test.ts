@@ -77,7 +77,7 @@ describe('collectLookClipTexts', () => {
     }
     expect(sentences.map((s) => s.text)).toContain("What's this? It's a pen");
     expect(sentences.map((s) => s.text)).toContain('Whose toy is this? This is my ball');
-    expect(sentences.map((s) => s.text)).toContain("What are we doing? Let's play soccer");
+    expect(sentences.map((s) => s.text)).toContain("What can we do? Let's play soccer");
     expect(sentences.map((s) => s.text)).not.toContain("It's a pen");
     expect(sentences.map((s) => s.text)).toContain('Yes, it is. Is it a pen');
     expect(sentences.map((s) => s.text)).toContain('This is my bag.');
