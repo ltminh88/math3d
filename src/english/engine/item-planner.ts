@@ -24,7 +24,7 @@ export interface PlannedRound {
   readonly ownFallback?: { readonly skillId: EnglishSkillId; readonly kind: EnglishItemKind };
   /** A value-check round's unit: only that unit's pack item may fill it (see the script slot). */
   readonly valueCheckUnit?: number;
-  /** A lent workbook kind (phase 2): `kind` is the board it rides. */
+  /** A workbook kind lent to this stage: `kind` is the board it rides. */
   readonly extraKind?: ExtraKind;
 }
 
@@ -46,7 +46,7 @@ export interface ItemPlannerOptions {
    * before. A review round draws from the weakest of these with ≥ 1 attempt.
    */
   readonly earlierSkills?: readonly EnglishSkillId[];
-  /** Lent kinds per skill (phase 2); absent = plan as before. Own rounds, ≤ half. */
+  /** Lent kinds per skill; absent = plan as before. Own rounds, ≤ half. */
   readonly extraKinds?: Readonly<Partial<Record<EnglishSkillId, readonly ExtraKind[]>>>;
 }
 

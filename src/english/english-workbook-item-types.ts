@@ -149,7 +149,7 @@ export interface ValueCheckItem {
 /** A true/false card: one picture ("It's a kite.") or a row ("There are three cows."). */
 export type TrueFalseLayout = 'single' | 'row';
 
-/** The workbook kinds lent to CEC/LOOK stages (phase 2); spell rides order-words. */
+/** The workbook kinds lent to CEC/LOOK stages; spell rides order-words. */
 export type ExtraKind = 'case-pair' | 'spell-letters' | 'true-false';
 
 /** One scripted workbook round: the skill it records under and the kind it shows. */
@@ -173,6 +173,6 @@ export interface EnglishScriptSlot {
    * unit's item may take the slot.
    */
   readonly valueCheckUnit?: number;
-  /** A lent kind (phase 2) this slot plays, generated from the stage's own words. */
+  /** A lent kind this slot plays, generated from the stage's own words. */
   readonly extraKind?: ExtraKind;
 }

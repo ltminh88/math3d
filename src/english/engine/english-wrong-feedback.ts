@@ -36,7 +36,7 @@ export function englishWrongFeedback(item: EnglishItem): EnglishWrongFeedbackKey
     case 'match-pairs':
       return 'wrongPairs';
     case 'order-words':
-      // Spelling (workbook or lent, phase 2): letter tiles under a picture,
+      // Spelling (workbook or lent): letter tiles under a picture,
       // on a words skill — a pattern skill's sentence keeps the words line.
       return item.picture !== undefined &&
         item.words.every((word) => /^[a-z]$/.test(word)) &&

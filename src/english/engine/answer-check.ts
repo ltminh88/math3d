@@ -75,7 +75,7 @@ export function checkAnswer(item: EnglishItem, attempt: EnglishAttempt): Checked
     }
     case 'order-words': {
       if (attempt.kind !== 'order-words') throw new Error('checkAnswer: kind mismatch');
-      // Spelling (workbook or lent, phase 2): letter tiles, judged as one word.
+      // Spelling (workbook or lent): letter tiles, judged as one word.
       const spelling =
         item.picture !== undefined && item.words.every((word) => /^[a-z]$/.test(word));
       if (spelling && attempt.words.join('') === item.words.join('')) {

@@ -1,54 +1,44 @@
-// true-false generator (pure): pictures and one sentence about them, built from a pair of
-// sentences differing in one checkable word. Workbook by default; phase 2 lends it to CEC
-// and LOOK "Từ mới" with the stage's own objects, colours and look-alike rule.
+// true-false generator (pure): pictures from a word bank and one sentence
+// about them. Each item is built from a pair of sentences that differ in
+// exactly one word the child can check in the pictures (an object, a colour
+// or a number), then shows one of the two. One picture: "It's a kite." /
+// "It's red.". A scene (a row of pictures): "There are three balls." /
+// "There's a car.". Nouns are consonant-initial with a plain -s plural, so
+// "a" and the plural never need a special case; colours are the clearly
+// different ones that also show up on a light card. A stage names only the
+// objects it has taught (the Starter has none, so it checks colours only),
+// and the swapped-in object never looks like one on the card. A workbook
+// lesson mostly puts its own unit's object on the card; a lent round (CEC,
+// LOOK "Từ mới") names the stage's own objects, colours and look-alike rule.
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import { lookWordByName } from '../../content/look/look-units';
 import { lessonDrawPool } from '../../content/look-wb/look-wb-item-rules';
 import { lookAlike } from '../../content/look-wb/look-wb-look-alike-families';
-import { TRUE_FALSE_OBJECT_WORDS } from '../../content/look-wb/look-wb-true-false-objects';
+import {
+  TRUE_FALSE_COLORS,
+  TRUE_FALSE_NUMBERS,
+  TRUE_FALSE_OBJECTS,
+  type TrueFalseObject,
+  type TrueFalsePair,
+  type TrueFalseSource,
+} from './true-false-bank';
+
+export {
+  TRUE_FALSE_COLORS,
+  TRUE_FALSE_NUMBERS,
+  TRUE_FALSE_OBJECTS,
+  type TrueFalseObject,
+  type TrueFalsePair,
+  type TrueFalseSource,
+  type TrueFalseTemplate,
+} from './true-false-bank';
+
 import type {
   EnglishItem,
   EnglishSkillId,
   EnglishUnit,
   TrueFalseLayout,
 } from '../../english-types';
-
-export interface TrueFalseObject {
-  readonly word: string;
-  readonly plural: string;
-  /** The stage's own picture; absent = the LOOK bank picture. */
-  readonly picture?: string;
-}
-
-/** Where a pair's pictures and look-alike rule come from (phase 2 lends the kind). */
-export interface TrueFalseSource {
-  readonly colors: readonly { readonly word: string; readonly picture: string }[];
-  readonly alike: (a: string, b: string) => boolean;
-}
-
-export const TRUE_FALSE_OBJECTS: readonly TrueFalseObject[] = TRUE_FALSE_OBJECT_WORDS.map(
-  (word) => ({ word, plural: `${word}s` }),
-);
-
-export const TRUE_FALSE_COLORS: readonly string[] = [
-  'red',
-  'blue',
-  'green',
-  'yellow',
-  'purple',
-  'black',
-];
-
-export const TRUE_FALSE_NUMBERS: readonly string[] = ['two', 'three', 'four'];
-
-export type TrueFalseTemplate = 'object' | 'color' | 'count' | 'find';
-
-export interface TrueFalsePair {
-  readonly template: TrueFalseTemplate;
-  readonly pictures: readonly string[];
-  readonly trueSentence: string;
-  readonly falseSentence: string;
-}
 
 /** The objects a unit has taught (its `words` are every word its stage has taught). */
 export function trueFalseObjectsFor(unit: Pick<EnglishUnit, 'words'>): readonly TrueFalseObject[] {

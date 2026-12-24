@@ -71,7 +71,7 @@ export function kindTraits(kind: EnglishItemKind): EnglishKindTraits {
 }
 
 /** A spelling item (letter tiles under a picture), as opposed to a word-order sentence.
- * Structural, so a lent spell round (phase 2) counts too, not only `en-lwb-spell`. */
+ * Structural, so a lent spell round counts too, not only `en-lwb-spell`. */
 export const isSpellItem = (item: EnglishItem): boolean =>
   item.kind === 'order-words' &&
   item.picture !== undefined &&
