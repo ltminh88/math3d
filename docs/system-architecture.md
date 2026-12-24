@@ -86,12 +86,12 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   deployed pack answers 503 and its runs use no pack items. A run takes only pack
   items of its own or an earlier stage, nearest stage first (`pack-item-pick.ts`), and
   asks an own question the child has not met before a pack item comes back
-  (`book-or-own-item.ts`).
+  (`book-or-own-item.ts`); only a value check always plays the pack's.
   The pack never joins daily practice.
-- **Daily practice**: at most 2 English items per run, only once the island is
-  unlocked; Look items join only when the Look gate is open. Daily items are
-  dynamically imported, so the English widgets, speaker and CSS stay out of the daily
-  dialog's chunk until the first English item.
+- **Daily practice**: at most 3 English items per run (the whole set for a child
+  without maths), only once the island is unlocked; Look items join only when the
+  Look gate is open. Daily items are dynamically imported, so the English widgets,
+  speaker and CSS stay out of the daily dialog's chunk until the first English item.
 
 ## Two children, rewards and the shop
 
