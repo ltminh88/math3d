@@ -16,7 +16,7 @@ describe('read-and-answer: LOOK texts by unit', () => {
   it('lookReadingTextsForUnit returns only that unit’s texts, none outside 1–12', () => {
     for (let unit = 1; unit <= 12; unit++) {
       const texts = lookReadingTextsForUnit(unit);
-      expect(texts.length, `unit ${unit}`).toBe(2);
+      expect(texts.length, `unit ${unit}`).toBe(4);
       for (const text of texts) expect(text.unit).toBe(unit);
     }
     expect(lookReadingTextsForUnit(0)).toEqual([]);
@@ -29,7 +29,7 @@ describe('read-and-answer: LOOK texts by unit', () => {
       const unit = lookUnitForStage(stage);
       expect(unit.title, `stage ${stage}`).toContain(`U${unitNo}`);
       const own = LOOK_READING_TEXTS.filter((t) => t.unit === unitNo).map((t) => linesOf(t.lines));
-      expect(own.length, `unit ${unitNo} texts`).toBe(2);
+      expect(own.length, `unit ${unitNo} texts`).toBe(4);
       const drawn = new Set<string>();
       for (let seed = 0; seed < SEEDS; seed++) {
         const item = generateItem(
