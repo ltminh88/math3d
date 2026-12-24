@@ -95,6 +95,21 @@
     grid-area: next;
     margin-top: 0;
   }
+  /* Feedback and hint rows are reserved before they show, so the panel
+     does not grow upward and slide the answers out from under a finger
+     that is about to tap again. */
+  .level-layer :is(.forest-panel, .tower-panel, .city-panel) > .feedback:empty,
+  .level-layer :is(.forest-panel, .tower-panel, .city-panel) > .feedback[hidden],
+  .level-layer :is(.forest-hint, .tower-hint, .city-hint)[hidden] {
+    display: block !important; /* the reset hides [hidden] with !important */
+    visibility: hidden;
+  }
+  .level-layer :is(.forest-panel, .tower-panel, .city-panel) > .feedback {
+    min-height: 44px;
+  }
+  .level-layer :is(.forest-hint, .tower-hint, .city-hint) {
+    min-height: 46px;
+  }
   /* The pad takes two rows of six keys in its column instead of four rows
      of three, which is where most of the height went. */
   .level-layer :is(.forest-panel, .tower-panel, .city-panel) .kit-pad {
@@ -142,11 +157,53 @@
     grid-area: next;
   }
   .level-layer .forest-family {
-    font-size: 20px;
+    font-size: 18px;
     margin-bottom: 4px;
+  }
+  .level-layer .forest-panel {
+    row-gap: 4px;
+  }
+  .level-layer .forest-equation {
+    font-size: 30px;
   }
   .level-layer .forest-actions .secondary {
     min-height: 44px;
     padding: 8px 10px;
+  }
+}
+
+/* The tower is tall: a bottom sheet hides its lower floors, while a
+   right-hand column (as on full-height iPads) leaves the whole tower in
+   sight. Compared at 1133x670, stage 4: bottom sheet vs right column —
+   the column shows every floor the frame holds. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 620px
+  ) and (max-height: 799px) {
+  .level-layer .tower-panel {
+    left: auto;
+    right: 12px;
+    top: 102px;
+    bottom: 12px;
+    width: 340px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    gap: 4px;
+  }
+  .level-layer .tower-panel .tower-equation {
+    font-size: 30px;
+    margin: 0;
+  }
+  .level-layer .tower-panel .tower-hint {
+    min-height: 40px;
+  }
+  .level-layer .tower-panel > .feedback {
+    min-height: 36px;
+  }
+  .level-layer .tower-panel .tower-answers button {
+    min-height: 48px;
+  }
+  .level-layer .tower-panel .tower-prompt {
+    margin: 0;
   }
 }

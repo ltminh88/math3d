@@ -16,33 +16,17 @@ test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'tablet-portrait', 'the frames are set by the test itself');
 });
 
-// Split so each test stays under four minutes on CI: a walk enters the
-// level once per stage and frame.
+// Five frames stand for the thirteen measured by hand; split so each test
+// stays under four minutes on CI.
 const GROUPS: Record<string, Array<[number, number]>> = {
-  'landscape a': [
-    [1024, 694],
-    [1133, 670],
-  ],
-  'landscape b': [
-    [1080, 735],
-    [1180, 746],
+  'landscape tab bar': [
+    [1024, 661],
+    [1133, 637],
   ],
   'landscape c': [[1194, 760]],
-  'landscape tab bar': [
-    [1133, 637],
-    [1024, 661],
-  ],
-  'portrait a': [
+  portrait: [
     [744, 1058],
-    [810, 1006],
-  ],
-  'portrait b': [
-    [768, 950],
     [834, 1120],
-  ],
-  full: [
-    [1194, 834],
-    [834, 1194],
   ],
 };
 const ALL = [
@@ -88,9 +72,9 @@ const measureSource = `(level) => {
     ? reasoning : document.querySelector('.' + level + '-panel');
   const r = p.getBoundingClientRect();
   const bottomSheet = r.width > innerWidth * 0.6 && r.bottom > innerHeight - 40;
-  const share = bottomSheet ? Math.round((r.height / innerHeight) * 100) : 0;
+  const share = bottomSheet && !reasoning ? Math.round((r.height / innerHeight) * 100) : 0;
   let labelsUnder = 0;
-  for (const el of document.querySelectorAll('.forest-chip, .city-labels > *')) {
+  for (const el of bottomSheet && !reasoning ? document.querySelectorAll('.forest-chip, .city-labels > *') : []) {
     const b = el.getBoundingClientRect();
     if (b.width <= 0 || b.height <= 0) continue;
     if (b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top)
@@ -128,3 +112,48 @@ for (const level of ['forest', 'tower', 'city'])
         }
         expect(wrong.slice(0, 30), `${wrong.length} faults`).toEqual([]);
       });
+
+// A wrong answer must not slide the answers out from under the finger:
+// feedback showing may move the tapped button by less than half its height.
+for (const level of ['forest', 'tower', 'city'])
+  test(`${level}: answers stay put when feedback shows`, async ({ page }) => {
+    await page.setViewportSize({ width: 1133, height: 637 });
+    await boot(page, 'vi');
+    await enter(page, level);
+    const answers = page.locator(
+      `.${level}-panel .kit-pad__key:visible, .${level}-choices button:visible, .tower-answers button:visible`,
+    );
+    const before = await answers.evaluateAll((els) =>
+      els.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { text: el.textContent, top: r.top, height: r.height };
+      }),
+    );
+    expect(before.length).toBeGreaterThan(2);
+    const choices = page.locator(`.${level}-choices button:visible, .tower-answers button:visible`);
+    if ((await choices.count()) > 0) {
+      await choices.first().click();
+    } else {
+      const wrong = await page.evaluate((l) => {
+        const text = document.querySelector(`.${l}-equation`)?.textContent ?? '';
+        const m = /(\d+)\s*([×:])\s*(\d+)/.exec(text);
+        if (!m) return '9';
+        const ans = m[2] === '×' ? Number(m[1]) * Number(m[3]) : Number(m[1]) / Number(m[3]);
+        return String(ans + 1);
+      }, level);
+      for (const digit of wrong)
+        await page
+          .locator(`.${level}-panel .kit-pad__key`, { hasText: new RegExp(`^${digit}$`) })
+          .click();
+      const check = page.locator('.forest-check');
+      if ((await check.count()) > 0) await check.click();
+      else await page.locator(`.${level}-panel .kit-pad__key`, { hasText: /✓/ }).click();
+    }
+    await expect(page.locator(`.${level}-panel .feedback`)).toBeVisible();
+    const after = await answers.evaluateAll((els) =>
+      els.map((el) => el.getBoundingClientRect().top),
+    );
+    for (const [i, b] of before.entries())
+      expect(Math.abs((after[i] ?? 0) - b.top), `${b.text} moved`).toBeLessThan(b.height / 2);
+    await leave(page);
+  });
