@@ -45,18 +45,31 @@ interface SentenceBank {
   readonly isQuestionBank: boolean;
 }
 
+const lookBankCache = new Map<string, readonly (readonly string[])[]>();
+const cecReviewBank = Object.values(CEC_REVIEW_SENTENCES).flat();
+const cecLetterBank = Object.values(CEC_LETTER_SENTENCES);
+
+function lookBank(unitNo: number, isQuestionBank: boolean): readonly (readonly string[])[] {
+  const key = `${unitNo}:${isQuestionBank ? 'q' : 's'}`;
+  const cached = lookBankCache.get(key);
+  if (cached) return cached;
+  const sentences = isQuestionBank
+    ? LOOK_PATTERN_QUESTION_SENTENCES[unitNo]
+    : LOOK_PATTERN_SENTENCES[unitNo];
+  const bank = (sentences ?? []).map((s) => s.words);
+  lookBankCache.set(key, bank);
+  return bank;
+}
+
 function sentenceBank(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): SentenceBank {
   if (skillId.startsWith('en-look-')) {
     const match = UNIT_NO.exec(unit.title);
     // A review or daily round has no U number: draw a unit and a bank.
     const unitNo = match ? Number(match[1]) : 1 + Math.floor(rng() * 12);
     const isQuestionBank = match ? /Câu hỏi/.test(unit.title) : rng() < 0.5;
-    const sentences = isQuestionBank
-      ? LOOK_PATTERN_QUESTION_SENTENCES[unitNo]
-      : LOOK_PATTERN_SENTENCES[unitNo];
     return {
       fixedWords: null,
-      bank: (sentences ?? []).map((s) => s.words),
+      bank: lookBank(unitNo, isQuestionBank),
       mode: FREE_MODE_UNITS.has(unitNo) ? 'free' : 'frame',
       isQuestionBank,
     };
@@ -71,7 +84,7 @@ function sentenceBank(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): Sen
   if (unit.kind === 'review') {
     return {
       fixedWords: null,
-      bank: Object.values(CEC_REVIEW_SENTENCES).flat(),
+      bank: cecReviewBank,
       mode: 'frame',
       isQuestionBank: false,
     };
@@ -81,7 +94,7 @@ function sentenceBank(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): Sen
     : pick(rng, Object.keys(CEC_LETTER_SENTENCES));
   return {
     fixedWords: CEC_LETTER_SENTENCES[letter] as readonly string[],
-    bank: Object.values(CEC_LETTER_SENTENCES),
+    bank: cecLetterBank,
     mode: 'free',
     isQuestionBank: false,
   };
@@ -118,6 +131,32 @@ export function punctuateSentence(text: string): string {
   return QUESTION_OPENERS.has(text.split(' ')[0] as string) ? `${text}?` : `${text}.`;
 }
 
+const usableCache = new WeakMap<
+  readonly (readonly string[])[],
+  Map<string, readonly (readonly string[])[]>
+>();
+
+/** Sentences that can build a distractor (computed once per bank, mode and bank kind). */
+export function listenUsableSentences(
+  bank: readonly (readonly string[])[],
+  mode: SwapMode,
+  isQuestionBank: boolean,
+): readonly (readonly string[])[] {
+  let byKind = usableCache.get(bank);
+  if (!byKind) {
+    byKind = new Map();
+    usableCache.set(bank, byKind);
+  }
+  const key = `${mode}:${isQuestionBank ? 'q' : 's'}`;
+  const cached = byKind.get(key);
+  if (cached) return cached;
+  const usable = bank.filter(
+    (words) => distractorOptions(words, bank, mode, isQuestionBank).length > 0,
+  );
+  byKind.set(key, usable);
+  return usable;
+}
+
 export function listenSentenceItem(
   skillId: EnglishSkillId,
   tier: SkillTier,
@@ -128,9 +167,7 @@ export function listenSentenceItem(
   // Tier 1: 2 choices; tier 2–3: 3 choices — unless the sentence can only
   // build one distractor (U12 "Từ mới"), when it stays at 2 choices.
   const needed = tier <= 1 ? 1 : 2;
-  const usable = bank.filter(
-    (words) => distractorOptions(words, bank, mode, isQuestionBank).length > 0,
-  );
+  const usable = listenUsableSentences(bank, mode, isQuestionBank);
   if (usable.length === 0) {
     throw new Error(
       `listen-choose-sentence: no usable sentence for ${skillId} in stage ${unit.stage}`,

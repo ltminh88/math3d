@@ -13,13 +13,14 @@ export const LOOK_U8_ANIMAL_ABILITIES: Readonly<Record<string, AnimalAbilities>>
   duck: { can: ['swim', 'walk'], cannot: ['climb', 'sing', 'talk'] },
   horse: { can: ['run', 'jump', 'walk'], cannot: ['fly', 'climb', 'sing', 'talk'] },
   pig: { can: ['run', 'walk'], cannot: ['fly', 'climb', 'sing', 'talk'] },
-  sheep: { can: ['run', 'jump', 'walk'], cannot: ['fly', 'sing', 'talk'] },
+  sheep: { can: ['run', 'jump', 'walk'], cannot: ['fly', 'climb', 'sing', 'talk'] },
   goat: { can: ['climb', 'jump', 'run', 'walk'], cannot: ['fly', 'sing', 'talk'] },
   bird: { can: ['fly', 'sing', 'walk'], cannot: ['climb'] },
   chicken: { can: ['run', 'walk'], cannot: ['fly', 'swim', 'climb', 'sing', 'talk'] },
   rabbit: { can: ['jump', 'run', 'walk'], cannot: ['fly', 'climb', 'sing', 'talk'] },
   cow: { can: ['run', 'walk'], cannot: ['fly', 'climb', 'sing', 'talk'] },
   frog: { can: ['jump', 'swim'], cannot: ['fly', 'sing', 'talk'] },
+  fish: { can: ['swim'], cannot: ['walk', 'run', 'jump', 'climb', 'sing', 'talk'] },
   dog: { can: ['run', 'jump', 'swim', 'walk'], cannot: ['fly', 'climb', 'sing', 'talk'] },
 };
 

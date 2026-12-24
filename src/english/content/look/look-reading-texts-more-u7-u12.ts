@@ -53,13 +53,13 @@ export const LOOK_READING_TEXTS_MORE_U7_U12: readonly LookReadingText[] = [
   },
   {
     unit: 10,
-    lines: ['I have two bananas.', 'The bananas are yellow.', 'I like cake too.'],
+    lines: ['I have two bananas.', 'The cake is pink.', 'I like the cake.'],
     questions: [
       { prompt: 'How many bananas do I have?', choices: ['two', 'three', 'ten'], answer: 'two' },
       {
-        prompt: 'What color is the banana?',
-        choices: ['yellow', 'green', 'red'],
-        answer: 'yellow',
+        prompt: 'What color is the cake?',
+        choices: ['pink', 'green', 'red'],
+        answer: 'pink',
       },
     ],
   },
@@ -89,10 +89,14 @@ export const LOOK_READING_TEXTS_MORE_U7_U12: readonly LookReadingText[] = [
   },
   {
     unit: 12,
-    lines: ['I play games.', 'I like games.'],
+    lines: ['I play basketball.', 'My ball is orange.', 'I like basketball.'],
     questions: [
-      { prompt: 'What do I play?', choices: ['games', 'kite', 'bike'], answer: 'games' },
-      { prompt: 'What do I like?', choices: ['games', 'kite', 'book'], answer: 'games' },
+      {
+        prompt: 'What do I play?',
+        choices: ['basketball', 'soccer', 'games'],
+        answer: 'basketball',
+      },
+      { prompt: 'What color is the ball?', choices: ['orange', 'blue', 'green'], answer: 'orange' },
     ],
   },
   {

@@ -36,12 +36,13 @@ const clearlyPictured = (word: string): boolean => {
 
 /** Places that hold other blank words: "It's in the house." is also true of a kitchen, and a
  * house picture also shows its kitchen. */
-const PLACES_WITHIN: Readonly<Record<string, readonly string[]>> = {
-  house: ['kitchen', 'bedroom', 'bathroom', 'living room'],
+const CONTAINS: Readonly<Record<string, readonly string[]>> = {
+  house: ['kitchen', 'bedroom', 'bathroom', 'living room', 'room', 'bath', 'shower', 'cabinet'],
+  face: ['eye', 'mouth'],
 };
 
 const holds = (place: string, word: string): boolean =>
-  PLACES_WITHIN[place]?.includes(word) ?? false;
+  CONTAINS[bankWord(place)]?.includes(bankWord(word)) ?? false;
 
 const frameOf = (sentence: LookPatternSentence): string => sentence.words.slice(0, -1).join(' ');
 
@@ -58,26 +59,38 @@ export function pictureFillWrongWordOk(answer: string, word: string): boolean {
   );
 }
 
-/** Same-frame blank words the picture cannot be mistaken for. */
-function wrongWordsFor(
-  sentence: LookPatternSentence,
-  bank: readonly LookPatternSentence[],
-): string[] {
+const wrongWordsCache = new WeakMap<LookPatternSentence, string[]>();
+
+/** Same-frame blank words the picture cannot be mistaken for (computed once per sentence). */
+export function pictureFillWrongWords(sentence: LookPatternSentence): string[] {
+  const cached = wrongWordsCache.get(sentence);
+  if (cached) return cached;
   const answer = lookBlankWord(sentence);
   const frame = frameOf(sentence);
+  const bank =
+    Object.values(LOOK_PATTERN_SENTENCES).find((sentences) => sentences.includes(sentence)) ?? [];
   const words = bank.filter((s) => frameOf(s) === frame).map(lookBlankWord);
-  return [...new Set(words)].filter((word) => pictureFillWrongWordOk(answer, word));
+  const wrong = [...new Set(words)].filter((word) => pictureFillWrongWordOk(answer, word));
+  wrongWordsCache.set(sentence, wrong);
+  return wrong;
 }
 
-/** The sentences of a unit that can make a picture fill. */
+const sentencesCache = new Map<number, LookPatternSentence[]>();
+
+/** The sentences of a unit that can make a picture fill (computed once per unit). */
 export function pictureFillSentences(unitNumber: number): LookPatternSentence[] {
-  if (!PICTURE_FILL_UNITS.includes(unitNumber)) return [];
-  const bank = LOOK_PATTERN_SENTENCES[unitNumber] ?? [];
-  return bank.filter(
+  const cached = sentencesCache.get(unitNumber);
+  if (cached) return cached;
+  const bank = PICTURE_FILL_UNITS.includes(unitNumber)
+    ? (LOOK_PATTERN_SENTENCES[unitNumber] ?? [])
+    : [];
+  const sentences = bank.filter(
     (s) =>
       clearlyPictured(lookBlankWord(s)) &&
-      wrongWordsFor(s, bank).length >= PICTURE_FILL_OPTIONS - 1,
+      pictureFillWrongWords(s).length >= PICTURE_FILL_OPTIONS - 1,
   );
+  sentencesCache.set(unitNumber, sentences);
+  return sentences;
 }
 
 export function pictureFillItem(skillId: EnglishSkillId, rng: Rng): EnglishItem {
@@ -86,7 +99,7 @@ export function pictureFillItem(skillId: EnglishSkillId, rng: Rng): EnglishItem 
   if (sentences.length === 0) throw new Error(`picture fill: not supported for ${skillId}`);
   const picked = pick(rng, sentences);
   const answer = lookBlankWord(picked);
-  const wrong = shuffle(rng, wrongWordsFor(picked, LOOK_PATTERN_SENTENCES[unitNumber] ?? []));
+  const wrong = shuffle(rng, pictureFillWrongWords(picked));
   return {
     kind: 'fill-pattern',
     skillId,
