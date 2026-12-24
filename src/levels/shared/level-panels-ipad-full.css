@@ -3,7 +3,7 @@
    row, the keyboard line gives its place up, and a picture gives back the
    height that a hint, a remark or a long list of steps needs, so the heaviest
    questions fit without scrolling. */
-@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1399px) and (
     min-height: 830px
   ) {
   .garden-panel .kit-pad,
@@ -119,7 +119,7 @@
   }
 }
 
-@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1399px) and (
     min-height: 800px
   ) {
   /* Setting a clock: this face leaves room for a hint and a remark, so it keeps its size. */

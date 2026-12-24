@@ -31,15 +31,42 @@ const GROUPS: Record<string, Array<[number, number]>> = {
   ],
 };
 const HEAVY: Record<string, string[]> = {
-  garden: ['add-sub-bar-model-wp', 'add-sub-number-line', 'add-sub-column', 'pattern-add', 'expr-order'],
+  garden: [
+    'add-sub-bar-model-wp',
+    'add-sub-number-line',
+    'add-sub-column',
+    'pattern-add',
+    'expr-order',
+  ],
   cave: ['choose-all-correct', 'wp-times-compare', 'meas-perimeter-rect'],
-  market: ['clock-read-5min', 'calendar-days-between', 'money-change-back', 'money-pick-notes', 'tally-count', 'time-set-clock'],
+  market: [
+    'clock-read-5min',
+    'calendar-days-between',
+    'money-change-back',
+    'money-pick-notes',
+    'tally-count',
+    'time-set-clock',
+  ],
   numberfort: ['num-place-value-10000', 'num-sequence-1000', 'num-order-100000'],
-  workshop: ['meas-area-square', 'meas-area-equal', 'meas-perimeter-rect', 'meas-temperature-compare', 'meas-ml', 'meas-area-count'],
+  workshop: [
+    'meas-area-square',
+    'meas-area-equal',
+    'meas-perimeter-rect',
+    'meas-temperature-compare',
+    'meas-ml',
+    'meas-area-count',
+  ],
   valley: [
-    'geo-midpoint', 'geo-midpoint-length', 'geo-circle-parts', 'geo-radius-diameter',
-    'geo-right-angle', 'geo-count-right-angles', 'geo-shape-classify', 'geo-shape-count',
-    'geo-solid-identify', 'geo-solid-parts',
+    'geo-midpoint',
+    'geo-midpoint-length',
+    'geo-circle-parts',
+    'geo-radius-diameter',
+    'geo-right-angle',
+    'geo-count-right-angles',
+    'geo-shape-classify',
+    'geo-shape-count',
+    'geo-solid-identify',
+    'geo-solid-parts',
   ],
 };
 const LEVELS = [...Object.keys(HEAVY), 'field'];
@@ -81,17 +108,11 @@ const faultsOf = (r: IpadRecord, asked: number): string[] =>
 
 function check(records: IpadRecord[], frame: string, wrong: string[]): void {
   let asked = 0;
-  let worst = 0;
-  let overlaps = 0;
   for (const r of records) {
     if (r.state.startsWith('asking')) asked = r.pic;
-    worst = Math.max(worst, r.scrollY);
-    overlaps += r.overlaps;
     for (const fault of faultsOf(r, asked))
       wrong.push(`${frame} ${r.label} ${r.state}: ${fault} ${r.sample}`);
   }
-  if (process.env.MEASURE_13)
-    console.log(`MEASURE ${frame} states=${records.length} worstScroll=${worst} overlaps=${overlaps}`);
 }
 
 for (const [level, skills] of Object.entries(HEAVY))
@@ -108,7 +129,7 @@ for (const [level, skills] of Object.entries(HEAVY))
             seeds: [1],
             measureSource: IPAD_MEASURE_SOURCE,
             skills,
-          })) as IpadRecord[];
+          })) as unknown as IpadRecord[];
           expect(records.length).toBeGreaterThan(20);
           check(records, `${level} ${lang} ${width}x${height}`, wrong);
         }
@@ -127,7 +148,9 @@ const leave = async (page: Page) => {
 for (const lang of ['vi', 'en'])
   for (const frames of Object.values(GROUPS))
     for (const [width, height] of frames)
-      test(`field: every round fits a 13-inch iPad ${width}x${height} (${lang})`, async ({ page }) => {
+      test(`field: every round fits a 13-inch iPad ${width}x${height} (${lang})`, async ({
+        page,
+      }) => {
         await open(page, lang, 'field');
         const records = (await walkPlainLevel(
           page,
@@ -136,7 +159,7 @@ for (const lang of ['vi', 'en'])
           enter,
           leave,
           IPAD_MEASURE_SOURCE,
-        )) as IpadRecord[];
+        )) as unknown as IpadRecord[];
         expect(records.length).toBeGreaterThan(50);
         const wrong: string[] = [];
         check(records, `field ${lang} ${width}x${height}`, wrong);
