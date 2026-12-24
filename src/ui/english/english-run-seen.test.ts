@@ -9,7 +9,7 @@ import { ENGLISH_BOOKS, type EnglishBook } from '../../english/english-books';
 import type { FactKey } from '../../learning/fact-key';
 import type { FactStat } from '../../learning/learning-types';
 import { newFactStat } from '../../learning/leitner-box';
-import { RECENT_ITEMS_KEPT } from '../../learning/recent-items';
+import { ENGLISH_ITEMS_KEPT } from '../../learning/recent-items';
 import { mulberry32 } from '../../learning/seeded-rng';
 import { createSessionRecorder, type QuestionOutcome } from '../../learning/session-recorder';
 import { FakeElement, stubDom } from '../../levels/shared/level-controller-test-harness';
@@ -128,12 +128,12 @@ describe('English seen on stored learning data (E2, safety-critical)', () => {
     expect(english.every((fp) => Number.isInteger(fp) && fp >= 0)).toBe(true);
   });
 
-  it('keeps at most 24 fingerprints per English skill over many runs', async () => {
+  it('keeps at most 72 fingerprints per English skill over many runs', async () => {
     let stats: Record<FactKey, FactStat> = {};
-    for (let seed = 1; seed <= 25; seed++)
+    for (let seed = 1; seed <= 60; seed++)
       stats = withLocal(stats, await playRun(cec, 1, seed, stats));
     const lengths = Object.values(stats).map((s) => s.seen?.length ?? 0);
-    expect(Math.max(...lengths)).toBe(RECENT_ITEMS_KEPT);
+    expect(Math.max(...lengths)).toBe(ENGLISH_ITEMS_KEPT);
   });
 
   it('never puts English seen into a save code', async () => {
