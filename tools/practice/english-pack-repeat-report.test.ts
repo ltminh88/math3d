@@ -48,6 +48,17 @@ describe('the English draw with a book pack', () => {
     expect(new Set(book)).toEqual(new Set(PACK.items));
   });
 
+  it('may play an item again in a later run, once everything was met', () => {
+    const draw = drawWithBookPack(PACK, STAGE);
+    let fromBook = 0;
+    simulateEnglishStageRuns(cec, STAGE, 60, (input) => {
+      const item = draw(input);
+      if (item.source === 'pack') fromBook += 1;
+      return item;
+    });
+    expect(fromBook).toBeGreaterThan(PACK.items.length);
+  });
+
   it("never plays a later stage's item", () => {
     const later: BookPack = { items: PACK.items, itemStages: [2, 2, 2] };
     expect(englishPackStageRow(cec, STAGE, later, 4).fromBook).toBe(0);
@@ -81,7 +92,7 @@ describe('the counts of one stage', () => {
 });
 
 describe('the pack on this machine', () => {
-  it('joins each item once, at the first stage that has it', () => {
+  it('keeps a question at every stage that asks it, as the game does', () => {
     const dir = mkdtempSync(join(tmpdir(), 'english-pack-'));
     try {
       const [first, second] = PACK.items;
@@ -89,9 +100,9 @@ describe('the pack on this machine', () => {
       writeFileSync(join(dir, 'pack-cec.json'), JSON.stringify({ stages }));
       const pack = readBookPack(dir, 'cec');
       expect(pack?.items.map(englishItemFingerprint)).toEqual(
-        [first, second].map((item) => englishItemFingerprint(item as EnglishItem)),
+        [first, first, second].map((item) => englishItemFingerprint(item as EnglishItem)),
       );
-      expect(pack?.itemStages).toEqual([1, 2]);
+      expect(pack?.itemStages).toEqual([1, 2, 2]);
       expect(readBookPack(dir, 'look')).toBeNull();
     } finally {
       rmSync(dir, { recursive: true });
