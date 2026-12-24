@@ -13,6 +13,8 @@ Credentials come from .env.relay at the repo root (gitignored). The token never 
 argv, stdout, stderr or the log: requests go through urllib and errors are scrubbed.
 Only messages from TG_ALLOWED_USER_ID inside TG_CHAT_ID are accepted.
 """
+import contextlib
+import fcntl
 import json
 import os
 import re
@@ -26,6 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 ENV_FILE = os.path.join(ROOT, '.env.relay')
 STATE_DIR = os.path.join(ROOT, '.relay')
 STATE_FILE = os.path.join(STATE_DIR, 'telegram-state.json')
+LOCK_FILE = os.path.join(STATE_DIR, 'telegram-state.lock')
 LOG_FILE = os.path.join(STATE_DIR, 'relay-log.txt')
 WAIT_PID_FILE = os.path.join(STATE_DIR, 'wait.pid')
 LONG_POLL = 50  # seconds Telegram holds one getUpdates open
@@ -77,6 +80,15 @@ def api(env, method, params, timeout=30):
         hint = ' (group upgraded, new TG_CHAT_ID=%s)' % new_id if new_id else ''
         raise RelayError(scrub(body.get('description', 'unknown error'), env) + hint)
     return body['result']
+
+
+@contextlib.contextmanager
+def state_lock():
+    """`ask` and a running `wait` both change the state file: one at a time, from read to save."""
+    os.makedirs(STATE_DIR, mode=0o700, exist_ok=True)
+    with open(LOCK_FILE, 'w') as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
 
 
 def load_state():
@@ -166,13 +178,14 @@ def send_audio(env, path, caption=''):
 
 
 def ask(env, question):
-    state = load_state()
-    n = state['next_q']
-    ids = send(env, '[Q%d] %s\n\n↩️ Trả lời: reply vào tin này, hoặc gõ "Q%d: ..."' % (n, question, n))
-    state['questions'][str(n)] = {'message_ids': ids, 'text': question[:200],
-                                  'asked_at': int(time.time()), 'status': 'open'}
-    state['next_q'] = n + 1
-    save_state(state)
+    with state_lock():
+        state = load_state()
+        n = state['next_q']
+        ids = send(env, '[Q%d] %s\n\n↩️ Trả lời: reply vào tin này, hoặc gõ "Q%d: ..."' % (n, question, n))
+        state['questions'][str(n)] = {'message_ids': ids, 'text': question[:200],
+                                      'asked_at': int(time.time()), 'status': 'open'}
+        state['next_q'] = n + 1
+        save_state(state)
     log('ask Q%d' % n)
     return n
 
@@ -214,30 +227,31 @@ def poll(env, hold=0):
                   timeout=hold + 15)
     # The long poll can block for most of an hour while `ask` adds questions;
     # re-read so this save does not drop them.
-    state = load_state()
     results = []
-    for update in updates:
-        state['offset'] = update['update_id'] + 1
-        message = update.get('message') or {}
-        sender = str((message.get('from') or {}).get('id'))
-        chat = str((message.get('chat') or {}).get('id'))
-        if sender != env['TG_ALLOWED_USER_ID'] or chat != env['TG_CHAT_ID']:
-            log('ignored update %d (not the allowed user in the relay group)' % update['update_id'])
-            continue
-        text = message.get('text', '')
-        if not text or text.startswith('/start'):
-            continue
-        n, answer = match_question(state, message)
-        if n is None:
-            results.append({'q': None, 'text': text})
-            continue
-        q = state['questions'][n]
-        if q['status'] == 'open':
-            q.update(status='answered', answer=answer, answered_at=int(time.time()))
-        else:
-            q.setdefault('followups', []).append(answer)
-        results.append({'q': int(n), 'answer': answer, 'question': q['text']})
-    save_state(state)
+    with state_lock():
+        state = load_state()
+        for update in updates:
+            state['offset'] = update['update_id'] + 1
+            message = update.get('message') or {}
+            sender = str((message.get('from') or {}).get('id'))
+            chat = str((message.get('chat') or {}).get('id'))
+            if sender != env['TG_ALLOWED_USER_ID'] or chat != env['TG_CHAT_ID']:
+                log('ignored update %d (not the allowed user in the relay group)' % update['update_id'])
+                continue
+            text = message.get('text', '')
+            if not text or text.startswith('/start'):
+                continue
+            n, answer = match_question(state, message)
+            if n is None:
+                results.append({'q': None, 'text': text})
+                continue
+            q = state['questions'][n]
+            if q['status'] == 'open':
+                q.update(status='answered', answer=answer, answered_at=int(time.time()))
+            else:
+                q.setdefault('followups', []).append(answer)
+            results.append({'q': int(n), 'answer': answer, 'question': q['text']})
+        save_state(state)
     if updates or not hold:
         log('poll: %d update(s), %d for reviewer' % (len(updates), len(results)))
     return results
