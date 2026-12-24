@@ -1,9 +1,10 @@
-// The three lent kinds on CEC (phase 2): case-pair, spell-letters and
-// true-false generated from the stage's own words must fit without scrolling
-// at the phone frames and both iPad frames, with readable text, touch-sized
-// buttons, and the listen button visible (case-pair is heard, not read).
-// Each kind is opened through the script seam on a real CEC stage, measured
-// at every frame, answered wrong once and then right, and photographed.
+// The lent kinds on CEC and the first three LOOK stages: case-pair,
+// spell-letters and true-false generated from the skill's own words must fit
+// without scrolling at the phone frames and both iPad frames, with readable
+// text, touch-sized buttons, and the listen button visible (case-pair is
+// heard, not read). Each kind is opened through the script seam on a real
+// stage, measured at its frames, answered wrong once and then right, and
+// photographed.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
 import { presser } from './two-profiles-stand-in';
@@ -22,21 +23,72 @@ const FRAMES: [number, number][] = [
   [834, 1194],
 ];
 
+const SMALL_FRAMES: [number, number][] = [
+  [375, 553],
+  [667, 331],
+  [1194, 834],
+];
+
 const KINDS = [
   {
     name: 'case-pair',
+    book: 'cec',
     stage: 9,
     slot: { skillId: 'en-letters-a-d', kind: 'case-pair', extraKind: 'case-pair' },
   },
   {
     name: 'true-false',
+    book: 'cec',
     stage: 9,
     slot: { skillId: 'en-words-a-d', kind: 'true-false', extraKind: 'true-false' },
   },
   {
     name: 'spell-letters',
+    book: 'cec',
     stage: 10,
     slot: { skillId: 'en-words-a-d', kind: 'order-words', extraKind: 'spell-letters' },
+  },
+  {
+    name: 'look-starter-colors-true-false',
+    book: 'look',
+    stage: 1,
+    frames: SMALL_FRAMES,
+    slot: { skillId: 'en-look-starter-colors', kind: 'true-false', extraKind: 'true-false' },
+  },
+  {
+    name: 'look-starter-numbers-spell',
+    book: 'look',
+    stage: 1,
+    frames: SMALL_FRAMES,
+    slot: { skillId: 'en-look-starter-numbers', kind: 'order-words', extraKind: 'spell-letters' },
+  },
+  {
+    name: 'look-u1-true-false',
+    book: 'look',
+    stage: 2,
+    frames: SMALL_FRAMES,
+    slot: { skillId: 'en-look-u1-words', kind: 'true-false', extraKind: 'true-false' },
+  },
+  {
+    name: 'look-u2-spell',
+    book: 'look',
+    stage: 2,
+    frames: SMALL_FRAMES,
+    slot: { skillId: 'en-look-u2-words', kind: 'order-words', extraKind: 'spell-letters' },
+  },
+  {
+    name: 'look-u3-spell',
+    book: 'look',
+    stage: 3,
+    frames: SMALL_FRAMES,
+    slot: { skillId: 'en-look-u3-words', kind: 'order-words', extraKind: 'spell-letters' },
+  },
+  {
+    name: 'look-u4-spell',
+    book: 'look',
+    stage: 3,
+    frames: SMALL_FRAMES,
+    slot: { skillId: 'en-look-u4-words', kind: 'order-words', extraKind: 'spell-letters' },
   },
 ] as const;
 
@@ -73,7 +125,9 @@ async function measure(page: Page, frame: string): Promise<string[]> {
   }, frame);
 }
 
-test('lent kinds fit CEC stages at phone and iPad frames', async ({ page }, testInfo) => {
+test('lent kinds fit CEC and early LOOK stages at phone and iPad frames', async ({
+  page,
+}, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-chromium', 'frames set here; one project');
   const press = presser(testInfo);
   const failures: string[] = [];
@@ -84,24 +138,20 @@ test('lent kinds fit CEC stages at phone and iPad frames', async ({ page }, test
   await expect(page.locator('body')).toHaveClass(/playing/);
   page.setDefaultTimeout(8000);
 
-  for (const { name, stage, slot } of KINDS) {
+  for (const entry of KINDS) {
+    const { name, book, stage, slot } = entry;
     await page.setViewportSize({ width: 412, height: 915 });
     await page.evaluate(
-      ([s, st]) =>
-        window.__game?.island.startScript(
-          'cec',
-          Array.from({ length: 3 }, () => s) as never,
-          7,
-          st,
-        ),
-      [slot, stage] as const,
+      ([b, s, st]) =>
+        window.__game?.island.startScript(b, Array.from({ length: 3 }, () => s) as never, 7, st),
+      [book, slot, stage] as const,
     );
     await expect(page.locator(`.english-widget[data-kind="${slot.kind}"]`)).toBeVisible();
     // The level host puts the run in an asking panel; the seam container is bare.
     await page.evaluate(() => {
       document.getElementById('english-test-run')?.classList.add('english-panel--asking');
     });
-    for (const [w, h] of FRAMES) {
+    for (const [w, h] of 'frames' in entry ? entry.frames : FRAMES) {
       await page.setViewportSize({ width: w, height: h });
       failures.push(...(await measure(page, `${name} ${w}x${h}`)));
     }
