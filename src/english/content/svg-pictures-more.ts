@@ -78,10 +78,10 @@ export const SVG_UNICYCLE = svg(
 /** Stairs with a small child standing at the top (word `upstairs`). */
 export const SVG_UPSTAIRS = svg(
   `%3Cpath d='M6 58 L6 48 L20 48 L20 38 L34 38 L34 28 L48 28 L48 58 Z' fill='%23d6a35c'/%3E` +
-    `%3Ccircle cx='52' cy='8' r='5' fill='%23f6c89f'/%3E` +
-    `%3Crect x='48' y='13' width='8' height='10' rx='3' fill='%2322c55e'/%3E` +
-    `%3Crect x='48' y='23' width='3.5' height='6' fill='%23334155'/%3E` +
-    `%3Crect x='53' y='23' width='3.5' height='6' fill='%23334155'/%3E`,
+    `%3Ccircle cx='53' cy='7' r='6' fill='%23f6c89f'/%3E` +
+    `%3Crect x='48' y='13' width='10' height='9' rx='3' fill='%2322c55e'/%3E` +
+    `%3Crect x='48' y='22' width='4' height='6' fill='%23334155'/%3E` +
+    `%3Crect x='54' y='22' width='4' height='6' fill='%23334155'/%3E`,
 );
 
 /** A halved boiled egg, the yolk big and round (word `yolk`). */
