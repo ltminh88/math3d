@@ -211,3 +211,24 @@
     min-height: 44px;
   }
 }
+@media (max-height: 699px) and (orientation: portrait) {
+  .english-panel--asking .english-run {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "header header" "item item" "feedback footer";
+  }
+  .english-panel--asking .english-run__header {
+    grid-area: header;
+  }
+  .english-panel--asking .english-run__item {
+    grid-area: item;
+    min-height: 0;
+  }
+  .english-panel--asking .english-feedback {
+    grid-area: feedback;
+    align-self: center;
+  }
+  .english-panel--asking .english-run__footer {
+    grid-area: footer;
+  }
+}
