@@ -1,5 +1,18 @@
 # Project changelog
 
+## 2026-12-24 — English asks something new before it repeats
+
+- With a book unlocked, every round that had an item of the book played it, so the same few came
+  back run after run and the game's own questions hardly ever showed: of the 390 written for the
+  extra exercises, none. The book's items of a stage still come first. Once the child has met them,
+  a round asks one of the game's own questions they have not met yet, then an earlier stage's book
+  item, and repeats the one met longest ago only when nothing is new.
+- The game remembers the last 72 questions of an English skill, 24 before. Maths keeps 24.
+- Counted over 20 runs of each stage with the four books loaded: 16,915 different questions instead
+  of 10,455, and 13 % of the questions had come within the five runs before instead of 36 %. No
+  question was written for this; runs are as long as before and pay the same.
+- English clips a child has heard stay on the device: up to 4,000 instead of 500.
+
 ## 2026-12-24 — The field's hints follow the plot
 
 - A plot that is turned while a hint is open takes the hint with it. "There are 3 rows of 8" stood
