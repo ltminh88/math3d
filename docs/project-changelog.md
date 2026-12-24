@@ -1,5 +1,11 @@
 # Project changelog
 
+## 2026-12-24 — A second tap spares the next step
+
+- In a question of several steps the answers of the next step often stand where the last ones did.
+  A child who tapped the right answer twice in a row answered the next step without having read it.
+  New answers take no tap for the first 0.4 seconds now, in the levels and in the practice dialog.
+
 ## 2026-12-24 — The Valley's question stands beside the board on low iPads and laptops
 
 - On an iPad held sideways in Safari, and on a laptop, the question lay across the bottom and left
