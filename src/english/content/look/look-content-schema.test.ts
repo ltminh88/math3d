@@ -186,9 +186,9 @@ describe('word bank', () => {
 });
 
 describe('patterns', () => {
-  it('have ≥ 18 sentences (units 1–6) / ≥ 9 (units 7–12) of 3–4 distinct words each, with a question', () => {
+  it('have ≥ 18 sentences of 3–4 distinct words each, with a question', () => {
     for (const [n, sentences] of Object.entries(LOOK_PATTERN_SENTENCES)) {
-      expect(sentences.length, `u${n}`).toBeGreaterThanOrEqual(Number(n) <= 6 ? 18 : 9);
+      expect(sentences.length, `u${n}`).toBeGreaterThanOrEqual(18);
       for (const sentence of sentences) {
         expect(sentence.words.length).toBeGreaterThanOrEqual(3);
         expect(sentence.words.length).toBeLessThanOrEqual(4);
@@ -200,7 +200,7 @@ describe('patterns', () => {
     }
   });
 
-  it('question bank: ≥ 18 sentences (Starter and units 1–6) / ≥ 9 (units 7–12), of 3–4 distinct words, prompt ends with . or ?', () => {
+  it('question bank: ≥ 18 sentences (Starter and units 1–12), of 3–4 distinct words, prompt ends with . or ?', () => {
     // The question bank's displayed line is the short answer ("Yes, it is.";
     // U6 answers where the thing is: "It's in the house.").
     // The Starter bank reaches 9 with three age questions ("How old are
@@ -212,7 +212,7 @@ describe('patterns', () => {
         ([n, sentences]): [string, readonly LookPatternSentence[], number] => [
           `u${n}`,
           sentences,
-          Number(n) <= 6 ? 18 : 9,
+          18,
         ],
       ),
     ];
@@ -279,10 +279,10 @@ describe('patterns', () => {
 });
 
 describe('reading texts', () => {
-  it('has exactly 4 texts per unit 1–6 and 2 per unit 7–12, ordered by unit', () => {
+  it('has exactly 4 texts per unit 1–12, ordered by unit', () => {
     expect(LOOK_READING_TEXTS.map((t) => t.unit)).toEqual(
       Array.from({ length: 12 }, (_, i) =>
-        Array.from({ length: i < 6 ? 4 : 2 }, () => i + 1),
+        Array.from({ length: 4 }, () => i + 1),
       ).flat(),
     );
   });
