@@ -70,49 +70,48 @@ const covered = (page: Page) =>
     ]);
   });
 
-test('every length and letter of four stone blocks can be read, turned or not', async ({
-  page,
-}, info) => {
-  const frames = FRAMES[info.project.name];
-  test.skip(!frames, 'the two layouts of the board are looked at in two projects');
-  await openLevel(page, 'valley', 'vi');
-  for (const frame of frames ?? []) {
-    await page.setViewportSize(frame);
-    for (const [tier, seed] of DRAWINGS) {
-      await page.evaluate(([t, s]) => window.__levelSweep?.present('geo-solid-identify', s, t), [
-        tier,
-        seed,
-      ] as const);
-      await expect(page.locator('.valley-chip--size')).toHaveCount(12);
-      // The panel has its new size after one frame and the board its place after two.
-      await nextFrames(page, 4);
-      const letters = await placesOf(page, '.valley-chip--letter');
-      for (let turn = 0; turn <= 2; turn++) {
-        if (turn) {
-          await page.locator('.valley-turn').nth(1).click();
-          await nextFrames(page, 2);
+for (const [project, frames] of Object.entries(FRAMES))
+  for (const frame of frames)
+    test(`every length and letter of four stone blocks can be read at ${frame.width}x${frame.height}, turned or not`, async ({
+      page,
+    }, info) => {
+      test.skip(info.project.name !== project, 'each layout of the board has a project of its own');
+      await openLevel(page, 'valley', 'vi');
+      await page.setViewportSize(frame);
+      for (const [tier, seed] of DRAWINGS) {
+        await page.evaluate(([t, s]) => window.__levelSweep?.present('geo-solid-identify', s, t), [
+          tier,
+          seed,
+        ] as const);
+        await expect(page.locator('.valley-chip--size')).toHaveCount(12);
+        // The panel has its new size after one frame and the board its place after two.
+        await nextFrames(page, 4);
+        const letters = await placesOf(page, '.valley-chip--letter');
+        for (let turn = 0; turn <= 2; turn++) {
+          if (turn) {
+            await page.locator('.valley-turn').nth(1).click();
+            await nextFrames(page, 2);
+          }
+          const where = `tier ${tier}, seed ${seed}, turned ${turn}`;
+          expect(await covered(page), where).toEqual([]);
+          expect(await page.evaluate(() => window.__valley?.state().turnSteps), where).toBe(turn);
+          // The blocks turn where they stand, so each keeps its place on the board and its letter.
+          expect(await placesOf(page, '.valley-chip--letter'), where).toEqual(letters);
         }
-        const where = `${frame.width}x${frame.height}, tier ${tier}, seed ${seed}, turned ${turn}`;
-        expect(await covered(page), where).toEqual([]);
-        expect(await page.evaluate(() => window.__valley?.state().turnSteps), where).toBe(turn);
-        // The blocks turn where they stand, so each keeps its place on the board and its letter.
-        expect(await placesOf(page, '.valley-chip--letter'), where).toEqual(letters);
+        await nextFrames(page, 20);
+        const late = `tier ${tier}, seed ${seed}: the board jumped`;
+        expect(await placesOf(page, '.valley-chip--letter'), late).toEqual(letters);
+        // A hint makes the card taller: the board makes room for it in the next frame, not later.
+        await page.locator('.valley-hint-button').click();
+        await nextFrames(page, 2);
+        const withHint = await placesOf(page, '.valley-chip--letter');
+        expect(await covered(page), `${late} for a hint`).toEqual([]);
+        await nextFrames(page, 20);
+        expect(await placesOf(page, '.valley-chip--letter'), `${late} after the hint`).toEqual(
+          withHint,
+        );
       }
-      await nextFrames(page, 20);
-      const late = `${frame.width}x${frame.height}, tier ${tier}, seed ${seed}: the board jumped`;
-      expect(await placesOf(page, '.valley-chip--letter'), late).toEqual(letters);
-      // A hint makes the card taller: the board makes room for it in the next frame, not later.
-      await page.locator('.valley-hint-button').click();
-      await nextFrames(page, 2);
-      const withHint = await placesOf(page, '.valley-chip--letter');
-      expect(await covered(page), `${late} for a hint`).toEqual([]);
-      await nextFrames(page, 20);
-      expect(await placesOf(page, '.valley-chip--letter'), `${late} after the hint`).toEqual(
-        withHint,
-      );
-    }
-  }
-});
+    });
 
 test('on the lowest upright phone the question card covers none of the four blocks', async ({
   page,
