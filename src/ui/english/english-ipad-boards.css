@@ -83,7 +83,7 @@
     height: 52px;
   }
   .level-layer .english-panel--asking .english-run .english-ws-grid {
-    grid-template-columns: repeat(var(--ws-size), minmax(52px, 68px));
+    grid-template-columns: repeat(var(--ws-size), minmax(52px, 64px));
   }
   .level-layer .english-panel--asking .english-run .english-ws-cell {
     min-width: 52px;
