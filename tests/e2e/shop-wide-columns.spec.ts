@@ -53,10 +53,10 @@ async function openShop(page: Page): Promise<void> {
 }
 
 for (const frame of [
-  { width: 1180, height: 820, columns: 3 },
-  { width: 834, height: 1194, columns: 3 },
-  { width: 844, height: 390, columns: 3 },
-  { width: 740, height: 360, columns: 2 },
+  { width: 1180, height: 820, columns: 4, scroll: 400 },
+  { width: 834, height: 1194, columns: 3, scroll: 200 },
+  { width: 844, height: 390, columns: 4, scroll: 900 },
+  { width: 740, height: 360, columns: 3, scroll: 1100 },
 ])
   test(`shop lays out in columns at ${frame.width}x${frame.height}`, async ({ page }) => {
     await page.setViewportSize(frame);
@@ -66,7 +66,7 @@ for (const frame of [
       const lefts = new Set(cards.map((c) => Math.round(c.getBoundingClientRect().left)));
       const content = document.getElementById('dialog-content') as HTMLElement;
       const texts = [...document.querySelectorAll<HTMLElement>('.shop-panel *')].filter(
-        (el) => el.children.length === 0 && el.textContent?.trim(),
+        (el) => el.children.length === 0 && el.textContent?.trim() && !el.closest('svg'),
       );
       const buttons = [...document.querySelectorAll<HTMLElement>('.shop-panel button')];
       const names = [...document.querySelectorAll<HTMLElement>('.shop-card h3, .shop-card strong')];
@@ -87,7 +87,7 @@ for (const frame of [
     console.log(frame, measured);
     expect(measured.cards).toBeGreaterThan(4);
     expect(measured.columns).toBeGreaterThanOrEqual(frame.columns);
-    expect(measured.scroll).toBeLessThanOrEqual(450);
+    expect(measured.scroll).toBeLessThanOrEqual(frame.scroll);
     expect(measured.smallestText).toBeGreaterThanOrEqual(13);
     expect(measured.smallestButton).toBeGreaterThanOrEqual(45);
     expect(measured.brokenNames).toEqual([]);

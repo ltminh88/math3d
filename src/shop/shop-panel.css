@@ -182,3 +182,18 @@
   color: #0e7490;
   fill: #a5f3fc;
 }
+
+/* Wide screens: the shop takes the width it is given, like the sticker
+   book, and the items lay out in more columns. */
+@media (min-width: 701px) {
+  #dialog:has(.shop-panel) {
+    width: min(960px, calc(100vw - 48px));
+  }
+  .shop-items {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  }
+  .shop-tab,
+  .shop-action {
+    min-height: 45px;
+  }
+}
