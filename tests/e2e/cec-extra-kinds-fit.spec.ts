@@ -88,34 +88,46 @@ test('lent kinds fit CEC stages at phone and iPad frames', async ({ page }, test
       [slot, stage] as const,
     );
     await expect(page.locator(`.english-widget[data-kind="${slot.kind}"]`)).toBeVisible();
+    // The level host puts the run in an asking panel; the seam container is bare.
+    await page.evaluate(() => {
+      document.getElementById('english-test-run')?.classList.add('english-panel--asking');
+    });
     for (const [w, h] of FRAMES) {
       await page.setViewportSize({ width: w, height: h });
       failures.push(...(await measure(page, `${name} ${w}x${h}`)));
     }
     await page.setViewportSize({ width: 375, height: 553 });
-    await page.screenshot({ path: `test-results/extra-kinds/${name}-375x553.png` });
+    await page.screenshot({ animations: 'disabled', timeout: 30000, path: `test-results/extra-kinds/${name}-375x553.png` });
     // Answer wrong once (photograph the feedback), then right.
     const expected = await page.evaluate(() => window.__game?.island.currentAnswer());
     if (!expected) throw new Error(`${name}: no expected answer`);
     if (expected.kind === 'true-false') {
       await press(page.locator(`.english-tf-choice[data-tf="${!expected.value}"]`));
-      await page.screenshot({ path: `test-results/extra-kinds/${name}-wrong.png` });
+      await page.screenshot({ animations: 'disabled', timeout: 30000, path: `test-results/extra-kinds/${name}-wrong.png` });
       await press(page.locator(`.english-tf-choice[data-tf="${expected.value}"]`));
     } else if (expected.kind === 'case-pair') {
-      const choices = page.locator('.english-widget button[data-choice-index]');
+      const choices = page.locator('.english-widget button[data-option-index]');
       const wrong = expected.index === 0 ? 1 : 0;
+      const check = page.locator('button:has-text("Kiểm tra")').first();
       await press(choices.nth(wrong));
-      await page.screenshot({ path: `test-results/extra-kinds/${name}-wrong.png` });
+      await press(check);
+      await page.screenshot({ animations: 'disabled', timeout: 30000, path: `test-results/extra-kinds/${name}-wrong.png` });
       await press(choices.nth(expected.index));
+      await press(check);
     } else if (expected.kind === 'order-words') {
       for (const word of expected.words) {
-        await press(page.locator('.english-tile:not([disabled])', { hasText: word }).first());
+        await press(
+          page
+            .locator('.english-bank .english-tile')
+            .filter({ hasText: new RegExp(`^${word}$`) })
+            .first(),
+        );
       }
       const check = page.locator('.english-check, button:has-text("Kiểm tra")').first();
       if (await check.isVisible().catch(() => false)) await press(check);
     }
     await page.waitForTimeout(600);
-    await page.screenshot({ path: `test-results/extra-kinds/${name}-done.png` });
+    await page.screenshot({ animations: 'disabled', timeout: 30000, path: `test-results/extra-kinds/${name}-done.png` });
     await page.evaluate(() => window.__game?.island.abort());
   }
   expect(failures).toEqual([]);
