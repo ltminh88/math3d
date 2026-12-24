@@ -731,3 +731,21 @@
     height: 40px;
   }
 }
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="number-pictures"]
+    .english-np-picture {
+    min-width: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="sentence-match"]
+    .english-pair-column
+    .kit-button {
+    min-height: 44px;
+    height: auto;
+  }
+}
