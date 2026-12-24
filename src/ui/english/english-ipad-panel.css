@@ -1,0 +1,195 @@
+/* English on iPad: the asking panel and the run inside it use the screen.
+   Every iPad frame (wide and tall enough, Safari bar or not) gets a wide
+   panel, a full-width widget, English text at least 22 px (18 px when the
+   frame is under 700 px tall), a cue at least 16 px and answer cells at
+   least 56 px. Desktop 1280x720 and up keeps its sizes: the second query
+   only reaches the 13-inch iPad (1366 wide, 850+ tall). Scoped to the
+   level layer's asking panel, so daily practice and phones are untouched.
+   Board-specific sizes live in english-ipad-boards.css. */
+@media (min-width: 700px) and (min-height: 600px) and (max-width: 1279px),
+  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  .level-layer .english-panel--asking .english-run {
+    --en-font: 22px;
+    --en-pic: 90px;
+    gap: 10px;
+    padding: 16px 20px;
+  }
+  /* Portrait iPad: the panel takes the width under the guide card instead
+     of the 400 px side card. */
+  .level-layer .island-panel.english-panel--asking,
+  .level-layer .look-panel.english-panel--asking {
+    top: 140px;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    max-height: none;
+  }
+  .level-layer:has(.english-panel--asking) .island-guide:not(.island-guide--chip),
+  .level-layer:has(.english-panel--asking) .look-guide {
+    top: 70px;
+    left: 12px;
+    right: 12px;
+    margin-inline: 0;
+    width: auto;
+    transform: none;
+    font-size: 15px;
+    padding: 8px 14px;
+  }
+  .level-layer .english-panel--asking .english-run .english-widget {
+    max-width: none;
+    gap: 14px;
+  }
+  .level-layer .english-panel--asking .english-run .english-run__title {
+    font-size: 24px;
+  }
+  .level-layer .english-panel--asking .english-run .english-run__round {
+    font-size: 17px;
+  }
+  .level-layer .english-panel--asking .english-run .english-widget .english-cue {
+    font-size: 18px;
+    line-height: 1.3;
+  }
+  .level-layer .english-panel--asking .english-run .english-prompt {
+    font-size: 40px;
+    line-height: 1.2;
+  }
+  .level-layer .english-panel--asking .english-run .english-question {
+    font-size: 32px;
+    line-height: 1.25;
+  }
+  .level-layer .english-panel--asking .english-run .english-word {
+    font-size: var(--en-font);
+  }
+  .level-layer .english-panel--asking .english-run .english-listen,
+  .level-layer .english-panel--asking .english-run .english-hint,
+  .level-layer .english-panel--asking .english-run .english-next,
+  .level-layer .english-panel--asking .english-run .english-parent-unlock {
+    min-height: 52px;
+    font-size: 17px;
+  }
+  .level-layer .english-panel--asking .english-run .english-choice-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .level-layer .english-panel--asking .english-run .english-choice-grid .kit-button {
+    min-height: 64px;
+    font-size: var(--en-font);
+  }
+  .level-layer .english-panel--asking .english-run .english-choice-grid .english-picture-choice {
+    font-size: var(--en-pic);
+    line-height: 1.1;
+    min-height: calc(var(--en-pic) + 24px);
+  }
+  .level-layer .english-panel--asking .english-run .english-picture-choice img,
+  .level-layer .english-panel--asking .english-run .english-prompt--picture img {
+    width: var(--en-pic);
+  }
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-widget[data-kind="letter-pick"]
+    .english-prompt {
+    min-height: calc(var(--en-pic) * 1.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .level-layer .english-panel--asking .english-run .english-prompt--picture .english-picture-emoji {
+    font-size: var(--en-pic);
+    line-height: 1.1;
+  }
+  .level-layer .english-panel--asking .english-run .english-pair-columns {
+    gap: 20px;
+  }
+  .level-layer .english-panel--asking .english-run .english-pair-column {
+    gap: 12px;
+  }
+  .level-layer .english-panel--asking .english-run .english-pair-column .kit-button {
+    min-height: 64px;
+    font-size: var(--en-font);
+  }
+  .level-layer .english-panel--asking .english-run .english-pair-column .english-picture-choice {
+    font-size: 56px;
+    line-height: 1.1;
+  }
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-pair-column
+    .english-picture-choice
+    img {
+    width: auto;
+    height: 56px;
+  }
+  .level-layer .english-panel--asking .english-run .english-slots {
+    min-height: 68px;
+    padding: 8px;
+    gap: 10px;
+  }
+  .level-layer .english-panel--asking .english-run .english-slot {
+    min-height: 56px;
+    flex-basis: 96px;
+  }
+  .level-layer .english-panel--asking .english-run .english-slot .english-tile {
+    min-height: 56px;
+    font-size: var(--en-font);
+  }
+  .level-layer .english-panel--asking .english-run .english-bank {
+    gap: 10px;
+  }
+  .level-layer .english-panel--asking .english-run .english-bank .english-tile {
+    min-width: 96px;
+    min-height: 56px;
+    font-size: var(--en-font);
+  }
+  .level-layer .english-panel--asking .english-run .english-sentence-choice {
+    min-height: 64px;
+    font-size: var(--en-font);
+  }
+  .level-layer .english-panel--asking .english-run .english-gloss {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    min-height: 52px;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+  /* The gloss keeps its space while hidden, so answers do not move
+     when it appears after the right tap. */
+  .level-layer .english-panel--asking .english-run .english-gloss[hidden] {
+    display: grid;
+    visibility: hidden;
+  }
+  .level-layer .english-panel--asking .english-run .english-feedback {
+    font-size: 18px;
+    min-height: 24px;
+  }
+  .level-layer .english-panel--asking .english-run .english-check {
+    min-height: 56px;
+    font-size: 22px;
+  }
+  /* Short questions sit in the middle of the spare height, not
+     clustered at the top with the bottom half empty. */
+  .level-layer .english-panel--asking .english-run .english-run__item {
+    justify-content: flex-start;
+    container-type: size;
+  }
+  /* A fixed top margin centres short questions in the spare height
+     without moving the answers when the gloss appears. */
+  .level-layer .english-panel--asking .english-run .english-run__item .english-widget {
+    margin-top: max(0px, calc((100cqh - 560px) / 2));
+  }
+  .level-layer .english-panel--asking .english-run .english-prompt .english-word {
+    font-size: inherit;
+  }
+}
+@media (min-width: 700px) and (min-height: 600px) and (max-width: 1279px),
+  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  /* The check button keeps its space after solving, so centring
+     does not move the answers. */
+  .level-layer .english-panel--asking .english-run .english-check[hidden] {
+    display: block;
+    visibility: hidden;
+  }
+}

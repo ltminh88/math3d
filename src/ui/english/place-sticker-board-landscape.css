@@ -135,12 +135,12 @@
     width: 20px;
   }
   .english-panel--asking .english-run :is(.english-ps-sticker, .english-ps-place) .english-word {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.15;
   }
   .english-panel--asking .english-run .english-ps-placed {
     min-height: 12px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .english-panel--asking .english-run .english-ps-placed .english-picture-img {
     width: 12px;
@@ -154,6 +154,6 @@
     .english-widget[data-kind="place-sticker"]
     .english-gloss:not([hidden]) {
     grid-column: 1 / -1;
-    font-size: 12px;
+    font-size: 13px;
   }
 }

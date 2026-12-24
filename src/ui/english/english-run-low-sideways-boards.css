@@ -1,0 +1,166 @@
+/* Low sideways phone frames (667x331, 740x360, 812x325, 844x340
+   with the Safari bar): cue and listen keep the left column, spare
+   height comes out of chrome and boards. Cue, listen, question,
+   picture and answers stay in sight asking, with hints and after a
+   wrong try; solved may drop cue, listen and check, keeping the
+   correct answer and gloss. Place-sticker board. Each property is declared once
+   per frame range. */
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    :is(.english-ps-tray .english-ps-sticker, .english-ps-scene .english-ps-place) {
+    min-height: 54px;
+    padding: 1px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-ps-place
+    :is(.english-picture-emoji, .english-picture-img) {
+    font-size: 24px;
+    width: 24px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-ps-sticker
+    :is(.english-picture-emoji, .english-picture-img) {
+    font-size: 24px;
+    width: 24px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] .english-ps-board {
+    max-height: 150px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] {
+    gap: 2px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] .english-choice {
+    min-height: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="place-sticker"]
+    .english-choice {
+    min-height: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="place-sticker"]
+    .english-gloss {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    :is(
+      .english-widget[data-kind="place-sticker"] .english-ps-sticker,
+      .english-widget[data-kind="place-sticker"] .english-ps-place,
+      .english-widget[data-kind="color-by-text"] .english-cbt-swatch,
+      .english-widget[data-kind="color-by-text"] .english-cbt-object
+    ) {
+    min-height: 48px;
+    height: 48px;
+    padding: 1px;
+    gap: 1px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    :is(.english-ps-sticker, .english-ps-place, .english-cbt-swatch, .english-cbt-object)
+    :is(.english-picture-emoji, .english-picture-img) {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="place-sticker"]
+    .english-ps-board {
+    max-height: none;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="place-sticker"]
+    .english-ps-sticker {
+    min-height: 44px;
+    padding: 1px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] .english-ps-place {
+    min-height: 44px;
+    padding: 1px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="place-sticker"]
+    :is(.english-ps-place, .english-ps-sticker)
+    :is(.english-picture-emoji, .english-picture-img) {
+    font-size: 24px;
+    width: 24px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="place-sticker"]
+    :is(.english-ps-tray .english-ps-sticker, .english-ps-scene .english-ps-place) {
+    min-height: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="place-sticker"]
+    .english-ps-command {
+    font-size: 14px;
+    margin-bottom: 0;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="place-sticker"]
+    :is(.english-ps-tray, .english-ps-scene) {
+    gap: 2px;
+    margin-bottom: 0;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="place-sticker"]
+    .english-ps-status {
+    display: block;
+    font-size: 13px;
+    line-height: 1.1;
+    margin: 0;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-widget:is([data-kind="color-by-text"], [data-kind="place-sticker"])
+    .english-gloss {
+    line-height: 1;
+    margin: 0;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget:is([data-kind="color-by-text"], [data-kind="place-sticker"]) {
+    gap: 2px 12px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget:is([data-kind="color-by-text"], [data-kind="place-sticker"]):has(
+      .english-gloss:not([hidden])
+    )
+    :is(.english-cbt-swatch, .english-cbt-object, .english-ps-sticker, .english-ps-place) {
+    min-height: 48px;
+  }
+}
+@media (max-width: 639px) and (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-widget:is([data-kind="color-by-text"], [data-kind="place-sticker"])
+    :is(.english-cbt-swatch, .english-cbt-object, .english-ps-sticker, .english-ps-place) {
+    min-height: 48px;
+  }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking .english-run .english-ps-scene {
+    margin-top: 6px;
+  }
+}

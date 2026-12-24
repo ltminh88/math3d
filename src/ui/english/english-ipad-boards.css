@@ -1,0 +1,185 @@
+/* English boards on iPad: the workbook boards and picture kinds at the
+   same scale as english-ipad-panel.css — English text at least 22 px
+   (18 px under 700 px tall, through --en-font), pictures about 1.4x the
+   compact sizes, answer cells at least 56 px, word-search cells at least
+   44 px and the trace pad at least 420 px. Landscape boards that stacked
+   into a scroll (number pictures, word search) sit beside their words. */
+@media (min-width: 700px) and (min-height: 600px) and (max-width: 1279px),
+  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  /* True/false, read-and-answer, picture fill. */
+  .level-layer .english-panel--asking .english-run .english-tf-sentence {
+    font-size: 28px;
+    line-height: 1.3;
+  }
+  .level-layer .english-panel--asking .english-run .english-tf-pictures .english-picture-emoji {
+    font-size: 112px;
+  }
+  .level-layer .english-panel--asking .english-run .english-tf-pictures .english-picture-img {
+    width: 112px;
+  }
+  .level-layer .english-panel--asking .english-run .english-tf-choice {
+    min-width: 160px;
+    min-height: 80px;
+    font-size: 26px;
+  }
+  .level-layer .english-panel--asking .english-run .english-read-line {
+    font-size: var(--en-font);
+    line-height: 1.4;
+  }
+  .level-layer .english-panel--asking .english-run .english-fill-option {
+    min-height: 64px;
+    font-size: var(--en-font);
+  }
+  .level-layer .english-panel--asking .english-run .english-fill__picture .english-picture-emoji {
+    font-size: var(--en-pic);
+  }
+  .level-layer .english-panel--asking .english-run .english-fill__picture img {
+    width: var(--en-pic);
+  }
+  /* Same-initial-sound board: six big picture cells. */
+  .level-layer .english-panel--asking .english-run .english-initial-sound-grid {
+    gap: 14px;
+  }
+  .level-layer .english-panel--asking .english-run .english-initial-sound-grid .english-choice {
+    min-height: 128px;
+    font-size: 84px;
+  }
+  .level-layer .english-panel--asking .english-run .english-initial-sound-grid img {
+    width: 104px;
+    height: 104px;
+  }
+  .level-layer .english-panel--asking .english-run .english-sound-letter {
+    font-size: 48px;
+  }
+  /* Trace pad keeps its 420 px floor on iPad. */
+  .level-layer .english-panel--asking .english-run .trace-pad {
+    width: min(100%, 460px);
+  }
+  /* Number pictures: story lines and pictures at full size. */
+  .level-layer .english-panel--asking .english-run .english-np-line {
+    font-size: var(--en-font);
+    line-height: 1.35;
+  }
+  .level-layer .english-panel--asking .english-run .english-np-pictures {
+    gap: 14px;
+  }
+  .level-layer .english-panel--asking .english-run .english-np-picture {
+    min-height: 152px;
+    font-size: 88px;
+  }
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-np-pictures[data-count="4"]
+    .english-np-picture {
+    font-size: 80px;
+  }
+  /* Word search: word buttons and cells up a size. */
+  .level-layer .english-panel--asking .english-run .english-ws-word {
+    min-height: 60px;
+    font-size: var(--en-font);
+  }
+  .level-layer .english-panel--asking .english-run .english-ws-word .english-picture-emoji {
+    font-size: 48px;
+  }
+  .level-layer .english-panel--asking .english-run .english-ws-word .english-picture-img {
+    width: 52px;
+    height: 52px;
+  }
+  .level-layer .english-panel--asking .english-run .english-ws-grid {
+    grid-template-columns: repeat(var(--ws-size), minmax(52px, 64px));
+  }
+  .level-layer .english-panel--asking .english-run .english-ws-cell {
+    min-width: 52px;
+    min-height: 52px;
+    font-size: 30px;
+  }
+  /* Place-sticker and color-by-text scenes. */
+  .level-layer .english-panel--asking .english-run .english-ps-command,
+  .level-layer .english-panel--asking .english-run .english-cbt-sentence {
+    font-size: 28px;
+    line-height: 1.3;
+  }
+  .level-layer .english-panel--asking .english-run .english-ps-place,
+  .level-layer .english-panel--asking .english-run .english-cbt-object {
+    min-height: 140px;
+    font-size: 76px;
+  }
+  .level-layer .english-panel--asking .english-run .english-ps-place img,
+  .level-layer .english-panel--asking .english-run .english-cbt-object img {
+    width: 76px;
+  }
+  .level-layer .english-panel--asking .english-run .english-ps-sticker,
+  .level-layer .english-panel--asking .english-run .english-cbt-swatch {
+    min-height: 84px;
+    font-size: 56px;
+  }
+  /* Case pair: the big letter and its options. */
+  .level-layer .english-panel--asking .english-run .english-cp-big {
+    font-size: 96px;
+  }
+  .level-layer .english-panel--asking .english-run .english-cp-prompt {
+    font-size: 28px;
+  }
+  .level-layer .english-panel--asking .english-run .english-cp-scene {
+    max-width: 560px;
+    margin-inline: auto;
+  }
+  .level-layer .english-panel--asking .english-run .english-cp-option {
+    min-height: 88px;
+    font-size: 52px;
+  }
+  /* Value check: sentence and scenes use the panel width. */
+  .level-layer .english-panel--asking .english-run .english-widget[data-kind="value-check"] {
+    max-width: none;
+  }
+  .level-layer .english-panel--asking .english-run .english-vc-sentence {
+    font-size: 34px;
+    line-height: 1.3;
+  }
+  .level-layer .english-panel--asking .english-run .english-vc-scene {
+    min-height: 160px;
+  }
+  /* Spelling and sentence-builder tiles. */
+  .level-layer .english-panel--asking .english-run .english-spell__picture .english-picture-emoji {
+    font-size: var(--en-pic);
+  }
+  .level-layer .english-panel--asking .english-run .english-spell__picture img {
+    width: var(--en-pic);
+  }
+  .level-layer .english-panel--asking .english-run .english-spell .english-bank .english-tile {
+    min-width: 64px;
+    min-height: 64px;
+    font-size: 32px;
+  }
+  .level-layer .english-panel--asking .english-run .english-sb-slots .english-tile,
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-widget[data-kind="sentence-builder"]
+    .english-bank
+    .english-tile {
+    min-width: 72px;
+    min-height: 60px;
+    font-size: var(--en-font);
+  }
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-pair-columns--sentences
+    .english-pair-word {
+    font-size: var(--en-font);
+    line-height: 1.3;
+    min-height: 72px;
+  }
+}
+@media (min-width: 700px) and (min-height: 600px) and (max-width: 1279px),
+  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  .level-layer .english-panel--asking .english-run .english-np-picture {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .level-layer .english-panel--asking .english-run .english-np-picture .english-picture-emoji {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,72 @@
+/* English panel on iPad landscape: wide panel beside the guide card,
+   and the Safari-bar step-down for english-ipad-panel.css. */
+/* Landscape iPad: the panel widens toward the guide card, which keeps its
+   own 224 px column so its words stay in sight. */
+@media (min-width: 1000px) and (min-height: 600px) and (max-width: 1279px),
+  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  .level-layer .island-panel.english-panel--asking,
+  .level-layer .look-panel.english-panel--asking {
+    top: 76px;
+    left: auto;
+    right: 16px;
+    bottom: 16px;
+    width: min(960px, calc(100% - 260px));
+    max-height: calc(100% - 92px);
+  }
+  .level-layer:has(.english-panel--asking) .island-guide:not(.island-guide--chip),
+  .level-layer:has(.english-panel--asking) .look-guide {
+    top: 76px;
+    left: 16px;
+    right: auto;
+    width: 224px;
+  }
+}
+
+/* Landscape with the Safari bar (under 700 px tall): English text keeps an
+   18 px floor and pictures shrink just enough that nothing scrolls. */
+@media (min-width: 700px) and (min-height: 600px) and (max-height: 699px) and (max-width: 1279px) {
+  .level-layer .english-panel--asking .english-run {
+    --en-font: 18px;
+    --en-pic: 72px;
+    gap: 6px;
+    padding: 10px 16px;
+  }
+  .level-layer .english-panel--asking .english-run .english-widget {
+    gap: 10px;
+  }
+  .level-layer .english-panel--asking .english-run .english-prompt {
+    font-size: 34px;
+  }
+  .level-layer .english-panel--asking .english-run .english-question {
+    font-size: 28px;
+  }
+  .level-layer .english-panel--asking .english-run .english-listen,
+  .level-layer .english-panel--asking .english-run .english-hint,
+  .level-layer .english-panel--asking .english-run .english-next,
+  .level-layer .english-panel--asking .english-run .english-parent-unlock {
+    min-height: 44px;
+  }
+  .level-layer .english-panel--asking .english-run .english-run__title {
+    font-size: 20px;
+  }
+  .level-layer .english-panel--asking .english-run .english-feedback {
+    min-height: 20px;
+  }
+  /* Short frames anchor the widget at the top instead of reserving
+     gloss space, so the gloss grows into the empty bottom. */
+  .level-layer .english-panel--asking .english-run .english-run__item {
+    justify-content: flex-start;
+  }
+  /* The gloss keeps its space while hidden, so centring the spare
+     height does not move the answers when it appears. */
+  .level-layer .english-panel--asking .english-run .english-gloss[hidden] {
+    display: grid;
+    visibility: hidden;
+  }
+}
+@media (min-width: 1000px) and (min-height: 600px) and (max-width: 1279px),
+  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  .level-layer .english-panel--asking .english-run .english-run__item .english-widget {
+    margin-top: max(0px, calc((100cqh - 500px) / 2));
+  }
+}

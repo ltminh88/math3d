@@ -1,0 +1,78 @@
+/* Low sideways phone frames (667x331, 740x360, 812x325, 844x340
+   with the Safari bar): cue and listen keep the left column, spare
+   height comes out of chrome and boards. Cue, listen, question,
+   picture and answers stay in sight asking, with hints and after a
+   wrong try; solved may drop cue, listen and check, keeping the
+   correct answer and gloss. Number-pictures lines. Each property is declared once
+   per frame range. */
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking .english-np-line {
+    font-size: 14px;
+    line-height: 1.25;
+    padding: 0;
+  }
+  .english-panel--asking .english-np-lines {
+    gap: 0;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="number-pictures"]
+    .english-np-line {
+    font-size: 13px;
+    line-height: 1.2;
+    min-height: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="number-pictures"]
+    .english-np-lines {
+    gap: 0 8px;
+    display: flex;
+    grid-template-columns: 1fr 1fr;
+    flex-direction: column;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="number-pictures"]
+    .english-np-line-speaker {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="number-pictures"]
+    .english-cue {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="number-pictures"]
+    .english-np-line {
+    font-size: 13px;
+    line-height: 1.2;
+    min-height: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="number-pictures"]
+    .english-np-lines {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 0 8px;
+  }
+  .english-panel--asking .english-widget[data-kind="number-pictures"] .english-np-line {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+}

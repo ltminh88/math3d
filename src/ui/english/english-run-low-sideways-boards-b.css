@@ -1,0 +1,85 @@
+/* Low sideways phone frames (667x331, 740x360, 812x325, 844x340
+   with the Safari bar): cue and listen keep the left column, spare
+   height comes out of chrome and boards. Cue, listen, question,
+   picture and answers stay in sight asking, with hints and after a
+   wrong try; solved may drop cue, listen and check, keeping the
+   correct answer and gloss. Other board kinds. Each property is declared once
+   per frame range. */
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking .english-sb-slots {
+    min-height: 44px;
+    padding: 2px;
+    gap: 4px;
+  }
+  .english-panel--asking .english-widget[data-kind="case-pair"] .english-cp-big {
+    font-size: 36px;
+  }
+  .english-panel--asking .english-widget[data-kind="case-pair"] .english-cp-option {
+    min-height: 44px;
+  }
+  .english-panel--asking .english-widget[data-kind="value-check"] .english-vc-scene {
+    min-height: 64px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="value-check"] .english-vc-scene {
+    height: 48px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="value-check"]
+    .english-vc-sentence {
+    font-size: 16px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="value-check"] .english-choice {
+    min-height: 44px;
+  }
+}
+
+/* Sentence-builder under the cue row: the picture, slots, bank and
+   check share the item height instead of scrolling the check away. */
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="sentence-builder"]
+    .english-prompt--picture
+    :is(img, .english-picture-emoji) {
+    width: 40px;
+    height: 40px;
+    font-size: 40px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="sentence-builder"]
+    .english-widget__body {
+    gap: 4px 8px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="sentence-builder"]
+    .english-sb-check {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="sentence-builder"]
+    .english-widget__body {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    align-items: center;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="sentence-builder"]
+    .english-prompt--picture {
+    grid-row: 1 / span 3;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="sentence-builder"]
+    .english-sb-slots {
+    padding: 0;
+  }
+}
