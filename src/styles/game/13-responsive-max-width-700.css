@@ -375,3 +375,10 @@
     display: none;
   }
 }
+
+/* Tall phones have room for the small label above a question at reading size. */
+@media (max-width: 500px) and (min-height: 901px) {
+  .dialog-eyebrow {
+    font-size: 13px;
+  }
+}
