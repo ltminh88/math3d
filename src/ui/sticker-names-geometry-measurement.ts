@@ -42,7 +42,7 @@ export const ts = defineStrings('stickerNamesGeometryMeasurement', {
   },
   en: {
     skillGeoMidpoint: 'The midpoint',
-    skillGeoMidpointLength: 'Finding a missing segment length',
+    skillGeoMidpointLength: 'Missing segment length',
     skillGeoCircleParts: 'Circle and its parts',
     skillGeoRadiusDiameter: 'Radius and diameter',
     skillGeoRightAngle: 'Right angle',
