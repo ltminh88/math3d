@@ -83,6 +83,11 @@ export class ValleySolidsView {
     return this.turnNow;
   }
 
+  /** Where that turn ends. */
+  get goal(): number {
+    return this.turnGoal;
+  }
+
   /** Whole steps the child has turned the blocks by, and whether they have got there. */
   get steps(): number {
     return Math.round(this.turnGoal / TURN_STEP);

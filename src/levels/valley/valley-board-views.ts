@@ -146,7 +146,7 @@ export class ValleyBoardViews {
   update(dt: number): void {
     this.camera.update(dt);
     this.solids.frame(dt);
-    this.labels.place(this.camera.camera, this.solids.turned);
+    this.labels.place(this.camera.camera, this.solids.turned, this.solids.goal);
   }
 
   dispose(): void {

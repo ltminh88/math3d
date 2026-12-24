@@ -114,9 +114,9 @@ export class ValleyLabels {
     return this.targets.map((t) => t.el);
   }
 
-  /** Positions chips and targets for `camera` and blocks turned by `turned` (radians), after
-   *  either or the canvas has changed. */
-  place(camera: Camera, turned = 0): void {
+  /** Positions chips and targets for `camera` and blocks turned by `turned` (radians) on their way
+   *  to `goal`, after either or the canvas has changed. */
+  place(camera: Camera, turned = 0, goal = turned): void {
     camera.updateMatrixWorld();
     const still =
       this.lastWorld.equals(camera.matrixWorld) &&
@@ -129,7 +129,7 @@ export class ValleyLabels {
     if (this.stale) this.lengths.measure();
     this.stale = false;
     for (const p of this.placed) centreOn(p.el, this.onScreen(camera, p.x, p.y, p.z));
-    this.lengths.place(turned, (x, y, z) => this.onScreen(camera, x, BOARD.top + y, z));
+    this.lengths.place(turned, (x, y, z) => this.onScreen(camera, x, BOARD.top + y, z), goal);
   }
 
   private onScreen(camera: Camera, x: number, y: number, z: number): Point {

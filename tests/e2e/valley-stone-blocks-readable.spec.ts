@@ -101,6 +101,15 @@ test('every length and letter of four stone blocks can be read, turned or not', 
       await nextFrames(page, 20);
       const late = `${frame.width}x${frame.height}, tier ${tier}, seed ${seed}: the board jumped`;
       expect(await placesOf(page, '.valley-chip--letter'), late).toEqual(letters);
+      // A hint makes the card taller: the board makes room for it in the next frame, not later.
+      await page.locator('.valley-hint-button').click();
+      await nextFrames(page, 2);
+      const withHint = await placesOf(page, '.valley-chip--letter');
+      expect(await covered(page), `${late} for a hint`).toEqual([]);
+      await nextFrames(page, 20);
+      expect(await placesOf(page, '.valley-chip--letter'), `${late} after the hint`).toEqual(
+        withHint,
+      );
     }
   }
 });

@@ -56,8 +56,8 @@ export function blockCorners({ c, size: [w, h, d] }: BlockBox): Point3[] {
 
 /** The middle of the edge a length stands at and the way out of the block, for a block turned by
  *  `quarter`: one length in front, the height on the left, the third on the right (as in the
- *  book). The height never stands at an edge that lies down, where it would read as its length;
- *  it goes straight to the left on the screen, whatever side of the block is there (no `out`). */
+ *  book). The height goes straight to the left on the screen, whatever side of the block is there
+ *  (no `out`): at an edge that lies down it would read as its length. */
 export function edgeInView(
   { of, axis }: BlockEdge,
   quarter: number,

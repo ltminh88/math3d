@@ -5,9 +5,9 @@
 - "Choose all the cubes" drew its four blocks to one scale, so a cube of 1 cm beside a box of 9 cm
   was a few pixels wide and lay under its own lengths. Now every block is large enough to see, and
   the lengths written beside it say how large it is.
-- The three lengths stand outside the edges they belong to. On iPads, and on phones held upright
-  from 360 × 640 up, none lies on another or on the letter of a block, turned or not. On lower
-  phones they may touch by a few pixels.
+- Each of the three lengths stands outside the block, beside the edge it belongs to, turned or not.
+  On iPads, and on phones held upright from 360 × 640 up, none covers another or the letter of a
+  block. On lower phones some still cover part of each other.
 - The two turn buttons turn every block where it stands. They used to turn the whole board, which
   shrank it and pushed the blocks together.
 - The blocks are of blue stone. They had nearly the colour of the board. The six faces of a lifted

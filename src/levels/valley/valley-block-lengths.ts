@@ -48,19 +48,24 @@ export class BlockLengths {
   }
 
   /** Puts every length beside its edge, on blocks turned by `turn` where they stand (radians,
-   *  clockwise seen from above). */
-  place(turn: number, onScreen: OnScreen): void {
-    const quarter = quarterOf(turn);
+   *  clockwise seen from above). While they turn to `goal` the lengths are at the edges in view
+   *  there: chosen by `turn` they changed sides when the block already looked still. */
+  place(turn: number, onScreen: OnScreen, goal = turn): void {
+    const quarter = quarterOf(goal);
     for (const [block, lengths] of this.blocks) {
       const turned = (point: Point3) => onScreen(...turnedAbout(block.c, turn, point));
       const centres = edgeChipCentres(
         lengths.map(({ edge, width, height }) => {
           const { at, out } = edgeInView(edge, quarter);
-          const from = turned(at);
-          const far = out
-            ? turned([at[0] + out[0], at[1] + out[1], at[2] + out[2]])
-            : { x: from.x - 1, y: from.y };
-          return { ...from, outX: far.x, outY: far.y, width, height };
+          const foot = turned(at);
+          if (!out) return { ...foot, outX: foot.x - 1, outY: foot.y, width, height };
+          const far = turned([at[0] + out[0], at[1] + out[1], at[2] + out[2]]);
+          const [dx, dy] = [far.x - foot.x, far.y - foot.y];
+          // Where a tall block leans out over its foot, that edge is out of sight and the same
+          // length is seen at the top: beside the foot it would stand at an upright edge.
+          const top = turned([at[0], block.size[1], at[2]]);
+          const { x, y } = (top.x - foot.x) * dx + (top.y - foot.y) * dy > 0 ? top : foot;
+          return { x, y, outX: x + dx, outY: y + dy, width, height };
         }),
         blockCorners(block).map(turned),
       );

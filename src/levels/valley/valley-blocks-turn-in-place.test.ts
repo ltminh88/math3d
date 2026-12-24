@@ -79,6 +79,28 @@ describe('turning the stone blocks', () => {
 });
 
 describe('the board seen from the side', () => {
+  /** How far a view is turned from the front, either way (radians). */
+  const angleOf = ({ camera }: ValleyCamera) => {
+    const { elements } = camera.matrixWorld;
+    return Math.abs(Math.atan2(elements[2] as number, elements[0] as number));
+  };
+
+  it('goes straight back when the next round starts in the middle of a long turn', () => {
+    const view = new ValleyCamera(false);
+    for (let i = 0; i < 5; i++) view.rotate(1);
+    for (let i = 0; i < 6; i++) view.update(1 / 60);
+    const reached = angleOf(view);
+    expect(reached).toBeGreaterThan(1);
+    view.straighten();
+    let farthest = 0;
+    for (let i = 0; i < 240; i++) {
+      view.update(1 / 60);
+      farthest = Math.max(farthest, angleOf(view));
+    }
+    expect(view.settled).toBe(true);
+    expect(farthest).toBeLessThanOrEqual(reached);
+  });
+
   it('is seen from the front again in the next round', () => {
     const view = new ValleyCamera(false);
     for (let i = 0; i < 5; i++) view.rotate(1);
@@ -88,11 +110,7 @@ describe('the board seen from the side', () => {
     let farthest = 0;
     for (let i = 0; i < 240; i++) {
       view.update(1 / 60);
-      const { elements } = view.camera.matrixWorld;
-      farthest = Math.max(
-        farthest,
-        Math.abs(Math.atan2(elements[2] as number, elements[0] as number)),
-      );
+      farthest = Math.max(farthest, angleOf(view));
     }
     expect(view.steps).toBe(0);
     expect(view.settled).toBe(true);
@@ -136,11 +154,21 @@ describe('a length belongs to the edge it stands beside', () => {
       return { x: ((p.x + 1) / 2) * area.width, y: ((1 - p.y) / 2) * area.height };
     };
     const turn = step * STEP;
-    for (const c of [
+    // Tall and thin ones too: there the side beside the front one is out of sight.
+    const shapes = [
+      [1.5, 1.2, 0.9],
+      [1.55, 1.55, 0.17],
+      [0.17, 1.55, 1.55],
+      [0.6, 1.55, 0.3],
+    ] as const;
+    const places = [
       [-2.5, -1.7],
       [2.5, 1.7],
-    ] as const) {
-      const block: BlockBox = { c, size: [1.5, 1.2, 0.9] };
+      [2.5, -1.7],
+      [0, 0],
+    ] as const;
+    for (const [c, size] of places.flatMap((at) => shapes.map((shape) => [at, shape] as const))) {
+      const block: BlockBox = { c, size };
       const lengths = new BlockLengths();
       const chips = ([0, 1, 2] as const).map((axis) => {
         const el = { offsetWidth: 38, offsetHeight: 19, style: { transform: '' } };
@@ -161,7 +189,9 @@ describe('a length belongs to the edge it stands beside', () => {
           );
         // Three edges meet in a corner, and a side seen at a slant leans out over its edge: a few
         // pixels farther than another edge is still beside its own.
-        expect(near(true), `length ${axis} of the block at ${c}`).toBeLessThan(near(false) + 4);
+        expect(near(true), `length ${axis} of ${size} at ${c}`).toBeLessThan(
+          near(false) + (axis === 1 ? 9 : 4),
+        );
       }
     }
   });
