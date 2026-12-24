@@ -8,6 +8,7 @@
 // answers stay where the finger left them. Seeded workbook scripts, no
 // book content; the run sits in the look panel's asking frame.
 import { type Locator, type Page, test } from '@playwright/test';
+import type { EnglishScriptSlot } from '../../src/english/english-types';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { bootForWorkbook } from './look-wb-number-pictures-helpers';
 import { currentAnswer } from './look-wb-variants-helpers';
@@ -18,11 +19,15 @@ test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
 
 interface Form {
   name: string;
-  slot: { skillId: string; kind: string; pictureFill?: true; valueCheckUnit?: number };
+  slot: EnglishScriptSlot;
   stage: number;
 }
 const FORMS: Form[] = [
-  { name: 'listen-pick-picture', slot: { skillId: 'en-words-a-d', kind: 'listen-pick-picture' }, stage: 1 },
+  {
+    name: 'listen-pick-picture',
+    slot: { skillId: 'en-words-a-d', kind: 'listen-pick-picture' },
+    stage: 1,
+  },
   { name: 'match-pairs', slot: { skillId: 'en-words-a-d', kind: 'match-pairs' }, stage: 1 },
   { name: 'order-words', slot: { skillId: 'en-pattern-i-like', kind: 'order-words' }, stage: 1 },
   { name: 'fill-pattern', slot: { skillId: 'en-look-u1-pattern', kind: 'fill-pattern' }, stage: 1 },
@@ -38,7 +43,11 @@ const FORMS: Form[] = [
     slot: { skillId: 'en-listen-sentence', kind: 'listen-choose-sentence' },
     stage: 1,
   },
-  { name: 'read-and-answer', slot: { skillId: 'en-look-read-answer', kind: 'read-and-answer' }, stage: 15 },
+  {
+    name: 'read-and-answer',
+    slot: { skillId: 'en-look-read-answer', kind: 'read-and-answer' },
+    stage: 15,
+  },
   {
     name: 'same-initial-sound',
     slot: { skillId: 'en-look-initial-sound-match', kind: 'same-initial-sound' },
@@ -56,8 +65,16 @@ const FORMS: Form[] = [
     slot: { skillId: 'en-lwb-sentence-builder', kind: 'sentence-builder' },
     stage: 2,
   },
-  { name: 'place-sticker', slot: { skillId: 'en-lwb-place-sticker', kind: 'place-sticker' }, stage: 2 },
-  { name: 'color-by-text', slot: { skillId: 'en-lwb-color-by-text', kind: 'color-by-text' }, stage: 2 },
+  {
+    name: 'place-sticker',
+    slot: { skillId: 'en-lwb-place-sticker', kind: 'place-sticker' },
+    stage: 2,
+  },
+  {
+    name: 'color-by-text',
+    slot: { skillId: 'en-lwb-color-by-text', kind: 'color-by-text' },
+    stage: 2,
+  },
   { name: 'case-pair', slot: { skillId: 'en-lwb-case-pair', kind: 'case-pair' }, stage: 4 },
   { name: 'spell', slot: { skillId: 'en-lwb-spell', kind: 'order-words' }, stage: 9 },
   {
@@ -159,9 +176,7 @@ async function measure(page: Page): Promise<Measured> {
       scroll: run.scrollHeight - run.clientHeight,
       panelScroll: panel.scrollHeight - panel.clientHeight,
       sideways: run.scrollWidth - run.clientWidth,
-      cueFont: parseFloat(
-        getComputedStyle(run.querySelector('.english-cue') as Element).fontSize,
-      ),
+      cueFont: parseFloat(getComputedStyle(run.querySelector('.english-cue') as Element).fontSize),
       englishMin,
       englishSmall: [...new Set(small)].slice(0, 5),
       answerMinH: heights.length ? Math.min(...heights) : 999,

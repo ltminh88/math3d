@@ -4,7 +4,11 @@
    word-search list beside its grid, so the tall boards fit the frame. */
 @media (min-width: 1000px) and (min-height: 600px) and (max-width: 1279px),
   (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
-  .level-layer .english-panel--asking .english-run .english-widget[data-kind="number-pictures"] > .english-widget__body {
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-widget[data-kind="number-pictures"]
+    > .english-widget__body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 8px 20px;
@@ -20,7 +24,11 @@
   .level-layer .english-panel--asking .english-run .english-np-check {
     grid-column: 2;
   }
-  .level-layer .english-panel--asking .english-run .english-widget[data-kind="word-search"] > .english-widget__body {
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-widget[data-kind="word-search"]
+    > .english-widget__body {
     display: grid;
     grid-template-columns: 240px minmax(0, 1fr);
     gap: 8px 20px;
@@ -40,7 +48,11 @@
     grid-template-columns: 240px minmax(0, 1fr);
     align-content: center;
   }
-  .level-layer .english-panel--asking .english-run .english-widget[data-kind="trace-letter"] > .english-widget__body {
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-widget[data-kind="trace-letter"]
+    > .english-widget__body {
     grid-column: 2;
     grid-row: 1 / span 3;
   }

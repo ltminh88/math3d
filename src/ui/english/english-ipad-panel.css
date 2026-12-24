@@ -85,7 +85,11 @@
   .level-layer .english-panel--asking .english-run .english-prompt--picture img {
     width: var(--en-pic);
   }
-  .level-layer .english-panel--asking .english-run .english-widget[data-kind="letter-pick"] .english-prompt {
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-widget[data-kind="letter-pick"]
+    .english-prompt {
     min-height: calc(var(--en-pic) * 1.1);
     display: flex;
     align-items: center;
@@ -109,7 +113,12 @@
     font-size: 56px;
     line-height: 1.1;
   }
-  .level-layer .english-panel--asking .english-run .english-pair-column .english-picture-choice img {
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-pair-column
+    .english-picture-choice
+    img {
     width: auto;
     height: 56px;
   }
@@ -161,4 +170,3 @@
     font-size: 18px;
   }
 }
-
