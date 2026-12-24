@@ -9,17 +9,21 @@ export interface PictureLabelFaults {
   picLabelNear: number;
   picLabelOnStroke: number;
   picLabelCharOverlaps: number;
+  picLabelBelowMain: number;
   picLabelSample: string;
 }
 
 export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
-  const panel = document.querySelector(`.${level}-panel`) as HTMLElement | null;
+  const panel = document.querySelector(
+    level === 'dialog' ? '#dialog-content' : `.${level}-panel`,
+  ) as HTMLElement | null;
   const out: PictureLabelFaults = {
     picLabelOverlaps: 0,
     picLabelClipped: 0,
     picLabelNear: 0,
     picLabelOnStroke: 0,
     picLabelCharOverlaps: 0,
+    picLabelBelowMain: 0,
     picLabelSample: '',
   };
   if (!panel) return out;
@@ -32,7 +36,10 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
     // Labels may spill past the svg edge into the board's empty room
     // (overflow visible on phones); cut means cut by the board itself.
     const host =
-      svg.closest('[class*="board"], [class*="scene"], .kit-step-card__story') ?? svg.parentElement;
+      level === 'dialog'
+        ? panel
+        : (svg.closest('[class*="board"], [class*="scene"], .kit-step-card__story') ??
+          svg.parentElement);
     const frame = (host ?? svg).getBoundingClientRect();
     const svgFrame = svg.getBoundingClientRect();
     if (svgFrame.height < 30 || svgFrame.width < 60) continue;
@@ -40,6 +47,28 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
       const text = (t.textContent ?? '').trim();
       const style = getComputedStyle(t);
       if (!text || style.display === 'none' || style.visibility === 'hidden') return [];
+      // No label smaller than its drawn size on main, at this same size.
+      const drawn = t.classList.contains('ds-digit')
+        ? 28
+        : t.classList.contains('ds-digit--mark')
+          ? 19
+          : t.classList.contains('ds-note-value')
+            ? 20
+            : t.classList.contains('ws-label--weight')
+              ? 16
+              : t.classList.contains('ws-dial-number') || t.classList.contains('ws-dial-unit')
+                ? 17
+                : t.classList.contains('ws-label--small')
+                  ? 14
+                  : t.classList.contains('ds-label--small')
+                    ? 12
+                    : t.classList.contains('ws-label--mm')
+                      ? 11
+                      : 15;
+      if (Number.parseFloat(style.fontSize) < drawn - 0.01) {
+        out.picLabelBelowMain += 1;
+        note('below-main', text);
+      }
       const m = (t as SVGTextElement).getScreenCTM();
       let r = t.getBoundingClientRect();
       if (m) {
@@ -82,6 +111,7 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
               text,
               r,
               digit: t.classList.contains('ds-digit') || t.classList.contains('ds-digit--mark'),
+              cls: t.getAttribute('class') ?? '',
             },
           ]
         : [];
@@ -101,15 +131,23 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
       for (const b of labels.slice(i + 1)) {
         const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
         const h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
-        if (w > 2 && h > 3) {
+        if (w > 2 && h > 3 && !(/ds-table-line/.test(a.cls) && /ds-table-line/.test(b.cls))) {
           out.picLabelOverlaps += 1;
           note('over', `${a.text}|${b.text}`);
           continue;
         }
         const dx = Math.max(0, Math.max(a.r.left - b.r.right, b.r.left - a.r.right));
         const dy = Math.max(0, Math.max(a.r.top - b.r.bottom, b.r.top - a.r.bottom));
-        // Column-sum digits stand in a tight grid by design.
-        if (!(a.digit && b.digit) && Math.hypot(dx, dy) < 3) {
+        // Column-sum digits, clock numerals, a note's value and unit, a
+        // table cell's two lines and thermometer numbers stand close by
+        // design at their drawn sizes.
+        const drawnClose =
+          (a.digit && b.digit) ||
+          (/ds-clock-(number|roman)/.test(a.cls) && /ds-clock-(number|roman)/.test(b.cls)) ||
+          (/ds-note-(value|unit)/.test(a.cls) && /ds-note-(value|unit)/.test(b.cls)) ||
+          (/ds-table-line/.test(a.cls) && /ds-table-line/.test(b.cls)) ||
+          (/ws-temp-number/.test(a.cls) && /ws-temp-number/.test(b.cls));
+        if (!drawnClose && Math.hypot(dx, dy) < 3) {
           out.picLabelNear += 1;
           note('near', `${a.text}|${b.text}`);
         }
@@ -120,7 +158,7 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
     const shapes = svg.querySelectorAll('path, line, polyline, polygon, rect, circle, ellipse');
     for (const shape of shapes) {
       const cls = shape.getAttribute('class') ?? '';
-      if (/ws-side__hit|hand|ds-clock-(hour|minute)/.test(cls)) continue;
+      if (/ws-side__hit|ws-closeup-outline|hand|ds-clock-(hour|minute)/.test(cls)) continue;
       const style = getComputedStyle(shape);
       if (style.stroke === 'none' || Number.parseFloat(style.strokeWidth) === 0) continue;
       if (style.display === 'none' || style.visibility === 'hidden') continue;

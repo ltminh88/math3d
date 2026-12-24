@@ -1,169 +1,88 @@
-/* Picture labels on phones, workshop drawings. Coordinates stay exactly as
-   drawn for tablet and laptop; on a phone the letters grow in SVG units and
-   spill into the board's empty room (overflow visible), pushed clear of the
-   drawing by transform. No letter-spacing: squeezed letters overlap. */
-@media (max-height: 430px) {
-  :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel, .workshop-panel) svg {
-    overflow: visible;
-  }
-  :is(.level-layer, #dialog-content) svg .ws-label {
-    font-size: 24px;
-  }
-  :is(.level-layer, #dialog-content) svg .ws-label--small {
-    font-size: 22px;
-  }
-  :is(.level-layer, #dialog-content) svg .ws-side-label {
-    font-size: 19px;
-    transform: translateX(calc(var(--nx) * 3px));
-  }
-  :is(.level-layer, #dialog-content) svg .ws-gate-label {
-    font-size: 17px;
-  }
-  :is(.level-layer, #dialog-content) svg .ws-label--cut {
-    font-size: 19px;
-    transform: translate(28px, -28px);
-  }
-  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-label {
-    font-size: 18px;
-  }
-  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-label--mm {
-    font-size: 15px;
-  }
-  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-cm {
-    transform: translateY(8px);
-  }
-  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-cm--edge-left {
-    font-size: 14px;
-    transform: translate(-8px, 8px);
-  }
-  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-cm--edge-right {
-    font-size: 14px;
-    transform: translate(8px, 8px);
-  }
-  :is(.level-layer, #dialog-content) svg .ws-ruler-unit {
-    font-size: 11px;
-    transform: translate(-2px, -46px);
-  }
-  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-item {
-    font-size: 15px;
-  }
-  :is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-temp-number {
-    font-size: 20px;
-    transform: translateX(calc((var(--col) - (var(--cols) - 1) / 2) * 8px - 8px));
-  }
-  :is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-place-label {
-    font-size: 19px;
-    transform: translateX(calc((var(--col) - (var(--cols) - 1) / 2) * 22px));
-  }
-  :is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-unit-label {
-    font-size: 20px;
-    transform: translate(10px, -8px);
-  }
-  :is(.level-layer, #dialog-content) .workshop-balance svg .ws-label {
-    font-size: 21px;
-  }
-  :is(.level-layer, #dialog-content) .workshop-balance svg .ws-balance-caption {
-    font-size: 15px;
-    transform: translateX(20px);
-  }
-  :is(.level-layer, #dialog-content) .workshop-balance svg .ws-weights-caption {
-    font-size: 19px;
-    transform: translateX(8px);
-  }
-  :is(.level-layer, #dialog-content) svg .ws-label--weight {
-    font-size: 20px;
-  }
-  :is(.level-layer, #dialog-content) .workshop-jug svg .ws-label {
-    font-size: 21px;
-  }
-  :is(.level-layer, #dialog-content) .workshop-jug svg .ws-jug-capacity {
-    font-size: 10px;
-    transform: translateX(8px);
-  }
-  :is(.level-layer, #dialog-content) .workshop-jug svg .ws-jug-zero {
-    transform: translateX(-6px);
-  }
+/* Picture labels, workshop drawings. --readable (readable-picture.ts) is
+   the font size in picture units that comes out at 10 px on screen; a
+   label takes the larger of its drawn size and --readable, capped where
+   the drawing is too crowded for the full size. A picture drawn large
+   enough keeps its drawn sizes exactly. Pushes grow with the label. */
+:is(.level-layer, #dialog-content) svg {
+  --grow: max(0px, calc(min(var(--readable, 15px), 26px) - 15px));
+}
+:is(.level-layer, #dialog-content) svg .ws-label {
+  font-size: max(15px, min(var(--readable, 0px), 26px));
+}
+:is(.level-layer, #dialog-content) svg .ws-label--small {
+  font-size: max(14px, min(var(--readable, 0px), 24px));
+}
+/* Side lengths sit in the room beside a shape; past 20 they meet the side. */
+:is(.level-layer, #dialog-content) svg .ws-side-label {
+  font-size: max(15px, min(var(--readable, 0px), 20px));
+  transform: translate(calc(var(--nx) * var(--grow) * 0.9), calc(var(--ny) * var(--grow) * 0.9));
+}
+:is(.level-layer, #dialog-content) svg .ws-gate-label {
+  font-size: max(15px, min(var(--readable, 0px), 20px));
+}
+:is(.level-layer, #dialog-content) svg .ws-label--cut {
+  font-size: max(15px, min(var(--readable, 0px), 20px));
+  transform: translate(calc(var(--grow) * 1.2), calc(var(--grow) * -1.2));
+}
+:is(.level-layer, #dialog-content) svg .ws-label--weight {
+  font-size: max(16px, min(var(--readable, 0px), 24px));
+}
+:is(.level-layer, #dialog-content) svg :is(.ws-dial-number, .ws-dial-unit) {
+  font-size: max(17px, min(var(--readable, 0px), 24px));
+}
+/* Ruler numbers stand shoulder to shoulder; they cap lower. */
+:is(.level-layer, #dialog-content) .workshop-ruler svg .ws-label {
+  font-size: max(15px, min(var(--readable, 0px), 19px));
+}
+:is(.level-layer, #dialog-content) .workshop-ruler svg .ws-label--mm {
+  font-size: max(11px, min(var(--readable, 0px), 17px));
+}
+:is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-cm {
+  transform: translateY(calc(var(--grow) * 0.8));
+}
+:is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-cm--edge-left {
+  transform: translate(calc(var(--grow) * -0.8), calc(var(--grow) * 0.8));
+}
+:is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-cm--edge-right {
+  transform: translate(calc(var(--grow) * 0.8), calc(var(--grow) * 0.8));
+}
+:is(.level-layer, #dialog-content) svg .ws-ruler-unit {
+  font-size: max(15px, min(var(--readable, 0px), 20px));
+  transform: translate(calc(var(--grow) * -0.2), calc(var(--grow) * -2.2));
+}
+:is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-item {
+  font-size: max(15px, min(var(--readable, 0px), 20px));
+}
+/* Thermometer columns spread apart as their numbers grow. */
+:is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-temp-number {
+  font-size: max(15px, min(var(--readable, 0px), 22px));
+  transform: translateX(calc((var(--col) - (var(--cols) - 1) / 2) * var(--grow) - var(--grow)));
+}
+:is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-place-label {
+  font-size: max(15px, min(var(--readable, 0px), 22px));
+  transform: translateX(calc((var(--col) - (var(--cols) - 1) / 2) * var(--grow) * 1.6));
+}
+:is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-unit-label {
+  transform: translate(var(--grow), calc(var(--grow) * -0.8));
+}
+:is(.level-layer, #dialog-content) .workshop-balance svg .ws-balance-caption {
+  font-size: max(15px, min(var(--readable, 0px), 18px));
+  transform: translateX(calc(var(--grow) * 2));
+}
+:is(.level-layer, #dialog-content) .workshop-balance svg .ws-weights-caption {
+  font-size: max(15px, min(var(--readable, 0px), 22px));
+  transform: translateX(calc(var(--grow) * 0.8));
+}
+:is(.level-layer, #dialog-content) .workshop-jug svg .ws-jug-capacity {
+  font-size: max(15px, min(var(--readable, 0px), 20px));
+  transform: translateX(calc(var(--grow) * 0.4));
+}
+:is(.level-layer, #dialog-content) .workshop-jug svg .ws-jug-zero {
+  transform: translateX(calc(var(--grow) * -0.6));
 }
 
-@media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
+@media (max-height: 430px), (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
   :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel, .workshop-panel) svg {
     overflow: visible;
-  }
-  :is(.level-layer, #dialog-content) svg .ws-label {
-    font-size: 22px;
-  }
-  :is(.level-layer, #dialog-content) svg .ws-label--small {
-    font-size: 20px;
-  }
-  :is(.level-layer, #dialog-content) svg .ws-side-label {
-    font-size: 17px;
-    transform: translateX(calc(var(--nx) * 3px));
-  }
-  :is(.level-layer, #dialog-content) svg .ws-gate-label {
-    font-size: 17px;
-  }
-  :is(.level-layer, #dialog-content) svg .ws-label--cut {
-    font-size: 9px;
-    transform: translate(-8px, -18px);
-  }
-  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-label {
-    font-size: 18px;
-  }
-  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-label--mm {
-    font-size: 15px;
-  }
-  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-cm {
-    transform: translateY(8px);
-  }
-  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-cm--edge-left {
-    font-size: 14px;
-    transform: translate(-8px, 8px);
-  }
-  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-cm--edge-right {
-    font-size: 14px;
-    transform: translate(8px, 8px);
-  }
-  :is(.level-layer, #dialog-content) svg .ws-ruler-unit {
-    font-size: 11px;
-    transform: translate(-2px, -46px);
-  }
-  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-item {
-    font-size: 12px;
-  }
-  :is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-temp-number {
-    font-size: 20px;
-    transform: translateX(calc((var(--col) - (var(--cols) - 1) / 2) * 8px - 8px));
-  }
-  :is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-place-label {
-    font-size: 18px;
-    transform: translateX(calc((var(--col) - (var(--cols) - 1) / 2) * 22px));
-  }
-  :is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-unit-label {
-    font-size: 19px;
-    transform: translate(10px, -8px);
-  }
-  :is(.level-layer, #dialog-content) .workshop-balance svg .ws-label {
-    font-size: 20px;
-  }
-  :is(.level-layer, #dialog-content) .workshop-balance svg .ws-balance-caption {
-    font-size: 14px;
-    transform: translateX(20px);
-  }
-  :is(.level-layer, #dialog-content) .workshop-balance svg .ws-weights-caption {
-    font-size: 18px;
-    transform: translateX(8px);
-  }
-  :is(.level-layer, #dialog-content) svg .ws-label--weight {
-    font-size: 19px;
-  }
-  :is(.level-layer, #dialog-content) .workshop-jug svg .ws-label {
-    font-size: 20px;
-  }
-  :is(.level-layer, #dialog-content) .workshop-jug svg .ws-jug-capacity {
-    font-size: 18px;
-    transform: translateX(2px);
-  }
-  :is(.level-layer, #dialog-content) .workshop-jug svg .ws-jug-zero {
-    transform: translateX(-6px);
   }
 }

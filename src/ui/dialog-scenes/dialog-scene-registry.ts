@@ -17,6 +17,7 @@ import type { MoneyScene } from '../../money/money-scene-types';
 import type { NumberScene } from '../../numbers/numbers-scene-types';
 import type { PracticeScene } from '../../practice/practice-scene';
 import type { TimeScene } from '../../time/time-scene-types';
+import { watchReadable } from '../../levels/shared/readable-picture';
 
 /** Every scene the dialog can draw: geometry/measurement plus the market, numbers and fraction families. */
 export type DialogScene =
@@ -71,5 +72,5 @@ export function renderScene(scene: PracticeScene): SVGElement | null {
   // The kind rides on the picture so phone sheets can size each drawing's
   // labels for how densely they stand (a clock face against a ruler).
   picture.classList.add(`dialog-scene--${scene.kind}`);
-  return picture;
+  return watchReadable(picture as SVGSVGElement);
 }

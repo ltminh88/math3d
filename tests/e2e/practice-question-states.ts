@@ -4,6 +4,7 @@
 // frames, instead of at one pinned question.
 import type { Page } from '@playwright/test';
 import { SKILL_CATALOG } from '../../src/learning/skill-catalog';
+import { measurePictureLabelsInPage } from './picture-label-faults';
 
 export interface QuestionState {
   /** Skill, tier and state, e.g. "sub-5digit 1: step 7 wrong". */
@@ -27,6 +28,9 @@ export interface QuestionState {
   answerUnderTick: number;
   /** Smallest number or word in the picture, px; 99 when it has none. */
   smallestLabel: number;
+  /** Picture-label faults: overlap, clipped, near, on a stroke, below main. */
+  labelFaults: number;
+  labelSample: string;
 }
 
 const MATH_SKILLS = SKILL_CATALOG.filter((skill) => skill.family !== 'english').map((s) => s.id);
@@ -36,8 +40,15 @@ export async function questionStates(
   page: Page,
   asks: 'with a picture' | 'in words',
 ): Promise<QuestionState[]> {
-  const task = { skillIds: MATH_SKILLS, withPicture: asks === 'with a picture' };
-  return page.evaluate(async ({ skillIds, withPicture }) => {
+  const task = {
+    skillIds: MATH_SKILLS,
+    withPicture: asks === 'with a picture',
+    faultsSource: measurePictureLabelsInPage.toString(),
+  };
+  return page.evaluate(async ({ skillIds, withPicture, faultsSource }) => {
+    const measurePictureLabelsInPage = new Function(
+      `return (${faultsSource})`,
+    )() as typeof import('./picture-label-faults').measurePictureLabelsInPage;
     await document.fonts.ready;
     type Step = NonNullable<ReturnType<NonNullable<Window['__game']>['openPracticeItem']>>;
     const found: QuestionState[] = [];
@@ -98,7 +109,27 @@ export async function questionStates(
       return under;
     };
 
-    const measure = (name: string, asking: boolean): void => {
+    const faultCache = new Map<string, { labelFaults: number; labelSample: string }>();
+    let lastPictureBox = '';
+    const measure = async (name: string, asking: boolean): Promise<void> => {
+      // --readable follows the picture through a ResizeObserver, which
+      // reports before paint; a later observer on the body reports after
+      // the picture's own, so waiting for it lets --readable catch up.
+      const pictureBox = (() => {
+        const svg = document.querySelector('#dialog-content .daily-scene svg');
+        const r = svg?.getBoundingClientRect();
+        return r ? `${Math.round(r.width)}x${Math.round(r.height)}` : '';
+      })();
+      if (pictureBox !== lastPictureBox) {
+        lastPictureBox = pictureBox;
+        await new Promise((resolve) => {
+          const observer = new ResizeObserver(() => {
+            observer.disconnect();
+            resolve(undefined);
+          });
+          observer.observe(document.body);
+        });
+      }
       const dialog = document.getElementById('dialog') as HTMLElement;
       const content = document.getElementById('dialog-content') as HTMLElement;
       const steps = part('.daily-steps');
@@ -126,6 +157,25 @@ export async function questionStates(
         nextOverStop: nextOverStop(),
         answerUnderTick: answerUnderTick(),
         smallestLabel: Math.min(99, ...sizes),
+        ...(() => {
+          const svg = scene.querySelector('svg');
+          const key = svg ? `${pictureBox}:${svg.outerHTML}` : '';
+          const cached = faultCache.get(key);
+          if (cached) return cached;
+          const f = measurePictureLabelsInPage('dialog');
+          const value = {
+            labelFaults:
+              f.picLabelOverlaps +
+              f.picLabelClipped +
+              f.picLabelNear +
+              f.picLabelOnStroke +
+              f.picLabelCharOverlaps +
+              f.picLabelBelowMain,
+            labelSample: f.picLabelSample,
+          };
+          faultCache.set(key, value);
+          return value;
+        })(),
       });
     };
 
@@ -188,20 +238,20 @@ export async function questionStates(
           const name = `${id} ${tier}: step ${i + 1}`;
           // The fullest order a child can take: wrong first, then every hint under the feedback,
           // then wrong again.
-          measure(`${name} asked`, true);
+          await measure(`${name} asked`, true);
           answer(row, step, false);
-          if (!done(i)) measure(`${name} wrong`, false);
+          if (!done(i)) await measure(`${name} wrong`, false);
           for (let rung = 1; !hint.disabled && !done(i); rung += 1) {
             hint.click();
-            measure(`${name} wrong, hint ${rung}`, false);
+            await measure(`${name} wrong, hint ${rung}`, false);
           }
           if (!done(i)) answer(row, step, false);
-          if (!done(i)) measure(`${name} wrong twice`, false);
+          if (!done(i)) await measure(`${name} wrong twice`, false);
           if (!done(i)) answer(row, step, true);
           for (let tries = 0; tries < 6 && !done(i); tries += 1) answer(row, step, false);
           if (!done(i)) throw new Error(`${name}: no answer moved it on`);
         }
-        measure(`${id} ${tier}: finished`, false);
+        await measure(`${id} ${tier}: finished`, false);
       }
     return found;
   }, task);

@@ -2,6 +2,7 @@
 // or a labelled polygon (side labels outside each side). Side-polygons are not to scale (the
 // book's own drawings are not either); rectangles keep their proportions within limits.
 import type { GeoScene } from '../../geometry/geo-scene-types';
+import { watchReadable } from '../shared/readable-picture';
 
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -17,12 +18,12 @@ export function svgEl<K extends keyof SVGElementTagNameMap>(
 }
 
 export function svgRoot(width: number, height: number, label: string): SVGSVGElement {
-  return svgEl('svg', {
+  return watchReadable(svgEl('svg', {
     viewBox: `0 0 ${width} ${height}`,
     class: 'workshop-svg',
     role: 'img',
     'aria-label': label,
-  });
+  }));
 }
 
 export type Pt = readonly [number, number];
