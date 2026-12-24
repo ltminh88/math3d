@@ -53,7 +53,7 @@ export const LOOK_READING_TEXTS_MORE_U7_U12: readonly LookReadingText[] = [
   },
   {
     unit: 10,
-    lines: ['I have two bananas.', 'The banana is yellow.', 'I like cake too.'],
+    lines: ['I have two bananas.', 'The bananas are yellow.', 'I like cake too.'],
     questions: [
       { prompt: 'How many bananas do I have?', choices: ['two', 'three', 'ten'], answer: 'two' },
       {
@@ -91,8 +91,8 @@ export const LOOK_READING_TEXTS_MORE_U7_U12: readonly LookReadingText[] = [
     unit: 12,
     lines: ['I play games.', 'I like games.'],
     questions: [
-      { prompt: 'What do I play?', choices: ['games', 'soccer', 'bike'], answer: 'games' },
-      { prompt: 'What do I like?', choices: ['games', 'soccer', 'basketball'], answer: 'games' },
+      { prompt: 'What do I play?', choices: ['games', 'kite', 'bike'], answer: 'games' },
+      { prompt: 'What do I like?', choices: ['games', 'kite', 'book'], answer: 'games' },
     ],
   },
   {

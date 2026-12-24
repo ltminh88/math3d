@@ -48,7 +48,7 @@ export const LOOK_PATTERN_QUESTION_SENTENCES_MORE_U7_U12: Readonly<
     { words: ['Do', 'you', 'like', 'lemons'], question: "No, I don't." },
     { words: ['Do', 'you', 'like', 'salad'], question: 'Yes, I do.' },
     { words: ['Do', 'you', 'like', 'grapes'], question: 'Yes, I do.' },
-    { words: ['Does', 'he', 'like', 'cake'], question: 'Yes, he does.' },
+    { words: ['Can', 'I', 'have', 'cake'], question: 'Yes, you can.' },
     { words: ['Do', 'you', 'like', 'pizza'], question: 'Yes, I do.' },
   ],
   11: [

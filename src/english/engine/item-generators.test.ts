@@ -718,8 +718,8 @@ describe('generateItem for the three 3B kinds', () => {
       ['What is big?', 'sun', 'Is the sun big?', 'Is the crab big?'],
       ['What is on the sand?', 'turtle', 'Is the turtle on the sand?', 'Is the crab on the sand?'],
       ['What is small?', 'turtle', 'Is the turtle small?', 'Is the whale small?'],
-      ['What do I play?', 'games', 'Do I play games?', 'Do I play soccer?'],
-      ['What do I like?', 'games', 'Do I like games?', 'Do I like soccer?'],
+      ['What do I play?', 'games', 'Do I play games?', 'Do I play the kite?'],
+      ['What do I like?', 'games', 'Do I like games?', 'Do I like the kite?'],
       ['Who has a blue bike?', 'dad', 'Does dad have a blue bike?', 'Does mom have a blue bike?'],
       ['What color is the bike?', 'blue', 'Is the bike blue?', 'Is the bike red?'],
     ];
