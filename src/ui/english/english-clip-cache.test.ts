@@ -39,3 +39,24 @@ describe('clip player cache warming', () => {
     expect(warmed).toEqual(['a.mp3', 'b.mp3']);
   });
 });
+
+describe('clip cache warming failures', () => {
+  it('a failed warm is retried on the next play', async () => {
+    const warmed: string[] = [];
+    let fail = true;
+    const clips = createClipPlayer(
+      (url) => fakeAudio(url) as ClipAudio,
+      (url) => {
+        warmed.push(url);
+        return fail ? Promise.reject(new Error('offline')) : Promise.resolve();
+      },
+    );
+    await clips.play(['a.mp3']);
+    await Promise.resolve();
+    fail = false;
+    await clips.play(['a.mp3']);
+    await Promise.resolve();
+    await clips.play(['a.mp3']);
+    expect(warmed).toEqual(['a.mp3', 'a.mp3']);
+  });
+});

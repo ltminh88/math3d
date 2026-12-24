@@ -26,22 +26,25 @@ export interface ClipPlayer {
  * clip is gone offline. A plain fetch gets the full 200, which CacheFirst
  * stores; later range requests are sliced from that copy (rangeRequests).
  */
-export function warmClipCache(url: string): void {
-  void fetch(url).catch(() => {
-    // Offline or refused: the clip still plays (or not) as before.
-  });
+export async function warmClipCache(url: string): Promise<void> {
+  // No worker in control: nothing would store the copy, so don't fetch twice.
+  if (!navigator.serviceWorker?.controller) return;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`clip cache warm: ${response.status}`);
 }
 
 export function createClipPlayer(
   createAudio: (url: string) => ClipAudio,
-  warm: (url: string) => void = warmClipCache,
+  warm: (url: string) => Promise<void> | void = warmClipCache,
 ): ClipPlayer {
   let current: ClipAudio | null = null;
   const warmed = new Set<string>();
   const warmOnce = (url: string): void => {
     if (warmed.has(url)) return;
     warmed.add(url);
-    warm(url);
+    // A failed warm (offline at first hearing) is forgotten, so the next
+    // play tries again instead of never caching the clip all session.
+    Promise.resolve(warm(url)).catch(() => warmed.delete(url));
   };
   const stop = () => {
     current?.pause();
