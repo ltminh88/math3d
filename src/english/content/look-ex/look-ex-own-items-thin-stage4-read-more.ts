@@ -54,10 +54,10 @@ export const LOOK_EX_OWN_ITEMS_THIN_STAGE4_READ_MORE: readonly LookExOwnEntry[] 
   ),
   read(
     4,
-    ['My notebook is on my desk.', 'My crayon is in my lunchbox.'],
+    ['My notebook is on my desk.', 'My crayon is in my pencil case.'],
     'Where is my crayon?',
-    ['lunchbox', 'desk', 'bag'],
-    'lunchbox',
+    ['pencil case', 'desk', 'bag'],
+    'pencil case',
   ),
   read(
     4,

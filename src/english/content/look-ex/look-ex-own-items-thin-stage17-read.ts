@@ -180,8 +180,8 @@ export const LOOK_EX_OWN_ITEMS_THIN_STAGE17_READ: readonly LookExOwnEntry[] = [
   ),
   read(
     17,
-    ['I have two parents.', 'I have one cousin.'],
-    'How many parents do I have?',
+    ['I have two uncles.', 'I have one cousin.'],
+    'How many uncles do I have?',
     ['two', 'one', 'three'],
     'two',
   ),
