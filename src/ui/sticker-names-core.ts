@@ -24,7 +24,7 @@ const ts = defineStrings('stickerNamesCore', {
     skillWpUnitThenTimes: 'Bài toán tìm một phần rồi nhân',
     skillWpTimesCompare: 'Bài toán so sánh gấp',
     skillWpDifferenceCompare: 'Bài toán so sánh hơn, kém',
-    skillTimesMoreVsTimes: 'Gấp lên nhiều lần',
+    skillTimesMoreVsTimes: 'Gấp lên, giảm đi một số lần',
     skillExprChooseSign: 'Chọn dấu phép tính',
   },
   en: {
@@ -50,7 +50,7 @@ const ts = defineStrings('stickerNamesCore', {
     skillWpUnitThenTimes: 'Story: one part, then many',
     skillWpTimesCompare: 'Story: times as many',
     skillWpDifferenceCompare: 'Story: how many more or fewer',
-    skillTimesMoreVsTimes: 'Times as many',
+    skillTimesMoreVsTimes: 'Several times larger or smaller',
     skillExprChooseSign: 'Choose the sign',
   },
 });

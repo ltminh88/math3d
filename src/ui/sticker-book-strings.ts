@@ -99,3 +99,9 @@ export function stickerName(id: string): string {
   if (lookQuestions) return ts('skillEnLookQuestions', { n: lookQuestions[1] as string });
   return SKILL_NAMES[skillId]?.() ?? id;
 }
+
+/** The name inside a sentence, in quotes where a "?" or ":" of its own would break the sentence. */
+export function stickerNameInSentence(id: string): string {
+  const name = stickerName(id);
+  return /[?:]/.test(name) ? `“${name}”` : name;
+}

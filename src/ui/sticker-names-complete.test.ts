@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { setLanguage } from '../i18n/i18n';
 import { TOPIC_SKILLS } from '../learning/sticker-topics';
-import { stickerName } from './sticker-book-strings';
+import { stickerName, stickerNameInSentence } from './sticker-book-strings';
 
 afterEach(() => setLanguage('vi'));
 
@@ -22,4 +22,16 @@ describe('complete sticker names', () => {
       }
     },
   );
+});
+
+describe("a sticker's name in VLM's sentence", () => {
+  it('stands in quotes when it asks something or holds a colon', () => {
+    expect(stickerNameInSentence('sk:round-which-place')).toBe('“Làm tròn đến hàng nào?”');
+    expect(stickerNameInSentence('sk:add-sub-true-false')).toBe('“Đúng hay sai: cộng, trừ”');
+  });
+
+  it('stands as it is otherwise', () => {
+    expect(stickerNameInSentence('sk:add-sub-1000')).toBe(stickerName('sk:add-sub-1000'));
+    expect(stickerNameInSentence('table:3')).toBe('Bảng nhân 3');
+  });
 });
