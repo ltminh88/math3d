@@ -58,7 +58,7 @@ export const LOOK_PATTERN_QUESTION_SENTENCES_MORE_U7_U12: Readonly<
     { words: ['Are', 'there', 'any', 'whales'], question: "No, there aren't." },
     { words: ['Are', 'there', 'any', 'fish'], question: "No, there aren't." },
     { words: ['Are', 'there', 'any', 'hats'], question: 'Yes, there are.' },
-    { words: ['Are', 'there', 'any', 'oceans'], question: 'Yes, there are.' },
+    { words: ['Are', 'there', 'any', 'snorkels'], question: "No, there aren't." },
     { words: ['Are', 'there', 'any', 'balls'], question: "No, there aren't." },
     { words: ['Are', 'there', 'any', 'swimsuits'], question: "No, there aren't." },
   ],
