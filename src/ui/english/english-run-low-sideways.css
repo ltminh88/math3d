@@ -6,38 +6,6 @@
    Each property is declared once per frame range. */
 @media (max-height: 345px) and (orientation: landscape) {
   .english-panel--asking .english-widget {
-    display: grid;
-    grid-template-columns: 170px minmax(0, 1fr);
-    align-items: start;
-    gap: 4px 10px;
-  }
-  .english-panel--asking .english-widget__body {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-  }
-  .english-panel--asking .english-gloss {
-    grid-column: 2;
-  }
-  .english-panel--asking .english-run .english-widget[data-kind] .english-cue {
-    display: block;
-  }
-  .english-panel--asking .english-run .english-widget[data-kind] .english-listen {
-    display: inline-flex;
-    min-height: 44px;
-  }
-  .english-panel--asking .english-widget[data-kind="read-and-answer"] .english-choice {
-    overflow-wrap: normal;
-    word-break: keep-all;
-  }
-  .english-panel--asking .english-run:has(.english-next:not([hidden])) .english-cue,
-  .english-panel--asking .english-run:has(.english-next:not([hidden])) .english-listen,
-  .english-panel--asking .english-run:has(.english-next:not([hidden])) .english-check {
-    display: none;
-  }
-}
-
-@media (max-height: 345px) and (orientation: landscape) {
-  .english-panel--asking .english-widget {
     gap: 4px 8px;
   }
   .english-panel--asking .english-cue {
@@ -87,21 +55,8 @@
   .english-panel--asking .english-run .english-check {
     min-height: 44px;
   }
-  .english-panel--asking .english-widget[data-kind="case-pair"] .english-cp-big {
-    font-size: 36px;
-  }
-  .english-panel--asking .english-widget[data-kind="case-pair"] .english-cp-option {
-    min-height: 44px;
-  }
-  .english-panel--asking .english-widget[data-kind="number-pictures"] .english-np-line {
-    font-size: 14px;
-    line-height: 1.25;
-  }
   .english-panel--asking .english-widget[data-kind="same-initial-sound"] .english-choice {
     min-height: 48px;
-  }
-  .english-panel--asking .english-widget[data-kind="value-check"] .english-vc-scene {
-    min-height: 64px;
   }
   .english-panel--asking .english-pair-column .english-picture-choice {
     font-size: 32px;
@@ -114,22 +69,6 @@
   .english-panel--asking .english-prompt--picture .english-picture-emoji {
     width: 52px;
     font-size: 52px;
-  }
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="place-sticker"]
-    .english-ps-sticker,
-  .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] .english-ps-place,
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="color-by-text"]
-    .english-cbt-swatch,
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="color-by-text"]
-    .english-cbt-object {
-    min-height: 44px;
-    padding: 1px;
   }
   .english-panel--asking
     .english-run
@@ -155,35 +94,8 @@
     img {
     width: 40px;
   }
-  .english-panel--asking .english-run .english-widget[data-kind="value-check"] .english-vc-scene {
-    height: 48px;
-  }
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="value-check"]
-    .english-vc-sentence {
-    font-size: 16px;
-  }
-  .english-panel--asking .english-run .english-widget[data-kind="value-check"] .english-choice {
-    min-height: 44px;
-  }
   .english-panel--asking .english-run .english-np-pictures .english-np-picture {
     min-height: 56px;
-  }
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="place-sticker"]
-    :is(.english-ps-place, .english-ps-sticker)
-    :is(.english-picture-emoji, .english-picture-img) {
-    font-size: 24px;
-    width: 24px;
-  }
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="color-by-text"]
-    :is(.english-cbt-swatches, .english-cbt-objects) {
-    gap: 4px;
-    margin-bottom: 0;
   }
   .english-panel--asking .english-run .english-widget[data-kind="fill-pattern"] {
     gap: 2px;
@@ -191,64 +103,9 @@
   .english-panel--asking .english-run .english-widget[data-kind="fill-pattern"] .english-question {
     font-size: 15px;
   }
-  .english-panel--asking .english-run .english-widget[data-kind="color-by-text"] {
-    gap: 2px;
-  }
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="place-sticker"]
-    :is(.english-ps-tray .english-ps-sticker, .english-ps-scene .english-ps-place) {
-    min-height: 44px;
-  }
   .english-panel--asking .english-run .english-widget[data-kind="fill-pattern"] .english-gloss {
     font-size: 13px;
     line-height: 1.15;
-  }
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="place-sticker"]
-    .english-ps-command,
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="color-by-text"]
-    .english-cbt-command {
-    font-size: 14px;
-    margin-bottom: 0;
-  }
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="color-by-text"]
-    .english-cbt-sentence {
-    font-size: 14px;
-    margin-bottom: 0;
-  }
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="color-by-text"]
-    :is(.english-cbt-palette, .english-cbt-scene) {
-    gap: 2px;
-    margin-bottom: 0;
-  }
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="color-by-text"]
-    :is(.english-cbt-swatch, .english-cbt-object) {
-    min-height: 44px;
-    padding: 1px;
-  }
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="color-by-text"]
-    :is(.english-picture-emoji, .english-picture-img) {
-    font-size: 24px;
-    width: 24px;
-  }
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="place-sticker"]
-    :is(.english-ps-tray, .english-ps-scene) {
-    gap: 2px;
-    margin-bottom: 0;
   }
   .english-panel--asking .english-run {
     padding: 4px 8px;
@@ -269,57 +126,52 @@
   .english-panel--asking .english-run .english-widget.english-spell {
     gap: 1px;
   }
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="color-by-text"]
-    .english-cbt-status,
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="place-sticker"]
-    .english-ps-status {
+}
+@media (max-height: 345px) and (orientation: landscape) {
+  .english-panel--asking .english-widget:not([data-kind="true-false"]) {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: start;
+    gap: 4px 10px;
+  }
+  .english-panel--asking .english-widget__body {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .english-panel--asking .english-gloss {
+    grid-column: 2;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind] .english-cue {
     display: block;
-    font-size: 13px;
-    line-height: 1.1;
-    margin: 0;
   }
-}
-@media (max-height: 520px) and (orientation: landscape) {
-  .english-panel--asking
-    .english-run
-    .english-widget:is([data-kind="color-by-text"], [data-kind="place-sticker"])
-    .english-gloss {
-    line-height: 1;
-    margin: 0;
+  .english-panel--asking .english-run .english-widget[data-kind] .english-listen {
+    display: inline-flex;
+    min-height: 44px;
   }
-  .english-panel--asking
-    .english-run
-    .english-widget:is([data-kind="color-by-text"], [data-kind="place-sticker"]) {
-    gap: 2px 12px;
+  .english-panel--asking .english-widget[data-kind="read-and-answer"] .english-choice {
+    overflow-wrap: normal;
+    word-break: keep-all;
   }
-  .english-panel--asking
-    .english-run
-    .english-widget:is([data-kind="color-by-text"], [data-kind="place-sticker"]):has(
-      .english-gloss:not([hidden])
-    )
-    :is(.english-cbt-swatch, .english-cbt-object, .english-ps-sticker, .english-ps-place) {
-    min-height: 64px;
+  .english-panel--asking .english-pair-column {
+    gap: 4px;
   }
-}
-@media (max-width: 639px) and (max-height: 345px) and (orientation: landscape) {
-  .english-panel--asking
-    .english-run
-    .english-widget:is([data-kind="color-by-text"], [data-kind="place-sticker"])
-    :is(.english-cbt-swatch, .english-cbt-object, .english-ps-sticker, .english-ps-place) {
-    min-height: 64px;
+  .english-panel--asking .english-pair-column .kit-button {
+    min-height: 44px;
+    font-size: 14px;
   }
-}
-@media (max-height: 380px) and (orientation: landscape) {
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="place-sticker"]
-    :is(.english-ps-place, .english-ps-sticker)
-    :is(.english-picture-emoji, .english-picture-img) {
-    font-size: 24px;
-    width: 24px;
+  .english-panel--asking .english-bank .english-tile {
+    min-height: 44px;
+  }
+  .english-panel--asking .english-np-pictures .english-np-picture {
+    min-height: 56px;
+  }
+  .english-panel--asking .english-np-line {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .english-panel--asking .english-run:has(.english-next:not([hidden])) .english-cue,
+  .english-panel--asking .english-run:has(.english-next:not([hidden])) .english-listen,
+  .english-panel--asking .english-run:has(.english-next:not([hidden])) .english-check {
+    display: none;
   }
 }

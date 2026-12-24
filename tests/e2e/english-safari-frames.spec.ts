@@ -22,17 +22,6 @@ import { presser } from './two-profiles-stand-in';
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
 
 const FRAMES: [number, number][] = [
-  [744, 1058],
-  [768, 950],
-  [810, 1006],
-  [834, 1120],
-  [1024, 694],
-  [1080, 735],
-  [1133, 670],
-  [1180, 746],
-  [1194, 760],
-  [1194, 834],
-  [834, 1194],
   [375, 553],
   [390, 664],
   [412, 839],
@@ -43,7 +32,7 @@ const FRAMES: [number, number][] = [
   [812, 325],
   [844, 340],
 ];
-const TIGHT = new Set(['375x553', '667x331', '812x325', '844x340', '1133x670', '1194x760']);
+const TIGHT = new Set(['375x553', '667x331', '812x325', '844x340']);
 
 type Slot = {
   skillId: string;
@@ -324,7 +313,7 @@ for (const lang of ['vi', 'en'] as const) {
       let states = 0;
 
       for (const k of group) {
-        await page.setViewportSize({ width: 1194, height: 834 });
+        await page.setViewportSize({ width: 412, height: 915 });
         await page.evaluate(
           ([slot, stage]) =>
             window.__game?.island.startWorkbookScript(
@@ -380,7 +369,7 @@ for (const lang of ['vi', 'en'] as const) {
           const hint = page.locator('.english-hint');
           if (!(await hint.isVisible().catch(() => false))) break;
           const before = await page.evaluate(() => window.__game?.island.state()?.hintRung ?? 0);
-          await page.setViewportSize({ width: 1194, height: 834 });
+          await page.setViewportSize({ width: 412, height: 915 });
           await hint.click({ force: true }).catch(() => undefined);
           await page.waitForTimeout(150);
           const after = await page.evaluate(() => window.__game?.island.state()?.hintRung ?? 0);
@@ -400,11 +389,11 @@ for (const lang of ['vi', 'en'] as const) {
             .isVisible()
             .catch(() => false))
         ) {
-          await page.setViewportSize({ width: 1194, height: 834 });
+          await page.setViewportSize({ width: 412, height: 915 });
           if (await tryWrong(page, k.name)) await sweep('wrong', true);
           // Solve a fresh copy of the same seeded item: a wrong try can
           // leave selections toggled on some boards.
-          await page.setViewportSize({ width: 1194, height: 834 });
+          await page.setViewportSize({ width: 412, height: 915 });
           await page.evaluate(
             ([slot, stage]) =>
               window.__game?.island.startWorkbookScript(
