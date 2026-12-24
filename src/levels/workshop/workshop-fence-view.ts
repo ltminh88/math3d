@@ -10,6 +10,7 @@ import {
   outlinePolygon,
   type Pt,
   shapeOutline,
+  sideLabel,
   svgEl,
   svgRoot,
 } from './workshop-shape-svg';
@@ -73,7 +74,7 @@ export function createFenceView(scene: GeoScene, ws: WorkshopStrings): FenceView
         go();
       });
     }
-    g.append(label(fenceLabelPoint(scene, outline, i), text));
+    g.append(sideLabel(outline, i, text, fenceLabelPoint(scene, outline, i)));
     sides.push(g);
     svg.append(g);
   });
@@ -83,7 +84,11 @@ export function createFenceView(scene: GeoScene, ws: WorkshopStrings): FenceView
     const mid = (bl[0] + br[0]) / 2;
     svg.append(
       svgEl('rect', { x: mid - 14, y: bl[1] - 4, width: 28, height: 8, class: 'ws-gate' }),
-      label([mid, bl[1] - 16], ws('gate', { g: scene.gate }), 'ws-label ws-label--small'),
+      label(
+        [mid, bl[1] - 16],
+        ws('gate', { g: scene.gate }),
+        'ws-label ws-label--small ws-gate-label',
+      ),
     );
   }
 

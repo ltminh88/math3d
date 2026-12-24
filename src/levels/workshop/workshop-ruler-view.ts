@@ -47,7 +47,13 @@ export function createRulerView(
     }),
   );
   if ((scene.toMm - scene.fromMm) * MM > itemName.length * 7)
-    svg.append(label([x((scene.fromMm + scene.toMm) / 2), 30], itemName, 'ws-label ws-label--on'));
+    svg.append(
+      label(
+        [x((scene.fromMm + scene.toMm) / 2), 30],
+        itemName,
+        'ws-label ws-label--on ws-ruler-item',
+      ),
+    );
   svg.append(
     svgEl('rect', { x: 4, y: TOP, width: width - 8, height: 54, rx: 6, class: 'ws-ruler' }),
   );
@@ -61,9 +67,17 @@ export function createRulerView(
     d += `M${x(mm)},${TOP}v${len}`;
   }
   svg.append(svgEl('path', { d, class: 'ws-ticks' }));
+  const edgeLeft = new Set(ends.map((end) => Math.floor(end / 10)));
+  const edgeRight = new Set(ends.map((end) => Math.floor(end / 10) + 1));
   for (let cm = 0; cm <= scene.maxCm; cm++)
-    svg.append(label([x(cm * 10), TOP + 34], String(cm), 'ws-label ws-label--ruler'));
-  svg.append(label([width - 18, TOP + 34], 'cm', 'ws-label ws-label--small'));
+    svg.append(
+      label(
+        [x(cm * 10), TOP + 34],
+        String(cm),
+        `ws-label ws-label--ruler ws-ruler-cm${edgeLeft.has(cm) ? ' ws-ruler-cm--edge-left' : ''}${edgeRight.has(cm) ? ' ws-ruler-cm--edge-right' : ''}`,
+      ),
+    );
+  svg.append(label([width - 18, TOP + 34], 'cm', 'ws-label ws-label--small ws-ruler-unit'));
   ends.forEach((end, index) => {
     const cm = Math.floor(end / 10);
     const top = ZOOM_TOP + index * ZOOM_STEP;

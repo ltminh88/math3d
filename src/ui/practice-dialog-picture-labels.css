@@ -1,0 +1,35 @@
+/* Practice pictures in the fullest state a child can reach on a phone: a
+   wrong answer with every hint open. Label sizes come from --readable
+   (dialog-scene-phone*.css); here the picture only keeps a least height
+   and lets grown labels spill into the empty room around the drawing. */
+@media (max-height: 430px), (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
+  #dialog-content:has(.daily-scene > .dialog-scene):has(.feedback:not(:empty)):has(
+    .daily-hint-area:not([hidden])
+  ) {
+    --picture-least: 19dvh;
+  }
+  #dialog-content:has(.daily-scene > .dialog-scene):has(.feedback:not(:empty)):has(
+      .daily-hint-area:not([hidden])
+    )
+    .daily-scene
+    svg {
+    overflow: visible;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    .ws-balance-caption {
+    transform: translate(calc(var(--grow) * -3), calc(var(--grow) * 0.5));
+    paint-order: stroke;
+    stroke: var(--paper);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+}
+
+@media (max-height: 430px) {
+  #dialog-content:has(.daily-scene > .dialog-scene):has(.feedback:not(:empty)):has(
+    .daily-hint-area:not([hidden])
+  ) {
+    --picture-least: min(32.5dvh, var(--picture-height-per-width, 1) * 40vw);
+  }
+}
