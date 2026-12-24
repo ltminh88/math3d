@@ -118,8 +118,8 @@ export function sideLabelPoint(outline: ShapeOutline, i: number): Pt {
   return [(a[0] + b[0]) / 2 + nx * out, (a[1] + b[1]) / 2 + ny * out];
 }
 
-/** A side label carrying its outward normal, so a phone sheet can push it
- * further from the side by transform without moving any coordinate. */
+/** A side label carrying its outward normal, so a sheet can push it further from the side
+ * as its letters grow, without moving any coordinate. */
 export function sideLabel(
   outline: ShapeOutline,
   i: number,

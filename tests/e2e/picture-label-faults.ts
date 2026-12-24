@@ -1,7 +1,7 @@
 // Picture-label faults measured in the page: a label cut by the picture's
 // edge, two labels closer than 3 px, or a label lying on a drawn stroke.
-// Serialized into the page by the picture-text spec, so it stays
-// self-contained. The clock hands crossing numerals and the workshop's
+// Serialized into the page by the two picture-labels specs, so both functions
+// stay self-contained. The clock hands crossing numerals and the workshop's
 // transparent side hit areas are not faults.
 export interface PictureLabelFaults {
   picLabelOverlaps: number;
@@ -11,6 +11,23 @@ export interface PictureLabelFaults {
   picLabelCharOverlaps: number;
   picLabelBelowMain: number;
   picLabelSample: string;
+}
+
+/**
+ * Gives the pictures of a level's panel the size the game gives them just before the next paint.
+ * Only for a sweep that measures many states inside one task, where that moment never comes; that
+ * the game does it by itself is looked at on its own.
+ */
+export function sizePictureLabelsInPage(level: string): void {
+  for (const svg of document.querySelectorAll<SVGSVGElement>(`.${level}-panel svg`)) {
+    const { width, height } = svg.getBoundingClientRect();
+    const box = svg.viewBox?.baseVal;
+    if (width && height && box?.width && box.height)
+      svg.style.setProperty(
+        '--readable',
+        `${10 / Math.min(width / box.width, height / box.height)}px`,
+      );
+  }
 }
 
 export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
@@ -27,18 +44,6 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
     picLabelSample: '',
   };
   if (!panel) return out;
-  // --readable follows the picture through a ResizeObserver, which
-  // reports before paint; this sweep measures inside one task, so set
-  // the same value here first.
-  for (const svg of panel.querySelectorAll('svg')) {
-    const r = svg.getBoundingClientRect();
-    const vb = (svg as SVGSVGElement).viewBox?.baseVal;
-    if (r.width && r.height && vb?.width && vb.height)
-      (svg as SVGSVGElement).style.setProperty(
-        '--readable',
-        `${10 / Math.min(r.width / vb.width, r.height / vb.height)}px`,
-      );
-  }
   const samples: string[] = [];
   const note = (kind: string, text: string) => {
     if (samples.length < 4) samples.push(`${kind}:${text.slice(0, 28)}`);

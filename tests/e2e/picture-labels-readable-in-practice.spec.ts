@@ -1,6 +1,11 @@
+// The numbers and words drawn in a practice picture belong to the question, and the picture is
+// smallest when a wrong answer and every hint stand under it. Even then they must be readable, at
+// least 10 px on the screen or the largest clean size a crowded picture allows, and clean: not cut,
+// not on one another, not on a drawn line.
 import { test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
-import { questionStates } from './practice-question-states';
+import { measurePictureLabelsInPage } from './picture-label-faults';
+import { walkPracticeQuestions } from './practice-question-walk';
 import { GRADE3_NAME, openAs } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN' });
@@ -8,6 +13,60 @@ test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
 test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'mobile-pixel', 'frames are set by hand');
 });
+
+interface PictureLabels {
+  /** Smallest number or word in the picture, px; 99 when it has none. */
+  smallest: number;
+  faults: number;
+  sample: string;
+}
+
+/** Measures the picture in the dialog, and only again when it looks different. */
+const LABELS_OF_THE_PICTURE = `(() => {
+  const known = new Map();
+  let last = null;
+  let lastSize = '';
+  return async () => {
+    const picture = document.querySelector('#dialog-content .daily-scene svg');
+    if (!picture) throw new Error('no picture');
+    const { width, height } = picture.getBoundingClientRect();
+    const size = width.toFixed(1) + 'x' + height.toFixed(1);
+    // The labels follow the size of the picture before the next paint: an observer that starts now
+    // hears of it after the picture's own one.
+    if (picture !== last || size !== lastSize)
+      await new Promise((resolve) => {
+        const observer = new ResizeObserver(() => {
+          observer.disconnect();
+          resolve();
+        });
+        observer.observe(document.body);
+      });
+    last = picture;
+    lastSize = size;
+    const key = size + picture.outerHTML;
+    if (!known.has(key)) {
+      const sizes = [...picture.querySelectorAll('text')]
+        .filter((label) => label.textContent.trim())
+        .map((label) => {
+          const drawn = label.getScreenCTM();
+          return parseFloat(getComputedStyle(label).fontSize) * Math.hypot(drawn.a, drawn.b);
+        });
+      const found = (${measurePictureLabelsInPage.toString()})('dialog');
+      known.set(key, {
+        smallest: Math.min(99, ...sizes),
+        faults:
+          found.picLabelOverlaps +
+          found.picLabelClipped +
+          found.picLabelNear +
+          found.picLabelOnStroke +
+          found.picLabelCharOverlaps +
+          found.picLabelBelowMain,
+        sample: found.picLabelSample,
+      });
+    }
+    return known.get(key);
+  };
+})()`;
 
 // Crowded pictures whose labels cap below 10 px to stay clear, with the
 // smallest clean size measured at that frame.
@@ -71,23 +130,23 @@ for (const frame of [
     await openAs(page, GRADE3_NAME);
     await page.evaluate(() => window.__game?.openPracticeItem('time-set-clock', 1, 1));
     await waitDialogSettled(page);
-    const states = await questionStates(page, 'with a picture');
+    const states = await walkPracticeQuestions<PictureLabels>(
+      page,
+      'with a picture',
+      LABELS_OF_THE_PICTURE,
+    );
     expect(states.length).toBeGreaterThan(500);
     const wrong: string[] = [];
     const bySkill = new Map<string, (typeof states)[number]>();
     for (const state of states) {
       const skill = state.name.split(' ')[0] as string;
       const seen = bySkill.get(skill);
-      if (!seen || state.smallestLabel < seen.smallestLabel) bySkill.set(skill, state);
-      if (state.labelFaults)
-        wrong.push(`${state.name}: ${state.labelFaults} label faults ${state.labelSample}`);
+      if (!seen || state.smallest < seen.smallest) bySkill.set(skill, state);
+      if (state.faults) wrong.push(`${state.name}: ${state.faults} label faults ${state.sample}`);
     }
-    for (const state of bySkill.values())
-      if (
-        state.smallestLabel <
-        (CLEAN_MAX[`${frame.width}x${frame.height} ${state.name.split(' ')[0]}`] ?? 9.9)
-      )
-        wrong.push(`${state.name}: smallest label ${state.smallestLabel.toFixed(1)}px`);
+    for (const [skill, state] of bySkill)
+      if (state.smallest < (CLEAN_MAX[`${frame.width}x${frame.height} ${skill}`] ?? 9.9))
+        wrong.push(`${state.name}: smallest label ${state.smallest.toFixed(1)}px`);
     expect([...new Set(wrong.map((w) => w.replace(/step \d+[^:]*/, 'step')))].slice(0, 60)).toEqual(
       [],
     );

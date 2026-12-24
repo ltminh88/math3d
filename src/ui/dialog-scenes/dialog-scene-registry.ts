@@ -69,8 +69,8 @@ export function renderScene(scene: PracticeScene): SVGElement | null {
   if (!renderer) return null;
   // A registered kind means the runtime scene is that kind's full scene object.
   const picture = renderer.render(scene as DialogScene);
-  // The kind rides on the picture so phone sheets can size each drawing's
-  // labels for how densely they stand (a clock face against a ruler).
+  // The kind rides on the picture so the sheets can size each drawing's labels for how
+  // densely they stand (a clock face against a ruler).
   picture.classList.add(`dialog-scene--${scene.kind}`);
   return watchReadable(picture as SVGSVGElement);
 }

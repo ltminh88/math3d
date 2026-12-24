@@ -9,7 +9,7 @@ import { test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { measurePanelInPage, sweepSkillLevelInPage } from './level-states-sweep-drive';
 import { openLevel, STEP_CARD_LEVELS } from './phone-sideways-panel-faults';
-import { measurePictureLabelsInPage } from './picture-label-faults';
+import { measurePictureLabelsInPage, sizePictureLabelsInPage } from './picture-label-faults';
 
 test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
 test.beforeEach(({ page: _page }, info) => {
@@ -96,6 +96,38 @@ const CLEAN_MAX: Record<string, number> = {
   '667x375 table-sums': 7.2,
 };
 
+// The sweep below sizes the labels itself, because it never lets the page paint. So this one asks
+// the game: whichever picture a level draws, by whatever way, must know how small it stands.
+for (const level of STEP_CARD_LEVELS)
+  test(`${level}: every picture with words in it knows how small it is drawn`, async ({ page }) => {
+    await openLevel(page, level, 'vi');
+    await page.setViewportSize({ width: 375, height: 553 });
+    const { looked, unaware } = await page.evaluate(async (id) => {
+      const sweep = window.__levelSweep;
+      if (!sweep) throw new Error('no questions to choose from');
+      const seen: string[] = [];
+      const wrong: string[] = [];
+      for (const skill of sweep.skills) {
+        sweep.present(skill, 1, 2);
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        for (const svg of document.querySelectorAll<SVGSVGElement>(`.${id}-panel svg`)) {
+          if (!svg.checkVisibility() || !svg.querySelector('text')) continue;
+          seen.push(skill);
+          const { width, height } = svg.getBoundingClientRect();
+          const box = svg.viewBox.baseVal;
+          const needed = 10 / Math.min(width / box.width, height / box.height);
+          const given = Number.parseFloat(svg.style.getPropertyValue('--readable'));
+          if (!(Math.abs(given / needed - 1) < 0.03))
+            wrong.push(`${skill}: ${given} where ${needed.toFixed(1)} is needed`);
+        }
+      }
+      return { looked: seen.length, unaware: wrong };
+    }, level);
+    // The cave asks in words and the valley's shapes stand on its board.
+    if (level !== 'cave' && level !== 'valley') expect(looked).toBeGreaterThan(1);
+    expect(unaware).toEqual([]);
+  });
+
 for (const level of STEP_CARD_LEVELS)
   test(`${level}: picture labels stay readable and clear on a phone`, async ({ page }) => {
     const wrong: string[] = [];
@@ -107,7 +139,13 @@ for (const level of STEP_CARD_LEVELS)
           level,
           tiers: [1, 2, 3],
           seeds: [1, 2],
-          measureSource: `(level) => ({ ...(${measurePanelInPage.toString()})(level), ...(${measurePictureLabelsInPage.toString()})(level) })`,
+          measureSource: `(level) => {
+            (${sizePictureLabelsInPage.toString()})(level);
+            return {
+              ...(${measurePanelInPage.toString()})(level),
+              ...(${measurePictureLabelsInPage.toString()})(level),
+            };
+          }`,
         });
         expect(states.length, 'states looked at').toBeGreaterThan(100);
         type Seen = {
