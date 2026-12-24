@@ -102,4 +102,3 @@ export function isEnglishSkillPlannable(skillId: EnglishSkillId): boolean {
   if (!kindsForSkill(skillId).every((k) => NEW_KINDS.includes(k))) return true;
   return mappedTraceSkills().has(skillId) || mappedNewKindSkills().has(skillId);
 }
-

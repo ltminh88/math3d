@@ -7,8 +7,8 @@
 // stubs owned by 3A/3B — the planner never yields them until their stage
 // maps are filled, so the stubs are unreachable in a run.
 import type { Rng } from '../../learning/seeded-rng';
-import { EXTRA_KIND_ITEM_KIND, type ExtraKind } from '../content/extra-kinds-by-stage';
 import type { SkillTier } from '../../learning/skill-tiers';
+import { EXTRA_KIND_ITEM_KIND, type ExtraKind } from '../content/extra-kinds-by-stage';
 import type {
   EnglishItem,
   EnglishItemKind,
@@ -18,8 +18,8 @@ import type {
 } from '../english-types';
 import { kindsForSkill } from './item-planner';
 import { casePairItem } from './items/case-pair-item';
-import { extraKindItem } from './items/extra-kind-items';
 import { colorByTextItem } from './items/color-by-text-item';
+import { extraKindItem } from './items/extra-kind-items';
 import { fillPatternItem } from './items/fill-pattern-item';
 import { initialSoundItem } from './items/initial-sound-item';
 import { CONFUSABLE_LETTER, poolFor } from './items/item-shared';

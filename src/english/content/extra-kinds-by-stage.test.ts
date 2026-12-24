@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ENGLISH_BOOKS } from '../english-books';
 import { kindsForSkill } from '../engine/kinds-for-skill';
+import { ENGLISH_BOOKS } from '../english-books';
 import { extraKindsForUnit } from './extra-kinds-by-stage';
 
 const cec = ENGLISH_BOOKS.cec;
@@ -30,12 +30,8 @@ describe('extraKindsForUnit', () => {
   });
 
   it('case-pair rides the letters skill at letter and recog stages', () => {
-    expect(extraKindsForUnit('cec', cec.unitForStage(10))['en-letters-a-d']).toContain(
-      'case-pair',
-    );
-    expect(extraKindsForUnit('cec', cec.unitForStage(14))['en-letters-e-h']).toContain(
-      'case-pair',
-    );
+    expect(extraKindsForUnit('cec', cec.unitForStage(10))['en-letters-a-d']).toContain('case-pair');
+    expect(extraKindsForUnit('cec', cec.unitForStage(14))['en-letters-e-h']).toContain('case-pair');
   });
 
   it('LOOK Từ mới stages get spell-letters and true-false on the words skill', () => {
