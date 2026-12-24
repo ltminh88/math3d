@@ -1,5 +1,22 @@
 # Project changelog
 
+## 2026-12-24 — The Valley's stone blocks can be read
+
+- "Choose all the cubes" drew its four blocks to one scale, so a cube of 1 cm beside a box of 9 cm
+  was a few pixels wide and lay under its own lengths. Now every block is large enough to see, and
+  the lengths written beside it say how large it is.
+- The three lengths stand outside the edges they belong to. On iPads, and on phones held upright
+  from 360 × 640 up, none lies on another or on the letter of a block, turned or not. On lower
+  phones they may touch by a few pixels.
+- The two turn buttons turn every block where it stands. They used to turn the whole board, which
+  shrank it and pushed the blocks together.
+- The blocks are of blue stone. They had nearly the colour of the board. The six faces of a lifted
+  block and a block that was chosen show their colours, which had come out nearly white.
+- The board takes its place as soon as a question, a hint or a remark is there. It used to jump a
+  third of a second later.
+- On an iPhone SE in Safari the question card covered two of the four blocks. The letters to choose
+  from now share one row there, in the Market and the Number Fort as well.
+
 ## 2026-12-24 — The field's hints follow the plot
 
 - A plot that is turned while a hint is open takes the hint with it. "There are 3 rows of 8" stood

@@ -25,7 +25,7 @@ export function listenValleyKeys(
       controller.hint();
       event.preventDefault();
     } else if (key === 'r' || key === 'R') {
-      controller.board.camera.rotate(event.shiftKey ? -1 : 1);
+      controller.board.turn(event.shiftKey ? -1 : 1);
       event.preventDefault();
     } else if (ARROWS.has(key)) {
       const buttons = controller.board.labels.buttons().filter((b) => !b.disabled);

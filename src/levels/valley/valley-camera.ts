@@ -98,6 +98,14 @@ export class ValleyCamera {
     this.apply();
   }
 
+  /** Back to the view from the front, the short way round (every round starts there). */
+  straighten(): void {
+    this.turn -= Math.round(this.turnGoal / (Math.PI * 2)) * Math.PI * 2;
+    this.turnGoal = 0;
+    if (this.reducedMotion) this.turn = 0;
+    this.apply();
+  }
+
   update(dt: number): void {
     if (this.settled) return;
     this.turn = ease(this.turn, this.turnGoal, dt);
