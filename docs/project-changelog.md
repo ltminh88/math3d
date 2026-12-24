@@ -3,9 +3,12 @@
 ## 2026-12-24 — Sums stay whole wherever a level writes a sentence
 
 - A sum, a number with its unit and a unit written with hyphens stand on one line in the remarks,
-  hints, stories and questions of all levels, in the challenge rounds and in the practice dialog.
-  Only the question cards did so before. In a narrow column "2 849 −" stood over "2 217", which reads
-  as two numbers, and "xăng-ti-" over "mét", which reads as metres.
+  hints, stories and questions of all levels, in the challenge rounds, in the practice dialog and in
+  the hints of the bridge quiz. Only the question cards did so before. In a narrow column "2 849 −"
+  stood over "2 217", which reads as two numbers, and "xăng-ti-" over "mét", which reads as metres.
+- A sum longer than its line breaks at a sign and not between a number and its unit; only the lowest
+  phones held sideways still break it where they must. "Vuông" stays with its unit as well: without
+  it an area reads as a length.
 
 ## 2026-12-23 — The walking world on phones held sideways
 

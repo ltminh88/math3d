@@ -13,7 +13,7 @@ import { dailyQuizHintHtml } from './daily-quiz-hint-html';
 import { gameState } from './game-state';
 import { byId } from './icons';
 import { setExpressionText } from './kit/expression-spans';
-import { lockHintButton } from './quiz-answer';
+import { lockHintButton, showHintHtml } from './quiz-answer';
 import { quizBodyHtml } from './quiz-dialog-templates';
 
 export interface DailyQuizCallbacks {
@@ -71,7 +71,7 @@ export function mountQuizItem(
   const renderHint = () => {
     const area = byId('hint-area');
     area.hidden = false;
-    area.innerHTML = dailyQuizHintHtml(question, hintLevel);
+    showHintHtml(area, dailyQuizHintHtml(question, hintLevel));
     if (hintExhausted(question, hintLevel, 3)) lockHintButton();
   };
   const feedback = (text: string, tone: 'success' | 'gentle') => {

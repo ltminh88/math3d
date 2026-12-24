@@ -19,7 +19,11 @@
 // clock reading in prose ("7 giờ 30 phút") stays plain text.
 //
 // A word with hyphens is one piece as well, with the number before it: a line
-// may break after a hyphen, and "6 xăng-ti-" over "mét" reads as metres.
+// may break after a hyphen, and "6 xăng-ti-" over "mét" reads as metres. The
+// "vuông" of a square unit belongs to it: without it the area is a length.
+//
+// A sum may be longer than its line ("1 m = 10 dm = 100 cm = 1 000 mm"). Each
+// number in it is a piece with its unit, so the line breaks at a sign then.
 import './expression-spans.css';
 
 export interface TextPart {
@@ -40,9 +44,10 @@ const OPERAND = String.raw`\(?(?:${TIME}|${NUMBER}|[☐□…])(?: ?(?:${UNIT}|$
 const SUM = String.raw`${OPERAND}(?: (?:[+\-−×÷:☐<>]) ${OPERAND}| ?= ?${OPERAND})+`;
 // A short number with its unit stays together too.
 const WITH_UNIT = `${NUMBER} ?${UNIT}`;
-const HYPHENATED = String.raw`(?:${NUMBER} )?\p{L}+(?:-\p{L}+)+`;
+const HYPHENATED = String.raw`(?:${NUMBER} )?\p{L}+(?:-\p{L}+)+(?: vuông(?![\p{L}]))?`;
 const EXPRESSION = new RegExp(`${SUM}|${TIME}|${WITH_UNIT}|${HYPHENATED}`, 'gu');
 const TRAILING_PUNCT = /^[.,?!;:]/;
+const MEASURE = new RegExp(String.raw`(\(?${NUMBER} ?${UNIT}\)?[.,?!;:]?)`, 'gu');
 
 /** The text as plain runs and expression runs, in order, nothing lost. */
 export function splitExpressions(text: string): TextPart[] {
@@ -58,6 +63,16 @@ export function splitExpressions(text: string): TextPart[] {
   }
   if (at < text.length) parts.push({ text: text.slice(at), expr: false });
   return parts;
+}
+
+/** One expression on one line; one longer than the line keeps its numbers and units together. */
+function pieceOf(text: string, doc: Document): HTMLElement {
+  const span = doc.createElement('span');
+  span.className = 'kit-expr';
+  const runs = text.split(MEASURE);
+  if (runs.length === 1 || runs[1] === text) span.textContent = text;
+  else for (const [i, run] of runs.entries()) if (run) span.append(i % 2 ? pieceOf(run, doc) : run);
+  return span;
 }
 
 /**
@@ -81,9 +96,6 @@ export function setExpressionText(
       host.append(before + part.text);
       continue;
     }
-    const span = doc.createElement('span');
-    span.className = 'kit-expr';
-    span.textContent = part.text;
-    host.append(span);
+    host.append(pieceOf(part.text, doc));
   }
 }

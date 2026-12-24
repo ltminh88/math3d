@@ -44,9 +44,19 @@ export function renderHint(): void {
     area.replaceChildren(p);
     return;
   }
-  area.innerHTML = translateLongText(
-    `<p>${hintText(question, gameState.hintLevel)}</p>${hintStoneGroupsHtml(question)}`,
+  showHintHtml(
+    area,
+    translateLongText(
+      `<p>${hintText(question, gameState.hintLevel)}</p>${hintStoneGroupsHtml(question)}`,
+    ),
   );
+}
+
+/** A hint sentence with the stones under it; its sums stay whole like those of the remark. */
+export function showHintHtml(area: HTMLElement, html: string): void {
+  area.innerHTML = html;
+  const line = area.querySelector?.('p');
+  if (line) setExpressionText(line, line.textContent ?? '');
 }
 
 export function lockHintButton(): void {

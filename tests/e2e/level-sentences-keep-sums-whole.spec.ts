@@ -57,9 +57,13 @@ function brokenPiecesInPage(level: string): SweepMeasure {
         letters.push(letter.getBoundingClientRect());
       }
     }
-    const style = getComputedStyle(line);
+    // On phones the question of a step runs on in the line of its row: an inline element has no
+    // width of its own, so the room is that of the box around it.
+    let box: HTMLElement = line;
+    while (getComputedStyle(box).display === 'inline') box = box.parentElement as HTMLElement;
+    const style = getComputedStyle(box);
     const room =
-      line.clientWidth -
+      box.clientWidth -
       Number.parseFloat(style.paddingLeft) -
       Number.parseFloat(style.paddingRight);
     for (const { 0: piece, index } of (line.textContent ?? '').matchAll(PIECE)) {
@@ -126,20 +130,22 @@ const leave = async (page: Page) => {
   await expect.poll(() => page.evaluate(() => window.__game?.levelRunning())).toBe(false);
 };
 
+// Six stages take a while to walk, so every screen has a test of its own.
 for (const level of ['city', 'tower'])
-  test(`${level}: no sum and no unit breaks over two lines`, async ({ page }) => {
-    await openLevel(page, level, 'vi');
-    await leave(page);
-    const states = await walkPlainLevel(
+  for (const frame of NARROW[level] ?? [])
+    test(`${level}, ${frame.join('x')}: no sum and no unit breaks over two lines`, async ({
       page,
-      level,
-      NARROW[level] ?? [],
-      enter,
-      leave,
-      brokenPiecesInPage.toString(),
-    );
-    expect(states.reduce((sum, { pic }) => sum + pic, 0)).toBeGreaterThan(20);
-    expect([
-      ...new Set(states.filter(({ sample }) => sample).map((s) => `${s.frame} ${at(s)}`)),
-    ]).toEqual([]);
-  });
+    }) => {
+      await openLevel(page, level, 'vi');
+      await leave(page);
+      const states = await walkPlainLevel(
+        page,
+        level,
+        [frame],
+        enter,
+        leave,
+        brokenPiecesInPage.toString(),
+      );
+      expect(states.reduce((sum, { pic }) => sum + pic, 0)).toBeGreaterThan(20);
+      expect([...new Set(states.filter(({ sample }) => sample).map(at))]).toEqual([]);
+    });
