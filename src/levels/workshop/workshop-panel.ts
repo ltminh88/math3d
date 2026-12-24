@@ -55,7 +55,6 @@ export class WorkshopPanel {
     this.hint.addEventListener('click', handlers.onHint);
     this.next.addEventListener('click', handlers.onNext);
     this.hintArea.hidden = true;
-    this.hintArea.setAttribute('aria-live', 'polite');
     this.title.id = 'workshop-station';
     this.panel.setAttribute('aria-labelledby', this.title.id);
     const actions = el('div', 'workshop-actions');
