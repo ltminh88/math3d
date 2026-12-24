@@ -4,7 +4,9 @@
 
 - In a question of several steps the answers of the next step often stand where the last ones did.
   A child who tapped the right answer twice in a row answered the next step without having read it.
-  New answers take no tap for the first 0.4 seconds now, in the levels and in the practice dialog.
+  For 0.4 seconds another tap on the same place counts for nothing now, in the levels and in the
+  practice dialog. Every other button answers at once, so a number typed without a pause is kept
+  whole.
 
 ## 2026-12-24 — The Valley's question stands beside the board on low iPads and laptops
 
