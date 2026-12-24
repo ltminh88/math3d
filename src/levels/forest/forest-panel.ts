@@ -5,6 +5,7 @@ import { tc } from '../../i18n/common-strings';
 import { setExpressionText } from '../../ui/kit/expression-spans';
 import { createNumberPad, type NumberPad } from '../../ui/kit/number-pad';
 import { isCoarsePointer } from '../../ui/pointer-kind';
+import { appendRewardPop } from '../shared/reward-pop';
 import type { ForestRound } from './forest-round-flow';
 import type { RoundTexts } from './forest-round-texts';
 import type { ForestStrings } from './forest-strings';
@@ -156,8 +157,7 @@ export class ForestPanel {
 
   /** A short "+10 XP" pop above the panel (recovered `.reward-pop`). */
   popReward(text: string, signal: AbortSignal): void {
-    const pop = el('span', 'reward-pop', text);
-    this.panel.append(pop);
+    const pop = appendRewardPop(this.panel, text);
     const timer = window.setTimeout(() => pop.remove(), 1300);
     signal.addEventListener('abort', () => window.clearTimeout(timer), { once: true });
   }

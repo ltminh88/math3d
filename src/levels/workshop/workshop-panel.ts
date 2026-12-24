@@ -4,6 +4,7 @@
 // reward-pop.
 import { tc } from '../../i18n/common-strings';
 import { setExpressionText } from '../../ui/kit/expression-spans';
+import { appendRewardPop } from '../shared/reward-pop';
 import type { WorkshopStation } from './workshop-stations';
 import type { WorkshopStrings } from './workshop-strings';
 
@@ -127,8 +128,7 @@ export class WorkshopPanel {
   }
 
   popReward(text: string, signal: AbortSignal): void {
-    const pop = el('span', 'reward-pop', text);
-    this.panel.append(pop);
+    const pop = appendRewardPop(this.panel, text);
     const timer = window.setTimeout(() => pop.remove(), 1300);
     signal.addEventListener('abort', () => window.clearTimeout(timer), { once: true });
   }
