@@ -11,7 +11,11 @@ import {
   extraTrueFalseColors,
   extraTrueFalseObjects,
 } from '../../content/extra-kinds-by-stage';
-import { casePairConfusable, casePairPrompt } from '../../content/look-wb/look-wb-case-pair';
+import {
+  casePairConfusable,
+  casePairKeyWord,
+  casePairPrompt,
+} from '../../content/look-wb/look-wb-case-pair';
 import type { EnglishBookId, EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
 import { extraLetterFor } from './spell-letters-item';
 import { trueFalsePair } from './true-false-item';
@@ -40,15 +44,15 @@ function extraCasePairItem(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng)
     }
   }
   const choices = shuffle(rng, [letter, ...distractors]);
-  const keyWord =
-    unit.words.find((w) => w.word.startsWith(letter) && !w.word.includes(' '))?.word ?? letter;
   return {
     kind: 'case-pair',
     skillId,
     source: 'own',
     prompt: casePairPrompt(letter),
     letter,
-    keyWord,
+    // The word the board's spoken hint says ("B is for ball."), so the meaning shown
+    // afterwards is that word's and not another word of the stage.
+    keyWord: casePairKeyWord(letter),
     choices,
     answer: choices.indexOf(letter),
   };

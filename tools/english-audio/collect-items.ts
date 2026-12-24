@@ -30,6 +30,7 @@ import { ENGLISH_PATTERN_SENTENCES } from '../../src/english/content/patterns';
 import { ENGLISH_WORD_BANK } from '../../src/english/content/word-bank';
 import type { EnglishPattern } from '../../src/english/english-types';
 import {
+  lentCecSentenceTexts,
   lookListenSentenceTexts,
   lookWorkbookSentenceTexts,
 } from './collect-look-sentence-clip-texts';
@@ -170,9 +171,14 @@ export function collectLookClipTexts(): ClipText[] {
     for (const line of text.lines) push(line, 'sentence');
     for (const question of text.questions) push(question.prompt, 'sentence');
   }
-  // Sentences the items build at play time: bare Look listen sentences and
-  // the LOOK workbook's own text (the workbook reads this map).
-  for (const text of [...lookListenSentenceTexts(), ...lookWorkbookSentenceTexts()]) {
+  // Sentences the items build at play time: bare Look listen sentences,
+  // the LOOK workbook's own text (the workbook reads this map) and what the
+  // workbook kinds say in the CEC stages that borrow them.
+  for (const text of [
+    ...lookListenSentenceTexts(),
+    ...lookWorkbookSentenceTexts(),
+    ...lentCecSentenceTexts(),
+  ]) {
     push(text, 'sentence');
   }
   return texts;

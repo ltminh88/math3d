@@ -4,9 +4,15 @@
 // many seeds. Per item it takes what the run speaks: the "🔊 Nghe" prompt
 // (speakTextFor, when the kind has the button), the per-line speakers
 // (number-pictures story lines, read-and-answer text lines, word-search
-// words) and the built-sentence read-aloud. Reviews and daily practice draw
+// words), the letter pair's spoken hint and the built-sentence read-aloud.
+// The kinds a CEC or LOOK stage borrows are swept like its own. Reviews and daily practice draw
 // the same items from a skill's home unit, so they add no new text.
 
+import {
+  EXTRA_KIND_ITEM_KIND,
+  extraKindsForUnit,
+} from '../../src/english/content/extra-kinds-by-stage';
+import { casePairHint } from '../../src/english/content/look-wb/look-wb-case-pair';
 import { generateItem, type ItemVariant } from '../../src/english/engine/item-generators';
 import { isEnglishSkillPlannable, kindsForSkill } from '../../src/english/engine/item-planner';
 import { lookExOwnSpeakableTexts } from '../../src/english/engine/look-ex-own-item';
@@ -40,6 +46,7 @@ export function speakableTextsOf(item: EnglishItem): string[] {
   if (item.kind === 'read-and-answer') texts.push(...item.text);
   if (item.kind === 'word-search') texts.push(...item.words.map((w) => w.word));
   if (item.kind === 'sentence-builder') texts.push(`${item.cards.join(' ')}.`);
+  if (item.kind === 'case-pair') texts.push(casePairHint(item.letter));
   return texts.filter((t) => t.trim() !== '');
 }
 
@@ -55,9 +62,15 @@ function slotsOf(book: EnglishBookId, stage: number): Slot[] {
       },
     }));
   }
-  return unit.skillIds
-    .filter(isEnglishSkillPlannable)
-    .flatMap((skillId) => kindsForSkill(skillId).map((kind) => ({ skillId, kind, variant: {} })));
+  const lent = extraKindsForUnit(book, unit);
+  return unit.skillIds.filter(isEnglishSkillPlannable).flatMap((skillId): Slot[] => [
+    ...kindsForSkill(skillId).map((kind) => ({ skillId, kind, variant: {} })),
+    ...(lent[skillId] ?? []).map((extraKind) => ({
+      skillId,
+      kind: EXTRA_KIND_ITEM_KIND[extraKind],
+      variant: { extraKind },
+    })),
+  ]);
 }
 
 /** Every distinct (book, text) the run can speak, over `seeds` seeds per slot and tier. */
