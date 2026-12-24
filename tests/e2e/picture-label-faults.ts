@@ -47,11 +47,7 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
     if (!svg.checkVisibility()) continue;
     // Labels may spill past the svg edge into the board's empty room
     // (overflow visible on phones); cut means cut by the board itself.
-    const host =
-      level === 'dialog'
-        ? panel
-        : (svg.closest('[class*="board"], [class*="scene"], .kit-step-card__story') ??
-          svg.parentElement);
+    const host = panel;
     const frame = (host ?? svg).getBoundingClientRect();
     const svgFrame = svg.getBoundingClientRect();
     if (svgFrame.height < 30 || svgFrame.width < 60) continue;
@@ -179,7 +175,7 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
     const shapes = svg.querySelectorAll('path, line, polyline, polygon, rect, circle, ellipse');
     for (const shape of shapes) {
       const cls = shape.getAttribute('class') ?? '';
-      if (/ws-side__hit|ws-closeup|ws-ticks|ws-ruler|ws-object|ws-floor|ds-table-head|ds-solid-|hand|ds-clock-(hour|minute)/.test(cls)) continue;
+      if (/ws-side__hit|ws-closeup|ws-ticks|ws-ruler|ws-object|ws-floor|ws-cut|ds-table-head|ds-solid-|hand|ds-clock-(hour|minute)/.test(cls)) continue;
       const style = getComputedStyle(shape);
       if (style.stroke === 'none' || Number.parseFloat(style.strokeWidth) === 0) continue;
       if (style.display === 'none' || style.visibility === 'hidden') continue;

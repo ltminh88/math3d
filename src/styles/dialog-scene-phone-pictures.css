@@ -51,7 +51,7 @@
   transform: translateX(calc(var(--grow) * 0.6));
 }
 :is(.level-layer, #dialog-content) svg.dialog-scene--place-value .ds-place-head {
-  font-size: max(15px, min(var(--readable, 0px), 22px));
+  font-size: max(15px, min(var(--readable, 0px), 19px));
   transform: translateY(calc(var(--grow) * -0.8));
 }
 :is(.level-layer, #dialog-content) svg.dialog-scene--number-line .ds-jump-label {

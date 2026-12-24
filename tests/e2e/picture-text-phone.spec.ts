@@ -86,7 +86,6 @@ const CLEAN_MAX: Record<string, number> = {
   '667x375 meas-temperature-compare': 7.8,
   '667x375 meas-wp-fence': 9.7,
   '667x375 money-pick-notes': 9.5,
-  '667x375 money-total-notes': 9.7,
   '667x375 num-place-value-1000': 8.8,
   '667x375 num-place-value-10000': 8.8,
   '667x375 num-sequence-1000': 9.7,
