@@ -146,8 +146,8 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
       };
       // Recording "seen" is not an attempt: it runs after the attempt/bug
       // logic for every outcome and touches nothing else (R79 unchanged).
-      if (o.item !== undefined) stat = rememberSeen(stat, itemFingerprint(o.item));
-      if (o.seenFingerprint !== undefined) stat = rememberSeen(stat, o.seenFingerprint);
+      if (o.item !== undefined) stat = rememberSeen(stat, itemFingerprint(o.item), o.factKey);
+      if (o.seenFingerprint !== undefined) stat = rememberSeen(stat, o.seenFingerprint, o.factKey);
 
       entry.box = stat.box;
       entry.seenAt = at;

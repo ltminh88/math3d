@@ -130,8 +130,9 @@ text, voice or speed changed. CEC clips live in `public/english-audio/` with the
 `src/english/content/audio-map.ts`; Look clips in `public/english-audio/look/` with
 the map `src/english/content/look/audio-map-look.ts` (identical texts reuse the CEC
 clip by text hash). Clips are excluded from the service-worker precache
-(`globIgnores: ['english-audio/**']` in `vite.config.ts`) and served through a
-runtime `CacheFirst` cache, so they load lazily and never bloat the app shell.
+(`globIgnores: ['english-audio/**']` in `vite.config.ts`), so they load lazily and
+never bloat the app shell. The runtime `CacheFirst` route for them stores only a clip
+that is fetched whole, not one an `<audio>` element plays in byte ranges.
 Credits: `public/english-audio/AUDIO-CREDITS.md`.
 
 ### Book pack (function emitted at deploy time)

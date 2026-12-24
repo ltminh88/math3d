@@ -4,12 +4,16 @@
 // skill's tier — and draws each round through `draw`. Returns each run's item
 // fingerprints. `seen` per skill is kept like the game keeps it: `generateDraw`
 // is the draw before E2 (ignores it), `freshDraw` the game's draw since E2.
-// Runs without a pack.
+// Runs without a pack; `english-draw-with-book-pack.ts` is the draw with one.
 
 import { englishItemFingerprint } from '../../src/english/engine/english-item-fingerprint';
 import { freshPlannedItem } from '../../src/english/engine/fresh-english-item';
 import { generateItem } from '../../src/english/engine/item-generators';
 import { createItemPlanner, type PlannedRound } from '../../src/english/engine/item-planner';
+import {
+  valueCheckAnswer,
+  valueCheckSceneFingerprint,
+} from '../../src/english/engine/items/value-check-item';
 import { plannerForUnit } from '../../src/english/engine/scripted-planner';
 import type { EnglishBook } from '../../src/english/english-books';
 import type { EnglishBookId, EnglishItem, EnglishUnit } from '../../src/english/english-types';
@@ -26,6 +30,8 @@ import { earlierSkillIds, stageMapSkills, unitForSkill } from '../../src/ui/engl
 import { advanceAttemptsCorrect, REPEAT_SEED, syntheticStats } from './repeat-metrics';
 
 export interface EnglishDrawInput {
+  /** The run this round belongs to, from 1. */
+  readonly runNo: number;
   readonly planned: PlannedRound;
   readonly tier: SkillTier;
   readonly unit: EnglishUnit;
@@ -57,6 +63,12 @@ const LEGACY_STAGES: Readonly<Record<EnglishBookId, number>> = {
   'look-ex': LOOK_EX_STAGES,
 };
 
+/** What the skill remembers a shown item by: a value check by its answer scene, like the round. */
+const shownFingerprint = (item: EnglishItem): number =>
+  item.kind === 'value-check'
+    ? valueCheckSceneFingerprint(item, item.scenes?.[valueCheckAnswer(item)] as string)
+    : englishItemFingerprint(item);
+
 export function simulateEnglishStageRuns(
   book: EnglishBook,
   stage: number,
@@ -87,6 +99,7 @@ export function simulateEnglishStageRuns(
       const planned = planner.next(last);
       const key = skillKey(planned.skillId);
       const item = draw({
+        runNo: sessionNo,
         planned,
         tier: skillTierOf(stats[key]),
         unit: planned.source === 'review' ? unitForSkill(book, stage, planned.skillId) : unit,
@@ -97,14 +110,14 @@ export function simulateEnglishStageRuns(
           shown.map((s) => s.fp),
         ),
       });
-      const fp = englishItemFingerprint(item);
+      const fp = shownFingerprint(item);
       shown.push({ key, fp });
       lastRun.record(fp);
       last = planned;
     }
     for (const { key, fp } of shown) {
       const stat = stats[key];
-      if (stat) stats[key] = rememberSeen(stat, fp);
+      if (stat) stats[key] = rememberSeen(stat, fp, key);
     }
     advanceAttemptsCorrect(
       stats,

@@ -1,12 +1,24 @@
 # Project changelog
 
+## 2026-12-24 — English asks something new before it repeats
+
+- With a book unlocked, every round that had an item of the book played it, so the same few came
+  back run after run and the game's own questions hardly ever showed: 13 of the 390 written for
+  the extra exercises, 386 now. The book's items of a stage still come first. Once the child has
+  met them, a round asks one of the game's own questions they have not met yet, then an earlier
+  stage's book item, and repeats the one met longest ago only when nothing is new.
+- The game remembers the last 72 questions of an English skill, 24 before. Maths keeps 24.
+- Counted over 20 runs of each stage with the four books loaded: 16,918 different questions instead
+  of 10,439, and 13 % of the questions had come within the five runs before instead of 36 %. No
+  question was written for this; runs are as long as before and pay the same.
+
 ## 2026-12-24 — A second tap spares the next step
 
 - In a question of several steps the answers of the next step often stand where the last ones did.
   A child who tapped the right answer twice in a row answered the next step without having read it.
   For 0.4 seconds another tap on the same place counts for nothing now, in the levels and in the
   practice dialog. Every other button answers at once, so a number typed without a pause is kept
-  whole.
+  whole; only a first digit whose key stands exactly where the last button was can still be lost.
 
 ## 2026-12-24 — A screen reader says each hint once
 
@@ -17,8 +29,8 @@
 
 - On an iPad held sideways in Safari, and on a laptop, the question lay across the bottom and left
   the stone board a low strip. It stands beside the board now, as on full-height iPads, so shapes
-  and blocks are between 40 and 50 per cent larger. A line with its midpoint is about a third
-  shorter than before; it is still easy to tap.
+  and blocks are between 40 and 50 per cent larger, a circle about a quarter. A line with its
+  midpoint is up to a third shorter than before; it is still easy to tap.
 - A hint no longer moves or shrinks the board there.
 - Answers of a letter or a number share the row. They stood as small squares at its left end.
 
@@ -34,8 +46,9 @@
   hint opened; it keeps its size now.
 - The remark on a wrong answer stands beside the hint button, so the answers stay where they are
   and a quick second tap cannot hit another one. In column sums, on the tiling board and with the
-  banknotes they still move, by up to 70 px, but no other answer comes under the finger.
-- On an 11-inch iPad held sideways four times of day stand two to a row, so the clock beside them
+  banknotes they still move, by up to 70 px, and with all three hints open in three questions of
+  the workshop, by up to 33 px, but no other answer comes under the finger.
+- On an 11-inch iPad held sideways four times of day stand two to a row, so the clock above them
   keeps its size when a hint and a remark appear.
 - Still small: on a full-height iPad held sideways, two pictures of the workshop have letters of 8 to
   9 px while a hint is open (two thermometers, the area of a square).
