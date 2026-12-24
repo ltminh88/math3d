@@ -3,6 +3,7 @@
 // into the layer on mount (keyboard and screen-reader users land in the level) and goes back to
 // where it was on unmount.
 import { byId, icon } from '../../ui/icons';
+import { restDoubleTaps } from '../../ui/kit/next-step-rests';
 import { tl } from './level-host-strings';
 
 export interface LevelRunUi {
@@ -19,6 +20,7 @@ export function mountLevelRunUi(title: string, onLeave: () => void): LevelRunUi 
   const previousFocus = document.activeElement as HTMLElement | null;
   const root = document.createElement('section');
   root.className = 'level-layer';
+  restDoubleTaps(root);
   root.tabIndex = -1;
   root.setAttribute('aria-label', title);
   const leave = document.createElement('button');
