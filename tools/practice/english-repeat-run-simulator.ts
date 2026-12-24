@@ -6,6 +6,7 @@
 // is the draw before E2 (ignores it), `freshDraw` the game's draw since E2.
 // Runs without a pack.
 
+import { extraKindsForUnit } from '../../src/english/content/extra-kinds-by-stage';
 import { englishItemFingerprint } from '../../src/english/engine/english-item-fingerprint';
 import { freshPlannedItem } from '../../src/english/engine/fresh-english-item';
 import { generateItem } from '../../src/english/engine/item-generators';
@@ -42,6 +43,7 @@ export const generateDraw: EnglishDraw = ({ planned, tier, unit, rng }) => {
   return generateItem(own.skillId, own.kind, tier, unit, rng, {
     pictureFill: planned.ownFallback ? false : planned.pictureFill === true,
     trueFalseLayout: planned.trueFalseLayout,
+    extraKind: planned.extraKind,
   });
 };
 
@@ -79,7 +81,14 @@ export function simulateEnglishStageRuns(
   for (let sessionNo = 1; sessionNo <= runs; sessionNo++) {
     const lastRun = lastRunItems.begin(`english:${book.id}:${stage}`);
     const planner = plannerForUnit(unit, () =>
-      createItemPlanner({ skills: own, stats, seed: sessionNo, rounds, earlierSkills: earlier }),
+      createItemPlanner({
+        skills: own,
+        stats,
+        seed: sessionNo,
+        rounds,
+        earlierSkills: earlier,
+        extraKinds: extraKindsForUnit(book.id, unit),
+      }),
     );
     const shown: { key: FactKey; fp: number }[] = [];
     let last: PlannedRound | null = null;
