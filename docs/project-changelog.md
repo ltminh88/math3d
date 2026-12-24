@@ -1,5 +1,38 @@
 # Project changelog
 
+## 2026-12-24 — The forest, the tower and the city keep more of an iPad free
+
+- On an iPad held upright, or sideways with Safari's bars, the question lay in a box of up to
+  79 per cent of the screen's height, over the scene it asks about. It lies in a few full-width
+  rows along the bottom now, at most 48 per cent high, with larger sums and keys. Only the
+  challenge rounds keep their own panel.
+- The remark on an answer stands beside the hint button, so the answers stay under the finger.
+
+## 2026-12-24 — Questions fit 13-inch iPads too
+
+- The questions that still scrolled on a 13-inch iPad fit their panel now, upright and sideways,
+  with Safari's bars or without. Held upright the picture stands on the left and the question on
+  the right, as on smaller iPads.
+- Held sideways a number pad has six keys to a row, and the banknotes start beside the question
+  instead of below an empty row.
+
+## 2026-12-24 — Numbers and words in question pictures stay readable on phones
+
+- A picture that shrinks to fit a phone took its numbers and words down with it, to 5 px in places.
+  They keep at least 10 px now, or the largest size a crowded picture has room for, in the levels
+  and in the practice dialog, on phones of 360 × 640 and up, held upright or sideways. None is cut
+  by the edge, touches its neighbour or lies on a line of the drawing.
+- On upright phones with the browser's bars showing, the clock and the calendar of the market grow
+  into the free room and give it back when a hint opens.
+
+## 2026-12-24 — The shop uses the width of the screen
+
+- On iPads and computers the shop shows its items in three or four columns. On an 11-inch iPad the
+  first page scrolls by 340 px instead of 962 held sideways, and by 93 instead of 588 upright.
+- On a phone held sideways the coins stand beside the title and the two lines about what a shop is
+  stay away, so the first two or three items are in sight at once. None was before the child
+  scrolled.
+
 ## 2026-12-24 — English asks something new before it repeats
 
 - With a book unlocked, every round that had an item of the book played it, so the same few came
