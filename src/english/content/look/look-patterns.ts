@@ -72,12 +72,12 @@ const LOOK_PATTERN_SENTENCES_U1_U6: Readonly<Record<number, readonly LookPattern
     { words: ['This', 'is', 'my', 'hand'], question: 'What body part is this?' },
     { words: ['This', 'is', 'my', 'nose'], question: 'What body part is this?' },
     { words: ['This', 'is', 'my', 'mouth'], question: 'What body part is this?' },
-    { words: ['These', 'are', 'my', 'hands'], question: 'What body part is this?' },
-    { words: ['These', 'are', 'my', 'feet'], question: 'What body part is this?' },
+    { words: ['These', 'are', 'my', 'hands'], question: 'What body parts are these?' },
+    { words: ['These', 'are', 'my', 'feet'], question: 'What body parts are these?' },
     { words: ['This', 'is', 'my', 'ear'], question: 'What body part is this?' },
     { words: ['This', 'is', 'my', 'eye'], question: 'What body part is this?' },
     { words: ['This', 'is', 'my', 'head'], question: 'What body part is this?' },
-    { words: ['These', 'are', 'my', 'arms'], question: 'What body part is this?' },
+    { words: ['These', 'are', 'my', 'arms'], question: 'What body parts are these?' },
   ],
   // U6: It's in / on / under the ___. — Where is it?
   6: [

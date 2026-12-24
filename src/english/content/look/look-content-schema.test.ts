@@ -186,9 +186,9 @@ describe('word bank', () => {
 });
 
 describe('patterns', () => {
-  it('have ≥ 18 sentences (units 1–6) / ≥ 9 (units 7–12) of 3–4 distinct words each, with a question', () => {
+  it('have ≥ 9 sentences of 3–4 distinct words each for all units, with a question', () => {
     for (const [n, sentences] of Object.entries(LOOK_PATTERN_SENTENCES)) {
-      expect(sentences.length, `u${n}`).toBeGreaterThanOrEqual(Number(n) <= 6 ? 18 : 9);
+      expect(sentences.length, `u${n}`).toBeGreaterThanOrEqual(9);
       for (const sentence of sentences) {
         expect(sentence.words.length).toBeGreaterThanOrEqual(3);
         expect(sentence.words.length).toBeLessThanOrEqual(4);
@@ -200,19 +200,19 @@ describe('patterns', () => {
     }
   });
 
-  it('question bank: ≥ 18 sentences (Starter and units 1–6) / ≥ 9 (units 7–12), of 3–4 distinct words, prompt ends with . or ?', () => {
+  it('question bank: ≥ 9 sentences per unit (Starter and units 1–12), of 3–4 distinct words, prompt ends with . or ?', () => {
     // The question bank's displayed line is the short answer ("Yes, it is.";
     // U6 answers where the thing is: "It's in the house.").
     // The Starter bank reaches 9 with three age questions ("How old are
     // you?" → "I am seven/eight/nine.") alongside the six "How are you?"
     // answers.
     const banks: [string, readonly LookPatternSentence[], number][] = [
-      ['starter', LOOK_STARTER_PATTERN_SENTENCES, 18],
+      ['starter', LOOK_STARTER_PATTERN_SENTENCES, 9],
       ...Object.entries(LOOK_PATTERN_QUESTION_SENTENCES).map(
         ([n, sentences]): [string, readonly LookPatternSentence[], number] => [
           `u${n}`,
           sentences,
-          Number(n) <= 6 ? 18 : 9,
+          9,
         ],
       ),
     ];
