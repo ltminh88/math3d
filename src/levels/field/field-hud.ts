@@ -3,6 +3,7 @@
 // .primary / .secondary buttons, .reward-pop) and the celebration card.
 import { tc } from '../../i18n/common-strings';
 import { setExpressionText } from '../../ui/kit/expression-spans';
+import { appendRewardPop } from '../shared/reward-pop';
 import { tf } from './field-strings';
 import './field-level.css';
 import './field-phone-landscape.css';
@@ -136,8 +137,7 @@ export function createFieldHud(
       if (label !== null) next.focus({ preventScroll: true });
     },
     rewardPop(text) {
-      const pop = el('span', 'reward-pop', panel);
-      pop.textContent = text;
+      const pop = appendRewardPop(panel, text);
       pop.addEventListener('animationend', () => pop.remove());
     },
     celebrate(score, stars, onBack, bonus, stageLine) {
