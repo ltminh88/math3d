@@ -639,10 +639,34 @@ describe('generateItem for the three 3B kinds', () => {
       ['What color is the bucket?', 'yellow', 'Is the bucket yellow?', 'Is the bucket green?'],
       ['Who has a big kite?', 'dad', 'Does dad have a big kite?', 'Does mom have a big kite?'],
       ['What is big?', 'kite', 'Is the kite big?', 'Is the ball big?'],
+      ['What color is the ruler?', 'blue', 'Is the ruler blue?', 'Is the ruler red?'],
+      ['What is in the bag?', 'ruler', 'Is the ruler in the bag?', 'Is the pen in the bag?'],
+      ['What is big?', 'board', 'Is the board big?', 'Is the desk big?'],
+      ['Where is the poster?', 'board', 'Is the poster in the board?', 'Is the poster in the desk?'],
+      ['What color is the train?', 'blue', 'Is the train blue?', 'Is the train red?'],
+      ['What do I like?', 'train', 'Do I like the train?', 'Do I like the ball?'],
+      ['What is in the box?', 'doll', 'Is the doll in the box?', 'Is the robot in the box?'],
+      ['What color is the kite?', 'red', 'Is the kite red?', 'Is the kite green?'],
+      ['Who is a singer?', 'she', 'Is she a singer?', 'Is he a singer?'],
+      ['Who is a driver?', 'he', 'Is he a driver?', 'Is she a driver?'],
+      ['Who is a student?', 'he', 'Is he a student?', 'Is she a student?'],
+      ['What do I like?', 'friend', 'Do I like the friend?', 'Do I like the boy?'],
+      ['Who has a blue bag?', 'sister', 'Does sister have a blue bag?', 'Does mom have a blue bag?'],
+      ['What color is the bag?', 'blue', 'Is the bag blue?', 'Is the bag red?'],
+      ['Who has a small cat?', 'grandma', 'Does grandma have a small cat?', 'Does grandpa have a small cat?'],
+      ['What color is the cat?', 'black', 'Is the cat black?', 'Is the cat brown?'],
+      ['How many feet do I have?', 'two', 'Do I have two feet?', 'Do I have three feet?'],
+      ['What is small?', 'mouth', 'Is the mouth small?', 'Is the nose small?'],
+      ['What is big?', 'head', 'Is the head big?', 'Is the hand big?'],
+      ['How many ears do I have?', 'two', 'Do I have two ears?', 'Do I have four ears?'],
+      ['Where is the TV?', 'bedroom', 'Is the TV in the bedroom?', 'Is the TV in the kitchen?'],
+      ['Where is the mirror?', 'bathroom', 'Is the mirror in the bathroom?', 'Is the mirror in the bedroom?'],
+      ['Where is the bed?', 'bedroom', 'Is the bed in the bedroom?', 'Is the bed in the bathroom?'],
+      ['What is on the table?', 'clock', 'Is the clock on the table?', 'Is the cat on the table?'],
     ];
     const all = LOOK_READING_TEXTS.flatMap((t) => t.questions);
-    expect(all).toHaveLength(48);
-    expect(expected).toHaveLength(48);
+    expect(all).toHaveLength(72);
+    expect(expected).toHaveLength(72);
     const seen = new Set<string>();
     for (const [prompt, answer, yes, no] of expected) {
       const question = all.find((q) => q.prompt === prompt && q.answer === answer);
@@ -664,7 +688,7 @@ describe('generateItem for the three 3B kinds', () => {
         expect(derived).toContain(word);
       }
     }
-    expect(seen.size).toBe(48);
+    expect(seen.size).toBe(72);
     expect(() => yesNoQuestion('Why is the sky blue?', 'blue')).toThrow('no yes/no pattern');
     // R271: "Does baby have…" takes 'the'.
     expect(yesNoQuestion('Who has a big bag?', 'baby')).toBe('Does the baby have a big bag?');

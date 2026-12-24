@@ -53,10 +53,10 @@ export const LOOK_READING_TEXTS_MORE_U1_U6: readonly LookReadingText[] = [
   },
   {
     unit: 4,
-    lines: ['This is my sister.', 'She has a red bag.', 'I like my sister.'],
+    lines: ['This is my sister.', 'She has a blue bag.', 'I like my sister.'],
     questions: [
-      { prompt: 'Who has a red bag?', choices: ['sister', 'mom', 'baby'], answer: 'sister' },
-      { prompt: 'What color is the bag?', choices: ['red', 'blue', 'green'], answer: 'red' },
+      { prompt: 'Who has a blue bag?', choices: ['sister', 'mom', 'baby'], answer: 'sister' },
+      { prompt: 'What color is the bag?', choices: ['blue', 'red', 'green'], answer: 'blue' },
     ],
   },
   {
