@@ -5,7 +5,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { bookOrOwnItem } from '../../src/english/engine/book-or-own-item';
-import { englishItemFingerprint } from '../../src/english/engine/english-item-fingerprint';
 import { freshPlannedItem, playablePackItem } from '../../src/english/engine/fresh-english-item';
 import { pickPackItem } from '../../src/english/engine/pack-item-pick';
 import type { EnglishBookId, EnglishItem } from '../../src/english/english-types';
@@ -17,20 +16,19 @@ export interface BookPack {
   readonly itemStages: readonly number[];
 }
 
-/** The pack of `book` in `dir`, each item once like the game joins it; null when it is not there. */
+/**
+ * The pack of `book` in `dir` as the server sends it, or null when it is not there. A question the
+ * book asks at several stages is in it once for each: the game keeps them all.
+ */
 export function readBookPack(dir: string, book: EnglishBookId): BookPack | null {
   const file = join(dir, `pack-${book}.json`);
   if (!existsSync(file)) return null;
   const { stages } = JSON.parse(readFileSync(file, 'utf8')) as {
     stages: Record<string, { items: EnglishItem[] }>;
   };
-  const joined = new Map<number, { item: EnglishItem; stage: number }>();
-  for (const [stage, { items }] of Object.entries(stages))
-    for (const item of items) {
-      const fingerprint = englishItemFingerprint(item);
-      if (!joined.has(fingerprint)) joined.set(fingerprint, { item, stage: Number(stage) });
-    }
-  const entries = [...joined.values()];
+  const entries = Object.entries(stages).flatMap(([stage, { items }]) =>
+    items.map((item) => ({ item, stage: Number(stage) })),
+  );
   return { items: entries.map((e) => e.item), itemStages: entries.map((e) => e.stage) };
 }
 

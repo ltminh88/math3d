@@ -43,10 +43,12 @@ export default defineConfig({
         // and braces — globPatterns has no mp3 today, but a later pattern
         // change must not silently precache the clips.
         globIgnores: ['english-audio/**'],
-        // A played clip works offline: CacheFirst on first play, served
-        // from the cache afterwards. Clips are immutable (the hash in the
-        // file name changes when the text, voice or speed change), so no expiry.
-        // The limit holds every clip the game has: about 7 kB each, fetched only when heard.
+        // CacheFirst keeps a clip only when it is fetched whole: an <audio>
+        // element asks for byte ranges, and a 206 answer is never stored, so a
+        // clip that is only played needs the network each time. Clips are
+        // immutable (the hash in the file name changes when the text, voice or
+        // speed change), so no expiry. The limit holds every clip the game has,
+        // about 7 kB each.
         runtimeCaching: [
           {
             urlPattern: /\/english-audio\//,
