@@ -165,3 +165,34 @@ for (const lang of ['vi', 'en'])
         check(records, `field ${lang} ${width}x${height}`, wrong);
         expect(wrong.slice(0, 40), `${wrong.length} faults`).toEqual([]);
       });
+
+test('market: a hint costs the calendar nothing, the notes start beside the question', async ({
+  page,
+}) => {
+  await open(page, 'vi', 'market');
+  const topAndHeight = (selector: string) =>
+    page
+      .locator(`.market-panel ${selector}`)
+      .first()
+      .evaluate((el) => {
+        const { top, height } = el.getBoundingClientRect();
+        return { top: Math.round(top), height: Math.round(height) };
+      });
+  const ask = (skill: string) =>
+    page.evaluate((id) => window.__levelSweep?.present(id as never, 1, 2), skill);
+  for (const [width, height] of Object.values(GROUPS).flat()) {
+    await page.setViewportSize({ width, height });
+    await ask('calendar-days-between');
+    const asking = await topAndHeight('.market-scene svg');
+    await page.locator('.market-hint-button').click();
+    await expect(page.locator('.market-hint')).toBeVisible();
+    const hinted = await topAndHeight('.market-scene svg');
+    expect(hinted.height, `calendar at ${width}x${height}`).toBeGreaterThanOrEqual(
+      asking.height - 1,
+    );
+    await ask('money-pick-notes');
+    const notes = await topAndHeight('.market-scene');
+    const card = await topAndHeight('.market-card');
+    expect(Math.abs(notes.top - card.top), `notes at ${width}x${height}`).toBeLessThanOrEqual(4);
+  }
+});

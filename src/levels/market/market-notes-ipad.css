@@ -52,6 +52,7 @@
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
     min-height: 620px
   ),
+  (orientation: landscape) and (min-width: 1250px) and (max-width: 1399px) and (min-height: 800px),
   (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
   .level-layer .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) {
     grid-template-areas:

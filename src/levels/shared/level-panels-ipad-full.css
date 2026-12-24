@@ -112,9 +112,12 @@
       padding-inline: 6px;
       font-size: 17px;
     }
-    /* A calendar leaves the room of a remark as soon as a hint is open, not when it comes. */
-    &:has(> .hint-area:not([hidden])) > .market-scene svg:has(> .ds-cal-cell) {
-      flex-basis: 240px;
+    /* A calendar leaves the room of a remark as soon as a hint is open, not when it comes.
+       A 13-inch iPad has the room for all of them. */
+    @media (max-height: 899px) {
+      &:has(> .hint-area:not([hidden])) > .market-scene svg:has(> .ds-cal-cell) {
+        flex-basis: 240px;
+      }
     }
     /* Margins add up in a flex column, they do not fold into one. */
     & > .feedback {
