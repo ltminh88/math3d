@@ -18,12 +18,14 @@ export function svgEl<K extends keyof SVGElementTagNameMap>(
 }
 
 export function svgRoot(width: number, height: number, label: string): SVGSVGElement {
-  return watchReadable(svgEl('svg', {
-    viewBox: `0 0 ${width} ${height}`,
-    class: 'workshop-svg',
-    role: 'img',
-    'aria-label': label,
-  }));
+  return watchReadable(
+    svgEl('svg', {
+      viewBox: `0 0 ${width} ${height}`,
+      class: 'workshop-svg',
+      role: 'img',
+      'aria-label': label,
+    }),
+  );
 }
 
 export type Pt = readonly [number, number];

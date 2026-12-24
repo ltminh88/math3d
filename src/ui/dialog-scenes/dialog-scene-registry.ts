@@ -12,12 +12,12 @@ import type { ColumnCalcScene } from '../../arithmetic/column-calc-scene-types';
 import type { DataScene } from '../../data/data-scene-types';
 import type { FractionScene } from '../../fractions/fraction-scene-types';
 import type { SceneBody } from '../../geometry/geo-scene-types';
+import { watchReadable } from '../../levels/shared/readable-picture';
 import type { LengthScene } from '../../measurement/length-scene-types';
 import type { MoneyScene } from '../../money/money-scene-types';
 import type { NumberScene } from '../../numbers/numbers-scene-types';
 import type { PracticeScene } from '../../practice/practice-scene';
 import type { TimeScene } from '../../time/time-scene-types';
-import { watchReadable } from '../../levels/shared/readable-picture';
 
 /** Every scene the dialog can draw: geometry/measurement plus the market, numbers and fraction families. */
 export type DialogScene =

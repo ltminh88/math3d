@@ -149,7 +149,14 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
       for (const b of labels.slice(i + 1)) {
         const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
         const h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
-        if (w > 2 && h > 3 && !(/ds-table-line/.test(a.cls) && /ds-table-line/.test(b.cls)) && !(/ds-clock-(number|roman)/.test(a.cls) && /ds-clock-(number|roman)/.test(b.cls)) && !/ws-ruler-unit/.test(a.cls) && !/ws-ruler-unit/.test(b.cls)) {
+        if (
+          w > 2 &&
+          h > 3 &&
+          !(/ds-table-line/.test(a.cls) && /ds-table-line/.test(b.cls)) &&
+          !(/ds-clock-(number|roman)/.test(a.cls) && /ds-clock-(number|roman)/.test(b.cls)) &&
+          !/ws-ruler-unit/.test(a.cls) &&
+          !/ws-ruler-unit/.test(b.cls)
+        ) {
           out.picLabelOverlaps += 1;
           note('over', `${a.text}|${b.text}`);
           continue;
@@ -185,7 +192,12 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
     const shapes = svg.querySelectorAll('path, line, polyline, polygon, rect, circle, ellipse');
     for (const shape of shapes) {
       const cls = shape.getAttribute('class') ?? '';
-      if (/ws-side__hit|ws-closeup|ws-ticks|ws-ruler|ws-object|ws-floor|ws-cut|ds-table-head|ds-solid-|hand|ds-clock-(hour|minute)/.test(cls)) continue;
+      if (
+        /ws-side__hit|ws-closeup|ws-ticks|ws-ruler|ws-object|ws-floor|ws-cut|ds-table-head|ds-solid-|hand|ds-clock-(hour|minute)/.test(
+          cls,
+        )
+      )
+        continue;
       const style = getComputedStyle(shape);
       if (style.stroke === 'none' || Number.parseFloat(style.strokeWidth) === 0) continue;
       if (style.display === 'none' || style.visibility === 'hidden') continue;

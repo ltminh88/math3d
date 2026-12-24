@@ -83,7 +83,12 @@ for (const frame of [
         wrong.push(`${state.name}: ${state.labelFaults} label faults ${state.labelSample}`);
     }
     for (const state of bySkill.values())
-      if (state.smallestLabel < (CLEAN_MAX[`${frame.width}x${frame.height} ${state.name.split(' ')[0]}`] ?? 9.9))
+      if (
+        state.smallestLabel <
+        (CLEAN_MAX[`${frame.width}x${frame.height} ${state.name.split(' ')[0]}`] ?? 9.9)
+      )
         wrong.push(`${state.name}: smallest label ${state.smallestLabel.toFixed(1)}px`);
-    expect([...new Set(wrong.map((w) => w.replace(/step \d+[^:]*/, 'step')))].slice(0, 60)).toEqual([]);
+    expect([...new Set(wrong.map((w) => w.replace(/step \d+[^:]*/, 'step')))].slice(0, 60)).toEqual(
+      [],
+    );
   });
