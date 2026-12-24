@@ -93,7 +93,7 @@ export function mountSkillItem(
   const nextButton = root.querySelector('.daily-next') as HTMLButtonElement;
   const leaveButton = root.querySelector('.daily-leave') as HTMLButtonElement;
   const say = (text: string, tone: 'success' | 'gentle' | '') => {
-    feedbackEl.textContent = text;
+    setExpressionText(feedbackEl, text);
     feedbackEl.className = `feedback ${tone}`.trim();
     announce(text);
   };

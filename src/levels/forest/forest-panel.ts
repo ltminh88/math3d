@@ -2,6 +2,7 @@
 // (prompt, equation or fact-family card, deal/check/hint, number pad, feedback, hint area).
 // Recovered classes: glass, question-intro, equation, secondary, primary, text-button, feedback.
 import { tc } from '../../i18n/common-strings';
+import { setExpressionText } from '../../ui/kit/expression-spans';
 import { createNumberPad, type NumberPad } from '../../ui/kit/number-pad';
 import { isCoarsePointer } from '../../ui/pointer-kind';
 import type { ForestRound } from './forest-round-flow';
@@ -126,7 +127,7 @@ export class ForestPanel {
   }
 
   setFeedback(text: string, tone: 'success' | 'gentle' | '' = ''): void {
-    this.feedback.textContent = text;
+    setExpressionText(this.feedback, text);
     this.feedback.className = `feedback ${tone}`.trim();
   }
 

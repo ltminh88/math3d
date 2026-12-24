@@ -6,6 +6,7 @@
 import type { HintRung } from '../../learning/hint-ladder';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { ReasoningItem } from '../../reasoning/reasoning-types';
+import { setExpressionText } from '../../ui/kit/expression-spans';
 import { reasoningHint } from '../shared/reasoning-round-hints';
 import { gardenKindOf } from './garden-round-plan';
 import type { GardenStrings } from './garden-strings';
@@ -141,7 +142,7 @@ export function renderGardenHint(
 ): string {
   const text = gardenHintText(gs, rung, item, stepIndex);
   const p = document.createElement('p');
-  p.textContent = text;
+  setExpressionText(p, text);
   area.replaceChildren(p);
   area.hidden = false;
   area.dataset.rung = String(rung);

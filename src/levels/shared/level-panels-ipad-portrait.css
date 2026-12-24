@@ -1,0 +1,91 @@
+/* Upright iPads dock the question panel at the bottom. Below: the solved steps, which take one
+   line each on every iPad, and the field. */
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  .level-layer .garden-panel:not(:has(> .garden-scene[data-keeps-answers])),
+  .level-layer .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])),
+  .level-layer .cave-panel,
+  .level-layer .market-panel,
+  .level-layer .workshop-panel:not(:has(.workshop-tiles)) {
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: calc(100% - 176px);
+  }
+  .level-layer:has(.garden-panel) .garden-progress,
+  .level-layer:has(.workshop-panel) .workshop-progress,
+  .level-layer:has(.numberfort-panel) .numberfort-progress {
+    top: max(12px, env(safe-area-inset-top));
+    bottom: auto;
+  }
+}
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  .garden-panel:has(.garden-hint:not([hidden]), .feedback.success, .feedback.gentle)
+    > .garden-scene:where(:not([data-keeps-answers]))
+    svg,
+  .numberfort-panel:has(.numberfort-hint:not([hidden]), .feedback.success, .feedback.gentle)
+    > .numberfort-scene:where(:not([data-keeps-answers]))
+    svg {
+    max-height: calc(100dvh - 740px);
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+    display: block;
+  }
+}
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 620px
+  ) and (max-height: 829px),
+  (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  /* The station name repeats the guide card and gives its line up. */
+  .workshop-panel:not(:has(.workshop-tiles)) > .workshop-station {
+    display: none;
+  }
+  .workshop-panel .kit-step--done .kit-step__prompt,
+  .garden-panel .kit-step--done .kit-step__prompt,
+  .numberfort-panel .kit-step--done .kit-step__prompt,
+  .market-panel .kit-step--done .kit-step__prompt {
+    display: inline;
+    margin: 0;
+  }
+  .workshop-panel .kit-step--done .kit-step__answer,
+  .garden-panel .kit-step--done .kit-step__answer,
+  .numberfort-panel .kit-step--done .kit-step__answer,
+  .market-panel .kit-step--done .kit-step__answer {
+    margin-left: 0.35em;
+    white-space: nowrap;
+  }
+}
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  /* The field's panel is tallest once a round is solved with a hint still open.
+     What to tap is no longer news then, and the dots repeat the line above. */
+  .level-layer .field-panel {
+    max-height: 58%;
+  }
+  .field-panel:has(> .field-next:not([hidden])) > :is(.field-tip, .field-dots) {
+    display: none;
+  }
+}
+/* On small iPads held sideways, with Safari's bars, the field's panel stands at the right and
+   gets that height from its gaps and from keys as high as on a phone, the same in every state, so
+   that nothing moves under a finger. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 620px
+  ) and (max-height: 699px) {
+  .level-layer .field-panel {
+    padding-block: 12px;
+    & > :is(.field-eyebrow, .field-dots, .field-prompt) {
+      margin-bottom: 2px;
+    }
+    & > :is(.field-tools, .field-hint) {
+      margin-bottom: 8px;
+    }
+  }
+  .level-layer .field-pad {
+    gap: 6px;
+    & :is(.kit-pad__display, .kit-pad__key) {
+      min-height: 44px;
+    }
+  }
+}

@@ -9,6 +9,7 @@ import type { PromptRef, ReasoningItem, ReasoningStep } from '../../reasoning/re
 import { digitalText } from '../../time/time-ranges';
 import { announce } from './aria-announcer';
 import { setExpressionText } from './expression-spans';
+import { pressedPlace, restAfterStepChange } from './next-step-rests';
 import { createStepWidget, type StepWidget } from './step-card-widget';
 import { forgetStep, revealStep } from './step-scroll';
 import { tk } from './ui-kit-strings';
@@ -81,6 +82,12 @@ export function createStepCard(
   list.className = 'kit-step-card__steps';
   list.setAttribute('aria-label', tk('steps'));
   element.append(story, list);
+  // Asked on the way down: a right answer changes the step before the click comes back up.
+  let pressed: DOMRect | null = null;
+  const notePressed = (event: MouseEvent): void => {
+    pressed = pressedPlace(event);
+  };
+  element.addEventListener('click', notePressed, true);
 
   function finishStep(): void {
     // The host may already have finished the card inside onAnswer (the reasoning
@@ -140,6 +147,7 @@ export function createStepCard(
     );
     row.appendChild(widget.element);
     list.appendChild(row);
+    if (index > 0) restAfterStepChange(widget.element, pressed);
     // The new step can land below the steps area's edge on short landscape
     // frames; bring it into sight inside that area (a no-op when it
     // already shows, and for the first step, not attached yet). Fresh, so

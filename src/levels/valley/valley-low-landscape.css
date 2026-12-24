@@ -1,0 +1,23 @@
+/* The Valley on wide, low screens: iPads held sideways while the browser's bars take their share
+   (1024x661 to 1194x760), the smaller iPads, laptops. The shared compact sheet
+   (math-panel-compact.css) docks every level's panel across the bottom there. The stone board is
+   nearly square, so it was left a low strip and came out small, and smaller again with every hint.
+   Here the panel stands beside the board, as on the taller iPads (valley-level.css), and the board
+   keeps the whole height. The camera finds the free part of the canvas by itself
+   (valley-cover.ts). The class is named twice: the shared sheets carry .level-layer too, and
+   nothing promises which file arrives last. */
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 600px) and (
+    max-height: 799px
+  ) {
+  .level-layer .valley-panel.valley-panel {
+    top: 64px;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: auto;
+    left: auto;
+    width: 400px;
+    max-height: calc(100% - 76px);
+  }
+  .level-layer .valley-guide.valley-guide {
+    width: calc(100% - 436px);
+  }
+}

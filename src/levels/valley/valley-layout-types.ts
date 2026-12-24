@@ -2,6 +2,7 @@
 // draw, where the tap targets and label chips sit, and the 3D action the round starts with.
 // Board coordinates: x to the right, z towards the camera (screen down); y is height.
 import type { PromptRef } from '../../reasoning/reasoning-types';
+import type { BlockEdge } from './valley-edge-chips';
 
 export type XZ = readonly [x: number, z: number];
 
@@ -15,6 +16,8 @@ export interface ValleyTarget {
   readonly id: string;
   readonly kind: TargetKind;
   readonly at: XZ;
+  /** Height above the board of the target's middle (the middle of a block). */
+  readonly y?: number;
   /** Spoken name (valley strings key). */
   readonly name: PromptRef;
   /** The right tap for the round's action. */
@@ -32,8 +35,8 @@ export interface ValleyChip {
   readonly at: XZ;
   readonly text: string;
   readonly kind: 'point' | 'letter' | 'size';
-  /** Height above the board (block edge sizes). */
-  readonly y?: number;
+  /** The block's edge this is the length of: the chip stands beside it, however small the block. */
+  readonly edge?: BlockEdge;
   /** Shown only once the round's action is done (the midpoint M of a "find M" round). */
   readonly afterAction?: boolean;
 }

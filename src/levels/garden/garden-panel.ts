@@ -2,6 +2,7 @@
 // panel (round kind, the flower-row pots, the kit step card, feedback, hint, next round).
 // Recovered classes: glass, question-intro, text-button, primary, feedback, hint-area, reward-pop.
 import { tc } from '../../i18n/common-strings';
+import { setExpressionText } from '../../ui/kit/expression-spans';
 import type { GardenKind } from './garden-round-plan';
 import type { GardenStrings } from './garden-strings';
 
@@ -126,7 +127,7 @@ export class GardenPanel {
   }
 
   setFeedback(text: string, tone: 'success' | 'gentle' | '' = ''): void {
-    this.feedback.textContent = text;
+    setExpressionText(this.feedback, text);
     this.feedback.className = `feedback ${tone}`.trim();
   }
 

@@ -172,3 +172,11 @@
   font-weight: 800;
   color: var(--ink);
 }
+
+/* iPad frames: the stage and lock labels reach the 13 px floor. */
+@media (min-width: 701px) and (min-height: 600px) {
+  .english-home-card-stage,
+  .english-home-card-lock {
+    font-size: 13px;
+  }
+}

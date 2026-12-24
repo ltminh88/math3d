@@ -30,7 +30,8 @@ export const VALLEY_COLORS = {
   halfA: 0x8fc7e8,
   halfB: 0xf2a7a0,
   aid: 0xe76f51,
-  block: 0xd8d2c4,
+  /** Bluer and darker than the sand of the board: its edges have to be seen. */
+  block: 0x93aebf,
 } as const;
 
 /** Pastel fills for flat shapes, by figure index. */

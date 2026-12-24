@@ -1,0 +1,92 @@
+/* Answers to choose from in the question panels on iPads: half a panel beside a picture, the whole
+   width of the panel when there is none, and a column of 400 px on a landscape iPad of full
+   height. */
+
+/* Beside a picture: in pairs, the odd one of three has a row to itself, and long ones stack. Beside
+   a tile board there is room for three in one row, so they follow the rule without a picture. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 620px
+  ) and (max-height: 829px),
+  (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  :is(
+      .garden-panel:has(> .garden-scene > svg),
+      .numberfort-panel:has(> .numberfort-scene > svg),
+      .market-panel:has(> .market-scene > svg),
+      .workshop-panel:has(.workshop-board):not(:has(.workshop-tiles))
+    )
+    .kit-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    & > :nth-child(3):last-child {
+      grid-column: 1 / -1;
+    }
+    &.kit-choices--long {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  /* A long answer keeps its line instead of breaking in two; what does not fit goes to the next
+     row. */
+  :is(.garden-panel, .numberfort-panel, .cave-panel, .market-panel, .workshop-panel)
+    .kit-choices--long
+    button {
+    min-width: max-content;
+    white-space: nowrap;
+  }
+}
+
+/* No picture: the answers share the whole row, where they stood 48 px wide at its left end. Four
+   of them come as two pairs (choice-buttons.ts), so they take one row or two by two, never three
+   and one. That holds for a panel along the bottom and for the 400 px column at the right. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 620px
+  ),
+  (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  :is(
+      .cave-panel,
+      .garden-panel:not(:has(> .garden-scene > svg)),
+      .numberfort-panel:not(:has(> .numberfort-scene > svg)),
+      .market-panel:not(:has(> .market-scene > svg)),
+      .workshop-panel:is(:has(.workshop-tiles), :not(:has(.workshop-board)))
+    )
+    .kit-choices {
+    & button {
+      flex: 1 1 90px;
+      min-width: max-content;
+    }
+    & > .kit-choices__pair {
+      display: flex;
+      flex: 1 1 190px;
+      gap: 10px;
+    }
+    &.kit-choices--sentences > .kit-choices__pair {
+      flex-basis: 100%;
+      flex-wrap: wrap;
+    }
+  }
+}
+
+/* Above the answers of the garden and the number fort in the 400 px column stands their picture:
+   answers in pairs, three short ones in one row, long ones stacked. In the market and the workshop
+   short answers share one row, and the picture has the height of the second. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 830px
+  ) {
+  :is(.garden-panel:has(> .garden-scene > svg), .numberfort-panel:has(> .numberfort-scene > svg))
+    .kit-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    &.kit-choices--long {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    &:not(.kit-choices--long):has(> :nth-child(3):last-child) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  :is(.garden-panel, .numberfort-panel, .cave-panel, .market-panel, .workshop-panel)
+    .kit-choices--long
+    button {
+    white-space: nowrap;
+  }
+}

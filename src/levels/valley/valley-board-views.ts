@@ -54,6 +54,7 @@ export class ValleyBoardViews {
     this.labels.setRound(layout.chips, layout.targets);
     // Flat figures are judged top-down (angles true on screen); blocks keep the 3/4 view.
     this.camera.setFlat(round.kind !== 'solids');
+    this.camera.straighten();
     this.camera.frame(layout.halfWidth, layout.halfDepth);
   }
 
@@ -64,6 +65,21 @@ export class ValleyBoardViews {
   layEke(target: ValleyTarget): void {
     this.eke.place(target);
     this.tested.set(target.id, target.fits === true);
+  }
+
+  /** ⟲/⟳: a flat figure turns with the board, so its angles stay true; blocks where they stand. */
+  turn(direction: 1 | -1): void {
+    if (this.round?.kind === 'solids') this.solids.turn(direction);
+    else this.camera.rotate(direction);
+  }
+
+  /** Whole steps of the turn asked for, and whether nothing on the board is moving to it. */
+  get turnSteps(): number {
+    return this.camera.steps + this.solids.steps;
+  }
+
+  get settled(): boolean {
+    return this.camera.settled && this.solids.settled;
   }
 
   toggleLift(index: number): void {
@@ -130,7 +146,7 @@ export class ValleyBoardViews {
   update(dt: number): void {
     this.camera.update(dt);
     this.solids.frame(dt);
-    this.labels.place(this.camera.camera);
+    this.labels.place(this.camera.camera, this.solids.turned, this.solids.goal);
   }
 
   dispose(): void {

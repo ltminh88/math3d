@@ -23,6 +23,7 @@ import './valley-level.css';
 import './valley-board-targets.css';
 import './valley-responsive.css';
 import './valley-phone-landscape.css';
+import './valley-low-landscape.css';
 
 const TEST_BUILD = import.meta.env.MODE === 'test';
 
@@ -69,7 +70,7 @@ function start(ctx: LevelContext): LevelSession {
   const panel = new ValleyPanel(ctx.ui, vs, {
     onHint: () => ref.controller?.hint(),
     onNext: () => ref.controller?.next(),
-    onRotate: (direction) => camera.rotate(direction),
+    onRotate: (direction) => board.turn(direction),
   });
   let size = { width: 1, height: 1 };
 
@@ -86,6 +87,12 @@ function start(ctx: LevelContext): LevelSession {
       ...coverFor(box, canvas, shown, !!done),
     });
   };
+
+  // A new question, a hint or a remark changes the panel: the board makes room at once.
+  const grown = new ResizeObserver(frame);
+  grown.observe(panel.panel);
+  grown.observe(panel.guide);
+  ctx.disposer.onDispose(() => grown.disconnect());
 
   const controller = new ValleyRoundController(ctx, vs, flow, panel, board, {
     onRoundDone(index) {
@@ -129,10 +136,11 @@ function start(ctx: LevelContext): LevelSession {
     scene,
     camera: camera.camera,
     update(dt) {
+      // Cards can move without changing their size: re-fit the board now and then (cheap), before
+      // the lengths and rings are placed over it.
+      if (frames % 20 === 0) frame();
       controller.update(dt);
       frames += 1;
-      // The panel grows and shrinks with the card: re-fit the board now and then (cheap).
-      if (frames % 20 === 1) frame();
       if (TEST_BUILD && frames > 2) {
         // The previous frame's level render (the host renders after update).
         const calls = ctx.renderer.info.render.calls;

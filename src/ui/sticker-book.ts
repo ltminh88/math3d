@@ -19,7 +19,7 @@ import { connectedStore } from './progress-sync';
 import { progressViewHtml } from './progress-view';
 import { ts as progressTs } from './progress-view-strings';
 import './sticker-book.css';
-import { stickerName, ts } from './sticker-book-strings';
+import { stickerName, stickerNameInSentence, ts } from './sticker-book-strings';
 import { stickerEmoji } from './sticker-emoji';
 
 const TOPIC_TITLE: Record<StickerTopic, Parameters<typeof ts>[0]> = {
@@ -113,7 +113,7 @@ export function wireStickerEarning(): void {
   store.on('session-committed', () => {
     const fresh = tracker.check(store.getSnapshot().factStats);
     for (const sticker of fresh) {
-      pendingLines.push(ts('earningLine', { name: stickerName(sticker.id) }));
+      pendingLines.push(ts('earningLine', { name: stickerNameInSentence(sticker.id) }));
       if (pendingLines.length > 10) pendingLines.shift();
     }
   });

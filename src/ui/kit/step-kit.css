@@ -57,7 +57,8 @@
   flex: 1 1 120px;
 }
 
-/* Two of four answers (choice-buttons.ts). Only the practice dialog lays them out as pairs. */
+/* Two of four answers (choice-buttons.ts). The practice dialog and the panels on iPads lay them out
+   as pairs. */
 .kit-choices__pair {
   display: contents;
 }
