@@ -6,10 +6,16 @@
   max-width: 100%;
 }
 
+/* A number with its unit inside a longer sum: the line breaks at a sign, never in here. */
+.kit-expr .kit-expr {
+  display: inline;
+  white-space: nowrap;
+}
+
 /* The lowest phones held sideways have no line to spare: a sum too long for its line
    breaks there where it must, even between a number and its unit. */
 @media (max-width: 600px) and (max-height: 345px) {
   .kit-expr .kit-expr {
-    display: inline;
+    white-space: normal;
   }
 }
