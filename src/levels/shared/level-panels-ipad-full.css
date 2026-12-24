@@ -104,6 +104,18 @@
         padding-inline: 16px;
       }
     }
+    /* Four times of day one under another left no room: the clock paid for a hint and a remark, and
+       the answers rose under the finger. Two to a row leave the clock its size. */
+    & .market-card .kit-choices--long button {
+      flex: 1 1 calc(50% - 5px);
+      min-width: max-content;
+      padding-inline: 6px;
+      font-size: 17px;
+    }
+    /* A calendar leaves the room of a remark as soon as a hint is open, not when it comes. */
+    &:has(> .hint-area:not([hidden])) > .market-scene svg:has(> .ds-cal-cell) {
+      flex-basis: 240px;
+    }
     /* Margins add up in a flex column, they do not fold into one. */
     & > .feedback {
       margin-block: 8px 4px;

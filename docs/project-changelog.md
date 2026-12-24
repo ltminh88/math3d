@@ -11,8 +11,9 @@
 ## 2026-12-24 — The Valley's question stands beside the board on low iPads and laptops
 
 - On an iPad held sideways in Safari, and on a laptop, the question lay across the bottom and left
-  the stone board a low strip. It stands beside the board now, as on full-height iPads, so the
-  shapes are between a third and a half larger.
+  the stone board a low strip. It stands beside the board now, as on full-height iPads, so shapes
+  and blocks are between 40 and 50 per cent larger. A line with its midpoint is about a third
+  shorter than before; it is still easy to tap.
 - A hint no longer moves or shrinks the board there.
 - Answers of a letter or a number share the row. They stood as small squares at its left end.
 
@@ -27,7 +28,10 @@
   the room. In the garden an upright iPad shrank a column sum to a third of its size as soon as a
   hint opened; it keeps its size now.
 - The remark on a wrong answer stands beside the hint button, so the answers stay where they are
-  and a quick second tap cannot hit another one.
+  and a quick second tap cannot hit another one. In column sums, on the tiling board and with the
+  banknotes they still move, by up to 70 px, but no other answer comes under the finger.
+- On an 11-inch iPad held sideways four times of day stand two to a row, so the clock beside them
+  keeps its size when a hint and a remark appear.
 - Still small: on a full-height iPad held sideways, two pictures of the workshop have letters of 8 to
   9 px while a hint is open (two thermometers, the area of a square).
 - Setting a clock: on low iPads the clock face stands beside its buttons.
