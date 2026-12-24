@@ -12,12 +12,12 @@
 // header, feedback and footer must stay whole. One project; the kinds
 // are split into groups so each test stays well under four minutes.
 import { type Locator, type Page, test } from '@playwright/test';
+import { overlapFaults } from './english-overlap-measure';
 import { answerRight } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { bootForWorkbook } from './look-wb-number-pictures-helpers';
 import { currentAnswer } from './look-wb-variants-helpers';
 import { answerWorkbookRight } from './phone-landscape-tap-checks';
-import { overlapFaults } from './english-overlap-measure';
 import { presser } from './two-profiles-stand-in';
 
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });

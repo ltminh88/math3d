@@ -6,7 +6,10 @@
    column, which the board sheets' one-column template would stack
    them into. The cue is one 13 px line beside the listen button. */
 @media (max-height: 380px) and (orientation: landscape) {
-  .english-panel--asking .english-run .english-run__item .english-widget:is(
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget:is(
       [data-kind="order-words"],
       [data-kind="sentence-builder"],
       [data-kind="match-pairs"]
@@ -14,7 +17,10 @@
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
   }
-  .english-panel--asking .english-run .english-run__item .english-widget:is(
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget:is(
       [data-kind="order-words"],
       [data-kind="sentence-builder"],
       [data-kind="match-pairs"]
@@ -26,7 +32,10 @@
     line-height: 1.25;
     text-align: left;
   }
-  .english-panel--asking .english-run .english-run__item .english-widget:is(
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget:is(
       [data-kind="order-words"],
       [data-kind="sentence-builder"],
       [data-kind="match-pairs"]
@@ -36,7 +45,10 @@
     grid-row: 1;
     justify-self: end;
   }
-  .english-panel--asking .english-run .english-run__item .english-widget:is(
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget:is(
       [data-kind="order-words"],
       [data-kind="sentence-builder"],
       [data-kind="match-pairs"]
@@ -46,7 +58,10 @@
     grid-row: 2;
     min-width: 0;
   }
-  .english-panel--asking .english-run .english-run__item .english-widget:is(
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget:is(
       [data-kind="order-words"],
       [data-kind="sentence-builder"],
       [data-kind="match-pairs"]
@@ -54,5 +69,92 @@
     > .english-gloss {
     grid-column: 1 / -1;
     grid-row: 3;
+  }
+}
+
+@media (max-height: 380px) and (orientation: landscape) {
+  /* Read-and-answer: the word choices get wider columns so a word
+     like "apples" is not broken across lines. */
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="read-and-answer"]
+    .english-widget__body {
+    grid-template-columns: minmax(0, 1fr) 164px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="read-and-answer"]
+    .english-choice-grid
+    .kit-button {
+    font-size: 14px;
+    padding: 4px;
+  }
+  /* Same-initial-sound solved: the gloss sits under the board, not
+     in the sound-letter row. */
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="same-initial-sound"]
+    > .english-gloss {
+    grid-row: 5;
+  }
+  .english-panel--asking .english-run .english-feedback {
+    max-height: 44px;
+    overflow: hidden;
+    align-self: start;
+    line-height: 1.15;
+  }
+}
+
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] {
+    align-items: start;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="place-sticker"]
+    .english-ps-status {
+    font-size: 13px;
+    line-height: 1.25;
+    margin-top: 8px;
+  }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="place-sticker"]
+    .english-widget__body
+    > * {
+    flex: none;
+  }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking .english-run .english-run__item .english-ps-place {
+    padding: 1px;
+    gap: 0;
+  }
+  .english-panel--asking .english-run .english-run__item .english-ps-place .english-picture-emoji {
+    font-size: 18px;
+    line-height: 1;
+  }
+  .english-panel--asking .english-run .english-run__item .english-ps-place .english-word {
+    font-size: 13px;
+    line-height: 1.1;
+  }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="place-sticker"] {
+    grid-template-rows: auto auto auto;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="place-sticker"]
+    > .english-widget__body {
+    height: auto;
+    align-self: start;
   }
 }

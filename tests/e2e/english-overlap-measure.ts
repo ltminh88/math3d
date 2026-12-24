@@ -88,7 +88,7 @@ export async function overlapFaults(page: Page): Promise<string[]> {
         const oy = Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top);
         if (ox > 3 && oy > 3)
           faults.push(
-            `overlap ${Math.round(ox)}x${Math.round(oy)} ${a.what} over ${b.what}`,
+            `overlap ${Math.round(ox)}x${Math.round(oy)} ${a.what} [${Math.round(a.box.left)},${Math.round(a.box.top)} ${Math.round(a.box.width)}x${Math.round(a.box.height)}] over ${b.what} [${Math.round(b.box.left)},${Math.round(b.box.top)} ${Math.round(b.box.width)}x${Math.round(b.box.height)}]`,
           );
       }
     }

@@ -9,10 +9,10 @@
 // book content; the run sits in the look panel's asking frame.
 import { type Locator, type Page, test } from '@playwright/test';
 import type { EnglishScriptSlot } from '../../src/english/english-types';
+import { overlapFaults } from './english-overlap-measure';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { bootForWorkbook } from './look-wb-number-pictures-helpers';
 import { currentAnswer } from './look-wb-variants-helpers';
-import { overlapFaults } from './english-overlap-measure';
 import { type Press, presser } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN' });
@@ -202,9 +202,7 @@ async function measure(page: Page): Promise<Measured> {
       ]
         .map((sel) => {
           const el = run.querySelector(sel);
-          return el
-            ? `${sel.slice(1)}=${parseFloat(getComputedStyle(el).fontSize)}`
-            : '';
+          return el ? `${sel.slice(1)}=${parseFloat(getComputedStyle(el).fontSize)}` : '';
         })
         .filter(Boolean)
         .join(' '),
@@ -260,7 +258,10 @@ function check(m: Measured, label: string, height: number, failures: string[]): 
   // No iPad text smaller than on main: the big case-pair letter, the
   // prompt sentence and the check button keep their main sizes.
   const big = Object.fromEntries(
-    m.bigFonts.split(' ').filter(Boolean).map((kv) => kv.split('=')),
+    m.bigFonts
+      .split(' ')
+      .filter(Boolean)
+      .map((kv) => kv.split('=')),
   ) as Record<string, string>;
   if (big['english-cp-big'] && Number(big['english-cp-big']) < 56)
     failures.push(`${label}: cp-big ${big['english-cp-big']}px < 56`);
@@ -343,7 +344,9 @@ test('hints, a wrong tap and solved keep answers in place on iPad', async ({ pag
         ['solved', afterRight],
       ] as const) {
         if (!before || !box || Math.abs(box.x - before.x) > 2 || Math.abs(box.y - before.y) > 2)
-          failures.push(`${form.name}: answer moved after ${when}`);
+          failures.push(
+            `${form.name}: answer moved after ${when} ${JSON.stringify(before)} -> ${JSON.stringify(box)}`,
+          );
       }
     }
     // Then a fresh round for the hint rungs at both frames.

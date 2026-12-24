@@ -142,7 +142,7 @@
   .english-panel--asking
     .english-run:has(.english-next:not([hidden]))
     .english-run__item
-    .english-widget
+    .english-widget:not([data-kind="same-initial-sound"])
     > .english-gloss {
     grid-row: 3;
   }

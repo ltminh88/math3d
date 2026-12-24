@@ -179,11 +179,7 @@
     min-width: 0;
     overflow: hidden;
   }
-  .level-layer
-    .english-panel--asking
-    .english-run
-    .english-np-picture
-    .english-picture-emoji {
+  .level-layer .english-panel--asking .english-run .english-np-picture .english-picture-emoji {
     max-width: 100%;
   }
 }

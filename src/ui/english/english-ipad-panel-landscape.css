@@ -55,12 +55,18 @@
   /* Short frames anchor the widget at the top instead of reserving
      gloss space, so the gloss grows into the empty bottom. */
   .level-layer .english-panel--asking .english-run .english-run__item {
-    justify-content: safe center;
+    justify-content: flex-start;
   }
   /* The gloss keeps its space while hidden, so centring the spare
      height does not move the answers when it appears. */
   .level-layer .english-panel--asking .english-run .english-gloss[hidden] {
     display: grid;
     visibility: hidden;
+  }
+}
+@media (min-width: 1000px) and (min-height: 600px) and (max-width: 1279px),
+  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  .level-layer .english-panel--asking .english-run .english-run__item .english-widget {
+    margin-top: max(0px, calc((100cqh - 500px) / 2));
   }
 }
