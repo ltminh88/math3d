@@ -26,7 +26,7 @@ function formable(word: string, tiles: readonly string[]): boolean {
 }
 
 /** An extra letter after which the tiles still spell only `word`, or null when none fits. */
-function extraLetterFor(word: string, rng: Rng): string | null {
+export function extraLetterFor(word: string, rng: Rng): string | null {
   const rivals = knownRealWords().filter((w) => w !== word && w.length === word.length);
   const fits = [...EXTRA_LETTERS].filter(
     (letter) =>

@@ -75,7 +75,10 @@ export function checkAnswer(item: EnglishItem, attempt: EnglishAttempt): Checked
     }
     case 'order-words': {
       if (attempt.kind !== 'order-words') throw new Error('checkAnswer: kind mismatch');
-      if (item.skillId === 'en-lwb-spell' && attempt.words.join('') === item.words.join('')) {
+      // Spelling (workbook or lent, phase 2): letter tiles, judged as one word.
+      const spelling =
+        item.picture !== undefined && item.words.every((word) => /^[a-z]$/.test(word));
+      if (spelling && attempt.words.join('') === item.words.join('')) {
         return { correct: true, wrongPickIndex: null };
       }
       let firstWrong: number | null = null;

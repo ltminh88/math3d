@@ -7,6 +7,7 @@
 // stubs owned by 3A/3B — the planner never yields them until their stage
 // maps are filled, so the stubs are unreachable in a run.
 import type { Rng } from '../../learning/seeded-rng';
+import { EXTRA_KIND_ITEM_KIND, type ExtraKind } from '../content/extra-kinds-by-stage';
 import type { SkillTier } from '../../learning/skill-tiers';
 import type {
   EnglishItem,
@@ -17,6 +18,7 @@ import type {
 } from '../english-types';
 import { kindsForSkill } from './item-planner';
 import { casePairItem } from './items/case-pair-item';
+import { extraKindItem } from './items/extra-kind-items';
 import { colorByTextItem } from './items/color-by-text-item';
 import { fillPatternItem } from './items/fill-pattern-item';
 import { initialSoundItem } from './items/initial-sound-item';
@@ -44,6 +46,8 @@ export { CONFUSABLE_LETTER, poolFor };
 export interface ItemVariant {
   readonly pictureFill?: boolean;
   readonly trueFalseLayout?: TrueFalseLayout;
+  /** A lent workbook kind (phase 2), built from the stage's own words. */
+  readonly extraKind?: ExtraKind;
 }
 
 /** Build one item of `kind` for `skillId` at `tier` from the unit's own words. */
@@ -55,6 +59,12 @@ export function generateItem(
   rng: Rng,
   variant: ItemVariant = {},
 ): EnglishItem {
+  if (variant.extraKind !== undefined) {
+    if (EXTRA_KIND_ITEM_KIND[variant.extraKind] !== kind) {
+      throw new Error(`generateItem: ${variant.extraKind} does not ride ${kind}`);
+    }
+    return extraKindItem(variant.extraKind, skillId, unit, rng);
+  }
   if (!kindsForSkill(skillId).includes(kind)) {
     throw new Error(`generateItem: ${skillId} cannot make ${kind}`);
   }
