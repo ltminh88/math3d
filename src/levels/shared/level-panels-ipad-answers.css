@@ -7,7 +7,7 @@
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
     min-height: 620px
   ) and (max-height: 829px),
-  (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
   :is(
       .garden-panel:has(> .garden-scene > svg),
       .numberfort-panel:has(> .numberfort-scene > svg),
@@ -41,7 +41,8 @@
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
     min-height: 620px
   ),
-  (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  (orientation: landscape) and (min-width: 1250px) and (max-width: 1399px) and (min-height: 830px),
+  (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
   :is(
       .cave-panel,
       .garden-panel:not(:has(> .garden-scene > svg)),
@@ -69,7 +70,7 @@
 /* Above the answers of the garden and the number fort in the 400 px column stands their picture:
    answers in pairs, three short ones in one row, long ones stacked. In the market and the workshop
    short answers share one row, and the picture has the height of the second. */
-@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1399px) and (
     min-height: 830px
   ) {
   :is(.garden-panel:has(> .garden-scene > svg), .numberfort-panel:has(> .numberfort-scene > svg))
