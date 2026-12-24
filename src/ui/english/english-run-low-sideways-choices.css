@@ -170,3 +170,33 @@
     font-size: 16px;
   }
 }
+@media (max-height: 380px) and (orientation: landscape) {
+  /* Read-and-answer: the word choices get wider columns so a word
+     like "apples" is not broken across lines. */
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="read-and-answer"]
+    .english-widget__body {
+    grid-template-columns: minmax(0, 1fr) 164px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="read-and-answer"]
+    .english-choice-grid
+    .kit-button {
+    font-size: 14px;
+    padding: 4px;
+  }
+  /* Same-initial-sound solved: the gloss sits under the board, not
+     in the sound-letter row. */
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="same-initial-sound"]
+    > .english-gloss {
+    grid-row: 5;
+  }
+  .english-panel--asking .english-run .english-feedback {
+    max-height: 44px;
+    overflow: hidden;
+  }
+}

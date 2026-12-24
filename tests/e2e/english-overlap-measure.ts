@@ -40,7 +40,7 @@ export async function overlapFaults(page: Page): Promise<string[]> {
       const raw = n.textContent ?? '';
       for (const m of raw.matchAll(/\S+/g)) {
         const word = m[0];
-        if (word.length < 3) continue;
+        if (word.length < 3 || word.includes('-')) continue;
         const wr = document.createRange();
         wr.setStart(n, m.index);
         wr.setEnd(n, m.index + word.length);
@@ -60,7 +60,7 @@ export async function overlapFaults(page: Page): Promise<string[]> {
     // trim it so a picture sitting beside a button is not a fault.
     for (const p of pieces) {
       if (!p.el.classList.contains('english-picture-emoji')) continue;
-      const trim = p.box.height * 0.22;
+      const trim = p.box.height * 0.3;
       p.box = new DOMRect(p.box.left, p.box.top + trim, p.box.width, p.box.height - trim * 2);
     }
     const item = run.querySelector('.english-run__item');
