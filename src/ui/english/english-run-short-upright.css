@@ -232,3 +232,11 @@
     grid-area: footer;
   }
 }
+@media (max-height: 699px) and (orientation: portrait) {
+  .english-panel--asking .english-run {
+    padding: 4px;
+  }
+  .english-panel--asking .english-widget {
+    gap: 2px 8px;
+  }
+}

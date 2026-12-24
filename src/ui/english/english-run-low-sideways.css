@@ -4,7 +4,7 @@
    stay in sight asking, with hints and after a wrong try; solved may
    drop cue, listen and check, keeping the correct answer and gloss.
    Each property is declared once per frame range. */
-@media (max-height: 345px) and (orientation: landscape) {
+@media (max-height: 380px) and (orientation: landscape) {
   .english-panel--asking .english-widget {
     gap: 4px 8px;
   }
@@ -127,7 +127,7 @@
     gap: 1px;
   }
 }
-@media (max-height: 345px) and (orientation: landscape) {
+@media (max-height: 380px) and (orientation: landscape) {
   .english-panel--asking .english-widget:not([data-kind="true-false"]) {
     display: grid;
     grid-template-columns: 150px minmax(0, 1fr);
@@ -175,7 +175,7 @@
     display: none;
   }
 }
-@media (max-height: 345px) and (orientation: landscape) {
+@media (max-height: 380px) and (orientation: landscape) {
   .english-panel--asking .english-pair-column .english-picture-choice {
     font-size: 28px;
   }
@@ -198,7 +198,7 @@
     gap: 2px;
   }
 }
-@media (max-height: 345px) and (orientation: landscape) {
+@media (max-height: 380px) and (orientation: landscape) {
   .english-panel--asking .english-pair-column .kit-button:not(.english-picture-choice) {
     padding: 2px 6px;
     line-height: 1.15;
@@ -218,7 +218,7 @@
     padding: 0;
   }
 }
-@media (max-height: 345px) and (orientation: landscape) {
+@media (max-height: 380px) and (orientation: landscape) {
   .english-panel--asking .english-run__header,
   .english-panel--asking .english-run__footer {
     min-height: 0;
@@ -235,7 +235,7 @@
     gap: 2px;
   }
 }
-@media (max-height: 345px) and (orientation: landscape) {
+@media (max-height: 380px) and (orientation: landscape) {
   .english-panel--asking .english-run {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -256,7 +256,7 @@
     grid-area: footer;
   }
 }
-@media (max-height: 345px) and (orientation: landscape) {
+@media (max-height: 380px) and (orientation: landscape) {
   .english-panel--asking .english-cue {
     grid-column: 1;
     grid-row: 1;
@@ -268,5 +268,83 @@
   }
   .english-panel--asking .english-gloss {
     grid-row: 3;
+  }
+}
+@media (min-height: 346px) and (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking .english-run .english-widget[data-kind] .english-cue {
+    display: block;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind] .english-listen {
+    display: inline-flex;
+    min-height: 44px;
+  }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking .english-widget .english-check.english-np-check {
+    min-height: 44px;
+  }
+  .english-panel--asking .english-np-status {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .english-panel--asking .english-np-lines {
+    gap: 0;
+  }
+  .english-panel--asking .english-gloss {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="number-pictures"]
+    .english-np-check {
+    min-height: 44px;
+    height: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="number-pictures"]
+    .english-np-picture {
+    font-size: 28px;
+  }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="number-pictures"]
+    .english-np-pictures
+    .english-np-picture {
+    min-height: 52px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="sentence-match"] .english-choice {
+    min-height: 44px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] .english-ps-board {
+    max-height: 150px;
+  }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="number-pictures"]
+    .english-np-pictures
+    .english-np-picture {
+    min-height: 44px;
+    font-size: 26px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="number-pictures"]
+    .english-np-line {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="fill-picture"] .english-picture {
+    font-size: 40px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] {
+    gap: 2px;
   }
 }

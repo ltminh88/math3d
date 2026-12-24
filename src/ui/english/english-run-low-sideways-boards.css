@@ -4,7 +4,7 @@
    stay in sight asking, with hints and after a wrong try; solved may
    drop cue, listen and check, keeping the correct answer and gloss.
    Board kinds. Each property is declared once per frame range. */
-@media (max-height: 345px) and (orientation: landscape) {
+@media (max-height: 380px) and (orientation: landscape) {
   .english-panel--asking .english-widget[data-kind="case-pair"] .english-cp-big {
     font-size: 36px;
   }
@@ -152,7 +152,7 @@
     min-height: 64px;
   }
 }
-@media (max-width: 639px) and (max-height: 345px) and (orientation: landscape) {
+@media (max-width: 639px) and (max-height: 380px) and (orientation: landscape) {
   .english-panel--asking
     .english-run
     .english-widget:is([data-kind="color-by-text"], [data-kind="place-sticker"])
