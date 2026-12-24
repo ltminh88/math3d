@@ -71,7 +71,7 @@ export function mountReasoningRound(o: ReasoningRoundPanelOptions): ReasoningRou
   next.addEventListener('click', () => o.onNext());
 
   const say = (text: string, tone: 'success' | 'gentle' | '') => {
-    feedback.textContent = text;
+    setExpressionText(feedback, text);
     feedback.className = `feedback ${tone}`.trim();
     // Under a long hint and two steps it can land below the panel's edge on a small phone.
     feedback.scrollIntoView?.({ block: 'nearest' });

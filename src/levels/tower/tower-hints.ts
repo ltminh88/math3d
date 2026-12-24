@@ -4,6 +4,7 @@
 // by the three-miss path, which records the floor as not correct (learning-core ladder, rung 5).
 // `hintSpec` is pure (tested); `renderHint` writes it into the recovered hint area.
 import type { HintRung } from '../../learning/hint-ladder';
+import { setExpressionText } from '../../ui/kit/expression-spans';
 import type { TowerEquation, TowerStep } from './tower-question-formats';
 import type { TowerStrings } from './tower-strings';
 
@@ -129,7 +130,7 @@ export function renderHint(
   const spec = hintSpec(rung, step);
   const text = ts(spec.key, spec.vars);
   const p = document.createElement('p');
-  p.textContent = text;
+  setExpressionText(p, text);
   area.replaceChildren(p);
   area.hidden = false;
   area.dataset.rung = String(rung);

@@ -1,5 +1,6 @@
 // Draws a city hint into the recovered hint area: the sentence, plus for rung 2 the split
 // "8 = 5 + 3" in the two band colours the building uses (with a shape cue, not colour alone).
+import { setExpressionText } from '../../ui/kit/expression-spans';
 import type { CityHint } from './city-hints';
 import type { CityStrings } from './city-strings';
 
@@ -26,7 +27,7 @@ function bandModel(t: number, bands: { first: number; rest: number }): HTMLEleme
 export function renderCityHint(area: HTMLElement, ts: CityStrings, hint: CityHint): string {
   const text = ts(hint.key, hint.params);
   const p = document.createElement('p');
-  p.textContent = text;
+  setExpressionText(p, text);
   const t = Number(hint.params.t);
   area.replaceChildren(p, ...(hint.bands ? [bandModel(t, hint.bands)] : []));
   area.hidden = false;

@@ -17,6 +17,13 @@
 // a comparison blank or sign joins two sides the same way ("102 ☐ 944",
 // "761 ☐ 200 + 50 + 4"). Time words count as units only inside a sum, so a
 // clock reading in prose ("7 giờ 30 phút") stays plain text.
+//
+// A word with hyphens is one piece as well, with the number before it: a line
+// may break after a hyphen, and "6 xăng-ti-" over "mét" reads as metres. The
+// "vuông" of a square unit belongs to it: without it the area is a length.
+//
+// A sum may be longer than its line ("1 m = 10 dm = 100 cm = 1 000 mm"). Each
+// number in it is a piece with its unit, so the line breaks at a sign then.
 import './expression-spans.css';
 
 export interface TextPart {
@@ -34,11 +41,13 @@ const OPERAND = String.raw`\(?(?:${TIME}|${NUMBER}|[☐□…])(?: ?(?:${UNIT}|$
 // A sum: operands joined by spaced operators, a comparison blank or sign, or
 // "=", at least one join, so "1 m = 10 dm = 100 cm" and
 // "200 ml × 2 + 200 ml = ?" each stay whole.
-const SUM = String.raw`${OPERAND}(?: (?:[+\-−×:☐<>]) ${OPERAND}| ?= ?${OPERAND})+`;
+const SUM = String.raw`${OPERAND}(?: (?:[+\-−×÷:☐<>]) ${OPERAND}| ?= ?${OPERAND})+`;
 // A short number with its unit stays together too.
 const WITH_UNIT = `${NUMBER} ?${UNIT}`;
-const EXPRESSION = new RegExp(`${SUM}|${TIME}|${WITH_UNIT}`, 'gu');
+const HYPHENATED = String.raw`(?:${NUMBER} )?\p{L}+(?:-\p{L}+)+(?: vuông(?![\p{L}]))?`;
+const EXPRESSION = new RegExp(`${SUM}|${TIME}|${WITH_UNIT}|${HYPHENATED}`, 'gu');
 const TRAILING_PUNCT = /^[.,?!;:]/;
+const MEASURE = new RegExp(String.raw`(\(?${NUMBER} ?${UNIT}\)?[.,?!;:]?)`, 'gu');
 
 /** The text as plain runs and expression runs, in order, nothing lost. */
 export function splitExpressions(text: string): TextPart[] {
@@ -56,6 +65,16 @@ export function splitExpressions(text: string): TextPart[] {
   return parts;
 }
 
+/** One expression on one line; one longer than the line keeps its numbers and units together. */
+function pieceOf(text: string, doc: Document): HTMLElement {
+  const span = doc.createElement('span');
+  span.className = 'kit-expr';
+  const runs = text.split(MEASURE);
+  if (runs.length === 1 || runs[1] === text) span.textContent = text;
+  else for (const [i, run] of runs.entries()) if (run) span.append(i % 2 ? pieceOf(run, doc) : run);
+  return span;
+}
+
 /**
  * Fill `host` with `text`, each expression wrapped in a `.kit-expr` span. A `lead` (the tick
  * of a finished step) shares one piece of text with the first part, which gets no span: a
@@ -67,6 +86,9 @@ export function setExpressionText(
   doc: Document = document,
   lead = '',
 ): void {
+  // Text first: Safari up to 26 does not see a span that fills an empty host, so a style that asks
+  // whether there is a remark, ":has(.feedback:not(:empty))", would not apply.
+  host.textContent = lead + text;
   host.replaceChildren?.();
   for (const [i, part] of splitExpressions(text).entries()) {
     const before = i === 0 ? lead : '';
@@ -74,9 +96,6 @@ export function setExpressionText(
       host.append(before + part.text);
       continue;
     }
-    const span = doc.createElement('span');
-    span.className = 'kit-expr';
-    span.textContent = part.text;
-    host.append(span);
+    host.append(pieceOf(part.text, doc));
   }
 }
