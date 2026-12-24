@@ -20,8 +20,29 @@ export interface ClipPlayer {
   stop(): void;
 }
 
-export function createClipPlayer(createAudio: (url: string) => ClipAudio): ClipPlayer {
+/**
+ * Fetches a clip whole so the service worker stores it: the audio element
+ * asks by Range and a 206 answer is never cached, so without this a heard
+ * clip is gone offline. A plain fetch gets the full 200, which CacheFirst
+ * stores; later range requests are sliced from that copy (rangeRequests).
+ */
+export function warmClipCache(url: string): void {
+  void fetch(url).catch(() => {
+    // Offline or refused: the clip still plays (or not) as before.
+  });
+}
+
+export function createClipPlayer(
+  createAudio: (url: string) => ClipAudio,
+  warm: (url: string) => void = warmClipCache,
+): ClipPlayer {
   let current: ClipAudio | null = null;
+  const warmed = new Set<string>();
+  const warmOnce = (url: string): void => {
+    if (warmed.has(url)) return;
+    warmed.add(url);
+    warm(url);
+  };
   const stop = () => {
     current?.pause();
     current = null;
@@ -30,6 +51,7 @@ export function createClipPlayer(createAudio: (url: string) => ClipAudio): ClipP
     stop,
     play: (urls) => {
       stop();
+      for (const url of urls) warmOnce(url);
       const element = createAudio(urls[0] as string);
       current = element;
       let index = 0;
