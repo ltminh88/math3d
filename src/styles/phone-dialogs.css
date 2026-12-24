@@ -1,19 +1,24 @@
 /* Shop, sticker book, settings, world map and the choice of the child on phones only: a narrow
-   upright phone, or a short one held sideways. iPad frames match neither query. Long lists still
-   scroll inside the dialog; this sheet only keeps text at least 13 px, controls finger-sized, and
-   cards clear of a notch. The dialog and the picker are named by their id where the sheet of what
-   they hold is loaded later than this one. */
-@media (max-width: 700px), (max-height: 520px) {
+   upright phone, or a short one held sideways (956 px is the widest). iPads and computers match
+   neither query, a low window included. Long lists still scroll inside the dialog; this sheet only
+   keeps text at least 13 px, controls finger-sized, and cards clear of a notch. The dialog and the
+   picker are named by their id where the sheet of what they hold is loaded later than this one. */
+@media (max-width: 700px), (max-height: 520px) and (max-width: 1000px) {
   #dialog {
-    max-width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 28px);
-    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 36px);
+    /* Beside a notch nothing is left free but the notch: practice questions need the width. */
+    max-width: calc(100vw - 2 * max(14px, env(safe-area-inset-left), env(safe-area-inset-right)));
+    max-height: calc(100dvh - 2 * max(18px, env(safe-area-inset-top), env(safe-area-inset-bottom)));
+  }
+  /* Rows scroll by underneath the close button: a switch in them must not take a tap on it. */
+  #dialog .dialog-close {
+    z-index: 1;
   }
   #dialog .dialog-eyebrow,
   #world-map .dialog-eyebrow,
   #dialog .sticker-name,
   #dialog .progress-summary > span,
+  #dialog .quiz-footer > span,
   #profile-picker .profile-last,
-  .map-region strong,
   .map-replay-stage small {
     font-size: 13px;
   }
@@ -25,10 +30,6 @@
   }
   #world-map .dialog-eyebrow {
     margin-bottom: 3px;
-    line-height: 1.2;
-  }
-  /* A name in two lines leaves its row as high as the icon, so the list of places fits as before. */
-  .map-region strong {
     line-height: 1.2;
   }
 
@@ -57,24 +58,26 @@
   }
 }
 
-/* In a narrow card the badge of the child who played last stands above the face, not on it. */
-@media (max-width: 560px) {
-  #profile-picker .profile-card {
-    padding-top: 38px;
+/* Below the map the names of the places had 12 px. A name in two lines leaves its row as high as
+   the icon, so the list fits as before. */
+@media (max-width: 700px) {
+  .map-region strong {
+    font-size: 13px;
+    line-height: 1.2;
   }
 }
 
 /* Beside the map the list of regions is one column wide, with room for these words. */
-@media (max-height: 480px) and (min-width: 720px) {
+@media (max-height: 480px) and (min-width: 720px) and (max-width: 1000px) {
   .map-region small,
   .map-region em {
     font-size: 13px;
   }
 }
 
-/* Phones held sideways: compact rows so settings and the profile cards need far less scrolling,
-   without shrinking any text or control. */
-@media (max-height: 520px) {
+/* Phones held sideways: compact rows so settings and the profile cards need far less scrolling.
+   Headings and the faces of the children are smaller too, small words and buttons are not. */
+@media (max-height: 520px) and (max-width: 1000px) {
   #dialog:has(.settings-row),
   #dialog:has(.sticker-tabs) {
     padding: 18px 22px;
@@ -135,5 +138,13 @@
   }
   #profile-picker .profile-name {
     font-size: 20px;
+  }
+}
+
+/* In a narrow card the badge of the child who played last stands above the face, not on it. After
+   the rules for low screens, which an upright phone of up to 520 px matches as well. */
+@media (max-width: 560px) {
+  #profile-picker .profile-card {
+    padding-top: 38px;
   }
 }

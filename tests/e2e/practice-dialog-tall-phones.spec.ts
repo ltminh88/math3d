@@ -1,5 +1,5 @@
-// Tall phones (over 900 px) were never measured in the practice dialog:
-// every maths question, picture and words, both languages, every state.
+// The practice dialog on tall phones (over 900 px: opened from the home screen, without a
+// browser's bars): every maths question, picture and words, both languages, every state.
 import { test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
 import { questionStatesWithExtras } from './practice-question-extras';

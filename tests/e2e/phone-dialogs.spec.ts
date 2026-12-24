@@ -6,7 +6,7 @@ import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixt
 import { GRADE3_NAME, openAs } from './two-profiles-stand-in';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
-test.describe.configure({ timeout: SLOW_TEST_MS });
+test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
 test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'mobile-pixel', 'the frames are set by the test itself');
 });

@@ -72,17 +72,18 @@
 
 ## 2026-12-24 — Every sticker has a name
 
-- 120 of the 268 stickers showed the internal code of their exercise instead of a name. All have a
+- 121 of the 268 stickers showed the internal code of their exercise instead of a name. All have a
   Vietnamese and an English name now.
 - The longest older names were shortened, so that each one fits its card on a phone.
 
 ## 2026-12-24 — Shop, sticker book, settings and map are readable on phones
 
 - The small words of these screens, of the practice dialog and of the bridge quiz stood at 10 to 12 px
-  on phones. They are 13 px now, and the dialogs are no higher for it.
+  on phones. They are 13 px now, and the dialogs are at most a few pixels higher for it.
 - Held sideways, the settings, the sticker book and the choice of the child are more compact, so a
-  child scrolls less, and nothing lies under a notch. The badge "Lần trước" stands above the face of
-  the child who played last instead of on it.
+  child scrolls less, and nothing lies under a notch. The badge "Lần trước" stands clear of the face
+  of the child who played last instead of on it.
+- A switch in the settings no longer takes taps meant for the close button above it.
 
 ## 2026-12-24 — Sums stay whole wherever a level writes a sentence
 

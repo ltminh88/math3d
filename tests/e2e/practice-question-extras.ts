@@ -68,7 +68,7 @@ async function questionStateExtras(
         );
         if (!own || !visible(el)) continue;
         const size = Number.parseFloat(getComputedStyle(el).fontSize);
-        if (size > 0 && size < 12.5) {
+        if (size > 0 && size < 13) {
           smallText += 1;
           if (samples.length < 3) samples.push(`text ${el.className} ${size}px`);
         }
