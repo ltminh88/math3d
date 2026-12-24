@@ -12,9 +12,9 @@
 :is(.level-layer, #dialog-content) svg .ws-label--small {
   font-size: max(14px, min(var(--readable, 0px), 24px));
 }
-/* Side lengths sit in the room beside a shape; past 20 they meet the side. */
+/* Side lengths sit in the room beside a shape; past 21 they meet the side. */
 :is(.level-layer, #dialog-content) svg .ws-side-label {
-  font-size: max(15px, min(var(--readable, 0px), 20px));
+  font-size: max(15px, min(var(--readable, 0px), 21px));
   transform: translate(calc(var(--nx) * var(--grow) * 0.9), calc(var(--ny) * var(--grow) * 0.9));
 }
 :is(.level-layer, #dialog-content) svg .ws-gate-label {
@@ -48,7 +48,7 @@
 }
 :is(.level-layer, #dialog-content) svg .ws-ruler-unit {
   font-size: max(15px, min(var(--readable, 0px), 20px));
-  transform: translate(calc(var(--grow) * -0.2), calc(var(--grow) * -2.2));
+  transform: translate(calc(var(--grow) * -0.6), calc(var(--grow) * -2.6));
 }
 :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-item {
   font-size: max(15px, min(var(--readable, 0px), 20px));
@@ -59,7 +59,7 @@
   transform: translateX(calc((var(--col) - (var(--cols) - 1) / 2) * var(--grow) - var(--grow)));
 }
 :is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-place-label {
-  font-size: max(15px, min(var(--readable, 0px), 22px));
+  font-size: max(15px, min(var(--readable, 0px), 24px));
   transform: translateX(calc((var(--col) - (var(--cols) - 1) / 2) * var(--grow) * 1.6));
 }
 :is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-unit-label {

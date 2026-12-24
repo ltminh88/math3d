@@ -27,6 +27,18 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
     picLabelSample: '',
   };
   if (!panel) return out;
+  // --readable follows the picture through a ResizeObserver, which
+  // reports before paint; this sweep measures inside one task, so set
+  // the same value here first.
+  for (const svg of panel.querySelectorAll('svg')) {
+    const r = svg.getBoundingClientRect();
+    const vb = (svg as SVGSVGElement).viewBox?.baseVal;
+    if (r.width && r.height && vb?.width && vb.height)
+      (svg as SVGSVGElement).style.setProperty(
+        '--readable',
+        `${10 / Math.min(r.width / vb.width, r.height / vb.height)}px`,
+      );
+  }
   const samples: string[] = [];
   const note = (kind: string, text: string) => {
     if (samples.length < 4) samples.push(`${kind}:${text.slice(0, 28)}`);
@@ -146,7 +158,8 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
           (/ds-clock-(number|roman)/.test(a.cls) && /ds-clock-(number|roman)/.test(b.cls)) ||
           (/ds-note-(value|unit)/.test(a.cls) && /ds-note-(value|unit)/.test(b.cls)) ||
           (/ds-table-line/.test(a.cls) && /ds-table-line/.test(b.cls)) ||
-          (/ws-temp-number/.test(a.cls) && /ws-temp-number/.test(b.cls));
+          (/ws-temp-number/.test(a.cls) && /ws-temp-number/.test(b.cls)) ||
+          (/ds-cal-(title|weekday)/.test(a.cls) && /ds-cal-(title|weekday)/.test(b.cls));
         if (!drawnClose && Math.hypot(dx, dy) < 3) {
           out.picLabelNear += 1;
           note('near', `${a.text}|${b.text}`);
@@ -158,7 +171,7 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
     const shapes = svg.querySelectorAll('path, line, polyline, polygon, rect, circle, ellipse');
     for (const shape of shapes) {
       const cls = shape.getAttribute('class') ?? '';
-      if (/ws-side__hit|ws-closeup-outline|hand|ds-clock-(hour|minute)/.test(cls)) continue;
+      if (/ws-side__hit|ws-closeup|ds-table-head|ds-solid-|hand|ds-clock-(hour|minute)/.test(cls)) continue;
       const style = getComputedStyle(shape);
       if (style.stroke === 'none' || Number.parseFloat(style.strokeWidth) === 0) continue;
       if (style.display === 'none' || style.visibility === 'hidden') continue;

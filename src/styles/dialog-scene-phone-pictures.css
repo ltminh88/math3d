@@ -87,3 +87,8 @@
     flex: none;
   }
 }
+
+/* A solid's three measures share one cell with its letter. */
+:is(.level-layer, #dialog-content) svg.dialog-scene--solids .ds-solid-dim {
+  font-size: max(15px, min(var(--readable, 0px), 20px));
+}

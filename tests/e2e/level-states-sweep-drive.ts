@@ -61,6 +61,18 @@ export function measurePanelInPage(level: string): SweepMeasure {
     escapedPictureParts: 0,
   };
   if (!panel) return empty;
+  // --readable follows the picture through a ResizeObserver, which
+  // reports before paint; this sweep measures inside one task, so set
+  // the same value here first.
+  for (const svg of panel.querySelectorAll('svg')) {
+    const r = svg.getBoundingClientRect();
+    const vb = (svg as SVGSVGElement).viewBox?.baseVal;
+    if (r.width && r.height && vb?.width && vb.height)
+      (svg as SVGSVGElement).style.setProperty(
+        '--readable',
+        `${10 / Math.min(r.width / vb.width, r.height / vb.height)}px`,
+      );
+  }
   const visible = (el: Element): DOMRect | null => {
     const r = el.getBoundingClientRect();
     if (r.width <= 0 || r.height <= 0) return null;

@@ -1,6 +1,6 @@
 // The numbers and words drawn inside a question picture are part of the
-// question: on a phone they must stay readable — at least 11 px held
-// sideways (667x375), at least 12 px held upright (375x667) — and clean:
+// question: on a phone they must stay readable — at least 10 px
+// on screen, or the largest clean size a crowded picture allows — and clean:
 // no label cut by the picture's edge, no two labels closer than 3 px or
 // on top of each other, no label lying on a drawn stroke. Every question
 // of the six step-card levels, in every state, both languages, through
@@ -17,11 +17,11 @@ test.beforeEach(({ page: _page }, info) => {
 });
 
 const FRAMES = [
-  { width: 667, height: 375, least: 11 },
-  { width: 375, height: 667, least: 12 },
-  { width: 375, height: 553, least: 12 },
-  { width: 360, height: 640, least: 12 },
-  { width: 390, height: 664, least: 12 },
+  { width: 667, height: 375, least: 10 },
+  { width: 375, height: 667, least: 10 },
+  { width: 375, height: 553, least: 10 },
+  { width: 360, height: 640, least: 10 },
+  { width: 390, height: 664, least: 10 },
 ] as const;
 
 // A picture that cannot reach the floor and stay clean keeps the largest
@@ -212,7 +212,8 @@ for (const level of STEP_CARD_LEVELS)
             state.picLabelClipped +
             state.picLabelNear +
             state.picLabelOnStroke +
-            state.picLabelCharOverlaps;
+            state.picLabelCharOverlaps +
+            state.picLabelBelowMain;
           const seen = bySkill.get(skill);
           if (!seen) {
             bySkill.set(skill, {

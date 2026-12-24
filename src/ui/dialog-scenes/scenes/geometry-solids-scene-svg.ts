@@ -39,9 +39,9 @@ function drawBox(
     svgEl('polygon', { points: top, class: 'ds-solid-top' }),
     svgEl('polygon', { points: side, class: 'ds-solid-side' }),
     svgEl('rect', { x, y, width: fw, height: fh, class: 'ds-solid-front' }),
-    dsLabel(x + fw / 2, y + fh + 16, `${w} cm`),
-    dsLabel(x - 8, y + fh / 2, `${h} cm`, 'end'),
-    dsLabel(x + fw + dx + 6, y + dy / 2, `${d} cm`, 'start'),
+    dsLabel(x + fw / 2, y + fh + 16, `${w} cm`, 'middle', 'ds-solid-dim'),
+    dsLabel(x - 8, y + fh / 2, `${h} cm`, 'end', 'ds-solid-dim'),
+    dsLabel(x + fw + dx + 6, y + dy / 2, `${d} cm`, 'start', 'ds-solid-dim'),
   );
 }
 
