@@ -1,4 +1,4 @@
-// Extra-kind generators (phase 2, pure): the workbook's case-pair,
+// Extra-kind generators (pure): the workbook's case-pair,
 // spell-letters and true-false built from the stage's own words, for CEC
 // and LOOK "Từ mới". The workbook generators keep their own pools; these
 // only run when the planner lent the kind (`variant.extraKind`).

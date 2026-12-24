@@ -64,7 +64,7 @@ export interface KindChoice {
   readonly extraKind?: ExtraKind;
 }
 
-/** The skill's own kinds first, then its lent kinds (phase 2). */
+/** The skill's own kinds first, then its lent kinds. */
 export function kindChoicesFor(
   skillId: EnglishSkillId,
   extra: readonly ExtraKind[],

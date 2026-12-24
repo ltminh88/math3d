@@ -1,4 +1,4 @@
-// Extra kinds by stage (phase 2): the workbook's three kinds — case-pair,
+// Extra kinds by stage: the workbook's three kinds — case-pair,
 // spell-letters, true-false — lent to CEC and LOOK "Từ mới" stages without
 // new skill ids and without touching `kindsForSkill`. The planner takes this
 // table as an option; without it a run plans exactly as before. A kind is
@@ -11,10 +11,15 @@ import type {
   EnglishUnit,
   ExtraKind,
 } from '../english-types';
-import { lookAlike } from './look-wb/look-wb-look-alike-families';
+import {
+  CEC_TRUE_FALSE_OBJECTS,
+  extraLookAlike,
+  TRUE_FALSE_COLOR_WORDS,
+} from './extra-true-false-words';
 import { TRUE_FALSE_OBJECT_WORDS } from './look-wb/look-wb-true-false-objects';
 
 export type { ExtraKind };
+export { extraLookAlike };
 
 /** The item kind each extra kind is planned and generated as. */
 export const EXTRA_KIND_ITEM_KIND: Readonly<Record<ExtraKind, EnglishItemKind>> = {
@@ -23,121 +28,10 @@ export const EXTRA_KIND_ITEM_KIND: Readonly<Record<ExtraKind, EnglishItemKind>> 
   'true-false': 'true-false',
 };
 
-/**
- * Things a CEC true/false sentence may name: bank words with a clear
- * picture, consonant-initial (so "a" always fits) with a plain -s plural.
- * Left out: people, body parts, uncountables (milk, jam), vowel-initial
- * words (egg, arm), -es plurals (fox, watch) and unique things (sun, moon).
- */
-const CEC_TRUE_FALSE_OBJECTS: readonly string[] = [
-  'bag',
-  'ball',
-  'banana',
-  'bat',
-  'bear',
-  'bird',
-  'cake',
-  'cap',
-  'car',
-  'cat',
-  'clock',
-  'cow',
-  'doll',
-  'door',
-  'drum',
-  'duck',
-  'fish',
-  'frog',
-  'goat',
-  'guitar',
-  'hat',
-  'hippo',
-  'horse',
-  'house',
-  'jewel',
-  'jug',
-  'kettle',
-  'key',
-  'king',
-  'kite',
-  'koala',
-  'lamp',
-  'lamb',
-  'lemon',
-  'lion',
-  'mouse',
-  'nest',
-  'nose',
-  'nut',
-  'panda',
-  'pear',
-  'pen',
-  'pig',
-  'pizza',
-  'plane',
-  'queen',
-  'quail',
-  'quilt',
-  'rabbit',
-  'robot',
-  'ruler',
-  'shirt',
-  'snail',
-  'snake',
-  'sock',
-  'taxi',
-  'tent',
-  'tiger',
-  'train',
-  'uniform',
-  'van',
-  'vase',
-  'vest',
-  'vet',
-  'volleyball',
-  'whale',
-  'wolf',
-  'yolk',
-  'zebra',
-  'zip',
-  'zoo',
-];
-
-/** Colours a true/false card may name, when the stage has taught them. */
-const TRUE_FALSE_COLOR_WORDS: readonly string[] = [
-  'red',
-  'blue',
-  'green',
-  'yellow',
-  'purple',
-  'black',
-];
-
-/**
- * Picture families a child could mix up at a glance, on top of the LOOK
- * workbook families: two of one family never share a true/false scene.
- */
-export const EXTRA_LOOK_ALIKE_FAMILIES: readonly (readonly string[])[] = [
-  ['yolk', 'egg'],
-  ['ball', 'volleyball'],
-  ['jug', 'kettle'],
-  ['van', 'taxi'],
-  ['uniform', 'shirt', 'vest'],
-  ['noodles', 'mix'],
-];
-
 export interface ExtraTrueFalseObject {
   readonly word: string;
   readonly plural: string;
   readonly picture: string;
-}
-
-/** Workbook look-alike families plus the CEC pairs above. */
-export function extraLookAlike(a: string, b: string): boolean {
-  return (
-    lookAlike(a, b) ||
-    EXTRA_LOOK_ALIKE_FAMILIES.some((family) => family.includes(a) && family.includes(b))
-  );
 }
 
 /** The unit's own words by name, pictured ones only. */
