@@ -4,7 +4,7 @@
 [plan.md](plan.md) · `plans/261206-1000-question-bank-plus-50-percent/english-content-pr-recipe.md` · cần phase 1
 
 ## Overview
-Ưu tiên cao: đây là cuốn của bé lớp 1 và là cuốn đang lặp nhiều nhất ở chặng chữ cái. Trạng thái: pending.
+Ưu tiên cao: đây là cuốn của bé lớp 1 và là cuốn đang lặp nhiều nhất ở chặng chữ cái. Trạng thái: in-progress.
 
 ## Key Insights
 - Kho đã có 235 từ, nhưng mỗi chặng chữ cái chỉ dùng 4–7 từ khoá của sách. Chữ B có sẵn 19 từ mà chỉ dùng 6.

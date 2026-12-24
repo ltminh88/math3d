@@ -1,0 +1,144 @@
+/* Full-height iPad landscape (1194x834 without Safari bars) keeps the regular
+   400 px right-hand column. Inside that column the pad takes six keys to a
+   row, and a picture gives back the height that a hint, a remark or a long list
+   of steps needs, so the heaviest questions fit without scrolling. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 830px
+  ) {
+  .garden-panel .kit-pad,
+  .numberfort-panel .kit-pad,
+  .cave-panel .kit-pad,
+  .market-panel .kit-pad,
+  .workshop-panel .kit-pad {
+    grid-template-columns: repeat(6, minmax(44px, 1fr));
+    column-gap: 5px;
+    max-width: none;
+    & .kit-pad__key {
+      min-width: 44px;
+    }
+  }
+  /* Four long choose-all sentences fit the column when their lines and
+     padding stand closer. */
+  .level-layer .cave-panel .kit-multi {
+    gap: 6px;
+  }
+  .level-layer .cave-panel .kit-multi .kit-multi__option {
+    padding-block: 5px;
+    font-size: 18px;
+    line-height: 1.2;
+  }
+  .workshop-panel .kit-step--done .kit-step__prompt,
+  .garden-panel .kit-step--done .kit-step__prompt,
+  .numberfort-panel .kit-step--done .kit-step__prompt,
+  .market-panel .kit-step--done .kit-step__prompt,
+  .cave-panel .kit-step--done .kit-step__prompt {
+    display: inline;
+    margin: 0;
+  }
+  /* A sentence as an answer may break, so its gap belongs to the question. */
+  .cave-panel .kit-step--done .kit-step__prompt {
+    margin-right: 0.35em;
+  }
+  .workshop-panel .kit-step--done .kit-step__answer,
+  .garden-panel .kit-step--done .kit-step__answer,
+  .numberfort-panel .kit-step--done .kit-step__answer,
+  .market-panel .kit-step--done .kit-step__answer {
+    margin-left: 0.35em;
+    white-space: nowrap;
+  }
+  /* The picture opens at its own size and gives back exactly what the words
+     and keys lack; nothing else shrinks (as the column sums do in
+     level-column-sums.css, which keeps its own rules). A fixed cap while a hint
+     was open left the numbers of a thermometer 4 px high beside an empty half
+     screen. */
+  .level-layer
+  :is(
+    .garden-panel:has(> .garden-scene:not([data-keeps-answers]) > svg),
+    .numberfort-panel:has(> .numberfort-scene:not([data-keeps-answers]) > svg),
+    .market-panel:has(> .market-scene > svg):not(:has(.kit-step--multi)),
+    .workshop-panel:has(> .workshop-board-host svg):not(:has(.workshop-tiles))
+  ) {
+    display: flex;
+    flex-direction: column;
+    & > * {
+      flex: none;
+    }
+    &
+      :is(
+        .garden-scene,
+        .numberfort-scene,
+        .market-scene,
+        .workshop-board-host,
+        .workshop-board,
+        .workshop-board > div:not(.workshop-fence)
+      ) {
+      display: flex;
+      flex: 0 1 auto;
+      flex-direction: column;
+      min-height: 0;
+    }
+    & :is(.garden-scene, .numberfort-scene, .market-scene, .workshop-board-host) svg {
+      display: block;
+      flex: 0 1 auto;
+      width: 100%;
+      min-height: 0;
+    }
+    /* "Walked so far" and its button share the row under the fence. */
+    & .workshop-board > .workshop-fence {
+      display: grid;
+      flex: 0 1 auto;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 8px;
+      min-height: 0;
+      & > svg {
+        grid-column: 1 / -1;
+        align-self: stretch;
+      }
+      & > .workshop-walk {
+        margin: 0;
+      }
+      & > .workshop-walk-next {
+        width: auto;
+        padding-inline: 16px;
+      }
+    }
+    /* Four times of day one under another left no room: the clock paid for a hint and a remark, and
+       the answers rose under the finger. Two to a row leave the clock its size. */
+    & .market-card .kit-choices--long button {
+      flex: 1 1 calc(50% - 5px);
+      min-width: max-content;
+      padding-inline: 6px;
+      font-size: 17px;
+    }
+    /* A calendar leaves the room of a remark as soon as a hint is open, not when it comes. */
+    &:has(> .hint-area:not([hidden])) > .market-scene svg:has(> .ds-cal-cell) {
+      flex-basis: 240px;
+    }
+    /* Margins add up in a flex column, they do not fold into one. */
+    & > .feedback {
+      margin-block: 8px 4px;
+    }
+    & > .hint-area {
+      margin-top: 8px;
+    }
+  }
+  .field-tool {
+    min-height: 45px;
+  }
+  /* The banknotes stand beside the question in a panel wider than the column:
+     the guide card stops before it. */
+  .level-layer:has(.market-panel .kit-step--multi) .market-guide {
+    width: calc(100% - 684px);
+  }
+}
+
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 800px
+  ) {
+  /* Setting a clock: this face leaves room for a hint and a remark, so it keeps its size. */
+  .market-panel .kit-clock-setter__face {
+    width: min(200px, calc(100dvh - 626px));
+  }
+}

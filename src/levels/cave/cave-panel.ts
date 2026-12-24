@@ -2,6 +2,7 @@
 // dot per chamber, and the riddle panel (format title, the kit step card, feedback, hint, next).
 // Recovered classes: glass, question-intro, text-button, primary, feedback, hint-area, reward-pop.
 import { tc } from '../../i18n/common-strings';
+import { setExpressionText } from '../../ui/kit/expression-spans';
 import type { CaveStrings } from './cave-strings';
 
 export interface CavePanelHandlers {
@@ -47,7 +48,6 @@ export class CavePanel {
     this.next.addEventListener('click', handlers.onNext);
     this.next.hidden = true;
     this.hintArea.hidden = true;
-    this.hintArea.setAttribute('aria-live', 'polite');
     this.title.id = 'cave-format';
     this.panel.setAttribute('aria-labelledby', this.title.id);
     this.panel.append(
@@ -82,7 +82,7 @@ export class CavePanel {
   showHint(rung: number, text: string): void {
     this.hintArea.hidden = false;
     this.hintArea.dataset.rung = String(rung);
-    this.hintArea.textContent = text;
+    setExpressionText(this.hintArea, text);
   }
 
   /** Hides the hint and its offer (new chamber). */
@@ -98,7 +98,7 @@ export class CavePanel {
   }
 
   setFeedback(text: string, tone: 'success' | 'gentle' | '' = ''): void {
-    this.feedback.textContent = text;
+    setExpressionText(this.feedback, text);
     this.feedback.className = `feedback ${tone}`.trim();
   }
 

@@ -3,6 +3,7 @@
 // Recovered classes: glass, question-intro, equation, answers/answer, secondary, primary,
 // text-button, feedback, hint-area, reward-pop.
 import { tc } from '../../i18n/common-strings';
+import { setExpressionText } from '../../ui/kit/expression-spans';
 import { createNumberPad, type NumberPad } from '../../ui/kit/number-pad';
 import { type ChoiceCard, CityChoiceCards } from './city-choice-cards';
 import type { CityRound } from './city-round-flow';
@@ -90,7 +91,7 @@ export class CityPanel {
   showRound(round: CityRound, index: number, total: number, prompt: string, guide: string): void {
     Object.assign(this.panel.dataset, { round: index, kind: round.kind, product: round.product });
     this.setRound(index, total);
-    this.prompt.textContent = prompt;
+    setExpressionText(this.prompt, prompt);
     this.say(guide);
     const { table: t, other: m, product: p } = round;
     const sum = (answer: string) => `${t} × ${m} = ${answer || '?'}`;
@@ -144,7 +145,7 @@ export class CityPanel {
   }
 
   setFeedback(text: string, tone: 'success' | 'gentle' | '' = ''): void {
-    this.feedback.textContent = text;
+    setExpressionText(this.feedback, text);
     this.feedback.className = `feedback ${tone}`.trim();
   }
 

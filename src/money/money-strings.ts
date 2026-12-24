@@ -82,7 +82,7 @@ const en = {
   askRecognize: 'How much is this banknote worth?',
   totalStory: 'Here are some banknotes.',
   askTotal: 'How many dong is that altogether?',
-  exchangeStory: 'Exchange 1 {big} dong note for {small} dong notes.',
+  exchangeStory: 'Exchange one {big} dong note for {small} dong notes.',
   askExchange: 'How many {small} dong notes is that?',
   changeStory:
     '{name} buys {count} {item}. Each one costs {price} dong. {name} pays with a {paid} dong note.',

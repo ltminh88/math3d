@@ -1,7 +1,8 @@
 /* The dialog's sheets ask for its picture with `:has(.daily-scene > .dialog-scene)`, never with
    `:empty`: Safari does not look at such a rule again when the picture arrives
-   (safari-has-empty-picture.test.ts). `:has(.feedback:not(:empty))` is safe, as the remark is
-   text, but not with a `>` before it (safari-has-empty-child.test.ts). */
+   (safari-has-empty-picture.test.ts). `:has(.feedback:not(:empty))` is safe, as the remark goes in
+   as text before its sums get their pieces (kit/expression-spans.ts), but not with a `>` before it
+   (safari-has-empty-child.test.ts). */
 @import "./practice-dialog-frame.css";
 @import "./practice-dialog-low-frames.css";
 @import "./practice-dialog-english.css";

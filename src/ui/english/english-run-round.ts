@@ -1,23 +1,18 @@
-// One English run round: plan the weakest skill, take a stored pack item when skill + kind
-// match, else generate; mount the widget, run the miss budget, record. Abort records nothing.
+// One English run round: plan the weakest skill, take its item (a stored pack item or an own
+// one); mount the widget, run the miss budget, record. Abort records nothing.
 import type { EnglishAttempt } from '../../english/engine/answer-check';
 import { checkAnswer } from '../../english/engine/answer-check';
 import { englishWrongFeedback } from '../../english/engine/english-wrong-feedback';
-import { freshPlannedItem, playablePackItem } from '../../english/engine/fresh-english-item';
-import { pickPackItem } from '../../english/engine/pack-item-pick';
-import type { EnglishItem } from '../../english/english-types';
 import { skillKey } from '../../learning/fact-key';
-import { mergeAvoid } from '../../learning/last-run-items';
 import { rewardPolicyFor } from '../../learning/reward-policy';
 import { traceTier } from '../../learning/scoring';
 import type { QuestionOutcome } from '../../learning/session-recorder';
-import { skillTierOf } from '../../learning/skill-tiers';
 import { StepMissBudget } from '../../levels/shared/step-miss-budget';
 import { appSettings } from '../../store/app-settings';
 import { activeLearner } from '../active-learner';
 import { autoHelpAfterMisses, kindTraits, placedTilesForTier } from './english-kind-traits';
 import { runHintStep } from './english-run-hint';
-import { playableValueCheckOrFallback } from './english-run-round-item';
+import { itemForRound } from './english-run-round-item';
 import type { EnglishRoundContext, EnglishRoundResult } from './english-run-round-types';
 import { tei } from './english-strings';
 import type { EnglishWidget, EnglishWidgetHooks } from './english-widget-layout';
@@ -26,32 +21,7 @@ import { mountWidget } from './english-widget-mount';
 export async function playEnglishRound(ctx: EnglishRoundContext): Promise<EnglishRoundResult> {
   const { shell, learning } = ctx;
   const planned = ctx.planner.next(ctx.last);
-  const stat = learning.stats()[`sk:${planned.skillId}`];
-  const tier = skillTierOf(stat);
-  // 1A: a review round drills an earlier skill from that skill's own unit —
-  // the current unit has no words in the earlier skill's range, so
-  // generating from it would throw on an empty pool.
-  const unit =
-    planned.source === 'review' ? (ctx.reviewUnitFor?.(planned.skillId) ?? ctx.unit) : ctx.unit;
-  // A stored pack item joins when skill + kind (and picture fill) match and it belongs to
-  // this stage or an earlier one, preferring unseen; previous-run items come last.
-  const seen = mergeAvoid(stat?.seen ?? [], ctx.lastRun.previous, ctx.shown);
-  let packIndex = pickPackItem(ctx.packRefItems, ctx.usedPack, planned, seen, ctx.packGate);
-  let item: EnglishItem;
-  if (packIndex >= 0) {
-    ctx.usedPack.add(packIndex);
-    item = playablePackItem(ctx.packItems[packIndex] as EnglishItem, learning.rng, seen);
-  } else {
-    item = freshPlannedItem(planned, tier, unit, learning.rng, seen).item;
-  }
-  const playable = await playableValueCheckOrFallback(
-    item,
-    packIndex >= 0 ? (ctx.packRefItems[packIndex] as EnglishItem) : null,
-    () => freshPlannedItem(planned, tier, unit, learning.rng, seen).item,
-  );
-  item = playable.item;
-  if (playable.usedFallback) packIndex = -1;
-  const seenFingerprint = playable.seenFingerprint;
+  const { item, fingerprint: seenFingerprint } = await itemForRound(ctx, planned);
   ctx.shown.push(seenFingerprint);
   // Recorded at show time: a run left early still counts as the previous run.
   ctx.lastRun.record(seenFingerprint);

@@ -3,6 +3,7 @@
 // feedback, hint, next). Recovered classes: glass, question-intro, text-button, primary,
 // feedback, hint-area, reward-pop.
 import { tc } from '../../i18n/common-strings';
+import { setExpressionText } from '../../ui/kit/expression-spans';
 import type { NumberfortStrings } from './numberfort-strings';
 
 export interface NumberfortPanelHandlers {
@@ -50,7 +51,6 @@ export class NumberfortPanel {
     this.next.addEventListener('click', handlers.onNext);
     this.next.hidden = true;
     this.hintArea.hidden = true;
-    this.hintArea.setAttribute('aria-live', 'polite');
     this.title.id = 'numberfort-stage';
     this.panel.setAttribute('aria-labelledby', this.title.id);
     this.panel.append(
@@ -86,7 +86,7 @@ export class NumberfortPanel {
   showHint(rung: number, text: string): void {
     this.hintArea.hidden = false;
     this.hintArea.dataset.rung = String(rung);
-    this.hintArea.textContent = text;
+    setExpressionText(this.hintArea, text);
   }
 
   /** Hides the hint and its offer (new round). */
@@ -102,7 +102,7 @@ export class NumberfortPanel {
   }
 
   setFeedback(text: string, tone: 'success' | 'gentle' | '' = ''): void {
-    this.feedback.textContent = text;
+    setExpressionText(this.feedback, text);
     this.feedback.className = `feedback ${tone}`.trim();
   }
 

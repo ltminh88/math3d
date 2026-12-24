@@ -144,8 +144,9 @@
   }
   /* Keeping "1 000" whole wraps the continue button to two lines; trim its
      padding and margin so the opening view still shows seven whole rows
-     at 375x667 (the button stays well over 44 px). */
+     at 375x667. Where its words fit one line it keeps a finger's height. */
   .lesson-continue {
+    min-height: 44px;
     padding-block: 9px;
     margin-bottom: 8px;
   }

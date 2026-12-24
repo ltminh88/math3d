@@ -3,6 +3,7 @@
 // Recovered classes: glass, question-intro, equation, answers/answer, text-button, primary,
 // feedback, hint-area, reward-pop.
 import { tc } from '../../i18n/common-strings';
+import { setExpressionText } from '../../ui/kit/expression-spans';
 import { createNumberPad, type NumberPad } from '../../ui/kit/number-pad';
 import { TowerAnswerButtons } from './tower-answer-buttons';
 import type { TowerStep } from './tower-question-formats';
@@ -125,7 +126,7 @@ export class TowerPanel {
   }
 
   setFeedback(text: string, tone: 'success' | 'gentle' | '' = ''): void {
-    this.feedback.textContent = text;
+    setExpressionText(this.feedback, text);
     this.feedback.className = `feedback ${tone}`.trim();
   }
 

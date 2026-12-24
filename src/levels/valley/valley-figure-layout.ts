@@ -7,30 +7,43 @@ import { type FigureLayout, nameRef, toBoard, type ValleyChip } from './valley-l
 
 type SolidsScene = Extract<GeoScene, { kind: 'solids' }>;
 
+/** The longest edge of the only block on the board, and of the largest of several (board units). */
+const ONLY_BLOCK = 2.6;
+const LARGEST_BLOCK = 1.55;
+
+/** Each of several blocks has its own scale: to one scale a cube of 1 cm beside a box of 9 cm is
+ *  a few pixels wide. A longer block still looks longer, and every block keeps its own shape. */
+function scaleOf(dims: readonly number[], largest: number, single: boolean): number {
+  const own = Math.max(...dims);
+  return single ? ONLY_BLOCK / own : (LARGEST_BLOCK * (0.6 + (0.4 * own) / largest)) / own;
+}
+
 export function layoutSolids(scene: SolidsScene): FigureLayout {
   const single = scene.solids.length === 1;
   const largest = Math.max(...scene.solids.flatMap((s) => s.dims));
-  const k = (single ? 2.6 : 1.55) / largest;
   const chips: ValleyChip[] = [];
   const draws: FigureLayout['draws'][number][] = [];
   const targets: FigureLayout['targets'][number][] = [];
   scene.solids.forEach((solid, i) => {
-    const [a = 1, b = 1, c = 1] = solid.dims;
-    const [w, h, d] = [a * k, b * k, c * k];
+    const k = scaleOf(solid.dims, largest, single);
+    const [w = k, h = k, d = k] = solid.dims.map((edge) => edge * k);
     const cell = single ? ([0, 0] as const) : (CELLS[i] ?? [0, 0]);
     const at = toBoard(cell[0], cell[1]);
-    draws.push({ kind: 'block', c: at, size: [w, h, d], group: `block:${i}` });
-    // Edge lengths on the front-bottom, left-upright and right-depth edges (as in the book).
-    chips.push(
-      { at: [at[0], at[1] + d / 2 + 0.3], text: `${a} cm`, kind: 'size' },
-      { at: [at[0] - w / 2 - 0.15, at[1] + d / 2], y: h / 2, text: `${b} cm`, kind: 'size' },
-      { at: [at[0] + w / 2 + 0.35, at[1]], text: `${c} cm`, kind: 'size' },
-    );
-    if (!single) chips.push({ at: [at[0] - 1.9, at[1] - 1.1], text: solid.label, kind: 'letter' });
+    const block = { c: at, size: [w, h, d] } as const;
+    draws.push({ kind: 'block', ...block, group: `block:${i}` });
+    for (const axis of [0, 1, 2] as const)
+      chips.push({
+        at,
+        text: `${solid.dims[axis] ?? 1} cm`,
+        kind: 'size',
+        edge: { of: block, axis },
+      });
+    if (!single) chips.push({ at: [at[0] - 1.9, at[1] - 1.35], text: solid.label, kind: 'letter' });
     targets.push({
       id: single ? 'block' : `block:${i}`,
       kind: 'block',
       at,
+      y: h / 2,
       name: nameRef('tBlock', { l: solid.label }),
       right: true,
       ...(single ? {} : { option: `o${i}` }),

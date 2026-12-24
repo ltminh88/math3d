@@ -114,8 +114,8 @@ export function installValleyTestHook(
         eke: controller.board.eke.corner,
         selected: [...controller.board.selected],
         aid: controller.board.aid,
-        turnSteps: controller.board.camera.steps,
-        viewSettled: controller.board.camera.settled,
+        turnSteps: controller.board.turnSteps,
+        viewSettled: controller.board.settled,
         gardenStones: gardenStones(),
       };
     },

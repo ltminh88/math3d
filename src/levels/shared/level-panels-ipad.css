@@ -1,0 +1,188 @@
+/* iPad frames: the question panel stands in two columns — picture and hint on the left,
+   the step card on the right — instead of one 400 px column that scrolled up to 301 px
+   (place value at 744x1133, choose-all at 1194x834). The remark stands beside the hint
+   button, in the row that is always there: a row of its own made the panel, which is docked
+   at the bottom, push the answers up under a finger that taps twice. In half a panel a
+   picture is smaller than across the whole one, so those that only read at full width
+   (things to count, number lines, a clock to set) have a layout of their own in
+   level-panels-ipad-cards.css. Column sums with their live picture, the tile board and
+   the pick-the-notes question keep their own layouts. Phone frames are untouched. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 620px
+  ) and (max-height: 829px),
+  (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  .level-layer
+    .garden-panel:not(:has(> .garden-scene[data-keeps-answers])):has(> .garden-scene > svg),
+  .level-layer
+    .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])):has(
+      > .numberfort-scene > svg
+    ),
+  .level-layer .cave-panel,
+  .level-layer .market-panel:not(:has(.kit-step--multi)):has(> .market-scene > svg),
+  .level-layer
+    .workshop-panel:not(:has(.workshop-tiles)):has(> .workshop-board-host > .workshop-board) {
+    display: grid;
+    /* Two halves; the hint button is the first part of the left one. */
+    grid-template-columns: max-content minmax(0, 1fr) calc(50% - 8px);
+    column-gap: 16px;
+    /* Empty rows (no pots, no hint yet, no feedback) must not hold the panel open: the
+       inherited row gap did. The picture's row keeps its automatic minimum for the same
+       reason: with `min-height: 0` it counts as empty too, and the height of the card is
+       dealt out to all empty rows (100-180 px of blank panel). */
+    row-gap: 6px;
+    align-content: start;
+    overflow-y: auto;
+  }
+  .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-kind,
+  .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])) > .numberfort-stage,
+  .market-panel:not(:has(.kit-step--multi)) > .market-stage,
+  .workshop-panel:not(:has(.workshop-tiles)) > .workshop-station,
+  .cave-panel > .cave-format {
+    grid-area: title;
+  }
+  .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-scene,
+  .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])) > .numberfort-scene,
+  .market-panel:not(:has(.kit-step--multi)) > .market-scene,
+  .workshop-panel:not(:has(.workshop-tiles)) > .workshop-board-host {
+    grid-area: scene;
+  }
+  .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-card,
+  .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])) > .numberfort-card,
+  .market-panel:not(:has(.kit-step--multi)) > .market-card,
+  .workshop-panel:not(:has(.workshop-tiles)) > .workshop-card-host {
+    grid-area: card;
+  }
+  .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-pots {
+    grid-area: pots;
+  }
+  .garden-panel:not(:has(> .garden-scene[data-keeps-answers])),
+  .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])),
+  .market-panel:not(:has(.kit-step--multi)),
+  .workshop-panel:not(:has(.workshop-tiles)) {
+    grid-template-areas:
+      "title title card"
+      "scene scene card"
+      "pots pots card"
+      "hint hint card"
+      "hintbtn feedback feedback"
+      "next next next";
+  }
+  .cave-panel {
+    grid-template-areas:
+      "title title title"
+      "card card card"
+      "hintbtn feedback feedback"
+      "hint hint hint"
+      "next next next";
+  }
+  .cave-panel > .cave-card {
+    grid-area: card;
+  }
+  .garden-panel > .garden-hint,
+  .numberfort-panel > .numberfort-hint,
+  .cave-panel > .cave-hint,
+  .market-panel > .market-hint,
+  .workshop-panel > .workshop-hint {
+    grid-area: hint;
+  }
+  .garden-panel > .feedback,
+  .numberfort-panel > .feedback,
+  .cave-panel > .feedback,
+  .market-panel > .feedback,
+  .workshop-panel > .feedback {
+    grid-area: feedback;
+  }
+  .level-layer
+    :is(
+      .garden-panel:has(> .garden-scene:not([data-keeps-answers]) > svg),
+      .numberfort-panel:has(> .numberfort-scene:not([data-keeps-answers]) > svg),
+      .cave-panel,
+      .market-panel:has(> .market-scene > svg):not(:has(.kit-step--multi)),
+      .workshop-panel:has(> .workshop-board-host > .workshop-board):not(:has(.workshop-tiles))
+    )
+    > .feedback {
+    align-self: center;
+    margin: 0;
+  }
+  .garden-panel > .garden-hint-button,
+  .numberfort-panel > .numberfort-hint-button,
+  .cave-panel > .cave-hint-button,
+  .market-panel > .market-hint-button,
+  .workshop-panel > .workshop-actions {
+    grid-area: hintbtn;
+  }
+  .garden-panel > .garden-next,
+  .numberfort-panel > .numberfort-next,
+  .cave-panel > .cave-next,
+  .market-panel > .market-next,
+  .workshop-panel.answered:not(:has(.workshop-tiles)) > .workshop-actions {
+    grid-area: next;
+  }
+  /* A computer's window shows what the keys do, below everything else. */
+  :is(.garden-keys, .numberfort-keys, .cave-keys, .market-keys, .workshop-keys) {
+    grid-row: 8;
+    grid-column: 1 / -1;
+  }
+  .garden-panel .kit-pad,
+  .numberfort-panel .kit-pad,
+  .cave-panel .kit-pad,
+  .market-panel .kit-pad,
+  .workshop-panel .kit-pad {
+    grid-template-columns: repeat(6, minmax(44px, 1fr));
+    column-gap: 5px;
+    max-width: none;
+    & .kit-pad__key {
+      min-width: 44px;
+    }
+  }
+  /* While a hint or feedback stands under the picture, the picture gives height back instead of
+     pushing them out of sight. A column sum has its own, lower limit (level-column-sums.css), and
+     an upright iPad has one for all (level-panels-ipad-portrait.css). */
+  .garden-panel:has(.garden-hint:not([hidden]), .feedback.success, .feedback.gentle)
+    > .garden-scene:where(:not([data-keeps-answers]))
+    svg,
+  .numberfort-panel:has(.numberfort-hint:not([hidden]), .feedback.success, .feedback.gentle)
+    > .numberfort-scene:where(:not([data-keeps-answers]))
+    svg {
+    max-height: calc(100dvh - 445px);
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+    display: block;
+  }
+  .field-tool {
+    min-height: 45px;
+  }
+}
+
+/* A question without a picture has one column where its panel is docked at the bottom, and the
+   remark beside the hint button there too. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 620px
+  ) and (max-height: 799px),
+  (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  .level-layer
+    :is(
+      .garden-panel:not(:has(> .garden-scene > svg)),
+      .numberfort-panel:not(:has(> .numberfort-scene > svg)),
+      .market-panel:not(:has(> .market-scene > svg)),
+      .workshop-panel:not(:has(.workshop-tiles, .workshop-board))
+    ) {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-areas:
+      "title title"
+      "scene scene"
+      "pots pots"
+      "card card"
+      "hintbtn feedback"
+      "hint hint"
+      "next next";
+    row-gap: 0;
+    align-content: start;
+    & > .feedback {
+      align-self: center;
+      margin: 0;
+    }
+  }
+}

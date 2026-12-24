@@ -3,10 +3,11 @@
 // length ratio on it shows true (90° stays 90° at any aspect ratio); solids rounds tilt to a 3/4
 // view so blocks read as 3D. VLM's line and the answer panel cover part of the canvas (right side
 // when wide, bottom when narrow): the view is shifted into the free area (a view offset keeps the
-// axis perpendicular) and pulled back until the figure fits. The ⟲/⟳ buttons (R key) turn the
-// view in 45° steps: top-down that spins the board in its own plane, so angles stay true. Turns
-// and tilts are eased (instant with reduced motion). Phase 25b: the zoom factor scales that
-// auto-fit distance (0.6×–1.6×); the free-area shift is untouched by zooming.
+// axis perpendicular) and pulled back until the figure fits. For a flat figure the ⟲/⟳ buttons (R
+// key) turn the view in 45° steps: that spins the board in its own plane, so angles stay true
+// (stone blocks turn where they stand instead: valley-solids-view.ts). Turns and tilts are eased
+// (instant with reduced motion). Phase 25b: the zoom factor scales that auto-fit distance
+// (0.6×–1.6×); the free-area shift is untouched by zooming.
 import { PerspectiveCamera, Vector3 } from 'three';
 import { clampZoomFactor } from '../shared/level-zoom';
 
@@ -95,6 +96,14 @@ export class ValleyCamera {
   rotate(direction: 1 | -1): void {
     this.turnGoal += direction * TURN_STEP;
     if (this.reducedMotion) this.turn = this.turnGoal;
+    this.apply();
+  }
+
+  /** Back to the view from the front, the short way round (every round starts there). */
+  straighten(): void {
+    this.turn -= Math.round(this.turn / (Math.PI * 2)) * Math.PI * 2;
+    this.turnGoal = 0;
+    if (this.reducedMotion) this.turn = 0;
     this.apply();
   }
 

@@ -3,6 +3,7 @@
 // hint, next) and the ⟲/⟳ view buttons over the board. Recovered classes: glass, question-intro,
 // text-button, primary, feedback, hint-area, reward-pop.
 import { tc } from '../../i18n/common-strings';
+import { setExpressionText } from '../../ui/kit/expression-spans';
 import { isCoarsePointer } from '../../ui/pointer-kind';
 import type { ValleyStrings } from './valley-strings';
 
@@ -93,8 +94,8 @@ export class ValleyPanel {
         el('li', i < index ? 'done' : i === index ? 'current' : ''),
       ),
     );
-    this.prompt.textContent = prompt;
-    this.story.textContent = story;
+    setExpressionText(this.prompt, prompt);
+    setExpressionText(this.story, story);
     this.story.hidden = false;
     this.cardHost.replaceChildren();
     this.setFeedback('');
@@ -108,14 +109,14 @@ export class ValleyPanel {
   }
 
   setFeedback(text: string, tone: 'success' | 'gentle' | '' = ''): void {
-    this.feedback.textContent = text;
+    setExpressionText(this.feedback, text);
     this.feedback.className = `feedback ${tone}`.trim();
   }
 
   showHint(text: string, rung: number, last: boolean): void {
     this.hintArea.hidden = false;
     this.hintArea.dataset.rung = String(rung);
-    this.hintArea.textContent = text;
+    setExpressionText(this.hintArea, text);
     this.offerHint(false);
     this.hint.disabled = last;
   }
