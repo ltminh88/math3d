@@ -60,24 +60,26 @@ jobs:
       # 8-minute full chain), so desktop, tablet-portrait and tablet-landscape (3) each got one
       # more shard. The tablet-portrait shard with both lesson-practice (45 machine minutes) and
       # lesson-walkthrough (40) then took 87-108 minutes: six shards part the two, and desktop
-      # (5) and mobile (3) follow, so no shard should pass 70 minutes. With parity that is 20
-      # jobs at once, the most this account can run.
+      # (5) and mobile (3) followed. Equal numbers of tests still left one shard at 103 minutes
+      # beside one at 27, so PWTEST_SHARD_WEIGHTS below gives the shards of a project equal
+      # minutes instead, and one desktop shard became a mobile one: no shard should pass 70
+      # minutes. With parity that is 20 jobs at once, the most this account can run.
       matrix:
         include:
-          - { project: desktop-chromium, shard: 1, of: 5 }
-          - { project: desktop-chromium, shard: 2, of: 5 }
-          - { project: desktop-chromium, shard: 3, of: 5 }
-          - { project: desktop-chromium, shard: 4, of: 5 }
-          - { project: desktop-chromium, shard: 5, of: 5 }
+          - { project: desktop-chromium, shard: 1, of: 4 }
+          - { project: desktop-chromium, shard: 2, of: 4 }
+          - { project: desktop-chromium, shard: 3, of: 4 }
+          - { project: desktop-chromium, shard: 4, of: 4 }
           - { project: tablet-portrait, shard: 1, of: 6 }
           - { project: tablet-portrait, shard: 2, of: 6 }
           - { project: tablet-portrait, shard: 3, of: 6 }
           - { project: tablet-portrait, shard: 4, of: 6 }
           - { project: tablet-portrait, shard: 5, of: 6 }
           - { project: tablet-portrait, shard: 6, of: 6 }
-          - { project: mobile-pixel, shard: 1, of: 3 }
-          - { project: mobile-pixel, shard: 2, of: 3 }
-          - { project: mobile-pixel, shard: 3, of: 3 }
+          - { project: mobile-pixel, shard: 1, of: 4 }
+          - { project: mobile-pixel, shard: 2, of: 4 }
+          - { project: mobile-pixel, shard: 3, of: 4 }
+          - { project: mobile-pixel, shard: 4, of: 4 }
           - { project: tablet-landscape, shard: 1, of: 3 }
           - { project: tablet-landscape, shard: 2, of: 3 }
           - { project: tablet-landscape, shard: 3, of: 3 }
@@ -89,7 +91,18 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      # How many tests each shard takes, in file order, worked out from the e2e-timing files
+      # uploaded below. Playwright reads them as shares, so they stay about right while tests
+      # are added; work them out again when a shard passes 80 minutes.
       - run: npm run test:e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}/${{ matrix.of }}
+        env:
+          PWTEST_SHARD_WEIGHTS: >-
+            ${{ fromJSON('{
+            "desktop-chromium": "157:189:318:261",
+            "tablet-portrait": "158:155:78:63:291:180",
+            "mobile-pixel": "223:305:82:141",
+            "tablet-landscape": "214:389:148"
+            }')[matrix.project] }}
       # On failure keep the evidence: test-results/ holds the per-test trace.zip,
       # error-context.md and failure screenshots (trace is 'retain-on-failure' in
       # playwright.config.ts).
