@@ -683,10 +683,49 @@ describe('generateItem for the three 3B kinds', () => {
       ],
       ['Where is the bed?', 'bedroom', 'Is the bed in the bedroom?', 'Is the bed in the bathroom?'],
       ['What is on the table?', 'clock', 'Is the clock on the table?', 'Is the cat on the table?'],
+      ['What is big?', 'library', 'Is the library big?', 'Is the park big?'],
+      [
+        'What is near my school?',
+        'library',
+        'Is the library near my school?',
+        'Is the park near my school?',
+      ],
+      [
+        'What is near the park?',
+        'market',
+        'Is the market near the park?',
+        'Is the school near the park?',
+      ],
+      ['What do I like?', 'market', 'Do I like the market?', 'Do I like the park?'],
+      ['What can the frog do?', 'jump', 'Can the frog jump?', 'Can the frog fly?'],
+      ['What do I like?', 'frog', 'Do I like the frog?', 'Do I like the cow?'],
+      ['What can the dog do?', 'swim', 'Can the dog swim?', 'Can the dog fly?'],
+      ['What is small?', 'dog', 'Is the dog small?', 'Is the horse small?'],
+      ['What color is the hat?', 'yellow', 'Is the hat yellow?', 'Is the hat red?'],
+      ['What color is the coat?', 'green', 'Is the coat green?', 'Is the coat purple?'],
+      [
+        'Who has a red umbrella?',
+        'mom',
+        'Does mom have a red umbrella?',
+        'Does dad have a red umbrella?',
+      ],
+      ['What color is the umbrella?', 'red', 'Is the umbrella red?', 'Is the umbrella blue?'],
+      ['How many bananas do I have?', 'two', 'Do I have two bananas?', 'Do I have three bananas?'],
+      ['What color is the banana?', 'yellow', 'Is the banana yellow?', 'Is the banana green?'],
+      ['What is big?', 'tomato', 'Is the tomato big?', 'Is the apple big?'],
+      ['What color is the tomato?', 'red', 'Is the tomato red?', 'Is the tomato green?'],
+      ['What color is the swimsuit?', 'pink', 'Is the swimsuit pink?', 'Is the swimsuit blue?'],
+      ['What is big?', 'sun', 'Is the sun big?', 'Is the crab big?'],
+      ['What is on the sand?', 'turtle', 'Is the turtle on the sand?', 'Is the crab on the sand?'],
+      ['What is small?', 'turtle', 'Is the turtle small?', 'Is the whale small?'],
+      ['What do I play?', 'games', 'Do I play games?', 'Do I play soccer?'],
+      ['What do I like?', 'games', 'Do I like games?', 'Do I like soccer?'],
+      ['Who has a red bike?', 'dad', 'Does dad have a red bike?', 'Does mom have a red bike?'],
+      ['What color is the bike?', 'red', 'Is the bike red?', 'Is the bike blue?'],
     ];
     const all = LOOK_READING_TEXTS.flatMap((t) => t.questions);
-    expect(all).toHaveLength(72);
-    expect(expected).toHaveLength(72);
+    expect(all).toHaveLength(96);
+    expect(expected).toHaveLength(96);
     const seen = new Set<string>();
     for (const [prompt, answer, yes, no] of expected) {
       const question = all.find((q) => q.prompt === prompt && q.answer === answer);
@@ -708,7 +747,7 @@ describe('generateItem for the three 3B kinds', () => {
         expect(derived).toContain(word);
       }
     }
-    expect(seen.size).toBe(72);
+    expect(seen.size).toBe(96);
     expect(() => yesNoQuestion('Why is the sky blue?', 'blue')).toThrow('no yes/no pattern');
     // R271: "Does baby have…" takes 'the'.
     expect(yesNoQuestion('Who has a big bag?', 'baby')).toBe('Does the baby have a big bag?');
