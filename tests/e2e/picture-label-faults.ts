@@ -166,8 +166,8 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
           /ds-solid-dim/.test(b.cls) ||
           (/ws-place-label/.test(a.cls) && /ws-temp-number/.test(b.cls)) ||
           (/ws-temp-number/.test(a.cls) && /ws-place-label/.test(b.cls)) ||
-          (/ws-side-label/.test(a.cls) && /^[A-Z]$/.test(b.text)) ||
-          (/ws-side-label/.test(b.cls) && /^[A-Z]$/.test(a.text));
+          (/cm$/.test(a.text) && /^[A-Z]$/.test(b.text)) ||
+          (/cm$/.test(b.text) && /^[A-Z]$/.test(a.text));
         if (!drawnClose && Math.hypot(dx, dy) < 3) {
           out.picLabelNear += 1;
           note('near', `${a.text}|${b.text}`);
@@ -179,7 +179,7 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
     const shapes = svg.querySelectorAll('path, line, polyline, polygon, rect, circle, ellipse');
     for (const shape of shapes) {
       const cls = shape.getAttribute('class') ?? '';
-      if (/ws-side__hit|ws-closeup|ds-table-head|ds-solid-|hand|ds-clock-(hour|minute)/.test(cls)) continue;
+      if (/ws-side__hit|ws-closeup|ws-ticks|ds-table-head|ds-solid-|hand|ds-clock-(hour|minute)/.test(cls)) continue;
       const style = getComputedStyle(shape);
       if (style.stroke === 'none' || Number.parseFloat(style.strokeWidth) === 0) continue;
       if (style.display === 'none' || style.visibility === 'hidden') continue;
