@@ -7,6 +7,10 @@
 // words) and the built-sentence read-aloud. Reviews and daily practice draw
 // the same items from a skill's home unit, so they add no new text.
 
+import {
+  EXTRA_KIND_ITEM_KIND,
+  extraKindsForUnit,
+} from '../../src/english/content/extra-kinds-by-stage';
 import { generateItem, type ItemVariant } from '../../src/english/engine/item-generators';
 import { isEnglishSkillPlannable, kindsForSkill } from '../../src/english/engine/item-planner';
 import { lookExOwnSpeakableTexts } from '../../src/english/engine/look-ex-own-item';
@@ -52,12 +56,19 @@ function slotsOf(book: EnglishBookId, stage: number): Slot[] {
       variant: {
         pictureFill: s.ownFallback ? false : s.pictureFill === true,
         ...(s.trueFalseLayout ? { trueFalseLayout: s.trueFalseLayout } : {}),
+        ...(!s.ownFallback && s.extraKind ? { extraKind: s.extraKind } : {}),
       },
     }));
   }
-  return unit.skillIds
-    .filter(isEnglishSkillPlannable)
-    .flatMap((skillId) => kindsForSkill(skillId).map((kind) => ({ skillId, kind, variant: {} })));
+  const extra = extraKindsForUnit(book, unit);
+  return unit.skillIds.filter(isEnglishSkillPlannable).flatMap((skillId) => [
+    ...kindsForSkill(skillId).map((kind) => ({ skillId, kind, variant: {} })),
+    ...(extra[skillId] ?? []).map((extraKind) => ({
+      skillId,
+      kind: EXTRA_KIND_ITEM_KIND[extraKind],
+      variant: { extraKind },
+    })),
+  ]);
 }
 
 /** Every distinct (book, text) the run can speak, over `seeds` seeds per slot and tier. */

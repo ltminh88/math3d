@@ -1,14 +1,17 @@
 // Extra kinds by stage: the workbook's three kinds — case-pair,
-// spell-letters, true-false — lent to CEC and LOOK "Từ mới" stages without
-// new skill ids and without touching `kindsForSkill`. The planner takes this
-// table as an option; without it a run plans exactly as before. A kind is
-// only offered where the stage's own words can fill it (spell pool ≥ 3,
-// true/false objects ≥ 2), so a thin stage simply keeps its old kinds.
+// spell-letters, true-false — lent to CEC, the first three LOOK stages and
+// LOOK "Từ mới" stages without new skill ids and without touching
+// `kindsForSkill`. The planner takes this table as an option; without it a
+// run plans exactly as before. A kind is only offered where the skill's own
+// words can fill it (spell pool ≥ 3, true/false objects ≥ 2), so a thin
+// skill simply keeps its old kinds and a lent round never scores another
+// skill's word.
 import type {
   EnglishBookId,
   EnglishItemKind,
   EnglishSkillId,
   EnglishUnit,
+  EnglishWord,
   ExtraKind,
 } from '../english-types';
 import {
@@ -16,6 +19,7 @@ import {
   extraLookAlike,
   TRUE_FALSE_COLOR_WORDS,
 } from './extra-true-false-words';
+import { LOOK_SKILL_WORDS } from './look/look-units';
 import { TRUE_FALSE_OBJECT_WORDS } from './look-wb/look-wb-true-false-objects';
 
 export type { ExtraKind };
@@ -34,19 +38,39 @@ export interface ExtraTrueFalseObject {
   readonly picture: string;
 }
 
-/** The unit's own words by name, pictured ones only. */
-function picturedWords(unit: EnglishUnit): Map<string, string> {
+/**
+ * The words the skill being scored may ask. A LOOK words skill serves only
+ * its own list, intersected with the stage's words (the Starter greetings
+ * list names phrases the stage bank does not all carry); a LOOK pattern or
+ * phonics skill has no word list and lends nothing. CEC stages have one
+ * words skill, so the stage's words are that skill's words.
+ */
+function skillWords(
+  bookId: EnglishBookId,
+  skillId: EnglishSkillId,
+  unit: EnglishUnit,
+): readonly EnglishWord[] {
+  if (bookId !== 'look') return unit.words;
+  const own = LOOK_SKILL_WORDS[skillId];
+  if (!own) return [];
+  const names = new Set(own.map((w) => w.word));
+  return unit.words.filter((w) => names.has(w.word));
+}
+
+/** The skill's own words by name, pictured ones only. */
+function picturedWords(words: readonly EnglishWord[]): Map<string, string> {
   const out = new Map<string, string>();
-  for (const w of unit.words) if (w.picture) out.set(w.word, w.picture);
+  for (const w of words) if (w.picture) out.set(w.word, w.picture);
   return out;
 }
 
-/** True/false objects the stage itself has taught, with the stage's pictures. */
+/** True/false objects the skill itself has taught, with the stage's pictures. */
 export function extraTrueFalseObjects(
   bookId: EnglishBookId,
+  skillId: EnglishSkillId,
   unit: EnglishUnit,
 ): readonly ExtraTrueFalseObject[] {
-  const pictured = picturedWords(unit);
+  const pictured = picturedWords(skillWords(bookId, skillId, unit));
   const list = bookId === 'look' ? TRUE_FALSE_OBJECT_WORDS : CEC_TRUE_FALSE_OBJECTS;
   return list.flatMap((word) => {
     const picture = pictured.get(word);
@@ -54,20 +78,26 @@ export function extraTrueFalseObjects(
   });
 }
 
-/** True/false colours the stage itself has taught, with the stage's pictures. */
+/** True/false colours the skill itself has taught, with the stage's pictures. */
 export function extraTrueFalseColors(
+  bookId: EnglishBookId,
+  skillId: EnglishSkillId,
   unit: EnglishUnit,
 ): readonly { readonly word: string; readonly picture: string }[] {
-  const pictured = picturedWords(unit);
+  const pictured = picturedWords(skillWords(bookId, skillId, unit));
   return TRUE_FALSE_COLOR_WORDS.flatMap((word) => {
     const picture = pictured.get(word);
     return picture ? [{ word, picture }] : [];
   });
 }
 
-/** Words a spell round may use: the stage's own 3–5-letter pictured words. */
-export function extraSpellWords(unit: EnglishUnit): readonly { word: string; picture: string }[] {
-  return unit.words.flatMap((w) =>
+/** Words a spell round may use: the skill's own 3–5-letter pictured words. */
+export function extraSpellWords(
+  bookId: EnglishBookId,
+  skillId: EnglishSkillId,
+  unit: EnglishUnit,
+): readonly { word: string; picture: string }[] {
+  return skillWords(bookId, skillId, unit).flatMap((w) =>
     w.picture && /^[a-z]{3,5}$/.test(w.word) ? [{ word: w.word, picture: w.picture }] : [],
   );
 }
@@ -93,23 +123,26 @@ export function extraCasePairLetters(unit: EnglishUnit): {
   return { targets, pool };
 }
 
+/** Whether this skill's own words can fill a true/false round. */
+function canTrueFalse(bookId: EnglishBookId, skillId: EnglishSkillId, unit: EnglishUnit): boolean {
+  const objects = extraTrueFalseObjects(bookId, skillId, unit);
+  return (
+    extraTrueFalseColors(bookId, skillId, unit).length >= 2 ||
+    objects.some((o) => objects.some((other) => other !== o && !extraLookAlike(o.word, other.word)))
+  );
+}
+
 /**
  * Extra kinds per skill for one stage. CEC from stage 9: case-pair on the
  * letters skill, true-false on the words skill, spell-letters on the words
- * skill from stage 10. LOOK "Từ mới": spell-letters and true-false on the
- * words skill(s). Workbook and extra book: nothing — their scripts rule.
+ * skill from stage 10. LOOK stages 1–3 and "Từ mới": spell-letters and
+ * true-false on each words skill its own pool can fill. Workbook and extra
+ * book: nothing — their scripts rule.
  */
 export function extraKindsForUnit(
   bookId: EnglishBookId,
   unit: EnglishUnit,
 ): Readonly<Partial<Record<EnglishSkillId, readonly ExtraKind[]>>> {
-  const spell = extraSpellWords(unit).length >= 3;
-  const objects = extraTrueFalseObjects(bookId, unit);
-  const trueFalse =
-    extraTrueFalseColors(unit).length >= 2 ||
-    objects.some((o) =>
-      objects.some((other) => other !== o && !extraLookAlike(o.word, other.word)),
-    );
   const out: Partial<Record<EnglishSkillId, ExtraKind[]>> = {};
   const add = (skillId: EnglishSkillId, kind: ExtraKind): void => {
     out[skillId] = [...(out[skillId] ?? []), kind];
@@ -120,15 +153,17 @@ export function extraKindsForUnit(
         add(skillId, 'case-pair');
       }
       if (skillId.startsWith('en-words-')) {
-        if (trueFalse) add(skillId, 'true-false');
-        if (spell && unit.stage >= 10) add(skillId, 'spell-letters');
+        if (canTrueFalse(bookId, skillId, unit)) add(skillId, 'true-false');
+        if (unit.stage >= 10 && extraSpellWords(bookId, skillId, unit).length >= 3) {
+          add(skillId, 'spell-letters');
+        }
       }
     }
   }
-  if (bookId === 'look' && unit.title.includes('Từ mới')) {
+  if (bookId === 'look' && (unit.stage <= 3 || unit.title.includes('Từ mới'))) {
     for (const skillId of unit.skillIds) {
-      if (trueFalse) add(skillId, 'true-false');
-      if (spell) add(skillId, 'spell-letters');
+      if (canTrueFalse(bookId, skillId, unit)) add(skillId, 'true-false');
+      if (extraSpellWords(bookId, skillId, unit).length >= 3) add(skillId, 'spell-letters');
     }
   }
   return out;
