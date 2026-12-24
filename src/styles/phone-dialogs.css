@@ -1,0 +1,117 @@
+/* Shop, sticker book, settings and profile picker on phones only: a narrow
+   upright phone, or a short landscape one. iPad frames match neither query.
+   Long lists still scroll inside the dialog; this sheet only keeps text at
+   least 13 px, controls finger-sized, and cards clear of a notch. */
+@media (max-width: 700px), (max-height: 520px) {
+  #dialog {
+    max-width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 28px);
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 36px);
+  }
+
+  /* Sticker book: the eyebrow and every sticker's name stay readable, and a
+     wider cell lets the longest name wrap whole instead of clipping. */
+  #dialog:has(.sticker-grid) .dialog-eyebrow {
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  #dialog .sticker-tabs {
+    margin-top: 8px;
+  }
+  #dialog .sticker-grid {
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  }
+  #dialog .sticker-name {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  #dialog .sticker-detail {
+    min-height: 0;
+  }
+
+  /* Settings: the summary labels were the only 12 px text. */
+  #dialog .progress-summary > span {
+    font-size: 13px;
+  }
+
+  /* Shop: tabs keep a finger height even when their label is one line. */
+  #dialog .shop-tab {
+    min-height: 44px;
+  }
+
+  /* Profile picker: the layer may cover the notch, the panel may not. */
+  .profile-picker {
+    padding-top: max(var(--gutter), env(safe-area-inset-top));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
+    padding-bottom: max(var(--gutter), env(safe-area-inset-bottom));
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
+  }
+  .profile-picker .profile-last {
+    font-size: 13px;
+  }
+}
+
+/* Short landscape phones: compact rows so settings and the profile cards
+   need far less scrolling, without shrinking any text or control. */
+@media (max-height: 520px) {
+  #dialog:has(.settings-row),
+  #dialog:has(.sticker-grid) {
+    padding: 18px 22px;
+  }
+  #dialog:has(.settings-row) h2,
+  #dialog:has(.sticker-grid) h2 {
+    margin-bottom: 4px;
+    font-size: 24px;
+  }
+  #dialog .settings-row {
+    padding: 8px 0;
+  }
+  #dialog .progress-summary {
+    margin-top: 10px;
+    padding: 10px 9px;
+  }
+  #dialog .progress-summary strong {
+    font-size: 22px;
+  }
+  #dialog:has(.settings-row) .book-note {
+    margin: 8px 0;
+    line-height: 1.45;
+  }
+  #dialog:has(.settings-row) .wide {
+    margin: 8px 0 4px;
+    padding: 10px 18px;
+  }
+  #dialog .sticker-count {
+    margin-bottom: 6px;
+    font-size: 18px;
+  }
+  #dialog .sticker {
+    min-height: 64px;
+    padding: 6px 4px;
+  }
+  #dialog .sticker-detail {
+    margin-top: 8px;
+    line-height: 1.45;
+  }
+
+  .profile-picker-panel {
+    padding: 12px 22px 14px;
+  }
+  .profile-picker-title {
+    font-size: 24px;
+  }
+  .profile-picker-intro {
+    margin-bottom: 8px;
+  }
+  .profile-picker .profile-card {
+    min-height: 118px;
+    padding: 14px 10px 12px;
+  }
+  .profile-picker .profile-face {
+    width: 48px;
+    height: 48px;
+    font-size: 32px;
+  }
+  .profile-picker .profile-name {
+    font-size: 20px;
+  }
+}
