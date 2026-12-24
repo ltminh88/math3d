@@ -1,13 +1,13 @@
 ---
 title: "Luyện tập tiếng Anh: gấp đôi số câu khác nhau"
 description: "Bé chơi lại một chặng thì gặp câu mới gấp đôi hôm nay; mỗi lượt vẫn dài như cũ. Đổi luật chọn câu và cho game nhớ lâu hơn trước, rồi chỉ viết thêm ở chỗ còn thiếu."
-status: pending
+status: in-progress
 priority: P1
 effort: "2 PR mã + 4-5 PR nội dung"
 branch: main
 tags: [english, content, anti-repeat, cec, look, look-wb, look-ex]
 created: 2026-12-24
-updated: "2026-12-24T15:50:00+07:00"
+updated: "2026-12-24T15:55:00+07:00"
 ---
 
 # Luyện tập tiếng Anh: gấp đôi số câu khác nhau
@@ -31,7 +31,7 @@ Từng chặng: [bảng đo](reports/measure-per-stage-2026-12-24.md). Hai lý d
 ## Phases
 | Phase | Name | Status |
 |---|---|---|
-| 01 | [Luật chọn câu, nhớ 72 câu, máy đo có gói](phase-01-choosing-rule-and-longer-memory.md): reviewer; cần: anh duyệt | pending |
+| 01 | [Luật chọn câu, nhớ 72 câu, máy đo có gói](phase-01-choosing-rule-and-longer-memory.md): reviewer | in-progress |
 | 02 | [Ba dạng bài có sẵn cho CEC và LOOK](phase-02-existing-kinds-for-cec-and-look.md): reviewer; cần: 1 | pending |
 | 03 | [CEC: thêm từ và câu](phase-03-cec-words-and-sentences.md): muse-min; cần: 1 | pending |
 | 04 | [LOOK: gấp đôi câu mẫu và bài đọc](phase-04-look-sentences-and-texts.md): muse-88; cần: 1 | pending |
@@ -60,6 +60,6 @@ như không còn gì để tăng). Riêng 26 chặng một chữ cái và 2 ch�
 Repo công khai: không câu, hình hay đoạn nào của sách, không tên bé. Muse chỉ nhận số đếm và từ đơn.
 Lượt chơi, xu, sao, mã lưu, số chặng không đổi. Đưa lên trang thật chỉ khi anh viết "deploy đi".
 
-## Câu hỏi chờ anh (Q200)
-(a) Khuyên dùng: đúng như trên, khoảng 550 câu và 30 từ mới. (b) Viết gấp đôi cả kho câu tự viết của Extra và Vở bài
-tập: thêm khoảng 500 câu nữa, nhưng bé hầu như không thấy khác (Extra ×1,99 → ×2,07). (c) Anh muốn đổi chỗ khác.
+## Anh đã duyệt (Q200 = a, 24/12 15:50)
+Làm đúng như trên, khoảng 550 câu và 30 từ mới. Không chọn (b) viết gấp đôi cả kho câu tự viết của Extra và Vở bài tập:
+thêm khoảng 500 câu mà bé hầu như không thấy khác (Extra ×1,99 → ×2,07).
