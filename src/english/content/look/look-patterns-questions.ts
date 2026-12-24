@@ -4,18 +4,30 @@
 // and re-exports the old names, so no other import changes.
 import type { LookPatternSentence } from './look-patterns';
 import {
+  LOOK_PATTERN_QUESTION_SENTENCES_MORE_U1_U6,
+  LOOK_STARTER_PATTERN_SENTENCES_MORE,
+} from './look-patterns-questions-more-u1-u6';
+import {
   LOOK_PATTERN_QUESTION_SENTENCES_U1_U6,
-  LOOK_STARTER_PATTERN_SENTENCES,
+  LOOK_STARTER_PATTERN_SENTENCES as LOOK_STARTER_PATTERN_SENTENCES_FIRST,
 } from './look-patterns-questions-u1-u6';
 import { LOOK_PATTERN_QUESTION_SENTENCES_U7_U12 } from './look-patterns-questions-u7-u12';
 
-export { LOOK_STARTER_PATTERN_SENTENCES };
+export const LOOK_STARTER_PATTERN_SENTENCES: readonly LookPatternSentence[] = [
+  ...LOOK_STARTER_PATTERN_SENTENCES_FIRST,
+  ...LOOK_STARTER_PATTERN_SENTENCES_MORE,
+];
 
 /** Unit number (1–12) → its question-form sentences. */
 export const LOOK_PATTERN_QUESTION_SENTENCES: Readonly<
   Record<number, readonly LookPatternSentence[]>
 > = {
-  ...LOOK_PATTERN_QUESTION_SENTENCES_U1_U6,
+  ...Object.fromEntries(
+    Object.entries(LOOK_PATTERN_QUESTION_SENTENCES_U1_U6).map(([unit, sentences]) => [
+      unit,
+      [...sentences, ...(LOOK_PATTERN_QUESTION_SENTENCES_MORE_U1_U6[Number(unit)] ?? [])],
+    ]),
+  ),
   ...LOOK_PATTERN_QUESTION_SENTENCES_U7_U12,
 };
 

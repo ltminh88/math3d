@@ -4,6 +4,7 @@
 // fill blank; every sentence carries the question prompt the item shows, and
 // the question never contains the blank word. American spelling (color).
 
+import { LOOK_PATTERN_SENTENCES_MORE_U1_U6 } from './look-patterns-more-u1-u6';
 import { LOOK_PATTERN_SENTENCES_U7_U12 } from './look-patterns-u7-u12';
 
 /** One pattern sentence: the words in order, and its displayed line. Bank 1
@@ -94,7 +95,12 @@ const LOOK_PATTERN_SENTENCES_U1_U6: Readonly<Record<number, readonly LookPattern
 
 /** Unit number (1–12) → its own sentences. */
 export const LOOK_PATTERN_SENTENCES: Readonly<Record<number, readonly LookPatternSentence[]>> = {
-  ...LOOK_PATTERN_SENTENCES_U1_U6,
+  ...Object.fromEntries(
+    Object.entries(LOOK_PATTERN_SENTENCES_U1_U6).map(([unit, sentences]) => [
+      unit,
+      [...sentences, ...(LOOK_PATTERN_SENTENCES_MORE_U1_U6[Number(unit)] ?? [])],
+    ]),
+  ),
   ...LOOK_PATTERN_SENTENCES_U7_U12,
 };
 
