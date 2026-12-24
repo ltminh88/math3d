@@ -256,3 +256,17 @@
     grid-area: footer;
   }
 }
+@media (max-height: 345px) and (orientation: landscape) {
+  .english-panel--asking .english-cue {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .english-panel--asking .english-listen {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+  .english-panel--asking .english-gloss {
+    grid-row: 3;
+  }
+}
