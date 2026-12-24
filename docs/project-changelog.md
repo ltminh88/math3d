@@ -1,5 +1,73 @@
 # Project changelog
 
+## 2026-12-24 — A second tap spares the next step
+
+- In a question of several steps the answers of the next step often stand where the last ones did.
+  A child who tapped the right answer twice in a row answered the next step without having read it.
+  For 0.4 seconds another tap on the same place counts for nothing now, in the levels and in the
+  practice dialog. Every other button answers at once, so a number typed without a pause is kept
+  whole.
+
+## 2026-12-24 — A screen reader says each hint once
+
+- In the cave, the market, the number fort and the workshop a hint was read out twice: by the box it
+  stands in and by the game's own announcement. Only the announcement is left.
+
+## 2026-12-24 — The Valley's question stands beside the board on low iPads and laptops
+
+- On an iPad held sideways in Safari, and on a laptop, the question lay across the bottom and left
+  the stone board a low strip. It stands beside the board now, as on full-height iPads, so shapes
+  and blocks are between 40 and 50 per cent larger. A line with its midpoint is about a third
+  shorter than before; it is still easy to tap.
+- A hint no longer moves or shrinks the board there.
+- Answers of a letter or a number share the row. They stood as small squares at its left end.
+
+## 2026-12-24 — Questions fit iPads without scrolling
+
+- On iPads of up to 11 inches, upright and sideways, with Safari's bars or without, every question
+  of the garden, cave, market, number fort and workshop fits its panel in every state: asked,
+  answered wrong, with all hints open, solved. Some scrolled by up to 320 px. On 13-inch iPads a
+  few still do. Where the panel lies along the bottom the picture stands on the left and the
+  question on the right.
+- A picture never grows when a hint or a remark appears; it gives height back only where that needs
+  the room. In the garden an upright iPad shrank a column sum to a third of its size as soon as a
+  hint opened; it keeps its size now.
+- The remark on a wrong answer stands beside the hint button, so the answers stay where they are
+  and a quick second tap cannot hit another one. In column sums, on the tiling board and with the
+  banknotes they still move, by up to 70 px, but no other answer comes under the finger.
+- On an 11-inch iPad held sideways four times of day stand two to a row, so the clock beside them
+  keeps its size when a hint and a remark appear.
+- Still small: on a full-height iPad held sideways, two pictures of the workshop have letters of 8 to
+  9 px while a hint is open (two thermometers, the area of a square).
+- Setting a clock: on low iPads the clock face stands beside its buttons.
+- Without a picture the answers to choose from share the whole row. They stood as small buttons at
+  its left end.
+- The panels of the garden and the number fort no longer cover the cards of the level, and the
+  tiling board and the banknotes no longer cover what VLM says.
+- The banknotes stand beside the question about them, not below it.
+- In the field the button to the next plot is in sight on low upright iPads, with a hint open, too.
+- The sticker book uses the width of an iPad. Most of its pages no longer scroll, and the longest
+  page scrolls between a third and two thirds less.
+- In the sticker book, the settings, the world map, the choice of the child and the English home
+  screen no word is smaller than 13 px, and every button is at least 44 px high.
+
+## 2026-12-24 — The Valley's stone blocks can be read
+
+- "Choose all the cubes" drew its four blocks to one scale, so a cube of 1 cm beside a box of 9 cm
+  was a few pixels wide and lay under its own lengths. Now every block is large enough to see, and
+  the lengths written beside it say how large it is.
+- Each of the three lengths stands outside the block, beside the edge it belongs to, turned or not.
+  On iPads, and on phones held upright from 360 × 640 up, none covers another or the letter of a
+  block. On lower phones some still cover part of each other.
+- The two turn buttons turn every block where it stands. They used to turn the whole board, which
+  shrank it and pushed the blocks together.
+- The blocks are of blue stone. They had nearly the colour of the board. The six faces of a lifted
+  block and a block that was chosen show their colours, which had come out nearly white.
+- The board takes its place as soon as a question, a hint or a remark is there. It used to jump a
+  third of a second later.
+- On an iPhone SE in Safari the question card covered two of the four blocks. The letters to choose
+  from now share one row there, in the Market and the Number Fort as well.
+
 ## 2026-12-24 — The field's hints follow the plot
 
 - A plot that is turned while a hint is open takes the hint with it. "There are 3 rows of 8" stood
@@ -12,6 +80,31 @@
   phones up to 700 px wide, those with a notch included, the four sums to choose from, the sum in a
   question and the hint beside them are whole now.
 - The key R no longer turns the plot behind the puzzle that ends a run.
+
+## 2026-12-24 — Every sticker has a name
+
+- 121 of the 268 stickers showed the internal code of their exercise instead of a name. All have a
+  Vietnamese and an English name now.
+- The longest older names were shortened, so that each one fits its card on a phone.
+
+## 2026-12-24 — Shop, sticker book, settings and map are readable on phones
+
+- The small words of these screens, of the practice dialog and of the bridge quiz stood at 10 to 12 px
+  on phones. They are 13 px now, and the dialogs are at most a few pixels higher for it.
+- Held sideways, the settings, the sticker book and the choice of the child are more compact, so a
+  child scrolls less, and nothing lies under a notch. The badge "Lần trước" stands clear of the face
+  of the child who played last instead of on it.
+- A switch in the settings no longer takes taps meant for the close button above it.
+
+## 2026-12-24 — Sums stay whole wherever a level writes a sentence
+
+- A sum, a number with its unit and a unit written with hyphens stand on one line in the remarks,
+  hints, stories and questions of all levels, in the challenge rounds, in the practice dialog and in
+  the hints of the bridge quiz. Only the question cards did so before. In a narrow column "2 849 −"
+  stood over "2 217", which reads as two numbers, and "xăng-ti-" over "mét", which reads as metres.
+- A sum longer than its line breaks at a sign and not between a number and its unit; only the lowest
+  phones held sideways still break it where they must. "Vuông" stays with its unit as well: without
+  it an area reads as a length.
 
 ## 2026-12-23 — The walking world on phones held sideways
 

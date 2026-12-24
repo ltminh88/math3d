@@ -1,7 +1,7 @@
 // Keyboard for the valley (optional: every action has a tap path). Arrows walk the board targets
 // and Enter taps the focused one (it is a button); 1-4 press the step card's answer buttons on
 // choice, choose-all and Đúng/Sai steps (digits go to the kit number pad on number steps);
-// Enter is "Xong" on choose-all steps; H asks for a hint, R turns the view, Enter goes on once the round is done. Listened for on
+// Enter is "Xong" on choose-all steps; H asks for a hint, R turns the figure, Enter goes on once the round is done. Listened for on
 // `document` in the capture phase with the level's signal.
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { ValleyRoundController } from './valley-round-controller';
@@ -25,7 +25,7 @@ export function listenValleyKeys(
       controller.hint();
       event.preventDefault();
     } else if (key === 'r' || key === 'R') {
-      controller.board.camera.rotate(event.shiftKey ? -1 : 1);
+      controller.board.turn(event.shiftKey ? -1 : 1);
       event.preventDefault();
     } else if (ARROWS.has(key)) {
       const buttons = controller.board.labels.buttons().filter((b) => !b.disabled);

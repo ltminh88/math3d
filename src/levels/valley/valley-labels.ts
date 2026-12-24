@@ -3,6 +3,9 @@
 // shape or block. Buttons give touch, mouse and keyboard (arrows + Enter) the same path, so no
 // step needs a drag or a precise tap on a small 3D point (WCAG 2.5.7, 2.5.8).
 import { type Camera, Matrix4, Vector3 } from 'three';
+import { BlockLengths, centreOn } from './valley-block-lengths';
+import type { Point } from './valley-edge-chips';
+import { BOARD } from './valley-layout-constants';
 import type { ValleyChip, ValleyTarget } from './valley-layout-types';
 
 const projected = new Vector3();
@@ -31,6 +34,7 @@ export class ValleyLabels {
   private readonly chipLayer = document.createElement('div');
   private readonly targetLayer = document.createElement('div');
   private placed: Placed[] = [];
+  private readonly lengths = new BlockLengths();
   private chips: { chip: ValleyChip; el: HTMLElement }[] = [];
   private targets: { target: ValleyTarget; el: HTMLButtonElement }[] = [];
   private width = 1;
@@ -38,6 +42,7 @@ export class ValleyLabels {
   /** The view the DOM was last placed for: a still camera writes nothing. */
   private readonly lastWorld = new Matrix4();
   private readonly lastProjection = new Matrix4();
+  private lastTurned = 0;
   private stale = true;
 
   constructor(
@@ -78,15 +83,15 @@ export class ValleyLabels {
     this.stale = true;
     this.chipLayer.replaceChildren(...this.chips.map((c) => c.el));
     this.targetLayer.replaceChildren(...this.targets.map((t) => t.el));
-    this.placed = [
-      ...this.chips.map(({ chip, el }) => ({
-        el,
-        x: chip.at[0],
-        y: 0.35 + (chip.y ?? 0),
-        z: chip.at[1],
-      })),
-      ...this.targets.map(({ target, el }) => ({ el, x: target.at[0], y: 0.2, z: target.at[1] })),
-    ];
+    this.lengths.clear();
+    this.placed = [];
+    for (const { chip, el } of this.chips)
+      if (chip.edge) this.lengths.add(el, chip.edge);
+      else this.placed.push({ el, x: chip.at[0], y: 0.35, z: chip.at[1] });
+    for (const { target, el } of this.targets) {
+      const y = target.y === undefined ? 0.2 : BOARD.top + target.y;
+      this.placed.push({ el, x: target.at[0], y, z: target.at[1] });
+    }
   }
 
   /** Classes and marks from the board state (focus survives: buttons are kept). */
@@ -109,22 +114,30 @@ export class ValleyLabels {
     return this.targets.map((t) => t.el);
   }
 
-  /** Positions chips and targets for `camera` (after the camera or the canvas changed). */
-  place(camera: Camera): void {
+  /** Positions chips and targets for `camera` and blocks turned by `turned` (radians) on their way
+   *  to `goal`, after either or the canvas has changed. */
+  place(camera: Camera, turned = 0, goal = turned): void {
     camera.updateMatrixWorld();
     const still =
       this.lastWorld.equals(camera.matrixWorld) &&
-      this.lastProjection.equals(camera.projectionMatrix);
+      this.lastProjection.equals(camera.projectionMatrix) &&
+      this.lastTurned === turned;
     if (still && !this.stale) return;
     this.lastWorld.copy(camera.matrixWorld);
     this.lastProjection.copy(camera.projectionMatrix);
+    this.lastTurned = turned;
+    if (this.stale) this.lengths.measure();
     this.stale = false;
-    for (const p of this.placed) {
-      projected.set(p.x, p.y, p.z).project(camera);
-      const x = ((projected.x + 1) / 2) * this.width;
-      const y = ((1 - projected.y) / 2) * this.height;
-      p.el.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-    }
+    for (const p of this.placed) centreOn(p.el, this.onScreen(camera, p.x, p.y, p.z));
+    this.lengths.place(turned, (x, y, z) => this.onScreen(camera, x, BOARD.top + y, z), goal);
+  }
+
+  private onScreen(camera: Camera, x: number, y: number, z: number): Point {
+    projected.set(x, y, z).project(camera);
+    return {
+      x: ((projected.x + 1) / 2) * this.width,
+      y: ((1 - projected.y) / 2) * this.height,
+    };
   }
 
   clear(): void {
@@ -133,6 +146,7 @@ export class ValleyLabels {
     this.chips = [];
     this.targets = [];
     this.placed = [];
+    this.lengths.clear();
   }
 
   destroy(): void {

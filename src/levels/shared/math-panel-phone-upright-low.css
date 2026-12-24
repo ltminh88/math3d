@@ -59,10 +59,10 @@
     & :is(.kit-choices, .kit-verdict, .kit-multi) button {
       padding-block: 2px;
     }
-    /* Short choose-all options stand two to a row; sentence options keep a
-       full row each, so none wraps past two lines at a cramped width. */
+    /* Letters to choose from share one row, as on taller phones (step-kit.css);
+       sentence options keep a full row each, so none wraps past two lines at a
+       cramped width. */
     & .kit-multi__option {
-      flex: 1 1 42%;
       padding: 2px 8px;
       font-size: 14px;
       line-height: 1.2;
