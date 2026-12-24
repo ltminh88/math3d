@@ -1,0 +1,94 @@
+import { describe, expect, it, vi } from 'vitest';
+import { restDoubleTaps } from './next-step-rests';
+
+type Tap = {
+  detail: number;
+  clientX: number;
+  clientY: number;
+  timeStamp: number;
+  target: { closest: (selector: string) => object | null };
+};
+type Hold = (event: Tap & { stopPropagation: () => void }) => void;
+
+/** A button standing at `place`, and a tap in its middle. */
+function button(left: number, top: number) {
+  const place = { left, right: left + 200, top, bottom: top + 48 } as DOMRect;
+  const element = { textContent: 'Tiếp theo', getBoundingClientRect: () => place };
+  return {
+    element,
+    tap: (timeStamp: number, detail = 1): Tap => ({
+      detail,
+      clientX: left + 100,
+      clientY: top + 24,
+      timeStamp,
+      target: { closest: () => element },
+    }),
+  };
+}
+
+/** The screen a child plays on, with the guard on it: whether a tap gets through to its button. */
+function screen() {
+  const held = new Set<Hold>();
+  const root = {
+    addEventListener: (_type: string, hold: Hold) => held.add(hold),
+    removeEventListener: (_type: string, hold: Hold) => held.delete(hold),
+  };
+  restDoubleTaps(root as unknown as HTMLElement);
+  return (tap: Tap): boolean => {
+    const stopPropagation = vi.fn();
+    for (const hold of held) hold({ ...tap, stopPropagation });
+    return stopPropagation.mock.calls.length === 0;
+  };
+}
+
+// The "next" button of a finished question, the first answer of the new one standing where it
+// stood, and an answer elsewhere on the screen.
+const NEXT = button(100, 500);
+const ANSWER_UNDER_IT = button(100, 500);
+const ANSWER_ELSEWHERE = button(100, 200);
+
+describe('two taps in quick succession on one screen', () => {
+  it('the second counts for nothing when it lands where the first did, on a button just shown', () => {
+    const takes = screen();
+    expect(takes(NEXT.tap(1_000))).toBe(true);
+    expect(takes(ANSWER_UNDER_IT.tap(1_100))).toBe(false);
+    // The tap that counted for nothing does not start the wait again.
+    expect(takes(ANSWER_UNDER_IT.tap(1_200))).toBe(true);
+  });
+
+  it('the second counts at once when it lands somewhere else', () => {
+    const takes = screen();
+    expect(takes(NEXT.tap(1_000))).toBe(true);
+    expect(takes(ANSWER_ELSEWHERE.tap(1_050))).toBe(true);
+  });
+
+  it('the same button pressed twice counts twice, as a number with the same digit twice', () => {
+    const takes = screen();
+    expect(takes(NEXT.tap(1_000))).toBe(true);
+    expect(takes(NEXT.tap(1_050))).toBe(true);
+  });
+
+  it('the same button counts for nothing when it now says something else', () => {
+    const takes = screen();
+    const next = button(100, 500);
+    expect(takes(next.tap(1_000))).toBe(true);
+    next.element.textContent = 'Về cổng';
+    expect(takes(next.tap(1_100))).toBe(false);
+  });
+
+  it('a tap on the same place counts again once a moment has passed', () => {
+    const takes = screen();
+    expect(takes(NEXT.tap(1_000))).toBe(true);
+    expect(takes(ANSWER_UNDER_IT.tap(1_151))).toBe(true);
+  });
+
+  it('a key counts at once, and does not hold back the tap after it', () => {
+    const takes = screen();
+    expect(takes(NEXT.tap(1_000))).toBe(true);
+    expect(takes(ANSWER_UNDER_IT.tap(1_050, 0))).toBe(true);
+
+    const afterKey = screen();
+    expect(afterKey(NEXT.tap(1_000, 0))).toBe(true);
+    expect(afterKey(ANSWER_UNDER_IT.tap(1_050))).toBe(true);
+  });
+});
