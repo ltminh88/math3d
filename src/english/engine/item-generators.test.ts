@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../learning/seeded-rng';
 import { englishClipUrl } from '../content/audio-map';
 import { CEC_LETTER_SENTENCES } from '../content/cec-letter-sentences';
+import { CEC_MORE_LETTER_SENTENCES } from '../content/cec-more-letter-sentences';
 import { CEC_REVIEW_SENTENCES } from '../content/cec-review-sentences';
 import { englishClipUrlLook } from '../content/look/audio-map-look';
 import { LOOK_PATTERN_SENTENCES } from '../content/look/look-patterns';
@@ -376,9 +377,11 @@ describe('generateItem for the three 3B kinds', () => {
   it('listen-choose-sentence: the CEC letter sentence, 2–3 choices, each distractor one word off', () => {
     for (const stage of LETTER_STAGES) {
       const unit = unitForStage(stage);
-      const sentence = (CEC_LETTER_SENTENCES[unit.title.toLowerCase()] as readonly string[]).join(
-        ' ',
-      );
+      const letter = unit.title.toLowerCase();
+      const sentences = [
+        CEC_LETTER_SENTENCES[letter] as readonly string[],
+        ...(CEC_MORE_LETTER_SENTENCES[letter] ?? []),
+      ].map((words) => `${words.join(' ')}.`);
       for (let seed = 0; seed < 5; seed++) {
         for (const tier of [1, 2, 3] as const) {
           const item = generateItem(
@@ -391,7 +394,7 @@ describe('generateItem for the three 3B kinds', () => {
           expect(item.kind).toBe('listen-choose-sentence');
           if (item.kind !== 'listen-choose-sentence') continue;
           // R271 nit: choices show with punctuation (a statement ends '.').
-          expect(item.sentence).toBe(`${sentence}.`);
+          expect(sentences).toContain(item.sentence);
           expect(item.sentence.split(' ').length).toBeLessThanOrEqual(6);
           expect(item.choices).toContain(item.sentence);
           expect(item.choices.length).toBeGreaterThanOrEqual(2);

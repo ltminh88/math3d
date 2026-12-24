@@ -4,7 +4,7 @@
 // missing-letter trains); their 26 words are the alphabet strip, one word
 // per letter, so the strip is visible in the unit table.
 import type { EnglishUnit } from '../english-types';
-import { cecUnit, unitWords } from './cec-unit-helpers';
+import { blockWords, cecUnit, letterWords, unitWords } from './cec-unit-helpers';
 
 /** The alphabet strip: one bank word per letter, in A–Z order, plus yellow
  * and yogurt so the y-z pool reaches 4 words in the two review stages. */
@@ -47,7 +47,7 @@ export const CEC_UNITS_BLOCK_7: readonly EnglishUnit[] = [
     ['en-letters-y-z', 'en-sounds-y-z', 'en-words-y-z'],
     // The 4th Y key word is not pinned down (`yellow` here; `yarn` is the
     // other candidate — see the coverage report).
-    unitWords('yo-yo', 'yogurt', 'yeti', 'yellow'),
+    letterWords('y', 'yo-yo', 'yogurt', 'yeti', 'yellow'),
     { rounds: 10, block: 'cec-7' },
   ),
   cecUnit(
@@ -57,7 +57,7 @@ export const CEC_UNITS_BLOCK_7: readonly EnglishUnit[] = [
     // The 5th Z key word is `zoo` (R219: a concrete noun, easy to draw, and
     // children know zoos; `zero` would overlap the numbers topic and `zip`
     // was already in the bank). It was already a bank word (SVG_ZOO).
-    unitWords('zebra', 'zigzag', 'zip', 'zombie', 'zoo'),
+    letterWords('z', 'zebra', 'zigzag', 'zip', 'zombie', 'zoo'),
     { rounds: 10, block: 'cec-7' },
   ),
   // A review drills its whole block (1A invariant): the alphabet stages
@@ -66,7 +66,7 @@ export const CEC_UNITS_BLOCK_7: readonly EnglishUnit[] = [
     48,
     'A–Z · Xếp chữ 1',
     ['en-alphabet-order', 'en-letters-y-z', 'en-sounds-y-z', 'en-words-y-z'],
-    ALPHABET_WORDS,
+    [...ALPHABET_WORDS, ...blockWords('yz')],
     {
       rounds: 10,
       kind: 'review',
@@ -77,7 +77,7 @@ export const CEC_UNITS_BLOCK_7: readonly EnglishUnit[] = [
     49,
     'A–Z · Xếp chữ 2',
     ['en-alphabet-order', 'en-letters-y-z', 'en-sounds-y-z', 'en-words-y-z'],
-    ALPHABET_WORDS,
+    [...ALPHABET_WORDS, ...blockWords('yz')],
     {
       rounds: 10,
       kind: 'review',

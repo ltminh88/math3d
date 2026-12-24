@@ -73,6 +73,8 @@ const HUMAN_WORDS: ReadonlySet<string> = new Set([
   'princess',
   'vet',
   'driver',
+  // yoga's picture is a person in a pose (🧘), a base the list above misses.
+  'yoga',
 ]);
 
 /** Whether a word's picture is a person (see HUMAN_WORDS). */

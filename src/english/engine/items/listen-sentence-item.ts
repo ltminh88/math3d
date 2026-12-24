@@ -25,6 +25,7 @@
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import { CEC_LETTER_SENTENCES } from '../../content/cec-letter-sentences';
+import { CEC_MORE_LETTER_SENTENCES } from '../../content/cec-more-letter-sentences';
 import { CEC_REVIEW_SENTENCES } from '../../content/cec-review-sentences';
 import { LOOK_PATTERN_SENTENCES } from '../../content/look/look-patterns';
 import { LOOK_PATTERN_QUESTION_SENTENCES } from '../../content/look/look-patterns-questions';
@@ -79,9 +80,16 @@ function sentenceBank(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): Sen
   const letter = SINGLE_LETTER.test(unit.title)
     ? unit.title.toLowerCase()
     : pick(rng, Object.keys(CEC_LETTER_SENTENCES));
+  const own = [
+    CEC_LETTER_SENTENCES[letter] as readonly string[],
+    ...(CEC_MORE_LETTER_SENTENCES[letter] ?? []),
+  ];
   return {
-    fixedWords: CEC_LETTER_SENTENCES[letter] as readonly string[],
-    bank: Object.values(CEC_LETTER_SENTENCES),
+    fixedWords: pick(rng, own),
+    bank: [
+      ...Object.values(CEC_LETTER_SENTENCES),
+      ...Object.values(CEC_MORE_LETTER_SENTENCES).flat(),
+    ],
     mode: 'free',
     isQuestionBank: false,
   };
