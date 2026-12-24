@@ -44,7 +44,9 @@ async function measure(page: Page, frame: string): Promise<string[]> {
   return page.evaluate((label) => {
     const bad: string[] = [];
     const run = document.querySelector('#english-test-run .english-run') as HTMLElement | null;
-    const widget = document.querySelector('#english-test-run .english-widget') as HTMLElement | null;
+    const widget = document.querySelector(
+      '#english-test-run .english-widget',
+    ) as HTMLElement | null;
     if (!run || !widget) return [`${label}: run/widget missing`];
     if (run.scrollHeight > run.clientHeight + 1)
       bad.push(`${label}: scroll ${run.scrollHeight - run.clientHeight}px`);
@@ -55,7 +57,9 @@ async function measure(page: Page, frame: string): Promise<string[]> {
     else {
       const box = listen.getBoundingClientRect();
       if (box.width === 0 || box.bottom > innerHeight + 1 || box.top < -1)
-        bad.push(`${label}: listen button off frame ${box.top.toFixed(0)}..${box.bottom.toFixed(0)}`);
+        bad.push(
+          `${label}: listen button off frame ${box.top.toFixed(0)}..${box.bottom.toFixed(0)}`,
+        );
     }
     for (const el of widget.querySelectorAll('button')) {
       const box = el.getBoundingClientRect();
@@ -84,7 +88,12 @@ test('lent kinds fit CEC stages at phone and iPad frames', async ({ page }, test
     await page.setViewportSize({ width: 412, height: 915 });
     await page.evaluate(
       ([s, st]) =>
-        window.__game?.island.startScript('cec', Array.from({ length: 3 }, () => s) as never, 7, st),
+        window.__game?.island.startScript(
+          'cec',
+          Array.from({ length: 3 }, () => s) as never,
+          7,
+          st,
+        ),
       [slot, stage] as const,
     );
     await expect(page.locator(`.english-widget[data-kind="${slot.kind}"]`)).toBeVisible();
@@ -97,13 +106,21 @@ test('lent kinds fit CEC stages at phone and iPad frames', async ({ page }, test
       failures.push(...(await measure(page, `${name} ${w}x${h}`)));
     }
     await page.setViewportSize({ width: 375, height: 553 });
-    await page.screenshot({ animations: 'disabled', timeout: 30000, path: `test-results/extra-kinds/${name}-375x553.png` });
+    await page.screenshot({
+      animations: 'disabled',
+      timeout: 30000,
+      path: `test-results/extra-kinds/${name}-375x553.png`,
+    });
     // Answer wrong once (photograph the feedback), then right.
     const expected = await page.evaluate(() => window.__game?.island.currentAnswer());
     if (!expected) throw new Error(`${name}: no expected answer`);
     if (expected.kind === 'true-false') {
       await press(page.locator(`.english-tf-choice[data-tf="${!expected.value}"]`));
-      await page.screenshot({ animations: 'disabled', timeout: 30000, path: `test-results/extra-kinds/${name}-wrong.png` });
+      await page.screenshot({
+        animations: 'disabled',
+        timeout: 30000,
+        path: `test-results/extra-kinds/${name}-wrong.png`,
+      });
       await press(page.locator(`.english-tf-choice[data-tf="${expected.value}"]`));
     } else if (expected.kind === 'case-pair') {
       const choices = page.locator('.english-widget button[data-option-index]');
@@ -111,7 +128,11 @@ test('lent kinds fit CEC stages at phone and iPad frames', async ({ page }, test
       const check = page.locator('button:has-text("Kiểm tra")').first();
       await press(choices.nth(wrong));
       await press(check);
-      await page.screenshot({ animations: 'disabled', timeout: 30000, path: `test-results/extra-kinds/${name}-wrong.png` });
+      await page.screenshot({
+        animations: 'disabled',
+        timeout: 30000,
+        path: `test-results/extra-kinds/${name}-wrong.png`,
+      });
       await press(choices.nth(expected.index));
       await press(check);
     } else if (expected.kind === 'order-words') {
@@ -127,7 +148,11 @@ test('lent kinds fit CEC stages at phone and iPad frames', async ({ page }, test
       if (await check.isVisible().catch(() => false)) await press(check);
     }
     await page.waitForTimeout(600);
-    await page.screenshot({ animations: 'disabled', timeout: 30000, path: `test-results/extra-kinds/${name}-done.png` });
+    await page.screenshot({
+      animations: 'disabled',
+      timeout: 30000,
+      path: `test-results/extra-kinds/${name}-done.png`,
+    });
     await page.evaluate(() => window.__game?.island.abort());
   }
   expect(failures).toEqual([]);
