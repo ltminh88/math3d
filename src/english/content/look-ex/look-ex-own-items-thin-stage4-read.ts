@@ -1,0 +1,118 @@
+// Own-written reading items for thin extra-book stage 4.
+import { read } from './look-ex-own-entry-helpers';
+import type { LookExOwnEntry } from './look-ex-own-item-types';
+
+export const LOOK_EX_OWN_ITEMS_THIN_STAGE4_READ: readonly LookExOwnEntry[] = [
+  read(
+    4,
+    ['I have a green notebook.', 'I have a yellow pencil.'],
+    'What color is my notebook?',
+    ['green', 'yellow', 'pink'],
+    'green',
+  ),
+  read(
+    4,
+    ['I have a black bag.', 'I have white paper.'],
+    'What color is my bag?',
+    ['black', 'white', 'brown'],
+    'black',
+  ),
+  read(
+    4,
+    ['I have a purple crayon.', 'I have an orange ruler.'],
+    'What color is my crayon?',
+    ['purple', 'orange', 'blue'],
+    'purple',
+  ),
+  read(
+    4,
+    ['I have a pink lunchbox.', 'I have a blue book.'],
+    'What color is my lunchbox?',
+    ['pink', 'blue', 'green'],
+    'pink',
+  ),
+  read(
+    4,
+    ['I have red scissors.', 'I have a blue sharpener.'],
+    'What color are my scissors?',
+    ['red', 'blue', 'green'],
+    'red',
+  ),
+  read(
+    4,
+    ['We see a brown desk.', 'We see a green board.'],
+    'What color is the desk?',
+    ['brown', 'green', 'white'],
+    'brown',
+  ),
+  read(
+    4,
+    ['We see a white poster.', 'We see a black board.'],
+    'What color is the poster?',
+    ['white', 'black', 'yellow'],
+    'white',
+  ),
+  read(
+    4,
+    ['I have a yellow pencil case.', 'I have a pink eraser.'],
+    'What color is my pencil case?',
+    ['yellow', 'pink', 'purple'],
+    'yellow',
+  ),
+  read(
+    4,
+    ['We see a big classroom.', 'We see a small bag.'],
+    'What is big?',
+    ['classroom', 'bag', 'desk'],
+    'classroom',
+  ),
+  read(
+    4,
+    ['We see a big board.', 'We see a small poster.'],
+    'What is small?',
+    ['poster', 'board', 'book'],
+    'poster',
+  ),
+  read(
+    4,
+    ['I have a big lunchbox.', 'I have a small eraser.'],
+    'What is big?',
+    ['lunchbox', 'eraser', 'pen'],
+    'lunchbox',
+  ),
+  read(
+    4,
+    ['I have a big bag.', 'I have a small sharpener.'],
+    'What is small?',
+    ['sharpener', 'bag', 'desk'],
+    'sharpener',
+  ),
+  read(
+    4,
+    ['I have a big notebook.', 'I have a small crayon.'],
+    'What is big?',
+    ['notebook', 'crayon', 'pen'],
+    'notebook',
+  ),
+  read(
+    4,
+    ['I have a big book.', 'I have a small ruler.'],
+    'What is small?',
+    ['ruler', 'book', 'desk'],
+    'ruler',
+  ),
+  read(
+    4,
+    ['I have three pens.', 'We have five pencils.'],
+    'How many pens do I have?',
+    ['three', 'five', 'two'],
+    'three',
+  ),
+  read(
+    4,
+    ['I see two books.', 'We see four notebooks.'],
+    'How many notebooks do we see?',
+    ['four', 'two', 'ten'],
+    'four',
+  ),
+];

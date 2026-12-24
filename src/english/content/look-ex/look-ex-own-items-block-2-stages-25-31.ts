@@ -3,8 +3,10 @@
 // situations, objects and questions are the writer's own. Every entry keeps the word-choice
 // rules of the generator that makes its kind (clear board pictures, picture-fill wrong
 // words, builder pictures, true/false objects).
+
 import { builder, fill, judge, match, read } from './look-ex-own-entry-helpers';
 import type { LookExOwnEntry } from './look-ex-own-item-types';
+import { LOOK_EX_OWN_ITEMS_THIN_STAGE_28 } from './look-ex-own-items-thin-stages';
 
 const SENTENCE_MATCH = 'en-lwb-sentence-match' as const;
 const U6_PATTERN = 'en-look-u6-pattern' as const;
@@ -185,4 +187,5 @@ export const LOOK_EX_OWN_ITEMS_BLOCK_2_STAGES_25_31: readonly LookExOwnEntry[] =
   builder(31, 'I see a big school.', 'school'),
   builder(31, 'We need the library.', 'library'),
   builder(31, 'I see the playground.', 'playground'),
+  ...LOOK_EX_OWN_ITEMS_THIN_STAGE_28,
 ];

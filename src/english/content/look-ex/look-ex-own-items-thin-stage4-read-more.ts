@@ -1,0 +1,118 @@
+// Own-written reading items for thin extra-book stage 4.
+import { read } from './look-ex-own-entry-helpers';
+import type { LookExOwnEntry } from './look-ex-own-item-types';
+
+export const LOOK_EX_OWN_ITEMS_THIN_STAGE4_READ_MORE: readonly LookExOwnEntry[] = [
+  read(
+    4,
+    ['I have six crayons.', 'We have two rulers.'],
+    'How many crayons do I have?',
+    ['six', 'two', 'eight'],
+    'six',
+  ),
+  read(
+    4,
+    ['I have four erasers.', 'We have seven sharpeners.'],
+    'How many sharpeners do we have?',
+    ['seven', 'four', 'nine'],
+    'seven',
+  ),
+  read(
+    4,
+    ['I have five bags.', 'We have three lunchboxes.'],
+    'How many bags do I have?',
+    ['five', 'three', 'one'],
+    'five',
+  ),
+  read(
+    4,
+    ['We see eight posters.', 'We see two boards.'],
+    'How many boards do we see?',
+    ['two', 'eight', 'six'],
+    'two',
+  ),
+  read(
+    4,
+    ['I see nine pencils.', 'We see six pens.'],
+    'How many pencils do I see?',
+    ['nine', 'six', 'four'],
+    'nine',
+  ),
+  read(
+    4,
+    ['We have ten books.', 'I have two bags.'],
+    'How many books do we have?',
+    ['ten', 'two', 'five'],
+    'ten',
+  ),
+  read(
+    4,
+    ['My sharpener is in my bag.', 'My book is on my desk.'],
+    'Where is my sharpener?',
+    ['bag', 'desk', 'board'],
+    'bag',
+  ),
+  read(
+    4,
+    ['My notebook is on my desk.', 'My crayon is in my lunchbox.'],
+    'Where is my crayon?',
+    ['lunchbox', 'desk', 'bag'],
+    'lunchbox',
+  ),
+  read(
+    4,
+    ['My bag is in the classroom.', 'My lunchbox is on my desk.'],
+    'Where is my bag?',
+    ['classroom', 'desk', 'board'],
+    'classroom',
+  ),
+  read(
+    4,
+    ['My pencil is in my pencil case.', 'My eraser is in my bag.'],
+    'Where is my eraser?',
+    ['bag', 'desk', 'board'],
+    'bag',
+  ),
+  read(
+    4,
+    ['We see the board in the classroom.', 'My pen is on my notebook.'],
+    'Where is the board?',
+    ['classroom', 'notebook', 'desk'],
+    'classroom',
+  ),
+  read(
+    4,
+    ['My glue is in my bag.', 'My scissors are on my desk.'],
+    'Where are my scissors?',
+    ['desk', 'bag', 'board'],
+    'desk',
+  ),
+  read(
+    4,
+    ['I like my blue crayon.', 'I need a new notebook.'],
+    'What do I like?',
+    ['crayon', 'notebook', 'bag'],
+    'crayon',
+  ),
+  read(
+    4,
+    ['I cut paper.', 'We read our books.'],
+    'What do I cut?',
+    ['paper', 'book', 'bag'],
+    'paper',
+  ),
+  read(
+    4,
+    ['I take my pencil.', 'We take our books.'],
+    'What do I take?',
+    ['pencil', 'book', 'bag'],
+    'pencil',
+  ),
+  read(
+    4,
+    ['I want a new ruler.', 'I need an eraser.'],
+    'What do I want?',
+    ['ruler', 'eraser', 'pen'],
+    'ruler',
+  ),
+];

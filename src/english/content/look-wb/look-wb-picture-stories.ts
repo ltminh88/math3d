@@ -27,10 +27,55 @@ export const PICTURE_STORIES: readonly PictureStory[] = [
     { word: 'bag', line: 'I put my book in my bag.' },
     { word: 'teacher', line: 'I say hello to my teacher.' },
   ]),
+  story(8, [
+    { word: 'hand', line: 'I wash my hands today.' },
+    { word: 'lunchbox', line: 'I open my big lunchbox.' },
+    { word: 'mouth', line: 'I open my small mouth.' },
+  ]),
+  story(8, [
+    { word: 'eye', line: 'I open my eyes in the morning.' },
+    { word: 'hand', line: 'We wash our hands at home.' },
+    { word: 'teacher', line: 'I say hello to my new teacher.' },
+  ]),
+  story(8, [
+    { word: 'hair', line: 'I wash my hair at home.' },
+    { word: 'face', line: 'I wash my face at home.' },
+    { word: 'good night', line: 'I say good night to Dad.' },
+  ]),
   story(9, [
     { word: 'garden', line: 'I play in the garden.' },
     { word: 'bath', line: 'I take a bath.' },
     { word: 'bed', line: 'I go to bed.' },
+  ]),
+  story(9, [
+    { word: 'kitchen', line: 'We help in the kitchen.' },
+    { word: 'table', line: 'We sit at the table.' },
+    { word: 'bath', line: 'I take a bath at home.' },
+  ]),
+  story(9, [
+    { word: 'bed', line: 'I make my small bed.' },
+    { word: 'bathroom', line: 'I wash my face in the bathroom.' },
+    { word: 'garden', line: 'I play in the garden at home.' },
+  ]),
+  story(9, [
+    { word: 'house', line: 'We go to our house.' },
+    { word: 'door', line: 'I open the big door.' },
+    { word: 'chair', line: 'I sit on a small chair.' },
+  ]),
+  story(11, [
+    { word: 'bus stop', line: 'We wait at the bus stop today.' },
+    { word: 'school', line: 'We go to a big school.' },
+    { word: 'teacher', line: 'I say hello to my teacher today.' },
+  ]),
+  story(11, [
+    { word: 'park', line: 'I play at the park.' },
+    { word: 'restaurant', line: 'We go to a small restaurant.' },
+    { word: 'house', line: 'We go home today.' },
+  ]),
+  story(11, [
+    { word: 'bag', line: 'I take my big bag.' },
+    { word: 'swimming pool', line: 'We go to the swimming pool.' },
+    { word: 'bed', line: 'I go to bed at home.' },
   ]),
   story(12, [
     { word: 'bag', line: 'I put my book in my bag.' },
@@ -52,6 +97,16 @@ export const PICTURE_STORIES: readonly PictureStory[] = [
     { word: 'restaurant', line: 'We go to a restaurant.' },
     { word: 'pizza', line: 'I eat pizza.' },
     { word: 'house', line: 'We go home.' },
+  ]),
+  story(15, [
+    { word: 'hand', line: 'I wash my small hands.' },
+    { word: 'bread', line: 'I eat warm bread.' },
+    { word: 'school', line: 'I go to my big school.' },
+  ]),
+  story(15, [
+    { word: 'market', line: 'We go to the big market.' },
+    { word: 'salad', line: 'We make a big salad.' },
+    { word: 'lunch', line: 'We eat our lunch.' },
   ]),
   story(17, [
     { word: 'beach', line: 'We go to the beach.' },
