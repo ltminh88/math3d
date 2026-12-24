@@ -105,9 +105,16 @@ for (const lang of ['vi', 'en'] as const)
     await closeDialog();
 
     await page.evaluate(() => (document.querySelector('#open-map') as HTMLElement).click());
-    await onEachPhone('world map', async ({ side }) => {
+    await onEachPhone('world map', async ({ width, side }) => {
       const beside = '#world-map :is(.map-head, .map-panel, .map-close)';
       expect(await hardToUse(page, beside, side)).toEqual([]);
+      // Two places stand side by side there, with their names alone.
+      if (width > 700) return;
+      const heights = await page
+        .locator('.map-region')
+        .evaluateAll((rows) => rows.map((row) => Math.round(row.getBoundingClientRect().height)));
+      const [lowest, highest] = [Math.min(...heights), Math.max(...heights)];
+      expect(highest - lowest, 'a name in two lines makes no row higher').toBeLessThanOrEqual(1);
     });
     await page.locator('#close-map').tap();
 

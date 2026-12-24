@@ -27,6 +27,10 @@
     margin-bottom: 3px;
     line-height: 1.2;
   }
+  /* A name in two lines leaves its row as high as the icon, so the list of places fits as before. */
+  .map-region strong {
+    line-height: 1.2;
+  }
 
   /* Sticker book: every page keeps its tabs in the same place, the one without pictures too.
      Three cells stand in a row from 360 px on. */
