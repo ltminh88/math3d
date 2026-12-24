@@ -15,7 +15,7 @@
 /* Side lengths sit in the room beside a shape; past 19 they meet the side. */
 :is(.level-layer, #dialog-content) svg .ws-side-label {
   font-size: max(15px, min(var(--readable, 0px), 19px));
-  transform: translate(calc(var(--nx) * var(--grow) * 0.6), calc(var(--ny) * var(--grow) * 0.6));
+  transform: translate(calc(var(--nx) * var(--grow) * 0.3), calc(var(--ny) * var(--grow) * 0.3));
 }
 :is(.level-layer, #dialog-content) svg .ws-gate-label {
   font-size: max(15px, min(var(--readable, 0px), 20px));
