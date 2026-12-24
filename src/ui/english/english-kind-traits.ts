@@ -75,7 +75,8 @@ export function kindTraits(kind: EnglishItemKind): EnglishKindTraits {
 export const isSpellItem = (item: EnglishItem): boolean =>
   item.kind === 'order-words' &&
   item.picture !== undefined &&
-  item.words.every((word) => /^[a-z]$/.test(word));
+  item.words.every((word) => /^[a-z]$/.test(word)) &&
+  !item.skillId.includes('-pattern');
 
 /** A board that matches written sentences (not single words) to pictures. */
 export const isSentenceMatch = (item: EnglishItem): boolean =>

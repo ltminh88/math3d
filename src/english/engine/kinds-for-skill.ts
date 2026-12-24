@@ -69,8 +69,13 @@ export function kindChoicesFor(
   skillId: EnglishSkillId,
   extra: readonly ExtraKind[],
 ): readonly KindChoice[] {
+  const own = kindsForSkill(skillId).map((kind) => ({ kind }));
+  // Own kinds weigh triple against lent ones: the lent pools are small, and
+  // at equal weight they displaced more distinct questions than they added
+  // (measured on LOOK "Từ mới" stages, 200 runs each).
   return [
-    ...kindsForSkill(skillId).map((kind) => ({ kind })),
+    ...own,
+    ...(extra.length > 0 ? [...own, ...own] : []),
     ...extra.map((extraKind) => ({ kind: EXTRA_KIND_ITEM_KIND[extraKind], extraKind })),
   ];
 }
