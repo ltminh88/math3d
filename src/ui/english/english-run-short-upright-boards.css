@@ -91,3 +91,21 @@
     min-height: 64px;
   }
 }
+@media (max-height: 699px) and (orientation: portrait) {
+  .english-panel--asking
+    .english-run
+    .english-widget:is(
+      [data-kind="place-sticker"],
+      [data-kind="color-by-text"],
+      [data-kind="case-pair"]
+    )
+    :is(
+      .english-ps-sticker,
+      .english-ps-place,
+      .english-cbt-swatch,
+      .english-cbt-object,
+      .english-cp-option
+    ) {
+    min-height: 44px;
+  }
+}

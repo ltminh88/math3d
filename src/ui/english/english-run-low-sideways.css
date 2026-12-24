@@ -198,3 +198,23 @@
     gap: 2px;
   }
 }
+@media (max-height: 345px) and (orientation: landscape) {
+  .english-panel--asking .english-pair-column .kit-button:not(.english-picture-choice) {
+    padding: 2px 6px;
+    line-height: 1.15;
+    font-size: 13px;
+  }
+  .english-panel--asking .english-bank .english-tile {
+    min-width: 44px;
+    padding: 2px 6px;
+    font-size: 14px;
+  }
+  .english-panel--asking .english-np-picture img,
+  .english-panel--asking .english-np-picture .english-picture-emoji {
+    height: 40px;
+    font-size: 40px;
+  }
+  .english-panel--asking .english-np-line {
+    padding: 0;
+  }
+}
