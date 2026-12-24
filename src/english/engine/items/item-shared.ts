@@ -67,7 +67,14 @@ export function poolFor(skillId: EnglishSkillId, unit: EnglishUnit): EnglishWord
   const range = blockRange(skillId);
   if (!range) return [...unit.words];
   const [start, end] = range;
-  return unit.words.filter((w) => (w.word[0] as string) >= start && (w.word[0] as string) <= end);
+  // The X stage drills words containing x (box, fox, taxi…), which start
+  // outside u–x, so that block also takes any stage word with an x in it.
+  // First-letter questions filter back to u–x starts (letter-pick-item).
+  return unit.words.filter(
+    (w) =>
+      ((w.word[0] as string) >= start && (w.word[0] as string) <= end) ||
+      (start === 'u' && end === 'x' && w.word.includes('x')),
+  );
 }
 
 export function pickWord(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): EnglishWord {

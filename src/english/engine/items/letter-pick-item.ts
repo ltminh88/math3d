@@ -2,7 +2,7 @@
 import { pick, type Rng } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
-import { ALPHABET, blockLetters, letterChoices, pickSingleWord, pickWord } from './item-shared';
+import { ALPHABET, blockLetters, letterChoices, pickWord, poolFor } from './item-shared';
 
 export function letterPickItem(
   skillId: EnglishSkillId,
@@ -38,7 +38,15 @@ export function letterPickItem(
     };
   }
   // R241: phrases stay out of the letter/sound pool — only single words.
-  const word = pickSingleWord(skillId, unit, rng);
+  // A first-letter question also stays inside the block's letters: the u–x
+  // pool holds x-containing words (box, taxi) for the other kinds, but
+  // asking their first letter here would drill a letter outside the block.
+  const letters = blockLetters(skillId);
+  const pool = poolFor(skillId, unit).filter(
+    (w) => !w.word.includes(' ') && letters.includes(w.word[0] as string),
+  );
+  if (pool.length === 0) throw new Error(`generateItem: empty single-word pool for ${skillId}`);
+  const word = pick(rng, pool);
   const answer = word.word[0] as string;
   return {
     kind: 'letter-pick',
