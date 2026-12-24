@@ -5,6 +5,7 @@
 // the question never contains the blank word. American spelling (color).
 
 import { LOOK_PATTERN_SENTENCES_MORE_U1_U6 } from './look-patterns-more-u1-u6';
+import { LOOK_PATTERN_SENTENCES_MORE_U7_U12 } from './look-patterns-more-u7-u12';
 import { LOOK_PATTERN_SENTENCES_U7_U12 } from './look-patterns-u7-u12';
 
 /** One pattern sentence: the words in order, and its displayed line. Bank 1
@@ -101,7 +102,12 @@ export const LOOK_PATTERN_SENTENCES: Readonly<Record<number, readonly LookPatter
       [...sentences, ...(LOOK_PATTERN_SENTENCES_MORE_U1_U6[Number(unit)] ?? [])],
     ]),
   ),
-  ...LOOK_PATTERN_SENTENCES_U7_U12,
+  ...Object.fromEntries(
+    Object.entries(LOOK_PATTERN_SENTENCES_U7_U12).map(([unit, sentences]) => [
+      unit,
+      [...sentences, ...(LOOK_PATTERN_SENTENCES_MORE_U7_U12[Number(unit)] ?? [])],
+    ]),
+  ),
 };
 
 /** All Look pattern sentences, flat (for the schema test's spelling sweep). */

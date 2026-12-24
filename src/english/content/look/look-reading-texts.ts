@@ -7,6 +7,7 @@
 // choices and exactly one correct answer. 3B turns each question into one
 // read-and-answer item (one line per speaker button).
 import { LOOK_READING_TEXTS_MORE_U1_U6 } from './look-reading-texts-more-u1-u6';
+import { LOOK_READING_TEXTS_MORE_U7_U12 } from './look-reading-texts-more-u7-u12';
 import { LOOK_READING_TEXTS_U1_U6 } from './look-reading-texts-u1-u6';
 import { LOOK_READING_TEXTS_U7_U12 } from './look-reading-texts-u7-u12';
 
@@ -27,7 +28,9 @@ export const LOOK_READING_TEXTS: readonly LookReadingText[] = [
   ...[...LOOK_READING_TEXTS_U1_U6, ...LOOK_READING_TEXTS_MORE_U1_U6].sort(
     (a, b) => a.unit - b.unit,
   ),
-  ...LOOK_READING_TEXTS_U7_U12,
+  ...[...LOOK_READING_TEXTS_U7_U12, ...LOOK_READING_TEXTS_MORE_U7_U12].sort(
+    (a, b) => a.unit - b.unit,
+  ),
 ];
 
 /** The reading texts of one unit (empty for a unit that has none). */
