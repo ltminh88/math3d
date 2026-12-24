@@ -47,7 +47,7 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
     if (!svg.checkVisibility()) continue;
     // Labels may spill past the svg edge into the board's empty room
     // (overflow visible on phones); cut means cut by the board itself.
-    const host = panel;
+    const host = level === 'dialog' ? panel : document.body;
     const frame = (host ?? svg).getBoundingClientRect();
     const svgFrame = svg.getBoundingClientRect();
     if (svgFrame.height < 30 || svgFrame.width < 60) continue;
