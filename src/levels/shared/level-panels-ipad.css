@@ -171,9 +171,10 @@
     margin-inline: auto;
     display: block;
   }
-  /* On lower screens the clock has its 190 px from the start (math-panel-ipad.css): a
-     hint must not make it grow. */
-  @media (min-width: 1190px), (min-height: 800px) {
+  /* Held upright a picture is never as tall as the room left for it. On lower screens the
+     clock has its 190 px from the start (math-panel-ipad.css): a hint must not make it grow. */
+  @media (orientation: landscape) and (min-width: 1190px),
+    (orientation: landscape) and (min-height: 800px) {
     .market-panel:has(.market-hint:not([hidden])) > .market-scene svg,
     .market-panel:has(.feedback.success, .feedback.gentle) > .market-scene svg {
       max-height: calc(100dvh - 445px);
