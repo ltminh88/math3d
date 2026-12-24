@@ -52,6 +52,14 @@
   question and the hint beside them are whole now.
 - The key R no longer turns the plot behind the puzzle that ends a run.
 
+## 2026-12-24 — Shop, sticker book, settings and map are readable on phones
+
+- The small words of these screens, of the practice dialog and of the bridge quiz stood at 10 to 12 px
+  on phones. They are 13 px now, and the dialogs are no higher for it.
+- Held sideways, the settings, the sticker book and the choice of the child are more compact, so a
+  child scrolls less, and nothing lies under a notch. The badge "Lần trước" stands above the face of
+  the child who played last instead of on it.
+
 ## 2026-12-24 — Sums stay whole wherever a level writes a sentence
 
 - A sum, a number with its unit and a unit written with hyphens stand on one line in the remarks,

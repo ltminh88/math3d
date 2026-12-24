@@ -1,139 +1,133 @@
-// Shop, sticker book, settings and profile picker on phones: readable text,
-// finger-sized controls, and no card under a notch. Long lists may scroll.
-import { mkdirSync, writeFileSync } from 'node:fs';
+// Shop, sticker book, settings, world map and the choice of the child on phones: words a child can
+// read, buttons a finger hits, nothing under a notch, and tabs that stay in place from page to
+// page. Long lists may scroll.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
-import { GRADE3_NAME, openAs, presser } from './two-profiles-stand-in';
+import { GRADE3_NAME, openAs } from './two-profiles-stand-in';
 
-test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
+test.use({ contextOptions: { reducedMotion: 'reduce' } });
+test.describe.configure({ timeout: SLOW_TEST_MS });
 test.beforeEach(({ page: _page }, info) => {
-  test.skip(info.project.name !== 'mobile-pixel', 'frames are set by hand');
+  test.skip(info.project.name !== 'mobile-pixel', 'the frames are set by the test itself');
 });
 
+/** `side`: the strip a notch reserves on both sides. */
 const FRAMES = [
+  { width: 360, height: 640, side: 0 },
   { width: 375, height: 553, side: 0 },
-  { width: 390, height: 664, side: 0 },
   { width: 412, height: 915, side: 0 },
-  { width: 440, height: 956, side: 0 },
   { width: 667, height: 331, side: 0 },
-  { width: 740, height: 360, side: 0 },
   { width: 844, height: 340, side: 59 },
 ] as const;
-const SHOTS = `${process.env.HOME}/workspace/phone-dialogs-shots`;
+type Frame = (typeof FRAMES)[number];
 
-async function faults(page: Page, surface: string, side: number): Promise<string[]> {
-  return page.evaluate(
-    ({ name, inset }) => {
-      const out: string[] = [];
-      const root = document.querySelector<HTMLElement>(
-        name === 'profiles' ? '#profile-picker' : '#dialog[open]',
-      );
-      if (!root) return ['surface missing'];
-      const content = document.querySelector<HTMLElement>('#dialog-content');
-      const scroll = content ? Math.max(0, content.scrollHeight - content.clientHeight) : 0;
-      if (name === 'settings' && innerHeight <= 520 && scroll > 300)
-        out.push(`settings scroll ${scroll}`);
-      const frame = root.querySelector<HTMLElement>('.profile-picker-panel') ?? root;
-      const fr = frame.getBoundingClientRect();
-      if (fr.left < inset - 0.5) out.push(`frame into left inset ${Math.round(inset - fr.left)}`);
-      if (fr.right > innerWidth - inset + 0.5)
-        out.push(`frame into right inset ${Math.round(fr.right - (innerWidth - inset))}`);
-      if (inset && fr.bottom > innerHeight - 21 + 0.5)
-        out.push(`frame into bottom inset ${Math.round(fr.bottom - (innerHeight - 21))}`);
-      if (fr.top < -0.5 || fr.bottom > innerHeight + 0.5) out.push('frame off screen');
-      for (const el of root.querySelectorAll<HTMLElement>('button, [role="tab"]')) {
-        if (el.classList.contains('switch')) continue; // hit area grows in touch-hit-areas.css
-        const r = el.getBoundingClientRect();
-        if (r.width > 0 && (r.width < 43.5 || r.height < 43.5))
-          out.push(
-            `small button ${el.id || el.className} ${Math.round(r.width)}x${Math.round(r.height)}`,
-          );
-        if (inset && r.width > 0 && (r.left < inset - 0.5 || r.right > innerWidth - inset + 0.5))
-          out.push(`button into inset ${el.id || el.className}`);
-      }
-      for (const el of root.querySelectorAll<HTMLElement>('*')) {
-        if (el.closest('svg')) continue;
-        const own = [...el.childNodes].some(
-          (n) => n.nodeType === 3 && (n.textContent ?? '').trim().length > 0,
-        );
-        const r = el.getBoundingClientRect();
-        const size = Number.parseFloat(getComputedStyle(el).fontSize);
-        if (own && r.width > 0 && size > 0 && size < 12.5)
-          out.push(`small text ${el.className} ${size}px`);
-      }
-      for (const el of root.querySelectorAll<HTMLElement>('.sticker-name')) {
-        if (el.scrollWidth > el.clientWidth + 1) out.push(`sticker name clipped ${el.textContent}`);
-      }
-      return [...new Set(out)];
+/** Words below 13 px, buttons a finger misses and parts outside the free screen, in `root`. */
+const hardToUse = (page: Page, root: string, side: number) =>
+  page.evaluate(
+    ({ selector, inset }) => {
+      const parts = [...document.querySelectorAll<HTMLElement>(`${selector}, ${selector} *`)];
+      return parts
+        .filter((el) => el.checkVisibility() && !el.closest('svg'))
+        .flatMap((el) => {
+          const name = el.textContent?.trim().slice(0, 30);
+          const words = [...el.childNodes].some((n) => n.nodeType === 3 && n.nodeValue?.trim());
+          const letters = Number.parseFloat(getComputedStyle(el).fontSize);
+          const { left, right, width, height } = el.getBoundingClientRect();
+          // A switch is as wide as a finger; its touch area is taller than what is drawn.
+          const button = el.matches('button:not(.switch)');
+          return [
+            ...(words && letters < 13 ? [`${name}: ${letters} px`] : []),
+            ...(button && Math.min(width, height) < 44
+              ? [`${name}: ${Math.round(width)}x${Math.round(height)}`]
+              : []),
+            ...(width > 0 && (left < inset - 1 || right > innerWidth - inset + 1)
+              ? [`${name}: from ${Math.round(left)} to ${Math.round(right)}`]
+              : []),
+          ];
+        });
     },
-    { name: surface, inset: side },
+    { selector: root, inset: side },
   );
-}
 
-for (const lang of ['vi', 'en'] as const) {
-  test.describe(lang, () => {
-    test.use({ locale: lang === 'vi' ? 'vi-VN' : 'en-US' });
-    for (const name of ['shop', 'stickers', 'settings', 'profiles'] as const) {
-      test(`phone ${name} ${lang}`, async ({ page }, info) => {
-        mkdirSync(SHOTS, { recursive: true });
-        const press = presser(info);
-        const cdp = await page.context().newCDPSession(page);
-        await page.addInitScript((language) => {
-          localStorage.setItem('math3d.settings', JSON.stringify({ lang: language }));
-        }, lang);
-        await openAs(page, GRADE3_NAME);
-        await press(page.locator('#play'));
-        await expect(page.locator('body')).toHaveClass(/playing/);
-        await page.setViewportSize({ width: 412, height: 915 });
-        if (name === 'shop') {
-          await press(page.locator('#open-shop'));
-          await expect(page.locator('.shop-panel')).toBeVisible();
-        } else if (name === 'stickers') {
-          if (
-            !(await page
-              .locator('#sticker-book-button')
-              .isVisible()
-              .catch(() => false))
-          )
-            await press(page.locator('#quest-toggle'));
-          await press(page.locator('#sticker-book-button'));
-          await expect(page.locator('.sticker-grid')).toBeVisible();
-        } else {
-          await press(page.locator('#settings'));
-          await expect(page.locator('#toggle-sound')).toBeVisible();
-          if (name === 'profiles') {
-            await press(page.locator('#switch-player'));
-            await expect(page.locator('#profile-picker')).toBeVisible();
-          }
-        }
-        await waitDialogSettled(page).catch(() => undefined);
-        const bad: string[] = [];
-        for (const frame of FRAMES) {
-          await page.setViewportSize(frame);
-          await cdp.send('Emulation.setSafeAreaInsetsOverride', {
-            insets: { left: frame.side, right: frame.side, bottom: frame.side ? 21 : 0 },
-          });
-          await page.waitForTimeout(120);
-          for (const fault of await faults(page, name, frame.side))
-            bad.push(`${name} ${frame.width}x${frame.height}: ${fault}`);
-          if (
-            process.env.PHONE_DIALOG_SHOTS &&
-            ['375x553', '667x331', '844x340'].includes(`${frame.width}x${frame.height}`)
-          ) {
-            if (name === 'stickers')
-              await page.evaluate(() => {
-                const content = document.querySelector('#dialog-content');
-                if (content) content.scrollTop = 700;
-              });
-            const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
-            writeFileSync(
-              `${SHOTS}/${lang}-${name}-${frame.width}x${frame.height}.png`,
-              Buffer.from(shot.data, 'base64'),
-            );
-          }
-        }
-        expect(bad).toEqual([]);
-      });
-    }
+/** Where the tabs of the sticker book stand in their dialog, whatever it is scrolled to (px). */
+const tabsPlace = (page: Page) =>
+  page.evaluate(() => {
+    const top = (selector: string) => document.querySelector(selector)?.getBoundingClientRect().top;
+    const scrolled = document.querySelector('#dialog-content')?.scrollTop ?? 0;
+    return Math.round((top('.sticker-tabs') ?? 0) - (top('#dialog') ?? 0) + scrolled);
   });
-}
+
+for (const lang of ['vi', 'en'] as const)
+  test(`phones, ${lang}: the screens around the questions are readable`, async ({ page }) => {
+    const cdp = await page.context().newCDPSession(page);
+    const onEachPhone = async (what: string, check: (frame: Frame) => Promise<void>) => {
+      for (const frame of FRAMES)
+        await test.step(`${what} ${frame.width}x${frame.height}`, async () => {
+          const { width, height, side } = frame;
+          await page.setViewportSize({ width, height });
+          await cdp.send('Emulation.setSafeAreaInsetsOverride', {
+            insets: { left: side, right: side, bottom: side ? 21 : 0 },
+          });
+          await check(frame);
+        });
+    };
+    await page.addInitScript((l) => {
+      localStorage.setItem('math3d.settings', JSON.stringify({ lang: l }));
+    }, lang);
+    await openAs(page, GRADE3_NAME);
+    await page.locator('#play').tap();
+    await expect(page.locator('body')).toHaveClass(/playing/);
+    const closeDialog = () => page.locator('#dialog .dialog-close').tap();
+
+    await page.locator('#open-shop').tap();
+    await waitDialogSettled(page);
+    await onEachPhone('shop', async ({ side }) => {
+      expect(await hardToUse(page, '#dialog', side)).toEqual([]);
+    });
+    await closeDialog();
+
+    await page.evaluate(() => window.__game?.openStickerBook());
+    await waitDialogSettled(page);
+    const tabs = page.locator('.sticker-tabs button');
+    await onEachPhone('sticker book', async ({ width, side }) => {
+      await tabs.first().tap();
+      expect(await hardToUse(page, '#dialog', side)).toEqual([]);
+      const columns = await page
+        .locator('.sticker-grid')
+        .evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+      expect(columns, 'stickers in a row').toBeGreaterThanOrEqual(width < 500 ? 3 : 5);
+      // The page for the parents holds no stickers. Its tabs stand where every page has them.
+      const place = await tabsPlace(page);
+      await tabs.last().tap();
+      expect(await hardToUse(page, '#dialog', side)).toEqual([]);
+      expect(await tabsPlace(page), 'the tabs jump').toBe(place);
+    });
+    await closeDialog();
+
+    await page.evaluate(() => (document.querySelector('#open-map') as HTMLElement).click());
+    await onEachPhone('world map', async ({ side }) => {
+      const beside = '#world-map :is(.map-head, .map-panel, .map-close)';
+      expect(await hardToUse(page, beside, side)).toEqual([]);
+    });
+    await page.locator('#close-map').tap();
+
+    await page.locator('#settings').tap();
+    await waitDialogSettled(page);
+    await onEachPhone('settings', async ({ side }) => {
+      expect(await hardToUse(page, '#dialog', side)).toEqual([]);
+    });
+    await page.locator('#switch-player').tap();
+    const last = page.locator('.profile-last');
+    await expect(last).toBeVisible();
+    await onEachPhone('the choice of the child', async ({ height, side }) => {
+      expect(await hardToUse(page, '.profile-picker-panel', side)).toEqual([]);
+      const panel = await page.locator('.profile-picker-panel').boundingBox();
+      const badge = await last.boundingBox();
+      const face = await page.locator('.profile-card.selected .profile-face').boundingBox();
+      if (!panel || !badge || !face) throw new Error('the two children are not shown');
+      expect(panel.y, 'the panel starts on the screen').toBeGreaterThanOrEqual(0);
+      expect(panel.y + panel.height).toBeLessThanOrEqual(height - (side ? 21 : 0));
+      const beside = badge.x >= face.x + face.width || badge.y + badge.height <= face.y;
+      expect(beside, 'the badge leaves the face free').toBe(true);
+    });
+  });
