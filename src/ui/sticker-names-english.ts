@@ -1,6 +1,6 @@
 import { defineStrings } from '../i18n/i18n';
 
-export const ts = defineStrings('stickerNamesEnglish', {
+const ts = defineStrings('stickerNamesEnglish', {
   vi: {
     skillEnLettersAD: 'Chữ cái A–D',
     skillEnLettersEH: 'Chữ cái E–H',

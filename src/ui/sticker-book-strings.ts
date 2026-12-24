@@ -40,6 +40,7 @@ export const ts = defineStrings('stickerBook', {
     tableName: 'Bảng nhân {n}',
     skillEnLookWords: 'Từ mới · Bài {n}',
     skillEnLookPattern: 'Mẫu câu · Bài {n}',
+    skillEnLookQuestions: 'Hỏi và đáp · Bài {n}',
   },
   en: {
     title: 'Sticker book',
@@ -72,6 +73,7 @@ export const ts = defineStrings('stickerBook', {
     tableName: 'Times table {n}',
     skillEnLookWords: 'New words · Unit {n}',
     skillEnLookPattern: 'Pattern · Unit {n}',
+    skillEnLookQuestions: 'Ask and answer · Unit {n}',
   },
 });
 
@@ -93,5 +95,7 @@ export function stickerName(id: string): string {
   if (lookWords) return ts('skillEnLookWords', { n: lookWords[1] as string });
   const lookPattern = /^en-look-u(\d+)-pattern$/.exec(skillId);
   if (lookPattern) return ts('skillEnLookPattern', { n: lookPattern[1] as string });
+  const lookQuestions = /^en-look-u(\d+)-pattern-questions$/.exec(skillId);
+  if (lookQuestions) return ts('skillEnLookQuestions', { n: lookQuestions[1] as string });
   return SKILL_NAMES[skillId]?.() ?? id;
 }

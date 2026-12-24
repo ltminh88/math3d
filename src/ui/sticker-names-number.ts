@@ -1,6 +1,6 @@
 import { defineStrings } from '../i18n/i18n';
 
-export const ts = defineStrings('stickerNamesNumber', {
+const ts = defineStrings('stickerNamesNumber', {
   vi: {
     skillNumReadWrite1000: 'Đọc, viết số đến 1 000',
     skillNumPlaceValue1000: 'Giá trị các hàng đến 1 000',
@@ -26,27 +26,27 @@ export const ts = defineStrings('stickerNamesNumber', {
     skillRomanSequence: 'Dãy số La Mã',
   },
   en: {
-    skillNumReadWrite1000: 'Reading/writing to 1 000',
+    skillNumReadWrite1000: 'Reading and writing to 1 000',
     skillNumPlaceValue1000: 'Place value to 1 000',
-    skillNumNeighbors1000: 'Just before/after to 1 000',
+    skillNumNeighbors1000: 'Just before, just after to 1 000',
     skillNumCompare1000: 'Comparing numbers to 1 000',
     skillNumOrder1000: 'Ordering numbers to 1 000',
-    skillNumSequence1000: 'Consecutive numbers to 1 000',
-    skillNumReadWrite10000: 'Reading/writing to 10 000',
+    skillNumSequence1000: 'Numbers in a row to 1 000',
+    skillNumReadWrite10000: 'Reading and writing to 10 000',
     skillNumPlaceValue10000: 'Place value to 10 000',
     skillNumCompare10000: 'Comparing numbers to 10 000',
     skillNumOrder10000: 'Ordering numbers to 10 000',
-    skillNumReadWrite100000: 'Reading/writing to 100 000',
+    skillNumReadWrite100000: 'Reading and writing to 100 000',
     skillNumExpand100000: 'Expanded form to 100 000',
     skillNumCompare100000: 'Comparing numbers to 100 000',
     skillNumOrder100000: 'Ordering numbers to 100 000',
-    skillRoundTens: 'Round to tens',
-    skillRoundHundreds: 'Round to hundreds',
-    skillRoundThousands: 'Round to thousands',
-    skillRoundTenThousands: 'Round to ten thousands',
+    skillRoundTens: 'Rounding to tens',
+    skillRoundHundreds: 'Rounding to hundreds',
+    skillRoundThousands: 'Rounding to thousands',
+    skillRoundTenThousands: 'Rounding to ten thousands',
     skillRoundWhichPlace: 'Rounded to which place?',
-    skillRomanToNumber: 'Read Roman numerals',
-    skillNumberToRoman: 'Write Roman numerals',
+    skillRomanToNumber: 'Reading Roman numerals',
+    skillNumberToRoman: 'Writing Roman numerals',
     skillRomanSequence: 'Roman numeral sequence',
   },
 });

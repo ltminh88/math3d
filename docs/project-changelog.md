@@ -52,6 +52,12 @@
   question and the hint beside them are whole now.
 - The key R no longer turns the plot behind the puzzle that ends a run.
 
+## 2026-12-24 — Every sticker has a name
+
+- 120 of the 268 stickers showed the internal code of their exercise instead of a name. All have a
+  Vietnamese and an English name now.
+- The longest older names were shortened, so that each one fits its card on a phone.
+
 ## 2026-12-24 — Shop, sticker book, settings and map are readable on phones
 
 - The small words of these screens, of the practice dialog and of the bridge quiz stood at 10 to 12 px

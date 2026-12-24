@@ -1,6 +1,6 @@
 import { defineStrings } from '../i18n/i18n';
 
-export const ts = defineStrings('stickerNamesLook', {
+const ts = defineStrings('stickerNamesLook', {
   vi: {
     skillEnLookStarterNumbers: 'Số đếm 1–10',
     skillEnLookStarterColors: 'Màu sắc',
@@ -12,18 +12,6 @@ export const ts = defineStrings('stickerNamesLook', {
     skillEnLookListenSentence: 'Nghe câu, chọn câu',
     skillEnLookReadAnswer: 'Đọc bài, trả lời',
     skillEnLookStarterPattern: 'Hỏi và đáp · Mở đầu',
-    skillEnLookU1PatternQuestions: 'Hỏi và đáp · Bài 1',
-    skillEnLookU2PatternQuestions: 'Hỏi và đáp · Bài 2',
-    skillEnLookU3PatternQuestions: 'Hỏi và đáp · Bài 3',
-    skillEnLookU4PatternQuestions: 'Hỏi và đáp · Bài 4',
-    skillEnLookU5PatternQuestions: 'Hỏi và đáp · Bài 5',
-    skillEnLookU6PatternQuestions: 'Hỏi và đáp · Bài 6',
-    skillEnLookU7PatternQuestions: 'Hỏi và đáp · Bài 7',
-    skillEnLookU8PatternQuestions: 'Hỏi và đáp · Bài 8',
-    skillEnLookU9PatternQuestions: 'Hỏi và đáp · Bài 9',
-    skillEnLookU10PatternQuestions: 'Hỏi và đáp · Bài 10',
-    skillEnLookU11PatternQuestions: 'Hỏi và đáp · Bài 11',
-    skillEnLookU12PatternQuestions: 'Hỏi và đáp · Bài 12',
   },
   en: {
     skillEnLookStarterNumbers: 'Numbers 1–10',
@@ -36,18 +24,6 @@ export const ts = defineStrings('stickerNamesLook', {
     skillEnLookListenSentence: 'Listen, choose the sentence',
     skillEnLookReadAnswer: 'Read and answer',
     skillEnLookStarterPattern: 'Ask and answer · Starter',
-    skillEnLookU1PatternQuestions: 'Ask and answer · Unit 1',
-    skillEnLookU2PatternQuestions: 'Ask and answer · Unit 2',
-    skillEnLookU3PatternQuestions: 'Ask and answer · Unit 3',
-    skillEnLookU4PatternQuestions: 'Ask and answer · Unit 4',
-    skillEnLookU5PatternQuestions: 'Ask and answer · Unit 5',
-    skillEnLookU6PatternQuestions: 'Ask and answer · Unit 6',
-    skillEnLookU7PatternQuestions: 'Ask and answer · Unit 7',
-    skillEnLookU8PatternQuestions: 'Ask and answer · Unit 8',
-    skillEnLookU9PatternQuestions: 'Ask and answer · Unit 9',
-    skillEnLookU10PatternQuestions: 'Ask and answer · Unit 10',
-    skillEnLookU11PatternQuestions: 'Ask and answer · Unit 11',
-    skillEnLookU12PatternQuestions: 'Ask and answer · Unit 12',
   },
 });
 
@@ -62,16 +38,4 @@ export const NAMES: Readonly<Record<string, () => string>> = {
   'en-look-listen-sentence': () => ts('skillEnLookListenSentence'),
   'en-look-read-answer': () => ts('skillEnLookReadAnswer'),
   'en-look-starter-pattern': () => ts('skillEnLookStarterPattern'),
-  'en-look-u1-pattern-questions': () => ts('skillEnLookU1PatternQuestions'),
-  'en-look-u2-pattern-questions': () => ts('skillEnLookU2PatternQuestions'),
-  'en-look-u3-pattern-questions': () => ts('skillEnLookU3PatternQuestions'),
-  'en-look-u4-pattern-questions': () => ts('skillEnLookU4PatternQuestions'),
-  'en-look-u5-pattern-questions': () => ts('skillEnLookU5PatternQuestions'),
-  'en-look-u6-pattern-questions': () => ts('skillEnLookU6PatternQuestions'),
-  'en-look-u7-pattern-questions': () => ts('skillEnLookU7PatternQuestions'),
-  'en-look-u8-pattern-questions': () => ts('skillEnLookU8PatternQuestions'),
-  'en-look-u9-pattern-questions': () => ts('skillEnLookU9PatternQuestions'),
-  'en-look-u10-pattern-questions': () => ts('skillEnLookU10PatternQuestions'),
-  'en-look-u11-pattern-questions': () => ts('skillEnLookU11PatternQuestions'),
-  'en-look-u12-pattern-questions': () => ts('skillEnLookU12PatternQuestions'),
 };

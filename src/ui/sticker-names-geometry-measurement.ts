@@ -1,6 +1,6 @@
 import { defineStrings } from '../i18n/i18n';
 
-export const ts = defineStrings('stickerNamesGeometryMeasurement', {
+const ts = defineStrings('stickerNamesGeometryMeasurement', {
   vi: {
     skillGeoMidpoint: 'Điểm ở giữa',
     skillGeoMidpointLength: 'Tìm độ dài đoạn còn thiếu',
