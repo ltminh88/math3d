@@ -37,11 +37,11 @@
 4. Bộ test đầy đủ, e2e tiếng Anh, soát độc lập.
 
 ## Todo list
-- [ ] Test đỏ
-- [ ] Luật chọn câu
-- [ ] Nhớ 72 câu
-- [ ] Máy đo có gói
-- [ ] Bộ nhớ đệm tiếng đọc
+- [x] Test đỏ
+- [x] Luật chọn câu
+- [x] Nhớ 72 câu
+- [x] Máy đo có gói: [kết quả](reports/phase-01-measure-with-packs.md)
+- [x] Bộ nhớ đệm tiếng đọc
 - [ ] Soát độc lập, CI, gộp
 
 ## Success Criteria
