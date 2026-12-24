@@ -22,10 +22,26 @@ import { presser } from './two-profiles-stand-in';
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
 
 const FRAMES: [number, number][] = [
-  [744, 1058], [768, 950], [810, 1006], [834, 1120], [1024, 694], [1080, 735],
-  [1133, 670], [1180, 746], [1194, 760], [1194, 834], [834, 1194],
-  [375, 553], [390, 664], [412, 839], [412, 915], [440, 956],
-  [667, 331], [740, 360], [812, 325], [844, 340],
+  [744, 1058],
+  [768, 950],
+  [810, 1006],
+  [834, 1120],
+  [1024, 694],
+  [1080, 735],
+  [1133, 670],
+  [1180, 746],
+  [1194, 760],
+  [1194, 834],
+  [834, 1194],
+  [375, 553],
+  [390, 664],
+  [412, 839],
+  [412, 915],
+  [440, 956],
+  [667, 331],
+  [740, 360],
+  [812, 325],
+  [844, 340],
 ];
 const TIGHT = new Set(['375x553', '667x331', '812x325', '844x340', '1133x670', '1194x760']);
 
@@ -37,41 +53,100 @@ type Slot = {
   valueCheckUnit?: number;
   ownFallback?: { skillId: string; kind: string };
 };
-interface KindCase { name: string; stage: number; slot: Slot }
+interface KindCase {
+  name: string;
+  stage: number;
+  slot: Slot;
+}
 const GROUPS: KindCase[][] = [
   [
-    { name: 'listen-pick-picture', stage: 1, slot: { skillId: 'en-words-a-d', kind: 'listen-pick-picture' } },
+    {
+      name: 'listen-pick-picture',
+      stage: 1,
+      slot: { skillId: 'en-words-a-d', kind: 'listen-pick-picture' },
+    },
     { name: 'match-pairs-words', stage: 1, slot: { skillId: 'en-words-a-d', kind: 'match-pairs' } },
     { name: 'order-words', stage: 1, slot: { skillId: 'en-pattern-i-like', kind: 'order-words' } },
-    { name: 'fill-pattern', stage: 1, slot: { skillId: 'en-look-u1-pattern', kind: 'fill-pattern' } },
+    {
+      name: 'fill-pattern',
+      stage: 1,
+      slot: { skillId: 'en-look-u1-pattern', kind: 'fill-pattern' },
+    },
   ],
   [
-    { name: 'fill-picture', stage: 3, slot: { skillId: 'en-look-u2-pattern', kind: 'fill-pattern', pictureFill: true } },
+    {
+      name: 'fill-picture',
+      stage: 3,
+      slot: { skillId: 'en-look-u2-pattern', kind: 'fill-pattern', pictureFill: true },
+    },
     { name: 'letter-pick', stage: 1, slot: { skillId: 'en-letters-a-d', kind: 'letter-pick' } },
     { name: 'trace-letter', stage: 1, slot: { skillId: 'en-trace-lower', kind: 'trace-letter' } },
-    { name: 'listen-choose-sentence', stage: 1, slot: { skillId: 'en-listen-sentence', kind: 'listen-choose-sentence' } },
+    {
+      name: 'listen-choose-sentence',
+      stage: 1,
+      slot: { skillId: 'en-listen-sentence', kind: 'listen-choose-sentence' },
+    },
   ],
   [
-    { name: 'read-and-answer', stage: 15, slot: { skillId: 'en-look-read-answer', kind: 'read-and-answer' } },
-    { name: 'same-initial-sound', stage: 13, slot: { skillId: 'en-initial-sound-match', kind: 'same-initial-sound' } },
+    {
+      name: 'read-and-answer',
+      stage: 15,
+      slot: { skillId: 'en-look-read-answer', kind: 'read-and-answer' },
+    },
+    {
+      name: 'same-initial-sound',
+      stage: 13,
+      slot: { skillId: 'en-initial-sound-match', kind: 'same-initial-sound' },
+    },
     { name: 'true-false', stage: 1, slot: { skillId: 'en-lwb-true-false', kind: 'true-false' } },
-    { name: 'true-false-row', stage: 1, slot: { skillId: 'en-lwb-true-false', kind: 'true-false', trueFalseLayout: 'row' } },
+    {
+      name: 'true-false-row',
+      stage: 1,
+      slot: { skillId: 'en-lwb-true-false', kind: 'true-false', trueFalseLayout: 'row' },
+    },
   ],
   [
-    { name: 'number-pictures', stage: 6, slot: { skillId: 'en-lwb-picture-order', kind: 'number-pictures' } },
-    { name: 'word-search', stage: 13, slot: { skillId: 'en-lwb-word-search', kind: 'word-search' } },
-    { name: 'sentence-builder', stage: 2, slot: { skillId: 'en-lwb-sentence-builder', kind: 'sentence-builder' } },
-    { name: 'place-sticker', stage: 2, slot: { skillId: 'en-lwb-place-sticker', kind: 'place-sticker' } },
+    {
+      name: 'number-pictures',
+      stage: 6,
+      slot: { skillId: 'en-lwb-picture-order', kind: 'number-pictures' },
+    },
+    {
+      name: 'word-search',
+      stage: 13,
+      slot: { skillId: 'en-lwb-word-search', kind: 'word-search' },
+    },
+    {
+      name: 'sentence-builder',
+      stage: 2,
+      slot: { skillId: 'en-lwb-sentence-builder', kind: 'sentence-builder' },
+    },
+    {
+      name: 'place-sticker',
+      stage: 2,
+      slot: { skillId: 'en-lwb-place-sticker', kind: 'place-sticker' },
+    },
   ],
   [
-    { name: 'color-by-text', stage: 2, slot: { skillId: 'en-lwb-color-by-text', kind: 'color-by-text' } },
+    {
+      name: 'color-by-text',
+      stage: 2,
+      slot: { skillId: 'en-lwb-color-by-text', kind: 'color-by-text' },
+    },
     { name: 'case-pair', stage: 4, slot: { skillId: 'en-lwb-case-pair', kind: 'case-pair' } },
     { name: 'spell', stage: 9, slot: { skillId: 'en-lwb-spell', kind: 'order-words' } },
-    { name: 'sentence-match', stage: 12, slot: { skillId: 'en-lwb-sentence-match', kind: 'match-pairs' } },
     {
-      name: 'value-check', stage: 2,
+      name: 'sentence-match',
+      stage: 12,
+      slot: { skillId: 'en-lwb-sentence-match', kind: 'match-pairs' },
+    },
+    {
+      name: 'value-check',
+      stage: 2,
       slot: {
-        skillId: 'en-lwb-value-check', kind: 'value-check', valueCheckUnit: 1,
+        skillId: 'en-lwb-value-check',
+        kind: 'value-check',
+        valueCheckUnit: 1,
         ownFallback: { skillId: 'en-lwb-sentence-builder', kind: 'sentence-builder' },
       },
     },
@@ -96,9 +171,17 @@ const FAKE_PACK = {
 };
 
 interface Measured {
-  runScroll: number; itemScroll: number; side: number;
-  minFont: number; minFontWhat: string; minBtn: number; minBtnWhat: string;
-  minPic: number; outside: string[]; clipped: string[]; fixedOutside: string[];
+  runScroll: number;
+  itemScroll: number;
+  side: number;
+  minFont: number;
+  minFontWhat: string;
+  minBtn: number;
+  minBtnWhat: string;
+  minPic: number;
+  outside: string[];
+  clipped: string[];
+  fixedOutside: string[];
 }
 
 async function measure(page: Page): Promise<Measured> {
@@ -107,14 +190,22 @@ async function measure(page: Page): Promise<Measured> {
     const run = document.querySelector('.english-run') as HTMLElement;
     const panel = document.getElementById('english-test-run') as HTMLElement;
     const item = run.querySelector('.english-run__item') as HTMLElement;
-    for (const el of [run, panel, item]) { el.scrollTop = 0; el.scrollLeft = 0; }
+    for (const el of [run, panel, item]) {
+      el.scrollTop = 0;
+      el.scrollLeft = 0;
+    }
     const vis = (el: Element) => {
-      const s = getComputedStyle(el); const b = el.getBoundingClientRect();
+      const s = getComputedStyle(el);
+      const b = el.getBoundingClientRect();
       return s.display !== 'none' && s.visibility !== 'hidden' && b.width > 0 && b.height > 0;
     };
-    let minFont = 99; let minFontWhat = '';
-    let minBtn = 999; let minBtnWhat = '';
-    const outside: string[] = []; const clipped: string[] = []; const fixedOutside: string[] = [];
+    let minFont = 99;
+    let minFontWhat = '';
+    let minBtn = 999;
+    let minBtnWhat = '';
+    const outside: string[] = [];
+    const clipped: string[] = [];
+    const fixedOutside: string[] = [];
     const runBox = run.getBoundingClientRect();
     for (const el of run.querySelectorAll<HTMLElement>('*')) {
       if (!vis(el)) continue;
@@ -122,24 +213,45 @@ async function measure(page: Page): Promise<Measured> {
       const text = [...el.childNodes].some((n) => n.nodeType === 3 && (n.textContent ?? '').trim());
       if (text) {
         const f = Number.parseFloat(getComputedStyle(el).fontSize);
-        if (f < minFont) { minFont = f; minFontWhat = `${el.className} "${(el.textContent ?? '').trim().slice(0, 30)}"`; }
+        if (f < minFont) {
+          minFont = f;
+          minFontWhat = `${el.className} "${(el.textContent ?? '').trim().slice(0, 30)}"`;
+        }
         if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX === 'hidden')
           clipped.push(`${el.className} "${(el.textContent ?? '').trim().slice(0, 30)}"`);
       }
       if (el.tagName === 'BUTTON' && !(el as HTMLButtonElement).disabled) {
         const m = Math.min(b.width, b.height);
-        if (m < minBtn) { minBtn = m; minBtnWhat = `${el.className} ${Math.round(b.width)}x${Math.round(b.height)}`; }
+        if (m < minBtn) {
+          minBtn = m;
+          minBtnWhat = `${el.className} ${Math.round(b.width)}x${Math.round(b.height)}`;
+        }
       }
-      if ((el.tagName === 'BUTTON' || text) &&
-          (b.bottom > runBox.bottom + 1 || b.top < runBox.top - 1 || b.right > innerWidth + 1 || b.left < -1))
-        outside.push(`${el.className} [${Math.round(b.left)},${Math.round(b.top)} ${Math.round(b.width)}x${Math.round(b.height)}]`);
+      if (
+        (el.tagName === 'BUTTON' || text) &&
+        (b.bottom > runBox.bottom + 1 ||
+          b.top < runBox.top - 1 ||
+          b.right > innerWidth + 1 ||
+          b.left < -1)
+      )
+        outside.push(
+          `${el.className} [${Math.round(b.left)},${Math.round(b.top)} ${Math.round(b.width)}x${Math.round(b.height)}]`,
+        );
     }
-    for (const sel of ['.english-run__header', '.english-feedback', '.english-run__footer', '.english-next', '.english-hint']) {
+    for (const sel of [
+      '.english-run__header',
+      '.english-feedback',
+      '.english-run__footer',
+      '.english-next',
+      '.english-hint',
+    ]) {
       for (const el of run.querySelectorAll(sel)) {
         if (!vis(el)) continue;
         const b = el.getBoundingClientRect();
         if (b.bottom > innerHeight + 1 || b.top < -1 || b.right > innerWidth + 1 || b.left < -1)
-          fixedOutside.push(`${sel} [${Math.round(b.left)},${Math.round(b.top)} ${Math.round(b.width)}x${Math.round(b.height)}]`);
+          fixedOutside.push(
+            `${sel} [${Math.round(b.left)},${Math.round(b.top)} ${Math.round(b.width)}x${Math.round(b.height)}]`,
+          );
       }
     }
     let minPic = 999;
@@ -149,12 +261,20 @@ async function measure(page: Page): Promise<Measured> {
       minPic = Math.min(minPic, Math.max(b.width, b.height));
     }
     return {
-      runScroll: Math.max(run.scrollHeight - run.clientHeight, panel.scrollHeight - panel.clientHeight),
+      runScroll: Math.max(
+        run.scrollHeight - run.clientHeight,
+        panel.scrollHeight - panel.clientHeight,
+      ),
       itemScroll: item.scrollHeight - item.clientHeight,
       side: Math.max(run.scrollWidth - run.clientWidth, item.scrollWidth - item.clientWidth),
-      minFont, minFontWhat, minBtn: Math.round(minBtn), minBtnWhat,
+      minFont,
+      minFontWhat,
+      minBtn: Math.round(minBtn),
+      minBtnWhat,
       minPic: minPic === 999 ? -1 : Math.round(minPic),
-      outside: outside.slice(0, 3), clipped: clipped.slice(0, 3), fixedOutside,
+      outside: outside.slice(0, 3),
+      clipped: clipped.slice(0, 3),
+      fixedOutside,
     };
   });
 }
@@ -165,14 +285,17 @@ const itemScrollByDesign = (name: string, w: number, h: number): boolean =>
 
 for (const lang of ['vi', 'en'] as const) {
   GROUPS.forEach((group, gi) => {
-    test(`safari frames ${lang} group ${gi + 1}: ${group.map((k) => k.name).join(', ')}`, async ({ page }, info) => {
+    test(`safari frames ${lang} group ${gi + 1}: ${group.map((k) => k.name).join(', ')}`, async ({
+      page,
+    }, info) => {
       test.skip(info.project.name !== 'desktop-chromium', 'resized frames run on desktop');
       const press = presser(info);
       const errors: string[] = [];
       page.on('pageerror', (e) => errors.push(String(e)));
       if (lang === 'en')
         await page.addInitScript(() =>
-          localStorage.setItem('math3d.settings', JSON.stringify({ lang: 'en' })));
+          localStorage.setItem('math3d.settings', JSON.stringify({ lang: 'en' })),
+        );
       await page.route('**/api/english-pack', async (route) => {
         const body = (route.request().postDataJSON() ?? {}) as { passphrase?: string };
         if (body.passphrase === 'gia-dinh')
@@ -190,7 +313,11 @@ for (const lang of ['vi', 'en'] as const) {
         await page.setViewportSize({ width: 1194, height: 834 });
         await page.evaluate(
           ([slot, stage]) =>
-            window.__game?.island.startWorkbookScript(Array.from({ length: 3 }, () => slot), 7, stage),
+            window.__game?.island.startWorkbookScript(
+              Array.from({ length: 3 }, () => slot) as never,
+              7,
+              stage,
+            ),
           [k.slot, k.stage] as const,
         );
         await expect(page.locator('#english-test-run .english-widget')).toBeVisible();
@@ -238,9 +365,20 @@ for (const lang of ['vi', 'en'] as const) {
           const after = await page.evaluate(() => window.__game?.island.state()?.hintRung ?? 0);
           if (after === before) break;
           await sweep(`hint${after}`, true);
-          if (await page.locator('.english-next').isVisible().catch(() => false)) break;
+          if (
+            await page
+              .locator('.english-next')
+              .isVisible()
+              .catch(() => false)
+          )
+            break;
         }
-        if (!(await page.locator('.english-next').isVisible().catch(() => false))) {
+        if (
+          !(await page
+            .locator('.english-next')
+            .isVisible()
+            .catch(() => false))
+        ) {
           await page.setViewportSize({ width: 1194, height: 834 });
           if (await tryWrong(page, k.name)) await sweep('wrong', true);
           // Solve a fresh copy of the same seeded item: a wrong try can
@@ -248,7 +386,11 @@ for (const lang of ['vi', 'en'] as const) {
           await page.setViewportSize({ width: 1194, height: 834 });
           await page.evaluate(
             ([slot, stage]) =>
-              window.__game?.island.startWorkbookScript(Array.from({ length: 3 }, () => slot), 7, stage),
+              window.__game?.island.startWorkbookScript(
+                Array.from({ length: 3 }, () => slot) as never,
+                7,
+                stage,
+              ),
             [k.slot, k.stage] as const,
           );
           await expect(page.locator('#english-test-run .english-widget')).toBeVisible();
@@ -268,7 +410,9 @@ for (const lang of ['vi', 'en'] as const) {
           await sweep('solved', false);
         }
       }
-      console.log(`safari frames ${lang} group ${gi + 1}: ${states} states, ${failures.length} faults`);
+      console.log(
+        `safari frames ${lang} group ${gi + 1}: ${states} states, ${failures.length} faults`,
+      );
       expect(errors).toEqual([]);
       expect(failures).toEqual([]);
     });
@@ -284,8 +428,11 @@ async function openValueCheck(page: Page, press: (t: Locator) => Promise<void>):
   const builder = await currentAnswer(page);
   if (builder?.kind !== 'sentence-builder') throw new Error('no sentence-builder fallback');
   for (const card of builder.cards)
-    await root.locator('.english-bank .english-tile:not([disabled])')
-      .filter({ hasText: new RegExp(`^${escapeRe(card)}$`) }).first().click({ force: true });
+    await root
+      .locator('.english-bank .english-tile:not([disabled])')
+      .filter({ hasText: new RegExp(`^${escapeRe(card)}$`) })
+      .first()
+      .click({ force: true });
   await root.locator('.english-sb-check').click({ force: true });
   await root.locator('.english-next').click({ force: true });
   await expect(root.locator('.english-widget[data-kind="value-check"]')).toBeVisible();
@@ -297,9 +444,13 @@ async function tryWrong(page: Page, name: string): Promise<boolean> {
   const exp = await currentAnswer(page);
   if (!exp) return false;
   const root = page.locator('#english-test-run');
-  const tap = async (t: Locator) => { await t.click({ force: true }); };
+  const tap = async (t: Locator) => {
+    await t.click({ force: true });
+  };
   if ('index' in exp) {
-    const choices = root.locator('.english-choice-grid .english-choice, .english-cp-option, .english-vc-scene');
+    const choices = root.locator(
+      '.english-choice-grid .english-choice, .english-cp-option, .english-vc-scene',
+    );
     if ((await choices.count()) < 2) return false;
     await tap(choices.nth(exp.index === 0 ? 1 : 0));
     const check = root.locator('.english-cp-check, .english-vc-check');
@@ -314,13 +465,20 @@ async function tryWrong(page: Page, name: string): Promise<boolean> {
     const cards = exp.kind === 'order-words' ? [...exp.words] : [...exp.cards];
     if (cards.length < 2) return false;
     for (const c of [cards[1], cards[0], ...cards.slice(2)] as string[])
-      await tap(root.locator('.english-bank .english-tile:not([disabled])')
-        .filter({ hasText: new RegExp(`^${escapeRe(c)}$`) }).first());
+      await tap(
+        root
+          .locator('.english-bank .english-tile:not([disabled])')
+          .filter({ hasText: new RegExp(`^${escapeRe(c)}$`) })
+          .first(),
+      );
     await tap(root.locator('.english-check, .english-sb-check').first());
     await page.waitForTimeout(250);
     const slots = root.locator('.english-slot .english-tile, .english-sb-slots .english-tile');
     for (let i = (await slots.count()) - 1; i >= 0; i--)
-      await slots.nth(i).click({ force: true }).catch(() => undefined);
+      await slots
+        .nth(i)
+        .click({ force: true })
+        .catch(() => undefined);
     return true;
   } else if (exp.kind === 'same-initial-sound') {
     const pics = root.locator('.english-initial-sound-grid button');
@@ -348,32 +506,59 @@ async function tryWrong(page: Page, name: string): Promise<boolean> {
     return false;
   }
   await page.waitForTimeout(250);
-  return !(await root.locator('.english-next').isVisible().catch(() => false)) || name === 'same-initial-sound';
+  return (
+    !(await root
+      .locator('.english-next')
+      .isVisible()
+      .catch(() => false)) || name === 'same-initial-sound'
+  );
 }
 
 async function clearSlots(page: Page): Promise<void> {
-  const slots = page.locator('#english-test-run .english-slot .english-tile, #english-test-run .english-sb-slots .english-tile');
+  const slots = page.locator(
+    '#english-test-run .english-slot .english-tile, #english-test-run .english-sb-slots .english-tile',
+  );
   for (let i = (await slots.count()) - 1; i >= 0; i--)
-    await slots.nth(i).click({ force: true }).catch(() => undefined);
+    await slots
+      .nth(i)
+      .click({ force: true })
+      .catch(() => undefined);
 }
 
 async function tryRight(page: Page, name: string): Promise<void> {
   const exp = await currentAnswer(page);
   if (!exp) throw new Error('no answer');
   const root = page.locator('#english-test-run');
-  const press = async (t: Locator) => { await t.click({ force: true }); };
+  const press = async (t: Locator) => {
+    await t.click({ force: true });
+  };
   if (exp.kind === 'order-words' || exp.kind === 'sentence-builder') await clearSlots(page);
-  if (['true-false', 'number-pictures', 'place-sticker', 'color-by-text', 'case-pair', 'fill-pattern'].includes(exp.kind) ||
-      (exp.kind === 'match-pairs' && name === 'sentence-match') ||
-      (exp.kind === 'order-words' && name === 'spell')) {
+  if (
+    [
+      'true-false',
+      'number-pictures',
+      'place-sticker',
+      'color-by-text',
+      'case-pair',
+      'fill-pattern',
+    ].includes(exp.kind) ||
+    (exp.kind === 'match-pairs' && name === 'sentence-match') ||
+    (exp.kind === 'order-words' && name === 'spell')
+  ) {
     await answerWorkbookRight(page, root, press);
   } else if (exp.kind === 'match-pairs') {
     for (const pair of exp.pairs) {
-      const wordBtn = root.locator('.english-pair-word')
-        .filter({ hasText: new RegExp(`^${escapeRe(pair.word)}$`) }).first();
+      const wordBtn = root
+        .locator('.english-pair-word')
+        .filter({ hasText: new RegExp(`^${escapeRe(pair.word)}$`) })
+        .first();
       if (await wordBtn.isDisabled().catch(() => false)) continue;
-      await press(root.locator('.english-pair-word:not([disabled])')
-        .filter({ hasText: new RegExp(`^${escapeRe(pair.word)}$`) }).first());
+      await press(
+        root
+          .locator('.english-pair-word:not([disabled])')
+          .filter({ hasText: new RegExp(`^${escapeRe(pair.word)}$`) })
+          .first(),
+      );
       await press(root.locator(`.english-pair-picture[aria-label="${pair.word}"]`));
     }
     await expect(root.locator('.english-next')).toBeVisible();
@@ -385,8 +570,12 @@ async function tryRight(page: Page, name: string): Promise<void> {
     await expect(root.locator('.english-next')).toBeVisible();
   } else if (exp.kind === 'sentence-builder') {
     for (const c of exp.cards)
-      await press(root.locator('.english-bank .english-tile:not([disabled])')
-        .filter({ hasText: new RegExp(`^${escapeRe(c)}$`) }).first());
+      await press(
+        root
+          .locator('.english-bank .english-tile:not([disabled])')
+          .filter({ hasText: new RegExp(`^${escapeRe(c)}$`) })
+          .first(),
+      );
     await press(root.locator('.english-sb-check'));
     await expect(root.locator('.english-next')).toBeVisible();
   } else if (exp.kind === 'value-check') {
@@ -394,8 +583,7 @@ async function tryRight(page: Page, name: string): Promise<void> {
     await press(root.locator('.english-vc-check'));
     await expect(root.locator('.english-next')).toBeVisible();
   } else if (exp.kind === 'same-initial-sound') {
-    for (const w of exp.words)
-      await press(root.getByRole('button', { name: w, exact: true }));
+    for (const w of exp.words) await press(root.getByRole('button', { name: w, exact: true }));
     await press(root.locator('.english-check'));
     await expect(root.locator('.english-next')).toBeVisible();
   } else {
