@@ -175,3 +175,26 @@
     display: none;
   }
 }
+@media (max-height: 345px) and (orientation: landscape) {
+  .english-panel--asking .english-pair-column .english-picture-choice {
+    font-size: 28px;
+  }
+  .english-panel--asking .english-pair-column .english-picture-choice img {
+    height: 28px;
+  }
+  .english-panel--asking .english-slots,
+  .english-panel--asking .english-sb-slots {
+    min-height: 44px;
+    padding: 2px;
+    gap: 4px;
+  }
+  .english-panel--asking .english-bank {
+    gap: 4px;
+  }
+  .english-panel--asking .english-np-pictures .english-np-picture {
+    min-height: 48px;
+  }
+  .english-panel--asking .english-np-lines {
+    gap: 2px;
+  }
+}

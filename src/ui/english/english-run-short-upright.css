@@ -203,3 +203,11 @@
     display: none;
   }
 }
+@media (max-height: 699px) and (orientation: portrait) {
+  .english-panel--asking .english-run__title {
+    font-size: 16px;
+  }
+  .english-panel--asking .english-run__footer .kit-button {
+    min-height: 44px;
+  }
+}
