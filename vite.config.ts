@@ -46,13 +46,14 @@ export default defineConfig({
         // A played clip works offline: CacheFirst on first play, served
         // from the cache afterwards. Clips are immutable (the hash in the
         // file name changes when the text, voice or speed change), so no expiry.
+        // The limit holds every clip the game has: about 7 kB each, fetched only when heard.
         runtimeCaching: [
           {
             urlPattern: /\/english-audio\//,
             handler: 'CacheFirst',
             options: {
               cacheName: 'english-audio',
-              expiration: { maxEntries: 500 },
+              expiration: { maxEntries: 4000 },
             },
           },
         ],
