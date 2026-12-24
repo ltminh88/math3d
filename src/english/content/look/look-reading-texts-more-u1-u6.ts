@@ -37,7 +37,7 @@ export const LOOK_READING_TEXTS_MORE_U1_U6: readonly LookReadingText[] = [
   },
   {
     unit: 3,
-    lines: ['She is a singer.', 'He is a driver.', 'I like the singer.'],
+    lines: ['She is a singer.', 'He is a driver.', 'The singer is happy.'],
     questions: [
       { prompt: 'Who is a singer?', choices: ['she', 'he', 'they'], answer: 'she' },
       { prompt: 'Who is a driver?', choices: ['he', 'she', 'they'], answer: 'he' },
@@ -69,7 +69,7 @@ export const LOOK_READING_TEXTS_MORE_U1_U6: readonly LookReadingText[] = [
   },
   {
     unit: 5,
-    lines: ['I have two feet.', 'My mouth is small.', 'My hair is black.'],
+    lines: ['I have two feet.', 'My mouth is small.', 'I like my feet.'],
     questions: [
       { prompt: 'How many feet do I have?', choices: ['two', 'three', 'ten'], answer: 'two' },
       { prompt: 'What is small?', choices: ['mouth', 'nose', 'hand'], answer: 'mouth' },
