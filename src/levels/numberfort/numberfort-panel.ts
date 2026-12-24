@@ -51,7 +51,6 @@ export class NumberfortPanel {
     this.next.addEventListener('click', handlers.onNext);
     this.next.hidden = true;
     this.hintArea.hidden = true;
-    this.hintArea.setAttribute('aria-live', 'polite');
     this.title.id = 'numberfort-stage';
     this.panel.setAttribute('aria-labelledby', this.title.id);
     this.panel.append(
