@@ -1,4 +1,4 @@
-# Phase 5: LOOK Extra, 6 chặng còn mỏng
+# Phase 5: LOOK Extra 6 chặng và Vở bài tập 4 chặng còn mỏng
 
 ## Context links
 [plan.md](plan.md) · [bảng đo](reports/measure-per-stage-2026-12-24.md) ·
@@ -18,6 +18,9 @@
 | 17 | U4 · 3&4 | 33% | đọc và trả lời 26 |
 | 28 | U6 · 7 & ôn | 34% | điền từ 29 |
 
+Thêm sau khi đo lại phase 1 ([kết quả](reports/phase-01-measure-with-packs.md)): bốn chặng Vở bài tập 8 U5, 9 U6, 11 U7, 15 U10
+thiếu một ít (39 → 77, 44 → 80, 44 → 77, 78 → 108 câu khác nhau). Đo từng ô rồi viết đúng số câu thiếu, khoảng 10 câu mỗi chặng.
+
 Luật cũ của Extra giữ nguyên: Q153 (không trùng câu bộ sinh làm ra), Q155 (đúng/sai chỉ khác khung thì không tính), Q157
 (đồ trong hình thuộc từ của phần đó).
 
@@ -30,11 +33,12 @@ Luật cũ của Extra giữ nguyên: Q153 (không trùng câu bộ sinh làm ra
 2. Câu, tiếng đọc, đo lại, soát độc lập.
 
 ## Todo list
-- [ ] 6 chặng
+- [ ] 6 chặng Extra
+- [ ] 4 chặng Vở bài tập
 - [ ] Đo lại, soát, gộp
 
 ## Success Criteria
-Cả 6 chặng gặp lại ≤ 10%.
+Cả 6 chặng Extra gặp lại ≤ 10%; 4 chặng Vở bài tập gấp đôi hôm nay hoặc gặp lại ≤ 10%.
 
 ## Risk Assessment
 Câu trùng ý trong cùng một chặng: `look-ex-own-items-diversity-rules.ts` chặn.
