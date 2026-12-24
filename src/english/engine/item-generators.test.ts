@@ -472,7 +472,7 @@ describe('generateItem for the three 3B kinds', () => {
     }
   });
 
-  it('listen-choose-sentence: U12 "Từ mới" has three usable sentences, each stays at 2 choices', () => {
+  it('listen-choose-sentence: U12 "Từ mới" has five usable sentences, each stays at 2 choices', () => {
     // A sentence is usable when another sentence differs from it by exactly
     // one word. "Let's play basketball." gives old "Let's play soccer." a
     // one-word sibling; "We're at the beach" pairs with "We're at the park".
@@ -481,6 +481,8 @@ describe('generateItem for the three 3B kinds', () => {
       "Let's play basketball.": ["Let's play basketball.", "Let's play soccer."],
       "Let's play soccer.": ["Let's play basketball.", "Let's play soccer."],
       "We're at the beach.": ["We're at the beach.", "We're at the park."],
+      "We're in the garden.": ["We're in the garden.", "We're in the park."],
+      "We're in the park.": ["We're in the garden.", "We're in the park."],
     };
     const seen = new Set<string>();
     for (let seed = 0; seed < 20; seed++) {
@@ -711,15 +713,15 @@ describe('generateItem for the three 3B kinds', () => {
       ],
       ['What color is the umbrella?', 'red', 'Is the umbrella red?', 'Is the umbrella blue?'],
       ['How many bananas do I have?', 'two', 'Do I have two bananas?', 'Do I have three bananas?'],
-      ['What color is the banana?', 'yellow', 'Is the banana yellow?', 'Is the banana green?'],
+      ['What color is the cake?', 'pink', 'Is the cake pink?', 'Is the cake green?'],
       ['What is big?', 'tomato', 'Is the tomato big?', 'Is the apple big?'],
       ['What color is the tomato?', 'red', 'Is the tomato red?', 'Is the tomato green?'],
       ['What color is the swimsuit?', 'pink', 'Is the swimsuit pink?', 'Is the swimsuit blue?'],
       ['What is big?', 'sun', 'Is the sun big?', 'Is the crab big?'],
       ['What is on the sand?', 'turtle', 'Is the turtle on the sand?', 'Is the crab on the sand?'],
       ['What is small?', 'turtle', 'Is the turtle small?', 'Is the whale small?'],
-      ['What do I play?', 'games', 'Do I play games?', 'Do I play kite?'],
-      ['What do I like?', 'games', 'Do I like games?', 'Do I like the kite?'],
+      ['What do I play?', 'basketball', 'Do I play basketball?', 'Do I play soccer?'],
+      ['What color is the ball?', 'orange', 'Is the ball orange?', 'Is the ball blue?'],
       ['Who has a blue bike?', 'dad', 'Does dad have a blue bike?', 'Does mom have a blue bike?'],
       ['What color is the bike?', 'blue', 'Is the bike blue?', 'Is the bike red?'],
     ];
