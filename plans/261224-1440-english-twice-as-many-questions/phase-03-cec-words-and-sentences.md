@@ -14,7 +14,8 @@
 - Chặng chữ cái, "nhận biết" và ôn tập dùng mọi từ một tiếng có hình trong kho bắt đầu bằng chữ của chặng.
 - Chữ nào chưa đủ 8 từ thì thêm từ mới (khoảng 30 từ: A 2, E 1, I 2, J 2, K 3, N 1, O 2, Q 2, U 4, V 2, X 4, Y 3, Z 2).
   Từ quen với bé 6 tuổi, có hình riêng, nghĩa tiếng Việt và tiếng đọc. Chữ nào không đủ từ tự nhiên thì ghi rõ, không gượng.
-- Câu theo chữ cái: 1 → 3 câu mỗi chữ (+52), để ở tệp mới. Câu ôn 18 → 36. Câu mẫu 63 → 126.
+- Câu theo chữ cái: 1 → 3 câu mỗi chữ (+52), để ở tệp mới. Câu ôn 18 → 36, trong đó câu hỏi giờ có đủ từ 1 đến 12 giờ
+  (thêm các số 1, 5, 7, 9, 11, 12 vào kho từ, tính trong khoảng 30 từ mới). Câu mẫu 63 → 126.
 - Từ khoá của sách vẫn đứng đầu danh sách của chặng.
 
 ## Related code files

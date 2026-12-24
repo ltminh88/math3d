@@ -7,7 +7,7 @@ effort: "2 PR mã + 4-5 PR nội dung"
 branch: main
 tags: [english, content, anti-repeat, cec, look, look-wb, look-ex]
 created: 2026-12-24
-updated: "2026-12-24T14:45:00+07:00"
+updated: "2026-12-24T15:50:00+07:00"
 ---
 
 # Luyện tập tiếng Anh: gấp đôi số câu khác nhau
@@ -54,7 +54,7 @@ như không còn gì để tăng). Riêng 26 chặng một chữ cái và 2 ch�
   tiếng đọc và nghĩa tiếng Việt.
 
 ## Test cũ phải sửa
-[tests-to-edit.md](tests-to-edit.md): 6 chỗ. Anh duyệt kế hoạch là duyệt bảng này; việc gì ngoài bảng thì dừng lại hỏi.
+[tests-to-edit.md](tests-to-edit.md): 9 chỗ. Anh duyệt kế hoạch là duyệt bảng này; việc gì ngoài bảng thì dừng lại hỏi.
 
 ## Luật chung
 Repo công khai: không câu, hình hay đoạn nào của sách, không tên bé. Muse chỉ nhận số đếm và từ đơn.
