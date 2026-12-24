@@ -1,0 +1,154 @@
+/* Short upright phone frames (375x553 with the Safari bar): cue
+   and listen share one row, chrome tightens, boards that cut buttons
+   off sit at touch floors. Cue, listen, question, picture and
+   answers stay in sight asking, with hints and after a wrong try;
+   solved may drop cue, listen and check, keeping the correct answer
+   and gloss. Choice kinds. Each property is declared once per frame
+   range. */
+@media (max-height: 699px) and (orientation: portrait) {
+  .english-panel--asking .english-prompt {
+    font-size: 24px;
+  }
+  .english-panel--asking .english-question {
+    font-size: 20px;
+  }
+  .english-panel--asking .english-choice-grid .kit-button {
+    min-height: 48px;
+    font-size: 17px;
+  }
+  .english-panel--asking .english-choice-grid .english-picture-choice {
+    min-height: 56px;
+    font-size: 48px;
+    line-height: 1;
+  }
+  .english-panel--asking .english-picture-choice img {
+    width: 48px;
+    height: auto;
+    font-size: 48px;
+  }
+  .english-panel--asking .english-prompt--picture img {
+    width: 48px;
+    height: auto;
+    font-size: 48px;
+  }
+  .english-panel--asking .english-prompt--picture .english-picture-emoji {
+    width: 48px;
+    height: auto;
+    font-size: 48px;
+  }
+  .english-panel--asking .english-slots {
+    min-height: 44px;
+    padding: 4px;
+    gap: 6px;
+  }
+  .english-panel--asking .english-slot {
+    min-height: 44px;
+  }
+  .english-panel--asking .english-bank {
+    gap: 6px;
+  }
+  .english-panel--asking .english-bank .english-tile {
+    min-width: 56px;
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="spell-word"]
+    .english-prompt--picture
+    img {
+    width: 44px;
+    font-size: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="spell-word"]
+    .english-prompt--picture
+    .english-picture-emoji {
+    width: 44px;
+    font-size: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget:has(.english-spell)
+    .english-prompt--picture
+    img {
+    width: 40px;
+    font-size: 40px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget:has(.english-spell)
+    .english-prompt--picture
+    .english-picture-emoji {
+    width: 40px;
+    font-size: 40px;
+  }
+  .english-panel--asking .english-run .english-widget.english-spell .english-prompt--picture img {
+    width: 40px;
+    font-size: 40px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget.english-spell
+    .english-prompt--picture
+    .english-picture-emoji {
+    width: 40px;
+    font-size: 40px;
+  }
+  .english-panel--asking .english-run .english-widget.english-spell {
+    gap: 3px;
+  }
+}
+@media (max-height: 600px) and (orientation: portrait) {
+  .english-panel--asking .english-run .english-choice-grid .kit-button {
+    min-height: 44px;
+  }
+}
+@media (max-height: 699px) and (orientation: portrait) {
+  .english-panel--asking
+    .english-widget:is(
+      [data-kind="listen-pick-picture"],
+      [data-kind="letter-pick"],
+      [data-kind="fill-pattern"]
+    )
+    .english-choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] .english-choice {
+    min-height: 56px;
+  }
+  .english-panel--asking .english-widget[data-kind="fill-pattern"] .english-prompt--picture img {
+    width: 56px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="fill-pattern"]
+    .english-prompt--picture
+    img {
+    width: 48px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="same-initial-sound"]
+    .english-choice {
+    min-height: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="same-initial-sound"]
+    .english-gloss {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="same-initial-sound"]
+    .english-gloss:not([hidden]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 10px;
+    text-align: left;
+    display: block;
+  }
+}

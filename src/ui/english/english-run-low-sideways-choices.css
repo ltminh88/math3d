@@ -1,0 +1,160 @@
+/* Low sideways phone frames (667x331, 740x360, 812x325, 844x340
+   with the Safari bar): cue and listen keep the left column, spare
+   height comes out of chrome and boards. Cue, listen, question,
+   picture and answers stay in sight asking, with hints and after a
+   wrong try; solved may drop cue, listen and check, keeping the
+   correct answer and gloss. Choice kinds. Each property is declared once
+   per frame range. */
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking .english-prompt {
+    font-size: 20px;
+  }
+  .english-panel--asking .english-question {
+    font-size: 18px;
+  }
+  .english-panel--asking .english-choice-grid .kit-button {
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .english-panel--asking .english-choice-grid .english-picture-choice {
+    font-size: 36px;
+  }
+  .english-panel--asking .english-choice-grid .english-picture-choice img {
+    height: 36px;
+  }
+  .english-panel--asking .english-slots {
+    min-height: 44px;
+    padding: 2px;
+    gap: 4px;
+  }
+  .english-panel--asking .english-slot {
+    min-height: 44px;
+  }
+  .english-panel--asking .english-bank {
+    gap: 4px;
+  }
+  .english-panel--asking .english-bank .english-tile {
+    min-height: 44px;
+    font-size: 14px;
+    min-width: 44px;
+    padding: 2px 6px;
+  }
+  .english-panel--asking .english-widget[data-kind="same-initial-sound"] .english-choice {
+    min-height: 48px;
+  }
+  .english-panel--asking .english-prompt--picture img {
+    width: 52px;
+    font-size: 52px;
+  }
+  .english-panel--asking .english-prompt--picture .english-picture-emoji {
+    width: 52px;
+    font-size: 52px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="fill-pattern"]
+    .english-prompt--picture
+    img {
+    width: 40px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="fill-pattern"] {
+    gap: 2px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="fill-pattern"] .english-question {
+    font-size: 15px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="fill-pattern"] .english-gloss {
+    font-size: 13px;
+    line-height: 1.15;
+  }
+  .english-panel--asking .english-run .english-widget.english-spell .english-prompt--picture img {
+    width: 32px;
+    font-size: 32px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget.english-spell
+    .english-prompt--picture
+    .english-picture-emoji {
+    width: 32px;
+    font-size: 32px;
+  }
+  .english-panel--asking .english-run .english-widget.english-spell .english-slots {
+    padding: 2px;
+  }
+  .english-panel--asking .english-run .english-widget.english-spell {
+    gap: 1px;
+  }
+  .english-panel--asking .english-widget:not([data-kind="true-false"]) {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: start;
+    gap: 4px 10px;
+  }
+  .english-panel--asking .english-widget[data-kind="read-and-answer"] .english-choice {
+    overflow-wrap: normal;
+    word-break: keep-all;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="fill-picture"] .english-picture {
+    font-size: 40px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="fill-picture"] .english-choice {
+    min-height: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="fill-picture"]
+    .english-prompt-picture {
+    font-size: 36px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="fill-picture"] .english-sentence {
+    font-size: 20px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="fill-picture"]
+    .english-choice {
+    min-height: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="fill-pattern"]
+    .english-fill__picture {
+    min-height: 34px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="fill-pattern"]
+    .english-fill__picture
+    img {
+    width: 34px;
+    height: 34px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="fill-pattern"]
+    .english-prompt {
+    font-size: 20px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="fill-pattern"]
+    .english-choice-grid
+    .kit-button {
+    min-height: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="fill-pattern"]
+    .english-fill__picture
+    .english-picture-emoji {
+    font-size: 36px;
+    line-height: 1;
+  }
+}
