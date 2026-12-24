@@ -10,73 +10,73 @@
     .ds-label--small {
     font-size: 22px;
   }
-  .level-layer svg.dialog-scene--clock .ds-clock-number {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--clock .ds-clock-number {
     font-size: 11px;
   }
-  .level-layer svg.dialog-scene--clock .ds-clock-roman {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--clock .ds-clock-roman {
     font-size: 9px;
   }
-  .level-layer svg.dialog-scene--month-calendar .ds-label {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--month-calendar .ds-label {
     font-size: 17px;
   }
-  .level-layer svg.dialog-scene--data-table .ds-label {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--data-table .ds-label {
     font-size: 11px;
   }
-  .level-layer svg.dialog-scene--notes .ds-note-value {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--notes .ds-note-value {
     font-size: 24px;
     transform: translateY(-8px);
   }
-  .level-layer svg.dialog-scene--notes .ds-note-unit {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--notes .ds-note-unit {
     font-size: 22px;
     transform: translateY(8px);
   }
-  .level-layer svg.dialog-scene--notes .ds-note-letter {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--notes .ds-note-letter {
     font-size: 18px;
     transform: translate(6px, 0);
   }
-  .level-layer svg.dialog-scene--notes .ds-note-badge {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--notes .ds-note-badge {
     r: 15px;
     transform: translate(6px, 0);
   }
-  .level-layer svg.dialog-scene--place-value .ds-place-head {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--place-value .ds-place-head {
     font-size: 20px;
     transform: translateY(-8px);
   }
-  .level-layer svg.dialog-scene--place-value .ds-place-count {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--place-value .ds-place-count {
     font-size: 23px;
   }
-  .level-layer svg.dialog-scene--number-line .ds-label {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--number-line .ds-label {
     font-size: 22px;
   }
-  .level-layer svg.dialog-scene--number-line .ds-jump-label {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--number-line .ds-jump-label {
     transform: translateY(-10px);
   }
-  .level-layer svg .ds-ladder-unit {
+  :is(.level-layer, #dialog-content) svg .ds-ladder-unit {
     font-size: 24px;
   }
-  .level-layer svg .ds-ladder-arrow {
+  :is(.level-layer, #dialog-content) svg .ds-ladder-arrow {
     font-size: 20px;
     transform: translate(28px, -24px);
   }
-  .level-layer svg.dialog-scene--column-calc .ds-label.ds-digit {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--column-calc .ds-label.ds-digit {
     font-size: 28px;
   }
-  .level-layer svg.dialog-scene--column-calc .ds-label.ds-digit--mark {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--column-calc .ds-label.ds-digit--mark {
     font-size: 16px;
   }
-  .level-layer svg.dialog-scene--dice .ds-label {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--dice .ds-label {
     font-size: 20px;
   }
-  .level-layer svg.dialog-scene--month-calendar .ds-cal-title {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--month-calendar .ds-cal-title {
     transform: translateY(-8px);
   }
-  .level-layer svg.dialog-scene--month-calendar .ds-cal-weekday {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--month-calendar .ds-cal-weekday {
     transform: translateY(-4px);
   }
-  .level-layer svg.dialog-scene--data-table .ds-table-line--top {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--data-table .ds-table-line--top {
     transform: translateY(-4px);
   }
-  .level-layer svg.dialog-scene--data-table .ds-table-line--bottom {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--data-table .ds-table-line--bottom {
     transform: translateY(4px);
   }
 }
@@ -90,99 +90,99 @@
     .ds-label--small {
     font-size: 20px;
   }
-  .level-layer .market-scene:has(svg.dialog-scene--clock) {
+  :is(.level-layer, #dialog-content) .market-scene:has(svg.dialog-scene--clock) {
     flex: none;
     min-height: 185px;
   }
-  .level-layer .market-scene svg.dialog-scene--clock {
+  :is(.level-layer, #dialog-content) .market-scene svg.dialog-scene--clock {
     max-height: 185px;
     min-height: 185px;
   }
-  .level-layer svg.dialog-scene--clock .ds-clock-number {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--clock .ds-clock-number {
     font-size: 11px;
   }
-  .level-layer svg.dialog-scene--clock .ds-clock-roman {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--clock .ds-clock-roman {
     font-size: 9px;
   }
-  .level-layer .market-scene:has(svg.dialog-scene--month-calendar) {
+  :is(.level-layer, #dialog-content) .market-scene:has(svg.dialog-scene--month-calendar) {
     flex: none;
     min-height: 205px;
   }
-  .level-layer .market-scene svg.dialog-scene--month-calendar {
+  :is(.level-layer, #dialog-content) .market-scene svg.dialog-scene--month-calendar {
     height: 205px;
     max-height: 205px;
     flex: none;
   }
-  .level-layer svg.dialog-scene--month-calendar .ds-label {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--month-calendar .ds-label {
     font-size: 17px;
   }
-  .level-layer .market-scene:has(svg.dialog-scene--data-table) {
+  :is(.level-layer, #dialog-content) .market-scene:has(svg.dialog-scene--data-table) {
     flex: none;
     min-height: 175px;
   }
-  .level-layer .market-scene svg.dialog-scene--data-table {
+  :is(.level-layer, #dialog-content) .market-scene svg.dialog-scene--data-table {
     height: 175px;
     max-height: 175px;
     flex: none;
   }
-  .level-layer svg.dialog-scene--data-table .ds-label {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--data-table .ds-label {
     font-size: 11px;
   }
-  .level-layer svg.dialog-scene--notes .ds-note-value {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--notes .ds-note-value {
     font-size: 24px;
     transform: translateY(-5px);
   }
-  .level-layer svg.dialog-scene--notes .ds-note-unit {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--notes .ds-note-unit {
     font-size: 20px;
     transform: translateY(5px);
   }
-  .level-layer svg.dialog-scene--notes .ds-note-letter {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--notes .ds-note-letter {
     font-size: 20px;
     transform: translate(6px, 0);
   }
-  .level-layer svg.dialog-scene--notes .ds-note-badge {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--notes .ds-note-badge {
     r: 15px;
     transform: translate(6px, 0);
   }
-  .level-layer svg.dialog-scene--place-value .ds-place-head {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--place-value .ds-place-head {
     font-size: 19px;
     transform: translateY(-8px);
   }
-  .level-layer svg.dialog-scene--place-value .ds-place-count {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--place-value .ds-place-count {
     font-size: 22px;
   }
-  .level-layer svg.dialog-scene--number-line .ds-label {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--number-line .ds-label {
     font-size: 20px;
   }
-  .level-layer svg.dialog-scene--number-line .ds-jump-label {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--number-line .ds-jump-label {
     transform: translateY(-10px);
   }
-  .level-layer svg .ds-ladder-unit {
+  :is(.level-layer, #dialog-content) svg .ds-ladder-unit {
     font-size: 21px;
   }
-  .level-layer svg .ds-ladder-arrow {
+  :is(.level-layer, #dialog-content) svg .ds-ladder-arrow {
     font-size: 20px;
     transform: translate(20px, -16px);
   }
-  .level-layer svg.dialog-scene--column-calc .ds-label.ds-digit {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--column-calc .ds-label.ds-digit {
     font-size: 26px;
   }
-  .level-layer svg.dialog-scene--column-calc .ds-label.ds-digit--mark {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--column-calc .ds-label.ds-digit--mark {
     font-size: 15px;
   }
-  .level-layer svg.dialog-scene--dice .ds-label {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--dice .ds-label {
     font-size: 18px;
   }
-  .level-layer svg.dialog-scene--month-calendar .ds-cal-title {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--month-calendar .ds-cal-title {
     transform: translateY(-8px);
   }
-  .level-layer svg.dialog-scene--month-calendar .ds-cal-weekday {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--month-calendar .ds-cal-weekday {
     transform: translateY(-4px);
   }
-  .level-layer svg.dialog-scene--data-table .ds-table-line--top {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--data-table .ds-table-line--top {
     transform: translateY(-4px);
   }
-  .level-layer svg.dialog-scene--data-table .ds-table-line--bottom {
+  :is(.level-layer, #dialog-content) svg.dialog-scene--data-table .ds-table-line--bottom {
     transform: translateY(4px);
   }
 }

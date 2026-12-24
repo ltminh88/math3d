@@ -1,0 +1,144 @@
+/* Practice pictures in the fullest state a child can reach on a phone: a
+   wrong answer with every hint open. The hint and feedback take room from
+   the picture, so its letters grow in SVG units and spill into the empty
+   room around the drawing instead of shrinking with it. Coordinates stay
+   as drawn; only font sizes and the picture's least height change here. */
+@media (max-height: 430px), (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
+  #dialog-content:has(.daily-scene > .dialog-scene):has(.feedback:not(:empty)):has(
+    .daily-hint-area:not([hidden])
+  ) {
+    --picture-least: 19dvh;
+  }
+  #dialog-content:has(.daily-scene > .dialog-scene):has(.feedback:not(:empty)):has(
+      .daily-hint-area:not([hidden])
+    )
+    .daily-scene
+    svg {
+    overflow: visible;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    :is(.ds-label, .ws-label) {
+    font-size: 34px;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    :is(.ds-label--small, .ws-label--small, .ws-side-label, .ws-place-label) {
+    font-size: 30px;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    :is(.ws-gate-label, .ws-label--cut, .ws-label--weight, .ws-weights-caption) {
+    font-size: 28px;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    :is(.ws-jug-capacity, .ws-ruler-item) {
+    font-size: 24px;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    .workshop-ruler
+    :is(.ws-label--mm, .ws-ruler-cm) {
+    font-size: 30px;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    .ws-ruler-unit {
+    font-size: 24px;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    :is(.ws-temp-number, .ws-unit-label) {
+    font-size: 34px;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    svg.dialog-scene--clock
+    .ds-clock-number {
+    font-size: 20px;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    :is(.ws-dial-number, .ws-dial-unit) {
+    font-size: 30px;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    .ws-balance-caption {
+    font-size: 22px;
+    transform: translate(-48px, 6px);
+    paint-order: stroke;
+    stroke: var(--paper);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    svg.dialog-scene--clock
+    .ds-clock-roman {
+    font-size: 19px;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    svg.dialog-scene--month-calendar
+    .ds-label {
+    font-size: 28px;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    svg.dialog-scene--data-table
+    .ds-label {
+    font-size: 22px;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    svg.dialog-scene--notes
+    .ds-note-value {
+    font-size: 34px;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    svg.dialog-scene--notes
+    .ds-note-unit {
+    font-size: 30px;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    svg.dialog-scene--notes
+    .ds-note-letter {
+    font-size: 28px;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    svg.dialog-scene--place-value
+    .ds-place-head {
+    font-size: 30px;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    svg.dialog-scene--place-value
+    .ds-place-count {
+    font-size: 34px;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    svg.dialog-scene--column-calc
+    .ds-label.ds-digit {
+    font-size: 36px;
+  }
+  #dialog-content:has(.feedback:not(:empty)):has(.daily-hint-area:not([hidden]))
+    .daily-scene
+    svg.dialog-scene--column-calc
+    .ds-label.ds-digit--mark {
+    font-size: 24px;
+  }
+}
+
+@media (max-height: 430px) {
+  #dialog-content:has(.daily-scene > .dialog-scene):has(.feedback:not(:empty)):has(
+    .daily-hint-area:not([hidden])
+  ) {
+    --picture-least: min(32.5dvh, var(--picture-height-per-width, 1) * 40vw);
+  }
+}

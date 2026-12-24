@@ -6,81 +6,81 @@
   :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel, .workshop-panel) svg {
     overflow: visible;
   }
-  .level-layer svg .ws-label {
+  :is(.level-layer, #dialog-content) svg .ws-label {
     font-size: 24px;
   }
-  .level-layer svg .ws-label--small {
+  :is(.level-layer, #dialog-content) svg .ws-label--small {
     font-size: 22px;
   }
-  .level-layer svg .ws-side-label {
+  :is(.level-layer, #dialog-content) svg .ws-side-label {
     font-size: 19px;
     transform: translateX(calc(var(--nx) * 3px));
   }
-  .level-layer svg .ws-gate-label {
+  :is(.level-layer, #dialog-content) svg .ws-gate-label {
     font-size: 17px;
   }
-  .level-layer svg .ws-label--cut {
+  :is(.level-layer, #dialog-content) svg .ws-label--cut {
     font-size: 19px;
     transform: translate(28px, -28px);
   }
-  .level-layer .workshop-ruler svg .ws-label {
+  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-label {
     font-size: 18px;
   }
-  .level-layer .workshop-ruler svg .ws-label--mm {
+  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-label--mm {
     font-size: 15px;
   }
-  .level-layer .workshop-ruler svg .ws-ruler-cm {
+  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-cm {
     transform: translateY(8px);
   }
-  .level-layer .workshop-ruler svg .ws-ruler-cm--edge-left {
+  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-cm--edge-left {
     font-size: 14px;
     transform: translate(-8px, 8px);
   }
-  .level-layer .workshop-ruler svg .ws-ruler-cm--edge-right {
+  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-cm--edge-right {
     font-size: 14px;
     transform: translate(8px, 8px);
   }
-  .level-layer svg .ws-ruler-unit {
+  :is(.level-layer, #dialog-content) svg .ws-ruler-unit {
     font-size: 11px;
     transform: translate(-2px, -46px);
   }
-  .level-layer .workshop-ruler svg .ws-ruler-item {
+  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-item {
     font-size: 15px;
   }
-  .level-layer .workshop-thermometers svg .ws-temp-number {
+  :is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-temp-number {
     font-size: 20px;
     transform: translateX(calc((var(--col) - (var(--cols) - 1) / 2) * 8px - 8px));
   }
-  .level-layer .workshop-thermometers svg .ws-place-label {
+  :is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-place-label {
     font-size: 19px;
     transform: translateX(calc((var(--col) - (var(--cols) - 1) / 2) * 22px));
   }
-  .level-layer .workshop-thermometers svg .ws-unit-label {
+  :is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-unit-label {
     font-size: 20px;
     transform: translate(10px, -8px);
   }
-  .level-layer .workshop-balance svg .ws-label {
+  :is(.level-layer, #dialog-content) .workshop-balance svg .ws-label {
     font-size: 21px;
   }
-  .level-layer .workshop-balance svg .ws-balance-caption {
+  :is(.level-layer, #dialog-content) .workshop-balance svg .ws-balance-caption {
     font-size: 15px;
     transform: translateX(20px);
   }
-  .level-layer .workshop-balance svg .ws-weights-caption {
+  :is(.level-layer, #dialog-content) .workshop-balance svg .ws-weights-caption {
     font-size: 19px;
     transform: translateX(8px);
   }
-  .level-layer svg .ws-label--weight {
+  :is(.level-layer, #dialog-content) svg .ws-label--weight {
     font-size: 20px;
   }
-  .level-layer .workshop-jug svg .ws-label {
+  :is(.level-layer, #dialog-content) .workshop-jug svg .ws-label {
     font-size: 21px;
   }
-  .level-layer .workshop-jug svg .ws-jug-capacity {
+  :is(.level-layer, #dialog-content) .workshop-jug svg .ws-jug-capacity {
     font-size: 10px;
     transform: translateX(8px);
   }
-  .level-layer .workshop-jug svg .ws-jug-zero {
+  :is(.level-layer, #dialog-content) .workshop-jug svg .ws-jug-zero {
     transform: translateX(-6px);
   }
 }
@@ -89,81 +89,81 @@
   :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel, .workshop-panel) svg {
     overflow: visible;
   }
-  .level-layer svg .ws-label {
+  :is(.level-layer, #dialog-content) svg .ws-label {
     font-size: 22px;
   }
-  .level-layer svg .ws-label--small {
+  :is(.level-layer, #dialog-content) svg .ws-label--small {
     font-size: 20px;
   }
-  .level-layer svg .ws-side-label {
+  :is(.level-layer, #dialog-content) svg .ws-side-label {
     font-size: 17px;
     transform: translateX(calc(var(--nx) * 3px));
   }
-  .level-layer svg .ws-gate-label {
+  :is(.level-layer, #dialog-content) svg .ws-gate-label {
     font-size: 17px;
   }
-  .level-layer svg .ws-label--cut {
+  :is(.level-layer, #dialog-content) svg .ws-label--cut {
     font-size: 9px;
     transform: translate(-8px, -18px);
   }
-  .level-layer .workshop-ruler svg .ws-label {
+  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-label {
     font-size: 18px;
   }
-  .level-layer .workshop-ruler svg .ws-label--mm {
+  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-label--mm {
     font-size: 15px;
   }
-  .level-layer .workshop-ruler svg .ws-ruler-cm {
+  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-cm {
     transform: translateY(8px);
   }
-  .level-layer .workshop-ruler svg .ws-ruler-cm--edge-left {
+  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-cm--edge-left {
     font-size: 14px;
     transform: translate(-8px, 8px);
   }
-  .level-layer .workshop-ruler svg .ws-ruler-cm--edge-right {
+  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-cm--edge-right {
     font-size: 14px;
     transform: translate(8px, 8px);
   }
-  .level-layer svg .ws-ruler-unit {
+  :is(.level-layer, #dialog-content) svg .ws-ruler-unit {
     font-size: 11px;
     transform: translate(-2px, -46px);
   }
-  .level-layer .workshop-ruler svg .ws-ruler-item {
+  :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-item {
     font-size: 12px;
   }
-  .level-layer .workshop-thermometers svg .ws-temp-number {
+  :is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-temp-number {
     font-size: 20px;
     transform: translateX(calc((var(--col) - (var(--cols) - 1) / 2) * 8px - 8px));
   }
-  .level-layer .workshop-thermometers svg .ws-place-label {
+  :is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-place-label {
     font-size: 18px;
     transform: translateX(calc((var(--col) - (var(--cols) - 1) / 2) * 22px));
   }
-  .level-layer .workshop-thermometers svg .ws-unit-label {
+  :is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-unit-label {
     font-size: 19px;
     transform: translate(10px, -8px);
   }
-  .level-layer .workshop-balance svg .ws-label {
+  :is(.level-layer, #dialog-content) .workshop-balance svg .ws-label {
     font-size: 20px;
   }
-  .level-layer .workshop-balance svg .ws-balance-caption {
+  :is(.level-layer, #dialog-content) .workshop-balance svg .ws-balance-caption {
     font-size: 14px;
     transform: translateX(20px);
   }
-  .level-layer .workshop-balance svg .ws-weights-caption {
+  :is(.level-layer, #dialog-content) .workshop-balance svg .ws-weights-caption {
     font-size: 18px;
     transform: translateX(8px);
   }
-  .level-layer svg .ws-label--weight {
+  :is(.level-layer, #dialog-content) svg .ws-label--weight {
     font-size: 19px;
   }
-  .level-layer .workshop-jug svg .ws-label {
+  :is(.level-layer, #dialog-content) .workshop-jug svg .ws-label {
     font-size: 20px;
   }
-  .level-layer .workshop-jug svg .ws-jug-capacity {
+  :is(.level-layer, #dialog-content) .workshop-jug svg .ws-jug-capacity {
     font-size: 18px;
     transform: translateX(2px);
   }
-  .level-layer .workshop-jug svg .ws-jug-zero {
+  :is(.level-layer, #dialog-content) .workshop-jug svg .ws-jug-zero {
     transform: translateX(-6px);
   }
 }
