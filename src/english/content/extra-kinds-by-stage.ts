@@ -4,12 +4,17 @@
 // table as an option; without it a run plans exactly as before. A kind is
 // only offered where the stage's own words can fill it (spell pool ≥ 3,
 // true/false objects ≥ 2), so a thin stage simply keeps its old kinds.
-import type { EnglishBookId, EnglishItemKind, EnglishSkillId, EnglishUnit } from '../english-types';
+import type {
+  EnglishBookId,
+  EnglishItemKind,
+  EnglishSkillId,
+  EnglishUnit,
+  ExtraKind,
+} from '../english-types';
 import { lookAlike } from './look-wb/look-wb-look-alike-families';
 import { TRUE_FALSE_OBJECT_WORDS } from './look-wb/look-wb-true-false-objects';
 
-/** The three lent kinds; spell-letters rides the order-words board. */
-export type ExtraKind = 'case-pair' | 'spell-letters' | 'true-false';
+export type { ExtraKind };
 
 /** The item kind each extra kind is planned and generated as. */
 export const EXTRA_KIND_ITEM_KIND: Readonly<Record<ExtraKind, EnglishItemKind>> = {
