@@ -84,7 +84,6 @@ for (const frame of [
           .map((el) => el.textContent),
       };
     });
-    console.log(frame, measured);
     expect(measured.cards).toBeGreaterThan(4);
     expect(measured.columns).toBeGreaterThanOrEqual(frame.columns);
     expect(measured.scroll).toBeLessThanOrEqual(frame.scroll);
