@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../../learning/seeded-rng';
+import { casePairHint } from '../../content/look-wb/look-wb-case-pair';
 import { ENGLISH_BOOKS } from '../../english-books';
 import { generateItem } from '../item-generators';
 
@@ -20,6 +21,26 @@ describe('extra kind generators', () => {
       expect(item.choices[item.answer]).toBe('c');
       expect(unit.words.map((w) => w.word)).toContain(item.keyWord);
     }
+  });
+
+  it("case-pair names the word its spoken hint says, never another of the stage's words", () => {
+    let seen = 0;
+    for (let stage = 9; stage <= cec.stages; stage++) {
+      const unit = cec.unitForStage(stage);
+      const skillId = unit.skillIds.find((id) => id.startsWith('en-letters-'));
+      if (skillId === undefined) continue;
+      for (let seed = 1; seed <= 20; seed++) {
+        const item = generateItem(skillId, 'case-pair', 1, unit, mulberry32(seed), {
+          extraKind: 'case-pair',
+        });
+        if (item.kind !== 'case-pair') throw new Error('kind');
+        expect(casePairHint(item.letter), `stage ${stage}`).toBe(
+          `${item.letter.toUpperCase()} is for ${item.keyWord}.`,
+        );
+        seen += 1;
+      }
+    }
+    expect(seen).toBeGreaterThan(500);
   });
 
   it('case-pair at a recog stage stays inside the block letters', () => {
