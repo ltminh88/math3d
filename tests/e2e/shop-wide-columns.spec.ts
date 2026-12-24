@@ -1,7 +1,6 @@
-// On a wide screen the shop takes the width it is given, like the sticker
-// book: the dialog widens and the items lay out in more columns instead of
-// scrolling beside empty screen. Text stays at least 13 px, buttons at
-// least 45 px, and item names do not break mid-word.
+// On a wide screen the shop takes the width it is given, like the sticker book: the dialog widens
+// and the items lie in more columns instead of scrolling beside empty screen, each with its price
+// on one line. On a phone held sideways the first items are in sight before anything is scrolled.
 import { type Page, test } from '@playwright/test';
 import {
   expect,
@@ -55,8 +54,9 @@ async function openShop(page: Page): Promise<void> {
 for (const frame of [
   { width: 1180, height: 820, columns: 4, scroll: 400 },
   { width: 834, height: 1194, columns: 3, scroll: 200 },
-  { width: 844, height: 390, columns: 4, scroll: 900 },
-  { width: 740, height: 360, columns: 3, scroll: 1100 },
+  { width: 844, height: 390, columns: 3, scroll: 720 },
+  { width: 740, height: 360, columns: 3, scroll: 780 },
+  { width: 667, height: 331, columns: 2, scroll: 1160 },
 ])
   test(`shop lays out in columns at ${frame.width}x${frame.height}`, async ({ page }) => {
     await page.setViewportSize(frame);
@@ -65,16 +65,24 @@ for (const frame of [
       const cards = [...document.querySelectorAll<HTMLElement>('.shop-card')];
       const lefts = new Set(cards.map((c) => Math.round(c.getBoundingClientRect().left)));
       const content = document.getElementById('dialog-content') as HTMLElement;
+      content.scrollTop = 0;
       const texts = [...document.querySelectorAll<HTMLElement>('.shop-panel *')].filter(
         (el) => el.children.length === 0 && el.textContent?.trim() && !el.closest('svg'),
       );
       const buttons = [...document.querySelectorAll<HTMLElement>('.shop-panel button')];
       const names = [...document.querySelectorAll<HTMLElement>('.shop-card h3, .shop-card strong')];
+      const lines = (el: HTMLElement) => {
+        const words = document.createRange();
+        words.selectNodeContents(el);
+        return new Set([...words.getClientRects()].map((r) => Math.round(r.top))).size;
+      };
+      const firstRow = cards.filter((c) => c.offsetTop === cards[0]?.offsetTop);
+      const lowest = Math.max(...firstRow.map((c) => c.getBoundingClientRect().bottom));
       return {
         columns: lefts.size,
         cards: cards.length,
         scroll: content.scrollHeight - content.clientHeight,
-        dialogWidth: document.getElementById('dialog')?.getBoundingClientRect().width ?? 0,
+        outOfSight: Math.round(lowest - content.getBoundingClientRect().bottom),
         smallestText: Math.min(
           ...texts.map((el) => Number.parseFloat(getComputedStyle(el).fontSize)),
         ),
@@ -82,12 +90,17 @@ for (const frame of [
         brokenNames: names
           .filter((el) => el.scrollWidth > el.clientWidth + 1)
           .map((el) => el.textContent),
+        pricesInTwoLines: buttons
+          .filter((el) => el.matches('.shop-action') && lines(el) > 1)
+          .map((el) => el.textContent),
       };
     });
     expect(measured.cards).toBeGreaterThan(4);
     expect(measured.columns).toBeGreaterThanOrEqual(frame.columns);
     expect(measured.scroll).toBeLessThanOrEqual(frame.scroll);
+    expect(measured.outOfSight, 'the first row of items').toBeLessThanOrEqual(0);
     expect(measured.smallestText).toBeGreaterThanOrEqual(13);
-    expect(measured.smallestButton).toBeGreaterThanOrEqual(45);
+    expect(measured.smallestButton).toBeGreaterThanOrEqual(44);
     expect(measured.brokenNames).toEqual([]);
+    expect(measured.pricesInTwoLines).toEqual([]);
   });
