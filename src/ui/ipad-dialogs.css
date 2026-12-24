@@ -14,10 +14,6 @@
   .profile-picker .profile-last {
     font-size: 13px;
   }
-  .dialog-close {
-    width: 45px;
-    height: 45px;
-  }
   .english-home-menu,
   #dialog .sticker-tabs button,
   #dialog .sticker-nav button,
@@ -33,7 +29,7 @@
   .settings-row {
     padding-block: 8px;
   }
-  #dialog .secondary.wide:not(#open-sticker-book-guide) {
+  #dialog:has(.settings-row) .secondary.wide {
     min-height: 45px;
     margin-block: 4px;
     padding-block: 10px;
