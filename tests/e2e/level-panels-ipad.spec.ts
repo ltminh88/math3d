@@ -1,13 +1,14 @@
 // iPads: the question panel of a maths level fits without scrolling in every state (asking each
 // step, hints 1-3, wrong with the hints open, done), its parts and the cards around it stay clear
-// of each other, and its picture stays large enough to read. The questions are the heaviest of
-// each level and the ones with a layout of their own; the last two frames are iPads with Safari's
-// bars showing, where the least height is left.
+// of each other, no empty band makes it taller than it needs to be, and its picture stays large
+// enough to read: a hint or a remark neither takes half of it away nor makes it grow. The questions
+// are the heaviest of each level and the ones with a layout of their own; the last three frames are
+// iPads with Safari's bars showing, where the least height is left.
 import { type Page, test } from '@playwright/test';
 import { startPlaying } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
-import { measureIpadPanelInPage } from './level-panels-ipad-measure';
-import { type SweepRecord, sweepSkillLevelInPage } from './level-states-sweep-drive';
+import { IPAD_MEASURE_SOURCE, type IpadRecord } from './level-panels-ipad-measure';
+import { sweepSkillLevelInPage } from './level-states-sweep-drive';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
@@ -20,10 +21,17 @@ const FRAMES: Array<[number, number]> = [
   [1180, 820],
   [744, 1133],
   [1024, 694],
+  [1133, 637],
   [768, 950],
 ];
 const HEAVY: Record<string, string[]> = {
-  garden: ['add-sub-bar-model-wp', 'add-sub-number-line', 'pattern-add', 'expr-order'],
+  garden: [
+    'add-sub-bar-model-wp',
+    'add-sub-number-line',
+    'add-sub-column',
+    'pattern-add',
+    'expr-order',
+  ],
   cave: ['choose-all-correct', 'wp-times-compare', 'meas-perimeter-rect'],
   market: [
     'clock-read-5min',
@@ -42,8 +50,16 @@ const HEAVY: Record<string, string[]> = {
     'meas-area-count',
   ],
 };
-/** The smallest letters a picture of the level may have, in px on the screen. */
-const LETTERS: Record<string, number> = { workshop: 7, market: 9 };
+/**
+ * The smallest letters a picture may have, in px on the screen. In the 400 px column of an iPad
+ * without Safari's bars a thermometer gives most of its height to the hint and the remark.
+ */
+const leastLetters = (level: string, width: number, height: number): number => {
+  if (level === 'market') return 10;
+  return level === 'workshop' && width > height && height >= 830 ? 7 : 11;
+};
+/** Up to 55 px stand between a picture and the hint button below it, margins and all. */
+const WIDEST_GAP = 60;
 
 async function open(page: Page, lang: string, level: string): Promise<void> {
   await page.addInitScript(
@@ -59,7 +75,7 @@ async function open(page: Page, lang: string, level: string): Promise<void> {
   await expect(page.locator(`.${level}-panel`)).toBeVisible();
 }
 
-const faultsOf = (r: SweepRecord, level: string): string[] =>
+const faultsOf = (r: IpadRecord, letters: number, asked: number): string[] =>
   [
     r.state.startsWith('present-error') && 'no question',
     (r.scrollY > 1 || r.scrollX > 1) && `scrolls ${r.scrollY}/${r.scrollX}`,
@@ -70,7 +86,10 @@ const faultsOf = (r: SweepRecord, level: string): string[] =>
     r.flatPictures && 'a picture squeezed flat',
     r.brokenAnswers && 'an answer in two lines',
     r.escapedPictureParts && 'a picture out of its frame',
-    r.picText > 0 && r.picText < (LETTERS[level] ?? 11) && `letters of ${r.picText} px`,
+    r.picText > 0 && r.picText < letters && `letters of ${r.picText} px`,
+    r.state !== 'done' && r.pic > asked + 1 && `the picture grows from ${asked} to ${r.pic} px`,
+    r.pic < asked / 2 && `the picture shrinks from ${asked} to ${r.pic} px`,
+    r.emptyBand > WIDEST_GAP && `an empty band of ${r.emptyBand} px`,
     r.hintInSight === false && 'hint button out of sight',
     r.nextInSight === false && 'way on out of sight',
   ].filter((fault) => typeof fault === 'string');
@@ -82,17 +101,21 @@ for (const [level, skills] of Object.entries(HEAVY))
       const wrong: string[] = [];
       for (const [width, height] of FRAMES) {
         await page.setViewportSize({ width, height });
-        const records = await page.evaluate(sweepSkillLevelInPage, {
+        const records = (await page.evaluate(sweepSkillLevelInPage, {
           level,
           tiers: [1, 2, 3],
           seeds: [1],
-          measureSource: measureIpadPanelInPage.toString(),
+          measureSource: IPAD_MEASURE_SOURCE,
           skills,
-        });
+        })) as IpadRecord[];
         expect(records.length).toBeGreaterThan(20);
-        for (const r of records)
-          for (const fault of faultsOf(r, level))
+        const letters = leastLetters(level, width, height);
+        let asked = 0;
+        for (const r of records) {
+          if (r.state.startsWith('asking')) asked = r.pic;
+          for (const fault of faultsOf(r, letters, asked))
             wrong.push(`${width}x${height} ${r.label} ${r.state}: ${fault} ${r.sample}`);
+        }
       }
       expect(wrong.slice(0, 30), `${wrong.length} faults`).toEqual([]);
     });

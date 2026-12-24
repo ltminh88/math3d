@@ -1,7 +1,7 @@
 /* iPad landscape: the question panels are wide, so the guide card stops before
    them instead of sliding under them. */
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
-    min-height: 640px
+    min-height: 620px
   ) and (max-height: 829px) {
   .level-layer :is(.garden-guide, .numberfort-guide, .cave-guide, .market-guide, .workshop-guide) {
     width: max(220px, calc(100% - 828px));
@@ -11,7 +11,7 @@
 /* A tiling panel leaves no room beside it: the guide card keeps one line above
    it, and the panel starts under the card, which it used to cover. */
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
-    min-height: 640px
+    min-height: 620px
   ) {
   .level-layer:has(.workshop-tiles) .workshop-guide {
     width: min(560px, calc(100% - 32px));
@@ -24,30 +24,24 @@
   }
 }
 
-/* The tiling board gives height back instead of scrolling the panel. */
+/* The lowest screens are small iPads with Safari's tab bar. A panel without a picture reaches up
+   to the guide card there, and the card takes the free width above it, so it stays low. */
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
-    min-height: 640px
-  ) and (max-height: 829px) {
-  .workshop-panel:has(.workshop-tiles) > .workshop-board-host svg:not(.workshop-tile-picture) {
-    max-height: calc(100dvh - 560px);
-    width: auto;
-    max-width: 100%;
-    margin-inline: auto;
-    display: block;
+    min-height: 620px
+  ) and (max-height: 679px) {
+  .level-layer:has(.garden-panel):not(:has(.garden-scene > svg)) .garden-guide,
+  .level-layer:has(.numberfort-panel):not(:has(.numberfort-scene > svg)) .numberfort-guide {
+    width: min(560px, calc(100% - 32px));
   }
-}
-@media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
-  .workshop-panel:has(.workshop-tiles) > .workshop-board-host svg:not(.workshop-tile-picture) {
-    max-height: calc(100dvh - 610px);
-    width: auto;
-    max-width: 100%;
-    margin-inline: auto;
-    display: block;
+  .level-layer .garden-panel:not(:has(> .garden-scene > svg)),
+  .level-layer .numberfort-panel:not(:has(> .numberfort-scene > svg)),
+  .level-layer .workshop-panel:has(.workshop-tiles) {
+    max-height: calc(100% - 134px);
   }
 }
 
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
-    min-height: 640px
+    min-height: 620px
   ) and (max-height: 829px) {
   /* Step-card panels dock at the bottom: the level cameras read a wide panel
      as covering everything from its top edge down, so a top-docked panel
@@ -71,15 +65,18 @@
   }
 }
 @media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
-  /* Tiling portrait: the board stands on top at 44 px a cell, the question
-     and the six keys in a row under it. Side by side squeezed the question
-     into a column a word wide and pushed keys out of the frame. */
+  /* Tiling portrait: one shape stands beside the question. Two shapes side by side take the
+     width at 44 px a cell, with the question and the six keys in a row under them. */
   .level-layer:has(.workshop-tiles) .workshop-panel:has(.workshop-tiles) {
     top: auto;
     bottom: max(12px, env(safe-area-inset-bottom));
     left: 12px;
     right: 12px;
     width: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(304px, 1fr);
+    max-height: calc(100% - 136px);
+  }
+  .level-layer:has(.workshop-tiles--pair) .workshop-panel:has(.workshop-tiles--pair) {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "board"
@@ -88,9 +85,8 @@
       "hint"
       "actions"
       "keys";
-    max-height: calc(100% - 136px);
   }
-  .workshop-panel:has(.workshop-tiles) > .workshop-board-host {
+  .workshop-panel:has(.workshop-tiles--pair) > .workshop-board-host {
     margin-inline: auto;
     max-width: 560px;
     width: 100%;
@@ -98,27 +94,34 @@
   .workshop-panel:has(.workshop-tiles) > .workshop-station {
     display: none;
   }
-  .workshop-panel:has(.workshop-tiles) .kit-pad {
-    grid-template-columns: repeat(6, minmax(44px, 1fr));
-  }
 }
 
+/* Setting a clock in a panel along the bottom: the face stands beside what sets it, as in the
+   practice dialog. Under each other they ran out of the panel with a hint and a remark open. */
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
-    min-height: 640px
-  ) and (max-height: 829px) {
-  /* Setting a clock: the face gives height back on short iPad frames. */
+    min-height: 620px
+  ) and (max-height: 799px) {
+  .market-panel .kit-clock-setter {
+    display: grid;
+    grid-template-columns: auto minmax(0, 320px);
+    justify-content: start;
+    gap: 6px 24px;
+    align-items: center;
+    max-width: none;
+  }
   .market-panel .kit-clock-setter__face {
-    width: min(200px, calc(100dvh - 482px));
-    margin-inline: auto;
+    grid-row: 1 / span 3;
+    width: 200px;
   }
-  /* With a hint open the face gives its height to the hint instead. */
-  .market-panel:has(.market-hint:not([hidden])) .kit-clock-setter__face {
-    width: min(174px, calc(100dvh - 526px));
+  /* Beside the question a picture has more height than below it: at the 150 px of low screens
+     (math-panel-compact.css) the numbers of a thermometer stood 8 px high. */
+  .level-layer .workshop-panel:not(:has(.workshop-tiles)) .workshop-svg {
+    max-height: 230px;
   }
 }
 
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
-    min-height: 640px
+    min-height: 620px
   ) and (max-height: 829px) {
   /* A hint under the workshop picture needs a few px: the panel padding
      gives them instead of the picture shrinking. */
@@ -131,7 +134,7 @@
    are wide: in half a panel they stood 10 px wide. They take the larger share
    of a wide panel, or a row of their own on an upright iPad. */
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
-    min-height: 640px
+    min-height: 620px
   ) and (max-height: 829px) {
   .level-layer
     .market-panel:has(> .market-scene > svg):has(.ds-tally-o, .ds-tally-x, .ds-marble, .ds-pencil) {
@@ -151,5 +154,21 @@
       "feedback feedback"
       "hint hint"
       "hintbtn next";
+  }
+  /* A number line too: in half a panel its numbers stood at half their size. */
+  .level-layer .garden-panel:has(> .garden-scene .ds-point),
+  .level-layer .numberfort-panel:has(> .numberfort-scene .ds-point) {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "title title"
+      "scene scene"
+      "pots pots"
+      "card card"
+      "feedback feedback"
+      "hint hint"
+      "hintbtn next";
+    & .kit-choices {
+      display: flex;
+    }
   }
 }

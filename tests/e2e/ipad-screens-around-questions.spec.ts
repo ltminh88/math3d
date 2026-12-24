@@ -1,9 +1,10 @@
-// iPads: the sticker book, the settings, the world map and the choice of the child. Words stood at
-// 10–12 px, a page with fifteen stickers scrolled beside an empty screen, and the card of the
-// region the child stands in broke its name into single words.
+// iPads: the sticker book, the settings, the world map, the choice of the child and the English
+// home. Words stood at 10–12 px, a page with fifteen stickers scrolled beside an empty screen, and
+// the card of the region the child stands in broke its name into single words.
 import { type Page, test } from '@playwright/test';
 import { startPlaying } from './island-run-play-helpers';
-import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
+import { expect, pickProfile, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
+import { GRADE1_NAME, GRADE3_NAME, openAs } from './two-profiles-stand-in';
 
 test.describe.configure({ timeout: SLOW_TEST_MS });
 test.beforeEach(({ page: _page }, info) => {
@@ -38,11 +39,14 @@ const hardToUse = (page: Page, root: string) =>
 const scrolls = (page: Page) =>
   page.locator('#dialog-content').evaluate((el) => el.scrollHeight - el.clientHeight);
 
-for (const lang of ['vi', 'en'] as const)
+const speak = (page: Page, lang: string) =>
+  page.addInitScript((l) => {
+    localStorage.setItem('math3d.settings', JSON.stringify({ lang: l }));
+  }, lang);
+
+for (const lang of ['vi', 'en'] as const) {
   test(`iPad, ${lang}: the screens around the questions are readable`, async ({ page }) => {
-    await page.addInitScript((l) => {
-      localStorage.setItem('math3d.settings', JSON.stringify({ lang: l }));
-    }, lang);
+    await speak(page, lang);
     await startPlaying(page);
 
     await page.evaluate(() => window.__game?.openStickerBook());
@@ -52,11 +56,10 @@ for (const lang of ['vi', 'en'] as const)
     for (const frame of FRAMES)
       await test.step(`sticker book ${frame.width}x${frame.height}`, async () => {
         await page.setViewportSize(frame);
-        await tabs.first().tap();
-        expect(await hardToUse(page, '#dialog')).toEqual([]);
         // The first four pages hold 8, 2, 7 and 15 stickers.
         for (const n of [0, 1, 2, 3]) {
           await tabs.nth(n).tap();
+          expect(await hardToUse(page, '#dialog'), `page ${n + 1}`).toEqual([]);
           expect(await scrolls(page), `page ${n + 1}`).toBeLessThanOrEqual(1);
         }
         const before = await dialog.boundingBox();
@@ -88,3 +91,30 @@ for (const lang of ['vi', 'en'] as const)
         expect((await here.boundingBox())?.height).toBeLessThan(28);
       });
   });
+
+  test(`iPad, ${lang}: the choice of the child and the English home are readable`, async ({
+    page,
+  }) => {
+    await speak(page, lang);
+    await openAs(page, GRADE3_NAME);
+    await page.locator('#play').tap();
+    await page.locator('#settings').tap();
+    await waitDialogSettled(page);
+    await page.locator('#switch-player').tap();
+    await expect(page.locator('#profile-picker')).toBeVisible();
+    // The child who played last carries a badge, the smallest words of the screen.
+    await expect(page.locator('.profile-last')).toBeVisible();
+    for (const frame of FRAMES)
+      await test.step(`the child ${frame.width}x${frame.height}`, async () => {
+        await page.setViewportSize(frame);
+        expect(await hardToUse(page, '#profile-picker')).toEqual([]);
+      });
+    await pickProfile(page, GRADE1_NAME);
+    await expect(page.locator('#english-home')).toBeVisible();
+    for (const frame of FRAMES)
+      await test.step(`English home ${frame.width}x${frame.height}`, async () => {
+        await page.setViewportSize(frame);
+        expect(await hardToUse(page, '#english-home')).toEqual([]);
+      });
+  });
+}

@@ -13,6 +13,8 @@ const FRAMES = [
   { width: 768, height: 950 },
   { width: 810, height: 1006 },
   { width: 1133, height: 670 },
+  { width: 1133, height: 637 },
+  { width: 1024, height: 661 },
 ];
 
 for (const lang of ['vi', 'en'] as const)

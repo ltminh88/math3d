@@ -1,12 +1,12 @@
 /* iPad frames: the question panel stands in two columns — picture, hint and feedback
    on the left, the step card on the right — instead of one 400 px column that scrolled
-   up to 301 px (place value at 744x1133, choose-all at 1194x834). The picture column
-   keeps the width the single column gave it, so numbers in the picture do not shrink;
-   the picture only gives height back while a hint or feedback is on show. Column sums
-   with their live picture, the tile board and the pick-the-notes question keep their
-   own layouts. Phone frames are untouched. */
+   up to 301 px (place value at 744x1133, choose-all at 1194x834). In half a panel a
+   picture is smaller than across the whole one, so those that only read at full width
+   (things to count, number lines, a clock to set) have a layout of their own in
+   level-panels-ipad-cards.css. Column sums with their live picture, the tile board and
+   the pick-the-notes question keep their own layouts. Phone frames are untouched. */
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
-    min-height: 640px
+    min-height: 620px
   ) and (max-height: 829px),
   (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
   .level-layer
@@ -22,8 +22,10 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 16px;
-    /* Empty rows (no pots, no hint yet, no feedback) must not hold the panel
-       open: the inherited row gap left 100-200 px of blank panel. */
+    /* Empty rows (no pots, no hint yet, no feedback) must not hold the panel open: the
+       inherited row gap did. The picture's row keeps its automatic minimum for the same
+       reason: with `min-height: 0` it counts as empty too, and the height of the card is
+       dealt out to all empty rows (100-180 px of blank panel). */
     row-gap: 6px;
     align-content: start;
     overflow-y: auto;
@@ -40,7 +42,6 @@
   .market-panel:not(:has(.kit-step--multi)) > .market-scene,
   .workshop-panel:not(:has(.workshop-tiles)) > .workshop-board-host {
     grid-area: scene;
-    min-height: 0;
   }
   .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-card,
   .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])) > .numberfort-card,
@@ -68,7 +69,7 @@
     grid-template-areas:
       "title title"
       "card card"
-      "feedback hintbtn"
+      "hintbtn feedback"
       "hint hint"
       "next next";
   }
@@ -102,46 +103,9 @@
   .workshop-panel > .workshop-actions {
     grid-area: next;
   }
-  .garden-keys,
-  .numberfort-keys,
-  .cave-keys,
-  .market-keys,
-  .workshop-keys {
-    display: none;
-  }
-  /* Answers side by side: a long answer keeps its line, six options take three rows. */
-  .garden-panel .kit-choices,
-  .numberfort-panel .kit-choices,
-  .cave-panel .kit-choices,
-  .market-panel .kit-choices,
-  .workshop-panel .kit-choices {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  /* A long answer keeps its line: the answers stack, each with the whole
-     column width, instead of breaking in two or spilling sideways. */
-  .garden-panel .kit-choices--long,
-  .numberfort-panel .kit-choices--long,
-  .cave-panel .kit-choices--long,
-  .market-panel .kit-choices--long,
-  .workshop-panel .kit-choices--long {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .garden-panel .kit-choices--long button,
-  .numberfort-panel .kit-choices--long button,
-  .cave-panel .kit-choices--long button,
-  .market-panel .kit-choices--long button,
-  .workshop-panel .kit-choices--long button {
-    white-space: nowrap;
-  }
-  .cave-panel .kit-choices:has(> :nth-child(5)) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  /* The odd one of three has a row to itself, so its words need not break. */
-  :is(.garden-panel, .numberfort-panel, .cave-panel, .market-panel, .workshop-panel)
-    .kit-choices
-    > :nth-child(3):last-child {
+  /* A computer's window shows what the keys do, below everything else. */
+  :is(.garden-keys, .numberfort-keys, .cave-keys, .market-keys, .workshop-keys) {
+    grid-row: 8;
     grid-column: 1 / -1;
   }
   .garden-panel .kit-pad,
@@ -152,33 +116,20 @@
     grid-template-columns: repeat(6, minmax(44px, 1fr));
     max-width: none;
   }
-  /* While a hint or feedback stands under the picture, the picture gives height back
-     instead of pushing them out of sight. */
-  .garden-panel:has(.garden-hint:not([hidden])) > .garden-scene svg,
-  .garden-panel:has(.feedback.success, .feedback.gentle) > .garden-scene svg,
-  .numberfort-panel:has(.numberfort-hint:not([hidden])) > .numberfort-scene svg,
-  .numberfort-panel:has(.feedback.success, .feedback.gentle) > .numberfort-scene svg {
+  /* While a hint or feedback stands under the picture, the picture gives height back instead of
+     pushing them out of sight. A column sum has its own, lower limit (level-column-sums.css), and
+     an upright iPad has one for all (level-panels-ipad-portrait.css). */
+  .garden-panel:has(.garden-hint:not([hidden]), .feedback.success, .feedback.gentle)
+    > .garden-scene:where(:not([data-keeps-answers]))
+    svg,
+  .numberfort-panel:has(.numberfort-hint:not([hidden]), .feedback.success, .feedback.gentle)
+    > .numberfort-scene:where(:not([data-keeps-answers]))
+    svg {
     max-height: calc(100dvh - 445px);
     width: auto;
     max-width: 100%;
     margin-inline: auto;
     display: block;
-  }
-  .market-panel:has(.market-hint:not([hidden])) > .market-scene svg,
-  .market-panel:has(.feedback.success, .feedback.gentle) > .market-scene svg {
-    width: auto;
-    max-width: 100%;
-    margin-inline: auto;
-    display: block;
-  }
-  /* Held upright a picture is never as tall as the room left for it. On lower screens the
-     clock has its 190 px from the start (math-panel-ipad.css): a hint must not make it grow. */
-  @media (orientation: landscape) and (min-width: 1190px),
-    (orientation: landscape) and (min-height: 800px) {
-    .market-panel:has(.market-hint:not([hidden])) > .market-scene svg,
-    .market-panel:has(.feedback.success, .feedback.gentle) > .market-scene svg {
-      max-height: calc(100dvh - 445px);
-    }
   }
   .field-tool {
     min-height: 45px;
