@@ -18,6 +18,10 @@
 - A picture never grows when a hint or a remark appears; it gives height back only where that needs
   the room. In the garden an upright iPad shrank a column sum to a third of its size as soon as a
   hint opened; it keeps its size now.
+- The remark on a wrong answer stands beside the hint button, so the answers stay where they are
+  and a quick second tap cannot hit another one.
+- Still small: on a full-height iPad held sideways, two pictures of the workshop have letters of 8 to
+  9 px while a hint is open (two thermometers, the area of a square).
 - Setting a clock: on low iPads the clock face stands beside its buttons.
 - Without a picture the answers to choose from share the whole row. They stood as small buttons at
   its left end.

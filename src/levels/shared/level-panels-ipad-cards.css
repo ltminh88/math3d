@@ -77,14 +77,26 @@
     max-height: calc(100% - 136px);
   }
   .level-layer:has(.workshop-tiles--pair) .workshop-panel:has(.workshop-tiles--pair) {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: max-content minmax(0, 1fr);
     grid-template-areas:
-      "board"
-      "card"
-      "feedback"
-      "hint"
-      "actions"
-      "keys";
+      "board board"
+      "card card"
+      "hint hint"
+      "actions feedback"
+      "keys keys";
+    &.answered {
+      grid-template-areas:
+        "board board"
+        "card card"
+        "hint hint"
+        "feedback feedback"
+        "actions actions"
+        "keys keys";
+    }
+    & > .feedback {
+      align-self: center;
+      margin: 0;
+    }
   }
   .workshop-panel:has(.workshop-tiles--pair) > .workshop-board-host {
     margin-inline: auto;
@@ -140,33 +152,34 @@
     .market-panel:has(> .market-scene > svg):has(.ds-tally-o, .ds-tally-x, .ds-marble, .ds-pencil) {
     width: calc(100% - 24px);
     right: 12px;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: max-content minmax(0, 1fr) calc(40% - 6px);
   }
 }
 @media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
   .level-layer
     .market-panel:has(> .market-scene > svg):has(.ds-tally-o, .ds-tally-x, .ds-marble, .ds-pencil) {
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: max-content minmax(0, 1fr);
     grid-template-areas:
       "title title"
       "scene scene"
       "card card"
-      "feedback feedback"
+      "hintbtn feedback"
       "hint hint"
-      "hintbtn next";
+      "next next";
   }
-  /* A number line too: in half a panel its numbers stood at half their size. */
-  .level-layer .garden-panel:has(> .garden-scene .ds-point),
-  .level-layer .numberfort-panel:has(> .numberfort-scene .ds-point) {
-    grid-template-columns: auto minmax(0, 1fr);
+  /* A number line too: in half a panel its numbers stood at half their size. The panel is named
+     twice to outweigh the two columns of level-panels-ipad.css. */
+  .level-layer .garden-panel.garden-panel:has(> .garden-scene > svg .ds-point),
+  .level-layer .numberfort-panel.numberfort-panel:has(> .numberfort-scene > svg .ds-point) {
+    grid-template-columns: max-content minmax(0, 1fr);
     grid-template-areas:
       "title title"
       "scene scene"
       "pots pots"
       "card card"
-      "feedback feedback"
+      "hintbtn feedback"
       "hint hint"
-      "hintbtn next";
+      "next next";
     & .kit-choices {
       display: flex;
     }

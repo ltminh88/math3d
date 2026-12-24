@@ -1,8 +1,7 @@
 /* Full-height iPad landscape (1194x834 without Safari bars) keeps the regular
    400 px right-hand column. Inside that column the pad takes six keys to a
-   row, the keyboard line gives its place up, and a picture gives back the
-   height that a hint, a remark or a long list of steps needs, so the heaviest
-   questions fit without scrolling. */
+   row, and a picture gives back the height that a hint, a remark or a long list
+   of steps needs, so the heaviest questions fit without scrolling. */
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
     min-height: 830px
   ) {
@@ -12,7 +11,11 @@
   .market-panel .kit-pad,
   .workshop-panel .kit-pad {
     grid-template-columns: repeat(6, minmax(44px, 1fr));
+    column-gap: 5px;
     max-width: none;
+    & .kit-pad__key {
+      min-width: 44px;
+    }
   }
   /* Four long choose-all sentences fit the column when their lines and
      padding stand closer. */

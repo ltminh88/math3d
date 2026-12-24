@@ -1,6 +1,6 @@
 // iPads: a question that asks to set a clock fits its panel with every hint and a remark open, and
 // the face the child turns the hands on keeps the size it was asked at. The child here confirms
-// the clock as it starts, at 12 o'clock, which is never the answer.
+// the clock as it starts, at 12 o'clock, which is not the answer to any question asked here.
 import { test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { openLevel } from './phone-sideways-panel-faults';
