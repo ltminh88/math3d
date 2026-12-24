@@ -562,7 +562,7 @@ describe('generateItem for the three 3B kinds', () => {
       ['What do I like?', 'ball', 'Do I like the ball?', 'Do I like the car?'],
       ['Who is a teacher?', 'he', 'Is he a teacher?', 'Is she a teacher?'],
       ['Who is a doctor?', 'she', 'Is she a doctor?', 'Is he a doctor?'],
-      ['Who has a big bag?', 'mom', 'Does mom have a big bag?', 'Does dad have a big bag?'],
+      ['Who has a big bag?', 'mom', 'Does Mom have a big bag?', 'Does Dad have a big bag?'],
       ['What is big?', 'bag', 'Is the bag big?', 'Is the book big?'],
       ['How many hands do I have?', 'two', 'Do I have two hands?', 'Do I have three hands?'],
       ['What is big?', 'hand', 'Is the hand big?', 'Is the nose big?'],
@@ -609,8 +609,8 @@ describe('generateItem for the three 3B kinds', () => {
       [
         'Who has a small dog?',
         'grandpa',
-        'Does grandpa have a small dog?',
-        'Does grandma have a small dog?',
+        'Does Grandpa have a small dog?',
+        'Does Grandma have a small dog?',
       ],
       ['What color is the dog?', 'brown', 'Is the dog brown?', 'Is the dog black?'],
       ['How many fingers do I have?', 'ten', 'Do I have ten fingers?', 'Do I have four fingers?'],
@@ -634,15 +634,15 @@ describe('generateItem for the three 3B kinds', () => {
       [
         'Who has a pink scarf?',
         'grandma',
-        'Does grandma have a pink scarf?',
-        'Does mom have a pink scarf?',
+        'Does Grandma have a pink scarf?',
+        'Does Mom have a pink scarf?',
       ],
       ['What color is the coat?', 'purple', 'Is the coat purple?', 'Is the coat black?'],
       ['How many eggs do I have?', 'two', 'Do I have two eggs?', 'Do I have four eggs?'],
       ['What color is the apple?', 'green', 'Is the apple green?', 'Is the apple red?'],
       ['What is on the sand?', 'crab', 'Is the crab on the sand?', 'Is the boat on the sand?'],
       ['What color is the bucket?', 'yellow', 'Is the bucket yellow?', 'Is the bucket green?'],
-      ['Who has a big kite?', 'dad', 'Does dad have a big kite?', 'Does mom have a big kite?'],
+      ['Who has a big kite?', 'dad', 'Does Dad have a big kite?', 'Does Mom have a big kite?'],
       ['What is big?', 'kite', 'Is the kite big?', 'Is the ball big?'],
       ['What color is the ruler?', 'blue', 'Is the ruler blue?', 'Is the ruler red?'],
       ['What is in the bag?', 'ruler', 'Is the ruler in the bag?', 'Is the pen in the bag?'],
@@ -666,7 +666,7 @@ describe('generateItem for the three 3B kinds', () => {
       ['Who is a driver?', 'he', 'Is he a driver?', 'Is she a driver?'],
       ['Who is a pilot?', 'she', 'Is she a pilot?', 'Is he a pilot?'],
       ['What color is the plane?', 'white', 'Is the plane white?', 'Is the plane blue?'],
-      ['Who is a cook?', 'dad', 'Is dad a cook?', 'Is mom a cook?'],
+      ['Who is a cook?', 'dad', 'Is Dad a cook?', 'Is Mom a cook?'],
       ['What color is the hat?', 'white', 'Is the hat white?', 'Is the hat black?'],
       [
         'How many brothers do I have?',
@@ -674,7 +674,7 @@ describe('generateItem for the three 3B kinds', () => {
         'Do I have two brothers?',
         'Do I have three brothers?',
       ],
-      ['Who is a nurse?', 'mom', 'Is mom a nurse?', 'Is dad a nurse?'],
+      ['Who is a nurse?', 'mom', 'Is Mom a nurse?', 'Is Dad a nurse?'],
       ['What is small?', 'face', 'Is the face small?', 'Is the nose small?'],
       ['What color is the hair?', 'black', 'Is the hair black?', 'Is the hair brown?'],
       ['What is big?', 'foot', 'Is the foot big?', 'Is the hand big?'],
@@ -711,8 +711,8 @@ describe('generateItem for the three 3B kinds', () => {
       [
         'Who has a red umbrella?',
         'mom',
-        'Does mom have a red umbrella?',
-        'Does dad have a red umbrella?',
+        'Does Mom have a red umbrella?',
+        'Does Dad have a red umbrella?',
       ],
       ['What color is the umbrella?', 'red', 'Is the umbrella red?', 'Is the umbrella blue?'],
       ['How many bananas do I have?', 'two', 'Do I have two bananas?', 'Do I have three bananas?'],
@@ -728,8 +728,8 @@ describe('generateItem for the three 3B kinds', () => {
       [
         'Who has a blue bike?',
         'grandpa',
-        'Does grandpa have a blue bike?',
-        'Does dad have a blue bike?',
+        'Does Grandpa have a blue bike?',
+        'Does Dad have a blue bike?',
       ],
       ['What color is the bike?', 'blue', 'Is the bike blue?', 'Is the bike red?'],
     ];
@@ -754,7 +754,7 @@ describe('generateItem for the three 3B kinds', () => {
       for (const word of [answer, ...usableWrong]) {
         const derived = yesNoQuestion(prompt, word);
         expect(derived.endsWith('?')).toBe(true);
-        expect(derived).toContain(word);
+        expect(derived.toLowerCase()).toContain(word);
       }
     }
     expect(seen.size).toBe(96);
