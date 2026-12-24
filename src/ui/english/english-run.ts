@@ -15,6 +15,7 @@ import './english-widgets.css';
 import './english-run-phone-landscape.css';
 import './english-low-portrait.css';
 import './read-answer-picture-fill-compact.css';
+import { extraKindsForUnit } from '../../english/content/extra-kinds-by-stage';
 import { createItemPlanner, type PlannedRound } from '../../english/engine/item-planner';
 import { plannerForUnit } from '../../english/engine/scripted-planner';
 import type { EnglishUnit } from '../../english/english-types';
@@ -67,6 +68,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
       seed: learning.runSeed ?? learning.sessionNo,
       rounds,
       earlierSkills: reviewApplies ? earlierSkillIds(port.book, port.stage) : undefined,
+      extraKinds: extraKindsForUnit(port.book.id, unit),
     }),
   );
   // Scene drawings load in the background only for a script that can play them.

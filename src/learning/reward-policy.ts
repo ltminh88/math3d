@@ -30,6 +30,11 @@ export function rewardPolicyFor(
 ): RewardPolicy {
   if (itemKind === undefined) return 'full';
   const rules = REWARD_RULES[learner];
+  // A lent case-pair on CEC is a letter exercise like letter-pick; the
+  // workbook's own case-pair (look-wb) keeps its book policy.
+  if (itemKind === 'case-pair' && book === 'cec') {
+    return rules.byKind['letter-pick'] ?? (book && rules.byBook[book]) ?? 'full';
+  }
   return rules.byKind[itemKind] ?? (book && rules.byBook[book]) ?? 'full';
 }
 

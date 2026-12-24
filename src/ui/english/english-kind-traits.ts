@@ -70,9 +70,13 @@ export function kindTraits(kind: EnglishItemKind): EnglishKindTraits {
   return ENGLISH_KIND_TRAITS[kind];
 }
 
-/** A spelling item (letter tiles under a picture), as opposed to a word-order sentence. */
+/** A spelling item (letter tiles under a picture), as opposed to a word-order sentence.
+ * Structural, so a lent spell round counts too, not only `en-lwb-spell`. */
 export const isSpellItem = (item: EnglishItem): boolean =>
-  item.kind === 'order-words' && item.skillId === 'en-lwb-spell';
+  item.kind === 'order-words' &&
+  item.picture !== undefined &&
+  item.words.every((word) => /^[a-z]$/.test(word)) &&
+  !item.skillId.includes('-pattern');
 
 /** A board that matches written sentences (not single words) to pictures. */
 export const isSentenceMatch = (item: EnglishItem): boolean =>
