@@ -17,6 +17,7 @@ import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { bootForWorkbook } from './look-wb-number-pictures-helpers';
 import { currentAnswer } from './look-wb-variants-helpers';
 import { answerWorkbookRight } from './phone-landscape-tap-checks';
+import { overlapFaults } from './english-overlap-measure';
 import { presser } from './two-profiles-stand-in';
 
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
@@ -361,6 +362,7 @@ for (const lang of ['vi', 'en'] as const) {
               failures.push(`${at}: listen button ${m.listenH}px`);
             if (state === 'solved' && m.correctSeen === false)
               failures.push(`${at}: correct answer hidden`);
+            for (const o of await overlapFaults(page)) failures.push(`${at}: ${o}`);
           }
         };
 

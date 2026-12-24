@@ -49,7 +49,7 @@
     height: 104px;
   }
   .level-layer .english-panel--asking .english-run .english-sound-letter {
-    font-size: 40px;
+    font-size: 48px;
   }
   /* Trace pad keeps its 420 px floor on iPad. */
   .level-layer .english-panel--asking .english-run .trace-pad {
@@ -118,6 +118,9 @@
   .level-layer .english-panel--asking .english-run .english-cp-big {
     font-size: 96px;
   }
+  .level-layer .english-panel--asking .english-run .english-cp-prompt {
+    font-size: 28px;
+  }
   .level-layer .english-panel--asking .english-run .english-cp-scene {
     max-width: 560px;
     margin-inline: auto;
@@ -168,5 +171,19 @@
     font-size: var(--en-font);
     line-height: 1.3;
     min-height: 72px;
+  }
+}
+@media (min-width: 700px) and (min-height: 600px) and (max-width: 1279px),
+  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  .level-layer .english-panel--asking .english-run .english-np-picture {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-np-picture
+    .english-picture-emoji {
+    max-width: 100%;
   }
 }

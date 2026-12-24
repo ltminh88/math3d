@@ -55,12 +55,12 @@
   /* Short frames anchor the widget at the top instead of reserving
      gloss space, so the gloss grows into the empty bottom. */
   .level-layer .english-panel--asking .english-run .english-run__item {
-    justify-content: flex-start;
+    justify-content: safe center;
   }
-  .level-layer .english-panel--asking .english-run .english-gloss {
-    min-height: 0;
-  }
+  /* The gloss keeps its space while hidden, so centring the spare
+     height does not move the answers when it appears. */
   .level-layer .english-panel--asking .english-run .english-gloss[hidden] {
-    display: none;
+    display: grid;
+    visibility: hidden;
   }
 }

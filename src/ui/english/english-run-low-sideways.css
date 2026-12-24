@@ -120,3 +120,30 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Solved: cue, listen and check really go (the taller-frame show
+   rules above must not win), and the board keeps its own row above
+   the gloss instead of overflowing the cue/listen rows. */
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run:has(.english-next:not([hidden]))
+    .english-run__item
+    .english-widget
+    :is(.english-cue, .english-listen, .english-check) {
+    display: none;
+  }
+  .english-panel--asking
+    .english-run:has(.english-next:not([hidden]))
+    .english-run__item
+    .english-widget
+    > .english-widget__body {
+    grid-row: 2;
+  }
+  .english-panel--asking
+    .english-run:has(.english-next:not([hidden]))
+    .english-run__item
+    .english-widget
+    > .english-gloss {
+    grid-row: 3;
+  }
+}

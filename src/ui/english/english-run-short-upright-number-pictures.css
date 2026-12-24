@@ -92,3 +92,8 @@
     line-height: 1.2;
   }
 }
+@media (max-height: 699px) and (orientation: portrait) {
+  .english-panel--asking .english-run .english-np-pictures {
+    gap: 10px;
+  }
+}

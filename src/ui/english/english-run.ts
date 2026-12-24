@@ -28,6 +28,7 @@ import './english-run-low-sideways-boards-b.css';
 import './english-run-low-sideways-color.css';
 import './english-run-low-sideways-number-pictures.css';
 import './english-run-low-sideways-number-board.css';
+import './english-run-low-sideways-cue-row.css';
 import './read-answer-picture-fill-compact.css';
 import './english-ipad-panel.css';
 import './english-ipad-panel-landscape.css';

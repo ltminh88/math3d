@@ -158,3 +158,15 @@
     line-height: 1;
   }
 }
+@media (max-height: 380px) and (orientation: landscape) {
+  /* Sentence choices stay one wide column: two narrow columns break
+     words like "apples." across lines. */
+  .english-panel--asking .english-run .english-choice-grid.english-sentence-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .english-panel--asking .english-run .english-sentence-grid .english-sentence-choice {
+    min-height: 44px;
+    padding: 4px 12px;
+    font-size: 16px;
+  }
+}

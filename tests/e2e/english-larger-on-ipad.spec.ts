@@ -12,6 +12,7 @@ import type { EnglishScriptSlot } from '../../src/english/english-types';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { bootForWorkbook } from './look-wb-number-pictures-helpers';
 import { currentAnswer } from './look-wb-variants-helpers';
+import { overlapFaults } from './english-overlap-measure';
 import { type Press, presser } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN' });
@@ -86,10 +87,12 @@ const FORMS: Form[] = [
 
 const FRAMES = [
   [744, 1058],
+  [820, 1106],
   [834, 1194],
   [1024, 661],
   [1133, 670],
   [1180, 820],
+  [1194, 834],
   [1366, 910],
 ] as const;
 
@@ -106,10 +109,13 @@ interface Measured {
   hidden: string[];
   traceW: number;
   wsCell: number;
+  overlaps: string[];
+  bigFonts: string;
 }
 
 async function measure(page: Page): Promise<Measured> {
-  return page.evaluate(async () => {
+  const overlaps = await overlapFaults(page);
+  const m = await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all(
       document
@@ -185,8 +191,26 @@ async function measure(page: Page): Promise<Measured> {
       hidden,
       traceW: trace ? trace.getBoundingClientRect().width : 0,
       wsCell: ws ? ws.getBoundingClientRect().height : 0,
+      bigFonts: [
+        '.english-cp-big',
+        '.english-cp-prompt',
+        '.english-prompt',
+        '.english-sound-letter',
+        '.english-check',
+        '.english-ps-command',
+        '.english-cbt-sentence',
+      ]
+        .map((sel) => {
+          const el = run.querySelector(sel);
+          return el
+            ? `${sel.slice(1)}=${parseFloat(getComputedStyle(el).fontSize)}`
+            : '';
+        })
+        .filter(Boolean)
+        .join(' '),
     };
   });
+  return { ...m, overlaps };
 }
 
 async function boot(page: Page, press: Press): Promise<void> {
@@ -232,12 +256,24 @@ function check(m: Measured, label: string, height: number, failures: string[]): 
     failures.push(`${label}: trace pad ${Math.round(m.traceW)} < 420`);
   if (m.wsCell > 0 && m.wsCell < 44)
     failures.push(`${label}: word-search cell ${Math.round(m.wsCell)} < 44`);
+  for (const o of m.overlaps) failures.push(`${label}: ${o}`);
+  // No iPad text smaller than on main: the big case-pair letter, the
+  // prompt sentence and the check button keep their main sizes.
+  const big = Object.fromEntries(
+    m.bigFonts.split(' ').filter(Boolean).map((kv) => kv.split('=')),
+  ) as Record<string, string>;
+  if (big['english-cp-big'] && Number(big['english-cp-big']) < 56)
+    failures.push(`${label}: cp-big ${big['english-cp-big']}px < 56`);
+  if (big['english-check'] && Number(big['english-check']) < 20)
+    failures.push(`${label}: check ${big['english-check']}px < 20`);
+  if (big['english-sound-letter'] && Number(big['english-sound-letter']) < 44)
+    failures.push(`${label}: sound-letter ${big['english-sound-letter']}px < 44`);
 }
 
 const FRAME_GROUPS = [
-  ['portrait', FRAMES.slice(0, 2)],
-  ['landscape with the Safari bar', FRAMES.slice(2, 4)],
-  ['landscape tall and 13-inch', FRAMES.slice(4, 6)],
+  ['portrait', FRAMES.slice(0, 3)],
+  ['landscape with the Safari bar', FRAMES.slice(3, 5)],
+  ['landscape tall and 13-inch', FRAMES.slice(5, 8)],
 ] as const;
 for (const [group, frames] of FRAME_GROUPS) {
   test(`every English form is large on iPad ${group}, asking`, async ({ page }, info) => {

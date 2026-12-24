@@ -1,0 +1,58 @@
+/* Low sideways phone frames: board kinds whose board takes the
+   whole width put cue and listen in their own row. */
+/* The board kinds whose board takes the whole width (order-words,
+   sentence-builder, match-pairs): cue
+   and listen get their own row above the board instead of the left
+   column, which the board sheets' one-column template would stack
+   them into. The cue is one 13 px line beside the listen button. */
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking .english-run .english-run__item .english-widget:is(
+      [data-kind="order-words"],
+      [data-kind="sentence-builder"],
+      [data-kind="match-pairs"]
+    ) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .english-panel--asking .english-run .english-run__item .english-widget:is(
+      [data-kind="order-words"],
+      [data-kind="sentence-builder"],
+      [data-kind="match-pairs"]
+    )
+    > .english-cue {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 13px;
+    line-height: 1.25;
+    text-align: left;
+  }
+  .english-panel--asking .english-run .english-run__item .english-widget:is(
+      [data-kind="order-words"],
+      [data-kind="sentence-builder"],
+      [data-kind="match-pairs"]
+    )
+    > .english-listen {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .english-panel--asking .english-run .english-run__item .english-widget:is(
+      [data-kind="order-words"],
+      [data-kind="sentence-builder"],
+      [data-kind="match-pairs"]
+    )
+    > .english-widget__body {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+  }
+  .english-panel--asking .english-run .english-run__item .english-widget:is(
+      [data-kind="order-words"],
+      [data-kind="sentence-builder"],
+      [data-kind="match-pairs"]
+    )
+    > .english-gloss {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}

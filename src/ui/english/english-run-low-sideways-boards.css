@@ -78,7 +78,7 @@
     .english-run__item
     .english-widget[data-kind="place-sticker"]
     .english-ps-board {
-    max-height: 118px;
+    max-height: none;
   }
   .english-panel--asking
     .english-run
@@ -157,5 +157,10 @@
     .english-widget:is([data-kind="color-by-text"], [data-kind="place-sticker"])
     :is(.english-cbt-swatch, .english-cbt-object, .english-ps-sticker, .english-ps-place) {
     min-height: 48px;
+  }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking .english-run .english-ps-scene {
+    margin-top: 6px;
   }
 }

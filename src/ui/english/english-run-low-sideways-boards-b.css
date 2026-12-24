@@ -33,3 +33,53 @@
     min-height: 44px;
   }
 }
+
+/* Sentence-builder under the cue row: the picture, slots, bank and
+   check share the item height instead of scrolling the check away. */
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="sentence-builder"]
+    .english-prompt--picture
+    :is(img, .english-picture-emoji) {
+    width: 40px;
+    height: 40px;
+    font-size: 40px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="sentence-builder"]
+    .english-widget__body {
+    gap: 4px 8px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="sentence-builder"]
+    .english-sb-check {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="sentence-builder"]
+    .english-widget__body {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    align-items: center;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="sentence-builder"]
+    .english-prompt--picture {
+    grid-row: 1 / span 3;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="sentence-builder"]
+    .english-sb-slots {
+    padding: 0;
+  }
+}

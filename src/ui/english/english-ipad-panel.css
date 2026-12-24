@@ -167,6 +167,14 @@
   }
   .level-layer .english-panel--asking .english-run .english-check {
     min-height: 56px;
-    font-size: 18px;
+    font-size: 22px;
+  }
+  /* Short questions sit in the middle of the spare height, not
+     clustered at the top with the bottom half empty. */
+  .level-layer .english-panel--asking .english-run .english-run__item {
+    justify-content: safe center;
+  }
+  .level-layer .english-panel--asking .english-run .english-prompt .english-word {
+    font-size: inherit;
   }
 }
