@@ -1,50 +1,139 @@
-/* Short upright frames (375x553 with the Safari bar): cue and listen
-   button share one row, chrome tightens, boards that cut buttons off
-   sit at touch floors. Cue, listen, question, picture and answers stay
-   in sight asking, with hints and after a wrong try; solved may drop
-   cue, listen and check, keeping the correct answer and gloss. Board kinds. Each
-   property is declared once per frame range. */
+/* Short upright phone frames (375x553 with the Safari bar): cue
+   and listen share one row, chrome tightens, boards that cut buttons
+   off sit at touch floors. Cue, listen, question, picture and
+   answers stay in sight asking, with hints and after a wrong try;
+   solved may drop cue, listen and check, keeping the correct answer
+   and gloss. Sticker and colour boards. Each property is declared once per frame
+   range. */
+@media (max-height: 699px) and (orientation: portrait) {
+  .english-panel--asking .english-run .english-widget .english-check.english-ps-check {
+    min-height: 44px;
+  }
+  .english-panel--asking .english-run .english-widget .english-check.english-cbt-check {
+    min-height: 44px;
+  }
+}
+@media (max-height: 600px) and (orientation: portrait) {
+  .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] .english-choice {
+    min-height: 44px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="color-by-text"] .english-choice {
+    min-height: 44px;
+  }
+}
+@media (max-height: 699px) and (orientation: portrait) {
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="place-sticker"]
+    .english-choice {
+    min-height: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="color-by-text"]
+    .english-choice {
+    min-height: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="place-sticker"]
+    .english-gloss {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="color-by-text"]
+    .english-gloss {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+}
+@media (max-height: 600px) and (orientation: portrait) {
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    :is(
+      .english-widget[data-kind="place-sticker"],
+      .english-widget[data-kind="color-by-text"],
+      .english-widget[data-kind="case-pair"]
+    )
+    .english-gloss {
+    line-height: 1.15;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="place-sticker"]
+    :is(.english-ps-sticker, .english-ps-place) {
+    min-height: 44px;
+    padding: 1px;
+    gap: 1px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="place-sticker"]
+    .english-ps-placed {
+    min-height: 14px;
+    font-size: 13px;
+    line-height: 1.1;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="color-by-text"]
+    :is(.english-cbt-swatch, .english-cbt-object) {
+    min-height: 48px;
+    height: 48px;
+    padding: 1px;
+    gap: 1px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="color-by-text"]
+    :is(.english-cbt-swatch, .english-cbt-object)
+    :is(.english-picture-emoji, .english-picture-img) {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+  }
+}
 @media (max-height: 699px) and (orientation: portrait) {
   .english-panel--asking
     .english-widget:is([data-kind="place-sticker"], [data-kind="color-by-text"])
     :is(.english-ps-sticker, .english-ps-place, .english-cbt-swatch, .english-cbt-object) {
     min-height: 56px;
   }
-  .english-panel--asking .english-widget[data-kind="case-pair"] .english-cp-big {
-    font-size: 44px;
-  }
-  .english-panel--asking .english-widget[data-kind="case-pair"] .english-cp-option {
-    min-height: 56px;
-  }
-  .english-panel--asking .english-widget[data-kind="number-pictures"] .english-np-line {
-    font-size: 14px;
-    line-height: 1.25;
-  }
-  .english-panel--asking .english-widget[data-kind="value-check"] .english-vc-scene {
-    min-height: 72px;
-  }
-  .english-panel--asking .english-widget[data-kind="value-check"] .english-vc-sentence {
-    font-size: 18px;
-  }
   .english-panel--asking
     .english-run
     .english-widget[data-kind="place-sticker"]
-    .english-ps-sticker,
-  .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] .english-ps-place,
+    .english-ps-sticker {
+    min-height: 52px;
+    padding: 2px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] .english-ps-place {
+    min-height: 52px;
+    padding: 2px;
+  }
   .english-panel--asking
     .english-run
     .english-widget[data-kind="color-by-text"]
-    .english-cbt-swatch,
+    .english-cbt-swatch {
+    min-height: 52px;
+    padding: 2px;
+  }
   .english-panel--asking
     .english-run
     .english-widget[data-kind="color-by-text"]
     .english-cbt-object {
     min-height: 52px;
     padding: 2px;
-  }
-  .english-panel--asking .english-run .english-widget[data-kind="number-pictures"] .english-gloss {
-    font-size: 13px;
-    line-height: 1.2;
   }
   .english-panel--asking
     .english-run
@@ -53,37 +142,8 @@
     min-height: 44px;
     padding: 1px;
   }
-  .english-panel--asking .english-run .english-widget[data-kind="case-pair"] .english-cp-big {
-    font-size: 32px;
-    line-height: 1.1;
-  }
-  .english-panel--asking .english-run .english-widget[data-kind="case-pair"] .english-cp-option {
-    min-height: 44px;
-  }
-  .english-panel--asking .english-run .english-widget[data-kind="word-search"] .english-ws-cell {
-    min-width: 44px;
-    min-height: 44px;
-  }
-  .english-panel--asking .english-run .english-widget[data-kind="word-search"] .english-ws-grid {
-    grid-template-columns: repeat(var(--ws-size), 44px);
-  }
-  .english-panel--asking .english-run .english-widget[data-kind="word-search"] .english-ws-word {
-    font-size: 13px;
-    padding: 2px 6px;
-  }
-  .english-panel--asking .english-run .english-widget[data-kind="word-search"] .english-ws-words {
-    gap: 2px;
-    margin-bottom: 0;
-  }
-  .english-panel--asking .english-run .english-widget[data-kind="word-search"] .english-gloss {
-    font-size: 13px;
-    line-height: 1.15;
-  }
 }
 @media (min-height: 601px) and (max-height: 699px) and (orientation: portrait) {
-  .english-panel--asking .english-run .english-widget[data-kind="case-pair"] .english-cp-option {
-    min-height: 64px;
-  }
   .english-panel--asking
     .english-run
     .english-widget:is([data-kind="color-by-text"], [data-kind="place-sticker"])

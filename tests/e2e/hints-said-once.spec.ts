@@ -39,9 +39,7 @@ for (const level of LEVELS)
     await page.evaluate((l) => window.__game?.enterLevel(l as never), level);
     await expect(page.locator(`.${level}-panel, .reasoning-round`).first()).toBeVisible();
     const hintButton = page
-      .locator(
-        `.${level}-hint-button, .reasoning-round__hint, .field-tools .field-tool:last-child`,
-      )
+      .locator(`.${level}-hint-button, .reasoning-round__hint, .field-tools .field-tool:last-child`)
       .first();
     await expect(hintButton).toBeVisible();
     await hintButton.click();
@@ -50,9 +48,7 @@ for (const level of LEVELS)
         (el) => (el as HTMLElement).offsetParent !== null && el.textContent?.trim(),
       );
       return {
-        liveAreas: areas
-          .filter((el) => el.getAttribute('aria-live'))
-          .map((el) => el.className),
+        liveAreas: areas.filter((el) => el.getAttribute('aria-live')).map((el) => el.className),
         hintText: areas.map((el) => el.textContent?.trim()).find(Boolean) ?? '',
         announced: document.querySelector('.kit-sr-only')?.textContent?.trim() ?? '',
       };
@@ -61,9 +57,7 @@ for (const level of LEVELS)
     expect(seen.hintText.length).toBeGreaterThan(0);
     await expect
       .poll(() =>
-        page.evaluate(
-          () => document.querySelector('.kit-sr-only')?.textContent?.trim() ?? '',
-        ),
+        page.evaluate(() => document.querySelector('.kit-sr-only')?.textContent?.trim() ?? ''),
       )
       .toContain(seen.hintText.slice(0, 24));
     await page.locator('.level-leave').click();

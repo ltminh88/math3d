@@ -1,80 +1,40 @@
-/* Short upright frames (375x553 with the Safari bar): cue and listen
-   button share one row, chrome tightens, boards that cut buttons off
-   sit at touch floors. Cue, listen, question, picture and answers stay
-   in sight asking, with hints and after a wrong try; solved may drop
-   cue, listen and check, keeping the correct answer and gloss. Each
-   property is declared once per frame range. */
+/* Short upright phone frames (375x553 with the Safari bar): cue
+   and listen share one row, chrome tightens, boards that cut buttons
+   off sit at touch floors. Cue, listen, question, picture and
+   answers stay in sight asking, with hints and after a wrong try;
+   solved may drop cue, listen and check, keeping the correct answer
+   and gloss. Chrome and layout. Each property is declared once per frame
+   range. */
 @media (max-height: 699px) and (orientation: portrait) {
   .english-panel--asking .english-run {
-    gap: 4px;
-    padding: 8px;
+    gap: 2px;
+    padding: 4px 8px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "header header" "item item" "feedback footer";
   }
   .english-panel--asking .english-widget {
-    gap: 6px;
+    gap: 2px 8px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
   }
   .english-panel--asking .english-cue {
     font-size: 14px;
     line-height: 1.25;
   }
-  .english-panel--asking .english-prompt {
-    font-size: 24px;
-  }
-  .english-panel--asking .english-question {
-    font-size: 20px;
-  }
   .english-panel--asking .english-feedback {
     font-size: 13px;
     line-height: 1.25;
+    min-height: 0;
+    margin: 0;
+    grid-area: feedback;
+    align-self: center;
   }
   .english-panel--asking .english-gloss {
     font-size: 13px;
     line-height: 1.25;
-  }
-  .english-panel--asking .english-choice-grid .kit-button {
-    min-height: 48px;
-    font-size: 17px;
-  }
-  .english-panel--asking .english-choice-grid .english-picture-choice {
-    min-height: 56px;
-    font-size: 48px;
-    line-height: 1;
-  }
-  .english-panel--asking .english-picture-choice img,
-  .english-panel--asking .english-prompt--picture img,
-  .english-panel--asking .english-prompt--picture .english-picture-emoji {
-    width: 48px;
-    height: auto;
-    font-size: 48px;
-  }
-  .english-panel--asking .english-pair-column {
-    gap: 6px;
-  }
-  .english-panel--asking .english-pair-column .kit-button {
-    min-height: 44px;
-    font-size: 16px;
-  }
-  .english-panel--asking .english-pair-column .english-picture-choice {
-    font-size: 36px;
-  }
-  .english-panel--asking .english-pair-column .english-picture-choice img {
-    height: 36px;
-  }
-  .english-panel--asking .english-slots,
-  .english-panel--asking .english-sb-slots {
-    min-height: 44px;
-    padding: 4px;
-    gap: 6px;
-  }
-  .english-panel--asking .english-slot {
-    min-height: 44px;
-  }
-  .english-panel--asking .english-bank {
-    gap: 6px;
-  }
-  .english-panel--asking .english-bank .english-tile {
-    min-width: 56px;
-    min-height: 44px;
-    font-size: 16px;
+    grid-column: 1 / -1;
   }
   .english-panel--asking .english-run .english-check {
     min-height: 48px;
@@ -82,79 +42,10 @@
   .english-panel--asking .english-run .english-widget .english-check {
     min-height: 44px;
   }
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="sentence-builder"]
-    .english-sb-slots {
-    min-height: 44px;
-  }
-  .english-panel--asking .english-run .english-widget .english-check.english-ps-check,
-  .english-panel--asking .english-run .english-widget .english-check.english-cbt-check,
-  .english-panel--asking .english-run .english-widget .english-check.english-np-check {
-    min-height: 44px;
-  }
-  .english-panel--asking .english-run .english-np-line .english-np-line-speaker {
-    width: 44px;
-    min-width: 44px;
-    height: 44px;
-    min-height: 44px;
-  }
-  .english-panel--asking .english-run .english-np-pictures .english-np-picture {
-    min-height: 60px;
-    font-size: 36px;
-  }
-  .english-panel--asking .english-run .english-widget[data-kind="sentence-builder"] {
-    gap: 3px;
-  }
-  .english-panel--asking .english-run .english-widget .english-check.english-cp-check {
-    min-height: 44px;
-  }
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="spell-word"]
-    .english-prompt--picture
-    img,
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="spell-word"]
-    .english-prompt--picture
-    .english-picture-emoji {
-    width: 44px;
-    font-size: 44px;
-  }
-  .english-panel--asking .english-run .english-widget[data-kind="sentence-match"] .english-sm-row {
-    min-height: 44px;
-    font-size: 14px;
-  }
-  .english-panel--asking
-    .english-run
-    .english-widget:has(.english-spell)
-    .english-prompt--picture
-    img,
-  .english-panel--asking
-    .english-run
-    .english-widget:has(.english-spell)
-    .english-prompt--picture
-    .english-picture-emoji {
-    width: 40px;
-    font-size: 40px;
-  }
   .english-panel--asking .english-run .english-widget:has(.english-sm-row) .english-sm-row {
     min-height: 44px;
     font-size: 14px;
     padding: 2px 8px;
-  }
-  .english-panel--asking .english-run .english-widget.english-spell .english-prompt--picture img,
-  .english-panel--asking
-    .english-run
-    .english-widget.english-spell
-    .english-prompt--picture
-    .english-picture-emoji {
-    width: 40px;
-    font-size: 40px;
-  }
-  .english-panel--asking .english-run .english-widget.english-spell {
-    gap: 3px;
   }
 }
 @media (max-height: 600px) and (orientation: portrait) {
@@ -163,14 +54,7 @@
   }
 }
 @media (max-height: 699px) and (orientation: portrait) {
-  .english-panel--asking .english-widget {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 4px 8px;
-  }
-  .english-panel--asking .english-widget__body,
-  .english-panel--asking .english-gloss {
+  .english-panel--asking .english-widget__body {
     grid-column: 1 / -1;
   }
   .english-panel--asking .english-run .english-widget[data-kind] .english-cue {
@@ -181,177 +65,51 @@
     display: inline-flex;
     min-height: 44px;
   }
-  .english-panel--asking .english-run {
-    padding: 6px;
-    gap: 2px;
-  }
   .english-panel--asking .english-run__header {
     min-height: 0;
     padding: 0;
-  }
-  .english-panel--asking .english-feedback {
-    min-height: 0;
-    margin: 0;
+    grid-area: header;
   }
   .english-panel--asking .english-run__footer {
     min-height: 0;
     padding: 0;
+    grid-area: footer;
   }
-  .english-panel--asking .english-run:has(.english-next:not([hidden])) .english-cue,
-  .english-panel--asking .english-run:has(.english-next:not([hidden])) .english-listen,
+  .english-panel--asking .english-run:has(.english-next:not([hidden])) .english-cue {
+    display: none;
+  }
+  .english-panel--asking .english-run:has(.english-next:not([hidden])) .english-listen {
+    display: none;
+  }
   .english-panel--asking .english-run:has(.english-next:not([hidden])) .english-check {
     display: none;
   }
-}
-@media (max-height: 699px) and (orientation: portrait) {
   .english-panel--asking .english-run__title {
     font-size: 16px;
   }
   .english-panel--asking .english-run__footer .kit-button {
     min-height: 44px;
   }
-}
-@media (max-height: 699px) and (orientation: portrait) {
-  .english-panel--asking .english-run {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "header header" "item item" "feedback footer";
-  }
-  .english-panel--asking .english-run__header {
-    grid-area: header;
-  }
   .english-panel--asking .english-run__item {
     grid-area: item;
     min-height: 0;
   }
-  .english-panel--asking .english-feedback {
-    grid-area: feedback;
-    align-self: center;
-  }
-  .english-panel--asking .english-run__footer {
-    grid-area: footer;
-  }
-}
-@media (max-height: 699px) and (orientation: portrait) {
-  .english-panel--asking .english-run {
-    padding: 4px;
-  }
-  .english-panel--asking .english-widget {
-    gap: 2px 8px;
-  }
-}
-@media (max-height: 600px) and (orientation: portrait) {
-  .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] .english-choice {
-    min-height: 44px;
-  }
-  .english-panel--asking .english-run .english-widget[data-kind="color-by-text"] .english-choice {
-    min-height: 44px;
-  }
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="number-pictures"]
-    .english-np-line {
-    min-height: 44px;
-  }
-}
-@media (max-height: 699px) and (orientation: portrait) {
-  .english-panel--asking
-    .english-run
-    .english-run__item
-    .english-widget[data-kind="place-sticker"]
-    .english-choice {
-    min-height: 44px;
-  }
-  .english-panel--asking
-    .english-run
-    .english-run__item
-    .english-widget[data-kind="color-by-text"]
-    .english-choice {
-    min-height: 44px;
-  }
-  .english-panel--asking
-    .english-run
-    .english-run__item
-    .english-widget[data-kind="number-pictures"]
-    .english-np-line {
-    min-height: 44px;
-    font-size: 14px;
-  }
-  .english-panel--asking
-    .english-run
-    .english-run__item
-    .english-widget[data-kind="word-search"]
-    .english-choice {
-    min-height: 44px;
-  }
-}
-@media (max-height: 699px) and (orientation: portrait) {
   .english-panel--asking .english-run .english-feedback {
     min-height: 0;
-  }
-  .english-panel--asking
-    .english-run
-    .english-run__item
-    .english-widget[data-kind="case-pair"]
-    .english-choice {
-    min-height: 44px;
-  }
-  .english-panel--asking
-    .english-run
-    .english-run__item
-    .english-widget[data-kind="number-pictures"]
-    .english-np-status {
-    min-height: 0;
-  }
-}
-@media (max-height: 699px) and (orientation: portrait) {
-  .english-panel--asking .english-run {
-    gap: 2px;
-    padding: 4px 8px;
   }
   .english-panel--asking .english-run .english-run__item .english-widget {
     gap: 2px 8px;
   }
 }
-@media (max-height: 699px) and (orientation: portrait) {
-  .english-panel--asking
-    .english-run
-    .english-run__item
-    .english-widget[data-kind="place-sticker"]
-    .english-gloss {
+@media (max-height: 600px) and (orientation: portrait) {
+  .english-panel--asking .english-run .english-widget {
+    gap: 2px 8px;
+  }
+  .english-panel--asking .english-run .english-cue {
     font-size: 13px;
     line-height: 1.2;
   }
-  .english-panel--asking
-    .english-run
-    .english-run__item
-    .english-widget[data-kind="case-pair"]
-    .english-gloss {
-    font-size: 13px;
-    line-height: 1.2;
-  }
-  .english-panel--asking
-    .english-run
-    .english-run__item
-    .english-widget[data-kind="color-by-text"]
-    .english-gloss {
-    font-size: 13px;
-    line-height: 1.2;
-  }
-  .english-panel--asking
-    .english-run
-    .english-run__item
-    .english-widget[data-kind="word-search"]
-    .english-gloss {
-    font-size: 13px;
-    line-height: 1.2;
-  }
-  .english-panel--asking
-    .english-run
-    .english-run__item
-    .english-widget[data-kind="number-pictures"]
-    .english-np-status {
-    font-size: 13px;
-    line-height: 1.2;
+  .english-panel--asking .english-run .english-run__item .english-widget {
+    gap: 2px 8px;
   }
 }
