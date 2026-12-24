@@ -43,6 +43,7 @@ export function freshEnglishItem(
     englishItemFingerprint,
     seen,
     maxTries,
+    10,
   );
   return { item, fingerprint: englishItemFingerprint(item) };
 }

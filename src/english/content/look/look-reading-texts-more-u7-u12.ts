@@ -97,10 +97,10 @@ export const LOOK_READING_TEXTS_MORE_U7_U12: readonly LookReadingText[] = [
   },
   {
     unit: 12,
-    lines: ['Dad has a red bike.', 'We are happy.'],
+    lines: ['Dad has a blue bike.', 'We are happy.'],
     questions: [
-      { prompt: 'Who has a red bike?', choices: ['dad', 'mom', 'grandpa'], answer: 'dad' },
-      { prompt: 'What color is the bike?', choices: ['red', 'blue', 'green'], answer: 'red' },
+      { prompt: 'Who has a blue bike?', choices: ['dad', 'mom', 'grandpa'], answer: 'dad' },
+      { prompt: 'What color is the bike?', choices: ['blue', 'red', 'green'], answer: 'blue' },
     ],
   },
 ];

@@ -16,23 +16,31 @@ export const LOOK_READING_TEXTS_MORE_U1_U6: readonly LookReadingText[] = [
     lines: ['This is my classroom.', 'The board is big.', 'The poster is on the board.'],
     questions: [
       { prompt: 'What is big?', choices: ['board', 'desk', 'bag'], answer: 'board' },
-      { prompt: 'Where is the poster?', choices: ['board', 'desk', 'bag'], answer: 'board' },
+      { prompt: 'What is on the board?', choices: ['poster', 'ruler', 'pen'], answer: 'poster' },
     ],
   },
   {
     unit: 2,
-    lines: ['My train is blue.', 'It is small.', 'I like my train.'],
+    lines: ['I have three balloons.', 'One balloon is pink.', 'My drum is big.'],
     questions: [
-      { prompt: 'What color is the train?', choices: ['blue', 'red', 'yellow'], answer: 'blue' },
-      { prompt: 'What do I like?', choices: ['train', 'ball', 'car'], answer: 'train' },
+      {
+        prompt: 'How many balloons do I have?',
+        choices: ['three', 'two', 'four'],
+        answer: 'three',
+      },
+      { prompt: 'What is big?', choices: ['drum', 'ball', 'kite'], answer: 'drum' },
     ],
   },
   {
     unit: 2,
-    lines: ['My doll is in the box.', 'The box is small.', 'My kite is red.'],
+    lines: ['My bear is on the bike.', 'The bike is red.', 'I like my bike.'],
     questions: [
-      { prompt: 'What is in the box?', choices: ['doll', 'robot', 'car'], answer: 'doll' },
-      { prompt: 'What color is the kite?', choices: ['red', 'green', 'blue'], answer: 'red' },
+      {
+        prompt: 'What is on the bike?',
+        choices: ['bear', 'doll', 'ball'],
+        answer: 'bear',
+      },
+      { prompt: 'What color is the bike?', choices: ['red', 'blue', 'green'], answer: 'red' },
     ],
   },
   {
@@ -45,34 +53,34 @@ export const LOOK_READING_TEXTS_MORE_U1_U6: readonly LookReadingText[] = [
   },
   {
     unit: 3,
-    lines: ['This boy is a student.', 'This girl is my friend.', 'I like my friend.'],
+    lines: ['She is a pilot.', 'She has a plane.', 'The plane is white.'],
     questions: [
-      { prompt: 'Who is a student?', choices: ['he', 'she', 'they'], answer: 'he' },
-      { prompt: 'What do I like?', choices: ['friend', 'boy', 'girl'], answer: 'friend' },
+      { prompt: 'Who is a pilot?', choices: ['she', 'he', 'they'], answer: 'she' },
+      { prompt: 'What color is the plane?', choices: ['white', 'blue', 'red'], answer: 'white' },
     ],
   },
   {
     unit: 4,
-    lines: ['This is my sister.', 'She has a blue bag.', 'I like my sister.'],
+    lines: ['My dad is a cook.', 'He has a hat.', 'The hat is white.'],
     questions: [
-      { prompt: 'Who has a blue bag?', choices: ['sister', 'mom', 'baby'], answer: 'sister' },
-      { prompt: 'What color is the bag?', choices: ['blue', 'red', 'green'], answer: 'blue' },
+      { prompt: 'Who is a cook?', choices: ['dad', 'mom', 'grandpa'], answer: 'dad' },
+      { prompt: 'What color is the hat?', choices: ['white', 'black', 'red'], answer: 'white' },
     ],
   },
   {
     unit: 4,
-    lines: ['This is my grandma.', 'She has a small cat.', 'The cat is black.'],
+    lines: ['I have two big brothers.', 'My mom is a nurse.', 'My family is happy.'],
     questions: [
-      { prompt: 'Who has a small cat?', choices: ['grandma', 'grandpa', 'dad'], answer: 'grandma' },
-      { prompt: 'What color is the cat?', choices: ['black', 'brown', 'white'], answer: 'black' },
+      { prompt: 'How many brothers do I have?', choices: ['two', 'three', 'four'], answer: 'two' },
+      { prompt: 'Who is a nurse?', choices: ['mom', 'dad', 'grandma'], answer: 'mom' },
     ],
   },
   {
     unit: 5,
-    lines: ['I have two feet.', 'My mouth is small.', 'I like my feet.'],
+    lines: ['My doll has a small face.', 'The hair is black.', 'I like my doll.'],
     questions: [
-      { prompt: 'How many feet do I have?', choices: ['two', 'three', 'ten'], answer: 'two' },
-      { prompt: 'What is small?', choices: ['mouth', 'nose', 'hand'], answer: 'mouth' },
+      { prompt: 'What is small?', choices: ['face', 'nose', 'hand'], answer: 'face' },
+      { prompt: 'What color is the hair?', choices: ['black', 'brown', 'yellow'], answer: 'black' },
     ],
   },
   {
