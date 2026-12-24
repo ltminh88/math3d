@@ -245,6 +245,16 @@
     "seed": false
   },
   {
+    "text": "ambulance",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "avocado",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "eat",
     "kind": "word",
     "seed": false
@@ -430,6 +440,16 @@
     "seed": false
   },
   {
+    "text": "envelope",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "fix",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "ice",
     "kind": "word",
     "seed": false
@@ -556,6 +576,41 @@
   },
   {
     "text": "look",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "ill",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "iron",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "jug",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "jewel",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "kiwi",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "karate",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "kettle",
     "kind": "word",
     "seed": false
   },
@@ -736,6 +791,31 @@
   },
   {
     "text": "play",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "mix",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "noodles",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "olive",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "otter",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "oven",
     "kind": "word",
     "seed": false
   },
@@ -1000,6 +1080,21 @@
     "seed": false
   },
   {
+    "text": "quail",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "saxophone",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "taxi",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "umbrella",
     "kind": "word",
     "seed": true
@@ -1120,6 +1215,36 @@
     "seed": false
   },
   {
+    "text": "unlock",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "uniform",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "unicycle",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "upstairs",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "volleyball",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "vest",
+    "kind": "word",
+    "seed": false
+  },
+  {
     "text": "yellow",
     "kind": "word",
     "seed": true
@@ -1171,6 +1296,31 @@
   },
   {
     "text": "zoo",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "yoga",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "yummy",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "yolk",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "zoom",
+    "kind": "word",
+    "seed": false
+  },
+  {
+    "text": "zucchini",
     "kind": "word",
     "seed": false
   },
@@ -1350,6 +1500,51 @@
     "seed": false
   },
   {
+    "text": "This is a frog",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is a cake",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my hat",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is a fish",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is an egg",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my kite",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is a pig",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is a bus",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "This is my guitar",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I like cats",
     "kind": "sentence",
     "seed": false
@@ -1391,6 +1586,51 @@
   },
   {
     "text": "I like books",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like rabbits",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like snakes",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like milk",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like grapes",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like ducks",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like rice",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like balls",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like noodles",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like yogurt",
     "kind": "sentence",
     "seed": false
   },
@@ -1440,6 +1680,51 @@
     "seed": false
   },
   {
+    "text": "I have a kite",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a ball",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have two cats",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a cake",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a bike",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a doll",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have an apple",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a robot",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I have a drum",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I can go to school",
     "kind": "sentence",
     "seed": false
@@ -1481,6 +1766,51 @@
   },
   {
     "text": "I can draw a cat",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I can draw a circle",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I can draw a dog",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I can jump like a kangaroo",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I can draw a heart",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I can draw a fish",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I can dance like a fairy",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I can draw a house",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I can fix my bike",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I can fix my kite",
     "kind": "sentence",
     "seed": false
   },
@@ -1530,6 +1860,51 @@
     "seed": false
   },
   {
+    "text": "I see a frog",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a duck",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a pig",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a bus",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a cake",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a kite",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a rabbit",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a snake",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I see a turtle",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "It is a cat",
     "kind": "sentence",
     "seed": false
@@ -1571,6 +1946,51 @@
   },
   {
     "text": "It is a tiger",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is a duck",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is a frog",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is a pig",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is a cake",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is a kite",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is an egg",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is a bus",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is a snake",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is a turtle",
     "kind": "sentence",
     "seed": false
   },
@@ -1620,6 +2040,51 @@
     "seed": false
   },
   {
+    "text": "My favourite colour is blue",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My favourite fruit is a banana",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My favourite food is rice",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My favourite animal is a dog",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My favourite toy is a doll",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My favourite drink is juice",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My favourite colour is green",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My favourite fruit is a pear",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "My favourite food is cake",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "What is this? It is a cat",
     "kind": "sentence",
     "seed": true
@@ -1661,6 +2126,51 @@
   },
   {
     "text": "What is this? It is a tiger",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is that? It is a duck",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is this? It is a frog",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is that? It is a pig",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is this? It is a cake",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is that? It is a kite",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is this? It is an egg",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is that? It is a bus",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is this? It is a snake",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "What is that? It is a turtle",
     "kind": "sentence",
     "seed": false
   },
@@ -1795,6 +2305,266 @@
     "seed": false
   },
   {
+    "text": "The astronaut likes apples",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like avocados",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The bird likes bread",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like bikes",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The cow likes carrots",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like cookies",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The dog likes dolls",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like dinosaurs",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like eggs",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like elephants",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The fox likes fish",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like frogs",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The goat likes grapes",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The girl likes guitars",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The hippo likes hay",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like horses",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like igloos",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like islands",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like juice",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like jewels",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The kangaroo likes kiwis",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like karate",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like lemons",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like lions",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The mouse likes milk",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The monkey likes mushrooms",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The ninja likes noodles",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like naps",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like olives",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like otters",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The pig likes pears",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The pirate likes pizza",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The queen likes quiet",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like quails",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like rainbows",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like robots",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like stars",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like socks",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like turtles",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like trains",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like unicorns",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like unicycles",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The vet likes violins",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like volleyball",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The wolf likes water",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like whales",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like saxophones",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like taxis",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The yeti likes yo-yos",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like yoga",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "The zebra likes zucchini",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I like zoos",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "How many cats",
     "kind": "sentence",
     "seed": false
@@ -1821,6 +2591,36 @@
   },
   {
     "text": "How many balls",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many frogs",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many stars",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many books",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many cars",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many eggs",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "How many hats",
     "kind": "sentence",
     "seed": false
   },
@@ -1855,6 +2655,36 @@
     "seed": false
   },
   {
+    "text": "It is one o'clock",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is five o'clock",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is seven o'clock",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is nine o'clock",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is eleven o'clock",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "It is twelve o'clock",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
     "text": "I am happy",
     "kind": "sentence",
     "seed": false
@@ -1881,6 +2711,36 @@
   },
   {
     "text": "I am quiet",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I am seven",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I am eight",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I am nine",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I am ten",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I am eleven",
+    "kind": "sentence",
+    "seed": false
+  },
+  {
+    "text": "I am twelve",
     "kind": "sentence",
     "seed": false
   }

@@ -3,7 +3,7 @@
 // R219 adds the book's VR6 routines (wake up, wash, eat breakfast, go to
 // school, sleep) to the routines topic, so VR6 drills them too.
 import type { EnglishUnit } from '../english-types';
-import { cecUnit, topicWords, unitWords } from './cec-unit-helpers';
+import { blockWords, cecUnit, letterWords, topicWords, unitWords } from './cec-unit-helpers';
 
 /** Stages 40–45, in stage order. */
 export const CEC_UNITS_BLOCK_6: readonly EnglishUnit[] = [
@@ -13,7 +13,7 @@ export const CEC_UNITS_BLOCK_6: readonly EnglishUnit[] = [
     ['en-letters-u-x', 'en-sounds-u-x', 'en-words-u-x'],
     // The 3rd U key word is not pinned down (`uncle` and `up` both ride
     // along — see the coverage report).
-    unitWords('umbrella', 'unicorn', 'uncle', 'up'),
+    letterWords('u', 'umbrella', 'unicorn', 'uncle', 'up'),
     { rounds: 10, block: 'cec-6' },
   ),
   cecUnit(
@@ -23,14 +23,14 @@ export const CEC_UNITS_BLOCK_6: readonly EnglishUnit[] = [
     // `vet` is the letter sentence's word, not a syllabus key word: the V
     // unit has 3 key words and the pool needs ≥ 4. The 3rd key word is not
     // pinned down (`violin` here; vase/volcano are the other candidates).
-    unitWords('vampire', 'van', 'violin', 'vet'),
+    letterWords('v', 'vampire', 'van', 'violin', 'vet'),
     { rounds: 10, block: 'cec-6' },
   ),
   cecUnit(
     42,
     'W',
     ['en-letters-u-x', 'en-sounds-u-x', 'en-words-u-x'],
-    unitWords('whale', 'water', 'witch', 'watch'),
+    letterWords('w', 'whale', 'water', 'witch', 'watch'),
     { rounds: 10, block: 'cec-6' },
   ),
   cecUnit(
@@ -43,7 +43,7 @@ export const CEC_UNITS_BLOCK_6: readonly EnglishUnit[] = [
     // The unit drills the two x-words and reviews U/V (umbrella, vampire)
     // to fill the pool; the missing end-sound kind is a gap for 3B (see the
     // coverage report).
-    unitWords('x-ray', 'xylophone', 'umbrella', 'vampire'),
+    letterWords('x', 'x-ray', 'xylophone', 'umbrella', 'vampire'),
     { rounds: 10, block: 'cec-6' },
   ),
   cecUnit(
@@ -61,7 +61,17 @@ export const CEC_UNITS_BLOCK_6: readonly EnglishUnit[] = [
     // yo-yo/zebra are y–z), so the unit carries both blocks' skills; the
     // u–x pool needs 2 more u–x words (umbrella, vampire from the U–X
     // recog unit) and the y–z pool 2 more y–z words (yellow, yogurt).
-    unitWords('yo-yo', 'witch', 'zebra', 'x-ray', 'umbrella', 'vampire', 'yellow', 'yogurt'),
+    blockWords(
+      'wxyz',
+      'yo-yo',
+      'witch',
+      'zebra',
+      'x-ray',
+      'umbrella',
+      'vampire',
+      'yellow',
+      'yogurt',
+    ),
     { rounds: 10, block: 'cec-6' },
   ),
   cecUnit(
@@ -85,6 +95,7 @@ export const CEC_UNITS_BLOCK_6: readonly EnglishUnit[] = [
       // A review drills its whole block (1A invariant): the u-x and y-z
       // recog words ride along so every block skill has a ≥ 4-word pool.
       ...unitWords('umbrella', 'vampire', 'witch', 'x-ray', 'yo-yo', 'zebra', 'yogurt'),
+      ...blockWords('uvwxyz'),
     ],
     { rounds: 10, kind: 'review', block: 'cec-6' },
   ),

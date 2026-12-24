@@ -19,11 +19,14 @@ const sixPool: Slot = {
   kind: 'order-words',
   unit: ENGLISH_BOOKS.look.unitForStage(12),
 };
-/** CEC stage 9 "A–D nhận biết": the 4 A–D words to hear and pick. */
+/** CEC stage 9 "A–D nhận biết", cut to its first 4 words, to hear and pick. */
 const fourPool: Slot = {
   skillId: 'en-words-a-d',
   kind: 'listen-pick-picture',
-  unit: ENGLISH_BOOKS.cec.unitForStage(9),
+  unit: {
+    ...ENGLISH_BOOKS.cec.unitForStage(9),
+    words: ENGLISH_BOOKS.cec.unitForStage(9).words.slice(0, 4),
+  },
 };
 
 /** `rounds` draws in a row on one slot, each seeing the earlier ones. */

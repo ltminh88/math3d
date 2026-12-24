@@ -20,11 +20,12 @@
 // A sentence that can build no distractor ("It's an eraser" — the only 'an'
 // sentence in U1; "There are shops") is skipped, never forced: the generator
 // draws only among usable sentences, so it never throws for a thin bank.
-// U12 "Từ mới" has three usable sentences, so it yields 2 choices at every
-// tier — the bank is thin there, not the generator.
+// U12 "Từ mới" has five usable sentences, each with a single sibling, so it
+// yields 2 choices at every tier — the bank is thin there, not the generator.
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import { CEC_LETTER_SENTENCES } from '../../content/cec-letter-sentences';
+import { CEC_MORE_LETTER_SENTENCES } from '../../content/cec-more-letter-sentences';
 import { CEC_REVIEW_SENTENCES } from '../../content/cec-review-sentences';
 import { LOOK_PATTERN_SENTENCES } from '../../content/look/look-patterns';
 import { LOOK_PATTERN_QUESTION_SENTENCES } from '../../content/look/look-patterns-questions';
@@ -47,7 +48,10 @@ interface SentenceBank {
 
 const lookBankCache = new Map<string, readonly (readonly string[])[]>();
 const cecReviewBank = Object.values(CEC_REVIEW_SENTENCES).flat();
-const cecLetterBank = Object.values(CEC_LETTER_SENTENCES);
+const cecLetterBank = [
+  ...Object.values(CEC_LETTER_SENTENCES),
+  ...Object.values(CEC_MORE_LETTER_SENTENCES).flat(),
+];
 
 function lookBank(unitNo: number, isQuestionBank: boolean): readonly (readonly string[])[] {
   const key = `${unitNo}:${isQuestionBank ? 'q' : 's'}`;
@@ -92,8 +96,12 @@ function sentenceBank(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): Sen
   const letter = SINGLE_LETTER.test(unit.title)
     ? unit.title.toLowerCase()
     : pick(rng, Object.keys(CEC_LETTER_SENTENCES));
+  const own = [
+    CEC_LETTER_SENTENCES[letter] as readonly string[],
+    ...(CEC_MORE_LETTER_SENTENCES[letter] ?? []),
+  ];
   return {
-    fixedWords: CEC_LETTER_SENTENCES[letter] as readonly string[],
+    fixedWords: pick(rng, own),
     bank: cecLetterBank,
     mode: 'free',
     isQuestionBank: false,

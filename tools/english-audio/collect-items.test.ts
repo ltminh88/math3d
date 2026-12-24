@@ -4,6 +4,7 @@
 // subset (R74 step 1): 12 words + 5 letters + 4 sentences.
 import { describe, expect, it } from 'vitest';
 import { CEC_LETTER_SENTENCES } from '../../src/english/content/cec-letter-sentences';
+import { CEC_MORE_LETTER_SENTENCES } from '../../src/english/content/cec-more-letter-sentences';
 import { CEC_REVIEW_SENTENCES } from '../../src/english/content/cec-review-sentences';
 import { LOOK_WORD_BANK } from '../../src/english/content/look/look-units';
 import { ENGLISH_PATTERN_SENTENCES } from '../../src/english/content/patterns';
@@ -118,7 +119,10 @@ describe('collectClipTexts', () => {
     const whatIsTexts = ENGLISH_PATTERN_SENTENCES['what-is'].map(
       (words, index) => `${index % 2 === 0 ? 'What is this?' : 'What is that?'} ${words.join(' ')}`,
     );
-    const letterTexts = Object.values(CEC_LETTER_SENTENCES).map((words) => words.join(' '));
+    const letterTexts = [
+      ...Object.values(CEC_LETTER_SENTENCES),
+      ...Object.values(CEC_MORE_LETTER_SENTENCES).flat(),
+    ].map((words) => words.join(' '));
     const reviewTexts = Object.values(CEC_REVIEW_SENTENCES).flatMap((bank) =>
       bank.map((words) => words.join(' ')),
     );

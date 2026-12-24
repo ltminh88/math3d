@@ -13,6 +13,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CEC_LETTER_SENTENCES } from '../../src/english/content/cec-letter-sentences';
+import { CEC_MORE_LETTER_SENTENCES } from '../../src/english/content/cec-more-letter-sentences';
 import { CEC_REVIEW_SENTENCES } from '../../src/english/content/cec-review-sentences';
 import { LOOK_PATTERN_SENTENCES } from '../../src/english/content/look/look-patterns';
 import {
@@ -86,7 +87,10 @@ export function collectClipTexts(): ClipText[] {
   // own text, joined bare like every other CEC sentence. The speaker
   // punctuates them at run time ("How many cats?"), and the lookup falls
   // back to the bare key (see emitAudioMap), so no punctuated key is needed.
-  for (const words of Object.values(CEC_LETTER_SENTENCES)) {
+  for (const words of [
+    ...Object.values(CEC_LETTER_SENTENCES),
+    ...Object.values(CEC_MORE_LETTER_SENTENCES).flat(),
+  ]) {
     const text = words.join(' ');
     texts.push({ text, kind: 'sentence', seed: seed.has(text) });
   }
