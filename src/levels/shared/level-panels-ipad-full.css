@@ -106,7 +106,7 @@
     }
     /* Four times of day one under another left no room: the clock paid for a hint and a remark, and
        the answers rose under the finger. Two to a row leave the clock its size. */
-    & .market-card .kit-choices--long button {
+    &:has(> .market-scene > svg.dialog-scene--clock) .kit-choices--long button {
       flex: 1 1 calc(50% - 5px);
       min-width: max-content;
       padding-inline: 6px;
