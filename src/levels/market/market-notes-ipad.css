@@ -50,7 +50,7 @@
 /* iPads do not show the keyboard line, so the notes start beside the question
    instead of below an empty row. */
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
-    min-height: 640px
+    min-height: 620px
   ),
   (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
   .level-layer .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) {
@@ -60,6 +60,10 @@
       "scene feedback feedback"
       "scene hintbutton next"
       "scene hint hint";
+  }
+  /* A computer's window of that size does show it, as the last line. */
+  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) .market-keys {
+    grid-area: 6 / 1 / auto / -1;
   }
 }
 @media (min-width: 1000px) and (min-height: 800px) {

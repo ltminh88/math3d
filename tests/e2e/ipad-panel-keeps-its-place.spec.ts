@@ -1,6 +1,6 @@
-// iPads: while a child answers the pick-the-notes question the panel stays where it is, with the
-// notes beside the question. The question once stood in a column on the right until the answer was
-// right, and jumped to the bottom of the screen at that very moment.
+// iPads: the banknotes stand beside the question that asks to pick some of them, not below it, and
+// the panel keeps its sides while a child answers. A layout that asked for the answer buttons let
+// the panel jump from the right to the bottom of the screen the moment the answer was right.
 import { test } from '@playwright/test';
 import { startPlaying } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';

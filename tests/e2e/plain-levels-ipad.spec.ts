@@ -28,6 +28,10 @@ const GROUPS: Record<string, Array<[number, number]>> = {
     [1080, 735],
     [1180, 746],
   ],
+  'landscape tab bar': [
+    [1133, 637],
+    [1024, 661],
+  ],
   'portrait a': [
     [744, 1058],
     [810, 1006],

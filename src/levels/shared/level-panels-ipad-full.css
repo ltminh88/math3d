@@ -6,13 +6,6 @@
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
     min-height: 830px
   ) {
-  .garden-keys,
-  .numberfort-keys,
-  .cave-keys,
-  .market-keys,
-  .workshop-keys {
-    display: none;
-  }
   .garden-panel .kit-pad,
   .numberfort-panel .kit-pad,
   .cave-panel .kit-pad,
@@ -21,31 +14,6 @@
     grid-template-columns: repeat(6, minmax(44px, 1fr));
     max-width: none;
   }
-  /* Answers stand in pairs where the words are all there is. Beside a picture
-     (market, workshop) short answers share one row, and the picture has the
-     height of the second. */
-  .garden-panel .kit-choices,
-  .numberfort-panel .kit-choices,
-  .cave-panel .kit-choices {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .garden-panel .kit-choices--long,
-  .numberfort-panel .kit-choices--long,
-  .cave-panel .kit-choices--long {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .garden-panel .kit-choices--long button,
-  .numberfort-panel .kit-choices--long button,
-  .cave-panel .kit-choices--long button,
-  .market-panel .kit-choices--long button,
-  .workshop-panel .kit-choices--long button {
-    white-space: nowrap;
-  }
-  .cave-panel .kit-choices:has(> :nth-child(5)) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
   /* Four long choose-all sentences fit the column when their lines and
      padding stand closer. */
   .level-layer .cave-panel .kit-multi {
@@ -53,6 +21,7 @@
   }
   .level-layer .cave-panel .kit-multi .kit-multi__option {
     padding-block: 5px;
+    font-size: 18px;
     line-height: 1.2;
   }
   .workshop-panel .kit-step--done .kit-step__prompt,
@@ -62,6 +31,10 @@
   .cave-panel .kit-step--done .kit-step__prompt {
     display: inline;
     margin: 0;
+  }
+  /* A sentence as an answer may break, so its gap belongs to the question. */
+  .cave-panel .kit-step--done .kit-step__prompt {
+    margin-right: 0.35em;
   }
   .workshop-panel .kit-step--done .kit-step__answer,
   .garden-panel .kit-step--done .kit-step__answer,
@@ -136,10 +109,6 @@
       margin-top: 8px;
     }
   }
-  .cave-panel:has(.cave-hint:not([hidden])) .kit-multi__option,
-  .cave-panel:has(.feedback.success, .feedback.gentle) .kit-multi__option {
-    font-size: 18px;
-  }
   .field-tool {
     min-height: 45px;
   }
@@ -147,5 +116,14 @@
      the guide card stops before it. */
   .level-layer:has(.market-panel .kit-step--multi) .market-guide {
     width: calc(100% - 684px);
+  }
+}
+
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 800px
+  ) {
+  /* Setting a clock: this face leaves room for a hint and a remark, so it keeps its size. */
+  .market-panel .kit-clock-setter__face {
+    width: min(200px, calc(100dvh - 626px));
   }
 }

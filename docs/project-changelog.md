@@ -2,17 +2,23 @@
 
 ## 2026-12-24 — Questions fit iPads without scrolling
 
-- On iPads, upright and sideways, with Safari's bars or without, every question of the garden, cave,
-  market, number fort and workshop fits its panel in every state: asked, answered wrong, with all
-  hints open, solved. Some scrolled by up to 320 px. The picture now stands on the left and the
-  question on the right, and a picture gives back only the height that a hint or a remark needs.
+- On iPads of up to 11 inches, upright and sideways, with Safari's bars or without, every question
+  of the garden, cave, market, number fort and workshop fits its panel in every state: asked,
+  answered wrong, with all hints open, solved. Some scrolled by up to 320 px. On 13-inch iPads a
+  few still do. Where the panel lies along the bottom the picture stands on the left and the
+  question on the right.
+- A picture never grows when a hint or a remark appears; it gives height back only where that needs
+  the room. In the garden an upright iPad shrank a column sum to a third of its size as soon as a
+  hint opened; it keeps its size now.
+- Setting a clock: on low iPads the clock face stands beside its buttons.
+- Without a picture the answers to choose from share the whole row. They stood as small buttons at
+  its left end.
 - The panels of the garden and the number fort no longer cover the cards of the level, and the
   tiling board and the banknotes no longer cover what VLM says.
-- The banknote question stays where it is when the answer is right. Its panel used to jump from the
-  right side to the bottom of the screen.
+- The banknotes stand beside the question about them, not below it.
 - In the field the button to the next plot is in sight on low upright iPads, with a hint open, too.
 - The sticker book uses the width of an iPad. Most of its pages no longer scroll, and the longest
-  scroll by a third of what they did.
+  page scrolls between a third and two thirds less.
 - In the sticker book, the settings, the world map, the choice of the child and the English home
   screen no word is smaller than 13 px, and every button is at least 44 px high.
 
