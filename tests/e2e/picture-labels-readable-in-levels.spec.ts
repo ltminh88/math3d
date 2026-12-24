@@ -34,13 +34,13 @@ const CLEAN_MAX: Record<string, number> = {
   '360x640 meas-temperature-compare': 9.7,
   '360x640 num-place-value-10000': 8.6,
   '360x640 roman-clock-hour': 8.2,
-  '375x553 calendar-days-between': 6.8,
-  '375x553 calendar-weekday': 6.8,
-  '375x553 clock-elapsed-minutes': 6.0,
-  '375x553 clock-read-5min': 6.0,
-  '375x553 clock-read-hour-half': 6.0,
-  '375x553 clock-read-minute': 6.0,
-  '375x553 clock-sang-chieu-24h': 6.0,
+  '375x553 calendar-days-between': 8.0,
+  '375x553 calendar-weekday': 8.0,
+  '375x553 clock-elapsed-minutes': 7.2,
+  '375x553 clock-read-5min': 7.2,
+  '375x553 clock-read-hour-half': 7.2,
+  '375x553 clock-read-minute': 7.2,
+  '375x553 clock-sang-chieu-24h': 7.2,
   '375x553 meas-area-rect': 5.1,
   '375x553 meas-area-square': 8.2,
   '375x553 meas-ml': 8.5,
@@ -158,6 +158,11 @@ for (const level of STEP_CARD_LEVELS)
         const bySkill = new Map<string, Seen>();
         for (const state of states as ((typeof states)[number] &
           ReturnType<typeof measurePictureLabelsInPage>)[]) {
+          // The market's clock and calendar grow only into free room: no hint makes the sheet scroll.
+          if (level === 'market' && height > width && state.scrollY > 1)
+            wrong.push(
+              `${lang} ${width}x${height} ${state.label} ${state.state}: scrolls ${state.scrollY}px`,
+            );
           if (!state.picText) continue;
           const skill = state.label.split(' t')[0] ?? state.label;
           const faults =

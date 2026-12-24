@@ -105,11 +105,17 @@ function renderCircle(scene: Circle): SVGElement {
   }
   for (const p of scene.points) {
     const [px, py] = at.get(p.label) as readonly [number, number];
-    const [lx, ly] = p.angleDeg === null ? centreAt : polar(cx, cy, r + 18, p.angleDeg);
-    svg.append(
-      svgEl('circle', { cx: px, cy: py, r: 4, class: 'ds-point' }),
-      dsLabel(lx, ly, p.label),
-    );
+    svg.append(svgEl('circle', { cx: px, cy: py, r: 4, class: 'ds-point' }));
+    if (p.angleDeg === null) {
+      svg.append(dsLabel(...centreAt, p.label));
+      continue;
+    }
+    const [lx, ly] = polar(cx, cy, r + 18, p.angleDeg);
+    const letter = dsLabel(lx, ly, p.label, 'middle', 'ds-rim-letter');
+    // The way out from the centre, for the sheet: letters grown for a small screen move off the line.
+    const [nx, ny] = polar(0, 0, 1, p.angleDeg);
+    letter.setAttribute('style', `--nx:${nx.toFixed(3)};--ny:${ny.toFixed(3)}`);
+    svg.append(letter);
   }
   return svg;
 }
