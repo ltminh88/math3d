@@ -4,7 +4,7 @@
 [plan.md](plan.md) · `plans/261206-1000-question-bank-plus-50-percent/english-content-pr-recipe.md` · cần phase 1
 
 ## Overview
-Ưu tiên vừa. Trạng thái: pending. LOOK là cuốn cần câu nhất: mỗi câu mẫu dùng được ở ba dạng (xếp từ, điền từ, nghe chọn
+Ưu tiên vừa. Trạng thái: in-progress. LOOK là cuốn cần câu nhất: mỗi câu mẫu dùng được ở ba dạng (xếp từ, điền từ, nghe chọn
 câu) và ở các chặng sau.
 
 ## Requirements

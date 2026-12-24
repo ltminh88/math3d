@@ -4,7 +4,7 @@
 [plan.md](plan.md) · [bảng đo](reports/measure-per-stage-2026-12-24.md) · [test cũ phải sửa](tests-to-edit.md)
 
 ## Overview
-Ưu tiên cao nhất. Trạng thái: in-progress. Chỉ đổi mã, chưa viết câu nào, mà bé đã gặp nhiều câu khác nhau gấp 1,6 lần.
+Ưu tiên cao nhất. Trạng thái: done (24/12). Chỉ đổi mã, chưa viết câu nào, mà bé đã gặp nhiều câu khác nhau gấp 1,6 lần.
 
 ## Key Insights
 - `src/ui/english/english-run-round.ts` hỏi `pickPackItem` trước; có câu sách vừa ô là dùng, dù bé đã gặp. Câu tự viết
@@ -42,7 +42,7 @@
 - [x] Nhớ 72 câu
 - [x] Máy đo có gói: [kết quả](reports/phase-01-measure-with-packs.md)
 - [x] Bộ nhớ đệm tiếng đọc
-- [ ] Soát độc lập, CI, gộp
+- [x] Soát độc lập, CI, gộp
 
 ## Success Criteria
 Bảng đo trùng cột "Luật + nhớ" (sai số ≤ 3%). Extra: câu tự viết hiện ra trên 0% ở mọi chặng có câu tự viết.
