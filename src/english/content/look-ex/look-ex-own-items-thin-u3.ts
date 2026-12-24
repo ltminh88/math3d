@@ -9,7 +9,7 @@ import type { LookExOwnEntry } from './look-ex-own-item-types';
 const U3_PATTERN: EnglishSkillId = 'en-look-u3-pattern';
 
 export const LOOK_EX_OWN_ITEMS_THIN_U3: readonly LookExOwnEntry[] = [
-  builder(12, 'We need a farmer.', 'farmer'),
+  builder(12, 'We like the farmer.', 'farmer'),
   builder(12, 'We see the cook.', 'cook'),
   builder(12, 'We love the singer.', 'singer'),
   builder(12, 'We love our nurse.', 'nurse'),
@@ -56,7 +56,7 @@ export const LOOK_EX_OWN_ITEMS_THIN_U3: readonly LookExOwnEntry[] = [
   builder(13, 'I help the woman.', 'woman'),
   builder(13, 'We find the dinosaur.', 'dinosaur'),
   fill(13, U3_PATTERN, ['She', 'is', 'a', 'teacher'], ['teacher', 'boy', 'ball']),
-  fill(13, U3_PATTERN, ['I', 'sit', 'with', 'the', 'doctor'], ['doctor', 'girl', 'book']),
+  fill(13, U3_PATTERN, ['I', 'go', 'to', 'the', 'doctor'], ['doctor', 'girl', 'book']),
   fill(13, U3_PATTERN, ['He', 'is', 'a', 'farmer'], ['farmer', 'girl', 'ball']),
   fill(13, U3_PATTERN, ['We', 'look', 'at', 'the', 'cook'], ['cook', 'boy', 'book']),
   fill(13, U3_PATTERN, ['She', 'is', 'a', 'singer'], ['singer', 'boy', 'book']),
@@ -104,7 +104,7 @@ export const LOOK_EX_OWN_ITEMS_THIN_U3: readonly LookExOwnEntry[] = [
   fill(14, U3_PATTERN, ['The', 'book', 'is', 'for', 'the', 'girl'], ['girl', 'boy', 'man']),
   fill(14, U3_PATTERN, ['The', 'cook', 'is', 'a', 'man'], ['man', 'woman', 'girl']),
   fill(14, U3_PATTERN, ['I', 'wave', 'to', 'the', 'woman'], ['woman', 'child', 'ball']),
-  fill(14, U3_PATTERN, ['We', 'play', 'with', 'the', 'child'], ['child', 'man', 'woman']),
+  fill(14, U3_PATTERN, ['The', 'kite', 'is', 'for', 'the', 'child'], ['child', 'man', 'woman']),
   fill(14, U3_PATTERN, ['She', 'is', 'a', 'nurse'], ['nurse', 'boy', 'man']),
   fill(14, U3_PATTERN, ['We', 'look', 'at', 'the', 'worker'], ['worker', 'girl', 'ball']),
   fill(14, U3_PATTERN, ['I', 'play', 'with', 'my', 'friend'], ['friend', 'robot', 'kite']),
@@ -119,7 +119,7 @@ export const LOOK_EX_OWN_ITEMS_THIN_U3: readonly LookExOwnEntry[] = [
   fill(14, U3_PATTERN, ['We', 'look', 'at', 'the', 'pilot'], ['pilot', 'woman', 'book']),
   fill(14, U3_PATTERN, ['We', 'look', 'at', 'the', 'museum'], ['museum', 'ball', 'book']),
   fill(14, U3_PATTERN, ['We', 'sit', 'with', 'the', 'teacher'], ['teacher', 'boy', 'kite']),
-  fill(14, U3_PATTERN, ['We', 'look', 'at', 'the', 'doctor'], ['doctor', 'boy', 'ball']),
+  fill(14, U3_PATTERN, ['We', 'like', 'our', 'doctor'], ['doctor', 'boy', 'ball']),
   fill(14, U3_PATTERN, ['We', 'wait', 'for', 'the', 'farmer'], ['farmer', 'boy', 'ball']),
   fill(14, U3_PATTERN, ['We', 'wait', 'for', 'the', 'cook'], ['cook', 'child', 'kite']),
   fill(14, U3_PATTERN, ['My', 'friend', 'is', 'a', 'singer'], ['singer', 'boy', 'ball']),

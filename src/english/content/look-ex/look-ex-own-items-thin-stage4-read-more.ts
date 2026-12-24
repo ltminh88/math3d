@@ -89,8 +89,8 @@ export const LOOK_EX_OWN_ITEMS_THIN_STAGE4_READ_MORE: readonly LookExOwnEntry[] 
   ),
   read(
     4,
-    ['I like my blue crayon.', 'I need a new notebook.'],
-    'What do I like?',
+    ['I need my blue crayon.', 'I like my new notebook.'],
+    'What do I need?',
     ['crayon', 'notebook', 'bag'],
     'crayon',
   ),
@@ -103,7 +103,7 @@ export const LOOK_EX_OWN_ITEMS_THIN_STAGE4_READ_MORE: readonly LookExOwnEntry[] 
   ),
   read(
     4,
-    ['I take my pencil.', 'We take our books.'],
+    ['I take my pencil.', 'My book is in my bag.'],
     'What do I take?',
     ['pencil', 'book', 'bag'],
     'pencil',

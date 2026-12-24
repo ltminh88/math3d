@@ -15,7 +15,7 @@ export const LOOK_READING_TEXTS_MORE_U7_U12: readonly LookReadingText[] = [
     unit: 7,
     lines: ['The market is near the park.', 'The park is big.', 'I like the market.'],
     questions: [
-      { prompt: 'What is near the park?', choices: ['market', 'school', 'sun'], answer: 'market' },
+      { prompt: 'What is near the park?', choices: ['market', 'school', 'bank'], answer: 'market' },
       { prompt: 'What do I like?', choices: ['market', 'park', 'zoo'], answer: 'market' },
     ],
   },
@@ -101,9 +101,9 @@ export const LOOK_READING_TEXTS_MORE_U7_U12: readonly LookReadingText[] = [
   },
   {
     unit: 12,
-    lines: ['Dad has a blue bike.', 'We are happy.'],
+    lines: ['Grandpa has a blue bike.', 'We are happy.'],
     questions: [
-      { prompt: 'Who has a blue bike?', choices: ['dad', 'mom', 'grandpa'], answer: 'dad' },
+      { prompt: 'Who has a blue bike?', choices: ['grandpa', 'dad', 'mom'], answer: 'grandpa' },
       { prompt: 'What color is the bike?', choices: ['blue', 'red', 'green'], answer: 'blue' },
     ],
   },
