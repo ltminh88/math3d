@@ -47,7 +47,7 @@
   transform: translate(calc(var(--grow) * 0.8), calc(var(--grow) * 0.8));
 }
 :is(.level-layer, #dialog-content) svg .ws-ruler-unit {
-  font-size: max(15px, min(var(--readable, 0px), 20px));
+  font-size: max(15px, min(var(--readable, 0px), 17px));
   transform: translate(calc(var(--grow) * -0.6), calc(var(--grow) * -2.6));
 }
 :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-item {
@@ -60,7 +60,7 @@
 }
 :is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-place-label {
   font-size: max(15px, min(var(--readable, 0px), 24px));
-  transform: translateX(calc((var(--col) - (var(--cols) - 1) / 2) * var(--grow) * 1.6));
+  transform: translateX(calc((var(--col) - (var(--cols) - 1) / 2) * var(--grow) * 2.2));
 }
 :is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-unit-label {
   transform: translate(var(--grow), calc(var(--grow) * -0.8));

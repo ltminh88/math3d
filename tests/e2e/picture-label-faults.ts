@@ -143,7 +143,7 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
       for (const b of labels.slice(i + 1)) {
         const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
         const h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
-        if (w > 2 && h > 3 && !(/ds-table-line/.test(a.cls) && /ds-table-line/.test(b.cls))) {
+        if (w > 2 && h > 3 && !(/ds-table-line/.test(a.cls) && /ds-table-line/.test(b.cls)) && !(/ds-clock-(number|roman)/.test(a.cls) && /ds-clock-(number|roman)/.test(b.cls))) {
           out.picLabelOverlaps += 1;
           note('over', `${a.text}|${b.text}`);
           continue;

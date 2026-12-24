@@ -88,7 +88,14 @@
   }
 }
 
-/* A solid's three measures share one cell with its letter. */
-:is(.level-layer, #dialog-content) svg.dialog-scene--solids .ds-solid-dim {
-  font-size: max(15px, min(var(--readable, 0px), 20px));
+/* A solid's three measures share one cell with its letter: each pushes
+   away from the box as it grows. */
+:is(.level-layer, #dialog-content) svg.dialog-scene--solids .ds-solid-dim--w {
+  transform: translateY(calc(var(--grow) * 0.5));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--solids .ds-solid-dim--h {
+  transform: translateX(calc(var(--grow) * -0.5));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--solids .ds-solid-dim--d {
+  transform: translateX(calc(var(--grow) * 0.5));
 }
