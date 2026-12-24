@@ -1,5 +1,13 @@
 # Project changelog
 
+## 2026-12-24 — The Valley's question stands beside the board on low iPads and laptops
+
+- On an iPad held sideways in Safari, and on a laptop, the question lay across the bottom and left
+  the stone board a low strip. It stands beside the board now, as on full-height iPads, so the
+  shapes are between a third and a half larger.
+- A hint no longer moves or shrinks the board there.
+- Answers of a letter or a number share the row. They stood as small squares at its left end.
+
 ## 2026-12-24 — Questions fit iPads without scrolling
 
 - On iPads of up to 11 inches, upright and sideways, with Safari's bars or without, every question

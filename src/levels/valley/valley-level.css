@@ -104,6 +104,11 @@
   flex: 1 1 calc(25% - 10px);
   text-align: center;
 }
+/* Answers of a letter or a number share the row; they stood as small squares at its left end. */
+.valley-card .kit-choices:not(.kit-choices--long) button {
+  flex: 1 1 48px;
+  min-width: max-content;
+}
 .valley-card .kit-multi__option[aria-pressed="true"],
 .valley-card .kit-multi__done:not(:disabled) {
   background: #ffe9a8;
