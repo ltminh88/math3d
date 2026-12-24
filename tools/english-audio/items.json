@@ -1715,7 +1715,7 @@
     "seed": false
   },
   {
-    "text": "I have a bus",
+    "text": "I have a robot",
     "kind": "sentence",
     "seed": false
   },
@@ -1770,7 +1770,7 @@
     "seed": false
   },
   {
-    "text": "I can eat cake",
+    "text": "I can swim",
     "kind": "sentence",
     "seed": false
   },
@@ -1785,7 +1785,7 @@
     "seed": false
   },
   {
-    "text": "I can eat an egg",
+    "text": "I can sing",
     "kind": "sentence",
     "seed": false
   },
@@ -1805,12 +1805,12 @@
     "seed": false
   },
   {
-    "text": "I can eat bread",
+    "text": "I can run",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I can draw a bird",
+    "text": "I can play tennis",
     "kind": "sentence",
     "seed": false
   },
@@ -2330,7 +2330,7 @@
     "seed": false
   },
   {
-    "text": "The cat likes cookies",
+    "text": "I like cookies",
     "kind": "sentence",
     "seed": false
   },
@@ -2350,7 +2350,7 @@
     "seed": false
   },
   {
-    "text": "I like envelopes",
+    "text": "I like elephants",
     "kind": "sentence",
     "seed": false
   },
@@ -2390,7 +2390,7 @@
     "seed": false
   },
   {
-    "text": "The iguana likes ice",
+    "text": "I like islands",
     "kind": "sentence",
     "seed": false
   },
@@ -2440,7 +2440,7 @@
     "seed": false
   },
   {
-    "text": "The ninja likes naps",
+    "text": "I like naps",
     "kind": "sentence",
     "seed": false
   },
@@ -2460,27 +2460,27 @@
     "seed": false
   },
   {
-    "text": "The panda likes popcorn",
+    "text": "The pirate likes pizza",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "The queen likes quail",
+    "text": "The queen likes quiet",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I like quilts",
+    "text": "I like quails",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "The rabbit likes rainbows",
+    "text": "I like rainbows",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "The robot likes rice",
+    "text": "I like robots",
     "kind": "sentence",
     "seed": false
   },
@@ -2495,7 +2495,7 @@
     "seed": false
   },
   {
-    "text": "The turtle likes tennis",
+    "text": "I like turtles",
     "kind": "sentence",
     "seed": false
   },
@@ -2505,7 +2505,7 @@
     "seed": false
   },
   {
-    "text": "The uncle likes uniforms",
+    "text": "I like unicorns",
     "kind": "sentence",
     "seed": false
   },
@@ -2535,7 +2535,7 @@
     "seed": false
   },
   {
-    "text": "I like x-rays",
+    "text": "I like saxophones",
     "kind": "sentence",
     "seed": false
   },

@@ -17,7 +17,7 @@ export const CEC_MORE_LETTER_SENTENCES: Readonly<Record<string, readonly (readon
   ],
   c: [
     ['The', 'cow', 'likes', 'carrots'],
-    ['The', 'cat', 'likes', 'cookies'],
+    ['I', 'like', 'cookies'],
   ],
   d: [
     ['The', 'dog', 'likes', 'dolls'],
@@ -25,7 +25,7 @@ export const CEC_MORE_LETTER_SENTENCES: Readonly<Record<string, readonly (readon
   ],
   e: [
     ['I', 'like', 'eggs'],
-    ['I', 'like', 'envelopes'],
+    ['I', 'like', 'elephants'],
   ],
   f: [
     ['The', 'fox', 'likes', 'fish'],
@@ -41,7 +41,7 @@ export const CEC_MORE_LETTER_SENTENCES: Readonly<Record<string, readonly (readon
   ],
   i: [
     ['I', 'like', 'igloos'],
-    ['The', 'iguana', 'likes', 'ice'],
+    ['I', 'like', 'islands'],
   ],
   j: [
     ['I', 'like', 'juice'],
@@ -61,7 +61,7 @@ export const CEC_MORE_LETTER_SENTENCES: Readonly<Record<string, readonly (readon
   ],
   n: [
     ['The', 'ninja', 'likes', 'noodles'],
-    ['The', 'ninja', 'likes', 'naps'],
+    ['I', 'like', 'naps'],
   ],
   o: [
     ['I', 'like', 'olives'],
@@ -69,26 +69,26 @@ export const CEC_MORE_LETTER_SENTENCES: Readonly<Record<string, readonly (readon
   ],
   p: [
     ['The', 'pig', 'likes', 'pears'],
-    ['The', 'panda', 'likes', 'popcorn'],
+    ['The', 'pirate', 'likes', 'pizza'],
   ],
   q: [
-    ['The', 'queen', 'likes', 'quail'],
-    ['I', 'like', 'quilts'],
+    ['The', 'queen', 'likes', 'quiet'],
+    ['I', 'like', 'quails'],
   ],
   r: [
-    ['The', 'rabbit', 'likes', 'rainbows'],
-    ['The', 'robot', 'likes', 'rice'],
+    ['I', 'like', 'rainbows'],
+    ['I', 'like', 'robots'],
   ],
   s: [
     ['I', 'like', 'stars'],
     ['I', 'like', 'socks'],
   ],
   t: [
-    ['The', 'turtle', 'likes', 'tennis'],
+    ['I', 'like', 'turtles'],
     ['I', 'like', 'trains'],
   ],
   u: [
-    ['The', 'uncle', 'likes', 'uniforms'],
+    ['I', 'like', 'unicorns'],
     ['I', 'like', 'unicycles'],
   ],
   v: [
@@ -100,7 +100,7 @@ export const CEC_MORE_LETTER_SENTENCES: Readonly<Record<string, readonly (readon
     ['I', 'like', 'whales'],
   ],
   x: [
-    ['I', 'like', 'x-rays'],
+    ['I', 'like', 'saxophones'],
     ['I', 'like', 'taxis'],
   ],
   y: [
