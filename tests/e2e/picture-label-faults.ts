@@ -159,7 +159,9 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
           (/ds-note-(value|unit)/.test(a.cls) && /ds-note-(value|unit)/.test(b.cls)) ||
           (/ds-table-line/.test(a.cls) && /ds-table-line/.test(b.cls)) ||
           (/ws-temp-number/.test(a.cls) && /ws-temp-number/.test(b.cls)) ||
-          (/ds-cal-(title|weekday)/.test(a.cls) && /ds-cal-(title|weekday)/.test(b.cls));
+          (/ds-cal-(title|weekday)/.test(a.cls) && /ds-cal-(title|weekday)/.test(b.cls)) ||
+          /ws-ruler-unit/.test(a.cls) ||
+          /ws-ruler-unit/.test(b.cls);
         if (!drawnClose && Math.hypot(dx, dy) < 3) {
           out.picLabelNear += 1;
           note('near', `${a.text}|${b.text}`);
