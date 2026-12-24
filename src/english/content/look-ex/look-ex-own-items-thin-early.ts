@@ -35,6 +35,6 @@ export const LOOK_EX_OWN_ITEMS_THIN_EARLY: readonly LookExOwnEntry[] = [
   fill(1, STARTER_PATTERN, ['I', 'like', 'pink'], ['pink', 'black', 'white']),
   fill(1, STARTER_PATTERN, ['I', 'see', 'three'], ['three', 'five', 'eight']),
   fill(1, STARTER_PATTERN, ['This', 'is', 'seven'], ['seven', 'two', 'nine']),
-  fill(1, STARTER_PATTERN, ['I', 'like', 'ten'], ['ten', 'four', 'six']),
-  fill(1, STARTER_PATTERN, ['We', 'have', 'four'], ['four', 'one', 'five']),
+  fill(1, STARTER_PATTERN, ['This', 'is', 'ten'], ['ten', 'four', 'six']),
+  fill(1, STARTER_PATTERN, ['I', 'see', 'four'], ['four', 'one', 'five']),
 ];
