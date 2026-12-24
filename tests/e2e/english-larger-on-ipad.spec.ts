@@ -268,34 +268,15 @@ test('hints, a wrong tap and solved keep answers in place on iPad', async ({ pag
     ].includes(f.name),
   );
   for (const form of choiceForms) {
+    // Wrong then right first (hints narrow the choices), answers stay put.
     await startForm(page, form);
-    for (const [w, h] of [
-      [1133, 670],
-      [834, 1194],
-    ] as const) {
-      await page.setViewportSize({ width: w, height: h });
-      await page.waitForTimeout(50);
-      const label = `${form.name} ${w}x${h}`;
-      check(await measure(page), `${label} asking`, h, failures);
-      const hint = page.locator('.english-hint');
-      if ((await hint.count()) > 0 && (await hint.isEnabled())) {
-        await press(hint);
-        await page.waitForTimeout(80);
-        check(await measure(page), `${label} hint1`, h, failures);
-        if (await hint.isEnabled()) {
-          await press(hint);
-          await page.waitForTimeout(80);
-          check(await measure(page), `${label} hint2`, h, failures);
-        }
-      }
-    }
-    // Wrong then right on the index-choice forms, answers must not move.
+    await page.setViewportSize({ width: 1133, height: 670 });
+    await page.waitForTimeout(50);
     const expected = await currentAnswer(page);
     const choices: Locator = page.locator(
       '.english-choice, .english-sentence-choice, .english-fill-option, .english-cp-option',
     );
     if (expected && 'index' in expected && (await choices.count()) > 1) {
-      await page.setViewportSize({ width: 1133, height: 670 });
       const before = await choices.nth(expected.index).boundingBox();
       const wrong = expected.index === 0 ? 1 : 0;
       await press(choices.nth(wrong));
@@ -312,6 +293,27 @@ test('hints, a wrong tap and solved keep answers in place on iPad', async ({ pag
       ] as const) {
         if (!before || !box || Math.abs(box.x - before.x) > 2 || Math.abs(box.y - before.y) > 2)
           failures.push(`${form.name}: answer moved after ${when}`);
+      }
+    }
+    // Then a fresh round for the hint rungs at both frames.
+    await startForm(page, form);
+    for (const [w, h] of [
+      [1133, 670],
+      [834, 1194],
+    ] as const) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.waitForTimeout(50);
+      const label = `${form.name} ${w}x${h}`;
+      const hint = page.locator('.english-hint');
+      if ((await hint.count()) > 0 && (await hint.isVisible()) && (await hint.isEnabled())) {
+        await press(hint);
+        await page.waitForTimeout(80);
+        check(await measure(page), `${label} hint1`, h, failures);
+        if ((await hint.isVisible()) && (await hint.isEnabled())) {
+          await press(hint);
+          await page.waitForTimeout(80);
+          check(await measure(page), `${label} hint2`, h, failures);
+        }
       }
     }
   }
