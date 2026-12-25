@@ -22,6 +22,7 @@ import './english-run-low-sideways-number-pictures.css';
 import './english-run-low-sideways-number-board.css';
 import './english-run-low-sideways-cue-row.css';
 import './english-letters-on-small-phones.css';
+import './english-long-words-in-buttons.css';
 import './read-answer-picture-fill-compact.css';
 import './read-answer-low-sideways.css';
 import './english-ipad-panel.css';
