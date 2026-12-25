@@ -1,5 +1,12 @@
 # Project changelog
 
+## 2026-12-26 — On an iPad a hint leaves the number keys where they are
+
+- Column sums (garden, number fort), the notes to pick at the market and the board of tiles in the
+  workshop: opening a hint or answering wrong pushed the keys up by 40 to 80 px, a whole row, just
+  when a child was about to tap again. The hint opens above the keys now and the remark stands
+  beside the hint button, as in the other questions. The pictures are as large as before.
+
 ## 2026-12-26 — A double tap that opens or leaves a screen counts once
 
 - A double tap on the cross that leaves a level loaded the whole game again: its second tap landed
