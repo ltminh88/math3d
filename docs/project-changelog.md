@@ -7,6 +7,17 @@
   when a child was about to tap again. The hint opens above the keys now and the remark stands
   beside the hint button, as in the other questions. The pictures are as large as before.
 
+## 2026-12-26 — The daily practice fits the lowest phones
+
+- With Safari's bars showing, a phone held sideways is 325 to 359 px high. A maths question answered
+  wrong with a hint open pushed the last row of number keys under the remark there, and out of the
+  dialog on the smallest iPhone held upright. Every key stays in sight now, and the close button no
+  longer lies on the question.
+- The English questions of the daily practice show the meaning, the remark and "Next" together on
+  the same phones. They had to be scrolled once they were answered.
+- After the last miss of an English question the answer, its meaning and "Next" fit phones 640 to
+  700 px wide held sideways.
+
 ## 2026-12-26 — A double tap that opens or leaves a screen counts once
 
 - A double tap on the cross that leaves a level loaded the whole game again: its second tap landed
