@@ -56,8 +56,9 @@ export function createChoiceButtons(
       pair.append(...row);
       element.appendChild(pair);
     }
-    if (choices.some((choice) => choice.label.length > HALF_ROW_LABEL))
-      element.className += ' kit-choices--sentences';
+    const longest = Math.max(...choices.map((choice) => choice.label.length));
+    if (longest > HALF_ROW_LABEL) element.className += ' kit-choices--sentences';
+    else if (!long && longest > SHORT_LABEL) element.className += ' kit-choices--some-long';
   } else {
     element.append(...buttons);
   }

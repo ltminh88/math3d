@@ -1,5 +1,6 @@
 // An expression of seventeen characters still stands two to a row; a sentence
-// answer longer than that takes the whole row.
+// answer longer than that takes the whole row. Where a long answer stands beside a short
+// one, the set says so: in a narrow column that pair needs two rows.
 import { describe, expect, it } from 'vitest';
 import { createChoiceButtons } from './choice-buttons';
 
@@ -52,5 +53,13 @@ describe('sentence answers', () => {
         '14 nhóm, còn thừa 11',
       ]),
     ).toContain('sentences');
+  });
+
+  it('says when only some of four answers are long', () => {
+    const some = (labels: string[]) => classOf(labels).includes('kit-choices--some-long');
+    expect(some(['một trăm sáu mươi', 'sáu mươi', 'một trăm', 'một trăm năm mươi'])).toBe(true);
+    expect(some(['thứ Ba', 'thứ Năm', 'thứ Tư', 'Chủ nhật'])).toBe(false);
+    expect(some(['7 giờ 25 phút', '7 giờ 5 phút', '5 giờ 35 phút', '8 giờ 25 phút'])).toBe(false);
+    expect(some(['15 nhóm, còn thừa 5', '16', '14', '13'])).toBe(false);
   });
 });

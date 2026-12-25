@@ -4,7 +4,8 @@
    they take one row of four or two by two, never three and one; no button gets narrower than its
    words. On iPads the panel sheets lay them out already, so those widths are left alone, and so
    does a phone held sideways (math-panel-landscape-sizes.css): in its grid of two columns a pair
-   would stand in one of them, and "19:00" ran over the edge of a button 45 px wide. */
+   would stand in one of them, and "19:00" ran over the edge of a button 45 px wide. The garden lays
+   its own out (garden-level.css); only its long answers are here, at the end. */
 @media (max-width: 700px) and (min-height: 521px), (min-width: 1250px) {
   :is(.cave-panel, .market-panel, .numberfort-panel) .kit-choices {
     & button {
@@ -24,12 +25,13 @@
   }
 }
 
-/* Answers of more than nine letters on an upright phone, and in the column 400 px wide at the right of
-   a tall computer screen: each pair has a row, and stands in two where its words need more. Two by two
-   ("7 giờ 25 phút") they leave the clock they are about its room; four rows of them took it. */
+/* Answers of more than nine letters, or some of them, on an upright phone and in the column 400 px wide
+   at the right of a tall computer screen: each pair has a row, and stands in two where its words need
+   more. Two by two ("7 giờ 25 phút") they leave the clock they are about its room; four rows took it. */
 @media (max-width: 700px) and (min-height: 521px), (min-width: 1250px) and (min-height: 800px) {
   :is(.cave-panel, .market-panel, .numberfort-panel) .kit-choices {
-    &:is(.kit-choices--long, .kit-choices--sentences) > .kit-choices__pair {
+    &:is(.kit-choices--long, .kit-choices--some-long, .kit-choices--sentences)
+      > .kit-choices__pair {
       flex-basis: 100%;
       flex-wrap: wrap;
     }
