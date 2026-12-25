@@ -2,18 +2,35 @@
    the child taps on, is in math-panel-landscape.css. Text and targets keep their sizes, the rows
    give up their spare margins. */
 @media (max-height: 520px) and (max-width: 1000px) {
-  /* What is said about the question on the left, the card and the turn buttons on the right. The
-     card and the remark both span the one row that stretches (0.001fr), so neither column pushes
-     the other one down. */
-  .level-layer .valley-panel {
-    grid-template-rows: auto auto minmax(min-content, 0.001fr) auto 1fr auto;
-    grid-template-areas: "title card" "hint card" "feedback card" "feedback tools" ". ." "next next";
+  /* What is said about the question on the left, under it the story, the hint and turn buttons,
+     then the hint and the remark; the answers on the right. The panel ends where its words end:
+     docked to the bottom it stood half empty under a board action, and its left half stood empty
+     under the prompt while the tools waited under the answers. The answers and the remark both
+     span the one row that stretches (0.001fr), so neither column pushes the other one down. */
+  .level-layer .valley-panel.valley-panel {
+    bottom: auto;
+    max-height: calc(100% - 72px);
+    grid-template-rows: repeat(4, auto) minmax(min-content, 0.001fr) auto;
+    grid-template-areas:
+      "title card" "story card" "tools card" "hint card" "feedback card"
+      "next next";
+  }
+  .level-layer .valley-panel :is(.valley-card, .kit-step-card) {
+    display: contents;
+  }
+  .level-layer .valley-panel .kit-step-card__story {
+    grid-area: story;
+    margin: 0 0 4px;
+  }
+  .level-layer .valley-panel .kit-step-card__steps {
+    grid-area: card;
+    align-self: start;
   }
   /* While the child still taps on the board there is no card: the words take the whole width. */
   .level-layer .valley-panel:has(> .valley-story:not([hidden])) {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
-    grid-template-areas: "title" "story" "hint" "feedback" "tools" "next";
+    grid-template-areas: "title" "story" "tools" "hint" "feedback" "next";
   }
   .level-layer .valley-panel:has(> .valley-story:not([hidden])) > .valley-card {
     display: none;
@@ -28,6 +45,7 @@
   }
   .level-layer .valley-tools {
     grid-area: tools;
+    flex-wrap: wrap;
   }
   /* A solved round needs neither a hint nor another look from the side. */
   .level-layer .valley-panel.answered > :is(.valley-tools, .hint-area) {
@@ -50,6 +68,13 @@
   .level-layer .valley-panel .valley-next {
     margin-top: 4px;
   }
+  /* The round card in one row: wrapped onto two it stood 55 px tall at the board's lower left
+     and covered the bottom figures and the front length of the lower blocks. */
+  .level-layer .valley-progress.valley-progress {
+    max-width: none;
+    flex-wrap: nowrap;
+    padding: 6px 10px;
+  }
 }
 
 /* The smallest phones: beside the board the panel is 415 px wide, six keys in a row left the other
@@ -57,22 +82,119 @@
 @media (max-height: 520px) and (max-width: 700px) {
   .level-layer .valley-panel {
     grid-template-columns: minmax(0, 1fr) 200px;
-    grid-template-rows: repeat(3, auto) minmax(min-content, 0.001fr) auto 1fr auto;
-    grid-template-areas: "title card" "story card" "hint card" "feedback card" "feedback tools" ". ." "next next";
-  }
-  .level-layer .valley-panel :is(.valley-card, .kit-step-card) {
-    display: contents;
-  }
-  .level-layer .valley-panel .kit-step-card__story {
-    grid-area: story;
-    margin: 0 0 4px;
-  }
-  .level-layer .valley-panel .kit-step-card__steps {
-    grid-area: card;
-    align-self: start;
   }
   .level-layer .valley-panel .kit-step-card .kit-pad {
     grid-template-columns: repeat(4, minmax(44px, 1fr));
     gap: 4px;
+  }
+}
+
+/* The valley on a phone held sideways with Safari's bars (667x331, 693x320,
+   640x360, 812x325) and on the smallest sideways phone (568x320): a wrong
+   answer with a hint open still scrolled, on the smallest phone by hundreds of
+   pixels, where the words stood in a 76 px column. The panel takes some of the
+   board's width, the answer card is capped so the words keep a column of their
+   own, and the words stand closer; no text goes under 13 px and no button
+   under 44 px. */
+@media (max-height: 360px) and (max-width: 1000px) {
+  .level-layer .valley-panel.valley-panel {
+    top: 48px;
+    bottom: auto;
+    width: calc(100% - 220px);
+    max-height: calc(100% - 52px);
+    padding: 4px 10px;
+    column-gap: 10px;
+    grid-template-columns: minmax(0, 1fr) 216px;
+    grid-template-rows: repeat(4, auto) minmax(min-content, 0.001fr) auto;
+    grid-template-areas: "title card" "story card" "tools card" "hint feedback" ". card" "next next";
+    & :is(.valley-prompt, .question-intro) {
+      margin-bottom: 2px;
+      font-size: 15px;
+      line-height: 1.15;
+    }
+    & :is(.kit-step-card__story, .kit-step__prompt, .valley-story) {
+      margin-bottom: 2px;
+      font-size: 15px;
+      line-height: 1.15;
+    }
+    & .kit-pad__display {
+      min-height: 28px;
+      line-height: 28px;
+    }
+    & .hint-area {
+      padding: 4px 8px;
+      font-size: 13px;
+      line-height: 1.15;
+    }
+    & .feedback {
+      margin-top: 2px;
+      padding-block: 2px;
+      line-height: 1.15;
+    }
+    & .kit-step--done {
+      font-size: 13px;
+      line-height: 1.2;
+    }
+    & .valley-tools {
+      gap: 4px;
+    }
+    & .valley-turn {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+  .level-layer .valley-progress.valley-progress {
+    width: 152px;
+    max-width: 152px;
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+  .level-layer .valley-guide.valley-guide {
+    top: 4px;
+    padding-block: 2px;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+}
+
+/* 568 px wide: the board gives up more, or the words stand in a column too
+   narrow to read and the panel scrolls by hundreds of pixels. */
+@media (max-height: 360px) and (max-width: 600px) {
+  .level-layer .valley-panel.valley-panel {
+    top: 57px;
+    width: calc(100% - 164px);
+    grid-template-columns: minmax(0, 1fr) 208px;
+    &
+      :is(
+        .valley-prompt,
+        .question-intro,
+        .kit-step-card__story,
+        .kit-step__prompt,
+        .valley-story
+      ) {
+      font-size: 14px;
+      line-height: 1.1;
+    }
+    & :is(.hint-area, .feedback) {
+      line-height: 1.1;
+    }
+    & .kit-pad__display {
+      min-height: 24px;
+      line-height: 24px;
+    }
+  }
+  .level-layer .valley-progress.valley-progress {
+    width: 104px;
+    max-width: 104px;
+  }
+  .level-layer:has(.valley-panel.valley-panel) .level-leave {
+    max-width: 96px;
+    padding-inline: 6px;
+    font-size: 13px;
+    line-height: 1.15;
+  }
+  .level-layer .valley-guide.valley-guide {
+    left: 116px;
+    width: calc(100% - 128px);
   }
 }

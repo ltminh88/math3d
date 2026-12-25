@@ -166,25 +166,15 @@
     grid-template-areas: "title steps" "scene steps" "story steps" "story feedback" "hintbtn feedback" "hint hint" "next next";
   }
 
-  /* Beside the valley's wider boards the hint and turn buttons stand under the words, not under
-     the keys. */
+  /* Beside the valley's wider boards the words, the story and the tools stand in the left column
+     (valley-phone-landscape.css), the answers in a column of their own. */
   .level-layer .valley-panel:not(:has(> .valley-story:not([hidden]))) {
     grid-template-columns: minmax(0, 1fr) 288px;
-    grid-template-rows: repeat(3, auto) minmax(0, 1fr) auto auto;
-    grid-template-areas: "title card" "hint card" "feedback card" ". card" "tools card" "next next";
     & :is(.valley-tools, .valley-turns) {
       gap: 4px;
     }
     & .valley-hint-button {
       white-space: nowrap;
-    }
-    /* Under answers to choose from there is room for the remark. */
-    &:has(.kit-verdict, .kit-choices) {
-      grid-template-rows: repeat(2, auto) minmax(min-content, 1fr) auto auto;
-      grid-template-areas: "title card" "hint card" "tools card" "tools feedback" "next next";
-      & > .valley-tools {
-        align-self: end;
-      }
     }
   }
 }

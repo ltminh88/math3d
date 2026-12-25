@@ -181,3 +181,26 @@
     bottom: 100px;
   }
 }
+
+/* The narrowest sideways phones (640x360): the challenge panel scrolled 20 px with a
+   two-step word problem. The spare margins go; text and keys keep their sizes. */
+@media (max-height: 520px) and (max-width: 700px) {
+  .level-layer .reasoning-round {
+    padding-block: 4px;
+    & .kit-step-card__steps {
+      gap: 6px;
+    }
+    & :is(.kit-step__prompt, .kit-step__statement) {
+      margin-bottom: 4px;
+    }
+    & .kit-pad {
+      gap: 6px;
+    }
+    & .kit-pad__display {
+      min-height: 36px;
+    }
+    & :is(.reasoning-round__hint-area, .feedback, .reasoning-round__next) {
+      margin-top: 4px;
+    }
+  }
+}
