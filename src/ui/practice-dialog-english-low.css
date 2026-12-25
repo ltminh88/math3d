@@ -43,6 +43,13 @@
   }
 }
 
+/* Held upright a long first line reaches the corner of the close button: it starts below it. */
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 699px) {
+  #dialog-content:has(.english-widget) > #dialog-title {
+    margin-bottom: 8px;
+  }
+}
+
 /* A small iPhone under Safari's bars: the answers give the height of the meaning. */
 @media (max-width: 700px) and (min-height: 521px) and (max-height: 599px) {
   #dialog-content :is(.english-choice-grid, .english-pair-column) .kit-button {

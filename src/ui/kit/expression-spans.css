@@ -6,6 +6,11 @@
   max-width: 100%;
 }
 
+/* The last two words before a lone mark: the mark never stands alone. */
+.kit-expr--nowrap {
+  white-space: nowrap;
+}
+
 /* A number with its unit inside a longer sum: the line breaks at a sign, never in here. */
 .kit-expr .kit-expr {
   display: inline;
