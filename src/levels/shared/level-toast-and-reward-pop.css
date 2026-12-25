@@ -88,6 +88,11 @@
     top: calc(max(16px, env(safe-area-inset-top)) + 52px);
     left: max(12px, env(safe-area-inset-left));
   }
+  /* While the toast stands there, the pop floats above it: over the leave button, which still takes
+     every tap. */
+  body:has(#toast:not([hidden])):not(:has(.valley-guide)) .level-layer .reward-pop {
+    top: max(16px, env(safe-area-inset-top));
+  }
 }
 
 @media (min-width: 1200px) and (max-height: 760px) {

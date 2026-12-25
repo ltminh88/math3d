@@ -1,10 +1,14 @@
 // The daily-practice dialog, maths questions, on low sideways phones and
 // small upright ones: every skill, asking, wrong, wrong with every hint
 // open and wrong again — no key, answer or button is cut off, so the whole
-// question stands on one screen.
+// question stands on one screen, and a finger meets every key over its
+// whole height: a step that fits its box says nothing about a hint that
+// lies on that box.
 import { test } from '@playwright/test';
+import { type Reach, reachInPage } from './keys-a-finger-can-reach';
 import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
 import { questionStates } from './practice-question-states';
+import { walkPracticeQuestions } from './practice-question-walk';
 import { GRADE3_NAME, openAs } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN' });
@@ -51,6 +55,11 @@ for (const frame of FRAMES) {
         found.push(
           `${asks} ${s.name}: dialog scrolls ${s.dialog}px, step too tall ${s.stepTooTall}px, close button covers ${s.underClose}px of words (${bad.length}/${states.length} states)`,
         );
+      const reached = await walkPracticeQuestions<Reach>(page, asks, reachInPage.toString());
+      expect(reached.length, 'states reached for').toBeGreaterThan(200);
+      const hidden = reached.filter(({ covered }) => covered.length > 0);
+      for (const { name, covered } of hidden.slice(0, 8))
+        found.push(`${asks} ${name}: ${covered[0]} (${hidden.length}/${reached.length} states)`);
     }
     expect(found, found.join('\n')).toEqual([]);
   });
