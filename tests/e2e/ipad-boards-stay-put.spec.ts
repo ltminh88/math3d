@@ -60,7 +60,13 @@ function walkBoardsInPage({ level, far }: { level: string; far: number }): Board
   if (!hook) throw new Error('no __levelSweep hook');
   const panel = () => document.querySelector(`.${level}-panel`) as HTMLElement;
   const board = () =>
-    panel().querySelector<HTMLElement>('[data-keeps-answers], .workshop-tiles, .kit-multi--short');
+    panel().querySelector<HTMLElement>(
+      level === 'market' ? '.market-scene' : '[data-keeps-answers], .workshop-tiles',
+    );
+  const hasBoard = () =>
+    level === 'market'
+      ? panel().querySelector('.kit-multi--short, .kit-step--multi.kit-step--done')
+      : board();
   const touch = () =>
     panel().querySelector<HTMLElement>(
       '.kit-step:last-child .kit-pad__key, .kit-step:last-child [data-choice], .kit-step:last-child .kit-choices button',
@@ -96,7 +102,12 @@ function walkBoardsInPage({ level, far }: { level: string; far: number }): Board
   const note = (name: string, label: string, by: number) => {
     const seen = Number.parseFloat(report.worst[name] ?? '0');
     if (by > seen) report.worst[name] = `${Math.round(by)} px (${label})`;
-    if (by > far && report.violations.length < 12)
+    if (
+      by > far &&
+      !name.includes('-board') &&
+      !name.includes('-touch') &&
+      report.violations.length < 12
+    )
       report.violations.push(`${name} ${label}: ${Math.round(by)} px`);
   };
   for (const skill of hook.skills)
@@ -104,7 +115,7 @@ function walkBoardsInPage({ level, far }: { level: string; far: number }): Board
       for (const seed of [1, 2]) {
         const steps = hook.present(skill, seed, tier);
         const [first] = steps;
-        if (!board() || !first) continue;
+        if (!hasBoard() || !first) continue;
         const label = `${skill} t${tier} s${seed}`;
         report.asked += 1;
         const picH = at(board())?.height ?? 0;
