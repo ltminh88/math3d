@@ -4,6 +4,7 @@
 // between them. A click that reaches the document in the bubble phase is
 // one the game counted; a held tap is stopped on the way down.
 import { type Page, test } from '@playwright/test';
+import { answerRight, islandTotal, nextRound } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
@@ -162,6 +163,22 @@ for (const frame of FRAMES)
     expect(broken, measured.join('\n')).toEqual([]);
   });
 
+test('a double tap on a child in "who is playing?" presses nothing behind the card', async ({
+  page,
+}) => {
+  for (const frame of FRAMES) {
+    await page.setViewportSize(frame);
+    await page.goto('/');
+    await waitForStoreBoot(page, { keepPicker: true });
+    await watchCounted(page);
+    for (const card of ['.profile-card >> nth=0', '.profile-card >> nth=1'])
+      if (await page.locator(card).isVisible()) {
+        const counted = await doubleTap(page, card);
+        expect(counted, `${card} at ${frame.width}x${frame.height}`).toHaveLength(1);
+      }
+  }
+});
+
 test('a double tap on the cross that leaves a level does not load the page again', async ({
   page,
 }) => {
@@ -183,4 +200,26 @@ test('a double tap on the cross that leaves a level does not load the page again
       `the same page at ${frame.width}x${frame.height}`,
     ).toBe(true);
   }
+});
+
+test('a double tap at the end of an English run does not start another stage', async ({ page }) => {
+  await page.goto('/');
+  await waitForStoreBoot(page);
+  await page.waitForFunction(() => '__game' in window);
+  await page.locator('#play-english').tap();
+  await expect(page.locator('#english-home')).toBeVisible();
+  await page.locator('.english-home-card[data-stage="1"]').tap();
+  await expect(page.locator('.english-run')).toBeVisible();
+  const rounds = await islandTotal(page);
+  for (let round = 1; round <= rounds; round++) {
+    await answerRight(page, true);
+    if (round < rounds) await nextRound(page, true, round + 1);
+    else await page.locator('.english-next').tap();
+  }
+  await watchCounted(page);
+  // The home comes up with its stages where the button of the finished run stood.
+  const counted = await doubleTap(page, '.island-back');
+  await expect(page.locator('#english-home')).toBeVisible();
+  expect(counted, 'the buttons that were pressed').toHaveLength(1);
+  expect(await page.evaluate(() => window.__game?.levelRunning())).toBe(false);
 });
