@@ -129,8 +129,8 @@ function markWhatRests(screen: HTMLElement, tap: Tap): () => void {
  * way; a button that now says something else is a new button under the finger, and one marked
  * wrong has been answered with: a double tap on a wrong answer is one miss. A button that was
  * shown before counts at once too when somebody has only scrolled to it. A key (`detail` 0)
- * counts at once and holds nothing back. The tap that counts for nothing does not start the
- * wait again.
+ * counts at once, holds nothing back and ends the wait: a tap after it is a choice of its own.
+ * The tap that counts for nothing does not start the wait again.
  */
 export function restDoubleTaps(screen: HTMLElement): void {
   let last: Tap | null = null;
@@ -139,7 +139,11 @@ export function restDoubleTaps(screen: HTMLElement): void {
   screen.addEventListener(
     'click',
     (event: MouseEvent) => {
-      if (event.detail === 0) return;
+      if (event.detail === 0) {
+        wake();
+        last = null;
+        return;
+      }
       const button = (event.target as Element).closest?.('button') ?? null;
       if (!button) return;
       const { clientX: x, clientY: y, timeStamp: at } = event;
