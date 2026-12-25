@@ -62,7 +62,7 @@
   }
 }
 
-/* From 740 px on six keys stand in a row and leave the words a column of 156 px. The remark goes
+/* From 740 px on six keys stand in a row and leave the words a column under 180 px. The remark goes
    under both columns, where it needs one or two lines instead of four. */
 @media (max-height: 359px) and (min-width: 740px) and (max-width: 1000px) {
   .level-layer .valley-panel.valley-panel {

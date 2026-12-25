@@ -30,7 +30,7 @@ interface Frame {
   side?: number;
   below?: number;
   /** In English VLM's words take a third line there, and the valley's panel covers it. */
-  onlyVietnamese?: boolean;
+  thirdLineCovered?: boolean;
 }
 
 const FRAMES: readonly Frame[] = [
@@ -45,7 +45,7 @@ const FRAMES: readonly Frame[] = [
 
 /** Without Safari's bars the valley's panel is cut in two other columns, from 740 px on again. */
 const VALLEY_FRAMES: readonly Frame[] = [
-  ...FRAMES.map((frame) => ({ ...frame, onlyVietnamese: frame.width === 693 })),
+  ...FRAMES.map((frame) => ({ ...frame, thirdLineCovered: frame.width === 693 && !!frame.side })),
   { width: 720, height: 360, scroll: 1, picture: 90 },
   { width: 740, height: 360, scroll: 1, picture: 90 },
   { width: 812, height: 375, side: 53, below: 21, scroll: 1, picture: 90 },
@@ -57,7 +57,9 @@ function faultsOf(state: SweepRecord, frame: Frame): string[] {
   const found: string[] = [];
   if (state.scrollY > frame.scroll || state.scrollX > 1)
     found.push(`${state.scrollY}/${state.scrollX} px out of sight`);
-  if (state.overlaps) found.push(`parts on top of each other (${state.sample})`);
+  const thirdLine = state.overlaps === 1 && /valley-panel.*:valley-guide/.test(state.sample);
+  if (state.overlaps && !(frame.thirdLineCovered && thirdLine))
+    found.push(`parts on top of each other (${state.sample})`);
   if (state.clipped || state.covered) found.push(`cut or covered (${state.sample})`);
   if (state.escapedPictureParts)
     found.push(`picture contents outside their frame (${state.sample})`);
@@ -78,7 +80,6 @@ for (const level of ['garden', 'valley'] as const)
       const wrong: string[] = [];
       for (const frame of level === 'valley' ? VALLEY_FRAMES : FRAMES) {
         const { width, height, side = 0, below = 0 } = frame;
-        if (frame.onlyVietnamese && lang === 'en') continue;
         await page.setViewportSize({ width, height });
         await cdp.send('Emulation.setSafeAreaInsetsOverride', {
           insets: { left: side, right: side, bottom: below },

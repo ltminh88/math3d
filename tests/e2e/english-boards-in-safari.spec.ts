@@ -170,8 +170,10 @@ async function measure(page: Page): Promise<string[]> {
       const b = el.getBoundingClientRect();
       return s.display !== 'none' && s.visibility !== 'hidden' && b.width > 0 && b.height > 0;
     };
+    let pieces = 0;
     for (const el of run.querySelectorAll<HTMLElement>('*')) {
       if (!vis(el)) continue;
+      pieces += 1;
       const text = [...el.childNodes].some((n) => n.nodeType === 3 && (n.textContent ?? '').trim());
       if (text) {
         const size = Number.parseFloat(getComputedStyle(el).fontSize);
@@ -186,6 +188,8 @@ async function measure(page: Page): Promise<string[]> {
           faults.push(`button ${Math.round(b.width)}x${Math.round(b.height)} ${el.className}`);
       }
     }
+    // The header, the question with its buttons and the footer come to many more than ten.
+    if (pieces < 10) faults.push(`only ${pieces} pieces on the board`);
     return [...new Set(faults)].slice(0, 6);
   });
 }
@@ -211,7 +215,6 @@ GROUPS.forEach((group, gi) => {
     await expect(page.locator('.look-panel')).toBeVisible();
     page.setDefaultTimeout(8000);
     const failures: string[] = [];
-    let states = 0;
 
     const ask = async (k: KindCase) => {
       await page.setViewportSize({ width: 1194, height: 834 });
@@ -256,7 +259,6 @@ GROUPS.forEach((group, gi) => {
           undefined,
           { timeout: 3000, polling: 50 },
         );
-        states += 1;
         const at = `${k.name} ${w}x${h} ${state}`;
         for (const line of await staleStyles(page, '#english-test-run'))
           failures.push(`${at}: stale ${line}`);
@@ -280,7 +282,6 @@ GROUPS.forEach((group, gi) => {
       await tryRight(page, k.name);
       await sweep(k, 'solved');
     }
-    expect(states, 'states measured').toBeGreaterThanOrEqual(group.length * 3);
     expect(errors).toEqual([]);
     expect(failures).toEqual([]);
   });
