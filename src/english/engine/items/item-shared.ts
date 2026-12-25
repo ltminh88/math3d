@@ -2,9 +2,9 @@
 // pools and letter choices. Pattern sentences are in pattern-sentence-words.ts.
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
-import { picturesLookAlike } from '../../content/cec-look-alike-pictures';
 import { phonicsInitialPool, phonicsShortVowelPool } from '../../content/look/look-phonics';
 import { LOOK_SKILL_WORDS } from '../../content/look/look-units';
+import { picturesLookAlike } from '../../content/look-alike-pictures';
 import { contentStageOf } from '../../content/look-ex/look-ex-stage-table';
 import {
   lookWbBoardWords,
@@ -123,7 +123,7 @@ export function firstToldApart(
   const chosen: EnglishWord[] = [];
   const passedOver: EnglishWord[] = [];
   for (const word of words) {
-    const alike = [...taken, ...chosen].some((other) => picturesLookAlike(word.word, other.word));
+    const alike = [...taken, ...chosen].some((other) => picturesLookAlike(word, other));
     (alike ? passedOver : chosen).push(word);
   }
   return [...chosen, ...passedOver].slice(0, count);

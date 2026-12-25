@@ -77,7 +77,7 @@ export const LOOK_READING_TEXTS_MORE_U1_U6: readonly LookReadingText[] = [
   },
   {
     unit: 5,
-    lines: ['My doll has a small face.', 'My doll has black hair.', 'I like my doll.'],
+    lines: ['My doll has a small face.', 'Her hair is black.', 'I like my doll.'],
     questions: [
       { prompt: 'What is small?', choices: ['face', 'nose', 'hand'], answer: 'face' },
       { prompt: 'What color is the hair?', choices: ['black', 'brown', 'yellow'], answer: 'black' },
