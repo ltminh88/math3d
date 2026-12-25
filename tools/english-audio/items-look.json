@@ -14620,31 +14620,6 @@
     "seed": false
   },
   {
-    "text": "It's a bat.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "There's a bat.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "There are two bats.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "There are three bats.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "There are four bats.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
     "text": "It's a bear.",
     "kind": "sentence",
     "seed": false
@@ -14866,31 +14841,6 @@
   },
   {
     "text": "There are four lambs.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "It's a lion.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "There's a lion.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "There are two lions.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "There are three lions.",
-    "kind": "sentence",
-    "seed": false
-  },
-  {
-    "text": "There are four lions.",
     "kind": "sentence",
     "seed": false
   },
