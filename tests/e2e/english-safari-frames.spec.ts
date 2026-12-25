@@ -5,7 +5,8 @@
 // asking and solved at every frame, and at the tight frames also after
 // each hint rung and after a wrong try, in both UI languages. A solved
 // question shows the meanings of its words as well: on an iPad they once
-// lay over the remark and the buttons.
+// lay over the remark and the buttons. One question of each kind; the
+// longest readings: english-long-questions-on-low-phones.spec.ts.
 // Faults: scrolling, sideways overflow, text under 13 px, buttons under
 // 44 px, content outside the run, clipped words, tiny pictures.
 // Word-search and sentence-builder on a short phone landscape (and
@@ -15,6 +16,7 @@
 // are split into groups so each test stays well under four minutes.
 import { type Locator, type Page, test } from '@playwright/test';
 import { overlapFaults } from './english-overlap-measure';
+import { pinDraws } from './english-run-in-level-panel';
 import { answerRight } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { bootForWorkbook } from './look-wb-number-pictures-helpers';
@@ -44,10 +46,12 @@ const DEVICES: readonly Device[] = [
       [440, 956],
       [667, 331],
       [740, 360],
+      [800, 360],
       [812, 325],
       [844, 340],
+      [874, 352],
     ],
-    tight: new Set(['375x553', '667x331', '812x325', '844x340']),
+    tight: new Set(['375x553', '667x331', '800x360', '812x325', '844x340', '874x352']),
   },
   {
     name: 'iPads',
@@ -322,7 +326,7 @@ async function measure(page: Page): Promise<Measured> {
 /** A phone without a browser bar keeps the layout it has long had: cards of 64 px or more, for which
  *  the instruction (and on some boards the listen button) gives up its line. */
 const boardTakesTheCueLine = (name: string, h: number): boolean =>
-  h > 345 &&
+  h > 359 &&
   h <= 520 &&
   [
     'order-words',
@@ -347,6 +351,7 @@ for (const { device, lang } of RUNS) {
       const press = presser(info);
       const errors: string[] = [];
       page.on('pageerror', (e) => errors.push(String(e)));
+      await pinDraws(page);
       if (lang === 'en')
         await page.addInitScript(() =>
           localStorage.setItem('math3d.settings', JSON.stringify({ lang: 'en' })),
@@ -444,7 +449,12 @@ for (const { device, lang } of RUNS) {
             .catch(() => false))
         ) {
           await page.setViewportSize({ width: device.press[0], height: device.press[1] });
-          if (await tryWrong(page, k.name)) await sweep('wrong', true);
+          const remark = page.locator('#english-test-run .english-feedback');
+          const said = await remark.textContent();
+          if (await tryWrong(page, k.name)) {
+            expect(await remark.textContent(), `${k.name}: the wrong try was taken`).not.toBe(said);
+            await sweep('wrong', true);
+          }
           // Solve a fresh copy of the same seeded item: a wrong try can
           // leave selections toggled on some boards.
           await page.setViewportSize({ width: device.press[0], height: device.press[1] });
@@ -512,6 +522,16 @@ async function openValueCheck(page: Page, press: (t: Locator) => Promise<void>):
 
 const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+/** The first answer the child can still choose, leaving out the right one: a hint may have taken
+ *  one away. */
+async function firstLeft(answers: Locator, right = -1): Promise<Locator | null> {
+  const usable = await answers.evaluateAll((all) =>
+    all.map((b) => !(b as HTMLButtonElement).disabled),
+  );
+  const at = usable.findIndex((can, i) => can && i !== right);
+  return at < 0 ? null : answers.nth(at);
+}
+
 async function tryWrong(page: Page, name: string): Promise<boolean> {
   const exp = await currentAnswer(page);
   if (!exp) return false;
@@ -521,15 +541,22 @@ async function tryWrong(page: Page, name: string): Promise<boolean> {
     const choices = root.locator(
       '.english-choice-grid .english-choice, .english-cp-option, .english-vc-scene',
     );
-    if ((await choices.count()) < 2) return false;
-    await tap(choices.nth(exp.index === 0 ? 1 : 0));
+    const wrong = await firstLeft(choices, exp.index);
+    if (!wrong) return false;
+    await tap(wrong);
     const check = root.locator('.english-cp-check, .english-vc-check');
     if (await check.isVisible().catch(() => false)) await tap(check);
   } else if (exp.kind === 'true-false') {
     await tap(root.locator(`.english-tf-choice[data-tf="${!exp.value}"]`));
-  } else if (exp.kind === 'match-pairs' && exp.pairs.length >= 2) {
-    await tap(root.locator('.english-pair-word').filter({ hasText: exp.pairs[0]?.word }).first());
-    await tap(root.locator(`.english-pair-picture[aria-label="${exp.pairs[1]?.word}"]`));
+  } else if (exp.kind === 'match-pairs') {
+    // A hint joins a pair: the wrong try takes two that are still apart.
+    const picture = (word: string) => root.locator(`.english-pair-picture[aria-label="${word}"]`);
+    const apart: string[] = [];
+    for (const { word } of exp.pairs) if (await firstLeft(picture(word))) apart.push(word);
+    const [word, other] = apart;
+    if (!word || !other) return false;
+    await tap(root.locator('.english-pair-word').filter({ hasText: word }).first());
+    await tap(picture(other));
   } else if (exp.kind === 'order-words' || exp.kind === 'sentence-builder') {
     await clearSlots(page);
     const cards = exp.kind === 'order-words' ? [...exp.words] : [...exp.cards];
@@ -547,8 +574,9 @@ async function tryWrong(page: Page, name: string): Promise<boolean> {
     for (let i = (await slots.count()) - 1; i >= 0; i--) await tap(slots.nth(i));
     return true;
   } else if (exp.kind === 'same-initial-sound') {
-    const pics = root.locator('.english-initial-sound-grid button');
-    await tap(pics.first());
+    const picture = await firstLeft(root.locator('.english-initial-sound-grid button'));
+    if (!picture) return false;
+    await tap(picture);
     await tap(root.locator('.english-check'));
   } else if (exp.kind === 'number-pictures') {
     for (const i of [...exp.order].reverse())

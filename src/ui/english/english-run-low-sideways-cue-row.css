@@ -2,7 +2,7 @@
    (order-words, sentence-builder, match-pairs) get cue and listen in a row of their own above
    the board instead of the left column, which the board sheets' one-column template would stack
    them into. The cue is one 13 px line beside the listen button. */
-@media (min-width: 640px) and (max-height: 345px) and (orientation: landscape) {
+@media (min-width: 640px) and (max-height: 359px) and (orientation: landscape) {
   .english-panel--asking
     .english-run
     .english-run__item
@@ -69,23 +69,7 @@
   }
 }
 
-@media (min-width: 640px) and (max-height: 345px) and (orientation: landscape) {
-  /* Read-and-answer: the word choices get wider columns so a word
-     like "apples" is not broken across lines. */
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="read-and-answer"]
-    .english-widget__body {
-    grid-template-columns: minmax(0, 1fr) 164px;
-  }
-  .english-panel--asking
-    .english-run
-    .english-widget[data-kind="read-and-answer"]
-    .english-choice-grid
-    .kit-button {
-    font-size: 14px;
-    padding: 4px;
-  }
+@media (min-width: 640px) and (max-height: 359px) and (orientation: landscape) {
   /* Same-initial-sound solved: the gloss sits under the board, not
      in the sound-letter row. */
   .english-panel--asking
@@ -104,7 +88,7 @@
   }
 }
 
-@media (min-width: 640px) and (max-height: 345px) and (orientation: landscape) {
+@media (min-width: 640px) and (max-height: 359px) and (orientation: landscape) {
   .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] {
     align-items: start;
   }
@@ -118,7 +102,7 @@
     margin-top: 8px;
   }
 }
-@media (min-width: 640px) and (max-height: 345px) and (orientation: landscape) {
+@media (min-width: 640px) and (max-height: 359px) and (orientation: landscape) {
   .english-panel--asking
     .english-run
     .english-widget[data-kind="place-sticker"]
@@ -127,7 +111,7 @@
     flex: none;
   }
 }
-@media (min-width: 640px) and (max-height: 345px) and (orientation: landscape) {
+@media (min-width: 640px) and (max-height: 359px) and (orientation: landscape) {
   .english-panel--asking .english-run .english-run__item .english-ps-place {
     padding: 1px;
     gap: 0;
@@ -141,7 +125,7 @@
     line-height: 1.1;
   }
 }
-@media (min-width: 640px) and (max-height: 345px) and (orientation: landscape) {
+@media (min-width: 640px) and (max-height: 359px) and (orientation: landscape) {
   .english-panel--asking
     .english-run
     .english-run__item

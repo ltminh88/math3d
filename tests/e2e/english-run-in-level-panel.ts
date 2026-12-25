@@ -33,3 +33,17 @@ export async function askInLevelPanel(
     layer.appendChild(el);
   });
 }
+
+/** Draws the same questions, orders and hints on every run, so a failure can be looked at again. */
+export async function pinDraws(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    let state = 8;
+    Math.random = () => {
+      state = (state + 0x6d2b79f5) >>> 0;
+      let t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  });
+}

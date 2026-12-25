@@ -108,8 +108,10 @@
 /* Narrow phone landscape (667x375, 740x360): the panel is only
    ~333-406 px wide, so the board column is ~200 px and the gloss needs
    the full width. One more shrink step; cells stay 64 px tall. The paint
-   on a thing stands in its corner, so that its line goes to the picture. */
-@media (max-height: 520px) and (max-width: 760px) {
+   on a thing stands in its corner, so that its line goes to the picture.
+   A wider phone of that height (800x360, 812x375) needs it too. */
+@media (max-height: 520px) and (max-width: 760px),
+  (min-height: 360px) and (max-height: 379px) and (max-width: 1000px) {
   .english-panel--asking .english-run:has(.english-widget[data-kind="color-by-text"]) {
     gap: 4px;
     padding: 6px 10px;

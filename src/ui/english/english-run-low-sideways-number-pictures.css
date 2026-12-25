@@ -1,10 +1,10 @@
-/* Phones held sideways under Safari's bars (667x331, 812x325, 844x340; from 346 px
+/* Phones held sideways under Safari's bars (667x331, 812x325, 844x340, 874x352; from 360 px
    of height on the boards' own sheets fit): cue and listen keep the left column, spare
    height comes out of chrome and boards. Cue, listen, question,
    picture and answers stay in sight asking, with hints and after a
    wrong try; solved may drop cue, listen and check, keeping the
    correct answer and gloss. Number-pictures lines. */
-@media (min-width: 640px) and (max-height: 345px) and (orientation: landscape) {
+@media (min-width: 640px) and (max-height: 359px) and (orientation: landscape) {
   .english-panel--asking .english-np-line {
     font-size: 14px;
     line-height: 1.25;
@@ -73,5 +73,48 @@
   .english-panel--asking .english-widget[data-kind="number-pictures"] .english-np-line {
     font-size: 14px;
     line-height: 1.25;
+  }
+}
+
+/* The mark of a wrongly numbered picture stands above the small picture, not on it. */
+@media (min-width: 640px) and (max-height: 359px) and (orientation: landscape) {
+  .english-panel--asking .english-run .english-np-picture.wrong::after {
+    top: 0;
+    right: 3px;
+    font-size: 16px;
+    line-height: 1.1;
+  }
+}
+
+/* An iPhone with a notch and enlarged display (693x320) is lower still. */
+@media (min-width: 640px) and (max-height: 324px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="number-pictures"]
+    .english-np-picture {
+    min-height: 44px;
+    height: 44px;
+  }
+}
+
+/* From 360 px on (800x360, 812x375) the board's own sheet fits all but four lines with the
+   meanings under them, or with the line that says this order was checked before (the remark says
+   the order is wrong): that line goes, and the meanings flow, as many to a row as fit. */
+@media (min-height: 360px) and (max-height: 379px) and (min-width: 761px) and (max-width: 1000px) {
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="number-pictures"]
+    .english-np-status {
+    display: none;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="number-pictures"]
+    .english-gloss:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
   }
 }

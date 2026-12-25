@@ -98,8 +98,11 @@
 /* Narrow phone landscape (667x375, 740x360): the panel is only
    ~333-406 px wide, so the board column is ~200 px and phrases wrap.
    One more shrink step; cells stay 64 px tall. The copy of the sticker
-   stands in the corner of its place, so that its line goes to the words. */
-@media (max-height: 520px) and (max-width: 760px) {
+   stands in the corner of its place, so that its line goes to the words.
+   A wider phone of that height (800x360, 812x375) needs it too: the check
+   button and the meanings were cut. */
+@media (max-height: 520px) and (max-width: 760px),
+  (min-height: 360px) and (max-height: 379px) and (max-width: 1000px) {
   .english-panel--asking .english-run:has(.english-widget[data-kind="place-sticker"]) {
     gap: 4px;
     padding: 6px 10px;
@@ -139,8 +142,13 @@
     min-height: 0;
     font-size: 16px;
   }
-  .english-panel--asking .english-run .english-ps-place .english-ps-placed .english-picture-img {
+  .english-panel--asking
+    .english-run
+    .english-ps-place
+    .english-ps-placed
+    :is(.english-picture-emoji, .english-picture-img) {
     width: 16px;
+    font-size: 16px;
   }
   .english-panel--asking .english-run .english-widget .english-check.english-ps-check {
     min-height: 44px;
