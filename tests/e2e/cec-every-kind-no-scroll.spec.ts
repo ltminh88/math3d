@@ -65,7 +65,7 @@ const RUNS = [
   { stage: 7, seed: 3, kinds: ['match-pairs'], boards: false },
   {
     stage: 10,
-    seed: 38,
+    seed: 43,
     kinds: ['same-initial-sound', 'listen-choose-sentence', 'trace-letter'],
     boards: true,
   },
@@ -253,7 +253,7 @@ test('initial-sound board fits on desktop-chromium 1280x720', async ({ page }, t
   expect(await page.evaluate(() => window.__game?.enterLevel('island'))).toBe('entered');
   await expect(page.locator('.island-panel')).toBeVisible();
 
-  await page.evaluate(() => window.__game?.island.start(10, 38));
+  await page.evaluate(() => window.__game?.island.start(10, 43));
   await page.evaluate(() => {
     const layer = document.querySelector('.level-layer');
     const el = document.getElementById('english-test-run');
@@ -306,7 +306,7 @@ test('initial-sound board fits on desktop-chromium 1280x720', async ({ page }, t
     const kind = (await islandAnswer(page))?.kind ?? '';
     expect(kind, `stage 10 round ${round} kind`).not.toBe('');
     await expect(page.locator('.english-widget')).toHaveAttribute('data-kind', kind);
-    const label = `stage 10 seed 38 round ${round}`;
+    const label = `stage 10 seed 43 round ${round}`;
     if (kind === 'same-initial-sound') {
       await checkBoard(label, 'asking');
       await answerRight(page, false);
@@ -321,7 +321,7 @@ test('initial-sound board fits on desktop-chromium 1280x720', async ({ page }, t
       boards.answered.has('image');
     if (!done && round < total) await nextRound(page, false, round + 1);
   }
-  expect(done, 'stage 10 seed 38 dealt both initial-sound boards').toBe(true);
+  expect(done, 'stage 10 seed 43 dealt both initial-sound boards').toBe(true);
 
   console.log(`desktop initial-sound heights (${measuredStates} states):\n${heights.join('\n')}`);
   expect(measuredStates, 'states measured').toBeGreaterThan(1);
@@ -505,7 +505,7 @@ test('initial-sound board fits short frames by box', async ({ page }, testInfo) 
   await startPlaying(page);
   expect(await page.evaluate(() => window.__game?.enterLevel('island'))).toBe('entered');
   await expect(page.locator('.island-panel')).toBeVisible();
-  await page.evaluate(() => window.__game?.island.start(10, 38));
+  await page.evaluate(() => window.__game?.island.start(10, 43));
   await page.evaluate(() => {
     const layer = document.querySelector('.level-layer');
     const el = document.getElementById('english-test-run');
@@ -643,7 +643,7 @@ test('initial-sound board fits short frames by box', async ({ page }, testInfo) 
       boards.answered.has('image');
     if (!done && round < total) await nextRound(page, true, round + 1);
   }
-  expect(done, 'stage 10 seed 38 dealt both initial-sound boards').toBe(true);
+  expect(done, 'stage 10 seed 43 dealt both initial-sound boards').toBe(true);
   console.log(`short-frame initial-sound boxes:\n${lines.join('\n')}`);
   expect(failures, 'board parts outside the frame, scrolling, or under size').toEqual([]);
   expect(errors).toEqual([]);
