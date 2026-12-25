@@ -5,6 +5,14 @@
   height: 100dvh;
   overflow: hidden;
 }
+/* The signs of the world hang over the right and the bottom edge while a child walks past them. What
+   is only hidden can still be scrolled, by a focus or a script: then the whole screen slid up by 60
+   to 85 px, away from under the finger. */
+@supports (overflow: clip) {
+  .game-shell {
+    overflow: clip;
+  }
+}
 #world {
   position: absolute;
   inset: 0;

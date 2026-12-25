@@ -5,6 +5,7 @@ import { Scene } from 'three';
 import { LEVEL_COMPLETE_BONUS } from '../shared/level-run-result';
 import type { LevelContext, LevelModule, LevelSession } from '../shared/level-types';
 import { attachLevelZoom } from '../shared/level-zoom';
+import { panelCover } from '../shared/panel-cover';
 import '../shared/level-zoom.css';
 import { WorkshopBenchProps } from './workshop-bench-props';
 import { WorkshopCamera } from './workshop-camera';
@@ -65,15 +66,9 @@ function start(ctx: LevelContext): LevelSession {
 
   const frame = (): void => {
     const done = ctx.ui.querySelector('.workshop-done');
-    const box = (done ?? panel.panel).getBoundingClientRect();
+    const cover = done ?? (panel.panel.hidden ? undefined : panel.panel);
     const canvas = ctx.canvas.getBoundingClientRect();
-    const shown = !!done || !panel.panel.hidden;
-    const wide = shown && box.width < canvas.width * 0.6 && box.top < canvas.top + 120;
-    view.setArea({
-      ...size,
-      coverRight: wide ? canvas.right - box.left + 8 : 0,
-      coverBottom: shown && !wide ? canvas.bottom - box.top + 8 : 0,
-    });
+    view.setArea({ ...size, ...panelCover(canvas, cover?.getBoundingClientRect()) });
   };
 
   const c = new WorkshopRoundController(ctx, ws, hs, flow, panel, {

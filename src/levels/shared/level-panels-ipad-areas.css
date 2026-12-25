@@ -1,0 +1,67 @@
+/* iPads: the names by which the sheets below place the parts of a question panel
+   (`grid-template-areas`). Column sums, the notes to pick and the board of tiles have layouts and
+   names of their own. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 620px
+  ),
+  (orientation: landscape) and (min-width: 1250px) and (max-width: 1399px) and (min-height: 830px),
+  (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
+  .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-kind,
+  .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])) > .numberfort-stage,
+  .market-panel:not(:has(.kit-step--multi)) > .market-stage,
+  .workshop-panel:not(:has(.workshop-tiles)) > .workshop-station,
+  .cave-panel > .cave-format {
+    grid-area: title;
+  }
+  .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-scene,
+  .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])) > .numberfort-scene,
+  .market-panel:not(:has(.kit-step--multi)) > .market-scene,
+  .workshop-panel:not(:has(.workshop-tiles)) > .workshop-board-host {
+    grid-area: scene;
+  }
+  .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-card,
+  .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])) > .numberfort-card,
+  .market-panel:not(:has(.kit-step--multi)) > .market-card,
+  .workshop-panel:not(:has(.workshop-tiles)) > .workshop-card-host {
+    grid-area: card;
+  }
+  .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-pots {
+    grid-area: pots;
+  }
+  .cave-panel > .cave-card {
+    grid-area: card;
+  }
+  .garden-panel > .garden-hint,
+  .numberfort-panel > .numberfort-hint,
+  .cave-panel > .cave-hint,
+  .market-panel > .market-hint,
+  .workshop-panel > .workshop-hint {
+    grid-area: hint;
+  }
+  .garden-panel > .feedback,
+  .numberfort-panel > .feedback,
+  .cave-panel > .feedback,
+  .market-panel > .feedback,
+  .workshop-panel > .feedback {
+    grid-area: feedback;
+  }
+  .garden-panel > .garden-hint-button,
+  .numberfort-panel > .numberfort-hint-button,
+  .cave-panel > .cave-hint-button,
+  .market-panel > .market-hint-button,
+  .workshop-panel > .workshop-actions {
+    grid-area: hintbtn;
+  }
+  .garden-panel > .garden-next,
+  .numberfort-panel > .numberfort-next,
+  .cave-panel > .cave-next,
+  .market-panel > .market-next,
+  .workshop-panel.answered:not(:has(.workshop-tiles)) > .workshop-actions {
+    grid-area: next;
+  }
+  /* A computer's window shows what the keys do, below everything else. */
+  :is(.garden-keys, .numberfort-keys, .cave-keys, .market-keys, .workshop-keys) {
+    grid-row: 8;
+    grid-column: 1 / -1;
+  }
+}
