@@ -124,9 +124,12 @@ for (const lang of ['vi', 'en']) {
                   (kind === 'match-pairs' ||
                     (kind === 'fill-pattern' && pictureFill) ||
                     (frameH <= 366 &&
-                      ['fill-pattern', 'sentence-builder', 'listen-choose-sentence', 'read-and-answer'].includes(
-                        kind,
-                      )));
+                      [
+                        'fill-pattern',
+                        'sentence-builder',
+                        'listen-choose-sentence',
+                        'read-and-answer',
+                      ].includes(kind)));
                 if (squeezed) {
                   if (hint && hint.getClientRects().length > 0)
                     out.push(`${label} hint still shown beside Next`);
