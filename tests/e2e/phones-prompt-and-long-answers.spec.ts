@@ -157,32 +157,40 @@ test('four long answers do not stand in pairs on phones', async ({ page }) => {
     expect(garden.tallerBy, `garden panel taller in ${lang}`).toBeLessThanOrEqual(1);
     await page.locator('.level-leave').click();
     await page.waitForTimeout(500);
+  }
 
-    // The challenge is reached in Vietnamese; the long labels above are what is measured.
-    await page.addInitScript(() =>
-      localStorage.setItem('math3d.settings', JSON.stringify({ lang: 'vi' })),
-    );
-    await openChallengeRound(page, 'tower');
+  // The challenge is reached in Vietnamese; the long labels above are what is measured.
+  // Seed 3 draws a story whose first step is four answers to choose from; another
+  // draw may ask with a multi-select, a verdict or a pad, with no four answers.
+  await page.addInitScript(() => {
+    localStorage.setItem('math3d.settings', JSON.stringify({ lang: 'vi' }));
+    let state = 3;
+    Math.random = () => {
+      state |= 0;
+      state = (state + 0x6d2b79f5) | 0;
+      let t = Math.imul(state ^ (state >>> 15), 1 | state);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  });
+  await openChallengeRound(page, 'tower');
+  for (const lang of ['vi', 'en'] as const) {
+    const labels =
+      lang === 'vi'
+        ? [
+            '15 nhóm, còn thừa 5',
+            '16 nhóm, còn thừa 5',
+            '15 nhóm, còn thừa 1',
+            '14 nhóm, còn thừa 11',
+          ]
+        : [
+            '15 groups, 5 left over',
+            '16 groups, 5 left over',
+            '15 groups, 1 left over',
+            '14 groups, 11 left over',
+          ];
     await page.evaluate((words) => {
-      let choices = document.querySelector('.reasoning-round .kit-choices') as HTMLElement | null;
-      if (!choices) {
-        // This challenge may ask with a multi-select or a verdict; stand four
-        // buttons as the four-choice set whose rows are being measured.
-        const host = document.querySelector(
-          '.reasoning-round .kit-multi, .reasoning-round .kit-verdict, .reasoning-round .kit-pad',
-        ) as HTMLElement;
-        choices = document.createElement('div');
-        choices.className = 'kit-choices';
-        const buttons = [...host.querySelectorAll('button')].slice(0, 4);
-        while (buttons.length < 4) buttons.push(document.createElement('button'));
-        for (const row of [buttons.slice(0, 2), buttons.slice(2)]) {
-          const pair = document.createElement('div');
-          pair.className = 'kit-choices__pair';
-          pair.append(...row);
-          choices.append(pair);
-        }
-        host.replaceWith(choices);
-      }
+      const choices = document.querySelector('.reasoning-round .kit-choices') as HTMLElement;
       choices.classList.add('kit-choices--sentences');
       [...choices.querySelectorAll('button')].forEach((button, i) => {
         button.textContent = words[i] ?? '';
@@ -206,8 +214,6 @@ test('four long answers do not stand in pairs on phones', async ({ page }) => {
         `challenge panel taller at ${width}x${height} in ${lang}`,
       ).toBeLessThanOrEqual(1);
     }
-    await page.locator('.level-leave').click();
-    await page.waitForTimeout(500);
   }
 });
 
