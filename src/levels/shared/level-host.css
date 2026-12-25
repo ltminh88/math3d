@@ -181,7 +181,10 @@
       .workshop-guide,
       .forest-guide,
       .tower-guide,
-      .city-guide
+      .city-guide,
+      .island-guide,
+      .look-guide,
+      .field-speech
     ) {
     visibility: hidden;
   }
