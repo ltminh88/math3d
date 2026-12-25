@@ -137,35 +137,36 @@
     width: min(360px, calc(100% - 300px - var(--notch-left) - var(--notch-right)));
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  .level-layer .field-speech.field-speech {
+  /* Not in the challenge that ends a run: its panel is wider, and the card stands beside that. */
+  .level-layer:not(:has(.reasoning-round)) .field-speech.field-speech {
+    display: block;
     width: calc(100% - 392px - var(--notch-left) - var(--notch-right));
     padding: 6px 10px;
+    & .field-speech__name {
+      float: left;
+      margin-right: 8px;
+    }
+    & p {
+      font-size: 13px;
+      line-height: 1.25;
+    }
   }
-  .level-layer .field-speech .field-speech__name {
-    float: left;
-    margin-right: 8px;
-  }
-  .level-layer .field-speech p {
-    font-size: 13px;
-    line-height: 1.25;
-  }
-  /* The wider panel reaches the zoom group beside the leave button (further
-     still with a notch), so the group joins the left column's foot instead. */
-  .level-layer.level-layer:has(.field-panel) .level-zoom {
-    top: auto;
-    bottom: max(12px, env(safe-area-inset-bottom));
-    left: calc(12px + var(--notch-left));
+}
+
+/* Up to 739 px wide the panel reaches the zoom group beside the leave button: the group moves up to
+   the button, which ends at 160 px in English. */
+@media (max-height: 360px) and (max-width: 739px) {
+  .level-layer:has(.field-panel):not(:has(.reasoning-round)) .level-zoom {
+    left: calc(168px + var(--notch-left));
   }
 }
 
 @media (max-height: 360px) and (max-width: 600px) {
   .level-layer .field-panel.field-panel {
     width: calc(100% - 292px - var(--notch-left) - var(--notch-right));
+    grid-template-columns: minmax(0, 1fr) 132px;
   }
-  .level-layer .field-speech.field-speech {
+  .level-layer:not(:has(.reasoning-round)) .field-speech.field-speech {
     width: calc(100% - 300px - var(--notch-left) - var(--notch-right));
-  }
-  .level-layer:has(.field-panel) .level-zoom {
-    left: 116px;
   }
 }

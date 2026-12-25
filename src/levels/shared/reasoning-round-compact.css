@@ -32,7 +32,9 @@
    keys a row across it like the forest, tower and city pads, instead of a
    320 px block on the left with the right half empty. Two rows of keys also
    leave the sheet shorter than the old four. */
-@media (min-width: 761px) and (max-width: 900px) and (max-aspect-ratio: 21 / 20) {
+@media (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) and (
+    max-aspect-ratio: 21 / 20
+  ) {
   .level-layer .reasoning-round .kit-step-card .kit-pad {
     grid-template-columns: repeat(6, minmax(44px, 1fr));
     max-width: none;
