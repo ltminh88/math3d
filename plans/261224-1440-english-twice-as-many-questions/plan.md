@@ -25,7 +25,7 @@ Anh chốt (Q199 = 1, 24/12): gấp đôi số câu **khác nhau** ở mỗi ch�
 
 Từng chặng: [bảng đo](reports/measure-per-stage-2026-12-24.md); đo lại khi xong phase 1: [kết quả](reports/phase-01-measure-with-packs.md)
 (cả bốn cuốn 16 918 thay vì 17 087); đo khi xong mọi phase: [kết quả](reports/phase-06-measure-with-packs.md)
-(20 076 câu, ×1,92; gặp lại 4%). Hai lý do bé hay gặp lại câu cũ:
+(20 059 câu, ×1,92; gặp lại 4%). Hai lý do bé hay gặp lại câu cũ:
 1. Có gói sách thì game luôn lấy câu của sách trước, kể cả câu đã gặp. Câu tự viết gần như không hiện ra;
    390 câu tự viết của Extra (đợt +30%) hiện 0%.
 2. Game chỉ nhớ 24 câu gần nhất của mỗi kỹ năng, quá 24 câu là quay lại câu đầu.
