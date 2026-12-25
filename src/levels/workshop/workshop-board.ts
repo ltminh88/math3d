@@ -3,6 +3,7 @@
 // buttons share: walk the next fence side, lay the next row of tiles.
 import { renderMeasurementPrompt } from '../../measurement/measurement-strings';
 import { sceneRenderer as lengthLadderRenderer } from '../../ui/dialog-scenes/scenes/length-ladder-scene-svg';
+import { watchReadable } from '../shared/readable-picture';
 import { createAreaFormulaView } from './workshop-area-formula-view';
 import { createFenceView, type FenceView } from './workshop-fence-view';
 import {
@@ -39,7 +40,10 @@ function sceneView(
   switch (scene.kind) {
     case 'length-ladder':
       // A length item shows its ladder above the step card (3B).
-      return { element: lengthLadderRenderer.render(scene), ...none };
+      return {
+        element: watchReadable(lengthLadderRenderer.render(scene) as SVGSVGElement),
+        ...none,
+      };
     case 'ruler':
       return {
         element: createRulerView(scene, round.tier, noun(story.item ?? story.y), ws),

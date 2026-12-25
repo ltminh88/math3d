@@ -8,7 +8,7 @@ import {
   outlinePolygon,
   type Pt,
   shapeOutline,
-  sideLabelPoint,
+  sideLabel,
   svgEl,
   svgRoot,
 } from './workshop-shape-svg';
@@ -43,7 +43,7 @@ export function createAreaFormulaView(scene: GeoScene, ws: WorkshopStrings): HTM
         label(
           [x0 + (scene.width - s / 2) * cw, y0 + (s * ch) / 2],
           `${s} cm`,
-          'ws-label ws-label--small ws-label--halo',
+          'ws-label ws-label--small ws-label--halo ws-label--cut',
         ),
       );
     }
@@ -52,7 +52,7 @@ export function createAreaFormulaView(scene: GeoScene, ws: WorkshopStrings): HTM
     for (const i of [0, 3]) {
       const known = shown[i === 0 ? 0 : 1] as boolean;
       const length = i === 0 ? scene.width : scene.height;
-      svg.append(label(sideLabelPoint(outline, i), sideText(scene, length, known)));
+      svg.append(sideLabel(outline, i, sideText(scene, length, known)));
     }
   }
   const unit = document.createElement('p');

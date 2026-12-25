@@ -1,6 +1,8 @@
 /* Upright iPads dock the question panel at the bottom. Below: the solved steps, which take one
    line each on every iPad, and the field. */
-@media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (
+    min-height: 900px
+  ) {
   .level-layer .garden-panel:not(:has(> .garden-scene[data-keeps-answers])),
   .level-layer .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])),
   .level-layer .cave-panel,
@@ -20,7 +22,9 @@
     bottom: auto;
   }
 }
-@media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (
+    min-height: 900px
+  ) {
   .garden-panel:has(.garden-hint:not([hidden]), .feedback.success, .feedback.gentle)
     > .garden-scene:where(:not([data-keeps-answers]))
     svg,
@@ -37,7 +41,7 @@
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
     min-height: 620px
   ) and (max-height: 829px),
-  (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+  (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
   /* The station name repeats the guide card and gives its line up. */
   .workshop-panel:not(:has(.workshop-tiles)) > .workshop-station {
     display: none;
@@ -57,7 +61,9 @@
     white-space: nowrap;
   }
 }
-@media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 900px) {
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (
+    min-height: 900px
+  ) {
   /* The field's panel is tallest once a round is solved with a hint still open.
      What to tap is no longer news then, and the dots repeat the line above. */
   .level-layer .field-panel {

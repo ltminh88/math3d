@@ -1,0 +1,57 @@
+/* Workshop on a low upright phone (375x553 with Safari's bars): with a hint open the
+   sheet still scrolled up to 31 px. The words stand closer, 13 px at least, and the name of
+   the station goes while a hint is open. The pictures keep their size: held to 44 px they lay
+   under the words of the walk around the fence, and their numbers were 7 px high. */
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .workshop-guide.workshop-guide {
+    padding-block: 4px;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .level-layer .workshop-panel {
+    & .kit-step-card__story {
+      line-height: 1.2;
+    }
+    & :is(.kit-step-card, .kit-step-card__steps) {
+      gap: 2px;
+    }
+    & .kit-pad__display {
+      min-height: 24px;
+      line-height: 24px;
+    }
+    & :is(.feedback, .hint-area) {
+      padding-block: 0;
+      line-height: 1.2;
+    }
+  }
+  /* A hint is open: it and the way on stay in sight. */
+  .level-layer .workshop-panel:has(> .hint-area:not([hidden])) {
+    & .workshop-station {
+      display: none;
+    }
+    & :is(.kit-step-card__story, .kit-step__prompt) {
+      font-size: 14px;
+      line-height: 1.15;
+    }
+    & :is(.feedback, .hint-area, .kit-step--done, .workshop-walk) {
+      font-size: 13px;
+      line-height: 1.15;
+    }
+    & :is(.feedback, .hint-area, .workshop-actions) {
+      margin-block: 0;
+    }
+    & .workshop-board {
+      padding-block: 0;
+    }
+    & .kit-pad {
+      gap: 4px;
+    }
+    & .kit-pad__display {
+      min-height: 20px;
+      line-height: 20px;
+    }
+  }
+  .level-layer .workshop-panel.workshop-panel:has(> .hint-area:not([hidden])) {
+    max-height: calc(100% - 109px);
+  }
+}

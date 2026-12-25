@@ -79,11 +79,13 @@
    Headings and the faces of the children are smaller too, small words and buttons are not. */
 @media (max-height: 520px) and (max-width: 1000px) {
   #dialog:has(.settings-row),
-  #dialog:has(.sticker-tabs) {
+  #dialog:has(.sticker-tabs),
+  #dialog:has(.shop-panel) {
     padding: 18px 22px;
   }
   #dialog:has(.settings-row) h2,
-  #dialog:has(.sticker-tabs) h2 {
+  #dialog:has(.sticker-tabs) h2,
+  #dialog:has(.shop-panel) h2 {
     margin-bottom: 4px;
     font-size: 24px;
   }
@@ -118,6 +120,41 @@
     line-height: 1.45;
   }
 
+  /* Shop: the coins stand beside the title and the two lines about what a shop is stay away, so
+     the first items are in sight before anything is scrolled. */
+  #dialog-content:has(> .shop-panel > .shop-wallet) {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: center;
+    column-gap: 12px;
+  }
+  #dialog .shop-panel:has(> .shop-wallet) {
+    display: contents;
+  }
+  #dialog .shop-panel:has(> .shop-wallet) > :is(.dialog-eyebrow, .dialog-copy) {
+    display: none;
+  }
+  #dialog .shop-panel > .shop-wallet {
+    margin: 0 48px 8px 0;
+    padding: 5px 12px;
+    font-size: 15px;
+  }
+  #dialog .shop-panel > .shop-wallet ~ * {
+    flex: 1 1 100%;
+  }
+  #dialog .shop-tabs {
+    margin-bottom: 8px;
+  }
+  #dialog .shop-tab {
+    flex: 1 1 auto;
+    padding-inline: 4px;
+  }
+  #dialog .shop-card {
+    gap: 4px;
+    padding: 10px 12px;
+  }
+
   #profile-picker .profile-picker-panel {
     padding: 12px 22px 14px;
   }
@@ -137,6 +174,13 @@
     font-size: 32px;
   }
   #profile-picker .profile-name {
+    font-size: 20px;
+  }
+}
+
+/* On the smallest of them a full wallet still finds its place beside the title. */
+@media (max-height: 520px) and (max-width: 700px) {
+  #dialog:has(.shop-panel) h2 {
     font-size: 20px;
   }
 }

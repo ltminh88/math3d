@@ -19,7 +19,9 @@ const BASELINE = 172;
 
 function renderColumn(col: PlaceColumn, x: number, colWidth: number): SVGElement[] {
   const cx = x + colWidth / 2;
-  const parts: SVGElement[] = [dsLabel(cx, 24, renderNumbersPrompt({ key: `item_${col.place}` }))];
+  const parts: SVGElement[] = [
+    dsLabel(cx, 24, renderNumbersPrompt({ key: `item_${col.place}` }), 'middle', 'ds-place-head'),
+  ];
   // The block area: a faint frame so a zero column still shows its place.
   parts.push(
     svgEl('rect', {
@@ -43,7 +45,7 @@ function renderColumn(col: PlaceColumn, x: number, colWidth: number): SVGElement
     );
   }
   if (col.blocks > 9) parts.push(dsLabel(cx, BASELINE - 9 * PITCH - 12, `×${col.blocks}`));
-  parts.push(dsLabel(cx, 196, String(col.blocks)));
+  parts.push(dsLabel(cx, 196, String(col.blocks), 'middle', 'ds-place-count'));
   return parts;
 }
 
