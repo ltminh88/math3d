@@ -172,12 +172,10 @@
     font-size: 13px;
     line-height: 1.2;
   }
-  .level-layer:has(.garden-panel.garden-panel) .level-zoom {
-    bottom: 68px;
-  }
   .level-layer:has(.garden-panel.garden-panel) .level-leave {
     max-width: 96px;
-    padding-inline: 6px;
+    gap: 4px;
+    padding-inline: 4px;
     font-size: 13px;
     line-height: 1.15;
   }
