@@ -116,15 +116,15 @@ describe('planLessonRun', () => {
     expect(run.some((k) => k.startsWith('sk:'))).toBe(true);
   });
 
-  it('landed lessons plan their skills; B7 reviews nine skills (phase 21 + boost 1B + Math P10 + grade-2 clock/calendar)', () => {
+  it('landed lessons plan their skills; B7 reviews ten skills (phase 21 + boost 1B + Math P10 + grade-2 clock/calendar + kilogram scale)', () => {
     // B7 plans its six review skills now that phase 21 tagged them (geometry
     // shape classify/count + solid identify, measurement ruler read — all
     // tier-1 easy, all learned before B7; TASK #2 dropped geo-right-angle and
     // meas-temperature, new grade-3 content), Math P10 added the polyline
     // and collinear-point skills, and Phase 5 moved the eight length-ladder
     // skills to B30 (the book teaches no length conversion in B7); the grade-2
-    // clock and calendar reading skills also link here: ten items,
-    // all nine skills plus one re-roll per run.
+    // clock and calendar reading skills and the kilogram scale also link
+    // here: ten items, all ten skills once per run.
     const b7 = planLessonRun(7, {}, mulberry32(4));
     expect(b7).toHaveLength(10);
     expect(new Set(b7).size).toBe(10);
