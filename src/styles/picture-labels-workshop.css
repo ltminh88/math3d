@@ -6,8 +6,8 @@
    A rule with .workshop-ruler, -thermometers, -balance or -jug speaks of the
    drawing in its level: the practice dialog takes the bare svg (workshopSvg
    in dialog-scene-svg.ts), has more room round it and needs none of them.
-   Only a picture carries --readable: the icons on the buttons have no --grow. */
-:is(.level-layer, #dialog-content) svg[style*="--readable"] {
+   Only a picture is marked data-readable: the icons on the buttons have no --grow. */
+:is(.level-layer, #dialog-content) svg[data-readable] {
   --grow: max(0px, calc(min(var(--readable, 15px), 26px) - 15px));
 }
 :is(.level-layer, #dialog-content) svg .ws-label {
