@@ -61,9 +61,7 @@ for (const lang of ['vi', 'en'] as const)
                     out.push(`${where}: widths ${widths.map(Math.round)}`);
                   const filled = row.reduce((a, r) => a + r.width, 0) + gap * (row.length - 1);
                   if (cw - filled > 2)
-                    out.push(
-                      `${where}: row fills ${Math.round(filled)} of ${Math.round(cw)} px`,
-                    );
+                    out.push(`${where}: row fills ${Math.round(filled)} of ${Math.round(cw)} px`);
                 }
                 const scroll = panel.scrollHeight - panel.clientHeight;
                 if (scroll > 1) out.push(`${where}: panel scrolls ${scroll} px`);
