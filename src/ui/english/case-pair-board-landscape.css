@@ -4,7 +4,8 @@
    the right with the gloss under it (where the check button was) and the
    four letters in one row, so the prompt, every gloss line and the
    feedback stay fully visible. */
-@media (max-height: 520px) and (max-width: 1000px), (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   .english-panel--asking .english-run .english-widget[data-kind="case-pair"] {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);

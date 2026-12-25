@@ -2,7 +2,8 @@
    panel's height than the panel's own margin does, and the button that checks an answer was cut
    at its foot. The panel gives back what its margins and its padding can spare. Without a strip
    nothing changes. */
-@media (max-width: 1000px) and (max-height: 520px) and (orientation: landscape), (min-width: 1001px) and (max-width: 1100px) and (max-height: 559px) and (orientation: landscape) {
+@media (max-width: 1000px) and (max-height: 520px) and (orientation: landscape),
+  (min-width: 1001px) and (max-width: 1100px) and (max-height: 559px) and (orientation: landscape) {
   .level-layer :is(.island-panel, .look-panel).english-panel--asking {
     top: max(calc(8px - min(6px, var(--safe-bottom))), var(--safe-top));
     & .english-run > .english-run__header {

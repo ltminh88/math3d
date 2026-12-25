@@ -107,7 +107,8 @@
    the choices stacked on the right — instead of one tall column whose
    choices slide under the feedback and footer. The gloss stays one
    wrapped line under both columns. */
-@media (max-height: 520px) and (max-width: 1000px), (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   .english-panel--asking
     .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"]) {
     display: grid;

@@ -15,7 +15,8 @@
    stay over the 64 px floor; an 88 px column would leave 59 px cells.
    Pictures are sized the same way at 48 px — before this the drawn
    picture filled its cell (~150 px) while the emoji stayed 18 px. */
-@media (max-height: 520px) and (max-width: 1000px), (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   .english-panel--asking .english-choice-grid.english-initial-sound-grid .kit-button {
     min-height: 64px;
     display: flex;
@@ -34,7 +35,8 @@
   }
 }
 
-@media (max-height: 520px) and (min-width: 640px) and (max-width: 1000px), (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
+@media (max-height: 520px) and (min-width: 640px) and (max-width: 1000px),
+  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   .english-panel--asking .english-widget[data-kind="same-initial-sound"] {
     display: grid;
     grid-template-columns: 88px minmax(0, 1fr);

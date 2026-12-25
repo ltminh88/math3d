@@ -58,7 +58,9 @@ test('small Android tablets: skill levels fit without scrolling', async ({ page 
         `${level} ${width}x${height}: ${records.length} states scroll=${worst.scrollY} (${worst.label} ${worst.state}) small=${small} tiny=${tiny}`,
       );
       if (worst.scrollY > 1)
-        failures.push(`${level} ${width}x${height} scrolls ${worst.scrollY} (${worst.label} ${worst.state})`);
+        failures.push(
+          `${level} ${width}x${height} scrolls ${worst.scrollY} (${worst.label} ${worst.state})`,
+        );
       if (small > 0) failures.push(`${level} ${width}x${height} buttons under 44 px: ${small}`);
       if (tiny > 0) failures.push(`${level} ${width}x${height} text under 13 px: ${tiny}`);
     }

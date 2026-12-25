@@ -1,7 +1,8 @@
 /* Four short answers in the sideways challenge panel stood three and one; a pair
    keeps together, two and two. Sentence answers are too long for half the steps
    column, so they keep the whole width instead of breaking into three or four lines. */
-@media (max-height: 520px) and (max-width: 1000px), (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   .level-layer
     .reasoning-round
     .kit-step-card

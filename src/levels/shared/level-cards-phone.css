@@ -3,7 +3,8 @@
    or under the panel. The guide's words run on from its name: in a column of their own beside it
    an introduction took eight lines and ended under the zoom group. "Back to the world" is half as
    long again as "Về thế giới" and takes two lines instead of reaching under its neighbours. */
-@media (max-height: 520px) and (max-width: 1000px), (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px),
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px),
   (max-height: 1000px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
   .level-layer .level-leave {
     max-width: 144px;
