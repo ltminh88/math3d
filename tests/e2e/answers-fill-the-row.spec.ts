@@ -44,9 +44,14 @@ for (const lang of ['vi', 'en'] as const)
                 const where = `${skill} t${tier} step${i + 1}`;
                 const cw = box.getBoundingClientRect().width;
                 const gap = Number.parseFloat(getComputedStyle(box).columnGap) || 0;
-                const btns = [...box.querySelectorAll('button')].map((b) =>
-                  b.getBoundingClientRect(),
-                );
+                const btns = [...box.querySelectorAll('button')].map((b) => {
+                  const { top, width, height } = b.getBoundingClientRect();
+                  const { paddingLeft, paddingRight } = getComputedStyle(b);
+                  const words = document.createRange();
+                  words.selectNodeContents(b);
+                  const sides = Number.parseFloat(paddingLeft) + Number.parseFloat(paddingRight);
+                  return { top, width, height, needs: words.getBoundingClientRect().width + sides };
+                });
                 const byTop = new Map<number, typeof btns>();
                 for (const r of btns) {
                   const key = Math.round(r.top);
@@ -57,8 +62,13 @@ for (const lang of ['vi', 'en'] as const)
                 if (btns.length === 4 && counts === '3,1')
                   out.push(`${where}: four answers stand three and one`);
                 for (const row of byTop.values()) {
+                  // As wide as each other, unless the words of one need more than its share.
                   const widths = row.map((r) => r.width);
-                  if (Math.max(...widths) - Math.min(...widths) > 2)
+                  const widest = Math.max(...widths);
+                  if (
+                    widest - Math.min(...widths) > 2 &&
+                    widest - Math.max(...row.map((r) => r.needs)) > 6
+                  )
                     out.push(`${where}: widths ${widths.map(Math.round)}`);
                   const filled = row.reduce((a, r) => a + r.width, 0) + gap * (row.length - 1);
                   if (cw - filled > 2)

@@ -28,7 +28,7 @@
   /* A long answer keeps its line instead of breaking in two; what does not fit goes to the next
      row. */
   :is(.garden-panel, .numberfort-panel, .cave-panel, .market-panel, .workshop-panel)
-    .kit-choices--long
+    .kit-choices--long:not(.kit-choices--sentences)
     button {
     min-width: max-content;
     white-space: nowrap;
@@ -60,9 +60,15 @@
       flex: 1 1 190px;
       gap: 10px;
     }
-    &.kit-choices--sentences > .kit-choices__pair {
-      flex-basis: 100%;
-      flex-wrap: wrap;
+    /* A whole sentence, or a number read out, may take two lines. */
+    &.kit-choices--sentences {
+      & > .kit-choices__pair {
+        flex-basis: 100%;
+        flex-wrap: wrap;
+      }
+      & button {
+        min-width: 0;
+      }
     }
   }
 }
@@ -86,8 +92,40 @@
     }
   }
   :is(.garden-panel, .numberfort-panel, .cave-panel, .market-panel, .workshop-panel)
-    .kit-choices--long
+    .kit-choices--long:not(.kit-choices--sentences)
     button {
     white-space: nowrap;
+  }
+}
+
+/* In the column of 400 px two long answers stand side by side only where both fit, and a sentence has
+   a row to itself: "năm mươi mốt nghìn chín trăm hai mươi lăm" on one line ran 67 px past the panel.
+   Without a picture the panel is that column from 800 px of height on, the cave's from 830. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1399px) and (
+    min-height: 800px
+  ) {
+  .level-layer
+    :is(.garden-panel, .numberfort-panel, .market-panel, .workshop-panel)
+    .kit-choices--long {
+    & > .kit-choices__pair {
+      flex-basis: 100%;
+      flex-wrap: wrap;
+    }
+    &.kit-choices--sentences button {
+      flex-basis: 100%;
+    }
+  }
+}
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1399px) and (
+    min-height: 830px
+  ) {
+  .level-layer .cave-panel .kit-choices--long {
+    & > .kit-choices__pair {
+      flex-basis: 100%;
+      flex-wrap: wrap;
+    }
+    &.kit-choices--sentences button {
+      flex-basis: 100%;
+    }
   }
 }

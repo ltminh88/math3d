@@ -1,7 +1,8 @@
-// The words of an answer stand inside their button. On a phone held sideways with Safari's bars
-// the four buttons of a row share a narrow card, and "19:00" ran over the edge of a button 45 px
-// wide; beside a notch the card is narrower still. Every question of the levels that ask through a
-// step card is put through the level's own controller, because few of them have long answers.
+// The words of an answer stand inside their button, and the button inside its panel. On a phone held
+// sideways with Safari's bars the four buttons of a row share a narrow card, and "19:00" ran over
+// the edge of a button 45 px wide; beside a notch the card is narrower still. Every question of the
+// levels that ask through a step card is put through the level's own controller, because few of
+// them have long answers.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { sweepSkillLevelInPage } from './level-states-sweep-drive';
@@ -67,6 +68,59 @@ for (const level of STEP_CARD_LEVELS)
         for (const { label, state, sample } of states)
           if (sample && state.startsWith('asking'))
             wrong.push(`${frame.width}x${frame.height} ${label} ${state}: ${sample}`);
+      }
+      expect(wrong).toEqual([]);
+    });
+
+/** The smallest phones, and the screens where the panel is a column 400 px wide at the right. */
+const NARROW_PANELS = [
+  { width: 320, height: 568 },
+  { width: 360, height: 640 },
+  { width: 1180, height: 820 },
+  { width: 1194, height: 834 },
+  { width: 1366, height: 1024 },
+  { width: 1440, height: 900 },
+];
+
+/** The answers to choose from that run past the panel: a number read out is longer than the column. */
+function answersPastThePanelInPage(level: string): string[] {
+  const hook = (
+    window as unknown as {
+      __levelSweep: {
+        skills: readonly string[];
+        present(skill: string, seed: number, tier: number): { kind: string }[];
+      };
+    }
+  ).__levelSweep;
+  const past: string[] = [];
+  let looked = 0;
+  for (const skill of hook.skills)
+    for (const tier of [1, 2, 3])
+      for (let seed = 1; seed <= 8; seed++) {
+        if (hook.present(skill, seed, tier)[0]?.kind !== 'choice') continue;
+        looked++;
+        const panel = document.querySelector<HTMLElement>(`.${level}-panel`);
+        if (!panel) return [`no ${level} panel`];
+        const end = panel.getBoundingClientRect().right;
+        const inner = end - Number.parseFloat(getComputedStyle(panel).paddingRight);
+        for (const button of panel.querySelectorAll('.kit-step:last-child .kit-choices button')) {
+          const over = button.getBoundingClientRect().right - inner;
+          if (over > 1)
+            past.push(`${skill} t${tier} s${seed} "${button.textContent}" ${over.toFixed(0)}`);
+        }
+      }
+  return looked > 10 ? past : [`only ${looked} questions with answers to choose from`];
+}
+
+for (const level of ['cave', 'market', 'numberfort'] as const)
+  for (const lang of ['vi', 'en'])
+    test(`no answer of the ${level} runs past a narrow panel in ${lang}`, async ({ page }) => {
+      await openLevel(page, level, lang);
+      const wrong: string[] = [];
+      for (const { width, height } of NARROW_PANELS) {
+        await page.setViewportSize({ width, height });
+        const past = await page.evaluate(answersPastThePanelInPage, level);
+        wrong.push(...past.map((answer) => `${width}x${height} ${answer}`));
       }
       expect(wrong).toEqual([]);
     });

@@ -22,21 +22,31 @@
     button {
     min-width: max-content;
   }
-  /* Sentences on a phone: two to a row, their words wrapping inside the button, so the panel is no
-     taller than when they stood as wide as their words. */
-  @media (max-width: 700px) {
-    :is(.cave-panel, .market-panel, .numberfort-panel)
-      :is(.kit-choices--long, .kit-choices--sentences)
-      > .kit-choices__pair {
+}
+
+/* Answers of more than nine letters on an upright phone, and in the column 400 px wide at the right of
+   a tall computer screen: each pair has a row, and stands in two where its words need more. Two by two
+   ("7 giờ 25 phút") they leave the clock they are about its room; four rows of them took it. */
+@media (max-width: 700px) and (min-height: 521px), (min-width: 1250px) and (min-height: 800px) {
+  :is(.cave-panel, .market-panel, .numberfort-panel) .kit-choices {
+    &:is(.kit-choices--long, .kit-choices--sentences) > .kit-choices__pair {
       flex-basis: 100%;
-    }
-    /* An answer of more than nine letters keeps its whole line: one to a row, filling it. */
-    :is(.cave-panel, .market-panel, .numberfort-panel) .kit-choices--long .kit-choices__pair {
       flex-wrap: wrap;
     }
-    :is(.cave-panel, .market-panel, .numberfort-panel) .kit-choices--long button {
-      flex-basis: 100%;
+    &.kit-choices--long:not(.kit-choices--sentences) button {
+      padding-inline: 8px;
       white-space: nowrap;
     }
+    /* Only where one has more than seventeen letters does each get a row, its words wrapping there. */
+    &.kit-choices--long.kit-choices--sentences button {
+      flex-basis: 100%;
+    }
+  }
+}
+
+/* Two or three of them have a row each, but on a phone as low as a small one under Safari's bars. */
+@media (max-width: 700px) and (min-height: 600px) {
+  :is(.cave-panel, .market-panel, .numberfort-panel) .kit-choices--long > button {
+    flex-basis: 100%;
   }
 }
