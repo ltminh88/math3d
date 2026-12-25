@@ -19,6 +19,7 @@ import './english-run-low-sideways-pairs.css';
 import './english-run-low-sideways-boards-b.css';
 import './english-run-low-sideways-color.css';
 import './english-run-low-sideways-number-pictures.css';
+import './english-run-low-sideways-number-pictures-tall.css';
 import './english-run-low-sideways-cue-row.css';
 import './english-check-beside-the-listen-button.css';
 import './english-run-beside-a-notch.css';
