@@ -59,6 +59,10 @@
   font-weight: 900;
   pointer-events: auto;
   touch-action: manipulation;
+  /* Its colours may fade, its place may not: a tap on a button still gliding there misses it. */
+  transition:
+    background 0.15s,
+    filter 0.15s;
 }
 .valley-target--shape,
 .valley-target--block {

@@ -1,0 +1,124 @@
+/* A reading question on a low phone held sideways: the text and the question at the left, the
+   answers one under the other at the right, as wide as their words ask for. In two columns of
+   64 px cells the answers left the text 79 px on a 667x331 screen, so it ran over the edge and
+   took the question with it, and longer words broke in their cells. From 360 px of height and
+   700 px of width on, the two columns fit (read-answer-picture-fill-compact.css). */
+@media (min-width: 560px) and (max-width: 1000px) and (max-height: 359px) and (
+    orientation: landscape
+  ),
+  (min-width: 560px) and (max-width: 700px) and (max-height: 375px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="read-and-answer"] {
+    row-gap: 0;
+    > .english-widget__body {
+      grid-template-columns: minmax(0, 1fr) fit-content(45%);
+      gap: 0 8px;
+      > .english-choice-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+        min-width: clamp(84px, calc(30vw - 120px), 140px);
+        > .english-choice {
+          min-height: 46px;
+          font-size: 16px;
+          line-height: 1.15;
+          overflow-wrap: normal;
+          word-break: keep-all;
+        }
+      }
+    }
+    > .english-gloss {
+      line-height: 1.15;
+    }
+  }
+  /* The words of a line are set apart by this gap, not by spaces. */
+  .english-panel--asking .english-run .english-run__item .english-read-line {
+    gap: 0 5px;
+    margin-bottom: 0;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="read-and-answer"]
+    .english-question {
+    font-size: 16px;
+    text-align: left;
+  }
+  /* The meanings take the line of the instruction once the question is solved. */
+  .english-panel--asking
+    .english-run:has(.english-next:not([hidden]))
+    .english-widget[data-kind="read-and-answer"]
+    > .english-cue {
+    display: none;
+  }
+}
+
+/* The narrowest of them (568x320, 600x360): the question runs under the text and the answers. */
+@media (min-width: 560px) and (max-width: 639px) and (max-height: 375px) and (
+    orientation: landscape
+  ) {
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="read-and-answer"]
+    > .english-widget__body {
+    column-gap: 6px;
+    > .english-choice-grid {
+      grid-row: 1 / span 3;
+      gap: 3px;
+      min-width: 80px;
+      > .english-choice {
+        min-height: 44px;
+        padding: 2px;
+        font-size: 14px;
+      }
+    }
+    > .english-question {
+      grid-column: 1 / -1;
+    }
+    > .english-read-line {
+      column-gap: 4px;
+      padding-right: 46px;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+  }
+}
+
+/* A little higher (740x360, 800x360, 812x375) two columns of 64 px answers fit. A long word needs
+   the whole width of its cell, and the meanings take the line of the instruction here as well. */
+@media (min-width: 701px) and (max-width: 1000px) and (min-height: 360px) and (
+    max-height: 379px
+  ) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="read-and-answer"]
+    .english-choice-grid {
+    gap: 4px;
+    > .english-choice {
+      padding-inline: 2px;
+    }
+  }
+  .english-panel--asking
+    .english-run:has(.english-next:not([hidden]))
+    .english-widget[data-kind="read-and-answer"]
+    > .english-cue {
+    display: none;
+  }
+}
+@media (min-width: 701px) and (max-width: 760px) and (min-height: 360px) and (
+    max-height: 379px
+  ) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="read-and-answer"]
+    > .english-widget__body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+    column-gap: 8px;
+    > .english-choice-grid > .english-choice {
+      font-size: 15px;
+    }
+  }
+}

@@ -1,0 +1,143 @@
+/* Phones held sideways under Safari's bars (667x331, 812x325, 844x340, 874x352; from 360 px
+   of height on the boards' own sheets fit): cue and listen keep the left column, spare
+   height comes out of chrome and boards. Cue, listen, question,
+   picture and answers stay in sight asking, with hints and after a
+   wrong try; solved may drop cue, listen and check, keeping the
+   correct answer and gloss. Chrome and layout. */
+@media (min-width: 640px) and (max-height: 359px) and (orientation: landscape) {
+  .english-panel--asking .english-widget {
+    gap: 4px 8px;
+  }
+  .english-panel--asking .english-cue {
+    font-size: 13px;
+    line-height: 1.25;
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .english-panel--asking .english-feedback {
+    font-size: 13px;
+    line-height: 1.25;
+    min-height: 0;
+    margin: 0;
+    grid-area: feedback;
+    align-self: center;
+  }
+  .english-panel--asking .english-gloss {
+    font-size: 13px;
+    line-height: 1.25;
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .english-panel--asking .english-run .english-check {
+    min-height: 44px;
+  }
+  .english-panel--asking .english-run {
+    padding: 4px 8px;
+    gap: 2px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "header header" "item item" "feedback footer";
+  }
+  .english-panel--asking .english-widget__body {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind] .english-cue {
+    display: block;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind] .english-listen {
+    display: inline-flex;
+    min-height: 44px;
+  }
+  .english-panel--asking .english-run__header {
+    min-height: 0;
+    padding: 0;
+    grid-area: header;
+  }
+  .english-panel--asking .english-run__footer {
+    min-height: 0;
+    padding: 0;
+    grid-area: footer;
+  }
+  .english-panel--asking .english-widget .english-check {
+    min-height: 44px;
+  }
+  .english-panel--asking .english-run__item {
+    grid-area: item;
+    min-height: 0;
+  }
+  .english-panel--asking .english-listen {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+}
+@media (min-width: 640px) and (max-height: 359px) and (orientation: landscape) {
+  .english-panel--asking .english-run .english-feedback {
+    min-height: 0;
+  }
+  .english-panel--asking .english-run .english-run__item .english-widget {
+    gap: 2px 8px;
+  }
+  .english-panel--asking .english-run:has(.english-next:not([hidden])) .english-widget__body {
+    grid-column: 1 / -1;
+  }
+  .english-panel--asking .english-run:has(.english-next:not([hidden])) .english-gloss {
+    grid-column: 1 / -1;
+  }
+  .english-panel--asking
+    .english-run:has(.english-next:not([hidden]))
+    .english-run__item
+    .english-widget
+    .english-gloss {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .english-panel--asking
+    .english-run:has(.english-next:not([hidden]))
+    .english-run__item
+    .english-widget[data-kind]
+    .english-widget__body {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Solved: cue, listen and check really go (the taller-frame show
+   rules above must not win), and the board keeps its own row above
+   the gloss instead of overflowing the cue/listen rows. */
+@media (min-width: 640px) and (max-height: 359px) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run:has(.english-next:not([hidden]))
+    .english-run__item
+    .english-widget:not([data-kind="same-initial-sound"])
+    :is(.english-cue, .english-listen, .english-check) {
+    display: none;
+  }
+  .english-panel--asking
+    .english-run:has(.english-next:not([hidden]))
+    .english-run__item
+    .english-widget
+    > .english-widget__body {
+    grid-row: 2;
+  }
+  .english-panel--asking
+    .english-run:has(.english-next:not([hidden]))
+    .english-run__item
+    .english-widget:not([data-kind="same-initial-sound"])
+    > .english-gloss {
+    grid-row: 3;
+  }
+}
+
+/* 640x360, on the boards' own sheets: a remark of two or three lines cut the last story line of a
+   picture order, or the last meanings of a reading. */
+@media (min-width: 640px) and (max-width: 660px) and (min-height: 360px) and (max-height: 379px) {
+  .english-panel--asking
+    .english-run:has(
+      .english-widget:is([data-kind="number-pictures"], [data-kind="read-and-answer"])
+    )
+    > .english-feedback {
+    font-size: 13px;
+    line-height: 1.15;
+  }
+}

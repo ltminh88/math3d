@@ -108,3 +108,12 @@
     text-align: left;
   }
 }
+
+/* The scenes grow with the panel. On a phone 360 px high and 800 px wide they pushed the check
+   button 7 px out of sight; they stop at the size they have at 740x360. */
+@media (min-height: 360px) and (max-height: 379px) and (max-width: 1000px) {
+  .english-panel--asking .english-vc-scenes {
+    grid-template-columns: repeat(3, minmax(64px, 120px));
+    justify-content: center;
+  }
+}
