@@ -65,7 +65,7 @@ const NOT_THIS_SOUND: Readonly<Record<string, readonly string[]>> = {
 };
 
 /** Every pictured single bank word for one letter (X: words containing x). */
-function bankWordsForLetter(letter: string): EnglishWord[] {
+export function bankWordsForLetter(letter: string): EnglishWord[] {
   const banned = new Set(NOT_THIS_SOUND[letter] ?? []);
   return ENGLISH_WORD_BANK.filter(
     (w) =>
