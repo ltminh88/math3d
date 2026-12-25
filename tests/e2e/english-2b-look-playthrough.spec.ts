@@ -14,6 +14,7 @@ import { TRACE_GLYPHS_LOWER } from '../../src/english/content/trace-glyphs-lower
 import { TRACE_GLYPHS_UPPER } from '../../src/english/content/trace-glyphs-upper';
 import { sampleTraceStroke } from '../../src/english/engine/trace-stroke-geometry';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
+import { answeredWorkbookKind } from './workbook-kind-answers';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
@@ -122,6 +123,7 @@ async function traceLetter(page: Page, letter: string): Promise<void> {
 // the current item's answer comes from `window.__game.island.currentAnswer()`
 // (the hook reads the live run, whichever book it belongs to).
 async function answerRight(page: Page, tap: boolean): Promise<void> {
+  if (await answeredWorkbookKind(page, (target) => tapOrClick(target, tap))) return;
   const expected = await islandAnswer(page);
   if (!expected) throw new Error('no current answer');
   if (
