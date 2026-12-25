@@ -33,6 +33,53 @@
   stay away, so the first two or three items are in sight at once. None was before the child
   scrolled.
 
+## 2026-12-25 — English questions fit a phone while Safari shows its bars
+
+- Safari's bars leave a phone a low page: 553 px on the smallest iPhone held upright, 331 px held
+  sideways. The instruction, the button that says the sentence, the board and the answers of every
+  kind of question stand clear of each other there now. So do the meanings that appear once it is
+  solved. Held sideways, the word search and the sentence builder still scroll inside their board,
+  and so does the word search on the smallest iPhone held upright.
+- A reading of three lines with its question, and four sentences to put in the order of the
+  pictures, fit a phone held sideways too, from 320 px of height on. They ran out of the panel by up
+  to 62 px, and longer answers broke in their cells ("lunchbo/x"). On phones 360 px high the check
+  button of the sticker and the colour boards was cut.
+- Letters are as large as the room allows: letters to choose, single words and short sentences to
+  match are 16 to 26 px high, the capital letter of a letter pair 36 to 44 px.
+
+## 2026-12-25 — English questions use the room of an iPad
+
+- Answers and lines to read are 24 to 26 px high, letters to choose 40 px, and pictures and buttons
+  grow with them. A short question stands in the middle of the free room, not at its top.
+- The meanings have a place of their own once a question is solved. They ran over the remark and
+  the buttons in some kinds, and the question itself moved by up to 37 px when "Next" came in.
+- Held sideways, the English home screen has two columns.
+
+## 2026-12-25 — The toast and the points stay clear of the question
+
+- In a level the note "you have played this part many times today" lay over the question and the
+  number keys for a few seconds. It stands at the top left now, and "+2 XP" beside the panel. On a
+  low phone held sideways the note still covers a corner of what VLM says.
+- "+2 XP" stayed on the screen where the device asks for less motion. It leaves by itself now.
+
+## 2026-12-25 — Two quick taps count as one when the button has changed
+
+- A child who tapped "Next" twice answered the question that had just come in. A second tap within
+  0.15 seconds counts for nothing now when the button under it is a new one or says something new,
+  in the levels and in the dialogs. The same button pressed again counts, so 11 can be typed fast.
+
+## 2026-12-25 — The Valley's stones answer every tap
+
+- A hint or a remark makes the panel higher, and the board moves up to make room. Its buttons
+  followed one picture later and then glided for 0.15 seconds, so a quick tap, or any tap on a slow
+  tablet, landed where a stone had been and counted for nothing. They stand in their new places at
+  once now.
+
+## 2026-12-25 — English sentences heard once play without a network
+
+- The game meant to keep every clip a child has heard, but a browser asks for sound in pieces, and
+  pieces were never kept. The first time a clip plays it is fetched whole and stored now.
+
 ## 2026-12-24 — English asks something new before it repeats
 
 - With a book unlocked, every round that had an item of the book played it, so the same few came
