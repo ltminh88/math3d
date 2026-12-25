@@ -30,11 +30,13 @@ function extraCasePairItem(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng)
   const { targets, pool } = extraCasePairLetters(unit);
   if (targets.length === 0) throw new Error(`case-pair: no letters for stage ${unit.stage}`);
   const letter = pick(rng, targets);
-  // The block's own letters first (a recog block of four fills the board,
-  // mirror letters included — telling B from d is the lesson there).
+  // The block's own letters first. A CEC recog block of four fills the board,
+  // mirror letters included: telling B from d is the lesson there. LOOK leaves
+  // them out, as its workbook does.
+  const mirrorsStay = bookOf(unit) === 'cec';
   const distractors = shuffle(
     rng,
-    pool.filter((other) => other !== letter),
+    pool.filter((other) => other !== letter && (mirrorsStay || !casePairConfusable(letter, other))),
   ).slice(0, 3);
   // A two-letter block cannot fill four choices from itself; widen to the
   // alphabet, still unlike the target.

@@ -12,6 +12,9 @@ const LETTERS_BY_STAGE: Readonly<Record<number, string>> = {
   10: 'abdefghjkmnqrty',
 };
 
+/** Every letter whose two cases look unlike, so that pairing them is a real question. */
+export const UNLIKE_CASES: readonly string[] = [...(LETTERS_BY_STAGE[10] as string)];
+
 /** Letters a young child could mirror or rotate into the target; never its distractors. */
 const CONFUSABLE_GROUPS: readonly string[] = ['bdq', 'mn', 'gq'];
 
