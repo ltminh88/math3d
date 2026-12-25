@@ -98,10 +98,10 @@ jobs:
         env:
           PWTEST_SHARD_WEIGHTS: >-
             ${{ fromJSON('{
-            "desktop-chromium": "268:246:397:217",
-            "tablet-portrait": "205:211:113:179:300:120",
-            "mobile-pixel": "284:323:156:190",
-            "tablet-landscape": "293:331:329"
+            "desktop-chromium": "261:247:415:221",
+            "tablet-portrait": "199:173:143:81:382:166",
+            "mobile-pixel": "245:314:185:225",
+            "tablet-landscape": "256:301:412"
             }')[matrix.project] }}
       # On failure keep the evidence: test-results/ holds the per-test trace.zip,
       # error-context.md and failure screenshots (trace is 'retain-on-failure' in

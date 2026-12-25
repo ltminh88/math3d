@@ -69,6 +69,7 @@ for (const { level, skill, width, height } of CASES)
       `${skill} at ${width}x${height}: smallest picture word ${least}px at ${leastAt}, ${statesSeen} states`,
     );
     expect(statesSeen, 'states of the skill looked at').toBeGreaterThan(10);
+    expect(leastAt, 'a picture with words was seen').not.toBe('');
     if (least < 9) wrong.push(`smallest picture word ${least}px, under 9px`);
     expect(wrong, wrong.join('\n')).toEqual([]);
   });

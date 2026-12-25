@@ -1,8 +1,8 @@
-// Small words in a level stay readable on phones: the key-hint line under
-// the answers is at least 13 px where it shows (touch screens hide it), the
-// progress and guide cards carry no word under 13 px, and on a low sideways
-// phone the toast takes the guide card's place instead of lying over the
-// guide's words, the question panel, the leave button or the zoom group.
+// Small words in a level stay readable on phones: the progress and guide
+// cards carry no word under 13 px, and on a low sideways phone the toast
+// takes the guide card's place instead of lying over the guide's words,
+// the question panel, the leave button or the zoom group. The line about
+// the keys only shows with a mouse: key-line-reads-with-a-mouse.
 import { type Page, test } from '@playwright/test';
 import { enterLookLevel } from './english-run-in-level-panel';
 import { enterFieldWithLongPlots } from './field-long-plots';
@@ -78,11 +78,6 @@ for (const lang of ['vi', 'en'])
             };
             smallIn(`.${levelName}-progress`);
             smallIn(`.${levelName}-guide`);
-            const keys = document.querySelector(`.${levelName}-keys`) as HTMLElement | null;
-            if (keys && keys.getClientRects().length > 0) {
-              const size = Number.parseFloat(getComputedStyle(keys).fontSize);
-              if (size < 13) out.push(`keys line ${size}px`);
-            }
             if (innerWidth > innerHeight && innerHeight < 450) {
               const toast = document.querySelector('#toast') as HTMLElement;
               toast.textContent = text;

@@ -7,8 +7,8 @@ import { expect } from './legacy-live-save-fixtures';
 
 export const STEP_CARD_PANELS = ['garden', 'numberfort', 'market', 'workshop', 'cave'];
 
-/** A third of a key: a finger over the middle of one still lies on it. Only a remark of four lines
-    comes near it, everything else stands still. */
+/** A third of a key: a finger over the middle of one still lies on it. Only a long remark comes near
+    it, everything else stands still. */
 const HARDLY_MOVED = 15;
 
 export interface Asked {
@@ -76,34 +76,40 @@ function askInPage({ level, far }: { level: string; far: number }): Asked {
     else return false;
     return true;
   };
+  /** Takes back what a wrong try of a choose-several step left chosen. */
+  const clear = () => {
+    for (const chosen of inStep('[data-choice][aria-pressed="true"]')) press(chosen);
+  };
 
   const faults: string[] = [];
   let asked = 0;
+  /** Remembers where the answers of the step in hand stand; the function it returns compares. */
+  const watch = (question: string) => {
+    const key = answers()[0] as HTMLElement;
+    const place = key.getBoundingClientRect();
+    const height = picture();
+    return (when: string, says: string) => {
+      const now = key.getBoundingClientRect();
+      const by = Math.max(Math.abs(now.left - place.left), Math.abs(now.top - place.top));
+      const name = `${question}, ${when}`;
+      if (!key.isConnected) faults.push(`${name}: the answers are gone`);
+      else if (by > far) faults.push(`${name}: the answers moved by ${Math.round(by)} px`);
+      // Where the panel is as high as the screen allows, the picture makes room for the hint.
+      const shrunk = height - picture();
+      if (shrunk > height / 4)
+        faults.push(`${name}: the picture lost ${Math.round(shrunk)} of ${Math.round(height)} px`);
+      const hidden = panel.scrollHeight - panel.clientHeight;
+      if (hidden > 1) faults.push(`${name}: the panel scrolls ${hidden} px`);
+      const words = all(says)[0];
+      if (!words?.textContent || !words.offsetHeight) faults.push(`${name}: no words in sight`);
+    };
+  };
   for (const skill of hook.skills)
     for (const tier of [1, 2, 3] as const) {
       const [step] = hook.present(skill, 1, tier);
-      const [key] = answers();
-      if (!step || !key) continue;
+      if (!step || !answers()[0]) continue;
       asked += 1;
-      const place = key.getBoundingClientRect();
-      const height = picture();
-      const look = (when: string, says: string) => {
-        const now = key.getBoundingClientRect();
-        const by = Math.max(Math.abs(now.left - place.left), Math.abs(now.top - place.top));
-        const name = `${skill} t${tier}, ${when}`;
-        if (!key.isConnected) faults.push(`${name}: the answers are gone`);
-        else if (by > far) faults.push(`${name}: the answers moved by ${Math.round(by)} px`);
-        // Where the panel is as high as the screen allows, the picture makes room for the hint.
-        const shrunk = height - picture();
-        if (shrunk > height / 4)
-          faults.push(
-            `${name}: the picture lost ${Math.round(shrunk)} of ${Math.round(height)} px`,
-          );
-        const hidden = panel.scrollHeight - panel.clientHeight;
-        if (hidden > 1) faults.push(`${name}: the panel scrolls ${hidden} px`);
-        const words = all(says)[0];
-        if (!words?.textContent || !words.offsetHeight) faults.push(`${name}: no words in sight`);
-      };
+      const look = watch(`${skill} t${tier}`);
       const hint = document.querySelector<HTMLButtonElement>(`.${level}-hint-button`);
       for (let rung = 1; hint && !hint.disabled && rung <= 3; rung++) {
         hint.click();
@@ -114,6 +120,11 @@ function askInPage({ level, far }: { level: string; far: number }): Asked {
       const steps = hook.present(skill, 1, tier);
       let floor = foot();
       for (const [i, one] of steps.entries()) {
+        if (i > 0) {
+          const lookAgain = watch(`${skill} t${tier}, step ${i + 1}`);
+          if (answer(one, false)) lookAgain('answered wrong', '.feedback');
+          clear();
+        }
         if (!answer(one, true) || !answers().length) break;
         const moved = Math.abs(foot() - floor);
         if (moved > far)

@@ -1,8 +1,9 @@
 /* Maths in the daily-practice dialog on low sideways phones (667x331,
    812x325 with a notch, 844x340): a wrong answer with a hint open
    pushed the second row of number keys under the feedback line. The
-   dialog comes to the edge of the screen, the picture and the pad display
-   give height back, and every key keeps its 44 px. */
+   dialog comes to the edge of the screen, the pad's display gives height
+   back, and every key keeps its 44 px. The frame, the title and the rows
+   below the question serve the English questions too. */
 @media (max-height: 359px) and (orientation: landscape) {
   #dialog:has(> #dialog-content > .daily-steps) {
     max-height: calc(100dvh - 8px);
@@ -37,9 +38,6 @@
     top: 2px;
     right: 6px;
   }
-  #dialog-content .daily-scene svg {
-    max-height: 100px;
-  }
   #dialog-content .kit-step-card {
     font-size: 15px;
     gap: 4px 12px;
@@ -52,9 +50,12 @@
     margin-bottom: 2px;
     line-height: 1.25;
   }
-  /* The steps start below the close button in the corner. */
-  #dialog-content:has(> .daily-steps) > .daily-steps {
-    margin-top: 22px;
+  /* The close button reaches one line down into the question. Of words only that line keeps clear
+     of it (practice-dialog-math.css floats the spacer): pushed down as a whole, the last row of keys
+     lay under the hint. A picture starts below the button. */
+  #dialog-content .kit-step-card__steps .kit-step:first-child .kit-step__prompt::before {
+    width: 40px;
+    height: 1.2em;
   }
   #dialog-content:has(.daily-scene > .dialog-scene) > .daily-steps {
     margin-top: 22px;

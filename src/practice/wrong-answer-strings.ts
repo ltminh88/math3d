@@ -562,21 +562,21 @@ const twaRaw = defineStrings('wrongAnswer', {
     // Group 12 — the add/sub bugs (add-sub-bug-choice, add-sub-compare-estimate,
     // add-sub-number-line, add-sub-find-error)
     bugForgotCarry:
-      'You added column by column but forgot to carry 1 to the next column. Set it out again and add column by column from right to left.',
+      'You added column by column but forgot to carry 1 to the next column. Add again from right to left.',
     bugCarryNotAdded:
       'You carried 1 but did not add it to the next column. Add the carried 1 to that column.',
     bugSmallerFromLarger:
-      'You subtracted the smaller digit from the larger one in each column. When the top digit is smaller, borrow 1 from the column on the left.',
+      'You took the smaller digit from the larger one. When the top digit is smaller, borrow 1 from the left.',
     bugBorrowNoDecrement:
       'You borrowed 1 but forgot to take 1 away from the digit you borrowed from. Take 1 away there and work it out again.',
     bugZeroBorrowSkip:
-      'When you met a 0 you just wrote the digit below it and stopped borrowing. A 0 has to borrow 1 from the column on the left to make 10, lend 1 to the column on the right so it is 9, then work it out again.',
+      'You stopped borrowing at the 0. The 0 borrows 1 from the left to make 10, lends 1 to the right, and 9 is left.',
     bugZeroMinusNZero:
       'You saw 0 minus a number and wrote 0. Borrow 1 for the 0 and work it out again.',
     bugMisalignedColumns:
       'Your digits are not lined up. Write the lower number so the units line up under the units.',
     bugSecondRegroupDropped:
-      'You carried the first time but forgot the second carry. Work column by column and add each carry into the next column.',
+      'You carried the first time but forgot the second carry. Add each carry into the next column.',
     bugSecondRegroupDroppedSub:
       'You forgot to take 1 away after the second borrow. Do each column again.',
     bugNumberLine:
