@@ -109,14 +109,14 @@ export const LOOK_READING_TEXTS_MORE_U1_U6: readonly LookReadingText[] = [
   },
   {
     unit: 6,
-    lines: ['My bed is in the bedroom.', 'The clock is on the chair.', 'The chair is big.'],
+    lines: ['My bed is in the bedroom.', 'The cat is on the chair.', 'The chair is big.'],
     questions: [
       {
         prompt: 'Where is the bed?',
         choices: ['bedroom', 'bathroom', 'garden'],
         answer: 'bedroom',
       },
-      { prompt: 'What is on the chair?', choices: ['clock', 'cat', 'dog'], answer: 'clock' },
+      { prompt: 'What is on the chair?', choices: ['cat', 'clock', 'dog'], answer: 'cat' },
     ],
   },
 ];

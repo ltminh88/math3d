@@ -97,9 +97,9 @@ export const LOOK_EX_OWN_ITEMS_THIN_STAGE17_READ_MORE: readonly LookExOwnEntry[]
   ),
   read(
     17,
-    ['My mom is happy and great.', 'My dad is tired and sad.'],
+    ['My mom is happy and fine.', 'My dad is tired and sad.'],
     'How is my dad?',
-    ['tired', 'happy', 'great'],
+    ['tired', 'happy', 'fine'],
     'tired',
   ),
   read(
@@ -111,7 +111,7 @@ export const LOOK_EX_OWN_ITEMS_THIN_STAGE17_READ_MORE: readonly LookExOwnEntry[]
   ),
   read(
     17,
-    ['I need my small green scissors.', 'We need two big blue notebooks.'],
+    ['I need my small green scissors.', 'We like big blue notebooks.'],
     'What do I need?',
     ['scissors', 'notebook', 'ruler'],
     'scissors',
