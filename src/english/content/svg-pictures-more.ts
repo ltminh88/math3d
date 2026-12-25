@@ -99,3 +99,16 @@ export const SVG_ZUCCHINI = svg(
     `%3Ccircle cx='48' cy='48' r='11' fill='%23dcfce7' stroke='%23166534' stroke-width='4'/%3E` +
     `%3Ccircle cx='48' cy='48' r='4' fill='%23bbf7d0'/%3E`,
 );
+
+/** A number of two digits on one blue key, as the emoji for ten: two keys do not fit a small picture. */
+const numberKey = (digits: string): string =>
+  svg(
+    `%3Crect x='4' y='4' width='56' height='56' rx='12' fill='%233b82f6'/%3E` +
+      `%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='bold'%3E${digits}%3C/text%3E`,
+  );
+
+/** The number 11 (word `eleven`). */
+export const SVG_ELEVEN = numberKey('11');
+
+/** The number 12 (word `twelve`). */
+export const SVG_TWELVE = numberKey('12');
