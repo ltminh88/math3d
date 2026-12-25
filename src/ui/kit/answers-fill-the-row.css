@@ -23,8 +23,13 @@
       > .kit-choices__pair {
       flex-basis: 100%;
     }
-    :is(.cave-panel, .market-panel, .numberfort-panel) .kit-choices--long > button {
-      flex-basis: calc(50% - 5px);
+    /* A long answer keeps its whole line: one to a row, filling it. */
+    :is(.cave-panel, .market-panel, .numberfort-panel) .kit-choices--long .kit-choices__pair {
+      flex-wrap: wrap;
+    }
+    :is(.cave-panel, .market-panel, .numberfort-panel) .kit-choices--long button {
+      flex-basis: 100%;
+      white-space: nowrap;
     }
   }
 }

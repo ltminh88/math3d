@@ -21,24 +21,102 @@
     /* A hint is open: the board stands lower so the hint and the way on stay in sight. */
     &:has(> .hint-area:not([hidden])) {
       & .workshop-board-host:has(.workshop-fence) {
-        min-height: 104px;
+        height: 90px;
+        overflow: hidden;
       }
       & .workshop-board-host:has(.workshop-area, .workshop-thermometers) {
-        min-height: 80px;
+        height: 70px;
+        overflow: hidden;
       }
       & .workshop-fence.workshop-fence {
-        grid-template-rows: minmax(56px, 1fr) auto;
+        grid-template-rows: minmax(44px, 1fr) auto;
       }
       & .workshop-svg {
-        min-height: 56px;
+        min-height: 0;
+        max-height: 44px;
+      }
+      & .workshop-area svg {
+        max-height: 40px;
       }
       & .workshop-board > .workshop-tiles.workshop-tiles {
         --square: min(15px, (100cqw - 134px) / var(--columns));
-        min-height: 104px;
+        min-height: 90px;
+        overflow: hidden;
         & .workshop-tile-picture {
           max-height: calc(var(--rows) * 15px);
         }
       }
+    }
+  }
+}
+
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .workshop-panel:has(> .hint-area:not([hidden])) {
+    & :is(.kit-step-card__story, .kit-step__prompt) {
+      font-size: 14px;
+      line-height: 1.15;
+    }
+    & .kit-pad__display {
+      min-height: 20px;
+      line-height: 20px;
+    }
+    & :is(.feedback, .hint-area, .kit-step--done) {
+      font-size: 13px;
+      line-height: 1.15;
+    }
+  }
+}
+
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .workshop-panel:has(> .hint-area:not([hidden])) .workshop-walk {
+    font-size: 13px;
+    line-height: 1.15;
+  }
+}
+
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .workshop-panel:has(> .hint-area:not([hidden])) {
+    & :is(.hint-area, .feedback) {
+      margin-block: 0;
+    }
+    & .workshop-board {
+      padding-block: 0;
+    }
+  }
+}
+
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .workshop-panel:has(> .hint-area:not([hidden])) .workshop-fence.workshop-fence {
+    height: 90px;
+    overflow: hidden;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .workshop-panel:has(> .hint-area:not([hidden])) .workshop-station {
+    display: none;
+  }
+}
+
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .workshop-guide.workshop-guide {
+    padding-block: 4px;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .level-layer .workshop-panel.workshop-panel:has(> .hint-area:not([hidden])) {
+    max-height: calc(100% - 109px);
+  }
+}
+
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .workshop-panel:has(> .hint-area:not([hidden])) {
+    & .kit-pad {
+      gap: 4px;
+    }
+    & .workshop-actions {
+      margin-block: 0;
     }
   }
 }
