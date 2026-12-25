@@ -16,7 +16,8 @@
 ## 2026-12-25 — Answers fill their row and stay inside their buttons
 
 - In the cave, the market and the number fort the answers share the width of the panel, four in a
-  row or two and two, on upright phones and on computers. Only whole sentences have a line each.
+  row or two and two, on upright phones and on computers. Only whole sentences have a line each,
+  and so do the long answers of the garden on an upright phone.
 - On an iPad held sideways a number read out in words ran up to 67 px past the panel of the number
   fort. It takes two lines there now.
 - Long words stay whole: "firefighter" and "swimming" broke in the buttons of a small phone.
