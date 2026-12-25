@@ -89,3 +89,37 @@ test('valley figures and lengths stay clear of the round card', async ({ page })
   await present(page, 'geo-solid-identify', 3);
   expect(await clear(), 'block lengths at 844x390').toEqual([]);
 });
+
+test('turned block lengths do not lie on the block letters', async ({ page }) => {
+  await openLevel(page, 'valley', 'vi');
+  const overlaps = () =>
+    page.evaluate(() => {
+      const hits: string[] = [];
+      const sizes = [...document.querySelectorAll('.valley-chip--size')];
+      const letters = [...document.querySelectorAll('.valley-chip--letter')];
+      for (const size of sizes)
+        for (const letter of letters) {
+          const a = size.getBoundingClientRect();
+          const b = letter.getBoundingClientRect();
+          const x = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          const y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          if (x > 1 && y > 1)
+            hits.push(
+              `${size.textContent} on ${letter.textContent} ${x.toFixed(1)}x${y.toFixed(1)}`,
+            );
+        }
+      return hits;
+    });
+  for (const [width, height] of [
+    [375, 553],
+    [667, 375],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await present(page, 'geo-solid-identify', 2, 13);
+    for (let turn = 0; turn < 4; turn++) {
+      expect(await overlaps(), `${width}x${height} turn ${turn}`).toEqual([]);
+      await page.locator('.valley-turn').nth(1).click();
+      await settle(page);
+    }
+  }
+});

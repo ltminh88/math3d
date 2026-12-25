@@ -129,7 +129,21 @@ export class ValleyLabels {
     if (this.stale) this.lengths.measure();
     this.stale = false;
     for (const p of this.placed) centreOn(p.el, this.onScreen(camera, p.x, p.y, p.z));
-    this.lengths.place(turned, (x, y, z) => this.onScreen(camera, x, BOARD.top + y, z), goal);
+    // The letters stand first: a length goes out past its block's letter, never over it.
+    const letters = this.chips
+      .filter(({ chip }) => !chip.edge)
+      .map(({ chip, el }) => ({
+        ...this.onScreen(camera, chip.at[0], 0.35, chip.at[1]),
+        width: el.offsetWidth,
+        height: el.offsetHeight,
+      }))
+      .filter(({ width }) => width > 0);
+    this.lengths.place(
+      turned,
+      (x, y, z) => this.onScreen(camera, x, BOARD.top + y, z),
+      goal,
+      letters,
+    );
   }
 
   private onScreen(camera: Camera, x: number, y: number, z: number): Point {
