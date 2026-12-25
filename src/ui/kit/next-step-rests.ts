@@ -67,7 +67,10 @@ function onlyScrolled(button: Element, tap: Tap): boolean {
 
 /** Whether `button`, as it is now, is another one than the finger pressed, standing at (x, y) in its place. */
 function tookThePlace(button: Element, tap: Tap, x: number, y: number): boolean {
-  if (button === tap.button && button.textContent === tap.said) return false;
+  // The same button saying the same thing is pressed again on purpose: a digit typed twice. Not a
+  // wrong answer, which would miss twice with one choice, nor a place on a board (it says so).
+  const once = button.matches?.('.wrong, .incorrect, [data-double-tap="once"]') ?? false;
+  if (button === tap.button && button.textContent === tap.said && !once) return false;
   if (button !== tap.button && onlyScrolled(button, tap)) return false;
   const { left, right, top, bottom } = tap.place;
   return x >= left && x <= right && y >= top && y <= bottom;
@@ -123,7 +126,8 @@ function markWhatRests(screen: HTMLElement, tap: Tap): () => void {
  * "next" stood, so the second tap of a pair used to press a button that had only just appeared
  * under the finger. A tap somewhere else counts at once, and so does pressing the same button
  * again while it still says the same thing — a number with the same digit twice is typed that
- * way; a button that now says something else is a new button under the finger. A button that was
+ * way; a button that now says something else is a new button under the finger, and one marked
+ * wrong has been answered with: a double tap on a wrong answer is one miss. A button that was
  * shown before counts at once too when somebody has only scrolled to it. A key (`detail` 0)
  * counts at once and holds nothing back. The tap that counts for nothing does not start the
  * wait again.

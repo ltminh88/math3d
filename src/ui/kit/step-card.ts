@@ -114,6 +114,9 @@ export function createStepCard(
     options.onAnswer?.({ stepIndex: index, correct, answer });
     if (correct) finishStep();
     else {
+      // A double tap on the wrong answer is one miss: the place just pressed
+      // rests a moment, as it does when a right answer moves to the next step.
+      if (widget) restAfterStepChange(widget.element, pressed);
       announce(tk('tryAgain'), doc);
       // The feedback line that just appeared shrinks the steps area, so
       // the current step may hang below its edge again (the hint opening

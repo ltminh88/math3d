@@ -84,6 +84,8 @@ export class ValleyLabels {
       el.type = 'button';
       el.className = `valley-target valley-target--${target.kind}`;
       el.dataset.target = target.id;
+      // A double tap on a stone is one choice: a wrong one is one miss (next-step-rests.ts).
+      el.dataset.doubleTap = 'once';
       el.setAttribute('aria-label', this.nameOf(target));
       el.addEventListener('click', () => this.onTap(target.id));
       return { target, el };

@@ -42,6 +42,9 @@ export function mountInitialSoundGrid(
   const answerWords = new Set(item.answers);
   const selected = new Set<string>();
   let done = false;
+  // After a wrong check the button rests until the picks change, so a double
+  // tap on it is one miss and checking the same set again counts for nothing.
+  let checkRests = false;
   const buttons = item.choices.map((choice, index) => {
     const button = pictureChoiceButton(
       choice.picture,
@@ -57,6 +60,8 @@ export function mountInitialSoundGrid(
           button.classList.add('selected');
           button.classList.remove('wrong');
         }
+        checkRests = false;
+        check.removeAttribute('aria-disabled');
         refreshCheck();
       },
       doc,
@@ -68,7 +73,7 @@ export function mountInitialSoundGrid(
     {
       label: tei('check'),
       onClick: () => {
-        if (done || selected.size === 0) return;
+        if (done || selected.size === 0 || checkRests) return;
         const verdict = hooks.onAttempt({ kind: 'same-initial-sound', words: [...selected] });
         if (verdict.correct) {
           done = true;
@@ -82,6 +87,8 @@ export function mountInitialSoundGrid(
           check.disabled = true;
           hooks.onSolved();
         } else if (!verdict.reveal) {
+          checkRests = true;
+          check.setAttribute('aria-disabled', 'true');
           for (const button of buttons) {
             if (button.classList.contains('selected')) button.classList.add('wrong');
           }
@@ -122,6 +129,8 @@ export function mountInitialSoundGrid(
       const index = buttons.indexOf(pick);
       const choice = item.choices[index];
       if (choice) selected.delete(choice.word);
+      checkRests = false;
+      check.removeAttribute('aria-disabled');
       refreshCheck();
       return true;
     },
