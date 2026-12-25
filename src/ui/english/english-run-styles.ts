@@ -24,6 +24,7 @@ import './english-run-low-sideways-cue-row.css';
 import './english-check-beside-the-listen-button.css';
 import './english-run-beside-a-notch.css';
 import './english-letters-on-small-phones.css';
+import './english-long-words-in-buttons.css';
 import './read-answer-picture-fill-compact.css';
 import './read-answer-low-sideways.css';
 import './english-ipad-panel.css';
