@@ -12,11 +12,11 @@ type Hold = (event: Tap & { stopPropagation: () => void }) => void;
 
 /** A button standing at `place`, and a tap in its middle. */
 function button(left: number, top: number) {
-  const place = { left, right: left + 200, top, bottom: top + 48 } as DOMRect;
+  const place = { left, right: left + 200, top, bottom: top + 48 };
   const marks = new Map<string, string>();
   const element = {
     textContent: 'Tiếp theo',
-    getBoundingClientRect: () => place,
+    getBoundingClientRect: () => ({ ...place }) as DOMRect,
     hasAttribute: (name: string) => marks.has(name),
     setAttribute: (name: string, value: string) => marks.set(name, value),
     removeAttribute: (name: string) => marks.delete(name),
@@ -24,10 +24,14 @@ function button(left: number, top: number) {
   return {
     element,
     rests: () => marks.get('aria-disabled') === 'true',
+    move: (down: number): void => {
+      place.top += down;
+      place.bottom += down;
+    },
     tap: (timeStamp: number, detail = 1): Tap => ({
       detail,
       clientX: left + 100,
-      clientY: top + 24,
+      clientY: place.top + 24,
       timeStamp,
       target: { closest: () => element },
     }),
@@ -56,11 +60,29 @@ const NEXT = button(100, 500);
 const ANSWER_UNDER_IT = button(100, 500);
 const ANSWER_ELSEWHERE = button(100, 200);
 
+/** The browser tells whoever watches a page of a change before it does anything else. */
+const watching = new Set<() => void>();
+const theScreenHasChanged = (): void => {
+  for (const tell of watching) tell();
+};
+class Watcher {
+  constructor(private readonly tell: () => void) {}
+  observe(): void {
+    watching.add(this.tell);
+  }
+  disconnect(): void {
+    watching.delete(this.tell);
+  }
+}
+
 beforeEach(() => {
   vi.useFakeTimers();
+  vi.stubGlobal('MutationObserver', Watcher);
+  watching.clear();
 });
 afterEach(() => {
   vi.useRealTimers();
+  vi.unstubAllGlobals();
 });
 
 describe('two taps in quick succession on one screen', () => {
@@ -98,6 +120,24 @@ describe('two taps in quick succession on one screen', () => {
     expect(takes(ANSWER_UNDER_IT.tap(1_151))).toBe(true);
   });
 
+  it('a button that was there before counts at once when the screen has only been scrolled', () => {
+    const answer = button(100, 200);
+    const check = button(100, 260);
+    const takes = screen([answer, check]);
+    expect(takes(answer.tap(1_000))).toBe(true);
+    for (const scrolled of [answer, check]) scrolled.move(-60);
+    expect(takes(check.tap(1_050))).toBe(true);
+  });
+
+  it('the second counts for nothing on a button that the first tap has pushed under the finger', () => {
+    const answer = button(100, 200);
+    const hint = button(100, 260);
+    const takes = screen([answer, hint]);
+    expect(takes(answer.tap(1_000))).toBe(true);
+    hint.move(-60);
+    expect(takes(hint.tap(1_050))).toBe(false);
+  });
+
   it('a key counts at once, and does not hold back the tap after it', () => {
     const takes = screen();
     expect(takes(NEXT.tap(1_000))).toBe(true);
@@ -121,6 +161,19 @@ describe('a button that comes up under the finger', () => {
     expect(answer.rests()).toBe(true);
     vi.advanceTimersByTime(120);
     expect(answer.rests()).toBe(false);
+  });
+
+  it('says so at once, before anyone can ask it', () => {
+    const next = button(100, 500);
+    const answer = button(100, 500);
+    const shown = [next];
+    const takes = screen(shown);
+    takes(next.tap(1_000));
+    shown.splice(0, 1, answer);
+    theScreenHasChanged();
+    expect(answer.rests()).toBe(true);
+    vi.advanceTimersByTime(160);
+    expect([answer.rests(), watching.size]).toEqual([false, 0]);
   });
 
   it('leaves alone the button that was pressed and every button standing elsewhere', () => {

@@ -37,12 +37,34 @@ export function restAfterStepChange(answers: HTMLElement, pressed: DOMRect | nul
   answers.addEventListener('click', hold, true);
 }
 
-/** A tap that counted: the button, what it said, and where it stood. */
-type Tap = { button: Element; said: string; place: DOMRect };
+/** A tap that counted: the button, what it said, where it stood, and how far down every button was. */
+type Tap = { button: Element; said: string; place: DOMRect; tops: Map<Element, number> };
+
+/** A button sinks a few pixels while it is pressed; a screen that scrolls moves farther. */
+const PRESS_PX = 4;
+
+function buttonTops(screen: HTMLElement): Map<Element, number> {
+  const tops = new Map<Element, number>();
+  for (const button of screen.querySelectorAll('button')) {
+    const { top, bottom } = button.getBoundingClientRect();
+    if (bottom > top) tops.set(button, top);
+  }
+  return tops;
+}
+
+/** Whether `button` was in sight at the tap and has only been scrolled, the pressed one along with it. */
+function scrolledAlong(button: Element, tap: Tap): boolean {
+  const from = tap.tops.get(button);
+  if (from === undefined) return false;
+  const moved = button.getBoundingClientRect().top - from;
+  const pressedMoved = tap.button.getBoundingClientRect().top - tap.place.top;
+  return Math.abs(moved) > PRESS_PX && Math.abs(moved - pressedMoved) <= PRESS_PX;
+}
 
 /** Whether `button`, as it is now, is another one than the finger pressed, standing at (x, y) in its place. */
 function tookThePlace(button: Element, tap: Tap, x: number, y: number): boolean {
   if (button === tap.button && button.textContent === tap.said) return false;
+  if (button !== tap.button && scrolledAlong(button, tap)) return false;
   const { left, right, top, bottom } = tap.place;
   return x >= left && x <= right && y >= top && y <= bottom;
 }
@@ -50,7 +72,8 @@ function tookThePlace(button: Element, tap: Tap, x: number, y: number): boolean 
 /**
  * While a tap on them counts for nothing, the buttons that have come up under the finger say that
  * they rest, so whoever asks first (a screen reader, an automated tap) waits instead of losing it.
- * They come up a moment after the tap, when the answer is stored or the next question is drawn.
+ * The browser tells of a change of the page before it does anything else, so nobody finds such a
+ * button unmarked; the clock catches what moves without a change of the page.
  */
 function markWhatRests(screen: HTMLElement, tap: Tap): () => void {
   const resting = new Set<Element>();
@@ -63,11 +86,17 @@ function markWhatRests(screen: HTMLElement, tap: Tap): () => void {
       resting.add(button);
     }
   };
-  const first = setTimeout(mark);
-  const watch = setInterval(mark, 10);
+  const changes = new MutationObserver(mark);
+  changes.observe(screen, {
+    subtree: true,
+    childList: true,
+    characterData: true,
+    attributes: true,
+  });
+  const clock = setInterval(mark, 20);
   const wake = (): void => {
-    clearTimeout(first);
-    clearInterval(watch);
+    changes.disconnect();
+    clearInterval(clock);
     clearTimeout(end);
     for (const button of resting) button.removeAttribute('aria-disabled');
     resting.clear();
@@ -83,7 +112,8 @@ function markWhatRests(screen: HTMLElement, tap: Tap): () => void {
  * "next" stood, so the second tap of a pair used to press a button that had only just appeared
  * under the finger. A tap somewhere else counts at once, and so does pressing the same button
  * again while it still says the same thing — a number with the same digit twice is typed that
- * way; a button that now says something else is a new button under the finger. A key
+ * way; a button that now says something else is a new button under the finger. A button the
+ * child could already see counts at once too when the screen was only scrolled to it. A key
  * (`detail` 0) counts at once and holds nothing back. The tap that counts for nothing does
  * not start the wait again.
  */
@@ -103,7 +133,8 @@ export function restDoubleTaps(screen: HTMLElement): void {
         return;
       }
       wake();
-      last = { button, said: button.textContent ?? '', place: button.getBoundingClientRect() };
+      const place = button.getBoundingClientRect();
+      last = { button, said: button.textContent ?? '', place, tops: buttonTops(screen) };
       lastAt = at;
       wake = markWhatRests(screen, last);
     },
