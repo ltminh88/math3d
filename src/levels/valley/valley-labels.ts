@@ -59,8 +59,13 @@ export class ValleyLabels {
   }
 
   setSize(width: number, height: number): void {
-    this.width = Math.max(1, width);
-    this.height = Math.max(1, height);
+    const nextWidth = Math.max(1, width);
+    const nextHeight = Math.max(1, height);
+    // A turned phone may set the chips in another size: measure them again.
+    if (nextWidth !== this.width || nextHeight !== this.height)
+      for (const entry of this.chips) entry.width = 0;
+    this.width = nextWidth;
+    this.height = nextHeight;
     this.stale = true;
   }
 

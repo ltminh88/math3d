@@ -87,4 +87,39 @@ describe('valley letter chips', () => {
     labels.place(camera);
     expect(chip.reads).toBe(shownReads);
   });
+
+  it('are measured again when the screen changes size', () => {
+    const made: FakeElement[] = [];
+    vi.stubGlobal('document', {
+      createElement: () => {
+        const el = new FakeElement();
+        made.push(el);
+        return el;
+      },
+    });
+    const labels = new ValleyLabels(
+      new FakeElement() as never,
+      () => '',
+      () => {},
+    );
+    labels.setSize(640, 360);
+    labels.setRound([{ kind: 'letter', text: 'A', at: [0, 0] }], []);
+    const chip = made.at(-1) as FakeElement;
+    const camera = new PerspectiveCamera(40, 640 / 360, 0.1, 100);
+    camera.position.set(0, 8, 10);
+    camera.lookAt(0, 0, 0);
+    labels.place(camera);
+    const firstReads = chip.reads;
+    expect(firstReads).toBeGreaterThan(0);
+
+    // Turning the phone: the chip type may change size with the screen.
+    labels.setSize(360, 640);
+    labels.place(camera);
+    const turnedReads = chip.reads;
+    expect(turnedReads).toBeGreaterThan(firstReads);
+    camera.position.set(2, 8, 10);
+    camera.lookAt(0, 0, 0);
+    labels.place(camera);
+    expect(chip.reads).toBe(turnedReads);
+  });
 });
