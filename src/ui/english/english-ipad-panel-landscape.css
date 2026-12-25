@@ -1,0 +1,80 @@
+/* English panel on iPad landscape: wide panel beside the guide card,
+   and the Safari-bar step-down for english-ipad-panel.css. */
+/* Landscape iPad: the panel widens toward the guide card, which keeps its
+   own 224 px column so its words stay in sight. */
+@media (min-width: 1000px) and (min-height: 600px) and (max-width: 1279px) and (
+    orientation: landscape
+  ),
+  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  .level-layer .island-panel.english-panel--asking,
+  .level-layer .look-panel.english-panel--asking {
+    top: 76px;
+    left: auto;
+    right: 16px;
+    bottom: 16px;
+    width: min(960px, calc(100% - 260px));
+    max-height: calc(100% - 92px);
+  }
+  .level-layer:has(.english-panel--asking) .island-guide:not(.island-guide--chip),
+  .level-layer:has(.english-panel--asking) .look-guide {
+    top: 76px;
+    left: 16px;
+    right: auto;
+    width: 224px;
+  }
+  /* Nothing is left to check once the answer is right, and held sideways the meanings need the
+     button's place. The first-sound board has room for both. */
+  .level-layer
+    .english-panel--asking
+    .english-run:has(.english-next:not([hidden]))
+    .english-widget:not([data-kind="same-initial-sound"])
+    .english-check {
+    display: none;
+  }
+}
+
+/* Landscape with Safari's bars (under 740 px tall): English text keeps an
+   18 px floor and pictures shrink just enough that nothing scrolls. */
+@media (min-width: 700px) and (min-height: 600px) and (max-height: 739px) and (max-width: 1279px) {
+  .level-layer .english-panel--asking .english-run {
+    --en-font: 18px;
+    --en-answer: 24px;
+    --en-meaning: 16px;
+    --en-pic: 72px;
+    --en-button: 44px;
+    gap: 6px;
+    padding: 10px 16px;
+  }
+  .level-layer .english-panel--asking .english-run .english-widget {
+    gap: 10px;
+  }
+  .level-layer .english-panel--asking .english-run .english-prompt {
+    font-size: 34px;
+  }
+  .level-layer .english-panel--asking .english-run .english-question {
+    font-size: 28px;
+  }
+  .level-layer .english-panel--asking .english-run .english-run__title {
+    font-size: 20px;
+  }
+  .level-layer .english-panel--asking .english-run .english-feedback {
+    min-height: 20px;
+  }
+  /* Tracing: the remark stands beside the buttons, and the pad gets the room of its line. */
+  .level-layer .english-panel--asking .english-run:has([data-kind="trace-letter"]) {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) auto minmax(0, 1fr);
+    > * {
+      grid-column: 1 / -1;
+    }
+    > .english-feedback {
+      grid-area: 3 / 1;
+      align-self: center;
+      line-height: 1.2;
+      text-align: right;
+    }
+    > .english-run__footer {
+      grid-area: 3 / 2;
+    }
+  }
+}

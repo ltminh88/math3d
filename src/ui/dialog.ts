@@ -5,6 +5,7 @@ import { translateLongText } from '../i18n/legacy-translator';
 import { isLevelRunning } from '../levels/shared/level-gates';
 import { type DialogKind, gameState, getWorld } from './game-state';
 import { byId } from './icons';
+import { restDoubleTaps } from './kit/next-step-rests';
 import { closeMap } from './map-overlay';
 import { finishQuizOnClose } from './quiz-answer';
 
@@ -40,6 +41,7 @@ export function closeDialog(): void {
 }
 
 export function wireDialog(): void {
+  restDoubleTaps(byId('dialog'));
   byId('dialog').addEventListener('close', () => {
     if (gameState.dialogKind === 'quiz') finishQuizOnClose();
     const world = getWorld();
