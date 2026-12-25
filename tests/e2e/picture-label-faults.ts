@@ -239,15 +239,17 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
     }
     for (const { text, r } of labels) {
       const hitStroke = strokes.find(({ box, points }) => {
+        // Digits and capitals fill their box only from a fifth below the top: the room over them is
+        // empty.
+        const empty = /^[\dA-Z]+$/.test(text) ? r.height / 5 : 0;
         // A label wholly inside a drawn shape (a note, a column, the
         // object on a ruler) sits on its fill, not on its outline.
         const inside =
           r.left >= box.left - 1 &&
           r.right <= box.right + 1 &&
-          r.top >= box.top - 1 &&
+          r.top + empty >= box.top - 1 &&
           r.bottom <= box.bottom + 1;
-        // A digit fills its box only from a fifth below the top: the room over it is empty.
-        const top = r.top + (/^\d+$/.test(text) ? r.height / 5 : 1);
+        const top = r.top + Math.max(empty, 1);
         return (
           !inside &&
           points.some(
