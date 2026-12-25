@@ -142,3 +142,38 @@ test('no dashed ring waits in the top-left corner for its place', async ({ page 
   await settle(page);
   await expect(page.locator('.valley-target').first()).toBeVisible();
 });
+
+test('the field number keys stay inside their panel', async ({ page }) => {
+  await page.setViewportSize({ width: 700, height: 521 });
+  await openLevel(page, 'field', 'vi');
+  // A missing-factor round of stage 3, which answers on the number pad.
+  await page.evaluate(() => {
+    window.__game?.seedStageProgress('field', [2, 2]);
+    let state = 3005;
+    Math.random = () => {
+      state |= 0;
+      state = (state + 0x6d2b79f5) | 0;
+      let t = Math.imul(state ^ (state >>> 15), 1 | state);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  });
+  await page.locator('.level-leave').click();
+  await page.evaluate(() => window.__game?.enterLevel('field' as never));
+  await expect(page.locator('.field-pad')).toBeVisible();
+  const outside = () =>
+    page.evaluate(() => {
+      const panel = document.querySelector('.field-panel')?.getBoundingClientRect();
+      if (!panel) throw new Error('field panel missing');
+      return [...document.querySelectorAll('.field-pad .kit-pad__key')]
+        .map((key) => key.getBoundingClientRect())
+        .filter((r) => r.width > 0 && (r.left < panel.left - 1 || r.right > panel.right + 1))
+        .map(
+          (r) => `${Math.round(r.left)}..${Math.round(r.right)} past ${Math.round(panel.right)}`,
+        );
+    });
+  expect(await outside(), 'keys at 700x521').toEqual([]);
+  await page.setViewportSize({ width: 320, height: 568 });
+  await settle(page);
+  expect(await outside(), 'keys at 320x568').toEqual([]);
+});
