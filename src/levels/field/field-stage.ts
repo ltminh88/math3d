@@ -127,16 +127,23 @@ export function createFieldStage(lowPower: boolean): FieldStage {
       lastFit = { view, box, plot };
       const panelTop = height - view.bottom - EDGE_PX;
       const share = (part: number) => view.top + height * part;
+      const top = view.top + EDGE_PX;
+      // The equation label under the plot keeps its room above the panel, and the plot takes
+      // what is left: a tall panel (a hint open, the round solved) makes the plot smaller,
+      // never slides the label under the panel or out of sight. Only where that would leave
+      // the plot next to nothing does it take a quarter of the height whatever the panel
+      // leaves, so that there is a plot at all.
+      const labelRoom = panelTop - LABEL_PX;
+      const bottom = plot
+        ? labelRoom - top >= 72
+          ? labelRoom
+          : Math.max(labelRoom, Math.min(share(0.25), Math.max(panelTop, share(0.12))))
+        : Math.max(panelTop, share(0.25));
       const free = {
         left: EDGE_PX,
         right: Math.max(width - view.right - EDGE_PX, width * 0.4),
-        top: view.top + EDGE_PX,
-        // A quarter of the height, whatever the panel leaves. A plot takes the room of its label
-        // for that, but stays above the panel: the child counts its rows. Only where the cards
-        // leave next to nothing it goes on below, so that there is a plot at all.
-        bottom: plot
-          ? Math.max(panelTop - LABEL_PX, Math.min(share(0.25), Math.max(panelTop, share(0.12))))
-          : Math.max(panelTop, share(0.25)),
+        top,
+        bottom,
       };
       camera.aspect = width / height;
       const phone = width <= height * 1.05 || height < 500;
