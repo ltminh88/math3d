@@ -139,6 +139,26 @@
   .level-layer .workshop-panel.workshop-panel:has(.workshop-tiles) {
     grid-template-columns: 288px max-content minmax(0, 1fr);
   }
+  /* Two shapes take the whole width, side by side: the hint opens between them and the keys. */
+  .level-layer .workshop-panel.workshop-panel:has(.workshop-tiles--pair) {
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "board board"
+      "hint hint"
+      "card card"
+      "actions feedback"
+      "keys keys";
+    &.answered {
+      grid-template-areas:
+        "board board"
+        "hint hint"
+        "card card"
+        "feedback feedback"
+        "actions actions"
+        "keys keys";
+    }
+  }
 }
 
 /* The remark, beside the hint button: that row is always there. */

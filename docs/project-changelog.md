@@ -31,6 +31,8 @@
 - On an 11 or 13 inch iPad held sideways the panel hung from the top, so every finished step pushed
   the answers down, by up to 170 px. It stands on the bottom now and grows upwards: from one step to
   the next the answers stay under the finger.
+- Four remarks on a wrong sum are shorter in the English version. Three lines long, they pushed the
+  keys down under the finger.
 - A month's calendar keeps its size when a hint opens.
 
 ## 2026-12-26 — The daily practice fits the lowest phones
@@ -40,15 +42,18 @@
   dialog on the smallest iPhone held upright. Every key stays in sight now, and the close button no
   longer lies on the question.
 - The English questions of the daily practice show the meaning, the remark and "Next" together on
-  the same phones. They had to be scrolled once they were answered.
+  the same phones. They had to be scrolled once they were answered. On the lowest of them the words
+  to put in order have the whole width, and the button that checks them stands at the end of their
+  line.
 - After the last miss of an English question the answer, its meaning and "Next" fit phones 640 to
-  700 px wide held sideways.
+  700 px wide held sideways, with the button that says the answer aloud beside them.
 
 ## 2026-12-26 — Notices and key hints in a level can be read
 
 - On a phone held sideways a notice, such as the one that a stage gives no more coins today, lay
   across the guide's card, so neither could be read. For its few seconds the notice has the card's
-  place to itself now. In the Valley it stands below the zoom buttons.
+  place to itself now. In the Valley it stands below the zoom buttons. The "+10 XP" of a right answer
+  floats above it.
 - The line about the number keys under the answers, shown on computers, has 13 px letters in the
   nine levels that have one. They were 11 px.
 
