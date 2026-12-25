@@ -1,6 +1,7 @@
 // Word bank, block Q–T (Phase 2A, self-written): simple Pre-A1 words with a
 // short Vietnamese gloss and an emoji picture. Every word has a picture.
 import type { EnglishWord } from '../english-types';
+import { SVG_TWELVE } from './number-key-pictures';
 import {
   SVG_QUACK,
   SVG_QUILT,
@@ -9,7 +10,7 @@ import {
   SVG_SQUARE,
   SVG_TRIANGLE,
 } from './svg-pictures';
-import { SVG_QUAIL, SVG_TWELVE } from './svg-pictures-more';
+import { SVG_QUAIL } from './svg-pictures-more';
 
 export const WORD_BANK_Q_T: readonly EnglishWord[] = [
   { word: 'question', gloss: 'câu hỏi', picture: '❓' },

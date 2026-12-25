@@ -147,6 +147,7 @@ export function widgetRoot(
   body.className = 'english-widget__body';
   const gloss = doc.createElement('p');
   gloss.className = 'english-gloss';
+  gloss.lang = 'vi'; // The meanings are Vietnamese in an English game as well.
   gloss.hidden = true;
   root.append(body, gloss);
   return { root, body, gloss };

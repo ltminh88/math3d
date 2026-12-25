@@ -79,7 +79,7 @@ export class ValleyBoardViews {
   }
 
   get settled(): boolean {
-    return this.camera.settled && this.solids.settled;
+    return this.camera.settled && this.solids.settled && this.labels.standing;
   }
 
   toggleLift(index: number): void {

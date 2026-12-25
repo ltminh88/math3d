@@ -7,6 +7,7 @@
 // the offline e2e spec opts in with `?pwa=1`, so the other e2e specs never run under a
 // service worker.
 import { registerSW } from 'virtual:pwa-register';
+import { restDoubleTaps } from './kit/next-step-rests';
 import { createUiButton } from './kit/ui-button';
 import { sw } from './sw-update-prompt-strings';
 import './sw-update-prompt.css';
@@ -45,6 +46,8 @@ export function mountSwUpdatePrompt(
   onReload: () => void,
   doc: Document = document,
 ): SwUpdatePrompt {
+  // "Để sau" uncovers the game: the second tap of an eager finger must not press what lies there.
+  restDoubleTaps(root);
   root.setAttribute('role', 'alertdialog');
   root.setAttribute('aria-label', sw('message'));
   const message = doc.createElement('p');

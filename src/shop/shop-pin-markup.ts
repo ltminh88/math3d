@@ -6,8 +6,11 @@ import { PIN_LENGTH, type PinEntry } from './shop-pin-entry-flow';
 
 const KEY_ORDER = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const;
 
+/** The pad is drawn anew after every digit; the same digit twice, however fast, is still meant. */
+const SAME_KEY = 'data-double-tap="again"';
+
 const digitKey = (d: string): string =>
-  `<button type="button" class="pin-key" data-action="digit" data-item="pin" data-digit="${d}">${d}</button>`;
+  `<button type="button" class="pin-key" data-action="digit" data-item="pin" data-digit="${d}" ${SAME_KEY}>${d}</button>`;
 
 /** "Forgot PIN": a pointer must hold it 3 s (a keyboard press goes straight to the question). */
 export const forgotButtonHtml = (): string =>
@@ -26,7 +29,7 @@ export function pinScreenHtml(entry: PinEntry, context: string, status: string):
   const canForget = entry.purpose === 'verify' || entry.purpose === 'change-old';
   const keys = [
     ...KEY_ORDER.map(digitKey),
-    `<button type="button" class="pin-key pin-erase" data-action="pin-erase" data-item="pin">${tgift('pinErase')}</button>`,
+    `<button type="button" class="pin-key pin-erase" data-action="pin-erase" data-item="pin" ${SAME_KEY}>${tgift('pinErase')}</button>`,
     digitKey('0'),
     `<button type="button" class="primary pin-key pin-ok" data-action="pin-ok" data-item="pin"${full ? '' : ' disabled'}>${tgift('pinOk')}</button>`,
   ].join('');

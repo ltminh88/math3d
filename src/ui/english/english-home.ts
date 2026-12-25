@@ -9,6 +9,7 @@ import { enterLevelFromMap, isLevelRunning } from '../../levels/shared/level-gat
 import { appSettings } from '../../store/app-settings';
 import { activeProfile } from '../active-learner';
 import { byId } from '../icons';
+import { restDoubleTaps } from '../kit/next-step-rests';
 import { mathAllowed } from '../learner-landing';
 import { returnToMenu } from '../menu-language-start';
 import { connectedStore } from '../progress-sync';
@@ -88,6 +89,8 @@ function ensureHome(): HTMLElement {
     'click',
     leaveEnglishMode,
   );
+  // The button that ends a run gives way to the stages: an eager finger must not open one.
+  restDoubleTaps(section);
   (byId('world').parentElement as HTMLElement).append(section);
   home = section;
   return section;
