@@ -1,0 +1,108 @@
+/* Maths in the daily-practice dialog on low sideways phones (667x331,
+   812x325 with a notch, 740x360, 844x340): a wrong answer with a hint open
+   pushed the second row of number keys under the feedback line. The
+   dialog comes to the edge of the screen, the picture and the pad display
+   give height back, and every key keeps its 44 px. */
+@media (max-height: 360px) and (orientation: landscape) {
+  #dialog:has(> #dialog-content > .daily-steps) {
+    max-height: calc(100dvh - 8px);
+    padding: 4px 12px;
+  }
+  #dialog-content:has(> .daily-steps) > #dialog-title {
+    font-size: 16px;
+    line-height: 1.1;
+    margin: 0;
+  }
+  #dialog-content:has(> .daily-steps) > :is(.daily-hint-area, .feedback, .daily-footer) {
+    margin-block: 2px;
+  }
+  #dialog-content:has(> .daily-steps) > :is(.daily-hint-area, .feedback) {
+    font-size: 13px;
+    line-height: 1.2;
+    padding-block: 2px;
+  }
+  #dialog-content:has(> .daily-steps) .daily-hint,
+  #dialog-content:has(> .daily-steps) .daily-next {
+    min-height: 44px;
+    padding-block: 4px;
+  }
+  #dialog-content .daily-scene svg {
+    max-height: 100px;
+  }
+  #dialog-content .kit-step-card {
+    font-size: 15px;
+    gap: 4px 12px;
+  }
+  #dialog-content .kit-step-card__story {
+    line-height: 1.25;
+  }
+  #dialog-content .kit-step__prompt,
+  #dialog-content .kit-step__statement {
+    margin-bottom: 2px;
+    line-height: 1.25;
+  }
+  #dialog-content .kit-step-card .kit-pad {
+    gap: 4px;
+  }
+  #dialog-content .kit-step-card .kit-pad__display {
+    min-height: 32px;
+    line-height: 1.2;
+  }
+  #dialog-content .kit-step-card button {
+    min-height: 44px;
+  }
+  #dialog-content .kit-step-card .kit-pad__key {
+    height: 44px;
+    padding-block: 2px;
+  }
+  #dialog-content .kit-step-card :is(.kit-choices, .kit-multi, .kit-match) {
+    gap: 4px;
+  }
+  #dialog-content .kit-step-card :is(.kit-multi__option, .kit-choice) {
+    padding-block: 4px;
+  }
+  #dialog-content .kit-step-card:has(.kit-match) {
+    gap: 2px;
+  }
+  /* Wrong with a hint open, the story line gives its height to the board;
+     the prompt and the hint still say what to do. */
+  #dialog-content:has(.feedback:not(:empty)) .kit-step-card:has(.kit-match) .kit-step-card__story {
+    display: none;
+  }
+  #dialog-content .kit-step-card:has(.kit-match) .kit-step-card__story,
+  #dialog-content .kit-step-card:has(.kit-match) .kit-step__prompt {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  #dialog-content .kit-match__columns,
+  #dialog-content .kit-match__column {
+    gap: 2px;
+  }
+  #dialog-content :is(.kit-match__left, .kit-match__right) {
+    box-sizing: border-box;
+    height: 44px;
+    min-height: 44px;
+    padding-block: 2px;
+    line-height: 1.15;
+  }
+  #dialog-content:has(.kit-match) > :is(.daily-hint-area, .feedback) {
+    margin-block: 0;
+  }
+  #dialog-content .kit-step-card:has(.kit-match) .kit-step__prompt {
+    margin-bottom: 0;
+  }
+}
+
+/* Small upright phones (375x553): a two-step word problem with a hint open
+   ran 7 px past the dialog. */
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 599px) {
+  #dialog-content:has(> .daily-steps) > :is(.daily-hint-area, .feedback) {
+    font-size: 13px;
+    line-height: 1.2;
+    padding-block: 2px;
+    margin-block: 2px;
+  }
+  #dialog-content .kit-step-card__steps {
+    gap: 2px;
+  }
+}
