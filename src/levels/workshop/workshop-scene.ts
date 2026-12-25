@@ -91,6 +91,7 @@ function start(ctx: LevelContext): LevelSession {
       props.setTiles(cells, { w, h });
     },
     onLevelDone(earned, stars) {
+      ctx.finished?.();
       panel.hide();
       panel.say(ws('doneTitle'));
       ctx.audio.celebrate();

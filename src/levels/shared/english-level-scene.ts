@@ -106,6 +106,7 @@ export function createEnglishLevelScene<S extends EnglishLevelStrings>(
     const showDone = (run: EnglishRunResult): void => {
       if (disposed) return;
       result = run;
+      if (run.completed) ctx.finished?.();
       // A completed run walks the rest of the way to the goal while the
       // done card shows; an uncompleted one stays at the stop she earned
       // (a run left early never reaches here).

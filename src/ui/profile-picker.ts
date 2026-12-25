@@ -14,6 +14,7 @@ import { landAfterPick } from './learner-landing';
 import { tp } from './profile-picker-strings';
 import { connectedStore, switchPlayer } from './progress-sync';
 import { renderProgress } from './render-progress';
+import { savedRunsNote } from './runs-left-behind';
 import { restartStickerEarning } from './sticker-book';
 import { showToast } from './toast-and-persist';
 
@@ -77,6 +78,8 @@ async function choose(profileId: string, activeId: string): Promise<void> {
     }
     closeProfilePicker();
     await landAfterPick(before);
+    const saved = savedRunsNote(profileId);
+    if (saved) showToast(saved);
   } finally {
     choosing = false;
   }

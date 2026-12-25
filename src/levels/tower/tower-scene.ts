@@ -99,6 +99,7 @@ function start(ctx: LevelContext): LevelSession {
         frame();
         return;
       }
+      ctx.finished?.();
       panel.hide();
       panel.say(ts('doneTitle'));
       floors.celebrate();

@@ -17,6 +17,7 @@ import { landAfterPick } from './learner-landing';
 import { openProfilePicker } from './profile-picker';
 import { connectStore, flushProgress } from './progress-sync';
 import { renderProgress } from './render-progress';
+import { writeRunsLeftBehind } from './runs-left-behind';
 import { ts } from './save-code-strings';
 import { showToast } from './toast-and-persist';
 
@@ -58,6 +59,7 @@ async function importAndConnect(store: GameStore): Promise<void> {
     // No marker was written: the next boot retries, and the old key is untouched.
     console.error('Legacy save import failed', err);
   }
+  await writeRunsLeftBehind(store);
   connectStore(store, {
     onProfileSwitched: (before) => {
       renderProgress();

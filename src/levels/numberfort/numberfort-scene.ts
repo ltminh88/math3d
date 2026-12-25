@@ -68,6 +68,7 @@ function start(ctx: LevelContext): LevelSession {
       zoom.reset();
     },
     onLevelDone(earned, stars) {
+      ctx.finished?.();
       // The celebration's "Về cổng" button sits under the top-bar zoom group on
       // landscape (the group moved there in #60, left 210px, z-index 7 — the same
       // overlap that went red on #59's tablet-landscape shard 2): hide the group

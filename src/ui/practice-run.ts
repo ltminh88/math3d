@@ -25,6 +25,7 @@ import type { PracticeRunState, StartPracticeRunOptions } from './practice-run-t
 import { commitDailyAnswers } from './progress-sync';
 import { openReplayPayGate } from './replay-pay-gate';
 import { trp } from './replay-pay-strings';
+import { keepRunInHand } from './run-in-hand';
 
 export { isKeyRenderable } from './practice-run-renderable';
 export type { PracticeRunEarnings, PracticeRunState } from './practice-run-types';
@@ -90,6 +91,7 @@ const onAnswered = (outcome: QuestionOutcome): void => {
   // the coins (5 / 2 / 0).
   const reward = questionReward(outcome, { xp: 0, coins: COINS_PER_CORRECT });
   run.batch.recordQuestion(outcome, reward);
+  keepRunInHand(run.batch.soFar());
   void run.replay.played();
   if (outcome.correct) {
     if (outcome.firstTry) run.firstTryCount += 1;
