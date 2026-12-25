@@ -372,7 +372,7 @@ for (const lang of ['vi', 'en'] as const) {
           if (!(await hint.isVisible().catch(() => false))) break;
           const before = await page.evaluate(() => window.__game?.island.state()?.hintRung ?? 0);
           await page.setViewportSize({ width: 412, height: 915 });
-          await hint.click({ force: true }).catch(() => undefined);
+          await pressIfItCan(hint);
           await page.waitForTimeout(150);
           const after = await page.evaluate(() => window.__game?.island.state()?.hintRung ?? 0);
           if (after === before) break;
@@ -431,6 +431,13 @@ for (const lang of ['vi', 'en'] as const) {
   });
 }
 
+/** A press as a child makes it: it waits for a button that has just come up under the finger, and
+ *  one that is switched off takes none. */
+async function pressIfItCan(target: Locator): Promise<void> {
+  if (await target.evaluate((el) => (el as HTMLButtonElement).disabled === true)) return;
+  await target.click();
+}
+
 async function openValueCheck(page: Page, press: (t: Locator) => Promise<void>): Promise<void> {
   const root = page.locator('#english-test-run');
   await press(root.getByRole('button', { name: /Phụ huynh|Parent/ }));
@@ -440,13 +447,14 @@ async function openValueCheck(page: Page, press: (t: Locator) => Promise<void>):
   const builder = await currentAnswer(page);
   if (builder?.kind !== 'sentence-builder') throw new Error('no sentence-builder fallback');
   for (const card of builder.cards)
-    await root
-      .locator('.english-bank .english-tile:not([disabled])')
-      .filter({ hasText: new RegExp(`^${escapeRe(card)}$`) })
-      .first()
-      .click({ force: true });
-  await root.locator('.english-sb-check').click({ force: true });
-  await root.locator('.english-next').click({ force: true });
+    await press(
+      root
+        .locator('.english-bank .english-tile:not([disabled])')
+        .filter({ hasText: new RegExp(`^${escapeRe(card)}$`) })
+        .first(),
+    );
+  await press(root.locator('.english-sb-check'));
+  await press(root.locator('.english-next'));
   await expect(root.locator('.english-widget[data-kind="value-check"]')).toBeVisible();
 }
 
@@ -456,9 +464,7 @@ async function tryWrong(page: Page, name: string): Promise<boolean> {
   const exp = await currentAnswer(page);
   if (!exp) return false;
   const root = page.locator('#english-test-run');
-  const tap = async (t: Locator) => {
-    await t.click({ force: true });
-  };
+  const tap = pressIfItCan;
   if ('index' in exp) {
     const choices = root.locator(
       '.english-choice-grid .english-choice, .english-cp-option, .english-vc-scene',
@@ -486,11 +492,7 @@ async function tryWrong(page: Page, name: string): Promise<boolean> {
     await tap(root.locator('.english-check, .english-sb-check').first());
     await page.waitForTimeout(250);
     const slots = root.locator('.english-slot .english-tile, .english-sb-slots .english-tile');
-    for (let i = (await slots.count()) - 1; i >= 0; i--)
-      await slots
-        .nth(i)
-        .click({ force: true })
-        .catch(() => undefined);
+    for (let i = (await slots.count()) - 1; i >= 0; i--) await tap(slots.nth(i));
     return true;
   } else if (exp.kind === 'same-initial-sound') {
     const pics = root.locator('.english-initial-sound-grid button');
@@ -530,20 +532,14 @@ async function clearSlots(page: Page): Promise<void> {
   const slots = page.locator(
     '#english-test-run .english-slot .english-tile, #english-test-run .english-sb-slots .english-tile',
   );
-  for (let i = (await slots.count()) - 1; i >= 0; i--)
-    await slots
-      .nth(i)
-      .click({ force: true })
-      .catch(() => undefined);
+  for (let i = (await slots.count()) - 1; i >= 0; i--) await pressIfItCan(slots.nth(i));
 }
 
 async function tryRight(page: Page, name: string): Promise<void> {
   const exp = await currentAnswer(page);
   if (!exp) throw new Error('no answer');
   const root = page.locator('#english-test-run');
-  const press = async (t: Locator) => {
-    await t.click({ force: true });
-  };
+  const press = pressIfItCan;
   if (exp.kind === 'order-words' || exp.kind === 'sentence-builder') await clearSlots(page);
   if (
     [

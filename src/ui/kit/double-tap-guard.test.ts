@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { restDoubleTaps } from './next-step-rests';
 
 type Tap = {
@@ -13,9 +13,17 @@ type Hold = (event: Tap & { stopPropagation: () => void }) => void;
 /** A button standing at `place`, and a tap in its middle. */
 function button(left: number, top: number) {
   const place = { left, right: left + 200, top, bottom: top + 48 } as DOMRect;
-  const element = { textContent: 'Tiếp theo', getBoundingClientRect: () => place };
+  const marks = new Map<string, string>();
+  const element = {
+    textContent: 'Tiếp theo',
+    getBoundingClientRect: () => place,
+    hasAttribute: (name: string) => marks.has(name),
+    setAttribute: (name: string, value: string) => marks.set(name, value),
+    removeAttribute: (name: string) => marks.delete(name),
+  };
   return {
     element,
+    rests: () => marks.get('aria-disabled') === 'true',
     tap: (timeStamp: number, detail = 1): Tap => ({
       detail,
       clientX: left + 100,
@@ -27,9 +35,10 @@ function button(left: number, top: number) {
 }
 
 /** The screen a child plays on, with the guard on it: whether a tap gets through to its button. */
-function screen() {
+function screen(shown: Array<{ element: object }> = []) {
   const held = new Set<Hold>();
   const root = {
+    querySelectorAll: () => shown.map(({ element }) => element),
     addEventListener: (_type: string, hold: Hold) => held.add(hold),
     removeEventListener: (_type: string, hold: Hold) => held.delete(hold),
   };
@@ -46,6 +55,13 @@ function screen() {
 const NEXT = button(100, 500);
 const ANSWER_UNDER_IT = button(100, 500);
 const ANSWER_ELSEWHERE = button(100, 200);
+
+beforeEach(() => {
+  vi.useFakeTimers();
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('two taps in quick succession on one screen', () => {
   it('the second counts for nothing when it lands where the first did, on a button just shown', () => {
@@ -90,5 +106,42 @@ describe('two taps in quick succession on one screen', () => {
     const afterKey = screen();
     expect(afterKey(NEXT.tap(1_000, 0))).toBe(true);
     expect(afterKey(ANSWER_UNDER_IT.tap(1_050))).toBe(true);
+  });
+});
+
+describe('a button that comes up under the finger', () => {
+  it('says that it rests for as long as a tap on it counts for nothing', () => {
+    const next = button(100, 500);
+    const answer = button(100, 500);
+    const shown = [next];
+    const takes = screen(shown);
+    takes(next.tap(1_000));
+    shown.splice(0, 1, answer);
+    vi.advanceTimersByTime(40);
+    expect(answer.rests()).toBe(true);
+    vi.advanceTimersByTime(120);
+    expect(answer.rests()).toBe(false);
+  });
+
+  it('leaves alone the button that was pressed and every button standing elsewhere', () => {
+    const next = button(100, 500);
+    const answer = button(100, 200);
+    const takes = screen([next, answer]);
+    takes(next.tap(1_000));
+    vi.advanceTimersByTime(40);
+    expect([next.rests(), answer.rests()]).toEqual([false, false]);
+  });
+
+  it('takes taps again as soon as the finger has pressed somewhere else', () => {
+    const next = button(100, 500);
+    const answer = button(100, 500);
+    const other = button(100, 200);
+    const shown = [next, other];
+    const takes = screen(shown);
+    takes(next.tap(1_000));
+    shown.splice(0, 1, answer);
+    vi.advanceTimersByTime(40);
+    takes(other.tap(1_045));
+    expect(answer.rests()).toBe(false);
   });
 });

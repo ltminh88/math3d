@@ -37,6 +37,45 @@ export function restAfterStepChange(answers: HTMLElement, pressed: DOMRect | nul
   answers.addEventListener('click', hold, true);
 }
 
+/** A tap that counted: the button, what it said, and where it stood. */
+type Tap = { button: Element; said: string; place: DOMRect };
+
+/** Whether `button`, as it is now, is another one than the finger pressed, standing at (x, y) in its place. */
+function tookThePlace(button: Element, tap: Tap, x: number, y: number): boolean {
+  if (button === tap.button && button.textContent === tap.said) return false;
+  const { left, right, top, bottom } = tap.place;
+  return x >= left && x <= right && y >= top && y <= bottom;
+}
+
+/**
+ * While a tap on them counts for nothing, the buttons that have come up under the finger say that
+ * they rest, so whoever asks first (a screen reader, an automated tap) waits instead of losing it.
+ * They come up a moment after the tap, when the answer is stored or the next question is drawn.
+ */
+function markWhatRests(screen: HTMLElement, tap: Tap): () => void {
+  const resting = new Set<Element>();
+  const mark = (): void => {
+    for (const button of screen.querySelectorAll('button')) {
+      const { left, right, top, bottom } = button.getBoundingClientRect();
+      if (button.hasAttribute('aria-disabled')) continue;
+      if (!tookThePlace(button, tap, (left + right) / 2, (top + bottom) / 2)) continue;
+      button.setAttribute('aria-disabled', 'true');
+      resting.add(button);
+    }
+  };
+  const first = setTimeout(mark);
+  const watch = setInterval(mark, 10);
+  const wake = (): void => {
+    clearTimeout(first);
+    clearInterval(watch);
+    clearTimeout(end);
+    for (const button of resting) button.removeAttribute('aria-disabled');
+    resting.clear();
+  };
+  const end = setTimeout(wake, DOUBLE_TAP_MS);
+  return wake;
+}
+
 /**
  * A finger that taps twice counts once, on a whole screen where a child plays (a level, the
  * practice dialog). Finishing a question shows the "next" button where the tick or the check
@@ -49,7 +88,9 @@ export function restAfterStepChange(answers: HTMLElement, pressed: DOMRect | nul
  * not start the wait again.
  */
 export function restDoubleTaps(screen: HTMLElement): void {
-  let last: { button: Element; said: string; place: DOMRect; at: number } | null = null;
+  let last: Tap | null = null;
+  let lastAt = 0;
+  let wake = (): void => {};
   screen.addEventListener(
     'click',
     (event: MouseEvent) => {
@@ -57,16 +98,14 @@ export function restDoubleTaps(screen: HTMLElement): void {
       const button = (event.target as Element).closest?.('button') ?? null;
       if (!button) return;
       const { clientX: x, clientY: y, timeStamp: at } = event;
-      const said = button.textContent ?? '';
-      const sameButton = button === last?.button && said === last.said;
-      if (last && !sameButton && at - last.at <= DOUBLE_TAP_MS) {
-        const { left, right, top, bottom } = last.place;
-        if (x >= left && x <= right && y >= top && y <= bottom) {
-          event.stopPropagation();
-          return;
-        }
+      if (last && at - lastAt <= DOUBLE_TAP_MS && tookThePlace(button, last, x, y)) {
+        event.stopPropagation();
+        return;
       }
-      last = { button, said, place: button.getBoundingClientRect(), at };
+      wake();
+      last = { button, said: button.textContent ?? '', place: button.getBoundingClientRect() };
+      lastAt = at;
+      wake = markWhatRests(screen, last);
     },
     true,
   );
