@@ -6,6 +6,8 @@
 // words can fill it (spell pool ≥ 3, true/false objects ≥ 2), so a thin
 // skill simply keeps its old kinds and a lent round never scores another
 // skill's word.
+
+import { poolFor } from '../engine/items/item-shared';
 import type {
   EnglishBookId,
   EnglishItemKind,
@@ -38,23 +40,21 @@ export interface ExtraTrueFalseObject {
   readonly picture: string;
 }
 
+/** Size words with an animal for a picture (🐘, 🐜): nothing in it to spell. */
+const SHOWN_BY_AN_EXAMPLE: ReadonlySet<string> = new Set(['big', 'small']);
+
 /**
- * The words the skill being scored may ask. A LOOK words skill serves only
- * its own list, intersected with the stage's words (the Starter greetings
- * list names phrases the stage bank does not all carry); a LOOK pattern or
- * phonics skill has no word list and lends nothing. CEC stages have one
- * words skill, so the stage's words are that skill's words.
+ * The words the skill being scored may ask: the ones its other questions
+ * draw from too. A review stage has two words skills, each with its own
+ * letters. A LOOK pattern or phonics skill has no word list of its own and
+ * lends nothing.
  */
 function skillWords(
   bookId: EnglishBookId,
   skillId: EnglishSkillId,
   unit: EnglishUnit,
 ): readonly EnglishWord[] {
-  if (bookId !== 'look') return unit.words;
-  const own = LOOK_SKILL_WORDS[skillId];
-  if (!own) return [];
-  const names = new Set(own.map((w) => w.word));
-  return unit.words.filter((w) => names.has(w.word));
+  return bookId === 'look' && !LOOK_SKILL_WORDS[skillId] ? [] : poolFor(skillId, unit);
 }
 
 /** The skill's own words by name, pictured ones only. */
@@ -98,7 +98,9 @@ export function extraSpellWords(
   unit: EnglishUnit,
 ): readonly { word: string; picture: string }[] {
   return skillWords(bookId, skillId, unit).flatMap((w) =>
-    w.picture && /^[a-z]{3,5}$/.test(w.word) ? [{ word: w.word, picture: w.picture }] : [],
+    w.picture && /^[a-z]{3,5}$/.test(w.word) && !SHOWN_BY_AN_EXAMPLE.has(w.word)
+      ? [{ word: w.word, picture: w.picture }]
+      : [],
   );
 }
 

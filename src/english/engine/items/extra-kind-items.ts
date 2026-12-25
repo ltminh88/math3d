@@ -1,7 +1,8 @@
 // Extra-kind generators (pure): the workbook's case-pair,
-// spell-letters and true-false built from the skill's own words, for CEC
-// and LOOK "Từ mới". The workbook generators keep their own pools; these
-// only run when the planner lent the kind (`variant.extraKind`).
+// spell-letters and true-false built from the skill's own words, for the
+// CEC and LOOK stages that extra-kinds-by-stage names. The workbook
+// generators keep their own pools; these only run when the planner lent the
+// kind (`variant.extraKind`).
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import {
   type ExtraKind,

@@ -46,7 +46,7 @@ export { CONFUSABLE_LETTER, poolFor };
 export interface ItemVariant {
   readonly pictureFill?: boolean;
   readonly trueFalseLayout?: TrueFalseLayout;
-  /** A workbook kind lent to this stage, built from the stage's own words. */
+  /** A workbook kind lent to this stage, built from the skill's own words. */
   readonly extraKind?: ExtraKind;
 }
 

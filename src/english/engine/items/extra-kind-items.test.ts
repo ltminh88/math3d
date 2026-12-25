@@ -1,11 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../../learning/seeded-rng';
+import { EXTRA_KIND_ITEM_KIND, extraKindsForUnit } from '../../content/extra-kinds-by-stage';
 import { casePairHint } from '../../content/look-wb/look-wb-case-pair';
 import { ENGLISH_BOOKS } from '../../english-books';
-import { generateItem } from '../item-generators';
+import type { EnglishSkillId } from '../../english-types';
+import { generateItem, poolFor } from '../item-generators';
 
 const cec = ENGLISH_BOOKS.cec;
 const look = ENGLISH_BOOKS.look;
+/** Every block with things enough for a scene; Y–Z has only two. */
+const CEC_SCENE_SKILLS: readonly EnglishSkillId[] = [
+  'en-words-a-d',
+  'en-words-e-h',
+  'en-words-i-l',
+  'en-words-m-p',
+  'en-words-q-t',
+  'en-words-u-x',
+];
 
 describe('extra kind generators', () => {
   it('case-pair at a CEC letter stage pairs the stage letter', () => {
@@ -77,6 +88,63 @@ describe('extra kind generators', () => {
     }
   });
 
+  it('a CEC round shows only words of the skill it scores', () => {
+    const rounds = new Map<string, number>();
+    for (let stage = 9; stage <= cec.stages; stage++) {
+      const unit = cec.unitForStage(stage);
+      const lent = extraKindsForUnit('cec', unit);
+      for (const skillId of unit.skillIds) {
+        const own = new Set(poolFor(skillId, unit).map((w) => w.picture));
+        for (const extraKind of lent[skillId] ?? []) {
+          if (extraKind === 'case-pair') continue;
+          for (let seed = 1; seed <= 40; seed++) {
+            const kind = EXTRA_KIND_ITEM_KIND[extraKind];
+            const item = generateItem(skillId, kind, 1, unit, mulberry32(seed), { extraKind });
+            const shown =
+              item.kind === 'true-false'
+                ? item.pictures
+                : item.kind === 'order-words'
+                  ? [item.picture ?? null]
+                  : [];
+            for (const picture of shown) {
+              expect(own.has(picture), `stage ${stage} ${skillId} ${extraKind}`).toBe(true);
+            }
+            rounds.set(item.kind, (rounds.get(item.kind) ?? 0) + shown.length);
+          }
+        }
+      }
+    }
+    expect(rounds.get('true-false')).toBeGreaterThan(500);
+    expect(rounds.get('order-words')).toBeGreaterThan(500);
+  });
+
+  it('spells no word whose picture is only an example of it', () => {
+    // An elephant stands for big and an ant for small.
+    const unit = look.unitForStage(1);
+    const spelled = new Set<string>();
+    for (let seed = 1; seed <= 200; seed++) {
+      const item = generateItem(
+        'en-look-starter-colors',
+        'order-words',
+        1,
+        unit,
+        mulberry32(seed),
+        { extraKind: 'spell-letters' },
+      );
+      if (item.kind !== 'order-words') throw new Error('kind');
+      spelled.add(item.words.join(''));
+    }
+    expect([...spelled].sort()).toEqual([
+      'black',
+      'blue',
+      'brown',
+      'green',
+      'pink',
+      'red',
+      'white',
+    ]);
+  });
+
   it('true-false names only words of the stage', () => {
     for (const [book, stage, skill] of [
       [cec, 9, 'en-words-a-d'],
@@ -116,8 +184,9 @@ describe('extra kind generators', () => {
       ['uniform', 'shirt', 'vest'],
     ];
     const pictureOf = new Map(unit.words.map((w) => [w.picture, w.word]));
-    for (let seed = 1; seed <= 200; seed++) {
-      const item = generateItem('en-words-a-d', 'true-false', 1, unit, mulberry32(seed), {
+    for (let seed = 1; seed <= 600; seed++) {
+      const skillId = CEC_SCENE_SKILLS[seed % CEC_SCENE_SKILLS.length] as EnglishSkillId;
+      const item = generateItem(skillId, 'true-false', 1, unit, mulberry32(seed), {
         extraKind: 'true-false',
       });
       if (item.kind !== 'true-false') throw new Error('kind');
