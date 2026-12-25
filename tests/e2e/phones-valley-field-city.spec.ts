@@ -1,6 +1,7 @@
 // Small phone faults in the Valley, the Field and the City: empty panel halves, board
 // figures under the round card, lengths lying on letters. The frames are set by each test.
 import { type Page, test } from '@playwright/test';
+import { startPlaying } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { openLevel } from './phone-sideways-panel-faults';
 
@@ -176,4 +177,38 @@ test('the field number keys stay inside their panel', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await settle(page);
   expect(await outside(), 'keys at 320x568').toEqual([]);
+});
+
+test('a city floor stays tall enough to tap with the second hint open', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await startPlaying(page);
+  await page.evaluate(async () => {
+    window.__game?.seedProgress({ bridgeComplete: true, completedLevels: ['field', 'forest'] });
+    await window.__game?.seedStageProgress('city', [2, 2, 2, 2, 2]);
+    let state = 6004;
+    Math.random = () => {
+      state |= 0;
+      state = (state + 0x6d2b79f5) | 0;
+      let t = Math.imul(state ^ (state >>> 15), 1 | state);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    window.__game?.enterLevel('city' as never);
+  });
+  await expect(page.locator('.city-panel')).toBeVisible();
+  // The last stage takes turns: a delivery, then the building whose windows are counted.
+  const first = await page.evaluate(() => window.__city?.state());
+  await page.locator(`.city-choices [data-value="${first?.product}"]`).click();
+  await expect(page.locator('.city-next')).toBeVisible();
+  await page.waitForTimeout(700);
+  await page.locator('.city-next').click();
+  await expect.poll(() => page.evaluate(() => window.__city?.state().kind)).toBe('windows');
+  await page.locator('.city-hint-button').click();
+  await page.locator('.city-hint-button').click();
+  await settle(page);
+  const gap = await page.evaluate(() => {
+    const floors = [0, 1].map((f) => window.__city?.point(`floor:${f}`)?.y ?? 0);
+    return (floors[0] ?? 0) - (floors[1] ?? 0);
+  });
+  expect(gap, 'one floor at 360x640 with the second hint open').toBeGreaterThanOrEqual(16);
 });
