@@ -64,11 +64,6 @@
   #dialog-content .kit-step-card:has(.kit-match) {
     gap: 2px;
   }
-  /* Wrong with a hint open, the story line gives its height to the board;
-     the prompt and the hint still say what to do. */
-  #dialog-content:has(.feedback:not(:empty)) .kit-step-card:has(.kit-match) .kit-step-card__story {
-    display: none;
-  }
   #dialog-content .kit-step-card:has(.kit-match) .kit-step-card__story,
   #dialog-content .kit-step-card:has(.kit-match) .kit-step__prompt {
     font-size: 14px;
@@ -76,9 +71,7 @@
   }
   /* Wrong with a hint open, the story line gives its height to the board;
      the prompt and the hint still say what to do. */
-  #dialog-content:has(.feedback:not(:empty))
-    .kit-step-card:has(.kit-match)
-    .kit-step-card__story {
+  #dialog-content:has(.feedback:not(:empty)) .kit-step-card:has(.kit-match) .kit-step-card__story {
     display: none;
   }
   #dialog-content .kit-match__columns,
