@@ -1,12 +1,11 @@
-/* Small sideways phones, only where a told or solved answer really ran
-   past the frame before this sheet (640x360, 667x331, 667x375; 740x360 and
-   notched frames from 812 px wide already fitted and keep the old layout,
-   Listen button and all). Sentence matching and picture fill overflow up
-   to 375 px high; sentence builder, listen-choose-sentence and read-and-answer
-   only at 366 px and under. Every other kind keeps its Listen button, cue
-   and button sizes: the moment the answer shows is when a child most
-   wants to hear it again. The hint button has no work left once Next is
-   shown, so it goes and the feedback line widens. */
+/* Small sideways phones, only where a told or solved answer really ran past the frame before this
+   sheet (640x360, 667x331, 667x375; 740x360 and notched frames from 812 px wide already fitted and
+   keep the old layout). Sentence matching and picture fill overflow up to 375 px high; sentence
+   builder, listen-choose-sentence and read-and-answer only at 366 px and under. The hint button has
+   no work left once Next is shown and the check button none once the answer stands: they go, and
+   the remark takes the whole width, two lines instead of five. The Listen button and the
+   instruction stay wherever the screen kept them: the moment the answer shows is when a child most
+   wants to hear it again. */
 @media (min-width: 640px) and (max-width: 700px) and (max-height: 379px) and (
     orientation: landscape
   ) {
@@ -32,9 +31,7 @@
         .english-widget[data-kind="fill-pattern"]:has(.english-fill__picture)
       ) {
       gap: 2px 8px;
-      /* The cue, listen and check rows give their height to the answer
-         and gloss (the same trade the lowest frames already make). */
-      :is(.english-cue, .english-listen, .english-check) {
+      .english-check {
         display: none;
       }
       > .english-gloss {
@@ -132,7 +129,7 @@
         [data-kind="read-and-answer"]
       ) {
       gap: 2px 8px;
-      :is(.english-cue, .english-listen, .english-check) {
+      .english-check {
         display: none;
       }
       > .english-gloss {

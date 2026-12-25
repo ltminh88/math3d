@@ -1,9 +1,10 @@
 // Told and solved English answers fit small sideways phones: the correct
 // answer, its gloss and the feedback line stay in sight at 640x360,
 // 667x331, 667x375, 740x360 and notched 812x325, asking, after one wrong
-// try, solved and after three wrong tries, in both UI languages. Kinds
-// and frames that already fitted keep their Listen button and their
-// answer-button height when the answer shows.
+// try, solved and after three wrong tries, in both UI languages. From
+// 360 px high every kind keeps its Listen button when the answer shows,
+// and kinds and frames that already fitted keep the height of their
+// answer buttons too.
 import { expect, test } from '@playwright/test';
 import { SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { bootForWorkbook } from './look-wb-number-pictures-helpers';
@@ -130,15 +131,20 @@ for (const lang of ['vi', 'en']) {
                         'listen-choose-sentence',
                         'read-and-answer',
                       ].includes(kind)));
+                // The moment the answer shows is when a child most wants to hear it.
+                const listen = run.querySelector('.english-listen');
+                if (
+                  frameH >= 360 &&
+                  baseline.listen &&
+                  (!listen || listen.getClientRects().length === 0)
+                )
+                  out.push(`${label} listen button gone beside Next`);
                 if (squeezed) {
                   if (hint && hint.getClientRects().length > 0)
                     out.push(`${label} hint still shown beside Next`);
                 } else if (frameW <= 740 && frameH >= 360) {
-                  // It fitted before this sheet: Listen stays, buttons keep
-                  // their asking height (within 2 px).
-                  const listen = run.querySelector('.english-listen');
-                  if (baseline.listen && (!listen || listen.getClientRects().length === 0))
-                    out.push(`${label} listen button gone beside Next`);
+                  // It fitted before this sheet: buttons keep their asking
+                  // height (within 2 px).
                   for (const b of run.querySelectorAll('.english-choice')) {
                     const r = b.getBoundingClientRect();
                     if (r.height > 0 && baseline.choice && r.height < baseline.choice - 2)
