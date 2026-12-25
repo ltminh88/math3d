@@ -88,8 +88,13 @@ function start(ctx: LevelContext): LevelSession {
     });
   };
 
-  // A new question, a hint or a remark changes the panel: the board makes room at once.
-  const grown = new ResizeObserver(frame);
+  // A new question, a hint or a remark changes the panel. The camera makes room and the buttons
+  // on the board take their new places before that change is shown, the stones are drawn there one
+  // picture later. While the buttons came last, a quick tap landed where a stone had been.
+  const grown = new ResizeObserver(() => {
+    frame();
+    board.placeLabels();
+  });
   grown.observe(panel.panel);
   grown.observe(panel.guide);
   ctx.disposer.onDispose(() => grown.disconnect());

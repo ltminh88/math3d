@@ -101,11 +101,21 @@ function wayClear(a: Placed, b: Placed): number {
   return Math.min(way(a.dx, x, across), way(a.dy, y, down));
 }
 
+/** A chip already standing on the board (a block's letter): its centre and size on the screen. */
+export interface StandingChip {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
 /** The centres of the lengths of one block: each goes straight out from its edge until it is
- *  outside the block's `outline` (its corners on the screen) and clear of the other lengths. */
+ *  outside the block's `outline` (its corners on the screen), clear of the other lengths and
+ *  clear of the chips already standing there (the blocks' letters). */
 export function edgeChipCentres(
   chips: readonly EdgeChip[],
   outline: readonly Point[] = [],
+  standing: readonly StandingChip[] = [],
 ): Point[] {
   const placed = chips.map((chip): Placed => {
     const far = Math.hypot(chip.outX - chip.x, chip.outY - chip.y);
@@ -117,8 +127,9 @@ export function edgeChipCentres(
     const { width, height } = chip;
     return { x: chip.x + dx * way, y: chip.y + dy * way, dx, dy, width, height };
   });
-  // The one with the shorter way to go makes room; a few rounds settle three lengths.
-  for (let round = 0; round < 6; round++)
+  // The one with the shorter way to go makes room; a few rounds settle three lengths. A letter
+  // never moves: the length goes out past it.
+  for (let round = 0; round < 6; round++) {
     for (const [i, a] of placed.entries())
       for (const b of placed.slice(i + 1)) {
         const [wayA, wayB] = [wayClear(a, b), wayClear(b, a)];
@@ -127,5 +138,13 @@ export function edgeChipCentres(
         mover.x += mover.dx * way;
         mover.y += mover.dy * way;
       }
+    for (const a of placed)
+      for (const letter of standing) {
+        const way = wayClear(a, { ...letter, dx: 0, dy: 0 });
+        if (!Number.isFinite(way)) continue;
+        a.x += a.dx * way;
+        a.y += a.dy * way;
+      }
+  }
   return placed.map(({ x, y }) => ({ x, y }));
 }

@@ -28,6 +28,17 @@
   }
 }
 
+/* Upright iPads: the sheet is the whole width, so the number pad spreads six
+   keys a row across it like the forest, tower and city pads, instead of a
+   320 px block on the left with the right half empty. Two rows of keys also
+   leave the sheet shorter than the old four. */
+@media (min-width: 761px) and (max-width: 900px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .reasoning-round .kit-step-card .kit-pad {
+    grid-template-columns: repeat(6, minmax(44px, 1fr));
+    max-width: none;
+  }
+}
+
 /* Upright phones: up to the guide card, with the room between the parts trimmed. */
 @media (max-width: 760px) and (max-aspect-ratio: 21 / 20) {
   .level-layer .reasoning-round {
@@ -168,5 +179,28 @@
     top: auto;
     left: 12px;
     bottom: 100px;
+  }
+}
+
+/* The narrowest sideways phones (640x360): the challenge panel scrolled 20 px with a
+   two-step word problem. The spare margins go; text and keys keep their sizes. */
+@media (max-height: 520px) and (max-width: 700px) {
+  .level-layer .reasoning-round {
+    padding-block: 4px;
+    & .kit-step-card__steps {
+      gap: 6px;
+    }
+    & :is(.kit-step__prompt, .kit-step__statement) {
+      margin-bottom: 4px;
+    }
+    & .kit-pad {
+      gap: 6px;
+    }
+    & .kit-pad__display {
+      min-height: 36px;
+    }
+    & :is(.reasoning-round__hint-area, .feedback, .reasoning-round__next) {
+      margin-top: 4px;
+    }
   }
 }

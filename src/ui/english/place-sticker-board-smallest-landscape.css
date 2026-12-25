@@ -1,0 +1,49 @@
+/* Place-sticker board on the smallest phones held sideways (640x360 and
+   narrower): the docked panel is only ~230-300 px wide and the board's
+   column ~200 px, so "next to the notebook" takes three lines and the
+   board ran under the header and the footer. The cells give up a little
+   height here, and once the answer is known the board takes the whole
+   width, where the phrases need fewer lines and leave room for the
+   meanings. What still does not fit is reached by scrolling. */
+@media (max-height: 380px) and (max-width: 660px) {
+  .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] {
+    align-content: safe center;
+    gap: 2px 8px;
+  }
+  .english-panel--asking .english-run :is(.english-ps-tray, .english-ps-scene) {
+    gap: 4px;
+    margin-bottom: 2px;
+  }
+  .english-panel--asking
+    .english-run
+    :is(.english-ps-tray .english-ps-sticker, .english-ps-scene .english-ps-place) {
+    min-height: 54px;
+    padding: 2px 0;
+  }
+  .english-panel--asking .english-run :is(.english-ps-sticker, .english-ps-place) .english-word {
+    font-size: 12px;
+    line-height: 1.1;
+  }
+  .english-panel--asking .english-run .english-ps-status {
+    font-size: 13px;
+    line-height: 1.15;
+  }
+  .english-panel--asking
+    .english-run:has(.english-next:not([hidden]))
+    .english-widget[data-kind="place-sticker"] {
+    :is(.english-cue, .english-listen) {
+      display: none;
+    }
+    > .english-widget__body {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+  }
+}
+
+/* 568x320: "notebook" is wider than its cell. */
+@media (max-height: 380px) and (max-width: 580px) {
+  .english-panel--asking .english-run :is(.english-ps-sticker, .english-ps-place) .english-word {
+    font-size: 11px;
+  }
+}

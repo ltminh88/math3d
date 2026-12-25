@@ -126,3 +126,46 @@
     font-size: 20px;
   }
 }
+
+/* Low sideways phones with Safari's bars: the words stood in a column about
+   100 px wide, so "Turn the plot" took three lines, the planting tip nine, and
+   VLM's first card nine. The panel takes more of the plot's width and shares
+   it evenly between the words and the answers, and VLM's name stands in the
+   line of its words instead of in a column of its own. */
+@media (max-height: 360px) and (max-width: 1000px) {
+  .level-layer .field-panel.field-panel {
+    width: min(360px, calc(100% - 300px - var(--notch-left) - var(--notch-right)));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .level-layer .field-speech.field-speech {
+    width: calc(100% - 392px - var(--notch-left) - var(--notch-right));
+    padding: 6px 10px;
+  }
+  .level-layer .field-speech .field-speech__name {
+    float: left;
+    margin-right: 8px;
+  }
+  .level-layer .field-speech p {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  /* The wider panel reaches the zoom group beside the leave button (further
+     still with a notch), so the group joins the left column's foot instead. */
+  .level-layer.level-layer:has(.field-panel) .level-zoom {
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: calc(12px + var(--notch-left));
+  }
+}
+
+@media (max-height: 360px) and (max-width: 600px) {
+  .level-layer .field-panel.field-panel {
+    width: calc(100% - 292px - var(--notch-left) - var(--notch-right));
+  }
+  .level-layer .field-speech.field-speech {
+    width: calc(100% - 300px - var(--notch-left) - var(--notch-right));
+  }
+  .level-layer:has(.field-panel) .level-zoom {
+    left: 116px;
+  }
+}

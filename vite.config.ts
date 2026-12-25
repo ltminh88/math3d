@@ -56,6 +56,11 @@ export default defineConfig({
             options: {
               cacheName: 'english-audio',
               expiration: { maxEntries: 4000 },
+              // The audio element asks by Range (Safari insists on a 206
+              // answer): slice the cached whole file. The whole file gets
+              // cached because the clip player also fetches it plainly —
+              // a 206 itself is never stored.
+              rangeRequests: true,
             },
           },
         ],

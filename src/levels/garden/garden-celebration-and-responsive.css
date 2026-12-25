@@ -77,3 +77,108 @@
     padding: 16px 18px;
   }
 }
+
+/* The garden on a phone held sideways with Safari's bars (667x331, 693x320,
+   640x360, 812x325) and on the smallest sideways phone (568x320): questions
+   still scrolled, and on the smallest phone the words stood in a 28 px column
+   beside the card. The panel takes some of the guide column's width, the card
+   keeps room for its six keys, and the words stand closer; no text goes under
+   13 px and no button under 44 px. The class is named twice: the shared sheets
+   carry .level-layer too, and nothing promises which file arrives last. */
+@media (max-height: 359px) and (max-width: 1000px), (max-height: 360px) and (max-width: 700px) {
+  .level-layer .garden-panel.garden-panel {
+    top: 4px;
+    bottom: max(4px, env(safe-area-inset-bottom));
+    width: calc(100% - 188px - var(--notch-left) - var(--notch-right));
+    padding: 4px 10px;
+    column-gap: 10px;
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+    & :is(.garden-kind, .question-intro) {
+      margin-bottom: 2px;
+      font-size: 15px;
+      line-height: 1.15;
+    }
+    & :is(.kit-step-card__story, .kit-step__prompt) {
+      margin-bottom: 2px;
+      font-size: 15px;
+      line-height: 1.15;
+    }
+    & .kit-pad__display {
+      min-height: 28px;
+      line-height: 28px;
+    }
+    & .hint-area {
+      padding: 4px 8px;
+      font-size: 13px;
+      line-height: 1.15;
+    }
+    & .feedback {
+      margin-top: 2px;
+      padding-block: 2px;
+      line-height: 1.15;
+    }
+    & .kit-step--done {
+      font-size: 13px;
+      line-height: 1.2;
+    }
+    & .kit-pad__key {
+      min-height: 44px;
+    }
+    & :is(.kit-choices button, .kit-multi__option) {
+      min-height: 44px;
+      padding-block: 4px;
+      line-height: 1.15;
+    }
+  }
+  .level-layer :is(.garden-guide.garden-guide, .garden-progress.garden-progress) {
+    width: 152px;
+    max-width: 152px;
+  }
+}
+
+/* 568 px wide: the guide column gives up more, or the words stand in a column
+   too narrow to read and the panel scrolls by hundreds of pixels. */
+@media (max-height: 360px) and (max-width: 600px) {
+  .level-layer .garden-panel.garden-panel {
+    width: calc(100% - 128px - var(--notch-left) - var(--notch-right));
+    padding-block: 2px;
+    column-gap: 8px;
+    grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
+    & :is(.kit-step-card__story, .kit-step__prompt) {
+      font-size: 14px;
+      line-height: 1.1;
+    }
+    & :is(.hint-area, .feedback, .kit-step--done) {
+      line-height: 1.1;
+    }
+    & .hint-area {
+      padding-block: 2px;
+    }
+    & .feedback {
+      padding-block: 0;
+    }
+    & .kit-pad__display {
+      min-height: 24px;
+      line-height: 24px;
+    }
+  }
+  .level-layer :is(.garden-guide.garden-guide, .garden-progress.garden-progress) {
+    width: 104px;
+    max-width: 104px;
+  }
+  .level-layer .garden-guide.garden-guide {
+    top: 68px;
+    padding: 6px 8px;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .level-layer:has(.garden-panel.garden-panel) .level-zoom {
+    bottom: 68px;
+  }
+  .level-layer:has(.garden-panel.garden-panel) .level-leave {
+    max-width: 96px;
+    padding-inline: 6px;
+    font-size: 13px;
+    line-height: 1.15;
+  }
+}

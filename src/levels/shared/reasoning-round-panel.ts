@@ -4,6 +4,7 @@
 // records the outcome and adds it to its tally (`onRecorded`).
 import './reasoning-round.css';
 import './reasoning-round-compact.css';
+import './reasoning-round-answer-rows.css';
 import type { SynthAudio } from '../../audio/synth-audio';
 import type { LastRun } from '../../learning/last-run-items';
 import type { QuestionOutcome } from '../../learning/session-recorder';
@@ -14,6 +15,7 @@ import { ReasoningRoundFlow } from './reasoning-round-flow';
 import type { ReasoningRoundPlan } from './reasoning-round-slot';
 import { trr } from './reasoning-round-strings';
 import { installReasoningTestHook } from './reasoning-round-test-hook';
+import { appendRewardPop } from './reward-pop';
 import { dropHintOffer, plainWrongSentence, wrongAnswerFeedback } from './wrong-answer-feedback';
 
 export interface ReasoningRoundPanelOptions {
@@ -93,11 +95,7 @@ export function mountReasoningRound(o: ReasoningRoundPanelOptions): ReasoningRou
     say(trr(solved ? 'correct' : 'revealed'), solved ? 'success' : 'gentle');
     if (solved) o.audio.correct();
     else o.audio.hint();
-    if (reward.xp > 0) {
-      const pop = el('span', 'reward-pop', root);
-      pop.textContent = trr('reward', { xp: reward.xp });
-      pop.addEventListener('animationend', () => pop.remove(), { signal: o.signal });
-    }
+    if (reward.xp > 0) appendRewardPop(root, trr('reward', { xp: reward.xp }), o.signal);
     root.classList.add('reasoning-round--done');
     next.hidden = false;
     next.focus({ preventScroll: true });
