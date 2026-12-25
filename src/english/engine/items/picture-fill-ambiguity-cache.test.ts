@@ -74,7 +74,7 @@ describe('reviewed Look sentences', () => {
     for (const text of [
       "Can a cow fly|No, it can't.",
       "Can a fish walk|No, it can't.",
-      "Can a duck talk|No, it can't.",
+      "Can a pig talk|No, it can't.",
       "Can a sheep sing|No, it can't.",
     ])
       expect(texts).toContain(text);

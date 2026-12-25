@@ -50,7 +50,7 @@ export const CEC_REVIEW_SENTENCES: Readonly<
     ['I', 'am', 'seven'],
     ['I', 'am', 'eight'],
     ['I', 'am', 'nine'],
-    ['I', 'am', 'ten'],
+    ['I', 'am', 'five'],
     ['I', 'am', 'eleven'],
     ['I', 'am', 'twelve'],
   ],

@@ -41,7 +41,7 @@ export interface ExtraTrueFalseObject {
 }
 
 /** Size words with an animal for a picture (🐘, 🐜): nothing in it to spell. */
-const SHOWN_BY_AN_EXAMPLE: ReadonlySet<string> = new Set(['big', 'small']);
+const isShownByAnExample = (word: string): boolean => word === 'big' || word === 'small';
 
 /**
  * The words the skill being scored may ask: the ones its other questions
@@ -98,7 +98,7 @@ export function extraSpellWords(
   unit: EnglishUnit,
 ): readonly { word: string; picture: string }[] {
   return skillWords(bookId, skillId, unit).flatMap((w) =>
-    w.picture && /^[a-z]{3,5}$/.test(w.word) && !SHOWN_BY_AN_EXAMPLE.has(w.word)
+    w.picture && /^[a-z]{3,5}$/.test(w.word) && !isShownByAnExample(w.word)
       ? [{ word: w.word, picture: w.picture }]
       : [],
   );

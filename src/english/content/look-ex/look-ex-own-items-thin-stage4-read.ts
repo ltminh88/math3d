@@ -19,9 +19,9 @@ export const LOOK_EX_OWN_ITEMS_THIN_STAGE4_READ: readonly LookExOwnEntry[] = [
   ),
   read(
     4,
-    ['I have a purple crayon.', 'I have an orange ruler.'],
+    ['I have a purple crayon.', 'I have a brown ruler.'],
     'What color is my crayon?',
-    ['purple', 'orange', 'blue'],
+    ['purple', 'brown', 'blue'],
     'purple',
   ),
   read(
@@ -47,8 +47,8 @@ export const LOOK_EX_OWN_ITEMS_THIN_STAGE4_READ: readonly LookExOwnEntry[] = [
   ),
   read(
     4,
-    ['We see a white poster.', 'We see a black board.'],
-    'What color is the poster?',
+    ['We have a white poster.', 'We have a black board.'],
+    'What color is our poster?',
     ['white', 'black', 'yellow'],
     'white',
   ),
