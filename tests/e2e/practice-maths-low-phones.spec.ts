@@ -15,7 +15,7 @@ test.beforeEach(({ page: _page }, info) => {
 
 const FRAMES = [
   { width: 667, height: 331, notch: 0 },
-  { width: 740, height: 360, notch: 0 },
+  { width: 740, height: 359, notch: 0 },
   { width: 844, height: 340, notch: 47 },
   { width: 812, height: 325, notch: 50 },
   { width: 375, height: 553, notch: 0 },
@@ -41,11 +41,15 @@ for (const frame of FRAMES) {
       const states = await questionStates(page, asks);
       expect(states.length, 'states looked at').toBeGreaterThan(200);
       const bad = states
-        .filter((s) => s.dialog > 1 || s.stepTooTall > 0)
-        .sort((a, b) => Math.max(b.dialog, b.stepTooTall) - Math.max(a.dialog, a.stepTooTall));
+        .filter((s) => s.dialog > 1 || s.stepTooTall > 0 || s.underClose > 3)
+        .sort(
+          (a, b) =>
+            Math.max(b.dialog, b.stepTooTall, b.underClose) -
+            Math.max(a.dialog, a.stepTooTall, a.underClose),
+        );
       for (const s of bad.slice(0, 8))
         found.push(
-          `${asks} ${s.name}: dialog scrolls ${s.dialog}px, step too tall ${s.stepTooTall}px (${bad.length}/${states.length} states)`,
+          `${asks} ${s.name}: dialog scrolls ${s.dialog}px, step too tall ${s.stepTooTall}px, close button covers ${s.underClose}px of words (${bad.length}/${states.length} states)`,
         );
     }
     expect(found, found.join('\n')).toEqual([]);

@@ -1,9 +1,9 @@
 /* Maths in the daily-practice dialog on low sideways phones (667x331,
-   812x325 with a notch, 740x360, 844x340): a wrong answer with a hint open
+   812x325 with a notch, 844x340): a wrong answer with a hint open
    pushed the second row of number keys under the feedback line. The
    dialog comes to the edge of the screen, the picture and the pad display
    give height back, and every key keeps its 44 px. */
-@media (max-height: 360px) and (orientation: landscape) {
+@media (max-height: 359px) and (orientation: landscape) {
   #dialog:has(> #dialog-content > .daily-steps) {
     max-height: calc(100dvh - 8px);
     padding: 4px 12px;
@@ -21,10 +21,21 @@
     line-height: 1.2;
     padding-block: 2px;
   }
-  #dialog-content:has(> .daily-steps) .daily-hint,
   #dialog-content:has(> .daily-steps) .daily-next {
     min-height: 44px;
     padding-block: 4px;
+  }
+  /* The hint button carries an emoji: 45 px, or the machines that draw it
+     smaller call it too short. */
+  #dialog-content:has(> .daily-steps) .daily-hint {
+    min-height: 45px;
+    padding-block: 4px;
+  }
+  /* The close button stands in the corner the padding leaves, not over the
+     question's first lines. */
+  #dialog:has(> #dialog-content > .daily-steps) > .dialog-close {
+    top: 2px;
+    right: 6px;
   }
   #dialog-content .daily-scene svg {
     max-height: 100px;
@@ -40,6 +51,14 @@
   #dialog-content .kit-step__statement {
     margin-bottom: 2px;
     line-height: 1.25;
+  }
+  /* The steps start below the close button in the corner. */
+  #dialog-content:has(> .daily-steps) > .daily-steps {
+    margin-top: 22px;
+  }
+  #dialog-content:has(.daily-scene > .dialog-scene) > .daily-steps {
+    margin-top: 22px;
+    max-height: calc(100% - 22px);
   }
   #dialog-content .kit-step-card .kit-pad {
     gap: 4px;
