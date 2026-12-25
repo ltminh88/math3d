@@ -1,0 +1,84 @@
+/* Low phones, both shapes: the done state (gloss, remark, Next) and the
+   tile bank fit whole; the dialog keeps clear of the notch strip. */
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-width: 700px) and (min-height: 521px) and (max-height: 699px) {
+  #dialog:has(> #dialog-content > .daily-steps) {
+    padding-block: 8px;
+    margin-bottom: env(safe-area-inset-bottom);
+  }
+  #dialog-content:has(> .daily-steps) > #dialog-title {
+    margin-bottom: 4px;
+  }
+  #dialog-content:has(> .daily-steps) > :is(.daily-hint-area, .feedback, .daily-footer) {
+    margin-block: 4px;
+  }
+  #dialog-content .english-widget {
+    gap: 4px 12px;
+  }
+  #dialog-content .english-cue {
+    font-size: 15px;
+  }
+  #dialog-content .english-prompt {
+    font-size: 24px;
+  }
+  #dialog-content .english-question {
+    font-size: 18px;
+  }
+  #dialog-content .english-gloss {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  #dialog-content .english-choice-grid .kit-button,
+  #dialog-content .english-pair-column .kit-button {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  #dialog-content .english-slots {
+    min-height: 44px;
+    padding: 2px;
+  }
+  #dialog-content .english-slot {
+    min-height: 44px;
+  }
+  #dialog-content .english-choice-grid {
+    gap: 6px;
+  }
+  #dialog-content .english-widget__body {
+    gap: 6px;
+  }
+  #dialog-content .english-bank .english-tile,
+  #dialog-content .english-slots .english-tile {
+    min-height: 44px;
+    padding-block: 6px;
+  }
+  #dialog-content:has(> .daily-steps) > .feedback {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  /* Answered: Next stands in the footer row's place. */
+  #dialog-content:has(> .daily-next:not([hidden])) > .daily-footer {
+    display: none;
+  }
+  #dialog-content .english-tile {
+    font-size: 14px;
+    min-width: 56px;
+    padding-inline: 6px;
+  }
+  #dialog-content :is(.english-slots, .english-bank) {
+    gap: 4px;
+  }
+}
+@media (max-height: 520px) and (max-width: 700px) {
+  #dialog-content .english-widget {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  }
+  #dialog-content .english-widget[data-kind="order-words"] > .english-widget__body {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  #dialog-content .english-widget[data-kind="order-words"] > .english-listen {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+}

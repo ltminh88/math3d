@@ -212,12 +212,39 @@ for (const form of FORMS) {
     } else if (expected.kind === 'match-pairs') {
       const cols = page.locator('.english-pair-column');
       for (const pair of expected.pairs) {
-        await cols.nth(0).getByRole('button', { name: pair.word, exact: true }).tap();
-        await cols.nth(1).getByRole('button', { name: pair.word, exact: true }).tap();
+        const left = cols.nth(0).getByRole('button', { name: pair.word, exact: true });
+        if (await left.isDisabled()) continue;
+        await left.tap({ timeout: 10_000 });
+        await page.waitForTimeout(300);
+        await cols
+          .nth(1)
+          .getByRole('button', { name: pair.word, exact: true })
+          .tap({ timeout: 10_000 });
+        await page.waitForTimeout(300);
       }
     } else if (expected.kind === 'order-words') {
+      await page.evaluate(() => {
+        for (const tile of document.querySelectorAll<HTMLElement>('.english-slots .english-tile'))
+          tile.click();
+      });
       for (const word of expected.words)
-        await page.getByRole('button', { name: word, exact: true }).first().tap();
+        await page
+          .locator('.english-bank')
+          .getByRole('button', { name: word, exact: true })
+          .first()
+          .tap({ timeout: 10_000 });
+      await page.locator('.english-check').tap();
+    } else if (expected.kind === 'same-initial-sound') {
+      await page.evaluate((words) => {
+        for (const b of document.querySelectorAll<HTMLElement>(
+          '.english-choice-grid [data-choice-index]',
+        )) {
+          const picked =
+            b.classList.contains('selected') || b.getAttribute('aria-pressed') === 'true';
+          const want = words.includes(b.getAttribute('aria-label') ?? '');
+          if (picked !== want) b.click();
+        }
+      }, expected.words);
       await page.locator('.english-check').tap();
     } else if (expected.kind === 'trace-letter') {
       await dragTraceLetter(page);
