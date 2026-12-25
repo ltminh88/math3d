@@ -1,0 +1,44 @@
+/* Workshop on a low upright phone (375x553 with Safari's bars): with a hint open the
+   sheet still scrolled up to 29 px. The picture gives up some height first, as it
+   already may on this frame, and the words stand a little closer; no text or button
+   gets smaller. */
+@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .workshop-panel {
+    & .kit-step-card__story {
+      line-height: 1.2;
+    }
+    & :is(.kit-step-card, .kit-step-card__steps) {
+      gap: 2px;
+    }
+    & .kit-pad__display {
+      min-height: 24px;
+      line-height: 24px;
+    }
+    & :is(.feedback, .hint-area) {
+      line-height: 1.2;
+      padding-block: 0;
+    }
+    /* A hint is open: the board stands lower so the hint and the way on stay in sight. */
+    &:has(> .hint-area:not([hidden])) {
+      & .workshop-board-host:has(.workshop-fence) {
+        min-height: 104px;
+      }
+      & .workshop-board-host:has(.workshop-area, .workshop-thermometers) {
+        min-height: 80px;
+      }
+      & .workshop-fence.workshop-fence {
+        grid-template-rows: minmax(56px, 1fr) auto;
+      }
+      & .workshop-svg {
+        min-height: 56px;
+      }
+      & .workshop-board > .workshop-tiles.workshop-tiles {
+        --square: min(15px, (100cqw - 134px) / var(--columns));
+        min-height: 104px;
+        & .workshop-tile-picture {
+          max-height: calc(var(--rows) * 15px);
+        }
+      }
+    }
+  }
+}

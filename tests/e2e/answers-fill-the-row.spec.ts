@@ -2,6 +2,7 @@
 // every question of the levels named, through the level's own controller, in both languages.
 import { test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
+import { measurePanelInPage, sweepSkillLevelInPage } from './level-states-sweep-drive';
 import { openLevel } from './phone-sideways-panel-faults';
 
 test.describe.configure({ timeout: SLOW_TEST_MS });
@@ -73,3 +74,19 @@ for (const lang of ['vi', 'en'] as const)
       }
       expect(faults).toEqual([]);
     });
+
+for (const lang of ['vi', 'en'] as const)
+  test(`workshop: no question scrolls at 375x553 (${lang})`, async ({ page }) => {
+    await openLevel(page, 'workshop', lang);
+    await page.setViewportSize({ width: 375, height: 553 });
+    const states = await page.evaluate(sweepSkillLevelInPage, {
+      level: 'workshop',
+      tiers: [1, 2, 3],
+      seeds: [1],
+      measureSource: measurePanelInPage.toString(),
+    });
+    expect(states.length).toBeGreaterThan(100);
+    expect(
+      states.filter((s) => s.scrollY > 1).map((s) => `${s.label} ${s.state}: ${s.scrollY} px`),
+    ).toEqual([]);
+  });

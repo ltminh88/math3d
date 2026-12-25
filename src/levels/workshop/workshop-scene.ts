@@ -25,6 +25,7 @@ import './workshop-tiles-ipad.css';
 import './workshop-tile-picture.css';
 import './workshop-tile-picture-upright.css';
 import './workshop-phone-landscape.css';
+import './workshop-low-upright.css';
 
 const TRACK_DRAW_CALLS = import.meta.env.MODE === 'test';
 
