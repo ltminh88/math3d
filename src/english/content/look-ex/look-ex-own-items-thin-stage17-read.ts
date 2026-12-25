@@ -103,8 +103,8 @@ export const LOOK_EX_OWN_ITEMS_THIN_STAGE17_READ: readonly LookExOwnEntry[] = [
   ),
   read(
     17,
-    ['My baby sister is happy.', 'My baby brother is tired.'],
-    'How is my baby sister?',
+    ['My big sister is happy.', 'My big brother is tired.'],
+    'How is my big sister?',
     ['happy', 'tired', 'sad'],
     'happy',
   ),

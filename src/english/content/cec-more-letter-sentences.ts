@@ -53,7 +53,7 @@ export const CEC_MORE_LETTER_SENTENCES: Readonly<Record<string, readonly (readon
   ],
   l: [
     ['I', 'like', 'lemons'],
-    ['I', 'like', 'lions'],
+    ['I', 'like', 'lollipops'],
   ],
   m: [
     ['The', 'mouse', 'likes', 'milk'],

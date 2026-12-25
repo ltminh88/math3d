@@ -55,7 +55,7 @@ export const LOOK_EX_OWN_ITEMS_THIN_U3: readonly LookExOwnEntry[] = [
   builder(13, 'We see the man.', 'man'),
   builder(13, 'I help the woman.', 'woman'),
   builder(13, 'We find the dinosaur.', 'dinosaur'),
-  fill(13, U3_PATTERN, ['She', 'is', 'a', 'teacher'], ['teacher', 'boy', 'ball']),
+  fill(13, U3_PATTERN, ['We', 'look', 'at', 'the', 'teacher'], ['teacher', 'boy', 'ball']),
   fill(13, U3_PATTERN, ['I', 'go', 'to', 'the', 'doctor'], ['doctor', 'girl', 'book']),
   fill(13, U3_PATTERN, ['He', 'is', 'a', 'farmer'], ['farmer', 'girl', 'ball']),
   fill(13, U3_PATTERN, ['We', 'look', 'at', 'the', 'cook'], ['cook', 'boy', 'book']),
@@ -76,7 +76,7 @@ export const LOOK_EX_OWN_ITEMS_THIN_U3: readonly LookExOwnEntry[] = [
     ['The', 'teacher', 'is', 'with', 'the', 'student'],
     ['student', 'ball', 'kite'],
   ),
-  fill(13, U3_PATTERN, ['He', 'is', 'a', 'pilot'], ['pilot', 'woman', 'girl']),
+  fill(13, U3_PATTERN, ['I', 'look', 'at', 'the', 'pilot'], ['pilot', 'woman', 'girl']),
   fill(
     13,
     U3_PATTERN,

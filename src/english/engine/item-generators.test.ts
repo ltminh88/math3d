@@ -687,7 +687,7 @@ describe('generateItem for the three 3B kinds', () => {
         'Is the mirror in the bedroom?',
       ],
       ['Where is the bed?', 'bedroom', 'Is the bed in the bedroom?', 'Is the bed in the bathroom?'],
-      ['What is on the table?', 'clock', 'Is the clock on the table?', 'Is the cat on the table?'],
+      ['What is on the chair?', 'clock', 'Is the clock on the chair?', 'Is the cat on the chair?'],
       ['What is big?', 'library', 'Is the library big?', 'Is the park big?'],
       [
         'What is near my school?',
