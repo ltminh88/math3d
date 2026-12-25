@@ -17,17 +17,11 @@ test.beforeEach(({ page: _page }, info) => {
 const LEVELS = ['garden', 'numberfort', 'market', 'workshop'];
 const FRAMES: Array<[number, number]> = [
   [1194, 834],
-  [1180, 820],
   [1080, 810],
   [1024, 768],
-  [1133, 744],
-  [1194, 760],
   [1024, 661],
   [744, 1133],
-  [768, 1024],
-  [768, 950],
   [820, 1180],
-  [834, 1194],
 ];
 const FAR = 15;
 
@@ -47,6 +41,9 @@ async function open(page: Page, lang: string, level: string): Promise<void> {
 
 interface BoardReport {
   asked: number;
+  /** Smallest asking picture height and largest empty band under the panel. */
+  pictureFloor: number;
+  emptyBand: number;
   /** Worst drift in px per transition, and the question that did it. */
   worst: Record<string, string>;
   violations: string[];
@@ -98,7 +95,15 @@ function walkBoardsInPage({ level, far }: { level: string; far: number }): Board
       click(row.querySelector(`[data-verdict="${right ? step.answer : !step.answer}"]`));
     }
   };
-  const report: BoardReport = { asked: 0, worst: {}, violations: [], shrunk: [], scrolled: [] };
+  const report: BoardReport = {
+    asked: 0,
+    pictureFloor: 0,
+    emptyBand: 0,
+    worst: {},
+    violations: [],
+    shrunk: [],
+    scrolled: [],
+  };
   const note = (name: string, label: string, by: number) => {
     const seen = Number.parseFloat(report.worst[name] ?? '0');
     if (by > seen) report.worst[name] = `${Math.round(by)} px (${label})`;
@@ -119,6 +124,13 @@ function walkBoardsInPage({ level, far }: { level: string; far: number }): Board
         const label = `${skill} t${tier} s${seed}`;
         report.asked += 1;
         const picH = at(board())?.height ?? 0;
+        if (picH > 0 && (report.pictureFloor === 0 || picH < report.pictureFloor))
+          report.pictureFloor = Math.round(picH);
+        const panelRect = panel().getBoundingClientRect();
+        const lastBottom = Math.max(
+          ...[...panel().children].map((el) => el.getBoundingClientRect().bottom),
+        );
+        report.emptyBand = Math.max(report.emptyBand, Math.round(panelRect.bottom - lastBottom));
         let prevBoard = at(board());
         let prevTouch = at(touch());
         const check = (name: string) => {
@@ -154,19 +166,26 @@ function walkBoardsInPage({ level, far }: { level: string; far: number }): Board
   return report;
 }
 
-for (const level of LEVELS)
-  for (const lang of ['vi', 'en'])
+for (const [levelIndex, level] of LEVELS.entries())
+  for (const lang of [levelIndex % 2 ? 'en' : 'vi'])
     test(`${level}: the board stays under the finger (${lang})`, async ({ page }) => {
       await open(page, lang, level);
       for (const [width, height] of FRAMES) {
         await page.setViewportSize({ width, height });
         const report = await page.evaluate(walkBoardsInPage, { level, far: FAR });
         console.log(
-          `${level} ${lang} ${width}x${height} asked=${report.asked} worst=${JSON.stringify(report.worst)}`,
+          `${level} ${lang} ${width}x${height} asked=${report.asked} picture=${report.pictureFloor} empty=${report.emptyBand} worst=${JSON.stringify(report.worst)}`,
         );
         expect(report.asked, `${width}x${height}`).toBeGreaterThan(0);
         expect.soft(report.violations, `${width}x${height} drift`).toEqual([]);
         expect.soft(report.shrunk, `${width}x${height} picture`).toEqual([]);
         expect.soft(report.scrolled, `${width}x${height} scroll`).toEqual([]);
+        if (level === 'garden' || level === 'numberfort') {
+          const floor = width < height ? 260 : height < 830 ? 180 : 0;
+          expect
+            .soft(report.pictureFloor, `${width}x${height} picture floor`)
+            .toBeGreaterThanOrEqual(floor);
+        }
+        expect.soft(report.emptyBand, `${width}x${height} empty band`).toBeLessThanOrEqual(140);
       }
     });

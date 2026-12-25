@@ -1,0 +1,189 @@
+/* Upright iPads: spending the measured reserves from
+   ipad-boards-stay-put-frames.css. The hint stands in a row of its own
+   under its button, so a margin holds that row open. */
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (
+    min-height: 900px
+  ) {
+  .garden-panel.garden-panel:has(> .garden-scene[data-keeps-answers]) > .garden-scene,
+  .numberfort-panel.numberfort-panel:has(> .numberfort-scene[data-keeps-answers])
+    > .numberfort-scene {
+    min-height: 260px;
+  }
+  .level-layer .garden-panel.garden-panel:has(> .garden-scene[data-keeps-answers]),
+  .level-layer .numberfort-panel.numberfort-panel:has(> .numberfort-scene[data-keeps-answers]),
+  .level-layer .workshop-panel.workshop-panel:has(.workshop-tiles) {
+    padding-block: 4px;
+    gap: 2px;
+  }
+  :is(
+      .garden-panel:has(> .garden-scene[data-keeps-answers]),
+      .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]),
+      .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done),
+      .workshop-panel:has(.workshop-tiles)
+    )
+    .kit-step-card__steps {
+    min-height: var(--steps);
+  }
+  :is(
+      .garden-panel:has(> .garden-scene[data-keeps-answers]),
+      .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]),
+      .workshop-panel:has(.workshop-tiles)
+    )
+    .kit-step-card:not(:has(.kit-step--done))
+    .kit-step-card__steps {
+    padding-top: var(--done);
+  }
+  .level-layer
+    :is(
+      .garden-panel:has(> .garden-scene[data-keeps-answers]),
+      .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]),
+      .workshop-panel:has(.workshop-tiles)
+    )
+    .kit-step:not(.kit-step--done)
+    .kit-step__prompt {
+    min-height: var(--prompt);
+  }
+  :is(
+      .garden-panel:has(> .garden-scene[data-keeps-answers]),
+      .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]),
+      .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done),
+      .workshop-panel:has(.workshop-tiles)
+    )
+    > .feedback {
+    min-height: var(--remark);
+  }
+  :is(
+      .garden-panel:has(> .garden-scene[data-keeps-answers]),
+      .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]),
+      .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done),
+      .workshop-panel:has(.workshop-tiles)
+    )
+    > .hint-area {
+    min-height: var(--hint);
+  }
+  :is(
+      .garden-panel:has(> .garden-scene[data-keeps-answers]),
+      .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]),
+      .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done)
+    ):has(> .hint-area[hidden])
+    > :is(.garden-hint-button, .numberfort-hint-button, .market-hint-button) {
+    margin-bottom: calc(var(--hint) + 18px);
+  }
+  /* The tile board's hint button stands in the actions row, under the
+     remark, so the remark's margin holds the hint row open. */
+  .workshop-panel:has(.workshop-tiles):has(> .hint-area[hidden]) > .feedback {
+    margin-bottom: calc(var(--hint) + 26px);
+  }
+}
+/* Solved: the way onward takes the hint button's place, and the step list
+   keeps the height the panel had while asking, so the board stands still
+   for the last tap too. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1399px) and (
+    min-height: 620px
+  ),
+  (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
+  :is(
+      .garden-panel:has(> .garden-scene[data-keeps-answers]):has(> .garden-next:not([hidden])),
+      .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]):has(
+        > .numberfort-next:not([hidden])
+      ),
+      .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done):has(
+        > .market-next:not([hidden])
+      ),
+      .workshop-panel.answered:has(.workshop-tiles)
+    )
+    .kit-step-card__steps {
+    min-height: calc(var(--steps) + var(--final, 0px));
+  }
+  .level-layer
+    .workshop-panel.answered:has(.workshop-tiles--pair)
+    .kit-step-card.kit-step-card
+    .kit-step-card__steps {
+    min-height: calc(var(--steps) + var(--final-pair, var(--final, 0px)));
+  }
+}
+
+/* The reserves themselves, landscape. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1399px) and (
+    min-height: 620px
+  ) {
+  :is(
+      .garden-panel:has(> .garden-scene[data-keeps-answers]),
+      .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]),
+      .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done),
+      .workshop-panel:has(.workshop-tiles)
+    )
+    .kit-step-card__steps {
+    min-height: var(--steps);
+  }
+  :is(
+      .garden-panel:has(> .garden-scene[data-keeps-answers]),
+      .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]),
+      .workshop-panel:has(.workshop-tiles)
+    )
+    .kit-step-card:not(:has(.kit-step--done))
+    .kit-step-card__steps {
+    padding-top: var(--done);
+  }
+  .level-layer
+    :is(
+      .garden-panel:has(> .garden-scene[data-keeps-answers]),
+      .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]),
+      .workshop-panel:has(.workshop-tiles)
+    )
+    .kit-step:not(.kit-step--done)
+    .kit-step__prompt {
+    min-height: var(--prompt);
+  }
+  /* Column sums and the tile board: hint beside its button. */
+  :is(
+    .garden-panel:has(> .garden-scene[data-keeps-answers]),
+    .numberfort-panel:has(> .numberfort-scene[data-keeps-answers])
+  ):has(> .hint-area[hidden]) > :is(.garden-hint-button, .numberfort-hint-button) {
+    margin-bottom: calc(var(--hint) - 36px);
+  }
+  @media (min-height: 830px) {
+    :is(
+        .garden-panel:has(> .garden-scene[data-keeps-answers]),
+        .numberfort-panel:has(> .numberfort-scene[data-keeps-answers])
+      ):has(> .hint-area[hidden])
+      > :is(.garden-hint-button, .numberfort-hint-button) {
+      margin-bottom: calc(var(--hint) + 12px);
+    }
+    .workshop-panel:has(.workshop-tiles):has(> .hint-area[hidden]) > .feedback {
+      margin-bottom: calc(var(--hint) + 12px);
+    }
+  }
+  @media (max-height: 799px) {
+    .workshop-panel:has(.workshop-tiles):has(> .hint-area[hidden]) > .feedback {
+      margin-bottom: calc(var(--hint) + 15px);
+    }
+    :is(
+        .garden-panel:has(> .garden-scene[data-keeps-answers]),
+        .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]),
+        .workshop-panel:has(.workshop-tiles)
+      )
+      > :is(.feedback, .hint-area) {
+      padding-block: 2px;
+    }
+  }
+  .level-layer .garden-panel.garden-panel:has(> .garden-scene[data-keeps-answers]),
+  .level-layer .numberfort-panel.numberfort-panel:has(> .numberfort-scene[data-keeps-answers]),
+  .level-layer .workshop-panel.workshop-panel:has(.workshop-tiles) {
+    padding-block: 8px;
+  }
+  @media (min-height: 830px) {
+    .garden-panel.garden-panel:has(> .garden-scene[data-keeps-answers]) > .garden-scene {
+      min-height: 123px;
+    }
+    .numberfort-panel.numberfort-panel:has(> .numberfort-scene[data-keeps-answers])
+      > .numberfort-scene {
+      min-height: 146px;
+    }
+  }
+  /* Pick-notes: the hint stands in a row of its own under the button. */
+  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done):has(> .hint-area[hidden])
+  > .market-hint-button {
+    margin-bottom: var(--hint);
+  }
+}

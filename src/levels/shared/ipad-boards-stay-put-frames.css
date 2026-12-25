@@ -1,0 +1,190 @@
+/* The measured reserves for the tall landscape and upright frames; the
+   low landscape frames and the rules that spend the reserves are in
+   ipad-boards-stay-put.css. Upright, the hint stands in a row of its own
+   under its button, so the button's margin holds that row open. */
+/* Tall landscape (1194x834). */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1399px) and (
+    min-height: 830px
+  ) {
+  .garden-panel:has(> .garden-scene[data-keeps-answers]) {
+    --steps: 266px;
+    --final: -53px;
+    --choice: 70px;
+    --prompt: 49px;
+    --hint: 78px;
+    --remark: 21px;
+    --done: 46px;
+  }
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) {
+    --steps: 286px;
+    --final: -14px;
+    --choice: 70px;
+    --prompt: 49px;
+    --hint: 66px;
+    --remark: 42px;
+    --done: 64px;
+  }
+  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) {
+    --steps: 201px;
+    --final: 0px;
+    --choice: 48px;
+    --prompt: 77px;
+    --hint: 66px;
+    --remark: 42px;
+    --done: 0px;
+  }
+  .workshop-panel:has(.workshop-tiles) {
+    --steps: 271px;
+    --final: 77px;
+    --choice: 70px;
+    --final-pair: 58px;
+    --prompt: 49px;
+    --hint: 70px;
+    --remark: 63px;
+    --done: 54px;
+  }
+}
+/* Landscape with Safari's bars (1080x810). */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 800px
+  ) and (max-height: 829px) {
+  .garden-panel:has(> .garden-scene[data-keeps-answers]) {
+    --steps: 229px;
+    --final: 17px;
+    --choice: 64px;
+    --prompt: 28px;
+    --hint: 57px;
+    --remark: 36px;
+    --done: 28px;
+  }
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) {
+    --steps: 260px;
+    --final: 0px;
+    --choice: 91px;
+    --prompt: 28px;
+    --hint: 66px;
+    --remark: 36px;
+    --done: 37px;
+  }
+  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) {
+    --steps: 201px;
+    --final: 0px;
+    --choice: 48px;
+    --prompt: 77px;
+    --hint: 66px;
+    --remark: 42px;
+    --done: 0px;
+  }
+  .workshop-panel:has(.workshop-tiles) {
+    --steps: 271px;
+    --final: 77px;
+    --choice: 64px;
+    --final-pair: 77px;
+    --prompt: 49px;
+    --hint: 70px;
+    --remark: 63px;
+    --done: 54px;
+  }
+}
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 760px) and (min-height: 900px) {
+  .garden-panel:has(> .garden-scene[data-keeps-answers]) {
+    --steps: 223px;
+    --final: -57px;
+    --choice: 64px;
+    --prompt: 28px;
+    --hint: 57px;
+    --remark: 21px;
+    --done: 33px;
+  }
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) {
+    --steps: 230px;
+    --final: -54px;
+    --choice: 64px;
+    --prompt: 28px;
+    --hint: 42px;
+    --remark: 21px;
+    --done: 34px;
+  }
+  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) {
+    --steps: 162px;
+    --final: 0px;
+    --choice: 48px;
+    --prompt: 49px;
+    --hint: 66px;
+    --remark: 42px;
+    --done: 0px;
+  }
+  .workshop-panel:has(.workshop-tiles) {
+    --steps: 271px;
+    --final: 0px;
+    --choice: 64px;
+    --final-pair: -68px;
+    --prompt: 49px;
+    --hint: 70px;
+    --remark: 42px;
+    --done: 54px;
+  }
+}
+@media (orientation: portrait) and (min-width: 761px) and (max-width: 1100px) and (
+    min-height: 900px
+  ) {
+  .garden-panel:has(> .garden-scene[data-keeps-answers]) {
+    --steps: 223px;
+    --final: -57px;
+    --choice: 64px;
+    --prompt: 28px;
+    --hint: 57px;
+    --remark: 21px;
+    --done: 33px;
+  }
+  .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) {
+    --steps: 286px;
+    --final: -58px;
+    --choice: 64px;
+    --prompt: 49px;
+    --hint: 66px;
+    --remark: 42px;
+    --done: 64px;
+  }
+  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) {
+    --steps: 113px;
+    --final: 0px;
+    --choice: 48px;
+    --prompt: 49px;
+    --hint: 66px;
+    --remark: 21px;
+    --done: 0px;
+  }
+  .workshop-panel:has(.workshop-tiles) {
+    --steps: 271px;
+    --final: 0px;
+    --choice: 64px;
+    --final-pair: -68px;
+    --prompt: 49px;
+    --hint: 70px;
+    --remark: 42px;
+    --done: 54px;
+  }
+}
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1399px) and (
+    min-height: 620px
+  ) {
+  :is(
+      .garden-panel:has(> .garden-scene[data-keeps-answers]),
+      .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]),
+      .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done),
+      .workshop-panel:has(.workshop-tiles)
+    )
+    > .feedback {
+    min-height: var(--remark);
+  }
+  :is(
+      .garden-panel:has(> .garden-scene[data-keeps-answers]),
+      .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]),
+      .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done),
+      .workshop-panel:has(.workshop-tiles)
+    )
+    > .hint-area {
+    min-height: var(--hint);
+  }
+}

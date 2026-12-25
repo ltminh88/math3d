@@ -61,6 +61,8 @@ import './level-panels-ipad-answers.css';
 import './fact-level-panels-ipad.css';
 import './fact-level-panels-ipad-portrait.css';
 import './ipad-boards-stay-put.css';
+import './ipad-boards-stay-put-frames.css';
+import './ipad-boards-stay-put-reserves.css';
 import '../../styles/picture-labels-workshop.css';
 import '../../styles/picture-labels-scenes.css';
 
