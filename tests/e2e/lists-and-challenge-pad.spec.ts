@@ -86,12 +86,25 @@ test('every English sticker page fits a low iPad frame', async ({ page }, info) 
         label: tabs()[i]?.textContent?.trim(),
         stickers: document.querySelectorAll('.sticker').length,
         scroll: content.scrollHeight - content.clientHeight,
+        dialog: Math.round(document.getElementById('dialog')?.getBoundingClientRect().width ?? 0),
+        contentH: content.clientHeight,
+        cols: getComputedStyle(document.querySelector('.sticker-grid') ?? content).gridTemplateColumns.split(' ').length,
+        tabsH: Math.round(document.querySelector('.sticker-tabs')?.getBoundingClientRect().height ?? 0),
+        gridH: Math.round(document.querySelector('.sticker-grid')?.getBoundingClientRect().height ?? 0),
         smallest: names.length
           ? Math.min(...names.map((n) => Number.parseFloat(getComputedStyle(n).fontSize)))
           : null,
       };
     });
   });
+  // A tapped sticker writes its line under the grid; that state fits too.
+  await page.locator('.sticker-tabs button', { hasText: 'Arithmetic' }).click();
+  await page.locator('.sticker').first().click();
+  const tapped = await page.evaluate(() => {
+    const content = document.getElementById('dialog-content') as HTMLElement;
+    return content.scrollHeight - content.clientHeight;
+  });
+  expect(tapped, 'scroll with a sticker tapped').toBeLessThanOrEqual(1);
   expect(pages.length, 'sticker pages read').toBeGreaterThan(10);
   expect(pages.filter((p) => p.scroll > 1 || (p.smallest !== null && p.smallest < 13))).toEqual([]);
 });
