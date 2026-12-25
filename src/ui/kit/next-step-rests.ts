@@ -96,6 +96,14 @@ export function restDoubleTaps(screen: HTMLElement): void {
     },
     true,
   );
+  // The touch has become a scroll: no click of its own follows.
+  screen.addEventListener(
+    'pointercancel',
+    () => {
+      downAt = null;
+    },
+    true,
+  );
   screen.addEventListener(
     'click',
     (event: MouseEvent) => {
@@ -110,7 +118,7 @@ export function restDoubleTaps(screen: HTMLElement): void {
         return;
       }
       // Time never runs backwards on a page; the unit tests open one page after the other.
-      if (last && at <= last.click.timeStamp) {
+      if (last && at <= last.click.timeStamp && cameDown <= last.cameDown) {
         wake();
         last = null;
       }
@@ -118,7 +126,10 @@ export function restDoubleTaps(screen: HTMLElement): void {
       const twin = last && pauseAfter(last, at, cameDown) <= DOUBLE_TAP_MS ? last : null;
       if (!button) {
         // The map takes taps on its picture. What is no button is never pressed twice on purpose.
-        if (twin && onTheSpot(twin, x, y, screen !== twin.screen)) event.stopPropagation();
+        if (twin && onTheSpot(twin, x, y, screen !== twin.screen)) {
+          event.stopPropagation();
+          event.preventDefault(); // A row of the lesson list folds by itself.
+        }
         return;
       }
       if (twin && tookThePlace(button, screen, twin, x, y)) {
@@ -128,11 +139,14 @@ export function restDoubleTaps(screen: HTMLElement): void {
         return;
       }
       wake();
-      const shown = liveScreens(screen);
-      last = tapOn(event, cameDown, screen, button, shown);
+      const shown = () => liveScreens(screen);
+      last = tapOn(event, cameDown, screen, button, shown());
       wake = markWhatRests(shown, last, DOUBLE_TAP_MS);
       clearTimeout(forgetting);
-      forgetting = setTimeout(forgetTap, FORGET_MS);
+      // Counted from when the page is free again: leaving a level can keep it busy for that long.
+      forgetting = setTimeout(() => {
+        forgetting = setTimeout(forgetTap, FORGET_MS);
+      });
     },
     true,
   );
