@@ -3,8 +3,7 @@
    off sit at touch floors. Cue, listen, question, picture and
    answers stay in sight asking, with hints and after a wrong try;
    solved may drop cue, listen and check, keeping the correct answer
-   and gloss. Other board kinds. Each property is declared once per frame
-   range. */
+   and gloss. Other board kinds. */
 @media (max-height: 699px) and (orientation: portrait) {
   .english-panel--asking .english-sb-slots {
     min-height: 44px;
@@ -34,13 +33,6 @@
     .english-run
     .english-run__item
     .english-widget[data-kind="case-pair"]
-    .english-choice {
-    min-height: 44px;
-  }
-  .english-panel--asking
-    .english-run
-    .english-run__item
-    .english-widget[data-kind="case-pair"]
     .english-gloss {
     font-size: 13px;
     line-height: 1.2;
@@ -55,6 +47,13 @@
   }
 }
 @media (max-height: 600px) and (orientation: portrait) {
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="case-pair"]
+    .english-choice {
+    min-height: 44px;
+  }
   .english-panel--asking
     .english-run
     .english-run__item

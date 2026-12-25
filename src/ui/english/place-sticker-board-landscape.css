@@ -97,20 +97,21 @@
 
 /* Narrow phone landscape (667x375, 740x360): the panel is only
    ~333-406 px wide, so the board column is ~200 px and phrases wrap.
-   One more shrink step; cells stay 64 px tall. */
+   One more shrink step; cells stay 64 px tall. The copy of the sticker
+   stands in the corner of its place, so that its line goes to the words. */
 @media (max-height: 520px) and (max-width: 760px) {
   .english-panel--asking .english-run:has(.english-widget[data-kind="place-sticker"]) {
     gap: 4px;
     padding: 6px 10px;
   }
   .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] {
-    gap: 4px 10px;
+    gap: 2px 10px;
   }
   .english-panel--asking
     .english-run:has(.english-widget[data-kind="place-sticker"])
     > .english-feedback {
     font-size: 13px;
-    line-height: 1.25;
+    line-height: 1.15;
   }
   .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] .english-cue {
     font-size: 13px;
@@ -122,28 +123,24 @@
   }
   .english-panel--asking
     .english-run
-    .english-ps-sticker
+    :is(.english-ps-sticker, .english-ps-place)
     :is(.english-picture-emoji, .english-picture-img) {
     font-size: 24px;
     width: 24px;
-  }
-  .english-panel--asking
-    .english-run
-    .english-ps-place
-    :is(.english-picture-emoji, .english-picture-img) {
-    font-size: 20px;
-    width: 20px;
   }
   .english-panel--asking .english-run :is(.english-ps-sticker, .english-ps-place) .english-word {
     font-size: 13px;
     line-height: 1.15;
   }
   .english-panel--asking .english-run .english-ps-placed {
-    min-height: 12px;
-    font-size: 13px;
+    position: absolute;
+    top: 3px;
+    left: 4px;
+    min-height: 0;
+    font-size: 16px;
   }
-  .english-panel--asking .english-run .english-ps-placed .english-picture-img {
-    width: 12px;
+  .english-panel--asking .english-run .english-ps-place .english-ps-placed .english-picture-img {
+    width: 16px;
   }
   .english-panel--asking .english-run .english-widget .english-check.english-ps-check {
     min-height: 44px;
@@ -154,6 +151,10 @@
     .english-widget[data-kind="place-sticker"]
     .english-gloss:not([hidden]) {
     grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
     font-size: 13px;
+    line-height: 1.15;
   }
 }

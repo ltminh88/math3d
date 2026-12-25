@@ -3,8 +3,7 @@
    off sit at touch floors. Cue, listen, question, picture and
    answers stay in sight asking, with hints and after a wrong try;
    solved may drop cue, listen and check, keeping the correct answer
-   and gloss. Sticker and colour boards. Each property is declared once per frame
-   range. */
+   and gloss. Sticker and colour boards. */
 @media (max-height: 699px) and (orientation: portrait) {
   .english-panel--asking .english-run .english-widget .english-check.english-ps-check {
     min-height: 44px;
@@ -21,7 +20,8 @@
     min-height: 44px;
   }
 }
-@media (max-height: 699px) and (orientation: portrait) {
+/* Not from 601 px on: the answer cells are .english-choice as well, and keep 64 px there. */
+@media (max-height: 600px) and (orientation: portrait) {
   .english-panel--asking
     .english-run
     .english-run__item
@@ -36,6 +36,8 @@
     .english-choice {
     min-height: 44px;
   }
+}
+@media (max-height: 699px) and (orientation: portrait) {
   .english-panel--asking
     .english-run
     .english-run__item
@@ -151,7 +153,7 @@
     min-height: 64px;
   }
 }
-@media (max-height: 699px) and (orientation: portrait) {
+@media (max-height: 600px) and (orientation: portrait) {
   .english-panel--asking
     .english-run
     .english-widget:is(

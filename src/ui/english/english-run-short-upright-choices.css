@@ -3,8 +3,7 @@
    off sit at touch floors. Cue, listen, question, picture and
    answers stay in sight asking, with hints and after a wrong try;
    solved may drop cue, listen and check, keeping the correct answer
-   and gloss. Choice kinds. Each property is declared once per frame
-   range. */
+   and gloss. Choice kinds. */
 @media (max-height: 699px) and (orientation: portrait) {
   .english-panel--asking .english-prompt {
     font-size: 24px;
@@ -116,9 +115,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
   }
-  .english-panel--asking .english-widget[data-kind="same-initial-sound"] .english-choice {
-    min-height: 56px;
-  }
   .english-panel--asking .english-widget[data-kind="fill-pattern"] .english-prompt--picture img {
     width: 56px;
   }
@@ -128,6 +124,15 @@
     .english-prompt--picture
     img {
     width: 48px;
+  }
+}
+/* The first-sound board on the lowest upright frames only; above them its own sheet fits it. */
+@media (max-height: 600px) and (orientation: portrait) {
+  .english-panel--asking
+    .english-run:has(.english-next:not([hidden]))
+    .english-widget[data-kind="same-initial-sound"]
+    :is(.english-cue, .english-listen, .english-check) {
+    display: none;
   }
   .english-panel--asking
     .english-run
