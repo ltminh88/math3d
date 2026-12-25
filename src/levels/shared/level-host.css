@@ -155,13 +155,35 @@
   }
 }
 @media (orientation: landscape) and (max-height: 450px) {
+  /* The left column is full (leave, guide, zoom, progress), so the toast
+     takes the guide card's place for its few seconds and the guide's words
+     wait underneath, hidden, instead of being covered. The valley's guide
+     stands at the top centre and its zoom group under the leave button,
+     so there the toast stands below the zoom group and the guide stays. */
   .game-shell.in-level .toast {
-    top: calc(max(16px, env(safe-area-inset-top)) + 96px);
+    top: calc(max(16px, env(safe-area-inset-top)) + 48px);
     left: max(12px, env(safe-area-inset-left));
-    width: 168px;
-    max-width: 168px;
+    width: 152px;
+    max-width: 152px;
     padding: 10px 12px;
     font-size: 13px;
+  }
+  body:has(.valley-guide) .game-shell.in-level .toast {
+    top: calc(max(16px, env(safe-area-inset-top)) + 100px);
+  }
+  body:has(#toast:not([hidden]))
+    .level-layer
+    :is(
+      .cave-guide,
+      .market-guide,
+      .numberfort-guide,
+      .garden-guide,
+      .workshop-guide,
+      .forest-guide,
+      .tower-guide,
+      .city-guide
+    ) {
+    visibility: hidden;
   }
   .level-layer .reward-pop {
     top: calc(max(16px, env(safe-area-inset-top)) + 52px);
