@@ -5,6 +5,7 @@
 import { tc } from '../../i18n/common-strings';
 import { setExpressionText } from '../../ui/kit/expression-spans';
 import { createNumberPad, type NumberPad } from '../../ui/kit/number-pad';
+import { appendRewardPop } from '../shared/reward-pop';
 import { type ChoiceCard, CityChoiceCards } from './city-choice-cards';
 import type { CityRound } from './city-round-flow';
 import type { CityStrings } from './city-strings';
@@ -170,10 +171,7 @@ export class CityPanel {
 
   /** A short "+10 XP" pop above the panel (recovered `.reward-pop`). */
   popReward(text: string, signal: AbortSignal): void {
-    const pop = el('span', 'reward-pop', text);
-    this.panel.append(pop);
-    const timer = window.setTimeout(() => pop.remove(), 1300);
-    signal.addEventListener('abort', () => window.clearTimeout(timer), { once: true });
+    appendRewardPop(this.panel, text, signal);
   }
 
   /** Panel gone (reasoning round, celebration): the pad stops listening for keys too. */

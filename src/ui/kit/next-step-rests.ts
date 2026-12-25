@@ -1,6 +1,9 @@
 /** Longer than the pause between two taps of an eager finger, shorter than reading a question. */
 const REST_MS = 400;
 
+/** Two taps closer together than this are one eager finger, not two choices. */
+const DOUBLE_TAP_MS = 150;
+
 /** Where the button stands that a finger or the mouse has pressed; a key (`detail` 0) has no place. */
 export function pressedPlace(event: MouseEvent): DOMRect | null {
   if (event.detail === 0) return null;
@@ -32,4 +35,125 @@ export function restAfterStepChange(answers: HTMLElement, pressed: DOMRect | nul
   const timer = setTimeout(wake, REST_MS);
   answers.setAttribute('aria-disabled', 'true');
   answers.addEventListener('click', hold, true);
+}
+
+/** How far down a button stands, and how far the boxes around it have been scrolled. */
+type Standing = { top: number; scrolled: number };
+
+/** A tap that counted: the button, what it said, where it stood, and where every button stands. */
+type Tap = { button: Element; said: string; place: DOMRect; stood: Map<Element, Standing> };
+
+/** A button sinks a few pixels while it is pressed; a screen that scrolls moves farther. */
+const PRESS_PX = 4;
+
+function standingOf(button: Element): Standing {
+  let scrolled = 0;
+  for (let box = button.parentElement; box; box = box.parentElement) scrolled += box.scrollTop;
+  return { top: button.getBoundingClientRect().top, scrolled };
+}
+
+/**
+ * Whether a scroll, and nothing else, has moved `button` since the page last changed. An automated
+ * tap scrolls to its button first; a finger that taps twice does not, so what a remark has pushed
+ * up, or the game itself has scrolled to show it, is not meant here.
+ */
+function onlyScrolled(button: Element, tap: Tap): boolean {
+  const from = tap.stood.get(button);
+  if (!from) return false;
+  const now = standingOf(button);
+  const moved = now.top - from.top;
+  return Math.abs(moved) > PRESS_PX && Math.abs(moved + now.scrolled - from.scrolled) <= PRESS_PX;
+}
+
+/** Whether `button`, as it is now, is another one than the finger pressed, standing at (x, y) in its place. */
+function tookThePlace(button: Element, tap: Tap, x: number, y: number): boolean {
+  if (button === tap.button && button.textContent === tap.said) return false;
+  if (button !== tap.button && onlyScrolled(button, tap)) return false;
+  const { left, right, top, bottom } = tap.place;
+  return x >= left && x <= right && y >= top && y <= bottom;
+}
+
+/**
+ * While a tap on them counts for nothing, the buttons that have come up under the finger say that
+ * they rest, so whoever asks first (a screen reader, an automated tap) waits instead of losing it.
+ * The browser tells of a change of the page before it does anything else, so nobody finds such a
+ * button unmarked; the clock catches what moves without a change of the page.
+ */
+function markWhatRests(screen: HTMLElement, tap: Tap): () => void {
+  const resting = new Set<Element>();
+  const mark = (): void => {
+    for (const button of screen.querySelectorAll('button')) {
+      const { left, right, top, bottom } = button.getBoundingClientRect();
+      if (button.hasAttribute('aria-disabled')) continue;
+      if (!tookThePlace(button, tap, (left + right) / 2, (top + bottom) / 2)) continue;
+      button.setAttribute('aria-disabled', 'true');
+      resting.add(button);
+    }
+  };
+  let changed = false;
+  const changes = new MutationObserver(() => {
+    // The first change is the tap's own work, with whatever the game has scrolled to show it.
+    for (const button of tap.stood.keys())
+      if (!changed || !onlyScrolled(button, tap)) tap.stood.set(button, standingOf(button));
+    changed = true;
+    mark();
+  });
+  changes.observe(screen, {
+    subtree: true,
+    childList: true,
+    characterData: true,
+    attributes: true,
+  });
+  const clock = setInterval(mark, 20);
+  const wake = (): void => {
+    changes.disconnect();
+    clearInterval(clock);
+    clearTimeout(end);
+    for (const button of resting) button.removeAttribute('aria-disabled');
+    resting.clear();
+  };
+  const end = setTimeout(wake, DOUBLE_TAP_MS);
+  return wake;
+}
+
+/**
+ * A finger that taps twice counts once, on a whole screen where a child plays (a level, the
+ * practice dialog). Finishing a question shows the "next" button where the tick or the check
+ * button stood, and tapping "next" shows a new question whose first answers can stand where
+ * "next" stood, so the second tap of a pair used to press a button that had only just appeared
+ * under the finger. A tap somewhere else counts at once, and so does pressing the same button
+ * again while it still says the same thing — a number with the same digit twice is typed that
+ * way; a button that now says something else is a new button under the finger. A button that was
+ * shown before counts at once too when somebody has only scrolled to it. A key (`detail` 0)
+ * counts at once and holds nothing back. The tap that counts for nothing does not start the
+ * wait again.
+ */
+export function restDoubleTaps(screen: HTMLElement): void {
+  let last: Tap | null = null;
+  let lastAt = 0;
+  let wake = (): void => {};
+  screen.addEventListener(
+    'click',
+    (event: MouseEvent) => {
+      if (event.detail === 0) return;
+      const button = (event.target as Element).closest?.('button') ?? null;
+      if (!button) return;
+      const { clientX: x, clientY: y, timeStamp: at } = event;
+      if (last && at - lastAt <= DOUBLE_TAP_MS && tookThePlace(button, last, x, y)) {
+        event.stopPropagation();
+        return;
+      }
+      wake();
+      const stood = new Map<Element, Standing>();
+      for (const shown of screen.querySelectorAll('button')) {
+        const { top, bottom } = shown.getBoundingClientRect();
+        if (bottom > top) stood.set(shown, standingOf(shown));
+      }
+      const place = button.getBoundingClientRect();
+      last = { button, said: button.textContent ?? '', place, stood };
+      lastAt = at;
+      wake = markWhatRests(screen, last);
+    },
+    true,
+  );
 }

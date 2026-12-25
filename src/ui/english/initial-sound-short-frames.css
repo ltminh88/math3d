@@ -154,7 +154,7 @@
     gap: 4px;
   }
   .english-panel--asking .english-widget[data-kind="same-initial-sound"] > .english-gloss {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.25;
   }
 }

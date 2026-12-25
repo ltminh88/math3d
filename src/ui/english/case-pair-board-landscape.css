@@ -158,6 +158,6 @@
     grid-column: 1 / -1;
     grid-row: 3;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    font-size: 12px;
+    font-size: 13px;
   }
 }

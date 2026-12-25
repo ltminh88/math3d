@@ -5,6 +5,7 @@
 import { tc } from '../../i18n/common-strings';
 import { setExpressionText } from '../../ui/kit/expression-spans';
 import { isCoarsePointer } from '../../ui/pointer-kind';
+import { appendRewardPop } from '../shared/reward-pop';
 import type { ValleyStrings } from './valley-strings';
 
 export interface ValleyPanelHandlers {
@@ -145,10 +146,7 @@ export class ValleyPanel {
 
   /** A short "+10 XP" pop above the panel (recovered `.reward-pop`). */
   popReward(text: string, signal: AbortSignal): void {
-    const pop = el('span', 'reward-pop', text);
-    this.panel.append(pop);
-    const timer = window.setTimeout(() => pop.remove(), 1300);
-    signal.addEventListener('abort', () => window.clearTimeout(timer), { once: true });
+    appendRewardPop(this.panel, text, signal);
   }
 
   hide(): void {

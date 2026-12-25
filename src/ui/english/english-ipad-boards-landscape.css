@@ -1,0 +1,64 @@
+/* English boards on iPad landscape: the trace pad beside its instruction
+   and the Safari-bar step-down for english-ipad-boards.css. */
+@media (min-width: 1000px) and (min-height: 600px) and (max-width: 1279px) and (
+    orientation: landscape
+  ),
+  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  /* Trace: cue and listen sit beside the pad so it keeps 420 px. */
+  .level-layer .english-panel--asking .english-run .english-widget[data-kind="trace-letter"] {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-content: center;
+  }
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-widget[data-kind="trace-letter"]
+    > .english-widget__body {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+}
+
+/* Landscape under Safari's bars (under 740 px tall): boards step down one size, floors hold. */
+@media (min-width: 700px) and (min-height: 600px) and (max-height: 739px) and (max-width: 1279px) {
+  .level-layer .english-panel--asking .english-run .english-tf-sentence {
+    font-size: 24px;
+  }
+  .level-layer .english-panel--asking .english-run .english-tf-pictures .english-picture-emoji {
+    font-size: 72px;
+  }
+  .level-layer .english-panel--asking .english-run .english-tf-pictures .english-picture-img {
+    width: 72px;
+  }
+  .level-layer .english-panel--asking .english-run .english-ps-place,
+  .level-layer .english-panel--asking .english-run .english-cbt-object {
+    --board-picture: 56px;
+    min-height: 104px;
+  }
+  .level-layer .english-panel--asking .english-run .english-ps-sticker,
+  .level-layer .english-panel--asking .english-run .english-cbt-swatch {
+    --board-picture: 44px;
+    min-height: 64px;
+  }
+  .level-layer .english-panel--asking .english-run .english-cp-big {
+    font-size: 72px;
+  }
+  .level-layer .english-panel--asking .english-run .english-cp-option {
+    min-height: 72px;
+    font-size: 44px;
+  }
+  .level-layer .english-panel--asking .english-run .english-vc-sentence {
+    font-size: 28px;
+  }
+  .level-layer .english-panel--asking .english-run .english-vc-scenes {
+    max-width: 780px;
+    margin-inline: auto;
+  }
+  .level-layer .english-panel--asking .english-run .english-vc-scene {
+    min-height: 120px;
+  }
+  .level-layer .english-panel--asking .english-run .trace-pad {
+    width: min(100%, 420px);
+  }
+}

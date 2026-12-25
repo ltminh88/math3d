@@ -146,6 +146,11 @@ export class ValleyBoardViews {
   update(dt: number): void {
     this.camera.update(dt);
     this.solids.frame(dt);
+    this.placeLabels();
+  }
+
+  /** Puts the letters, the lengths and the buttons over the places the camera shows now. */
+  placeLabels(): void {
     this.labels.place(this.camera.camera, this.solids.turned, this.solids.goal);
   }
 

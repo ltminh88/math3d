@@ -130,3 +130,68 @@
     font-size: 15px;
   }
 }
+
+/* iPad in a level, where the panel takes most of the screen: the board starts higher than a short
+   question does, so that the meanings still fit under it. */
+@media (min-width: 700px) and (min-height: 600px) and (max-width: 1279px),
+  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  .level-layer .english-panel--asking .english-run .english-initial-sound-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="same-initial-sound"] {
+    margin-top: max(0px, calc((100cqh - 620px) / 2));
+  }
+}
+
+/* Bigger cells and pictures, the emoji again smaller than the drawings. Under 800 px of height the
+   sizes above are as much as fits. */
+@media (min-width: 700px) and (min-height: 800px) and (max-width: 1279px),
+  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  .level-layer .english-panel--asking .english-run .english-initial-sound-grid .english-choice {
+    min-height: clamp(116px, calc((100cqh - 290px) / 2), 128px);
+  }
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-initial-sound-grid
+    .english-picture-emoji {
+    font-size: 84px;
+  }
+  .level-layer .english-panel--asking .english-run .english-initial-sound-grid img {
+    width: 104px;
+    height: 104px;
+  }
+}
+
+/* iPad held sideways: the listen button and the letter it says share one row. */
+@media (min-width: 1000px) and (min-height: 600px) and (max-width: 1279px) and (
+    orientation: landscape
+  ),
+  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  .level-layer .english-panel--asking .english-run .english-widget[data-kind="same-initial-sound"] {
+    display: grid;
+    grid-template-columns: 1fr auto auto 1fr;
+    align-items: center;
+    gap: 10px 24px;
+    > * {
+      grid-column: 1 / -1;
+    }
+    > .english-widget__body {
+      display: contents;
+      > * {
+        grid-column: 1 / -1;
+      }
+      > .english-sound-letter {
+        grid-column: 3;
+        margin: 0;
+      }
+    }
+    > .english-listen {
+      grid-column: 2;
+    }
+  }
+}

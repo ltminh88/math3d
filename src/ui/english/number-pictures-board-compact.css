@@ -189,7 +189,7 @@
   }
   .english-panel--asking .english-np-status {
     grid-column: 2;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.25;
   }
   /* Once the gloss shows, the hint has nothing left to hint: its width

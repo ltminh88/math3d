@@ -107,8 +107,11 @@
 
 /* Narrow phone landscape (667x375, 740x360): the panel is only
    ~333-406 px wide, so the board column is ~200 px and the gloss needs
-   the full width. One more shrink step; cells stay 64 px tall. */
-@media (max-height: 520px) and (max-width: 760px) {
+   the full width. One more shrink step; cells stay 64 px tall. The paint
+   on a thing stands in its corner, so that its line goes to the picture.
+   A wider phone of that height (800x360, 812x375) needs it too. */
+@media (max-height: 520px) and (max-width: 760px),
+  (min-height: 360px) and (max-height: 379px) and (max-width: 1000px) {
   .english-panel--asking .english-run:has(.english-widget[data-kind="color-by-text"]) {
     gap: 4px;
     padding: 6px 10px;
@@ -120,7 +123,7 @@
     .english-run:has(.english-widget[data-kind="color-by-text"])
     > .english-feedback {
     font-size: 13px;
-    line-height: 1.25;
+    line-height: 1.15;
   }
   .english-panel--asking .english-run .english-widget[data-kind="color-by-text"] .english-cue {
     font-size: 13px;
@@ -132,25 +135,29 @@
   }
   .english-panel--asking .english-run .english-cbt-swatch .english-picture-emoji,
   .english-panel--asking .english-run .english-cbt-object .english-picture-emoji {
-    font-size: 20px;
+    font-size: 24px;
+    line-height: 1;
   }
   .english-panel--asking .english-run .english-cbt-swatch .english-picture-img,
   .english-panel--asking .english-run .english-cbt-object .english-picture-img {
-    width: 20px;
+    width: 24px;
   }
   .english-panel--asking .english-run .english-cbt-swatch .english-word,
   .english-panel--asking .english-run .english-cbt-object .english-word {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.15;
   }
   .english-panel--asking .english-run .english-cbt-paint {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
   }
   .english-panel--asking .english-run .english-cbt-painted {
-    width: 16px;
-    height: 16px;
-    font-size: 13px;
+    position: absolute;
+    top: 3px;
+    left: 4px;
+    width: 18px;
+    height: 18px;
+    font-size: 14px;
   }
   .english-panel--asking .english-run .english-widget .english-check.english-cbt-check {
     min-height: 44px;
@@ -161,6 +168,10 @@
     .english-widget[data-kind="color-by-text"]
     .english-gloss:not([hidden]) {
     grid-column: 1 / -1;
-    font-size: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    font-size: 13px;
+    line-height: 1.15;
   }
 }

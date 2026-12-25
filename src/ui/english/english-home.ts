@@ -13,6 +13,7 @@ import { mathAllowed } from '../learner-landing';
 import { returnToMenu } from '../menu-language-start';
 import { connectedStore } from '../progress-sync';
 import './english-home.css';
+import './english-home-landscape.css';
 import { renderEnglishHomeLearnerTools } from './english-home-learner-tools';
 import { renderEnglishHomeBlock } from './english-home-stage-block';
 import { englishHomeBlocks } from './english-home-stage-cards';

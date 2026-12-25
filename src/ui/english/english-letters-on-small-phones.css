@@ -1,0 +1,68 @@
+/* English letters on small phones take the room their question leaves. The other phone sheets keep
+   a whole question in sight by shrinking the text of every kind; the kinds below have width or
+   height to spare, so a child reads larger letters there. Loaded after those sheets. */
+@media (max-height: 380px) and (orientation: landscape) {
+  /* One letter to a button. */
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="letter-pick"]
+    .english-choice-grid
+    .kit-button {
+    font-size: 20px;
+  }
+  /* One word over its pictures. */
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="listen-pick-picture"]
+    .english-prompt {
+    font-size: 26px;
+    line-height: 1.15;
+  }
+  /* A word, or a short sentence on two lines, in a wide button. */
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="match-pairs"]
+    .english-pair-columns
+    .english-pair-word {
+    font-size: 17px;
+    line-height: 1.1;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="match-pairs"]
+    .english-pair-columns--sentences
+    .english-pair-word {
+    font-size: 16px;
+  }
+}
+@media (max-height: 600px) and (orientation: portrait) {
+  .english-panel--asking .english-run .english-widget[data-kind] .english-cue {
+    font-size: 15px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="match-pairs"]
+    .english-pair-word {
+    font-size: 17px;
+  }
+}
+@media (max-height: 699px) and (orientation: portrait) {
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="case-pair"]
+    .english-cp-big {
+    font-size: 44px;
+    line-height: 1;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="letter-pick"]
+    .english-choice-grid
+    .kit-button {
+    font-size: 20px;
+  }
+}

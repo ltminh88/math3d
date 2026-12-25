@@ -111,7 +111,7 @@
   .english-panel--asking .english-run .english-widget[data-kind="color-by-text"] .english-cue {
     grid-column: 1;
     grid-row: 1;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.2;
   }
   .english-panel--asking .english-run .english-widget[data-kind="color-by-text"] .english-listen {
@@ -167,7 +167,7 @@
    The same step covers the 568x320 frame inside it. */
 @media (max-height: 380px) and (max-width: 660px) {
   .english-panel--asking .english-run .english-cbt-status {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.2;
   }
 }

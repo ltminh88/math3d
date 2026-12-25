@@ -1,0 +1,160 @@
+/* English on iPad: the two tallest boards, number pictures and word search. Upright the pictures
+   and the letters stand under the lines and the words, sideways beside them. Sizes follow
+   english-ipad-boards.css; a letter cell stays at least 44 px. */
+@media (min-width: 700px) and (min-height: 600px) and (max-width: 1279px),
+  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  /* Number pictures: the lines above one row of pictures, also on an iPad mini, whose width the
+     board's own sheet takes for a phone's. */
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-widget[data-kind="number-pictures"]
+    > .english-widget__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    > * {
+      margin-bottom: 0;
+    }
+    > .english-np-check {
+      align-self: center;
+      width: auto;
+    }
+  }
+  .level-layer .english-panel--asking .english-run .english-np-line {
+    font-size: var(--en-font);
+    line-height: 1.35;
+    > .english-np-line-speaker {
+      height: 56px;
+      min-height: 56px;
+    }
+  }
+  .level-layer .english-panel--asking .english-run .english-np-pictures {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+  }
+  .level-layer .english-panel--asking .english-run .english-np-picture {
+    min-height: 152px;
+    font-size: 88px;
+  }
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-np-pictures[data-count="4"]
+    .english-np-picture {
+    font-size: 80px;
+  }
+  /* Word search: word buttons and cells up a size. */
+  .level-layer .english-panel--asking .english-run .english-ws-word {
+    min-height: 60px;
+    font-size: var(--en-font);
+  }
+  .level-layer .english-panel--asking .english-run .english-ws-word .english-picture-emoji {
+    font-size: 48px;
+  }
+  .level-layer .english-panel--asking .english-run .english-ws-word .english-picture-img {
+    width: 52px;
+    height: 52px;
+  }
+  /* The letters take what the instruction, the words and two lines of meanings leave. */
+  .level-layer .english-panel--asking .english-run .english-ws-grid {
+    --ws-cell: clamp(44px, calc((100cqh - 216px) / var(--ws-size)), 64px);
+    grid-template-columns: repeat(var(--ws-size), var(--ws-cell));
+  }
+  .level-layer .english-panel--asking .english-run .english-ws-cell {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 30px;
+  }
+  /* These two boards are taller than the others: they start higher. */
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget:is([data-kind="number-pictures"], [data-kind="word-search"]) {
+    margin-top: max(0px, calc((100cqh - 660px) / 2));
+  }
+}
+
+/* Sideways. */
+@media (min-width: 1000px) and (min-height: 600px) and (max-width: 1279px) and (
+    orientation: landscape
+  ),
+  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-widget[data-kind="number-pictures"]
+    > .english-widget__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px 20px;
+    align-content: start;
+  }
+  /* These two boards fill the panel once their meanings show: they start at its top. */
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget:is([data-kind="number-pictures"], [data-kind="word-search"]) {
+    margin-top: 0;
+  }
+  .level-layer .english-panel--asking .english-run .english-np-lines {
+    grid-column: 1;
+  }
+  .level-layer .english-panel--asking .english-run .english-np-pictures {
+    grid-column: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .level-layer .english-panel--asking .english-run .english-np-check {
+    grid-column: 2;
+  }
+  /* Beside the check button: under it the line ran 13 px out of a low panel. */
+  .level-layer .english-panel--asking .english-run .english-np-status {
+    grid-area: 2 / 1;
+    align-self: center;
+  }
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-widget[data-kind="word-search"]
+    > .english-widget__body {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 8px 20px;
+    align-content: start;
+  }
+  .level-layer .english-panel--asking .english-run .english-ws-words {
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0;
+  }
+  .level-layer .english-panel--asking .english-run .english-ws-frame {
+    margin: 0 auto;
+  }
+  /* The words stand beside the grid: only the instruction and the meanings take from its height. */
+  .level-layer .english-panel--asking .english-run .english-ws-grid {
+    --ws-cell: clamp(44px, calc((100cqh - 120px) / var(--ws-size)), 64px);
+  }
+}
+
+/* Sideways under Safari's bars (under 740 px tall): one size down. */
+@media (min-width: 700px) and (min-height: 600px) and (max-height: 739px) and (max-width: 1279px) {
+  .level-layer .english-panel--asking .english-run .english-np-picture {
+    min-height: 124px;
+    font-size: 68px;
+  }
+  .level-layer .english-panel--asking .english-run .english-ws-cell {
+    font-size: 28px;
+  }
+  .level-layer .english-panel--asking .english-run .english-ws-word {
+    min-height: 52px;
+    .english-picture-emoji {
+      font-size: 38px;
+    }
+    .english-picture-img {
+      width: 40px;
+      height: 40px;
+    }
+  }
+}
