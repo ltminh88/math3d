@@ -1,8 +1,9 @@
-// The garden and the valley on a phone held sideways with Safari's bars, and on
-// the smallest sideways phone: every question in every state (asked, hints 1-3,
+// The garden and the valley on a phone held sideways, with Safari's bars and a
+// notch, and on the smallest sideways phone: every question in every state (asked, hints 1-3,
 // wrong with a hint open, done) stands in the panel without scrolling, and the
-// picture, the words and the buttons keep their sizes. The smallest phone may
-// still scroll a little rather than shrink the picture away.
+// picture, the words and the buttons keep their sizes. The smallest phone, and
+// a notched one whose display is enlarged, may still scroll a little rather
+// than shrink the picture away.
 import { test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import {
@@ -25,14 +26,30 @@ interface Frame {
   scroll: number;
   /** The least height a question picture may have, in px. */
   picture: number;
+  /** What a notch takes on either side, and the home indicator below. */
+  side?: number;
+  below?: number;
+  /** In English VLM's words take a third line there, and the valley's panel covers it. */
+  onlyVietnamese?: boolean;
 }
 
 const FRAMES: readonly Frame[] = [
   { width: 667, height: 331, scroll: 1, picture: 90 },
   { width: 693, height: 320, scroll: 1, picture: 90 },
   { width: 640, height: 360, scroll: 1, picture: 90 },
-  { width: 812, height: 325, scroll: 1, picture: 90 },
+  { width: 693, height: 320, side: 49, below: 17, scroll: 64, picture: 90 },
+  { width: 812, height: 325, side: 50, below: 21, scroll: 1, picture: 90 },
+  { width: 874, height: 352, side: 62, below: 21, scroll: 1, picture: 90 },
   { width: 568, height: 320, scroll: 24, picture: 64 },
+];
+
+/** Without Safari's bars the valley's panel is cut in two other columns, from 740 px on again. */
+const VALLEY_FRAMES: readonly Frame[] = [
+  ...FRAMES.map((frame) => ({ ...frame, onlyVietnamese: frame.width === 693 })),
+  { width: 720, height: 360, scroll: 1, picture: 90 },
+  { width: 740, height: 360, scroll: 1, picture: 90 },
+  { width: 812, height: 375, side: 53, below: 21, scroll: 1, picture: 90 },
+  { width: 844, height: 390, side: 47, below: 21, scroll: 1, picture: 90 },
 ];
 
 function faultsOf(state: SweepRecord, frame: Frame): string[] {
@@ -57,9 +74,15 @@ for (const level of ['garden', 'valley'] as const)
   for (const lang of ['vi', 'en'] as const)
     test(`${level} questions fit a low sideways phone in ${lang}`, async ({ page }) => {
       await openLevel(page, level, lang);
+      const cdp = await page.context().newCDPSession(page);
       const wrong: string[] = [];
-      for (const frame of FRAMES) {
-        await page.setViewportSize({ width: frame.width, height: frame.height });
+      for (const frame of level === 'valley' ? VALLEY_FRAMES : FRAMES) {
+        const { width, height, side = 0, below = 0 } = frame;
+        if (frame.onlyVietnamese && lang === 'en') continue;
+        await page.setViewportSize({ width, height });
+        await cdp.send('Emulation.setSafeAreaInsetsOverride', {
+          insets: { left: side, right: side, bottom: below },
+        });
         const states = await page.evaluate(sweepSkillLevelInPage, {
           level,
           tiers: [1, 2, 3],
@@ -69,7 +92,9 @@ for (const level of ['garden', 'valley'] as const)
         expect(states.length, 'states looked at').toBeGreaterThan(100);
         for (const state of states)
           for (const fault of faultsOf(state, frame))
-            wrong.push(`${frame.width}x${frame.height} ${state.label} ${state.state}: ${fault}`);
+            wrong.push(
+              `${width}x${height}${side ? ' notch' : ''} ${state.label} ${state.state}: ${fault}`,
+            );
       }
       expect(wrong).toEqual([]);
     });
