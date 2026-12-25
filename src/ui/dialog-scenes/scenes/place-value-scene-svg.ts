@@ -12,10 +12,12 @@ import { dsLabel, sceneRoot } from '../dialog-scene-svg';
 type PlaceValueScene = Extract<NumberScene, { kind: 'place-value' }>;
 
 // Short and wide: on a low phone the picture's height is what shrinks its
-// words, so the block stacks are drawn compact and the heads stay readable.
+// words, so the stacks are kept low and the heads stay readable. The blocks
+// lie flat, like bricks: a low stack of squares was a row of dark dots.
 const WIDTH = 420;
 const HEIGHT = 136;
-const BLOCK = 7;
+const BLOCK_WIDTH = 22;
+const BLOCK_HEIGHT = 6.5;
 const PITCH = 8.5;
 const BASELINE = 108;
 
@@ -38,10 +40,10 @@ function renderColumn(col: PlaceColumn, x: number, colWidth: number): SVGElement
   for (let i = 0; i < shown; i++) {
     parts.push(
       svgEl('rect', {
-        x: cx - BLOCK / 2,
-        y: BASELINE - (i + 1) * PITCH,
-        width: BLOCK,
-        height: BLOCK,
+        x: cx - BLOCK_WIDTH / 2,
+        y: BASELINE - (i + 1) * PITCH + (PITCH - BLOCK_HEIGHT) / 2,
+        width: BLOCK_WIDTH,
+        height: BLOCK_HEIGHT,
         class: 'ds-block',
       }),
     );

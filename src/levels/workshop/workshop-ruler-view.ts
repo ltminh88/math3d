@@ -21,8 +21,8 @@ const TOP = 40;
 const ZOOM_MM = 30;
 const ZOOM_LEFT = 41;
 const ZOOM_TOP = 96;
-const ZOOM_HEIGHT = 64;
-const ZOOM_STEP = 72;
+const ZOOM_HEIGHT = 68;
+const ZOOM_STEP = 76;
 
 export function createRulerView(
   scene: Ruler,
@@ -133,15 +133,16 @@ export function createRulerView(
     );
     let ticks = '';
     for (let mm = 0; mm <= 10; mm++) {
-      const len = mm % 10 === 0 ? 20 : mm === 5 ? 15 : 10;
+      // The two long ones stop short of the centimetre numbers under them.
+      const len = mm % 10 === 0 ? 17 : mm === 5 ? 14 : 10;
       ticks += `M${zx(mm)},${top + 24}v${len}`;
     }
     svg.append(svgEl('path', { d: ticks, class: 'ws-ticks' }));
     if (scene.showMmLabels)
       for (let mm = 1; mm <= 9; mm++)
-        svg.append(label([zx(mm), top + 52], String(mm), 'ws-label ws-label--mm'));
-    svg.append(label([zx(0), top + 52], String(cm), 'ws-label ws-label--ruler'));
-    svg.append(label([zx(10), top + 52], String(cm + 1), 'ws-label ws-label--ruler'));
+        svg.append(label([zx(mm), top + 58], String(mm), 'ws-label ws-label--mm'));
+    svg.append(label([zx(0), top + 58], String(cm), 'ws-label ws-label--ruler'));
+    svg.append(label([zx(10), top + 58], String(cm + 1), 'ws-label ws-label--ruler'));
   });
   element.append(svg);
   return element;
