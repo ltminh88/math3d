@@ -3,7 +3,7 @@ import { LOOK_PATTERN_SENTENCES } from '../../content/look/look-patterns';
 import { LOOK_PATTERN_SENTENCES_MORE_U7_U12 } from '../../content/look/look-patterns-more-u7-u12';
 import { LOOK_PATTERN_QUESTION_SENTENCES } from '../../content/look/look-patterns-questions';
 import { LOOK_READING_TEXTS } from '../../content/look/look-reading-texts';
-import { listenUsableSentences } from './listen-sentence-item';
+import { listenUsableSentences } from './listen-sentence-banks';
 import {
   pictureFillSentences,
   pictureFillWrongWordOk,
