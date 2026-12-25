@@ -1019,14 +1019,6 @@
       "text": "What body part is this? This is my mouth",
       "hash": "4349f9c5b949"
     },
-    "what-body-part-is-this-these-are-my-hands": {
-      "text": "What body part is this? These are my hands",
-      "hash": "634c8c6a6b88"
-    },
-    "what-body-part-is-this-these-are-my-feet": {
-      "text": "What body part is this? These are my feet",
-      "hash": "f243b7e296fb"
-    },
     "what-body-part-is-this-this-is-my-ear": {
       "text": "What body part is this? This is my ear",
       "hash": "8b624a424895"
@@ -1123,77 +1115,9 @@
       "text": "What color is it? My coat is green",
       "hash": "84c2e1b99e0d"
     },
-    "do-you-like-it-i-like-apples": {
-      "text": "Do you like it? I like apples",
-      "hash": "9b08406f7550"
-    },
-    "do-you-like-it-i-like-milk": {
-      "text": "Do you like it? I like milk",
-      "hash": "ecad7d14415f"
-    },
-    "do-you-like-it-i-don-t-like-fish": {
-      "text": "Do you like it? I don't like fish",
-      "hash": "b5013d848d31"
-    },
-    "do-you-like-it-i-don-t-like-eggs": {
-      "text": "Do you like it? I don't like eggs",
-      "hash": "77b75c04b444"
-    },
-    "do-you-like-it-i-like-bread": {
-      "text": "Do you like it? I like bread",
-      "hash": "b25db9b92b76"
-    },
-    "do-you-like-it-i-like-juice": {
-      "text": "Do you like it? I like juice",
-      "hash": "d6d6be0ce7f7"
-    },
-    "what-is-at-the-beach-there-isn-t-a-shark": {
-      "text": "What is at the beach? There isn't a shark",
-      "hash": "993181899ac0"
-    },
-    "what-is-at-the-beach-there-aren-t-any-crabs": {
-      "text": "What is at the beach? There aren't any crabs",
-      "hash": "a66dcbf8dc4e"
-    },
-    "what-is-at-the-beach-there-isn-t-a-boat": {
-      "text": "What is at the beach? There isn't a boat",
-      "hash": "44e1cfd4d48a"
-    },
-    "what-is-at-the-beach-there-aren-t-any-shells": {
-      "text": "What is at the beach? There aren't any shells",
-      "hash": "225179c1735f"
-    },
-    "what-is-at-the-beach-there-isn-t-a-whale": {
-      "text": "What is at the beach? There isn't a whale",
-      "hash": "8b67a7eb5354"
-    },
-    "what-is-at-the-beach-there-aren-t-any-fish": {
-      "text": "What is at the beach? There aren't any fish",
-      "hash": "700891a9ceb5"
-    },
     "what-are-we-doing-let-s-play-soccer": {
       "text": "What are we doing? Let's play soccer",
       "hash": "a289223aca4f"
-    },
-    "what-are-we-doing-let-s-ride-a-bike": {
-      "text": "What are we doing? Let's ride a bike",
-      "hash": "40f6abc0151b"
-    },
-    "what-are-we-doing-let-s-fly-a-kite": {
-      "text": "What are we doing? Let's fly a kite",
-      "hash": "97f7ef92cdb8"
-    },
-    "what-are-we-doing-let-s-read-a-book": {
-      "text": "What are we doing? Let's read a book",
-      "hash": "6a6d2254f070"
-    },
-    "what-are-we-doing-we-re-at-the-beach": {
-      "text": "What are we doing? We're at the beach",
-      "hash": "93046ffd6e92"
-    },
-    "what-are-we-doing-we-re-in-the-park": {
-      "text": "What are we doing? We're in the park",
-      "hash": "72c5ee138b66"
     },
     "brown": {
       "text": "brown",
@@ -4591,10 +4515,6 @@
       "text": "Who is he? He's a nurse",
       "hash": "3fe8c6250634"
     },
-    "what-body-part-is-this-these-are-my-arms": {
-      "text": "What body part is this? These are my arms",
-      "hash": "2a7cbe4627c6"
-    },
     "yes-she-is-is-she-a-firefighter": {
       "text": "Yes, she is. Is she a firefighter",
       "hash": "960c9f862948"
@@ -4951,14 +4871,6 @@
       "text": "Do you like cheese?",
       "hash": "e939e2bf0548"
     },
-    "do-you-like-it-i-don-t-like-soup": {
-      "text": "Do you like it? I don't like soup",
-      "hash": "d627871a1f4f"
-    },
-    "do-you-like-it-i-like-pizza": {
-      "text": "Do you like it? I like pizza",
-      "hash": "83f984720303"
-    },
     "do-you-like-soup": {
       "text": "Do you like soup?",
       "hash": "3f9523505bb9"
@@ -5039,18 +4951,6 @@
       "text": "There's a zoo.",
       "hash": "a7c820e25a30"
     },
-    "what-are-we-doing-let-s-go-fishing": {
-      "text": "What are we doing? Let's go fishing",
-      "hash": "1117aa109b76"
-    },
-    "what-are-we-doing-let-s-play-basketball": {
-      "text": "What are we doing? Let's play basketball",
-      "hash": "5995d8988727"
-    },
-    "what-are-we-doing-let-s-sing-a-song": {
-      "text": "What are we doing? Let's sing a song",
-      "hash": "a1e1350e3cfe"
-    },
     "what-can-a-bird-do-a-bird-can-sing": {
       "text": "What can a bird do? A bird can sing",
       "hash": "41ebb69794b2"
@@ -5070,18 +4970,6 @@
     "what-color-is-it-my-scarf-is-orange": {
       "text": "What color is it? My scarf is orange",
       "hash": "1e77adc905ea"
-    },
-    "what-is-at-the-beach-there-aren-t-any-flippers": {
-      "text": "What is at the beach? There aren't any flippers",
-      "hash": "47bd41fee6ac"
-    },
-    "what-is-at-the-beach-there-isn-t-a-mask": {
-      "text": "What is at the beach? There isn't a mask",
-      "hash": "944c57c685f6"
-    },
-    "what-is-at-the-beach-there-isn-t-an-octopus": {
-      "text": "What is at the beach? There isn't an octopus",
-      "hash": "32ec992d8cde"
     },
     "what-is-in-the-town-there-s-a-library": {
       "text": "What is in the town? There's a library",
@@ -5138,10 +5026,6 @@
     "what-can-t-a-chicken-do-a-chicken-can-t-fly": {
       "text": "What can't a chicken do? A chicken can't fly",
       "hash": "b3d5c0136e3e"
-    },
-    "do-you-like-it-i-like-grapes": {
-      "text": "Do you like it? I like grapes",
-      "hash": "52e2ba241e4f"
     },
     "no-there-isn-t-is-there-a-cinema": {
       "text": "No, there isn't. Is there a cinema",
