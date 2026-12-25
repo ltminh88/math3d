@@ -10,11 +10,16 @@ type Tap = {
 };
 type Hold = (event: Tap & { stopPropagation: () => void }) => void;
 
-/** A button standing at `place`, and a tap in its middle. */
-function button(left: number, top: number) {
+/** A box whose content the game, the child or a tool can scroll. */
+type Box = { scrollTop: number; parentElement: null };
+const box = (): Box => ({ scrollTop: 0, parentElement: null });
+
+/** A button standing at `place` in a box, and a tap in its middle. */
+function button(left: number, top: number, parentElement = box()) {
   const place = { left, right: left + 200, top, bottom: top + 48 };
   const marks = new Map<string, string>();
   const element = {
+    parentElement,
     textContent: 'Tiếp theo',
     getBoundingClientRect: () => ({ ...place }) as DOMRect,
     hasAttribute: (name: string) => marks.has(name),
@@ -38,8 +43,21 @@ function button(left: number, top: number) {
   };
 }
 
+/** Two answers, one under the other, in a box that scrolls. */
+function answersInABox() {
+  const around = box();
+  const answers = [button(100, 200, around), button(100, 260, around)] as const;
+  return {
+    answers,
+    scroll: (down: number): void => {
+      around.scrollTop += down;
+      for (const answer of answers) answer.move(-down);
+    },
+  };
+}
+
 /** The screen a child plays on, with the guard on it: whether a tap gets through to its button. */
-function screen(shown: Array<{ element: object }> = []) {
+function screen(shown: ReadonlyArray<{ element: object }> = []) {
   const held = new Set<Hold>();
   const root = {
     querySelectorAll: () => shown.map(({ element }) => element),
@@ -120,15 +138,6 @@ describe('two taps in quick succession on one screen', () => {
     expect(takes(ANSWER_UNDER_IT.tap(1_151))).toBe(true);
   });
 
-  it('a button that was there before counts at once when the screen has only been scrolled', () => {
-    const answer = button(100, 200);
-    const check = button(100, 260);
-    const takes = screen([answer, check]);
-    expect(takes(answer.tap(1_000))).toBe(true);
-    for (const scrolled of [answer, check]) scrolled.move(-60);
-    expect(takes(check.tap(1_050))).toBe(true);
-  });
-
   it('the second counts for nothing on a button that the first tap has pushed under the finger', () => {
     const answer = button(100, 200);
     const hint = button(100, 260);
@@ -136,6 +145,50 @@ describe('two taps in quick succession on one screen', () => {
     expect(takes(answer.tap(1_000))).toBe(true);
     hint.move(-60);
     expect(takes(hint.tap(1_050))).toBe(false);
+  });
+
+  it('nor when a remark under the answers has pushed all of them up alike', () => {
+    const answer = button(100, 200);
+    const nextAnswer = button(100, 260);
+    const takes = screen([answer, nextAnswer]);
+    expect(takes(answer.tap(1_000))).toBe(true);
+    for (const pushed of [answer, nextAnswer]) pushed.move(-60);
+    theScreenHasChanged();
+    expect(nextAnswer.rests()).toBe(true);
+    expect(takes(nextAnswer.tap(1_050))).toBe(false);
+  });
+
+  it('nor when the game has scrolled the answers to show its remark', () => {
+    const { answers, scroll } = answersInABox();
+    const takes = screen(answers);
+    expect(takes(answers[0].tap(1_000))).toBe(true);
+    scroll(60);
+    theScreenHasChanged();
+    expect(takes(answers[1].tap(1_050))).toBe(false);
+  });
+
+  it('counts at once on a button that somebody has scrolled there after the first tap', () => {
+    const { answers, scroll } = answersInABox();
+    const takes = screen(answers);
+    expect(takes(answers[0].tap(1_000))).toBe(true);
+    theScreenHasChanged();
+    scroll(60);
+    expect(takes(answers[1].tap(1_050))).toBe(true);
+  });
+
+  it('also when the first tap changed nothing, or something else changes meanwhile', () => {
+    const { answers, scroll } = answersInABox();
+    const takes = screen(answers);
+    expect(takes(answers[0].tap(1_000))).toBe(true);
+    scroll(60);
+    vi.advanceTimersByTime(40);
+    expect(answers[1].rests()).toBe(false);
+    expect(takes(answers[1].tap(1_050))).toBe(true);
+    theScreenHasChanged();
+    scroll(-60);
+    theScreenHasChanged();
+    expect(answers[0].rests()).toBe(false);
+    expect(takes(answers[0].tap(1_100))).toBe(true);
   });
 
   it('a key counts at once, and does not hold back the tap after it', () => {
