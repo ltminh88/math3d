@@ -1,0 +1,77 @@
+// Answer buttons share their row, and the last panels that still scroll on small frames fit:
+// every question of the levels named, through the level's own controller, in both languages.
+import { test } from '@playwright/test';
+import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
+import { openLevel } from './phone-sideways-panel-faults';
+
+test.describe.configure({ timeout: SLOW_TEST_MS });
+test.beforeEach(({ page: _page }, info) => {
+  test.skip(info.project.name !== 'desktop-chromium', 'frames are set in the test');
+});
+
+const FRAMES = [
+  { width: 375, height: 667 },
+  { width: 1280, height: 720 },
+  { width: 1366, height: 768 },
+];
+
+for (const lang of ['vi', 'en'] as const)
+  for (const level of ['cave', 'market', 'numberfort'])
+    test(`${level}: answer buttons share the row (${lang})`, async ({ page }) => {
+      await openLevel(page, level, lang);
+      const faults: string[] = [];
+      for (const frame of FRAMES) {
+        await page.setViewportSize(frame);
+        const found = await page.evaluate((level) => {
+          const hook = (
+            window as unknown as {
+              __levelSweep: {
+                skills: readonly string[];
+                present(s: string, seed: number, tier: number): Array<{ kind: string }>;
+              };
+            }
+          ).__levelSweep;
+          const out: string[] = [];
+          for (const skill of hook.skills)
+            for (const tier of [1, 2, 3]) {
+              const steps = hook.present(skill, 1, tier);
+              steps.forEach((step, i) => {
+                if (step.kind !== 'choice') return;
+                const panel = document.querySelector(`.${level}-panel`) as HTMLElement;
+                const box = panel.querySelector('.kit-step:last-child .kit-choices');
+                if (!box) return;
+                const where = `${skill} t${tier} step${i + 1}`;
+                const cw = box.getBoundingClientRect().width;
+                const gap = Number.parseFloat(getComputedStyle(box).columnGap) || 0;
+                const btns = [...box.querySelectorAll('button')].map((b) =>
+                  b.getBoundingClientRect(),
+                );
+                const byTop = new Map<number, typeof btns>();
+                for (const r of btns) {
+                  const key = Math.round(r.top);
+                  byTop.set(key, [...(byTop.get(key) ?? []), r]);
+                  if (r.height < 43.5) out.push(`${where}: button ${Math.round(r.height)} px high`);
+                }
+                const counts = [...byTop.values()].map((r) => r.length).join(',');
+                if (btns.length === 4 && counts === '3,1')
+                  out.push(`${where}: four answers stand three and one`);
+                for (const row of byTop.values()) {
+                  const widths = row.map((r) => r.width);
+                  if (Math.max(...widths) - Math.min(...widths) > 2)
+                    out.push(`${where}: widths ${widths.map(Math.round)}`);
+                  const filled = row.reduce((a, r) => a + r.width, 0) + gap * (row.length - 1);
+                  if (cw - filled > 2)
+                    out.push(
+                      `${where}: row fills ${Math.round(filled)} of ${Math.round(cw)} px`,
+                    );
+                }
+                const scroll = panel.scrollHeight - panel.clientHeight;
+                if (scroll > 1) out.push(`${where}: panel scrolls ${scroll} px`);
+              });
+            }
+          return out;
+        }, level);
+        faults.push(...found.map((f) => `${frame.width}x${frame.height} ${f}`));
+      }
+      expect(faults).toEqual([]);
+    });

@@ -1,3 +1,4 @@
+import './answers-fill-the-row.css';
 import { announce } from './aria-announcer';
 import { createUiButton } from './ui-button';
 import { tk } from './ui-kit-strings';

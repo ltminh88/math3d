@@ -1,0 +1,30 @@
+/* Answer buttons with no picture in the cave, the market and the number fort, on phones and on
+   computers: the buttons in a row share the whole width of the card equally, instead of standing
+   as wide as their words at its left end. Four answers come as two pairs (choice-buttons.ts), so
+   they take one row of four or two by two, never three and one. On iPads the panel sheets lay
+   them out already, so those widths are left alone. */
+@media (max-width: 700px), (min-width: 1250px) {
+  :is(.cave-panel, .market-panel, .numberfort-panel) .kit-choices {
+    & button {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    & > .kit-choices__pair {
+      display: flex;
+      flex: 1 1 0;
+      gap: inherit;
+    }
+  }
+  /* Long answers on a phone: two to a row, their words wrapping inside the button, so the panel
+     is no taller than when they stood as wide as their words. */
+  @media (max-width: 700px) {
+    :is(.cave-panel, .market-panel, .numberfort-panel)
+      :is(.kit-choices--long, .kit-choices--sentences)
+      > .kit-choices__pair {
+      flex-basis: 100%;
+    }
+    :is(.cave-panel, .market-panel, .numberfort-panel) .kit-choices--long > button {
+      flex-basis: calc(50% - 5px);
+    }
+  }
+}
