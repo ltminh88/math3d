@@ -146,9 +146,7 @@ export class ValleyPanel {
 
   /** A short "+10 XP" pop above the panel (recovered `.reward-pop`). */
   popReward(text: string, signal: AbortSignal): void {
-    const pop = appendRewardPop(this.panel, text);
-    const timer = window.setTimeout(() => pop.remove(), 1300);
-    signal.addEventListener('abort', () => window.clearTimeout(timer), { once: true });
+    appendRewardPop(this.panel, text, signal);
   }
 
   hide(): void {

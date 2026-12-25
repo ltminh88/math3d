@@ -137,8 +137,7 @@ export function createFieldHud(
       if (label !== null) next.focus({ preventScroll: true });
     },
     rewardPop(text) {
-      const pop = appendRewardPop(panel, text);
-      pop.addEventListener('animationend', () => pop.remove());
+      appendRewardPop(panel, text);
     },
     celebrate(score, stars, onBack, bonus, stageLine) {
       panel.classList.add('field-panel--done');

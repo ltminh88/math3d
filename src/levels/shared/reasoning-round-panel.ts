@@ -94,10 +94,7 @@ export function mountReasoningRound(o: ReasoningRoundPanelOptions): ReasoningRou
     say(trr(solved ? 'correct' : 'revealed'), solved ? 'success' : 'gentle');
     if (solved) o.audio.correct();
     else o.audio.hint();
-    if (reward.xp > 0) {
-      const pop = appendRewardPop(root, trr('reward', { xp: reward.xp }));
-      pop.addEventListener('animationend', () => pop.remove(), { signal: o.signal });
-    }
+    if (reward.xp > 0) appendRewardPop(root, trr('reward', { xp: reward.xp }), o.signal);
     root.classList.add('reasoning-round--done');
     next.hidden = false;
     next.focus({ preventScroll: true });
