@@ -16,6 +16,7 @@ import {
 import { SKY_HORIZON_COLOR } from '../../config/world-constants';
 import { WORLD_LIGHTING } from '../../world/world-lighting-tuning';
 import { clampZoomFactor } from '../shared/level-zoom';
+import { distanceForEquationLabel, fieldPlotBottom } from './field-equation-label-room';
 
 const FOV = 40;
 const ELEVATION = (54 * Math.PI) / 180;
@@ -23,8 +24,6 @@ const ELEVATION = (54 * Math.PI) / 180;
 const STEEP_ELEVATION = (70 * Math.PI) / 180;
 /** Gap kept between the framed plot and the canvas edges or the HUD (CSS px). */
 const EDGE_PX = 12;
-/** Room under the plot's front edge for the equation label hanging below it (CSS px). */
-const LABEL_PX = 56;
 /** Where the fog begins and where it is all there is, seen from a camera that stands near. */
 const FOG = { near: 40, far: 90 };
 
@@ -126,19 +125,8 @@ export function createFieldStage(lowPower: boolean): FieldStage {
       if (width <= 0 || height <= 0) return;
       lastFit = { view, box, plot };
       const panelTop = height - view.bottom - EDGE_PX;
-      const share = (part: number) => view.top + height * part;
       const top = view.top + EDGE_PX;
-      // The equation label under the plot keeps its room above the panel, and the plot takes
-      // what is left: a tall panel (a hint open, the round solved) makes the plot smaller,
-      // never slides the label under the panel or out of sight. Only where that would leave
-      // the plot next to nothing does it take a quarter of the height whatever the panel
-      // leaves, so that there is a plot at all.
-      const labelRoom = panelTop - LABEL_PX;
-      const bottom = plot
-        ? labelRoom - top >= 72
-          ? labelRoom
-          : Math.max(labelRoom, Math.min(share(0.25), Math.max(panelTop, share(0.12))))
-        : Math.max(panelTop, share(0.25));
+      const { bottom, labelRoom } = fieldPlotBottom(height, view.top, top, panelTop, plot);
       const free = {
         left: EDGE_PX,
         right: Math.max(width - view.right - EDGE_PX, width * 0.4),
@@ -178,27 +166,14 @@ export function createFieldStage(lowPower: boolean): FieldStage {
       }
       let away = far * zoomFactorValue;
       place(target, away);
-      // The label hangs under the middle of the front edge, which perspective draws lower
-      // than the box's corners the fit checks: on a phone with a tall panel it still slid
-      // under it, or out of sight. The camera steps back until the label ends above the
-      // panel; the rows compress towards the middle, so none goes under the guide card.
       if (plot && width <= 700 && view.bottom > 0 && labelRoom - top >= 40) {
         const labelEnds = (distance: number): number => {
           place(target, distance);
           const front = new Vector3(0, 0.2, box.max.z - 0.4).project(camera);
           return ((1 - front.y) / 2) * height + 50;
         };
-        if (labelEnds(away) > panelTop) {
-          let near = away;
-          let back = away * 3;
-          for (let i = 0; i < 24; i++) {
-            const mid = (near + back) / 2;
-            if (labelEnds(mid) <= panelTop) back = mid;
-            else near = mid;
-          }
-          away = back;
-          place(target, away);
-        }
+        away = distanceForEquationLabel(away, panelTop, labelEnds);
+        place(target, away);
       }
       // On a small phone the camera goes far away to get the whole plot between the cards. The
       // fog steps back with it, or the plot would lie in it.

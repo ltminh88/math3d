@@ -155,15 +155,6 @@
   .level-layer .reasoning-round .kit-step-card .kit-choices button {
     flex: 1 1 auto;
   }
-  /* Four short answers stood three and one; a pair keeps together, two and two. */
-  .level-layer .reasoning-round .kit-step-card .kit-choices__pair {
-    display: flex;
-    flex: 1 1 100%;
-    gap: 10px;
-  }
-  .level-layer .reasoning-round .kit-step-card .kit-choices__pair button {
-    flex: 1 1 0;
-  }
   /* The English label is 8 px too wide for the column beside the panel. */
   .level-layer:has(.reasoning-round) .level-leave {
     gap: 7px;

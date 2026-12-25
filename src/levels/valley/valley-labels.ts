@@ -35,7 +35,7 @@ export class ValleyLabels {
   private readonly targetLayer = document.createElement('div');
   private placed: Placed[] = [];
   private readonly lengths = new BlockLengths();
-  private chips: { chip: ValleyChip; el: HTMLElement }[] = [];
+  private chips: { chip: ValleyChip; el: HTMLElement; width: number; height: number }[] = [];
   private targets: { target: ValleyTarget; el: HTMLButtonElement }[] = [];
   private width = 1;
   private height = 1;
@@ -72,7 +72,7 @@ export class ValleyLabels {
       const el = document.createElement('span');
       el.className = `valley-chip valley-chip--${chip.kind}`;
       el.textContent = chip.text;
-      return { chip, el };
+      return { chip, el, width: 0, height: 0 };
     });
     this.targets = targets.map((target) => {
       const el = document.createElement('button');
@@ -99,7 +99,12 @@ export class ValleyLabels {
 
   /** Classes and marks from the board state (focus survives: buttons are kept). */
   refresh(look: TargetLook): void {
-    for (const { chip, el } of this.chips) el.hidden = !!chip.afterAction && !look.actionDone;
+    for (const entry of this.chips) {
+      const hidden = !!entry.chip.afterAction && !look.actionDone;
+      // Shown again after being hidden: its size is measured once more in place().
+      if (entry.el.hidden && !hidden) entry.width = 0;
+      entry.el.hidden = hidden;
+    }
     for (const { target, el } of this.targets) {
       const tested = look.tested.get(target.id);
       el.classList.toggle('is-picked', look.picked === target.id);
@@ -133,13 +138,19 @@ export class ValleyLabels {
     this.stale = false;
     for (const p of this.placed) centreOn(p.el, this.onScreen(camera, p.x, p.y, p.z));
     // The letters stand first: a length goes out past its block's letter, never over it.
+    // A letter is measured once, when it is new or shown again: reading its size every
+    // frame, right after moving it, made the browser lay the page out every frame.
     const letters = this.chips
       .filter(({ chip }) => !chip.edge)
-      .map(({ chip, el }) => ({
-        ...this.onScreen(camera, chip.at[0], 0.35, chip.at[1]),
-        width: el.offsetWidth,
-        height: el.offsetHeight,
-      }))
+      .map((entry) => {
+        if (!entry.width && !entry.el.hidden)
+          [entry.width, entry.height] = [entry.el.offsetWidth, entry.el.offsetHeight];
+        return {
+          ...this.onScreen(camera, entry.chip.at[0], 0.35, entry.chip.at[1]),
+          width: entry.width,
+          height: entry.height,
+        };
+      })
       .filter(({ width }) => width > 0);
     this.lengths.place(
       turned,

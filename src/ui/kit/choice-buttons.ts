@@ -16,7 +16,7 @@ export interface ChoiceButtons {
 /** Letters a label may have and still stand three or four to a row on a phone. */
 const SHORT_LABEL = 9;
 /** Letters a label may have and still stand two to a row on an upright phone, on two lines. */
-const HALF_ROW_LABEL = 16;
+const HALF_ROW_LABEL = 17;
 
 /** 2-4 large answer buttons. More or fewer is a programming error, so it throws. */
 export function createChoiceButtons(
