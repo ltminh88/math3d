@@ -1,118 +1,163 @@
-/* Small sideways phones (640x360, 667x331, 667x375, 740x360, notched
-   812x325): a solved or told answer brings the correct answer, the gloss
-   and a long feedback line at once. The hint button has no work left once
-   Next is shown, so it goes and the feedback line widens; the sentence
-   pairs keep the whole board and their gloss flows underneath it instead
-   of taking a right-hand column that breaks words mid-word. */
-@media (min-width: 640px) and (max-height: 420px) and (orientation: landscape) {
-  .english-panel--asking .english-run:has(.english-next:not([hidden])) .english-hint {
-    display: none;
-  }
-  .english-panel--asking .english-run:has(.english-next:not([hidden])) {
+/* Small sideways phones, only where a told or solved answer really ran
+   past the frame before this sheet (640x360, 667x331, 667x375; 740x360 and
+   notched frames from 812 px wide already fitted and keep the old layout,
+   Listen button and all). Sentence matching and picture fill overflow up
+   to 375 px high; sentence builder, listen-choose-sentence and read-and-answer
+   only at 366 px and under. Every other kind keeps its Listen button, cue
+   and button sizes: the moment the answer shows is when a child most
+   wants to hear it again. The hint button has no work left once Next is
+   shown, so it goes and the feedback line widens. */
+@media (min-width: 640px) and (max-width: 700px) and (max-height: 379px) and (
+    orientation: landscape
+  ) {
+  .english-panel--asking
+    .english-run:has(.english-next:not([hidden])):has(
+      :is(
+          .english-widget[data-kind="match-pairs"] .english-pair-columns--sentences,
+          .english-widget[data-kind="fill-pattern"] .english-fill__picture
+        )
+    ) {
     padding-block: 4px;
     row-gap: 0;
-  }
-  .english-panel--asking .english-run:has(.english-next:not([hidden])) > .english-feedback {
-    font-size: 13px;
-    line-height: 1.15;
-  }
-  /* Solved or told, the cue, listen and check rows give their height to
-     the answer and gloss (the same trade the lowest frames already make).
-     The first-sound board keeps its own sheet and is left alone. */
-  .english-panel--asking
-    .english-run:has(.english-next:not([hidden]))
-    .english-run__item
-    .english-widget:not([data-kind="same-initial-sound"])
-    :is(.english-cue, .english-listen, .english-check) {
-    display: none;
-  }
-  .english-panel--asking
-    .english-run:has(.english-next:not([hidden]))
-    .english-run__item
-    .english-widget {
-    gap: 2px 8px;
-  }
-  .english-panel--asking
-    .english-run:has(.english-next:not([hidden]))
-    .english-run__item
-    .english-widget[data-kind]
-    > .english-widget__body
-    > .english-choice-grid {
-    gap: 2px;
-    > .english-choice {
-      height: 44px;
-      min-height: 44px;
-      padding-block: 2px;
+    .english-hint {
+      display: none;
     }
-  }
-  .english-panel--asking
-    .english-run:has(.english-next:not([hidden]))
+    > .english-feedback {
+      font-size: 13px;
+      line-height: 1.15;
+    }
     .english-run__item
-    .english-widget
-    > .english-gloss {
-    font-size: 13px;
-    line-height: 1.2;
-  }
-  .english-panel--asking
-    .english-run:has(.english-next:not([hidden]))
+      :is(
+        .english-widget[data-kind="match-pairs"]:has(.english-pair-columns--sentences),
+        .english-widget[data-kind="fill-pattern"]:has(.english-fill__picture)
+      ) {
+      gap: 2px 8px;
+      /* The cue, listen and check rows give their height to the answer
+         and gloss (the same trade the lowest frames already make). */
+      :is(.english-cue, .english-listen, .english-check) {
+        display: none;
+      }
+      > .english-gloss {
+        font-size: 13px;
+        line-height: 1.2;
+      }
+    }
     .english-run__item
-    .english-widget[data-kind="read-and-answer"] {
-    display: flex;
-    flex-direction: column;
-  }
-  /* Sentence choices wrap to two lines; they keep their own height. */
-  .english-panel--asking
-    .english-run:has(.english-next:not([hidden]))
+      .english-widget[data-kind="fill-pattern"]:has(.english-fill__picture)
+      > .english-widget__body
+      > .english-choice-grid {
+      gap: 2px;
+      > .english-choice {
+        height: 44px;
+        min-height: 44px;
+        padding-block: 2px;
+      }
+    }
+    /* Sentence pairs keep the whole board; their gloss flows underneath
+       it instead of taking a right-hand column that breaks words. */
     .english-run__item
-    .english-widget[data-kind="listen-choose-sentence"]
-    > .english-widget__body
-    > .english-choice-grid
-    > .english-choice {
-    height: auto;
-  }
-  .english-panel--asking
-    .english-run
-    .english-run__item
-    .english-widget[data-kind="match-pairs"]:has(.english-pair-columns--sentences):has(
-      .english-gloss:not([hidden])
-    ) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .english-panel--asking
-    .english-run
-    .english-run__item
-    .english-widget[data-kind="match-pairs"]:has(.english-pair-columns--sentences):has(
-      .english-gloss:not([hidden])
-    )
-    > .english-widget__body {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .english-panel--asking
-    .english-run
-    .english-run__item
-    .english-widget[data-kind="match-pairs"]:has(.english-pair-columns--sentences):has(
-      .english-gloss:not([hidden])
-    )
-    > .english-gloss {
-    grid-column: 1;
-    grid-row: 2;
-    display: block;
-    font-size: 13px;
-    line-height: 1.25;
-    text-align: left;
+      .english-widget[data-kind="match-pairs"]:has(.english-pair-columns--sentences):has(
+        .english-gloss:not([hidden])
+      ) {
+      grid-template-columns: minmax(0, 1fr);
+      > .english-widget__body {
+        grid-column: 1;
+        grid-row: 1;
+      }
+      > .english-gloss {
+        grid-column: 1;
+        grid-row: 2;
+        display: block;
+        font-size: 13px;
+        line-height: 1.25;
+        text-align: left;
+      }
+    }
   }
   .english-panel--asking
     .english-widget[data-kind="match-pairs"]:has(.english-pair-columns--sentences)
     .english-pair-columns--sentences {
     grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+    .english-pair-column .kit-button {
+      height: auto;
+      min-height: 44px;
+    }
   }
+}
+
+/* From 360 px high the sentence rows have at least 44 px to spare, so both
+   columns stand 56 px tall: on Apple machines the pictures were 48 px and
+   the sentences 44, and the columns did not line up. */
+@media (min-width: 640px) and (max-width: 700px) and (min-height: 360px) and (
+    max-height: 379px
+  ) and (orientation: landscape) {
   .english-panel--asking
     .english-widget[data-kind="match-pairs"]:has(.english-pair-columns--sentences)
     .english-pair-columns--sentences
     .english-pair-column
     .kit-button {
-    height: auto;
-    min-height: 44px;
+    height: 56px;
+    min-height: 56px;
+  }
+}
+
+/* Sentence builder, listen-choose-sentence and read-and-answer overflow only at
+   366 px and under. */
+@media (min-width: 640px) and (max-width: 700px) and (max-height: 366px) and (
+    orientation: landscape
+  ) {
+  .english-panel--asking
+    .english-run:has(.english-next:not([hidden])):has(
+      .english-widget:is(
+          [data-kind="fill-pattern"],
+          [data-kind="sentence-builder"],
+          [data-kind="listen-choose-sentence"],
+          [data-kind="read-and-answer"]
+        )
+    ) {
+    padding-block: 4px;
+    row-gap: 0;
+    .english-hint {
+      display: none;
+    }
+    > .english-feedback {
+      font-size: 13px;
+      line-height: 1.15;
+    }
+    .english-run__item
+      .english-widget:is(
+        [data-kind="fill-pattern"],
+        [data-kind="sentence-builder"],
+        [data-kind="listen-choose-sentence"],
+        [data-kind="read-and-answer"]
+      ) {
+      gap: 2px 8px;
+      :is(.english-cue, .english-listen, .english-check) {
+        display: none;
+      }
+      > .english-gloss {
+        font-size: 13px;
+        line-height: 1.2;
+      }
+      > .english-widget__body > .english-choice-grid {
+        gap: 2px;
+        > .english-choice {
+          height: 44px;
+          min-height: 44px;
+          padding-block: 2px;
+        }
+      }
+      /* Sentence choices wrap to two lines; they keep their own height. */
+      &[data-kind="listen-choose-sentence"]
+        > .english-widget__body
+        > .english-choice-grid
+        > .english-choice {
+        height: auto;
+      }
+    }
+    .english-run__item .english-widget[data-kind="read-and-answer"] {
+      display: flex;
+      flex-direction: column;
+    }
   }
 }
