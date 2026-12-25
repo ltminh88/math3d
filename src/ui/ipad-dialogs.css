@@ -90,3 +90,82 @@
     grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   }
 }
+
+/* A low iPad frame (1133x637 with Safari's bars) holds a whole sticker page:
+   the dialog takes nearly the whole width, the tabs stand in two rows, and
+   thirteen stickers a row leave four rows for the fullest page. Names stay
+   13 px and every button keeps a finger's height; the height comes from the
+   dialog's padding, the heading and the gaps, not from the words. */
+@media (min-width: 701px) and (min-height: 600px) and (max-height: 760px) {
+  #dialog:has(.sticker-tabs) {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+    padding: 10px 18px;
+  }
+  /* The count stands beside the heading, and the tapped sticker's line shares
+     its row with the page buttons: two rows the page does not have to spare. */
+  #dialog:has(.sticker-tabs) #dialog-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    column-gap: 12px;
+  }
+  #dialog:has(.sticker-tabs) #dialog-content > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  #dialog .sticker-count {
+    position: absolute;
+    top: 18px;
+    right: 76px;
+  }
+  #dialog:has(.sticker-tabs) #dialog-content > .sticker-detail {
+    grid-column: 1;
+    align-self: center;
+  }
+  #dialog:has(.sticker-tabs) #dialog-content > .sticker-nav {
+    grid-column: 2;
+  }
+  #dialog:has(.sticker-tabs) .dialog-eyebrow {
+    margin: 0 0 2px;
+  }
+  #dialog:has(.sticker-tabs) h2 {
+    margin: 0 36px 2px 0;
+    font-size: 22px;
+  }
+  #dialog .sticker-tabs {
+    gap: 4px;
+    margin: 2px 0;
+  }
+  #dialog .sticker-tabs button {
+    padding: 4px 7px;
+    font-size: 13px;
+  }
+  #dialog .sticker-count {
+    margin: 2px 0;
+    font-size: 16px;
+  }
+  #dialog .sticker-grid {
+    grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+    gap: 4px;
+  }
+  #dialog .sticker {
+    min-height: 54px;
+    gap: 2px;
+    padding: 4px 2px;
+  }
+  #dialog .sticker-emoji {
+    font-size: 18px;
+  }
+  #dialog .sticker-name {
+    line-height: 1.15;
+  }
+  #dialog .sticker-detail {
+    min-height: 24px;
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  #dialog .sticker-nav {
+    margin-top: 4px;
+  }
+}
