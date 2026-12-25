@@ -59,7 +59,7 @@
    left, pictures and the check button right) and the feedback beside
    the footer, so the item row keeps the height. */
 @media (max-width: 760px), (max-height: 520px) and (max-width: 1000px),
-  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   .english-panel--asking .english-run:has(.english-widget[data-kind="number-pictures"]) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -136,7 +136,7 @@
 /* Phone landscape: the panel is only ~340 px tall, so the speakers go
    to the 44 px button floor and the pictures to 68 px. */
 @media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   .english-panel--asking .english-np-line .english-np-line-speaker {
     width: 44px;
     min-width: 44px;
@@ -162,7 +162,7 @@
    its listen button (the story lines keep their own speakers) and, once
    the gloss shows, the check button give their height to the board. */
 @media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   .english-panel--asking .english-widget[data-kind="number-pictures"] .english-cue,
   .english-panel--asking .english-widget[data-kind="number-pictures"] .english-listen {
     display: none;
@@ -182,7 +182,7 @@
 }
 
 @media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   .english-panel--asking .english-np-lines {
     gap: 0;
   }
@@ -206,7 +206,7 @@
 }
 
 @media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   .english-panel--asking .english-widget[data-kind="number-pictures"] {
     gap: 4px;
   }

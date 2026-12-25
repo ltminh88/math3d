@@ -10,7 +10,7 @@
    as it is on a phone with no notch. With no notch both amounts are 0 and
    nothing moves a single pixel. */
 @media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   .level-layer {
     --notch-left: max(0px, calc(env(safe-area-inset-left) - 12px));
     --notch-right: max(0px, calc(env(safe-area-inset-right) - 12px));

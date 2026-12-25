@@ -4,7 +4,7 @@
    the words under it allow, and the right one what the child answers with, then the hint. The
    keys never move; the picture shrinks only when the words leave it no other room. */
 @media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   .level-layer
     :is(
       .workshop-panel,
