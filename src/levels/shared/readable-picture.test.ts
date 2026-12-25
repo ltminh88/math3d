@@ -8,6 +8,7 @@ describe('readable picture labels', () => {
       isConnected: true,
       viewBox: { baseVal: { width: 300, height: 200 } },
       style: { setProperty },
+      dataset: {},
     } as unknown as SVGSVGElement;
     let callback: ResizeObserverCallback = () => {};
     vi.stubGlobal(
@@ -21,6 +22,7 @@ describe('readable picture labels', () => {
       },
     );
     watchReadable(svg);
+    expect(svg.dataset).toHaveProperty('readable');
     callback([{ contentRect: { width: 150, height: 200 } } as ResizeObserverEntry], {} as never);
     expect(setProperty).toHaveBeenLastCalledWith('--readable', '20px');
     callback([{ contentRect: { width: 600, height: 400 } } as ResizeObserverEntry], {} as never);

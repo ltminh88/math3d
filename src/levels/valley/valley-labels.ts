@@ -58,6 +58,11 @@ export class ValleyLabels {
     parent.prepend(this.root);
   }
 
+  /** Whether every mark stands at its place: not from a new question or size to the next frame. */
+  get standing(): boolean {
+    return !this.stale;
+  }
+
   setSize(width: number, height: number): void {
     const nextWidth = Math.max(1, width);
     const nextHeight = Math.max(1, height);

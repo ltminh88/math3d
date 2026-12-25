@@ -41,7 +41,16 @@ export function closeDialog(): void {
 }
 
 export function wireDialog(): void {
+  // Every screen a button can open another from, sharing one memory of the
+  // last tap (next-step-rests.ts): a double tap on "Bản đồ" must not choose
+  // another place on the map that appears under the finger, nor one on
+  // "Về thế giới" press the HUD button it uncovers.
   restDoubleTaps(byId('dialog'));
+  restDoubleTaps(byId('welcome'));
+  restDoubleTaps(byId('hud'));
+  restDoubleTaps(byId('world-map'));
+  const topbar = document.querySelector<HTMLElement>('.topbar');
+  if (topbar) restDoubleTaps(topbar);
   byId('dialog').addEventListener('close', () => {
     if (gameState.dialogKind === 'quiz') finishQuizOnClose();
     const world = getWorld();

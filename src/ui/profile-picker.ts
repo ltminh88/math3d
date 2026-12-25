@@ -9,6 +9,7 @@ import '../styles/profile-picker.css';
 import { learnerOf, type Profile } from '../store/save-schema';
 import { activeLearner } from './active-learner';
 import { byId } from './icons';
+import { restDoubleTaps } from './kit/next-step-rests';
 import { landAfterPick } from './learner-landing';
 import { tp } from './profile-picker-strings';
 import { connectedStore, switchPlayer } from './progress-sync';
@@ -38,6 +39,8 @@ function pickerRoot(): HTMLElement {
   root.setAttribute('role', 'dialog');
   root.setAttribute('aria-modal', 'true');
   root.setAttribute('aria-labelledby', 'profile-picker-title');
+  // Behind the cards stands the menu, or the stages of a child who only learns English.
+  restDoubleTaps(root);
   byId('app').append(root);
   return root;
 }
