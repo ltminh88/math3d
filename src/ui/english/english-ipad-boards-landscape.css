@@ -1,6 +1,8 @@
 /* English boards on iPad landscape: the trace pad beside its instruction
    and the Safari-bar step-down for english-ipad-boards.css. */
-@media (min-width: 1000px) and (min-height: 600px) and (max-width: 1279px),
+@media (min-width: 1000px) and (min-height: 600px) and (max-width: 1279px) and (
+    orientation: landscape
+  ),
   (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
   /* Trace: cue and listen sit beside the pad so it keeps 420 px. */
   .level-layer .english-panel--asking .english-run .english-widget[data-kind="trace-letter"] {

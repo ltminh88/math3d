@@ -77,7 +77,9 @@
 }
 
 /* Sideways. */
-@media (min-width: 1000px) and (min-height: 600px) and (max-width: 1279px),
+@media (min-width: 1000px) and (min-height: 600px) and (max-width: 1279px) and (
+    orientation: landscape
+  ),
   (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
   .level-layer
     .english-panel--asking

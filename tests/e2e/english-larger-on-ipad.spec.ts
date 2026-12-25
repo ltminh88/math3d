@@ -100,6 +100,7 @@ const FRAMES = [
 interface Measured {
   scroll: number;
   panelScroll: number;
+  itemOver: number;
   sideways: number;
   cueFont: number;
   englishMin: number;
@@ -126,6 +127,7 @@ async function measure(page: Page): Promise<Measured> {
     );
     const run = document.querySelector('.english-run') as HTMLElement;
     const panel = document.getElementById('english-test-run') as HTMLElement;
+    const item = run.querySelector('.english-run__item') as HTMLElement;
     const widget = run.querySelector('.english-widget') as HTMLElement;
     const englishSel = [
       '.english-prompt',
@@ -184,6 +186,8 @@ async function measure(page: Page): Promise<Measured> {
     return {
       scroll: run.scrollHeight - run.clientHeight,
       panelScroll: panel.scrollHeight - panel.clientHeight,
+      // What is too high for this box is painted over the remark and the buttons.
+      itemOver: item.scrollHeight - item.clientHeight,
       sideways: run.scrollWidth - run.clientWidth,
       cueFont: parseFloat(getComputedStyle(run.querySelector('.english-cue') as Element).fontSize),
       englishMin,
@@ -224,6 +228,7 @@ function check(m: Measured, label: string, height: number, failures: string[]): 
   const floor = height < 740 ? 18 : 22;
   if (m.scroll > 1 || m.panelScroll > 1)
     failures.push(`${label}: scroll run ${m.scroll} panel ${m.panelScroll}`);
+  if (m.itemOver > 1) failures.push(`${label}: board ${m.itemOver}px too high`);
   if (m.sideways > 1) failures.push(`${label}: sideways ${m.sideways}`);
   if (m.cueFont < 16) failures.push(`${label}: cue ${m.cueFont}px < 16`);
   if (m.englishMin < floor)

@@ -66,8 +66,7 @@
     --board-picture: 60px;
     min-height: 84px;
   }
-  /* A drawing carries an inner margin, an emoji does not: these sizes make them look alike. The
-     copy of a sticker that was put in a place stays small. */
+  /* A drawing carries an inner margin, an emoji does not: these sizes make them look alike. */
   .level-layer
     .english-panel--asking
     .english-run
@@ -76,8 +75,18 @@
       width: var(--board-picture);
     }
     > .english-picture-emoji {
+      width: auto;
       font-size: calc(var(--board-picture) * 0.8);
     }
+  }
+  /* The copy of a sticker that was put in a place stays small, in the line kept free for it. */
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-ps-place
+    .english-ps-placed
+    .english-picture-emoji {
+    font-size: inherit;
   }
   .level-layer
     .english-panel--asking
