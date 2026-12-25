@@ -15,15 +15,15 @@
       gap: inherit;
     }
   }
-  /* Long answers on a phone: two to a row, their words wrapping inside the button, so the panel
-     is no taller than when they stood as wide as their words. */
+  /* Sentences on a phone: two to a row, their words wrapping inside the button, so the panel is no
+     taller than when they stood as wide as their words. */
   @media (max-width: 700px) {
     :is(.cave-panel, .market-panel, .numberfort-panel)
       :is(.kit-choices--long, .kit-choices--sentences)
       > .kit-choices__pair {
       flex-basis: 100%;
     }
-    /* A long answer keeps its whole line: one to a row, filling it. */
+    /* An answer of more than nine letters keeps its whole line: one to a row, filling it. */
     :is(.cave-panel, .market-panel, .numberfort-panel) .kit-choices--long .kit-choices__pair {
       flex-wrap: wrap;
     }

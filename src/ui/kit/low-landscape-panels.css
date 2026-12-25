@@ -21,25 +21,29 @@
       line-height: 1.2;
     }
     & :is(.kit-step-card__story, .kit-step__prompt) {
-      line-height: 1.2;
+      font-size: 15px;
+      line-height: 1.15;
     }
     & .kit-pad__display {
-      min-height: 24px;
-      line-height: 24px;
+      min-height: 20px;
+      line-height: 20px;
     }
     & .hint-area {
       padding: 2px 8px;
       font-size: 13px;
-      line-height: 1.25;
+      line-height: 1.15;
     }
     & .feedback {
       padding-block: 2px;
       line-height: 1.2;
     }
+    & .kit-multi {
+      gap: 6px;
+    }
     & .kit-multi .kit-multi__option {
-      padding: 6px 10px;
-      font-size: 15px;
-      line-height: 1.2;
+      padding: 4px 8px;
+      font-size: 14px;
+      line-height: 1.15;
     }
     & .kit-step--done {
       font-size: 13px;
@@ -73,7 +77,6 @@
       .numberfort-panel.numberfort-panel
     ) {
     width: calc(100% - 132px);
-    grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
   }
   .level-layer
     :is(
@@ -103,70 +106,8 @@
   }
 }
 
-/* Safari's bars leave 331 px: the longest English sentences still scrolled, so the
-   words stand closer again. */
-@media (max-height: 360px) and (max-width: 700px) {
-  .level-layer
-    :is(
-      .workshop-panel.workshop-panel,
-      .cave-panel.cave-panel,
-      .market-panel.market-panel,
-      .numberfort-panel.numberfort-panel
-    ) {
-    & :is(.kit-step-card__story, .kit-step__prompt) {
-      font-size: 15px;
-      line-height: 1.15;
-    }
-    & .kit-multi {
-      gap: 6px;
-    }
-    & .kit-multi .kit-multi__option {
-      padding: 4px 8px;
-      font-size: 14px;
-      line-height: 1.15;
-    }
-    & .hint-area {
-      line-height: 1.15;
-    }
-    & .kit-pad__display {
-      min-height: 20px;
-      line-height: 20px;
-    }
-  }
-}
-
-@media (max-height: 345px) and (max-width: 700px) {
-  .level-layer .workshop-panel.workshop-panel .workshop-board {
-    padding-block: 0;
-  }
-}
-
-@media (max-height: 345px) and (max-width: 700px) {
-  .level-layer .workshop-panel.workshop-panel :is(.hint-area, .feedback) {
-    margin-block: 0;
-  }
-}
-
-@media (max-height: 345px) and (max-width: 700px) {
-  .level-layer
-    :is(
-      .workshop-panel.workshop-panel,
-      .cave-panel.cave-panel,
-      .market-panel.market-panel,
-      .numberfort-panel.numberfort-panel
-    ) {
-    & .workshop-station {
-      display: none;
-    }
-  }
-}
-
-@media (max-height: 345px) and (max-width: 700px) {
-  .level-layer .workshop-panel.workshop-panel .workshop-tile-picture {
-    max-height: calc(var(--rows) * 16px);
-  }
-}
-
+/* Under Safari's bars (331 px): the panel takes the last pixels of the height, and the
+   workshop's board gives up its margins and the name of its station. */
 @media (max-height: 345px) and (max-width: 700px) {
   .level-layer
     :is(
@@ -177,5 +118,19 @@
     ) {
     top: 2px;
     bottom: max(2px, env(safe-area-inset-bottom));
+  }
+  .level-layer .workshop-panel.workshop-panel {
+    & .workshop-station {
+      display: none;
+    }
+    & .workshop-board {
+      padding-block: 0;
+    }
+    & :is(.hint-area, .feedback) {
+      margin-block: 0;
+    }
+    & .workshop-tile-picture {
+      max-height: calc(var(--rows) * 16px);
+    }
   }
 }
