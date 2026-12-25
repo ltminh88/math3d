@@ -10,7 +10,7 @@
     top: 44px;
     bottom: auto;
     width: min(488px, calc(100% - 220px - var(--notch-left) - var(--notch-right)));
-    max-height: calc(100% - 48px);
+    max-height: calc(100% - 44px - max(4px, var(--safe-bottom)));
     padding: 2px 10px;
     column-gap: 10px;
     & :is(.valley-prompt, .question-intro) {

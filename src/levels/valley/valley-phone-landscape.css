@@ -8,7 +8,7 @@
      spans the one row that stretches (0.001fr), so neither column pushes the other one down. */
   .level-layer .valley-panel.valley-panel {
     bottom: auto;
-    max-height: calc(100% - 72px);
+    max-height: calc(100% - 60px - max(12px, var(--safe-bottom)));
     grid-template-columns: minmax(0, 1fr) 288px;
     grid-template-rows: auto auto minmax(min-content, 0.001fr) auto auto;
     grid-template-areas: "title card" "tools card" "hint card" "feedback feedback" "next next";
