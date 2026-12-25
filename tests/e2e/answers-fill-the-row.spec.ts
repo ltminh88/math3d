@@ -127,3 +127,32 @@ for (const lang of ['vi', 'en'] as const)
       }
       expect(faults).toEqual([]);
     });
+
+for (const lang of ['vi', 'en'] as const)
+  test(`numberfort: progress card clears the leave button at 320x568 (${lang})`, async ({
+    page,
+  }) => {
+    await openLevel(page, 'numberfort', lang);
+    await page.setViewportSize({ width: 320, height: 568 });
+    const boxes = await page.evaluate(() => {
+      const box = (selector: string) => {
+        const r = document.querySelector(selector)?.getBoundingClientRect();
+        return r ? { left: r.left, top: r.top, right: r.right, bottom: r.bottom } : null;
+      };
+      return {
+        leave: box('.level-leave'),
+        progress: box('.numberfort-progress'),
+        panel: box('.numberfort-panel'),
+      };
+    });
+    const overlaps = (
+      a: { left: number; top: number; right: number; bottom: number } | null,
+      b: { left: number; top: number; right: number; bottom: number } | null,
+    ) =>
+      !!a &&
+      !!b &&
+      Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+      Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+    expect(overlaps(boxes.leave, boxes.progress)).toBe(false);
+    expect(overlaps(boxes.panel, boxes.progress)).toBe(false);
+  });
