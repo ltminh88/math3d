@@ -1,6 +1,42 @@
 # Project changelog
 
-## 2026-12-24 — The forest, the tower and the city keep more of an iPad free
+## 2026-12-25 — Questions fit the lowest phones held sideways
+
+- With Safari's bars showing, a phone held sideways is 320 to 352 px high. The questions of the
+  cave, the market, the number fort, the workshop, the garden, the Valley and the field fit there
+  without scrolling now, with hints and remarks open too, and what the child taps in the scene
+  stays in sight beside them.
+- On an iPhone with a notch the panels, the leave button, the zoom buttons and the guide's words
+  stand clear of the notch, of the strip below and of each other. The English boards no longer
+  lose the foot of the button that checks an answer.
+- On a phone held sideways the button that checks a sentence or a word put in order stands beside
+  the listen button. It lay below the tiles, out of sight for long ones.
+- On the smallest iPhone held upright the workshop no longer scrolls with a hint open.
+
+## 2026-12-25 — Answers fill their row and stay inside their buttons
+
+- In the cave, the market and the number fort the answers share the width of the panel, four in a
+  row or two and two, on upright phones and on computers. Long ones have a line each.
+- Long words stay whole: "firefighter" and "swimming" broke in the buttons of a small phone.
+
+## 2026-12-25 — The Valley, the field and the city on small phones
+
+- In the Valley the lengths written on the stone blocks stand clear of the letters, and the
+  letters are placed again when the screen turns. The marks on the board show only once they stand
+  where they belong.
+- In the field the numbers of the rows keep clear of the screen's edge, and the sum stands above
+  the panel, with the fourth hint open too.
+- In the city a floor stays high enough to tap on a narrow phone.
+
+## 2026-12-25 — Smaller corrections
+
+- The challenge rounds lay their number keys six to a row on an upright iPad, and four short
+  answers two and two on a phone held sideways.
+- Every page of the English stickers fits an iPad held sideways under Safari's bars.
+- Three skills have the same name on the parents' page as in the sticker book: the child picks the
+  right result there, nobody looks for a mistake.
+
+## 2026-12-25 — The forest, the tower and the city keep more of an iPad free
 
 - On an iPad held upright, or sideways with Safari's bars, the question lay in a box of up to
   79 per cent of the screen's height, over the scene it asks about. It lies in a few full-width
@@ -8,7 +44,7 @@
   challenge rounds keep their own panel.
 - The remark on an answer stands beside the hint button, so the answers stay under the finger.
 
-## 2026-12-24 — Questions fit 13-inch iPads too
+## 2026-12-25 — Questions fit 13-inch iPads too
 
 - The questions that still scrolled on a 13-inch iPad fit their panel now, upright and sideways,
   with Safari's bars or without. Held upright the picture stands on the left and the question on
@@ -16,7 +52,7 @@
 - Held sideways a number pad has six keys to a row, and the banknotes start beside the question
   instead of below an empty row.
 
-## 2026-12-24 — Numbers and words in question pictures stay readable on phones
+## 2026-12-25 — Numbers and words in question pictures stay readable on phones
 
 - A picture that shrinks to fit a phone took its numbers and words down with it, to 5 px in places.
   They keep at least 10 px now, or the largest size a crowded picture has room for, in the levels
@@ -25,7 +61,7 @@
 - On upright phones with the browser's bars showing, the clock and the calendar of the market grow
   into the free room and give it back when a hint opens.
 
-## 2026-12-24 — The shop uses the width of the screen
+## 2026-12-25 — The shop uses the width of the screen
 
 - On iPads and computers the shop shows its items in three or four columns. On an 11-inch iPad the
   first page scrolls by 340 px instead of 962 held sideways, and by 93 instead of 588 upright.
