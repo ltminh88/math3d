@@ -1,5 +1,6 @@
 // Word lists for the workbook kinds lent to CEC and LOOK stages: what a
 // true/false sentence may name, and which pictures a child could mix up.
+import { wordsLookAlike } from './look-alike-pictures';
 import { lookAlike } from './look-wb/look-wb-look-alike-families';
 
 /**
@@ -80,25 +81,20 @@ export const TRUE_FALSE_COLOR_WORDS: readonly string[] = [
 ];
 
 /**
- * Picture families a child could mix up at a glance, on top of the LOOK
- * workbook families: two of one family never share a true/false scene.
+ * Pictures a child can tell apart on a board but mixes up at a glance in a small true/false scene:
+ * two of one family never share one.
  */
-export const EXTRA_LOOK_ALIKE_FAMILIES: readonly (readonly string[])[] = [
-  ['ball', 'volleyball'],
-  ['car', 'taxi', 'van'],
-  ['bird', 'duck', 'quail'],
-  ['bear', 'panda', 'koala'],
+const ALIKE_WHEN_SMALL: readonly (readonly string[])[] = [
   ['cat', 'lion', 'tiger'],
   ['goat', 'lamb'],
-  ['jug', 'kettle', 'vase'],
-  ['uniform', 'shirt', 'vest'],
   ['noodles', 'mix'],
 ];
 
-/** Workbook look-alike families plus the CEC pairs above. */
+/** True when two words may not share a true/false scene. */
 export function extraLookAlike(a: string, b: string): boolean {
   return (
     lookAlike(a, b) ||
-    EXTRA_LOOK_ALIKE_FAMILIES.some((family) => family.includes(a) && family.includes(b))
+    wordsLookAlike(a, b) ||
+    ALIKE_WHEN_SMALL.some((family) => family.includes(a) && family.includes(b))
   );
 }

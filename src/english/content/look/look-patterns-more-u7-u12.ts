@@ -7,7 +7,7 @@ export const LOOK_PATTERN_SENTENCES_MORE_U7_U12: Readonly<
   Record<number, readonly LookPatternSentence[]>
 > = {
   7: [
-    { words: ["There's", 'a', 'cinema'], question: 'What is in the town?' },
+    { words: ['There', "isn't", 'a', 'cinema'], question: "What isn't in the town?" },
     { words: ["There's", 'a', 'restaurant'], question: 'What is in the town?' },
     { words: ["There's", 'a', 'bridge'], question: 'What is in the town?' },
     { words: ["There's", 'a', 'market'], question: 'What is in the town?' },
