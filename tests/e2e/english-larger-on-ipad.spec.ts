@@ -10,10 +10,10 @@
 import { type Locator, type Page, test } from '@playwright/test';
 import type { EnglishScriptSlot } from '../../src/english/english-types';
 import { overlapFaults } from './english-overlap-measure';
+import { askInLevelPanel, enterLookLevel } from './english-run-in-level-panel';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
-import { bootForWorkbook } from './look-wb-number-pictures-helpers';
 import { currentAnswer } from './look-wb-variants-helpers';
-import { type Press, presser } from './two-profiles-stand-in';
+import { presser } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
@@ -201,7 +201,8 @@ async function measure(page: Page): Promise<Measured> {
         '.english-cbt-sentence',
       ]
         .map((sel) => {
-          const el = run.querySelector(sel);
+          // The word inside may have a size of its own; that is the one a child sees.
+          const el = run.querySelector(`${sel} .english-word`) ?? run.querySelector(sel);
           return el ? `${sel.slice(1)}=${parseFloat(getComputedStyle(el).fontSize)}` : '';
         })
         .filter(Boolean)
@@ -211,28 +212,8 @@ async function measure(page: Page): Promise<Measured> {
   return { ...m, overlaps };
 }
 
-async function boot(page: Page, press: Press): Promise<void> {
-  await bootForWorkbook(page, press, 15);
-  expect(await page.evaluate(() => window.__game?.enterLevel('look'))).toBe('entered');
-  await expect(page.locator('.look-panel')).toBeVisible();
-}
-
 async function startForm(page: Page, form: Form): Promise<void> {
-  await page.evaluate(
-    ([slots, sd, st]) => window.__game?.island.startWorkbookScript(slots, sd, st),
-    [[form.slot], 7, form.stage] as const,
-  );
-  await page.evaluate(() => {
-    const layer = document.querySelector('.level-layer');
-    const el = document.getElementById('english-test-run');
-    if (!layer || !el) throw new Error('level layer or test run missing');
-    for (const panel of layer.querySelectorAll('.look-panel')) {
-      if (panel !== el) panel.remove();
-    }
-    el.className = 'look-panel glass english-panel--asking';
-    el.style.cssText = 'z-index: 10000';
-    layer.appendChild(el);
-  });
+  await askInLevelPanel(page, [form.slot], form.stage);
   await expect(page.locator(`.english-widget[data-kind="${form.slot.kind}"]`)).toBeVisible();
 }
 
@@ -284,7 +265,7 @@ for (const [group, frames] of FRAME_GROUPS) {
     );
     const press = presser(info);
     const failures: string[] = [];
-    await boot(page, press);
+    await enterLookLevel(page, press, 15);
     for (const form of FORMS) {
       await startForm(page, form);
       for (const [w, h] of frames) {
@@ -304,7 +285,7 @@ test('hints, a wrong tap and solved keep answers in place on iPad', async ({ pag
   );
   const press = presser(info);
   const failures: string[] = [];
-  await boot(page, press);
+  await enterLookLevel(page, press, 15);
   const choiceForms = FORMS.filter((f) =>
     [
       'fill-pattern',

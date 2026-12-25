@@ -58,7 +58,15 @@
     font-size: 32px;
     line-height: 1.25;
   }
-  .level-layer .english-panel--asking .english-run .english-word {
+  /* A label under a picture, a word to look for, a meaning. The words of a sentence and the big
+     letter take the size of their line, which is larger. */
+  .level-layer
+    .english-panel--asking
+    .english-run
+    :is(.english-gloss, .english-cbt-swatch, .english-cbt-object, .english-ps-sticker)
+    .english-word,
+  .level-layer .english-panel--asking .english-run .english-ps-place .english-word,
+  .level-layer .english-panel--asking .english-run .english-ws-words .english-word {
     font-size: var(--en-font);
   }
   .level-layer .english-panel--asking .english-run .english-listen,
@@ -179,9 +187,6 @@
      without moving the answers when the gloss appears. */
   .level-layer .english-panel--asking .english-run .english-run__item .english-widget {
     margin-top: max(0px, calc((100cqh - 560px) / 2));
-  }
-  .level-layer .english-panel--asking .english-run .english-prompt .english-word {
-    font-size: inherit;
   }
 }
 @media (min-width: 700px) and (min-height: 600px) and (max-width: 1279px),
