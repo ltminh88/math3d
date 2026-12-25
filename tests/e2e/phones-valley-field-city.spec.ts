@@ -63,3 +63,29 @@ test('the valley panel hugs its words and its tools stand with the prompt', asyn
   });
   expect(action, 'empty panel under the action').toBeLessThanOrEqual(20);
 });
+
+test('valley figures and lengths stay clear of the round card', async ({ page }) => {
+  await openLevel(page, 'valley', 'vi');
+  const clear = () =>
+    page.evaluate(() => {
+      const card = document.querySelector('.valley-progress')?.getBoundingClientRect();
+      if (!card) throw new Error('round card missing');
+      const hits: string[] = [];
+      for (const el of document.querySelectorAll('.valley-chip, .valley-target')) {
+        const r = el.getBoundingClientRect();
+        const x = Math.min(r.right, card.right) - Math.max(r.left, card.left);
+        const y = Math.min(r.bottom, card.bottom) - Math.max(r.top, card.top);
+        if (x > 2 && y > 2)
+          hits.push(
+            `${el.textContent?.trim() || el.getAttribute('aria-label')} ${Math.round(x)}x${Math.round(y)}`,
+          );
+      }
+      return hits;
+    });
+  await page.setViewportSize({ width: 812, height: 325 });
+  await present(page, 'geo-shape-classify', 1);
+  expect(await clear(), 'shapes C and D at 812x325').toEqual([]);
+  await page.setViewportSize({ width: 844, height: 390 });
+  await present(page, 'geo-solid-identify', 3);
+  expect(await clear(), 'block lengths at 844x390').toEqual([]);
+});

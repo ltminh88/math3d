@@ -68,6 +68,13 @@
   .level-layer .valley-panel .valley-next {
     margin-top: 4px;
   }
+  /* The round card in one row: wrapped onto two it stood 55 px tall at the board's lower left
+     and covered the bottom figures and the front length of the lower blocks. */
+  .level-layer .valley-progress.valley-progress {
+    max-width: none;
+    flex-wrap: nowrap;
+    padding: 6px 10px;
+  }
 }
 
 /* The smallest phones: beside the board the panel is 415 px wide, six keys in a row left the other
