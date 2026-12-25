@@ -90,3 +90,40 @@ for (const lang of ['vi', 'en'] as const)
       states.filter((s) => s.scrollY > 1).map((s) => `${s.label} ${s.state}: ${s.scrollY} px`),
     ).toEqual([]);
   });
+
+for (const lang of ['vi', 'en'] as const)
+  for (const level of ['workshop', 'cave', 'market', 'numberfort'])
+    test(`${level}: no question scrolls sideways at 667x331 or 640x360 (${lang})`, async ({
+      page,
+    }) => {
+      await openLevel(page, level, lang);
+      const faults: string[] = [];
+      for (const frame of [
+        { width: 667, height: 331 },
+        { width: 640, height: 360 },
+        { width: 568, height: 320 },
+      ]) {
+        await page.setViewportSize(frame);
+        const states = await page.evaluate(sweepSkillLevelInPage, {
+          level,
+          tiers: [1, 2, 3],
+          seeds: [1],
+          measureSource: measurePanelInPage.toString(),
+        });
+        const bad = states.filter((s) => s.scrollY > 1).sort((a, b) => b.scrollY - a.scrollY);
+        // 568x320 cannot hold every question; it scrolled by hundreds of pixels and
+        // now stays within 24.
+        if (frame.width === 568) {
+          faults.push(
+            ...bad
+              .filter((s) => s.scrollY > 24)
+              .map((s) => `${frame.width}x${frame.height} ${s.label} ${s.state}: ${s.scrollY}`),
+          );
+          continue;
+        }
+        faults.push(
+          ...bad.map((s) => `${frame.width}x${frame.height} ${s.label} ${s.state}: ${s.scrollY}`),
+        );
+      }
+      expect(faults).toEqual([]);
+    });
