@@ -14,6 +14,7 @@ import {
   traceTier,
 } from '../../learning/scoring';
 import type { QuestionOutcome } from '../../learning/session-recorder';
+import { appendRewardPopOn } from '../../levels/shared/reward-pop';
 import type { StepMissBudget } from '../../levels/shared/step-miss-budget';
 import { activeLearner } from '../active-learner';
 import { td } from '../daily-practice-strings';
@@ -110,11 +111,9 @@ export function englishDailyHooks(deps: {
       // setting textContent wipes every child, pop included.
       const reward = questionReward(outcome, { xp: 0, coins: COINS_PER_CORRECT });
       if (reward.coins > 0) {
-        const pop = document.createElement('b');
-        pop.className = 'reward-pop';
-        pop.textContent = englishCoinsPopText(reward.coins);
-        nextButton.append(pop);
-        pop.addEventListener('animationend', () => pop.remove());
+        appendRewardPopOn(nextButton, (pop) => {
+          pop.textContent = englishCoinsPopText(reward.coins);
+        });
       }
     }
     revealNextButton(nextButton, document);
