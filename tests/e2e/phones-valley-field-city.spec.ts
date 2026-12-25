@@ -3,6 +3,7 @@
 import { type Page, test } from '@playwright/test';
 import { startPlaying } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
+import { openChallengeRound } from './open-challenge-round';
 import { openLevel } from './phone-sideways-panel-faults';
 
 test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
@@ -211,4 +212,31 @@ test('a city floor stays tall enough to tap with the second hint open', async ({
     return (floors[0] ?? 0) - (floors[1] ?? 0);
   });
   expect(gap, 'one floor at 360x640 with the second hint open').toBeGreaterThanOrEqual(16);
+});
+
+test('four short answers stand two and two, in the garden and the challenge', async ({ page }) => {
+  const rows = (selector: string) =>
+    page.evaluate((sel) => {
+      const tops = [...document.querySelectorAll(`${sel} .kit-choices button`)].map((b) =>
+        Math.round(b.getBoundingClientRect().top),
+      );
+      return [...new Set(tops)].map((top) => tops.filter((t) => t === top).length);
+    }, selector);
+  await page.setViewportSize({ width: 375, height: 667 });
+  await openLevel(page, 'garden', 'vi');
+  await page.evaluate(() => window.__levelSweep?.present('unknown-mul-div', 1, 1));
+  await settle(page);
+  expect(await rows('.garden-panel'), 'garden answers at 375x667').toEqual([2, 2]);
+  await page.locator('.level-leave').click();
+  await page.waitForTimeout(500);
+  await openChallengeRound(page, 'tower');
+  await page.setViewportSize({ width: 640, height: 360 });
+  await settle(page);
+  const scroll = await page.evaluate(() => {
+    const panel = document.querySelector('.reasoning-round') as HTMLElement;
+    return panel.scrollHeight - panel.clientHeight;
+  });
+  expect(scroll, 'challenge panel at 640x360').toBeLessThanOrEqual(1);
+  const challengeRows = await rows('.reasoning-round');
+  if (challengeRows.length) expect(challengeRows, 'challenge answers at 640x360').toEqual([2, 2]);
 });

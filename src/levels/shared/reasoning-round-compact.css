@@ -155,6 +155,15 @@
   .level-layer .reasoning-round .kit-step-card .kit-choices button {
     flex: 1 1 auto;
   }
+  /* Four short answers stood three and one; a pair keeps together, two and two. */
+  .level-layer .reasoning-round .kit-step-card .kit-choices__pair {
+    display: flex;
+    flex: 1 1 100%;
+    gap: 10px;
+  }
+  .level-layer .reasoning-round .kit-step-card .kit-choices__pair button {
+    flex: 1 1 0;
+  }
   /* The English label is 8 px too wide for the column beside the panel. */
   .level-layer:has(.reasoning-round) .level-leave {
     gap: 7px;
@@ -168,5 +177,28 @@
     top: auto;
     left: 12px;
     bottom: 100px;
+  }
+}
+
+/* The narrowest sideways phones (640x360): the challenge panel scrolled 20 px with a
+   two-step word problem. The spare margins go; text and keys keep their sizes. */
+@media (max-height: 520px) and (max-width: 700px) {
+  .level-layer .reasoning-round {
+    padding-block: 4px;
+    & .kit-step-card__steps {
+      gap: 6px;
+    }
+    & :is(.kit-step__prompt, .kit-step__statement) {
+      margin-bottom: 4px;
+    }
+    & .kit-pad {
+      gap: 6px;
+    }
+    & .kit-pad__display {
+      min-height: 36px;
+    }
+    & :is(.reasoning-round__hint-area, .feedback, .reasoning-round__next) {
+      margin-top: 4px;
+    }
   }
 }
