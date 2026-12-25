@@ -55,7 +55,7 @@
     & > .kit-choices__pair {
       display: flex;
       flex: 1 1 190px;
-      gap: 10px;
+      gap: inherit;
     }
     /* A whole sentence, or a number read out, may take two lines. */
     &.kit-choices--sentences {

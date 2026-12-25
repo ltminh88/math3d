@@ -1,12 +1,12 @@
-/* iPads, Android tablets and the low windows of computers: the question panel stands in two columns — picture and hint on the left,
-   the step card on the right — instead of one 400 px column that scrolled up to 301 px
-   (place value at 744x1133, choose-all at 1194x834). The remark stands beside the hint
-   button, in the row that is always there: a row of its own made the panel, which is docked
-   at the bottom, push the answers up under a finger that taps twice. In half a panel a
-   picture is smaller than across the whole one, so those that only read at full width
-   (things to count, number lines, a clock to set) have a layout of their own in
-   level-panels-ipad-cards.css. Column sums with their live picture, the tile board and
-   the pick-the-notes question keep their own layouts. Phone frames are untouched. */
+/* iPads, Android tablets and the wide, low windows of computers: the question panel stands in two
+   columns — picture and hint on the left, the step card on the right — instead of one 400 px
+   column that scrolled by up to 445 px. The remark stands beside the hint button, in the row that
+   is always there: a row of its own made the panel, which is docked at the bottom, push the
+   answers up under a finger that taps twice. In half a panel a picture is smaller than across the
+   whole one, so those that only read at full width (things to count, number lines, a clock to
+   set) have a layout of their own in level-panels-ipad-cards.css. Column sums with their live
+   picture, the tile board and the pick-the-notes question keep their own layouts. Phone frames
+   are untouched. */
 @media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
     max-height: 829px
   ),
