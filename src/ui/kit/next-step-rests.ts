@@ -83,6 +83,21 @@ function tookThePlace(button: Element, tap: Tap, x: number, y: number): boolean 
 }
 
 /**
+ * Every screen the guard stands on, and the one memory they share: a tap that opens a dialog,
+ * the map or another screen is remembered there, so the second tap of the pair does not press
+ * the button that has just appeared under the finger in the new screen.
+ */
+const screens = new Set<HTMLElement>();
+let last: Tap | null = null;
+let lastAt = 0;
+let wake = (): void => {};
+
+/** The screens still on the page, and the one just tapped on. */
+function liveScreens(tapped: HTMLElement): HTMLElement[] {
+  return [...screens].filter((screen) => screen === tapped || screen.isConnected);
+}
+
+/**
  * While a tap on them counts for nothing, the buttons that have come up under the finger say that
  * they rest, so whoever asks first (a screen reader, an automated tap) waits instead of losing it.
  * The browser tells of a change of the page before it does anything else, so nobody finds such a
@@ -91,13 +106,14 @@ function tookThePlace(button: Element, tap: Tap, x: number, y: number): boolean 
 function markWhatRests(screen: HTMLElement, tap: Tap): () => void {
   const resting = new Set<Element>();
   const mark = (): void => {
-    for (const button of screen.querySelectorAll('button')) {
-      const { left, right, top, bottom } = button.getBoundingClientRect();
-      if (button.hasAttribute('aria-disabled')) continue;
-      if (!tookThePlace(button, tap, (left + right) / 2, (top + bottom) / 2)) continue;
-      button.setAttribute('aria-disabled', 'true');
-      resting.add(button);
-    }
+    for (const shown of liveScreens(screen))
+      for (const button of shown.querySelectorAll('button')) {
+        const { left, right, top, bottom } = button.getBoundingClientRect();
+        if (button.hasAttribute('aria-disabled')) continue;
+        if (!tookThePlace(button, tap, (left + right) / 2, (top + bottom) / 2)) continue;
+        button.setAttribute('aria-disabled', 'true');
+        resting.add(button);
+      }
   };
   let changed = false;
   const changes = new MutationObserver(() => {
@@ -107,12 +123,13 @@ function markWhatRests(screen: HTMLElement, tap: Tap): () => void {
     changed = true;
     mark();
   });
-  changes.observe(screen, {
-    subtree: true,
-    childList: true,
-    characterData: true,
-    attributes: true,
-  });
+  for (const shown of liveScreens(screen))
+    changes.observe(shown, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+      attributes: true,
+    });
   const clock = setInterval(mark, 20);
   const wake = (): void => {
     changes.disconnect();
@@ -126,8 +143,10 @@ function markWhatRests(screen: HTMLElement, tap: Tap): () => void {
 }
 
 /**
- * A finger that taps twice counts once, on a whole screen where a child plays (a level, the
- * practice dialog). Finishing a question shows the "next" button where the tick or the check
+ * A finger that taps twice counts once, on every screen (the welcome, the HUD, the map, a
+ * level, the practice dialog), and the screens share one memory of the last tap: opening a
+ * dialog or leaving a level must not let the second tap press what appeared under it.
+ * Finishing a question shows the "next" button where the tick or the check
  * button stood, and tapping "next" shows a new question whose first answers can stand where
  * "next" stood, so the second tap of a pair used to press a button that had only just appeared
  * under the finger. A tap somewhere else counts at once, and so does pressing the same button
@@ -139,9 +158,9 @@ function markWhatRests(screen: HTMLElement, tap: Tap): () => void {
  * The tap that counts for nothing does not start the wait again.
  */
 export function restDoubleTaps(screen: HTMLElement): void {
-  let last: Tap | null = null;
-  let lastAt = 0;
-  let wake = (): void => {};
+  // A level's layer is made afresh each run: forget the ones that have left the page.
+  for (const gone of screens) if (gone.isConnected === false) screens.delete(gone);
+  screens.add(screen);
   screen.addEventListener(
     'click',
     (event: MouseEvent) => {
@@ -155,16 +174,22 @@ export function restDoubleTaps(screen: HTMLElement): void {
       const button = (event.target as Element).closest?.('button') ?? null;
       if (!button) return;
       const { clientX: x, clientY: y, timeStamp: at } = event;
+      // Time never runs backwards on a page: an older stamp is another page's memory.
+      if (at <= lastAt) {
+        wake();
+        last = null;
+      }
       if (last && at - lastAt <= DOUBLE_TAP_MS && tookThePlace(button, last, x, y)) {
         event.stopPropagation();
         return;
       }
       wake();
       const stood = new Map<Element, Standing>();
-      for (const shown of screen.querySelectorAll('button')) {
-        const { top, bottom } = shown.getBoundingClientRect();
-        if (bottom > top) stood.set(shown, standingOf(shown));
-      }
+      for (const shown of liveScreens(screen))
+        for (const other of shown.querySelectorAll('button')) {
+          const { top, bottom } = other.getBoundingClientRect();
+          if (bottom > top) stood.set(other, standingOf(other));
+        }
       const place = button.getBoundingClientRect();
       last = { click: event, button, said: button.textContent ?? '', place, stood };
       lastAt = at;
