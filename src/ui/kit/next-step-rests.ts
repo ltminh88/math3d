@@ -63,7 +63,12 @@ function scrolledAlong(button: Element, tap: Tap): boolean {
 
 /** Whether `button`, as it is now, is another one than the finger pressed, standing at (x, y) in its place. */
 function tookThePlace(button: Element, tap: Tap, x: number, y: number): boolean {
-  if (button === tap.button && button.textContent === tap.said) return false;
+  // The same button saying the same thing is the same choice again (a digit
+  // typed twice) — unless the first tap marked it wrong: then the second tap
+  // of a pair is the same eager finger, and the miss counts once.
+  const markedWrong =
+    button.classList?.contains('wrong') || button.classList?.contains('incorrect');
+  if (button === tap.button && button.textContent === tap.said && !markedWrong) return false;
   if (button !== tap.button && scrolledAlong(button, tap)) return false;
   const { left, right, top, bottom } = tap.place;
   return x >= left && x <= right && y >= top && y <= bottom;
@@ -115,7 +120,8 @@ function markWhatRests(screen: HTMLElement, tap: Tap): () => void {
  * way; a button that now says something else is a new button under the finger. A button the
  * child could already see counts at once too when the screen was only scrolled to it. A key
  * (`detail` 0) counts at once and holds nothing back. The tap that counts for nothing does
- * not start the wait again.
+ * not start the wait again. The same button marked wrong by the first tap rests too: a
+ * double tap on a wrong answer is one miss, not two.
  */
 export function restDoubleTaps(screen: HTMLElement): void {
   let last: Tap | null = null;
