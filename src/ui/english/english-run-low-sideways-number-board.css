@@ -50,7 +50,7 @@
   }
   .english-panel--asking .english-run:has(.english-widget[data-kind="number-pictures"]) {
     gap: 2px;
-    padding: 4px 8px;
+    padding: 2px 8px;
   }
   .english-panel--asking
     .english-run
@@ -66,7 +66,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
-    gap: 4px 10px;
+    gap: 2px 10px;
   }
   .english-panel--asking
     .english-run
