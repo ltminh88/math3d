@@ -1,10 +1,10 @@
 /* The valley on a phone held sideways with Safari's bars (667x331, 693x320,
-   640x360, 812x325) and on the smallest sideways phone (568x320): a wrong
-   answer with a hint open still scrolled, on the smallest phone by hundreds of
-   pixels, where the words stood in a 76 px column. The panel takes some of the
-   board's width, the answer card is capped so the words keep a column of their
-   own, and the words stand closer; no text goes under 13 px and no button
-   under 44 px. */
+   640x360, 812x325, 874x352) and on the smallest sideways phone (568x320): a
+   wrong answer with a hint open still scrolled, on the smallest phone by
+   hundreds of pixels, where the words stood in a 76 px column. The panel takes
+   some of the board's width and the words stand closer; no text goes under
+   13 px and no button under 44 px. What stands where, and the columns, are in
+   valley-phone-landscape.css: four keys to a row need 200 px, six 288 px. */
 @media (max-height: 359px) and (max-width: 1000px), (max-height: 360px) and (max-width: 700px) {
   .level-layer .valley-panel.valley-panel {
     top: 44px;
@@ -13,9 +13,6 @@
     max-height: calc(100% - 48px);
     padding: 2px 10px;
     column-gap: 10px;
-    grid-template-columns: minmax(0, 1fr) 200px;
-    grid-template-rows: repeat(4, auto) minmax(min-content, 0.001fr) auto;
-    grid-template-areas: "title card" "story card" "tools card" "hint feedback" ". card" "next next";
     & :is(.valley-prompt, .question-intro) {
       margin-bottom: 2px;
       font-size: 15px;
@@ -52,11 +49,10 @@
       min-height: 44px;
     }
   }
+  /* Up to 700 px wide the panel starts at 208 px, two past the end of the round card. */
   .level-layer .valley-progress.valley-progress {
-    width: 152px;
-    max-width: 152px;
-    padding: 4px 8px;
-    font-size: 13px;
+    gap: 6px;
+    padding: 6px 8px;
   }
   .level-layer .valley-guide.valley-guide {
     top: 4px;
@@ -66,11 +62,23 @@
   }
 }
 
+/* From 701 px on six keys stand in a row and leave the words a column of 156 px. The remark goes
+   under both columns, where it needs one or two lines instead of four. */
+@media (max-height: 359px) and (min-width: 701px) and (max-width: 1000px) {
+  .level-layer .valley-panel.valley-panel {
+    grid-template-rows: repeat(3, auto) minmax(min-content, 0.001fr) auto auto;
+    grid-template-areas:
+      "title card" "story card" "tools card" "hint card"
+      "feedback feedback" "next next";
+  }
+}
+
 /* 568 px wide: the board gives up more, or the words stand in a column too
    narrow to read and the panel scrolls by hundreds of pixels. */
 @media (max-height: 360px) and (max-width: 600px) {
   .level-layer .valley-panel.valley-panel {
     top: 57px;
+    max-height: calc(100% - 61px);
     width: calc(100% - 164px - var(--notch-left) - var(--notch-right));
     grid-template-columns: minmax(0, 1fr) 208px;
     &
@@ -92,25 +100,32 @@
       line-height: 24px;
     }
   }
+  /* The round card in two rows, the words over the stones: in one row it reaches the panel. */
   .level-layer .valley-progress.valley-progress {
-    width: 104px;
     max-width: 104px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    & .valley-stones {
+      gap: 3px;
+    }
   }
   .level-layer:has(.valley-panel.valley-panel) .level-leave {
     max-width: 96px;
-    padding-inline: 6px;
+    gap: 4px;
+    padding-inline: 4px;
     font-size: 13px;
     line-height: 1.15;
   }
   .level-layer .valley-guide.valley-guide {
     left: calc(116px + var(--notch-left));
     width: calc(100% - 128px - var(--notch-left) - var(--notch-right));
+    line-height: 1.2;
   }
 }
 
 /* While the child taps on the board there is no answer card: the words already
    have the panel's whole width, and the stones need the room, so the panel
-   keeps the width it has on main at every frame. */
+   stays as narrow as on a phone without Safari's bars. */
 @media (max-height: 360px) and (max-width: 1000px) {
   .level-layer .valley-panel.valley-panel:has(> .valley-story:not([hidden])) {
     width: min(488px, calc(100% - 252px - var(--notch-left) - var(--notch-right)));
