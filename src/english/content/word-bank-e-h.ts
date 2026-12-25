@@ -1,6 +1,7 @@
 // Word bank, block E–H (Phase 2A, self-written): simple Pre-A1 words with a
 // short Vietnamese gloss and an emoji picture. Every word has a picture.
 import type { EnglishWord } from '../english-types';
+import { SVG_ELEVEN } from './number-key-pictures';
 import { SVG_CHILD_BACKPACK, SVG_HEART } from './svg-pictures';
 
 export const WORD_BANK_E_H: readonly EnglishWord[] = [
@@ -9,7 +10,7 @@ export const WORD_BANK_E_H: readonly EnglishWord[] = [
   { word: 'egg', gloss: 'quả trứng', picture: '🥚' },
   { word: 'eight', gloss: 'số tám', picture: '8️⃣' },
   { word: 'elephant', gloss: 'con voi', picture: '🐘' },
-  { word: 'eleven', gloss: 'số mười một', picture: '1️⃣1️⃣' },
+  { word: 'eleven', gloss: 'số mười một', picture: SVG_ELEVEN },
   { word: 'eye', gloss: 'mắt', picture: '👁️' },
   { word: 'ear', gloss: 'tai', picture: '👂' },
   { word: 'face', gloss: 'khuôn mặt', picture: '🙂' },

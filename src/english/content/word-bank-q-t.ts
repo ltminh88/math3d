@@ -1,6 +1,7 @@
 // Word bank, block Q–T (Phase 2A, self-written): simple Pre-A1 words with a
 // short Vietnamese gloss and an emoji picture. Every word has a picture.
 import type { EnglishWord } from '../english-types';
+import { SVG_TWELVE } from './number-key-pictures';
 import {
   SVG_QUACK,
   SVG_QUILT,
@@ -61,6 +62,6 @@ export const WORD_BANK_Q_T: readonly EnglishWord[] = [
   { word: 'tree', gloss: 'cây', picture: '🌳' },
   { word: 'triangle', gloss: 'hình tam giác', picture: SVG_TRIANGLE },
   { word: 'turtle', gloss: 'con rùa', picture: '🐢' },
-  { word: 'twelve', gloss: 'số mười hai', picture: '1️⃣2️⃣' },
+  { word: 'twelve', gloss: 'số mười hai', picture: SVG_TWELVE },
   { word: 'two', gloss: 'số hai', picture: '2️⃣' },
 ];
