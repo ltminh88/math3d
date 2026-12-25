@@ -10,6 +10,7 @@ import { skillTierOf } from '../learning/skill-tiers';
 import { ReasoningRoundFlow } from '../levels/shared/reasoning-round-flow';
 import type { ReasoningRoundPlan } from '../levels/shared/reasoning-round-slot';
 import { trr } from '../levels/shared/reasoning-round-strings';
+import { appendRewardPopOn } from '../levels/shared/reward-pop';
 import {
   dropHintOffer,
   plainWrongSentence,
@@ -127,11 +128,9 @@ export function mountSkillItem(
       // setting textContent wipes every child.
       const popText = dailyRewardPopText(outcome);
       if (popText !== null) {
-        const pop = document.createElement('b');
-        pop.className = 'reward-pop';
-        pop.textContent = popText;
-        nextButton.append(pop);
-        pop.addEventListener('animationend', () => pop.remove());
+        appendRewardPopOn(nextButton, (pop) => {
+          pop.textContent = popText;
+        });
       }
     }
     nextButton.focus({ preventScroll: true });
