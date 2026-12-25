@@ -65,8 +65,12 @@
   .level-layer .valley-panel .valley-next {
     margin-top: 4px;
   }
-  /* The round card in one row: wrapped onto two it stood 55 px tall at the board's lower left
-     and covered the bottom figures and the front length of the lower blocks. */
+}
+
+/* The round card in one row: wrapped onto two it stood 55 px tall at the board's lower left and
+   covered the bottom figures and the front length of the lower blocks. In a narrow upright window
+   it stands beside the leave button and wraps to keep clear of it. */
+@media (max-height: 520px) and (max-width: 1000px) and (orientation: landscape) {
   .level-layer .valley-progress.valley-progress {
     max-width: none;
     flex-wrap: nowrap;
