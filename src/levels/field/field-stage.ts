@@ -164,17 +164,18 @@ export function createFieldStage(lowPower: boolean): FieldStage {
         if (fits(mid)) far = mid;
         else near = mid;
       }
-      let away = far * zoomFactorValue;
-      place(target, away);
+      let fitted = far;
       if (plot && width <= 700 && view.bottom > 0 && labelRoom - top >= 40) {
         const labelEnds = (distance: number): number => {
           place(target, distance);
           const front = new Vector3(0, 0.2, box.max.z - 0.4).project(camera);
           return ((1 - front.y) / 2) * height + 50;
         };
-        away = distanceForEquationLabel(away, panelTop, labelEnds);
-        place(target, away);
+        fitted = distanceForEquationLabel(far, panelTop, labelEnds);
       }
+      // The child's zoom comes last, or stepping back for the label would undo it.
+      const away = fitted * zoomFactorValue;
+      place(target, away);
       // On a small phone the camera goes far away to get the whole plot between the cards. The
       // fog steps back with it, or the plot would lie in it.
       fog.near = Math.max(FOG.near, away + 10);
