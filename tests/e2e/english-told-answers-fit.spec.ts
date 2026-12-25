@@ -85,6 +85,16 @@ for (const lang of ['vi', 'en']) {
                 range.setEnd(n, (m.index ?? 0) + m[0].length);
                 const tops = new Set([...range.getClientRects()].map((b) => Math.round(b.top / 4)));
                 if (tops.size > 1) out.push(`${label} broken word "${m[0]}"`);
+                const box = range.getBoundingClientRect();
+                const btn = el.closest('button')?.getBoundingClientRect();
+                if (
+                  btn &&
+                  (box.top < btn.top - 2 ||
+                    box.bottom > btn.bottom + 2 ||
+                    box.left < btn.left - 1 ||
+                    box.right > btn.right + 1)
+                )
+                  out.push(`${label} word outside its button "${m[0]}"`);
               }
             }
             for (const b of run.querySelectorAll('button')) {

@@ -60,6 +60,16 @@
     display: flex;
     flex-direction: column;
   }
+  /* Sentence choices wrap to two lines; they keep their own height. */
+  .english-panel--asking
+    .english-run:has(.english-next:not([hidden]))
+    .english-run__item
+    .english-widget[data-kind="listen-choose-sentence"]
+    > .english-widget__body
+    > .english-choice-grid
+    > .english-choice {
+    height: auto;
+  }
   .english-panel--asking
     .english-run
     .english-run__item
