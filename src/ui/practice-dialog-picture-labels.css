@@ -26,10 +26,19 @@
   }
 }
 
+/* A small iPhone under Safari's bars: more than this and the dialog scrolls again. */
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 599px) {
+  #dialog-content:has(.daily-scene > .dialog-scene):has(.feedback:not(:empty)):has(
+    .daily-hint-area:not([hidden])
+  ) {
+    --picture-least: 17dvh;
+  }
+}
+
 @media (max-height: 430px) {
   #dialog-content:has(.daily-scene > .dialog-scene):has(.feedback:not(:empty)):has(
     .daily-hint-area:not([hidden])
   ) {
-    --picture-least: min(32.5dvh, var(--picture-height-per-width, 1) * 40vw);
+    --picture-least: 32.5dvh;
   }
 }

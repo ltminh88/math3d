@@ -86,9 +86,7 @@ export function shapeOutline(scene: GeoScene): ShapeOutline {
   return { corners: [], width: W, height: 200 };
 }
 
-/** Midpoint of side i pushed out along the side's own normal (where its label goes).
- * The push covers the label's half-width across a vertical side and its half-height
- * across a horizontal one, so the side never runs through the text. */
+/** Which way is out of the shape at side i, one unit long. */
 export function sideLabelNormal(outline: ShapeOutline, i: number): Pt {
   const c = outline.corners;
   const a = c[i] as Pt;
@@ -109,6 +107,9 @@ export function sideLabelNormal(outline: ShapeOutline, i: number): Pt {
   return [nx, ny];
 }
 
+/** Midpoint of side i pushed out along the side's own normal (where its label goes).
+ * The push covers the label's half-width across a vertical side and its half-height
+ * across a horizontal one, so the side never runs through the text. */
 export function sideLabelPoint(outline: ShapeOutline, i: number): Pt {
   const c = outline.corners;
   const a = c[i] as Pt;

@@ -81,7 +81,7 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
               ? 16
               : t.classList.contains('ws-dial-number') || t.classList.contains('ws-dial-unit')
                 ? 17
-                : t.classList.contains('ws-label--small')
+                : t.classList.contains('ws-label--small') || t.classList.contains('ws-label--ruler')
                   ? 14
                   : t.classList.contains('ds-label--small')
                     ? 12
@@ -198,7 +198,7 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
     for (const shape of shapes) {
       const cls = shape.getAttribute('class') ?? '';
       if (
-        /ws-side__hit|ws-closeup|ws-ticks|ws-ruler|ws-object|ws-floor|ws-cut|ds-table-head|ds-solid-|hand|ds-clock-(hour|minute)/.test(
+        /ws-side__hit|ws-closeup(?!-outline)|ws-ticks|ws-ruler|ws-object|ws-floor|ws-cut|ds-table-head|ds-solid-|hand|ds-clock-(hour|minute)/.test(
           cls,
         )
       )
@@ -246,11 +246,12 @@ export function measurePictureLabelsInPage(level: string): PictureLabelFaults {
           r.right <= box.right + 1 &&
           r.top >= box.top - 1 &&
           r.bottom <= box.bottom + 1;
+        // A digit fills its box only from a fifth below the top: the room over it is empty.
+        const top = r.top + (/^\d+$/.test(text) ? r.height / 5 : 1);
         return (
           !inside &&
           points.some(
-            (p) =>
-              p.x >= r.left + 1 && p.x <= r.right - 1 && p.y >= r.top + 1 && p.y <= r.bottom - 1,
+            (p) => p.x >= r.left + 1 && p.x <= r.right - 1 && p.y >= top && p.y <= r.bottom - 1,
           )
         );
       });

@@ -182,12 +182,13 @@ export function createThermometersView(
     for (let t = 0; t <= tMax; t += scene.minorStep)
       d += `M${cx + 10},${y(t)}h${t % 10 === 0 ? 12 : 6}`;
     svg.append(svgEl('path', { d, class: 'ws-ticks ws-ticks--thin' }));
-    const column = `--col:${i};--cols:${n}`;
     for (let t = 0; t <= tMax; t += 10)
       svg.append(
-        label([cx - 14, y(t)], String(t), 'ws-label ws-label--small ws-temp-number', 'end', column),
+        label([cx - 14, y(t)], String(t), 'ws-label ws-label--small ws-temp-number', 'end'),
       );
-    svg.append(label([cx, 255], r.label, 'ws-label ws-place-label', 'middle', column));
+    // Names of places part from their neighbours as they grow; "A" and "B" stay under their tubes.
+    const apart = r.label.length > 1 ? `--from-middle:${i - (n - 1) / 2}` : undefined;
+    svg.append(label([cx, 255], r.label, 'ws-label ws-place-label', 'middle', apart));
   });
   svg.append(label([width - 16, top], '°C', 'ws-label ws-label--small ws-unit-label'));
   return wrap('workshop-thermometers', svg);
