@@ -1,5 +1,5 @@
 // Extra-kind generators (pure): the workbook's case-pair,
-// spell-letters and true-false built from the stage's own words, for CEC
+// spell-letters and true-false built from the skill's own words, for CEC
 // and LOOK "Từ mới". The workbook generators keep their own pools; these
 // only run when the planner lent the kind (`variant.extraKind`).
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
@@ -59,7 +59,7 @@ function extraCasePairItem(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng)
 }
 
 function extraSpellItem(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): EnglishItem {
-  const pool = extraSpellWords(unit);
+  const pool = extraSpellWords(bookOf(unit), skillId, unit);
   if (pool.length === 0) throw new Error(`spell: no 3–5 letter word for stage ${unit.stage}`);
   const { word, picture } = pick(rng, pool);
   const extra = rng() < 0.5 ? extraLetterFor(word, rng) : null;
@@ -74,8 +74,8 @@ function extraSpellItem(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): E
 }
 
 function extraTrueFalseItem(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): EnglishItem {
-  const objects = extraTrueFalseObjects(bookOf(unit), unit);
-  const colors = extraTrueFalseColors(unit);
+  const objects = extraTrueFalseObjects(bookOf(unit), skillId, unit);
+  const colors = extraTrueFalseColors(bookOf(unit), skillId, unit);
   const pair = trueFalsePair(rng, objects, objects, undefined, {
     colors,
     alike: (a, b) => {
@@ -96,7 +96,7 @@ function extraTrueFalseItem(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng
   };
 }
 
-/** Build one lent-kind item from the stage's own words. */
+/** Build one lent-kind item from the skill's own words. */
 export function extraKindItem(
   extraKind: ExtraKind,
   skillId: EnglishSkillId,
