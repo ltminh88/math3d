@@ -46,6 +46,7 @@ export declare function planClips(
   prefix?: string,
   reuse?: ReuseSource,
 ): PlannedClip[];
+export declare function clipsToRecord(plan: readonly PlannedClip[]): PlannedClip[];
 export declare function emitAudioMap(
   entries: readonly { text: string; url: string }[],
   book?: 'cec' | 'look' | 'look-sentences',
