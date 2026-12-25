@@ -28,6 +28,14 @@
   the panel, with the fourth hint open too.
 - In the city a floor stays high enough to tap on a narrow phone.
 
+## 2026-12-25 — A double tap on a wrong answer is one miss
+
+- An eager finger often taps twice. On a wrong answer that counted as two misses, and after the
+  third the game tells the answer: two double taps were enough. The second tap counts for nothing
+  now on the English boards, on the question cards and on the stones of the Valley.
+- The button that checks the pictures of a first sound rests after a wrong check until the child
+  picks other pictures, as on the other boards.
+
 ## 2026-12-25 — Smaller corrections
 
 - The challenge rounds lay their number keys six to a row on an upright iPad, and four short
