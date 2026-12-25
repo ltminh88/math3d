@@ -12,6 +12,11 @@
 - On a phone held sideways the button that checks a sentence or a word put in order stands beside
   the listen button. It lay below the tiles, out of sight for long ones.
 - On the smallest iPhone held upright the workshop no longer scrolls with a hint open.
+- In the last challenge of the field the zoom buttons lay on VLM's card on phones up to 331 px
+  high, and the last keys of the number pad ran out of the panel on the smallest one. They stand
+  apart now.
+- Held sideways, an iPhone made the words of a question about half as large again as they should be.
+  They keep their size now, and so do the buttons on iPhones that still run iOS 18.3 or older.
 
 ## 2026-12-25 — Answers fill their row and stay inside their buttons
 
@@ -19,7 +24,7 @@
   row or two and two, on upright phones and on computers. Only whole sentences have a line each,
   and so do the long answers of the garden on an upright phone.
 - On an iPad held sideways a number read out in words ran up to 67 px past the panel of the number
-  fort. It takes two lines there now.
+  fort. It takes two lines there now, beside a short answer too.
 - Long words stay whole: "firefighter" and "swimming" broke in the buttons of a small phone.
 
 ## 2026-12-25 — The Valley, the field and the city on small phones
@@ -35,7 +40,7 @@
 
 - An eager finger often taps twice. On a wrong answer that counted as two misses, and after the
   third the game tells the answer: two double taps were enough. The second tap counts for nothing
-  now on the English boards, on the question cards and on the stones of the Valley.
+  now on the English boards, on the question cards and on the stones and shapes of the Valley.
 - The button that checks the pictures of a first sound rests after a wrong check until the child
   picks other pictures, as on the other boards.
 
