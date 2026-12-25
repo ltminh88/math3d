@@ -1,4 +1,4 @@
-/* iPad frames: the question panel stands in two columns — picture and hint on the left,
+/* iPads, Android tablets and the low windows of computers: the question panel stands in two columns — picture and hint on the left,
    the step card on the right — instead of one 400 px column that scrolled up to 301 px
    (place value at 744x1133, choose-all at 1194x834). The remark stands beside the hint
    button, in the row that is always there: a row of its own made the panel, which is docked
@@ -7,7 +7,7 @@
    (things to count, number lines, a clock to set) have a layout of their own in
    level-panels-ipad-cards.css. Column sums with their live picture, the tile board and
    the pick-the-notes question keep their own layouts. Phone frames are untouched. */
-@media (orientation: landscape) and (min-width: 1000px) and (min-height: 620px) and (
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
     max-height: 829px
   ),
   (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
@@ -107,7 +107,7 @@
 }
 
 /* A question without a picture has one column, and the remark beside the hint button there too. */
-@media (orientation: landscape) and (min-width: 1000px) and (min-height: 620px),
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px),
   (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
   .level-layer
     :is(

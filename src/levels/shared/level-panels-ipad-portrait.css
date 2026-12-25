@@ -38,7 +38,7 @@
     display: block;
   }
 }
-@media (orientation: landscape) and (min-width: 1000px) and (min-height: 620px) and (
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
     max-height: 829px
   ),
   (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
@@ -76,7 +76,7 @@
 /* On small iPads held sideways, with Safari's bars, the field's panel stands at the right and
    gets that height from its gaps and from keys as high as on a phone, the same in every state, so
    that nothing moves under a finger. */
-@media (orientation: landscape) and (min-width: 1000px) and (min-height: 620px) and (
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
     max-height: 699px
   ) {
   .level-layer .field-panel {

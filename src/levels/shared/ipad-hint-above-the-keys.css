@@ -5,7 +5,7 @@
    a whole row of keys, under a finger that was about to tap again. */
 
 /* Column sums, iPad sideways: the sum at the left with the hint under it, the keys at the right. */
-@media (orientation: landscape) and (min-width: 1000px) and (min-height: 620px) and (
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
     max-height: 829px
   ) {
   .level-layer .garden-panel.garden-panel:has(> .garden-scene[data-keeps-answers]),
@@ -67,7 +67,7 @@
   }
 }
 
-@media (orientation: landscape) and (min-width: 1000px) and (min-height: 620px),
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px),
   (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
   :is(
     .garden-panel:has(> .garden-scene[data-keeps-answers]),
@@ -99,7 +99,7 @@
 
 /* Notes and tiles: the board at the left, and at its right the hint above the keys. The room the
    board needs over the card goes to the hint's row, so the keys keep to the bottom. */
-@media (orientation: landscape) and (min-width: 1000px) and (min-height: 620px),
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px),
   (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
   .level-layer .market-panel.market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) {
     grid-template-columns: minmax(240px, 320px) max-content minmax(0, 1fr);
@@ -142,7 +142,7 @@
 }
 
 /* The remark, beside the hint button: that row is always there. */
-@media (orientation: landscape) and (min-width: 1000px) and (min-height: 620px),
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px),
   (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
   .level-layer
     :is(

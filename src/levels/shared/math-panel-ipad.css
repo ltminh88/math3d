@@ -20,6 +20,14 @@
   }
 }
 
+/* Wider, and as low as a laptop's window under all its bars: a clock of 300 px pushed the end of a
+   hint out by up to 29 px. */
+@media (min-width: 1190px) and (max-height: 639px) {
+  .level-layer .market-scene svg {
+    max-height: 250px;
+  }
+}
+
 /* The 744x1133 mini in portrait: the workshop panel docks at the bottom capped
    at 62% of the height and the uncapped ladder picture (269 px) pushed the
    hint and wrong states past it. Cap the picture on narrow tall portrait
