@@ -1,5 +1,18 @@
 # Project changelog
 
+## 2026-12-26 — Small print that can be read, and a world that stays put
+
+- On the smallest iPhone held upright the words over the columns of thousands, hundreds, tens and
+  ones were 6 px high. The picture is lower now, its blocks lie flat like bricks, and the words are
+  9 px high. The name of the thing beside a ruler stands next to a short bar instead of shrinking
+  to fit into it, and the numbers of the close-up stand clear of its ticks.
+- "Xong" and the tick key can be read before they can be pressed: white letters on a deeper green.
+- A question that ends in "thay cho dấu ?" keeps its last two words together. The question mark
+  used to stand alone on the last line.
+- The signs of the world hang over the edge of the screen while the child walks past them, and the
+  whole screen could slide up with them by 60 to 85 px, away from under the finger. It stays where
+  it is now.
+
 ## 2026-12-26 — On an iPad the answers stay where they are
 
 - In the five levels that ask on a card (garden, number fort, market, workshop, cave) opening a hint
