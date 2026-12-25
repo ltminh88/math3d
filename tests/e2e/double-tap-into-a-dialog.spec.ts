@@ -1,8 +1,8 @@
 // A double tap on a button that opens a dialog or another screen counts
-// once: the second tap must not press whatever button has just appeared
-// under the finger. The two taps go through CDP 90 ms apart with no await
-// between them. A click that reaches the document in the bubble phase is
-// one the game counted; a held tap is stopped on the way down.
+// once: the second tap must not press whatever button, or place on the map,
+// has just appeared under the finger. The two taps go through CDP 90 ms apart
+// with no await between them. A click that reaches the document in the bubble
+// phase is one the game counted; a held tap is stopped on the way down.
 import { type Page, test } from '@playwright/test';
 import { answerRight, islandTotal, nextRound } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
@@ -22,40 +22,73 @@ const FRAMES = [
 
 let touchId = 0;
 
+/** What the finger has pressed since `watchCounted`: every click, and those the game counted. */
+type Watched = Window & { __clicks: number; __counted: string[] };
+
 async function watchCounted(page: Page): Promise<void> {
   await page.evaluate(() => {
-    const seen: string[] = [];
-    (window as unknown as { __counted: string[] }).__counted = seen;
+    const watched = window as unknown as Watched;
+    watched.__clicks = 0;
+    watched.__counted = [];
+    document.addEventListener('click', (event) => (watched.__clicks += event.detail && 1), true);
     document.addEventListener('click', (event) => {
       if (!event.detail) return;
-      const button = (event.target as Element).closest?.('button');
-      if (!button) return;
+      const pressed = (event.target as Element).closest?.('button, #map-canvas');
+      if (!pressed) return;
       const name =
-        button.id || `${button.className} "${(button.textContent ?? '').trim().slice(0, 24)}"`;
-      seen.push(name);
+        pressed.id || `${pressed.className} "${(pressed.textContent ?? '').trim().slice(0, 24)}"`;
+      watched.__counted.push(name);
     });
   });
 }
 
-/** Double-tap the middle of `selector`; return the buttons the game counted. */
-async function doubleTap(page: Page, selector: string): Promise<string[] | null> {
+/**
+ * Where the finger comes down: `below` the middle (px), or at the button's `edge`, the last place to
+ * the right that is still on it, for a button takes taps a little outside of what is drawn. And how
+ * far down the second tap slips.
+ */
+type Finger = { below?: number; edge?: boolean; slip?: number };
+
+/** Double-tap `selector`; return what the game counted. */
+async function doubleTap(
+  page: Page,
+  selector: string,
+  { below = 0, edge = false, slip = 0 }: Finger = {},
+): Promise<string[] | null> {
   const target = page.locator(selector).first();
   if (!(await target.isVisible().catch(() => false))) return null;
   await page.waitForTimeout(700);
+  // On a slow machine a screen may still be opening: wait until its button stands still.
+  await target.tap({ trial: true });
   const box = await target.boundingBox();
   if (!box) return null;
   await page.evaluate(() => {
-    (window as unknown as { __counted: string[] }).__counted.length = 0;
+    const watched = window as unknown as Watched;
+    watched.__clicks = 0;
+    watched.__counted.length = 0;
   });
-  const point = { x: box.x + box.width / 2, y: box.y + box.height / 2, id: ++touchId };
+  const y = box.y + box.height / 2 + below;
+  const x = await target.evaluate(
+    (button, [middle, y, atEdge]) => {
+      let x = middle;
+      const takes = (x: number) => button.contains(document.elementFromPoint(x, y));
+      while (atEdge && takes(x + 1)) x++;
+      return atEdge ? Math.floor(x) - 1 : x; // The browser rounds the place of a touch.
+    },
+    [box.x + box.width / 2, y, edge] as const,
+  );
+  const id = ++touchId;
   const cdp = await page.context().newCDPSession(page);
   const base = await page.evaluate(() => (performance.timeOrigin + performance.now()) / 1000);
   const sends: Promise<unknown>[] = [];
-  for (const at of [base, base + 0.09]) {
+  for (const [at, down] of [
+    [base, 0],
+    [base + 0.09, slip],
+  ] as const) {
     sends.push(
       cdp.send('Input.dispatchTouchEvent', {
         type: 'touchStart',
-        touchPoints: [point],
+        touchPoints: [{ x, y: y + down, id }],
         timestamp: at,
       }),
     );
@@ -68,8 +101,15 @@ async function doubleTap(page: Page, selector: string): Promise<string[] | null>
     );
   }
   await Promise.all(sends);
-  await page.waitForTimeout(450);
-  return page.evaluate(() => (window as unknown as { __counted: string[] }).__counted);
+  // Both clicks have come, however slow the machine is.
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as Watched).__clicks), {
+      message: `the clicks of two taps on ${selector}`,
+      timeout: 20_000,
+    })
+    .toBe(2);
+  await page.waitForTimeout(200);
+  return page.evaluate(() => (window as unknown as Watched).__counted);
 }
 
 async function closeDialog(page: Page): Promise<void> {
@@ -166,16 +206,35 @@ for (const frame of FRAMES)
 test('a double tap on a child in "who is playing?" presses nothing behind the card', async ({
   page,
 }) => {
+  for (const frame of FRAMES)
+    for (const card of ['.profile-card >> nth=0', '.profile-card >> nth=1']) {
+      await page.setViewportSize(frame);
+      await page.goto('/');
+      await waitForStoreBoot(page, { keepPicker: true });
+      await watchCounted(page);
+      await expect(page.locator(card)).toBeVisible();
+      const counted = await doubleTap(page, card);
+      // The card itself takes one tap, while the child's game is being fetched.
+      expect([...new Set(counted)], `${card} at ${frame.width}x${frame.height}`).toHaveLength(1);
+    }
+});
+
+test('a double tap beside the cross that closes the map presses nothing behind it', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await waitForStoreBoot(page);
+  await page.waitForFunction(() => '__game' in window);
+  await page.locator('#play').tap();
+  await expect(page.locator('body')).toHaveClass(/playing/);
+  await watchCounted(page);
   for (const frame of FRAMES) {
     await page.setViewportSize(frame);
-    await page.goto('/');
-    await waitForStoreBoot(page, { keepPicker: true });
-    await watchCounted(page);
-    for (const card of ['.profile-card >> nth=0', '.profile-card >> nth=1'])
-      if (await page.locator(card).isVisible()) {
-        const counted = await doubleTap(page, card);
-        expect(counted, `${card} at ${frame.width}x${frame.height}`).toHaveLength(1);
-      }
+    await page.locator('#open-map, #minimap').locator('visible=true').first().tap();
+    await expect(page.locator('#close-map')).toBeVisible();
+    const counted = await doubleTap(page, '#close-map', { edge: true });
+    expect(counted, `at ${frame.width}x${frame.height}`).toEqual(['close-map']);
+    await expect(page.locator('#world-map')).toBeHidden();
   }
 });
 
@@ -192,8 +251,9 @@ test('a double tap on the cross that leaves a level does not load the page again
     await page.setViewportSize(frame);
     await page.evaluate(() => window.__game?.enterLevel('garden'));
     await expect(page.locator('.level-leave')).toBeVisible();
-    // The game's logo, a link to the start page, comes up under the cross.
-    await doubleTap(page, '.level-leave svg');
+    // The game's logo, a link to the start page, comes up under the cross, and is higher: a finger
+    // that slips off the lower edge of the button is on the logo, too.
+    await doubleTap(page, '.level-leave svg', { below: 19, slip: 5 });
     await expect.poll(() => page.evaluate(() => window.__game?.levelRunning())).toBe(false);
     expect(
       await page.evaluate(() => '__counted' in window),
