@@ -21,6 +21,8 @@ import './english-run-low-sideways-color.css';
 import './english-run-low-sideways-number-pictures.css';
 import './english-run-low-sideways-number-board.css';
 import './english-run-low-sideways-cue-row.css';
+import './english-check-beside-the-listen-button.css';
+import './english-run-beside-a-notch.css';
 import './english-letters-on-small-phones.css';
 import './read-answer-picture-fill-compact.css';
 import './read-answer-low-sideways.css';
