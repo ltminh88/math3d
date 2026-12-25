@@ -8,13 +8,9 @@
 // item, "Phụ huynh" unlocks the book pack, `signal` aborts mid-run.
 // Skill pools: `english-run-skills.ts`; port/result types:
 // `english-run-types.ts`; round: `english-run-round.ts`; shell:
-// `english-run-widgets.ts`; speech: `english-run-speech.ts`.
-// The widget CSS lives here (not only in the daily adapter) — else the
-// island run renders the bank/slots unstyled, sentence tiles one per row.
-import './english-widgets.css';
-import './english-run-phone-landscape.css';
-import './english-low-portrait.css';
-import './read-answer-picture-fill-compact.css';
+// `english-run-widgets.ts`; speech: `english-run-speech.ts`; sheets:
+// `english-run-styles.ts`.
+import './english-run-styles';
 import { createItemPlanner, type PlannedRound } from '../../english/engine/item-planner';
 import { plannerForUnit } from '../../english/engine/scripted-planner';
 import type { EnglishUnit } from '../../english/english-types';

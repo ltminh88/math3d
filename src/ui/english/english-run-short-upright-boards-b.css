@@ -1,0 +1,119 @@
+/* Short upright phone frames (375x553 with the Safari bar): cue
+   and listen share one row, chrome tightens, boards that cut buttons
+   off sit at touch floors. Cue, listen, question, picture and
+   answers stay in sight asking, with hints and after a wrong try;
+   solved may drop cue, listen and check, keeping the correct answer
+   and gloss. Other board kinds. */
+@media (max-height: 699px) and (orientation: portrait) {
+  .english-panel--asking .english-sb-slots {
+    min-height: 44px;
+    padding: 4px;
+    gap: 6px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="sentence-builder"]
+    .english-sb-slots {
+    min-height: 44px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="sentence-builder"] {
+    gap: 3px;
+  }
+  .english-panel--asking .english-run .english-widget .english-check.english-cp-check {
+    min-height: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="word-search"]
+    .english-choice {
+    min-height: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="case-pair"]
+    .english-gloss {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="word-search"]
+    .english-gloss {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+}
+@media (max-height: 600px) and (orientation: portrait) {
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="case-pair"]
+    .english-choice {
+    min-height: 44px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="case-pair"]
+    .english-cp-option {
+    min-height: 48px;
+    height: 48px;
+    padding: 2px;
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="case-pair"]
+    .english-cp-big {
+    font-size: 28px;
+    line-height: 1.1;
+  }
+}
+@media (max-height: 699px) and (orientation: portrait) {
+  .english-panel--asking .english-widget[data-kind="case-pair"] .english-cp-big {
+    font-size: 44px;
+  }
+  .english-panel--asking .english-widget[data-kind="case-pair"] .english-cp-option {
+    min-height: 56px;
+  }
+  .english-panel--asking .english-widget[data-kind="value-check"] .english-vc-scene {
+    min-height: 72px;
+  }
+  .english-panel--asking .english-widget[data-kind="value-check"] .english-vc-sentence {
+    font-size: 18px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="case-pair"] .english-cp-big {
+    font-size: 32px;
+    line-height: 1.1;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="case-pair"] .english-cp-option {
+    min-height: 44px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="word-search"] .english-ws-cell {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="word-search"] .english-ws-grid {
+    grid-template-columns: repeat(var(--ws-size), 44px);
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="word-search"] .english-ws-word {
+    font-size: 13px;
+    padding: 2px 6px;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="word-search"] .english-ws-words {
+    gap: 2px;
+    margin-bottom: 0;
+  }
+  .english-panel--asking .english-run .english-widget[data-kind="word-search"] .english-gloss {
+    font-size: 13px;
+    line-height: 1.15;
+  }
+}
+@media (min-height: 601px) and (max-height: 699px) and (orientation: portrait) {
+  .english-panel--asking .english-run .english-widget[data-kind="case-pair"] .english-cp-option {
+    min-height: 64px;
+  }
+}

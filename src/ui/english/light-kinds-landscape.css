@@ -121,7 +121,7 @@
   }
 
   .english-panel--asking .english-pair-columns--sentences .english-pair-word {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.15;
   }
 
@@ -139,7 +139,7 @@
   }
 
   .english-panel--asking .english-widget[data-kind="match-pairs"] .english-gloss__line {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.2;
   }
 
