@@ -2,7 +2,7 @@
 // Safari shows its bars, and held upright. In every round of all six stages and every state of a
 // round the panel leaves the larger part of the screen to the scene the question is about, nothing
 // of that scene hides under it, its own parts keep clear of each other, and the answers stay where
-// they are when a remark about one of them comes.
+// they are when a remark about one of them comes, upright also when a hint opens.
 import { type Page, test } from '@playwright/test';
 import { startPlaying } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
@@ -14,7 +14,7 @@ test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'tablet-portrait', 'the frames are set by the test itself');
 });
 
-/** The lowest iPads of each way of holding it, sideways also the widest; English on the narrowest. */
+/** The lowest iPads of each way of holding it and the widest; English on the narrowest. */
 const RUNS: Array<{ lang: 'vi' | 'en'; held: string; frames: Array<[number, number]> }> = [
   {
     lang: 'vi',
@@ -30,6 +30,7 @@ const RUNS: Array<{ lang: 'vi' | 'en'; held: string; frames: Array<[number, numb
     frames: [
       [744, 1058],
       [768, 950],
+      [1024, 1292],
     ],
   },
   {
@@ -146,10 +147,14 @@ for (const level of ['forest', 'tower', 'city'])
       const at = ({ frame, label, state }: PlainRecord) => `${frame} ${label} ${state}`;
       const wrong = states.flatMap((s) => faultsOf(s).map((fault) => `${at(s)}: ${fault}`));
       expect(wrong.slice(0, 20), `${wrong.length} faults`).toEqual([]);
-      // Three hints are open; now a wrong answer brings its remark.
+      // Three hints are open when a wrong answer brings its remark.
+      const staysPut = ({ frame, state }: PlainRecord) => {
+        const [width = 0, height = 0] = frame.split('x').map(Number);
+        return state === 'wrong-hint' || (height > width && /^hint\d$/.test(state));
+      };
       const slid = states.flatMap((s, i) => {
         const before = states[i - 1];
-        if (s.state !== 'wrong-hint' || !before) return [];
+        if (!staysPut(s) || !before) return [];
         const from = (JSON.parse(before.sample) as Look).answer;
         const to = (JSON.parse(s.sample) as Look).answer;
         return Math.abs(to - from) > 2 ? [`${at(s)}: the answers move from ${from} to ${to}`] : [];

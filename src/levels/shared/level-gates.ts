@@ -59,6 +59,7 @@ import './level-panels-ipad-cards.css';
 import './level-panels-ipad-full.css';
 import './level-panels-ipad-answers.css';
 import './fact-level-panels-ipad.css';
+import './fact-level-panels-ipad-portrait.css';
 import '../../styles/picture-labels-workshop.css';
 import '../../styles/picture-labels-scenes.css';
 

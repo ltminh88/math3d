@@ -2,13 +2,13 @@
    Safari shows its bars, and held upright. What such a panel takes in height it takes from the
    scene that the question is about, so it has few rows and none of them stands empty: the remark
    about an answer has its place beside the hint button, where it moves nothing when it comes, and
-   only a hint the child asks for opens a row of its own. Taller iPads held sideways keep the panel
-   as a column at the right, and a screen of 1250 px and more is a computer. The city's class stands
-   twice to outrank the city's own sheets, which load later. */
+   only a hint the child asks for opens a row of its own. Taller iPads held sideways, the 13-inch one
+   with them, keep the panel as a column at the right. The city's class stands twice to outrank the
+   city's own sheets, which load later. The upright rows are in fact-level-panels-ipad-portrait.css. */
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
     min-height: 620px
   ) and (max-height: 799px),
-  (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 901px) {
+  (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 901px) {
   .level-layer :is(.forest-panel, .tower-panel, .city-panel.city-panel[data-kind]) {
     display: grid;
     & > * {
@@ -118,76 +118,5 @@
       "prompt input input"
       "sum input input"
       "sum remark next";
-  }
-}
-
-/* Upright: one thing under the other over the whole width, with large keys and answers. */
-@media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (min-height: 901px) {
-  .level-layer :is(.forest-panel, .tower-panel, .city-panel.city-panel[data-kind]) {
-    top: auto;
-    left: 12px;
-    right: 12px;
-    bottom: max(12px, env(safe-area-inset-bottom));
-    width: auto;
-    max-height: calc(100% - 176px);
-    padding: 14px 18px;
-    grid-template-columns: max-content minmax(0, 1fr);
-    grid-template-areas:
-      "prompt prompt"
-      "sum sum"
-      "input input"
-      "tools remark";
-    gap: 10px 16px;
-    & > .hint-area {
-      grid-row: 5;
-    }
-    & > :is(.forest-keys, .tower-keys, .city-keys) {
-      grid-row: 6;
-    }
-    & > .question-intro {
-      font-size: 18px;
-    }
-    & > :is(.feedback, .hint-area),
-    & > .hint-area > * {
-      font-size: 16px;
-    }
-    & :is(.forest-equation, .tower-equation, .tower-claim, .city-equation) {
-      font-size: 40px;
-    }
-    & .kit-pad {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-    & > .city-choices {
-      grid-template-columns: none;
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(0, 1fr);
-      & .answer {
-        min-height: 72px;
-        white-space: nowrap;
-      }
-    }
-  }
-  .level-layer :is(.forest-panel, .tower-panel, .city-panel.city-panel[data-kind]).answered {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      "prompt prompt"
-      "sum sum"
-      "input input"
-      "remark next";
-  }
-  /* The guide has no panel beside it any more; the tower's stops before the card with the floors. */
-  .level-layer :is(.forest-guide, .city-guide, .tower-guide) {
-    top: calc(max(16px, env(safe-area-inset-top)) + 60px);
-    left: 16px;
-    transform: none;
-    width: calc(100% - 32px);
-  }
-  .level-layer .tower-guide {
-    width: calc(100% - 174px);
-  }
-  .level-layer .tower-progress {
-    top: max(16px, env(safe-area-inset-top));
-    bottom: auto;
-    padding: 10px 14px;
   }
 }

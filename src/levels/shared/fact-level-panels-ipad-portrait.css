@@ -1,0 +1,83 @@
+/* The forest, the tower and the city on an iPad held upright: one thing under the other over the
+   whole width, with large keys and answers. The parts have their places in
+   fact-level-panels-ipad.css. */
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (
+    min-height: 901px
+  ) {
+  .level-layer :is(.forest-panel, .tower-panel, .city-panel.city-panel[data-kind]) {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto;
+    max-height: calc(100% - 176px);
+    padding: 14px 18px;
+    grid-template-columns: max-content minmax(0, 1fr);
+    /* The hint opens over the keys, which then stay where they are: the panel stands on the
+       bottom of the screen and grows upwards. Margins, not a gap: the row of a closed hint would
+       still cost one. */
+    grid-template-areas:
+      "prompt prompt"
+      "sum sum"
+      "hint hint"
+      "input input"
+      "tools remark";
+    gap: 0 16px;
+    & > * {
+      margin-top: 10px;
+    }
+    & > .hint-area {
+      grid-area: hint;
+    }
+    & > :is(.forest-keys, .tower-keys, .city-keys) {
+      grid-row: 6;
+    }
+    & > .question-intro {
+      margin-top: 0;
+      font-size: 18px;
+    }
+    & > :is(.feedback, .hint-area),
+    & > .hint-area > * {
+      font-size: 16px;
+    }
+    & :is(.forest-equation, .tower-equation, .tower-claim, .city-equation) {
+      font-size: 40px;
+    }
+    & .kit-pad {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    & > .city-choices {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      & .answer {
+        min-height: 72px;
+        white-space: nowrap;
+      }
+    }
+  }
+  .level-layer :is(.forest-panel, .tower-panel, .city-panel.city-panel[data-kind]).answered {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "prompt prompt"
+      "sum sum"
+      "hint hint"
+      "input input"
+      "remark next";
+  }
+  /* The guide has no panel beside it any more; the tower's stops before the card with the floors. */
+  .level-layer :is(.forest-guide, .city-guide, .tower-guide) {
+    top: calc(max(16px, env(safe-area-inset-top)) + 60px);
+    left: 16px;
+    transform: none;
+    width: calc(100% - 32px);
+  }
+  .level-layer .tower-guide {
+    width: calc(100% - 174px);
+  }
+  .level-layer .tower-progress {
+    top: max(16px, env(safe-area-inset-top));
+    bottom: auto;
+    padding: 10px 14px;
+  }
+}
