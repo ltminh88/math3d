@@ -155,3 +155,38 @@
     min-height: 44px;
   }
 }
+
+/* Wide but low (a small Android tablet in Chrome, 1007x601; a 10-inch one, 1280x660): the
+   longest word question with a hint open scrolled by 73 and 14 px. Words and the pad display
+   give the room back; keys keep their size. English has its own sheet. */
+@media (min-width: 701px) and (min-height: 521px) and (max-height: 700px) {
+  #dialog:has(> #dialog-content > .daily-steps):not(:has(.english-widget)) {
+    padding-block: 10px;
+  }
+  #dialog-content:has(> .daily-steps):not(:has(.english-widget)) {
+    & :is(.kit-step-card__story, .kit-step__prompt) {
+      font-size: 16px;
+      line-height: 1.25;
+      padding-right: 52px;
+    }
+    & .kit-step-card .kit-pad__display {
+      min-height: 36px;
+      font-size: 22px;
+    }
+    & > .daily-hint-area {
+      font-size: 14px;
+      line-height: 1.25;
+    }
+    & > #dialog-title {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    & .kit-step--done {
+      font-size: 14px;
+      line-height: 1.25;
+    }
+    & > :is(.daily-hint-area, .feedback, .daily-footer) {
+      margin-block: 4px;
+    }
+  }
+}

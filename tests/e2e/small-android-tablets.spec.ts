@@ -69,3 +69,42 @@ test('small Android tablets: skill levels fit without scrolling', async ({ page 
   }
   expect(failures).toEqual([]);
 });
+
+// Just above the phone layout: at 560 px of height the wide two-column
+// layout takes over, and a hint open must still fit (it scrolled by up
+// to 48 px when the phone layout stopped at 559).
+test('small Android tablets: hints fit at 1007x560', async ({ page }, info) => {
+  test.skip(info.project.name !== 'tablet-portrait', 'frames are resized inside the test');
+  await page.addInitScript(() => {
+    localStorage.setItem('math3d.settings', JSON.stringify({ lang: 'vi' }));
+  });
+  await page.setViewportSize({ width: 1007, height: 560 });
+  await page.goto('/');
+  await waitForStoreBoot(page, { timeout: 120_000 });
+  await page.waitForFunction(() => '__game' in window);
+  await page.locator('#play').click();
+  await expect(page.locator('body')).toHaveClass(/playing/);
+  await page.evaluate(
+    (done) => window.__game?.seedProgress({ bridgeComplete: true, completedLevels: done }),
+    [...LEVELS, 'field', 'forest', 'city', 'tower'],
+  );
+  const failures: string[] = [];
+  for (const level of LEVELS) {
+    await enter(page, level);
+    const records = await page.evaluate(sweepSkillLevelInPage, {
+      level,
+      tiers: [1, 2, 3],
+      seeds: [1],
+      measureSource: measurePanelInPage.toString(),
+    });
+    const worst = records.reduce((a, r) => (r.scrollY > a.scrollY ? r : a), records[0]!);
+    console.log(
+      `${level} 1007x560: ${records.length} states scroll=${worst.scrollY} (${worst.label} ${worst.state})`,
+    );
+    if (worst.scrollY > 1)
+      failures.push(`${level} 1007x560 scrolls ${worst.scrollY} (${worst.label} ${worst.state})`);
+    await page.locator('.level-leave').click();
+    await expect.poll(() => page.evaluate(() => window.__game?.levelRunning())).toBe(false);
+  }
+  expect(failures).toEqual([]);
+});
