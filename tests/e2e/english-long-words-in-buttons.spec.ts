@@ -214,7 +214,6 @@ test('long words stay whole in english buttons on phones', async ({ page }, test
     }
     await page.evaluate(() => window.__game?.island.abort());
   }
-  console.log(failures.join('\n'));
   expect(errors).toEqual([]);
   expect(failures).toEqual([]);
 });

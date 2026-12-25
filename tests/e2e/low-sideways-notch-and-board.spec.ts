@@ -66,10 +66,11 @@ function faults(width: number, found: Record<string, Box | null>): string[] {
   return wrong;
 }
 
+/** By how much the panel scrolls, down or sideways. */
 const scrollOf = (page: Page, selector: string) =>
   page.evaluate((sel) => {
     const el = document.querySelector(sel) as HTMLElement;
-    return { y: el.scrollHeight - el.clientHeight, x: el.scrollWidth - el.clientWidth };
+    return Math.max(el.scrollHeight - el.clientHeight, el.scrollWidth - el.clientWidth);
   }, selector);
 
 test('garden and valley panels stand clear of the left column on a notched phone', async ({
@@ -95,9 +96,9 @@ test('garden and valley panels stand clear of the left column on a notched phone
         zoom: '.level-zoom',
         leave: '.level-leave',
       });
-      const scroll = await scrollOf(page, `.${level}-panel`);
-      console.log(`notch ${level} ${width}x${height} scroll ${scroll.y}/${scroll.x}`);
-      expect(faults(width, found), `${level} at ${width}x${height} with a notch`).toEqual([]);
+      const at = `${level} at ${width}x${height} with a notch`;
+      expect(faults(width, found), at).toEqual([]);
+      expect(await scrollOf(page, `.${level}-panel`), `${at} scrolls`).toBeLessThanOrEqual(1);
     }
     await page.locator('.level-leave').click();
     await page.waitForTimeout(400);
@@ -148,9 +149,9 @@ test('field panel and speech stand clear on a notched phone, cells keep their si
       zoom: '.level-zoom',
       leave: '.level-leave',
     });
-    const scroll = await scrollOf(page, '.field-panel');
-    console.log(`notch field ${width}x${height} scroll ${scroll.y}/${scroll.x}`);
-    expect(faults(width, found), `field at ${width}x${height} with a notch`).toEqual([]);
+    const at = `field at ${width}x${height} with a notch`;
+    expect(faults(width, found), at).toEqual([]);
+    expect(await scrollOf(page, '.field-panel'), `${at} scrolls`).toBeLessThanOrEqual(1);
     await page.locator('.level-leave').click();
     await page.waitForTimeout(400);
   }
@@ -169,7 +170,6 @@ test('field panel and speech stand clear on a notched phone, cells keep their si
       const b = f?.point(f.cellId(0, 1));
       return a && b ? Math.hypot(b.x - a.x, b.y - a.y) : 0;
     });
-    console.log(`field cell ${width}x${height} ${dx.toFixed(1)} px`);
     expect(dx, `field cell at ${width}x${height}`).toBeGreaterThanOrEqual(least);
     await page.locator('.level-leave').click();
     await page.waitForTimeout(400);
@@ -215,12 +215,8 @@ test('valley board targets keep their size and stand clear of the panel', async 
                   c.y <= panel.bottom,
               ).length
             : -1,
-          panelWidth: panel ? Math.round(panel.width) : 0,
         };
       });
-      console.log(
-        `valley ${width}x${height} ${skill} targets ${m.n} min ${m.min.toFixed(0)} nearest ${m.nearest.toFixed(1)} panel ${m.panelWidth}`,
-      );
       expect(m.n, `targets at ${width}x${height} ${skill}`).toBeGreaterThan(0);
       expect(m.min, `smallest target at ${width}x${height} ${skill}`).toBeGreaterThanOrEqual(44);
       expect(m.under, `targets under the panel at ${width}x${height} ${skill}`).toBe(0);
