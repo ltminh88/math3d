@@ -49,11 +49,26 @@ export function createProjectedLabels(parent: HTMLElement): ProjectedLabels {
     // Rows drawn closer together than their numbers are high: the numbers take turns in as many
     // columns as that needs. None leaves the screen: zoomed in, the rows start outside it.
     const columns = Math.max(1, Math.ceil(highest / closest));
+    const centres = current.map(({ label }, i) => {
+      const spot = spots[i];
+      const size = sizes[i];
+      if (!spot || !size) return 0;
+      const middle = spot.x - (label.anchor === 'right' ? size.wide / 2 : 0);
+      return middle - (i % columns) * (widest + 2);
+    });
+    // Columns that would fall off the left edge move the whole set right instead of piling
+    // up on the edge: zoomed out, the plot stands left of centre and the numbers keep apart.
+    // A label whose point is off the screen (zoomed in) does not drag the set with it.
+    const shift = Math.max(
+      0,
+      ...centres.map((x, i) =>
+        spots[i] && spots[i].x >= 0 && spots[i].x <= width ? (sizes[i]?.wide ?? 0) / 2 - x : 0,
+      ),
+    );
     for (const [i, { label, node }] of current.entries()) {
       const [spot, size] = [spots[i], sizes[i]];
       if (!spot || !size) continue;
-      const middle = spot.x - (label.anchor === 'right' ? size.wide / 2 : 0);
-      const x = Math.max(size.wide / 2, middle - (i % columns) * (widest + 2));
+      const x = Math.max(size.wide / 2, (centres[i] ?? 0) + shift);
       const top = spot.y - (label.anchor === 'top' ? 0 : size.high / 2);
       if (top + size.high * DIGITS_END > floor) node.hidden = true;
       node.style.transform = `translate(${x}px, ${spot.y}px) translate(-50%, ${label.anchor === 'top' ? '0' : '-50%'})`;
