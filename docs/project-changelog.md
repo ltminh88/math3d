@@ -5,8 +5,9 @@
 - A double tap on the cross that leaves a level loaded the whole game again: its second tap landed
   on the logo, a link to the start page, that comes up under the finger. The second tap counts for
   nothing now.
-- The same goes for a button that opens the map or a dialog: a double tap on "Map" also picked the
-  region that appeared there, and one on "Lessons" started a lesson.
+- The same goes for every button that opens another screen: a double tap on "Map" also picked the
+  region that appeared there, one on "Lessons" started a lesson, one on a child's card pressed the
+  menu behind it, and one at the end of an English run opened or closed a group of stages.
 - An English page says that it is English, so a screen reader reads it in an English voice.
 - The pictures of "eleven" and "twelve" are one blue key each. They were two keys that broke into
   two rows in a small cell.
