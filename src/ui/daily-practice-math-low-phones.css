@@ -74,6 +74,13 @@
     font-size: 14px;
     line-height: 1.2;
   }
+  /* Wrong with a hint open, the story line gives its height to the board;
+     the prompt and the hint still say what to do. */
+  #dialog-content:has(.feedback:not(:empty))
+    .kit-step-card:has(.kit-match)
+    .kit-step-card__story {
+    display: none;
+  }
   #dialog-content .kit-match__columns,
   #dialog-content .kit-match__column {
     gap: 2px;
