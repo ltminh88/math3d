@@ -130,11 +130,12 @@
 }
 
 /* 640x360, on the boards' own sheets: a remark of two or three lines cut the last story line of a
-   picture order, or the last meanings of a reading. */
+   picture order, the last meanings of a reading, or the foot of the answers beside a picture. */
 @media (min-width: 640px) and (max-width: 660px) and (min-height: 360px) and (max-height: 379px) {
   .english-panel--asking
     .english-run:has(
-      .english-widget:is([data-kind="number-pictures"], [data-kind="read-and-answer"])
+      .english-widget:is([data-kind="number-pictures"], [data-kind="read-and-answer"]),
+      .english-fill__picture
     )
     > .english-feedback {
     font-size: 13px;
