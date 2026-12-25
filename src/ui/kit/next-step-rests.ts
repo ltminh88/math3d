@@ -40,8 +40,14 @@ export function restAfterStepChange(answers: HTMLElement, pressed: DOMRect | nul
 /** How far down a button stands, and how far the boxes around it have been scrolled. */
 type Standing = { top: number; scrolled: number };
 
-/** A tap that counted: the button, what it said, where it stood, and where every button stands. */
-type Tap = { button: Element; said: string; place: DOMRect; stood: Map<Element, Standing> };
+/** A tap that counted: its click, the button, what it said, where it and every other one stood. */
+type Tap = {
+  click: MouseEvent;
+  button: Element;
+  said: string;
+  place: DOMRect;
+  stood: Map<Element, Standing>;
+};
 
 /** A button sinks a few pixels while it is pressed; a screen that scrolls moves farther. */
 const PRESS_PX = 4;
@@ -140,6 +146,8 @@ export function restDoubleTaps(screen: HTMLElement): void {
     'click',
     (event: MouseEvent) => {
       if (event.detail === 0) {
+        // A tap on a board that the game sends on to the card is still being handled: no key.
+        if (last?.click.eventPhase) return;
         wake();
         last = null;
         return;
@@ -158,7 +166,7 @@ export function restDoubleTaps(screen: HTMLElement): void {
         if (bottom > top) stood.set(shown, standingOf(shown));
       }
       const place = button.getBoundingClientRect();
-      last = { button, said: button.textContent ?? '', place, stood };
+      last = { click: event, button, said: button.textContent ?? '', place, stood };
       lastAt = at;
       wake = markWhatRests(screen, last);
     },
