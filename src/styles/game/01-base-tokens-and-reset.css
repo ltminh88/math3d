@@ -41,6 +41,14 @@
 html {
   overscroll-behavior: none;
 }
+/* Safari on an iPhone held sideways enlarges the words of every block wider than the phone is held
+   upright, 16 px to 23 or 25; the sizes here are chosen for that screen already. Only Safari on iPhones
+   and iPads knows the callout, so the text size a reader chose on Android stays. */
+@supports (-webkit-touch-callout: none) {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+}
 body {
   margin: 0;
   overflow: hidden;
@@ -54,9 +62,12 @@ button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
+/* Safari on iPhones and iPads before iOS 18.4 pads a button by one letter size at each side, others by
+   6 px: an answer 20 px wider than here ran out of its card. */
 button {
   font: inherit;
   color: inherit;
+  padding: 1px 6px;
   cursor: pointer;
   transition:
     background 0.15s,

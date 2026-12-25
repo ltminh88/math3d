@@ -72,7 +72,7 @@ for (const level of STEP_CARD_LEVELS)
       expect(wrong).toEqual([]);
     });
 
-/** The smallest phones, and the screens where the panel is a column 400 px wide at the right. */
+/** The smallest phones, and the screens where the panel is a column up to 400 px wide at the right. */
 const NARROW_PANELS = [
   { width: 320, height: 568 },
   { width: 360, height: 640 },
@@ -82,7 +82,8 @@ const NARROW_PANELS = [
   { width: 1440, height: 900 },
 ];
 
-/** The answers to choose from that run past the panel: a number read out is longer than the column. */
+/** The answers to choose from that run past the panel: a number read out is longer than the column.
+    Of forty numbers to read out one has a short answer beside three long ones, 27 px past it. */
 function answersPastThePanelInPage(level: string): string[] {
   const hook = (
     window as unknown as {
@@ -96,7 +97,7 @@ function answersPastThePanelInPage(level: string): string[] {
   let looked = 0;
   for (const skill of hook.skills)
     for (const tier of [1, 2, 3])
-      for (let seed = 1; seed <= 8; seed++) {
+      for (let seed = 1; seed <= (skill.startsWith('num-read-write') ? 60 : 8); seed++) {
         if (hook.present(skill, seed, tier)[0]?.kind !== 'choice') continue;
         looked++;
         const panel = document.querySelector<HTMLElement>(`.${level}-panel`);
@@ -112,7 +113,7 @@ function answersPastThePanelInPage(level: string): string[] {
   return looked > 10 ? past : [`only ${looked} questions with answers to choose from`];
 }
 
-for (const level of ['cave', 'market', 'numberfort'] as const)
+for (const level of ['cave', 'market', 'numberfort', 'garden', 'workshop'] as const)
   for (const lang of ['vi', 'en'])
     test(`no answer of the ${level} runs past a narrow panel in ${lang}`, async ({ page }) => {
       await openLevel(page, level, lang);

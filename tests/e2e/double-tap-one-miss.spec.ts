@@ -14,12 +14,12 @@ test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'mobile-pixel', 'touches with their own time stamps, once');
 });
 
-/** Record the timestamps of the clicks the page sees, from now on. */
+/** Record the timestamps of the finger's clicks, from now on; the game's own have `detail` 0. */
 async function watchClicks(page: Page): Promise<void> {
   await page.evaluate(() => {
     const seen: number[] = [];
     (window as unknown as { __clickStamps: number[] }).__clickStamps = seen;
-    document.addEventListener('click', (event) => seen.push(event.timeStamp), true);
+    document.addEventListener('click', (event) => event.detail && seen.push(event.timeStamp), true);
   });
 }
 
@@ -288,4 +288,47 @@ test('a stone of the valley: two double taps on a wrong one are two misses', asy
   expect((await valley())?.phase, 'two double taps are two misses, no reveal').toBe('action');
   await singleTap(page, wrong);
   await expect.poll(async () => (await valley())?.phase).toBe('steps');
+});
+
+test('a shape of the valley that is an answer: a double tap chooses it once', async ({ page }) => {
+  await startPlaying(page);
+  await page.evaluate(async () => {
+    await window.__game?.seedProgress({
+      bridgeComplete: true,
+      completedLevels: ['field', 'forest', 'city', 'tower', 'garden'],
+    });
+    window.__valleyPlan = [
+      { skillId: 'geo-shape-classify', tier: 2 },
+      { skillId: 'geo-shape-classify', tier: 1 },
+    ];
+    window.__game?.enterLevel('valley');
+  });
+  const valley = () => page.evaluate(() => window.__valley?.state());
+  const settled = () =>
+    expect.poll(async () => (await valley())?.viewSettled, { timeout: 60_000 }).toBe(true);
+  /** The shapes on the board, by the answer each of them stands for. */
+  const shape = (option: string) => page.locator(`[data-target="shape:${option.slice(1)}"]`);
+  await expect(page.locator('.valley-panel[data-round="0"]')).toBeVisible();
+  await settled();
+  // "Choose every one that is …": a second press takes the shape out again.
+  const all = (await valley())?.step;
+  if (all?.kind !== 'multi') throw new Error(`a pick-many question expected, not ${all?.kind}`);
+  await watchClicks(page);
+  await doubleTap(page, shape(all.options[0] as string));
+  expect((await valley())?.selected, 'the shape stays chosen').toEqual([all.options[0]]);
+  for (const option of all.options.slice(1)) await singleTap(page, shape(option));
+  await page.locator('.valley-card .kit-multi__done').tap();
+  await page.locator('.valley-next').tap();
+  await expect(page.locator('.valley-panel[data-round="1"]')).toBeVisible();
+  await settled();
+  const one = (await valley())?.step;
+  if (one?.kind !== 'choice') throw new Error(`one right answer expected, not ${one?.kind}`);
+  const wrong = shape(one.option === 'o0' ? 'o1' : 'o0');
+  for (let miss = 0; miss < 2; miss++) {
+    await doubleTap(page, wrong);
+    await settled();
+  }
+  expect((await valley())?.phase, 'two double taps are two misses, no reveal').toBe('steps');
+  await singleTap(page, wrong);
+  await expect.poll(async () => (await valley())?.phase).toBe('complete');
 });

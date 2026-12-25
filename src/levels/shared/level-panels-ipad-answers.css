@@ -1,6 +1,6 @@
 /* Answers to choose from in the question panels on iPads: half a panel beside a picture, the whole
-   width of the panel when there is none, and a column of 400 px on a landscape iPad of full
-   height. */
+   width of the panel when there is none, and a column of 400 px (the garden's: 360) on a landscape
+   iPad of full height. */
 
 /* Beside a picture: in pairs, the odd one of three has a row to itself, and long ones stack. Beside
    a tile board there is room for three in one row, so they follow the rule without a picture. */
@@ -73,7 +73,7 @@
   }
 }
 
-/* Above the answers of the garden and the number fort in the 400 px column stands their picture:
+/* Above the answers of the garden and the number fort in that column stands their picture:
    answers in pairs, three short ones in one row, long ones stacked. In the market and the workshop
    short answers share one row, and the picture has the height of the second. */
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1399px) and (
@@ -106,7 +106,7 @@
   ) {
   .level-layer
     :is(.garden-panel, .numberfort-panel, .market-panel, .workshop-panel)
-    .kit-choices--long {
+    :is(.kit-choices--long, .kit-choices--some-long) {
     & > .kit-choices__pair {
       flex-basis: 100%;
       flex-wrap: wrap;
@@ -119,7 +119,7 @@
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1399px) and (
     min-height: 830px
   ) {
-  .level-layer .cave-panel .kit-choices--long {
+  .level-layer .cave-panel :is(.kit-choices--long, .kit-choices--some-long) {
     & > .kit-choices__pair {
       flex-basis: 100%;
       flex-wrap: wrap;

@@ -12,11 +12,19 @@
 - On a phone held sideways the button that checks a sentence or a word put in order stands beside
   the listen button. It lay below the tiles, out of sight for long ones.
 - On the smallest iPhone held upright the workshop no longer scrolls with a hint open.
+- In the last challenge of the field the zoom buttons lay on VLM's card on phones up to 331 px
+  high, and the last keys of the number pad ran out of the panel on the smallest one. They stand
+  apart now.
+- Held sideways, an iPhone made the words of a question about half as large again as they should be.
+  They keep their size now, and so do the buttons on iPhones that still run iOS 18.3 or older.
 
 ## 2026-12-25 — Answers fill their row and stay inside their buttons
 
 - In the cave, the market and the number fort the answers share the width of the panel, four in a
-  row or two and two, on upright phones and on computers. Long ones have a line each.
+  row or two and two, on upright phones and on computers. Only whole sentences have a line each,
+  and so do the long answers of the garden on an upright phone.
+- On an iPad held sideways a number read out in words ran up to 67 px past the panel of the number
+  fort. It takes two lines there now, beside a short answer too.
 - Long words stay whole: "firefighter" and "swimming" broke in the buttons of a small phone.
 
 ## 2026-12-25 — The Valley, the field and the city on small phones
@@ -32,7 +40,7 @@
 
 - An eager finger often taps twice. On a wrong answer that counted as two misses, and after the
   third the game tells the answer: two double taps were enough. The second tap counts for nothing
-  now on the English boards, on the question cards and on the stones of the Valley.
+  now on the English boards, on the question cards and on the stones and shapes of the Valley.
 - The button that checks the pictures of a first sound rests after a wrong check until the child
   picks other pictures, as on the other boards.
 
@@ -43,13 +51,15 @@
 - Every page of the English stickers fits an iPad held sideways under Safari's bars.
 - Three skills have the same name on the parents' page as in the sticker book: the child picks the
   right result there, nobody looks for a mistake.
+- Where a device asks for less motion, the "+10 XP" line on a button leaves after a moment. It
+  stayed for good.
 
 ## 2026-12-25 — The forest, the tower and the city keep more of an iPad free
 
 - On an iPad held upright, or sideways with Safari's bars, the question lay in a box of up to
   79 per cent of the screen's height, over the scene it asks about. It lies in a few full-width
-  rows along the bottom now, at most 48 per cent high, with larger sums and keys. Only the
-  challenge rounds keep their own panel.
+  rows along the bottom now, at most 48 per cent high, and its sums are as large as before or
+  larger. Only the challenge rounds keep their own panel.
 - The remark on an answer stands beside the hint button, so the answers stay under the finger.
 
 ## 2026-12-25 — Questions fit 13-inch iPads too

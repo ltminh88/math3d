@@ -40,8 +40,14 @@ export function restAfterStepChange(answers: HTMLElement, pressed: DOMRect | nul
 /** How far down a button stands, and how far the boxes around it have been scrolled. */
 type Standing = { top: number; scrolled: number };
 
-/** A tap that counted: the button, what it said, where it stood, and where every button stands. */
-type Tap = { button: Element; said: string; place: DOMRect; stood: Map<Element, Standing> };
+/** A tap that counted: its click, the button, what it said, where it and every other one stood. */
+type Tap = {
+  click: MouseEvent;
+  button: Element;
+  said: string;
+  place: DOMRect;
+  stood: Map<Element, Standing>;
+};
 
 /** A button sinks a few pixels while it is pressed; a screen that scrolls moves farther. */
 const PRESS_PX = 4;
@@ -129,8 +135,8 @@ function markWhatRests(screen: HTMLElement, tap: Tap): () => void {
  * way; a button that now says something else is a new button under the finger, and one marked
  * wrong has been answered with: a double tap on a wrong answer is one miss. A button that was
  * shown before counts at once too when somebody has only scrolled to it. A key (`detail` 0)
- * counts at once and holds nothing back. The tap that counts for nothing does not start the
- * wait again.
+ * counts at once, holds nothing back and ends the wait: a tap after it is a choice of its own.
+ * The tap that counts for nothing does not start the wait again.
  */
 export function restDoubleTaps(screen: HTMLElement): void {
   let last: Tap | null = null;
@@ -139,7 +145,13 @@ export function restDoubleTaps(screen: HTMLElement): void {
   screen.addEventListener(
     'click',
     (event: MouseEvent) => {
-      if (event.detail === 0) return;
+      if (event.detail === 0) {
+        // A tap on a board that the game sends on to the card is still being handled: no key.
+        if (last?.click.eventPhase) return;
+        wake();
+        last = null;
+        return;
+      }
       const button = (event.target as Element).closest?.('button') ?? null;
       if (!button) return;
       const { clientX: x, clientY: y, timeStamp: at } = event;
@@ -154,7 +166,7 @@ export function restDoubleTaps(screen: HTMLElement): void {
         if (bottom > top) stood.set(shown, standingOf(shown));
       }
       const place = button.getBoundingClientRect();
-      last = { button, said: button.textContent ?? '', place, stood };
+      last = { click: event, button, said: button.textContent ?? '', place, stood };
       lastAt = at;
       wake = markWhatRests(screen, last);
     },

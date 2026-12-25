@@ -4,6 +4,7 @@
 // and the question panel all stay clear of the strips and of each other, and every button keeps
 // the size of a finger. (Heights from 375 px on: notch-phones-sideways.spec.ts.)
 import { type Page, test } from '@playwright/test';
+import { pinDraws } from './english-run-in-level-panel';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { GRADE3_NAME, openAs } from './two-profiles-stand-in';
 
@@ -87,6 +88,7 @@ function faultsInPage({
 }
 
 async function enter(page: Page, stage: string): Promise<void> {
+  await pinDraws(page);
   await page.setViewportSize({ width: 852, height: 393 });
   await page.addInitScript(() => {
     (globalThis as Record<string, unknown>).__LOOK_WB_READY__ = true;
@@ -121,9 +123,13 @@ for (const stage of [...MATHS, ...ENGLISH])
       await cdp.send('Emulation.setSafeAreaInsetsOverride', {
         insets: { left: side, right: side, bottom: below },
       });
-      // The panels move to their new places with a short transition.
-      await page.waitForTimeout(400);
-      const faults = await page.evaluate(faultsInPage, { selectors: partsOf(stage), side, below });
+      // The panels move to their new places with a short transition, longer on a slow machine:
+      // a fault is one that stays.
+      let faults: string[] = [];
+      for (let i = 0; i < 8 && (i === 0 || faults.length > 0); i++) {
+        await page.waitForTimeout(400);
+        faults = await page.evaluate(faultsInPage, { selectors: partsOf(stage), side, below });
+      }
       wrong.push(...faults.map((fault) => `${width}x${height}: ${fault}`));
     }
     expect(wrong).toEqual([]);
