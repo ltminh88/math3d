@@ -23,7 +23,18 @@ async function play(page: Page): Promise<void> {
 test('challenge pad spreads across an upright iPad', async ({ page }, info) => {
   test.skip(info.project.name !== 'tablet-portrait', 'the frames are set by the test itself');
   await page.setViewportSize({ width: 820, height: 1106 });
-  const steps = await openChallengeRound(page, 'tower');
+  // The same draw every run, so the challenge always asks for a number.
+  await page.addInitScript(() => {
+    let state = 8;
+    Math.random = () => {
+      state = (state + 0x6d2b79f5) >>> 0;
+      let t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  });
+  const steps = await openChallengeRound(page, 'field');
   const rows = page.locator('.reasoning-round .kit-step');
   for (let i = 0; i < steps.length; i++) {
     if (steps[i]?.kind === 'number') break;
