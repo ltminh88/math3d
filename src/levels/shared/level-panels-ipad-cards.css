@@ -1,8 +1,8 @@
 /* iPad landscape: the question panels are wide, so the guide card stops before
    them instead of sliding under them. */
-@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
-    min-height: 620px
-  ) and (max-height: 829px) {
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
+    max-height: 829px
+  ) {
   .level-layer :is(.garden-guide, .numberfort-guide, .cave-guide, .market-guide, .workshop-guide) {
     width: max(220px, calc(100% - 828px));
   }
@@ -10,10 +10,7 @@
 
 /* A tiling panel leaves no room beside it: the guide card keeps one line above
    it, and the panel starts under the card, which it used to cover. */
-@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
-    min-height: 620px
-  ),
-  (orientation: landscape) and (min-width: 1250px) and (max-width: 1399px) and (min-height: 800px) {
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) {
   .level-layer:has(.workshop-tiles) .workshop-guide {
     width: min(560px, calc(100% - 32px));
   }
@@ -27,9 +24,9 @@
 
 /* The lowest screens are small iPads with Safari's tab bar. A panel without a picture reaches up
    to the guide card there, and the card takes the free width above it, so it stays low. */
-@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
-    min-height: 620px
-  ) and (max-height: 679px) {
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
+    max-height: 679px
+  ) {
   .level-layer:has(.garden-panel):not(:has(.garden-scene > svg)) .garden-guide,
   .level-layer:has(.numberfort-panel):not(:has(.numberfort-scene > svg)) .numberfort-guide {
     width: min(560px, calc(100% - 32px));
@@ -41,9 +38,9 @@
   }
 }
 
-@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
-    min-height: 620px
-  ) and (max-height: 829px) {
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
+    max-height: 829px
+  ) {
   /* Step-card panels dock at the bottom: the level cameras read a wide panel
      as covering everything from its top edge down, so a top-docked panel
      pushed the scene to the edge and left the lower half empty. */
@@ -113,9 +110,9 @@
 
 /* Setting a clock in a panel along the bottom: the face stands beside what sets it, as in the
    practice dialog. Under each other they ran out of the panel with a hint and a remark open. */
-@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
-    min-height: 620px
-  ) and (max-height: 799px) {
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
+    max-height: 799px
+  ) {
   .market-panel .kit-clock-setter {
     display: grid;
     grid-template-columns: auto minmax(0, 320px);
@@ -135,9 +132,9 @@
   }
 }
 
-@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
-    min-height: 620px
-  ) and (max-height: 829px) {
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
+    max-height: 829px
+  ) {
   /* A hint under the workshop picture needs a few px: the panel padding
      gives them instead of the picture shrinking. */
   .level-layer .workshop-panel:not(:has(.workshop-tiles)) {
@@ -148,9 +145,9 @@
 /* Things to count in a row (tally marks, marbles, pencils) are as flat as they
    are wide: in half a panel they stood 10 px wide. They take the larger share
    of a wide panel, or a row of their own on an upright iPad. */
-@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
-    min-height: 620px
-  ) and (max-height: 829px) {
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
+    max-height: 829px
+  ) {
   .level-layer
     .market-panel:has(> .market-scene > svg):has(.ds-tally-o, .ds-tally-x, .ds-marble, .ds-pencil) {
     width: calc(100% - 24px);

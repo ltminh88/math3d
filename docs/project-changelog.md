@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-26 — Laptops and Android tablets get the iPad's question panel
+
+- In the garden, the number fort, the market, the workshop and the cave the question stood in one
+  narrow column on every screen wider than an iPad's: a ten-inch Android tablet, the window of a
+  laptop. Up to 445 px of it had to be scrolled to, and a hint pushed the answers away. Picture and
+  hint stand beside the question there now, as on an iPad, nothing has to be scrolled to, and the
+  answers stay under the finger or the pointer. That holds for windows from 1000 x 560 px on.
+- On a computer screen of full height the panel stands on the bottom edge and grows upwards, so the
+  answers no longer move down with every finished step.
+
 ## 2026-12-26 — Small print that can be read, and a world that stays put
 
 - On the smallest iPhone held upright the words over the columns of thousands, hundreds, tens and
