@@ -2330,8 +2330,6 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
   'We wear our shoes.': '/english-audio/look/we-wear-our-shoes-91eeeca3.mp3',
   'What are these? These are my scissors':
     '/english-audio/look/what-are-these-these-are-my-scissors-38581436.mp3',
-  "What are we doing? Let's play soccer":
-    '/english-audio/look/what-are-we-doing-let-s-play-soccer-a289223a.mp3',
   'What body part is this? This is my ear':
     '/english-audio/look/what-body-part-is-this-this-is-my-ear-8b624a42.mp3',
   'What body part is this? This is my eye':
@@ -2424,6 +2422,8 @@ export const ENGLISH_AUDIO_CLIPS_LOOK_SENTENCES: Readonly<Record<string, string>
     '/english-audio/look/what-can-we-do-let-s-make-a-kite-0d2af339.mp3',
   "What can we do? Let's play basketball":
     '/english-audio/look/what-can-we-do-let-s-play-basketball-1c0509c0.mp3',
+  "What can we do? Let's play soccer":
+    '/english-audio/look/what-can-we-do-let-s-play-soccer-94433d3b.mp3',
   "What can we do? Let's play the guitar":
     '/english-audio/look/what-can-we-do-let-s-play-the-guitar-31a7f7c8.mp3',
   "What can we do? Let's read a book":

@@ -1115,10 +1115,6 @@
       "text": "What color is it? My coat is green",
       "hash": "84c2e1b99e0d"
     },
-    "what-are-we-doing-let-s-play-soccer": {
-      "text": "What are we doing? Let's play soccer",
-      "hash": "a289223aca4f"
-    },
     "brown": {
       "text": "brown",
       "hash": "326f2f8e907f"
@@ -12298,6 +12294,10 @@
     "z-is-for-zebra": {
       "text": "Z is for zebra.",
       "hash": "b1e38eabff80"
+    },
+    "what-can-we-do-let-s-play-soccer": {
+      "text": "What can we do? Let's play soccer",
+      "hash": "94433d3bed2e"
     }
   }
 }
