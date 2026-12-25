@@ -3,9 +3,19 @@
 import type { Page } from '@playwright/test';
 import type { DailyPlannedStep } from '../../src/ui/daily-test-hook';
 import { startPlaying } from './island-run-play-helpers';
-import { expect } from './legacy-live-save-fixtures';
+import { expect, waitForStoreBoot } from './legacy-live-save-fixtures';
 import { solveMatchStep, solveSetClock } from './lesson-walkthrough-helpers';
 import { readTableQuestionAnswer } from './table-question-parser';
+
+/** What the game says once a run that was cut short is written; the rewards follow. */
+export const SAVED_NOTE = 'Bài làm lần trước của bạn đã được lưu';
+
+/** The game is up again. The last child's card is tapped, unless `keepPicker` leaves that to the test. */
+export async function startedAgain(page: Page, keepPicker = false): Promise<Page> {
+  await waitForStoreBoot(page, { timeout: 120_000, keepPicker });
+  await page.waitForFunction(() => '__game' in window);
+  return page;
+}
 
 export const wallet = (page: Page) =>
   page.evaluate(() => {
