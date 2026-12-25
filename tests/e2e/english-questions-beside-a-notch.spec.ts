@@ -134,7 +134,9 @@ async function faultsOf(page: Page, asked: Asked): Promise<string[]> {
       good = () => number(right.order);
     } else if (right?.kind === 'place-sticker') {
       const stick = (at: number) => {
-        press(all(`.english-ps-sticker[data-sticker-index="${right.sticker}"]`)[0]);
+        const [sticker] = all(`.english-ps-sticker[data-sticker-index="${right.sticker}"]`);
+        // Pressed a second time it would be put back.
+        if (!sticker?.classList.contains('selected')) press(sticker);
         press(all(`.english-ps-place[data-place-index="${at}"]`)[0]);
       };
       wrong = () => stick(right.place === 0 ? 1 : 0);
