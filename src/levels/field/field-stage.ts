@@ -176,8 +176,30 @@ export function createFieldStage(lowPower: boolean): FieldStage {
         if (fits(mid)) far = mid;
         else near = mid;
       }
-      const away = far * zoomFactorValue;
+      let away = far * zoomFactorValue;
       place(target, away);
+      // The label hangs under the middle of the front edge, which perspective draws lower
+      // than the box's corners the fit checks: on a phone with a tall panel it still slid
+      // under it, or out of sight. The camera steps back until the label ends above the
+      // panel; the rows compress towards the middle, so none goes under the guide card.
+      if (plot && width <= 700 && view.bottom > 0 && labelRoom - top >= 40) {
+        const labelEnds = (distance: number): number => {
+          place(target, distance);
+          const front = new Vector3(0, 0.2, box.max.z - 0.4).project(camera);
+          return ((1 - front.y) / 2) * height + 50;
+        };
+        if (labelEnds(away) > panelTop) {
+          let near = away;
+          let back = away * 3;
+          for (let i = 0; i < 24; i++) {
+            const mid = (near + back) / 2;
+            if (labelEnds(mid) <= panelTop) back = mid;
+            else near = mid;
+          }
+          away = back;
+          place(target, away);
+        }
+      }
       // On a small phone the camera goes far away to get the whole plot between the cards. The
       // fog steps back with it, or the plot would lie in it.
       fog.near = Math.max(FOG.near, away + 10);
