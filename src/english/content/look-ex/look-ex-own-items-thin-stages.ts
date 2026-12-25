@@ -5,6 +5,7 @@ import { LOOK_EX_OWN_ITEMS_THIN_LATE } from './look-ex-own-items-thin-late';
 import { LOOK_EX_OWN_ITEMS_THIN_STAGE4_READ } from './look-ex-own-items-thin-stage4-read';
 import { LOOK_EX_OWN_ITEMS_THIN_STAGE4_READ_MORE } from './look-ex-own-items-thin-stage4-read-more';
 import { LOOK_EX_OWN_ITEMS_THIN_STAGE17_READ } from './look-ex-own-items-thin-stage17-read';
+import { LOOK_EX_OWN_ITEMS_THIN_STAGE17_READ_MORE } from './look-ex-own-items-thin-stage17-read-more';
 import { LOOK_EX_OWN_ITEMS_THIN_U3 } from './look-ex-own-items-thin-u3';
 
 export const LOOK_EX_OWN_ITEMS_THIN_STAGES: readonly LookExOwnEntry[] = [
@@ -12,6 +13,7 @@ export const LOOK_EX_OWN_ITEMS_THIN_STAGES: readonly LookExOwnEntry[] = [
   ...LOOK_EX_OWN_ITEMS_THIN_STAGE4_READ,
   ...LOOK_EX_OWN_ITEMS_THIN_STAGE4_READ_MORE,
   ...LOOK_EX_OWN_ITEMS_THIN_STAGE17_READ,
+  ...LOOK_EX_OWN_ITEMS_THIN_STAGE17_READ_MORE,
   ...LOOK_EX_OWN_ITEMS_THIN_U3,
   ...LOOK_EX_OWN_ITEMS_THIN_LATE,
 ];
