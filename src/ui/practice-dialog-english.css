@@ -1,4 +1,11 @@
-/* English items in the daily dialog; frame in practice-dialog-frame.css. */
+/* English items in the daily dialog: the widget keeps its roomy layout
+   only on tall frames (tablet portrait). Shorter frames use the compact
+   sizes the island asking panel already uses, and phone-landscape frames
+   go two-column. Buttons stay at least 44 px and text keeps the asking
+   panel's sizes. The dialog frame itself is in practice-dialog-frame.css.
+   Shorter tablets held upright (iPad 9.7 768x1024, iPad 10.2 810x1080) also take
+   the compact sizes: their roomy picture grid ran the dialog 15-71 px past the
+   frame once an item was answered. Taller tablets (834x1194) stay roomy. */
 
 /* The listen and check buttons are plain kit-buttons with no min-height:
    28 px tall in the dialog, below the 44 px touch target, at every size. */

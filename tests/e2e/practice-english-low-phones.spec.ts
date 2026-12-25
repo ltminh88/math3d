@@ -121,7 +121,42 @@ async function checkFrames(
           return inkOf(b).some((r) => r.left < box.left + 1 || r.right > box.right - 1);
         })
         .map((b) => b.textContent?.trim());
+      const broken: string[] = [];
+      const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node.nodeValue ?? '';
+        if (!text.trim() || !(node.parentElement as HTMLElement).closest('.english-widget'))
+          continue;
+        for (const match of text.matchAll(/\S+/g)) {
+          const range = document.createRange();
+          range.setStart(node, match.index);
+          range.setEnd(node, match.index + match[0].length);
+          const lines = new Set(
+            [...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)),
+          );
+          if (lines.size > 1) broken.push(match[0]);
+        }
+      }
+      const close = document.querySelector('#dialog > .dialog-close');
+      const closeBox = close?.getBoundingClientRect();
+      let underClose = 0;
+      if (closeBox && steps) {
+        const stepsBox = steps.getBoundingClientRect();
+        for (const el of content.querySelectorAll(
+          '.english-cue, .english-prompt, .english-question, .english-gloss',
+        )) {
+          for (const r of inkOf(el)) {
+            if (r.left < closeBox.right - 1 && r.right > closeBox.left + 1)
+              underClose = Math.max(
+                underClose,
+                Math.min(r.bottom, closeBox.bottom) - Math.max(r.top, stepsBox.top),
+              );
+          }
+        }
+      }
       return {
+        broken,
+        underClose,
         overflowY: content.scrollHeight - content.clientHeight,
         itemOverflowY: steps ? steps.scrollHeight - steps.clientHeight : 0,
         small,
@@ -131,15 +166,14 @@ async function checkFrames(
       };
     }, frame.side);
     const at = `${kind} ${state} ${frame.width}x${frame.height}`;
-    console.log(
-      `${at} scroll=${m.overflowY}/${m.itemOverflowY} small=${m.small.length} tiny=${m.tiny.length} outside=${m.outside.length} spilled=${m.spilled.length}`,
-    );
     if (m.overflowY > 1) failures.push(`${at}: dialog scrolls ${m.overflowY} px`);
     if (m.itemOverflowY > 1) failures.push(`${at}: item area scrolls ${m.itemOverflowY} px`);
     if (m.small.length) failures.push(`${at}: buttons under 44 px: ${m.small.join(', ')}`);
     if (m.tiny.length) failures.push(`${at}: text under 13 px: ${m.tiny.join(', ')}`);
     if (m.outside.length) failures.push(`${at}: outside the free screen: ${m.outside.join(', ')}`);
     if (m.spilled.length) failures.push(`${at}: words wider than button: ${m.spilled.join(', ')}`);
+    if (m.broken.length) failures.push(`${at}: words broken in the middle: ${m.broken.join(', ')}`);
+    if (m.underClose > 1) failures.push(`${at}: close button covers words by ${m.underClose} px`);
   }
   await cdp.send('Emulation.setSafeAreaInsetsOverride', {
     insets: { left: 0, right: 0, bottom: 0 },
