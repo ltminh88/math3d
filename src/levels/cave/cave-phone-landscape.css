@@ -2,7 +2,7 @@
    get the whole width, two and two, under one line that says what to do; the hint stands below
    them on a line or two. The other riddles share the layout of math-panel-landscape-grid.css. */
 @media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
+  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   .level-layer .cave-panel[data-format="choose-all"] {
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-rows: auto auto auto 1fr auto;
