@@ -1,10 +1,10 @@
 // The challenge that ends a run, on the lowest phones held sideways: under Safari's bars, beside a
 // notch, and on the narrowest Android phones. Its panel is wider than the level's own, so a rule
-// that moves VLM's card or the zoom buttons for the level can put them under the challenge.
-// (Taller frames: challenge-round-fits-phones.spec.ts.)
+// that moves VLM's card or the zoom buttons for the level can put them under the challenge, under
+// each other or beside the notch. (Taller frames: challenge-round-fits-phones.spec.ts.)
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
-import { answerChallengeStep, openChallengeRound } from './open-challenge-round';
+import { answerChallengeStep, openChallengeRound, typeOnPad } from './open-challenge-round';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
@@ -14,6 +14,7 @@ test.beforeEach(({ page: _page }, info) => {
 
 /** `side` and `below` are what the notch and the home indicator take. */
 const FRAMES = [
+  { width: 568, height: 320, side: 0, below: 0 },
   { width: 640, height: 360, side: 0, below: 0 },
   { width: 667, height: 331, side: 0, below: 0 },
   { width: 693, height: 320, side: 49, below: 17 },
@@ -45,13 +46,22 @@ function faultsInPage({ side, below }: { side: number; below: number }): string[
   if (panel.scrollHeight - panel.clientHeight > 1)
     faults.push(`scrolls ${panel.scrollHeight - panel.clientHeight}px`);
   const name = (el: Element) => (el.textContent ?? '').trim().slice(0, 24) || el.className;
-  for (const el of document.querySelectorAll(
-    '.level-leave, .level-zoom button, .tower-guide, .field-speech',
-  )) {
-    const r = el.getBoundingClientRect();
-    const across = Math.min(r.right, box.right) - Math.max(r.left, box.left);
-    const down = Math.min(r.bottom, box.bottom) - Math.max(r.top, box.top);
-    if (across > 0.5 && down > 0.5) faults.push(`covers "${name(el)}"`);
+  const cards = [
+    ...document.querySelectorAll(
+      '.level-leave, .level-zoom button, .tower-guide, .field-speech, .tower-progress',
+    ),
+  ].filter((card) => card.getBoundingClientRect().width > 0);
+  for (const [i, card] of cards.entries()) {
+    const r = card.getBoundingClientRect();
+    if (r.left < side || r.right > innerWidth - side) faults.push(`"${name(card)}" by the notch`);
+    if (r.top < 0 || r.bottom > innerHeight) faults.push(`"${name(card)}" off the screen`);
+    for (const other of [panel, ...cards.slice(i + 1)]) {
+      const o = other.getBoundingClientRect();
+      const across = Math.min(r.right, o.right) - Math.max(r.left, o.left);
+      const down = Math.min(r.bottom, o.bottom) - Math.max(r.top, o.top);
+      if (across > 0.5 && down > 0.5)
+        faults.push(`"${name(card)}" on "${other === panel ? 'the panel' : name(other)}"`);
+    }
   }
   for (const button of panel.querySelectorAll('button')) {
     const r = button.getBoundingClientRect();
@@ -63,14 +73,16 @@ function faultsInPage({ side, below }: { side: number; below: number }): string[
   return faults;
 }
 
+/** The way out and VLM's card in English, where they carry the most words. */
+const ENGLISH = {
+  '.level-leave span': 'Back to the world',
+  '.field-speech p': 'The last patch is the farmer’s puzzle. You know your tables, have a go!',
+};
+
 for (const region of ['field', 'tower'] as const)
   test(`${region}: the whole challenge stays on screen on low phones`, async ({ page }) => {
     await pinDraws(page);
     const steps = await openChallengeRound(page, region);
-    // The longest label this button carries, the English one, has to stay clear of the panel too.
-    await page.locator('.level-leave span').evaluate((label) => {
-      label.textContent = 'Back to the world';
-    });
     const cdp = await page.context().newCDPSession(page);
     const wrong: string[] = [];
     const look = async (state: string) => {
@@ -82,15 +94,31 @@ for (const region of ['field', 'tower'] as const)
         // The panel and the card move to their new places with a short transition.
         await page.waitForTimeout(300);
         const faults = await page.evaluate(faultsInPage, { side, below });
-        wrong.push(...faults.map((fault) => `${state} at ${width}x${height}: ${fault}`));
+        // On the first iPhone SE the panel may scroll, but only once every hint is open.
+        const known = width === 568 && state.includes('every hint') ? 'scrolls' : 'none';
+        for (const fault of faults)
+          if (!fault.startsWith(known)) wrong.push(`${state} at ${width}x${height}: ${fault}`);
       }
     };
-    const rows = page.locator('.reasoning-round .kit-step');
+    await look('in Vietnamese');
+    await page.evaluate((words) => {
+      for (const [place, text] of Object.entries(words))
+        for (const el of document.querySelectorAll(place)) el.textContent = text;
+    }, ENGLISH);
+
+    const round = page.locator('.reasoning-round');
+    const hint = round.locator('.reasoning-round__hint');
     for (const [i, step] of steps.entries()) {
+      const row = round.locator('.kit-step').nth(i);
       await look(`step ${i + 1} asking`);
-      await answerChallengeStep(rows.nth(i), step);
+      if (i === steps.length - 1) {
+        while (await hint.isEnabled()) await hint.click();
+        if (step.kind === 'number') await typeOnPad(row.locator('.kit-pad'), step.answer + 1);
+        await look(`step ${i + 1} with every hint, answered wrong`);
+      }
+      await answerChallengeStep(row, step);
     }
-    await expect(page.locator('.reasoning-round__next')).toBeVisible();
+    await expect(round.locator('.reasoning-round__next')).toBeVisible();
     await look('solved');
     expect(wrong).toEqual([]);
   });
