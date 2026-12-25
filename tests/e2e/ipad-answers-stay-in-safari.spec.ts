@@ -7,6 +7,7 @@ import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN', contextOptions: { reducedMotion: 'reduce' } });
 test.describe.configure({ timeout: SLOW_TEST_MS });
+test.skip(({ browserName }) => browserName !== 'webkit', "Safari's engine only");
 
 /** From the home screen, under Safari's bars, and upright. */
 const FRAMES = [

@@ -21,6 +21,14 @@
 - After the last miss of an English question the answer, its meaning and "Next" fit phones 640 to
   700 px wide held sideways.
 
+## 2026-12-26 — Notices and key hints in a level can be read
+
+- On a phone held sideways a notice, such as the one that a stage gives no more coins today, lay
+  across the guide's card, so neither could be read. For its few seconds the notice has the card's
+  place to itself now. In the Valley it stands below the zoom buttons.
+- The line about the number keys under the answers, shown on computers, has 13 px letters in the
+  nine levels that have one. They were 11 px.
+
 ## 2026-12-26 — A double tap that opens or leaves a screen counts once
 
 - A double tap on the cross that leaves a level loaded the whole game again: its second tap landed
