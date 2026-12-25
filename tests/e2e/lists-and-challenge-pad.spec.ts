@@ -43,9 +43,11 @@ test('challenge pad spreads across an upright iPad', async ({ page }, info) => {
   await expect(page.locator('.reasoning-round .kit-pad')).toBeVisible();
   const problems: string[] = [];
   for (const frame of [
+    { width: 744, height: 1133 },
     { width: 768, height: 1024 },
     { width: 820, height: 1106 },
     { width: 834, height: 1120 },
+    { width: 1024, height: 1366 },
   ]) {
     await page.setViewportSize(frame);
     const m = await page.evaluate(() => {
