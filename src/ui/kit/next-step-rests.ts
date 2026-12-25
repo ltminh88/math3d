@@ -1,5 +1,5 @@
 import { markWhatRests } from './double-tap-marks';
-import { onTheSpot, type Tap, tapOn, tookThePlace } from './double-tap-place';
+import { onTheSpot, pauseAfter, type Tap, tapOn, tookThePlace } from './double-tap-place';
 
 /** Longer than the pause between two taps of an eager finger, shorter than reading a question. */
 const REST_MS = 400;
@@ -50,7 +50,6 @@ export function restAfterStepChange(answers: HTMLElement, pressed: DOMRect | nul
  */
 const screens = new Set<HTMLElement>();
 let last: Tap | null = null;
-let lastAt = 0;
 const AWAKE = (): void => {};
 let wake = AWAKE;
 let forgetting: ReturnType<typeof setTimeout> | undefined;
@@ -100,9 +99,8 @@ export function restDoubleTaps(screen: HTMLElement): void {
   screen.addEventListener(
     'click',
     (event: MouseEvent) => {
-      // Safari on iPads and iPhones gives a click the time at which the page gets round to it, and
-      // leaving a level keeps a page busy for longer than the wait: the finger's own time counts.
-      const at = downAt ?? event.timeStamp;
+      const { clientX: x, clientY: y, timeStamp: at } = event;
+      const cameDown = downAt ?? at;
       downAt = null;
       if (event.detail === 0) {
         // A tap on a board that the game sends on to the card is still being handled: no key.
@@ -112,13 +110,12 @@ export function restDoubleTaps(screen: HTMLElement): void {
         return;
       }
       // Time never runs backwards on a page; the unit tests open one page after the other.
-      if (at <= lastAt) {
+      if (last && at <= last.click.timeStamp) {
         wake();
         last = null;
       }
       const button = (event.target as Element).closest?.('button, a[href]') ?? null;
-      const { clientX: x, clientY: y } = event;
-      const twin = last && at - lastAt <= DOUBLE_TAP_MS ? last : null;
+      const twin = last && pauseAfter(last, at, cameDown) <= DOUBLE_TAP_MS ? last : null;
       if (!button) {
         // The map takes taps on its picture. What is no button is never pressed twice on purpose.
         if (twin && onTheSpot(twin, x, y, screen !== twin.screen)) event.stopPropagation();
@@ -132,8 +129,7 @@ export function restDoubleTaps(screen: HTMLElement): void {
       }
       wake();
       const shown = liveScreens(screen);
-      last = tapOn(event, screen, button, shown);
-      lastAt = at;
+      last = tapOn(event, cameDown, screen, button, shown);
       wake = markWhatRests(shown, last, DOUBLE_TAP_MS);
       clearTimeout(forgetting);
       forgetting = setTimeout(forgetTap, FORGET_MS);

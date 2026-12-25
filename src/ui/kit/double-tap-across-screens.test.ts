@@ -133,6 +133,15 @@ describe('the second tap of a pair', () => {
     expect(hud.tap(daily, 8_100, { handledAt: 8_460 })).toBe(false);
     expect(hud.tap(daily, 8_500, { handledAt: 8_510 }), 'a tap of its own').toBe(true);
   });
+
+  it('counts for nothing also when the finger rested on the first button for longer', () => {
+    const opener = button('Bài học');
+    const next = button('Học tiếp');
+    const hud = screen([opener]);
+    const dialog = screen([next]);
+    expect(hud.tap(opener, 8_700, { handledAt: 8_820 })).toBe(true);
+    expect(dialog.tap(next, 8_880, { handledAt: 8_930 })).toBe(false);
+  });
 });
 
 it('a key still counts at once and ends the wait across screens', () => {

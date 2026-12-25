@@ -4,9 +4,13 @@
 /** How far down a button stands, and how far the boxes around it have been scrolled. */
 type Standing = { top: number; scrolled: number };
 
-/** A tap that counted: its click, the screen and the button, what it said, where it and every other one stood. */
+/**
+ * A tap that counted: its click and when the finger came down, the screen and the button, what it
+ * said, where it and every other one stood.
+ */
 export type Tap = {
   click: MouseEvent;
+  cameDown: number;
   screen: HTMLElement;
   button: Element;
   said: string;
@@ -29,6 +33,7 @@ export function standingOf(button: Element): Standing {
 /** Remembers a tap on `button`, with where every button of the `shown` screens stands. */
 export function tapOn(
   click: MouseEvent,
+  cameDown: number,
   screen: HTMLElement,
   button: Element,
   shown: readonly HTMLElement[],
@@ -40,7 +45,16 @@ export function tapOn(
       if (bottom > top) stood.set(other, standingOf(other));
     }
   const place = button.getBoundingClientRect();
-  return { click, screen, button, said: button.textContent ?? '', place, stood };
+  return { click, cameDown, screen, button, said: button.textContent ?? '', place, stood };
+}
+
+/**
+ * The pause (ms) between `tap` and one whose click came `at` a time, from click to click or from
+ * finger to finger, whichever is shorter. Safari on iPads and iPhones gives a click the time at
+ * which the page gets round to it, and leaving a level keeps a page busy for longer than any pause.
+ */
+export function pauseAfter({ click, cameDown }: Tap, at: number, downAgain: number): number {
+  return Math.min(at - click.timeStamp, downAgain - cameDown);
 }
 
 /**
