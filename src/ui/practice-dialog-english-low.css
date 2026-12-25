@@ -1,0 +1,118 @@
+/* English questions in the practice dialog on low phones, both shapes: once answered, the meaning, the
+   remark and the way on stand whole, and so does the bank of word tiles. What still has room keeps
+   its size: the blocks below name the frames that have none. */
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-width: 700px) and (min-height: 521px) and (max-height: 699px) {
+  #dialog-content:has(.english-widget) > #dialog-title {
+    margin-bottom: 4px;
+  }
+  #dialog-content:has(.english-widget) > :is(.daily-hint-area, .feedback, .daily-footer) {
+    margin-block: 4px;
+  }
+  #dialog-content:has(.english-widget) > .feedback {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  /* Answered: Next stands in the footer row's place. */
+  #dialog-content:has(.english-widget):has(> .daily-next:not([hidden])) > .daily-footer {
+    display: none;
+  }
+  #dialog-content .english-widget {
+    gap: 4px 12px;
+  }
+  #dialog-content :is(.english-widget__body, .english-choice-grid) {
+    gap: 6px;
+  }
+  #dialog-content .english-gloss {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  #dialog-content :is(.english-slots, .english-bank) {
+    gap: 4px;
+  }
+  #dialog-content .english-slots {
+    min-height: 44px;
+    padding: 2px;
+  }
+  #dialog-content .english-slot {
+    min-height: 44px;
+  }
+  #dialog-content :is(.english-slots, .english-bank) .english-tile {
+    min-height: 44px;
+    padding-block: 6px;
+  }
+}
+
+/* Held upright a long first line reaches the corner of the close button: it starts below it. */
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 699px) {
+  #dialog-content:has(.english-widget) > #dialog-title {
+    margin-bottom: 8px;
+  }
+}
+
+/* A small iPhone under Safari's bars: the answers give the height of the meaning. */
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 599px) {
+  #dialog-content :is(.english-choice-grid, .english-pair-column) .kit-button {
+    min-height: 44px;
+  }
+}
+
+/* Held sideways: the dialog is centred in the height that the strip at the lower edge leaves. */
+@media (max-height: 520px) and (max-width: 1000px) and (orientation: landscape) {
+  #dialog:has(> #dialog-content > .daily-steps .english-widget) {
+    bottom: env(safe-area-inset-bottom);
+    max-height: calc(100dvh - 8px - env(safe-area-inset-bottom));
+  }
+}
+/* The tracing pad is the tallest form: 7 px did not fit on an iPhone 844x390. */
+@media (min-height: 360px) and (max-height: 520px) and (max-width: 1000px) and (
+    orientation: landscape
+  ) {
+  #dialog:has(> #dialog-content > .daily-steps .english-widget[data-kind="trace-letter"]) {
+    padding-block: 8px 4px;
+  }
+}
+@media (max-height: 520px) and (max-width: 700px) and (orientation: landscape) {
+  #dialog-content .english-widget {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  }
+  #dialog-content .english-widget[data-kind="order-words"] > .english-widget__body {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  #dialog-content .english-widget[data-kind="order-words"] > .english-listen {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+}
+
+/* The lowest frames of all. */
+@media (max-height: 359px) and (max-width: 700px) {
+  #dialog-content .english-tile {
+    min-width: 56px;
+    padding-inline: 6px;
+    font-size: 14px;
+  }
+}
+@media (max-height: 359px) and (max-width: 1000px) {
+  #dialog-content:has(.english-widget) > #dialog-title {
+    margin-bottom: 0;
+  }
+  /* Of all forms only the first-sound board still scrolled here, 3 px once answered. */
+  #dialog-content .english-widget[data-kind="same-initial-sound"] {
+    gap: 2px 14px;
+    & .english-cue {
+      font-size: 15px;
+    }
+    & .english-prompt {
+      font-size: 24px;
+    }
+    & .english-question {
+      font-size: 18px;
+    }
+    & .english-choice-grid .kit-button {
+      font-size: 16px;
+    }
+  }
+}

@@ -36,10 +36,10 @@
 }
 /* Ruler numbers stand shoulder to shoulder; they cap lower. */
 :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-label {
-  font-size: max(14px, min(var(--readable, 0px), 19px));
+  font-size: max(14px, min(var(--readable, 0px), 21px));
 }
 :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-label--mm {
-  font-size: max(11px, min(var(--readable, 0px), 17px));
+  font-size: max(11px, min(var(--readable, 0px), 20px));
 }
 /* They grow down into the free strip of the ruler, away from the ticks over them. */
 :is(.level-layer, #dialog-content) svg .ws-ruler-cm {
@@ -50,7 +50,7 @@
   transform: translate(calc(min(var(--grow), 5px) * -1.2), calc(min(var(--grow), 5px) * -3.2));
 }
 :is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-item {
-  font-size: max(15px, min(var(--readable, 0px), 20px, var(--fits)));
+  font-size: max(15px, min(var(--readable, 0px), 20px));
 }
 /* The numbers keep clear of their tube as they grow, long names of one another. */
 :is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-temp-number {
