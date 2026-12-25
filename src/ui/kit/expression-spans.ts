@@ -29,6 +29,8 @@ import './expression-spans.css';
 export interface TextPart {
   text: string;
   expr: boolean;
+  /** The last two words of a sentence ending in a lone mark: never split. */
+  nowrap?: boolean;
 }
 
 const NUMBER = String.raw`[\d?](?:[\d?]|[,\u202F](?=[\d?]))*`;
@@ -45,7 +47,13 @@ const SUM = String.raw`${OPERAND}(?: (?:[+\-−×÷:☐<>]) ${OPERAND}| ?= ?${OP
 // A short number with its unit stays together too.
 const WITH_UNIT = `${NUMBER} ?${UNIT}`;
 const HYPHENATED = String.raw`(?:${NUMBER} )?\p{L}+(?:-\p{L}+)+(?: vuông(?![\p{L}]))?`;
-const EXPRESSION = new RegExp(`${SUM}|${TIME}|${WITH_UNIT}|${HYPHENATED}`, 'gu');
+// A sentence ending in a lone mark ("... thay cho dấu ?", "... vào ô □"):
+// the mark used to drop to a line of its own, so the last two words travel
+// together. A mark with words after it ("dấu ?: ...", "dấu ? thứ nhất")
+// is not a tail and stays plain.
+const TAIL = String.raw`\p{L}+ (?:\?|□)(?:[.,!;](?=$| )|(?=$))`;
+const EXPRESSION = new RegExp(`${SUM}|${TIME}|${WITH_UNIT}|${HYPHENATED}|${TAIL}`, 'gu');
+const TAIL_ONLY = new RegExp(`^${TAIL}$`, 'u');
 const TRAILING_PUNCT = /^[.,?!;:]/;
 const MEASURE = new RegExp(String.raw`(\(?${NUMBER} ?${UNIT}\)?[.,?!;:]?)`, 'gu');
 
@@ -56,9 +64,10 @@ export function splitExpressions(text: string): TextPart[] {
   for (const match of text.matchAll(EXPRESSION)) {
     let end = match.index + match[0].length;
     // Punctuation touching the expression belongs inside its span.
-    if (TRAILING_PUNCT.test(text[end] ?? '')) end += 1;
+    if (!TAIL_ONLY.test(match[0]) && TRAILING_PUNCT.test(text[end] ?? '')) end += 1;
     if (match.index > at) parts.push({ text: text.slice(at, match.index), expr: false });
-    parts.push({ text: text.slice(match.index, end), expr: true });
+    const piece = text.slice(match.index, end);
+    parts.push({ text: piece, expr: true, nowrap: TAIL_ONLY.test(piece) });
     at = end;
   }
   if (at < text.length) parts.push({ text: text.slice(at), expr: false });
@@ -66,9 +75,9 @@ export function splitExpressions(text: string): TextPart[] {
 }
 
 /** One expression on one line; one longer than the line keeps its numbers and units together. */
-function pieceOf(text: string, doc: Document): HTMLElement {
+function pieceOf(text: string, doc: Document, nowrap = false): HTMLElement {
   const span = doc.createElement('span');
-  span.className = 'kit-expr';
+  span.className = nowrap ? 'kit-expr kit-expr--nowrap' : 'kit-expr';
   const runs = text.split(MEASURE);
   if (runs.length === 1 || runs[1] === text) span.textContent = text;
   else for (const [i, run] of runs.entries()) if (run) span.append(i % 2 ? pieceOf(run, doc) : run);
@@ -96,6 +105,6 @@ export function setExpressionText(
       host.append(before + part.text);
       continue;
     }
-    host.append(pieceOf(part.text, doc));
+    host.append(pieceOf(part.text, doc, part.nowrap));
   }
 }
