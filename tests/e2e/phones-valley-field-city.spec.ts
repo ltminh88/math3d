@@ -229,6 +229,18 @@ test('four short answers stand two and two, in the garden and the challenge', as
   expect(await rows('.garden-panel'), 'garden answers at 375x667').toEqual([2, 2]);
   await page.locator('.level-leave').click();
   await page.waitForTimeout(500);
+  // Seed 3 draws a story whose first step is four short answers to choose from;
+  // another draw may ask with a multi-select, a verdict or a pad.
+  await page.addInitScript(() => {
+    let state = 3;
+    Math.random = () => {
+      state |= 0;
+      state = (state + 0x6d2b79f5) | 0;
+      let t = Math.imul(state ^ (state >>> 15), 1 | state);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  });
   await openChallengeRound(page, 'tower');
   await page.setViewportSize({ width: 640, height: 360 });
   await settle(page);
@@ -237,6 +249,5 @@ test('four short answers stand two and two, in the garden and the challenge', as
     return panel.scrollHeight - panel.clientHeight;
   });
   expect(scroll, 'challenge panel at 640x360').toBeLessThanOrEqual(1);
-  const challengeRows = await rows('.reasoning-round');
-  if (challengeRows.length) expect(challengeRows, 'challenge answers at 640x360').toEqual([2, 2]);
+  expect(await rows('.reasoning-round'), 'challenge answers at 640x360').toEqual([2, 2]);
 });

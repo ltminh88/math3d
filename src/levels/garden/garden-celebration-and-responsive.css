@@ -85,11 +85,11 @@
    keeps room for its six keys, and the words stand closer; no text goes under
    13 px and no button under 44 px. The class is named twice: the shared sheets
    carry .level-layer too, and nothing promises which file arrives last. */
-@media (max-height: 360px) and (max-width: 1000px) {
+@media (max-height: 359px) and (max-width: 1000px), (max-height: 360px) and (max-width: 700px) {
   .level-layer .garden-panel.garden-panel {
     top: 4px;
     bottom: max(4px, env(safe-area-inset-bottom));
-    width: calc(100% - 188px);
+    width: calc(100% - 188px - var(--notch-left) - var(--notch-right));
     padding: 4px 10px;
     column-gap: 10px;
     grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
@@ -140,7 +140,7 @@
    too narrow to read and the panel scrolls by hundreds of pixels. */
 @media (max-height: 360px) and (max-width: 600px) {
   .level-layer .garden-panel.garden-panel {
-    width: calc(100% - 128px);
+    width: calc(100% - 128px - var(--notch-left) - var(--notch-right));
     padding-block: 2px;
     column-gap: 8px;
     grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
