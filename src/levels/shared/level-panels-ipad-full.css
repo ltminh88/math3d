@@ -58,11 +58,18 @@
     .market-panel:has(> .market-scene > svg):not(:has(.kit-step--multi)),
     .workshop-panel:has(> .workshop-board-host svg):not(:has(.workshop-tiles))
   ) {
-    display: flex;
-    flex-direction: column;
-    & > * {
-      flex: none;
-    }
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      "title title"
+      "scene scene"
+      "pots pots"
+      "hint hint"
+      "card card"
+      "hintbtn feedback"
+      "next next";
+    align-content: start;
     &
       :is(
         .garden-scene,
@@ -112,19 +119,12 @@
       padding-inline: 6px;
       font-size: 17px;
     }
-    /* A calendar leaves the room of a remark as soon as a hint is open, not when it comes.
-       A 13-inch iPad has the room for all of them. */
-    @media (max-height: 899px) {
-      &:has(> .hint-area:not([hidden])) > .market-scene svg:has(> .ds-cal-cell) {
-        flex-basis: 240px;
-      }
-    }
-    /* Margins add up in a flex column, they do not fold into one. */
     & > .feedback {
-      margin-block: 8px 4px;
+      align-self: center;
+      margin: 0;
     }
     & > .hint-area {
-      margin-top: 8px;
+      margin-bottom: 8px;
     }
   }
   .field-tool {

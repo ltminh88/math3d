@@ -5,6 +5,7 @@ import { Scene } from 'three';
 import { LEVEL_COMPLETE_BONUS } from '../shared/level-run-result';
 import type { LevelContext, LevelModule, LevelSession } from '../shared/level-types';
 import { attachLevelZoom } from '../shared/level-zoom';
+import { panelCover } from '../shared/panel-cover';
 import '../shared/level-zoom.css';
 import { showTowerCelebration } from './tower-celebration';
 import { TowerClimbCamera } from './tower-climb-camera';
@@ -62,15 +63,9 @@ function start(ctx: LevelContext): LevelSession {
   const frame = (): void => {
     // The celebration card takes the panel's place (right side when wide, bottom when narrow).
     const done = ctx.ui.querySelector('.tower-done');
-    const box = (done ?? panel.panel).getBoundingClientRect();
+    const cover = done ?? (panel.panel.hidden ? undefined : panel.panel);
     const canvas = ctx.canvas.getBoundingClientRect();
-    const shown = !!done || !panel.panel.hidden;
-    const wide = shown && box.width < canvas.width * 0.6 && box.top < canvas.top + 120;
-    climb.setArea({
-      ...size,
-      coverRight: wide ? canvas.right - box.left + 8 : 0,
-      coverBottom: shown && !wide ? canvas.bottom - box.top + 8 : 0,
-    });
+    climb.setArea({ ...size, ...panelCover(canvas, cover?.getBoundingClientRect()) });
   };
 
   const c = new TowerRoundController(ctx, ts, flow, panel, card, {

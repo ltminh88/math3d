@@ -1,11 +1,14 @@
 # Project changelog
 
-## 2026-12-26 — On an iPad a hint leaves the number keys where they are
+## 2026-12-26 — On an iPad the answers stay where they are
 
-- Column sums (garden, number fort), the notes to pick at the market and the board of tiles in the
-  workshop: opening a hint or answering wrong pushed the keys up by 40 to 80 px, a whole row, just
-  when a child was about to tap again. The hint opens above the keys now and the remark stands
-  beside the hint button, as in the other questions. The pictures are as large as before.
+- In the five levels that ask on a card (garden, number fort, market, workshop, cave) opening a hint
+  pushed the answers up by 40 to 100 px, a whole row of keys, just when a child was about to tap
+  again. The hint opens above the question now, and the remark stands beside the hint button.
+- On an 11 or 13 inch iPad held sideways the panel hung from the top, so every finished step pushed
+  the answers down, by up to 170 px. It stands on the bottom now and grows upwards: from one step to
+  the next the answers stay under the finger.
+- A month's calendar keeps its size when a hint opens.
 
 ## 2026-12-26 — The daily practice fits the lowest phones
 
