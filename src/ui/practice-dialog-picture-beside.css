@@ -25,7 +25,8 @@
   }
   #dialog-content > .daily-scene > svg.dialog-scene {
     flex: 0 1 auto;
-    min-height: var(--picture-least);
+    /* A flat picture (a ruler, tally marks) is never padded up to the least height. */
+    min-height: min(var(--picture-least), var(--picture-height-per-width, 1) * 40vw);
     max-height: var(--picture-most);
   }
   #dialog-content > .daily-scene > .kit-step-card__story {
@@ -72,7 +73,7 @@
   }
   #dialog-content:has(.daily-scene > .dialog-scene) {
     --picture-most: 62dvh;
-    --picture-least: min(24dvh, var(--picture-height-per-width, 1) * 40vw);
+    --picture-least: 24dvh;
     grid-template-columns: minmax(0, 1fr) minmax(294px, 1.05fr);
   }
   #dialog-content > .daily-scene > .kit-step-card__story {
@@ -110,7 +111,7 @@
   }
   #dialog-content:has(.daily-scene > .dialog-scene) {
     --picture-most: 58dvh;
-    --picture-least: min(30dvh, var(--picture-height-per-width, 1) * 40vw);
+    --picture-least: 30dvh;
     grid-template-columns: minmax(0, 1.15fr) minmax(294px, 1fr);
     gap: 4px 18px;
   }
