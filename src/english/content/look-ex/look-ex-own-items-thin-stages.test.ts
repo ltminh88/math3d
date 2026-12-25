@@ -16,7 +16,7 @@ const CELLS: Readonly<Record<number, readonly [number, number, number, number]>>
   12: [0, 7, 0, 24],
   13: [0, 10, 0, 24],
   14: [0, 0, 0, 32],
-  17: [26, 0, 0, 0],
+  17: [44, 0, 0, 0],
   28: [0, 0, 0, 29],
   43: [0, 0, 0, 24],
 };
