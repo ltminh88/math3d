@@ -11,7 +11,7 @@ import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
 test.beforeEach(({ page: _page }, info) => {
-  test.skip(info.project.name === 'ipad-safari', 'CDP touch timestamps need Chromium');
+  test.skip(info.project.name !== 'mobile-pixel', 'touches with their own time stamps, once');
 });
 
 /** Record the timestamps of the clicks the page sees, from now on. */
@@ -162,64 +162,37 @@ test('the initial-sound grid: the check button rests until the picks change', as
   await expect(page.locator('.english-next')).toBeVisible();
 });
 
-test('a step card in the cave: two double taps on a wrong choice are two misses', async ({
+test('a step card in the cave: two double taps on a wrong answer are two misses', async ({
   page,
-}, info) => {
-  const tap = !!info.project.use.hasTouch;
+}) => {
   await startPlaying(page);
-  await page.evaluate(() =>
-    window.__game?.seedProgress({
+  await page.evaluate(async () => {
+    await window.__game?.seedProgress({
       bridgeComplete: true,
       completedLevels: ['field', 'forest', 'city', 'tower', 'garden', 'valley', 'workshop'],
-    }),
-  );
-  await page.evaluate(() => window.__game?.teleportToGate('cave'));
-  const interact = page.locator('#interact');
-  await expect(interact).toContainText('Vào Cổng Hang Đố Vui');
-  if (tap) await interact.tap();
-  else await interact.click();
+    });
+    window.__game?.enterLevel('cave');
+  });
   await expect(page.locator('.cave-panel')).toBeVisible();
-
-  const caveState = () => page.evaluate(() => window.__cave?.state());
-  // Play steps right until a choice or verdict step, across chambers.
-  let wrongButton: Locator | null = null;
-  let step = -1;
-  for (let guard = 0; guard < 60 && !wrongButton; guard++) {
-    const state = await caveState();
-    if (!state) throw new Error('cave state missing');
-    const e = state.expected;
-    if (!e) {
-      const next = page.locator('.cave-next');
-      if (tap) await next.tap();
-      else await next.click();
-      continue;
-    }
-    step = state.stepIndex;
-    if (e.kind === 'choice') {
-      wrongButton = page.locator('.cave-card .kit-choices button').nth(e.index === 0 ? 1 : 0);
-    } else if (e.kind === 'verdict') {
-      wrongButton = page.locator(`.cave-card [data-verdict="${!e.answer}"]`);
-    } else if (e.kind === 'multi') {
-      const ids = e.ids.length < e.all.length ? e.all : e.all.slice(0, 1);
-      for (const id of ids) await page.locator(`.cave-card [data-choice="${id}"]`).tap();
-      wrongButton = page.locator('.cave-card .kit-multi__done');
-    } else if (e.kind === 'number') {
-      const pad = page.locator('.cave-card .kit-pad');
-      for (const digit of String(e.answer)) {
-        await pad.getByRole('button', { name: digit, exact: true }).tap();
-      }
-      await pad.getByRole('button', { name: 'Xong' }).tap();
-    } else {
-      throw new Error(`unexpected cave step ${e.kind} before a choice step`);
-    }
-  }
-  if (!wrongButton) throw new Error('no choice or verdict step in the cave');
+  const step = () => page.evaluate(() => window.__cave?.state().stepIndex);
   await watchClicks(page);
-  await doubleTap(page, wrongButton);
-  await doubleTap(page, wrongButton);
-  expect((await caveState())?.stepIndex, 'two double taps are two misses, no reveal').toBe(step);
-  await singleTap(page, wrongButton);
-  await expect.poll(async () => (await caveState())?.stepIndex).not.toBe(step);
+  // Two fixed questions: right or wrong, and four answers to choose from. The third kind of
+  // answer button, "done" under a pick-many list, locks itself after a wrong check.
+  for (const skill of ['tf-explain', 'expr-brackets']) {
+    const asked = await page.evaluate((id) => window.__levelSweep?.present(id, 1, 1)[0], skill);
+    const wrong =
+      asked?.kind === 'verdict'
+        ? page.locator(`.cave-card [data-verdict="${!asked.answer}"]`)
+        : asked?.kind === 'choice'
+          ? page.locator('.cave-card .kit-choices button').nth(asked.index === 0 ? 1 : 0)
+          : null;
+    if (!wrong) throw new Error(`${skill} starts with a step of kind ${asked?.kind}`);
+    await doubleTap(page, wrong);
+    await doubleTap(page, wrong);
+    expect(await step(), `${skill}: two double taps are two misses, no reveal`).toBe(0);
+    await singleTap(page, wrong);
+    await expect.poll(step, `${skill}: the third miss tells the answer`).not.toBe(0);
+  }
 });
 
 test('the field equations: two double taps on Check are two misses', async ({ page }) => {
@@ -284,4 +257,35 @@ test('the field equations: two double taps on Check are two misses', async ({ pa
   await rightCard.tap();
   await singleTap(page, check);
   await page.waitForFunction(() => window.__field?.state().phase === 'solved');
+});
+
+test('a stone of the valley: two double taps on a wrong one are two misses', async ({ page }) => {
+  await startPlaying(page);
+  await page.evaluate(async () => {
+    await window.__game?.seedProgress({
+      bridgeComplete: true,
+      completedLevels: ['field', 'forest', 'city', 'tower', 'garden'],
+    });
+    window.__valleyPlan = [{ skillId: 'geo-midpoint', tier: 1 }];
+    window.__game?.enterLevel('valley');
+  });
+  const valley = () => page.evaluate(() => window.__valley?.state());
+  /** The board makes room for a remark, and its stones move along. */
+  const settled = () =>
+    expect.poll(async () => (await valley())?.viewSettled, { timeout: 60_000 }).toBe(true);
+  await expect(page.locator('.valley-panel[data-round="0"]')).toBeVisible();
+  await settled();
+  const right = (await valley())?.rightTargets ?? [];
+  const stones = await page
+    .locator('.valley-target')
+    .evaluateAll((all) => all.map((stone) => (stone as HTMLElement).dataset.target ?? ''));
+  const wrong = page.locator(`[data-target="${stones.find((id) => !right.includes(id))}"]`);
+  await watchClicks(page);
+  for (let miss = 0; miss < 2; miss++) {
+    await doubleTap(page, wrong);
+    await settled();
+  }
+  expect((await valley())?.phase, 'two double taps are two misses, no reveal').toBe('action');
+  await singleTap(page, wrong);
+  await expect.poll(async () => (await valley())?.phase).toBe('steps');
 });
