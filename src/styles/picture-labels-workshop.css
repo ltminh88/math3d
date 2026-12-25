@@ -5,8 +5,9 @@
    enough keeps its drawn sizes exactly. Pushes grow with the label.
    A rule with .workshop-ruler, -thermometers, -balance or -jug speaks of the
    drawing in its level: the practice dialog takes the bare svg (workshopSvg
-   in dialog-scene-svg.ts), has more room round it and needs none of them. */
-:is(.level-layer, #dialog-content) svg {
+   in dialog-scene-svg.ts), has more room round it and needs none of them.
+   Only a picture carries --readable: the icons on the buttons have no --grow. */
+:is(.level-layer, #dialog-content) svg[style*="--readable"] {
   --grow: max(0px, calc(min(var(--readable, 15px), 26px) - 15px));
 }
 :is(.level-layer, #dialog-content) svg .ws-label {
