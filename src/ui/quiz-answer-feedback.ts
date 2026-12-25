@@ -1,5 +1,6 @@
 import { defineStrings } from '../i18n/i18n';
 import { translateLongText } from '../i18n/legacy-translator';
+import { appendRewardPopOn } from '../levels/shared/reward-pop';
 import type { Question } from '../quiz/question-types';
 import { tableQuestionSolved } from '../quiz/table-question-forms';
 import { icon } from './icons';
@@ -24,12 +25,10 @@ export function showQuizRewardPop(
   button: HTMLElement,
   reward: { xp: number; coins: number },
 ): void {
-  const pop = document.createElement('b');
-  pop.className = 'reward-pop';
-  pop.textContent = reward.coins > 0 ? `+${reward.xp} XP · +${reward.coins}` : `+${reward.xp} XP`;
-  if (reward.coins > 0) pop.insertAdjacentHTML('beforeend', icon('coin'));
-  button.append(pop);
-  pop.addEventListener('animationend', () => pop.remove());
+  appendRewardPopOn(button, (pop) => {
+    pop.textContent = reward.coins > 0 ? `+${reward.xp} XP · +${reward.coins}` : `+${reward.xp} XP`;
+    if (reward.coins > 0) pop.insertAdjacentHTML('beforeend', icon('coin'));
+  });
 }
 
 /**

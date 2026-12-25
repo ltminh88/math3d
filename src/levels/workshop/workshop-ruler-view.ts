@@ -47,7 +47,16 @@ export function createRulerView(
     }),
   );
   if ((scene.toMm - scene.fromMm) * MM > itemName.length * 7)
-    svg.append(label([x((scene.fromMm + scene.toMm) / 2), 30], itemName, 'ws-label ws-label--on'));
+    svg.append(
+      label(
+        [x((scene.fromMm + scene.toMm) / 2), 30],
+        itemName,
+        'ws-label ws-label--on ws-ruler-item',
+        'middle',
+        // The largest letters the bar holds: about 0.6 of their size each, side by side.
+        `--fits:${((scene.toMm - scene.fromMm) * MM) / (itemName.length * 0.6)}px`,
+      ),
+    );
   svg.append(
     svgEl('rect', { x: 4, y: TOP, width: width - 8, height: 54, rx: 6, class: 'ws-ruler' }),
   );
@@ -62,8 +71,8 @@ export function createRulerView(
   }
   svg.append(svgEl('path', { d, class: 'ws-ticks' }));
   for (let cm = 0; cm <= scene.maxCm; cm++)
-    svg.append(label([x(cm * 10), TOP + 34], String(cm), 'ws-label ws-label--ruler'));
-  svg.append(label([width - 18, TOP + 34], 'cm', 'ws-label ws-label--small'));
+    svg.append(label([x(cm * 10), TOP + 34], String(cm), 'ws-label ws-label--ruler ws-ruler-cm'));
+  svg.append(label([width - 18, TOP + 34], 'cm', 'ws-label ws-label--small ws-ruler-unit'));
   ends.forEach((end, index) => {
     const cm = Math.floor(end / 10);
     const top = ZOOM_TOP + index * ZOOM_STEP;
@@ -75,13 +84,14 @@ export function createRulerView(
         class: 'ws-closeup-join',
       }),
     );
-    // The centimetre being magnified, outlined on the ruler itself.
+    // The centimetre being magnified, outlined on the ruler itself: only its ticks, for a line
+    // further down would run through the two numbers under them.
     svg.append(
       svgEl('rect', {
         x: x(cm * 10) - 3,
         y: TOP - 3,
         width: 10 * MM + 6,
-        height: 60,
+        height: 25,
         rx: 4,
         class: 'ws-closeup-outline',
       }),

@@ -1,0 +1,87 @@
+/* Picture labels, workshop drawings. --readable (readable-picture.ts) is
+   the font size in picture units that comes out at 10 px on screen; a
+   label takes the larger of its drawn size and --readable, capped where
+   the drawing is too crowded for the full size. A picture drawn large
+   enough keeps its drawn sizes exactly. Pushes grow with the label.
+   A rule with .workshop-ruler, -thermometers, -balance or -jug speaks of the
+   drawing in its level: the practice dialog takes the bare svg (workshopSvg
+   in dialog-scene-svg.ts), has more room round it and needs none of them.
+   Only a picture is marked data-readable: the icons on the buttons have no --grow. */
+:is(.level-layer, #dialog-content) svg[data-readable] {
+  --grow: max(0px, calc(min(var(--readable, 15px), 26px) - 15px));
+}
+:is(.level-layer, #dialog-content) svg .ws-label {
+  font-size: max(15px, min(var(--readable, 0px), 26px));
+}
+:is(.level-layer, #dialog-content) svg .ws-label--small {
+  font-size: max(14px, min(var(--readable, 0px), 24px));
+}
+/* Side lengths sit in the room beside a shape; past 18 they meet the side. */
+:is(.level-layer, #dialog-content) svg .ws-side-label {
+  font-size: max(15px, min(var(--readable, 0px), 18px));
+  transform: translate(calc(var(--nx) * var(--grow) * 0.6), calc(var(--ny) * var(--grow) * 0.6));
+}
+:is(.level-layer, #dialog-content) svg .ws-gate-label {
+  font-size: max(14px, min(var(--readable, 0px), 20px));
+}
+:is(.level-layer, #dialog-content) svg .ws-label--cut {
+  font-size: max(14px, min(var(--readable, 0px), 20px));
+  transform: translate(calc(var(--grow) * 1.2), calc(var(--grow) * -1.2));
+}
+:is(.level-layer, #dialog-content) svg .ws-label--weight {
+  font-size: max(16px, min(var(--readable, 0px), 24px));
+}
+:is(.level-layer, #dialog-content) svg :is(.ws-dial-number, .ws-dial-unit) {
+  font-size: max(17px, min(var(--readable, 0px), 24px));
+}
+/* Ruler numbers stand shoulder to shoulder; they cap lower. */
+:is(.level-layer, #dialog-content) .workshop-ruler svg .ws-label {
+  font-size: max(14px, min(var(--readable, 0px), 19px));
+}
+:is(.level-layer, #dialog-content) .workshop-ruler svg .ws-label--mm {
+  font-size: max(11px, min(var(--readable, 0px), 17px));
+}
+/* They grow down into the free strip of the ruler, away from the ticks over them. */
+:is(.level-layer, #dialog-content) svg .ws-ruler-cm {
+  transform: translateY(calc(var(--grow) * 0.8));
+}
+:is(.level-layer, #dialog-content) svg .ws-ruler-unit {
+  font-size: max(14px, min(var(--readable, 0px), 20px));
+  transform: translate(calc(min(var(--grow), 5px) * -1.2), calc(min(var(--grow), 5px) * -3.2));
+}
+:is(.level-layer, #dialog-content) .workshop-ruler svg .ws-ruler-item {
+  font-size: max(15px, min(var(--readable, 0px), 20px, var(--fits)));
+}
+/* The numbers keep clear of their tube as they grow, long names of one another. */
+:is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-temp-number {
+  font-size: max(14px, min(var(--readable, 0px), 22px));
+  transform: translateX(calc(var(--grow) * -0.5));
+}
+:is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-place-label {
+  font-size: max(15px, min(var(--readable, 0px), 24px));
+  transform: translateX(calc(var(--from-middle, 0) * var(--grow) * 2.2));
+}
+:is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-unit-label {
+  transform: translate(var(--grow), calc(var(--grow) * -0.8));
+}
+:is(.level-layer, #dialog-content) .workshop-balance svg .ws-balance-caption {
+  font-size: max(14px, min(var(--readable, 0px), 18px));
+  transform: translateX(calc(var(--grow) * 2));
+}
+:is(.level-layer, #dialog-content) .workshop-balance svg .ws-weights-caption {
+  font-size: max(14px, min(var(--readable, 0px), 22px));
+  transform: translateX(calc(var(--grow) * 0.8));
+}
+:is(.level-layer, #dialog-content) .workshop-jug svg .ws-jug-capacity {
+  font-size: max(14px, min(var(--readable, 0px), 20px));
+  transform: translateX(calc(var(--grow) * 0.4));
+}
+:is(.level-layer, #dialog-content) .workshop-jug svg .ws-jug-zero {
+  transform: translateX(calc(var(--grow) * -0.6));
+}
+
+@media (max-height: 430px), (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
+  :is(.garden-panel, .cave-panel, .market-panel, .numberfort-panel, .workshop-panel) svg {
+    overflow: visible;
+  }
+}

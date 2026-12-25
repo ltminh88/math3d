@@ -2,6 +2,7 @@
 // or a labelled polygon (side labels outside each side). Side-polygons are not to scale (the
 // book's own drawings are not either); rectangles keep their proportions within limits.
 import type { GeoScene } from '../../geometry/geo-scene-types';
+import { watchReadable } from '../shared/readable-picture';
 
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -17,12 +18,14 @@ export function svgEl<K extends keyof SVGElementTagNameMap>(
 }
 
 export function svgRoot(width: number, height: number, label: string): SVGSVGElement {
-  return svgEl('svg', {
-    viewBox: `0 0 ${width} ${height}`,
-    class: 'workshop-svg',
-    role: 'img',
-    'aria-label': label,
-  });
+  return watchReadable(
+    svgEl('svg', {
+      viewBox: `0 0 ${width} ${height}`,
+      class: 'workshop-svg',
+      role: 'img',
+      'aria-label': label,
+    }),
+  );
 }
 
 export type Pt = readonly [number, number];
@@ -83,10 +86,8 @@ export function shapeOutline(scene: GeoScene): ShapeOutline {
   return { corners: [], width: W, height: 200 };
 }
 
-/** Midpoint of side i pushed out along the side's own normal (where its label goes).
- * The push covers the label's half-width across a vertical side and its half-height
- * across a horizontal one, so the side never runs through the text. */
-export function sideLabelPoint(outline: ShapeOutline, i: number): Pt {
+/** Which way is out of the shape at side i, one unit long. */
+export function sideLabelNormal(outline: ShapeOutline, i: number): Pt {
   const c = outline.corners;
   const a = c[i] as Pt;
   const b = c[(i + 1) % c.length] as Pt;
@@ -103,8 +104,31 @@ export function sideLabelPoint(outline: ShapeOutline, i: number): Pt {
     nx = -nx;
     ny = -ny;
   }
+  return [nx, ny];
+}
+
+/** Midpoint of side i pushed out along the side's own normal (where its label goes).
+ * The push covers the label's half-width across a vertical side and its half-height
+ * across a horizontal one, so the side never runs through the text. */
+export function sideLabelPoint(outline: ShapeOutline, i: number): Pt {
+  const c = outline.corners;
+  const a = c[i] as Pt;
+  const b = c[(i + 1) % c.length] as Pt;
+  const [nx, ny] = sideLabelNormal(outline, i);
   const out = Math.abs(nx) * 21 + Math.abs(ny) * 13 + 2;
-  return [mx + nx * out, my + ny * out];
+  return [(a[0] + b[0]) / 2 + nx * out, (a[1] + b[1]) / 2 + ny * out];
+}
+
+/** A side label carrying its outward normal, so a sheet can push it further from the side
+ * as its letters grow, without moving any coordinate. */
+export function sideLabel(
+  outline: ShapeOutline,
+  i: number,
+  text: string,
+  point: Pt = sideLabelPoint(outline, i),
+): SVGTextElement {
+  const [nx, ny] = sideLabelNormal(outline, i);
+  return label(point, text, 'ws-label ws-side-label', 'middle', `--nx:${nx};--ny:${ny}`);
 }
 
 /** Where the length of a fence side goes: a gate stands on the bottom side, its label below it. */
@@ -119,10 +143,18 @@ export function label(
   text: string,
   className = 'ws-label',
   anchor: 'middle' | 'start' | 'end' = 'middle',
+  style?: string,
 ): SVGTextElement {
   return svgEl(
     'text',
-    { x: p[0], y: p[1], class: className, 'text-anchor': anchor, 'dominant-baseline': 'middle' },
+    {
+      x: p[0],
+      y: p[1],
+      class: className,
+      'text-anchor': anchor,
+      'dominant-baseline': 'middle',
+      ...(style ? { style } : {}),
+    },
     text,
   );
 }

@@ -174,3 +174,16 @@
     display: none;
   }
 }
+
+/* Four short answers on an upright phone stood three and one; a pair keeps together.
+   Sentence answers are too long for half a row, so they keep the whole width. */
+@media (max-width: 760px) and (max-aspect-ratio: 21 / 20) {
+  .garden-card .kit-choices:not(.kit-choices--sentences) .kit-choices__pair {
+    display: flex;
+    flex: 1 1 100%;
+    gap: 10px;
+  }
+  .garden-card .kit-choices:not(.kit-choices--sentences) .kit-choices__pair button {
+    flex: 1 1 0;
+  }
+}

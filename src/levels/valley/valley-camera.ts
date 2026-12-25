@@ -118,7 +118,7 @@ export class ValleyCamera {
     const { width, height, coverTop, coverRight, coverBottom } = this.area;
     const w = Math.max(1, width);
     const h = Math.max(1, height);
-    const freeW = Math.max(w * 0.35, w - coverRight);
+    const freeW = Math.max(w * 0.25, w - coverRight);
     const freeH = Math.max(h * 0.25, h - coverBottom - coverTop);
     // Extents of the board figure as turned on screen.
     const [c, s] = [Math.abs(Math.cos(this.turn)), Math.abs(Math.sin(this.turn))];

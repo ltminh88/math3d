@@ -169,3 +169,15 @@
     font-size: 15px;
   }
 }
+
+/* The narrowest upright phones (320 wide): six 44 px keys and their gaps are wider than
+   the sheet's room, and the last column stood past its edge. The sheet gives up its side
+   padding and the pad its gaps; the keys keep their 44 px. */
+@media (max-height: 700px) and (max-width: 340px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer :is(.field-panel.field-panel, .city-panel.city-panel, .tower-panel.tower-panel) {
+    padding-inline: 6px;
+    & .kit-pad.kit-pad {
+      gap: 2px;
+    }
+  }
+}

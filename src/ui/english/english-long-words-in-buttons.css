@@ -1,0 +1,39 @@
+/* Long words stay whole in their buttons on a phone. The fill board puts
+   two word buttons side by side; at 360-375 px wide (and on the shortest
+   landscape frame, where the panel docks right) "firefighter" and
+   "swimming" were wider than half the panel and broke inside the word.
+   A point or two smaller with tighter side padding fits the longest
+   taught word whole, still well over the 13 px floor, and keep-all
+   means a word may only ever wrap at its space. The pair and sentence
+   boards already fit; keep-all guards them the same way. */
+@media (max-width: 380px) and (orientation: portrait) {
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="fill-pattern"]
+    .english-choice-grid
+    .kit-button:not(.english-picture-choice) {
+    font-size: 16px;
+    padding-inline: 8px;
+    overflow-wrap: normal;
+    word-break: keep-all;
+  }
+}
+@media (max-width: 700px) and (max-height: 520px) {
+  .english-panel--asking
+    .english-run
+    .english-widget[data-kind="fill-pattern"]
+    .english-choice-grid
+    .kit-button:not(.english-picture-choice) {
+    font-size: 14px;
+    padding-inline: 6px;
+    overflow-wrap: normal;
+    word-break: keep-all;
+  }
+}
+@media (max-width: 430px), (max-height: 520px) and (max-width: 1000px) {
+  .english-panel--asking .english-run .english-pair-word,
+  .english-panel--asking .english-run .english-sentence-choice {
+    overflow-wrap: normal;
+    word-break: keep-all;
+  }
+}
