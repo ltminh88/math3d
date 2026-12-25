@@ -1,5 +1,21 @@
 # Project changelog
 
+## 2026-12-26 — Nearly twice as many different English questions
+
+- A child who plays an English stage again meets new questions. Over twenty runs of each of the
+  179 stages there are 20 076 different ones instead of 10 455, and 4 per cent of them came in the
+  five runs before instead of 36. A run is as long as before and pays the same coins.
+- CEC has thirty more words, each with a picture, a meaning and a recording, three sentences for
+  every letter instead of one, and twice as many pattern and review sentences. Its questions about
+  the time know all twelve hours.
+- A letter stage of CEC also asks which letter the words of other letters begin with. The answer
+  was always the letter of the stage.
+- Three kinds of question that only the workbook had are asked in CEC and in the word stages of
+  LOOK too: a capital and its small letter, true or false, and putting a word together from letters.
+- LOOK has twice as many pattern sentences, and four reading texts a unit instead of two. The extra
+  book and the workbook have more questions in ten stages that had few.
+- Every new sentence is spoken: 1 356 new recordings.
+
 ## 2026-12-25 — Questions fit the lowest phones held sideways
 
 - With Safari's bars showing, a phone held sideways is 320 to 352 px high. The questions of the
