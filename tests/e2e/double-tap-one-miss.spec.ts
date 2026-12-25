@@ -30,8 +30,8 @@ let touchId = 0;
 
 /** Two taps on the middle of `target`, 0.11 s apart by their timestamps. */
 async function doubleTap(page: Page, target: Locator): Promise<void> {
-  // A pause between pairs, so the second pair's timestamps follow the first.
-  await page.waitForTimeout(300);
+  // A pause between pairs: after a wrong answer the buttons rest for 0.4 s.
+  await page.waitForTimeout(650);
   const box = await target.boundingBox();
   if (!box) throw new Error('double tap target has no box');
   const point = { x: box.x + box.width / 2, y: box.y + box.height / 2, id: ++touchId };
