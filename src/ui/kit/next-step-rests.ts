@@ -143,10 +143,8 @@ function markWhatRests(screen: HTMLElement, tap: Tap): () => void {
 }
 
 /**
- * A finger that taps twice counts once, on every screen (the welcome, the HUD, the map, a
- * level, the practice dialog), and the screens share one memory of the last tap: opening a
- * dialog or leaving a level must not let the second tap press what appeared under it.
- * Finishing a question shows the "next" button where the tick or the check
+ * A finger that taps twice counts once, on every screen (the welcome, the HUD, the map, a level,
+ * the practice dialog). Finishing a question shows the "next" button where the tick or the check
  * button stood, and tapping "next" shows a new question whose first answers can stand where
  * "next" stood, so the second tap of a pair used to press a button that had only just appeared
  * under the finger. A tap somewhere else counts at once, and so does pressing the same button
@@ -171,7 +169,7 @@ export function restDoubleTaps(screen: HTMLElement): void {
         last = null;
         return;
       }
-      const button = (event.target as Element).closest?.('button') ?? null;
+      const button = (event.target as Element).closest?.('button, a[href]') ?? null;
       if (!button) return;
       const { clientX: x, clientY: y, timeStamp: at } = event;
       // Time never runs backwards on a page: an older stamp is another page's memory.
@@ -181,6 +179,8 @@ export function restDoubleTaps(screen: HTMLElement): void {
       }
       if (last && at - lastAt <= DOUBLE_TAP_MS && tookThePlace(button, last, x, y)) {
         event.stopPropagation();
+        // The logo, a link, comes up under "Về thế giới": it would load the whole page again.
+        if ('href' in button) event.preventDefault();
         return;
       }
       wake();

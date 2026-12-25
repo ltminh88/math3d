@@ -107,12 +107,14 @@ for (const frame of FRAMES)
     await watchCounted(page);
     const broken: string[] = [];
     const measured: string[] = [];
+    const shown: string[] = [];
     const pair = async (name: string, selector: string) => {
       const counted = await doubleTap(page, selector);
       if (counted === null) {
         measured.push(`${name}: not shown`);
         return;
       }
+      shown.push(name);
       measured.push(`${name}: ${counted.join(' then ') || 'nothing counted'}`);
       // The same button counted twice is the opener pressed again before its
       // screen arrived; a different button is the one that just appeared.
@@ -155,6 +157,30 @@ for (const frame of FRAMES)
     await page.waitForTimeout(800);
     await pair('level leave', '.level-leave');
 
-    console.log(`double tap into a dialog ${frame.width}x${frame.height}:\n${measured.join('\n')}`);
+    // The pairs that used to press two buttons must have been tried at every size.
+    expect(shown).toEqual(expect.arrayContaining(['hud map', 'hud minimap', 'hud learn']));
     expect(broken, measured.join('\n')).toEqual([]);
   });
+
+test('a double tap on the cross that leaves a level does not load the page again', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await waitForStoreBoot(page);
+  await page.waitForFunction(() => '__game' in window);
+  await page.locator('#play').tap();
+  await expect(page.locator('body')).toHaveClass(/playing/);
+  await watchCounted(page);
+  for (const frame of FRAMES) {
+    await page.setViewportSize(frame);
+    await page.evaluate(() => window.__game?.enterLevel('garden'));
+    await expect(page.locator('.level-leave')).toBeVisible();
+    // The game's logo, a link to the start page, comes up under the cross.
+    await doubleTap(page, '.level-leave svg');
+    await expect.poll(() => page.evaluate(() => window.__game?.levelRunning())).toBe(false);
+    expect(
+      await page.evaluate(() => '__counted' in window),
+      `the same page at ${frame.width}x${frame.height}`,
+    ).toBe(true);
+  }
+});
