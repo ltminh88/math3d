@@ -32,6 +32,7 @@ import { clearRequestedStage, requestStage } from './level-stage-override';
 import { blockedEntryHint } from './stage-entry-block';
 import { visibleLevelGates } from './visible-level-gates';
 import './level-host.css';
+import './level-toast-and-reward-pop.css';
 import './math-panel-compact.css';
 import './math-panel-portrait-short.css';
 import './math-panel-portrait-zoom.css';

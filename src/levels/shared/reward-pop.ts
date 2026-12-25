@@ -8,8 +8,8 @@ function leaveOnTimer(pop: HTMLElement, signal?: AbortSignal): void {
 }
 
 // The "+2 XP" pop in a level: it hangs on the level layer, not on the question
-// panel, so level-host.css can keep it in the strip beside the panel instead of
-// over the prompt. Outside a level layer it stays with its panel.
+// panel, so level-toast-and-reward-pop.css can keep it in the strip beside the
+// panel instead of over the prompt. Outside a level layer it stays with its panel.
 export function appendRewardPop(panel: HTMLElement, text: string, signal?: AbortSignal): void {
   const pop = document.createElement('span');
   pop.className = 'reward-pop';
