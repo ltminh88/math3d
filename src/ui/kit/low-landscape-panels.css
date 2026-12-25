@@ -2,7 +2,8 @@
    Safari's bars (667x331, 640x360) and on the smallest sideways phone (568x320):
    questions still scrolled up to 47 px in the first two frames. The panel takes
    some of the guide column's width, the answer card takes more of the panel, and
-   the words stand closer; no text goes under 13 px and no button under 44 px. */
+   the words stand closer; no text goes under 13 px and no button under 44 px. What a
+   notch takes on either side (level-notch-landscape.css) the panel gives up. */
 @media (max-height: 360px) and (max-width: 700px) {
   .level-layer
     :is(
@@ -11,7 +12,7 @@
       .market-panel.market-panel,
       .numberfort-panel.numberfort-panel
     ) {
-    width: calc(100% - 188px);
+    width: calc(100% - 188px - var(--notch-left) - var(--notch-right));
     padding: 2px 10px;
     column-gap: 10px;
     grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
@@ -50,6 +51,14 @@
       line-height: 1.2;
     }
   }
+  /* Six keys to a row need 296 px, also where a notch narrows the panel: the words give up
+     their share as far as the keys need it. */
+  .level-layer
+  :is(.cave-panel.cave-panel, .market-panel.market-panel, .numberfort-panel.numberfort-panel) {
+    grid-template-columns:
+      minmax(0, min((100% - 10px) * 0.275, 100% - 10px - 296px))
+      minmax(0, 1fr);
+  }
   .level-layer
     :is(
       .workshop-guide.workshop-guide,
@@ -76,7 +85,7 @@
       .market-panel.market-panel,
       .numberfort-panel.numberfort-panel
     ) {
-    width: calc(100% - 132px);
+    width: calc(100% - 132px - var(--notch-left) - var(--notch-right));
   }
   .level-layer
     :is(
