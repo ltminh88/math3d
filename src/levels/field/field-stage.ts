@@ -34,6 +34,8 @@ export interface FieldViewport {
   top: number;
   bottom: number;
   right: number;
+  /** Extra px a notch reserves on the left, beyond the usual edge gap. */
+  left?: number;
 }
 
 export interface FieldStage {
@@ -128,7 +130,7 @@ export function createFieldStage(lowPower: boolean): FieldStage {
       const top = view.top + EDGE_PX;
       const { bottom, labelRoom } = fieldPlotBottom(height, view.top, top, panelTop, plot);
       const free = {
-        left: EDGE_PX,
+        left: EDGE_PX + (view.left ?? 0),
         right: Math.max(width - view.right - EDGE_PX, width * 0.4),
         top,
         bottom,
