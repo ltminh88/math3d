@@ -7,13 +7,14 @@ import { lookAlike } from './look-wb/look-wb-look-alike-families';
  * Things a CEC true/false sentence may name: bank words with a clear
  * picture, consonant-initial (so "a" always fits) with a plain -s plural.
  * Left out: people, body parts, uncountables (milk, jam), vowel-initial
- * words (egg, arm), -es plurals (fox, watch) and unique things (sun, moon).
+ * words (egg, arm), -es plurals (fox, watch), unique things (sun, moon) and
+ * two animals (b, l) about which a card would repeat a sentence that one of
+ * the books prints: check-overlap finds it in the list of recordings.
  */
 export const CEC_TRUE_FALSE_OBJECTS: readonly string[] = [
   'bag',
   'ball',
   'banana',
-  'bat',
   'bear',
   'bird',
   'cake',
@@ -41,7 +42,6 @@ export const CEC_TRUE_FALSE_OBJECTS: readonly string[] = [
   'koala',
   'lamb',
   'lemon',
-  'lion',
   'nest',
   'panda',
   'pear',

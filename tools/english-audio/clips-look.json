@@ -11651,26 +11651,6 @@
       "text": "This is four",
       "hash": "e37c80b3d770"
     },
-    "it-s-a-bat": {
-      "text": "It's a bat.",
-      "hash": "216a18ca6201"
-    },
-    "there-s-a-bat": {
-      "text": "There's a bat.",
-      "hash": "49287d2fdac8"
-    },
-    "there-are-two-bats": {
-      "text": "There are two bats.",
-      "hash": "11edd990a4d7"
-    },
-    "there-are-three-bats": {
-      "text": "There are three bats.",
-      "hash": "45928b4612cd"
-    },
-    "there-are-four-bats": {
-      "text": "There are four bats.",
-      "hash": "4a040a90093e"
-    },
     "it-s-a-bear": {
       "text": "It's a bear.",
       "hash": "5ef0ef4a9bd7"
@@ -11850,26 +11830,6 @@
     "there-are-four-lambs": {
       "text": "There are four lambs.",
       "hash": "2ba0f3e56e13"
-    },
-    "it-s-a-lion": {
-      "text": "It's a lion.",
-      "hash": "b800cafab448"
-    },
-    "there-s-a-lion": {
-      "text": "There's a lion.",
-      "hash": "b648b37081f6"
-    },
-    "there-are-two-lions": {
-      "text": "There are two lions.",
-      "hash": "b4aaadc37e63"
-    },
-    "there-are-three-lions": {
-      "text": "There are three lions.",
-      "hash": "d5ec5f0c744d"
-    },
-    "there-are-four-lions": {
-      "text": "There are four lions.",
-      "hash": "a67cb6c3e50d"
     },
     "it-s-a-nest": {
       "text": "It's a nest.",
