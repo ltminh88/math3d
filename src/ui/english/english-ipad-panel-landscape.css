@@ -20,6 +20,15 @@
     right: auto;
     width: 224px;
   }
+  /* Nothing is left to check once the answer is right, and held sideways the meanings need the
+     button's place. The first-sound board has room for both. */
+  .level-layer
+    .english-panel--asking
+    .english-run:has(.english-next:not([hidden]))
+    .english-widget:not([data-kind="same-initial-sound"])
+    .english-check {
+    display: none;
+  }
 }
 
 /* Landscape with Safari's bars (under 740 px tall): English text keeps an

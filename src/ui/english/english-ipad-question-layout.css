@@ -1,6 +1,6 @@
 /* English on iPad: how the parts of a question stand in the panel. The instruction and its listen
-   button share a row, a short question stands in the middle of the spare height, the meanings
-   stand centred under the board, and the check button leaves once the answer is right. */
+   button share a row, a short question stands in the middle of the spare height, and the meanings
+   stand centred under the board. */
 @media (min-width: 700px) and (min-height: 600px) and (max-width: 1279px),
   (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
   /* The boards take their sizes from the height of this box (cqh). Its height stays the same
@@ -51,12 +51,12 @@
       content: none;
     }
   }
-  /* Nothing is left to check once the answer is right: the meanings take the button's place. The
-     first-sound board has room for both. */
+  /* Nothing is left to check once the pictures are in order: the meanings take the button's place.
+     On an iPad held upright the other boards have room for both. */
   .level-layer
     .english-panel--asking
     .english-run:has(.english-next:not([hidden]))
-    .english-widget:not([data-kind="same-initial-sound"])
+    .english-widget[data-kind="number-pictures"]
     .english-check {
     display: none;
   }
